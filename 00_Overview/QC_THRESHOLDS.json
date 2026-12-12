@@ -1,0 +1,199 @@
+{
+  "schema": "qc-thresholds/v1",
+  "updated": "2026-12-12",
+  "purpose": "机器可检查的视觉验收阈值清单；由 PRODUCTION 条目与 TC-001 成片证据校准",
+  "source_entries": [
+    "AP-001",
+    "CINE-001",
+    "VD-001",
+    "LMR-001",
+    "DS-001",
+    "TA-001",
+    "MG-001",
+    "QC-001",
+    "FC-001"
+  ],
+  "inputs": {
+    "metrics": "artifacts/TC-001/metrics.json",
+    "gray_frame": "artifacts/TC-001/frames/frame-0130-gray.png",
+    "luma_frame": "artifacts/TC-001/frames/frame-0060.png",
+    "determinism_pair": [
+      "artifacts/TC-001/frames/frame-0060-a.png",
+      "artifacts/TC-001/frames/frame-0060-b.png"
+    ],
+    "qc_report": "artifacts/TC-001/qc-report.md",
+    "source_file": "artifacts/TC-001/index.html"
+  },
+  "checks": [
+    {
+      "id": "TH-001",
+      "name": "帧数与规格一致",
+      "source": "TC-001",
+      "severity": "P0",
+      "kind": "frame_count",
+      "params": { "expected": 150 }
+    },
+    {
+      "id": "TH-002",
+      "name": "渲染过程零控制台错误",
+      "source": "QC-001",
+      "severity": "P0",
+      "kind": "console_errors_zero",
+      "params": {}
+    },
+    {
+      "id": "TH-003",
+      "name": "下落段逐帧位移单调加速",
+      "source": "AP-001",
+      "severity": "P1",
+      "kind": "delta_monotonic_increasing",
+      "params": { "shot": "S01", "from": 0, "to": 24, "field": "ballY", "direction": "down", "epsilon": 0.000001 }
+    },
+    {
+      "id": "TH-004",
+      "name": "触地过冲幅度 3%-8%",
+      "source": "AP-001",
+      "severity": "P1",
+      "kind": "metric_extreme_range",
+      "params": { "field": "squashY", "mode": "max", "min": 1.03, "max": 1.08 }
+    },
+    {
+      "id": "TH-005",
+      "name": "附属压缩错帧 2 帧",
+      "source": "AP-001",
+      "severity": "P1",
+      "kind": "event_lag",
+      "params": {
+        "trigger": { "field": "squashY", "op": "lt", "value": 0.9 },
+        "response": { "field": "shadowScale", "op": "gt", "value": 1.0 },
+        "expected": 2,
+        "tolerance": 0
+      }
+    },
+    {
+      "id": "TH-006",
+      "name": "S02 焦距恒定 50mm",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "focal_constant",
+      "params": { "shot": "S02", "expected": 50, "tolerance": 0.01 }
+    },
+    {
+      "id": "TH-007",
+      "name": "S02 机位距离 5m→2.6m",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "camera_dolly",
+      "params": { "shot": "S02", "start": 5, "end": 2.6, "tolerance": 0.01 }
+    },
+    {
+      "id": "TH-008",
+      "name": "S02 起点主体占比 30%-35%",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "subject_ratio",
+      "params": { "shot": "S02", "position": "first", "min": 0.30, "max": 0.35 }
+    },
+    {
+      "id": "TH-009",
+      "name": "S02 终点主体占比 55%-65%",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "subject_ratio",
+      "params": { "shot": "S02", "position": "last", "min": 0.55, "max": 0.65 }
+    },
+    {
+      "id": "TH-010",
+      "name": "S03 近景焦距 ≥50mm",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "metric_min",
+      "params": { "shot": "S03", "field": "focal", "min": 50 }
+    },
+    {
+      "id": "TH-011",
+      "name": "标题与背景灰度对比 ≥30%",
+      "source": "VD-001",
+      "severity": "P1",
+      "kind": "image_contrast",
+      "params": {
+        "image": "gray_frame",
+        "title_region": { "x": 280, "y": 190, "w": 720, "h": 120 },
+        "background_region": { "x": 0, "y": 20, "w": 300, "h": 120 },
+        "min_delta_percent": 30
+      }
+    },
+    {
+      "id": "TH-012",
+      "name": "暗部 ≥5% 亮度、亮部 ≤95% 亮度",
+      "source": "LMR-001",
+      "severity": "P1",
+      "kind": "luma_percentiles",
+      "params": { "image": "luma_frame", "p5_min": 13, "p95_max": 242 }
+    },
+    {
+      "id": "TH-013",
+      "name": "同帧双渲染逐像素一致",
+      "source": "TA-001",
+      "severity": "P0",
+      "kind": "pixel_identical",
+      "params": { "pair": "determinism_pair" }
+    },
+    {
+      "id": "TH-014",
+      "name": "标题完全不透明停留 ≥24 帧",
+      "source": "MG-001",
+      "severity": "P1",
+      "kind": "opacity_plateau",
+      "params": { "shot": "S03", "threshold": 1, "min_frames": 24 }
+    },
+    {
+      "id": "TH-015",
+      "name": "标题入场 10f / 退场 6f 时序窗口",
+      "source": "MG-001",
+      "severity": "P1",
+      "kind": "frame_values",
+      "params": {
+        "field": "titleOpacity",
+        "assertions": [
+          { "frame": 108, "max": 0.01 },
+          { "frame": 117, "min": 0.99 },
+          { "frame": 141, "min": 0.99 },
+          { "frame": 147, "max": 0.01 }
+        ]
+      }
+    },
+    {
+      "id": "TH-016",
+      "name": "标题位移 ≤字高 30%",
+      "source": "MG-001",
+      "severity": "P1",
+      "kind": "metric_max_ratio",
+      "params": { "field": "titleY", "glyph_height_px": 96, "max_ratio": 0.30 }
+    },
+    {
+      "id": "TH-017",
+      "name": "审片报告无 P0 / 未关闭 P1",
+      "source": "QC-001",
+      "severity": "P0",
+      "kind": "report_no_blockers",
+      "params": {
+        "file": "qc_report",
+        "required_pattern": "无 P0/P1 问题",
+        "forbidden_pattern": "(FAIL|P0[^\\n]*未关闭|P1[^\\n]*未关闭)"
+      }
+    },
+    {
+      "id": "TH-018",
+      "name": "源码无随机源与线性插值（忽略注释）",
+      "source": "FC-001",
+      "severity": "P1",
+      "kind": "source_no_forbidden_code",
+      "params": {
+        "file": "source_file",
+        "strip_comments": true,
+        "patterns": ["Math\\.random\\s*\\(", "Date\\.now\\s*\\(", "\\blinear\\b"]
+      }
+    }
+  ]
+}

@@ -1,0 +1,193 @@
+{
+  "schema": "qc-threshold-report/v1",
+  "generated": "2026-12-12T10:34:58.733Z",
+  "thresholds": "00_Overview/QC_THRESHOLDS.json",
+  "summary": {
+    "total": 18,
+    "passed": 18,
+    "failed": 0,
+    "status": "PASSED"
+  },
+  "results": [
+    {
+      "id": "TH-001",
+      "name": "帧数与规格一致",
+      "source": "TC-001",
+      "severity": "P0",
+      "status": "PASS",
+      "expected": 150,
+      "actual": 150,
+      "note": ""
+    },
+    {
+      "id": "TH-002",
+      "name": "渲染过程零控制台错误",
+      "source": "QC-001",
+      "severity": "P0",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0,
+      "note": "[]"
+    },
+    {
+      "id": "TH-003",
+      "name": "下落段逐帧位移单调加速",
+      "source": "AP-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "delta[i] >= delta[i-1]",
+      "actual": "first=0.000148 last=0.245721",
+      "note": ""
+    },
+    {
+      "id": "TH-004",
+      "name": "触地过冲幅度 3%-8%",
+      "source": "AP-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "[1.03, 1.08]",
+      "actual": 1.06,
+      "note": ""
+    },
+    {
+      "id": "TH-005",
+      "name": "附属压缩错帧 2 帧",
+      "source": "AP-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "2 ±0",
+      "actual": 2,
+      "note": "trigger=25 response=27"
+    },
+    {
+      "id": "TH-006",
+      "name": "S02 焦距恒定 50mm",
+      "source": "CINE-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": 50,
+      "actual": "50",
+      "note": ""
+    },
+    {
+      "id": "TH-007",
+      "name": "S02 机位距离 5m→2.6m",
+      "source": "CINE-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "5→2.6 ±0.01",
+      "actual": "5→2.6",
+      "note": ""
+    },
+    {
+      "id": "TH-008",
+      "name": "S02 起点主体占比 30%-35%",
+      "source": "CINE-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "[0.3, 0.35]",
+      "actual": 0.3296,
+      "note": ""
+    },
+    {
+      "id": "TH-009",
+      "name": "S02 终点主体占比 55%-65%",
+      "source": "CINE-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "[0.55, 0.65]",
+      "actual": 0.6459,
+      "note": ""
+    },
+    {
+      "id": "TH-010",
+      "name": "S03 近景焦距 ≥50mm",
+      "source": "CINE-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": ">= 50",
+      "actual": 85,
+      "note": ""
+    },
+    {
+      "id": "TH-011",
+      "name": "标题与背景灰度对比 ≥30%",
+      "source": "VD-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": ">= 30%",
+      "actual": "72.5%",
+      "note": "titleMax=212 bgMean=27"
+    },
+    {
+      "id": "TH-012",
+      "name": "暗部 ≥5% 亮度、亮部 ≤95% 亮度",
+      "source": "LMR-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "p5>=13, p95<=242",
+      "actual": "p5=25.1, p95=90.9",
+      "note": ""
+    },
+    {
+      "id": "TH-013",
+      "name": "同帧双渲染逐像素一致",
+      "source": "TA-001",
+      "severity": "P0",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0,
+      "note": ""
+    },
+    {
+      "id": "TH-014",
+      "name": "标题完全不透明停留 ≥24 帧",
+      "source": "MG-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": ">= 24",
+      "actual": 25,
+      "note": ""
+    },
+    {
+      "id": "TH-015",
+      "name": "标题入场 10f / 退场 6f 时序窗口",
+      "source": "MG-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "[{\"frame\":108,\"max\":0.01},{\"frame\":117,\"min\":0.99},{\"frame\":141,\"min\":0.99},{\"frame\":147,\"max\":0.01}]",
+      "actual": "all assertions met",
+      "note": ""
+    },
+    {
+      "id": "TH-016",
+      "name": "标题位移 ≤字高 30%",
+      "source": "MG-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "<= 0.3",
+      "actual": 0.1875,
+      "note": ""
+    },
+    {
+      "id": "TH-017",
+      "name": "审片报告无 P0 / 未关闭 P1",
+      "source": "QC-001",
+      "severity": "P0",
+      "status": "PASS",
+      "expected": "required=true, forbidden=false",
+      "actual": "required=true, forbidden=false",
+      "note": ""
+    },
+    {
+      "id": "TH-018",
+      "name": "源码无随机源与线性插值（忽略注释）",
+      "source": "FC-001",
+      "severity": "P1",
+      "status": "PASS",
+      "expected": "no forbidden patterns in executable code",
+      "actual": "none",
+      "note": ""
+    }
+  ]
+}

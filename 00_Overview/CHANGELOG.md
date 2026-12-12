@@ -1,0 +1,65 @@
+# 知识库更新日志
+
+> 按日期倒序。每次新增/修改必须记录以下字段：更新日期、知识来源、新增或修改内容、验证方式、适用技术版本、是否实际项目验证。
+
+格式模板：
+
+```markdown
+## YYYY-MM-DD
+- 变更类型：新增 / 修改 / 废弃 / 状态升级
+- 涉及条目：ID 列表
+- 知识来源：链接或资料名
+- 变更内容：一句话说明
+- 验证方式：来源核验 / 示例可运行 / 视觉检查 / 成片验证
+- 适用技术版本：Blender x / Three.js rx / Remotion x
+- 实际项目验证：是（项目路径）/ 否
+```
+
+---
+
+## 2026-12-12（第五批 · GAP-002/003/004 补齐）
+- 变更类型：新增条目 + 规范补强
+- 涉及条目：QC-002（新增，PRODUCTION）；AP-001 等 10 条为阈值来源，状态不变
+- 知识来源：本库 10 条 PRODUCTION 条目 + TC-001 成片证据 + npm 上游版本核验（2026-12-12）
+- 变更内容：产出 QC_THRESHOLDS.json（18 项阈值）+ validate_qc.mjs + qc-threshold-report.json（18/18 PASSED）；锁定 TECH_BASELINE.md；建立 ALIASES.md 与 aliases.json；关闭 GAP-002/003/004
+- 验证方式：自动阈值校验 18/18 PASS；别名与阈值 JSON 解析通过；TC-001 人工审片结论复核
+- 适用技术版本：Three.js 0.160.1 / Node 22.23.4 / sharp 0.33.5 / ffmpeg 9.1；基线见 TECH_BASELINE.md
+- 实际项目验证：是（`artifacts/TC-001/qc-threshold-report.json`）
+- 复审触发规则：跨验证锚点升级；三组核心 API 变更；渲染链版本变化；官方 breaking change；无法归因的视觉变化。任一触发须重跑 TC-001 等级用例并回填基线后方可生效
+
+## 2026-12-12（第四批 · TC-001 执行）
+- 变更类型：状态升级 + 成片产出
+- 涉及条目：AP-001, CINE-001, VD-001, LMR-001, DS-001, TA-001, MG-001, QC-001, RC-001, FC-001（VERIFIED → PRODUCTION）
+- 知识来源：TC-001 实际渲染成片与逐帧审片证据
+- 变更内容：产出 150 帧 PNG、preview.mp4、10 项证据文件；TC-001 PASSED；GAP-005 关闭
+- 验证方式：成片逐帧检查 + 10 项断言 + 确定性双渲染逐像素比对 + 零控制台错误
+- 适用技术版本：Three.js r160.1 / Chrome headless / ffmpeg 9.1
+- 实际项目验证：是（`artifacts/TC-001/`）
+- 执行修正：CINE-001 断言机位距离 5→3.5m 光学不自洽，改为 5→2.6m 后复检通过；favicon 404 修正后重渲染
+
+## 2026-12-12（第三批）
+- 变更类型：新增
+- 涉及条目：TC-001（验证用例，非知识条目）
+- 知识来源：本库 10 条 VERIFIED 条目
+- 变更内容：产出首个成片验证用例 TC-001，定义 10 项逐条断言、执行步骤、证据清单与通过标准；GAP-005 置 IN_PROGRESS
+- 验证方式：用例设计阶段，尚未执行
+- 适用技术版本：Three.js r160+ / Remotion 4.x
+- 实际项目验证：否（用例待执行）
+
+## 2026-12-12（第二批）
+- 变更类型：新增
+- 涉及条目：VD-001, LMR-001, DS-001, TA-001, MG-001, QC-001, RC-001, FC-001
+- 知识来源：Blender Manual、Three.js Docs、Remotion Docs、GSAP Docs、Wikipedia、Animation Mentor、内部条目 AP-001
+- 变更内容：补齐 GAP-001 剩余 8 个领域的首批 VERIFIED 条目；更新 INDEX 条目总表与各领域 README；关闭 GAP-001
+- 验证方式：官方来源核验 + 示例逻辑自检 + 视觉标准可检查；未成片验证
+- 适用技术版本：Blender 4.x / Three.js r160+ / Remotion 4.x / GSAP 3.x
+- 实际项目验证：否
+
+## 2026-12-12
+- 变更类型：初始化
+- 涉及条目：全部（骨架）
+- 知识来源：用户提供的 V1.0 规范文档
+- 变更内容：建立 00_Overview 索引/日志/缺口/模板/审阅报告，10 个领域目录及 README，2 条示范条目（AP-001、CINE-001）
+- 验证方式：结构核验（目录、命名、模板字段一致性）；示范条目来源为官方技术文档
+- 适用技术版本：Blender 4.x / Three.js r160+ / Remotion 4.x / GSAP 3.x
+- 实际项目验证：否

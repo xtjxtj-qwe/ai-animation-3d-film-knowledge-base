@@ -1,0 +1,71 @@
+{
+  "schema": "alias-index/v1",
+  "updated": "2026-12-12",
+  "note": "中文口语/术语 → 条目 ID。歧义词见 ambiguous。",
+  "entries": [
+    {
+      "id": "AP-001",
+      "aliases": ["动画原理", "时间间距", "Timing", "Spacing", "缓动", "速度曲线", "重力感", "重量感", "惯性", "挤压拉伸", "弹跳动画", "错帧", "过冲", "动作节奏", "运动僵硬"]
+    },
+    {
+      "id": "CINE-001",
+      "aliases": ["景别", "焦距", "镜头距离", "推近", "拉远", "广角", "长焦", "全景", "远景", "中景", "近景", "特写", "主体占比", "构图占比", "fov", "50mm"]
+    },
+    {
+      "id": "VD-001",
+      "aliases": ["视觉层级", "画面重点", "主焦点", "视线引导", "视觉引导", "色彩搭配", "60/30/10", "对比度", "缩略图测试", "灰度测试", "视觉设计"]
+    },
+    {
+      "id": "LMR-001",
+      "aliases": ["灯光", "布光", "三点布光", "主光", "补光", "轮廓光", "明暗比", "光比", "材质", "PBR", "渲染", "直方图", "暗部", "亮部"]
+    },
+    {
+      "id": "DS-001",
+      "aliases": ["分镜", "导演", "叙事", "越轴", "轴线", "180 度线", "180度线", "空间连续性", "视线匹配", "出画入画", "场面调度", "镜头衔接"]
+    },
+    {
+      "id": "TA-001",
+      "aliases": ["程序化动画", "时间基准", "帧驱动", "确定性渲染", "随机种子", "seeded RNG", "Blender Python", "Three.js 动画", "GLSL", "Shader", "粒子"]
+    },
+    {
+      "id": "MG-001",
+      "aliases": ["文字动画", "字幕动画", "标题节奏", "Remotion 动画", "动态图形", "转场", "声音同步", "停留帧数", "入场退场"]
+    },
+    {
+      "id": "QC-001",
+      "aliases": ["审片", "质检", "质量检查", "逐帧检查", "返修", "验收", "交付检查", "P0", "P1", "五遍检查"]
+    },
+    {
+      "id": "QC-002",
+      "aliases": ["量化验收", "阈值", "机器检查", "自动校验", "检查脚本", "指标清单", "容差"]
+    },
+    {
+      "id": "RC-001",
+      "aliases": ["参考案例", "作品拆解", "镜头拆解", "拉片", "视觉参考", "官方样例"]
+    },
+    {
+      "id": "FC-001",
+      "aliases": ["失败案例", "运动僵硬", "线性插值", "机械感", "踩坑", "问题复盘", "防复发"]
+    }
+  ],
+  "resources": [
+    { "aliases": ["版本基线", "锁定版本", "升级规则", "API 变更"], "path": "00_Overview/TECH_BASELINE.md" },
+    { "aliases": ["测试用例", "成片验证", "TC-001"], "path": "00_Overview/TC-001_First_Production_Validation.md" },
+    { "aliases": ["缺口", "待办", "GAP"], "path": "00_Overview/GAPS.md" },
+    { "aliases": ["更新日志", "变更记录"], "path": "00_Overview/CHANGELOG.md" },
+    { "aliases": ["别名", "自然语言检索"], "path": "00_Overview/ALIASES.md" },
+    { "aliases": ["阈值清单", "校验脚本"], "path": "00_Overview/QC_THRESHOLDS.json" },
+    { "aliases": ["成片", "预览视频"], "path": "artifacts/TC-001/preview.mp4" }
+  ],
+  "ambiguous": [
+    { "term": "镜头太僵硬", "primary": "AP-001", "secondary": ["CINE-001", "FC-001"] },
+    { "term": "画面不聚焦", "primary": "VD-001", "secondary": ["CINE-001"] },
+    { "term": "太暗/太亮", "primary": "LMR-001", "secondary": ["VD-001"] },
+    { "term": "方向乱了", "primary": "DS-001", "secondary": ["CINE-001"] },
+    { "term": "渲染不稳定/每次不一样", "primary": "TA-001", "secondary": ["QC-002"] },
+    { "term": "字幕读不完", "primary": "MG-001", "secondary": ["AP-001"] },
+    { "term": "检查不过", "primary": "QC-001", "secondary": ["QC-002"] },
+    { "term": "动作机械", "primary": "FC-001", "secondary": ["AP-001"] },
+    { "term": "运动僵硬", "primary": "FC-001", "secondary": ["AP-001"] }
+  ]
+}
