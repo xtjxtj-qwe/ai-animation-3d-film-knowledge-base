@@ -1,6 +1,7 @@
 # 项目长期记忆 · AI 代码动画与 3D 影视制作知识库
 
 - 工作区：`G:/mywork/AI/Project/AI代码动画与3D影视制作知识库`
+- GitHub 仓库：`https://github.com/xtjxtj-qwe/ai-animation-3d-film-knowledge-base`（public，分支 `main`；`node_modules/` 已忽略，锁文件与成片证据已提交）
 - 主规范：`AI 代码动画与 3D 影视制作知识库.md` V1.0（用户提供，不修改）
 - 知识库入口：`00_Overview/INDEX.md`（任何动画任务先读此文件）
 - 更新日志：`00_Overview/CHANGELOG.md`
