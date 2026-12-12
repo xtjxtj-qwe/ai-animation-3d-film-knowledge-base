@@ -1,16 +1,48 @@
 ---
-id: QC-002
-title: 量化视觉验收阈值清单
-domain: 08_Quality_Control
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - 本库 PRODUCTION 条目 AP-001 / CINE-001 / VD-001 / LMR-001 / MG-001 / TA-001 / FC-001
-  - artifacts/TC-001/ 成片与证据（TC-001 PASSED）
-verification: 18/18 项阈值由 validate_qc.mjs 在 TC-001 成片上自动校验通过
-tech_version: "Three.js 0.160.1 / Node 22.23.4 / sharp 0.33.5 / ffmpeg 9.1"
+id: "QC-002"
+title: "量化视觉验收阈值清单"
+category: "08_Quality_Control"
+status: "LIMITED_PRODUCTION"
+evidence_level: "E3"
 project_validated: true
-related: [QC-001, AP-001, CINE-001, VD-001, LMR-001, MG-001, TA-001, FC-001]
+verification_scope: 
+  - "已验证：21 项阈值在 TC-001 单一项目上自动执行通过（7 硬性 / 6 原则 / 8 项目参数）。"
+  - "未验证：跨项目阈值普适性；V1.1 起参数类规则须按项目声明。"
+applicable_tools: 
+  - "Node 22.x"
+  - "sharp 0.33.x"
+  - "原始 PNG 帧序列"
+applicable_scenarios: 
+  - "单项目自动自检"
+  - "量化证据生成"
+principles: 
+  - "HARD_CONSTRAINT 阻断交付；原则与参数需解释或按项目配置。"
+exceptions: 
+  - "项目级参数不得视为行业统一标准。"
+implementation_methods: 
+  - "从 QC_THRESHOLDS.json 读取规则。"
+  - "运行 validate_qc.mjs。"
+acceptance_criteria: 
+  - "HARD_CONSTRAINT 全通过。"
+  - "偏离原则有书面理由。"
+common_failures: 
+  - "为过检改阈值。"
+  - "把项目参数当通用定律。"
+source: 
+  - "本库 PRODUCTION→LIMITED_PRODUCTION 条目（V1.1 复核后）"
+  - "artifacts/TC-001/qc-threshold-report.json"
+last_reviewed: "2026-12-12"
+verification: "21/21 PASSED（TC-001），仅证明脚本在单一项目可执行"
+tech_version: "Three.js 0.160.1 / Node 22.23.4 / sharp 0.33.5"
+related: 
+  - "QC-001"
+  - "AP-001"
+  - "CINE-001"
+  - "VD-001"
+  - "LMR-001"
+  - "MG-001"
+  - "TA-001"
+  - "FC-001"
 supersedes: null
 ---
 
@@ -48,29 +80,36 @@ supersedes: null
 
 ## 视觉效果标准
 
-当前锁定 18 项检查（TC-001 实测值）：
+V1.1 将规则分为三类，禁止把项目参数伪装成行业定律：
 
-| ID | 检查 | 阈值 | TC-001 实测 | 来源 |
-|----|------|------|-------------|------|
-| TH-001 | 帧数 | =150 | 150 | TC-001 |
-| TH-002 | 控制台错误 | =0 | 0 | QC-001 |
-| TH-003 | 下落段位移 | 逐帧增量单调不减 | 0.000148→0.245721 | AP-001 |
-| TH-004 | 触地过冲 | 1.03-1.08 | 1.06 | AP-001 |
-| TH-005 | 附属错帧 | 2±0 帧 | 2 | AP-001 |
-| TH-006 | S02 焦距 | 50mm ±0.01 | 50 | CINE-001 |
-| TH-007 | S02 机位 | 5→2.6m ±0.01 | 5→2.6 | CINE-001 |
-| TH-008/009 | 主体占比 | 0.30-0.35 → 0.55-0.65 | 0.3296 → 0.6459 | CINE-001 |
-| TH-010 | 近景焦距 | ≥50mm | 85 | CINE-001 |
-| TH-011 | 标题灰度对比 | ≥30% | 72.5% | VD-001 |
-| TH-012 | 明暗范围 | p5≥13, p95≤242 | 25.1 / 90.9 | LMR-001 |
-| TH-013 | 双渲染一致 | 像素差=0 | 0 | TA-001 |
-| TH-014 | 标题停留 | ≥24 帧 | 25 | MG-001 |
-| TH-015 | 入场/退场窗口 | f108≤0.01, f117≥0.99, f141≥0.99, f147≤0.01 | 全通过 | MG-001 |
-| TH-016 | 标题位移 | ≤字高 30% | 18.75% | MG-001 |
-| TH-017 | 审片阻塞项 | 无 P0 / 未关闭 P1 | 通过 | QC-001 |
-| TH-018 | 禁用代码模式 | 可执行代码无随机源/linear | 通过 | FC-001 |
+- **HARD_CONSTRAINT**（7 项）：真正不可违反，失败即阻断交付。
+- **PROFESSIONAL_PRINCIPLE**（6 项）：专业原则，允许偏离但必须在方案中写明理由并接受人工审查。
+- **PROJECT_PARAMETER**（8 项）：项目级参数，必须在项目方案中声明适用范围；换项目即重设。
 
-> 阈值文件与脚本是唯一执行依据；本表仅供快速查阅，不一致时以 JSON 为准。
+| ID | 检查 | 阈值 | TC-001 实测 | 类别 | 来源 |
+|----|------|------|-------------|------|------|
+| TH-001 | 帧数与规格一致 | =150 | 150 | HARD | TC-001 |
+| TH-002 | 控制台错误 | =0 | 0 | HARD | QC-001 |
+| TH-003 | 下落段位移 | 逐帧增量单调不减 | 0.000148→0.245721 | PRINCIPLE | AP-001 |
+| TH-004 | 触地过冲 | 1.03-1.08（项目参数） | 1.06 | PARAM | AP-001 |
+| TH-005 | 附属错帧 | 2±0 帧（项目参数） | 2 | PARAM | AP-001 |
+| TH-006 | S02 焦距 | 50mm ±0.01（项目参数） | 50 | PARAM | CINE-001 |
+| TH-007 | S02 机位 | 5→2.6m ±0.01（项目参数） | 5→2.6 | PARAM | CINE-001 |
+| TH-008/009 | 主体占比 | 0.30-0.35 → 0.55-0.65（项目参数） | 0.3296 → 0.6459 | PARAM | CINE-001 |
+| TH-010 | 近景焦距 | ≥50mm | 85 | PRINCIPLE | CINE-001 |
+| TH-011 | 标题灰度对比 | ≥30% | 72.5% | PRINCIPLE | VD-001 |
+| TH-012 | 明暗范围 | p5≥13, p95≤242 | 25.1 / 90.9 | PRINCIPLE | LMR-001 |
+| TH-013 | 双渲染一致 | 像素差=0 | 0 | HARD | TA-001 |
+| TH-014 | 标题停留 | ≥24 帧（项目参数） | 25 | PARAM | MG-001 |
+| TH-015 | 入场/退场窗口 | f108≤0.01, f117/f141≥0.99, f147≤0.01（项目参数） | 全通过 | PARAM | MG-001 |
+| TH-016 | 标题位移 | ≤字高 30% | 18.75% | PRINCIPLE | MG-001 |
+| TH-017 | 审片阻塞项 | 无 P0 / 未关闭 P1 | 通过 | HARD | QC-001 |
+| TH-018 | 禁用代码模式 | 有机运动不得全程 linear；机械/UI 可例外并说明 | 通过 | PRINCIPLE | FC-001 |
+| TH-019 | 帧序列完整 | frame-0000…0149 全存在 | missing=0 | HARD | QC-001 |
+| TH-020 | 无非预期黑帧 | 平均亮度 ≥8 | 49.26 | HARD | QC-001 |
+| TH-021 | 无未设计位置跳变 | 相邻帧 |Δ| ≤0.5 | 0.2776 | HARD | DS-001 |
+
+> 阈值文件与脚本是唯一执行依据；本表仅供快速查阅。非 HARD 项失败时脚本报 `REVIEW` 而非阻断，Agent 必须给出偏离理由。
 
 ## 技术实现方法
 
@@ -93,7 +132,7 @@ node src/validate_qc.mjs
 
 ## 优秀参考案例
 
-- TC-001 首次执行（18/18 自动检查通过）：`artifacts/TC-001/qc-threshold-report.json`
+- TC-001 V1.1 执行（21/21 自动检查通过，含 7 项硬性约束）：`artifacts/TC-001/qc-threshold-report.json`
 - 人工审片对照：`artifacts/TC-001/qc-report.md`
 
 ## 常见错误
@@ -133,4 +172,6 @@ node src/validate_qc.mjs
 ---
 
 ## 更新记录
-- 2026-12-12：创建；18/18 项阈值经 TC-001 成片自动校验通过，状态 PRODUCTION（报告：`artifacts/TC-001/qc-threshold-report.json`）。
+- 2026-12-12（V1.0）：创建；18/18 项阈值经 TC-001 成片自动校验通过，状态 PRODUCTION（后经 V1.1 复核降级）。
+- 2026-12-12（V1.1）：按状态体系降为 LIMITED_PRODUCTION；规则分为 7 硬性 / 6 原则 / 8 项目参数，新增 3 项硬性约束，21/21 通过；状态与证据边界见 `00_Overview/STATUS_SYSTEM.md`。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 LIMITED_PRODUCTION（E3）。

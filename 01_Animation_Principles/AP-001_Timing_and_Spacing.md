@@ -1,17 +1,45 @@
 ---
-id: AP-001
-title: Timing 与 Spacing
-domain: 01_Animation_Principles
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - https://studio.blender.org/training/
-  - https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html
-  - https://www.animationmentor.com/news/the-12-principles-of-animation-by-andreas-degaetano/
-verification: 官方来源交叉核验；参数示例逻辑自检；视觉标准可量化检查。尚未实际成片验证。
-tech_version: "Blender 4.x / Three.js r160+ / Remotion 4.x / GSAP 3.x"
+id: "AP-001"
+title: "Timing 与 Spacing"
+category: "01_Animation_Principles"
+status: "LIMITED_PRODUCTION"
+evidence_level: "E3"
 project_validated: true
-related: [CINE-001]
+verification_scope: 
+  - "已验证：TC-001 单球体下落段 0-24f 位移单调、过冲 6%、附属延迟 2 帧。"
+  - "未验证：角色表演、复杂运动链、长片连续性与电影级重量感。"
+applicable_tools: 
+  - "Blender 4.x（范围未验证）"
+  - "Three.js 0.160.1"
+  - "GSAP 3.x（范围未验证）"
+applicable_scenarios: 
+  - "程序化简单物体动画"
+  - "短时长弹跳/强调动作"
+principles: 
+  - "Timing 决定动作时长，Spacing 决定逐帧移动量。"
+  - "有机运动需缓动区与错帧。"
+exceptions: 
+  - "风格化定格动画可刻意匀速，须在方案说明中写明创作意图。"
+implementation_methods: 
+  - "先输出 beat 表与逐段帧数。"
+  - "再调缓动曲线并检查中间帧位移表。"
+acceptance_criteria: 
+  - "中间帧位移单调变化。"
+  - "过冲与错帧在方案声明范围内。"
+common_failures: 
+  - "全程线性插值导致僵硬（见 FC-001）。"
+  - "关键姿态停留不足导致不可读。"
+source: 
+  - "https://studio.blender.org/training/"
+  - "https://docs.blender.org/manual/en/latest/animation/keyframes/introduction.html"
+  - "https://www.animationmentor.com/news/the-12-principles-of-animation-by-andreas-degaetano/"
+last_reviewed: "2026-12-12"
+verification: "TC-001 成片 + motion-table.csv + qc-threshold-report.json（TH-003~005）"
+tech_version: "Three.js 0.160.1 / Node 22.23.4"
+related: 
+  - "CINE-001"
+  - "FC-001"
+  - "QC-002"
 supersedes: null
 ---
 
@@ -173,5 +201,6 @@ const rotation = interpolate(frame, [2, 14], [0, 18], {
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（来源交叉核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（来源交叉核验，仅来源核验）。
 - 2026-12-12：TC-001 成片验证通过，升级 PRODUCTION（项目路径：`artifacts/TC-001/`）。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 LIMITED_PRODUCTION（E3）。

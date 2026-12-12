@@ -1,16 +1,43 @@
 ---
-id: VD-001
-title: 视觉层级与视觉引导
-domain: 03_Visual_Design
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - https://en.wikipedia.org/wiki/Visual_hierarchy
-  - https://www.remotion.dev/docs/
-verification: 来源核验 + 示例逻辑自检 + 视觉标准可检查；未成片验证。
-tech_version: "Blender 4.x / Three.js r160+ / Remotion 4.x"
+id: "VD-001"
+title: "视觉层级与视觉引导"
+category: "03_Visual_Design"
+status: "LIMITED_PRODUCTION"
+evidence_level: "E3"
 project_validated: true
-related: [CINE-001, DS-001]
+verification_scope: 
+  - "已验证：TC-001 第 130 帧标题与背景灰度对比 72.5%、缩略图可读性。"
+  - "未验证：复杂场景多主体层级、品牌色彩系统。"
+applicable_tools: 
+  - "Three.js 0.160.1 + HTML overlay"
+  - "Remotion 4.x（范围未验证）"
+applicable_scenarios: 
+  - "单主焦点标题画面"
+  - "简单图形层级设计"
+principles: 
+  - "视线首先落到对比最强区域。"
+  - "主焦点唯一。"
+exceptions: 
+  - "多焦点叙事画面允许多个高对比区，但需说明阅读顺序。"
+implementation_methods: 
+  - "灰度测试 → 缩略图测试 → 主焦点定位。"
+acceptance_criteria: 
+  - "灰度图主焦点可辨。"
+  - "标题对比度满足方案声明阈值。"
+common_failures: 
+  - "多个高对比区竞争视线。"
+  - "强调色大面积滥用。"
+source: 
+  - "https://en.wikipedia.org/wiki/Visual_hierarchy"
+  - "https://www.remotion.dev/docs/"
+last_reviewed: "2026-12-12"
+verification: "TC-001 frame-0130-gray.png + qc-threshold-report.json（TH-011）"
+tech_version: "Three.js 0.160.1"
+related: 
+  - "CINE-001"
+  - "DS-001"
+  - "MG-001"
+  - "QC-002"
 supersedes: null
 ---
 
@@ -122,5 +149,6 @@ const HIERARCHY = {
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（来源核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（来源核验，仅来源核验）。
 - 2026-12-12：TC-001 成片验证通过，升级 PRODUCTION（项目路径：`artifacts/TC-001/`）。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 LIMITED_PRODUCTION（E3）。

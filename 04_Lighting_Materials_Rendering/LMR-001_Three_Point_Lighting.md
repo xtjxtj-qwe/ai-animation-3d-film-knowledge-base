@@ -1,16 +1,42 @@
 ---
-id: LMR-001
-title: 三点布光
-domain: 04_Lighting_Materials_Rendering
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - https://docs.blender.org/manual/en/latest/render/lights/index.html
-  - https://threejs.org/docs/#api/en/lights/Light
-verification: 官方手册交叉核验 + 参数示例逻辑自检；未成片验证。
-tech_version: "Blender 4.x / Three.js r160+"
+id: "LMR-001"
+title: "三点布光"
+category: "04_Lighting_Materials_Rendering"
+status: "LIMITED_PRODUCTION"
+evidence_level: "E3"
 project_validated: true
-related: [VD-001, CINE-001]
+verification_scope: 
+  - "已验证：TC-001 单球体三点布光与亮度分位数 p5=25.1/p95=90.9。"
+  - "未验证：电影级材质、复杂场景光比、色彩科学链路。"
+applicable_tools: 
+  - "Three.js 0.160.1 lights"
+  - "Blender 4.x（范围未验证）"
+applicable_scenarios: 
+  - "单主体棚拍式布光"
+  - "基础明暗分离"
+principles: 
+  - "主光造型、补光控比、轮廓光分离主体。"
+exceptions: 
+  - "高调/低调风格可突破 5%-95% 范围，须写明风格目标。"
+implementation_methods: 
+  - "先定情绪目标与光比。"
+  - "再用直方图核对暗部与亮部。"
+acceptance_criteria: 
+  - "光比符合方案目标。"
+  - "无死黑与过曝溢出。"
+common_failures: 
+  - "补光投影造成双重阴影。"
+  - "环境光过强抹平层次。"
+source: 
+  - "https://docs.blender.org/manual/en/latest/render/lights/index.html"
+  - "https://threejs.org/docs/#api/en/lights/Light"
+last_reviewed: "2026-12-12"
+verification: "TC-001 lighting-log.md + qc-threshold-report.json（TH-012）"
+tech_version: "Three.js 0.160.1"
+related: 
+  - "VD-001"
+  - "CINE-001"
+  - "QC-002"
 supersedes: null
 ---
 
@@ -137,5 +163,6 @@ scene.add(key, fill, rim, ambient);
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（来源核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（来源核验，仅来源核验）。
 - 2026-12-12：TC-001 成片验证通过，升级 PRODUCTION（项目路径：`artifacts/TC-001/`）。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 LIMITED_PRODUCTION（E3）。

@@ -1,7 +1,7 @@
 {
-  "schema": "qc-thresholds/v1",
+  "schema": "qc-thresholds/v1.1",
   "updated": "2026-12-12",
-  "purpose": "机器可检查的视觉验收阈值清单；由 PRODUCTION 条目与 TC-001 成片证据校准",
+  "purpose": "V1.1：规则按 HARD_CONSTRAINT / PROFESSIONAL_PRINCIPLE / PROJECT_PARAMETER 分类；参数类规则不得视为行业统一标准",
   "source_entries": [
     "AP-001",
     "CINE-001",
@@ -31,7 +31,14 @@
       "source": "TC-001",
       "severity": "P0",
       "kind": "frame_count",
-      "params": { "expected": 150 }
+      "params": {
+        "expected": 150
+      },
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有交付项目",
+      "exceptions": "无；除非项目规格明确声明豁免",
+      "acceptance": "自动化必须通过"
     },
     {
       "id": "TH-002",
@@ -39,7 +46,12 @@
       "source": "QC-001",
       "severity": "P0",
       "kind": "console_errors_zero",
-      "params": {}
+      "params": {},
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有交付项目",
+      "exceptions": "无；除非项目规格明确声明豁免",
+      "acceptance": "自动化必须通过"
     },
     {
       "id": "TH-003",
@@ -47,7 +59,19 @@
       "source": "AP-001",
       "severity": "P1",
       "kind": "delta_monotonic_increasing",
-      "params": { "shot": "S01", "from": 0, "to": 24, "field": "ballY", "direction": "down", "epsilon": 0.000001 }
+      "params": {
+        "shot": "S01",
+        "from": 0,
+        "to": 24,
+        "field": "ballY",
+        "direction": "down",
+        "epsilon": 0.000001
+      },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "有机运动",
+      "exceptions": "机械运动、定格风格可匀速，须写明创作意图",
+      "acceptance": "自动化提供证据，人工审查可解释偏离：中间帧位移分布与创作意图一致"
     },
     {
       "id": "TH-004",
@@ -55,7 +79,17 @@
       "source": "AP-001",
       "severity": "P1",
       "kind": "metric_extreme_range",
-      "params": { "field": "squashY", "mode": "max", "min": 1.03, "max": 1.08 }
+      "params": {
+        "field": "squashY",
+        "mode": "max",
+        "min": 1.03,
+        "max": 1.08
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 弹跳动作",
+      "exceptions": "风格化夸张可超出区间，须在项目参数表声明",
+      "acceptance": "按项目方案配置后自动检查：过冲值落在项目声明区间"
     },
     {
       "id": "TH-005",
@@ -64,11 +98,24 @@
       "severity": "P1",
       "kind": "event_lag",
       "params": {
-        "trigger": { "field": "squashY", "op": "lt", "value": 0.9 },
-        "response": { "field": "shadowScale", "op": "gt", "value": 1.0 },
+        "trigger": {
+          "field": "squashY",
+          "op": "lt",
+          "value": 0.9
+        },
+        "response": {
+          "field": "shadowScale",
+          "op": "gt",
+          "value": 1
+        },
         "expected": 2,
         "tolerance": 0
-      }
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 附属冲击环",
+      "exceptions": "附属物数量或材质不同可调整延迟，须记录",
+      "acceptance": "按项目方案配置后自动检查：延迟帧数等于项目声明值"
     },
     {
       "id": "TH-006",
@@ -76,7 +123,16 @@
       "source": "CINE-001",
       "severity": "P1",
       "kind": "focal_constant",
-      "params": { "shot": "S02", "expected": 50, "tolerance": 0.01 }
+      "params": {
+        "shot": "S02",
+        "expected": 50,
+        "tolerance": 0.01
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 S02 单镜头",
+      "exceptions": "创作性变形不在此检查范围",
+      "acceptance": "按项目方案配置后自动检查：焦距等于项目分镜表"
     },
     {
       "id": "TH-007",
@@ -84,7 +140,17 @@
       "source": "CINE-001",
       "severity": "P1",
       "kind": "camera_dolly",
-      "params": { "shot": "S02", "start": 5, "end": 2.6, "tolerance": 0.01 }
+      "params": {
+        "shot": "S02",
+        "start": 5,
+        "end": 2.6,
+        "tolerance": 0.01
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 S02 单镜头",
+      "exceptions": "变焦镜头需另行声明",
+      "acceptance": "按项目方案配置后自动检查：机位距离符合分镜表"
     },
     {
       "id": "TH-008",
@@ -92,7 +158,17 @@
       "source": "CINE-001",
       "severity": "P1",
       "kind": "subject_ratio",
-      "params": { "shot": "S02", "position": "first", "min": 0.30, "max": 0.35 }
+      "params": {
+        "shot": "S02",
+        "position": "first",
+        "min": 0.3,
+        "max": 0.35
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 S02 起点景别",
+      "exceptions": "其他景别需按分镜目标重设区间",
+      "acceptance": "按项目方案配置后自动检查：占比落在项目景别目标区间"
     },
     {
       "id": "TH-009",
@@ -100,7 +176,17 @@
       "source": "CINE-001",
       "severity": "P1",
       "kind": "subject_ratio",
-      "params": { "shot": "S02", "position": "last", "min": 0.55, "max": 0.65 }
+      "params": {
+        "shot": "S02",
+        "position": "last",
+        "min": 0.55,
+        "max": 0.65
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 S02 终点景别",
+      "exceptions": "其他景别需按分镜目标重设区间",
+      "acceptance": "按项目方案配置后自动检查：占比落在项目景别目标区间"
     },
     {
       "id": "TH-010",
@@ -108,7 +194,16 @@
       "source": "CINE-001",
       "severity": "P1",
       "kind": "metric_min",
-      "params": { "shot": "S03", "field": "focal", "min": 50 }
+      "params": {
+        "shot": "S03",
+        "field": "focal",
+        "min": 50
+      },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "人物近景",
+      "exceptions": "风格化变形宽银幕等可例外，须注明",
+      "acceptance": "自动化提供证据，人工审查可解释偏离：焦距选择与叙事目的一致"
     },
     {
       "id": "TH-011",
@@ -118,10 +213,25 @@
       "kind": "image_contrast",
       "params": {
         "image": "gray_frame",
-        "title_region": { "x": 280, "y": 190, "w": 720, "h": 120 },
-        "background_region": { "x": 0, "y": 20, "w": 300, "h": 120 },
+        "title_region": {
+          "x": 280,
+          "y": 190,
+          "w": 720,
+          "h": 120
+        },
+        "background_region": {
+          "x": 0,
+          "y": 20,
+          "w": 300,
+          "h": 120
+        },
         "min_delta_percent": 30
-      }
+      },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "单主焦点标题画面",
+      "exceptions": "多焦点画面须说明阅读顺序",
+      "acceptance": "自动化提供证据，人工审查可解释偏离：灰度图主焦点可辨"
     },
     {
       "id": "TH-012",
@@ -129,7 +239,16 @@
       "source": "LMR-001",
       "severity": "P1",
       "kind": "luma_percentiles",
-      "params": { "image": "luma_frame", "p5_min": 13, "p95_max": 242 }
+      "params": {
+        "image": "luma_frame",
+        "p5_min": 13,
+        "p95_max": 242
+      },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "常规曝光风格",
+      "exceptions": "高调/低调风格可突破区间，须写明风格目标",
+      "acceptance": "自动化提供证据，人工审查可解释偏离：直方图符合风格目标"
     },
     {
       "id": "TH-013",
@@ -137,7 +256,14 @@
       "source": "TA-001",
       "severity": "P0",
       "kind": "pixel_identical",
-      "params": { "pair": "determinism_pair" }
+      "params": {
+        "pair": "determinism_pair"
+      },
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有交付项目",
+      "exceptions": "无；除非项目规格明确声明豁免",
+      "acceptance": "自动化必须通过"
     },
     {
       "id": "TH-014",
@@ -145,7 +271,16 @@
       "source": "MG-001",
       "severity": "P1",
       "kind": "opacity_plateau",
-      "params": { "shot": "S03", "threshold": 1, "min_frames": 24 }
+      "params": {
+        "shot": "S03",
+        "threshold": 1,
+        "min_frames": 24
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 7 字标题",
+      "exceptions": "多语言/长段落按阅读测试重设",
+      "acceptance": "按项目方案配置后自动检查：停留帧数符合项目文案表"
     },
     {
       "id": "TH-015",
@@ -156,12 +291,29 @@
       "params": {
         "field": "titleOpacity",
         "assertions": [
-          { "frame": 108, "max": 0.01 },
-          { "frame": 117, "min": 0.99 },
-          { "frame": 141, "min": 0.99 },
-          { "frame": 147, "max": 0.01 }
+          {
+            "frame": 108,
+            "max": 0.01
+          },
+          {
+            "frame": 117,
+            "min": 0.99
+          },
+          {
+            "frame": 141,
+            "min": 0.99
+          },
+          {
+            "frame": 147,
+            "max": 0.01
+          }
         ]
-      }
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 标题时序",
+      "exceptions": "强节奏音乐可调整，须记录理由",
+      "acceptance": "按项目方案配置后自动检查：入场/退场符合项目常量表"
     },
     {
       "id": "TH-016",
@@ -169,7 +321,16 @@
       "source": "MG-001",
       "severity": "P1",
       "kind": "metric_max_ratio",
-      "params": { "field": "titleY", "glyph_height_px": 96, "max_ratio": 0.30 }
+      "params": {
+        "field": "titleY",
+        "glyph_height_px": 96,
+        "max_ratio": 0.3
+      },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "阅读型文字动画",
+      "exceptions": "装饰性文字可加大运动，须做可读性测试",
+      "acceptance": "自动化提供证据，人工审查可解释偏离：暂停帧可读"
     },
     {
       "id": "TH-017",
@@ -181,7 +342,12 @@
         "file": "qc_report",
         "required_pattern": "无 P0/P1 问题",
         "forbidden_pattern": "(FAIL|P0[^\\n]*未关闭|P1[^\\n]*未关闭)"
-      }
+      },
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有交付项目",
+      "exceptions": "无；除非项目规格明确声明豁免",
+      "acceptance": "自动化必须通过"
     },
     {
       "id": "TH-018",
@@ -192,8 +358,74 @@
       "params": {
         "file": "source_file",
         "strip_comments": true,
-        "patterns": ["Math\\.random\\s*\\(", "Date\\.now\\s*\\(", "\\blinear\\b"]
+        "patterns": [
+          "Math\\.random\\s*\\(",
+          "Date\\.now\\s*\\(",
+          "\\blinear\\b"
+        ]
+      },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "有机运动",
+      "exceptions": "机械运动、UI 线性位移、定格风格允许线性，须记录理由",
+      "acceptance": "自动化提供证据，人工审查可解释偏离：无机运动意图时不得全程线性"
+    },
+    {
+      "id": "TH-019",
+      "name": "帧序列完整无缺帧",
+      "source": "QC-001",
+      "severity": "P0",
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有交付项目",
+      "exceptions": "仅项目规格明确声明的非连续区间可豁免",
+      "acceptance": "自动化必须通过",
+      "kind": "frame_files_complete",
+      "params": {
+        "dir": "artifacts/TC-001/frames",
+        "prefix": "frame-",
+        "from": 0,
+        "to": 149,
+        "extension": ".png"
+      }
+    },
+    {
+      "id": "TH-020",
+      "name": "无非预期黑帧",
+      "source": "QC-001",
+      "severity": "P0",
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有交付项目",
+      "exceptions": "有意黑场须在项目方案中逐帧声明",
+      "acceptance": "自动化必须通过",
+      "kind": "no_black_frames",
+      "params": {
+        "dir": "artifacts/TC-001/frames",
+        "pattern": "^frame-\\d{4}\\.png$",
+        "min_mean": 8
+      }
+    },
+    {
+      "id": "TH-021",
+      "name": "无未设计空间位置跳变",
+      "source": "DS-001",
+      "severity": "P0",
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有含可追踪主体的镜头",
+      "exceptions": "硬切镜头须在分镜中声明为设计跳变",
+      "acceptance": "自动化必须通过",
+      "kind": "max_frame_delta",
+      "params": {
+        "field": "ballY",
+        "max_delta": 0.5
       }
     }
-  ]
+  ],
+  "classification": {
+    "HARD_CONSTRAINT": "不可违反；失败即阻断交付",
+    "PROFESSIONAL_PRINCIPLE": "专业原则；允许偏离但必须写明理由并接受人工审查",
+    "PROJECT_PARAMETER": "项目级参数；必须在项目方案中声明适用范围"
+  }
 }

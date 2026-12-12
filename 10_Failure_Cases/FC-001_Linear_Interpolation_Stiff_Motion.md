@@ -1,17 +1,41 @@
 ---
-id: FC-001
-title: 全程线性插值导致运动僵硬
-domain: 10_Failure_Cases
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - internal: AP-001_Timing_and_Spacing
-  - https://www.animationmentor.com/news/the-12-principles-of-animation-by-andreas-degaetano/
-verification: 对照 AP-001 视觉标准核验 + 失败模式逻辑自检；未成片验证。
-tech_version: "Blender 4.x / Three.js r160+ / Remotion 4.x / GSAP 3.x"
-project_validated: true
-related: [AP-001, QC-001]
-severity: P1
+id: "FC-001"
+title: "全程线性插值导致运动僵硬"
+category: "10_Failure_Cases"
+status: "VERIFIED"
+evidence_level: "E2"
+project_validated: false
+verification_scope: 
+  - "已验证：对照 AP-001 与 TC-001 源码检查。"
+  - "未验证：真实生产返修闭环。"
+applicable_tools: 
+  - "Blender 4.x（范围未验证）"
+  - "Three.js 0.160.1"
+  - "GSAP 3.x（范围未验证）"
+applicable_scenarios: 
+  - "有机运动僵硬问题排查"
+principles: 
+  - "有机运动通常需要缓动与错帧。"
+exceptions: 
+  - "机械运动、定格风格、UI 线性位移可故意使用线性。"
+implementation_methods: 
+  - "现象→根因→修正→验证→防复发。"
+acceptance_criteria: 
+  - "修正后逐帧位移不再是全程匀速。"
+common_failures: 
+  - "把线性插值用于所有动作。"
+  - "修复后不复检。"
+source: 
+  - "internal: AP-001_Timing_and_Spacing"
+  - "https://www.animationmentor.com/news/the-12-principles-of-animation-by-andreas-degaetano/"
+last_reviewed: "2026-12-12"
+verification: "逻辑核验；未做生产返修验证"
+tech_version: "通用"
+related: 
+  - "AP-001"
+  - "QC-001"
+supersedes: null
+severity: "P1"
 ---
 
 # 全程线性插值导致运动僵硬
@@ -70,5 +94,6 @@ severity: P1
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（对照 AP-001 核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（对照 AP-001 核验，仅来源核验）。
 - 2026-12-12：TC-001 验证未复现本失败模式，升级 PRODUCTION（报告：`artifacts/TC-001/qc-report.md`）。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 VERIFIED（E2）。

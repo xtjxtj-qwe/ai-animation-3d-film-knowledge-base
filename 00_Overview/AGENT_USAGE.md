@@ -1,0 +1,62 @@
+# Agent 知识使用规范（V1.1）
+
+> 知识库不是让 Agent 机械照抄规则，而是让 Agent 具备专业判断能力。先理解创作目的，再选择规则与技术路线。
+
+## 1. 十步工作流
+
+1. **识别任务**：项目类型（短片/广告/交互/教学）、目标视觉风格、交付规格。
+2. **判断领域**：从 `INDEX.md` 领域表选 1-4 个相关领域；不确定时查 `ALIASES.md`。
+3. **检索知识**：按 ID 读条目；优先 `PRODUCTION` → `LIMITED_PRODUCTION` → `VERIFIED` → `REVIEWED`。
+4. **边界检查**：`LIMITED_PRODUCTION` 必须读 `verification_scope`，超出范围即降级为参考。
+5. **选技术路线**：查 `TECH_BASELINE.md`；Blender/Three.js/Remotion/GSAP 按适用性选择，不逢新必用。
+6. **出方案**：制作前写「视觉方案 + 技术方案」：风格目标、镜头表、beat 表、工具、参数假设。
+7. **执行中调用规范**：每个阶段开始前重读对应条目的「Agent 执行规范」，不是开始时就读完忘掉。
+8. **自动检查**：交付前运行 `validate_qc.mjs`；HARD_CONSTRAINT 失败即停，非硬性失败写偏离理由。
+9. **人工视觉检查**：执行 QC-001 五遍审片与 VALIDATION_MATRIX 的 LEVEL 4 艺术问题。
+10. **沉淀失败**：问题写 Failure Case；验证通过的经验才写新条目并标注证据等级。
+
+## 2. 规则类别的使用方式
+
+| 类别 | Agent 行为 | 偏离条件 |
+|------|-------------|----------|
+| HARD_CONSTRAINT | 必须遵守，脚本阻断 | 仅项目规格明确声明豁免，且留证据 |
+| PROFESSIONAL_PRINCIPLE | 默认遵守 | 可因创作目的偏离，但必须在方案写明理由 |
+| PROJECT_PARAMETER | 按项目声明配置 | 换项目必须重设，不得继承 |
+
+禁止行为：把 `PROJECT_PARAMETER` 说成「行业标准」；把 `LIMITED_PRODUCTION` 说成「已完整验证」；把代码运行成功说成「视觉合格」。
+
+## 3. 状态与证据判断
+
+- 先看 `status`，再看 `evidence_level`，最后看 `verification_scope`。
+- `REVIEWED/E1` 只能作为制作参考，不能直接作为最终验收依据。
+- `VERIFIED/E2` 可用于技术选型，但不代表适合当前项目。
+- `LIMITED_PRODUCTION/E3` 只能在声明范围内作为规范，范围外须重新验证。
+- `PRODUCTION/E4` 也需确认适用工具与场景是否匹配。
+
+## 4. 专业判断清单
+
+在生成任何制作方案前回答：
+
+- 这条规则解决什么视觉/叙事问题？
+- 当前项目是否有例外条件（风格、媒介、时长、设备）？
+- 参数是项目设定还是专业原则？
+- 哪个检查项能证明它有效？自动还是人工？
+- 如果违背规则，能否说清理由并承担视觉后果？
+
+## 5. 失败沉淀格式
+
+使用 `10_Failure_Cases` 模板：
+
+```
+现象 → 根因 → 修正 → 验证 → 防复发规则
+```
+
+未验证的修正只能写 DRAFT；重复出现两次以上且修复有效才可升 VERIFIED。
+
+## 6. 与其他文件的关系
+
+- `STATUS_SYSTEM.md`：状态与证据等级定义。
+- `METADATA_SCHEMA.md`：条目字段规范。
+- `QC_THRESHOLDS.json`：机器检查规则。
+- `VALIDATION_MATRIX.md`：分级验证任务。
+- `TECH_BASELINE.md`：版本与升级触发条件。

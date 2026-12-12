@@ -22,8 +22,14 @@ const framesOf = (shot, from = -Infinity, to = Infinity) =>
 const num = (v, digits = 4) => Number(Number(v).toFixed(digits));
 const results = [];
 
-function record(check, status, expected, actual, note = "") {
-  results.push({ id: check.id, name: check.name, source: check.source, severity: check.severity, status, expected, actual, note });
+function record(check, rawStatus, expected, actual, note = "") {
+  const rule_class = check.rule_class || "HARD_CONSTRAINT";
+  const status = rawStatus === "FAIL" && rule_class !== "HARD_CONSTRAINT" ? "REVIEW" : rawStatus;
+  results.push({
+    id: check.id, name: check.name, source: check.source, severity: check.severity,
+    rule_class, enforcement: check.enforcement || "BLOCK", status, raw_status: rawStatus,
+    expected, actual, note
+  });
 }
 
 async function rawImage(p) {
@@ -176,6 +182,39 @@ for (const check of cfg.checks) {
         record(check, found.length === 0 ? "PASS" : "FAIL", "no forbidden patterns in executable code", found.join(" | ") || "none");
         break;
       }
+      case "frame_files_complete": {
+        const dir = path.join(ROOT, p.dir);
+        const missing = [];
+        for (let i = p.from; i <= p.to; i++) {
+          const name = `${p.prefix}${String(i).padStart(4, "0")}${p.extension}`;
+          try { await fs.access(path.join(dir, name)); } catch { missing.push(name); }
+        }
+        record(check, missing.length === 0 ? "PASS" : "FAIL", `${p.to - p.from + 1} files`, `missing=${missing.length}`, missing.slice(0, 5).join(","));
+        break;
+      }
+      case "no_black_frames": {
+        const dir = path.join(ROOT, p.dir);
+        const names = (await fs.readdir(dir)).filter((n) => new RegExp(p.pattern).test(n)).sort();
+        let min = Infinity, at = "";
+        for (const n of names) {
+          const img = await sharp(path.join(dir, n)).resize(64, 36).raw().toBuffer({ resolveWithObject: true });
+          let s = 0;
+          for (let i = 0; i < img.data.length; i += img.info.channels) s += 0.2126 * img.data[i] + 0.7152 * img.data[i + 1] + 0.0722 * img.data[i + 2];
+          const mean = s / (img.data.length / img.info.channels);
+          if (mean < min) { min = mean; at = n; }
+        }
+        record(check, min >= p.min_mean ? "PASS" : "FAIL", `mean >= ${p.min_mean}`, num(min, 2), `min frame=${at}`);
+        break;
+      }
+      case "max_frame_delta": {
+        let mx = 0, at = null;
+        for (let i = 1; i < metrics.length; i++) {
+          const d = Math.abs(metrics[i][p.field] - metrics[i - 1][p.field]);
+          if (d > mx) { mx = d; at = metrics[i].frame; }
+        }
+        record(check, mx <= p.max_delta ? "PASS" : "FAIL", `<= ${p.max_delta}`, num(mx, 4), `max at frame ${at}`);
+        break;
+      }
       default:
         record(check, "FAIL", "known kind", check.kind);
     }
@@ -184,15 +223,18 @@ for (const check of cfg.checks) {
   }
 }
 
-const failed = results.filter((r) => r.status === "FAIL");
+const hardFailed = results.filter((r) => r.status === "FAIL" && r.rule_class === "HARD_CONSTRAINT");
+const reviewItems = results.filter((r) => r.status === "REVIEW");
+const passed = results.filter((r) => r.status === "PASS").length;
+const status = hardFailed.length ? "FAILED" : reviewItems.length ? "PASSED_WITH_REVIEW" : "PASSED";
 const report = {
-  schema: "qc-threshold-report/v1",
+  schema: "qc-threshold-report/v1.1",
   generated: new Date().toISOString(),
   thresholds: "00_Overview/QC_THRESHOLDS.json",
-  summary: { total: results.length, passed: results.length - failed.length, failed: failed.length, status: failed.length === 0 ? "PASSED" : "FAILED" },
+  summary: { total: results.length, passed, review: reviewItems.length, hard_failed: hardFailed.length, status },
   results
 };
 await fs.writeFile(REPORT, JSON.stringify(report, null, 2) + "\n", "utf8");
-for (const r of results) console.log(`${r.status} ${r.id} ${r.name} expected=${JSON.stringify(r.expected)} actual=${JSON.stringify(r.actual)}`);
-console.log(`\n${report.summary.status}: ${report.summary.passed}/${report.summary.total} -> ${path.relative(ROOT, REPORT)}`);
-if (failed.length) process.exit(1);
+for (const r of results) console.log(`${r.status} ${r.id} [${r.rule_class}] ${r.name} expected=${JSON.stringify(r.expected)} actual=${JSON.stringify(r.actual)}`);
+console.log(`\n${status}: passed=${passed} review=${reviewItems.length} hard_failed=${hardFailed.length} total=${results.length} -> ${path.relative(ROOT, REPORT)}`);
+if (hardFailed.length) process.exit(1);

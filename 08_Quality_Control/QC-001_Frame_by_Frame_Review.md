@@ -1,16 +1,48 @@
 ---
-id: QC-001
-title: 逐帧审片与交付前质量检查
-domain: 08_Quality_Control
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - https://docs.blender.org/manual/en/latest/editors/video_sequencer/index.html
-  - https://www.remotion.dev/docs/cli/
-verification: 官方文档核验 + 检查流程逻辑自检；未成片验证。
-tech_version: "Blender 4.x / Remotion 4.x"
+id: "QC-001"
+title: "逐帧审片与交付前质量检查"
+category: "08_Quality_Control"
+status: "LIMITED_PRODUCTION"
+evidence_level: "E3"
 project_validated: true
-related: [AP-001, CINE-001, VD-001, DS-001, TA-001, MG-001, QC-002]
+verification_scope: 
+  - "已验证：TC-001 五遍审片流程与无 P0/P1 结论。"
+  - "未验证：长片复杂度、多人审片一致性、艺术质量评价。"
+applicable_tools: 
+  - "Blender VSE（范围未验证）"
+  - "Remotion CLI（范围未验证）"
+  - "通用帧序列"
+applicable_scenarios: 
+  - "短片交付前检查"
+  - "自动化阈值 + 人工复核"
+principles: 
+  - "代码运行成功不等于视觉质量合格。"
+  - "先叙事/空间，再运动，再视觉，再技术。"
+exceptions: 
+  - "风格化项目可调整检查顺序，但不得跳过任一层次。"
+implementation_methods: 
+  - "导出低分辨率预览与抽帧。"
+  - "按五遍检查记录问题。"
+acceptance_criteria: 
+  - "无 P0，P1 全关闭。"
+  - "问题含帧号与严重级。"
+common_failures: 
+  - "只看静帧。"
+  - "用主观词作判据。"
+source: 
+  - "https://docs.blender.org/manual/en/latest/editors/video_sequencer/index.html"
+  - "https://www.remotion.dev/docs/cli/"
+last_reviewed: "2026-12-12"
+verification: "TC-001 qc-report.md"
+tech_version: "Three.js 0.160.1 / ffmpeg 9.1"
+related: 
+  - "AP-001"
+  - "CINE-001"
+  - "VD-001"
+  - "DS-001"
+  - "TA-001"
+  - "MG-001"
+  - "QC-002"
 supersedes: null
 ---
 
@@ -121,5 +153,6 @@ Blender：Output 属性核对帧率 24fps、分辨率；Render Animation 输出 
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（来源核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（来源核验，仅来源核验）。
 - 2026-12-12：TC-001 成片验证通过，升级 PRODUCTION（审片报告：`artifacts/TC-001/qc-report.md`）。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 LIMITED_PRODUCTION（E3）。

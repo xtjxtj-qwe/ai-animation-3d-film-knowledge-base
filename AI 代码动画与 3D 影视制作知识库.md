@@ -129,3 +129,16 @@ DEPRECATED：已经过时的知识
 核心原则：
 
 **技术服务于视觉，视觉服务于叙事，最终以成片质量作为评价标准。**
+
+---
+
+## 8. V1.1 升级说明（2026-12-12）
+
+本文件保留 V1.0 原始框架，不做重写。V1.1 的具体规范以 `00_Overview/INDEX.md` 为入口：
+
+- 状态体系扩展为 DRAFT / REVIEWED / VERIFIED / LIMITED_PRODUCTION / PRODUCTION / DEPRECATED，详见 `00_Overview/STATUS_SYSTEM.md`。
+- 条目元数据统一为 `00_Overview/METADATA_SCHEMA.md`；原 `domain` 字段迁移为 `category`，并新增 `evidence_level`、`verification_scope` 等字段。
+- 新增 11-13 三个领域：角色动画与绑定、视觉特效与模拟、后期制作与声音设计。
+- 质量规则分为 HARD_CONSTRAINT / PROFESSIONAL_PRINCIPLE / PROJECT_PARAMETER，见 `00_Overview/QC_THRESHOLDS.json`。
+- TC-001 的证据边界重定义：仅支撑 LIMITED_PRODUCTION，不能证明完整 3D 影视生产能力。
+- Agent 工作流、验证矩阵、审查与验证报告见 `00_Overview/` 对应文件。

@@ -1,17 +1,43 @@
 ---
-id: CINE-001
-title: 景别与焦距的选择
-domain: 02_Cinematography
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - https://docs.blender.org/manual/en/latest/render/cameras.html
-  - https://threejs.org/docs/#api/en/cameras/PerspectiveCamera
-  - https://www.remotion.dev/docs/
-verification: 官方手册交叉核验；参数示例逻辑自检；视觉标准可量化检查。尚未实际成片验证。
-tech_version: "Blender 4.x / Three.js r160+ / Remotion 4.x"
+id: "CINE-001"
+title: "景别与焦距的选择"
+category: "02_Cinematography"
+status: "LIMITED_PRODUCTION"
+evidence_level: "E3"
 project_validated: true
-related: [AP-001]
+verification_scope: 
+  - "已验证：TC-001 中 35/50/85mm 焦距、机位 5→2.6m、主体占比 0.3296→0.6459 的几何关系。"
+  - "未验证：真实摄影机光学、人物表演构图、复杂场面调度。"
+applicable_tools: 
+  - "Three.js 0.160.1 PerspectiveCamera"
+  - "Blender 4.x（范围未验证）"
+applicable_scenarios: 
+  - "简单 Web 3D 镜头"
+  - "几何景别规划"
+principles: 
+  - "景别由主体画幅占比定义，焦距决定透视关系。"
+exceptions: 
+  - "风格化变形宽银幕或许可用广角拍近景，须注明创作意图。"
+implementation_methods: 
+  - "写分镜表：景别/焦距/机位/占比。"
+  - "用投影包围盒核算主体占比。"
+acceptance_criteria: 
+  - "焦距与机位距离记录在 shot-log.md。"
+  - "主体占比落在方案声明区间。"
+common_failures: 
+  - "用机位距离冒充焦距改变透视。"
+  - "近景焦距过短导致五官变形。"
+source: 
+  - "https://docs.blender.org/manual/en/latest/render/cameras.html"
+  - "https://threejs.org/docs/#api/en/cameras/PerspectiveCamera"
+  - "https://www.remotion.dev/docs/"
+last_reviewed: "2026-12-12"
+verification: "TC-001 shot-log.md + qc-threshold-report.json（TH-006~010）"
+tech_version: "Three.js 0.160.1"
+related: 
+  - "AP-001"
+  - "DS-001"
+  - "QC-002"
 supersedes: null
 ---
 
@@ -177,5 +203,6 @@ const style = {
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（来源交叉核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（来源交叉核验，仅来源核验）。
 - 2026-12-12：TC-001 成片验证通过，升级 PRODUCTION；执行中发现 50mm/5→3.5m 无法达 60% 占比，用例改为 5→2.6m 后通过。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 LIMITED_PRODUCTION（E3）。

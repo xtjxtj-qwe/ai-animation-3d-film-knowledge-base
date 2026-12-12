@@ -1,16 +1,45 @@
 ---
-id: MG-001
-title: 文字动画的节奏与可读性
-domain: 07_Motion_Graphics
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - https://www.remotion.dev/docs/
-  - https://gsap.com/docs/
-verification: 官方文档核验 + 示例逻辑自检；未成片验证。
-tech_version: "Remotion 4.x / GSAP 3.x"
+id: "MG-001"
+title: "文字动画的节奏与可读性"
+category: "07_Motion_Graphics"
+status: "LIMITED_PRODUCTION"
+evidence_level: "E3"
 project_validated: true
-related: [AP-001, VD-001, TA-001]
+verification_scope: 
+  - "已验证：TC-001 标题入场 10f/停留 24f/退场 6f、位移 18px 与静音可读。"
+  - "未验证：多语言排版、长段落阅读、强节奏音乐同步。"
+applicable_tools: 
+  - "Remotion 4.x（范围未验证）"
+  - "GSAP 3.x（范围未验证）"
+  - "HTML overlay"
+applicable_scenarios: 
+  - "短标题卡片"
+  - "简单字幕动画"
+principles: 
+  - "阅读时间优先于动画美感。"
+  - "入场快、停留稳、退场快。"
+exceptions: 
+  - "强节奏歌词字幕可缩短停留，但须做静音阅读测试并记录理由。"
+implementation_methods: 
+  - "先算停留帧数 max(24,字数×2)。"
+  - "再设入场/退场常量表。"
+acceptance_criteria: 
+  - "停留帧数达标。"
+  - "任意暂停帧文字可读。"
+common_failures: 
+  - "退场慢于入场。"
+  - "位移超过字高 30% 打断阅读。"
+source: 
+  - "https://www.remotion.dev/docs/"
+  - "https://gsap.com/docs/"
+last_reviewed: "2026-12-12"
+verification: "TC-001 text-timing.md + qc-threshold-report.json（TH-014~016）"
+tech_version: "HTML overlay / Three.js 0.160.1"
+related: 
+  - "AP-001"
+  - "VD-001"
+  - "TA-001"
+  - "QC-002"
 supersedes: null
 ---
 
@@ -138,5 +167,6 @@ tl.from(".title", { y: 18, opacity: 0, duration: 10 / 24, ease: "power2.out" })
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（来源核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（来源核验，仅来源核验）。
 - 2026-12-12：TC-001 成片验证通过，升级 PRODUCTION（项目路径：`artifacts/TC-001/`）。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 LIMITED_PRODUCTION（E3）。

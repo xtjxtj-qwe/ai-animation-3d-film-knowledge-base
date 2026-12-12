@@ -1,16 +1,43 @@
 ---
-id: RC-001
-title: 参考案例拆解方法
-domain: 09_Reference_Cases
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - https://studio.blender.org/training/
-  - https://threejs.org/examples/
-verification: 官方来源核验 + 拆解流程自检；未成片验证。
-tech_version: "Blender 4.x / Three.js r160+ / Remotion 4.x"
-project_validated: true
-related: [AP-001, CINE-001, VD-001, LMR-001, DS-001, QC-001]
+id: "RC-001"
+title: "参考案例拆解方法"
+category: "09_Reference_Cases"
+status: "VERIFIED"
+evidence_level: "E2"
+project_validated: false
+verification_scope: 
+  - "已验证：官方来源核验与五层拆解流程自检。"
+  - "未验证：拆解结论直接提升成片质量的因果关系。"
+applicable_tools: 
+  - "通用，不绑定具体工具"
+applicable_scenarios: 
+  - "官方作品学习"
+  - "镜头与技术实现拆解"
+principles: 
+  - "观察必须关联条目 ID。"
+  - "拆解要落到可复现操作。"
+exceptions: 
+  - "版权素材仅做观察，不复刻受保护资产。"
+implementation_methods: 
+  - "五层拆解：叙事/镜头/视觉/技术/规则转化。"
+acceptance_criteria: 
+  - "每层均有可核对证据或说明。"
+common_failures: 
+  - "只收藏链接。"
+  - "把主观感受当专业结论。"
+source: 
+  - "https://studio.blender.org/training/"
+  - "https://threejs.org/examples/"
+last_reviewed: "2026-12-12"
+verification: "来源核验 + 流程自检；无项目验证"
+tech_version: "通用"
+related: 
+  - "AP-001"
+  - "CINE-001"
+  - "VD-001"
+  - "LMR-001"
+  - "DS-001"
+  - "QC-001"
 supersedes: null
 ---
 
@@ -119,5 +146,6 @@ Three.js 官方样例库可作为技术复现起点：https://threejs.org/exampl
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（来源核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（来源核验，仅来源核验）。
 - 2026-12-12：TC-001 成片验证通过，升级 PRODUCTION（拆解记录：`artifacts/TC-001/reference-dissection.md`）。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 VERIFIED（E2）。

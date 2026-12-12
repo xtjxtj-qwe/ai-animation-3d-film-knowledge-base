@@ -17,6 +17,15 @@
 
 ---
 
+## 2026-12-12（V1.1 · 架构审查与专业化升级）
+- 变更类型：状态体系重构 + Metadata 统一 + QC 规则分类 + 新增领域与案例 + 验证体系
+- 涉及条目：AP-001~FC-001（11 条状态重定）；CA-001~003、VFX-001~003、PP-001~003（新增 9 条）；RC-002~011（新增 10 个案例）
+- 知识来源：Blender Manual（Armatures/Physics/Compositor 等）、Three.js Docs/Examples、MDN Web Audio API、Remotion Docs/Showcase、Blender Studio 官方作品页、本库 TC-001 证据
+- 变更内容：建立 STATUS_SYSTEM/METADATA_SCHEMA/AGENT_USAGE/VALIDATION_MATRIX；新增 3 个专业领域与 10 个案例；QC_THRESHOLDS 升 v1.1 并分为 7 硬性/6 原则/8 项目参数；TC-001 证据边界重定义为 LIMITED_PRODUCTION；新增 GAP-006~010
+- 验证方式：metadata_validator 30 条 0 错误；link_checker 21 链接 0 失效；validate_qc 21/21 PASS 且 7 项硬性约束全通过；官方来源页面访问核验
+- 适用技术版本：Three.js 0.160.1 / Node 22.23.4 / sharp 0.33.5 / ffmpeg 9.1；Blender 4.x 基线（官方文档已 5.3，未升级）
+- 实际项目验证：否（本轮未新增成片；基于 TC-001 证据重新界定范围）
+
 ## 2026-12-12（第五批 · GAP-002/003/004 补齐）
 - 变更类型：新增条目 + 规范补强
 - 涉及条目：QC-002（新增，PRODUCTION）；AP-001 等 10 条为阈值来源，状态不变

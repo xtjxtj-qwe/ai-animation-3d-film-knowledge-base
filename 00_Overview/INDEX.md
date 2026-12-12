@@ -1,120 +1,131 @@
-# 知识库总索引
+# 知识库总索引（V1.1）
 
-> Agent 首读入口。任务开始 → 读本文件 → 按任务类型进入对应领域 → 读取条目 → 应用到制作方案。
+> Agent 首读入口。任务开始 → 读本文件 → 判断领域 → 读条目 → 按状态与规则类别使用 → 验证后交付。
 
-- 版本：V1.0
+- 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-12
-- 主规范：`../AI 代码动画与 3D 影视制作知识库.md`
+- 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
+- 当前分支：`knowledge-base-v1.1`（不修改 main）
 
-## 状态定义
+## 0. 必读入口
 
-| 状态 | 含义 | 升级条件 |
-|------|------|----------|
-| DRAFT | 待验证 | 新采集、未完成验证 |
-| VERIFIED | 已验证 | 来源可追溯 + 示例可运行 + 通过质量检查标准 |
-| PRODUCTION | 生产规范 | 至少 1 个实际项目/成片验证通过 |
-| DEPRECATED | 已过时 | 被新条目替代，需注明替代 ID |
+| 文件 | 用途 |
+|------|------|
+| [STATUS_SYSTEM.md](./STATUS_SYSTEM.md) | 状态体系、证据等级、升级/降级条件、TC-001 边界 |
+| [METADATA_SCHEMA.md](./METADATA_SCHEMA.md) | 统一字段、冲突规则、迁移示例 |
+| [AGENT_USAGE.md](./AGENT_USAGE.md) | Agent 十步工作流与规则类别处理 |
+| [VALIDATION_MATRIX.md](./VALIDATION_MATRIX.md) | 11 领域 × LEVEL 1-4 验证任务 |
+| [QC_THRESHOLDS.json](./QC_THRESHOLDS.json) | 21 项机器检查规则（7 硬性 / 6 原则 / 8 项目参数） |
+| [TECH_BASELINE.md](./TECH_BASELINE.md) | 工具版本范围、验证锚点、升级触发 |
+| [ALIASES.md](./ALIASES.md) / `aliases.json` | 中文自然语言 → 条目 ID |
+| [GAPS.md](./GAPS.md) / [CHANGELOG.md](./CHANGELOG.md) | 未解决缺口与变更记录 |
+| [V1.1_REVIEW_REPORT.md](./V1.1_REVIEW_REPORT.md) | 本轮审查发现与修改理由 |
+| [V1.1_VALIDATION_REPORT.md](./V1.1_VALIDATION_REPORT.md) | 自动化校验结果与未完成验证 |
 
-## 领域索引
+## 1. 状态定义（摘要）
 
-| 编号 | 领域 | 前缀 | 说明 | 条目数 |
-|------|------|------|------|--------|
-| 00 | Overview | — | 索引、日志、缺口、模板、审阅 | — |
-| 01 | Animation_Principles | AP | 动画原理、Timing、Spacing、重量感、惯性 | 1 |
-| 02 | Cinematography | CINE | 摄影机、焦距、构图、运镜、景深、镜头衔接 | 1 |
-| 03 | Visual_Design | VD | 视觉层级、构图、色彩、形状语言、视觉引导 | 1 |
-| 04 | Lighting_Materials_Rendering | LMR | 灯光、材质、PBR、渲染、后期合成 | 1 |
-| 05 | Directing_Storytelling | DS | 导演思维、分镜、场面调度、空间连续性、叙事节奏 | 1 |
-| 06 | Technical_Art | TA | Blender、Three.js、Shader、GLSL、粒子、程序化动画 | 1 |
-| 07 | Motion_Graphics | MG | Remotion、动态图形、文字动画、转场、声音同步 | 1 |
-| 08 | Quality_Control | QC | 专业审片、逐帧检查、视觉一致性、渲染质量 | 2 |
-| 09 | Reference_Cases | RC | 优秀作品、视觉参考、镜头拆解、技术实现案例 | 1 |
-| 10 | Failure_Cases | FC | 失败作品、问题分析、修正方法、经验教训 | 1 |
+| 状态 | 含义 | 证据 |
+|------|------|------|
+| DRAFT | 草稿，未审核 | E0 |
+| REVIEWED | 内容审查完成，缺实践验证 | E1 |
+| VERIFIED | 来源或技术验证通过 | E2 |
+| LIMITED_PRODUCTION | 有限场景验证，范围必须写明 | E3 |
+| PRODUCTION | 完整生产流程验证 | E4 |
+| DEPRECATED | 过时或被替代 | — |
 
-## 条目总表（11 条 PRODUCTION）
+完整规则见 `STATUS_SYSTEM.md`。禁止只看状态不看 `verification_scope`。
 
-| ID | 标题 | 路径 |
-|----|------|------|
-| AP-001 | Timing 与 Spacing | `01_Animation_Principles/AP-001_Timing_and_Spacing.md` |
-| CINE-001 | 景别与焦距的选择 | `02_Cinematography/CINE-001_Shot_Size_and_Focal_Length.md` |
-| VD-001 | 视觉层级与视觉引导 | `03_Visual_Design/VD-001_Visual_Hierarchy_and_Guidance.md` |
-| LMR-001 | 三点布光 | `04_Lighting_Materials_Rendering/LMR-001_Three_Point_Lighting.md` |
-| DS-001 | 180 度线与空间连续性 | `05_Directing_Storytelling/DS-001_180_Degree_Rule_and_Spatial_Continuity.md` |
-| TA-001 | 程序化动画的时间基准与确定性 | `06_Technical_Art/TA-001_Procedural_Animation_Time_Base.md` |
-| MG-001 | 文字动画的节奏与可读性 | `07_Motion_Graphics/MG-001_Text_Animation_Rhythm.md` |
-| QC-001 | 逐帧审片与交付前质量检查 | `08_Quality_Control/QC-001_Frame_by_Frame_Review.md` |
-| QC-002 | 量化视觉验收阈值清单 | `08_Quality_Control/QC-002_Quantitative_Acceptance_Thresholds.md` |
-| RC-001 | 参考案例拆解方法 | `09_Reference_Cases/RC-001_Reference_Dissection_Method.md` |
-| FC-001 | 全程线性插值导致运动僵硬 | `10_Failure_Cases/FC-001_Linear_Interpolation_Stiff_Motion.md` |
+## 2. 领域索引
 
-## 验证用例
+| 编号 | 领域 | 前缀 | 条目数 |
+|------|------|------|--------|
+| 00 | Overview | — | — |
+| 01 | Animation_Principles | AP | 1 |
+| 02 | Cinematography | CINE | 1 |
+| 03 | Visual_Design | VD | 1 |
+| 04 | Lighting_Materials_Rendering | LMR | 1 |
+| 05 | Directing_Storytelling | DS | 1 |
+| 06 | Technical_Art | TA | 1 |
+| 07 | Motion_Graphics | MG | 1 |
+| 08 | Quality_Control | QC | 2 |
+| 09 | Reference_Cases | RC | 11 |
+| 10 | Failure_Cases | FC | 1 |
+| 11 | Character_Animation_Rigging | CA | 3 |
+| 12 | Visual_Effects_Simulation | VFX | 3 |
+| 13 | Post_Production_Sound_Design | PP | 3 |
+
+## 3. 条目总表（30 条）
+
+> 状态分布：9 `LIMITED_PRODUCTION` / 2 `VERIFIED` / 19 `REVIEWED`。**当前无 PRODUCTION**：TC-001 只支撑有限验证。
 
 | ID | 标题 | 状态 | 路径 |
 |----|------|------|------|
-| TC-001 | 首个成片验证用例 · Bounce & Title | **PASSED** | `00_Overview/TC-001_First_Production_Validation.md` |
+| AP-001 | Timing 与 Spacing | LIMITED_PRODUCTION | `01_Animation_Principles/AP-001_Timing_and_Spacing.md` |
+| CINE-001 | 景别与焦距的选择 | LIMITED_PRODUCTION | `02_Cinematography/CINE-001_Shot_Size_and_Focal_Length.md` |
+| VD-001 | 视觉层级与视觉引导 | LIMITED_PRODUCTION | `03_Visual_Design/VD-001_Visual_Hierarchy_and_Guidance.md` |
+| LMR-001 | 三点布光 | LIMITED_PRODUCTION | `04_Lighting_Materials_Rendering/LMR-001_Three_Point_Lighting.md` |
+| DS-001 | 180 度线与空间连续性 | LIMITED_PRODUCTION | `05_Directing_Storytelling/DS-001_180_Degree_Rule_and_Spatial_Continuity.md` |
+| TA-001 | 程序化动画的时间基准与确定性 | LIMITED_PRODUCTION | `06_Technical_Art/TA-001_Procedural_Animation_Time_Base.md` |
+| MG-001 | 文字动画的节奏与可读性 | LIMITED_PRODUCTION | `07_Motion_Graphics/MG-001_Text_Animation_Rhythm.md` |
+| QC-001 | 逐帧审片与交付前质量检查 | LIMITED_PRODUCTION | `08_Quality_Control/QC-001_Frame_by_Frame_Review.md` |
+| QC-002 | 量化视觉验收阈值清单 | LIMITED_PRODUCTION | `08_Quality_Control/QC-002_Quantitative_Acceptance_Thresholds.md` |
+| RC-001 | 参考案例拆解方法 | VERIFIED | `09_Reference_Cases/RC-001_Reference_Dissection_Method.md` |
+| RC-002 | Spring · 诗性角色表演 | REVIEWED | `09_Reference_Cases/RC-002_Spring_Poetic_Character_Performance.md` |
+| RC-003 | Sprite Fright · 制作复盘 | REVIEWED | `09_Reference_Cases/RC-003_Sprite_Fright_Production_Lessons.md` |
+| RC-004 | Charge · 动作/PBR/VFX | REVIEWED | `09_Reference_Cases/RC-004_Charge_Action_PBR_VFX.md` |
+| RC-005 | Cosmos Laundromat · 空间与镜头 | REVIEWED | `09_Reference_Cases/RC-005_Cosmos_Laundromat_Cinematic_Space.md` |
+| RC-006 | Remotion Showcase · 动态图形 | REVIEWED | `09_Reference_Cases/RC-006_Remotion_Showcase_Motion_Graphics.md` |
+| RC-007 | Three.js 角色动画示例 | REVIEWED | `09_Reference_Cases/RC-007_ThreeJS_Skinning_Realtime_Character.md` |
+| RC-008 | Three.js 粒子与 GPGPU 示例 | REVIEWED | `09_Reference_Cases/RC-008_ThreeJS_Particles_GPGPU_VFX.md` |
+| RC-009 | Three.js 后处理示例 | REVIEWED | `09_Reference_Cases/RC-009_ThreeJS_Postprocessing_Pipeline.md` |
+| RC-010 | Big Buck Bunny · 灯光材质 | REVIEWED | `09_Reference_Cases/RC-010_Big_Buck_Bunny_Lighting_Material.md` |
+| RC-011 | Remotion Showcase · 声画同步 | REVIEWED | `09_Reference_Cases/RC-011_Remotion_Showcase_Sound_Sync.md` |
+| FC-001 | 全程线性插值导致运动僵硬 | VERIFIED | `10_Failure_Cases/FC-001_Linear_Interpolation_Stiff_Motion.md` |
+| CA-001 | 角色绑定层级与控制层设计 | REVIEWED | `11_Character_Animation_Rigging/CA-001_Rig_Hierarchy_and_Control_Layer.md` |
+| CA-002 | 身体动力学、重心与步态 | REVIEWED | `11_Character_Animation_Rigging/CA-002_Body_Mechanics_Weight_and_Walk.md` |
+| CA-003 | 面部绑定与表演节奏 | REVIEWED | `11_Character_Animation_Rigging/CA-003_Facial_Rig_and_Performance.md` |
+| VFX-001 | 有向粒子效果与生命周期控制 | REVIEWED | `12_Visual_Effects_Simulation/VFX-001_Directed_Particle_Effects.md` |
+| VFX-002 | 刚体与破坏效果的确定性缓存 | REVIEWED | `12_Visual_Effects_Simulation/VFX-002_Rigid_Body_Destruction_Cache.md` |
+| VFX-003 | 程序化 Shader 与 Geometry Nodes | REVIEWED | `12_Visual_Effects_Simulation/VFX-003_Procedural_Shader_Geometry_Nodes.md` |
+| PP-001 | 剪辑节奏与声画连续性 | REVIEWED | `13_Post_Production_Sound_Design/PP-001_Editing_Rhythm_Audio_Visual_Continuity.md` |
+| PP-002 | 镜头匹配调色与分层合成 | REVIEWED | `13_Post_Production_Sound_Design/PP-002_Shot_Matching_Grade_and_Compositing.md` |
+| PP-003 | 声音设计、拟音与混音层级 | REVIEWED | `13_Post_Production_Sound_Design/PP-003_Sound_Design_Foley_and_Mix.md` |
 
-> TC-001 于 2026-12-12 PASSED，10 条条目已升 PRODUCTION；成片见 `artifacts/TC-001/preview.mp4`。
+## 4. 验证用例
 
-## 中文检索入口
+| ID | 标题 | 状态 | 证据边界 |
+|----|------|------|----------|
+| TC-001 | 首个成片验证用例 · Bounce & Title | PASSED | 150 帧、3 镜头、单球 + HTML 标题；仅支撑 LIMITED_PRODUCTION |
 
-- 用户用自然语言描述需求 → 先查 [`ALIASES.md`](./ALIASES.md) 或机器可读的 [`aliases.json`](./aliases.json) → 得到条目 ID → 回到本文件按 ID 找路径。
-- 歧义词（如"镜头太僵硬""画面不聚焦"）按 `ALIASES.md` 第 3 节判定主次条目。
-- 新增说法时同步更新两个别名文件与 CHANGELOG。
+详见 [TC-001](./TC-001_First_Production_Validation.md) 与 `STATUS_SYSTEM.md` 第 6 节。
 
-## 机器检查与版本基线
-
-| 资源 | 路径 | 用途 |
-|------|------|------|
-| 阈值清单（唯一事实源） | [`QC_THRESHOLDS.json`](./QC_THRESHOLDS.json) | 18 项可机器检查的验收阈值 |
-| 校验脚本 | `artifacts/TC-001/src/validate_qc.mjs` | `node src/validate_qc.mjs` 输出 PASS/FAIL 报告 |
-| 最新校验报告 | `artifacts/TC-001/qc-threshold-report.json` | TC-001：18/18 PASSED |
-| 版本基线 | [`TECH_BASELINE.md`](./TECH_BASELINE.md) | 锁定范围、验证锚点、API 变更触发与升级闭环 |
-
-> 交付前必须同时通过 QC-002 自动阈值检查与 QC-001 人工五遍审片；不得改阈值来过检。
-
-## 按任务类型推荐阅读路径
+## 5. 按任务类型推荐阅读路径
 
 | 用户任务 | 必读 | 加读 |
 |----------|------|------|
-| 角色/物体动画 | 01 | 08、09 |
-| 镜头与运镜设计 | 02 | 05、03 |
-| 整体视觉风格 | 03 | 04、09 |
-| 灯光/渲染/材质 | 04 | 03、08 |
-| 分镜与叙事 | 05 | 02、01 |
-| Blender 程序化 | 06 | 01、04 |
-| Three.js / Web 动画 | 06 | 01、02 |
-| Remotion 动态图形 | 07 | 01、03 |
-| 成片审查/返修 | 08 | 10、09 |
+| 角色/物体动画 | 01、11 | 08、09 |
+| 镜头与运镜设计 | 02、05 | 03 |
+| 整体视觉风格 | 03、04 | 09 |
+| 灯光/渲染/材质 | 04、12 | 03、08 |
+| 分镜与叙事 | 05、13 | 02、01 |
+| Blender 程序化 | 06、12 | 01、04 |
+| Three.js / Web 动画 | 06、12 | 01、02、09 |
+| Remotion 动态图形 | 07、13 | 01、03、09 |
+| 成片审查/返修 | 08、13 | 10、09、VALIDATION_MATRIX |
 | 失败复盘 | 10 | 对应专业领域 |
+| 判断某条知识是否可用 | STATUS_SYSTEM | METADATA_SCHEMA、条目 frontmatter |
 
-## 命名规范
+## 6. 中文检索
 
-`{前缀}-{三位序号}_{英文短名}.md`，例：`AP-001_Timing_and_Spacing.md`。序号在领域内递增，不复用。
+用户口语描述 → 先查 `ALIASES.md` / `aliases.json` → 得到 ID → 回本表找路径。歧义词按 `ALIASES.md` 第 3 节判定主次。
 
-## 条目元数据（必填）
+## 7. 命名与写入流程
 
-条目顶部以 YAML frontmatter 记录：
-
-```yaml
----
-id: AP-001
-title: 知识中文名
-domain: 01_Animation_Principles
-status: VERIFIED          # DRAFT | VERIFIED | PRODUCTION | DEPRECATED
-updated: 2026-12-12
-source: [官方手册/课程/作品链接]
-verification: 来源可追溯 + 示例可运行 + 视觉检查通过
-tech_version: "Blender 4.x / Three.js r160+ / Remotion 4.x"
-project_validated: false
-related: [CINE-001, QC-001]
-supersedes: null          # 若替代旧条目，填旧 ID
----
-```
-
-## 写入流程
-
-1. 新建条目 → 状态 DRAFT → 填齐 13 项标准格式。
-2. 验证：来源可核验 + 代码/参数可运行 + 视觉标准可检查 → 升 VERIFIED。
-3. 实际项目使用通过 → 升 PRODUCTION，补项目路径。
-4. 更新 `CHANGELOG.md`、本 INDEX 条目数与 GAPS 状态。
-5. 不得仅凭"代码运行成功"升 VERIFIED；必须对照视觉效果标准。
+- 条目文件：`{前缀}-{三位序号}_{英文短名}.md`。
+- 元数据：按 `METADATA_SCHEMA.md`，宁缺勿编。
+- 新条目：DRAFT → REVIEWED → VERIFIED → LIMITED_PRODUCTION → PRODUCTION，每级需证据。
+- 降级：证据不足或字段冲突即降级，见 `STATUS_SYSTEM.md`。
+- 每次变更更新 `CHANGELOG.md`、`GAPS.md`、本 INDEX；自动校验：
+  - `node 00_Overview/metadata_validator.mjs`
+  - `node 00_Overview/link_checker.mjs`
+  - `cd artifacts/TC-001 && node src/validate_qc.mjs`

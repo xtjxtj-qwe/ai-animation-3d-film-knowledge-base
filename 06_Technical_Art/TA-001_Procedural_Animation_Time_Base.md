@@ -1,17 +1,45 @@
 ---
-id: TA-001
-title: 程序化动画的时间基准与确定性
-domain: 06_Technical_Art
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - https://threejs.org/docs/#api/en/core/Clock
-  - https://www.remotion.dev/docs/
-  - https://docs.blender.org/manual/en/latest/animation/drivers/index.html
-verification: 官方文档核验 + 示例逻辑自检；未成片验证。
-tech_version: "Blender 4.x / Three.js r160+ / Remotion 4.x"
+id: "TA-001"
+title: "程序化动画的时间基准与确定性"
+category: "06_Technical_Art"
+status: "LIMITED_PRODUCTION"
+evidence_level: "E3"
 project_validated: true
-related: [AP-001, MG-001]
+verification_scope: 
+  - "已验证：TC-001 evaluateFrame(f) 纯函数、seeded RNG、第 60 帧双渲染逐像素一致。"
+  - "未验证：长片累积误差、GPU 粒子确定性、跨设备一致性。"
+applicable_tools: 
+  - "Three.js 0.160.1"
+  - "Node 22.23.4"
+  - "Remotion 4.x（范围未验证）"
+applicable_scenarios: 
+  - "离线逐帧渲染"
+  - "可复现程序化动画"
+principles: 
+  - "帧号是唯一时间源。"
+  - "状态由纯函数求值，禁止累积。"
+exceptions: 
+  - "实时交互可用 Clock，但离线交付须切换为帧号求值并注明。"
+implementation_methods: 
+  - "evaluateFrame(f) 返回完整状态。"
+  - "固定 seed，禁止 Date.now 驱动动画。"
+acceptance_criteria: 
+  - "同帧两次渲染像素差为 0。"
+  - "源码可执行部分无随机源。"
+common_failures: 
+  - "累积状态导致重渲染不一致。"
+  - "Math.random 未固定 seed。"
+source: 
+  - "https://threejs.org/docs/#api/en/core/Clock"
+  - "https://www.remotion.dev/docs/"
+  - "https://docs.blender.org/manual/en/latest/animation/drivers/index.html"
+last_reviewed: "2026-12-12"
+verification: "TC-001 determinism.json + frames/frame-0060-a/b.png"
+tech_version: "Three.js 0.160.1 / Node 22.23.4"
+related: 
+  - "AP-001"
+  - "MG-001"
+  - "QC-002"
 supersedes: null
 ---
 
@@ -154,5 +182,6 @@ renderer.setAnimationLoop(() => {
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（来源核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（来源核验，仅来源核验）。
 - 2026-12-12：TC-001 成片验证通过，升级 PRODUCTION（项目路径：`artifacts/TC-001/`）。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 LIMITED_PRODUCTION（E3）。

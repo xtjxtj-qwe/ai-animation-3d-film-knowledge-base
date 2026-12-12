@@ -1,16 +1,41 @@
 ---
-id: DS-001
-title: 180 度线与空间连续性
-domain: 05_Directing_Storytelling
-status: PRODUCTION
-updated: 2026-12-12
-source:
-  - https://en.wikipedia.org/wiki/180-degree_rule
-  - https://docs.blender.org/manual/en/latest/editors/sequencer/index.html
-verification: 来源核验 + 规则示例逻辑自检；未成片验证。
-tech_version: "Blender 4.x / Three.js r160+ / Remotion 4.x"
+id: "DS-001"
+title: "180 度线与空间连续性"
+category: "05_Directing_Storytelling"
+status: "LIMITED_PRODUCTION"
+evidence_level: "E3"
 project_validated: true
-related: [CINE-001, VD-001]
+verification_scope: 
+  - "已验证：TC-001 S01→S02→S03 出/入画方向与机位侧别记录。"
+  - "未验证：多人对话场面调度、复杂轴线与跨场景连续性。"
+applicable_tools: 
+  - "Three.js 0.160.1"
+  - "Blender 4.x（范围未验证）"
+applicable_scenarios: 
+  - "简单三镜头连续性检查"
+principles: 
+  - "同一场景机位保持在轴线一侧。"
+  - "出/入画方向需连续。"
+exceptions: 
+  - "刻意越轴可用于心理失序，须有叙事理由并在分镜标注。"
+implementation_methods: 
+  - "画轴线图。"
+  - "逐镜记录方向与视线匹配。"
+acceptance_criteria: 
+  - "continuity-log.md 无未解释的方向反转。"
+common_failures: 
+  - "无理由越轴。"
+  - "视线不匹配。"
+source: 
+  - "https://en.wikipedia.org/wiki/180-degree_rule"
+  - "https://docs.blender.org/manual/en/latest/editors/sequencer/index.html"
+last_reviewed: "2026-12-12"
+verification: "TC-001 continuity-log.md"
+tech_version: "Three.js 0.160.1"
+related: 
+  - "CINE-001"
+  - "VD-001"
+  - "QC-002"
 supersedes: null
 ---
 
@@ -122,5 +147,6 @@ console.log(cameraSide(cam1), cameraSide(cam2)); // 同号
 ---
 
 ## 更新记录
-- 2026-12-12：创建，状态 VERIFIED（来源核验，未成片验证）。
+- 2026-12-12：创建，状态 VERIFIED（来源核验，仅来源核验）。
 - 2026-12-12：TC-001 成片验证通过，升级 PRODUCTION（项目路径：`artifacts/TC-001/`）。
+- 2026-12-12（V1.1）：按 STATUS_SYSTEM.md 复核证据，状态调整为 LIMITED_PRODUCTION（E3）。
