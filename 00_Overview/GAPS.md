@@ -5,7 +5,7 @@
 | 缺口 ID | 主题 | 关联领域 | 发现日期 | 优先级 | 状态 | 关闭条件 / 当前说明 |
 |---------|------|----------|----------|--------|------|----------------------|
 | GAP-001 | 各领域首批 VERIFIED 条目 | 02-10 | 2026-12-12 | P1 | CLOSED | 已补齐 8 条；V1.1 复核后状态按证据重定，不再统一 VERIFIED |
-| GAP-002 | 量化视觉验收标准库 | 08 | 2026-12-12 | P1 | CLOSED | `QC_THRESHOLDS.json` v1.1：21 项（7 硬性 / 6 原则 / 8 项目参数）；TC-001 报告 21/21 PASSED |
+| GAP-002 | 量化视觉验收标准库 | 08 | 2026-12-12 | P1 | CLOSED | `QC_THRESHOLDS.json` v2：12 项通用规则 + `QC_PROFILES/TC-001.json` 13 项项目专用检查；TC-001 原 21 项 ID 全部保留且通过（总 25 项：24 PASS / 1 SKIPPED） |
 | GAP-003 | 工具版本基线锁定与 API 变更登记 | 00/06/07 | 2026-12-12 | P2 | CLOSED | `TECH_BASELINE.md` V1.1：含版本检查日期与 Blender 5.x 漂移说明 |
 | GAP-004 | 中文别名索引 | 00 | 2026-12-12 | P2 | CLOSED | `ALIASES.md` + `aliases.json` v1.1：30 条目、资源别名、歧义词 |
 | GAP-005 | 实际项目验证 | 全部 | 2026-12-12 | P2 | CLOSED | TC-001 PASSED；V1.1 重新界定证据边界：仅支撑 LIMITED_PRODUCTION，不支撑 PRODUCTION |
@@ -13,7 +13,8 @@
 | GAP-007 | VFX 确定性与缓存跨工具验证 | 12 | 2026-12-12 | P1 | OPEN | VFX-001~003 目前 REVIEWED/E1；需验证缓存与跨设备一致性 |
 | GAP-008 | 后期调色与声音混音质量验证 | 13 | 2026-12-12 | P1 | OPEN | PP-001~003 目前 REVIEWED/E1；需帧级声画测试与人工听审 |
 | GAP-009 | LEVEL 3 / LEVEL 4 完整短片验证 | 全部 | 2026-12-12 | P0 | OPEN | 完成完整短片 + 艺术评审；当前 TC-001 仅覆盖 LEVEL 1-2 |
-| GAP-010 | 参考案例逐镜头拉片升级 | 09 | 2026-12-12 | P2 | OPEN | RC-002~011 完成 RC-001 五层拆解并附证据后升 VERIFIED |
+| GAP-010 | 参考案例逐镜头拉片升级 | 09 | 2026-12-12 | P2 | OPEN | RC-002~011 已加 `research_progress=SOURCE_VERIFIED` 与 `study_type`；RC-006~009 链接细化到具体作品/官方示例；仍需五层拆解证据才能升 VERIFIED |
+| GAP-011 | QC Profile 跨项目验证 | 00/08 | 2026-12-12 | P2 | OPEN | 目前只有 TC-001 Profile；其他项目必须新建 Profile 并跑边界套件，禁止把 TC-001 参数当默认值 |
 
 ## 优先级说明
 

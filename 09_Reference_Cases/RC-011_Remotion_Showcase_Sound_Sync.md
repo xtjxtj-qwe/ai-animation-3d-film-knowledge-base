@@ -18,6 +18,8 @@ common_failures: ["用秒而非帧对齐。", "音乐盖住主体信息。"]
 source: ["https://www.remotion.dev/showcase/", "https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API"]
 last_reviewed: "2026-12-12"
 verification: "官方页面核验；未逐视频验证"
+research_progress: "SOURCE_VERIFIED"
+study_type: "作品线索 / 集合页（未逐镜头）"
 tech_version: "Remotion 4.x / Web Audio API"
 related: ["RC-001", "PP-001", "PP-003", "MG-001"]
 supersedes: null

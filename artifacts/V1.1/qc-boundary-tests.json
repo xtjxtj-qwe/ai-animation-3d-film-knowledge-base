@@ -1,0 +1,520 @@
+{
+  "schema": "qc-boundary-tests/v1.2",
+  "generated": "2026-12-12T12:21:14.041Z",
+  "runner": "artifacts/TC-001/src/validate_qc.mjs",
+  "summary": {
+    "total": 17,
+    "passed": 17,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "name": "QC 空帧目录必须失败",
+      "expect": [
+        "TH-019=FAIL",
+        "TH-020=FAIL"
+      ],
+      "actual": [
+        "TH-019=FAIL",
+        "TH-020=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 7,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 4,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-013",
+          "status": "FAIL",
+          "note": ""
+        },
+        {
+          "id": "TH-019",
+          "status": "FAIL",
+          "note": "帧目录为空"
+        },
+        {
+          "id": "TH-020",
+          "status": "FAIL",
+          "note": "帧目录为空，不能判为通过"
+        },
+        {
+          "id": "QC-023",
+          "status": "FAIL",
+          "note": "多余或缺失文件均判失败"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 缺帧必须失败",
+      "expect": [
+        "TH-019=FAIL",
+        "QC-023=FAIL"
+      ],
+      "actual": [
+        "TH-019=FAIL",
+        "QC-023=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 9,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 2,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-019",
+          "status": "FAIL",
+          "note": "frame-0003.png"
+        },
+        {
+          "id": "QC-023",
+          "status": "FAIL",
+          "note": "多余或缺失文件均判失败"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 文件数量与声明一致（多余文件失败）",
+      "expect": [
+        "QC-023=FAIL"
+      ],
+      "actual": [
+        "QC-023=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "QC-023",
+          "status": "FAIL",
+          "note": "多余或缺失文件均判失败"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 非预期黑帧失败",
+      "expect": [
+        "TH-020=FAIL"
+      ],
+      "actual": [
+        "TH-020=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-020",
+          "status": "FAIL",
+          "note": "min frame=frame-0002.png exempted=0"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 有意黑场逐帧豁免",
+      "expect": [
+        "TH-020=PASS"
+      ],
+      "actual": [
+        "TH-020=PASS"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 有意黑场逐镜头豁免",
+      "expect": [
+        "TH-020=PASS"
+      ],
+      "actual": [
+        "TH-020=PASS"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 多主体多镜头检测",
+      "expect": [
+        "TH-021=FAIL"
+      ],
+      "actual": [
+        "TH-021=PASS/FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 13,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "max at frame 4, pair=[3,4], cut_frames=0",
+          "subject": "cube"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 镜头切换不作连续运动",
+      "expect": [
+        "TH-021=PASS"
+      ],
+      "actual": [
+        "TH-021=PASS"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 非硬性音画规则失败产生 REVIEW",
+      "expect": [
+        "QC-024=REVIEW"
+      ],
+      "actual": [
+        "QC-024=REVIEW"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 1,
+        "skipped": 0,
+        "hard_failed": 0,
+        "status": "PASSED_WITH_REVIEW"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "REVIEW",
+          "note": "单位为帧；非硬性规则失败转 REVIEW"
+        }
+      ]
+    },
+    {
+      "name": "QC linear 无理由仅 REVIEW",
+      "expect": [
+        "TH-018=REVIEW"
+      ],
+      "actual": [
+        "TH-018=REVIEW"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 1,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED_WITH_REVIEW"
+      },
+      "notes": [
+        {
+          "id": "TH-018",
+          "status": "REVIEW",
+          "note": "linear 出现 1 处且无标记理由（仅 REVIEW，不自动阻断）"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC linear 有标记理由通过",
+      "expect": [
+        "TH-018=PASS"
+      ],
+      "actual": [
+        "TH-018=PASS"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 未要求确定性时跳过",
+      "expect": [
+        "TH-013=SKIPPED"
+      ],
+      "actual": [
+        "TH-013=SKIPPED"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 2,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "TH-013",
+          "status": "SKIPPED",
+          "note": "未要求，不作为阻断项"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 解码像素一致时通过",
+      "expect": [
+        "TH-013=PASS"
+      ],
+      "actual": [
+        "TH-013=PASS"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 文件字节比较可检出编码差异",
+      "expect": [
+        "TH-013=FAIL"
+      ],
+      "actual": [
+        "TH-013=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-013",
+          "status": "FAIL",
+          "note": "比较对象=文件字节"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 导出文件缺失失败",
+      "expect": [
+        "QC-025=FAIL"
+      ],
+      "actual": [
+        "QC-025=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        },
+        {
+          "id": "QC-025",
+          "status": "FAIL",
+          "note": "artifacts/TEST/export.mp4"
+        }
+      ]
+    },
+    {
+      "name": "QC 分辨率帧率不符失败",
+      "expect": [
+        "QC-022=FAIL"
+      ],
+      "actual": [
+        "QC-022=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "QC-022",
+          "status": "FAIL",
+          "note": "不一致: fps"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "QC 基线夹具无硬失败",
+      "expect": [
+        "TH-001=PASS",
+        "TH-019=PASS",
+        "TH-020=PASS",
+        "TH-021=PASS",
+        "QC-024=SKIPPED"
+      ],
+      "actual": [
+        "TH-001=PASS",
+        "TH-019=PASS",
+        "TH-020=PASS",
+        "TH-021=PASS",
+        "QC-024=SKIPPED"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    }
+  ]
+}

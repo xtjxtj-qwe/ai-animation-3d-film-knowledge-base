@@ -18,6 +18,8 @@ common_failures: ["只看成片不读制作解析。"]
 source: ["https://studio.blender.org/films/sprite-fright/", "https://studio.blender.org/blog/more-sprite-fright-production-lessons/", "https://studio.blender.org/blog/sprite-fright-set-dressing-tips/"]
 last_reviewed: "2026-12-12"
 verification: "官方页面与文章链接核验；未做项目验证"
+research_progress: "SOURCE_VERIFIED"
+study_type: "作品研究（制作复盘，未逐镜头）"
 tech_version: "Blender（官方版本未锁定）"
 related: ["RC-001", "CA-002", "CA-003"]
 supersedes: null

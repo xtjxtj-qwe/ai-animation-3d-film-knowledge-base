@@ -23,7 +23,18 @@
 | E3 | 有限生产验证 | 单个最小成片/单项制作任务通过，范围受限 |
 | E4 | 完整生产验证 | 多项目或完整短片流程，含人工审片与返修闭环 |
 
-映射规则：`REVIEWED≤E1`，`VERIFIED≤E2`，`LIMITED_PRODUCTION=E3`，`PRODUCTION=E4`。禁止反向越级。
+映射规则（V1.2 严格一一对应，禁止等级差推断）：
+
+| status | 唯一合法 evidence_level |
+|--------|------------------------|
+| DRAFT | E0 |
+| REVIEWED | E1 |
+| VERIFIED | E2 |
+| LIMITED_PRODUCTION | E3 |
+| PRODUCTION | E4 |
+| DEPRECATED | 不参与映射；必须写存在的 `supersedes` |
+
+旧版 `≤` 规则已废弃：`VERIFIED/E1`、`LIMITED_PRODUCTION/E2`、`PRODUCTION/E3`、`REVIEWED/E2`、`DRAFT/E4` 全部报错。`project_validated` 必须与状态一致，不能只靠证据等级推断。
 
 ## 3. 升级条件
 

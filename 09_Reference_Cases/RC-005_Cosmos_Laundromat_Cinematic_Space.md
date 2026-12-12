@@ -18,6 +18,8 @@ common_failures: ["镜头漂亮但空间不可理解。"]
 source: ["https://studio.blender.org/films/cosmos-laundromat/"]
 last_reviewed: "2026-12-12"
 verification: "官方页面核验；未逐镜头验证"
+research_progress: "SOURCE_VERIFIED"
+study_type: "作品研究（未逐镜头）"
 tech_version: "Blender（版本未锁定）"
 related: ["RC-001", "DS-001", "CINE-001", "LMR-001"]
 supersedes: null

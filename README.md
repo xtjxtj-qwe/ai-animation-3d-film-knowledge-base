@@ -1,4 +1,4 @@
-# AI 代码动画与 3D 影视制作知识库（V1.1）
+# AI 代码动画与 3D 影视制作知识库（V1.1 · 第二轮修复 / 校验机制 V1.2）
 
 面向 GPT / WorkBuddy / Codex 等 Agent 的专业动画制作知识库。目标是把动画原理、镜头设计、视觉设计、灯光渲染、导演叙事、技术美术、动态图形、角色动画、特效、后期声音与质量审查转化为**可执行、可验证、有边界**的规范。
 
@@ -14,7 +14,8 @@
 | [METADATA_SCHEMA.md](00_Overview/METADATA_SCHEMA.md) | 统一条目字段与冲突规则 |
 | [AGENT_USAGE.md](00_Overview/AGENT_USAGE.md) | Agent 十步工作流与规则类别处理 |
 | [VALIDATION_MATRIX.md](00_Overview/VALIDATION_MATRIX.md) | 11 领域 × LEVEL 1-4 验证矩阵 |
-| [QC_THRESHOLDS.json](00_Overview/QC_THRESHOLDS.json) | 21 项检查（7 硬性 / 6 原则 / 8 项目参数） |
+| [QC_THRESHOLDS.json](00_Overview/QC_THRESHOLDS.json) | 通用 QC 规则 v2（12 项；只定义逻辑与规则类别） |
+| [QC_PROFILES/TC-001.json](00_Overview/QC_PROFILES/TC-001.json) | 首个项目 Profile：帧数/分辨率/fps/主体/黑场/确定性开关 + 13 项项目专用检查 |
 | [TECH_BASELINE.md](00_Overview/TECH_BASELINE.md) | 工具版本范围、锚点与复审触发 |
 | [ALIASES.md](00_Overview/ALIASES.md) | 中文关键词 → 条目 ID |
 | [GAPS.md](00_Overview/GAPS.md) · [CHANGELOG.md](00_Overview/CHANGELOG.md) | 未解决缺口与变更记录 |
@@ -39,15 +40,22 @@
 ## 自动化校验
 
 ```bash
-node 00_Overview/metadata_validator.mjs   # 字段/状态/冲突校验
-node 00_Overview/link_checker.mjs         # 内部链接校验
-cd artifacts/TC-001 && node src/validate_qc.mjs  # 21 项量化验收
+node 00_Overview/metadata_validator.mjs                    # 严格状态/证据映射 + 全库检查
+node 00_Overview/tests/test_metadata_validator.mjs         # 22 个状态组合/一致性用例
+node 00_Overview/tests/test_validate_qc.mjs                # 17 个 QC 边界与失败用例
+node 00_Overview/tests/run_final_tests.mjs                 # 最终汇总测试（含链接/JSON/记忆清理）
+node 00_Overview/link_checker.mjs                          # 内部链接校验
+node artifacts/TC-001/src/validate_qc.mjs --project TC-001 # 通用 runner + TC-001 Profile
 ```
+
+新项目：复制 `00_Overview/QC_PROFILES/TC-001.json` 为 `{project_id}.json`，改项目参数后用 `--project {project_id}` 调用。TC-001 的 150 帧、24fps、ballY、帧目录只属于 TC-001，不是默认规则。
 
 依赖安装（仅在本地重新渲染时需要）：
 
 ```bash
 cd artifacts/TC-001
 npm install
-node src/render.mjs        # 渲染帧序列（需本地 HTTP 服务）
+CHROME_PATH="/path/to/chrome" node src/render.mjs  # 需本地 HTTP 服务；不硬编码本机路径
 ```
+
+公开仓库不含 `.workbuddy/`（Agent 私人记忆与会话数据）；该目录仅存在于本地工作环境。

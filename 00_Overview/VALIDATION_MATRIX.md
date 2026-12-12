@@ -1,6 +1,8 @@
 # 跨领域制作验证矩阵（V1.1）
 
 > 目的：检验知识库是否真的能指导制作，而不是只被检索。技术运行成功只到 LEVEL 1；视觉质量与艺术表现必须到 LEVEL 3/4。
+>
+> QC 调用关系（V1.2）：`QC_THRESHOLDS.json` 只定义通用检查逻辑与规则类别；每个项目的帧数、fps、分辨率、帧目录、主体、镜头、黑场豁免、确定性开关与音画容差写在 `QC_PROFILES/{project_id}.json`。runner 用 `--project` 选择 Profile。TC-001 回归通过只说明该最小用例通过，不等于 LEVEL 3/4。
 
 ## 1. 分级定义
 
@@ -25,7 +27,7 @@
 | Character Animation | 重心与表演 | 行走循环 + 情绪反应 | 绑定、beat 表 | 动作 clip + 检查表 | CA-002/003 人工 + 循环接缝检查 | 无滑步、静音可读情绪 | 锁定支撑脚、重设错峰 |
 | Visual Effects | 效果因果与可复现 | 粒子 + 刚体缓存 | 发射表/缓存 | 帧序列 + 缓存路径 | VFX-001/002 + 重复播放 | 因果清晰、结果一致 | 固定 seed、烘焙缓存 |
 | Post Production & Sound | 声画节奏与镜头匹配 | 剪辑 + 调色 + 混音 | 帧号事件表 | 剪辑表、声音表 | PP-001~003 + 静音/闭眼测试 | 声画同步、对白清晰 | 以帧号重对齐 |
-| Quality Control | 交付前全量检查 | 自动 + 五遍审片 | 全部证据 | qc-report.md + 阈值报告 | QC-001/002 | 无 P0、无硬约束失败 | 写失败案例后复检 |
+| Quality Control | 交付前全量检查 | 通用规则 + 项目 Profile + 五遍审片 | 全部证据 | qc-report.md + 阈值报告 | QC-001/002；`QC_THRESHOLDS.json` 通用规则 + `QC_PROFILES/{id}.json` | 无 P0、无硬约束失败；REVIEW 有偏离理由 | 写失败案例后复检 |
 
 ## 3. 艺术表现专项（LEVEL 4 必答）
 

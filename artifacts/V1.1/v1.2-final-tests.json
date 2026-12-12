@@ -1,0 +1,116 @@
+{
+  "schema": "v1.2-final-tests/v1",
+  "generated": "2026-12-12T12:21:17.295Z",
+  "branch": "knowledge-base-v1.1",
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "tc001_scope": "最小 Web 用例；不代表完整短片或艺术质量验证"
+  },
+  "results": [
+    {
+      "name": "Metadata 正确/错误状态组合测试",
+      "status": "PASS",
+      "command": "node 00_Overview/tests/test_metadata_validator.mjs",
+      "exit_code": 0,
+      "started": "2026-12-12T12:21:12.350Z",
+      "evidence": "metadata validator tests: 22/22 -> artifacts\\V1.1\\metadata-validator-tests.json"
+    },
+    {
+      "name": "Metadata 全库检查",
+      "status": "PASS",
+      "command": "node 00_Overview/metadata_validator.mjs",
+      "exit_code": 0,
+      "started": "2026-12-12T12:21:12.576Z",
+      "evidence": "status: {\"LIMITED_PRODUCTION\":9,\"VERIFIED\":2,\"REVIEWED\":19} evidence: {\"E3\":9,\"E2\":2,\"E1\":19}"
+    },
+    {
+      "name": "QC 边界测试套件（生成用例结果）",
+      "status": "PASS",
+      "command": "node 00_Overview/tests/test_validate_qc.mjs",
+      "exit_code": 0,
+      "started": "2026-12-12T12:21:12.759Z",
+      "evidence": "QC boundary tests: 17/17 -> artifacts\\V1.1\\qc-boundary-tests.json"
+    },
+    {
+      "name": "QC 空目录测试",
+      "status": "PASS",
+      "command": "node 00_Overview/tests/test_validate_qc.mjs",
+      "exit_code": 0,
+      "evidence": "expect=[\"TH-019=FAIL\",\"TH-020=FAIL\"] actual=[\"TH-019=FAIL\",\"TH-020=FAIL\"]"
+    },
+    {
+      "name": "QC 缺帧测试",
+      "status": "PASS",
+      "command": "node 00_Overview/tests/test_validate_qc.mjs",
+      "exit_code": 0,
+      "evidence": "expect=[\"TH-019=FAIL\",\"QC-023=FAIL\"] actual=[\"TH-019=FAIL\",\"QC-023=FAIL\"]"
+    },
+    {
+      "name": "QC 黑帧测试",
+      "status": "PASS",
+      "command": "node 00_Overview/tests/test_validate_qc.mjs",
+      "exit_code": 0,
+      "evidence": "expect=[\"TH-020=FAIL\"] actual=[\"TH-020=FAIL\"]"
+    },
+    {
+      "name": "QC 有意黑场豁免测试",
+      "status": "PASS",
+      "command": "node 00_Overview/tests/test_validate_qc.mjs",
+      "exit_code": 0,
+      "evidence": "expect=[\"TH-020=PASS\"] actual=[\"TH-020=PASS\"]"
+    },
+    {
+      "name": "QC 多镜头主体位置测试",
+      "status": "PASS",
+      "command": "node 00_Overview/tests/test_validate_qc.mjs",
+      "exit_code": 0,
+      "evidence": "expect=[\"TH-021=FAIL\"] actual=[\"TH-021=PASS/FAIL\"]"
+    },
+    {
+      "name": "QC 非硬性规则 REVIEW 测试",
+      "status": "PASS",
+      "command": "node 00_Overview/tests/test_validate_qc.mjs",
+      "exit_code": 0,
+      "evidence": "expect=[\"QC-024=REVIEW\"] actual=[\"QC-024=REVIEW\"]"
+    },
+    {
+      "name": "TC-001 原配置完整回归",
+      "status": "PASS",
+      "command": "node artifacts/TC-001/src/validate_qc.mjs --project TC-001",
+      "exit_code": 0,
+      "started": "2026-12-12T12:21:14.251Z",
+      "evidence": "PASSED: passed=24 review=0 skipped=1 hard_failed=0 total=25 -> artifacts\\TC-001\\qc-threshold-report.json"
+    },
+    {
+      "name": "TC-001 原 21 项 ID 全部存在",
+      "status": "PASS",
+      "command": "inspect artifacts/TC-001/qc-threshold-report.json",
+      "exit_code": 0,
+      "evidence": "missing=[] summary={\"total\":25,\"passed\":24,\"review\":0,\"skipped\":1,\"hard_failed\":0,\"status\":\"PASSED\"}"
+    },
+    {
+      "name": "Markdown 内部链接检查",
+      "status": "PASS",
+      "command": "node 00_Overview/link_checker.mjs",
+      "exit_code": 0,
+      "started": "2026-12-12T12:21:17.040Z",
+      "evidence": "md=72 links=40 broken=0"
+    },
+    {
+      "name": "JSON 解析检查",
+      "status": "PASS",
+      "command": "parse 9 JSON files",
+      "exit_code": 0,
+      "evidence": "9 files OK"
+    },
+    {
+      "name": "个人记忆文件清理检查",
+      "status": "PASS",
+      "command": "git ls-files + .gitignore",
+      "exit_code": 0,
+      "evidence": "tracked_leaks=[] gitignore_has_workbuddy=true"
+    }
+  ]
+}

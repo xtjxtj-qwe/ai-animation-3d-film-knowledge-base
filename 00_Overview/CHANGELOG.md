@@ -17,6 +17,20 @@
 
 ---
 
+## 2026-12-12（V1.1 第二轮修复 · 校验机制 V1.2）
+- 变更类型：校验机制修复 + 配置分层 + 证据质量提升 + 隐私清理
+- 涉及条目：RC-002~011（新增研究进度/类型）、CA-001、VFX-001/002、PP-002/003（技术准确性修订）；条目状态均未升级
+- 知识来源：Blender 4.5 LTS 官方手册（glTF 导出、Rigid Body Cache、Compositing）、MDN Web Audio/OfflineAudioContext、three.js examples 索引、Remotion Showcase/Automate、GitHub Unwrapped 官方仓库
+- 变更内容：
+  - `metadata_validator.mjs` 改为严格 `status↔evidence_level` 映射；DEPRECATED/supersedes、related、category、空值、占位 source 全部强校验；新增 22 个自动化测试。
+  - `QC_THRESHOLDS.json` 升 v2：12 项通用规则；新增 `QC_PROFILES/TC-001.json`（11 个必填字段 + 13 项项目专用检查）；`validate_qc.mjs` 改为通用 runner（`--project`）。
+  - 修复空目录/缺帧/文件数/黑场豁免/多主体多镜头/跨镜头边界/像素与字节比较/确定性开关/linear 策略/非硬性 REVIEW；新增 17 个边界测试。
+  - RC-006~009 链接细化到具体作品/示例 URL，新增 `research_progress`/`study_type`，未拉片不写时间码；新增参考案例模板。
+  - 公开仓库移除 `.workbuddy/memory/*` 跟踪并加入 `.gitignore`；删除 TC-001 渲染脚本中的本机 Chrome 绝对路径，改为 `CHROME_PATH`。
+- 验证方式：metadata 22/22；metadata 全库 30 条 0 错误；QC 边界 17/17；TC-001 原 21 项 ID 全部通过（25 项中 24 PASS / 1 SKIPPED）；链接 0 失效；9 个 JSON 解析通过；最终汇总 14/14
+- 适用技术版本：Blender 4.5 LTS 文档锚点；Three.js 官方 examples 当前版本；Node 22.23.4 / sharp 0.33.5（TC-001 本地依赖未变）
+- 实际项目验证：否（未新增成片；TC-001 回归仅证明最小 Web 用例）
+
 ## 2026-12-12（V1.1 · 架构审查与专业化升级）
 - 变更类型：状态体系重构 + Metadata 统一 + QC 规则分类 + 新增领域与案例 + 验证体系
 - 涉及条目：AP-001~FC-001（11 条状态重定）；CA-001~003、VFX-001~003、PP-001~003（新增 9 条）；RC-002~011（新增 10 个案例）

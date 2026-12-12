@@ -7,7 +7,9 @@ import { fileURLToPath } from "node:url";
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), "..");
 const FRAMES = path.join(ROOT, "frames");
 const PAGE_URL = "http://127.0.0.1:8123/index.html";
-const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
+// 不把本机绝对路径写入公开仓库；运行前用环境变量提供 Chrome 可执行文件位置。
+const CHROME = process.env.CHROME_PATH;
+if (!CHROME) throw new Error("缺少 CHROME_PATH：请设置为本地 Chrome 可执行文件的绝对路径");
 
 await fs.mkdir(FRAMES, { recursive: true });
 

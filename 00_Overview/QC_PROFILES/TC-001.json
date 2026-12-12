@@ -1,0 +1,259 @@
+{
+  "schema": "qc-profile/v1",
+  "project_id": "TC-001",
+  "title": "首个成片验证用例 · Bounce & Title",
+  "note": "本文件是第一个项目 Profile 示例。所有数值仅适用于 TC-001，不是其他项目的默认规则。",
+  "resolution": { "width": 1280, "height": 720 },
+  "fps": 24,
+  "frame_count": 150,
+  "shots": [
+    { "id": "S01", "from": 0, "to": 47, "description": "单球下落与弹跳" },
+    { "id": "S02", "from": 48, "to": 107, "description": "焦距/机位变化" },
+    { "id": "S03", "from": 108, "to": 149, "description": "标题停留" }
+  ],
+  "frame_directory": "artifacts/TC-001/frames",
+  "frame_pattern": "^frame-(\\d{4})\\.png$",
+  "expected_files": {
+    "mode": "range",
+    "prefix": "frame-",
+    "from": 0,
+    "to": 149,
+    "extension": ".png"
+  },
+  "tracked_subjects": [
+    {
+      "id": "ball",
+      "field": "ballY",
+      "shot": "S01",
+      "tracking": "metrics.json frame-by-frame",
+      "max_delta": 0.5,
+      "cut_frames": []
+    }
+  ],
+  "intentional_black_ranges": [],
+  "deterministic_render_required": true,
+  "determinism_comparison": "decoded_pixels",
+  "black_frame_min_mean": 8,
+  "audio_sync_tolerance": 1,
+  "source_rules": {
+    "strip_comments": true,
+    "forbidden_patterns": [
+      "Math\\.random\\s*\\(",
+      "Date\\.now\\s*\\("
+    ],
+    "linear_policy": {
+      "mode": "REVIEW_REQUIRES_JUSTIFICATION",
+      "pattern": "\\blinear\\b",
+      "justification_markers": ["LINEAR_OK:", "UI_LINEAR", "linearGradient"],
+      "note": "linear 可能属于 UI/机械/渐变用法；仅提示 REVIEW，不自动阻断，也不做简单全量禁止。"
+    }
+  },
+  "inputs": {
+    "metrics": "artifacts/TC-001/metrics.json",
+    "qc_report": "artifacts/TC-001/qc-report.md",
+    "source_file": "artifacts/TC-001/index.html",
+    "spec_file": [
+      "artifacts/TC-001/index.html",
+      "artifacts/TC-001/src/render.mjs"
+    ],
+    "gray_frame": "artifacts/TC-001/frames/frame-0130-gray.png",
+    "luma_frame": "artifacts/TC-001/frames/frame-0060.png",
+    "determinism_pair": [
+      "artifacts/TC-001/frames/frame-0060-a.png",
+      "artifacts/TC-001/frames/frame-0060-b.png"
+    ],
+    "audio_events": []
+  },
+  "export_files": [
+    "artifacts/TC-001/preview.mp4"
+  ],
+  "project_checks": [
+    {
+      "id": "TH-003",
+      "name": "下落段逐帧位移单调加速",
+      "source": "AP-001",
+      "severity": "P1",
+      "kind": "delta_monotonic_increasing",
+      "params": { "shot": "S01", "from": 0, "to": 24, "field": "ballY", "direction": "down", "epsilon": 0.000001 },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "TC-001 有机运动",
+      "exceptions": "机械运动、定格风格可匀速，须写明创作意图",
+      "acceptance": "自动化提供证据，人工审查可解释偏离"
+    },
+    {
+      "id": "TH-004",
+      "name": "触地过冲幅度 3%-8%",
+      "source": "AP-001",
+      "severity": "P1",
+      "kind": "metric_extreme_range",
+      "params": { "field": "squashY", "mode": "max", "min": 1.03, "max": 1.08 },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 弹跳动作",
+      "exceptions": "风格化夸张可超出区间，须在项目参数表声明",
+      "acceptance": "过冲值落在项目声明区间"
+    },
+    {
+      "id": "TH-005",
+      "name": "附属压缩错帧 2 帧",
+      "source": "AP-001",
+      "severity": "P1",
+      "kind": "event_lag",
+      "params": {
+        "trigger": { "field": "squashY", "op": "lt", "value": 0.9 },
+        "response": { "field": "shadowScale", "op": "gt", "value": 1 },
+        "expected": 2,
+        "tolerance": 0
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 附属冲击环",
+      "exceptions": "附属物数量或材质不同可调整延迟，须记录",
+      "acceptance": "延迟帧数等于项目声明值"
+    },
+    {
+      "id": "TH-006",
+      "name": "S02 焦距恒定 50mm",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "focal_constant",
+      "params": { "shot": "S02", "expected": 50, "tolerance": 0.01 },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 S02 单镜头",
+      "exceptions": "创作性变形不在此检查范围",
+      "acceptance": "焦距等于项目分镜表"
+    },
+    {
+      "id": "TH-007",
+      "name": "S02 机位距离 5m→2.6m",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "camera_dolly",
+      "params": { "shot": "S02", "start": 5, "end": 2.6, "tolerance": 0.01 },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 S02 单镜头",
+      "exceptions": "变焦镜头需另行声明",
+      "acceptance": "机位距离符合分镜表"
+    },
+    {
+      "id": "TH-008",
+      "name": "S02 起点主体占比 30%-35%",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "subject_ratio",
+      "params": { "shot": "S02", "position": "first", "min": 0.3, "max": 0.35 },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 S02 起点景别",
+      "exceptions": "其他景别需按分镜目标重设区间",
+      "acceptance": "占比落在项目景别目标区间"
+    },
+    {
+      "id": "TH-009",
+      "name": "S02 终点主体占比 55%-65%",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "subject_ratio",
+      "params": { "shot": "S02", "position": "last", "min": 0.55, "max": 0.65 },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 S02 终点景别",
+      "exceptions": "其他景别需按分镜目标重设区间",
+      "acceptance": "占比落在项目景别目标区间"
+    },
+    {
+      "id": "TH-010",
+      "name": "S03 近景焦距 ≥50mm",
+      "source": "CINE-001",
+      "severity": "P1",
+      "kind": "metric_min",
+      "params": { "shot": "S03", "field": "focal", "min": 50 },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "人物近景",
+      "exceptions": "风格化变形宽银幕等可例外，须注明",
+      "acceptance": "自动化提供证据，人工审查可解释偏离"
+    },
+    {
+      "id": "TH-011",
+      "name": "标题与背景灰度对比 ≥30%",
+      "source": "VD-001",
+      "severity": "P1",
+      "kind": "image_contrast",
+      "params": {
+        "image": "gray_frame",
+        "title_region": { "x": 280, "y": 190, "w": 720, "h": 120 },
+        "background_region": { "x": 0, "y": 20, "w": 300, "h": 120 },
+        "min_delta_percent": 30
+      },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "单主焦点标题画面",
+      "exceptions": "多焦点画面须说明阅读顺序",
+      "acceptance": "灰度图主焦点可辨"
+    },
+    {
+      "id": "TH-012",
+      "name": "暗部 ≥5% 亮度、亮部 ≤95% 亮度",
+      "source": "LMR-001",
+      "severity": "P1",
+      "kind": "luma_percentiles",
+      "params": { "image": "luma_frame", "p5_min": 13, "p95_max": 242 },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "常规曝光风格",
+      "exceptions": "高调/低调风格可突破区间，须写明风格目标",
+      "acceptance": "直方图符合风格目标"
+    },
+    {
+      "id": "TH-014",
+      "name": "标题完全不透明停留 ≥24 帧",
+      "source": "MG-001",
+      "severity": "P1",
+      "kind": "opacity_plateau",
+      "params": { "shot": "S03", "threshold": 1, "min_frames": 24 },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 7 字标题",
+      "exceptions": "多语言/长段落按阅读测试重设",
+      "acceptance": "停留帧数符合项目文案表"
+    },
+    {
+      "id": "TH-015",
+      "name": "标题入场 10f / 退场 6f 时序窗口",
+      "source": "MG-001",
+      "severity": "P1",
+      "kind": "frame_values",
+      "params": {
+        "field": "titleOpacity",
+        "assertions": [
+          { "frame": 108, "max": 0.01 },
+          { "frame": 117, "min": 0.99 },
+          { "frame": 141, "min": 0.99 },
+          { "frame": 147, "max": 0.01 }
+        ]
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "TC-001 标题时序",
+      "exceptions": "强节奏音乐可调整，须记录理由",
+      "acceptance": "入场/退场符合项目常量表"
+    },
+    {
+      "id": "TH-016",
+      "name": "标题位移 ≤字高 30%",
+      "source": "MG-001",
+      "severity": "P1",
+      "kind": "metric_max_ratio",
+      "params": { "field": "titleY", "glyph_height_px": 96, "max_ratio": 0.3 },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "阅读型文字动画",
+      "exceptions": "装饰性文字可加大运动，须做可读性测试",
+      "acceptance": "暂停帧可读"
+    }
+  ]
+}

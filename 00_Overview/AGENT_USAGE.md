@@ -11,7 +11,7 @@
 5. **选技术路线**：查 `TECH_BASELINE.md`；Blender/Three.js/Remotion/GSAP 按适用性选择，不逢新必用。
 6. **出方案**：制作前写「视觉方案 + 技术方案」：风格目标、镜头表、beat 表、工具、参数假设。
 7. **执行中调用规范**：每个阶段开始前重读对应条目的「Agent 执行规范」，不是开始时就读完忘掉。
-8. **自动检查**：交付前运行 `validate_qc.mjs`；HARD_CONSTRAINT 失败即停，非硬性失败写偏离理由。
+8. **自动检查**：交付前复制 `QC_PROFILES/TC-001.json` 为项目 Profile 并改参数，运行 `node artifacts/TC-001/src/validate_qc.mjs --project <id>`；通用规则在 `QC_THRESHOLDS.json`，项目数值/路径/主体/黑场只在 Profile。HARD_CONSTRAINT 失败即停，非硬性失败产生 `REVIEW` 并写偏离理由；`SKIPPED` 表示规则未启用，不计为通过。
 9. **人工视觉检查**：执行 QC-001 五遍审片与 VALIDATION_MATRIX 的 LEVEL 4 艺术问题。
 10. **沉淀失败**：问题写 Failure Case；验证通过的经验才写新条目并标注证据等级。
 
@@ -20,8 +20,9 @@
 | 类别 | Agent 行为 | 偏离条件 |
 |------|-------------|----------|
 | HARD_CONSTRAINT | 必须遵守，脚本阻断 | 仅项目规格明确声明豁免，且留证据 |
-| PROFESSIONAL_PRINCIPLE | 默认遵守 | 可因创作目的偏离，但必须在方案写明理由 |
-| PROJECT_PARAMETER | 按项目声明配置 | 换项目必须重设，不得继承 |
+| PROFESSIONAL_PRINCIPLE | 默认遵守；失败记为 REVIEW | 可因创作目的偏离，但必须在方案写明理由 |
+| PROJECT_PARAMETER | 按项目 Profile 配置；失败记为 REVIEW | 换项目必须重设，不得继承 |
+| SKIPPED（状态，非类别） | 规则未启用，不计 PASS 也不阻断 | 例如未要求确定性渲染、项目无音轨 |
 
 禁止行为：把 `PROJECT_PARAMETER` 说成「行业标准」；把 `LIMITED_PRODUCTION` 说成「已完整验证」；把代码运行成功说成「视觉合格」。
 
@@ -57,6 +58,7 @@
 
 - `STATUS_SYSTEM.md`：状态与证据等级定义。
 - `METADATA_SCHEMA.md`：条目字段规范。
-- `QC_THRESHOLDS.json`：机器检查规则。
+- `QC_THRESHOLDS.json`：通用机器检查规则（逻辑与类别）。
+- `QC_PROFILES/{project_id}.json`：项目参数与项目专用检查；调用关系见 `QC_THRESHOLDS.json` 的 `architecture` 字段。
 - `VALIDATION_MATRIX.md`：分级验证任务。
 - `TECH_BASELINE.md`：版本与升级触发条件。

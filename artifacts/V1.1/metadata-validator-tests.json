@@ -1,0 +1,344 @@
+{
+  "schema": "metadata-validator-tests/v1.2",
+  "generated": "2026-12-12T12:21:12.561Z",
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0
+  },
+  "cases": [
+    {
+      "name": "正确组合 REVIEWED/E1",
+      "expect": [],
+      "actual": [],
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "正确组合 VERIFIED/E2",
+      "expect": [],
+      "actual": [],
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "正确组合 LIMITED_PRODUCTION/E3",
+      "expect": [],
+      "actual": [],
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "正确组合 PRODUCTION/E4",
+      "expect": [],
+      "actual": [],
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "正确组合 DRAFT/E0",
+      "expect": [],
+      "actual": [],
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "正确组合 DEPRECATED + 有效 supersedes",
+      "expect": [],
+      "actual": [],
+      "pass": true,
+      "detail": []
+    },
+    {
+      "name": "错误组合 VERIFIED/E1",
+      "expect": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "actual": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "STATUS_EVIDENCE_MISMATCH",
+          "message": "status 与 evidence_level 不匹配: VERIFIED/E1，要求 E2"
+        }
+      ]
+    },
+    {
+      "name": "错误组合 LIMITED_PRODUCTION/E2",
+      "expect": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "actual": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "STATUS_EVIDENCE_MISMATCH",
+          "message": "status 与 evidence_level 不匹配: LIMITED_PRODUCTION/E2，要求 E3"
+        }
+      ]
+    },
+    {
+      "name": "错误组合 PRODUCTION/E3",
+      "expect": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "actual": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "STATUS_EVIDENCE_MISMATCH",
+          "message": "status 与 evidence_level 不匹配: PRODUCTION/E3，要求 E4"
+        }
+      ]
+    },
+    {
+      "name": "错误组合 REVIEWED/E2",
+      "expect": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "actual": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "STATUS_EVIDENCE_MISMATCH",
+          "message": "status 与 evidence_level 不匹配: REVIEWED/E2，要求 E1"
+        }
+      ]
+    },
+    {
+      "name": "错误组合 DRAFT/E4",
+      "expect": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "actual": [
+        "STATUS_EVIDENCE_MISMATCH"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "STATUS_EVIDENCE_MISMATCH",
+          "message": "status 与 evidence_level 不匹配: DRAFT/E4，要求 E0"
+        }
+      ]
+    },
+    {
+      "name": "project_validated=true 但 REVIEWED",
+      "expect": [
+        "PROJECT_VALIDATED_STATUS"
+      ],
+      "actual": [
+        "PROJECT_VALIDATED_STATUS"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "PROJECT_VALIDATED_STATUS",
+          "message": "project_validated=true 但状态为 REVIEWED"
+        }
+      ]
+    },
+    {
+      "name": "production 状态但 project_validated=false",
+      "expect": [
+        "PROJECT_VALIDATED_STATUS"
+      ],
+      "actual": [
+        "PROJECT_VALIDATED_STATUS"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "PROJECT_VALIDATED_STATUS",
+          "message": "PRODUCTION 必须 project_validated=true"
+        }
+      ]
+    },
+    {
+      "name": "DEPRECATED 缺 supersedes",
+      "expect": [
+        "DEPRECATED_SUPERSEDES"
+      ],
+      "actual": [
+        "DEPRECATED_SUPERSEDES"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "DEPRECATED_SUPERSEDES",
+          "message": "DEPRECATED 必须填写有效的 supersedes（条目 ID）"
+        }
+      ]
+    },
+    {
+      "name": "supersedes 指向不存在 ID",
+      "expect": [
+        "SUPERSEDES_MISSING"
+      ],
+      "actual": [
+        "SUPERSEDES_MISSING"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "SUPERSEDES_MISSING",
+          "message": "supersedes 指向不存在的条目: AP-999"
+        }
+      ]
+    },
+    {
+      "name": "related 指向不存在 ID",
+      "expect": [
+        "RELATED_MISSING"
+      ],
+      "actual": [
+        "RELATED_MISSING"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "RELATED_MISSING",
+          "message": "related 指向不存在的条目: RC-999"
+        }
+      ]
+    },
+    {
+      "name": "category 与目录不一致",
+      "expect": [
+        "CATEGORY_DIR"
+      ],
+      "actual": [
+        "CATEGORY_DIR"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "CATEGORY_DIR",
+          "message": "category=02_Cinematography 与目录 01_Animation_Principles 不一致"
+        }
+      ]
+    },
+    {
+      "name": "必填字段为空数组",
+      "expect": [
+        "MISSING_REQUIRED"
+      ],
+      "actual": [
+        "MISSING_REQUIRED"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "MISSING_REQUIRED",
+          "message": "必填字段缺失或为空值: principles"
+        }
+      ]
+    },
+    {
+      "name": "必填字段为空字符串",
+      "expect": [
+        "MISSING_REQUIRED"
+      ],
+      "actual": [
+        "MISSING_REQUIRED"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "MISSING_REQUIRED",
+          "message": "必填字段缺失或为空值: title"
+        }
+      ]
+    },
+    {
+      "name": "source 为占位文字",
+      "expect": [
+        "SOURCE_PLACEHOLDER"
+      ],
+      "actual": [
+        "MISSING_REQUIRED",
+        "SOURCE_PLACEHOLDER"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "MISSING_REQUIRED",
+          "message": "必填字段缺失或为空值: source"
+        },
+        {
+          "level": "ERROR",
+          "code": "SOURCE_PLACEHOLDER",
+          "message": "source 为占位文字: 待补充"
+        }
+      ]
+    },
+    {
+      "name": "source 为 N/A 占位",
+      "expect": [
+        "SOURCE_PLACEHOLDER"
+      ],
+      "actual": [
+        "MISSING_REQUIRED",
+        "SOURCE_PLACEHOLDER"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "MISSING_REQUIRED",
+          "message": "必填字段缺失或为空值: source"
+        },
+        {
+          "level": "ERROR",
+          "code": "SOURCE_PLACEHOLDER",
+          "message": "source 为占位文字: N/A"
+        }
+      ]
+    },
+    {
+      "name": "production 缺 verification_scope",
+      "expect": [
+        "MISSING_REQUIRED",
+        "SCOPE_REQUIRED"
+      ],
+      "actual": [
+        "MISSING_REQUIRED",
+        "SCOPE_REQUIRED"
+      ],
+      "pass": true,
+      "detail": [
+        {
+          "level": "ERROR",
+          "code": "MISSING_REQUIRED",
+          "message": "必填字段缺失或为空值: verification_scope"
+        },
+        {
+          "level": "ERROR",
+          "code": "SCOPE_REQUIRED",
+          "message": "PRODUCTION 必须填写 verification_scope"
+        }
+      ]
+    }
+  ]
+}

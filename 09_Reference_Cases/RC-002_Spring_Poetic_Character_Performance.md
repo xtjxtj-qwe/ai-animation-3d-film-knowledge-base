@@ -18,6 +18,8 @@ common_failures: ["只收藏视频链接。", "把官方资产直接用于商业
 source: ["https://studio.blender.org/films/spring/", "https://studio.blender.org/blog/spring-spring-open-content-overview/"]
 last_reviewed: "2026-12-12"
 verification: "官方页面访问核验；未逐镜头验证"
+research_progress: "SOURCE_VERIFIED"
+study_type: "作品研究（未逐镜头）"
 tech_version: "Blender（官方未在本库锁定版本）"
 related: ["RC-001", "CA-002", "DS-001"]
 supersedes: null

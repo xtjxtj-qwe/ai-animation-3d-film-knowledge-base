@@ -1,7 +1,7 @@
 {
-  "schema": "qc-thresholds/v1.1",
+  "schema": "qc-thresholds/v2",
   "updated": "2026-12-12",
-  "purpose": "V1.1：规则按 HARD_CONSTRAINT / PROFESSIONAL_PRINCIPLE / PROJECT_PARAMETER 分类；参数类规则不得视为行业统一标准",
+  "purpose": "V1.2：通用 QC 规则与项目 Profile 分层。通用规则只定义检查逻辑与规则类别，帧数、路径、主体、镜头、黑场范围等参数一律来自项目 Profile。",
   "source_entries": [
     "AP-001",
     "CINE-001",
@@ -13,32 +13,45 @@
     "QC-001",
     "FC-001"
   ],
-  "inputs": {
-    "metrics": "artifacts/TC-001/metrics.json",
-    "gray_frame": "artifacts/TC-001/frames/frame-0130-gray.png",
-    "luma_frame": "artifacts/TC-001/frames/frame-0060.png",
-    "determinism_pair": [
-      "artifacts/TC-001/frames/frame-0060-a.png",
-      "artifacts/TC-001/frames/frame-0060-b.png"
-    ],
-    "qc_report": "artifacts/TC-001/qc-report.md",
-    "source_file": "artifacts/TC-001/index.html"
+  "architecture": {
+    "general_rules": "本文件 checks：跨项目可复用的检查逻辑（kind / rule_class / enforcement / 参数来源）",
+    "project_profile": "00_Overview/QC_PROFILES/{project_id}.json：项目参数 + 项目专用检查（project_checks）",
+    "runner": "artifacts/TC-001/src/validate_qc.mjs 是通用 runner，调用：node <runner> --project <project_id> [--root <workspace>]",
+    "param_binding": "params.source=profile.<field> 表示该参数由 Profile 提供；通用规则不得硬编码具体项目路径、帧数或主体字段",
+    "default_project": "TC-001（仅为兼容旧命令；不代表其他项目默认值）",
+    "status_semantics": {
+      "PASS": "硬性或非硬性检查通过",
+      "REVIEW": "非硬性规则失败，必须写偏离理由，不静默通过",
+      "SKIPPED": "项目未启用该规则（如未要求确定性渲染、无音轨），既不通过也不阻断",
+      "FAIL": "硬性规则失败，阻断交付"
+    }
   },
+  "profile_required_fields": [
+    "project_id",
+    "resolution",
+    "fps",
+    "frame_count",
+    "shots",
+    "frame_directory",
+    "expected_files",
+    "tracked_subjects",
+    "intentional_black_ranges",
+    "deterministic_render_required",
+    "audio_sync_tolerance"
+  ],
   "checks": [
     {
       "id": "TH-001",
-      "name": "帧数与规格一致",
-      "source": "TC-001",
+      "name": "帧数与项目声明一致",
+      "source": "QC-001",
       "severity": "P0",
-      "kind": "frame_count",
-      "params": {
-        "expected": 150
-      },
+      "kind": "frame_count_match",
+      "params": { "expected": { "source": "profile.frame_count" } },
       "rule_class": "HARD_CONSTRAINT",
       "enforcement": "BLOCK",
       "applies_to": "所有交付项目",
-      "exceptions": "无；除非项目规格明确声明豁免",
-      "acceptance": "自动化必须通过"
+      "exceptions": "项目规格明确声明的非连续帧序列",
+      "acceptance": "metrics 条目数等于 Profile.frame_count"
     },
     {
       "id": "TH-002",
@@ -46,386 +59,177 @@
       "source": "QC-001",
       "severity": "P0",
       "kind": "console_errors_zero",
-      "params": {},
+      "params": { "source": "profile.inputs.metrics" },
       "rule_class": "HARD_CONSTRAINT",
       "enforcement": "BLOCK",
       "applies_to": "所有交付项目",
-      "exceptions": "无；除非项目规格明确声明豁免",
-      "acceptance": "自动化必须通过"
-    },
-    {
-      "id": "TH-003",
-      "name": "下落段逐帧位移单调加速",
-      "source": "AP-001",
-      "severity": "P1",
-      "kind": "delta_monotonic_increasing",
-      "params": {
-        "shot": "S01",
-        "from": 0,
-        "to": 24,
-        "field": "ballY",
-        "direction": "down",
-        "epsilon": 0.000001
-      },
-      "rule_class": "PROFESSIONAL_PRINCIPLE",
-      "enforcement": "REVIEW",
-      "applies_to": "有机运动",
-      "exceptions": "机械运动、定格风格可匀速，须写明创作意图",
-      "acceptance": "自动化提供证据，人工审查可解释偏离：中间帧位移分布与创作意图一致"
-    },
-    {
-      "id": "TH-004",
-      "name": "触地过冲幅度 3%-8%",
-      "source": "AP-001",
-      "severity": "P1",
-      "kind": "metric_extreme_range",
-      "params": {
-        "field": "squashY",
-        "mode": "max",
-        "min": 1.03,
-        "max": 1.08
-      },
-      "rule_class": "PROJECT_PARAMETER",
-      "enforcement": "CONFIG",
-      "applies_to": "TC-001 弹跳动作",
-      "exceptions": "风格化夸张可超出区间，须在项目参数表声明",
-      "acceptance": "按项目方案配置后自动检查：过冲值落在项目声明区间"
-    },
-    {
-      "id": "TH-005",
-      "name": "附属压缩错帧 2 帧",
-      "source": "AP-001",
-      "severity": "P1",
-      "kind": "event_lag",
-      "params": {
-        "trigger": {
-          "field": "squashY",
-          "op": "lt",
-          "value": 0.9
-        },
-        "response": {
-          "field": "shadowScale",
-          "op": "gt",
-          "value": 1
-        },
-        "expected": 2,
-        "tolerance": 0
-      },
-      "rule_class": "PROJECT_PARAMETER",
-      "enforcement": "CONFIG",
-      "applies_to": "TC-001 附属冲击环",
-      "exceptions": "附属物数量或材质不同可调整延迟，须记录",
-      "acceptance": "按项目方案配置后自动检查：延迟帧数等于项目声明值"
-    },
-    {
-      "id": "TH-006",
-      "name": "S02 焦距恒定 50mm",
-      "source": "CINE-001",
-      "severity": "P1",
-      "kind": "focal_constant",
-      "params": {
-        "shot": "S02",
-        "expected": 50,
-        "tolerance": 0.01
-      },
-      "rule_class": "PROJECT_PARAMETER",
-      "enforcement": "CONFIG",
-      "applies_to": "TC-001 S02 单镜头",
-      "exceptions": "创作性变形不在此检查范围",
-      "acceptance": "按项目方案配置后自动检查：焦距等于项目分镜表"
-    },
-    {
-      "id": "TH-007",
-      "name": "S02 机位距离 5m→2.6m",
-      "source": "CINE-001",
-      "severity": "P1",
-      "kind": "camera_dolly",
-      "params": {
-        "shot": "S02",
-        "start": 5,
-        "end": 2.6,
-        "tolerance": 0.01
-      },
-      "rule_class": "PROJECT_PARAMETER",
-      "enforcement": "CONFIG",
-      "applies_to": "TC-001 S02 单镜头",
-      "exceptions": "变焦镜头需另行声明",
-      "acceptance": "按项目方案配置后自动检查：机位距离符合分镜表"
-    },
-    {
-      "id": "TH-008",
-      "name": "S02 起点主体占比 30%-35%",
-      "source": "CINE-001",
-      "severity": "P1",
-      "kind": "subject_ratio",
-      "params": {
-        "shot": "S02",
-        "position": "first",
-        "min": 0.3,
-        "max": 0.35
-      },
-      "rule_class": "PROJECT_PARAMETER",
-      "enforcement": "CONFIG",
-      "applies_to": "TC-001 S02 起点景别",
-      "exceptions": "其他景别需按分镜目标重设区间",
-      "acceptance": "按项目方案配置后自动检查：占比落在项目景别目标区间"
-    },
-    {
-      "id": "TH-009",
-      "name": "S02 终点主体占比 55%-65%",
-      "source": "CINE-001",
-      "severity": "P1",
-      "kind": "subject_ratio",
-      "params": {
-        "shot": "S02",
-        "position": "last",
-        "min": 0.55,
-        "max": 0.65
-      },
-      "rule_class": "PROJECT_PARAMETER",
-      "enforcement": "CONFIG",
-      "applies_to": "TC-001 S02 终点景别",
-      "exceptions": "其他景别需按分镜目标重设区间",
-      "acceptance": "按项目方案配置后自动检查：占比落在项目景别目标区间"
-    },
-    {
-      "id": "TH-010",
-      "name": "S03 近景焦距 ≥50mm",
-      "source": "CINE-001",
-      "severity": "P1",
-      "kind": "metric_min",
-      "params": {
-        "shot": "S03",
-        "field": "focal",
-        "min": 50
-      },
-      "rule_class": "PROFESSIONAL_PRINCIPLE",
-      "enforcement": "REVIEW",
-      "applies_to": "人物近景",
-      "exceptions": "风格化变形宽银幕等可例外，须注明",
-      "acceptance": "自动化提供证据，人工审查可解释偏离：焦距选择与叙事目的一致"
-    },
-    {
-      "id": "TH-011",
-      "name": "标题与背景灰度对比 ≥30%",
-      "source": "VD-001",
-      "severity": "P1",
-      "kind": "image_contrast",
-      "params": {
-        "image": "gray_frame",
-        "title_region": {
-          "x": 280,
-          "y": 190,
-          "w": 720,
-          "h": 120
-        },
-        "background_region": {
-          "x": 0,
-          "y": 20,
-          "w": 300,
-          "h": 120
-        },
-        "min_delta_percent": 30
-      },
-      "rule_class": "PROFESSIONAL_PRINCIPLE",
-      "enforcement": "REVIEW",
-      "applies_to": "单主焦点标题画面",
-      "exceptions": "多焦点画面须说明阅读顺序",
-      "acceptance": "自动化提供证据，人工审查可解释偏离：灰度图主焦点可辨"
-    },
-    {
-      "id": "TH-012",
-      "name": "暗部 ≥5% 亮度、亮部 ≤95% 亮度",
-      "source": "LMR-001",
-      "severity": "P1",
-      "kind": "luma_percentiles",
-      "params": {
-        "image": "luma_frame",
-        "p5_min": 13,
-        "p95_max": 242
-      },
-      "rule_class": "PROFESSIONAL_PRINCIPLE",
-      "enforcement": "REVIEW",
-      "applies_to": "常规曝光风格",
-      "exceptions": "高调/低调风格可突破区间，须写明风格目标",
-      "acceptance": "自动化提供证据，人工审查可解释偏离：直方图符合风格目标"
+      "exceptions": "项目规格明确声明豁免",
+      "acceptance": "consoleErrors 为空"
     },
     {
       "id": "TH-013",
-      "name": "同帧双渲染逐像素一致",
+      "name": "同帧重复渲染一致性",
       "source": "TA-001",
       "severity": "P0",
       "kind": "pixel_identical",
       "params": {
-        "pair": "determinism_pair"
+        "pair": { "source": "profile.inputs.determinism_pair" },
+        "comparison": { "source": "profile.determinism_comparison", "allowed": ["decoded_pixels", "file_bytes"] },
+        "enabled_when": "profile.deterministic_render_required === true"
       },
       "rule_class": "HARD_CONSTRAINT",
       "enforcement": "BLOCK",
-      "applies_to": "所有交付项目",
-      "exceptions": "无；除非项目规格明确声明豁免",
-      "acceptance": "自动化必须通过"
-    },
-    {
-      "id": "TH-014",
-      "name": "标题完全不透明停留 ≥24 帧",
-      "source": "MG-001",
-      "severity": "P1",
-      "kind": "opacity_plateau",
-      "params": {
-        "shot": "S03",
-        "threshold": 1,
-        "min_frames": 24
-      },
-      "rule_class": "PROJECT_PARAMETER",
-      "enforcement": "CONFIG",
-      "applies_to": "TC-001 7 字标题",
-      "exceptions": "多语言/长段落按阅读测试重设",
-      "acceptance": "按项目方案配置后自动检查：停留帧数符合项目文案表"
-    },
-    {
-      "id": "TH-015",
-      "name": "标题入场 10f / 退场 6f 时序窗口",
-      "source": "MG-001",
-      "severity": "P1",
-      "kind": "frame_values",
-      "params": {
-        "field": "titleOpacity",
-        "assertions": [
-          {
-            "frame": 108,
-            "max": 0.01
-          },
-          {
-            "frame": 117,
-            "min": 0.99
-          },
-          {
-            "frame": 141,
-            "min": 0.99
-          },
-          {
-            "frame": 147,
-            "max": 0.01
-          }
-        ]
-      },
-      "rule_class": "PROJECT_PARAMETER",
-      "enforcement": "CONFIG",
-      "applies_to": "TC-001 标题时序",
-      "exceptions": "强节奏音乐可调整，须记录理由",
-      "acceptance": "按项目方案配置后自动检查：入场/退场符合项目常量表"
-    },
-    {
-      "id": "TH-016",
-      "name": "标题位移 ≤字高 30%",
-      "source": "MG-001",
-      "severity": "P1",
-      "kind": "metric_max_ratio",
-      "params": {
-        "field": "titleY",
-        "glyph_height_px": 96,
-        "max_ratio": 0.3
-      },
-      "rule_class": "PROFESSIONAL_PRINCIPLE",
-      "enforcement": "REVIEW",
-      "applies_to": "阅读型文字动画",
-      "exceptions": "装饰性文字可加大运动，须做可读性测试",
-      "acceptance": "自动化提供证据，人工审查可解释偏离：暂停帧可读"
+      "applies_to": "仅项目明确要求确定性渲染时",
+      "exceptions": "deterministic_render_required=false 时 SKIPPED，不作为阻断项",
+      "acceptance": "比较方式必须在报告中写明；decoded_pixels 为解码后像素，file_bytes 为文件字节"
     },
     {
       "id": "TH-017",
-      "name": "审片报告无 P0 / 未关闭 P1",
+      "name": "审片报告无未关闭阻断项",
       "source": "QC-001",
       "severity": "P0",
       "kind": "report_no_blockers",
-      "params": {
-        "file": "qc_report",
-        "required_pattern": "无 P0/P1 问题",
-        "forbidden_pattern": "(FAIL|P0[^\\n]*未关闭|P1[^\\n]*未关闭)"
-      },
+      "params": { "file": { "source": "profile.inputs.qc_report" } },
       "rule_class": "HARD_CONSTRAINT",
       "enforcement": "BLOCK",
       "applies_to": "所有交付项目",
-      "exceptions": "无；除非项目规格明确声明豁免",
-      "acceptance": "自动化必须通过"
+      "exceptions": "无",
+      "acceptance": "报告含通过声明且无 FAIL/未关闭 P0/P1"
     },
     {
       "id": "TH-018",
-      "name": "源码无随机源与线性插值（忽略注释）",
+      "name": "源码确定性风险模式检查",
       "source": "FC-001",
       "severity": "P1",
-      "kind": "source_no_forbidden_code",
+      "kind": "source_pattern_check",
       "params": {
-        "file": "source_file",
+        "file": { "source": "profile.inputs.source_file" },
         "strip_comments": true,
-        "patterns": [
-          "Math\\.random\\s*\\(",
-          "Date\\.now\\s*\\(",
-          "\\blinear\\b"
-        ]
+        "forbidden_patterns": { "source": "profile.source_rules.forbidden_patterns" },
+        "linear_policy": { "source": "profile.source_rules.linear_policy" }
       },
       "rule_class": "PROFESSIONAL_PRINCIPLE",
       "enforcement": "REVIEW",
-      "applies_to": "有机运动",
-      "exceptions": "机械运动、UI 线性位移、定格风格允许线性，须记录理由",
-      "acceptance": "自动化提供证据，人工审查可解释偏离：无机运动意图时不得全程线性"
+      "applies_to": "有机运动；linear 不得被字符串匹配一律判违规",
+      "exceptions": "UI/机械/线性渐变等用法须在项目规则中标记或写明理由",
+      "acceptance": "发现风险模式产生 REVIEW 与证据，不得静默通过；不因出现 linear 字样自动阻断"
     },
     {
       "id": "TH-019",
       "name": "帧序列完整无缺帧",
       "source": "QC-001",
       "severity": "P0",
+      "kind": "frame_files_complete",
+      "params": {
+        "dir": { "source": "profile.frame_directory" },
+        "expected_files": { "source": "profile.expected_files" }
+      },
       "rule_class": "HARD_CONSTRAINT",
       "enforcement": "BLOCK",
       "applies_to": "所有交付项目",
-      "exceptions": "仅项目规格明确声明的非连续区间可豁免",
-      "acceptance": "自动化必须通过",
-      "kind": "frame_files_complete",
-      "params": {
-        "dir": "artifacts/TC-001/frames",
-        "prefix": "frame-",
-        "from": 0,
-        "to": 149,
-        "extension": ".png"
-      }
+      "exceptions": "仅 Profile 声明的非连续区间可豁免",
+      "acceptance": "空目录、缺文件、目录不存在均判 FAIL"
     },
     {
       "id": "TH-020",
       "name": "无非预期黑帧",
       "source": "QC-001",
       "severity": "P0",
+      "kind": "no_black_frames",
+      "params": {
+        "dir": { "source": "profile.frame_directory" },
+        "intentional_black_ranges": { "source": "profile.intentional_black_ranges" },
+        "min_mean": { "source": "profile.black_frame_min_mean", "default": 8 }
+      },
       "rule_class": "HARD_CONSTRAINT",
       "enforcement": "BLOCK",
       "applies_to": "所有交付项目",
-      "exceptions": "有意黑场须在项目方案中逐帧声明",
-      "acceptance": "自动化必须通过",
-      "kind": "no_black_frames",
-      "params": {
-        "dir": "artifacts/TC-001/frames",
-        "pattern": "^frame-\\d{4}\\.png$",
-        "min_mean": 8
-      }
+      "exceptions": "有意黑场须在 Profile 中逐镜头或逐帧声明",
+      "acceptance": "空目录判 FAIL；声明豁免的帧不参与判断"
     },
     {
       "id": "TH-021",
-      "name": "无未设计空间位置跳变",
+      "name": "主体空间跳变检测（镜头内）",
       "source": "DS-001",
       "severity": "P0",
+      "kind": "tracked_subject_continuity",
+      "params": {
+        "subjects": { "source": "profile.tracked_subjects" },
+        "shots": { "source": "profile.shots" }
+      },
       "rule_class": "HARD_CONSTRAINT",
       "enforcement": "BLOCK",
-      "applies_to": "所有含可追踪主体的镜头",
-      "exceptions": "硬切镜头须在分镜中声明为设计跳变",
-      "acceptance": "自动化必须通过",
-      "kind": "max_frame_delta",
+      "applies_to": "Profile 中声明的 tracked_subjects",
+      "exceptions": "硬切/设计跳变须在 Profile.cut_frames 声明；镜头切换处不比较跨镜头相邻帧",
+      "acceptance": "每个主体必须指定 shot 与 tracking；仅在同一 shot 内计算相邻帧差值"
+    },
+    {
+      "id": "QC-022",
+      "name": "分辨率与帧率符合项目规格",
+      "source": "QC-002",
+      "severity": "P0",
+      "kind": "resolution_fps_match",
       "params": {
-        "field": "ballY",
-        "max_delta": 0.5
-      }
+        "resolution": { "source": "profile.resolution" },
+        "fps": { "source": "profile.fps" },
+        "spec_file": { "source": "profile.inputs.spec_file", "optional": true }
+      },
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有交付项目",
+      "exceptions": "多规格交付须在 Profile 中逐项声明",
+      "acceptance": "源文件或指标中的 width/height/fps 与 Profile 一致；无可核对证据时 REVIEW"
+    },
+    {
+      "id": "QC-023",
+      "name": "帧文件数量与项目声明一致",
+      "source": "QC-001",
+      "severity": "P0",
+      "kind": "file_count_match",
+      "params": {
+        "dir": { "source": "profile.frame_directory" },
+        "expected_files": { "source": "profile.expected_files" }
+      },
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有交付项目",
+      "exceptions": "辅助帧命名须在 Profile 中声明并排除",
+      "acceptance": "匹配帧命名的文件数等于 Profile.expected_files 数量"
+    },
+    {
+      "id": "QC-024",
+      "name": "音画同步检查",
+      "source": "PP-001",
+      "severity": "P1",
+      "kind": "audio_sync",
+      "params": {
+        "events": { "source": "profile.inputs.audio_events", "optional": true },
+        "tolerance": { "source": "profile.audio_sync_tolerance" }
+      },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "Profile 声明了 audio_events 的项目",
+      "exceptions": "实验性对位须写明创作理由",
+      "acceptance": "偏差在容差内；无音轨时 SKIPPED；不达标产生 REVIEW"
+    },
+    {
+      "id": "QC-025",
+      "name": "导出文件完整性",
+      "source": "QC-001",
+      "severity": "P0",
+      "kind": "export_files_complete",
+      "params": { "files": { "source": "profile.export_files" } },
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "所有交付项目",
+      "exceptions": "无导出物的中间草稿不适用",
+      "acceptance": "每个声明文件存在且非空；未声明导出文件时 SKIPPED"
     }
   ],
   "classification": {
     "HARD_CONSTRAINT": "不可违反；失败即阻断交付",
-    "PROFESSIONAL_PRINCIPLE": "专业原则；允许偏离但必须写明理由并接受人工审查",
-    "PROJECT_PARAMETER": "项目级参数；必须在项目方案中声明适用范围"
+    "PROFESSIONAL_PRINCIPLE": "专业原则；失败产生 REVIEW，允许偏离但必须写明理由并人工审查",
+    "PROJECT_PARAMETER": "项目级参数；必须在项目 Profile 中声明，换项目必须重设",
+    "SKIPPED": "规则未启用；不计入 PASS，也不阻断"
   }
 }

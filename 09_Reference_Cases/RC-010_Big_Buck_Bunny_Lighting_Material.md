@@ -18,6 +18,8 @@ common_failures: ["环境细节抢主体。"]
 source: ["https://studio.blender.org/films/big-buck-bunny/"]
 last_reviewed: "2026-12-12"
 verification: "官方页面核验；未逐镜头验证"
+research_progress: "SOURCE_VERIFIED"
+study_type: "作品研究（未逐镜头）"
 tech_version: "Blender（版本未锁定）"
 related: ["RC-001", "VD-001", "LMR-001", "DS-001"]
 supersedes: null

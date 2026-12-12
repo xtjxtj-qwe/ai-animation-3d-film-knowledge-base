@@ -15,12 +15,15 @@
 | [METADATA_SCHEMA.md](./METADATA_SCHEMA.md) | 统一字段、冲突规则、迁移示例 |
 | [AGENT_USAGE.md](./AGENT_USAGE.md) | Agent 十步工作流与规则类别处理 |
 | [VALIDATION_MATRIX.md](./VALIDATION_MATRIX.md) | 11 领域 × LEVEL 1-4 验证任务 |
-| [QC_THRESHOLDS.json](./QC_THRESHOLDS.json) | 21 项机器检查规则（7 硬性 / 6 原则 / 8 项目参数） |
+| [QC_THRESHOLDS.json](./QC_THRESHOLDS.json) | 通用 QC 规则 v2（12 项；跨项目复用，不含项目路径/帧数） |
+| [QC_PROFILES/TC-001.json](./QC_PROFILES/TC-001.json) | 项目 QC Profile 示例：TC-001 参数 + 13 项项目专用检查 |
+| [tests/](./tests/) | 自动化用例：metadata 22 项、QC 边界 17 项、最终汇总 14 项 |
 | [TECH_BASELINE.md](./TECH_BASELINE.md) | 工具版本范围、验证锚点、升级触发 |
 | [ALIASES.md](./ALIASES.md) / `aliases.json` | 中文自然语言 → 条目 ID |
 | [GAPS.md](./GAPS.md) / [CHANGELOG.md](./CHANGELOG.md) | 未解决缺口与变更记录 |
-| [V1.1_REVIEW_REPORT.md](./V1.1_REVIEW_REPORT.md) | 本轮审查发现与修改理由 |
-| [V1.1_VALIDATION_REPORT.md](./V1.1_VALIDATION_REPORT.md) | 自动化校验结果与未完成验证 |
+| [V1.1_REVIEW_REPORT.md](./V1.1_REVIEW_REPORT.md) | 本轮审查发现与修改理由（含第二轮修复） |
+| [V1.1_VALIDATION_REPORT.md](./V1.1_VALIDATION_REPORT.md) | 自动化校验结果与未完成验证（含 V1.2 14/14） |
+| [V1.2_FILE_CHANGES.md](./V1.2_FILE_CHANGES.md) | 第二轮修复文件变更清单 |
 
 ## 1. 状态定义（摘要）
 
@@ -33,7 +36,7 @@
 | PRODUCTION | 完整生产流程验证 | E4 |
 | DEPRECATED | 过时或被替代 | — |
 
-完整规则见 `STATUS_SYSTEM.md`。禁止只看状态不看 `verification_scope`。
+V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERIFIED=E2 / LIMITED_PRODUCTION=E3 / PRODUCTION=E4）；DEPRECATED 独立，必须指向存在的替代 ID。完整规则见 `STATUS_SYSTEM.md`。禁止只看状态不看 `verification_scope`。
 
 ## 2. 领域索引
 
@@ -125,7 +128,10 @@
 - 元数据：按 `METADATA_SCHEMA.md`，宁缺勿编。
 - 新条目：DRAFT → REVIEWED → VERIFIED → LIMITED_PRODUCTION → PRODUCTION，每级需证据。
 - 降级：证据不足或字段冲突即降级，见 `STATUS_SYSTEM.md`。
+- 参考案例新增 `research_progress`（DISCOVERED → SOURCE_VERIFIED → CONTENT_REVIEWED → SHOT_ANALYZED → REPRODUCTION_TESTED）与 `study_type`（作品研究 / 技术示例研究）；模板见 `09_Reference_Cases/_TEMPLATE_参考案例.md`。
 - 每次变更更新 `CHANGELOG.md`、`GAPS.md`、本 INDEX；自动校验：
   - `node 00_Overview/metadata_validator.mjs`
+  - `node 00_Overview/tests/test_metadata_validator.mjs`
   - `node 00_Overview/link_checker.mjs`
-  - `cd artifacts/TC-001 && node src/validate_qc.mjs`
+  - `node artifacts/TC-001/src/validate_qc.mjs --project TC-001`（通用 runner 读取 Profile）
+  - `node 00_Overview/tests/run_final_tests.mjs`（汇总 14 项）

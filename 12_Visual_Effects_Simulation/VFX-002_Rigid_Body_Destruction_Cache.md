@@ -6,19 +6,22 @@ status: "REVIEWED"
 evidence_level: "E1"
 project_validated: false
 verification_scope:
-  - "已验证：Blender Rigid Body、约束、碰撞与 Baking Physics 官方文档结构。"
-  - "未验证：真实破坏镜头、跨工具缓存一致性、艺术化碎片控制。"
-applicable_tools: ["Blender 4.x Rigid Body", "Alembic / glTF 缓存", "Three.js 播放（有限）"]
+  - "已验证：Blender 4.5 LTS `Rigid Body World ‣ Cache` 官方选项（Bake / Delete Bake / Calculate to Frame / Current Cache to Bake / Bake All Dynamics）；glTF 2.0 导出仅支持 transform/pose bone/shape key 动画，physics 动画会被忽略。"
+  - "未验证：真实破坏镜头、Alembic 缓存在 Three.js 中的原生播放、跨工具缓存一致性、艺术化碎片控制。"
+applicable_tools: ["Blender 4.5 LTS Rigid Body World", "Alembic（Blender 缓存导出）", "Three.js 逐帧 transform 驱动（有限）"]
 applicable_scenarios: ["碎片飞散", "道具碰撞", "可控坍塌"]
 principles: ["物理求解负责可信度，艺术定向负责可读性；二者需分层控制。", "交付必须使用烘焙缓存，不在渲染时重算。"]
 exceptions: ["实时互动场景可用轻量物理，但需单独定义质量边界。"]
 implementation_methods: ["先定破坏触发帧与关键碎片轨迹。", "再设置刚体/约束/碰撞并烘焙。", "导出缓存后逐帧检查穿模。"]
 acceptance_criteria: ["缓存帧序列完整。", "关键碎片轨迹符合分镜。", "无未设计穿模。"]
 common_failures: ["未烘焙导致每次渲染不同。", "碰撞过敏感导致抖动。"]
-source: ["https://docs.blender.org/manual/en/latest/physics/rigid_body/index.html", "https://docs.blender.org/manual/en/latest/physics/baking.html"]
+source:
+  - "https://docs.blender.org/manual/en/4.5/physics/rigid_body/index.html"
+  - "https://docs.blender.org/manual/en/4.5/physics/rigid_body/world.html"
+  - "https://docs.blender.org/manual/en/4.5/addons/import_export/scene_gltf2.html"
 last_reviewed: "2026-12-12"
-verification: "官方来源核验 + 逻辑自检；未做项目验证"
-tech_version: "Blender 4.x"
+verification: "Blender 4.5 官方手册核验；未做项目验证"
+tech_version: "Blender 4.5 LTS"
 related: ["TA-001", "QC-001"]
 supersedes: null
 ---
@@ -47,16 +50,24 @@ supersedes: null
 关键碎片可读；主体安全区无穿模；缓存可重复播放。
 
 ## 技术实现方法
-Blender：Rigid Body World → Constraint → Bake → Alembic 导出。
-Three.js：读取缓存位置，逐帧设置对象变换；不在浏览器重算刚体。
+Blender：`Scene ‣ Rigid Body World ‣ Cache`，设定 Start/End 后执行 `Bake`；约束用 Rigid Body Constraints。官方说明未保存 blend 文件时缓存只在内存中，可能丢失。
+
+**三种缓存不可混为一谈**：
+1. Rigid Body Cache：刚体求解的点缓存，作用在 Blender 仿真内部。
+2. Alembic：Blender 的网格/对象缓存导出格式，可由缓存系统导出几何/变换；它不是「刚体求解器的运行时状态」。
+3. glTF 2.0：只导出 object transform / pose bone / shape key 动画；physics 动画被忽略。
+
+Three.js：核心库不提供 Alembic 原生播放器（本库未发现官方 loader，**待验证**）。可行链路是把烘焙结果转成逐帧 transform（或位置表），在浏览器按帧号设置对象变换，不在浏览器重算刚体。不得把「Blender 烘焙成功」写成「Three.js 已验证播放 Alembic」。
 
 ## Blender / Three.js / Remotion 实现示例
 
 ```python
-# 烘焙前检查帧范围与场景设置一致
+# 烘焙前检查帧范围与场景设置一致；UI 路径为 Scene > Rigid Body World > Cache > Bake
 scene.frame_start, scene.frame_end = 0, 149
-bpy.ops.ptcache.bake_all(bake=True)
+# 具体 operator 名随 Blender 版本变化，使用前须核对当前版本 API
 ```
+
+**待验证**：真实破坏镜头、Alembic 跨工具缓存一致性、Three.js 侧实际播放方案。
 
 ## 常见失败案例
 - **现象**：渲染结果每次不同。根因：未烘焙或使用实时求解。修正：烘焙并归档缓存。

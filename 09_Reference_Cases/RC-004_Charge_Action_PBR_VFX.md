@@ -18,6 +18,8 @@ common_failures: ["特效掩盖动作因果。", "逐镜材质不一致。"]
 source: ["https://studio.blender.org/films/charge/", "https://studio.blender.org/projects/charge/"]
 last_reviewed: "2026-12-12"
 verification: "官方页面核验；未逐镜头验证"
+research_progress: "SOURCE_VERIFIED"
+study_type: "作品研究（未逐镜头）"
 tech_version: "Blender（官方实时 PBR 工作流）"
 related: ["RC-001", "VFX-002", "PP-001", "LMR-001"]
 supersedes: null

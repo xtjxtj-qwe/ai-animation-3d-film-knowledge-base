@@ -3,238 +3,453 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import sharp from "sharp";
 
+/**
+ * Generic QC runner (V1.2).
+ * General rules come from 00_Overview/QC_THRESHOLDS.json.
+ * Project parameters and project-specific checks come from 00_Overview/QC_PROFILES/<project_id>.json.
+ * Usage: node validate_qc.mjs --project TC-001 [--root <workspace>] [--report <path>] [--no-write]
+ */
 const HERE = path.dirname(fileURLToPath(import.meta.url));
-const ROOT = path.resolve(HERE, "../../..");
-const THRESHOLDS = path.join(ROOT, "00_Overview/QC_THRESHOLDS.json");
-const REPORT = path.join(ROOT, "artifacts/TC-001/qc-threshold-report.json");
+const DEFAULT_ROOT = path.resolve(HERE, "../../..");
 
-const cfg = JSON.parse(await fs.readFile(THRESHOLDS, "utf8"));
-const inp = cfg.inputs;
-const resolved = (key) => {
-  const v = inp[key];
-  return Array.isArray(v) ? v.map((p) => path.join(ROOT, p)) : path.join(ROOT, v);
-};
-
-const rawMetrics = JSON.parse(await fs.readFile(resolved("metrics"), "utf8"));
-const metrics = rawMetrics.metrics;
-const framesOf = (shot, from = -Infinity, to = Infinity) =>
-  metrics.filter((m) => (!shot || m.shot === shot) && m.frame >= from && m.frame <= to);
-const num = (v, digits = 4) => Number(Number(v).toFixed(digits));
-const results = [];
-
-function record(check, rawStatus, expected, actual, note = "") {
-  const rule_class = check.rule_class || "HARD_CONSTRAINT";
-  const status = rawStatus === "FAIL" && rule_class !== "HARD_CONSTRAINT" ? "REVIEW" : rawStatus;
-  results.push({
-    id: check.id, name: check.name, source: check.source, severity: check.severity,
-    rule_class, enforcement: check.enforcement || "BLOCK", status, raw_status: rawStatus,
-    expected, actual, note
-  });
-}
-
-async function rawImage(p) {
-  return sharp(p).raw().toBuffer({ resolveWithObject: true });
-}
-function pixel(img, x, y) {
-  const { data, info } = img;
-  const c = info.channels;
-  if (c === 1) return data[y * info.width + x];
-  const i = (y * info.width + x) * c;
-  return 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
-}
-function regionMean(img, r) {
-  let s = 0, n = 0;
-  for (let y = r.y; y < r.y + r.h; y++) {
-    for (let x = r.x; x < r.x + r.w; x++) { s += pixel(img, x, y); n++; }
+function parseArgs(argv) {
+  const out = {};
+  for (let i = 2; i < argv.length; i++) {
+    const a = argv[i];
+    if (a === "--no-write") { out.noWrite = true; continue; }
+    if (!a.startsWith("--")) continue;
+    const key = a.slice(2);
+    const val = argv[i + 1];
+    if (val && !val.startsWith("--")) { out[key] = val; i++; }
   }
-  return s / n;
-}
-function regionMax(img, r) {
-  let mx = 0;
-  for (let y = r.y; y < r.y + r.h; y++) {
-    for (let x = r.x; x < r.x + r.w; x++) mx = Math.max(mx, pixel(img, x, y));
-  }
-  return mx;
+  return out;
 }
 
-for (const check of cfg.checks) {
-  const p = check.params;
-  try {
-    switch (check.kind) {
-      case "frame_count": {
-        const actual = metrics.length;
-        record(check, actual === p.expected ? "PASS" : "FAIL", p.expected, actual);
-        break;
-      }
-      case "console_errors_zero": {
-        const actual = (rawMetrics.consoleErrors || []).length;
-        record(check, actual === 0 ? "PASS" : "FAIL", 0, actual, JSON.stringify(rawMetrics.consoleErrors || []));
-        break;
-      }
-      case "delta_monotonic_increasing": {
-        const fs_ = framesOf(p.shot, p.from, p.to);
-        const d = fs_.slice(1).map((m, i) => fs_[i][p.field] - m[p.field]); // down: y decreases
-        let ok = true;
-        for (let i = 1; i < d.length; i++) if (d[i] < d[i - 1] - p.epsilon) ok = false;
-        record(check, ok ? "PASS" : "FAIL", "delta[i] >= delta[i-1]", `first=${num(d[0], 6)} last=${num(d[d.length - 1], 6)}`);
-        break;
-      }
-      case "metric_extreme_range": {
-        const vals = metrics.map((m) => m[p.field]);
-        const actual = p.mode === "max" ? Math.max(...vals) : Math.min(...vals);
-        record(check, actual >= p.min && actual <= p.max ? "PASS" : "FAIL", `[${p.min}, ${p.max}]`, num(actual, 6));
-        break;
-      }
-      case "event_lag": {
-        const hit = (rule) => metrics.find((m) => rule.op === "lt" ? m[rule.field] < rule.value : m[rule.field] > rule.value)?.frame;
-        const t = hit(p.trigger), r = hit(p.response);
-        const lag = t == null || r == null ? null : r - t;
-        const ok = lag != null && Math.abs(lag - p.expected) <= p.tolerance;
-        record(check, ok ? "PASS" : "FAIL", `${p.expected} ±${p.tolerance}`, lag, `trigger=${t} response=${r}`);
-        break;
-      }
-      case "focal_constant": {
-        const vals = framesOf(p.shot).map((m) => m.focal);
-        const uniq = [...new Set(vals)];
-        record(check, uniq.length === 1 && Math.abs(uniq[0] - p.expected) <= p.tolerance ? "PASS" : "FAIL", p.expected, uniq.join(","));
-        break;
-      }
-      case "camera_dolly": {
-        const vals = framesOf(p.shot).map((m) => m.camDist);
-        const a = vals[0], b = vals[vals.length - 1];
-        const ok = Math.abs(a - p.start) <= p.tolerance && Math.abs(b - p.end) <= p.tolerance;
-        record(check, ok ? "PASS" : "FAIL", `${p.start}→${p.end} ±${p.tolerance}`, `${num(a)}→${num(b)}`);
-        break;
-      }
-      case "subject_ratio": {
-        const vals = framesOf(p.shot).map((m) => m.subjectFrameRatio);
-        const v = p.position === "first" ? vals[0] : vals[vals.length - 1];
-        record(check, v >= p.min && v <= p.max ? "PASS" : "FAIL", `[${p.min}, ${p.max}]`, num(v));
-        break;
-      }
-      case "metric_min": {
-        const v = Math.min(...framesOf(p.shot).map((m) => m[p.field]));
-        record(check, v >= p.min ? "PASS" : "FAIL", `>= ${p.min}`, v);
-        break;
-      }
-      case "image_contrast": {
-        const img = await rawImage(resolved(p.image));
-        const bg = regionMean(img, p.background_region);
-        const title = regionMax(img, p.title_region);
-        const delta = ((title - bg) / 255) * 100;
-        record(check, delta >= p.min_delta_percent ? "PASS" : "FAIL", `>= ${p.min_delta_percent}%`, `${num(delta, 1)}%`, `titleMax=${num(title, 1)} bgMean=${num(bg, 1)}`);
-        break;
-      }
-      case "luma_percentiles": {
-        const img = await rawImage(resolved(p.image));
-        const vals = [];
-        for (let i = 0; i < img.data.length; i += img.info.channels) {
-          if (img.info.channels === 1) vals.push(img.data[i]);
-          else vals.push(0.2126 * img.data[i] + 0.7152 * img.data[i + 1] + 0.0722 * img.data[i + 2]);
-        }
-        vals.sort((a, b) => a - b);
-        const q = (f) => vals[Math.floor(f * (vals.length - 1))];
-        const p5 = q(0.05), p95 = q(0.95);
-        record(check, p5 >= p.p5_min && p95 <= p.p95_max ? "PASS" : "FAIL", `p5>=${p.p5_min}, p95<=${p.p95_max}`, `p5=${num(p5, 1)}, p95=${num(p95, 1)}`);
-        break;
-      }
-      case "pixel_identical": {
-        const [a, b] = resolved(p.pair);
-        const ba = await fs.readFile(a), bb = await fs.readFile(b);
-        let diff = ba.length === bb.length ? 0 : Math.abs(ba.length - bb.length);
-        if (ba.length === bb.length) for (let i = 0; i < ba.length; i++) if (ba[i] !== bb[i]) diff++;
-        record(check, diff === 0 ? "PASS" : "FAIL", 0, diff);
-        break;
-      }
-      case "opacity_plateau": {
-        const n = framesOf(p.shot).filter((m) => m.titleOpacity >= p.threshold).length;
-        record(check, n >= p.min_frames ? "PASS" : "FAIL", `>= ${p.min_frames}`, n);
-        break;
-      }
-      case "frame_values": {
-        const bad = [];
-        for (const a of p.assertions) {
-          const m = metrics.find((x) => x.frame === a.frame);
-          const v = m?.[p.field];
-          if (v == null || (a.min != null && v < a.min) || (a.max != null && v > a.max)) bad.push(`f${a.frame}=${v}`);
-        }
-        record(check, bad.length === 0 ? "PASS" : "FAIL", JSON.stringify(p.assertions), bad.length ? bad.join(" ") : "all assertions met");
-        break;
-      }
-      case "metric_max_ratio": {
-        const v = Math.max(...metrics.map((m) => Math.abs(m[p.field]))) / p.glyph_height_px;
-        record(check, v <= p.max_ratio ? "PASS" : "FAIL", `<= ${p.max_ratio}`, num(v, 4));
-        break;
-      }
-      case "report_no_blockers": {
-        const text = await fs.readFile(resolved(p.file), "utf8");
-        const required = new RegExp(p.required_pattern).test(text);
-        const forbidden = new RegExp(p.forbidden_pattern).test(text);
-        record(check, required && !forbidden ? "PASS" : "FAIL", "required=true, forbidden=false", `required=${required}, forbidden=${forbidden}`);
-        break;
-      }
-      case "source_no_forbidden_code": {
-        let text = await fs.readFile(resolved(p.file), "utf8");
-        if (p.strip_comments) {
-          text = text.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
-        }
-        const found = p.patterns.filter((re) => new RegExp(re).test(text));
-        record(check, found.length === 0 ? "PASS" : "FAIL", "no forbidden patterns in executable code", found.join(" | ") || "none");
-        break;
-      }
-      case "frame_files_complete": {
-        const dir = path.join(ROOT, p.dir);
-        const missing = [];
-        for (let i = p.from; i <= p.to; i++) {
-          const name = `${p.prefix}${String(i).padStart(4, "0")}${p.extension}`;
-          try { await fs.access(path.join(dir, name)); } catch { missing.push(name); }
-        }
-        record(check, missing.length === 0 ? "PASS" : "FAIL", `${p.to - p.from + 1} files`, `missing=${missing.length}`, missing.slice(0, 5).join(","));
-        break;
-      }
-      case "no_black_frames": {
-        const dir = path.join(ROOT, p.dir);
-        const names = (await fs.readdir(dir)).filter((n) => new RegExp(p.pattern).test(n)).sort();
-        let min = Infinity, at = "";
-        for (const n of names) {
-          const img = await sharp(path.join(dir, n)).resize(64, 36).raw().toBuffer({ resolveWithObject: true });
-          let s = 0;
-          for (let i = 0; i < img.data.length; i += img.info.channels) s += 0.2126 * img.data[i] + 0.7152 * img.data[i + 1] + 0.0722 * img.data[i + 2];
-          const mean = s / (img.data.length / img.info.channels);
-          if (mean < min) { min = mean; at = n; }
-        }
-        record(check, min >= p.min_mean ? "PASS" : "FAIL", `mean >= ${p.min_mean}`, num(min, 2), `min frame=${at}`);
-        break;
-      }
-      case "max_frame_delta": {
-        let mx = 0, at = null;
-        for (let i = 1; i < metrics.length; i++) {
-          const d = Math.abs(metrics[i][p.field] - metrics[i - 1][p.field]);
-          if (d > mx) { mx = d; at = metrics[i].frame; }
-        }
-        record(check, mx <= p.max_delta ? "PASS" : "FAIL", `<= ${p.max_delta}`, num(mx, 4), `max at frame ${at}`);
-        break;
-      }
-      default:
-        record(check, "FAIL", "known kind", check.kind);
+export async function runQc(options = {}) {
+  const root = options.root || DEFAULT_ROOT;
+  const projectId = options.project || "TC-001";
+  const thresholdsPath = options.thresholds || path.join(root, "00_Overview/QC_THRESHOLDS.json");
+  const profilePath = options.profile || path.join(root, "00_Overview/QC_PROFILES", `${projectId}.json`);
+  const reportPath = options.report || path.join(root, "artifacts", projectId, "qc-threshold-report.json");
+
+  const cfg = JSON.parse(await fs.readFile(thresholdsPath, "utf8"));
+  const profile = JSON.parse(await fs.readFile(profilePath, "utf8"));
+  if (profile.project_id !== projectId) throw new Error(`profile.project_id=${profile.project_id} 与 --project=${projectId} 不一致`);
+  for (const f of cfg.profile_required_fields || []) {
+    if (profile[f] === undefined || profile[f] === null || (Array.isArray(profile[f]) && profile[f].length === 0 && f !== "tracked_subjects" && f !== "intentional_black_ranges")) {
+      throw new Error(`Profile 缺少必填字段或为空: ${f}`);
     }
-  } catch (e) {
-    record(check, "FAIL", "execution succeeds", String(e.message || e));
   }
+
+  const resolveRel = (p) => path.join(root, String(p));
+  const input = (key) => {
+    const v = profile.inputs?.[key];
+    if (v == null) return null;
+    return Array.isArray(v) ? v.map(resolveRel) : resolveRel(v);
+  };
+
+  let rawMetrics = { consoleErrors: [], metrics: [] };
+  let metricsError = null;
+  try {
+    rawMetrics = JSON.parse(await fs.readFile(input("metrics"), "utf8"));
+    if (!Array.isArray(rawMetrics.metrics)) throw new Error("metrics 字段不是数组");
+  } catch (e) { metricsError = String(e.message || e); }
+  const metrics = rawMetrics.metrics || [];
+  const framesOf = (shot, from = -Infinity, to = Infinity) =>
+    metrics.filter((m) => (!shot || m.shot === shot) && m.frame >= from && m.frame <= to);
+  const num = (v, digits = 4) => Number(Number(v).toFixed(digits));
+
+  const results = [];
+  function record(check, rawStatus, expected, actual, note = "", extra = {}) {
+    const rule_class = check.rule_class || "HARD_CONSTRAINT";
+    const status = rawStatus === "SKIP" ? "SKIPPED"
+      : rawStatus === "FAIL" && rule_class !== "HARD_CONSTRAINT" ? "REVIEW"
+        : rawStatus;
+    results.push({
+      id: check.id, name: check.name, source: check.source, severity: check.severity,
+      rule_class, enforcement: check.enforcement || "BLOCK", status, raw_status: rawStatus,
+      expected, actual, note, ...extra
+    });
+  }
+
+  async function rawImage(p) {
+    return sharp(p).raw().toBuffer({ resolveWithObject: true });
+  }
+  function pixel(img, x, y) {
+    const { data, info } = img;
+    const c = info.channels;
+    if (c === 1) return data[y * info.width + x];
+    const i = (y * info.width + x) * c;
+    return 0.2126 * data[i] + 0.7152 * data[i + 1] + 0.0722 * data[i + 2];
+  }
+  function regionMean(img, r) {
+    let s = 0, n = 0;
+    for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) { s += pixel(img, x, y); n++; }
+    return s / n;
+  }
+  function regionMax(img, r) {
+    let mx = 0;
+    for (let y = r.y; y < r.y + r.h; y++) for (let x = r.x; x < r.x + r.w; x++) mx = Math.max(mx, pixel(img, x, y));
+    return mx;
+  }
+
+  function expectedFileNames() {
+    const e = profile.expected_files;
+    if (Array.isArray(e)) return e.map(String);
+    if (e?.mode === "range") {
+      const out = [];
+      for (let i = e.from; i <= e.to; i++) out.push(`${e.prefix}${String(i).padStart(4, "0")}${e.extension}`);
+      return out;
+    }
+    if (Array.isArray(e?.files)) return e.files.map(String);
+    return null;
+  }
+  async function frameNames() {
+    try { return (await fs.readdir(resolveRel(profile.frame_directory))).filter((n) => new RegExp(profile.frame_pattern).test(n)).sort(); }
+    catch { return null; }
+  }
+  function frameSetForIntentionalBlack() {
+    const set = new Set();
+    for (const r of profile.intentional_black_ranges || []) {
+      const add = (f) => {
+        const p = String(f).padStart(4, "0");
+        set.add(p);
+        set.add(`frame-${p}.png`);
+        set.add(`frame-${p}`);
+      };
+      if (r.frame != null) add(r.frame);
+      for (const f of r.frames || []) add(f);
+      if (r.shot) {
+        const s = (profile.shots || []).find((x) => x.id === r.shot);
+        if (s) for (let f = Math.max(s.from, r.from ?? s.from); f <= Math.min(s.to, r.to ?? s.to); f++) {
+          const p = String(f).padStart(4, "0");
+          set.add(p); set.add(`frame-${p}.png`); set.add(`frame-${p}`);
+        }
+      }
+    }
+    return set;
+  }
+
+  // ---- General rules ----
+  for (const check of cfg.checks || []) {
+    const p = check.params || {};
+    try {
+      switch (check.kind) {
+        case "frame_count_match": {
+          if (metricsError) { record(check, "FAIL", profile.frame_count, "metrics 不可读", metricsError); break; }
+          record(check, metrics.length === profile.frame_count ? "PASS" : "FAIL", profile.frame_count, metrics.length);
+          break;
+        }
+        case "console_errors_zero": {
+          const errs = rawMetrics.consoleErrors || [];
+          record(check, errs.length === 0 ? "PASS" : "FAIL", 0, errs.length, JSON.stringify(errs));
+          break;
+        }
+        case "frame_files_complete": {
+          const expected = expectedFileNames();
+          if (!expected) { record(check, "FAIL", "Profile.expected_files 可解析", "未配置", "配置错误"); break; }
+          const names = await frameNames();
+          if (!names) { record(check, "FAIL", `${expected.length} files`, "目录不存在或不可读", profile.frame_directory); break; }
+          if (names.length === 0) { record(check, "FAIL", `${expected.length} files`, 0, "帧目录为空"); break; }
+          const missing = expected.filter((n) => !names.includes(n));
+          record(check, missing.length === 0 ? "PASS" : "FAIL", `${expected.length} files`, `present=${names.length} missing=${missing.length}`, missing.slice(0, 5).join(","));
+          break;
+        }
+        case "file_count_match": {
+          const expected = expectedFileNames();
+          const names = await frameNames();
+          if (!expected || !names) { record(check, "FAIL", "可解析的文件清单与目录", "不可解析", "配置或目录错误"); break; }
+          record(check, names.length === expected.length ? "PASS" : "FAIL", expected.length, names.length, "多余或缺失文件均判失败");
+          break;
+        }
+        case "resolution_fps_match": {
+          const found = { width: [], height: [], fps: [] };
+          if (metrics[0]) {
+            for (const k of Object.keys(found)) if (metrics[0][k] != null) found[k].push(Number(metrics[0][k]));
+          }
+          const spec = input("spec_file");
+          for (const f of spec ? (Array.isArray(spec) ? spec : [spec]) : []) {
+            const text = await fs.readFile(f, "utf8");
+            const fps = text.match(/(?:const\s+)?FPS\s*=\s*(\d+)/i);
+            const vp = text.match(/setViewport\(\{[^}]*width:\s*(\d+),\s*height:\s*(\d+)/i);
+            const win = text.match(/--window-size=(\d+),(\d+)/);
+            if (fps) found.fps.push(Number(fps[1]));
+            if (vp) { found.width.push(Number(vp[1])); found.height.push(Number(vp[2])); }
+            if (win) { found.width.push(Number(win[1])); found.height.push(Number(win[2])); }
+          }
+          const absent = Object.keys(found).filter((k) => found[k].length === 0);
+          if (absent.length) { record(check, "REVIEW", `${profile.resolution.width}x${profile.resolution.height} @ ${profile.fps}fps`, "缺少可核对证据", `字段缺失: ${absent.join(",")}`); break; }
+          const bad = Object.keys(found).filter((k) => found[k].some((v) => v !== (k === "fps" ? profile.fps : profile.resolution[k])));
+          record(check, bad.length === 0 ? "PASS" : "FAIL", `${profile.resolution.width}x${profile.resolution.height} @ ${profile.fps}fps`,
+            `width=${found.width.join(",")} height=${found.height.join(",")} fps=${found.fps.join(",")}`, bad.length ? `不一致: ${bad.join(",")}` : "");
+          break;
+        }
+        case "no_black_frames": {
+          const names = await frameNames();
+          if (!names) { record(check, "FAIL", "帧目录可读", "不可读", profile.frame_directory); break; }
+          if (names.length === 0) { record(check, "FAIL", "至少一个可检查帧", 0, "帧目录为空，不能判为通过"); break; }
+          const skip = frameSetForIntentionalBlack();
+          const threshold = profile.black_frame_min_mean ?? p.min_mean ?? 8;
+          let min = Infinity, at = "", checked = 0;
+          for (const n of names) {
+            const base = n.replace(/\.png$/i, "");
+            if (skip.has(base)) continue;
+            checked++;
+            const img = await sharp(resolveRel(path.join(profile.frame_directory, n))).resize(64, 36).raw().toBuffer({ resolveWithObject: true });
+            let s = 0;
+            for (let i = 0; i < img.data.length; i += img.info.channels) s += 0.2126 * img.data[i] + 0.7152 * img.data[i + 1] + 0.0722 * img.data[i + 2];
+            const mean = s / (img.data.length / img.info.channels);
+            if (mean < min) { min = mean; at = n; }
+          }
+          if (checked === 0) { record(check, "SKIP", "至少一个非豁免帧", 0, "全部帧被有意黑场豁免"); break; }
+          record(check, min >= threshold ? "PASS" : "FAIL", `mean >= ${threshold}`, num(min, 2), `min frame=${at} exempted=${skip.size}`);
+          break;
+        }
+        case "pixel_identical": {
+          if (profile.deterministic_render_required !== true) { record(check, "SKIP", "项目要求确定性渲染", false, "未要求，不作为阻断项"); break; }
+          const pair = Array.isArray(profile.inputs?.determinism_pair) ? profile.inputs.determinism_pair.map(resolveRel) : [];
+          if (pair.length !== 2) { record(check, "FAIL", "两张同帧图", pair.length, "determinism_pair 配置错误"); break; }
+          const comparison = profile.determinism_comparison || "decoded_pixels";
+          if (!["decoded_pixels", "file_bytes"].includes(comparison)) { record(check, "FAIL", "合法比较方式", comparison, "仅 decoded_pixels / file_bytes"); break; }
+          let diff = 0, detail = "";
+          if (comparison === "file_bytes") {
+            const a = await fs.readFile(pair[0]), b = await fs.readFile(pair[1]);
+            if (a.length !== b.length) diff = Math.abs(a.length - b.length);
+            else for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) diff++;
+            detail = "比较对象=文件字节";
+          } else {
+            const a = await rawImage(pair[0]), b = await rawImage(pair[1]);
+            if (a.data.length !== b.data.length) diff = Math.abs(a.data.length - b.data.length);
+            else for (let i = 0; i < a.data.length; i++) if (a.data[i] !== b.data[i]) diff++;
+            detail = `比较对象=解码像素(${a.info.width}x${a.info.height}, ${a.info.channels}ch)`;
+          }
+          record(check, diff === 0 ? "PASS" : "FAIL", 0, diff, detail);
+          break;
+        }
+        case "tracked_subject_continuity": {
+          const subjects = profile.tracked_subjects || [];
+          if (subjects.length === 0) { record(check, "SKIP", "至少一个 tracked_subject", 0, "未声明追踪主体"); break; }
+          for (const s of subjects) {
+            const missingCfg = ["id", "field", "shot", "tracking"].filter((k) => !s[k]);
+            if (missingCfg.length) { record(check, "FAIL", "id/field/shot/tracking 齐全", missingCfg.join(","), "主体配置不完整", { subject: s.id ?? "UNKNOWN" }); continue; }
+            const shot = (profile.shots || []).find((x) => x.id === s.shot);
+            if (!shot) { record(check, "FAIL", "shot 在 Profile.shots 中存在", s.shot, "镜头未声明", { subject: s.id }); continue; }
+            const cuts = new Set(s.cut_frames || []);
+            const seq = framesOf(s.shot, shot.from, shot.to).filter((m) => !cuts.has(m.frame));
+            let mx = 0, at = null, pair = null;
+            for (let i = 1; i < seq.length; i++) {
+              const d = Math.abs(Number(seq[i][s.field]) - Number(seq[i - 1][s.field]));
+              if (d > mx) { mx = d; at = seq[i].frame; pair = [seq[i - 1].frame, seq[i].frame]; }
+            }
+            record(check, mx <= s.max_delta ? "PASS" : "FAIL", `<= ${s.max_delta} (shot ${s.shot}, tracking=${s.tracking})`, num(mx, 4),
+              `max at frame ${at}, pair=${JSON.stringify(pair)}, cut_frames=${cuts.size}`,
+              { subject: s.id, shot: s.shot, tracking: s.tracking });
+          }
+          break;
+        }
+        case "report_no_blockers": {
+          const f = input("qc_report");
+          const text = await fs.readFile(f, "utf8");
+          const required = new RegExp(p.required_pattern || "无 P0/P1 问题").test(text);
+          const forbidden = new RegExp(p.forbidden_pattern || "(FAIL|P0[^\\n]*未关闭|P1[^\\n]*未关闭)").test(text);
+          record(check, required && !forbidden ? "PASS" : "FAIL", "required=true, forbidden=false", `required=${required}, forbidden=${forbidden}`);
+          break;
+        }
+        case "source_pattern_check": {
+          const f = input("source_file");
+          const rules = profile.source_rules || {};
+          if (!rules.forbidden_patterns && !rules.linear_policy) { record(check, "FAIL", "Profile.source_rules 已配置", "未配置", "配置错误"); break; }
+          const rawText = await fs.readFile(f, "utf8");
+          let text = rawText;
+          if (rules.strip_comments !== false) text = text.replace(/<!--[\s\S]*?-->/g, "").replace(/\/\*[\s\S]*?\*\//g, "").replace(/\/\/[^\n]*/g, "");
+          const found = (rules.forbidden_patterns || []).filter((re) => new RegExp(re).test(text));
+          const notes = [];
+          if (found.length) notes.push(`风险模式=${found.join(" | ")}`);
+          let linearFound = false, unjustified = 0;
+          const policy = rules.linear_policy;
+          if (policy?.pattern) {
+            const re = new RegExp(policy.pattern, "g");
+            const rawLines = rawText.split(/\r?\n/);
+            const lines = rawLines.filter((line, idx) => {
+              re.lastIndex = 0;
+              if (!re.test(line)) return false;
+              linearFound = true;
+              const markers = policy.justification_markers || [];
+              const context = `${rawLines[idx - 1] || ""}\n${line}`;
+              return !markers.some((m) => context.includes(m));
+            });
+            unjustified = lines.length;
+            if (unjustified) notes.push(`linear 出现 ${unjustified} 处且无标记理由（仅 REVIEW，不自动阻断）`);
+          }
+          const ok = found.length === 0 && unjustified === 0;
+          record(check, ok ? "PASS" : "FAIL", "无未说明的风险模式", found.length || unjustified,
+            notes.join("；") || "none", { linear_found: linearFound, comparison: "去注释后的源码文本" });
+          break;
+        }
+        case "audio_sync": {
+          const events = profile.inputs?.audio_events;
+          if (!Array.isArray(events) || events.length === 0) { record(check, "SKIP", "至少一个音画事件", 0, "项目无音轨/未声明事件"); break; }
+          const bad = [];
+          for (const e of events) {
+            const lag = e.observed_lag_frames ?? metrics.find((m) => m.frame === e.frame)?.audio_lag_frames;
+            if (lag == null) { bad.push(`f${e.frame}:无观测值`); continue; }
+            if (Math.abs(Number(lag)) > Number(profile.audio_sync_tolerance)) bad.push(`f${e.frame}:${lag}f`);
+          }
+          record(check, bad.length === 0 ? "PASS" : "FAIL", `±${profile.audio_sync_tolerance} 帧`, bad.length ? bad.join(" ") : "all within tolerance",
+            "单位为帧；非硬性规则失败转 REVIEW");
+          break;
+        }
+        case "export_files_complete": {
+          const files = profile.export_files || [];
+          if (files.length === 0) { record(check, "SKIP", "至少一个导出文件", 0, "未声明导出物"); break; }
+          const missing = [];
+          for (const f of files) {
+            try { const st = await fs.stat(resolveRel(f)); if (!st.size) missing.push(`${f}(empty)`); }
+            catch { missing.push(f); }
+          }
+          record(check, missing.length === 0 ? "PASS" : "FAIL", `${files.length} files`, `present=${files.length - missing.length}`, missing.join(","));
+          break;
+        }
+        default:
+          record(check, "FAIL", "known kind", check.kind, "通用规则 kind 未实现");
+      }
+    } catch (e) {
+      record(check, "FAIL", "execution succeeds", String(e.message || e));
+    }
+  }
+
+  // ---- Project-specific checks ----
+  for (const check of profile.project_checks || []) {
+    const p = check.params || {};
+    try {
+      switch (check.kind) {
+        case "delta_monotonic_increasing": {
+          const fs_ = framesOf(p.shot, p.from, p.to);
+          const d = fs_.slice(1).map((m, i) => fs_[i][p.field] - m[p.field]);
+          let ok = d.length > 1;
+          for (let i = 1; i < d.length; i++) if (d[i] < d[i - 1] - p.epsilon) ok = false;
+          record(check, ok ? "PASS" : "FAIL", "delta[i] >= delta[i-1]", `first=${num(d[0], 6)} last=${num(d[d.length - 1], 6)}`);
+          break;
+        }
+        case "metric_extreme_range": {
+          const vals = metrics.map((m) => Number(m[p.field])).filter(Number.isFinite);
+          if (!vals.length) { record(check, "FAIL", `[${p.min}, ${p.max}]`, "无有效样本"); break; }
+          const actual = p.mode === "max" ? Math.max(...vals) : Math.min(...vals);
+          record(check, actual >= p.min && actual <= p.max ? "PASS" : "FAIL", `[${p.min}, ${p.max}]`, num(actual, 6));
+          break;
+        }
+        case "event_lag": {
+          const hit = (rule) => metrics.find((m) => rule.op === "lt" ? m[rule.field] < rule.value : m[rule.field] > rule.value)?.frame;
+          const t = hit(p.trigger), r = hit(p.response);
+          const lag = t == null || r == null ? null : r - t;
+          const ok = lag != null && Math.abs(lag - p.expected) <= p.tolerance;
+          record(check, ok ? "PASS" : "FAIL", `${p.expected} ±${p.tolerance}`, lag, `trigger=${t} response=${r}`);
+          break;
+        }
+        case "focal_constant": {
+          const vals = framesOf(p.shot).map((m) => m.focal);
+          const uniq = [...new Set(vals)];
+          record(check, vals.length > 0 && uniq.length === 1 && Math.abs(uniq[0] - p.expected) <= p.tolerance ? "PASS" : "FAIL", p.expected, uniq.join(","));
+          break;
+        }
+        case "camera_dolly": {
+          const vals = framesOf(p.shot).map((m) => m.camDist);
+          const a = vals[0], b = vals[vals.length - 1];
+          const ok = vals.length > 1 && Math.abs(a - p.start) <= p.tolerance && Math.abs(b - p.end) <= p.tolerance;
+          record(check, ok ? "PASS" : "FAIL", `${p.start}→${p.end} ±${p.tolerance}`, `${num(a)}→${num(b)}`);
+          break;
+        }
+        case "subject_ratio": {
+          const vals = framesOf(p.shot).map((m) => m.subjectFrameRatio);
+          const v = p.position === "first" ? vals[0] : vals[vals.length - 1];
+          record(check, v != null && v >= p.min && v <= p.max ? "PASS" : "FAIL", `[${p.min}, ${p.max}]`, num(v));
+          break;
+        }
+        case "metric_min": {
+          const vals = framesOf(p.shot).map((m) => m[p.field]);
+          if (!vals.length) { record(check, "FAIL", `>= ${p.min}`, "无样本"); break; }
+          const v = Math.min(...vals);
+          record(check, v >= p.min ? "PASS" : "FAIL", `>= ${p.min}`, v);
+          break;
+        }
+        case "image_contrast": {
+          const img = await rawImage(input(p.image));
+          const bg = regionMean(img, p.background_region);
+          const title = regionMax(img, p.title_region);
+          const delta = ((title - bg) / 255) * 100;
+          record(check, delta >= p.min_delta_percent ? "PASS" : "FAIL", `>= ${p.min_delta_percent}%`, `${num(delta, 1)}%`, `titleMax=${num(title, 1)} bgMean=${num(bg, 1)}`);
+          break;
+        }
+        case "luma_percentiles": {
+          const img = await rawImage(input(p.image));
+          const vals = [];
+          for (let i = 0; i < img.data.length; i += img.info.channels) {
+            if (img.info.channels === 1) vals.push(img.data[i]);
+            else vals.push(0.2126 * img.data[i] + 0.7152 * img.data[i + 1] + 0.0722 * img.data[i + 2]);
+          }
+          vals.sort((a, b) => a - b);
+          const q = (f) => vals[Math.floor(f * (vals.length - 1))];
+          const p5 = q(0.05), p95 = q(0.95);
+          record(check, p5 >= p.p5_min && p95 <= p.p95_max ? "PASS" : "FAIL", `p5>=${p.p5_min}, p95<=${p.p95_max}`, `p5=${num(p5, 1)}, p95=${num(p95, 1)}`);
+          break;
+        }
+        case "opacity_plateau": {
+          const n = framesOf(p.shot).filter((m) => m.titleOpacity >= p.threshold).length;
+          record(check, n >= p.min_frames ? "PASS" : "FAIL", `>= ${p.min_frames}`, n);
+          break;
+        }
+        case "frame_values": {
+          const bad = [];
+          for (const a of p.assertions) {
+            const m = metrics.find((x) => x.frame === a.frame);
+            const v = m?.[p.field];
+            if (v == null || (a.min != null && v < a.min) || (a.max != null && v > a.max)) bad.push(`f${a.frame}=${v}`);
+          }
+          record(check, bad.length === 0 ? "PASS" : "FAIL", JSON.stringify(p.assertions), bad.length ? bad.join(" ") : "all assertions met");
+          break;
+        }
+        case "metric_max_ratio": {
+          if (!metrics.length) { record(check, "FAIL", `<= ${p.max_ratio}`, "无样本"); break; }
+          const v = Math.max(...metrics.map((m) => Math.abs(m[p.field]))) / p.glyph_height_px;
+          record(check, v <= p.max_ratio ? "PASS" : "FAIL", `<= ${p.max_ratio}`, num(v, 4));
+          break;
+        }
+        default:
+          record(check, "FAIL", "known kind", check.kind, "项目规则 kind 未实现");
+      }
+    } catch (e) {
+      record(check, "FAIL", "execution succeeds", String(e.message || e));
+    }
+  }
+
+  const hardFailed = results.filter((r) => r.status === "FAIL" && r.rule_class === "HARD_CONSTRAINT");
+  const reviewItems = results.filter((r) => r.status === "REVIEW");
+  const skipped = results.filter((r) => r.status === "SKIPPED");
+  const passed = results.filter((r) => r.status === "PASS").length;
+  const status = hardFailed.length ? "FAILED" : reviewItems.length ? "PASSED_WITH_REVIEW" : "PASSED";
+  const report = {
+    schema: "qc-threshold-report/v2",
+    generated: new Date().toISOString(),
+    project_id: projectId,
+    profile: path.relative(root, profilePath).replace(/\\/g, "/"),
+    thresholds: path.relative(root, thresholdsPath).replace(/\\/g, "/"),
+    summary: { total: results.length, passed, review: reviewItems.length, skipped: skipped.length, hard_failed: hardFailed.length, status },
+    results
+  };
+  if (!options.noWrite) {
+    await fs.mkdir(path.dirname(reportPath), { recursive: true });
+    await fs.writeFile(reportPath, JSON.stringify(report, null, 2) + "\n", "utf8");
+  }
+  return { report, reportPath };
 }
 
-const hardFailed = results.filter((r) => r.status === "FAIL" && r.rule_class === "HARD_CONSTRAINT");
-const reviewItems = results.filter((r) => r.status === "REVIEW");
-const passed = results.filter((r) => r.status === "PASS").length;
-const status = hardFailed.length ? "FAILED" : reviewItems.length ? "PASSED_WITH_REVIEW" : "PASSED";
-const report = {
-  schema: "qc-threshold-report/v1.1",
-  generated: new Date().toISOString(),
-  thresholds: "00_Overview/QC_THRESHOLDS.json",
-  summary: { total: results.length, passed, review: reviewItems.length, hard_failed: hardFailed.length, status },
-  results
-};
-await fs.writeFile(REPORT, JSON.stringify(report, null, 2) + "\n", "utf8");
-for (const r of results) console.log(`${r.status} ${r.id} [${r.rule_class}] ${r.name} expected=${JSON.stringify(r.expected)} actual=${JSON.stringify(r.actual)}`);
-console.log(`\n${status}: passed=${passed} review=${reviewItems.length} hard_failed=${hardFailed.length} total=${results.length} -> ${path.relative(ROOT, REPORT)}`);
-if (hardFailed.length) process.exit(1);
+async function main() {
+  const argv = parseArgs(process.argv);
+  const { report, reportPath } = await runQc(argv);
+  for (const r of report.results) console.log(`${r.status} ${r.id} [${r.rule_class}] ${r.name} expected=${JSON.stringify(r.expected)} actual=${JSON.stringify(r.actual)}${r.subject ? ` subject=${r.subject}` : ""}`);
+  const s = report.summary;
+  console.log(`\n${s.status}: passed=${s.passed} review=${s.review} skipped=${s.skipped} hard_failed=${s.hard_failed} total=${s.total} -> ${path.relative(process.cwd(), reportPath)}`);
+  if (s.hard_failed) process.exit(1);
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) await main();
