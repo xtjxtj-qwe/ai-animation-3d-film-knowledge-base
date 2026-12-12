@@ -1,10 +1,10 @@
 {
-  "schema": "qc-boundary-tests/v1.2",
-  "generated": "2026-12-12T12:21:14.041Z",
+  "schema": "qc-boundary-tests/v1.3",
+  "generated": "2026-12-12T12:34:27.083Z",
   "runner": "artifacts/TC-001/src/validate_qc.mjs",
   "summary": {
-    "total": 17,
-    "passed": 17,
+    "total": 35,
+    "passed": 35,
     "failed": 0
   },
   "cases": [
@@ -223,8 +223,9 @@
         {
           "id": "TH-021",
           "status": "FAIL",
-          "note": "max at frame 4, pair=[3,4], cut_frames=0",
-          "subject": "cube"
+          "note": "追踪字段缺失（非空间跳变）：frames=5",
+          "subject": "cube",
+          "reason": "tracking_field_missing"
         },
         {
           "id": "QC-024",
@@ -509,6 +510,590 @@
         "status": "PASSED"
       },
       "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "追踪数据完整时 PASS",
+      "expect": [
+        "TH-021=PASS"
+      ],
+      "actual": [
+        "TH-021=PASS"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "追踪字段完全不存在不能 PASS",
+      "expect": [
+        "TH-021=FAIL"
+      ],
+      "actual": [
+        "TH-021=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "追踪字段缺失（非空间跳变）：frames=0,1,2",
+          "subject": "ball",
+          "reason": "tracking_field_missing"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "追踪字段部分帧缺失不能 PASS",
+      "expect": [
+        "TH-021=FAIL"
+      ],
+      "actual": [
+        "TH-021=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "追踪字段缺失（非空间跳变）：frames=1",
+          "subject": "ball",
+          "reason": "tracking_field_missing"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "追踪字段包含 NaN 不能 PASS",
+      "expect": [
+        "TH-021=FAIL"
+      ],
+      "actual": [
+        "TH-021=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "追踪字段无效数值（NaN/Infinity/非数字），不是空间跳变",
+          "subject": "ball",
+          "reason": "tracking_value_invalid"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "追踪字段包含 Infinity 不能 PASS",
+      "expect": [
+        "TH-021=FAIL"
+      ],
+      "actual": [
+        "TH-021=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "追踪字段无效数值（NaN/Infinity/非数字），不是空间跳变",
+          "subject": "ball",
+          "reason": "tracking_value_invalid"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "只有一个有效采样点不能 PASS",
+      "expect": [
+        "TH-021=FAIL"
+      ],
+      "actual": [
+        "TH-021=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "采样不足：至少需要两个有效连续采样点，不能自动 PASS",
+          "subject": "ball",
+          "reason": "insufficient_samples"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "两个主体一正常一缺数据必须单独报告",
+      "expect": [
+        "TH-021=PASS",
+        "TH-021=FAIL"
+      ],
+      "actual": [
+        "TH-021=PASS/FAIL",
+        "TH-021=PASS/FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 13,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "追踪字段缺失（非空间跳变）：frames=4",
+          "subject": "cube",
+          "reason": "tracking_field_missing"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "两个主体一正常一空间跳变必须单独报告",
+      "expect": [
+        "TH-021=PASS",
+        "TH-021=FAIL"
+      ],
+      "actual": [
+        "TH-021=PASS/FAIL",
+        "TH-021=PASS/FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 13,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "空间跳变：max at frame 4, pair=[3,4]（差值 9.9 > 0.2）",
+          "subject": "cube",
+          "reason": "spatial_jump"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "metrics 正常连续帧 PASS",
+      "expect": [
+        "TH-001=PASS"
+      ],
+      "actual": [
+        "TH-001=PASS"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "metrics 重复帧号 FAIL",
+      "expect": [
+        "TH-001=FAIL"
+      ],
+      "actual": [
+        "TH-001=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 9,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 2,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-001",
+          "status": "FAIL",
+          "note": "重复帧号 0x2；缺失帧号 1（共 1）"
+        },
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "帧号不连续（不是追踪字段缺失）",
+          "subject": "ball",
+          "reason": "frame_sequence_gap"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "metrics 缺失帧号 FAIL",
+      "expect": [
+        "TH-001=FAIL"
+      ],
+      "actual": [
+        "TH-001=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-001",
+          "status": "FAIL",
+          "note": "越界帧号 6；缺失帧号 3（共 1）"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "metrics 越界帧号 FAIL",
+      "expect": [
+        "TH-001=FAIL"
+      ],
+      "actual": [
+        "TH-001=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-001",
+          "status": "FAIL",
+          "note": "越界帧号 99；缺失帧号 5（共 1）"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "metrics 文件不存在 FAIL",
+      "expect": [
+        "TH-001=FAIL",
+        "TH-002=FAIL"
+      ],
+      "actual": [
+        "TH-001=FAIL",
+        "TH-002=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 8,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 3,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-001",
+          "status": "FAIL",
+          "note": "ENOENT: no such file or directory, open 'E:\\Temp\\qc-v12-fs88vA\\artifacts\\TEST\\metrics.json'",
+          "reason": "metrics_unreadable"
+        },
+        {
+          "id": "TH-002",
+          "status": "FAIL",
+          "note": "metrics 不可读: ENOENT: no such file or directory, open 'E:\\Temp\\qc-v12-fs88vA\\artifacts\\TEST\\metrics.json'",
+          "reason": "console_errors_unverifiable"
+        },
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "镜头内无 metrics 采样",
+          "subject": "ball",
+          "reason": "no_samples"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "consoleErrors 空数组 PASS",
+      "expect": [
+        "TH-002=PASS"
+      ],
+      "actual": [
+        "TH-002=PASS"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 11,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 0,
+        "status": "PASSED"
+      },
+      "notes": [
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "consoleErrors 存在错误 FAIL",
+      "expect": [
+        "TH-002=FAIL"
+      ],
+      "actual": [
+        "TH-002=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-002",
+          "status": "FAIL",
+          "note": "[\"TypeError: render failed\"]"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "consoleErrors 缺失 FAIL",
+      "expect": [
+        "TH-002=FAIL"
+      ],
+      "actual": [
+        "TH-002=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-002",
+          "status": "FAIL",
+          "note": "consoleErrors 字段缺失",
+          "reason": "console_errors_unverifiable"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "consoleErrors 类型错误 FAIL",
+      "expect": [
+        "TH-002=FAIL"
+      ],
+      "actual": [
+        "TH-002=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 10,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 1,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-002",
+          "status": "FAIL",
+          "note": "consoleErrors 类型错误: string",
+          "reason": "console_errors_unverifiable"
+        },
+        {
+          "id": "QC-024",
+          "status": "SKIPPED",
+          "note": "项目无音轨/未声明事件"
+        }
+      ]
+    },
+    {
+      "name": "metrics 损坏不得把空数组当零错误",
+      "expect": [
+        "TH-001=FAIL",
+        "TH-002=FAIL"
+      ],
+      "actual": [
+        "TH-001=FAIL",
+        "TH-002=FAIL"
+      ],
+      "pass": true,
+      "summary": {
+        "total": 12,
+        "passed": 8,
+        "review": 0,
+        "skipped": 1,
+        "hard_failed": 3,
+        "status": "FAILED"
+      },
+      "notes": [
+        {
+          "id": "TH-001",
+          "status": "FAIL",
+          "note": "Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+          "reason": "metrics_unreadable"
+        },
+        {
+          "id": "TH-002",
+          "status": "FAIL",
+          "note": "metrics 不可读: Expected property name or '}' in JSON at position 2 (line 1 column 3)",
+          "reason": "console_errors_unverifiable"
+        },
+        {
+          "id": "TH-021",
+          "status": "FAIL",
+          "note": "镜头内无 metrics 采样",
+          "subject": "ball",
+          "reason": "no_samples"
+        },
         {
           "id": "QC-024",
           "status": "SKIPPED",

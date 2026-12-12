@@ -1,6 +1,6 @@
 {
   "schema": "qc-threshold-report/v2",
-  "generated": "2026-12-12T12:21:17.011Z",
+  "generated": "2026-12-12T12:34:33.127Z",
   "project_id": "TC-001",
   "profile": "00_Overview/QC_PROFILES/TC-001.json",
   "thresholds": "00_Overview/QC_THRESHOLDS.json",
@@ -22,9 +22,21 @@
       "enforcement": "BLOCK",
       "status": "PASS",
       "raw_status": "PASS",
-      "expected": 150,
-      "actual": 150,
-      "note": ""
+      "expected": "entries=150, frames=[0,149] 连续唯一",
+      "actual": "entries=150, unique=150, invalid=0, dup=0, out=0, missing=0",
+      "note": "帧号连续、唯一、落在声明范围内",
+      "frame_integrity": {
+        "range": {
+          "from": 0,
+          "to": 149
+        },
+        "entries": 150,
+        "unique": 150,
+        "invalid": 0,
+        "duplicates": [],
+        "out_of_range": [],
+        "missing": []
+      }
     },
     {
       "id": "TH-002",
@@ -37,7 +49,8 @@
       "raw_status": "PASS",
       "expected": 0,
       "actual": 0,
-      "note": "[]"
+      "note": "metrics 读取成功且 consoleErrors 为空数组",
+      "console_errors_readable": true
     },
     {
       "id": "TH-013",
@@ -117,10 +130,18 @@
       "raw_status": "PASS",
       "expected": "<= 0.5 (shot S01, tracking=metrics.json frame-by-frame)",
       "actual": 0.2736,
-      "note": "max at frame 47, pair=[46,47], cut_frames=0",
+      "note": "有效采样=48，max at frame 47, pair=[46,47], cut_frames=0",
       "subject": "ball",
       "shot": "S01",
-      "tracking": "metrics.json frame-by-frame"
+      "tracking": "metrics.json frame-by-frame",
+      "field": "ballY",
+      "reason": null,
+      "valid_samples": 48,
+      "max_at": 47,
+      "pair": [
+        46,
+        47
+      ]
     },
     {
       "id": "QC-022",

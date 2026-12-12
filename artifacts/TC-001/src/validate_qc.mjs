@@ -48,13 +48,40 @@ export async function runQc(options = {}) {
     return Array.isArray(v) ? v.map(resolveRel) : resolveRel(v);
   };
 
-  let rawMetrics = { consoleErrors: [], metrics: [] };
+  // metrics 必须真实读取成功；不得用空数组兜底，否则缺数据会误判 PASS（TH-001/TH-002）。
+  let rawMetrics = null;
   let metricsError = null;
   try {
-    rawMetrics = JSON.parse(await fs.readFile(input("metrics"), "utf8"));
+    const text = await fs.readFile(input("metrics"), "utf8");
+    try {
+      rawMetrics = JSON.parse(text);
+    } catch (parseErr) {
+      // 仅容错 JS 风格的 NaN/Infinity 字面量：转成字符串后由字段校验判为「无效数值」，不静默通过。
+      const tolerant = text
+        .replace(/(:\s*)-?Infinity\b/g, '$1"Infinity"')
+        .replace(/(:\s*)NaN\b/g, '$1"NaN"');
+      if (tolerant === text) throw parseErr;
+      rawMetrics = JSON.parse(tolerant);
+    }
+    if (!rawMetrics || typeof rawMetrics !== "object" || Array.isArray(rawMetrics)) throw new Error("metrics 顶层必须是对象");
     if (!Array.isArray(rawMetrics.metrics)) throw new Error("metrics 字段不是数组");
-  } catch (e) { metricsError = String(e.message || e); }
-  const metrics = rawMetrics.metrics || [];
+  } catch (e) { metricsError = String(e.message || e); rawMetrics = null; }
+  const metrics = rawMetrics?.metrics || [];
+  const consoleErrorsState = (() => {
+    if (metricsError) return { ok: false, reason: `metrics 不可读: ${metricsError}` };
+    if (!Object.prototype.hasOwnProperty.call(rawMetrics, "consoleErrors")) return { ok: false, reason: "consoleErrors 字段缺失" };
+    const errs = rawMetrics.consoleErrors;
+    if (!Array.isArray(errs)) return { ok: false, reason: `consoleErrors 类型错误: ${typeof errs}` };
+    return { ok: true, errs };
+  })();
+  const isFrameNumber = (v) => typeof v === "number" && Number.isInteger(v) && Number.isFinite(v);
+  const declaredFrameRange = () => {
+    const e = profile.expected_files;
+    if (e && e.mode === "range" && Number.isFinite(e.from) && Number.isFinite(e.to)) return { from: e.from, to: e.to };
+    const shots = profile.shots || [];
+    if (shots.length) return { from: Math.min(...shots.map((s) => s.from)), to: Math.max(...shots.map((s) => s.to)) };
+    return { from: 0, to: Math.max(0, Number(profile.frame_count) - 1) };
+  };
   const framesOf = (shot, from = -Infinity, to = Infinity) =>
     metrics.filter((m) => (!shot || m.shot === shot) && m.frame >= from && m.frame <= to);
   const num = (v, digits = 4) => Number(Number(v).toFixed(digits));
@@ -136,13 +163,37 @@ export async function runQc(options = {}) {
     try {
       switch (check.kind) {
         case "frame_count_match": {
-          if (metricsError) { record(check, "FAIL", profile.frame_count, "metrics 不可读", metricsError); break; }
-          record(check, metrics.length === profile.frame_count ? "PASS" : "FAIL", profile.frame_count, metrics.length);
+          if (metricsError) { record(check, "FAIL", profile.frame_count, "metrics 不可读", metricsError, { reason: "metrics_unreadable" }); break; }
+          const range = declaredFrameRange();
+          const frames = metrics.map((m) => m?.frame);
+          const counts = new Map();
+          for (const f of frames) if (isFrameNumber(f)) counts.set(f, (counts.get(f) || 0) + 1);
+          const duplicates = [...counts.entries()].filter(([, n]) => n > 1).map(([f, n]) => `${f}x${n}`);
+          const invalid = frames.filter((f) => !isFrameNumber(f));
+          const outOfRange = frames.filter((f) => isFrameNumber(f) && (f < range.from || f > range.to));
+          const seen = new Set(frames.filter(isFrameNumber));
+          const missing = [];
+          for (let f = range.from; f <= range.to; f++) if (!seen.has(f)) missing.push(f);
+          const problems = [];
+          if (invalid.length) problems.push(`非法帧号 ${invalid.length} 个`);
+          if (duplicates.length) problems.push(`重复帧号 ${duplicates.slice(0, 5).join(",")}`);
+          if (outOfRange.length) problems.push(`越界帧号 ${outOfRange.slice(0, 5).join(",")}`);
+          if (missing.length) problems.push(`缺失帧号 ${missing.slice(0, 8).join(",")}（共 ${missing.length}）`);
+          if (frames.length !== profile.frame_count) problems.push(`条目数 ${frames.length} ≠ 声明 ${profile.frame_count}`);
+          const detail = { range, entries: frames.length, unique: seen.size, invalid: invalid.length,
+            duplicates: duplicates.slice(0, 10), out_of_range: outOfRange.slice(0, 10), missing: missing.slice(0, 20) };
+          record(check, problems.length === 0 ? "PASS" : "FAIL",
+            `entries=${profile.frame_count}, frames=[${range.from},${range.to}] 连续唯一`,
+            `entries=${frames.length}, unique=${seen.size}, invalid=${invalid.length}, dup=${duplicates.length}, out=${outOfRange.length}, missing=${missing.length}`,
+            problems.join("；") || "帧号连续、唯一、落在声明范围内", { frame_integrity: detail });
           break;
         }
         case "console_errors_zero": {
-          const errs = rawMetrics.consoleErrors || [];
-          record(check, errs.length === 0 ? "PASS" : "FAIL", 0, errs.length, JSON.stringify(errs));
+          if (!consoleErrorsState.ok) { record(check, "FAIL", 0, "不可判定", consoleErrorsState.reason, { reason: "console_errors_unverifiable" }); break; }
+          const errs = consoleErrorsState.errs;
+          record(check, errs.length === 0 ? "PASS" : "FAIL", 0, errs.length,
+            errs.length ? JSON.stringify(errs) : "metrics 读取成功且 consoleErrors 为空数组",
+            { console_errors_readable: true });
           break;
         }
         case "frame_files_complete": {
@@ -230,20 +281,83 @@ export async function runQc(options = {}) {
           const subjects = profile.tracked_subjects || [];
           if (subjects.length === 0) { record(check, "SKIP", "至少一个 tracked_subject", 0, "未声明追踪主体"); break; }
           for (const s of subjects) {
+            const extra = { subject: s.id ?? "UNKNOWN", shot: s.shot ?? null, tracking: s.tracking ?? null, field: s.field ?? null };
             const missingCfg = ["id", "field", "shot", "tracking"].filter((k) => !s[k]);
-            if (missingCfg.length) { record(check, "FAIL", "id/field/shot/tracking 齐全", missingCfg.join(","), "主体配置不完整", { subject: s.id ?? "UNKNOWN" }); continue; }
+            if (missingCfg.length) { record(check, "FAIL", "id/field/shot/tracking 齐全", missingCfg.join(","), "主体配置不完整", extra); continue; }
             const shot = (profile.shots || []).find((x) => x.id === s.shot);
-            if (!shot) { record(check, "FAIL", "shot 在 Profile.shots 中存在", s.shot, "镜头未声明", { subject: s.id }); continue; }
+            if (!shot) { record(check, "FAIL", "shot 在 Profile.shots 中存在", s.shot, "镜头未声明", extra); continue; }
             const cuts = new Set(s.cut_frames || []);
-            const seq = framesOf(s.shot, shot.from, shot.to).filter((m) => !cuts.has(m.frame));
-            let mx = 0, at = null, pair = null;
-            for (let i = 1; i < seq.length; i++) {
-              const d = Math.abs(Number(seq[i][s.field]) - Number(seq[i - 1][s.field]));
-              if (d > mx) { mx = d; at = seq[i].frame; pair = [seq[i - 1].frame, seq[i].frame]; }
+            const rawSeq = framesOf(s.shot, shot.from, shot.to).sort((a, b) => a.frame - b.frame);
+            if (rawSeq.length === 0) { record(check, "FAIL", "镜头内至少一个采样帧", 0, "镜头内无 metrics 采样", { ...extra, reason: "no_samples" }); continue; }
+
+            // 1) 同一镜头内帧号连续且唯一；镜头切换不参与比较，cut_frames 才允许缺口。
+            const continuity = [];
+            const seenFrames = new Set();
+            for (let i = 0; i < rawSeq.length; i++) {
+              const f = rawSeq[i].frame;
+              if (!isFrameNumber(f)) { continuity.push(`index${i}:非法帧号`); continue; }
+              if (seenFrames.has(f)) continuity.push(`f${f}:重复帧`);
+              seenFrames.add(f);
+              if (i > 0) {
+                const prev = rawSeq[i - 1].frame;
+                if (isFrameNumber(prev) && f > prev + 1) {
+                  const gap = [];
+                  for (let x = prev + 1; x < f; x++) if (!cuts.has(x)) gap.push(x);
+                  if (gap.length) continuity.push(`f${prev}→f${f} 缺 ${gap.slice(0, 5).join(",")}`);
+                }
+              }
             }
+            if (continuity.length) {
+              record(check, "FAIL", "同一镜头内帧号连续且唯一", continuity.slice(0, 5).join("; "),
+                "帧号不连续（不是追踪字段缺失）", { ...extra, reason: "frame_sequence_gap", continuity });
+              continue;
+            }
+
+            // 2) 每个采样点必须有追踪字段且为有限数值；缺字段、NaN/Infinity、采样不足各自单独 FAIL。
+            const seq = rawSeq.filter((m) => !cuts.has(m.frame));
+            const missingFields = [], invalidValues = [], valid = [];
+            for (const m of seq) {
+              const v = m[s.field];
+              if (!Object.prototype.hasOwnProperty.call(m, s.field) || v === undefined) missingFields.push(m.frame);
+              else if (typeof v !== "number" || !Number.isFinite(v)) invalidValues.push(`f${m.frame}:${String(v)}`);
+              else valid.push({ frame: m.frame, value: v });
+            }
+            if (missingFields.length) {
+              record(check, "FAIL", `全部采样点含 ${s.field}`, `缺失 ${missingFields.length} 帧`,
+                `追踪字段缺失（非空间跳变）：frames=${missingFields.slice(0, 8).join(",")}`,
+                { ...extra, reason: "tracking_field_missing", missing_frames: missingFields });
+              continue;
+            }
+            if (invalidValues.length) {
+              record(check, "FAIL", `${s.field} 为有限数值`, invalidValues.slice(0, 8).join("; "),
+                "追踪字段无效数值（NaN/Infinity/非数字），不是空间跳变",
+                { ...extra, reason: "tracking_value_invalid", invalid_values: invalidValues });
+              continue;
+            }
+            if (valid.length < 2) {
+              record(check, "FAIL", "至少两个有效连续采样点", valid.length,
+                "采样不足：至少需要两个有效连续采样点，不能自动 PASS",
+                { ...extra, reason: "insufficient_samples", valid_frames: valid.map((v) => v.frame) });
+              continue;
+            }
+
+            // 3) 仅在有效样本间计算相邻差值；跨镜头不比较。
+            let mx = 0, at = null, pair = null;
+            for (let i = 1; i < valid.length; i++) {
+              const d = Math.abs(valid[i].value - valid[i - 1].value);
+              if (!Number.isFinite(d)) {
+                record(check, "FAIL", "相邻差值为有限数值", `f${valid[i - 1].frame}→f${valid[i].frame}`,
+                  "追踪字段差值非有限数值", { ...extra, reason: "invalid_delta" });
+                mx = null; break;
+              }
+              if (d > mx) { mx = d; at = valid[i].frame; pair = [valid[i - 1].frame, valid[i].frame]; }
+            }
+            if (mx === null) continue;
             record(check, mx <= s.max_delta ? "PASS" : "FAIL", `<= ${s.max_delta} (shot ${s.shot}, tracking=${s.tracking})`, num(mx, 4),
-              `max at frame ${at}, pair=${JSON.stringify(pair)}, cut_frames=${cuts.size}`,
-              { subject: s.id, shot: s.shot, tracking: s.tracking });
+              mx <= s.max_delta
+                ? `有效采样=${valid.length}，max at frame ${at}, pair=${JSON.stringify(pair)}, cut_frames=${cuts.size}`
+                : `空间跳变：max at frame ${at}, pair=${JSON.stringify(pair)}（差值 ${num(mx, 4)} > ${s.max_delta}）`,
+              { ...extra, reason: mx <= s.max_delta ? null : "spatial_jump", valid_samples: valid.length, max_at: at, pair });
           }
           break;
         }

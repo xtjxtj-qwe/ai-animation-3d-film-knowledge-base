@@ -51,7 +51,7 @@
       "enforcement": "BLOCK",
       "applies_to": "所有交付项目",
       "exceptions": "项目规格明确声明的非连续帧序列",
-      "acceptance": "metrics 条目数等于 Profile.frame_count"
+      "acceptance": "metrics 可读取；帧号为整数、唯一、连续且落在 Profile 声明范围内；条目数等于 frame_count。不可读、重复、缺失、越界、非法帧号一律 FAIL，不得只依赖 metrics.length"
     },
     {
       "id": "TH-002",
@@ -64,7 +64,7 @@
       "enforcement": "BLOCK",
       "applies_to": "所有交付项目",
       "exceptions": "项目规格明确声明豁免",
-      "acceptance": "consoleErrors 为空"
+      "acceptance": "仅当 metrics 读取成功且 consoleErrors 为数组且为空时 PASS；不可读、字段缺失、类型错误一律 FAIL，不得用空数组兜底误判零错误"
     },
     {
       "id": "TH-013",
@@ -161,7 +161,7 @@
       "enforcement": "BLOCK",
       "applies_to": "Profile 中声明的 tracked_subjects",
       "exceptions": "硬切/设计跳变须在 Profile.cut_frames 声明；镜头切换处不比较跨镜头相邻帧",
-      "acceptance": "每个主体必须指定 shot 与 tracking；仅在同一 shot 内计算相邻帧差值"
+      "acceptance": "每个主体必须指定 shot 与 tracking 并单独产出结果；字段必须存在且为有限数值，每个主体至少两个有效连续采样点；同一镜头帧号连续且唯一；镜头切换不比较跨镜头相邻帧；追踪字段缺失、无效数值（NaN/Infinity）、采样不足、空间跳变必须分别给出不同原因，均不得自动 PASS"
     },
     {
       "id": "QC-022",

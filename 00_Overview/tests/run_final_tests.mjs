@@ -44,6 +44,32 @@ qcCase("QC 有意黑场逐帧豁免", "QC 有意黑场豁免测试");
 qcCase("QC 多主体多镜头检测", "QC 多镜头主体位置测试");
 qcCase("QC 非硬性音画规则失败产生 REVIEW", "QC 非硬性规则 REVIEW 测试");
 
+// 4-6 (V1.3): 防假通过专项测试，逐项列明证据
+for (const name of [
+  "追踪数据完整时 PASS",
+  "追踪字段完全不存在不能 PASS",
+  "追踪字段部分帧缺失不能 PASS",
+  "追踪字段包含 NaN 不能 PASS",
+  "追踪字段包含 Infinity 不能 PASS",
+  "只有一个有效采样点不能 PASS",
+  "两个主体一正常一缺数据必须单独报告",
+  "两个主体一正常一空间跳变必须单独报告"
+]) qcCase(name, `新增主体追踪完整性测试 · ${name}`);
+for (const name of [
+  "metrics 正常连续帧 PASS",
+  "metrics 重复帧号 FAIL",
+  "metrics 缺失帧号 FAIL",
+  "metrics 越界帧号 FAIL",
+  "metrics 文件不存在 FAIL"
+]) qcCase(name, `新增 metrics 帧号完整性测试 · ${name}`);
+for (const name of [
+  "consoleErrors 空数组 PASS",
+  "consoleErrors 存在错误 FAIL",
+  "consoleErrors 缺失 FAIL",
+  "consoleErrors 类型错误 FAIL",
+  "metrics 损坏不得把空数组当零错误"
+]) qcCase(name, `新增控制台错误测试 · ${name}`);
+
 // 9: TC-001 regression with original identity preserved
 run("TC-001 原配置完整回归", "artifacts/TC-001/src/validate_qc.mjs", ["--project", "TC-001"]);
 const tcReport = JSON.parse(fs.readFileSync(rel("artifacts/TC-001/qc-threshold-report.json"), "utf8"));
@@ -89,7 +115,7 @@ results.push({ name: "个人记忆文件清理检查", status: leaks.length === 
 
 const passed = results.filter((r) => r.status === "PASS").length;
 const report = {
-  schema: "v1.2-final-tests/v1",
+  schema: "v1.2-final-tests/v2",
   generated: new Date().toISOString(),
   branch: "knowledge-base-v1.1",
   summary: { total: results.length, passed, failed: results.length - passed, tc001_scope: "最小 Web 用例；不代表完整短片或艺术质量验证" },
