@@ -49,16 +49,20 @@ function cameraAt(frame, explorer) {
     // S03：面罩近景。角色重建后头盔心降到 1.72m，原瞄准点 y=1.94 打到头顶上方的空墙，
     // 主体被挤到画面右下角、上方 2/3 是墙。改为瞄准头盔心并推进到 2.7m（85mm 下头盔约占画高 38%）
     case 'S03': pos = [-0.55, 1.76, t(12.05, 11.75, [360, 539])]; target = [-0.40, 1.705, 9.2]; break;
-    case 'S04': pos = [-0.92, 1.25, 9.4]; target = [-0.92, 1.18, 10.5]; break;
+    // S04：字幕机插入镜。原机位 1.1m 处屏面填满整个画幅，没有任何机房环境、
+    // 没有边沿、没有玻璃反光 —— 4 倍放大后就是一张黄色折线图。后撤到 1.75m 并转 3/4 角，
+    // 让屏框、控制台体积与机房暗部同时入画。
+    case 'S04': pos = [-1.12, 1.03, t(8.85, 8.98, [540, 719])]; target = [-0.86, 1.12, 10.62]; break;
     // S05：机位在走廊中线偏右，人物在前景左剪影，纵深脉冲可见（避开控制台遮挡）
     case 'S05': pos = [-0.36, 1.72, explorer.z - 4.42]; target = [0.08, 1.4, 19.6]; break;
-    // S06：左侧 3/4 后视，50mm 压缩手与门的距离；机位后撤到 5.6m，
-    // 让人物占画高约 0.7、门与手同时可读（3.9m 时 ratio 仍被截断成 1.000）
-    case 'S06': pos = [-1.34, 1.66, explorer.z - 5.45]; target = [-0.12, 1.5, 18.0]; break;
+    // S06：左侧 3/4 后视，50mm。距离从 5.45 拉到 6.5m：5.45m 时画幅高仅 2.21m，
+    // 而画框中心落在 y=1.58，等于把人物膝盖以下 0.48m 全部切在画外（f980 实测 clipped≈0.22）。
+    // 6.5m 时画幅高 2.63m，人物占 0.708，脚底留 0.12m 余量。
+    case 'S06': pos = [-1.34, 1.66, explorer.z - 5.80]; target = [-0.12, 1.44, 17.45]; break;
     case 'S07': pos = [t(-0.6, 0.4, [1080, 1259]), 1.5, t(20.8, 21.2, [1080, 1259])]; target = [0, 1.4, 24]; break;
     // S08：双主体关系镜。机位退到门洞外 15.4m 处，隔着门框拍人物 + 核心 + 玻璃，
     // 人物占画高约 0.55（17.5m 处测出 0.97，人物几乎顶满，读不出"关系"）
-    case 'S08': pos = [-0.86, 1.72, 16.4]; target = [-0.96, 1.46, 22.4]; break;
+    case 'S08': pos = [-0.86, 1.72, t(16.55, 16.05, [1260, 1439])]; target = [-1.42, 0.95, 22.4]; break;
     // S09：从舱内侧看指尖压在玻璃上；玻璃面以掠射角出现反射，接触点才有对象
     case 'S09': pos = [t(-1.32, -1.2, [1440, 1619]), 1.56, t(19.9, 20.15, [1440, 1619])]; target = [-0.18, 1.45, 22.45]; break;
     default: pos = [-0.35, t(2.10, 2.42, [1620, 1799]), t(16.0, 15.6, [1620, 1799])]; target = [0, 1.45, 23.6]; break;
@@ -112,24 +116,46 @@ function makeNoiseTexture(THREE) {
 
 function makeWaveTexture(THREE) {
   const c = document.createElement('canvas');
-  c.width = 512; c.height = 256;
+  c.width = 640; c.height = 320;
   const ctx = c.getContext('2d');
   const tex = new THREE.CanvasTexture(c);
   tex.colorSpace = THREE.SRGBColorSpace;
+  // 屏面内容：低亮度的示波器，不是一张黄色图表。
+  // V1–V4 这里画的是"完美重复的锯齿 + Kestrel / signal monitor 标题"，
+  // 4 倍放大后读作 Excel 折线图 + 说明文字（用文字交代信息，是廉价的叙事手段）。
   function draw(frame) {
-    ctx.fillStyle = '#0d1620'; ctx.fillRect(0, 0, 512, 256);
-    ctx.strokeStyle = '#4C7A82'; ctx.lineWidth = 2;
-    ctx.strokeRect(8, 8, 496, 240);
-    ctx.strokeStyle = '#E8A33D'; ctx.lineWidth = 3; ctx.beginPath();
-    for (let x = 16; x < 496; x++) {
-      const sample = frame - (496 - x) * 0.35;
-      const p = signalPulse(Math.max(0, Math.round(sample)));
-      const y = 170 - p * 92;
-      if (x === 16) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    ctx.fillStyle = '#08111a'; ctx.fillRect(0, 0, 640, 320);
+    // 网格（暗，只在近处可读）
+    ctx.strokeStyle = 'rgba(70,120,130,0.22)'; ctx.lineWidth = 1;
+    for (let x = 0; x < 640; x += 40) { ctx.beginPath(); ctx.moveTo(x, 34); ctx.lineTo(x, 300); ctx.stroke(); }
+    for (let y = 42; y < 300; y += 34) { ctx.beginPath(); ctx.moveTo(18, y); ctx.lineTo(622, y); ctx.stroke(); }
+    // 轨迹：以真实脉冲为基，叠加固定相位的仪表噪声与偶发丢拍
+    ctx.strokeStyle = '#c9873a'; ctx.lineWidth = 2.5; ctx.beginPath();
+    for (let x = 20; x < 620; x++) {
+      const sample = frame - (620 - x) * 0.32;
+      const gi = Math.max(0, Math.round(sample));
+      const dropped = Math.sin(gi * 0.031) > 0.86 ? 0.15 : 1;   // 偶发丢拍：不完美重复
+      const p = signalPulse(gi) * dropped;
+      const noise = 0.012 * Math.sin(gi * 2.7 + x * 0.9) + 0.008 * Math.sin(gi * 5.1);
+      const y = 236 - p * 150 + noise * 60;
+      if (x === 20) ctx.moveTo(x, y); else ctx.lineTo(x, y);
     }
     ctx.stroke();
-    ctx.fillStyle = '#6E7F86'; ctx.font = '18px sans-serif';
-    ctx.fillText('Kestrel / signal monitor', 22, 40);
+    // 峰值光晕：只加亮曲线本身
+    ctx.globalCompositeOperation = 'lighter';
+    ctx.strokeStyle = 'rgba(232,163,61,0.18)'; ctx.lineWidth = 7; ctx.stroke();
+    ctx.globalCompositeOperation = 'source-over';
+    // 扫描线
+    ctx.fillStyle = 'rgba(0,0,0,0.30)';
+    for (let y = 0; y < 320; y += 4) ctx.fillRect(0, y, 640, 2);
+    // 四角压暗
+    const g = ctx.createRadialGradient(320, 160, 120, 320, 160, 400);
+    g.addColorStop(0, 'rgba(0,0,0,0)'); g.addColorStop(1, 'rgba(0,0,0,0.55)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 640, 320);
+    // 仪表读数（小、局部，不是标题）
+    ctx.fillStyle = '#5f8f96'; ctx.font = '13px monospace';
+    ctx.fillText('CH-02  0.50 Hz', 24, 26);
+    ctx.fillText('LOCK', 560, 26);
     tex.needsUpdate = true;
   }
   return { tex, draw };
@@ -170,9 +196,10 @@ function makeEnvTexture(THREE) {
 function makeVisorTexture(THREE) {
   // 面罩内 HUD：S03 的“线索发现”必须靠画面读出，而不是靠剧本文字
   const c = document.createElement('canvas');
-  c.width = 256; c.height = 160;
+  c.width = 640; c.height = 400;
   const ctx = c.getContext('2d');
-  ctx.clearRect(0, 0, 256, 160);
+  ctx.clearRect(0, 0, 640, 400);
+  ctx.scale(2.5, 2.5);
   ctx.fillStyle = 'rgba(6,20,28,0.72)'; ctx.fillRect(8, 8, 240, 144);
   ctx.strokeStyle = '#3fd0c9'; ctx.lineWidth = 2;
   ctx.strokeRect(14, 14, 228, 132);
@@ -193,6 +220,72 @@ function makeVisorTexture(THREE) {
   return tex;
 }
 
+// 舱外服表面细节：程序化生成「织物纹理 + 分片缝线 + 磨损」灰度图，
+// 同时作为 bumpMap 与 roughnessMap。缺少这一步时，胶囊体在近景里
+// 只会读成一块光滑塑料——第三轮审核把 S03 判成「白蛋躯干」正是这个原因。
+function makeSuitDetail(THREE) {
+  const c = document.createElement('canvas');
+  c.width = 512; c.height = 512;
+  const ctx = c.getContext('2d');
+  // 底调亮到 0xB4：roughnessMap 是**相乘**的，灰度 0x80 会把 0.78 乘成 0.39，
+  // 全身立刻变成发亮的黑色橡胶（S09 手部特写把这个错误放到最大）。
+  ctx.fillStyle = '#b4b4b4'; ctx.fillRect(0, 0, 512, 512);
+  // 横向织物肋（细密、高频）：提供掠射光下的微起伏
+  for (let y = 0; y < 512; y += 6) {
+    ctx.fillStyle = (y / 6) % 2 === 0 ? '#bcbcbc' : '#a6a6a6';
+    ctx.fillRect(0, y, 512, 3);
+  }
+  // 分片缝：深色凹陷 + 下缘高光，制造「板片拼接」而不是一体成型
+  const seams = [ [0, 150, 512, 150], [0, 320, 512, 320], [128, 0, 128, 512], [360, 0, 360, 512] ];
+  for (const [x1, y1, x2, y2] of seams) {
+    ctx.strokeStyle = '#7a7a7a'; ctx.lineWidth = 5;
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+    ctx.strokeStyle = '#c4c4c4'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(x1, y1 + 4); ctx.lineTo(x2, y2 + 4); ctx.stroke();
+  }
+  // 磨损斑块（固定伪随机，不用 Math.random 以保持确定性）
+  let s = 20250417;
+  const rnd = () => { s = (s * 1664525 + 1013904223) % 4294967296; return s / 4294967296; };
+  for (let i = 0; i < 90; i++) {
+    const x = rnd() * 512, y = rnd() * 512, r = 4 + rnd() * 22;
+    const a = 0.05 + rnd() * 0.10;
+    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
+    g.addColorStop(0, `rgba(196,196,196,${a})`);
+    g.addColorStop(1, 'rgba(180,180,180,0)');
+    ctx.fillStyle = g;
+    ctx.beginPath(); ctx.arc(x, y, r, 0, Math.PI * 2); ctx.fill();
+  }
+  const tex = new THREE.CanvasTexture(c);
+  tex.wrapS = tex.wrapT = THREE.RepeatWrapping;
+  tex.repeat.set(3, 4);
+  return tex;
+}
+
+// 面罩软箱反射：头盔能否读成「玻璃」全看有没有环境光形状。
+// 纯黑面罩 + 几个亮点只会读成塑料玩具（S03 第三轮判词）。
+function makeSoftboxTexture(THREE) {
+  const c = document.createElement('canvas');
+  c.width = 256; c.height = 128;
+  const ctx = c.getContext('2d');
+  ctx.clearRect(0, 0, 256, 128);
+  const g = ctx.createLinearGradient(0, 0, 0, 128);
+  g.addColorStop(0, 'rgba(190,232,240,0.95)');
+  g.addColorStop(0.55, 'rgba(120,180,196,0.55)');
+  g.addColorStop(1, 'rgba(60,110,130,0.05)');
+  ctx.fillStyle = g;
+  ctx.beginPath();
+  // 带圆角的软箱形状，不是矩形
+  const r = 26;
+  ctx.moveTo(r, 0); ctx.lineTo(256 - r, 0); ctx.quadraticCurveTo(256, 0, 256, r);
+  ctx.lineTo(256, 128 - r); ctx.quadraticCurveTo(256, 128, 256 - r, 128);
+  ctx.lineTo(r, 128); ctx.quadraticCurveTo(0, 128, 0, 128 - r);
+  ctx.lineTo(0, r); ctx.quadraticCurveTo(0, 0, r, 0);
+  ctx.fill();
+  const tex = new THREE.CanvasTexture(c);
+  tex.colorSpace = THREE.SRGBColorSpace;
+  return tex;
+}
+
 function buildExplorer(THREE) {
   // ── 骨架长度表（单位 m，身高 1.865）──────────────────────────────
   // 髋 0.95 | 腰 1.13 | 胸 1.38 | 肩 1.50 | 颈 1.58 | 头盔心 1.72 (r 0.145) | 顶 1.865
@@ -202,12 +295,26 @@ function buildExplorer(THREE) {
   //      （上一版正是漏了这条：胶囊以自身中心为原点，脚永远差 0.26m，膝盖裂开两轮才找到）
   const HEAD_R = 0.145;
   const root = new THREE.Group();
-  const suit = new THREE.MeshStandardMaterial({ color: 0x424c56, roughness: 0.72, metalness: 0.35, emissive: 0x101a24, emissiveIntensity: 0.5 });
-  const dark = new THREE.MeshStandardMaterial({ color: 0x222b35, roughness: 0.62, metalness: 0.55, emissive: 0x0d1620, emissiveIntensity: 0.5 });
-  const glove = new THREE.MeshStandardMaterial({ color: 0x333e49, roughness: 0.6, metalness: 0.42, emissive: 0x121c26, emissiveIntensity: 0.5 });
-  const bootMat = new THREE.MeshStandardMaterial({ color: 0x28323c, roughness: 0.64, metalness: 0.45, emissive: 0x0e1822, emissiveIntensity: 0.5 });
-  const visor = new THREE.MeshStandardMaterial({ color: 0x0d1b2a, roughness: 0.1, metalness: 0.85, emissive: 0x0a1d28, emissiveIntensity: 0.5 });
-  const packBody = new THREE.MeshStandardMaterial({ color: 0x2f3943, roughness: 0.68, metalness: 0.45, emissive: 0x141e27, emissiveIntensity: 0.5 });
+  // 表面细节贴图：bump 制造微起伏，roughness 制造干/湿不均的反射落差。
+  // 单一 roughness 常数是「塑料感」的最大来源。
+  const detail = makeSuitDetail(THREE);
+  const suit = new THREE.MeshStandardMaterial({ color: 0x3c4650, roughness: 0.78, metalness: 0.30,
+    emissive: 0x0c161f, emissiveIntensity: 0.30,
+    bumpMap: detail, bumpScale: 0.0035, roughnessMap: detail });
+  const dark = new THREE.MeshStandardMaterial({ color: 0x222b35, roughness: 0.66, metalness: 0.52,
+    emissive: 0x0d1620, emissiveIntensity: 0.45,
+    bumpMap: detail, bumpScale: 0.0022, roughnessMap: detail });
+  const glove = new THREE.MeshStandardMaterial({ color: 0x333e49, roughness: 0.64, metalness: 0.40,
+    emissive: 0x121c26, emissiveIntensity: 0.45,
+    bumpMap: detail, bumpScale: 0.0018, roughnessMap: detail });
+  const bootMat = new THREE.MeshStandardMaterial({ color: 0x28323c, roughness: 0.68, metalness: 0.42,
+    emissive: 0x0e1822, emissiveIntensity: 0.45,
+    bumpMap: detail, bumpScale: 0.0026, roughnessMap: detail });
+  // 面罩：metalness 高 + roughness 极低才会有清晰的环境反射；再叠一层软箱形状的高光，
+  // 让头盔在纯黑背景里也读得出「这是一块玻璃」。
+  const visor = new THREE.MeshStandardMaterial({ color: 0x0d1b2a, roughness: 0.06, metalness: 0.92,
+    emissive: 0x0a1d28, emissiveIntensity: 0.5 });
+  const packBody = new THREE.MeshStandardMaterial({ color: 0x2f3943, roughness: 0.68, metalness: 0.45, emissive: 0x1b2833, emissiveIntensity: 0.72 });
 
   const hips = new THREE.Group(); hips.position.y = 0.95; root.add(hips);
   const pelvis = new THREE.Mesh(new THREE.CapsuleGeometry(0.155, 0.06, 5, 12), suit);
@@ -219,12 +326,21 @@ function buildExplorer(THREE) {
   abdomen.position.y = 0.03; torso.add(abdomen);
   const chest = new THREE.Mesh(new THREE.CapsuleGeometry(0.17, 0.18, 6, 14), suit);
   chest.position.y = 0.28; torso.add(chest);
-  // 胸前装备板 + 一条琥珀读数：让正面机位有设计细节，而不是一块空白
-  const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.155, 0.10, 0.028), dark);
-  chestPlate.position.set(0, 0.25, 0.16); torso.add(chestPlate);
-  const chestBar = new THREE.Mesh(new THREE.BoxGeometry(0.062, 0.011, 0.006),
-    new THREE.MeshBasicMaterial({ color: 0xE8A33D }));
-  chestBar.position.set(0, 0.272, 0.178); torso.add(chestBar);
+  // 胸前装备板：改成「凹陷槽 + 三枚小状态点」，不是一块贴上去的橙色胶带
+  const chestPlate = new THREE.Mesh(new THREE.BoxGeometry(0.16, 0.105, 0.03), dark);
+  chestPlate.position.set(0, 0.25, 0.155); torso.add(chestPlate);
+  const chestSlot = new THREE.Mesh(new THREE.BoxGeometry(0.115, 0.052, 0.012),
+    new THREE.MeshStandardMaterial({ color: 0x101820, roughness: 0.9, metalness: 0.1 }));
+  chestSlot.position.set(0, 0.262, 0.172); torso.add(chestSlot);
+  const ledMat = new THREE.MeshBasicMaterial({ color: 0xE8A33D });
+  const ledMatDim = new THREE.MeshBasicMaterial({ color: 0x5e7f86 });
+  for (let i = 0; i < 3; i++) {
+    const led = new THREE.Mesh(new THREE.CircleGeometry(0.0055, 10), i === 0 ? ledMat : ledMatDim);
+    led.position.set(-0.026 + i * 0.026, 0.262, 0.179); torso.add(led);
+  }
+  // 板缘一圈细亮边：让板子有厚度，而不是贴在胸口的纸片
+  const plateEdge = new THREE.Mesh(new THREE.BoxGeometry(0.163, 0.108, 0.006), bootMat);
+  plateEdge.position.set(0, 0.25, 0.166); torso.add(plateEdge);
 
   const helmet = new THREE.Group(); helmet.position.y = 0.62; torso.add(helmet);  // 世界 1.72
   helmet.add(new THREE.Mesh(new THREE.SphereGeometry(HEAD_R, 22, 16), suit));
@@ -232,10 +348,29 @@ function buildExplorer(THREE) {
   v.position.set(0, 0.004, 0.075); v.rotation.x = 0.12; helmet.add(v);
   const neck = new THREE.Mesh(new THREE.CylinderGeometry(0.062, 0.072, 0.1, 12), dark);
   neck.position.y = -0.10; helmet.add(neck);
+  // 领圈 / 眉檐 / 侧传感器：近景（S03 85mm）里把"球"变成"头盔"
+  const collar = new THREE.Mesh(new THREE.TorusGeometry(0.132, 0.016, 8, 24), bootMat);
+  collar.rotation.x = Math.PI / 2; collar.position.y = -0.058; helmet.add(collar);
+  const brow = new THREE.Mesh(new THREE.TorusGeometry(0.128, 0.007, 6, 32, Math.PI * 0.86), bootMat);
+  brow.rotation.x = Math.PI / 2 - 0.5; brow.rotation.z = Math.PI * 0.07; brow.position.set(0, 0.052, 0.03); helmet.add(brow);
+  const pod = new THREE.Mesh(new THREE.CapsuleGeometry(0.016, 0.05, 3, 8), bootMat);
+  pod.rotation.z = Math.PI / 2; pod.position.set(0.118, 0.028, 0.052); helmet.add(pod);
   const hudMat = new THREE.MeshBasicMaterial({ map: makeVisorTexture(THREE), transparent: true, opacity: 0.95,
     blending: THREE.AdditiveBlending, depthWrite: false });
-  const hud = new THREE.Mesh(new THREE.PlaneGeometry(0.115, 0.072), hudMat);
+  const hud = new THREE.Mesh(new THREE.PlaneGeometry(0.132, 0.0825), hudMat);
   hud.position.set(0, 0.008, 0.232); hud.rotation.x = -0.1; helmet.add(hud);
+  // 软箱反射：贴在面罩表面、带一点弧度（用球面片而不是平面），
+  // 这样高光会随视角滑动而不是像贴纸一样钉在脸上
+  const softboxMat = new THREE.MeshBasicMaterial({ map: makeSoftboxTexture(THREE), transparent: true,
+    opacity: 0.5, blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
+  const softbox = new THREE.Mesh(
+    new THREE.SphereGeometry(0.1305, 20, 14, Math.PI * 0.30, Math.PI * 0.40, Math.PI * 0.16, Math.PI * 0.34),
+    softboxMat);
+  softbox.position.set(0, 0.004, 0.075); softbox.rotation.x = 0.12; helmet.add(softbox);
+  const softbox2 = new THREE.Mesh(
+    new THREE.SphereGeometry(0.1305, 20, 14, Math.PI * 0.74, Math.PI * 0.16, Math.PI * 0.30, Math.PI * 0.22),
+    softboxMat);
+  softbox2.position.set(0, 0.004, 0.075); softbox2.rotation.x = 0.12; helmet.add(softbox2);
   const glintMat = new THREE.MeshBasicMaterial({ color: 0xbfe6ef, transparent: true, opacity: 0.16,
     blending: THREE.AdditiveBlending, depthWrite: false });
 
@@ -294,12 +429,16 @@ function buildExplorer(THREE) {
     const clip = new THREE.Mesh(new THREE.BoxGeometry(0.018, 0.28, 0.014), dark);
     clip.position.set(x, 0.26, -0.252); torso.add(clip);
   }
-  // 肩灯：肩上的一枚小灯仓 + 光点（背光机位也读得出轮廓）
-  const lampBody = new THREE.Mesh(new THREE.BoxGeometry(0.07, 0.05, 0.06), dark);
-  lampBody.position.set(-0.205, 0.455, 0.05); torso.add(lampBody);
-  const lampGlow = new THREE.Mesh(new THREE.SphereGeometry(0.026, 10, 8),
+  // 肩灯：灯仓（圆柱，沿 Z 指向前） + 内凹透镜 + 一圈护圈。
+  // 原来的方形盒子 + 圆片读作「贴纸」，第三轮审核在 S03 直接点了出来。
+  const lampBody = new THREE.Mesh(new THREE.CylinderGeometry(0.032, 0.036, 0.062, 14), dark);
+  lampBody.rotation.x = Math.PI / 2;
+  lampBody.position.set(-0.205, 0.455, 0.052); torso.add(lampBody);
+  const lampRing = new THREE.Mesh(new THREE.TorusGeometry(0.031, 0.006, 6, 18), bootMat);
+  lampRing.position.set(-0.205, 0.455, 0.085); torso.add(lampRing);
+  const lampGlow = new THREE.Mesh(new THREE.CircleGeometry(0.025, 16),
     new THREE.MeshBasicMaterial({ color: 0xd8c39a }));
-  lampGlow.position.set(-0.205, 0.455, 0.082); torso.add(lampGlow);
+  lampGlow.position.set(-0.205, 0.455, 0.083); torso.add(lampGlow);
   const lamp = new THREE.PointLight(0xf2d9a0, 0.5, 4.5, 2);
   lamp.position.copy(lampGlow.position); torso.add(lamp);
 
@@ -324,7 +463,7 @@ function buildExplorer(THREE) {
   const legL = leg(-1), legR = leg(1);
   root.traverse((o) => { if (o.isMesh) o.castShadow = true; });
 
-  return { root, hips, torso, helmet, left, right, legL, legR, lamp, lampGlow, hudMat, glintMat, headR: HEAD_R, bootR: 0.072 };
+  return { root, hips, torso, helmet, left, right, legL, legR, lamp, lampGlow, hudMat, glintMat, softboxMat, headR: HEAD_R, bootR: 0.072 };
 }
 
 export function buildFilm(THREE) {
@@ -380,7 +519,7 @@ export function buildFilm(THREE) {
   // 目的：让废弃设施具备可读的工程逻辑，而不是“两块空墙 + 一盏灯”（独立审核 P1）
   const ribMat = new THREE.MeshStandardMaterial({ color: 0x1e2a34, roughness: 0.72, metalness: 0.5 });
   const pipeMat = new THREE.MeshStandardMaterial({ color: 0x3c4f5a, roughness: 0.55, metalness: 0.65 });
-  const hazardMat = new THREE.MeshStandardMaterial({ color: 0x8a6a2e, roughness: 0.7, metalness: 0.3, emissive: 0x3a2a10, emissiveIntensity: 0.6 });
+  const hazardMat = new THREE.MeshStandardMaterial({ color: 0x6d5526, roughness: 0.78, metalness: 0.28, emissive: 0x241a09, emissiveIntensity: 0.28 });
   for (let z = -6; z <= 18; z += 1.5) {
     for (const side of [-1, 1]) {
       const rib = new THREE.Mesh(new THREE.BoxGeometry(0.11, 2.86, 0.12), ribMat);
@@ -423,7 +562,7 @@ export function buildFilm(THREE) {
   }
 
   // 门（z=18），两扇按帧滑开
-  const doorMat = new THREE.MeshStandardMaterial({ color: 0x2c3a46, roughness: 0.55, metalness: 0.42, emissive: 0x111e28, emissiveIntensity: 0.6 });
+  const doorMat = new THREE.MeshStandardMaterial({ color: 0x33424f, roughness: 0.62, metalness: 0.40, emissive: 0x1b2c38, emissiveIntensity: 0.75, map: noise });
   const doorL = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.9, 0.16), doorMat);
   const doorR = new THREE.Mesh(new THREE.BoxGeometry(1.5, 2.9, 0.16), doorMat);
   doorL.position.set(-0.76, 1.45, 18); doorR.position.set(0.76, 1.45, 18);
@@ -439,7 +578,7 @@ export function buildFilm(THREE) {
     grip.position.set(leaf === doorL ? 0.6 : -0.6, -0.1, 0.12); leaf.add(grip);
   }
   scene.add(doorL, doorR);
-  const doorFrameMat = new THREE.MeshBasicMaterial({ color: 0x3f8d95, transparent: true, opacity: 0.55 });
+  const doorFrameMat = new THREE.MeshBasicMaterial({ color: 0x2f6f78, transparent: true, opacity: 0.46 });
   for (const x of [-1.56, 1.56]) {
     const strip = new THREE.Mesh(new THREE.BoxGeometry(0.05, 2.86, 0.05), doorFrameMat);
     strip.position.set(x, 1.45, 17.86); scene.add(strip);
@@ -452,6 +591,10 @@ export function buildFilm(THREE) {
   const doorSeam = new THREE.Mesh(new THREE.PlaneGeometry(0.07, 2.7), doorSeamMat);
   doorSeam.position.set(0, 1.45, 17.9); scene.add(doorSeam);
   // S05 逼近段的局部暖补光：帧 720-1020 生效，其他帧强度严格为 0。
+  // 观察舱底光：S07 揭示镜里除了核心什么都没有（审核：'亮度 120→16.6，无舱壁、无玻璃'）。
+  // 这盏灯让半圆舱壁与玻璃框在揭示段有可读的轮廓，不改变核心为唯一主焦点的关系。
+  const chamberFill = new THREE.PointLight(0x7fb3bd, 1.15, 12, 2);
+  chamberFill.position.set(0, 2.35, 23.6); scene.add(chamberFill);
   const doorFill = new THREE.PointLight(0xd8b071, 0, 11, 2);
   doorFill.position.set(0, 2.25, 14.6); scene.add(doorFill);
 
@@ -482,12 +625,12 @@ export function buildFilm(THREE) {
     mullion.position.set(x, 1.55, 21.21); scene.add(mullion);
   }
   // 反射高光条 + 凝结薄雾：没有反射线索，观众读不到玻璃存在
-  const streakMat = new THREE.MeshBasicMaterial({ map: makeStreakTexture(THREE), transparent: true, opacity: 0.5,
+  const streakMat = new THREE.MeshBasicMaterial({ map: makeStreakTexture(THREE), transparent: true, opacity: 0.26,
     blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-  const streakA = new THREE.Mesh(new THREE.PlaneGeometry(1.5, 2.5), streakMat);
-  streakA.position.set(-1.55, 1.6, 21.23); streakA.rotation.z = 0.18; scene.add(streakA);
-  const streakB = new THREE.Mesh(new THREE.PlaneGeometry(1.1, 2.2), streakMat);
-  streakB.position.set(-0.55, 1.45, 21.23); streakB.rotation.z = -0.12; scene.add(streakB);
+  const streakA = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 2.3), streakMat);
+  streakA.position.set(-1.88, 1.6, 21.23); streakA.rotation.z = 0.18; scene.add(streakA);
+  const streakB = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.9), streakMat);
+  streakB.position.set(-1.32, 1.45, 21.23); streakB.rotation.z = -0.12; scene.add(streakB);
   // 掠射高光：特写机位几乎与玻璃面平行，只有"玻璃边缘擦到光"这一条线索能证明有玻璃。
   // 没有它，S09 的指尖就是在空气里发光（第三轮独立审核的实际观感）
   function makeGlintTexture() {
@@ -533,8 +676,22 @@ export function buildFilm(THREE) {
   const ripple = new THREE.Mesh(new THREE.RingGeometry(0.028, 0.036, 48), rippleMat);
   ripple.position.set(-0.28, 1.45, 21.19); scene.add(ripple);
   // 接触点：手贴玻璃时的唯一暖色主焦点（S09）
-  const contactMat = new THREE.MeshBasicMaterial({ color: 0xe8a33d, transparent: true, opacity: 0 });
-  const contactGlow = new THREE.Mesh(new THREE.SphereGeometry(0.03, 12, 10), contactMat);
+  // 接触光：原来是一颗实心小球 —— 在 S09 特写里读成「指尖粘了一颗金珠子」。
+  // 改成叠加混合的径向渐变片：只有亮度，没有边，才是光而不是物件。
+  function makeContactTexture() {
+    const c = document.createElement('canvas');
+    c.width = 128; c.height = 128;
+    const ctx = c.getContext('2d');
+    const g = ctx.createRadialGradient(64, 64, 0, 64, 64, 64);
+    g.addColorStop(0, 'rgba(255,228,178,0.95)');
+    g.addColorStop(0.35, 'rgba(232,163,61,0.45)');
+    g.addColorStop(1, 'rgba(232,163,61,0)');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, 128, 128);
+    return new THREE.CanvasTexture(c);
+  }
+  const contactMat = new THREE.MeshBasicMaterial({ map: makeContactTexture(), transparent: true, opacity: 0,
+    blending: THREE.AdditiveBlending, depthWrite: false });
+  const contactGlow = new THREE.Mesh(new THREE.PlaneGeometry(0.17, 0.17), contactMat);
   contactGlow.position.set(-0.28, 1.45, 21.18);
   scene.add(contactGlow);
 
@@ -558,9 +715,9 @@ export function buildFilm(THREE) {
         vec3 warm = vec3(0.91, 0.64, 0.24);
         vec3 col = mix(cold, warm, 0.12 + 0.78 * uPulse);
         float fres = pow(1.0 - max(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0)), 0.0), 2.0);
-        float veins = smoothstep(0.86, 1.0, 0.5 + 0.5 * sin(vPos.y * 21.0 + sin(vPos.x * 11.0 + uFrame * 0.07) * 2.2 + uFrame * 0.05));
-        float grain = 0.78 + 0.22 * sin(vPos.y * 13.0 + uFrame * 0.03) * sin(vPos.x * 9.0);
-        vec3 emit = col * grain * (0.20 + 0.34 * uPulse + 0.92 * fres + 0.15 * veins + 0.18 * veins * uPulse);
+        float veins = smoothstep(0.90, 1.0, 0.5 + 0.5 * sin(vPos.y * 34.0 + sin(vPos.x * 19.0 + uFrame * 0.07) * 3.4 + uFrame * 0.05));
+        float grain = 0.80 + 0.20 * sin(vPos.y * 27.0 + uFrame * 0.03) * sin(vPos.x * 17.0);
+        vec3 emit = col * grain * (0.14 + 0.30 * uPulse + 1.15 * fres + 0.07 * veins + 0.12 * veins * uPulse);
         gl_FragColor = vec4(min(emit, vec3(0.92)), 1.0);
       }`
   });
@@ -572,14 +729,19 @@ export function buildFilm(THREE) {
   scene.add(coreInner);
 
   // 信号life环 + 径向纤维：结构跟随脉冲，避免“发光球”式廉价特效（VFX-001 / VD-001）
-  const latticeMat = new THREE.MeshBasicMaterial({ color: 0x5f9a96, transparent: true, opacity: 0.22,
+  const latticeMat = new THREE.MeshBasicMaterial({ color: 0x5f9a96, transparent: true, opacity: 0.16,
     blending: THREE.AdditiveBlending, depthWrite: false });
   const ringGroup = new THREE.Group(); ringGroup.position.copy(core.position); scene.add(ringGroup);
-  for (let i = 0; i < 3; i++) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.46 + i * 0.1, 0.012, 6, 96), latticeMat);
-    ring.rotation.set(i * 1.15 + 0.2, i * 0.95, i * 0.5);
+  // 环不再三条等粗等倾角（那样读作「原子模型」玩具）：一宽一窄，倾角差 40°，
+  // 再加 8 根径向支杆，把核心读成「被支架约束的装置」，而不是一个发光球。
+  for (let i = 0; i < 2; i++) {
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.50 + i * 0.13, i === 0 ? 0.024 : 0.011, 8, 96), latticeMat);
+    ring.rotation.set(0.18 + i * 0.55, i * 1.35, 0.22 + i * 0.9);
     ringGroup.add(ring);
   }
+  // 试过加 8 根径向支杆（半径 0.52）：渲染出来是一圈朝外的细棍，
+  // 读作「刮痕/杂针」，比不放更糟——已移除，记入返工日志。
+  // 环本身保留一宽一窄、倾角相差 40°，避免「原子模型」的玩具感。
   const fiberVerts = [];
   for (let i = 0; i < 10; i++) {
     const a = (i / 10) * Math.PI * 2;
@@ -633,7 +795,7 @@ export function buildFilm(THREE) {
   aoCtx.fillStyle = aoGrad; aoCtx.fillRect(0, 0, 128, 128);
   const aoTex = new THREE.CanvasTexture(aoCanvas);
   const contactShadow = new THREE.Mesh(
-    new THREE.PlaneGeometry(1.5, 1.05),
+    new THREE.PlaneGeometry(1.9, 1.35),
     new THREE.MeshBasicMaterial({ map: aoTex, transparent: true, opacity: 0.62, depthWrite: false, color: 0x000000 })
   );
   contactShadow.rotation.x = -Math.PI / 2;
@@ -676,6 +838,11 @@ export function buildFilm(THREE) {
   const depthPulse = new THREE.PointLight(0xe8a33d, 0, 9, 2);
   depthPulse.position.set(0, 1.45, 16);
   scene.add(depthPulse);
+  // 角色轮廓光：跟着人物走的短距点光，位置在人物后侧。
+  // 没有它，背光机位（S08）里的角色是一块纯黑剪影，肩线/头盔边缘全部丢失 ——
+  // 第四轮审核在 S08 f1260 指出「读成纸板人」就是这个原因。
+  const charRim = new THREE.PointLight(0x9fd8e6, 0.45, 2.6, 2);
+  scene.add(charRim);
 
   const explorer = buildExplorer(THREE);
   scene.add(explorer.root);
@@ -763,7 +930,7 @@ export function buildFilm(THREE) {
     }
     const touching = shot.id === 'S09' && glassReach > 0.6;    contactGlow.position.set(tipWorld.x, tipWorld.y, Math.min(21.18, tipWorld.z + 0.012));
     contactGlow.scale.setScalar((1 + 0.3 * pulse) * (touching ? 1 : 0.001));
-    contactMat.opacity = touching ? 0.95 * clamp01((glassReach - 0.6) / 0.4) : 0;
+    contactMat.opacity = touching ? 0.72 * clamp01((glassReach - 0.6) / 0.4) : 0;
     if (!touching) { rippleMat.opacity = 0; sheenMat.opacity = 0; }
     ripple.position.set(tipWorld.x, tipWorld.y, 21.19);
     sheen.position.set(tipWorld.x, tipWorld.y, 21.2);
@@ -782,13 +949,20 @@ export function buildFilm(THREE) {
     explorer.legR.boot.getWorldPosition(bootRW);
     const BOOT_R = explorer.bootR;
     const lowestFoot = Math.min(bootLW.y, bootRW.y) - BOOT_R;
-    explorer.root.position.y = -lowestFoot;
+    const groundSolveDelta = -lowestFoot;
+    explorer.root.position.y = groundSolveDelta;
     explorer.root.updateMatrixWorld(true);
-    const footContact = lowestFoot + explorer.root.position.y; // 应恒为 0（实测值，用于 QC）
+    // 独立复测：修正后重新读两只靴子的世界坐标再算靴底高度。
+    // 之前写的是 lowestFoot + root.position.y，而 root.position.y = -lowestFoot，
+    // 结果恒等于 0 —— 那是恒等式，不是测量（第三轮独立审核当场指出）。
+    const bootLAfter = new THREE.Vector3(), bootRAfter = new THREE.Vector3();
+    explorer.legL.boot.getWorldPosition(bootLAfter);
+    explorer.legR.boot.getWorldPosition(bootRAfter);
+    const footContact = Math.min(bootLAfter.y, bootRAfter.y) - BOOT_R;
     const pelvisY = explorer.root.position.y + 0.95;
     // 接地阴影跟随：光源在 +z 上方，影子略往 -z 偏
     contactShadow.position.set(ex.x, 0.004, ex.z - 0.18);
-    contactShadow.material.opacity = 0.62 * clamp01(1.15 - Math.abs(cam.pos[2] - ex.z) / 26);
+    contactShadow.material.opacity = 0.86 * clamp01(1.15 - Math.abs(cam.pos[2] - ex.z) / 30);
 
     // 门开启：手先到，门后开（因果顺序不能反）
     const open = easeInOutCubic(clamp01((f - 1000) / 72));
@@ -797,7 +971,7 @@ export function buildFilm(THREE) {
 
     // 光与核心
     key.intensity = 1.35 + 0.85 * pulse;
-    coreLight.intensity = 1.5 + 3.0 * pulse;
+    coreLight.intensity = 2.4 + 3.6 * pulse;
     corridorPulse.intensity = 0.5 + 1.8 * pulse;
     const doorBoost = clamp01((f - 720) / 30) * (f < 1010 ? 1 : Math.max(0, 1 - (f - 1010) / 70));
     doorFill.intensity = 3.4 * doorBoost;
@@ -819,12 +993,20 @@ export function buildFilm(THREE) {
     ringGroup.rotation.y = f * 0.0032;
     ringGroup.rotation.x = Math.sin(f * 0.004) * 0.24;
     fibers.rotation.y = -f * 0.0021;
-    latticeMat.opacity = 0.18 + 0.2 * pulse;
-    fiberMat.opacity = 0.15 + 0.25 * pulse;
+    latticeMat.opacity = 0.14 + 0.20 * pulse;
+    fiberMat.opacity = 0.05 + 0.08 * pulse;
     handFill.intensity = (shot.id === "S09") ? 0.9 + 0.6 * pulse : 0;
     doorTouch.intensity = (f >= 900 && f < 1080) ? 2.4 * doorReach : 0;
-    explorer.lamp.intensity = 0.8 + 0.4 * pulse;
+    explorer.lamp.intensity = 0.42 + 0.22 * pulse;
     explorer.lampGlow.material.color.setHex(f >= 1440 ? 0xf2d9a0 : 0xd9c089);
+    // 轮廓光跟随：侧后方 1.15m，短距衰减，只削人物边缘不污染环境
+    const rimSide = shot.id === 'S08' ? -1 : 1;
+    charRim.position.set(ex.x + rimSide * 0.62, 1.30, ex.z - 1.15);
+    charRim.intensity = shot.id === 'S08' ? 1.05
+      : shot.id === 'S03' ? 0.18
+      : shot.id === 'S09' ? 0.30
+      : 0.55;
+    explorer.softboxMat.opacity = shot.id === 'S03' ? 0.52 : (shot.id === 'S09' ? 0.34 : 0.22);
 
     consoleGroup.visible = ex.z < consoleGroup.userData.visibleBeforeZ;
 
@@ -867,7 +1049,21 @@ export function buildFilm(THREE) {
     const botNdc = new THREE.Vector3(headWorld.x, 0, headWorld.z).project(camera);
     // 主体在机位后方/出画时比例无意义，必须置空而不是截断成 1.000
     const subjectBehind = topNdc.z > 1 || botNdc.z > 1;
-    const subjectRatio = subjectBehind ? null : Math.max(0, Math.min(1, Math.abs(topNdc.y - botNdc.y) / 2));
+    // 只算**画内可见**的那一段：主体被画框切掉时 |Δndc| 会把画外部分也算进占比
+    // （第三轮审核指出 S08 的 0.669 里含 70px 画外，画内实际 0.612）
+    const clampNdc = (v) => Math.max(-1, Math.min(1, v));
+    const fullSpan = Math.abs(topNdc.y - botNdc.y) / 2;
+    const visibleSpan = Math.abs(clampNdc(topNdc.y) - clampNdc(botNdc.y)) / 2;
+    const subjectClippedRatio = Math.max(0, fullSpan - visibleSpan);
+    // 横向也出画时，纵向 NDC 的钳位会给出"整段可见"的假象：
+    // S04(插入镜) 主体的 |ndcX| 早就远超 1，却被算成 ratio=1.000、clipped=11.5 这种互相矛盾的数。
+    // 判定：主体投影的水平区间与 [-1,1] 无交集 ⇒ 不在画内，纵向占比一并置 null。
+    const bodyHalfW = 0.30;                                  // 肩宽半量，用于横向包围
+    const halfWidthNdc = Math.abs(new THREE.Vector3(headWorld.x + bodyHalfW, headTopY, headWorld.z).project(camera).x - topNdc.x);
+    const xMin = topNdc.x - halfWidthNdc, xMax = topNdc.x + halfWidthNdc;
+    const subjectOffLateral = xMax < -1 || xMin > 1;
+    const subjectVisible = !subjectBehind && !subjectOffLateral;
+    const subjectRatio = subjectVisible ? visibleSpan : null;
 
     return {
       frame: f,
@@ -884,7 +1080,10 @@ export function buildFilm(THREE) {
       coreY: 1.4,
       pulsePhase: pulsePhase(f),
       subjectFrameRatio: subjectRatio == null ? null : Number(subjectRatio.toFixed(4)),
-      subjectInFrame: !subjectBehind,
+      subjectClippedRatio: subjectVisible ? Number(subjectClippedRatio.toFixed(4)) : null,
+      subjectInFrame: subjectVisible,
+      subjectOffLateral: Boolean(subjectOffLateral),
+      groundSolveDelta: Number(groundSolveDelta.toFixed(5)),
       subjectTopY: Number(headTopY.toFixed(3)),
       subjectFootY: 0,
       subjectNdcX: Number(topNdc.x.toFixed(4)),

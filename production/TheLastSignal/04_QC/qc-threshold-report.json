@@ -1,6 +1,6 @@
 {
   "schema": "qc-threshold-report/v2",
-  "generated": "2026-12-13T02:30:56.769Z",
+  "generated": "2026-12-13T06:28:17.166Z",
   "project_id": "THE_LAST_SIGNAL",
   "profile": "production/TheLastSignal/04_QC/profile.json",
   "thresholds": "00_Overview/QC_THRESHOLDS.json",
@@ -116,7 +116,7 @@
       "status": "PASS",
       "raw_status": "PASS",
       "expected": "mean >= 8",
-      "actual": 14.37,
+      "actual": 14.29,
       "note": "min frame=frame-0015.png exempted=90"
     },
     {
@@ -292,7 +292,7 @@
       "status": "PASS",
       "raw_status": "PASS",
       "expected": "p5>=5, p95<=245",
-      "actual": "p5=41.9, p95=153.3",
+      "actual": "p5=37.7, p95=68.7",
       "note": ""
     },
     {
@@ -304,21 +304,21 @@
       "enforcement": "CONFIG",
       "status": "PASS",
       "raw_status": "PASS",
-      "expected": "[0.55, 0.66]",
-      "actual": 0.597,
+      "expected": "[0.5, 0.65]（逐帧） 且 clipped<=0.05",
+      "actual": "0.5711~0.5935 clipped=0.025<=0.05",
       "note": ""
     },
     {
       "id": "TLS-006",
       "name": "S06 手/门中景构图占比",
-      "source": "CINE-001 / V3",
+      "source": "CINE-001 / 第五轮重定（原 0.64–0.76 是在切掉 0.48m 小腿的取景上标定的）",
       "severity": "P1",
       "rule_class": "PROJECT_PARAMETER",
       "enforcement": "CONFIG",
       "status": "PASS",
       "raw_status": "PASS",
-      "expected": "[0.64, 0.76]",
-      "actual": 0.6946,
+      "expected": "[0.58, 0.72]（逐帧） 且 clipped<=0.04",
+      "actual": "0.6125~0.6476 clipped=0.027<=0.04",
       "note": ""
     },
     {
@@ -330,8 +330,8 @@
       "enforcement": "CONFIG",
       "status": "PASS",
       "raw_status": "PASS",
-      "expected": "[0.62, 0.73]",
-      "actual": 0.6695,
+      "expected": "[0.58, 0.72]（逐帧） 且 clipped<=0.02",
+      "actual": "0.6085~0.6829 clipped=0<=0.02",
       "note": ""
     },
     {
@@ -343,8 +343,8 @@
       "enforcement": "CONFIG",
       "status": "PASS",
       "raw_status": "PASS",
-      "expected": "[0.53, 0.63]",
-      "actual": 0.5349,
+      "expected": "[0.48, 0.6]（逐帧） 且 clipped<=0.06",
+      "actual": "0.5077~0.5464 clipped=0.05<=0.06",
       "note": ""
     },
     {

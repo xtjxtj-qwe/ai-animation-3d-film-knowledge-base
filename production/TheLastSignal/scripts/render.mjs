@@ -24,6 +24,8 @@ function args() {
 }
 
 const opt = args();
+// 布尔开关不走 args()（它会把下一个 --xxx 当值吞掉）
+const metricsOnly = process.argv.includes('--metrics-only');
 const width = Number(opt.width || 1920);
 const height = Number(opt.height || 1080);
 const from = Number(opt.from || 0);
@@ -79,8 +81,12 @@ try {
   for (const f of sequence) {
     const m = await page.evaluate((n) => window.getMetrics(n), f);
     metrics.push(m);
-    const file = path.join(outDir, `frame-${String(f).padStart(4, '0')}.png`);
-    await page.screenshot({ path: file, type: 'png', captureBeyondViewport: false });
+    // --metrics-only：只走指标采样，不截图。用于"只改了指标口径、像素未变"的重算，
+    // 这样 metrics.json 总是由当前源码生成，不必为了一个新字段重渲 1800 帧。
+    if (!metricsOnly) {
+      const file = path.join(outDir, `frame-${String(f).padStart(4, '0')}.png`);
+      await page.screenshot({ path: file, type: 'png', captureBeyondViewport: false });
+    }
     if (sequence.length > 100 && metrics.length % 100 === 0) console.log(`rendered ${metrics.length}/${sequence.length} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
   }
   await fs.mkdir(path.dirname(metricsPath), { recursive: true });

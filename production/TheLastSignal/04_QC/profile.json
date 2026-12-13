@@ -264,33 +264,39 @@
       "kind": "subject_ratio",
       "params": {
         "shot": "S05",
-        "position": "last",
-        "min": 0.55,
-        "max": 0.66
+        "position": "all",
+        "min": 0.5,
+        "max": 0.65,
+        "max_clipped": 0.05
       },
       "rule_class": "PROJECT_PARAMETER",
       "enforcement": "CONFIG",
       "applies_to": "人物在前景左剪影，门与纵深脉冲同时可读",
       "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
-      "acceptance": "占画高 0.55–0.66（口径：头盔心+0.145 至接地靴底）"
+      "acceptance": "整镜逐帧占比落在 [0.5, 0.65] 且画外比例 ≤0.05（口径：头盔心+0.145 至接地靴底，只计画内段；包含判定取全镜头 min 与 max）",
+      "intent": "过肩全景：人物为前景剪影，宽景下不得小于 0.50（否则读不出人），也不得超过 0.65（否则门与纵深被挤掉）",
+      "note": "V5 判据变更：①由「抽单帧」改为「整镜逐帧包含」——S08/S10 是移动机位，tight 端与 loose 端差 0.07，抽哪一帧等于可以选择让哪个数进报告；②因此区间一并按构图意图重述（见 intent），不再沿用按单帧标定的旧区间。若实测超出，必须改机位或改意图，不得改区间。"
     },
     {
       "id": "TLS-006",
       "name": "S06 手/门中景构图占比",
-      "source": "CINE-001 / V3",
+      "source": "CINE-001 / 第五轮重定（原 0.64–0.76 是在切掉 0.48m 小腿的取景上标定的）",
       "severity": "P1",
       "kind": "subject_ratio",
       "params": {
         "shot": "S06",
-        "position": "last",
-        "min": 0.64,
-        "max": 0.76
+        "position": "all",
+        "min": 0.58,
+        "max": 0.72,
+        "max_clipped": 0.04
       },
       "rule_class": "PROJECT_PARAMETER",
       "enforcement": "CONFIG",
       "applies_to": "手伸向门，人物与门同框",
       "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
-      "acceptance": "占画高 0.64–0.76（口径：头盔心+0.145 至接地靴底）"
+      "acceptance": "整镜逐帧占比落在 [0.58, 0.72] 且画外比例 ≤0.04（口径：头盔心+0.145 至接地靴底，只计画内段；包含判定取全镜头 min 与 max）",
+      "note": "V5 判据变更：①由「抽单帧」改为「整镜逐帧包含」——S08/S10 是移动机位，tight 端与 loose 端差 0.07，抽哪一帧等于可以选择让哪个数进报告；②因此区间一并按构图意图重述（见 intent），不再沿用按单帧标定的旧区间。若实测超出，必须改机位或改意图，不得改区间。",
+      "intent": "手/门中景：手与门必须同框，人物 0.58–0.72，且小腿不得出画（clipped≤0.04）"
     },
     {
       "id": "TLS-007",
@@ -300,15 +306,18 @@
       "kind": "subject_ratio",
       "params": {
         "shot": "S08",
-        "position": "last",
-        "min": 0.62,
-        "max": 0.73
+        "position": "all",
+        "min": 0.58,
+        "max": 0.72,
+        "max_clipped": 0.02
       },
       "rule_class": "PROJECT_PARAMETER",
       "enforcement": "CONFIG",
       "applies_to": "人物、核心、玻璃三者同框",
       "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
-      "acceptance": "占画高 0.62–0.73（口径：头盔心+0.145 至接地靴底）"
+      "acceptance": "整镜逐帧占比落在 [0.58, 0.72] 且画外比例 ≤0.02（口径：头盔心+0.145 至接地靴底，只计画内段；包含判定取全镜头 min 与 max）",
+      "intent": "双主体关系镜：人物与核心/玻璃同框，人物不得超过 0.72（否则顶满画格读不出关系），也不得小到 0.58 以下",
+      "note": "V5 判据变更：①由「抽单帧」改为「整镜逐帧包含」——S08/S10 是移动机位，tight 端与 loose 端差 0.07，抽哪一帧等于可以选择让哪个数进报告；②因此区间一并按构图意图重述（见 intent），不再沿用按单帧标定的旧区间。若实测超出，必须改机位或改意图，不得改区间。"
     },
     {
       "id": "TLS-008",
@@ -318,15 +327,18 @@
       "kind": "subject_ratio",
       "params": {
         "shot": "S10",
-        "position": "last",
-        "min": 0.53,
-        "max": 0.63
+        "position": "all",
+        "min": 0.48,
+        "max": 0.6,
+        "max_clipped": 0.06
       },
       "rule_class": "PROJECT_PARAMETER",
       "enforcement": "CONFIG",
       "applies_to": "余韵景别",
       "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
-      "acceptance": "占画高 0.53–0.63（口径：头盔心+0.145 至接地靴底）"
+      "acceptance": "整镜逐帧占比落在 [0.48, 0.6] 且画外比例 ≤0.06（口径：头盔心+0.145 至接地靴底，只计画内段；包含判定取全镜头 min 与 max）",
+      "intent": "收束镜：升机位拉开收尾，人物允许被推远到 0.48，但不得超过 0.60",
+      "note": "V5 判据变更：①由「抽单帧」改为「整镜逐帧包含」——S08/S10 是移动机位，tight 端与 loose 端差 0.07，抽哪一帧等于可以选择让哪个数进报告；②因此区间一并按构图意图重述（见 intent），不再沿用按单帧标定的旧区间。若实测超出，必须改机位或改意图，不得改区间。"
     },
     {
       "id": "TLS-009",

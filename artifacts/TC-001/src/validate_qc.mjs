@@ -474,9 +474,34 @@ export async function runQc(options = {}) {
           break;
         }
         case "subject_ratio": {
-          const vals = framesOf(p.shot).map((m) => m.subjectFrameRatio);
-          const v = p.position === "first" ? vals[0] : vals[vals.length - 1];
-          record(check, v != null && v >= p.min && v <= p.max ? "PASS" : "FAIL", `[${p.min}, ${p.max}]`, num(v));
+          const ms = framesOf(p.shot);
+          // position="all"：整镜逐帧包含判定。只抽 first/last 会漏掉机位移动的中间过程，
+          // 更糟的是"抽哪一帧"可以事后挑——S08 拉镜的 tight 端 0.683 与 loose 端 0.609 差 0.07，
+          // 单帧抽样等于可以选择让哪个数进报告。逐帧包含（min 与 max 都要在区间内）没有这个空间。
+          const vals = ms.map((m) => m.subjectFrameRatio).filter((v) => v != null);
+          const vmin = vals.length ? Math.min(...vals) : null;
+          const vmax = vals.length ? Math.max(...vals) : null;
+          let v, inRange, vText;
+          if (p.position === "all") {
+            inRange = vmin != null && vmin >= p.min && vmax <= p.max;
+            vText = vmin == null ? "无样本" : `${num(vmin)}~${num(vmax)}`;
+          } else {
+            const pick = p.position === "first" ? ms[0] : ms[ms.length - 1];
+            v = pick ? pick.subjectFrameRatio : undefined;
+            inRange = v != null && v >= p.min && v <= p.max;
+            vText = num(v);
+          }
+          // 只测占比会奖励「把脚切在画外」的取景：占比靠裁切也能达标。
+          // 因此可选的 max_clipped 把「画外比例」纳入同一判据（GAP：ratio 无法区分有意裁切）。
+          let clipOk = true, clipDetail = "";
+          if (p.max_clipped != null) {
+            const clipped = Math.max(...ms.map((m) => m.subjectClippedRatio ?? 0));
+            clipOk = clipped <= p.max_clipped;
+            clipDetail = ` clipped=${num(clipped, 3)}<=${p.max_clipped}`;
+          }
+          record(check, inRange && clipOk ? "PASS" : "FAIL",
+            `[${p.min}, ${p.max}]${p.position === "all" ? "（逐帧）" : ""}${p.max_clipped != null ? ` 且 clipped<=${p.max_clipped}` : ""}`,
+            `${vText}${clipDetail}`);
           break;
         }
         case "metric_min": {
