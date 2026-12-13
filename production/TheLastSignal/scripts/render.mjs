@@ -1,6 +1,7 @@
 // 帧序列渲染器：不安装新依赖；复用 artifacts/TC-001/node_modules。
 import http from 'node:http';
 import fs from 'node:fs/promises';
+import crypto from 'node:crypto';
 import path from 'node:path';
 import { createRequire } from 'node:module';
 import { fileURLToPath } from 'node:url';
@@ -35,6 +36,25 @@ const metricsPath = path.resolve(PROJECT, opt.metrics || '02_Render/metrics.json
 const port = Number(opt.port || 8124);
 const chrome = process.env.CHROME_PATH;
 if (!chrome) throw new Error('缺少 CHROME_PATH：请设置为本地 Chrome 可执行文件绝对路径');
+
+// 源码指纹。分段/局部重渲最容易出的错**不是画面错**，而是"成片由多份源码状态拼成"：
+// 本项目真发生过——前 540 帧渲染于控制台支架加入之前，后 1260 帧在其之后，
+// 于是同一台控制台在 22.5s 处"长出"了支架，而两边各自都通过全部自动检查。
+// 这里按页面实际加载的 4 个文件逐文件 sha256 再合成总指纹，写进每个 metrics 分段的
+// render.sourceSha256；merge_metrics.mjs 强制校验，混源分段直接拒绝合并。
+const SOURCE_FILES = [
+  'production/TheLastSignal/01_Production/index.html',
+  'production/TheLastSignal/01_Production/src/film.js',
+  'production/TheLastSignal/01_Production/src/ease.js',
+  'production/TheLastSignal/01_Production/src/signal.js'
+];
+const fp = crypto.createHash('sha256');
+for (const rel of SOURCE_FILES) {
+  const body = await fs.readFile(path.join(REPO, rel));
+  fp.update(`${rel}\0${crypto.createHash('sha256').update(body).digest('hex')}\n`);
+}
+const sourceSha256 = fp.digest('hex').slice(0, 16);
+console.log(`source fingerprint ${sourceSha256} (${SOURCE_FILES.length} files)`);
 
 const types = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.png': 'image/png', '.css': 'text/css' };
 const server = http.createServer(async (req, res) => {
@@ -90,8 +110,8 @@ try {
     if (sequence.length > 100 && metrics.length % 100 === 0) console.log(`rendered ${metrics.length}/${sequence.length} (${((Date.now() - started) / 1000).toFixed(1)}s)`);
   }
   await fs.mkdir(path.dirname(metricsPath), { recursive: true });
-  await fs.writeFile(metricsPath, JSON.stringify({ consoleErrors, metrics, render: { width, height, from, to, started, finished: Date.now() } }, null, 2));
-  console.log(JSON.stringify({ frames: metrics.length, consoleErrors, seconds: (Date.now() - started) / 1000, outDir }));
+  await fs.writeFile(metricsPath, JSON.stringify({ consoleErrors, metrics, render: { width, height, from, to, started, finished: Date.now(), sourceSha256, sourceFiles: SOURCE_FILES.length } }, null, 2));
+  console.log(JSON.stringify({ frames: metrics.length, consoleErrors, seconds: (Date.now() - started) / 1000, outDir, sourceSha256 }));
 } finally {
   await browser.close();
   server.close();

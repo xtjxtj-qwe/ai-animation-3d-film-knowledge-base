@@ -59,13 +59,21 @@ function cameraAt(frame, explorer) {
     // 而画框中心落在 y=1.58，等于把人物膝盖以下 0.48m 全部切在画外（f980 实测 clipped≈0.22）。
     // 6.5m 时画幅高 2.63m，人物占 0.708，脚底留 0.12m 余量。
     case 'S06': pos = [-1.34, 1.66, explorer.z - 5.80]; target = [-0.12, 1.44, 17.45]; break;
-    case 'S07': pos = [t(-0.6, 0.4, [1080, 1259]), 1.5, t(20.8, 21.2, [1080, 1259])]; target = [0, 1.4, 24]; break;
+    // S07：原推镜终点 z=21.2 越过玻璃面 21.185，机位在 f1202 之后穿过玻璃的近平裁剪区，
+    // 画面上表现为亮度阶梯（实测 48.04→38.84→33.10 三帧掉 31%）。终点收到 20.95，
+    // 停在玻璃前 0.23m：揭示的落点是「隔着玻璃看见它」，不是「穿进玻璃」。
+    // 起点必须落在人物**之后**（S07 期间 explorerZ=20.50）：20.35 会让他 0.15m 的肩堵在左画幅，
+    // 投影退化到 459 个画高（clip 459.5，inFrame 只剩 75 帧）。取 20.65→20.95：
+    // 人物在机位之后，玻璃面 21.185 仍留 0.23m 余量，两个坑都避开。
+    case 'S07': pos = [t(-0.6, 0.4, [1080, 1259]), 1.5, t(20.65, 20.95, [1080, 1259])]; target = [0, 1.4, 24]; break;
     // S08：双主体关系镜。机位退到门洞外 15.4m 处，隔着门框拍人物 + 核心 + 玻璃，
     // 人物占画高约 0.55（17.5m 处测出 0.97，人物几乎顶满，读不出"关系"）
     case 'S08': pos = [-0.86, 1.72, t(16.55, 16.05, [1260, 1439])]; target = [-1.42, 0.95, 22.4]; break;
     // S09：从舱内侧看指尖压在玻璃上；玻璃面以掠射角出现反射，接触点才有对象
     case 'S09': pos = [t(-1.32, -1.2, [1440, 1619]), 1.56, t(19.9, 20.15, [1440, 1619])]; target = [-0.18, 1.45, 22.45]; break;
-    default: pos = [-0.35, t(2.10, 2.42, [1620, 1799]), t(16.0, 15.6, [1620, 1799])]; target = [0, 1.45, 23.6]; break;
+    // S10：升机位收尾。原瞄准点 y=1.45 让靴底被切掉约 54px（实测 clipped 0.03–0.05），
+    // 目标降到 1.22 让脚底进画，同时保持 0.48–0.60 的收束占比。
+    default: pos = [-0.35, t(2.10, 2.42, [1620, 1799]), t(16.0, 15.6, [1620, 1799])]; target = [0, 1.22, 23.6]; break;
   }
   return { shot, focal, pos, target };
 }
@@ -627,10 +635,10 @@ export function buildFilm(THREE) {
   // 反射高光条 + 凝结薄雾：没有反射线索，观众读不到玻璃存在
   const streakMat = new THREE.MeshBasicMaterial({ map: makeStreakTexture(THREE), transparent: true, opacity: 0.26,
     blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
-  const streakA = new THREE.Mesh(new THREE.PlaneGeometry(0.85, 2.3), streakMat);
-  streakA.position.set(-1.88, 1.6, 21.23); streakA.rotation.z = 0.18; scene.add(streakA);
-  const streakB = new THREE.Mesh(new THREE.PlaneGeometry(0.6, 1.9), streakMat);
-  streakB.position.set(-1.32, 1.45, 21.23); streakB.rotation.z = -0.12; scene.add(streakB);
+  // 两条相位的"玻璃反光条"已移除：它们是叠在玻璃面上的加法混合平面，
+  // 在 S10 f1700 里被门框边缘切出硬边，读作"画在玻璃上的两道光柱"，且色相偏土黄，
+  // 与全片的青灰/琥珀双色系统打架（第四轮审核 f1506 判"丝毫无玻璃线索"的原因之一）。
+  // 玻璃的可信度现由 PMREM 环境反射 + glassGlint 掠射高光 + 舱内雾面共同承担。
   // 掠射高光：特写机位几乎与玻璃面平行，只有"玻璃边缘擦到光"这一条线索能证明有玻璃。
   // 没有它，S09 的指尖就是在空气里发光（第三轮独立审核的实际观感）
   function makeGlintTexture() {
@@ -673,8 +681,11 @@ export function buildFilm(THREE) {
     blending: THREE.AdditiveBlending, depthWrite: false, side: THREE.DoubleSide });
   const sheen = new THREE.Mesh(new THREE.CircleGeometry(0.62, 48), sheenMat);
   sheen.position.set(-0.28, 1.45, 21.2); scene.add(sheen);
-  const ripple = new THREE.Mesh(new THREE.RingGeometry(0.028, 0.036, 48), rippleMat);
-  ripple.position.set(-0.28, 1.45, 21.19); scene.add(ripple);
+  // 曾经在玻璃面上放一圈 RingGeometry(0.028,0.036) 表示接触涟漪。
+  // 它比指尖深 2cm，在 50mm 近景里约等于 50px，读作"悬浮的空心金环"（第四轮审核 S09 f1506）。
+  // 已移除：接触的物理落点由软接触光 + sheen 承担，不再画一个环。
+  const ripple = new THREE.Object3D();
+  ripple.visible = false; scene.add(ripple);
   // 接触点：手贴玻璃时的唯一暖色主焦点（S09）
   // 接触光：原来是一颗实心小球 —— 在 S09 特写里读成「指尖粘了一颗金珠子」。
   // 改成叠加混合的径向渐变片：只有亮度，没有边，才是光而不是物件。
@@ -705,20 +716,24 @@ export function buildFilm(THREE) {
       void main(){
         vNormal = normalize(normalMatrix * normal);
         vPos = position;
-        float d = 1.0 + 0.06 * uPulse * sin(position.y * 9.0 + uFrame * 0.13);
-        gl_Position = projectionMatrix * modelViewMatrix * vec4(position * d, 1.0);
+        // 原来按脉冲做顶点位移（d = 1 + 0.06*uPulse*sin(...)）：Icosahedron 细分 3 的三角形
+        // 在位移后轮廓变成锯齿多边形，近景特写（S07/S09）里读作"低模球"。脉冲只改亮度，不改形状。
+        gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0);
       }`,
     fragmentShader: `
       uniform float uPulse; uniform float uFrame; varying vec3 vNormal; varying vec3 vPos;
       void main(){
         vec3 cold = vec3(0.16, 0.48, 0.46);
         vec3 warm = vec3(0.91, 0.64, 0.24);
-        vec3 col = mix(cold, warm, 0.12 + 0.78 * uPulse);
+        // 色相由材质决定，脉冲只改亮度：原来 mix 的暖色权重随脉冲 0.12→0.90，
+        // 36 帧一周期，于是同一镜头里 f1080 橙球、f1170 青球，读作"道具换了一个"。
+        vec3 col = mix(cold, warm, 0.84);
         float fres = pow(1.0 - max(dot(normalize(vNormal), vec3(0.0, 0.0, 1.0)), 0.0), 2.0);
-        float veins = smoothstep(0.90, 1.0, 0.5 + 0.5 * sin(vPos.y * 34.0 + sin(vPos.x * 19.0 + uFrame * 0.07) * 3.4 + uFrame * 0.05));
-        float grain = 0.80 + 0.20 * sin(vPos.y * 27.0 + uFrame * 0.03) * sin(vPos.x * 17.0);
-        vec3 emit = col * grain * (0.14 + 0.30 * uPulse + 1.15 * fres + 0.07 * veins + 0.12 * veins * uPulse);
-        gl_FragColor = vec4(min(emit, vec3(0.92)), 1.0);
+        // 频率 34→15：原来球面上浮着 4~5 圈等宽波纹，读作"印了条纹的塑料球"
+        float veins = smoothstep(0.86, 1.0, 0.5 + 0.5 * sin(vPos.y * 15.0 + sin(vPos.x * 11.0 + uFrame * 0.02) * 2.2));
+        float grain = 0.86 + 0.14 * sin(vPos.y * 27.0 + uFrame * 0.03) * sin(vPos.x * 17.0);
+        vec3 emit = col * grain * (0.24 + 0.40 * uPulse + 1.30 * fres) + col * 0.05 * veins;
+        gl_FragColor = vec4(min(emit, vec3(0.88)), 1.0);
       }`
   });
   const core = new THREE.Mesh(new THREE.IcosahedronGeometry(0.42, 3), coreMat);
@@ -734,9 +749,13 @@ export function buildFilm(THREE) {
   const ringGroup = new THREE.Group(); ringGroup.position.copy(core.position); scene.add(ringGroup);
   // 环不再三条等粗等倾角（那样读作「原子模型」玩具）：一宽一窄，倾角差 40°，
   // 再加 8 根径向支杆，把核心读成「被支架约束的装置」，而不是一个发光球。
-  for (let i = 0; i < 2; i++) {
-    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.50 + i * 0.13, i === 0 ? 0.024 : 0.011, 8, 96), latticeMat);
-    ring.rotation.set(0.18 + i * 0.55, i * 1.35, 0.22 + i * 0.9);
+  // 只保留一条环：两条环在 S09 的机位下必然有一条接近侧视，
+  // 侧视的环读作"穿过球体的实体棍/药片"，无论怎么调倾角都会再出现。
+  for (let i = 0; i < 1; i++) {
+    // 管径 0.024 的那条在 S09 机位下几乎正对镜头，读作"穿过球体的一颗胶囊/药片"（第四轮审核 f1506）。
+    // 收细到 0.015 并把它转离视线平面，环才不会变成实体条。
+    const ring = new THREE.Mesh(new THREE.TorusGeometry(0.54 + i * 0.13, 0.014, 8, 96), latticeMat);
+    ring.rotation.set(0.34, 0.18, 0.20);
     ringGroup.add(ring);
   }
   // 试过加 8 根径向支杆（半径 0.52）：渲染出来是一圈朝外的细棍，
@@ -759,9 +778,21 @@ export function buildFilm(THREE) {
   const consoleGroup = new THREE.Group();
   consoleGroup.position.set(-0.92, 1.1, 10.5);
   consoleGroup.rotation.y = Math.PI + 0.35;
-  consoleGroup.userData.visibleBeforeZ = 10.9;
+  consoleGroup.userData.visibleBeforeZ = 10.42;   // 机位 z 越过 10.42（控制台在 10.5）后才隐藏
   const consoleBody = new THREE.Mesh(new THREE.BoxGeometry(0.9, 0.7, 0.35), doorMat);
   consoleGroup.add(consoleBody);
+  // 支架：原来这台控制台是一块"悬在走道中间的方盒"，没有任何支撑（第四轮审核 f794）。
+  // 补立柱 + 底座 + 两根斜撑，让它读作固定安装的机柜，而不是浮空道具。
+  const standPost = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.92, 0.20), ribMat);
+  standPost.position.set(0, -0.78, -0.02); consoleGroup.add(standPost);
+  const standBase = new THREE.Mesh(new THREE.BoxGeometry(0.44, 0.05, 0.34), ribMat);
+  standBase.position.set(0, -1.24, -0.02); consoleGroup.add(standBase);
+  for (const sx of [-1, 1]) {
+    const brace = new THREE.Mesh(new THREE.BoxGeometry(0.035, 0.46, 0.035), pipeMat);
+    brace.position.set(sx * 0.30, -0.62, 0.10);
+    brace.rotation.z = sx * 0.42;
+    consoleGroup.add(brace);
+  }
   const screen = new THREE.Mesh(new THREE.PlaneGeometry(0.76, 0.38), new THREE.MeshBasicMaterial({ map: wave.tex }));
   screen.position.set(0, 0.08, 0.181);
   consoleGroup.add(screen);
@@ -970,8 +1001,12 @@ export function buildFilm(THREE) {
     doorR.position.x = 0.76 + open * 1.4;
 
     // 光与核心
-    key.intensity = 1.35 + 0.85 * pulse;
-    coreLight.intensity = 2.4 + 3.6 * pulse;
+    // 揭示段（S07/S09/S10）脉冲周期缩短到 36 帧，若整幅画面的曝光都跟着脉冲走，
+    // 每次心跳帧间亮度会跳 +27%（实测 f1223 27.97 → f1224 35.60），读作"硬切光"。
+    // 改为按镜头给脉冲灯光增益：心跳仍由核心 shader 与能量环承担，环境光只做轻微呼吸。
+    const pulseGain = (shot.id === 'S07') ? 0.34 : (shot.id === 'S09' || shot.id === 'S10') ? 0.5 : 1;
+    key.intensity = 1.35 + 0.85 * pulse * (pulseGain === 1 ? 1 : 0.45);
+    coreLight.intensity = 2.4 + 3.6 * pulse * pulseGain;
     corridorPulse.intensity = 0.5 + 1.8 * pulse;
     const doorBoost = clamp01((f - 720) / 30) * (f < 1010 ? 1 : Math.max(0, 1 - (f - 1010) / 70));
     doorFill.intensity = 3.4 * doorBoost;
@@ -995,7 +1030,11 @@ export function buildFilm(THREE) {
     fibers.rotation.y = -f * 0.0021;
     latticeMat.opacity = 0.14 + 0.20 * pulse;
     fiberMat.opacity = 0.05 + 0.08 * pulse;
-    handFill.intensity = (shot.id === "S09") ? 0.9 + 0.6 * pulse : 0;
+    // S09 机位在玻璃内侧，28% 的玻璃 + 雾面 + 两层高光叠起来会把整幅压成灰雾
+    // （第四轮审核：黑位仅 0-3%）。按镜头降玻璃与雾面的权重，只在接触点附近保留 sheen。
+    glass.material.opacity = shot.id === 'S09' ? 0.11 : 0.28;
+    hazeMat.opacity = shot.id === 'S09' ? 0.018 : 0.05;
+    handFill.intensity = (shot.id === "S09") ? 0.45 + 0.28 * pulse : 0;
     doorTouch.intensity = (f >= 900 && f < 1080) ? 2.4 * doorReach : 0;
     explorer.lamp.intensity = 0.42 + 0.22 * pulse;
     explorer.lampGlow.material.color.setHex(f >= 1440 ? 0xf2d9a0 : 0xd9c089);
@@ -1008,7 +1047,10 @@ export function buildFilm(THREE) {
       : 0.55;
     explorer.softboxMat.opacity = shot.id === 'S03' ? 0.52 : (shot.id === 'S09' ? 0.34 : 0.22);
 
-    consoleGroup.visible = ex.z < consoleGroup.userData.visibleBeforeZ;
+    // 原来的判据是 ex.z < 10.9：S05 里人物 z 到 10.9 时，机位还在 6.4m、控制台在前方 4m，
+    // 于是整台控制台在画面正中原地消失（第四轮审核 f794→f800）。改为按**机位**判据：
+    // 只有在机位真的越过它之后才隐藏，此时它已经在画外或背后。
+    consoleGroup.visible = cam.pos[2] < consoleGroup.userData.visibleBeforeZ;
 
     // 尘埃漂移（纯函数）；S05 随纵深脉冲被推开，形成可见的空气扰动
     const dustPuff = depthActive ? 0.4 + 1.5 * pulse * depthT : 0;
@@ -1059,10 +1101,15 @@ export function buildFilm(THREE) {
     // S04(插入镜) 主体的 |ndcX| 早就远超 1，却被算成 ratio=1.000、clipped=11.5 这种互相矛盾的数。
     // 判定：主体投影的水平区间与 [-1,1] 无交集 ⇒ 不在画内，纵向占比一并置 null。
     const bodyHalfW = 0.30;                                  // 肩宽半量，用于横向包围
-    const halfWidthNdc = Math.abs(new THREE.Vector3(headWorld.x + bodyHalfW, headTopY, headWorld.z).project(camera).x - topNdc.x);
-    const xMin = topNdc.x - halfWidthNdc, xMax = topNdc.x + halfWidthNdc;
-    const subjectOffLateral = xMax < -1 || xMin > 1;
-    const subjectVisible = !subjectBehind && !subjectOffLateral;
+    // 主体在机位后方时 .project() 会翻号，横向包围盒是退化值：S07 实测 ndcX=-2.50，
+    // 于是 180 帧里有 90 帧被误报"横向出画"，而另外 90 帧被 behind 拦下 —— 同一个后置主体
+    // 报出两种互斥结论，这种字段不能进报告。横向判定只在主体位于画前时成立，否则置 null。
+    const halfWidthNdc = subjectBehind ? null
+      : Math.abs(new THREE.Vector3(headWorld.x + bodyHalfW, headTopY, headWorld.z).project(camera).x - topNdc.x);
+    const xMin = subjectBehind ? null : topNdc.x - halfWidthNdc;
+    const xMax = subjectBehind ? null : topNdc.x + halfWidthNdc;
+    const subjectOffLateral = subjectBehind ? null : (xMax < -1 || xMin > 1);
+    const subjectVisible = !subjectBehind && subjectOffLateral !== true;
     const subjectRatio = subjectVisible ? visibleSpan : null;
 
     return {
@@ -1082,7 +1129,8 @@ export function buildFilm(THREE) {
       subjectFrameRatio: subjectRatio == null ? null : Number(subjectRatio.toFixed(4)),
       subjectClippedRatio: subjectVisible ? Number(subjectClippedRatio.toFixed(4)) : null,
       subjectInFrame: subjectVisible,
-      subjectOffLateral: Boolean(subjectOffLateral),
+      subjectBehind: Boolean(subjectBehind),
+      subjectOffLateral: subjectOffLateral == null ? null : Boolean(subjectOffLateral),
       groundSolveDelta: Number(groundSolveDelta.toFixed(5)),
       subjectTopY: Number(headTopY.toFixed(3)),
       subjectFootY: 0,
