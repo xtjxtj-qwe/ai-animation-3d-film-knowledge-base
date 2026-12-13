@@ -17,6 +17,19 @@
 
 ---
 
+## 2026-12-14（机械实验资产归档 · MechanicalCamFollower01）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：无（实验资产 `MECH-CAM-001`，不占 30 条计数）；关联 TA-001、QC-001、QC-002 但不改其状态
+- 知识来源：已审核实验 `MechanicalCamFollower01`（基础提交 `8251d1a4c85f40d30c2254233a11cc77c404fea4`）及其 `docs/*.csv`、`docs/mechanism_summary.json`
+- 变更内容：
+  - 新增 `knowledge/CAM_FOLLOWER_PRINCIPLES.md`、`MOTION_LAWS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增纯 Python `reusable/cam_motion.py`、`cam_profile.py`、`cam_validation.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt` 与可复现测试脚本。
+  - 更新 `00_Overview/INDEX.md` 第 8 节、本 CHANGELOG、`GAPS.md`；根 README 增加实验资产入口。
+- 验证方式：原始 CSV/JSON 重读 + 模块 A–E 实际测试；`minimal_example.py` 无 Blender 运行成功；`test_results.txt` 为 PASS
+- 适用技术版本：Python 3.13.16 标准库；Blender 4.5.10 LTS 仅用于原实验，`reusable/` 不依赖 Blender
+- 实际项目验证：是（`experiments/MechanicalCamFollower01/`，仅运动学/几何接触；不是弹簧—接触动力学）
+
 ## 2026-12-12（V1.3 · QC 防假通过修复）
 - 变更类型：校验机制修复（无知识条目/状态变更）
 - 涉及条目：无；仅 QC runner、通用规则验收描述、测试与报告

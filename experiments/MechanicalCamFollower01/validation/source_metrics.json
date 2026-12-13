@@ -1,0 +1,107 @@
+{
+  "source_base_commit": "8251d1a4c85f40d30c2254233a11cc77c404fea4",
+  "read_at_local": "2026-12-14T02:07:19+08:00",
+  "parameters": {
+    "Rb": 1.5,
+    "Rr": 0.25,
+    "h": 1.0,
+    "rev_s": 0.5,
+    "duration_s": 8.0,
+    "fps": 24,
+    "frames": 192
+  },
+  "row_counts": {
+    "mechanism_data": 192,
+    "contact_analysis": 192,
+    "cam_profile": 1440,
+    "pressure_angle_analysis": 1441,
+    "ratio_comparison": 1441,
+    "law_comparison": 1441
+  },
+  "profile": {
+    "samples": 1440,
+    "self_intersections": 0,
+    "min_curvature_radius_m": 1.2006143073039146,
+    "profile_radius_min_m": 1.4999999999999996,
+    "profile_radius_max_m": 2.5000000000000004,
+    "pitch_radius_min_m": 1.75,
+    "pitch_radius_max_m": 2.75
+  },
+  "contact": {
+    "min_gap_m": -8.060161950373956e-07,
+    "max_gap_m": 6.106403226402435e-07,
+    "max_penetration_m": 8.060161950373956e-07,
+    "max_separation_m": 6.106403226402435e-07,
+    "max_penetration_frame": "149",
+    "max_separation_frame": "75"
+  },
+  "pressure_angle": {
+    "max_analytic_deg": 28.4772226848801,
+    "max_analytic_at_theta_deg": 40.25,
+    "max_actual_deg": 28.2863893216222,
+    "max_actual_frame": 54,
+    "max_actual_at_theta_deg": 397.5,
+    "max_analytic_actual_delta_deg": 0.021527131241947828
+  },
+  "comparison_b": {
+    "max_pressure_deg": 23.77386963049083,
+    "max_pressure_at_theta_deg": 41.25,
+    "min_curvature_radius_m": 1.5982618081065365,
+    "self_intersections": 0
+  },
+  "motion": {
+    "s_min_m": 0.0,
+    "s_max_m": 1.0,
+    "v_min_m_s": -2.8125000000000004,
+    "v_max_m_s": 3.75,
+    "a_min_m_s2": -22.499999999999996,
+    "a_max_m_s2": 22.499999999999996,
+    "a345_min_analytic_m_s2": -23.09399176954733,
+    "a345_max_analytic_m_s2": 23.093991769547323,
+    "a_harmonic_min_m_s2": -19.738457193591845,
+    "a_harmonic_max_m_s2": 19.739208802178716,
+    "v_harmonic_min_m_s": -2.356194490192345,
+    "v_harmonic_max_m_s": 3.141592653589793
+  },
+  "acceptance": {
+    "profile_self_intersections_zero": true,
+    "b_self_intersections_zero": true,
+    "contact_max_abs_below_0_001_m": true,
+    "frame_count_192": true,
+    "profile_count_1440": true
+  },
+  "source_files": {
+    "docs/mechanism_summary.json": {
+      "sha256": "58e3b8159e8e9d280c720330e8ca482c673fa2a3ba45030db77528043336e754",
+      "bytes": 1961
+    },
+    "docs/mechanism_data.csv": {
+      "sha256": "f92cd135e30a7954763d683d0a7f3c2a7f78f1b79c52640cd621ec87cfcc61bc",
+      "bytes": 65535
+    },
+    "docs/contact_analysis.csv": {
+      "sha256": "39580f8dd331dde4ee848c30e63ccba1613246c9014508005b4935522ff3ee24",
+      "bytes": 37024
+    },
+    "docs/cam_profile.csv": {
+      "sha256": "df0413df7db61d9979fb2476b450704f61d1c7161702d708b9d8844f46c7f269",
+      "bytes": 342801
+    },
+    "docs/pressure_angle_analysis.csv": {
+      "sha256": "4cf26c0d58219b788f3157b4870c1c2b18838af483d9797cd4b7b969eda38b24",
+      "bytes": 173437
+    },
+    "docs/ratio_comparison.csv": {
+      "sha256": "c1fa62449df05b2498adb3c4a3e8e2d99170bf168f31bc1c5ebf07597ab5b9b4",
+      "bytes": 235061
+    },
+    "docs/law_comparison.csv": {
+      "sha256": "f89ef33b3d1cebc59e4ddfae5c0b8a970202b554267894be592ce67fbfac2a02",
+      "bytes": 132844
+    },
+    "docs/video_info.txt": {
+      "sha256": "99db5c92767510d127b4623b4d02ebbd802ccae28c2ef036ee57d4ec639de243",
+      "bytes": 181
+    }
+  }
+}

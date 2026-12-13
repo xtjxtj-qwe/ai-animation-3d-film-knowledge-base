@@ -3,9 +3,9 @@
 > Agent 首读入口。任务开始 → 读本文件 → 判断领域 → 读条目 → 按状态与规则类别使用 → 验证后交付。
 
 - 版本：V1.1（架构审查与专业化升级）
-- 最后更新：2026-12-12
+- 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前分支：`knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-cam-follower-01`（机械实验资产归档）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -24,6 +24,18 @@
 | [V1.1_REVIEW_REPORT.md](./V1.1_REVIEW_REPORT.md) | 本轮审查发现与修改理由（含第二轮修复） |
 | [V1.1_VALIDATION_REPORT.md](./V1.1_VALIDATION_REPORT.md) | 自动化校验结果与未完成验证（含 V1.2 14/14） |
 | [V1.2_FILE_CHANGES.md](./V1.2_FILE_CHANGES.md) | 第二轮修复文件变更清单 |
+
+### 机械实验资产快速入口（2026-12-14）
+
+| 资产 | 入口 | 适用 |
+|------|------|------|
+| 凸轮—滚子原理 | [CAM_FOLLOWER_PRINCIPLES.md](../experiments/MechanicalCamFollower01/knowledge/CAM_FOLLOWER_PRINCIPLES.md) | 径向凸轮、滚子从动件、反转法、节曲线/工作轮廓、压力角 |
+| 运动规律 | [MOTION_LAWS.md](../experiments/MechanicalCamFollower01/knowledge/MOTION_LAWS.md) | 3-4-5、简谐运动、升程/停歇/回程、端点连续性 |
+| Blender 实现 | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalCamFollower01/knowledge/IMPLEMENTATION_GUIDE.md) | 网格、旋转、导轨、滚子、接触测量、数据导出 |
+| 可复用代码 | [reusable/README.md](../experiments/MechanicalCamFollower01/reusable/README.md) | `cam_motion.py`、`cam_profile.py`、`cam_validation.py` |
+| 验证边界 | [VALIDATION_REPORT.md](../experiments/MechanicalCamFollower01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalCamFollower01/validation/KNOWN_LIMITATIONS.md) | 已验证数据、失败条件、动力学/制造 GAP |
+
+> 机械实验资产是**独立实验资产**，不占下方 30 条领域知识条目的计数。入口与检索规则的完整说明见第 8 节。
 
 ## 1. 状态定义（摘要）
 
@@ -60,6 +72,7 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 ## 3. 条目总表（30 条）
 
 > 状态分布：9 `LIMITED_PRODUCTION` / 2 `VERIFIED` / 19 `REVIEWED`。**当前无 PRODUCTION**：TC-001 只支撑有限验证。
+> 机械实验资产（第 8 节）是独立目录资产，不占本表 30 条计数。
 
 | ID | 标题 | 状态 | 路径 |
 |----|------|------|------|
@@ -135,3 +148,79 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
   - `node 00_Overview/link_checker.mjs`
   - `node artifacts/TC-001/src/validate_qc.mjs --project TC-001`（通用 runner 读取 Profile）
   - `node 00_Overview/tests/run_final_tests.mjs`（汇总 14 项）
+
+## 8. 机械实验资产：MechanicalCamFollower01
+
+> 资产标识：`MECH-CAM-001`
+> 实验目录：[experiments/MechanicalCamFollower01](../experiments/MechanicalCamFollower01)
+> 基础审核提交：`8251d1a4c85f40d30c2254233a11cc77c404fea4`
+> 状态：实验验证（E2，范围仅限平面径向凸轮、直动滚子、刚体运动学/几何接触）
+
+### 8.1 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-CAM-K1` | [CAM_FOLLOWER_PRINCIPLES.md](../experiments/MechanicalCamFollower01/knowledge/CAM_FOLLOWER_PRINCIPLES.md) | 径向凸轮组成、升程/停歇/回程、反转法、节曲线与工作轮廓、滚子半径、压力角、曲率/自交/根切风险 |
+| `MECH-CAM-K2` | [MOTION_LAWS.md](../experiments/MechanicalCamFollower01/knowledge/MOTION_LAWS.md) | 3-4-5 多项式、简谐运动、位移/速度/加速度公式、归一化、端点连续性与适用场景 |
+| `MECH-CAM-K3` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalCamFollower01/knowledge/IMPLEMENTATION_GUIDE.md) | Blender 网格、旋转、导轨、滚子、接触测量、压力角、导出与自动化；逐项标注已验证/理论/GAP |
+
+### 8.2 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [cam_motion.py](../experiments/MechanicalCamFollower01/reusable/cam_motion.py) | 升程/停歇/回程/低停歇；3-4-5 与简谐运动；`s/ds/d²s/v/a` | Python 标准库 |
+| [cam_profile.py](../experiments/MechanicalCamFollower01/reusable/cam_profile.py) | 节曲线、法向、实际工作轮廓、闭合/自交/曲率、压力角 | Python 标准库 |
+| [cam_validation.py](../experiments/MechanicalCamFollower01/reusable/cam_validation.py) | 滚子中心到轮廓的距离、gap、穿透/分离、实际接触压力角 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalCamFollower01/reusable/examples/minimal_example.py) | 运动 → 轮廓 → 接触验证的最小独立示例 | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalCamFollower01/reusable/README.md) | 输入单位、返回结构、独立/Blender 调用方式、限制 | — |
+
+### 8.3 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalCamFollower01/validation/VALIDATION_REPORT.md) | 验证目标、方法、参数、实际结果、误差、成功/失败条件 |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalCamFollower01/validation/KNOWN_LIMITATIONS.md) | 滚子自转、预设驱动、弹簧/接触力/摩擦/惯性、无符号压力角、离散采样、制造边界 |
+| [source_metrics.json](../experiments/MechanicalCamFollower01/validation/source_metrics.json) | 从原始 CSV/JSON 重读的指标与 SHA-256 证据 |
+| [test_results.txt](../experiments/MechanicalCamFollower01/validation/test_results.txt) | A–E 测试的实际运行记录 |
+
+### 8.4 检索词
+
+未来 Agent 可用以下中文/英文词定位本轮资产：
+
+- 径向凸轮 / Radial Cam
+- 滚子从动件 / Roller Follower
+- 3-4-5 多项式运动 / 3-4-5 Polynomial Motion
+- 简谐运动 / Harmonic Motion
+- 节曲线 / Pitch Curve
+- 凸轮工作轮廓 / Cam Working Profile
+- 压力角 / Pressure Angle
+- 滚子接触验证 / Roller Contact Validation
+- 反转法 / Inversion Method
+- 升程·停歇·回程 / Rise-Dwell-Return
+- 轮廓自交·曲率·根切 / Self-intersection·Curvature·Undercut
+- 凸轮—滚子运动学 / Cam-Follower Kinematics
+
+词表是**检索入口**，不是适用性保证。新任务必须先在 `CAM_FOLLOWER_PRINCIPLES.md` 第 8 节和 `KNOWN_LIMITATIONS.md` 中核对机构条件。
+
+### 8.5 历史实验关联
+
+| 实验 | 关联 | 可组合方式 |
+|------|------|------------|
+| [MechanicalMotion01](../experiments/MechanicalMotion01/README.md) | 运动曲线、时间基准、确定性 | 用其时间/曲线规范约束凸轮采样与动画时长 |
+| [MechanicalHingePiston01](../experiments/MechanicalHingePiston01/README.md) | 铰接副、往复导轨、活塞式约束 | 把滚子从动件的直线导轨与铰接/往复约束组合 |
+| [MechanicalFourBar01](../experiments/MechanicalFourBar01/README.md) | 连杆几何、闭环装配、角度—位移关系 | 用四杆闭环方法处理“运动规律驱动几何”的同类问题 |
+| [MechanicalSliderCrank01](../experiments/MechanicalSliderCrank01/README.md) | 曲柄—连杆—滑块闭环、导轨约束、逐帧误差验证 | 凸轮从动件 + 滑块/导轨约束，或对比“周期旋转→往复直线”的两种实现 |
+
+**组合建议：**
+
+- 凸轮从动件 + 滑动约束：适合需要“旋转输入 → 精确往复位移”的机构。
+- 运动规律 + 几何接触验证：先定义 `s(θ)`，再生成轮廓并检查滚子接触，适合凸轮类执行器。
+- 四杆/曲柄滑块 + 凸轮：可做复合机构，但必须重新做闭环求解、干涉和接触检查；不能直接把两个实验的关键帧拼接。
+
+### 8.6 Agent 调用说明
+
+1. 任务涉及凸轮、滚子、周期运动、往复从动件或类似机构时，先读本节与 `MECH-CAM-K1`/`K2`。
+2. 需要生成轮廓或检查接触时，优先调用 `reusable/` 的纯 Python 模块；不要复制整段原实验 `scripts/`。
+3. 若机构条件不是“平面径向凸轮 + 直动滚子 + 刚性 + 规定运动”，先判断方法是否适用；摆动从动件、偏置从动件、轴向凸轮、弹簧动力学和制造公差不能盲目套用。
+4. 只能把本轮结论用于运动学、几何筛查、教学演示和动画几何驱动；真实载荷、弹簧、摩擦、惯性、疲劳和噪声必须另做动力学/工程验证（见 `GAP-012`）。
+5. 复用前先运行 `python experiments/MechanicalCamFollower01/validation/run_asset_tests.py`，确认当前环境的模块与测试仍为 PASS。

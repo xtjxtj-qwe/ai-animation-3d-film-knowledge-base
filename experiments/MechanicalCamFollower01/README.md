@@ -144,4 +144,19 @@ python scripts\verify_delivery.py
 
 - 分支：`learning/mechanical-cam-follower-01`
 - 不修改 `main`、`knowledge-base-v1.1` 或既有实验目录。
-- 最终 Commit SHA、远端 HEAD 与变更文件数量由本轮交付回复报告。
+- 基础审核提交：`8251d1a4c85f40d30c2254233a11cc77c404fea4`。
+- 归档提交 SHA 与本轮变更文件数由最终交付回复报告；仓库 Git 历史保留准确记录。
+
+## 9. 知识资产归档（2026-12-14）
+
+本轮实验的长期学习库入口已增加到实验目录内：
+
+- [knowledge/CAM_FOLLOWER_PRINCIPLES.md](knowledge/CAM_FOLLOWER_PRINCIPLES.md)
+- [knowledge/MOTION_LAWS.md](knowledge/MOTION_LAWS.md)
+- [knowledge/IMPLEMENTATION_GUIDE.md](knowledge/IMPLEMENTATION_GUIDE.md)
+- [reusable/README.md](reusable/README.md) 与 `reusable/cam_motion.py`、`cam_profile.py`、`cam_validation.py`
+- [reusable/examples/minimal_example.py](reusable/examples/minimal_example.py)
+- [validation/VALIDATION_REPORT.md](validation/VALIDATION_REPORT.md) 与 [validation/KNOWN_LIMITATIONS.md](validation/KNOWN_LIMITATIONS.md)
+- [validation/test_results.txt](validation/test_results.txt)（A–E 实际测试记录）
+
+总索引中的机械实验资产入口见 `00_Overview/INDEX.md` 第 8 节。
