@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-cam-follower-01`（机械实验资产归档）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-gear-pair-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -34,6 +34,11 @@
 | Blender 实现 | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalCamFollower01/knowledge/IMPLEMENTATION_GUIDE.md) | 网格、旋转、导轨、滚子、接触测量、数据导出 |
 | 可复用代码 | [reusable/README.md](../experiments/MechanicalCamFollower01/reusable/README.md) | `cam_motion.py`、`cam_profile.py`、`cam_validation.py` |
 | 验证边界 | [VALIDATION_REPORT.md](../experiments/MechanicalCamFollower01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalCamFollower01/validation/KNOWN_LIMITATIONS.md) | 已验证数据、失败条件、动力学/制造 GAP |
+| 外啮合直齿轮原理 | [GEAR_PRINCIPLES.md](../experiments/MechanicalGearPair01/knowledge/GEAR_PRINCIPLES.md) | 标准直齿轮、中心距、传动比、转向、渐开线、压力角 |
+| 渐开线齿廓 | [INVOLUTE_GEOMETRY.md](../experiments/MechanicalGearPair01/knowledge/INVOLUTE_GEOMETRY.md) | 基圆、齿顶/齿根、齿顶 land/space、采样与齿根近似 |
+| 齿轮副运动学 | [GEAR_KINEMATICS.md](../experiments/MechanicalGearPair01/knowledge/GEAR_KINEMATICS.md) | `i=z2/z1`、`ω2=-ω1 z1/z2`、初始相位、Blender 关键帧 |
+| 齿轮可复用代码 | [reusable/README.md](../experiments/MechanicalGearPair01/reusable/README.md) | `gear_geometry.py`、`gear_motion.py`、`gear_validation.py` |
+| 齿轮验证与边界 | [VALIDATION_REPORT.md](../experiments/MechanicalGearPair01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalGearPair01/validation/KNOWN_LIMITATIONS.md) | A/B/C 参数、36 相位筛查、96 帧实测、接触/制造 GAP |
 
 > 机械实验资产是**独立实验资产**，不占下方 30 条领域知识条目的计数。入口与检索规则的完整说明见第 8 节。
 
@@ -227,3 +232,71 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 3. 若机构条件不是“平面径向凸轮 + 直动滚子 + 刚性 + 规定运动”，先判断方法是否适用；摆动从动件、偏置从动件、轴向凸轮、弹簧动力学和制造公差不能盲目套用。
 4. 只能把本轮结论用于运动学、几何筛查、教学演示和动画几何驱动；真实载荷、弹簧、摩擦、惯性、疲劳和噪声必须另做动力学/工程验证（见 `GAP-012`）。
 5. 复用前先运行 `python experiments/MechanicalCamFollower01/validation/run_asset_tests.py`，确认当前环境的模块与测试仍为 PASS。
+
+## 9. 机械实验资产：MechanicalGearPair01
+
+> 资产标识：`MECH-GEAR-001`
+> 实验目录：[experiments/MechanicalGearPair01](../experiments/MechanicalGearPair01)
+> 实验分支：`learning/mechanical-gear-pair-01`
+> 状态：实验验证（E2，范围仅限标准外啮合直齿轮、刚体运动学/离散几何筛查）
+
+### 9.1 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-GEAR-K1` | [GEAR_PRINCIPLES.md](../experiments/MechanicalGearPair01/knowledge/GEAR_PRINCIPLES.md) | 外啮合直齿轮组成、模数/齿数/分度圆/中心距、传动比、反向原因、渐开线、压力角、齿顶/齿根、根切、干涉与错误清单 |
+| `MECH-GEAR-K2` | [INVOLUTE_GEOMETRY.md](../experiments/MechanicalGearPair01/knowledge/INVOLUTE_GEOMETRY.md) | 基圆、渐开线方程、齿顶 land/space、齿根近似、采样密度、自交/局部重叠检查 |
+| `MECH-GEAR-K3` | [GEAR_KINEMATICS.md](../experiments/MechanicalGearPair01/knowledge/GEAR_KINEMATICS.md) | `i=z2/z1`、`ω2=-ω1 z1/z2`、转角关系、初始相位、Blender 关键帧、实测数据 |
+
+### 9.2 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [gear_geometry.py](../experiments/MechanicalGearPair01/reusable/gear_geometry.py) | `SpurGear`、齿廓、分度圆/基圆/齿顶/齿根、齿顶 land/space、渐开线参数 | Python 标准库 |
+| [gear_motion.py](../experiments/MechanicalGearPair01/reusable/gear_motion.py) | `standard_external_pair`、中心距、传动比、反向角速度、角度/速度采样 | Python 标准库 |
+| [gear_validation.py](../experiments/MechanicalGearPair01/reusable/gear_validation.py) | 中心距/传动比/方向检查、自交、齿顶间隙、36 相位局部重叠筛查 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalGearPair01/reusable/examples/minimal_example.py) | 齿轮生成 → 中心距/传动比 → 局部重叠最小示例 | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalGearPair01/reusable/README.md) | 输入参数、单位、返回结构、独立/Blender 调用、限制 | — |
+
+### 9.3 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalGearPair01/validation/VALIDATION_REPORT.md) | A/B/C 三组参数、中心距、传动比、转向、自交、局部重叠、96 帧实测 |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalGearPair01/validation/KNOWN_LIMITATIONS.md) | 无真实接触、齿根近似、齿侧间隙、奇数从动轮、变位/斜齿等边界 |
+| [source_metrics.json](../experiments/MechanicalGearPair01/validation/source_metrics.json) | A/B/C 关键参数、Blender 实测、视频元数据 |
+| [test_results.txt](../experiments/MechanicalGearPair01/validation/test_results.txt) | `21 PASS, 0 FAIL` 实际记录 |
+| [gear_validation_results.json](../experiments/MechanicalGearPair01/validation/gear_validation_results.json) | 完整结构化测试结果 |
+| [blender_motion.csv](../experiments/MechanicalGearPair01/validation/blender_motion.csv) | 96 帧物体旋转实测 |
+
+### 9.4 检索词
+
+- 外啮合直齿轮 / External Spur Gear Pair
+- 直齿轮传动 / Spur Gear Drive
+- 渐开线齿廓 / Involute Profile
+- 分度圆·基圆·齿顶圆·齿根圆 / Pitch·Base·Addendum·Root Circle
+- 中心距 / Center Distance
+- 传动比 / Transmission Ratio
+- 齿轮反向 / Opposite Rotation
+- 齿顶 land·齿顶间隙 / Tip Land·Tip Space
+- 根切 / Undercut
+- 齿轮局部重叠筛查 / Gear Local Overlap Screen
+- 运动学齿轮 / Kinematic Gear
+
+### 9.5 历史实验关联
+
+| 实验 | 关联 | 可组合方式 |
+|------|------|------------|
+| [MechanicalCamFollower01](../experiments/MechanicalCamFollower01/README.md) | 轮廓驱动往复运动；凸轮从动件与滚子接触 | 凸轮 + 齿轮减速输入：先做定传动比减速，再用凸轮轮廓驱动从动件；两套模块需分别验证 |
+| [MechanicalMotion01](../experiments/MechanicalMotion01/README.md) | 运动曲线、时间基准、确定性 | 用其时间/采样规范约束齿轮 96 帧样片 |
+| [MechanicalHingePiston01](../experiments/MechanicalHingePiston01/README.md) | 铰接、往复导轨 | 齿轮输出 + 导轨/活塞，适合做减速—往复复合机构 |
+| [MechanicalFourBar01](../experiments/MechanicalFourBar01/README.md) | 多构件平面闭环 | 齿轮副可作为四杆输入级；闭环求解和干涉需另做 |
+| [MechanicalSliderCrank01](../experiments/MechanicalSliderCrank01/README.md) | 旋转—直线转换 | 与齿轮副串联可做“齿轮减速 + 曲柄滑块”复合机构；不能把两者混为同一模块 |
+
+### 9.6 Agent 调用说明
+
+1. 任务涉及外啮合直齿轮、减速箱、齿轮传动、渐开线齿形、中心距、传动比或反向旋转时，先读本节与 `MECH-GEAR-K1/K2/K3`。
+2. 需要齿廓或齿轮副时，优先调用 `reusable/gear_geometry.py`、`gear_motion.py`；不要复制整段 `scripts/build_gear_pair.py`。
+3. 新任务的模数、齿数、压力角、中心距若与本实验不同，先跑 `python experiments/MechanicalGearPair01/validation/run_gear_tests.py`，再修改参数；不要假设现有齿根/相位对奇数齿、变位齿、斜齿仍然适用。
+4. 本实验只支持“标准全齿高、20° 压力角、外啮合、偶数从动轮”的简化相位；其他条件必须重新验证。
+5. 只能把本轮结论用于运动学、几何筛查、教学演示和动画几何驱动；真实接触、重合度、齿侧间隙、强度、噪声、制造公差必须另做工程验证（见 `GAP-013`、`GAP-014`、`GAP-015`）。

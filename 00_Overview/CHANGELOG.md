@@ -17,6 +17,20 @@
 
 ---
 
+## 2026-12-14（MechanicalGearPair01 · 外啮合直齿轮实验）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-GEAR-001`；关联 TA-001、QC-001、QC-002，但不改其状态
+- 知识来源：本轮 `MechanicalGearPair01` 纯 Python 几何、Blender 工程与 96 帧样片；标准外啮合直齿轮公式
+- 变更内容：
+  - 新增 `knowledge/GEAR_PRINCIPLES.md`、`INVOLUTE_GEOMETRY.md`、`GEAR_KINEMATICS.md`。
+  - 新增纯 Python `reusable/gear_geometry.py`、`gear_motion.py`、`gear_validation.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`gear_validation_results.json`、`blender_motion.csv` 与可复现测试脚本。
+  - 新增 `scripts/build_gear_pair.py`、`scripts/render_gear_pair.py`、`blend/MechanicalGearPair01.blend`、`renders/MechanicalGearPair01_4s.mp4`、4 张关键帧与 contact sheet。
+  - 更新 `00_Overview/INDEX.md` 第 9 节、本 CHANGELOG、`GAPS.md`。
+- 验证方式：A/B/C 三组纯 Python 测试 `21 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Blender 96 帧实测主动轮 360.000010°、从动轮 −240.000007°、速度比 1.500000；视频 1280×720 / 24 fps / 4.000 s
+- 适用技术版本：Python 3.13.16 标准库；Blender 4.5.10 LTS 用于场景与渲染，`reusable/` 不依赖 Blender
+- 实际项目验证：是（`experiments/MechanicalGearPair01/`；仅刚体运动学/离散几何筛查，不是真实接触或制造验证）
+
 ## 2026-12-14（MechanicalCamFollower01 · 压力角接口修正）
 - 变更类型：接口修正（无领域条目状态变更）
 - 涉及条目：实验资产 `MECH-CAM-001`；`reusable/cam_profile.py`、`reusable/cam_validation.py`
