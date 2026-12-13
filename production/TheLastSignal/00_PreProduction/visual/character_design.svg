@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="760" viewBox="0 0 1200 760">
+  <rect width="1200" height="760" fill="#0A1017"/>
+  <text x="40" y="52" fill="#E0E1DD" font-family="sans-serif" font-size="28">探索者 · 角色设计与 FK 层级</text>
+  <text x="40" y="80" fill="#6E7F86" font-family="sans-serif" font-size="15">全部镜头共用同一几何参数；哑光深灰装甲 + 左肩暖白工作灯</text>
+
+  <!-- front -->
+  <g transform="translate(120,130)">
+    <text x="0" y="-10" fill="#9FB6BC" font-family="sans-serif" font-size="16">正面</text>
+    <circle cx="120" cy="70" r="54" fill="#6E7F86" stroke="#9FB6BC" stroke-width="3"/>
+    <rect x="82" y="52" width="76" height="36" rx="16" fill="#16222E" stroke="#4C7A82" stroke-width="3"/>
+    <rect x="70" y="128" width="100" height="130" rx="22" fill="#6E7F86"/>
+    <rect x="40" y="132" width="28" height="112" rx="12" fill="#4C7A82"/>
+    <rect x="172" y="132" width="28" height="112" rx="12" fill="#4C7A82"/>
+    <rect x="78" y="258" width="36" height="120" rx="14" fill="#4C7A82"/>
+    <rect x="126" y="258" width="36" height="120" rx="14" fill="#4C7A82"/>
+    <rect x="66" y="376" width="48" height="24" rx="8" fill="#6E7F86"/>
+    <rect x="126" y="376" width="48" height="24" rx="8" fill="#6E7F86"/>
+    <rect x="152" y="120" width="30" height="18" rx="4" fill="#F2D9A0"/>
+    <circle cx="182" cy="129" r="9" fill="#F2D9A0"/>
+  </g>
+  <!-- side -->
+  <g transform="translate(420,130)">
+    <text x="0" y="-10" fill="#9FB6BC" font-family="sans-serif" font-size="16">侧面</text>
+    <circle cx="120" cy="70" r="54" fill="#6E7F86" stroke="#9FB6BC" stroke-width="3"/>
+    <rect x="130" y="52" width="34" height="34" rx="12" fill="#16222E"/>
+    <rect x="76" y="126" width="104" height="132" rx="22" fill="#6E7F86"/>
+    <rect x="54" y="132" width="26" height="112" rx="10" fill="#4C7A82"/>
+    <rect x="52" y="120" width="34" height="20" rx="4" fill="#F2D9A0"/>
+    <rect x="72" y="258" width="40" height="120" rx="14" fill="#4C7A82"/>
+    <rect x="118" y="258" width="40" height="120" rx="14" fill="#4C7A82"/>
+  </g>
+
+  <!-- rig hierarchy -->
+  <g transform="translate(700,110)" font-family="sans-serif" font-size="15">
+    <text x="0" y="-10" fill="#E8A33D">骨架层级（制作前锁定）</text>
+    <rect x="0" y="10" width="440" height="34" fill="#16222E" stroke="#4C7A82"/><text x="12" y="32" fill="#E0E1DD">Explorer (root)</text>
+    <rect x="30" y="60" width="410" height="34" fill="#16222E" stroke="#4C7A82"/><text x="42" y="82" fill="#E0E1DD">├─ Hips</text>
+    <rect x="60" y="110" width="380" height="34" fill="#16222E" stroke="#4C7A82"/><text x="72" y="132" fill="#E0E1DD">│  ├─ Torso → Helmet(visor)</text>
+    <rect x="60" y="150" width="380" height="34" fill="#16222E" stroke="#4C7A82"/><text x="72" y="172" fill="#E0E1DD">│  ├─ ShoulderL → UpperArm → Forearm → Hand</text>
+    <rect x="60" y="190" width="380" height="34" fill="#16222E" stroke="#4C7A82"/><text x="72" y="212" fill="#E0E1DD">│  ├─ ShoulderR → UpperArm → Forearm → Hand</text>
+    <rect x="60" y="230" width="380" height="34" fill="#16222E" stroke="#4C7A82"/><text x="72" y="252" fill="#E0E1DD">│  └─ LegL / LegR (Upper→Lower→Foot)</text>
+    <rect x="30" y="280" width="410" height="34" fill="#3A2A16" stroke="#E8A33D"/><text x="42" y="302" fill="#F2D9A0">└─ Backpack + ShoulderLamp（不形变）</text>
+    <text x="0" y="350" fill="#6E7F86">控制方式：躯干/四肢 FK；手部接触点由帧表解析；无 Blender IK 导出。</text>
+    <text x="0" y="376" fill="#6E7F86">待验证：长距离滑步、极限姿态穿插（本片仅短距离移动）。</text>
+  </g>
+  <text x="40" y="720" fill="#6E7F86" font-family="sans-serif" font-size="14">比例：身高 1.85m / 头盔直径 0.42m / 肩灯为唯一暖色随身光源。角色外观锁定，禁止逐镜调整。</text>
+</svg>

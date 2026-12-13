@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="820" viewBox="0 0 1400 820">
+  <rect width="1400" height="820" fill="#0A1017"/>
+  <text x="40" y="52" fill="#E0E1DD" font-family="sans-serif" font-size="28">THE LAST SIGNAL · 俯视布局与 180° 轴线</text>
+  <text x="40" y="82" fill="#6E7F86" font-family="sans-serif" font-size="16">入口 → 核心 = +Z；蓝点=机位（轴左侧）；橙点=S07 有意图反打</text>
+
+  <!-- facility outline -->
+  <rect x="120" y="180" width="360" height="420" fill="#16222E" stroke="#4C7A82" stroke-width="3"/>
+  <rect x="480" y="290" width="520" height="200" fill="#111C27" stroke="#4C7A82" stroke-width="3"/>
+  <rect x="1000" y="190" width="300" height="400" fill="#16222E" stroke="#4C7A82" stroke-width="3"/>
+  <text x="250" y="620" fill="#6E7F86" font-family="sans-serif" font-size="18">入口舱 S01</text>
+  <text x="690" y="530" fill="#6E7F86" font-family="sans-serif" font-size="18">主走廊 S02–S06</text>
+  <text x="1050" y="620" fill="#6E7F86" font-family="sans-serif" font-size="18">观察舱 S07–S10</text>
+
+  <!-- axis -->
+  <line x1="300" y1="390" x2="1150" y2="390" stroke="#E8A33D" stroke-width="4" stroke-dasharray="12 8"/>
+  <polygon points="1150,390 1128,378 1128,402" fill="#E8A33D"/>
+  <text x="940" y="368" fill="#E8A33D" font-family="sans-serif" font-size="16">叙事轴 +Z</text>
+
+  <!-- core -->
+  <circle cx="1150" cy="390" r="38" fill="#6FE3C4" opacity="0.25"/>
+  <circle cx="1150" cy="390" r="16" fill="#E8A33D"/>
+  <text x="1180" cy="408" fill="#E8A33D" font-family="sans-serif" font-size="16">核心 (0,1.4,24)</text>
+
+  <!-- camera positions (left side = y>390 in this top-down view) -->
+  <g fill="#4C7A82">
+    <circle cx="180" cy="500" r="9"/><text x="196" y="506" fill="#9FB6BC" font-family="sans-serif" font-size="14">S01</text>
+    <circle cx="540" cy="450" r="9"/><text x="556" y="456" fill="#9FB6BC" font-family="sans-serif" font-size="14">S02</text>
+    <circle cx="700" cy="470" r="9"/><text x="716" y="476" fill="#9FB6BC" font-family="sans-serif" font-size="14">S03</text>
+    <circle cx="760" cy="440" r="9"/><text x="776" y="446" fill="#9FB6BC" font-family="sans-serif" font-size="14">S04</text>
+    <circle cx="860" cy="500" r="9"/><text x="876" y="506" fill="#9FB6BC" font-family="sans-serif" font-size="14">S05</text>
+    <circle cx="960" cy="450" r="9"/><text x="976" y="456" fill="#9FB6BC" font-family="sans-serif" font-size="14">S06</text>
+    <circle cx="1040" cy="500" r="9"/><text x="1056" y="506" fill="#9FB6BC" font-family="sans-serif" font-size="14">S08</text>
+    <circle cx="1100" cy="460" r="9"/><text x="1116" y="466" fill="#9FB6BC" font-family="sans-serif" font-size="14">S09</text>
+    <circle cx="700" cy="560" r="9"/><text x="716" y="566" fill="#9FB6BC" font-family="sans-serif" font-size="14">S10</text>
+  </g>
+  <circle cx="1060" cy="300" r="10" fill="#E8A33D"/>
+  <text x="1076" y="306" fill="#E8A33D" font-family="sans-serif" font-size="14">S07 反打（门框过渡后）</text>
+
+  <!-- door threshold -->
+  <rect x="982" y="290" width="18" height="200" fill="#F2D9A0" opacity="0.6"/>
+  <text x="1000" y="270" fill="#F2D9A0" font-family="sans-serif" font-size="14">门框（中性过渡物）</text>
+
+  <text x="40" y="760" fill="#6E7F86" font-family="sans-serif" font-size="14">空间连续性规则：除 S07 外全部机位同侧；S07 由 S06 门框镜头过渡；不出现无意图越轴。</text>
+</svg>

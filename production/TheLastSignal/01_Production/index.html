@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <title>THE LAST SIGNAL · cinematic renderer</title>
+  <link rel="icon" href="data:," />
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #080d13; }
+    canvas { display: block; width: 100%; height: 100%; }
+  </style>
+  <script type="importmap">
+    { "imports": { "three": "../../../artifacts/TC-001/node_modules/three/build/three.module.js" } }
+  </script>
+</head>
+<body>
+  <script type="module">
+    import * as THREE from 'three';
+    import { buildFilm } from './src/film.js';
+
+    const film = buildFilm(THREE);
+    window.__ready = true;
+    window.renderFrame = film.renderFrame;
+    window.getMetrics = film.getMetrics;
+  </script>
+</body>
+</html>

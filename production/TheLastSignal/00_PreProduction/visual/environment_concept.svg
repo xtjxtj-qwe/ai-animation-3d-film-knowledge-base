@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1300" height="720" viewBox="0 0 1300 720">
+  <rect width="1300" height="720" fill="#0A1017"/>
+  <text x="40" y="50" fill="#E0E1DD" font-family="sans-serif" font-size="28">环境概念 · 走廊剖面与观察舱</text>
+  <text x="40" y="78" fill="#6E7F86" font-family="sans-serif" font-size="15">功能优先的工业结构；无装饰霓虹；唯一有机元素为核心脉冲</text>
+
+  <!-- corridor cross section -->
+  <g transform="translate(40,110)">
+    <text x="0" y="-10" fill="#9FB6BC" font-family="sans-serif" font-size="16">走廊剖面（宽 3.2m / 高 3.0m）</text>
+    <rect x="0" y="0" width="560" height="360" fill="#111C27" stroke="#4C7A82" stroke-width="3"/>
+    <rect x="0" y="300" width="560" height="60" fill="#16222E"/>
+    <path d="M0 300 L560 300" stroke="#4C7A82" stroke-width="2"/>
+    <g stroke="#4C7A82" stroke-width="2" opacity="0.6">
+      <line x1="40" y1="0" x2="40" y2="300"/><line x1="120" y1="0" x2="120" y2="300"/>
+      <line x1="200" y1="0" x2="200" y2="300"/><line x1="280" y1="0" x2="280" y2="300"/>
+      <line x1="360" y1="0" x2="360" y2="300"/><line x1="440" y1="0" x2="440" y2="300"/>
+      <line x1="520" y1="0" x2="520" y2="300"/>
+    </g>
+    <rect x="60" y="40" width="120" height="22" fill="#4C7A82" opacity="0.4"/>
+    <rect x="380" y="40" width="120" height="22" fill="#4C7A82" opacity="0.4"/>
+    <circle cx="280" cy="230" r="26" fill="#6E7F86"/>
+    <circle cx="250" cy="190" r="8" fill="#F2D9A0"/>
+    <circle cx="500" cy="120" r="14" fill="#E8A33D" opacity="0.8"/>
+    <text x="10" y="340" fill="#6E7F86" font-family="sans-serif" font-size="14">肩灯 0.25 基准 · 远处脉冲主光 1.0 · 冷轮廓 0.35</text>
+  </g>
+
+  <!-- observation chamber -->
+  <g transform="translate(660,110)">
+    <text x="0" y="-10" fill="#9FB6BC" font-family="sans-serif" font-size="16">观察舱（直径 9m）</text>
+    <circle cx="250" cy="200" r="190" fill="#111C27" stroke="#4C7A82" stroke-width="4"/>
+    <circle cx="250" cy="200" r="160" fill="none" stroke="#4C7A82" stroke-width="2" stroke-dasharray="8 8"/>
+    <circle cx="250" cy="200" r="86" fill="#6FE3C4" opacity="0.18"/>
+    <circle cx="250" cy="200" r="40" fill="#E8A33D"/>
+    <circle cx="250" cy="200" r="18" fill="#F2D9A0"/>
+    <rect x="230" y="-2" width="40" height="26" fill="#F2D9A0" opacity="0.6"/>
+    <text x="290" y="16" fill="#F2D9A0" font-family="sans-serif" font-size="14">门框（S06→S07 过渡）</text>
+    <text x="10" y="420" fill="#6E7F86" font-family="sans-serif" font-size="14">核心 (0,1.4,24) · 玻璃观察窗（半透明，不遮挡主焦点）</text>
+  </g>
+
+  <!-- dust rules -->
+  <g transform="translate(40,520)" font-family="sans-serif" font-size="14" fill="#6E7F86">
+    <text x="0" y="0">尘埃：220 个 seeded 采样点，按帧纯函数移动；只提供空间深度，不制造“粒子墙”。</text>
+    <text x="0" y="30">材质：舱壁 roughness 0.65–0.85 / metalness 0.35；禁止廉价塑料高光与默认模板场景。</text>
+    <text x="0" y="60">一致性：全部镜头复用同一几何与材质实例；不得逐镜换模型或调色。</text>
+  </g>
+</svg>

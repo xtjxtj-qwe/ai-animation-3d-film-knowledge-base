@@ -1,0 +1,137 @@
+{
+  "schema": "media-qc/v1",
+  "project": "THE LAST SIGNAL",
+  "generated": "2026-12-13T02:19:06.413Z",
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "name": "video codec h264",
+      "status": "PASS",
+      "expected": "h264",
+      "actual": "h264"
+    },
+    {
+      "name": "resolution 1920x1080",
+      "status": "PASS",
+      "expected": "1920x1080",
+      "actual": "1920x1080"
+    },
+    {
+      "name": "fps 24",
+      "status": "PASS",
+      "expected": "24/1",
+      "actual": "24/1"
+    },
+    {
+      "name": "audio codec aac",
+      "status": "PASS",
+      "expected": "aac",
+      "actual": "aac"
+    },
+    {
+      "name": "stereo",
+      "status": "PASS",
+      "expected": 2,
+      "actual": 2
+    },
+    {
+      "name": "audio sample rate 48k",
+      "status": "PASS",
+      "expected": 48000,
+      "actual": "48000"
+    },
+    {
+      "name": "duration 75s",
+      "status": "PASS",
+      "expected": "75±0.15s",
+      "actual": 75
+    },
+    {
+      "name": "video frame count 1800",
+      "status": "PASS",
+      "expected": 1800,
+      "actual": 1800
+    },
+    {
+      "name": "full decode no error",
+      "status": "PASS",
+      "expected": "exit=0, stderr empty",
+      "actual": "exit=0, stderr="
+    },
+    {
+      "name": "no clipped samples",
+      "status": "PASS",
+      "expected": 0,
+      "actual": 0
+    },
+    {
+      "name": "peak <= -1 dBFS",
+      "status": "PASS",
+      "expected": "<=0.892",
+      "actual": 0.891
+    },
+    {
+      "name": "audio events detectable at expected frames",
+      "status": "PASS",
+      "expected": "all ratio>1.1 vs median",
+      "actual": [
+        1.17,
+        1.31,
+        1.52,
+        1.36,
+        1.67,
+        2.48,
+        1.13
+      ]
+    }
+  ],
+  "audio_event_sync": [
+    {
+      "frame": 48,
+      "on_rms": 0.09396,
+      "baseline_rms": 0.08027,
+      "ratio": 1.17
+    },
+    {
+      "frame": 900,
+      "on_rms": 0.10485,
+      "baseline_rms": 0.08027,
+      "ratio": 1.31
+    },
+    {
+      "frame": 1000,
+      "on_rms": 0.12176,
+      "baseline_rms": 0.08027,
+      "ratio": 1.52
+    },
+    {
+      "frame": 1080,
+      "on_rms": 0.10932,
+      "baseline_rms": 0.08027,
+      "ratio": 1.36
+    },
+    {
+      "frame": 1440,
+      "on_rms": 0.13445,
+      "baseline_rms": 0.08027,
+      "ratio": 1.67
+    },
+    {
+      "frame": 1506,
+      "on_rms": 0.19888,
+      "baseline_rms": 0.08027,
+      "ratio": 2.48
+    },
+    {
+      "frame": 1740,
+      "on_rms": 0.09076,
+      "baseline_rms": 0.08027,
+      "ratio": 1.13
+    }
+  ],
+  "note": "自动化媒体检查不等于艺术质量通过；艺术评价见 independent_review.md。"
+}

@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="620" viewBox="0 0 1400 620">
+  <rect width="1400" height="620" fill="#0A1017"/>
+  <text x="40" y="50" fill="#E0E1DD" font-family="sans-serif" font-size="28">色彩脚本 · 冷设施 → 暖信号</text>
+  <text x="40" y="78" fill="#6E7F86" font-family="sans-serif" font-size="15">面积比 60/30/10；强调色不超过 10%；每镜主焦点唯一</text>
+
+  <g font-family="sans-serif" font-size="15" fill="#E0E1DD">
+    <rect x="40" y="120" width="320" height="150" fill="#0D1620" stroke="#4C7A82"/>
+    <rect x="40" y="120" width="320" height="38" fill="#16222E"/>
+    <rect x="40" y="158" width="320" height="18" fill="#F2D9A0" opacity="0.35"/>
+    <text x="56" y="216">0–359f 死寂</text><text x="56" y="244" fill="#9FB6BC">环境 #0A1017 / #16222E</text>
+    <text x="56" y="264" fill="#F2D9A0">强调 #F2D9A0（弱）</text>
+
+    <rect x="380" y="120" width="320" height="150" fill="#111C27" stroke="#4C7A82"/>
+    <rect x="380" y="120" width="320" height="38" fill="#4C7A82" opacity="0.5"/>
+    <rect x="380" y="158" width="320" height="18" fill="#E8A33D" opacity="0.6"/>
+    <text x="396" y="216">360–899f 追踪</text><text x="396" y="244" fill="#9FB6BC">环境 #16222E / #4C7A82</text>
+    <text x="396" y="264" fill="#E8A33D">强调 #E8A33D（脉冲）</text>
+
+    <rect x="720" y="120" width="320" height="150" fill="#0D1A1C" stroke="#6FE3C4"/>
+    <rect x="720" y="120" width="320" height="38" fill="#16222E"/>
+    <rect x="720" y="158" width="320" height="18" fill="#6FE3C4" opacity="0.8"/>
+    <text x="736" y="216">900–1259f 揭示</text><text x="736" y="244" fill="#9FB6BC">冷色退后</text>
+    <text x="736" y="264" fill="#6FE3C4">强调 #6FE3C4 + #E8A33D</text>
+
+    <rect x="1060" y="120" width="300" height="150" fill="#14202A" stroke="#E8A33D"/>
+    <rect x="1060" y="120" width="300" height="38" fill="#4C7A82" opacity="0.35"/>
+    <rect x="1060" y="158" width="300" height="18" fill="#F2D9A0" opacity="0.7"/>
+    <text x="1076" y="216">1260–1799f 回应</text><text x="1076" y="244" fill="#9FB6BC">冷色微亮</text>
+    <text x="1076" y="264" fill="#F2D9A0">冷暖交融 → 渐黑</text>
+  </g>
+
+  <!-- brightness targets -->
+  <g font-family="sans-serif" font-size="14" fill="#6E7F86">
+    <text x="40" y="330">明度目标（8-bit）</text>
+    <line x1="40" y1="360" x2="1360" y2="360" stroke="#4C7A82"/>
+    <g fill="#E0E1DD">
+      <text x="40" y="386">0</text><text x="660" y="386">128</text><text x="1330" y="386">255</text>
+    </g>
+    <rect x="40" y="410" width="1360" height="22" fill="#101820"/>
+    <rect x="66" y="410" width="250" height="22" fill="#16222E"/>
+    <rect x="1100" y="410" width="240" height="22" fill="#E8A33D" opacity="0.75"/>
+    <text x="40" y="462">暗部 ≥13（风格化下限） · 亮部 ≤225（避免过曝与廉价 Glow）</text>
+    <text x="40" y="500">灰度测试：缩略图 320×180 转灰度后，脉冲/核心仍为唯一可辨主焦点。</text>
+    <text x="40" y="530">调色依据：色彩脚本先于参数；禁止仅以「电影感」作为调色理由（PP-002）。</text>
+    <text x="40" y="570">未验证范围：HDR 管线、跨平台色彩科学一致性；本片不声明电影级调色通过。</text>
+  </g>
+</svg>

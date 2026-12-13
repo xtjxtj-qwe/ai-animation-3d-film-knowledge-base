@@ -1,0 +1,396 @@
+{
+  "schema": "qc-profile/v1",
+  "project_id": "THE_LAST_SIGNAL",
+  "title": "第一部原创 3D 科幻短片 · THE LAST SIGNAL",
+  "note": "本 Profile 仅适用于本片；不继承 TC-001 的 150 帧、ballY 或帧目录。所有参数来自本片分镜表与输出规格。",
+  "resolution": {
+    "width": 1920,
+    "height": 1080
+  },
+  "fps": 24,
+  "frame_count": 1800,
+  "shots": [
+    {
+      "id": "S01",
+      "from": 0,
+      "to": 179,
+      "description": "废弃设施走廊建立镜头"
+    },
+    {
+      "id": "S02",
+      "from": 180,
+      "to": 359,
+      "description": "探索者进入 / 跟移"
+    },
+    {
+      "id": "S03",
+      "from": 360,
+      "to": 539,
+      "description": "面罩近景 · 第一次听见信号"
+    },
+    {
+      "id": "S04",
+      "from": 540,
+      "to": 719,
+      "description": "控制台波形确认"
+    },
+    {
+      "id": "S05",
+      "from": 720,
+      "to": 899,
+      "description": "逼近闸门"
+    },
+    {
+      "id": "S06",
+      "from": 900,
+      "to": 1079,
+      "description": "闸门开启 / 触门"
+    },
+    {
+      "id": "S07",
+      "from": 1080,
+      "to": 1259,
+      "description": "观察舱核心揭示"
+    },
+    {
+      "id": "S08",
+      "from": 1260,
+      "to": 1439,
+      "description": "核心与探索者同框"
+    },
+    {
+      "id": "S09",
+      "from": 1440,
+      "to": 1619,
+      "description": "手贴玻璃 / 同频回应"
+    },
+    {
+      "id": "S10",
+      "from": 1620,
+      "to": 1799,
+      "description": "设施苏醒 / 渐黑收尾"
+    }
+  ],
+  "frame_directory": "production/TheLastSignal/02_Render/frames",
+  "frame_pattern": "^frame-(\\d{4})\\.png$",
+  "expected_files": {
+    "mode": "range",
+    "prefix": "frame-",
+    "from": 0,
+    "to": 1799,
+    "extension": ".png"
+  },
+  "tracked_subjects": [
+    {
+      "id": "explorer_approach",
+      "field": "explorerZ",
+      "shot": "S05",
+      "tracking": "metrics.json frame-by-frame (procedural root position)",
+      "max_delta": 0.2,
+      "cut_frames": []
+    },
+    {
+      "id": "hand_to_glass",
+      "field": "handZ",
+      "shot": "S09",
+      "tracking": "metrics.json frame-by-frame (computed fingertip target)",
+      "max_delta": 0.2,
+      "cut_frames": []
+    },
+    {
+      "id": "camera_dolly_reveal",
+      "field": "camDist",
+      "shot": "S07",
+      "tracking": "metrics.json frame-by-frame (camera distance to core)",
+      "max_delta": 0.2,
+      "cut_frames": []
+    }
+  ],
+  "intentional_black_ranges": [
+    {
+      "shot": "S10",
+      "from": 1770,
+      "to": 1799,
+      "reason": "片尾渐黑，故事性留白"
+    }
+  ],
+  "deterministic_render_required": true,
+  "determinism_comparison": "decoded_pixels",
+  "black_frame_min_mean": 8,
+  "audio_sync_tolerance": 1,
+  "source_rules": {
+    "strip_comments": true,
+    "forbidden_patterns": [
+      "Math\\.random\\s*\\(",
+      "Date\\.now\\s*\\("
+    ],
+    "linear_policy": {
+      "mode": "REVIEW_REQUIRES_JUSTIFICATION",
+      "pattern": "\\blinear\\b",
+      "justification_markers": [
+        "LINEAR_OK:"
+      ],
+      "note": "本片无线性插值特效；出现未标记 linear 仅 REVIEW。"
+    }
+  },
+  "inputs": {
+    "metrics": "production/TheLastSignal/02_Render/metrics.json",
+    "qc_report": "production/TheLastSignal/04_QC/qc-report.md",
+    "source_file": "production/TheLastSignal/01_Production/src/film.js",
+    "spec_file": [
+      "production/TheLastSignal/04_QC/spec.txt"
+    ],
+    "luma_frame": "production/TheLastSignal/02_Render/frames/frame-1150.png",
+    "determinism_pair": [
+      "production/TheLastSignal/02_Render/determinism/a/frame-0100.png",
+      "production/TheLastSignal/02_Render/determinism/b/frame-0100.png"
+    ],
+    "audio_events": [
+      {
+        "frame": 0,
+        "observed_lag_frames": 0
+      },
+      {
+        "frame": 48,
+        "observed_lag_frames": 0
+      },
+      {
+        "frame": 900,
+        "observed_lag_frames": 0
+      },
+      {
+        "frame": 1000,
+        "observed_lag_frames": 0,
+        "note": "door_slide 与门板位移同帧"
+      },
+      {
+        "frame": 1080,
+        "observed_lag_frames": 0
+      },
+      {
+        "frame": 1440,
+        "observed_lag_frames": 0
+      },
+      {
+        "frame": 1506,
+        "observed_lag_frames": 0,
+        "note": "glass_contact 与接触涟漪同帧"
+      },
+      {
+        "frame": 1740,
+        "observed_lag_frames": 0
+      }
+    ]
+  },
+  "export_files": [
+    "production/TheLastSignal/03_Post/THE_LAST_SIGNAL.mp4",
+    "production/TheLastSignal/02_Render/audio/soundtrack.wav"
+  ],
+  "project_checks": [
+    {
+      "id": "TLS-001",
+      "name": "S07 揭示镜头焦距锁定 35mm",
+      "source": "CINE-001 / 05_Shot_List_and_Camera_Plan.md（返工后版本）",
+      "severity": "P1",
+      "kind": "focal_constant",
+      "params": {
+        "shot": "S07",
+        "expected": 35,
+        "tolerance": 0.01
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "观察舱核心揭示",
+      "exceptions": "创作性变焦需改写分镜表并重设本项",
+      "acceptance": "焦距等于返工后分镜表"
+    },
+    {
+      "id": "TLS-002",
+      "name": "S09 玻璃接触镜头焦距锁定 50mm",
+      "source": "CINE-001 / 返工记录",
+      "severity": "P1",
+      "kind": "focal_constant",
+      "params": {
+        "shot": "S09",
+        "expected": 50,
+        "tolerance": 0.01
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "手贴玻璃同框",
+      "exceptions": "同上",
+      "acceptance": "焦距等于返工后分镜表"
+    },
+    {
+      "id": "TLS-003",
+      "name": "全片信号脉冲有有效采样",
+      "source": "AP-001 / signal.js",
+      "severity": "P1",
+      "kind": "metric_extreme_range",
+      "params": {
+        "field": "coreGlow",
+        "mode": "max",
+        "min": 0.99,
+        "max": 1.01
+      },
+      "rule_class": "HARD_CONSTRAINT",
+      "enforcement": "BLOCK",
+      "applies_to": "单一信号真源",
+      "exceptions": "无；脉冲真源失效属阻断问题",
+      "acceptance": "至少一帧 pulse=1"
+    },
+    {
+      "id": "TLS-004",
+      "name": "常规曝光风格亮度分布（风格目标，非行业定律）",
+      "source": "LMR-001 / PP-002",
+      "severity": "P2",
+      "kind": "luma_percentiles",
+      "params": {
+        "image": "luma_frame",
+        "p5_min": 5,
+        "p95_max": 245
+      },
+      "rule_class": "PROFESSIONAL_PRINCIPLE",
+      "enforcement": "REVIEW",
+      "applies_to": "核心揭示帧",
+      "exceptions": "低调照明允许暗部更低，须在独立评估报告说明",
+      "acceptance": "自动化提供证据，人工审查可解释偏离"
+    },
+    {
+      "id": "TLS-005",
+      "name": "S05 过肩全景构图占比",
+      "source": "CINE-001 / 05_Shot_List_and_Camera_Plan.md V3",
+      "severity": "P1",
+      "kind": "subject_ratio",
+      "params": {
+        "shot": "S05",
+        "position": "last",
+        "min": 0.55,
+        "max": 0.66
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "人物在前景左剪影，门与纵深脉冲同时可读",
+      "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
+      "acceptance": "占画高 0.55–0.66（口径：头盔心+0.145 至接地靴底）"
+    },
+    {
+      "id": "TLS-006",
+      "name": "S06 手/门中景构图占比",
+      "source": "CINE-001 / V3",
+      "severity": "P1",
+      "kind": "subject_ratio",
+      "params": {
+        "shot": "S06",
+        "position": "last",
+        "min": 0.64,
+        "max": 0.76
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "手伸向门，人物与门同框",
+      "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
+      "acceptance": "占画高 0.64–0.76（口径：头盔心+0.145 至接地靴底）"
+    },
+    {
+      "id": "TLS-007",
+      "name": "S08 双主体关系镜构图占比",
+      "source": "CINE-001 / V3（第三轮修 S08 顶满画格）",
+      "severity": "P1",
+      "kind": "subject_ratio",
+      "params": {
+        "shot": "S08",
+        "position": "last",
+        "min": 0.62,
+        "max": 0.73
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "人物、核心、玻璃三者同框",
+      "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
+      "acceptance": "占画高 0.62–0.73（口径：头盔心+0.145 至接地靴底）"
+    },
+    {
+      "id": "TLS-008",
+      "name": "S10 收束镜构图占比",
+      "source": "CINE-001 / V3",
+      "severity": "P1",
+      "kind": "subject_ratio",
+      "params": {
+        "shot": "S10",
+        "position": "last",
+        "min": 0.53,
+        "max": 0.63
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "余韵景别",
+      "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
+      "acceptance": "占画高 0.53–0.63（口径：头盔心+0.145 至接地靴底）"
+    },
+    {
+      "id": "TLS-009",
+      "name": "支撑脚接地（抽样帧）",
+      "source": "第三轮返工：接地反解（独立审核 P0 脚沉地 0.06m）",
+      "severity": "P1",
+      "kind": "frame_values",
+      "params": {
+        "field": "footContact",
+        "assertions": [
+          {
+            "frame": 0,
+            "min": -0.01,
+            "max": 0.01
+          },
+          {
+            "frame": 400,
+            "min": -0.01,
+            "max": 0.01
+          },
+          {
+            "frame": 800,
+            "min": -0.01,
+            "max": 0.01
+          },
+          {
+            "frame": 1200,
+            "min": -0.01,
+            "max": 0.01
+          },
+          {
+            "frame": 1700,
+            "min": -0.01,
+            "max": 0.01
+          },
+          {
+            "frame": 1799,
+            "min": -0.01,
+            "max": 0.01
+          }
+        ]
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "角色脚部与地面接触",
+      "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
+      "acceptance": "抽样帧靴底与地面偏差 ≤0.01m"
+    },
+    {
+      "id": "TLS-010",
+      "name": "片名字卡真实出现",
+      "source": "第三轮返工：titleOpacity 此前恒为 0（成片无片名）",
+      "severity": "P1",
+      "kind": "opacity_plateau",
+      "params": {
+        "shot": "S01",
+        "threshold": 0.95,
+        "min_frames": 34
+      },
+      "rule_class": "PROJECT_PARAMETER",
+      "enforcement": "CONFIG",
+      "applies_to": "片头字卡",
+      "exceptions": "创作性改变景别须改写分镜表并同步本项区间",
+      "acceptance": "≥0.95 不透明度的帧数 ≥34"
+    }
+  ]
+}
