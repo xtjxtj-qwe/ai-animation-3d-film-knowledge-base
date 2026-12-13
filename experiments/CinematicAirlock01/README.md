@@ -70,9 +70,11 @@ $bl = "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe"
 
 # 4. 编码 15 秒 MP4
 ffmpeg -framerate 24 -start_number 1 -i experiments/CinematicAirlock01/frames/frame_%04d.png `
-  -c:v libx264 -pix_fmt yuv420p -crf 18 -movflags +faststart `
+  -c:v libx264 -pix_fmt yuv420p -crf 27 -movflags +faststart `
   experiments/CinematicAirlock01/renders/CinematicAirlock01_15s.mp4
 ```
+
+仓库交付 MP4 使用 CRF 27 控制体积；本地归档可用 CRF 18 重编。`frames/` 未提交，但可由 `render_anim.py` 重建。
 
 可选：重新生成对照板/灯光图/节点图/统计（需要 Python 3 + Pillow + numpy）：
 
