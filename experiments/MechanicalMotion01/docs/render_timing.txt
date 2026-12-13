@@ -1,0 +1,18 @@
+# Render timing
+
+- Engine: EEVEE Next (Blender 4.5.10 LTS)
+- Resolution: 1920x1080, 24 fps, frames 1-240
+- TAA samples: 16
+- Motion blur: 0.45
+- Color management: AgX Medium High Contrast, Exposure 0, Look None
+- Output: PNG 8-bit RGB
+
+## Measured
+
+- First frame written: 2026-12-13 23:19:32
+- Last frame written: 2026-12-13 23:33:13
+- Wall time for 240 frames: 13.7 min
+- Average per frame: 3.43 s/frame
+- Average per frame over 239 intervals includes scene build/prep for first frame; treat as approximate.
+
+The log's per-frame render times ranged roughly 2.3-3.8 s; the wall clock includes PNG save and file I/O.
