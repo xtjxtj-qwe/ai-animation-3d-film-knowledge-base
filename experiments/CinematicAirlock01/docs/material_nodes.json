@@ -1,0 +1,3750 @@
+{
+  "C_PaintedSteel": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.05,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.2,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 5.5,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 50.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.06,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.002",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 2.2,
+          "Detail": 6.0,
+          "Roughness": 0.5,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "ShaderNodeMixRGB",
+        "inputs": {
+          "Fac": 0.15,
+          "Color1": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "Color2": [
+            0.06,
+            0.062,
+            0.058,
+            1.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.002.Vector"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Mix (Legacy).Color1"
+      },
+      {
+        "from": "Mix (Legacy).Color",
+        "to": "Principled BSDF.Base Color"
+      }
+    ]
+  },
+  "C_DarkMetal": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.8,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.15,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 8.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 60.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.1,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.002",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 2.2,
+          "Detail": 6.0,
+          "Roughness": 0.5,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "ShaderNodeMixRGB",
+        "inputs": {
+          "Fac": 0.08,
+          "Color1": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "Color2": [
+            0.06,
+            0.062,
+            0.058,
+            1.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.002.Vector"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Mix (Legacy).Color1"
+      },
+      {
+        "from": "Mix (Legacy).Color",
+        "to": "Principled BSDF.Base Color"
+      }
+    ]
+  },
+  "C_BareMetal": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 1.0,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.5,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            40.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 7.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 50.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.1,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.002",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 2.2,
+          "Detail": 6.0,
+          "Roughness": 0.5,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "ShaderNodeMixRGB",
+        "inputs": {
+          "Fac": 0.08,
+          "Color1": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "Color2": [
+            0.06,
+            0.062,
+            0.058,
+            1.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.002.Vector"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Mix (Legacy).Color1"
+      },
+      {
+        "from": "Mix (Legacy).Color",
+        "to": "Principled BSDF.Base Color"
+      }
+    ]
+  },
+  "C_Rubber": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 12.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 60.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.18,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Principled BSDF.Base Color"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      }
+    ]
+  },
+  "C_Concrete": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 4.5,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 30.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.18,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.002",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 2.2,
+          "Detail": 6.0,
+          "Roughness": 0.5,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Mix (Legacy)",
+        "type": "ShaderNodeMixRGB",
+        "inputs": {
+          "Fac": 0.25,
+          "Color1": [
+            0.5,
+            0.5,
+            0.5,
+            1.0
+          ],
+          "Color2": [
+            0.06,
+            0.062,
+            0.058,
+            1.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.002.Vector"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Mix (Legacy).Color1"
+      },
+      {
+        "from": "Mix (Legacy).Color",
+        "to": "Principled BSDF.Base Color"
+      }
+    ]
+  },
+  "C_WarningPaint": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.05,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 6.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 35.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.06,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Wave Texture",
+        "type": "ShaderNodeTexWave",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": 2.0,
+          "Distortion": 0.1,
+          "Detail": 1.0,
+          "Detail Scale": 1.0,
+          "Detail Roughness": 0.5,
+          "Phase Offset": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp.001",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Mapping.001",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.7854
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Texture Coordinate.001",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      },
+      {
+        "from": "Texture Coordinate.001.Object",
+        "to": "Mapping.001.Vector"
+      },
+      {
+        "from": "Mapping.001.Vector",
+        "to": "Wave Texture.Vector"
+      },
+      {
+        "from": "Wave Texture.Color",
+        "to": "Color Ramp.001.Fac"
+      },
+      {
+        "from": "Color Ramp.001.Color",
+        "to": "Principled BSDF.Base Color"
+      }
+    ]
+  },
+  "C_Glass": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.55,
+          "Coat Weight": 0.2,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 0.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 9.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 60.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.03,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Principled BSDF.Base Color"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      }
+    ]
+  },
+  "C_EmissiveWarm": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            0.46,
+            0.14,
+            1.0
+          ],
+          "Emission Strength": 5.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 6.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 18.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.2,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Texture Coordinate.001",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping.001",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.7,
+            1.7,
+            1.7
+          ]
+        }
+      },
+      {
+        "name": "Gradient Texture",
+        "type": "ShaderNodeTexGradient",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Color Ramp.001",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Principled BSDF.Base Color"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      },
+      {
+        "from": "Texture Coordinate.001.Object",
+        "to": "Mapping.001.Vector"
+      },
+      {
+        "from": "Mapping.001.Vector",
+        "to": "Gradient Texture.Vector"
+      },
+      {
+        "from": "Gradient Texture.Fac",
+        "to": "Color Ramp.001.Fac"
+      },
+      {
+        "from": "Color Ramp.001.Color",
+        "to": "Principled BSDF.Emission Color"
+      }
+    ]
+  },
+  "C_EmissiveCool": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            0.56,
+            0.82,
+            1.0,
+            1.0
+          ],
+          "Emission Strength": 2.2,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 6.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 18.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.2,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Principled BSDF.Base Color"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      }
+    ]
+  },
+  "C_SeamGlow": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            0.55,
+            0.24,
+            1.0
+          ],
+          "Emission Strength": 1.1,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 6.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 18.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.2,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Principled BSDF.Base Color"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      }
+    ]
+  },
+  "C_Screen": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.2,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            0.12,
+            0.62,
+            0.85,
+            1.0
+          ],
+          "Emission Strength": 0.4,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 6.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 18.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.2,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Principled BSDF.Base Color"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      }
+    ]
+  },
+  "C_RedLamp": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            1.0,
+            0.035,
+            0.012,
+            1.0
+          ],
+          "Emission Strength": 12.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 6.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 18.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.2,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Principled BSDF.Base Color"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      }
+    ]
+  },
+  "C_GreenLamp": {
+    "nodes": [
+      {
+        "name": "Principled BSDF",
+        "type": "ShaderNodeBsdfPrincipled",
+        "inputs": {
+          "Base Color": [
+            0.8,
+            0.8,
+            0.8,
+            1.0
+          ],
+          "Metallic": 0.0,
+          "Roughness": 0.5,
+          "IOR": 1.45,
+          "Alpha": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Weight": 0.0,
+          "Diffuse Roughness": 0.0,
+          "Subsurface Weight": 0.0,
+          "Subsurface Radius": [
+            1.0,
+            0.2,
+            0.1
+          ],
+          "Subsurface Scale": 0.05,
+          "Subsurface IOR": 1.4,
+          "Subsurface Anisotropy": 0.0,
+          "Specular IOR Level": 0.5,
+          "Specular Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Anisotropic": 0.0,
+          "Anisotropic Rotation": 0.0,
+          "Tangent": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Transmission Weight": 0.0,
+          "Coat Weight": 0.0,
+          "Coat Roughness": 0.12,
+          "Coat IOR": 1.5,
+          "Coat Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Coat Normal": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Sheen Weight": 0.0,
+          "Sheen Roughness": 0.5,
+          "Sheen Tint": [
+            1.0,
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Emission Color": [
+            0.04,
+            1.0,
+            0.2,
+            1.0
+          ],
+          "Emission Strength": 7.0,
+          "Thin Film Thickness": 0.0,
+          "Thin Film IOR": 1.33
+        }
+      },
+      {
+        "name": "Material Output",
+        "type": "ShaderNodeOutputMaterial",
+        "inputs": {
+          "Displacement": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Thickness": 0.0
+        }
+      },
+      {
+        "name": "Texture Coordinate",
+        "type": "ShaderNodeTexCoord",
+        "inputs": {}
+      },
+      {
+        "name": "Mapping",
+        "type": "ShaderNodeMapping",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Location": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Rotation": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "Scale": [
+            1.0,
+            1.0,
+            1.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 6.0,
+          "Detail": 8.0,
+          "Roughness": 0.55,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Color Ramp",
+        "type": "ShaderNodeValToRGB",
+        "inputs": {
+          "Fac": 0.5
+        }
+      },
+      {
+        "name": "Map Range",
+        "type": "ShaderNodeMapRange",
+        "inputs": {
+          "Value": 1.0,
+          "From Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "From Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "To Min": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "To Max": [
+            1.0,
+            1.0,
+            1.0
+          ],
+          "Steps": [
+            4.0,
+            4.0,
+            4.0
+          ],
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      },
+      {
+        "name": "Noise Texture.001",
+        "type": "ShaderNodeTexNoise",
+        "inputs": {
+          "Vector": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "W": 0.0,
+          "Scale": 18.0,
+          "Detail": 10.0,
+          "Roughness": 0.6,
+          "Lacunarity": 2.0,
+          "Offset": 0.0,
+          "Gain": 1.0,
+          "Distortion": 0.0
+        }
+      },
+      {
+        "name": "Bump",
+        "type": "ShaderNodeBump",
+        "inputs": {
+          "Strength": 0.2,
+          "Distance": 0.015,
+          "Filter Width": 0.1,
+          "Height": 1.0,
+          "Normal": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        }
+      }
+    ],
+    "links": [
+      {
+        "from": "Principled BSDF.BSDF",
+        "to": "Material Output.Surface"
+      },
+      {
+        "from": "Texture Coordinate.Object",
+        "to": "Mapping.Vector"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.Vector"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Color Ramp.Fac"
+      },
+      {
+        "from": "Color Ramp.Color",
+        "to": "Principled BSDF.Base Color"
+      },
+      {
+        "from": "Noise Texture.Fac",
+        "to": "Map Range.Value"
+      },
+      {
+        "from": "Map Range.Result",
+        "to": "Principled BSDF.Roughness"
+      },
+      {
+        "from": "Mapping.Vector",
+        "to": "Noise Texture.001.Vector"
+      },
+      {
+        "from": "Noise Texture.001.Fac",
+        "to": "Bump.Height"
+      },
+      {
+        "from": "Bump.Normal",
+        "to": "Principled BSDF.Normal"
+      }
+    ]
+  }
+}

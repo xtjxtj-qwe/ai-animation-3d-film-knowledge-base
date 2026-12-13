@@ -1,0 +1,23 @@
+CINEMATIC AIRLOCK 01 — RENDER TIMING
+Hardware: NVIDIA GTX 1060 6 GB, Intel i7-7700 (4C/8T), 32 GB RAM
+Engine: Blender 4.5.10 LTS, EEVEE Next, GPU backend OPENGL
+
+Still, 1920x1080, 64 TAA:
+- A baseline: 5.57-5.88 s / frame
+- B lighting: 9.81-9.90 s / frame
+- C PBR: 12.64-13.84 s / frame
+
+Test, 960x540, 32 TAA:
+- C PBR: 4.5-5.3 s / frame
+
+Animation, 1920x1080, 16 TAA:
+- 2.66-3.60 s / frame
+- 360 frames: 1213.52 s (20.2 min), average 3.37 s / frame
+
+Volume test, 960x540, 24 TAA:
+- without World Volume Scatter: about 4 s / frame
+- with World Volume Scatter density 0.004: about 68 s / frame (about 17x slower)
+
+Notes:
+- The animation uses the same C PBR scene as C_final.png, only TAA is lower (16 vs 64).
+- The 15 s MP4 is encoded from 360 PNG frames at 24 fps.

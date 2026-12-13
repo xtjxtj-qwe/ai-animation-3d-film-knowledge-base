@@ -1,0 +1,392 @@
+{
+  "scene": "CinematicAirlock01",
+  "render": {
+    "engine": "BLENDER_EEVEE_NEXT",
+    "resolution": [
+      1920,
+      1080
+    ],
+    "fps": 24,
+    "frames": 360,
+    "color_management": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0,
+    "taa_render_samples": 64
+  },
+  "camera": {
+    "lens_mm": 35.0,
+    "sensor_width_mm": 36.0,
+    "location_start": [
+      1.35,
+      -9.0,
+      1.55
+    ],
+    "location_end": [
+      1.25,
+      -8.6,
+      1.62
+    ],
+    "target": [
+      0.55,
+      -0.15,
+      1.98
+    ],
+    "fstop": 2.799999952316284
+  },
+  "lights_A": [
+    {
+      "name": "A_Key_Soft",
+      "type": "AREA",
+      "location": [
+        -1.2,
+        -4.2,
+        4.8
+      ],
+      "rotation": [
+        0.9529,
+        -0.0,
+        -0.2985
+      ],
+      "energy": 700.0,
+      "color": [
+        0.86,
+        0.9,
+        0.96
+      ],
+      "size": 7.0,
+      "size_y": 5.0,
+      "use_shadow": false
+    },
+    {
+      "name": "A_Fill_Soft",
+      "type": "AREA",
+      "location": [
+        3.4,
+        -2.0,
+        3.0
+      ],
+      "rotation": [
+        1.265,
+        -0.0,
+        1.1071
+      ],
+      "energy": 260.0,
+      "color": [
+        0.72,
+        0.82,
+        0.92
+      ],
+      "size": 3.5,
+      "size_y": 3.5,
+      "use_shadow": false
+    }
+  ],
+  "lights_B": [
+    {
+      "name": "B_Key",
+      "type": "AREA",
+      "location": [
+        -2.9,
+        -2.1,
+        5.35
+      ],
+      "rotation": [
+        0.7724,
+        -0.0,
+        -1.0406
+      ],
+      "energy": 800.0,
+      "color": [
+        0.62,
+        0.72,
+        0.9
+      ],
+      "size": 3.6,
+      "size_y": 2.2,
+      "use_shadow": true
+    },
+    {
+      "name": "B_Fill",
+      "type": "AREA",
+      "location": [
+        3.5,
+        -1.4,
+        3.7
+      ],
+      "rotation": [
+        1.1116,
+        -0.0,
+        1.2925
+      ],
+      "energy": 360.0,
+      "color": [
+        0.45,
+        0.58,
+        0.75
+      ],
+      "size": 2.4,
+      "size_y": 2.4,
+      "use_shadow": true
+    },
+    {
+      "name": "B_FrontFill",
+      "type": "AREA",
+      "location": [
+        0.4,
+        -4.8,
+        3.2
+      ],
+      "rotation": [
+        1.3056,
+        -0.0,
+        -0.0326
+      ],
+      "energy": 110.0,
+      "color": [
+        0.38,
+        0.5,
+        0.65
+      ],
+      "size": 3.0,
+      "size_y": 2.4,
+      "use_shadow": false
+    },
+    {
+      "name": "B_Rim",
+      "type": "AREA",
+      "location": [
+        2.35,
+        -0.8,
+        3.9
+      ],
+      "rotation": [
+        0.556,
+        -0.0,
+        1.1903
+      ],
+      "energy": 320.0,
+      "color": [
+        0.58,
+        0.8,
+        1.0
+      ],
+      "size": 0.35,
+      "size_y": 2.8,
+      "use_shadow": true
+    },
+    {
+      "name": "B_Practical_A",
+      "type": "AREA",
+      "location": [
+        -1.25,
+        -2.85,
+        4.03
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "energy": 160.0,
+      "color": [
+        0.84,
+        0.91,
+        1.0
+      ],
+      "size": 1.55,
+      "size_y": 0.1,
+      "use_shadow": true
+    },
+    {
+      "name": "B_Practical_B",
+      "type": "AREA",
+      "location": [
+        1.25,
+        -5.55,
+        4.03
+      ],
+      "rotation": [
+        0.0,
+        -0.0,
+        0.0
+      ],
+      "energy": 120.0,
+      "color": [
+        0.84,
+        0.91,
+        1.0
+      ],
+      "size": 1.55,
+      "size_y": 0.1,
+      "use_shadow": true
+    },
+    {
+      "name": "B_WindowWarm",
+      "type": "AREA",
+      "location": [
+        0.0,
+        0.3,
+        2.82
+      ],
+      "rotation": [
+        -1.5708,
+        3.1416,
+        -0.0
+      ],
+      "energy": 45.0,
+      "color": [
+        1.0,
+        0.36,
+        0.1
+      ],
+      "size": 0.7,
+      "size_y": 0.7,
+      "use_shadow": false
+    },
+    {
+      "name": "B_WindowGlint",
+      "type": "AREA",
+      "location": [
+        -1.9,
+        -5.2,
+        3.7
+      ],
+      "rotation": [
+        1.3958,
+        0.0,
+        -0.3917
+      ],
+      "energy": 25.0,
+      "color": [
+        0.6,
+        0.78,
+        1.0
+      ],
+      "size": 0.55,
+      "size_y": 0.35,
+      "use_shadow": false
+    },
+    {
+      "name": "B_WindowInner",
+      "type": "POINT",
+      "location": [
+        0.0,
+        -0.68,
+        2.82
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "energy": 2.5,
+      "color": [
+        1.0,
+        0.3,
+        0.08
+      ],
+      "size": null,
+      "size_y": null,
+      "use_shadow": false
+    },
+    {
+      "name": "B_DoorBounce",
+      "type": "POINT",
+      "location": [
+        0.0,
+        -0.85,
+        2.0
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "energy": 2.0,
+      "color": [
+        1.0,
+        0.45,
+        0.15
+      ],
+      "size": null,
+      "size_y": null,
+      "use_shadow": false
+    },
+    {
+      "name": "B_Beacon",
+      "type": "POINT",
+      "location": [
+        0.0,
+        -0.72,
+        4.02
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "energy": 4.0,
+      "color": [
+        1.0,
+        0.08,
+        0.03
+      ],
+      "size": null,
+      "size_y": null,
+      "use_shadow": false
+    },
+    {
+      "name": "B_StatusGreen",
+      "type": "POINT",
+      "location": [
+        1.52,
+        -0.7,
+        3.58
+      ],
+      "rotation": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "energy": 1.5,
+      "color": [
+        0.1,
+        0.95,
+        0.22
+      ],
+      "size": null,
+      "size_y": null,
+      "use_shadow": false
+    }
+  ],
+  "materials_A": [
+    "A_PaintedSteel",
+    "A_DarkMetal",
+    "A_BareMetal",
+    "A_Rubber",
+    "A_Concrete",
+    "A_Warning",
+    "A_Glass",
+    "A_EmissiveWarm",
+    "A_EmissiveCool",
+    "A_Screen",
+    "A_SeamGlow",
+    "A_RedLamp",
+    "A_GreenLamp"
+  ],
+  "materials_C": [
+    "C_PaintedSteel",
+    "C_DarkMetal",
+    "C_BareMetal",
+    "C_Rubber",
+    "C_Concrete",
+    "C_WarningPaint",
+    "C_Glass",
+    "C_EmissiveWarm",
+    "C_EmissiveCool",
+    "C_Screen",
+    "C_SeamGlow",
+    "C_RedLamp",
+    "C_GreenLamp"
+  ]
+}
