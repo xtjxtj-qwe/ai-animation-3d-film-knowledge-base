@@ -17,6 +17,22 @@
 
 ---
 
+## 2026-12-14（MechanicalRackPinion01 · 齿轮齿条实验）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-RACK-001`；关联 `MECH-GEAR-001`、`MECH-CAM-001`、TA-001、QC-001、QC-002，但不改其状态
+- 知识来源：本轮 `MechanicalRackPinion01` 纯 Python 几何、Blender 工程与 96 帧样片；标准齿轮齿条公式
+- 变更内容：
+  - 新增 `knowledge/RACK_PINION_PRINCIPLES.md`、`RACK_GEOMETRY.md`、`RACK_KINEMATICS.md`。
+  - 新增纯 Python `reusable/rack_geometry.py`、`rack_motion.py`、`rack_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`rack_validation_results.json`、`blender_motion.csv` 与可复现测试脚本。
+  - 新增 `scripts/build_rack_pinion.py`、`scripts/render_rack_pinion.py`、`blend/MechanicalRackPinion01.blend`、`renders/MechanicalRackPinion01_4s.mp4`、5 张关键帧与 contact sheet。
+  - 更新 `00_Overview/INDEX.md` 第 10 节、本 CHANGELOG、`GAPS.md`（GAP-016）。
+- 验证方式：A/B/C 三组纯 Python 测试 `23 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Blender 96 帧实测齿轮转角误差 3.286e−6°、齿条位移误差 1.370e−8 m；视频 1280×720 / 24 fps / 4.000 s / 96 帧
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅实验工程与运动学/几何筛查；真实接触/导轨/负载未验证）
+
+---
+
 ## 2026-12-14（MechanicalGearPair01 · 外啮合直齿轮实验）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-GEAR-001`；关联 TA-001、QC-001、QC-002，但不改其状态

@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-gear-pair-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-rack-pinion-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -39,8 +39,13 @@
 | 齿轮副运动学 | [GEAR_KINEMATICS.md](../experiments/MechanicalGearPair01/knowledge/GEAR_KINEMATICS.md) | `i=z2/z1`、`ω2=-ω1 z1/z2`、初始相位、Blender 关键帧 |
 | 齿轮可复用代码 | [reusable/README.md](../experiments/MechanicalGearPair01/reusable/README.md) | `gear_geometry.py`、`gear_motion.py`、`gear_validation.py` |
 | 齿轮验证与边界 | [VALIDATION_REPORT.md](../experiments/MechanicalGearPair01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalGearPair01/validation/KNOWN_LIMITATIONS.md) | A/B/C 参数、36 相位筛查、96 帧实测、接触/制造 GAP |
+| 齿轮齿条原理 | [RACK_PINION_PRINCIPLES.md](../experiments/MechanicalRackPinion01/knowledge/RACK_PINION_PRINCIPLES.md) | 齿条节线、模数/齿距、`x=rθ`、方向、导轨/间隙 |
+| 齿轮齿条几何 | [RACK_GEOMETRY.md](../experiments/MechanicalRackPinion01/knowledge/RACK_GEOMETRY.md) | 齿条梯形齿、齿顶/齿根宽、初始相位、采样与重叠筛查 |
+| 齿轮齿条运动学 | [RACK_KINEMATICS.md](../experiments/MechanicalRackPinion01/knowledge/RACK_KINEMATICS.md) | `v=rω`、一圈 `z p`、4 s 正反向、Blender 关键帧、实测 |
+| 齿轮齿条可复用代码 | [reusable/README.md](../experiments/MechanicalRackPinion01/reusable/README.md) | `rack_geometry.py`、`rack_motion.py`、`rack_validation.py` |
+| 齿轮齿条验证与边界 | [VALIDATION_REPORT.md](../experiments/MechanicalRackPinion01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalRackPinion01/validation/KNOWN_LIMITATIONS.md) | A/B/C 参数、96 帧实测、接触/导轨 GAP |
 
-> 机械实验资产是**独立实验资产**，不占下方 30 条领域知识条目的计数。入口与检索规则的完整说明见第 8 节。
+> 机械实验资产是**独立实验资产**，不占下方 30 条领域知识条目的计数。入口与检索规则的完整说明见第 8–10 节。
 
 ## 1. 状态定义（摘要）
 
@@ -300,3 +305,73 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 3. 新任务的模数、齿数、压力角、中心距若与本实验不同，先跑 `python experiments/MechanicalGearPair01/validation/run_gear_tests.py`，再修改参数；不要假设现有齿根/相位对奇数齿、变位齿、斜齿仍然适用。
 4. 本实验只支持“标准全齿高、20° 压力角、外啮合、偶数从动轮”的简化相位；其他条件必须重新验证。
 5. 只能把本轮结论用于运动学、几何筛查、教学演示和动画几何驱动；真实接触、重合度、齿侧间隙、强度、噪声、制造公差必须另做工程验证（见 `GAP-013`、`GAP-014`、`GAP-015`）。
+
+## 10. MechanicalRackPinion01 齿轮齿条实验资产
+
+> 资产 ID 前缀：`MECH-RACK`
+> 实验目录：[experiments/MechanicalRackPinion01](../experiments/MechanicalRackPinion01/)
+> 实验分支：`learning/mechanical-rack-pinion-01`
+> 状态：实验验证（E2，范围仅限标准 20° 直齿条/直齿轮、刚体运动学/离散几何筛查）
+
+### 10.1 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-RACK-K1` | [RACK_PINION_PRINCIPLES.md](../experiments/MechanicalRackPinion01/knowledge/RACK_PINION_PRINCIPLES.md) | 齿轮齿条组成、节线/分度圆、模数/齿距、`x=rθ`、方向、导轨/间隙、与曲柄滑块区别 |
+| `MECH-RACK-K2` | [RACK_GEOMETRY.md](../experiments/MechanicalRackPinion01/knowledge/RACK_GEOMETRY.md) | 齿条梯形齿、齿顶/齿根宽、齿中心/齿槽、初始相位、闭合轮廓、采样与重叠筛查 |
+| `MECH-RACK-K3` | [RACK_KINEMATICS.md](../experiments/MechanicalRackPinion01/knowledge/RACK_KINEMATICS.md) | `v=rω`、一圈 `2πr=z p`、正反向、4 s 关键帧、Blender 实测、与曲柄滑块差异 |
+
+### 10.2 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [rack_geometry.py](../experiments/MechanicalRackPinion01/reusable/rack_geometry.py) | `PinionGear`、`Rack`、闭合 X-Z 轮廓、节距/齿顶/齿根、齿中心/齿槽 | Python 标准库 |
+| [rack_motion.py](../experiments/MechanicalRackPinion01/reusable/rack_motion.py) | `standard_rack_pinion`、中心高度、`x=rθ`、`v=rω`、一圈/周期采样 | Python 标准库 |
+| [rack_validation.py](../experiments/MechanicalRackPinion01/reusable/rack_validation.py) | 中心高度、齿距、位移/速度误差、自交、初始相位、36 相位局部重叠筛查 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalRackPinion01/reusable/examples/minimal_example.py) | 齿条生成 → 运动 → 接触/相位检查最小示例，含 B 组参数 | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalRackPinion01/reusable/README.md) | 输入参数、单位、返回结构、独立/Blender 调用、限制 | — |
+
+### 10.3 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalRackPinion01/validation/VALIDATION_REPORT.md) | A/B/C 三组参数、中心高度、齿距、位移/速度、自交、局部重叠、96 帧实测 |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalRackPinion01/validation/KNOWN_LIMITATIONS.md) | 无真实接触、零侧隙、无导轨/负载/摩擦、齿根近似、有限齿条等边界 |
+| [source_metrics.json](../experiments/MechanicalRackPinion01/validation/source_metrics.json) | A/B/C 关键参数、Blender 实测、视频元数据 |
+| [test_results.txt](../experiments/MechanicalRackPinion01/validation/test_results.txt) | `23 PASS, 0 FAIL` 实际记录 |
+| [rack_validation_results.json](../experiments/MechanicalRackPinion01/validation/rack_validation_results.json) | 完整结构化测试结果 |
+| [blender_motion.csv](../experiments/MechanicalRackPinion01/validation/blender_motion.csv) | 96 帧齿轮转角/齿条位移实测 |
+| [MechanicalRackPinion01_4s.mp4](../experiments/MechanicalRackPinion01/renders/MechanicalRackPinion01_4s.mp4) | 4 s、1280×720、24 fps、96 帧正反向样片 |
+
+### 10.4 检索词
+
+- 齿轮齿条 / Rack and Pinion
+- 齿条节线 / Rack Pitch Line
+- 齿距 / Circular Pitch `p=πm`
+- 齿轮分度圆 / Pinion Pitch Circle
+- 旋转—直线转换 / Rotary-to-Linear
+- 齿条位移 / Rack Displacement
+- 齿条速度 / Rack Velocity
+- 齿条齿槽相位 / Rack Gap Phase
+- 齿轮齿条自交/局部重叠 / Rack-Pinion Self-Intersection·Local Overlap
+- 正向/反向齿条 / Forward-Reverse Rack
+
+### 10.5 历史实验关联
+
+| 实验 | 关联 | 可组合方式 |
+|------|------|------------|
+| [MechanicalGearPair01](../experiments/MechanicalGearPair01/README.md) | 旋转—旋转传动；齿轮几何/渐开线同源 | 齿轮副减速 + 末级齿轮齿条：先定传动比，再把末级齿轮转角送入 `x=rθ`；两套模块分别验证 |
+| [MechanicalSliderCrank01](../experiments/MechanicalSliderCrank01/README.md) | 同为旋转—直线转换，但曲柄滑块是非线性闭环 | 保留两个独立模块：齿条用于线性行程/长行程，曲柄滑块用于往复/死点；不可混成同一模块 |
+| [MechanicalCamFollower01](../experiments/MechanicalCamFollower01/README.md) | 轮廓驱动往复；滚子/接触几何 | 凸轮做周期升程，齿条做直线输出；传动链需分别检查相位和行程 |
+| [MechanicalHingePiston01](../experiments/MechanicalHingePiston01/README.md) | 直线导轨、铰接/活塞 | 齿条输出接导轨/活塞；导轨间隙和支撑需另做 |
+| [MechanicalFourBar01](../experiments/MechanicalFourBar01/README.md) | 多构件平面闭环 | 齿轮齿条可作为四杆输入/输出级；闭环和干涉另做 |
+| [MechanicalMotion01](../experiments/MechanicalMotion01/README.md) | 时间基准、确定性采样 | 用其 24 fps/96 帧规范约束齿条样片 |
+
+### 10.6 Agent 调用说明
+
+1. 任务涉及齿轮齿条、齿条行程、旋转—直线、长行程直线输出、齿条相位/齿距时，先读本节与 `MECH-RACK-K1/K2/K3`。
+2. 需要齿条/齿轮轮廓时，优先调用 `reusable/rack_geometry.py`；需要位移/速度时调用 `rack_motion.py`；不要复制整个 `scripts/build_rack_pinion.py`。
+3. 新任务的模数、齿数、齿条长度若不同，先跑 `python experiments/MechanicalRackPinion01/validation/run_rack_tests.py`，再改参数；齿条长度会被吸附到偶数齿距，不能假设任意长度/任意相位仍正确。
+4. 本实验只支持“标准 20°、直齿条、外啮合、齿轮在齿条上方、零侧隙”的简化条件；其他布置必须重新推导方向与相位。
+5. 齿条与曲柄滑块都能旋转—直线，但约束/位移关系不同：**不得合并模块，也不得把 `x=rθ` 当成曲柄滑块公式**。
+6. 只能把本轮结论用于运动学、几何筛查、教学演示和动画几何驱动；真实接触、重合度、导轨间隙、侧隙、负载/摩擦、强度、制造公差必须另做工程验证（见 `GAP-016`）。

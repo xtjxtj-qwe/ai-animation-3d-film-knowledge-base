@@ -1,0 +1,74 @@
+{
+  "experiment": "MechanicalRackPinion01",
+  "branch": "learning/mechanical-rack-pinion-01",
+  "generated_on": "2026-12-14",
+  "cases": {
+    "A": {
+      "module_m": 0.02,
+      "pinion_teeth": 20,
+      "pitch_radius_m": 0.2,
+      "pitch_m": 0.06283185307179587,
+      "rack_length_m": 1.2566370614359172,
+      "rack_tooth_count": 20,
+      "center_height_error_m": 0.0,
+      "tip_width_m": 0.01685711716524984,
+      "root_width_m": 0.049614438249208054,
+      "self_intersections": {"pinion": 0, "rack": 0},
+      "interference_steps": 36,
+      "max_local_overlap_points": 0,
+      "phase_errors": {"pinion_tooth_at_minus_z_error_deg": 0.0, "rack_gap_at_x_zero_error_m": 0.0}
+    },
+    "B": {
+      "module_m": 0.03,
+      "pinion_teeth": 18,
+      "pitch_radius_m": 0.27,
+      "pitch_m": 0.09424777960769379,
+      "rack_length_m": 1.1309733552923253,
+      "rack_tooth_count": 12,
+      "center_height_error_m": 0.0,
+      "tip_width_m": 0.025285675747874756,
+      "root_width_m": 0.07442165737381207,
+      "self_intersections": {"pinion": 0, "rack": 0},
+      "interference_steps": 36,
+      "max_local_overlap_points": 0
+    },
+    "C": {
+      "module_m": 0.025,
+      "pinion_teeth": 24,
+      "pitch_radius_m": 0.30000000000000004,
+      "pitch_m": 0.07853981633974483,
+      "rack_length_m": 1.5707963267948966,
+      "rack_tooth_count": 20,
+      "center_height_error_m": 0.0,
+      "tip_width_m": 0.021071396456562298,
+      "root_width_m": 0.06201804781151006,
+      "self_intersections": {"pinion": 0, "rack": 0},
+      "interference_steps": 36,
+      "max_local_overlap_points": 0
+    }
+  },
+  "blender_measured": {
+    "frames": 96,
+    "duration_s": 4.0,
+    "fps": 24,
+    "pinion_angle_error_deg": 3.286e-06,
+    "rack_x_error_m": 1.370e-08,
+    "x_at_frame_25_m": 0.3141592741012573,
+    "x_at_frame_73_m": -0.3141592741012573
+  },
+  "artifacts": {
+    "video": "renders/MechanicalRackPinion01_4s.mp4",
+    "video_width": 1280,
+    "video_height": 720,
+    "video_duration_s": 4.0,
+    "video_frames": 96,
+    "stills": [
+      "renders/stills/rack_f001.png",
+      "renders/stills/rack_f025.png",
+      "renders/stills/rack_f049.png",
+      "renders/stills/rack_f073.png",
+      "renders/stills/rack_f096.png"
+    ],
+    "blend": "blend/MechanicalRackPinion01.blend"
+  }
+}
