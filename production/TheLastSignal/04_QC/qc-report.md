@@ -9,7 +9,7 @@
 
 | 证据文件 | 内容 |
 |---|---|
-| `04_QC/qc-threshold-report.json` | 24/24 PASSED（`validate_qc.mjs --project THE_LAST_SIGNAL --profile 04_QC/profile.json`） |
+| `04_QC/qc-threshold-report.json` | 24/24 PASSED（`validate_qc.mjs --project THE_LAST_SIGNAL --profile 04_QC/profile.json --report 04_QC/qc-threshold-report.json`）；文件内 `generated = 2026-12-13T11:39Z`，**晚于成片渲染完成时间**，可据此核对它绑的是本版帧 |
 | `04_QC/media-qc.json` | 12/12 PASS（ffprobe + ffmpeg 实测） |
 | `02_Render/determinism/determinism.json` | f600 / f1500 两个独立浏览器实例，解码后 rgb24 像素 sha256 完全一致（各 6,220,800 字节），`DETERMINISTIC` |
 | `02_Render/metrics.json` | 1800 条逐帧指标，帧号 0–1799 连续唯一，`consoleErrors: []`，`render.sourceSha256 = 5bb980ce6606afeb` |
@@ -66,6 +66,7 @@
 - **报告里 S10 的占比区间 0.5077–0.5464 是旧构建的数字**，没有跟着重算。归档的 `metrics-e.json` 与本次同源重算都是 **0.5300–0.5901**。已在上一版报告里写错、本版改正——这类"数字没重算"正是审核最该抓的东西。
 - **分镜表三行机位数字滞后于代码**（S05 z-5.2 vs 代码 z-4.42；S07 20.80→21.20 vs 代码 20.65→20.95；S10 2.15→2.50/15.4→15.0 vs 代码 2.10→2.42/16.00→15.60）。已按代码与实测改正。
 - **核心球在同一镜头内变色**：把缩略图联系表拼出来后才发现 S07 的 f1080 是橙球、f1170 是青球。查 shader 是 `col = mix(cold, warm, 0.12 + 0.78*uPulse)`，而脉冲周期只有 36 帧——**色相被动画参数牵着走**，等于每 1.5 秒给道具换一次材质。四轮审核都没抓到（单帧截图看不出来，必须同镜首/中/末帧横比）。现色相固定为暖琥珀、脉冲只驱动亮度与菲涅尔边缘；同时删掉按脉冲做的顶点位移（Icosahedron 三角形轮廓被位移成锯齿）与 34 频等宽波纹（读作"条纹塑料球"）。
+- **`04_QC/qc-threshold-report.json` 曾经是 16:09 那一版的**（交付前自查发现）：它的 `generated` 是 `08:09Z`，而最终成片 17:48–18:55 才渲染完。也就是说 `aedd9da` 里提交的"24/24"是给**中间构建**签的合格证。用 `--report` 指向同一路径重算后，三处判定值确实变了：S02 右侧死区 `14.29 → 13.75`、一项占比 `0.0071 → 0.0055`、全片亮度 `p5/p95 34.4/80.6 → 36.5/77.5`。现在该文件的 `generated` 是 `11:39Z`（晚于成片），**读者可据此核对它绑的是哪一批帧**。同一病已第三次复发（帧层 #16、任务书层 #19、证据文件层 #21），详见 `self_assessment_and_errors.md`。
 
 ## 声明的画面改动（本轮唯一一处）
 

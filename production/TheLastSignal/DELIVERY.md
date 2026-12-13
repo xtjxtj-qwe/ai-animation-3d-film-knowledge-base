@@ -12,14 +12,14 @@
 | 渲染配置 | `scripts/render.mjs`（含源码指纹）+ `04_QC/profile.json` + `PRODUCTION_LOG.md` §2 | 已交付 |
 | 音频 | `02_Render/audio/soundtrack.wav` + `audio_manifest.json`（每事件实测 onset/RMS） | 已交付 |
 | 镜头预览 | `02_Render/contact-sheet-v8.png`（20 帧联系表）；单帧见 `02_Render/frames/` | 已交付 |
-| 最终 QC 报告 | `04_QC/qc-report.md` + `qc-threshold-report.json`（24/24）+ `media-qc.json`（12/12）+ `determinism/determinism.json`（DETERMINISTIC） | 已交付 |
+| 最终 QC 报告 | `04_QC/qc-report.md` + `qc-threshold-report.json`（24/24，`generated 11:39Z` 晚于成片）+ `media-qc.json`（12/12）+ `determinism/determinism.json`（DETERMINISTIC） | 已交付 |
 | 12 维度独立评估表（含帧证据） | `04_QC/independent_review_v5.md`（**权威版本：247 行**；`d9941a0` 里提交的是中间稿，见文末"盲审前提"） | **3.1/10，未通过** |
 | 三个最成功 / 三个最失败镜头 | 同上 §5 §6 | 见该文件 |
 | 五条最优先改进 | 同上 §7 | 见该文件 |
 | 哪些知识库规范起了作用 | `00_PreProduction/08_Knowledge_Application_Matrix.md`（每条含"改了哪个决策 + 证据"） | 已交付 |
 | 哪些问题知识库没解决 | `04_QC/GAP_LIST.md`（26 条，含本片真实踩坑） | 已交付 |
-| Agent 自己的制作错误 | `04_QC/self_assessment_and_errors.md`（18 条） | 已交付 |
-| 返工日志 | `PRODUCTION_LOG.md` §3（#1–#68，每轮附自测数据与"不做"清单） | 已交付 |
+| Agent 自己的制作错误 | `04_QC/self_assessment_and_errors.md`（21 条） | 已交付 |
+| 返工日志 | `PRODUCTION_LOG.md` §3（#1–#73，每轮附自测数据与"不做"清单） | 已交付 |
 | 前期文档 | `00_PreProduction/01–09` + `visual/` SVG 图纸 | 已交付 |
 | 分镜表 | `00_PreProduction/05_Shot_List_and_Camera_Plan.md`（V2 原案 + V3/V5 执行版 + 本版改正） | 已交付 |
 | 设计文档 | `00_PreProduction/03_Visual_Style_and_Color.md`、`04_World_Character_Environment.md`、`06_Lighting_and_Sound_Plan.md` | 已交付 |
