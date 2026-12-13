@@ -25,8 +25,8 @@
 | 成片 | `03_Post/THE_LAST_SIGNAL.mp4`（1920×1080 / 24fps / 1800 帧 / 75.000s / H.264 + AAC 48kHz stereo） |
 | 帧序列 | `02_Render/frames/frame-0000.png … frame-1799.png`（**本轮由同一个进程、同一份源码一次渲染完成**） |
 | 逐帧指标 | `02_Render/metrics.json`（1800 条，`render.sourceSha256` = 源码指纹） |
-| 源码指纹 | 4 个页面实际加载文件（`index.html` / `film.js` / `ease.js` / `signal.js`）逐文件 sha256 再合成，前 16 位 `63bf8fbedeb1b47c` |
-| 本版成片 md5 | `6dc6d2adcef9340591b52bac02b7b224`（28,700,074 字节）——**请自己重算核对** |
+| 源码指纹 | 4 个页面实际加载文件（`index.html` / `film.js` / `ease.js` / `signal.js`）逐文件 sha256 再合成，前 16 位 `5bb980ce6606afeb` |
+| 本版成片 md5 | `06b2d0274c4f2722d1ee18a0234f9abb`（28,350,878 字节）——**请自己重算核对** |
 | 音频 | `02_Render/audio/soundtrack.wav` + `audio_manifest.json`（每事件 `measured_onset_peak_dbfs` / `measured_rms_dbfs` / `contact_vs_door_db`） |
 | 源码 | `01_Production/src/film.js`（唯一时间输入 `frame`，全部状态为纯函数） |
 | 上一构建 | md5 `8e561f87…c392`（`_v4.md` 审的就是它） |
