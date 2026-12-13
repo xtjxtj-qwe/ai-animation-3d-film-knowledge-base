@@ -51,6 +51,7 @@
 | C | 3-4-5 与简谐运动，升程/停歇/回程及端点 | PASS |
 | D | 生成工作轮廓后的滚子接触距离 | PASS |
 | E | 绝对路径、`bpy`、未声明依赖扫描 | PASS |
+| F | 压力角 `0°–90°` 接口与负点积边界 | PASS |
 
 完整输出见 [`test_results.txt`](./test_results.txt)。
 
@@ -143,6 +144,7 @@
 [PASS] C 运动规律 harmonic: s_ok=True, phase_ok=True, start_a=19.739209, boundary_a_jump=19.739209
 [PASS] D 接触验证: samples=721, max_penetration=1.696e-08, max_separation=2.220e-16, max_pressure=28.475819, profile_vs_csv=0.000e+00
 [PASS] E 模块依赖: files=5, problems=none
+[PASS] F 压力角边界: dot(-1/0/+1)=0/90/0, max_profile=28.477222685, range_0_90=True, contact_max=28.475819
 RESULT=PASS
 ```
 

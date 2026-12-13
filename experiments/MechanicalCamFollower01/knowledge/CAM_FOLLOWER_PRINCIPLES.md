@@ -97,10 +97,10 @@ C(\theta)=P(\theta)-R_r\,n(\theta)
 压力角 `α` 定义为接触法向与从动件运动方向之间的夹角。对于直动从动件，运动方向为 `(sin θ, cos θ)`，因此：
 
 \[
-\alpha(\theta)=\arccos\left(n(\theta)\cdot(\sin\theta,\cos\theta)\right)
+\alpha(\theta)=\arccos\left(\left|n(\theta)\cdot(\sin\theta,\cos\theta)\right|\right)
 \]
 
-本实验采用**无符号锐角**，范围 `0°–90°`。它回答“法向推力偏离从动件运动方向多少”，但不能区分偏向哪一侧。
+本实验采用**无符号锐角**，范围 `0°–90°`。实现统一使用 `acos(abs(dot))`，因此即使点积为负也不会返回 `90°–180°` 的钝角；代价是不能区分偏向哪一侧。它回答“法向推力偏离从动件运动方向多少”。
 
 工程意义：
 

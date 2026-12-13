@@ -174,6 +174,8 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 | [minimal_example.py](../experiments/MechanicalCamFollower01/reusable/examples/minimal_example.py) | 运动 → 轮廓 → 接触验证的最小独立示例 | 无 Blender |
 | [reusable/README.md](../experiments/MechanicalCamFollower01/reusable/README.md) | 输入单位、返回结构、独立/Blender 调用方式、限制 | — |
 
+> 压力角接口已统一为 `0°–90°` 无符号锐角（`acos(abs(dot))`），边界测试见 `validation/test_results.txt` 的 Test F。
+
 ### 8.3 验证资产
 
 | 文件 | 用途 |
@@ -181,7 +183,8 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 | [VALIDATION_REPORT.md](../experiments/MechanicalCamFollower01/validation/VALIDATION_REPORT.md) | 验证目标、方法、参数、实际结果、误差、成功/失败条件 |
 | [KNOWN_LIMITATIONS.md](../experiments/MechanicalCamFollower01/validation/KNOWN_LIMITATIONS.md) | 滚子自转、预设驱动、弹簧/接触力/摩擦/惯性、无符号压力角、离散采样、制造边界 |
 | [source_metrics.json](../experiments/MechanicalCamFollower01/validation/source_metrics.json) | 从原始 CSV/JSON 重读的指标与 SHA-256 证据 |
-| [test_results.txt](../experiments/MechanicalCamFollower01/validation/test_results.txt) | A–E 测试的实际运行记录 |
+| [PRESSURE_ANGLE_FIX.md](../experiments/MechanicalCamFollower01/validation/PRESSURE_ANGLE_FIX.md) | 压力角接口修正、负点积边界与回归证据 |
+| [test_results.txt](../experiments/MechanicalCamFollower01/validation/test_results.txt) | A–F 测试的实际运行记录 |
 
 ### 8.4 检索词
 

@@ -17,6 +17,15 @@
 
 ---
 
+## 2026-12-14（MechanicalCamFollower01 · 压力角接口修正）
+- 变更类型：接口修正（无领域条目状态变更）
+- 涉及条目：实验资产 `MECH-CAM-001`；`reusable/cam_profile.py`、`reusable/cam_validation.py`
+- 知识来源：本轮接口审查与 `docs/pressure_angle_analysis.csv` 回归
+- 变更内容：统一压力角为 `acos(abs(dot))` 的 `0°–90°` 无符号锐角；新增 `unsigned_acute_pressure_angle_deg`；增加点积 `-1/-0.5/0/+0.5/+1` 边界测试；更新接口文档与测试记录。
+- 验证方式：Test A–F 实际运行，Test F PASS；A 组解析最大压力角保持 `28.4772226848801°`；原始 CSV/Blend/视频未改
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS 仅原实验
+- 实际项目验证：是（`experiments/MechanicalCamFollower01/validation/test_results.txt`）
+
 ## 2026-12-14（机械实验资产归档 · MechanicalCamFollower01）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：无（实验资产 `MECH-CAM-001`，不占 30 条计数）；关联 TA-001、QC-001、QC-002 但不改其状态

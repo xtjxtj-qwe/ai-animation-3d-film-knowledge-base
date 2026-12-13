@@ -6,7 +6,11 @@ directory to ``sys.path`` and call the same functions.
 """
 
 from .cam_motion import CamMotion, MotionSample, PhaseConfig
-from .cam_profile import CamProfile, CamProfileSample
+from .cam_profile import (
+    CamProfile,
+    CamProfileSample,
+    unsigned_acute_pressure_angle_deg,
+)
 from .cam_validation import ContactReport, ContactSample, validate_contact
 
 __all__ = [
@@ -15,6 +19,7 @@ __all__ = [
     "PhaseConfig",
     "CamProfile",
     "CamProfileSample",
+    "unsigned_acute_pressure_angle_deg",
     "ContactReport",
     "ContactSample",
     "validate_contact",

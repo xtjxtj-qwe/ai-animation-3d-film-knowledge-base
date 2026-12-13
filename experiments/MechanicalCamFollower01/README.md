@@ -157,6 +157,7 @@ python scripts\verify_delivery.py
 - [reusable/README.md](reusable/README.md) 与 `reusable/cam_motion.py`、`cam_profile.py`、`cam_validation.py`
 - [reusable/examples/minimal_example.py](reusable/examples/minimal_example.py)
 - [validation/VALIDATION_REPORT.md](validation/VALIDATION_REPORT.md) 与 [validation/KNOWN_LIMITATIONS.md](validation/KNOWN_LIMITATIONS.md)
-- [validation/test_results.txt](validation/test_results.txt)（A–E 实际测试记录）
+- [validation/PRESSURE_ANGLE_FIX.md](validation/PRESSURE_ANGLE_FIX.md)（压力角接口修正记录）
+- [validation/test_results.txt](validation/test_results.txt)（A–F 实际测试记录）
 
 总索引中的机械实验资产入口见 `00_Overview/INDEX.md` 第 8 节。

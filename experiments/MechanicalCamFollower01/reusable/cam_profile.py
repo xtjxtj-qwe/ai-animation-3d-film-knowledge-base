@@ -32,6 +32,19 @@ except ImportError:  # direct import from the reusable directory
 Point2D = Tuple[float, float]
 
 
+def unsigned_acute_pressure_angle_deg(dot: float) -> float:
+    """Return the unsigned acute angle between two unoriented lines, in degrees.
+
+    The public contract of this module is ``0 <= angle <= 90``.  A raw
+    ``acos(dot)`` can return a 90-180 degree obtuse angle when the normal
+    points against the follower direction; using ``abs(dot)`` keeps the
+    documented unsigned-acute convention.  This intentionally does not
+    encode which side the normal leans toward.
+    """
+    value = min(1.0, abs(float(dot)))
+    return math.degrees(math.acos(value))
+
+
 @dataclass(frozen=True)
 class CamProfileSample:
     """One sampled point on the pitch curve and working profile."""
@@ -111,8 +124,8 @@ class CamProfile:
 
         follower_x = math.sin(t)
         follower_z = math.cos(t)
-        dot = max(-1.0, min(1.0, nx * follower_x + nz * follower_z))
-        pressure_deg = math.degrees(math.acos(dot))
+        dot = nx * follower_x + nz * follower_z
+        pressure_deg = unsigned_acute_pressure_angle_deg(dot)
 
         return CamProfileSample(
             theta_deg=m.theta_deg,

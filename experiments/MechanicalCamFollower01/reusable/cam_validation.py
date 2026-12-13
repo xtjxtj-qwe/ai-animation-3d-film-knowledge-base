@@ -20,9 +20,9 @@ from dataclasses import dataclass
 from typing import List, Sequence, Tuple
 
 try:  # package import
-    from .cam_profile import CamProfile, Point2D
+    from .cam_profile import CamProfile, Point2D, unsigned_acute_pressure_angle_deg
 except ImportError:  # direct import from the reusable directory
-    from cam_profile import CamProfile, Point2D
+    from cam_profile import CamProfile, Point2D, unsigned_acute_pressure_angle_deg
 
 
 @dataclass(frozen=True)
@@ -148,7 +148,7 @@ def validate_contact(
             follower_dot = (ex / normal_length) * math.sin(t) + (ez / normal_length) * math.cos(t)
         else:
             follower_dot = 1.0
-        pressure = math.degrees(math.acos(max(-1.0, min(1.0, follower_dot))))
+        pressure = unsigned_acute_pressure_angle_deg(follower_dot)
 
         records.append(ContactSample(
             theta_deg=theta,

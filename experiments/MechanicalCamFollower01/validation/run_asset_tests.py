@@ -32,7 +32,7 @@ TEST_LOG = EXP_ROOT / "validation" / "test_results.txt"
 sys.path.insert(0, str(REUSABLE))
 
 from cam_motion import CamMotion  # noqa: E402
-from cam_profile import CamProfile  # noqa: E402
+from cam_profile import CamProfile, unsigned_acute_pressure_angle_deg  # noqa: E402
 from cam_validation import validate_contact  # noqa: E402
 
 LINES: list[str] = []
@@ -210,6 +210,37 @@ def test_e() -> None:
         record("E 模块依赖", False, f"{type(exc).__name__}: {exc}")
 
 
+def test_f() -> None:
+    try:
+        synthetic = {
+            -1.0: 0.0,
+            -0.5: 60.0,
+            0.0: 90.0,
+            0.5: 60.0,
+            1.0: 0.0,
+        }
+        helper_ok = all(abs(unsigned_acute_pressure_angle_deg(dot) - expected) < 1e-9
+                        for dot, expected in synthetic.items())
+        motion = CamMotion(law="345", lift_m=1.0, omega_rad_s=math.pi)
+        profile = CamProfile(motion, base_radius_m=1.5, roller_radius_m=0.25)
+        samples = profile.samples(1440)
+        range_ok = all(0.0 <= s.pressure_angle_deg <= 90.0 + 1e-12 for s in samples)
+        max_pressure = max(s.pressure_angle_deg for s in samples)
+        snapshot_ok = abs(max_pressure - 28.4772226848801) < 1e-9
+        contact = validate_contact(profile, sample_count=720, profile_samples=1440)
+        contact_range_ok = 0.0 <= contact.max_pressure_angle_deg <= 90.0
+        ok = helper_ok and range_ok and snapshot_ok and contact_range_ok
+        record(
+            "F 压力角边界",
+            ok,
+            f"dot(-1/0/+1)={unsigned_acute_pressure_angle_deg(-1.0):.0f}/"
+            f"{unsigned_acute_pressure_angle_deg(0.0):.0f}/{unsigned_acute_pressure_angle_deg(1.0):.0f}, "
+            f"max_profile={max_pressure:.9f}, range_0_90={range_ok}, contact_max={contact.max_pressure_angle_deg:.6f}",
+        )
+    except Exception as exc:
+        record("F 压力角边界", False, f"{type(exc).__name__}: {exc}")
+
+
 def main() -> int:
     LINES.append("MechanicalCamFollower01 reusable asset tests")
     LINES.append(f"run_at_local={datetime.now().astimezone().isoformat(timespec='seconds')}")
@@ -221,6 +252,7 @@ def main() -> int:
     test_c()
     test_d()
     test_e()
+    test_f()
 
     LINES.append("")
     LINES.append("RESULT=" + ("PASS" if not FAILURES else "FAIL"))
