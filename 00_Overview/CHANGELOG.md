@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalChainDrive01 · 链传动实验）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-CHAIN-001`；关联 `MECH-BELT-001`、`MECH-GEAR-001`、`MECH-PLANET-001`、`MECH-RACK-001`、TA-001、QC-001、QC-002，但不改其状态
+- 知识来源：本轮 `MechanicalChainDrive01` 纯 Python 节圆/切线路径、整数链节、刚性多边形效应、Blender 工程与 96 帧 B 组样片；标准滚子链公式
+- 变更内容：
+  - 新增 `knowledge/CHAIN_PRINCIPLES.md`、`CHAIN_GEOMETRY.md`、`CHAIN_KINEMATICS.md`。
+  - 新增纯 Python `reusable/chain_geometry.py`、`chain_motion.py`、`chain_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`chain_validation_results.json`、`blender_motion.csv`、`blender_metrics.json` 与可复现测试脚本。
+  - 新增 `scripts/build_chain_drive.py`、`scripts/make_chain_stills.py`、`blend/MechanicalChainDrive01_B.blend`、4 s MP4、contact sheet 与关键帧。
+  - 更新 `00_Overview/INDEX.md` 第 14 节、本 CHANGELOG、`GAPS.md`（新增 GAP-020）。
+- 验证方式：A/B 两组 `54 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；A 组 `N=70`、`L=0.889 m`、`C=0.299576 m`；B 组 `N=78`、`L=1.238250 m`、`C=0.401703 m`；B 组 Blender 96 帧链节位置误差 `1.36e-8 m`、朝向误差 `1.12e-5°`；视频 1080×1080 / 24 fps / 4.000 s
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅实验工程与运动学/几何筛查；滚子接触/张力/摩擦/寿命未验证）
+- 分支：`learning/mechanical-chain-drive-01`
+
+---
+
 ## 2026-12-14（MechanicalBeltDrive01 · 带传动实验）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-BELT-001`；关联 `MECH-GEAR-001`、`MECH-PLANET-001`、`MECH-RACK-001`、TA-001、QC-001、QC-002，但不改其状态

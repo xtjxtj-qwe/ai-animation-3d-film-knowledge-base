@@ -1,0 +1,85 @@
+{
+  "experiment": "MechanicalChainDrive01",
+  "branch": "learning/mechanical-chain-drive-01",
+  "generated_at": "2026-12-14",
+  "groups": {
+    "A": {
+      "pitch_m": 0.0127,
+      "z1": 15,
+      "z2": 30,
+      "link_count": 70,
+      "length_m": 0.889,
+      "target_length_m": 0.889,
+      "center_nominal_m": 0.30,
+      "center_fitted_m": 0.29957648547851734,
+      "center_error_m": -0.00042351452148264856,
+      "r1_m": 0.030541813089125232,
+      "r2_m": 0.06074900368276073,
+      "pitch_polygon_side_a_m": 0.0127,
+      "wrap_a_deg": 168.42572133209555,
+      "wrap_b_deg": 191.57427866790445,
+      "ratio": 0.5,
+      "omega_a_rad_s": 6.283185307179586,
+      "omega_b_rad_s": 3.1415926535897927,
+      "v_avg_m_s": 0.1905,
+      "polygon": {
+        "v_max_m_s": 0.19189987125621683,
+        "v_min_m_s": 0.18770639865039468,
+        "v_avg_numeric_m_s": 0.19050000268655642,
+        "v_avg_theory_m_s": 0.1905,
+        "avg_error_m_s": 2.6865564217715132e-09,
+        "max_over_avg": 1.0073484055444453,
+        "min_over_avg": 0.9853354259863237
+      }
+    },
+    "B": {
+      "pitch_m": 0.015875,
+      "z1": 18,
+      "z2": 36,
+      "link_count": 78,
+      "length_m": 1.23825,
+      "target_length_m": 1.23825,
+      "center_nominal_m": 0.40,
+      "center_fitted_m": 0.40170301099409966,
+      "center_error_m": 0.0017030109940996407,
+      "r1_m": 0.045710240709952596,
+      "r2_m": 0.09107259888750449,
+      "pitch_polygon_side_a_m": 0.015875,
+      "wrap_a_deg": 167.03207358989303,
+      "wrap_b_deg": 192.96792641010697,
+      "ratio": 0.5,
+      "omega_a_rad_s": 6.283185307179586,
+      "omega_b_rad_s": 3.141592653589793,
+      "v_avg_m_s": 0.28575,
+      "polygon": {
+        "v_max_m_s": 0.28720591281641633,
+        "v_min_m_s": 0.2828426096525551,
+        "v_avg_numeric_m_s": 0.2857500027984963,
+        "v_avg_theory_m_s": 0.28575,
+        "avg_error_m_s": 2.7984963235638816e-09,
+        "max_over_avg": 1.0050950579752103,
+        "min_over_avg": 0.9898254056082417
+      }
+    }
+  },
+  "tests": {"pass": 54, "fail": 0},
+  "blender": {
+    "variant": "B",
+    "resolution": [1080, 1080],
+    "fps": 24,
+    "frame_start": 1,
+    "frame_end": 96,
+    "frame_count": 96,
+    "duration_s": 4.0,
+    "max_link_position_error_m": 1.3588637023931823e-08,
+    "max_link_angle_error_deg": 1.1233595067852126e-05,
+    "sprocket_A_end_deg": 1424.9999611070623,
+    "sprocket_B_end_deg": 712.4999805535311,
+    "video": "renders/MechanicalChainDrive01_B_4s.mp4"
+  },
+  "notes": [
+    "Chain path uses pitch-circle arcs plus common tangents; the sprocket pitch polygon is modelled separately.",
+    "Center distance is fitted so the exact path length equals an even integer number of pitches.",
+    "Polygon effect is a rigid kinematic model v=omega*R*cos(phi), not roller contact dynamics."
+  ]
+}

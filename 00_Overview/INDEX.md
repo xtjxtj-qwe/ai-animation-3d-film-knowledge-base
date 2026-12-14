@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-belt-drive-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`，齿轮齿条在 `learning/mechanical-rack-pinion-01`，接口加固在 `learning/mechanical-transmission-api-guard-01`，行星齿轮在 `learning/mechanical-planetary-gear-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-chain-drive-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`，齿轮齿条在 `learning/mechanical-rack-pinion-01`，接口加固在 `learning/mechanical-transmission-api-guard-01`，行星齿轮在 `learning/mechanical-planetary-gear-01`，带传动在 `learning/mechanical-belt-drive-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -54,6 +54,11 @@
 | 带传动运动学 | [BELT_KINEMATICS.md](../experiments/MechanicalBeltDrive01/knowledge/BELT_KINEMATICS.md) | `ω2/ω1=±R1/R2`、方向、带速、标记路径、4 s 实测 |
 | 带传动可复用代码 | [reusable/README.md](../experiments/MechanicalBeltDrive01/reusable/README.md) | `belt_geometry.py`、`belt_motion.py`、`belt_validation.py` |
 | 带传动验证与边界 | [VALIDATION_REPORT.md](../experiments/MechanicalBeltDrive01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalBeltDrive01/validation/KNOWN_LIMITATIONS.md) | A/B、66 项测试、两条 4 s 样片、标记误差、柔性/打滑 GAP |
+| 链传动原理 | [CHAIN_PRINCIPLES.md](../experiments/MechanicalChainDrive01/knowledge/CHAIN_PRINCIPLES.md) | 链/带差别、节距、链轮齿数、啮合、多边形效应、错误清单 |
+| 链轮与链条几何 | [CHAIN_GEOMETRY.md](../experiments/MechanicalChainDrive01/knowledge/CHAIN_GEOMETRY.md) | `R=p/(2sin(π/z))`、节圆多边形、整数链节、中心距反求、A/B 数值 |
+| 链传动运动学 | [CHAIN_KINEMATICS.md](../experiments/MechanicalChainDrive01/knowledge/CHAIN_KINEMATICS.md) | `ω2/ω1=z1/z2`、`v=pzω/(2π)`、`v=ωRcosφ`、瞬时/平均速度 |
+| 链传动可复用代码 | [reusable/README.md](../experiments/MechanicalChainDrive01/reusable/README.md) | `chain_geometry.py`、`chain_motion.py`、`chain_validation.py` |
+| 链传动验证与边界 | [VALIDATION_REPORT.md](../experiments/MechanicalChainDrive01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalChainDrive01/validation/KNOWN_LIMITATIONS.md) | A/B、54 项测试、96 帧 B 组样片、接触/张力 GAP |
 
 > 机械实验资产是**独立实验资产**，不占下方 30 条领域知识条目的计数。入口与检索规则的完整说明见第 8–10 节。
 
@@ -576,7 +581,7 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 | [MechanicalGearPair01](../experiments/MechanicalGearPair01/README.md) | 旋转—旋转传动 | 齿轮副减速 + 带传动二级；两套传动比分别计算，不能混用齿轮的 `z2/z1` 与带轮的 `R1/R2` |
 | [MechanicalPlanetaryGear01](../experiments/MechanicalPlanetaryGear01/README.md) | 行星减速/差速 | 行星架输出可驱动带轮；带传动只承受运动学输入，真实负载另做 |
 | [MechanicalRackPinion01](../experiments/MechanicalRackPinion01/README.md) | 旋转—直线 | 带传动输出可接齿轮齿条；两种转换公式分别验证 |
-| `MechanicalChainDrive01`（本轮任务 4） | 带/链对比 | 带传动靠摩擦、可有打滑；链传动靠啮合、有多边形效应；不能合并模块 |
+| [MechanicalChainDrive01](../experiments/MechanicalChainDrive01/README.md) | 带/链对比 | 带传动靠摩擦、可有打滑；链传动靠啮合、有多边形效应；不能合并模块 |
 | [MechanicalCamFollower01](../experiments/MechanicalCamFollower01/README.md) | 轮廓驱动 | 带轮输出可驱动凸轮；相位和张力另做 |
 | [MechanicalSliderCrank01](../experiments/MechanicalSliderCrank01/README.md) | 旋转—直线 | 带传动作为输入级，曲柄滑块作为末级；两者公式独立 |
 
@@ -588,5 +593,95 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 4. 本实验只支持两轮、同平面、刚性中心线、无滑动；带厚、弹性、初张力、打滑、摩擦、张紧轮、功率、寿命必须另做。
 5. 带体是静态网格，20 个标记沿路径运动；这不是柔性带仿真。需要带体纹理连续运动时另做 UV/纹理。
 6. 不能把 `ω2/ω1=±R1/R2` 当作真实负载下的效率或打滑结论；它只是理想无滑动运动学。
+
+---
+
+## 14. MechanicalChainDrive01 链传动实验资产
+
+> 资产 ID：`MECH-CHAIN-001`
+> 实验目录：[experiments/MechanicalChainDrive01](../experiments/MechanicalChainDrive01/)
+> 实验分支：`learning/mechanical-chain-drive-01`
+> 状态：实验验证（E2，范围仅限两链轮、同平面、刚性中心线、整数链节）
+
+### 14.1 结论
+
+- 链轮节圆 `R=p/(2sin(π/z))`；节圆多边形边长严格等于链节距 p。
+- 开口链两轮**同向**：`ω2=+ω1 z1/z2`；A/B 两组均为 `i=0.5`。
+- 平均链条速度 `v_avg=p z ω/(2π)`；A 组 `0.1905 m/s`，B 组 `0.28575 m/s`。
+- 多边形效应采用刚性模型 `v(φ)=ωR cosφ`，`φ∈[-π/z,+π/z]`；一个齿距内平均严格回到 `p z ω/(2π)`。
+- 链条路径由节圆弧 + 公切线构成，链节数取偶数整数；反求中心距使精确路径长度等于 `N p`：
+  - A 组 `p=0.0127, z1=15, z2=30, N=70, C=0.299576 m`，标称 `0.300 m`，误差 `-0.424 mm`；
+  - B 组 `p=0.015875, z1=18, z2=36, N=78, C=0.401703 m`，标称 `0.400 m`，误差 `+1.703 mm`。
+- 自动测试 `54 PASS, 0 FAIL`。
+- Blender B 组样片 1080×1080、24 fps、96 帧、4.000 s；链节位置最大误差 `1.36e-8 m`，朝向误差 `1.12e-5°`；主动轮末帧 `1425°`，从动轮 `712.5°`。
+
+### 14.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-CHAIN-K1` | [CHAIN_PRINCIPLES.md](../experiments/MechanicalChainDrive01/knowledge/CHAIN_PRINCIPLES.md) | 链/带差别、节距、链轮、啮合、多边形效应、适用条件、错误清单 |
+| `MECH-CHAIN-K2` | [CHAIN_GEOMETRY.md](../experiments/MechanicalChainDrive01/knowledge/CHAIN_GEOMETRY.md) | 节圆公式、节圆多边形、开口链切线/包角、整数链节、中心距反求 |
+| `MECH-CHAIN-K3` | [CHAIN_KINEMATICS.md](../experiments/MechanicalChainDrive01/knowledge/CHAIN_KINEMATICS.md) | 传动比、同向、平均速度推导、`v=ωRcosφ`、A/B 数值、边界 |
+
+### 14.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [chain_geometry.py](../experiments/MechanicalChainDrive01/reusable/chain_geometry.py) | `pitch_radius`、`Sprocket`、`make_chain_path`、整数链节、切线路径、多边形瞬时速度 | Python 标准库 |
+| [chain_motion.py](../experiments/MechanicalChainDrive01/reusable/chain_motion.py) | `ChainDrive`、同向传动比、平均链速、链节采样、瞬时速度 | Python 标准库 |
+| [chain_validation.py](../experiments/MechanicalChainDrive01/reusable/chain_validation.py) | 节圆、节圆多边形、长度/闭合、链节间距、中心距、传动比、多边形极值/平均 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalChainDrive01/reusable/examples/minimal_example.py) | A 组最小调用，实际运行 `MINIMAL_EXAMPLE_OK` | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalChainDrive01/reusable/README.md) | 参数、单位、调用、边界 | — |
+
+### 14.4 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalChainDrive01/validation/VALIDATION_REPORT.md) | A/B 参数、54 项测试、多边形效应、Blender B 组实测 |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalChainDrive01/validation/KNOWN_LIMITATIONS.md) | 无滚子接触/张力/摩擦/寿命；齿形与路径近似 |
+| [chain_validation_results.json](../experiments/MechanicalChainDrive01/validation/chain_validation_results.json) | 完整结构化结果 |
+| [test_results.txt](../experiments/MechanicalChainDrive01/validation/test_results.txt) | `54 PASS, 0 FAIL` 实际记录 |
+| [blender_motion.csv](../experiments/MechanicalChainDrive01/validation/blender_motion.csv) | 5 帧 × 8 链节位置 + 两轮角度 |
+| [blender_metrics.json](../experiments/MechanicalChainDrive01/validation/blender_metrics.json) | 链节/链轮误差汇总 |
+| [source_metrics.json](../experiments/MechanicalChainDrive01/validation/source_metrics.json) | 参数、测试、样片元数据、证据等级 |
+| [MechanicalChainDrive01_B_4s.mp4](../experiments/MechanicalChainDrive01/renders/MechanicalChainDrive01_B_4s.mp4) | B 组 4 s 链传动样片 |
+| [chain_B_contact_sheet.png](../experiments/MechanicalChainDrive01/renders/chain_B_contact_sheet.png) | 5 帧接触表 |
+
+### 14.5 检索词
+
+- 链传动 / Chain Drive
+- 链轮 / Sprocket
+- 链条 / Roller Chain
+- 节距 / Chain Pitch
+- 节圆 / Pitch Circle
+- 多边形效应 / Polygon Effect / Chordal Action
+- 整数链节 / Integer Link Count
+- `R=p/(2sin(π/z))`
+- `v=pzω/(2π)`
+- `v=ωRcosφ`
+- 同向传动 / Same-direction Drive
+- 链节 / Chain Link
+
+### 14.6 历史实验关联
+
+| 实验 | 关联 | 可组合方式 |
+|------|------|------------|
+| [MechanicalBeltDrive01](../experiments/MechanicalBeltDrive01/README.md) | 带/链对比 | 带靠摩擦、可打滑；链靠啮合、有多边形效应；几何/运动学模块不能合并 |
+| [MechanicalGearPair01](../experiments/MechanicalGearPair01/README.md) | 旋转—旋转 | 齿轮副可作为链传动前级；齿轮用模数/齿数，链轮用节距/齿数，公式不可互换 |
+| [MechanicalPlanetaryGear01](../experiments/MechanicalPlanetaryGear01/README.md) | 行星减速 | 行星架输出可驱动链轮；链传动平均速度/多边形效应另算 |
+| [MechanicalRackPinion01](../experiments/MechanicalRackPinion01/README.md) | 旋转—直线 | 链传动是旋转—旋转，齿条是旋转—直线；两者不可混为同一模块 |
+| [MechanicalSliderCrank01](../experiments/MechanicalSliderCrank01/README.md) | 旋转—直线 | 链传动不产生直线输出；曲柄滑块才是旋转—直线，公式独立 |
+| [MechanicalCamFollower01](../experiments/MechanicalCamFollower01/README.md) | 轮廓驱动 | 链传动可作为凸轮实验的输入级；凸轮相位/轮廓另做 |
+
+### 14.7 Agent 调用说明
+
+1. 任务涉及链传动、链轮、链条、节距、多边形效应时，先读本节与 `MECH-CHAIN-K1/K2/K3`。
+2. 需要几何/整数链节时调用 `chain_geometry.py`；需要速度/方向/采样时调用 `chain_motion.py`；不要复制 `scripts/build_chain_drive.py` 的场景代码。
+3. 先确定 `p,z1,z2` 和标称中心距，再让 `make_chain_path` 选偶数链节并反求中心距；必须把 `center_distance_error_m` 记录给用户。
+4. 不要把平均链速 `pzω/(2π)` 当作瞬时链速；需要脉动时调用 `polygon_effect_metrics`。
+5. 本实验只支持两轮开口链、刚性中心线、整数链节、示意链轮齿形；滚子接触、销轴间隙、张力、摩擦、下垂、张紧轮、寿命必须另做。
+6. 链条路径是节圆弧+切线，不是滚子中心真实多边形坐齿路径；不能用它做链轮加工或接触应力结论。
+
+
 
 

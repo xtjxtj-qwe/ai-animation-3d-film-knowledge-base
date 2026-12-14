@@ -1,0 +1,868 @@
+{
+  "A": {
+    "passes": true,
+    "checks": [
+      {
+        "name": "chain link count is an even integer",
+        "passed": true,
+        "detail": 70
+      },
+      {
+        "name": "chain pitch stays positive",
+        "passed": true,
+        "detail": 0.0127
+      },
+      {
+        "name": "sprocket pitch radius A formula",
+        "passed": true,
+        "detail": 0.030541813089125232
+      },
+      {
+        "name": "sprocket pitch radius B formula",
+        "passed": true,
+        "detail": 0.06074900368276073
+      },
+      {
+        "name": "pitch polygon side equals chain pitch",
+        "passed": true,
+        "detail": {
+          "A": 0.0127,
+          "B": 0.0127
+        }
+      },
+      {
+        "name": "path length equals N*p",
+        "passed": true,
+        "detail": {
+          "length_m": 0.889,
+          "target_m": 0.889,
+          "error_m": 0.0
+        }
+      },
+      {
+        "name": "path closure",
+        "passed": true,
+        "detail": 0.0
+      },
+      {
+        "name": "center distance exceeds sum of radii",
+        "passed": true,
+        "detail": 0.20828566870663137
+      },
+      {
+        "name": "tangent spans touch pitch circles",
+        "passed": true,
+        "detail": 3.469446951953614e-18
+      },
+      {
+        "name": "link spacing is pitch along the path, chord may shorten at corners",
+        "passed": true,
+        "detail": {
+          "min_gap_m": 0.01260869983243506,
+          "max_gap_m": 0.012700000000000171,
+          "pitch_m": 0.0127
+        }
+      },
+      {
+        "name": "link count positions",
+        "passed": true,
+        "detail": 70
+      },
+      {
+        "name": "speed ratio equals z1/z2",
+        "passed": true,
+        "detail": {
+          "omega_ratio": 0.49999999999999994,
+          "z_ratio": 0.5
+        }
+      },
+      {
+        "name": "open chain sprockets rotate same direction",
+        "passed": true,
+        "detail": {
+          "omega_a": 6.283185307179586,
+          "omega_b": 3.1415926535897927
+        }
+      },
+      {
+        "name": "average chain speed formula",
+        "passed": true,
+        "detail": {
+          "v_avg": 0.1905,
+          "formula": 0.1905
+        }
+      },
+      {
+        "name": "polygon average speed matches theory",
+        "passed": true,
+        "detail": {
+          "error": 2.6865564217715132e-09,
+          "theory": 0.1905,
+          "numeric": 0.19050000268655642
+        }
+      },
+      {
+        "name": "polygon speed varies within one tooth pitch",
+        "passed": true,
+        "detail": {
+          "min": 0.18770639865039468,
+          "max": 0.19189987125621683
+        }
+      },
+      {
+        "name": "polygon max speed equals omega*R",
+        "passed": true,
+        "detail": {
+          "v_max": 0.19189987125621683,
+          "omega_r": 0.19189987125621683
+        }
+      },
+      {
+        "name": "polygon min speed equals omega*R*cos(pi/z)",
+        "passed": true,
+        "detail": {
+          "v_min": 0.18770639865039468,
+          "expected": 0.18770639865039468
+        }
+      },
+      {
+        "name": "link centres stay outside sprocket centres",
+        "passed": true,
+        "detail": 0.03054181308912523
+      }
+    ],
+    "metrics": {
+      "pitch_m": 0.0127,
+      "link_count": 70,
+      "length_m": 0.889,
+      "target_length_m": 0.889,
+      "center_distance_m": 0.29957648547851734,
+      "nominal_center_distance_m": 0.3,
+      "center_distance_error_m": -0.00042351452148264856,
+      "r1_m": 0.030541813089125232,
+      "r2_m": 0.06074900368276073,
+      "wrap_a_deg": 168.42572133209555,
+      "wrap_b_deg": 191.57427866790445,
+      "omega_a_rad_s": 6.283185307179586,
+      "omega_b_rad_s": 3.1415926535897927,
+      "speed_ratio": 0.5,
+      "chain_speed_avg_m_s": 0.1905,
+      "polygon": {
+        "pitch_radius_m": 0.030541813089125232,
+        "pitch_angle_deg": 24.0,
+        "v_max_m_s": 0.19189987125621683,
+        "v_min_m_s": 0.18770639865039468,
+        "v_avg_numeric_m_s": 0.19050000268655642,
+        "v_avg_theory_m_s": 0.1905,
+        "avg_error_m_s": 2.6865564217715132e-09,
+        "v_max_sampled_m_s": 0.19189986313732194,
+        "v_min_sampled_m_s": 0.18771799663244731,
+        "max_over_avg": 1.0073484055444453,
+        "min_over_avg": 0.9853354259863237,
+        "note": "rigid polygon model; no roller contact or clearance"
+      }
+    },
+    "samples": [
+      {
+        "time_s": 0.0,
+        "theta_a_deg": 0.0,
+        "theta_b_deg": 0.0,
+        "offset_m": 0.0,
+        "first_link": [
+          -0.003079622112479038,
+          0.030386152675443985
+        ],
+        "inst_speed_m_s": 0.19189987125621683
+      },
+      {
+        "time_s": 0.041666666666666664,
+        "theta_a_deg": 14.999999999999998,
+        "theta_b_deg": 7.499999999999998,
+        "offset_m": 0.0079375,
+        "first_link": [
+          -0.010784650689139967,
+          0.028574353121012107
+        ],
+        "inst_speed_m_s": 0.18953726540147336
+      },
+      {
+        "time_s": 0.08333333333333333,
+        "theta_a_deg": 29.999999999999996,
+        "theta_b_deg": 14.999999999999996,
+        "offset_m": 0.015875,
+        "first_link": [
+          -0.0177653465461635,
+          0.024843405742083307
+        ],
+        "inst_speed_m_s": 0.1908486236826604
+      },
+      {
+        "time_s": 0.125,
+        "theta_a_deg": 45.0,
+        "theta_b_deg": 22.499999999999996,
+        "offset_m": 0.0238125,
+        "first_link": [
+          -0.023552863119963567,
+          0.0194438932732959
+        ],
+        "inst_speed_m_s": 0.19163687915205843
+      },
+      {
+        "time_s": 0.16666666666666666,
+        "theta_a_deg": 59.99999999999999,
+        "theta_b_deg": 29.999999999999993,
+        "offset_m": 0.03175,
+        "first_link": [
+          -0.02775849170400148,
+          0.012738464785441867
+        ],
+        "inst_speed_m_s": 0.18770639865039468
+      },
+      {
+        "time_s": 0.20833333333333334,
+        "theta_a_deg": 75.0,
+        "theta_b_deg": 37.49999999999999,
+        "offset_m": 0.0396875,
+        "first_link": [
+          -0.03009976840789565,
+          0.005177478977466577
+        ],
+        "inst_speed_m_s": 0.19163687915205843
+      },
+      {
+        "time_s": 0.25,
+        "theta_a_deg": 90.0,
+        "theta_b_deg": 44.99999999999999,
+        "offset_m": 0.047625,
+        "first_link": [
+          -0.03041944536416873,
+          -0.0027312433995187765
+        ],
+        "inst_speed_m_s": 0.1908486236826604
+      },
+      {
+        "time_s": 0.2916666666666667,
+        "theta_a_deg": 105.00000000000001,
+        "theta_b_deg": 52.5,
+        "offset_m": 0.05556250000000001,
+        "first_link": [
+          -0.028696052013799662,
+          -0.010456526459219892
+        ],
+        "inst_speed_m_s": 0.18953726540147334
+      },
+      {
+        "time_s": 0.3333333333333333,
+        "theta_a_deg": 119.99999999999999,
+        "theta_b_deg": 59.999999999999986,
+        "offset_m": 0.0635,
+        "first_link": [
+          -0.02504533713980049,
+          -0.017479514705070948
+        ],
+        "inst_speed_m_s": 0.19189987125621683
+      },
+      {
+        "time_s": 0.375,
+        "theta_a_deg": 135.0,
+        "theta_b_deg": 67.49999999999999,
+        "offset_m": 0.0714375,
+        "first_link": [
+          -0.019712494797085492,
+          -0.023328521077126574
+        ],
+        "inst_speed_m_s": 0.18953726540147336
+      },
+      {
+        "time_s": 0.4166666666666667,
+        "theta_a_deg": 150.0,
+        "theta_b_deg": 74.99999999999999,
+        "offset_m": 0.079375,
+        "first_link": [
+          -0.013055696270830001,
+          -0.027610707011137853
+        ],
+        "inst_speed_m_s": 0.1908486236826604
+      },
+      {
+        "time_s": 0.4583333333333333,
+        "theta_a_deg": 165.0,
+        "theta_b_deg": 82.49999999999999,
+        "offset_m": 0.0873125,
+        "first_link": [
+          -0.005522034111324649,
+          -0.030038466772530657
+        ],
+        "inst_speed_m_s": 0.19163687915205843
+      },
+      {
+        "time_s": 0.5,
+        "theta_a_deg": 180.0,
+        "theta_b_deg": 89.99999999999999,
+        "offset_m": 0.09525,
+        "first_link": [
+          0.00236229413398501,
+          -0.030937688297142257
+        ],
+        "inst_speed_m_s": 0.18770639865039468
+      },
+      {
+        "time_s": 0.5416666666666666,
+        "theta_a_deg": 194.99999999999997,
+        "theta_b_deg": 97.49999999999997,
+        "offset_m": 0.10318749999999999,
+        "first_link": [
+          0.01025933960923267,
+          -0.031738050097748854
+        ],
+        "inst_speed_m_s": 0.19163687915205846
+      },
+      {
+        "time_s": 0.5833333333333334,
+        "theta_a_deg": 210.00000000000003,
+        "theta_b_deg": 105.0,
+        "offset_m": 0.11112500000000002,
+        "first_link": [
+          0.018156385084480375,
+          -0.03253841189835545
+        ],
+        "inst_speed_m_s": 0.1908486236826604
+      },
+      {
+        "time_s": 0.625,
+        "theta_a_deg": 225.0,
+        "theta_b_deg": 112.49999999999999,
+        "offset_m": 0.1190625,
+        "first_link": [
+          0.026053430559728037,
+          -0.03333877369896204
+        ],
+        "inst_speed_m_s": 0.18953726540147334
+      },
+      {
+        "time_s": 0.6666666666666666,
+        "theta_a_deg": 239.99999999999997,
+        "theta_b_deg": 119.99999999999997,
+        "offset_m": 0.127,
+        "first_link": [
+          0.03395047603497571,
+          -0.03413913549956864
+        ],
+        "inst_speed_m_s": 0.19189987125621683
+      },
+      {
+        "time_s": 0.7083333333333334,
+        "theta_a_deg": 255.00000000000003,
+        "theta_b_deg": 127.49999999999999,
+        "offset_m": 0.13493750000000002,
+        "first_link": [
+          0.0418475215102234,
+          -0.03493949730017524
+        ],
+        "inst_speed_m_s": 0.1895372654014734
+      },
+      {
+        "time_s": 0.75,
+        "theta_a_deg": 270.0,
+        "theta_b_deg": 134.99999999999997,
+        "offset_m": 0.142875,
+        "first_link": [
+          0.049744566985471056,
+          -0.03573985910078183
+        ],
+        "inst_speed_m_s": 0.1908486236826604
+      },
+      {
+        "time_s": 0.7916666666666666,
+        "theta_a_deg": 285.0,
+        "theta_b_deg": 142.49999999999997,
+        "offset_m": 0.1508125,
+        "first_link": [
+          0.05764161246071872,
+          -0.03654022090138843
+        ],
+        "inst_speed_m_s": 0.19163687915205843
+      },
+      {
+        "time_s": 0.8333333333333334,
+        "theta_a_deg": 300.0,
+        "theta_b_deg": 149.99999999999997,
+        "offset_m": 0.15875,
+        "first_link": [
+          0.0655386579359664,
+          -0.03734058270199502
+        ],
+        "inst_speed_m_s": 0.1877063986503947
+      },
+      {
+        "time_s": 0.875,
+        "theta_a_deg": 315.0,
+        "theta_b_deg": 157.49999999999997,
+        "offset_m": 0.1666875,
+        "first_link": [
+          0.07343570341121407,
+          -0.038140944502601616
+        ],
+        "inst_speed_m_s": 0.19163687915205843
+      },
+      {
+        "time_s": 0.9166666666666666,
+        "theta_a_deg": 330.0,
+        "theta_b_deg": 164.99999999999997,
+        "offset_m": 0.174625,
+        "first_link": [
+          0.08133274888646175,
+          -0.03894130630320821
+        ],
+        "inst_speed_m_s": 0.1908486236826604
+      },
+      {
+        "time_s": 0.9583333333333334,
+        "theta_a_deg": 345.0,
+        "theta_b_deg": 172.49999999999997,
+        "offset_m": 0.18256250000000002,
+        "first_link": [
+          0.08922979436170944,
+          -0.03974166810381481
+        ],
+        "inst_speed_m_s": 0.18953726540147334
+      }
+    ],
+    "sample_count": 24
+  },
+  "B": {
+    "passes": true,
+    "checks": [
+      {
+        "name": "chain link count is an even integer",
+        "passed": true,
+        "detail": 78
+      },
+      {
+        "name": "chain pitch stays positive",
+        "passed": true,
+        "detail": 0.015875
+      },
+      {
+        "name": "sprocket pitch radius A formula",
+        "passed": true,
+        "detail": 0.045710240709952596
+      },
+      {
+        "name": "sprocket pitch radius B formula",
+        "passed": true,
+        "detail": 0.09107259888750449
+      },
+      {
+        "name": "pitch polygon side equals chain pitch",
+        "passed": true,
+        "detail": {
+          "A": 0.015875,
+          "B": 0.015875
+        }
+      },
+      {
+        "name": "path length equals N*p",
+        "passed": true,
+        "detail": {
+          "length_m": 1.23825,
+          "target_m": 1.23825,
+          "error_m": 0.0
+        }
+      },
+      {
+        "name": "path closure",
+        "passed": true,
+        "detail": 0.0
+      },
+      {
+        "name": "center distance exceeds sum of radii",
+        "passed": true,
+        "detail": 0.2649201713966426
+      },
+      {
+        "name": "tangent spans touch pitch circles",
+        "passed": true,
+        "detail": 0.0
+      },
+      {
+        "name": "link spacing is pitch along the path, chord may shorten at corners",
+        "passed": true,
+        "detail": {
+          "min_gap_m": 0.015795338562128475,
+          "max_gap_m": 0.015875000000000136,
+          "pitch_m": 0.015875
+        }
+      },
+      {
+        "name": "link count positions",
+        "passed": true,
+        "detail": 78
+      },
+      {
+        "name": "speed ratio equals z1/z2",
+        "passed": true,
+        "detail": {
+          "omega_ratio": 0.5,
+          "z_ratio": 0.5
+        }
+      },
+      {
+        "name": "open chain sprockets rotate same direction",
+        "passed": true,
+        "detail": {
+          "omega_a": 6.283185307179586,
+          "omega_b": 3.141592653589793
+        }
+      },
+      {
+        "name": "average chain speed formula",
+        "passed": true,
+        "detail": {
+          "v_avg": 0.28575,
+          "formula": 0.28575
+        }
+      },
+      {
+        "name": "polygon average speed matches theory",
+        "passed": true,
+        "detail": {
+          "error": 2.7984963235638816e-09,
+          "theory": 0.28575,
+          "numeric": 0.2857500027984963
+        }
+      },
+      {
+        "name": "polygon speed varies within one tooth pitch",
+        "passed": true,
+        "detail": {
+          "min": 0.2828426096525551,
+          "max": 0.28720591281641633
+        }
+      },
+      {
+        "name": "polygon max speed equals omega*R",
+        "passed": true,
+        "detail": {
+          "v_max": 0.28720591281641633,
+          "omega_r": 0.28720591281641633
+        }
+      },
+      {
+        "name": "polygon min speed equals omega*R*cos(pi/z)",
+        "passed": true,
+        "detail": {
+          "v_min": 0.2828426096525551,
+          "expected": 0.2828426096525551
+        }
+      },
+      {
+        "name": "link centres stay outside sprocket centres",
+        "passed": true,
+        "detail": 0.04571024070995259
+      }
+    ],
+    "metrics": {
+      "pitch_m": 0.015875,
+      "link_count": 78,
+      "length_m": 1.23825,
+      "target_length_m": 1.23825,
+      "center_distance_m": 0.40170301099409966,
+      "nominal_center_distance_m": 0.4,
+      "center_distance_error_m": 0.0017030109940996407,
+      "r1_m": 0.045710240709952596,
+      "r2_m": 0.09107259888750449,
+      "wrap_a_deg": 167.03207358989303,
+      "wrap_b_deg": 192.96792641010697,
+      "omega_a_rad_s": 6.283185307179586,
+      "omega_b_rad_s": 3.141592653589793,
+      "speed_ratio": 0.5,
+      "chain_speed_avg_m_s": 0.28575,
+      "polygon": {
+        "pitch_radius_m": 0.045710240709952596,
+        "pitch_angle_deg": 20.0,
+        "v_max_m_s": 0.28720591281641633,
+        "v_min_m_s": 0.2828426096525551,
+        "v_avg_numeric_m_s": 0.2857500027984963,
+        "v_avg_theory_m_s": 0.28575,
+        "avg_error_m_s": 2.7984963235638816e-09,
+        "v_max_sampled_m_s": 0.2872059043781521,
+        "v_min_sampled_m_s": 0.2828546908462164,
+        "max_over_avg": 1.0050950579752103,
+        "min_over_avg": 0.9898254056082417,
+        "note": "rigid polygon model; no roller contact or clearance"
+      }
+    },
+    "samples": [
+      {
+        "time_s": 0.0,
+        "theta_a_deg": 0.0,
+        "theta_b_deg": 0.0,
+        "offset_m": 0.0,
+        "first_link": [
+          -0.005161834127993224,
+          0.04541785523554467
+        ],
+        "inst_speed_m_s": 0.28720591281641633
+      },
+      {
+        "time_s": 0.041666666666666664,
+        "theta_a_deg": 14.999999999999998,
+        "theta_b_deg": 7.499999999999999,
+        "offset_m": 0.01190625,
+        "first_link": [
+          -0.016684491918688024,
+          0.04255647818108357
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.08333333333333333,
+        "theta_a_deg": 29.999999999999996,
+        "theta_b_deg": 14.999999999999998,
+        "offset_m": 0.0238125,
+        "first_link": [
+          -0.02708156249086584,
+          0.03682411002067987
+        ],
+        "inst_speed_m_s": 0.2828426096525551
+      },
+      {
+        "time_s": 0.125,
+        "theta_a_deg": 45.0,
+        "theta_b_deg": 22.5,
+        "offset_m": 0.03571875,
+        "first_link": [
+          -0.03565162743735574,
+          0.02860747396799988
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.16666666666666666,
+        "theta_a_deg": 59.99999999999999,
+        "theta_b_deg": 29.999999999999996,
+        "offset_m": 0.047625,
+        "first_link": [
+          -0.04181652377826955,
+          0.018460889601078955
+        ],
+        "inst_speed_m_s": 0.28720591281641633
+      },
+      {
+        "time_s": 0.20833333333333334,
+        "theta_a_deg": 75.0,
+        "theta_b_deg": 37.5,
+        "offset_m": 0.05953125,
+        "first_link": [
+          -0.04516034861655572,
+          0.007068876756102172
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.25,
+        "theta_a_deg": 90.0,
+        "theta_b_deg": 45.0,
+        "offset_m": 0.0714375,
+        "first_link": [
+          -0.0454575172285513,
+          -0.004800024289289549
+        ],
+        "inst_speed_m_s": 0.2828426096525551
+      },
+      {
+        "time_s": 0.2916666666666667,
+        "theta_a_deg": 105.00000000000001,
+        "theta_b_deg": 52.50000000000001,
+        "offset_m": 0.08334375000000001,
+        "first_link": [
+          -0.042687981704314704,
+          -0.016345100910483867
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.3333333333333333,
+        "theta_a_deg": 119.99999999999999,
+        "theta_b_deg": 59.99999999999999,
+        "offset_m": 0.09525,
+        "first_link": [
+          -0.03703858344138457,
+          -0.026787486676009765
+        ],
+        "inst_speed_m_s": 0.28720591281641633
+      },
+      {
+        "time_s": 0.375,
+        "theta_a_deg": 135.0,
+        "theta_b_deg": 67.5,
+        "offset_m": 0.10715625000000001,
+        "first_link": [
+          -0.028890448248569213,
+          -0.035422706076167466
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.4166666666666667,
+        "theta_a_deg": 150.0,
+        "theta_b_deg": 75.0,
+        "offset_m": 0.1190625,
+        "first_link": [
+          -0.0187932744248926,
+          -0.04166820061092733
+        ],
+        "inst_speed_m_s": 0.2828426096525551
+      },
+      {
+        "time_s": 0.4583333333333333,
+        "theta_a_deg": 165.0,
+        "theta_b_deg": 82.5,
+        "offset_m": 0.13096875,
+        "first_link": [
+          -0.007428248419091853,
+          -0.045102629980812284
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.5,
+        "theta_a_deg": 180.0,
+        "theta_b_deg": 90.0,
+        "offset_m": 0.142875,
+        "first_link": [
+          0.004394425855720254,
+          -0.046503944146262396
+        ],
+        "inst_speed_m_s": 0.28720591281641633
+      },
+      {
+        "time_s": 0.5416666666666666,
+        "theta_a_deg": 194.99999999999997,
+        "theta_b_deg": 97.49999999999999,
+        "offset_m": 0.15478124999999998,
+        "first_link": [
+          0.016224517548509405,
+          -0.047848458780879885
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.5833333333333334,
+        "theta_a_deg": 210.00000000000003,
+        "theta_b_deg": 105.00000000000001,
+        "offset_m": 0.16668750000000002,
+        "first_link": [
+          0.028054609241298614,
+          -0.04919297341549738
+        ],
+        "inst_speed_m_s": 0.28284260965255514
+      },
+      {
+        "time_s": 0.625,
+        "theta_a_deg": 225.0,
+        "theta_b_deg": 112.5,
+        "offset_m": 0.17859375,
+        "first_link": [
+          0.03988470093408776,
+          -0.05053748805011487
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.6666666666666666,
+        "theta_a_deg": 239.99999999999997,
+        "theta_b_deg": 119.99999999999999,
+        "offset_m": 0.1905,
+        "first_link": [
+          0.051714792626876935,
+          -0.05188200268473236
+        ],
+        "inst_speed_m_s": 0.28720591281641633
+      },
+      {
+        "time_s": 0.7083333333333334,
+        "theta_a_deg": 255.00000000000003,
+        "theta_b_deg": 127.50000000000001,
+        "offset_m": 0.20240625,
+        "first_link": [
+          0.06354488431966612,
+          -0.053226517319349846
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.75,
+        "theta_a_deg": 270.0,
+        "theta_b_deg": 135.0,
+        "offset_m": 0.21431250000000002,
+        "first_link": [
+          0.0753749760124553,
+          -0.05457103195396734
+        ],
+        "inst_speed_m_s": 0.28284260965255514
+      },
+      {
+        "time_s": 0.7916666666666666,
+        "theta_a_deg": 285.0,
+        "theta_b_deg": 142.5,
+        "offset_m": 0.22621875,
+        "first_link": [
+          0.08720506770524446,
+          -0.05591554658858482
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.8333333333333334,
+        "theta_a_deg": 300.0,
+        "theta_b_deg": 150.0,
+        "offset_m": 0.238125,
+        "first_link": [
+          0.09903515939803363,
+          -0.05726006122320232
+        ],
+        "inst_speed_m_s": 0.28720591281641633
+      },
+      {
+        "time_s": 0.875,
+        "theta_a_deg": 315.0,
+        "theta_b_deg": 157.5,
+        "offset_m": 0.25003125,
+        "first_link": [
+          0.11086525109082278,
+          -0.0586045758578198
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      },
+      {
+        "time_s": 0.9166666666666666,
+        "theta_a_deg": 330.0,
+        "theta_b_deg": 165.0,
+        "offset_m": 0.2619375,
+        "first_link": [
+          0.12269534278361197,
+          -0.059949090492437296
+        ],
+        "inst_speed_m_s": 0.28284260965255514
+      },
+      {
+        "time_s": 0.9583333333333334,
+        "theta_a_deg": 345.0,
+        "theta_b_deg": 172.5,
+        "offset_m": 0.27384375,
+        "first_link": [
+          0.13452543447640114,
+          -0.061293605127054784
+        ],
+        "inst_speed_m_s": 0.28611300760831404
+      }
+    ],
+    "sample_count": 24
+  },
+  "summary": {
+    "pass": 54,
+    "fail": 0
+  }
+}
