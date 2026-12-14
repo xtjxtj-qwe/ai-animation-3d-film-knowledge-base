@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalWhitworthQuickReturn01 · Whitworth 急回机构）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-WITHWORTH-001`；关联 `MECH-SLIDER-CRANK-001`（对照，不复用代码）与 `MECH-GENEVA-001`（间歇运动对照）
+- 知识来源：本轮 `MechanicalWhitworthQuickReturn01` 长槽摇杆闭链几何、`sinβ=r/h`、`K=(π+2β)/(π-2β)`、Blender 108 帧样片
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/whitworth_geometry.py`、`whitworth_motion.py`、`whitworth_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_whitworth_tests.py`、`whitworth_validation_results.json`、`whitworth_test_results.txt`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`blender_motion.json`、`source_metrics.json`。
+  - 新增 `scripts/build_whitworth.py`、`blend/MechanicalWhitworthQuickReturn01.blend`、720×720 / 24 fps / 108 帧 / 4.500 s MP4、5 帧接触表与静帧。
+  - 更新 `00_Overview/INDEX.md` 第 21 节、本 CHANGELOG、`GAPS.md`（新增 GAP-028）。
+- 验证方式：`70 PASS, 0 FAIL`；A 组 K=2.1784、B 组 K=2.6394；滑块过中心连续；连杆闭合误差 < `1e-12 m`；最小示例实际 `WHITWORTH_EXAMPLE_OK`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅刚性平面闭链与 Blender 逐帧姿态；未做受力、冲击、惯性、寿命）
+- 分支：`learning/mechanical-whitworth-quick-return-01`
+
+---
+
 ## 2026-12-14（MechanicalGenevaDrive01 · 外日内瓦槽轮）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-GENEVA-001`；复用关系为任务 5 提供 `index/dwell` 相位；不改其他状态

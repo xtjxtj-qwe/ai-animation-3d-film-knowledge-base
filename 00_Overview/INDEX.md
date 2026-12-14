@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-geneva-drive-01`（第四阶段任务 2；任务 3–5 将依次基于前项提交建立）；任务 1 分支 `learning/mechanical-ratchet-pawl-01` 已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-whitworth-quick-return-01`（第四阶段任务 3；任务 4–5 将依次基于前项提交建立）；任务 1–2 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -1076,5 +1076,64 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 2. 输入是曲柄角，输出是槽轮角；必须记录 `phase` 与 `index_fraction`。
 3. 锁止凸轮是近似 C 形环，不得当作共轭锁止面或接触证明。
 4. 综合装置可调用 `GenevaDrive.sample()` 的 `index/dwell` 相位，但必须显式 import。
+
+## 21. MechanicalWhitworthQuickReturn01 — Whitworth 急回机构
+
+### 21.1 核心结论
+
+- 极位由 `OP⊥QP` 相切条件确定：`sinβ=r/h`，曲柄极位 `β` 与 `π-β`。
+- 工作角 `π+2β`，回程角 `π-2β`，急回比 `K=(π+2β)/(π-2β)`。
+- A 组 `r=0.055 m, h=0.100 m`：`β=33.367°`，工作 246.734°、回程 113.266°，`K=2.1784`，行程 0.28936 m。
+- B 组 `r=0.065 m`：`β=40.542°`，`K=2.6394`，行程 0.33307 m。
+- 摇杆角 `α=atan2(r sinθ-h, r cosθ)`；滑块由连杆闭链求解，过中心无跳变。
+- 样片 720×720、24 fps、108 帧、4.500 s，曲柄 2 圈。
+
+### 21.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---|---|---|
+| `MECH-WITHWORTH-K1` | [PRINCIPLES.md](../experiments/MechanicalWhitworthQuickReturn01/knowledge/PRINCIPLES.md) | 极位、急回比、闭链公式 |
+| `MECH-WITHWORTH-K2` | [GEOMETRY.md](../experiments/MechanicalWhitworthQuickReturn01/knowledge/GEOMETRY.md) | 长槽摇杆、连杆长度、轴向分层 |
+| `MECH-WITHWORTH-K3` | [KINEMATICS.md](../experiments/MechanicalWhitworthQuickReturn01/knowledge/KINEMATICS.md) | 摇杆/滑块、工作/回程时间 |
+| `MECH-WITHWORTH-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalWhitworthQuickReturn01/knowledge/IMPLEMENTATION_GUIDE.md) | 参数、装配、复现 |
+
+### 21.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|---|---|---|
+| [whitworth_geometry.py](../experiments/MechanicalWhitworthQuickReturn01/reusable/whitworth_geometry.py) | `WhitworthSpec`、长槽摇杆、曲柄盘、滑块 | Python 标准库 |
+| [whitworth_motion.py](../experiments/MechanicalWhitworthQuickReturn01/reusable/whitworth_motion.py) | `WhitworthDrive`、极位、急回比、滑块位置 | `whitworth_geometry` |
+| [whitworth_validation.py](../experiments/MechanicalWhitworthQuickReturn01/reusable/whitworth_validation.py) | 闭链、行程、连续性自检 | 上述两模块 |
+| [minimal_example.py](../experiments/MechanicalWhitworthQuickReturn01/examples/minimal_example.py) | A/B 最小调用，`WHITWORTH_EXAMPLE_OK` | 无 Blender |
+
+### 21.4 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalWhitworthQuickReturn01/validation/VALIDATION_REPORT.md) | 70 项测试、A/B 数值、Blender 采样 |
+| [run_whitworth_tests.py](../experiments/MechanicalWhitworthQuickReturn01/validation/run_whitworth_tests.py) | 可复现测试 |
+| [whitworth_validation_results.json](../experiments/MechanicalWhitworthQuickReturn01/validation/whitworth_validation_results.json) | 结构化结果 |
+| [whitworth_test_results.txt](../experiments/MechanicalWhitworthQuickReturn01/validation/whitworth_test_results.txt) | `70 PASS, 0 FAIL` |
+| [blender_motion.json](../experiments/MechanicalWhitworthQuickReturn01/validation/blender_motion.json) | 6 个曲柄角采样 |
+| [whitworth_quick_return_01.mp4](../experiments/MechanicalWhitworthQuickReturn01/renders/whitworth_quick_return_01.mp4) | 4.5 s 样片 |
+| [whitworth_contact_sheet.png](../experiments/MechanicalWhitworthQuickReturn01/renders/whitworth_contact_sheet.png) | 5 帧接触表 |
+
+### 21.5 检索词
+
+- Whitworth / 惠氏急回
+- 急回机构 / Quick Return
+- 长槽摇杆 / Slotted Lever
+- 急回比 / Quick Return Ratio
+- 极位 / Extreme Position
+- `K=(π+2β)/(π-2β)`
+- `sinβ=r/h`
+
+### 21.6 Agent 调用说明
+
+1. 先读 `MECH-WITHWORTH-K1~K4`；不要把它当普通曲柄滑块。
+2. 急回比必须由 `β` 计算，不得手写固定节奏。
+3. 滑块位置是闭链结果，不能只移动滑块网格。
+4. 不得用本实验推导切削力、扭矩或功率。
+
 
 

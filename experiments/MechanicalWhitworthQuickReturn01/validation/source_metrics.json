@@ -1,0 +1,115 @@
+{
+  "experiment": "MechanicalWhitworthQuickReturn01",
+  "branch": "learning/mechanical-whitworth-quick-return-01",
+  "units": "m, rad",
+  "sources": [
+    {
+      "path": "examples/minimal_example.py",
+      "lines": 21,
+      "bytes": 999
+    },
+    {
+      "path": "knowledge/GEOMETRY.md",
+      "lines": 28,
+      "bytes": 1383
+    },
+    {
+      "path": "knowledge/IMPLEMENTATION_GUIDE.md",
+      "lines": 48,
+      "bytes": 1982
+    },
+    {
+      "path": "knowledge/KINEMATICS.md",
+      "lines": 34,
+      "bytes": 1511
+    },
+    {
+      "path": "knowledge/PRINCIPLES.md",
+      "lines": 50,
+      "bytes": 1818
+    },
+    {
+      "path": "reusable/__init__.py",
+      "lines": 16,
+      "bytes": 549
+    },
+    {
+      "path": "reusable/README.md",
+      "lines": 19,
+      "bytes": 749
+    },
+    {
+      "path": "reusable/whitworth_geometry.py",
+      "lines": 110,
+      "bytes": 4685
+    },
+    {
+      "path": "reusable/whitworth_motion.py",
+      "lines": 55,
+      "bytes": 2243
+    },
+    {
+      "path": "reusable/whitworth_validation.py",
+      "lines": 78,
+      "bytes": 4730
+    },
+    {
+      "path": "scripts/build_whitworth.py",
+      "lines": 177,
+      "bytes": 8260
+    },
+    {
+      "path": "validation/blender_motion.json",
+      "lines": 83,
+      "bytes": 1933
+    },
+    {
+      "path": "validation/KNOWN_LIMITATIONS.md",
+      "lines": 9,
+      "bytes": 829
+    },
+    {
+      "path": "validation/run_whitworth_tests.py",
+      "lines": 72,
+      "bytes": 4104
+    },
+    {
+      "path": "validation/VALIDATION_REPORT.md",
+      "lines": 46,
+      "bytes": 1896
+    },
+    {
+      "path": "validation/whitworth_validation_results.json",
+      "lines": 448,
+      "bytes": 8648
+    },
+    {
+      "path": "README.md",
+      "lines": 20,
+      "bytes": 1012
+    }
+  ],
+  "renders": [
+    {
+      "path": "renders/whitworth_quick_return_01.mp4",
+      "bytes": 170371,
+      "sha256": "01DD2A3620B60325D3B410C4A81C4F1E3B9A099DE1B4A15BD59CBB560076BDB9"
+    },
+    {
+      "path": "renders/whitworth_contact_sheet.png",
+      "bytes": 258472,
+      "sha256": "BC659FAB83662A64B98FC410E3BE709A6C6DEDDFCFF88966A707CB6CC9125FB2"
+    },
+    {
+      "path": "blend/MechanicalWhitworthQuickReturn01.blend",
+      "bytes": 738108,
+      "sha256": "8BE481F75663CB05E259CC58757D01A6151D18AE4308FBB4861335CF2708B788"
+    }
+  ],
+  "evidence_level": {
+    "theory": "closed geometry",
+    "code": "70 PASS",
+    "blender": "frame-by-frame poses",
+    "engineering": "NONE"
+  }
+}
