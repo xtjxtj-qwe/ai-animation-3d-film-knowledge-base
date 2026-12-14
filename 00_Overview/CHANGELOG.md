@@ -32,6 +32,7 @@
 - 实际项目验证：是（`experiments/MechanicalAnimationGeneralization01/`；两机构真实几何 + 真实导出帧数据）
 - 分支：`learning/mechanical-animation-generalization-01`
 - 功能提交 SHA：`5b7ca61d7ac98127909470425d2aeae36ac2e701`
+- 文档一致性修正（INDEX §35 / REPORT 同步最终数字）：`c02c03c202dad46db42e06788e227997ed1f9783`（仅文档）
 
 ---
 

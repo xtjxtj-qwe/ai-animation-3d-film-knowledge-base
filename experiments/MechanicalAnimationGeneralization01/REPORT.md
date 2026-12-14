@@ -6,6 +6,7 @@
 - **父提交核实**：该 Commit 的父提交为 `2943dd77dc682d32741e7463135fdd423761866b`（`feat(stage10): ...`）。第十阶段"回填 SHA"的文档提交**不在本分支历史**上，因此本阶段按"存在分叉"的事实记录，不假设线性继承。
 - 本阶段功能 Commit：`e1c55ab594070a1e81fcf76ab8fe846c9ca38a1d`（`feat(stage12): generalize mechanical animation frame driving across mechanisms`）
 - 补充修正 Commit（12.1 校验加固，**本文档 §1/§2/§3/§7/§9/§10 的最终数字以此为准**）：`5b7ca61d7ac98127909470425d2aeae36ac2e701`
+- 文档一致性修正 Commit（仅改文档数字，无代码/测试/帧数据/渲染改动）：`c02c03c202dad46db42e06788e227997ed1f9783`
 
 ---
 
