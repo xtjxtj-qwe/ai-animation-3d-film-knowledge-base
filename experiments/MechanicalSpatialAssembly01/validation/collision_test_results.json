@@ -1,14 +1,18 @@
 {
   "meta": {
-    "note": "AABB/OBB hits are candidates only; exact triangle intersection is required before claiming collision. Clearance is vertex-triangle sampled.",
     "unit": "m",
     "level_order": [
       "broad:AABB",
-      "narrow:OBB-SAT",
-      "exact:triangles"
-    ]
+      "narrow:real_OBB_SAT",
+      "exact:surface_triangles + point_in_solid"
+    ],
+    "groups": {
+      "original_tests": "T1-T6, unchanged scenarios (T3 now requires containment verdict)",
+      "new_tests": "T7-T11 containment, T12-T15 real OBB direction"
+    },
+    "note": "AABB/OBB hits are candidates only. Closed-manifold containment is exact; open/non-manifold meshes return UNKNOWN. Motion is discrete sampling."
   },
-  "tests": [
+  "original_tests": [
     {
       "id": "T1_separated",
       "description": "两个物体完全分离",
@@ -21,6 +25,21 @@
         "frame": null,
         "aabb_candidate": false,
         "obb_candidate": false,
+        "safe_by_obb": false,
+        "surface_intersection": false,
+        "containment": {
+          "status": "not_applicable",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 0,
+          "sampled_b": 0,
+          "inside_a_in_b": 0,
+          "inside_b_in_a": 0,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": false
+        },
+        "collision_type": null,
         "exact_collision": false,
         "clearance": {
           "aabb_lower_bound_m": 0.4,
@@ -45,6 +64,21 @@
         "frame": null,
         "aabb_candidate": true,
         "obb_candidate": true,
+        "safe_by_obb": false,
+        "surface_intersection": true,
+        "containment": {
+          "status": "checked",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 8,
+          "sampled_b": 8,
+          "inside_a_in_b": 4,
+          "inside_b_in_a": 4,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": true
+        },
+        "collision_type": "partial_volume_overlap",
         "exact_collision": true,
         "clearance": {
           "aabb_lower_bound_m": 0.0,
@@ -59,7 +93,7 @@
     },
     {
       "id": "T3_containment",
-      "description": "一个物体完全包含另一个",
+      "description": "一个物体完全包含另一个（实体干涉）",
       "pass": true,
       "result": {
         "pair": [
@@ -69,21 +103,36 @@
         "frame": null,
         "aabb_candidate": true,
         "obb_candidate": true,
-        "exact_collision": false,
+        "safe_by_obb": false,
+        "surface_intersection": false,
+        "containment": {
+          "status": "checked",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 8,
+          "sampled_b": 8,
+          "inside_a_in_b": 0,
+          "inside_b_in_a": 8,
+          "a_contained_in_b": false,
+          "b_contained_in_a": true,
+          "partial_volume_overlap": false
+        },
+        "collision_type": "solid_containment_b_in_a",
+        "exact_collision": true,
         "clearance": {
           "aabb_lower_bound_m": 0.0,
           "sampled_min_m": 0.15000000000000002,
-          "signed_m": 0.15000000000000002,
+          "signed_m": -0.15000000000000002,
           "threshold_m": 0.005,
-          "below_threshold": false,
+          "below_threshold": true,
           "level": "vertex_triangle_sample"
         },
-        "verdict": "candidate_only"
+        "verdict": "collision"
       }
     },
     {
       "id": "T4_aabb_false_positive",
-      "description": "旋转/斜置物体包围盒相交但网格不相交",
+      "description": "包围盒相交但网格不相交",
       "pass": true,
       "result": {
         "pair": [
@@ -93,6 +142,21 @@
         "frame": null,
         "aabb_candidate": true,
         "obb_candidate": true,
+        "safe_by_obb": false,
+        "surface_intersection": false,
+        "containment": {
+          "status": "checked",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 8,
+          "sampled_b": 8,
+          "inside_a_in_b": 0,
+          "inside_b_in_a": 0,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": false
+        },
+        "collision_type": null,
         "exact_collision": false,
         "clearance": {
           "aabb_lower_bound_m": 0.0,
@@ -113,6 +177,7 @@
         "frames_checked": 8,
         "pair_checks": 8,
         "exact_collisions": 3,
+        "containment_collisions": 0,
         "collision_pairs": [
           {
             "pair": [
@@ -152,11 +217,12 @@
         ],
         "coarse_only_candidates": 0,
         "candidate_pairs": [],
+        "unknown_verdicts": 0,
         "clearance_warnings": 0,
         "warning_pairs": [],
         "min_sampled_clearance_m": 0.0,
         "threshold_m": 0.001,
-        "note": "AABB/OBB hits are candidates only; only exact triangle intersection is reported as collision. Clearance is a vertex-triangle sample."
+        "note": "AABB/OBB hits are candidates only; surface intersection or solid containment is exact. Open/non-manifold meshes give UNKNOWN. Motion is discrete frame sampling, not swept-volume detection. Clearance is a vertex-triangle sample."
       }
     },
     {
@@ -167,21 +233,383 @@
         "frames_checked": 8,
         "pair_checks": 8,
         "exact_collisions": 0,
+        "containment_collisions": 0,
         "collision_pairs": [],
         "collision_frames": [],
         "coarse_only_candidates": 0,
         "candidate_pairs": [],
+        "unknown_verdicts": 0,
         "clearance_warnings": 0,
         "warning_pairs": [],
         "min_sampled_clearance_m": 0.11000000000000003,
         "threshold_m": 0.005,
-        "note": "AABB/OBB hits are candidates only; only exact triangle intersection is reported as collision. Clearance is a vertex-triangle sample."
+        "note": "AABB/OBB hits are candidates only; surface intersection or solid containment is exact. Open/non-manifold meshes give UNKNOWN. Motion is discrete frame sampling, not swept-volume detection. Clearance is a vertex-triangle sample."
+      }
+    }
+  ],
+  "new_tests": [
+    {
+      "id": "T7_full_containment",
+      "description": "小实体完全位于大实体内部",
+      "pass": true,
+      "result": {
+        "pair": [
+          "outer",
+          "inner"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": true,
+        "safe_by_obb": false,
+        "surface_intersection": false,
+        "containment": {
+          "status": "checked",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 8,
+          "sampled_b": 8,
+          "inside_a_in_b": 0,
+          "inside_b_in_a": 8,
+          "a_contained_in_b": false,
+          "b_contained_in_a": true,
+          "partial_volume_overlap": false
+        },
+        "collision_type": "solid_containment_b_in_a",
+        "exact_collision": true,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 0.15000000000000002,
+          "signed_m": -0.15000000000000002,
+          "threshold_m": 0.005,
+          "below_threshold": true,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "collision"
+      }
+    },
+    {
+      "id": "T8_partial_volume",
+      "description": "两个封闭实体部分体积重叠",
+      "pass": true,
+      "result": {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": true,
+        "safe_by_obb": false,
+        "surface_intersection": true,
+        "containment": {
+          "status": "checked",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 8,
+          "sampled_b": 8,
+          "inside_a_in_b": 4,
+          "inside_b_in_a": 4,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": true
+        },
+        "collision_type": "partial_volume_overlap",
+        "exact_collision": true,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 0.0,
+          "signed_m": 0.0,
+          "threshold_m": 0.005,
+          "below_threshold": true,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "collision"
+      }
+    },
+    {
+      "id": "T9_surface_intersection",
+      "description": "两个封闭实体表面相交",
+      "pass": true,
+      "result": {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": true,
+        "safe_by_obb": false,
+        "surface_intersection": true,
+        "containment": {
+          "status": "checked",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 8,
+          "sampled_b": 8,
+          "inside_a_in_b": 0,
+          "inside_b_in_a": 0,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": false
+        },
+        "collision_type": "surface_intersection",
+        "exact_collision": true,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 0.09,
+          "signed_m": -0.09,
+          "threshold_m": 0.005,
+          "below_threshold": true,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "collision"
+      }
+    },
+    {
+      "id": "T10_open_mesh_unknown",
+      "description": "开放网格无法可靠判断实体包含",
+      "pass": true,
+      "result": {
+        "pair": [
+          "outer",
+          "open_inner"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": true,
+        "safe_by_obb": false,
+        "surface_intersection": false,
+        "containment": {
+          "status": "unknown_open_mesh",
+          "topology_a": "closed",
+          "topology_b": "open",
+          "sampled_a": 0,
+          "sampled_b": 0,
+          "inside_a_in_b": 0,
+          "inside_b_in_a": 0,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": false
+        },
+        "collision_type": null,
+        "exact_collision": false,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 0.15000000000000002,
+          "signed_m": 0.15000000000000002,
+          "threshold_m": 0.005,
+          "below_threshold": false,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "unknown"
+      }
+    },
+    {
+      "id": "T11_separated_closed",
+      "description": "两个完全分离的封闭实体仍 SAFE",
+      "pass": true,
+      "result": {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "frame": null,
+        "aabb_candidate": false,
+        "obb_candidate": false,
+        "safe_by_obb": false,
+        "surface_intersection": false,
+        "containment": {
+          "status": "not_applicable",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 0,
+          "sampled_b": 0,
+          "inside_a_in_b": 0,
+          "inside_b_in_a": 0,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": false
+        },
+        "collision_type": null,
+        "exact_collision": false,
+        "clearance": {
+          "aabb_lower_bound_m": 0.4,
+          "sampled_min_m": 0.4,
+          "signed_m": 0.4,
+          "threshold_m": 0.005,
+          "below_threshold": false,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "safe"
+      }
+    },
+    {
+      "id": "T12_obb_rejects_aabb",
+      "description": "旋转包围盒分离、AABB 重叠",
+      "pass": true,
+      "result": {
+        "pair": [
+          "barA",
+          "barB"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": false,
+        "safe_by_obb": true,
+        "surface_intersection": false,
+        "containment": {
+          "status": "not_checked",
+          "topology_a": "unknown",
+          "topology_b": "unknown",
+          "sampled_a": 0,
+          "sampled_b": 0,
+          "inside_a_in_b": 0,
+          "inside_b_in_a": 0,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": false
+        },
+        "collision_type": null,
+        "exact_collision": false,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 0.010000000000000014,
+          "signed_m": 0.010000000000000014,
+          "threshold_m": 0.005,
+          "below_threshold": false,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "safe"
+      }
+    },
+    {
+      "id": "T13_rotated_overlap",
+      "description": "两个旋转包围盒相交",
+      "pass": true,
+      "result": {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": true,
+        "safe_by_obb": false,
+        "surface_intersection": true,
+        "containment": {
+          "status": "checked",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 8,
+          "sampled_b": 8,
+          "inside_a_in_b": 2,
+          "inside_b_in_a": 2,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": true
+        },
+        "collision_type": "partial_volume_overlap",
+        "exact_collision": true,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 1.734723475976807e-18,
+          "signed_m": -1.734723475976807e-18,
+          "threshold_m": 0.005,
+          "below_threshold": true,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "collision"
+      }
+    },
+    {
+      "id": "T14_obb_mesh_clear",
+      "description": "OBB 相交但真实网格不相交",
+      "pass": true,
+      "result": {
+        "pair": [
+          "tetA",
+          "tetB"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": true,
+        "safe_by_obb": false,
+        "surface_intersection": false,
+        "containment": {
+          "status": "checked",
+          "topology_a": "closed",
+          "topology_b": "closed",
+          "sampled_a": 4,
+          "sampled_b": 4,
+          "inside_a_in_b": 0,
+          "inside_b_in_a": 0,
+          "a_contained_in_b": false,
+          "b_contained_in_a": false,
+          "partial_volume_overlap": false
+        },
+        "collision_type": null,
+        "exact_collision": false,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 0.040620192023179805,
+          "signed_m": 0.040620192023179805,
+          "threshold_m": 0.005,
+          "below_threshold": false,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "candidate_only"
+      }
+    },
+    {
+      "id": "T15_obb_roundtrip",
+      "description": "旋转变换往返后 OBB 中心与方向正确",
+      "pass": true,
+      "result": {
+        "center": [
+          0.3,
+          0.0,
+          0.2
+        ],
+        "axes": [
+          [
+            0.7986355100472928,
+            0.0,
+            -0.6018150231520483
+          ],
+          [
+            0.0,
+            1.0,
+            0.0
+          ],
+          [
+            0.6018150231520483,
+            0.0,
+            0.7986355100472928
+          ]
+        ],
+        "half": [
+          0.1,
+          0.05,
+          0.03
+        ]
       }
     }
   ],
   "summary": {
-    "total": 6,
-    "pass": 6,
-    "fail": 0
+    "original": {
+      "total": 6,
+      "pass": 6,
+      "fail": 0
+    },
+    "new": {
+      "total": 9,
+      "pass": 9,
+      "fail": 0
+    },
+    "total": {
+      "total": 15,
+      "pass": 15,
+      "fail": 0
+    }
   }
 }

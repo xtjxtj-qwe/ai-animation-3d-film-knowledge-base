@@ -1915,7 +1915,8 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **坐标与约束独立表达**：Blender 集合只表达可视层级；16 个 Part 均无 Blender parent；机械约束保存在 `assembly.json`，不是把父子关系包装成 Joint。
 - **机构复用**：`ExternalGearPair`（中心距 0.144 m）、`slider_kinematics.solve`（最大闭合误差 2.78e-17 m）、`CamMotion`（升程 0.018 m）三个既有模块直接复用，未重写运动公式。
 - **真实回读**：重开 `.blend` 读取 192 帧 × 16 Part；最大位置误差 8.26e-09 m，最大相对四元数角误差 9.66e-06°；齿轮 50.004/25.002 rad、滑块 0.110 m、夹紧 0.018 m 均由回读测得。
-- **几何空间验证**：192 帧 × 11 对象对 = 2112 次检查；AABB/OBB 逐帧、精确三角面与间隙采样按帧抽样；非预期精确碰撞 0，齿轮副精确碰撞 0；116 次精确相交全部是设计接触对。
+- **几何空间验证**：192 帧 × 11 对象对 = 2112 次检查；AABB/真实 OBB 逐帧、精确三角面、封闭实体包含与间隙采样按帧抽样；非预期精确碰撞 0，齿轮副精确碰撞 0，实体包含 0，`unknown` 0；116 次精确相交全部是设计接触对（表面 68 / 部分体积 48）。
+- **补充修正**：修正 OBB 由世界 AABB 退化的缺陷，改为局部包围盒 + 真实 `matrix_world` 旋转；新增封闭流形点在体检测，完全包含判为实体干涉，开放/非流形网格返回 UNKNOWN。原 6 类 + 新增 T7–T15 共 15/15 PASS，两组独立统计。
 - **迁移实证**：用本阶段装配模块读取第七阶段场景，导入 41 Part / 8 SubAssembly / 29 个已映射 Joint，世界位置重建误差 0.0 m；12 个 `point2d/orbit/point_link/workpiece` 绑定记为 GAP，不伪造为机械约束。
 
 ### 31.2 入口与交付
@@ -1930,7 +1931,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 | [assembly_validation.json](../experiments/MechanicalSpatialAssembly01/validation/assembly_validation.json) | 结构与约束验证结果 |
 | [blender_readback.json](../experiments/MechanicalSpatialAssembly01/validation/blender_readback.json) | 192 帧重开回读，16 Part |
 | [scene_collision_results.json](../experiments/MechanicalSpatialAssembly01/validation/scene_collision_results.json) | 逐帧空间验证原始记录 |
-| [collision_test_results.json](../experiments/MechanicalSpatialAssembly01/validation/collision_test_results.json) | 六类规定空间测试，6/6 PASS |
+| [collision_test_results.json](../experiments/MechanicalSpatialAssembly01/validation/collision_test_results.json) | 原六类 + 补充 T7–T15，分别 6/6 与 9/9 PASS |
 | [stage07_assembly_import.json](../experiments/MechanicalSpatialAssembly01/validation/stage07_assembly_import.json) | 第七阶段迁移探针结果 |
 | [ASSEMBLY_VALIDATION_REPORT.md](../experiments/MechanicalSpatialAssembly01/validation/ASSEMBLY_VALIDATION_REPORT.md) | 装配树与约束验证报告 |
 | [SPATIAL_VALIDATION_REPORT.md](../experiments/MechanicalSpatialAssembly01/validation/SPATIAL_VALIDATION_REPORT.md) | 空间干涉与碰撞验证报告 |
@@ -1942,7 +1943,8 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - 机械装配 / mechanical assembly / assembly tree / 装配层级 / Part-SubAssembly-Assembly
 - 基准 / datum / 轴线 / 安装面 / 局部坐标系 / 齐次变换 / 世界变换
 - 装配约束 / fixed / revolute / prismatic / 自由度 / 过约束 / 欠约束
-- 空间干涉 / static interference / motion collision / clearance / AABB / OBB / BVH / triangle intersection
+- 空间干涉 / static interference / motion collision / clearance / AABB / 真实 OBB / BVH / triangle intersection
+- 实体包含 / point-in-solid / closed manifold / open mesh / UNKNOWN / 离散采样 / swept volume
 - matrix_world 回读 / 192 帧 / 自动装配能力 / 跨场景迁移 / 机械约束与 Blender 父子关系区别
 
 ### 31.4 Agent 调用说明
@@ -1951,6 +1953,14 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 2. 用 `AssemblyTree` 建层级、用 `Joint` 表达约束；闭环件用 `mark_world_driven()` 显式登记。
 3. 世界位姿只能来自 `AssemblySolver`；不要把关键帧当成运动源。
 4. `build_assembly.py` → `build_blender_assembly.py` → `readback_blender.py` → `run_scene_spatial_validation.py` 顺序不可跳。
-5. AABB/OBB 结果只能写候选；只有精确三角面相交才可写碰撞。
+5. AABB 结果只能写候选；真实 OBB 分离可排除假阳性（`safe_by_obb`），但 OBB 命中仍是候选。只有表面相交或封闭实体包含才可写碰撞；开放网格写 `unknown`。
 6. 回读必须重开 `.blend`；192 帧实测误差按 float32 阈值判定，不用 `acos(dot)`。
-7. 新项目尺寸仍是 PROJECT_PARAMETER；未覆盖的需求记 GAP（GAP-042/043）。
+7. 新项目尺寸仍是 PROJECT_PARAMETER；未覆盖的需求记 GAP（GAP-042/043/044）。
+8. 运动碰撞仅为离散帧采样，不是连续扫掠体检测；报告必须声明。
+
+### 31.5 补充修正验收要点
+
+- 修正提交 SHA：见 `CHANGELOG.md` 2026-12-14 补充修正条目。
+- 不重建场景、不重渲染 MP4；`blender_readback.json` 复跑 SHA256 不变，`all_pass=true`。
+- `scene_collision_results.json` 已用真实 OBB + 实体包含逻辑重跑：2112 pair-check、非预期碰撞 0、UNKNOWN 0。
+- 新增 GAP-044：连续扫掠体检测与复杂拓扑包含判定仍未实现。

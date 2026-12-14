@@ -29,6 +29,19 @@ for path in (STAGE / "reusable" / "assembly_structure",
 
 from collision_detection import Mesh  # noqa: E402
 from spatial_validator import SpatialValidator  # noqa: E402
+from transform import matrix4_to_quat  # noqa: E402
+from mathutils import Vector  # noqa: E402
+
+
+class BlenderWorldTransform:
+    """Adapter exposing quaternion + apply() for the pure-Python OBB builder."""
+
+    def __init__(self, matrix):
+        self._matrix = matrix.copy()
+        self.quaternion = matrix4_to_quat(tuple(tuple(row) for row in matrix))
+
+    def apply(self, point):
+        return tuple(self._matrix @ Vector(point))
 
 THRESHOLD_M = 0.003
 PAIRS = [
@@ -51,12 +64,12 @@ CLEARANCE_STRIDE_BY_PAIR = {("GearDriver", "GearDriven"): 4}
 
 
 def world_mesh(obj: bpy.types.Object) -> Mesh:
-    """Triangulate the real object mesh in world coordinates."""
+    """Keep local vertices + the real world transform (true OBB construction)."""
     data = obj.data
     data.calc_loop_triangles()
-    verts = [tuple(obj.matrix_world @ v.co) for v in data.vertices]
+    verts = [tuple(v.co) for v in data.vertices]
     tris = [tuple(tri.vertices) for tri in data.loop_triangles]
-    return Mesh.from_local(verts, tris)
+    return Mesh.from_local(verts, tris, BlenderWorldTransform(obj.matrix_world))
 
 
 def main():
@@ -94,6 +107,11 @@ def main():
     candidates = [r for r in records if not r["exact_collision"] and
                   (r["aabb_candidate"] or r["obb_candidate"])]
     warnings = [r for r in records if r["verdict"] == "clearance_warning"]
+    unknown = [r for r in records if r["verdict"] == "unknown"]
+    containment_hits = [r for r in records if (r["collision_type"] or "").startswith("solid_containment")]
+    surface_hits = [r for r in records if r["collision_type"] == "surface_intersection"]
+    partial_hits = [r for r in records if r["collision_type"] == "partial_volume_overlap"]
+    obb_rejected = [r for r in records if r.get("safe_by_obb")]
     gaps = [r["clearance"]["sampled_min_m"] for r in records
             if r["clearance"]["sampled_min_m"] != float("inf")]
 
@@ -115,17 +133,26 @@ def main():
         "unexpected_collision_pairs": brief(unexpected),
         "gear_mesh_exact_collisions": len(gear_hits),
         "gear_mesh_exact_frames": sorted({r["frame"] for r in gear_hits}),
+        "surface_intersection_hits": len(surface_hits),
+        "partial_volume_overlap_hits": len(partial_hits),
+        "solid_containment_hits": len(containment_hits),
+        "solid_containment_examples": brief(containment_hits, 12),
         "intended_contact_exact_hits": len(contact_hits),
         "intended_contact_hits": brief(contact_hits, 12),
         "coarse_only_candidates": len(candidates),
         "candidate_examples": brief(candidates, 20),
+        "aabb_false_positives_rejected_by_obb": len(obb_rejected),
+        "unknown_verdicts": len(unknown),
+        "unknown_examples": brief(unknown, 12),
         "clearance_warnings": len(warnings),
         "warning_examples": brief(warnings, 20),
         "min_sampled_clearance_m": min(gaps) if gaps else None,
         "verdict_counts": dict(Counter(r["verdict"] for r in records)),
-        "note": "AABB/OBB overlap is a candidate only; exact triangle intersection is required "
-                "for a collision verdict. Clearance is a sampled vertex-to-triangle distance when "
-                "AABB gap <= 0.03 m, otherwise a conservative AABB lower bound (APPROXIMATION).",
+        "collision_type_counts": dict(Counter(r["collision_type"] for r in records)),
+        "note": "AABB is broad; OBB is built from LOCAL bounding box + real matrix_world rotation "
+                "and only narrows candidates. Exact = surface triangle intersection OR closed-manifold "
+                "point-in-solid containment. Open/non-manifold meshes give UNKNOWN. Sampling is discrete "
+                "(not swept volume); clearance is a sampled vertex-to-triangle distance (APPROXIMATION).",
     }
     out = {"summary": summary, "pairs": [{"pair": [a, b], "category": c} for a, b, c in PAIRS],
            "records": records}

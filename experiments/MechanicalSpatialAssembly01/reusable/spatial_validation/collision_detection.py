@@ -10,8 +10,13 @@ CRITICAL RULE (see SPATIAL_VALIDATION_GUIDE.md):
 Levels
 ------
   broad  : AABB / bounding sphere overlap (may false-positive)
-  narrow : OBB SAT overlap (rotated box, still approximate vs true mesh)
-  exact  : triangle-triangle intersection on the supplied mesh surface
+  narrow : OBB SAT overlap, built from LOCAL bounding box + real world rotation
+  exact  : triangle-triangle intersection + point-in-solid containment on the
+           supplied mesh surface (closed/manifold meshes only)
+
+KNOWN LIMITS: OBB is a tight box around the *bounding box*, not around arbitrary
+mesh geometry; an OBB hit is still a candidate, never an exact verdict.  Motion
+checks are discrete frame samples, not continuous swept-volume detection.
 """
 
 from __future__ import annotations
@@ -62,6 +67,18 @@ def unit(a):
     if n < EPS:
         raise ValueError("zero-length vector cannot be normalised")
     return mul(a, 1.0 / n)
+
+
+def quat_rotate(q, v):
+    """Rotate vector by quaternion in (x, y, z, w) order (same as Transform)."""
+    qx, qy, qz, qw = q
+    vx, vy, vz = v
+    tx = 2.0 * (qy * vz - qz * vy)
+    ty = 2.0 * (qz * vx - qx * vz)
+    tz = 2.0 * (qx * vy - qy * vx)
+    return (vx + qw * tx + qy * tz - qz * ty,
+            vy + qw * ty + qz * tx - qx * tz,
+            vz + qw * tz + qx * ty - qy * tx)
 
 
 # ---------------------------------------------------------------------------
@@ -127,19 +144,42 @@ class OBB:
     half: Vec            # half extents along axes
 
     @classmethod
-    def from_aabb_transform(cls, aabb: AABB, transform=None) -> "OBB":
-        """Rotate/translate an AABB by a Transform (assembly_structure.Transform)."""
-        c = aabb.center()
-        h = aabb.half_size()
+    def from_local_aabb(cls, local_aabb: AABB, transform=None) -> "OBB":
+        """Build a REAL oriented box from a LOCAL bounding box + world transform.
+
+        ``local_aabb`` MUST be expressed in the object's local frame.  The world
+        axes are the transformed local axes (quaternion), so rotation direction
+        is preserved.  Never pass a world AABB here: that would silently
+        degrade the OBB back into an AABB.
+        """
+        c = local_aabb.center()
+        h = local_aabb.half_size()
         if transform is None:
             axes = ((1.0, 0.0, 0.0), (0.0, 1.0, 0.0), (0.0, 0.0, 1.0))
             center = c
         else:
-            from transform import quat_rotate  # assembly_structure on sys.path
-            axes = tuple(unit(quat_rotate(transform.quaternion, axis))
+            q = transform.quaternion
+            axes = tuple(unit(quat_rotate(q, axis))
                          for axis in ((1, 0, 0), (0, 1, 0), (0, 0, 1)))
             center = transform.apply(c)
         return cls(center, axes, h)
+
+    # Backwards-compatible alias; kept only for callers that pass a LOCAL AABB.
+    from_aabb_transform = from_local_aabb
+
+    def apply_transform(self, transform) -> "OBB":
+        """Transform this OBB (rotation + translation, no scaling)."""
+        if transform is None:
+            return self
+        q = transform.quaternion
+        return OBB(transform.apply(self.center),
+                   tuple(unit(quat_rotate(q, ax)) for ax in self.axes),
+                   self.half)
+
+    def to_dict(self):
+        return {"center": list(self.center),
+                "axes": [list(a) for a in self.axes],
+                "half": list(self.half)}
 
     def corners(self) -> list:
         out = []
@@ -239,33 +279,57 @@ def triangles_intersect(t1, t2, tol: float = 1e-10) -> bool:
 
 @dataclass
 class Mesh:
-    """World-space triangle mesh sample at one pose."""
-    vertices: list
+    """Triangle mesh at one pose.  Keeps LOCAL geometry + real world transform.
+
+    Keeping the local frame is mandatory: an OBB built from world AABB loses
+    the object's rotation and is not a real OBB at all.
+    """
+    vertices: list                 # world-space vertices
     triangles: list
+    local_vertices: tuple = ()
+    local_aabb: AABB | None = None
+    transform: object | None = None
+    _topology: object | None = None
 
     @classmethod
     def from_local(cls, vertices, triangles, transform=None):
-        if transform is None:
-            v = [vec(p) for p in vertices]
-        else:
-            v = [transform.apply(p) for p in vertices]
-        return cls(v, [tuple(t) for t in triangles])
+        lv = tuple(vec(p) for p in vertices)
+        v = [transform.apply(p) for p in lv] if transform is not None else list(lv)
+        return cls(v, [tuple(t) for t in triangles], lv,
+                   AABB.from_points(lv), transform)
+
+    @classmethod
+    def from_world(cls, vertices, triangles):
+        """Legacy constructor: vertices are already world space (identity OBB)."""
+        wv = tuple(vec(p) for p in vertices)
+        return cls(list(wv), [tuple(t) for t in triangles], wv,
+                   AABB.from_points(wv), None)
 
     def aabb(self) -> AABB:
         return AABB.from_points(self.vertices)
+
+    def local_bounds(self) -> AABB:
+        return self.local_aabb if self.local_aabb is not None else self.aabb()
 
     def sphere(self) -> Sphere:
         return Sphere.from_points(self.vertices)
 
     def obb(self) -> OBB:
-        return OBB.from_aabb_transform(self.aabb())
+        return OBB.from_local_aabb(self.local_bounds(), self.transform)
 
     def tri_points(self, t):
         return tuple(self.vertices[i] for i in t)
 
+    def topology(self) -> "MeshTopology":
+        if self._topology is None:
+            self._topology = mesh_topology(self)
+        return self._topology
+
     def to_dict(self):
-        return {"vertices": [list(v) for v in self.vertices],
-                "triangles": [list(t) for t in self.triangles]}
+        out = {"vertices": [list(v) for v in self.vertices],
+               "triangles": [list(t) for t in self.triangles],
+               "obb": self.obb().to_dict()}
+        return out
 
 
 def mesh_triangles_intersect(a: Mesh, b: Mesh) -> tuple[bool, int]:
@@ -280,6 +344,171 @@ def mesh_triangles_intersect(a: Mesh, b: Mesh) -> tuple[bool, int]:
             if triangles_intersect(pa, pb):
                 return True, 1
     return False, 0
+
+
+# ---------------------------------------------------------------------------
+# Topology + point-in-solid (exact containment for closed manifolds)
+# ---------------------------------------------------------------------------
+@dataclass(frozen=True)
+class MeshTopology:
+    closed: bool
+    manifold: bool
+    boundary_edges: int
+    nonmanifold_edges: int
+    degenerate_triangles: int
+
+    def status(self) -> str:
+        if self.nonmanifold_edges or self.degenerate_triangles:
+            return "nonmanifold"
+        return "closed" if self.closed else "open"
+
+
+def mesh_topology(mesh: Mesh) -> MeshTopology:
+    """Edge-based watertight test by shared triangle indices (not positions)."""
+    counts: dict = {}
+    degenerate = 0
+    for tri in mesh.triangles:
+        if len(set(tri)) != 3:
+            degenerate += 1
+            continue
+        for i, j in ((0, 1), (1, 2), (2, 0)):
+            edge = tuple(sorted((tri[i], tri[j])))
+            counts[edge] = counts.get(edge, 0) + 1
+    boundary = sum(1 for c in counts.values() if c == 1)
+    nonmanifold = sum(1 for c in counts.values() if c > 2)
+    manifold = nonmanifold == 0 and degenerate == 0
+    closed = boundary == 0 and manifold
+    return MeshTopology(closed, manifold, boundary, nonmanifold, degenerate)
+
+
+_RAY_DIRS = (
+    (0.26726124, 0.53452248, 0.80178373),
+    (0.57735027, -0.57735027, 0.57735027),
+    (-0.40824829, 0.81649658, 0.40824829),
+)
+
+
+def point_in_closed_mesh(mesh: Mesh, point, direction=None) -> bool | None:
+    """Parity ray test.  None = indeterminate (point on surface / degenerate)."""
+    p = vec(point)
+    d = unit(vec(direction if direction is not None else _RAY_DIRS[0]))
+    hits, on_surface = [], False
+    for tri in mesh.triangles:
+        a, b, c = mesh.tri_points(tri)
+        e1, e2 = sub(b, a), sub(c, a)
+        h = cross(d, e2)
+        det = dot(e1, h)
+        if abs(det) < 1e-14:
+            continue
+        inv = 1.0 / det
+        s = sub(p, a)
+        u = dot(s, h) * inv
+        if u < -1e-10 or u > 1.0 + 1e-10:
+            continue
+        q = cross(s, e1)
+        v = dot(d, q) * inv
+        if v < -1e-10 or u + v > 1.0 + 1e-10:
+            continue
+        t = dot(e2, q) * inv
+        if abs(t) <= 1e-10:
+            on_surface = True
+        elif t > 0.0:
+            hits.append(t)
+        # t < 0: triangle behind the ray origin, irrelevant for parity.
+    if on_surface:
+        return True  # a closed solid includes its boundary
+    # A ray through an edge/corner hits two triangles at the SAME t; count the
+    # crossing once, otherwise parity flips and inside becomes outside.
+    hits.sort()
+    crossings = 0
+    last = None
+    for t in hits:
+        if last is None or abs(t - last) > 1e-9:
+            crossings += 1
+        last = t
+    return crossings % 2 == 1
+
+
+def point_in_solid_multi(mesh: Mesh, point) -> bool | None:
+    """Majority of three rays; None when fewer than two agree (indeterminate)."""
+    votes = [point_in_closed_mesh(mesh, point, d) for d in _RAY_DIRS]
+    yes = sum(v is True for v in votes)
+    no = sum(v is False for v in votes)
+    if yes >= 2:
+        return True
+    if no >= 2:
+        return False
+    return None
+
+
+@dataclass
+class ContainmentResult:
+    status: str            # checked | checked_sampled | unknown_open_mesh |
+                           # unknown_nonmanifold | unknown_ray | not_checked
+    topology_a: str
+    topology_b: str
+    sampled_a: int = 0
+    sampled_b: int = 0
+    inside_a_in_b: int = 0
+    inside_b_in_a: int = 0
+    a_contained_in_b: bool = False
+    b_contained_in_a: bool = False
+    partial_volume_overlap: bool = False
+
+    def as_dict(self):
+        return {
+            "status": self.status, "topology_a": self.topology_a,
+            "topology_b": self.topology_b, "sampled_a": self.sampled_a,
+            "sampled_b": self.sampled_b, "inside_a_in_b": self.inside_a_in_b,
+            "inside_b_in_a": self.inside_b_in_a,
+            "a_contained_in_b": self.a_contained_in_b,
+            "b_contained_in_a": self.b_contained_in_a,
+            "partial_volume_overlap": self.partial_volume_overlap,
+        }
+
+
+def analyze_containment(a: Mesh, b: Mesh, surface_intersection: bool,
+                        max_sample_vertices: int = 128) -> ContainmentResult:
+    """Solid containment / partial overlap on closed manifolds.
+
+    Vertices are sampled deterministically; for meshes above the sample cap the
+    result is labelled ``checked_sampled`` (APPROXIMATION).  Open or non-manifold
+    meshes return UNKNOWN, never SAFE.
+    """
+    ta, tb = a.topology().status(), b.topology().status()
+    if ta != "closed" or tb != "closed":
+        status = "unknown_nonmanifold" if "nonmanifold" in (ta, tb) else "unknown_open_mesh"
+        return ContainmentResult(status, ta, tb)
+
+    def sample(mesh, other_mesh, other_aabb):
+        n = len(mesh.vertices)
+        stride = max(1, math.ceil(n / max(1, max_sample_vertices)))
+        idx = range(0, n, stride)
+        inside, indeterminate = 0, False
+        for i in idx:
+            p = mesh.vertices[i]
+            if not other_aabb.contains(p):
+                continue
+            r = point_in_solid_multi(other_mesh, p)
+            if r is None:
+                indeterminate = True
+            elif r:
+                inside += 1
+        return inside, len(idx), indeterminate
+
+    inside_a, count_a, ind_a = sample(a, b, b.aabb())
+    inside_b, count_b, ind_b = sample(b, a, a.aabb())
+    if ind_a or ind_b:
+        return ContainmentResult("unknown_ray", ta, tb, count_a, count_b,
+                                 inside_a, inside_b)
+    sampled = count_a + count_b > 2 * max_sample_vertices
+    return ContainmentResult(
+        "checked_sampled" if sampled else "checked", ta, tb,
+        count_a, count_b, inside_a, inside_b,
+        a_contained_in_b=bool(count_a and inside_a == count_a and not surface_intersection),
+        b_contained_in_a=bool(count_b and inside_b == count_b and not surface_intersection),
+        partial_volume_overlap=bool(surface_intersection and inside_a and inside_b),
+    )
 
 
 # ---------------------------------------------------------------------------
@@ -365,5 +594,7 @@ __all__ = [
     "EPS", "vec", "add", "sub", "mul", "dot", "cross", "norm", "unit",
     "AABB", "aabb_overlap", "OBB", "obb_sat_overlap", "Sphere",
     "Mesh", "mesh_triangles_intersect", "triangles_intersect",
+    "MeshTopology", "mesh_topology", "point_in_closed_mesh",
+    "point_in_solid_multi", "ContainmentResult", "analyze_containment",
     "point_triangle_distance", "segment_segment_distance",
 ]

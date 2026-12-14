@@ -430,6 +430,23 @@
 
 ---
 
+## 2026-12-14（MechanicalSpatialAssembly01 · 补充修正：实体包含检测与真实 OBB）
+- 变更类型：修正（空间验证模块 / 测试 / 报告；不改装配结构、场景、样片与其他条目状态）
+- 涉及条目：实验资产 `MECH-ASP-K4`；不改 `MECH-ASP-K1~K3/K5`
+- 变更内容：
+  - `collision_detection.py`：OBB 改由局部包围盒 + 真实世界旋转构造（`from_local_aabb` / `apply_transform`），不再把世界 AABB 当 OBB；`Mesh` 保留局部顶点、局部 AABB 与 transform；新增封闭流形拓扑检查、三射线点在体判定与 `analyze_containment()`；同 t 交点去重避免穿过棱边时奇偶翻转。
+  - `spatial_validator.py`：结果新增 `surface_intersection` / `containment` / `collision_type` / `safe_by_obb`；完全包含判为 `collision`，开放或非流形网格判为 `unknown`，真实 OBB 分离可排除 AABB 假阳性。
+  - `run_scene_spatial_validation.py`：从 `matrix_world` 适配器保留局部网格与真实旋转；摘要新增表面/部分体积/包含/UNKNOWN/OBB 排除统计。
+  - `run_collision_tests.py`：保留原 T1–T6，新增 T7–T15；JSON 中两组独立统计。
+  - 文档更新：`SPATIAL_VALIDATION_GUIDE.md`、`SPATIAL_VALIDATION_REPORT.md`、`AUTOMATION_CAPABILITY_REPORT.md`、模块 README、`INDEX.md` 第 31 节、本 CHANGELOG、`GAPS.md`（新增 GAP-044）。
+- 验证方式：装配结构 51 PASS / 0 FAIL；原空间测试 6 PASS / 0 FAIL；新增 T7–T15 9 PASS / 0 FAIL；场景 192 帧 × 11 对 = 2112 次 pair-check 重跑，非预期精确碰撞 0、齿轮副碰撞 0、实体包含 0、UNKNOWN 0；`blender_readback.json` 复跑 SHA256 不变，`all_pass=true`。
+- 适用技术版本：Python 3.13；Blender 4.5.10 LTS
+- 实际项目验证：否（几何与回读；未做连续扫掠体、复杂拓扑体积积分、动力学）
+- 分支：`learning/mechanical-spatial-assembly-01`
+- 修正提交 SHA：`PENDING_SHA`
+
+---
+
 ## 2026-12-14（MechanicalRackPinion01 · 齿轮齿条实验）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-RACK-001`；关联 `MECH-GEAR-001`、`MECH-CAM-001`、TA-001、QC-001、QC-002，但不改其状态
