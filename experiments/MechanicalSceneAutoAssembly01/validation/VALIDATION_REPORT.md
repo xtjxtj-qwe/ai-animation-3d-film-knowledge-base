@@ -263,7 +263,28 @@ TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1 / SKIP 0      <- A-E
 | 提交文件数 | 41 |
 | 是否合并 main | 否（等待评审） |
 
-文件清单（该提交新增/修改的全部路径）：
+### 11.1 验证一致性修正提交
+
+| 项目 | 值 |
+|---|---|
+| 修正提交 SHA | `c1dead5`（`fix(validation): 修正 RUN-INDEX-ANGLE 的周期计数与符号约定，统一三份产物口径`） |
+| 改动文件数 | 9（2 个代码 + 3 个验证产物 + 4 个说明文档） |
+| 未改动 | 前五阶段实验、`main`、`blend/*.blend`、`renders/*.mp4`、已审核的机构模块 |
+| 说明 | 只修验证器与产物口径，见 §7.1；A–E 仍是 55 项，E08b 仍为 KNOWN，等级未升级 |
+
+| # | 路径 | 改了什么 |
+|---|---|---|
+| 1 | `reusable/scene_validator.py` | `RUN-INDEX-ANGLE` 重写为三条断言 + 模块 docstring 记录平面角/yaw 符号关系 |
+| 2 | `validation/run_scene_tests.py` | runtime 检查打印为 F 组（单独计数）+ F 组 error 也返回非零退出码 |
+| 3 | `validation/assembly_validation.json` | 重跑生成：`runtime_validation.ok=false → true`，`passed 8/9 → 9/9`，`errors` 清空 |
+| 4 | `validation/test_results.txt` | 重跑生成：新增 F 组 9 条 + `F: PASS 9 FAIL 0` 汇总行 |
+| 5 | `validation/asset_discovery_results.json` | 仅 A10 耗时字符串（0.8s → 0.7s），判定未变 |
+| 6 | `validation/VALIDATION_REPORT.md` | 新增 §7.1、§11.1；§5 D04、§7 表、§8 产物校验、§10 同步 |
+| 7 | `validation/KNOWN_LIMITATIONS.md` | 模型层级表补"9 项 runtime 检查（F）" |
+| 8 | `README.md` | 结果行补 F 组 |
+| 9 | `00_Overview/CHANGELOG.md` | 新增本次修正条目 |
+
+文件清单（构建提交新增/修改的全部路径）：
 
 | # | 路径 | 说明 |
 |---|---|---|
