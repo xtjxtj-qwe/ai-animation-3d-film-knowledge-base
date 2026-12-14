@@ -2083,4 +2083,4 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 1. 新机构接入按 `experiments/Mechanical3DRenderingHyperFrames01/template/README.md` 五步走。
 2. 先跑坐标适配器 10 项 → 浏览器 11 项 → 独立进程 10 帧 → QA 23 项，全过才可称确定性。
 3. 官方与自研结论分开记录；官方 render 未运行不得写 PASS。
-4. 新增 GAP-055~058；功能提交 SHA 回填于 CHANGELOG 第十一阶段条目与交付报告。
+4. 新增 GAP-055~058；功能提交 SHA `f6a5d948418ab06634e5da53c0dfd41f3f89d97d`，回填于 CHANGELOG 第十一阶段条目与交付报告。

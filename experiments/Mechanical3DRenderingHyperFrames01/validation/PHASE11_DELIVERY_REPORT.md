@@ -1,6 +1,6 @@
 # 第十一阶段交付报告：真实三维机械动画与 HyperFrames 官方运行时验证
 
-> 功能提交 SHA：`PENDING_SHA`（交付前回填）
+> 功能提交 SHA：`f6a5d948418ab06634e5da53c0dfd41f3f89d97d`
 
 ## 基本信息
 

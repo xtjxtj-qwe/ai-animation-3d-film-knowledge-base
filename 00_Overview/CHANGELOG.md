@@ -26,7 +26,7 @@
 - 适用技术版本：Three.js r160；hyperframes 0.10.43 / Node 22.23.4；FFmpeg 9.1
 - 实际项目验证：是（本阶段两个独立实验目录；官方 CLI 隔离安装）
 - 分支：`learning/mechanical-3d-rendering-hyperframes-runtime-01`
-- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+- 功能提交 SHA：`f6a5d948418ab06634e5da53c0dfd41f3f89d97d`
 
 ---
 
