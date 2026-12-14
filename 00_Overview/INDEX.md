@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-whitworth-quick-return-01`（第四阶段任务 3；任务 4–5 将依次基于前项提交建立）；任务 1–2 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-toggle-linkage-01`（第四阶段任务 4；任务 5 将基于本项提交建立）；任务 1–3 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -1137,3 +1137,67 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 
 
 
+
+
+## 22. MechanicalToggleLinkage01 · 肘节机构与过中心锁止（第四阶段任务 4）
+
+### 22.1 核心结论
+
+- 平面两杆肘节：固定铰 `F=(0,0.105)`、曲柄中心 `O=(0,-0.030)`、`r=0.035`、`a=0.095`、`b=0.075`，死点 `J=(0,0.010)`。
+- 死点条件 `f_y-a=o_y-r+b`；两圆交点按 `sign(φ)` 选支，避免过中心时 `Jx` 跳变。
+- A 组止于死点 `φ=0`，理论间隙 `0.0001 m`，增益封顶 `1e6`；不能保持。
+- B 组到 `φ=0.160 rad`，`J=(0.008569,0.010387)`，`Jx>0`，间隙 `0.000487 m`，几何锁止。
+- 增益 `φ=-0.3→3.747`、`-0.2→5.703`、`-0.1→11.503`、`-0.01→115.346`；这是位移比，不是夹紧力。
+- 样片 108 帧 / 4.5 s，前 3.0 s 扫过死点，后 1.5 s 保持锁止。
+
+### 22.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---|---|---|
+| `MECH-TOGGLE-K1` | [PRINCIPLES.md](../experiments/MechanicalToggleLinkage01/knowledge/PRINCIPLES.md) | 肘节、死点、过中心、虚功与真实边界 |
+| `MECH-TOGGLE-K2` | [GEOMETRY.md](../experiments/MechanicalToggleLinkage01/knowledge/GEOMETRY.md) | 两圆交点、分支、夹紧垫、装配 |
+| `MECH-TOGGLE-K3` | [KINEMATICS.md](../experiments/MechanicalToggleLinkage01/knowledge/KINEMATICS.md) | 输入输出、增益表、连续性、残差 |
+| `MECH-TOGGLE-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalToggleLinkage01/knowledge/IMPLEMENTATION_GUIDE.md) | 模块接口、复现、踩坑、复用关系 |
+
+### 22.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|---|---|---|
+| [toggle_geometry.py](../experiments/MechanicalToggleLinkage01/reusable/toggle_geometry.py) | `ToggleSpec`、死点位置、夹紧垫、几何自检 | Python 标准库 |
+| [toggle_motion.py](../experiments/MechanicalToggleLinkage01/reusable/toggle_motion.py) | `ToggleDrive`、曲柄销、两圆交点、增益、锁止 | `toggle_geometry` |
+| [toggle_validation.py](../experiments/MechanicalToggleLinkage01/reusable/toggle_validation.py) | 参数、闭环、增益、限位、连续性 | 上述两模块 |
+
+调用入口：
+
+```python
+from reusable import ToggleSpec, ToggleDrive
+drive = ToggleDrive(ToggleSpec(), allow_over_center=True)
+state = drive.sample(0.08)
+```
+
+### 22.4 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalToggleLinkage01/validation/VALIDATION_REPORT.md) | 69 项测试、A/B 数值、Blender 回读 |
+| [run_toggle_tests.py](../experiments/MechanicalToggleLinkage01/validation/run_toggle_tests.py) | 可复现测试 |
+| [blender_motion.json](../experiments/MechanicalToggleLinkage01/validation/blender_motion.json) | 6 帧回读，最大误差 `4.63e-10 m` |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalToggleLinkage01/validation/KNOWN_LIMITATIONS.md) | 理论增益、摩擦、弹性、限位边界 |
+
+### 22.5 检索词
+
+- 肘节机构 / Toggle Linkage
+- 过中心 / Over-centre
+- 死点 / Dead Centre
+- 机械增益 / Mechanical Advantage
+- 夹紧自锁 / Clamping Lock
+- 两圆交点 / Circle-Circle Intersection
+- `F_out/F_in=dx_in/dy_out`
+
+### 22.6 Agent 调用说明
+
+1. 先读 `MECH-TOGGLE-K1~K4`；不要把理论增益当夹紧力。
+2. 选支必须用曲柄角符号，不得用“离上一帧最近”代替。
+3. A 组只到死点，B 组才允许 `+0.160 rad`；两者不可混用。
+4. 过中心是几何条件，不是自锁证明。
+5. 第五阶段可 import 本模块做推料/定位，不得复制改名。

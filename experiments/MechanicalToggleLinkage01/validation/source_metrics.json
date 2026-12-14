@@ -1,0 +1,86 @@
+{
+  "experiment": "MechanicalToggleLinkage01",
+  "branch": "learning/mechanical-toggle-linkage-01",
+  "base_commit": "477379e7baf0b77a8e817a31355ece0f54136b5c",
+  "source_files": [
+    "reusable/toggle_geometry.py",
+    "reusable/toggle_motion.py",
+    "reusable/toggle_validation.py",
+    "examples/minimal_example.py",
+    "validation/run_toggle_tests.py",
+    "scripts/build_toggle.py",
+    "scripts/check_blender.py"
+  ],
+  "geometry": {
+    "fixed_pivot_m": [0.0, 0.105],
+    "crank_pivot_m": [0.0, -0.030],
+    "crank_radius_m": 0.035,
+    "input_link_m": 0.095,
+    "output_link_m": 0.075,
+    "dead_joint_m": [0.0, 0.010],
+    "clamp_pad_m": [0.040, 0.014],
+    "workpiece_top_m": 0.0029,
+    "over_center_stop_rad": 0.160,
+    "near_dead_stop_rad": -0.004
+  },
+  "operating_cases": {
+    "A": {
+      "mode": "stop_at_dead_centre",
+      "phi_range_rad": [-0.004, 0.0],
+      "joint_at_stop_m": [0.0, 0.010],
+      "clamp_gap_at_stop_m": 0.000100,
+      "gain_at_minus_0_01": 115.346
+    },
+    "B": {
+      "mode": "over_centre_locked",
+      "phi_range_rad": [-0.300, 0.160],
+      "joint_at_stop_m": [0.008569, 0.010387],
+      "clamp_gap_at_stop_m": 0.000487,
+      "gain_at_stop": 7.158
+    }
+  },
+  "gain_samples": {
+    "-0.300": 3.747,
+    "-0.200": 5.703,
+    "-0.100": 11.503,
+    "-0.010": 115.346,
+    "0.000": 1000000.0
+  },
+  "tests": {
+    "total": 69,
+    "pass": 69,
+    "fail": 0,
+    "groups": {"A": 23, "B": 23, "guard": 7, "drive": 6, "gain": 4, "clamp": 3, "variant": 3},
+    "results_json": "validation/toggle_validation_results.json",
+    "results_txt": "validation/toggle_test_results.txt"
+  },
+  "blender": {
+    "version": "4.5.10 LTS",
+    "engine": "BLENDER_WORKBENCH",
+    "resolution": [720, 720],
+    "fps": 24,
+    "frames": 108,
+    "duration_s": 4.5,
+    "motion_seconds": 3.0,
+    "hold_seconds": 1.5,
+    "readback_frames": [1, 35, 48, 60, 90, 108],
+    "max_joint_error_m": 4.63e-10,
+    "max_pad_error_m": 4.74e-10,
+    "max_crank_angle_error_deg": 6.83e-7,
+    "blend": "blend/MechanicalToggleLinkage01.blend",
+    "video": "renders/toggle_linkage_01.mp4",
+    "contact_sheet": "renders/toggle_contact_sheet.png",
+    "stills": [
+      "renders/stills/toggle_f001.png",
+      "renders/stills/toggle_f035.png",
+      "renders/stills/toggle_f048.png",
+      "renders/stills/toggle_f060.png",
+      "renders/stills/toggle_f090.png",
+      "renders/stills/toggle_f108.png"
+    ]
+  },
+  "reuse": {
+    "imports_from_previous_experiments": [],
+    "note": "No previous module is imported; the two-link toggle does not exist in the library and copying a four-bar module would violate the no-rename-reuse rule. Future stage-5 may import this module."
+  }
+}

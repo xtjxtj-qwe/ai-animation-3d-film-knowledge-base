@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalToggleLinkage01 · 肘节与过中心锁止）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-TOGGLE-001`；关联 `MECH-WITHWORTH-001`（对照，不复用代码）、`MECH-GENEVA-001`（后续组合）
+- 知识来源：本轮 `MechanicalToggleLinkage01` 两圆交点闭式解、虚功位移比、Blender 108 帧样片与回读
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/toggle_geometry.py`、`toggle_motion.py`、`toggle_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_toggle_tests.py`、`toggle_validation_results.json`、`toggle_test_results.txt`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`blender_motion.json`、`source_metrics.json`。
+  - 新增 `scripts/build_toggle.py`、`scripts/check_blender.py`、`blend/MechanicalToggleLinkage01.blend`、720×720 / 24 fps / 108 帧 / 4.500 s MP4、5 帧接触表与 6 张静帧。
+  - 更新 `00_Overview/INDEX.md` 第 22 节、本 CHANGELOG、`GAPS.md`（新增 GAP-029）。
+- 验证方式：`69 PASS, 0 FAIL`；A 组止于死点、B 组 `Jx=+0.008569 m`；Blender 回读最大位置误差 `4.63e-10 m`、角误差 `6.83e-7°`；最小示例实际 `TOGGLE_EXAMPLE_OK`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（刚性平面运动学与关键帧一致性；未做摩擦、弹性、夹紧力标定）
+- 分支：`learning/mechanical-toggle-linkage-01`；基线 `477379e7baf0b77a8e817a31355ece0f54136b5c`
+
+---
+
 ## 2026-12-14（MechanicalWhitworthQuickReturn01 · Whitworth 急回机构）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-WITHWORTH-001`；关联 `MECH-SLIDER-CRANK-001`（对照，不复用代码）与 `MECH-GENEVA-001`（间歇运动对照）
