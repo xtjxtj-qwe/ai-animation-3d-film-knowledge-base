@@ -1,0 +1,18 @@
+{
+  "component_id": "camera.static_three_quarter",
+  "name": "静态三分之四视角",
+  "category": "camera-motion",
+  "description": "固定机位；用于证明机械运动不依赖摄像机移动。",
+  "capabilities": ["camera", "static", "independent_channel"],
+  "input_parameters": [
+    {"name": "position_m", "kind": "vector3_m", "unit": "m", "source": "project_parameter", "required": true},
+    {"name": "look_at_m", "kind": "vector3_m", "unit": "m", "source": "project_parameter", "required": true},
+    {"name": "fov_deg", "kind": "angle_rad", "unit": "deg", "source": "project_parameter", "required": false, "default": 42}
+  ],
+  "output": {"kind": "camera_state", "description": "独立 camera 表"},
+  "dependencies": [],
+  "compatible_components": ["scene.geneva_drive_3d", "mechanical.geneva_wheel"],
+  "limitations": ["摄像机不得写入机械部件字段", "仅 2.5D 近似呈现"],
+  "evidence_level": "APPROXIMATION",
+  "example_usage": "camera.enabled=false → 机械字段不变"
+}

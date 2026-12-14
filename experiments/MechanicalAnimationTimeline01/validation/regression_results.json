@@ -1,0 +1,16 @@
+{
+  "phase": "Stage 10 regression",
+  "date": "2026-12-14",
+  "checks": [
+    {"name": "metadata_validator", "result": "entries=30 errors=0 warnings=0", "verdict": "PASS"},
+    {"name": "metadata_status", "result": "LIMITED_PRODUCTION=9 VERIFIED=2 REVIEWED=19; E3=9 E2=2 E1=19", "verdict": "PASS"},
+    {"name": "link_checker", "result": "md=322 links=513 broken=0", "verdict": "PASS"},
+    {"name": "run_final_tests", "result": "32/32", "verdict": "PASS"},
+    {"name": "TC-001 original 21 IDs", "result": "missing=[]; 24 PASS / 1 SKIPPED / 0 hard fail", "verdict": "PASS"},
+    {"name": "frame_interface", "result": "17/17 PASS", "verdict": "PASS"},
+    {"name": "browser_seekable", "result": "22/22 PASS", "verdict": "PASS"},
+    {"name": "catalog", "result": "10/10 PASS", "verdict": "PASS"},
+    {"name": "automated_QA", "result": "59 total / 57 PASS / 0 FAIL / 2 SKIPPED", "verdict": "PASS"}
+  ],
+  "note": "校验脚本自动改写的 artifacts/*.json 已恢复基线；前九阶段已验收资产未被覆盖。"
+}

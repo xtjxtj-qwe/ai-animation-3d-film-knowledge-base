@@ -1,0 +1,17 @@
+{
+  "component_id": "transition.hard_cut",
+  "name": "硬切转场",
+  "category": "transition",
+  "description": "按帧号在两个场景间硬切，不引入随机或实时状态。",
+  "capabilities": ["transition", "deterministic"],
+  "input_parameters": [
+    {"name": "frame_index", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true},
+    {"name": "cut_frame", "kind": "frame_index", "unit": "frame", "source": "project_parameter", "required": true}
+  ],
+  "output": {"kind": "scene_selection", "description": "当前应显示的场景 id"},
+  "dependencies": [],
+  "compatible_components": ["scene.geneva_drive_3d", "caption.timeline_note"],
+  "limitations": ["不支持模糊/粒子等不确定效果", "切换点必须落在整数帧"],
+  "evidence_level": "DERIVED",
+  "example_usage": "scene = frame < cut_frame ? 'A' : 'B'"
+}

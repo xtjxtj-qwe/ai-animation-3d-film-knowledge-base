@@ -1,0 +1,43 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "stage10-mechanical-animation-component-schema",
+  "title": "Mechanical animation component metadata",
+  "type": "object",
+  "required": [
+    "component_id", "name", "category", "description", "input_parameters",
+    "output", "dependencies", "compatible_components", "limitations",
+    "evidence_level", "example_usage"
+  ],
+  "properties": {
+    "component_id": {"type": "string", "pattern": "^[a-z0-9_.-]+$"},
+    "name": {"type": "string", "minLength": 1},
+    "category": {"enum": [
+      "mechanism-body", "mechanical-moving-part", "motion-path",
+      "mechanical-annotation", "data-panel", "camera-motion",
+      "transition", "caption", "chart", "3d-scene", "light-effect", "audio-timeline"
+    ]},
+    "description": {"type": "string", "minLength": 1},
+    "capabilities": {"type": "array", "items": {"type": "string"}},
+    "input_parameters": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "unit", "source"],
+        "properties": {
+          "name": {"type": "string"},
+          "kind": {"enum": ["angle_rad", "length_m", "vector3_m", "time_s", "frame_index", "text", "asset_id", "boolean"]},
+          "unit": {"type": "string"},
+          "source": {"enum": ["computed", "user_specified", "project_parameter", "unresolved"]},
+          "required": {"type": "boolean"},
+          "default": {}
+        }
+      }
+    },
+    "output": {"type": "object", "required": ["kind"], "properties": {"kind": {"type": "string"}, "description": {"type": "string"}}},
+    "dependencies": {"type": "array", "items": {"type": "string"}},
+    "compatible_components": {"type": "array", "items": {"type": "string"}},
+    "limitations": {"type": "array", "items": {"type": "string"}, "minItems": 1},
+    "evidence_level": {"enum": ["VERIFIED", "DERIVED", "APPROXIMATION", "UNVERIFIED"]},
+    "example_usage": {"type": "string", "minLength": 1}
+  }
+}

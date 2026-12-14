@@ -1,0 +1,18 @@
+{
+  "component_id": "mechanical.geneva_wheel",
+  "name": "日内瓦槽轮输出件",
+  "category": "mechanical-moving-part",
+  "description": "4 槽外槽轮；index 段按精确外啮合定律转动，dwell 段严格静止。",
+  "capabilities": ["moving_part", "output_member", "rotation_z", "intermittent_indexing", "dwell"],
+  "input_parameters": [
+    {"name": "frame_index", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true},
+    {"name": "wheel_angle_rad", "kind": "angle_rad", "unit": "rad", "source": "computed", "required": true},
+    {"name": "phase", "kind": "text", "unit": "-", "source": "computed", "required": false}
+  ],
+  "output": {"kind": "part_state", "description": "geneva_wheel.rotation_rad 与 phase"},
+  "dependencies": ["mechanical.drive_pin", "mech.base_frame"],
+  "compatible_components": ["panel.phase_monitor", "chart.phase_timeline", "caption.timeline_note"],
+  "limitations": ["理想运动学：无接触求解、无冲击/间隙/摩擦/惯性", "工程可行性未验证"],
+  "evidence_level": "VERIFIED",
+  "example_usage": "wheel.rotation_rad = sample(theta).wheel_angle_rad"
+}

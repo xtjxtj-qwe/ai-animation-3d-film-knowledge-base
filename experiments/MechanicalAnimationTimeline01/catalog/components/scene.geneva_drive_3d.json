@@ -1,0 +1,18 @@
+{
+  "component_id": "scene.geneva_drive_3d",
+  "name": "日内瓦机构 3D 场景宿主",
+  "category": "3d-scene",
+  "description": "由逐帧数据驱动的 3D/2.5D 场景宿主；只设置部件 transform，不自行推进机构。",
+  "capabilities": ["scene_host", "frame_driven", "seekable"],
+  "input_parameters": [
+    {"name": "frames", "kind": "text", "unit": "-", "source": "computed", "required": true},
+    {"name": "frame_index", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true},
+    {"name": "camera_state", "kind": "vector3_m", "unit": "m", "source": "computed", "required": false}
+  ],
+  "output": {"kind": "scene", "description": "可渲染的一帧场景状态"},
+  "dependencies": ["mech.base_frame", "mechanical.drive_crank", "mechanical.drive_pin", "mechanical.geneva_wheel"],
+  "compatible_components": ["camera.orbit_independent", "panel.phase_monitor", "transition.hard_cut"],
+  "limitations": ["当前验证片为 2.5D DOM 近似，不是真实 Blender 3D 重渲染", "几何尺寸为近似"],
+  "evidence_level": "APPROXIMATION",
+  "example_usage": "host.seekFrame(n) → 为每个 part_id 设置 position/rotation"
+}

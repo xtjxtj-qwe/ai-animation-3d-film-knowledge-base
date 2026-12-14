@@ -1,0 +1,19 @@
+{
+  "component_id": "caption.timeline_note",
+  "name": "时间轴说明字幕",
+  "category": "caption",
+  "description": "按帧区间显示的简短说明字幕，例如 index / dwell 阶段提示。",
+  "capabilities": ["caption", "timed_visibility"],
+  "input_parameters": [
+    {"name": "frame_index", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true},
+    {"name": "text", "kind": "text", "unit": "-", "source": "user_specified", "required": true},
+    {"name": "start_frame", "kind": "frame_index", "unit": "frame", "source": "project_parameter", "required": true},
+    {"name": "duration_frames", "kind": "frame_index", "unit": "frame", "source": "project_parameter", "required": true}
+  ],
+  "output": {"kind": "timed_text", "description": "仅在 [start, start+duration) 可见"},
+  "dependencies": [],
+  "compatible_components": ["panel.phase_monitor", "transition.hard_cut"],
+  "limitations": ["字体与渲染环境跨机器可能有像素差", "字幕不构成机械运动证据"],
+  "evidence_level": "APPROXIMATION",
+  "example_usage": "visible = frame>=start_frame && frame<start_frame+duration_frames"
+}

@@ -1,0 +1,17 @@
+{
+  "component_id": "mechanical.drive_crank",
+  "name": "输入曲柄",
+  "category": "mechanical-moving-part",
+  "description": "由帧数据给定的输入角驱动的曲柄；角度来自已验证 Geneva 模块的 theta。",
+  "capabilities": ["moving_part", "input_member", "rotation_z"],
+  "input_parameters": [
+    {"name": "frame_index", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true},
+    {"name": "input_angle_rad", "kind": "angle_rad", "unit": "rad", "source": "computed", "required": true}
+  ],
+  "output": {"kind": "part_state", "description": "drive_crank.position_m / rotation_rad"},
+  "dependencies": ["mech.base_frame"],
+  "compatible_components": ["mechanical.drive_pin", "motion.index_arc", "chart.phase_timeline"],
+  "limitations": ["只表达运动学角度，不含扭矩/刚度", "不得由 GSAP 自行补间产生角度"],
+  "evidence_level": "VERIFIED",
+  "example_usage": "adapter.seekFrame(n) → transform=rotate(-theta*180/pi)"
+}

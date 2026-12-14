@@ -1,0 +1,17 @@
+{
+  "component_id": "mech.base_frame",
+  "name": "固定机架基准",
+  "category": "mechanism-body",
+  "description": "机械装置的静止基准底板；不参与运动学，不产生位移或旋转。",
+  "capabilities": ["static_reference", "mounting_datum"],
+  "input_parameters": [
+    {"name": "position_m", "kind": "vector3_m", "unit": "m", "source": "project_parameter", "required": false, "default": [0, 0, 0]},
+    {"name": "size_m", "kind": "vector3_m", "unit": "m", "source": "project_parameter", "required": false}
+  ],
+  "output": {"kind": "static_part", "description": "恒定位移零、旋转零的基准体"},
+  "dependencies": [],
+  "compatible_components": ["mechanical.drive_crank", "mechanical.geneva_wheel", "annotation.part_label"],
+  "limitations": ["几何尺寸为近似值，不代表真实 CAD 包络", "不得将其标记为运动件"],
+  "evidence_level": "APPROXIMATION",
+  "example_usage": "scene.add('mech.base_frame', {position_m:[0,0,0]})"
+}

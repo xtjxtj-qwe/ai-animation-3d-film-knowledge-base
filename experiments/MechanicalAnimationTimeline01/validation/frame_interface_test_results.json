@@ -1,0 +1,120 @@
+{
+  "artifact": "frame_interface_test_results.json",
+  "mechanism": "external_geneva_4slot",
+  "evidence_source": "experiments/MechanicalGenevaDrive01/validation/VALIDATION_REPORT.md (100 PASS)",
+  "config_source": "reusable/frame_interface.py DEFAULT_CONFIG",
+  "tests": [
+    {
+      "group": "sequential",
+      "name": "144 frames evaluated",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "schema",
+      "name": "required fields present",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "schema",
+      "name": "all numeric fields finite",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "schema",
+      "name": "determinism flags asserted",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "time",
+      "name": "theta = theta0 + omega * (frame/fps)",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "random_access",
+      "name": "20 frames in random order identical",
+      "verdict": "PASS",
+      "detail": "frames=[6, 8, 9, 15, 16]..."
+    },
+    {
+      "group": "repeat_access",
+      "name": "10 frames x3 identical (incl. camera toggle)",
+      "verdict": "PASS",
+      "detail": "frames=[7, 15, 27, 28, 43]..."
+    },
+    {
+      "group": "motion_reality",
+      "name": "input crank rotates",
+      "verdict": "PASS",
+      "detail": "span=15.5989 rad"
+    },
+    {
+      "group": "motion_reality",
+      "name": "drive pin translates",
+      "verdict": "PASS",
+      "detail": "dx=0.3111 dy=0.3111 m"
+    },
+    {
+      "group": "motion_reality",
+      "name": "output wheel rotates",
+      "verdict": "PASS",
+      "detail": "span=4.7124 rad"
+    },
+    {
+      "group": "motion_reality",
+      "name": "output sign follows Geneva law",
+      "verdict": "PASS",
+      "detail": "-0.0000 -> -4.7124 rad"
+    },
+    {
+      "group": "motion_reality",
+      "name": "declared static parts never move",
+      "verdict": "PASS",
+      "detail": "positions constant and rotations zero across 144 frames"
+    },
+    {
+      "group": "motion_reality",
+      "name": "dwell output angular velocity is zero",
+      "verdict": "PASS",
+      "detail": "dwell_frames=100"
+    },
+    {
+      "group": "motion_reality",
+      "name": "output wheel constant within each dwell run",
+      "verdict": "PASS",
+      "detail": "runs=3"
+    },
+    {
+      "group": "motion_reality",
+      "name": "no unexpected output jump",
+      "verdict": "PASS",
+      "detail": "max_step=0.26049 rad"
+    },
+    {
+      "group": "camera",
+      "name": "camera on/off leaves mechanism identical",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "camera",
+      "name": "camera orbit can move independently",
+      "verdict": "PASS",
+      "detail": ""
+    }
+  ],
+  "summary": {
+    "total": 17,
+    "pass": 17,
+    "fail": 0
+  },
+  "known_limits": [
+    "kinematics only: no contact, impact, clearance, friction or dynamics",
+    "visual coordinates are APPROXIMATION, not measured CAD envelopes",
+    "no official HyperFrames runtime was used (user declined installation)"
+  ]
+}

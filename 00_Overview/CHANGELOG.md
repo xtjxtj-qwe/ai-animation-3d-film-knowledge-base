@@ -17,6 +17,20 @@
 
 ---
 
+## 2026-12-14（MechanicalAnimationTimeline01 · 第十阶段机械动画确定性时间轴与 HyperFrames 学习验证）
+- 变更类型：新增（独立实验资产 + 正式知识条目；不修改 main、不覆盖前九阶段资产）
+- 涉及条目：`00_Overview/ANIMATION_TIMELINE_PRINCIPLES.md`；`INDEX.md` §33；`GAPS.md` GAP-051~054；`references/HyperFrames/` 六份研究；两个独立实验目录
+- 知识来源：HyperFrames 官方 README/docs/SKILL.md（GitHub raw 与 API）；本仓库 `MechanicalGenevaDrive01` 100 PASS 验证报告；本阶段实测
+- 变更内容：建立 `evaluate_frame(frame_index, fps, config)` 确定性帧接口（复用外日内瓦槽轮运动学）、14 个机械动画组件元数据、自动 QA 入口、本地自研 frame adapter 与 6 s 验证片；完成 Remotion/HyperFrames 路线对比与采纳建议
+- 验证方式：帧接口 17/17 PASS；浏览器 22/22 PASS；组件 10/10 PASS；QA 59 项 57 PASS / 0 FAIL / 2 SKIPPED；144 PNG + MP4 1280×720/24 fps + 8 关键帧联系表；知识库 metadata/links/final tests 回归
+- 适用技术版本：Node 22.23.4（原生 CLI，无第三方安装）；Chrome 本地；FFmpeg 9.1；Blender 4.5 未参与本阶段渲染
+- 实际项目验证：是（`experiments/MechanicalAnimationTimeline01`、`experiments/HyperFramesSeekableAnimation01`）；HyperFrames 官方 runtime 未安装、未验证
+- 决策记录：用户明确选择「不安装第三方依赖」；官方 HyperFrames 的 lint/check/snapshot/render 未运行，报告中保持 SKIPPED
+- 分支：`learning/mechanical-animation-timeline-hyperframes-01`
+- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+
+---
+
 ## 2026-12-14（MechanicalScenePlanningLayout01 · 第九阶段机械场景智能规划与空间布局）
 - 变更类型：新增（独立实验资产；不修改 main、不修改前八阶段已审核模块）
 - 涉及条目：实验资产 `MECH-SPL-001`；索引 `INDEX.md` §32；`GAPS.md` GAP-045~050；不改 30 条领域条目状态

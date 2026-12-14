@@ -1,0 +1,18 @@
+{
+  "component_id": "audio.click_track",
+  "name": "分度点提示音轨",
+  "category": "audio-timeline",
+  "description": "在 index→dwell 切换帧放置短音，用于验证音画时间轴同步。",
+  "capabilities": ["audio", "timeline_sync", "event_marker"],
+  "input_parameters": [
+    {"name": "events", "kind": "text", "unit": "-", "source": "computed", "required": true},
+    {"name": "duration_frames", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true},
+    {"name": "asset_id", "kind": "asset_id", "unit": "-", "source": "project_parameter", "required": false}
+  ],
+  "output": {"kind": "audio_track", "description": "与视频帧数对齐的音频事件轨"},
+  "dependencies": [],
+  "compatible_components": ["panel.phase_monitor", "caption.timeline_note"],
+  "limitations": ["本阶段验证片未包含实际音频文件；组件仅定义时间轴结构", "音频不构成机械运动证据"],
+  "evidence_level": "UNVERIFIED",
+  "example_usage": "events = frames.filter((f,i)=>phase changes).map(f=>f.frame_index/fps)"
+}

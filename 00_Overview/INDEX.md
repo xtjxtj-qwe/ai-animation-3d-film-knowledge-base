@@ -2015,3 +2015,44 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 4. `workpiece_locating` 0 候选时必须返回 `INFEASIBLE`，不得把夹紧冒充定位。
 5. AABB 只作粗筛，OBB 分离可驳回假阳性；离散运动检查不是连续碰撞检测。
 6. 新增 GAP-045~050；功能提交 SHA `eb28df0663d5ec49a5def9cc0de0160ba90413fe`，回填记录见 CHANGELOG 第九阶段条目与能力评估报告。
+
+---
+
+## 33. 第十阶段 · 机械动画确定性时间轴与 HyperFrames 学习验证
+
+- 基础分支：`learning/mechanical-scene-planning-layout-01`；基础提交 `a98ee1ff218ab2184dd58279a28578c98e530aa6`。
+- 新分支：`learning/mechanical-animation-timeline-hyperframes-01`。不修改 main 与前九阶段已验收资产。
+- 正式知识：[ANIMATION_TIMELINE_PRINCIPLES.md](ANIMATION_TIMELINE_PRINCIPLES.md)（统一帧接口、复用边界、框架无关分层、QA）。
+- 官方研究：`references/HyperFrames/` 六份文档（项目分析、Agent Skills、Seekable Animation、Component Catalog、Video QA、采纳建议）。
+- 实验：`experiments/MechanicalAnimationTimeline01/`（帧接口、schema、组件目录、QA、路线对比）；`experiments/HyperFramesSeekableAnimation01/`（本地自研 frame adapter、144 帧验证、样片）。
+
+### 33.1 关键结论
+
+1. 选择已验证外日内瓦槽轮（100 PASS）作验证机构；不重写运动学公式。
+2. 统一接口 `evaluate_frame(frame_index, fps, config)`：无历史、无累计 delta、无墙钟、无随机；摄像机与机械状态分离。
+3. 用户决定**不安装** HyperFrames 与任何第三方依赖：官方 `lint/check/snapshot/render` 未运行，QA 记 SKIPPED，不得写 PASS。
+4. 自研兼容 frame adapter 完成 144 顺序 / 20 随机 / 10 重复 / 10 独立进程一致性测试；机械部件真实运动，摄像机独立。
+5. 不默认新工具更优；Remotion 参考案例与 skills 保留，统一帧接口可喂给不同呈现层。
+
+### 33.2 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| `experiments/MechanicalAnimationTimeline01/validation/frame_interface_test_results.json` | 帧接口 17/17 PASS |
+| `experiments/HyperFramesSeekableAnimation01/validation/seekable_frame_tests.json` | 浏览器 22/22 PASS |
+| `experiments/MechanicalAnimationTimeline01/validation/catalog_test_results.json` | 组件 10/10 PASS |
+| `experiments/MechanicalAnimationTimeline01/qa/qa_report.json` | 59 项 / 57 PASS / 0 FAIL / 2 SKIPPED |
+| `experiments/HyperFramesSeekableAnimation01/renders/seekable_geneva_6s.mp4` · `contact_sheet.png` | 6 s / 1280×720 / 24 fps 验证片与关键帧联系表 |
+| `experiments/MechanicalAnimationTimeline01/REMOTION_VS_HYPERFRAMES.md` | 路线对比与五个决策回答 |
+
+### 33.3 检索词
+
+确定性时间轴 / deterministic timeline · seekable animation · frame adapter · 随机帧访问 / random frame access · 重复帧一致性 · 机械运动真实性 · 摄像机独立性 · Agent Skills · Component Catalog · Video QA · HyperFrames · Remotion 对比
+
+### 33.4 调用说明
+
+1. 动画任务先读 `ANIMATION_TIMELINE_PRINCIPLES.md`，再读 `experiments/MechanicalAnimationTimeline01/README.md`。
+2. 帧值必须由 `evaluate_frame()` 求出；禁止用 GSAP/摄像机补间伪装机械运动。
+3. 任何新呈现层都必须通过乱序与重复帧测试后才可称确定性。
+4. 自动 QA 不替代人工观看；必须查看关键帧联系表。
+5. 新增 GAP-051~054；功能提交 SHA 回填于 CHANGELOG 第十阶段条目与交付报告。

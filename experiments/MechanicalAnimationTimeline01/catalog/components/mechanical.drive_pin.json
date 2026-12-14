@@ -1,0 +1,17 @@
+{
+  "component_id": "mechanical.drive_pin",
+  "name": "曲柄销",
+  "category": "mechanical-moving-part",
+  "description": "曲柄端点销，位置由 theta 的三角函数直接求出，用于驱动槽轮。",
+  "capabilities": ["moving_part", "input_member", "translation_xy"],
+  "input_parameters": [
+    {"name": "frame_index", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true},
+    {"name": "pin_position_m", "kind": "vector3_m", "unit": "m", "source": "computed", "required": true}
+  ],
+  "output": {"kind": "part_state", "description": "drive_pin.position_m（世界坐标）"},
+  "dependencies": ["mechanical.drive_crank"],
+  "compatible_components": ["mechanical.geneva_wheel", "motion.index_arc"],
+  "limitations": ["忽略销套间隙与接触变形", "视觉半径为近似"],
+  "evidence_level": "VERIFIED",
+  "example_usage": "pin.x = crank_x + r*cos(theta); pin.y = crank_y + r*sin(theta)"
+}

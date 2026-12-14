@@ -1,0 +1,17 @@
+{
+  "component_id": "fx.edge_glow",
+  "name": "边缘光效",
+  "category": "light-effect",
+  "description": "静态描边发光；不随时间变化，不与机械运动耦合。",
+  "capabilities": ["lighting", "static_effect"],
+  "input_parameters": [
+    {"name": "intensity", "kind": "text", "unit": "-", "source": "project_parameter", "required": false, "default": "0.4"},
+    {"name": "color", "kind": "text", "unit": "-", "source": "project_parameter", "required": false}
+  ],
+  "output": {"kind": "visual_effect", "description": "静态视觉层"},
+  "dependencies": [],
+  "compatible_components": ["scene.geneva_drive_3d", "motion.index_arc"],
+  "limitations": ["不得用于证明机械运动", "跨浏览器渲染可能有像素差"],
+  "evidence_level": "APPROXIMATION",
+  "example_usage": "border-color:#6fd6c6; box-shadow:0 0 18px rgba(111,214,198,.25)"
+}

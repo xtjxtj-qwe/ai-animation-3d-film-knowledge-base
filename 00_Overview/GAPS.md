@@ -56,11 +56,15 @@
 | GAP-048 | 规划评分权重未经工程标定 | 09 | 2026-12-14 | P1 | OPEN | 7 维评分（能力匹配 0.30 / 参数 0.25 / IO 0.15 / 空间 0.10 / 验证 0.10 / 复杂度 0.07 / GAP 0.03）为启发式，逐维标注 basis 但无真实产线数据标定。关闭需用多项目实测校准权重并给出误差范围 |
 | GAP-049 | 规划算法跨项目参数未验证 | 09 | 2026-12-14 | P1 | OPEN | 仅在 CASE_A/B 两个需求与 10 条解析用例上回归；新项目的 footprint 规则、gap/层深、需求词表未重新标定。禁止新项目继承本阶段默认参数，必须新建项目 Profile |
 | GAP-050 | 需求解析为关键词规则，非通用 NLU | 09 | 2026-12-14 | P2 | OPEN | 12 类功能与 13 参数依赖保守关键词；未覆盖表述落 UNKNOWN（期望行为，不猜测）。关闭需扩展同义词与上下文推理并通过 10+ 异构真实需求回归 |
+| GAP-051 | 官方 HyperFrames runtime 未安装、未验证 | 10 | 2026-12-14 | P1 | OPEN | 用户明确决定不安装第三方依赖。官方 `lint/check/snapshot/render`、虚拟时钟、Puppeteer 引擎、`FrameAdapter` v0 接口兼容性均未运行；本阶段只做官方资料研究 + 本地自研兼容层。关闭需在隔离项目安装官方 CLI 并重跑逐帧、QA 与渲染对照，禁止把自研层结果写成官方 HyperFrames VERIFIED |
+| GAP-052 | 验证片为 2.5D DOM 近似，非真实 3D/CAD 包络 | 10 | 2026-12-14 | P2 | OPEN | 帧状态来自已验证运动学，但呈现层坐标为像素近似；未用真实网格/材质/光照重渲染，也未做 Blender 回读。关闭需把同一帧数据接入第八阶段装配模块并至少 96 帧 `matrix_world` 回读 |
+| GAP-053 | 音频时间轴与人工成片观看未验证 | 10 | 2026-12-14 | P2 | OPEN | 组件 `audio.click_track` 为 UNVERIFIED，本阶段样片无音轨，音画同步未实测；自动 QA 只做关键帧空白/分辨率/帧率检查，不替代人工观看。关闭需接实际音频、核对时长并保留人工 REVIEW 记录 |
+| GAP-054 | Remotion 与 HyperFrames 未做同环境基准对比 | 10 | 2026-12-14 | P2 | OPEN | 本仓库无 Remotion 工程（`artifacts/TC-001` 是 Three.js/Puppeteer 确定性测试，非 Remotion）；HyperFrames 未安装。官方对比为单次运行，不构成统计结论。关闭需在同机同片段分别安装并渲染，比较帧一致性、耗时、依赖体积与维护成本 |
 
 ## 优先级说明
 
 - P0：阻断「专业级」判定（GAP-009、GAP-045）。
-- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049）。
-- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050）。
+- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051）。
+- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054）。
 
 所有 OPEN 缺口在关闭前，相关条目不得升级到 PRODUCTION。

@@ -1,0 +1,17 @@
+{
+  "component_id": "chart.phase_timeline",
+  "name": "相位时间曲线",
+  "category": "chart",
+  "description": "绘制输入角与输出角随帧变化的关系曲线，用于验证 index/dwell 特征。",
+  "capabilities": ["chart", "data_visualization", "qa_evidence"],
+  "input_parameters": [
+    {"name": "series", "kind": "text", "unit": "-", "source": "computed", "required": true},
+    {"name": "frame_index", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true}
+  ],
+  "output": {"kind": "chart", "description": "输入/输出角度曲线及当前帧游标"},
+  "dependencies": ["mechanical.drive_crank", "mechanical.geneva_wheel"],
+  "compatible_components": ["panel.phase_monitor", "motion.index_arc"],
+  "limitations": ["曲线由帧数据派生，不能反向推导机械状态", "只用于展示与 QA 辅助"],
+  "evidence_level": "DERIVED",
+  "example_usage": "series = frames.map(f => [f.frame_index, f.mechanism.parts.geneva_wheel.rotation_rad[2]])"
+}

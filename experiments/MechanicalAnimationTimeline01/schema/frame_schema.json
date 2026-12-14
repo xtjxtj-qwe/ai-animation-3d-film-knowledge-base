@@ -1,0 +1,72 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "stage10-frame-schema",
+  "title": "Mechanical deterministic frame state",
+  "type": "object",
+  "required": ["frame_index", "time_s", "mechanism", "camera", "determinism"],
+  "properties": {
+    "frame_index": {"type": "integer", "minimum": 0},
+    "time_s": {"type": "number", "minimum": 0},
+    "mechanism": {
+      "type": "object",
+      "required": ["mechanism_id", "input_state", "parts", "motion_parameters", "phase", "evidence_level", "state_hash"],
+      "properties": {
+        "mechanism_id": {"type": "string"},
+        "input_state": {
+          "type": "object",
+          "required": ["input_angle_rad", "input_omega_rad_s"],
+          "properties": {
+            "input_angle_rad": {"type": "number"},
+            "input_omega_rad_s": {"type": "number"}
+          }
+        },
+        "parts": {
+          "type": "object",
+          "additionalProperties": {
+            "type": "object",
+            "required": ["role", "position_m", "rotation_rad"],
+            "properties": {
+              "role": {"enum": ["moving", "static"]},
+              "position_m": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+              "rotation_rad": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3}
+            }
+          }
+        },
+        "motion_parameters": {
+          "type": "object",
+          "required": ["index_fraction", "output_omega_ratio", "output_omega_rad_s", "cycle_index", "index_angle_rad", "alpha_rad"],
+          "properties": {
+            "index_fraction": {"type": "number"},
+            "output_omega_ratio": {"type": "number"},
+            "output_omega_rad_s": {"type": "number"},
+            "cycle_index": {"type": "integer"},
+            "index_angle_rad": {"type": "number"},
+            "alpha_rad": {"type": "number"}
+          }
+        },
+        "phase": {"enum": ["index", "dwell"]},
+        "evidence_level": {"enum": ["VERIFIED", "DERIVED", "APPROXIMATION", "UNVERIFIED"]},
+        "state_hash": {"type": "string", "minLength": 1}
+      }
+    },
+    "camera": {
+      "type": "object",
+      "required": ["enabled", "position_m", "look_at_m", "fov_deg"],
+      "properties": {
+        "enabled": {"type": "boolean"},
+        "position_m": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "look_at_m": {"type": "array", "items": {"type": "number"}, "minItems": 3, "maxItems": 3},
+        "fov_deg": {"type": "number"}
+      }
+    },
+    "determinism": {
+      "type": "object",
+      "required": ["history_free", "random_free", "wall_clock_free"],
+      "properties": {
+        "history_free": {"const": true},
+        "random_free": {"const": true},
+        "wall_clock_free": {"const": true}
+      }
+    }
+  }
+}

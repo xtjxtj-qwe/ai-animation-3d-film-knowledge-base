@@ -1,0 +1,18 @@
+{
+  "component_id": "motion.index_arc",
+  "name": "分度角轨迹弧",
+  "category": "motion-path",
+  "description": "显示槽轮分度角与当前相位的派生轨迹 overlay。",
+  "capabilities": ["derived_overlay", "phase_visualization"],
+  "input_parameters": [
+    {"name": "index_angle_rad", "kind": "angle_rad", "unit": "rad", "source": "computed", "required": true},
+    {"name": "index_fraction", "kind": "angle_rad", "unit": "-", "source": "computed", "required": true},
+    {"name": "phase", "kind": "text", "unit": "-", "source": "computed", "required": true}
+  ],
+  "output": {"kind": "overlay", "description": "只读轨迹，不参与机械状态"},
+  "dependencies": ["mechanical.geneva_wheel"],
+  "compatible_components": ["panel.phase_monitor", "annotation.part_label"],
+  "limitations": ["派生显示，不能作为机械运动证据", "弧线半径为视觉近似"],
+  "evidence_level": "APPROXIMATION",
+  "example_usage": "arc_end = -index_angle_rad * index_fraction"
+}

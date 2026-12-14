@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Stage 10 · Seekable Geneva Drive</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; width: 1280px; height: 720px; overflow: hidden;
+    background: #0b1020; color: #dce6ff; font-family: Consolas, "Courier New", monospace; }
+  #stage { position: relative; width: 1280px; height: 720px; }
+  .header { position: absolute; left: 28px; top: 18px; font-size: 24px; font-weight: bold;
+    color: #9ecbff; letter-spacing: 1px; }
+  .sub { position: absolute; left: 28px; top: 50px; font-size: 13px; color: #7f93bb; }
+  #viewport { position: absolute; left: 20px; top: 84px; width: 880px; height: 612px;
+    background: radial-gradient(circle at 40% 55%, #16213e 0%, #0d1428 70%);
+    border: 1px solid #263a63; overflow: hidden; }
+  #camera-layer { position: absolute; left: 0; top: 0; width: 880px; height: 612px;
+    transform-origin: 380px 400px; }
+  #base-frame { position: absolute; left: 60px; top: 520px; width: 800px; height: 12px;
+    background: #3d4f78; }
+  #drive-axis, #wheel-axis { position: absolute; width: 22px; height: 22px; border-radius: 50%;
+    background: #f0c46a; transform: translate(-50%, -50%); border: 3px solid #1b2746; }
+  #drive-axis { left: 300px; top: 400px; }
+  #wheel-axis { left: 564px; top: 400px; }
+  #crank-arm { position: absolute; left: 300px; top: 392px; width: 186.7px; height: 16px;
+    background: linear-gradient(90deg, #ff9f5a, #ffd08a); transform-origin: 0 50%;
+    border: 1px solid #ffdfb0; }
+  #drive-pin { position: absolute; width: 18px; height: 18px; border-radius: 50%;
+    background: #ff6b6b; border: 2px solid #ffd6d6; transform: translate(-50%, -50%); }
+  #geneva-wheel { position: absolute; left: 362px; top: 198px; width: 404px; height: 404px;
+    border-radius: 50%; border: 4px solid #6fd6c6; background: rgba(41, 92, 105, 0.55);
+    transform-origin: 50% 50%; }
+  .slot { position: absolute; left: 202px; top: 192px; width: 18px; height: 190px;
+    background: #0b1020; border-left: 2px solid #8bf0dc; border-right: 2px solid #8bf0dc;
+    transform-origin: 9px 10px; }
+  #readout { position: absolute; right: 24px; top: 84px; width: 330px; padding: 18px;
+    background: #111a31; border: 1px solid #29406f; font-size: 14px; line-height: 1.9; }
+  #readout h2 { margin: 0 0 10px; font-size: 16px; color: #9ecbff; }
+  .row { display: flex; justify-content: space-between; }
+  .k { color: #7f93bb; } .v { color: #fff2b8; }
+  #note { position: absolute; right: 24px; bottom: 26px; width: 330px; font-size: 11px;
+    color: #63759b; line-height: 1.5; }
+  #frame-state, #qa-result { position: absolute; left: -10000px; top: 0; }
+</style>
+</head>
+<body>
+<div id="stage" data-frame="0">
+  <div class="header">SEEKABLE MECHANICAL FRAME ADAPTER</div>
+  <div class="sub">External Geneva 4-slot · 24 fps · 144 frames · state from verified Python kinematics</div>
+  <div id="viewport">
+    <div id="camera-layer">
+      <div id="base-frame"></div>
+      <div id="drive-axis"></div>
+      <div id="wheel-axis"></div>
+      <div id="geneva-wheel">
+        <div class="slot" style="transform:rotate(45deg)"></div>
+        <div class="slot" style="transform:rotate(135deg)"></div>
+        <div class="slot" style="transform:rotate(225deg)"></div>
+        <div class="slot" style="transform:rotate(315deg)"></div>
+      </div>
+      <div id="crank-arm"></div>
+      <div id="drive-pin"></div>
+    </div>
+  </div>
+  <div id="readout">
+    <h2>FRAME STATE</h2>
+    <div class="row"><span class="k">frame</span><span class="v" id="v-frame">0</span></div>
+    <div class="row"><span class="k">time_s</span><span class="v" id="v-time">0</span></div>
+    <div class="row"><span class="k">phase</span><span class="v" id="v-phase">-</span></div>
+    <div class="row"><span class="k">input deg</span><span class="v" id="v-theta">0</span></div>
+    <div class="row"><span class="k">wheel deg</span><span class="v" id="v-wheel">0</span></div>
+    <div class="row"><span class="k">omega ratio</span><span class="v" id="v-ratio">0</span></div>
+    <div class="row"><span class="k">omega out</span><span class="v" id="v-omega">0</span></div>
+    <div class="row"><span class="k">state hash</span><span class="v" id="v-hash">-</span></div>
+  </div>
+  <div id="note">Local self-developed frame adapter. Official HyperFrames runtime is NOT installed or used. Mechanical values are frame-index pure functions; camera transform is stored separately.</div>
+  <pre id="frame-state"></pre>
+  <pre id="qa-result"></pre>
+</div>
+
+<script src="frames_data.js"></script>
+<script src="adapter.js"></script>
+<script>
+(function () {
+  "use strict";
+  var a = window.__frameAdapter;
+  var params = new URLSearchParams(location.search);
+  var mode = params.get("mode") || "frame";
+  var frame = parseInt(params.get("frame") || "0", 10);
+
+  if (mode === "test") {
+    // Seeded LCG: deterministic random-order test, no Math.random.
+    var seed = 20261214;
+    function nextRand() { seed = (Math.imul(seed, 1664525) + 1013904223) >>> 0; return seed / 4294967296; }
+    function sample(n, count) {
+      var pool = [], i;
+      for (i = 0; i < n; i++) pool.push(i);
+      for (i = n - 1; i > 0; i--) {
+        var j = Math.floor(nextRand() * (i + 1));
+        var t = pool[i]; pool[i] = pool[j]; pool[j] = t;
+      }
+      return pool.slice(0, count);
+    }
+
+    var sequential = [];
+    for (var f = 0; f < a.getDurationFrames(); f++) {
+      a.seekFrame(f);
+      sequential.push(a.signatureHash());
+    }
+    var randomFrames = sample(a.getDurationFrames(), 20).sort(function (x, y) { return x - y; });
+    var randomOrder = sample(a.getDurationFrames(), 20);
+    var randomHashes = randomOrder.map(function (i) { a.seekFrame(i); return a.signatureHash(); });
+    var randomRef = randomOrder.map(function (i) {
+      a.seekFrame(i); return a.signatureHash();
+    });
+    var repeatFrames = sample(a.getDurationFrames(), 10).sort(function (x, y) { return x - y; });
+    var repeatGroups = repeatFrames.map(function (i) {
+      a.seekFrame(i); var h1 = a.signatureHash();
+      a.seekFrame((i + 37) % a.getDurationFrames());
+      var h2 = (a.seekFrame(i), a.signatureHash());
+      var h3 = (a.seekFrame(i), a.signatureHash());
+      return { frame: i, hashes: [h1, h2, h3], identical: h1 === h2 && h2 === h3 };
+    });
+    // Camera independence: mutate only camera data, restore immediately.
+    var cameraCases = [0, 24, 48, 96, 143];
+    var cameraIndependence = cameraCases.map(function (i) {
+      var original = window.STAGE10_FRAMES.frames[i].camera;
+      var saved = JSON.parse(JSON.stringify(original));
+      a.seekFrame(i);
+      var before = a.stateSignature();
+      window.STAGE10_FRAMES.frames[i].camera = {
+        enabled: false, position_m: [0.62, -0.72, 0.48],
+        look_at_m: saved.look_at_m, fov_deg: saved.fov_deg
+      };
+      a.seekFrame(i);
+      var after = a.stateSignature();
+      window.STAGE10_FRAMES.frames[i].camera = saved;
+      a.seekFrame(i);
+      return {
+        frame: i,
+        mechanism_hash_equal: before.mechanism_hash === after.mechanism_hash,
+        parts_equal: JSON.stringify(before.parts.map(function (p) {
+          return [p.position, p.rotation, p.transform, p.left, p.top];
+        })) === JSON.stringify(after.parts.map(function (p) {
+          return [p.position, p.rotation, p.transform, p.left, p.top];
+        })),
+        camera_transform_changed: before.camera_transform !== after.camera_transform
+      };
+    });
+
+    var wheelDegrees = sequential.map(function (_, i) {
+      return window.STAGE10_FRAMES.frames[i].mechanism.parts.geneva_wheel.rotation_rad[2] * 180 / Math.PI;
+    });
+    var phases = sequential.map(function (_, i) {
+      return window.STAGE10_FRAMES.frames[i].mechanism.phase;
+    });
+
+    var out = {
+      adapter_id: a.id,
+      runtime: a.runtime,
+      duration_frames: a.getDurationFrames(),
+      sequential_hashes: sequential,
+      random_frames: randomOrder,
+      random_hashes: randomHashes,
+      random_ref_hashes: randomRef,
+      random_sorted_frames: randomFrames,
+      repeat_groups: repeatGroups,
+      camera_independence: cameraIndependence,
+      wheel_degrees: wheelDegrees,
+      phases: phases,
+      state_example: (a.seekFrame(0), a.stateSignature())
+    };
+    document.getElementById("qa-result").textContent = JSON.stringify(out);
+  } else {
+    a.seekFrame(frame);
+    document.getElementById("frame-state").textContent = JSON.stringify({
+      signature: a.stateSignature(),
+      hash: a.signatureHash()
+    });
+  }
+}());
+</script>
+</body>
+</html>

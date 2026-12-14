@@ -1,0 +1,18 @@
+{
+  "component_id": "annotation.part_label",
+  "name": "部件标注",
+  "category": "mechanical-annotation",
+  "description": "为部件附加稳定 id 与文字标注；可静止或跟随部件。",
+  "capabilities": ["annotation", "stable_id"],
+  "input_parameters": [
+    {"name": "part_id", "kind": "text", "unit": "-", "source": "project_parameter", "required": true},
+    {"name": "text", "kind": "text", "unit": "-", "source": "user_specified", "required": true},
+    {"name": "follow_part", "kind": "boolean", "unit": "-", "source": "project_parameter", "required": false, "default": false}
+  ],
+  "output": {"kind": "overlay_text", "description": "可读的部件名称"},
+  "dependencies": [],
+  "compatible_components": ["mechanical.drive_crank", "mechanical.geneva_wheel", "mech.base_frame"],
+  "limitations": ["标注不影响运动学", "字体渲染跨机器可能差 1 像素"],
+  "evidence_level": "APPROXIMATION",
+  "example_usage": "label(part_id='geneva_wheel', text='槽轮', follow_part=false)"
+}

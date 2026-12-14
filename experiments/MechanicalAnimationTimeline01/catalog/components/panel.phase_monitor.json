@@ -1,0 +1,18 @@
+{
+  "component_id": "panel.phase_monitor",
+  "name": "相位数据面板",
+  "category": "data-panel",
+  "description": "显示帧号、时间、输入角、输出角、phase、速度比与状态哈希。",
+  "capabilities": ["data_display", "determinism_evidence"],
+  "input_parameters": [
+    {"name": "frame_index", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true},
+    {"name": "motion_parameters", "kind": "text", "unit": "-", "source": "computed", "required": true},
+    {"name": "state_hash", "kind": "text", "unit": "-", "source": "computed", "required": true}
+  ],
+  "output": {"kind": "text_panel", "description": "逐帧状态可读面板"},
+  "dependencies": ["mechanical.geneva_wheel"],
+  "compatible_components": ["chart.phase_timeline", "caption.timeline_note"],
+  "limitations": ["数值由帧数据查表得到，不重新计算", "面板文本不参与机械 QA 的几何比较"],
+  "evidence_level": "DERIVED",
+  "example_usage": "readout.innerHTML = frame + phase + state_hash"
+}

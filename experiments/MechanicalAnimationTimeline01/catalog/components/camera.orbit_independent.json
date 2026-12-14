@@ -1,0 +1,18 @@
+{
+  "component_id": "camera.orbit_independent",
+  "name": "独立轨道摄像机",
+  "category": "camera-motion",
+  "description": "由帧号直接计算轨道机位；与机械状态分开存储，用于独立性对照测试。",
+  "capabilities": ["camera", "orbit", "independent_channel", "seekable"],
+  "input_parameters": [
+    {"name": "frame_index", "kind": "frame_index", "unit": "frame", "source": "computed", "required": true},
+    {"name": "orbit_radius_m", "kind": "length_m", "unit": "m", "source": "project_parameter", "required": true},
+    {"name": "orbit_turns", "kind": "angle_rad", "unit": "turn", "source": "project_parameter", "required": true}
+  ],
+  "output": {"kind": "camera_state", "description": "camera.position_m / look_at_m"},
+  "dependencies": [],
+  "compatible_components": ["scene.geneva_drive_3d", "panel.phase_monitor"],
+  "limitations": ["镜头运动不得当作机械运动证据", "开/关必须不改变 mechanism 字段"],
+  "evidence_level": "APPROXIMATION",
+  "example_usage": "a=2*pi*turns*(frame/total_frames); cam=[R*cos(a),R*sin(a),h]"
+}

@@ -1,0 +1,427 @@
+{
+  "artifact": "qa_report.json",
+  "phase": "Stage 10 mechanical animation QA",
+  "official_hyperframes_commands": "NOT_RUN (not installed by user decision)",
+  "manual_review": "REQUIRED",
+  "checks": [
+    {
+      "category": "frame",
+      "id": "FRAME_144_FRAMES_EVALUATED",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_REQUIRED_FIELDS_PRESENT",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_ALL_NUMERIC_FIELDS_FINITE",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_DETERMINISM_FLAGS_ASSERTED",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_THETA_=_THETA0_+_OMEGA_*_(FRAME/FPS)",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_20_FRAMES_IN_RANDOM_ORDER_IDENTICAL",
+      "verdict": "PASS",
+      "detail": "frames=[6, 8, 9, 15, 16]...",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_10_FRAMES_X3_IDENTICAL_(INCL._CAMERA_TOGGLE)",
+      "verdict": "PASS",
+      "detail": "frames=[7, 15, 27, 28, 43]...",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_INPUT_CRANK_ROTATES",
+      "verdict": "PASS",
+      "detail": "span=15.5989 rad",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_DRIVE_PIN_TRANSLATES",
+      "verdict": "PASS",
+      "detail": "dx=0.3111 dy=0.3111 m",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_OUTPUT_WHEEL_ROTATES",
+      "verdict": "PASS",
+      "detail": "span=4.7124 rad",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_OUTPUT_SIGN_FOLLOWS_GENEVA_LAW",
+      "verdict": "PASS",
+      "detail": "-0.0000 -> -4.7124 rad",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_DECLARED_STATIC_PARTS_NEVER_MOVE",
+      "verdict": "PASS",
+      "detail": "positions constant and rotations zero across 144 frames",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_DWELL_OUTPUT_ANGULAR_VELOCITY_IS_ZERO",
+      "verdict": "PASS",
+      "detail": "dwell_frames=100",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_OUTPUT_WHEEL_CONSTANT_WITHIN_EACH_DWELL_RUN",
+      "verdict": "PASS",
+      "detail": "runs=3",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_NO_UNEXPECTED_OUTPUT_JUMP",
+      "verdict": "PASS",
+      "detail": "max_step=0.26049 rad",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_CAMERA_ON/OFF_LEAVES_MECHANISM_IDENTICAL",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "frame",
+      "id": "FRAME_CAMERA_ORBIT_CAN_MOVE_INDEPENDENTLY",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "frame_interface_test_results.json"
+    },
+    {
+      "category": "duration is 144 frames",
+      "id": "BROWSER_DURATION_IS_144_FRAMES",
+      "verdict": "PASS",
+      "detail": "144",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "144 sequential seeks returned 144 hashes",
+      "id": "BROWSER_144_SEQUENTIAL_SEEKS_RETURNED_144_HASHES",
+      "verdict": "PASS",
+      "detail": "144",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "all sequential frame states unique",
+      "id": "BROWSER_ALL_SEQUENTIAL_FRAME_STATES_UNIQUE",
+      "verdict": "PASS",
+      "detail": "unique=144",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "20 random frames requested",
+      "id": "BROWSER_20_RANDOM_FRAMES_REQUESTED",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "random-order seek matches repeat seek",
+      "id": "BROWSER_RANDOM-ORDER_SEEK_MATCHES_REPEAT_SEEK",
+      "verdict": "PASS",
+      "detail": "frames=[68, 115, 29, 111, 20]...",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "random-order seeks match sequential baseline",
+      "id": "BROWSER_RANDOM-ORDER_SEEKS_MATCH_SEQUENTIAL_BASELINE",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "10 frames repeated 3 times",
+      "id": "BROWSER_10_FRAMES_REPEATED_3_TIMES",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "all repeated frames identical",
+      "id": "BROWSER_ALL_REPEATED_FRAMES_IDENTICAL",
+      "verdict": "PASS",
+      "detail": "frames=[24, 44, 46, 49, 78, 84, 89, 90, 106, 131]",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "5 frames: mechanism hash unchanged by camera",
+      "id": "BROWSER_5_FRAMES:_MECHANISM_HASH_UNCHANGED_BY_CAMERA",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "5 frames: mechanical parts unchanged by camera",
+      "id": "BROWSER_5_FRAMES:_MECHANICAL_PARTS_UNCHANGED_BY_CAMERA",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "5 frames: camera transform changed",
+      "id": "BROWSER_5_FRAMES:_CAMERA_TRANSFORM_CHANGED",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "output wheel actually rotates in browser DOM",
+      "id": "BROWSER_OUTPUT_WHEEL_ACTUALLY_ROTATES_IN_BROWSER_DOM",
+      "verdict": "PASS",
+      "detail": "span=270.00 deg",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "index and dwell phases both present",
+      "id": "BROWSER_INDEX_AND_DWELL_PHASES_BOTH_PRESENT",
+      "verdict": "PASS",
+      "detail": "index=44 dwell=100",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "dwell output stays visually static",
+      "id": "BROWSER_DWELL_OUTPUT_STAYS_VISUALLY_STATIC",
+      "verdict": "PASS",
+      "detail": "dwell_unique=3",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "no sudden output jump",
+      "id": "BROWSER_NO_SUDDEN_OUTPUT_JUMP",
+      "verdict": "PASS",
+      "detail": "max_step=14.925 deg",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "10 frames identical after fresh Chrome launch",
+      "id": "BROWSER_10_FRAMES_IDENTICAL_AFTER_FRESH_CHROME_LAUNCH",
+      "verdict": "PASS",
+      "detail": "[{\"frame\": 24, \"fresh_hash\": \"7ca120e4\", \"inpage_hash\": \"7ca120e4\", \"same\": true}, {\"frame\": 44, \"fresh_hash\": \"5df3652c\", \"inpage_hash\": \"5df3652c\", \"same\": true}, {\"frame\": 46, \"fresh_hash\": \"9753b42e\", \"inpage_hash\": \"9753b42e\", \"same\": true}]",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "144 PNG frames captured",
+      "id": "BROWSER_144_PNG_FRAMES_CAPTURED",
+      "verdict": "PASS",
+      "detail": "captured=144",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "ffmpeg encoded MP4",
+      "id": "BROWSER_FFMPEG_ENCODED_MP4",
+      "verdict": "PASS",
+      "detail": "c,h,v,p: 52% 33% 13%  2%\n[libx264 @ 000001874dba6080] Weighted P-Frames: Y:0.0% UV:0.0%\n[libx264 @ 000001874dba6080] ref P L0: 50.9%  2.1% 20.2% 26.8%\n[libx264 @ 000001874dba6080] ref B L0: 66.6% 23.5%  9.9%\n[libx264 @ 000001874dba6080] ref B L1: 86.9% 13.1%\n[libx264 @ 000001874dba6080] kb/s:886.49\n",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "video resolution 1280x720",
+      "id": "BROWSER_VIDEO_RESOLUTION_1280X720",
+      "verdict": "PASS",
+      "detail": "{\"width\": 1280, \"height\": 720, \"r_frame_rate\": \"24/1\", \"nb_frames\": \"144\"}",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "video 24 fps",
+      "id": "BROWSER_VIDEO_24_FPS",
+      "verdict": "PASS",
+      "detail": "24/1",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "8 keyframes copied",
+      "id": "BROWSER_8_KEYFRAMES_COPIED",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "contact sheet created",
+      "id": "BROWSER_CONTACT_SHEET_CREATED",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "seekable_frame_tests.json"
+    },
+    {
+      "category": "scope",
+      "id": "OFFICIAL_HYPERFRAMES_RUNTIME",
+      "verdict": "SKIPPED",
+      "detail": "user declined installation; self-developed adapter only",
+      "source": ""
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_12+_COMPONENT_METADATA_FILES_LOADED",
+      "verdict": "PASS",
+      "detail": "",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_ALL_12_SUGGESTED_CATEGORIES_COVERED",
+      "verdict": "PASS",
+      "detail": "3d-scene, audio-timeline, camera-motion, caption, chart, data-panel, light-effect, mechanical-annotation, mechanical-moving-part, mechanism-body, motion-path, transition",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_QUERY_INTERMITTENT_INDEXING_+_VERIFIED_RETURNS_GENEVA_WHEEL",
+      "verdict": "PASS",
+      "detail": "['mechanical.geneva_wheel']",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_QUERY_CAMERA_+_INDEPENDENT_FINDS_2_COMPONENTS",
+      "verdict": "PASS",
+      "detail": "['camera.orbit_independent', 'camera.static_three_quarter']",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_FREE-TEXT_SEARCH_FINDS_DWELL-RELATED_COMPONENTS",
+      "verdict": "PASS",
+      "detail": "['audio.click_track', 'caption.timeline_note', 'chart.phase_timeline', 'mechanical.geneva_wheel']",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_EVIDENCE_FILTER_REJECTS_LOW-GRADE_MOVING_PARTS",
+      "verdict": "PASS",
+      "detail": "['mechanical.drive_crank', 'mechanical.drive_pin', 'mechanical.geneva_wheel']",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_ROOT_COMPOSITION_CLOSES_REQUIRED_DEPENDENCIES",
+      "verdict": "PASS",
+      "detail": "FEASIBLE",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_ALL_SELECTED_INPUTS_COMPUTABLE_FROM_EVALUATE_FRAME()",
+      "verdict": "PASS",
+      "detail": "[]",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_NO_UNKNOWN_COMPATIBLE-COMPONENT_EDGES",
+      "verdict": "PASS",
+      "detail": "[]",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "catalog",
+      "id": "CATALOG_UNVERIFIED_AUDIO_COMPONENT_FLAGGED",
+      "verdict": "PASS",
+      "detail": "FEASIBLE_WITH_WARNINGS",
+      "source": "catalog_test_results.json"
+    },
+    {
+      "category": "render",
+      "id": "VIDEO_EXISTS",
+      "verdict": "PASS",
+      "detail": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\HyperFramesSeekableAnimation01\\renders\\seekable_geneva_6s.mp4",
+      "source": ""
+    },
+    {
+      "category": "render",
+      "id": "VIDEO_READABLE",
+      "verdict": "PASS",
+      "detail": "",
+      "source": ""
+    },
+    {
+      "category": "render",
+      "id": "RESOLUTION_1280x720",
+      "verdict": "PASS",
+      "detail": "1280x720",
+      "source": ""
+    },
+    {
+      "category": "render",
+      "id": "FPS_24",
+      "verdict": "PASS",
+      "detail": "24/1",
+      "source": ""
+    },
+    {
+      "category": "render",
+      "id": "FRAME_COUNT_144",
+      "verdict": "PASS",
+      "detail": "144",
+      "source": ""
+    },
+    {
+      "category": "render",
+      "id": "DURATION_6S",
+      "verdict": "PASS",
+      "detail": "6.000s",
+      "source": ""
+    },
+    {
+      "category": "render",
+      "id": "NO_BLANK_KEYFRAMES",
+      "verdict": "PASS",
+      "detail": "checked=8 bad=[]",
+      "source": ""
+    },
+    {
+      "category": "render",
+      "id": "CONTACT_SHEET",
+      "verdict": "PASS",
+      "detail": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\HyperFramesSeekableAnimation01\\renders\\contact_sheet.png",
+      "source": ""
+    },
+    {
+      "category": "scope",
+      "id": "MANUAL_VIEW_REQUIRED",
+      "verdict": "SKIPPED",
+      "detail": "automatic QA cannot replace human watching; contact sheet must be reviewed",
+      "source": ""
+    }
+  ],
+  "summary": {
+    "total": 59,
+    "pass": 57,
+    "fail": 0,
+    "skipped": 2
+  }
+}

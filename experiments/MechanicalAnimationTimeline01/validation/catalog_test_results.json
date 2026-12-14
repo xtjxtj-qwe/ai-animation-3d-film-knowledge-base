@@ -1,0 +1,243 @@
+{
+  "components": [
+    {
+      "component_id": "annotation.part_label",
+      "category": "mechanical-annotation",
+      "evidence_level": "APPROXIMATION"
+    },
+    {
+      "component_id": "audio.click_track",
+      "category": "audio-timeline",
+      "evidence_level": "UNVERIFIED"
+    },
+    {
+      "component_id": "camera.orbit_independent",
+      "category": "camera-motion",
+      "evidence_level": "APPROXIMATION"
+    },
+    {
+      "component_id": "camera.static_three_quarter",
+      "category": "camera-motion",
+      "evidence_level": "APPROXIMATION"
+    },
+    {
+      "component_id": "caption.timeline_note",
+      "category": "caption",
+      "evidence_level": "APPROXIMATION"
+    },
+    {
+      "component_id": "chart.phase_timeline",
+      "category": "chart",
+      "evidence_level": "DERIVED"
+    },
+    {
+      "component_id": "fx.edge_glow",
+      "category": "light-effect",
+      "evidence_level": "APPROXIMATION"
+    },
+    {
+      "component_id": "mech.base_frame",
+      "category": "mechanism-body",
+      "evidence_level": "APPROXIMATION"
+    },
+    {
+      "component_id": "mechanical.drive_crank",
+      "category": "mechanical-moving-part",
+      "evidence_level": "VERIFIED"
+    },
+    {
+      "component_id": "mechanical.drive_pin",
+      "category": "mechanical-moving-part",
+      "evidence_level": "VERIFIED"
+    },
+    {
+      "component_id": "mechanical.geneva_wheel",
+      "category": "mechanical-moving-part",
+      "evidence_level": "VERIFIED"
+    },
+    {
+      "component_id": "motion.index_arc",
+      "category": "motion-path",
+      "evidence_level": "APPROXIMATION"
+    },
+    {
+      "component_id": "panel.phase_monitor",
+      "category": "data-panel",
+      "evidence_level": "DERIVED"
+    },
+    {
+      "component_id": "scene.geneva_drive_3d",
+      "category": "3d-scene",
+      "evidence_level": "APPROXIMATION"
+    },
+    {
+      "component_id": "transition.hard_cut",
+      "category": "transition",
+      "evidence_level": "DERIVED"
+    }
+  ],
+  "categories": [
+    "3d-scene",
+    "audio-timeline",
+    "camera-motion",
+    "caption",
+    "chart",
+    "data-panel",
+    "light-effect",
+    "mechanical-annotation",
+    "mechanical-moving-part",
+    "mechanism-body",
+    "motion-path",
+    "transition"
+  ],
+  "queries": {
+    "intermittent_indexing_VERIFIED": [
+      "mechanical.geneva_wheel"
+    ],
+    "camera_independent": [
+      "camera.orbit_independent",
+      "camera.static_three_quarter"
+    ],
+    "text_dwell": [
+      "audio.click_track",
+      "caption.timeline_note",
+      "chart.phase_timeline",
+      "mechanical.geneva_wheel"
+    ],
+    "moving_verified": [
+      "mechanical.drive_crank",
+      "mechanical.drive_pin",
+      "mechanical.geneva_wheel"
+    ]
+  },
+  "composition": {
+    "status": "FEASIBLE",
+    "root": "scene.geneva_drive_3d",
+    "selected": [
+      {
+        "component_id": "scene.geneva_drive_3d",
+        "category": "3d-scene",
+        "evidence_level": "APPROXIMATION"
+      },
+      {
+        "component_id": "mechanical.geneva_wheel",
+        "category": "mechanical-moving-part",
+        "evidence_level": "VERIFIED"
+      },
+      {
+        "component_id": "mech.base_frame",
+        "category": "mechanism-body",
+        "evidence_level": "APPROXIMATION"
+      },
+      {
+        "component_id": "mechanical.drive_pin",
+        "category": "mechanical-moving-part",
+        "evidence_level": "VERIFIED"
+      },
+      {
+        "component_id": "mechanical.drive_crank",
+        "category": "mechanical-moving-part",
+        "evidence_level": "VERIFIED"
+      }
+    ],
+    "dependency_order": [
+      "scene.geneva_drive_3d",
+      "mechanical.geneva_wheel",
+      "mech.base_frame",
+      "mechanical.drive_pin",
+      "mechanical.drive_crank"
+    ],
+    "unmet": [],
+    "invalid_edges": [],
+    "warnings": []
+  },
+  "rejected_example": {
+    "status": "FEASIBLE_WITH_WARNINGS",
+    "root": "audio.click_track",
+    "selected": [
+      {
+        "component_id": "audio.click_track",
+        "category": "audio-timeline",
+        "evidence_level": "UNVERIFIED"
+      }
+    ],
+    "dependency_order": [
+      "audio.click_track"
+    ],
+    "unmet": [],
+    "invalid_edges": [],
+    "warnings": [
+      {
+        "component": "audio.click_track",
+        "reason": "evidence_level UNVERIFIED; cannot claim production readiness"
+      }
+    ]
+  },
+  "checks": [
+    {
+      "group": "schema",
+      "name": "12+ component metadata files loaded",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "schema",
+      "name": "all 12 suggested categories covered",
+      "verdict": "PASS",
+      "detail": "3d-scene, audio-timeline, camera-motion, caption, chart, data-panel, light-effect, mechanical-annotation, mechanical-moving-part, mechanism-body, motion-path, transition"
+    },
+    {
+      "group": "search",
+      "name": "query intermittent_indexing + VERIFIED returns Geneva wheel",
+      "verdict": "PASS",
+      "detail": "['mechanical.geneva_wheel']"
+    },
+    {
+      "group": "search",
+      "name": "query camera + independent finds 2 components",
+      "verdict": "PASS",
+      "detail": "['camera.orbit_independent', 'camera.static_three_quarter']"
+    },
+    {
+      "group": "search",
+      "name": "free-text search finds dwell-related components",
+      "verdict": "PASS",
+      "detail": "['audio.click_track', 'caption.timeline_note', 'chart.phase_timeline', 'mechanical.geneva_wheel']"
+    },
+    {
+      "group": "search",
+      "name": "evidence filter rejects low-grade moving parts",
+      "verdict": "PASS",
+      "detail": "['mechanical.drive_crank', 'mechanical.drive_pin', 'mechanical.geneva_wheel']"
+    },
+    {
+      "group": "composition",
+      "name": "root composition closes required dependencies",
+      "verdict": "PASS",
+      "detail": "FEASIBLE"
+    },
+    {
+      "group": "composition",
+      "name": "all selected inputs computable from evaluate_frame()",
+      "verdict": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "composition",
+      "name": "no unknown compatible-component edges",
+      "verdict": "PASS",
+      "detail": "[]"
+    },
+    {
+      "group": "composition",
+      "name": "unverified audio component flagged",
+      "verdict": "PASS",
+      "detail": "FEASIBLE_WITH_WARNINGS"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "pass": 10,
+    "fail": 0
+  }
+}
