@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-ratchet-pawl-01`（第四阶段任务 1；任务 2–5 将依次基于前项提交建立）；第三阶段 5 个分支均已推送并保留；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-geneva-drive-01`（第四阶段任务 2；任务 3–5 将依次基于前项提交建立）；任务 1 分支 `learning/mechanical-ratchet-pawl-01` 已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -1017,4 +1017,64 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 3. 必须记录齿数、每次推进齿数、周期相位和累计转角。
 4. 不得把本实验用于接触力、冲击、弹跳、寿命或自锁安全结论。
 5. 样片橙色标记只用于观察旋转，不是机构零件。
+
+## 20. MechanicalGenevaDrive01 — 外日内瓦槽轮
+
+### 20.1 核心结论
+
+- 分度角 `Δθ=2π/n`；A 组 4 槽 90°，B 组 6 槽 60°。
+- `α=π/n`，销半径 `r=d sinα`，进入/退出半角 `β=π/2-α`。
+- 曲柄分度区间 `2β=π-2α`：A 组 90°，B 组 120°；其余为停歇。
+- 槽线角 `φ=atan2(r sinθ, r cosθ-d)`；入口/出口速度比为 0。
+- A 组峰值速度比 2.414，B 组 1.000；分度积分与 `Δθ` 误差 `5.1e-8 rad`。
+- 样片 A 组 720×720、24 fps、108 帧、4.500 s，曲柄 2.5 圈，槽轮 225°。
+
+### 20.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---|---|---|
+| `MECH-GENEVA-K1` | [PRINCIPLES.md](../experiments/MechanicalGenevaDrive01/knowledge/PRINCIPLES.md) | 槽数、销半径、分度/停歇、速度比 |
+| `MECH-GENEVA-K2` | [GEOMETRY.md](../experiments/MechanicalGenevaDrive01/knowledge/GEOMETRY.md) | 槽轮轮廓、锁止凸轮、轴向分层 |
+| `MECH-GENEVA-K3` | [KINEMATICS.md](../experiments/MechanicalGenevaDrive01/knowledge/KINEMATICS.md) | 分度/停歇、边界连续、反向、积分 |
+| `MECH-GENEVA-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalGenevaDrive01/knowledge/IMPLEMENTATION_GUIDE.md) | 调用、装配、参数与复现 |
+
+### 20.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|---|---|---|
+| [geneva_geometry.py](../experiments/MechanicalGenevaDrive01/reusable/geneva_geometry.py) | `GenevaSpec`、槽轮、锁止凸轮、曲柄臂 | Python 标准库 |
+| [geneva_motion.py](../experiments/MechanicalGenevaDrive01/reusable/geneva_motion.py) | `GenevaDrive`、`GenevaState`、速度比 | `geneva_geometry` |
+| [geneva_validation.py](../experiments/MechanicalGenevaDrive01/reusable/geneva_validation.py) | 几何/运动自检 | 上述两模块 |
+| [minimal_example.py](../experiments/MechanicalGenevaDrive01/examples/minimal_example.py) | 4/6 槽最小调用，实际 `GENEVA_EXAMPLE_OK` | 无 Blender |
+
+### 20.4 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalGenevaDrive01/validation/VALIDATION_REPORT.md) | 100 项测试、几何/运动数据 |
+| [run_geneva_tests.py](../experiments/MechanicalGenevaDrive01/validation/run_geneva_tests.py) | 可复现测试 |
+| [geneva_validation_results.json](../experiments/MechanicalGenevaDrive01/validation/geneva_validation_results.json) | 结构化结果 |
+| [geneva_test_results.txt](../experiments/MechanicalGenevaDrive01/validation/geneva_test_results.txt) | `100 PASS, 0 FAIL` |
+| [blender_motion.json](../experiments/MechanicalGenevaDrive01/validation/blender_motion.json) | 7 个曲柄角采样 |
+| [geneva_drive_01.mp4](../experiments/MechanicalGenevaDrive01/renders/geneva_drive_01.mp4) | 4.5 s 样片 |
+| [geneva_contact_sheet.png](../experiments/MechanicalGenevaDrive01/renders/geneva_contact_sheet.png) | 5 帧接触表 |
+
+### 20.5 检索词
+
+- 日内瓦机构 / Geneva Drive
+- 槽轮 / Maltese Cross
+- 间歇分度 / Intermittent Indexing
+- 停歇 / Dwell
+- 锁止圆弧 / Locking Arc
+- 驱动销 / Drive Pin
+- `Δθ=2π/n`
+- `r=d sinα`
+
+### 20.6 Agent 调用说明
+
+1. 先读 `MECH-GENEVA-K1~K4`；确认是外啮合、理想运动学。
+2. 输入是曲柄角，输出是槽轮角；必须记录 `phase` 与 `index_fraction`。
+3. 锁止凸轮是近似 C 形环，不得当作共轭锁止面或接触证明。
+4. 综合装置可调用 `GenevaDrive.sample()` 的 `index/dwell` 相位，但必须显式 import。
+
 

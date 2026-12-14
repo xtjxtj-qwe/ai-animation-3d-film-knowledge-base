@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalGenevaDrive01 · 外日内瓦槽轮）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-GENEVA-001`；复用关系为任务 5 提供 `index/dwell` 相位；不改其他状态
+- 知识来源：本轮 `MechanicalGenevaDrive01` 纯 Python 外日内瓦精确槽线几何、`Δθ=2π/n`、速度比、Blender 108 帧样片
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/geneva_geometry.py`、`geneva_motion.py`、`geneva_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_geneva_tests.py`、`geneva_validation_results.json`、`geneva_test_results.txt`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`blender_motion.json`、`source_metrics.json`。
+  - 新增 `scripts/build_geneva.py`、`blend/MechanicalGenevaDrive01.blend`、720×720 / 24 fps / 108 帧 / 4.500 s MP4、5 帧接触表与静帧。
+  - 更新 `00_Overview/INDEX.md` 第 20 节、本 CHANGELOG、`GAPS.md`（新增 GAP-027）。
+- 验证方式：`100 PASS, 0 FAIL`；A 组 4 槽 90° 分度、B 组 6 槽 60° 分度；入口/出口速度比 0；分度积分误差 `5.1e-8 rad`；最小示例实际 `GENEVA_EXAMPLE_OK`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅理想槽线运动学与 Blender 逐帧姿态；未做接触、间隙、冲击、摩擦、惯性、寿命）
+- 分支：`learning/mechanical-geneva-drive-01`
+
+---
+
 ## 2026-12-14（MechanicalRatchetPawl01 · 棘轮与棘爪）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-RATCHET-001`；关联 `MECH-CAM-001`（间歇运动对照）与 `MECH-GENEVA-001`（待建）；不改其状态

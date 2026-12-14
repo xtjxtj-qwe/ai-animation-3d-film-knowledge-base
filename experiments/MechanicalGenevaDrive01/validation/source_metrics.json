@@ -1,0 +1,115 @@
+{
+  "experiment": "MechanicalGenevaDrive01",
+  "branch": "learning/mechanical-geneva-drive-01",
+  "units": "m, rad",
+  "sources": [
+    {
+      "path": "examples/minimal_example.py",
+      "lines": 23,
+      "bytes": 933
+    },
+    {
+      "path": "knowledge/GEOMETRY.md",
+      "lines": 29,
+      "bytes": 1685
+    },
+    {
+      "path": "knowledge/IMPLEMENTATION_GUIDE.md",
+      "lines": 47,
+      "bytes": 1900
+    },
+    {
+      "path": "knowledge/KINEMATICS.md",
+      "lines": 43,
+      "bytes": 1991
+    },
+    {
+      "path": "knowledge/PRINCIPLES.md",
+      "lines": 43,
+      "bytes": 1828
+    },
+    {
+      "path": "reusable/__init__.py",
+      "lines": 16,
+      "bytes": 545
+    },
+    {
+      "path": "reusable/geneva_geometry.py",
+      "lines": 152,
+      "bytes": 6104
+    },
+    {
+      "path": "reusable/geneva_motion.py",
+      "lines": 77,
+      "bytes": 2817
+    },
+    {
+      "path": "reusable/geneva_validation.py",
+      "lines": 80,
+      "bytes": 4941
+    },
+    {
+      "path": "reusable/README.md",
+      "lines": 20,
+      "bytes": 755
+    },
+    {
+      "path": "scripts/build_geneva.py",
+      "lines": 152,
+      "bytes": 6857
+    },
+    {
+      "path": "validation/blender_motion.json",
+      "lines": 71,
+      "bytes": 1615
+    },
+    {
+      "path": "validation/geneva_validation_results.json",
+      "lines": 628,
+      "bytes": 11857
+    },
+    {
+      "path": "validation/KNOWN_LIMITATIONS.md",
+      "lines": 9,
+      "bytes": 798
+    },
+    {
+      "path": "validation/run_geneva_tests.py",
+      "lines": 88,
+      "bytes": 4874
+    },
+    {
+      "path": "validation/VALIDATION_REPORT.md",
+      "lines": 46,
+      "bytes": 1991
+    },
+    {
+      "path": "README.md",
+      "lines": 20,
+      "bytes": 981
+    }
+  ],
+  "renders": [
+    {
+      "path": "renders/geneva_drive_01.mp4",
+      "bytes": 200638,
+      "sha256": "53D75AF7A329C8FC2AF6CA5B7167E57E16E3FF0DAC375DC60D6642D85C4BA122"
+    },
+    {
+      "path": "renders/geneva_contact_sheet.png",
+      "bytes": 412033,
+      "sha256": "AACE84AFE990AC5FF2B6451AB821DCFD0D9B1310D3AE79BC378B1FA3C9ED654A"
+    },
+    {
+      "path": "blend/MechanicalGenevaDrive01.blend",
+      "bytes": 626361,
+      "sha256": "BDCA7C5294721AE0547CD4354AA9B426AD05BE68A31DA007270862AA9F177185"
+    }
+  ],
+  "evidence_level": {
+    "theory": "exact external Geneva",
+    "code": "100 PASS",
+    "blender": "frame-by-frame poses",
+    "engineering": "NONE"
+  }
+}
