@@ -1,6 +1,7 @@
 # 空间干涉与碰撞验证报告
 
-> 第八阶段 · 数据来源：`collision_test_results.json`、`scene_collision_results.json`、`blender_readback.json`
+> 第八阶段 · 数据提交 SHA：`1991b4edb0c3a535f0b59db1c1de1fd379e11593`  
+> 数据来源：`collision_test_results.json`、`scene_collision_results.json`、`blender_readback.json`
 
 ---
 

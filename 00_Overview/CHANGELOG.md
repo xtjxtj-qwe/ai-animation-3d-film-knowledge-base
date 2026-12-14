@@ -426,6 +426,7 @@
 - 适用技术版本：Python 3.13；Blender 4.5.10 LTS；ffmpeg 9.1
 - 实际项目验证：否（运动学、几何与结构回读；未做真实公差链、接触力、动力学与装配工艺）
 - 分支：`learning/mechanical-spatial-assembly-01`
+- 数据提交 SHA：`1991b4edb0c3a535f0b59db1c1de1fd379e11593`
 
 ---
 

@@ -1910,6 +1910,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ### 31.1 核心结论
 
+- 数据提交 SHA：`1991b4edb0c3a535f0b59db1c1de1fd379e11593`（`learning/mechanical-spatial-assembly-01`）。
 - **装配结构**：16 Part / 6 SubAssembly / 1 Assembly / 14 Joint（fixed 7、revolute 5、prismatic 2）；缺失引用 0、重复 ID 0、结构冲突 0、192 帧求解违规 0。
 - **坐标与约束独立表达**：Blender 集合只表达可视层级；16 个 Part 均无 Blender parent；机械约束保存在 `assembly.json`，不是把父子关系包装成 Joint。
 - **机构复用**：`ExternalGearPair`（中心距 0.144 m）、`slider_kinematics.solve`（最大闭合误差 2.78e-17 m）、`CamMotion`（升程 0.018 m）三个既有模块直接复用，未重写运动公式。

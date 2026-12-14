@@ -1,6 +1,7 @@
 # 机械装配场景自动构建指南
 
 > 第八阶段 · `learning/mechanical-spatial-assembly-01`
+> 数据提交 SHA：`1991b4edb0c3a535f0b59db1c1de1fd379e11593`
 > 适用：把已有机构运动模块组织成具有层级、基准与约束的 Blender 机械装配场景。
 
 ---

@@ -1,6 +1,7 @@
 # 装配树与约束验证报告
 
 > 第八阶段 · `gear_driven_slider_crank_clamp_cell`  
+> 数据提交 SHA：`1991b4edb0c3a535f0b59db1c1de1fd379e11593`（分支 `learning/mechanical-spatial-assembly-01`）  
 > 数据来源：`assembly.json`、`assembly_validation.json`、`blender_readback.json`、`stage07_assembly_import.json`
 
 ---
