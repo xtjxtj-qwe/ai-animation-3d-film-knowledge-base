@@ -443,7 +443,7 @@
 - 适用技术版本：Python 3.13；Blender 4.5.10 LTS
 - 实际项目验证：否（几何与回读；未做连续扫掠体、复杂拓扑体积积分、动力学）
 - 分支：`learning/mechanical-spatial-assembly-01`
-- 修正提交 SHA：`PENDING_SHA`
+- 修正提交 SHA：`bbdba1deea7fa982fe9a26f677d9edffd0a11cdd`
 
 ---
 
