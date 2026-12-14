@@ -2,15 +2,17 @@
 
 - 分支：`learning/scene-auto-assembly-01`（基线 `3af8bdda0efc2d7424ea1c967079d343b984a27c`，**未合并 main**）
 - 生成时间：2026-12-14
-- 运行环境：Windows 10/11 · Python 3.13.16 · Blender 4.5.10 LTS（Workbench）· ffmpeg 9.1
-- 测试入口：`python validation/run_scene_tests.py`（A/B/C/E）+ `blender -b -P scripts/check_scene.py`（D）
-- 结果：**55 项，PASS 54 · FAIL 0 · KNOWN 1 · SKIP 0**（1.3 s，不含 Blender 环节）
+- 运行环境：Windows 10/11 · Python 3.13.14（本轮重跑）· Blender 4.5.10 LTS（Workbench）· ffmpeg 9.1
+- 测试入口：`python validation/run_scene_tests.py`（A/B/C/E + F）+ `blender -b -P scripts/check_scene.py`（D）
+- 结果：**A–E 55 项，PASS 54 · FAIL 0 · KNOWN 1 · SKIP 0**；另有 **F 组 runtime_validation 9/9 PASS**（1.4 s，不含 Blender 环节）
+- 修订：2026-12-14 第二轮，修正 `RUN-INDEX-ANGLE` 的周期计数与符号约定，详见 §7.1
 
 ## 1. 证据等级口径
 
 | 等级 | 本轮含义 | 覆盖的测试 |
 |---|---|---|
 | **VERIFIED** | 本机实际执行并通过；D 组的证据来自**重新打开 .blend 逐帧读 `matrix_world`** | A 组 10、B 组 9、C 组 13、D 组 12、E 组 10 |
+| **VERIFIED** | F 组：同一进程内采样 runtime（96 个均匀时刻），**不是** Blender 证据，用途见 §7.1 | F 组 9（单独统计，不计入 A–E 的 55） |
 | **DERIVED** | 由几何/运动学推导，未做逐帧回读 | 传动比 −1/3、日内瓦 ±π/slots 窗口、肘节间隙曲线、工件圆弧路径 |
 | **APPROXIMATION** | 教学近似，明确标注 | 平面布局下工件沿圆弧进出工位（E08b）、推头"接触穿透 0.44 mm"的接触近似、曲柄滑块旧模块（未采用） |
 | **UNVERIFIED** | 未验证，写入限制与 GAP | 力/摩擦/惯量/碰撞、真实夹紧力、上料机构、工业级结构 |
@@ -72,7 +74,7 @@
 | D01 | 回读规模 | **192 帧 × 16 对象**（要求 ≥96 帧） |
 | D02 | 与 runtime 一致 | 最大位置偏差 **0.001 mm**，最大姿态偏差 **0.000°** |
 | D03 | 齿轮比回读 | driver +2865.0° / driven −955.0° → **−0.3333**（理论 −12/36） |
-| D04 | 分度总角 | **+269.62° = 3 × 90°**，反向步进 0 次 |
+| D04 | 分度总角 | **+269.62°** = 3 × 90° 的 99.9%（2 步完整 + 第 3 步差 0.38°，见 §7.1），反向步进 0 次 |
 | D05 | 台面随槽轮 | 两者差 **0.000°**（同轴） |
 | D06 | 停歇占空比 | 136/191 帧步无转动 = **71.2%**（4 槽理论 75%） |
 | D07 | 推料行程 | **75.00 mm**（= 凸轮升程），x 0.2190..0.2940 |
@@ -104,13 +106,95 @@
 
 | 量 | 理论 | runtime | Blender 回读 |
 |---|---|---|---|
-| 减速轴转速 | 60 rpm ÷ 3 = 20 rpm | 1 转/周期（3 s） | +2865° / 8 s ≈ 358°/s ✔ |
+| 减速轴转速 | 60 rpm ÷ 3 = 20 rpm | 1 转/周期（3 s） | +2865.0° / 7.958 s = 360°/s ✔ |
 | 齿轮比 | −12/36 = −0.3333 | −0.3333 | −0.3333 ✔ |
-| 分度步长 | 360/4 = 90° | +90°/步 | 3 步 / 270° ✔ |
+| 分度步长 | 360/4 = 90°（planar 为 **−**90°/步） | −90°/步 planar = **+**90°/步 yaw | 3 步 / +269.62° yaw ✔ |
+| 8 s 分度总角 | 268.8°（2 完整窗 + 1 截断窗 98.7%） | 269.99° | 269.62°（只到 t=7.958 s）✔ |
 | 停歇占比 | 75% | 75%（窗口 0.25） | 71.2%（边界帧效应） |
 | 推料行程 | 凸轮升程 75 mm | 75 mm | 75.00 mm ✔ |
 | 夹紧间隙 | 0.10 / 3.51 mm | 同 | 0.0281..0.0315 m ✔ |
 | 周期重复 | 3.00 s | 3.00 s | 差 0.000 mm ✔ |
+
+> 分度角一行必须读 §7.1：**planar 角与 +Y yaw 差一个负号**，270° 与 −270° 是同一个物理转角；三个来源的 269.99 / 269.62 差异只来自采样网格末端。
+
+## 7.1 分度角度的正负约定，与两个验证器的分工
+
+本节记录第二轮修正的**冲突来源**，避免以后再把"符号约定不同"读成"结果不一致"。
+
+### 7.1.1 冲突现象（修正前）
+
+| 文件 | 记的内容 |
+|---|---|
+| `assembly_validation.json` → `runtime_validation` | `ok=false`：`RUN-INDEX-ANGLE` 失败，`table turned 269.99 deg over 8.0s, expected **-180.00** deg (2 completed indexes x 90.0 deg, single direction)` |
+| `test_results.txt` | `TOTAL 55: PASS 54 / FAIL 0`——**完全没有**这 9 条 runtime 检查 |
+| `blender_readback.json` → D04 | 回读 **+269.62°**，判定 3 × 90° 分度、反向步进 0 次，PASS |
+
+三份产物同一轮次却互相矛盾：一份说失败、一份说零失败、一份说 270° 正常。
+
+### 7.1.2 根因：验证器两个缺陷，场景本身没有错
+
+**(a) 周期计数错（这是失败的直接原因）。** 旧逻辑只数"整窗都落在样片内"的分度窗（原文，`git show d24c4ac:.../scene_validator.py`）：
+
+```python
+index_start = windows["index"][0]
+# count index windows that fully fit in the take
+complete = 0
+while complete * cycle_seconds + (index_start + windows["index"][1] - windows["index"][0]) * cycle_seconds <= duration + 1e-9:
+    complete += 1
+```
+
+括号里 `index_start + (index_end − index_start)` 就等于 `index_end`，所以判定实际是 `complete × 3.0 + 0.67 × 3.0 ≤ 8.0`。
+
+3.0 s 周期、分度窗 `[0.42, 0.67]` → 窗位于 **1.26 / 4.26 / 7.26 s**，第三个窗结束在 **8.01 s**，比 8.0 s 的样片晚 **0.01 s（0.24 帧）**。整窗被丢弃 → 期望 2 × 90° = 180°，而台面实际转了 3 步 ≈ 270°。**期望值少数了一整个 90° 步。**
+
+**(b) 符号约定错（这是"-180.00"的来源）。** 旧消息用 `f"expected {-expected:.2f}"` 硬写负号，而这个负号从来没有参与判定（判定用的是 `abs(abs(total) - expected)`）。真正的问题是三个来源用两套符号：
+
+| 来源 | 量 | 8 s 结果 | 约定 |
+|---|---|---|---|
+| 日内瓦模块（DERIVED） | `table_angle_rad` | **−269.99°** | planar：+X→+Z 为正；`wheel = -delta*(rev+f)`，故台面负向分度 |
+| runtime 姿态 | `index_table` 四元数的 +Y yaw | **+269.99°** | `planar_quat(θ) = quat_about_y(−θ)`，故 yaw = −planar |
+| Blender 回读 | `geneva_wheel` / `index_table` 的 +Y yaw（unwrap） | **+269.62°** | 与 runtime 同一约定；帧 1..192 → t = 0..7.9583 s |
+
+结论：**理论方向、runtime、回读用的是同一个物理转角，只是平面角与 +Y yaw 差一个负号**。−270°（planar）与 +270°（yaw）不是矛盾，是同一件事的两种写法。
+
+**(c) 0.37° 的差从哪来。** 两个验证器的采样网格不同（见下表），回读最后一帧是 t = 191/24 = 7.9583 s，比 runtime 的 8.0 s 少 1/24 s，正好是第 3 个分度窗最后一段的转角（0.363°）。D04 文案里的 "over 8.00 s" 是 `len(frames)/fps`，真实跨度是 7.9583 s。
+
+### 7.1.3 两个验证器用途不同，必须分开读
+
+| | `reusable/scene_validator.py::validate_against_runtime`（F 组） | `scripts/check_scene.py`（D 组） |
+|---|---|---|
+| 回答的问题 | 运行时**是否兑现了规划**（plan → runtime） | 烘焙出的 **.blend 是否保住了运行时**（runtime → 场景） |
+| 输入 | 进程内 `MotionRuntime`，不碰 Blender | 重新打开 .blend，逐帧读 `matrix_world` |
+| 时间网格 | 96 个均匀时刻，t = 0 … **8.0000** s | 帧 1..192，t = 0 … **7.9583** s |
+| 检查数 | 9（RUN-*） | 11（D01..D11）+ D12 规模 |
+| 产物 | `assembly_validation.json` + `test_results.txt` **F 组** | `blender_readback.json` + `test_results.txt` **D 组** |
+| 证据等级 | VERIFIED（本次执行） | VERIFIED（逐帧回读） |
+
+两者**不互相替代**：D 组通过只能说明 .blend 与 runtime 一致，runtime 本身对不对要靠 F 组；F 组通过也不能证明烘焙没丢帧。因此 F 组单独成节、单独计数，不并入 A–E 的 55 项。
+
+### 7.1.4 修正后的判定（三条断言，都不许删）
+
+`RUN-INDEX-ANGLE` 现在同时要求：
+
+1. **exact**：最后一个完整分度窗末端必须正好是整数步。实测 **t=5.010 s 处 +180.00°**（2 × 90°），容差 0.5°。
+2. **band**：全样片 |总转角| 必须落在"完整窗 + 截断窗覆盖比例"的期望带内。期望 **268.80° ± 13.5°**（2 完整窗 + 第 3 窗覆盖 98.7%），实测 **269.99°**。容差宽是因为日内瓦窗内速度不均匀（两端为零、中间最快）。
+3. **sign**：姿态 yaw 必须是 planar 通道的镜像，`|planar + yaw| ≤ 0.5°`。实测 **−269.99 + 269.99 = 0.000°**。
+
+反向对照（确认检查没有被削弱，用临时探针跑，不入库）：
+
+| 注入的故障 | 判定 | 触发点 |
+|---|---|---|
+| 台面完全不转 | FAIL | exact 0.00° ≠ 180°，band 0 ∉ 268.8±13.5 |
+| 只转 2 步（第 3 窗被忽略） | FAIL | band 180 ∉ 268.8±13.5 |
+| 姿态符号翻转 | FAIL | sign `+269.99` 与 planar `−269.99` 同号 |
+| 转角超量 | FAIL | exact 240.00° ≠ 180°，band 超上界 |
+
+### 7.1.5 本轮没有做的事
+
+- 没有删除任何失败检查，也没有放宽到"只要 >0 就算过"。
+- 没有改 .blend、没有重渲染 MP4、没有动前五阶段的机构模块。
+- `E08b` 仍是 `KNOWN`（`APPROXIMATION`），GAP-036 仍 OPEN；夹紧 3.41 mm、无上料、无动力学、无面级碰撞的表述不变。
+- 没有把任何 `APPROXIMATION` / `UNVERIFIED` 升级为 `VERIFIED`。
 
 ## 8. 复现步骤
 
@@ -134,7 +218,14 @@ python validation/run_scene_tests.py
 python scripts/make_media.py
 ```
 
-产物校验：`test_results.txt` 末行应为 `TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1 / SKIP 0`。
+产物校验：`test_results.txt` 应同时出现
+
+```
+TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1 / SKIP 0      <- A-E
+  F: PASS 9  FAIL 0  (runtime_validation, 不计入 A-E 总数)
+```
+
+并且 `assembly_validation.json` 的 `runtime_validation` 必须是 `ok=true, passed=9, total=9, errors=[]`——三者任一不符即视为产物不一致。`run_scene_tests.py` 的退出码在 A–E 有 FAIL **或** F 组有 error 时都为 1。
 
 ## 9. 已知问题与不做的部分
 
@@ -156,7 +247,7 @@ python scripts/make_media.py
 | `validation/assembly_validation.json` | spec / plan / runtime / graph / controller 校验 |
 | `validation/motion_samples.json` | 逐帧位姿（stride 8） |
 | `validation/blender_readback.json` | 192 帧 × 16 对象回读 |
-| `validation/test_results.txt` | 55 项明细 |
+| `validation/test_results.txt` | A–E 55 项明细 + F 组 9 条 runtime 检查 |
 | `blend/MechanicalSceneAutoAssembly01.blend` | 192 帧关键帧 |
 | `renders/MechanicalSceneAutoAssembly01_8s.mp4` | 8 s / 1280×720 / 24 fps / 右下特写画中画 |
 | `renders/contact_sheet.png` | 12 帧接触表 |

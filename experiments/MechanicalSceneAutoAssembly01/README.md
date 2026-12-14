@@ -66,7 +66,7 @@ python validation/run_scene_tests.py --fast
 python validation/run_scene_tests.py
 ```
 
-最近一次结果：**55 项，PASS 54 / FAIL 0 / KNOWN 1**（KNOWN 为已记录的平面布局干涉，见 `validation/KNOWN_LIMITATIONS.md`）。
+最近一次结果：**A–E 55 项，PASS 54 / FAIL 0 / KNOWN 1**（KNOWN 为已记录的平面布局干涉，见 `validation/KNOWN_LIMITATIONS.md`）；另有 **F 组 runtime_validation 9/9**（plan vs runtime，单独计数，见 `VALIDATION_REPORT.md` §7.1）。
 
 ## 3. 这套系统到底做了什么
 

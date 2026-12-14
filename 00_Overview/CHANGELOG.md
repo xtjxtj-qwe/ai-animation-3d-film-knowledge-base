@@ -17,6 +17,20 @@
 
 ---
 
+## 2026-12-14（MechanicalSceneAutoAssembly01 · 验证结果一致性修正）
+- 变更类型：修改（只改验证器与验证产物，不改机构、不改场景、不重渲染）
+- 涉及条目：`MECH-SAA-001`（场景自动构建系统）的验证链路；`GAP-036`（仍 OPEN，未关闭）
+- 知识来源：`assembly_validation.json` / `test_results.txt` / `blender_readback.json` 三份产物对同一分度角给出矛盾结论后的复现与溯源
+- 变更内容：
+  - 修正 `reusable/scene_validator.py` 的 `RUN-INDEX-ANGLE`：分度窗计数改为"统计样片触及的窗"（原逻辑丢掉跨出样片 0.01 s 的第 3 个窗，少算一整步 90°）；期望值改为按 planar 角与 +Y yaw 的镜像关系判定符号（原逻辑在消息里硬写负号、判定只看幅值）；新增"最后一个完整窗末端必须正好整数步"的精确断言。
+  - `validation/run_scene_tests.py` 把 9 条 runtime 检查打印为 F 组（单独计数、不并入 A–E 的 55 项），并让 F 组 error 也返回非零退出码——此前这 9 条只写进 JSON，失败不会出现在 PASS/FAIL 表里。
+  - 重新生成 `assembly_validation.json`、`test_results.txt`；`VALIDATION_REPORT.md` 新增 §7.1 记录冲突根因、三套符号约定、两个验证器的分工与反向对照。
+- 验证方式：`python validation/run_scene_tests.py` 重跑（A–E 55 项 PASS 54 / FAIL 0 / KNOWN 1；F 组 9/9）；另用临时探针注入 4 类故障（不转 / 只转 2 步 / 符号翻转 / 转角超量）确认检查仍会 FAIL
+- 适用技术版本：Python 3.13.14；未重跑 Blender（回读数据沿用上一轮，192 帧 × 16 对象）
+- 实际项目验证：否（教学实验；分支 `learning/scene-auto-assembly-01` 未合并 main）
+
+---
+
 ## 2026-12-14（MechanicalSceneAutoAssembly01 · 机械场景自动构建与多机构组合）
 - 变更类型：新增（阶段框架 / 资产注册 / 场景规划 / 适配运行时 / 综合案例；第六阶段收口；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-SAA-001`（场景自动构建系统）与综合案例 `MECH-SAA-CASE-001`（间歇送料 + 夹紧）；上游复用 `MECH-GPR-001`、`MECH-GNV-001`、`MECH-CAM-001`、`MECH-TGL-001`；新增知识资产 `MECH-SAA-K1`～`K4`

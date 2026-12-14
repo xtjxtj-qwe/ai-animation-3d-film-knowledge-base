@@ -13,7 +13,12 @@ Design rules that these checks actually enforce:
 - the indexing window must sit inside the clamp-closed window, and pushing must
   happen after indexing (otherwise the block is pushed against a rotating table);
 - the scene must show at least two complete cycles, or it cannot demonstrate that
-  the motion repeats.
+  the motion repeats;
+- the index table must turn exactly ``360/slots`` per index window the take
+  covers, in the direction the geneva module publishes.  That direction is a
+  *planar* angle (+X toward +Z) while the pose stores ``planar_quat(theta) =
+  quat_about_y(-theta)``, so the accumulated +Y yaw measured here is the
+  negative of the module's angle.  Never compare the two without that flip.
 """
 
 from __future__ import annotations
@@ -330,25 +335,87 @@ def validate_against_runtime(plan: dict, runtime, samples: int = 96) -> dict:
     checks.append(_check("RUN-NOT-STATIC", not still,
                          f"all {len(animated)} animated objects move" if not still else f"static: {still}"))
 
-    # index angle per cycle == 360/slots (accumulate wrapped deltas: the table
-    # turns far more than 2*pi over the take, so end-point comparison would lie)
+    # --- index angle ------------------------------------------------------
+    # Accumulate wrapped deltas: the table turns far more than 2*pi over the
+    # take, so comparing end points would lie.  Two conventions have to line up
+    # here, and the first version of this check got both wrong (the analysis is
+    # written up in VALIDATION_REPORT §7.1):
+    #
+    #   geneva module (DERIVED)  theta is planar, +X toward +Z, and the wheel
+    #                            turns NEGATIVE: wheel = -delta * (rev + f)
+    #   runtime pose             planar_quat(theta) = quat_about_y(-theta)
+    #   measured below           accumulated +Y yaw == -theta
+    #
+    # so a negative planar step reads as a positive yaw, and printing
+    # f"expected {-expected}" put a minus sign on screen that was never checked.
+    #
+    # The real failure was the window count: only windows that *end* inside the
+    # take were counted, but a window that starts inside and is clipped by a few
+    # milliseconds still turns the table almost a whole step.  With a 3.0 s
+    # cycle and index window [0.42, 0.67] the windows sit at 1.26 / 4.26 /
+    # 7.26 s; the third ends at 8.01 s, i.e. 98.7 % inside an 8.0 s take.
+    # Counting 2 windows expected 180 deg against a real 269.99 deg.
     geneva = next((s for s in plan["selections"] if s.get("adapter") == "geneva"), None)
     if geneva and "index_table" in states[0].objects:
-        slots = geneva["params"]["slots"]
+        slots = int(geneva["params"]["slots"])
         per_cycle = 360.0 / slots
         angles = [s.objects["index_table"]["rotation"] for s in states]
         total = math.degrees(_accumulated_y(angles))
         cycle_seconds = float(plan["timeline"]["cycle_seconds"])
         windows = {w["name"]: (w["start_fraction"], w["end_fraction"]) for w in plan["timeline"]["phase_windows"]}
-        index_start = windows["index"][0]
-        # count index windows that fully fit in the take
-        complete = 0
-        while complete * cycle_seconds + (index_start + windows["index"][1] - windows["index"][0]) * cycle_seconds <= duration + 1e-9:
-            complete += 1
-        expected = per_cycle * complete
-        checks.append(_check("RUN-INDEX-ANGLE", abs(abs(total) - expected) <= per_cycle * 0.15,
-                             f"table turned {total:.2f} deg over {duration}s, expected {-expected:.2f} deg "
-                             f"({complete} completed indexes x {per_cycle} deg, single direction)"))
+        index_start, index_end = windows["index"]
+
+        # index windows the take touches: `started` begin inside it, `full` also
+        # end inside it, and only the last one can be clipped
+        full = started = 0
+        last_full_end = 0.0
+        k = 0
+        while k * cycle_seconds + index_start * cycle_seconds < duration - 1e-9:
+            started += 1
+            window_end = k * cycle_seconds + index_end * cycle_seconds
+            if window_end <= duration + 1e-9:
+                full += 1
+                last_full_end = window_end
+            k += 1
+        clipped = started - full
+
+        # 1) each complete window must deliver exactly one step: measure the
+        #    accumulated yaw on a fine grid up to the end of the last one.  This
+        #    is the part of the check that carries no assumption at all.
+        at_full = None
+        if full:
+            fine = [last_full_end * i / 96.0 for i in range(97)]
+            at_full = math.degrees(_accumulated_y(
+                [runtime.sample(t).objects["index_table"]["rotation"] for t in fine]))
+        exact_ok = at_full is not None and abs(abs(at_full) - per_cycle * full) <= 0.5
+
+        # 2) the clipped tail is expected to contribute its covered share; the
+        #    tolerance is wide because the geneva velocity inside the window is
+        #    not uniform (zero at both ends, fastest in the middle)
+        covered = 0.0
+        if clipped:
+            clip_start = full * cycle_seconds + index_start * cycle_seconds
+            span = (index_end - index_start) * cycle_seconds
+            if span > 0:
+                covered = max(0.0, min(1.0, (duration - clip_start) / span))
+        expected = per_cycle * (full + covered)
+        angle_ok = (expected - per_cycle * 0.15) <= abs(total) <= (expected + per_cycle * 0.05)
+
+        # 3) direction: the pose must be the mirror of the published planar
+        #    channel (yaw == -theta), which pins the sign of the step
+        channel = [s.mechanism_states.get("geneva", {}).get("table_angle_rad") for s in states]
+        planar_total = (None if any(c is None for c in channel)
+                        else math.degrees(channel[-1] - channel[0]))
+        sign_ok = (planar_total is not None and total * planar_total < 0
+                   and abs(planar_total + total) <= 0.5)
+
+        exact_txt = (f"exact {at_full:+.2f} deg at t={last_full_end:.3f}s for {full} x {per_cycle:.0f} deg"
+                     if at_full is not None else "no complete index window")
+        checks.append(_check("RUN-INDEX-ANGLE", exact_ok and angle_ok and sign_ok,
+                             f"table turned {total:+.2f} deg in +Y yaw = {-total:+.2f} deg planar over "
+                             f"{duration}s; {started} index window(s) start inside the take "
+                             f"({full} complete, {clipped} clipped {covered * 100:.1f} %); "
+                             f"{exact_txt}; expected {expected:.2f} deg (+/- {per_cycle * 0.15:.1f})"))
         # dwell must be static: within a dwell the table angle may not creep
         deltas = [abs(_y_delta(angles[i], angles[i + 1])) for i in range(len(angles) - 1)]
         moving = sum(1 for d in deltas if d > 1e-5)

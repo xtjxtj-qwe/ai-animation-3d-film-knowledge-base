@@ -157,7 +157,7 @@
     "total": 18
   },
   "runtime_validation": {
-    "ok": false,
+    "ok": true,
     "checks": [
       {
         "id": "RUN-OBJECTS",
@@ -173,9 +173,9 @@
       },
       {
         "id": "RUN-INDEX-ANGLE",
-        "ok": false,
+        "ok": true,
         "severity": "error",
-        "detail": "table turned 269.99 deg over 8.0s, expected -180.00 deg (2 completed indexes x 90.0 deg, single direction)"
+        "detail": "table turned +269.99 deg in +Y yaw = -269.99 deg planar over 8.0s; 3 index window(s) start inside the take (2 complete, 1 clipped 98.7 %); exact +180.00 deg at t=5.010s for 2 x 90 deg; expected 268.80 deg (+/- 13.5)"
       },
       {
         "id": "RUN-INDEX-DUTY",
@@ -214,16 +214,9 @@
         "detail": "|driven/driver| = 0.3333"
       }
     ],
-    "errors": [
-      {
-        "id": "RUN-INDEX-ANGLE",
-        "ok": false,
-        "severity": "error",
-        "detail": "table turned 269.99 deg over 8.0s, expected -180.00 deg (2 completed indexes x 90.0 deg, single direction)"
-      }
-    ],
+    "errors": [],
     "warnings": [],
-    "passed": 8,
+    "passed": 9,
     "total": 9
   },
   "graph": {

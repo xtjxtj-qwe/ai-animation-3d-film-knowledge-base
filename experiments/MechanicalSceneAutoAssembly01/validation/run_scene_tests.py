@@ -535,6 +535,11 @@ def main():
     plan = plan_scene(spec, reg)
     save_plan(plan, VAL / "scene_plan.json")
     runtime = MotionRuntime(plan)
+    # the plan-vs-runtime checks are a separate validator with a separate
+    # sampling grid (96 uniform times over the full take, in process).  They are
+    # serialised into assembly_validation.json *and* printed as group F below, so
+    # a failure can never hide in a JSON file that nobody diffs.
+    runtime_validation = validate_against_runtime(plan, runtime, samples=96)
 
     suite_a(reg, fast)
     suite_b(spec, plan, reg)
@@ -563,7 +568,7 @@ def main():
         "generated_by": "validation/run_scene_tests.py",
         "spec_validation": validate_spec(spec),
         "plan_validation": validate_plan(plan, reg),
-        "runtime_validation": validate_against_runtime(plan, runtime, samples=96),
+        "runtime_validation": runtime_validation,
         "graph": runtime.graph.describe(),
         "controller": SceneController(runtime).describe(),
         "workpiece_flow": runtime.workpieces.describe(),
@@ -604,10 +609,23 @@ def main():
             lines.append(f"{r['status']:<4} {r['id']:<5} [{r['level']:<13}] {r['name']}")
             lines.append(f"      {r['detail']}")
         lines.append("")
+    lines.append("--- F. runtime validation (plan vs runtime) " + "-" * 34)
+    lines.append("      separate validator: 96 uniform samples over the whole take, in process,")
+    lines.append("      no Blender.  Same 9 checks as assembly_validation.json > runtime_validation.")
+    lines.append("      Not counted in the A-E total above: D 组 evidence is the .blend readback,")
+    lines.append("      this group is the runtime the keys were authored from.")
+    for chk in runtime_validation["checks"]:
+        lines.append(f"{'PASS' if chk['ok'] else 'FAIL':<4} {chk['id']:<15} [{chk['severity']:<7}] {chk['detail']}")
+    lines.append(f"      runtime_validation: {runtime_validation['passed']}/{runtime_validation['total']} passed, "
+                 f"{len(runtime_validation['errors'])} error(s), "
+                 f"{len(runtime_validation['warnings'])} warning(s)")
+    lines.append("")
     lines.append("=" * 78)
     lines.append(f"TOTAL {total}: PASS {passed} / FAIL {failed} / KNOWN {known} / SKIP {skipped}")
     for g, st in sorted(group_stats.items()):
         lines.append(f"  {g}: PASS {st['PASS']}  FAIL {st['FAIL']}  KNOWN {st['KNOWN']}  SKIP {st['SKIP']}")
+    lines.append(f"  F: PASS {runtime_validation['passed']}  FAIL {runtime_validation['total'] - runtime_validation['passed']}"
+                 f"  (runtime_validation, 不计入 A-E 总数)")
     lines.append(f"elapsed {time.time() - t_start:.1f}s")
     lines.append("")
     lines.append("KNOWN = the behaviour is real and measured, but it is a documented limitation,")
@@ -620,7 +638,7 @@ def main():
     (VAL / "test_results.txt").write_text(text, encoding="utf-8")
     print()
     print(text)
-    return 0 if failed == 0 else 1
+    return 0 if failed == 0 and not runtime_validation["errors"] else 1
 
 
 if __name__ == "__main__":
