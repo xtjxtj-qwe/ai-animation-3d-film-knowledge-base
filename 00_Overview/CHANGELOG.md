@@ -31,7 +31,8 @@
 - 适用技术版本：Python 3.11+；Blender 4.5；ffmpeg（仅 MP4 合成）；无新增 pip/npm 依赖
 - 实际项目验证：否（实验工程；未做动力学、载荷、制造公差、连续碰撞）
 - 分支：`learning/mechanical-scene-planning-layout-01`
-- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+- 功能提交 SHA：`eb28df0663d5ec49a5def9cc0de0160ba90413fe`
+- SHA 回填提交：本日志所在提交之后紧邻的 `docs(stage9)` 提交
 
 ---
 

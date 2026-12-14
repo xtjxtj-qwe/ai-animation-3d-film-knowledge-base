@@ -2014,4 +2014,4 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 3. 布局位置必须 `position_source=computed`；手工坐标禁止冒充自动布局。
 4. `workpiece_locating` 0 候选时必须返回 `INFEASIBLE`，不得把夹紧冒充定位。
 5. AABB 只作粗筛，OBB 分离可驳回假阳性；离散运动检查不是连续碰撞检测。
-6. 新增 GAP-045~050；功能提交 SHA 回填于 CHANGELOG 第九阶段条目与能力评估报告（交付前写入）。
+6. 新增 GAP-045~050；功能提交 SHA `eb28df0663d5ec49a5def9cc0de0160ba90413fe`，回填记录见 CHANGELOG 第九阶段条目与能力评估报告。

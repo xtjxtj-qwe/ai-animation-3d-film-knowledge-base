@@ -2,7 +2,7 @@
 
 > 分支：`learning/mechanical-scene-planning-layout-01`
 > 基线：`bbdba1deea7fa982fe9a26f677d9edffd0a11cdd`
-> 功能提交 SHA：`PENDING_SHA`（交付前回填）
+> 功能提交 SHA：`eb28df0663d5ec49a5def9cc0de0160ba90413fe`
 > SHA 回填提交：见 `CHANGELOG.md` 2026-12-14 第九阶段条目
 > 结论：**规划链路已自动化并可解释；定位能力缺失被诚实保留；不宣称完整工程可行性。**
 
