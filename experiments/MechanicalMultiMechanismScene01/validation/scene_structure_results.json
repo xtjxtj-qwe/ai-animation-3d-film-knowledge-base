@@ -1,0 +1,208 @@
+{
+  "checks": 27,
+  "pass": 27,
+  "fail": 0,
+  "checks_detail": [
+    {
+      "name": "two_instances_registered",
+      "verdict": "PASS",
+      "detail": "indexer,feeder"
+    },
+    {
+      "name": "both_mounted_under_same_scene",
+      "verdict": "PASS",
+      "detail": "indexer.parent=Scene feeder.parent=Scene"
+    },
+    {
+      "name": "each_instance_has_own_root",
+      "verdict": "PASS",
+      "detail": "distinct Group objects"
+    },
+    {
+      "name": "instance_roots_carry_mount_transform",
+      "verdict": "PASS",
+      "detail": "indexer rotZ=45.000 deg, feeder rotZ=180.000 deg, feeder z=0.022"
+    },
+    {
+      "name": "global_ids_unique",
+      "verdict": "PASS",
+      "detail": "14 ids"
+    },
+    {
+      "name": "global_ids_namespaced",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "shared_local_ids_disambiguated",
+      "verdict": "PASS",
+      "detail": "base_frame,drive_axis,drive_crank,drive_pin,axis_reference"
+    },
+    {
+      "name": "same_local_id_two_objects",
+      "verdict": "PASS",
+      "detail": "IDX::base_frame vs FEED::base_frame are distinct Object3D"
+    },
+    {
+      "name": "duplicate_namespace_rejected",
+      "verdict": "PASS",
+      "detail": "DUPLICATE_NAMESPACE"
+    },
+    {
+      "name": "roles_from_stage12_manifests",
+      "verdict": "PASS",
+      "detail": "[{\"REQUIRED_DYNAMIC\":3,\"REQUIRED_STATIC\":3,\"OPTIONAL\":1,\"CAMERA\":0},{\"REQUIRED_DYNAMIC\":4,\"REQUIRED_STATIC\":2,\"OPTIONAL\":1,\"CAMERA\":0}]"
+    },
+    {
+      "name": "camera_never_a_mechanism_part",
+      "verdict": "PASS",
+      "detail": "no CAMERA-role entry inside either mechanism registry"
+    },
+    {
+      "name": "scene_level_lights_only",
+      "verdict": "PASS",
+      "detail": "3 lights == config 3"
+    },
+    {
+      "name": "no_mechanism_creates_lights",
+      "verdict": "PASS",
+      "detail": "0"
+    },
+    {
+      "name": "frame_application_never_writes_camera",
+      "verdict": "PASS",
+      "detail": "[0,0,0,0,0,0,1]"
+    },
+    {
+      "name": "static_parts_never_driven",
+      "verdict": "PASS",
+      "detail": "max drift 0.000e+0"
+    },
+    {
+      "name": "all_required_parts_present",
+      "verdict": "PASS",
+      "detail": "[{\"id\":\"indexer\",\"driven\":3,\"static\":3},{\"id\":\"feeder\",\"driven\":5,\"static\":2}]"
+    },
+    {
+      "name": "driven_counts_match_roles",
+      "verdict": "PASS",
+      "detail": "indexer 3 dynamic, feeder 4 dynamic + 1 optional reference"
+    },
+    {
+      "name": "missing_feeder_part_rejected",
+      "verdict": "PASS",
+      "detail": "[\"feeder/MISSING_REQUIRED_DYNAMIC@FEED::slider\"]"
+    },
+    {
+      "name": "rejected_frame_writes_nothing",
+      "verdict": "PASS",
+      "detail": "hash before=c692e286 after=c692e286"
+    },
+    {
+      "name": "missing_indexer_part_rejected",
+      "verdict": "PASS",
+      "detail": "[\"indexer/MISSING_REQUIRED_DYNAMIC@IDX::geneva_wheel\"]"
+    },
+    {
+      "name": "camera_payload_in_parts_rejected",
+      "verdict": "PASS",
+      "detail": "[\"UNKNOWN_FRAME_PART@IDX::IDX__camera\"]"
+    },
+    {
+      "name": "zero_rotation_axis_rejected",
+      "verdict": "PASS",
+      "detail": "[\"INVALID_QUATERNION@FEED::drive_crank\"]"
+    },
+    {
+      "name": "non_finite_payload_rejected",
+      "verdict": "PASS",
+      "detail": "[\"INVALID_PAYLOAD_POSE\"]"
+    },
+    {
+      "name": "missing_instance_frame_rejected",
+      "verdict": "PASS",
+      "detail": "[\"MISSING_INSTANCE_FRAME\"]"
+    },
+    {
+      "name": "shared_local_id_transforms_independent",
+      "verdict": "PASS",
+      "detail": "IDX pin 0.110,0.110,0.011 vs FEED pin -0.049,-0.008,0.015"
+    },
+    {
+      "name": "payload_is_scene_object_not_mechanism_part",
+      "verdict": "PASS",
+      "detail": "SCENE::payload"
+    },
+    {
+      "name": "payload_registered_counts",
+      "verdict": "PASS",
+      "detail": "{\"instances\":2,\"required_dynamic\":7,\"required_static\":5,\"optional\":2,\"meshes\":18,\"registered_objects\":14}"
+    }
+  ],
+  "scene_id": "indexing_feed_station_01",
+  "namespace": {
+    "namespaces": [
+      "FEED",
+      "IDX"
+    ],
+    "instances": {
+      "IDX": "indexer",
+      "FEED": "feeder"
+    },
+    "total_objects": 14,
+    "count_by_namespace": {
+      "IDX": 7,
+      "FEED": 7
+    },
+    "shared_local_ids_disambiguated": [
+      "base_frame",
+      "drive_axis",
+      "drive_crank",
+      "drive_pin",
+      "axis_reference"
+    ],
+    "separator": "::"
+  },
+  "instances": [
+    {
+      "id": "indexer",
+      "mechanism_id": "geneva_external_4slot",
+      "namespace": "IDX",
+      "mount": {
+        "position": [
+          -0.15556349186104046,
+          -0.15556349186104046,
+          0
+        ],
+        "rotation_z_deg": 45
+      }
+    },
+    {
+      "id": "feeder",
+      "mechanism_id": "slider_crank_inline",
+      "namespace": "FEED",
+      "mount": {
+        "position": [
+          0.495,
+          0,
+          0.022
+        ],
+        "rotation_z_deg": 180
+      }
+    }
+  ],
+  "counts": {
+    "instances": 2,
+    "required_dynamic": 7,
+    "required_static": 5,
+    "optional": 2,
+    "meshes": 18,
+    "registered_objects": 14
+  },
+  "lights": 3,
+  "statics_checked": 5,
+  "payload": {
+    "name": "SCENE::payload",
+    "carrier": "fedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfedfed"
+  }
+}

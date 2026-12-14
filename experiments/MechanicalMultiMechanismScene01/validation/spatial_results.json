@@ -1,0 +1,4027 @@
+{
+  "scene_id": "indexing_feed_station_01",
+  "module_reused": "experiments/MechanicalSpatialAssembly01/reusable/spatial_validation",
+  "frames_checked": [
+    0,
+    7,
+    14,
+    21,
+    29,
+    36,
+    43,
+    50,
+    58,
+    65,
+    72,
+    80,
+    94,
+    108,
+    116,
+    123,
+    129,
+    137,
+    143
+  ],
+  "pairs_checked": 12,
+  "pair_frame_checks": 228,
+  "clearance_threshold_m": 0.004,
+  "summary": {
+    "collision_records": 3,
+    "approximation_records": 0,
+    "unknown_records": 19,
+    "safe_records": 206
+  },
+  "per_pair": [
+    {
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "designed_contact": false,
+      "note": "pallet station sits outside the rim; this pair must stay clear on every frame",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.009088431785245377,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    },
+    {
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.05644045405700928,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    },
+    {
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "designed_contact": true,
+      "note": "the pusher face bears on the pallet outer face at full stroke",
+      "levels": {
+        "COLLISION": 3,
+        "SAFE": 16
+      },
+      "min_clearance_m": 1.9999999989472883e-09,
+      "collision_frames": [
+        0,
+        36,
+        43
+      ],
+      "unsafe_frames": [
+        0,
+        36,
+        43
+      ],
+      "points": 19,
+      "triangle_level": "COLLISION",
+      "collision_type": "surface_intersection"
+    },
+    {
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.024575732722475624,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    },
+    {
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "UNKNOWN": 19
+      },
+      "min_clearance_m": 0.008,
+      "collision_frames": [],
+      "unsafe_frames": [
+        0,
+        7,
+        14,
+        21,
+        29,
+        36,
+        43,
+        50,
+        58,
+        65,
+        72,
+        80,
+        94,
+        108,
+        116,
+        123,
+        129,
+        137,
+        143
+      ],
+      "points": 19,
+      "triangle_level": "UNKNOWN"
+    },
+    {
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.10080115218412326,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    },
+    {
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.1290421369402396,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    },
+    {
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.272006488162558,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    },
+    {
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.2756681504260101,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    },
+    {
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.08146980008273996,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    },
+    {
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.042402701139168004,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    },
+    {
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "designed_contact": false,
+      "note": "",
+      "levels": {
+        "SAFE": 19
+      },
+      "min_clearance_m": 0.33714315472257234,
+      "collision_frames": [],
+      "unsafe_frames": [],
+      "points": 19,
+      "triangle_level": "SAFE"
+    }
+  ],
+  "envelopes": {
+    "indexer": {
+      "min": [
+        -0.364612,
+        -0.364612,
+        -0.075
+      ],
+      "max": [
+        0.209049,
+        0.209049,
+        0.075
+      ]
+    },
+    "feeder": {
+      "min": [
+        0.25,
+        -0.055,
+        -0.033
+      ],
+      "max": [
+        0.543,
+        0.075,
+        0.0595
+      ]
+    },
+    "x_gap_m": 0.040951,
+    "level": "APPROXIMATION",
+    "note": "axis-aligned envelopes of the exported parts; AABB only, no verdict"
+  },
+  "payload_inside_wheel_solid": [
+    {
+      "frame": 0,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 7,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 14,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 21,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 29,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 36,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 43,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 50,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 58,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 65,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 72,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 80,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 94,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 108,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 116,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 123,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 129,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 137,
+      "payload_center_inside_wheel_solid": false
+    },
+    {
+      "frame": 143,
+      "payload_center_inside_wheel_solid": false
+    }
+  ],
+  "records": [
+    {
+      "frame": 0,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.06044231433549949
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.07055865188963037
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "COLLISION",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": true,
+      "safe_by_obb": false,
+      "verdict": "collision",
+      "collision_type": "surface_intersection",
+      "surface_intersection": true,
+      "min_clearance_m": 1.9999999989472883e-09
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.024575732722475624
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.008
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.15051711337713194
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.17569723456825542
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.31364915578499725
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.30671109627327536
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937098276
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 0,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3374266133859305
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05974625144279919
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.07055865188963037
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.033610794364999974
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05853477716300605
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.008
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.18341684393623428
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.2090065441923031
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.34916708359905607
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.315820829506983
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08146980008273996
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 7,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.38916430157112253
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.060424797343148914
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.07055865188963037
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.048588688617
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.07555800661479865
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.008
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.1990680171597265
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.22667378130799265
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.37024584276991346
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.32461227179378566
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08214843998000665
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 14,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.509140862874717
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.06044231433560564
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.07055865188963037
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.04382685747399995
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.06966561379673405
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.008
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.1943252386923482
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.22081059746867832
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.36336358535786145
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.32018107046257793
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 21,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.6138621152341515
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.06044231433560564
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.07055865188963037
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.01418636541899998
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.03861613138001595
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.008
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.16469632559502104
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.18979433660574216
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.32776229365938503
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.31427718217322687
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 29,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.6506710698062943
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.03608676617781748
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.06148273452984541
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "COLLISION",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": true,
+      "safe_by_obb": false,
+      "verdict": "collision",
+      "collision_type": "surface_intersection",
+      "surface_intersection": true,
+      "min_clearance_m": 1.9999999989472883e-09
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.025173204469142976
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.008
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.12572116908798167
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.1516601991498178
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.2916215437477817
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.2871167025061082
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 36,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.6020206414040475
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.012138733496082401
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.056532513640492436
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "COLLISION",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": true,
+      "safe_by_obb": false,
+      "verdict": "collision",
+      "collision_type": "surface_intersection",
+      "surface_intersection": true,
+      "min_clearance_m": 1.9999999989472883e-09
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.027254573429102466
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.013999811894025781
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.10080115218412326
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.1290421369402396
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.272006488162558
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.2756681504260101
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 43,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.5081415667549437
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011314171455225841
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644465898000494
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.010957664258999966
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.03685165131030745
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014787423565022145
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.11079995024208275
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.13768747917410998
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.27961901589091687
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.27837007089525934
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 50,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.4042556001729681
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011215957862701824
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644465898000494
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.052967133768999974
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.07727057659184491
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014787423565022145
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.15276087609477168
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.17791000152483447
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3157601624263477
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.30878236973176
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08214843998011284
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 58,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.33714315472257234
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.009088431785245377
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644465898000494
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08571476046999998
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.11065189514100053
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014787423565022145
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.18481566107792555
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.21048560423517618
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.35092738743736257
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.31615621265895694
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08146980008273996
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 65,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3951217789179662
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011314171455225841
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644465898000494
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.09954759850299999
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.12661186785802783
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014787423565022145
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.19933972794263988
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.227087304292803
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3706703963044792
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3251883613506189
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 72,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.516174537548
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011314171455225841
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644465898000494
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.09119618948699998
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.11657586394580535
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014787423565022145
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.1909910613487817
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.21708296853393316
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.35880019701217236
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3185944697747889
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 80,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.6276910369240701
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011314171455225841
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644465898000494
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.023797531669999983
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.048883016593744576
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014787423565022145
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.1236280953084218
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.14967041697527275
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.28989783000372504
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.2857312928557565
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 94,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.597512400591681
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011273281451676427
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644045405700928
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.012604491938999984
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.038369558641139404
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014827462380006892
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.11239759117418363
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.1391532115533895
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.2808656003766285
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.2791567089225253
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 108,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3987852599066163
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.01087299795942488
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644045405700928
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.055254817183999994
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.0795422393978514
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014827462380006892
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.15494506963175705
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.18007007200523553
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.31785565156681134
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3108513687127755
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08209368524178567
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 116,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.33729036344043206
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011043782172002024
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644045405700928
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08709613808200001
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.11212323019383627
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014827462380006892
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.18795945435158284
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.21370820267810514
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3544522107948515
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3183223565932745
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.0832809283538215
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 123,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.40130229722731
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011049254945983526
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644045405700928
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.09918982746099997
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.12604003328862265
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014827462380006892
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.19889443639128015
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.22642986671305965
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.36998486349288634
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.32431217016552594
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.0821258791467199
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 129,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.5056087636009464
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011273281451676427
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644045405700928
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.092772517464
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.11831966363924422
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014827462380006892
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.19251928878859836
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.2187736954730833
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.36085266218958223
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.3192520667939719
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 137,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.6220982027437174
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "SCENE::payload",
+        "IDX::geneva_wheel"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.011273281451676427
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "SCENE::payload",
+        "IDX::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.05644045405700928
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "SCENE::payload",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.07091287420699999
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "SCENE::payload",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.09528794431173102
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "SCENE::payload",
+        "FEED::base_frame"
+      ],
+      "level": "UNKNOWN",
+      "aabb_candidate": true,
+      "obb_candidate": true,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "unknown",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.014827462380006892
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.17066796337356507
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::connecting_rod"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.19582341229622927
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_pin"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.33413347199362997
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::drive_crank"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.31460892962933196
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "IDX::geneva_wheel",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.08216595937108892
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "IDX::base_frame",
+        "FEED::base_frame"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.042402701139168004
+    },
+    {
+      "frame": 143,
+      "pair": [
+        "IDX::drive_pin",
+        "FEED::slider"
+      ],
+      "level": "SAFE",
+      "aabb_candidate": false,
+      "obb_candidate": false,
+      "exact_collision": false,
+      "safe_by_obb": false,
+      "verdict": "safe",
+      "collision_type": null,
+      "surface_intersection": false,
+      "min_clearance_m": 0.6518920779496937
+    }
+  ],
+  "levels_definition": {
+    "COLLISION": "triangle intersection or solid containment",
+    "APPROXIMATION": "AABB/OBB overlap not resolved exactly, or clearance below threshold",
+    "UNKNOWN": "open / non-manifold mesh, containment undecidable",
+    "SAFE": "separated (AABB hit rejected by OBB, or no AABB overlap)"
+  },
+  "limits": [
+    "discrete frame sampling, not continuous-time swept volume",
+    "clearance is a vertex-triangle sample, not a signed distance field",
+    "no penetration depth, no contact force, no dynamics",
+    "geometry is a teaching-level procedural model, not CAD"
+  ]
+}

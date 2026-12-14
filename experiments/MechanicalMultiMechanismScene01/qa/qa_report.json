@@ -1,0 +1,193 @@
+{
+  "stage": 13,
+  "scene_id": "indexing_feed_station_01",
+  "checks": 16,
+  "pass": 16,
+  "fail": 0,
+  "checks_detail": [
+    {
+      "name": "browser_qa_ok",
+      "verdict": "PASS",
+      "detail": "status=OK error=None"
+    },
+    {
+      "name": "browser_qa_all_frames_applied",
+      "verdict": "PASS",
+      "detail": "frames=144 apply_errors=0"
+    },
+    {
+      "name": "browser_qa_unique_hashes",
+      "verdict": "PASS",
+      "detail": "unique=144/144"
+    },
+    {
+      "name": "browser_qa_interlock_clean",
+      "verdict": "PASS",
+      "detail": "ok=True violations=0"
+    },
+    {
+      "name": "browser_qa_states_match_node",
+      "verdict": "PASS",
+      "detail": "browser={'INDEXING': 44, 'DWELL': 55, 'FEEDING': 20, 'RETRACTING': 17, 'READY': 8} node={'INDEXING': 44, 'DWELL': 55, 'FEEDING': 20, 'RETRACTING': 17, 'READY': 8}"
+    },
+    {
+      "name": "browser_qa_delivered_frame_matches_node",
+      "verdict": "PASS",
+      "detail": "browser=44 node=44"
+    },
+    {
+      "name": "browser_qa_uses_webgl",
+      "verdict": "PASS",
+      "detail": "webgl=WebGL2"
+    },
+    {
+      "name": "reload_cross_process_identical",
+      "verdict": "PASS",
+      "detail": "10/10 frames identical in 2 processes"
+    },
+    {
+      "name": "reload_matches_node_sequential",
+      "verdict": "PASS",
+      "detail": "10/10 frames hash == Node sequential hash"
+    },
+    {
+      "name": "frames_all_captured",
+      "verdict": "PASS",
+      "detail": "captured=144 failed=[]"
+    },
+    {
+      "name": "no_blank_frames",
+      "verdict": "PASS",
+      "detail": "blank=[] png_min=59150"
+    },
+    {
+      "name": "self_render_clip_spec",
+      "verdict": "PASS",
+      "detail": "{\"width\": 1280, \"height\": 720, \"nb_frames\": 144, \"r_frame_rate\": \"24/1\", \"duration_s\": 6.0}"
+    },
+    {
+      "name": "official_render_clip_spec",
+      "verdict": "PASS",
+      "detail": "{\"width\": 1280, \"height\": 720, \"nb_frames\": 144, \"r_frame_rate\": \"24/1\", \"duration_s\": 6.0}"
+    },
+    {
+      "name": "stills_present",
+      "verdict": "PASS",
+      "detail": "5 stills, min bytes=60351"
+    },
+    {
+      "name": "stills_cover_wide_and_closeups",
+      "verdict": "PASS",
+      "detail": "['feed_closeup', 'index_closeup', 'top', 'wide']"
+    },
+    {
+      "name": "official_check_ok",
+      "verdict": "PASS",
+      "detail": "ok=True browserSkipped=False"
+    }
+  ],
+  "browser": {
+    "status": "OK",
+    "mode": "qa",
+    "scene_id": "indexing_feed_station_01",
+    "frames": 144,
+    "apply_errors": 0,
+    "apply_error_sample": [],
+    "unique_transform_hashes": 144,
+    "interlock_ok": true,
+    "interlock_states": {
+      "INDEXING": 44,
+      "DWELL": 55,
+      "FEEDING": 20,
+      "RETRACTING": 17,
+      "READY": 8
+    },
+    "interlock_violations": 0,
+    "interlock_violations_by_code": {},
+    "transitions": 12,
+    "payload_delivered_frame": 44,
+    "payload_face_clearance_m": [
+      0.04501586444199998,
+      0.145
+    ],
+    "payload_mode": "linear-pusher-only (GAP-13-02)",
+    "namespace": {
+      "namespaces": [
+        "FEED",
+        "IDX"
+      ],
+      "instances": {
+        "IDX": "indexer",
+        "FEED": "feeder"
+      },
+      "total_objects": 14,
+      "count_by_namespace": {
+        "IDX": 7,
+        "FEED": 7
+      },
+      "shared_local_ids_disambiguated": [
+        "base_frame",
+        "drive_axis",
+        "drive_crank",
+        "drive_pin",
+        "axis_reference"
+      ],
+      "separator": "::"
+    },
+    "counts": {
+      "instances": 2,
+      "required_dynamic": 7,
+      "required_static": 5,
+      "optional": 2,
+      "meshes": 18,
+      "registered_objects": 14
+    },
+    "driven_per_frame": 8,
+    "apply_ms_total": 27.2,
+    "apply_ms_per_frame": 0.1896,
+    "webgl": "WebGL2"
+  },
+  "reload": {
+    "frames": [
+      3,
+      17,
+      29,
+      46,
+      61,
+      77,
+      95,
+      111,
+      128,
+      141
+    ],
+    "mismatches": 0
+  },
+  "clips": {
+    "self_render": {
+      "width": 1280,
+      "height": 720,
+      "nb_frames": 144,
+      "r_frame_rate": "24/1",
+      "duration_s": 6.0
+    },
+    "official_render": {
+      "width": 1280,
+      "height": 720,
+      "nb_frames": 144,
+      "r_frame_rate": "24/1",
+      "duration_s": 6.0
+    }
+  },
+  "stills": [
+    "renders/stills/wide_master044.png",
+    "renders/stills/wide_index_master007.png",
+    "renders/stills/index_closeup_master065.png",
+    "renders/stills/feed_closeup_master040.png",
+    "renders/stills/top_master065.png"
+  ],
+  "evidence_classes": {
+    "official_hyperframes_render": "renders/official_multi_mechanism_scene_6s.mp4 (+ official_*.log/.json)",
+    "self_frame_by_frame": "renders/multi_mechanism_scene_6s.mp4 + renders/multi_mechanism/frames/*.png",
+    "manual_visual_review": "qa/MANUAL_VISUAL_REVIEW.md"
+  }
+}

@@ -1,0 +1,133 @@
+{
+  "checks": 16,
+  "pass": 16,
+  "fail": 0,
+  "checks_detail": [
+    {
+      "name": "process_is_legal",
+      "verdict": "PASS",
+      "detail": "{}"
+    },
+    {
+      "name": "all_states_reached",
+      "verdict": "PASS",
+      "detail": "{\"INDEXING\":44,\"DWELL\":55,\"FEEDING\":20,\"RETRACTING\":17,\"READY\":8}"
+    },
+    {
+      "name": "transitions_follow_the_designed_cycle",
+      "verdict": "PASS",
+      "detail": "0:START>INDEXING 15:INDEXING>DWELL 36:DWELL>FEEDING 46:FEEDING>RETRACTING 54:RETRACTING>READY 58:READY>INDEXING 73:INDEXING>DWELL 93:DWELL>FEEDING 103:FEEDING>RETRACTING 112:RETRACTING>READY 116:READY>INDEXING 130:INDEXING>DWELL"
+    },
+    {
+      "name": "feeder_clear_during_index",
+      "verdict": "PASS",
+      "detail": "min pusher clearance during 44 index frames = 95.77 mm, threshold = 75.00 mm, margin = 20.77 mm"
+    },
+    {
+      "name": "payload_delivery_derived",
+      "verdict": "PASS",
+      "detail": "delivered at master frame 44 (dwell window 15..57)"
+    },
+    {
+      "name": "payload_delivery_happens_inside_a_dwell",
+      "verdict": "PASS",
+      "detail": "state at the delivery frame = FEEDING"
+    },
+    {
+      "name": "payload_is_never_carried_by_the_wheel",
+      "verdict": "PASS",
+      "detail": "no carried frames; pallet stays at the station (GAP-13-02)"
+    },
+    {
+      "name": "violation_schema",
+      "verdict": "PASS",
+      "detail": "no violations to inspect in the positive run (schema checked on negatives)"
+    },
+    {
+      "name": "negative_misphased_feed_rejected",
+      "verdict": "PASS",
+      "detail": "28 INTERLOCK_FEED_DURING_INDEX; first at frame 0 x=0.200000"
+    },
+    {
+      "name": "negative_misphased_reports_instances",
+      "verdict": "PASS",
+      "detail": "{\"code\":\"INTERLOCK_FEED_DURING_INDEX\",\"frame\":0,\"time_s\":0,\"instance_ids\":[\"indexer\",\"feeder\"],\"detail\":\"indexing with the pusher face only 0.045000 m outboard of the station (need 0.075 m)\",\"clearance_m\":0.04499999999999996,\"face_clear_m\":0.075,\"slider_x\":0.2}"
+    },
+    {
+      "name": "strict_gate_refuses_bad_mapping",
+      "verdict": "PASS",
+      "detail": "PROCESS_INTERLOCK at frame 0"
+    },
+    {
+      "name": "negative_speed_stretch_rejected",
+      "verdict": "PASS",
+      "detail": "{\"INTERLOCK_FEED_DURING_INDEX\":41,\"INTERLOCK_PAYLOAD_PUSHED_DURING_INDEX\":7,\"INTERLOCK_ILLEGAL_TRANSITION\":1,\"INTERLOCK_INDEX_START_NOT_RETRACTED\":2} first frame 0"
+    },
+    {
+      "name": "negative_missing_facts_rejected",
+      "verdict": "PASS",
+      "detail": "[\"INTERLOCK_MISSING_STATE\"]"
+    },
+    {
+      "name": "negative_illegal_transitions_rejected",
+      "verdict": "PASS",
+      "detail": "11 transitions classified correctly"
+    },
+    {
+      "name": "negative_payload_push_during_index_rejected",
+      "verdict": "PASS",
+      "detail": "[\"INTERLOCK_PAYLOAD_PUSHED_DURING_INDEX\"]"
+    },
+    {
+      "name": "negative_index_start_not_retracted_rejected",
+      "verdict": "PASS",
+      "detail": "{\"INTERLOCK_FEED_DURING_INDEX\":2,\"INTERLOCK_ILLEGAL_TRANSITION\":1,\"INTERLOCK_INDEX_START_NOT_RETRACTED\":1} frames 0,1,2,2"
+    }
+  ],
+  "scene_id": "indexing_feed_station_01",
+  "worst_pusher_clearance_during_index_m": 0.095768078048,
+  "face_clear_threshold_m": 0.075,
+  "margin_mm": 20.768,
+  "states": {
+    "INDEXING": 44,
+    "DWELL": 55,
+    "FEEDING": 20,
+    "RETRACTING": 17,
+    "READY": 8
+  },
+  "transitions": 12,
+  "payload": {
+    "delivered_frame": 44
+  },
+  "negative_cases": {
+    "misphased_offset_16": {
+      "violations": {
+        "INTERLOCK_FEED_DURING_INDEX": 28,
+        "INTERLOCK_INDEX_START_NOT_RETRACTED": 2,
+        "INTERLOCK_ILLEGAL_TRANSITION": 1
+      },
+      "first_frame": 0
+    },
+    "speed_stretch_1_03": {
+      "violations": {
+        "INTERLOCK_FEED_DURING_INDEX": 41,
+        "INTERLOCK_PAYLOAD_PUSHED_DURING_INDEX": 7,
+        "INTERLOCK_ILLEGAL_TRANSITION": 1,
+        "INTERLOCK_INDEX_START_NOT_RETRACTED": 2
+      },
+      "first_frame": 0
+    },
+    "missing_facts": [
+      "INTERLOCK_MISSING_STATE"
+    ],
+    "illegal_transitions": 11,
+    "payload_push_during_index": [
+      "INTERLOCK_PAYLOAD_PUSHED_DURING_INDEX"
+    ],
+    "index_start_not_retracted": {
+      "INTERLOCK_FEED_DURING_INDEX": 2,
+      "INTERLOCK_ILLEGAL_TRANSITION": 1,
+      "INTERLOCK_INDEX_START_NOT_RETRACTED": 1
+    }
+  }
+}

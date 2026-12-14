@@ -1,0 +1,2819 @@
+{
+  "scene_id": "indexing_feed_station_01",
+  "fps": 24,
+  "total_frames": 144,
+  "thresholds": {
+    "face_clear_m": 0.075
+  },
+  "payload": {
+    "delivered_frame": 44
+  },
+  "states": {
+    "INDEXING": 44,
+    "DWELL": 55,
+    "FEEDING": 20,
+    "RETRACTING": 17,
+    "READY": 8
+  },
+  "transitions": [
+    {
+      "frame": 0,
+      "from": "START",
+      "to": "INDEXING"
+    },
+    {
+      "frame": 15,
+      "from": "INDEXING",
+      "to": "DWELL"
+    },
+    {
+      "frame": 36,
+      "from": "DWELL",
+      "to": "FEEDING"
+    },
+    {
+      "frame": 46,
+      "from": "FEEDING",
+      "to": "RETRACTING"
+    },
+    {
+      "frame": 54,
+      "from": "RETRACTING",
+      "to": "READY"
+    },
+    {
+      "frame": 58,
+      "from": "READY",
+      "to": "INDEXING"
+    },
+    {
+      "frame": 73,
+      "from": "INDEXING",
+      "to": "DWELL"
+    },
+    {
+      "frame": 93,
+      "from": "DWELL",
+      "to": "FEEDING"
+    },
+    {
+      "frame": 103,
+      "from": "FEEDING",
+      "to": "RETRACTING"
+    },
+    {
+      "frame": 112,
+      "from": "RETRACTING",
+      "to": "READY"
+    },
+    {
+      "frame": 116,
+      "from": "READY",
+      "to": "INDEXING"
+    },
+    {
+      "frame": 130,
+      "from": "INDEXING",
+      "to": "DWELL"
+    }
+  ],
+  "violations": [],
+  "events": [
+    {
+      "frame": 0,
+      "time_s": 0,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 29,
+      "slider_x_m": 0.149231921952,
+      "slider_dx_m": 0,
+      "clearance_m": 0.095768078048,
+      "clearance_rate_m": 0,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": 0
+    },
+    {
+      "frame": 1,
+      "time_s": 0.041666666666666664,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 30,
+      "slider_x_m": 0.143619141823,
+      "slider_dx_m": -0.005612780128999989,
+      "clearance_m": 0.10138085817699996,
+      "clearance_rate_m": 0.005612780128999961,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -0.3821445701078337
+    },
+    {
+      "frame": 2,
+      "time_s": 0.08333333333333333,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 31,
+      "slider_x_m": 0.138189003451,
+      "slider_dx_m": -0.005430138372000015,
+      "clearance_m": 0.10681099654899998,
+      "clearance_rate_m": 0.005430138372000015,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -1.7327632884421658
+    },
+    {
+      "frame": 3,
+      "time_s": 0.125,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 32,
+      "slider_x_m": 0.13300522016,
+      "slider_dx_m": -0.005183783290999999,
+      "clearance_m": 0.11199477983999997,
+      "clearance_rate_m": 0.005183783290999999,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -4.471970343808435
+    },
+    {
+      "frame": 4,
+      "time_s": 0.16666666666666666,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 33,
+      "slider_x_m": 0.12812033872,
+      "slider_dx_m": -0.0048848814399999885,
+      "clearance_m": 0.11687966127999996,
+      "clearance_rate_m": 0.0048848814399999885,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -9.21709302237276
+    },
+    {
+      "frame": 5,
+      "time_s": 0.20833333333333334,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 34,
+      "slider_x_m": 0.123575731765,
+      "slider_dx_m": -0.004544606955000002,
+      "clearance_m": 0.12142426823499994,
+      "clearance_rate_m": 0.004544606954999975,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -16.777869871051205
+    },
+    {
+      "frame": 6,
+      "time_s": 0.25,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 35,
+      "slider_x_m": 0.119402210166,
+      "slider_dx_m": -0.004173521599000002,
+      "clearance_m": 0.12559778983399997,
+      "clearance_rate_m": 0.00417352159900003,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -27.84237829124397
+    },
+    {
+      "frame": 7,
+      "time_s": 0.2916666666666667,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 36,
+      "slider_x_m": 0.115621125587,
+      "slider_dx_m": -0.0037810845790000047,
+      "clearance_m": 0.12937887441299997,
+      "clearance_rate_m": 0.0037810845790000047,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -41.98698552732335
+    },
+    {
+      "frame": 8,
+      "time_s": 0.3333333333333333,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 37,
+      "slider_x_m": 0.112245801836,
+      "slider_dx_m": -0.003375323750999998,
+      "clearance_m": 0.132754198164,
+      "clearance_rate_m": 0.0033753237510000256,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -56.777284326649195
+    },
+    {
+      "frame": 9,
+      "time_s": 0.375,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 38,
+      "slider_x_m": 0.109283129976,
+      "slider_dx_m": -0.002962671860000002,
+      "clearance_m": 0.13571687002399999,
+      "clearance_rate_m": 0.002962671859999988,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -69.23297728461642
+    },
+    {
+      "frame": 10,
+      "time_s": 0.4166666666666667,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 39,
+      "slider_x_m": 0.106735181192,
+      "slider_dx_m": -0.002547948783999998,
+      "clearance_m": 0.13826481880799998,
+      "clearance_rate_m": 0.002547948783999998,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -78.14466854248491
+    },
+    {
+      "frame": 11,
+      "time_s": 0.4583333333333333,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 40,
+      "slider_x_m": 0.104600724388,
+      "slider_dx_m": -0.0021344568039999984,
+      "clearance_m": 0.14039927561199997,
+      "clearance_rate_m": 0.0021344568039999845,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -83.91275835356011
+    },
+    {
+      "frame": 12,
+      "time_s": 0.5,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 41,
+      "slider_x_m": 0.10287657269,
+      "slider_dx_m": -0.0017241516979999982,
+      "clearance_m": 0.14212342730999997,
+      "clearance_rate_m": 0.0017241516979999982,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -87.36780515863113
+    },
+    {
+      "frame": 13,
+      "time_s": 0.5416666666666666,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 42,
+      "slider_x_m": 0.101558717038,
+      "slider_dx_m": -0.0013178556520000023,
+      "clearance_m": 0.14344128296199996,
+      "clearance_rate_m": 0.0013178556519999884,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -89.21357135920272
+    },
+    {
+      "frame": 14,
+      "time_s": 0.5833333333333334,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 43,
+      "slider_x_m": 0.100643231335,
+      "slider_dx_m": -0.0009154857029999991,
+      "clearance_m": 0.144356768665,
+      "clearance_rate_m": 0.0009154857030000407,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -89.94297995207728
+    },
+    {
+      "frame": 15,
+      "time_s": 0.625,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 44,
+      "slider_x_m": 0.100126950704,
+      "slider_dx_m": -0.0005162806309999962,
+      "clearance_m": 0.14487304929599995,
+      "clearance_rate_m": 0.0005162806309999546,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 16,
+      "time_s": 0.6666666666666666,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 45,
+      "slider_x_m": 0.10000793285,
+      "slider_dx_m": -0.00011901785400000864,
+      "clearance_m": 0.14499206715,
+      "clearance_rate_m": 0.0001190178540000364,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 17,
+      "time_s": 0.7083333333333334,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 46,
+      "slider_x_m": 0.100285713953,
+      "slider_dx_m": 0.00027778110300000214,
+      "clearance_m": 0.14471428604699996,
+      "clearance_rate_m": -0.0002777811030000299,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 18,
+      "time_s": 0.75,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 47,
+      "slider_x_m": 0.100961367181,
+      "slider_dx_m": 0.000675653228000006,
+      "clearance_m": 0.14403863281899995,
+      "clearance_rate_m": -0.000675653228000006,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 19,
+      "time_s": 0.7916666666666666,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 48,
+      "slider_x_m": 0.10203736584,
+      "slider_dx_m": 0.001075998659000002,
+      "clearance_m": 0.14296263415999996,
+      "clearance_rate_m": -0.0010759986589999881,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 20,
+      "time_s": 0.8333333333333334,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 49,
+      "slider_x_m": 0.103517246536,
+      "slider_dx_m": 0.0014798806959999966,
+      "clearance_m": 0.14148275346399994,
+      "clearance_rate_m": -0.0014798806960000244,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 21,
+      "time_s": 0.875,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 50,
+      "slider_x_m": 0.105405062478,
+      "slider_dx_m": 0.001887815941999993,
+      "clearance_m": 0.139594937522,
+      "clearance_rate_m": -0.0018878159419999374,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 22,
+      "time_s": 0.9166666666666666,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 51,
+      "slider_x_m": 0.107704615368,
+      "slider_dx_m": 0.0022995528900000006,
+      "clearance_m": 0.13729538463199994,
+      "clearance_rate_m": -0.002299552890000056,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 23,
+      "time_s": 0.9583333333333334,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 52,
+      "slider_x_m": 0.110418458312,
+      "slider_dx_m": 0.002713842944000011,
+      "clearance_m": 0.13458154168799993,
+      "clearance_rate_m": -0.002713842944000011,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 24,
+      "time_s": 1,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 53,
+      "slider_x_m": 0.113546673928,
+      "slider_dx_m": 0.0031282156159999908,
+      "clearance_m": 0.13145332607199997,
+      "clearance_rate_m": -0.003128215615999963,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 25,
+      "time_s": 1.0416666666666667,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 54,
+      "slider_x_m": 0.117085452624,
+      "slider_dx_m": 0.003538778696,
+      "clearance_m": 0.12791454737599997,
+      "clearance_rate_m": -0.003538778696,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 26,
+      "time_s": 1.0833333333333333,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 55,
+      "slider_x_m": 0.121025525716,
+      "slider_dx_m": 0.003940073092000007,
+      "clearance_m": 0.12397447428399996,
+      "clearance_rate_m": -0.003940073092000007,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 27,
+      "time_s": 1.125,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 56,
+      "slider_x_m": 0.125350544058,
+      "slider_dx_m": 0.004325018341999998,
+      "clearance_m": 0.11964945594199997,
+      "clearance_rate_m": -0.004325018341999998,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 28,
+      "time_s": 1.1666666666666667,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 57,
+      "slider_x_m": 0.130035529434,
+      "slider_dx_m": 0.0046849853760000115,
+      "clearance_m": 0.11496447056599998,
+      "clearance_rate_m": -0.004684985375999984,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 29,
+      "time_s": 1.2083333333333333,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 58,
+      "slider_x_m": 0.135045554533,
+      "slider_dx_m": 0.005010025098999976,
+      "clearance_m": 0.10995444546699998,
+      "clearance_rate_m": -0.005010025099000004,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 30,
+      "time_s": 1.25,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 59,
+      "slider_x_m": 0.140334818229,
+      "slider_dx_m": 0.005289263696000024,
+      "clearance_m": 0.10466518177099995,
+      "clearance_rate_m": -0.005289263696000024,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 31,
+      "time_s": 1.2916666666666667,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 60,
+      "slider_x_m": 0.145846268325,
+      "slider_dx_m": 0.005511450095999987,
+      "clearance_m": 0.09915373167499994,
+      "clearance_rate_m": -0.0055114500960000146,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.273268078,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 32,
+      "time_s": 1.3333333333333333,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 61,
+      "slider_x_m": 0.151511881286,
+      "slider_dx_m": 0.005665612960999988,
+      "clearance_m": 0.09348811871399995,
+      "clearance_rate_m": -0.005665612960999988,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.270988119,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 33,
+      "time_s": 1.375,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 62,
+      "slider_x_m": 0.157253643027,
+      "slider_dx_m": 0.005741761741000023,
+      "clearance_m": 0.08774635697299996,
+      "clearance_rate_m": -0.0057417617409999955,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.265246357,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 34,
+      "time_s": 1.4166666666666667,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 63,
+      "slider_x_m": 0.162985198462,
+      "slider_dx_m": 0.00573155543499998,
+      "clearance_m": 0.08201480153799998,
+      "clearance_rate_m": -0.00573155543499998,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.259514802,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 35,
+      "time_s": 1.4583333333333333,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 64,
+      "slider_x_m": 0.168614066163,
+      "slider_dx_m": 0.005628867701000018,
+      "clearance_m": 0.07638593383699996,
+      "clearance_rate_m": -0.005628867701000018,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.253885934,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 36,
+      "time_s": 1.5,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 65,
+      "slider_x_m": 0.174044262004,
+      "slider_dx_m": 0.005430195840999991,
+      "clearance_m": 0.07095573799599994,
+      "clearance_rate_m": -0.005430195841000018,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.248455738,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 37,
+      "time_s": 1.5416666666666667,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 66,
+      "slider_x_m": 0.179179150413,
+      "slider_dx_m": 0.005134888409000005,
+      "clearance_m": 0.06582084958699994,
+      "clearance_rate_m": -0.005134888409000005,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.24332085,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 38,
+      "time_s": 1.5833333333333333,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 67,
+      "slider_x_m": 0.183924344077,
+      "slider_dx_m": 0.0047451936640000025,
+      "clearance_m": 0.06107565592299999,
+      "clearance_rate_m": -0.004745193663999947,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.238575656,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 39,
+      "time_s": 1.625,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 68,
+      "slider_x_m": 0.188190496566,
+      "slider_dx_m": 0.0042661524890000024,
+      "clearance_m": 0.05680950343399996,
+      "clearance_rate_m": -0.00426615248900003,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.234309503,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 40,
+      "time_s": 1.6666666666666667,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 69,
+      "slider_x_m": 0.191895868078,
+      "slider_dx_m": 0.003705371511999983,
+      "clearance_m": 0.053104131922,
+      "clearance_rate_m": -0.0037053715119999553,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.230604132,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 41,
+      "time_s": 1.7083333333333333,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 70,
+      "slider_x_m": 0.194968582915,
+      "slider_dx_m": 0.0030727148370000013,
+      "clearance_m": 0.050031417085,
+      "clearance_rate_m": -0.0030727148370000013,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.227531417,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 42,
+      "time_s": 1.75,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 71,
+      "slider_x_m": 0.197348531526,
+      "slider_dx_m": 0.0023799486109999934,
+      "clearance_m": 0.04765146847400001,
+      "clearance_rate_m": -0.0023799486109999934,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.225151468,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 43,
+      "time_s": 1.7916666666666667,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 72,
+      "slider_x_m": 0.198988896077,
+      "slider_dx_m": 0.001640364551000001,
+      "clearance_m": 0.04601110392299998,
+      "clearance_rate_m": -0.0016403645510000286,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.223511104,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 44,
+      "time_s": 1.8333333333333333,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 73,
+      "slider_x_m": 0.199857295514,
+      "slider_dx_m": 0.0008683994370000114,
+      "clearance_m": 0.04514270448599997,
+      "clearance_rate_m": -0.0008683994370000114,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222642704,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 45,
+      "time_s": 1.875,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 74,
+      "slider_x_m": 0.199936554816,
+      "slider_dx_m": 0.00007925930200000653,
+      "clearance_m": 0.045063445183999934,
+      "clearance_rate_m": -0.00007925930200003428,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 46,
+      "time_s": 1.9166666666666667,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 75,
+      "slider_x_m": 0.19922510536,
+      "slider_dx_m": -0.0007114494560000184,
+      "clearance_m": 0.04577489463999998,
+      "clearance_rate_m": 0.0007114494560000462,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 47,
+      "time_s": 1.9583333333333333,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 76,
+      "slider_x_m": 0.19773702122,
+      "slider_dx_m": -0.0014880841399999845,
+      "clearance_m": 0.04726297877999994,
+      "clearance_rate_m": 0.0014880841399999567,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 48,
+      "time_s": 2,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 77,
+      "slider_x_m": 0.195501691884,
+      "slider_dx_m": -0.0022353293360000137,
+      "clearance_m": 0.04949830811599995,
+      "clearance_rate_m": 0.0022353293360000137,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 49,
+      "time_s": 2.0416666666666665,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 78,
+      "slider_x_m": 0.19256312731,
+      "slider_dx_m": -0.002938564573999991,
+      "clearance_m": 0.05243687268999994,
+      "clearance_rate_m": 0.002938564573999991,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 50,
+      "time_s": 2.0833333333333335,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 79,
+      "slider_x_m": 0.188978888557,
+      "slider_dx_m": -0.0035842387529999853,
+      "clearance_m": 0.056021111442999955,
+      "clearance_rate_m": 0.003584238753000013,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 51,
+      "time_s": 2.125,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 80,
+      "slider_x_m": 0.184818638376,
+      "slider_dx_m": -0.004160250181000025,
+      "clearance_m": 0.06018136162399998,
+      "clearance_rate_m": 0.004160250181000025,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 52,
+      "time_s": 2.1666666666666665,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 81,
+      "slider_x_m": 0.180162313462,
+      "slider_dx_m": -0.004656324913999976,
+      "clearance_m": 0.06483768653799996,
+      "clearance_rate_m": 0.004656324913999976,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 53,
+      "time_s": 2.2083333333333335,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 82,
+      "slider_x_m": 0.175097935247,
+      "slider_dx_m": -0.005064378215000026,
+      "clearance_m": 0.06990206475299995,
+      "clearance_rate_m": 0.005064378214999998,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 54,
+      "time_s": 2.25,
+      "state": "READY",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 83,
+      "slider_x_m": 0.169719100498,
+      "slider_dx_m": -0.005378834749,
+      "clearance_m": 0.07528089950199998,
+      "clearance_rate_m": 0.005378834749000028,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 55,
+      "time_s": 2.2916666666666665,
+      "state": "READY",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 84,
+      "slider_x_m": 0.164122225718,
+      "slider_dx_m": -0.005596874779999983,
+      "clearance_m": 0.08087777428199996,
+      "clearance_rate_m": 0.005596874779999983,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 56,
+      "time_s": 2.3333333333333335,
+      "state": "READY",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 85,
+      "slider_x_m": 0.158403657456,
+      "slider_dx_m": -0.005718568262000012,
+      "clearance_m": 0.08659634254399998,
+      "clearance_rate_m": 0.005718568262000012,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 57,
+      "time_s": 2.375,
+      "state": "READY",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 86,
+      "slider_x_m": 0.15265679753,
+      "slider_dx_m": -0.005746859925999992,
+      "clearance_m": 0.09234320246999997,
+      "clearance_rate_m": 0.005746859925999992,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.00000000000594
+    },
+    {
+      "frame": 58,
+      "time_s": 2.4166666666666665,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 87,
+      "slider_x_m": 0.146969419047,
+      "slider_dx_m": -0.005687378482999994,
+      "clearance_m": 0.09803058095299996,
+      "clearance_rate_m": 0.005687378482999994,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.05702004793457
+    },
+    {
+      "frame": 59,
+      "time_s": 2.4583333333333335,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 88,
+      "slider_x_m": 0.141421356237,
+      "slider_dx_m": -0.005548062810000004,
+      "clearance_m": 0.10357864376299994,
+      "clearance_rate_m": 0.005548062809999976,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -90.78642864080915
+    },
+    {
+      "frame": 60,
+      "time_s": 2.5,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 89,
+      "slider_x_m": 0.136082731562,
+      "slider_dx_m": -0.005338624675000014,
+      "clearance_m": 0.10891726843799995,
+      "clearance_rate_m": 0.005338624675000014,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -92.63219484138072
+    },
+    {
+      "frame": 61,
+      "time_s": 2.5416666666666665,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 90,
+      "slider_x_m": 0.131012836137,
+      "slider_dx_m": -0.005069895424999998,
+      "clearance_m": 0.11398716386299998,
+      "clearance_rate_m": 0.005069895425000026,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -96.08724164645174
+    },
+    {
+      "frame": 62,
+      "time_s": 2.5833333333333335,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 91,
+      "slider_x_m": 0.126259710926,
+      "slider_dx_m": -0.004753125210999992,
+      "clearance_m": 0.118740289074,
+      "clearance_rate_m": 0.00475312521100002,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -101.85533145752693
+    },
+    {
+      "frame": 63,
+      "time_s": 2.625,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 92,
+      "slider_x_m": 0.121860399544,
+      "slider_dx_m": -0.00439931138199999,
+      "clearance_m": 0.12313960045599995,
+      "clearance_rate_m": 0.0043993113819999485,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -110.76702271539543
+    },
+    {
+      "frame": 64,
+      "time_s": 2.6666666666666665,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 93,
+      "slider_x_m": 0.117841774682,
+      "slider_dx_m": -0.0040186248620000115,
+      "clearance_m": 0.127158225318,
+      "clearance_rate_m": 0.004018624862000053,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -123.22271567336266
+    },
+    {
+      "frame": 65,
+      "time_s": 2.7083333333333335,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 94,
+      "slider_x_m": 0.114221792346,
+      "slider_dx_m": -0.0036199823359999994,
+      "clearance_m": 0.13077820765399997,
+      "clearance_rate_m": 0.0036199823359999717,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -138.01301447268852
+    },
+    {
+      "frame": 66,
+      "time_s": 2.75,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 95,
+      "slider_x_m": 0.111011007883,
+      "slider_dx_m": -0.0032107844629999938,
+      "clearance_m": 0.13398899211699997,
+      "clearance_rate_m": 0.0032107844629999938,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -152.1576217087679
+    },
+    {
+      "frame": 67,
+      "time_s": 2.7916666666666665,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 96,
+      "slider_x_m": 0.108214194064,
+      "slider_dx_m": -0.002796813819000002,
+      "clearance_m": 0.13678580593599995,
+      "clearance_rate_m": 0.002796813818999988,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -163.22213012896066
+    },
+    {
+      "frame": 68,
+      "time_s": 2.8333333333333335,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 97,
+      "slider_x_m": 0.105831927327,
+      "slider_dx_m": -0.0023822667369999967,
+      "clearance_m": 0.139168072673,
+      "clearance_rate_m": 0.0023822667370000383,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -170.78290697763913
+    },
+    {
+      "frame": 69,
+      "time_s": 2.875,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 98,
+      "slider_x_m": 0.103862043992,
+      "slider_dx_m": -0.0019698833350000056,
+      "clearance_m": 0.14113795600799997,
+      "clearance_rate_m": 0.001969883334999978,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -175.52802965614615
+    },
+    {
+      "frame": 70,
+      "time_s": 2.9166666666666665,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 99,
+      "slider_x_m": 0.102300904955,
+      "slider_dx_m": -0.0015611390370000033,
+      "clearance_m": 0.14269909504499997,
+      "clearance_rate_m": 0.0015611390370000033,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -178.2672367115697
+    },
+    {
+      "frame": 71,
+      "time_s": 2.9583333333333335,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 100,
+      "slider_x_m": 0.101144438591,
+      "slider_dx_m": -0.0011564663639999917,
+      "clearance_m": 0.143855561409,
+      "clearance_rate_m": 0.0011564663640000195,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -179.61785542990398
+    },
+    {
+      "frame": 72,
+      "time_s": 3,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 101,
+      "slider_x_m": 0.100388954313,
+      "slider_dx_m": -0.0007554842779999987,
+      "clearance_m": 0.14461104568699998,
+      "clearance_rate_m": 0.0007554842779999849,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 73,
+      "time_s": 3.0416666666666665,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 102,
+      "slider_x_m": 0.100031732658,
+      "slider_dx_m": -0.00035722165500000347,
+      "clearance_m": 0.14496826734199994,
+      "clearance_rate_m": 0.00035722165499996184,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 74,
+      "time_s": 3.0833333333333335,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 103,
+      "slider_x_m": 0.100071403191,
+      "slider_dx_m": 0.0000396705329999969,
+      "clearance_m": 0.14492859680899997,
+      "clearance_rate_m": -0.000039670532999969144,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 75,
+      "time_s": 3.125,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 104,
+      "slider_x_m": 0.100508120776,
+      "slider_dx_m": 0.0004367175850000099,
+      "clearance_m": 0.14449187922399995,
+      "clearance_rate_m": -0.0004367175850000238,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 76,
+      "time_s": 3.1666666666666665,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 105,
+      "slider_x_m": 0.101343546087,
+      "slider_dx_m": 0.0008354253109999904,
+      "clearance_m": 0.14365645391299994,
+      "clearance_rate_m": -0.0008354253110000043,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 77,
+      "time_s": 3.2083333333333335,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 106,
+      "slider_x_m": 0.102580629664,
+      "slider_dx_m": 0.0012370835770000033,
+      "clearance_m": 0.14241937033599997,
+      "clearance_rate_m": -0.0012370835769999755,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 78,
+      "time_s": 3.25,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 107,
+      "slider_x_m": 0.104223192507,
+      "slider_dx_m": 0.0016425628430000033,
+      "clearance_m": 0.14077680749299995,
+      "clearance_rate_m": -0.0016425628430000172,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 79,
+      "time_s": 3.2916666666666665,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 108,
+      "slider_x_m": 0.106275292137,
+      "slider_dx_m": 0.0020520996299999983,
+      "clearance_m": 0.13872470786299998,
+      "clearance_rate_m": -0.0020520996299999705,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 80,
+      "time_s": 3.3333333333333335,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 109,
+      "slider_x_m": 0.108740363329,
+      "slider_dx_m": 0.0024650711919999985,
+      "clearance_m": 0.13625963667099997,
+      "clearance_rate_m": -0.0024650711920000123,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 81,
+      "time_s": 3.375,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 110,
+      "slider_x_m": 0.111620129652,
+      "slider_dx_m": 0.0028797663229999937,
+      "clearance_m": 0.133379870348,
+      "clearance_rate_m": -0.002879766322999966,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 82,
+      "time_s": 3.4166666666666665,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 111,
+      "slider_x_m": 0.114913297168,
+      "slider_dx_m": 0.0032931675160000062,
+      "clearance_m": 0.13008670283199994,
+      "clearance_rate_m": -0.0032931675160000617,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 83,
+      "time_s": 3.4583333333333335,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 112,
+      "slider_x_m": 0.118614066163,
+      "slider_dx_m": 0.003700768995000006,
+      "clearance_m": 0.12638593383699995,
+      "clearance_rate_m": -0.0037007689949999922,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 84,
+      "time_s": 3.5,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 113,
+      "slider_x_m": 0.122710529476,
+      "slider_dx_m": 0.0040964633129999956,
+      "clearance_m": 0.12228947052399994,
+      "clearance_rate_m": -0.004096463313000009,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 85,
+      "time_s": 3.5416666666666665,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 114,
+      "slider_x_m": 0.127183063076,
+      "slider_dx_m": 0.004472533599999995,
+      "clearance_m": 0.11781693692399994,
+      "clearance_rate_m": -0.004472533599999995,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 86,
+      "time_s": 3.5833333333333335,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 115,
+      "slider_x_m": 0.132002849085,
+      "slider_dx_m": 0.0048197860090000155,
+      "clearance_m": 0.11299715091499993,
+      "clearance_rate_m": -0.0048197860090000155,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 87,
+      "time_s": 3.625,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 116,
+      "slider_x_m": 0.13713069405,
+      "slider_dx_m": 0.005127844964999989,
+      "clearance_m": 0.10786930594999997,
+      "clearance_rate_m": -0.005127844964999961,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 88,
+      "time_s": 3.6666666666666665,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 117,
+      "slider_x_m": 0.142516306733,
+      "slider_dx_m": 0.005385612683000002,
+      "clearance_m": 0.10248369326699999,
+      "clearance_rate_m": -0.005385612682999974,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 89,
+      "time_s": 3.7083333333333335,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 118,
+      "slider_x_m": 0.148098173755,
+      "slider_dx_m": 0.005581867022000003,
+      "clearance_m": 0.09690182624499996,
+      "clearance_rate_m": -0.005581867022000031,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 90,
+      "time_s": 3.75,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 119,
+      "slider_x_m": 0.153804118667,
+      "slider_dx_m": 0.005705944911999994,
+      "clearance_m": 0.09119588133299997,
+      "clearance_rate_m": -0.005705944911999994,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 91,
+      "time_s": 3.7916666666666665,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 120,
+      "slider_x_m": 0.15955255839,
+      "slider_dx_m": 0.005748439722999987,
+      "clearance_m": 0.08544744160999998,
+      "clearance_rate_m": -0.005748439722999987,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 92,
+      "time_s": 3.8333333333333335,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 121,
+      "slider_x_m": 0.165254394738,
+      "slider_dx_m": 0.005701836348000006,
+      "clearance_m": 0.079745605262,
+      "clearance_rate_m": -0.005701836347999978,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 93,
+      "time_s": 3.875,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 122,
+      "slider_x_m": 0.170815413459,
+      "slider_dx_m": 0.005561018721000011,
+      "clearance_m": 0.07418458654099999,
+      "clearance_rate_m": -0.005561018721000011,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 94,
+      "time_s": 3.9166666666666665,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 123,
+      "slider_x_m": 0.176139021146,
+      "slider_dx_m": 0.005323607686999993,
+      "clearance_m": 0.06886097885399997,
+      "clearance_rate_m": -0.00532360768700002,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 95,
+      "time_s": 3.9583333333333335,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 124,
+      "slider_x_m": 0.18112913643,
+      "slider_dx_m": 0.004990115284000007,
+      "clearance_m": 0.06387086356999996,
+      "clearance_rate_m": -0.004990115284000007,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 96,
+      "time_s": 4,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 125,
+      "slider_x_m": 0.185693063678,
+      "slider_dx_m": 0.004563927248000005,
+      "clearance_m": 0.05930693632199999,
+      "clearance_rate_m": -0.004563927247999977,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 97,
+      "time_s": 4.041666666666667,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 126,
+      "slider_x_m": 0.18974420706,
+      "slider_dx_m": 0.004051143381999994,
+      "clearance_m": 0.055255792939999965,
+      "clearance_rate_m": -0.004051143382000022,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 98,
+      "time_s": 4.083333333333333,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 127,
+      "slider_x_m": 0.193204520689,
+      "slider_dx_m": 0.0034603136289999836,
+      "clearance_m": 0.05179547931100001,
+      "clearance_rate_m": -0.003460313628999956,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 99,
+      "time_s": 4.125,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 128,
+      "slider_x_m": 0.196006627919,
+      "slider_dx_m": 0.002802107230000017,
+      "clearance_m": 0.048993372080999936,
+      "clearance_rate_m": -0.0028021072300000727,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 100,
+      "time_s": 4.166666666666667,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 129,
+      "slider_x_m": 0.198095574163,
+      "slider_dx_m": 0.002088946243999995,
+      "clearance_m": 0.04690442583699997,
+      "clearance_rate_m": -0.0020889462439999673,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 101,
+      "time_s": 4.208333333333333,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 130,
+      "slider_x_m": 0.199430200091,
+      "slider_dx_m": 0.0013346259279999884,
+      "clearance_m": 0.04556979990899998,
+      "clearance_rate_m": -0.0013346259279999884,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222563445,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 102,
+      "time_s": 4.25,
+      "state": "FEEDING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 131,
+      "slider_x_m": 0.199984135558,
+      "slider_dx_m": 0.0005539354669999996,
+      "clearance_m": 0.04501586444199998,
+      "clearance_rate_m": -0.0005539354669999996,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 103,
+      "time_s": 4.291666666666667,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 132,
+      "slider_x_m": 0.199746420513,
+      "slider_dx_m": -0.00023771504499997542,
+      "clearance_m": 0.045253579486999956,
+      "clearance_rate_m": 0.00023771504499997542,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 104,
+      "time_s": 4.333333333333333,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 133,
+      "slider_x_m": 0.198721759375,
+      "slider_dx_m": -0.0010246611380000104,
+      "clearance_m": 0.04627824062499994,
+      "clearance_rate_m": 0.0010246611379999826,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 105,
+      "time_s": 4.375,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 134,
+      "slider_x_m": 0.196930412113,
+      "slider_dx_m": -0.0017913472620000037,
+      "clearance_m": 0.04806958788699997,
+      "clearance_rate_m": 0.0017913472620000315,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 106,
+      "time_s": 4.416666666666667,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 135,
+      "slider_x_m": 0.194407720602,
+      "slider_dx_m": -0.002522691510999986,
+      "clearance_m": 0.050592279397999956,
+      "clearance_rate_m": 0.002522691510999986,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 107,
+      "time_s": 4.458333333333333,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 136,
+      "slider_x_m": 0.191203264767,
+      "slider_dx_m": -0.0032044558350000085,
+      "clearance_m": 0.053796735232999965,
+      "clearance_rate_m": 0.0032044558350000085,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 108,
+      "time_s": 4.5,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 137,
+      "slider_x_m": 0.187379641619,
+      "slider_dx_m": -0.0038236231479999994,
+      "clearance_m": 0.057620358380999964,
+      "clearance_rate_m": 0.0038236231479999994,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 109,
+      "time_s": 4.541666666666667,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 138,
+      "slider_x_m": 0.183010863657,
+      "slider_dx_m": -0.004368777961999998,
+      "clearance_m": 0.061989136342999934,
+      "clearance_rate_m": 0.00436877796199997,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 110,
+      "time_s": 4.583333333333333,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 139,
+      "slider_x_m": 0.178180383346,
+      "slider_dx_m": -0.004830480311000002,
+      "clearance_m": 0.06681961665399996,
+      "clearance_rate_m": 0.004830480311000029,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 111,
+      "time_s": 4.625,
+      "state": "RETRACTING",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 140,
+      "slider_x_m": 0.172978769222,
+      "slider_dx_m": -0.005201614123999998,
+      "clearance_m": 0.07202123077799996,
+      "clearance_rate_m": 0.005201614123999998,
+      "feeder_clear": false,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 112,
+      "time_s": 4.666666666666667,
+      "state": "READY",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 141,
+      "slider_x_m": 0.167501087058,
+      "slider_dx_m": -0.0054776821640000195,
+      "clearance_m": 0.07749891294199998,
+      "clearance_rate_m": 0.0054776821640000195,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 113,
+      "time_s": 4.708333333333333,
+      "state": "READY",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 142,
+      "slider_x_m": 0.161844075001,
+      "slider_dx_m": -0.005657012056999977,
+      "clearance_m": 0.08315592499899996,
+      "clearance_rate_m": 0.005657012056999977,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 114,
+      "time_s": 4.75,
+      "state": "READY",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 143,
+      "slider_x_m": 0.156103240124,
+      "slider_dx_m": -0.005740834877000001,
+      "clearance_m": 0.08889675987599996,
+      "clearance_rate_m": 0.005740834877000001,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 115,
+      "time_s": 4.791666666666667,
+      "state": "READY",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 144,
+      "slider_x_m": 0.150370037927,
+      "slider_dx_m": -0.00573320219700002,
+      "clearance_m": 0.09462996207299998,
+      "clearance_rate_m": 0.00573320219700002,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.00000000001188
+    },
+    {
+      "frame": 116,
+      "time_s": 4.833333333333333,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 145,
+      "slider_x_m": 0.144729316374,
+      "slider_dx_m": -0.005640721552999994,
+      "clearance_m": 0.10027068362599997,
+      "clearance_rate_m": 0.005640721552999994,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -180.23884301672268
+    },
+    {
+      "frame": 117,
+      "time_s": 4.875,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 146,
+      "slider_x_m": 0.139257203087,
+      "slider_dx_m": -0.005472113287000008,
+      "clearance_m": 0.10574279691300001,
+      "clearance_rate_m": 0.0054721132870000355,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -181.36749912745313
+    },
+    {
+      "frame": 118,
+      "time_s": 4.916666666666667,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 147,
+      "slider_x_m": 0.134019583333,
+      "slider_dx_m": -0.005237619754,
+      "clearance_m": 0.11098041666699995,
+      "clearance_rate_m": 0.005237619753999945,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -183.7866200248858
+    },
+    {
+      "frame": 119,
+      "time_s": 4.958333333333333,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 148,
+      "slider_x_m": 0.129071259351,
+      "slider_dx_m": -0.004948323981999986,
+      "clearance_m": 0.11592874064899997,
+      "clearance_rate_m": 0.0049483239820000136,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -188.07054722025967
+    },
+    {
+      "frame": 120,
+      "time_s": 5,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 149,
+      "slider_x_m": 0.124455807876,
+      "slider_dx_m": -0.004615451475000004,
+      "clearance_m": 0.120544192124,
+      "clearance_rate_m": 0.004615451475000032,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -195.0000000000033
+    },
+    {
+      "frame": 121,
+      "time_s": 5.041666666666667,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 150,
+      "slider_x_m": 0.120206077407,
+      "slider_dx_m": -0.004249730468999999,
+      "clearance_m": 0.12479392259299996,
+      "clearance_rate_m": 0.004249730468999957,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -205.3421944800845
+    },
+    {
+      "frame": 122,
+      "time_s": 5.083333333333333,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 151,
+      "slider_x_m": 0.116345205029,
+      "slider_dx_m": -0.0038608723779999937,
+      "clearance_m": 0.12865479497099994,
+      "clearance_rate_m": 0.00386087237799998,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -219.00221788790708
+    },
+    {
+      "frame": 123,
+      "time_s": 5.125,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 152,
+      "slider_x_m": 0.112887995476,
+      "slider_dx_m": -0.0034572095530000096,
+      "clearance_m": 0.132112004524,
+      "clearance_rate_m": 0.0034572095530000513,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -233.9273631459346
+    },
+    {
+      "frame": 124,
+      "time_s": 5.166666666666667,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 153,
+      "slider_x_m": 0.109842496038,
+      "slider_dx_m": -0.0030454994379999906,
+      "clearance_m": 0.13515750396199996,
+      "clearance_rate_m": 0.0030454994379999767,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -247.01800303052545
+    },
+    {
+      "frame": 125,
+      "time_s": 5.208333333333333,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 154,
+      "slider_x_m": 0.107211616094,
+      "slider_dx_m": -0.002630879944000006,
+      "clearance_m": 0.13778838390599998,
+      "clearance_rate_m": 0.0026308799440000197,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -256.6389375236663
+    },
+    {
+      "frame": 126,
+      "time_s": 5.25,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 155,
+      "slider_x_m": 0.104994671007,
+      "slider_dx_m": -0.0022169450870000024,
+      "clearance_m": 0.14000532899299997,
+      "clearance_rate_m": 0.0022169450869999885,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -262.9704202311113
+    },
+    {
+      "frame": 127,
+      "time_s": 5.291666666666667,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 156,
+      "slider_x_m": 0.103188767196,
+      "slider_dx_m": -0.0018059038110000009,
+      "clearance_m": 0.14181123280399996,
+      "clearance_rate_m": 0.001805903810999987,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -266.82487746060707
+    },
+    {
+      "frame": 128,
+      "time_s": 5.333333333333333,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 157,
+      "slider_x_m": 0.101789980259,
+      "slider_dx_m": -0.0013987869369999906,
+      "clearance_m": 0.14321001974099998,
+      "clearance_rate_m": 0.0013987869370000183,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -268.94675178321313
+    },
+    {
+      "frame": 129,
+      "time_s": 5.375,
+      "state": "INDEXING",
+      "indexer_phase": "index",
+      "feeder_data_frame": 158,
+      "slider_x_m": 0.100794306097,
+      "slider_dx_m": -0.0009956741619999987,
+      "clearance_m": 0.14420569390299995,
+      "clearance_rate_m": 0.000995674161999971,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -269.8687407894486
+    },
+    {
+      "frame": 130,
+      "time_s": 5.416666666666667,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 159,
+      "slider_x_m": 0.100198383914,
+      "slider_dx_m": -0.0005959221830000028,
+      "clearance_m": 0.14480161608599998,
+      "clearance_rate_m": 0.0005959221830000305,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 131,
+      "time_s": 5.458333333333333,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 160,
+      "slider_x_m": 0.1,
+      "slider_dx_m": -0.0001983839139999971,
+      "clearance_m": 0.145,
+      "clearance_rate_m": 0.00019838391400001099,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 132,
+      "time_s": 5.5,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 161,
+      "slider_x_m": 0.100198383914,
+      "slider_dx_m": 0.0001983839139999971,
+      "clearance_m": 0.14480161608599998,
+      "clearance_rate_m": -0.00019838391400001099,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 133,
+      "time_s": 5.541666666666667,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 162,
+      "slider_x_m": 0.100794306097,
+      "slider_dx_m": 0.0005959221830000028,
+      "clearance_m": 0.14420569390299995,
+      "clearance_rate_m": -0.0005959221830000305,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 134,
+      "time_s": 5.583333333333333,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 163,
+      "slider_x_m": 0.101789980259,
+      "slider_dx_m": 0.0009956741619999987,
+      "clearance_m": 0.14321001974099998,
+      "clearance_rate_m": -0.000995674161999971,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 135,
+      "time_s": 5.625,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 164,
+      "slider_x_m": 0.103188767196,
+      "slider_dx_m": 0.0013987869369999906,
+      "clearance_m": 0.14181123280399996,
+      "clearance_rate_m": -0.0013987869370000183,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 136,
+      "time_s": 5.666666666666667,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 165,
+      "slider_x_m": 0.104994671007,
+      "slider_dx_m": 0.0018059038110000009,
+      "clearance_m": 0.14000532899299997,
+      "clearance_rate_m": -0.001805903810999987,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 137,
+      "time_s": 5.708333333333333,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 166,
+      "slider_x_m": 0.107211616094,
+      "slider_dx_m": 0.0022169450870000024,
+      "clearance_m": 0.13778838390599998,
+      "clearance_rate_m": -0.0022169450869999885,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 138,
+      "time_s": 5.75,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 167,
+      "slider_x_m": 0.109842496038,
+      "slider_dx_m": 0.002630879944000006,
+      "clearance_m": 0.13515750396199996,
+      "clearance_rate_m": -0.0026308799440000197,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 139,
+      "time_s": 5.791666666666667,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 168,
+      "slider_x_m": 0.112887995476,
+      "slider_dx_m": 0.0030454994379999906,
+      "clearance_m": 0.132112004524,
+      "clearance_rate_m": -0.0030454994379999767,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 140,
+      "time_s": 5.833333333333333,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 169,
+      "slider_x_m": 0.116345205029,
+      "slider_dx_m": 0.0034572095530000096,
+      "clearance_m": 0.12865479497099994,
+      "clearance_rate_m": -0.0034572095530000513,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 141,
+      "time_s": 5.875,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 170,
+      "slider_x_m": 0.120206077407,
+      "slider_dx_m": 0.0038608723779999937,
+      "clearance_m": 0.12479392259299996,
+      "clearance_rate_m": -0.00386087237799998,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 142,
+      "time_s": 5.916666666666667,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 171,
+      "slider_x_m": 0.124455807876,
+      "slider_dx_m": 0.004249730468999999,
+      "clearance_m": 0.120544192124,
+      "clearance_rate_m": -0.004249730468999957,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    },
+    {
+      "frame": 143,
+      "time_s": 5.958333333333333,
+      "state": "DWELL",
+      "indexer_phase": "dwell",
+      "feeder_data_frame": 172,
+      "slider_x_m": 0.129071259351,
+      "slider_dx_m": 0.004615451475000004,
+      "clearance_m": 0.11592874064899997,
+      "clearance_rate_m": -0.004615451475000032,
+      "feeder_clear": true,
+      "payload_mode": "fed",
+      "payload_position_m": [
+        0.222515864,
+        0,
+        0.019
+      ],
+      "wheel_angle_deg": -270.00000000001774
+    }
+  ]
+}

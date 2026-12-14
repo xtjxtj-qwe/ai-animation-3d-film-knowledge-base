@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Stage 13 · Official HyperFrames · 多机构同场景（分度 + 送料）</title>
+<style>
+  html, body { margin:0; width:1280px; height:720px; overflow:hidden; background:#0b1020; }
+  canvas { display:block; }
+  .hud { position:absolute; color:#dbe7ff; font:12px/1.5 Consolas,Menlo,monospace;
+         background:rgba(8,14,28,.78); padding:8px 12px; border:1px solid #2a3d5c; border-radius:6px; }
+  #tag { top:12px; left:12px; color:#6ee7d6; }
+  #st  { top:12px; right:12px; min-width:250px; }
+  #legend { bottom:12px; left:12px; color:#9fb4d0; }
+  .sw { display:inline-block; width:11px; height:11px; margin-right:5px; vertical-align:-1px; border-radius:2px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6.0"
+     data-width="1280" data-height="720" data-fps="24" data-no-timeline>
+  <canvas id="stage" width="1280" height="720"></canvas>
+  <div id="tag" class="hud">OFFICIAL HyperFrames · 多机构同场景 · 分度机构 + 送料机构 · 同一 Scene / 同一主时间轴</div>
+  <div id="st" class="hud">loading</div>
+  <div id="legend" class="hud">
+    <span class="sw" style="background:#ff8a3d"></span>曲柄
+    <span class="sw" style="background:#ffd23f"></span>销/驱动销
+    <span class="sw" style="background:#3fd0c9"></span>槽轮/滑块
+    <span class="sw" style="background:#8ea8ff"></span>连杆
+    <span class="sw" style="background:#f2f4ff"></span>工件
+    <span class="sw" style="background:#26303f"></span>机架
+  </div>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/template/coordinate_adapter.js"></script>
+<script src="assets/template/scene_object_registry.js"></script>
+<script src="assets/template/mechanism_registry.js"></script>
+<script src="assets/template/timeline_controller.js"></script>
+<script src="assets/template/camera_controller.js"></script>
+<script src="assets/template/hud_renderer.js"></script>
+<script src="assets/mechanisms/geneva_external_4slot/geometry.js"></script>
+<script src="assets/mechanisms/geneva_external_4slot/manifest.js"></script>
+<script src="assets/mechanisms/slider_crank_inline/geometry.js"></script>
+<script src="assets/mechanisms/slider_crank_inline/manifest.js"></script>
+<script src="assets/scene/geneva_data.js"></script>
+<script src="assets/scene/feeder_data.js"></script>
+<script src="assets/stage13/scene_config.js"></script>
+<script src="assets/stage13/scene_namespace.js"></script>
+<script src="assets/stage13/mechanism_instance_registry.js"></script>
+<script src="assets/stage13/master_timeline.js"></script>
+<script src="assets/stage13/payload_carrier.js"></script>
+<script src="assets/stage13/process_interlock.js"></script>
+<script src="assets/stage13/multi_mechanism_frame_driver.js"></script>
+<script src="assets/stage13/multi_mechanism_scene_manager.js"></script>
+<script src="assets/stage13/multi_mechanism_scene_factory.js"></script>
+<script>
+(function () {
+  'use strict';
+  var ctx = window.MultiMechanismSceneFactory.build({
+    canvas: document.getElementById('stage'), view: 'wide'
+  });
+  var mgr = ctx.manager;
+  var cfg = ctx.config;
+  var total = mgr.timeline.total_frames;
+  var fps = mgr.timeline.fps;
+  var lastFrame = -1;
+
+  function poseAt(seconds) {
+    var frame = Math.max(0, Math.min(total - 1, Math.round(seconds * fps)));
+    if (frame === lastFrame) return frame;
+    lastFrame = frame;
+    var r = mgr.applyMasterFrame(frame, { view: 'wide', cameraMode: 'view' });
+    mgr.driver.render();
+    var st = r.state;
+    var idx = st.instances[cfg.process.indexer_instance];
+    var fed = st.instances[cfg.process.feeder_instance];
+    var proc = mgr.interlock.facts(frame);
+    var p = st.payload;
+    document.getElementById('st').innerHTML =
+      'master ' + String(frame).padStart(3, '0') + '/' + total +
+      '  t=' + (frame / fps).toFixed(3) + 's<br>' +
+      'IDX data ' + idx.data_frame + '  phase ' + idx.phase + '<br>' +
+      'FEED data ' + fed.data_frame + '  x=' + proc.slider_x.toFixed(4) + ' m<br>' +
+      'pusher clearance ' + (proc.clearance * 1000).toFixed(1) + ' mm<br>' +
+      'payload ' + p.mode + '  x=' + p.position[0].toFixed(4) + ' m';
+    return frame;
+  }
+
+  window.__stage13 = {
+    scene_id: cfg.scene_id,
+    poseAt: poseAt,
+    stateAt: function (seconds) {
+      var frame = poseAt(seconds);
+      var snap = mgr.driver.snapshot();
+      return { frame: frame, transform_hash: mgr.driver.hash(snap.parts),
+                payload: snap.payload, camera: snap.camera };
+    },
+    describe: function () { return mgr.describe(); },
+    duration: total / fps
+  };
+
+  // Official runtime contract: build readiness promise + hf-seek handler.
+  window.__hf = window.__hf || {};
+  window.__hf.buildReady = Promise.resolve().then(function () {
+    poseAt(0);
+    ctx.renderer.getContext().finish();
+    return true;
+  });
+  window.addEventListener('hf-seek', function (event) {
+    var t = (event.detail && typeof event.detail.time === 'number') ? event.detail.time
+          : (event.detail && typeof event.detail.seconds === 'number' ? event.detail.seconds : 0);
+    var work = new Promise(function (resolve) {
+      poseAt(t);
+      ctx.renderer.getContext().finish();
+      resolve();
+    });
+    if (event.detail && typeof event.detail.waitUntil === 'function') event.detail.waitUntil(work);
+  });
+})();
+</script>
+</body>
+</html>

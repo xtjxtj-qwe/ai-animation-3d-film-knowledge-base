@@ -17,6 +17,28 @@
 
 ---
 
+## 2026-12-15（MechanicalMultiMechanismScene01 · 第十三阶段：多机构同场景运行与运动协调）
+- 变更类型：新增（多机构场景层 8 个运行时模块 / 配置 / 页面 / 6 个脚本 / 4 套 Node 测试 / 统一 QA / 知识文档 5 份 / 样片与官方 render 证据）
+- 涉及条目：实验资产 `MECH-MULTI-001`；沿用 `UNIVERSAL_MECHANICAL_FRAME_DRIVER.md`、`MECHANISM_SCENE_TEMPLATE.md`、`COORDINATE_AND_TRANSFORM_ADAPTER.md`、`SPATIAL_VALIDATION_GUIDE.md`，不改其条目状态
+- 知识来源：Stage 12 冻结模板（坐标适配器/对象注册表/机制清单/时间轴/相机/HUD/两机构几何与 manifest/日内瓦数据）、Stage 5 曲柄滑块 `slider_kinematics.py::solve`、`MechanicalSpatialAssembly01/reusable/spatial_validation`、Stage 13 新增场景层
+- 变更内容：
+  - 新增 `experiments/MechanicalMultiMechanismScene01/`：`config/scene_config.js`；`src/{scene_namespace,mechanism_instance_registry,master_timeline,payload_carrier,process_interlock,multi_mechanism_frame_driver,multi_mechanism_scene_manager}.js`；`template/multi_mechanism_scene_factory.js`；`scene/index.html`（`?mode=frame|qa`）与 `scene/feeder_data.js`（200 帧、6.25°/帧 = 150°/s，由 `scripts/export_feeder_frames.py` 从同一 `solve()` 重采样，与 Stage 12 导出 29 角交叉核验 `max_dpos=0.0`）。
+  - 两机构（`IDX` 日内瓦 4 槽 / `FEED` 曲柄滑块）挂同一 `THREE.Scene`、共用 1 根主时间轴（24 fps/144 帧；映射 `IDX f+0`、`FEED f+29`，全覆盖、无小数帧）与场景级相机/3 盏灯/HUD；全局 ID `<NS>::<local>` 消歧 5 个重名局部件；每帧驱动 8 个对象（7 动态 + 1 工件 `SCENE::payload`）。
+  - 工艺互锁：状态 `READY/INDEXING/DWELL/FEEDING/RETRACTING/INTERLOCKED` + 6 条规则（`INTERLOCK_FEED_DURING_INDEX`、`INDEX_START_NOT_RETRACTED`、`PAYLOAD_PUSHED_DURING_INDEX`、`ILLEGAL_TRANSITION`、`MISSING_STATE`、`MISSING_MECHANISM`），判据全部来自导出帧事实与承载件（领先面/running-min/工位挡块）；正向 144 帧 0 违规、12 次合法转移，负向 6 类被拒；严格闸门 `PROCESS_INTERLOCK` 拒绝帧不写场景。
+  - 布局两轮修正：初始 19/19 帧轮盘-曲柄/底座板相交 → 180° 安装（滑块朝轮、曲柄在外）；随后 11/19 帧工件-滑块穿插 → 推料面改用**领先面** `face = mount_radius + cx·align − sliderHalf` 且安装半径 `0.495 m`（推导在配置注释与 `scripts/layout_probe.js`）。派生值不变：面 0.2675…0.3675 m、间隙 45…145 mm、送达帧 44、状态计数 44/55/20/17/8。
+  - 空间检测（复用既有模块，19 帧 × 12 对 = 228 条）：`COLLISION` 3（仅工件-滑块设计接触帧 0/36/43）、`APPROXIMATION` 0、`UNKNOWN` 19（工件-送料机架，保持 UNKNOWN）、`SAFE` 206；离散采样，不宣称连续时间无碰撞。
+  - 验证：`test_scene_structure` 27/27、`test_determinism` 15/15（144 顺序唯一、30 随机种子 20261214、15×3 重复、回原帧、隔离 0 差异）、`test_interlock` 16/16、`test_performance` 4/4（双机构 144 帧 0.0714 ms/帧；576 帧 4× 拼接仅成本测量 0.0515；单机构 0.0248/0.0247；Node v22.23.4 无渲染）、`qa/run_qa.py` 16/16（浏览器 `?mode=qa` 144 帧 0 错误/144 唯一哈希/WebGL2；10 帧 × 2 独立进程与 Node 哈希逐位一致；自研与官方 MP4 均 1280×720/24/144 帧/6.000 s）。
+  - 样片：官方 `renders/official_multi_mechanism_scene_6s.mp4`（`npx hyperframes check ok:true`、`render exit=0` 15.5 s、583.8 KB，隔离项目 `official_multi_mechanism_scene/`）；自研 `renders/multi_mechanism_scene_6s.mp4`（144 帧独立无头 Chrome 截图 + ffmpeg）+ 12 帧联系表 + 5 张静帧 + `qa/MANUAL_VISUAL_REVIEW.md`。
+  - 知识文档：`knowledge/MULTI_MECHANISM_SCENE_ARCHITECTURE.md`、`MASTER_TIMELINE_AND_COORDINATION.md`、`MULTI_MECHANISM_NAMESPACE.md`、`MULTI_MECHANISM_QA.md`；`STAGE13_REPORT.md`（报告回答 10 问）。
+  - 更新 `00_Overview/INDEX.md` §36、本 CHANGELOG、`00_Overview/GAPS.md`（GAP-063 CLOSED；新增 GAP-068~075）、`.gitignore`（官方项目 assets/.hyperframes 与 `renders/_probe/`）。
+- 验证方式：Node 四套 62/62 PASS；空间检测 228 条分级；统一 QA 16/16 PASS；官方 HyperFrames check ok + render exit 0；ffprobe 规格核对；人工审片记录（`qa/MANUAL_VISUAL_REVIEW.md`）
+- 适用技术版本：Node v22.23.4；Python 3.13；Chrome 系统版（SwiftShader/ANGLE）；hyperframes CLI 0.10.43；FFmpeg/ffprobe 9.1；three.js（vendored r150 前版本）
+- 实际项目验证：否（实验场景；教学级程序化几何，无 CAD 公差/接触力/动力学，见 GAP-068~075）
+- 分支：`learning/mechanical-multi-mechanism-scene-01`（基线 `learning/mechanical-animation-generalization-01` @ `a8d4fb137b87dc4358c829c233edac0b751a79b7`）
+- 功能提交 SHA：`PENDING_SHA`
+
+---
+
 ## 2026-12-14（MechanicalAnimationGeneralization01 · 第十二阶段补充修正：通用帧驱动器校验加固）
 - 变更类型：修改（修复校验漏洞 + 新增负面用例；不新增机构、不改运动学、不重渲视频、不动 main）
 - 涉及条目：`00_Overview/UNIVERSAL_MECHANICAL_FRAME_DRIVER.md`（§2/§3/§3.1/§3.2/§4 重写）、`INDEX.md` §35.6、`GAPS.md` GAP-065~067

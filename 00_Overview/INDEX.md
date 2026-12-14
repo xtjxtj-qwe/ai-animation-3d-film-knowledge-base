@@ -2124,3 +2124,34 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **未做**：未改运动学模块、未重渲 MP4、未动 `main`、未合并；官方 render 证据仅确认仍在（`validation/official_render_*.log`、`renders/official_*_6s.mp4`）。
 - **新增 GAP**：GAP-065（量纲/物理量程未校验）、GAP-066（导出端与消费端两套手写规则、无 JSON Schema）、GAP-067（校验开销未测量）。
 - **功能提交 SHA**：`5b7ca61d7ac98127909470425d2aeae36ac2e701`（`fix(stage12.1): harden frame integrity validation for rotation_rad and part roles`）。
+
+## 36. 第十三阶段 · 多机构同场景运行与运动协调（同一 Scene + 主时间轴 + 工艺互锁）
+
+### 36.1 正式知识条目
+- `experiments/MechanicalMultiMechanismScene01/knowledge/MULTI_MECHANISM_SCENE_ARCHITECTURE.md`：多机构场景分层、场景图/角色、全有或全无校验、布局推导（VERIFIED 两机构同 Scene；节点/浏览器一致）
+- `MASTER_TIMELINE_AND_COORDINATION.md`：单主时间轴与显式整数帧映射（150 °/s 同轴重采样、offset=29 由数据推导）、工艺事实、互锁状态机与 6 条规则、承载件模型（VERIFIED 正向 144 帧 + 负向 6 类）
+- `MULTI_MECHANISM_NAMESPACE.md`：`<NS>::<local>` 全局 ID、5 个重名局部件消歧、注册位置与错误码（VERIFIED 27/27 场景结构）
+- `MULTI_MECHANISM_QA.md`：五类 QA（A 27 / B 15 / C 16 / D 228 条分级 / E 4）、浏览器 QA 16/16、三类证据区分（VERIFIED 本机；离散采样/教学级边界已注明）
+- `experiments/MechanicalMultiMechanismScene01/STAGE13_REPORT.md`：阶段报告（10 问回答、交付清单、GAP 结算）
+
+### 36.2 实验资产
+- `experiments/MechanicalMultiMechanismScene01/`：`config/scene_config.js`；`src/` 7 个 Stage 13 模块；`template/multi_mechanism_scene_factory.js`；`scene/index.html` + `feeder_data.js`；`scripts/`（导出/空间/布局探针/截图/官方组装/样片渲染）；`validation/`（4 套测试 + `_harness.js` + 原始 JSON + 数据）；`qa/`（统一 QA + 人工审片）；`knowledge/` 4 篇；`renders/`（官方 MP4、自研 MP4/144 帧/联系表/5 静帧）；`official_multi_mechanism_scene/`（隔离官方项目：index.html、hyperframes.json、ASSEMBLY_MANIFEST.json；assets 为构建产物不入库）
+- 复用（只读未改）：Stage 12 `template/{coordinate_adapter,scene_object_registry,mechanism_registry,timeline_controller,camera_controller,hud_renderer}.js`、两机构 `geometry.js/manifest.js`、`scene/geneva_data.js`；Stage 5 `slider_kinematics.py::solve`；Stage 8 `reusable/spatial_validation`；Stage 11 `three.min.js`
+
+### 36.3 关键结论
+1. 两机构（日内瓦 `IDX` / 曲柄滑块 `FEED`）同一 `THREE.Scene`、同一主时间轴（24 fps/144 帧）、场景级 3 盏灯 + 相机 + HUD；14 个机制零件 + 1 个工件，每帧驱动 8 个对象；5 个重名局部 ID 经命名空间消歧，静件零漂移；拒绝帧不写任何对象。
+2. 时间映射：`data_frame = round(f·speed + offset)`，`IDX f+0`（0→143）、`FEED f+29`（29→172 / 200，未用 56），无小数帧；送料重采样 150 °/s（6.25°/帧）与 Stage 12 导出 29 角 `max_dpos=0.0`、`max_dang=0.0`。分度窗口 `[0..14]/[58..72]/[116..129]`；分度帧最小间隙 95.77 mm ≥ 75 mm（余量 20.77 mm）；送达帧 44；状态 `INDEXING 44 / DWELL 55 / FEEDING 20 / RETRACTING 17 / READY 8`、12 次合法转移、0 违规。
+3. 确定性：Node **62/62**（27 场景 + 15 确定性 + 16 互锁 + 4 性能）；144 顺序唯一哈希、30 随机（种子 20261214）/15×3 重复/回原帧/隔离 0 差异；浏览器 `?mode=qa` 144 帧 0 错误、144 唯一哈希、WebGL2；10 帧 × 2 独立 Chrome 进程与 Node 顺序哈希 **10/10 逐位一致**；统一 QA 16/16。
+4. 空间（复用既有三角面模块，19 帧 × 12 对 = 228 条）：`COLLISION` 3（仅工件-滑块设计接触帧 0/36/43）、`APPROXIMATION` 0、`UNKNOWN` 19（工件-送料机架，保持 UNKNOWN）、`SAFE` 206；布局两轮修正（180° 安装；领先面 + 0.495 m 安装半径）；仅离散采样，不宣称连续时间无碰撞。
+5. 性能（Node v22.23.4，不含渲染）：双机构 144 帧中位 10.276 ms = **0.0714 ms/帧**；576 帧（4× 拼接、不施加互锁）0.0515；仅 indexer 0.0248 / 仅 feeder 0.0247；边际 ~0.0466 ms/帧；浏览器顺序应用 0.1896 ms/帧。
+6. 官方 HyperFrames 链路：`check ok:true`（lint/runtime/layout/motion/contrast/craft/audio errorCount 全 0，`browserSkipped:false`）；`render exit=0`、15.5 s、1280×720/24 fps/144 帧/6.000 s。自研逐帧 MP4（144 独立进程截图）与官方 MP4 分列；人工审查 `qa/MANUAL_VISUAL_REVIEW.md` 记录“能看出分度、送料与退回、协调”。
+
+### 36.4 检索词
+多机构同场景 / multi-mechanism scene · 主时间轴与时间映射 · 工艺互锁状态机 · 互锁错误码 · 命名空间全局 ID · 领先面推料 / running-min · 分级空间检测 / 设计接触 / UNKNOWN · 固定种子随机访问 · 跨进程哈希一致 · 官方 HyperFrames render / check · 联系表与静帧
+
+### 36.5 调用说明
+1. 验证：`node validation/test_{scene_structure,determinism,interlock,performance}.js`（27/15/16/4）→ `node scripts/export_spatial_frames.js && python scripts/run_spatial_check.py` → `python qa/run_qa.py`（16/16）。
+2. 官方链路：`python scripts/assemble_official_project.py` 后在 `experiments/HyperFramesRuntimeValidation01` 设 `HYPERFRAMES_BROWSER_PATH` 跑 `npx hyperframes check` 与 `render --fps 24 --workers 1 --no-browser-gpu`（`.hyperframes/` 或 `~/.cache/hyperframes/locks/render.lock` 残留会触发 post-render 清理提示，重跑前清理缓存可得干净日志）。
+3. 布局/映射改动后必须按 `validation/` 断言复核：送达帧、状态计数、最小间隙与空间分级均为数据派生，不得手填。
+4. GAP：**GAP-063 CLOSED**（多机构同场景已验证）；新增 **GAP-068~075**（工件槽内携带未实现、工件-机架 UNKNOWN、离散帧空间检测、互锁无传感器/故障注入、3+ 机构未验证、教学级几何、性能仅 Node、镜头可读性无观众验证）。所有 `UNKNOWN` 保持 UNKNOWN，未改 PASS。
+5. 功能提交 SHA `PENDING_SHA`；未改 `main`、未合并、未开始第十四阶段，等待审核。

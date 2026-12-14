@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Stage 13 - 多机构同场景（分度 + 送料）</title>
+<style>
+  html, body { margin:0; padding:0; background:#0b1020; overflow:hidden; }
+  canvas { display:block; }
+  .hud { position:absolute; color:#dbe7ff; font:12px/1.5 Consolas,Menlo,monospace;
+         background:rgba(8,14,28,.80); padding:9px 12px; border:1px solid #2a3d5c;
+         border-radius:6px; pointer-events:none; }
+  #hud-title { top:14px; left:14px; font-size:14px; color:#6ee7d6; }
+  #hud-data  { top:14px; right:14px; min-width:250px; }
+  #hud-legend{ bottom:14px; left:14px; color:#9fb4d0; }
+  .sw { display:inline-block; width:11px; height:11px; margin-right:5px; vertical-align:-1px; border-radius:2px; }
+  #qa-result, #frame-state { display:none; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<div id="hud-title" class="hud">loading…</div>
+<div id="hud-data" class="hud">loading…</div>
+<div id="hud-legend" class="hud"></div>
+<pre id="qa-result">pending</pre>
+<pre id="frame-state">pending</pre>
+
+<!-- shared library: one vendored copy, same file the Stage 11/12 pages load -->
+<script src="../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+
+<!-- frozen Stage 12 template core + mechanism modules (loaded in place, never copied) -->
+<script src="../../MechanicalAnimationGeneralization01/template/coordinate_adapter.js"></script>
+<script src="../../MechanicalAnimationGeneralization01/template/scene_object_registry.js"></script>
+<script src="../../MechanicalAnimationGeneralization01/template/mechanism_registry.js"></script>
+<script src="../../MechanicalAnimationGeneralization01/template/timeline_controller.js"></script>
+<script src="../../MechanicalAnimationGeneralization01/template/camera_controller.js"></script>
+<script src="../../MechanicalAnimationGeneralization01/template/hud_renderer.js"></script>
+<script src="../../MechanicalAnimationGeneralization01/template/mechanisms/geneva_external_4slot/geometry.js"></script>
+<script src="../../MechanicalAnimationGeneralization01/template/mechanisms/geneva_external_4slot/manifest.js"></script>
+<script src="../../MechanicalAnimationGeneralization01/template/mechanisms/slider_crank_inline/geometry.js"></script>
+<script src="../../MechanicalAnimationGeneralization01/template/mechanisms/slider_crank_inline/manifest.js"></script>
+
+<!-- frame data: indexer from Stage 12 (untouched), feeder from Stage 13 export -->
+<script src="../../MechanicalAnimationGeneralization01/scene/geneva_data.js"></script>
+<script src="feeder_data.js"></script>
+
+<!-- Stage 13 layer -->
+<script src="../config/scene_config.js"></script>
+<script src="../src/scene_namespace.js"></script>
+<script src="../src/mechanism_instance_registry.js"></script>
+<script src="../src/master_timeline.js"></script>
+<script src="../src/payload_carrier.js"></script>
+<script src="../src/process_interlock.js"></script>
+<script src="../src/multi_mechanism_frame_driver.js"></script>
+<script src="../src/multi_mechanism_scene_manager.js"></script>
+<script src="../template/multi_mechanism_scene_factory.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var root = window;
+  var params = new URLSearchParams(location.search);
+  var mode = params.get('mode') || 'frame';
+  var view = params.get('view') || 'wide';
+  var camMode = params.get('camera') || 'view';
+  var requestedFrame = parseInt(params.get('frame') || '0', 10);
+
+  function fail(err) {
+    var payload = { status: 'ERROR', error: String(err && err.message || err),
+                    code: err && err.code, stack: String(err && err.stack || '') };
+    document.getElementById('frame-state').textContent = JSON.stringify(payload);
+    document.getElementById('qa-result').textContent = JSON.stringify(payload);
+    document.getElementById('hud-title').textContent = 'ERROR: ' + payload.error;
+  }
+
+  function boot() {
+    var ctx = root.MultiMechanismSceneFactory.build({
+      canvas: document.getElementById('stage'), view: view
+    });
+    var cfg = ctx.config;
+    var mgr = ctx.manager;
+
+    document.getElementById('hud-title').innerHTML =
+      cfg.label + '<br><span style="font-size:11px;color:#9fb4d0">' +
+      'master ' + cfg.master_timeline.total_frames + ' 帧 @' + cfg.master_timeline.fps +
+      'fps · 两机构同一 Scene · 场景级相机/灯光</span>';
+    var legend = [['#ff8a3d', '曲柄'], ['#ffd23f', '销/驱动销'], ['#3fd0c9', '槽轮/滑块'],
+                  ['#8ea8ff', '连杆'], ['#f2f4ff', '工件'], ['#26303f', '机架']];
+    document.getElementById('hud-legend').innerHTML = legend.map(function (l) {
+      return '<span class="sw" style="background:' + l[0] + '"></span>' + l[1];
+    }).join('&nbsp; ');
+
+    /* The HUD prints the REAL interlock state of this master frame (from the walk over
+     * the same measured facts the tests assert), never a re-derived phase guess. */
+    var WALK = null;
+    function walkOnce() { if (!WALK) WALK = mgr.interlock.walk(); return WALK; }
+
+    function readout(state) {
+      var idx = state.instances[cfg.process.indexer_instance];
+      var fed = state.instances[cfg.process.feeder_instance];
+      var lines = [
+        'master ' + String(state.master_frame_index).padStart(3, '0') + ' / ' +
+          state.total_frames + ' &nbsp; t=' + state.time_s.toFixed(3) + 's',
+        'dataframes &nbsp;IDX ' + idx.data_frame + ' &nbsp; FEED ' + fed.data_frame
+      ];
+      var w = walkOnce();
+      var ev = w.events[state.master_frame_index];
+      lines = lines.concat(
+        root.HudRenderer.lines(idx.frame_state, mgr.registry.get(cfg.process.indexer_instance).manifest.hud.readouts));
+      lines = lines.concat(
+        root.HudRenderer.lines(fed.frame_state, mgr.registry.get(cfg.process.feeder_instance).manifest.hud.readouts));
+      lines.push('payload <b style="color:#f2f4ff">' + state.payload.mode + '</b> x=' +
+                 state.payload.position[0].toFixed(3) + ' m');
+      lines.push('interlock <b style="color:#6ee7d6">' + ev.state + '</b> clearance=' +
+                 (ev.clearance_m * 1000).toFixed(1) + ' mm' +
+                 (w.violations.length ? ' <b style="color:#ff6b6b">violations ' +
+                  w.violations.length + '</b>' : ''));
+      return lines.join('<br>');
+    }
+
+    function frameMode() {
+      var total = mgr.timeline.total_frames;
+      var idx = Math.max(0, Math.min(total - 1, isNaN(requestedFrame) ? 0 : requestedFrame));
+      var r = ctx.renderFrame(idx, { view: view, cameraMode: camMode });
+      document.getElementById('hud-data').innerHTML = readout(r.state);
+      var snap = mgr.driver.snapshot();
+      var probe = mgr.namespace.globalId(cfg.instances[0].namespace,
+        (function () {
+          var ids = Object.keys(mgr.registry.get(cfg.instances[0].id).manifest.roles);
+          for (var i = 0; i < ids.length; i++) {
+            if (mgr.registry.get(cfg.instances[0].id).manifest.roles[ids[i]] === 'REQUIRED_DYNAMIC') return ids[i];
+          }
+          return ids[0];
+        })());
+      document.getElementById('frame-state').textContent = JSON.stringify({
+        status: 'OK', mode: 'frame', master_frame: idx, view: view, camera_mode: camMode,
+        scene_id: cfg.scene_id,
+        transform_hash: mgr.driver.hash(snap.parts),
+        payload: snap.payload,
+        probe: probe, probe_matrix_world: snap.parts[probe] ? snap.parts[probe].matrixWorld : null,
+        camera: snap.camera,
+        namespace: mgr.namespace.describe(),
+        instances: mgr.describe().instances,
+        driven_per_frame: mgr.describe().driven_per_frame,
+        interlock: mgr.interlock.facts(idx),
+        webgl: ctx.renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1'
+      });
+    }
+
+    /* In-page QA: the whole timeline applied in order, plus the interlock walk. The Node
+     * suite does the heavy determinism work; this proves the BROWSER build agrees. */
+    function qaMode() {
+      var t0 = performance.now();
+      var errors = [];
+      var hashes = [];
+      for (var f = 0; f < mgr.timeline.total_frames; f++) {
+        try {
+          var r = mgr.applyMasterFrame(f, { cameraMode: 'off' });
+          hashes.push(mgr.driver.hash(mgr.driver.snapshot().parts));
+        } catch (e) {
+          errors.push({ frame: f, code: e.code, message: String(e.message) });
+        }
+      }
+      var walk = mgr.interlock.walk();
+      var d = mgr.describe();
+      var unique = {};
+      hashes.forEach(function (h) { unique[h] = true; });
+      var out = {
+        status: errors.length ? 'FAIL' : 'OK',
+        mode: 'qa',
+        scene_id: d.scene_id,
+        frames: mgr.timeline.total_frames,
+        apply_errors: errors.length,
+        apply_error_sample: errors.slice(0, 5),
+        unique_transform_hashes: Object.keys(unique).length,
+        interlock_ok: walk.ok,
+        interlock_states: walk.states,
+        interlock_violations: walk.violations.length,
+        interlock_violations_by_code: walk.violations_by_code,
+        transitions: walk.transitions.length,
+        payload_delivered_frame: d.payload.delivered_frame,
+        payload_face_clearance_m: d.payload.feeder_face_clearance_range_m,
+        payload_mode: 'linear-pusher-only (GAP-13-02)',
+        namespace: d.namespace,
+        counts: d.counts,
+        driven_per_frame: d.driven_per_frame,
+        apply_ms_total: +((performance.now() - t0).toFixed(3)),
+        apply_ms_per_frame: +(((performance.now() - t0) / mgr.timeline.total_frames).toFixed(4)),
+        webgl: ctx.renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1'
+      };
+      document.getElementById('qa-result').textContent = JSON.stringify(out);
+      var mid = Math.floor(mgr.timeline.total_frames / 2);
+      var midRun = ctx.renderFrame(mid, { view: view });
+      document.getElementById('hud-data').innerHTML = readout(midRun.state);
+    }
+
+    if (mode === 'qa') qaMode(); else frameMode();
+    document.documentElement.setAttribute('data-stage13-ready', '1');
+  }
+
+  try { boot(); } catch (e) { fail(e); }
+})();
+</script>
+</body>
+</html>

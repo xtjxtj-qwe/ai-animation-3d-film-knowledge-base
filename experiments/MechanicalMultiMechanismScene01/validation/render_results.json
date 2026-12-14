@@ -1,0 +1,118 @@
+{
+  "generated_by": "scripts/render_samples.py",
+  "evidence_class": "self-developed frame-by-frame test render (NOT official HyperFrames)",
+  "capture": {
+    "engine": "headless Chrome (real WebGL via SwiftShader/ANGLE)",
+    "per_frame_process": true,
+    "absolute_frame_index": true,
+    "frames_requested": 144,
+    "frames_captured": 144,
+    "failed": [],
+    "workers": 4,
+    "capture_seconds": 314.2,
+    "blank_frames": [],
+    "png_bytes_min": 59150,
+    "png_bytes_max": 65068
+  },
+  "video": {
+    "file": "renders/multi_mechanism_scene_6s.mp4",
+    "ffprobe": {
+      "width": 1280,
+      "height": 720,
+      "nb_frames": 144,
+      "r_frame_rate": "24/1",
+      "duration_s": 6.0
+    },
+    "bytes": 459675,
+    "expected_fps": 24,
+    "expected_frames": 144,
+    "expected_duration_s": 6.0
+  },
+  "contact_sheet": {
+    "file": "renders/multi_mechanism_scene_contact_sheet.png",
+    "frames": [
+      0,
+      7,
+      14,
+      24,
+      36,
+      41,
+      44,
+      50,
+      58,
+      65,
+      95,
+      122
+    ],
+    "tiles": 12
+  },
+  "stills": [
+    {
+      "file": "renders/stills/wide_master044.png",
+      "master_frame": 44,
+      "view": "wide",
+      "note": "全景：两机构 + 工件 + 互锁状态（送料到达帧 44）",
+      "bytes": 60351
+    },
+    {
+      "file": "renders/stills/wide_index_master007.png",
+      "master_frame": 7,
+      "view": "wide",
+      "note": "全景：第一次分度中段（停歇期外，推料面已退回）",
+      "bytes": 64243
+    },
+    {
+      "file": "renders/stills/index_closeup_master065.png",
+      "master_frame": 65,
+      "view": "index_closeup",
+      "note": "分度特写：第二次分度中段，驱动销入槽",
+      "bytes": 103894
+    },
+    {
+      "file": "renders/stills/feed_closeup_master040.png",
+      "master_frame": 40,
+      "view": "feed_closeup",
+      "note": "送料特写：推料面推工件（FEEDING）",
+      "bytes": 62107
+    },
+    {
+      "file": "renders/stills/top_master065.png",
+      "master_frame": 65,
+      "view": "top",
+      "note": "诊断视图：俯视正交检查布局与间隙",
+      "bytes": 72959
+    }
+  ],
+  "official_render": {
+    "mp4": "renders/official_multi_mechanism_scene_6s.mp4",
+    "ffprobe": {
+      "width": 1280,
+      "height": 720,
+      "nb_frames": 144,
+      "r_frame_rate": "24/1",
+      "duration_s": 6.0
+    },
+    "render_log": "validation/official_render_multi_mechanism.log",
+    "check_json": "validation/official_check_multi_mechanism.json",
+    "note": "produced separately by `npx hyperframes render` on official_multi_mechanism_scene/"
+  },
+  "derived_frames": {
+    "first_index_window": [
+      0,
+      14
+    ],
+    "feed_start": 36,
+    "delivered_frame": 44,
+    "retract_start": 46,
+    "ready_from": 54,
+    "second_index_window": [
+      58,
+      72
+    ],
+    "third_index_window": [
+      116,
+      129
+    ],
+    "source": "validation/interlock_results.json + manager.carrier"
+  }
+}

@@ -68,16 +68,25 @@
 | GAP-060 | 新机构接入仍需手写 geometry.js 与导出脚本 | 12 | 2026-12-14 | P2 | OPEN | 五步流程的第 3、4 步是人工代码：几何为程序化 Three.js 建模，数据靠各机构一份 `export_<id>_frames.py`。未做参数化机构描述（连杆表/关节表）到几何+数据的自动生成，也未接 CAD/URDF 导入；因此复用比例上限停在 ~83%（运行时）/ ~75%（含导出层） |
 | GAP-061 | 官方 HyperFrames render 仅在单机「系统 Chrome + 软件 GPU」路径通过 | 12 | 2026-12-14 | P1 | OPEN | 本机内置 `chrome-headless-shell 158` 启动即崩（exit 2147483651 / 0x80000003），CLI 自带的 Windows 补救只匹配 0xC0000409，故需手工设 `HYPERFRAMES_BROWSER_PATH` 并 `--no-browser-gpu`。未在 CI、容器、其他 Chrome 版本、BeginFrame 优化路径上验证；`browserSkipped:true` 时 CLI 仍会给出误导性的 `Requesting main frame too early!`。关闭需在 ≥2 种干净环境跑通并给出官方日志与 ffprobe |
 | GAP-062 | 视觉可读性缺可自动化的量化判据 | 12 | 2026-12-14 | P2 | OPEN | 目前只有「空白帧（PNG 字节阈值）+ 相邻帧灰度差分 + 人工审片」；`min_png_bytes`、差分中位/MAD 只是粗筛，不能判定「输入/输出是否清楚」。阈值未与观众理解做相关性验证，也未定义构图裁切、遮挡比例的容忍区间 |
-| GAP-063 | 模板一次只装载一个机构，多机构同场景未验证 | 12 | 2026-12-14 | P2 | OPEN | `scene_manifest.js` 是机构清单但页面只按 `?mechanism=` 装一个；未验证两台机构共场景时的注册表命名空间、对象 id 冲突、相机/光照共享、逐帧校验开销。Stage 6/8 的多机构装配经验未与本模板的帧驱动器合流 |
+| GAP-063 | 模板一次只装载一个机构，多机构同场景未验证 | 12 | 2026-12-14 | P2 | CLOSED | 第十三阶段关闭：`experiments/MechanicalMultiMechanismScene01/` 两机构同一 `THREE.Scene`、命名空间全局 ID 消歧 5 个重名局部件、场景级相机/3 盏灯共享、逐帧校验与性能实测（`test_scene_structure` 27/27、`test_performance` 4/4、`qa/run_qa.py` 16/16；见 `experiments/MechanicalMultiMechanismScene01/knowledge/MULTI_MECHANISM_NAMESPACE.md`、`experiments/MechanicalMultiMechanismScene01/STAGE13_REPORT.md`）。关闭范围仅限“模板层多机构同场景”；Stage 6/8 装配经验仍只以只读方式复用空间检测模块，未合并为装配求解器，3+ 机构/同机构多实例缺口另记 GAP-072 |
 | GAP-064 | HUD 与读数的教学可读性无人因验证 | 12 | 2026-12-14 | P2 | OPEN | 读数由 manifest 声明（phase/角度/位移/速度），但字号、术语（index frac、omega out）、颜色编码是否被非专业观众理解未测试；无用户测试或眼动/问卷证据，不能声称「教学有效」 |
 | GAP-065 | 帧数据校验只保证「结构合法」，不保证「物理合理」 | 12 | 2026-12-14 | P2 | OPEN | 12.1 加固后 `INVALID_ROTATION_RAD` / `INVALID_POSITION` / `INVALID_SCALE` 只判长度与有限性：`position_m = [1000, 0, 0]`、`angle_rad = 1e9`、`scale_m = 1e-6` 都被视为合法。未定义单位量纲（m 与 mm 混用无法发现）、未定义各机构的行程/角度/缩放合理区间。关闭需在 manifest 里声明量程并让注册表按量程校验 |
 | GAP-066 | 导出端（Python）与消费端（JS）是两套手写规则，无共享 schema | 12 | 2026-12-14 | P2 | OPEN | 帧数据由 `scripts/export_*_frames.py` 生成，合法性由 `scene_object_registry.js` 判定；两侧规则各写一份，只靠「导出后跑测试」发现漂移。没有 JSON Schema / 运行时 schema 校验，也没有对数据文件本身的版本号与向后兼容策略（`schema` 字段存在但无校验消费者）。关闭需引入单一 schema 源并双向校验 |
 | GAP-067 | 每帧校验开销与大规模场景成本未测量 | 12 | 2026-12-14 | P2 | OPEN | 12.1 每次 `applyFrame()` 新增数组长度/元素类型/有限性检查与 `safeJson` 错误路径构造（仅失败时），并保留静态件 `matrixWorld` 比对（每帧 `updateMatrixWorld`）。两机构各 7 零件、144 帧下测试在秒级完成，但无基准数据，也未测数百零件/数千帧场景的每帧成本；未评估把校验放到生产前预编译（如一次性 symbol 表）是否值得 |
 
+| GAP-068 | 工件由分度轮槽携带与交接未实现 | 13 | 2026-12-15 | P1 | OPEN | `MechanicalMultiMechanismScene01` 的工件只做直线推料（`mode='fed'`），工位在轮缘外 8.7 mm；未实现轮盘槽内携带、入槽/出槽交接与槽壁约束（测量：曲柄腹板扫掠 |p−C|≤0.163 覆盖轮盘角 177°…273°，携带盘会穿过驱动扇区）。关闭需改布局/增加让位或在驱动扇区外布置携带路径，并验证全程无碰撞与工件位姿连续性；不得用文字/颜色假装交接 |
+| GAP-069 | 工件-送料机架空间关系保持 UNKNOWN 且设计接触判定数值敏感 | 13 | 2026-12-15 | P1 | OPEN | `SCENE::payload | FEED::base_frame` 19/19 帧为 `UNKNOWN`（OBB 重叠候选、三角面不相交、开放网格包含不可判；采样顶点-三角面间隙 8.00–14.83 mm），未证明安全也未判碰撞。`SCENE::payload | FEED::slider` 的设计接触（推料面与工件端面重合）在 19 个采样帧中只有 3 帧（0/36/43）被三角面求交标为 COLLISION，其余接触帧按 SAFE 记，说明面重合判定对数值敏感。关闭需封闭网格、稳健接触/穿透深度与面-面包含判定，并逐帧核对所有接触帧 |
+| GAP-070 | 多机构空间检测仅为 19 个离散帧采样 | 13 | 2026-12-15 | P1 | OPEN | 228 条 pair-frame 检查（19 帧 × 12 对）复用 `MechanicalSpatialAssembly01/reusable/spatial_validation`；无扫掠体、无连续时间、无穿透深度/接触力/动力学，间隙为顶点-三角面采样而非有符号距离场，三角面数有限（wheel 108、indexer base 268、feeder base 176 等）。不能用于高速穿越、柔性件或制造公差下的接触结论（沿用 GAP-044） |
+| GAP-071 | 工艺互锁为运动学状态机，无传感器/PLC/故障注入验证 | 13 | 2026-12-15 | P1 | OPEN | 互锁判据来自导出帧事实（phase/slider_x/clearance/payload）与承载件，已验证 6 条规则与 12 次合法转移、负向 6 类；但无真实传感器、PLC 扫描周期、响应延迟、接触力/扭矩判据，未注入卡料/缺料/断电/急停/传感器抖动等故障，也未验证恢复流程。不能用于安全联锁或产线节拍结论 |
+| GAP-072 | 仅验证 2 机构单工位，3+ 机构与同机构多实例未验证 | 13 | 2026-12-15 | P2 | OPEN | 命名空间与配置按通用多实例设计，但只在 `indexer`+`feeder`（各 1 实例、7+7 对象）上实测；3+ 机构、同一 `mechanism_id` 两个实例（如 IDX_A/IDX_B）、跨场景批量回归、更大对象数/命名空间规模的校验开销均未验证 |
+| GAP-073 | 多机构场景为教学级程序化几何，非工程级设计 | 13 | 2026-12-15 | P1 | OPEN | 两机构几何沿用 Stage 11/12 教学级程序化模型，工件为纯色 Box；无 CAD 公差/配合/紧固/强度/寿命、无真实接触求解；样片为演示级（固定 wide 相机、纯色材质），不得称为工程级设计或制造依据（沿用 GAP-056） |
+| GAP-074 | 多机构性能仅 Node 无渲染测量，长时轴为拼接且不施加互锁 | 13 | 2026-12-15 | P2 | OPEN | 性能：双机构 144 帧 0.0714 ms/帧、576 帧（144 数据 4× 拼接、不施加互锁，仅成本稳定性）0.0515、单机构 0.0248/0.0247（Node v22.23.4）；浏览器仅一次汇总 0.1896 ms/帧。未测更大场景、渲染/gpu 成本、多 worker 官方 render 稳定性、真实长周期（非拼接）时间轴；576 帧不是有效工艺周期 |
+| GAP-075 | 多机构样片的镜头/视觉可读性无观众验证 | 13 | 2026-12-15 | P2 | OPEN | 样片固定 `wide` 相机（无协调过程专门运镜或剪辑），工件主窗口实际行程 50.75 mm（因窗口起始送料数据处于退回中段，非 100 mm），特写/俯视 HUD 面板遮挡送料机构局部；无观众理解度/眼动/问卷证据，无运动模糊、无音轨（沿用 GAP-064）。关闭需专门协调镜头、修正 HUD 布局并做观众测试 |
+
 ## 优先级说明
 
 - P0：阻断「专业级」判定（GAP-009、GAP-045）。
-- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051、GAP-055、GAP-056、GAP-061）。
-- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054、GAP-057、GAP-058、GAP-059、GAP-060、GAP-062、GAP-063、GAP-064、GAP-065、GAP-066、GAP-067）。
+- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051、GAP-055、GAP-056、GAP-061、GAP-068、GAP-069、GAP-070、GAP-071、GAP-073）。
+- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054、GAP-057、GAP-058、GAP-059、GAP-060、GAP-062、GAP-063、GAP-064、GAP-065、GAP-066、GAP-067、GAP-072、GAP-074、GAP-075）。
 
 所有 OPEN 缺口在关闭前，相关条目不得升级到 PRODUCTION。

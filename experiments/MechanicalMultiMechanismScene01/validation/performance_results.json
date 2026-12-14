@@ -1,0 +1,82 @@
+{
+  "checks": 4,
+  "pass": 4,
+  "fail": 0,
+  "checks_detail": [
+    {
+      "name": "per_frame_cost_below_2ms",
+      "verdict": "PASS",
+      "detail": "0.0714 ms/frame (evaluate+validate+apply, no render)"
+    },
+    {
+      "name": "long_timeline_scales_linearly",
+      "verdict": "PASS",
+      "detail": "0.0515 vs 0.0714 ms/frame"
+    },
+    {
+      "name": "dual_costs_more_than_single",
+      "verdict": "PASS",
+      "detail": "dual 0.0714 vs indexer-only 0.0248 / feeder-only 0.0247 ms/frame"
+    },
+    {
+      "name": "long_timeline_coverage_total",
+      "verdict": "PASS",
+      "detail": "{\"speed\":1,\"offset_frames\":29,\"data_total_frames\":800,\"first_master_frame_maps_to\":29,\"last_master_frame_maps_to\":604,\"in_range\":true,\"unused_data_frames\":224}"
+    }
+  ],
+  "scene_id": "indexing_feed_station_01",
+  "objects": {
+    "instances": 2,
+    "registered_objects": 14,
+    "required_dynamic": 7,
+    "required_static": 5,
+    "optional": 2,
+    "meshes": 18,
+    "lights": 3,
+    "payload": 1,
+    "driven_per_frame": 8
+  },
+  "long_timeline_note": "the 576-frame run replays the 144-frame data 4x and is used for cost-per-frame stability only; the validated process span is the 144-frame station cycle",
+  "runs": {
+    "dual_144": {
+      "runs_ms": [
+        8.539,
+        9.106,
+        10.276,
+        12.857,
+        13.045
+      ],
+      "median_ms": 10.276,
+      "best_ms": 8.539,
+      "per_frame_ms": 0.0714
+    },
+    "dual_576_tiled": {
+      "runs_ms": [
+        26.272,
+        29.682,
+        31.209
+      ],
+      "median_ms": 29.682,
+      "per_frame_ms": 0.0515
+    },
+    "indexer_only_144": {
+      "median_ms": 3.568,
+      "per_frame_ms": 0.0248
+    },
+    "feeder_only_144": {
+      "median_ms": 3.558,
+      "per_frame_ms": 0.0247
+    }
+  },
+  "marginal_cost": {
+    "dual_minus_indexer_only_ms_per_frame": 0.0466,
+    "dual_minus_feeder_only_ms_per_frame": 0.0467,
+    "payload_and_extra_validation_ms_per_frame": 0.0219
+  },
+  "machine": {
+    "node": "v22.23.4",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "note": "Times exclude rendering; each frame includes evaluate + registry.validate + TRS writes + one scene.updateMatrixWorld(true)."
+}
