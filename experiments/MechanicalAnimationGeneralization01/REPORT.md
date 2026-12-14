@@ -4,7 +4,7 @@
 - 分支：`learning/mechanical-animation-generalization-01`
 - 基础功能 Commit：`f6a5d948418ab06634e5da53c0dfd41f3f89d97d`（`feat(stage11): add real 3D mechanical animation and HyperFrames official runtime validation`）
 - **父提交核实**：该 Commit 的父提交为 `2943dd77dc682d32741e7463135fdd423761866b`（`feat(stage10): ...`）。第十阶段"回填 SHA"的文档提交**不在本分支历史**上，因此本阶段按"存在分叉"的事实记录，不假设线性继承。
-- 本阶段功能 Commit：`PENDING_SHA`（提交后回填本文件、`CHANGELOG.md`、`INDEX.md`）
+- 本阶段功能 Commit：`e1c55ab594070a1e81fcf76ab8fe846c9ca38a1d`（`feat(stage12): generalize mechanical animation frame driving across mechanisms`）
 
 ---
 
@@ -249,4 +249,4 @@ python experiments/MechanicalAnimationGeneralization01/scripts/measure_reuse.py
 
 - 代码、测试、文档、视频、官方日志与 ffprobe 均已在本分支就位。
 - **未合并 `main`**，未修改前十一阶段的既有资产（`template/universal_frame_driver.js` 等仅为本阶段新增文件）。
-- **在此停止，等待审核**。审核通过后再回填本文件的 `PENDING_SHA` 并另行处理合并事宜。
+- **在此停止，等待审核**。本阶段未合并 `main`；合并事宜待审核通过后另行处理。

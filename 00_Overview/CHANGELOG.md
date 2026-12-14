@@ -31,7 +31,7 @@
 - 适用技术版本：Three.js r160；hyperframes 0.10.43 / Node 22.23.4；Chrome 158（系统 Chrome 经 `HYPERFRAMES_BROWSER_PATH` 指定）；FFmpeg 9.1
 - 实际项目验证：是（`experiments/MechanicalAnimationGeneralization01/`；两机构同模板实跑 + 官方 CLI 渲染）
 - 分支：`learning/mechanical-animation-generalization-01`
-- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+- 功能提交 SHA：`e1c55ab594070a1e81fcf76ab8fe846c9ca38a1d`
 
 ---
 

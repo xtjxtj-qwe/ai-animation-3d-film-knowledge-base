@@ -2111,4 +2111,4 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 1. 先跑 `node validation/test_universal_frame_driver.js`（39 项）与 `test_coordinate_adapter.js`（18 项），再跑 `python qa/run_qa.py`。
 2. 新机构接入按 `template/README.md` 五步走，最后必须执行 `node scripts/build_scene_manifest.mjs`。
 3. 官方 render 结论必须同时给出退出码、日志阶段与 ffprobe；仅"能出文件"不算通过。
-4. 新增 GAP-059~064；功能提交 SHA 回填于 CHANGELOG 第十二阶段条目与交付报告。
+4. 新增 GAP-059~064；功能提交 SHA `e1c55ab594070a1e81fcf76ab8fe846c9ca38a1d`（亦见 CHANGELOG 第十二阶段条目与 `experiments/MechanicalAnimationGeneralization01/REPORT.md`）。
