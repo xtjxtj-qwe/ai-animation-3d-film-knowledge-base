@@ -392,6 +392,24 @@ def build_adapter(adapter_id: str, params: dict | None = None, node: str = "") -
     return ADAPTER_CLASSES[adapter_id](params, node)
 
 
+def register_adapter(adapter_id: str, spec: dict, adapter_class: type) -> None:
+    """Extension point: a later stage adds an adapter without editing this file.
+
+    A scene that reuses an asset which had ``adapter: null`` in the registry
+    (e.g. ``MECH-WQR-001``) must supply the missing glue itself; registering it
+    here keeps ``AssemblyGraph`` and the planner adapter-agnostic.  Refuses to
+    silently shadow an existing id - a redefinition is a planning bug, not a
+    feature.
+    """
+    if adapter_id in ADAPTER_CLASSES:
+        raise AdapterError("ADAPTER_EXISTS", f"adapter {adapter_id!r} is already registered")
+    for key in ("inputs", "outputs"):
+        if key not in spec:
+            raise AdapterError("BAD_ADAPTER_SPEC", f"adapter spec for {adapter_id!r} needs {key!r}")
+    ADAPTER_SPECS[adapter_id] = spec
+    ADAPTER_CLASSES[adapter_id] = adapter_class
+
+
 def adapter_spec(adapter_id: str) -> dict:
     if adapter_id not in ADAPTER_SPECS:
         raise AdapterError("UNKNOWN_ADAPTER", f"no adapter spec for {adapter_id!r}")

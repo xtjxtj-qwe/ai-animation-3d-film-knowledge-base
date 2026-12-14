@@ -216,6 +216,24 @@ class WorkpieceFlow:
 
 
 # ---------------------------------------------------------------------------
+# workpiece models (pluggable: the table flow of stage 06 is only one machine)
+# ---------------------------------------------------------------------------
+WORKPIECE_MODELS: dict = {}
+
+
+def register_workpiece_model(name: str, factory) -> None:
+    """Extension point: a new machine brings its own workpiece model.
+
+    The model is a *model*, not a mechanism: it may only consume channels that
+    mechanisms publish.  Keeping the registry here (instead of editing
+    ``MotionRuntime``) means a second scene adds a file, not a branch.
+    """
+    if name in WORKPIECE_MODELS:
+        raise MotionError("WORKPIECE_MODEL_EXISTS", f"workpiece model {name!r} already registered")
+    WORKPIECE_MODELS[name] = factory
+
+
+# ---------------------------------------------------------------------------
 # runtime
 # ---------------------------------------------------------------------------
 @dataclass
@@ -258,8 +276,8 @@ class MotionRuntime:
         issues = self.graph.validate()
         if issues:
             raise MotionError("INVALID_GRAPH", "assembly graph is not runnable", {"issues": issues})
-        self.workpieces = WorkpieceFlow(plan)
-        self.graph.attach_model("workpiece_flow", self.workpieces)
+        self.workpieces = self._make_workpiece_model(plan)
+        self.graph.attach_model(self.workpiece_node, self.workpieces)
         self.fps = int(fps or plan["timeline"]["fps"])
         self.duration = float(duration or plan["timeline"]["duration_s"])
         self.frame_count = int(round(self.duration * self.fps))
@@ -267,9 +285,22 @@ class MotionRuntime:
         self.objects = [o for o in plan["objects"] if o.get("animated")]
         self.bindings = {o["name"]: o["binding"] for o in self.objects}
         self._check_bindings()
-        # the workpiece model needs the real pusher lift curve to know when a block
-        # leaves the rim; binding it here keeps a single source of truth
-        self.workpieces.bind_lift(self._lift_lookup)
+        # the workpiece model needs real mechanism channels to know where parts
+        # are; binding them here keeps a single source of truth
+        if hasattr(self.workpieces, "bind_channels"):
+            self.workpieces.bind_channels(self._channel_value)
+        elif hasattr(self.workpieces, "bind_lift"):
+            self.workpieces.bind_lift(self._lift_lookup)
+
+    def _make_workpiece_model(self, plan: dict):
+        model_name = str(plan.get("workpiece_model", "workpiece_flow"))
+        self.workpiece_node = "workpiece_flow"
+        for item in plan.get("model_nodes") or []:
+            if item.get("node") == model_name or model_name == "workpiece_flow":
+                self.workpiece_node = item["node"]
+                break
+        factory = WORKPIECE_MODELS.get(model_name, WorkpieceFlow)
+        return factory(plan)
 
     # -- binding validation ---------------------------------------------
     def _check_bindings(self) -> None:
@@ -304,6 +335,11 @@ class MotionRuntime:
         result = self.graph.evaluate(t)
         return float(result["channels"]["push_cam"]["lift_m"]) if "push_cam" in result["channels"] else 0.0
 
+    def _channel_value(self, t: float, node: str, channel: str):
+        """Generic channel access for workpiece models (None if not published)."""
+        result = self.graph.evaluate(t)
+        return (result["channels"].get(node) or {}).get(channel)
+
     # -- sampling --------------------------------------------------------
     def channel(self, name: str, t: float):
         node, channel = name.split(".", 1)
@@ -321,7 +357,7 @@ class MotionRuntime:
         for obj in self.objects:
             objects[obj["name"]] = self._resolve(obj["binding"], channels, states, t)
 
-        model = states.get("workpiece_flow", {})
+        model = states.get(self.workpiece_node, {})
         for name, pose in (model.get("objects") or {}).items():
             if name in self.bindings or name.startswith("workpiece"):
                 objects[name] = {"position": tuple(pose["position"]),
@@ -391,14 +427,16 @@ class MotionRuntime:
         return (float(point[0]), float(point[1]))
 
     # -- events ----------------------------------------------------------
+    def _window_names(self) -> tuple:
+        return tuple(w["name"] for w in self.plan["timeline"].get("phase_windows", []))
+
     def _flags(self, t: float) -> dict:
         u = (t % self.cycle) / self.cycle
         windows = {w["name"]: (w["start_fraction"], w["end_fraction"]) for w in self.plan["timeline"]["phase_windows"]}
         flags = {}
-        for name in ("clamp_close", "index", "clamp_open", "push", "retract", "release"):
-            if name in windows:
-                start, end = windows[name]
-                flags[name] = start <= u < end
+        for name in self._window_names():
+            start, end = windows[name]
+            flags[name] = start <= u < end
         return flags
 
     def events_at(self, t: float, window: float | None = None) -> list:
@@ -408,13 +446,16 @@ class MotionRuntime:
         before = self._flags(max(0.0, t - window))
         after = self._flags(t)
         events = []
-        mapping = {
+        mapping = self.plan["timeline"].get("event_map") or {
             "clamp_close": ("clamp_close", "clamp_close_done"),
             "index": ("index_begin", "index_end"),
             "clamp_open": ("clamp_open", "clamp_open_done"),
             "push": ("push_begin", "push_end"),
         }
-        for key, (on_name, off_name) in mapping.items():
+        for key, names in mapping.items():
+            if key not in after:
+                continue
+            on_name, off_name = names
             if after.get(key) and not before.get(key):
                 events.append(on_name)
             if before.get(key) and not after.get(key):

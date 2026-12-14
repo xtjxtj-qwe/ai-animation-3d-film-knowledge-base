@@ -111,6 +111,32 @@ REQUIREMENT_ALIASES = {
     "clamp_workpiece": "clamping",
 }
 
+
+def register_requirements(definitions: dict, aliases: dict | None = None) -> None:
+    """Extension point: a new scene profile adds vocabulary without forking.
+
+    ``REQUIREMENT_LIBRARY`` used to be a closed list of five feeding-machine
+    functions, which made every new scene fail with
+    ``requirement not in REQUIREMENT_LIBRARY``.  Registering definitions here
+    keeps ``build_functions`` / ``select_for_function`` / ``_hard_reject``
+    untouched - they were already capability-driven, only the vocabulary was
+    hard-coded.
+    """
+    for key, definition in definitions.items():
+        if key in REQUIREMENT_LIBRARY:
+            raise PlanningError("REQUIREMENT_EXISTS", f"requirement {key!r} is already defined")
+        for field_name in ("capability", "label_zh", "order", "input_kind", "output_kind"):
+            if field_name not in definition:
+                raise PlanningError("BAD_REQUIREMENT",
+                                    f"requirement {key!r} is missing {field_name!r}")
+        REQUIREMENT_LIBRARY[key] = dict(definition)
+    if aliases:
+        for alias, target in aliases.items():
+            if target not in REQUIREMENT_LIBRARY:
+                raise PlanningError("BAD_ALIAS", f"alias {alias!r} points at unknown {target!r}")
+            REQUIREMENT_ALIASES[alias] = target
+
+
 DEFAULT_LAYOUT = {
     "plane": "XZ",
     "reduced_shaft": [0.0, 0.0],
@@ -172,6 +198,63 @@ DEFAULT_PHASE_PLAN = {
     "release": [0.67, 0.85],
     "idle": [0.85, 1.00],
 }
+
+
+# ---------------------------------------------------------------------------
+# scene profiles
+# ---------------------------------------------------------------------------
+class SceneProfile:
+    """The scene-specific half of planning, behind one interface.
+
+    ``plan_scene`` is generic up to the point where a *machine* has to be laid
+    out: which parameters a mechanism gets, which phase windows exist, and which
+    objects the scene contains are properties of the machine, not of the
+    framework.  Stage 06 kept those three steps as module functions bound to the
+    intermittent-feeding layout; a profile is the same code behind a name, so a
+    second scene plugs in instead of forking the planner.
+
+    A profile must provide ``layout``, ``phase_plan``, ``configure``,
+    ``timeline``, ``synthesise``, ``model_taps``, ``model_nodes`` and
+    ``workpiece_model``.  ``prepare`` is optional and runs after asset selection.
+    """
+
+    name = "default"
+    layout: dict = DEFAULT_LAYOUT
+    phase_plan: dict = DEFAULT_PHASE_PLAN
+    workpiece_model = "workpiece_flow"
+
+    def prepare(self, selections, spec: dict) -> None:  # pragma: no cover - hook
+        """Adjust node names / adapters after selection, before wiring."""
+
+    def configure(self, selection, spec, layout, ratio, motor_omega, phase_plan) -> dict:
+        return _configure(selection, spec, layout, ratio, motor_omega, phase_plan)
+
+    def model_taps(self, selections) -> list:
+        return _default_model_taps(selections)
+
+    def model_nodes(self, selections) -> list:
+        return [{"node": "workpiece_flow",
+                 "inputs": {"table_angle_rad": "rotation_intermittent", "clamp_locked": "state",
+                            "pusher_lift_m": "linear"}}]
+
+    def timeline(self, spec, layout, phase_plan, selections) -> dict:
+        return _timeline(spec, layout, phase_plan, selections)
+
+    def synthesise(self, layout, selections, timeline, spec) -> tuple:
+        return _synthesise_objects(layout, selections, timeline, spec)
+
+    def camera_rig(self, layout, spec) -> list:
+        """Cameras for the builder.  Empty list = let the builder use its own."""
+        return []
+
+
+SCENE_PROFILES: dict = {}
+
+
+def register_scene_profile(name: str, profile) -> None:
+    if name in SCENE_PROFILES:
+        raise PlanningError("PROFILE_EXISTS", f"scene profile {name!r} is already registered")
+    SCENE_PROFILES[name] = profile
 
 
 # ---------------------------------------------------------------------------
@@ -403,8 +486,17 @@ def plan_scene(spec: dict, registry: Registry | None = None) -> dict:
     if not functions:
         raise PlanningError("NO_REQUIREMENTS", "spec has no usable requirements", {"unmapped": unmapped})
 
-    layout = _merge(DEFAULT_LAYOUT, spec.get("layout"))
-    phase_plan = _merge(DEFAULT_PHASE_PLAN, spec.get("phase_plan"))
+    # a profile owns everything that is a property of the *machine* (parameters,
+    # phase windows, objects); without one the stage-06 feeding layout applies
+    profile_name = str(spec.get("scene_profile", "") or "").strip()
+    profile = SCENE_PROFILES.get(profile_name) if profile_name else None
+    if profile_name and profile is None:
+        raise PlanningError("UNKNOWN_SCENE_PROFILE",
+                            f"spec asks for scene_profile {profile_name!r}",
+                            {"known": sorted(SCENE_PROFILES)})
+
+    layout = _merge(profile.layout if profile else DEFAULT_LAYOUT, spec.get("layout"))
+    phase_plan = _merge(profile.phase_plan if profile else DEFAULT_PHASE_PLAN, spec.get("phase_plan"))
 
     selections: list = []
     rejected: list = []
@@ -417,6 +509,9 @@ def plan_scene(spec: dict, registry: Registry | None = None) -> dict:
         selections.append(selection)
         if selection.asset_id:
             used_ids.append(selection.asset_id)
+
+    if profile is not None:
+        profile.prepare(selections, spec)
 
     mechanism_count = sum(1 for s in selections if s.asset_id)
     if mechanism_count < constraints.get("min_mechanisms", 0):
@@ -433,17 +528,19 @@ def plan_scene(spec: dict, registry: Registry | None = None) -> dict:
 
     # --- deterministic parameters ---------------------------------------
     ratio, motor_omega = _derive_drive(spec, selections)
+    configure = profile.configure if profile else _configure
     for selection in selections:
-        selection.params = _configure(selection, spec, layout, ratio, motor_omega, phase_plan)
+        selection.params = configure(selection, spec, layout, ratio, motor_omega, phase_plan)
 
     # --- connections -----------------------------------------------------
-    connections = _connect(selections, phase_plan)
+    connections = _connect(selections, phase_plan, profile)
 
     # --- timeline --------------------------------------------------------
-    timeline = _timeline(spec, layout, phase_plan, selections)
+    timeline = (profile.timeline if profile else _timeline)(spec, layout, phase_plan, selections)
 
     # --- scene objects ---------------------------------------------------
-    objects, static_objects = _synthesise_objects(layout, selections, timeline, spec)
+    objects, static_objects = (profile.synthesise if profile else _synthesise_objects)(
+        layout, selections, timeline, spec)
 
     # --- requirements coverage / gaps -----------------------------------
     coverage = _coverage(functions, selections, unmapped)
@@ -499,7 +596,9 @@ def plan_scene(spec: dict, registry: Registry | None = None) -> dict:
             {"node": s.node, "kind": "source" if s.builtin == "motor" else ("adapter" if s.adapter else "model"),
              "adapter": s.adapter, "asset_id": s.asset_id}
             for s in selections
-        ] + [{"node": "workpiece_flow", "kind": "model", "adapter": None, "asset_id": None}],
+        ] + [{"node": item["node"], "kind": "model", "adapter": None, "asset_id": None}
+             for item in (profile.model_nodes(selections) if profile else
+                          [{"node": "workpiece_flow", "inputs": {}}])],
         "summary": {
             "mechanism_count": mechanism_count,
             "adapter_count": len({s.adapter for s in selections if s.adapter}),
@@ -513,6 +612,15 @@ def plan_scene(spec: dict, registry: Registry | None = None) -> dict:
             "gap_count": len(gaps),
         },
     }
+    # profile-owned keys are only written when a profile is active, so the
+    # stage-06 plan JSON stays byte-identical
+    if profile is not None:
+        plan["scene_profile"] = profile_name
+        plan["workpiece_model"] = profile.workpiece_model
+        plan["model_nodes"] = profile.model_nodes(selections)
+        rig = profile.camera_rig(layout, spec)
+        if rig:
+            plan["camera_rig"] = rig
     return plan
 
 
@@ -638,7 +746,7 @@ def _configure(selection: Selection, spec: dict, layout: dict, ratio: float,
     return {}
 
 
-def _connect(selections, phase_plan) -> list:
+def _connect(selections, phase_plan, profile=None) -> list:
     connections: list = []
     for i, selection in enumerate(selections):
         if selection.builtin or selection.function.input_kind == "none":
@@ -675,7 +783,16 @@ def _connect(selections, phase_plan) -> list:
             connection["note"] += "（曲柄相对凸轮轴有一个装配相位偏移）"
         connections.append(connection)
 
-    # model node taps
+    # model node taps (which channels feed the scene-level workpiece model is a
+    # property of the machine, so a profile may replace the default set)
+    taps = profile.model_taps(selections) if profile else _default_model_taps(selections)
+    connections.extend(taps)
+    return connections
+
+
+def _default_model_taps(selections) -> list:
+    """Stage-06 taps: the geneva table, the clamp state and the pusher lift."""
+    connections: list = []
     geneva = next((s for s in selections if s.adapter == "geneva"), None)
     toggle = next((s for s in selections if s.adapter == "toggle"), None)
     push = next((s for s in selections if s.adapter == "cam_follower"

@@ -122,74 +122,55 @@
         }
       }
     },
+    "scene_profile": {
+      "type": "string",
+      "description": "Which machine family lays this scene out (see scene_planner.SCENE_PROFILES). Omitted = the stage-06 intermittent-feeding layout. The profile, not the spec, decides mechanism parameters, phase-window names and scene objects."
+    },
     "phase_plan": {
       "type": "object",
-      "description": "Timing intent as cycle fractions [0,1]. The planner maps these onto the chosen mechanism's own phase boundaries and rejects contradictory windows.",
-      "additionalProperties": false,
-      "properties": {
-        "clamp_close": {
-          "type": "array",
-          "items": {
-            "type": "number"
+      "description": "Timing intent as cycle fractions [0,1]. Window names belong to the machine, not the schema: stage 06 uses entry/clamp_close/push/retract/clamp_open/index/release/idle. The planner maps them onto the chosen mechanism's own phase boundaries and rejects contradictory windows.",
+      "additionalProperties": {
+        "$ref": "#/definitions/window"
+      }
+    },
+    "camera_rig": {
+      "type": "array",
+      "description": "Optional camera list handed to the Blender builder. Omitted = the builder's own default framing.",
+      "items": {
+        "type": "object",
+        "required": [
+          "name",
+          "location",
+          "target"
+        ],
+        "additionalProperties": false,
+        "properties": {
+          "name": {
+            "type": "string"
           },
-          "minItems": 2,
-          "maxItems": 2
-        },
-        "clamp_open": {
-          "type": "array",
-          "items": {
-            "type": "number"
+          "location": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
           },
-          "minItems": 2,
-          "maxItems": 2
-        },
-        "index": {
-          "type": "array",
-          "items": {
-            "type": "number"
+          "target": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "minItems": 3,
+            "maxItems": 3
           },
-          "minItems": 2,
-          "maxItems": 2
-        },
-        "push": {
-          "type": "array",
-          "items": {
-            "type": "number"
+          "lens": {
+            "type": "number",
+            "exclusiveMinimum": 0
           },
-          "minItems": 2,
-          "maxItems": 2
-        },
-        "retract": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          },
-          "minItems": 2,
-          "maxItems": 2
-        },
-        "entry": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          },
-          "minItems": 2,
-          "maxItems": 2
-        },
-        "release": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          },
-          "minItems": 2,
-          "maxItems": 2
-        },
-        "idle": {
-          "type": "array",
-          "items": {
-            "type": "number"
-          },
-          "minItems": 2,
-          "maxItems": 2
+          "main": {
+            "type": "boolean"
+          }
         }
       }
     },
@@ -236,6 +217,17 @@
     },
     "notes": {
       "type": "string"
+    }
+  },
+  "definitions": {
+    "window": {
+      "type": "array",
+      "description": "One phase window as [start, end] cycle fractions.",
+      "items": {
+        "type": "number"
+      },
+      "minItems": 2,
+      "maxItems": 2
     }
   }
 }

@@ -8,10 +8,16 @@ the readback check is there to catch.
 Usage
 -----
     blender -b -P scripts/build_scene.py -- [--render] [--frames N] [--detail]
+                                        [--plan P] [--spec S] [--stage DIR]
+                                        [--blend-name NAME]
+
+``--stage`` points the builder at another experiment directory, which is how
+stage 07 reuses it verbatim: same builder, different plan, different blend.
+Cameras come from ``plan["camera_rig"]`` when the scene profile publishes one.
 
 Outputs
 -------
-    blend/MechanicalSceneAutoAssembly01.blend
+    blend/<blend-name>.blend     (default MechanicalSceneAutoAssembly01)
     renders/main_####.png        (only with --render)
     renders/detail_####.png      (only with --render --detail)
 
@@ -294,7 +300,8 @@ def binding_origin(binding: dict) -> Vector:
     return Vector((0.0, 0.0, 0.0))
 
 
-def build(plan: dict, runtime: MotionRuntime, render=False, detail=False, max_frames=None):
+def build(plan: dict, runtime: MotionRuntime, render=False, detail=False, max_frames=None,
+          blend_name="MechanicalSceneAutoAssembly01"):
     scene = bpy.context.scene
     scene.render.engine = "BLENDER_WORKBENCH"
     scene.render.resolution_x = int(plan["source_spec"]["output"].get("resolution", [1280, 720])[0])
@@ -346,8 +353,20 @@ def build(plan: dict, runtime: MotionRuntime, render=False, detail=False, max_fr
         cam.rotation_quaternion = direction.to_track_quat("-Z", "Y")
         return cam
 
-    main_cam = add_camera("camera_main", (-0.72, -1.95, 0.55), (0.235, 0.00, -0.010), 45.0)
-    fine_cam = add_camera("camera_detail", (0.395, -0.98, 0.150), (0.468, -0.10, 0.012), 50.0)
+    # the rig comes from the plan when the scene profile supplies one, so the
+    # same builder frames a different machine without editing this file
+    rig = plan.get("camera_rig") or [
+        {"name": "camera_main", "location": [-0.72, -1.95, 0.55],
+         "target": [0.235, 0.00, -0.010], "lens": 45.0, "main": True},
+        {"name": "camera_detail", "location": [0.395, -0.98, 0.150],
+         "target": [0.468, -0.10, 0.012], "lens": 50.0},
+    ]
+    cams = {}
+    for item in rig:
+        cams[item["name"]] = add_camera(item["name"], item["location"], item["target"],
+                                        float(item.get("lens", 50.0)))
+    main_cam = next((cams[i["name"]] for i in rig if i.get("main")), next(iter(cams.values())))
+    fine_cam = next((cams[i["name"]] for i in rig if not i.get("main")), main_cam)
     scene.camera = main_cam
 
     # --- keyframes -------------------------------------------------------
@@ -376,7 +395,7 @@ def build(plan: dict, runtime: MotionRuntime, render=False, detail=False, max_fr
             for kp in curve.keyframe_points:
                 kp.interpolation = "LINEAR"
 
-    out_blend = STAGE / "blend" / "MechanicalSceneAutoAssembly01.blend"
+    out_blend = STAGE / "blend" / f"{blend_name}.blend"
     out_blend.parent.mkdir(parents=True, exist_ok=True)
     bpy.ops.wm.save_as_mainfile(filepath=str(out_blend))
     print(f"[build] saved {out_blend}")
@@ -406,26 +425,38 @@ def render_passes(plan, scene, main_cam, fine_cam, detail, frame_end):
 
 
 def main():
+    global STAGE
     argv = sys.argv[sys.argv.index("--") + 1:] if "--" in sys.argv else []
     parser = argparse.ArgumentParser()
     parser.add_argument("--render", action="store_true")
     parser.add_argument("--detail", action="store_true")
     parser.add_argument("--frames", type=int, default=None)
-    parser.add_argument("--plan", default=str(STAGE / "validation" / "scene_plan.json"))
+    parser.add_argument("--plan", default=None)
+    parser.add_argument("--spec", default=None,
+                        help="scene spec used when --plan does not exist")
+    parser.add_argument("--stage", default=None,
+                        help="experiment directory to read/write (default: this script's stage)")
+    parser.add_argument("--blend-name", default="MechanicalSceneAutoAssembly01")
     args = parser.parse_args(argv)
 
-    plan_path = Path(args.plan)
+    if args.stage:
+        STAGE = Path(args.stage).resolve()
+        sys.path.insert(0, str(STAGE / "reusable"))
+
+    plan_path = Path(args.plan) if args.plan else STAGE / "validation" / "scene_plan.json"
+    spec_path = Path(args.spec) if args.spec else STAGE / "scenes" / "intermittent_feeding_machine.json"
     if plan_path.exists():
         plan = json.loads(plan_path.read_text(encoding="utf-8"))
         print(f"[build] plan from {plan_path}")
     else:
-        plan = plan_scene(load_spec(STAGE / "scenes" / "intermittent_feeding_machine.json"),
+        plan = plan_scene(load_spec(spec_path),
                           load_registry(STAGE / "reusable" / "asset_registry.json"))
-        print("[build] plan generated on the fly")
+        print(f"[build] plan generated on the fly from {spec_path}")
 
     bpy.ops.wm.read_factory_settings(use_empty=True)
     runtime = MotionRuntime(plan)
-    build(plan, runtime, render=args.render, detail=args.detail, max_frames=args.frames)
+    build(plan, runtime, render=args.render, detail=args.detail, max_frames=args.frames,
+          blend_name=args.blend_name)
 
 
 if __name__ == "__main__":
