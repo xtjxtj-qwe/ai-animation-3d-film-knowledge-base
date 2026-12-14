@@ -17,6 +17,24 @@
 
 ---
 
+## 2026-12-14（MechanicalDifferential01 · 开放式锥齿轮差速器）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-DIFF-001`；复用 `MECH-BEVEL-001` 的锥齿轮几何；关联 `MECH-GEAR-001` 与 `MECH-WORM-001`；不改其状态
+- 知识来源：本轮 `MechanicalDifferential01` 纯 Python 45° 节锥差速器教学几何、`ω_L+ω_R=2ω_C`、四工况运动学、Blender 96 帧样片
+- 变更内容：
+  - 新增 `knowledge/DIFFERENTIAL_PRINCIPLES.md`、`DIFFERENTIAL_GEOMETRY.md`、`DIFFERENTIAL_KINEMATICS.md`。
+  - 新增 `reusable/differential_geometry.py`、`differential_motion.py`、`differential_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_differential_tests.py`、`differential_validation_results.json`、`differential_test_results.txt`、`VALIDATION_REPORT.md`、`blender_motion.json`、`source_metrics.json`、`make_contact_sheet.py`、`make_source_metrics.py`。
+  - 新增 `scripts/build_differential.py`、`blend/MechanicalDifferential01.blend`、720×720 / 24 fps / 96 帧 / 4.000 s MP4、5 帧接触表。
+  - 更新 `00_Overview/INDEX.md` 第 18 节、本 CHANGELOG、`GAPS.md`（新增 GAP-025）。
+- 验证方式：`157 PASS, 0 FAIL`；工况 B `k=-0.5`，壳体 2 圈、左 1 圈、右 3 圈、行星轮相对自转 1 圈；最大残差 `2.73e-5°`；最小示例实际 `DIFFERENTIAL_EXAMPLE_OK`
+- 复用关系：`differential_geometry.py` 运行时加载 `MechanicalBevelGear01/reusable/bevel_geometry.py`，复用 `BevelSpec`、`build_bevel_gear`、`build_shaft`、`MeshData`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅教学几何/运动学与 Blender 关键帧；未做扭矩、摩擦、效率、寿命、NVH）
+- 分支：`learning/mechanical-differential-01`
+
+---
+
 ## 2026-12-14（MechanicalBevelGear01 · 标准直齿锥齿轮）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-BEVEL-001`；关联 `MECH-GEAR-001`（平行轴齿轮副对照）与 `MECH-WORM-001`（交错轴对照）；不改其状态

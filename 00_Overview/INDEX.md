@@ -894,3 +894,66 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 3. 必须记录 `z1`、`z2`、`m`、`δ1`、`δ2`、`R`、`i`、两条轴的方位。
 4. 本实验齿块不是共轭齿面；不能用于接触、强度、噪声、寿命或制造结论。
 5. 只覆盖 90° 轴交角标准直齿锥齿轮；螺旋锥、准双曲面、非 90° 轴需另建实验。
+
+## 18. MechanicalDifferential01 — 开放式锥齿轮差速器
+
+### 18.1 核心结论
+
+- 开放式对称差速器：`ω_L+ω_R=2ω_C`；两侧速度平均等于壳体速度。
+- 直线：`ω_L=ω_R=ω_C`；转弯：两侧不同但平均不变。
+- 行星轮随壳体公转，并相对壳体自转；本教学模型等齿数时 `ω_p=-ω_rel`。
+- 四种工况：直线、左转、右转、左固定；左固定时右输出 `2ω_C`。
+- 样片工况 B（`k=-0.5`）：壳体 2 圈、左 1 圈、右 3 圈、行星轮相对自转 1 圈；720×720、24 fps、96 帧、4.000 s；最大残差 `2.73e-5°`。
+- 扭矩分配未建模；不能据此得出真实 `T_L≈T_R` 工程结论。
+
+### 18.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-DIFF-K1` | [DIFFERENTIAL_PRINCIPLES.md](../experiments/MechanicalDifferential01/knowledge/DIFFERENTIAL_PRINCIPLES.md) | 结构、速度约束、自转/公转、四种工况、理想扭矩、适用边界、失败记录 |
+| `MECH-DIFF-K2` | [DIFFERENTIAL_GEOMETRY.md](../experiments/MechanicalDifferential01/knowledge/DIFFERENTIAL_GEOMETRY.md) | 45° 节锥布局、任务 4 复用、行星架、几何筛查、制造差距 |
+| `MECH-DIFF-K3` | [DIFFERENTIAL_KINEMATICS.md](../experiments/MechanicalDifferential01/knowledge/DIFFERENTIAL_KINEMATICS.md) | 公式、四工况数值、行星轮自转、Blender 实测、证据等级 |
+
+### 18.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [differential_geometry.py](../experiments/MechanicalDifferential01/reusable/differential_geometry.py) | `DifferentialSpec`、左右半轴/上下行星轮、行星架、十字轴 | 显式复用任务 4 `bevel_geometry.py` |
+| [differential_motion.py](../experiments/MechanicalDifferential01/reusable/differential_motion.py) | `OpenDifferential`、四工况、行星轮自转 | Python 标准库 |
+| [differential_validation.py](../experiments/MechanicalDifferential01/reusable/differential_validation.py) | Willis 关系、残差、几何、非法输入 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalDifferential01/examples/minimal_example.py) | 四工况最小调用，实际 `DIFFERENTIAL_EXAMPLE_OK` | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalDifferential01/reusable/README.md) | 单位、调用、字段、复用关系、边界 | — |
+
+### 18.4 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalDifferential01/validation/VALIDATION_REPORT.md) | 参数、157 项测试、四工况、几何/运动数据、错误修正、限制 |
+| [run_differential_tests.py](../experiments/MechanicalDifferential01/validation/run_differential_tests.py) | 可复现测试脚本 |
+| [differential_validation_results.json](../experiments/MechanicalDifferential01/validation/differential_validation_results.json) | 结构化测试结果 |
+| [differential_test_results.txt](../experiments/MechanicalDifferential01/validation/differential_test_results.txt) | `157 PASS, 0 FAIL` 实际记录 |
+| [blender_motion.json](../experiments/MechanicalDifferential01/validation/blender_motion.json) | 5 帧壳体/左右/行星轮角度与残差 |
+| [source_metrics.json](../experiments/MechanicalDifferential01/validation/source_metrics.json) | 参数、测试、样片 SHA256、复用关系、证据等级 |
+| [MechanicalDifferential01_4s.mp4](../experiments/MechanicalDifferential01/renders/MechanicalDifferential01_4s.mp4) | 4 s 样片 |
+| [differential_contact_sheet.png](../experiments/MechanicalDifferential01/renders/differential_contact_sheet.png) | 5 帧接触表 |
+
+### 18.5 检索词
+
+- 差速器 / Differential
+- 开放式差速器 / Open Differential
+- 锥齿轮差速器 / Bevel Gear Differential
+- 行星轮 / Planet Pinion
+- 半轴齿轮 / Side Gear
+- 差速 / Differential Action
+- 自转 / Spin
+- 公转 / Orbit
+- `ω_L+ω_R=2ω_C`
+- `ω_p=-ω_rel`
+
+### 18.6 Agent 调用说明
+
+1. 先读本节与 `MECH-DIFF-K1/K2/K3`；确认开放式、对称、等齿数教学模型。
+2. 几何调用 `differential_geometry.py`；速度与工况调用 `differential_motion.py`。
+3. 必须记录 `ω_C`、`k`、`ω_L`、`ω_R`、行星轮自转/公转。
+4. 不得把本实验用于扭矩分配、限滑、托森、电子差速或承载结论。
+5. 颜色区分上下行星轮仅为观察公转，不代表不同零件。

@@ -1,0 +1,75 @@
+{
+  "experiment": "MechanicalDifferential01",
+  "branch": "learning/mechanical-differential-01",
+  "reuse": "MechanicalBevelGear01/reusable/bevel_geometry.py",
+  "spec": {
+    "module_m": 0.02,
+    "side_teeth": 16,
+    "planet_teeth": 16,
+    "side_cone_distance_m": 0.22627416997969524,
+    "carrier_radius_m": 0.3054701294725886,
+    "cone_angle_deg": 45.0
+  },
+  "geometry": {
+    "side_vertices": 274,
+    "planet_vertices": 274,
+    "carrier_vertices": 512,
+    "cross_pin_vertices": 48
+  },
+  "cases": {
+    "straight": {
+      "k": 0.0,
+      "omega_left": 2.0,
+      "omega_right": 2.0,
+      "omega_planet": -0.0
+    },
+    "left_turn": {
+      "k": -0.5,
+      "omega_left": 1.0,
+      "omega_right": 3.0,
+      "omega_planet": 1.0
+    },
+    "right_turn": {
+      "k": 0.5,
+      "omega_left": 3.0,
+      "omega_right": 1.0,
+      "omega_planet": -1.0
+    },
+    "left_fixed": {
+      "k": -1.0,
+      "omega_left": 0.0,
+      "omega_right": 4.0,
+      "omega_planet": 2.0
+    }
+  },
+  "tests": {
+    "total": 157,
+    "pass": 157,
+    "fail": 0
+  },
+  "evidence": {
+    "theory": "omega_L + omega_R = 2*omega_C; omega_planet = -omega_relative for equal pitch radii",
+    "code": "157 PASS, four cases plus k sweep",
+    "blender": "case B k=-0.5, 720x720, 24fps, 96 frames, 4.0 s, max residual 2.732e-05 deg",
+    "engineering": "NONE"
+  },
+  "sample": {
+    "video": "renders/MechanicalDifferential01_4s.mp4",
+    "video_sha256": "9da0528b5c6235ec9fff702104bcebe04bb1446ff3b0359bbde5826d68c38652",
+    "blend": "blend/MechanicalDifferential01.blend",
+    "blend_sha256": "5f7886b4a270f7e02376d5f36b4a8b52450dea51c9e0a4aabb00f23499788f87",
+    "resolution": [
+      720,
+      720
+    ],
+    "fps": 24,
+    "frames": 96,
+    "duration_s": 4.0
+  },
+  "limitations": [
+    "no torque, friction, backlash, elasticity or efficiency model",
+    "block teeth, not conjugate flanks",
+    "equal side/planet tooth counts chosen for teaching geometry",
+    "colour difference between top and bottom planet is only visual"
+  ]
+}

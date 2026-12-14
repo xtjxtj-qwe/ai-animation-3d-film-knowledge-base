@@ -1,0 +1,992 @@
+{
+  "experiment": "MechanicalDifferential01",
+  "spec": {
+    "module_m": 0.02,
+    "side_teeth": 16,
+    "planet_teeth": 16,
+    "side_cone_distance_m": 0.22627416997969524,
+    "planet_cone_distance_m": 0.22627416997969524,
+    "carrier_radius_m": 0.3054701294725886
+  },
+  "cases": {
+    "A_straight": {
+      "k": 0.0,
+      "omega_left": 2.0,
+      "omega_right": 2.0,
+      "omega_planet": 0.0
+    },
+    "B_left_turn": {
+      "k": -0.5,
+      "omega_left": 1.0,
+      "omega_right": 3.0,
+      "omega_planet": 1.0
+    },
+    "C_right_turn": {
+      "k": 0.5,
+      "omega_left": 3.0,
+      "omega_right": 1.0,
+      "omega_planet": -1.0
+    },
+    "D_left_fixed": {
+      "k": -1.0,
+      "omega_left": 0.0,
+      "omega_right": 4.0,
+      "omega_planet": 2.0
+    }
+  },
+  "summary": {
+    "total": 157,
+    "pass": 157,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "group": "validation",
+      "name": "side_cone_angle_45",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "planet_cone_angle_45",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "equal_teeth",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "side_pitch_radius",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "planet_pitch_radius",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "willis_sum_k-1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_formula_k-1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "right_formula_k-1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "planet_spin_k-1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "willis_sum_k-0.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_formula_k-0.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "right_formula_k-0.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "planet_spin_k-0.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "willis_sum_k+0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_formula_k+0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "right_formula_k+0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "planet_spin_k+0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "willis_sum_k+0.3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_formula_k+0.3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "right_formula_k+0.3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "planet_spin_k+0.3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "willis_sum_k+1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_formula_k+1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "right_formula_k+1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "planet_spin_k+1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "straight_equal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "straight_planet_zero",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "straight_theta_equal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_turn_left_slower",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_turn_right_faster",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_turn_average",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_turn_planet_positive",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "right_turn_right_slower",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "right_turn_left_faster",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "right_turn_planet_negative",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "one_side_fixed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "other_side_double",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "fixed_planet_equals_carrier",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "theta_residual",
+      "pass": true,
+      "detail": 3.552713678800501e-15
+    },
+    {
+      "group": "validation",
+      "name": "right_side_positive_x",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "left_side_negative_x",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "top_planet_positive_z",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "bottom_planet_negative_z",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "side_gear_equal_vertex_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "planet_equal_vertex_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "carrier_radius",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "carrier_wraps_sides",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "cross_pin_span",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "mesh_valid_right",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "mesh_valid_left",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "mesh_valid_planets",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "mesh_valid_frame",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "finite_bounds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "no_output_rotation_at_zero",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "validation",
+      "name": "outputs_opposite_for_left_turn",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-0.9",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-0.9",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-0.8",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-0.8",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-0.7",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-0.7",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-0.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-0.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-0.5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-0.5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-0.4",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-0.4",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-0.3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-0.3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-0.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-0.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_-0.1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_-0.1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.3",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.4",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.4",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.6",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.7",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.7",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.8",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.8",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+0.9",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+0.9",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "sum_+1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "willis",
+      "name": "planet_+1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "A_straight_left",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "A_straight_right",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "A_straight_planet",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "A_straight_average",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "B_left_turn_left",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "B_left_turn_right",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "B_left_turn_planet",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "B_left_turn_average",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "C_right_turn_left",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "C_right_turn_right",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "C_right_turn_planet",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "C_right_turn_average",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "D_left_fixed_left",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "D_left_fixed_right",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "D_left_fixed_planet",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cases",
+      "name": "D_left_fixed_average",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "left_0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "right_0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "carrier_0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "sum_0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "left_0.5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "right_0.5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "carrier_0.5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "sum_0.5",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "left_1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "right_1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "carrier_1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "sum_1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "left_2.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "right_2.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "carrier_2.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "sum_2.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "left_4.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "right_4.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "carrier_4.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "integration",
+      "name": "sum_4.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "residual",
+      "name": "max_theta_residual",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "group": "geometry",
+      "name": "right_max_x",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "left_min_x",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "top_max_z",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "bottom_min_z",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "mirror_x_symmetry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "mirror_z_symmetry",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "carrier_frame_radius",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "carrier_axial_width",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "cross_pin_along_z",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "side_vertex_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "planet_vertex_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "carrier_vertex_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "cross_pin_vertex_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "mirror_finite",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_input_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_input_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_input_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_input_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_input_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_input_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_input_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "helper",
+      "name": "output_speeds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "helper",
+      "name": "fixed_flag",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "evidence_level": {
+    "theory": "willis",
+    "code": "this run",
+    "blender": "separate",
+    "engineering": "NONE"
+  }
+}
