@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalRatchetPawl01 · 棘轮与棘爪）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-RATCHET-001`；关联 `MECH-CAM-001`（间歇运动对照）与 `MECH-GENEVA-001`（待建）；不改其状态
+- 知识来源：本轮 `MechanicalRatchetPawl01` 纯 Python 锯齿棘轮/棘爪教学几何、`δθ=2π/N`、驱动—保持周期、Blender 108 帧样片
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/ratchet_geometry.py`、`ratchet_motion.py`、`ratchet_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_ratchet_tests.py`、`ratchet_validation_results.json`、`ratchet_test_results.txt`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`blender_motion.json`、`source_metrics.json`。
+  - 新增 `scripts/build_ratchet_pawl.py`、`blend/MechanicalRatchetPawl01.blend`、720×720 / 24 fps / 108 帧 / 4.500 s MP4、5 帧接触表与 5 张静帧。
+  - 更新 `00_Overview/INDEX.md` 第 19 节、本 CHANGELOG、`GAPS.md`（新增 GAP-026）。
+- 验证方式：`83 PASS, 0 FAIL`；A 组 24 齿 15°/步，B 组 36 齿每次 2 齿 20°/步；Blender 最大轮角误差 `1.58e-6°`；最小示例实际 `RATCHET_EXAMPLE_OK`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅教学几何/运动学与 Blender 逐帧姿态；未做接触力、冲击、弹跳、弹簧、寿命）
+- 分支：`learning/mechanical-ratchet-pawl-01`
+
+---
+
 ## 2026-12-14（MechanicalDifferential01 · 开放式锥齿轮差速器）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-DIFF-001`；复用 `MECH-BEVEL-001` 的锥齿轮几何；关联 `MECH-GEAR-001` 与 `MECH-WORM-001`；不改其状态

@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-chain-drive-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`，齿轮齿条在 `learning/mechanical-rack-pinion-01`，接口加固在 `learning/mechanical-transmission-api-guard-01`，行星齿轮在 `learning/mechanical-planetary-gear-01`，带传动在 `learning/mechanical-belt-drive-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-ratchet-pawl-01`（第四阶段任务 1；任务 2–5 将依次基于前项提交建立）；第三阶段 5 个分支均已推送并保留；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -957,3 +957,64 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 3. 必须记录 `ω_C`、`k`、`ω_L`、`ω_R`、行星轮自转/公转。
 4. 不得把本实验用于扭矩分配、限滑、托森、电子差速或承载结论。
 5. 颜色区分上下行星轮仅为观察公转，不代表不同零件。
+
+## 19. MechanicalRatchetPawl01 — 棘轮与棘爪
+
+### 19.1 核心结论
+
+- 齿距角 `δθ=2π/N`；每次推进 `k` 齿时 `Δθ=k·2π/N`。
+- A 组 24 齿，15°/步；B 组 36 齿、每次 2 齿，20°/步。
+- 一个周期 0.60 s：0.45 s 驱动前进、0.15 s 抬爪复位且棘轮保持。
+- 反向请求不产生负向轮角，表达几何单向性；不是接触力/冲击模型。
+- 样片 720×720、24 fps、108 帧、4.500 s；7.5 个周期累计约 113.6°；Blender 轮角最大误差 `1.6e-6°`。
+
+### 19.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-RATCHET-K1` | [PRINCIPLES.md](../experiments/MechanicalRatchetPawl01/knowledge/PRINCIPLES.md) | 单向分度、齿距角、A/B 参数、边界 |
+| `MECH-RATCHET-K2` | [GEOMETRY.md](../experiments/MechanicalRatchetPawl01/knowledge/GEOMETRY.md) | 锯齿轮廓、棘爪、枢轴、装配与可见性 |
+| `MECH-RATCHET-K3` | [KINEMATICS.md](../experiments/MechanicalRatchetPawl01/knowledge/KINEMATICS.md) | 驱动/复位、抬升、反向阻断、连续性 |
+| `MECH-RATCHET-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalRatchetPawl01/knowledge/IMPLEMENTATION_GUIDE.md) | 调用、单位、Blender 装配、复现 |
+
+### 19.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [ratchet_geometry.py](../experiments/MechanicalRatchetPawl01/reusable/ratchet_geometry.py) | `RatchetSpec`、锯齿轮、棘爪、装配 | Python 标准库 |
+| [ratchet_motion.py](../experiments/MechanicalRatchetPawl01/reusable/ratchet_motion.py) | `RatchetDrive`、`RatchetState`、反向请求 | `ratchet_geometry` |
+| [ratchet_validation.py](../experiments/MechanicalRatchetPawl01/reusable/ratchet_validation.py) | 几何/运动自检与指标 | 上述两模块 |
+| [minimal_example.py](../experiments/MechanicalRatchetPawl01/examples/minimal_example.py) | 最小调用，实际 `RATCHET_EXAMPLE_OK` | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalRatchetPawl01/reusable/README.md) | 单位、接口、边界 | — |
+
+### 19.4 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalRatchetPawl01/validation/VALIDATION_REPORT.md) | 83 项测试、Blender 采样、限制 |
+| [run_ratchet_tests.py](../experiments/MechanicalRatchetPawl01/validation/run_ratchet_tests.py) | 可复现测试 |
+| [ratchet_validation_results.json](../experiments/MechanicalRatchetPawl01/validation/ratchet_validation_results.json) | 结构化结果 |
+| [ratchet_test_results.txt](../experiments/MechanicalRatchetPawl01/validation/ratchet_test_results.txt) | `83 PASS, 0 FAIL` 实际记录 |
+| [blender_motion.json](../experiments/MechanicalRatchetPawl01/validation/blender_motion.json) | 6 帧轮/爪角与误差 |
+| [ratchet_pawl_01.mp4](../experiments/MechanicalRatchetPawl01/renders/ratchet_pawl_01.mp4) | 4.5 s 样片 |
+| [ratchet_contact_sheet.png](../experiments/MechanicalRatchetPawl01/renders/ratchet_contact_sheet.png) | 5 帧接触表 |
+
+### 19.5 检索词
+
+- 棘轮 / Ratchet
+- 棘爪 / Pawl
+- 单向分度 / One-way Indexing
+- 反向锁止 / Backstop
+- 齿距角 / Tooth Pitch Angle
+- 抬爪 / Pawl Lift
+- `δθ=2π/N`
+- `Δθ=k·2π/N`
+
+### 19.6 Agent 调用说明
+
+1. 先读本节与 `MECH-RATCHET-K1~K4`；确认只表达理想分度。
+2. 角度用 `ratchet_geometry`，步进/保持用 `ratchet_motion`。
+3. 必须记录齿数、每次推进齿数、周期相位和累计转角。
+4. 不得把本实验用于接触力、冲击、弹跳、寿命或自锁安全结论。
+5. 样片橙色标记只用于观察旋转，不是机构零件。
+

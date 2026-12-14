@@ -1,0 +1,120 @@
+{
+  "experiment": "MechanicalRatchetPawl01",
+  "branch": "learning/mechanical-ratchet-pawl-01",
+  "units": "m, s, rad (deg at API boundary)",
+  "sources": [
+    {
+      "path": "examples/minimal_example.py",
+      "lines": 22,
+      "bytes": 946
+    },
+    {
+      "path": "knowledge/GEOMETRY.md",
+      "lines": 45,
+      "bytes": 1907
+    },
+    {
+      "path": "knowledge/IMPLEMENTATION_GUIDE.md",
+      "lines": 43,
+      "bytes": 1972
+    },
+    {
+      "path": "knowledge/KINEMATICS.md",
+      "lines": 32,
+      "bytes": 1684
+    },
+    {
+      "path": "knowledge/PRINCIPLES.md",
+      "lines": 35,
+      "bytes": 1562
+    },
+    {
+      "path": "reusable/__init__.py",
+      "lines": 17,
+      "bytes": 603
+    },
+    {
+      "path": "reusable/ratchet_geometry.py",
+      "lines": 125,
+      "bytes": 5435
+    },
+    {
+      "path": "reusable/ratchet_motion.py",
+      "lines": 63,
+      "bytes": 2967
+    },
+    {
+      "path": "reusable/ratchet_validation.py",
+      "lines": 66,
+      "bytes": 4516
+    },
+    {
+      "path": "reusable/README.md",
+      "lines": 21,
+      "bytes": 800
+    },
+    {
+      "path": "scripts/build_ratchet_pawl.py",
+      "lines": 175,
+      "bytes": 8218
+    },
+    {
+      "path": "validation/blender_motion.json",
+      "lines": 80,
+      "bytes": 2231
+    },
+    {
+      "path": "validation/KNOWN_LIMITATIONS.md",
+      "lines": 9,
+      "bytes": 959
+    },
+    {
+      "path": "validation/ratchet_validation_results.json",
+      "lines": 528,
+      "bytes": 10163
+    },
+    {
+      "path": "validation/run_ratchet_tests.py",
+      "lines": 87,
+      "bytes": 5105
+    },
+    {
+      "path": "validation/source_metrics.json",
+      "lines": 82,
+      "bytes": 1487
+    },
+    {
+      "path": "validation/VALIDATION_REPORT.md",
+      "lines": 40,
+      "bytes": 1905
+    },
+    {
+      "path": "README.md",
+      "lines": 20,
+      "bytes": 976
+    }
+  ],
+  "renders": [
+    {
+      "path": "renders/ratchet_pawl_01.mp4",
+      "bytes": 105690,
+      "sha256": "4ECC47A8D5B3019C1382BCF3680F6F5B7FEBA6B8C5691FCE639E6FDB0E74CBE2"
+    },
+    {
+      "path": "renders/ratchet_contact_sheet.png",
+      "bytes": 266335,
+      "sha256": "81981464A658E872AEE1D96A87A613DB604F1429EE7FD5312B17C2D064758B2A"
+    },
+    {
+      "path": "blend/MechanicalRatchetPawl01.blend",
+      "bytes": 655981,
+      "sha256": "644BCEFEF3F6EC0563783672C7AE24D8117FA3B644F362BDADBEE9D70ED30C6D"
+    }
+  ],
+  "evidence_level": {
+    "theory": "ideal indexing",
+    "code": "83 PASS",
+    "blender": "frame-by-frame poses",
+    "engineering": "NONE"
+  }
+}
