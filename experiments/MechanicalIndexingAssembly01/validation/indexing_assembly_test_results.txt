@@ -1,0 +1,45 @@
+PASS [geometry] geometry_issues detail=[]
+PASS [phase] phase_contiguous detail=[]
+PASS [phase] phase_count detail=7
+PASS [phase] index_before_push
+PASS [phase] phase_lookup
+PASS [geneva] slots
+PASS [geneva] index_angle
+PASS [geneva] table_start detail=-0.0
+PASS [geneva] index_end
+PASS [geneva] dwell_holds
+PASS [geneva] end_holds
+PASS [geneva] next_cycle_continuous
+PASS [geneva] five_cycles_table
+PASS [cam] low_dwell_during_index detail=0.0
+PASS [cam] high_dwell_constant
+PASS [cam] high_dwell_at_lift
+PASS [cam] rise_monotonic
+PASS [cam] return_monotonic
+PASS [cam] return_zero
+PASS [pusher] retracted_start
+PASS [pusher] extended_push
+PASS [pusher] retracted_end
+PASS [pusher] front_ahead_of_rod
+PASS [pusher] clear_of_station_at_index
+PASS [workpiece] enters_at_top
+PASS [workpiece] indexed_to_work
+PASS [workpiece] pushed_out detail=0.49000000000000005
+PASS [workpiece] released
+PASS [workpiece] dropped detail=-0.24
+PASS [workpiece] drop_increases
+PASS [cycles] five_pushes detail=[0.49, 0.49, 0.49, 0.49, 0.49]
+PASS [cycles] five_drops
+PASS [cycles] table_advances
+PASS [cycles] cycle_duration
+PASS [order] feed_first detail=['feed_enter', 'index', 'locate', 'approach', 'push', 'retract', 'idle', 'idle']
+PASS [order] index_then_locate detail=['feed_enter', 'index', 'locate', 'approach', 'push', 'retract', 'idle', 'idle']
+PASS [order] push_after_locate detail=['feed_enter', 'index', 'locate', 'approach', 'push', 'retract', 'idle', 'idle']
+PASS [order] retract_after_push detail=['feed_enter', 'index', 'locate', 'approach', 'push', 'retract', 'idle', 'idle']
+PASS [guard] reject_cycle_-1.0
+PASS [guard] reject_cycle_0.0
+PASS [guard] reject_station_outside
+PASS [guard] reject_negative_time
+PASS [guard] spec_center
+PASS [guard] cam_phase_match
+SUMMARY: 44 PASS, 0 FAIL

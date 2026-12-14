@@ -1,0 +1,321 @@
+{
+  "experiment": "MechanicalIndexingAssembly01",
+  "groups": {
+    "table": "4-slot Geneva, -90 deg per cycle",
+    "cam": "345 law, low dwell 0-90, high dwell 150-210",
+    "pusher": "retract 0.318 m, reach 0.458 m"
+  },
+  "summary": {
+    "total": 44,
+    "pass": 44,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "group": "geometry",
+      "name": "geometry_issues",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "group": "phase",
+      "name": "phase_contiguous",
+      "pass": true,
+      "detail": []
+    },
+    {
+      "group": "phase",
+      "name": "phase_count",
+      "pass": true,
+      "detail": 7
+    },
+    {
+      "group": "phase",
+      "name": "index_before_push",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "phase",
+      "name": "phase_lookup",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geneva",
+      "name": "slots",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geneva",
+      "name": "index_angle",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geneva",
+      "name": "table_start",
+      "pass": true,
+      "detail": -0.0
+    },
+    {
+      "group": "geneva",
+      "name": "index_end",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geneva",
+      "name": "dwell_holds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geneva",
+      "name": "end_holds",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geneva",
+      "name": "next_cycle_continuous",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geneva",
+      "name": "five_cycles_table",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cam",
+      "name": "low_dwell_during_index",
+      "pass": true,
+      "detail": 0.0
+    },
+    {
+      "group": "cam",
+      "name": "high_dwell_constant",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cam",
+      "name": "high_dwell_at_lift",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cam",
+      "name": "rise_monotonic",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cam",
+      "name": "return_monotonic",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cam",
+      "name": "return_zero",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "pusher",
+      "name": "retracted_start",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "pusher",
+      "name": "extended_push",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "pusher",
+      "name": "retracted_end",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "pusher",
+      "name": "front_ahead_of_rod",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "pusher",
+      "name": "clear_of_station_at_index",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "workpiece",
+      "name": "enters_at_top",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "workpiece",
+      "name": "indexed_to_work",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "workpiece",
+      "name": "pushed_out",
+      "pass": true,
+      "detail": 0.49000000000000005
+    },
+    {
+      "group": "workpiece",
+      "name": "released",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "workpiece",
+      "name": "dropped",
+      "pass": true,
+      "detail": -0.24
+    },
+    {
+      "group": "workpiece",
+      "name": "drop_increases",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cycles",
+      "name": "five_pushes",
+      "pass": true,
+      "detail": [
+        0.49,
+        0.49,
+        0.49,
+        0.49,
+        0.49
+      ]
+    },
+    {
+      "group": "cycles",
+      "name": "five_drops",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cycles",
+      "name": "table_advances",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "cycles",
+      "name": "cycle_duration",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "order",
+      "name": "feed_first",
+      "pass": true,
+      "detail": [
+        "feed_enter",
+        "index",
+        "locate",
+        "approach",
+        "push",
+        "retract",
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "group": "order",
+      "name": "index_then_locate",
+      "pass": true,
+      "detail": [
+        "feed_enter",
+        "index",
+        "locate",
+        "approach",
+        "push",
+        "retract",
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "group": "order",
+      "name": "push_after_locate",
+      "pass": true,
+      "detail": [
+        "feed_enter",
+        "index",
+        "locate",
+        "approach",
+        "push",
+        "retract",
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "group": "order",
+      "name": "retract_after_push",
+      "pass": true,
+      "detail": [
+        "feed_enter",
+        "index",
+        "locate",
+        "approach",
+        "push",
+        "retract",
+        "idle",
+        "idle"
+      ]
+    },
+    {
+      "group": "guard",
+      "name": "reject_cycle_-1.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "reject_cycle_0.0",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "reject_station_outside",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "reject_negative_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "spec_center",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "cam_phase_match",
+      "pass": true,
+      "detail": null
+    }
+  ]
+}

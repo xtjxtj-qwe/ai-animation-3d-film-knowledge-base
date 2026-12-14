@@ -1,0 +1,91 @@
+{
+  "experiment": "MechanicalIndexingAssembly01",
+  "branch": "learning/mechanical-indexing-assembly-01",
+  "base_commit": "b359ecbb232d02f7a705fe76384963c63bd6fb1b",
+  "source_files": [
+    "reusable/indexing_assembly_geometry.py",
+    "reusable/indexing_assembly_motion.py",
+    "reusable/indexing_assembly_validation.py",
+    "reusable/phase_controller.py",
+    "examples/minimal_example.py",
+    "validation/run_indexing_tests.py",
+    "scripts/build_indexing.py",
+    "scripts/check_indexing.py"
+  ],
+  "geometry": {
+    "table_center_m": [0.220, 0.0],
+    "table_radius_m": 0.235,
+    "station_radius_m": 0.160,
+    "block_size_m": 0.050,
+    "load_angle_deg": 90.0,
+    "work_angle_deg": 0.0,
+    "pusher_retract_x_m": 0.318,
+    "cam_lift_m": 0.140,
+    "pusher_reach_m": 0.458,
+    "table_edge_m": 0.455,
+    "block_pushed_x_m": 0.490
+  },
+  "phase_table": {
+    "feed_enter": [0.0, 0.04],
+    "index": [0.04, 0.25],
+    "locate": [0.25, 0.28],
+    "approach": [0.28, 0.4167],
+    "push": [0.4167, 0.5833],
+    "retract": [0.5833, 0.75],
+    "idle": [0.75, 1.0]
+  },
+  "kinematics": {
+    "cycle_seconds": 3.0,
+    "geneva_slots": 4,
+    "index_deg": 90.0,
+    "five_cycle_table_deg": -450.0,
+    "cam_phases_deg": {"rise": [90, 150], "high": [150, 210], "return": [210, 270]},
+    "clearance_at_index_m": 0.030
+  },
+  "tests": {
+    "total": 44,
+    "pass": 44,
+    "fail": 0,
+    "groups": {"geneva": 8, "cam": 6, "workpiece": 6, "guard": 6, "pusher": 5, "phase": 4, "cycles": 4, "order": 4, "geometry": 1},
+    "results_json": "validation/indexing_assembly_validation_results.json",
+    "results_txt": "validation/indexing_assembly_test_results.txt"
+  },
+  "blender": {
+    "version": "4.5.10 LTS",
+    "engine": "BLENDER_WORKBENCH",
+    "resolution": [720, 720],
+    "fps": 24,
+    "frames": 192,
+    "duration_s": 8.0,
+    "visible_cycles": 2,
+    "readback_frames": [1, 10, 19, 36, 44, 60, 73, 109, 180],
+    "max_table_error_deg": 5.01e-6,
+    "max_pusher_error_m": 1.32e-8,
+    "max_block_error_m": 1.09e-8,
+    "blend": "blend/MechanicalIndexingAssembly01.blend",
+    "video": "renders/indexing_assembly_01.mp4",
+    "contact_sheet": "renders/indexing_contact_sheet.png",
+    "stills": [
+      "renders/stills/indexing_f001.png",
+      "renders/stills/indexing_f010.png",
+      "renders/stills/indexing_f019.png",
+      "renders/stills/indexing_f036.png",
+      "renders/stills/indexing_f044.png",
+      "renders/stills/indexing_f060.png",
+      "renders/stills/indexing_f073.png",
+      "renders/stills/indexing_f109.png",
+      "renders/stills/indexing_f180.png"
+    ]
+  },
+  "reuse": {
+    "imports": [
+      "experiments/MechanicalGenevaDrive01/reusable/geneva_geometry.py: GenevaSpec, build_geneva_wheel, build_lock_cam, build_crank_arm",
+      "experiments/MechanicalGenevaDrive01/reusable/geneva_motion.py: GenevaDrive",
+      "experiments/MechanicalCamFollower01/reusable/cam_motion.py: CamMotion, PhaseConfig"
+    ],
+    "not_used": [
+      "MechanicalGearPair01", "MechanicalRackPinion01", "MechanicalSliderCrank01",
+      "MechanicalDifferential01", "MechanicalToggleLinkage01"
+    ]
+  }
+}

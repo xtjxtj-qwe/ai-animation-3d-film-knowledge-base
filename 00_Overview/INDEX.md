@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-toggle-linkage-01`（第四阶段任务 4；任务 5 将基于本项提交建立）；任务 1–3 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-indexing-assembly-01`（第四阶段任务 5，已完成）；任务 1–4 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -1201,3 +1201,86 @@ state = drive.sample(0.08)
 3. A 组只到死点，B 组才允许 `+0.160 rad`；两者不可混用。
 4. 过中心是几何条件，不是自锁证明。
 5. 第五阶段可 import 本模块做推料/定位，不得复制改名。
+
+
+## 23. MechanicalIndexingAssembly01 · 机械间歇送料组合装置（第四阶段任务 5）
+
+### 23.1 核心结论
+
+- 主输入轴 3.0 s/圈，四槽外 Geneva 每周期分度 90°，五个周期累计 -450°。
+- 凸轮 3-4-5 升程：0–90° 低停程（覆盖分度），150–210° 高停程（覆盖推料），210–270° 回程。
+- 推料杆退回 0.318 m，最远 0.458 m；前缘 0.465 m，越过台面边缘 0.455 m，工件被推到 0.490 m 后落下。
+- 分度时推料头前缘 0.325 m 与工件左面 0.355 m 保持 0.030 m 间隙。
+- 样片 192 帧 / 8.0 s，两个完整循环。
+
+### 23.2 相位表
+
+| u | 阶段 | 台角 | 推料杆 |
+|---|---|---|---|
+| 0–0.04 | 工件进入 | 0→-14° | 0.318 |
+| 0.04–0.25 | 分度 | →-90° | 0.318 |
+| 0.25–0.28 | 停歇定位 | -90° | 0.318 |
+| 0.28–0.4167 | 接近 | -90° | →0.458 |
+| 0.4167–0.5833 | 推料 | -90° | 0.458 |
+| 0.5833–0.75 | 退回 | -90° | →0.318 |
+| 0.75–1.0 | 空闲 | -90° | 0.318 |
+
+### 23.3 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---|---|---|
+| `MECH-INDEX-K1` | [PRINCIPLES.md](../experiments/MechanicalIndexingAssembly01/knowledge/PRINCIPLES.md) | 组合原理、六阶段、硬约束 |
+| `MECH-INDEX-K2` | [GEOMETRY.md](../experiments/MechanicalIndexingAssembly01/knowledge/GEOMETRY.md) | 工作台、推料、行程、分层 |
+| `MECH-INDEX-K3` | [KINEMATICS.md](../experiments/MechanicalIndexingAssembly01/knowledge/KINEMATICS.md) | 台角、凸轮、工件、五周期 |
+| `MECH-INDEX-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalIndexingAssembly01/knowledge/IMPLEMENTATION_GUIDE.md) | 模块、复用路径、踩坑 |
+
+### 23.4 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|---|---|---|
+| [indexing_assembly_geometry.py](../experiments/MechanicalIndexingAssembly01/reusable/indexing_assembly_geometry.py) | `IndexingSpec`、工位、推料行程 | Geneva 几何 |
+| [indexing_assembly_motion.py](../experiments/MechanicalIndexingAssembly01/reusable/indexing_assembly_motion.py) | `IndexingAssemblyDrive`、台角、凸轮、工件 | Geneva/Cam 运动 |
+| [indexing_assembly_validation.py](../experiments/MechanicalIndexingAssembly01/reusable/indexing_assembly_validation.py) | 相位、五周期、几何、连续性 | 上述模块 |
+| [phase_controller.py](../experiments/MechanicalIndexingAssembly01/reusable/phase_controller.py) | 阶段表与无缝覆盖检查 | Python 标准库 |
+
+调用入口：
+
+```python
+from reusable import IndexingSpec, IndexingAssemblyDrive
+state = IndexingAssemblyDrive(IndexingSpec()).sample(1.6)
+```
+
+### 23.5 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalIndexingAssembly01/validation/VALIDATION_REPORT.md) | 44 项测试、相位、Blender 回读 |
+| [run_indexing_tests.py](../experiments/MechanicalIndexingAssembly01/validation/run_indexing_tests.py) | 可复现测试 |
+| [blender_readback.json](../experiments/MechanicalIndexingAssembly01/validation/blender_readback.json) | 9 帧回读 |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalIndexingAssembly01/validation/KNOWN_LIMITATIONS.md) | 接触、摩擦、分度重叠等边界 |
+
+### 23.6 复用关系
+
+| 旧模块 | 复用什么 |
+|---|---|
+| `MechanicalGenevaDrive01/reusable/geneva_geometry.py` | `GenevaSpec`、`build_geneva_wheel`、`build_lock_cam`、`build_crank_arm` |
+| `MechanicalGenevaDrive01/reusable/geneva_motion.py` | `GenevaDrive` |
+| `MechanicalCamFollower01/reusable/cam_motion.py` | `CamMotion`、`PhaseConfig` |
+
+明确未用：GearPair、RackPinion、SliderCrank、Differential、Toggle。原因是本装置不需要额外速比/齿条/曲柄滑块/差速/夹紧，硬塞会增加自由度。
+
+### 23.7 检索词
+
+- 间歇送料 / Indexing Feed
+- 分度工作台 / Indexing Table
+- 日内瓦 + 凸轮组合 / Geneva Cam Assembly
+- 相位控制 / Phase Control
+- 推料机构 / Pusher
+- 五周期验证 / Five-cycle Validation
+
+### 23.8 Agent 调用说明
+
+1. 先读 `MECH-INDEX-K1~K4` 和第 22 节 Geneva、凸轮条目。
+2. 分度窗口内推料杆必须为 0.318 m，不能只靠视觉判断。
+3. 推料行程必须越过 0.455 m 台面边缘，否则工件会被下一分度带回。
+4. 第五周期结束后停止，不自动合并 main。

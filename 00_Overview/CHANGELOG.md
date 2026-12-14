@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalIndexingAssembly01 · 间歇送料组合）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-INDEX-001`；复用 `MECH-GENEVA-001`、`MECH-CAM-001`；阶段综合任务
+- 知识来源：本轮 `MechanicalIndexingAssembly01` 相位控制、四槽 Geneva 台角、3-4-5 凸轮推料、192 帧样片与 9 帧回读
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/indexing_assembly_geometry.py`、`indexing_assembly_motion.py`、`indexing_assembly_validation.py`、`phase_controller.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_indexing_tests.py`、`indexing_assembly_validation_results.json`、`indexing_assembly_test_results.txt`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`blender_motion.json`、`blender_readback.json`、`source_metrics.json`。
+  - 新增 `scripts/build_indexing.py`、`scripts/check_indexing.py`、`blend/MechanicalIndexingAssembly01.blend`、720×720 / 24 fps / 192 帧 / 8.000 s MP4、6 帧接触表与 9 张静帧。
+  - 更新 `00_Overview/INDEX.md` 第 23 节、本 CHANGELOG、`GAPS.md`（新增 GAP-030）。
+- 验证方式：`44 PASS, 0 FAIL`；五周期台角 `-450°`；分度期推料杆保持 `0.318 m`；工件推出 `0.490 m` 并下落；Blender 回读台角误差 `5.01e-6°`、推料杆 `1.32e-8 m`、工件 `1.09e-8 m`；最小示例实际 `INDEXING_EXAMPLE_OK`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（刚性运动学与相位；无接触力、摩擦、节拍精度）
+- 分支：`learning/mechanical-indexing-assembly-01`；基线 `b359ecbb232d02f7a705fe76384963c63bd6fb1b`
+
+---
+
 ## 2026-12-14（MechanicalToggleLinkage01 · 肘节与过中心锁止）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-TOGGLE-001`；关联 `MECH-WITHWORTH-001`（对照，不复用代码）、`MECH-GENEVA-001`（后续组合）
