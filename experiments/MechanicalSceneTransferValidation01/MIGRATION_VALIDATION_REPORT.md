@@ -4,7 +4,7 @@
 
 - 分支：`learning/scene-transfer-validation-01`（基于 `d5d8f75815449a3f5b6bd3335648dc161917151c`）
 - 实验目录：`experiments/MechanicalSceneTransferValidation01/`
-- 新机器：**机械往复搬运—定位—夹紧单元**（Whitworth 急回滑座 + 12/36 齿轮副 + 肘节夹紧）
+- 新机器：**机械往复搬运—定位—夹紧单元**（Whitworth 急回滑座 + 12/24 齿轮副（减速 2:1、外啮合反向、运动学 −0.5）+ 肘节夹紧）
 - 本阶段功能提交 SHA：`8acdf9c61dc612f1b0590d1029d33ecc9f608ccd`（已推送 `origin/learning/scene-transfer-validation-01`）
 - SHA 回填说明：本报告在功能提交**之后**才写入该 SHA，因此回填本身是紧随其后的第二个提交；分支 HEAD 为回填提交，功能内容全部在 `8acdf9c` 中。未合并 main，未开启第八阶段。
 
@@ -16,7 +16,7 @@
 
 | 资产 | 用途 | 证据 |
 |---|---|---|
-| `MECH-GPR-001` | 12/36 外啮合直齿轮副，减速 2:1 且反转 | 注册表 `rotation_reduction`，adapter `gear_pair` 为第六阶段原文件 |
+| `MECH-GPR-001` | 主动 12 齿 / 从动 24 齿外啮合直齿轮副，减速 2:1 且反转，运动学比值 −0.5 | 注册表 `rotation_reduction`，adapter `gear_pair` 为第六阶段原文件 |
 | `MECH-WQR-001` | Whitworth 急回机构，把转动变成慢去快回的 120.1 mm 往复 | 几何/运动学来自 `experiments/MechanicalWhitworthQuickReturn01/reusable/`，**没有复制公式** |
 | `MECH-TGL-001` | 肘节过中心夹紧，3.41 mm 行程 | adapter `toggle` 为第六阶段原文件 |
 
@@ -85,8 +85,8 @@ scene_validator.py schema_check.py     build_scene.py      check_scene.py(参照
 | 资产重扫 fingerprint | `0e5a77360f11c49c` | `0e5a77360f11c49c`（同一注册表） |
 | 机构数 / 类型数 | 4 / 5 | 3 / 5（不同组合） |
 | 三级校验器 | spec 5/5、plan 18/18、runtime 9/9 | spec 5/5、plan 20/23（3 SKIPPED，0 FAIL）、runtime 6/6 |
-| 测试套件 | TOTAL 55：PASS 54 / FAIL 0 / KNOWN 1 | **TOTAL 44：PASS 44 / FAIL 0**（A–E + D 组回读，见 `test_results.txt`） |
-| Blender 回读 | 192 帧 × 16 对象，12 PASS | 216 帧 × 20 对象，13 PASS / 0 FAIL |
+| 测试套件 | TOTAL 55：PASS 54 / FAIL 0 / KNOWN 1 | **TOTAL 45：PASS 45 / FAIL 0**（原 44 项全部复核 PASS + 新增 D14；见 `test_results.txt`） |
+| Blender 回读 | 192 帧 × 16 对象，12 PASS | 216 帧 × 21 对象，14 PASS / 0 FAIL（plan 覆盖 21/21） |
 | 最大位置偏差 | — | 0.001 mm |
 | 渲染 | 8 s / 192 帧主镜头 + 特写 PIP | 9 s / 216 帧主镜头 + 特写 PIP |
 | 未满足需求 | GAP-036 等已知干扰 | `workpiece_locating` 记 `UNMET_REQUIREMENT`（P1） |
@@ -94,22 +94,24 @@ scene_validator.py schema_check.py     build_scene.py      check_scene.py(参照
 
 ## D. 真实验证（重新打开 `.blend` 读 `matrix_world`）
 
-不是查看生成脚本的返回值，而是用 Blender 后台**重新打开保存的 `.blend`**，逐帧读取 20 个动画对象的 `matrix_world`，共 **216 帧（9 s @ 24 fps）**、覆盖 **3 个完整周期**：
+不是查看生成脚本的返回值，而是用 Blender 后台**重新打开保存的 `.blend`**，逐帧读取 **全部 21 个动画对象**的 `matrix_world`（plan 声明 21 个、清单覆盖 21 个），共 **216 帧（9 s @ 24 fps）**、覆盖 **3 个完整周期**：
 
 - 与运行时位姿最大偏差：**0.001 mm / 0.00004°**；
 - 滑座行程 **120.09 mm**，去程 1.500 s、回程 1.000 s，实测快回比 0.6667（理论 0.6751，差值为 1 帧量化）；
 - 工件跟随推头 34 帧误差 **0.0000 mm**，到达工作位 **0.1067 m**；
 - 夹紧压头行程 **3.41 mm**；夹紧期间工件位移 **0.000000 mm**，滑座同时后退 **20.62 mm**——夹钳确实在保持工件，不是滑座带着走；
 - 事件顺序：frame 36 夹紧 → 43 松开 → 46 卸料；
-- 工件 x 在 216 帧内 **0 次倒退**；相隔一个周期的位姿差 **0.0000 mm**；20/20 对象都在运动；
-- 13 项检查 **13 PASS / 0 FAIL**，明细见 `validation/blender_readback.json` 与 `VALIDATION_REPORT.md`。
+- 工件 x 在 216 帧内 **0 次倒退**；相隔一个周期的位姿差 **0.0000 mm**；**21/21** 对象都在运动；
+- 齿轮主动 **12 齿 / 从动 24 齿**、减速 2:1、外啮合反向，实测比值 **−0.5000 = −12/24**；
+- `clamp_yoke`（第一次回读遗漏的对象）z 0.0581..0.0615 m、行程 **3.41 mm**，与 `clamp_pad` 的最大相对平移 **0.0000 mm**、z 相位差 **0.0000 mm**，闭合帧集合一致（8/8），证实其随压脚真实升降；
+- **14 项检查 14 PASS / 0 FAIL**，明细见 `validation/blender_readback.json` 与 `VALIDATION_REPORT.md`。
 
 命令与输出摘要：
 
 ```bash
 cd experiments/MechanicalSceneTransferValidation01
 python validation/run_transfer_tests.py --with-readback
-# TOTAL 44: PASS 44 / FAIL 0
+# TOTAL 45: PASS 45 / FAIL 0  (原 44 项复核全 PASS，新增 D14_CLAMP_YOKE_TRACKS_PAD)
 python scripts/validate_transfer_scene.py
 # spec 5/5 ; plan 20/23 (3 SKIPPED, 0 FAIL) ; runtime 6/6 ; graph issues=none
 cd ../.. && cd experiments/MechanicalSceneAutoAssembly01 && python validation/run_scene_tests.py

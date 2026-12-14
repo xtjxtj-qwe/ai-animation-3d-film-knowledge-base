@@ -22,7 +22,7 @@
 | 功能 | 能力过滤 | 候选（资产 ID） | 选中 | 分工 |
 |---|---|---|---|---|
 | F1 `continuous_motor_input` | 内置运动源 | —（不查库） | `motor` | 提供连续转角，9 s 内 48 rpm |
-| F2 `speed_reduction` | `rotation_reduction` | 6：`MECH-BLT-001`、`MECH-BVL-001`、`MECH-CHN-001`、`MECH-GPR-001`、`MECH-PLG-001`、`MECH-WRM-001` | `MECH-GPR-001` | 12/36 外啮合直齿轮副，减速 2:1、转向反转 |
+| F2 `speed_reduction` | `rotation_reduction` | 6：`MECH-BLT-001`、`MECH-BVL-001`、`MECH-CHN-001`、`MECH-GPR-001`、`MECH-PLG-001`、`MECH-WRM-001` | `MECH-GPR-001` | 主动 12 齿 / 从动 24 齿外啮合直齿轮副，减速 2:1、转向反转，运动学比值 −0.5 |
 | F3 `reciprocating_transfer` | `quick_return` | 1：`MECH-WQR-001` | `MECH-WQR-001` | Whitworth 急回，把连续转动变成慢去快回的滑座往复 |
 | F4 `clamping` | `clamping` | 1：`MECH-TGL-001` | `MECH-TGL-001` | 肘节过中心夹紧，3.41 mm 夹紧行程 |
 | F5 `workpiece_locating` | `positioning` | **0** | 无 → GAP | 知识库没有独立定位/夹具类资产 |

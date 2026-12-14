@@ -14,6 +14,11 @@ from those numbers:
     D09 clamp actuates       -> pad z span and pad-to-block gap
     D10 event order          -> clamp close < clamp open < ejection, per cycle
     D13 no backtrack         -> workpiece x is monotone non-decreasing
+    D14 clamp yoke           -> yoke really translates and tracks clamp_pad exactly
+
+Every animated object declared by the plan must appear in KEY_OBJECTS.  An object
+left out of the readback is *not* VERIFIED, so the list is checked against the
+plan's animated objects before the frames are read.
 
 Run with::
 
@@ -48,7 +53,7 @@ KEY_OBJECTS = [
     "motor_shaft", "driver_gear", "driven_gear", "reduced_shaft",
     "wq_crank_disc", "wq_crank_pin", "wq_lever", "wq_link", "wq_slider_pin",
     "carriage_body", "carriage_head", "clamp_cam",
-    "clamp_pad", "clamp_link_in", "clamp_link_out", "clamp_pin",
+    "clamp_pad", "clamp_link_in", "clamp_link_out", "clamp_pin", "clamp_yoke",
     "workpiece_0", "workpiece_1", "workpiece_2", "workpiece_3",
 ]
 POS_TOL = 5e-4      # 0.5 mm
@@ -106,6 +111,11 @@ def main():
     names = [o.name for o in bpy.data.objects if o.type == "MESH"]
     missing = [n for n in KEY_OBJECTS if n not in names]
     animated = [n for n in names if n in KEY_OBJECTS or n.startswith("workpiece_")]
+    # Coverage is a check, not a documentation claim: every object the plan marks
+    # animated must be in the per-frame record.  clamp_yoke was omitted once and
+    # was therefore *not* verified, even though the scene was correct.
+    plan_animated = [o["name"] for o in plan["objects"] if o.get("animated")]
+    uncovered = [n for n in plan_animated if n not in animated]
 
     records = []
     for frame in range(frame_start, frame_end + 1):
@@ -146,10 +156,13 @@ def main():
                        if name in row["objects"]])
 
     checks = []
-    checks.append(check("D01_READBACK_FRAMES", len(records) >= 96,
+    checks.append(check("D01_READBACK_FRAMES", len(records) >= 96 and not uncovered,
                         f"{len(records)} frames read back via matrix_world "
-                        f"({frame_start}..{frame_end} @ {fps} fps, {len(animated)} objects each)",
-                        {"frames": len(records), "objects": len(animated), "missing": missing}))
+                        f"({frame_start}..{frame_end} @ {fps} fps, {len(animated)} objects each; "
+                        f"plan coverage {len(plan_animated) - len(uncovered)}/{len(plan_animated)})",
+                        {"frames": len(records), "objects": len(animated),
+                         "plan_animated": len(plan_animated), "missing": missing,
+                         "uncovered": uncovered}))
 
     checks.append(check("D02_MATCHES_RUNTIME",
                         max_pos <= POS_TOL and max_rot <= QUAT_TOL and not missing,
@@ -290,7 +303,7 @@ def main():
         j = i + period_frames
         if j >= len(records):
             break
-        for name in ("carriage_body", "clamp_pad", "wq_lever"):
+        for name in ("carriage_body", "clamp_pad", "clamp_yoke", "wq_lever"):
             d = math.dist(row["objects"][name][0:3], records[j]["objects"][name][0:3])
             if d > rep_err:
                 rep_err, rep_at = d, (row["frame"], name)
@@ -308,6 +321,40 @@ def main():
     checks.append(check("D13_NO_FROZEN_OBJECT", not frozen,
                         f"{len(animated) - len(frozen)}/{len(animated)} animated objects change "
                         f"pose; frozen: {frozen or 'none'}"))
+
+    # --- clamp_yoke: omitted by the first readback, so it was unverified ------
+    # Both the pad and the yoke bind to toggle.pad; the yoke is a different mesh
+    # (it carries the linkage across the depth gap), so a plausible-looking render
+    # is not evidence.  Read both from the file and compare their translations.
+    pad_xyz = [[series("clamp_pad", axis)[i] for i in range(len(records))] for axis in range(3)]
+    yoke_xyz = [[series("clamp_yoke", axis)[i] for i in range(len(records))] for axis in range(3)]
+    yoke_spans = [max(v) - min(v) for v in yoke_xyz]
+    pad_spans = [max(v) - min(v) for v in pad_xyz]
+    relative = max(math.dist([pad_xyz[a][i] for a in range(3)],
+                             [yoke_xyz[a][i] for a in range(3)])
+                   for i in range(len(records)))
+    phase_err = max(abs((yoke_xyz[2][i] - yoke_xyz[2][0])
+                        - (pad_xyz[2][i] - pad_xyz[2][0]))
+                    for i in range(len(records)))
+    yoke_closed = [i for i in range(period_frames)
+                   if yoke_xyz[2][i] - block_top < 5e-4]
+    yoke_ok = (yoke_spans[2] >= 3.0e-3
+               and abs(yoke_spans[2] - pad_spans[2]) < 1e-6
+               and relative < 1e-6 and phase_err < 1e-6
+               and yoke_closed == closed_cycle0 and len(closed_cycle0) >= 3)
+    checks.append(check("D14_CLAMP_YOKE_TRACKS_PAD", yoke_ok,
+                        f"clamp_yoke really moves: z {min(yoke_xyz[2]):.4f} .. "
+                        f"{max(yoke_xyz[2]):.4f} m ({yoke_spans[2] * 1000:.2f} mm), "
+                        f"pad z span {pad_spans[2] * 1000:.2f} mm; max relative translation "
+                        f"{relative * 1000:.4f} mm, z-phase error {phase_err * 1000:.4f} mm; "
+                        f"closed frames agree {len(yoke_closed)}/{len(closed_cycle0)} in cycle 0"
+                        if yoke_closed else
+                        f"clamp_yoke moved {yoke_spans[2] * 1000:.2f} mm but no closed frame found",
+                        {"z_travel_mm": dec(yoke_spans[2] * 1000, 3),
+                         "pad_z_travel_mm": dec(pad_spans[2] * 1000, 3),
+                         "max_relative_translation_m": dec(relative, 9),
+                         "yoke_closed_frames": len(yoke_closed),
+                         "pad_closed_frames": len(closed_cycle0)}))
 
     payload = {
         "stage": "MechanicalSceneTransferValidation01",

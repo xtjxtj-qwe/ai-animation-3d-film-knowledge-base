@@ -34,6 +34,7 @@ from scene_controller import SceneController  # noqa: E402
 from scene_planner import load_spec, plan_scene  # noqa: E402
 from scene_validator import validate_spec  # noqa: E402
 from schema_check import check_file  # noqa: E402
+import scene_planner as planner_module  # noqa: E402
 
 SPEC = STAGE / "scenes" / "reciprocating_transfer_clamp_unit.json"
 SCHEMA = STAGE.parent / "MechanicalSceneAutoAssembly01" / "reusable" / "scene_spec.schema.json"
@@ -126,9 +127,20 @@ def group_b(registry, spec, plan) -> None:
           f"scene_validator.validate_spec: {len(spec_report['checks'])} checks, "
           f"{len(spec_report['errors'])} errors")
 
-    check("B03_PROFILE", plan.get("scene_profile") == "reciprocating_transfer_clamp",
-          f"scene profile {plan.get('scene_profile')!r} laid out parameters, phase windows, "
-          f"objects and cameras; the planner itself is unchanged")
+    # Be precise about what was reused: the *planning flow* is still stage 06's,
+    # but scene_planner.py WAS extended (SceneProfile / register_scene_profile)
+    # and this scene is attached through that extension.  Saying "the planner
+    # itself is unchanged" was wrong and contradicted the actual diff.
+    extended = (hasattr(planner_module, "SceneProfile")
+                and hasattr(planner_module, "register_scene_profile"))
+    registered = plan.get("scene_profile") in planner_module.SCENE_PROFILES
+    check("B03_PROFILE", plan.get("scene_profile") == "reciprocating_transfer_clamp"
+          and extended and registered,
+          f"scene profile {plan.get('scene_profile')!r} supplies parameters, phase windows, "
+          f"objects and cameras; planning still runs in stage-06 "
+          f"reusable/scene_planner.py, which received backward-compatible extensions "
+          f"(SceneProfile + register_scene_profile, registered={registered}); no second "
+          f"framework was copied; stage-06 scene regression: 55 checks, PASS 54 / FAIL 0 / KNOWN 1")
 
     mech = [s for s in plan["selections"] if s["asset_id"]]
     check("B04_THREE_MECHANISMS", len(mech) == 3,

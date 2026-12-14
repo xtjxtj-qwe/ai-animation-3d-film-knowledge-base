@@ -1857,7 +1857,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ## 30. MechanicalSceneTransferValidation01 · 机械场景迁移与自动构建能力验证（第七阶段）
 
-第七阶段回答第六阶段留下的问题：**换一台完全不同的机器，这套框架还能不能用？** 新机器是「机械往复搬运—定位—夹紧单元」——电机（48 rpm）→ 12/36 直齿轮副（2:1 反向）→ Whitworth 急回滑座（行程 120.1 mm，慢去 1.500 s / 快回 1.000 s）→ 工件单侧推动到工作位 → 肘节夹紧（3.41 mm）→ 滑座先退回、工件由夹钳保持 → 松开卸料 → 料仓塌落，9 s / 3 个完整周期 / 216 帧逐帧回读。
+第七阶段回答第六阶段留下的问题：**换一台完全不同的机器，这套框架还能不能用？** 新机器是「机械往复搬运—定位—夹紧单元」——电机（48 rpm）→ 主动 12 齿 / 从动 24 齿直齿轮副（减速 2:1、外啮合反向、运动学 −0.5）→ Whitworth 急回滑座（行程 120.1 mm，慢去 1.500 s / 快回 1.000 s）→ 工件单侧推动到工作位 → 肘节夹紧（3.41 mm）→ 滑座先退回、工件由夹钳保持 → 松开卸料 → 料仓塌落，9 s / 3 个完整周期 / 216 帧逐帧回读。
 
 与第六阶段的区别不是参数而是**机构与拓扑**：日内瓦间歇分度 + 凸轮推料 + 圆台 4 工位流转，换成了 Whitworth 急回 + 直线推料 + 料仓/出 rails 流转；三种机构分别由 `MECH-GPR-001`、`MECH-WQR-001`、`MECH-TGL-001` 承担，全部经知识库能力检索选出（`positioning` 无候选 → GAP，不伪造）。
 
@@ -1867,7 +1867,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **复用有边界**：复用的是 8 个 reusable 模块 + schema + `build_scene.py`；新写的是 1 个 Whitworth adapter（调用已有几何/运动学，不复制公式）、1 个工件模型（只消费机制通道）与 1 份场景 profile，没有第二套框架。
 - **六级扩展点向后兼容**：`register_adapter` / `register_requirements` / `register_scene_profile` / `register_workpiece_model` / profile 驱动的 timeline+synthesise+camera+validation_items+scene_gaps / `--bootstrap`；第六阶段不指定 profile 走原分支，回归 `TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1`，F 组 9/9。
 - **校验器的问题被如实记录**：`validate_plan` 的三条送料机专用相位规则在本机器标 SKIPPED（不是 PASS、也不是 FAIL），本机器的 5 条排序规则由 `timeline.phase_invariants` 数据驱动并全部 PASS。
-- **真回读而非复述**：重开 `.blend` 读 216 帧 × 20 对象，13 项检查全 PASS；夹紧期间工件位移 0.000000 mm 而滑座后退 20.62 mm，证明是夹钳在保持而不是滑座拖着走。
+- **真回读而非复述**：重开 `.blend` 读 216 帧 × **21 个动画对象**（plan 覆盖 21/21），14 项检查全 PASS；夹紧期间工件位移 0.000000 mm 而滑座后退 20.62 mm，证明是夹钳在保持而不是滑座拖着走。第一次回读漏掉的 `clamp_yoke` 已补齐：z 行程 3.41 mm、与压脚相对位移 0.0000 mm，D01 现断言不得再漏对象。
 
 ### 30.2 入口与交付
 
@@ -1878,7 +1878,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 | [VALIDATION_REPORT.md](../experiments/MechanicalSceneTransferValidation01/VALIDATION_REPORT.md) | 两类验证器区分、数字、复现命令 |
 | [KNOWN_LIMITATIONS.md](../experiments/MechanicalSceneTransferValidation01/KNOWN_LIMITATIONS.md) | 16 条未证明事项 |
 | [MECHANICAL_SCENE_MIGRATION_GUIDE.md](./MECHANICAL_SCENE_MIGRATION_GUIDE.md) | 可复制的最小迁移示例（下一台机器照此做） |
-| [blender_readback.json](../experiments/MechanicalSceneTransferValidation01/validation/blender_readback.json) | 216 帧 × 20 对象回读，13 PASS / 0 FAIL |
+| [blender_readback.json](../experiments/MechanicalSceneTransferValidation01/validation/blender_readback.json) | 216 帧 × 21 对象回读，14 PASS / 0 FAIL（含 clamp_yoke） |
 | [assembly_validation.json](../experiments/MechanicalSceneTransferValidation01/validation/assembly_validation.json) | spec 5/5、plan 20/23（3 SKIPPED）、runtime 6/6 |
 | [asset_discovery_results.json](../experiments/MechanicalSceneTransferValidation01/validation/asset_discovery_results.json) | 24 资产重扫、5 功能、`workpiece_locating` 0 候选 |
 | [scene_plan.json](../experiments/MechanicalSceneTransferValidation01/validation/scene_plan.json) | 3 机构 / 6 连线 / 21 动画对象 / 20 静态 / 15 GAP |

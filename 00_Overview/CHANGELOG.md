@@ -17,6 +17,21 @@
 
 ---
 
+## 2026-12-14（MechanicalSceneTransferValidation01 · 文档与 Blender 回读证据一致性修正）
+- 变更类型：修改（只改文档、回读脚本与证据产物；不改机构、不重建场景、不重渲染）
+- 涉及条目：第七阶段实验资产；`scene_planner.py` 的既有扩展记录（不新增框架改动）
+- 知识来源：`transfer_profile.py` 生成的 `scene_plan.json` 齿轮参数（主动 12 齿 / 从动 24 齿 / 2:1 / −0.5）与重新打开 `.blend` 的 `matrix_world` 回读
+- 变更内容：
+  - 把 4 份报告及 INDEX §30 中误写的"12/36 齿轮副"改为"主动 12 齿 / 从动 24 齿，减速 2:1、外啮合反向、运动学比值 −0.5"；第六阶段自身的 12/36 表述保持不变。
+  - `scripts/check_transfer_scene.py` 的 `KEY_OBJECTS` 补入 `clamp_yoke`，D01 增加"plan 声明的动画对象必须全部被逐帧读取"的覆盖断言，D12 周期重复检查也纳入该对象；新增 D14 检查其真实位移及与 `clamp_pad` 的逐帧关系。
+  - 重读现有 `.blend`：216 帧 × **21 对象**，14 PASS / 0 FAIL；测试套件 45/45（原 44 项复核全 PASS + D14）；测试文件中 B03 的"planner 本身未修改"改为准确描述（仍用第六阶段框架、`scene_planner.py` 已向后兼容扩展、经 SceneProfile 接入、第六阶段回归一致）。
+  - 同步更新 `blender_readback.json`、`test_results.txt` 与所有统计数字（20→21、13→14、44→45）。
+- 验证方式：`python validation/run_transfer_tests.py --with-readback` → TOTAL 45 PASS 45 / FAIL 0；`python scripts/validate_transfer_scene.py` → spec 5/5、plan 20/23（3 SKIPPED）、runtime 6/6；第六阶段 `python validation/run_scene_tests.py` → TOTAL 55 PASS 54 / FAIL 0 / KNOWN 1、F 9/9
+- 适用技术版本：Blender 4.5.10 LTS；未重新渲染，MP4 与接触表未改动
+- 实际项目验证：否（教学实验；分支 `learning/scene-transfer-validation-01` 未合并 main）
+
+---
+
 ## 2026-12-14（MechanicalSceneTransferValidation01 · 机械场景迁移与自动构建能力验证）
 - 变更类型：新增（第七阶段：新机器 + 框架向后兼容扩展；无领域条目状态升级，无 APPROXIMATION/UNVERIFIED 升级）
 - 涉及条目：实验资产 `MECH-SAA-001`（场景自动构建系统）的跨场景迁移验证；复用 `MECH-GPR-001`、`MECH-WQR-001`、`MECH-TGL-001`；新增 `GAP-041`，`GAP-040` 保持 OPEN
@@ -28,7 +43,7 @@
   - `scene_validator.validate_plan`：三条送料机专用相位规则在窗口缺失时标 SKIPPED（带理由），通用相位顺序检查改为机器无关，新增由 `timeline.phase_invariants` 驱动的 5 条规则求值。
   - `scene_planner._score`：对无 adapter 的资产扣 8 分，避免选到接不进图的减速候选；第六阶段选型不变。
   - 新增 `00_Overview/MECHANICAL_SCENE_MIGRATION_GUIDE.md`；`INDEX.md` 追加第 30 节；`GAPS.md` 更新 GAP-040 并新增 GAP-041。
-- 验证方式：资产重扫 fingerprint `0e5a77360f11c49c` 与归档一致；三级校验 spec 5/5、plan 20/23（3 SKIPPED / 0 FAIL）、runtime 6/6；Blender 回读 216 帧 × 20 对象 13 PASS / 0 FAIL（最大位置偏差 0.001 mm）；第六阶段回归 `TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1`、F 组 9/9；样片人工检视（往复、夹紧、卸料、料仓塌落可辨）
+- 验证方式：资产重扫 fingerprint `0e5a77360f11c49c` 与归档一致；三级校验 spec 5/5、plan 20/23（3 SKIPPED / 0 FAIL）、runtime 6/6；Blender 回读 216 帧 × 21 对象 14 PASS / 0 FAIL（最大位置偏差 0.001 mm；首次遗漏的 clamp_yoke 已补齐）；第六阶段回归 `TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1`、F 组 9/9；样片人工检视（往复、夹紧、卸料、料仓塌落可辨）
 - 适用技术版本：Blender 4.5.10 LTS（Workbench）、Python 3.13.14（媒体合成用 Python 3.11 + Pillow 12.0）、ffmpeg；不修改 main，不自动合并
 - 实际项目验证：否（教学实验；分支 `learning/scene-transfer-validation-01` 未合并 main，完成后等待审核）
 

@@ -13,7 +13,7 @@
 | 本阶段测试套件 | `validation/run_transfer_tests.py`（A–E） | 检索是否真的发生、机构分工、运动语义、产物是否齐备 | `validation/test_results.txt` |
 | Blender 回读 | `scripts/check_transfer_scene.py`（在 Blender 内跑） | 保存的 `.blend` 里逐帧 `matrix_world` 是否真的等于运行时算出的位姿 | `validation/blender_readback.json` |
 
-`assembly_validation.json` 里的 `runtime_validation` 和 D 组回读**不是同一件事**：前者在纯 Python 里采样运行时（192 点），后者把 `.blend` 重新打开读 216 帧 × 20 个对象。第六阶段曾因为把两者混为一谈产生过一次结果冲突，本阶段在文件里也保留了这段说明（`assembly_validation.json → note`）。
+`assembly_validation.json` 里的 `runtime_validation` 和 D 组回读**不是同一件事**：前者在纯 Python 里采样运行时（192 点），后者把 `.blend` 重新打开读 216 帧 × 21 个对象。第六阶段曾因为把两者混为一谈产生过一次结果冲突，本阶段在文件里也保留了这段说明（`assembly_validation.json → note`）。
 
 ## 2. 框架三级校验器的结果
 
@@ -38,21 +38,21 @@ python scripts/validate_transfer_scene.py
 
 | 量 | 运行时推导 | Blender 回读 | 结论 |
 |---|---|---|---|
-| 齿轮传动比 | −z₂/z₁ = −36/12 = −0.5000 | 主动 +2580.0° / 从动 −1290.0° → −0.5000 | 一致 |
+| 齿轮传动比 | 主动 12 齿 / 从动 24 齿，−z₁/z₂ = −12/24 = −0.5000（减速 2:1、外啮合反向） | 主动 +2580.0° / 从动 −1290.0° → −0.5000 | 一致 |
 | Whitworth 行程 | `drive.slider_stroke()` = 120.104 mm | 滑座 x −0.0601 .. +0.0600 → 120.09 mm | 一致（0.014 mm 为帧采样差） |
 | 快回比 | β = 17.458°，快回比 1.4813，回/去 = 0.675079 | 去程 1.500 s / 回程 1.000 s → 0.6667 | 帧量化为 1/24 s，两者相容 |
 | 运行位 / 取料位 | 由 WhitworthDrive 独立复算 `work_x` = 0.106713 m，与 plan 差 0.000 µm | 工件到达 x = 0.1067 m | 一致 |
 | 夹紧行程 | 3.407 mm（0.100 .. 3.507 mm） | 压头 z 0.0581 .. 0.0615 → 3.41 mm | 一致 |
 | 夹紧保持 | `clamp_hold` 内工件 x 位移 0 nm，滑座后退 14.28 mm | 夹紧期间工件位移 0.000000 mm（8 帧），滑座后退 20.62 mm | 一致：工件由夹钳而非滑座保持 |
-| 位姿一致 | 运行时逐帧位姿 | 216 帧 × 20 对象最大位置偏差 **0.001 mm**、最大角度偏差 **0.00004°** | 一致 |
+| 位姿一致 | 运行时逐帧位姿 | 216 帧 × 21 对象最大位置偏差 **0.001 mm**、最大角度偏差 **0.00004°** | 一致 |
 
 `clamp_hold` 内"滑座后退 14.28 mm（运行时 41 点采样）"与回读"20.62 mm（8 帧）"取样区间不同，二者都是同一性质的测量；文档保留两个数字，不挑好看的那个。
 
-## 4. Blender 回读：13 项全 PASS；全套件 44/44
+## 4. Blender 回读：14 项全 PASS；全套件 45/45
 
 ```bash
 python validation/run_transfer_tests.py --with-readback
-TOTAL 44: PASS 44 / FAIL 0     # A 7 + B 8 + C 10 + D 14 + E 5
+TOTAL 45: PASS 45 / FAIL 0     # A 7 + B 8 + C 10 + D 15 + E 5
 ```
 
 **含 D 组回读的完整套件零失败**；`validation/test_results.txt` 是这次运行的原始输出。
@@ -67,11 +67,11 @@ TOTAL 44: PASS 44 / FAIL 0     # A 7 + B 8 + C 10 + D 14 + E 5
   -P experiments/MechanicalSceneTransferValidation01/scripts/check_transfer_scene.py
 ```
 
-结果（`validation/blender_readback.json`，216 帧 @ 24 fps × 20 个动画对象）：
+结果（`validation/blender_readback.json`，216 帧 @ 24 fps × 21 个动画对象，plan 覆盖 21/21）：
 
 | 检查 | 结果 |
 |---|---|
-| D01_READBACK_FRAMES | 216 帧经 `matrix_world` 回读 |
+| D01_READBACK_FRAMES | 216 帧经 `matrix_world` 回读，21/21 计划对象均被读取 |
 | D02_MATCHES_RUNTIME | 最大位置偏差 0.001 mm、角度偏差 0.00004° |
 | D03_GEAR_RATIO | +2580.0° / −1290.0° = −0.5000 |
 | D04_RAM_STROKE | 120.09 mm（理论 120.1 mm） |
@@ -83,9 +83,12 @@ TOTAL 44: PASS 44 / FAIL 0     # A 7 + B 8 + C 10 + D 14 + E 5
 | D10_EVENT_ORDER | 夹紧 frame 36 → 松开 frame 43 → 卸料 frame 46 |
 | D11_NO_BACKTRACK | 216 帧内工件 x 0 次倒退 |
 | D12_CYCLE_REPEAT | 相隔一个周期的位姿差 0.0000 mm |
-| D13_NO_FROZEN_OBJECT | 20/20 动画对象都在动 |
+| D13_NO_FROZEN_OBJECT | 21/21 动画对象都在动 |
+| D14_CLAMP_YOKE_TRACKS_PAD | `clamp_yoke` z 0.0581..0.0615 m（3.41 mm），与 `clamp_pad` 相对位移 0.0000 mm，闭合帧 8/8 一致 |
 
-**16 帧 ≥ 96 帧要求，且 3 个完整周期 > 2 个周期要求。**
+**216 帧 ≥ 96 帧要求，且 3 个完整周期 > 2 个周期要求。**
+
+`clamp_yoke` 第一次回读被 `KEY_OBJECTS` 漏掉，因此当时它**未被验证**（只报了 20 个对象 / 13 项）。本次把该对象补入清单、逐帧重读现有 `.blend`：它确实以 3.41 mm 行程随压脚升降，与压脚平移逐帧一致，闭合帧集合相同，且两个对象相隔一个周期的位姿差均为 0.0000 mm（D12）。该结论来自 `matrix_world`，不是从"绑定同一通道"推测出来的。
 
 事件时刻表由 phase window 边界产生（见 `validation/event_timetable.md`），夹紧通道实际达到 ≤0.5 mm 的帧比窗口结束早约 2 帧；这是窗口边界与凸轮曲线的定义差，不是"没夹紧就开始回程"——D09 已直接证明夹紧期间工件不动。
 

@@ -13,7 +13,7 @@ PASS A06_LOCATING_GAP_RECORDED    [VERIFIED     ] capability positioning has 0 c
 PASS A07_LEVELS                   [DERIVED      ] every candidate is DERIVED (rigid-body kinematics); nothing is claimed VERIFIED at the asset level
 PASS B01_SCHEMA                   [VERIFIED     ] scene_spec.schema.json: 0 errors
 PASS B02_VALIDATE_SPEC            [VERIFIED     ] scene_validator.validate_spec: 5 checks, 0 errors
-PASS B03_PROFILE                  [VERIFIED     ] scene profile 'reciprocating_transfer_clamp' laid out parameters, phase windows, objects and cameras; the planner itself is unchanged
+PASS B03_PROFILE                  [VERIFIED     ] scene profile 'reciprocating_transfer_clamp' supplies parameters, phase windows, objects and cameras; planning still runs in stage-06 reusable/scene_planner.py, which received backward-compatible extensions (SceneProfile + register_scene_profile, registered=True); no second framework was copied; stage-06 scene regression: 55 checks, PASS 54 / FAIL 0 / KNOWN 1
 PASS B04_THREE_MECHANISMS         [VERIFIED     ] 3 mechanisms with distinct roles: MECH-GPR-001(gear_pair), MECH-WQR-001(carriage), MECH-TGL-001(toggle)
 PASS B05_CONNECTIONS_TYPED        [VERIFIED     ] 6 typed connections over 5 node pairs; depths: carriage->carriage_transfer, gear_pair->carriage, gear_pair->toggle, motor->gear_pair, toggle->carriage_transfer
 PASS B06_WORK_X_DERIVED           [VERIFIED     ] work position re-derived from WhitworthDrive: 0.106713 m vs planned 0.106713 m (difference 0.000 um)
@@ -29,7 +29,7 @@ PASS C07_BLOCK_STOPS_AT_WORK_X    [VERIFIED     ] carried block never passes the
 PASS C08_CLAMP_STROKE             [VERIFIED     ] toggle gap 0.100..3.507 mm, closed for 63 of 481 samples (1.484..1.807 s in cycle 0)
 PASS C09_HOLD_VS_RAM              [VERIFIED     ] during clamp_hold the block x is constant (span 0.000 nm) while the ram retracts 14.28 mm
 PASS C10_EVENT_ORDER              [VERIFIED     ] 29 events over 9.0 s, 3 transfer starts; order clamp_close -> clamp_open -> release holds every cycle
-PASS D01_READBACK_FRAMES          [VERIFIED     ] 216 frames read back via matrix_world (1..216 @ 24 fps, 20 objects each)
+PASS D01_READBACK_FRAMES          [VERIFIED     ] 216 frames read back via matrix_world (1..216 @ 24 fps, 21 objects each; plan coverage 21/21)
 PASS D02_MATCHES_RUNTIME          [VERIFIED     ] max |dpos| = 0.001 mm, max dquat = 0.000 deg against the runtime that authored the keys (worst (2, 'wq_crank_pin'))
 PASS D03_GEAR_RATIO               [VERIFIED     ] driver +2580.0 deg, driven -1290.0 deg, ratio -0.5000 (expected -0.5000 = -z1/z2)
 PASS D04_RAM_STROKE               [VERIFIED     ] carriage travelled 120.09 mm (x -0.0601 .. 0.0600); Whitworth stroke 120.1 mm
@@ -41,19 +41,20 @@ PASS D09_HOLDS_WHILE_RAM_RETURNS  [VERIFIED     ] while clamped the block moved 
 PASS D10_EVENT_ORDER              [VERIFIED     ] clamp closes at frame 36, opens at 43, block starts leaving the work position at frame 46 (t = 1.917 s)
 PASS D11_NO_BACKTRACK             [VERIFIED     ] block x is monotone non-decreasing over 216 frames (0 pull-backs)
 PASS D12_CYCLE_REPEAT             [VERIFIED     ] poses one cycle (2.50 s) apart agree within 0.0000 mm (worst None)
-PASS D13_NO_FROZEN_OBJECT         [VERIFIED     ] 20/20 animated objects change pose; frozen: none
-PASS D99_READBACK_SUMMARY         [VERIFIED     ] 13 PASS / 0 FAIL over 216 frames x 20 objects (max deviation 0.0010 mm)
+PASS D13_NO_FROZEN_OBJECT         [VERIFIED     ] 21/21 animated objects change pose; frozen: none
+PASS D14_CLAMP_YOKE_TRACKS_PAD    [VERIFIED     ] clamp_yoke really moves: z 0.0581 .. 0.0615 m (3.41 mm), pad z span 3.41 mm; max relative translation 0.0000 mm, z-phase error 0.0000 mm; closed frames agree 8/8 in cycle 0
+PASS D99_READBACK_SUMMARY         [VERIFIED     ] 14 PASS / 0 FAIL over 216 frames x 21 objects (max deviation 0.0010 mm)
 PASS E01_BLEND                    [VERIFIED     ] MechanicalSceneTransferValidation01.blend: 4136 kB
 PASS E02_RENDERS                  [VERIFIED     ] 216 main frames at 1280x720 (216 planned)
 PASS E03_VIDEO                    [VERIFIED     ] MechanicalSceneTransferValidation01_9s.mp4: 523 kB
 PASS E04_REPORTS                  [VERIFIED     ] 4/4 reports present
 PASS E05_CONTACT_SHEET            [VERIFIED     ] contact_sheet.png: 427 kB
 
-TOTAL 44: PASS 44 / FAIL 0
+TOTAL 45: PASS 45 / FAIL 0
   A. knowledge base retrieval: PASS 7  FAIL 0
   B. spec and plan: PASS 8  FAIL 0
   C. graph and runtime: PASS 10  FAIL 0
-  D. Blender readback: PASS 14  FAIL 0
+  D. Blender readback: PASS 15  FAIL 0
   E. artifacts: PASS 5  FAIL 0
 
 evidence levels: VERIFIED = executed in this run (or read back from the .blend);
