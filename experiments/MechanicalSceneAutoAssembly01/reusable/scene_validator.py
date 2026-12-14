@@ -399,7 +399,9 @@ def validate_against_runtime(plan: dict, runtime, samples: int = 96) -> dict:
             if span > 0:
                 covered = max(0.0, min(1.0, (duration - clip_start) / span))
         expected = per_cycle * (full + covered)
-        angle_ok = (expected - per_cycle * 0.15) <= abs(total) <= (expected + per_cycle * 0.05)
+        lower = expected - per_cycle * 0.15
+        upper = expected + per_cycle * 0.05
+        angle_ok = lower <= abs(total) <= upper
 
         # 3) direction: the pose must be the mirror of the published planar
         #    channel (yaw == -theta), which pins the sign of the step
@@ -415,7 +417,7 @@ def validate_against_runtime(plan: dict, runtime, samples: int = 96) -> dict:
                              f"table turned {total:+.2f} deg in +Y yaw = {-total:+.2f} deg planar over "
                              f"{duration}s; {started} index window(s) start inside the take "
                              f"({full} complete, {clipped} clipped {covered * 100:.1f} %); "
-                             f"{exact_txt}; expected {expected:.2f} deg (+/- {per_cycle * 0.15:.1f})"))
+                             f"{exact_txt}; expected {expected:.2f} deg in [{lower:.1f}, {upper:.1f}]"))
         # dwell must be static: within a dwell the table angle may not creep
         deltas = [abs(_y_delta(angles[i], angles[i + 1])) for i in range(len(angles) - 1)]
         moving = sum(1 for d in deltas if d > 1e-5)
