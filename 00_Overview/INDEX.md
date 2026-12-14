@@ -702,3 +702,67 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 
 
 
+
+## 15. MechanicalScrewDrive01 — 丝杆螺母传动
+
+### 15.1 核心结论
+
+- 单头 `lead=p`；多头 `lead=starts*p`。A 组单头 `p=5 mm, lead=5 mm`；B 组 4 头 `p=4 mm, lead=16 mm`。
+- 理想运动学 `x=lead*θ/(2π)`，`v=lead*ω/(2π)`；每圈一个导程。
+- 丝杆固定/螺母移动与螺母固定/丝杆移动的相对位移相同，只是世界坐标中的运动对象不同。
+- 右旋正转向 `+X`；左旋正转向 `-X`。
+- 简化自锁指示 `tanλ<μ` 只作几何/摩擦提示；A 组 `λ≈4.94°`、B 组 `λ≈10.38°`。真实自锁还取决于牙型、材料、润滑、载荷与刚度。
+- B 组样片：720×720、24 fps、96 帧、4.000 s；2 圈，螺母行程 `0.032 m`，采样帧位置误差最大 `1.79e-9 m`。
+
+### 15.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-SCREW-K1` | [SCREW_PRINCIPLES.md](../experiments/MechanicalScrewDrive01/knowledge/SCREW_PRINCIPLES.md) | 螺距/导程/头数、两种安装、旋向、自锁/背隙/摩擦边界 |
+| `MECH-SCREW-K2` | [SCREW_GEOMETRY.md](../experiments/MechanicalScrewDrive01/knowledge/SCREW_GEOMETRY.md) | 螺旋线、梯形带扫掠、丝杆主体、螺母环、简化内螺纹、限制 |
+| `MECH-SCREW-K3` | [SCREW_KINEMATICS.md](../experiments/MechanicalScrewDrive01/knowledge/SCREW_KINEMATICS.md) | 转角—位移、速度、两种安装、背隙、A/B 数值、Blender 实测 |
+
+### 15.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [screw_geometry.py](../experiments/MechanicalScrewDrive01/reusable/screw_geometry.py) | `ScrewSpec`、螺旋线、螺纹带、丝杆主体、螺母环、简化内螺纹、`build_screw_assembly` | Python 标准库 |
+| [screw_motion.py](../experiments/MechanicalScrewDrive01/reusable/screw_motion.py) | `ScrewDrive`、`ScrewState`、`rotation_to_linear`、`linear_speed` | Python 标准库 |
+| [screw_validation.py](../experiments/MechanicalScrewDrive01/reusable/screw_validation.py) | 导程、运动、网格边界、两种安装、背隙、简化自锁检查 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalScrewDrive01/examples/minimal_example.py) | B 组最小调用，实际 `SCREW_EXAMPLE_OK` | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalScrewDrive01/reusable/README.md) | 单位、调用、字段、边界 | — |
+
+### 15.4 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalScrewDrive01/validation/VALIDATION_REPORT.md) | 参数、97 项测试、几何/运动数据、错误修正、限制 |
+| [run_screw_tests.py](../experiments/MechanicalScrewDrive01/validation/run_screw_tests.py) | 可复现测试脚本 |
+| [screw_validation_results.json](../experiments/MechanicalScrewDrive01/validation/screw_validation_results.json) | 结构化测试结果 |
+| [screw_test_results.txt](../experiments/MechanicalScrewDrive01/validation/screw_test_results.txt) | `97 PASS, 0 FAIL` 实际记录 |
+| [blender_motion.json](../experiments/MechanicalScrewDrive01/validation/blender_motion.json) | 5 帧丝杆角度/螺母位置/理论对比 |
+| [source_metrics.json](../experiments/MechanicalScrewDrive01/validation/source_metrics.json) | 参数、测试、样片 SHA256、证据等级 |
+| [MechanicalScrewDrive01_B_4s.mp4](../experiments/MechanicalScrewDrive01/renders/MechanicalScrewDrive01_B_4s.mp4) | B 组 4 s 样片 |
+| [screw_B_contact_sheet.png](../experiments/MechanicalScrewDrive01/renders/screw_B_contact_sheet.png) | 5 帧接触表 |
+
+### 15.5 检索词
+
+- 丝杆 / 丝杠 / Lead Screw
+- 螺母 / Nut
+- 螺距 / Pitch
+- 导程 / Lead
+- 多头螺纹 / Multi-start Thread
+- 左旋 / 右旋 / Left-hand / Right-hand
+- 滚珠丝杆 / Ball Screw
+- 背隙 / Backlash
+- 自锁 / Self-locking
+- `lead=starts*p`
+- `x=lead*θ/(2π)`
+
+### 15.6 Agent 调用说明
+
+1. 先读本节与 `MECH-SCREW-K1/K2/K3`，确认“螺距”和“导程”没有混用。
+2. 几何/网格调用 `screw_geometry.py`；运动/方向/两种安装调用 `screw_motion.py`。
+3. 必须记录 `lead`、`starts`、`hand`、`mode`；不要只传 `pitch`。
+4. 自锁只能引用 `tanλ-μ` 作为简化指示，并明确材料、润滑、载荷未验证。
+5. 本实验只支持刚性理想螺旋副、简化梯形带；真实牙侧接触、效率、寿命、滚珠丝杆预压必须另做。

@@ -1,0 +1,62 @@
+{
+  "experiment": "MechanicalScrewDrive01",
+  "branch": "learning/mechanical-screw-drive-01",
+  "groups": {
+    "A": {
+      "pitch_m": 0.005,
+      "starts": 1,
+      "lead_m": 0.005,
+      "major_diameter_m": 0.02,
+      "length_m": 0.12,
+      "lead_angle_deg": 4.943622938865305,
+      "thread_vertices": [
+        4588
+      ],
+      "nut_vertices": 288
+    },
+    "B": {
+      "pitch_m": 0.004,
+      "starts": 4,
+      "lead_m": 0.016,
+      "major_diameter_m": 0.03,
+      "length_m": 0.16,
+      "lead_angle_deg": 10.381462992410018,
+      "thread_vertices": [
+        1920,
+        1872,
+        1824,
+        1776
+      ],
+      "nut_vertices": 288
+    }
+  },
+  "tests": {
+    "pass": 97,
+    "fail": 0
+  },
+  "evidence": {
+    "theory": "lead=starts*p; x=lead*theta/(2*pi); v=lead*omega/(2*pi)",
+    "code": "97 PASS, two groups, two mounting modes, backlash",
+    "blender": "B group 720x720, 24fps, 96 frames, 4.0 s; nut position residual <= 1.79e-9 m",
+    "engineering": "NONE"
+  },
+  "sample": {
+    "video": "renders/MechanicalScrewDrive01_B_4s.mp4",
+    "video_sha256": "94ebc227feba3d90ab25b6249e6fd47abc259054e76b966e755c809fa454b6b9",
+    "blend": "blend/MechanicalScrewDrive01_B.blend",
+    "blend_sha256": "8a34a09b50d65b7fb67f9b2672d8d295a62400a3686b6af97c678f4854894f97",
+    "resolution": [
+      720,
+      720
+    ],
+    "fps": 24,
+    "frames": 96,
+    "duration_s": 4.0
+  },
+  "limitations": [
+    "trapezoidal ribbon thread, not a standard manufacturing profile",
+    "clearance-biased nut thread, not conjugate contact",
+    "no friction, efficiency, wear, life, preload or self-locking test",
+    "Blender nut window is a visual cutaway"
+  ]
+}

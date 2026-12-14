@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalScrewDrive01 · 丝杆螺母传动）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-SCREW-001`；关联 `MECH-RACK-001` 的旋转—直线对照；不改其状态
+- 知识来源：本轮 `MechanicalScrewDrive01` 纯 Python 螺旋线/梯形带扫掠、理想旋转—直线运动学、Blender B 组 96 帧样片；标准丝杆/多头螺纹公式
+- 变更内容：
+  - 新增 `knowledge/SCREW_PRINCIPLES.md`、`SCREW_GEOMETRY.md`、`SCREW_KINEMATICS.md`。
+  - 新增 `reusable/screw_geometry.py`、`screw_motion.py`、`screw_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_screw_tests.py`、`screw_validation_results.json`、`screw_test_results.txt`、`VALIDATION_REPORT.md`、`blender_motion.json`、`source_metrics.json`、`make_contact_sheet.py`。
+  - 新增 `scripts/build_screw_drive.py`、`blend/MechanicalScrewDrive01_B.blend`、720×720 / 24 fps / 96 帧 / 4.000 s MP4、5 帧接触表。
+  - 更新 `00_Overview/INDEX.md` 第 15 节、本 CHANGELOG、`GAPS.md`（新增 GAP-022）。
+- 验证方式：`97 PASS, 0 FAIL`；A 组 `p=5 mm, lead=5 mm, λ=4.94°`；B 组 `p=4 mm, starts=4, lead=16 mm, λ=10.38°`；B 组样片 2 圈、螺母行程 `0.032 m`、采样帧位置误差最大 `1.79e-9 m`；最小示例实际 `SCREW_EXAMPLE_OK`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅刚体运动学/几何与 Blender 关键帧；真实接触/摩擦/效率/寿命/自锁未验证）
+- 分支：`learning/mechanical-screw-drive-01`
+
+---
+
 ## 2026-12-14（MechanicalChainPolygonRefine01 · 链多边形相位细化）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；不重渲染、不改历史实验）
 - 涉及条目：实验资产 `MECH-CHAIN-001` 的细化；关联 GAP-020、GAP-021；不改 30 条领域条目状态
