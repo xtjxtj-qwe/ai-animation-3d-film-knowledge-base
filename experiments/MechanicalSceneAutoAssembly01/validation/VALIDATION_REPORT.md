@@ -161,3 +161,61 @@ python scripts/make_media.py
 | `renders/MechanicalSceneAutoAssembly01_8s.mp4` | 8 s / 1280×720 / 24 fps / 右下特写画中画 |
 | `renders/contact_sheet.png` | 12 帧接触表 |
 | `renders/main_0001..0192.png`、`detail_0001..0192.png` | 原始帧 |
+
+## 11. 提交信息与文件清单
+
+| 项目 | 值 |
+|---|---|
+| 分支 | `learning/scene-auto-assembly-01` |
+| 基点 commit | `3af8bdda0efc2d7424ea1c967079d343b984a27c`（`learning/mechanical-drivetrain-assembly-01`） |
+| 构建提交 SHA | `d24c4ac1e4a773b44f9928570af281db1b7935be` |
+| 提交文件数 | 41 |
+| 是否合并 main | 否（等待评审） |
+
+文件清单（该提交新增/修改的全部路径）：
+
+| # | 路径 | 说明 |
+|---|---|---|
+| 1 | `00_Overview/CHANGELOG.md` | 本轮条目（倒序插在 Drivetrain 条目前） |
+| 2 | `00_Overview/GAPS.md` | 新增 GAP-036～040，更新 P1/P2 清单 |
+| 3 | `00_Overview/INDEX.md` | 追加第 29 节（29.1–29.8） |
+| 4 | `00_Overview/SCENE_AUTO_ASSEMBLY_GUIDE.md` |  |
+| 5 | `experiments/MechanicalSceneAutoAssembly01/.gitignore` |  |
+| 6 | `experiments/MechanicalSceneAutoAssembly01/README.md` |  |
+| 7 | `experiments/MechanicalSceneAutoAssembly01/blend/MechanicalSceneAutoAssembly01.blend` |  |
+| 8 | `experiments/MechanicalSceneAutoAssembly01/examples/minimal_example.py` |  |
+| 9 | `experiments/MechanicalSceneAutoAssembly01/knowledge/GEOMETRY.md` |  |
+| 10 | `experiments/MechanicalSceneAutoAssembly01/knowledge/IMPLEMENTATION_GUIDE.md` |  |
+| 11 | `experiments/MechanicalSceneAutoAssembly01/knowledge/KINEMATICS.md` |  |
+| 12 | `experiments/MechanicalSceneAutoAssembly01/knowledge/PRINCIPLES.md` |  |
+| 13 | `experiments/MechanicalSceneAutoAssembly01/renders/MechanicalSceneAutoAssembly01_8s.mp4` |  |
+| 14 | `experiments/MechanicalSceneAutoAssembly01/renders/contact_sheet.png` |  |
+| 15 | `experiments/MechanicalSceneAutoAssembly01/reusable/__init__.py` |  |
+| 16 | `experiments/MechanicalSceneAutoAssembly01/reusable/assembly_graph.py` |  |
+| 17 | `experiments/MechanicalSceneAutoAssembly01/reusable/asset_discovery.py` |  |
+| 18 | `experiments/MechanicalSceneAutoAssembly01/reusable/asset_manifest.schema.json` |  |
+| 19 | `experiments/MechanicalSceneAutoAssembly01/reusable/asset_registry.json` |  |
+| 20 | `experiments/MechanicalSceneAutoAssembly01/reusable/asset_registry.py` |  |
+| 21 | `experiments/MechanicalSceneAutoAssembly01/reusable/coordinate_system.py` |  |
+| 22 | `experiments/MechanicalSceneAutoAssembly01/reusable/module_adapter.py` |  |
+| 23 | `experiments/MechanicalSceneAutoAssembly01/reusable/motion_runtime.py` |  |
+| 24 | `experiments/MechanicalSceneAutoAssembly01/reusable/scene_controller.py` |  |
+| 25 | `experiments/MechanicalSceneAutoAssembly01/reusable/scene_planner.py` |  |
+| 26 | `experiments/MechanicalSceneAutoAssembly01/reusable/scene_spec.schema.json` |  |
+| 27 | `experiments/MechanicalSceneAutoAssembly01/reusable/scene_validator.py` |  |
+| 28 | `experiments/MechanicalSceneAutoAssembly01/reusable/schema_check.py` |  |
+| 29 | `experiments/MechanicalSceneAutoAssembly01/scenes/intermittent_feeding_machine.json` |  |
+| 30 | `experiments/MechanicalSceneAutoAssembly01/scripts/build_scene.py` |  |
+| 31 | `experiments/MechanicalSceneAutoAssembly01/scripts/check_scene.py` |  |
+| 32 | `experiments/MechanicalSceneAutoAssembly01/scripts/make_media.py` |  |
+| 33 | `experiments/MechanicalSceneAutoAssembly01/validation/KNOWN_LIMITATIONS.md` |  |
+| 34 | `experiments/MechanicalSceneAutoAssembly01/validation/VALIDATION_REPORT.md` |  |
+| 35 | `experiments/MechanicalSceneAutoAssembly01/validation/assembly_validation.json` |  |
+| 36 | `experiments/MechanicalSceneAutoAssembly01/validation/asset_discovery_results.json` |  |
+| 37 | `experiments/MechanicalSceneAutoAssembly01/validation/blender_readback.json` |  |
+| 38 | `experiments/MechanicalSceneAutoAssembly01/validation/motion_samples.json` |  |
+| 39 | `experiments/MechanicalSceneAutoAssembly01/validation/run_scene_tests.py` |  |
+| 40 | `experiments/MechanicalSceneAutoAssembly01/validation/scene_plan.json` |  |
+| 41 | `experiments/MechanicalSceneAutoAssembly01/validation/test_results.txt` |  |
+
+未入库（可重建，见 `experiments/MechanicalSceneAutoAssembly01/.gitignore`）：`renders/main_0001..0192.png`、`renders/detail_0001..0192.png`（384 张 / 249 MB）、`blend/*.blend1`、`__pycache__/`。重建命令：`blender -b -P scripts/build_scene.py -- --render --detail`（约 80 s）。
