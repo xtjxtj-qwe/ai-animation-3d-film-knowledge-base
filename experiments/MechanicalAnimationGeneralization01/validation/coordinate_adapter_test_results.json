@@ -1,0 +1,98 @@
+{
+  "suite": "stage12_coordinate_adapter",
+  "total": 18,
+  "pass": 18,
+  "fail": 0,
+  "checks": [
+    {
+      "name": "basis_identity_is_proper_rotation",
+      "verdict": "PASS",
+      "detail": "det=1"
+    },
+    {
+      "name": "basis_geneva_is_proper_rotation",
+      "verdict": "PASS",
+      "detail": "det=1"
+    },
+    {
+      "name": "basis_slider_crank_is_proper_rotation",
+      "verdict": "PASS",
+      "detail": "det=1 (a mirror would be -1)"
+    },
+    {
+      "name": "basis_reflection_rejected",
+      "verdict": "PASS",
+      "detail": "det=-1"
+    },
+    {
+      "name": "slider_plane_maps_x_unchanged",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "slider_plane_maps_inplane_z_to_minus_y",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "slider_plane_maps_thickness_to_z",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "slider_axis_neg_y_maps_to_neg_z",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "crank_rotation_reproduces_pin_position",
+      "verdict": "PASS",
+      "detail": "max deviation 1.388e-17 m"
+    },
+    {
+      "name": "geneva_v2_axis_angle_equals_stage11_euler",
+      "verdict": "PASS",
+      "detail": "max deviation 0.000e+0"
+    },
+    {
+      "name": "unit_m_to_mm",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "unit_mm_to_m",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "unit_unsupported_throws",
+      "verdict": "PASS",
+      "detail": "inch rejected"
+    },
+    {
+      "name": "zero_axis_rejected",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "zero_quaternion_rejected",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "nan_quaternion_rejected",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "quaternion_normalized",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "compose_matrix_matches_local_to_world",
+      "verdict": "PASS",
+      "detail": "[0.124151510619,0.013417129362,0.33]"
+    }
+  ]
+}

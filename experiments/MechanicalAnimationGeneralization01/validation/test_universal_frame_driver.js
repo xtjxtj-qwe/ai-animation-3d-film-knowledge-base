@@ -1,0 +1,294 @@
+/* Universal frame driver - integrity / determinism test suite (Stage 12).
+ *
+ * Uses REAL three.js Object3D instances (vendored 0.160.1, no download) so matrixWorld
+ * maths is the real thing, not a stub. Ten required negative cases + determinism cases.
+ *
+ * Run:  node validation/test_universal_frame_driver.js
+ * Out:  validation/universal_driver_test_results.json
+ */
+'use strict';
+
+const path = require('path');
+const fs = require('fs');
+
+const ROOT = path.resolve(__dirname, '..');
+// real three.js r160 CJS build, vendored by an earlier stage in this repo (no download)
+const THREE_PATH = path.resolve(ROOT, '..', '..', 'artifacts', 'TC-001', 'node_modules', 'three', 'build', 'three.cjs');
+const THREE = require(THREE_PATH);
+
+globalThis.THREE = THREE;
+globalThis.CoordinateAdapter = require(path.join(ROOT, 'template', 'coordinate_adapter.js'));
+globalThis.SceneObjectRegistry = require(path.join(ROOT, 'template', 'scene_object_registry.js'));
+globalThis.UniversalFrameDriver = require(path.join(ROOT, 'src', 'universal_frame_driver.js'));
+
+const CA = globalThis.CoordinateAdapter;
+const SOF = globalThis.SceneObjectRegistry;
+const UFD = globalThis.UniversalFrameDriver;
+
+const checks = [];
+function check(name, ok, detail) {
+  checks.push({ name, verdict: ok ? 'PASS' : 'FAIL', detail: detail || '' });
+}
+
+/* ---------------------------------------------------------------- fixture ---- */
+function makeScene() {
+  const scene = new THREE.Scene();
+  const rootGroup = new THREE.Group();
+  rootGroup.name = 'mechanismRoot';
+  scene.add(rootGroup);
+
+  const base = new THREE.Group(); base.name = 'base_frame'; rootGroup.add(base);
+  const axis = new THREE.Mesh(new THREE.CylinderGeometry(0.01, 0.01, 0.1), new THREE.MeshBasicMaterial());
+  axis.name = 'drive_axis'; rootGroup.add(axis);
+  const crank = new THREE.Mesh(new THREE.BoxGeometry(0.05, 0.01, 0.01), new THREE.MeshBasicMaterial());
+  crank.name = 'drive_crank'; rootGroup.add(crank);
+  const pin = new THREE.Mesh(new THREE.CylinderGeometry(0.005, 0.005, 0.02), new THREE.MeshBasicMaterial());
+  pin.name = 'drive_pin'; rootGroup.add(pin);
+  const extra = new THREE.Mesh(new THREE.BoxGeometry(0.01, 0.01, 0.01), new THREE.MeshBasicMaterial());
+  extra.name = 'extra_marker'; rootGroup.add(extra);
+
+  const camera = new THREE.PerspectiveCamera(42, 16 / 9, 0.01, 20);
+  scene.add(camera);
+
+  scene.updateMatrixWorld(true);
+  // keys MUST match the role map / frame-data part ids
+  return {
+    scene, camera,
+    objects: {
+      base_frame: base, drive_axis: axis, drive_crank: crank,
+      drive_pin: pin, extra_marker: extra, camera: camera
+    }
+  };
+}
+
+const ROLES = {
+  base_frame: 'REQUIRED_STATIC',
+  drive_axis: 'REQUIRED_STATIC',
+  drive_crank: 'REQUIRED_DYNAMIC',
+  drive_pin: 'REQUIRED_DYNAMIC',
+  extra_marker: 'OPTIONAL',
+  camera: 'CAMERA'
+};
+
+function makeCtx() {
+  const s = makeScene();
+  const defs = {};
+  Object.keys(ROLES).forEach((id) => { defs[id] = { role: ROLES[id], object: s.objects[id] }; });
+  const registry = SOF.create({ mechanism_id: 'test_fixture', basis: 'identity', unit: 'm', objects: defs });
+  const driver = UFD.create({ scene: s.scene, camera: s.camera, registry });
+  return { scene: s.scene, camera: s.camera, objects: s.objects, registry, driver };
+}
+
+function staticPart(pos) {
+  return { role: 'static', position_m: pos || [0, 0, 0], rotation_axis: [0, 0, 1], angle_rad: 0 };
+}
+function movingPart(pos, angle) {
+  return { role: 'moving', position_m: pos, rotation_axis: [0, 0, 1], angle_rad: angle };
+}
+
+function makeFrame(i, opts) {
+  opts = opts || {};
+  const t = (i || 0) / 24;
+  const angle = (opts.angle === undefined) ? 2 * Math.PI * (i || 0) / 144 : opts.angle;
+  const parts = {
+    base_frame: staticPart([0, 0, 0]),
+    drive_axis: staticPart([0, 0, 0]),
+    drive_crank: movingPart([0, 0, 0], angle),
+    drive_pin: movingPart([0.05 * Math.cos(angle), 0.05 * Math.sin(angle), 0.005], angle)
+  };
+  if (opts.includeOptional !== false) {
+    parts.extra_marker = staticPart([0.08, 0, 0]);
+  }
+  const frame = {
+    frame_index: i || 0,
+    time_s: t,
+    mechanism: { mechanism_id: 'test_fixture', parts },
+    camera: { enabled: true, position_m: [0.3, -0.3, 0.3], look_at_m: [0, 0, 0], fov_deg: 42 }
+  };
+  if (opts.mutate) opts.mutate(frame);
+  return frame;
+}
+
+function stateHash(ctx) {
+  return ctx.driver.hash(ctx.driver.snapshot(['base_frame', 'drive_axis', 'drive_crank', 'drive_pin', 'extra_marker']).parts);
+}
+
+function expectReject(label, mutate, code) {
+  const ctx = makeCtx();
+  // get to a known good state first so "no mutation" is meaningful
+  ctx.driver.applyFrame(makeFrame(0));
+  const before = stateHash(ctx);
+  let err = null;
+  try {
+    ctx.driver.applyFrame(makeFrame(12, { mutate }));
+  } catch (e) { err = e; }
+  const after = stateHash(ctx);
+  const codes = err && err.report ? err.report.violations.map((v) => v.code) : [];
+  check(label + '__code', codes.indexOf(code) !== -1, 'codes=' + JSON.stringify(codes));
+  check(label + '__no_state_pollution', before === after, 'hash ' + before + ' -> ' + after);
+  check(label + '__thrown_named_error', !!err && err.name === 'FrameIntegrityError',
+    err ? err.name + ': ' + err.message.slice(0, 90) : 'no error thrown');
+}
+
+/* --------------------------------------------------------------- negatives --- */
+
+// 1. missing required dynamic part
+expectReject('n01_missing_required_dynamic', (f) => { delete f.mechanism.parts.drive_pin; },
+  'MISSING_REQUIRED_DYNAMIC');
+
+// 2. missing required static part
+expectReject('n02_missing_required_static', (f) => { delete f.mechanism.parts.base_frame; },
+  'MISSING_REQUIRED_STATIC');
+
+// 3. unknown object id in frame data
+expectReject('n03_unknown_frame_part', (f) => {
+  f.mechanism.parts.ghost_part = movingPart([0, 0, 0], 0.3);
+}, 'UNKNOWN_FRAME_PART');
+
+// 4. invalid quaternion
+expectReject('n04_invalid_quaternion', (f) => {
+  f.mechanism.parts.drive_crank = {
+    role: 'moving', position_m: [0, 0, 0], quaternion: [0, 0, 0, 0]
+  };
+}, 'INVALID_QUATERNION');
+
+// 5. invalid position
+expectReject('n05_invalid_position', (f) => {
+  f.mechanism.parts.drive_pin.position_m = [NaN, 0, 0];
+}, 'INVALID_POSITION');
+
+// 6. invalid scale
+expectReject('n06_invalid_scale', (f) => {
+  f.mechanism.parts.drive_crank.scale_m = [-1, 1, 1];
+}, 'INVALID_SCALE');
+
+// 7. static part moved externally (between frames)
+(function () {
+  const ctx = makeCtx();
+  ctx.driver.applyFrame(makeFrame(0));
+  const before = stateHash(ctx);
+  ctx.objects.base_frame.position.set(0.5, 0, 0);      // simulate foreign mutation of a static part
+  ctx.scene.updateMatrixWorld(true);
+  let err = null;
+  try { ctx.driver.applyFrame(makeFrame(1)); } catch (e) { err = e; }
+  const codes = err && err.report ? err.report.violations.map((v) => v.code) : [];
+  check('n07_static_part_moved__code', codes.indexOf('STATIC_PART_MOVED') !== -1, JSON.stringify(codes));
+  check('n07_static_part_moved__detected_before_apply', !!err, err ? err.message.slice(0, 80) : 'no error');
+  check('n07_static_part_moved__before_hash_recorded', typeof before === 'string', before);
+  // repair: restore rest pose by resetting and re-capturing
+  ctx.objects.base_frame.position.set(0, 0, 0);
+  ctx.scene.updateMatrixWorld(true);
+  ctx.registry.captureRest();
+  let ok = true;
+  try { ctx.driver.applyFrame(makeFrame(2)); } catch (e) { ok = false; }
+  check('n07_static_part_moved__recovers_after_rest_reload', ok, 'rest re-captured, frame applies');
+})();
+
+// 8. camera overwritten by mechanical state
+expectReject('n08_camera_overwrite', (f) => {
+  f.mechanism.parts.camera = movingPart([1, 1, 1], 1.0);
+}, 'CAMERA_OVERWRITE');
+
+// 9a/9b. role mismatches
+expectReject('n09a_dynamic_declared_static', (f) => {
+  f.mechanism.parts.drive_crank.role = 'static';
+}, 'ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC');
+expectReject('n09b_static_declared_moving', (f) => {
+  f.mechanism.parts.base_frame.role = 'moving';
+}, 'ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING');
+
+// 10. continuous run must not pollute state (absolute assignment, random order)
+(function () {
+  const a = makeCtx();
+  const hashes = [];
+  for (let i = 0; i < 144; i++) { a.driver.applyFrame(makeFrame(i)); hashes.push(stateHash(a)); }
+  const unique = new Set(hashes).size;
+
+  // revisit 20 frames in a shuffled, reproducible order after heavy interference
+  let seed = 20261214;
+  const rnd = () => { seed = (1664525 * seed + 1013904223) >>> 0; return seed / 4294967296; };
+  const order = [];
+  while (order.length < 20) {
+    const f = Math.floor(rnd() * 144);
+    if (order.indexOf(f) === -1) order.push(f);
+  }
+  let randomOk = true;
+  order.forEach((f) => {
+    a.driver.applyFrame(makeFrame(143 - f));           // interference
+    a.driver.applyFrame(makeFrame(f));
+    if (stateHash(a) !== hashes[f]) randomOk = false;
+  });
+  check('n10_sequential_unique_states', unique === 144, unique + '/144 unique');
+  check('n10_random_revisit_matches_sequential', randomOk, '20 frames after interference');
+
+  // repeat 10 frames x3
+  let repeatOk = true;
+  order.slice(0, 10).forEach((f) => {
+    a.driver.applyFrame(makeFrame(f)); const h0 = stateHash(a);
+    a.driver.applyFrame(makeFrame((f + 37) % 144)); a.driver.applyFrame(makeFrame(f)); const h1 = stateHash(a);
+    a.driver.applyFrame(makeFrame((f + 91) % 144)); a.driver.applyFrame(makeFrame(f)); const h2 = stateHash(a);
+    if (!(h0 === h1 && h1 === h2)) repeatOk = false;
+  });
+  check('n10_repeat_access_identical', repeatOk, '10 frames x3 with interference');
+
+  // absolute assignment: same frame from two different predecessor states
+  const b = makeCtx();
+  b.driver.applyFrame(makeFrame(137));
+  b.driver.applyFrame(makeFrame(53)); const fromLate = stateHash(b);
+  b.driver.applyFrame(makeFrame(3));
+  b.driver.applyFrame(makeFrame(53)); const fromEarly = stateHash(b);
+  check('n10_absolute_assignment_independent_of_history', fromLate === fromEarly && fromLate === hashes[53],
+    fromLate + ' / ' + fromEarly + ' / ' + hashes[53]);
+})();
+
+/* ----------------------------------------------------------------- positives - */
+(function () {
+  const ctx = makeCtx();
+  ctx.driver.applyFrame(makeFrame(10));
+  const snap = ctx.driver.snapshot(['drive_crank']);
+  const want = CA.axisAngleToQuaternion([0, 0, 1], 2 * Math.PI * 10 / 144);
+  check('p01_trs_matches_adapter',
+    want.every((v, k) => Math.abs(Math.abs(v) - Math.abs(snap.parts.drive_crank.quaternion[k])) < 1e-12),
+    JSON.stringify(snap.parts.drive_crank.quaternion));
+
+  // optional part absent -> still valid, and it is not driven
+  const okOptional = (() => {
+    try { ctx.driver.applyFrame(makeFrame(11, { includeOptional: false })); return true; }
+    catch (e) { return false; }
+  })();
+  check('p02_optional_part_may_be_absent', okOptional, 'frame without extra_marker accepted');
+
+  // camera untouched by applyFrame
+  const camBefore = ctx.camera.matrixWorld.elements.slice();
+  ctx.driver.applyFrame(makeFrame(70));
+  const camAfter = ctx.camera.matrixWorld.elements.slice();
+  check('p03_applyframe_never_moves_camera',
+    camBefore.every((v, k) => Math.abs(v - camAfter[k]) < 1e-15), 'camera matrix unchanged');
+
+  // registry description
+  const desc = ctx.registry.describe();
+  check('p04_registry_roles_declared',
+    desc.role_counts.REQUIRED_DYNAMIC === 2 && desc.role_counts.REQUIRED_STATIC === 2 &&
+    desc.role_counts.OPTIONAL === 1 && desc.role_counts.CAMERA === 1,
+    JSON.stringify(desc.role_counts));
+})();
+
+/* ------------------------------------------------------------------- report -- */
+const failed = checks.filter((c) => c.verdict === 'FAIL');
+const payload = {
+  suite: 'stage12_universal_frame_driver',
+  three_version: THREE.REVISION,
+  total: checks.length,
+  pass: checks.length - failed.length,
+  fail: failed.length,
+  negative_cases_required: 10,
+  checks
+};
+const out = path.join(ROOT, 'validation', 'universal_frame_driver_test_results.json');
+fs.mkdirSync(path.dirname(out), { recursive: true });
+fs.writeFileSync(out, JSON.stringify(payload, null, 2));
+
+checks.forEach((c) => console.log((c.verdict === 'PASS' ? 'PASS  ' : 'FAIL  ') + c.name +
+  (c.detail ? ' | ' + c.detail : '')));
+console.log(`\nTOTAL ${payload.total}  PASS ${payload.pass}  FAIL ${payload.fail}  (three r${THREE.REVISION})`);
+process.exit(failed.length ? 1 : 0);

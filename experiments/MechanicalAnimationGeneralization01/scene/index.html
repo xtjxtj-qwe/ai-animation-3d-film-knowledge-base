@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Stage 12 - 通用机械动画模板（单页多机构）</title>
+<style>
+  html, body { margin:0; padding:0; background:#0b1020; overflow:hidden; }
+  canvas { display:block; }
+  .hud { position:absolute; color:#dbe7ff; font:13px/1.5 Consolas,Menlo,monospace;
+         background:rgba(8,14,28,.78); padding:10px 14px; border:1px solid #2a3d5c;
+         border-radius:6px; pointer-events:none; }
+  #hud-title { top:16px; left:16px; font-size:15px; color:#6ee7d6; }
+  #hud-data  { top:16px; right:16px; min-width:250px; }
+  #hud-legend{ bottom:16px; left:16px; color:#9fb4d0; }
+  .sw { display:inline-block; width:11px; height:11px; margin-right:5px; vertical-align:-1px; border-radius:2px; }
+  #qa-result, #frame-state { display:none; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+<div id="hud-title" class="hud">loading…</div>
+<div id="hud-data" class="hud">loading…</div>
+<div id="hud-legend" class="hud"></div>
+<pre id="frame-state">pending</pre>
+<pre id="qa-result">pending</pre>
+
+<!-- shared library (vendored once in stage 11, reused, not duplicated) -->
+<script src="../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+
+<!-- shared template core: identical for every mechanism, names no mechanism -->
+<script src="../template/coordinate_adapter.js"></script>
+<script src="../template/scene_object_registry.js"></script>
+<script src="../src/universal_frame_driver.js"></script>
+<script src="../template/camera_controller.js"></script>
+<script src="../template/timeline_controller.js"></script>
+<script src="../template/mechanism_registry.js"></script>
+<script src="../template/mechanism_scene_factory.js"></script>
+<script src="../template/hud_renderer.js"></script>
+<script src="../template/qa_runner.js"></script>
+
+<!-- generated list of mechanisms (scripts/build_scene_manifest.mjs) -->
+<script src="scene_manifest.js"></script>
+
+<script>
+(function () {
+  'use strict';
+  var root = window;
+  var params = new URLSearchParams(location.search);
+  var mode = params.get('mode') || 'frame';
+  var view = params.get('view') || 'iso';
+  var camMode = params.get('camera') || 'on';
+  var requestedFrame = parseInt(params.get('frame') || '0', 10);
+
+  var list = (root.SCENE_MANIFEST && root.SCENE_MANIFEST.mechanisms) || [];
+  var wanted = params.get('mechanism');
+  var entry = null;
+  for (var i = 0; i < list.length; i++) {
+    if (!wanted || list[i].id === wanted) { entry = list[i]; break; }
+  }
+
+  function fail(err) {
+    var payload = { status: 'ERROR', error: String(err), stack: String(err && err.stack || '') };
+    document.getElementById('frame-state').textContent = JSON.stringify(payload);
+    document.getElementById('qa-result').textContent = JSON.stringify(payload);
+    document.getElementById('hud-title').textContent = 'ERROR: ' + String(err && err.message || err);
+  }
+
+  if (!entry) {
+    fail(new Error('unknown mechanism "' + wanted + '"; known: ' +
+                   list.map(function (m) { return m.id; }).join(', ')));
+    return;
+  }
+
+  /* Mechanism modules are loaded from the generated list, in declaration order, so the
+   * page never contains a mechanism id or a mechanism-specific <script> tag. */
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = function () { resolve(src); };
+      s.onerror = function () { reject(new Error('failed to load ' + src)); };
+      document.head.appendChild(s);
+    });
+  }
+
+  function firstDynamicId(manifest) {
+    var ids = Object.keys(manifest.roles);
+    for (var k = 0; k < ids.length; k++) {
+      if (manifest.roles[ids[k]] === 'REQUIRED_DYNAMIC') return ids[k];
+    }
+    return null;
+  }
+
+  function buildCtx() {
+    return root.MechanismSceneFactory.build({
+      canvas: document.getElementById('stage'),
+      mechanismId: entry.id,
+      view: view
+    });
+  }
+
+  function paintTitle(ctx) {
+    var m = ctx.manifest;
+    document.getElementById('hud-title').innerHTML =
+      m.hud.title + '<br><span style="font-size:11px;color:#9fb4d0">' + m.hud.subtitle + '</span>';
+    document.getElementById('hud-legend').innerHTML = (m.hud.legend || []).map(function (l) {
+      return '<span class="sw" style="background:' + l[0] + '"></span>' + l[1];
+    }).join('&nbsp; ');
+  }
+
+  /* Readouts come from manifest.hud.readouts - see template/hud_renderer.js. */
+  function readout(ctx, f) {
+    var m = f.mechanism;
+    var lines = [
+      'frame ' + String(f.frame_index).padStart(3, '0') + ' / ' + ctx.data.total_frames +
+        ' &nbsp; t=' + f.time_s.toFixed(3) + 's',
+      'mechanism <b style="color:#6ee7d6">' + m.mechanism_id + '</b>'
+    ];
+    return lines.concat(root.HudRenderer.lines(f, ctx.manifest.hud.readouts)).join('<br>');
+  }
+
+  function frameMode() {
+    var ctx = buildCtx();
+    paintTitle(ctx);
+    var total = ctx.data.total_frames;
+    var idx = Math.max(0, Math.min(total - 1, isNaN(requestedFrame) ? 0 : requestedFrame));
+    var f = ctx.data.frames[idx];
+
+    ctx.driver.applyFrame(f);
+    ctx.driver.applyCamera(f, { enabled: camMode === 'on', view: view, views: ctx.views });
+    ctx.driver.render();
+
+    document.getElementById('hud-data').innerHTML = readout(ctx, f);
+    var snap = ctx.driver.snapshot(Object.keys(ctx.manifest.roles));
+    var probeId = firstDynamicId(ctx.manifest);
+    document.getElementById('frame-state').textContent = JSON.stringify({
+      status: 'OK', mechanism: entry.id, frame_index: idx, view: view, camera_mode: camMode,
+      state_hash: f.mechanism.state_hash,
+      transform_hash: ctx.driver.hash(snap.parts),
+      matrix_world_probe_part: probeId,
+      matrix_world_probe: probeId ? snap.parts[probeId].matrixWorld : null,
+      camera: snap.camera,
+      geometry_report: ctx.geometry_report,
+      registry: ctx.registry.describe(),
+      webgl: ctx.renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1'
+    });
+  }
+
+  function testMode() {
+    var ctx = buildCtx();
+    paintTitle(ctx);
+    var result = root.MechanismQaRunner.run(ctx, {});
+    result.webgl = ctx.renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1';
+    result.geometry_report = ctx.geometry_report;
+    result.registry = ctx.registry.describe();
+    document.getElementById('qa-result').textContent = JSON.stringify(result);
+    var mid = ctx.data.frames[Math.floor(ctx.data.total_frames / 2)];
+    ctx.driver.applyFrame(mid);
+    ctx.driver.applyCamera(mid, { enabled: true, views: ctx.views });
+    ctx.driver.render();
+    document.getElementById('hud-data').innerHTML = readout(ctx, mid);
+  }
+
+  var chain = Promise.resolve();
+  entry.modules.forEach(function (src) {
+    chain = chain.then(function () { return loadScript(src); });
+  });
+  chain
+    .then(function () { return loadScript(entry.data_file); })
+    .then(function () {
+      if (mode === 'test') testMode(); else frameMode();
+      document.documentElement.setAttribute('data-stage12-ready', '1');
+    })
+    .catch(fail);
+})();
+</script>
+</body>
+</html>

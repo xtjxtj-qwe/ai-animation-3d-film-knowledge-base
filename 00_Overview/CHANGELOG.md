@@ -17,6 +17,24 @@
 
 ---
 
+## 2026-12-14（MechanicalAnimationGeneralization01 · 第十二阶段机械动画通用化与跨机构迁移）
+- 变更类型：新增（独立实验资产 + 4 篇正式知识条目 + 1 个缺口批次；不修改 main、不覆盖前十一阶段资产）
+- 涉及条目：`00_Overview/UNIVERSAL_MECHANICAL_FRAME_DRIVER.md`、`MECHANISM_SCENE_TEMPLATE.md`、`CROSS_MECHANISM_ANIMATION_MIGRATION.md`、`HYPERFRAMES_RENDER_TROUBLESHOOTING.md`；`INDEX.md` §35；`GAPS.md` GAP-059~064
+- 知识来源：Stage 10 `frame_interface.py`、Stage 5 `slider_kinematics.py`（两者均为已验证模块，直接调用未重写）；Three.js r160；HyperFrames 官方 CLI 0.10.43；本阶段实测
+- 变更内容：
+  - 建立单一实现 `src/universal_frame_driver.js`：绝对帧赋值、角色制度（REQUIRED_DYNAMIC / REQUIRED_STATIC / OPTIONAL / CAMERA）、前置完整性校验 + 全有或全无，39 项 Node 测试（含 10 项必需负面用例）。
+  - 建立 `template/` 通用模板：坐标适配器（basis det=+1 校验）、对象注册表、摄像机控制器、时间轴、机构注册表、场景工厂、HUD 渲染器、QA 运行器；第二个机构（曲柄滑块）只写 geometry + manifest + 导出脚本。
+  - 场景页改为读取生成的 `scene/scene_manifest.js` 动态装载机构；HUD 读数由 manifest 的 `hud.readouts` 声明；官方包装页同步去机构分支。
+  - 打通官方 HyperFrames `render`：minimal（1920×1080/240 帧/10 s）与两机构（1280×720/144 帧/6 s）均 exit=0；记录 `HYPERFRAMES_BROWSER_PATH` + `--no-browser-gpu` 处置与 6 类失败模式归因。
+  - 统一 QA 入口 `qa/run_qa.py`：通用检查 + 机构专有检查 + 独立进程重载 + 成片校验；新增人工审片记录 `qa/MANUAL_VISUAL_REVIEW.md`。
+- 验证方式：通用驱动器 39/39、坐标适配器 18/18、浏览器 QA 14/14（日内瓦）+ 15/15（滑块）、独立进程重载 2/2 一致、成片校验 2/2；官方 check 两机构 `ok:true`（lint/runtime/layout/motion/contrast errorCount 全 0）、官方 render `exit=0` 且 ffprobe 1280×720 / 24-1 / 144 帧 / 6.000000 s；复用度量 81.8% / 83.2%（含导出层 76.2% / 74.4%）
+- 适用技术版本：Three.js r160；hyperframes 0.10.43 / Node 22.23.4；Chrome 158（系统 Chrome 经 `HYPERFRAMES_BROWSER_PATH` 指定）；FFmpeg 9.1
+- 实际项目验证：是（`experiments/MechanicalAnimationGeneralization01/`；两机构同模板实跑 + 官方 CLI 渲染）
+- 分支：`learning/mechanical-animation-generalization-01`
+- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+
+---
+
 ## 2026-12-14（Mechanical3DRenderingHyperFrames01 · 第十一阶段真实三维机械动画与 HyperFrames 官方运行时验证）
 - 变更类型：新增（独立实验资产 + 正式知识条目；部分通过；不修改 main、不覆盖前十阶段资产）
 - 涉及条目：`00_Overview/THREEJS_MECHANICAL_SCENE_ADAPTER.md`、`COORDINATE_AND_TRANSFORM_ADAPTER.md`、`MECHANICAL_3D_FRAME_DRIVING.md`、`HYPERFRAMES_RUNTIME_VALIDATION.md`；`INDEX.md` §34；`GAPS.md` GAP-055~058；`experiments/Mechanical3DRenderingHyperFrames01/`；`experiments/HyperFramesRuntimeValidation01/`
@@ -26,7 +44,7 @@
 - 适用技术版本：Three.js r160；hyperframes 0.10.43 / Node 22.23.4；FFmpeg 9.1
 - 实际项目验证：是（本阶段两个独立实验目录；官方 CLI 隔离安装）
 - 分支：`learning/mechanical-3d-rendering-hyperframes-runtime-01`
-- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+- 功能提交 SHA：`f6a5d948418ab06634e5da53c0dfd41f3f89d97d`（第十二阶段回填；该提交即第十二阶段分支的基线）
 
 ---
 

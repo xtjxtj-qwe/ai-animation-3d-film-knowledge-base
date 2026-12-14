@@ -1,0 +1,541 @@
+{
+  "suite": "stage12_generalization_qa",
+  "entry": "qa/run_qa.py",
+  "mechanisms": [
+    {
+      "id": "geneva_external_4slot",
+      "label": "外日内瓦槽轮（4 槽）",
+      "evidence_level": "VERIFIED",
+      "kinematics_source": "experiments/MechanicalAnimationTimeline01/reusable/frame_interface.py -> MechanicalGenevaDrive01/reusable/geneva_motion.py",
+      "parts": [
+        "base_frame",
+        "drive_axis",
+        "wheel_axis",
+        "axis_reference",
+        "drive_crank",
+        "drive_pin",
+        "geneva_wheel"
+      ]
+    },
+    {
+      "id": "slider_crank_inline",
+      "label": "曲柄滑块（对心inline）",
+      "evidence_level": "VERIFIED",
+      "kinematics_source": "experiments/MechanicalSliderCrank01/scripts/slider_kinematics.py (closed-form solve)",
+      "parts": [
+        "base_frame",
+        "drive_axis",
+        "axis_reference",
+        "drive_crank",
+        "drive_pin",
+        "connecting_rod",
+        "slider"
+      ]
+    }
+  ],
+  "totals": {
+    "mechanisms": 2,
+    "browser_total": 29,
+    "browser_pass": 29,
+    "browser_fail": 0,
+    "reload_pass": 2,
+    "render_pass": 2
+  },
+  "browser_qa": {
+    "geneva_external_4slot": {
+      "mechanism_id": "geneva_external_4slot",
+      "total_frames": 144,
+      "fps": 24,
+      "total": 14,
+      "pass": 14,
+      "fail": 0,
+      "checks": [
+        {
+          "name": "registry_complete",
+          "verdict": "PASS",
+          "detail": "{\"roles\":{\"REQUIRED_DYNAMIC\":3,\"REQUIRED_STATIC\":3,\"OPTIONAL\":1,\"CAMERA\":0},\"missing\":[]}"
+        },
+        {
+          "name": "frame_data_complete",
+          "verdict": "PASS",
+          "detail": "{\"missing\":{}}"
+        },
+        {
+          "name": "frame_mechanism_id_matches",
+          "verdict": "PASS",
+          "detail": "all 144 frames carry geneva_external_4slot"
+        },
+        {
+          "name": "all_frames_apply_without_integrity_error",
+          "verdict": "PASS",
+          "detail": "144 frames applied"
+        },
+        {
+          "name": "sequential_states_unique",
+          "verdict": "PASS",
+          "detail": "144 unique / 144"
+        },
+        {
+          "name": "transform_matches_frame_state",
+          "verdict": "PASS",
+          "detail": "sampled frames match exported TRS for driven parts"
+        },
+        {
+          "name": "random_access_matches_sequential",
+          "verdict": "PASS",
+          "detail": "20 frames match"
+        },
+        {
+          "name": "repeat_access_identical",
+          "verdict": "PASS",
+          "detail": "10 frames x3 identical"
+        },
+        {
+          "name": "static_parts_never_move",
+          "verdict": "PASS",
+          "detail": "static ids constant in all frames"
+        },
+        {
+          "name": "camera_independent_of_mechanism",
+          "verdict": "PASS",
+          "detail": "camera moved, mechanism hash eecded6d"
+        },
+        {
+          "name": "matrix_world_finite",
+          "verdict": "PASS",
+          "detail": "last frame all matrixWorld finite"
+        },
+        {
+          "name": "geneva_dwell_output_stationary_within_cycle",
+          "verdict": "PASS",
+          "detail": "dwell frames=100, cycles=3"
+        },
+        {
+          "name": "geneva_output_only_moves_during_index",
+          "verdict": "PASS",
+          "detail": "max dwell delta=0.000e+0 rad; entry-tail frames=[] residual<= 0.00e+0; later dwell frames bit-identical=true"
+        },
+        {
+          "name": "geneva_crank_matches_input_angle",
+          "verdict": "PASS",
+          "detail": "crank = Rz(theta) at all sampled frames"
+        }
+      ],
+      "sequential_hash_first": "c9e7068c",
+      "sequential_hash_last": "4293513f",
+      "random_frames": [
+        74,
+        97,
+        94,
+        25,
+        123,
+        73,
+        129,
+        99,
+        115,
+        36,
+        28,
+        61,
+        103,
+        86,
+        140,
+        11,
+        2,
+        107,
+        116,
+        8
+      ],
+      "repeat_frames": [
+        74,
+        97,
+        94,
+        25,
+        123,
+        73,
+        129,
+        99,
+        115,
+        36
+      ],
+      "webgl": "WebGL2",
+      "geometry_report": {
+        "profile_point_count": 28,
+        "expected_point_count": 28,
+        "slot_bottom_count": 8,
+        "expected_slot_bottom_count": 8,
+        "min_radius_m": 0.025314523779156068,
+        "max_radius_m": 0.16876349186104045,
+        "slots_have_real_depth": true,
+        "mesh_count": 7
+      },
+      "registry": {
+        "mechanism_id": "geneva_external_4slot",
+        "role_counts": {
+          "REQUIRED_DYNAMIC": 3,
+          "REQUIRED_STATIC": 3,
+          "OPTIONAL": 1,
+          "CAMERA": 0
+        },
+        "ids": [
+          "base_frame",
+          "drive_axis",
+          "wheel_axis",
+          "axis_reference",
+          "drive_crank",
+          "drive_pin",
+          "geneva_wheel"
+        ],
+        "rest_captured": true
+      }
+    },
+    "slider_crank_inline": {
+      "mechanism_id": "slider_crank_inline",
+      "total_frames": 144,
+      "fps": 24,
+      "total": 15,
+      "pass": 15,
+      "fail": 0,
+      "checks": [
+        {
+          "name": "registry_complete",
+          "verdict": "PASS",
+          "detail": "{\"roles\":{\"REQUIRED_DYNAMIC\":4,\"REQUIRED_STATIC\":2,\"OPTIONAL\":1,\"CAMERA\":0},\"missing\":[]}"
+        },
+        {
+          "name": "frame_data_complete",
+          "verdict": "PASS",
+          "detail": "{\"missing\":{}}"
+        },
+        {
+          "name": "frame_mechanism_id_matches",
+          "verdict": "PASS",
+          "detail": "all 144 frames carry slider_crank_inline"
+        },
+        {
+          "name": "all_frames_apply_without_integrity_error",
+          "verdict": "PASS",
+          "detail": "144 frames applied"
+        },
+        {
+          "name": "sequential_states_unique",
+          "verdict": "PASS",
+          "detail": "144 unique / 144"
+        },
+        {
+          "name": "transform_matches_frame_state",
+          "verdict": "PASS",
+          "detail": "sampled frames match exported TRS for driven parts"
+        },
+        {
+          "name": "random_access_matches_sequential",
+          "verdict": "PASS",
+          "detail": "20 frames match"
+        },
+        {
+          "name": "repeat_access_identical",
+          "verdict": "PASS",
+          "detail": "10 frames x3 identical"
+        },
+        {
+          "name": "static_parts_never_move",
+          "verdict": "PASS",
+          "detail": "static ids constant in all frames"
+        },
+        {
+          "name": "camera_independent_of_mechanism",
+          "verdict": "PASS",
+          "detail": "camera moved, mechanism hash 1f18c18f"
+        },
+        {
+          "name": "matrix_world_finite",
+          "verdict": "PASS",
+          "detail": "last frame all matrixWorld finite"
+        },
+        {
+          "name": "slider_rod_length_constant",
+          "verdict": "PASS",
+          "detail": "max | |B-M| - L/2 | = 8.657e-13 m"
+        },
+        {
+          "name": "slider_constrained_to_guide",
+          "verdict": "PASS",
+          "detail": "lateral drift y=0.00e+0 z=0.00e+0; x range=[0.100000,0.200000] expected [0.100000,0.200000]"
+        },
+        {
+          "name": "slider_crank_pin_on_crank_circle",
+          "verdict": "PASS",
+          "detail": "max | |B| - r | = 4.706e-13 m"
+        },
+        {
+          "name": "slider_reverses_direction",
+          "verdict": "PASS",
+          "detail": "frames moving +X=71, -X=72 (reciprocating)"
+        }
+      ],
+      "sequential_hash_first": "4060154c",
+      "sequential_hash_last": "5f607e26",
+      "random_frames": [
+        74,
+        97,
+        94,
+        25,
+        123,
+        73,
+        129,
+        99,
+        115,
+        36,
+        28,
+        61,
+        103,
+        86,
+        140,
+        11,
+        2,
+        107,
+        116,
+        8
+      ],
+      "repeat_frames": [
+        74,
+        97,
+        94,
+        25,
+        123,
+        73,
+        129,
+        99,
+        115,
+        36
+      ],
+      "webgl": "WebGL2",
+      "geometry_report": {
+        "crank_radius_m": 0.05,
+        "rod_length_m": 0.15,
+        "stroke_m": 0.1,
+        "slider_x_range_m": [
+          0.09999999999999999,
+          0.2
+        ],
+        "slot_bottom_count": 0,
+        "slots_have_real_depth": false,
+        "mesh_count": 8,
+        "note": "slider-crank has no slots; stroke = 2r with centric inline layout"
+      },
+      "registry": {
+        "mechanism_id": "slider_crank_inline",
+        "role_counts": {
+          "REQUIRED_DYNAMIC": 4,
+          "REQUIRED_STATIC": 2,
+          "OPTIONAL": 1,
+          "CAMERA": 0
+        },
+        "ids": [
+          "base_frame",
+          "drive_axis",
+          "axis_reference",
+          "drive_crank",
+          "drive_pin",
+          "connecting_rod",
+          "slider"
+        ],
+        "rest_captured": true
+      }
+    }
+  },
+  "cross_process_reload": {
+    "geneva_external_4slot": {
+      "frames": [
+        3,
+        17,
+        29,
+        46,
+        61,
+        77,
+        95,
+        111,
+        128,
+        141
+      ],
+      "all_identical": true,
+      "distinct_hashes": 10,
+      "rows": [
+        {
+          "frame": 3,
+          "a": "e6edae3d",
+          "b": "e6edae3d",
+          "same": true
+        },
+        {
+          "frame": 17,
+          "a": "ebd697cd",
+          "b": "ebd697cd",
+          "same": true
+        },
+        {
+          "frame": 29,
+          "a": "139b6135",
+          "b": "139b6135",
+          "same": true
+        },
+        {
+          "frame": 46,
+          "a": "c1bb8d33",
+          "b": "c1bb8d33",
+          "same": true
+        },
+        {
+          "frame": 61,
+          "a": "7cf48339",
+          "b": "7cf48339",
+          "same": true
+        },
+        {
+          "frame": 77,
+          "a": "b6471603",
+          "b": "b6471603",
+          "same": true
+        },
+        {
+          "frame": 95,
+          "a": "cd212265",
+          "b": "cd212265",
+          "same": true
+        },
+        {
+          "frame": 111,
+          "a": "7259be77",
+          "b": "7259be77",
+          "same": true
+        },
+        {
+          "frame": 128,
+          "a": "3d64c51b",
+          "b": "3d64c51b",
+          "same": true
+        },
+        {
+          "frame": 141,
+          "a": "568a59c9",
+          "b": "568a59c9",
+          "same": true
+        }
+      ]
+    },
+    "slider_crank_inline": {
+      "frames": [
+        3,
+        17,
+        29,
+        46,
+        61,
+        77,
+        95,
+        111,
+        128,
+        141
+      ],
+      "all_identical": true,
+      "distinct_hashes": 10,
+      "rows": [
+        {
+          "frame": 3,
+          "a": "3caa1b58",
+          "b": "3caa1b58",
+          "same": true
+        },
+        {
+          "frame": 17,
+          "a": "1de66053",
+          "b": "1de66053",
+          "same": true
+        },
+        {
+          "frame": 29,
+          "a": "05f049a1",
+          "b": "05f049a1",
+          "same": true
+        },
+        {
+          "frame": 46,
+          "a": "785f962f",
+          "b": "785f962f",
+          "same": true
+        },
+        {
+          "frame": 61,
+          "a": "07d6aeb4",
+          "b": "07d6aeb4",
+          "same": true
+        },
+        {
+          "frame": 77,
+          "a": "4550d177",
+          "b": "4550d177",
+          "same": true
+        },
+        {
+          "frame": 95,
+          "a": "0f642aeb",
+          "b": "0f642aeb",
+          "same": true
+        },
+        {
+          "frame": 111,
+          "a": "e492799f",
+          "b": "e492799f",
+          "same": true
+        },
+        {
+          "frame": 128,
+          "a": "3b7cf5c7",
+          "b": "3b7cf5c7",
+          "same": true
+        },
+        {
+          "frame": 141,
+          "a": "a9ba13c9",
+          "b": "a9ba13c9",
+          "same": true
+        }
+      ]
+    }
+  },
+  "render_checks": [
+    {
+      "mechanism": "geneva_external_4slot",
+      "mp4_exists": true,
+      "resolution_ok": true,
+      "fps_ok": true,
+      "frame_count_ok": true,
+      "no_blank_frames": true,
+      "contact_sheet": true,
+      "keyframe_count": 8,
+      "probe": {
+        "width": 1280,
+        "height": 720,
+        "nb_frames": "144",
+        "r_frame_rate": "24/1",
+        "duration_s": "6.000000"
+      }
+    },
+    {
+      "mechanism": "slider_crank_inline",
+      "mp4_exists": true,
+      "resolution_ok": true,
+      "fps_ok": true,
+      "frame_count_ok": true,
+      "no_blank_frames": true,
+      "contact_sheet": true,
+      "keyframe_count": 8,
+      "probe": {
+        "width": 1280,
+        "height": 720,
+        "nb_frames": "144",
+        "r_frame_rate": "24/1",
+        "duration_s": "6.000000"
+      }
+    }
+  ],
+  "note": "automated checks do not replace human review; keyframes and contact sheets are kept"
+}

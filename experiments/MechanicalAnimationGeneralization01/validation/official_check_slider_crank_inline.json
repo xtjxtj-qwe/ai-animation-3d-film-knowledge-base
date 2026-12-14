@@ -1,0 +1,281 @@
+[hyperframes] check: the report is saved to G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\MechanicalAnimationGeneralization01\official_slider_crank_inline\.hyperframes\artifacts\checks\bcf60ad0-6c17-46be-a740-8246b6515ccf.json when the check ends, unless a warning says it could not be saved
+[hyperframes] check: starting Chrome
+[hyperframes] check: loading the page
+[hyperframes] check: waiting for the page to be ready
+[hyperframes] check: checking samples
+[hyperframes] check: samples 3/10
+[hyperframes] check: samples 6/10
+[hyperframes] check: samples 9/10
+[hyperframes] check: samples 10/10
+[hyperframes] check: running the overlap pass
+[hyperframes] check: craft 12/48
+[hyperframes] check: craft 24/48
+[hyperframes] check: craft 36/48
+[hyperframes] check: craft 48/48
+[hyperframes] check: overlap 2/6
+[hyperframes] check: overlap 4/6
+[hyperframes] check: overlap 6/6
+[hyperframes] check: checking samples
+[hyperframes] check: analyze 0/3
+[hyperframes] check: analyzing the samples
+[hyperframes] check: analyze 1/3
+[hyperframes] check: analyze 2/3
+{
+  "ok": true,
+  "strict": false,
+  "browserSkipped": false,
+  "lint": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "filesScanned": 1
+  },
+  "runtime": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 1,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "console_warning",
+        "severity": "warning",
+        "message": "Scripts \"build/three.js\" and \"build/three.min.js\" are deprecated with r150+, and will be removed with r160. Please use ES Modules or alternatives: https://threejs.org/docs/index.html#manual/en/introduction/Installation",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {
+          "data-composition-id": "main",
+          "data-start": "0",
+          "data-duration": "6",
+          "data-width": "1280",
+          "data-height": "720",
+          "data-fps": "24",
+          "data-no-timeline": ""
+        },
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 1280,
+          "height": 720
+        },
+        "time": 0,
+        "url": "",
+        "line": 0
+      }
+    ]
+  },
+  "layout": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "duration": 6,
+    "samples": [
+      0.333,
+      1,
+      1.667,
+      2.333,
+      3,
+      3.667,
+      4.333,
+      5,
+      5.667,
+      5.967
+    ],
+    "transitionSamples": [],
+    "transitionSamplesDropped": 0,
+    "tolerance": 2,
+    "totalIssueCount": 0,
+    "truncated": false,
+    "faceCheck": {
+      "ran": true,
+      "candidates": 0,
+      "faces": 0
+    }
+  },
+  "motion": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": false,
+    "samples": 0
+  },
+  "contrast": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 0,
+    "findings": [],
+    "enabled": true,
+    "samples": [
+      0.333,
+      1.667,
+      3,
+      4.333,
+      5.667
+    ],
+    "checked": 35,
+    "passed": 35
+  },
+  "craft": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 2,
+    "infoCount": 0,
+    "findings": [
+      {
+        "code": "line_unread",
+        "severity": "warning",
+        "message": "The film's last line \"frame 000/144 t=0.000s slider_crank_inline crank angle 0....\" (26 words) is on screen 6.00 s (±0.01 s), under the 6.23 s a closing line needs: hold it about 0.5 s + 0.3 s a word and at least 2 s before the film ends; see references/motion.md.",
+        "text": "frame 000/144 t=0.000s slider_crank_inline crank angle 0.0° slider x 0.2000 m stroke 0.100 m slider v 0.0000 m/s rod angle 0.0°",
+        "selector": "#st",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 1015,
+          "y": 22,
+          "width": 158.41000000000008,
+          "height": 124
+        },
+        "time": 0,
+        "words": 26,
+        "seconds": 6,
+        "floorSeconds": 6.225,
+        "measured": [
+          {
+            "time": 0,
+            "opacity": 1,
+            "heightPx": 124
+          },
+          {
+            "time": 0.125,
+            "opacity": 1,
+            "heightPx": 124
+          },
+          {
+            "time": 0.25,
+            "opacity": 1,
+            "heightPx": 124
+          },
+          {
+            "time": 0.375,
+            "opacity": 1,
+            "heightPx": 124
+          },
+          {
+            "time": 5.5,
+            "opacity": 1,
+            "heightPx": 124
+          },
+          {
+            "time": 5.625,
+            "opacity": 1,
+            "heightPx": 124
+          },
+          {
+            "time": 5.75,
+            "opacity": 1,
+            "heightPx": 124
+          },
+          {
+            "time": 5.875,
+            "opacity": 1,
+            "heightPx": 124
+          }
+        ]
+      },
+      {
+        "code": "text_below_floor",
+        "severity": "warning",
+        "message": "Type floor is 19 px (2.6% of the 720 px short side, what a phone can read) and 2 text elements stay under it for 0.5 s or more, the smallest \"OFFICIAL HyperFrames · 曲柄滑块（对心inline）...\" at 12 px: set reading text to at least 19 px, or put data-layout-ignore on text that is texture rather than reading; see references/look.md.",
+        "text": "OFFICIAL HyperFrames · 曲柄滑块（对心inline） · motion data from verified module",
+        "selector": "#tag",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 25,
+          "y": 22,
+          "width": 556.81,
+          "height": 16
+        },
+        "time": 0,
+        "times": [
+          0,
+          0
+        ],
+        "fontPx": 12,
+        "floorPx": 19,
+        "seconds": 6,
+        "elements": [
+          {
+            "selector": "#tag",
+            "text": "OFFICIAL HyperFrames · 曲柄滑块（对心inline） · motion data from verified module",
+            "fontPx": 12,
+            "time": 0,
+            "seconds": 6
+          },
+          {
+            "selector": "#st",
+            "text": "frame 000/144 t=0.000s slider_crank_inline crank angle slider x stroke slider v rod angle",
+            "fontPx": 12,
+            "time": 0,
+            "seconds": 6
+          }
+        ]
+      }
+    ],
+    "enabled": true,
+    "step": 0.125,
+    "samples": 48
+  },
+  "audio": {
+    "ok": true,
+    "errorCount": 0,
+    "warningCount": 0,
+    "infoCount": 1,
+    "findings": [
+      {
+        "code": "audio_none",
+        "severity": "info",
+        "message": "The film has no sound: no clip in it plays audio.",
+        "selector": "[data-composition-id]",
+        "dataAttributes": {},
+        "sourceFile": "index.html",
+        "bbox": {
+          "x": 0,
+          "y": 0,
+          "width": 0,
+          "height": 0
+        },
+        "time": 0
+      }
+    ]
+  },
+  "hdr": {
+    "autoPromotion": null,
+    "inspection": "available"
+  },
+  "snapshots": {
+    "enabled": false,
+    "files": [],
+    "times": [],
+    "findingFiles": []
+  },
+  "saved": {
+    "id": "bcf60ad0-6c17-46be-a740-8246b6515ccf",
+    "revision": "48d132e7-ef85-41fb-8d35-0444426c9221",
+    "report": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalAnimationGeneralization01\\official_slider_crank_inline\\.hyperframes\\artifacts\\checks\\bcf60ad0-6c17-46be-a740-8246b6515ccf.json",
+    "attribution": "recorded-revision"
+  },
+  "_meta": {
+    "version": "0.10.43",
+    "latestVersion": "0.10.43",
+    "updateAvailable": false,
+    "checkedAt": "2026-12-14T14:54:35.744Z"
+  }
+}
+[hyperframes] check: report saved to G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\MechanicalAnimationGeneralization01\official_slider_crank_inline\.hyperframes\artifacts\checks\bcf60ad0-6c17-46be-a740-8246b6515ccf.json

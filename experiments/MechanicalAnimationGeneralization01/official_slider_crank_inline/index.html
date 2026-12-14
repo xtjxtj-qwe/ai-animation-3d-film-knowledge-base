@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<title>Stage 12 · Official HyperFrames · 曲柄滑块（对心inline）</title>
+<style>
+  html, body { margin:0; width:1280px; height:720px; overflow:hidden; background:#0b1020; }
+  canvas { display:block; }
+  .hud { position:absolute; color:#dbe7ff; font:12px/1.5 Consolas,Menlo,monospace;
+         background:rgba(8,14,28,.78); padding:8px 12px; border:1px solid #2a3d5c; border-radius:6px; }
+  #tag { top:12px; left:12px; color:#6ee7d6; }
+  #st  { top:12px; right:12px; min-width:240px; }
+</style>
+</head>
+<body>
+<div id="root" data-composition-id="main" data-start="0" data-duration="6"
+     data-width="1280" data-height="720" data-fps="24" data-no-timeline>
+  <canvas id="stage" width="1280" height="720"></canvas>
+  <div id="tag" class="hud">OFFICIAL HyperFrames · 曲柄滑块（对心inline） · motion data from verified module</div>
+  <div id="st" class="hud">loading</div>
+</div>
+
+<script src="assets/three.min.js"></script>
+<script src="assets/template/coordinate_adapter.js"></script>
+<script src="assets/template/scene_object_registry.js"></script>
+<script src="assets/template/hud_renderer.js"></script>
+<script src="assets/universal_frame_driver.js"></script>
+<script src="assets/template/camera_controller.js"></script>
+<script src="assets/template/timeline_controller.js"></script>
+<script src="assets/template/mechanism_registry.js"></script>
+<script src="assets/template/mechanism_scene_factory.js"></script>
+<script src="assets/mechanisms/slider_crank_inline/geometry.js"></script>
+<script src="assets/mechanisms/slider_crank_inline/manifest.js"></script>
+<script src="assets/scene/slider_data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var MECH = 'slider_crank_inline';
+  var ctx = window.MechanismSceneFactory.build({
+    canvas: document.getElementById('stage'), mechanismId: MECH, view: 'iso'
+  });
+  var data = ctx.data;
+  var lastFrame = -1;
+
+  function poseAt(seconds) {
+    var frame = Math.max(0, Math.min(data.total_frames - 1, Math.round(seconds * data.fps)));
+    if (frame === lastFrame) return frame;
+    lastFrame = frame;
+    var fs = data.frames[frame];
+    ctx.driver.applyFrame(fs);                                   // absolute, from data only
+    ctx.driver.applyCamera(fs, { enabled: true, view: 'iso', views: ctx.views });
+    ctx.driver.render();
+    var m = fs.mechanism;
+    var extra = window.HudRenderer.lines(fs, ctx.manifest.hud.readouts).join('<br>');
+    document.getElementById('st').innerHTML =
+      'frame ' + String(frame).padStart(3, '0') + '/' + data.total_frames +
+      '  t=' + fs.time_s.toFixed(3) + 's<br>' + MECH + '<br>' + extra;
+    return frame;
+  }
+
+  window.__stage12 = {
+    mechanism: MECH,
+    poseAt: poseAt,
+    stateAt: function (seconds) {
+      var frame = poseAt(seconds);
+      var snap = ctx.driver.snapshot(Object.keys(ctx.manifest.roles));
+      return { frame: frame, transform_hash: ctx.driver.hash(snap.parts),
+                camera: snap.camera };
+    },
+    duration: data.total_frames / data.fps
+  };
+
+  // Official runtime contract: build readiness promise + hf-seek handler.
+  window.__hf = window.__hf || {};
+  window.__hf.buildReady = Promise.resolve().then(function () {
+    poseAt(0);
+    ctx.renderer.getContext().finish();
+    return true;
+  });
+  window.addEventListener('hf-seek', function (event) {
+    var t = (event.detail && typeof event.detail.time === 'number') ? event.detail.time
+          : (event.detail && typeof event.detail.seconds === 'number' ? event.detail.seconds : 0);
+    var work = new Promise(function (resolve) {
+      poseAt(t);
+      ctx.renderer.getContext().finish();
+      resolve();
+    });
+    if (event.detail && typeof event.detail.waitUntil === 'function') event.detail.waitUntil(work);
+  });
+})();
+</script>
+</body>
+</html>

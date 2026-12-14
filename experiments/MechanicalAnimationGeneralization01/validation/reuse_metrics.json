@@ -1,0 +1,55 @@
+{
+  "counting_rule": "ratio = shared / (shared + mechanism_specific); comment/blank lines included",
+  "shared": {
+    "src/universal_frame_driver.js": 170,
+    "template/coordinate_adapter.js": 250,
+    "template/scene_object_registry.js": 210,
+    "template/camera_controller.js": 50,
+    "template/timeline_controller.js": 69,
+    "template/mechanism_registry.js": 54,
+    "template/mechanism_scene_factory.js": 100,
+    "template/hud_renderer.js": 98,
+    "template/qa_runner.js": 195,
+    "scene/index.html": 178
+  },
+  "shared_pointer": {
+    "template/universal_frame_driver.js": 9
+  },
+  "shared_total_lines": 1383,
+  "pointer_is_reexport_only": true,
+  "shared_files_mentioning_a_mechanism": [],
+  "mechanisms": {
+    "geneva_external_4slot": {
+      "specific": {
+        "template/mechanisms/geneva_external_4slot/geometry.js": 182,
+        "template/mechanisms/geneva_external_4slot/manifest.js": 125
+      },
+      "specific_total_lines": 307,
+      "export": {
+        "scripts/export_geneva_frames.py": 125
+      },
+      "export_total_lines": 125,
+      "runtime_shared_ratio": 0.8183,
+      "end_to_end_shared_ratio": 0.762,
+      "data_files": {
+        "scene/geneva_data.js": 196022
+      }
+    },
+    "slider_crank_inline": {
+      "specific": {
+        "template/mechanisms/slider_crank_inline/geometry.js": 153,
+        "template/mechanisms/slider_crank_inline/manifest.js": 126
+      },
+      "specific_total_lines": 279,
+      "export": {
+        "scripts/export_slider_frames.py": 198
+      },
+      "export_total_lines": 198,
+      "runtime_shared_ratio": 0.8321,
+      "end_to_end_shared_ratio": 0.7435,
+      "data_files": {
+        "scene/slider_data.js": 207730
+      }
+    }
+  }
+}

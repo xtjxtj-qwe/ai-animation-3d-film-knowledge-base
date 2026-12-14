@@ -2084,3 +2084,31 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 2. 先跑坐标适配器 10 项 → 浏览器 11 项 → 独立进程 10 帧 → QA 23 项，全过才可称确定性。
 3. 官方与自研结论分开记录；官方 render 未运行不得写 PASS。
 4. 新增 GAP-055~058；功能提交 SHA 回填于 CHANGELOG 第十一阶段条目与交付报告。
+
+## 35. 第十二阶段 · 机械动画通用化与跨机构迁移（HyperFrames 官方 render 打通）
+
+### 35.1 正式知识条目
+- `UNIVERSAL_MECHANICAL_FRAME_DRIVER.md`：绝对帧驱动器契约、角色制度、10 项负面测试与错误码（VERIFIED 39/39 Node 测试）
+- `MECHANISM_SCENE_TEMPLATE.md`：模板分层、坐标基、复用度量与新增机构五步（VERIFIED 两机构同模板实跑）
+- `CROSS_MECHANISM_ANIMATION_MIGRATION.md`：把已验证运动学迁入模板的真实改动、四个坑 + 一个展示层坑（VERIFIED）
+- `HYPERFRAMES_RENDER_TROUBLESHOOTING.md`：官方 render 阶段判读、6 类失败模式与归因、最小诊断流程（VERIFIED 本机 / UNVERIFIED 其他主机）
+
+### 35.2 实验资产
+- `experiments/MechanicalAnimationGeneralization01/`：`src/universal_frame_driver.js`（单一实现）、`template/`（7 个共享模块 + `hud_renderer.js` + 两机构 geometry/manifest）、`scene/`（唯一页面 + 生成清单）、`scripts/`（导出/装配/渲染/复用度量/清单生成）、`qa/`（统一入口 + 人工审片）、`validation/`（测试与官方日志）、`renders/`（官方成片 + 自研样片 + 联系表）
+- `experiments/HyperFramesRuntimeValidation01/`：官方 CLI 隔离安装（0.10.43 项目内），doctor 记录 `chrome-headless-shell 158` 不稳定
+
+### 35.3 关键结论
+1. 两机构（日内瓦 / 曲柄滑块）共用同一驱动器、适配器、注册表、工厂、摄像机、HUD、QA；共享层 1383 行，运行时复用 **81.8% / 83.2%**（含导出层 76.2% / 74.4%），由 `scripts/measure_reuse.py` 可复算。
+2. 共享代码（去注释后）不含任何机构 id；页面按生成的 `scene/scene_manifest.js` 动态装载机构，HUD 读数由 manifest 的 `hud.readouts` 声明。
+3. 确定性：通用驱动器 39/39、坐标适配器 18/18、浏览器 QA 14/14 + 15/15、10 帧 × 2 独立进程重载一致、144 帧顺序唯一、随机访问与重复应用一致。
+4. **官方 HyperFrames render 首次真正打通**：minimal（1920×1080/240 帧/10 s）与两机构（1280×720/144 帧/6 s）均 `exit=0`，ffprobe 相符；关键处置是 `HYPERFRAMES_BROWSER_PATH` + `--no-browser-gpu`。
+5. 官方冒烟不等于运动学正确：机构正确性由通用 QA + 机构专有检查器负责；自研逐帧样片与官方成片分目录、分命名，不互相冒充。
+
+### 35.4 检索词
+通用帧驱动器 / universal frame driver · 对象角色契约 · 负面测试 · 跨机构迁移 · 复用比例 · 坐标基 det=+1 · 曲柄滑块闭式解 · HyperFrames 官方 render · HYPERFRAMES_BROWSER_PATH · 联系表 / 人工审片
+
+### 35.5 调用说明
+1. 先跑 `node validation/test_universal_frame_driver.js`（39 项）与 `test_coordinate_adapter.js`（18 项），再跑 `python qa/run_qa.py`。
+2. 新机构接入按 `template/README.md` 五步走，最后必须执行 `node scripts/build_scene_manifest.mjs`。
+3. 官方 render 结论必须同时给出退出码、日志阶段与 ffprobe；仅"能出文件"不算通过。
+4. 新增 GAP-059~064；功能提交 SHA 回填于 CHANGELOG 第十二阶段条目与交付报告。

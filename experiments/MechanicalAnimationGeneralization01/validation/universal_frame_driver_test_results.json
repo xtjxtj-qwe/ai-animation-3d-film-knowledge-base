@@ -1,0 +1,205 @@
+{
+  "suite": "stage12_universal_frame_driver",
+  "three_version": "160",
+  "total": 39,
+  "pass": 39,
+  "fail": 0,
+  "negative_cases_required": 10,
+  "checks": [
+    {
+      "name": "n01_missing_required_dynamic__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"MISSING_REQUIRED_DYNAMIC\"]"
+    },
+    {
+      "name": "n01_missing_required_dynamic__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "n01_missing_required_dynamic__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: MISSING_REQUIRED_DYNAMIC@drive_pin"
+    },
+    {
+      "name": "n02_missing_required_static__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"MISSING_REQUIRED_STATIC\"]"
+    },
+    {
+      "name": "n02_missing_required_static__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "n02_missing_required_static__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: MISSING_REQUIRED_STATIC@base_frame"
+    },
+    {
+      "name": "n03_unknown_frame_part__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"UNKNOWN_FRAME_PART\"]"
+    },
+    {
+      "name": "n03_unknown_frame_part__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "n03_unknown_frame_part__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: UNKNOWN_FRAME_PART@ghost_part"
+    },
+    {
+      "name": "n04_invalid_quaternion__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_QUATERNION\"]"
+    },
+    {
+      "name": "n04_invalid_quaternion__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "n04_invalid_quaternion__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_QUATERNION@drive_crank"
+    },
+    {
+      "name": "n05_invalid_position__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_POSITION\"]"
+    },
+    {
+      "name": "n05_invalid_position__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "n05_invalid_position__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_POSITION@drive_pin"
+    },
+    {
+      "name": "n06_invalid_scale__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_SCALE\"]"
+    },
+    {
+      "name": "n06_invalid_scale__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "n06_invalid_scale__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_SCALE@drive_crank"
+    },
+    {
+      "name": "n07_static_part_moved__code",
+      "verdict": "PASS",
+      "detail": "[\"STATIC_PART_MOVED\"]"
+    },
+    {
+      "name": "n07_static_part_moved__detected_before_apply",
+      "verdict": "PASS",
+      "detail": "frame 1 rejected: STATIC_PART_MOVED@base_frame"
+    },
+    {
+      "name": "n07_static_part_moved__before_hash_recorded",
+      "verdict": "PASS",
+      "detail": "80e10c7b"
+    },
+    {
+      "name": "n07_static_part_moved__recovers_after_rest_reload",
+      "verdict": "PASS",
+      "detail": "rest re-captured, frame applies"
+    },
+    {
+      "name": "n08_camera_overwrite__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"CAMERA_OVERWRITE\"]"
+    },
+    {
+      "name": "n08_camera_overwrite__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "n08_camera_overwrite__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: CAMERA_OVERWRITE@camera"
+    },
+    {
+      "name": "n09a_dynamic_declared_static__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC\"]"
+    },
+    {
+      "name": "n09a_dynamic_declared_static__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "n09a_dynamic_declared_static__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC@drive_crank"
+    },
+    {
+      "name": "n09b_static_declared_moving__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING\"]"
+    },
+    {
+      "name": "n09b_static_declared_moving__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "n09b_static_declared_moving__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING@base_frame"
+    },
+    {
+      "name": "n10_sequential_unique_states",
+      "verdict": "PASS",
+      "detail": "144/144 unique"
+    },
+    {
+      "name": "n10_random_revisit_matches_sequential",
+      "verdict": "PASS",
+      "detail": "20 frames after interference"
+    },
+    {
+      "name": "n10_repeat_access_identical",
+      "verdict": "PASS",
+      "detail": "10 frames x3 with interference"
+    },
+    {
+      "name": "n10_absolute_assignment_independent_of_history",
+      "verdict": "PASS",
+      "detail": "0e4e20db / 0e4e20db / 0e4e20db"
+    },
+    {
+      "name": "p01_trs_matches_adapter",
+      "verdict": "PASS",
+      "detail": "[0,0,0.216439613938,0.97629600712]"
+    },
+    {
+      "name": "p02_optional_part_may_be_absent",
+      "verdict": "PASS",
+      "detail": "frame without extra_marker accepted"
+    },
+    {
+      "name": "p03_applyframe_never_moves_camera",
+      "verdict": "PASS",
+      "detail": "camera matrix unchanged"
+    },
+    {
+      "name": "p04_registry_roles_declared",
+      "verdict": "PASS",
+      "detail": "{\"REQUIRED_DYNAMIC\":2,\"REQUIRED_STATIC\":2,\"OPTIONAL\":1,\"CAMERA\":1}"
+    }
+  ]
+}

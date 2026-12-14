@@ -64,11 +64,17 @@
 | GAP-056 | 三维几何为教学级程序化模型，无接触/公差验证 | 11 | 2026-12-14 | P1 | OPEN | 槽轮槽口为按已验证 GenevaSpec 推导的真实挤出几何（28 轮廓点/8 槽底点），但无 CAD 倒角、配合等级、销-槽接触求解或连续碰撞；dwell 靠运动学而非几何接触保证。关闭需引入真实网格包络、接触求解与公差链，并做至少 96 帧干涉回读 |
 | GAP-057 | 三维确定性仅覆盖日内瓦 4 槽单机构 | 11 | 2026-12-14 | P2 | OPEN | 模板设计为机构无关，但 144 顺序/20 随机/10 重复/10 独立进程测试只在 geneva_external_4slot 上执行；第二机构（曲柄滑块/棘轮）接入与跨机构参数未验证。关闭需用第二机构走完整五步模板并全量回归 |
 | GAP-058 | 官方 HyperFrames 多 worker 与长时间渲染稳定性未验证 | 11 | 2026-12-14 | P2 | OPEN | 本阶段官方 render 在启动浏览器阶段即被阻断，未测到 2 worker 并行 seek、跨进程像素一致性与 >6s 渲染；`--workers 2` 与 `--workers 1` 均失败。关闭需在可渲染环境做 2/4 worker 对比、长片稳定性与耗时统计 |
+| GAP-059 | 通用帧驱动器只覆盖离散帧，连续时间域/子帧行为未验证 | 12 | 2026-12-14 | P2 | OPEN | 驱动器每次只接受一个绝对帧号并整体赋值，`evaluate_frame(frame_index, fps, cfg)` 的采样即时间分辨率；未验证帧间插值、运动模糊、亚帧接触、settle 行为。关闭需增加子帧求值（time 参数）并对比两种采样密度下的机构专有量 |
+| GAP-060 | 新机构接入仍需手写 geometry.js 与导出脚本 | 12 | 2026-12-14 | P2 | OPEN | 五步流程的第 3、4 步是人工代码：几何为程序化 Three.js 建模，数据靠各机构一份 `export_<id>_frames.py`。未做参数化机构描述（连杆表/关节表）到几何+数据的自动生成，也未接 CAD/URDF 导入；因此复用比例上限停在 ~83%（运行时）/ ~75%（含导出层） |
+| GAP-061 | 官方 HyperFrames render 仅在单机「系统 Chrome + 软件 GPU」路径通过 | 12 | 2026-12-14 | P1 | OPEN | 本机内置 `chrome-headless-shell 158` 启动即崩（exit 2147483651 / 0x80000003），CLI 自带的 Windows 补救只匹配 0xC0000409，故需手工设 `HYPERFRAMES_BROWSER_PATH` 并 `--no-browser-gpu`。未在 CI、容器、其他 Chrome 版本、BeginFrame 优化路径上验证；`browserSkipped:true` 时 CLI 仍会给出误导性的 `Requesting main frame too early!`。关闭需在 ≥2 种干净环境跑通并给出官方日志与 ffprobe |
+| GAP-062 | 视觉可读性缺可自动化的量化判据 | 12 | 2026-12-14 | P2 | OPEN | 目前只有「空白帧（PNG 字节阈值）+ 相邻帧灰度差分 + 人工审片」；`min_png_bytes`、差分中位/MAD 只是粗筛，不能判定「输入/输出是否清楚」。阈值未与观众理解做相关性验证，也未定义构图裁切、遮挡比例的容忍区间 |
+| GAP-063 | 模板一次只装载一个机构，多机构同场景未验证 | 12 | 2026-12-14 | P2 | OPEN | `scene_manifest.js` 是机构清单但页面只按 `?mechanism=` 装一个；未验证两台机构共场景时的注册表命名空间、对象 id 冲突、相机/光照共享、逐帧校验开销。Stage 6/8 的多机构装配经验未与本模板的帧驱动器合流 |
+| GAP-064 | HUD 与读数的教学可读性无人因验证 | 12 | 2026-12-14 | P2 | OPEN | 读数由 manifest 声明（phase/角度/位移/速度），但字号、术语（index frac、omega out）、颜色编码是否被非专业观众理解未测试；无用户测试或眼动/问卷证据，不能声称「教学有效」 |
 
 ## 优先级说明
 
 - P0：阻断「专业级」判定（GAP-009、GAP-045）。
-- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051、GAP-055、GAP-056）。
-- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054、GAP-057、GAP-058）。
+- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051、GAP-055、GAP-056、GAP-061）。
+- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054、GAP-057、GAP-058、GAP-059、GAP-060、GAP-062、GAP-063、GAP-064）。
 
 所有 OPEN 缺口在关闭前，相关条目不得升级到 PRODUCTION。
