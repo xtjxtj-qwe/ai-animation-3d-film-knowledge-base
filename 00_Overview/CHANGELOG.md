@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalPlanetaryGear01 · 行星齿轮实验）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-PLANET-001`；关联 `MECH-GEAR-001`、`MECH-RACK-001`、`MECH-CAM-001`、TA-001、QC-001、QC-002，但不改其状态
+- 知识来源：本轮 `MechanicalPlanetaryGear01` 纯 Python 几何、Willis 运动学、Blender 工程与 96 帧样片；标准简单行星排公式
+- 变更内容：
+  - 新增 `knowledge/PLANETARY_PRINCIPLES.md`、`PLANETARY_GEOMETRY_AND_ASSEMBLY.md`、`PLANETARY_KINEMATICS.md`。
+  - 新增纯 Python `reusable/planetary_geometry.py`、`planetary_kinematics.py`、`planetary_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`planetary_validation_results.json`、`blender_motion.csv`、`blender_metrics.json` 与可复现测试/分析脚本。
+  - 新增 `scripts/build_planetary_gear.py`、`scripts/render_planetary_gear.py`、`blend/MechanicalPlanetaryGear01.blend`、`renders/MechanicalPlanetaryGear01_4s.mp4`、5 张关键帧与 contact sheet。
+  - 更新 `00_Overview/INDEX.md` 第 12 节、本 CHANGELOG、`GAPS.md`（新增 GAP-018，修正 GAP-015 描述）。
+- 验证方式：A/B 两组纯 Python 测试 `34 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Willis 三态残差 0；A/B 组 24 步干涉 `0/0`；Blender 96 帧太阳角度误差 `2.61e-5°`、行星架 `6.53e-6°`、行星轮自转 `1.31e-5°`、行星中心半径 `1.84e-8 m`；视频 1080×1080 / 24 fps / 4.000 s / 96 帧
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅实验工程与运动学/几何筛查；真实接触/载荷/内渐开线未验证）
+- 分支：`learning/mechanical-planetary-gear-01`
+
+---
+
 ## 2026-12-14（MechanicalTransmissionAPI · 传动模块接口加固）
 - 变更类型：修改（接口兼容性 / 方向字段语义；无样片重制）
 - 涉及条目：实验资产 `MECH-API-001`；关联 `MECH-GEAR-001`、`MECH-RACK-001`

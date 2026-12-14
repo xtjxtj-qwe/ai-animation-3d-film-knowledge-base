@@ -1,0 +1,34 @@
+"""Render the 4-second MechanicalPlanetaryGear01 technical clip.
+
+Run head-less:
+    blender -b blend/MechanicalPlanetaryGear01.blend --python scripts/render_planetary_gear.py
+"""
+
+from __future__ import annotations
+
+import os
+
+import bpy
+
+BASE = os.path.abspath(os.path.join(os.path.dirname(__file__), os.pardir))
+FRAMES_DIR = os.path.join(BASE, "frames")
+STILLS_DIR = os.path.join(BASE, "renders", "stills")
+os.makedirs(FRAMES_DIR, exist_ok=True)
+os.makedirs(STILLS_DIR, exist_ok=True)
+
+scene = bpy.context.scene
+scene.render.image_settings.file_format = 'PNG'
+scene.render.image_settings.color_mode = 'RGB'
+scene.eevee.taa_render_samples = 16
+
+# Animation frames.
+scene.render.filepath = os.path.join(FRAMES_DIR, "planetary_")
+bpy.ops.render.render(animation=True)
+
+# Key stills.
+for frame in (1, 25, 49, 73, 96):
+    scene.frame_set(frame)
+    scene.render.filepath = os.path.join(STILLS_DIR, f"planetary_f{frame:03d}.png")
+    bpy.ops.render.render(write_still=True)
+
+print("RENDER_DONE", len(range(scene.frame_start, scene.frame_end + 1)))

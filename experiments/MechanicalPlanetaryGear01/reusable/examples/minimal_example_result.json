@@ -1,0 +1,207 @@
+{
+  "A": {
+    "summary": {
+      "module_m": 0.02,
+      "sun_teeth": 20,
+      "planet_teeth": 20,
+      "ring_teeth": 60,
+      "planet_count": 3,
+      "center_distance_m": 0.4,
+      "sun_pitch_radius_m": 0.2,
+      "planet_pitch_radius_m": 0.2,
+      "ring_pitch_radius_m": 0.6,
+      "ring_tip_radius_m": 0.591,
+      "ring_root_radius_m": 0.625,
+      "ring_outer_radius_m": 0.665,
+      "planet_angles_deg": [
+        0.0,
+        126.0,
+        234.0
+      ],
+      "is_equal_spacing": false,
+      "assembly_integer_condition": false
+    },
+    "states": {
+      "ring_fixed": {
+        "omega_sun": 1.0,
+        "omega_ring": 0.0,
+        "omega_carrier": 0.25,
+        "omega_planet": -0.5,
+        "willis_residual": 0.0,
+        "carrier_over_sun": 0.25,
+        "carrier_over_ring": null,
+        "ring_over_sun": 0.0,
+        "planet_over_sun": -0.5
+      },
+      "sun_fixed": {
+        "omega_sun": 0.0,
+        "omega_ring": 1.0,
+        "omega_carrier": 0.75,
+        "omega_planet": 1.5,
+        "willis_residual": 0.0,
+        "carrier_over_sun": null,
+        "carrier_over_ring": 0.75,
+        "ring_over_sun": null,
+        "planet_over_sun": null
+      },
+      "carrier_fixed": {
+        "omega_sun": 1.0,
+        "omega_ring": -0.3333333333333333,
+        "omega_carrier": 0.0,
+        "omega_planet": -1.0,
+        "willis_residual": 0.0,
+        "carrier_over_sun": 0.0,
+        "carrier_over_ring": -0.0,
+        "ring_over_sun": -0.3333333333333333,
+        "planet_over_sun": -1.0
+      }
+    },
+    "phase_errors": [
+      {
+        "planet_angle_deg": 0.0,
+        "sun_gap_error_deg": 0.0,
+        "ring_gap_error_deg": 0.0
+      },
+      {
+        "planet_angle_deg": 126.0,
+        "sun_gap_error_deg": 0.0,
+        "ring_gap_error_deg": 0.0
+      },
+      {
+        "planet_angle_deg": 234.0,
+        "sun_gap_error_deg": 0.0,
+        "ring_gap_error_deg": 0.0
+      }
+    ],
+    "passes": true,
+    "checks": {
+      "tooth_relation": true,
+      "center_distance": true,
+      "planet_count": true,
+      "planet_centers_on_carrier_circle": true,
+      "equal_spacing": false,
+      "planet_phase": true,
+      "sun_self_intersection": true,
+      "planet_0_self_intersection": true,
+      "planet_1_self_intersection": true,
+      "planet_2_self_intersection": true,
+      "ring_self_intersection": true,
+      "willis_all_states": true,
+      "ratio_A": true,
+      "ratio_B": true,
+      "ratio_C": true,
+      "direction_A_planet_opposite_sun": true,
+      "direction_C_ring_opposite_sun": true,
+      "direction_B_carrier_same_as_ring": true,
+      "no_initial_solid_overlap": true
+    },
+    "interference": {
+      "sun": 0,
+      "ring": 0
+    }
+  },
+  "B": {
+    "summary": {
+      "module_m": 0.025,
+      "sun_teeth": 24,
+      "planet_teeth": 18,
+      "ring_teeth": 60,
+      "planet_count": 3,
+      "center_distance_m": 0.525,
+      "sun_pitch_radius_m": 0.30000000000000004,
+      "planet_pitch_radius_m": 0.225,
+      "ring_pitch_radius_m": 0.75,
+      "ring_tip_radius_m": 0.73875,
+      "ring_root_radius_m": 0.78125,
+      "ring_outer_radius_m": 0.82125,
+      "planet_angles_deg": [
+        0.0,
+        120.0,
+        240.0
+      ],
+      "is_equal_spacing": true,
+      "assembly_integer_condition": true
+    },
+    "states": {
+      "ring_fixed": {
+        "omega_sun": 1.0,
+        "omega_ring": 0.0,
+        "omega_carrier": 0.2857142857142857,
+        "omega_planet": -0.6666666666666666,
+        "willis_residual": 0.0,
+        "carrier_over_sun": 0.2857142857142857,
+        "carrier_over_ring": null,
+        "ring_over_sun": 0.0,
+        "planet_over_sun": -0.6666666666666666
+      },
+      "sun_fixed": {
+        "omega_sun": 0.0,
+        "omega_ring": 1.0,
+        "omega_carrier": 0.7142857142857143,
+        "omega_planet": 1.6666666666666665,
+        "willis_residual": 0.0,
+        "carrier_over_sun": null,
+        "carrier_over_ring": 0.7142857142857143,
+        "ring_over_sun": null,
+        "planet_over_sun": null
+      },
+      "carrier_fixed": {
+        "omega_sun": 1.0,
+        "omega_ring": -0.4,
+        "omega_carrier": 0.0,
+        "omega_planet": -1.3333333333333333,
+        "willis_residual": 0.0,
+        "carrier_over_sun": 0.0,
+        "carrier_over_ring": -0.0,
+        "ring_over_sun": -0.4,
+        "planet_over_sun": -1.3333333333333333
+      }
+    },
+    "phase_errors": [
+      {
+        "planet_angle_deg": 0.0,
+        "sun_gap_error_deg": 0.0,
+        "ring_gap_error_deg": 0.0
+      },
+      {
+        "planet_angle_deg": 120.0,
+        "sun_gap_error_deg": 0.0,
+        "ring_gap_error_deg": 0.0
+      },
+      {
+        "planet_angle_deg": 240.0,
+        "sun_gap_error_deg": 0.0,
+        "ring_gap_error_deg": 0.0
+      }
+    ],
+    "passes": true,
+    "checks": {
+      "tooth_relation": true,
+      "center_distance": true,
+      "planet_count": true,
+      "planet_centers_on_carrier_circle": true,
+      "equal_spacing": true,
+      "planet_phase": true,
+      "sun_self_intersection": true,
+      "planet_0_self_intersection": true,
+      "planet_1_self_intersection": true,
+      "planet_2_self_intersection": true,
+      "ring_self_intersection": true,
+      "willis_all_states": true,
+      "ratio_A": true,
+      "ratio_B": true,
+      "ratio_C": true,
+      "direction_A_planet_opposite_sun": true,
+      "direction_C_ring_opposite_sun": true,
+      "direction_B_carrier_same_as_ring": true,
+      "no_initial_solid_overlap": true
+    },
+    "interference": {
+      "sun": 0,
+      "ring": 0
+    }
+  },
+  "willis_formula": "Zs(ws-wc) + Zr(wr-wc) = 0",
+  "A_ratio_carrier_over_sun": 0.25,
+  "B_ratio_carrier_over_ring": 0.7142857142857143
+}

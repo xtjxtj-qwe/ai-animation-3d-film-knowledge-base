@@ -1,0 +1,57 @@
+{
+  "experiment": "MechanicalPlanetaryGear01",
+  "branch": "learning/mechanical-planetary-gear-01",
+  "base_branch": "learning/mechanical-transmission-api-guard-01",
+  "base_commit": "aca1aec023f55cd15000a69c91b8913f1ef49d9d",
+  "source_repository": "xtjxtj-qwe/ai-animation-3d-film-knowledge-base",
+  "python_version": "3.13.16",
+  "blender_version": "4.5.10 LTS",
+  "ffmpeg": "9.1-full_build",
+  "coordinate_system": "X-Z plane, Y thickness, metres, CCW positive",
+  "groups": {
+    "A": {
+      "module_m": 0.02,
+      "sun_teeth": 20,
+      "planet_teeth": 20,
+      "ring_teeth": 60,
+      "planet_count": 3,
+      "planet_angles_deg": [0.0, 126.0, 234.0],
+      "center_distance_m": 0.4,
+      "equal_spacing": false,
+      "assembly_integer_condition": false
+    },
+    "B": {
+      "module_m": 0.025,
+      "sun_teeth": 24,
+      "planet_teeth": 18,
+      "ring_teeth": 60,
+      "planet_count": 3,
+      "planet_angles_deg": [0.0, 120.0, 240.0],
+      "center_distance_m": 0.525,
+      "equal_spacing": true,
+      "assembly_integer_condition": true
+    }
+  },
+  "sample_policy": {
+    "state": "A_ring_fixed",
+    "duration_s": 4.0,
+    "fps": 24,
+    "frames": 96,
+    "resolution": [1080, 1080],
+    "sun_omega_rad_s": 3.141592653589793,
+    "carrier_omega_rad_s": 0.7853981633974483,
+    "planet_omega_rad_s": -1.5707963267948966,
+    "ring_omega_rad_s": 0.0
+  },
+  "evidence_levels": {
+    "theory": ["Willis equation", "Zr=Zs+2Zp", "three fixed-member ratios"],
+    "code_verified": ["geometry", "phase", "self-intersection", "24-step overlap screen", "Willis residuals"],
+    "blender_measured": ["sun angle", "carrier angle", "planet centre radius", "planet spin angle"],
+    "unverified": ["real contact", "load", "backlash", "efficiency", "strength", "manufacturability"]
+  },
+  "notes": [
+    "The internal ring outline is illustrative, with reduced tooth thickness and shortened tip.",
+    "A group cannot use equal 120-degree spacing because (Zs+Zr)/3 is not an integer.",
+    "The carrier spokes are drawn in front of the gear plane for visual readability."
+  ]
+}

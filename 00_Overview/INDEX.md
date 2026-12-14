@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-transmission-api-guard-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`，齿轮齿条在 `learning/mechanical-rack-pinion-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-planetary-gear-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`，齿轮齿条在 `learning/mechanical-rack-pinion-01`，接口加固在 `learning/mechanical-transmission-api-guard-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -44,6 +44,11 @@
 | 齿轮齿条运动学 | [RACK_KINEMATICS.md](../experiments/MechanicalRackPinion01/knowledge/RACK_KINEMATICS.md) | `v=rω`、一圈 `z p`、4 s 正反向、Blender 关键帧、实测 |
 | 齿轮齿条可复用代码 | [reusable/README.md](../experiments/MechanicalRackPinion01/reusable/README.md) | `rack_geometry.py`、`rack_motion.py`、`rack_validation.py` |
 | 齿轮齿条验证与边界 | [VALIDATION_REPORT.md](../experiments/MechanicalRackPinion01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalRackPinion01/validation/KNOWN_LIMITATIONS.md) | A/B/C 参数、96 帧实测、接触/导轨 GAP |
+| 行星齿轮原理 | [PLANETARY_PRINCIPLES.md](../experiments/MechanicalPlanetaryGear01/knowledge/PLANETARY_PRINCIPLES.md) | 太阳/行星/齿圈/行星架、`Zr=Zs+2Zp`、Willis、三种固定状态、内外啮合 |
+| 行星齿轮几何与装配 | [PLANETARY_GEOMETRY_AND_ASSEMBLY.md](../experiments/MechanicalPlanetaryGear01/knowledge/PLANETARY_GEOMETRY_AND_ASSEMBLY.md) | 中心距、齿顶/齿根、齿槽相位、`(Zs+Zr)/n`、A 组非等分限制、内齿圈近似 |
+| 行星齿轮运动学 | [PLANETARY_KINEMATICS.md](../experiments/MechanicalPlanetaryGear01/knowledge/PLANETARY_KINEMATICS.md) | `ωc`、`ωp`、A/B/C 传动比、方向、4 s 样片实测 |
+| 行星齿轮可复用代码 | [reusable/README.md](../experiments/MechanicalPlanetaryGear01/reusable/README.md) | `planetary_geometry.py`、`planetary_kinematics.py`、`planetary_validation.py` |
+| 行星齿轮验证与边界 | [VALIDATION_REPORT.md](../experiments/MechanicalPlanetaryGear01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalPlanetaryGear01/validation/KNOWN_LIMITATIONS.md) | A/B 组、34 项测试、24 步干涉、96 帧实测、内齿圈/接触 GAP |
 
 > 机械实验资产是**独立实验资产**，不占下方 30 条领域知识条目的计数。入口与检索规则的完整说明见第 8–10 节。
 
@@ -413,3 +418,86 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 ### 11.4 Agent 调用说明
 
 未来任务构造齿轮副或齿轮齿条时，应让主动/从动件共享模数、压力角、齿顶高系数和齿根高系数；不匹配会直接抛 `ValueError`。读取 `sample()` 时必须使用 `displacement_positive_x` / `velocity_positive_x`，不能用位移符号推断速度方向。
+
+## 12. MechanicalPlanetaryGear01 行星齿轮实验资产
+
+> 资产 ID 前缀：`MECH-PLANET`
+> 实验目录：[experiments/MechanicalPlanetaryGear01](../experiments/MechanicalPlanetaryGear01/)
+> 实验分支：`learning/mechanical-planetary-gear-01`
+> 状态：实验验证（E2，范围仅限标准简单行星排、刚体 Willis 运动学/二维离散几何筛查）
+
+### 12.1 结论
+
+- 建立 `Zr=Zs+2Zp` 的标准简单行星排：太阳轮、3 个行星轮、内齿圈、行星架。
+- A 组 `m=0.020, Zs=20, Zp=20, Zr=60`，`a=0.400 m`；`(Zs+Zr)/3=80/3` 非整数，3 个行星轮用 `0°/126°/234°` 非等分装配，已显式记录，不冒充等分。
+- B 组 `m=0.025, Zs=24, Zp=18, Zr=60`，`a=0.525 m`；`(24+60)/3=28`，`0°/120°/240°` 等分通过。
+- A/B 两组的 Willis 残差、A/B/C 传动比、方向、相位、自交、24 步离散重叠均通过；自动测试 `34 PASS, 0 FAIL`。
+- 4 s / 96 帧 / 24 fps / 1080×1080 样片：太阳轮旋转、行星轮公转+自转、行星架转动、内齿圈固定均可观察。
+
+### 12.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-PLANET-K1` | [PLANETARY_PRINCIPLES.md](../experiments/MechanicalPlanetaryGear01/knowledge/PLANETARY_PRINCIPLES.md) | 构件、`Zr=Zs+2Zp`、内外啮合、Willis、三种固定状态、与普通齿轮副区别、错误清单 |
+| `MECH-PLANET-K2` | [PLANETARY_GEOMETRY_AND_ASSEMBLY.md](../experiments/MechanicalPlanetaryGear01/knowledge/PLANETARY_GEOMETRY_AND_ASSEMBLY.md) | 中心距、齿顶/齿根、相位约定、等间距条件、A 组非等分、内齿圈近似、离散筛查 |
+| `MECH-PLANET-K3` | [PLANETARY_KINEMATICS.md](../experiments/MechanicalPlanetaryGear01/knowledge/PLANETARY_KINEMATICS.md) | `ωc`、`ωp`、A/B/C 比值与方向表、采样、4 s 实测参数 |
+
+### 12.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [planetary_geometry.py](../experiments/MechanicalPlanetaryGear01/reusable/planetary_geometry.py) | `PlanetaryGearSet`、`ExternalGear`、太阳/行星/内齿圈轮廓、中心距、行星角度 | Python 标准库 |
+| [planetary_kinematics.py](../experiments/MechanicalPlanetaryGear01/reusable/planetary_kinematics.py) | `PlanetaryKinematics`、Willis、A/B/C 状态、传动比、时间采样 | Python 标准库 |
+| [planetary_validation.py](../experiments/MechanicalPlanetaryGear01/reusable/planetary_validation.py) | 齿数/中心距/相位/自交/24 步离散重叠/Willis/传动比验证 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalPlanetaryGear01/reusable/examples/minimal_example.py) | A/B 两组几何 → 三状态 → 验证最小示例，实际运行通过 | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalPlanetaryGear01/reusable/README.md) | 参数、单位、相位、调用、限制 | — |
+
+### 12.4 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalPlanetaryGear01/validation/VALIDATION_REPORT.md) | A/B 参数、34 项测试、Willis/传动比、24 步干涉、96 帧实测 |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalPlanetaryGear01/validation/KNOWN_LIMITATIONS.md) | 内齿圈近似、A 组非等分、仅运动学、无接触/载荷/强度 |
+| [planetary_validation_results.json](../experiments/MechanicalPlanetaryGear01/validation/planetary_validation_results.json) | 完整结构化结果 |
+| [test_results.txt](../experiments/MechanicalPlanetaryGear01/validation/test_results.txt) | `34 PASS, 0 FAIL` 实际记录 |
+| [blender_motion.csv](../experiments/MechanicalPlanetaryGear01/validation/blender_motion.csv) | 96 帧太阳/行星架/行星轮角度与中心实测 |
+| [blender_metrics.json](../experiments/MechanicalPlanetaryGear01/validation/blender_metrics.json) | 角度/半径误差 |
+| [source_metrics.json](../experiments/MechanicalPlanetaryGear01/validation/source_metrics.json) | 参数、版本、样片元数据、证据等级 |
+| [MechanicalPlanetaryGear01_4s.mp4](../experiments/MechanicalPlanetaryGear01/renders/MechanicalPlanetaryGear01_4s.mp4) | 4 s、1080×1080、24 fps、96 帧行星样片 |
+| [planetary_contact_sheet.png](../experiments/MechanicalPlanetaryGear01/renders/planetary_contact_sheet.png) | 5 帧接触表 |
+
+### 12.5 检索词
+
+- 行星齿轮 / Planetary Gear
+- 太阳轮 / Sun Gear
+- 行星轮 / Planet Gear
+- 内齿圈 / Ring Gear
+- 行星架 / Carrier
+- Willis 公式 / Willis Equation
+- `Zr=Zs+2Zp`
+- 行星传动比 / Planetary Ratio
+- 自转与公转 / Spin and Orbit
+- 等间距装配 / Equal Spacing Assembly
+- 非等分装配 / Non-equal Spacing
+- 内啮合 / Internal Mesh
+
+### 12.6 历史实验关联
+
+| 实验 | 关联 | 可组合方式 |
+|------|------|------------|
+| [MechanicalGearPair01](../experiments/MechanicalGearPair01/README.md) | 旋转—旋转传动；外齿轮几何/渐开线同源 | 行星排作为减速级，齿轮副作为定轴级；两套模块分别验证 |
+| [MechanicalRackPinion01](../experiments/MechanicalRackPinion01/README.md) | 旋转—直线传动 | 行星架输出接齿轮齿条，可做“行星减速 + 直线输出”；不能把行星排和齿条混成一个运动模块 |
+| [MechanicalCamFollower01](../experiments/MechanicalCamFollower01/README.md) | 轮廓驱动往复 | 行星架输出可驱动凸轮；相位和负载需另做 |
+| [MechanicalSliderCrank01](../experiments/MechanicalSliderCrank01/README.md) | 旋转—直线转换 | 行星架输出可接曲柄滑块；非线性闭环与行星 Willi 关系必须分开验证 |
+| [MechanicalFourBar01](../experiments/MechanicalFourBar01/README.md) | 多构件平面闭环 | 行星架可驱动四杆；闭环求解另做 |
+| [MechanicalHingePiston01](../experiments/MechanicalHingePiston01/README.md) | 铰接/直线导向 | 行星输出 + 铰接/活塞；导轨和支承另做 |
+
+### 12.7 Agent 调用说明
+
+1. 任务涉及行星齿轮、太阳轮/行星轮/内齿圈/行星架、Willis 公式、自转/公转、等间距装配时，先读本节与 `MECH-PLANET-K1/K2/K3`。
+2. 需要行星几何时调用 `planetary_geometry.py`；需要传动比/角速度时调用 `planetary_kinematics.py`；不要复制 `scripts/build_planetary_gear.py` 的场景代码。
+3. 新参数必须先满足 `Zr=Zs+2Zp`，再检查 `(Zs+Zr)/n` 与行星轮相位；A 组 `(20+60)/3` 非整数，不能直接用 120° 等分。
+4. 本实验只支持标准简单行星排、偶数 `Zp`、刚性运动学、20° 压力角、二维离散干涉筛查；复合行星排、锥齿轮、真实接触、载荷、强度、制造公差必须另做。
+5. 内齿圈轮廓是示意近似，不能用于制造或接触应力分析；`Willis` 残差为 0 不等于真实动力学成立。
+6. 读取 Blender 数据时注意：`rotation_euler.y = -angle`；`sample()` 的角度是相对初始姿态的刚体转角，几何轮廓已经带 `180/Zs`、`180/Zr` 相位，不能重复叠加。
+
