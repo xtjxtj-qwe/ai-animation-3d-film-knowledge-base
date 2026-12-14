@@ -6,7 +6,8 @@
 - 实验目录：`experiments/MechanicalSceneTransferValidation01/`
 - 新机器：**机械往复搬运—定位—夹紧单元**（Whitworth 急回滑座 + 12/24 齿轮副（减速 2:1、外啮合反向、运动学 −0.5）+ 肘节夹紧）
 - 本阶段功能提交 SHA：`8acdf9c61dc612f1b0590d1029d33ecc9f608ccd`（已推送 `origin/learning/scene-transfer-validation-01`）
-- SHA 回填说明：本报告在功能提交**之后**才写入该 SHA，因此回填本身是紧随其后的第二个提交；分支 HEAD 为回填提交，功能内容全部在 `8acdf9c` 中。未合并 main，未开启第八阶段。
+- SHA 回填说明：本报告在功能提交**之后**才写入该 SHA，因此回填本身是紧随其后的第二个提交；功能内容全部在 `8acdf9c` 中。未合并 main，未开启第八阶段。
+- 归档一致性修正提交 SHA：`21dea703c40f4a3b2896134f40789bd94bf2fe31`（齿轮文档修正 + `clamp_yoke` 21 对象回读 + B03 描述修正，已推送）。该条同样在提交后回填，因此本报告的末次改动是一个只写 SHA 的后续提交。
 
 ---
 
