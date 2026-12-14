@@ -1901,3 +1901,55 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 4. 相位顺序写成 `phase_invariants` 数据，让校验器通用求值；窗口对不上的旧规则会明确 SKIPPED。
 5. 交付前必须重开 `.blend` 跑 `check_transfer_scene.py`；未回读的数字不能标 VERIFIED。
 6. 未覆盖：`GAP-040` 仍 OPEN（10+ 异构需求、冲突消解、空间机构、拓扑变化未验证）；本阶段新增 `GAP-041`（定位能力缺失）。
+
+---
+
+## 31. MechanicalSpatialAssembly01 · 复杂机械场景空间结构与自动装配系统（第八阶段）
+
+第八阶段回答第七阶段留下的问题：**机构能在数学上组合运动，不等于它们已在三维空间中正确装配。** 新阶段建立独立的机械装配数据层（Part / SubAssembly / Assembly / Joint / Datum / Constraint），把前七阶段已有的齿轮、曲柄滑块、凸轮机构模块组织成一台「齿轮驱动曲柄滑块夹紧工作单元」。所有世界位姿由「局部安装变换 + 层级 + 约束 + 机构解算」导出，不手工写世界坐标。
+
+### 31.1 核心结论
+
+- **装配结构**：16 Part / 6 SubAssembly / 1 Assembly / 14 Joint（fixed 7、revolute 5、prismatic 2）；缺失引用 0、重复 ID 0、结构冲突 0、192 帧求解违规 0。
+- **坐标与约束独立表达**：Blender 集合只表达可视层级；16 个 Part 均无 Blender parent；机械约束保存在 `assembly.json`，不是把父子关系包装成 Joint。
+- **机构复用**：`ExternalGearPair`（中心距 0.144 m）、`slider_kinematics.solve`（最大闭合误差 2.78e-17 m）、`CamMotion`（升程 0.018 m）三个既有模块直接复用，未重写运动公式。
+- **真实回读**：重开 `.blend` 读取 192 帧 × 16 Part；最大位置误差 8.26e-09 m，最大相对四元数角误差 9.66e-06°；齿轮 50.004/25.002 rad、滑块 0.110 m、夹紧 0.018 m 均由回读测得。
+- **几何空间验证**：192 帧 × 11 对象对 = 2112 次检查；AABB/OBB 逐帧、精确三角面与间隙采样按帧抽样；非预期精确碰撞 0，齿轮副精确碰撞 0；116 次精确相交全部是设计接触对。
+- **迁移实证**：用本阶段装配模块读取第七阶段场景，导入 41 Part / 8 SubAssembly / 29 个已映射 Joint，世界位置重建误差 0.0 m；12 个 `point2d/orbit/point_link/workpiece` 绑定记为 GAP，不伪造为机械约束。
+
+### 31.2 入口与交付
+
+| 文件 | 用途 |
+|---|---|
+| [ASSEMBLY_KNOWLEDGE.md](../experiments/MechanicalSpatialAssembly01/knowledge/ASSEMBLY_KNOWLEDGE.md) | 装配层级与数据结构知识 |
+| [COORDINATE_SYSTEM_GUIDE.md](../experiments/MechanicalSpatialAssembly01/knowledge/COORDINATE_SYSTEM_GUIDE.md) | 世界/装配/局部坐标与米制约定 |
+| [JOINT_CONSTRAINT_GUIDE.md](../experiments/MechanicalSpatialAssembly01/knowledge/JOINT_CONSTRAINT_GUIDE.md) | Fixed/Revolute/Prismatic 等约束的自由度与限制 |
+| [MECHANICAL_ASSEMBLY_GUIDE.md](../experiments/MechanicalSpatialAssembly01/knowledge/MECHANICAL_ASSEMBLY_GUIDE.md) | 可复制的自动装配调用流程与禁止项 |
+| [assembly.json](../experiments/MechanicalSpatialAssembly01/validation/assembly.json) | 装配树、基准、约束、局部变换 JSON |
+| [assembly_validation.json](../experiments/MechanicalSpatialAssembly01/validation/assembly_validation.json) | 结构与约束验证结果 |
+| [blender_readback.json](../experiments/MechanicalSpatialAssembly01/validation/blender_readback.json) | 192 帧重开回读，16 Part |
+| [scene_collision_results.json](../experiments/MechanicalSpatialAssembly01/validation/scene_collision_results.json) | 逐帧空间验证原始记录 |
+| [collision_test_results.json](../experiments/MechanicalSpatialAssembly01/validation/collision_test_results.json) | 六类规定空间测试，6/6 PASS |
+| [stage07_assembly_import.json](../experiments/MechanicalSpatialAssembly01/validation/stage07_assembly_import.json) | 第七阶段迁移探针结果 |
+| [ASSEMBLY_VALIDATION_REPORT.md](../experiments/MechanicalSpatialAssembly01/validation/ASSEMBLY_VALIDATION_REPORT.md) | 装配树与约束验证报告 |
+| [SPATIAL_VALIDATION_REPORT.md](../experiments/MechanicalSpatialAssembly01/validation/SPATIAL_VALIDATION_REPORT.md) | 空间干涉与碰撞验证报告 |
+| [AUTOMATION_CAPABILITY_REPORT.md](../experiments/MechanicalSpatialAssembly01/validation/AUTOMATION_CAPABILITY_REPORT.md) | 自动装配能力 7 问评估 |
+| `blend/MechanicalSpatialAssembly01.blend` / `renders/MechanicalSpatialAssembly01.mp4` | 1280×720 / 8 s / 24 fps / 192 帧样片；保留 5 张关键帧（0001/0048/0096/0144/0192） |
+
+### 31.3 检索词
+
+- 机械装配 / mechanical assembly / assembly tree / 装配层级 / Part-SubAssembly-Assembly
+- 基准 / datum / 轴线 / 安装面 / 局部坐标系 / 齐次变换 / 世界变换
+- 装配约束 / fixed / revolute / prismatic / 自由度 / 过约束 / 欠约束
+- 空间干涉 / static interference / motion collision / clearance / AABB / OBB / BVH / triangle intersection
+- matrix_world 回读 / 192 帧 / 自动装配能力 / 跨场景迁移 / 机械约束与 Blender 父子关系区别
+
+### 31.4 Agent 调用说明
+
+1. 先读 `assembly_scene.json`，长度单位一律 m；禁止跨模块混用 mm。
+2. 用 `AssemblyTree` 建层级、用 `Joint` 表达约束；闭环件用 `mark_world_driven()` 显式登记。
+3. 世界位姿只能来自 `AssemblySolver`；不要把关键帧当成运动源。
+4. `build_assembly.py` → `build_blender_assembly.py` → `readback_blender.py` → `run_scene_spatial_validation.py` 顺序不可跳。
+5. AABB/OBB 结果只能写候选；只有精确三角面相交才可写碰撞。
+6. 回读必须重开 `.blend`；192 帧实测误差按 float32 阈值判定，不用 `acos(dot)`。
+7. 新项目尺寸仍是 PROJECT_PARAMETER；未覆盖的需求记 GAP（GAP-042/043）。

@@ -1,0 +1,72 @@
+{
+  "scene_name": "gear_driven_slider_crank_clamp_cell",
+  "title_zh": "齿轮驱动曲柄滑块夹紧工作单元",
+  "stage": 8,
+  "unit": "m",
+  "plane": "XZ",
+  "depth_axis": "Y",
+  "duration_s": 8.0,
+  "fps": 24,
+  "motion": {
+    "motor_rpm": 60.0,
+    "gear": {
+      "module_m": 0.008,
+      "driver_teeth": 12,
+      "driven_teeth": 24,
+      "pressure_angle_deg": 20.0,
+      "driver_center_x": -0.18,
+      "driver_center_z": 0.16,
+      "thickness_m": 0.024
+    },
+    "slider_crank": {
+      "crank_radius_m": 0.055,
+      "rod_length_m": 0.165,
+      "pivot_x": 0.0,
+      "pivot_z": 0.16,
+      "guide_z": 0.16
+    },
+    "clamp": {
+      "type": "cam_lift",
+      "lift_m": 0.018,
+      "drive": "shaft_cam",
+      "phase_offset_deg": 180.0,
+      "rise_start_deg": 40.0,
+      "rise_end_deg": 100.0,
+      "high_dwell_end_deg": 200.0,
+      "return_end_deg": 270.0,
+      "pad_rest_z": 0.112,
+      "pad_x": 0.235,
+      "workpiece_top_z": 0.094
+    }
+  },
+  "layout": {
+    "frame": {"center": [0.05, 0.0, -0.11], "size": [0.72, 0.16, 0.30]},
+    "table": {"center": [0.235, 0.0, 0.055], "size": [0.20, 0.10, 0.03]},
+    "gear_y_layers": {"driver": 0.055, "driven": 0.055},
+    "crank_y": 0.0,
+    "rod_y": 0.03,
+    "slider_y": 0.0
+  },
+  "camera_rig": [
+    {
+      "name": "camera_main",
+      "location": [-0.55, -1.35, 0.48],
+      "target": [0.05, 0.0, 0.11],
+      "lens": 42.0,
+      "main": true
+    },
+    {
+      "name": "camera_detail",
+      "location": [0.34, -0.70, 0.30],
+      "target": [0.14, 0.0, 0.13],
+      "lens": 52.0
+    }
+  ],
+  "output": {"resolution": [1280, 720], "frames": 192},
+  "reuse": [
+    "experiments/MechanicalGearPair01/reusable/gear_motion.py::ExternalGearPair",
+    "experiments/MechanicalSliderCrank01/scripts/slider_kinematics.py::solve",
+    "experiments/MechanicalCamFollower01/reusable/cam_motion.py::CamMotion"
+  ],
+  "notes": "曲柄滑块资产已存在（MechanicalSliderCrank01），复用其解算公式；齿轮复用 ExternalGearPair；夹紧用 CamMotion 升程而非手写关键帧。所有零件世界位姿由装配树+约束+机构解算导出，不手工写世界坐标。"
+}

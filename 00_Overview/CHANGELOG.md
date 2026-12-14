@@ -409,6 +409,26 @@
 
 ---
 
+## 2026-12-14（MechanicalSpatialAssembly01 · 复杂机械场景空间结构与自动装配系统 · 第八阶段）
+- 变更类型：新增（装配知识 / 两类可复用模块 / 综合装配场景 / 验证报告；未改 30 条领域条目状态）
+- 涉及条目：实验知识资产 `MECH-ASP-K1~K5`；关联 `MECH-GEAR-001`、`MECH-CAM-001`、曲柄滑块既有实验资产、第六/七阶段场景框架，但不改其状态
+- 知识来源：本轮 `MechanicalSpatialAssembly01` 装配层级、米制坐标、六类约束语义、AABB/OBB/三角面分级检测；知识标记 VERIFIED / DERIVED / APPROXIMATION / UNVERIFIED
+- 变更内容：
+  - 新增 `knowledge/ASSEMBLY_KNOWLEDGE.md`、`COORDINATE_SYSTEM_GUIDE.md`、`JOINT_CONSTRAINT_GUIDE.md`、`SPATIAL_VALIDATION_GUIDE.md`、`MECHANICAL_ASSEMBLY_GUIDE.md`、`assembly_schema.json`。
+  - 新增 `reusable/assembly_structure/`：`assembly_tree.py`、`transform.py`、`datum.py`、`joint.py`、`assembly_solver.py`、`assembly_schema.json`、`test_assembly_structure.py`、最小示例与 README。
+  - 新增 `reusable/spatial_validation/`：`collision_detection.py`、`clearance_check.py`、`spatial_validator.py`、README；修复退化三角面顶点距离除零边界。
+  - 新增 `scenes/assembly_scene.json`、`scripts/build_assembly.py`、`scripts/build_blender_assembly.py`、`scripts/readback_blender.py`、`scripts/run_scene_spatial_validation.py`、`scripts/import_stage07_assembly.py`。
+  - 新增综合装配场景：16 Part / 6 SubAssembly / 14 Joint；复用齿轮副、曲柄滑块、凸轮机构模块；192 帧驱动，零求解违规。
+  - 新增 `blend/MechanicalSpatialAssembly01.blend`、`renders/main_0001/0048/0096/0144/0192.png` 关键帧与 `renders/MechanicalSpatialAssembly01.mp4`（1280×720 / 24 fps / 8 s；全 192 帧可由构建脚本重渲染）。
+  - 新增验证数据 `assembly.json`、`poses.json`、`assembly_validation.json`、`collision_test_results.json`、`scene_collision_results.json`、`blender_readback.json`、`stage07_assembly_import.json` 与三份验证报告。
+  - 更新 `00_Overview/INDEX.md` 第 31 节、本 CHANGELOG、`GAPS.md`（新增 GAP-042、GAP-043）。
+- 验证方式：装配结构 51 PASS / 0 FAIL；空间六类测试 6 PASS / 0 FAIL；回读 192 帧 × 16 Part，最大位置误差 8.26e-09 m、最大相对姿态误差 9.66e-06°；场景 2112 次 pair-check，非预期精确碰撞 0、齿轮副精确碰撞 0；第七阶段导入 41 Part / 29 Joint，重建误差 0.0 m
+- 适用技术版本：Python 3.13；Blender 4.5.10 LTS；ffmpeg 9.1
+- 实际项目验证：否（运动学、几何与结构回读；未做真实公差链、接触力、动力学与装配工艺）
+- 分支：`learning/mechanical-spatial-assembly-01`
+
+---
+
 ## 2026-12-14（MechanicalRackPinion01 · 齿轮齿条实验）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-RACK-001`；关联 `MECH-GEAR-001`、`MECH-CAM-001`、TA-001、QC-001、QC-002，但不改其状态

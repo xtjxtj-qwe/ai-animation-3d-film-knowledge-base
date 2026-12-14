@@ -1,0 +1,858 @@
+{
+  "schema_version": "1.0.0",
+  "unit": "m",
+  "assembly": {
+    "id": "Machine",
+    "kind": "assembly",
+    "local_transform": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "children": [
+      {
+        "id": "Frame",
+        "kind": "subassembly",
+        "local_transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "children": [
+          {
+            "id": "BasePlate",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.05,
+                0.0,
+                -0.11
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "center": [
+                  0.05,
+                  0.0,
+                  -0.11
+                ],
+                "size": [
+                  0.72,
+                  0.16,
+                  0.3
+                ]
+              }
+            }
+          },
+          {
+            "id": "Table",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.235,
+                0.0,
+                0.055
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "center": [
+                  0.235,
+                  0.0,
+                  0.055
+                ],
+                "size": [
+                  0.2,
+                  0.1,
+                  0.03
+                ]
+              }
+            }
+          },
+          {
+            "id": "BearingBlockDriver",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                -0.18,
+                0.0,
+                0.12
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.05,
+                  0.05,
+                  0.08
+                ]
+              }
+            }
+          },
+          {
+            "id": "BearingBlockDriven",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.12
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.05,
+                  0.05,
+                  0.08
+                ]
+              }
+            }
+          },
+          {
+            "id": "GuideRail",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.14,
+                0.0,
+                0.14
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.2,
+                  0.03,
+                  0.016
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "PowerUnit",
+        "kind": "subassembly",
+        "local_transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "children": [
+          {
+            "id": "Motor",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                -0.18,
+                0.0,
+                0.16
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "cylinder",
+              "params": {
+                "radius": 0.045,
+                "depth": 0.09,
+                "axis": "Y"
+              }
+            }
+          },
+          {
+            "id": "GearDriver",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                -0.18,
+                0.055,
+                0.16
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "spur_gear",
+              "params": {
+                "module_m": 0.008,
+                "teeth": 12,
+                "thickness": 0.024
+              }
+            }
+          },
+          {
+            "id": "GearDriven",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.055,
+                0.16
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "spur_gear",
+              "params": {
+                "module_m": 0.008,
+                "teeth": 24,
+                "thickness": 0.024
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "Transmission",
+        "kind": "subassembly",
+        "local_transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "children": [
+          {
+            "id": "Shaft",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.16
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "cylinder",
+              "params": {
+                "radius": 0.01,
+                "depth": 0.1,
+                "axis": "Y"
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ReciprocatingUnit",
+        "kind": "subassembly",
+        "local_transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "children": [
+          {
+            "id": "Crank",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.16
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "bar",
+              "params": {
+                "length": 0.11,
+                "section": [
+                  0.014,
+                  0.03
+                ]
+              }
+            }
+          },
+          {
+            "id": "ConnectingRod",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.055,
+                0.03,
+                0.16
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "bar",
+              "params": {
+                "length": 0.165,
+                "section": [
+                  0.012,
+                  0.024
+                ]
+              }
+            }
+          },
+          {
+            "id": "Slider",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.14,
+                0.0,
+                0.16
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.05,
+                  0.04,
+                  0.04
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "WorkUnit",
+        "kind": "subassembly",
+        "local_transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "children": [
+          {
+            "id": "Workpiece",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.235,
+                0.0,
+                0.082
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.032,
+                  0.032,
+                  0.024
+                ]
+              }
+            }
+          }
+        ]
+      },
+      {
+        "id": "ClampUnit",
+        "kind": "subassembly",
+        "local_transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "children": [
+          {
+            "id": "ClampArm",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.285,
+                0.0,
+                0.14200000000000002
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "bar",
+              "params": {
+                "length": 0.08,
+                "section": [
+                  0.012,
+                  0.018
+                ]
+              }
+            }
+          },
+          {
+            "id": "ClampPad",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.235,
+                0.0,
+                0.112
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.04,
+                  0.03,
+                  0.014
+                ]
+              }
+            }
+          },
+          {
+            "id": "CamDisc",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.05,
+                0.16
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "cam_disc",
+              "params": {
+                "base_radius": 0.024,
+                "lift": 0.018,
+                "law": "345",
+                "rise_start_deg": 40.0,
+                "rise_end_deg": 100.0,
+                "high_dwell_end_deg": 200.0,
+                "return_end_deg": 270.0,
+                "depth": 0.016
+              }
+            }
+          }
+        ]
+      }
+    ]
+  },
+  "joints": [
+    {
+      "id": "J_FRAME_FIX",
+      "type": "fixed",
+      "parent": "Frame",
+      "child": "BasePlate",
+      "datum": {
+        "type": "plane",
+        "point": [
+          0.05,
+          0.0,
+          -0.11
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "note": "机架固定基准"
+    },
+    {
+      "id": "J_TABLE_FIX",
+      "type": "fixed",
+      "parent": "Frame",
+      "child": "Table",
+      "datum": {
+        "type": "plane",
+        "point": [
+          0.235,
+          0.0,
+          0.055
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "note": "工作台固定"
+    },
+    {
+      "id": "J_MOTOR_FIX",
+      "type": "fixed",
+      "parent": "PowerUnit",
+      "child": "Motor",
+      "datum": {
+        "type": "plane",
+        "point": [
+          -0.18,
+          0.0,
+          0.16
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "J_GEARDRIVER_REV",
+      "type": "revolute",
+      "parent": "PowerUnit",
+      "child": "GearDriver",
+      "datum": {
+        "type": "axis",
+        "point": [
+          -0.18,
+          0.0,
+          0.16
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "J_GEARDRIVEN_REV",
+      "type": "revolute",
+      "parent": "PowerUnit",
+      "child": "GearDriven",
+      "datum": {
+        "type": "axis",
+        "point": [
+          0.0,
+          0.0,
+          0.16
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "J_SHAFT_REV",
+      "type": "revolute",
+      "parent": "Transmission",
+      "child": "Shaft",
+      "datum": {
+        "type": "axis",
+        "point": [
+          0.0,
+          0.0,
+          0.16
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      },
+      "note": "与从动齿轮同轴"
+    },
+    {
+      "id": "J_CRANK_REV",
+      "type": "revolute",
+      "parent": "ReciprocatingUnit",
+      "child": "Crank",
+      "datum": {
+        "type": "axis",
+        "point": [
+          0.0,
+          0.0,
+          0.16
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "J_SLIDER_PRI",
+      "type": "prismatic",
+      "parent": "ReciprocatingUnit",
+      "child": "Slider",
+      "datum": {
+        "type": "axis",
+        "point": [
+          0.14,
+          0.0,
+          0.16
+        ],
+        "direction": [
+          1.0,
+          0.0,
+          0.0
+        ]
+      },
+      "limits": {
+        "min_m": -0.09,
+        "max_m": 0.09
+      }
+    },
+    {
+      "id": "J_BEARING_D_FIX",
+      "type": "fixed",
+      "parent": "Frame",
+      "child": "BearingBlockDriver",
+      "datum": {
+        "type": "plane",
+        "point": [
+          -0.18,
+          0.0,
+          0.12
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "J_BEARING_N_FIX",
+      "type": "fixed",
+      "parent": "Frame",
+      "child": "BearingBlockDriven",
+      "datum": {
+        "type": "plane",
+        "point": [
+          0.0,
+          0.0,
+          0.12
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "J_GUIDE_FIX",
+      "type": "fixed",
+      "parent": "Frame",
+      "child": "GuideRail",
+      "datum": {
+        "type": "plane",
+        "point": [
+          0.14,
+          0.0,
+          0.14
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "J_WORKPIECE_FIX",
+      "type": "fixed",
+      "parent": "WorkUnit",
+      "child": "Workpiece",
+      "datum": {
+        "type": "plane",
+        "point": [
+          0.235,
+          0.0,
+          0.082
+        ],
+        "normal": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    },
+    {
+      "id": "J_CLAMPPAD_PRI",
+      "type": "prismatic",
+      "parent": "ClampUnit",
+      "child": "ClampPad",
+      "datum": {
+        "type": "axis",
+        "point": [
+          0.235,
+          0.0,
+          0.112
+        ],
+        "direction": [
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "limits": {
+        "min_m": -0.018,
+        "max_m": 0.0
+      }
+    },
+    {
+      "id": "J_CAM_REV",
+      "type": "revolute",
+      "parent": "ClampUnit",
+      "child": "CamDisc",
+      "datum": {
+        "type": "axis",
+        "point": [
+          0.0,
+          0.05,
+          0.16
+        ],
+        "direction": [
+          0.0,
+          1.0,
+          0.0
+        ]
+      }
+    }
+  ],
+  "metadata": {
+    "scene": "gear_driven_slider_crank_clamp_cell",
+    "unit": "m",
+    "note": "local transforms are base mounts; driven poses come from joints+mechanisms"
+  }
+}

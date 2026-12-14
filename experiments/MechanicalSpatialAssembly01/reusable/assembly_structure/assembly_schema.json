@@ -1,0 +1,116 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/mechanical-assembly-01.schema.json",
+  "title": "Mechanical Assembly Tree & Constraints",
+  "type": "object",
+  "required": ["schema_version", "assembly"],
+  "additionalProperties": false,
+  "properties": {
+    "schema_version": { "const": "1.0.0" },
+    "unit": { "const": "m", "description": "SI metres; angles in radians unless _deg suffix" },
+    "assembly": { "$ref": "#/$defs/node" },
+    "joints": {
+      "type": "array",
+      "items": { "$ref": "#/$defs/joint" },
+      "description": "Independent mechanical constraints; NOT Blender parenting"
+    },
+    "metadata": { "type": "object" }
+  },
+  "$defs": {
+    "vec3": {
+      "type": "array", "minItems": 3, "maxItems": 3,
+      "items": { "type": "number" }
+    },
+    "quat": {
+      "type": "array", "minItems": 4, "maxItems": 4,
+      "items": { "type": "number" },
+      "description": "Quaternion in (x, y, z, w) order"
+    },
+    "transform": {
+      "type": "object",
+      "required": ["position", "quaternion"],
+      "additionalProperties": false,
+      "properties": {
+        "position": { "$ref": "#/$defs/vec3" },
+        "quaternion": { "$ref": "#/$defs/quat" }
+      }
+    },
+    "datum": {
+      "oneOf": [
+        {
+          "type": "object",
+          "required": ["type", "point", "direction"],
+          "properties": {
+            "type": { "const": "axis" },
+            "point": { "$ref": "#/$defs/vec3" },
+            "direction": { "$ref": "#/$defs/vec3" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "point", "normal"],
+          "properties": {
+            "type": { "const": "plane" },
+            "point": { "$ref": "#/$defs/vec3" },
+            "normal": { "$ref": "#/$defs/vec3" }
+          }
+        },
+        {
+          "type": "object",
+          "required": ["type", "point"],
+          "properties": {
+            "type": { "const": "point" },
+            "point": { "$ref": "#/$defs/vec3" }
+          }
+        }
+      ]
+    },
+    "node": {
+      "type": "object",
+      "required": ["id", "kind"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "kind": { "enum": ["assembly", "subassembly", "part"] },
+        "local_transform": { "$ref": "#/$defs/transform" },
+        "mesh": {
+          "type": "object",
+          "properties": {
+            "recipe": { "type": "string" },
+            "params": { "type": "object" }
+          }
+        },
+        "datum": { "$ref": "#/$defs/datum" },
+        "children": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/node" }
+        }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "kind": { "enum": ["assembly", "subassembly"] } } },
+          "then": { "required": ["children"] }
+        }
+      ]
+    },
+    "joint": {
+      "type": "object",
+      "required": ["id", "type", "parent", "child"],
+      "properties": {
+        "id": { "type": "string", "minLength": 1 },
+        "type": { "enum": ["fixed", "revolute", "prismatic", "cylindrical", "rigid"] },
+        "parent": { "type": "string", "description": "node id (structure or reference)" },
+        "child": { "type": "string", "description": "node id" },
+        "datum": { "$ref": "#/$defs/datum" },
+        "limits": {
+          "type": "object",
+          "properties": {
+            "min_m": { "type": "number" },
+            "max_m": { "type": "number" }
+          }
+        },
+        "axis_world_hint": { "$ref": "#/$defs/vec3" },
+        "note": { "type": "string" }
+      }
+    }
+  }
+}

@@ -1,0 +1,187 @@
+{
+  "meta": {
+    "note": "AABB/OBB hits are candidates only; exact triangle intersection is required before claiming collision. Clearance is vertex-triangle sampled.",
+    "unit": "m",
+    "level_order": [
+      "broad:AABB",
+      "narrow:OBB-SAT",
+      "exact:triangles"
+    ]
+  },
+  "tests": [
+    {
+      "id": "T1_separated",
+      "description": "两个物体完全分离",
+      "pass": true,
+      "result": {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "frame": null,
+        "aabb_candidate": false,
+        "obb_candidate": false,
+        "exact_collision": false,
+        "clearance": {
+          "aabb_lower_bound_m": 0.4,
+          "sampled_min_m": 0.4,
+          "signed_m": 0.4,
+          "threshold_m": 0.005,
+          "below_threshold": false,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "safe"
+      }
+    },
+    {
+      "id": "T2_slight_overlap",
+      "description": "两个物体轻微相交",
+      "pass": true,
+      "result": {
+        "pair": [
+          "A",
+          "B"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": true,
+        "exact_collision": true,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 0.0,
+          "signed_m": 0.0,
+          "threshold_m": 0.005,
+          "below_threshold": true,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "collision"
+      }
+    },
+    {
+      "id": "T3_containment",
+      "description": "一个物体完全包含另一个",
+      "pass": true,
+      "result": {
+        "pair": [
+          "outer",
+          "inner"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": true,
+        "exact_collision": false,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 0.15000000000000002,
+          "signed_m": 0.15000000000000002,
+          "threshold_m": 0.005,
+          "below_threshold": false,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "candidate_only"
+      }
+    },
+    {
+      "id": "T4_aabb_false_positive",
+      "description": "旋转/斜置物体包围盒相交但网格不相交",
+      "pass": true,
+      "result": {
+        "pair": [
+          "barA",
+          "barB"
+        ],
+        "frame": null,
+        "aabb_candidate": true,
+        "obb_candidate": true,
+        "exact_collision": false,
+        "clearance": {
+          "aabb_lower_bound_m": 0.0,
+          "sampled_min_m": 0.20413203435596428,
+          "signed_m": 0.20413203435596428,
+          "threshold_m": 0.005,
+          "below_threshold": false,
+          "level": "vertex_triangle_sample"
+        },
+        "verdict": "candidate_only"
+      }
+    },
+    {
+      "id": "T5_motion_collision",
+      "description": "两个运动物体在某一帧发生碰撞",
+      "pass": true,
+      "summary": {
+        "frames_checked": 8,
+        "pair_checks": 8,
+        "exact_collisions": 3,
+        "collision_pairs": [
+          {
+            "pair": [
+              "fixed",
+              "moving"
+            ],
+            "frame": 4,
+            "aabb": true,
+            "obb": true,
+            "exact": true
+          },
+          {
+            "pair": [
+              "fixed",
+              "moving"
+            ],
+            "frame": 5,
+            "aabb": true,
+            "obb": true,
+            "exact": true
+          },
+          {
+            "pair": [
+              "fixed",
+              "moving"
+            ],
+            "frame": 6,
+            "aabb": true,
+            "obb": true,
+            "exact": true
+          }
+        ],
+        "collision_frames": [
+          4,
+          5,
+          6
+        ],
+        "coarse_only_candidates": 0,
+        "candidate_pairs": [],
+        "clearance_warnings": 0,
+        "warning_pairs": [],
+        "min_sampled_clearance_m": 0.0,
+        "threshold_m": 0.001,
+        "note": "AABB/OBB hits are candidates only; only exact triangle intersection is reported as collision. Clearance is a vertex-triangle sample."
+      }
+    },
+    {
+      "id": "T6_motion_clearance",
+      "description": "整个运动区间保持安全间隙",
+      "pass": true,
+      "summary": {
+        "frames_checked": 8,
+        "pair_checks": 8,
+        "exact_collisions": 0,
+        "collision_pairs": [],
+        "collision_frames": [],
+        "coarse_only_candidates": 0,
+        "candidate_pairs": [],
+        "clearance_warnings": 0,
+        "warning_pairs": [],
+        "min_sampled_clearance_m": 0.11000000000000003,
+        "threshold_m": 0.005,
+        "note": "AABB/OBB hits are candidates only; only exact triangle intersection is reported as collision. Clearance is a vertex-triangle sample."
+      }
+    }
+  ],
+  "summary": {
+    "total": 6,
+    "pass": 6,
+    "fail": 0
+  }
+}

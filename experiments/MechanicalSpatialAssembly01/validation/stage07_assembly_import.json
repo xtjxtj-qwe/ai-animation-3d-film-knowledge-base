@@ -1,0 +1,1955 @@
+{
+  "source": {
+    "plan": "experiments/MechanicalSceneTransferValidation01/validation/scene_plan.json",
+    "readback_frame_1": "experiments/MechanicalSceneTransferValidation01/validation/blender_readback.json"
+  },
+  "target_module": "experiments/MechanicalSpatialAssembly01/reusable/assembly_structure",
+  "scope": "partial assembly import (structure + constraint subset), not stage-07 motion re-solve",
+  "part_count": 41,
+  "subassembly_count": 8,
+  "joint_count": 29,
+  "mapped_joint_types": {
+    "fixed": 20,
+    "revolute": 7,
+    "prismatic": 2
+  },
+  "unmapped_bindings": [
+    {
+      "object": "clamp_pad",
+      "group": "clamp",
+      "binding_type": "point2d",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "clamp_link_in",
+      "group": "clamp",
+      "binding_type": "point_link",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "clamp_link_out",
+      "group": "clamp",
+      "binding_type": "point_link",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "clamp_pin",
+      "group": "clamp",
+      "binding_type": "point2d",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "clamp_yoke",
+      "group": "clamp",
+      "binding_type": "point2d",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "wq_crank_pin",
+      "group": "whitworth",
+      "binding_type": "orbit",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "wq_link",
+      "group": "whitworth",
+      "binding_type": "point_link",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "wq_slider_pin",
+      "group": "whitworth",
+      "binding_type": "point2d",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "workpiece_0",
+      "group": "workpiece_transfer",
+      "binding_type": "workpiece",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "workpiece_1",
+      "group": "workpiece_transfer",
+      "binding_type": "workpiece",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "workpiece_2",
+      "group": "workpiece_transfer",
+      "binding_type": "workpiece",
+      "reason": "no equivalent stage-08 mechanical joint"
+    },
+    {
+      "object": "workpiece_3",
+      "group": "workpiece_transfer",
+      "binding_type": "workpiece",
+      "reason": "no equivalent stage-08 mechanical joint"
+    }
+  ],
+  "solver_issues": [
+    "under-constraint hint: part clamp_pad has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part clamp_link_in has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part clamp_link_out has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part clamp_pin has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part clamp_yoke has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part wq_crank_pin has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part wq_link has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part wq_slider_pin has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part workpiece_0 has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part workpiece_1 has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part workpiece_2 has no driving or fixed joint (may be a passive sub-part)",
+    "under-constraint hint: part workpiece_3 has no driving or fixed joint (may be a passive sub-part)"
+  ],
+  "max_world_position_reconstruction_error_m": 0.0,
+  "assembly": {
+    "schema_version": "1.0.0",
+    "unit": "m",
+    "assembly": {
+      "id": "Stage07Imported",
+      "kind": "assembly",
+      "local_transform": {
+        "position": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "quaternion": [
+          0.0,
+          0.0,
+          0.0,
+          1.0
+        ]
+      },
+      "children": [
+        {
+          "id": "clamp",
+          "kind": "subassembly",
+          "local_transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "children": [
+            {
+              "id": "clamp_bracket",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.1067130112285029,
+                  0.035,
+                  0.1601
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.042,
+                    0.056,
+                    0.052
+                  ]
+                }
+              }
+            },
+            {
+              "id": "clamp_cam",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.0,
+                  -0.15,
+                  0.0
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "cam_disc",
+                "params": {
+                  "base_radius": 0.03,
+                  "lift": 0.0035,
+                  "depth": 0.016,
+                  "law": "345",
+                  "rise_start_deg": 199.8,
+                  "rise_end_deg": 223.2,
+                  "high_dwell_end_deg": 252.0,
+                  "return_end_deg": 273.6
+                }
+              }
+            },
+            {
+              "id": "clamp_pad",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.081499,
+                  -0.075,
+                  0.061507
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "toggle_pad",
+                "params": {
+                  "width": 0.04,
+                  "height": 0.012,
+                  "depth": 0.05,
+                  "origin": "bottom_center"
+                }
+              }
+            },
+            {
+              "id": "clamp_link_in",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.094106,
+                  0.03,
+                  0.114303
+                ],
+                "quaternion": [
+                  0.0,
+                  0.7954263484063621,
+                  0.0,
+                  0.6060502654573471
+                ]
+              },
+              "mesh": {
+                "recipe": "link_unit",
+                "params": {
+                  "section": [
+                    0.011,
+                    0.014
+                  ]
+                }
+              }
+            },
+            {
+              "id": "clamp_link_out",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.086025,
+                  0.03,
+                  0.031281
+                ],
+                "quaternion": [
+                  -0.0,
+                  -0.7485600299090909,
+                  -0.0,
+                  0.6630670264931751
+                ]
+              },
+              "mesh": {
+                "recipe": "link_unit",
+                "params": {
+                  "section": [
+                    0.011,
+                    0.014
+                  ]
+                }
+              }
+            },
+            {
+              "id": "clamp_pin",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.090551,
+                  0.03,
+                  -0.005945
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "cylinder",
+                "params": {
+                  "radius": 0.005,
+                  "depth": 0.022,
+                  "axis": "Y"
+                }
+              }
+            },
+            {
+              "id": "clamp_yoke",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.081499,
+                  -0.075,
+                  0.061507
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.034,
+                    0.135,
+                    0.03
+                  ],
+                  "offset": [
+                    0.0,
+                    0.0525,
+                    0.016
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "frame",
+          "kind": "subassembly",
+          "local_transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "children": [
+            {
+              "id": "clamp_hanger",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.1067130112285029,
+                  0.035,
+                  0.21509999999999999
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.022,
+                    0.022,
+                    0.11
+                  ]
+                }
+              }
+            },
+            {
+              "id": "base_plate",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.13,
+                  0.02,
+                  -0.2
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    1.02,
+                    0.46,
+                    0.02
+                  ]
+                }
+              }
+            },
+            {
+              "id": "column_left",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.262,
+                  0.0,
+                  0.055
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.048,
+                    0.24,
+                    0.49
+                  ]
+                }
+              }
+            },
+            {
+              "id": "column_right",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.522,
+                  0.0,
+                  0.055
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.048,
+                    0.24,
+                    0.49
+                  ]
+                }
+              }
+            },
+            {
+              "id": "top_beam",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.13,
+                  0.0,
+                  0.3
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.9,
+                    0.16,
+                    0.04
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bearing_reduced",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.0,
+                  -0.115,
+                  0.0
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "cylinder",
+                "params": {
+                  "radius": 0.026,
+                  "depth": 0.03,
+                  "axis": "Y"
+                }
+              }
+            },
+            {
+              "id": "pivot_bracket",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.0,
+                  0.03,
+                  0.07
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.046,
+                    0.05,
+                    0.05
+                  ]
+                }
+              }
+            },
+            {
+              "id": "carriage_bed",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.0,
+                  -0.081,
+                  -0.048
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.46,
+                    0.058,
+                    0.016
+                  ]
+                }
+              }
+            },
+            {
+              "id": "rail_left",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.13,
+                  -0.1,
+                  0.027
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.6,
+                    0.014,
+                    0.005999999999999998
+                  ]
+                }
+              }
+            },
+            {
+              "id": "rail_right",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.13,
+                  -0.049999999999999996,
+                  0.027
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.6,
+                    0.014,
+                    0.005999999999999998
+                  ]
+                }
+              }
+            },
+            {
+              "id": "rail_support_a",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.07105177695959482,
+                  -0.075,
+                  -0.005
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.02,
+                    0.11,
+                    0.07
+                  ]
+                }
+              }
+            },
+            {
+              "id": "rail_support_b",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.2567130112285029,
+                  -0.075,
+                  -0.005
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.02,
+                    0.11,
+                    0.07
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bed_pedestal_a",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.17,
+                  -0.081,
+                  -0.123
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.03,
+                    0.058,
+                    0.134
+                  ]
+                }
+              }
+            },
+            {
+              "id": "bed_pedestal_b",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.17,
+                  -0.081,
+                  -0.123
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.03,
+                    0.058,
+                    0.134
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "motor",
+          "kind": "subassembly",
+          "local_transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "children": [
+            {
+              "id": "motor_body",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.099,
+                  0.175,
+                  0.0
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "cylinder",
+                "params": {
+                  "radius": 0.058,
+                  "depth": 0.15,
+                  "axis": "Y"
+                }
+              }
+            },
+            {
+              "id": "motor_flange",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.099,
+                  0.104,
+                  0.0
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "cylinder",
+                "params": {
+                  "radius": 0.068,
+                  "depth": 0.014,
+                  "axis": "Y"
+                }
+              }
+            },
+            {
+              "id": "motor_pedestal",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.099,
+                  0.175,
+                  -0.124
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.08,
+                    0.12,
+                    0.132
+                  ]
+                }
+              }
+            },
+            {
+              "id": "motor_shaft",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.099,
+                  0.03,
+                  0.0
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "cylinder",
+                "params": {
+                  "radius": 0.009,
+                  "depth": 0.11,
+                  "axis": "Y"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "feed",
+          "kind": "subassembly",
+          "local_transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "children": [
+            {
+              "id": "magazine_back",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.04605177695959482,
+                  -0.075,
+                  0.1
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.008,
+                    0.078,
+                    0.13
+                  ]
+                }
+              }
+            },
+            {
+              "id": "magazine_floor",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.011051776959594818,
+                  -0.075,
+                  0.026
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.076,
+                    0.078,
+                    0.008
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "gear_pair",
+          "kind": "subassembly",
+          "local_transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "children": [
+            {
+              "id": "driver_gear",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.099,
+                  0.057,
+                  0.0
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "spur_gear",
+                "params": {
+                  "module_m": 0.0055,
+                  "teeth": 12,
+                  "thickness": 0.024,
+                  "pressure_angle_deg": 20.0
+                }
+              }
+            },
+            {
+              "id": "driven_gear",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.0,
+                  0.057,
+                  0.0
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "spur_gear",
+                "params": {
+                  "module_m": 0.0055,
+                  "teeth": 24,
+                  "thickness": 0.024,
+                  "pressure_angle_deg": 20.0
+                }
+              }
+            },
+            {
+              "id": "reduced_shaft",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.0,
+                  -0.045,
+                  0.0
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "cylinder",
+                "params": {
+                  "radius": 0.012,
+                  "depth": 0.235,
+                  "axis": "Y"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "whitworth",
+          "kind": "subassembly",
+          "local_transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "children": [
+            {
+              "id": "wq_crank_disc",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.0,
+                  0.02,
+                  0.0
+                ],
+                "quaternion": [
+                  -0.0,
+                  -0.9884176870235194,
+                  -0.0,
+                  0.15175795194676267
+                ]
+              },
+              "mesh": {
+                "recipe": "cylinder",
+                "params": {
+                  "radius": 0.026,
+                  "depth": 0.016,
+                  "axis": "Y"
+                }
+              }
+            },
+            {
+              "id": "wq_crank_pin",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.020033,
+                  0.0095,
+                  0.0063
+                ],
+                "quaternion": [
+                  -0.0,
+                  -0.9884176870235194,
+                  -0.0,
+                  0.15175795194676267
+                ]
+              },
+              "mesh": {
+                "recipe": "cylinder",
+                "params": {
+                  "radius": 0.005,
+                  "depth": 0.045,
+                  "axis": "Y"
+                }
+              }
+            },
+            {
+              "id": "wq_lever",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  0.0,
+                  0.0,
+                  0.07
+                ],
+                "quaternion": [
+                  0.0,
+                  0.15175795194676267,
+                  0.0,
+                  0.9884176870235194
+                ]
+              },
+              "mesh": {
+                "recipe": "whitworth_lever",
+                "params": {
+                  "crank_radius_m": 0.021,
+                  "pivot_height_m": 0.07,
+                  "lever_length_m": 0.13,
+                  "slider_y_m": -0.02,
+                  "slot_width_m": 0.016,
+                  "rail_width_m": 0.01,
+                  "thickness_m": 0.018
+                }
+              }
+            },
+            {
+              "id": "wq_link",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.049526,
+                  -0.04,
+                  -0.037006
+                ],
+                "quaternion": [
+                  -0.0,
+                  -0.873583081455511,
+                  -0.0,
+                  0.4866750453790434
+                ]
+              },
+              "mesh": {
+                "recipe": "link_unit",
+                "params": {
+                  "section": [
+                    0.014,
+                    0.014
+                  ]
+                }
+              }
+            },
+            {
+              "id": "wq_slider_pin",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.060052,
+                  -0.058,
+                  -0.02
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "cylinder",
+                "params": {
+                  "radius": 0.006,
+                  "depth": 0.045,
+                  "axis": "Y"
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "carriage",
+          "kind": "subassembly",
+          "local_transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "children": [
+            {
+              "id": "carriage_body",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.060052,
+                  -0.075,
+                  -0.01
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.07,
+                    0.05,
+                    0.06
+                  ]
+                }
+              }
+            },
+            {
+              "id": "carriage_head",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.029052,
+                  -0.075,
+                  0.04
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.008,
+                    0.02,
+                    0.04
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "id": "workpiece_transfer",
+          "kind": "subassembly",
+          "local_transform": {
+            "position": [
+              0.0,
+              0.0,
+              0.0
+            ],
+            "quaternion": [
+              0.0,
+              0.0,
+              0.0,
+              1.0
+            ]
+          },
+          "children": [
+            {
+              "id": "workpiece_0",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.011052,
+                  -0.075,
+                  0.044
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.028,
+                    0.036,
+                    0.028
+                  ]
+                }
+              }
+            },
+            {
+              "id": "workpiece_1",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.011052,
+                  -0.075,
+                  0.072
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.028,
+                    0.036,
+                    0.028
+                  ]
+                }
+              }
+            },
+            {
+              "id": "workpiece_2",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.011052,
+                  -0.075,
+                  0.1
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.028,
+                    0.036,
+                    0.028
+                  ]
+                }
+              }
+            },
+            {
+              "id": "workpiece_3",
+              "kind": "part",
+              "local_transform": {
+                "position": [
+                  -0.011052,
+                  -0.075,
+                  0.128
+                ],
+                "quaternion": [
+                  0.0,
+                  0.0,
+                  0.0,
+                  1.0
+                ]
+              },
+              "mesh": {
+                "recipe": "box",
+                "params": {
+                  "size": [
+                    0.028,
+                    0.036,
+                    0.028
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    "joints": [
+      {
+        "id": "IMP_FIX_clamp_bracket",
+        "type": "fixed",
+        "parent": "clamp",
+        "child": "clamp_bracket",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.1067130112285029,
+            0.035,
+            0.1601
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_REV_clamp_cam",
+        "type": "revolute",
+        "parent": "clamp",
+        "child": "clamp_cam",
+        "datum": {
+          "type": "axis",
+          "point": [
+            0.0,
+            -0.15,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "mapped from stage-07 revolute binding"
+      },
+      {
+        "id": "IMP_FIX_clamp_hanger",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "clamp_hanger",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.1067130112285029,
+            0.035,
+            0.21509999999999999
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_base_plate",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "base_plate",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.13,
+            0.02,
+            -0.2
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_column_left",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "column_left",
+        "datum": {
+          "type": "plane",
+          "point": [
+            -0.262,
+            0.0,
+            0.055
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_column_right",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "column_right",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.522,
+            0.0,
+            0.055
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_top_beam",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "top_beam",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.13,
+            0.0,
+            0.3
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_bearing_reduced",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "bearing_reduced",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.0,
+            -0.115,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_pivot_bracket",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "pivot_bracket",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.0,
+            0.03,
+            0.07
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_carriage_bed",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "carriage_bed",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.0,
+            -0.081,
+            -0.048
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_rail_left",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "rail_left",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.13,
+            -0.1,
+            0.027
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_rail_right",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "rail_right",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.13,
+            -0.049999999999999996,
+            0.027
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_rail_support_a",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "rail_support_a",
+        "datum": {
+          "type": "plane",
+          "point": [
+            -0.07105177695959482,
+            -0.075,
+            -0.005
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_rail_support_b",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "rail_support_b",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.2567130112285029,
+            -0.075,
+            -0.005
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_bed_pedestal_a",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "bed_pedestal_a",
+        "datum": {
+          "type": "plane",
+          "point": [
+            -0.17,
+            -0.081,
+            -0.123
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_bed_pedestal_b",
+        "type": "fixed",
+        "parent": "frame",
+        "child": "bed_pedestal_b",
+        "datum": {
+          "type": "plane",
+          "point": [
+            0.17,
+            -0.081,
+            -0.123
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_motor_body",
+        "type": "fixed",
+        "parent": "motor",
+        "child": "motor_body",
+        "datum": {
+          "type": "plane",
+          "point": [
+            -0.099,
+            0.175,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_motor_flange",
+        "type": "fixed",
+        "parent": "motor",
+        "child": "motor_flange",
+        "datum": {
+          "type": "plane",
+          "point": [
+            -0.099,
+            0.104,
+            0.0
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_motor_pedestal",
+        "type": "fixed",
+        "parent": "motor",
+        "child": "motor_pedestal",
+        "datum": {
+          "type": "plane",
+          "point": [
+            -0.099,
+            0.175,
+            -0.124
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_REV_motor_shaft",
+        "type": "revolute",
+        "parent": "motor",
+        "child": "motor_shaft",
+        "datum": {
+          "type": "axis",
+          "point": [
+            -0.099,
+            0.03,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "mapped from stage-07 revolute binding"
+      },
+      {
+        "id": "IMP_FIX_magazine_back",
+        "type": "fixed",
+        "parent": "feed",
+        "child": "magazine_back",
+        "datum": {
+          "type": "plane",
+          "point": [
+            -0.04605177695959482,
+            -0.075,
+            0.1
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_FIX_magazine_floor",
+        "type": "fixed",
+        "parent": "feed",
+        "child": "magazine_floor",
+        "datum": {
+          "type": "plane",
+          "point": [
+            -0.011051776959594818,
+            -0.075,
+            0.026
+          ],
+          "normal": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "stage-07 static object imported"
+      },
+      {
+        "id": "IMP_REV_driver_gear",
+        "type": "revolute",
+        "parent": "gear_pair",
+        "child": "driver_gear",
+        "datum": {
+          "type": "axis",
+          "point": [
+            -0.099,
+            0.057,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "mapped from stage-07 revolute binding"
+      },
+      {
+        "id": "IMP_REV_driven_gear",
+        "type": "revolute",
+        "parent": "gear_pair",
+        "child": "driven_gear",
+        "datum": {
+          "type": "axis",
+          "point": [
+            0.0,
+            0.057,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "mapped from stage-07 revolute binding"
+      },
+      {
+        "id": "IMP_REV_reduced_shaft",
+        "type": "revolute",
+        "parent": "gear_pair",
+        "child": "reduced_shaft",
+        "datum": {
+          "type": "axis",
+          "point": [
+            0.0,
+            -0.045,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "mapped from stage-07 revolute binding"
+      },
+      {
+        "id": "IMP_REV_wq_crank_disc",
+        "type": "revolute",
+        "parent": "whitworth",
+        "child": "wq_crank_disc",
+        "datum": {
+          "type": "axis",
+          "point": [
+            0.0,
+            0.02,
+            0.0
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "mapped from stage-07 revolute binding"
+      },
+      {
+        "id": "IMP_REV_wq_lever",
+        "type": "revolute",
+        "parent": "whitworth",
+        "child": "wq_lever",
+        "datum": {
+          "type": "axis",
+          "point": [
+            0.0,
+            0.0,
+            0.07
+          ],
+          "direction": [
+            0.0,
+            1.0,
+            0.0
+          ]
+        },
+        "note": "mapped from stage-07 revolute binding"
+      },
+      {
+        "id": "IMP_PRI_carriage_body",
+        "type": "prismatic",
+        "parent": "carriage",
+        "child": "carriage_body",
+        "datum": {
+          "type": "axis",
+          "point": [
+            0.0,
+            -0.075,
+            -0.01
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "note": "mapped from stage-07 prismatic binding"
+      },
+      {
+        "id": "IMP_PRI_carriage_head",
+        "type": "prismatic",
+        "parent": "carriage",
+        "child": "carriage_head",
+        "datum": {
+          "type": "axis",
+          "point": [
+            0.031000000000000003,
+            -0.075,
+            0.04
+          ],
+          "direction": [
+            1.0,
+            0.0,
+            0.0
+          ]
+        },
+        "note": "mapped from stage-07 prismatic binding"
+      }
+    ]
+  }
+}
