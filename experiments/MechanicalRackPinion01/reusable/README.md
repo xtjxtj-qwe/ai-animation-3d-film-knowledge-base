@@ -60,6 +60,17 @@ Default assembly:
 
 `standard_rack_pinion()` rejects a pinion whose phase is not `−90°` because the visual phase convention would be broken.
 
+`RackPinionPair` also rejects a pinion/rack pair whose pressure angle, addendum coefficient or dedendum coefficient differs. Module mismatch is rejected as before. The error is raised at construction time, before any geometry or animation is generated.
+
+`sample()` returns two independent direction flags:
+
+| Field | Meaning |
+|---|---|
+| `displacement_positive_x` | `x > 0`: current displacement points to +X |
+| `velocity_positive_x` | `v > 0`: instantaneous velocity points to +X |
+
+They intentionally differ at a reversal: the rack can still be at +X while moving back toward the origin. The old field `direction_positive_x` was removed because it conflated position with velocity.
+
 ### `rack_validation.py`
 
 ```python

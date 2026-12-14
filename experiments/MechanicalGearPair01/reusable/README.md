@@ -55,6 +55,18 @@ pair.sample_cycle(96, omega1) # 97 samples including endpoint
 
 `standard_external_pair()` requires an **even driven tooth count** because it uses the simple initial phase `180/z2` degrees. The driver is at `(-a/2, 0)`, driven at `(+a/2, 0)`.
 
+`ExternalGearPair` now validates that the driver and driven gears share:
+
+- module;
+- pressure angle;
+- addendum coefficient;
+- dedendum coefficient;
+- the simple visible phase convention.
+
+Any mismatch raises `ValueError`; a pair with incompatible pressure angle or tooth proportions is never silently accepted.
+
+Because the absolute-value pressure-angle interface is unsigned, the reported pressure angle stays in 0°–90°; it does not tell which side of the tooth carries the load.
+
 ### `gear_validation.py`
 
 ```python

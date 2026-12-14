@@ -17,6 +17,22 @@
 
 ---
 
+## 2026-12-14（MechanicalTransmissionAPI · 传动模块接口加固）
+- 变更类型：修改（接口兼容性 / 方向字段语义；无样片重制）
+- 涉及条目：实验资产 `MECH-API-001`；关联 `MECH-GEAR-001`、`MECH-RACK-001`
+- 知识来源：对 `gear_motion.py`、`rack_motion.py` 的构造期参数检查与方向边界测试
+- 变更内容：
+  - `ExternalGearPair` 新增压力角、齿顶高系数、齿根高系数一致性检查；不匹配抛 `ValueError`。
+  - `RackPinionPair` 新增压力角、齿顶高系数、齿根高系数一致性检查；模数检查保留。
+  - `RackPinionPair.sample()` 用 `displacement_positive_x` / `velocity_positive_x` 替代 `direction_positive_x`。
+  - 新增 `experiments/MechanicalTransmissionAPI/` 接口测试与报告；更新两个 reusable README。
+  - 更新 `INDEX.md` 第 11 节、本 CHANGELOG、`GAPS.md`（GAP-017 CLOSED）。
+- 验证方式：新增接口测试 `22 PASS, 0 FAIL`；既有齿轮测试 `21 PASS, 0 FAIL`；既有齿条测试 `23 PASS, 0 FAIL`；不重新渲染
+- 适用技术版本：Python 3.13.16
+- 实际项目验证：否（仅接口/参数验证）
+
+---
+
 ## 2026-12-14（MechanicalRackPinion01 · 齿轮齿条实验）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-RACK-001`；关联 `MECH-GEAR-001`、`MECH-CAM-001`、TA-001、QC-001、QC-002，但不改其状态

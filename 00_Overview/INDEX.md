@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-rack-pinion-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-transmission-api-guard-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`，齿轮齿条在 `learning/mechanical-rack-pinion-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -375,3 +375,41 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 4. 本实验只支持“标准 20°、直齿条、外啮合、齿轮在齿条上方、零侧隙”的简化条件；其他布置必须重新推导方向与相位。
 5. 齿条与曲柄滑块都能旋转—直线，但约束/位移关系不同：**不得合并模块，也不得把 `x=rθ` 当成曲柄滑块公式**。
 6. 只能把本轮结论用于运动学、几何筛查、教学演示和动画几何驱动；真实接触、重合度、导轨间隙、侧隙、负载/摩擦、强度、制造公差必须另做工程验证（见 `GAP-016`）。
+
+## 11. MechanicalTransmissionAPI 传动模块接口加固
+
+> 资产 ID：`MECH-API-001`
+> 目录：[experiments/MechanicalTransmissionAPI](../experiments/MechanicalTransmissionAPI/)
+> 分支：`learning/mechanical-transmission-api-guard-01`
+> 状态：接口验证（E2；仅构造期参数兼容性 + 运动方向字段，不含真实接触）
+
+### 11.1 结论
+
+- `ExternalGearPair` 现在拒绝模数、压力角、齿顶高系数、齿根高系数或初始相位不一致的齿轮副。
+- `RackPinionPair` 现在拒绝模数、压力角、齿顶高系数、齿根高系数或初始相位不一致的齿轮齿条。
+- `RackPinionPair.sample()` 用 `displacement_positive_x` 与 `velocity_positive_x` 分开表达位移/速度方向，旧字段 `direction_positive_x` 已移除。
+- 既有齿轮/齿条 A/B/C 组结果不变。
+
+### 11.2 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [README.md](../experiments/MechanicalTransmissionAPI/README.md) | 接口变更与调用说明 |
+| [API_GUARD_REPORT.md](../experiments/MechanicalTransmissionAPI/validation/API_GUARD_REPORT.md) | 参数组合、方向边界、回归结果 |
+| [run_api_guard_tests.py](../experiments/MechanicalTransmissionAPI/validation/run_api_guard_tests.py) | 可复现测试 |
+| [api_guard_results.json](../experiments/MechanicalTransmissionAPI/validation/api_guard_results.json) | `22 PASS, 0 FAIL` 结构化结果 |
+| [test_results.txt](../experiments/MechanicalTransmissionAPI/validation/test_results.txt) | 实际运行记录 |
+
+### 11.3 检索词
+
+- 传动模块接口 / Transmission API Guard
+- 齿轮副参数兼容 / Gear Pair Compatibility
+- 压力角一致 / Pressure Angle Match
+- 齿顶高系数 / Addendum Coefficient
+- 齿根高系数 / Dedendum Coefficient
+- 齿条方向字段 / Rack Direction Fields
+- 位移方向 vs 速度方向 / Displacement vs Velocity Sign
+
+### 11.4 Agent 调用说明
+
+未来任务构造齿轮副或齿轮齿条时，应让主动/从动件共享模数、压力角、齿顶高系数和齿根高系数；不匹配会直接抛 `ValueError`。读取 `sample()` 时必须使用 `displacement_positive_x` / `velocity_positive_x`，不能用位移符号推断速度方向。

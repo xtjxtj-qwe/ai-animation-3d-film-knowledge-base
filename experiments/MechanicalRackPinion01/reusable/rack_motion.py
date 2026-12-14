@@ -32,6 +32,18 @@ class RackPinionPair:
     def __post_init__(self) -> None:
         if abs(self.pinion.module_m - self.rack.module_m) > 1e-12:
             raise ValueError("pinion and rack must share the same module")
+        for field_name in (
+            "pressure_angle_deg",
+            "addendum_coeff",
+            "dedendum_coeff",
+        ):
+            pinion_value = getattr(self.pinion, field_name)
+            rack_value = getattr(self.rack, field_name)
+            if abs(pinion_value - rack_value) > 1e-9:
+                raise ValueError(
+                    f"pinion and rack must share the same {field_name}: "
+                    f"{pinion_value!r} vs {rack_value!r}"
+                )
         if abs((self.pinion.phase_deg % 360.0) - 270.0) > 1e-9:
             raise ValueError("pinion phase should be -90 deg so a tooth faces the rack gap at x=0")
 
@@ -63,7 +75,11 @@ class RackPinionPair:
             "rack_v_m_s": v,
             "center_height_m": self.center_height_m,
             "pitch_m": self.pitch_m,
-            "direction_positive_x": theta_rad >= 0.0,
+            # These are deliberately separate booleans.  A positive
+            # displacement does not imply a positive velocity: the rack can
+            # be on its way back while still located at +X.
+            "displacement_positive_x": x > 0.0,
+            "velocity_positive_x": v > 0.0,
         }
 
     def sample_cycle(self, steps: int = 96, omega_rad_s: float = math.pi / 2.0) -> list[dict]:

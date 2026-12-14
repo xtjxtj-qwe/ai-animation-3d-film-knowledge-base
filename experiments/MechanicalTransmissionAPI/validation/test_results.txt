@@ -1,0 +1,27 @@
+MechanicalTransmissionAPI interface guard tests
+run_at_local=2026-12-14T09:16:27+08:00
+python=3.13.16
+[PASS] gear_ABC_1_matches m=0.02, z=20/30, a=0.500000, ratio=1.500000
+[PASS] gear_ABC_2_matches m=0.03, z=18/24, a=0.630000, ratio=1.333333
+[PASS] gear_ABC_3_matches m=0.025, z=20/30, a=0.625000, ratio=1.500000
+[PASS] rack_ABC_1_matches m=0.02, z=20, len=1.256637, p=0.062831853
+[PASS] rack_ABC_2_matches m=0.03, z=18, len=1.130973, p=0.094247780
+[PASS] rack_ABC_3_matches m=0.025, z=24, len=1.570796, p=0.078539816
+[PASS] gear_pressure_angle_mismatch ValueError: driver and driven gears must share the same pressure_angle_deg: 20.0 vs 25.0
+[PASS] gear_addendum_mismatch ValueError: driver and driven gears must share the same addendum_coeff: 1.0 vs 0.8
+[PASS] gear_dedendum_mismatch ValueError: driver and driven gears must share the same dedendum_coeff: 1.25 vs 1.0
+[PASS] gear_module_mismatch ValueError: driver and driven gears must share the same module
+[PASS] gear_phase_mismatch ValueError: driven gear phase should be 180/z_driven degrees so a tooth of the driver faces a gap of the driven gear at theta=0
+[PASS] rack_pressure_angle_mismatch ValueError: pinion and rack must share the same pressure_angle_deg: 20.0 vs 25.0
+[PASS] rack_addendum_mismatch ValueError: pinion and rack must share the same addendum_coeff: 1.0 vs 0.8
+[PASS] rack_dedendum_mismatch ValueError: pinion and rack must share the same dedendum_coeff: 1.25 vs 1.0
+[PASS] rack_module_mismatch ValueError: pinion and rack must share the same module
+[PASS] rack_phase_mismatch ValueError: pinion phase should be -90 deg so a tooth faces the rack gap at x=0
+[PASS] direction_forward x=0.3141592653589793, v=0.3141592653589793
+[PASS] direction_positive_x_negative_velocity x=0.3141592653589793, v=-0.3141592653589793
+[PASS] direction_negative_x_positive_velocity x=-0.3141592653589793, v=0.3141592653589793
+[PASS] direction_zero_zero x=0.0, v=0.0
+[PASS] direction_zero_moving_negative v=-0.3141592653589793
+[PASS] direction_old_field_removed keys=['center_height_m', 'displacement_positive_x', 'pitch_m', 'rack_v_m_s', 'rack_x_m', 'theta_deg', 'theta_rad', 'velocity_positive_x']
+SUMMARY: 22 PASS, 0 FAIL
+wrote G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\MechanicalTransmissionAPI\validation\api_guard_results.json

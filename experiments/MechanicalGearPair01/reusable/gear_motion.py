@@ -34,6 +34,21 @@ class ExternalGearPair:
     def __post_init__(self) -> None:
         if abs(self.driver.module_m - self.driven.module_m) > 1e-12:
             raise ValueError("driver and driven gears must share the same module")
+        # A pair is only geometrically compatible when the basic rack
+        # proportions match.  Without these checks a caller can silently
+        # combine, for example, a 20 deg driver with a 25 deg driven gear.
+        for field_name in (
+            "pressure_angle_deg",
+            "addendum_coeff",
+            "dedendum_coeff",
+        ):
+            driver_value = getattr(self.driver, field_name)
+            driven_value = getattr(self.driven, field_name)
+            if abs(driver_value - driven_value) > 1e-9:
+                raise ValueError(
+                    f"driver and driven gears must share the same {field_name}: "
+                    f"{driver_value!r} vs {driven_value!r}"
+                )
         if abs((self.driven.phase_deg % 360.0) - (180.0 / self.driven.teeth)) > 1e-9:
             raise ValueError(
                 "driven gear phase should be 180/z_driven degrees so a tooth "
