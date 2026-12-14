@@ -2056,3 +2056,31 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 3. 任何新呈现层都必须通过乱序与重复帧测试后才可称确定性。
 4. 自动 QA 不替代人工观看；必须查看关键帧联系表。
 5. 新增 GAP-051~054；功能提交 SHA 回填于 CHANGELOG 第十阶段条目与交付报告。
+
+## 34. 第十一阶段 · 真实三维机械动画与 HyperFrames 官方运行时验证（部分通过）
+
+### 34.1 正式知识条目
+- `THREEJS_MECHANICAL_SCENE_ADAPTER.md`：真实 Three.js 三维机械场景构建、槽口几何、对象层级、渲染边界（DERIVED / VERIFIED / APPROXIMATION）
+- `COORDINATE_AND_TRANSFORM_ADAPTER.md`：机械状态 → Three.js TRS、单位/轴/Euler/父子/相机隔离（VERIFIED 10/10）
+- `MECHANICAL_3D_FRAME_DRIVING.md`：绝对帧驱动规范、禁用 delta、随机访问、matrixWorld 回读（VERIFIED）
+- `HYPERFRAMES_RUNTIME_VALIDATION.md`：官方 CLI 真实执行记录与自研分离对比（CLI VERIFIED；render UNVERIFIED）
+
+### 34.2 实验资产
+- `experiments/Mechanical3DRenderingHyperFrames01/`：三维场景、几何、帧驱动、坐标适配器、144 帧数据导出、模板、QA、6 s 样片与关键帧
+- `experiments/HyperFramesRuntimeValidation01/`：隔离安装 `hyperframes@0.10.43`（node_modules 由 .gitignore 排除）、官方 init/lint/check/snapshot/负面测试记录；官方 render 被环境阻断并如实记录
+
+### 34.3 关键结论
+1. 机械运动只来自 stage-10 `evaluate_frame()`；JS 无第二套运动学，槽轮为真实挤出槽口几何（非装饰线）。
+2. 所有被驱动件挂在未旋转 `mechanismRoot`；销用帧状态绝对坐标，避免父子重复旋转。
+3. 确定性：浏览器 11/11 + 独立进程 10/10 + 144 帧顺序唯一 + matrixWorld 回读；摄像机与机械状态隔离。
+4. 官方 HyperFrames CLI 的 `check` 全绿、`snapshot` 显示正确三维状态、乱序重复帧像素一致、负面测试有效；但官方 `render` 因沙箱 `reg.exe` 黑名单 + Chrome GPU 崩溃被阻断，**阶段结论为部分通过**。
+5. 样片 `geneva_3d_6s.mp4` 来自自研确定性逐帧渲染，不得称为官方 HyperFrames 输出。
+
+### 34.4 检索词
+真实三维机械动画 / Three.js mechanical scene · matrixWorld 回读 · 确定性帧驱动 · 坐标适配 · 父子系统 · HyperFrames 官方运行时 · hf-seek · lint/check/snapshot/render · 负面测试
+
+### 34.5 调用说明
+1. 新机构接入按 `experiments/Mechanical3DRenderingHyperFrames01/template/README.md` 五步走。
+2. 先跑坐标适配器 10 项 → 浏览器 11 项 → 独立进程 10 帧 → QA 23 项，全过才可称确定性。
+3. 官方与自研结论分开记录；官方 render 未运行不得写 PASS。
+4. 新增 GAP-055~058；功能提交 SHA 回填于 CHANGELOG 第十一阶段条目与交付报告。

@@ -1,0 +1,58 @@
+{
+  "test": "coordinate_adapter",
+  "total": 10,
+  "pass": 10,
+  "fail": 0,
+  "results": [
+    {
+      "name": "single_axis_rotation_z",
+      "verdict": "PASS",
+      "detail": "[2.220446049250313e-16,1,0]"
+    },
+    {
+      "name": "arbitrary_axis_rotation",
+      "verdict": "PASS",
+      "detail": "[2.220446049250313e-16,0.9999999999999998,-8.659560562354932e-17]"
+    },
+    {
+      "name": "local_to_world_translation",
+      "verdict": "PASS",
+      "detail": "[1.1,2.2,3.3]"
+    },
+    {
+      "name": "parent_child_transform",
+      "verdict": "PASS",
+      "detail": "[0.16999999999999998,1.3877787807814457e-17,0]"
+    },
+    {
+      "name": "unit_conversion_m_to_mm",
+      "verdict": "PASS",
+      "detail": "{\"scale\":1000,\"position\":[220,0,11]}"
+    },
+    {
+      "name": "matrix_world_roundtrip",
+      "verdict": "PASS",
+      "detail": "{\"matrix\":[0.24294526561853466,0.00932653061713073,0.011],\"quaternion\":[0.24294526561853466,0.00932653061713073,0.011]}"
+    },
+    {
+      "name": "camera_mechanism_isolation",
+      "verdict": "PASS",
+      "detail": "{\"position\":[0.01,0.02,0.03],\"quaternion\":[0,0,0.5646424733950354,0.8253356149096783],\"scale\":[1,1,1],\"role\":\"moving\"}"
+    },
+    {
+      "name": "absolute_trs_history_free",
+      "verdict": "PASS",
+      "detail": "{\"a\":{\"position\":[0.1,0.2,0.3],\"quaternion\":[0,0,0.8414709848078965,0.5403023058681398],\"scale\":[1,1,1],\"role\":\"moving\"},\"b\":{\"position\":[0.1,0.2,0.3],\"quaternion\":[0,0,0.8414709848078965,0.5403023058681398],\"scale\":[1,1,1],\"role\":\"moving\"}}"
+    },
+    {
+      "name": "matrix_delta_identity",
+      "verdict": "PASS",
+      "detail": "{\"max_abs\":0,\"frobenius\":0}"
+    },
+    {
+      "name": "nonuniform_scale_columns",
+      "verdict": "PASS",
+      "detail": "[2,3,4]"
+    }
+  ]
+}

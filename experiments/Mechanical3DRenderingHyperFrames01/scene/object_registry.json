@@ -1,0 +1,44 @@
+{
+  "$schema": "stage11-scene-object-registry",
+  "mechanism_id": "geneva_external_4slot",
+  "unit": "m",
+  "axis_convention": { "mechanism_plane": "XY", "rotation_axis": "+Z", "camera_up": [0, 0, 1] },
+  "design_note": "animation_parent is always mechanismRoot (unrotated). assembly_parent records the real mechanical mounting relation but is NOT used for transform inheritance, preventing double rotation of the crank pin.",
+  "objects": [
+    {
+      "id": "base_frame", "mesh": "base_plate", "role": "static",
+      "assembly_parent": null, "animation_parent": "mechanismRoot",
+      "purpose": "fixture base plate and support structure"
+    },
+    {
+      "id": "drive_axis", "mesh": "input_shaft", "role": "static",
+      "assembly_parent": "base_frame", "animation_parent": "mechanismRoot",
+      "purpose": "fixed input shaft at origin, axis +Z"
+    },
+    {
+      "id": "drive_crank", "mesh": "crank_arm", "role": "moving",
+      "assembly_parent": "drive_axis", "animation_parent": "mechanismRoot",
+      "purpose": "input crank, rotates about +Z at origin"
+    },
+    {
+      "id": "drive_pin", "mesh": "drive_pin", "role": "moving",
+      "assembly_parent": "drive_crank", "animation_parent": "mechanismRoot",
+      "purpose": "crank pin; absolute Cartesian position from frame_state, NOT a rotated child"
+    },
+    {
+      "id": "wheel_axis", "mesh": "output_shaft", "role": "static",
+      "assembly_parent": "base_frame", "animation_parent": "mechanismRoot",
+      "purpose": "fixed output shaft at wheel_center, axis +Z"
+    },
+    {
+      "id": "geneva_wheel", "mesh": "geneva_wheel", "role": "moving",
+      "assembly_parent": "wheel_axis", "animation_parent": "mechanismRoot",
+      "purpose": "4-slot output wheel with real radial slot geometry"
+    },
+    {
+      "id": "axis_reference", "mesh": "axis_guides", "role": "static",
+      "assembly_parent": null, "animation_parent": "mechanismRoot",
+      "purpose": "center-distance and axis reference lines"
+    }
+  ]
+}

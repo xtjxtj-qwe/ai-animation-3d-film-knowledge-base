@@ -17,6 +17,19 @@
 
 ---
 
+## 2026-12-14（Mechanical3DRenderingHyperFrames01 · 第十一阶段真实三维机械动画与 HyperFrames 官方运行时验证）
+- 变更类型：新增（独立实验资产 + 正式知识条目；部分通过；不修改 main、不覆盖前十阶段资产）
+- 涉及条目：`00_Overview/THREEJS_MECHANICAL_SCENE_ADAPTER.md`、`COORDINATE_AND_TRANSFORM_ADAPTER.md`、`MECHANICAL_3D_FRAME_DRIVING.md`、`HYPERFRAMES_RUNTIME_VALIDATION.md`；`INDEX.md` §34；`GAPS.md` GAP-055~058；`experiments/Mechanical3DRenderingHyperFrames01/`；`experiments/HyperFramesRuntimeValidation01/`
+- 知识来源：stage-10 `frame_interface.py` + 已验证 GenevaSpec；Three.js 0.160.1（本地复用）；HyperFrames 官方 CLI 0.10.43 实测；本阶段验证
+- 变更内容：建立真实 Three.js 三维日内瓦槽轮场景（真实槽口/轴/曲柄销/支撑）、坐标与变换适配器、绝对帧状态驱动；144 帧确定性 + 20 随机 + 10 重复 + 10 独立进程验证；6 s 三维样片、三视角、联系表、23 项自动 QA、人工审片记录、可复用五步模板；隔离安装官方 HyperFrames 并完成 doctor/init/lint/check/snapshot/负面测试与 Three.js 组合 snapshot
+- 验证方式：坐标 10/10、浏览器 11/11、独立进程 10/10、QA 23/23、官方 check `ok:true` + 乱序重复帧像素一致 + 负面测试 2 error/1 warning；官方 render 因沙箱阻断如实记 FAIL_ENVIRONMENT
+- 适用技术版本：Three.js r160；hyperframes 0.10.43 / Node 22.23.4；FFmpeg 9.1
+- 实际项目验证：是（本阶段两个独立实验目录；官方 CLI 隔离安装）
+- 分支：`learning/mechanical-3d-rendering-hyperframes-runtime-01`
+- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+
+---
+
 ## 2026-12-14（MechanicalAnimationTimeline01 · 第十阶段机械动画确定性时间轴与 HyperFrames 学习验证）
 - 变更类型：新增（独立实验资产 + 正式知识条目；不修改 main、不覆盖前九阶段资产）
 - 涉及条目：`00_Overview/ANIMATION_TIMELINE_PRINCIPLES.md`；`INDEX.md` §33；`GAPS.md` GAP-051~054；`references/HyperFrames/` 六份研究；两个独立实验目录

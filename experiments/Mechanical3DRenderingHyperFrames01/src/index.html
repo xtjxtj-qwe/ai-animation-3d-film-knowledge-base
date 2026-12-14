@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Stage 11 - 3D Geneva Drive Deterministic Frame</title>
+<style>
+  html, body { margin:0; padding:0; background:#0b1020; overflow:hidden; }
+  canvas { display:block; }
+  .hud { position:absolute; color:#dbe7ff; font:13px/1.5 Consolas,Menlo,monospace;
+         background:rgba(8,14,28,.78); padding:10px 14px; border:1px solid #2a3d5c;
+         border-radius:6px; pointer-events:none; }
+  #hud-title { top:16px; left:16px; font-size:15px; color:#6ee7d6; }
+  #hud-data  { top:16px; right:16px; min-width:238px; }
+  #hud-legend{ bottom:16px; left:16px; color:#9fb4d0; }
+  .sw { display:inline-block; width:11px; height:11px; margin-right:5px; vertical-align:-1px; border-radius:2px; }
+  #qa-result { display:none; }
+  #frame-state { display:none; }
+</style>
+</head>
+<body>
+<canvas id="stage" width="1280" height="720"></canvas>
+
+<div id="hud-title" class="hud">真实三维机械动画 · 确定性帧驱动<br><span style="font-size:11px;color:#9fb4d0">External Geneva 4-slot · data from stage-10 evaluate_frame()</span></div>
+<div id="hud-data" class="hud">loading…</div>
+<div id="hud-legend" class="hud">
+  <span class="sw" style="background:#ff8a3d"></span>输入曲柄
+  <span class="sw" style="background:#ffd23f"></span>驱动销
+  <span class="sw" style="background:#3fd0c9"></span>槽轮
+  <span class="sw" style="background:#b8c2cc"></span>固定轴
+</div>
+<pre id="frame-state">pending</pre>
+<pre id="qa-result">pending</pre>
+
+<script src="three.min.js"></script>
+<script src="coordinate_adapter.js"></script>
+<script src="geneva_geometry.js"></script>
+<script src="scene_builder.js"></script>
+<script src="frame_driver.js"></script>
+<script src="../scene/geneva_data.js"></script>
+<script>
+(function () {
+  'use strict';
+  var root = window;
+  var FD = root.FrameDriver, CA = root.CoordinateAdapter;
+  var params = new URLSearchParams(location.search);
+  var mode = params.get('mode') || 'frame';
+  var frame = Math.max(0, Math.min(143, parseInt(params.get('frame') || '0', 10)));
+  var view = params.get('view') || 'iso';
+  var camMode = params.get('camera') || 'off'; // off = independent static view; on = orbit
+
+  function fmtDeg(rad) { return (rad * 180 / Math.PI).toFixed(1) + '°'; }
+
+  function buildCtx() {
+    return root.SceneBuilder.build(document.getElementById('stage'), window.GENEVA_DATA, { view: view });
+  }
+
+  function showHud(f) {
+    var m = f.mechanism;
+    document.getElementById('hud-data').innerHTML =
+      'frame ' + String(f.frame_index).padStart(3, '0') + ' / 144 &nbsp; t=' + f.time_s.toFixed(3) + 's<br>' +
+      'phase <b style="color:' + (m.phase === 'index' ? '#ffd23f' : '#6ee7d6') + '">' + m.phase + '</b>' +
+      ' &nbsp; cycle ' + m.motion_parameters.cycle_index + '<br>' +
+      'input crank  ' + fmtDeg(m.input_state.input_angle_rad) + '<br>' +
+      'output wheel ' + fmtDeg(m.parts.geneva_wheel.rotation_rad[2]) + '<br>' +
+      'index frac ' + m.motion_parameters.index_fraction.toFixed(3) +
+      ' &nbsp; ωout ' + m.motion_parameters.output_omega_rad_s.toFixed(2) + ' rad/s';
+  }
+
+  function frameMode() {
+    var ctx = buildCtx();
+    var f = window.GENEVA_DATA.frames[frame];
+    FD.applyFrameState(f, ctx);
+    FD.applyCameraState(f, ctx, { enabled: camMode === 'on', view: view });
+    FD.render(ctx);
+    showHud(f);
+    var snap = FD.snapshot(ctx, Object.keys(ctx.objects));
+    document.getElementById('frame-state').textContent = JSON.stringify({
+      status: 'OK', frame_index: frame, view: view, camera_mode: camMode,
+      phase: f.mechanism.phase, state_hash: f.mechanism.state_hash,
+      transform_hash: FD.hash(snap.parts),
+      crank_rotation_z: snap.parts.drive_crank.rotation === undefined
+        ? snap.parts.drive_crank.quaternion : snap.parts.drive_crank.quaternion,
+      wheel_rotation_z: snap.parts.geneva_wheel.quaternion,
+      matrix_world_crank: snap.parts.drive_crank.matrixWorld,
+      matrix_world_wheel: snap.parts.geneva_wheel.matrixWorld,
+      geometry_report: ctx.geometry_report,
+      webgl: ctx.renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1'
+    });
+  }
+
+  function lcg(seed) {
+    var s = seed >>> 0;
+    return function () { s = (1664525 * s + 1013904223) >>> 0; return s / 4294967296; };
+  }
+
+  function testMode() {
+    var checks = [];
+    function check(name, ok, detail) {
+      checks.push({ name: name, verdict: ok ? 'PASS' : 'FAIL', detail: detail || '' });
+    }
+    var data = window.GENEVA_DATA;
+    var ctx = buildCtx();
+    var ids = ['base_frame', 'drive_axis', 'drive_crank', 'drive_pin', 'wheel_axis', 'geneva_wheel', 'axis_reference'];
+    function hashParts() {
+      return FD.hash(FD.snapshot(ctx, ids).parts);
+    }
+
+    // geometry reality: real slots, correct radii
+    var g = ctx.geometry_report;
+    check('geometry_real_slots',
+      g.slot_bottom_count === g.expected_slot_bottom_count && g.slots_have_real_depth,
+      JSON.stringify(g));
+    check('geometry_object_count', ids.every(function (id) { return !!ctx.objects[id]; }),
+      String(ids.length));
+
+    // sequential 144
+    var seqHashes = [];
+    var seqSnaps = [];
+    for (var i = 0; i < data.total_frames; i++) {
+      FD.applyFrameState(data.frames[i], ctx);
+      seqSnaps.push(FD.snapshot(ctx, ids));
+      seqHashes.push(FD.hash(seqSnaps[seqSnaps.length - 1].parts));
+    }
+    var unique = {};
+    seqHashes.forEach(function (h) { unique[h] = true; });
+    check('144_sequential_unique_states', Object.keys(unique).length === 144,
+      String(Object.keys(unique).length));
+
+    // every driven part transform equals the frame_state TRS (absolute assignment)
+    var trsOk = true, trsDetail = '';
+    for (var ffi = 0; ffi < 144; ffi += 7) {
+      FD.applyFrameState(data.frames[ffi], ctx);
+      var snap = FD.snapshot(ctx, ids);
+      Object.keys(data.frames[ffi].mechanism.parts).forEach(function (pid) {
+        var src = data.frames[ffi].mechanism.parts[pid];
+        var got = snap.parts[pid];
+        if (!CA.mechToThree(src.position_m).every(function (v, k) { return Math.abs(v - got.position[k]) < 1e-9; })) {
+          trsOk = false; trsDetail = 'position mismatch ' + pid + ' @' + ffi;
+        }
+        var q = CA.eulerToQuaternion(src.rotation_rad[0], src.rotation_rad[1], src.rotation_rad[2], 'XYZ');
+        if (!q.every(function (v, k) { return Math.abs(v - got.quaternion[k]) < 1e-9; })) {
+          trsOk = false; trsDetail = 'quaternion mismatch ' + pid + ' @' + ffi;
+        }
+      });
+    }
+    check('transform_matches_frame_state', trsOk, trsDetail);
+
+    // random order 20 (fixed LCG so the test itself is reproducible)
+    var rng = lcg(20261214);
+    var randomOrder = [];
+    while (randomOrder.length < 20) {
+      var f = Math.floor(rng() * 144);
+      if (randomOrder.indexOf(f) === -1) randomOrder.push(f);
+    }
+    var randomOk = true, randomDetail = '';
+    randomOrder.forEach(function (f) {
+      FD.applyFrameState(data.frames[f], ctx);
+      var h = hashParts();
+      if (h !== seqHashes[f]) { randomOk = false; randomDetail += f + ' '; }
+    });
+    check('20_random_access_matches_sequential', randomOk, randomDetail || 'all 20 match');
+
+    // repeat 10 frames x3 with interfering frames between reads
+    var repeatOk = true, repeatDetail = '';
+    for (var r = 0; r < 10; r++) {
+      var rf = randomOrder[r];
+      FD.applyFrameState(data.frames[rf], ctx);
+      var h0 = hashParts();
+      FD.applyFrameState(data.frames[(rf + 37) % 144], ctx);
+      FD.applyFrameState(data.frames[rf], ctx);
+      var h1 = hashParts();
+      FD.applyFrameState(data.frames[(rf + 91) % 144], ctx);
+      FD.applyFrameState(data.frames[rf], ctx);
+      var h2 = hashParts();
+      if (h0 !== h1 || h1 !== h2) { repeatOk = false; repeatDetail += rf + ' '; }
+    }
+    check('10_repeat_access_identical', repeatOk, repeatDetail || 'all 10 identical');
+
+    // dwell output must be truly static WITHIN each indexing cycle (each completed
+    // index leaves the wheel at a new stop angle - that is correct Geneva behaviour).
+    var dwellByCycle = {}, dwellCount = 0, dwellOk = true, dwellDetail = '';
+    var staticRef = {}, staticOk = true, staticDetail = '';
+    var staticIds = ['base_frame', 'drive_axis', 'wheel_axis', 'axis_reference'];
+    for (var d = 0; d < 144; d++) {
+      var st = seqSnaps[d];
+      if (data.frames[d].mechanism.phase === 'dwell') {
+        dwellCount++;
+        var cyc = data.frames[d].mechanism.motion_parameters.cycle_index;
+        var wq = st.parts.geneva_wheel.quaternion;
+        if (!dwellByCycle[cyc]) dwellByCycle[cyc] = wq.slice();
+        else if (wq.some(function (v, k) { return Math.abs(v - dwellByCycle[cyc][k]) > 1e-12; })) {
+          dwellOk = false; dwellDetail = 'wheel moved within cycle ' + cyc + ' @frame ' + d;
+        }
+      }
+      staticIds.forEach(function (sid) {
+        var p = st.parts[sid];
+        var key = JSON.stringify([p.position, p.quaternion]);
+        if (!staticRef[sid]) staticRef[sid] = key;
+        else if (staticRef[sid] !== key) {
+          staticOk = false; staticDetail = sid + ' changed @frame ' + d;
+        }
+      });
+    }
+    check('dwell_output_stationary_within_cycle', dwellOk && dwellCount > 0,
+      dwellDetail || 'dwell frames=' + dwellCount + ', cycles=' + Object.keys(dwellByCycle).length);
+    check('static_parts_never_move', staticOk, staticDetail || 'base/axes/guides constant in all 144 frames');
+
+    // mechanical input-output relation: crank angle and pin position match frame data
+    var motionOk = true, motionDetail = '';
+    for (var mi = 0; mi < 144; mi += 3) {
+      var mf = data.frames[mi];
+      var ms = seqSnaps[mi];
+      var expectedQ = CA.eulerToQuaternion(0, 0, mf.mechanism.input_state.input_angle_rad, 'XYZ');
+      if (expectedQ.some(function (v, k) { return Math.abs(v - ms.parts.drive_crank.quaternion[k]) > 1e-9; })) {
+        motionOk = false; motionDetail = 'crank angle mismatch @' + mi;
+      }
+      var pin = mf.mechanism.parts.drive_pin.position_m;
+      if (pin.some(function (v, k) { return Math.abs(v - ms.parts.drive_pin.position[k]) > 1e-9; })) {
+        motionOk = false; motionDetail = 'pin position mismatch @' + mi;
+      }
+    }
+    check('input_output_relation', motionOk, motionDetail || 'crank+pin match frame states');
+
+    // camera independence: changing camera state must not alter mechanism transforms
+    FD.applyFrameState(data.frames[48], ctx);
+    var mechBefore = JSON.stringify(FD.snapshot(ctx, ids).parts);
+    FD.applyCameraState(data.frames[120], ctx, { enabled: true });
+    var mechAfter = JSON.stringify(FD.snapshot(ctx, ids).parts);
+    check('camera_independent_of_mechanism', mechBefore === mechAfter,
+      'camera moved, mechanism transforms unchanged');
+
+    // matrixWorld must be finite after all reassignment
+    var finiteOk = true;
+    Object.keys(seqSnaps[143].parts).forEach(function (pid) {
+      if (seqSnaps[143].parts[pid].matrixWorld.some(function (v) { return !isFinite(v); })) finiteOk = false;
+    });
+    check('matrix_world_finite', finiteOk, 'last frame all matrixWorld finite');
+
+    var pass = checks.filter(function (c) { return c.verdict === 'PASS'; }).length;
+    document.getElementById('qa-result').textContent = JSON.stringify({
+      test: 'stage11_3d_determinism_in_browser',
+      total: checks.length, pass: pass, fail: checks.length - pass,
+      webgl: ctx.renderer.capabilities.isWebGL2 ? 'WebGL2' : 'WebGL1',
+      checks: checks,
+      sequential_hash_first: seqHashes[0], sequential_hash_last: seqHashes[143],
+      random_frames: randomOrder
+    });
+    showHud(data.frames[48]);
+    FD.applyFrameState(data.frames[48], ctx);
+    FD.applyCameraState(data.frames[48], ctx, { enabled: false, view: view });
+    FD.render(ctx);
+  }
+
+  try {
+    if (mode === 'test') testMode(); else frameMode();
+  } catch (err) {
+    document.getElementById('qa-result').textContent = JSON.stringify({
+      test: 'stage11_3d_determinism_in_browser', fatal: String(err && err.stack || err)
+    });
+    document.getElementById('frame-state').textContent = JSON.stringify({ status: 'ERROR', error: String(err), stack: String(err && err.stack || '') });
+  }
+})();
+</script>
+</body>
+</html>

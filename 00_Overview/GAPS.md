@@ -60,11 +60,15 @@
 | GAP-052 | 验证片为 2.5D DOM 近似，非真实 3D/CAD 包络 | 10 | 2026-12-14 | P2 | OPEN | 帧状态来自已验证运动学，但呈现层坐标为像素近似；未用真实网格/材质/光照重渲染，也未做 Blender 回读。关闭需把同一帧数据接入第八阶段装配模块并至少 96 帧 `matrix_world` 回读 |
 | GAP-053 | 音频时间轴与人工成片观看未验证 | 10 | 2026-12-14 | P2 | OPEN | 组件 `audio.click_track` 为 UNVERIFIED，本阶段样片无音轨，音画同步未实测；自动 QA 只做关键帧空白/分辨率/帧率检查，不替代人工观看。关闭需接实际音频、核对时长并保留人工 REVIEW 记录 |
 | GAP-054 | Remotion 与 HyperFrames 未做同环境基准对比 | 10 | 2026-12-14 | P2 | OPEN | 本仓库无 Remotion 工程（`artifacts/TC-001` 是 Three.js/Puppeteer 确定性测试，非 Remotion）；HyperFrames 未安装。官方对比为单次运行，不构成统计结论。关闭需在同机同片段分别安装并渲染，比较帧一致性、耗时、依赖体积与维护成本 |
+| GAP-055 | 官方 HyperFrames render 被环境阻断，官方样片未产出 | 11 | 2026-12-14 | P1 | OPEN | 官方 CLI 0.10.43 已隔离安装；doctor/init/lint/check/snapshot/负面测试均真实通过，`check official` 全绿，snapshot 显示正确三维状态且乱序重复帧像素一致；但 `render` 因 Chrome GPU 进程连续崩溃（exit_code=5）+ 沙箱阻止 `reg.exe`（Program Blacklist，不可批准/绕过）失败，`--no-browser-gpu` 同样失败。关闭需在允许 reg.exe 与可用 GPU 的环境重跑官方 render 并与自研 144 帧逐像素对比；在此之前不得声称官方集成完成 |
+| GAP-056 | 三维几何为教学级程序化模型，无接触/公差验证 | 11 | 2026-12-14 | P1 | OPEN | 槽轮槽口为按已验证 GenevaSpec 推导的真实挤出几何（28 轮廓点/8 槽底点），但无 CAD 倒角、配合等级、销-槽接触求解或连续碰撞；dwell 靠运动学而非几何接触保证。关闭需引入真实网格包络、接触求解与公差链，并做至少 96 帧干涉回读 |
+| GAP-057 | 三维确定性仅覆盖日内瓦 4 槽单机构 | 11 | 2026-12-14 | P2 | OPEN | 模板设计为机构无关，但 144 顺序/20 随机/10 重复/10 独立进程测试只在 geneva_external_4slot 上执行；第二机构（曲柄滑块/棘轮）接入与跨机构参数未验证。关闭需用第二机构走完整五步模板并全量回归 |
+| GAP-058 | 官方 HyperFrames 多 worker 与长时间渲染稳定性未验证 | 11 | 2026-12-14 | P2 | OPEN | 本阶段官方 render 在启动浏览器阶段即被阻断，未测到 2 worker 并行 seek、跨进程像素一致性与 >6s 渲染；`--workers 2` 与 `--workers 1` 均失败。关闭需在可渲染环境做 2/4 worker 对比、长片稳定性与耗时统计 |
 
 ## 优先级说明
 
 - P0：阻断「专业级」判定（GAP-009、GAP-045）。
-- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051）。
-- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054）。
+- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051、GAP-055、GAP-056）。
+- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054、GAP-057、GAP-058）。
 
 所有 OPEN 缺口在关闭前，相关条目不得升级到 PRODUCTION。

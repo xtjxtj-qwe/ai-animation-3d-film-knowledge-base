@@ -1,0 +1,41 @@
+{
+  "$schema": "stage11-object-registry-example",
+  "mechanism_id": "<mechanism_id>",
+  "unit": "m",
+  "axis_convention": { "mechanism_plane": "XY", "rotation_axis": "+Z", "camera_up": [0, 0, 1] },
+  "design_note": "assembly_parent = real mechanical mounting; animation_parent = transform inheritance. Keep all driven parts under an UNROTATED root so no child gets its parent's rotation twice.",
+  "objects": [
+    {
+      "id": "<static_frame_part_id>",
+      "mesh": "<mesh_name>",
+      "role": "static",
+      "assembly_parent": null,
+      "animation_parent": "mechanismRoot",
+      "purpose": "fixture frame"
+    },
+    {
+      "id": "<moving_input_part_id>",
+      "mesh": "<mesh_name>",
+      "role": "moving",
+      "assembly_parent": "<static_input_axis_id>",
+      "animation_parent": "mechanismRoot",
+      "purpose": "input member; rotation about +Z"
+    },
+    {
+      "id": "<moving_pin_part_id>",
+      "mesh": "<mesh_name>",
+      "role": "moving",
+      "assembly_parent": "<moving_input_part_id>",
+      "animation_parent": "mechanismRoot",
+      "purpose": "pin; use absolute Cartesian position from frame_state"
+    },
+    {
+      "id": "<moving_output_part_id>",
+      "mesh": "<mesh_name>",
+      "role": "moving",
+      "assembly_parent": "<static_output_axis_id>",
+      "animation_parent": "mechanismRoot",
+      "purpose": "output member"
+    }
+  ]
+}

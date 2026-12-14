@@ -1,0 +1,158 @@
+{
+  "generated_at": "2026-12-14T23:02:31",
+  "stage": 11,
+  "total": 23,
+  "pass": 23,
+  "fail": 0,
+  "skipped": 0,
+  "note": "Automated QA does not replace human viewing. See MANUAL_VISUAL_REVIEW.md and contact_sheet.png.",
+  "rows": [
+    {
+      "group": "structure",
+      "name": "required_object_count",
+      "verdict": "PASS",
+      "detail": "7 registered objects"
+    },
+    {
+      "group": "structure",
+      "name": "real_slot_geometry",
+      "verdict": "PASS",
+      "detail": "{\"profile_point_count\": 28, \"slot_bottom_count\": 8, \"expected_slot_bottom_count\": 8, \"min_radius_m\": 0.025314523779156068, \"max_radius_m\": 0.16876349186104045}"
+    },
+    {
+      "group": "structure",
+      "name": "rotation_center_at_wheel_center",
+      "verdict": "PASS",
+      "detail": "wheel local origin = wheel center"
+    },
+    {
+      "group": "motion_3d",
+      "name": "geometry_real_slots",
+      "verdict": "PASS",
+      "detail": "{\"profile_point_count\":28,\"expected_point_count\":28,\"slot_bottom_count\":8,\"expected_slot_bottom_count\":8,\"min_radius_m\":0.025314523779156068,\"max_radius_m\":0.16876349186104045,\"expected_inner_m\":0.025314523779156068,\"expected_outer_m\":0.16876349186104045,\"slots_have_real_depth\":true,\"pin_radius_m\":0.0065,\"center_distance_m\":0.22,\"wheel_center_m\":[0.22,0,0]}"
+    },
+    {
+      "group": "motion_3d",
+      "name": "144_sequential_unique_states",
+      "verdict": "PASS",
+      "detail": "144"
+    },
+    {
+      "group": "motion_3d",
+      "name": "transform_matches_frame_state",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "group": "motion_3d",
+      "name": "20_random_access_matches_sequential",
+      "verdict": "PASS",
+      "detail": "all 20 match"
+    },
+    {
+      "group": "motion_3d",
+      "name": "10_repeat_access_identical",
+      "verdict": "PASS",
+      "detail": "all 10 identical"
+    },
+    {
+      "group": "motion_3d",
+      "name": "dwell_output_stationary_within_cycle",
+      "verdict": "PASS",
+      "detail": "dwell frames=100, cycles=3"
+    },
+    {
+      "group": "motion_3d",
+      "name": "static_parts_never_move",
+      "verdict": "PASS",
+      "detail": "base/axes/guides constant in all 144 frames"
+    },
+    {
+      "group": "motion_3d",
+      "name": "input_output_relation",
+      "verdict": "PASS",
+      "detail": "crank+pin match frame states"
+    },
+    {
+      "group": "motion_3d",
+      "name": "camera_independent_of_mechanism",
+      "verdict": "PASS",
+      "detail": "camera moved, mechanism transforms unchanged"
+    },
+    {
+      "group": "motion_3d",
+      "name": "matrix_world_finite",
+      "verdict": "PASS",
+      "detail": "last frame all matrixWorld finite"
+    },
+    {
+      "group": "motion_3d",
+      "name": "independent_browser_processes",
+      "verdict": "PASS",
+      "detail": "10/10 identical"
+    },
+    {
+      "group": "motion_3d",
+      "name": "coordinate_adapter_unit_tests",
+      "verdict": "PASS",
+      "detail": "10/10"
+    },
+    {
+      "group": "render",
+      "name": "video_exists",
+      "verdict": "PASS",
+      "detail": "{\"exists\": true, \"width\": 1280, \"height\": 720, \"nb_frames\": 144, \"r_frame_rate\": \"24/1\", \"duration\": \"6.000000\", \"bytes\": 277373}"
+    },
+    {
+      "group": "render",
+      "name": "resolution_1280x720",
+      "verdict": "PASS",
+      "detail": "1280x720"
+    },
+    {
+      "group": "render",
+      "name": "fps_24",
+      "verdict": "PASS",
+      "detail": "24/1"
+    },
+    {
+      "group": "render",
+      "name": "frame_count_144",
+      "verdict": "PASS",
+      "detail": "144"
+    },
+    {
+      "group": "render",
+      "name": "rendered_frame_sequence",
+      "verdict": "PASS",
+      "detail": "144 PNG"
+    },
+    {
+      "group": "render",
+      "name": "keyframes_present",
+      "verdict": "PASS",
+      "detail": "all 8 present"
+    },
+    {
+      "group": "render",
+      "name": "contact_sheet",
+      "verdict": "PASS",
+      "detail": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\Mechanical3DRenderingHyperFrames01\\renders\\contact_sheet.png"
+    },
+    {
+      "group": "render",
+      "name": "three_check_views",
+      "verdict": "PASS",
+      "detail": "front/side/iso"
+    }
+  ],
+  "video_probe": {
+    "exists": true,
+    "width": 1280,
+    "height": 720,
+    "nb_frames": 144,
+    "r_frame_rate": "24/1",
+    "duration": "6.000000",
+    "bytes": 277373
+  }
+}

@@ -1,0 +1,50 @@
+{
+  "$schema": "stage11-project-config-example",
+  "project_id": "geneva_external_4slot",
+  "mechanism": {
+    "frame_module": "experiments/MechanicalAnimationTimeline01/reusable/frame_interface.py",
+    "entrypoint": "evaluate_frame(frame_index, fps, animation_config)",
+    "config_override": {
+      "mechanism_id": "geneva_external_4slot",
+      "fps": 24,
+      "total_frames": 144,
+      "revolutions": 2.5
+    }
+  },
+  "scene": {
+    "geometry_module": "src/geneva_geometry.js",
+    "object_registry": "scene/object_registry.json",
+    "root_name": "mechanismRoot",
+    "unit": "m",
+    "rotation_axis": "+Z",
+    "camera_up": [0, 0, 1]
+  },
+  "views": {
+    "default": "iso",
+    "required_check_views": ["front", "side", "iso"]
+  },
+  "render": {
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "frames": 144,
+    "duration_s": 6.0,
+    "frame_url_pattern": "src/index.html?frame={frame}&view=iso"
+  },
+  "qa": {
+    "required_tests": [
+      "coordinate_adapter_unit_tests",
+      "144_sequential_unique_states",
+      "20_random_access_matches_sequential",
+      "10_repeat_access_identical",
+      "independent_browser_processes",
+      "dwell_output_stationary_within_cycle",
+      "static_parts_never_move",
+      "camera_independent_of_mechanism",
+      "matrix_world_finite",
+      "three_check_views",
+      "contact_sheet",
+      "manual_visual_review"
+    ]
+  }
+}

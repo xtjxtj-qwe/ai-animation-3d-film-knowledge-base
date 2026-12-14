@@ -1,0 +1,54 @@
+{
+  "stage": 11,
+  "scope": "official HyperFrames runtime verification (kept separate from in-house adapter results)",
+  "package": { "name": "hyperframes", "version": "0.10.43", "license": "Apache-2.0",
+               "registry": "https://registry.npmjs.org/", "node": "v22.23.4",
+               "isolated_dir": "experiments/HyperFramesRuntimeValidation01",
+               "dependencies_installed": 78 },
+  "commands": [
+    { "command": "hyperframes --version", "status": "PASS", "evidence": "0.10.43" },
+    { "command": "hyperframes doctor", "status": "PASS",
+      "evidence": "Required checks passed; optional whisper/TTS/BGM/Docker not met (irrelevant to this stage)" },
+    { "command": "hyperframes init minimal --example blank --non-interactive --skip-skills",
+      "status": "PASS", "evidence": "minimal/{index.html,hyperframes.json,meta.json,package.json}" },
+    { "command": "hyperframes lint minimal", "status": "PASS", "evidence": "0 errors, 0 warnings" },
+    { "command": "hyperframes check minimal --json", "status": "PASS",
+      "evidence": "ok=true, browserSkipped=false; 1 expected sweep_static warning (blank template has no motion)" },
+    { "command": "hyperframes lint hf3d_index.html", "status": "PASS", "evidence": "0 errors, 0 warnings" },
+    { "command": "hyperframes lint official", "status": "PASS", "evidence": "0 errors, 0 warnings" },
+    { "command": "hyperframes check official --json", "status": "PASS",
+      "evidence": "ok=true, strict=false, lint=0 error, runtime=0 error, layout=0 error/0 warning; report b9c6bec3",
+      "report": "validation/official_check_report.json",
+      "report_origin": "official/.hyperframes/artifacts/checks/b9c6bec3-f766-4b2e-ae00-4a83fba2b46d.json (gitignored cache; copied to validation/ for delivery)" },
+    { "command": "hyperframes snapshot official --at 1,2,4", "status": "PASS",
+      "evidence": "4 PNG (frame-00/01/02/03) + contact-sheet.jpg; 2s frame shows real 3D Geneva at frame 048, phase dwell" },
+    { "command": "hyperframes snapshot official --at 4,1,4 --no-end", "status": "PASS",
+      "evidence": "out-of-order + repeat; 4s first vs 4s last pixel diff bbox=None (identical), differs from 1s" },
+    { "command": "hyperframes lint negative_missing_timing", "status": "PASS_NEGATIVE_TEST",
+      "evidence": "2 errors (missing_timeline_registry, root_composition_missing_duration_source) + 1 warning (missing_data_no_timeline)" },
+    { "command": "hyperframes render official --fps 24 --workers 2 --quality draft", "status": "FAIL_ENVIRONMENT",
+      "error": "Chrome GPU process crashed repeatedly (exit_code=5); sandbox blocked reg.exe (Program Blacklist, cannot be approved/bypassed)",
+      "note": "not a composition error: lint/check/snapshot all pass and snapshot pixels prove correct 3D state" },
+    { "command": "hyperframes render official --fps 24 --workers 1 --no-browser-gpu --quality draft",
+      "status": "FAIL_ENVIRONMENT",
+      "error": "same GPU process crash + reg.exe sandbox block; --no-browser-gpu did not help",
+      "note": "no further retries per security policy; official render marked UNVERIFIED" }
+  ],
+  "official_vs_inhouse": {
+    "shared": "same stage-10 geneva_data.js + same Three.js 0.160.1 modules + same applyFrameState",
+    "official_unique": "lint/check QA gate, frozen clock, hf-seek host, multi-worker render (blocked here), negative-test detection",
+    "inhouse_unique": "zero third-party install, ?frame=N direct seek, 10 independent Chrome process hash check",
+    "verdict": "equivalent on mechanical-state correctness; official adds QA/gating but costs deps + Chrome download"
+  },
+  "status_summary": {
+    "official_cli_runs": "PASS (version/doctor/init/lint/check/snapshot)",
+    "official_threejs_composition": "PASS at snapshot level (real 3D + correct state + random/repeat consistency)",
+    "official_render": "BLOCKED (environment, reg.exe sandbox + GPU crash)",
+    "official_integration_claim": "PARTIAL - do not claim official render completed"
+  },
+  "sample_video": {
+    "file": "../Mechanical3DRenderingHyperFrames01/renders/geneva_3d_6s.mp4",
+    "origin": "in-house deterministic frame-by-frame Chrome render + FFmpeg (NOT official HyperFrames render)",
+    "spec": "1280x720, 24fps, 144 frames, 6.0s"
+  }
+}

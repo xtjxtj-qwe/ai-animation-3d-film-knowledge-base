@@ -1,0 +1,88 @@
+{
+  "test": "stage11_3d_determinism_in_browser",
+  "total": 11,
+  "pass": 11,
+  "fail": 0,
+  "webgl": "WebGL2",
+  "checks": [
+    {
+      "name": "geometry_real_slots",
+      "verdict": "PASS",
+      "detail": "{\"profile_point_count\":28,\"expected_point_count\":28,\"slot_bottom_count\":8,\"expected_slot_bottom_count\":8,\"min_radius_m\":0.025314523779156068,\"max_radius_m\":0.16876349186104045,\"expected_inner_m\":0.025314523779156068,\"expected_outer_m\":0.16876349186104045,\"slots_have_real_depth\":true,\"pin_radius_m\":0.0065,\"center_distance_m\":0.22,\"wheel_center_m\":[0.22,0,0]}"
+    },
+    {
+      "name": "geometry_object_count",
+      "verdict": "PASS",
+      "detail": "7"
+    },
+    {
+      "name": "144_sequential_unique_states",
+      "verdict": "PASS",
+      "detail": "144"
+    },
+    {
+      "name": "transform_matches_frame_state",
+      "verdict": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "20_random_access_matches_sequential",
+      "verdict": "PASS",
+      "detail": "all 20 match"
+    },
+    {
+      "name": "10_repeat_access_identical",
+      "verdict": "PASS",
+      "detail": "all 10 identical"
+    },
+    {
+      "name": "dwell_output_stationary_within_cycle",
+      "verdict": "PASS",
+      "detail": "dwell frames=100, cycles=3"
+    },
+    {
+      "name": "static_parts_never_move",
+      "verdict": "PASS",
+      "detail": "base/axes/guides constant in all 144 frames"
+    },
+    {
+      "name": "input_output_relation",
+      "verdict": "PASS",
+      "detail": "crank+pin match frame states"
+    },
+    {
+      "name": "camera_independent_of_mechanism",
+      "verdict": "PASS",
+      "detail": "camera moved, mechanism transforms unchanged"
+    },
+    {
+      "name": "matrix_world_finite",
+      "verdict": "PASS",
+      "detail": "last frame all matrixWorld finite"
+    }
+  ],
+  "sequential_hash_first": "93d6980f",
+  "sequential_hash_last": "93448cb8",
+  "random_frames": [
+    74,
+    97,
+    94,
+    25,
+    123,
+    73,
+    129,
+    99,
+    115,
+    36,
+    28,
+    61,
+    103,
+    86,
+    140,
+    11,
+    2,
+    107,
+    116,
+    8
+  ]
+}
