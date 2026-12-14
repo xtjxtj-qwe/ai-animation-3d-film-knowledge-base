@@ -1,0 +1,617 @@
+{
+  "task": "MechanicalBeltDrive01",
+  "run_at_local": "2026-12-14T10:26:11+08:00",
+  "python": "3.13.16",
+  "groups": {
+    "A": {
+      "open": {
+        "mode": "open",
+        "radius_a_m": 0.1,
+        "radius_b_m": 0.2,
+        "center_distance_m": 0.5,
+        "alpha_deg": 11.536959032815489,
+        "path_length_m": 1.9625452773482754,
+        "approx_open_length_m": 1.962477796076938,
+        "approx_relative_error": 3.438575023492536e-05,
+        "line_length_m": 0.4898979485566356,
+        "arc_lengths_m": [
+          0.27388768120091317,
+          0.708861699034091
+        ],
+        "wrap_a_deg": 156.92608193436902,
+        "wrap_b_deg": 203.07391806563098,
+        "tangent_points": {
+          "A_upper": [
+            -0.020000000000000004,
+            0.09797958971132713
+          ],
+          "A_lower": [
+            -0.020000000000000004,
+            -0.09797958971132713
+          ],
+          "B_upper": [
+            0.45999999999999996,
+            0.19595917942265426
+          ],
+          "B_lower": [
+            0.45999999999999996,
+            -0.19595917942265426
+          ]
+        },
+        "closure_error_m": 0.0,
+        "max_tangent_join_error": 2.498001805406602e-16,
+        "max_tangent_point_error_m": 0.0,
+        "max_line_tangency_error": 1.6653345369377348e-16,
+        "max_line_length_error_m": 0.0,
+        "min_clearance_m": -5.551115123125783e-17,
+        "state": {
+          "mode": "open",
+          "omega_a_rad_s": 6.283185307179586,
+          "omega_b_rad_s": 3.141592653589793,
+          "belt_speed_m_s": 0.6283185307179586,
+          "ratio_signed": 0.5,
+          "ratio_abs": 0.5,
+          "direction": "same"
+        },
+        "checks": {
+          "closure": true,
+          "tangent_continuity": true,
+          "tangent_points_on_pulleys": true,
+          "tangent_lines_perpendicular": true,
+          "line_lengths": true,
+          "path_clearance_nonnegative": true,
+          "arc_count": true,
+          "length_is_sum_of_segments": true,
+          "open_approx_length_close": true,
+          "speed_no_slip": true,
+          "ratio_sign": true,
+          "direction_label": true,
+          "marker_count": true,
+          "marker_radius_consistency": true
+        },
+        "passes": true,
+        "note": "rigid centreline geometry; no belt width, sag, slip, tension or contact"
+      },
+      "crossed": {
+        "mode": "crossed",
+        "radius_a_m": 0.1,
+        "radius_b_m": 0.2,
+        "center_distance_m": 0.5,
+        "alpha_deg": 36.86989764584403,
+        "path_length_m": 2.1285784613529084,
+        "approx_open_length_m": null,
+        "approx_relative_error": null,
+        "line_length_m": 0.4,
+        "arc_lengths_m": [
+          0.4428594871176362,
+          0.8857189742352723
+        ],
+        "wrap_a_deg": 253.73979529168804,
+        "wrap_b_deg": 253.73979529168804,
+        "tangent_points": {
+          "A_upper": [
+            0.06000000000000001,
+            0.08
+          ],
+          "A_lower": [
+            0.06000000000000001,
+            -0.08
+          ],
+          "B_upper": [
+            0.38,
+            0.16
+          ],
+          "B_lower": [
+            0.38,
+            -0.16
+          ]
+        },
+        "closure_error_m": 0.0,
+        "max_tangent_join_error": 3.510833468576701e-16,
+        "max_tangent_point_error_m": 0.0,
+        "max_line_tangency_error": 1.1102230246251565e-16,
+        "max_line_length_error_m": 5.551115123125783e-17,
+        "min_clearance_m": -5.551115123125783e-17,
+        "state": {
+          "mode": "crossed",
+          "omega_a_rad_s": 6.283185307179586,
+          "omega_b_rad_s": -3.141592653589793,
+          "belt_speed_m_s": 0.6283185307179586,
+          "ratio_signed": -0.5,
+          "ratio_abs": 0.5,
+          "direction": "opposite"
+        },
+        "checks": {
+          "closure": true,
+          "tangent_continuity": true,
+          "tangent_points_on_pulleys": true,
+          "tangent_lines_perpendicular": true,
+          "line_lengths": true,
+          "path_clearance_nonnegative": true,
+          "arc_count": true,
+          "length_is_sum_of_segments": true,
+          "open_approx_length_close": true,
+          "speed_no_slip": true,
+          "ratio_sign": true,
+          "direction_label": true,
+          "marker_count": true,
+          "marker_radius_consistency": true
+        },
+        "passes": true,
+        "note": "rigid centreline geometry; no belt width, sag, slip, tension or contact"
+      }
+    },
+    "B": {
+      "open": {
+        "mode": "open",
+        "radius_a_m": 0.15,
+        "radius_b_m": 0.25,
+        "center_distance_m": 0.65,
+        "alpha_deg": 8.849883098429038,
+        "path_length_m": 2.5720522389992673,
+        "approx_open_length_m": 2.5720216768205324,
+        "approx_relative_error": 1.1882550994924809e-05,
+        "line_length_m": 0.6422616289332566,
+        "arc_lengths_m": [
+          0.4249010184932137,
+          0.8626279626395403
+        ],
+        "wrap_a_deg": 162.30023380314194,
+        "wrap_b_deg": 197.69976619685806,
+        "tangent_points": {
+          "A_upper": [
+            -0.023076923076923078,
+            0.1482142220615207
+          ],
+          "A_lower": [
+            -0.023076923076923078,
+            -0.1482142220615207
+          ],
+          "B_upper": [
+            0.6115384615384616,
+            0.24702370343586785
+          ],
+          "B_lower": [
+            0.6115384615384616,
+            -0.24702370343586785
+          ]
+        },
+        "closure_error_m": 0.0,
+        "max_tangent_join_error": 2.7755575615628914e-16,
+        "max_tangent_point_error_m": 2.7755575615628914e-17,
+        "max_line_tangency_error": 5.551115123125783e-17,
+        "max_line_length_error_m": 1.1102230246251565e-16,
+        "min_clearance_m": -5.551115123125783e-17,
+        "state": {
+          "mode": "open",
+          "omega_a_rad_s": 6.283185307179586,
+          "omega_b_rad_s": 3.7699111843077517,
+          "belt_speed_m_s": 0.9424777960769379,
+          "ratio_signed": 0.6,
+          "ratio_abs": 0.6,
+          "direction": "same"
+        },
+        "checks": {
+          "closure": true,
+          "tangent_continuity": true,
+          "tangent_points_on_pulleys": true,
+          "tangent_lines_perpendicular": true,
+          "line_lengths": true,
+          "path_clearance_nonnegative": true,
+          "arc_count": true,
+          "length_is_sum_of_segments": true,
+          "open_approx_length_close": true,
+          "speed_no_slip": true,
+          "ratio_sign": true,
+          "direction_label": true,
+          "marker_count": true,
+          "marker_radius_consistency": true
+        },
+        "passes": true,
+        "note": "rigid centreline geometry; no belt width, sag, slip, tension or contact"
+      },
+      "crossed": {
+        "mode": "crossed",
+        "radius_a_m": 0.15,
+        "radius_b_m": 0.25,
+        "center_distance_m": 0.65,
+        "alpha_deg": 37.979872444852,
+        "path_length_m": 2.8116311969519856,
+        "approx_open_length_m": null,
+        "approx_relative_error": null,
+        "line_length_m": 0.5123475382979799,
+        "arc_lengths_m": [
+          0.6701010451335098,
+          1.1168350752225162
+        ],
+        "wrap_a_deg": 255.959744889704,
+        "wrap_b_deg": 255.959744889704,
+        "tangent_points": {
+          "A_upper": [
+            0.09230769230769231,
+            0.11823404729953381
+          ],
+          "A_lower": [
+            0.09230769230769231,
+            -0.11823404729953381
+          ],
+          "B_upper": [
+            0.49615384615384617,
+            0.19705674549922303
+          ],
+          "B_lower": [
+            0.49615384615384617,
+            -0.19705674549922303
+          ]
+        },
+        "closure_error_m": 0.0,
+        "max_tangent_join_error": 1.5700924586837752e-16,
+        "max_tangent_point_error_m": 0.0,
+        "max_line_tangency_error": 1.6653345369377348e-16,
+        "max_line_length_error_m": 1.1102230246251565e-16,
+        "min_clearance_m": -5.551115123125783e-17,
+        "state": {
+          "mode": "crossed",
+          "omega_a_rad_s": 6.283185307179586,
+          "omega_b_rad_s": -3.7699111843077517,
+          "belt_speed_m_s": 0.9424777960769379,
+          "ratio_signed": -0.6,
+          "ratio_abs": 0.6,
+          "direction": "opposite"
+        },
+        "checks": {
+          "closure": true,
+          "tangent_continuity": true,
+          "tangent_points_on_pulleys": true,
+          "tangent_lines_perpendicular": true,
+          "line_lengths": true,
+          "path_clearance_nonnegative": true,
+          "arc_count": true,
+          "length_is_sum_of_segments": true,
+          "open_approx_length_close": true,
+          "speed_no_slip": true,
+          "ratio_sign": true,
+          "direction_label": true,
+          "marker_count": true,
+          "marker_radius_consistency": true
+        },
+        "passes": true,
+        "note": "rigid centreline geometry; no belt width, sag, slip, tension or contact"
+      }
+    }
+  },
+  "tests": [
+    {
+      "name": "A_open_passes",
+      "pass": true,
+      "detail": "failed=[]"
+    },
+    {
+      "name": "A_open_closure",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "A_open_tangent_join",
+      "pass": true,
+      "detail": "2.498001805406602e-16"
+    },
+    {
+      "name": "A_open_tangent_points",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "A_open_line_perpendicular",
+      "pass": true,
+      "detail": "1.6653345369377348e-16"
+    },
+    {
+      "name": "A_open_line_length",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "A_open_clearance_nonnegative",
+      "pass": true,
+      "detail": "-5.551115123125783e-17"
+    },
+    {
+      "name": "A_open_speed_no_slip",
+      "pass": true,
+      "detail": "0.6283185307179586"
+    },
+    {
+      "name": "A_open_wrap_formula",
+      "pass": true,
+      "detail": "2.7388768120091314/3.544308495170455 vs 2.7388768120091314/3.544308495170455"
+    },
+    {
+      "name": "A_open_wrap_sum",
+      "pass": true,
+      "detail": "6.283185307179586"
+    },
+    {
+      "name": "A_open_approx_length",
+      "pass": true,
+      "detail": "3.438575023492536e-05"
+    },
+    {
+      "name": "A_open_ratio",
+      "pass": true,
+      "detail": "0.5"
+    },
+    {
+      "name": "A_open_direction",
+      "pass": true,
+      "detail": "same"
+    },
+    {
+      "name": "A_open_periodic_point",
+      "pass": true,
+      "detail": "point_at(0)==point_at(L)"
+    },
+    {
+      "name": "A_open_tangent_unit",
+      "pass": true,
+      "detail": "16 samples"
+    },
+    {
+      "name": "A_open_markers",
+      "pass": true,
+      "detail": "24 markers"
+    },
+    {
+      "name": "A_crossed_passes",
+      "pass": true,
+      "detail": "failed=[]"
+    },
+    {
+      "name": "A_crossed_closure",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "A_crossed_tangent_join",
+      "pass": true,
+      "detail": "3.510833468576701e-16"
+    },
+    {
+      "name": "A_crossed_tangent_points",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "A_crossed_line_perpendicular",
+      "pass": true,
+      "detail": "1.1102230246251565e-16"
+    },
+    {
+      "name": "A_crossed_line_length",
+      "pass": true,
+      "detail": "5.551115123125783e-17"
+    },
+    {
+      "name": "A_crossed_clearance_nonnegative",
+      "pass": true,
+      "detail": "-5.551115123125783e-17"
+    },
+    {
+      "name": "A_crossed_speed_no_slip",
+      "pass": true,
+      "detail": "0.6283185307179586"
+    },
+    {
+      "name": "A_crossed_wrap_formula",
+      "pass": true,
+      "detail": "4.428594871176362/4.428594871176362 vs 4.428594871176362/4.428594871176362"
+    },
+    {
+      "name": "A_crossed_wrap_sum",
+      "pass": true,
+      "detail": "8.857189742352723"
+    },
+    {
+      "name": "A_crossed_length_formula",
+      "pass": true,
+      "detail": "2.1285784613529084"
+    },
+    {
+      "name": "A_crossed_ratio",
+      "pass": true,
+      "detail": "-0.5"
+    },
+    {
+      "name": "A_crossed_direction",
+      "pass": true,
+      "detail": "opposite"
+    },
+    {
+      "name": "A_crossed_periodic_point",
+      "pass": true,
+      "detail": "point_at(0)==point_at(L)"
+    },
+    {
+      "name": "A_crossed_tangent_unit",
+      "pass": true,
+      "detail": "16 samples"
+    },
+    {
+      "name": "A_crossed_markers",
+      "pass": true,
+      "detail": "24 markers"
+    },
+    {
+      "name": "B_open_passes",
+      "pass": true,
+      "detail": "failed=[]"
+    },
+    {
+      "name": "B_open_closure",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "B_open_tangent_join",
+      "pass": true,
+      "detail": "2.7755575615628914e-16"
+    },
+    {
+      "name": "B_open_tangent_points",
+      "pass": true,
+      "detail": "2.7755575615628914e-17"
+    },
+    {
+      "name": "B_open_line_perpendicular",
+      "pass": true,
+      "detail": "5.551115123125783e-17"
+    },
+    {
+      "name": "B_open_line_length",
+      "pass": true,
+      "detail": "1.1102230246251565e-16"
+    },
+    {
+      "name": "B_open_clearance_nonnegative",
+      "pass": true,
+      "detail": "-5.551115123125783e-17"
+    },
+    {
+      "name": "B_open_speed_no_slip",
+      "pass": true,
+      "detail": "0.9424777960769379"
+    },
+    {
+      "name": "B_open_wrap_formula",
+      "pass": true,
+      "detail": "2.832673456621425/3.4505118505581613 vs 2.832673456621425/3.4505118505581613"
+    },
+    {
+      "name": "B_open_wrap_sum",
+      "pass": true,
+      "detail": "6.283185307179586"
+    },
+    {
+      "name": "B_open_approx_length",
+      "pass": true,
+      "detail": "1.1882550994924809e-05"
+    },
+    {
+      "name": "B_open_ratio",
+      "pass": true,
+      "detail": "0.6"
+    },
+    {
+      "name": "B_open_direction",
+      "pass": true,
+      "detail": "same"
+    },
+    {
+      "name": "B_open_periodic_point",
+      "pass": true,
+      "detail": "point_at(0)==point_at(L)"
+    },
+    {
+      "name": "B_open_tangent_unit",
+      "pass": true,
+      "detail": "16 samples"
+    },
+    {
+      "name": "B_open_markers",
+      "pass": true,
+      "detail": "24 markers"
+    },
+    {
+      "name": "B_crossed_passes",
+      "pass": true,
+      "detail": "failed=[]"
+    },
+    {
+      "name": "B_crossed_closure",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "B_crossed_tangent_join",
+      "pass": true,
+      "detail": "1.5700924586837752e-16"
+    },
+    {
+      "name": "B_crossed_tangent_points",
+      "pass": true,
+      "detail": "0.0"
+    },
+    {
+      "name": "B_crossed_line_perpendicular",
+      "pass": true,
+      "detail": "1.6653345369377348e-16"
+    },
+    {
+      "name": "B_crossed_line_length",
+      "pass": true,
+      "detail": "1.1102230246251565e-16"
+    },
+    {
+      "name": "B_crossed_clearance_nonnegative",
+      "pass": true,
+      "detail": "-5.551115123125783e-17"
+    },
+    {
+      "name": "B_crossed_speed_no_slip",
+      "pass": true,
+      "detail": "0.9424777960769379"
+    },
+    {
+      "name": "B_crossed_wrap_formula",
+      "pass": true,
+      "detail": "4.467340300890065/4.467340300890065 vs 4.467340300890065/4.467340300890065"
+    },
+    {
+      "name": "B_crossed_wrap_sum",
+      "pass": true,
+      "detail": "8.93468060178013"
+    },
+    {
+      "name": "B_crossed_length_formula",
+      "pass": true,
+      "detail": "2.8116311969519856"
+    },
+    {
+      "name": "B_crossed_ratio",
+      "pass": true,
+      "detail": "-0.6"
+    },
+    {
+      "name": "B_crossed_direction",
+      "pass": true,
+      "detail": "opposite"
+    },
+    {
+      "name": "B_crossed_periodic_point",
+      "pass": true,
+      "detail": "point_at(0)==point_at(L)"
+    },
+    {
+      "name": "B_crossed_tangent_unit",
+      "pass": true,
+      "detail": "16 samples"
+    },
+    {
+      "name": "B_crossed_markers",
+      "pass": true,
+      "detail": "24 markers"
+    },
+    {
+      "name": "invalid_open",
+      "pass": true,
+      "detail": "open belt needs C > |R2-R1|"
+    },
+    {
+      "name": "invalid_crossed",
+      "pass": true,
+      "detail": "crossed belt needs C > R1+R2"
+    }
+  ],
+  "fails": [],
+  "summary": "66 PASS, 0 FAIL"
+}

@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-planetary-gear-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`，齿轮齿条在 `learning/mechanical-rack-pinion-01`，接口加固在 `learning/mechanical-transmission-api-guard-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-belt-drive-01`（机械实验资产归档；任务 1 压力角修正提交在 `learning/mechanical-cam-follower-01`，齿轮任务在 `learning/mechanical-gear-pair-01`，齿轮齿条在 `learning/mechanical-rack-pinion-01`，接口加固在 `learning/mechanical-transmission-api-guard-01`，行星齿轮在 `learning/mechanical-planetary-gear-01`）；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -49,6 +49,11 @@
 | 行星齿轮运动学 | [PLANETARY_KINEMATICS.md](../experiments/MechanicalPlanetaryGear01/knowledge/PLANETARY_KINEMATICS.md) | `ωc`、`ωp`、A/B/C 传动比、方向、4 s 样片实测 |
 | 行星齿轮可复用代码 | [reusable/README.md](../experiments/MechanicalPlanetaryGear01/reusable/README.md) | `planetary_geometry.py`、`planetary_kinematics.py`、`planetary_validation.py` |
 | 行星齿轮验证与边界 | [VALIDATION_REPORT.md](../experiments/MechanicalPlanetaryGear01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalPlanetaryGear01/validation/KNOWN_LIMITATIONS.md) | A/B 组、34 项测试、24 步干涉、96 帧实测、内齿圈/接触 GAP |
+| 带传动原理 | [BELT_PRINCIPLES.md](../experiments/MechanicalBeltDrive01/knowledge/BELT_PRINCIPLES.md) | 开口/交叉带、`v=ωR`、传动比、包角、带长、张紧与打滑 |
+| 带传动几何 | [BELT_GEOMETRY.md](../experiments/MechanicalBeltDrive01/knowledge/BELT_GEOMETRY.md) | 公切线构造、切点、包角、精确长度、近似公式、闭合/连续性 |
+| 带传动运动学 | [BELT_KINEMATICS.md](../experiments/MechanicalBeltDrive01/knowledge/BELT_KINEMATICS.md) | `ω2/ω1=±R1/R2`、方向、带速、标记路径、4 s 实测 |
+| 带传动可复用代码 | [reusable/README.md](../experiments/MechanicalBeltDrive01/reusable/README.md) | `belt_geometry.py`、`belt_motion.py`、`belt_validation.py` |
+| 带传动验证与边界 | [VALIDATION_REPORT.md](../experiments/MechanicalBeltDrive01/validation/VALIDATION_REPORT.md) · [KNOWN_LIMITATIONS.md](../experiments/MechanicalBeltDrive01/validation/KNOWN_LIMITATIONS.md) | A/B、66 项测试、两条 4 s 样片、标记误差、柔性/打滑 GAP |
 
 > 机械实验资产是**独立实验资产**，不占下方 30 条领域知识条目的计数。入口与检索规则的完整说明见第 8–10 节。
 
@@ -500,4 +505,88 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 4. 本实验只支持标准简单行星排、偶数 `Zp`、刚性运动学、20° 压力角、二维离散干涉筛查；复合行星排、锥齿轮、真实接触、载荷、强度、制造公差必须另做。
 5. 内齿圈轮廓是示意近似，不能用于制造或接触应力分析；`Willis` 残差为 0 不等于真实动力学成立。
 6. 读取 Blender 数据时注意：`rotation_euler.y = -angle`；`sample()` 的角度是相对初始姿态的刚体转角，几何轮廓已经带 `180/Zs`、`180/Zr` 相位，不能重复叠加。
+
+## 13. MechanicalBeltDrive01 带传动实验资产
+
+> 资产 ID：`MECH-BELT-001`
+> 实验目录：[experiments/MechanicalBeltDrive01](../experiments/MechanicalBeltDrive01/)
+> 实验分支：`learning/mechanical-belt-drive-01`
+> 状态：实验验证（E2，范围仅限两带轮、同平面、理想无滑动中心线）
+
+### 13.1 结论
+
+- 建立开口带与交叉带的**公切线 + 包角圆弧**闭合路径，不用椭圆/样条代替真实带路。
+- A 组 `R1=0.10, R2=0.20, C=0.50`：开口 `L=1.962545 m`、包角 `156.926°/203.074°`、`ω2/ω1=+0.5`；交叉 `L=2.128578 m`、包角 `253.740°/253.740°`、`ω2/ω1=-0.5`。
+- B 组 `R1=0.15, R2=0.25, C=0.65`：开口 `L=2.572052 m`、`ω2/ω1=+0.6`；交叉 `L=2.811631 m`、`ω2/ω1=-0.6`。
+- 自动测试 `66 PASS, 0 FAIL`；切点、切线垂直、闭合、切向连续、包角、带长、速度、方向、路径间隙均通过。
+- 两条 4 s / 96 帧 / 24 fps / 1080×1080 样片：开口带同向、交叉带反向；两个带轮和 20 个带标记连续运动；标记位置与理论路径误差约 `3e-8 m`。
+
+### 13.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-BELT-K1` | [BELT_PRINCIPLES.md](../experiments/MechanicalBeltDrive01/knowledge/BELT_PRINCIPLES.md) | 开口/交叉带、无滑动速度、传动比、包角、长度、张紧轮、打滑、错误清单 |
+| `MECH-BELT-K2` | [BELT_GEOMETRY.md](../experiments/MechanicalBeltDrive01/knowledge/BELT_GEOMETRY.md) | 公切线、切点、包角、精确带长、近似公式、闭合/连续性、A/B 数值 |
+| `MECH-BELT-K3` | [BELT_KINEMATICS.md](../experiments/MechanicalBeltDrive01/knowledge/BELT_KINEMATICS.md) | `ω2/ω1`、方向、带速、路径坐标、标记运动、4 s 参数 |
+
+### 13.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [belt_geometry.py](../experiments/MechanicalBeltDrive01/reusable/belt_geometry.py) | `make_belt_path`、开口/交叉带切线+圆弧、切点、包角、长度、`point_at`/`tangent_at` | Python 标准库 |
+| [belt_motion.py](../experiments/MechanicalBeltDrive01/reusable/belt_motion.py) | `BeltDrive`、`ω2=±R1/R2 ω1`、带速、标记位置、采样 | Python 标准库 |
+| [belt_validation.py](../experiments/MechanicalBeltDrive01/reusable/belt_validation.py) | 闭合、切点、切线垂直、切向连续、包角、长度、速度、方向、路径间隙 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalBeltDrive01/reusable/examples/minimal_example.py) | A/B × 开/交叉四组最小示例，实际运行通过 | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalBeltDrive01/reusable/README.md) | 参数、单位、调用、限制 | — |
+
+### 13.4 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalBeltDrive01/validation/VALIDATION_REPORT.md) | A/B 参数、66 项测试、包角/长度、两条样片实测 |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalBeltDrive01/validation/KNOWN_LIMITATIONS.md) | 中心线模型、无带厚/打滑/张力/摩擦/张紧轮 |
+| [belt_validation_results.json](../experiments/MechanicalBeltDrive01/validation/belt_validation_results.json) | 完整结构化结果 |
+| [test_results.txt](../experiments/MechanicalBeltDrive01/validation/test_results.txt) | `66 PASS, 0 FAIL` 实际记录 |
+| [blender_motion_open.csv](../experiments/MechanicalBeltDrive01/validation/blender_motion_open.csv) · [blender_motion_crossed.csv](../experiments/MechanicalBeltDrive01/validation/blender_motion_crossed.csv) | 96 帧带轮角度/带偏移 |
+| [blender_markers_open.json](../experiments/MechanicalBeltDrive01/validation/blender_markers_open.json) · [blender_markers_crossed.json](../experiments/MechanicalBeltDrive01/validation/blender_markers_crossed.json) | 20 个标记的 96 帧位置与误差 |
+| [blender_metrics.json](../experiments/MechanicalBeltDrive01/validation/blender_metrics.json) | 带轮角度/标记误差汇总 |
+| [source_metrics.json](../experiments/MechanicalBeltDrive01/validation/source_metrics.json) | 参数、版本、样片元数据、证据等级 |
+| [MechanicalBeltDrive01_open_4s.mp4](../experiments/MechanicalBeltDrive01/renders/MechanicalBeltDrive01_open_4s.mp4) | 开口带 4 s 样片 |
+| [MechanicalBeltDrive01_crossed_4s.mp4](../experiments/MechanicalBeltDrive01/renders/MechanicalBeltDrive01_crossed_4s.mp4) | 交叉带 4 s 样片 |
+
+### 13.5 检索词
+
+- 带传动 / Belt Drive
+- 开口带 / Open Belt
+- 交叉带 / Crossed Belt
+- 带轮 / Pulley
+- 包角 / Wrap Angle
+- 带长 / Belt Length
+- 公切线 / Common Tangent
+- `v=ωR`
+- 传动比 / Ratio
+- 打滑 / Slip
+- 张紧轮 / Tensioner
+- 带标记 / Belt Marker
+
+### 13.6 历史实验关联
+
+| 实验 | 关联 | 可组合方式 |
+|------|------|------------|
+| [MechanicalGearPair01](../experiments/MechanicalGearPair01/README.md) | 旋转—旋转传动 | 齿轮副减速 + 带传动二级；两套传动比分别计算，不能混用齿轮的 `z2/z1` 与带轮的 `R1/R2` |
+| [MechanicalPlanetaryGear01](../experiments/MechanicalPlanetaryGear01/README.md) | 行星减速/差速 | 行星架输出可驱动带轮；带传动只承受运动学输入，真实负载另做 |
+| [MechanicalRackPinion01](../experiments/MechanicalRackPinion01/README.md) | 旋转—直线 | 带传动输出可接齿轮齿条；两种转换公式分别验证 |
+| `MechanicalChainDrive01`（本轮任务 4） | 带/链对比 | 带传动靠摩擦、可有打滑；链传动靠啮合、有多边形效应；不能合并模块 |
+| [MechanicalCamFollower01](../experiments/MechanicalCamFollower01/README.md) | 轮廓驱动 | 带轮输出可驱动凸轮；相位和张力另做 |
+| [MechanicalSliderCrank01](../experiments/MechanicalSliderCrank01/README.md) | 旋转—直线 | 带传动作为输入级，曲柄滑块作为末级；两者公式独立 |
+
+### 13.7 Agent 调用说明
+
+1. 任务涉及带传动、开口/交叉带、带轮半径、中心距、包角、带长、打滑、张紧轮时，先读本节与 `MECH-BELT-K1/K2/K3`。
+2. 需要路径几何时调用 `belt_geometry.py`；需要速度/方向/标记时调用 `belt_motion.py`；不要复制 `scripts/build_belt_drive.py` 的场景代码。
+3. 开口与交叉带必须分别构造：交叉带 `α=asin((R1+R2)/C)`、两轮包角 `π+2α`；不能用开口带公式套。
+4. 本实验只支持两轮、同平面、刚性中心线、无滑动；带厚、弹性、初张力、打滑、摩擦、张紧轮、功率、寿命必须另做。
+5. 带体是静态网格，20 个标记沿路径运动；这不是柔性带仿真。需要带体纹理连续运动时另做 UV/纹理。
+6. 不能把 `ω2/ω1=±R1/R2` 当作真实负载下的效率或打滑结论；它只是理想无滑动运动学。
+
 

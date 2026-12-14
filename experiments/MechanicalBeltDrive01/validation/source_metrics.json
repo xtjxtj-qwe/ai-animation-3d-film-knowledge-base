@@ -1,0 +1,41 @@
+{
+  "experiment": "MechanicalBeltDrive01",
+  "branch": "learning/mechanical-belt-drive-01",
+  "base_branch": "learning/mechanical-planetary-gear-01",
+  "base_commit": "8bc252431169d274e326bc28367b5d08507e4202",
+  "source_repository": "xtjxtj-qwe/ai-animation-3d-film-knowledge-base",
+  "python_version": "3.13.16",
+  "blender_version": "4.5.10 LTS",
+  "ffmpeg": "9.1-full_build",
+  "coordinate_system": "X-Z plane, Y thickness, metres, CCW positive",
+  "groups": {
+    "A": {"radius_a_m": 0.10, "radius_b_m": 0.20, "center_distance_m": 0.50,
+           "open_length_m": 1.9625452773482754, "crossed_length_m": 2.1285784613529084,
+           "open_wrap_deg": [156.92608193436902, 203.07391806563098],
+           "crossed_wrap_deg": [253.73979529168804, 253.73979529168804],
+           "ratio_open": 0.5, "ratio_crossed": -0.5},
+    "B": {"radius_a_m": 0.15, "radius_b_m": 0.25, "center_distance_m": 0.65,
+           "open_length_m": 2.5720522389992673, "crossed_length_m": 2.8116311969519856,
+           "ratio_open": 0.6, "ratio_crossed": -0.6}
+  },
+  "sample_policy": {
+    "omega_a_rad_s": 6.283185307179586,
+    "belt_speed_m_s": 0.6283185307179586,
+    "duration_s": 4.0,
+    "fps": 24,
+    "frames": 96,
+    "resolution": [1080, 1080],
+    "markers_per_clip": 20
+  },
+  "evidence_levels": {
+    "theory": ["v=omega*r", "open/crossed ratio signs", "tangent geometry", "wrap angles"],
+    "code_verified": ["closure", "tangent points", "line perpendicularity", "wrap", "length", "speed", "direction"],
+    "blender_measured": ["pulley angles", "belt marker path positions"],
+    "unverified": ["belt flexibility", "slip", "tension", "friction", "tensioner", "power", "life"]
+  },
+  "notes": [
+    "The belt body is a static centreline strip; 20 moving markers show belt travel.",
+    "Crossed belt crossing is geometric; no 3-D pass-over or guide is modelled.",
+    "Open-belt approximate length is only used for the open mode."
+  ]
+}

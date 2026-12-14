@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalBeltDrive01 · 带传动实验）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-BELT-001`；关联 `MECH-GEAR-001`、`MECH-PLANET-001`、`MECH-RACK-001`、TA-001、QC-001、QC-002，但不改其状态
+- 知识来源：本轮 `MechanicalBeltDrive01` 纯 Python 切线/圆弧几何、无滑动运动学、Blender 工程与两条 96 帧样片；标准带传动公式
+- 变更内容：
+  - 新增 `knowledge/BELT_PRINCIPLES.md`、`BELT_GEOMETRY.md`、`BELT_KINEMATICS.md`。
+  - 新增纯 Python `reusable/belt_geometry.py`、`belt_motion.py`、`belt_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`belt_validation_results.json`、开/交叉两组 `blender_motion_*.csv`、`blender_markers_*.json`、`blender_metrics.json` 与可复现测试/分析脚本。
+  - 新增 `scripts/build_belt_drive.py`、`scripts/render_belt_drive.py`、`blend/MechanicalBeltDrive01_open.blend`、`blend/MechanicalBeltDrive01_crossed.blend`、两条 4 s MP4、两条 contact sheet 与关键帧。
+  - 更新 `00_Overview/INDEX.md` 第 13 节、本 CHANGELOG、`GAPS.md`（新增 GAP-019）。
+- 验证方式：A/B 两组 × 开/交叉 `66 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；A 组开口近似带长相对误差 `3.44e-5`；Blender 两条 96 帧样片的带轮角度误差 `5.23e-5°` / `2.61e-5°`，带标记路径误差 `2.94e-8 m` / `2.93e-8 m`；视频 1080×1080 / 24 fps / 4.000 s / 96 帧
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅实验工程与运动学/几何筛查；带体柔性/打滑/张力/摩擦未验证）
+- 分支：`learning/mechanical-belt-drive-01`
+
+---
+
 ## 2026-12-14（MechanicalPlanetaryGear01 · 行星齿轮实验）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-PLANET-001`；关联 `MECH-GEAR-001`、`MECH-RACK-001`、`MECH-CAM-001`、TA-001、QC-001、QC-002，但不改其状态

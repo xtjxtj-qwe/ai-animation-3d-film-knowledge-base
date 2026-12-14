@@ -1,0 +1,78 @@
+MechanicalBeltDrive01 tests
+run_at_local=2026-12-14T10:26:11+08:00
+python=3.13.16
+
+group A
+[PASS] A_open_passes failed=[]
+[PASS] A_open_closure 0.0
+[PASS] A_open_tangent_join 2.498001805406602e-16
+[PASS] A_open_tangent_points 0.0
+[PASS] A_open_line_perpendicular 1.6653345369377348e-16
+[PASS] A_open_line_length 0.0
+[PASS] A_open_clearance_nonnegative -5.551115123125783e-17
+[PASS] A_open_speed_no_slip 0.6283185307179586
+[PASS] A_open_wrap_formula 2.7388768120091314/3.544308495170455 vs 2.7388768120091314/3.544308495170455
+[PASS] A_open_wrap_sum 6.283185307179586
+[PASS] A_open_approx_length 3.438575023492536e-05
+[PASS] A_open_ratio 0.5
+[PASS] A_open_direction same
+[PASS] A_open_periodic_point point_at(0)==point_at(L)
+[PASS] A_open_tangent_unit 16 samples
+[PASS] A_open_markers 24 markers
+[PASS] A_crossed_passes failed=[]
+[PASS] A_crossed_closure 0.0
+[PASS] A_crossed_tangent_join 3.510833468576701e-16
+[PASS] A_crossed_tangent_points 0.0
+[PASS] A_crossed_line_perpendicular 1.1102230246251565e-16
+[PASS] A_crossed_line_length 5.551115123125783e-17
+[PASS] A_crossed_clearance_nonnegative -5.551115123125783e-17
+[PASS] A_crossed_speed_no_slip 0.6283185307179586
+[PASS] A_crossed_wrap_formula 4.428594871176362/4.428594871176362 vs 4.428594871176362/4.428594871176362
+[PASS] A_crossed_wrap_sum 8.857189742352723
+[PASS] A_crossed_length_formula 2.1285784613529084
+[PASS] A_crossed_ratio -0.5
+[PASS] A_crossed_direction opposite
+[PASS] A_crossed_periodic_point point_at(0)==point_at(L)
+[PASS] A_crossed_tangent_unit 16 samples
+[PASS] A_crossed_markers 24 markers
+
+group B
+[PASS] B_open_passes failed=[]
+[PASS] B_open_closure 0.0
+[PASS] B_open_tangent_join 2.7755575615628914e-16
+[PASS] B_open_tangent_points 2.7755575615628914e-17
+[PASS] B_open_line_perpendicular 5.551115123125783e-17
+[PASS] B_open_line_length 1.1102230246251565e-16
+[PASS] B_open_clearance_nonnegative -5.551115123125783e-17
+[PASS] B_open_speed_no_slip 0.9424777960769379
+[PASS] B_open_wrap_formula 2.832673456621425/3.4505118505581613 vs 2.832673456621425/3.4505118505581613
+[PASS] B_open_wrap_sum 6.283185307179586
+[PASS] B_open_approx_length 1.1882550994924809e-05
+[PASS] B_open_ratio 0.6
+[PASS] B_open_direction same
+[PASS] B_open_periodic_point point_at(0)==point_at(L)
+[PASS] B_open_tangent_unit 16 samples
+[PASS] B_open_markers 24 markers
+[PASS] B_crossed_passes failed=[]
+[PASS] B_crossed_closure 0.0
+[PASS] B_crossed_tangent_join 1.5700924586837752e-16
+[PASS] B_crossed_tangent_points 0.0
+[PASS] B_crossed_line_perpendicular 1.6653345369377348e-16
+[PASS] B_crossed_line_length 1.1102230246251565e-16
+[PASS] B_crossed_clearance_nonnegative -5.551115123125783e-17
+[PASS] B_crossed_speed_no_slip 0.9424777960769379
+[PASS] B_crossed_wrap_formula 4.467340300890065/4.467340300890065 vs 4.467340300890065/4.467340300890065
+[PASS] B_crossed_wrap_sum 8.93468060178013
+[PASS] B_crossed_length_formula 2.8116311969519856
+[PASS] B_crossed_ratio -0.6
+[PASS] B_crossed_direction opposite
+[PASS] B_crossed_periodic_point point_at(0)==point_at(L)
+[PASS] B_crossed_tangent_unit 16 samples
+[PASS] B_crossed_markers 24 markers
+
+invalid layouts
+[PASS] invalid_open open belt needs C > |R2-R1|
+[PASS] invalid_crossed crossed belt needs C > R1+R2
+
+SUMMARY: 66 PASS, 0 FAIL
+wrote G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\MechanicalBeltDrive01\validation\belt_validation_results.json
