@@ -5,6 +5,7 @@
 - 基础功能 Commit：`f6a5d948418ab06634e5da53c0dfd41f3f89d97d`（`feat(stage11): add real 3D mechanical animation and HyperFrames official runtime validation`）
 - **父提交核实**：该 Commit 的父提交为 `2943dd77dc682d32741e7463135fdd423761866b`（`feat(stage10): ...`）。第十阶段"回填 SHA"的文档提交**不在本分支历史**上，因此本阶段按"存在分叉"的事实记录，不假设线性继承。
 - 本阶段功能 Commit：`e1c55ab594070a1e81fcf76ab8fe846c9ca38a1d`（`feat(stage12): generalize mechanical animation frame driving across mechanisms`）
+- 补充修正 Commit（12.1 校验加固，**本文档 §1/§2/§3/§7/§9/§10 的最终数字以此为准**）：`5b7ca61d7ac98127909470425d2aeae36ac2e701`
 
 ---
 
@@ -12,7 +13,7 @@
 
 | 任务 | 要求 | 结论 | 主要证据 |
 |---|---|---|---|
-| 一 | 通用帧驱动器 + 完整性检查 + ≥10 项负面测试 + JSON 报告 | **完成** | `src/universal_frame_driver.js`；`validation/test_universal_frame_driver.js` 39/39 PASS（含 n01–n10 十项必需负面用例） |
+| 一 | 通用帧驱动器 + 完整性检查 + ≥10 项负面测试 + JSON 报告 | **完成** | `src/universal_frame_driver.js`；`validation/test_universal_frame_driver.js` **124/124 PASS**（含 n01–n10 十项必需负面用例 + 12.1 加固 85 项；12.0 基线 39/39） |
 | 二 | 第二种机构真实迁移 + 144 顺序 / 30 随机 / 15 重复 / 10 独立重载 + 6 s 短片 | **完成** | `template/mechanisms/slider_crank_inline/`；`qa/qa_report.json`；`renders/slider_crank_inline_6s.mp4`、`official_slider_crank_inline_6s.mp4` |
 | 三 | `template/` 九个文件 + 复用比例可计算 + 不写死机构名 | **完成** | `template/`（含 `hud_renderer.js`）、`scene/scene_manifest.js`（生成）、`scripts/measure_reuse.py` → `validation/reuse_metrics.json` |
 | 四 | 官方 HyperFrames render 链路打通（先 minimal 再接机构） | **完成**（本机） | 3 条官方 render 均 `exit=0`；日志 `validation/official_render_*.log`；`official_doctor.log` |
@@ -39,7 +40,10 @@
 | 摄像机被机械状态覆盖 | 帧数据只允许驱动 `report.driven`（运动件 + 出现的可选件）；相机由 `applyCamera` 单独写 → `CAMERA_OVERWRITE` |
 | 绝对帧赋值 | 每帧 `position/quaternion/scale` 整体 `set`，无 delta time、无累计旋转、无墙上时钟；支持任意顺序访问，重复应用一致 |
 
-**测试**：`node validation/test_universal_frame_driver.js` → **39/39 PASS / 0 FAIL**（真实 three.js r160 Object3D）。
+**测试（最终，12.1 加固后）**：`node validation/test_universal_frame_driver.js` → **124/124 PASS / 0 FAIL**（真实 three.js r160 Object3D）。
+
+> 修正前基线（12.0）：39/39 PASS。12.1 只增不减：新增 85 项（`rotation_rad` 47、角色 34、n09 补断言 4），下表 n01–n10 全部保留。
+
 10 项必需负面用例，每项都断言"错误被识别为指定 code"，而不是"抛了任意异常"：
 
 | 用例 | 注入的错误 | 期望识别 |
@@ -47,15 +51,16 @@
 | n01 | 帧缺少必需运动件 | `MISSING_REQUIRED_DYNAMIC` |
 | n02 | 帧缺少必需静止件 | `MISSING_REQUIRED_STATIC` |
 | n03 | 未知零件 id | `UNKNOWN_FRAME_PART` |
-| n04 | position 含 NaN | `INVALID_POSITION` |
-| n05 | 零四元数 | `INVALID_QUATERNION` |
-| n06 | scale 为 0 | `INVALID_SCALE` |
-| n07 | 运动件被标 `static` | `ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC` |
-| n08 | 静止件被写进帧数据 | `ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING` |
-| n09 | 帧数据试图写相机 | `CAMERA_OVERWRITE` |
-| n10 | 帧结构破坏（parts 非对象） | `MALFORMED_FRAME` |
+| n04 | 零四元数 | `INVALID_QUATERNION` |
+| n05 | position 含 NaN | `INVALID_POSITION` |
+| n06 | scale 为负 | `INVALID_SCALE` |
+| n07 | 静止件被外部移动（帧间篡改） | `STATIC_PART_MOVED`（并在 rest 重捕获后可恢复） |
+| n08 | 帧数据试图写相机 | `CAMERA_OVERWRITE`（别名 `CAMERA_IN_MECHANISM_PARTS`） |
+| n09a | 运动件被标 `static` | `ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC`（别名 `ROLE_MISMATCH_DYNAMIC_PART`） |
+| n09b | 静止件被标 `moving` | `ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING`（别名 `ROLE_MISMATCH_STATIC_PART`） |
+| n10 | 144 帧连续后乱序重访（绝对赋值） | 状态哈希逐一相同 |
 
-另含 `thrown_named_error`（断言 `err.name==='FrameIntegrityError'` 且 `err.code==='FRAME_INTEGRITY'`）与 `no_state_pollution`（失败后重新应用合法帧，结果与直接应用一致）。
+另含 `thrown_named_error`（断言 `err.name==='FrameIntegrityError'` 且 `err.code==='FRAME_INTEGRITY'`）与 `no_state_pollution`（被拒帧**前后全场景哈希逐位一致**，即不存在半更新状态）。
 机器可读报告：`validation/universal_frame_driver_test_results.json`。
 
 ---
@@ -72,8 +77,8 @@
 | 验证项 | 数量 | 结果 |
 |---|---|---|
 | 顺序应用 144 帧 | 144 | 全部通过完整性校验；144 个状态互不相同 |
-| 随机访问 | 20 帧（固定种子） | 与顺序访问的哈希逐一相同 |
-| 重复应用 | 10 帧 × 3 次 | 完全一致（bit-identical） |
+| 随机访问 | **30 帧**（固定种子 `20261214`） | 与顺序访问的哈希逐一相同 |
+| 重复应用 | **15 帧 × 3 次** | 完全一致（bit-identical） |
 | 独立页面重载 | 10 帧 × 2 独立进程/机构 | 2/2 机构哈希一致 |
 | position / quaternion / matrixWorld 回读 | 采样帧 | 与导出 TRS 一致；末帧 `matrixWorld` 全有限 |
 | 静止件 | 全 144 帧 | 完全不动（`static_parts_never_move` + `STATIC_PART_MOVED`） |
@@ -166,13 +171,20 @@ npx hyperframes render <project> --fps 24 --workers 1 --no-browser-gpu --output 
 
 ---
 
-## 7. 确定性汇总（144 帧）
+## 7. 确定性汇总（144 帧，最终值）
 
-- 顺序 144 帧：全部通过完整性校验，144 个状态互不相同。
-- 随机 20 帧：与顺序访问哈希一致。
-- 重复 10 帧 × 3：bit-identical。
-- 独立进程 10 帧 × 2：一致。
+| 访问模式 | 数量 | 结果 |
+|---|---|---|
+| 顺序访问 | 144 帧 × 2 机构 | 全部通过完整性校验，144/144 状态互不相同 |
+| 随机访问 | **30 帧 × 2 机构** | 与顺序访问哈希逐一相同（种子 `20261214`，与浏览器 QA 同一份列表） |
+| 重复访问 | **15 帧 × 3 次 × 2 机构** | bit-identical（中间插入 +37 / +91 帧干扰） |
+| 随机后回到原帧 | f9 / f143 × 2 机构 | 与顺序访问一致（日内瓦 `354f9099` / `4293513f`，滑块 `53011e30` / `5f607e26`） |
+| 独立进程重载 | 10 帧 × 2 进程 × 2 机构 | 2/2 机构哈希一致 |
+| 机构交替切换 | 24 组（48 次 apply）+ 40 次切换风暴 | 两机构互不污染（`8e259550→8e259550`、`ff6ab04a→ff6ab04a`） |
+
+- Node 侧确定性套件：`validation/test_mechanism_determinism.js` **20/20 PASS**（真实几何 + 真实导出帧，非夹具）。
 - `matrixWorld` 末帧全有限；相机与机械状态隔离（相机移动时机构哈希不变）。
+- 12.0 基线为 20 随机 / 10 帧重复，已由 12.1 提升为 30 / 15×3；浏览器 QA 的 `random_access_matches_sequential` 与 `repeat_access_identical` 同步为 30 / 15×3。
 - 机构专有：日内瓦 dwell 内 `max Δ = 0`（同周期）、输出只在 index 段运动；曲柄滑块杆长/导轨/销圆/反向四项。
 
 ---
@@ -186,7 +198,7 @@ npx hyperframes render <project> --fps 24 --workers 1 --no-browser-gpu --output 
 3. `CROSS_MECHANISM_ANIMATION_MIGRATION.md`
 4. `HYPERFRAMES_RENDER_TROUBLESHOOTING.md`
 
-`INDEX.md` 新增 §35；`CHANGELOG.md` 新增第十二阶段条目；`GAPS.md` 新增 **GAP-059~064**：
+`INDEX.md` 新增 §35；`CHANGELOG.md` 新增第十二阶段条目；`GAPS.md` 新增 **GAP-059~064**（12.1 补充修正另追加 GAP-065~067，见 `GAPS.md` 与本文 §12.5）：
 
 | 缺口 | 主题 | 优先级 |
 |---|---|---|
@@ -203,7 +215,8 @@ npx hyperframes render <project> --fps 24 --workers 1 --no-browser-gpu --output 
 
 | 结论 | 等级 |
 |---|---|
-| 通用驱动器契约与 39 项测试（含 10 负面） | VERIFIED |
+| 通用驱动器契约与 **124 项**测试（含 10 项必需负面 + 85 项 12.1 加固） | VERIFIED（Node + 真实 three.js r160） |
+| 双机构确定性（144 顺序 / 30 随机 / 15×3 重复 / 切换不污染） | VERIFIED（20/20） |
 | 两机构同模板运行、复用比例可复算 | VERIFIED（本仓库、本机） |
 | 坐标基 det=+1 与镜像拒绝 | VERIFIED |
 | 官方 check/render `exit=0` + ffprobe 相符 | VERIFIED（本机环境） |
@@ -221,11 +234,12 @@ npx hyperframes render <project> --fps 24 --workers 1 --no-browser-gpu --output 
 node   experiments/MechanicalAnimationGeneralization01/scripts/build_scene_manifest.mjs
 python experiments/MechanicalAnimationGeneralization01/scripts/export_slider_frames.py
 
-# 2) 单元测试
-node experiments/MechanicalAnimationGeneralization01/validation/test_universal_frame_driver.js   # 39/39
+# 2) 单元测试（最终数字：Node 侧合计 162 PASS / 0 FAIL）
+node experiments/MechanicalAnimationGeneralization01/validation/test_universal_frame_driver.js   # 124/124
 node experiments/MechanicalAnimationGeneralization01/validation/test_coordinate_adapter.js       # 18/18
+node experiments/MechanicalAnimationGeneralization01/validation/test_mechanism_determinism.js    # 20/20（144 顺序 + 30 随机 + 15×3）
 
-# 3) 浏览器统一 QA + 成片校验
+# 3) 浏览器统一 QA（29/29）+ 独立进程重载（2/2）+ 成片校验（2/2）
 python experiments/MechanicalAnimationGeneralization01/qa/run_qa.py
 
 # 4) 逐帧渲染样片（自研，非官方证据）
@@ -249,6 +263,7 @@ python experiments/MechanicalAnimationGeneralization01/scripts/measure_reuse.py
 
 - 代码、测试、文档、视频、官方日志与 ffprobe 均已在本分支就位。
 - **未合并 `main`**，未修改前十一阶段的既有资产（`template/universal_frame_driver.js` 等仅为本阶段新增文件）。
+- 12.1 补充修正（校验加固）已并入本分支：最终数字为驱动器 **124/124**、坐标适配器 **18/18**、双机构确定性 **20/20**、Node 合计 **162/0**、浏览器 QA **29/29**；详见 §12。
 - **在此停止，等待审核**。本阶段未合并 `main`；合并事宜待审核通过后另行处理。
 
 ---
