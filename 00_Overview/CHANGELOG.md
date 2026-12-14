@@ -35,7 +35,7 @@
 - 适用技术版本：Node v22.23.4；Python 3.13；Chrome 系统版（SwiftShader/ANGLE）；hyperframes CLI 0.10.43；FFmpeg/ffprobe 9.1；three.js（vendored r150 前版本）
 - 实际项目验证：否（实验场景；教学级程序化几何，无 CAD 公差/接触力/动力学，见 GAP-068~075）
 - 分支：`learning/mechanical-multi-mechanism-scene-01`（基线 `learning/mechanical-animation-generalization-01` @ `a8d4fb137b87dc4358c829c233edac0b751a79b7`）
-- 功能提交 SHA：`PENDING_SHA`
+- 功能提交 SHA：`cc09f95a0336dba87977835c6a90c40ecfd81839`
 
 ---
 
@@ -99,7 +99,7 @@
 - 实际项目验证：是（`experiments/MechanicalAnimationTimeline01`、`experiments/HyperFramesSeekableAnimation01`）；HyperFrames 官方 runtime 未安装、未验证
 - 决策记录：用户明确选择「不安装第三方依赖」；官方 HyperFrames 的 lint/check/snapshot/render 未运行，报告中保持 SKIPPED
 - 分支：`learning/mechanical-animation-timeline-hyperframes-01`
-- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+- 功能提交 SHA：`cc09f95a0336dba87977835c6a90c40ecfd81839`（交付前回填）
 
 ---
 
@@ -548,7 +548,7 @@
 - 适用技术版本：Python 3.13；Blender 4.5.10 LTS
 - 实际项目验证：否（几何与回读；未做连续扫掠体、复杂拓扑体积积分、动力学）
 - 分支：`learning/mechanical-spatial-assembly-01`
-- 修正提交 SHA：`PENDING_SHA`
+- 修正提交 SHA：`cc09f95a0336dba87977835c6a90c40ecfd81839`
 
 ---
 

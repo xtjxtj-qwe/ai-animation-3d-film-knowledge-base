@@ -2154,4 +2154,4 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 2. 官方链路：`python scripts/assemble_official_project.py` 后在 `experiments/HyperFramesRuntimeValidation01` 设 `HYPERFRAMES_BROWSER_PATH` 跑 `npx hyperframes check` 与 `render --fps 24 --workers 1 --no-browser-gpu`（`.hyperframes/` 或 `~/.cache/hyperframes/locks/render.lock` 残留会触发 post-render 清理提示，重跑前清理缓存可得干净日志）。
 3. 布局/映射改动后必须按 `validation/` 断言复核：送达帧、状态计数、最小间隙与空间分级均为数据派生，不得手填。
 4. GAP：**GAP-063 CLOSED**（多机构同场景已验证）；新增 **GAP-068~075**（工件槽内携带未实现、工件-机架 UNKNOWN、离散帧空间检测、互锁无传感器/故障注入、3+ 机构未验证、教学级几何、性能仅 Node、镜头可读性无观众验证）。所有 `UNKNOWN` 保持 UNKNOWN，未改 PASS。
-5. 功能提交 SHA `PENDING_SHA`；未改 `main`、未合并、未开始第十四阶段，等待审核。
+5. 功能提交 SHA `cc09f95a0336dba87977835c6a90c40ecfd81839`；未改 `main`、未合并、未开始第十四阶段，等待审核。

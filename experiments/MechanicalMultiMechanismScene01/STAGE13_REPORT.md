@@ -5,7 +5,7 @@
 - 基础提交（开工前核实本地 HEAD 与远程分支一致）：`a8d4fb137b87dc4358c829c233edac0b751a79b7`
 - 实验目录：`experiments/MechanicalMultiMechanismScene01/`
 - `main` 未改动、未合并任何分支；未修改 Stage 12 及以前任何冻结文件；未开始第十四阶段。
-- 功能提交 SHA：`PENDING_SHA`（提交后回填于本文件与 `00_Overview/CHANGELOG.md`、`INDEX.md`）
+- 功能提交 SHA：`cc09f95a0336dba87977835c6a90c40ecfd81839`（提交后回填于本文件与 `00_Overview/CHANGELOG.md`、`INDEX.md`）
 
 ---
 
@@ -182,7 +182,7 @@ Stage 5 `slider_kinematics.py::solve()`，日内瓦数据原样加载 Stage 12 `
 | 人工审查 | `qa/MANUAL_VISUAL_REVIEW.md`、`qa/QA_SUMMARY.md`、`qa/qa_report.json` |
 | 渲染元数据 | `validation/render_results.json` |
 | 知识库结算 | `00_Overview/INDEX.md` §36、`00_Overview/CHANGELOG.md`、`00_Overview/GAPS.md`（新增 GAP-068~075，GAP-063 CLOSED） |
-| GitHub commit SHA | `PENDING_SHA` |
+| GitHub commit SHA | `cc09f95a0336dba87977835c6a90c40ecfd81839` |
 
 ## 10. GAP 结算（新增，不删旧 GAP；UNKNOWN 不改 PASS）
 
