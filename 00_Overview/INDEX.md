@@ -2112,3 +2112,14 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 2. 新机构接入按 `template/README.md` 五步走，最后必须执行 `node scripts/build_scene_manifest.mjs`。
 3. 官方 render 结论必须同时给出退出码、日志阶段与 ffprobe；仅"能出文件"不算通过。
 4. 新增 GAP-059~064；功能提交 SHA `e1c55ab594070a1e81fcf76ab8fe846c9ca38a1d`（亦见 CHANGELOG 第十二阶段条目与 `experiments/MechanicalAnimationGeneralization01/REPORT.md`）。
+
+### 35.6 第十二阶段补充修正（12.1）· 校验加固
+
+- **修复的两个漏洞**（均属"只判有没有字段、不判值能不能用"）：
+  1. `rotation_rad` 只要 `Array.isArray` 就放行 → `[]`/长度 2/长度 4/`NaN`/`±Infinity`/字符串/`null` 会生成全 `NaN` 的 `matrixWorld`，零件静默消失且无异常。现报 `INVALID_ROTATION_RAD`（长度、元素类型、有限性逐项检查，`detail` 指明第几个元素）；无任何旋转表示另立 `MISSING_ROTATION`。
+  2. 帧内 `role` 只查两种矛盾声明 → 缺字段、未知字符串、`OPTIONAL` 的 role 均可静默通过。现要求 `role ∈ {moving, static}`，缺失 `MISSING_PART_ROLE`、未知 `INVALID_PART_ROLE`、矛盾沿用 `ROLE_MISMATCH_*`，全部带 `part_id`。
+- **错误码别名**：`ROLE_MISMATCH_DYNAMIC_PART` / `ROLE_MISMATCH_STATIC_PART` / `CAMERA_IN_MECHANISM_PARTS` 以 `violation.alias` 给出，`code` 保持 12.0 已发布的精确码，旧断言零改动。
+- **测试**：驱动器 `39 → 124`（新增 85：rotation_rad 47、role 34、n09 加固 4），124/124 PASS；新增 `validation/test_mechanism_determinism.js` 20/20 PASS（两机构各 144 顺序 + 30 随机 + 15×3 重复 + 返回原帧 + 交替切换不污染）。
+- **随机列表（种子 20261214，与浏览器 QA 相同）**：`74 97 94 25 123 73 129 99 115 36 28 61 103 86 140 11 2 107 116 8 58 13 52 35 71 135 4 100 136 49`；重复取前 15 帧。
+- **未做**：未改运动学模块、未重渲 MP4、未动 `main`、未合并；官方 render 证据仅确认仍在（`validation/official_render_*.log`、`renders/official_*_6s.mp4`）。
+- **新增 GAP**：GAP-065（量纲/物理量程未校验）、GAP-066（导出端与消费端两套手写规则、无 JSON Schema）、GAP-067（校验开销未测量）。

@@ -113,7 +113,8 @@ function stateHash(ctx) {
   return ctx.driver.hash(ctx.driver.snapshot(['base_frame', 'drive_axis', 'drive_crank', 'drive_pin', 'extra_marker']).parts);
 }
 
-function expectReject(label, mutate, code) {
+function expectReject(label, mutate, code, opts) {
+  opts = opts || {};
   const ctx = makeCtx();
   // get to a known good state first so "no mutation" is meaningful
   ctx.driver.applyFrame(makeFrame(0));
@@ -123,8 +124,18 @@ function expectReject(label, mutate, code) {
     ctx.driver.applyFrame(makeFrame(12, { mutate }));
   } catch (e) { err = e; }
   const after = stateHash(ctx);
-  const codes = err && err.report ? err.report.violations.map((v) => v.code) : [];
+  const violations = (err && err.report && err.report.violations) || [];
+  const codes = [];
+  violations.forEach((v) => { codes.push(v.code); if (v.alias) codes.push(v.alias); });
   check(label + '__code', codes.indexOf(code) !== -1, 'codes=' + JSON.stringify(codes));
+  if (opts.partId !== undefined) {
+    const hit = violations.filter((v) => v.code === code || v.alias === code).map((v) => v.part_id);
+    check(label + '__part_id', hit.length === 1 && hit[0] === opts.partId,
+      'reported=' + JSON.stringify(hit) + ' expected=' + opts.partId);
+  }
+  if (opts.alias) {
+    check(label + '__alias_present', codes.indexOf(opts.alias) !== -1, 'codes=' + JSON.stringify(codes));
+  }
   check(label + '__no_state_pollution', before === after, 'hash ' + before + ' -> ' + after);
   check(label + '__thrown_named_error', !!err && err.name === 'FrameIntegrityError',
     err ? err.name + ': ' + err.message.slice(0, 90) : 'no error thrown');
@@ -192,10 +203,12 @@ expectReject('n08_camera_overwrite', (f) => {
 // 9a/9b. role mismatches
 expectReject('n09a_dynamic_declared_static', (f) => {
   f.mechanism.parts.drive_crank.role = 'static';
-}, 'ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC');
+}, 'ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC',
+  { partId: 'drive_crank', alias: 'ROLE_MISMATCH_DYNAMIC_PART' });
 expectReject('n09b_static_declared_moving', (f) => {
   f.mechanism.parts.base_frame.role = 'moving';
-}, 'ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING');
+}, 'ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING',
+  { partId: 'base_frame', alias: 'ROLE_MISMATCH_STATIC_PART' });
 
 // 10. continuous run must not pollute state (absolute assignment, random order)
 (function () {
@@ -241,6 +254,141 @@ expectReject('n09b_static_declared_moving', (f) => {
     fromLate + ' / ' + fromEarly + ' / ' + hashes[53]);
 })();
 
+/* ------------------------------------------- rotation_rad hardening (r01..r08) ---
+ * Stage 12.1: rotation_rad used to be accepted as soon as it was an Array. A length-2
+ * array, a string element or NaN went straight into partToTRS -> eulerToQuaternion and
+ * became a NaN quaternion inside matrixWorld. These cases must be rejected by
+ * validate(), i.e. before any Object3D is written.
+ */
+function eulerPart(rot, extra) {
+  return Object.assign({ role: 'moving', position_m: [0, 0, 0], rotation_rad: rot }, extra || {});
+}
+
+// r01 missing rotation_rad and no other representation
+expectReject('r01_missing_rotation_rad', (f) => {
+  f.mechanism.parts.drive_crank = { role: 'moving', position_m: [0, 0, 0] };
+}, 'MISSING_ROTATION', { partId: 'drive_crank' });
+
+// r02 empty array
+expectReject('r02_rotation_rad_empty_array', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart([]);
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+
+// r03 length 2
+expectReject('r03_rotation_rad_length_2', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart([0, 0]);
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+
+// r04 length 4
+expectReject('r04_rotation_rad_length_4', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart([0, 0, 0, 0]);
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+
+// r05 NaN element
+expectReject('r05_rotation_rad_nan', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart([0, NaN, 0]);
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+
+// r06 Infinity / -Infinity elements
+expectReject('r06a_rotation_rad_infinity', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart([Infinity, 0, 0]);
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+expectReject('r06b_rotation_rad_neg_infinity', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart([0, 0, -Infinity]);
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+
+// r07 non-numeric elements / non-array values / null
+expectReject('r07a_rotation_rad_string_element', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart(['0', 0, 0]);
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+expectReject('r07b_rotation_rad_null_element', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart([null, 0, 0]);
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+expectReject('r07c_rotation_rad_is_string', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart('0,0,0');
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+expectReject('r07d_rotation_rad_is_null', (f) => {
+  f.mechanism.parts.drive_crank = eulerPart(null);
+}, 'INVALID_ROTATION_RAD', { partId: 'drive_crank' });
+
+// r08 legal three-element array is accepted, driven, and finite end-to-end
+(function () {
+  const ctx = makeCtx();
+  ctx.driver.applyFrame(makeFrame(0));
+  const target = eulerPart([0, 0, Math.PI / 4]);
+  let err = null;
+  try {
+    ctx.driver.applyFrame(makeFrame(12, { mutate: (f) => { f.mechanism.parts.drive_crank = target; } }));
+  } catch (e) { err = e; }
+  const snap = ctx.driver.snapshot(['drive_crank']).parts.drive_crank;
+  const want = CA.eulerToQuaternion(0, 0, Math.PI / 4, 'XYZ');
+  check('r08_legal_rotation_rad_accepted', !err, err ? err.message.slice(0, 90) : 'applied');
+  check('r08_legal_rotation_rad_matches_adapter',
+    want.every((v, k) => Math.abs(v - snap.quaternion[k]) < 1e-12),
+    JSON.stringify(snap.quaternion));
+  check('r08_legal_rotation_rad_matrix_finite',
+    snap.matrixWorld.every((v) => isFinite(v)), 'matrixWorld finite');
+})();
+
+/* ------------------------------------------------- role hardening (ro01..ro08) ---
+ * Stage 12.1: a missing or unknown part.role used to pass silently; only the two
+ * dynamic/static contradictions were caught. Every part in frame data must now carry
+ * a legal frame role, and the violation must name the offending part id.
+ */
+// ro01 dynamic part with no role field
+expectReject('ro01_dynamic_missing_role', (f) => {
+  delete f.mechanism.parts.drive_pin.role;
+}, 'MISSING_PART_ROLE', { partId: 'drive_pin' });
+
+// ro02 static part with no role field
+expectReject('ro02_static_missing_role', (f) => {
+  delete f.mechanism.parts.base_frame.role;
+}, 'MISSING_PART_ROLE', { partId: 'base_frame' });
+
+// ro03 dynamic declared static (specific code + generic alias)
+expectReject('ro03_dynamic_declared_static', (f) => {
+  f.mechanism.parts.drive_pin.role = 'static';
+}, 'ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC', { partId: 'drive_pin' });
+
+// ro04 static declared moving (specific code + generic alias)
+expectReject('ro04_static_declared_moving', (f) => {
+  f.mechanism.parts.drive_axis.role = 'moving';
+}, 'ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING', { partId: 'drive_axis' });
+
+// ro05 unknown role string, on a dynamic part and on an optional part
+expectReject('ro05a_unknown_role_dynamic', (f) => {
+  f.mechanism.parts.drive_crank.role = 'wiggling';
+}, 'INVALID_PART_ROLE', { partId: 'drive_crank' });
+expectReject('ro05b_unknown_role_optional', (f) => {
+  f.mechanism.parts.extra_marker.role = 'helper';
+}, 'INVALID_PART_ROLE', { partId: 'extra_marker' });
+
+// ro06 OPTIONAL part with a legal frame role is still accepted (both vocab values)
+(function () {
+  const results = [];
+  ['static', 'moving'].forEach((role) => {
+    const ctx = makeCtx();
+    let err = null;
+    try {
+      ctx.driver.applyFrame(makeFrame(5, {
+        mutate: (f) => { f.mechanism.parts.extra_marker.role = role; }
+      }));
+    } catch (e) { err = e; }
+    results.push({ role, ok: !err, msg: err ? err.message.slice(0, 80) : 'applied' });
+  });
+  check('ro06_optional_legal_role_accepted', results.every((r) => r.ok), JSON.stringify(results));
+})();
+
+// ro07 camera object inside mechanism parts -> rejected, both code names available
+expectReject('ro07_camera_in_mechanism_parts', (f) => {
+  f.mechanism.parts.camera = movingPart([1, 1, 1], 1.0);
+}, 'CAMERA_OVERWRITE', { partId: 'camera', alias: 'CAMERA_IN_MECHANISM_PARTS' });
+
+// ro08 unknown part id still rejected, and the id is reported verbatim
+expectReject('ro08_unknown_part_id', (f) => {
+  f.mechanism.parts.ghost_widget = movingPart([0, 0, 0], 0);
+}, 'UNKNOWN_FRAME_PART', { partId: 'ghost_widget' });
+
 /* ----------------------------------------------------------------- positives - */
 (function () {
   const ctx = makeCtx();
@@ -275,13 +423,23 @@ expectReject('n09b_static_declared_moving', (f) => {
 
 /* ------------------------------------------------------------------- report -- */
 const failed = checks.filter((c) => c.verdict === 'FAIL');
+const groups = { rotation_rad: 0, role: 0 };
+checks.forEach((c) => {
+  if (/^r0\d/.test(c.name)) groups.rotation_rad++;
+  if (/^ro0\d/.test(c.name)) groups.role++;
+});
 const payload = {
   suite: 'stage12_universal_frame_driver',
+  stage: '12.1 (rotation_rad + role hardening)',
   three_version: THREE.REVISION,
   total: checks.length,
   pass: checks.length - failed.length,
   fail: failed.length,
   negative_cases_required: 10,
+  hardening_cases: {
+    rotation_rad_checks: groups.rotation_rad,
+    role_checks: groups.role
+  },
   checks
 };
 const out = path.join(ROOT, 'validation', 'universal_frame_driver_test_results.json');

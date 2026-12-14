@@ -1,10 +1,15 @@
 {
   "suite": "stage12_universal_frame_driver",
+  "stage": "12.1 (rotation_rad + role hardening)",
   "three_version": "160",
-  "total": 39,
-  "pass": 39,
+  "total": 124,
+  "pass": 124,
   "fail": 0,
   "negative_cases_required": 10,
+  "hardening_cases": {
+    "rotation_rad_checks": 47,
+    "role_checks": 34
+  },
   "checks": [
     {
       "name": "n01_missing_required_dynamic__code",
@@ -119,7 +124,7 @@
     {
       "name": "n08_camera_overwrite__code",
       "verdict": "PASS",
-      "detail": "codes=[\"CAMERA_OVERWRITE\"]"
+      "detail": "codes=[\"CAMERA_OVERWRITE\",\"CAMERA_IN_MECHANISM_PARTS\"]"
     },
     {
       "name": "n08_camera_overwrite__no_state_pollution",
@@ -134,7 +139,17 @@
     {
       "name": "n09a_dynamic_declared_static__code",
       "verdict": "PASS",
-      "detail": "codes=[\"ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC\"]"
+      "detail": "codes=[\"ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC\",\"ROLE_MISMATCH_DYNAMIC_PART\"]"
+    },
+    {
+      "name": "n09a_dynamic_declared_static__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "n09a_dynamic_declared_static__alias_present",
+      "verdict": "PASS",
+      "detail": "codes=[\"ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC\",\"ROLE_MISMATCH_DYNAMIC_PART\"]"
     },
     {
       "name": "n09a_dynamic_declared_static__no_state_pollution",
@@ -149,7 +164,17 @@
     {
       "name": "n09b_static_declared_moving__code",
       "verdict": "PASS",
-      "detail": "codes=[\"ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING\"]"
+      "detail": "codes=[\"ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING\",\"ROLE_MISMATCH_STATIC_PART\"]"
+    },
+    {
+      "name": "n09b_static_declared_moving__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"base_frame\"] expected=base_frame"
+    },
+    {
+      "name": "n09b_static_declared_moving__alias_present",
+      "verdict": "PASS",
+      "detail": "codes=[\"ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING\",\"ROLE_MISMATCH_STATIC_PART\"]"
     },
     {
       "name": "n09b_static_declared_moving__no_state_pollution",
@@ -180,6 +205,411 @@
       "name": "n10_absolute_assignment_independent_of_history",
       "verdict": "PASS",
       "detail": "0e4e20db / 0e4e20db / 0e4e20db"
+    },
+    {
+      "name": "r01_missing_rotation_rad__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"MISSING_ROTATION\"]"
+    },
+    {
+      "name": "r01_missing_rotation_rad__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r01_missing_rotation_rad__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r01_missing_rotation_rad__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: MISSING_ROTATION@drive_crank"
+    },
+    {
+      "name": "r02_rotation_rad_empty_array__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r02_rotation_rad_empty_array__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r02_rotation_rad_empty_array__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r02_rotation_rad_empty_array__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r03_rotation_rad_length_2__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r03_rotation_rad_length_2__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r03_rotation_rad_length_2__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r03_rotation_rad_length_2__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r04_rotation_rad_length_4__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r04_rotation_rad_length_4__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r04_rotation_rad_length_4__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r04_rotation_rad_length_4__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r05_rotation_rad_nan__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r05_rotation_rad_nan__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r05_rotation_rad_nan__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r05_rotation_rad_nan__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r06a_rotation_rad_infinity__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r06a_rotation_rad_infinity__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r06a_rotation_rad_infinity__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r06a_rotation_rad_infinity__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r06b_rotation_rad_neg_infinity__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r06b_rotation_rad_neg_infinity__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r06b_rotation_rad_neg_infinity__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r06b_rotation_rad_neg_infinity__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r07a_rotation_rad_string_element__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r07a_rotation_rad_string_element__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r07a_rotation_rad_string_element__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r07a_rotation_rad_string_element__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r07b_rotation_rad_null_element__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r07b_rotation_rad_null_element__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r07b_rotation_rad_null_element__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r07b_rotation_rad_null_element__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r07c_rotation_rad_is_string__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r07c_rotation_rad_is_string__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r07c_rotation_rad_is_string__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r07c_rotation_rad_is_string__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r07d_rotation_rad_is_null__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_ROTATION_RAD\"]"
+    },
+    {
+      "name": "r07d_rotation_rad_is_null__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "r07d_rotation_rad_is_null__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "r07d_rotation_rad_is_null__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_ROTATION_RAD@drive_crank"
+    },
+    {
+      "name": "r08_legal_rotation_rad_accepted",
+      "verdict": "PASS",
+      "detail": "applied"
+    },
+    {
+      "name": "r08_legal_rotation_rad_matches_adapter",
+      "verdict": "PASS",
+      "detail": "[0,0,0.382683432365,0.923879532511]"
+    },
+    {
+      "name": "r08_legal_rotation_rad_matrix_finite",
+      "verdict": "PASS",
+      "detail": "matrixWorld finite"
+    },
+    {
+      "name": "ro01_dynamic_missing_role__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"MISSING_PART_ROLE\"]"
+    },
+    {
+      "name": "ro01_dynamic_missing_role__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_pin\"] expected=drive_pin"
+    },
+    {
+      "name": "ro01_dynamic_missing_role__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "ro01_dynamic_missing_role__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: MISSING_PART_ROLE@drive_pin"
+    },
+    {
+      "name": "ro02_static_missing_role__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"MISSING_PART_ROLE\"]"
+    },
+    {
+      "name": "ro02_static_missing_role__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"base_frame\"] expected=base_frame"
+    },
+    {
+      "name": "ro02_static_missing_role__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "ro02_static_missing_role__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: MISSING_PART_ROLE@base_frame"
+    },
+    {
+      "name": "ro03_dynamic_declared_static__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC\",\"ROLE_MISMATCH_DYNAMIC_PART\"]"
+    },
+    {
+      "name": "ro03_dynamic_declared_static__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_pin\"] expected=drive_pin"
+    },
+    {
+      "name": "ro03_dynamic_declared_static__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "ro03_dynamic_declared_static__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC@drive_pin"
+    },
+    {
+      "name": "ro04_static_declared_moving__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING\",\"ROLE_MISMATCH_STATIC_PART\"]"
+    },
+    {
+      "name": "ro04_static_declared_moving__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_axis\"] expected=drive_axis"
+    },
+    {
+      "name": "ro04_static_declared_moving__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "ro04_static_declared_moving__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING@drive_axis"
+    },
+    {
+      "name": "ro05a_unknown_role_dynamic__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_PART_ROLE\"]"
+    },
+    {
+      "name": "ro05a_unknown_role_dynamic__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"drive_crank\"] expected=drive_crank"
+    },
+    {
+      "name": "ro05a_unknown_role_dynamic__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "ro05a_unknown_role_dynamic__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_PART_ROLE@drive_crank"
+    },
+    {
+      "name": "ro05b_unknown_role_optional__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"INVALID_PART_ROLE\"]"
+    },
+    {
+      "name": "ro05b_unknown_role_optional__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"extra_marker\"] expected=extra_marker"
+    },
+    {
+      "name": "ro05b_unknown_role_optional__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "ro05b_unknown_role_optional__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: INVALID_PART_ROLE@extra_marker"
+    },
+    {
+      "name": "ro06_optional_legal_role_accepted",
+      "verdict": "PASS",
+      "detail": "[{\"role\":\"static\",\"ok\":true,\"msg\":\"applied\"},{\"role\":\"moving\",\"ok\":true,\"msg\":\"applied\"}]"
+    },
+    {
+      "name": "ro07_camera_in_mechanism_parts__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"CAMERA_OVERWRITE\",\"CAMERA_IN_MECHANISM_PARTS\"]"
+    },
+    {
+      "name": "ro07_camera_in_mechanism_parts__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"camera\"] expected=camera"
+    },
+    {
+      "name": "ro07_camera_in_mechanism_parts__alias_present",
+      "verdict": "PASS",
+      "detail": "codes=[\"CAMERA_OVERWRITE\",\"CAMERA_IN_MECHANISM_PARTS\"]"
+    },
+    {
+      "name": "ro07_camera_in_mechanism_parts__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "ro07_camera_in_mechanism_parts__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: CAMERA_OVERWRITE@camera"
+    },
+    {
+      "name": "ro08_unknown_part_id__code",
+      "verdict": "PASS",
+      "detail": "codes=[\"UNKNOWN_FRAME_PART\"]"
+    },
+    {
+      "name": "ro08_unknown_part_id__part_id",
+      "verdict": "PASS",
+      "detail": "reported=[\"ghost_widget\"] expected=ghost_widget"
+    },
+    {
+      "name": "ro08_unknown_part_id__no_state_pollution",
+      "verdict": "PASS",
+      "detail": "hash 80e10c7b -> 80e10c7b"
+    },
+    {
+      "name": "ro08_unknown_part_id__thrown_named_error",
+      "verdict": "PASS",
+      "detail": "FrameIntegrityError: frame 12 rejected: UNKNOWN_FRAME_PART@ghost_widget"
     },
     {
       "name": "p01_trs_matches_adapter",

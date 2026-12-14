@@ -17,6 +17,24 @@
 
 ---
 
+## 2026-12-14（MechanicalAnimationGeneralization01 · 第十二阶段补充修正：通用帧驱动器校验加固）
+- 变更类型：修改（修复校验漏洞 + 新增负面用例；不新增机构、不改运动学、不重渲视频、不动 main）
+- 涉及条目：`00_Overview/UNIVERSAL_MECHANICAL_FRAME_DRIVER.md`（§2/§3/§3.1/§3.2/§4 重写）、`INDEX.md` §35.6、`GAPS.md` GAP-065~067
+- 知识来源：本阶段实测（`experiments/MechanicalAnimationGeneralization01/`），无外部资料
+- 变更内容：
+  - **修复 `rotation_rad` 校验漏洞**：原实现只判 `Array.isArray()`，长度 0/2/4、`NaN`、`±Infinity`、字符串元素、`null` 都能通过并流入 `eulerToQuaternion`，最终在 `matrixWorld` 里变成全 `NaN`（零件静默消失、无异常）。现要求长度为 3 且每元素为有限 `number`，违规报 `INVALID_ROTATION_RAD` 并指明第几个元素与原因；"完全没有旋转表示"另立 `MISSING_ROTATION`（此前误报为 `INVALID_QUATERNION`）。
+  - **修复帧内角色声明校验不足**：原实现只判两种"动态/静态互相矛盾"，缺 `role` 字段、`role` 为未知字符串、`OPTIONAL` 的 role 都可以静默通过。现每个帧内零件必须有 `role` 且取值 ∈ {`moving`,`static`}：`MISSING_PART_ROLE` / `INVALID_PART_ROLE` / 既有 `ROLE_MISMATCH_*`，全部带具体 `part_id`。`CAMERA` 混入机械 parts 仍报 `CAMERA_OVERWRITE`，并给出 `CAMERA_IN_MECHANISM_PARTS` 别名。
+  - **新增 85 项检查**（驱动器测试 39 → 124，124/124 PASS）：`rotation_rad` 组 47 项（含合法三元素正例）、角色组 34 项、既有 n09a/n09b 各补 4 项断言（part_id + 别名，只加不减）。
+  - **新增双机构确定性测试** `validation/test_mechanism_determinism.js`（20 项，20/20 PASS）：两机构各 144 顺序 + 30 随机（种子 20261214）+ 15 帧×3 重复 + 返回原帧一致 + 机构交替切换不污染 + matrixWorld 全有限。
+  - 浏览器 QA 的随机/重复访问从 20/10 提升到 **30/15**（`template/qa_runner.js`，与 Node 测试同种子同列表），29/29 仍全 PASS。
+- 验证方式：Node 测试（124/124、20/20）；浏览器 QA 29/29 + 独立进程重载 2/2 + 成片检查 2/2；坐标适配器 18/18；改动前先核实 GitHub HEAD 与 `2b99b9b` 一致
+- 适用技术版本：Three.js r160；Node 22.23.4；hyperframes 0.10.43（本轮未重跑官方 render，仅确认原证据仍在）
+- 实际项目验证：是（`experiments/MechanicalAnimationGeneralization01/`；两机构真实几何 + 真实导出帧数据）
+- 分支：`learning/mechanical-animation-generalization-01`
+- 功能提交 SHA：`PENDING_SHA_121`
+
+---
+
 ## 2026-12-14（MechanicalAnimationGeneralization01 · 第十二阶段机械动画通用化与跨机构迁移）
 - 变更类型：新增（独立实验资产 + 4 篇正式知识条目 + 1 个缺口批次；不修改 main、不覆盖前十一阶段资产）
 - 涉及条目：`00_Overview/UNIVERSAL_MECHANICAL_FRAME_DRIVER.md`、`MECHANISM_SCENE_TEMPLATE.md`、`CROSS_MECHANISM_ANIMATION_MIGRATION.md`、`HYPERFRAMES_RENDER_TROUBLESHOOTING.md`；`INDEX.md` §35；`GAPS.md` GAP-059~064

@@ -16,8 +16,8 @@
   - PASS · all_frames_apply_without_integrity_error · 144 frames applied
   - PASS · sequential_states_unique · 144 unique / 144
   - PASS · transform_matches_frame_state · sampled frames match exported TRS for driven parts
-  - PASS · random_access_matches_sequential · 20 frames match
-  - PASS · repeat_access_identical · 10 frames x3 identical
+  - PASS · random_access_matches_sequential · 30 frames match
+  - PASS · repeat_access_identical · 15 frames x3 identical
   - PASS · static_parts_never_move · static ids constant in all frames
   - PASS · camera_independent_of_mechanism · camera moved, mechanism hash eecded6d
   - PASS · matrix_world_finite · last frame all matrixWorld finite
@@ -37,8 +37,8 @@
   - PASS · all_frames_apply_without_integrity_error · 144 frames applied
   - PASS · sequential_states_unique · 144 unique / 144
   - PASS · transform_matches_frame_state · sampled frames match exported TRS for driven parts
-  - PASS · random_access_matches_sequential · 20 frames match
-  - PASS · repeat_access_identical · 10 frames x3 identical
+  - PASS · random_access_matches_sequential · 30 frames match
+  - PASS · repeat_access_identical · 15 frames x3 identical
   - PASS · static_parts_never_move · static ids constant in all frames
   - PASS · camera_independent_of_mechanism · camera moved, mechanism hash 1f18c18f
   - PASS · matrix_world_finite · last frame all matrixWorld finite

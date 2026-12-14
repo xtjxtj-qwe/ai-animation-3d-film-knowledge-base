@@ -1,0 +1,270 @@
+{
+  "suite": "stage12_1_mechanism_determinism",
+  "three_version": "160",
+  "seed": 20261214,
+  "repeat_selection": "first 15 frames of the random list (same policy as qa_runner.js)",
+  "random_count_per_mechanism": 30,
+  "repeat_count_per_mechanism": 15,
+  "repeat_applications_each": 3,
+  "total_frames": 144,
+  "total": 20,
+  "pass": 20,
+  "fail": 0,
+  "mechanisms": [
+    {
+      "mechanism_id": "geneva_external_4slot",
+      "frames_sequential": 144,
+      "sequential_unique": 144,
+      "random_frames": [
+        74,
+        97,
+        94,
+        25,
+        123,
+        73,
+        129,
+        99,
+        115,
+        36,
+        28,
+        61,
+        103,
+        86,
+        140,
+        11,
+        2,
+        107,
+        116,
+        8,
+        58,
+        13,
+        52,
+        35,
+        71,
+        135,
+        4,
+        100,
+        136,
+        49
+      ],
+      "repeat_frames": [
+        74,
+        97,
+        94,
+        25,
+        123,
+        73,
+        129,
+        99,
+        115,
+        36,
+        28,
+        61,
+        103,
+        86,
+        140
+      ],
+      "random_count": 30,
+      "repeat_count": 15,
+      "geometry_report": {
+        "profile_point_count": 28,
+        "expected_point_count": 28,
+        "slot_bottom_count": 8,
+        "expected_slot_bottom_count": 8,
+        "min_radius_m": 0.025314523779156068,
+        "max_radius_m": 0.16876349186104045,
+        "slots_have_real_depth": true,
+        "mesh_count": 7
+      },
+      "parts": [
+        "base_frame",
+        "drive_axis",
+        "wheel_axis",
+        "axis_reference",
+        "drive_crank",
+        "drive_pin",
+        "geneva_wheel"
+      ]
+    },
+    {
+      "mechanism_id": "slider_crank_inline",
+      "frames_sequential": 144,
+      "sequential_unique": 144,
+      "random_frames": [
+        74,
+        97,
+        94,
+        25,
+        123,
+        73,
+        129,
+        99,
+        115,
+        36,
+        28,
+        61,
+        103,
+        86,
+        140,
+        11,
+        2,
+        107,
+        116,
+        8,
+        58,
+        13,
+        52,
+        35,
+        71,
+        135,
+        4,
+        100,
+        136,
+        49
+      ],
+      "repeat_frames": [
+        74,
+        97,
+        94,
+        25,
+        123,
+        73,
+        129,
+        99,
+        115,
+        36,
+        28,
+        61,
+        103,
+        86,
+        140
+      ],
+      "random_count": 30,
+      "repeat_count": 15,
+      "geometry_report": {
+        "crank_radius_m": 0.05,
+        "rod_length_m": 0.15,
+        "stroke_m": 0.1,
+        "slider_x_range_m": [
+          0.09999999999999999,
+          0.2
+        ],
+        "slot_bottom_count": 0,
+        "slots_have_real_depth": false,
+        "mesh_count": 8,
+        "note": "slider-crank has no slots; stroke = 2r with centric inline layout"
+      },
+      "parts": [
+        "base_frame",
+        "drive_axis",
+        "axis_reference",
+        "drive_crank",
+        "drive_pin",
+        "connecting_rod",
+        "slider"
+      ]
+    }
+  ],
+  "checks": [
+    {
+      "name": "geneva_external_4slot__real_geometry_built",
+      "verdict": "PASS",
+      "detail": "{\"root_children\":7,\"missing\":[],\"geometry_report\":{\"profile_point_count\":28,\"expected_point_count\":28,\"slot_bottom_count\":8,\"expected_slot_bottom_count\":8,\"min_radius_m\":0.025314523779156068,\"max_radius_m\":0.16876349186104045,\"slots_have_real_depth\":true,\"mesh_count\":7}}"
+    },
+    {
+      "name": "geneva_external_4slot__frame_data_mechanism_id",
+      "verdict": "PASS",
+      "detail": "frames=144"
+    },
+    {
+      "name": "geneva_external_4slot__144_sequential_applied",
+      "verdict": "PASS",
+      "detail": "144 frames, 0 integrity errors"
+    },
+    {
+      "name": "geneva_external_4slot__144_sequential_unique",
+      "verdict": "PASS",
+      "detail": "144 unique / 144"
+    },
+    {
+      "name": "geneva_external_4slot__30_random_match_sequential",
+      "verdict": "PASS",
+      "detail": "30 frames match"
+    },
+    {
+      "name": "geneva_external_4slot__15_repeat_x3_identical",
+      "verdict": "PASS",
+      "detail": "15 frames x3 identical"
+    },
+    {
+      "name": "geneva_external_4slot__return_after_random_matches",
+      "verdict": "PASS",
+      "detail": "f9 354f9099/354f9099 f143 4293513f/4293513f"
+    },
+    {
+      "name": "geneva_external_4slot__matrix_world_finite",
+      "verdict": "PASS",
+      "detail": "7 parts finite"
+    },
+    {
+      "name": "slider_crank_inline__real_geometry_built",
+      "verdict": "PASS",
+      "detail": "{\"root_children\":7,\"missing\":[],\"geometry_report\":{\"crank_radius_m\":0.05,\"rod_length_m\":0.15,\"stroke_m\":0.1,\"slider_x_range_m\":[0.09999999999999999,0.2],\"slot_bottom_count\":0,\"slots_have_real_depth\":false,\"mesh_count\":8,\"note\":\"slider-crank has no slots; stroke = 2r with centric inline layout\"}}"
+    },
+    {
+      "name": "slider_crank_inline__frame_data_mechanism_id",
+      "verdict": "PASS",
+      "detail": "frames=144"
+    },
+    {
+      "name": "slider_crank_inline__144_sequential_applied",
+      "verdict": "PASS",
+      "detail": "144 frames, 0 integrity errors"
+    },
+    {
+      "name": "slider_crank_inline__144_sequential_unique",
+      "verdict": "PASS",
+      "detail": "144 unique / 144"
+    },
+    {
+      "name": "slider_crank_inline__30_random_match_sequential",
+      "verdict": "PASS",
+      "detail": "30 frames match"
+    },
+    {
+      "name": "slider_crank_inline__15_repeat_x3_identical",
+      "verdict": "PASS",
+      "detail": "15 frames x3 identical"
+    },
+    {
+      "name": "slider_crank_inline__return_after_random_matches",
+      "verdict": "PASS",
+      "detail": "f9 53011e30/53011e30 f143 5f607e26/5f607e26"
+    },
+    {
+      "name": "slider_crank_inline__matrix_world_finite",
+      "verdict": "PASS",
+      "detail": "7 parts finite"
+    },
+    {
+      "name": "switch_geneva_untouched_by_slider",
+      "verdict": "PASS",
+      "detail": "8e259550 -> 8e259550"
+    },
+    {
+      "name": "switch_slider_untouched_by_geneva",
+      "verdict": "PASS",
+      "detail": "ff6ab04a -> ff6ab04a"
+    },
+    {
+      "name": "switch_interleaved_24_pairs_match_sequential",
+      "verdict": "PASS",
+      "detail": "48 interleaved applies match"
+    },
+    {
+      "name": "switch_storm_then_frame0_stable",
+      "verdict": "PASS",
+      "detail": "geneva c9e7068c/c9e7068c  slider 4060154c/4060154c"
+    }
+  ]
+}

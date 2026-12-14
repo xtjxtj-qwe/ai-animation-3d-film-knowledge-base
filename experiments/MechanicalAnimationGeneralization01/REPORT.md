@@ -250,3 +250,100 @@ python experiments/MechanicalAnimationGeneralization01/scripts/measure_reuse.py
 - 代码、测试、文档、视频、官方日志与 ffprobe 均已在本分支就位。
 - **未合并 `main`**，未修改前十一阶段的既有资产（`template/universal_frame_driver.js` 等仅为本阶段新增文件）。
 - **在此停止，等待审核**。本阶段未合并 `main`；合并事宜待审核通过后另行处理。
+
+---
+
+## 12. 补充修正（12.1）· 通用帧驱动器校验加固
+
+本节对应第十二阶段补充任务（基线 `2b99b9b`）。**未改运动学模块、未重渲 MP4、未动 `main`、未合并。**
+
+### 12.1 修复前 / 修复后行为对照
+
+**漏洞 A：`rotation_rad` 只判"是不是数组"，不判"能不能用"**
+
+| 输入 | 12.0 行为 | 12.1 行为 |
+|---|---|---|
+| `rotation_rad: []` | 通过校验；`axisAngleToQuaternion` 拿不到轴 → 生成全 `NaN` 矩阵，零件静默从画面消失，**无异常** | `INVALID_ROTATION_RAD`，`detail` 指明 `length=0` |
+| `rotation_rad: [0, 0]` / `[0,0,0,0]` | 同上 | `INVALID_ROTATION_RAD`，`detail` 指明实际长度 |
+| `rotation_rad: [0, 0, "0"]` | 同上（字符串参与乘法 → `NaN`） | `INVALID_ROTATION_RAD`，`detail` 指明第 3 个元素类型为 `string` |
+| `rotation_rad: [null, 0, 0]` | 同上 | `INVALID_ROTATION_RAD`，`detail` 指明第 1 个元素为 `null` |
+| `rotation_rad: [NaN, 0, 0]` | 同上 | `INVALID_ROTATION_RAD`，`detail` 指明第 1 个元素非有限 |
+| `rotation_rad: [Infinity, 0, 0]` | 同上 | `INVALID_ROTATION_RAD` |
+| `rotation_rad: [-Infinity, 0, 0]` | 同上 | `INVALID_ROTATION_RAD` |
+| `rotation_rad: [0, 0, 1]` | 通过并正确驱动 | 仍通过（合法） |
+| 完全没有 `rotation_rad`（也无 `quaternion` / `rotation_axis`） | `INVALID_QUATERNION`（语义模糊：像"旋转坏了"而不是"没给旋转"） | `MISSING_ROTATION`（新增独立码，语义明确） |
+
+**漏洞 B：对象角色只查两种矛盾，不查"有没有声明"**
+
+| 输入 | 12.0 行为 | 12.1 行为 |
+|---|---|---|
+| 动态件 `role` 字段整个缺失 | **通过**（`undefined !== 'static'`） | `MISSING_PART_ROLE` + `part_id` |
+| 静止件 `role` 字段整个缺失 | **通过** | `MISSING_PART_ROLE` + `part_id` |
+| `role: 'MOVING'` / `role: 1` / `role: null` | 动态件**通过**（大小写与类型都没归一） | `INVALID_PART_ROLE` + `part_id` + 实际值 |
+| `role: 'static'`（注册为 REQUIRED_DYNAMIC） | `ROLE_MISMATCH_DYNAMIC_PART_DECLARED_STATIC` | 同码，附加 `alias: ROLE_MISMATCH_DYNAMIC_PART` |
+| `role: 'moving'`（注册为 REQUIRED_STATIC） | `ROLE_MISMATCH_STATIC_PART_DECLARED_MOVING` | 同码，附加 `alias: ROLE_MISMATCH_STATIC_PART` |
+| `role: 'moving'`（REQUIRED_STATIC 且世界矩阵确实没动） | **通过**（只查声明，不查事实） | 仍只报声明矛盾（见 GAP 说明），但 `STATIC_PART_MOVED` 独立兜住真实位移 |
+| `OPTIONAL` 件 `role: 'moving'` / `'static'` | 通过 | 通过（两种都合法） |
+| `OPTIONAL` 件缺 `role` | **通过** | `MISSING_PART_ROLE` |
+| 帧数据出现 `camera_main`（注册为 CAMERA） | `UNKNOWN_FRAME_PART`（因为 CAMERA 不在零件表）→ 码不准 | `CAMERA_IN_MECHANISM_PARTS`（`code` 仍为既有的 `CAMERA_OVERWRITE`，`alias` 给新名） |
+
+错误码策略：**12.0 已发布的码一律不改**（`INVALID_QUATERNION`、`ROLE_MISMATCH_*_DECLARED_*`、`CAMERA_OVERWRITE` 保持原值），
+新增语义以独立码（`INVALID_ROTATION_RAD`、`MISSING_ROTATION`、`MISSING_PART_ROLE`、`INVALID_PART_ROLE`）与
+`violation.alias`（`ROLE_MISMATCH_DYNAMIC_PART` 等任务建议名）并存，保证旧断言零改动。
+
+### 12.2 测试数量
+
+| 套件 | 12.0 | 12.1 | 结果 |
+|---|---|---|---|
+| `validation/test_universal_frame_driver.js` | 39 | **124**（+85） | **124 / 124 PASS** |
+| ├ `rotation_rad` 加固检查 | 0 | 47 | 全 PASS |
+| ├ 角色声明加固检查（`ro01`–`ro08`，9 个用例） | 0 | 34 | 全 PASS |
+| ├ 必需负面用例 `n01`–`n10` | 39 | 39（未删未降级） | 全 PASS |
+| └ 正例 `p01`–`p04` | 4 | 4（未删未降级） | 全 PASS |
+| `validation/test_coordinate_adapter.js` | 18 | 18（不变） | **18 / 18 PASS** |
+| `validation/test_mechanism_determinism.js` | — | **20**（新增文件） | **20 / 20 PASS** |
+| 浏览器统一 QA（`qa/qa_report.json`） | 29 | 29 | **29 / 29 PASS**（日内瓦 14 + 滑块 15） |
+| 独立进程重载 | 2 组 × 10 帧 | 2 组 × 10 帧 | 2 / 2 一致 |
+| 成片校验 | 2 | 2 | 2 / 2 |
+
+合计 Node 侧 **162 项检查全 PASS**（124 + 18 + 20），FAIL 0；未删除或放宽任何旧断言
+（`n01`–`n10` 与 `p01`–`p04` 的断言文本原样保留）。
+
+### 12.3 随机访问与重复访问（固定种子）
+
+- 种子：`20261214`（`TimelineController.sampleFrames(30, seed)`，浏览器 QA 与 Node 测试**同一算法、同一列表**）。
+- 每机构：144 帧顺序 + **30 帧随机** + **15 帧重复 ×3 次**（中间插入 `+37` / `+91` 帧干扰）。
+- 随机帧列表（两机构相同，可复现）：
+
+  ```
+  74 97 94 25 123 73 129 99 115 36 28 61 103 86 140 11 2 107 116 8 58 13 52 35 71 135 4 100 136 49
+  ```
+
+- 重复帧列表（取随机列表前 15 帧）：`74 97 94 25 123 73 129 99 115 36 28 61 103 86 140`
+- 结果：
+  - `144_sequential_unique`：日内瓦 144/144、滑块 144/144 状态哈希互不相同；
+  - `30_random_match_sequential`：30/30 与顺序访问逐帧哈希相同；
+  - `15_repeat_x3_identical`：15 × 3 次全部相同；
+  - `return_after_random_matches`：随机遍历后回到 f9 / f143，哈希与顺序访问一致
+    （日内瓦 `354f9099` / `4293513f`，滑块 `53011e30` / `5f607e26`）。
+
+### 12.4 状态污染证据
+
+| 检查 | 结果 |
+|---|---|
+| `switch_geneva_untouched_by_slider` | 日内瓦哈希 `8e259550 → 8e259550`（滑块机构跑完后未变） |
+| `switch_slider_untouched_by_geneva` | 滑块哈希 `ff6ab04a → ff6ab04a` |
+| `switch_interleaved_24_pairs_match_sequential` | 两机构交替应用 48 次，逐次与各自顺序访问一致 |
+| `switch_storm_then_frame0_stable` | 连续切换风暴后回到 f0：日内瓦 `c9e7068c/c9e7068c`、滑块 `4060154c/4060154c` |
+| 负面用例 `*__no_state_pollution` | 每个被拒帧前后 **场景哈希完全相同**（不存在的半更新状态） |
+| `*__matrix_world_finite` | 两机构各 7 个零件的 `matrixWorld` 全部有限（12.0 会在坏 `rotation_rad` 下产生 `NaN`） |
+
+### 12.5 交付清单（12.1）
+
+- 修复源码：`template/scene_object_registry.js`
+- 新增/扩充测试：`validation/test_universal_frame_driver.js`（124 项）、`validation/test_mechanism_determinism.js`（20 项，新文件）
+- 测试 JSON：`validation/universal_frame_driver_test_results.json`、`validation/mechanism_determinism_results.json`、`qa/qa_report.json`、`qa/QA_SUMMARY.md`
+- 与浏览器共用抽样：`template/qa_runner.js`（随机 20→30、重复 10→15，与 Node 测试同步）
+- 知识库：`00_Overview/UNIVERSAL_MECHANICAL_FRAME_DRIVER.md`（§3.1 漏洞前后行为、§3.2 新增负面用例清单、§4 确定性）、`INDEX.md` §35.6、`CHANGELOG.md`、`GAPS.md`（GAP-065~067）
+- 官方 render：**未重渲**；原证据仍在（`validation/official_render_*.log`、`renders/official_*_6s.mp4`、`validation/official_check_*.json`）
+- 运动学模块：**未修改**（`experiments/MechanicalSliderCrank01/scripts/slider_kinematics.py`、stage-10 `frame_interface.py` 均未触碰）

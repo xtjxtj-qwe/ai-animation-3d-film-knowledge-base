@@ -112,9 +112,10 @@
     }
     check('transform_matches_frame_state', trsOk, trsDetail || 'sampled frames match exported TRS for driven parts');
 
-    // 5. random access (20 for the shared harness, overridable)
+    // 5. random access (30 for the shared harness, overridable; the same seeded sampler
+    //    as validation/test_mechanism_determinism.js, so both harnesses use one list)
     var timeline = root.TimelineController.create({ fps: data.fps, total_frames: total });
-    var randomFrames = opts.randomFrames || timeline.sampleFrames(20, opts.seed);
+    var randomFrames = opts.randomFrames || timeline.sampleFrames(30, opts.seed);
     var randomOk = true, randomDetail = '';
     randomFrames.forEach(function (fr) {
       driver.applyFrame(data.frames[fr]);
@@ -124,7 +125,7 @@
     check('random_access_matches_sequential', randomOk, randomDetail || randomFrames.length + ' frames match');
 
     // 6. repeat access with interfering frames in between
-    var repeatOk = true, repeatDetail = '', repeatList = randomFrames.slice(0, opts.repeatCount || 10);
+    var repeatOk = true, repeatDetail = '', repeatList = opts.repeatFrames || randomFrames.slice(0, opts.repeatCount || 15);
     repeatList.forEach(function (fr) {
       driver.applyFrame(data.frames[fr]);
       var h0 = driver.hash(driver.snapshot(ids).parts);

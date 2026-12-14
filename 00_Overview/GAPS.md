@@ -70,11 +70,14 @@
 | GAP-062 | 视觉可读性缺可自动化的量化判据 | 12 | 2026-12-14 | P2 | OPEN | 目前只有「空白帧（PNG 字节阈值）+ 相邻帧灰度差分 + 人工审片」；`min_png_bytes`、差分中位/MAD 只是粗筛，不能判定「输入/输出是否清楚」。阈值未与观众理解做相关性验证，也未定义构图裁切、遮挡比例的容忍区间 |
 | GAP-063 | 模板一次只装载一个机构，多机构同场景未验证 | 12 | 2026-12-14 | P2 | OPEN | `scene_manifest.js` 是机构清单但页面只按 `?mechanism=` 装一个；未验证两台机构共场景时的注册表命名空间、对象 id 冲突、相机/光照共享、逐帧校验开销。Stage 6/8 的多机构装配经验未与本模板的帧驱动器合流 |
 | GAP-064 | HUD 与读数的教学可读性无人因验证 | 12 | 2026-12-14 | P2 | OPEN | 读数由 manifest 声明（phase/角度/位移/速度），但字号、术语（index frac、omega out）、颜色编码是否被非专业观众理解未测试；无用户测试或眼动/问卷证据，不能声称「教学有效」 |
+| GAP-065 | 帧数据校验只保证「结构合法」，不保证「物理合理」 | 12 | 2026-12-14 | P2 | OPEN | 12.1 加固后 `INVALID_ROTATION_RAD` / `INVALID_POSITION` / `INVALID_SCALE` 只判长度与有限性：`position_m = [1000, 0, 0]`、`angle_rad = 1e9`、`scale_m = 1e-6` 都被视为合法。未定义单位量纲（m 与 mm 混用无法发现）、未定义各机构的行程/角度/缩放合理区间。关闭需在 manifest 里声明量程并让注册表按量程校验 |
+| GAP-066 | 导出端（Python）与消费端（JS）是两套手写规则，无共享 schema | 12 | 2026-12-14 | P2 | OPEN | 帧数据由 `scripts/export_*_frames.py` 生成，合法性由 `scene_object_registry.js` 判定；两侧规则各写一份，只靠「导出后跑测试」发现漂移。没有 JSON Schema / 运行时 schema 校验，也没有对数据文件本身的版本号与向后兼容策略（`schema` 字段存在但无校验消费者）。关闭需引入单一 schema 源并双向校验 |
+| GAP-067 | 每帧校验开销与大规模场景成本未测量 | 12 | 2026-12-14 | P2 | OPEN | 12.1 每次 `applyFrame()` 新增数组长度/元素类型/有限性检查与 `safeJson` 错误路径构造（仅失败时），并保留静态件 `matrixWorld` 比对（每帧 `updateMatrixWorld`）。两机构各 7 零件、144 帧下测试在秒级完成，但无基准数据，也未测数百零件/数千帧场景的每帧成本；未评估把校验放到生产前预编译（如一次性 symbol 表）是否值得 |
 
 ## 优先级说明
 
 - P0：阻断「专业级」判定（GAP-009、GAP-045）。
 - P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051、GAP-055、GAP-056、GAP-061）。
-- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054、GAP-057、GAP-058、GAP-059、GAP-060、GAP-062、GAP-063、GAP-064）。
+- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054、GAP-057、GAP-058、GAP-059、GAP-060、GAP-062、GAP-063、GAP-064、GAP-065、GAP-066、GAP-067）。
 
 所有 OPEN 缺口在关闭前，相关条目不得升级到 PRODUCTION。
