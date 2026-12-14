@@ -1,0 +1,63 @@
+{
+  "experiment": "MechanicalBevelGear01",
+  "branch": "learning/mechanical-bevel-gear-01",
+  "groups": {
+    "A": {
+      "m": 0.02,
+      "z1": 20,
+      "z2": 40,
+      "delta1_deg": 26.56505117707799,
+      "delta2_deg": 63.43494882292201,
+      "R_m": 0.447213595499958,
+      "ratio": 2.0,
+      "pinion_vertices": 354,
+      "wheel_vertices": 514
+    },
+    "B": {
+      "m": 0.025,
+      "z1": 30,
+      "z2": 30,
+      "delta1_deg": 45.0,
+      "delta2_deg": 45.0,
+      "R_m": 0.5303300858899107,
+      "ratio": 1.0,
+      "pinion_vertices": 434,
+      "wheel_vertices": 434
+    }
+  },
+  "axes": {
+    "pinion": "+X",
+    "wheel": "+Z",
+    "shaft_angle_deg": 90
+  },
+  "tests": {
+    "total": 108,
+    "pass": 108,
+    "fail": 0
+  },
+  "evidence": {
+    "theory": "tan(d1)=z1/z2, tan(d2)=z2/z1, d1+d2=90; R=m/2*hypot; i=z2/z1",
+    "code": "108 PASS, A/B plus parameter sweep",
+    "blender": "A group 720x720, 24fps, 96 frames, 4.0 s; 2 pinion turns / -1 wheel turn; max angle error 3.81e-5 deg",
+    "engineering": "NONE"
+  },
+  "sample": {
+    "video": "renders/MechanicalBevelGear01_A_4s.mp4",
+    "video_sha256": "c8bd7b791c99040c6be1c3288827a8b2b0d4404685ad50f755c013067ad26bb9",
+    "blend": "blend/MechanicalBevelGear01_A.blend",
+    "blend_sha256": "265325935cb8e81685f8c8a03ef1f99228ee8b8b1efcb0d8a66a99033466b99c",
+    "resolution": [
+      720,
+      720
+    ],
+    "fps": 24,
+    "frames": 96,
+    "duration_s": 4.0
+  },
+  "limitations": [
+    "block teeth, not conjugate straight-bevel flanks",
+    "no contact, load, stress, efficiency, noise or life study",
+    "bounding-box overlap is a broad screen, not an interference proof",
+    "only 90 degree shaft angle standard straight bevel gears"
+  ]
+}

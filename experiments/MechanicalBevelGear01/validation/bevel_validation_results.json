@@ -1,0 +1,692 @@
+{
+  "experiment": "MechanicalBevelGear01",
+  "specs": {
+    "A": {
+      "m": 0.02,
+      "z1": 20,
+      "z2": 40,
+      "delta1_deg": 26.56505117707799,
+      "delta2_deg": 63.43494882292201,
+      "R": 0.447213595499958,
+      "ratio": 2.0
+    },
+    "B": {
+      "m": 0.025,
+      "z1": 30,
+      "z2": 30,
+      "delta1_deg": 45.0,
+      "delta2_deg": 45.0,
+      "R": 0.5303300858899107,
+      "ratio": 1.0
+    }
+  },
+  "summary": {
+    "total": 108,
+    "pass": 108,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "group": "A",
+      "name": "cone_angle_sum_90",
+      "pass": true,
+      "detail": {
+        "sum_deg": 90.0
+      }
+    },
+    {
+      "group": "A",
+      "name": "tan_delta1_eq_z1_z2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "tan_delta2_eq_z2_z1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "delta1_lt_45_for_ratio_gt_1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "delta2_gt_45_for_ratio_gt_1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pitch_radius_pinion",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pitch_radius_wheel",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "cone_distance_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "r1_eq_R_sin_d1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "r2_eq_R_sin_d2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "ratio_eq_z2_z1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "omega_wheel_ratio",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "wheel_turn_deg",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pitch_speed_equal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pitch_line_velocity_consistent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "shaft_angle_90",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "opposite_rotation_sign",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "reverse_flips_pinion",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "reverse_flips_wheel",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pinion_teeth_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "wheel_teeth_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pinion_along_positive_x",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "wheel_along_positive_z",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pinion_radial_extent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "axes_orthogonal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pinion_inner_face_position",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "wheel_inner_face_position",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pinion_shaft_axis_x",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "wheel_shaft_axis_z",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pinion_vertices",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "wheel_vertices",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "mesh_bounds_finite",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "pinion_faces_valid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "wheel_faces_valid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "shaft_faces_valid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "positive_cone_distance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "cone_angle_sum_90",
+      "pass": true,
+      "detail": {
+        "sum_deg": 90.0
+      }
+    },
+    {
+      "group": "B",
+      "name": "tan_delta1_eq_z1_z2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "tan_delta2_eq_z2_z1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "delta1_lt_45_for_ratio_gt_1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "delta2_gt_45_for_ratio_gt_1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pitch_radius_pinion",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pitch_radius_wheel",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "cone_distance_formula",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "r1_eq_R_sin_d1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "r2_eq_R_sin_d2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "ratio_eq_z2_z1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "omega_wheel_ratio",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "wheel_turn_deg",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pitch_speed_equal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pitch_line_velocity_consistent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "shaft_angle_90",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "opposite_rotation_sign",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "reverse_flips_pinion",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "reverse_flips_wheel",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pinion_teeth_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "wheel_teeth_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pinion_along_positive_x",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "wheel_along_positive_z",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pinion_radial_extent",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "axes_orthogonal",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pinion_inner_face_position",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "wheel_inner_face_position",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pinion_shaft_axis_x",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "wheel_shaft_axis_z",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pinion_vertices",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "wheel_vertices",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "mesh_bounds_finite",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "pinion_faces_valid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "wheel_faces_valid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "shaft_faces_valid",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "positive_cone_distance",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "ratio_2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "delta1_26_565",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "delta2_63_435",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "A",
+      "name": "R_04472136",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "ratio_1",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "delta_45_45",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "B",
+      "name": "R_05303301",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "sweep",
+      "name": "ratio_15_45",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "sweep",
+      "name": "sum_15_45",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "sweep",
+      "name": "ratio_25_25",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "sweep",
+      "name": "sum_25_25",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "sweep",
+      "name": "ratio_12_60",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "sweep",
+      "name": "sum_12_60",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "motion",
+      "name": "pinion_linear",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "motion",
+      "name": "wheel_half_linear",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "motion",
+      "name": "wheel_two_rev_per_pinion_rev",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "motion",
+      "name": "speed_ratio",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "motion",
+      "name": "equal_pitch_speed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "motion",
+      "name": "reverse_velocity",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "motion",
+      "name": "zero_time",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "motion",
+      "name": "B_same_speed",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "phase",
+      "name": "same_vertex_count",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "phase",
+      "name": "vertices_move",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "phase",
+      "name": "footprint_preserved",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "shaft",
+      "name": "along_x",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "shaft",
+      "name": "finite",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_spec_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_spec_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_spec_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_spec_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_spec_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_spec_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "guard",
+      "name": "invalid_direction_rejected",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "aabb_overlap_reported",
+      "pass": true,
+      "detail": [
+        0.132,
+        0.4,
+        0.06599999999999998
+      ]
+    },
+    {
+      "group": "geometry",
+      "name": "axis_direction_separated",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "group": "geometry",
+      "name": "outer_face_radii",
+      "pass": true,
+      "detail": null
+    }
+  ],
+  "evidence_level": {
+    "theory": "formulas",
+    "code": "this run",
+    "blender": "motion checked separately",
+    "engineering": "NONE"
+  }
+}

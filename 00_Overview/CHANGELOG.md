@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalBevelGear01 · 标准直齿锥齿轮）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-BEVEL-001`；关联 `MECH-GEAR-001`（平行轴齿轮副对照）与 `MECH-WORM-001`（交错轴对照）；不改其状态
+- 知识来源：本轮 `MechanicalBevelGear01` 纯 Python 90° 相交轴直齿锥齿轮教学几何、`tanδ=z1/z2`、`R=m/2*sqrt(z1²+z2²)`、Blender A 组 96 帧样片
+- 变更内容：
+  - 新增 `knowledge/BEVEL_PRINCIPLES.md`、`BEVEL_GEOMETRY.md`、`BEVEL_KINEMATICS.md`。
+  - 新增 `reusable/bevel_geometry.py`、`bevel_motion.py`、`bevel_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_bevel_tests.py`、`bevel_validation_results.json`、`bevel_test_results.txt`、`VALIDATION_REPORT.md`、`blender_motion.json`、`source_metrics.json`、`make_contact_sheet.py`、`make_source_metrics.py`。
+  - 新增 `scripts/build_bevel_gear.py`、`blend/MechanicalBevelGear01_A.blend`、720×720 / 24 fps / 96 帧 / 4.000 s MP4、5 帧接触表。
+  - 更新 `00_Overview/INDEX.md` 第 17 节、本 CHANGELOG、`GAPS.md`（新增 GAP-024）。
+- 验证方式：`108 PASS, 0 FAIL`；A 组 `δ1=26.565°/δ2=63.435°/R=.447214 m/i=2`；B 组 `δ1=δ2=45°/R=.530330 m/i=1`；A 组样片主动 2 圈、从动 -1 圈，最大角度误差 `3.81e-5°`；最小示例实际 `BEVEL_EXAMPLE_OK`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅教学几何/运动学与 Blender 关键帧；未做共轭接触、强度、效率、噪声、寿命）
+- 分支：`learning/mechanical-bevel-gear-01`
+
+---
+
 ## 2026-12-14（MechanicalWormGear01 · 蜗轮蜗杆传动）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-WORM-001`；关联 `MECH-GEAR-001`（平行轴齿轮副对照）与 `MECH-SCREW-001`（螺旋/升角对照）；不改其状态

@@ -831,3 +831,66 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 3. 必须记录 `starts`、`z_wheel`、`lead`、`lead_angle`、中心距和轴定义。
 4. `tanλ<μ` 只能作简化自锁指示；必须说明材料、润滑、载荷未验证。
 5. 本实验的蜗轮齿不是共轭齿面；不能用它做接触、效率、寿命或制造结论。
+
+## 17. MechanicalBevelGear01 — 标准直齿锥齿轮
+
+### 17.1 核心结论
+
+- 90° 相交轴，节锥顶点重合；主动轮轴 `+X`，从动轮轴 `+Z`。
+- `tanδ1=z1/z2`、`tanδ2=z2/z1`、`δ1+δ2=90°`；`R=m/2*sqrt(z1²+z2²)`。
+- `i=z2/z1`；两轮转向相反，节圆线速度相等。
+- A 组：`m=.02, z1=20, z2=40`，`δ1=26.565°`、`δ2=63.435°`、`R=.447214 m`、`i=2`。
+- B 组：`m=.025, z1=30, z2=30`，`δ1=δ2=45°`、`R=.530330 m`、`i=1`。
+- 样片 A 组：主动轮 2 圈、从动轮 -1 圈；720×720、24 fps、96 帧、4.000 s；最大角度误差 `3.81e-5°`。
+
+### 17.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-BEVEL-K1` | [BEVEL_PRINCIPLES.md](../experiments/MechanicalBevelGear01/knowledge/BEVEL_PRINCIPLES.md) | 90° 节锥、锥距、传动比、适用/不适用条件、失败记录 |
+| `MECH-BEVEL-K2` | [BEVEL_GEOMETRY.md](../experiments/MechanicalBevelGear01/knowledge/BEVEL_GEOMETRY.md) | 坐标系、节锥、轮体/齿块/轴、装配、几何筛查、制造差异 |
+| `MECH-BEVEL-K3` | [BEVEL_KINEMATICS.md](../experiments/MechanicalBevelGear01/knowledge/BEVEL_KINEMATICS.md) | 转角/角速度、A/B 数值、Blender 实测、证据等级 |
+
+### 17.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [bevel_geometry.py](../experiments/MechanicalBevelGear01/reusable/bevel_geometry.py) | `BevelSpec`、节锥齿轮网格、轴、`build_bevel_pair` | Python 标准库 |
+| [bevel_motion.py](../experiments/MechanicalBevelGear01/reusable/bevel_motion.py) | `BevelPair`、`BevelState`、转角/角速度/线速度 | Python 标准库 |
+| [bevel_validation.py](../experiments/MechanicalBevelGear01/reusable/bevel_validation.py) | 节锥角、锥距、传动比、轴关系、网格与粗筛 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalBevelGear01/examples/minimal_example.py) | A 组最小调用，实际 `BEVEL_EXAMPLE_OK` | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalBevelGear01/reusable/README.md) | 单位、调用、字段、边界 | — |
+
+### 17.4 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalBevelGear01/validation/VALIDATION_REPORT.md) | 参数、108 项测试、几何/运动数据、错误修正、限制 |
+| [run_bevel_tests.py](../experiments/MechanicalBevelGear01/validation/run_bevel_tests.py) | 可复现测试脚本 |
+| [bevel_validation_results.json](../experiments/MechanicalBevelGear01/validation/bevel_validation_results.json) | 结构化测试结果 |
+| [bevel_test_results.txt](../experiments/MechanicalBevelGear01/validation/bevel_test_results.txt) | `108 PASS, 0 FAIL` 实际记录 |
+| [blender_motion.json](../experiments/MechanicalBevelGear01/validation/blender_motion.json) | 5 帧双轴角度与残差 |
+| [source_metrics.json](../experiments/MechanicalBevelGear01/validation/source_metrics.json) | 参数、测试、样片 SHA256、证据等级 |
+| [MechanicalBevelGear01_A_4s.mp4](../experiments/MechanicalBevelGear01/renders/MechanicalBevelGear01_A_4s.mp4) | A 组 4 s 样片 |
+| [bevel_A_contact_sheet.png](../experiments/MechanicalBevelGear01/renders/bevel_A_contact_sheet.png) | 5 帧接触表 |
+
+### 17.5 检索词
+
+- 直齿锥齿轮 / Straight Bevel Gear
+- 节锥 / Pitch Cone
+- 节锥角 / Cone Angle
+- 锥距 / Cone Distance
+- 相交轴 / Intersecting Axes
+- 轴交角 / Shaft Angle
+- 90° 转向 / Right-angle Drive
+- 传动比 / Ratio
+- `tanδ1=z1/z2`
+- `R=m/2*sqrt(z1²+z2²)`
+
+### 17.6 Agent 调用说明
+
+1. 先读本节与 `MECH-BEVEL-K1/K2/K3`；确认轴交角、齿数、模数与节锥定义。
+2. 几何调用 `bevel_geometry.py`；转向/传动比调用 `bevel_motion.py`。
+3. 必须记录 `z1`、`z2`、`m`、`δ1`、`δ2`、`R`、`i`、两条轴的方位。
+4. 本实验齿块不是共轭齿面；不能用于接触、强度、噪声、寿命或制造结论。
+5. 只覆盖 90° 轴交角标准直齿锥齿轮；螺旋锥、准双曲面、非 90° 轴需另建实验。
