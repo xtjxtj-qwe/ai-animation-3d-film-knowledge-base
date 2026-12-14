@@ -1,0 +1,346 @@
+{
+  "experiment": "MechanicalDoubleUniversalJoint01",
+  "spec": {
+    "angle_a_deg": 20.0,
+    "angle_b_deg": 20.0,
+    "phase_deg": 0.0,
+    "ratio_min": 1.0,
+    "ratio_max": 1.0,
+    "fluctuation": 0.0,
+    "uniformity_error": 4.440892098500626e-16,
+    "offset_deg": -90.0
+  },
+  "cases": {
+    "A_equal_in_phase": {
+      "angle_a_deg": 20.0,
+      "angle_b_deg": 20.0,
+      "phase_deg": 0.0,
+      "ratio_min": 1.0,
+      "ratio_max": 1.0,
+      "fluctuation": 0.0,
+      "uniformity_error": 4.440892098500626e-16,
+      "offset_deg": -90.0
+    },
+    "B_equal_phase_90": {
+      "angle_a_deg": 20.0,
+      "angle_b_deg": 20.0,
+      "phase_deg": 90.0,
+      "ratio_min": 0.883022222,
+      "ratio_max": 1.132474331,
+      "fluctuation": 0.24945211,
+      "uniformity_error": 0.132474331431794,
+      "offset_deg": 0.0
+    },
+    "C_unequal_angles": {
+      "angle_a_deg": 15.0,
+      "angle_b_deg": 25.0,
+      "phase_deg": 0.0,
+      "ratio_min": 0.938278864,
+      "ratio_max": 1.065781228,
+      "fluctuation": 0.127502364,
+      "uniformity_error": 0.0657812280829575,
+      "offset_deg": -90.0
+    },
+    "flat": {
+      "angle_a_deg": 0.0,
+      "angle_b_deg": 0.0,
+      "phase_deg": 0.0,
+      "ratio_min": 1.0,
+      "ratio_max": 1.0,
+      "fluctuation": 0.0,
+      "uniformity_error": 0.0,
+      "offset_deg": -90.0
+    }
+  },
+  "summary": {
+    "total": 52,
+    "pass": 52,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "group": "geometry",
+      "name": "input_axis_unit",
+      "ok": true
+    },
+    {
+      "group": "geometry",
+      "name": "middle_axis_unit",
+      "ok": true
+    },
+    {
+      "group": "geometry",
+      "name": "output_axis_unit",
+      "ok": true
+    },
+    {
+      "group": "geometry",
+      "name": "joint_a_angle",
+      "ok": true,
+      "detail": 19.999999999999993
+    },
+    {
+      "group": "geometry",
+      "name": "joint_b_angle",
+      "ok": true,
+      "detail": 19.999999999999993
+    },
+    {
+      "group": "geometry",
+      "name": "centre_distance",
+      "ok": true,
+      "detail": 0.19000000000000003
+    },
+    {
+      "group": "geometry",
+      "name": "joints_distinct",
+      "ok": true,
+      "detail": 0.19000000000000003
+    },
+    {
+      "group": "geometry",
+      "name": "parallel_axis_detected",
+      "ok": true
+    },
+    {
+      "group": "geometry",
+      "name": "input_yoke_roll",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "geometry",
+      "name": "middle_at_a_roll_unit",
+      "ok": true
+    },
+    {
+      "group": "geometry",
+      "name": "middle_at_b_roll_unit",
+      "ok": true
+    },
+    {
+      "group": "geometry",
+      "name": "output_roll_unit",
+      "ok": true
+    },
+    {
+      "group": "geometry",
+      "name": "trunnions_perpendicular_joint_a",
+      "ok": true,
+      "detail": 6.661338147750939e-16
+    },
+    {
+      "group": "geometry",
+      "name": "trunnions_perpendicular_joint_b",
+      "ok": true,
+      "detail": 4.996003610813204e-16
+    },
+    {
+      "group": "geometry",
+      "name": "in_phase_yokes_aligned",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "geometry",
+      "name": "phase_offset_constant",
+      "ok": true
+    },
+    {
+      "group": "A_inphase",
+      "name": "uniformity_error_zero",
+      "ok": true,
+      "detail": 4.440892098500626e-16
+    },
+    {
+      "group": "A_inphase",
+      "name": "offset_constant",
+      "ok": true,
+      "detail": 1.7763568394002505e-15
+    },
+    {
+      "group": "A_inphase",
+      "name": "offset_is_minus_90",
+      "ok": true,
+      "detail": -90.0
+    },
+    {
+      "group": "A_inphase",
+      "name": "mid_ratio_min_is_cos",
+      "ok": true,
+      "detail": 0.9396926207859084
+    },
+    {
+      "group": "A_inphase",
+      "name": "mid_ratio_max_is_sec",
+      "ok": true,
+      "detail": 1.064177772475912
+    },
+    {
+      "group": "A_inphase",
+      "name": "mid_shaft_fluctuates",
+      "ok": true,
+      "detail": 0.12448515169000363
+    },
+    {
+      "group": "A_inphase",
+      "name": "numeric_ratio_matches",
+      "ok": true
+    },
+    {
+      "group": "A_inphase",
+      "name": "numeric_mid_matches",
+      "ok": true
+    },
+    {
+      "group": "A_inphase",
+      "name": "output_continuous",
+      "ok": true
+    },
+    {
+      "group": "A_inphase",
+      "name": "one_turn_out_per_turn_in",
+      "ok": true,
+      "detail": 6.283185307179586
+    },
+    {
+      "group": "A_inphase",
+      "name": "integral_ratio_one_turn",
+      "ok": true,
+      "detail": 6.283185307179586
+    },
+    {
+      "group": "A_inphase",
+      "name": "flag_constant_velocity",
+      "ok": true
+    },
+    {
+      "group": "B_phase90",
+      "name": "fluctuation_not_cancelled",
+      "ok": true,
+      "detail": 0.24945210987230493
+    },
+    {
+      "group": "B_phase90",
+      "name": "uniformity_error_large",
+      "ok": true,
+      "detail": 0.132474331431794
+    },
+    {
+      "group": "B_phase90",
+      "name": "ratio_stays_positive",
+      "ok": true,
+      "detail": 0.8830222215594891
+    },
+    {
+      "group": "B_phase90",
+      "name": "numeric_ratio_matches",
+      "ok": true
+    },
+    {
+      "group": "B_phase90",
+      "name": "output_continuous",
+      "ok": true
+    },
+    {
+      "group": "B_phase90",
+      "name": "not_constant_velocity_flag",
+      "ok": true
+    },
+    {
+      "group": "B_phase90",
+      "name": "mid_shaft_unchanged",
+      "ok": true
+    },
+    {
+      "group": "C_unequal",
+      "name": "residual_fluctuation",
+      "ok": true,
+      "detail": 0.1275023640437395
+    },
+    {
+      "group": "C_unequal",
+      "name": "less_than_case_b",
+      "ok": true,
+      "detail": 0.1275023640437395
+    },
+    {
+      "group": "C_unequal",
+      "name": "uniformity_error_positive",
+      "ok": true,
+      "detail": 0.0657812280829575
+    },
+    {
+      "group": "C_unequal",
+      "name": "ratio_positive",
+      "ok": true,
+      "detail": 0.938278864039218
+    },
+    {
+      "group": "C_unequal",
+      "name": "not_constant_velocity_flag",
+      "ok": true
+    },
+    {
+      "group": "C_unequal",
+      "name": "numeric_ratio_matches",
+      "ok": true
+    },
+    {
+      "group": "C_unequal",
+      "name": "output_angle_end_to_end",
+      "ok": true
+    },
+    {
+      "group": "flat",
+      "name": "ratio_is_one",
+      "ok": true,
+      "detail": 1.0
+    },
+    {
+      "group": "flat",
+      "name": "phi_equals_theta_minus_90",
+      "ok": true
+    },
+    {
+      "group": "flat",
+      "name": "uniform",
+      "ok": true
+    },
+    {
+      "group": "flat",
+      "name": "flag_constant_velocity",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_negative_angle_a",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_angle_b_over_45",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_short_middle",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_short_cross",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_fat_tube",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_negative_phase",
+      "ok": true
+    }
+  ]
+}

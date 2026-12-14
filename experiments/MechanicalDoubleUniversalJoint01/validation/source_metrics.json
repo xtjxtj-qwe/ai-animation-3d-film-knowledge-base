@@ -1,0 +1,134 @@
+{
+  "experiment": "MechanicalDoubleUniversalJoint01",
+  "asset_id": "MECH-DUJ-001",
+  "branch": "learning/mechanical-double-universal-joint-01",
+  "base_commit": "a87f63604341a534a2b7fbf256e40edd556fb0c6",
+  "status": "VERIFIED",
+  "evidence_level": "E2",
+  "source_files": [
+    "reusable/double_universal_geometry.py",
+    "reusable/double_universal_kinematics.py",
+    "reusable/double_universal_validation.py",
+    "reusable/__init__.py",
+    "examples/minimal_example.py",
+    "validation/run_double_universal_joint_tests.py",
+    "scripts/build_double_universal_joint.py",
+    "scripts/check_double_universal_joint.py"
+  ],
+  "geometry": {
+    "default_spec": {
+      "angle_a_rad": 0.2617993877991494,
+      "angle_b_rad": 0.2617993877991494,
+      "phase_rad": 0.0,
+      "middle_length_m": 0.190,
+      "fork_radius_m": 0.044,
+      "fork_arm_width_m": 0.014,
+      "cross_pin_radius_m": 0.008,
+      "cross_half_span_m": 0.058,
+      "tube_radius_m": 0.016,
+      "end_length_m": 0.120
+    },
+    "scene_spec": {
+      "angle_a_deg": 20.0,
+      "angle_b_deg": 20.0,
+      "phase_deg": 0.0,
+      "middle_length_m": 0.190,
+      "fork_radius_m": 0.046,
+      "fork_arm_width_m": 0.013,
+      "cross_half_span_m": 0.062,
+      "tube_radius_m": 0.016,
+      "end_length_m": 0.120
+    },
+    "layout": {
+      "input_axis": [1.0, 0.0, 0.0],
+      "middle_axis_deg_about_z": 20.0,
+      "output_axis": [1.0, 0.0, 0.0],
+      "joint_a_centre": [0.0, 0.0, 0.0],
+      "joint_b_centre": [0.1785, 0.065, 0.0]
+    }
+  },
+  "kinematics": {
+    "joint_a_law": "tan(phi_mid) = cos(a) * tan(theta), via atan2",
+    "joint_b_law": "cos(b) * cos(s) * cos(phi_out) + sin(s) * sin(phi_out) = 0, s = phi_mid + psi",
+    "joint_b_closed_form": "phi_out = atan2(-cos(b) * cos(s), sin(s))",
+    "local_ratio_law": "cos(b) / (1 - sin^2(b) * cos^2(s))",
+    "constant_velocity_identity": "phi_out = theta - pi/2 when a = b and psi = 0",
+    "cases": {
+      "A_equal_in_phase": {
+        "angle_a_deg": 20.0, "angle_b_deg": 20.0, "phase_deg": 0.0,
+        "ratio_min": 1.0, "ratio_max": 1.0, "fluctuation": 0.0,
+        "uniformity_error": 4.440892098500626e-16, "offset_deg": -90.0
+      },
+      "B_equal_phase_90": {
+        "angle_a_deg": 20.0, "angle_b_deg": 20.0, "phase_deg": 90.0,
+        "ratio_min": 0.883022222, "ratio_max": 1.132474331, "fluctuation": 0.24945211,
+        "uniformity_error": 0.132474331431794, "offset_deg": 0.0
+      },
+      "C_unequal_angles": {
+        "angle_a_deg": 15.0, "angle_b_deg": 25.0, "phase_deg": 0.0,
+        "ratio_min": 0.938278864, "ratio_max": 1.065781228, "fluctuation": 0.127502364,
+        "uniformity_error": 0.0657812280829575, "offset_deg": -90.0
+      },
+      "flat_0_0": {
+        "angle_a_deg": 0.0, "angle_b_deg": 0.0, "phase_deg": 0.0,
+        "ratio_min": 1.0, "ratio_max": 1.0, "fluctuation": 0.0,
+        "uniformity_error": 0.0, "offset_deg": -90.0
+      }
+    },
+    "intermediate_shaft_ratio_range": {"min": 0.9396926, "max": 1.0641778, "span": 0.1244852}
+  },
+  "tests": {
+    "total": 52,
+    "pass": 52,
+    "fail": 0,
+    "groups": {"geometry": 15, "A_inphase": 12, "B_phase90": 7, "C_unequal": 7, "flat": 4, "guard": 6},
+    "entry": "validation/run_double_universal_joint_tests.py",
+    "results_txt": "validation/test_results.txt",
+    "results_json": "validation/validation_results.json"
+  },
+  "blender": {
+    "version": "4.5.10 LTS",
+    "engine": "BLENDER_WORKBENCH",
+    "resolution": [720, 720],
+    "fps": 24,
+    "frames": 108,
+    "duration_s": 4.5,
+    "input_turns": 2.0,
+    "readback_frames": 108,
+    "max_mid_twist_error_deg": 1.8e-05,
+    "max_out_twist_error_deg": 1.7e-05,
+    "max_cross_perpendicularity_error_deg": 1.6e-05,
+    "max_trunnion_direction_error_deg": 0.020982,
+    "max_ratio_error_vs_model": 3e-06,
+    "middle_axis_drift_deg": 0.0,
+    "output_axis_drift_deg": 0.0,
+    "angular_tolerance_deg": 0.05,
+    "readback_passed": true,
+    "blend": "blend/MechanicalDoubleUniversalJoint01.blend",
+    "blend_bytes": 795460,
+    "video": "renders/double_universal_joint_01.mp4",
+    "video_bytes": 268269,
+    "contact_sheet": "renders/double_universal_joint_contact_sheet.png",
+    "contact_sheet_frames": [1, 8, 14, 21, 27, 41],
+    "stills": [
+      "renders/stills/double_universal_joint_f001.png",
+      "renders/stills/double_universal_joint_f008.png",
+      "renders/stills/double_universal_joint_f014.png",
+      "renders/stills/double_universal_joint_f021.png",
+      "renders/stills/double_universal_joint_f027.png",
+      "renders/stills/double_universal_joint_f041.png"
+    ],
+    "motion_note": "Camera static; the intermediate shaft speeds up and slows down twice per input turn while input and output stay synchronised."
+  },
+  "reuse": {
+    "imports_from_previous_experiments": [
+      "experiments.MechanicalUniversalJoint01.reusable.universal_joint_geometry -> UJSpec, build_fork, build_cross, build_tube"
+    ],
+    "exports_for_next_stage": [
+      "DoubleUJSpec", "DoubleUniversalJoint", "DoubleUJState",
+      "trunnion_axes", "yoke_local_roll", "mid_shaft_rotation", "out_shaft_rotation"
+    ],
+    "note": "Mesh builders and the single-joint phase convention are imported, not copied. No other experiment models a two-joint chain."
+  },
+  "limitations_ref": "validation/KNOWN_LIMITATIONS.md"
+}

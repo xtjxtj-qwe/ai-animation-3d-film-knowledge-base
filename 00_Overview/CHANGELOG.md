@@ -17,6 +17,22 @@
 
 ---
 
+## 2026-12-14（MechanicalDoubleUniversalJoint01 · 双万向节等速补偿）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-DUJ-001`；复用 `MECH-UJ-001`；下游 `MechanicalDrivetrainAssembly01`
+- 知识来源：本轮 `MechanicalDoubleUniversalJoint01` 两节串联闭式解、A/B/C 三工况对照、52 项测试、108 帧样片与回读
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/double_universal_geometry.py`、`double_universal_kinematics.py`、`double_universal_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_double_universal_joint_tests.py`、`test_results.txt`、`validation_results.json`、`blender_motion.json`、`blender_readback.json`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`。
+  - 新增 `scripts/build_double_universal_joint.py`、`scripts/check_double_universal_joint.py`、`blend/MechanicalDoubleUniversalJoint01.blend`、720×720 / 24 fps / 108 帧 / 4.500 s MP4、6 帧接触表与 6 张静帧。
+  - 更新 `00_Overview/INDEX.md` 第 25 节、本 CHANGELOG、`GAPS.md`（新增 GAP-032）。
+- 验证方式：`52 PASS, 0 FAIL`；A 组（20°/20°/ψ=0）比值恒 1、偏移恒 −90°（极差 1.8e-15）；B 组（ψ=90°）波动 0.249452；C 组（15°/25°）波动 0.127502；中间轴 0.9397…1.0642；Blender 108 帧回读中间轴 1.8e-5°、输出 1.7e-5°、正交性 1.6e-5°、耳轴方向 0.021°
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（纯运动学；无二次力矩、中间轴弯振、承载）
+- 分支：`learning/mechanical-double-universal-joint-01`；基线 `a87f63604341a534a2b7fbf256e40edd556fb0c6`
+
+---
 ## 2026-12-14（MechanicalUniversalJoint01 · 十字轴万向节）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-UJ-001`；第五阶段入口项；下游 `MechanicalDoubleUniversalJoint01`

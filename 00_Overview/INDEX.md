@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-universal-joint-01`（第五阶段任务 1，已完成）；第四阶段任务 1–5 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-double-universal-joint-01`（第五阶段任务 2，已完成）；第四阶段任务 1–5 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -1374,3 +1374,88 @@ state.phi_out_unwrapped_rad   # 连续输出角，可直接做关键帧
 3. 需要等速时不要改本模块，改用任务 2 的双万向节（平行轴 + 等夹角 + 正确相位三个条件同时成立）。
 4. 只能声称运动学与 Blender 回读已验证；动力学、承载、二次力矩、面级干涉均未验证，见 GAP-031。
 5. 样片看不出速度波动，速度波动的证据在 `validation/test_results.txt`，不要用视频代替数值。
+
+## 25. MechanicalDoubleUniversalJoint01 · 双万向节与等速补偿（第五阶段任务 2）
+
+### 25.1 核心结论
+
+- 两个单节串联，输出角由几何正交约束解出：`φ_out = atan2(-cos b·cos s, sin s)`，`s = φ_mid + ψ`。
+- 等速条件三条**同时**成立：输入输出轴平行、两节夹角相等、中间轴两叉架同相位（ψ=0 或 180°）。
+- A 组（20°/20°/ψ=0）：整链比值恒 1（`max|ratio-1| = 4.4e-16`），`φ_out − θ` 恒为 −90°（极差 `1.8e-15`）。
+- B 组（ψ=90°）：波动 `0.249452`，恰为单节 20° 波动（0.1245）的两倍——同相波动叠加。
+- C 组（15°/25°）：残留波动 `0.127502`。
+- 等速时中间轴仍不匀速：`0.9397…1.0642`（摆幅 0.1245）。波动被关在中间轴里，这是样片可见的证据。
+- 输出相对输入的 −90° 是装配钟位，不是误差；报"等速"要报"比值恒 1 + 偏移为常数"。
+- 样片 108 帧 / 4.5 s，输入两圈；相机固定。
+
+### 25.2 三工况
+
+| 工况 | 夹角 A/B | ψ | 比值范围 | 波动 | 判定 |
+|---|---|---|---|---|---|
+| A | 20°/20° | 0° | 1.000000…1.000000 | 0.000000 | 等速 |
+| B | 20°/20° | 90° | 0.883022…1.132474 | 0.249452 | 波动叠加 |
+| C | 15°/25° | 0° | 0.938279…1.065781 | 0.127502 | 残留波动 |
+
+### 25.3 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---|---|---|
+| `MECH-DUJ-K1` | [PRINCIPLES.md](../experiments/MechanicalDoubleUniversalJoint01/knowledge/PRINCIPLES.md) | 抵消三条件、为何抵消、不能称 CV、失效边界 |
+| `MECH-DUJ-K2` | [GEOMETRY.md](../experiments/MechanicalDoubleUniversalJoint01/knowledge/GEOMETRY.md) | Z 型布置、ψ 定义、叉架 roll、尺寸自检、网格复用路径 |
+| `MECH-DUJ-K3` | [KINEMATICS.md](../experiments/MechanicalDoubleUniversalJoint01/knowledge/KINEMATICS.md) | 第二节约束推导、闭式解、局部/整链比值、等速恒等式 |
+| `MECH-DUJ-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalDoubleUniversalJoint01/knowledge/IMPLEMENTATION_GUIDE.md) | 模块调用、与单节复用、场景构建、踩坑 |
+
+### 25.4 可调用模块
+
+| 文件 | 导出 | 依赖 |
+|---|---|---|
+| [double_universal_geometry.py](../experiments/MechanicalDoubleUniversalJoint01/reusable/double_universal_geometry.py) | `DoubleUJSpec`、`trunnion_axes`、`yoke_local_roll`、`mid_shaft_rotation`、`out_shaft_rotation`、`rot_x`、`rot_z` | 标准库 |
+| [double_universal_kinematics.py](../experiments/MechanicalDoubleUniversalJoint01/reusable/double_universal_kinematics.py) | `DoubleUniversalJoint`、`DoubleUJState` | 上述 geometry |
+| [double_universal_validation.py](../experiments/MechanicalDoubleUniversalJoint01/reusable/double_universal_validation.py) | `validate_double_universal_joint()` | 上述两模块 |
+
+调用入口：
+
+```python
+from experiments.MechanicalDoubleUniversalJoint01.reusable import DoubleUJSpec, DoubleUniversalJoint
+
+spec  = DoubleUJSpec(angle_a_rad=math.radians(20), angle_b_rad=math.radians(20), phase_rad=0.0)
+joint = DoubleUniversalJoint(spec)
+joint.output_uniformity_error()              # 4.4e-16 -> 等速
+joint.sample(math.radians(30)).out_ratio     # 1.0
+```
+
+### 25.5 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalDoubleUniversalJoint01/validation/VALIDATION_REPORT.md) | 52 项分组、三工况数值、回读公差 |
+| [run_double_universal_joint_tests.py](../experiments/MechanicalDoubleUniversalJoint01/validation/run_double_universal_joint_tests.py) | 测试入口 |
+| [blender_readback.json](../experiments/MechanicalDoubleUniversalJoint01/validation/blender_readback.json) | 108 帧回读（E2） |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalDoubleUniversalJoint01/validation/KNOWN_LIMITATIONS.md) | 结论边界、未做样片的工况、范围 |
+| [source_metrics.json](../experiments/MechanicalDoubleUniversalJoint01/validation/source_metrics.json) | 参数、测试计数、回读误差、样片指标 |
+
+回读：中间轴扭转 `1.8e-5°`、输出 `1.7e-5°`、十字轴正交 `1.6e-5°`、耳轴方向 `0.021°`、比值 `3e-6`、两轴轴线零漂移。
+
+### 25.6 复用关系
+
+| 方向 | 说明 |
+|---|---|
+| 上游复用 | `MechanicalUniversalJoint01`：`UJSpec`、`build_fork`、`build_cross`、`build_tube`（真 import，未复制源码） |
+| 下游供用 | 任务 5 `MechanicalDrivetrainAssembly01` 的中间传动段 |
+
+### 25.7 检索词
+
+- 双万向节 / double Cardan / double universal joint
+- 等速补偿 / constant velocity compensation
+- 叉架相位 / yoke phasing
+- 中间传动轴 / intermediate shaft
+- 二倍频波动叠加 / second-order fluctuation
+- Z 型布置 / Z-arrangement
+
+### 25.8 Agent 调用说明
+
+1. 需要"两根平行轴之间等速传动"时优先用本模块，而不是给单节万向节硬凑。
+2. 报结论必须带上三条件；只说"双万向节等速"是错的，见 `KNOWN_LIMITATIONS.md` 第 2 节。
+3. 夹角会随工况变化时（悬架、转向），不要引用本模块的等速结论。
+4. B 组（ψ=90°）只有数值没有样片，若要在 ψ=90° 下建模，必须先做几何筛查。
+5. 只能声称运动学与 Blender 回读已验证；二次力矩、中间轴临界转速、承载未验证。
