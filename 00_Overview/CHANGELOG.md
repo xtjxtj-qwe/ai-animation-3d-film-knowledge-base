@@ -27,7 +27,7 @@
 - 实际项目验证：是（`experiments/MechanicalAnimationTimeline01`、`experiments/HyperFramesSeekableAnimation01`）；HyperFrames 官方 runtime 未安装、未验证
 - 决策记录：用户明确选择「不安装第三方依赖」；官方 HyperFrames 的 lint/check/snapshot/render 未运行，报告中保持 SKIPPED
 - 分支：`learning/mechanical-animation-timeline-hyperframes-01`
-- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+- 功能提交 SHA：`2943dd77dc682d32741e7463135fdd423761866b`
 
 ---
 

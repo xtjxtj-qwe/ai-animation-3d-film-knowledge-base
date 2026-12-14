@@ -2055,4 +2055,4 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 2. 帧值必须由 `evaluate_frame()` 求出；禁止用 GSAP/摄像机补间伪装机械运动。
 3. 任何新呈现层都必须通过乱序与重复帧测试后才可称确定性。
 4. 自动 QA 不替代人工观看；必须查看关键帧联系表。
-5. 新增 GAP-051~054；功能提交 SHA 回填于 CHANGELOG 第十阶段条目与交付报告。
+5. 新增 GAP-051~054；功能提交 SHA `2943dd77dc682d32741e7463135fdd423761866b`，回填记录见 CHANGELOG 第十阶段条目与交付报告。

@@ -1,6 +1,6 @@
 # 第十阶段交付报告 · 机械动画确定性时间轴与 HyperFrames 学习验证
 
-> 功能提交 SHA：`PENDING_SHA`（交付前回填）
+> 功能提交 SHA：`2943dd77dc682d32741e7463135fdd423761866b`
 > 基础提交：`a98ee1ff218ab2184dd58279a28578c98e530aa6`
 > 分支：`learning/mechanical-animation-timeline-hyperframes-01`
 
