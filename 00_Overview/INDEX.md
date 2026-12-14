@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-oldham-coupling-01`（第五阶段任务 3，已完成）；第五阶段任务 1–2 分支已推送；第四阶段任务 1–5 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-clutch-brake-01`（第五阶段任务 4，已完成）；第五阶段任务 1–3 分支已推送；第四阶段任务 1–5 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -1535,3 +1535,94 @@ joint.disc_frame(0.3)                       # 盘心 + 两榫端点，供渲染�
 3. 改 `offset_m` 时必须同步检查 `jaw_radius_m ≥ offset_m + disc_radius_m`，否则 `OldhamSpec` 直接抛 `ValueError`——不要 try/except 绕过。
 4. 引用样片必须说明是 C 组（e = 10 mm），模块默认是 5 mm，两者互不覆盖。
 5. 只能声称理想运动学与 Blender 回读已验证；摩擦磨损、间隙空程、盘不平衡、扭矩容量未验证（GAP-033）。
+
+## 27. MechanicalClutchBrake01 · 多片摩擦离合器与盘式制动器（第五阶段任务 4）
+
+同一根轴上的两个摩擦装置：3 片从动盘的多片离合器（z=6 摩擦面）与 φ190 盘式制动器（两侧摩擦块，z=2）。离合器把从动侧拉到同步，制动器把轴拖停，两者竞争由转矩比算出。
+
+### 27.1 核心结论
+
+- **容量是代数，不是动力学**：`T = z·μ·F·r_mean`。z 是摩擦面数（3 片全封闭片包 → 6），不是片数；差一就错 1/z。
+- **两种 `r_mean` 必须二选一声明**：均匀磨损 `(ro+ri)/2 = 57.500 mm`，均匀压力 `(2/3)(ro³−ri³)/(ro²−ri²) = 59.275 mm`，差 3.09%（容量 251.16 → 258.915 N·m）。
+- **同步时间由容量与惯量决定，滑摩功与容量无关**：`t ≈ I·Δω/T`，`E_slip = ½I·Δω²`。容量加倍只让时间减半，滑摩功不变（本库 14.38 J）。
+- **制动器能不能停住轴，看转矩比**：`T_brake > T_clutch(engagement)` 才减速；本场景阈值 `engagement < 8.29%`，所以"摩擦块夹上了但轴还在转"是真实结果，不是动画遗漏。
+- **制动器 `z = 2` 已含两侧**，F 是单侧法向力；写成 `2·μ·(2F)·r` 是双倍错误。
+
+### 27.2 资产清单
+
+| 资产 ID | 文件 | 内容 |
+| --- | --- | --- |
+| `MECH-CLB-K1` | [PRINCIPLES.md](../experiments/MechanicalClutchBrake01/knowledge/PRINCIPLES.md) | z 的算法、两种平均半径的推导、盘式制动同构性、教学模型边界、常见误解 |
+| `MECH-CLB-K2` | [GEOMETRY.md](../experiments/MechanicalClutchBrake01/knowledge/GEOMETRY.md) | 片包构成与轴向尺寸链、背板锚定、摩擦环比例、场景布局与放大声明 |
+| `MECH-CLB-K3` | [KINEMATICS.md](../experiments/MechanicalClutchBrake01/knowledge/KINEMATICS.md) | 三态状态机、接合三阶段、制动解析解、转矩竞争阈值、时间线、增量回读口径 |
+| `MECH-CLB-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalClutchBrake01/knowledge/IMPLEMENTATION_GUIDE.md) | 目录、上手代码、三层职责边界、Blender 搭场要点、回读写法、换参重跑、自检清单 |
+
+### 27.3 调用入口
+
+```python
+from experiments.MechanicalClutchBrake01.reusable import (
+    ClutchSpec, ClutchDrive, BrakeSpec, BrakeDrive, CombinedDrive,
+)
+
+ClutchSpec().capacity()                     # 251.16 N*m（均匀磨损）
+ClutchSpec().capacity(uniform_pressure=True)  # 258.915 N*m
+BrakeSpec().torque()                        # 93.708 N*m（两侧）
+
+ClutchDrive().run(0.2, 1e-5, lambda t: 25.0, lambda t: 1.0).time_to_lock_s
+BrakeDrive().run(0.1, 1e-5, 25.0, lambda t: True).stop_time_s
+
+run = CombinedDrive(ClutchSpec(), BrakeSpec(), inertia_kgm2=0.045).run(
+    4.5, 1e-4, lambda t: 6.0,
+    engagement_profile=lambda t: 1.0 if 0.4 < t < 2.2 else 0.0,
+    brake_profile=lambda t: 2.2 <= t <= 3.35,
+)
+run.at(3.2).omega
+```
+
+### 27.4 三组对照（模块默认参数）
+
+| 项目 | 离合器 | 制动器 |
+| --- | --- | --- |
+| 有效摩擦面 z | 6 | 2 |
+| 平均半径 磨损 / 压力 | 57.500 / 59.275 mm | 68.500 / 69.825 mm |
+| 理想容量（磨损 / 压力） | 251.160 / 258.915 N·m | 93.708 / 95.520 N·m |
+| 面压 | 205.6 kPa（整环） | 829.5 kPa（只算块面积） |
+| 解析特征时间（I=0.045，25 rad/s） | 接合 4.48 ms | 停止 12.01 ms，转角 8.60° |
+
+### 27.5 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalClutchBrake01/validation/VALIDATION_REPORT.md) | 76 项分组、关键数值、回读公差、本轮修掉的 9 处问题 |
+| [run_clutch_brake_tests.py](../experiments/MechanicalClutchBrake01/validation/run_clutch_brake_tests.py) | 测试入口 |
+| [blender_readback.json](../experiments/MechanicalClutchBrake01/validation/blender_readback.json) | 108 帧回读（8 项全 PASS） |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalClutchBrake01/validation/KNOWN_LIMITATIONS.md) | 摩擦动力学/热/磨损/标定未验证清单 |
+| [source_metrics.json](../experiments/MechanicalClutchBrake01/validation/source_metrics.json) | 参数、测试计数、回读误差、样片指标、复用导出 |
+
+回读：输入角 `1.5e-5°`、输出角 `1.2e-5°`、压力盘位置 `1e-6 mm`、摩擦块间隙 `6e-6 mm`、同步帧角增量差 `0.0229°/帧`、静止帧角增量 `0.0°`；帧状态 同步 59 / 打滑 49 / 静止 19。
+
+### 27.6 复用关系
+
+| 方向 | 说明 |
+|---|---|
+| 上游复用 | 无源码 import；沿用 `MechanicalUniversalJoint01`/`MechanicalOldhamCoupling01` 的四元数 `(w,x,y,z)` 与 `atan2(m[2][1], m[1][1])` 回读约定、"教学放大必须声明"做法、"check 从 build 导入参数防漂移"做法 |
+| 下游供用 | 任务 5 `MechanicalDrivetrainAssembly01` 用 `CombinedDrive` 作为轴系动力学内核（电机—万向节—联轴器—离合器—负载中的"离合器 + 制动"段） |
+
+### 27.7 检索词
+
+- 多片离合器 / multi-plate clutch / 摩擦片 / friction plate / 压紧盘 / pressure plate
+- 转矩容量 / torque capacity / 摩擦面数 / effective friction faces
+- 均匀磨损 / uniform wear / 均匀压力 / uniform pressure / 平均摩擦半径
+- 接合过程 / engagement / 滑摩 / slip / 同步 / synchronisation / 滑摩功 / slip energy
+- 盘式制动器 / disc brake / 卡钳 / caliper / 制动转矩 / braking torque / 制动热
+- 静态保持 / static hold / 制动打滑 / brake slip
+
+### 27.8 Agent 调用说明
+
+1. 要"能扛多少转矩"用 `ClutchSpec.capacity()` / `BrakeSpec.torque()`，**不要**从 `run()` 反推容量。
+2. 要"多久同步/多久停"用 `ClutchDrive.run()` / `BrakeDrive.run()`；能接受的表述只有"教学级 1-DOF 量级"，不能说"已验证接合时间"。
+3. 要"一根轴上两者互相牵制"用 `CombinedDrive`，它自己判定锁定/打滑/静止保持；**不要**用关键帧 if/else 假装。
+4. `z` 是摩擦面数，`stack_members = z+1`；`BrakeSpec.faces=2` 已含两侧，F 是单侧法向力。
+5. 角度回读必须用**增量**比较（同步、静止都一样），绝对角差值里含滑摩累计角（本场景 161.17°），那是物理不是误差。
+6. 场景气隙 4 mm、片厚 4 mm、制动惯量 2.5 kg·m²、摩擦块行程 8 mm 都是教学放大，引用时必须声明；模块默认值是 1.2 mm / 3.5 mm / 0.045 / 0.2–0.5 mm 量级。
+7. 只能声称"理想容量 + 运动学 + 场景一致"已验证；摩擦动力学、热衰退、粘滑、压力建立、磨损、真实夹紧力标定未验证（GAP-034）。

@@ -1,0 +1,476 @@
+{
+  "experiment": "MechanicalClutchBrake01",
+  "clutch_spec": {
+    "friction_plates": 3,
+    "friction_faces": 6,
+    "stack_members": 7,
+    "r_outer_mm": 75.0,
+    "r_inner_mm": 40.0,
+    "r_mean_uniform_wear_mm": 57.5,
+    "r_mean_uniform_pressure_mm": 59.275,
+    "mean_radius_spread_pct": 3.088,
+    "mu": 0.28,
+    "clamp_force_n": 2600.0,
+    "capacity_uniform_wear_nm": 251.16,
+    "capacity_uniform_pressure_nm": 258.915,
+    "contact_pressure_kpa": 205.62,
+    "piston_travel_mm": 7.2
+  },
+  "brake_spec": {
+    "disc_radius_mm": 95.0,
+    "pad_r_outer_mm": 85.0,
+    "pad_r_inner_mm": 52.0,
+    "pad_arc_deg": 55.0,
+    "faces": 2,
+    "mu": 0.38,
+    "clamp_force_n": 1800.0,
+    "r_effective_wear_mm": 68.5,
+    "r_effective_pressure_mm": 69.825,
+    "mean_radius_spread_pct": 1.934,
+    "torque_wear_nm": 93.708,
+    "torque_pressure_nm": 95.52,
+    "pad_area_cm2": 21.699,
+    "pad_pressure_kpa": 829.52
+  },
+  "clutch_run": {
+    "omega_in_rad_s": 25.0,
+    "lock_time_s": 0.1702,
+    "lock_time_estimate_s": 0.00448,
+    "peak_slip_rad_s": 25.0,
+    "slip_energy_j": 14.08924
+  },
+  "brake_run": {
+    "stop_time_ideal_s": 0.01201,
+    "stop_angle_ideal_rad": 0.15007,
+    "stop_time_sim_s": 0.012,
+    "heat_sim_j": 14.05079,
+    "kinetic_energy_j": 14.0625
+  },
+  "summary": {
+    "total": 76,
+    "pass": 76,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "group": "clutch_geom",
+      "name": "faces_are_twice_plates",
+      "ok": true,
+      "detail": 6
+    },
+    {
+      "group": "clutch_geom",
+      "name": "faces_override_respected",
+      "ok": true
+    },
+    {
+      "group": "clutch_geom",
+      "name": "wear_radius_inside_annulus",
+      "ok": true
+    },
+    {
+      "group": "clutch_geom",
+      "name": "pressure_radius_inside_annulus",
+      "ok": true
+    },
+    {
+      "group": "clutch_geom",
+      "name": "pressure_radius_exceeds_wear_radius",
+      "ok": true,
+      "detail": 0.03087586641461848
+    },
+    {
+      "group": "clutch_geom",
+      "name": "thin_ring_hypotheses_converge",
+      "ok": true,
+      "detail": 6.0871682493468526e-05
+    },
+    {
+      "group": "clutch_geom",
+      "name": "push_to_limit_pressure_radius",
+      "ok": true
+    },
+    {
+      "group": "clutch_geom",
+      "name": "stack_members_is_faces_plus_one",
+      "ok": true,
+      "detail": 7
+    },
+    {
+      "group": "clutch_geom",
+      "name": "piston_travel_is_gap_times_interfaces",
+      "ok": true,
+      "detail": 0.0072
+    },
+    {
+      "group": "clutch_geom",
+      "name": "open_stack_longer_than_closed",
+      "ok": true
+    },
+    {
+      "group": "clutch_geom",
+      "name": "stack_offsets_monotonic",
+      "ok": true
+    },
+    {
+      "group": "clutch_geom",
+      "name": "stack_offsets_shrink_when_closing",
+      "ok": true
+    },
+    {
+      "group": "clutch_geom",
+      "name": "contact_area_matches_annulus",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "capacity_formula",
+      "ok": true,
+      "detail": 251.15999999999997
+    },
+    {
+      "group": "clutch_cap",
+      "name": "capacity_uniform_pressure_larger",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "capacity_scales_with_mu",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "capacity_scales_with_force",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "capacity_scales_with_radius",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "capacity_slope_mu",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "capacity_slope_force",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "capacity_slope_r_outer",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "engagement_zero_gives_zero_capacity",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "capacity_linear_in_engagement",
+      "ok": true
+    },
+    {
+      "group": "clutch_cap",
+      "name": "zero_mu_gives_zero_capacity",
+      "ok": true
+    },
+    {
+      "group": "clutch_run",
+      "name": "separated_output_stays_still",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "clutch_run",
+      "name": "separated_slip_equals_input",
+      "ok": true
+    },
+    {
+      "group": "clutch_run",
+      "name": "separated_torque_zero",
+      "ok": true
+    },
+    {
+      "group": "clutch_run",
+      "name": "engaged_output_catches_up",
+      "ok": true,
+      "detail": 25.0
+    },
+    {
+      "group": "clutch_run",
+      "name": "engaged_final_slip_zero",
+      "ok": true
+    },
+    {
+      "group": "clutch_run",
+      "name": "engaged_locks_within_window",
+      "ok": true,
+      "detail": 0.17020000000000002
+    },
+    {
+      "group": "clutch_run",
+      "name": "impulse_equals_momentum_change",
+      "ok": true,
+      "detail": [
+        1.1268087905454545,
+        1.125
+      ]
+    },
+    {
+      "group": "clutch_run",
+      "name": "output_never_overshoots_input",
+      "ok": true
+    },
+    {
+      "group": "clutch_run",
+      "name": "peak_slip_is_input_speed",
+      "ok": true,
+      "detail": 25.0
+    },
+    {
+      "group": "clutch_run",
+      "name": "slip_energy_positive",
+      "ok": true,
+      "detail": 14.089239947899781
+    },
+    {
+      "group": "clutch_run",
+      "name": "torque_direction_drives_output_up",
+      "ok": true,
+      "detail": 0.04566545454545584
+    },
+    {
+      "group": "clutch_run",
+      "name": "locked_states_report_no_slip",
+      "ok": true
+    },
+    {
+      "group": "clutch_run",
+      "name": "reverse_input_synchronises",
+      "ok": true,
+      "detail": -25.0
+    },
+    {
+      "group": "clutch_run",
+      "name": "load_drag_slows_catch_up",
+      "ok": true,
+      "detail": [
+        0.21400000000000002,
+        0.17020000000000002
+      ]
+    },
+    {
+      "group": "brake_geom",
+      "name": "torque_formula",
+      "ok": true,
+      "detail": 93.70800000000001
+    },
+    {
+      "group": "brake_geom",
+      "name": "effective_radius_inside_pads",
+      "ok": true
+    },
+    {
+      "group": "brake_geom",
+      "name": "pressure_radius_exceeds_wear_radius",
+      "ok": true
+    },
+    {
+      "group": "brake_geom",
+      "name": "two_faces_give_double_torque",
+      "ok": true
+    },
+    {
+      "group": "brake_geom",
+      "name": "pad_area_matches_arc",
+      "ok": true
+    },
+    {
+      "group": "brake_geom",
+      "name": "torque_scales_with_force",
+      "ok": true
+    },
+    {
+      "group": "brake_geom",
+      "name": "torque_scales_with_mu",
+      "ok": true
+    },
+    {
+      "group": "brake_geom",
+      "name": "wider_pad_area_reduces_pressure",
+      "ok": true
+    },
+    {
+      "group": "brake_run",
+      "name": "disc_stops",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "brake_run",
+      "name": "stop_time_matches_ideal",
+      "ok": true,
+      "detail": [
+        0.01200000000000001,
+        0.012005378409527466
+      ]
+    },
+    {
+      "group": "brake_run",
+      "name": "stopping_angle_matches_ideal",
+      "ok": true,
+      "detail": [
+        5.149817256000363,
+        0.15006723011909334
+      ]
+    },
+    {
+      "group": "brake_run",
+      "name": "speed_monotonic_while_applied",
+      "ok": true
+    },
+    {
+      "group": "brake_run",
+      "name": "no_reverse_from_pad_torque",
+      "ok": true
+    },
+    {
+      "group": "brake_run",
+      "name": "heat_matches_kinetic_energy",
+      "ok": true,
+      "detail": [
+        14.050788925247716,
+        14.0625
+      ]
+    },
+    {
+      "group": "brake_run",
+      "name": "released_leaves_speed_constant",
+      "ok": true,
+      "detail": 25.0
+    },
+    {
+      "group": "brake_run",
+      "name": "released_applies_no_torque",
+      "ok": true
+    },
+    {
+      "group": "brake_run",
+      "name": "release_after_stop_keeps_disc_still",
+      "ok": true
+    },
+    {
+      "group": "brake_run",
+      "name": "release_does_not_add_speed",
+      "ok": true
+    },
+    {
+      "group": "brake_run",
+      "name": "half_clamp_doubles_stop_time",
+      "ok": true
+    },
+    {
+      "group": "brake_run",
+      "name": "zero_clamp_gives_no_torque",
+      "ok": true
+    },
+    {
+      "group": "combined",
+      "name": "clutch_spins_shaft_up_to_input",
+      "ok": true,
+      "detail": 25.0
+    },
+    {
+      "group": "combined",
+      "name": "shaft_locks_after_engagement",
+      "ok": true
+    },
+    {
+      "group": "combined",
+      "name": "brake_stops_shaft",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "combined",
+      "name": "brake_does_not_reverse_shaft",
+      "ok": true
+    },
+    {
+      "group": "combined",
+      "name": "angle_integral_matches_run_sum",
+      "ok": true
+    },
+    {
+      "group": "combined",
+      "name": "strong_clutch_holds_against_brake",
+      "ok": true,
+      "detail": 25.0
+    },
+    {
+      "group": "combined",
+      "name": "brake_stronger_than_clutch_stalls_shaft",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "combined",
+      "name": "stalled_shaft_shows_slip",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "clutch_reject_inner_outside_outer",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "clutch_reject_zero_mu",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "clutch_reject_zero_force",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "clutch_reject_zero_plates",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "clutch_reject_hub_into_annulus",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "clutch_reject_zero_inertia",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "brake_reject_inner_outside_outer",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "brake_reject_pad_outside_disc",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "brake_reject_zero_arc",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "brake_reject_zero_inertia",
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,198 @@
+{
+  "experiment": "MechanicalClutchBrake01",
+  "asset_id": "MECH-CLB-001",
+  "branch": "learning/mechanical-clutch-brake-01",
+  "base_commit": "18bb8002c0abe9cb896d488ec6e7f6d988617656",
+  "status": "VERIFIED",
+  "evidence_level": "E2",
+  "evidence_note": "E2 covers kinematics and ideal capacity plus scene/model agreement. Real friction dynamics, thermal fade, stick-slip and clamp-force calibration are NOT verified (GAP-034).",
+  "source_files": [
+    "reusable/clutch_geometry.py",
+    "reusable/clutch_torque.py",
+    "reusable/brake_geometry.py",
+    "reusable/brake_torque.py",
+    "reusable/clutch_brake_drive.py",
+    "reusable/clutch_brake_validation.py",
+    "reusable/__init__.py",
+    "examples/minimal_example.py",
+    "validation/run_clutch_brake_tests.py",
+    "scripts/build_clutch_brake.py",
+    "scripts/check_clutch_brake.py"
+  ],
+  "geometry": {
+    "axis_convention_module": "axial along +Z",
+    "axis_convention_scene": "axial along +X",
+    "clutch_default_spec": {
+      "friction_plates": 3,
+      "friction_faces": 6,
+      "stack_members": 7,
+      "r_outer_mm": 75.0,
+      "r_inner_mm": 40.0,
+      "mu": 0.28,
+      "clamp_force_n": 2600.0,
+      "plate_thickness_mm": 3.5,
+      "plate_gap_mm": 1.2,
+      "hub_radius_mm": 24.0,
+      "drum_radius_mm": 82.0
+    },
+    "clutch_derived": {
+      "r_mean_uniform_wear_mm": 57.5,
+      "r_mean_uniform_pressure_mm": 59.275,
+      "mean_radius_spread_pct": 3.088,
+      "capacity_uniform_wear_nm": 251.16,
+      "capacity_uniform_pressure_nm": 258.915,
+      "contact_area_mm2": 12644.9,
+      "nominal_pressure_kpa": 205.62,
+      "pack_length_open_mm": 31.7,
+      "pack_length_closed_mm": 24.5,
+      "piston_travel_mm": 7.2,
+      "stack_convention": "member 0 (backing flange) anchored at 0; closing travel accumulates at the pressure plate"
+    },
+    "brake_default_spec": {
+      "disc_radius_mm": 95.0,
+      "disc_thickness_mm": 12.0,
+      "pad_r_outer_mm": 85.0,
+      "pad_r_inner_mm": 52.0,
+      "pad_arc_deg": 55.0,
+      "mu": 0.38,
+      "clamp_force_n": 1800.0,
+      "faces": 2,
+      "caliper_span_mm": 20.0
+    },
+    "brake_derived": {
+      "r_effective_wear_mm": 68.5,
+      "r_effective_pressure_mm": 69.825,
+      "mean_radius_spread_pct": 1.934,
+      "torque_wear_nm": 93.708,
+      "torque_pressure_nm": 95.52,
+      "pad_area_cm2": 21.699,
+      "pad_pressure_kpa": 829.52
+    },
+    "scene_spec_deltas": {
+      "plate_thickness_mm": 4.0,
+      "plate_gap_mm": 4.0,
+      "pad_travel_mm": 8.0,
+      "brake_clamp_force_n": 400.0,
+      "disc_inertia_kgm2": 2.5,
+      "reason": "teaching exaggeration for legibility; torque and kinematic laws unchanged"
+    }
+  },
+  "dynamics": {
+    "model": "1-DOF Coulomb slip, speed-controlled prime mover, lumped driven inertia",
+    "clutch": {
+      "inertia_kgm2": 0.045,
+      "omega_in_rad_s": 25.0,
+      "capacity_nm": 251.16,
+      "sync_time_analytic_ms": 4.479,
+      "sync_time_integrated_ms": 4.4,
+      "peak_slip_rad_s": 24.442,
+      "slip_energy_j": 14.378,
+      "slip_energy_identity": "0.5*I*dw^2 (capacity-independent)"
+    },
+    "brake": {
+      "inertia_kgm2": 0.045,
+      "omega_in_rad_s": 25.0,
+      "torque_nm": 93.708,
+      "stop_time_analytic_ms": 12.005,
+      "stop_time_integrated_ms": 12.0,
+      "stopping_angle_analytic_deg": 8.598,
+      "stopping_angle_integrated_deg": 8.584,
+      "heat_j": 14.039,
+      "kinetic_energy_j": 14.062
+    },
+    "combined_scene": {
+      "clutch_capacity_nm": 251.16,
+      "brake_torque_nm": 20.824,
+      "brake_wins_threshold_engagement": 0.082911,
+      "timeline": {
+        "0.400_s": "engagement starts ramping",
+        "0.668_s": "clutch locks, 6 rad/s",
+        "2.200_s": "brake applied; still locked because capacity >> brake torque",
+        "2.475_s": "engagement falls below 8.29 % -> brake wins, deceleration begins",
+        "3.208_s": "shaft stopped, statically held by the pads",
+        "3.350_s": "pads released, shaft stays still",
+        "3.806_s": "re-engaged and synchronised again"
+      }
+    }
+  },
+  "tests": {
+    "total": 76,
+    "pass": 76,
+    "fail": 0,
+    "groups": {
+      "clutch_geom": 13,
+      "clutch_cap": 11,
+      "clutch_run": 14,
+      "brake_geom": 8,
+      "brake_run": 12,
+      "combined": 8,
+      "guard": 10
+    },
+    "entry": "validation/run_clutch_brake_tests.py",
+    "results_txt": "validation/test_results.txt",
+    "results_json": "validation/validation_results.json"
+  },
+  "blender": {
+    "version": "4.5.10 LTS",
+    "engine": "BLENDER_WORKBENCH",
+    "resolution": [720, 720],
+    "fps": 24,
+    "frames": 108,
+    "duration_s": 4.5,
+    "readback_frames": 108,
+    "max_input_angle_error_deg": 1.5e-05,
+    "max_output_angle_error_deg": 1.2e-05,
+    "max_pressure_plate_error_mm": 1e-06,
+    "max_pad_gap_error_mm": 6e-06,
+    "locked_increment_error_deg": 0.022933,
+    "stalled_increment_error_deg": 0.0,
+    "frame_counts": {"locked": 59, "slipping": 49, "stalled": 19},
+    "pack_closing_travel_mm": 24.0,
+    "angular_tolerance_deg": 0.05,
+    "position_tolerance_mm": 0.05,
+    "readback_passed": true,
+    "blend": "blend/MechanicalClutchBrake01.blend",
+    "blend_bytes": 1163154,
+    "video": "renders/clutch_brake_01.mp4",
+    "video_bytes": 380818,
+    "contact_sheet": "renders/clutch_contact_sheet.png",
+    "contact_sheet_frames": [1, 25, 49, 63, 77, 101],
+    "stills": [
+      "renders/stills/clutch_f001.png",
+      "renders/stills/clutch_f020.png",
+      "renders/stills/clutch_f040.png",
+      "renders/stills/clutch_f062.png",
+      "renders/stills/clutch_f076.png",
+      "renders/stills/clutch_f100.png"
+    ],
+    "motion_note": "Camera static. Plate stack opens and closes by 24 mm, driven side spins up (bolt bosses on the brake disc make the rotation readable), pads clamp and the shaft decelerates to a stop, pads release leaving it still, then it re-engages."
+  },
+  "fixes_found_by_readback": [
+    "check compared absolute angles for 'locked frames': the 161.18 deg residual was the accumulated slip angle, not an error. Switched to per-frame increments (0.0229 deg after the fix).",
+    "check compared the current frame against the previous (still moving) frame for 'stalled creep': the 0.403 deg residual was the last moving step. Now only consecutive stalled frames are compared (0.0 deg).",
+    "clutch_stack_offsets centred the pack symmetrically, dragging the bolted backing flange along the axis. Member 0 is now anchored at 0.",
+    "pad release direction was inverted (pads moved into the disc). pad_up = -gap, pad_dn = +gap.",
+    "brake heat integral was 0.83 % off at dt = 0.1 ms; brake runs use dt = 10 us plus trapezoidal integration.",
+    "the clutch nudged the stalled shaft by 0.286 rad/s per step; added a static-hold branch when T_brake >= T_clutch.",
+    "plain shafts and a smooth disc gave no rotation cue; added an input-shaft key, six bolt bosses on the disc and drum lugs on the drive plates.",
+    "first camera framing made the 24 mm pack closure almost invisible; moved to (0.345, -0.315, 0.190), lens 48."
+  ],
+  "reuse": {
+    "imports_from_previous_experiments": [],
+    "conventions_inherited": [
+      "quaternion (w, x, y, z) order and twist readback via atan2(m[2][1], m[1][1]) from MechanicalUniversalJoint01 / MechanicalOldhamCoupling01",
+      "teaching-exaggeration plus explicit declaration from MechanicalOldhamCoupling01",
+      "check script importing build parameters to prevent drift from MechanicalOldhamCoupling01"
+    ],
+    "exports_for_next_stage": [
+      "ClutchSpec", "ClutchDrive", "ClutchState", "ClutchResult",
+      "clutch_disc_radii", "clutch_stack_offsets",
+      "BrakeSpec", "BrakeDrive", "BrakeState", "BrakeResult", "caliper_span_m",
+      "CombinedDrive", "DriveState", "DriveResult",
+      "validate_clutch_brake"
+    ],
+    "note": "No source file was copied and renamed. Task 5 (MechanicalDrivetrainAssembly01) is expected to import CombinedDrive as the shaft-dynamics core."
+  },
+  "limitations_ref": "validation/KNOWN_LIMITATIONS.md",
+  "gap_ref": "GAP-034"
+}

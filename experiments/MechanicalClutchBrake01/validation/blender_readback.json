@@ -1,0 +1,231 @@
+{
+  "source": "Blender 4.5.10 LTS scene re-opened, matrix_world read per frame",
+  "frames": 108,
+  "duration_s": 4.5,
+  "spec": {
+    "clutch": {
+      "friction_plates": 3,
+      "friction_faces": 6,
+      "stack_members": 7,
+      "r_outer_mm": 75.0,
+      "r_inner_mm": 40.0,
+      "r_mean_uniform_wear_mm": 57.5,
+      "r_mean_uniform_pressure_mm": 59.275,
+      "mean_radius_spread_pct": 3.088,
+      "mu": 0.28,
+      "clamp_force_n": 2600.0,
+      "capacity_uniform_wear_nm": 251.16,
+      "capacity_uniform_pressure_nm": 258.915,
+      "contact_pressure_kpa": 205.62,
+      "piston_travel_mm": 24.0
+    },
+    "brake": {
+      "disc_radius_mm": 95.0,
+      "pad_r_outer_mm": 85.0,
+      "pad_r_inner_mm": 52.0,
+      "pad_arc_deg": 55.0,
+      "faces": 2,
+      "mu": 0.38,
+      "clamp_force_n": 400.0,
+      "r_effective_wear_mm": 68.5,
+      "r_effective_pressure_mm": 69.825,
+      "mean_radius_spread_pct": 1.934,
+      "torque_wear_nm": 20.824,
+      "torque_pressure_nm": 21.227,
+      "pad_area_cm2": 21.699,
+      "pad_pressure_kpa": 184.34
+    },
+    "inertia_kgm2": 2.5,
+    "omega_in_rad_s": 6.0
+  },
+  "max_errors": {
+    "input_angle_deg": 1.5e-05,
+    "output_angle_deg": 1.2e-05,
+    "pressure_plate_mm": 1e-06,
+    "pad_gap_mm": 6e-06,
+    "locked_increment_deg": 0.022933,
+    "stalled_increment_deg": 0.0
+  },
+  "counts": {
+    "locked_frames": 59,
+    "slipping_frames": 49,
+    "stalled_frames": 19,
+    "locked_pairs": 57,
+    "stalled_pairs": 17
+  },
+  "checks": [
+    {
+      "name": "blender_input_angle_tracks_model",
+      "pass": true,
+      "value": 1.5e-05
+    },
+    {
+      "name": "blender_output_angle_tracks_model",
+      "pass": true,
+      "value": 1.2e-05
+    },
+    {
+      "name": "blender_pressure_plate_closes",
+      "pass": true,
+      "value": 1e-06
+    },
+    {
+      "name": "blender_pad_gap_follows_brake_state",
+      "pass": true,
+      "value": 6e-06
+    },
+    {
+      "name": "blender_locked_frames_turn_together",
+      "pass": true,
+      "value": 0.022933
+    },
+    {
+      "name": "blender_stalled_frames_hold_still",
+      "pass": true,
+      "value": 0.0
+    },
+    {
+      "name": "blender_has_slip_frames",
+      "pass": true,
+      "value": 49
+    },
+    {
+      "name": "pack_closes_by_designed_travel",
+      "pass": true,
+      "value": 24.0
+    }
+  ],
+  "all_pass": true,
+  "samples": [
+    {
+      "frame": 1,
+      "t": 0.0,
+      "input_deg": 0.0,
+      "output_deg": 0.0,
+      "model_output_deg": 0.0,
+      "omega_out_rad_s": 0.0,
+      "slip_rad_s": 6.0,
+      "engagement": 0.0,
+      "braking": false,
+      "pressure_plate_x_mm": 18.0,
+      "pad_gap_mm": 8.0
+    },
+    {
+      "frame": 13,
+      "t": 0.5,
+      "input_deg": 171.887,
+      "output_deg": 1.604,
+      "model_output_deg": 1.604,
+      "omega_out_rad_s": 0.83804,
+      "slip_rad_s": 5.16196,
+      "engagement": 0.1667,
+      "braking": false,
+      "pressure_plate_x_mm": 14.0,
+      "pad_gap_mm": 8.0
+    },
+    {
+      "frame": 25,
+      "t": 1.0,
+      "input_deg": -16.225,
+      "output_deg": 144.945,
+      "model_output_deg": 144.945,
+      "omega_out_rad_s": 6.0,
+      "slip_rad_s": 0.0,
+      "engagement": 1.0,
+      "braking": false,
+      "pressure_plate_x_mm": -6.0,
+      "pad_gap_mm": 8.0
+    },
+    {
+      "frame": 37,
+      "t": 1.5,
+      "input_deg": 155.662,
+      "output_deg": -43.168,
+      "model_output_deg": 316.832,
+      "omega_out_rad_s": 6.0,
+      "slip_rad_s": 0.0,
+      "engagement": 1.0,
+      "braking": false,
+      "pressure_plate_x_mm": -6.0,
+      "pad_gap_mm": 8.0
+    },
+    {
+      "frame": 49,
+      "t": 2.0,
+      "input_deg": -32.451,
+      "output_deg": 128.72,
+      "model_output_deg": 488.72,
+      "omega_out_rad_s": 6.0,
+      "slip_rad_s": 0.0,
+      "engagement": 1.0,
+      "braking": false,
+      "pressure_plate_x_mm": -6.0,
+      "pad_gap_mm": 8.0
+    },
+    {
+      "frame": 61,
+      "t": 2.5,
+      "input_deg": 139.437,
+      "output_deg": -59.443,
+      "model_output_deg": 660.557,
+      "omega_out_rad_s": 5.89599,
+      "slip_rad_s": 0.10401,
+      "engagement": 0.0,
+      "braking": true,
+      "pressure_plate_x_mm": 18.0,
+      "pad_gap_mm": -0.0
+    },
+    {
+      "frame": 73,
+      "t": 3.0,
+      "input_deg": -48.676,
+      "output_deg": 49.797,
+      "model_output_deg": 769.797,
+      "omega_out_rad_s": 1.73119,
+      "slip_rad_s": 4.26881,
+      "engagement": 0.0,
+      "braking": true,
+      "pressure_plate_x_mm": 18.0,
+      "pad_gap_mm": -0.0
+    },
+    {
+      "frame": 85,
+      "t": 3.5,
+      "input_deg": 123.211,
+      "output_deg": 60.099,
+      "model_output_deg": 780.099,
+      "omega_out_rad_s": 0.0,
+      "slip_rad_s": 6.0,
+      "engagement": 0.0,
+      "braking": false,
+      "pressure_plate_x_mm": 18.0,
+      "pad_gap_mm": 8.0
+    },
+    {
+      "frame": 97,
+      "t": 4.0,
+      "input_deg": -64.901,
+      "output_deg": 156.09,
+      "model_output_deg": 876.09,
+      "omega_out_rad_s": 6.0,
+      "slip_rad_s": 0.0,
+      "engagement": 0.8182,
+      "braking": false,
+      "pressure_plate_x_mm": -1.636,
+      "pad_gap_mm": 8.0
+    },
+    {
+      "frame": 108,
+      "t": 4.4583,
+      "input_deg": 92.662,
+      "output_deg": -46.358,
+      "model_output_deg": 1033.642,
+      "omega_out_rad_s": 6.0,
+      "slip_rad_s": 0.0,
+      "engagement": 1.0,
+      "braking": false,
+      "pressure_plate_x_mm": -6.0,
+      "pad_gap_mm": 8.0
+    }
+  ]
+}

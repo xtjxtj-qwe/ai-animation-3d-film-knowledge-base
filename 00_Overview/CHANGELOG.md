@@ -17,6 +17,24 @@
 
 ---
 
+## 2026-12-14（MechanicalClutchBrake01 · 多片摩擦离合器与盘式制动器）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-CLB-001`；复用约定来自 `MECH-UJ-001` / `MECH-OLH-001`；下游 `MechanicalDrivetrainAssembly01`（第五阶段任务 5）
+- 知识来源：本轮 `MechanicalClutchBrake01` 的 z 派生与两种平均半径推导、76 项测试、108 帧样片与逐帧回读、场景转矩竞争时间线
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/clutch_geometry.py`、`clutch_torque.py`、`brake_geometry.py`、`brake_torque.py`、`clutch_brake_drive.py`、`clutch_brake_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_clutch_brake_tests.py`、`test_results.txt`、`validation_results.json`、`blender_motion.json`、`blender_readback.json`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`。
+  - 新增 `scripts/build_clutch_brake.py`、`scripts/check_clutch_brake.py`、`blend/MechanicalClutchBrake01.blend`、720×720 / 24 fps / 108 帧 / 4.500 s MP4、6 帧接触表与 6 张静帧。
+  - 更新 `00_Overview/INDEX.md` 第 27 节、本 CHANGELOG、`GAPS.md`（新增 GAP-034）。
+- 验证方式：`76 PASS, 0 FAIL`；Blender 108 帧回读 8 项全 PASS（输入角 `1.5e-5°`、输出角 `1.2e-5°`、压力盘 `1e-6 mm`、摩擦块间隙 `6e-6 mm`、同步帧角增量差 `0.0229°/帧`、静止帧角增量 `0.0°`、打滑 49 帧、片包关闭 24.0 mm）；解析-积分对照：接合 4.48 vs 4.40 ms、制动 12.01 vs 12.00 ms、转角 8.598° vs 8.584°、热量 14.039 J vs 动能 14.062 J
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（理想容量 + 教学级 1-DOF；无摩擦动力学、热衰退、粘滑、压力建立、磨损与夹紧力标定）
+- 分支：`learning/mechanical-clutch-brake-01`；基线 `18bb8002c0abe9cb896d488ec6e7f6d988617656`
+- 本轮修掉的问题：回读用绝对角判"同步"（161.18° 假误差）与用帧差判"静止"（0.403° 假爬行）→ 改增量口径；片堆对称居中拖走固定背板 → 成员 0 锚定；摩擦块释放方向写反；制动热量积分 0.83% 偏差 → 制动 `dt=10 μs` + 梯形积分；静止后离合器每步推轴 0.286 rad/s → 加静态保持分支；光轴/光盘无可读特征 → 加输入轴径向键与制动盘 6 个螺栓凸台；首版相机使 24 mm 压缩几乎不可见 → 相机 `(0.345, −0.315, 0.190)` / lens 48
+
+---
+
 ## 2026-12-14（MechanicalOldhamCoupling01 · Oldham 十字滑块联轴器）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-OLH-001`；复用约定来自 `MECH-UJ-001`；下游 `MechanicalDrivetrainAssembly01`

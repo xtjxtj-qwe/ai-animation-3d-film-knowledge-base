@@ -1,0 +1,97 @@
+[PASS] [clutch_geom] faces_are_twice_plates  -> 6
+[PASS] [clutch_geom] faces_override_respected
+[PASS] [clutch_geom] wear_radius_inside_annulus
+[PASS] [clutch_geom] pressure_radius_inside_annulus
+[PASS] [clutch_geom] pressure_radius_exceeds_wear_radius  -> 0.03087586641461848
+[PASS] [clutch_geom] thin_ring_hypotheses_converge  -> 6.0871682493468526e-05
+[PASS] [clutch_geom] push_to_limit_pressure_radius
+[PASS] [clutch_geom] stack_members_is_faces_plus_one  -> 7
+[PASS] [clutch_geom] piston_travel_is_gap_times_interfaces  -> 0.0072
+[PASS] [clutch_geom] open_stack_longer_than_closed
+[PASS] [clutch_geom] stack_offsets_monotonic
+[PASS] [clutch_geom] stack_offsets_shrink_when_closing
+[PASS] [clutch_geom] contact_area_matches_annulus
+[PASS] [clutch_cap] capacity_formula  -> 251.15999999999997
+[PASS] [clutch_cap] capacity_uniform_pressure_larger
+[PASS] [clutch_cap] capacity_scales_with_mu
+[PASS] [clutch_cap] capacity_scales_with_force
+[PASS] [clutch_cap] capacity_scales_with_radius
+[PASS] [clutch_cap] capacity_slope_mu
+[PASS] [clutch_cap] capacity_slope_force
+[PASS] [clutch_cap] capacity_slope_r_outer
+[PASS] [clutch_cap] engagement_zero_gives_zero_capacity
+[PASS] [clutch_cap] capacity_linear_in_engagement
+[PASS] [clutch_cap] zero_mu_gives_zero_capacity
+[PASS] [clutch_run] separated_output_stays_still  -> 0.0
+[PASS] [clutch_run] separated_slip_equals_input
+[PASS] [clutch_run] separated_torque_zero
+[PASS] [clutch_run] engaged_output_catches_up  -> 25.0
+[PASS] [clutch_run] engaged_final_slip_zero
+[PASS] [clutch_run] engaged_locks_within_window  -> 0.17020000000000002
+[PASS] [clutch_run] impulse_equals_momentum_change  -> (1.1268087905454545, 1.125)
+[PASS] [clutch_run] output_never_overshoots_input
+[PASS] [clutch_run] peak_slip_is_input_speed  -> 25.0
+[PASS] [clutch_run] slip_energy_positive  -> 14.089239947899781
+[PASS] [clutch_run] torque_direction_drives_output_up  -> 0.04566545454545584
+[PASS] [clutch_run] locked_states_report_no_slip
+[PASS] [clutch_run] reverse_input_synchronises  -> -25.0
+[PASS] [clutch_run] load_drag_slows_catch_up  -> (0.21400000000000002, 0.17020000000000002)
+[PASS] [brake_geom] torque_formula  -> 93.70800000000001
+[PASS] [brake_geom] effective_radius_inside_pads
+[PASS] [brake_geom] pressure_radius_exceeds_wear_radius
+[PASS] [brake_geom] two_faces_give_double_torque
+[PASS] [brake_geom] pad_area_matches_arc
+[PASS] [brake_geom] torque_scales_with_force
+[PASS] [brake_geom] torque_scales_with_mu
+[PASS] [brake_geom] wider_pad_area_reduces_pressure
+[PASS] [brake_run] disc_stops  -> 0.0
+[PASS] [brake_run] stop_time_matches_ideal  -> (0.01200000000000001, 0.012005378409527466)
+[PASS] [brake_run] stopping_angle_matches_ideal  -> (5.149817256000363, 0.15006723011909334)
+[PASS] [brake_run] speed_monotonic_while_applied
+[PASS] [brake_run] no_reverse_from_pad_torque
+[PASS] [brake_run] heat_matches_kinetic_energy  -> (14.050788925247716, 14.0625)
+[PASS] [brake_run] released_leaves_speed_constant  -> 25.0
+[PASS] [brake_run] released_applies_no_torque
+[PASS] [brake_run] release_after_stop_keeps_disc_still
+[PASS] [brake_run] release_does_not_add_speed
+[PASS] [brake_run] half_clamp_doubles_stop_time
+[PASS] [brake_run] zero_clamp_gives_no_torque
+[PASS] [combined] clutch_spins_shaft_up_to_input  -> 25.0
+[PASS] [combined] shaft_locks_after_engagement
+[PASS] [combined] brake_stops_shaft  -> 0.0
+[PASS] [combined] brake_does_not_reverse_shaft
+[PASS] [combined] angle_integral_matches_run_sum
+[PASS] [combined] strong_clutch_holds_against_brake  -> 25.0
+[PASS] [combined] brake_stronger_than_clutch_stalls_shaft  -> 0.0
+[PASS] [combined] stalled_shaft_shows_slip
+[PASS] [guard] clutch_reject_inner_outside_outer
+[PASS] [guard] clutch_reject_zero_mu
+[PASS] [guard] clutch_reject_zero_force
+[PASS] [guard] clutch_reject_zero_plates
+[PASS] [guard] clutch_reject_hub_into_annulus
+[PASS] [guard] clutch_reject_zero_inertia
+[PASS] [guard] brake_reject_inner_outside_outer
+[PASS] [guard] brake_reject_pad_outside_disc
+[PASS] [guard] brake_reject_zero_arc
+[PASS] [guard] brake_reject_zero_inertia
+
+SUMMARY: 76 PASS, 0 FAIL
+
+[PASS] blender_input_angle_tracks_model  (1.5e-05)
+[PASS] blender_output_angle_tracks_model  (1.2e-05)
+[PASS] blender_pressure_plate_closes  (1e-06)
+[PASS] blender_pad_gap_follows_brake_state  (6e-06)
+[PASS] blender_locked_frames_turn_together  (0.022933)
+[PASS] blender_stalled_frames_hold_still  (0.0)
+[PASS] blender_has_slip_frames  (49)
+[PASS] pack_closes_by_designed_travel  (24.0)
+
+input_angle_deg = 1.5e-05
+output_angle_deg = 1.2e-05
+pressure_plate_mm = 1e-06
+pad_gap_mm = 6e-06
+locked_increment_deg = 0.022933
+stalled_increment_deg = 0.0
+locked=59 slipping=49 stalled=19
+
+BLENDER_READBACK_ALL_PASS
