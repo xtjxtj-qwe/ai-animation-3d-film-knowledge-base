@@ -17,6 +17,26 @@
 
 ---
 
+## 2026-12-14（MechanicalSceneAutoAssembly01 · 机械场景自动构建与多机构组合）
+- 变更类型：新增（阶段框架 / 资产注册 / 场景规划 / 适配运行时 / 综合案例；第六阶段收口；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-SAA-001`（场景自动构建系统）与综合案例 `MECH-SAA-CASE-001`（间歇送料 + 夹紧）；上游复用 `MECH-GPR-001`、`MECH-GNV-001`、`MECH-CAM-001`、`MECH-TGL-001`；新增知识资产 `MECH-SAA-K1`～`K4`
+- 知识来源：本轮 `MechanicalSceneAutoAssembly01` 的三层框架推导、24 条资产注册表、55 项测试、192 帧逐帧回读、8 s 样片、13 条实测排错记录
+- 变更内容：
+  - 新增 `reusable/asset_registry.py`、`asset_discovery.py`、`asset_registry.json`、`asset_manifest.schema.json`：扫描 `experiments/` 生成 24 条资产（VERIFIED 6 / DERIVED 15 / APPROXIMATION 1 / UNVERIFIED 2），fingerprint `0e5a77360f11c49c`，支持按功能、中英文、输入输出、等级检索，重复扫描确定性一致。
+  - 新增 `reusable/scene_spec.schema.json`、`scene_planner.py`、`scene_validator.py`、`schema_check.py`：需求 → 能力 → 资产 → 组合 → 连线 → 时间轴 → 预期运动 → 验证项 → GAP；三级校验 SPEC-/PLAN-/RUN-。
+  - 新增 `reusable/module_adapter.py`、`assembly_graph.py`、`motion_runtime.py`、`scene_controller.py`、`coordinate_system.py`：5 个 adapter（只 import 原模块）、端口图拓扑求值、统一时间基逐帧位姿、播放/暂停/继续/重置/定位。
+  - 新增 `scenes/intermittent_feeding_machine.json`：综合案例唯一输入（5 条需求 / 8 s / 24 fps / 3 s 周期）。
+  - 新增 `scripts/build_scene.py`、`scripts/check_scene.py`：Blender 建场（只写关键帧、不含运动公式）+ 重开 `.blend` 逐帧回读对账。
+  - 新增 `validation/run_scene_tests.py` 与 A–E 五组共 55 项测试；`validation/` 下 7 份数据与 2 份报告（VALIDATION_REPORT、KNOWN_LIMITATIONS）。
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `00_Overview/SCENE_AUTO_ASSEMBLY_GUIDE.md`；`INDEX.md` 追加第 29 节；`GAPS.md` 新增 GAP-036～GAP-040。
+  - 交付：`blend/MechanicalSceneAutoAssembly01.blend`（192 帧）、`renders/MechanicalSceneAutoAssembly01_8s.mp4`（1280×720 / 8 s / 24 fps / 画中画特写）、`renders/contact_sheet.png`、`main_0001..0192.png`、`detail_0001..0192.png`。
+- 验证方式：自动测试 55 项（PASS 54 / FAIL 0 / KNOWN 1）+ Blender 逐帧回读 192 帧 × 16 对象（位置 0.001 mm、姿态 0.000°）；样片人工检视（分度/推料/夹紧可辨）
+- 适用技术版本：Blender 4.5.10 LTS（Workbench）、Python 3.13.16、ffmpeg 9.1；不依赖第三方 Python 包
+- 实际项目验证：否（教学实验；分支 `learning/scene-auto-assembly-01` 未合并 main）
+
+---
+
 ## 2026-12-14（MechanicalDrivetrainAssembly01 · 完整轴系动力传动组合）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；第五阶段收口；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-DRV-001`；复用 `MECH-UJ-001`（`UJSpec`/`UniversalJoint`/`build_fork`/`build_cross`/`build_tube`/`cross_trunnion_axes`）、`MECH-OLH-001`（`OldhamSpec`/`OldhamCoupling`/`mesh_box`/`mesh_cylinder`）、`MECH-CLB-001`（`ClutchSpec`/`BrakeSpec`/`CombinedDrive`/`clutch_stack_offsets`）

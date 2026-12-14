@@ -1,0 +1,139 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "asset_manifest.schema.json",
+  "title": "Mechanical asset registry (Stage 06)",
+  "description": "What a scene planner is allowed to read about one mechanical asset. Produced by asset_discovery.py, consumed by scene_planner.py. Only 'evidence' may raise verification_level; 'declared_status' is a human claim kept for traceability.",
+  "type": "object",
+  "required": ["version", "asset_count", "assets"],
+  "properties": {
+    "version": { "type": "string" },
+    "repo_root": { "type": "string" },
+    "scanned_at": { "type": "string", "description": "Empty for a deterministic scan; a non-empty value would make two scans differ." },
+    "fingerprint": { "type": "string", "pattern": "^[0-9a-f]{16}$" },
+    "asset_count": { "type": "integer", "minimum": 1 },
+    "capability_vocabulary": { "type": "object" },
+    "assets": {
+      "type": "array",
+      "minItems": 1,
+      "items": { "$ref": "#/definitions/asset" }
+    },
+    "skipped": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["experiment", "reason"],
+        "properties": {
+          "experiment": { "type": "string" },
+          "reason": { "type": "string" },
+          "has_blend": { "type": "boolean" }
+        }
+      }
+    }
+  },
+  "definitions": {
+    "port": {
+      "type": "object",
+      "required": ["name", "kind", "unit"],
+      "properties": {
+        "name": { "type": "string" },
+        "kind": {
+          "type": "string",
+          "enum": ["rotation", "rotation_intermittent", "linear", "ratio", "state", "point2d", "torque", "time", "none"]
+        },
+        "unit": { "type": "string" },
+        "note": { "type": "string" }
+      }
+    },
+    "evidence": {
+      "type": "object",
+      "required": ["module_importable", "tests_pass", "tests_fail", "blend_file", "blender_readback"],
+      "properties": {
+        "module_importable": { "type": "boolean" },
+        "module_files": { "type": "array", "items": { "type": "string" } },
+        "min_example": { "type": "boolean" },
+        "tests_pass": { "type": "boolean", "description": "True only when an automated suite ran with zero failures and at least one pass" },
+        "tests_fail": { "type": "integer", "minimum": 0 },
+        "blend_file": { "type": "boolean" },
+        "blender_readback": { "type": "boolean", "description": "transform readback JSON exists; required for VERIFIED" },
+        "blender_motion": { "type": "boolean" },
+        "tests": {
+          "type": "object",
+          "properties": {
+            "pass": { "type": "integer" },
+            "fail": { "type": "integer" },
+            "files": { "type": "array", "items": { "type": "string" } },
+            "ran": { "type": "boolean" },
+            "ok": { "type": "boolean" }
+          }
+        }
+      }
+    },
+    "asset": {
+      "type": "object",
+      "required": [
+        "asset_id", "name", "name_en", "category", "capabilities", "inputs", "outputs",
+        "module_entry", "dependencies", "verification_level", "limitations", "source_path",
+        "keywords", "executable", "evidence"
+      ],
+      "properties": {
+        "asset_id": { "type": "string", "pattern": "^[A-Z][A-Z0-9-]+$" },
+        "name": { "type": "string" },
+        "name_en": { "type": "string" },
+        "category": {
+          "type": "string",
+          "enum": ["mechanism", "assembly", "interface", "mechanism_legacy", "unclassified"]
+        },
+        "role": { "type": "string" },
+        "capabilities": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Must come from capability_vocabulary; empty means UNKNOWN capability, not 'none'"
+        },
+        "inputs": { "type": "array", "items": { "$ref": "#/definitions/port" } },
+        "outputs": { "type": "array", "items": { "$ref": "#/definitions/port" } },
+        "module_entry": { "type": ["string", "null"] },
+        "module_entry_mode": { "type": "string", "enum": ["package", "file"] },
+        "module_symbols": { "type": "array", "items": { "type": "string" } },
+        "adapter": { "type": ["string", "null"], "description": "Stage 06 adapter id; null means 'registered but not adapted yet'" },
+        "dependencies": { "type": "array", "items": { "type": "string" } },
+        "verification_level": {
+          "type": "string",
+          "enum": ["VERIFIED", "DERIVED", "APPROXIMATION", "UNVERIFIED", "UNKNOWN"]
+        },
+        "declared_status": { "type": "string", "description": "Status written in the experiment README; informational only" },
+        "limitations": { "type": "array", "items": { "type": "string" } },
+        "source_path": { "type": "string", "description": "experiments/<source_path>" },
+        "keywords": { "type": "array", "items": { "type": "string" } },
+        "parameters": { "type": "object" },
+        "geometry_recipe": { "type": ["string", "null"] },
+        "executable": { "type": "boolean" },
+        "evidence": { "$ref": "#/definitions/evidence" },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      },
+      "allOf": [
+        {
+          "if": { "properties": { "verification_level": { "const": "VERIFIED" } } },
+          "then": {
+            "properties": {
+              "executable": { "const": true },
+              "evidence": {
+                "properties": {
+                  "blender_readback": { "const": true },
+                  "tests_pass": { "const": true }
+                }
+              }
+            }
+          }
+        },
+        {
+          "if": { "properties": { "executable": { "const": false } } },
+          "then": {
+            "properties": {
+              "verification_level": { "enum": ["UNVERIFIED", "UNKNOWN", "APPROXIMATION"] }
+            }
+          }
+        }
+      ]
+    }
+  }
+}

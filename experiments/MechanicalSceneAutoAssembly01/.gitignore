@@ -1,0 +1,12 @@
+# 逐帧渲染原始 PNG（384 张 / 249 MB）不进版本库：
+#   重新生成：blender -b -P scripts/build_scene.py -- --render --detail
+#   已提交的成片：renders/MechanicalSceneAutoAssembly01_8s.mp4 + renders/contact_sheet.png
+renders/main_*.png
+renders/detail_*.png
+
+# Blender 自动备份
+*.blend1
+
+# Python
+__pycache__/
+*.pyc

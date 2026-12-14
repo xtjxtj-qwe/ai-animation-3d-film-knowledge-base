@@ -1,0 +1,929 @@
+{
+  "generated_by": "validation/run_scene_tests.py",
+  "repo_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "registry_file": "reusable\\asset_registry.json",
+  "fingerprint": "0e5a77360f11c49c",
+  "summary": {
+    "asset_count": 24,
+    "executable": 21,
+    "by_level": {
+      "APPROXIMATION": 1,
+      "DERIVED": 15,
+      "UNVERIFIED": 2,
+      "VERIFIED": 6
+    },
+    "by_category": {
+      "assembly": 2,
+      "interface": 1,
+      "mechanism": 19,
+      "mechanism_legacy": 2
+    },
+    "capabilities_covered": [
+      "angle_transmission",
+      "braking",
+      "clamping",
+      "clamping_lock",
+      "constant_velocity_joint",
+      "fixed_ratio_belt",
+      "fixed_ratio_chain",
+      "intermittent_indexing",
+      "linear_advance",
+      "linear_push",
+      "parallel_offset_coupling",
+      "phase_scheduling",
+      "quick_return",
+      "rotation_reduction",
+      "rotation_reversal",
+      "rotation_to_translation",
+      "self_locking",
+      "torque_interruption",
+      "torque_split",
+      "unidirectional_indexing",
+      "workpiece_transfer"
+    ]
+  },
+  "discovery": {
+    "repo_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+    "fingerprint": "0e5a77360f11c49c",
+    "asset_count": 24,
+    "assets": [
+      {
+        "asset_id": "INTF-TRN-001",
+        "experiment": "MechanicalTransmissionAPI",
+        "category": "interface",
+        "role": "guard",
+        "capabilities": [],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": false,
+        "adapter": null,
+        "evidence": {
+          "module_importable": false,
+          "tests": {
+            "pass": 44,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": false,
+          "blend_file": false,
+          "blender_readback": false,
+          "blender_motion": false
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-BLT-001",
+        "experiment": "MechanicalBeltDrive01",
+        "category": "mechanism",
+        "role": "reducer",
+        "capabilities": [
+          "fixed_ratio_belt",
+          "rotation_reduction"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 132,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": false
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-BVL-001",
+        "experiment": "MechanicalBevelGear01",
+        "category": "mechanism",
+        "role": "angle_transmission",
+        "capabilities": [
+          "angle_transmission",
+          "rotation_reduction"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 108,
+            "fail": 0,
+            "files": [
+              "bevel_test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-CAM-001",
+        "experiment": "MechanicalCamFollower01",
+        "category": "mechanism",
+        "role": "cam",
+        "capabilities": [
+          "rotation_to_translation",
+          "linear_push"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": "cam_follower",
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 16,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": false
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-CHN-001",
+        "experiment": "MechanicalChainDrive01",
+        "category": "mechanism",
+        "role": "reducer",
+        "capabilities": [
+          "fixed_ratio_chain",
+          "rotation_reduction"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 170,
+            "fail": 0,
+            "files": [
+              "polygon_test_results.txt",
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-CLB-001",
+        "experiment": "MechanicalClutchBrake01",
+        "category": "mechanism",
+        "role": "torque_control",
+        "capabilities": [
+          "torque_interruption",
+          "braking"
+        ],
+        "verification_level": "VERIFIED",
+        "declared_status": "VERIFIED",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 152,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": true,
+          "blender_motion": true
+        },
+        "notes": [
+          "README 声明 VERIFIED；证据等级 VERIFIED"
+        ]
+      },
+      {
+        "asset_id": "MECH-DIF-001",
+        "experiment": "MechanicalDifferential01",
+        "category": "mechanism",
+        "role": "splitter",
+        "capabilities": [
+          "torque_split"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 157,
+            "fail": 0,
+            "files": [
+              "differential_test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-DRV-001",
+        "experiment": "MechanicalDrivetrainAssembly01",
+        "category": "assembly",
+        "role": "reference_assembly",
+        "capabilities": [
+          "phase_scheduling",
+          "angle_transmission",
+          "parallel_offset_coupling",
+          "torque_interruption",
+          "braking"
+        ],
+        "verification_level": "VERIFIED",
+        "declared_status": "VERIFIED",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 170,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": true,
+          "blender_motion": true
+        },
+        "notes": [
+          "README 声明 VERIFIED；证据等级 VERIFIED"
+        ]
+      },
+      {
+        "asset_id": "MECH-DUJ-001",
+        "experiment": "MechanicalDoubleUniversalJoint01",
+        "category": "mechanism",
+        "role": "coupling",
+        "capabilities": [
+          "constant_velocity_joint",
+          "angle_transmission"
+        ],
+        "verification_level": "VERIFIED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 104,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": true,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-FBR-001",
+        "experiment": "MechanicalFourBar01",
+        "category": "mechanism_legacy",
+        "role": "linkage",
+        "capabilities": [],
+        "verification_level": "UNVERIFIED",
+        "declared_status": "UNKNOWN",
+        "executable": false,
+        "adapter": null,
+        "evidence": {
+          "module_importable": false,
+          "tests": {
+            "pass": 0,
+            "fail": 0,
+            "files": []
+          },
+          "min_example": false,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": false
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-GNV-001",
+        "experiment": "MechanicalGenevaDrive01",
+        "category": "mechanism",
+        "role": "indexer",
+        "capabilities": [
+          "intermittent_indexing"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": "geneva",
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 100,
+            "fail": 0,
+            "files": [
+              "geneva_test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-GPR-001",
+        "experiment": "MechanicalGearPair01",
+        "category": "mechanism",
+        "role": "reducer",
+        "capabilities": [
+          "rotation_reduction",
+          "rotation_reversal"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": "gear_pair",
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 42,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-HGP-001",
+        "experiment": "MechanicalHingePiston01",
+        "category": "mechanism_legacy",
+        "role": "actuator",
+        "capabilities": [],
+        "verification_level": "UNVERIFIED",
+        "declared_status": "UNKNOWN",
+        "executable": false,
+        "adapter": null,
+        "evidence": {
+          "module_importable": false,
+          "tests": {
+            "pass": 0,
+            "fail": 0,
+            "files": []
+          },
+          "min_example": false,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": false
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-IDX-001",
+        "experiment": "MechanicalIndexingAssembly01",
+        "category": "assembly",
+        "role": "reference_assembly",
+        "capabilities": [
+          "phase_scheduling",
+          "workpiece_transfer",
+          "intermittent_indexing",
+          "linear_push"
+        ],
+        "verification_level": "VERIFIED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 44,
+            "fail": 0,
+            "files": [
+              "indexing_assembly_test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": true,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-OLH-001",
+        "experiment": "MechanicalOldhamCoupling01",
+        "category": "mechanism",
+        "role": "coupling",
+        "capabilities": [
+          "parallel_offset_coupling"
+        ],
+        "verification_level": "VERIFIED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 96,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": true,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-PLG-001",
+        "experiment": "MechanicalPlanetaryGear01",
+        "category": "mechanism",
+        "role": "reducer",
+        "capabilities": [
+          "rotation_reduction"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 68,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-RAT-001",
+        "experiment": "MechanicalRatchetPawl01",
+        "category": "mechanism",
+        "role": "indexer",
+        "capabilities": [
+          "unidirectional_indexing"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 83,
+            "fail": 0,
+            "files": [
+              "ratchet_test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-RKP-001",
+        "experiment": "MechanicalRackPinion01",
+        "category": "mechanism",
+        "role": "linear_drive",
+        "capabilities": [
+          "rotation_to_translation"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 46,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-SCR-001",
+        "experiment": "MechanicalScrewDrive01",
+        "category": "mechanism",
+        "role": "linear_drive",
+        "capabilities": [
+          "linear_advance",
+          "self_locking"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 97,
+            "fail": 0,
+            "files": [
+              "screw_test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-SLC-001",
+        "experiment": "MechanicalSliderCrank01",
+        "category": "mechanism",
+        "role": "pusher_alt",
+        "capabilities": [
+          "rotation_to_translation",
+          "linear_push"
+        ],
+        "verification_level": "APPROXIMATION",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": "slider_crank",
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 0,
+            "fail": 0,
+            "files": []
+          },
+          "min_example": false,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": false
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-TGL-001",
+        "experiment": "MechanicalToggleLinkage01",
+        "category": "mechanism",
+        "role": "clamp",
+        "capabilities": [
+          "clamping",
+          "clamping_lock"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": "toggle",
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 69,
+            "fail": 0,
+            "files": [
+              "toggle_test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-UJ-001",
+        "experiment": "MechanicalUniversalJoint01",
+        "category": "mechanism",
+        "role": "coupling",
+        "capabilities": [
+          "angle_transmission"
+        ],
+        "verification_level": "VERIFIED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 100,
+            "fail": 0,
+            "files": [
+              "test_results.txt",
+              "test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": true,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-WQR-001",
+        "experiment": "MechanicalWhitworthQuickReturn01",
+        "category": "mechanism",
+        "role": "pusher_alt",
+        "capabilities": [
+          "quick_return",
+          "rotation_to_translation"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 70,
+            "fail": 0,
+            "files": [
+              "whitworth_test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      },
+      {
+        "asset_id": "MECH-WRM-001",
+        "experiment": "MechanicalWormGear01",
+        "category": "mechanism",
+        "role": "reducer",
+        "capabilities": [
+          "rotation_reduction",
+          "self_locking"
+        ],
+        "verification_level": "DERIVED",
+        "declared_status": "UNKNOWN",
+        "executable": true,
+        "adapter": null,
+        "evidence": {
+          "module_importable": true,
+          "tests": {
+            "pass": 88,
+            "fail": 0,
+            "files": [
+              "worm_test_results.txt"
+            ]
+          },
+          "min_example": true,
+          "blend_file": true,
+          "blender_readback": false,
+          "blender_motion": true
+        },
+        "notes": []
+      }
+    ],
+    "skipped": [
+      {
+        "experiment": "CinematicAirlock01",
+        "reason": "no reusable module (documentation / render only)",
+        "has_blend": true
+      },
+      {
+        "experiment": "MechanicalMotion01",
+        "reason": "no reusable module (documentation / render only)",
+        "has_blend": true
+      },
+      {
+        "experiment": "MechanicalSceneAutoAssembly01",
+        "reason": "stage-06 tooling (registry / planner / runtime), not a mechanism asset",
+        "has_blend": true
+      }
+    ]
+  },
+  "search_probes": {
+    "geneva": [
+      "MECH-GNV-001"
+    ],
+    "分度": [
+      "MECH-GNV-001"
+    ],
+    "linear_output": [
+      "MECH-IDX-001",
+      "MECH-CAM-001",
+      "MECH-RKP-001",
+      "MECH-SCR-001",
+      "MECH-TGL-001",
+      "MECH-WQR-001",
+      "MECH-SLC-001"
+    ],
+    "verified_only": [
+      "MECH-CLB-001",
+      "MECH-DRV-001",
+      "MECH-DUJ-001",
+      "MECH-IDX-001",
+      "MECH-OLH-001",
+      "MECH-UJ-001"
+    ]
+  },
+  "checks": [
+    {
+      "group": "A",
+      "id": "A01",
+      "name": "注册表可加载且结构合法",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "24 条资产，ok=True，errors=0，warnings=16",
+      "data": {
+        "errors": [],
+        "warnings": [
+          "MECH-BLT-001: executable without adapter binding",
+          "MECH-BVL-001: executable without adapter binding",
+          "MECH-CHN-001: executable without adapter binding",
+          "MECH-CLB-001: executable without adapter binding",
+          "MECH-DIF-001: executable without adapter binding",
+          "MECH-DRV-001: executable without adapter binding",
+          "MECH-DUJ-001: executable without adapter binding",
+          "MECH-IDX-001: executable without adapter binding"
+        ]
+      }
+    },
+    {
+      "group": "A",
+      "id": "A02",
+      "name": "无重复登记（id 与 source_path 均唯一）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "24 id / 24 个唯一实验目录（同一实验多份文档只算一条）"
+    },
+    {
+      "group": "A",
+      "id": "A03",
+      "name": "可执行资产的模块入口在磁盘上真实存在",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "21 个可执行资产全部解析成功"
+    },
+    {
+      "group": "A",
+      "id": "A04",
+      "name": "验证等级由证据决定，未把未验证能力标为 VERIFIED",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "分级 {'DERIVED': 15, 'VERIFIED': 6, 'UNVERIFIED': 2, 'APPROXIMATION': 1}；VERIFIED 均带 blender_readback 证据",
+      "data": {
+        "levels": {
+          "DERIVED": 15,
+          "VERIFIED": 6,
+          "UNVERIFIED": 2,
+          "APPROXIMATION": 1
+        }
+      }
+    },
+    {
+      "group": "A",
+      "id": "A05",
+      "name": "知识文档不会被误当成可执行模块",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "21 个可执行 / 3 个仅文档资产，无 .md 入口",
+      "data": {
+        "doc_only": [
+          "INTF-TRN-001",
+          "MECH-FBR-001",
+          "MECH-HGP-001"
+        ]
+      }
+    },
+    {
+      "group": "A",
+      "id": "A06",
+      "name": "任务书点名的机械机构全部被识别",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "识别: 十字轴万向节(MECH-UJ-001), 齿轮副(MECH-GPR-001), 凸轮(MECH-CAM-001), 曲柄滑块(MECH-SLC-001), Oldham 联轴器(MECH-OLH-001), 离合器/制动器(MECH-CLB-001), 日内瓦(MECH-GNV-001), 肘节(MECH-TGL-001)",
+      "data": {
+        "found": {
+          "MECH-UJ-001": true,
+          "MECH-GPR-001": true,
+          "MECH-CAM-001": true,
+          "MECH-SLC-001": true,
+          "MECH-OLH-001": true,
+          "MECH-CLB-001": true,
+          "MECH-GNV-001": true,
+          "MECH-TGL-001": true
+        }
+      }
+    },
+    {
+      "group": "A",
+      "id": "A07",
+      "name": "按功能/中英文/输入输出检索可用",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "'geneva' -> ['MECH-GNV-001'], '分度' -> ['MECH-GNV-001'], output_kind=linear -> 7 条",
+      "data": {
+        "geneva": [
+          "MECH-GNV-001"
+        ],
+        "indexing_zh": [
+          "MECH-GNV-001"
+        ],
+        "linear_output": [
+          "MECH-IDX-001",
+          "MECH-CAM-001",
+          "MECH-RKP-001",
+          "MECH-SCR-001",
+          "MECH-TGL-001",
+          "MECH-WQR-001",
+          "MECH-SLC-001"
+        ]
+      }
+    },
+    {
+      "group": "A",
+      "id": "A08",
+      "name": "按验证等级过滤（不允许低等级混入）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "VERIFIED 过滤得到 ['MECH-CLB-001', 'MECH-DRV-001', 'MECH-DUJ-001', 'MECH-IDX-001', 'MECH-OLH-001', 'MECH-UJ-001']"
+    },
+    {
+      "group": "A",
+      "id": "A09",
+      "name": "本阶段自身与纯文档实验不进入注册表",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "3 条跳过：['CinematicAirlock01', 'MechanicalMotion01', 'MechanicalSceneAutoAssembly01']"
+    },
+    {
+      "group": "A",
+      "id": "A10",
+      "name": "新增/重复扫描结果保持确定性",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "两次重扫 fingerprint 0e5a77360f11c49c == 0e5a77360f11c49c == 存档 0e5a77360f11c49c（0.8s）"
+    }
+  ]
+}

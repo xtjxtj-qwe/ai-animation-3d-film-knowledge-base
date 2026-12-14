@@ -1,0 +1,2975 @@
+{
+  "version": "1.0",
+  "repo_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "scanned_at": "",
+  "asset_count": 24,
+  "capability_vocabulary": {
+    "rotation_source": {
+      "label_zh": "连续旋转输入",
+      "port_in": "none",
+      "port_out": "rotation",
+      "note": "电机/手柄一类的连续转动源"
+    },
+    "rotation_reduction": {
+      "label_zh": "减速与定比传动",
+      "port_in": "rotation",
+      "port_out": "rotation",
+      "note": "恒定传动比，从动件转向与主动件相反（外啮合）"
+    },
+    "rotation_reversal": {
+      "label_zh": "换向",
+      "port_in": "rotation",
+      "port_out": "rotation",
+      "note": "输出角速度符号与输入相反，且比值固定"
+    },
+    "intermittent_indexing": {
+      "label_zh": "间歇分度",
+      "port_in": "rotation",
+      "port_out": "rotation_intermittent",
+      "note": "连续输入转成分度角 + 停歇（dwell）"
+    },
+    "rotation_to_translation": {
+      "label_zh": "转动变直线",
+      "port_in": "rotation",
+      "port_out": "linear",
+      "note": "凸轮/齿条/丝杆把转角换成直线位移"
+    },
+    "linear_push": {
+      "label_zh": "推料往复",
+      "port_in": "rotation",
+      "port_out": "linear",
+      "note": "带停歇的直线往复，用于推工件出工位"
+    },
+    "clamping": {
+      "label_zh": "夹紧",
+      "port_in": "rotation",
+      "port_out": "linear",
+      "note": "夹爪/压脚的小行程直线夹紧"
+    },
+    "clamping_lock": {
+      "label_zh": "过中心锁止",
+      "port_in": "rotation",
+      "port_out": "linear",
+      "note": "肘节过死点后靠几何自锁保持夹紧"
+    },
+    "parallel_offset_coupling": {
+      "label_zh": "平行偏置联轴",
+      "port_in": "rotation",
+      "port_out": "rotation",
+      "note": "1:1 传扭，允许两轴横向偏心"
+    },
+    "angle_transmission": {
+      "label_zh": "相交轴传动",
+      "port_in": "rotation",
+      "port_out": "rotation",
+      "note": "两轴有夹角时的角传动"
+    },
+    "constant_velocity_joint": {
+      "label_zh": "等速万向节",
+      "port_in": "rotation",
+      "port_out": "rotation",
+      "note": "双万向节相位补偿后的近似等速输出"
+    },
+    "torque_interruption": {
+      "label_zh": "转矩接通/切断",
+      "port_in": "rotation",
+      "port_out": "rotation",
+      "note": "离合器式接合与打滑"
+    },
+    "braking": {
+      "label_zh": "制动",
+      "port_in": "rotation",
+      "port_out": "none",
+      "note": "摩擦制动，消耗动能"
+    },
+    "fixed_ratio_belt": {
+      "label_zh": "带传动定比",
+      "port_in": "rotation",
+      "port_out": "rotation",
+      "note": "两轮中心距可调、同向传动"
+    },
+    "fixed_ratio_chain": {
+      "label_zh": "链传动定比",
+      "port_in": "rotation",
+      "port_out": "rotation",
+      "note": "链节啮合、同向传动、有多边形效应"
+    },
+    "linear_advance": {
+      "label_zh": "螺旋直线推进",
+      "port_in": "rotation",
+      "port_out": "linear",
+      "note": "丝杆螺母，导程决定每转位移"
+    },
+    "self_locking": {
+      "label_zh": "自锁",
+      "port_in": "torque",
+      "port_out": "none",
+      "note": "摩擦角条件满足时的不可逆传动"
+    },
+    "torque_split": {
+      "label_zh": "转矩分流",
+      "port_in": "rotation",
+      "port_out": "rotation",
+      "note": "差速器的双输出"
+    },
+    "unidirectional_indexing": {
+      "label_zh": "单向分度",
+      "port_in": "rotation",
+      "port_out": "rotation_intermittent",
+      "note": "棘轮只允许一个方向步进"
+    },
+    "quick_return": {
+      "label_zh": "急回",
+      "port_in": "rotation",
+      "port_out": "linear",
+      "note": "工作行程慢、回程快"
+    },
+    "phase_scheduling": {
+      "label_zh": "多机构相位编排",
+      "port_in": "rotation",
+      "port_out": "rotation_intermittent",
+      "note": "组合装置：分度 + 推料 + 工件流转"
+    },
+    "workpiece_transfer": {
+      "label_zh": "工件流转",
+      "port_in": "rotation_intermittent",
+      "port_out": "linear",
+      "note": "把工件从上料位送到下料位"
+    }
+  },
+  "assets": [
+    {
+      "asset_id": "INTF-TRN-001",
+      "name": "传动模块接口加固",
+      "name_en": "Transmission API guard",
+      "category": "interface",
+      "capabilities": [],
+      "inputs": [],
+      "outputs": [],
+      "module_entry": null,
+      "module_entry_mode": "package",
+      "module_symbols": [],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "只提供构造期参数检查，不是机构",
+        "没有可调用运动学"
+      ],
+      "source_path": "MechanicalTransmissionAPI",
+      "keywords": [
+        "api",
+        "接口",
+        "guard",
+        "参数校验"
+      ],
+      "role": "guard",
+      "parameters": {},
+      "geometry_recipe": null,
+      "executable": false,
+      "evidence": {
+        "module_files": [],
+        "min_example": false,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 44,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": false,
+        "blender_readback": false,
+        "blender_motion": false,
+        "readme": true,
+        "knowledge_docs": [],
+        "render": null,
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": false,
+          "error": "no module entry"
+        },
+        "module_importable": false
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-BLT-001",
+      "name": "带传动",
+      "name_en": "Belt drive",
+      "category": "mechanism",
+      "capabilities": [
+        "fixed_ratio_belt",
+        "rotation_reduction"
+      ],
+      "inputs": [
+        {
+          "name": "driver_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "主动带轮转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "driven_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "从动带轮转角"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "BeltSpec",
+        "BeltDrive"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "无弹性伸长、打滑、张力、寿命",
+        "带体为刚性中心线"
+      ],
+      "source_path": "MechanicalBeltDrive01",
+      "keywords": [
+        "belt",
+        "带传动",
+        "皮带",
+        "同向"
+      ],
+      "role": "reducer",
+      "parameters": {
+        "ratio": 2.0
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "belt_geometry.py",
+          "belt_motion.py",
+          "belt_validation.py",
+          "minimal_example.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 132,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": false,
+        "readme": true,
+        "knowledge_docs": [
+          "BELT_GEOMETRY.md",
+          "BELT_KINEMATICS.md",
+          "BELT_PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalBeltDrive01_crossed_4s.mp4",
+            "MechanicalBeltDrive01_open_4s.mp4"
+          ],
+          "bytes": 903186
+        },
+        "min_example_path": "reusable/examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalBeltDrive01_crossed.blend",
+          "MechanicalBeltDrive01_open.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalBeltDrive01.reusable",
+          "symbols": [
+            "ArcSegment",
+            "BeltDrive",
+            "BeltPath",
+            "BeltState",
+            "LineSegment",
+            "Pulley",
+            "approximate_open_length",
+            "belt_speed",
+            "ideal_ratio",
+            "make_belt_path",
+            "standard_belt_drive",
+            "standard_crossed_belt",
+            "standard_open_belt",
+            "validate_belt",
+            "validate_belt_pair"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-BVL-001",
+      "name": "直齿锥齿轮",
+      "name_en": "Straight bevel gear pair",
+      "category": "mechanism",
+      "capabilities": [
+        "angle_transmission",
+        "rotation_reduction"
+      ],
+      "inputs": [
+        {
+          "name": "pinion_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "小锥齿轮转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "gear_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "大锥齿轮转角"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "BevelSpec",
+        "BevelPair"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "矩形/梯形块齿，不是共轭齿面",
+        "接触斑、强度、噪声未建模"
+      ],
+      "source_path": "MechanicalBevelGear01",
+      "keywords": [
+        "bevel",
+        "锥齿轮",
+        "90度",
+        "相交轴"
+      ],
+      "role": "angle_transmission",
+      "parameters": {
+        "shaft_angle_deg": 90.0
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "bevel_geometry.py",
+          "bevel_motion.py",
+          "bevel_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "bevel_test_results.txt"
+          ],
+          "pass": 108,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "BEVEL_GEOMETRY.md",
+          "BEVEL_KINEMATICS.md",
+          "BEVEL_PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalBevelGear01_A_4s.mp4"
+          ],
+          "bytes": 326239
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalBevelGear01_A.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalBevelGear01.reusable",
+          "symbols": [
+            "BevelAssembly",
+            "BevelPair",
+            "BevelSpec",
+            "BevelState",
+            "MeshData",
+            "build_bevel_gear",
+            "build_bevel_pair",
+            "build_shaft",
+            "pitch_line_speed",
+            "validate_bevel_pair",
+            "wheel_turn_per_pinion_turn_deg"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-CAM-001",
+      "name": "盘形凸轮—直动从动件",
+      "name_en": "Radial cam with translating follower",
+      "category": "mechanism",
+      "capabilities": [
+        "rotation_to_translation",
+        "linear_push"
+      ],
+      "inputs": [
+        {
+          "name": "cam_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "凸轮转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "lift_m",
+          "kind": "linear",
+          "unit": "m",
+          "note": "从动件升程 0..h"
+        },
+        {
+          "name": "velocity_m_s",
+          "kind": "linear",
+          "unit": "m/s",
+          "note": "从动件速度"
+        },
+        {
+          "name": "phase",
+          "kind": "state",
+          "unit": "-",
+          "note": "dwell_low / rise / dwell_high / return"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "CamMotion",
+        "PhaseConfig",
+        "MotionSample"
+      ],
+      "adapter": "cam_follower",
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "只有运动规律，无弹簧预紧、接触力、压力角校核",
+        "升程/回程边界角度必须严格递增",
+        "滚子自转与导轨间隙未建模"
+      ],
+      "source_path": "MechanicalCamFollower01",
+      "keywords": [
+        "cam",
+        "凸轮",
+        "从动件",
+        "follower",
+        "升程",
+        "lift",
+        "3-4-5",
+        "推料"
+      ],
+      "role": "cam",
+      "parameters": {
+        "law": "345",
+        "lift_m": 0.11,
+        "rise_start_deg": 165.6,
+        "rise_end_deg": 187.2,
+        "high_dwell_end_deg": 223.2,
+        "return_end_deg": 295.2
+      },
+      "geometry_recipe": "cam_disc",
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "cam_motion.py",
+          "cam_profile.py",
+          "cam_validation.py",
+          "minimal_example.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 16,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": false,
+        "readme": true,
+        "knowledge_docs": [
+          "CAM_FOLLOWER_PRINCIPLES.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "MOTION_LAWS.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalCamFollower01_8s.mp4"
+          ],
+          "bytes": 580312
+        },
+        "min_example_path": "reusable/examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalCamFollower01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalCamFollower01.reusable",
+          "symbols": [
+            "CamMotion",
+            "CamProfile",
+            "CamProfileSample",
+            "ContactReport",
+            "ContactSample",
+            "MotionSample",
+            "PhaseConfig",
+            "unsigned_acute_pressure_angle_deg",
+            "validate_contact"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-CHN-001",
+      "name": "链传动",
+      "name_en": "Chain drive",
+      "category": "mechanism",
+      "capabilities": [
+        "fixed_ratio_chain",
+        "rotation_reduction"
+      ],
+      "inputs": [
+        {
+          "name": "driver_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "主动链轮转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "driven_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "从动链轮转角"
+        },
+        {
+          "name": "polygon_speed_residual",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "多边形速度残差"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "ChainSpec",
+        "ChainDrive",
+        "PolygonChainPath"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "滚子/轮齿接触、销轴间隙、张力未建模",
+        "链轮齿形为示意轮廓"
+      ],
+      "source_path": "MechanicalChainDrive01",
+      "keywords": [
+        "chain",
+        "链传动",
+        "链条",
+        "多边形"
+      ],
+      "role": "reducer",
+      "parameters": {
+        "pitch_m": 0.009525
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "chain_geometry.py",
+          "chain_motion.py",
+          "chain_motion_average.py",
+          "chain_validation.py",
+          "minimal_example.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "polygon_test_results.txt",
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 170,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "CHAIN_GEOMETRY.md",
+          "CHAIN_KINEMATICS.md",
+          "CHAIN_PRINCIPLES.md",
+          "POLYGON_REFINEMENT.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalChainDrive01_B_4s.mp4"
+          ],
+          "bytes": 540430
+        },
+        "min_example_path": "reusable/examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalChainDrive01_B.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalChainDrive01.reusable",
+          "symbols": [
+            "AverageSpeedChainDrive",
+            "ChainDrive",
+            "ChainPath",
+            "ChainState",
+            "PolygonChainDrive",
+            "PolygonChainPath",
+            "PolygonChainState",
+            "Sprocket",
+            "average_chain_speed",
+            "direction_string",
+            "fit_center_distance_for_links",
+            "inverse_polygon_angle_unwrapped",
+            "inverse_polygon_displacement",
+            "make_chain_path",
+            "make_polygon_chain_path",
+            "pitch_polygon",
+            "pitch_radius",
+            "polygon_displacement",
+            "polygon_effect_metrics",
+            "polygon_instantaneous_speed",
+            "polygon_phase",
+            "validate_chain",
+            "validate_chain_pair",
+            "validate_polygon_chain"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-CLB-001",
+      "name": "多片离合器与盘式制动器",
+      "name_en": "Multi-plate clutch and disc brake",
+      "category": "mechanism",
+      "capabilities": [
+        "torque_interruption",
+        "braking"
+      ],
+      "inputs": [
+        {
+          "name": "engagement",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "接合度 0..1"
+        },
+        {
+          "name": "omega_in_rad_s",
+          "kind": "rotation",
+          "unit": "rad/s",
+          "note": "输入角速度"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "omega_out_rad_s",
+          "kind": "rotation",
+          "unit": "rad/s",
+          "note": "负载角速度"
+        },
+        {
+          "name": "slip",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "打滑量"
+        },
+        {
+          "name": "torque_nm",
+          "kind": "torque",
+          "unit": "N*m",
+          "note": "传递转矩"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "ClutchSpec",
+        "BrakeSpec",
+        "CombinedDrive",
+        "clutch_stack_offsets"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "VERIFIED",
+      "limitations": [
+        "μ 不随速度/温度变化，静动摩擦不分",
+        "无热传导、磨损寿命、粘滑"
+      ],
+      "source_path": "MechanicalClutchBrake01",
+      "keywords": [
+        "clutch",
+        "离合器",
+        "brake",
+        "制动",
+        "摩擦",
+        "接合"
+      ],
+      "role": "torque_control",
+      "parameters": {
+        "plates": 3,
+        "mu": 0.28,
+        "force_n": 1800.0
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "brake_geometry.py",
+          "brake_torque.py",
+          "clutch_brake_drive.py",
+          "clutch_brake_validation.py",
+          "clutch_geometry.py",
+          "clutch_torque.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 152,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": true,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "clutch_brake_01.mp4"
+          ],
+          "bytes": 380818
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalClutchBrake01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalClutchBrake01.reusable",
+          "symbols": [
+            "BrakeDrive",
+            "BrakeResult",
+            "BrakeSpec",
+            "BrakeState",
+            "ClutchDrive",
+            "ClutchResult",
+            "ClutchSpec",
+            "ClutchState",
+            "CombinedDrive",
+            "DriveResult",
+            "DriveState",
+            "caliper_span_m",
+            "clutch_disc_radii",
+            "clutch_stack_offsets",
+            "validate_clutch_brake"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "VERIFIED",
+      "notes": [
+        "README 声明 VERIFIED；证据等级 VERIFIED"
+      ]
+    },
+    {
+      "asset_id": "MECH-DIF-001",
+      "name": "开放式差速器",
+      "name_en": "Open differential",
+      "category": "mechanism",
+      "capabilities": [
+        "torque_split"
+      ],
+      "inputs": [
+        {
+          "name": "carrier_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "行星架转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "left_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "左半轴"
+        },
+        {
+          "name": "right_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "右半轴"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "DifferentialSpec",
+        "OpenDifferential"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "无扭矩分配、摩擦、限滑",
+        "只做对称等齿数教学运动学"
+      ],
+      "source_path": "MechanicalDifferential01",
+      "keywords": [
+        "differential",
+        "差速器",
+        "半轴",
+        "分流"
+      ],
+      "role": "splitter",
+      "parameters": {
+        "side_teeth": 20
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "differential_geometry.py",
+          "differential_motion.py",
+          "differential_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "differential_test_results.txt"
+          ],
+          "pass": 157,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "DIFFERENTIAL_GEOMETRY.md",
+          "DIFFERENTIAL_KINEMATICS.md",
+          "DIFFERENTIAL_PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalDifferential01_4s.mp4"
+          ],
+          "bytes": 406454
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalDifferential01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalDifferential01.reusable",
+          "symbols": [
+            "BevelSpec",
+            "DifferentialAssembly",
+            "DifferentialSpec",
+            "DifferentialState",
+            "MeshData",
+            "OpenDifferential",
+            "build_carrier",
+            "build_cross_pin",
+            "build_differential",
+            "mirror_x",
+            "mirror_z",
+            "output_speeds",
+            "validate_differential"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-DRV-001",
+      "name": "完整轴系动力传动组合",
+      "name_en": "Full drivetrain assembly",
+      "category": "assembly",
+      "capabilities": [
+        "phase_scheduling",
+        "angle_transmission",
+        "parallel_offset_coupling",
+        "torque_interruption",
+        "braking"
+      ],
+      "inputs": [
+        {
+          "name": "time_s",
+          "kind": "time",
+          "unit": "s",
+          "note": "绝对时间"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "theta_load",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "负载轴转角"
+        },
+        {
+          "name": "phase",
+          "kind": "state",
+          "unit": "-",
+          "note": "六段相位"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "DrivetrainSpec",
+        "Drivetrain",
+        "CycleSchedule"
+      ],
+      "adapter": null,
+      "dependencies": [
+        "MECH-UJ-001",
+        "MECH-OLH-001",
+        "MECH-CLB-001"
+      ],
+      "verification_level": "VERIFIED",
+      "limitations": [
+        "单负载拓扑，未并入齿轮副/差速器",
+        "无转子动力学、承载、装配公差"
+      ],
+      "source_path": "MechanicalDrivetrainAssembly01",
+      "keywords": [
+        "drivetrain",
+        "轴系",
+        "传动链",
+        "转矩竞争",
+        "组合"
+      ],
+      "role": "reference_assembly",
+      "parameters": {
+        "cycle_s": 2.5,
+        "alpha_deg": 12.0
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "drivetrain_controller.py",
+          "drivetrain_geometry.py",
+          "drivetrain_motion.py",
+          "drivetrain_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 170,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": true,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "drivetrain_assembly_01.mp4"
+          ],
+          "bytes": 414436
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalDrivetrainAssembly01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalDrivetrainAssembly01.reusable",
+          "symbols": [
+            "CycleSchedule",
+            "Drivetrain",
+            "DrivetrainResult",
+            "DrivetrainSpec",
+            "DrivetrainState",
+            "box",
+            "cylinder_x",
+            "ring_x",
+            "slotted_ring",
+            "validate_drivetrain"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "VERIFIED",
+      "notes": [
+        "README 声明 VERIFIED；证据等级 VERIFIED"
+      ]
+    },
+    {
+      "asset_id": "MECH-DUJ-001",
+      "name": "双万向节等速补偿",
+      "name_en": "Double Cardan joint",
+      "category": "mechanism",
+      "capabilities": [
+        "constant_velocity_joint",
+        "angle_transmission"
+      ],
+      "inputs": [
+        {
+          "name": "theta_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "主动叉转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "phi_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "输出转角"
+        },
+        {
+          "name": "ripple",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "残余波动"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "DoubleUJSpec",
+        "DoubleUniversalJoint"
+      ],
+      "adapter": null,
+      "dependencies": [
+        "MECH-UJ-001"
+      ],
+      "verification_level": "VERIFIED",
+      "limitations": [
+        "中间轴弯振与临界转速未建模",
+        "只有三组固定工况"
+      ],
+      "source_path": "MechanicalDoubleUniversalJoint01",
+      "keywords": [
+        "double cardan",
+        "双万向节",
+        "等速",
+        "constant velocity"
+      ],
+      "role": "coupling",
+      "parameters": {
+        "psi_deg": 90.0
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "double_universal_geometry.py",
+          "double_universal_kinematics.py",
+          "double_universal_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 104,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": true,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "double_universal_joint_01.mp4"
+          ],
+          "bytes": 268269
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalDoubleUniversalJoint01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalDoubleUniversalJoint01.reusable",
+          "symbols": [
+            "AXIS_X",
+            "AXIS_Y",
+            "AXIS_Z",
+            "DoubleUJSpec",
+            "DoubleUJState",
+            "DoubleUniversalJoint",
+            "apply",
+            "cross",
+            "dot",
+            "matmul",
+            "mid_shaft_rotation",
+            "norm",
+            "out_shaft_rotation",
+            "rot_x",
+            "rot_z",
+            "trunnion_axes",
+            "unit",
+            "wrap",
+            "yoke_local_roll"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-FBR-001",
+      "name": "四杆机构（历史实验）",
+      "name_en": "Four-bar linkage (legacy)",
+      "category": "mechanism_legacy",
+      "capabilities": [],
+      "inputs": [],
+      "outputs": [],
+      "module_entry": null,
+      "module_entry_mode": "package",
+      "module_symbols": [],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "UNVERIFIED",
+      "limitations": [
+        "没有 reusable 包，只有脚本与样片",
+        "不能作为场景模块直接调用"
+      ],
+      "source_path": "MechanicalFourBar01",
+      "keywords": [
+        "four bar",
+        "四杆",
+        "连杆"
+      ],
+      "role": "linkage",
+      "parameters": {},
+      "geometry_recipe": null,
+      "executable": false,
+      "evidence": {
+        "module_files": [],
+        "min_example": false,
+        "tests": {
+          "files": [],
+          "pass": 0,
+          "fail": 0,
+          "ran": false,
+          "ok": false
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": false,
+        "readme": true,
+        "knowledge_docs": [],
+        "render": {
+          "files": [
+            "MechanicalFourBar01_8s.mp4"
+          ],
+          "bytes": 787772
+        },
+        "blend_files": [
+          "MechanicalFourBar01.blend"
+        ],
+        "tests_pass": false,
+        "tests_fail": 0,
+        "import": {
+          "ok": false,
+          "error": "no module entry"
+        },
+        "module_importable": false
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-GNV-001",
+      "name": "外日内瓦槽轮分度机构",
+      "name_en": "External Geneva drive (Maltese cross)",
+      "category": "mechanism",
+      "capabilities": [
+        "intermittent_indexing"
+      ],
+      "inputs": [
+        {
+          "name": "crank_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "曲柄连续转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "table_angle_rad",
+          "kind": "rotation_intermittent",
+          "unit": "rad",
+          "note": "槽轮转角，阶梯式负向"
+        },
+        {
+          "name": "index_fraction",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "当前分度区间内的进度 0..1"
+        },
+        {
+          "name": "output_omega_ratio",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "瞬时速比，停歇期为 0"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "GenevaSpec",
+        "GenevaDrive",
+        "GenevaState",
+        "build_geneva_wheel",
+        "build_lock_cam",
+        "build_crank_arm"
+      ],
+      "adapter": "geneva",
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "理想槽线运动学，无销/槽接触、间隙、冲击",
+        "锁止弧为近似 C 形，不是共轭锁止面",
+        "分度角固定为 360/slots，不能连续调速"
+      ],
+      "source_path": "MechanicalGenevaDrive01",
+      "keywords": [
+        "geneva",
+        "日内瓦",
+        "槽轮",
+        "分度",
+        "间歇",
+        "indexing",
+        "maltese",
+        "dwell"
+      ],
+      "role": "indexer",
+      "parameters": {
+        "slots": 4,
+        "center_distance_m": 0.22,
+        "thickness_m": 0.022
+      },
+      "geometry_recipe": "geneva_set",
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "geneva_geometry.py",
+          "geneva_motion.py",
+          "geneva_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "geneva_test_results.txt"
+          ],
+          "pass": 100,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "geneva_drive_01.mp4"
+          ],
+          "bytes": 200638
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalGenevaDrive01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalGenevaDrive01.reusable",
+          "symbols": [
+            "GenevaDrive",
+            "GenevaSpec",
+            "GenevaState",
+            "MeshData",
+            "build_assembly",
+            "build_crank_arm",
+            "build_geneva_wheel",
+            "build_lock_cam",
+            "index_period",
+            "validate_geneva"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-GPR-001",
+      "name": "外啮合直齿轮副",
+      "name_en": "External spur gear pair",
+      "category": "mechanism",
+      "capabilities": [
+        "rotation_reduction",
+        "rotation_reversal"
+      ],
+      "inputs": [
+        {
+          "name": "driver_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "主动轮转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "driven_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "从动轮转角（反向）"
+        },
+        {
+          "name": "ratio_abs",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "z2/z1"
+        },
+        {
+          "name": "center_distance_m",
+          "kind": "length",
+          "unit": "m",
+          "note": "标准中心距"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "SpurGear",
+        "ExternalGearPair",
+        "standard_external_pair",
+        "center_positions"
+      ],
+      "adapter": "gear_pair",
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "刚体运动学，未求解齿面接触、重合度、强度",
+        "相位约定要求从动轮为偶数齿",
+        "齿根为径向段 + 圆弧近似"
+      ],
+      "source_path": "MechanicalGearPair01",
+      "keywords": [
+        "gear",
+        "齿轮",
+        "齿轮副",
+        "减速",
+        "spur",
+        "reduction",
+        "ratio",
+        "外啮合"
+      ],
+      "role": "reducer",
+      "parameters": {
+        "module_m": 0.004,
+        "driver_teeth": 12,
+        "driven_teeth": 36
+      },
+      "geometry_recipe": "spur_gear",
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "minimal_example.py",
+          "gear_geometry.py",
+          "gear_motion.py",
+          "gear_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 42,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEAR_KINEMATICS.md",
+          "GEAR_PRINCIPLES.md",
+          "INVOLUTE_GEOMETRY.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalGearPair01_4s.mp4"
+          ],
+          "bytes": 816848
+        },
+        "min_example_path": "reusable/examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalGearPair01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalGearPair01.reusable",
+          "symbols": [
+            "ExternalGearPair",
+            "SpurGear",
+            "center_positions",
+            "external_center_distance_m",
+            "gear_profile",
+            "interference_scan",
+            "phase_errors",
+            "segment_intersection_count",
+            "standard_external_pair",
+            "validate_pair"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-HGP-001",
+      "name": "铰链活塞（历史实验）",
+      "name_en": "Hinge piston (legacy)",
+      "category": "mechanism_legacy",
+      "capabilities": [],
+      "inputs": [],
+      "outputs": [],
+      "module_entry": null,
+      "module_entry_mode": "package",
+      "module_symbols": [],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "UNVERIFIED",
+      "limitations": [
+        "没有 reusable 包，只有脚本与样片",
+        "不能作为场景模块直接调用"
+      ],
+      "source_path": "MechanicalHingePiston01",
+      "keywords": [
+        "hinge",
+        "piston",
+        "活塞",
+        "铰链"
+      ],
+      "role": "actuator",
+      "parameters": {},
+      "geometry_recipe": null,
+      "executable": false,
+      "evidence": {
+        "module_files": [],
+        "min_example": false,
+        "tests": {
+          "files": [],
+          "pass": 0,
+          "fail": 0,
+          "ran": false,
+          "ok": false
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": false,
+        "readme": true,
+        "knowledge_docs": [],
+        "render": {
+          "files": [
+            "MechanicalHingePiston01_8s.mp4"
+          ],
+          "bytes": 374307
+        },
+        "blend_files": [
+          "MechanicalHingePiston01.blend"
+        ],
+        "tests_pass": false,
+        "tests_fail": 0,
+        "import": {
+          "ok": false,
+          "error": "no module entry"
+        },
+        "module_importable": false
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-IDX-001",
+      "name": "间歇送料组合装置",
+      "name_en": "Indexing-and-pusher assembly",
+      "category": "assembly",
+      "capabilities": [
+        "phase_scheduling",
+        "workpiece_transfer",
+        "intermittent_indexing",
+        "linear_push"
+      ],
+      "inputs": [
+        {
+          "name": "time_s",
+          "kind": "time",
+          "unit": "s",
+          "note": "绝对时间"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "table_angle_rad",
+          "kind": "rotation_intermittent",
+          "unit": "rad",
+          "note": "工作台角"
+        },
+        {
+          "name": "pusher_x_m",
+          "kind": "linear",
+          "unit": "m",
+          "note": "推料头位置"
+        },
+        {
+          "name": "cam_lift_m",
+          "kind": "linear",
+          "unit": "m",
+          "note": "推料凸轮升程"
+        },
+        {
+          "name": "phase",
+          "kind": "state",
+          "unit": "-",
+          "note": "七段相位名"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "IndexingSpec",
+        "IndexingAssemblyDrive",
+        "AssemblyState",
+        "phase_at"
+      ],
+      "adapter": null,
+      "dependencies": [
+        "MECH-GNV-001",
+        "MECH-CAM-001"
+      ],
+      "verification_level": "VERIFIED",
+      "limitations": [
+        "整机相位写死在一张表里，不能换机构组合",
+        "工件只沿 X 推、不建模掉落与卡料",
+        "喂料与分度起始有 4% 重叠，属教学取舍"
+      ],
+      "source_path": "MechanicalIndexingAssembly01",
+      "keywords": [
+        "间歇送料",
+        "indexing assembly",
+        "组合装置",
+        "workpiece",
+        "节拍"
+      ],
+      "role": "reference_assembly",
+      "parameters": {
+        "cycle_seconds": 3.0,
+        "cam_lift_m": 0.14
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "indexing_assembly_geometry.py",
+          "indexing_assembly_motion.py",
+          "indexing_assembly_validation.py",
+          "phase_controller.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "indexing_assembly_test_results.txt"
+          ],
+          "pass": 44,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": true,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "indexing_assembly_01.mp4"
+          ],
+          "bytes": 351309
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalIndexingAssembly01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalIndexingAssembly01.reusable",
+          "symbols": [
+            "AssemblyState",
+            "CAM_PHASES",
+            "IndexingAssemblyDrive",
+            "IndexingSpec",
+            "PHASES",
+            "WorkpieceState",
+            "check_phase_table",
+            "geometry_checks",
+            "phase_at",
+            "validate_assembly"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-OLH-001",
+      "name": "Oldham 十字滑块联轴器",
+      "name_en": "Oldham coupling",
+      "category": "mechanism",
+      "capabilities": [
+        "parallel_offset_coupling"
+      ],
+      "inputs": [
+        {
+          "name": "theta_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "输入轴转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "phi_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "输出轴转角 1:1"
+        },
+        {
+          "name": "centre",
+          "kind": "point2d",
+          "unit": "m",
+          "note": "中间盘盘心"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "OldhamSpec",
+        "OldhamCoupling",
+        "mesh_box",
+        "mesh_cylinder"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "VERIFIED",
+      "limitations": [
+        "榫槽摩擦磨损、空程、盘不平衡未建模",
+        "槽必须严格垂直，否则过约束"
+      ],
+      "source_path": "MechanicalOldhamCoupling01",
+      "keywords": [
+        "oldham",
+        "十字滑块",
+        "联轴器",
+        "偏置",
+        "offset coupling"
+      ],
+      "role": "coupling",
+      "parameters": {
+        "offset_m": 0.008
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "oldham_geometry.py",
+          "oldham_motion.py",
+          "oldham_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 96,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": true,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "oldham_coupling_01.mp4"
+          ],
+          "bytes": 457138
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalOldhamCoupling01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalOldhamCoupling01.reusable",
+          "symbols": [
+            "OldhamCoupling",
+            "OldhamSpec",
+            "OldhamState",
+            "apply2",
+            "cross_slot_direction",
+            "disc_centre",
+            "mesh_box",
+            "mesh_cylinder",
+            "rot2",
+            "slide_in_input_slot",
+            "slide_in_output_slot",
+            "slot_direction"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-PLG-001",
+      "name": "简单行星齿轮排",
+      "name_en": "Simple planetary gear set",
+      "category": "mechanism",
+      "capabilities": [
+        "rotation_reduction"
+      ],
+      "inputs": [
+        {
+          "name": "sun_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "太阳轮转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "carrier_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "行星架转角"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "PlanetarySpec",
+        "PlanetaryTrain"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "内齿圈为二维近似",
+        "行星轮均载、轴承、效率未建模"
+      ],
+      "source_path": "MechanicalPlanetaryGear01",
+      "keywords": [
+        "planetary",
+        "行星",
+        "行星轮",
+        "减速"
+      ],
+      "role": "reducer",
+      "parameters": {
+        "sun_teeth": 24,
+        "ring_teeth": 72
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "minimal_example.py",
+          "planetary_geometry.py",
+          "planetary_kinematics.py",
+          "planetary_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 68,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "PLANETARY_GEOMETRY_AND_ASSEMBLY.md",
+          "PLANETARY_KINEMATICS.md",
+          "PLANETARY_PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalPlanetaryGear01_4s.mp4"
+          ],
+          "bytes": 1822273
+        },
+        "min_example_path": "reusable/examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalPlanetaryGear01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalPlanetaryGear01.reusable",
+          "symbols": [
+            "ExternalGear",
+            "PlanetPlacement",
+            "PlanetaryGearSet",
+            "PlanetaryKinematics",
+            "PlanetaryState",
+            "planetary_set",
+            "point_in_polygon",
+            "rotate_point",
+            "segment_intersection_count",
+            "standard_planetary",
+            "transform_points",
+            "validate_planetary"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-RAT-001",
+      "name": "棘轮棘爪",
+      "name_en": "Ratchet and pawl",
+      "category": "mechanism",
+      "capabilities": [
+        "unidirectional_indexing"
+      ],
+      "inputs": [
+        {
+          "name": "drive_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "驱动摆角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wheel_angle_rad",
+          "kind": "rotation_intermittent",
+          "unit": "rad",
+          "note": "棘轮角"
+        },
+        {
+          "name": "holding",
+          "kind": "state",
+          "unit": "-",
+          "note": "是否被棘爪挡住"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "RatchetSpec",
+        "RatchetDrive"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "齿面法向力、弹簧、冲击、越齿失效未建模",
+        "单向性只是模型约定"
+      ],
+      "source_path": "MechanicalRatchetPawl01",
+      "keywords": [
+        "ratchet",
+        "棘轮",
+        "棘爪",
+        "单向"
+      ],
+      "role": "indexer",
+      "parameters": {
+        "teeth": 24
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "ratchet_geometry.py",
+          "ratchet_motion.py",
+          "ratchet_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "ratchet_test_results.txt"
+          ],
+          "pass": 83,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "ratchet_pawl_01.mp4"
+          ],
+          "bytes": 105690
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalRatchetPawl01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalRatchetPawl01.reusable",
+          "symbols": [
+            "MeshData",
+            "RatchetDrive",
+            "RatchetSpec",
+            "RatchetState",
+            "build_assembly",
+            "build_pawl_local",
+            "build_ratchet_wheel",
+            "pawl_base_rotation",
+            "pawl_pivot_world",
+            "total_angle",
+            "validate_ratchet"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-RKP-001",
+      "name": "齿轮齿条",
+      "name_en": "Rack and pinion",
+      "category": "mechanism",
+      "capabilities": [
+        "rotation_to_translation"
+      ],
+      "inputs": [
+        {
+          "name": "pinion_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "小齿轮转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "rack_x_m",
+          "kind": "linear",
+          "unit": "m",
+          "note": "齿条位移"
+        },
+        {
+          "name": "velocity_m_s",
+          "kind": "linear",
+          "unit": "m/s",
+          "note": "齿条速度"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "RackPinionPair",
+        "RackSpec"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "导轨间隙、齿侧间隙、负载/摩擦未建模",
+        "只有刚体运动学与离散重叠筛查"
+      ],
+      "source_path": "MechanicalRackPinion01",
+      "keywords": [
+        "rack",
+        "齿条",
+        "齿轮齿条",
+        "直线",
+        "pinion"
+      ],
+      "role": "linear_drive",
+      "parameters": {
+        "module_m": 0.004
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "minimal_example.py",
+          "rack_geometry.py",
+          "rack_motion.py",
+          "rack_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 46,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "RACK_GEOMETRY.md",
+          "RACK_KINEMATICS.md",
+          "RACK_PINION_PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalRackPinion01_4s.mp4"
+          ],
+          "bytes": 415208
+        },
+        "min_example_path": "reusable/examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalRackPinion01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalRackPinion01.reusable",
+          "symbols": [
+            "PinionGear",
+            "Rack",
+            "RackPinionPair",
+            "center_positions",
+            "interference_scan",
+            "phase_errors",
+            "rack_profile",
+            "segment_intersection_count",
+            "standard_rack_pinion",
+            "validate_pair"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-SCR-001",
+      "name": "丝杆螺母传动",
+      "name_en": "Lead screw drive",
+      "category": "mechanism",
+      "capabilities": [
+        "linear_advance",
+        "self_locking"
+      ],
+      "inputs": [
+        {
+          "name": "screw_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "丝杆转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "nut_x_m",
+          "kind": "linear",
+          "unit": "m",
+          "note": "螺母位移"
+        },
+        {
+          "name": "self_locking",
+          "kind": "state",
+          "unit": "-",
+          "note": "tanλ<μ 指示"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "ScrewSpec",
+        "ScrewDrive"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "牙侧接触、效率、温升、寿命未建模",
+        "自锁只是几何/摩擦指示"
+      ],
+      "source_path": "MechanicalScrewDrive01",
+      "keywords": [
+        "screw",
+        "丝杆",
+        "丝杠",
+        "螺母",
+        "lead screw"
+      ],
+      "role": "linear_drive",
+      "parameters": {
+        "lead_m": 0.004
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "screw_geometry.py",
+          "screw_motion.py",
+          "screw_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "screw_test_results.txt"
+          ],
+          "pass": 97,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "SCREW_GEOMETRY.md",
+          "SCREW_KINEMATICS.md",
+          "SCREW_PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalScrewDrive01_B_4s.mp4"
+          ],
+          "bytes": 216652
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalScrewDrive01_B.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalScrewDrive01.reusable",
+          "symbols": [
+            "MeshData",
+            "ScrewAssembly",
+            "ScrewDrive",
+            "ScrewSpec",
+            "ScrewState",
+            "build_screw_assembly",
+            "helix_point",
+            "linear_speed",
+            "linear_to_rotation",
+            "nut_internal_thread",
+            "nut_ring",
+            "rotation_to_linear",
+            "screw_core",
+            "screw_threads",
+            "thread_ribbon",
+            "validate_screw",
+            "validate_screw_geometry",
+            "validate_screw_spec"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-SLC-001",
+      "name": "曲柄滑块机构",
+      "name_en": "Slider-crank mechanism",
+      "category": "mechanism",
+      "capabilities": [
+        "rotation_to_translation",
+        "linear_push"
+      ],
+      "inputs": [
+        {
+          "name": "crank_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "曲柄转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "slider_x_m",
+          "kind": "linear",
+          "unit": "m",
+          "note": "滑块位移（已乘 scale_m）"
+        },
+        {
+          "name": "velocity_m_s",
+          "kind": "linear",
+          "unit": "m/s",
+          "note": "滑块速度"
+        },
+        {
+          "name": "rod_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "连杆摆角"
+        }
+      ],
+      "module_entry": "scripts/slider_kinematics.py",
+      "module_entry_mode": "file",
+      "module_symbols": [
+        "solve",
+        "unwrap_deg"
+      ],
+      "adapter": "slider_crank",
+      "dependencies": [],
+      "verification_level": "APPROXIMATION",
+      "limitations": [
+        "旧实验没有 reusable 包，只能按文件适配（adapter 层承担）",
+        "模块内把 omega 写死为 360 deg/s，速度需重标定",
+        "尺寸以 r=1/L=3 的无量纲值给出，必须乘 scale 才能进场景"
+      ],
+      "source_path": "MechanicalSliderCrank01",
+      "keywords": [
+        "slider crank",
+        "曲柄滑块",
+        "往复",
+        "推料",
+        "reciprocating"
+      ],
+      "role": "pusher_alt",
+      "parameters": {
+        "r": 1.0,
+        "rod_l": 3.0,
+        "scale_m": 0.05
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [],
+        "min_example": false,
+        "tests": {
+          "files": [],
+          "pass": 0,
+          "fail": 0,
+          "ran": false,
+          "ok": false
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": false,
+        "readme": true,
+        "knowledge_docs": [],
+        "render": {
+          "files": [
+            "MechanicalSliderCrank01_8s.mp4"
+          ],
+          "bytes": 992125
+        },
+        "blend_files": [
+          "MechanicalSliderCrank01.blend"
+        ],
+        "tests_pass": false,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "file:scripts/slider_kinematics.py",
+          "symbols": [
+            "CRANK_R",
+            "OMEGA_DEG_S",
+            "OMEGA_RAD_S",
+            "ROD_L",
+            "math",
+            "solve",
+            "unwrap_deg"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-TGL-001",
+      "name": "肘节夹紧机构",
+      "name_en": "Toggle clamp linkage",
+      "category": "mechanism",
+      "capabilities": [
+        "clamping",
+        "clamping_lock"
+      ],
+      "inputs": [
+        {
+          "name": "cam_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "驱动凸轮/摇杆的轴转角；adapter 把它映射成 phi"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "joint",
+          "kind": "point2d",
+          "unit": "m",
+          "note": "肘节铰点 (x, z)"
+        },
+        {
+          "name": "pin",
+          "kind": "point2d",
+          "unit": "m",
+          "note": "曲柄销 (x, z)"
+        },
+        {
+          "name": "pad_z_m",
+          "kind": "linear",
+          "unit": "m",
+          "note": "压脚中心高度"
+        },
+        {
+          "name": "gap_m",
+          "kind": "length",
+          "unit": "m",
+          "note": "压脚与工件顶面间隙"
+        },
+        {
+          "name": "mechanical_gain",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "dx/dy 位移放大比（力放大指标）"
+        },
+        {
+          "name": "locked",
+          "kind": "state",
+          "unit": "-",
+          "note": "过中心锁止判定"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "ToggleSpec",
+        "ToggleDrive",
+        "ToggleState",
+        "link_between",
+        "build_crank_disk",
+        "build_clamp_pad"
+      ],
+      "adapter": "toggle",
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "平面刚性两杆闭链，未求解弹性、铰间隙、摩擦",
+        "夹紧行程本身很小（本参数约 3.8 mm），靠力放大而非行程",
+        "`locked` 只是到达运动学限位，不是载荷自锁证明"
+      ],
+      "source_path": "MechanicalToggleLinkage01",
+      "keywords": [
+        "toggle",
+        "肘节",
+        "夹紧",
+        "clamp",
+        "过中心",
+        "over-centre",
+        "锁止",
+        "压脚"
+      ],
+      "role": "clamp",
+      "parameters": {
+        "crank_radius_m": 0.035,
+        "input_link_m": 0.095,
+        "output_link_m": 0.075
+      },
+      "geometry_recipe": "toggle_set",
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "toggle_geometry.py",
+          "toggle_motion.py",
+          "toggle_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "toggle_test_results.txt"
+          ],
+          "pass": 69,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "toggle_linkage_01.mp4"
+          ],
+          "bytes": 54240
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalToggleLinkage01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalToggleLinkage01.reusable",
+          "symbols": [
+            "MeshData",
+            "ToggleDrive",
+            "ToggleSpec",
+            "ToggleState",
+            "build_assembly",
+            "build_clamp_pad",
+            "build_crank_disk",
+            "build_workpiece",
+            "link_between",
+            "validate_toggle"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-UJ-001",
+      "name": "十字轴万向节",
+      "name_en": "Cardan (cross-trunion) universal joint",
+      "category": "mechanism",
+      "capabilities": [
+        "angle_transmission"
+      ],
+      "inputs": [
+        {
+          "name": "theta_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "主动叉转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "phi_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "从动叉转角"
+        },
+        {
+          "name": "ratio",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "瞬时速比"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "UJSpec",
+        "UniversalJoint",
+        "build_fork",
+        "build_cross",
+        "build_tube"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "VERIFIED",
+      "limitations": [
+        "刚性运动学，无二次力矩、轴承载荷、间隙",
+        "夹角 > 30 deg 未做样片验证"
+      ],
+      "source_path": "MechanicalUniversalJoint01",
+      "keywords": [
+        "universal joint",
+        "万向节",
+        "十字轴",
+        "cardan",
+        "夹角"
+      ],
+      "role": "coupling",
+      "parameters": {
+        "angle_deg": 12.0
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "universal_joint_geometry.py",
+          "universal_joint_kinematics.py",
+          "universal_joint_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "test_results.txt",
+            "test_results.txt"
+          ],
+          "pass": 100,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": true,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "universal_joint_01.mp4"
+          ],
+          "bytes": 402982
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalUniversalJoint01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalUniversalJoint01.reusable",
+          "symbols": [
+            "ANGLES_DEG",
+            "MeshData",
+            "UJSpec",
+            "UJState",
+            "UniversalJoint",
+            "build_cross",
+            "build_fork",
+            "build_tube",
+            "cross_trunnion_axes",
+            "dot",
+            "normalize",
+            "rotate_about_z",
+            "validate_universal_joint"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-WQR-001",
+      "name": "Whitworth 急回机构",
+      "name_en": "Whitworth quick-return",
+      "category": "mechanism",
+      "capabilities": [
+        "quick_return",
+        "rotation_to_translation"
+      ],
+      "inputs": [
+        {
+          "name": "crank_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "曲柄转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "ram_x_m",
+          "kind": "linear",
+          "unit": "m",
+          "note": "滑枕位移"
+        },
+        {
+          "name": "return_ratio",
+          "kind": "ratio",
+          "unit": "1",
+          "note": "急回系数"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "WhitworthSpec",
+        "WhitworthDrive"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "销/槽接触力、死点冲击、驱动扭矩未建模",
+        "连杆长度按过中心反推"
+      ],
+      "source_path": "MechanicalWhitworthQuickReturn01",
+      "keywords": [
+        "whitworth",
+        "急回",
+        "quick return",
+        "牛头刨"
+      ],
+      "role": "pusher_alt",
+      "parameters": {
+        "ratio": 0.5
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "whitworth_geometry.py",
+          "whitworth_motion.py",
+          "whitworth_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "whitworth_test_results.txt"
+          ],
+          "pass": 70,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "GEOMETRY.md",
+          "IMPLEMENTATION_GUIDE.md",
+          "KINEMATICS.md",
+          "PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "whitworth_quick_return_01.mp4"
+          ],
+          "bytes": 170371
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalWhitworthQuickReturn01.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalWhitworthQuickReturn01.reusable",
+          "symbols": [
+            "MeshData",
+            "WhitworthDrive",
+            "WhitworthSpec",
+            "WhitworthState",
+            "build_assembly",
+            "build_crank_disk",
+            "build_slider",
+            "build_slotted_lever",
+            "validate_whitworth"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    },
+    {
+      "asset_id": "MECH-WRM-001",
+      "name": "蜗轮蜗杆",
+      "name_en": "Worm gear",
+      "category": "mechanism",
+      "capabilities": [
+        "rotation_reduction",
+        "self_locking"
+      ],
+      "inputs": [
+        {
+          "name": "worm_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "蜗杆转角"
+        }
+      ],
+      "outputs": [
+        {
+          "name": "wheel_angle_rad",
+          "kind": "rotation",
+          "unit": "rad",
+          "note": "蜗轮转角"
+        }
+      ],
+      "module_entry": "reusable",
+      "module_entry_mode": "package",
+      "module_symbols": [
+        "WormSpec",
+        "WormGear"
+      ],
+      "adapter": null,
+      "dependencies": [],
+      "verification_level": "DERIVED",
+      "limitations": [
+        "共轭齿面、接触斑、效率、温升未建模",
+        "反驱/自锁不可当作安全结论"
+      ],
+      "source_path": "MechanicalWormGear01",
+      "keywords": [
+        "worm",
+        "蜗轮",
+        "蜗杆",
+        "大减速比",
+        "自锁"
+      ],
+      "role": "reducer",
+      "parameters": {
+        "starts": 1,
+        "wheel_teeth": 30
+      },
+      "geometry_recipe": null,
+      "executable": true,
+      "evidence": {
+        "module_files": [
+          "worm_geometry.py",
+          "worm_motion.py",
+          "worm_validation.py"
+        ],
+        "min_example": true,
+        "tests": {
+          "files": [
+            "worm_test_results.txt"
+          ],
+          "pass": 88,
+          "fail": 0,
+          "ran": true,
+          "ok": true
+        },
+        "blend_file": true,
+        "blender_readback": false,
+        "blender_motion": true,
+        "readme": true,
+        "knowledge_docs": [
+          "WORM_GEOMETRY.md",
+          "WORM_KINEMATICS.md",
+          "WORM_PRINCIPLES.md"
+        ],
+        "render": {
+          "files": [
+            "MechanicalWormGear01_B_4s.mp4"
+          ],
+          "bytes": 271906
+        },
+        "min_example_path": "examples/minimal_example.py",
+        "blend_files": [
+          "MechanicalWormGear01_B.blend"
+        ],
+        "tests_pass": true,
+        "tests_fail": 0,
+        "import": {
+          "ok": true,
+          "module": "experiments.MechanicalWormGear01.reusable",
+          "symbols": [
+            "MeshData",
+            "WormAssembly",
+            "WormDrive",
+            "WormSpec",
+            "WormState",
+            "build_worm_assembly",
+            "validate_worm",
+            "validate_worm_geometry",
+            "validate_worm_spec",
+            "wheel_disc",
+            "wheel_teeth",
+            "wheel_turn_per_worm_turn_deg",
+            "worm_core",
+            "worm_helix_point",
+            "worm_lead_angle",
+            "worm_thread_ribbon",
+            "worm_threads",
+            "worm_turn_per_wheel_turn_deg"
+          ]
+        },
+        "module_importable": true
+      },
+      "declared_status": "UNKNOWN",
+      "notes": []
+    }
+  ],
+  "skipped": [
+    {
+      "experiment": "CinematicAirlock01",
+      "reason": "no reusable module (documentation / render only)",
+      "has_blend": true
+    },
+    {
+      "experiment": "MechanicalMotion01",
+      "reason": "no reusable module (documentation / render only)",
+      "has_blend": true
+    },
+    {
+      "experiment": "MechanicalSceneAutoAssembly01",
+      "reason": "stage-06 tooling (registry / planner / runtime), not a mechanism asset",
+      "has_blend": true
+    }
+  ],
+  "fingerprint": "0e5a77360f11c49c"
+}

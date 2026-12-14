@@ -1,0 +1,281 @@
+{
+  "scene_name": "intermittent_feeding_machine",
+  "title_zh": "电机驱动的间歇送料与夹紧装置",
+  "requirements": [
+    "continuous_motor_input",
+    "speed_reduction",
+    "intermittent_indexing",
+    "linear_pushing",
+    "clamping"
+  ],
+  "motion_duration": 8.0,
+  "output": {
+    "blender": true,
+    "render": true,
+    "validation": true,
+    "fps": 24,
+    "resolution": [
+      1280,
+      720
+    ]
+  },
+  "constraints": {
+    "cycle_seconds": 3.0,
+    "motor_rpm": 60.0,
+    "index_angle_deg": 90.0,
+    "push_stroke_m": 0.075,
+    "min_verification": "DERIVED",
+    "min_mechanisms": 3,
+    "max_mechanisms": 5,
+    "prefer": [
+      "MECH-GNV-001",
+      "MECH-GPR-001"
+    ],
+    "avoid": [],
+    "forbid_approximation": true,
+    "allow_reuse": true
+  },
+  "phase_plan": {
+    "entry": [
+      0.0,
+      0.05
+    ],
+    "clamp_close": [
+      0.06,
+      0.12
+    ],
+    "push": [
+      0.14,
+      0.25
+    ],
+    "retract": [
+      0.26,
+      0.34
+    ],
+    "clamp_open": [
+      0.34,
+      0.4
+    ],
+    "index": [
+      0.42,
+      0.67
+    ],
+    "release": [
+      0.67,
+      0.85
+    ],
+    "idle": [
+      0.85,
+      1.0
+    ]
+  },
+  "layout": {
+    "plane": "XZ",
+    "reduced_shaft": [
+      0.0,
+      0.0
+    ],
+    "motor_x": -0.096,
+    "depths": {
+      "motor_shaft": 0.125,
+      "gear": 0.125,
+      "crank": 0.045,
+      "lock_cam": 0.01,
+      "wheel": -0.03,
+      "table": -0.14,
+      "cam": -0.345,
+      "rod": -0.345,
+      "block": -0.14,
+      "clamp": -0.215,
+      "bracket": -0.215
+    },
+    "table": {
+      "center": [
+        0.255,
+        0.0
+      ],
+      "radius": 0.235,
+      "inner_radius": 0.19,
+      "station_radius": 0.2,
+      "stations": 4,
+      "thickness": 0.016,
+      "pad_size": 0.058
+    },
+    "block": {
+      "size": 0.028,
+      "depth": 0.036
+    },
+    "clamp": {
+      "station_index": 1,
+      "phi_open_rad": -0.48,
+      "phi_closed_rad": 0.0,
+      "allow_over_center": true,
+      "pad_depth": 0.05
+    },
+    "pusher": {
+      "station_index": 1,
+      "retract_x": 0.405,
+      "head_width": 0.024,
+      "head_depth": 0.062,
+      "head_height": 0.018,
+      "cam_base_radius": 0.045,
+      "cam_depth": 0.016
+    },
+    "motor": {
+      "body_y": 0.26,
+      "flange_y": 0.18
+    },
+    "feed_chute": {
+      "center": 0.3
+    },
+    "frame": {
+      "base": {
+        "center": [
+          0.02,
+          0.12,
+          -0.235
+        ],
+        "size": [
+          0.98,
+          0.42,
+          0.02
+        ]
+      },
+      "column_left": {
+        "center": [
+          -0.245,
+          0.325,
+          -0.1
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.27
+        ]
+      },
+      "column_right": {
+        "center": [
+          0.52,
+          0.325,
+          -0.1
+        ],
+        "size": [
+          0.03,
+          0.03,
+          0.27
+        ]
+      },
+      "top_beam": {
+        "center": [
+          0.14,
+          0.325,
+          0.245
+        ],
+        "size": [
+          0.8,
+          0.03,
+          0.03
+        ]
+      }
+    },
+    "exit_chute": {
+      "start_x": 0.494,
+      "angle_deg": -30.0,
+      "length": 0.2,
+      "speed_m_s": 0.28
+    },
+    "supports": [
+      {
+        "name": "back_plate",
+        "group": "frame",
+        "role": "backplate",
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.84,
+            0.014,
+            0.47
+          ]
+        },
+        "position": [
+          0.02,
+          0.34,
+          0.01
+        ]
+      },
+      {
+        "name": "foot_rib_left",
+        "group": "frame",
+        "role": "rib",
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.026,
+            0.3,
+            0.07
+          ]
+        },
+        "position": [
+          -0.24,
+          0.18,
+          -0.2
+        ]
+      },
+      {
+        "name": "foot_rib_right",
+        "group": "frame",
+        "role": "rib",
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.026,
+            0.3,
+            0.07
+          ]
+        },
+        "position": [
+          0.515,
+          0.18,
+          -0.2
+        ]
+      },
+      {
+        "name": "clamp_beam",
+        "group": "clamp",
+        "role": "cantilever",
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.06,
+            0.56,
+            0.028
+          ]
+        },
+        "position": [
+          0.455,
+          0.06,
+          0.21
+        ]
+      },
+      {
+        "name": "bearing_post_motor",
+        "group": "motor",
+        "role": "mount",
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.074,
+            0.09,
+            0.15
+          ]
+        },
+        "position": [
+          -0.096,
+          0.23,
+          0.01
+        ]
+      }
+    ]
+  },
+  "notes": "第五阶段四个 DERIVED 级机构（齿轮副 / 日内瓦 / 凸轮从动件 / 肘节）由同一根减速轴驱动；分度 0.10-0.35，压脚 0.38-0.72 闭合覆盖推料 0.46-0.56；分度期间压脚抬起，工件由台面 4 个定位槽携带。层间距为便于观察而放大，不是紧凑设计。"
+}

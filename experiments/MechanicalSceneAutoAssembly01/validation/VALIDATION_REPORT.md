@@ -1,0 +1,163 @@
+# VALIDATION_REPORT · MechanicalSceneAutoAssembly01
+
+- 分支：`learning/scene-auto-assembly-01`（基线 `3af8bdda0efc2d7424ea1c967079d343b984a27c`，**未合并 main**）
+- 生成时间：2026-12-14
+- 运行环境：Windows 10/11 · Python 3.13.16 · Blender 4.5.10 LTS（Workbench）· ffmpeg 9.1
+- 测试入口：`python validation/run_scene_tests.py`（A/B/C/E）+ `blender -b -P scripts/check_scene.py`（D）
+- 结果：**55 项，PASS 54 · FAIL 0 · KNOWN 1 · SKIP 0**（1.3 s，不含 Blender 环节）
+
+## 1. 证据等级口径
+
+| 等级 | 本轮含义 | 覆盖的测试 |
+|---|---|---|
+| **VERIFIED** | 本机实际执行并通过；D 组的证据来自**重新打开 .blend 逐帧读 `matrix_world`** | A 组 10、B 组 9、C 组 13、D 组 12、E 组 10 |
+| **DERIVED** | 由几何/运动学推导，未做逐帧回读 | 传动比 −1/3、日内瓦 ±π/slots 窗口、肘节间隙曲线、工件圆弧路径 |
+| **APPROXIMATION** | 教学近似，明确标注 | 平面布局下工件沿圆弧进出工位（E08b）、推头"接触穿透 0.44 mm"的接触近似、曲柄滑块旧模块（未采用） |
+| **UNVERIFIED** | 未验证，写入限制与 GAP | 力/摩擦/惯量/碰撞、真实夹紧力、上料机构、工业级结构 |
+
+一条硬规则：**注册表里 `VERIFIED` 必须同时有"可导入 + 测试全 PASS + `blender_readback.json`"三件证据**；README 手写的"状态"只进 `declared_status`，不抬等级（A04 校验）。
+
+## 2. A 组 · 资产发现与注册（10/10 PASS）
+
+| 编号 | 结论 | 关键数字 |
+|---|---|---|
+| A01 | 注册表结构合法 | 24 条资产，`errors=0`，`warnings=16`（可执行但未绑定 adapter） |
+| A02 | 无重复登记 | 24 id / 24 个唯一实验目录 |
+| A03 | 模块入口真实存在 | 21 个可执行资产全部解析成功 |
+| A04 | 等级由证据决定 | VERIFIED 6 / DERIVED 15 / APPROXIMATION 1 / UNVERIFIED 2 |
+| A05 | 文档不被当成模块 | 21 可执行 / 3 仅文档，无 `.md` 入口 |
+| A06 | 点名机构全部识别 | 万向节、齿轮副、凸轮、曲柄滑块、Oldham、离合/制动、日内瓦、肘节 |
+| A07 | 功能/中英/IO 检索可用 | `geneva`→GNV-001；`分度`→GNV-001；`output_kind=linear`→7 条 |
+| A08 | 等级过滤不混入低等级 | VERIFIED 过滤 = 6 条，全部 `level_rank≤0` |
+| A09 | 自身与纯文档实验不入库 | skipped：`CinematicAirlock01`、`MechanicalMotion01`、本阶段自身 |
+| A10 | 重复扫描确定性 | 两次重扫 fingerprint 均为 `0e5a77360f11c49c`（0.8 s） |
+
+## 3. B 组 · 场景规划（9/9 PASS）
+
+| 编号 | 结论 | 关键数字 |
+|---|---|---|
+| B01 | spec 校验 | 5 项检查全过 |
+| B02 | plan 校验 | 18 项检查全过（含相位顺序、相位不重叠、端口闭合） |
+| B03 | ≥3 种机构 | 4 个机构槽位 / 4 个不同资产：GPR / GNV / CAM / TGL |
+| B04 | 需求全覆盖 | 5 条需求全部映射，无遗漏 |
+| B05 | 拒绝有理由 | `MECH-IDX-001`（无 rotation 输入端口）×2、`MECH-SLC-001`（APPROXIMATION 低于 DERIVED） |
+| B06 | 输出完整 | 连接 7 条、动画对象 21、静态 25、GAP 14 条、验证项 12 条 |
+| B07 | 未知能力报缺口 | 注入 `hydraulic_pressing` → 进 `coverage.unmapped` 与 `gaps`，不静默丢弃 |
+| B08 | 等级不够不硬拼 | `min_verification=VERIFIED` 时 `linear_pushing` 无可用模块 → `NO_CAPABLE_ASSET` |
+| B09 | 非法连线明确报错 | 破坏一条边 → `validate()` 报 2 条（`edge target node missing`） |
+
+## 4. C 组 · 适配与运行时（13/13 PASS）
+
+| 编号 | 结论 | 关键数字 |
+|---|---|---|
+| C01/C02 | 平面角 ↔ 四元数等价 | 0.000000°；最大偏差 `1.11e-16 m` |
+| C03 | 单位换算可逆 | deg↔rad、mm↔m 往返误差 < 1e-9 |
+| C04 | 齿轮比由机构给出 | 0.3 rad → −0.1 rad，`ratio_abs=3.0`，`direction_opposite=True` |
+| C05 | 日内瓦相位可区分 | crank 1.60 → dwell（table −1.5708）；crank 0.00 → index（table −0.7854） |
+| C06 | 凸轮升程不越界 | `[0.00, 75.00] mm`，回到零位 |
+| C07 | 肘节开合单调 | 83° → 0.100 mm（闭）；252° → 3.507 mm（开） |
+| C08 | 缺输入报错 | `AdapterError MISSING_INPUT` |
+| C09 | 求值顺序正确 | `motor → gear_pair → geneva → push_cam → toggle → workpiece_flow` |
+| C10 | 帧↔秒一致 | t=2.4567 s → frame 60 → 2.4583 s @24fps |
+| C11 | 多机构同步 | 21 个对象 / 6 组 `mechanism_states` |
+| C12 | 控制器语义 | 暂停期间位移 Δ=0；reset 后 t=0 |
+| C13 | 逐帧 JSON 可序列化 | stride 8 → 24 条，覆盖 8.0 s |
+
+## 5. D 组 · Blender 实测回读（12/12 PASS）
+
+`scripts/check_scene.py` 会**重新打开** `blend/MechanicalSceneAutoAssembly01.blend`，逐帧 `frame_set` 后读 `matrix_world`，再与同一份 plan 驱动的 runtime 对账。
+
+| 编号 | 结论 | 实测量 |
+|---|---|---|
+| D01 | 回读规模 | **192 帧 × 16 对象**（要求 ≥96 帧） |
+| D02 | 与 runtime 一致 | 最大位置偏差 **0.001 mm**，最大姿态偏差 **0.000°** |
+| D03 | 齿轮比回读 | driver +2865.0° / driven −955.0° → **−0.3333**（理论 −12/36） |
+| D04 | 分度总角 | **+269.62° = 3 × 90°**，反向步进 0 次 |
+| D05 | 台面随槽轮 | 两者差 **0.000°**（同轴） |
+| D06 | 停歇占空比 | 136/191 帧步无转动 = **71.2%**（4 槽理论 75%） |
+| D07 | 推料行程 | **75.00 mm**（= 凸轮升程），x 0.2190..0.2940 |
+| D08 | 夹紧行程 | **3.41 mm**（z 0.0281..0.0315） |
+| D09 | 无冻结物体 | 16/16 个动画对象均改变位姿 |
+| D10 | 周期重复 | 相隔 3.00 s 的位姿差 **0.000 mm**，覆盖 2 个周期 |
+| D11 | 工件输送 | 4/4 工件位移 >20 mm：0.1451 / 0.4403 / 0.5738 / 0.2838 m |
+| D12 | 规模达标 | 192 帧 × 16 对象写入 JSON |
+
+## 6. E 组 · 组合场景（10 PASS + 1 KNOWN）
+
+| 编号 | 结论 | 实测量 |
+|---|---|---|
+| E01 | ≥2 个完整周期 | 8.00 s / 3.00 s = **2.67** |
+| E02 | 分度/停歇交替 | `dwell, index, dwell, index, dwell, index` |
+| E03 | 关键物体非静止 | 分度盘累计 +269.6° |
+| E04 | 方向一致 | 191 个帧步：正向 53 / 反向 0 |
+| E05 | 推料往复 | 换向 5 次，行程 75.00 mm |
+| E06 | 夹紧周期开合 | 压脚 z 换向 5 次，行程 3.41 mm |
+| E07 | ≥2 类运动 | 4 个工件位移 >10 mm，另有转动与直线往复 |
+| E08 | 闭合时不穿透 | 压脚闭合 10 帧，最小间隙 **0.100 mm** |
+| **E08b** | **KNOWN**：分度期间工件扫过压脚占位 | 6 帧、最大 81.8 mm；根因是 XZ 竖直平面布局（GAP-036） |
+| E09 | 推头不穿透工件 | 接触 6 帧，最小 −0.436 mm（接触近似，在 2 mm 容差内） |
+| E10 | 事件表可用 | 事件窗口按 1/fps 生效 |
+
+## 7. 关键数值交叉验证
+
+三个独立来源互相印证，任何一处写错都会在这里露出来：
+
+| 量 | 理论 | runtime | Blender 回读 |
+|---|---|---|---|
+| 减速轴转速 | 60 rpm ÷ 3 = 20 rpm | 1 转/周期（3 s） | +2865° / 8 s ≈ 358°/s ✔ |
+| 齿轮比 | −12/36 = −0.3333 | −0.3333 | −0.3333 ✔ |
+| 分度步长 | 360/4 = 90° | +90°/步 | 3 步 / 270° ✔ |
+| 停歇占比 | 75% | 75%（窗口 0.25） | 71.2%（边界帧效应） |
+| 推料行程 | 凸轮升程 75 mm | 75 mm | 75.00 mm ✔ |
+| 夹紧间隙 | 0.10 / 3.51 mm | 同 | 0.0281..0.0315 m ✔ |
+| 周期重复 | 3.00 s | 3.00 s | 差 0.000 mm ✔ |
+
+## 8. 复现步骤
+
+```bash
+cd experiments/MechanicalSceneAutoAssembly01
+
+# 纯 Python（秒级）
+python reusable/asset_discovery.py --write
+python validation/run_scene_tests.py --fast      # 不含 A10 与 D 组
+
+# Blender：建场 + 双路渲染（约 80 s）
+"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" -b -P scripts/build_scene.py -- --render --detail
+
+# Blender：重新打开 .blend 逐帧回读 → validation/blender_readback.json
+"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" -b -P scripts/check_scene.py
+
+# 完整测试（含 A10 与 D 组）
+python validation/run_scene_tests.py
+
+# 样片与接触表（main_*.png + detail_*.png → 8 s MP4 画中画 + contact_sheet.png）
+python scripts/make_media.py
+```
+
+产物校验：`test_results.txt` 末行应为 `TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1 / SKIP 0`。
+
+## 9. 已知问题与不做的部分
+
+见 `KNOWN_LIMITATIONS.md`（模型边界、9 条限制、升级路径）与 `00_Overview/GAPS.md` 的 GAP-036～GAP-040。摘要：
+
+1. **平面布局导致工件扫过压脚**（E08b，81.8 mm 穿插，6 帧）——运动学正确、布局维度不足。
+2. **夹紧只有 3.41 mm 行程**——肘节是力放大，不是让位机构。
+3. **工件预置、无上料机构**——料仓只是静态示意。
+4. **无动力学**——推料、滑出、夹紧力都是几何量，不是力学结果。
+5. **几何是教学示意**——不能当工业零件尺寸使用。
+
+## 10. 交付物清单
+
+| 文件 | 说明 |
+|---|---|
+| `reusable/asset_registry.json` | 24 条资产，fingerprint `0e5a77360f11c49c` |
+| `validation/scene_plan.json` | 结构化场景方案（4 机构 / 7 连线 / 21 对象 / 14 GAP） |
+| `validation/asset_discovery_results.json` | A 组证据 + 检索探针 |
+| `validation/assembly_validation.json` | spec / plan / runtime / graph / controller 校验 |
+| `validation/motion_samples.json` | 逐帧位姿（stride 8） |
+| `validation/blender_readback.json` | 192 帧 × 16 对象回读 |
+| `validation/test_results.txt` | 55 项明细 |
+| `blend/MechanicalSceneAutoAssembly01.blend` | 192 帧关键帧 |
+| `renders/MechanicalSceneAutoAssembly01_8s.mp4` | 8 s / 1280×720 / 24 fps / 右下特写画中画 |
+| `renders/contact_sheet.png` | 12 帧接触表 |
+| `renders/main_0001..0192.png`、`detail_0001..0192.png` | 原始帧 |

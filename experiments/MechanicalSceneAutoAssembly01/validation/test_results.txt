@@ -1,0 +1,144 @@
+MechanicalSceneAutoAssembly01 - automated test results
+==============================================================================
+run at      : 2026-12-14 17:41:58
+python      : 3.13.16
+stage root  : G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\MechanicalSceneAutoAssembly01
+repo root   : G:\mywork\AI\Project\AI代码动画与3D影视制作知识库
+spec        : intermittent_feeding_machine.json  registry fingerprint 0e5a77360f11c49c
+duration    : 8.0s @ 24fps, cycle 3.0s
+
+--- A. asset discovery ------------------------------------------
+PASS A01   [VERIFIED     ] 注册表可加载且结构合法
+      24 条资产，ok=True，errors=0，warnings=16
+PASS A02   [VERIFIED     ] 无重复登记（id 与 source_path 均唯一）
+      24 id / 24 个唯一实验目录（同一实验多份文档只算一条）
+PASS A03   [VERIFIED     ] 可执行资产的模块入口在磁盘上真实存在
+      21 个可执行资产全部解析成功
+PASS A04   [VERIFIED     ] 验证等级由证据决定，未把未验证能力标为 VERIFIED
+      分级 {'DERIVED': 15, 'VERIFIED': 6, 'UNVERIFIED': 2, 'APPROXIMATION': 1}；VERIFIED 均带 blender_readback 证据
+PASS A05   [VERIFIED     ] 知识文档不会被误当成可执行模块
+      21 个可执行 / 3 个仅文档资产，无 .md 入口
+PASS A06   [VERIFIED     ] 任务书点名的机械机构全部被识别
+      识别: 十字轴万向节(MECH-UJ-001), 齿轮副(MECH-GPR-001), 凸轮(MECH-CAM-001), 曲柄滑块(MECH-SLC-001), Oldham 联轴器(MECH-OLH-001), 离合器/制动器(MECH-CLB-001), 日内瓦(MECH-GNV-001), 肘节(MECH-TGL-001)
+PASS A07   [VERIFIED     ] 按功能/中英文/输入输出检索可用
+      'geneva' -> ['MECH-GNV-001'], '分度' -> ['MECH-GNV-001'], output_kind=linear -> 7 条
+PASS A08   [VERIFIED     ] 按验证等级过滤（不允许低等级混入）
+      VERIFIED 过滤得到 ['MECH-CLB-001', 'MECH-DRV-001', 'MECH-DUJ-001', 'MECH-IDX-001', 'MECH-OLH-001', 'MECH-UJ-001']
+PASS A09   [VERIFIED     ] 本阶段自身与纯文档实验不进入注册表
+      3 条跳过：['CinematicAirlock01', 'MechanicalMotion01', 'MechanicalSceneAutoAssembly01']
+PASS A10   [VERIFIED     ] 新增/重复扫描结果保持确定性
+      两次重扫 fingerprint 0e5a77360f11c49c == 0e5a77360f11c49c == 存档 0e5a77360f11c49c（0.8s）
+
+--- B. scene planning -------------------------------------------
+PASS B01   [VERIFIED     ] 场景描述通过 spec 校验
+      checks 5 项，errors=0
+PASS B02   [VERIFIED     ] 规划结果通过 plan 校验
+      checks 18 项，errors=0
+PASS B03   [VERIFIED     ] 至少组合 3 种不同已有机构
+      4 个机构槽位 / 4 个不同资产: MECH-GPR-001(speed_reduction), MECH-GNV-001(intermittent_indexing), MECH-CAM-001(linear_pushing), MECH-TGL-001(clamping)
+PASS B04   [VERIFIED     ] 每条功能需求都映射到机构或明确记为 GAP
+      覆盖 ['clamping', 'continuous_motor_input', 'intermittent_indexing', 'linear_pushing', 'speed_reduction']；未覆盖 无
+PASS B05   [VERIFIED     ] 被拒候选记录了原因（不是静默丢弃）
+      MECH-IDX-001: no input port of kind rotation; MECH-IDX-001: no input port of kind rotation; MECH-SLC-001: verification APPROXIMATION below required DERIVED
+PASS B06   [VERIFIED     ] 输出含坐标系/连线/时间安排/预期运动
+      connections 7 条，objects 21 个，statics 25 个，gaps 14 条，验证项 12 条
+PASS B07   [VERIFIED     ] 未知能力被明确报告为缺口
+      hydraulic_pressing 未映射到任何模块，写入 coverage/gaps
+PASS B08   [VERIFIED     ] 不满足等级要求的机构不会被强行拼接
+      规划器显式拒绝: NO_CAPABLE_ASSET no asset can deliver linear_push for linear_pushing
+PASS B09   [VERIFIED     ] 不兼容/非法连线给出明确错误
+      破坏连线 -> validate() 报 2 条问题: edge target node missing: no_such_node
+
+--- C. module adaption & runtime --------------------------------
+PASS C01   [VERIFIED     ] 平面角 -> 四元数两种构造一致
+      angle between representations = 0.000000 deg
+PASS C02   [VERIFIED     ] 平面旋转与四元数旋转等价（Y 轴约定一致）
+      max deviation 1.11e-16 m over 5 angles
+PASS C03   [VERIFIED     ] 角度/长度单位换算可逆
+      deg<->rad, mm<->m 往返误差 < 1e-9
+PASS C04   [VERIFIED     ] 齿轮副适配器：传动比与反向由机构本身给出
+      driver 0.3000 rad -> driven -0.1000 rad, ratio_abs=3.0000
+PASS C05   [VERIFIED     ] 日内瓦适配器：停歇/分度相位可区分
+      crank 1.60 rad -> dwell (table -1.5708 rad), crank 0.00 rad -> index (table -0.7854 rad)；分度窗为曲柄角 ±π/slots
+PASS C06   [VERIFIED     ] 凸轮适配器：升程不超行程且能回到零位
+      lift range [0.00, 75.00] mm (declared 75.00 mm)
+PASS C07   [VERIFIED     ] 肘节适配器：开合行程与压脚位置单调
+      凸轮 83 deg -> gap 0.100 mm (闭合), 252 deg -> gap 3.507 mm (张开)
+PASS C08   [VERIFIED     ] 缺失接口/输入给出错误而不是猜测
+      缺输入 -> AdapterError MISSING_INPUT
+PASS C09   [VERIFIED     ] 装配图求值顺序满足依赖（上游先算）
+      顺序 motor -> gear_pair -> geneva -> push_cam -> toggle -> workpiece_flow
+PASS C10   [VERIFIED     ] 时间采样：帧<->秒映射一致
+      t=2.4567s -> frame 60 -> t=2.4583s @ 24fps
+PASS C11   [VERIFIED     ] 同一时刻多机构同步求值，状态含全部对象
+      t=2.0s: 21 个对象, mechanism_states ['gear_pair', 'geneva', 'motor', 'push_cam', 'toggle', 'workpiece_flow']
+PASS C12   [VERIFIED     ] 控制器：播放/暂停/继续/重置/定位语义正确
+      暂停期间推料杆位移不变（Δ=0.00e+00 m），reset 后 t=0
+PASS C13   [VERIFIED     ] 逐帧 JSON 采样输出可序列化且覆盖全时长
+      24 条采样（stride 8），duration 8.0s
+
+--- D. Blender readback -----------------------------------------
+PASS D01_READBACK_FRAMES [VERIFIED     ] readback frames
+      192 frames read back via matrix_world (1..192 @ 24 fps, 16 objects each)
+PASS D02_MATCHES_RUNTIME [VERIFIED     ] matches runtime
+      max |dpos| = 0.001 mm, max dquat = 0.000 deg against the same runtime that authored the keys (worst: (45, 'workpiece_1', 'position'))
+PASS D03_GEAR_RATIO_READBACK [VERIFIED     ] gear ratio readback
+      driver +2865.0 deg, driven -955.0 deg, ratio -0.3333 (expected -0.3333 = -z1/z2)
+PASS D04_INDEX_TOTAL_ANGLE [VERIFIED     ] index total angle
+      wheel turned +269.62 deg over 8.00 s = 3 x 90 deg indexing steps, 0 steps against the indexing direction
+PASS D05_TABLE_FOLLOWS_WHEEL [VERIFIED     ] table follows wheel
+      table turned +269.62 deg, wheel +269.62 deg (same shaft, difference 0.000 deg)
+PASS D06_INDEX_DUTY [VERIFIED     ] index duty
+      136/191 frame steps show no wheel rotation (dwell duty 71.2 %, 4-slot Geneva theory 75 %)
+PASS D07_PUSH_STROKE [VERIFIED     ] push stroke
+      push rod travelled 75.00 mm across the cycle (x 0.2190 .. 0.2940), cam lift 75.00 mm
+PASS D08_CLAMP_TRAVEL [VERIFIED     ] clamp travel
+      clamp pad moved 3.41 mm vertically (z 0.0281 .. 0.0315); toggle geometry gives a short high-force stroke, not a long one
+PASS D09_NO_FROZEN_OBJECT [VERIFIED     ] no frozen object
+      16/16 animated objects change pose; frozen: none
+PASS D10_CYCLE_REPEAT [VERIFIED     ] cycle repeat
+      poses 3.00 s apart agree within 0.000 mm over 2 cycles (worst None)
+PASS D11_WORKPIECE_TRANSPORT [VERIFIED     ] workpiece transport
+      4/4 workpieces ended >20 mm from their start pose (displacements {'workpiece_0': 0.1451, 'workpiece_1': 0.4403, 'workpiece_2': 0.5738, 'workpiece_3': 0.2838})
+PASS D12   [VERIFIED     ] 回读数据规模满足任务书（≥96 帧）
+      192 帧 × 16 对象写入 JSON
+
+--- E. combined scene -------------------------------------------
+PASS E01   [VERIFIED     ] 样片时长覆盖至少两个完整周期
+      8.00s / 3.00s = 2.67 个周期
+PASS E02   [VERIFIED     ] 机构状态切换：分度/停歇在每个周期内交替
+      相位序列 ['dwell', 'index', 'dwell', 'index', 'dwell', 'index']
+PASS E03   [VERIFIED     ] 关键物体全程非静止
+      分度盘累计偏转 +269.6 deg，共 192 帧
+PASS E04   [VERIFIED     ] 分度方向始终一致（无反向抖动）
+      191 帧步进：正向 53 次 / 反向 0 次，累计 +269.6 deg
+PASS E05   [VERIFIED     ] 推料为往复运动（每周期一次推进+回程）
+      推料杆换向 5 次，行程 75.00 mm
+PASS E06   [VERIFIED     ] 夹紧为周期开合（不是一直压着）
+      压脚 z 换向 5 次，行程 3.41 mm
+PASS E07   [VERIFIED     ] 至少 2 类物体运动不同（转动/直线/传输）
+      4 个工件发生 >10 mm 位移，另有分度盘转动与推料杆直线往复
+PASS E08   [VERIFIED     ] 夹紧闭合时不穿透工件（最小间隙 ≥ 0）
+      压脚闭合 10 帧内最小间隙 0.100 mm（压脚底面 - 工件顶面）
+KNOWN E08b  [APPROXIMATION] 分度期间工件扫过压脚占位（平面布局已知干涉）
+      6 帧存在几何穿插，最大 81.8 mm；根因是 XZ 竖直平面布局下工件沿圆弧进入工位，压脚只有 3.4 mm 让位。记为已知干涉，见 GAPS/GAP-036
+PASS E09   [VERIFIED     ] 推料头顶面不穿透工件（接触即推）
+      接触 6 帧，最小间隙 -0.436 mm（工件背面 - 推头顶面）
+PASS E10   [VERIFIED     ] 事件表可用于定位关键动作
+      t=1.50s 附近事件: 无（该时刻不在事件窗内）
+
+==============================================================================
+TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1 / SKIP 0
+  A: PASS 10  FAIL 0  KNOWN 0  SKIP 0
+  B: PASS 9  FAIL 0  KNOWN 0  SKIP 0
+  C: PASS 13  FAIL 0  KNOWN 0  SKIP 0
+  D: PASS 12  FAIL 0  KNOWN 0  SKIP 0
+  E: PASS 10  FAIL 0  KNOWN 1  SKIP 0
+elapsed 1.3s
+
+KNOWN = the behaviour is real and measured, but it is a documented limitation,
+        not a pass: see KNOWN_LIMITATIONS.md and 00_Overview/GAPS.md.
+evidence levels: VERIFIED = executed in this run (or read back from the .blend);
+                 DERIVED = derived from geometry/kinematics without execution;
+                 APPROXIMATION = teaching approximation of a real mechanism;
+                 UNVERIFIED = not checked yet, see KNOWN_LIMITATIONS.md

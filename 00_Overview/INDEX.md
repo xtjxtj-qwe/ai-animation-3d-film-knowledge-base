@@ -1723,3 +1723,132 @@ spec.screen()                                   # 包络重叠筛查（mm）
 5. Oldham 在本链路 e=8 mm，盘心只走 ±4 mm，全景下不可辨——细节请看 `MechanicalOldhamCoupling01` 的单机样片（e=10 mm），不要把"看不清"当成"没动"。
 6. 只能声称"布局 + 运动学链 + 相位调度 + 场景一致"已验证（E2）；轴系动力学、承载、结构、热、装配未验证（GAP-035，上游 GAP-034）。
 7. 样片 180 帧 / 7.5 s 恰好 3 个 2.5 s 周期；改 `FRAMES` 时保持 `DURATION = (FRAMES−1)/FPS`，否则最后一帧会落到周期边界上凭空多出一个"第 4 周期"。
+
+
+## 29. MechanicalSceneAutoAssembly01 · 机械场景自动构建与多机构组合（第六阶段）
+
+第六阶段收口：把前五阶段的机构模块变成一套**可检索、可规划、可组合、可回读**的系统。综合案例是「电机驱动的间歇送料与夹紧装置」——电机（60 rpm）→ 12/36 齿轮副（减速轴 1 转/周期）→ 4 槽日内瓦分度盘（+90°/周期）→ 同轴推料凸轮（升程 75 mm）+ 肘节夹紧（行程 3.41 mm），8 s / 2.67 个周期 / 192 帧逐帧回读。
+
+一句话验收问题：**下一次让它做一台完全不同的机械装置，它能不能只写一份新的场景 JSON，而不重写机构代码？** 本轮答案是可以——规划器与运行时里没有为这个场景写过任何特例分支。
+
+### 29.1 核心结论
+
+- **三层分工是硬边界**：注册表决定"有什么"，规划器决定"用谁"，运行时决定"怎么动"，Blender 只把位姿写成关键帧再把位姿读回来。`build_scene.py` 里没有一行运动公式，`check_scene.py` 里没有一行"应该动多少"。
+- **等级参与决策，而不只是标签**：`min_verification=DERIVED` 让 APPROXIMATION 的曲柄滑块（`MECH-SLC-001`）被**拒绝**并留下理由，而不是为凑够三种机构就用上。
+- **一根分配轴挂三个负载**：齿轮副输出同时驱动日内瓦曲柄、推料凸轮、夹紧凸轮，相位天然同步；三者的相位差靠凸轮轮廓角（50.4°–122.4° / 21.6°–144°）与日内瓦装配偏移（−3.4243 rad）体现。
+- **周期顺序是物理约束**：夹紧 → 推料 → 退回 → 松开 → **再分度**。第一版把分度排在推料前，回读抓到 18 帧、最深 51 mm 的"推头穿过工件"——顺序错了，机构再正确也是错的。
+- **回读口径会骗人**：`acos(dot)` 在 0 附近把 float32 噪声放大成 0.12° 假偏差；首末四元数相减会把 270° 说成 90°。改用 `2·atan2(‖a−b‖,‖a+b‖)` 与累加包裹差分后，192 帧实测最大偏差 0.001 mm / 0.000°。
+- **符号不许在 adapter 里"修正"**：电机顺时针 → 齿轮副反成逆时针 → 日内瓦输出正向 90°。任何一层偷偷取负，画面"也在转"但工件流向全错。
+
+### 29.2 资产清单
+
+| 资产 ID | 文件 | 内容 |
+| --- | --- | --- |
+| `MECH-SAA-K1` | [PRINCIPLES.md](../experiments/MechanicalSceneAutoAssembly01/knowledge/PRINCIPLES.md) | 为什么是三层、三个"不许"、等级如何参与决策、if/else 堆场景为何失败、系统边界 |
+| `MECH-SAA-K2` | [GEOMETRY.md](../experiments/MechanicalSceneAutoAssembly01/knowledge/GEOMETRY.md) | XZ 平面 / Y 层深约定、层深表、布局数值、圆环台面、工件圆弧路径、命名约定 |
+| `MECH-SAA-K3` | [KINEMATICS.md](../experiments/MechanicalSceneAutoAssembly01/knowledge/KINEMATICS.md) | 通道图、数值链与符号、相位窗口、凸轮相位推导、日内瓦装配偏移、肘节力-位移、工件流转、回读口径 |
+| `MECH-SAA-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalSceneAutoAssembly01/knowledge/IMPLEMENTATION_GUIDE.md) | 九步落地、最小示例、加新机构改哪里、13 条排错表、渲染与 ffmpeg、交付自检 |
+| 使用指南 | [SCENE_AUTO_ASSEMBLY_GUIDE.md](SCENE_AUTO_ASSEMBLY_GUIDE.md) | 未来 Agent 的入口：查资产 → 写 JSON → 规划 → 校验 → 取位姿 → 建场 → 回读 → 交付 |
+
+### 29.3 调用入口
+
+```python
+from experiments.MechanicalSceneAutoAssembly01.reusable import coordinate_system as cs  # noqa: F401
+from experiments.MechanicalSceneAutoAssembly01.reusable.asset_registry import (
+    load_registry, search_assets, get_asset, validate_registry,
+)
+from experiments.MechanicalSceneAutoAssembly01.reusable.scene_planner import (
+    load_spec, plan_scene, save_plan,
+)
+from experiments.MechanicalSceneAutoAssembly01.reusable.scene_validator import (
+    validate_spec, validate_plan, validate_against_runtime,
+)
+from experiments.MechanicalSceneAutoAssembly01.reusable.motion_runtime import MotionRuntime
+from experiments.MechanicalSceneAutoAssembly01.reusable.scene_controller import SceneController
+
+reg  = load_registry("experiments/MechanicalSceneAutoAssembly01/reusable/asset_registry.json")
+spec = load_spec("experiments/MechanicalSceneAutoAssembly01/scenes/intermittent_feeding_machine.json")
+plan = plan_scene(spec, reg)
+save_plan(plan, "experiments/MechanicalSceneAutoAssembly01/validation/scene_plan.json")
+
+[ (s["requirement"], s["asset_id"]) for s in plan["selections"] ]
+# [('continuous_motor_input', None), ('speed_reduction', 'MECH-GPR-001'),
+#  ('intermittent_indexing', 'MECH-GNV-001'), ('linear_pushing', 'MECH-CAM-001'),
+#  ('clamping', 'MECH-TGL-001')]
+[ (r["asset_id"], r["reason"]) for r in plan["rejected"] ]
+# [('MECH-IDX-001', 'no input port of kind rotation'),
+#  ('MECH-SLC-001', 'verification APPROXIMATION below required DERIVED')]
+
+runtime = MotionRuntime(plan)
+state   = runtime.sample(1.25)          # {"time","objects","mechanism_states","events"}
+runtime.frames()                        # (frame, t, state) 逐帧
+runtime.motion_samples(stride=1)        # 可直接落盘的逐帧 JSON
+
+ctrl = SceneController(runtime)
+ctrl.play(); ctrl.advance(0.5); ctrl.pause(); ctrl.resume(); ctrl.seek(2.0); ctrl.reset()
+```
+
+Blender 侧（哑执行 + 回读）：
+
+```bash
+blender -b -P scripts/build_scene.py -- --render --detail   # 建场 + 双路渲染，约 80 s
+blender -b -P scripts/check_scene.py                        # 重开 .blend 逐帧回读
+python validation/run_scene_tests.py                        # A–E 五组测试
+```
+
+### 29.4 关键数值（场景参数）
+
+| 项目 | 值 |
+| --- | --- |
+| 电机 / 减速轴 | 60 rpm（ω=2π）→ 12/36 齿轮副 → 20 rpm，1 转/周期（3 s） |
+| 齿轮比（回读） | −0.3333（driver +2865.0° / driven −955.0°） |
+| 日内瓦 | 4 槽，中心距 0.255 m，分度 +90°/周期，装配偏移 −3.4243 rad |
+| 分度窗 / 停歇 | 周期比例 0.42–0.67 / 71.2%（理论 75%） |
+| 推料 | 凸轮升程 75.00 mm，推头 x 0.2190–0.2940（局部坐标） |
+| 夹紧 | φ −0.48→0，间隙 3.507→0.100 mm，垂直行程 **3.41 mm** |
+| 台面 | 圆环 r 0.190–0.235，4 工位 r = 0.200，中心 (0.255, 0) |
+| 工件 | 28×28×36 mm × 4，预置在工位，位移 0.145 / 0.440 / 0.574 / 0.284 m |
+| 时间轴 | 8 s / 24 fps / 192 帧 / 2.67 周期（周期 3 s） |
+| 回读一致性 | 192 帧 × 16 对象，位置 0.001 mm，姿态 0.000° |
+
+### 29.5 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalSceneAutoAssembly01/validation/VALIDATION_REPORT.md) | 四档等级、55 项分组、交叉验证表、复现步骤 |
+| [test_results.txt](../experiments/MechanicalSceneAutoAssembly01/validation/test_results.txt) | 最近一次运行：**PASS 54 / FAIL 0 / KNOWN 1 / SKIP 0** |
+| [blender_readback.json](../experiments/MechanicalSceneAutoAssembly01/validation/blender_readback.json) | 192 帧 × 16 对象 `matrix_world` 回读（12 项全 PASS） |
+| [asset_discovery_results.json](../experiments/MechanicalSceneAutoAssembly01/validation/asset_discovery_results.json) | 24 条资产、fingerprint `0e5a77360f11c49c`、检索探针 |
+| [scene_plan.json](../experiments/MechanicalSceneAutoAssembly01/validation/scene_plan.json) | 4 机构 / 7 连线 / 21 对象 / 25 静态 / 14 GAP / 12 验证项 |
+| [assembly_validation.json](../experiments/MechanicalSceneAutoAssembly01/validation/assembly_validation.json) | spec / plan / runtime / graph / controller 校验 |
+| [motion_samples.json](../experiments/MechanicalSceneAutoAssembly01/validation/motion_samples.json) | 逐帧位姿（stride 8） |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalSceneAutoAssembly01/validation/KNOWN_LIMITATIONS.md) | 模型四层级、9 条限制、升级路径 |
+
+回读要点：齿轮比 −0.3333、分度 +269.62°（3×90°）、停歇 71.2%、推程 75.00 mm、夹紧 3.41 mm、周期重复 0.000 mm、16/16 对象非静止；**已知干涉** 6 帧 / 最大 81.8 mm（工件沿圆弧扫过压脚占位，记为 KNOWN 与 GAP-036）。
+
+### 29.6 复用关系
+
+| 方向 | 说明 |
+|---|---|
+| 上游复用（真 import，经 adapter） | `MechanicalGearPair01`：`standard_external_pair`/`SpurGear`；`MechanicalGenevaDrive01`：`GenevaSpec`/`GenevaDrive`/`build_geneva_wheel`/`build_lock_cam`/`build_crank_arm`；`MechanicalCamFollower01`：`CamMotion`/`PhaseConfig`；`MechanicalToggleLinkage01`：`ToggleSpec`/`ToggleDrive` |
+| 未并入（有意） | `MechanicalSliderCrank01`（APPROXIMATION，被等级约束拒绝，作为"不凑数"的证据）；`MechanicalIndexingAssembly01`（组合级资产，无 rotation 输入端口，被拒并记录原因） |
+| 下游供用 | 任何"多机构定相位协同 + 需要逐帧位姿"的场景：换一份 `scenes/*.json` 即可复用整套规划与运行时 |
+
+### 29.7 检索词
+
+- 场景自动构建 / scene auto assembly / 机构组合 / mechanism composition
+- 资产注册 / asset registry / 能力检索 / capability search / 证据等级 / verification level
+- 多机构同步 / phase scheduling / 相位窗口 / 分配轴 / distribution shaft
+- 间歇送料 / intermittent feeding / 分度 + 推料 + 夹紧 / index-push-clamp
+- 逐帧回读 / matrix_world readback / 四元数 / quaternion / 符号连续性
+- 适配层 / adapter / 端口图 / assembly graph / 统一时间基 / one time base
+
+### 29.8 Agent 调用说明
+
+1. **先 `search_assets`，再写代码**。命中后读 `limitations`，它比 `capabilities` 更能决定方案能不能用。
+2. **场景描述只写功能词与节拍**，不要写机构名；规划器的 `rejected` 列表必须看，那是"为什么没选更合适的那个"。
+3. **不要在 adapter 里改方向或单位以外的东西**；符号属于机构，`build_scene.py` 只执行。
+4. **回读口径照抄**：累加包裹差分求角度、`2·atan2(‖a−b‖,‖a+b‖)` 求姿态差、平台段折叠后数换向。
+5. **周期顺序不能改**：夹紧 → 推料 → 退回 → 松开 → 分度。改顺序会出现"推头穿过工件"，且只在回读里可见。
+6. 只能声称"组合 + 相位 + 接口 + 回读"已验证；力学、结构、精度、上料、真实夹紧力未验证（GAP-036～GAP-040）。
+7. 样片 8 s / 192 帧恰好 2.67 个 3 s 周期；改时长时保持 `frames = duration × fps`，否则最后一帧会落在分度窗中间。

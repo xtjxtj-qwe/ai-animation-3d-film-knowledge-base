@@ -1,0 +1,945 @@
+{
+  "generated_by": "validation/run_scene_tests.py",
+  "spec_validation": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "SPEC-SCHEMA",
+        "ok": true,
+        "severity": "error",
+        "detail": "schema ok"
+      },
+      {
+        "id": "SPEC-REQ-KNOWN",
+        "ok": true,
+        "severity": "error",
+        "detail": "5 known requirement(s); unknown=[]"
+      },
+      {
+        "id": "SPEC-DURATION",
+        "ok": true,
+        "severity": "error",
+        "detail": "duration 8.0s / cycle 3.0s = 2.667 complete cycles (need >= 2)"
+      },
+      {
+        "id": "SPEC-FRAMES",
+        "ok": true,
+        "severity": "error",
+        "detail": "192 frames at 24 fps (need >= 96 for readback)"
+      },
+      {
+        "id": "SPEC-OUTPUT",
+        "ok": true,
+        "severity": "warning",
+        "detail": "output flags = {'blender': True, 'render': True, 'validation': True, 'fps': 24, 'resolution': [1280, 720]}"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "passed": 5,
+    "total": 5
+  },
+  "plan_validation": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "PLAN-KEYS",
+        "ok": true,
+        "severity": "error",
+        "detail": "all present"
+      },
+      {
+        "id": "PLAN-COVERAGE",
+        "ok": true,
+        "severity": "error",
+        "detail": "0 unsatisfied function(s), all reported in gaps"
+      },
+      {
+        "id": "PLAN-ASSETS",
+        "ok": true,
+        "severity": "error",
+        "detail": "all selected assets verified in registry"
+      },
+      {
+        "id": "PLAN-PORTS",
+        "ok": true,
+        "severity": "error",
+        "detail": "7 connections resolved"
+      },
+      {
+        "id": "PLAN-ACYCLIC",
+        "ok": true,
+        "severity": "error",
+        "detail": "topological order ['motor', 'gear_pair', 'geneva', 'push_cam', 'toggle', 'workpiece_flow']"
+      },
+      {
+        "id": "PLAN-MECH-COUNT",
+        "ok": true,
+        "severity": "error",
+        "detail": "4 distinct mechanisms ['cam_follower', 'gear_pair', 'geneva', 'toggle'] (need >= 3)"
+      },
+      {
+        "id": "PLAN-MOTION-TYPES",
+        "ok": true,
+        "severity": "error",
+        "detail": "motion types = ['intermittent_rotation', 'linear_translation', 'linkage_swing', 'rotation_continuous', 'workpiece_transfer'] (need >= 2)"
+      },
+      {
+        "id": "PLAN-PHASE-CLAMP",
+        "ok": true,
+        "severity": "error",
+        "detail": "clamp closed (0.06, 0.12) covers push (0.14, 0.25), opens (0.34, 0.4)"
+      },
+      {
+        "id": "PLAN-PHASE-INDEX-FREE",
+        "ok": true,
+        "severity": "error",
+        "detail": "index (0.42, 0.67) runs while the clamp is open"
+      },
+      {
+        "id": "PLAN-PHASE-PUSH",
+        "ok": true,
+        "severity": "error",
+        "detail": "push (0.14, 0.25) runs before index (0.42, 0.67), no overlap"
+      },
+      {
+        "id": "PLAN-PHASE-ORDER",
+        "ok": true,
+        "severity": "error",
+        "detail": "phase order = ['entry', 'clamp_close', 'push', 'retract', 'clamp_open', 'index', 'release', 'idle']"
+      },
+      {
+        "id": "PLAN-CYCLES",
+        "ok": true,
+        "severity": "error",
+        "detail": "2 complete cycles in 8.0s"
+      },
+      {
+        "id": "PLAN-OBJECT-NAMES",
+        "ok": true,
+        "severity": "error",
+        "detail": "21 objects, duplicates=[]"
+      },
+      {
+        "id": "PLAN-OBJECT-STYLE",
+        "ok": true,
+        "severity": "warning",
+        "detail": "all names lower_snake_case"
+      },
+      {
+        "id": "PLAN-OBJECT-BINDING",
+        "ok": true,
+        "severity": "error",
+        "detail": "21 animated objects bound to mechanism nodes"
+      },
+      {
+        "id": "PLAN-NO-CAMERA-MOTION",
+        "ok": true,
+        "severity": "error",
+        "detail": "camera is not part of the mechanism graph"
+      },
+      {
+        "id": "PLAN-COORD",
+        "ok": true,
+        "severity": "error",
+        "detail": "coordinate system = XZ, m, rad, axis Y"
+      },
+      {
+        "id": "PLAN-GAPS",
+        "ok": true,
+        "severity": "error",
+        "detail": "14 known limitation(s) recorded"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "passed": 18,
+    "total": 18
+  },
+  "runtime_validation": {
+    "ok": false,
+    "checks": [
+      {
+        "id": "RUN-OBJECTS",
+        "ok": true,
+        "severity": "error",
+        "detail": "21 animated objects present in state dict"
+      },
+      {
+        "id": "RUN-NOT-STATIC",
+        "ok": true,
+        "severity": "error",
+        "detail": "all 21 animated objects move"
+      },
+      {
+        "id": "RUN-INDEX-ANGLE",
+        "ok": false,
+        "severity": "error",
+        "detail": "table turned 269.99 deg over 8.0s, expected -180.00 deg (2 completed indexes x 90.0 deg, single direction)"
+      },
+      {
+        "id": "RUN-INDEX-DUTY",
+        "ok": true,
+        "severity": "error",
+        "detail": "table moves during 31% of the samples (a 4-slot Geneva indexes 25% of the cycle)"
+      },
+      {
+        "id": "RUN-PUSH-STROKE",
+        "ok": true,
+        "severity": "error",
+        "detail": "pusher stroke 0.0750 m vs cam lift 0.0750 m"
+      },
+      {
+        "id": "RUN-CLAMP-GAP",
+        "ok": true,
+        "severity": "error",
+        "detail": "clamp gap range [0.100, 3.507] mm"
+      },
+      {
+        "id": "RUN-CLAMP-STROKE",
+        "ok": true,
+        "severity": "warning",
+        "detail": "clamp stroke 3.407 mm"
+      },
+      {
+        "id": "RUN-GEAR-DIRECTION",
+        "ok": true,
+        "severity": "error",
+        "detail": "driver 2880.0 deg, driven -960.0 deg (opposite senses)"
+      },
+      {
+        "id": "RUN-GEAR-RATIO",
+        "ok": true,
+        "severity": "error",
+        "detail": "|driven/driver| = 0.3333"
+      }
+    ],
+    "errors": [
+      {
+        "id": "RUN-INDEX-ANGLE",
+        "ok": false,
+        "severity": "error",
+        "detail": "table turned 269.99 deg over 8.0s, expected -180.00 deg (2 completed indexes x 90.0 deg, single direction)"
+      }
+    ],
+    "warnings": [],
+    "passed": 8,
+    "total": 9
+  },
+  "graph": {
+    "order": [
+      "motor",
+      "gear_pair",
+      "geneva",
+      "push_cam",
+      "toggle",
+      "workpiece_flow"
+    ],
+    "nodes": [
+      {
+        "name": "motor",
+        "kind": "source",
+        "adapter": null,
+        "inputs": {},
+        "outputs": {
+          "shaft_angle_rad": "rotation",
+          "shaft_omega_rad_s": "rotation",
+          "revs": "ratio"
+        }
+      },
+      {
+        "name": "gear_pair",
+        "kind": "adapter",
+        "adapter": "gear_pair",
+        "inputs": {
+          "driver_angle_rad": "rotation"
+        },
+        "outputs": {
+          "driver_angle_rad": "rotation",
+          "driven_angle_rad": "rotation",
+          "ratio_abs": "ratio",
+          "center_distance_m": "length"
+        }
+      },
+      {
+        "name": "geneva",
+        "kind": "adapter",
+        "adapter": "geneva",
+        "inputs": {
+          "crank_angle_rad": "rotation"
+        },
+        "outputs": {
+          "crank_angle_rad": "rotation",
+          "table_angle_rad": "rotation_intermittent",
+          "index_fraction": "ratio",
+          "output_omega_ratio": "ratio",
+          "phase": "state",
+          "cycle_index": "state"
+        }
+      },
+      {
+        "name": "push_cam",
+        "kind": "adapter",
+        "adapter": "cam_follower",
+        "inputs": {
+          "cam_angle_rad": "rotation"
+        },
+        "outputs": {
+          "lift_m": "linear",
+          "velocity_m_s": "linear",
+          "phase": "state",
+          "cam_angle_rad": "rotation"
+        }
+      },
+      {
+        "name": "toggle",
+        "kind": "adapter",
+        "adapter": "toggle",
+        "inputs": {
+          "cam_angle_rad": "rotation"
+        },
+        "outputs": {
+          "phi_rad": "rotation",
+          "joint": "point2d",
+          "pin": "point2d",
+          "pad": "point2d",
+          "fixed_pivot": "point2d",
+          "pad_z_m": "linear",
+          "gap_m": "length",
+          "mechanical_gain": "ratio",
+          "locked": "state",
+          "closed": "state",
+          "cam_lift": "ratio",
+          "cam_phase": "state"
+        }
+      },
+      {
+        "name": "workpiece_flow",
+        "kind": "model",
+        "adapter": null,
+        "inputs": {
+          "table_angle_rad": "rotation_intermittent",
+          "clamp_locked": "state",
+          "pusher_lift_m": "linear"
+        },
+        "outputs": {
+          "objects": "model"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "src": "motor",
+        "src_ch": "shaft_angle_rad",
+        "dst": "gear_pair",
+        "dst_ch": "driver_angle_rad",
+        "kind": "rotation",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "gear_pair",
+        "src_ch": "driven_angle_rad",
+        "dst": "geneva",
+        "dst_ch": "crank_angle_rad",
+        "kind": "rotation",
+        "gain": 1.0,
+        "offset": -3.4243359924128742
+      },
+      {
+        "src": "gear_pair",
+        "src_ch": "driven_angle_rad",
+        "dst": "push_cam",
+        "dst_ch": "cam_angle_rad",
+        "kind": "rotation",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "gear_pair",
+        "src_ch": "driven_angle_rad",
+        "dst": "toggle",
+        "dst_ch": "cam_angle_rad",
+        "kind": "rotation",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "geneva",
+        "src_ch": "table_angle_rad",
+        "dst": "workpiece_flow",
+        "dst_ch": "table_angle_rad",
+        "kind": "rotation_intermittent",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "toggle",
+        "src_ch": "closed",
+        "dst": "workpiece_flow",
+        "dst_ch": "clamp_locked",
+        "kind": "state",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "push_cam",
+        "src_ch": "lift_m",
+        "dst": "workpiece_flow",
+        "dst_ch": "pusher_lift_m",
+        "kind": "linear",
+        "gain": 1.0,
+        "offset": 0.0
+      }
+    ],
+    "issues": []
+  },
+  "controller": {
+    "transport": {
+      "state": "IDLE",
+      "time_s": 0.0,
+      "frame": 1,
+      "cycle": 0,
+      "cycle_fraction": 0.0,
+      "duration_s": 8.0,
+      "fps": 24,
+      "events_seen": 0
+    },
+    "scene": {
+      "objects": [
+        "clamp_link_in",
+        "clamp_link_out",
+        "clamp_pad",
+        "clamp_pin",
+        "clamp_yoke",
+        "driven_gear",
+        "driver_gear",
+        "geneva_crank_arm",
+        "geneva_lock_cam",
+        "geneva_pin",
+        "geneva_wheel",
+        "index_table",
+        "motor_shaft",
+        "push_cam",
+        "push_rod",
+        "pusher_head",
+        "reduced_shaft",
+        "workpiece_0",
+        "workpiece_1",
+        "workpiece_2",
+        "workpiece_3"
+      ],
+      "cycle_seconds": 3.0,
+      "duration_s": 8.0
+    }
+  },
+  "workpiece_flow": {
+    "stations": 4,
+    "station_radius": 0.2,
+    "block_size": 0.028,
+    "slots": [
+      {
+        "name": "workpiece_0",
+        "index": 0,
+        "station0": 1,
+        "push_cycle": 0,
+        "start_angle": 0.0,
+        "release_time": 0.651825
+      },
+      {
+        "name": "workpiece_1",
+        "index": 1,
+        "station0": 0,
+        "push_cycle": 1,
+        "start_angle": 1.570796,
+        "release_time": 3.651825
+      },
+      {
+        "name": "workpiece_2",
+        "index": 2,
+        "station0": 3,
+        "push_cycle": 2,
+        "start_angle": -3.141593,
+        "release_time": 6.651825
+      },
+      {
+        "name": "workpiece_3",
+        "index": 3,
+        "station0": 2,
+        "push_cycle": 3,
+        "start_angle": -1.570796,
+        "release_time": 9.651825
+      }
+    ],
+    "note": "工件流转是运动学编排：位置由台面角 + 推料头位置推出，不含碰撞/摩擦"
+  },
+  "checks": [
+    {
+      "group": "B",
+      "id": "B01",
+      "name": "场景描述通过 spec 校验",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "checks 5 项，errors=0",
+      "data": {
+        "checks": [
+          {
+            "id": "SPEC-SCHEMA",
+            "ok": true,
+            "severity": "error",
+            "detail": "schema ok"
+          },
+          {
+            "id": "SPEC-REQ-KNOWN",
+            "ok": true,
+            "severity": "error",
+            "detail": "5 known requirement(s); unknown=[]"
+          },
+          {
+            "id": "SPEC-DURATION",
+            "ok": true,
+            "severity": "error",
+            "detail": "duration 8.0s / cycle 3.0s = 2.667 complete cycles (need >= 2)"
+          },
+          {
+            "id": "SPEC-FRAMES",
+            "ok": true,
+            "severity": "error",
+            "detail": "192 frames at 24 fps (need >= 96 for readback)"
+          },
+          {
+            "id": "SPEC-OUTPUT",
+            "ok": true,
+            "severity": "warning",
+            "detail": "output flags = {'blender': True, 'render': True, 'validation': True, 'fps': 24, 'resolution': [1280, 720]}"
+          }
+        ],
+        "errors": []
+      }
+    },
+    {
+      "group": "B",
+      "id": "B02",
+      "name": "规划结果通过 plan 校验",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "checks 18 项，errors=0",
+      "data": {
+        "checks": [
+          {
+            "id": "PLAN-KEYS",
+            "ok": true,
+            "severity": "error",
+            "detail": "all present"
+          },
+          {
+            "id": "PLAN-COVERAGE",
+            "ok": true,
+            "severity": "error",
+            "detail": "0 unsatisfied function(s), all reported in gaps"
+          },
+          {
+            "id": "PLAN-ASSETS",
+            "ok": true,
+            "severity": "error",
+            "detail": "all selected assets verified in registry"
+          },
+          {
+            "id": "PLAN-PORTS",
+            "ok": true,
+            "severity": "error",
+            "detail": "7 connections resolved"
+          },
+          {
+            "id": "PLAN-ACYCLIC",
+            "ok": true,
+            "severity": "error",
+            "detail": "topological order ['motor', 'gear_pair', 'geneva', 'push_cam', 'toggle', 'workpiece_flow']"
+          },
+          {
+            "id": "PLAN-MECH-COUNT",
+            "ok": true,
+            "severity": "error",
+            "detail": "4 distinct mechanisms ['cam_follower', 'gear_pair', 'geneva', 'toggle'] (need >= 3)"
+          },
+          {
+            "id": "PLAN-MOTION-TYPES",
+            "ok": true,
+            "severity": "error",
+            "detail": "motion types = ['intermittent_rotation', 'linear_translation', 'linkage_swing', 'rotation_continuous', 'workpiece_transfer'] (need >= 2)"
+          },
+          {
+            "id": "PLAN-PHASE-CLAMP",
+            "ok": true,
+            "severity": "error",
+            "detail": "clamp closed (0.06, 0.12) covers push (0.14, 0.25), opens (0.34, 0.4)"
+          },
+          {
+            "id": "PLAN-PHASE-INDEX-FREE",
+            "ok": true,
+            "severity": "error",
+            "detail": "index (0.42, 0.67) runs while the clamp is open"
+          },
+          {
+            "id": "PLAN-PHASE-PUSH",
+            "ok": true,
+            "severity": "error",
+            "detail": "push (0.14, 0.25) runs before index (0.42, 0.67), no overlap"
+          },
+          {
+            "id": "PLAN-PHASE-ORDER",
+            "ok": true,
+            "severity": "error",
+            "detail": "phase order = ['entry', 'clamp_close', 'push', 'retract', 'clamp_open', 'index', 'release', 'idle']"
+          },
+          {
+            "id": "PLAN-CYCLES",
+            "ok": true,
+            "severity": "error",
+            "detail": "2 complete cycles in 8.0s"
+          },
+          {
+            "id": "PLAN-OBJECT-NAMES",
+            "ok": true,
+            "severity": "error",
+            "detail": "21 objects, duplicates=[]"
+          },
+          {
+            "id": "PLAN-OBJECT-STYLE",
+            "ok": true,
+            "severity": "warning",
+            "detail": "all names lower_snake_case"
+          },
+          {
+            "id": "PLAN-OBJECT-BINDING",
+            "ok": true,
+            "severity": "error",
+            "detail": "21 animated objects bound to mechanism nodes"
+          },
+          {
+            "id": "PLAN-NO-CAMERA-MOTION",
+            "ok": true,
+            "severity": "error",
+            "detail": "camera is not part of the mechanism graph"
+          },
+          {
+            "id": "PLAN-COORD",
+            "ok": true,
+            "severity": "error",
+            "detail": "coordinate system = XZ, m, rad, axis Y"
+          },
+          {
+            "id": "PLAN-GAPS",
+            "ok": true,
+            "severity": "error",
+            "detail": "14 known limitation(s) recorded"
+          }
+        ]
+      }
+    },
+    {
+      "group": "B",
+      "id": "B03",
+      "name": "至少组合 3 种不同已有机构",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "4 个机构槽位 / 4 个不同资产: MECH-GPR-001(speed_reduction), MECH-GNV-001(intermittent_indexing), MECH-CAM-001(linear_pushing), MECH-TGL-001(clamping)",
+      "data": {
+        "selections": [
+          {
+            "requirement": "continuous_motor_input",
+            "asset_id": null,
+            "node": "motor",
+            "reason": "场景内置运动源（电机），不属于知识库资产"
+          },
+          {
+            "requirement": "speed_reduction",
+            "asset_id": "MECH-GPR-001",
+            "node": "gear_pair",
+            "reason": "外啮合直齿轮副 声明 rotation_reduction，端口 rotation->rotation 匹配，证据等级 DERIVED；候选 6 个，评分 85"
+          },
+          {
+            "requirement": "intermittent_indexing",
+            "asset_id": "MECH-GNV-001",
+            "node": "geneva",
+            "reason": "外日内瓦槽轮分度机构 声明 intermittent_indexing，端口 rotation->rotation_intermittent 匹配，证据等级 DERIVED；候选 2 个，评分 85"
+          },
+          {
+            "requirement": "linear_pushing",
+            "asset_id": "MECH-CAM-001",
+            "node": "push_cam",
+            "reason": "盘形凸轮—直动从动件 声明 linear_push，端口 rotation->linear 匹配，证据等级 DERIVED；候选 3 个，评分 52"
+          },
+          {
+            "requirement": "clamping",
+            "asset_id": "MECH-TGL-001",
+            "node": "toggle",
+            "reason": "肘节夹紧机构 声明 clamping，端口 rotation->linear 匹配，证据等级 DERIVED；候选 1 个，评分 60"
+          }
+        ]
+      }
+    },
+    {
+      "group": "B",
+      "id": "B04",
+      "name": "每条功能需求都映射到机构或明确记为 GAP",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "覆盖 ['clamping', 'continuous_motor_input', 'intermittent_indexing', 'linear_pushing', 'speed_reduction']；未覆盖 无"
+    },
+    {
+      "group": "B",
+      "id": "B05",
+      "name": "被拒候选记录了原因（不是静默丢弃）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "MECH-IDX-001: no input port of kind rotation; MECH-IDX-001: no input port of kind rotation; MECH-SLC-001: verification APPROXIMATION below required DERIVED",
+      "data": {
+        "rejected": [
+          {
+            "function_id": "F3",
+            "asset_id": "MECH-IDX-001",
+            "reason": "no input port of kind rotation",
+            "verification_level": "VERIFIED"
+          },
+          {
+            "function_id": "F4",
+            "asset_id": "MECH-IDX-001",
+            "reason": "no input port of kind rotation",
+            "verification_level": "VERIFIED"
+          },
+          {
+            "function_id": "F4",
+            "asset_id": "MECH-SLC-001",
+            "reason": "verification APPROXIMATION below required DERIVED",
+            "verification_level": "APPROXIMATION"
+          }
+        ]
+      }
+    },
+    {
+      "group": "B",
+      "id": "B06",
+      "name": "输出含坐标系/连线/时间安排/预期运动",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "connections 7 条，objects 21 个，statics 25 个，gaps 14 条，验证项 12 条"
+    },
+    {
+      "group": "B",
+      "id": "B07",
+      "name": "未知能力被明确报告为缺口",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "hydraulic_pressing 未映射到任何模块，写入 coverage/gaps"
+    },
+    {
+      "group": "B",
+      "id": "B08",
+      "name": "不满足等级要求的机构不会被强行拼接",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "规划器显式拒绝: NO_CAPABLE_ASSET no asset can deliver linear_push for linear_pushing"
+    },
+    {
+      "group": "B",
+      "id": "B09",
+      "name": "不兼容/非法连线给出明确错误",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "破坏连线 -> validate() 报 2 条问题: edge target node missing: no_such_node"
+    },
+    {
+      "group": "C",
+      "id": "C01",
+      "name": "平面角 -> 四元数两种构造一致",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "angle between representations = 0.000000 deg"
+    },
+    {
+      "group": "C",
+      "id": "C02",
+      "name": "平面旋转与四元数旋转等价（Y 轴约定一致）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "max deviation 1.11e-16 m over 5 angles"
+    },
+    {
+      "group": "C",
+      "id": "C03",
+      "name": "角度/长度单位换算可逆",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "deg<->rad, mm<->m 往返误差 < 1e-9"
+    },
+    {
+      "group": "C",
+      "id": "C04",
+      "name": "齿轮副适配器：传动比与反向由机构本身给出",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "driver 0.3000 rad -> driven -0.1000 rad, ratio_abs=3.0000"
+    },
+    {
+      "group": "C",
+      "id": "C05",
+      "name": "日内瓦适配器：停歇/分度相位可区分",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "crank 1.60 rad -> dwell (table -1.5708 rad), crank 0.00 rad -> index (table -0.7854 rad)；分度窗为曲柄角 ±π/slots"
+    },
+    {
+      "group": "C",
+      "id": "C06",
+      "name": "凸轮适配器：升程不超行程且能回到零位",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "lift range [0.00, 75.00] mm (declared 75.00 mm)"
+    },
+    {
+      "group": "C",
+      "id": "C07",
+      "name": "肘节适配器：开合行程与压脚位置单调",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "凸轮 83 deg -> gap 0.100 mm (闭合), 252 deg -> gap 3.507 mm (张开)"
+    },
+    {
+      "group": "C",
+      "id": "C08",
+      "name": "缺失接口/输入给出错误而不是猜测",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "缺输入 -> AdapterError MISSING_INPUT"
+    },
+    {
+      "group": "C",
+      "id": "C09",
+      "name": "装配图求值顺序满足依赖（上游先算）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "顺序 motor -> gear_pair -> geneva -> push_cam -> toggle -> workpiece_flow"
+    },
+    {
+      "group": "C",
+      "id": "C10",
+      "name": "时间采样：帧<->秒映射一致",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "t=2.4567s -> frame 60 -> t=2.4583s @ 24fps"
+    },
+    {
+      "group": "C",
+      "id": "C11",
+      "name": "同一时刻多机构同步求值，状态含全部对象",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "t=2.0s: 21 个对象, mechanism_states ['gear_pair', 'geneva', 'motor', 'push_cam', 'toggle', 'workpiece_flow']"
+    },
+    {
+      "group": "C",
+      "id": "C12",
+      "name": "控制器：播放/暂停/继续/重置/定位语义正确",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "暂停期间推料杆位移不变（Δ=0.00e+00 m），reset 后 t=0"
+    },
+    {
+      "group": "C",
+      "id": "C13",
+      "name": "逐帧 JSON 采样输出可序列化且覆盖全时长",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "24 条采样（stride 8），duration 8.0s"
+    },
+    {
+      "group": "E",
+      "id": "E01",
+      "name": "样片时长覆盖至少两个完整周期",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "8.00s / 3.00s = 2.67 个周期"
+    },
+    {
+      "group": "E",
+      "id": "E02",
+      "name": "机构状态切换：分度/停歇在每个周期内交替",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "相位序列 ['dwell', 'index', 'dwell', 'index', 'dwell', 'index']"
+    },
+    {
+      "group": "E",
+      "id": "E03",
+      "name": "关键物体全程非静止",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "分度盘累计偏转 +269.6 deg，共 192 帧"
+    },
+    {
+      "group": "E",
+      "id": "E04",
+      "name": "分度方向始终一致（无反向抖动）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "191 帧步进：正向 53 次 / 反向 0 次，累计 +269.6 deg"
+    },
+    {
+      "group": "E",
+      "id": "E05",
+      "name": "推料为往复运动（每周期一次推进+回程）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "推料杆换向 5 次，行程 75.00 mm"
+    },
+    {
+      "group": "E",
+      "id": "E06",
+      "name": "夹紧为周期开合（不是一直压着）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "压脚 z 换向 5 次，行程 3.41 mm"
+    },
+    {
+      "group": "E",
+      "id": "E07",
+      "name": "至少 2 类物体运动不同（转动/直线/传输）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "4 个工件发生 >10 mm 位移，另有分度盘转动与推料杆直线往复"
+    },
+    {
+      "group": "E",
+      "id": "E08",
+      "name": "夹紧闭合时不穿透工件（最小间隙 ≥ 0）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "压脚闭合 10 帧内最小间隙 0.100 mm（压脚底面 - 工件顶面）"
+    },
+    {
+      "group": "E",
+      "id": "E08b",
+      "name": "分度期间工件扫过压脚占位（平面布局已知干涉）",
+      "status": "KNOWN",
+      "level": "APPROXIMATION",
+      "detail": "6 帧存在几何穿插，最大 81.8 mm；根因是 XZ 竖直平面布局下工件沿圆弧进入工位，压脚只有 3.4 mm 让位。记为已知干涉，见 GAPS/GAP-036"
+    },
+    {
+      "group": "E",
+      "id": "E09",
+      "name": "推料头顶面不穿透工件（接触即推）",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "接触 6 帧，最小间隙 -0.436 mm（工件背面 - 推头顶面）"
+    },
+    {
+      "group": "E",
+      "id": "E10",
+      "name": "事件表可用于定位关键动作",
+      "status": "PASS",
+      "level": "VERIFIED",
+      "detail": "t=1.50s 附近事件: 无（该时刻不在事件窗内）"
+    }
+  ]
+}
