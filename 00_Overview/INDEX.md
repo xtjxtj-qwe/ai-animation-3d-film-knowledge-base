@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-indexing-assembly-01`（第四阶段任务 5，已完成）；任务 1–4 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-universal-joint-01`（第五阶段任务 1，已完成）；第四阶段任务 1–5 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -1284,3 +1284,93 @@ state = IndexingAssemblyDrive(IndexingSpec()).sample(1.6)
 2. 分度窗口内推料杆必须为 0.318 m，不能只靠视觉判断。
 3. 推料行程必须越过 0.455 m 台面边缘，否则工件会被下一分度带回。
 4. 第五周期结束后停止，不自动合并 main。
+
+## 24. MechanicalUniversalJoint01 · 十字轴万向节（第五阶段任务 1）
+
+### 24.1 核心结论
+
+- 两根相交轴通过十字轴传递旋转，输出转角满足 `tanφ = cosα·tanθ`，实现时用 `atan2(cosα·sinθ, cosθ)` 处理象限。
+- 瞬时角速度比 `ω_out/ω_in = cosα/(1-sin²α·sin²θ)`；极值 `cosα`（θ=0）与 `1/cosα`（θ=90°），周期 π，即一圈两次速度波动。
+- 三组夹角 0°/15°/30°：ratio 分别为恒定 1 / `0.965926…1.035276` / `0.866025…1.154701`；30° 时瞬时速度偏差约 ±15.5%。
+- 输入一圈输出一圈（`∫ratio dθ = 2π`），但 `mean(dθ/dφ) = (1-sin²α/2)/cosα ≠ 1`（30° 时 1.010363）。这两条必须分开验证。
+- 耳轴相位约定：θ=0 时主动耳轴沿 `+Z`（垂直于两轴平面），φ=0 时从动耳轴沿 `(sinα,−cosα,0)`（在两轴平面内）。此约定下 `a·b ≡ 0` 当且仅当 φ 正确，几何正交性因此成为运动学的独立校验。
+- 样片 108 帧 / 4.5 s，输入两圈；相机固定，运动全部来自物体变换。
+
+### 24.2 参数与 A/B/C 组
+
+| 组 | 夹角 | ratio 范围 | 用途 |
+|---|---|---|---|
+| A | 0° | 1.000000 恒定 | 等速基准，φ≡θ |
+| B | 15° | 0.965926 … 1.035276 | 常用工况量级 |
+| C | 30° | 0.866025 … 1.154701 | 样片工况，波动可见 |
+
+样片显示参数：`fork_radius 0.050`、`cross_half_span 0.068`、`arm_width 0.013`、`tube_radius 0.017`、两侧轴长 `0.145`。模块默认值为 `0.042 / 0.052 / 0.016 / 0.018 / 0.230`，两组参数互不覆盖。
+
+### 24.3 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---|---|---|
+| `MECH-UJ-K1` | [PRINCIPLES.md](../experiments/MechanicalUniversalJoint01/knowledge/PRINCIPLES.md) | 机构构成、二倍频波动成因、平均转速、二次力矩缺失、常见误解 |
+| `MECH-UJ-K2` | [GEOMETRY.md](../experiments/MechanicalUniversalJoint01/knowledge/GEOMETRY.md) | 坐标约定、耳轴相位、尺寸自检、网格构造、装配关系、干涉筛查边界 |
+| `MECH-UJ-K3` | [KINEMATICS.md](../experiments/MechanicalUniversalJoint01/knowledge/KINEMATICS.md) | `tanφ` 关系、ratio 推导、积分恒等式与测度、数值微分、Blender 实现、角度比较写法 |
+| `MECH-UJ-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalUniversalJoint01/knowledge/IMPLEMENTATION_GUIDE.md) | 目录、调用方式、跨实验导入、渲染命令、场景要点、参数经验、改动前检查 |
+
+### 24.4 可调用模块
+
+| 文件 | 导出 | 依赖 |
+|---|---|---|
+| [universal_joint_geometry.py](../experiments/MechanicalUniversalJoint01/reusable/universal_joint_geometry.py) | `UJSpec`、`cross_trunnion_axes`、`build_tube`、`build_fork`、`build_cross`、`MeshData` | Python 标准库 |
+| [universal_joint_kinematics.py](../experiments/MechanicalUniversalJoint01/reusable/universal_joint_kinematics.py) | `UniversalJoint`、`UJState` | 上述 geometry |
+| [universal_joint_validation.py](../experiments/MechanicalUniversalJoint01/reusable/universal_joint_validation.py) | `validate_universal_joint()` | 上述两模块 |
+
+调用入口：
+
+```python
+from reusable import UJSpec, UniversalJoint, cross_trunnion_axes
+
+spec  = UJSpec(angle_rad=math.radians(30.0))
+joint = UniversalJoint(spec)
+state = joint.sample(math.radians(90.0))
+state.ratio                   # 1.154701
+state.phi_out_unwrapped_rad   # 连续输出角，可直接做关键帧
+```
+
+跨实验导入必须用 `sys.path.insert(0, <repo root>)` + `from experiments.MechanicalUniversalJoint01.reusable... import ...`；把 `reusable/` 直接加进 `sys.path` 会因相对 import 失败。
+
+### 24.5 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalUniversalJoint01/validation/VALIDATION_REPORT.md) | 50 项测试分组、关键数值、回读公差 |
+| [run_universal_joint_tests.py](../experiments/MechanicalUniversalJoint01/validation/run_universal_joint_tests.py) | 可复现测试入口 |
+| [blender_readback.json](../experiments/MechanicalUniversalJoint01/validation/blender_readback.json) | 108 帧实际变换回读（E2） |
+| [blender_motion.json](../experiments/MechanicalUniversalJoint01/validation/blender_motion.json) | 写入场景的期望角度，供对照 |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalUniversalJoint01/validation/KNOWN_LIMITATIONS.md) | 动力学、二次力矩、面级干涉、适用范围 |
+| [source_metrics.json](../experiments/MechanicalUniversalJoint01/validation/source_metrics.json) | 参数、测试计数、回读误差、样片指标 |
+
+回读结论：叉耳方向最大偏差 `0.0237°`、耳轴正交性偏差 `0.000024°`、回读比值与模型比值最大差 `0.00044`；残差为 float32 量化。
+
+### 24.6 复用关系
+
+| 方向 | 说明 |
+|---|---|
+| 上游复用 | 无。本库此前没有相交轴关节模块，引用齿轮/带/链模块改名即违反复用规则 |
+| 下游供用 | 第五阶段任务 2 `MechanicalDoubleUniversalJoint01` 通过公开接口调用 `UniversalJoint`、`UJSpec`、`cross_trunnion_axes` |
+| 后续供用 | 任务 5 `MechanicalDrivetrainAssembly01` 的输入段 |
+
+### 24.7 检索词
+
+- 十字轴万向节 / Cardano joint / Hooke joint / U-joint
+- 相交轴传动 / intersecting-axis drive
+- 不等速传动 / non-constant velocity
+- 速度波动 / two-per-revolution velocity fluctuation
+- 叉架相位 / yoke phase
+- 二次力矩 / secondary couple
+
+### 24.8 Agent 调用说明
+
+1. 需要"两根有夹角的轴怎么传旋转"时用本条目，不要用齿轮副（平行轴定比）替代。
+2. 报结论时必须带上夹角：α=0 才等速，任何 α>0 都有二倍频波动。禁止写成"万向节等速传动"。
+3. 需要等速时不要改本模块，改用任务 2 的双万向节（平行轴 + 等夹角 + 正确相位三个条件同时成立）。
+4. 只能声称运动学与 Blender 回读已验证；动力学、承载、二次力矩、面级干涉均未验证，见 GAP-031。
+5. 样片看不出速度波动，速度波动的证据在 `validation/test_results.txt`，不要用视频代替数值。

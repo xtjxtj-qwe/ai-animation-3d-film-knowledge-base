@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalUniversalJoint01 · 十字轴万向节）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-UJ-001`；第五阶段入口项；下游 `MechanicalDoubleUniversalJoint01`
+- 知识来源：本轮 `MechanicalUniversalJoint01` 相交轴闭式运动学、耳轴相位约束、50 项测试、108 帧样片与回读
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/universal_joint_geometry.py`、`universal_joint_kinematics.py`、`universal_joint_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_universal_joint_tests.py`、`test_results.txt`、`validation_results.json`、`blender_motion.json`、`blender_readback.json`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`。
+  - 新增 `scripts/build_universal_joint.py`、`scripts/check_universal_joint.py`、`blend/MechanicalUniversalJoint01.blend`、720×720 / 24 fps / 108 帧 / 4.500 s MP4、6 帧接触表与 6 张静帧。
+  - 更新 `00_Overview/INDEX.md` 第 24 节、本 CHANGELOG、`GAPS.md`（新增 GAP-031）。
+- 验证方式：`50 PASS, 0 FAIL`；三组夹角 ratio 极值 `cosα`/`secα` 与解析式一致；解析 vs 数值微分差 `1.01e-12`；`∫ratio dθ=2π`；Blender 108 帧回读叉耳方向 `0.0237°`、耳轴正交性 `0.000024°`、比值误差 `0.00044`；最小示例实际输出三组表
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（纯运动学；无二次力矩、承载、摩擦、面级干涉）
+- 分支：`learning/mechanical-universal-joint-01`；基线 `342bfbfe6fae0a1b3cbe964bf8516e9ac6ea7a29`
+
+---
+
 ## 2026-12-14（MechanicalIndexingAssembly01 · 间歇送料组合）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-INDEX-001`；复用 `MECH-GENEVA-001`、`MECH-CAM-001`；阶段综合任务

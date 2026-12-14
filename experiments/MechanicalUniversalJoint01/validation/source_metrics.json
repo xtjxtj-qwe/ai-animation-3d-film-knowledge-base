@@ -1,0 +1,117 @@
+{
+  "experiment": "MechanicalUniversalJoint01",
+  "asset_id": "MJ-UJ-01",
+  "branch": "learning/mechanical-universal-joint-01",
+  "base_commit": "342bfbfe6fae0a1b3cbe964bf8516e9ac6ea7a29",
+  "status": "VERIFIED",
+  "evidence_level": "E2",
+  "source_files": [
+    "reusable/universal_joint_geometry.py",
+    "reusable/universal_joint_kinematics.py",
+    "reusable/universal_joint_validation.py",
+    "reusable/__init__.py",
+    "examples/minimal_example.py",
+    "validation/run_universal_joint_tests.py",
+    "scripts/build_universal_joint.py",
+    "scripts/check_universal_joint.py"
+  ],
+  "geometry": {
+    "default_spec": {
+      "angle_rad": 0.2617993877991494,
+      "fork_radius_m": 0.042,
+      "fork_arm_width_m": 0.016,
+      "fork_arm_thickness_m": 0.014,
+      "cross_pin_radius_m": 0.008,
+      "cross_half_span_m": 0.052,
+      "tube_radius_m": 0.018,
+      "input_length_m": 0.230,
+      "output_length_m": 0.230
+    },
+    "scene_spec": {
+      "angle_deg": 30.0,
+      "fork_radius_m": 0.050,
+      "fork_arm_width_m": 0.013,
+      "cross_half_span_m": 0.068,
+      "tube_radius_m": 0.017,
+      "input_length_m": 0.145,
+      "output_length_m": 0.145
+    },
+    "convention": {
+      "input_axis": [1.0, 0.0, 0.0],
+      "output_axis_deg_about_z": 30.0,
+      "input_trunnion_at_theta_zero": [0.0, 0.0, 1.0],
+      "output_trunnion_at_phi_zero": [0.5, -0.8660254037844387, 0.0]
+    }
+  },
+  "angle_cases_deg": [0.0, 15.0, 30.0],
+  "kinematics": {
+    "law": "tan(phi) = cos(alpha) * tan(theta), evaluated as atan2(cos(alpha)*sin(theta), cos(theta))",
+    "ratio_law": "cos(alpha) / (1 - sin^2(alpha) * sin^2(theta))",
+    "cases": {
+      "0": {"ratio_min": 1.0, "ratio_max": 1.0, "ratio_period_rad": 3.141592653589793},
+      "15": {"ratio_min": 0.9659258262890683, "ratio_max": 1.0352761804100832, "ratio_period_rad": 3.141592653589793},
+      "30": {"ratio_min": 0.8660254037844387, "ratio_max": 1.1547005383792517, "ratio_period_rad": 3.141592653589793}
+    },
+    "integrals": {
+      "integral_ratio_over_turn_rad": 6.283185307179586,
+      "mean_ratio_theta_uniform": 1.0,
+      "mean_inverse_ratio_theta_uniform_15deg": 1.000601,
+      "mean_inverse_ratio_theta_uniform_30deg": 1.010363
+    }
+  },
+  "tests": {
+    "total": 50,
+    "pass": 50,
+    "fail": 0,
+    "groups": {"geometry": 11, "0deg": 12, "15deg": 12, "30deg": 12, "guard": 5, "monotone": 1},
+    "entry": "validation/run_universal_joint_tests.py",
+    "results_txt": "validation/test_results.txt",
+    "results_json": "validation/validation_results.json"
+  },
+  "blender": {
+    "version": "4.5.10 LTS",
+    "engine": "BLENDER_WORKBENCH",
+    "resolution": [720, 720],
+    "fps": 24,
+    "frames": 108,
+    "duration_s": 4.5,
+    "input_turns": 2.0,
+    "readback_frames": 108,
+    "max_arm_direction_error_deg": 0.023718,
+    "max_trunnion_perpendicularity_error_deg": 0.000024,
+    "max_ratio_error_vs_model": 0.000442,
+    "max_output_axis_deviation_deg": 0.013988,
+    "angular_tolerance_deg": 0.05,
+    "readback_passed": true,
+    "blend": "blend/MechanicalUniversalJoint01.blend",
+    "blend_bytes": 619625,
+    "video": "renders/universal_joint_01.mp4",
+    "video_bytes": 402982,
+    "contact_sheet": "renders/universal_joint_contact_sheet.png",
+    "contact_sheet_frames": [1, 8, 14, 21, 27, 41],
+    "stills": [
+      "renders/stills/universal_joint_f001.png",
+      "renders/stills/universal_joint_f008.png",
+      "renders/stills/universal_joint_f014.png",
+      "renders/stills/universal_joint_f021.png",
+      "renders/stills/universal_joint_f027.png",
+      "renders/stills/universal_joint_f041.png"
+    ],
+    "motion_note": "Camera is static; every pixel change comes from object transforms."
+  },
+  "reuse": {
+    "imports_from_previous_experiments": [],
+    "exports_for_next_stage": [
+      "UJSpec",
+      "UniversalJoint",
+      "UJState",
+      "cross_trunnion_axes",
+      "build_tube",
+      "build_fork",
+      "build_cross",
+      "validate_universal_joint"
+    ],
+    "note": "No earlier module is imported: no previous experiment models an intersecting-axis joint, and reusing a gear or belt module here would be a rename, not a reuse. Task 2 (double universal joint) imports this module through its public names."
+  },
+  "limitations_ref": "validation/KNOWN_LIMITATIONS.md"
+}
