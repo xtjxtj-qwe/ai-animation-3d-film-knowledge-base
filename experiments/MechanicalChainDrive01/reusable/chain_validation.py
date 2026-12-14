@@ -5,8 +5,16 @@ from __future__ import annotations
 import math
 from typing import Dict, List
 
-from .chain_geometry import ChainPath, average_chain_speed, pitch_radius
-from .chain_motion import ChainDrive
+from .chain_geometry import (
+    ChainPath,
+    PolygonChainPath,
+    average_chain_speed,
+    inverse_polygon_displacement,
+    pitch_radius,
+    polygon_displacement,
+    polygon_phase,
+)
+from .chain_motion import ChainDrive, PolygonChainDrive
 
 
 def _dist(a, b) -> float:
@@ -102,6 +110,140 @@ def validate_chain(path: ChainPath, drive: ChainDrive) -> Dict[str, object]:
             "speed_ratio": drive.speed_ratio,
             "chain_speed_avg_m_s": drive.chain_speed_avg,
             "polygon": pm,
+        },
+    }
+
+
+def validate_polygon_chain(path: PolygonChainPath, drive: PolygonChainDrive,
+                           samples: int = 24, integrate_samples: int = 4096,
+                           speed_tol: float = 1e-5) -> Dict[str, object]:
+    """Validate the phase-consistent polygon displacement model."""
+    checks: List[Dict[str, object]] = []
+
+    def check(name: str, ok: bool, detail: object = "") -> None:
+        checks.append({"name": name, "passed": bool(ok), "detail": detail})
+
+    p = path.pitch_m
+    z1 = path.sprocket_a.teeth
+    z2 = path.sprocket_b.teeth
+    target = path.link_count * p
+    check("polygon path length equals N*p", abs(path.length_m - target) < 1e-8,
+          {"length": path.length_m, "target": target, "error": path.length_m - target})
+    check("polygon path closure", path.closure_error_m() < 1e-9, path.closure_error_m())
+    check("integer even link count", path.link_count >= 8 and path.link_count % 2 == 0,
+          path.link_count)
+    check("engaged tooth counts positive", path.teeth_on_a > 0 and path.teeth_on_b > 0,
+          {"A": path.teeth_on_a, "B": path.teeth_on_b})
+
+    # The analytic displacement is the integral of v=omega*R*cos(phi).
+    check("displacement zero at zero angle", abs(polygon_displacement(0.0, p, z1)) < 1e-12)
+    check("one tooth displacement equals pitch",
+          abs(polygon_displacement(2 * math.pi / z1, p, z1) - p) < 1e-12,
+          polygon_displacement(2 * math.pi / z1, p, z1))
+    check("one revolution displacement equals z*p",
+          abs(polygon_displacement(2 * math.pi, p, z1) - z1 * p) < 1e-12,
+          polygon_displacement(2 * math.pi, p, z1))
+    check("inverse displacement round trip",
+          max(abs(polygon_displacement(inverse_polygon_displacement(i * p / 4, p, z1), p, z1)
+                  - i * p / 4) for i in range(8)) < 1e-10)
+    check("negative displacement odd extension",
+          abs(polygon_displacement(-2 * math.pi / z1, p, z1) + p) < 1e-12)
+
+    # Numerically integrate the instantaneous speed for one revolution.
+    t_end = 2.0 * math.pi / abs(drive.omega_a)
+    n = integrate_samples
+    dt = t_end / n
+    integral = 0.5 * (abs(drive.speed(0.0)) + abs(drive.speed(t_end)))
+    for i in range(1, n):
+        integral += abs(drive.speed(i * dt))
+    integral *= dt
+    check("numerical speed integral equals z*p", abs(integral - z1 * p) < 1e-6,
+          {"integral": integral, "target": z1 * p, "error": integral - z1 * p})
+    check("displacement at one revolution equals integral",
+          abs(abs(drive.displacement(t_end)) - integral) < 1e-6,
+          {"displacement": abs(drive.displacement(t_end)), "integral": integral})
+
+    # Finite-difference ds/dt and the analytic polygon speed.
+    dt_fd = 1e-7
+    fd_error = 0.0
+    for i in range(8):
+        theta = (i + 0.25) * (2 * math.pi / z1) / 8
+        t = theta / abs(drive.omega_a)
+        s0 = drive.displacement(t)
+        s1 = drive.displacement(t + dt_fd)
+        fd = (s1 - s0) / dt_fd
+        fd_error = max(fd_error, abs(fd - drive.speed(t)))
+    check("finite difference matches v=omega*R*cos(phi)", fd_error < speed_tol,
+          {"max_error_m_s": fd_error, "tol": speed_tol})
+
+    check("all instant speeds within polygon band",
+          all(path.sprocket_a.pitch_radius_m * abs(drive.omega_a) * math.cos(math.pi / z1) - 1e-9
+              <= abs(drive.speed(t)) <= path.sprocket_a.pitch_radius_m * abs(drive.omega_a) + 1e-9
+              for t in [i * t_end / 64 for i in range(64)]),
+          {"v_min": path.sprocket_a.pitch_radius_m * abs(drive.omega_a) * math.cos(math.pi / z1),
+           "v_max": path.sprocket_a.pitch_radius_m * abs(drive.omega_a)})
+
+    # Two-sprocket phase consistency.
+    max_b_residual = 0.0
+    max_phase_angle_error = 0.0
+    for i in range(samples):
+        t = i / samples * t_end
+        st = drive.sample(t)
+        max_b_residual = max(max_b_residual, abs(st.b_polygon_speed_residual_m_s))
+        expected = inverse_polygon_displacement(st.chain_displacement_m, p, z2)
+        max_phase_angle_error = max(max_phase_angle_error,
+                                    abs((st.theta_b_rad - expected + math.pi) % (2 * math.pi) - math.pi))
+    check("driven sprocket phase from inverse displacement", max_phase_angle_error < 1e-9,
+          max_phase_angle_error)
+    check("both sprockets share chain speed", max_b_residual < 1e-9, max_b_residual)
+
+    # Position and velocity continuity at a tooth boundary.
+    theta_b = 2 * math.pi / z1
+    eps = 1e-8
+    s_before = polygon_displacement(theta_b - eps, p, z1)
+    s_after = polygon_displacement(theta_b + eps, p, z1)
+    check("displacement continuous at tooth boundary",
+          abs(s_before - p) < 1e-7 and abs(s_after - p) < 1e-7,
+          {"before": s_before, "after": s_after, "p": p})
+    tb = theta_b / abs(drive.omega_a)
+    speed_before = drive.speed(max(0.0, tb - eps / abs(drive.omega_a)))
+    speed_after = drive.speed(tb + eps / abs(drive.omega_a))
+    check("speed continuous at tooth boundary", abs(speed_after - speed_before) < 1e-6,
+          {"before": speed_before, "after": speed_after})
+    check("velocity sign follows omega", drive.speed(0.0) * drive.omega_a > 0)
+
+    # Motion actually advances links.
+    st1 = drive.sample(t_end / 4)
+    st0 = drive.sample(0.0)
+    moved = math.hypot(st1.link_centres[0][0] - st0.link_centres[0][0],
+                       st1.link_centres[0][1] - st0.link_centres[0][1])
+    check("chain links advance with displacement", moved > 0.001, moved)
+
+    # Reverse direction.
+    rev = PolygonChainDrive(path, -abs(drive.omega_a))
+    srev = rev.displacement(t_end)
+    check("reverse displacement negative", srev < 0.0, srev)
+    check("reverse theta_b negative", rev.theta_b(t_end) < 0.0, rev.theta_b(t_end))
+    check("reverse speed negative", rev.speed(0.0) < 0.0, rev.speed(0.0))
+
+    return {
+        "passes": all(c["passed"] for c in checks),
+        "checks": checks,
+        "metrics": {
+            "pitch_m": p,
+            "z1": z1,
+            "z2": z2,
+            "link_count": path.link_count,
+            "path_length_m": path.length_m,
+            "center_distance_m": path.center_distance_m,
+            "center_distance_error_m": path.center_distance_error_m,
+            "teeth_on_a": path.teeth_on_a,
+            "teeth_on_b": path.teeth_on_b,
+            "numeric_integral_m": integral,
+            "target_zp_m": z1 * p,
+            "fd_speed_error_m_s": fd_error,
+            "b_speed_residual_m_s": max_b_residual,
+            "mean_ratio": drive.mean_ratio,
         },
     }
 

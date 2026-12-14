@@ -8,7 +8,7 @@
 
 - 知识文档：链传动原理、链轮/链条几何、链传动运动学与多边形效应。
 - 可复用模块：`chain_geometry.py`、`chain_motion.py`、`chain_validation.py`。
-- 验证：A/B 两组参数、54 项自动测试、整数链节与中心距误差记录、Blender 96 帧样片与实测。
+- 验证：A/B 两组参数、旧平均速度模型 54 项测试、多边形细化 62 项测试、整数链节与中心距误差记录、Blender 96 帧样片与实测。
 
 ## 关键结论
 
@@ -34,7 +34,9 @@ renders/           4 s MP4、关键帧、contact sheet
 ```powershell
 cd experiments/MechanicalChainDrive01
 python validation/run_chain_tests.py
+python validation/run_polygon_tests.py
 python reusable/examples/minimal_example.py
+python examples/polygon_minimal_example.py
 ```
 
 最小示例实际输出 `MINIMAL_EXAMPLE_OK`。
@@ -47,6 +49,21 @@ python reusable/examples/minimal_example.py
 | B | 0.015875 | 18 | 36 | 0.400 | 78 | 0.401703 | +1.703 | 1.238250 |
 
 两组均为 `ω1 = 2π rad/s`，`i=2.0`，开口链同向。
+
+## 第三批细化：相位一致的多边形位移
+
+本分支新增 `PolygonChainPath` 与 `PolygonChainDrive`，把链节位置推进与瞬时多边形速度积分对齐；旧的平均速度模型保留为 `AverageSpeedChainDrive` / `ChainDrive` 供对照。
+
+```powershell
+python validation/run_polygon_tests.py
+```
+
+| 组 | p (m) | z1 | z2 | N | L=Np (m) | 拟合 C (m) | C 误差 (mm) |
+|---|---|---|---|---|---|---|---|
+| A | 0.0127 | 15 | 30 | 70 | 0.889000 | 0.300092 | +0.092 |
+| B | 0.015875 | 18 | 36 | 78 | 1.238250 | 0.402230 | +2.230 |
+
+A 组在 `ω1=2π rad/s` 时：一齿位移严格 `0.0127 m`，一圈位移 `0.1905 m`，数值积分误差 `< 1e-6 m`；多边形位移相对平均速度模型的最大位置修正约 `±1.79e-5 m`。细节见 `knowledge/POLYGON_REFINEMENT.md` 与 `validation/POLYGON_REFINE_REPORT.md`。
 
 ## 边界
 

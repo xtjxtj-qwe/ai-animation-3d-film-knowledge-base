@@ -1,0 +1,322 @@
+{
+  "A": {
+    "passes": true,
+    "checks": [
+      {
+        "name": "polygon path length equals N*p",
+        "passed": true,
+        "detail": {
+          "length": 0.889,
+          "target": 0.889,
+          "error": 0.0
+        }
+      },
+      {
+        "name": "polygon path closure",
+        "passed": true,
+        "detail": 0.0
+      },
+      {
+        "name": "integer even link count",
+        "passed": true,
+        "detail": 70
+      },
+      {
+        "name": "engaged tooth counts positive",
+        "passed": true,
+        "detail": {
+          "A": 7,
+          "B": 16
+        }
+      },
+      {
+        "name": "displacement zero at zero angle",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "one tooth displacement equals pitch",
+        "passed": true,
+        "detail": 0.012699999999999998
+      },
+      {
+        "name": "one revolution displacement equals z*p",
+        "passed": true,
+        "detail": 0.1905
+      },
+      {
+        "name": "inverse displacement round trip",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "negative displacement odd extension",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "numerical speed integral equals z*p",
+        "passed": true,
+        "detail": {
+          "integral": 0.19049999983397578,
+          "target": 0.1905,
+          "error": -1.6602422214795354e-10
+        }
+      },
+      {
+        "name": "displacement at one revolution equals integral",
+        "passed": true,
+        "detail": {
+          "displacement": 0.1905,
+          "integral": 0.19049999983397578
+        }
+      },
+      {
+        "name": "finite difference matches v=omega*R*cos(phi)",
+        "passed": true,
+        "detail": {
+          "max_error_m_s": 1.1767675944795997e-08,
+          "tol": 1e-05
+        }
+      },
+      {
+        "name": "all instant speeds within polygon band",
+        "passed": true,
+        "detail": {
+          "v_min": 0.18770639865039468,
+          "v_max": 0.19189987125621683
+        }
+      },
+      {
+        "name": "driven sprocket phase from inverse displacement",
+        "passed": true,
+        "detail": 0.0
+      },
+      {
+        "name": "both sprockets share chain speed",
+        "passed": true,
+        "detail": 2.7755575615628914e-17
+      },
+      {
+        "name": "displacement continuous at tooth boundary",
+        "passed": true,
+        "detail": {
+          "before": 0.012699999701255987,
+          "after": 0.01270000029874401,
+          "p": 0.0127
+        }
+      },
+      {
+        "name": "speed continuous at tooth boundary",
+        "passed": true,
+        "detail": {
+          "before": 0.18770639904937694,
+          "after": 0.18770639904937694
+        }
+      },
+      {
+        "name": "velocity sign follows omega",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "chain links advance with displacement",
+        "passed": true,
+        "detail": 0.04287968411278771
+      },
+      {
+        "name": "reverse displacement negative",
+        "passed": true,
+        "detail": -0.1905
+      },
+      {
+        "name": "reverse theta_b negative",
+        "passed": true,
+        "detail": -3.1415926535897927
+      },
+      {
+        "name": "reverse speed negative",
+        "passed": true,
+        "detail": -0.18770639865039468
+      }
+    ],
+    "metrics": {
+      "pitch_m": 0.0127,
+      "z1": 15,
+      "z2": 30,
+      "link_count": 70,
+      "path_length_m": 0.889,
+      "center_distance_m": 0.30009167475898624,
+      "center_distance_error_m": 9.167475898624877e-05,
+      "teeth_on_a": 7,
+      "teeth_on_b": 16,
+      "numeric_integral_m": 0.19049999983397578,
+      "target_zp_m": 0.1905,
+      "fd_speed_error_m_s": 1.1767675944795997e-08,
+      "b_speed_residual_m_s": 2.7755575615628914e-17,
+      "mean_ratio": 0.5
+    }
+  },
+  "B": {
+    "passes": true,
+    "checks": [
+      {
+        "name": "polygon path length equals N*p",
+        "passed": true,
+        "detail": {
+          "length": 1.2382499999999999,
+          "target": 1.23825,
+          "error": -2.220446049250313e-16
+        }
+      },
+      {
+        "name": "polygon path closure",
+        "passed": true,
+        "detail": 0.0
+      },
+      {
+        "name": "integer even link count",
+        "passed": true,
+        "detail": 78
+      },
+      {
+        "name": "engaged tooth counts positive",
+        "passed": true,
+        "detail": {
+          "A": 8,
+          "B": 19
+        }
+      },
+      {
+        "name": "displacement zero at zero angle",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "one tooth displacement equals pitch",
+        "passed": true,
+        "detail": 0.015875
+      },
+      {
+        "name": "one revolution displacement equals z*p",
+        "passed": true,
+        "detail": 0.28575
+      },
+      {
+        "name": "inverse displacement round trip",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "negative displacement odd extension",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "numerical speed integral equals z*p",
+        "passed": true,
+        "detail": {
+          "integral": 0.2857499993082332,
+          "target": 0.28575,
+          "error": -6.917668105010932e-10
+        }
+      },
+      {
+        "name": "displacement at one revolution equals integral",
+        "passed": true,
+        "detail": {
+          "displacement": 0.28575,
+          "integral": 0.2857499993082332
+        }
+      },
+      {
+        "name": "finite difference matches v=omega*R*cos(phi)",
+        "passed": true,
+        "detail": {
+          "max_error_m_s": 1.4701174499975878e-08,
+          "tol": 1e-05
+        }
+      },
+      {
+        "name": "all instant speeds within polygon band",
+        "passed": true,
+        "detail": {
+          "v_min": 0.2828426096525551,
+          "v_max": 0.28720591281641633
+        }
+      },
+      {
+        "name": "driven sprocket phase from inverse displacement",
+        "passed": true,
+        "detail": 0.0
+      },
+      {
+        "name": "both sprockets share chain speed",
+        "passed": true,
+        "detail": 0.0
+      },
+      {
+        "name": "displacement continuous at tooth boundary",
+        "passed": true,
+        "detail": {
+          "before": 0.015874999549842006,
+          "after": 0.015875000450157994,
+          "p": 0.015875
+        }
+      },
+      {
+        "name": "speed continuous at tooth boundary",
+        "passed": true,
+        "detail": {
+          "before": 0.2828426101512829,
+          "after": 0.2828426101512829
+        }
+      },
+      {
+        "name": "velocity sign follows omega",
+        "passed": true,
+        "detail": ""
+      },
+      {
+        "name": "chain links advance with displacement",
+        "passed": true,
+        "detail": 0.06415487748623337
+      },
+      {
+        "name": "reverse displacement negative",
+        "passed": true,
+        "detail": -0.28575
+      },
+      {
+        "name": "reverse theta_b negative",
+        "passed": true,
+        "detail": -3.141592653589793
+      },
+      {
+        "name": "reverse speed negative",
+        "passed": true,
+        "detail": -0.2828426096525551
+      }
+    ],
+    "metrics": {
+      "pitch_m": 0.015875,
+      "z1": 18,
+      "z2": 36,
+      "link_count": 78,
+      "path_length_m": 1.2382499999999999,
+      "center_distance_m": 0.40222954032316194,
+      "center_distance_error_m": 0.002229540323161916,
+      "teeth_on_a": 8,
+      "teeth_on_b": 19,
+      "numeric_integral_m": 0.2857499993082332,
+      "target_zp_m": 0.28575,
+      "fd_speed_error_m_s": 1.4701174499975878e-08,
+      "b_speed_residual_m_s": 0.0,
+      "mean_ratio": 0.5
+    }
+  },
+  "summary": {
+    "pass": 62,
+    "fail": 0
+  }
+}

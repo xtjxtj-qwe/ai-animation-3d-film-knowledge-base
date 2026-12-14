@@ -17,6 +17,24 @@
 
 ---
 
+## 2026-12-14（MechanicalChainPolygonRefine01 · 链多边形相位细化）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；不重渲染、不改历史实验）
+- 涉及条目：实验资产 `MECH-CHAIN-001` 的细化；关联 GAP-020、GAP-021；不改 30 条领域条目状态
+- 知识来源：本轮 `MechanicalChainDrive01` 相位一致多边形位移推导、62 项自动测试与数值积分；旧平均速度 `ChainDrive` 对照
+- 变更内容：
+  - 新增 `knowledge/POLYGON_REFINEMENT.md`。
+  - `reusable/chain_geometry.py` 增加 `polygon_phase`、`polygon_displacement`、`inverse_polygon_displacement`、`PolygonChainPath`、`make_polygon_chain_path`。
+  - `reusable/chain_motion.py` 增加 `PolygonChainDrive`、`PolygonChainState`；新增 `chain_motion_average.py` 保留 `AverageSpeedChainDrive` 对照。
+  - `reusable/chain_validation.py` 增加 `validate_polygon_chain`；修复追加时被截断的 `validate_chain_pair` 定义。
+  - 新增 `validation/run_polygon_tests.py`、`polygon_test_results.txt`、`polygon_refine_results.json`、`POLYGON_REFINE_REPORT.md`、`plot_polygon_phase.py`、`polygon_phase_curves.png`；新增 `examples/polygon_minimal_example.py`。
+  - 更新 `README.md`、`reusable/README.md`、`00_Overview/INDEX.md` 第 14.8 节、本 CHANGELOG、`GAPS.md`（新增 GAP-021）。
+- 验证方式：`62 PASS, 0 FAIL`；A 组 `N=70,L=0.889 m,C_fit=0.300092 m`；B 组 `N=78,L=1.23825 m,C_fit=0.402230 m`；一圈积分 `0.1904999998 m` 对 `0.1905 m`；有限差分速度误差 `1.18e-8 m/s`；最小示例实际 `POLYGON_EXAMPLE_OK`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS（本轮未调用 Blender 重渲染）
+- 实际项目验证：否（仅代码/运动学验证；未做滚子接触、载荷、磨损、寿命验证）
+- 分支：`learning/mechanical-chain-polygon-refine-01`
+
+---
+
 ## 2026-12-14（MechanicalChainDrive01 · 链传动实验）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-CHAIN-001`；关联 `MECH-BELT-001`、`MECH-GEAR-001`、`MECH-PLANET-001`、`MECH-RACK-001`、TA-001、QC-001、QC-002，但不改其状态
@@ -24,7 +42,7 @@
 - 变更内容：
   - 新增 `knowledge/CHAIN_PRINCIPLES.md`、`CHAIN_GEOMETRY.md`、`CHAIN_KINEMATICS.md`。
   - 新增纯 Python `reusable/chain_geometry.py`、`chain_motion.py`、`chain_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
-  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`chain_validation_results.json`、`blender_motion.csv`、`blender_metrics.json` 与可复现测试脚本。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`polygon_test_results.txt`、`chain_validation_results.json`、`blender_motion.csv`、`blender_metrics.json` 与可复现测试脚本。
   - 新增 `scripts/build_chain_drive.py`、`scripts/make_chain_stills.py`、`blend/MechanicalChainDrive01_B.blend`、4 s MP4、contact sheet 与关键帧。
   - 更新 `00_Overview/INDEX.md` 第 14 节、本 CHANGELOG、`GAPS.md`（新增 GAP-020）。
 - 验证方式：A/B 两组 `54 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；A 组 `N=70`、`L=0.889 m`、`C=0.299576 m`；B 组 `N=78`、`L=1.238250 m`、`C=0.401703 m`；B 组 Blender 96 帧链节位置误差 `1.36e-8 m`、朝向误差 `1.12e-5°`；视频 1080×1080 / 24 fps / 4.000 s
@@ -41,7 +59,7 @@
 - 变更内容：
   - 新增 `knowledge/BELT_PRINCIPLES.md`、`BELT_GEOMETRY.md`、`BELT_KINEMATICS.md`。
   - 新增纯 Python `reusable/belt_geometry.py`、`belt_motion.py`、`belt_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
-  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`belt_validation_results.json`、开/交叉两组 `blender_motion_*.csv`、`blender_markers_*.json`、`blender_metrics.json` 与可复现测试/分析脚本。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`polygon_test_results.txt`、`belt_validation_results.json`、开/交叉两组 `blender_motion_*.csv`、`blender_markers_*.json`、`blender_metrics.json` 与可复现测试/分析脚本。
   - 新增 `scripts/build_belt_drive.py`、`scripts/render_belt_drive.py`、`blend/MechanicalBeltDrive01_open.blend`、`blend/MechanicalBeltDrive01_crossed.blend`、两条 4 s MP4、两条 contact sheet 与关键帧。
   - 更新 `00_Overview/INDEX.md` 第 13 节、本 CHANGELOG、`GAPS.md`（新增 GAP-019）。
 - 验证方式：A/B 两组 × 开/交叉 `66 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；A 组开口近似带长相对误差 `3.44e-5`；Blender 两条 96 帧样片的带轮角度误差 `5.23e-5°` / `2.61e-5°`，带标记路径误差 `2.94e-8 m` / `2.93e-8 m`；视频 1080×1080 / 24 fps / 4.000 s / 96 帧
@@ -58,7 +76,7 @@
 - 变更内容：
   - 新增 `knowledge/PLANETARY_PRINCIPLES.md`、`PLANETARY_GEOMETRY_AND_ASSEMBLY.md`、`PLANETARY_KINEMATICS.md`。
   - 新增纯 Python `reusable/planetary_geometry.py`、`planetary_kinematics.py`、`planetary_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
-  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`planetary_validation_results.json`、`blender_motion.csv`、`blender_metrics.json` 与可复现测试/分析脚本。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`polygon_test_results.txt`、`planetary_validation_results.json`、`blender_motion.csv`、`blender_metrics.json` 与可复现测试/分析脚本。
   - 新增 `scripts/build_planetary_gear.py`、`scripts/render_planetary_gear.py`、`blend/MechanicalPlanetaryGear01.blend`、`renders/MechanicalPlanetaryGear01_4s.mp4`、5 张关键帧与 contact sheet。
   - 更新 `00_Overview/INDEX.md` 第 12 节、本 CHANGELOG、`GAPS.md`（新增 GAP-018，修正 GAP-015 描述）。
 - 验证方式：A/B 两组纯 Python 测试 `34 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Willis 三态残差 0；A/B 组 24 步干涉 `0/0`；Blender 96 帧太阳角度误差 `2.61e-5°`、行星架 `6.53e-6°`、行星轮自转 `1.31e-5°`、行星中心半径 `1.84e-8 m`；视频 1080×1080 / 24 fps / 4.000 s / 96 帧
@@ -91,7 +109,7 @@
 - 变更内容：
   - 新增 `knowledge/RACK_PINION_PRINCIPLES.md`、`RACK_GEOMETRY.md`、`RACK_KINEMATICS.md`。
   - 新增纯 Python `reusable/rack_geometry.py`、`rack_motion.py`、`rack_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
-  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`rack_validation_results.json`、`blender_motion.csv` 与可复现测试脚本。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`polygon_test_results.txt`、`rack_validation_results.json`、`blender_motion.csv` 与可复现测试脚本。
   - 新增 `scripts/build_rack_pinion.py`、`scripts/render_rack_pinion.py`、`blend/MechanicalRackPinion01.blend`、`renders/MechanicalRackPinion01_4s.mp4`、5 张关键帧与 contact sheet。
   - 更新 `00_Overview/INDEX.md` 第 10 节、本 CHANGELOG、`GAPS.md`（GAP-016）。
 - 验证方式：A/B/C 三组纯 Python 测试 `23 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Blender 96 帧实测齿轮转角误差 3.286e−6°、齿条位移误差 1.370e−8 m；视频 1280×720 / 24 fps / 4.000 s / 96 帧
@@ -107,7 +125,7 @@
 - 变更内容：
   - 新增 `knowledge/GEAR_PRINCIPLES.md`、`INVOLUTE_GEOMETRY.md`、`GEAR_KINEMATICS.md`。
   - 新增纯 Python `reusable/gear_geometry.py`、`gear_motion.py`、`gear_validation.py`、`README.md`、`examples/minimal_example.py`。
-  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt`、`gear_validation_results.json`、`blender_motion.csv` 与可复现测试脚本。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`polygon_test_results.txt`、`gear_validation_results.json`、`blender_motion.csv` 与可复现测试脚本。
   - 新增 `scripts/build_gear_pair.py`、`scripts/render_gear_pair.py`、`blend/MechanicalGearPair01.blend`、`renders/MechanicalGearPair01_4s.mp4`、4 张关键帧与 contact sheet。
   - 更新 `00_Overview/INDEX.md` 第 9 节、本 CHANGELOG、`GAPS.md`。
 - 验证方式：A/B/C 三组纯 Python 测试 `21 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Blender 96 帧实测主动轮 360.000010°、从动轮 −240.000007°、速度比 1.500000；视频 1280×720 / 24 fps / 4.000 s
@@ -121,7 +139,7 @@
 - 变更内容：统一压力角为 `acos(abs(dot))` 的 `0°–90°` 无符号锐角；新增 `unsigned_acute_pressure_angle_deg`；增加点积 `-1/-0.5/0/+0.5/+1` 边界测试；更新接口文档与测试记录。
 - 验证方式：Test A–F 实际运行，Test F PASS；A 组解析最大压力角保持 `28.4772226848801°`；原始 CSV/Blend/视频未改
 - 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS 仅原实验
-- 实际项目验证：是（`experiments/MechanicalCamFollower01/validation/test_results.txt`）
+- 实际项目验证：是（`experiments/MechanicalCamFollower01/validation/polygon_test_results.txt`）
 
 ## 2026-12-14（机械实验资产归档 · MechanicalCamFollower01）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
@@ -130,9 +148,9 @@
 - 变更内容：
   - 新增 `knowledge/CAM_FOLLOWER_PRINCIPLES.md`、`MOTION_LAWS.md`、`IMPLEMENTATION_GUIDE.md`。
   - 新增纯 Python `reusable/cam_motion.py`、`cam_profile.py`、`cam_validation.py`、`README.md`、`examples/minimal_example.py`。
-  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`test_results.txt` 与可复现测试脚本。
+  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`polygon_test_results.txt` 与可复现测试脚本。
   - 更新 `00_Overview/INDEX.md` 第 8 节、本 CHANGELOG、`GAPS.md`；根 README 增加实验资产入口。
-- 验证方式：原始 CSV/JSON 重读 + 模块 A–E 实际测试；`minimal_example.py` 无 Blender 运行成功；`test_results.txt` 为 PASS
+- 验证方式：原始 CSV/JSON 重读 + 模块 A–E 实际测试；`minimal_example.py` 无 Blender 运行成功；`polygon_test_results.txt` 为 PASS
 - 适用技术版本：Python 3.13.16 标准库；Blender 4.5.10 LTS 仅用于原实验，`reusable/` 不依赖 Blender
 - 实际项目验证：是（`experiments/MechanicalCamFollower01/`，仅运动学/几何接触；不是弹簧—接触动力学）
 

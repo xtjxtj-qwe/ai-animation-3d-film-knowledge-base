@@ -321,3 +321,208 @@ def polygon_effect_metrics(omega_rad_s: float, pitch_m: float, teeth: int,
         "min_over_avg": v_min / avg_theory,
         "note": "rigid polygon model; no roller contact or clearance",
     }
+
+
+# ---------------------------------------------------------------------------
+# Phase-consistent polygon path (new in the polygon-refine branch)
+# ---------------------------------------------------------------------------
+
+def polygon_phase(theta_rad: float, teeth: int) -> tuple[float, int, float]:
+    """Return (phase, tooth_index, normalized_angle) for a sprocket.
+
+    phase is in [-pi/z, +pi/z].  tooth_index counts completed tooth pitches.
+    """
+    pitch_angle = 2.0 * math.pi / teeth
+    theta_mod = theta_rad % (2.0 * math.pi)
+    k = int(math.floor(theta_mod / pitch_angle))
+    phase = theta_mod - k * pitch_angle - 0.5 * pitch_angle
+    # At exactly the boundary the phase can be +pi/z; keep the closed value.
+    return phase, k, theta_mod
+
+
+def polygon_displacement(theta_rad: float, pitch_m: float, teeth: int) -> float:
+    """Integral of the polygon speed over sprocket angle.
+
+    s(theta) = k*p + p/2 + R*sin(phi), with phi in [-pi/z, pi/z].
+    This is the exact integral of v=omega*R*cos(phi):
+        ds/dtheta = R*cos(phi).
+    One tooth pitch (2*pi/z) advances exactly p; one revolution advances z*p.
+    Negative angles return the negative displacement (odd extension).
+    """
+    if theta_rad < 0.0:
+        return -polygon_displacement(-theta_rad, pitch_m, teeth)
+    r = pitch_radius(pitch_m, teeth)
+    pitch_angle = 2.0 * math.pi / teeth
+    full = int(math.floor(theta_rad / (2.0 * math.pi)))
+    theta_mod = theta_rad - full * 2.0 * math.pi
+    k = int(math.floor(theta_mod / pitch_angle))
+    phi = theta_mod - k * pitch_angle - 0.5 * pitch_angle
+    return (full * teeth + k) * pitch_m + 0.5 * pitch_m + r * math.sin(phi)
+
+
+def inverse_polygon_displacement(s_m: float, pitch_m: float, teeth: int) -> float:
+    """Inverse of polygon_displacement, continuous at tooth boundaries.
+
+    s is allowed to be negative; the returned angle is negative for reverse
+    motion.  The inverse uses the closed-form phi=asin((frac-0.5)*2 sin(pi/z)).
+    """
+    period = teeth * pitch_m
+    negative = s_m < 0.0
+    s_m = abs(s_m)
+    s_mod = s_m % period
+    u = s_mod / pitch_m
+    k = int(math.floor(u + 1e-12))
+    frac = u - k
+    if k >= teeth:
+        k = teeth - 1
+        frac = 1.0
+    sin_phi = (frac - 0.5) * 2.0 * math.sin(math.pi / teeth)
+    sin_phi = max(-1.0, min(1.0, sin_phi))
+    phi = math.asin(sin_phi)
+    theta = 2.0 * math.pi * k / teeth + phi + math.pi / teeth
+    if negative:
+        theta = -theta
+    return theta
+
+
+def polygon_instantaneous_speed_from_angle(theta_rad: float, omega_rad_s: float,
+                                           pitch_m: float, teeth: int) -> float:
+    phase, _, _ = polygon_phase(theta_rad, teeth)
+    r = pitch_radius(pitch_m, teeth)
+    return omega_rad_s * r * math.cos(phase)
+
+
+def _polygon_vertices(pitch_m: float, teeth: int, center: Point2D,
+                      start_angle: float, count: int) -> List[Point2D]:
+    r = pitch_radius(pitch_m, teeth)
+    step = 2.0 * math.pi / teeth
+    return [
+        (center[0] + r * math.cos(start_angle + j * step),
+         center[1] + r * math.sin(start_angle + j * step))
+        for j in range(count + 1)
+    ]
+
+
+@dataclass(frozen=True)
+class PolygonChainPath:
+    """A chain centreline made of pitch-polygon chords plus two spans.
+
+    The path has N links and its total line length is exactly N*p.  This is a
+    rigid polygonal seating model; it is not a roller-envelope contact path.
+    """
+
+    pitch_m: float
+    link_count: int
+    center_distance_m: float
+    nominal_center_distance_m: float
+    alpha_rad: float
+    sprocket_a: Sprocket
+    sprocket_b: Sprocket
+    segments: Tuple[LineSegment, ...]
+    teeth_on_a: int
+    teeth_on_b: int
+    wrap_a_rad: float
+    wrap_b_rad: float
+
+    @property
+    def length_m(self) -> float:
+        return sum(seg.length_m for seg in self.segments)
+
+    @property
+    def center_distance_error_m(self) -> float:
+        return self.center_distance_m - self.nominal_center_distance_m
+
+    def point_at(self, s: float) -> Point2D:
+        s = s % self.length_m
+        for seg in self.segments:
+            if s <= seg.length_m + EPS:
+                return seg.point_at(min(s, seg.length_m))
+            s -= seg.length_m
+        return self.segments[-1].point_at(self.segments[-1].length_m)
+
+    def tangent_at(self, s: float) -> Point2D:
+        s = s % self.length_m
+        for seg in self.segments:
+            if s <= seg.length_m + EPS:
+                return seg.tangent_at(min(s, seg.length_m))
+            s -= seg.length_m
+        return self.segments[-1].tangent_at(self.segments[-1].length_m)
+
+    def closure_error_m(self) -> float:
+        return _dist(self.point_at(0.0), self.point_at(self.length_m))
+
+    def link_centres(self, offset_m: float = 0.0) -> List[Point2D]:
+        return [self.point_at(offset_m + i * self.pitch_m) for i in range(self.link_count)]
+
+    def link_tangents(self, offset_m: float = 0.0) -> List[Point2D]:
+        return [self.tangent_at(offset_m + i * self.pitch_m) for i in range(self.link_count)]
+
+
+def _polygon_parts(pitch_m: float, z1: int, z2: int, c: float,
+                   n_a: int, n_b: int):
+    r1 = pitch_radius(pitch_m, z1)
+    r2 = pitch_radius(pitch_m, z2)
+    alpha = math.asin((r2 - r1) / c)
+    a_start = math.pi / 2.0 + alpha
+    b_start = 3.0 * math.pi / 2.0 - alpha
+    a_pts = _polygon_vertices(pitch_m, z1, (0.0, 0.0), a_start, n_a)
+    b_pts = _polygon_vertices(pitch_m, z2, (c, 0.0), b_start, n_b)
+    segs: List[LineSegment] = []
+    for i in range(n_a):
+        segs.append(LineSegment(a_pts[i], a_pts[i + 1]))
+    segs.append(LineSegment(a_pts[-1], b_pts[0]))
+    for i in range(n_b):
+        segs.append(LineSegment(b_pts[i], b_pts[i + 1]))
+    segs.append(LineSegment(b_pts[-1], a_pts[0]))
+    total = sum(s.length_m for s in segs)
+    return segs, total, alpha, r1, r2
+
+
+def make_polygon_chain_path(pitch_m: float, z1: int, z2: int,
+                            nominal_center_distance_m: float,
+                            link_count: int | None = None) -> PolygonChainPath:
+    """Build a polygon-seating chain path with an integer number of links.
+
+    The number of engaged teeth on each sprocket is fixed from the nominal
+    wrap angle.  The centre distance is then fitted so the total polygon path
+    length is exactly N*p.
+    """
+    base = make_chain_path(pitch_m, z1, z2, nominal_center_distance_m,
+                           link_count=link_count)
+    alpha0 = base.alpha_rad
+    r1 = base.sprocket_a.pitch_radius_m
+    r2 = base.sprocket_b.pitch_radius_m
+    wrap_a = math.pi - 2.0 * alpha0
+    wrap_b = math.pi + 2.0 * alpha0
+    n_a = max(1, int(round(wrap_a / (2.0 * math.pi / z1))))
+    n_b = max(1, int(round(wrap_b / (2.0 * math.pi / z2))))
+    if link_count is None:
+        link_count = base.link_count
+    target = link_count * pitch_m
+
+    # Fit C while keeping the integer tooth counts fixed.
+    def total_at(c: float) -> float:
+        return _polygon_parts(pitch_m, z1, z2, c, n_a, n_b)[1]
+
+    lo = max(abs(r2 - r1) * 1.05, nominal_center_distance_m * 0.5)
+    hi = max(nominal_center_distance_m * 1.5, target * 2.0)
+    while total_at(hi) < target:
+        hi *= 1.5
+    for _ in range(120):
+        mid = 0.5 * (lo + hi)
+        if total_at(mid) < target:
+            lo = mid
+        else:
+            hi = mid
+    c = 0.5 * (lo + hi)
+    segs, total, alpha, _, _ = _polygon_parts(pitch_m, z1, z2, c, n_a, n_b)
+    if abs(total - target) > 1e-8:
+        raise ValueError(f"polygon path length fit failed: {total} vs {target}")
+    sa = Sprocket(pitch_m, z1, (0.0, 0.0), math.degrees(math.pi / 2.0 + alpha))
+    sb = Sprocket(pitch_m, z2, (c, 0.0), math.degrees(3.0 * math.pi / 2.0 - alpha))
+    return PolygonChainPath(
+        pitch_m, link_count, c, nominal_center_distance_m, alpha, sa, sb,
+        tuple(segs), n_a, n_b,
+        n_a * 2.0 * math.pi / z1, n_b * 2.0 * math.pi / z2,
+    )
+

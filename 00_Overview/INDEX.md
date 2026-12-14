@@ -682,6 +682,23 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 5. 本实验只支持两轮开口链、刚性中心线、整数链节、示意链轮齿形；滚子接触、销轴间隙、张力、摩擦、下垂、张紧轮、寿命必须另做。
 6. 链条路径是节圆弧+切线，不是滚子中心真实多边形坐齿路径；不能用它做链轮加工或接触应力结论。
 
+### 14.8 第三批细化：相位一致多边形位移
+
+分支 `learning/mechanical-chain-polygon-refine-01`，基线 `0818a587af9248f29bbe6689504725035d128765`。
+
+- 新增 `PolygonChainPath`、`PolygonChainDrive`：链节位置推进改用解析积分 `s(θ)=kp+p/2+Rsinφ`，不再用 `v_avg t`。
+- 新增 `AverageSpeedChainDrive` 仅作旧平均速度模型对照；旧 `ChainDrive` 保留。
+- `validate_polygon_chain` 覆盖路径、积分、齿距边界、正反转、两轮相位。
+- A 组 `N=70,L=0.889 m,C_fit=0.300092 m`（误差 `+0.092 mm`）；B 组 `N=78,L=1.23825 m,C_fit=0.402230 m`（误差 `+2.230 mm`）。
+- `62 PASS, 0 FAIL`；数值积分一圈 `0.1904999998 m` 对 `0.1905 m`；有限差分速度误差 `1.18e-8 m/s`。
+- 知识文档：[POLYGON_REFINEMENT.md](../experiments/MechanicalChainDrive01/knowledge/POLYGON_REFINEMENT.md)。
+- 验证报告：[POLYGON_REFINE_REPORT.md](../experiments/MechanicalChainDrive01/validation/POLYGON_REFINE_REPORT.md)。
+- 模块：[chain_geometry.py](../experiments/MechanicalChainDrive01/reusable/chain_geometry.py)、[chain_motion.py](../experiments/MechanicalChainDrive01/reusable/chain_motion.py)、[chain_validation.py](../experiments/MechanicalChainDrive01/reusable/chain_validation.py)。
+- 最小示例：[polygon_minimal_example.py](../experiments/MechanicalChainDrive01/examples/polygon_minimal_example.py)，实际 `POLYGON_EXAMPLE_OK`。
+- 曲线：[polygon_phase_curves.png](../experiments/MechanicalChainDrive01/validation/polygon_phase_curves.png)。
+- 本轮未重渲染；旧 `MechanicalChainDrive01_B_4s.mp4` 是平均速度版本样片，不能标为精细相位样片。
+
+
 
 
 

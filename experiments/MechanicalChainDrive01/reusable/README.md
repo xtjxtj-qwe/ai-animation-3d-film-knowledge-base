@@ -89,6 +89,29 @@ print(drive.speed_ratio, drive.chain_speed_avg, result["passes"])
 
 检查项包括节圆半径、节圆多边形边长、路径长度、闭合、链节间距、中心距、传动比、同向、平均速度、多边形瞬时速度的极值与平均值。
 
+## 相位一致多边形模型（第三批新增）
+
+```python
+import math
+from reusable import make_polygon_chain_path, PolygonChainDrive, validate_polygon_chain
+
+path = make_polygon_chain_path(0.0127, 15, 30, nominal_center_distance_m=0.30)
+drive = PolygonChainDrive(path, omega_a_rad_s=2 * math.pi)
+state = drive.sample(0.25)
+print(state.chain_displacement_m, state.chain_speed_m_s, state.theta_b_rad)
+print(validate_polygon_chain(path, drive)["passes"])
+```
+
+- `polygon_phase(theta, z)`：齿距内相位，`[-π/z, +π/z]`。
+- `polygon_displacement(theta, p, z)`：`s=kp+p/2+R sin(phi)`；一整圈返回 `z*p`，负角返回负位移。
+- `inverse_polygon_displacement(s, p, z)`：单齿距内反求；`inverse_polygon_angle_unwrapped` 恢复展开角。
+- `make_polygon_chain_path(...)`：节圆多边形弦 + 两段直线跨距的闭合路径，总长严格 `N*p`。
+- `PolygonChainDrive(path, omega_a_rad_s)`：主动轮角度为输入，链位移为解析积分；从动轮角度由反求位移得到。
+- `state.chain_speed_m_s`、`state.omega_b_rad_s`、`state.b_polygon_speed_residual_m_s`。
+- `validate_polygon_chain(path, drive, ...)`：路径、积分、边界连续、正反转、两轮相位。
+
+旧平均速度版本仍可通过 `AverageSpeedChainDrive` 或 `ChainDrive` 调用；两者不共享位置推进公式。`ChainDrive.instantaneous_speed()` 只报告速度，不积分成位置。多边形模型仍是中心线刚体模型，不是滚子接触。
+
 ## 边界
 
 不包含滚子接触、销轴间隙、张力、摩擦、下垂、张紧轮、噪声、寿命或动力学。`profile_points()` 不是标准滚子链轮齿形。
