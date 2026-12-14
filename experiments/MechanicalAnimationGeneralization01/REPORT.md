@@ -347,3 +347,4 @@ python experiments/MechanicalAnimationGeneralization01/scripts/measure_reuse.py
 - 知识库：`00_Overview/UNIVERSAL_MECHANICAL_FRAME_DRIVER.md`（§3.1 漏洞前后行为、§3.2 新增负面用例清单、§4 确定性）、`INDEX.md` §35.6、`CHANGELOG.md`、`GAPS.md`（GAP-065~067）
 - 官方 render：**未重渲**；原证据仍在（`validation/official_render_*.log`、`renders/official_*_6s.mp4`、`validation/official_check_*.json`）
 - 运动学模块：**未修改**（`experiments/MechanicalSliderCrank01/scripts/slider_kinematics.py`、stage-10 `frame_interface.py` 均未触碰）
+- 本阶段补充功能提交 SHA：`5b7ca61d7ac98127909470425d2aeae36ac2e701`（基线 `2b99b9b`，本阶段未合并 `main`）

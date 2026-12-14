@@ -31,7 +31,7 @@
 - 适用技术版本：Three.js r160；Node 22.23.4；hyperframes 0.10.43（本轮未重跑官方 render，仅确认原证据仍在）
 - 实际项目验证：是（`experiments/MechanicalAnimationGeneralization01/`；两机构真实几何 + 真实导出帧数据）
 - 分支：`learning/mechanical-animation-generalization-01`
-- 功能提交 SHA：`PENDING_SHA_121`
+- 功能提交 SHA：`5b7ca61d7ac98127909470425d2aeae36ac2e701`
 
 ---
 

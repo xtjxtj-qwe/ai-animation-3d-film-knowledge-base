@@ -2123,3 +2123,4 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **随机列表（种子 20261214，与浏览器 QA 相同）**：`74 97 94 25 123 73 129 99 115 36 28 61 103 86 140 11 2 107 116 8 58 13 52 35 71 135 4 100 136 49`；重复取前 15 帧。
 - **未做**：未改运动学模块、未重渲 MP4、未动 `main`、未合并；官方 render 证据仅确认仍在（`validation/official_render_*.log`、`renders/official_*_6s.mp4`）。
 - **新增 GAP**：GAP-065（量纲/物理量程未校验）、GAP-066（导出端与消费端两套手写规则、无 JSON Schema）、GAP-067（校验开销未测量）。
+- **功能提交 SHA**：`5b7ca61d7ac98127909470425d2aeae36ac2e701`（`fix(stage12.1): harden frame integrity validation for rotation_rad and part roles`）。
