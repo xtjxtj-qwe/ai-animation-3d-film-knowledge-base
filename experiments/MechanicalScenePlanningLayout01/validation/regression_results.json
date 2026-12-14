@@ -1,0 +1,18 @@
+{
+  "test": "previous_stages_regression",
+  "branch": "learning/mechanical-scene-planning-layout-01",
+  "commands": [
+    "node 00_Overview/metadata_validator.mjs",
+    "node 00_Overview/link_checker.mjs",
+    "node 00_Overview/tests/run_final_tests.mjs"
+  ],
+  "results": {
+    "metadata": {"entries": 30, "errors": 0, "warnings": 0,
+                 "status": {"LIMITED_PRODUCTION": 9, "VERIFIED": 2, "REVIEWED": 19}},
+    "links": {"markdown_files": 308, "links_checked": 512, "broken_links": 0},
+    "final_tests": {"total": 32, "pass": 32, "fail": 0,
+                    "note": "TC-001 24 PASS / 0 REVIEW / 1 SKIPPED unchanged"}
+  },
+  "conclusion": "前八阶段已审核资产未被破坏；本阶段仅追加独立实验目录与 INDEX/CHANGELOG/GAPS 索引。",
+  "note": "校验脚本会重写 artifacts/ 时间戳与计数；这些自动生成产物已恢复原状，结果记录在本文件。"
+}

@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mechanism Capability Description",
+  "description": "Extended capability view derived from the stage-6 asset registry. Fields absent from registry evidence stay UNVERIFIED; never invent engineering limits.",
+  "type": "object",
+  "required": ["asset_id", "source_asset_id", "capabilities", "inputs", "outputs", "verification_level", "known_limitations", "not_applicable_conditions", "evidence_level"],
+  "additionalProperties": false,
+  "properties": {
+    "asset_id": { "type": "string" },
+    "source_asset_id": { "type": "string", "description": "asset_id in stage-6 registry" },
+    "name": { "type": "string" },
+    "role": { "type": "string" },
+    "capabilities": { "type": "array", "items": { "type": "string" } },
+    "inputs": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["name", "kind", "unit"],
+        "properties": {
+          "name": { "type": "string" },
+          "kind": { "type": "string" },
+          "unit": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "outputs": { "type": "array", "items": { "type": "object" } },
+    "degrees_of_freedom": {
+      "type": ["integer", "null"],
+      "description": "null when not documented with evidence."
+    },
+    "motion_form": { "type": ["string", "null"], "enum": ["rotation", "translation", "intermittent_rotation", "oscillating", null] },
+    "transmission_relation": {
+      "type": ["string", "null"],
+      "description": "Formula or qualitative relation; null when not documented."
+    },
+    "applicable_parameter_range": {
+      "type": "object",
+      "description": "Derived from asset parameters. Unknown keys must be absent, not guessed.",
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "value": { "type": ["number", "string"] },
+          "unit": { "type": "string" },
+          "basis": { "type": "string", "enum": ["registry_default", "derived", "documented_range", "unknown"] },
+          "evidence_level": { "type": "string", "enum": ["VERIFIED", "DERIVED", "APPROXIMATION", "UNVERIFIED"] }
+        }
+      }
+    },
+    "mounting_orientation": { "type": ["string", "null"] },
+    "connection_conditions": { "type": "array", "items": { "type": "string" } },
+    "required_inputs": { "type": "array", "items": { "type": "string" } },
+    "output_interface": { "type": "array", "items": { "type": "string" } },
+    "verification_level": { "type": "string", "enum": ["VERIFIED", "DERIVED", "APPROXIMATION", "UNVERIFIED", "UNKNOWN"] },
+    "known_limitations": { "type": "array", "items": { "type": "string" } },
+    "not_applicable_conditions": { "type": "array", "items": { "type": "string" } },
+    "executable": { "type": "boolean" },
+    "adapter": { "type": ["string", "null"] },
+    "module_symbols": { "type": "array", "items": { "type": "string" } },
+    "source_path": { "type": "string" },
+    "geometry_recipe": { "type": ["string", "null"] },
+    "evidence_level": { "type": "string", "enum": ["VERIFIED", "DERIVED", "APPROXIMATION", "UNVERIFIED"] }
+  }
+}

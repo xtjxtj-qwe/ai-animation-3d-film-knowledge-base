@@ -1,0 +1,264 @@
+{
+  "layout_id": "LAYOUT-CASE_B-REQ",
+  "unit": "m",
+  "datums": {
+    "device_origin": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axes": "X right, Y depth, Z up",
+      "position_source": "computed",
+      "note": "envelope centre projected to frame bottom"
+    },
+    "frame_mount": {
+      "origin": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "axes": "FRAME_TOP at z=frame_thickness",
+      "position_source": "project_parameter",
+      "note": "thickness=0.04 m"
+    },
+    "input_axis": {
+      "origin": [
+        -0.43,
+        -0.215,
+        0.19
+      ],
+      "axes": "+X",
+      "position_source": "computed"
+    },
+    "output_axis": {
+      "origin": [
+        0.23,
+        0.065,
+        0.19
+      ],
+      "axes": "+X or linear",
+      "position_source": "computed"
+    },
+    "worktable": {
+      "origin": null,
+      "axes": "XZ plane",
+      "position_source": "undetermined",
+      "note": "not enough requirement data to place worktable"
+    },
+    "workpiece": {
+      "origin": null,
+      "axes": "-",
+      "position_source": "undetermined",
+      "note": "workpiece size not supplied"
+    },
+    "maintenance_zone": {
+      "origin": null,
+      "axes": "-",
+      "position_source": "undetermined",
+      "note": "maintenance margin applied as constraint only"
+    }
+  },
+  "placements": [
+    {
+      "component_id": "MECH-TGL-001#0",
+      "mechanism_id": "MECH-TGL-001",
+      "position": [
+        -0.43,
+        -0.215,
+        0.19
+      ],
+      "orientation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_source": "computed",
+      "source_detail": "X=cumulative footprint+gap(0.06m); Y=BFS layer 0; Z=frame_thickness+max_half_z (common shaft height)",
+      "footprint": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.4,
+          0.1,
+          0.2475
+        ]
+      },
+      "workspace": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.4,
+          0.1,
+          0.2475
+        ]
+      },
+      "layer": 0,
+      "mounting_datum": "FRAME_TOP",
+      "connections": [
+        "MECH-IDX-001#1"
+      ],
+      "size_evidence_level": "APPROXIMATION",
+      "size_basis": "derived from registry parameters of MECH-TGL-001"
+    },
+    {
+      "component_id": "MECH-IDX-001#1",
+      "mechanism_id": "MECH-IDX-001",
+      "position": [
+        0.23,
+        0.065,
+        0.19
+      ],
+      "orientation": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ],
+      "position_source": "computed",
+      "source_detail": "X=cumulative footprint+gap(0.06m); Y=BFS layer 1; Z=frame_thickness+max_half_z (common shaft height)",
+      "footprint": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.8,
+          0.4,
+          0.3
+        ]
+      },
+      "workspace": {
+        "center": [
+          0.0,
+          0.0,
+          0.0
+        ],
+        "size": [
+          0.8,
+          0.4,
+          0.3
+        ]
+      },
+      "layer": 1,
+      "mounting_datum": "FRAME_TOP",
+      "connections": [
+        "MECH-TGL-001#0"
+      ],
+      "size_evidence_level": "APPROXIMATION",
+      "size_basis": "derived from registry parameters of MECH-IDX-001"
+    }
+  ],
+  "connections": [
+    {
+      "from_id": "MECH-TGL-001#0",
+      "to_id": "MECH-IDX-001#1",
+      "axis_relation": "serial_linear",
+      "port_kind": "linear",
+      "basis": "derived from output port kinds of registered assets"
+    }
+  ],
+  "device_envelope": {
+    "center": [
+      0,
+      0,
+      0
+    ],
+    "size": [
+      null,
+      null,
+      null
+    ]
+  },
+  "computed_envelope": {
+    "center": [
+      0.0,
+      0.0,
+      0.19
+    ],
+    "size": [
+      1.26,
+      0.53,
+      0.3
+    ]
+  },
+  "spatial_relations": [
+    {
+      "from_id": "MECH-TGL-001#0",
+      "to_id": "MECH-IDX-001#1",
+      "axis_relation": "serial_linear",
+      "port_kind": "linear",
+      "basis": "derived from output port kinds of registered assets"
+    }
+  ],
+  "unresolved_conflicts": [
+    {
+      "type": "maintenance_space_insufficient",
+      "component": "MECH-IDX-001#1",
+      "axis": "x",
+      "required_m": 0.1,
+      "severity": "warning"
+    }
+  ],
+  "algorithm": {
+    "name": "constraint_bbox_graph_layout_v1",
+    "steps": [
+      "build assembly graph from planner chain",
+      "BFS layer assignment",
+      "derive footprint from registered parameters",
+      "stack footprints along X with explicit gap",
+      "set common shaft height from max half-Z",
+      "centre device envelope on origin",
+      "retry with compact gap if envelope exceeds limit",
+      "run axis / mounting / maintenance / path constraint checks"
+    ],
+    "inputs": {
+      "mechanism_count": 2,
+      "space_limit": null,
+      "config": {
+        "gap_m": 0.06,
+        "layer_depth_m": 0.28,
+        "frame_thickness_m": 0.04,
+        "maintenance_margin_m": 0.1,
+        "workpiece_path_width_m": 0.12,
+        "compact_gap_m": 0.02,
+        "tolerance_m": 1e-06,
+        "source": "project_parameter"
+      }
+    },
+    "outputs": {
+      "placement_count": 2,
+      "computed_envelope": {
+        "center": [
+          0.0,
+          0.0,
+          0.19
+        ],
+        "size": [
+          1.26,
+          0.53,
+          0.3
+        ]
+      },
+      "unresolved_conflict_count": 1
+    }
+  },
+  "retry": null,
+  "evidence_level": "APPROXIMATION",
+  "known_limitations": [
+    "footprint sizes are approximated from registry parameters, not from real meshes",
+    "AABB overlap is a coarse screen; OBB / mesh checks are in layout_validation",
+    "motion collision check is discrete sampling, not continuous collision detection",
+    "clearance is sampled estimate; solid containment uses non-convex mesh approximation",
+    "layout feasibility is geometric/kinematic only, not dynamic or engineering"
+  ],
+  "solver_version": "1.0.0"
+}

@@ -1,0 +1,70 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Mechanical Spatial Layout",
+  "description": "Computed layout of mechanisms in a device envelope. Position provenance is mandatory; hand-written world coordinates must never be labelled computed.",
+  "type": "object",
+  "required": ["layout_id", "unit", "datums", "placements", "device_envelope", "computed_envelope", "spatial_relations", "unresolved_conflicts", "algorithm", "evidence_level"],
+  "properties": {
+    "layout_id": { "type": "string" },
+    "unit": { "const": "m" },
+    "datums": {
+      "type": "object",
+      "required": ["device_origin", "frame_mount", "input_axis", "output_axis", "worktable", "workpiece", "maintenance_zone"],
+      "additionalProperties": {
+        "type": "object",
+        "properties": {
+          "origin": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "axes": { "type": "string" },
+          "position_source": { "type": "string", "enum": ["computed", "user_specified", "project_parameter", "undetermined"] },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "placements": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["component_id", "mechanism_id", "position", "orientation", "position_source", "footprint", "workspace", "layer", "mounting_datum", "connections"],
+        "properties": {
+          "component_id": { "type": "string" },
+          "mechanism_id": { "type": "string" },
+          "position": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+          "orientation": { "type": "array", "items": { "type": "number" }, "minItems": 4, "maxItems": 4 },
+          "position_source": { "type": "string", "enum": ["computed", "user_specified", "project_parameter", "undetermined"] },
+          "source_detail": { "type": "string" },
+          "footprint": { "$ref": "#/$defs/box" },
+          "workspace": { "$ref": "#/$defs/box" },
+          "layer": { "type": "integer", "minimum": 0 },
+          "mounting_datum": { "type": "string" },
+          "connections": { "type": "array", "items": { "type": "string" } }
+        }
+      }
+    },
+    "device_envelope": { "$ref": "#/$defs/box" },
+    "computed_envelope": { "$ref": "#/$defs/box" },
+    "spatial_relations": { "type": "array", "items": { "type": "object" } },
+    "unresolved_conflicts": { "type": "array", "items": { "type": "object" } },
+    "algorithm": {
+      "type": "object",
+      "required": ["name", "steps", "inputs", "outputs"],
+      "properties": {
+        "name": { "type": "string" },
+        "steps": { "type": "array", "items": { "type": "string" } },
+        "inputs": { "type": "object" },
+        "outputs": { "type": "object" }
+      }
+    },
+    "evidence_level": { "type": "string", "enum": ["VERIFIED", "DERIVED", "APPROXIMATION", "UNVERIFIED"] },
+    "known_limitations": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "box": {
+      "type": "object",
+      "properties": {
+        "center": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 },
+        "size": { "type": "array", "items": { "type": "number" }, "minItems": 3, "maxItems": 3 }
+      },
+      "required": ["center", "size"]
+    }
+  }
+}

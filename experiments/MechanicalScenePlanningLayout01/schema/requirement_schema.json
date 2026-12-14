@@ -1,0 +1,128 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.local/schemas/mechanical-scene-planning/requirement_schema.json",
+  "title": "Mechanical Requirement Model",
+  "description": "Machine-readable functional requirement. Every field carries provenance; values not supplied by the user must never be marked as known.",
+  "type": "object",
+  "required": ["requirement_id", "raw_text", "functions", "parameters", "classification", "provenance", "parse_meta"],
+  "additionalProperties": false,
+  "properties": {
+    "requirement_id": { "type": "string", "minLength": 1 },
+    "raw_text": { "type": "string", "minLength": 1 },
+    "language": { "type": "string", "enum": ["zh", "en", "mixed"], "default": "zh" },
+    "intent_summary": { "type": "string" },
+    "functions": {
+      "type": "array",
+      "description": "Ordered functional decomposition. Order is inferred from text order, not from assumed machine topology.",
+      "items": {
+        "type": "object",
+        "required": ["function_id", "category", "label", "sequence", "source", "evidence_level"],
+        "additionalProperties": false,
+        "properties": {
+          "function_id": { "type": "string" },
+          "category": { "type": "string", "enum": [
+            "power_input", "rotation", "linear_motion", "reciprocating", "intermittent",
+            "indexing", "transport", "locating", "clamping", "processing",
+            "release", "output_unload"
+          ]},
+          "label": { "type": "string" },
+          "sequence": { "type": "integer", "minimum": 0 },
+          "source": { "type": "string", "enum": ["user_text", "derived", "unknown"], "default": "user_text" },
+          "evidence_level": { "type": "string", "enum": ["VERIFIED", "DERIVED", "APPROXIMATION", "UNVERIFIED"], "default": "DERIVED" },
+          "linked_parameter_ids": { "type": "array", "items": { "type": "string" }, "default": [] }
+        }
+      }
+    },
+    "parameters": {
+      "type": "object",
+      "description": "Requirement parameters. Unknown values MUST be null with provenance 'unknown'.",
+      "required": [
+        "input_type", "output_type", "target_stroke_m", "target_speed",
+        "motion_direction", "cycle_time_s", "dwell_time_s", "load_requirement_N",
+        "space_limits_m", "mounting_orientation", "motion_range",
+        "tolerance_m", "functional_priority"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "input_type": { "$ref": "#/$defs/maybeString" },
+        "output_type": { "$ref": "#/$defs/maybeString" },
+        "target_stroke_m": { "$ref": "#/$defs/maybeNumber" },
+        "target_speed": {
+          "type": ["object", "null"],
+          "description": "null when not supplied. Otherwise {value, unit, basis} with unit in rad/s, rpm, m/s.",
+          "properties": {
+            "value": { "type": "number", "exclusiveMinimum": 0 },
+            "unit": { "type": "string", "enum": ["rad/s", "rpm", "m/s"] },
+            "basis": { "type": "string", "enum": ["rotation", "linear"] }
+          },
+          "required": ["value", "unit", "basis"],
+          "additionalProperties": false
+        },
+        "motion_direction": { "$ref": "#/$defs/maybeString" },
+        "cycle_time_s": { "$ref": "#/$defs/maybeNumber" },
+        "dwell_time_s": { "$ref": "#/$defs/maybeNumber" },
+        "load_requirement_N": { "$ref": "#/$defs/maybeNumber" },
+        "space_limits_m": {
+          "type": ["object", "null"],
+          "description": "null when not supplied. Otherwise axis-aligned envelope {x,y,z} in metres.",
+          "properties": {
+            "x": { "type": "number", "exclusiveMinimum": 0 },
+            "y": { "type": "number", "exclusiveMinimum": 0 },
+            "z": { "type": "number", "exclusiveMinimum": 0 }
+          },
+          "required": ["x", "y", "z"],
+          "additionalProperties": false
+        },
+        "mounting_orientation": { "$ref": "#/$defs/maybeString" },
+        "motion_range": { "$ref": "#/$defs/maybeString" },
+        "tolerance_m": { "$ref": "#/$defs/maybeNumber" },
+        "functional_priority": {
+          "type": "array",
+          "items": { "type": "string" },
+          "description": "Function IDs ordered by priority; [] means no priority was stated."
+        }
+      }
+    },
+    "classification": {
+      "type": "object",
+      "description": "Mutually exclusive buckets. An item must appear in exactly one bucket.",
+      "required": ["REQUIRED", "PREFERRED", "OPTIONAL", "UNKNOWN", "CONFLICT"],
+      "additionalProperties": false,
+      "properties": {
+        "REQUIRED": { "type": "array", "items": { "type": "string" } },
+        "PREFERRED": { "type": "array", "items": { "type": "string" } },
+        "OPTIONAL": { "type": "array", "items": { "type": "string" } },
+        "UNKNOWN": { "type": "array", "items": { "type": "string" } },
+        "CONFLICT": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "description": "Per-field source of truth. 'user' = explicit in user text; 'derived' = computed from user values; 'default' = project default, never an industry law; 'unknown' = absent.",
+      "additionalProperties": {
+        "type": "object",
+        "required": ["source", "evidence_level"],
+        "properties": {
+          "source": { "type": "string", "enum": ["user", "derived", "default", "unknown"] },
+          "evidence_level": { "type": "string", "enum": ["VERIFIED", "DERIVED", "APPROXIMATION", "UNVERIFIED"] },
+          "matched_text": { "type": "string" },
+          "note": { "type": "string" }
+        }
+      }
+    },
+    "parse_meta": {
+      "type": "object",
+      "required": ["parser_version", "unknown_count", "conflict_count", "notes"],
+      "properties": {
+        "parser_version": { "type": "string" },
+        "unknown_count": { "type": "integer", "minimum": 0 },
+        "conflict_count": { "type": "integer", "minimum": 0 },
+        "notes": { "type": "array", "items": { "type": "string" } }
+      }
+    }
+  },
+  "$defs": {
+    "maybeString": { "type": ["string", "null"] },
+    "maybeNumber": { "type": ["number", "null"], "exclusiveMinimum": 0 }
+  }
+}

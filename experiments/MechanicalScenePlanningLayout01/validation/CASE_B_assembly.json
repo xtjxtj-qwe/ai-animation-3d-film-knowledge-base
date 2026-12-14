@@ -1,0 +1,334 @@
+{
+  "assembly": {
+    "id": "CASE_B",
+    "kind": "assembly",
+    "local_transform": {
+      "position": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "quaternion": [
+        0.0,
+        0.0,
+        0.0,
+        1.0
+      ]
+    },
+    "mesh": null,
+    "children": [
+      {
+        "id": "Frame",
+        "kind": "subassembly",
+        "local_transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "mesh": null,
+        "children": [
+          {
+            "id": "BasePlate",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.8,
+                  0.36,
+                  0.02
+                ]
+              }
+            },
+            "children": [],
+            "metadata": {
+              "planning_generated": true
+            }
+          },
+          {
+            "id": "Worktable",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.34,
+                  0.22,
+                  0.02
+                ]
+              }
+            },
+            "children": [],
+            "metadata": {
+              "planning_generated": true
+            }
+          }
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "TransferUnit",
+        "kind": "subassembly",
+        "local_transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "mesh": null,
+        "children": [
+          {
+            "id": "TransferRail",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.5,
+                  0.03,
+                  0.018
+                ]
+              }
+            },
+            "children": [],
+            "metadata": {
+              "planning_generated": true
+            }
+          },
+          {
+            "id": "Workpiece",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.05,
+                  0.05,
+                  0.03
+                ]
+              }
+            },
+            "children": [],
+            "metadata": {
+              "planning_generated": true
+            }
+          }
+        ],
+        "metadata": {}
+      },
+      {
+        "id": "ClampUnit",
+        "kind": "subassembly",
+        "local_transform": {
+          "position": [
+            0.0,
+            0.0,
+            0.0
+          ],
+          "quaternion": [
+            0.0,
+            0.0,
+            0.0,
+            1.0
+          ]
+        },
+        "mesh": null,
+        "children": [
+          {
+            "id": "ClampBase",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "box",
+              "params": {
+                "size": [
+                  0.1,
+                  0.08,
+                  0.02
+                ]
+              }
+            },
+            "children": [],
+            "metadata": {
+              "planning_generated": true
+            }
+          },
+          {
+            "id": "ClampArm",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "bar",
+              "params": {
+                "length": 0.14,
+                "section": [
+                  0.014,
+                  0.014
+                ]
+              }
+            },
+            "children": [],
+            "metadata": {
+              "planning_generated": true
+            }
+          },
+          {
+            "id": "ClampPad",
+            "kind": "part",
+            "local_transform": {
+              "position": [
+                0.0,
+                0.0,
+                0.0
+              ],
+              "quaternion": [
+                0.0,
+                0.0,
+                0.0,
+                1.0
+              ]
+            },
+            "mesh": {
+              "recipe": "toggle_pad",
+              "params": {
+                "width": 0.04,
+                "depth": 0.04,
+                "height": 0.012
+              }
+            },
+            "children": [],
+            "metadata": {
+              "planning_generated": true
+            }
+          }
+        ],
+        "metadata": {}
+      }
+    ],
+    "metadata": {}
+  },
+  "joints": [],
+  "part_ids": [
+    "BasePlate",
+    "Worktable",
+    "TransferRail",
+    "Workpiece",
+    "ClampBase",
+    "ClampArm",
+    "ClampPad"
+  ],
+  "planning_source": {
+    "plan_status": "INFEASIBLE",
+    "mechanisms": [
+      "MECH-TGL-001",
+      "MECH-IDX-001"
+    ],
+    "unmet": [
+      "workpiece_locating"
+    ],
+    "layout_positions": {
+      "MECH-TGL-001#0": [
+        -0.43,
+        -0.215,
+        0.19
+      ],
+      "MECH-IDX-001#1": [
+        0.23,
+        0.065,
+        0.19
+      ]
+    },
+    "note": "local transforms are offsets from computed datums; world poses come from poses.json"
+  }
+}

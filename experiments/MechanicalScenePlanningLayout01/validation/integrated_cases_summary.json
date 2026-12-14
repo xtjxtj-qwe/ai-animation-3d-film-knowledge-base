@@ -1,0 +1,67 @@
+[
+  {
+    "case": "CASE_A",
+    "status": "FEASIBLE_WITH_WARNINGS",
+    "mechanisms": [
+      "MECH-SLC-001"
+    ],
+    "unmet": [],
+    "parts": [
+      "BasePlate",
+      "GuideRail",
+      "Motor",
+      "Crank",
+      "ConnectingRod",
+      "Slider",
+      "Workpiece"
+    ],
+    "frames": 144,
+    "solver": {
+      "ok": true,
+      "violations": [],
+      "world_nodes": 11
+    },
+    "layout_positions": {
+      "base_center": [
+        0.0,
+        0.0,
+        0.145
+      ],
+      "placement_count": 1
+    }
+  },
+  {
+    "case": "CASE_B",
+    "status": "INFEASIBLE",
+    "mechanisms": [
+      "MECH-TGL-001",
+      "MECH-IDX-001"
+    ],
+    "unmet": [
+      "workpiece_locating"
+    ],
+    "parts": [
+      "BasePlate",
+      "Worktable",
+      "TransferRail",
+      "Workpiece",
+      "ClampBase",
+      "ClampArm",
+      "ClampPad"
+    ],
+    "frames": 144,
+    "solver": {
+      "ok": true,
+      "violations": [],
+      "world_nodes": 11
+    },
+    "layout_positions": {
+      "base_center": [
+        -0.43,
+        -0.215,
+        0.19
+      ],
+      "placement_count": 2
+    }
+  }
+]

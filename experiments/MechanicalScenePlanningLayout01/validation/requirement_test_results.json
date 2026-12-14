@@ -1,0 +1,1860 @@
+{
+  "test": "requirement_parser",
+  "case_count": 10,
+  "total_checks": 61,
+  "pass": 61,
+  "fail": 0,
+  "all_ok": true,
+  "checks": [
+    {
+      "case_id": "REQ-001",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-001",
+      "check": "function:power_input",
+      "status": "PASS",
+      "detail": "['power_input', 'rotation']"
+    },
+    {
+      "case_id": "REQ-001",
+      "check": "function:rotation",
+      "status": "PASS",
+      "detail": "['power_input', 'rotation']"
+    },
+    {
+      "case_id": "REQ-001",
+      "check": "input_type",
+      "status": "PASS",
+      "detail": "rotation"
+    },
+    {
+      "case_id": "REQ-001",
+      "check": "output_type",
+      "status": "PASS",
+      "detail": "rotation"
+    },
+    {
+      "case_id": "REQ-001",
+      "check": "unknown_count",
+      "status": "PASS",
+      "detail": "unknown=8"
+    },
+    {
+      "case_id": "REQ-001",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "['power_input', 'rotation']"
+    },
+    {
+      "case_id": "REQ-002",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-002",
+      "check": "function:power_input",
+      "status": "PASS",
+      "detail": "['power_input', 'reciprocating']"
+    },
+    {
+      "case_id": "REQ-002",
+      "check": "function:reciprocating",
+      "status": "PASS",
+      "detail": "['power_input', 'reciprocating']"
+    },
+    {
+      "case_id": "REQ-002",
+      "check": "input_type",
+      "status": "PASS",
+      "detail": "rotation"
+    },
+    {
+      "case_id": "REQ-002",
+      "check": "output_type",
+      "status": "PASS",
+      "detail": "linear_reciprocating"
+    },
+    {
+      "case_id": "REQ-002",
+      "check": "target_stroke_m",
+      "status": "PASS",
+      "detail": "got=0.1 expected=0.1"
+    },
+    {
+      "case_id": "REQ-002",
+      "check": "cycle_time_s",
+      "status": "PASS",
+      "detail": "got=2.0 expected=2.0"
+    },
+    {
+      "case_id": "REQ-002",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "['power_input', 'reciprocating']"
+    },
+    {
+      "case_id": "REQ-003",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-003",
+      "check": "function:transport",
+      "status": "PASS",
+      "detail": "['reciprocating', 'transport']"
+    },
+    {
+      "case_id": "REQ-003",
+      "check": "function:reciprocating",
+      "status": "PASS",
+      "detail": "['reciprocating', 'transport']"
+    },
+    {
+      "case_id": "REQ-003",
+      "check": "target_stroke_m",
+      "status": "PASS",
+      "detail": "got=0.3 expected=0.3"
+    },
+    {
+      "case_id": "REQ-003",
+      "check": "load_requirement_N",
+      "status": "PASS",
+      "detail": "got=20.0 expected=20.0"
+    },
+    {
+      "case_id": "REQ-003",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "['reciprocating', 'transport']"
+    },
+    {
+      "case_id": "REQ-004",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-004",
+      "check": "function:power_input",
+      "status": "PASS",
+      "detail": "['intermittent', 'indexing', 'power_input']"
+    },
+    {
+      "case_id": "REQ-004",
+      "check": "function:intermittent",
+      "status": "PASS",
+      "detail": "['intermittent', 'indexing', 'power_input']"
+    },
+    {
+      "case_id": "REQ-004",
+      "check": "function:indexing",
+      "status": "PASS",
+      "detail": "['intermittent', 'indexing', 'power_input']"
+    },
+    {
+      "case_id": "REQ-004",
+      "check": "output_type",
+      "status": "PASS",
+      "detail": "rotation_intermittent"
+    },
+    {
+      "case_id": "REQ-004",
+      "check": "dwell_time_s",
+      "status": "PASS",
+      "detail": "got=0.3 expected=0.3"
+    },
+    {
+      "case_id": "REQ-004",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "['intermittent', 'indexing', 'power_input']"
+    },
+    {
+      "case_id": "REQ-005",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-005",
+      "check": "function:locating",
+      "status": "PASS",
+      "detail": "['locating', 'clamping']"
+    },
+    {
+      "case_id": "REQ-005",
+      "check": "function:clamping",
+      "status": "PASS",
+      "detail": "['locating', 'clamping']"
+    },
+    {
+      "case_id": "REQ-005",
+      "check": "tolerance_m",
+      "status": "PASS",
+      "detail": "got=0.0001 expected=0.0001"
+    },
+    {
+      "case_id": "REQ-005",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "['locating', 'clamping']"
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "function:power_input",
+      "status": "PASS",
+      "detail": "['power_input', 'intermittent', 'indexing', 'transport', 'clamping', 'processing', 'output_unload']"
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "function:intermittent",
+      "status": "PASS",
+      "detail": "['power_input', 'intermittent', 'indexing', 'transport', 'clamping', 'processing', 'output_unload']"
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "function:indexing",
+      "status": "PASS",
+      "detail": "['power_input', 'intermittent', 'indexing', 'transport', 'clamping', 'processing', 'output_unload']"
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "function:transport",
+      "status": "PASS",
+      "detail": "['power_input', 'intermittent', 'indexing', 'transport', 'clamping', 'processing', 'output_unload']"
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "function:clamping",
+      "status": "PASS",
+      "detail": "['power_input', 'intermittent', 'indexing', 'transport', 'clamping', 'processing', 'output_unload']"
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "function:processing",
+      "status": "PASS",
+      "detail": "['power_input', 'intermittent', 'indexing', 'transport', 'clamping', 'processing', 'output_unload']"
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "function:output_unload",
+      "status": "PASS",
+      "detail": "['power_input', 'intermittent', 'indexing', 'transport', 'clamping', 'processing', 'output_unload']"
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "cycle_time_s",
+      "status": "PASS",
+      "detail": "got=4.0 expected=4.0"
+    },
+    {
+      "case_id": "REQ-006",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "['power_input', 'intermittent', 'indexing', 'transport', 'clamping', 'processing', 'output_unload']"
+    },
+    {
+      "case_id": "REQ-007",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-007",
+      "check": "function:reciprocating",
+      "status": "PASS",
+      "detail": "['power_input', 'reciprocating']"
+    },
+    {
+      "case_id": "REQ-007",
+      "check": "target_stroke_m",
+      "status": "PASS",
+      "detail": "got=0.05 expected=0.05"
+    },
+    {
+      "case_id": "REQ-007",
+      "check": "space_limits_m",
+      "status": "PASS",
+      "detail": "{'x': 0.4, 'y': 0.3, 'z': 0.25}"
+    },
+    {
+      "case_id": "REQ-007",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "['power_input', 'reciprocating']"
+    },
+    {
+      "case_id": "REQ-008",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-008",
+      "check": "all_params_unknown",
+      "status": "PASS",
+      "detail": "unknown=12"
+    },
+    {
+      "case_id": "REQ-008",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "case_id": "REQ-009",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-009",
+      "check": "function:linear_motion",
+      "status": "PASS",
+      "detail": "['power_input', 'linear_motion']"
+    },
+    {
+      "case_id": "REQ-009",
+      "check": "conflict_count",
+      "status": "PASS",
+      "detail": "conflicts=['PARAM:dwell_time_s', 'PARAM:target_stroke_m']"
+    },
+    {
+      "case_id": "REQ-009",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "['power_input', 'linear_motion']"
+    },
+    {
+      "case_id": "REQ-010",
+      "check": "schema_structure",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "case_id": "REQ-010",
+      "check": "function:locating",
+      "status": "PASS",
+      "detail": "['locating', 'processing']"
+    },
+    {
+      "case_id": "REQ-010",
+      "check": "function:processing",
+      "status": "PASS",
+      "detail": "['locating', 'processing']"
+    },
+    {
+      "case_id": "REQ-010",
+      "check": "tolerance_m",
+      "status": "PASS",
+      "detail": "got=5e-05 expected=5e-05"
+    },
+    {
+      "case_id": "REQ-010",
+      "check": "unknown_count",
+      "status": "PASS",
+      "detail": "unknown=11"
+    },
+    {
+      "case_id": "REQ-010",
+      "check": "no_mechanism_inference",
+      "status": "PASS",
+      "detail": "['locating', 'processing']"
+    }
+  ],
+  "requirements": [
+    {
+      "requirement_id": "REQ-001",
+      "raw_text": "设计一台简单旋转设备：旋转输入，输出旋转运动，目标转速 120 rpm，卧式安装。",
+      "language": "zh",
+      "intent_summary": "动力输入；旋转运动",
+      "functions": [
+        {
+          "function_id": "FUNC-01",
+          "category": "power_input",
+          "label": "动力输入",
+          "sequence": 1,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-02",
+          "category": "rotation",
+          "label": "旋转运动",
+          "sequence": 2,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        }
+      ],
+      "parameters": {
+        "input_type": "rotation",
+        "output_type": "rotation",
+        "target_stroke_m": null,
+        "target_speed": {
+          "value": 120.0,
+          "unit": "rpm",
+          "basis": "rotation"
+        },
+        "motion_direction": null,
+        "cycle_time_s": null,
+        "dwell_time_s": null,
+        "load_requirement_N": null,
+        "space_limits_m": null,
+        "mounting_orientation": "卧式安装",
+        "motion_range": null,
+        "tolerance_m": null,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [
+          "FUNC-01",
+          "FUNC-02",
+          "PARAM:input_type",
+          "PARAM:output_type",
+          "PARAM:target_speed",
+          "PARAM:mounting_orientation"
+        ],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:target_stroke_m",
+          "PARAM:motion_direction",
+          "PARAM:cycle_time_s",
+          "PARAM:dwell_time_s",
+          "PARAM:load_requirement_N",
+          "PARAM:space_limits_m",
+          "PARAM:motion_range",
+          "PARAM:tolerance_m"
+        ],
+        "CONFLICT": []
+      },
+      "provenance": {
+        "FUNC-01": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-02": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转运动",
+          "note": "explicit function phrase in user text"
+        },
+        "input_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入"
+        },
+        "output_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "输出旋转运动"
+        },
+        "target_stroke_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_speed": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "目标转速 120 rpm"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "dwell_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "load_requirement_N": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "space_limits_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "mounting_orientation": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "卧式安装"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 8,
+        "conflict_count": 0,
+        "notes": []
+      }
+    },
+    {
+      "requirement_id": "REQ-002",
+      "raw_text": "设计一台设备：旋转输入，输出直线往复运动，目标行程 100mm，目标速度 0.2 m/s，工作节拍 2 秒。",
+      "language": "zh",
+      "intent_summary": "动力输入；往复运动",
+      "functions": [
+        {
+          "function_id": "FUNC-01",
+          "category": "power_input",
+          "label": "动力输入",
+          "sequence": 1,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-02",
+          "category": "reciprocating",
+          "label": "往复运动",
+          "sequence": 2,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        }
+      ],
+      "parameters": {
+        "input_type": "rotation",
+        "output_type": "linear_reciprocating",
+        "target_stroke_m": 0.1,
+        "target_speed": {
+          "value": 0.2,
+          "unit": "m/s",
+          "basis": "linear"
+        },
+        "motion_direction": null,
+        "cycle_time_s": 2.0,
+        "dwell_time_s": null,
+        "load_requirement_N": null,
+        "space_limits_m": null,
+        "mounting_orientation": null,
+        "motion_range": null,
+        "tolerance_m": null,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [
+          "FUNC-01",
+          "FUNC-02",
+          "PARAM:input_type",
+          "PARAM:output_type",
+          "PARAM:target_stroke_m",
+          "PARAM:target_speed",
+          "PARAM:cycle_time_s"
+        ],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:motion_direction",
+          "PARAM:dwell_time_s",
+          "PARAM:load_requirement_N",
+          "PARAM:space_limits_m",
+          "PARAM:mounting_orientation",
+          "PARAM:motion_range",
+          "PARAM:tolerance_m"
+        ],
+        "CONFLICT": []
+      },
+      "provenance": {
+        "FUNC-01": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-02": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "往复",
+          "note": "explicit function phrase in user text"
+        },
+        "input_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入"
+        },
+        "output_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "直线往复运动"
+        },
+        "target_stroke_m": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "目标行程 100mm"
+        },
+        "target_speed": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "目标速度 0.2 m/s"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "工作节拍 2 秒"
+        },
+        "dwell_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "load_requirement_N": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "space_limits_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "mounting_orientation": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 7,
+        "conflict_count": 0,
+        "notes": []
+      }
+    },
+    {
+      "requirement_id": "REQ-003",
+      "raw_text": "往复搬运设备：把工件从 A 送到 B，需要往复运动，行程 300mm，工作节拍 1.5 秒，负载 20N。",
+      "language": "zh",
+      "intent_summary": "往复运动；搬运",
+      "functions": [
+        {
+          "function_id": "FUNC-01",
+          "category": "reciprocating",
+          "label": "往复运动",
+          "sequence": 1,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-02",
+          "category": "transport",
+          "label": "搬运",
+          "sequence": 2,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        }
+      ],
+      "parameters": {
+        "input_type": null,
+        "output_type": null,
+        "target_stroke_m": 0.3,
+        "target_speed": null,
+        "motion_direction": null,
+        "cycle_time_s": 1.5,
+        "dwell_time_s": null,
+        "load_requirement_N": 20.0,
+        "space_limits_m": null,
+        "mounting_orientation": null,
+        "motion_range": null,
+        "tolerance_m": null,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [
+          "FUNC-01",
+          "FUNC-02",
+          "PARAM:target_stroke_m",
+          "PARAM:cycle_time_s",
+          "PARAM:load_requirement_N"
+        ],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:input_type",
+          "PARAM:output_type",
+          "PARAM:target_speed",
+          "PARAM:motion_direction",
+          "PARAM:dwell_time_s",
+          "PARAM:space_limits_m",
+          "PARAM:mounting_orientation",
+          "PARAM:motion_range",
+          "PARAM:tolerance_m"
+        ],
+        "CONFLICT": []
+      },
+      "provenance": {
+        "FUNC-01": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "往复",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-02": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "搬运",
+          "note": "explicit function phrase in user text"
+        },
+        "input_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "output_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_stroke_m": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "行程 300mm"
+        },
+        "target_speed": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "工作节拍 1.5 秒"
+        },
+        "dwell_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "load_requirement_N": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "负载 20N"
+        },
+        "space_limits_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "mounting_orientation": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 9,
+        "conflict_count": 0,
+        "notes": []
+      }
+    },
+    {
+      "requirement_id": "REQ-004",
+      "raw_text": "间歇分度设备：旋转输入，输出间歇分度运动，工作节拍 0.8 秒，停歇时间 0.3 秒。",
+      "language": "zh",
+      "intent_summary": "间歇运动；分度运动；动力输入",
+      "functions": [
+        {
+          "function_id": "FUNC-01",
+          "category": "intermittent",
+          "label": "间歇运动",
+          "sequence": 1,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-02",
+          "category": "indexing",
+          "label": "分度运动",
+          "sequence": 2,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-03",
+          "category": "power_input",
+          "label": "动力输入",
+          "sequence": 3,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        }
+      ],
+      "parameters": {
+        "input_type": "rotation",
+        "output_type": "rotation_intermittent",
+        "target_stroke_m": null,
+        "target_speed": null,
+        "motion_direction": null,
+        "cycle_time_s": 0.8,
+        "dwell_time_s": 0.3,
+        "load_requirement_N": null,
+        "space_limits_m": null,
+        "mounting_orientation": null,
+        "motion_range": null,
+        "tolerance_m": null,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [
+          "FUNC-01",
+          "FUNC-02",
+          "FUNC-03",
+          "PARAM:input_type",
+          "PARAM:output_type",
+          "PARAM:cycle_time_s",
+          "PARAM:dwell_time_s"
+        ],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:target_stroke_m",
+          "PARAM:target_speed",
+          "PARAM:motion_direction",
+          "PARAM:load_requirement_N",
+          "PARAM:space_limits_m",
+          "PARAM:mounting_orientation",
+          "PARAM:motion_range",
+          "PARAM:tolerance_m"
+        ],
+        "CONFLICT": []
+      },
+      "provenance": {
+        "FUNC-01": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "间歇",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-02": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "分度",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-03": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入",
+          "note": "explicit function phrase in user text"
+        },
+        "input_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入"
+        },
+        "output_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "间歇分度运动"
+        },
+        "target_stroke_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_speed": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "工作节拍 0.8 秒"
+        },
+        "dwell_time_s": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "停歇时间 0.3 秒"
+        },
+        "load_requirement_N": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "space_limits_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "mounting_orientation": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 8,
+        "conflict_count": 0,
+        "notes": []
+      }
+    },
+    {
+      "requirement_id": "REQ-005",
+      "raw_text": "定位夹紧设备：工件定位后夹紧，允许误差 0.1mm，立式安装。",
+      "language": "zh",
+      "intent_summary": "定位；夹紧",
+      "functions": [
+        {
+          "function_id": "FUNC-01",
+          "category": "locating",
+          "label": "定位",
+          "sequence": 1,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-02",
+          "category": "clamping",
+          "label": "夹紧",
+          "sequence": 2,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        }
+      ],
+      "parameters": {
+        "input_type": null,
+        "output_type": null,
+        "target_stroke_m": null,
+        "target_speed": null,
+        "motion_direction": null,
+        "cycle_time_s": null,
+        "dwell_time_s": null,
+        "load_requirement_N": null,
+        "space_limits_m": null,
+        "mounting_orientation": "立式安装",
+        "motion_range": null,
+        "tolerance_m": 0.0001,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [
+          "FUNC-01",
+          "FUNC-02",
+          "PARAM:mounting_orientation",
+          "PARAM:tolerance_m"
+        ],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:input_type",
+          "PARAM:output_type",
+          "PARAM:target_stroke_m",
+          "PARAM:target_speed",
+          "PARAM:motion_direction",
+          "PARAM:cycle_time_s",
+          "PARAM:dwell_time_s",
+          "PARAM:load_requirement_N",
+          "PARAM:space_limits_m",
+          "PARAM:motion_range"
+        ],
+        "CONFLICT": []
+      },
+      "provenance": {
+        "FUNC-01": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "定位",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-02": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "夹紧",
+          "note": "explicit function phrase in user text"
+        },
+        "input_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "output_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_stroke_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_speed": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "dwell_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "load_requirement_N": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "space_limits_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "mounting_orientation": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "立式安装"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "允许误差 0.1mm"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 10,
+        "conflict_count": 0,
+        "notes": []
+      }
+    },
+    {
+      "requirement_id": "REQ-006",
+      "raw_text": "多机构组合设备：旋转输入，先间歇分度，再搬运工件，然后夹紧并加工，最后卸料，工作节拍 4 秒。",
+      "language": "zh",
+      "intent_summary": "动力输入；间歇运动；分度运动；搬运；夹紧；加工执行；输出与卸料",
+      "functions": [
+        {
+          "function_id": "FUNC-01",
+          "category": "power_input",
+          "label": "动力输入",
+          "sequence": 1,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-02",
+          "category": "intermittent",
+          "label": "间歇运动",
+          "sequence": 2,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-03",
+          "category": "indexing",
+          "label": "分度运动",
+          "sequence": 3,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-04",
+          "category": "transport",
+          "label": "搬运",
+          "sequence": 4,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-05",
+          "category": "clamping",
+          "label": "夹紧",
+          "sequence": 5,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-06",
+          "category": "processing",
+          "label": "加工执行",
+          "sequence": 6,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-07",
+          "category": "output_unload",
+          "label": "输出与卸料",
+          "sequence": 7,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        }
+      ],
+      "parameters": {
+        "input_type": "rotation",
+        "output_type": null,
+        "target_stroke_m": null,
+        "target_speed": null,
+        "motion_direction": null,
+        "cycle_time_s": 4.0,
+        "dwell_time_s": null,
+        "load_requirement_N": null,
+        "space_limits_m": null,
+        "mounting_orientation": null,
+        "motion_range": null,
+        "tolerance_m": null,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [
+          "FUNC-01",
+          "FUNC-02",
+          "FUNC-03",
+          "FUNC-04",
+          "FUNC-05",
+          "FUNC-06",
+          "FUNC-07",
+          "PARAM:input_type",
+          "PARAM:cycle_time_s"
+        ],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:output_type",
+          "PARAM:target_stroke_m",
+          "PARAM:target_speed",
+          "PARAM:motion_direction",
+          "PARAM:dwell_time_s",
+          "PARAM:load_requirement_N",
+          "PARAM:space_limits_m",
+          "PARAM:mounting_orientation",
+          "PARAM:motion_range",
+          "PARAM:tolerance_m"
+        ],
+        "CONFLICT": []
+      },
+      "provenance": {
+        "FUNC-01": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-02": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "间歇",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-03": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "分度",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-04": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "搬运",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-05": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "夹紧",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-06": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "加工",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-07": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "卸料",
+          "note": "explicit function phrase in user text"
+        },
+        "input_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入"
+        },
+        "output_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_stroke_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_speed": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "工作节拍 4 秒"
+        },
+        "dwell_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "load_requirement_N": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "space_limits_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "mounting_orientation": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 10,
+        "conflict_count": 0,
+        "notes": []
+      }
+    },
+    {
+      "requirement_id": "REQ-007",
+      "raw_text": "空间受限设备：旋转输入，输出直线往复运动，目标行程 50mm，空间 400×300×250mm。",
+      "language": "zh",
+      "intent_summary": "动力输入；往复运动",
+      "functions": [
+        {
+          "function_id": "FUNC-01",
+          "category": "power_input",
+          "label": "动力输入",
+          "sequence": 1,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-02",
+          "category": "reciprocating",
+          "label": "往复运动",
+          "sequence": 2,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        }
+      ],
+      "parameters": {
+        "input_type": "rotation",
+        "output_type": "linear_reciprocating",
+        "target_stroke_m": 0.05,
+        "target_speed": null,
+        "motion_direction": null,
+        "cycle_time_s": null,
+        "dwell_time_s": null,
+        "load_requirement_N": null,
+        "space_limits_m": {
+          "x": 0.4,
+          "y": 0.3,
+          "z": 0.25
+        },
+        "mounting_orientation": null,
+        "motion_range": null,
+        "tolerance_m": null,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [
+          "FUNC-01",
+          "FUNC-02",
+          "PARAM:input_type",
+          "PARAM:output_type",
+          "PARAM:target_stroke_m",
+          "PARAM:space_limits_m"
+        ],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:target_speed",
+          "PARAM:motion_direction",
+          "PARAM:cycle_time_s",
+          "PARAM:dwell_time_s",
+          "PARAM:load_requirement_N",
+          "PARAM:mounting_orientation",
+          "PARAM:motion_range",
+          "PARAM:tolerance_m"
+        ],
+        "CONFLICT": []
+      },
+      "provenance": {
+        "FUNC-01": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-02": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "往复",
+          "note": "explicit function phrase in user text"
+        },
+        "input_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入"
+        },
+        "output_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "直线往复运动"
+        },
+        "target_stroke_m": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "目标行程 50mm"
+        },
+        "target_speed": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "dwell_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "load_requirement_N": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "space_limits_m": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "空间 400×300×250mm"
+        },
+        "mounting_orientation": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 8,
+        "conflict_count": 0,
+        "notes": []
+      }
+    },
+    {
+      "requirement_id": "REQ-008",
+      "raw_text": "设计一台设备。",
+      "language": "zh",
+      "intent_summary": "未识别到明确功能",
+      "functions": [],
+      "parameters": {
+        "input_type": null,
+        "output_type": null,
+        "target_stroke_m": null,
+        "target_speed": null,
+        "motion_direction": null,
+        "cycle_time_s": null,
+        "dwell_time_s": null,
+        "load_requirement_N": null,
+        "space_limits_m": null,
+        "mounting_orientation": null,
+        "motion_range": null,
+        "tolerance_m": null,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:input_type",
+          "PARAM:output_type",
+          "PARAM:target_stroke_m",
+          "PARAM:target_speed",
+          "PARAM:motion_direction",
+          "PARAM:cycle_time_s",
+          "PARAM:dwell_time_s",
+          "PARAM:load_requirement_N",
+          "PARAM:space_limits_m",
+          "PARAM:mounting_orientation",
+          "PARAM:motion_range",
+          "PARAM:tolerance_m"
+        ],
+        "CONFLICT": []
+      },
+      "provenance": {
+        "input_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "output_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_stroke_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_speed": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "dwell_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "load_requirement_N": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "space_limits_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "mounting_orientation": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 12,
+        "conflict_count": 0,
+        "notes": []
+      }
+    },
+    {
+      "requirement_id": "REQ-009",
+      "raw_text": "旋转输入直线输出：工作节拍 1 秒，停歇时间 2 秒，目标行程 500mm，空间 100×100×100mm。",
+      "language": "zh",
+      "intent_summary": "动力输入；直线运动",
+      "functions": [
+        {
+          "function_id": "FUNC-01",
+          "category": "power_input",
+          "label": "动力输入",
+          "sequence": 1,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-02",
+          "category": "linear_motion",
+          "label": "直线运动",
+          "sequence": 2,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        }
+      ],
+      "parameters": {
+        "input_type": "rotation",
+        "output_type": null,
+        "target_stroke_m": 0.5,
+        "target_speed": null,
+        "motion_direction": null,
+        "cycle_time_s": 1.0,
+        "dwell_time_s": 2.0,
+        "load_requirement_N": null,
+        "space_limits_m": {
+          "x": 0.1,
+          "y": 0.1,
+          "z": 0.1
+        },
+        "mounting_orientation": null,
+        "motion_range": null,
+        "tolerance_m": null,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [
+          "FUNC-01",
+          "FUNC-02",
+          "PARAM:input_type",
+          "PARAM:cycle_time_s",
+          "PARAM:space_limits_m"
+        ],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:output_type",
+          "PARAM:target_speed",
+          "PARAM:motion_direction",
+          "PARAM:load_requirement_N",
+          "PARAM:mounting_orientation",
+          "PARAM:motion_range",
+          "PARAM:tolerance_m"
+        ],
+        "CONFLICT": [
+          "PARAM:dwell_time_s",
+          "PARAM:target_stroke_m"
+        ]
+      },
+      "provenance": {
+        "FUNC-01": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-02": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "直线输出",
+          "note": "explicit function phrase in user text"
+        },
+        "input_type": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "旋转输入"
+        },
+        "output_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_stroke_m": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "目标行程 500mm"
+        },
+        "target_speed": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "工作节拍 1 秒"
+        },
+        "dwell_time_s": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "停歇时间 2 秒"
+        },
+        "load_requirement_N": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "space_limits_m": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "空间 100×100×100mm"
+        },
+        "mounting_orientation": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 7,
+        "conflict_count": 2,
+        "notes": [
+          "dwell 2.0s >= cycle 1.0s",
+          "target stroke exceeds largest space envelope axis"
+        ]
+      }
+    },
+    {
+      "requirement_id": "REQ-010",
+      "raw_text": "一台设备需要对工件进行定位，然后加工，定位精度 0.05mm。",
+      "language": "zh",
+      "intent_summary": "定位；加工执行",
+      "functions": [
+        {
+          "function_id": "FUNC-01",
+          "category": "locating",
+          "label": "定位",
+          "sequence": 1,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        },
+        {
+          "function_id": "FUNC-02",
+          "category": "processing",
+          "label": "加工执行",
+          "sequence": 2,
+          "source": "user_text",
+          "evidence_level": "DERIVED",
+          "linked_parameter_ids": []
+        }
+      ],
+      "parameters": {
+        "input_type": null,
+        "output_type": null,
+        "target_stroke_m": null,
+        "target_speed": null,
+        "motion_direction": null,
+        "cycle_time_s": null,
+        "dwell_time_s": null,
+        "load_requirement_N": null,
+        "space_limits_m": null,
+        "mounting_orientation": null,
+        "motion_range": null,
+        "tolerance_m": 5e-05,
+        "functional_priority": []
+      },
+      "classification": {
+        "REQUIRED": [
+          "FUNC-01",
+          "FUNC-02",
+          "PARAM:tolerance_m"
+        ],
+        "PREFERRED": [],
+        "OPTIONAL": [],
+        "UNKNOWN": [
+          "PARAM:input_type",
+          "PARAM:output_type",
+          "PARAM:target_stroke_m",
+          "PARAM:target_speed",
+          "PARAM:motion_direction",
+          "PARAM:cycle_time_s",
+          "PARAM:dwell_time_s",
+          "PARAM:load_requirement_N",
+          "PARAM:space_limits_m",
+          "PARAM:mounting_orientation",
+          "PARAM:motion_range"
+        ],
+        "CONFLICT": []
+      },
+      "provenance": {
+        "FUNC-01": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "定位",
+          "note": "explicit function phrase in user text"
+        },
+        "FUNC-02": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "加工",
+          "note": "explicit function phrase in user text"
+        },
+        "input_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "output_type": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_stroke_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "target_speed": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_direction": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "cycle_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "dwell_time_s": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "load_requirement_N": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "space_limits_m": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "mounting_orientation": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "motion_range": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED"
+        },
+        "tolerance_m": {
+          "source": "user",
+          "evidence_level": "DERIVED",
+          "matched_text": "精度 0.05mm"
+        },
+        "functional_priority": {
+          "source": "unknown",
+          "evidence_level": "UNVERIFIED",
+          "note": "no explicit ordering supplied"
+        }
+      },
+      "parse_meta": {
+        "parser_version": "1.0.0",
+        "unknown_count": 11,
+        "conflict_count": 0,
+        "notes": []
+      }
+    }
+  ]
+}

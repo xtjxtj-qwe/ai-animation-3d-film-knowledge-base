@@ -1,0 +1,81 @@
+[
+  {
+    "id": "REQ-001",
+    "label": "简单旋转设备",
+    "text": "设计一台简单旋转设备：旋转输入，输出旋转运动，目标转速 120 rpm，卧式安装。",
+    "expect_functions": ["power_input", "rotation"],
+    "expect_input": "rotation",
+    "expect_output": "rotation",
+    "expect_unknown_at_least": 8
+  },
+  {
+    "id": "REQ-002",
+    "label": "旋转转直线设备",
+    "text": "设计一台设备：旋转输入，输出直线往复运动，目标行程 100mm，目标速度 0.2 m/s，工作节拍 2 秒。",
+    "expect_functions": ["power_input", "reciprocating"],
+    "expect_input": "rotation",
+    "expect_output": "linear_reciprocating",
+    "expect_stroke": 0.1,
+    "expect_cycle": 2.0
+  },
+  {
+    "id": "REQ-003",
+    "label": "往复搬运设备",
+    "text": "往复搬运设备：把工件从 A 送到 B，需要往复运动，行程 300mm，工作节拍 1.5 秒，负载 20N。",
+    "expect_functions": ["transport", "reciprocating"],
+    "expect_stroke": 0.3,
+    "expect_load": 20.0
+  },
+  {
+    "id": "REQ-004",
+    "label": "间歇分度设备",
+    "text": "间歇分度设备：旋转输入，输出间歇分度运动，工作节拍 0.8 秒，停歇时间 0.3 秒。",
+    "expect_functions": ["power_input", "intermittent", "indexing"],
+    "expect_output": "rotation_intermittent",
+    "expect_dwell": 0.3
+  },
+  {
+    "id": "REQ-005",
+    "label": "定位夹紧设备",
+    "text": "定位夹紧设备：工件定位后夹紧，允许误差 0.1mm，立式安装。",
+    "expect_functions": ["locating", "clamping"],
+    "expect_tolerance": 0.0001
+  },
+  {
+    "id": "REQ-006",
+    "label": "多机构组合设备",
+    "text": "多机构组合设备：旋转输入，先间歇分度，再搬运工件，然后夹紧并加工，最后卸料，工作节拍 4 秒。",
+    "expect_functions": ["power_input", "intermittent", "indexing", "transport", "clamping", "processing", "output_unload"],
+    "expect_cycle": 4.0
+  },
+  {
+    "id": "REQ-007",
+    "label": "空间受限设备",
+    "text": "空间受限设备：旋转输入，输出直线往复运动，目标行程 50mm，空间 400×300×250mm。",
+    "expect_functions": ["reciprocating"],
+    "expect_stroke": 0.05,
+    "expect_space": {"x": 0.4, "y": 0.3, "z": 0.25}
+  },
+  {
+    "id": "REQ-008",
+    "label": "需求不完整设备",
+    "text": "设计一台设备。",
+    "expect_functions": [],
+    "expect_unknown_all": true
+  },
+  {
+    "id": "REQ-009",
+    "label": "需求互相矛盾设备",
+    "text": "旋转输入直线输出：工作节拍 1 秒，停歇时间 2 秒，目标行程 500mm，空间 100×100×100mm。",
+    "expect_functions": ["linear_motion"],
+    "expect_conflicts_at_least": 2
+  },
+  {
+    "id": "REQ-010",
+    "label": "知识库无对应资产设备",
+    "text": "一台设备需要对工件进行定位，然后加工，定位精度 0.05mm。",
+    "expect_functions": ["locating", "processing"],
+    "expect_tolerance": 0.00005,
+    "expect_unknown_at_least": 8
+  }
+]

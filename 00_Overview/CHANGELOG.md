@@ -17,6 +17,24 @@
 
 ---
 
+## 2026-12-14（MechanicalScenePlanningLayout01 · 第九阶段机械场景智能规划与空间布局）
+- 变更类型：新增（独立实验资产；不修改 main、不修改前八阶段已审核模块）
+- 涉及条目：实验资产 `MECH-SPL-001`；索引 `INDEX.md` §32；`GAPS.md` GAP-045~050；不改 30 条领域条目状态
+- 知识来源：前八阶段资产注册系统（24 条）+ 第八阶段装配/几何检测模块 + 第九阶段可复现测试与 Blender 回读
+- 变更内容：
+  - 新增 `experiments/MechanicalScenePlanningLayout01/`：5 份知识文档、3 个 schema、8 个可复用模块、4 组回归测试、2 个综合案例。
+  - 需求解析 10 条 / 61 PASS；机构规划 10 案例 / 120 PASS；空间布局 10 案例 / 234 PASS；冲突处理 9 场景 / 52 PASS。
+  - 案例 A 旋转→往复由规划器自主选择曲柄滑块；案例 B 搬运—定位—夹紧保留 `workpiece_locating` 的 `UNMET_REQUIREMENT`，状态 INFEASIBLE，不伪造 Locator。
+  - Blender 重开回读 CASE_A / CASE_B 各 144 帧；位置误差 8.08e-9 / 1.88e-8 m，角度误差 <1e-5°；6 s / 1280×720 样片。
+  - 新增 GAP-045~050：定位/加工/释放资产缺失、无真实网格包络、离散运动检查、评分未工程标定、跨项目未验证、NLU 关键词边界。
+- 验证方式：`python .../test_requirement_parser.py`、`test_mechanism_planner.py`、`test_layout_solver.py`、`test_conflict_resolver.py` 全 PASS；`blender -b ... readback_blender.py -- --case CASE_A|CASE_B --frames 144` PASS
+- 适用技术版本：Python 3.11+；Blender 4.5；ffmpeg（仅 MP4 合成）；无新增 pip/npm 依赖
+- 实际项目验证：否（实验工程；未做动力学、载荷、制造公差、连续碰撞）
+- 分支：`learning/mechanical-scene-planning-layout-01`
+- 功能提交 SHA：`PENDING_SHA`（交付前回填）
+
+---
+
 ## 2026-12-14（MechanicalSceneTransferValidation01 · 文档与 Blender 回读证据一致性修正）
 - 变更类型：修改（只改文档、回读脚本与证据产物；不改机构、不重建场景、不重渲染）
 - 涉及条目：第七阶段实验资产；`scene_planner.py` 的既有扩展记录（不新增框架改动）

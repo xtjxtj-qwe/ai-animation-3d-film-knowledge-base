@@ -1964,3 +1964,54 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - 不重建场景、不重渲染 MP4；`blender_readback.json` 复跑 SHA256 不变，`all_pass=true`。
 - `scene_collision_results.json` 已用真实 OBB + 实体包含逻辑重跑：2112 pair-check、非预期碰撞 0、UNKNOWN 0。
 - 新增 GAP-044：连续扫掠体检测与复杂拓扑包含判定仍未实现。
+
+## 32. MechanicalScenePlanningLayout01 · 机械场景智能规划与空间布局（第九阶段）
+
+> 分支：`learning/mechanical-scene-planning-layout-01`；基线提交：`bbdba1deea7fa982fe9a26f677d9edffd0a11cdd`；状态：实验验证（待 GPT 审核）
+> 核心结论：从功能需求到机构方案与空间布局的链路已自动化；定位能力缺失被诚实保留为 `UNMET_REQUIREMENT`。
+
+### 32.1 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---|---|---|
+| `MECH-SPL-K1` | [REQUIREMENT_MODEL.md](../experiments/MechanicalScenePlanningLayout01/knowledge/REQUIREMENT_MODEL.md) | 需求结构、13 参数、provenance、5 分类桶、4 条冲突规则 |
+| `MECH-SPL-K2` | [FUNCTION_DECOMPOSITION_GUIDE.md](../experiments/MechanicalScenePlanningLayout01/knowledge/FUNCTION_DECOMPOSITION_GUIDE.md) | 12 类功能分解、禁止从功能反推机构 |
+| `MECH-SPL-K3` | [MECHANISM_PLANNING_GUIDE.md](../experiments/MechanicalScenePlanningLayout01/knowledge/MECHANISM_PLANNING_GUIDE.md) | 能力映射、候选比较、可配置评分、拒绝机制 |
+| `MECH-SPL-K4` | [SPATIAL_LAYOUT_GUIDE.md](../experiments/MechanicalScenePlanningLayout01/knowledge/SPATIAL_LAYOUT_GUIDE.md) | 自动布局算法、7 基准、7 类冲突、AABB/OBB 边界 |
+| `MECH-SPL-K5` | [PLANNING_CONFLICT_GUIDE.md](../experiments/MechanicalScenePlanningLayout01/knowledge/PLANNING_CONFLICT_GUIDE.md) | 11 类冲突、5 状态、迭代策略 |
+
+### 32.2 可调用模块
+
+| 模块 | 用途 |
+|---|---|
+| `reusable/requirement_parser.py` | 自然语言 → 结构化需求（未知参数不得标已知） |
+| `reusable/candidate_evaluation.py` | 7 维启发式评分，权重可配，逐维标注 basis |
+| `reusable/mechanism_planner.py` | 复用第六阶段注册系统检索、组合、拒绝、UNMET |
+| `reusable/layout_constraints.py` / `layout_solver.py` / `layout_validation.py` | 约束+BBox+图 BFS 自动布局；复用第八阶段 AABB/OBB |
+| `reusable/conflict_resolver.py` / `planning_iteration.py` | 冲突检测、策略、迭代闭环 |
+| `README.md` / `reusable/examples/minimal_example.py` | 最小运行示例、参数说明、失败案例 |
+
+### 32.3 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [AUTOMATED_PLANNING_CAPABILITY_REPORT.md](../experiments/MechanicalScenePlanningLayout01/validation/AUTOMATED_PLANNING_CAPABILITY_REPORT.md) | 能力评估与最终 8 问 |
+| `validation/requirement_test_results.json` | 10 需求 / 61 检查 / 61 PASS |
+| `validation/planning_test_results.json` | 10 案例 / 120 检查 / 120 PASS |
+| `validation/layout_test_results.json` | 10 案例 / 234 检查 / 234 PASS |
+| `validation/conflict_test_results.json` | 9 冲突 / 52 检查 / 52 PASS |
+| `validation/CASE_A_blender_readback.json` · `CASE_B_blender_readback.json` | 各 144 帧真实 `matrix_world` 回读 PASS |
+| `blend/CASE_A.blend` · `CASE_B.blend`；`renders/CASE_A_6s.mp4` · `CASE_B_6s.mp4` | 6 s / 1280×720 / 24 fps 样片与关键帧 |
+
+### 32.4 检索词
+
+机械功能需求 / requirement structuring · 机构能力检索 / capability retrieval · 方案评分 / candidate scoring · 拒绝机制 / rejection · 自动空间布局 / automatic layout · 安装基准 / mounting datum · 工作空间 / workspace · 冲突处理 / conflict resolution · 定位能力缺失 / missing locating asset · UNMET_REQUIREMENT
+
+### 32.5 Agent 调用说明
+
+1. 需求只写功能，不写机构名与零件世界坐标；先 `parse_requirement` 再 `iterate`。
+2. 优先复用第六阶段 `load_registry` / `discover_assets` / `search_assets`，不复制机构公式。
+3. 布局位置必须 `position_source=computed`；手工坐标禁止冒充自动布局。
+4. `workpiece_locating` 0 候选时必须返回 `INFEASIBLE`，不得把夹紧冒充定位。
+5. AABB 只作粗筛，OBB 分离可驳回假阳性；离散运动检查不是连续碰撞检测。
+6. 新增 GAP-045~050；功能提交 SHA 回填于 CHANGELOG 第九阶段条目与能力评估报告（交付前写入）。
