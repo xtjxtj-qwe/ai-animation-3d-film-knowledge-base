@@ -766,3 +766,68 @@ V1.2 起状态与证据为**严格一一映射**（DRAFT=E0 / REVIEWED=E1 / VERI
 3. 必须记录 `lead`、`starts`、`hand`、`mode`；不要只传 `pitch`。
 4. 自锁只能引用 `tanλ-μ` 作为简化指示，并明确材料、润滑、载荷未验证。
 5. 本实验只支持刚性理想螺旋副、简化梯形带；真实牙侧接触、效率、寿命、滚珠丝杆预压必须另做。
+
+## 16. MechanicalWormGear01 — 蜗轮蜗杆传动
+
+### 16.1 核心结论
+
+- 交错轴 90°：蜗杆轴 `+X`，蜗轮轴 `+Y`，中心距 `C=R_worm+R_wheel`。
+- 传动比 `i=z_wheel/starts`；每蜗杆一圈，蜗轮转 `360°*starts/z_wheel`。
+- A 组：1 头 / 30 齿，`i=30`，每圈 `12°`，`λ≈9.93°`。
+- B 组：2 头 / 40 齿，`i=20`，每圈 `18°`，`λ≈19.15°`（目标 20°，按实际参数记录）。
+- 右旋正转定义蜗轮正转；左旋反向。
+- `tanλ<μ` 只是简化自锁指示；`input_member="wheel"` 只是几何反算，不证明真实反驱可行。
+- B 组样片：720×720、24 fps、96 帧、4.000 s；蜗杆 4 圈，蜗轮 72°，采样帧角度误差最大 `2.05e-6°`。
+
+### 16.2 知识资产
+
+| 资产 ID | 文件 | 内容 |
+|---------|------|------|
+| `MECH-WORM-K1` | [WORM_PRINCIPLES.md](../experiments/MechanicalWormGear01/knowledge/WORM_PRINCIPLES.md) | 交错轴、头数/齿数、传动比、导程角、正反驱、自锁边界 |
+| `MECH-WORM-K2` | [WORM_GEOMETRY.md](../experiments/MechanicalWormGear01/knowledge/WORM_GEOMETRY.md) | 蜗杆螺旋带、蜗轮轮盘/齿块、轴与中心距、非共轭限制 |
+| `MECH-WORM-K3` | [WORM_KINEMATICS.md](../experiments/MechanicalWormGear01/knowledge/WORM_KINEMATICS.md) | 传动比/角速度、转向、几何反算、A/B 数值、Blender 实测 |
+
+### 16.3 可调用模块
+
+| 模块 | 用途 | 依赖 |
+|------|------|------|
+| [worm_geometry.py](../experiments/MechanicalWormGear01/reusable/worm_geometry.py) | `WormSpec`、蜗杆螺旋带、蜗轮盘/齿块、`build_worm_assembly` | Python 标准库 |
+| [worm_motion.py](../experiments/MechanicalWormGear01/reusable/worm_motion.py) | `WormDrive`、`WormState`、传动比/角速度/转向 | Python 标准库 |
+| [worm_validation.py](../experiments/MechanicalWormGear01/reusable/worm_validation.py) | 传动比、导程角、几何、轴关系、简化自锁指示 | Python 标准库 |
+| [minimal_example.py](../experiments/MechanicalWormGear01/examples/minimal_example.py) | B 组最小调用，实际 `WORM_EXAMPLE_OK` | 无 Blender |
+| [reusable/README.md](../experiments/MechanicalWormGear01/reusable/README.md) | 单位、调用、字段、边界 | — |
+
+### 16.4 验证资产
+
+| 文件 | 用途 |
+|------|------|
+| [VALIDATION_REPORT.md](../experiments/MechanicalWormGear01/validation/VALIDATION_REPORT.md) | 参数、88 项测试、几何/运动数据、错误修正、限制 |
+| [run_worm_tests.py](../experiments/MechanicalWormGear01/validation/run_worm_tests.py) | 可复现测试脚本 |
+| [worm_validation_results.json](../experiments/MechanicalWormGear01/validation/worm_validation_results.json) | 结构化测试结果 |
+| [worm_test_results.txt](../experiments/MechanicalWormGear01/validation/worm_test_results.txt) | `88 PASS, 0 FAIL` 实际记录 |
+| [blender_motion.json](../experiments/MechanicalWormGear01/validation/blender_motion.json) | 5 帧蜗杆/蜗轮角度与轴位置 |
+| [source_metrics.json](../experiments/MechanicalWormGear01/validation/source_metrics.json) | 参数、测试、样片 SHA256、证据等级 |
+| [MechanicalWormGear01_B_4s.mp4](../experiments/MechanicalWormGear01/renders/MechanicalWormGear01_B_4s.mp4) | B 组 4 s 样片 |
+| [worm_B_contact_sheet.png](../experiments/MechanicalWormGear01/renders/worm_B_contact_sheet.png) | 5 帧接触表 |
+
+### 16.5 检索词
+
+- 蜗轮蜗杆 / Worm Gear
+- 蜗杆 / Worm
+- 蜗轮 / Worm Wheel
+- 交错轴 / Crossed Axes
+- 头数 / Starts
+- 导程角 / Lead Angle
+- 传动比 / Ratio
+- 自锁 / Self-locking
+- 反驱 / Back-driving
+- `i=z_wheel/starts`
+- `tanλ=lead/(πd)`
+
+### 16.6 Agent 调用说明
+
+1. 先读本节与 `MECH-WORM-K1/K2/K3`；确认头数、蜗轮齿数、旋向和轴方向。
+2. 几何调用 `worm_geometry.py`；传动比/转向调用 `worm_motion.py`。
+3. 必须记录 `starts`、`z_wheel`、`lead`、`lead_angle`、中心距和轴定义。
+4. `tanλ<μ` 只能作简化自锁指示；必须说明材料、润滑、载荷未验证。
+5. 本实验的蜗轮齿不是共轭齿面；不能用它做接触、效率、寿命或制造结论。

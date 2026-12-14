@@ -1,0 +1,65 @@
+{
+  "experiment": "MechanicalWormGear01",
+  "branch": "learning/mechanical-worm-gear-01",
+  "groups": {
+    "A": {
+      "pitch_m": 0.011,
+      "starts": 1,
+      "lead_m": 0.011,
+      "lead_angle_deg": 9.930161302918542,
+      "ratio": 30.0,
+      "center_distance_m": 0.075,
+      "thread_vertices": [
+        1416
+      ],
+      "wheel_teeth_vertices": 240
+    },
+    "B": {
+      "pitch_m": 0.012,
+      "starts": 2,
+      "lead_m": 0.024,
+      "lead_angle_deg": 19.149411962642247,
+      "ratio": 20.0,
+      "center_distance_m": 0.086,
+      "thread_vertices": [
+        784,
+        704
+      ],
+      "wheel_teeth_vertices": 320
+    }
+  },
+  "axes": {
+    "worm": "+X",
+    "wheel": "+Y",
+    "crossed_deg": 90
+  },
+  "tests": {
+    "pass": 88,
+    "fail": 0
+  },
+  "evidence": {
+    "theory": "i=z_wheel/starts; wheel angle per worm turn=360*starts/z; tan(lambda)=lead/(pi*d)",
+    "code": "88 PASS, A/B, forward/reverse/left hand, geometry, simple locking indicator",
+    "blender": "B group 720x720, 24fps, 96 frames, 4.0 s; 4 worm turns, wheel 72 deg; residual <= 2.05e-6 deg",
+    "engineering": "NONE"
+  },
+  "sample": {
+    "video": "renders/MechanicalWormGear01_B_4s.mp4",
+    "video_sha256": "08300e818e4f08ddb2dc55a351c0a518cf0a2e10ebbccde1dfef0547af241d70",
+    "blend": "blend/MechanicalWormGear01_B.blend",
+    "blend_sha256": "f5bb3cdaf6bc55a3ecc525a065dd368e4212f788138bc5ba22f6237d05c0436e",
+    "resolution": [
+      720,
+      720
+    ],
+    "fps": 24,
+    "frames": 96,
+    "duration_s": 4.0
+  },
+  "limitations": [
+    "trapezoidal ribbon worm thread, not a standard worm profile",
+    "rectangular/trapezoidal wheel teeth, not conjugate worm-wheel flanks",
+    "no contact, friction, efficiency, wear, life or self-locking test",
+    "input_member=wheel is geometric only"
+  ]
+}

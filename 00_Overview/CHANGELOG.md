@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalWormGear01 · 蜗轮蜗杆传动）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
+- 涉及条目：实验资产 `MECH-WORM-001`；关联 `MECH-GEAR-001`（平行轴齿轮副对照）与 `MECH-SCREW-001`（螺旋/升角对照）；不改其状态
+- 知识来源：本轮 `MechanicalWormGear01` 纯 Python 交错轴蜗杆/蜗轮教学几何、`i=z/starts` 运动学、Blender B 组 96 帧样片；标准蜗轮蜗杆公式
+- 变更内容：
+  - 新增 `knowledge/WORM_PRINCIPLES.md`、`WORM_GEOMETRY.md`、`WORM_KINEMATICS.md`。
+  - 新增 `reusable/worm_geometry.py`、`worm_motion.py`、`worm_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_worm_tests.py`、`worm_validation_results.json`、`worm_test_results.txt`、`VALIDATION_REPORT.md`、`blender_motion.json`、`source_metrics.json`、`make_contact_sheet.py`。
+  - 新增 `scripts/build_worm_gear.py`、`blend/MechanicalWormGear01_B.blend`、720×720 / 24 fps / 96 帧 / 4.000 s MP4、5 帧接触表。
+  - 更新 `00_Overview/INDEX.md` 第 16 节、本 CHANGELOG、`GAPS.md`（新增 GAP-023）。
+- 验证方式：`88 PASS, 0 FAIL`；A 组 1 头/30 齿/`i=30`/`λ=9.93°`；B 组 2 头/40 齿/`i=20`/`λ=19.15°`；B 组样片蜗杆 4 圈、蜗轮 72°、采样帧角度误差最大 `2.05e-6°`；最小示例实际 `WORM_EXAMPLE_OK`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（仅教学几何/运动学与 Blender 关键帧；未做共轭接触、摩擦、效率、寿命、自锁实验）
+- 分支：`learning/mechanical-worm-gear-01`
+
+---
+
 ## 2026-12-14（MechanicalScrewDrive01 · 丝杆螺母传动）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
 - 涉及条目：实验资产 `MECH-SCREW-001`；关联 `MECH-RACK-001` 的旋转—直线对照；不改其状态
