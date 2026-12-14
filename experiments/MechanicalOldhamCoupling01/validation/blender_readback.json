@@ -1,0 +1,189 @@
+{
+  "source": "Blender 4.5.10 LTS scene re-opened, matrix_world read per frame",
+  "frames": 108,
+  "input_turns": 2.0,
+  "spec": {
+    "offset_mm": 10.0,
+    "orbit_radius_mm": 5.0,
+    "disc_radius_mm": 48.0,
+    "jaw_radius_mm": 60.0,
+    "slot_width_mm": 15.600000000000001
+  },
+  "max_errors": {
+    "disc_twist_deg": 1.1e-05,
+    "input_jaw_twist_deg": 1.1e-05,
+    "output_jaw_twist_deg": 1.1e-05,
+    "disc_centre_mm": 0.0,
+    "orbit_radius_mm": 0.0,
+    "slide_input_mm": 0.0,
+    "slide_output_mm": 0.0,
+    "tongue_a_slot_dot": 6e-08,
+    "tongue_b_slot_dot": 6e-08,
+    "tongue_orthogonality": 0.0
+  },
+  "checks": [
+    {
+      "name": "blender_disc_twist_tracks_theta",
+      "pass": true
+    },
+    {
+      "name": "blender_input_jaw_tracks_theta",
+      "pass": true
+    },
+    {
+      "name": "blender_output_jaw_tracks_theta",
+      "pass": true
+    },
+    {
+      "name": "blender_disc_centre_on_model",
+      "pass": true
+    },
+    {
+      "name": "blender_orbit_radius_constant",
+      "pass": true
+    },
+    {
+      "name": "blender_slide_input_matches",
+      "pass": true
+    },
+    {
+      "name": "blender_slide_output_matches",
+      "pass": true
+    },
+    {
+      "name": "blender_tongue_a_rides_input_slot",
+      "pass": true
+    },
+    {
+      "name": "blender_tongue_b_rides_output_slot",
+      "pass": true
+    },
+    {
+      "name": "blender_tongues_perpendicular",
+      "pass": true
+    }
+  ],
+  "all_pass": true,
+  "samples": [
+    {
+      "frame": 1,
+      "theta_deg": 0.0,
+      "disc_angle_deg": 0.0,
+      "disc_centre_y_mm": 5.0,
+      "disc_centre_z_mm": 0.0,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": 10.0,
+      "slide_output_mm": 0.0,
+      "angle_err_deg": 0.0,
+      "centre_err_mm": 0.0
+    },
+    {
+      "frame": 13,
+      "theta_deg": 80.748,
+      "disc_angle_deg": 80.7477,
+      "disc_centre_y_mm": -4.7415,
+      "disc_centre_z_mm": 1.5869,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": 1.6078,
+      "slide_output_mm": 9.8699,
+      "angle_err_deg": 0.0,
+      "centre_err_mm": 0.0
+    },
+    {
+      "frame": 25,
+      "theta_deg": 161.495,
+      "disc_angle_deg": 161.4953,
+      "disc_centre_y_mm": 3.9927,
+      "disc_centre_z_mm": -3.0097,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": -9.483,
+      "slide_output_mm": 3.1738,
+      "angle_err_deg": 1e-06,
+      "centre_err_mm": 0.0
+    },
+    {
+      "frame": 37,
+      "theta_deg": 242.243,
+      "disc_angle_deg": -117.757,
+      "disc_centre_y_mm": -2.831,
+      "disc_centre_z_mm": 4.1213,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": -4.6572,
+      "slide_output_mm": -8.8493,
+      "angle_err_deg": 4e-06,
+      "centre_err_mm": 0.0
+    },
+    {
+      "frame": 49,
+      "theta_deg": 322.991,
+      "disc_angle_deg": -37.0093,
+      "disc_centre_y_mm": 1.3766,
+      "disc_centre_z_mm": -4.8068,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": 7.9854,
+      "slide_output_mm": -6.0195,
+      "angle_err_deg": 3e-06,
+      "centre_err_mm": 0.0
+    },
+    {
+      "frame": 61,
+      "theta_deg": 403.738,
+      "disc_angle_deg": 43.7383,
+      "disc_centre_y_mm": 0.2201,
+      "disc_centre_z_mm": 4.9952,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": 7.225,
+      "slide_output_mm": 6.9137,
+      "angle_err_deg": 7e-06,
+      "centre_err_mm": 0.0
+    },
+    {
+      "frame": 73,
+      "theta_deg": 484.486,
+      "disc_angle_deg": 124.486,
+      "disc_centre_y_mm": -1.7941,
+      "disc_centre_z_mm": -4.667,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": -5.662,
+      "slide_output_mm": 8.2426,
+      "angle_err_deg": 3e-06,
+      "centre_err_mm": 0.0
+    },
+    {
+      "frame": 85,
+      "theta_deg": 565.234,
+      "disc_angle_deg": -154.7664,
+      "disc_centre_y_mm": 3.1826,
+      "disc_centre_z_mm": 3.8563,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": -9.0458,
+      "slide_output_mm": -4.2631,
+      "angle_err_deg": 2e-06,
+      "centre_err_mm": 0.0
+    },
+    {
+      "frame": 97,
+      "theta_deg": 645.981,
+      "disc_angle_deg": -74.0187,
+      "disc_centre_y_mm": -4.242,
+      "disc_centre_z_mm": -2.6468,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": 2.7532,
+      "slide_output_mm": -9.6135,
+      "angle_err_deg": 1.1e-05,
+      "centre_err_mm": 0.0
+    },
+    {
+      "frame": 108,
+      "theta_deg": 720.0,
+      "disc_angle_deg": -0.0,
+      "disc_centre_y_mm": 5.0,
+      "disc_centre_z_mm": -0.0,
+      "orbit_radius_mm": 5.0,
+      "slide_input_mm": 10.0,
+      "slide_output_mm": -0.0,
+      "angle_err_deg": 0.0,
+      "centre_err_mm": 0.0
+    }
+  ]
+}

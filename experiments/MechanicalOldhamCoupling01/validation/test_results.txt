@@ -1,0 +1,73 @@
+PASS [geometry] axis_offset_equals_e detail=0.005
+PASS [geometry] orbit_radius_is_half_offset detail=0.0025
+PASS [geometry] slot_width_is_tongue_plus_clearance detail=0.0146
+PASS [geometry] jaw_fits_tongue_at_max_offset
+PASS [geometry] required_slot_length detail=0.09799999999999999
+PASS [geometry] tongue_narrower_than_disc
+PASS [geometry] disc_centre_on_input_slot detail=4.336808689942018e-19
+PASS [geometry] disc_centre_on_output_slot detail=4.336808689942018e-19
+PASS [geometry] tongues_perpendicular detail=0.0
+PASS [velocity] ratio_exactly_one
+PASS [velocity] numeric_ratio_one
+PASS [velocity] same_direction
+PASS [velocity] output_equals_input_angle
+PASS [velocity] disc_twist_equals_shaft
+PASS [orbit] radius_half_offset detail=0.0025000000000000005
+PASS [orbit] orbit_period_pi detail=3.141592653589793
+PASS [orbit] orbit_is_twice_frequency
+PASS [orbit] centre_never_leaves_circle
+PASS [orbit] centre_passes_through_both_axes detail=(0.0025, 0.0)
+PASS [slide] input_slide_amplitude_e detail=0.005
+PASS [slide] output_slide_amplitude_e detail=0.005
+PASS [slide] peak_speed_e_omega detail=0.005
+PASS [slide] slides_ninety_degrees_apart
+PASS [slide] slide_derivative_matches_numeric
+PASS [slide] output_slide_derivative_matches_numeric
+PASS [slide] output_slide_equals_projection
+PASS [A_2mm] ratio_one
+PASS [A_2mm] orbit_radius detail=0.0010000000000000002
+PASS [A_2mm] slide_amplitude detail=0.002
+PASS [A_2mm] slot_fits
+PASS [B_5mm] ratio_one
+PASS [B_5mm] orbit_radius detail=0.0025000000000000005
+PASS [B_5mm] slide_amplitude detail=0.005
+PASS [B_5mm] slot_fits
+PASS [C_10mm] ratio_one
+PASS [C_10mm] orbit_radius detail=0.005000000000000001
+PASS [C_10mm] slide_amplitude detail=0.01
+PASS [C_10mm] slot_fits
+PASS [flat] ratio_one
+PASS [flat] centre_at_origin
+PASS [flat] no_sliding
+PASS [flat] flag_collinear
+PASS [guard] reject_negative_offset
+PASS [guard] reject_disc_over_jaw
+PASS [guard] reject_tongue_wider_than_disc
+PASS [guard] reject_jaw_too_small_for_offset
+PASS [guard] reject_zero_clearance
+PASS [guard] reject_zero_shaft
+SUMMARY: 48 PASS, 0 FAIL
+
+[PASS] blender_disc_twist_tracks_theta
+[PASS] blender_input_jaw_tracks_theta
+[PASS] blender_output_jaw_tracks_theta
+[PASS] blender_disc_centre_on_model
+[PASS] blender_orbit_radius_constant
+[PASS] blender_slide_input_matches
+[PASS] blender_slide_output_matches
+[PASS] blender_tongue_a_rides_input_slot
+[PASS] blender_tongue_b_rides_output_slot
+[PASS] blender_tongues_perpendicular
+
+disc_twist_deg = 1.1e-05
+input_jaw_twist_deg = 1.1e-05
+output_jaw_twist_deg = 1.1e-05
+disc_centre_mm = 0.0
+orbit_radius_mm = 0.0
+slide_input_mm = 0.0
+slide_output_mm = 0.0
+tongue_a_slot_dot = 6e-08
+tongue_b_slot_dot = 6e-08
+tongue_orthogonality = 0.0
+
+BLENDER_READBACK_ALL_PASS

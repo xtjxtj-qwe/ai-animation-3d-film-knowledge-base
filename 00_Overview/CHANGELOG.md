@@ -17,6 +17,24 @@
 
 ---
 
+## 2026-12-14（MechanicalOldhamCoupling01 · Oldham 十字滑块联轴器）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-OLH-001`；复用约定来自 `MECH-UJ-001`；下游 `MechanicalDrivetrainAssembly01`
+- 知识来源：本轮 `MechanicalOldhamCoupling01` 两槽约束求交的闭式解、A/B/C 三组偏心对照、48 项测试、108 帧样片与回读
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/oldham_geometry.py`、`oldham_motion.py`、`oldham_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_oldham_tests.py`、`test_results.txt`、`validation_results.json`、`blender_motion.json`、`blender_readback.json`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`。
+  - 新增 `scripts/build_oldham.py`、`scripts/check_oldham.py`、`blend/MechanicalOldhamCoupling01.blend`、720×720 / 24 fps / 108 帧 / 4.500 s MP4、6 帧接触表与 6 张静帧。
+  - 更新 `00_Overview/INDEX.md` 第 26 节、本 CHANGELOG、`GAPS.md`（新增 GAP-033）。
+- 验证方式：`48 PASS, 0 FAIL`；三组偏心（2/5/10 mm）输出比值恒 1，盘心轨迹半径恒为 e/2（误差 0），滑动幅值 = e，峰值滑速 = e·ω，盘心位置周期 = π；Blender 108 帧回读扭转 `1.1e-5°`、盘心/轨道半径/两向滑动 `0.0 mm`、榫—槽共线 `6e-8`、两榫正交 `0.0`
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（纯运动学；无摩擦磨损、间隙空程、盘不平衡、扭矩容量）
+- 分支：`learning/mechanical-oldham-coupling-01`；基线 `58f9198b9f20568fc58a106881237b4cfb94b1df`
+- 本轮修掉的问题：`slide_in_output_slot` 符号与自身"沿 v 投影"的声明差 2e（回读差 20 mm 才暴露）；关键帧四元数写成 `(x,y,z,w)` 导致三个对象 twist 差 180°；C 组 e=10 mm 触发 `R_jaw ≥ e + R_disc` 异常
+
+---
+
 ## 2026-12-14（MechanicalDoubleUniversalJoint01 · 双万向节等速补偿）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-DUJ-001`；复用 `MECH-UJ-001`；下游 `MechanicalDrivetrainAssembly01`

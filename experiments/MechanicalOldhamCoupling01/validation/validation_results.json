@@ -1,0 +1,322 @@
+{
+  "experiment": "MechanicalOldhamCoupling01",
+  "spec": {
+    "offset_m": 0.005,
+    "orbit_radius_expected_m": 0.0025,
+    "orbit_radius_measured_m": 0.0025,
+    "centre_period_rad": 3.141592654,
+    "slide_input_amplitude_m": 0.005,
+    "slide_output_amplitude_m": 0.005,
+    "peak_slide_speed_m_per_rad": 0.005,
+    "speed_ratio": 1.0,
+    "slot_width_m": 0.0146,
+    "required_slot_length_m": 0.098
+  },
+  "cases": {
+    "A_2mm": {
+      "offset_m": 0.002,
+      "orbit_radius_expected_m": 0.001,
+      "orbit_radius_measured_m": 0.001,
+      "centre_period_rad": 3.141592654,
+      "slide_input_amplitude_m": 0.002,
+      "slide_output_amplitude_m": 0.002,
+      "peak_slide_speed_m_per_rad": 0.002,
+      "speed_ratio": 1.0,
+      "slot_width_m": 0.0146,
+      "required_slot_length_m": 0.092
+    },
+    "B_5mm": {
+      "offset_m": 0.005,
+      "orbit_radius_expected_m": 0.0025,
+      "orbit_radius_measured_m": 0.0025,
+      "centre_period_rad": 3.141592654,
+      "slide_input_amplitude_m": 0.005,
+      "slide_output_amplitude_m": 0.005,
+      "peak_slide_speed_m_per_rad": 0.005,
+      "speed_ratio": 1.0,
+      "slot_width_m": 0.0146,
+      "required_slot_length_m": 0.098
+    },
+    "C_10mm": {
+      "offset_m": 0.01,
+      "orbit_radius_expected_m": 0.005,
+      "orbit_radius_measured_m": 0.005,
+      "centre_period_rad": 3.141592654,
+      "slide_input_amplitude_m": 0.01,
+      "slide_output_amplitude_m": 0.01,
+      "peak_slide_speed_m_per_rad": 0.01,
+      "speed_ratio": 1.0,
+      "slot_width_m": 0.0146,
+      "required_slot_length_m": 0.108
+    }
+  },
+  "summary": {
+    "total": 48,
+    "pass": 48,
+    "fail": 0
+  },
+  "checks": [
+    {
+      "group": "geometry",
+      "name": "axis_offset_equals_e",
+      "ok": true,
+      "detail": 0.005
+    },
+    {
+      "group": "geometry",
+      "name": "orbit_radius_is_half_offset",
+      "ok": true,
+      "detail": 0.0025
+    },
+    {
+      "group": "geometry",
+      "name": "slot_width_is_tongue_plus_clearance",
+      "ok": true,
+      "detail": 0.0146
+    },
+    {
+      "group": "geometry",
+      "name": "jaw_fits_tongue_at_max_offset",
+      "ok": true
+    },
+    {
+      "group": "geometry",
+      "name": "required_slot_length",
+      "ok": true,
+      "detail": 0.09799999999999999
+    },
+    {
+      "group": "geometry",
+      "name": "tongue_narrower_than_disc",
+      "ok": true
+    },
+    {
+      "group": "geometry",
+      "name": "disc_centre_on_input_slot",
+      "ok": true,
+      "detail": 4.336808689942018e-19
+    },
+    {
+      "group": "geometry",
+      "name": "disc_centre_on_output_slot",
+      "ok": true,
+      "detail": 4.336808689942018e-19
+    },
+    {
+      "group": "geometry",
+      "name": "tongues_perpendicular",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "velocity",
+      "name": "ratio_exactly_one",
+      "ok": true
+    },
+    {
+      "group": "velocity",
+      "name": "numeric_ratio_one",
+      "ok": true
+    },
+    {
+      "group": "velocity",
+      "name": "same_direction",
+      "ok": true
+    },
+    {
+      "group": "velocity",
+      "name": "output_equals_input_angle",
+      "ok": true
+    },
+    {
+      "group": "velocity",
+      "name": "disc_twist_equals_shaft",
+      "ok": true
+    },
+    {
+      "group": "orbit",
+      "name": "radius_half_offset",
+      "ok": true,
+      "detail": 0.0025000000000000005
+    },
+    {
+      "group": "orbit",
+      "name": "orbit_period_pi",
+      "ok": true,
+      "detail": 3.141592653589793
+    },
+    {
+      "group": "orbit",
+      "name": "orbit_is_twice_frequency",
+      "ok": true
+    },
+    {
+      "group": "orbit",
+      "name": "centre_never_leaves_circle",
+      "ok": true
+    },
+    {
+      "group": "orbit",
+      "name": "centre_passes_through_both_axes",
+      "ok": true,
+      "detail": [
+        0.0025,
+        0.0
+      ]
+    },
+    {
+      "group": "slide",
+      "name": "input_slide_amplitude_e",
+      "ok": true,
+      "detail": 0.005
+    },
+    {
+      "group": "slide",
+      "name": "output_slide_amplitude_e",
+      "ok": true,
+      "detail": 0.005
+    },
+    {
+      "group": "slide",
+      "name": "peak_speed_e_omega",
+      "ok": true,
+      "detail": 0.005
+    },
+    {
+      "group": "slide",
+      "name": "slides_ninety_degrees_apart",
+      "ok": true
+    },
+    {
+      "group": "slide",
+      "name": "slide_derivative_matches_numeric",
+      "ok": true
+    },
+    {
+      "group": "slide",
+      "name": "output_slide_derivative_matches_numeric",
+      "ok": true
+    },
+    {
+      "group": "slide",
+      "name": "output_slide_equals_projection",
+      "ok": true
+    },
+    {
+      "group": "A_2mm",
+      "name": "ratio_one",
+      "ok": true
+    },
+    {
+      "group": "A_2mm",
+      "name": "orbit_radius",
+      "ok": true,
+      "detail": 0.0010000000000000002
+    },
+    {
+      "group": "A_2mm",
+      "name": "slide_amplitude",
+      "ok": true,
+      "detail": 0.002
+    },
+    {
+      "group": "A_2mm",
+      "name": "slot_fits",
+      "ok": true
+    },
+    {
+      "group": "B_5mm",
+      "name": "ratio_one",
+      "ok": true
+    },
+    {
+      "group": "B_5mm",
+      "name": "orbit_radius",
+      "ok": true,
+      "detail": 0.0025000000000000005
+    },
+    {
+      "group": "B_5mm",
+      "name": "slide_amplitude",
+      "ok": true,
+      "detail": 0.005
+    },
+    {
+      "group": "B_5mm",
+      "name": "slot_fits",
+      "ok": true
+    },
+    {
+      "group": "C_10mm",
+      "name": "ratio_one",
+      "ok": true
+    },
+    {
+      "group": "C_10mm",
+      "name": "orbit_radius",
+      "ok": true,
+      "detail": 0.005000000000000001
+    },
+    {
+      "group": "C_10mm",
+      "name": "slide_amplitude",
+      "ok": true,
+      "detail": 0.01
+    },
+    {
+      "group": "C_10mm",
+      "name": "slot_fits",
+      "ok": true
+    },
+    {
+      "group": "flat",
+      "name": "ratio_one",
+      "ok": true
+    },
+    {
+      "group": "flat",
+      "name": "centre_at_origin",
+      "ok": true
+    },
+    {
+      "group": "flat",
+      "name": "no_sliding",
+      "ok": true
+    },
+    {
+      "group": "flat",
+      "name": "flag_collinear",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_negative_offset",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_disc_over_jaw",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_tongue_wider_than_disc",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_jaw_too_small_for_offset",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_zero_clearance",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_zero_shaft",
+      "ok": true
+    }
+  ]
+}

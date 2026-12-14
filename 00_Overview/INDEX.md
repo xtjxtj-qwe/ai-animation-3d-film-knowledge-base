@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-double-universal-joint-01`（第五阶段任务 2，已完成）；第四阶段任务 1–5 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-oldham-coupling-01`（第五阶段任务 3，已完成）；第五阶段任务 1–2 分支已推送；第四阶段任务 1–5 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -1459,3 +1459,79 @@ joint.sample(math.radians(30)).out_ratio     # 1.0
 3. 夹角会随工况变化时（悬架、转向），不要引用本模块的等速结论。
 4. B 组（ψ=90°）只有数值没有样片，若要在 ψ=90° 下建模，必须先做几何筛查。
 5. 只能声称运动学与 Blender 回读已验证；二次力矩、中间轴临界转速、承载未验证。
+
+## 26. MechanicalOldhamCoupling01 · Oldham（十字滑块）联轴器（第五阶段任务 3）
+
+平行偏置轴之间的等速联轴器：两片带直槽的爪盘 + 一片带两条垂直凸榫的浮动盘。偏心 e = 2 / 5 / 10 mm 三组同模型对照，108 帧 Blender 样片 + 逐帧回读。
+
+### 26.1 核心结论
+
+- 输出角 `φ = θ`，比值恒为 1，**与 e 无关**；等速是"两榫互相垂直 + 两槽随各自轴刚转"的结构结果。
+- 盘心轨迹 `C(θ) = (e/2·cos2θ, e/2·sin2θ)`：半径 `e/2`、角速度 `2ω`、位置周期 `π`（轴半圈）。
+- 两榫沿槽滑动 `e·cosθ` 与 `e·sinθ`，幅值 ±e、相位差 90°、峰值滑速 `e·ω`。
+- 盘自身 1:1 同向旋转，但盘心在公转，所以盘的瞬心既不在盘心也不在原点。
+
+### 26.2 资产清单
+
+| 资产 ID | 文件 | 内容 |
+| --- | --- | --- |
+| `MECH-OLH-K1` | [PRINCIPLES.md](../experiments/MechanicalOldhamCoupling01/knowledge/PRINCIPLES.md) | 机构构成、三条核心结论、滑动摩擦代价、常见误解、与万向节的边界 |
+| `MECH-OLH-K2` | [GEOMETRY.md](../experiments/MechanicalOldhamCoupling01/knowledge/GEOMETRY.md) | 模块/场景坐标映射、e 与 e/2 两种口径、三条尺寸关系、轴向分层、弓形槽构造 |
+| `MECH-OLH-K3` | [KINEMATICS.md](../experiments/MechanicalOldhamCoupling01/knowledge/KINEMATICS.md) | 两槽约束求交、闭式 C(θ)、滑动正负号推导、四次换向、回读要点 |
+| `MECH-OLH-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalOldhamCoupling01/knowledge/IMPLEMENTATION_GUIDE.md) | 目录、调用、场景层级、四元数顺序坑、换参数重跑、自检清单 |
+
+### 26.3 调用入口
+
+```python
+from experiments.MechanicalOldhamCoupling01.reusable import OldhamSpec, OldhamCoupling
+
+spec  = OldhamSpec(offset_m=0.010)          # e = 两轴中心距
+joint = OldhamCoupling(spec)
+joint.output_ratio(0.7)                     # 1.0
+joint.centre(0.3)                           # 盘心，半径恒为 e/2
+joint.slide_input(0.3), joint.slide_output(0.3)   # e·cosθ, e·sinθ
+joint.disc_frame(0.3)                       # 盘心 + 两榫端点，供渲染器直接画
+```
+
+### 26.4 三工况
+
+| 工况 | e | 轨道半径 | 滑动幅值 | 比值 | 最小槽长 |
+| --- | --- | --- | --- | --- | --- |
+| A | 2 mm | 1.0 mm | 2.0 mm | 1.0 | 92 mm |
+| B | 5 mm | 2.5 mm | 5.0 mm | 1.0 | 98 mm |
+| C | 10 mm | 5.0 mm | 10.0 mm | 1.0 | 108 mm |
+
+### 26.5 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalOldhamCoupling01/validation/VALIDATION_REPORT.md) | 48 项分组、三工况数值、回读公差、本轮修掉的三处问题 |
+| [run_oldham_tests.py](../experiments/MechanicalOldhamCoupling01/validation/run_oldham_tests.py) | 测试入口 |
+| [blender_readback.json](../experiments/MechanicalOldhamCoupling01/validation/blender_readback.json) | 108 帧回读（E2） |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalOldhamCoupling01/validation/KNOWN_LIMITATIONS.md) | 摩擦/间隙/不平衡未验证、C 组才有样片 |
+| [source_metrics.json](../experiments/MechanicalOldhamCoupling01/validation/source_metrics.json) | 参数、测试计数、回读误差、样片指标 |
+
+回读：三个旋转件扭转 `1.1e-5°`、盘心位置/轨道半径/两向滑动 `0.0 mm`、榫—槽共线 `6e-8`、两榫正交 `0.0`。
+
+### 26.6 复用关系
+
+| 方向 | 说明 |
+|---|---|
+| 上游复用 | 无源码 import；沿用 `MechanicalUniversalJoint01` 的四元数顺序与 twist 回读约定、`MechanicalIndexingAssembly01` 的"教学放大必须声明"做法 |
+| 下游供用 | 任务 5 `MechanicalDrivetrainAssembly01` 的"电机与中间轴之间存在装配偏心"段 |
+
+### 26.7 检索词
+
+- Oldham 联轴器 / 十字滑块联轴器 / Oldham coupling / double-slider coupling
+- 平行偏置轴 / parallel offset shaft / 偏心联轴器
+- 浮动盘 / floating disc / 榫槽 / tongue and slot
+- 盘心公转 / 二倍频位置 / orbit at twice shaft frequency
+- 等速联轴器 / constant velocity coupling
+
+### 26.8 Agent 调用说明
+
+1. 需要"两根平行但不同心的轴之间等速传动"时用本模块；有轴线夹角必须换万向节，两者不可互换。
+2. `offset_m` 是**两轴中心距**，盘心轨迹半径是 `offset_m/2`（见 GEOMETRY §2，任务书里的"半径 e"是另一种口径）。
+3. 改 `offset_m` 时必须同步检查 `jaw_radius_m ≥ offset_m + disc_radius_m`，否则 `OldhamSpec` 直接抛 `ValueError`——不要 try/except 绕过。
+4. 引用样片必须说明是 C 组（e = 10 mm），模块默认是 5 mm，两者互不覆盖。
+5. 只能声称理想运动学与 Blender 回读已验证；摩擦磨损、间隙空程、盘不平衡、扭矩容量未验证（GAP-033）。
