@@ -1,0 +1,135 @@
+[layout]
+[PASS] alpha_within_limit  -> 12.0
+[PASS] axis_is_unit
+[PASS] perp_is_unit
+[PASS] axis_perp_orthogonal
+[PASS] axis_matches_alpha
+[PASS] stations_increase
+[PASS] oldham_beyond_mid_shaft
+[PASS] clutch_before_brake
+[PASS] world_origin
+[PASS] world_step_along_axis
+[PASS] downstream_offset_equals_e
+[PASS] no_envelope_overlap  -> motor/uj=0.0000
+[PASS] base_below_motor
+
+[uj_chain]
+[PASS] tan_law_0deg  -> 0.0
+[PASS] tan_law_37deg  -> 0.0
+[PASS] tan_law_90deg  -> 356876762857810.0
+[PASS] tan_law_123deg  -> -0.0
+[PASS] tan_law_271deg  -> -1e-12
+[PASS] ratio_min_is_cos_alpha
+[PASS] ratio_max_is_sec_alpha
+[PASS] mean_ratio_unity  -> 1.0
+[PASS] phi_continuous
+[PASS] one_turn_maps_to_one_turn
+[PASS] ripple_within_bounds
+[PASS] clutch_input_speed_is_omega_times_ratio
+[PASS] zero_angle_is_constant_velocity
+[PASS] zero_angle_load_tracks_motor  -> 6.0
+
+[oldham_link]
+[PASS] ratio_is_one
+[PASS] centre_radius_is_e_over_two
+[PASS] slide_amplitude_is_e  -> 0.008
+[PASS] clutch_input_angle_equals_oldham_output
+[PASS] disc_twist_matches_shaft
+
+[clutch_link]
+[PASS] capacity_matches_z_mu_f_r
+[PASS] brake_torque_matches_spec
+[PASS] brake_threshold_is_ratio  -> 0.262185
+[PASS] capacity_exceeds_brake_at_full_clamp
+[PASS] lock_means_load_matches_clutch_input  -> 7390
+[PASS] lock_also_holds_angle_increment  -> per-step
+[PASS] slipping_frames_exist  -> 7609
+[PASS] slip_only_when_capacity_short
+[PASS] load_does_not_run_away_above_input
+[PASS] load_never_negative
+
+[schedule]
+[PASS] fractions_within_cycle  -> 0.86
+[PASS] phase_order
+[PASS] phase_boundaries_contiguous
+[PASS] engagement_zero_in_idle
+[PASS] engagement_one_in_drive
+[PASS] engagement_zero_after_release
+[PASS] engage_ramp_monotone
+[PASS] brake_only_in_brake_phase
+[PASS] three_cycles_in_sample  -> 3
+[PASS] all_phases_visited  -> ['brake', 'drive', 'engage', 'hold', 'idle', 'release']
+[PASS] events_count  -> 19
+
+[cycle0]
+[PASS] load_reaches_joint_peak_speed  -> 6.134044
+[PASS] load_stops_after_brake  -> 369
+[PASS] monotone_deceleration_in_brake
+[PASS] slip_before_lock
+[PASS] rest_at_cycle_start  -> 0.0
+
+[cycle1]
+[PASS] load_reaches_joint_peak_speed  -> 6.134044
+[PASS] load_stops_after_brake  -> 380
+[PASS] monotone_deceleration_in_brake
+[PASS] slip_before_lock
+[PASS] rest_at_cycle_start  -> 0.0
+
+[cycle2]
+[PASS] load_reaches_joint_peak_speed  -> 6.134044
+[PASS] load_stops_after_brake  -> 267
+[PASS] monotone_deceleration_in_brake
+[PASS] slip_before_lock
+[PASS] rest_at_cycle_start  -> 0.0
+
+[behaviour]
+[PASS] motor_angle_monotone
+[PASS] motor_angle_matches_speed  -> 45.0
+[PASS] phi_matches_uj_law
+[PASS] load_angle_never_decreases_while_driving
+[PASS] no_nan_in_history
+[PASS] final_load_angle_positive  -> 25.4589
+
+[guard]
+[PASS] reject_alpha_too_large
+[PASS] reject_alpha_negative
+[PASS] reject_stations_out_of_order
+[PASS] reject_zero_inertia
+[PASS] reject_zero_mid_shaft
+[PASS] reject_base_hits_motor
+[PASS] reject_zero_cycle
+[PASS] reject_fractions_over_one
+[PASS] reject_clutch_bad_radii
+[PASS] reject_clutch_zero_mu
+[PASS] reject_brake_pad_outside_disc
+
+SUMMARY: 85 PASS, 0 FAIL
+
+[PASS] blender_motor_angle_tracks_model  (0.000149)
+[PASS] blender_joint_output_tracks_model  (0.000193)
+[PASS] blender_clutch_input_tracks_joint_output  (0.000193)
+[PASS] blender_load_tracks_model  (0.000133)
+[PASS] blender_load_is_rigid_across_disc_and_flywheel  (0.0)
+[PASS] blender_oldham_disc_centre_matches_model  (0.0)
+[PASS] blender_oldham_disc_spin_matches_shaft  (0.000193)
+[PASS] blender_pressure_plate_follows_stack  (1e-06)
+[PASS] blender_pad_gap_follows_brake  (0.0)
+[PASS] blender_cross_matches_trunnion_axes  (7.6e-08)
+[PASS] blender_locked_frames_turn_together  (0.000546)
+[PASS] blender_stalled_frames_hold_still  (0.0)
+[PASS] blender_has_slip_frames  (91)
+[PASS] blender_has_three_cycles  ([0, 1, 2])
+motor_angle_deg = 0.000149
+joint_output_deg = 0.000193
+clutch_input_deg = 0.000193
+load_angle_deg = 0.000133
+flywheel_vs_disc_deg = 0.0
+oldham_disc_centre_mm = 0.0
+oldham_disc_spin_deg = 0.000193
+pressure_plate_mm = 1e-06
+pad_gap_mm = 0.0
+cross_axis_residual = 7.6e-08
+locked_increment_deg = 0.000546
+stalled_increment_deg = 0.0
+BLENDER_READBACK_ALL_PASS
+

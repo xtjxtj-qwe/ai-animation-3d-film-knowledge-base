@@ -1,0 +1,640 @@
+{
+  "experiment": "MechanicalDrivetrainAssembly01",
+  "spec": {
+    "alpha_deg": 12.0,
+    "axis": [
+      0.978148,
+      0.207912,
+      0.0
+    ],
+    "perp": [
+      -0.207912,
+      0.978148,
+      0.0
+    ],
+    "origin": [
+      0.115,
+      0.0,
+      0.02
+    ],
+    "oldham_offset_mm": 8.0,
+    "stations_mm": {
+      "motor_centre": -77.5,
+      "uj": 0.0,
+      "mid_shaft_end": 170.0,
+      "oldham": 195.0,
+      "clutch_flange": 245.0,
+      "clutch_end": 279.1,
+      "brake": 370.0,
+      "flywheel": 432.0,
+      "shaft_end": 455.0
+    },
+    "total_length_m": 0.5775,
+    "clutch": {
+      "friction_plates": 3,
+      "friction_faces": 6,
+      "stack_members": 7,
+      "r_outer_mm": 55.0,
+      "r_inner_mm": 30.0,
+      "r_mean_uniform_wear_mm": 42.5,
+      "r_mean_uniform_pressure_mm": 43.725,
+      "mean_radius_spread_pct": 2.884,
+      "mu": 0.28,
+      "clamp_force_n": 1800.0,
+      "capacity_uniform_wear_nm": 128.52,
+      "capacity_uniform_pressure_nm": 132.226,
+      "contact_pressure_kpa": 269.63,
+      "piston_travel_mm": 9.6
+    },
+    "brake": {
+      "disc_radius_mm": 72.0,
+      "pad_r_outer_mm": 64.0,
+      "pad_r_inner_mm": 40.0,
+      "pad_arc_deg": 50.0,
+      "faces": 2,
+      "mu": 0.36,
+      "clamp_force_n": 900.0,
+      "r_effective_wear_mm": 52.0,
+      "r_effective_pressure_mm": 52.923,
+      "mean_radius_spread_pct": 1.775,
+      "torque_wear_nm": 33.696,
+      "torque_pressure_nm": 34.294,
+      "pad_area_cm2": 10.891,
+      "pad_pressure_kpa": 826.38
+    },
+    "oldham": {
+      "offset_m": 0.008,
+      "orbit_radius_m": 0.004,
+      "orbit_frequency_ratio": 2.0,
+      "speed_ratio": 1.0,
+      "slide_amplitude_m": 0.008,
+      "peak_slide_speed_m_per_rad": 0.008,
+      "slot_width_m": 0.0112,
+      "required_slot_length_m": 0.068
+    },
+    "uj": {
+      "angle_deg": 12.000000000000002,
+      "ratio_min": 0.9781476007338057,
+      "ratio_max": 1.0223405948650293,
+      "ratio_min_theta_deg": 0.0,
+      "ratio_max_theta_deg": 90.0,
+      "average_ratio_per_rev": 1.0
+    },
+    "load_inertia_kgm2": 1.2
+  },
+  "schedule": {
+    "cycle_s": 2.5,
+    "phase_table": [
+      {
+        "phase": "idle",
+        "start_s": 0.0,
+        "end_s": 0.3
+      },
+      {
+        "phase": "engage",
+        "start_s": 0.3,
+        "end_s": 0.8
+      },
+      {
+        "phase": "drive",
+        "start_s": 0.8,
+        "end_s": 1.6
+      },
+      {
+        "phase": "release",
+        "start_s": 1.6,
+        "end_s": 1.75
+      },
+      {
+        "phase": "brake",
+        "start_s": 1.75,
+        "end_s": 2.15
+      },
+      {
+        "phase": "hold",
+        "start_s": 2.15,
+        "end_s": 2.5
+      }
+    ]
+  },
+  "run": {
+    "duration_s": 7.5,
+    "dt": 0.0005,
+    "states": 15001,
+    "cycles": 3,
+    "final_load_angle_rad": 25.458886,
+    "locked_states": 7390,
+    "slipping_states": 7609,
+    "stalled_states": 4919
+  },
+  "summary": {
+    "total": 85,
+    "pass": 85,
+    "fail": 0
+  },
+  "groups": {
+    "layout": {
+      "total": 13,
+      "pass": 13
+    },
+    "uj_chain": {
+      "total": 14,
+      "pass": 14
+    },
+    "oldham_link": {
+      "total": 5,
+      "pass": 5
+    },
+    "clutch_link": {
+      "total": 10,
+      "pass": 10
+    },
+    "schedule": {
+      "total": 11,
+      "pass": 11
+    },
+    "cycle0": {
+      "total": 5,
+      "pass": 5
+    },
+    "cycle1": {
+      "total": 5,
+      "pass": 5
+    },
+    "cycle2": {
+      "total": 5,
+      "pass": 5
+    },
+    "behaviour": {
+      "total": 6,
+      "pass": 6
+    },
+    "guard": {
+      "total": 11,
+      "pass": 11
+    }
+  },
+  "checks": [
+    {
+      "group": "layout",
+      "name": "alpha_within_limit",
+      "ok": true,
+      "detail": 12.0
+    },
+    {
+      "group": "layout",
+      "name": "axis_is_unit",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "perp_is_unit",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "axis_perp_orthogonal",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "axis_matches_alpha",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "stations_increase",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "oldham_beyond_mid_shaft",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "clutch_before_brake",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "world_origin",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "world_step_along_axis",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "downstream_offset_equals_e",
+      "ok": true
+    },
+    {
+      "group": "layout",
+      "name": "no_envelope_overlap",
+      "ok": true,
+      "detail": "motor/uj=0.0000"
+    },
+    {
+      "group": "layout",
+      "name": "base_below_motor",
+      "ok": true
+    },
+    {
+      "group": "uj_chain",
+      "name": "tan_law_0deg",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "uj_chain",
+      "name": "tan_law_37deg",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "uj_chain",
+      "name": "tan_law_90deg",
+      "ok": true,
+      "detail": 356876762857810.0
+    },
+    {
+      "group": "uj_chain",
+      "name": "tan_law_123deg",
+      "ok": true,
+      "detail": -0.0
+    },
+    {
+      "group": "uj_chain",
+      "name": "tan_law_271deg",
+      "ok": true,
+      "detail": -1e-12
+    },
+    {
+      "group": "uj_chain",
+      "name": "ratio_min_is_cos_alpha",
+      "ok": true
+    },
+    {
+      "group": "uj_chain",
+      "name": "ratio_max_is_sec_alpha",
+      "ok": true
+    },
+    {
+      "group": "uj_chain",
+      "name": "mean_ratio_unity",
+      "ok": true,
+      "detail": 1.0
+    },
+    {
+      "group": "uj_chain",
+      "name": "phi_continuous",
+      "ok": true
+    },
+    {
+      "group": "uj_chain",
+      "name": "one_turn_maps_to_one_turn",
+      "ok": true
+    },
+    {
+      "group": "uj_chain",
+      "name": "ripple_within_bounds",
+      "ok": true
+    },
+    {
+      "group": "uj_chain",
+      "name": "clutch_input_speed_is_omega_times_ratio",
+      "ok": true
+    },
+    {
+      "group": "uj_chain",
+      "name": "zero_angle_is_constant_velocity",
+      "ok": true
+    },
+    {
+      "group": "uj_chain",
+      "name": "zero_angle_load_tracks_motor",
+      "ok": true,
+      "detail": 6.0
+    },
+    {
+      "group": "oldham_link",
+      "name": "ratio_is_one",
+      "ok": true
+    },
+    {
+      "group": "oldham_link",
+      "name": "centre_radius_is_e_over_two",
+      "ok": true
+    },
+    {
+      "group": "oldham_link",
+      "name": "slide_amplitude_is_e",
+      "ok": true,
+      "detail": 0.008
+    },
+    {
+      "group": "oldham_link",
+      "name": "clutch_input_angle_equals_oldham_output",
+      "ok": true
+    },
+    {
+      "group": "oldham_link",
+      "name": "disc_twist_matches_shaft",
+      "ok": true
+    },
+    {
+      "group": "clutch_link",
+      "name": "capacity_matches_z_mu_f_r",
+      "ok": true
+    },
+    {
+      "group": "clutch_link",
+      "name": "brake_torque_matches_spec",
+      "ok": true
+    },
+    {
+      "group": "clutch_link",
+      "name": "brake_threshold_is_ratio",
+      "ok": true,
+      "detail": 0.262185
+    },
+    {
+      "group": "clutch_link",
+      "name": "capacity_exceeds_brake_at_full_clamp",
+      "ok": true
+    },
+    {
+      "group": "clutch_link",
+      "name": "lock_means_load_matches_clutch_input",
+      "ok": true,
+      "detail": 7390
+    },
+    {
+      "group": "clutch_link",
+      "name": "lock_also_holds_angle_increment",
+      "ok": true,
+      "detail": "per-step"
+    },
+    {
+      "group": "clutch_link",
+      "name": "slipping_frames_exist",
+      "ok": true,
+      "detail": 7609
+    },
+    {
+      "group": "clutch_link",
+      "name": "slip_only_when_capacity_short",
+      "ok": true
+    },
+    {
+      "group": "clutch_link",
+      "name": "load_does_not_run_away_above_input",
+      "ok": true
+    },
+    {
+      "group": "clutch_link",
+      "name": "load_never_negative",
+      "ok": true
+    },
+    {
+      "group": "schedule",
+      "name": "fractions_within_cycle",
+      "ok": true,
+      "detail": 0.86
+    },
+    {
+      "group": "schedule",
+      "name": "phase_order",
+      "ok": true
+    },
+    {
+      "group": "schedule",
+      "name": "phase_boundaries_contiguous",
+      "ok": true
+    },
+    {
+      "group": "schedule",
+      "name": "engagement_zero_in_idle",
+      "ok": true
+    },
+    {
+      "group": "schedule",
+      "name": "engagement_one_in_drive",
+      "ok": true
+    },
+    {
+      "group": "schedule",
+      "name": "engagement_zero_after_release",
+      "ok": true
+    },
+    {
+      "group": "schedule",
+      "name": "engage_ramp_monotone",
+      "ok": true
+    },
+    {
+      "group": "schedule",
+      "name": "brake_only_in_brake_phase",
+      "ok": true
+    },
+    {
+      "group": "schedule",
+      "name": "three_cycles_in_sample",
+      "ok": true,
+      "detail": 3
+    },
+    {
+      "group": "schedule",
+      "name": "all_phases_visited",
+      "ok": true,
+      "detail": [
+        "brake",
+        "drive",
+        "engage",
+        "hold",
+        "idle",
+        "release"
+      ]
+    },
+    {
+      "group": "schedule",
+      "name": "events_count",
+      "ok": true,
+      "detail": 19
+    },
+    {
+      "group": "cycle0",
+      "name": "load_reaches_joint_peak_speed",
+      "ok": true,
+      "detail": 6.134044
+    },
+    {
+      "group": "cycle0",
+      "name": "load_stops_after_brake",
+      "ok": true,
+      "detail": 369
+    },
+    {
+      "group": "cycle0",
+      "name": "monotone_deceleration_in_brake",
+      "ok": true
+    },
+    {
+      "group": "cycle0",
+      "name": "slip_before_lock",
+      "ok": true
+    },
+    {
+      "group": "cycle0",
+      "name": "rest_at_cycle_start",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "cycle1",
+      "name": "load_reaches_joint_peak_speed",
+      "ok": true,
+      "detail": 6.134044
+    },
+    {
+      "group": "cycle1",
+      "name": "load_stops_after_brake",
+      "ok": true,
+      "detail": 380
+    },
+    {
+      "group": "cycle1",
+      "name": "monotone_deceleration_in_brake",
+      "ok": true
+    },
+    {
+      "group": "cycle1",
+      "name": "slip_before_lock",
+      "ok": true
+    },
+    {
+      "group": "cycle1",
+      "name": "rest_at_cycle_start",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "cycle2",
+      "name": "load_reaches_joint_peak_speed",
+      "ok": true,
+      "detail": 6.134044
+    },
+    {
+      "group": "cycle2",
+      "name": "load_stops_after_brake",
+      "ok": true,
+      "detail": 267
+    },
+    {
+      "group": "cycle2",
+      "name": "monotone_deceleration_in_brake",
+      "ok": true
+    },
+    {
+      "group": "cycle2",
+      "name": "slip_before_lock",
+      "ok": true
+    },
+    {
+      "group": "cycle2",
+      "name": "rest_at_cycle_start",
+      "ok": true,
+      "detail": 0.0
+    },
+    {
+      "group": "behaviour",
+      "name": "motor_angle_monotone",
+      "ok": true
+    },
+    {
+      "group": "behaviour",
+      "name": "motor_angle_matches_speed",
+      "ok": true,
+      "detail": 45.0
+    },
+    {
+      "group": "behaviour",
+      "name": "phi_matches_uj_law",
+      "ok": true
+    },
+    {
+      "group": "behaviour",
+      "name": "load_angle_never_decreases_while_driving",
+      "ok": true
+    },
+    {
+      "group": "behaviour",
+      "name": "no_nan_in_history",
+      "ok": true
+    },
+    {
+      "group": "behaviour",
+      "name": "final_load_angle_positive",
+      "ok": true,
+      "detail": 25.4589
+    },
+    {
+      "group": "guard",
+      "name": "reject_alpha_too_large",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_alpha_negative",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_stations_out_of_order",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_zero_inertia",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_zero_mid_shaft",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_base_hits_motor",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_zero_cycle",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_fractions_over_one",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_clutch_bad_radii",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_clutch_zero_mu",
+      "ok": true
+    },
+    {
+      "group": "guard",
+      "name": "reject_brake_pad_outside_disc",
+      "ok": true
+    }
+  ]
+}

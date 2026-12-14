@@ -17,6 +17,24 @@
 
 ---
 
+## 2026-12-14（MechanicalDrivetrainAssembly01 · 完整轴系动力传动组合）
+- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；第五阶段收口；无领域条目状态升级）
+- 涉及条目：实验资产 `MECH-DRV-001`；复用 `MECH-UJ-001`（`UJSpec`/`UniversalJoint`/`build_fork`/`build_cross`/`build_tube`/`cross_trunnion_axes`）、`MECH-OLH-001`（`OldhamSpec`/`OldhamCoupling`/`mesh_box`/`mesh_cylinder`）、`MECH-CLB-001`（`ClutchSpec`/`BrakeSpec`/`CombinedDrive`/`clutch_stack_offsets`）
+- 知识来源：本轮 `MechanicalDrivetrainAssembly01` 的链路推导、85 项测试、180 帧样片与逐帧回读、相位表与转矩竞争阈值
+- 变更内容：
+  - 新增 `knowledge/PRINCIPLES.md`、`GEOMETRY.md`、`KINEMATICS.md`、`IMPLEMENTATION_GUIDE.md`。
+  - 新增 `reusable/drivetrain_geometry.py`、`drivetrain_motion.py`、`drivetrain_controller.py`、`drivetrain_validation.py`、`__init__.py`、`README.md`、`examples/minimal_example.py`。
+  - 新增 `validation/run_drivetrain_tests.py`、`test_results.txt`、`validation_results.json`、`blender_motion.json`、`blender_readback.json`、`VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`。
+  - 新增 `scripts/build_drivetrain.py`、`scripts/check_drivetrain.py`、`blend/MechanicalDrivetrainAssembly01.blend`、720×720 / 24 fps / 180 帧 / 7.500 s MP4、6 帧接触表与 6 张静帧。
+  - 更新 `00_Overview/INDEX.md` 第 28 节与"当前索引维护分支"、本 CHANGELOG、`GAPS.md`（新增 GAP-035 并补入 P1）。
+- 验证方式：`85 PASS, 0 FAIL`；Blender 180 帧逐帧回读 14 项全 PASS（电机 `1.49e-4°`、万向节输出 `1.93e-4°`、离合器输入 `1.93e-4°`、负载 `1.33e-4°`、飞轮与制动盘 `0.0°`、Oldham 盘心 `0.0 mm`、盘自转 `1.93e-4°`、压盘 `1e-6 mm`、摩擦块间隙 `0.0 mm`、十字轴正交残差 `7.6e-8`、锁死帧增量 `5.46e-4°`、静止帧 `0.0°`、打滑 91 帧、三周期 `[0,1,2]`）；解析-数值对照：`T_cap 128.520`、`T_brake 33.696`、`eng* 26.218%`、`t_stop` 0.214 vs 0.216 s、`∫₀^{2π} r dθ = 2π`（`mean(r)=1` 而 `mean(1/r)=1.000244`）
+- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
+- 实际项目验证：否（刚体运动学链 + 教学级 1-DOF 库仑；无转子动力学、承载、结构、装配验证）
+- 分支：`learning/mechanical-drivetrain-assembly-01`；基线 `6620f069e7c2a567c56788a8874b5d9dd25edcbc`
+- 本轮修掉的问题：下游三个根对象只写 `Rx(φ)` 覆盖初始 `Rz(α)`（回读 `joint_output 0.633°`、锁死帧增量 0.2417°）→ 改 `(Rz(α)@Rx(φ)).to_quaternion()` 后降到 1.9e-4° 与 5.46e-4°；`alpha_deg` 与 `uj.angle_rad` 两处真源 → `__post_init__` 用 `replace()` 强制同步；电机与叉架包络重叠 8 mm → `motor_stub 0.028→0.065`、`uj` 盒 ±0.020、`mid_shaft` 起点 0.020；`load_never_exceeds_clutch_input` 因纹波滞后一帧 → 改容差式 `load_does_not_run_away_above_input`；首版相机裁掉电机、底座占半屏 → `(-0.010, −0.560, 0.330)` / lens 42；`FRAMES=181` 使末帧落在周期边界凭空多出第 4 周期 → `FRAMES=180`、`DURATION=(FRAMES−1)/FPS`
+
+---
+
 ## 2026-12-14（MechanicalClutchBrake01 · 多片摩擦离合器与盘式制动器）
 - 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无领域条目状态升级）
 - 涉及条目：实验资产 `MECH-CLB-001`；复用约定来自 `MECH-UJ-001` / `MECH-OLH-001`；下游 `MechanicalDrivetrainAssembly01`（第五阶段任务 5）
@@ -339,123 +357,3 @@
 - 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
 - 实际项目验证：否（仅实验工程与运动学/几何筛查；真实接触/导轨/负载未验证）
 
----
-
-## 2026-12-14（MechanicalGearPair01 · 外啮合直齿轮实验）
-- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
-- 涉及条目：实验资产 `MECH-GEAR-001`；关联 TA-001、QC-001、QC-002，但不改其状态
-- 知识来源：本轮 `MechanicalGearPair01` 纯 Python 几何、Blender 工程与 96 帧样片；标准外啮合直齿轮公式
-- 变更内容：
-  - 新增 `knowledge/GEAR_PRINCIPLES.md`、`INVOLUTE_GEOMETRY.md`、`GEAR_KINEMATICS.md`。
-  - 新增纯 Python `reusable/gear_geometry.py`、`gear_motion.py`、`gear_validation.py`、`README.md`、`examples/minimal_example.py`。
-  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`polygon_test_results.txt`、`gear_validation_results.json`、`blender_motion.csv` 与可复现测试脚本。
-  - 新增 `scripts/build_gear_pair.py`、`scripts/render_gear_pair.py`、`blend/MechanicalGearPair01.blend`、`renders/MechanicalGearPair01_4s.mp4`、4 张关键帧与 contact sheet。
-  - 更新 `00_Overview/INDEX.md` 第 9 节、本 CHANGELOG、`GAPS.md`。
-- 验证方式：A/B/C 三组纯 Python 测试 `21 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Blender 96 帧实测主动轮 360.000010°、从动轮 −240.000007°、速度比 1.500000；视频 1280×720 / 24 fps / 4.000 s
-- 适用技术版本：Python 3.13.16 标准库；Blender 4.5.10 LTS 用于场景与渲染，`reusable/` 不依赖 Blender
-- 实际项目验证：是（`experiments/MechanicalGearPair01/`；仅刚体运动学/离散几何筛查，不是真实接触或制造验证）
-
-## 2026-12-14（MechanicalCamFollower01 · 压力角接口修正）
-- 变更类型：接口修正（无领域条目状态变更）
-- 涉及条目：实验资产 `MECH-CAM-001`；`reusable/cam_profile.py`、`reusable/cam_validation.py`
-- 知识来源：本轮接口审查与 `docs/pressure_angle_analysis.csv` 回归
-- 变更内容：统一压力角为 `acos(abs(dot))` 的 `0°–90°` 无符号锐角；新增 `unsigned_acute_pressure_angle_deg`；增加点积 `-1/-0.5/0/+0.5/+1` 边界测试；更新接口文档与测试记录。
-- 验证方式：Test A–F 实际运行，Test F PASS；A 组解析最大压力角保持 `28.4772226848801°`；原始 CSV/Blend/视频未改
-- 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS 仅原实验
-- 实际项目验证：是（`experiments/MechanicalCamFollower01/validation/polygon_test_results.txt`）
-
-## 2026-12-14（机械实验资产归档 · MechanicalCamFollower01）
-- 变更类型：新增（实验知识资产 / 可复用模块 / 验证记录；无 30 条领域条目状态升级）
-- 涉及条目：无（实验资产 `MECH-CAM-001`，不占 30 条计数）；关联 TA-001、QC-001、QC-002 但不改其状态
-- 知识来源：已审核实验 `MechanicalCamFollower01`（基础提交 `8251d1a4c85f40d30c2254233a11cc77c404fea4`）及其 `docs/*.csv`、`docs/mechanism_summary.json`
-- 变更内容：
-  - 新增 `knowledge/CAM_FOLLOWER_PRINCIPLES.md`、`MOTION_LAWS.md`、`IMPLEMENTATION_GUIDE.md`。
-  - 新增纯 Python `reusable/cam_motion.py`、`cam_profile.py`、`cam_validation.py`、`README.md`、`examples/minimal_example.py`。
-  - 新增 `validation/VALIDATION_REPORT.md`、`KNOWN_LIMITATIONS.md`、`source_metrics.json`、`polygon_test_results.txt` 与可复现测试脚本。
-  - 更新 `00_Overview/INDEX.md` 第 8 节、本 CHANGELOG、`GAPS.md`；根 README 增加实验资产入口。
-- 验证方式：原始 CSV/JSON 重读 + 模块 A–E 实际测试；`minimal_example.py` 无 Blender 运行成功；`polygon_test_results.txt` 为 PASS
-- 适用技术版本：Python 3.13.16 标准库；Blender 4.5.10 LTS 仅用于原实验，`reusable/` 不依赖 Blender
-- 实际项目验证：是（`experiments/MechanicalCamFollower01/`，仅运动学/几何接触；不是弹簧—接触动力学）
-
-## 2026-12-12（V1.3 · QC 防假通过修复）
-- 变更类型：校验机制修复（无知识条目/状态变更）
-- 涉及条目：无；仅 QC runner、通用规则验收描述、测试与报告
-- 知识来源：V1.2 外部审核与本地失败用例
-- 变更内容：
-  - TH-001 校验帧号整数性、唯一性、连续性、声明范围与文件可读性，不再只看 `metrics.length`。
-  - TH-002 取消空数组兜底；`consoleErrors` 必须存在且为数组，仅实际读取成功且为空才 PASS。
-  - TH-021 逐主体校验字段存在、有限数值、至少两个有效采样点、镜头内帧连续性；区分字段缺失/无效数值/采样不足/空间跳变；跨镜头不比较。
-  - 新增 18 项防假通过测试；QC 边界套件 35/35、最终汇总 32/32；TC-001 原 21 项 ID 回归通过。
-- 验证方式：自动化测试实际执行，证据 `artifacts/V1.1/qc-boundary-tests.json`、`artifacts/V1.1/v1.2-final-tests.json`
-- 适用技术版本：Node.js（QC runner）；无 Blender/Three.js 版本变更
-- 实际项目验证：否（TC-001 最小 Web 用例回归通过，不代表完整短片或艺术质量）
-
-## 2026-12-12（V1.1 第二轮修复 · 校验机制 V1.2）
-- 变更类型：校验机制修复 + 配置分层 + 证据质量提升 + 隐私清理
-- 涉及条目：RC-002~011（新增研究进度/类型）、CA-001、VFX-001/002、PP-002/003（技术准确性修订）；条目状态均未升级
-- 知识来源：Blender 4.5 LTS 官方手册（glTF 导出、Rigid Body Cache、Compositing）、MDN Web Audio/OfflineAudioContext、three.js examples 索引、Remotion Showcase/Automate、GitHub Unwrapped 官方仓库
-- 变更内容：
-  - `metadata_validator.mjs` 改为严格 `status↔evidence_level` 映射；DEPRECATED/supersedes、related、category、空值、占位 source 全部强校验；新增 22 个自动化测试。
-  - `QC_THRESHOLDS.json` 升 v2：12 项通用规则；新增 `QC_PROFILES/TC-001.json`（11 个必填字段 + 13 项项目专用检查）；`validate_qc.mjs` 改为通用 runner（`--project`）。
-  - 修复空目录/缺帧/文件数/黑场豁免/多主体多镜头/跨镜头边界/像素与字节比较/确定性开关/linear 策略/非硬性 REVIEW；新增 17 个边界测试。
-  - RC-006~009 链接细化到具体作品/示例 URL，新增 `research_progress`/`study_type`，未拉片不写时间码；新增参考案例模板。
-  - 公开仓库移除 `.workbuddy/memory/*` 跟踪并加入 `.gitignore`；删除 TC-001 渲染脚本中的本机 Chrome 绝对路径，改为 `CHROME_PATH`。
-- 验证方式：metadata 22/22；metadata 全库 30 条 0 错误；QC 边界 17/17；TC-001 原 21 项 ID 全部通过（25 项中 24 PASS / 1 SKIPPED）；链接 0 失效；9 个 JSON 解析通过；最终汇总 14/14
-- 适用技术版本：Blender 4.5 LTS 文档锚点；Three.js 官方 examples 当前版本；Node 22.23.4 / sharp 0.33.5（TC-001 本地依赖未变）
-- 实际项目验证：否（未新增成片；TC-001 回归仅证明最小 Web 用例）
-
-## 2026-12-12（V1.1 · 架构审查与专业化升级）
-- 变更类型：状态体系重构 + Metadata 统一 + QC 规则分类 + 新增领域与案例 + 验证体系
-- 涉及条目：AP-001~FC-001（11 条状态重定）；CA-001~003、VFX-001~003、PP-001~003（新增 9 条）；RC-002~011（新增 10 个案例）
-- 知识来源：Blender Manual（Armatures/Physics/Compositor 等）、Three.js Docs/Examples、MDN Web Audio API、Remotion Docs/Showcase、Blender Studio 官方作品页、本库 TC-001 证据
-- 变更内容：建立 STATUS_SYSTEM/METADATA_SCHEMA/AGENT_USAGE/VALIDATION_MATRIX；新增 3 个专业领域与 10 个案例；QC_THRESHOLDS 升 v1.1 并分为 7 硬性/6 原则/8 项目参数；TC-001 证据边界重定义为 LIMITED_PRODUCTION；新增 GAP-006~010
-- 验证方式：metadata_validator 30 条 0 错误；link_checker 21 链接 0 失效；validate_qc 21/21 PASS 且 7 项硬性约束全通过；官方来源页面访问核验
-- 适用技术版本：Three.js 0.160.1 / Node 22.23.4 / sharp 0.33.5 / ffmpeg 9.1；Blender 4.x 基线（官方文档已 5.3，未升级）
-- 实际项目验证：否（本轮未新增成片；基于 TC-001 证据重新界定范围）
-
-## 2026-12-12（第五批 · GAP-002/003/004 补齐）
-- 变更类型：新增条目 + 规范补强
-- 涉及条目：QC-002（新增，PRODUCTION）；AP-001 等 10 条为阈值来源，状态不变
-- 知识来源：本库 10 条 PRODUCTION 条目 + TC-001 成片证据 + npm 上游版本核验（2026-12-12）
-- 变更内容：产出 QC_THRESHOLDS.json（18 项阈值）+ validate_qc.mjs + qc-threshold-report.json（18/18 PASSED）；锁定 TECH_BASELINE.md；建立 ALIASES.md 与 aliases.json；关闭 GAP-002/003/004
-- 验证方式：自动阈值校验 18/18 PASS；别名与阈值 JSON 解析通过；TC-001 人工审片结论复核
-- 适用技术版本：Three.js 0.160.1 / Node 22.23.4 / sharp 0.33.5 / ffmpeg 9.1；基线见 TECH_BASELINE.md
-- 实际项目验证：是（`artifacts/TC-001/qc-threshold-report.json`）
-- 复审触发规则：跨验证锚点升级；三组核心 API 变更；渲染链版本变化；官方 breaking change；无法归因的视觉变化。任一触发须重跑 TC-001 等级用例并回填基线后方可生效
-
-## 2026-12-12（第四批 · TC-001 执行）
-- 变更类型：状态升级 + 成片产出
-- 涉及条目：AP-001, CINE-001, VD-001, LMR-001, DS-001, TA-001, MG-001, QC-001, RC-001, FC-001（VERIFIED → PRODUCTION）
-- 知识来源：TC-001 实际渲染成片与逐帧审片证据
-- 变更内容：产出 150 帧 PNG、preview.mp4、10 项证据文件；TC-001 PASSED；GAP-005 关闭
-- 验证方式：成片逐帧检查 + 10 项断言 + 确定性双渲染逐像素比对 + 零控制台错误
-- 适用技术版本：Three.js r160.1 / Chrome headless / ffmpeg 9.1
-- 实际项目验证：是（`artifacts/TC-001/`）
-- 执行修正：CINE-001 断言机位距离 5→3.5m 光学不自洽，改为 5→2.6m 后复检通过；favicon 404 修正后重渲染
-
-## 2026-12-12（第三批）
-- 变更类型：新增
-- 涉及条目：TC-001（验证用例，非知识条目）
-- 知识来源：本库 10 条 VERIFIED 条目
-- 变更内容：产出首个成片验证用例 TC-001，定义 10 项逐条断言、执行步骤、证据清单与通过标准；GAP-005 置 IN_PROGRESS
-- 验证方式：用例设计阶段，尚未执行
-- 适用技术版本：Three.js r160+ / Remotion 4.x
-- 实际项目验证：否（用例待执行）
-
-## 2026-12-12（第二批）
-- 变更类型：新增
-- 涉及条目：VD-001, LMR-001, DS-001, TA-001, MG-001, QC-001, RC-001, FC-001
-- 知识来源：Blender Manual、Three.js Docs、Remotion Docs、GSAP Docs、Wikipedia、Animation Mentor、内部条目 AP-001
-- 变更内容：补齐 GAP-001 剩余 8 个领域的首批 VERIFIED 条目；更新 INDEX 条目总表与各领域 README；关闭 GAP-001
-- 验证方式：官方来源核验 + 示例逻辑自检 + 视觉标准可检查；未成片验证
-- 适用技术版本：Blender 4.x / Three.js r160+ / Remotion 4.x / GSAP 3.x
-- 实际项目验证：否
-
-## 2026-12-12
-- 变更类型：初始化
-- 涉及条目：全部（骨架）
-- 知识来源：用户提供的 V1.0 规范文档
-- 变更内容：建立 00_Overview 索引/日志/缺口/模板/审阅报告，10 个领域目录及 README，2 条示范条目（AP-001、CINE-001）
-- 验证方式：结构核验（目录、命名、模板字段一致性）；示范条目来源为官方技术文档
-- 适用技术版本：Blender 4.x / Three.js r160+ / Remotion 4.x / GSAP 3.x
-- 实际项目验证：否

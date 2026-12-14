@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-14
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-clutch-brake-01`（第五阶段任务 4，已完成）；第五阶段任务 1–3 分支已推送；第四阶段任务 1–5 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/mechanical-drivetrain-assembly-01`（第五阶段任务 5，已完成，待审核）；第五阶段任务 1–4 分支已推送；第四阶段任务 1–5 分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -1626,3 +1626,100 @@ run.at(3.2).omega
 5. 角度回读必须用**增量**比较（同步、静止都一样），绝对角差值里含滑摩累计角（本场景 161.17°），那是物理不是误差。
 6. 场景气隙 4 mm、片厚 4 mm、制动惯量 2.5 kg·m²、摩擦块行程 8 mm 都是教学放大，引用时必须声明；模块默认值是 1.2 mm / 3.5 mm / 0.045 / 0.2–0.5 mm 量级。
 7. 只能声称"理想容量 + 运动学 + 场景一致"已验证；摩擦动力学、热衰退、粘滑、压力建立、磨损、真实夹紧力标定未验证（GAP-034）。
+
+## 28. MechanicalDrivetrainAssembly01 · 完整轴系动力传动组合（第五阶段任务 5）
+
+第五阶段综合：电机 → 十字轴万向节（12°）→ 中间轴 → Oldham（e=8 mm）→ 多片离合器（z=6）→ 负载轴（制动盘 + 卡钳 + 飞轮）→ 三轴承座 + 底座，共 577.5 mm。前四项能力不再是四个实验，而是一条有因果的链：万向节的 2 倍频纹波经 Oldham 原样传到离合器输入端，离合器给出转矩上限，制动器用另一个转矩在同一根轴上竞争，胜负由转矩比算出。
+
+### 28.1 核心结论
+
+- **角一一对映，角速度被调制，转矩靠博弈**：`φ = atan2(cos α sin θ, cos θ)` 可逆；`r(θ) = cos α/(1−sin²α sin²θ)` 把 4.4% 的纹波带进下游；离合器/制动器谁赢由 `T_brake / T_cap(eng)` 决定。
+- **`mean(r) = 1` 但 `mean(1/r) ≠ 1`**：`∫₀^{2π} r dθ = 2π` 严格成立（一圈进一圈出），`mean(1/r) = (1−sin²α/2)/cos α = 1.000244`（α=12°）。方向搞反是常见误判。
+- **Oldham 只补偿平移，不调制速度**：`φ_out = φ_in`，盘心走半径 `e/2` 的圆、2 倍频；它的作用是让下游轴心偏 `e` 一次，且全链只允许偏这一次。
+- **制动阈值是算出来的常数**：`eng* = 33.696/128.520 = 26.218%`。接合度高于它，制动只能减速拉不到零（会持续打滑磨）；本场景把 `release` 排在 `brake` 之前，容量归零，才保证停住——这是设计选择，不是物理必然。
+- **串联链最怕"两处真源"**：`alpha_deg` 与 `uj.angle_rad` 各存一份，就出现"夹角设 0 却仍有 12°"；`__post_init__` 用 `replace()` 强制同步后消失。
+
+### 28.2 资产清单
+
+| 资产 ID | 文件 | 内容 |
+| --- | --- | --- |
+| `MECH-DRV-K1` | [PRINCIPLES.md](../experiments/MechanicalDrivetrainAssembly01/knowledge/PRINCIPLES.md) | 组合为何比单机难、链路拓扑、三转矩源与三态判定、相位调度原理、能量视角、适用边界、常见误解 |
+| `MECH-DRV-K2` | [GEOMETRY.md](../experiments/MechanicalDrivetrainAssembly01/knowledge/GEOMETRY.md) | `(s, lateral, lift)` 唯一坐标系、九站位、各段尺寸、Oldham 槽长槽宽推导、包络筛查、相机与可视性 |
+| `MECH-DRV-K3` | [KINEMATICS.md](../experiments/MechanicalDrivetrainAssembly01/knowledge/KINEMATICS.md) | 链式关系表、UJ 映射与比值、纹波传导、打滑/锁死动力学、制动解析解、容量竞争、时间离散、角度回读口径 |
+| `MECH-DRV-K4` | [IMPLEMENTATION_GUIDE.md](../experiments/MechanicalDrivetrainAssembly01/knowledge/IMPLEMENTATION_GUIDE.md) | 三步跑通、改参顺序、`Rz(α)@Rx(φ)` 硬约定、回读写法、7 条排错表、加新部件清单、渲染设置、交付自检 |
+
+### 28.3 调用入口
+
+```python
+from experiments.MechanicalDrivetrainAssembly01.reusable import (
+    DrivetrainSpec, Drivetrain, CycleSchedule, validate_drivetrain,
+)
+
+spec  = DrivetrainSpec()                       # alpha 12 deg, e 8 mm, 577.5 mm
+drive = Drivetrain(spec=spec)                  # schedule 默认 CycleSchedule(2.5 s)
+
+drive.torque_capacity(1.0)                      # 128.520 N*m
+drive.brake_torque()                            # 33.696 N*m
+drive.brake_wins_below()                        # 0.262185
+drive.clutch_input_speed(6.0, 0.0)              # 5.868886 rad/s（theta=0）
+drive.clutch_input_speed(6.0, 1.5707963)        # 6.134044 rad/s（theta=90 deg）
+
+res = drive.run(7.5, dt=5e-4)
+res.at(1.0).phase                               # 'drive'
+res.cycle(1)[0].t                               # 2.5
+res.final_load_angle                            # 25.458886 rad
+spec.screen()                                   # 包络重叠筛查（mm）
+```
+
+### 28.4 五组关键数（场景参数）
+
+| 项目 | 值 |
+| --- | --- |
+| 轴线夹角 α / `axis` | 12.0° / `(0.978148, 0.207912, 0)` |
+| 万向节比 min / max / mean | 0.978148 / 1.022341 / 1.000000 |
+| Oldham e / 盘心轨道 / 滑动幅值 | 8 / 4 / 8 mm |
+| 离合器 3 片 → z / 容量（磨损 / 压力） | 6 / 128.520 / 132.226 N·m |
+| 制动 两侧 z=2 / 转矩（磨损 / 压力） | 2 / 33.696 / 34.294 N·m |
+| 制动获胜阈值 / 制动减速度 / t_stop | 26.218% / 28.08 rad/s² / 0.214 s（实测 0.216） |
+| 相位 2.5 s | idle 0.30 + engage 0.50 + drive 0.80 + release 0.15 + brake 0.40 + hold 0.35 |
+
+### 28.5 验证资产
+
+| 文件 | 用途 |
+|---|---|
+| [VALIDATION_REPORT.md](../experiments/MechanicalDrivetrainAssembly01/validation/VALIDATION_REPORT.md) | 四档证据等级、85 项分组、14 项回读、关键数值交叉验证、复现步骤 |
+| [run_drivetrain_tests.py](../experiments/MechanicalDrivetrainAssembly01/validation/run_drivetrain_tests.py) | 测试入口（85 项） |
+| [blender_readback.json](../experiments/MechanicalDrivetrainAssembly01/validation/blender_readback.json) | 180 帧逐帧回读（14 项全 PASS） |
+| [blender_motion.json](../experiments/MechanicalDrivetrainAssembly01/validation/blender_motion.json) | 逐帧模型状态（同帧对账用） |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalDrivetrainAssembly01/validation/KNOWN_LIMITATIONS.md) | 模型四层级边界、9 条限制、升级路径 |
+| [source_metrics.json](../experiments/MechanicalDrivetrainAssembly01/validation/source_metrics.json) | 参数、相位表、测试计数、回读误差、样片指标、复用导出 |
+
+回读（180 帧）：电机 `1.49e-4°`、万向节输出 `1.93e-4°`、离合器输入 `1.93e-4°`、负载 `1.33e-4°`、飞轮与制动盘 `0.0°`、Oldham 盘心 `0.0 mm`、压盘 `1e-6 mm`、摩擦块间隙 `0.0 mm`、十字轴正交残差 `7.6e-8`、锁死帧增量 `5.46e-4°`、静止帧 `0.0°`；帧状态 锁死 89 / 打滑 91 / 静止 60，覆盖 `[0,1,2]` 三周期。
+
+### 28.6 复用关系
+
+| 方向 | 说明 |
+|---|---|
+| 上游复用（真 import） | `MechanicalUniversalJoint01`：`UJSpec`、`UniversalJoint`、`build_fork`、`build_cross`、`build_tube`、`cross_trunnion_axes`；`MechanicalOldhamCoupling01`：`OldhamSpec`、`OldhamCoupling`、`mesh_box`、`mesh_cylinder`；`MechanicalClutchBrake01`：`ClutchSpec`、`BrakeSpec`、`CombinedDrive`、`clutch_stack_offsets` |
+| 未并入（有意） | `MechanicalGearPair01`（只加速度比，不增轴系知识）、`MechanicalDifferential01`（需双输出负载，与单负载拓扑冲突） |
+| 下游供用 | 任何需要"带纹波的角速度输入 + 摩擦接合 + 制动"的 Blender / Three.js / Remotion 场景，可直接 `Drivetrain.run()` 取逐帧状态驱动根对象 |
+
+### 28.7 检索词
+
+- 轴系 / shaft line / 传动链 / drivetrain / 动力传递 / power transmission
+- 组合机构 / mechanism assembly / 多机构协调 / phase coordination / 相位调度
+- 万向节纹波 / universal joint ripple / 2 倍频 / second-order ripple / 速度波动传导
+- Oldham 偏置 / parallel offset / 轴心偏移 / 联轴器 / coupling
+- 离合器接合 / clutch engagement / 打滑 / slip / 锁死 / lock-up / 制动 / brake
+- 转矩竞争 / torque competition / 阈值接合度 / brake override
+- 轴系回读 / transform readback / 四元数 / quaternion / Rz@Rx
+
+### 28.8 Agent 调用说明
+
+1. 要"整机怎么动"直接用 `Drivetrain.run()` 取 `states`，**不要**在 Blender 里另写一套角度公式；`scripts/` 只允许读状态、不允许造状态。
+2. 要"这个参数下制动能不能停住"用 `brake_wins_below()`，不要目测样片；阈值随 μ、F、半径自动变。
+3. 下游根对象的世界朝向必须写 `(Rz(α) @ Rx(φ)).to_quaternion()`。只写 `Rx(φ)` 会把轴线偏转覆盖掉，画面"还在转"但整机歪了（本任务实测因此差 0.633°）。
+4. 角度回读用"垂直于轴的平面内投影 + `atan2`"，多圈不解缠；判"同步"用角增量、判"静止"用零增量，绝不用帧差。
+5. Oldham 在本链路 e=8 mm，盘心只走 ±4 mm，全景下不可辨——细节请看 `MechanicalOldhamCoupling01` 的单机样片（e=10 mm），不要把"看不清"当成"没动"。
+6. 只能声称"布局 + 运动学链 + 相位调度 + 场景一致"已验证（E2）；轴系动力学、承载、结构、热、装配未验证（GAP-035，上游 GAP-034）。
+7. 样片 180 帧 / 7.5 s 恰好 3 个 2.5 s 周期；改 `FRAMES` 时保持 `DURATION = (FRAMES−1)/FPS`，否则最后一帧会落到周期边界上凭空多出一个"第 4 周期"。
