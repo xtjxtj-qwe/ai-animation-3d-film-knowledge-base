@@ -1,0 +1,75 @@
+scene            : reciprocating_transfer_clamp_unit (机械往复搬运—定位—夹紧单元)
+profile          : reciprocating_transfer_clamp
+duration / cycle : 9.0 s / 2.5 s -> 3 complete cycles
+fps / frames     : 24 / 216
+
+selections:
+  F1 continuous_motor_input   -> motor          node=motor        adapter=None level=DERIVED
+  F2 speed_reduction          -> MECH-GPR-001   node=gear_pair    adapter=gear_pair level=DERIVED
+  F3 reciprocating_transfer   -> MECH-WQR-001   node=carriage     adapter=whitworth level=DERIVED
+  F4 clamping                 -> MECH-TGL-001   node=toggle       adapter=toggle level=DERIVED
+
+derived from the Whitworth mechanism:
+  beta            : 0.304693 rad (17.458 deg)
+  quick ratio     : 1.4813
+  stroke          : 120.1 mm
+  forward fraction: 0.5970 of a cycle (return 0.4030)
+  crank offset    : 2.836900 rad
+  ram x range     : [-0.0601, 0.0601] m
+  work / pick x   : 0.1067 / -0.0111 m (block travel 117.8 mm)
+  over-travel     : 2.34 mm (ram keeps going after the block stops)
+
+graph:
+  order           : motor -> gear_pair -> carriage -> toggle -> carriage_transfer
+  nodes / edges   : 5 / 6
+  issues          : none
+
+coverage:
+  F1 continuous_motor_input   satisfied=True by=motor
+  F2 speed_reduction          satisfied=True by=MECH-GPR-001
+  F3 reciprocating_transfer   satisfied=True by=MECH-WQR-001
+  F4 clamping                 satisfied=True by=MECH-TGL-001
+  F5 workpiece_locating       satisfied=False by=None
+
+gaps: 15
+  [P1] UNMET_REQUIREMENT: workpiece_locating
+  [P2] ASSET_LIMITATION: 刚体运动学，未求解齿面接触、重合度、强度
+  [P2] ASSET_LIMITATION: 相位约定要求从动轮为偶数齿
+  [P2] ASSET_LIMITATION: 齿根为径向段 + 圆弧近似
+  [P2] ASSET_LIMITATION: 销/槽接触力、死点冲击、驱动扭矩未建模
+  [P2] ASSET_LIMITATION: 连杆长度按过中心反推
+  [P2] ASSET_LIMITATION: 平面刚性两杆闭链，未求解弹性、铰间隙、摩擦
+  [P2] ASSET_LIMITATION: 夹紧行程本身很小（本参数约 3.8 mm），靠力放大而非行程
+  [P2] ASSET_LIMITATION: `locked` 只是到达运动学限位，不是载荷自锁证明
+  [P2] SCENE_LEVEL: 组合场景没有做接触力/摩擦/结构强度求解：所有机构关系都是刚体运动学
+  [P3] SCENE_LEVEL: 工件流转（落入、被推出、滑出斜槽）是运动学编排，不是动力学/碰撞求解
+  [P2] SCENE_LEVEL: 定位（X 向）由滑座行程终点 + 导轨侧面实现，知识库没有独立的定位/夹具类资产，因此 workpiece_locating 记 GAP 而不是被某个机构满足
+  [P2] SCENE_LEVEL: Whitworth 的近端点停歇很短：夹紧闭合窗口只有约 0.16 s（4 帧），真实设备会加停歇凸轮或定位销来换取更长的夹紧时间
+  [P2] SCENE_LEVEL: 工件在导轨上是滑动副，未求解摩擦、惯性与倾覆；卸料为匀速运动学编排
+  [P3] SCENE_LEVEL: 料仓为运动学堆叠（每周期塌落一个节距），未建模取料机构与料仓动力学
+
+events (first 2 cycles): 29
+  t= 1.375  transfer_done
+  t= 1.417  clamp_close_begin
+  t= 1.583  clamp_close_done
+  t= 1.750  clamp_open_begin
+  t= 1.917  clamp_open_done
+  t= 1.917  release_begin
+  t= 2.125  release_done
+  t= 2.542  transfer_begin
+  t= 2.542  cycle_start
+  t= 3.917  transfer_done
+  t= 3.917  clamp_close_begin
+  t= 4.083  clamp_close_done
+  t= 4.292  clamp_open_begin
+  t= 4.417  clamp_open_done
+  t= 4.417  release_begin
+  t= 4.625  release_done
+  t= 5.000  transfer_begin
+  t= 5.000  cycle_start
+  t= 6.375  transfer_done
+  t= 6.417  clamp_close_begin
+  t= 6.583  clamp_close_done
+  t= 6.750  clamp_open_begin
+  t= 6.917  clamp_open_done
+  t= 6.917  release_begin

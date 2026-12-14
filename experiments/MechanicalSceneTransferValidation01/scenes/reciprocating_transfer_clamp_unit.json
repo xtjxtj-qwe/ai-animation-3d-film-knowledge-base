@@ -1,0 +1,62 @@
+{
+  "scene_name": "reciprocating_transfer_clamp_unit",
+  "title_zh": "机械往复搬运—定位—夹紧单元",
+  "scene_profile": "reciprocating_transfer_clamp",
+  "requirements": [
+    "continuous_motor_input",
+    "speed_reduction",
+    "reciprocating_transfer",
+    "clamping",
+    "workpiece_locating"
+  ],
+  "motion_duration": 9.0,
+  "output": {
+    "blender": true,
+    "render": true,
+    "validation": true,
+    "fps": 24,
+    "resolution": [1280, 720]
+  },
+  "constraints": {
+    "cycle_seconds": 2.5,
+    "motor_rpm": 48.0,
+    "stroke_m": 0.120,
+    "workpieces": 4,
+    "min_verification": "DERIVED",
+    "min_mechanisms": 3,
+    "max_mechanisms": 4,
+    "prefer": ["MECH-WQR-001", "MECH-TGL-001"],
+    "avoid": [],
+    "forbid_approximation": true,
+    "allow_reuse": true
+  },
+  "phase_plan": {
+    "transfer": [0.0, 0.55],
+    "locate": [0.55, 0.62],
+    "clamp_close": [0.555, 0.62],
+    "clamp_hold": [0.62, 0.70],
+    "clamp_open": [0.70, 0.76],
+    "release": [0.76, 0.84],
+    "return": [0.60, 1.0],
+    "idle": [0.84, 1.0]
+  },
+  "layout": {
+    "plane": "XZ"
+  },
+  "camera_rig": [
+    {
+      "name": "camera_main",
+      "location": [-0.560, -1.720, 0.430],
+      "target": [0.095, -0.020, 0.010],
+      "lens": 45.0,
+      "main": true
+    },
+    {
+      "name": "camera_detail",
+      "location": [0.300, -0.760, 0.185],
+      "target": [0.100, -0.070, 0.045],
+      "lens": 55.0
+    }
+  ],
+  "notes": "第七阶段迁移场景：电机 -> 齿轮副(2:1) -> 减速轴(1 转/周期) -> Whitworth 急回 -> 滑座往复搬运 -> 肘节夹紧。定位由滑座行程终点 + 导轨侧面实现，知识库无定位机构资产，记 GAP。"
+}

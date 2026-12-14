@@ -9,10 +9,12 @@ Usage
 -----
     blender -b -P scripts/build_scene.py -- [--render] [--frames N] [--detail]
                                         [--plan P] [--spec S] [--stage DIR]
-                                        [--blend-name NAME]
+                                        [--blend-name NAME] [--bootstrap MODULE]
 
 ``--stage`` points the builder at another experiment directory, which is how
 stage 07 reuses it verbatim: same builder, different plan, different blend.
+``--bootstrap`` imports that stage's registration module first, so a scene that
+adds an adapter or a workpiece model plugs in without editing this file.
 Cameras come from ``plan["camera_rig"]`` when the scene profile publishes one.
 
 Outputs
@@ -215,6 +217,24 @@ def recipe_mesh(recipe: str, params: dict):
             pts.append((r * math.cos(a), r * math.sin(a)))
         d = float(p.get("depth", 0.016)) / 2.0
         return profile_solid(pts, -d, d)
+    if recipe == "whitworth_lever":
+        # reuse the mechanism module's own mesh builder instead of re-deriving the
+        # slotted lever: local origin at the pivot, extending to -Z
+        from experiments.MechanicalWhitworthQuickReturn01.reusable.whitworth_geometry import (
+            WhitworthSpec, build_slotted_lever,
+        )
+
+        spec = WhitworthSpec(
+            crank_radius_m=float(p["crank_radius_m"]),
+            pivot_height_m=float(p["pivot_height_m"]),
+            lever_length_m=float(p["lever_length_m"]),
+            slider_y_m=float(p["slider_y_m"]),
+            slot_width_m=float(p.get("slot_width_m", 0.016)),
+            rail_width_m=float(p.get("rail_width_m", 0.010)),
+            thickness_m=float(p.get("thickness_m", 0.018)),
+        )
+        md = build_slotted_lever(spec)
+        return md.vertices, md.faces
     if recipe == "table":
         r_out = float(p["radius"])
         r_in = float(p.get("inner_radius", 0.0))
@@ -248,6 +268,7 @@ MATERIALS = {
     "brass": ((0.78, 0.62, 0.28, 1.0), 0.30, 1.0),
     "accent": ((0.86, 0.36, 0.18, 1.0), 0.40, 1.0),
     "work": ((0.92, 0.72, 0.24, 1.0), 0.45, 1.0),
+    "blank": ((1.00, 0.92, 0.18, 1.0), 0.35, 0.9),
     "frame": ((0.42, 0.45, 0.50, 1.0), 0.70, 1.0),
 }
 
@@ -255,6 +276,9 @@ GROUP_MATERIAL = {
     "motor": "dark", "gear_pair": "steel", "geneva": "brass", "push": "steel",
     "clamp": "accent", "workpiece_flow": "work", "frame": "frame", "feed": "dark", "exit": "dark",
     "table": "dark",
+    # stage-07 groups (additive: stage-06 scenes never use them)
+    "whitworth": "brass", "carriage": "steel", "locate": "dark",
+    "workpiece_transfer": "blank",
 }
 
 
@@ -437,11 +461,22 @@ def main():
     parser.add_argument("--stage", default=None,
                         help="experiment directory to read/write (default: this script's stage)")
     parser.add_argument("--blend-name", default="MechanicalSceneAutoAssembly01")
+    parser.add_argument("--bootstrap", default=None,
+                        help="dotted module whose register() adds adapters / scene "
+                             "profiles / workpiece models before the runtime is built")
     args = parser.parse_args(argv)
 
     if args.stage:
         STAGE = Path(args.stage).resolve()
         sys.path.insert(0, str(STAGE / "reusable"))
+        sys.path.insert(0, str(STAGE))
+    if args.bootstrap:
+        import importlib
+
+        module = importlib.import_module(args.bootstrap)
+        if hasattr(module, "register"):
+            module.register()
+            print(f"[build] bootstrapped {args.bootstrap}")
 
     plan_path = Path(args.plan) if args.plan else STAGE / "validation" / "scene_plan.json"
     spec_path = Path(args.spec) if args.spec else STAGE / "scenes" / "intermittent_feeding_machine.json"

@@ -66,7 +66,8 @@
     },
     "constraints": {
       "type": "object",
-      "additionalProperties": false,
+      "description": "Numeric intent. The keys below are the ones the framework itself reads; a scene profile may add machine-specific extras (stage 07: stroke_m, workpieces) - those are typed and validated by the profile, not here.",
+      "additionalProperties": true,
       "properties": {
         "cycle_seconds": {
           "type": "number",

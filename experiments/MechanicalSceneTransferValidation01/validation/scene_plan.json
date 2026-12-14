@@ -1,0 +1,2184 @@
+{
+  "plan_version": "1.0",
+  "scene_name": "reciprocating_transfer_clamp_unit",
+  "title_zh": "机械往复搬运—定位—夹紧单元",
+  "source_spec": {
+    "scene_name": "reciprocating_transfer_clamp_unit",
+    "title_zh": "机械往复搬运—定位—夹紧单元",
+    "scene_profile": "reciprocating_transfer_clamp",
+    "requirements": [
+      "continuous_motor_input",
+      "speed_reduction",
+      "reciprocating_transfer",
+      "clamping",
+      "workpiece_locating"
+    ],
+    "motion_duration": 9.0,
+    "output": {
+      "blender": true,
+      "render": true,
+      "validation": true,
+      "fps": 24,
+      "resolution": [
+        1280,
+        720
+      ]
+    },
+    "constraints": {
+      "cycle_seconds": 2.5,
+      "motor_rpm": 48.0,
+      "stroke_m": 0.12,
+      "workpieces": 4,
+      "min_verification": "DERIVED",
+      "min_mechanisms": 3,
+      "max_mechanisms": 4,
+      "prefer": [
+        "MECH-WQR-001",
+        "MECH-TGL-001"
+      ],
+      "avoid": [],
+      "forbid_approximation": true,
+      "allow_reuse": true
+    },
+    "phase_plan": {
+      "transfer": [
+        0.0,
+        0.55
+      ],
+      "locate": [
+        0.55,
+        0.62
+      ],
+      "clamp_close": [
+        0.555,
+        0.62
+      ],
+      "clamp_hold": [
+        0.62,
+        0.7
+      ],
+      "clamp_open": [
+        0.7,
+        0.76
+      ],
+      "release": [
+        0.76,
+        0.84
+      ],
+      "return": [
+        0.6,
+        1.0
+      ],
+      "idle": [
+        0.84,
+        1.0
+      ]
+    },
+    "layout": {
+      "plane": "XZ"
+    },
+    "camera_rig": [
+      {
+        "name": "camera_main",
+        "location": [
+          -0.56,
+          -1.72,
+          0.43
+        ],
+        "target": [
+          0.095,
+          -0.02,
+          0.01
+        ],
+        "lens": 45.0,
+        "main": true
+      },
+      {
+        "name": "camera_detail",
+        "location": [
+          0.3,
+          -0.76,
+          0.185
+        ],
+        "target": [
+          0.1,
+          -0.07,
+          0.045
+        ],
+        "lens": 55.0
+      }
+    ],
+    "notes": "第七阶段迁移场景：电机 -> 齿轮副(2:1) -> 减速轴(1 转/周期) -> Whitworth 急回 -> 滑座往复搬运 -> 肘节夹紧。定位由滑座行程终点 + 导轨侧面实现，知识库无定位机构资产，记 GAP。"
+  },
+  "requirements": [
+    "continuous_motor_input",
+    "speed_reduction",
+    "reciprocating_transfer",
+    "clamping",
+    "workpiece_locating"
+  ],
+  "functions": [
+    {
+      "function_id": "F1",
+      "requirement": "continuous_motor_input",
+      "capability": "rotation_source",
+      "label_zh": "连续旋转输入",
+      "input_kind": "none",
+      "output_kind": "rotation",
+      "required": true,
+      "builtin": "motor",
+      "node": "motor"
+    },
+    {
+      "function_id": "F2",
+      "requirement": "speed_reduction",
+      "capability": "rotation_reduction",
+      "label_zh": "减速与定比传动",
+      "input_kind": "rotation",
+      "output_kind": "rotation",
+      "required": true,
+      "builtin": null,
+      "node": "gear_pair"
+    },
+    {
+      "function_id": "F3",
+      "requirement": "reciprocating_transfer",
+      "capability": "quick_return",
+      "label_zh": "往复搬运（急回）",
+      "input_kind": "rotation",
+      "output_kind": "linear",
+      "required": true,
+      "builtin": null,
+      "node": "carriage"
+    },
+    {
+      "function_id": "F4",
+      "requirement": "clamping",
+      "capability": "clamping",
+      "label_zh": "夹紧",
+      "input_kind": "rotation",
+      "output_kind": "linear",
+      "required": true,
+      "builtin": null,
+      "node": "toggle"
+    },
+    {
+      "function_id": "F5",
+      "requirement": "workpiece_locating",
+      "capability": "positioning",
+      "label_zh": "工件定位",
+      "input_kind": "rotation",
+      "output_kind": "linear",
+      "required": false,
+      "builtin": null,
+      "node": "locator"
+    }
+  ],
+  "selections": [
+    {
+      "function_id": "F1",
+      "requirement": "continuous_motor_input",
+      "asset_id": null,
+      "node": "motor",
+      "adapter": null,
+      "builtin": "motor",
+      "verification_level": "DERIVED",
+      "source_path": null,
+      "params": {
+        "rpm": 48.0,
+        "omega_rad_s": 5.026548245743669,
+        "angle(t)": "-omega_rad_s * t  (negative = clockwise; the external pair returns the reduced shaft to CCW)",
+        "revs_per_cycle": 2.0
+      },
+      "reason": "场景内置运动源（电机），不属于知识库资产"
+    },
+    {
+      "function_id": "F2",
+      "requirement": "speed_reduction",
+      "asset_id": "MECH-GPR-001",
+      "node": "gear_pair",
+      "adapter": "gear_pair",
+      "builtin": null,
+      "verification_level": "DERIVED",
+      "source_path": "experiments/MechanicalGearPair01",
+      "params": {
+        "module_m": 0.0055,
+        "driver_teeth": 12,
+        "driven_teeth": 24,
+        "ratio": 2.0,
+        "pressure_angle_deg": 20.0,
+        "center_distance_m": 0.09899999999999999,
+        "thickness_m": 0.024,
+        "phase_rule": "driven phase = 180/z_driven deg (module convention)"
+      },
+      "reason": "外啮合直齿轮副 声明 rotation_reduction，端口 rotation->rotation 匹配，证据等级 DERIVED；候选 6 个，评分 60"
+    },
+    {
+      "function_id": "F3",
+      "requirement": "reciprocating_transfer",
+      "asset_id": "MECH-WQR-001",
+      "node": "carriage",
+      "adapter": "whitworth",
+      "builtin": null,
+      "verification_level": "DERIVED",
+      "source_path": "experiments/MechanicalWhitworthQuickReturn01",
+      "params": {
+        "crank_radius_m": 0.021,
+        "pivot_height_m": 0.07,
+        "lever_length_m": 0.13,
+        "slider_y_m": -0.02,
+        "slot_width_m": 0.016,
+        "rail_width_m": 0.01,
+        "thickness_m": 0.018,
+        "phase_offset_rad": 2.8368999995743955,
+        "beta_rad": 0.3046926540153975,
+        "quick_ratio": 1.481307590470061,
+        "stroke_m": 0.12010352170724677,
+        "forward_fraction": 0.5969866840206783,
+        "return_fraction": 0.40301331597932166,
+        "link_length_m": 0.039999999999999994,
+        "x_min_m": -0.06005177695959482,
+        "x_max_m": 0.060051712520714486,
+        "x_at_locate_m": 0.05771301122850289,
+        "work_x_m": 0.1067130112285029,
+        "pick_x_m": -0.011051776959594818,
+        "head_offset_m": 0.035,
+        "over_travel_m": 0.002338701292211594,
+        "block_size_m": 0.028,
+        "travel_m": 0.11776478818809771,
+        "note": "phase_offset = pi - beta 使慢行程从周期 0 开始；work_x 由 locate 窗口起点的滑座位置导出"
+      },
+      "reason": "Whitworth 急回机构 声明 quick_return，端口 rotation->linear 匹配，证据等级 DERIVED；候选 1 个，评分 69；本阶段为它补了 whitworth adapter（原 adapter 为 null）"
+    },
+    {
+      "function_id": "F4",
+      "requirement": "clamping",
+      "asset_id": "MECH-TGL-001",
+      "node": "toggle",
+      "adapter": "toggle",
+      "builtin": null,
+      "verification_level": "DERIVED",
+      "source_path": "experiments/MechanicalToggleLinkage01",
+      "params": {
+        "phi_open_rad": -0.48,
+        "phi_closed_rad": 0.0,
+        "allow_over_center": true,
+        "pad_depth_m": 0.05,
+        "module_defaults": {
+          "crank_radius_m": 0.035,
+          "input_link_m": 0.095,
+          "output_link_m": 0.075,
+          "clamp_pad_height_m": 0.014
+        },
+        "cam": {
+          "law": "345",
+          "rise_start_deg": 199.8,
+          "rise_end_deg": 223.2,
+          "high_dwell_end_deg": 252.0,
+          "return_end_deg": 273.6,
+          "note": "减速轴上的第二个凸轮；adapter 把升程 0..1 线性映射到 phi_open..phi_closed"
+        }
+      },
+      "reason": "肘节夹紧机构 声明 clamping，端口 rotation->linear 匹配，证据等级 DERIVED；候选 1 个，评分 85"
+    }
+  ],
+  "rejected": [],
+  "connections": [
+    {
+      "from": "motor.shaft_angle_rad",
+      "to": "gear_pair.driver_angle_rad",
+      "kind": "rotation",
+      "gain": 1.0,
+      "offset": 0.0,
+      "note": "continuous_motor_input -> speed_reduction"
+    },
+    {
+      "from": "gear_pair.driven_angle_rad",
+      "to": "carriage.crank_angle_rad",
+      "kind": "rotation",
+      "gain": 1.0,
+      "offset": 0.0,
+      "note": "speed_reduction -> reciprocating_transfer"
+    },
+    {
+      "from": "gear_pair.driven_angle_rad",
+      "to": "toggle.cam_angle_rad",
+      "kind": "rotation",
+      "gain": 1.0,
+      "offset": 0.0,
+      "note": "speed_reduction -> clamping"
+    },
+    {
+      "from": "carriage.ram_x_m",
+      "to": "carriage_transfer.ram_x_m",
+      "kind": "linear",
+      "gain": 1.0,
+      "offset": 0.0,
+      "note": "滑座位移 -> 工件搬运模型（唯一推动源）"
+    },
+    {
+      "from": "toggle.closed",
+      "to": "carriage_transfer.clamp_closed",
+      "kind": "state",
+      "gain": 1.0,
+      "offset": 0.0,
+      "note": "压脚闭合状态（gap<=0.5mm）-> 搬运模型"
+    },
+    {
+      "from": "toggle.gap_m",
+      "to": "carriage_transfer.clamp_gap_m",
+      "kind": "length",
+      "gain": 1.0,
+      "offset": 0.0,
+      "note": "压脚与工件顶面间隙 -> 搬运模型"
+    }
+  ],
+  "dependencies": {
+    "motor": [],
+    "gear_pair": [
+      "motor"
+    ],
+    "carriage": [
+      "gear_pair"
+    ],
+    "toggle": [
+      "gear_pair"
+    ]
+  },
+  "layout": {
+    "plane": "XZ",
+    "reduced_shaft": [
+      0.0,
+      0.0
+    ],
+    "motor_x": -0.099,
+    "depths": {
+      "motor_shaft": 0.03,
+      "gear": 0.057,
+      "crank_disc": 0.02,
+      "crank_pin": 0.0095,
+      "lever": 0.0,
+      "link": -0.04,
+      "slider_pin": -0.058,
+      "carriage": -0.075,
+      "block": -0.075,
+      "shaft": -0.045,
+      "clamp_cam": -0.15,
+      "clamp_link": 0.03,
+      "bracket": 0.035
+    },
+    "whitworth": {
+      "crank_radius_m": 0.021,
+      "pivot_height_m": 0.07,
+      "lever_length_m": 0.13,
+      "slider_y_m": -0.02,
+      "slot_width_m": 0.016,
+      "rail_width_m": 0.01,
+      "thickness_m": 0.018
+    },
+    "rail": {
+      "top_z": 0.03,
+      "lip_bottom_z": 0.024,
+      "half_gap": 0.018,
+      "width": 0.014,
+      "start_x": -0.17,
+      "end_x": 0.43
+    },
+    "transfer": {
+      "head_offset_m": 0.035,
+      "exit_speed_m_s": 0.3,
+      "fall_speed_m_s": 0.5,
+      "entry_fraction": 0.04
+    },
+    "block": {
+      "size": 0.028,
+      "depth": 0.036
+    },
+    "clamp": {
+      "phi_open_rad": -0.48,
+      "phi_closed_rad": 0.0,
+      "allow_over_center": true,
+      "pad_width": 0.04,
+      "pad_height": 0.012,
+      "pad_depth": 0.05
+    },
+    "frame": {
+      "base": {
+        "center": [
+          0.13,
+          0.02,
+          -0.2
+        ],
+        "size": [
+          1.02,
+          0.46,
+          0.02
+        ]
+      },
+      "column_left": {
+        "center": [
+          -0.262,
+          0.0,
+          0.055
+        ],
+        "size": [
+          0.048,
+          0.24,
+          0.49
+        ]
+      },
+      "column_right": {
+        "center": [
+          0.522,
+          0.0,
+          0.055
+        ],
+        "size": [
+          0.048,
+          0.24,
+          0.49
+        ]
+      },
+      "top_beam": {
+        "center": [
+          0.13,
+          0.0,
+          0.3
+        ],
+        "size": [
+          0.9,
+          0.16,
+          0.04
+        ]
+      }
+    }
+  },
+  "coordinate_system": {
+    "plane": "XZ",
+    "angle_unit": "rad",
+    "length_unit": "m",
+    "rotation_axis": "Y",
+    "planar_angle": "from +X toward +Z, positive counter-clockwise seen from +Y",
+    "blender_mapping": "rotation_euler.y = -theta; runtime emits quaternions in xyzw order",
+    "depth_note": "Y is scene depth only (layer separation), never a motion axis",
+    "depths": {
+      "motor_shaft": 0.03,
+      "gear": 0.057,
+      "crank_disc": 0.02,
+      "crank_pin": 0.0095,
+      "lever": 0.0,
+      "link": -0.04,
+      "slider_pin": -0.058,
+      "carriage": -0.075,
+      "block": -0.075,
+      "shaft": -0.045,
+      "clamp_cam": -0.15,
+      "clamp_link": 0.03,
+      "bracket": 0.035
+    }
+  },
+  "timeline": {
+    "cycle_seconds": 2.5,
+    "duration_s": 9.0,
+    "fps": 24,
+    "frames": 216,
+    "cycles": 3,
+    "complete_cycles": 3,
+    "phase_windows": [
+      {
+        "name": "transfer",
+        "start_fraction": 0.0,
+        "end_fraction": 0.55,
+        "start_s": 0.0,
+        "end_s": 1.375
+      },
+      {
+        "name": "locate",
+        "start_fraction": 0.55,
+        "end_fraction": 0.62,
+        "start_s": 1.375,
+        "end_s": 1.55
+      },
+      {
+        "name": "clamp_close",
+        "start_fraction": 0.555,
+        "end_fraction": 0.62,
+        "start_s": 1.3875,
+        "end_s": 1.55
+      },
+      {
+        "name": "return",
+        "start_fraction": 0.6,
+        "end_fraction": 1.0,
+        "start_s": 1.5,
+        "end_s": 2.5
+      },
+      {
+        "name": "clamp_hold",
+        "start_fraction": 0.62,
+        "end_fraction": 0.7,
+        "start_s": 1.55,
+        "end_s": 1.75
+      },
+      {
+        "name": "clamp_open",
+        "start_fraction": 0.7,
+        "end_fraction": 0.76,
+        "start_s": 1.75,
+        "end_s": 1.9
+      },
+      {
+        "name": "release",
+        "start_fraction": 0.76,
+        "end_fraction": 0.84,
+        "start_s": 1.9,
+        "end_s": 2.1
+      },
+      {
+        "name": "idle",
+        "start_fraction": 0.84,
+        "end_fraction": 1.0,
+        "start_s": 2.1,
+        "end_s": 2.5
+      }
+    ],
+    "forward_fraction": 0.5969866840206783,
+    "return_fraction": 0.40301331597932166,
+    "clamp_window_fraction": [
+      0.555,
+      0.76
+    ],
+    "transfer_window_fraction": [
+      0.0,
+      0.55
+    ],
+    "work_x_m": 0.1067130112285029,
+    "pick_x_m": -0.011051776959594818,
+    "over_travel_m": 0.002338701292211594,
+    "mechanism_phase_map": {
+      "whitworth_forward_fraction": 0.5969866840206783,
+      "whitworth_crank_phase_offset_rad": 2.8368999995743955,
+      "clamp_cam_deg": [
+        199.8,
+        273.6
+      ]
+    },
+    "events": [
+      {
+        "name": "cycle_start",
+        "every_cycle": true
+      },
+      {
+        "name": "transfer_begin",
+        "window": [
+          0.0,
+          0.55
+        ]
+      },
+      {
+        "name": "locate_begin",
+        "window": [
+          0.55,
+          0.62
+        ]
+      },
+      {
+        "name": "clamp_close_begin",
+        "window": [
+          0.555,
+          0.62
+        ]
+      },
+      {
+        "name": "clamp_open_begin",
+        "window": [
+          0.7,
+          0.76
+        ]
+      },
+      {
+        "name": "release_begin",
+        "window": [
+          0.76,
+          0.84
+        ]
+      },
+      {
+        "name": "ram_return_begin",
+        "window": [
+          0.6,
+          1.0
+        ]
+      }
+    ],
+    "phase_invariants": [
+      {
+        "id": "PHASE-INV-PARKED-BEFORE-REVERSE",
+        "kind": "window_ends_before_fraction",
+        "window": "transfer",
+        "fraction": "forward_fraction",
+        "detail": "块在曲柄滑块换向前已到工作位（否则夹钳会夹到运动中的工件）"
+      },
+      {
+        "id": "PHASE-INV-CLAMP-AFTER-TRANSFER",
+        "kind": "window_ends_before",
+        "a": "clamp_close",
+        "b": "clamp_hold",
+        "detail": "夹紧闭合必须在保持窗口开始前完成"
+      },
+      {
+        "id": "PHASE-INV-LOCATE-BEFORE-HOLD",
+        "kind": "window_ends_before",
+        "a": "locate",
+        "b": "clamp_hold",
+        "detail": "定位必须在保持窗口开始前完成"
+      },
+      {
+        "id": "PHASE-INV-HOLD-BEFORE-OPEN",
+        "kind": "window_ends_before",
+        "a": "clamp_hold",
+        "b": "clamp_open",
+        "detail": "保持结束后才允许松开"
+      },
+      {
+        "id": "PHASE-INV-RELEASE-AFTER-OPEN",
+        "kind": "window_ends_before",
+        "a": "clamp_open",
+        "b": "release",
+        "detail": "夹钳完全张开后才允许卸料"
+      }
+    ],
+    "event_map": {
+      "transfer": [
+        "transfer_begin",
+        "transfer_done"
+      ],
+      "clamp_close": [
+        "clamp_close_begin",
+        "clamp_close_done"
+      ],
+      "clamp_open": [
+        "clamp_open_begin",
+        "clamp_open_done"
+      ],
+      "release": [
+        "release_begin",
+        "release_done"
+      ]
+    }
+  },
+  "expected_motion": [
+    {
+      "object": "motor_shaft",
+      "motion_type": "rotation_continuous",
+      "channel": "motor.shaft_angle_rad",
+      "per_cycle": "连续旋转（每周期 2 转）"
+    },
+    {
+      "object": "driver_gear",
+      "motion_type": "rotation_continuous",
+      "channel": "motor.shaft_angle_rad",
+      "per_cycle": "连续旋转（每周期 2 转）"
+    },
+    {
+      "object": "driven_gear",
+      "motion_type": "rotation_continuous",
+      "channel": "gear_pair.driven_angle_rad",
+      "per_cycle": "连续旋转（每周期 1 转，反向）"
+    },
+    {
+      "object": "reduced_shaft",
+      "motion_type": "rotation_continuous",
+      "channel": "gear_pair.driven_angle_rad",
+      "per_cycle": "连续旋转（每周期 1 转）"
+    },
+    {
+      "object": "wq_crank_disc",
+      "motion_type": "rotation_continuous",
+      "channel": "carriage.crank_angle_rad",
+      "per_cycle": "连续旋转（每周期 1 转）"
+    },
+    {
+      "object": "wq_crank_pin",
+      "motion_type": "orbit",
+      "channel": "carriage.crank_angle_rad",
+      "per_cycle": "绕曲柄中心公转（半径 = 曲柄半径）"
+    },
+    {
+      "object": "wq_lever",
+      "motion_type": "linkage_swing",
+      "channel": "carriage.lever_angle_rad",
+      "per_cycle": "绕固定铰点摆动（摆角 ±beta）"
+    },
+    {
+      "object": "wq_link",
+      "motion_type": "linkage_swing",
+      "channel": "carriage.lever_end",
+      "per_cycle": "随摇杆端与滑座连线摆动"
+    },
+    {
+      "object": "wq_slider_pin",
+      "motion_type": "linear_translation",
+      "channel": "carriage.slider_point",
+      "per_cycle": "随滑座平移"
+    },
+    {
+      "object": "carriage_body",
+      "motion_type": "linear_translation",
+      "channel": "carriage.ram_x_m",
+      "per_cycle": "每周期一次直线往复（行程 120.1 mm，去程慢回程快）"
+    },
+    {
+      "object": "carriage_head",
+      "motion_type": "linear_translation",
+      "channel": "carriage.ram_x_m",
+      "per_cycle": "与滑座同速平移，推头前面推动工件"
+    },
+    {
+      "object": "clamp_cam",
+      "motion_type": "rotation_continuous",
+      "channel": "gear_pair.driven_angle_rad",
+      "per_cycle": "连续旋转（与减速轴同相）"
+    },
+    {
+      "object": "clamp_pad",
+      "motion_type": "linear_translation",
+      "channel": "toggle.pad",
+      "per_cycle": "每周期一次下压/抬起（行程约 3.4 mm），夹紧期间保持"
+    },
+    {
+      "object": "clamp_link_in",
+      "motion_type": "linkage_swing",
+      "channel": "toggle.fixed_pivot",
+      "per_cycle": "随肘节摆动的输入连杆"
+    },
+    {
+      "object": "clamp_link_out",
+      "motion_type": "linkage_swing",
+      "channel": "toggle.pin",
+      "per_cycle": "随肘节摆动的输出连杆"
+    },
+    {
+      "object": "clamp_pin",
+      "motion_type": "linkage_swing",
+      "channel": "toggle.pin",
+      "per_cycle": "绕肘节曲柄中心公转"
+    },
+    {
+      "object": "clamp_yoke",
+      "motion_type": "linear_translation",
+      "channel": "toggle.pad",
+      "per_cycle": "随压脚升降"
+    },
+    {
+      "object": "workpiece_0",
+      "motion_type": "workpiece_transfer",
+      "channel": "workpiece",
+      "per_cycle": "被推头从取料位推到工位，夹紧保持后卸料"
+    },
+    {
+      "object": "workpiece_1",
+      "motion_type": "workpiece_transfer",
+      "channel": "workpiece",
+      "per_cycle": "被推头从取料位推到工位，夹紧保持后卸料"
+    },
+    {
+      "object": "workpiece_2",
+      "motion_type": "workpiece_transfer",
+      "channel": "workpiece",
+      "per_cycle": "被推头从取料位推到工位，夹紧保持后卸料"
+    },
+    {
+      "object": "workpiece_3",
+      "motion_type": "workpiece_transfer",
+      "channel": "workpiece",
+      "per_cycle": "被推头从取料位推到工位，夹紧保持后卸料"
+    }
+  ],
+  "validation_items": [
+    {
+      "id": "V-ASSET",
+      "check": "所有被选资产在注册表中存在、可导入、等级不低于 spec 要求",
+      "level": "VERIFIED",
+      "how": "asset_registry.validate_registry + import check"
+    },
+    {
+      "id": "V-PORTS",
+      "check": "每条连接两端端口类型一致，图为 DAG，模型节点输入全部接上",
+      "level": "VERIFIED",
+      "how": "assembly_graph.validate"
+    },
+    {
+      "id": "V-UNITS",
+      "check": "长度 m / 角度 rad / 时间 s 统一，坐标系 XZ + Y 轴回转",
+      "level": "VERIFIED",
+      "how": "coordinate_system tests"
+    },
+    {
+      "id": "V-CYCLE",
+      "check": "时长 9.0 s 覆盖 ≥2 个 2.5 s 周期",
+      "level": "VERIFIED",
+      "how": "timeline.complete_cycles >= 2"
+    },
+    {
+      "id": "V-STROKE",
+      "check": "滑座行程 = Whitworth 行程 120.1 mm",
+      "level": "VERIFIED",
+      "how": "runtime 采样 max-min(ram_x_m) 对比 drive.slider_stroke()"
+    },
+    {
+      "id": "V-QUICK",
+      "check": "回程时间占比 < 去程，急回系数 = (pi+2beta)/(pi-2beta)",
+      "level": "DERIVED",
+      "how": "phase 通道计时 + 解析式对比"
+    },
+    {
+      "id": "V-TRANSFER",
+      "check": "工件位置单调不减，且从不超过工位 work_x",
+      "level": "VERIFIED",
+      "how": "runtime 采样 workpiece x 序列"
+    },
+    {
+      "id": "V-NOPULL",
+      "check": "滑座后退时工件不被拉回（一侧推动约束）",
+      "level": "VERIFIED",
+      "how": "回程区间内工件 x 变化 < 1e-9"
+    },
+    {
+      "id": "V-ORDER",
+      "check": "搬运→定位→夹紧→保持→松开→卸料 的时间戳严格递增",
+      "level": "VERIFIED",
+      "how": "event 时间表 + 相位窗口对照"
+    },
+    {
+      "id": "V-CLAMPHOLD",
+      "check": "夹紧保持期间工件静止且位于 work_x（滑座已在回程）",
+      "level": "VERIFIED",
+      "how": "回读 clamp_pad.z 与 workpiece x"
+    },
+    {
+      "id": "V-CONTACT",
+      "check": "夹紧期间压脚与工件顶面间隙 >= 0（不穿透）",
+      "level": "DERIVED",
+      "how": "gap_m >= 0 采样"
+    },
+    {
+      "id": "V-READBACK",
+      "check": "Blender 逐帧回读与 runtime 位姿一致（位置 < 5e-4 m，姿态 < 5e-3）",
+      "level": "VERIFIED",
+      "how": "scripts/check_transfer_scene.py"
+    }
+  ],
+  "gaps": [
+    {
+      "kind": "UNMET_REQUIREMENT",
+      "detail": "workpiece_locating",
+      "reason": "no capable asset passed the filters",
+      "severity": "P1"
+    },
+    {
+      "kind": "ASSET_LIMITATION",
+      "detail": "刚体运动学，未求解齿面接触、重合度、强度",
+      "asset_id": "MECH-GPR-001",
+      "severity": "P2"
+    },
+    {
+      "kind": "ASSET_LIMITATION",
+      "detail": "相位约定要求从动轮为偶数齿",
+      "asset_id": "MECH-GPR-001",
+      "severity": "P2"
+    },
+    {
+      "kind": "ASSET_LIMITATION",
+      "detail": "齿根为径向段 + 圆弧近似",
+      "asset_id": "MECH-GPR-001",
+      "severity": "P2"
+    },
+    {
+      "kind": "ASSET_LIMITATION",
+      "detail": "销/槽接触力、死点冲击、驱动扭矩未建模",
+      "asset_id": "MECH-WQR-001",
+      "severity": "P2"
+    },
+    {
+      "kind": "ASSET_LIMITATION",
+      "detail": "连杆长度按过中心反推",
+      "asset_id": "MECH-WQR-001",
+      "severity": "P2"
+    },
+    {
+      "kind": "ASSET_LIMITATION",
+      "detail": "平面刚性两杆闭链，未求解弹性、铰间隙、摩擦",
+      "asset_id": "MECH-TGL-001",
+      "severity": "P2"
+    },
+    {
+      "kind": "ASSET_LIMITATION",
+      "detail": "夹紧行程本身很小（本参数约 3.8 mm），靠力放大而非行程",
+      "asset_id": "MECH-TGL-001",
+      "severity": "P2"
+    },
+    {
+      "kind": "ASSET_LIMITATION",
+      "detail": "`locked` 只是到达运动学限位，不是载荷自锁证明",
+      "asset_id": "MECH-TGL-001",
+      "severity": "P2"
+    },
+    {
+      "kind": "SCENE_LEVEL",
+      "severity": "P2",
+      "detail": "组合场景没有做接触力/摩擦/结构强度求解：所有机构关系都是刚体运动学"
+    },
+    {
+      "kind": "SCENE_LEVEL",
+      "severity": "P3",
+      "detail": "工件流转（落入、被推出、滑出斜槽）是运动学编排，不是动力学/碰撞求解"
+    },
+    {
+      "kind": "SCENE_LEVEL",
+      "severity": "P2",
+      "detail": "定位（X 向）由滑座行程终点 + 导轨侧面实现，知识库没有独立的定位/夹具类资产，因此 workpiece_locating 记 GAP 而不是被某个机构满足"
+    },
+    {
+      "kind": "SCENE_LEVEL",
+      "severity": "P2",
+      "detail": "Whitworth 的近端点停歇很短：夹紧闭合窗口只有约 0.16 s（4 帧），真实设备会加停歇凸轮或定位销来换取更长的夹紧时间"
+    },
+    {
+      "kind": "SCENE_LEVEL",
+      "severity": "P2",
+      "detail": "工件在导轨上是滑动副，未求解摩擦、惯性与倾覆；卸料为匀速运动学编排"
+    },
+    {
+      "kind": "SCENE_LEVEL",
+      "severity": "P3",
+      "detail": "料仓为运动学堆叠（每周期塌落一个节距），未建模取料机构与料仓动力学"
+    }
+  ],
+  "coverage": {
+    "satisfied": 4,
+    "total": 5,
+    "items": [
+      {
+        "function_id": "F1",
+        "requirement": "continuous_motor_input",
+        "capability": "rotation_source",
+        "satisfied": true,
+        "by": "motor"
+      },
+      {
+        "function_id": "F2",
+        "requirement": "speed_reduction",
+        "capability": "rotation_reduction",
+        "satisfied": true,
+        "by": "MECH-GPR-001"
+      },
+      {
+        "function_id": "F3",
+        "requirement": "reciprocating_transfer",
+        "capability": "quick_return",
+        "satisfied": true,
+        "by": "MECH-WQR-001"
+      },
+      {
+        "function_id": "F4",
+        "requirement": "clamping",
+        "capability": "clamping",
+        "satisfied": true,
+        "by": "MECH-TGL-001"
+      },
+      {
+        "function_id": "F5",
+        "requirement": "workpiece_locating",
+        "capability": "positioning",
+        "satisfied": false,
+        "by": null
+      }
+    ],
+    "unmapped_requirements": []
+  },
+  "objects": [
+    {
+      "name": "motor_shaft",
+      "group": "motor",
+      "role": "input_shaft",
+      "mesh": {
+        "recipe": "cylinder",
+        "params": {
+          "radius": 0.009,
+          "depth": 0.11,
+          "axis": "Y"
+        }
+      },
+      "binding": {
+        "type": "revolute",
+        "axis": "Y",
+        "center": [
+          -0.099,
+          0.03,
+          0.0
+        ],
+        "channel": "motor.shaft_angle_rad",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      "motion_type": "rotation_continuous",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "连续旋转（每周期 2 转）"
+    },
+    {
+      "name": "driver_gear",
+      "group": "gear_pair",
+      "role": "input_gear",
+      "mesh": {
+        "recipe": "spur_gear",
+        "params": {
+          "module_m": 0.0055,
+          "teeth": 12,
+          "thickness": 0.024,
+          "pressure_angle_deg": 20.0
+        }
+      },
+      "binding": {
+        "type": "revolute",
+        "axis": "Y",
+        "center": [
+          -0.099,
+          0.057,
+          0.0
+        ],
+        "channel": "motor.shaft_angle_rad",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      "motion_type": "rotation_continuous",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "连续旋转（每周期 2 转）"
+    },
+    {
+      "name": "driven_gear",
+      "group": "gear_pair",
+      "role": "output_gear",
+      "mesh": {
+        "recipe": "spur_gear",
+        "params": {
+          "module_m": 0.0055,
+          "teeth": 24,
+          "thickness": 0.024,
+          "pressure_angle_deg": 20.0
+        }
+      },
+      "binding": {
+        "type": "revolute",
+        "axis": "Y",
+        "center": [
+          0.0,
+          0.057,
+          0.0
+        ],
+        "channel": "gear_pair.driven_angle_rad",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      "motion_type": "rotation_continuous",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "连续旋转（每周期 1 转，反向）"
+    },
+    {
+      "name": "reduced_shaft",
+      "group": "gear_pair",
+      "role": "output_shaft",
+      "mesh": {
+        "recipe": "cylinder",
+        "params": {
+          "radius": 0.012,
+          "depth": 0.235,
+          "axis": "Y"
+        }
+      },
+      "binding": {
+        "type": "revolute",
+        "axis": "Y",
+        "center": [
+          0.0,
+          -0.045,
+          0.0
+        ],
+        "channel": "gear_pair.driven_angle_rad",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      "motion_type": "rotation_continuous",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "连续旋转（每周期 1 转）"
+    },
+    {
+      "name": "wq_crank_disc",
+      "group": "whitworth",
+      "role": "crank_disc",
+      "mesh": {
+        "recipe": "cylinder",
+        "params": {
+          "radius": 0.026,
+          "depth": 0.016,
+          "axis": "Y"
+        }
+      },
+      "binding": {
+        "type": "revolute",
+        "axis": "Y",
+        "center": [
+          0.0,
+          0.02,
+          0.0
+        ],
+        "channel": "carriage.crank_angle_rad",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      "motion_type": "rotation_continuous",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "连续旋转（每周期 1 转）"
+    },
+    {
+      "name": "wq_crank_pin",
+      "group": "whitworth",
+      "role": "crank_pin",
+      "mesh": {
+        "recipe": "cylinder",
+        "params": {
+          "radius": 0.005,
+          "depth": 0.045,
+          "axis": "Y"
+        }
+      },
+      "binding": {
+        "type": "orbit",
+        "center": [
+          0.0,
+          0.0095,
+          0.0
+        ],
+        "radius": 0.021,
+        "channel": "carriage.crank_angle_rad"
+      },
+      "motion_type": "orbit",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "绕曲柄中心公转（半径 = 曲柄半径）"
+    },
+    {
+      "name": "wq_lever",
+      "group": "whitworth",
+      "role": "slotted_lever",
+      "mesh": {
+        "recipe": "whitworth_lever",
+        "params": {
+          "crank_radius_m": 0.021,
+          "pivot_height_m": 0.07,
+          "lever_length_m": 0.13,
+          "slider_y_m": -0.02,
+          "slot_width_m": 0.016,
+          "rail_width_m": 0.01,
+          "thickness_m": 0.018
+        }
+      },
+      "binding": {
+        "type": "revolute",
+        "axis": "Y",
+        "center": [
+          0.0,
+          0.0,
+          0.07
+        ],
+        "channel": "carriage.lever_angle_rad",
+        "gain": 1.0,
+        "offset": 1.5707963267948966
+      },
+      "motion_type": "linkage_swing",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "绕固定铰点摆动（摆角 ±beta）"
+    },
+    {
+      "name": "wq_link",
+      "group": "whitworth",
+      "role": "connecting_link",
+      "mesh": {
+        "recipe": "link_unit",
+        "params": {
+          "section": [
+            0.014,
+            0.014
+          ]
+        }
+      },
+      "binding": {
+        "type": "point_link",
+        "from": "carriage.lever_end",
+        "to": "carriage.slider_point",
+        "y": -0.04,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      "motion_type": "linkage_swing",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "随摇杆端与滑座连线摆动"
+    },
+    {
+      "name": "wq_slider_pin",
+      "group": "whitworth",
+      "role": "slider_pin",
+      "mesh": {
+        "recipe": "cylinder",
+        "params": {
+          "radius": 0.006,
+          "depth": 0.045,
+          "axis": "Y"
+        }
+      },
+      "binding": {
+        "type": "point2d",
+        "channel": "carriage.slider_point",
+        "y": -0.058,
+        "offset": [
+          0.0,
+          0.0
+        ]
+      },
+      "motion_type": "linear_translation",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "随滑座平移"
+    },
+    {
+      "name": "carriage_body",
+      "group": "carriage",
+      "role": "ram_body",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.07,
+            0.05,
+            0.06
+          ]
+        }
+      },
+      "binding": {
+        "type": "prismatic",
+        "base": [
+          0.0,
+          -0.075,
+          -0.01
+        ],
+        "axis": "X",
+        "channel": "carriage.ram_x_m",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      "motion_type": "linear_translation",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "每周期一次直线往复（行程 120.1 mm，去程慢回程快）"
+    },
+    {
+      "name": "carriage_head",
+      "group": "carriage",
+      "role": "pusher_plate",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.008,
+            0.02,
+            0.04
+          ]
+        }
+      },
+      "binding": {
+        "type": "prismatic",
+        "base": [
+          0.031000000000000003,
+          -0.075,
+          0.04
+        ],
+        "axis": "X",
+        "channel": "carriage.ram_x_m",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      "motion_type": "linear_translation",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "与滑座同速平移，推头前面推动工件"
+    },
+    {
+      "name": "clamp_cam",
+      "group": "clamp",
+      "role": "cam",
+      "mesh": {
+        "recipe": "cam_disc",
+        "params": {
+          "base_radius": 0.03,
+          "lift": 0.0035,
+          "depth": 0.016,
+          "law": "345",
+          "rise_start_deg": 199.8,
+          "rise_end_deg": 223.2,
+          "high_dwell_end_deg": 252.0,
+          "return_end_deg": 273.6
+        }
+      },
+      "binding": {
+        "type": "revolute",
+        "axis": "Y",
+        "center": [
+          0.0,
+          -0.15,
+          0.0
+        ],
+        "channel": "gear_pair.driven_angle_rad",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      "motion_type": "rotation_continuous",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "连续旋转（与减速轴同相）"
+    },
+    {
+      "name": "clamp_pad",
+      "group": "clamp",
+      "role": "presser_foot",
+      "mesh": {
+        "recipe": "toggle_pad",
+        "params": {
+          "width": 0.04,
+          "height": 0.012,
+          "depth": 0.05,
+          "origin": "bottom_center"
+        }
+      },
+      "binding": {
+        "type": "point2d",
+        "channel": "toggle.pad",
+        "y": -0.075,
+        "offset": [
+          0.1067130112285029,
+          0.055099999999999996
+        ]
+      },
+      "motion_type": "linear_translation",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "每周期一次下压/抬起（行程约 3.4 mm），夹紧期间保持"
+    },
+    {
+      "name": "clamp_link_in",
+      "group": "clamp",
+      "role": "input_link",
+      "mesh": {
+        "recipe": "link_unit",
+        "params": {
+          "section": [
+            0.011,
+            0.014
+          ]
+        }
+      },
+      "binding": {
+        "type": "point_link",
+        "from": "toggle.fixed_pivot",
+        "to": "toggle.joint",
+        "y": 0.03,
+        "offset": [
+          0.1067130112285029,
+          0.055099999999999996
+        ]
+      },
+      "motion_type": "linkage_swing",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "随肘节摆动的输入连杆"
+    },
+    {
+      "name": "clamp_link_out",
+      "group": "clamp",
+      "role": "output_link",
+      "mesh": {
+        "recipe": "link_unit",
+        "params": {
+          "section": [
+            0.011,
+            0.014
+          ]
+        }
+      },
+      "binding": {
+        "type": "point_link",
+        "from": "toggle.pin",
+        "to": "toggle.joint",
+        "y": 0.03,
+        "offset": [
+          0.1067130112285029,
+          0.055099999999999996
+        ]
+      },
+      "motion_type": "linkage_swing",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "随肘节摆动的输出连杆"
+    },
+    {
+      "name": "clamp_pin",
+      "group": "clamp",
+      "role": "crank_pin",
+      "mesh": {
+        "recipe": "cylinder",
+        "params": {
+          "radius": 0.005,
+          "depth": 0.022,
+          "axis": "Y"
+        }
+      },
+      "binding": {
+        "type": "point2d",
+        "channel": "toggle.pin",
+        "y": 0.03,
+        "offset": [
+          0.1067130112285029,
+          0.055099999999999996
+        ]
+      },
+      "motion_type": "linkage_swing",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "绕肘节曲柄中心公转"
+    },
+    {
+      "name": "clamp_yoke",
+      "group": "clamp",
+      "role": "yoke",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.034,
+            0.135,
+            0.03
+          ],
+          "offset": [
+            0.0,
+            0.0525,
+            0.016
+          ]
+        }
+      },
+      "binding": {
+        "type": "point2d",
+        "channel": "toggle.pad",
+        "y": -0.075,
+        "offset": [
+          0.1067130112285029,
+          0.055099999999999996
+        ]
+      },
+      "motion_type": "linear_translation",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "随压脚升降"
+    },
+    {
+      "name": "workpiece_0",
+      "group": "workpiece_transfer",
+      "role": "workpiece",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.028,
+            0.036,
+            0.028
+          ]
+        }
+      },
+      "binding": {
+        "type": "workpiece",
+        "index": 0
+      },
+      "motion_type": "workpiece_transfer",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "被推头从取料位推到工位，夹紧保持后卸料"
+    },
+    {
+      "name": "workpiece_1",
+      "group": "workpiece_transfer",
+      "role": "workpiece",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.028,
+            0.036,
+            0.028
+          ]
+        }
+      },
+      "binding": {
+        "type": "workpiece",
+        "index": 1
+      },
+      "motion_type": "workpiece_transfer",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "被推头从取料位推到工位，夹紧保持后卸料"
+    },
+    {
+      "name": "workpiece_2",
+      "group": "workpiece_transfer",
+      "role": "workpiece",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.028,
+            0.036,
+            0.028
+          ]
+        }
+      },
+      "binding": {
+        "type": "workpiece",
+        "index": 2
+      },
+      "motion_type": "workpiece_transfer",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "被推头从取料位推到工位，夹紧保持后卸料"
+    },
+    {
+      "name": "workpiece_3",
+      "group": "workpiece_transfer",
+      "role": "workpiece",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.028,
+            0.036,
+            0.028
+          ]
+        }
+      },
+      "binding": {
+        "type": "workpiece",
+        "index": 3
+      },
+      "motion_type": "workpiece_transfer",
+      "animated": true,
+      "parent": null,
+      "per_cycle": "被推头从取料位推到工位，夹紧保持后卸料"
+    }
+  ],
+  "static_objects": [
+    {
+      "name": "clamp_bracket",
+      "group": "clamp",
+      "role": "bracket",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.042,
+            0.056,
+            0.052
+          ]
+        }
+      },
+      "position": [
+        0.1067130112285029,
+        0.035,
+        0.1601
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "clamp_hanger",
+      "group": "frame",
+      "role": "hanger",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.022,
+            0.022,
+            0.11
+          ]
+        }
+      },
+      "position": [
+        0.1067130112285029,
+        0.035,
+        0.21509999999999999
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "base_plate",
+      "group": "frame",
+      "role": "base",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            1.02,
+            0.46,
+            0.02
+          ]
+        }
+      },
+      "position": [
+        0.13,
+        0.02,
+        -0.2
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "column_left",
+      "group": "frame",
+      "role": "frame",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.048,
+            0.24,
+            0.49
+          ]
+        }
+      },
+      "position": [
+        -0.262,
+        0.0,
+        0.055
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "column_right",
+      "group": "frame",
+      "role": "frame",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.048,
+            0.24,
+            0.49
+          ]
+        }
+      },
+      "position": [
+        0.522,
+        0.0,
+        0.055
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "top_beam",
+      "group": "frame",
+      "role": "frame",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.9,
+            0.16,
+            0.04
+          ]
+        }
+      },
+      "position": [
+        0.13,
+        0.0,
+        0.3
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "motor_body",
+      "group": "motor",
+      "role": "housing",
+      "mesh": {
+        "recipe": "cylinder",
+        "params": {
+          "radius": 0.058,
+          "depth": 0.15,
+          "axis": "Y"
+        }
+      },
+      "position": [
+        -0.099,
+        0.175,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "motor_flange",
+      "group": "motor",
+      "role": "mount",
+      "mesh": {
+        "recipe": "cylinder",
+        "params": {
+          "radius": 0.068,
+          "depth": 0.014,
+          "axis": "Y"
+        }
+      },
+      "position": [
+        -0.099,
+        0.104,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "bearing_reduced",
+      "group": "frame",
+      "role": "bearing",
+      "mesh": {
+        "recipe": "cylinder",
+        "params": {
+          "radius": 0.026,
+          "depth": 0.03,
+          "axis": "Y"
+        }
+      },
+      "position": [
+        0.0,
+        -0.115,
+        0.0
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "pivot_bracket",
+      "group": "frame",
+      "role": "pivot_mount",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.046,
+            0.05,
+            0.05
+          ]
+        }
+      },
+      "position": [
+        0.0,
+        0.03,
+        0.07
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "carriage_bed",
+      "group": "frame",
+      "role": "slide_way",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.46,
+            0.058,
+            0.016
+          ]
+        }
+      },
+      "position": [
+        0.0,
+        -0.081,
+        -0.048
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "rail_left",
+      "group": "frame",
+      "role": "guide_rail",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.6,
+            0.014,
+            0.005999999999999998
+          ]
+        }
+      },
+      "position": [
+        0.13,
+        -0.1,
+        0.027
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "rail_right",
+      "group": "frame",
+      "role": "guide_rail",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.6,
+            0.014,
+            0.005999999999999998
+          ]
+        }
+      },
+      "position": [
+        0.13,
+        -0.049999999999999996,
+        0.027
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "rail_support_a",
+      "group": "frame",
+      "role": "support",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.02,
+            0.11,
+            0.07
+          ]
+        }
+      },
+      "position": [
+        -0.07105177695959482,
+        -0.075,
+        -0.005
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "rail_support_b",
+      "group": "frame",
+      "role": "support",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.02,
+            0.11,
+            0.07
+          ]
+        }
+      },
+      "position": [
+        0.2567130112285029,
+        -0.075,
+        -0.005
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "magazine_back",
+      "group": "feed",
+      "role": "magazine",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.008,
+            0.078,
+            0.13
+          ]
+        }
+      },
+      "position": [
+        -0.04605177695959482,
+        -0.075,
+        0.1
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "magazine_floor",
+      "group": "feed",
+      "role": "magazine",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.076,
+            0.078,
+            0.008
+          ]
+        }
+      },
+      "position": [
+        -0.011051776959594818,
+        -0.075,
+        0.026
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "bed_pedestal_a",
+      "group": "frame",
+      "role": "pedestal",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.03,
+            0.058,
+            0.134
+          ]
+        }
+      },
+      "position": [
+        -0.17,
+        -0.081,
+        -0.123
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "bed_pedestal_b",
+      "group": "frame",
+      "role": "pedestal",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.03,
+            0.058,
+            0.134
+          ]
+        }
+      },
+      "position": [
+        0.17,
+        -0.081,
+        -0.123
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    {
+      "name": "motor_pedestal",
+      "group": "motor",
+      "role": "mount",
+      "mesh": {
+        "recipe": "box",
+        "params": {
+          "size": [
+            0.08,
+            0.12,
+            0.132
+          ]
+        }
+      },
+      "position": [
+        -0.099,
+        0.175,
+        -0.124
+      ],
+      "rotation_euler_deg": [
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  ],
+  "nodes": [
+    {
+      "node": "motor",
+      "kind": "source",
+      "adapter": null,
+      "asset_id": null
+    },
+    {
+      "node": "gear_pair",
+      "kind": "adapter",
+      "adapter": "gear_pair",
+      "asset_id": "MECH-GPR-001"
+    },
+    {
+      "node": "carriage",
+      "kind": "adapter",
+      "adapter": "whitworth",
+      "asset_id": "MECH-WQR-001"
+    },
+    {
+      "node": "toggle",
+      "kind": "adapter",
+      "adapter": "toggle",
+      "asset_id": "MECH-TGL-001"
+    },
+    {
+      "node": "carriage_transfer",
+      "kind": "model",
+      "adapter": null,
+      "asset_id": null
+    }
+  ],
+  "summary": {
+    "mechanism_count": 3,
+    "adapter_count": 3,
+    "distinct_motion_types": [
+      "linear_translation",
+      "linkage_swing",
+      "orbit",
+      "rotation_continuous",
+      "workpiece_transfer"
+    ],
+    "animated_objects": 21,
+    "static_objects": 20,
+    "cycle_seconds": 2.5,
+    "duration_s": 9.0,
+    "cycles_completed": 3.6,
+    "verification_levels": [
+      "DERIVED"
+    ],
+    "gap_count": 15
+  },
+  "scene_profile": "reciprocating_transfer_clamp",
+  "workpiece_model": "carriage_transfer",
+  "model_nodes": [
+    {
+      "node": "carriage_transfer",
+      "inputs": {
+        "ram_x_m": "linear",
+        "clamp_closed": "state",
+        "clamp_gap_m": "length"
+      }
+    }
+  ],
+  "camera_rig": [
+    {
+      "name": "camera_main",
+      "location": [
+        -0.26,
+        -1.12,
+        0.385
+      ],
+      "target": [
+        0.12,
+        -0.02,
+        0.055
+      ],
+      "lens": 39.0,
+      "main": true
+    },
+    {
+      "name": "camera_detail",
+      "location": [
+        0.04,
+        -0.43,
+        0.17
+      ],
+      "target": [
+        0.106,
+        -0.07,
+        0.072
+      ],
+      "lens": 50.0
+    }
+  ]
+}

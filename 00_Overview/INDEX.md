@@ -1852,3 +1852,52 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 5. **周期顺序不能改**：夹紧 → 推料 → 退回 → 松开 → 分度。改顺序会出现"推头穿过工件"，且只在回读里可见。
 6. 只能声称"组合 + 相位 + 接口 + 回读"已验证；力学、结构、精度、上料、真实夹紧力未验证（GAP-036～GAP-040）。
 7. 样片 8 s / 192 帧恰好 2.67 个 3 s 周期；改时长时保持 `frames = duration × fps`，否则最后一帧会落在分度窗中间。
+
+---
+
+## 30. MechanicalSceneTransferValidation01 · 机械场景迁移与自动构建能力验证（第七阶段）
+
+第七阶段回答第六阶段留下的问题：**换一台完全不同的机器，这套框架还能不能用？** 新机器是「机械往复搬运—定位—夹紧单元」——电机（48 rpm）→ 12/36 直齿轮副（2:1 反向）→ Whitworth 急回滑座（行程 120.1 mm，慢去 1.500 s / 快回 1.000 s）→ 工件单侧推动到工作位 → 肘节夹紧（3.41 mm）→ 滑座先退回、工件由夹钳保持 → 松开卸料 → 料仓塌落，9 s / 3 个完整周期 / 216 帧逐帧回读。
+
+与第六阶段的区别不是参数而是**机构与拓扑**：日内瓦间歇分度 + 凸轮推料 + 圆台 4 工位流转，换成了 Whitworth 急回 + 直线推料 + 料仓/出 rails 流转；三种机构分别由 `MECH-GPR-001`、`MECH-WQR-001`、`MECH-TGL-001` 承担，全部经知识库能力检索选出（`positioning` 无候选 → GAP，不伪造）。
+
+### 30.1 核心结论
+
+- **迁移成立**：24 条资产重扫 fingerprint 仍为 `0e5a77360f11c49c`；`discover_assets → search_assets → plan_scene → assembly_graph → MotionRuntime → Blender → matrix_world 回读` 全链路在新机器上跑通，运行位姿与 `.blend` 最大偏差 **0.001 mm**。
+- **复用有边界**：复用的是 8 个 reusable 模块 + schema + `build_scene.py`；新写的是 1 个 Whitworth adapter（调用已有几何/运动学，不复制公式）、1 个工件模型（只消费机制通道）与 1 份场景 profile，没有第二套框架。
+- **六级扩展点向后兼容**：`register_adapter` / `register_requirements` / `register_scene_profile` / `register_workpiece_model` / profile 驱动的 timeline+synthesise+camera+validation_items+scene_gaps / `--bootstrap`；第六阶段不指定 profile 走原分支，回归 `TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1`，F 组 9/9。
+- **校验器的问题被如实记录**：`validate_plan` 的三条送料机专用相位规则在本机器标 SKIPPED（不是 PASS、也不是 FAIL），本机器的 5 条排序规则由 `timeline.phase_invariants` 数据驱动并全部 PASS。
+- **真回读而非复述**：重开 `.blend` 读 216 帧 × 20 对象，13 项检查全 PASS；夹紧期间工件位移 0.000000 mm 而滑座后退 20.62 mm，证明是夹钳在保持而不是滑座拖着走。
+
+### 30.2 入口与交付
+
+| 文件 | 用途 |
+|---|---|
+| [MIGRATION_VALIDATION_REPORT.md](../experiments/MechanicalSceneTransferValidation01/MIGRATION_VALIDATION_REPORT.md) | 迁移验证主报告（A 复用 / B 迁移性 / C 对比 / D 回读 / E 文档） |
+| [ASSET_SELECTION_REPORT.md](../experiments/MechanicalSceneTransferValidation01/ASSET_SELECTION_REPORT.md) | 检索候选、选型理由、为什么排除曲柄滑块 |
+| [VALIDATION_REPORT.md](../experiments/MechanicalSceneTransferValidation01/VALIDATION_REPORT.md) | 两类验证器区分、数字、复现命令 |
+| [KNOWN_LIMITATIONS.md](../experiments/MechanicalSceneTransferValidation01/KNOWN_LIMITATIONS.md) | 16 条未证明事项 |
+| [MECHANICAL_SCENE_MIGRATION_GUIDE.md](./MECHANICAL_SCENE_MIGRATION_GUIDE.md) | 可复制的最小迁移示例（下一台机器照此做） |
+| [blender_readback.json](../experiments/MechanicalSceneTransferValidation01/validation/blender_readback.json) | 216 帧 × 20 对象回读，13 PASS / 0 FAIL |
+| [assembly_validation.json](../experiments/MechanicalSceneTransferValidation01/validation/assembly_validation.json) | spec 5/5、plan 20/23（3 SKIPPED）、runtime 6/6 |
+| [asset_discovery_results.json](../experiments/MechanicalSceneTransferValidation01/validation/asset_discovery_results.json) | 24 资产重扫、5 功能、`workpiece_locating` 0 候选 |
+| [scene_plan.json](../experiments/MechanicalSceneTransferValidation01/validation/scene_plan.json) | 3 机构 / 6 连线 / 21 动画对象 / 20 静态 / 15 GAP |
+| [object_list.md](../experiments/MechanicalSceneTransferValidation01/validation/object_list.md) / [event_timetable.md](../experiments/MechanicalSceneTransferValidation01/validation/event_timetable.md) | 对象清单与 29 个事件时刻表 |
+| `renders/MechanicalSceneTransferValidation01_9s.mp4` / `renders/contact_sheet.png` | 1280×720 / 9 s / 24 fps 主镜头 + 画中画特写，12 帧接触表 |
+
+### 30.3 检索词
+
+- 场景迁移 / scene transfer / 跨场景泛化 / transferability / 零改码迁移
+- Whitworth 急回 / quick return / 慢去快回 / β 角 / 快回比
+- 往复搬运 / 单侧推料 / one-sided push / 定位夹紧 / 料仓塌落
+- profile 扩展点 / scene profile / phase_invariants / SKIPPED 校验
+- matrix_world readback / 逐帧回读 / 216 帧 / 3 周期
+
+### 30.4 Agent 调用说明
+
+1. 先跑 `scripts/discover_transfer_assets.py` 看候选与 GAP，再决定是否写 profile；不要在 spec 里手写机构名。
+2. 新机器若需要第六阶段没有的 adapter，写在自己实验目录的 `transfer/`，用 `register_adapter()` 注册；**调用**已有几何/运动学模块，不复制公式。
+3. 工件运动写成模型：只接机制通道，禁止接时间轴或写关键帧。
+4. 相位顺序写成 `phase_invariants` 数据，让校验器通用求值；窗口对不上的旧规则会明确 SKIPPED。
+5. 交付前必须重开 `.blend` 跑 `check_transfer_scene.py`；未回读的数字不能标 VERIFIED。
+6. 未覆盖：`GAP-040` 仍 OPEN（10+ 异构需求、冲突消解、空间机构、拓扑变化未验证）；本阶段新增 `GAP-041`（定位能力缺失）。

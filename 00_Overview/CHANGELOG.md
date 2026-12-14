@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-14（MechanicalSceneTransferValidation01 · 机械场景迁移与自动构建能力验证）
+- 变更类型：新增（第七阶段：新机器 + 框架向后兼容扩展；无领域条目状态升级，无 APPROXIMATION/UNVERIFIED 升级）
+- 涉及条目：实验资产 `MECH-SAA-001`（场景自动构建系统）的跨场景迁移验证；复用 `MECH-GPR-001`、`MECH-WQR-001`、`MECH-TGL-001`；新增 `GAP-041`，`GAP-040` 保持 OPEN
+- 知识来源：机械往复搬运—定位—夹紧单元（24 条资产重扫、3 机构 / 6 连线 / 21 动画对象、216 帧 `matrix_world` 回读、9 s 样片）
+- 变更内容：
+  - 新增 `experiments/MechanicalSceneTransferValidation01/`：检索脚本、`scene_spec.json`、规划/图/采样/校验脚本、Blender 回读脚本、A–E 测试套件、4 份报告、对象清单与事件表、`.blend`、216 主帧 + 216 特写帧、9 s MP4 与接触表。
+  - 新增 4 个场景侧文件：`transfer/whitworth_adapter.py`（调用已有 Whitworth 几何/运动学）、`carriage_model.py`（只消费机制通道的工件模型）、`transfer_profile.py`（布局/相位/对象/相机/不变量/GAP）、`bootstrap.py`（注册入口）。
+  - 共用框架增加向后兼容扩展点：`module_adapter.register_adapter`、`scene_planner.register_requirements/SceneProfile/register_scene_profile`、`motion_runtime.register_workpiece_model`、`assembly_graph` 读 `plan["model_nodes"]`、`build_scene.py --bootstrap/--blend-name` 与相机列表来自 plan；schema 允许 profile 专用约束与相机数组。
+  - `scene_validator.validate_plan`：三条送料机专用相位规则在窗口缺失时标 SKIPPED（带理由），通用相位顺序检查改为机器无关，新增由 `timeline.phase_invariants` 驱动的 5 条规则求值。
+  - `scene_planner._score`：对无 adapter 的资产扣 8 分，避免选到接不进图的减速候选；第六阶段选型不变。
+  - 新增 `00_Overview/MECHANICAL_SCENE_MIGRATION_GUIDE.md`；`INDEX.md` 追加第 30 节；`GAPS.md` 更新 GAP-040 并新增 GAP-041。
+- 验证方式：资产重扫 fingerprint `0e5a77360f11c49c` 与归档一致；三级校验 spec 5/5、plan 20/23（3 SKIPPED / 0 FAIL）、runtime 6/6；Blender 回读 216 帧 × 20 对象 13 PASS / 0 FAIL（最大位置偏差 0.001 mm）；第六阶段回归 `TOTAL 55: PASS 54 / FAIL 0 / KNOWN 1`、F 组 9/9；样片人工检视（往复、夹紧、卸料、料仓塌落可辨）
+- 适用技术版本：Blender 4.5.10 LTS（Workbench）、Python 3.13.14（媒体合成用 Python 3.11 + Pillow 12.0）、ffmpeg；不修改 main，不自动合并
+- 实际项目验证：否（教学实验；分支 `learning/scene-transfer-validation-01` 未合并 main，完成后等待审核）
+
+---
+
 ## 2026-12-14（MechanicalSceneAutoAssembly01 · 验证结果一致性修正）
 - 变更类型：修改（只改验证器与验证产物，不改机构、不改场景、不重渲染）
 - 涉及条目：`MECH-SAA-001`（场景自动构建系统）的验证链路；`GAP-036`（仍 OPEN，未关闭）

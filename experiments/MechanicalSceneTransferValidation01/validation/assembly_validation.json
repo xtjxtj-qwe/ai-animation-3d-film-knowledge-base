@@ -1,0 +1,648 @@
+{
+  "generated_by": "scripts/validate_transfer_scene.py",
+  "scene": "reciprocating_transfer_clamp_unit",
+  "profile": "reciprocating_transfer_clamp",
+  "spec_validation": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "SPEC-SCHEMA",
+        "ok": true,
+        "severity": "error",
+        "detail": "schema ok"
+      },
+      {
+        "id": "SPEC-REQ-KNOWN",
+        "ok": true,
+        "severity": "error",
+        "detail": "5 known requirement(s); unknown=[]"
+      },
+      {
+        "id": "SPEC-DURATION",
+        "ok": true,
+        "severity": "error",
+        "detail": "duration 9.0s / cycle 2.5s = 3.600 complete cycles (need >= 2)"
+      },
+      {
+        "id": "SPEC-FRAMES",
+        "ok": true,
+        "severity": "error",
+        "detail": "216 frames at 24 fps (need >= 96 for readback)"
+      },
+      {
+        "id": "SPEC-OUTPUT",
+        "ok": true,
+        "severity": "warning",
+        "detail": "output flags = {'blender': True, 'render': True, 'validation': True, 'fps': 24, 'resolution': [1280, 720]}"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "passed": 5,
+    "total": 5
+  },
+  "plan_validation": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "PLAN-KEYS",
+        "ok": true,
+        "severity": "error",
+        "detail": "all present"
+      },
+      {
+        "id": "PLAN-COVERAGE",
+        "ok": true,
+        "severity": "error",
+        "detail": "1 unsatisfied function(s), all reported in gaps"
+      },
+      {
+        "id": "PLAN-ASSETS",
+        "ok": true,
+        "severity": "error",
+        "detail": "all selected assets verified in registry"
+      },
+      {
+        "id": "PLAN-PORTS",
+        "ok": true,
+        "severity": "error",
+        "detail": "6 connections resolved"
+      },
+      {
+        "id": "PLAN-ACYCLIC",
+        "ok": true,
+        "severity": "error",
+        "detail": "topological order ['motor', 'gear_pair', 'carriage', 'toggle', 'carriage_transfer']"
+      },
+      {
+        "id": "PLAN-MECH-COUNT",
+        "ok": true,
+        "severity": "error",
+        "detail": "3 distinct mechanisms ['gear_pair', 'toggle', 'whitworth'] (need >= 3)"
+      },
+      {
+        "id": "PLAN-MOTION-TYPES",
+        "ok": true,
+        "severity": "error",
+        "detail": "motion types = ['linear_translation', 'linkage_swing', 'orbit', 'rotation_continuous', 'workpiece_transfer'] (need >= 2)"
+      },
+      {
+        "id": "PLAN-PHASE-CLAMP",
+        "ok": true,
+        "skipped": true,
+        "severity": "skipped",
+        "detail": "no push window: this scene has no pusher, so the clamp-vs-push rule cannot be measured (ordering comes from timeline.phase_invariants)"
+      },
+      {
+        "id": "PLAN-PHASE-INDEX-FREE",
+        "ok": true,
+        "skipped": true,
+        "severity": "skipped",
+        "detail": "no index window: this scene has no indexing table"
+      },
+      {
+        "id": "PLAN-PHASE-PUSH",
+        "ok": true,
+        "skipped": true,
+        "severity": "skipped",
+        "detail": "no push / index window pair: this scene does not sequence a pusher against an indexing table"
+      },
+      {
+        "id": "PLAN-PHASE-ORDER",
+        "ok": true,
+        "severity": "error",
+        "detail": "phase order = ['transfer', 'locate', 'clamp_close', 'return', 'clamp_hold', 'clamp_open', 'release', 'idle'] (chronological, unique, inside [0, 1])"
+      },
+      {
+        "id": "PHASE-INV-PARKED-BEFORE-REVERSE",
+        "ok": true,
+        "severity": "error",
+        "detail": "transfer ends at 0.5500, forward_fraction = 0.5970 - 块在曲柄滑块换向前已到工作位（否则夹钳会夹到运动中的工件）"
+      },
+      {
+        "id": "PHASE-INV-CLAMP-AFTER-TRANSFER",
+        "ok": true,
+        "severity": "error",
+        "detail": "clamp_close ends at 0.6200, clamp_hold starts at 0.6200 - 夹紧闭合必须在保持窗口开始前完成"
+      },
+      {
+        "id": "PHASE-INV-LOCATE-BEFORE-HOLD",
+        "ok": true,
+        "severity": "error",
+        "detail": "locate ends at 0.6200, clamp_hold starts at 0.6200 - 定位必须在保持窗口开始前完成"
+      },
+      {
+        "id": "PHASE-INV-HOLD-BEFORE-OPEN",
+        "ok": true,
+        "severity": "error",
+        "detail": "clamp_hold ends at 0.7000, clamp_open starts at 0.7000 - 保持结束后才允许松开"
+      },
+      {
+        "id": "PHASE-INV-RELEASE-AFTER-OPEN",
+        "ok": true,
+        "severity": "error",
+        "detail": "clamp_open ends at 0.7600, release starts at 0.7600 - 夹钳完全张开后才允许卸料"
+      },
+      {
+        "id": "PLAN-CYCLES",
+        "ok": true,
+        "severity": "error",
+        "detail": "3 complete cycles in 9.0s"
+      },
+      {
+        "id": "PLAN-OBJECT-NAMES",
+        "ok": true,
+        "severity": "error",
+        "detail": "21 objects, duplicates=[]"
+      },
+      {
+        "id": "PLAN-OBJECT-STYLE",
+        "ok": true,
+        "severity": "warning",
+        "detail": "all names lower_snake_case"
+      },
+      {
+        "id": "PLAN-OBJECT-BINDING",
+        "ok": true,
+        "severity": "error",
+        "detail": "21 animated objects bound to mechanism nodes"
+      },
+      {
+        "id": "PLAN-NO-CAMERA-MOTION",
+        "ok": true,
+        "severity": "error",
+        "detail": "camera is not part of the mechanism graph"
+      },
+      {
+        "id": "PLAN-COORD",
+        "ok": true,
+        "severity": "error",
+        "detail": "coordinate system = XZ, m, rad, axis Y"
+      },
+      {
+        "id": "PLAN-GAPS",
+        "ok": true,
+        "severity": "error",
+        "detail": "15 known limitation(s) recorded"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "passed": 20,
+    "total": 23,
+    "skipped": [
+      {
+        "id": "PLAN-PHASE-CLAMP",
+        "ok": true,
+        "skipped": true,
+        "severity": "skipped",
+        "detail": "no push window: this scene has no pusher, so the clamp-vs-push rule cannot be measured (ordering comes from timeline.phase_invariants)"
+      },
+      {
+        "id": "PLAN-PHASE-INDEX-FREE",
+        "ok": true,
+        "skipped": true,
+        "severity": "skipped",
+        "detail": "no index window: this scene has no indexing table"
+      },
+      {
+        "id": "PLAN-PHASE-PUSH",
+        "ok": true,
+        "skipped": true,
+        "severity": "skipped",
+        "detail": "no push / index window pair: this scene does not sequence a pusher against an indexing table"
+      }
+    ],
+    "skipped_count": 3
+  },
+  "runtime_validation": {
+    "ok": true,
+    "checks": [
+      {
+        "id": "RUN-OBJECTS",
+        "ok": true,
+        "severity": "error",
+        "detail": "21 animated objects present in state dict"
+      },
+      {
+        "id": "RUN-NOT-STATIC",
+        "ok": true,
+        "severity": "error",
+        "detail": "all 21 animated objects move"
+      },
+      {
+        "id": "RUN-CLAMP-GAP",
+        "ok": true,
+        "severity": "error",
+        "detail": "clamp gap range [0.100, 3.507] mm"
+      },
+      {
+        "id": "RUN-CLAMP-STROKE",
+        "ok": true,
+        "severity": "warning",
+        "detail": "clamp stroke 3.407 mm"
+      },
+      {
+        "id": "RUN-GEAR-DIRECTION",
+        "ok": true,
+        "severity": "error",
+        "detail": "driver 2592.0 deg, driven -1296.0 deg (opposite senses)"
+      },
+      {
+        "id": "RUN-GEAR-RATIO",
+        "ok": true,
+        "severity": "error",
+        "detail": "|driven/driver| = 0.5000"
+      }
+    ],
+    "errors": [],
+    "warnings": [],
+    "passed": 6,
+    "total": 6
+  },
+  "graph": {
+    "order": [
+      "motor",
+      "gear_pair",
+      "carriage",
+      "toggle",
+      "carriage_transfer"
+    ],
+    "nodes": [
+      {
+        "name": "motor",
+        "kind": "source",
+        "adapter": null,
+        "inputs": {},
+        "outputs": {
+          "shaft_angle_rad": "rotation",
+          "shaft_omega_rad_s": "rotation",
+          "revs": "ratio"
+        }
+      },
+      {
+        "name": "gear_pair",
+        "kind": "adapter",
+        "adapter": "gear_pair",
+        "inputs": {
+          "driver_angle_rad": "rotation"
+        },
+        "outputs": {
+          "driver_angle_rad": "rotation",
+          "driven_angle_rad": "rotation",
+          "ratio_abs": "ratio",
+          "center_distance_m": "length"
+        }
+      },
+      {
+        "name": "carriage",
+        "kind": "adapter",
+        "adapter": "whitworth",
+        "inputs": {
+          "crank_angle_rad": "rotation"
+        },
+        "outputs": {
+          "crank_angle_rad": "rotation",
+          "lever_angle_rad": "rotation",
+          "lever_end": "point2d",
+          "slider_point": "point2d",
+          "ram_x_m": "linear",
+          "phase": "state",
+          "return_ratio": "ratio"
+        }
+      },
+      {
+        "name": "toggle",
+        "kind": "adapter",
+        "adapter": "toggle",
+        "inputs": {
+          "cam_angle_rad": "rotation"
+        },
+        "outputs": {
+          "phi_rad": "rotation",
+          "joint": "point2d",
+          "pin": "point2d",
+          "pad": "point2d",
+          "fixed_pivot": "point2d",
+          "pad_z_m": "linear",
+          "gap_m": "length",
+          "mechanical_gain": "ratio",
+          "locked": "state",
+          "closed": "state",
+          "cam_lift": "ratio",
+          "cam_phase": "state"
+        }
+      },
+      {
+        "name": "carriage_transfer",
+        "kind": "model",
+        "adapter": null,
+        "inputs": {
+          "ram_x_m": "linear",
+          "clamp_closed": "state",
+          "clamp_gap_m": "length"
+        },
+        "outputs": {
+          "objects": "model"
+        }
+      }
+    ],
+    "edges": [
+      {
+        "src": "motor",
+        "src_ch": "shaft_angle_rad",
+        "dst": "gear_pair",
+        "dst_ch": "driver_angle_rad",
+        "kind": "rotation",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "gear_pair",
+        "src_ch": "driven_angle_rad",
+        "dst": "carriage",
+        "dst_ch": "crank_angle_rad",
+        "kind": "rotation",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "gear_pair",
+        "src_ch": "driven_angle_rad",
+        "dst": "toggle",
+        "dst_ch": "cam_angle_rad",
+        "kind": "rotation",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "carriage",
+        "src_ch": "ram_x_m",
+        "dst": "carriage_transfer",
+        "dst_ch": "ram_x_m",
+        "kind": "linear",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "toggle",
+        "src_ch": "closed",
+        "dst": "carriage_transfer",
+        "dst_ch": "clamp_closed",
+        "kind": "state",
+        "gain": 1.0,
+        "offset": 0.0
+      },
+      {
+        "src": "toggle",
+        "src_ch": "gap_m",
+        "dst": "carriage_transfer",
+        "dst_ch": "clamp_gap_m",
+        "kind": "length",
+        "gain": 1.0,
+        "offset": 0.0
+      }
+    ],
+    "issues": []
+  },
+  "controller": {
+    "transport": {
+      "state": "FINISHED",
+      "time_s": 9.0,
+      "frame": 216,
+      "cycle": 3,
+      "cycle_fraction": 0.6,
+      "duration_s": 9.0,
+      "fps": 24,
+      "events_seen": 29
+    },
+    "scene": {
+      "objects": [
+        "motor_shaft",
+        "driver_gear",
+        "driven_gear",
+        "reduced_shaft",
+        "wq_crank_disc",
+        "wq_crank_pin",
+        "wq_lever",
+        "wq_link",
+        "wq_slider_pin",
+        "carriage_body",
+        "carriage_head",
+        "clamp_cam",
+        "clamp_pad",
+        "clamp_link_in",
+        "clamp_link_out",
+        "clamp_pin",
+        "clamp_yoke",
+        "workpiece_0",
+        "workpiece_1",
+        "workpiece_2",
+        "workpiece_3"
+      ],
+      "static_objects": 20,
+      "cycle_seconds": 2.5,
+      "duration_s": 9.0,
+      "events": 29
+    }
+  },
+  "workpiece_model": "carriage_transfer",
+  "runtime": {
+    "fps": 24,
+    "duration_s": 9.0,
+    "frames": 216,
+    "cycle_seconds": 2.5,
+    "objects": [
+      "carriage_body",
+      "carriage_head",
+      "clamp_cam",
+      "clamp_link_in",
+      "clamp_link_out",
+      "clamp_pad",
+      "clamp_pin",
+      "clamp_yoke",
+      "driven_gear",
+      "driver_gear",
+      "motor_shaft",
+      "reduced_shaft",
+      "workpiece_0",
+      "workpiece_1",
+      "workpiece_2",
+      "workpiece_3",
+      "wq_crank_disc",
+      "wq_crank_pin",
+      "wq_lever",
+      "wq_link",
+      "wq_slider_pin"
+    ],
+    "graph": {
+      "order": [
+        "motor",
+        "gear_pair",
+        "carriage",
+        "toggle",
+        "carriage_transfer"
+      ],
+      "nodes": [
+        {
+          "name": "motor",
+          "kind": "source",
+          "adapter": null,
+          "inputs": {},
+          "outputs": {
+            "shaft_angle_rad": "rotation",
+            "shaft_omega_rad_s": "rotation",
+            "revs": "ratio"
+          }
+        },
+        {
+          "name": "gear_pair",
+          "kind": "adapter",
+          "adapter": "gear_pair",
+          "inputs": {
+            "driver_angle_rad": "rotation"
+          },
+          "outputs": {
+            "driver_angle_rad": "rotation",
+            "driven_angle_rad": "rotation",
+            "ratio_abs": "ratio",
+            "center_distance_m": "length"
+          }
+        },
+        {
+          "name": "carriage",
+          "kind": "adapter",
+          "adapter": "whitworth",
+          "inputs": {
+            "crank_angle_rad": "rotation"
+          },
+          "outputs": {
+            "crank_angle_rad": "rotation",
+            "lever_angle_rad": "rotation",
+            "lever_end": "point2d",
+            "slider_point": "point2d",
+            "ram_x_m": "linear",
+            "phase": "state",
+            "return_ratio": "ratio"
+          }
+        },
+        {
+          "name": "toggle",
+          "kind": "adapter",
+          "adapter": "toggle",
+          "inputs": {
+            "cam_angle_rad": "rotation"
+          },
+          "outputs": {
+            "phi_rad": "rotation",
+            "joint": "point2d",
+            "pin": "point2d",
+            "pad": "point2d",
+            "fixed_pivot": "point2d",
+            "pad_z_m": "linear",
+            "gap_m": "length",
+            "mechanical_gain": "ratio",
+            "locked": "state",
+            "closed": "state",
+            "cam_lift": "ratio",
+            "cam_phase": "state"
+          }
+        },
+        {
+          "name": "carriage_transfer",
+          "kind": "model",
+          "adapter": null,
+          "inputs": {
+            "ram_x_m": "linear",
+            "clamp_closed": "state",
+            "clamp_gap_m": "length"
+          },
+          "outputs": {
+            "objects": "model"
+          }
+        }
+      ],
+      "edges": [
+        {
+          "src": "motor",
+          "src_ch": "shaft_angle_rad",
+          "dst": "gear_pair",
+          "dst_ch": "driver_angle_rad",
+          "kind": "rotation",
+          "gain": 1.0,
+          "offset": 0.0
+        },
+        {
+          "src": "gear_pair",
+          "src_ch": "driven_angle_rad",
+          "dst": "carriage",
+          "dst_ch": "crank_angle_rad",
+          "kind": "rotation",
+          "gain": 1.0,
+          "offset": 0.0
+        },
+        {
+          "src": "gear_pair",
+          "src_ch": "driven_angle_rad",
+          "dst": "toggle",
+          "dst_ch": "cam_angle_rad",
+          "kind": "rotation",
+          "gain": 1.0,
+          "offset": 0.0
+        },
+        {
+          "src": "carriage",
+          "src_ch": "ram_x_m",
+          "dst": "carriage_transfer",
+          "dst_ch": "ram_x_m",
+          "kind": "linear",
+          "gain": 1.0,
+          "offset": 0.0
+        },
+        {
+          "src": "toggle",
+          "src_ch": "closed",
+          "dst": "carriage_transfer",
+          "dst_ch": "clamp_closed",
+          "kind": "state",
+          "gain": 1.0,
+          "offset": 0.0
+        },
+        {
+          "src": "toggle",
+          "src_ch": "gap_m",
+          "dst": "carriage_transfer",
+          "dst_ch": "clamp_gap_m",
+          "kind": "length",
+          "gain": 1.0,
+          "offset": 0.0
+        }
+      ],
+      "issues": []
+    },
+    "workpieces": {
+      "model": "carriage_transfer",
+      "work_x_m": 0.1067130112285029,
+      "pick_x_m": -0.011051776959594818,
+      "head_offset_m": 0.035,
+      "travel_m": 0.117765,
+      "workpieces": 4,
+      "release_fraction": 0.76,
+      "drop_x_m": 0.4,
+      "exit_speed_m_s": 0.3,
+      "fall_speed_m_s": 0.5,
+      "note": "工件位置只由 ram_x_m 的一侧推动约束推出：block_x = min(head_x + b/2, work_x)；滑座后退不会把工件拉回；卸料时刻取自 phase_plan 的 clamp_open 结束点"
+    }
+  },
+  "framework_modules": {
+    "asset_registry": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalSceneAutoAssembly01\\reusable\\asset_registry.py",
+    "asset_discovery": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalSceneAutoAssembly01\\reusable\\asset_discovery.py",
+    "scene_planner": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalSceneAutoAssembly01\\reusable\\scene_planner.py",
+    "module_adapter": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalSceneAutoAssembly01\\reusable\\module_adapter.py",
+    "assembly_graph": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalSceneAutoAssembly01\\reusable\\assembly_graph.py",
+    "motion_runtime": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalSceneAutoAssembly01\\reusable\\motion_runtime.py",
+    "coordinate_system": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalSceneAutoAssembly01\\reusable\\coordinate_system.py",
+    "scene_controller": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalSceneAutoAssembly01\\reusable\\scene_controller.py"
+  },
+  "note": "三个校验器均来自第六阶段 reusable/scene_validator.py，本阶段未修改；transfer 专用断言在 validation/run_transfer_tests.py 与 scripts/check_transfer_scene.py，不在此文件中重复"
+}

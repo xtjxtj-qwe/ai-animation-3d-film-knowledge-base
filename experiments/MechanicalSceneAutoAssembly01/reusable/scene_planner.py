@@ -247,6 +247,13 @@ class SceneProfile:
         """Cameras for the builder.  Empty list = let the builder use its own."""
         return []
 
+    def validation_items(self, selections, timeline, layout) -> list:
+        return _validation_items(selections, timeline, layout)
+
+    def scene_gaps(self, spec) -> list:
+        """Extra scene-level gaps the machine knows about but the framework cannot."""
+        return []
+
 
 SCENE_PROFILES: dict = {}
 
@@ -402,6 +409,12 @@ def _score(asset, slot: FunctionSlot, spec: dict, selected_ids: Sequence[str]) -
         score += 25.0
     if asset.category == "assembly":
         score -= 10.0  # prefer a single mechanism over a whole pre-built assembly
+    if not asset.adapter:
+        # no adapter in the registry = the asset cannot be plugged into the graph
+        # without new glue; prefer a candidate that already speaks the interface.
+        # (the scene profile may still supply one for a mechanism the library has
+        #  no alternative for - see MECH-WQR-001 in stage 07)
+        score -= 8.0
     return score
 
 
@@ -545,7 +558,10 @@ def plan_scene(spec: dict, registry: Registry | None = None) -> dict:
     # --- requirements coverage / gaps -----------------------------------
     coverage = _coverage(functions, selections, unmapped)
     gaps = _gaps(selections, coverage, registry, spec)
-    validation_items = _validation_items(selections, timeline, layout)
+    if profile is not None:
+        gaps.extend(profile.scene_gaps(spec))
+    validation_items = (profile.validation_items if profile else _validation_items)(
+        selections, timeline, layout)
 
     expected_motion = _expected_motion(objects, selections, timeline)
 
@@ -1230,7 +1246,9 @@ def _expected_motion(objects, selections, timeline) -> list:
             "object": obj["name"],
             "motion_type": obj["motion_type"],
             "channel": binding.get("channel") or binding.get("from") or binding.get("type"),
-            "per_cycle": _motion_expectation(obj, selections, timeline),
+            # a scene may declare the expectation itself; the stage-06 table below
+            # is name-based and only knows the feeding machine
+            "per_cycle": obj.get("per_cycle") or _motion_expectation(obj, selections, timeline),
         })
     return out
 

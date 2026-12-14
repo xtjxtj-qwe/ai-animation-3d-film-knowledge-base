@@ -1,0 +1,228 @@
+{
+  "stage": "MechanicalSceneTransferValidation01",
+  "task": "asset retrieval through the knowledge base, not by hand",
+  "spec": "experiments/MechanicalSceneTransferValidation01/scenes/reciprocating_transfer_clamp_unit.json",
+  "registry": {
+    "archive_path": "experiments/MechanicalSceneAutoAssembly01/reusable/asset_registry.json",
+    "archive_fingerprint": "0e5a77360f11c49c",
+    "rescanned_fingerprint": "0e5a77360f11c49c",
+    "rescanned_asset_count": 24,
+    "reproduced_archive": true,
+    "validation_ok": true,
+    "validation_problems": 0
+  },
+  "capability_vocabulary": [
+    "clamping",
+    "continuous_motor_input",
+    "intermittent_indexing",
+    "linear_pushing",
+    "reciprocating_transfer",
+    "speed_reduction",
+    "workpiece_locating"
+  ],
+  "requirements": [
+    {
+      "function_id": "F1",
+      "requirement": "continuous_motor_input",
+      "capability": "rotation_source",
+      "query": null,
+      "builtin": "motor",
+      "candidates": [],
+      "note": "场景内置运动源（电机），不查知识库",
+      "selected": {
+        "asset_id": null,
+        "node": "motor",
+        "adapter": null,
+        "verification_level": "DERIVED",
+        "reason": "场景内置运动源（电机），不属于知识库资产"
+      },
+      "rejected": []
+    },
+    {
+      "function_id": "F2",
+      "requirement": "speed_reduction",
+      "capability": "rotation_reduction",
+      "query": "减速 齿轮 reduction gear",
+      "candidates": [
+        {
+          "asset_id": "MECH-BLT-001",
+          "name": "带传动",
+          "verification_level": "DERIVED",
+          "role": "reducer",
+          "adapter": null,
+          "executable": true,
+          "capabilities": [
+            "fixed_ratio_belt",
+            "rotation_reduction"
+          ]
+        },
+        {
+          "asset_id": "MECH-BVL-001",
+          "name": "直齿锥齿轮",
+          "verification_level": "DERIVED",
+          "role": "angle_transmission",
+          "adapter": null,
+          "executable": true,
+          "capabilities": [
+            "angle_transmission",
+            "rotation_reduction"
+          ]
+        },
+        {
+          "asset_id": "MECH-CHN-001",
+          "name": "链传动",
+          "verification_level": "DERIVED",
+          "role": "reducer",
+          "adapter": null,
+          "executable": true,
+          "capabilities": [
+            "fixed_ratio_chain",
+            "rotation_reduction"
+          ]
+        },
+        {
+          "asset_id": "MECH-GPR-001",
+          "name": "外啮合直齿轮副",
+          "verification_level": "DERIVED",
+          "role": "reducer",
+          "adapter": "gear_pair",
+          "executable": true,
+          "capabilities": [
+            "rotation_reduction",
+            "rotation_reversal"
+          ]
+        },
+        {
+          "asset_id": "MECH-PLG-001",
+          "name": "简单行星齿轮排",
+          "verification_level": "DERIVED",
+          "role": "reducer",
+          "adapter": null,
+          "executable": true,
+          "capabilities": [
+            "rotation_reduction"
+          ]
+        },
+        {
+          "asset_id": "MECH-WRM-001",
+          "name": "蜗轮蜗杆",
+          "verification_level": "DERIVED",
+          "role": "reducer",
+          "adapter": null,
+          "executable": true,
+          "capabilities": [
+            "rotation_reduction",
+            "self_locking"
+          ]
+        }
+      ],
+      "textual_matches": [],
+      "candidate_count": 6,
+      "selected": {
+        "asset_id": "MECH-BLT-001",
+        "node": "gear_pair",
+        "adapter": null,
+        "verification_level": "DERIVED",
+        "reason": "带传动 声明 rotation_reduction，端口 rotation->rotation 匹配，证据等级 DERIVED；候选 6 个，评分 60"
+      },
+      "rejected": []
+    },
+    {
+      "function_id": "F3",
+      "requirement": "reciprocating_transfer",
+      "capability": "quick_return",
+      "query": "往复 急回 quick return reciprocating",
+      "candidates": [
+        {
+          "asset_id": "MECH-WQR-001",
+          "name": "Whitworth 急回机构",
+          "verification_level": "DERIVED",
+          "role": "pusher_alt",
+          "adapter": null,
+          "executable": true,
+          "capabilities": [
+            "quick_return",
+            "rotation_to_translation"
+          ]
+        }
+      ],
+      "textual_matches": [],
+      "candidate_count": 1,
+      "selected": {
+        "asset_id": "MECH-WQR-001",
+        "node": "carriage",
+        "adapter": "whitworth",
+        "verification_level": "DERIVED",
+        "reason": "Whitworth 急回机构 声明 quick_return，端口 rotation->linear 匹配，证据等级 DERIVED；候选 1 个，评分 77；本阶段为它补了 whitworth adapter（原 adapter 为 null）"
+      },
+      "rejected": []
+    },
+    {
+      "function_id": "F4",
+      "requirement": "clamping",
+      "capability": "clamping",
+      "query": "夹紧 肘节 clamp toggle",
+      "candidates": [
+        {
+          "asset_id": "MECH-TGL-001",
+          "name": "肘节夹紧机构",
+          "verification_level": "DERIVED",
+          "role": "clamp",
+          "adapter": "toggle",
+          "executable": true,
+          "capabilities": [
+            "clamping",
+            "clamping_lock"
+          ]
+        }
+      ],
+      "textual_matches": [],
+      "candidate_count": 1,
+      "selected": {
+        "asset_id": "MECH-TGL-001",
+        "node": "toggle",
+        "adapter": "toggle",
+        "verification_level": "DERIVED",
+        "reason": "肘节夹紧机构 声明 clamping，端口 rotation->linear 匹配，证据等级 DERIVED；候选 1 个，评分 85"
+      },
+      "rejected": []
+    },
+    {
+      "function_id": "F5",
+      "requirement": "workpiece_locating",
+      "capability": "positioning",
+      "query": "定位 夹具 locating fixture",
+      "candidates": [],
+      "textual_matches": [],
+      "candidate_count": 0,
+      "selected": null,
+      "rejected": []
+    }
+  ],
+  "unmapped_requirements": [],
+  "requirement_gaps": [
+    {
+      "kind": "UNMET_REQUIREMENT",
+      "detail": "workpiece_locating",
+      "reason": "no capable asset passed the filters",
+      "severity": "P1"
+    }
+  ],
+  "summary": {
+    "requirement_count": 5,
+    "satisfied": 4,
+    "unsatisfied": 1,
+    "mechanism_count": 3,
+    "distinct_motion_types": [
+      "linear_translation",
+      "linkage_swing",
+      "orbit",
+      "rotation_continuous",
+      "workpiece_transfer"
+    ],
+    "verification_levels": [
+      "DERIVED"
+    ]
+  },
+  "note": "候选集由 registry 的 capabilities 决定；查询字符串只用于人工核对，不参与选型。选型逻辑在 scene_planner.select_for_function。"
+}

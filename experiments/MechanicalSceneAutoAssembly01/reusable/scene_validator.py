@@ -46,10 +46,23 @@ def _check(cid: str, ok: bool, detail: str, severity: str = "error") -> dict:
     return {"id": cid, "ok": bool(ok), "severity": severity, "detail": detail}
 
 
+def _skip(cid: str, detail: str) -> dict:
+    """A check whose *vocabulary* this machine does not have.
+
+    Not a pass and not a failure: the rule it implements is written in terms of
+    phase windows the scene does not contain, so it cannot be measured here.  It
+    stays in the result with ``skipped: true`` and a reason, so a reader sees
+    that coverage was lost and where - the machine's own ordering rules are
+    expected to come from ``timeline.phase_invariants`` instead.
+    """
+    return {"id": cid, "ok": True, "skipped": True, "severity": "skipped", "detail": detail}
+
+
 def _result(checks: list) -> dict:
     errors = [c for c in checks if not c["ok"] and c["severity"] == "error"]
     warnings = [c for c in checks if not c["ok"] and c["severity"] == "warning"]
-    return {
+    skipped = [c for c in checks if c.get("skipped")]
+    result = {
         "ok": not errors,
         "checks": checks,
         "errors": errors,
@@ -57,6 +70,11 @@ def _result(checks: list) -> dict:
         "passed": sum(1 for c in checks if c["ok"]),
         "total": len(checks),
     }
+    if skipped:  # only added when it happens, so stage-06 output is unchanged
+        result["skipped"] = skipped
+        result["skipped_count"] = len(skipped)
+        result["passed"] = sum(1 for c in checks if c["ok"] and not c.get("skipped"))
+    return result
 
 
 # ---------------------------------------------------------------------------
@@ -170,6 +188,13 @@ def validate_plan(plan: dict, registry=None) -> dict:
                          f"motion types = {motion_types} (need >= 2)"))
 
     # --- phase plan consistency ------------------------------------------
+    # The three rules below are written in the vocabulary of the stage-06 feeding
+    # machine (push / retract / index).  A different machine has no pusher and no
+    # indexing table, so those windows are absent and the rules cannot be
+    # measured - they are reported as SKIPPED with the reason instead of being
+    # reported as failures (a false alarm) or silently dropped (a hidden gap).
+    # Whatever ordering a machine *does* have is declared by its scene profile in
+    # ``timeline.phase_invariants`` and evaluated generically further down.
     timeline = plan.get("timeline", {})
     windows = {w["name"]: (w["start_fraction"], w["end_fraction"]) for w in timeline.get("phase_windows", [])}
     index_w = windows.get("index")
@@ -179,12 +204,17 @@ def validate_plan(plan: dict, registry=None) -> dict:
 
     # the clamp must be closed before the pusher moves and must release only after
     # the push finished; it must also be open while the table indexes
-    ok_clamp = bool(clamp_close and clamp_open and push_w
-                    and clamp_close[1] <= push_w[0] + 1e-9
-                    and push_w[1] <= clamp_open[1] + 1e-9)
-    checks.append(_check("PLAN-PHASE-CLAMP", ok_clamp,
-                         f"clamp closed {clamp_close} covers push {push_w}, opens {clamp_open}"
-                         if ok_clamp else f"clamp {clamp_close}->{clamp_open} does not cover push {push_w}"))
+    if push_w is not None:
+        ok_clamp = bool(clamp_close and clamp_open
+                        and clamp_close[1] <= push_w[0] + 1e-9
+                        and push_w[1] <= clamp_open[1] + 1e-9)
+        checks.append(_check("PLAN-PHASE-CLAMP", ok_clamp,
+                             f"clamp closed {clamp_close} covers push {push_w}, opens {clamp_open}"
+                             if ok_clamp else f"clamp {clamp_close}->{clamp_open} does not cover push {push_w}"))
+    else:
+        checks.append(_skip("PLAN-PHASE-CLAMP",
+                            "no push window: this scene has no pusher, so the clamp-vs-push rule "
+                            "cannot be measured (ordering comes from timeline.phase_invariants)"))
 
     # indexing must happen with the clamp open, otherwise a fixed clamp would drag
     # the block out of its pocket
@@ -195,7 +225,8 @@ def validate_plan(plan: dict, registry=None) -> dict:
                              if not overlap else f"index {index_w} overlaps the clamp-closed window "
                                                  f"[{clamp_close[0]}, {clamp_open[1]}]"))
     else:
-        checks.append(_check("PLAN-PHASE-INDEX-FREE", False, "index / clamp windows missing"))
+        checks.append(_skip("PLAN-PHASE-INDEX-FREE",
+                            "no index window: this scene has no indexing table"))
 
     # the pusher and the indexing table must never move at the same time: the block
     # clamped at the station is pushed out first, only then does the table index.
@@ -205,14 +236,35 @@ def validate_plan(plan: dict, registry=None) -> dict:
         detail = (f"push {push_w} runs {'before' if push_w[1] <= index_w[0] + 1e-9 else 'after'} "
                   f"index {index_w}, no overlap" if ok_push else
                   f"push {push_w} overlaps indexing {index_w}")
+        checks.append(_check("PLAN-PHASE-PUSH", ok_push, detail))
     else:
-        ok_push, detail = False, "push / index windows missing"
-    checks.append(_check("PLAN-PHASE-PUSH", ok_push, detail))
+        checks.append(_skip("PLAN-PHASE-PUSH",
+                            "no push / index window pair: this scene does not sequence a pusher "
+                            "against an indexing table"))
 
-    ordered = [w["name"] for w in timeline.get("phase_windows", [])]
-    expected = ["entry", "clamp_close", "push", "retract", "clamp_open", "index", "release", "idle"]
-    seq_ok = [n for n in ordered] == [n for n in expected if n in ordered]
-    checks.append(_check("PLAN-PHASE-ORDER", seq_ok, f"phase order = {ordered}"))
+    # machine-agnostic: the windows must be unique, inside the cycle and listed in
+    # chronological order.  This is what the stage-06 rule actually detected - its
+    # expected list is chronological, so any reordering failed it - without
+    # pinning the phase names.
+    window_list = timeline.get("phase_windows", [])
+    ordered = [w["name"] for w in window_list]
+    dupes = sorted({n for n in ordered if ordered.count(n) > 1})
+    starts = [w["start_fraction"] for w in window_list]
+    chronological = all(b >= a - 1e-9 for a, b in zip(starts, starts[1:]))
+    bounded = all(0.0 <= w["start_fraction"] < w["end_fraction"] <= 1.0 for w in window_list)
+    checks.append(_check("PLAN-PHASE-ORDER", chronological and bounded and not dupes,
+                         f"phase order = {ordered} (chronological, unique, inside [0, 1])"
+                         if chronological and bounded and not dupes else
+                         f"phase order = {ordered}, chronological={chronological}, "
+                         f"inside_cycle={bounded}, duplicates={dupes}"))
+
+    # --- profile-declared ordering invariants ----------------------------
+    # A new machine states its own ordering rules as data; the validator only
+    # knows how to evaluate them.  No invariant, no extra check - so a plan
+    # without them is validated exactly as before.
+    for inv in timeline.get("phase_invariants") or []:
+        ok, detail = _eval_invariant(inv, windows, timeline)
+        checks.append(_check(inv.get("id", "PHASE-INVARIANT"), ok, detail))
 
     cycles_complete = int(timeline.get("duration_s", 0) // timeline.get("cycle_seconds", 1))
     checks.append(_check("PLAN-CYCLES", cycles_complete >= 2,
@@ -269,6 +321,47 @@ def validate_plan(plan: dict, registry=None) -> dict:
                          f"{len(plan.get('gaps', []))} known limitation(s) recorded"))
 
     return _result(checks)
+
+
+def _eval_invariant(inv: dict, windows: dict, timeline: dict) -> tuple:
+    """Evaluate one ``timeline.phase_invariants`` entry.
+
+    Two kinds are enough to state any ordering this framework has needed so far:
+
+        {"kind": "window_ends_before", "a": "clamp_close", "b": "clamp_hold"}
+            window a must be finished when window b starts
+        {"kind": "window_ends_before_fraction", "window": "transfer",
+         "fraction": "forward_fraction"}
+            window must be finished before a cycle fraction the mechanism
+            publishes (e.g. the point where the ram reverses)
+
+    An unknown kind is a failure, not a pass: a validator that cannot evaluate a
+    rule must not claim the rule holds.
+    """
+    kind = inv.get("kind")
+    note = inv.get("detail")
+
+    def _wrap(ok: bool, measured: str) -> tuple:
+        return ok, measured + (f" - {note}" if note else "")
+
+    if kind == "window_ends_before":
+        a, b = windows.get(inv.get("a")), windows.get(inv.get("b"))
+        if a is None or b is None:
+            return False, f"missing window(s): {inv.get('a')}={a}, {inv.get('b')}={b}"
+        ok = a[1] <= b[0] + 1e-9
+        return _wrap(ok, f"{inv['a']} ends at {a[1]:.4f}, {inv['b']} starts at {b[0]:.4f}")
+
+    if kind == "window_ends_before_fraction":
+        window = windows.get(inv.get("window"))
+        fraction = timeline.get(inv.get("fraction"))
+        if window is None or fraction is None:
+            return False, f"missing window/fraction: {inv.get('window')}={window}, " \
+                          f"{inv.get('fraction')}={fraction}"
+        ok = window[1] <= float(fraction) + 1e-9
+        return _wrap(ok, f"{inv['window']} ends at {window[1]:.4f}, "
+                         f"{inv['fraction']} = {float(fraction):.4f}")
+
+    return False, f"unknown invariant kind {kind!r}"
 
 
 def _channel_prefixes(selection: dict) -> set:

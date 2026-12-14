@@ -106,21 +106,23 @@ class AssemblyGraph:
                 order=len(self.nodes),
             )
 
-        if any(item.get("node") == "workpiece_flow" for item in self.plan.get("nodes", [])):
-            # the model node and its inputs are declared by the plan: a different
-            # machine feeds its workpiece model with different channels
-            declared = self.plan.get("model_nodes") or [{
+        # the model node and its inputs are declared by the plan: a different
+        # machine feeds its workpiece model with different channels
+        model_items = self.plan.get("model_nodes")
+        if not model_items and any(item.get("node") == "workpiece_flow"
+                                  for item in self.plan.get("nodes", [])):
+            model_items = [{
                 "node": "workpiece_flow",
                 "inputs": {"table_angle_rad": "rotation_intermittent", "clamp_locked": "state",
                            "pusher_lift_m": "linear"},
             }]
-            for item in declared:
-                self.nodes[item["node"]] = Node(
-                    name=item["node"], kind="model",
-                    inputs=dict(item.get("inputs") or {}),
-                    outputs={"objects": "model"},
-                    order=len(self.nodes),
-                )
+        for item in model_items or []:
+            self.nodes[item["node"]] = Node(
+                name=item["node"], kind="model",
+                inputs=dict(item.get("inputs") or {}),
+                outputs={"objects": "model"},
+                order=len(self.nodes),
+            )
 
         for connection in self.plan["connections"]:
             src_node, src_ch = connection["from"].split(".", 1)
