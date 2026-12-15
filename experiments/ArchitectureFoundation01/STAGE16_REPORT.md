@@ -5,7 +5,7 @@
 | 阶段 | 第十六阶段（Stage 16） |
 | 分支 | `learning/architecture-foundation-01` |
 | 基线提交 | `6bec4354d85ea577e9309fc847f391c3642ba861`（Stage 15 正式归档，与 `origin/learning/mechanical-multi-mechanism-physics-01` 同步） |
-| 本阶段提交 | `82f2a6b`（代码 + 三份总纲）、`3972870`（图纸/渲染/校验产物）、文档提交见末尾 |
+| 本阶段提交 | `82f2a6b`（代码 + 三份总纲）、`3972870`（图纸/渲染/校验产物）、`b2e6fb3`（知识文档/阶段报告/INDEX/CHANGELOG/GAPS） |
 | main | 未改动（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`） |
 | 日期 | 2026-12-15 |
 | 结论 | 通过（建筑基础第一组完成，跨领域路线与共用标准建立） |

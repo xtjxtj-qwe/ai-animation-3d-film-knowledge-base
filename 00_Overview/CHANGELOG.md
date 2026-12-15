@@ -34,7 +34,7 @@
 - 实际项目验证：否（教学级模型；尺寸不来自规范，无外部工程校核）
 - 等级声明：ARCH-01/02 `GEOMETRY_VALIDATED`；ARCH-03/04 `STRUCTURE_VALIDATED`；**不声称** KINEMATICS/PHYSICS/ENGINEERING_VALIDATED
 - 分支：`learning/architecture-foundation-01`（基于 Stage 15 归档 `6bec435`）
-- 提交：`82f2a6bdefc6e03a4e52ca0bdc66c890463691a5`（代码 + 三份总纲）、`3972870fae48ff9dab27c674d66117ee6d73a23b`（图纸/渲染/校验产物）、文档提交见本节末尾 SHA
+- 提交：`82f2a6bdefc6e03a4e52ca0bdc66c890463691a5`（代码 + 三份总纲）、`3972870fae48ff9dab27c674d66117ee6d73a23b`（图纸/渲染/校验产物）、`b2e6fb3`（知识文档/阶段报告/INDEX/CHANGELOG/GAPS）
 
 ---
 
