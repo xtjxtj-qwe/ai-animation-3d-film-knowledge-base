@@ -1,0 +1,41 @@
+{
+  "stage": 14,
+  "artifact": "independent frame-by-frame auxiliary render (NOT official HyperFrames Render)",
+  "renderer": {
+    "method": "headless Chrome via CDP Page.captureScreenshot, deterministic seekFrame per frame",
+    "browser": "HeadlessChrome/158.0.0.0",
+    "capture_script": "tests/capture_scene.mjs",
+    "encoder": "ffmpeg 9.1 (libx264, yuv420p, crf 20, +faststart)"
+  },
+  "video": {
+    "path": "renders/physics_interaction_6s.mp4",
+    "width": 1280,
+    "height": 720,
+    "fps": 24,
+    "frames": 144,
+    "duration_s": 6.0,
+    "bytes": 187915,
+    "sha256": "afbc70f4e137416089721bc1e2d2f1d756129456375e28da46172c1573a22f42"
+  },
+  "contact_sheet": "renders/contact_sheet.png",
+  "keyframes": [
+    "renders/keyframes/f020_overview.png",
+    "renders/keyframes/f036_contact_start.png",
+    "renders/keyframes/f042_pushing.png",
+    "renders/keyframes/f047_workpiece_separating.png",
+    "renders/keyframes/f064_after_push.png",
+    "renders/keyframes/f124_overview.png"
+  ],
+  "camera_schedule": {
+    "0-32": "overview",
+    "33-50": "contact",
+    "51-60": "workpiece",
+    "61-143": "overview"
+  },
+  "official_hyperframes_render": {
+    "status": "NOT_ATTEMPTED_BLOCKED",
+    "reason": "Stage14 scene not wired into the official HyperFrames assembly/render project; no official CLI log produced. Auxiliary render must not be presented as official.",
+    "related_gap": ["GAP-061", "GAP-083"]
+  },
+  "note": "Intermediate 144 PNG frames are git-ignored (renders/frames/); regenerate with capture_scene.mjs --mode=video."
+}

@@ -1,0 +1,110 @@
+{
+  "suite": "stage14_browser_tests",
+  "userAgent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36",
+  "engine": "rapier3d-compat@0.21.0 (wasm)",
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "group": "browser_physics",
+      "name": "gravity moves dynamic body down",
+      "ok": true
+    },
+    {
+      "group": "browser_physics",
+      "name": "ball comes to rest on floor near z=0.1",
+      "ok": true
+    },
+    {
+      "group": "browser_events",
+      "name": "collision START delivered",
+      "ok": true
+    },
+    {
+      "group": "browser_events",
+      "name": "collision END delivered on bounce",
+      "ok": true
+    },
+    {
+      "group": "browser_hybrid",
+      "name": "kinematic pusher moves dynamic box (>30mm)",
+      "ok": true
+    },
+    {
+      "group": "browser_hybrid",
+      "name": "dynamic box gains velocity",
+      "ok": true
+    },
+    {
+      "group": "browser_joints",
+      "name": "revolute pendulum swings",
+      "ok": true
+    },
+    {
+      "group": "browser_timeline",
+      "name": "5 substeps per 24fps frame at 120Hz",
+      "ok": true
+    },
+    {
+      "group": "browser_timeline",
+      "name": "frame index advances",
+      "ok": true
+    },
+    {
+      "group": "browser_determinism",
+      "name": "two fresh runs identical at frame 143",
+      "ok": true
+    },
+    {
+      "group": "browser_registry",
+      "name": "duplicate id rejected",
+      "ok": true
+    },
+    {
+      "group": "browser_registry",
+      "name": "unknown id throws",
+      "ok": true
+    },
+    {
+      "group": "browser_geometry",
+      "name": "signed gap/contact math",
+      "ok": true
+    },
+    {
+      "group": "browser_geometry",
+      "name": "contact interval extraction",
+      "ok": true
+    },
+    {
+      "group": "browser_adapter",
+      "name": "sync writes position",
+      "ok": true
+    },
+    {
+      "group": "browser_stage13",
+      "name": "offset=29 from real config",
+      "ok": true
+    },
+    {
+      "group": "browser_stage13",
+      "name": "200 feeder frames loaded",
+      "ok": true
+    },
+    {
+      "group": "browser_stage13",
+      "name": "data mapping f+29",
+      "ok": true
+    },
+    {
+      "group": "browser_stage13",
+      "name": "pose has finite xyz and x in workspace",
+      "ok": true
+    },
+    {
+      "group": "browser_stage13",
+      "name": "provider keyed by body id",
+      "ok": true
+    }
+  ]
+}

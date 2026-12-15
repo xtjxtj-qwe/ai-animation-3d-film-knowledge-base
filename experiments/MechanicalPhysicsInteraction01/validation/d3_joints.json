@@ -1,0 +1,179 @@
+{
+  "experiment": "D3_joint_constraints",
+  "engine": "rapier3d-compat@0.21.0",
+  "note": "Impulse-joint capability demo; not a calibrated mechanism model.",
+  "revolute": {
+    "type": "REVOLUTE",
+    "axis": "Y",
+    "max_anchor_error_mm": 0.032,
+    "max_off_axis_angular_speed_rad_s": 0,
+    "swung": true,
+    "trajectory": [
+      {
+        "step": 0,
+        "x": 0.3,
+        "z": 0,
+        "wy": 0,
+        "anchor_err_mm": 0
+      },
+      {
+        "step": 24,
+        "x": 0.2647,
+        "z": -0.1412,
+        "wy": 4.771,
+        "anchor_err_mm": 0.015
+      },
+      {
+        "step": 48,
+        "x": -0.053,
+        "z": -0.2953,
+        "wy": 6.897,
+        "anchor_err_mm": 0.031
+      },
+      {
+        "step": 72,
+        "x": -0.2879,
+        "z": -0.0843,
+        "wy": 3.586,
+        "anchor_err_mm": 0.008
+      },
+      {
+        "step": 96,
+        "x": -0.2995,
+        "z": -0.017,
+        "wy": -1.274,
+        "anchor_err_mm": 0.001
+      },
+      {
+        "step": 120,
+        "x": -0.2117,
+        "z": -0.2125,
+        "wy": -5.766,
+        "anchor_err_mm": 0.022
+      },
+      {
+        "step": 144,
+        "x": 0.1524,
+        "z": -0.2584,
+        "wy": -6.357,
+        "anchor_err_mm": 0.026
+      },
+      {
+        "step": 168,
+        "x": 0.2969,
+        "z": -0.0432,
+        "wy": -2.246,
+        "anchor_err_mm": 0.003
+      },
+      {
+        "step": 192,
+        "x": 0.2947,
+        "z": -0.056,
+        "wy": 2.625,
+        "anchor_err_mm": 0.005
+      },
+      {
+        "step": 216,
+        "x": 0.1228,
+        "z": -0.2737,
+        "wy": 6.49,
+        "anchor_err_mm": 0.027
+      },
+      {
+        "step": 240,
+        "x": -0.2281,
+        "z": -0.1949,
+        "wy": 5.383,
+        "anchor_err_mm": 0.019
+      }
+    ]
+  },
+  "prismatic": {
+    "type": "PRISMATIC",
+    "axis": "Z",
+    "limits": [
+      -0.25,
+      0.25
+    ],
+    "start_z_m": 0.2,
+    "max_lateral_drift_mm": 0,
+    "z_range_m": [
+      -0.25,
+      0.2
+    ],
+    "final_z_m": -0.25,
+    "descended": true,
+    "reached_lower_limit": true,
+    "z_samples": [
+      {
+        "step": 0,
+        "z": 0.2,
+        "lateral_mm": 0
+      },
+      {
+        "step": 24,
+        "z": 0.0018,
+        "lateral_mm": 0
+      },
+      {
+        "step": 48,
+        "z": -0.25,
+        "lateral_mm": 0
+      },
+      {
+        "step": 72,
+        "z": -0.25,
+        "lateral_mm": 0
+      },
+      {
+        "step": 96,
+        "z": -0.25,
+        "lateral_mm": 0
+      },
+      {
+        "step": 120,
+        "z": -0.25,
+        "lateral_mm": 0
+      },
+      {
+        "step": 144,
+        "z": -0.25,
+        "lateral_mm": 0
+      },
+      {
+        "step": 168,
+        "z": -0.25,
+        "lateral_mm": 0
+      },
+      {
+        "step": 192,
+        "z": -0.25,
+        "lateral_mm": 0
+      },
+      {
+        "step": 216,
+        "z": -0.25,
+        "lateral_mm": 0
+      },
+      {
+        "step": 240,
+        "z": -0.25,
+        "lateral_mm": 0
+      }
+    ]
+  },
+  "repeatability": {
+    "revolute_fingerprint_1": "bdff6f46",
+    "revolute_fingerprint_2": "bdff6f46",
+    "prismatic_fingerprint_1": "79ac3e38",
+    "prismatic_fingerprint_2": "79ac3e38",
+    "identical": true
+  },
+  "acceptance": {
+    "revolute_swings": true,
+    "revolute_anchor_drift_under_5mm": true,
+    "prismatic_lateral_drift_under_5mm": true,
+    "prismatic_descends": true,
+    "repeatable": true
+  }
+}

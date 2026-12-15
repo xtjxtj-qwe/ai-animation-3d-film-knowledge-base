@@ -1,0 +1,70 @@
+{
+  "stage": 14,
+  "benchmark": "minimal cross-engine: fall + kinematic push + reset repeat",
+  "timing": {
+    "dt_s": 0.008333333333333333,
+    "fall_steps": 240,
+    "push_steps": 180,
+    "mover_speed_m_s": 1.2
+  },
+  "host": {
+    "node": "v22.23.2",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "engines": {
+    "rapier": {
+      "engine": "rapier3d-compat",
+      "version": "0.21.0",
+      "init_ms": 88.9,
+      "avg_step_ms": 0.3248,
+      "max_step_ms": 95.602,
+      "box_rest_z": 0.3499,
+      "box_end": [
+        0.7898,
+        -0.0027,
+        0.3499
+      ],
+      "sphere_end": [
+        1.2882,
+        0.0001,
+        0.3498
+      ],
+      "collision_events": {
+        "started": 4,
+        "ended": 0
+      },
+      "first_push_contact_step": 341,
+      "fingerprint": "f8ba5bb2a215d8bc",
+      "repeat_fingerprint_match": true,
+      "repeat_fingerprint_run2": "f8ba5bb2a215d8bc"
+    },
+    "cannon": {
+      "engine": "cannon-es",
+      "version": "0.20.0",
+      "init_ms": 139.53,
+      "avg_step_ms": 0.3079,
+      "max_step_ms": 4.182,
+      "box_rest_z": 0.2472,
+      "box_end": [
+        0.7975,
+        0.004,
+        0.2472
+      ],
+      "sphere_end": [
+        1.2971,
+        -0.0009,
+        0.25
+      ],
+      "collision_events": {
+        "started": 4,
+        "ended": null
+      },
+      "first_push_contact_step": 340,
+      "fingerprint": "dc3cc746fc44f612",
+      "notes": "cannon-es emits collide (begin) events; no built-in collision-end event queue.",
+      "repeat_fingerprint_match": true,
+      "repeat_fingerprint_run2": "dc3cc746fc44f612"
+    }
+  }
+}

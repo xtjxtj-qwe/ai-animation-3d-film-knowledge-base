@@ -1,0 +1,11 @@
+const C = require('cannon-es');
+const w = new C.World({ gravity: new C.Vec3(0,-9.81,0) });
+const gnd = new C.Body({ mass: 0, shape: new C.Plane() });
+gnd.quaternion.setFromEuler(-Math.PI/2,0,0);
+w.addBody(gnd);
+const box = new C.Body({ mass: 1, shape: new C.Box(new C.Vec3(0.5,0.5,0.5)), position: new C.Vec3(0,5,0) });
+w.addBody(box);
+const t0=process.hrtime.bigint();
+for(let i=0;i<120;i++) w.step(1/60);
+const ms=Number(process.hrtime.bigint()-t0)/1e6;
+console.log('CANNON OK y=', box.position.y.toFixed(4), 'ms=', ms.toFixed(2));

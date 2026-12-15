@@ -1,0 +1,479 @@
+{
+  "suite": "stage14_node_tests",
+  "engine": "rapier3d-compat@0.21.0",
+  "total": 88,
+  "passed": 88,
+  "failed": 0,
+  "byGroup": {
+    "F1_body_management": {
+      "pass": 18,
+      "fail": 0
+    },
+    "F2_collision_contact": {
+      "pass": 13,
+      "fail": 0
+    },
+    "F3_joints": {
+      "pass": 11,
+      "fail": 0
+    },
+    "F4_timeline": {
+      "pass": 15,
+      "fail": 0
+    },
+    "F5_hybrid_stage13_reuse": {
+      "pass": 15,
+      "fail": 0
+    },
+    "F6_evidence_artifacts": {
+      "pass": 4,
+      "fail": 0
+    },
+    "F7_adapters_and_snapshots": {
+      "pass": 12,
+      "fail": 0
+    }
+  },
+  "results": [
+    {
+      "group": "F1_body_management",
+      "name": "static body created as fixed role",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "dynamic body created",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "kinematic position body created",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "kinematic velocity body created",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "duplicate id rejected",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "unknown id lookup throws",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "negative mass rejected",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "invalid shape extents rejected",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "invalid translation rejected",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "invalid role rejected",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "reserved namespace id rejected",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "insertion order preserved",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "idsByRole filter",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "three object binding",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "snapshot is a byte array",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "toJSON is serializable and keeps specs",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "rebuild preserves body count",
+      "ok": true
+    },
+    {
+      "group": "F1_body_management",
+      "name": "destroy clears registry",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "bounce emits collision START",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "bounce emits collision END on separation",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "event body ids resolve correctly",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "collector counts consistent",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "pair key is order independent",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "geometric signed gap positive when separated",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "geometric signed gap negative on overlap",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "near-contact skin threshold",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "contact intervals derived from samples",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "projected half extent grows with yaw",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "max penetration reported",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "kinematic body pushes dynamic workpiece",
+      "ok": true
+    },
+    {
+      "group": "F2_collision_contact",
+      "name": "dynamic workpiece gains real velocity",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "revolute joint created",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "revolute anchor drift < 5mm after 1s",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "revolute bar actually rotates/swings",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "prismatic joint created and limits persist",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "prismatic lateral drift < 5mm",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "prismatic descends to lower limit",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "fixed and spherical joints accepted",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "invalid joint type rejected",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "joint with unknown body rejected",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "joint specs serialized",
+      "ok": true
+    },
+    {
+      "group": "F3_joints",
+      "name": "rebuild clears and replays all joints",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "timing constants 24/120/5",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "reset at frame 0",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "advance increments one frame",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "five physics steps per frame",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "evaluate exposes body state and frame",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "frame summary records event counts",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "advance past maxFrames throws",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "non-integer goto rejected",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "negative goto rejected",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "goto beyond range rejected",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "sequential reaches 25 with 125 steps",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "gotoFrame replay matches sequential state",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "goto current frame idempotent",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "backward goto replays from zero",
+      "ok": true
+    },
+    {
+      "group": "F4_timeline",
+      "name": "walk returns 13 frames 0..12",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "feeder mapping speed=1 offset=29",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "indexer mapping speed=1 offset=0",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "feeder dataset has 200 frames",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "geneva dataset has 144 master frames",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "stage13 mount Rz180 and radius preserved",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "bridge maps master f to data f+29",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "bridge pose deterministic",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "bridge provider emits pusher target",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "bridge exposes positive collider half extents",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "bridge does not mutate source feeder data",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "stage13 interlock positive walk legal",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "stage13 all process states reached",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "indexing frames match windows 0-14/58-72/116-129 (44)",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "payload still delivered at derived frame 44",
+      "ok": true
+    },
+    {
+      "group": "F5_hybrid_stage13_reuse",
+      "name": "physics ids coexist without colliding mechanism names",
+      "ok": true
+    },
+    {
+      "group": "F6_evidence_artifacts",
+      "name": "determinism artifact all acceptance true",
+      "ok": true
+    },
+    {
+      "group": "F6_evidence_artifacts",
+      "name": "D1 artifact shows real push >20mm and contact window",
+      "ok": true
+    },
+    {
+      "group": "F6_evidence_artifacts",
+      "name": "D2 friction contrast recorded",
+      "ok": true
+    },
+    {
+      "group": "F6_evidence_artifacts",
+      "name": "D3 joint repeatability recorded",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "kinematic target rejected on dynamic body",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "kinematic velocity rejected on position body",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "snapshot capture/has/frames",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "nearestAtOrBefore picks latest <= target",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "snapshot restore reindexes and returns step",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "missing snapshot throws coded error",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "config mismatch rejected after spec change",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "LRU eviction respects maxSnapshots",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "adapter binds objects and registry three id",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "adapter sync writes transforms",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "adapter onlyRoles filter protects kinematic visuals",
+      "ok": true
+    },
+    {
+      "group": "F7_adapters_and_snapshots",
+      "name": "adapter bind without Object3D throws",
+      "ok": true
+    }
+  ]
+}
