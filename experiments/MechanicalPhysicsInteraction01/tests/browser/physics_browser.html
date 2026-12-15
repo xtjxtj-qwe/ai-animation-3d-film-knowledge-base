@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Stage14 Physics Browser Tests</title>
+<style>
+  body { font-family: ui-monospace, Consolas, monospace; font-size: 12px; margin: 16px; }
+  #status { font-weight: bold; margin-bottom: 8px; }
+  #result { white-space: pre-wrap; word-break: break-all; }
+</style>
+<!-- Stage13 frozen data/config (read-only reuse) -->
+<script src="/experiments/MechanicalMultiMechanismScene01/scene/feeder_data.js"></script>
+<script src="/experiments/MechanicalMultiMechanismScene01/config/scene_config.js"></script>
+<!-- Stage14 UMD physics modules (browser globals) -->
+<script src="/experiments/MechanicalPhysicsInteraction01/src/physics/constants.js"></script>
+<script src="/experiments/MechanicalPhysicsInteraction01/src/physics/physics_body_registry.js"></script>
+<script src="/experiments/MechanicalPhysicsInteraction01/src/physics/physics_event_collector.js"></script>
+<script src="/experiments/MechanicalPhysicsInteraction01/src/physics/physics_world_manager.js"></script>
+<script src="/experiments/MechanicalPhysicsInteraction01/src/physics/physics_frame_driver.js"></script>
+<script src="/experiments/MechanicalPhysicsInteraction01/src/physics/physics_snapshot_manager.js"></script>
+<script src="/experiments/MechanicalPhysicsInteraction01/src/physics/contact_geometry.js"></script>
+<script src="/experiments/MechanicalPhysicsInteraction01/src/adapters/physics_three_adapter.js"></script>
+<script src="/experiments/MechanicalPhysicsInteraction01/src/adapters/feeder_kinematic_bridge.js"></script>
+</head>
+<body>
+<div id="status">loading rapier wasm…</div>
+<pre id="result"></pre>
+<script type="module" src="/experiments/MechanicalPhysicsInteraction01/tests/browser/browser_tests.js"></script>
+</body>
+</html>
