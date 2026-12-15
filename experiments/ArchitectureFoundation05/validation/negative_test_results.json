@@ -1,0 +1,487 @@
+{
+  "generated_by": "tests/run_negative_tests.js",
+  "generated_at": "2026-12-15T18:10:26.161Z",
+  "summary": {
+    "total": 38,
+    "passed": 38,
+    "failed": 0,
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "NEG-01",
+      "target_check": "OV4",
+      "scenario": "A",
+      "description": "删除柱—基础关系（缺失连接）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-COL 缺柱—基础关系"
+      ],
+      "check_name": "传力路径与关系端点有效（柱有基础、构件/土层引用均存在）"
+    },
+    {
+      "id": "NEG-02",
+      "target_check": "OV5",
+      "scenario": "A",
+      "description": "构件越级声明 validated=true",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-ISO-STEP1 越级声明工程验证"
+      ],
+      "check_name": "教学假设与真实性边界标记完整"
+    },
+    {
+      "id": "NEG-03",
+      "target_check": "SH2",
+      "scenario": "A",
+      "description": "删除独立基础上阶（缺失构件）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-ISO-STEP1 缺上阶"
+      ],
+      "check_name": "独立基础阶梯几何、垫层与柱脚关系"
+    },
+    {
+      "id": "NEG-04",
+      "target_check": "SH3",
+      "scenario": "TYPES",
+      "description": "墙体移出条形基础范围",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "墙未落在条基长度范围内"
+      ],
+      "check_name": "墙下条形基础连续、垫层承托并与墙对齐"
+    },
+    {
+      "id": "NEG-05",
+      "target_check": "SH4",
+      "scenario": "TYPES",
+      "description": "联合基础少一根柱的连接关系",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "联合基础支承柱数 0 ≠ 2"
+      ],
+      "check_name": "双柱联合基础共用底板并真实支承两根柱"
+    },
+    {
+      "id": "NEG-06",
+      "target_check": "SH5",
+      "scenario": "B",
+      "description": "剪力墙越出筏板边界",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "B-WALL-S1-1 越出筏板边界"
+      ],
+      "check_name": "筏板边界覆盖全部墙体且墙底与筏板顶接触"
+    },
+    {
+      "id": "NEG-07",
+      "target_check": "SH6",
+      "scenario": "TYPES",
+      "description": "向箱形基础空腔填入实体（实心块冒充箱体）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "箱体内部实体占比 103.6% > 15%（疑似实心块）"
+      ],
+      "check_name": "箱形基础由底板、顶板、外墙、内墙围成真实箱体（非实心块）"
+    },
+    {
+      "id": "NEG-08",
+      "target_check": "SH7",
+      "scenario": "A",
+      "description": "删除一根基础梁（缺失构件）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "基础梁数量 16 ≠ 17"
+      ],
+      "check_name": "基础梁与相邻独立基础端面接触、数量与标高一致"
+    },
+    {
+      "id": "NEG-09",
+      "target_check": "SH8",
+      "scenario": "TYPES",
+      "description": "删除条形基础整组（类型缺失）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "strip 无构件",
+        "六类基础几何签名未全部区分"
+      ],
+      "check_name": "六类基础几何签名互不相同（类型对比不是复制）"
+    },
+    {
+      "id": "NEG-10",
+      "target_check": "DP1",
+      "scenario": "C",
+      "description": "桩型写成未分类值",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-1-PILE-1 桩型 unknown 未分类"
+      ],
+      "check_name": "桩型分类（预制/灌注）与说明完整"
+    },
+    {
+      "id": "NEG-11",
+      "target_check": "DP2",
+      "scenario": "C",
+      "description": "桩长参数与几何长度不一致",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-1-PILE-1 桩长 16000 ≠ 16100",
+        "C-1-PILE-1 顶底高差 ≠ 桩长"
+      ],
+      "check_name": "桩径、桩长、桩顶/桩底标高与几何尺寸一致"
+    },
+    {
+      "id": "NEG-12",
+      "target_check": "DP3",
+      "scenario": "C",
+      "description": "相邻桩距缩小到 2.4d（小于 3d）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-1-PILE-1↔C-1-PILE-2 桩距 2.40d < 3d",
+        "C-1-CAP 群桩重心未与承台中心重合"
+      ],
+      "check_name": "四桩承台桩距 ≥ 3d 且群桩关于承台中心对称"
+    },
+    {
+      "id": "NEG-13",
+      "target_check": "DP4",
+      "scenario": "C",
+      "description": "桩顶下移造成与承台脱开（嵌入 < 50mm）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-1-PILE-1 桩顶嵌入 -100.0 < 50mm"
+      ],
+      "check_name": "桩与承台真实几何连接：桩顶嵌入承台、平面位于承台内"
+    },
+    {
+      "id": "NEG-14",
+      "target_check": "DP5",
+      "scenario": "C",
+      "description": "删除一根桩的承台归属关系",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-1-PILE-1 所属承台关系数 0 ≠ 1"
+      ],
+      "check_name": "单桩/多桩承台/群桩完整性：每桩恰属一个承台，每承台 ≥ 2 桩"
+    },
+    {
+      "id": "NEG-15",
+      "target_check": "DP6",
+      "scenario": "C",
+      "description": "桩长缩短后桩端未进入持力层",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-1-PILE-1 桩端 -5000 未进入持力层顶 -7000"
+      ],
+      "check_name": "桩端进入持力层且不超出土层底界"
+    },
+    {
+      "id": "NEG-16",
+      "target_check": "DP7",
+      "scenario": "C",
+      "description": "删除承台上的柱—承台关系",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-1-CAP 柱—承台关系数 0 ≠ 1"
+      ],
+      "check_name": "桩—承台—柱与桩顶主筋传力链完整"
+    },
+    {
+      "id": "NEG-17",
+      "target_check": "SG1",
+      "scenario": "D",
+      "description": "删除坑底以下土层形成地层缺口",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "D 坑底以下 z=-10000 缺土层"
+      ],
+      "check_name": "土层分层自上而下连续无缺口，D 场景基坑形成真实空洞"
+    },
+    {
+      "id": "NEG-18",
+      "target_check": "SG2",
+      "scenario": "C",
+      "description": "地下水位标高被篡改",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-GW 水位 -2500 ≠ 配置 -2000"
+      ],
+      "check_name": "地下水位标高与土层归属一致"
+    },
+    {
+      "id": "NEG-19",
+      "target_check": "SG3",
+      "scenario": "D",
+      "description": "基坑对象范围越出配置边界",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "D 基坑开挖范围与配置不一致"
+      ],
+      "check_name": "基坑边界位于场地内且与配置尺寸一致"
+    },
+    {
+      "id": "NEG-20",
+      "target_check": "SG4",
+      "scenario": "A",
+      "description": "删除垫层—持力层关系",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-ISO-CUSHION 持力层关系不符"
+      ],
+      "check_name": "垫层底面落在持力土层（含 D 坑底持力层）"
+    },
+    {
+      "id": "NEG-21",
+      "target_check": "SG5",
+      "scenario": "C",
+      "description": "删除桩穿越风化岩层的全部关系",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "无桩穿越 weathered_rock",
+        "穿越土层种类 3 < 4"
+      ],
+      "check_name": "桩身穿越多个土层并穿越地下水位线"
+    },
+    {
+      "id": "NEG-22",
+      "target_check": "SG6",
+      "scenario": "C",
+      "description": "土层丢失 visual_only 声明",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-SOIL-fill 缺 visual_only/assumed"
+      ],
+      "check_name": "土层颜色/厚度声明为视觉示意参数而非勘察数据"
+    },
+    {
+      "id": "NEG-23",
+      "target_check": "RB1",
+      "scenario": "A",
+      "description": "垫层厚度/顶面位置被改错",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-ISO-CUSHION 厚度 50 ≠ 100",
+        "A-11-ISO-CUSHION 顶面未接宿主底面"
+      ],
+      "check_name": "垫层厚度、外伸尺寸与基础底面接触关系"
+    },
+    {
+      "id": "NEG-24",
+      "target_check": "RB2",
+      "scenario": "A",
+      "description": "底筋外伸超出保护层",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-ISO-RB-bottom-X-1 侧向保护层不足"
+      ],
+      "check_name": "钢筋位于混凝土保护层内（四侧/底或顶 ≥ cover）"
+    },
+    {
+      "id": "NEG-25",
+      "target_check": "RB3",
+      "scenario": "A",
+      "description": "柱插筋未关联上部柱",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-ISO-DOWEL-1 未关联上部柱"
+      ],
+      "check_name": "柱插筋锚入基础并真实伸入上部柱截面内"
+    },
+    {
+      "id": "NEG-26",
+      "target_check": "RB4",
+      "scenario": "A",
+      "description": "模板移入混凝土实体内部（穿插）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-ISO-FW-W 模板厚度不符",
+        "A-11-ISO-FW-W 与混凝土实体穿插"
+      ],
+      "check_name": "模板位于混凝土外侧、留安装间隙且每宿主四侧齐全"
+    },
+    {
+      "id": "NEG-27",
+      "target_check": "RB5",
+      "scenario": "TYPES",
+      "description": "删除筏板钢筋示意",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "缺 foundation_raft 钢筋示意"
+      ],
+      "check_name": "独立/条形/筏板钢筋示意齐全，并声明为抽样教学示意"
+    },
+    {
+      "id": "NEG-28",
+      "target_check": "RB6",
+      "scenario": "A",
+      "description": "钢筋名义直径偏离假设参数表",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-ISO-RB-bottom-X-1 名义直径与假设表不一致"
+      ],
+      "check_name": "钢筋教学参数边界：直径/间距/视觉加粗与抽样上限有明确来源为假设"
+    },
+    {
+      "id": "NEG-29",
+      "target_check": "CS3",
+      "scenario": "A",
+      "description": "错误施工依赖：钢筋依赖混凝土（倒序）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "shallow concrete 未早于 rebar"
+      ],
+      "check_name": "施工依赖满足基本施工逻辑（验槽→垫层→钢筋→模板→混凝土→养护→回填）"
+    },
+    {
+      "id": "NEG-30",
+      "target_check": "CS4",
+      "scenario": "A",
+      "description": "基坑土体类型被改错导致无法呈现开挖收缩",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "开挖前 pit_soil 非满高",
+        "开挖中 pit_soil 未收缩 (1.00)"
+      ],
+      "check_name": "施工过程对象状态真实变化（开挖缩小、钢筋出现、混凝土增高、模板进退、回填增长、落位偏移归零）"
+    },
+    {
+      "id": "NEG-31",
+      "target_check": "CS6",
+      "scenario": "A",
+      "description": "上部结构开始时间早于基础混凝土",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "CH-A 上部结构早于基础混凝土开始"
+      ],
+      "check_name": "回填与上部结构时间不早于基础混凝土/拆模阶段"
+    },
+    {
+      "id": "NEG-32",
+      "target_check": "SS1",
+      "scenario": "A",
+      "description": "柱与独立基础错位 100mm",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-COL 未与 A-11-ISO-STEP2 对中"
+      ],
+      "check_name": "柱与基础平面关系正确：柱底接触基础顶、柱截面落在基础内、独立/桩承台对中"
+    },
+    {
+      "id": "NEG-33",
+      "target_check": "SS2",
+      "scenario": "B",
+      "description": "墙体脱离筏板顶面",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "B-WALL-S1-1 墙底未接触 B-RAFT 顶",
+        "B-WALL-S2-1 与下层墙之间断开 gap=-20.0"
+      ],
+      "check_name": "墙体与筏板/条形基础对应连续，上下层墙对齐"
+    },
+    {
+      "id": "NEG-34",
+      "target_check": "SS3",
+      "scenario": "C",
+      "description": "删除某承台全部桩—承台关系",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "C-1-CAP 支承桩 < 2"
+      ],
+      "check_name": "桩—承台—柱几何连接完整（无仅靠近不接触）"
+    },
+    {
+      "id": "NEG-35",
+      "target_check": "SS4",
+      "scenario": "A",
+      "description": "删除独立基础下阶的垫层支承关系",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A-11-ISO-STEP1 缺垫层支承"
+      ],
+      "check_name": "基础支承链完整：独立/条基/联合/筏板/箱形→垫层，桩承台→桩，无悬空"
+    },
+    {
+      "id": "NEG-36",
+      "target_check": "SS5",
+      "scenario": "D",
+      "description": "土体侵入独立基础范围（穿插）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "D-1-ISO-STEP1 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-1-ISO-STEP2 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-1-ISO-CUSHION 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-2-ISO-STEP1 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-2-ISO-STEP2 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-2-ISO-CUSHION 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-3-ISO-STEP1 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-3-ISO-STEP2 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-3-ISO-CUSHION 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-4-ISO-STEP1 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-4-ISO-STEP2 与 D-SOIL-bearing_sand-BELOW 土体穿插",
+        "D-4-ISO-CUSHION 与 D-SOIL-bearing_sand-BELOW 土体穿插"
+      ],
+      "check_name": "基础与土体空间关系正确：浅基础不穿土、D 基础位于坑内、桩与土体为穿越关系"
+    },
+    {
+      "id": "NEG-37",
+      "target_check": "SS6",
+      "scenario": "A",
+      "description": "移除全部地面以上结构（无连续剖切范围）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "模型无地面以上结构 zmax=-100"
+      ],
+      "check_name": "同一模型包含地面以上结构与地面以下基础（连续剖切范围成立）"
+    },
+    {
+      "id": "NEG-38",
+      "target_check": "PG3",
+      "scenario": "A",
+      "description": "删除一根柱（柱网—基础布置缺失）",
+      "pass": true,
+      "detected": true,
+      "errors": [
+        "A 轴网 (10000,10000) 缺柱或未对位"
+      ],
+      "check_name": "柱网/墙线与基础布置关系正确（A 轴网、B 墙线、C/D 柱位、TYPES 六站）"
+    }
+  ]
+}

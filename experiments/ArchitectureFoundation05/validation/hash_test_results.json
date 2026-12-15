@@ -1,0 +1,157 @@
+{
+  "generated_by": "tests/run_hash_tests.js",
+  "generated_at": "2026-12-15T18:10:26.812Z",
+  "hash_schema": "arch17-full-v1",
+  "summary": {
+    "total": 9,
+    "passed": 9,
+    "failed": 0,
+    "ok": true
+  },
+  "scenarios": {
+    "A": {
+      "label": "多层框架 + 独立基础",
+      "hash": "05b7b95d",
+      "hashFull": "6206fecc",
+      "components": 420,
+      "relations": 523,
+      "z_min": -1700,
+      "z_max": 10800
+    },
+    "B": {
+      "label": "剪力墙 + 筏板基础",
+      "hash": "4dbe12d9",
+      "hashFull": "104d9080",
+      "components": 63,
+      "relations": 50,
+      "z_min": -1900,
+      "z_max": 9900
+    },
+    "C": {
+      "label": "框架 + 桩基础 + 多桩承台",
+      "hash": "8b5ced93",
+      "hashFull": "0c7e11ee",
+      "components": 261,
+      "relations": 311,
+      "z_min": -22000,
+      "z_max": 6200
+    },
+    "D": {
+      "label": "地层剖面 + 基坑 + 地下基础",
+      "hash": "e12c072a",
+      "hashFull": "7313f3ed",
+      "components": 144,
+      "relations": 138,
+      "z_min": -22000,
+      "z_max": 1200
+    },
+    "TYPES": {
+      "label": "浅基础与桩基础对比",
+      "hash": "a9725a3d",
+      "hashFull": "8cf2cb03",
+      "components": 208,
+      "relations": 234,
+      "z_min": -22000,
+      "z_max": 1400
+    }
+  },
+  "results": [
+    {
+      "id": "H01",
+      "description": "同场景、同参数重复生成的几何哈希与全量哈希完全一致",
+      "pass": true,
+      "detail": "hash=05b7b95d hashFull=6206fecc",
+      "evidence": {
+        "hash": "05b7b95d",
+        "hashFull": "6206fecc"
+      }
+    },
+    {
+      "id": "H02",
+      "description": "五类综合场景（A/B/C/D/TYPES）几何哈希互不相同且全量哈希互不相同",
+      "pass": true,
+      "detail": "05b7b95d / 4dbe12d9 / 8b5ced93 / e12c072a / a9725a3d",
+      "evidence": {
+        "hashes": [
+          "05b7b95d",
+          "4dbe12d9",
+          "8b5ced93",
+          "e12c072a",
+          "a9725a3d"
+        ],
+        "hashFulls": [
+          "6206fecc",
+          "104d9080",
+          "0c7e11ee",
+          "7313f3ed",
+          "8cf2cb03"
+        ]
+      }
+    },
+    {
+      "id": "H03",
+      "description": "仅篡改几何（构件 z 尺寸 +10mm）必然改变几何哈希与全量哈希",
+      "pass": true,
+      "detail": "05b7b95d→eae39653 / 6206fecc→5a1bc74e",
+      "evidence": {
+        "base": "05b7b95d",
+        "mutated": "eae39653"
+      }
+    },
+    {
+      "id": "H04",
+      "description": "仅篡改关系（新增一条重复关系）只改变全量哈希，几何哈希不变",
+      "pass": true,
+      "detail": "geo 05b7b95d==05b7b95d, full 6206fecc→190076bd",
+      "evidence": {
+        "geoUnchanged": true,
+        "fullChanged": true
+      }
+    },
+    {
+      "id": "H05",
+      "description": "仅修改假设参数标注（构件 attrs 标志位）不改变几何哈希但改变全量哈希",
+      "pass": true,
+      "detail": "geo 05b7b95d==05b7b95d, full 6206fecc→e55ed725",
+      "evidence": {
+        "geoUnchanged": true,
+        "fullChanged": true
+      }
+    },
+    {
+      "id": "H06",
+      "description": "全量哈希载荷 schema 字段完整（scenario/geometry/relations/soil/spaces/timeline + 5 场景）",
+      "pass": true,
+      "detail": "schema=arch17-full-v1",
+      "evidence": null
+    },
+    {
+      "id": "H07",
+      "description": "几何哈希载荷为确定性排序结构（键顺序无关）并覆盖全部构件 bbox",
+      "pass": true,
+      "detail": "geometry entries=261 components=261",
+      "evidence": {
+        "count": 261
+      }
+    },
+    {
+      "id": "H08",
+      "description": "修改配置派生量（桩长）改变对应场景哈希，且不影响未使用该配置的场景 A",
+      "pass": true,
+      "detail": "C 8b5ced93→441050cb; A 05b7b95d→05b7b95d",
+      "evidence": {
+        "c0": "8b5ced93",
+        "c1": "441050cb",
+        "a0": "05b7b95d",
+        "a1": "05b7b95d"
+      }
+    },
+    {
+      "id": "H09",
+      "description": "同一场景克隆后只改构件 id 必然改变几何哈希（防止哈希忽略标识）",
+      "pass": true,
+      "detail": "4dbe12d9→b4e53ee6",
+      "evidence": null
+    }
+  ]
+}

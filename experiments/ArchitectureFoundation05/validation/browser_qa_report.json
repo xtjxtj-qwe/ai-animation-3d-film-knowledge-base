@@ -1,0 +1,221 @@
+{
+  "generated_by": "tests/run_browser_qa.mjs",
+  "generated_at": "2026-12-15T18:10:42.892Z",
+  "scene": "experiments/ArchitectureFoundation05/src/scenes/index.html",
+  "viewport": [
+    1280,
+    720
+  ],
+  "summary": {
+    "total": 29,
+    "passed": 29,
+    "failed": 0,
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "B01",
+      "description": "场景加载成功且无初始化错误（Three.js + 共享模型 + 模拟 + React 面板）",
+      "ok": true,
+      "detail": "initError=null panelError=null",
+      "evidence": null
+    },
+    {
+      "id": "B02",
+      "description": "WebGL 渲染器可用且画布尺寸正确",
+      "ok": true,
+      "detail": "three=r160 canvas={\"width\":1280,\"height\":720}",
+      "evidence": null
+    },
+    {
+      "id": "B03-A",
+      "description": "场景 A：浏览器模型哈希与 Node 一致、构件数与模型一致、Mesh 数量一致",
+      "ok": true,
+      "detail": "hash=05b7b95d/05b7b95d full=6206fecc/6206fecc mesh=420 comps=420 visible=366 label=多层框架 + 独立基础",
+      "evidence": null
+    },
+    {
+      "id": "B04-A",
+      "description": "场景 A：WebGL 画面非空且无 GL 错误",
+      "ok": true,
+      "detail": "nonBg=0.168 glError=0 size=1280x720",
+      "evidence": null
+    },
+    {
+      "id": "B05-A",
+      "description": "场景 A：地面以上结构可见（连续剖切范围覆盖地上与地下）",
+      "ok": true,
+      "detail": "above_ground_visible=69",
+      "evidence": null
+    },
+    {
+      "id": "B03-B",
+      "description": "场景 B：浏览器模型哈希与 Node 一致、构件数与模型一致、Mesh 数量一致",
+      "ok": true,
+      "detail": "hash=4dbe12d9/4dbe12d9 full=104d9080/104d9080 mesh=63 comps=63 visible=53 label=剪力墙 + 筏板基础",
+      "evidence": null
+    },
+    {
+      "id": "B04-B",
+      "description": "场景 B：WebGL 画面非空且无 GL 错误",
+      "ok": true,
+      "detail": "nonBg=0.171 glError=0 size=1280x720",
+      "evidence": null
+    },
+    {
+      "id": "B05-B",
+      "description": "场景 B：地面以上结构可见（连续剖切范围覆盖地上与地下）",
+      "ok": true,
+      "detail": "above_ground_visible=15",
+      "evidence": null
+    },
+    {
+      "id": "B03-C",
+      "description": "场景 C：浏览器模型哈希与 Node 一致、构件数与模型一致、Mesh 数量一致",
+      "ok": true,
+      "detail": "hash=8b5ced93/8b5ced93 full=0c7e11ee/0c7e11ee mesh=261 comps=261 visible=239 label=框架 + 桩基础 + 多桩承台",
+      "evidence": null
+    },
+    {
+      "id": "B04-C",
+      "description": "场景 C：WebGL 画面非空且无 GL 错误",
+      "ok": true,
+      "detail": "nonBg=0.283 glError=0 size=1280x720",
+      "evidence": null
+    },
+    {
+      "id": "B05-C",
+      "description": "场景 C：地面以上结构可见（连续剖切范围覆盖地上与地下）",
+      "ok": true,
+      "detail": "above_ground_visible=17",
+      "evidence": null
+    },
+    {
+      "id": "B03-D",
+      "description": "场景 D：浏览器模型哈希与 Node 一致、构件数与模型一致、Mesh 数量一致",
+      "ok": true,
+      "detail": "hash=e12c072a/e12c072a full=7313f3ed/7313f3ed mesh=144 comps=144 visible=127 label=地层剖面 + 基坑 + 地下基础",
+      "evidence": null
+    },
+    {
+      "id": "B04-D",
+      "description": "场景 D：WebGL 画面非空且无 GL 错误",
+      "ok": true,
+      "detail": "nonBg=0.442 glError=0 size=1280x720",
+      "evidence": null
+    },
+    {
+      "id": "B05-D",
+      "description": "场景 D：地面以上结构可见（连续剖切范围覆盖地上与地下）",
+      "ok": true,
+      "detail": "above_ground_visible=13",
+      "evidence": null
+    },
+    {
+      "id": "B03-TYPES",
+      "description": "场景 TYPES：浏览器模型哈希与 Node 一致、构件数与模型一致、Mesh 数量一致",
+      "ok": true,
+      "detail": "hash=a9725a3d/a9725a3d full=8cf2cb03/8cf2cb03 mesh=208 comps=208 visible=184 label=浅基础与桩基础对比",
+      "evidence": null
+    },
+    {
+      "id": "B04-TYPES",
+      "description": "场景 TYPES：WebGL 画面非空且无 GL 错误",
+      "ok": true,
+      "detail": "nonBg=0.310 glError=0 size=1280x720",
+      "evidence": null
+    },
+    {
+      "id": "B05-TYPES",
+      "description": "场景 TYPES：地面以上结构可见（连续剖切范围覆盖地上与地下）",
+      "ok": true,
+      "detail": "above_ground_visible=5",
+      "evidence": null
+    },
+    {
+      "id": "B06",
+      "description": "浏览器内 A 场景施工状态驱动真实对象变化：基坑土体收缩→消失、垫层出现、钢筋出现、基础从底部长高到完整",
+      "ok": true,
+      "detail": "pit@2=1 pit@20=0.50 pit@28=false cushion@34=0.02 rebar@50=89 step@76.y=0.57 step@100.y=1",
+      "evidence": null
+    },
+    {
+      "id": "B07",
+      "description": "浏览器内上部结构按时间轴逐步落位（柱 offset 由大变小并归零）",
+      "ok": true,
+      "detail": "col@76 offZ=31.57894736842115 col@100 offZ=0",
+      "evidence": null
+    },
+    {
+      "id": "B08",
+      "description": "浏览器内 C 场景桩体在 pile_install 阶段真实落位（可见性出现、offset 由 3.5m 衰减归零）",
+      "ok": true,
+      "detail": "f192={\"visible\":[false,false],\"offZ\":[3500,3500]} f193={\"visible\":[true,true],\"offZ\":[2100,2756.25]} f195={\"visible\":[true,true],\"offZ\":[0,0]} f230={\"visible\":[true,true],\"offZ\":[0,0]}",
+      "evidence": null
+    },
+    {
+      "id": "B09",
+      "description": "浏览器内 D 场景连续剖切确实改变画面与 cut 参数（非移动相机）",
+      "ok": true,
+      "detail": "cut=0.86 nonBg 0.521→0.442",
+      "evidence": null
+    },
+    {
+      "id": "B10",
+      "description": "浏览器内爆炸视图随时间轴/手动配置变化（真实网格 Y 位移变化）",
+      "ok": true,
+      "detail": "timelineExplode=0.85 meshYSum -249.499→-210.53 nonBg 0.310→0.308",
+      "evidence": null
+    },
+    {
+      "id": "B11",
+      "description": "React+TypeScript 控制面板已挂载（场景选择、时间轴、视角按钮、显示选项、爆炸滑块）",
+      "ok": true,
+      "detail": "{\"title\":\"ARCH-17 基础工程控制台\",\"buttons\":9,\"selects\":1,\"checkboxes\":5,\"sliders\":2}",
+      "evidence": null
+    },
+    {
+      "id": "B12",
+      "description": "React 面板按钮交互生效（点击“剖切”后场景视角切换）",
+      "ok": true,
+      "detail": "view=section",
+      "evidence": null
+    },
+    {
+      "id": "B13",
+      "description": "React 面板复选框交互生效（切换土层显示选项并恢复）",
+      "ok": true,
+      "detail": "showSoil true→false",
+      "evidence": null
+    },
+    {
+      "id": "B14",
+      "description": "React 面板场景下拉切换生效（切换到 C 场景并跳到推荐帧）",
+      "ok": true,
+      "detail": "scenario=C frame=248",
+      "evidence": null
+    },
+    {
+      "id": "B15",
+      "description": "浏览器内重复生成确定性（切换场景再切回 A，哈希一致）",
+      "ok": true,
+      "detail": "h1=05b7b95d h2=05b7b95d",
+      "evidence": null
+    },
+    {
+      "id": "B16",
+      "description": "视角预设切换真实改变相机位置与目标",
+      "ok": true,
+      "detail": "unique=4/4 overview.pos=21.3,76.8,29.8 plan.pos=0.0,74.9,6.7",
+      "evidence": null
+    },
+    {
+      "id": "B17",
+      "description": "浏览器运行期间无未捕获 JS/WebGL 错误",
+      "ok": true,
+      "detail": "no page errors",
+      "evidence": null
+    }
+  ],
+  "page_errors": []
+}

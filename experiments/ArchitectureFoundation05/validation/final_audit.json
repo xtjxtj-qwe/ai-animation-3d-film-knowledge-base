@@ -1,0 +1,172 @@
+{
+  "generated_by": "tests/final_audit.mjs",
+  "generated_at": "2026-12-15T18:14:48.345Z",
+  "stage": "ARCH-17",
+  "ok": true,
+  "total": 27,
+  "passed": 27,
+  "results": [
+    {
+      "id": "AUD-H-A",
+      "desc": "场景 A 当前 Node 模型哈希与 hash_test_results 一致",
+      "ok": true,
+      "detail": "hash=05b7b95d full=6206fecc comps=420 rels=523"
+    },
+    {
+      "id": "AUD-C-A",
+      "desc": "场景 A 构件数/关系数与记录一致",
+      "ok": true,
+      "detail": "420/523"
+    },
+    {
+      "id": "AUD-H-B",
+      "desc": "场景 B 当前 Node 模型哈希与 hash_test_results 一致",
+      "ok": true,
+      "detail": "hash=4dbe12d9 full=104d9080 comps=63 rels=50"
+    },
+    {
+      "id": "AUD-C-B",
+      "desc": "场景 B 构件数/关系数与记录一致",
+      "ok": true,
+      "detail": "63/50"
+    },
+    {
+      "id": "AUD-H-C",
+      "desc": "场景 C 当前 Node 模型哈希与 hash_test_results 一致",
+      "ok": true,
+      "detail": "hash=8b5ced93 full=0c7e11ee comps=261 rels=311"
+    },
+    {
+      "id": "AUD-C-C",
+      "desc": "场景 C 构件数/关系数与记录一致",
+      "ok": true,
+      "detail": "261/311"
+    },
+    {
+      "id": "AUD-H-D",
+      "desc": "场景 D 当前 Node 模型哈希与 hash_test_results 一致",
+      "ok": true,
+      "detail": "hash=e12c072a full=7313f3ed comps=144 rels=138"
+    },
+    {
+      "id": "AUD-C-D",
+      "desc": "场景 D 构件数/关系数与记录一致",
+      "ok": true,
+      "detail": "144/138"
+    },
+    {
+      "id": "AUD-H-TYPES",
+      "desc": "场景 TYPES 当前 Node 模型哈希与 hash_test_results 一致",
+      "ok": true,
+      "detail": "hash=a9725a3d full=8cf2cb03 comps=208 rels=234"
+    },
+    {
+      "id": "AUD-C-TYPES",
+      "desc": "场景 TYPES 构件数/关系数与记录一致",
+      "ok": true,
+      "detail": "208/234"
+    },
+    {
+      "id": "AUD-01",
+      "desc": "模型结构检查 5 场景各 50/50，共 250/250",
+      "ok": true,
+      "detail": "{\"A\":{\"passed\":50,\"total\":50,\"ok\":true},\"B\":{\"passed\":50,\"total\":50,\"ok\":true},\"C\":{\"passed\":50,\"total\":50,\"ok\":true},\"D\":{\"passed\":50,\"total\":50,\"ok\":true},\"TYPES\":{\"passed\":50,\"total\":50,\"ok\":true}}"
+    },
+    {
+      "id": "AUD-02",
+      "desc": "Node 测试 56/56 通过",
+      "ok": true,
+      "detail": "56/56"
+    },
+    {
+      "id": "AUD-03",
+      "desc": "负向测试 38/38 通过",
+      "ok": true,
+      "detail": "38/38"
+    },
+    {
+      "id": "AUD-04",
+      "desc": "哈希测试 9/9 通过",
+      "ok": true,
+      "detail": "9/9"
+    },
+    {
+      "id": "AUD-05",
+      "desc": "浏览器 QA 29/29 通过且无页面错误",
+      "ok": true,
+      "detail": "29/29 page_errors=0"
+    },
+    {
+      "id": "AUD-06",
+      "desc": "浏览器模型哈希与 Node 哈希五场景全部一致",
+      "ok": true,
+      "detail": "A:05b7b95d B:4dbe12d9 C:8b5ced93 D:e12c072a TYPES:a9725a3d"
+    },
+    {
+      "id": "AUD-07",
+      "desc": "Blender 几何检查全部通过",
+      "ok": true,
+      "detail": "28/28 blender=4.5.10 LTS"
+    },
+    {
+      "id": "AUD-08",
+      "desc": "Blender 对象总数与模型汇总一致",
+      "ok": true,
+      "detail": "objects=1096"
+    },
+    {
+      "id": "AUD-09",
+      "desc": "360 帧 plate 全部存在（本地）",
+      "ok": true,
+      "detail": "plates=360 bytes=28572399"
+    },
+    {
+      "id": "AUD-10",
+      "desc": "plate 渲染 hash 绑定与当前一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "AUD-11",
+      "desc": "视频文件存在且 SHA256 与报告一致",
+      "ok": true,
+      "detail": "sha256=b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf frames=360"
+    },
+    {
+      "id": "AUD-12",
+      "desc": "视频检查 6/6 通过且无冻结段",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "AUD-13",
+      "desc": "场景截图与关键帧 23/23 存在",
+      "ok": true,
+      "detail": "shots=23 missing=0"
+    },
+    {
+      "id": "AUD-14",
+      "desc": "渲染清单关键文件哈希与实际文件一致",
+      "ok": true,
+      "detail": "files=10 stale=0"
+    },
+    {
+      "id": "AUD-15",
+      "desc": "八课 + 术语表 + 3 篇 knowledge + README/REPORT 全部存在",
+      "ok": true,
+      "detail": "all present"
+    },
+    {
+      "id": "AUD-16",
+      "desc": "真实执行日志全部存在",
+      "ok": true,
+      "detail": "12 logs"
+    },
+    {
+      "id": "AUD-17",
+      "desc": "真实性等级为 STRUCTURE_VALIDATED，未越级",
+      "ok": true,
+      "detail": "meta.authenticity=STRUCTURE_VALIDATED"
+    }
+  ]
+}

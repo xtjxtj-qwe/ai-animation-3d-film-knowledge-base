@@ -17,6 +17,26 @@
 
 ---
 
+## 2026-12-16（STAGE20-ARCH17 · ARCH-17 地基与基础工程开发完成 / 待正式审核）
+- 变更类型：新增（新实验目录、八课文档、三类正式知识、五场景参数化模型、验证/渲染证据与总览更新；不改 ARCH-01～16 归档成果，不改 `main`；ARCH-17 仅标“开发完成 / 待正式审核”，未归档）
+- 涉及条目：ARCH-17 地基与基础工程（ARCH-17-01 概论 / 02 浅基础 / 03 桩基础 / 04 地层与地下水 / 05 构造与钢筋 / 06 施工流程 / 07 与上部结构连接 / 08 程序化与综合验证）；`experiments/ArchitectureFoundation05/`；`00_Overview/INDEX.md` §41、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`（V1.6，ARCH-17 行 / Stage 20 行 / 进度看板 / 证据索引）、`GAPS.md`（GAP-123～129）；`.gitignore`（仅追加 ARCH-17 日志与忽略规则）
+- 知识来源：ARCH-17 任务书；概念核对资料 GB 50007-2011、GB 50202-2018、JGJ 94-2008、16G101-3、22G101-3、GB 50010（仅术语/概念核对，未逐条实现或做规范符合性结论）；`experiments/ArchitectureFoundation05/lessons/` 与 `knowledge/` 三篇正式条目
+- 变更内容：
+  - **八课与三类知识**：`lessons/ARCH-17-01`～`08` + `GLOSSARY.md`；`knowledge/KNOWLEDGE_ARCH17_FOUNDATION_SYSTEMS.md`（A 领域知识）、`PROCEDURAL_FOUNDATION_MODELING.md`（B 建模与程序化）、`VALIDATION_AND_AUTHENTICITY.md`（C 真实性与验证）。
+  - **统一参数化模型**：唯一参数源 `config/foundation.js`；五场景 A 多层框架+独立基础（420 构件 / 523 关系 / `05b7b95d` / `6206fecc`）、B 剪力墙+筏板（63 / 50 / `4dbe12d9` / `104d9080`）、C 桩基础+多桩承台（261 / 311 / `8b5ced93` / `0c7e11ee`）、D 地层+基坑+地下基础（144 / 138 / `e12c072a` / `7313f3ed`）、TYPES 类型对比（208 / 234 / `a9725a3d` / `8cf2cb03`）；全量哈希 schema `arch17-full-v1`（几何/关系/土层/空间/时间轴/attrs）。
+  - **检查与结果**：OV/SH/DP/SG/RB/CS/SS/PG 共 50 项 ×5 场景 = **250/250**；Node **56/56**；负向 **38/38**（NEG-01～38）；哈希 **9/9**（H01–H09）；浏览器 QA **29/29**（B01–B17）；截图/关键帧 **23/23**；Blender 几何 **28/28**（1096 对象，`foundation_library.blend` / `.glb`）；视频检查 **6/6**；渲染清单与最终一致性审计 **27/27**。结果 JSON 在 `validation/`，权威运行日志 `logs/final_run_ARCH17.log`。
+  - **渲染与图纸**：6 张 SVG（关系图/类型对比/桩承台/钢筋保护层/地层水位/施工时间轴）；Three.js r160 场景（双裁剪/水平下扫剖切/爆炸/高亮/`window.ARCH17`）；React+TS 面板（typecheck + esbuild bundle）；Remotion 4 `FoundationLesson` 12 s 教学短片（H.264 / 1280×720 / 30fps / 360 帧 / 1,926,504 B / sha256 `b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf`，无音轨），对象状态变化驱动（开挖收缩消失、垫层/基础/承台长高、钢筋揭示、模板滑入拆出、桩与上部结构落位、回填增长、爆炸位移），非仅移动相机。
+  - **复用与新增**：只读复用 `ArchitectureFoundation01/src/core/units.js`（TOL/stableStringify/hashOf）、`geometry.js` 检查范式、`ArchitectureFoundation04` 的构件/关系 schema 与浏览器 QA/清单/负向测试范式、`Mechanical3DRenderingHyperFrames01/src/three.min.js`；新增 `config/foundation.js`、`src/core/{model,simulation}.js`、`src/validation/checks.js`、`src/scenes/*`、`src/ui/FoundationPanel.tsx`、`src/remotion/*`、`tests/*`、`drawings/*`、`assets/*`、`lessons/*`、`knowledge/*`。
+  - **关键真实修复**：补齐浏览器全局配置；全量哈希纳入 `attrs`；SH8/RB5/CS4/PG3 改用当前场景模型；DP6 改取最深持力层顶面；`tests/helpers.js` 变异后重算哈希；修正 Three.js `BoxGeometry(sx, sz, sy)` 轴映射（水平楼板不再竖显）；修正 B06/B08/B10 断言与证据；Blender 关系端点接受土层 key/空间 id。
+  - **真实性等级与 GAP**：`STRUCTURE_VALIDATED`（含 GEOMETRY_VALIDATED）；未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED（无地勘/材料/荷载/承载力/沉降/抗浮/渗流/支护/结构计算或规范符合性）。新增 GAP-123～129 全部 OPEN（参数假设、无工程计算、钢筋抽样、桩直桩示意、剖切/土体近似、施工时间轴简化、承台垫层与桩头细部未建模）；GAP-114 保持 OPEN；ARCH-18、ARCH-19 仍为独立“未开始”，未合并且未删减。
+- 验证方式：模型结构 250/250、Node 56/56、负向 38/38、哈希 9/9、浏览器 29/29、截图 23/23、Blender 28/28、视频 6/6、最终审计 27/27（均实际运行，日志与 JSON 入库）；概念解释/文档与实际模型哈希交叉核对
+- 适用技术版本：Blender 4.5.10 LTS / Three.js r160 / Remotion 4.0.550 / React 18.3 / TypeScript 5.6 / Node v22.23.2
+- 实际项目验证：是（`experiments/ArchitectureFoundation05/`）；真实性等级 `STRUCTURE_VALIDATED`；未正式审核、未归档
+- 仓库保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage 16 `412e078`、Stage 17 `4360717`、Stage 18、Stage 19 归档提交 `e5c6bd3b3d6ed52d50863dea4b05b19b95221f4e` 及 ARCH-01～16 实验目录未修改；用户未跟踪 `.miora` 文件未提交；改动限于 `experiments/ArchitectureFoundation05/`、`.gitignore` 追加段与 `00_Overview/` 四个文档
+- 提交 SHA：待回填（见 `experiments/ArchitectureFoundation05/STAGE17_REPORT.md` §15）
+
+---
+
 ## 2026-12-16（STAGE19-ARCHIVE · 第十九阶段正式归档与状态同步）
 - 变更类型：状态归档（仅同步 Stage19 状态文档与一致性检查；不改模型源码、参数、测试逻辑、性能 JSON、渲染画面、GAP 状态或真实性等级）
 - 涉及条目：Stage 19（ARCH-13～16）报告、README、`INDEX.md` §40、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 建筑阶段进度表与本日志；`tests/check_doc_consistency.mjs`、`validation/doc_consistency_results.json`、`logs/stage19_archive_doc_check.log`

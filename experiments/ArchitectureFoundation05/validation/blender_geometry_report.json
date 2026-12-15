@@ -1,0 +1,325 @@
+{
+  "generated_by": "tests/blender_build_check.py",
+  "blender_version": "4.5.10 LTS",
+  "generated_at": "2026-12-15T18:11:21.817895+00:00",
+  "input": "assets\\model_dump.json",
+  "checks": [
+    {
+      "id": "BL-A-COUNT",
+      "description": "场景 A Blender 对象数量与模型一致",
+      "ok": true,
+      "detail": "420/420"
+    },
+    {
+      "id": "BL-A-DIMS",
+      "description": "场景 A 所有构件尺寸为正且有限（mm→m 换算）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0"
+    },
+    {
+      "id": "BL-A-DIMCHECK",
+      "description": "场景 A Blender 对象外形尺寸与模型一致（误差≤2mm）",
+      "ok": true,
+      "detail": "checked=420 errors=0 sample=[]"
+    },
+    {
+      "id": "BL-A-REL",
+      "description": "场景 A 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=523 bad=0"
+    },
+    {
+      "id": "BL-A-RANGE",
+      "description": "场景 A 竖向范围与地面以上结构存在",
+      "ok": true,
+      "detail": "z=[-1.70,10.80]m total_volume=2714.76m3"
+    },
+    {
+      "id": "BL-B-COUNT",
+      "description": "场景 B Blender 对象数量与模型一致",
+      "ok": true,
+      "detail": "63/63"
+    },
+    {
+      "id": "BL-B-DIMS",
+      "description": "场景 B 所有构件尺寸为正且有限（mm→m 换算）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0"
+    },
+    {
+      "id": "BL-B-DIMCHECK",
+      "description": "场景 B Blender 对象外形尺寸与模型一致（误差≤2mm）",
+      "ok": true,
+      "detail": "checked=63 errors=0 sample=[]"
+    },
+    {
+      "id": "BL-B-REL",
+      "description": "场景 B 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=50 bad=0"
+    },
+    {
+      "id": "BL-B-RANGE",
+      "description": "场景 B 竖向范围与地面以上结构存在",
+      "ok": true,
+      "detail": "z=[-1.90,9.90]m total_volume=2230.92m3"
+    },
+    {
+      "id": "BL-C-COUNT",
+      "description": "场景 C Blender 对象数量与模型一致",
+      "ok": true,
+      "detail": "261/261"
+    },
+    {
+      "id": "BL-C-DIMS",
+      "description": "场景 C 所有构件尺寸为正且有限（mm→m 换算）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0"
+    },
+    {
+      "id": "BL-C-DIMCHECK",
+      "description": "场景 C Blender 对象外形尺寸与模型一致（误差≤2mm）",
+      "ok": true,
+      "detail": "checked=261 errors=0 sample=[]"
+    },
+    {
+      "id": "BL-C-REL",
+      "description": "场景 C 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=311 bad=0"
+    },
+    {
+      "id": "BL-C-RANGE",
+      "description": "场景 C 竖向范围与地面以上结构存在",
+      "ok": true,
+      "detail": "z=[-22.00,6.20]m total_volume=61802.51m3"
+    },
+    {
+      "id": "BL-D-COUNT",
+      "description": "场景 D Blender 对象数量与模型一致",
+      "ok": true,
+      "detail": "144/144"
+    },
+    {
+      "id": "BL-D-DIMS",
+      "description": "场景 D 所有构件尺寸为正且有限（mm→m 换算）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0"
+    },
+    {
+      "id": "BL-D-DIMCHECK",
+      "description": "场景 D Blender 对象外形尺寸与模型一致（误差≤2mm）",
+      "ok": true,
+      "detail": "checked=144 errors=0 sample=[]"
+    },
+    {
+      "id": "BL-D-REL",
+      "description": "场景 D 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=138 bad=0"
+    },
+    {
+      "id": "BL-D-RANGE",
+      "description": "场景 D 竖向范围与地面以上结构存在",
+      "ok": true,
+      "detail": "z=[-22.00,1.20]m total_volume=58299.36m3"
+    },
+    {
+      "id": "BL-TYPES-COUNT",
+      "description": "场景 TYPES Blender 对象数量与模型一致",
+      "ok": true,
+      "detail": "208/208"
+    },
+    {
+      "id": "BL-TYPES-DIMS",
+      "description": "场景 TYPES 所有构件尺寸为正且有限（mm→m 换算）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0"
+    },
+    {
+      "id": "BL-TYPES-DIMCHECK",
+      "description": "场景 TYPES Blender 对象外形尺寸与模型一致（误差≤2mm）",
+      "ok": true,
+      "detail": "checked=208 errors=0 sample=[]"
+    },
+    {
+      "id": "BL-TYPES-REL",
+      "description": "场景 TYPES 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=234 bad=0"
+    },
+    {
+      "id": "BL-TYPES-RANGE",
+      "description": "场景 TYPES 竖向范围与地面以上结构存在",
+      "ok": true,
+      "detail": "z=[-22.00,1.40]m total_volume=58485.45m3"
+    },
+    {
+      "id": "BL-UNIQUE-NAMES",
+      "description": "Blender 资产库对象命名唯一",
+      "ok": true,
+      "detail": "total=1096"
+    },
+    {
+      "id": "BL-TOTAL",
+      "description": "五场景对象总数与输入一致",
+      "ok": true,
+      "detail": "1096"
+    },
+    {
+      "id": "BL-EXPORT-GLB",
+      "description": "GLB 资产导出成功",
+      "ok": true,
+      "detail": "1671212 bytes"
+    }
+  ],
+  "scenarios": {
+    "A": {
+      "label": "多层框架 + 独立基础",
+      "hash": "05b7b95d",
+      "hash_full": "6206fecc",
+      "objects": 420,
+      "mesh_objects": 420,
+      "type_counts": {
+        "foundation_isolated_step": 24,
+        "foundation_cushion": 12,
+        "rebar": 192,
+        "column_dowel": 48,
+        "formwork": 48,
+        "column": 12,
+        "foundation_beam": 17,
+        "beam": 51,
+        "slab": 3,
+        "soil_excavation": 1,
+        "pit_boundary": 4,
+        "setting_out": 4,
+        "soil_backfill": 4
+      },
+      "z_min_m": -1.7,
+      "z_max_m": 10.8,
+      "total_volume_m3": 2714.761,
+      "collection": "ARCH17_A",
+      "root": "ARCH17_ROOT_A"
+    },
+    "B": {
+      "label": "剪力墙 + 筏板基础",
+      "hash": "4dbe12d9",
+      "hash_full": "104d9080",
+      "objects": 63,
+      "mesh_objects": 63,
+      "type_counts": {
+        "foundation_raft": 1,
+        "foundation_cushion": 1,
+        "rebar": 32,
+        "formwork": 4,
+        "shear_wall": 9,
+        "slab": 3,
+        "soil_excavation": 1,
+        "pit_boundary": 4,
+        "setting_out": 4,
+        "soil_backfill": 4
+      },
+      "z_min_m": -1.9,
+      "z_max_m": 9.9,
+      "total_volume_m3": 2230.919,
+      "collection": "ARCH17_B",
+      "root": "ARCH17_ROOT_B"
+    },
+    "C": {
+      "label": "框架 + 桩基础 + 多桩承台",
+      "hash": "8b5ced93",
+      "hash_full": "0c7e11ee",
+      "objects": 261,
+      "mesh_objects": 261,
+      "type_counts": {
+        "soil_layer": 5,
+        "groundwater": 1,
+        "setting_out": 4,
+        "pit_boundary": 4,
+        "soil_excavation": 1,
+        "pile_cap": 4,
+        "rebar": 128,
+        "formwork": 16,
+        "pile": 16,
+        "pile_dowel": 64,
+        "column": 4,
+        "beam": 8,
+        "slab": 2,
+        "soil_backfill": 4
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 6.2,
+      "total_volume_m3": 61802.514,
+      "collection": "ARCH17_C",
+      "root": "ARCH17_ROOT_C"
+    },
+    "D": {
+      "label": "地层剖面 + 基坑 + 地下基础",
+      "hash": "e12c072a",
+      "hash_full": "7313f3ed",
+      "objects": 144,
+      "mesh_objects": 144,
+      "type_counts": {
+        "soil_layer": 18,
+        "groundwater": 4,
+        "pit_boundary": 4,
+        "soil_excavation": 1,
+        "foundation_isolated_step": 8,
+        "foundation_cushion": 4,
+        "rebar": 64,
+        "column_dowel": 16,
+        "formwork": 16,
+        "column": 4,
+        "beam": 4,
+        "slab": 1
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 1.2,
+      "total_volume_m3": 58299.357,
+      "collection": "ARCH17_D",
+      "root": "ARCH17_ROOT_D"
+    },
+    "TYPES": {
+      "label": "浅基础与桩基础对比",
+      "hash": "a9725a3d",
+      "hash_full": "8cf2cb03",
+      "objects": 208,
+      "mesh_objects": 208,
+      "type_counts": {
+        "soil_layer": 5,
+        "groundwater": 1,
+        "foundation_isolated_step": 2,
+        "foundation_cushion": 5,
+        "rebar": 121,
+        "column_dowel": 12,
+        "formwork": 24,
+        "column": 4,
+        "foundation_strip": 1,
+        "wall": 1,
+        "foundation_combined": 1,
+        "foundation_raft": 1,
+        "shear_wall": 2,
+        "box_base_slab": 1,
+        "box_wall": 5,
+        "box_top_slab": 1,
+        "pile_cap": 1,
+        "pile": 4,
+        "pile_dowel": 16
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 1.4,
+      "total_volume_m3": 58485.446,
+      "collection": "ARCH17_TYPES",
+      "root": "ARCH17_ROOT_TYPES"
+    }
+  },
+  "ok": true,
+  "blend": {
+    "path": "assets\\foundation_library.blend",
+    "size_bytes": 7777289
+  },
+  "glb": {
+    "path": "assets\\foundation_library.glb",
+    "size_bytes": 1671212
+  }
+}

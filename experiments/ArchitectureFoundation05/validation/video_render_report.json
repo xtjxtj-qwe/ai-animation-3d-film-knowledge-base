@@ -1,0 +1,132 @@
+{
+  "generated_by": "tests/check_video.mjs",
+  "generated_at": "2026-12-15T18:13:38.648Z",
+  "file": "renders/ARCH17_foundation_lesson.mp4",
+  "size_bytes": 1926504,
+  "sha256": "b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf",
+  "container": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duration_s": 12,
+  "bit_rate": 1284336,
+  "video": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuvj420p",
+    "fps": "30/1",
+    "avg_frame_rate": "30/1",
+    "nb_frames": 360,
+    "duration_s": 12
+  },
+  "audio_streams": 0,
+  "renderer": "Remotion 4 composition FoundationLesson (360 Three.js WebGL plates + TSX overlays)",
+  "plates_binding": {
+    "plates_written": 360,
+    "hash_binding": {
+      "A": {
+        "hash": "05b7b95d",
+        "hashFull": "6206fecc",
+        "label": "多层框架 + 独立基础"
+      },
+      "B": {
+        "hash": "4dbe12d9",
+        "hashFull": "104d9080",
+        "label": "剪力墙 + 筏板基础"
+      },
+      "C": {
+        "hash": "8b5ced93",
+        "hashFull": "0c7e11ee",
+        "label": "框架 + 桩基础 + 多桩承台"
+      },
+      "D": {
+        "hash": "e12c072a",
+        "hashFull": "7313f3ed",
+        "label": "地层剖面 + 基坑 + 地下基础"
+      },
+      "TYPES": {
+        "hash": "a9725a3d",
+        "hashFull": "8cf2cb03",
+        "label": "浅基础与桩基础对比"
+      }
+    },
+    "plates_total_bytes": 28572399
+  },
+  "decoded_frame_evidence": [
+    {
+      "time_s": 0.5,
+      "file": "renders/video_frames/video_t0_5.jpg",
+      "size_bytes": 119426,
+      "sha256": "601e6220b3ca52d6f945b9b892800a18a851ffcfe8c83be2e347a63ce823da60"
+    },
+    {
+      "time_s": 2.5,
+      "file": "renders/video_frames/video_t2_5.jpg",
+      "size_bytes": 125446,
+      "sha256": "6fdadb88f44aa7f8739455f1446a6155aba7d3e92ea7be113bceeddaa4e5aec3"
+    },
+    {
+      "time_s": 4.5,
+      "file": "renders/video_frames/video_t4_5.jpg",
+      "size_bytes": 124156,
+      "sha256": "adfe0319b25d80420f09c930acd23afba1e140af4cc7d4020a1da357be179390"
+    },
+    {
+      "time_s": 7,
+      "file": "renders/video_frames/video_t7.jpg",
+      "size_bytes": 116770,
+      "sha256": "4fec52e344d76cbf821513b3bfea1781afb7574cb9020925b6402aa9753cda09"
+    },
+    {
+      "time_s": 9,
+      "file": "renders/video_frames/video_t9.jpg",
+      "size_bytes": 143274,
+      "sha256": "ff09946feb4ad578fe87eaba57163a518896aa6c1ee2a752a678216aa5b147ff"
+    },
+    {
+      "time_s": 11,
+      "file": "renders/video_frames/video_t11.jpg",
+      "size_bytes": 138162,
+      "sha256": "d290f0c5f88f4493eb65fbbc637891e3cbf96c65bdebd07dcdb206f3946759a1"
+    }
+  ],
+  "distinct_decoded_frames": 6,
+  "freezedetect_hits": 0,
+  "checks": [
+    {
+      "id": "V01",
+      "description": "MP4 文件存在且体积合理",
+      "ok": true,
+      "detail": "1926504 bytes"
+    },
+    {
+      "id": "V02",
+      "description": "视频编码 H.264 / 1280×720 / 30fps",
+      "ok": true,
+      "detail": "h264 1280x720 30/1"
+    },
+    {
+      "id": "V03",
+      "description": "总帧数 360、时长约 12.0s",
+      "ok": true,
+      "detail": "frames=360 duration=12.000000s"
+    },
+    {
+      "id": "V04",
+      "description": "解码抽取的 6 张帧图像互不相同（真实画面变化）",
+      "ok": true,
+      "detail": "6/6 distinct"
+    },
+    {
+      "id": "V05",
+      "description": "全片无 ≥0.5s 冻结段落（画面持续随对象状态变化）",
+      "ok": true,
+      "detail": "freezedetect hits=0"
+    },
+    {
+      "id": "V06",
+      "description": "渲染绑定最终模型哈希（五场景）",
+      "ok": true,
+      "detail": "{\"A\":\"05b7b95d\",\"B\":\"4dbe12d9\",\"C\":\"8b5ced93\",\"D\":\"e12c072a\",\"TYPES\":\"a9725a3d\"}"
+    }
+  ],
+  "ok": true
+}

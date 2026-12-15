@@ -88,3 +88,12 @@ experiments/ArchitectureFoundation04/renders/frames/
 experiments/ArchitectureFoundation04/tests/_qa_shots/
 # 渲染清单负向测试派生的坏清单（可重跑 manifest_negative.mjs 复现，结果 JSON 入库）
 experiments/ArchitectureFoundation04/validation/_negative/
+
+# 第二十阶段建筑实验（ARCH-17）：运行日志属于验收证据，必须入库（含失败/修复过程）
+!experiments/ArchitectureFoundation05/logs/*.log
+# 浏览器临时 profile 不入库
+experiments/ArchitectureFoundation05/logs/.chrome-cdp-profile/
+# 逐帧 JPEG（360 帧约 29 MB，可由 tests/render_plates.mjs 重跑；交付物是关键帧/视图/字幕版 MP4/渲染清单）
+experiments/ArchitectureFoundation05/renders/plates/
+# 依赖目录由 npm install 安装，不入库（lockfile 入库）
+experiments/ArchitectureFoundation05/node_modules/

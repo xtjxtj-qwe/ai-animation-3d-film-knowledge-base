@@ -1,0 +1,23 @@
+{
+  "name": "architecture-foundation05",
+  "version": "17.0.0",
+  "private": true,
+  "description": "ARCH-17 地基与基础工程：Three.js 场景、React+TypeScript 控制面板与 Remotion 教学短片构建脚本",
+  "scripts": {
+    "panel:build": "esbuild src/ui/FoundationPanel.tsx --bundle --format=iife --minify --define:process.env.NODE_ENV=\\\"production\\\" --outfile=src/scenes/control_panel.bundle.js",
+    "panel:typecheck": "tsc --noEmit -p src/ui/tsconfig.json",
+    "remotion:render": "remotion render src/remotion/index.tsx FoundationLesson renders/ARCH17_foundation_lesson.mp4 --public-dir=renders --browser-executable=\"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\" --codec=h264 --crf=20 --concurrency=2"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "@remotion/cli": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.3"
+  }
+}

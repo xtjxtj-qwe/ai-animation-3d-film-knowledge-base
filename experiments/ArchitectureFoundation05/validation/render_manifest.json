@@ -1,0 +1,548 @@
+{
+  "schema": "arch17-render-manifest-v1",
+  "generated_by": "tests/write_render_manifest.mjs",
+  "generated_at": "2026-12-15T18:13:38.947Z",
+  "stage": "ARCH-17 地基与基础工程",
+  "status": "开发完成 / 待正式审核",
+  "authenticity": "STRUCTURE_VALIDATED (GEOMETRY_VALIDATED)",
+  "branch": "learning/architecture-foundation-05",
+  "scenarios": {
+    "A": {
+      "label": "多层框架 + 独立基础",
+      "hash": "05b7b95d",
+      "hashFull": "6206fecc",
+      "components": 420,
+      "relations": 523,
+      "z_min": -1700,
+      "z_max": 10800
+    },
+    "B": {
+      "label": "剪力墙 + 筏板基础",
+      "hash": "4dbe12d9",
+      "hashFull": "104d9080",
+      "components": 63,
+      "relations": 50,
+      "z_min": -1900,
+      "z_max": 9900
+    },
+    "C": {
+      "label": "框架 + 桩基础 + 多桩承台",
+      "hash": "8b5ced93",
+      "hashFull": "0c7e11ee",
+      "components": 261,
+      "relations": 311,
+      "z_min": -22000,
+      "z_max": 6200
+    },
+    "D": {
+      "label": "地层剖面 + 基坑 + 地下基础",
+      "hash": "e12c072a",
+      "hashFull": "7313f3ed",
+      "components": 144,
+      "relations": 138,
+      "z_min": -22000,
+      "z_max": 1200
+    },
+    "TYPES": {
+      "label": "浅基础与桩基础对比",
+      "hash": "a9725a3d",
+      "hashFull": "8cf2cb03",
+      "components": 208,
+      "relations": 234,
+      "z_min": -22000,
+      "z_max": 1400
+    }
+  },
+  "validation": {
+    "model_structure_checks": {
+      "checks_per_scenario": 50,
+      "all_scenarios_ok": true,
+      "scenario_matrix": {
+        "A": {
+          "passed": 50,
+          "total": 50,
+          "ok": true
+        },
+        "B": {
+          "passed": 50,
+          "total": 50,
+          "ok": true
+        },
+        "C": {
+          "passed": 50,
+          "total": 50,
+          "ok": true
+        },
+        "D": {
+          "passed": 50,
+          "total": 50,
+          "ok": true
+        },
+        "TYPES": {
+          "passed": 50,
+          "total": 50,
+          "ok": true
+        }
+      }
+    },
+    "node_tests": {
+      "total": 56,
+      "passed": 56,
+      "failed": 0,
+      "ok": true,
+      "groups": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "SH": {
+          "passed": 8,
+          "total": 8
+        },
+        "DP": {
+          "passed": 7,
+          "total": 7
+        },
+        "SG": {
+          "passed": 6,
+          "total": 6
+        },
+        "RB": {
+          "passed": 6,
+          "total": 6
+        },
+        "CS": {
+          "passed": 6,
+          "total": 6
+        },
+        "SS": {
+          "passed": 6,
+          "total": 6
+        },
+        "PG": {
+          "passed": 6,
+          "total": 6
+        },
+        "NODE": {
+          "passed": 6,
+          "total": 6
+        }
+      },
+      "model": {
+        "scenario": "A",
+        "hash": "05b7b95d",
+        "hashFull": "6206fecc",
+        "components": 420,
+        "relations": 523
+      }
+    },
+    "negative_tests": {
+      "total": 38,
+      "passed": 38,
+      "failed": 0,
+      "ok": true
+    },
+    "hash_tests": {
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "ok": true
+    },
+    "browser_qa": {
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "ok": true
+    },
+    "blender_geometry": {
+      "ok": true,
+      "checks": 28,
+      "passed": 28,
+      "blender_version": "4.5.10 LTS",
+      "scenarios": {
+        "A": {
+          "objects": 420,
+          "collection": "ARCH17_A",
+          "hash": "05b7b95d"
+        },
+        "B": {
+          "objects": 63,
+          "collection": "ARCH17_B",
+          "hash": "4dbe12d9"
+        },
+        "C": {
+          "objects": 261,
+          "collection": "ARCH17_C",
+          "hash": "8b5ced93"
+        },
+        "D": {
+          "objects": 144,
+          "collection": "ARCH17_D",
+          "hash": "e12c072a"
+        },
+        "TYPES": {
+          "objects": 208,
+          "collection": "ARCH17_TYPES",
+          "hash": "a9725a3d"
+        }
+      },
+      "blend": {
+        "path": "assets\\foundation_library.blend",
+        "size_bytes": 7777289
+      },
+      "glb": {
+        "path": "assets\\foundation_library.glb",
+        "size_bytes": 1671212
+      }
+    },
+    "scene_screenshots": {
+      "total": 23,
+      "ok": 23
+    },
+    "plate_frames": {
+      "written": 360,
+      "total": 360,
+      "total_bytes": 28572399,
+      "elapsed_ms": 49200,
+      "format": "jpeg",
+      "width": 1280,
+      "height": 720,
+      "hash_binding": {
+        "A": {
+          "hash": "05b7b95d",
+          "hashFull": "6206fecc",
+          "label": "多层框架 + 独立基础"
+        },
+        "B": {
+          "hash": "4dbe12d9",
+          "hashFull": "104d9080",
+          "label": "剪力墙 + 筏板基础"
+        },
+        "C": {
+          "hash": "8b5ced93",
+          "hashFull": "0c7e11ee",
+          "label": "框架 + 桩基础 + 多桩承台"
+        },
+        "D": {
+          "hash": "e12c072a",
+          "hashFull": "7313f3ed",
+          "label": "地层剖面 + 基坑 + 地下基础"
+        },
+        "TYPES": {
+          "hash": "a9725a3d",
+          "hashFull": "8cf2cb03",
+          "label": "浅基础与桩基础对比"
+        }
+      }
+    },
+    "video": {
+      "ok": true,
+      "file": "renders/ARCH17_foundation_lesson.mp4",
+      "size_bytes": 1926504,
+      "sha256": "b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf",
+      "duration_s": 12,
+      "video": {
+        "codec": "h264",
+        "width": 1280,
+        "height": 720,
+        "pix_fmt": "yuvj420p",
+        "fps": "30/1",
+        "avg_frame_rate": "30/1",
+        "nb_frames": 360,
+        "duration_s": 12
+      },
+      "bit_rate": 1284336,
+      "renderer": "Remotion 4 composition FoundationLesson (360 Three.js WebGL plates + TSX overlays)",
+      "distinct_decoded_frames": 6,
+      "freezedetect_hits": 0,
+      "checks": [
+        {
+          "id": "V01",
+          "description": "MP4 文件存在且体积合理",
+          "ok": true,
+          "detail": "1926504 bytes"
+        },
+        {
+          "id": "V02",
+          "description": "视频编码 H.264 / 1280×720 / 30fps",
+          "ok": true,
+          "detail": "h264 1280x720 30/1"
+        },
+        {
+          "id": "V03",
+          "description": "总帧数 360、时长约 12.0s",
+          "ok": true,
+          "detail": "frames=360 duration=12.000000s"
+        },
+        {
+          "id": "V04",
+          "description": "解码抽取的 6 张帧图像互不相同（真实画面变化）",
+          "ok": true,
+          "detail": "6/6 distinct"
+        },
+        {
+          "id": "V05",
+          "description": "全片无 ≥0.5s 冻结段落（画面持续随对象状态变化）",
+          "ok": true,
+          "detail": "freezedetect hits=0"
+        },
+        {
+          "id": "V06",
+          "description": "渲染绑定最终模型哈希（五场景）",
+          "ok": true,
+          "detail": "{\"A\":\"05b7b95d\",\"B\":\"4dbe12d9\",\"C\":\"8b5ced93\",\"D\":\"e12c072a\",\"TYPES\":\"a9725a3d\"}"
+        }
+      ]
+    }
+  },
+  "key_files": [
+    {
+      "path": "renders/ARCH17_foundation_lesson.mp4",
+      "size_bytes": 1926504,
+      "sha256": "b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf"
+    },
+    {
+      "path": "assets/foundation_library.blend",
+      "size_bytes": 7777289,
+      "sha256": "9a428ef4bf0ba995b858ace2fb446e8ced260004254df6456d75bf9e04b14810"
+    },
+    {
+      "path": "assets/foundation_library.glb",
+      "size_bytes": 1671212,
+      "sha256": "31f3ed6b7f817a66adf1b1ec2461fbb38d7c3659db5f2d813e6bdc171550411c"
+    },
+    {
+      "path": "config/foundation.js",
+      "size_bytes": 12208,
+      "sha256": "deb587bef3cbc0702d4223d07335e330a2ad1359a9be5d6823b65144d0c61b87"
+    },
+    {
+      "path": "src/core/model.js",
+      "size_bytes": 46011,
+      "sha256": "6adab5fc0a90b403a1c1403e2fec0e046205b96ba7f44ae5ce8b6198d7c46bed"
+    },
+    {
+      "path": "src/core/simulation.js",
+      "size_bytes": 6866,
+      "sha256": "fc1366846eb75c562c1c2e4a5da5390d2a6f46d701d240c6a1cd6f131b5169f0"
+    },
+    {
+      "path": "src/validation/checks.js",
+      "size_bytes": 53558,
+      "sha256": "76b65634d362405c58389c5a2c703392dbd47288301764e5759fe69d5fa5f1a7"
+    },
+    {
+      "path": "src/scenes/scene.js",
+      "size_bytes": 17496,
+      "sha256": "81a80d11e29adef83d08d834971f023b6e4a22e60b29a3c824382a7513c55d9f"
+    },
+    {
+      "path": "src/ui/FoundationPanel.tsx",
+      "size_bytes": 8176,
+      "sha256": "b46db203c59953515a30e2a825e4d9a24b5f17b91bde1d0d7bb5a8e8f3801695"
+    },
+    {
+      "path": "src/remotion/index.tsx",
+      "size_bytes": 4680,
+      "sha256": "3c756762d9517aab5a3fe7910bdb362db22bc45f1552026032674c4bc1625587"
+    }
+  ],
+  "drawings": [
+    {
+      "path": "drawings/construction_timeline.svg",
+      "sha256": "d1dd09a1d83ffad5b83910e32c4240c7f7e35d6f3066a4d9889a76aa7cd96c3f"
+    },
+    {
+      "path": "drawings/overview_upper_foundation_soil.svg",
+      "sha256": "93d6a1503b44ddac67f662f2767e0eaa6fa329d5dbfc6324b1d252130889febb"
+    },
+    {
+      "path": "drawings/pile_cap_detail.svg",
+      "sha256": "c614ec8a695d5ab109c18aa8c25ff13c7cc58f1db42e54af37b956f35f162730"
+    },
+    {
+      "path": "drawings/rebar_cover_section.svg",
+      "sha256": "f5753dda05297b591ac34cf99a8e1257f00ef68f0d4f19c99c69d21b2b173a89"
+    },
+    {
+      "path": "drawings/shallow_foundation_types.svg",
+      "sha256": "d5a4690c8033c8f2abe4ed9a097f323fc2c8eb2704be21a24b28f0bb0d192366"
+    },
+    {
+      "path": "drawings/soil_strata_groundwater.svg",
+      "sha256": "046dbb41a904e43edda7b0281cb47a97744b05cf3fcafa4c0f48ad6f3e790571"
+    }
+  ],
+  "screenshots": [
+    {
+      "path": "renders/views/A_overview.png",
+      "kind": "view",
+      "ok": true,
+      "sha256": "2cc331c67270bce27ec6d86fa82e6530df684804bed0b9a54b50aacf4612f25c",
+      "size_bytes": 225641
+    },
+    {
+      "path": "renders/views/B_overview.png",
+      "kind": "view",
+      "ok": true,
+      "sha256": "62a14965e3afd790aecc3eba03010248fed4ee6c5c4a70fcb7fdba8c42105f0c",
+      "size_bytes": 218157
+    },
+    {
+      "path": "renders/views/C_overview.png",
+      "kind": "view",
+      "ok": true,
+      "sha256": "49539ea6d8887ff686b250723d2dfda84e1a352a600243f566e2bd3c5086cfc8",
+      "size_bytes": 257718
+    },
+    {
+      "path": "renders/views/D_strata_pit.png",
+      "kind": "view",
+      "ok": true,
+      "sha256": "8a54898f38af8026edb2091a6872cc94514d2163fedaefac12fd2d4db88717a5",
+      "size_bytes": 270015
+    },
+    {
+      "path": "renders/views/TYPES_compare.png",
+      "kind": "view",
+      "ok": true,
+      "sha256": "657ba563f94a0883c89deba3b5707a1fcf74e41365e6ec12089877faa2eed28c",
+      "size_bytes": 242579
+    },
+    {
+      "path": "renders/views/C_pile_detail.png",
+      "kind": "detail",
+      "ok": true,
+      "sha256": "1c3e88d52ac11f6597a81bb156de74a2d33cdf9a09d2ca5dc6033f55e77554ac",
+      "size_bytes": 224322
+    },
+    {
+      "path": "renders/views/A_rebar_detail.png",
+      "kind": "detail",
+      "ok": true,
+      "sha256": "8b30bc9ff2fed1c639a752e7b9b1937668c1f4059630754504c503f97b288cc9",
+      "size_bytes": 133991
+    },
+    {
+      "path": "renders/views/A_plan.png",
+      "kind": "view",
+      "ok": true,
+      "sha256": "726b17642e52248dbfc9e67901cbefa15feceec577c8cb8e26b2fbb757b026d3",
+      "size_bytes": 97609
+    },
+    {
+      "path": "renders/keyframes/kf_000_setting_out.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "7d9a56aa232c9d259c85489c454a1c5f46e4dcd3eb49122586aa21d021deaa95",
+      "size_bytes": 199992
+    },
+    {
+      "path": "renders/keyframes/kf_020_excavation.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "d764d8ffcaba9b2aa76a249c3267a29538e5b0fe0b6c7878f686c74931f2b2c7",
+      "size_bytes": 189734
+    },
+    {
+      "path": "renders/keyframes/kf_050_rebar.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "d6b4775328997d646ac872ba96b1698f52acc15b10ef15111e51c0931a0d1d94",
+      "size_bytes": 202761
+    },
+    {
+      "path": "renders/keyframes/kf_062_formwork.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "086e5787d7564ebd864d0b81ca5362fd381076e79f5f5296af0e20ca2299e5d6",
+      "size_bytes": 220557
+    },
+    {
+      "path": "renders/keyframes/kf_076_concrete.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "757143ed3a5ec866058292470e025acaf53d0c978a0b1202e14c222edca41a38",
+      "size_bytes": 236328
+    },
+    {
+      "path": "renders/keyframes/kf_100_superstructure.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "2f72fae33f6d3eb40c80e55ee3f56016abebade89a21936cfcaf0728b2ecc9f9",
+      "size_bytes": 225485
+    },
+    {
+      "path": "renders/keyframes/kf_128_B_excavation.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "43e49e032206f418541fe9bfe2671429d8d6c617977d801de5b0046e8f51d0b1",
+      "size_bytes": 191499
+    },
+    {
+      "path": "renders/keyframes/kf_156_B_raft_rebar.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "ca1b324db89ffb03fca044c356249a3ba7d112ce4602e58180278fb2f5df165e",
+      "size_bytes": 242222
+    },
+    {
+      "path": "renders/keyframes/kf_176_B_superstructure.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "efbe4f0df2a741584e3662d904f35e87d3443f3cf9f4ebf952e30a9465b80347",
+      "size_bytes": 207930
+    },
+    {
+      "path": "renders/keyframes/kf_194_C_piling.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "e31fe426be79997af5fc2b29e4560d1c4c83113d701239c1b45db4c5fb624763",
+      "size_bytes": 241226
+    },
+    {
+      "path": "renders/keyframes/kf_226_C_cap_rebar.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "463a1a9dde3e4b585c06faebb1b17f9bfe460573128ee92676ddd4108899420d",
+      "size_bytes": 255128
+    },
+    {
+      "path": "renders/keyframes/kf_248_C_complete.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "d7671638ebd34568e60cbb7d0a70afda38c9d47be19ae7bcb476ee8454464462",
+      "size_bytes": 257724
+    },
+    {
+      "path": "renders/keyframes/kf_270_D_cut_sweep.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "56e714afa9b28ac636b123b35619ce9e2f1a45e9faf0fc089f367ddf85025399",
+      "size_bytes": 303943
+    },
+    {
+      "path": "renders/keyframes/kf_300_D_cut_sweep2.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "8a54898f38af8026edb2091a6872cc94514d2163fedaefac12fd2d4db88717a5",
+      "size_bytes": 270015
+    },
+    {
+      "path": "renders/keyframes/kf_330_T_explode.png",
+      "kind": "keyframe",
+      "ok": true,
+      "sha256": "ef6e92a57b4d9f3134c8971aa7a59b46403606d50b321485f3d09596bad3f5ec",
+      "size_bytes": 242746
+    }
+  ],
+  "gaps": [
+    "GAP-123",
+    "GAP-124",
+    "GAP-125",
+    "GAP-126",
+    "GAP-127",
+    "GAP-128",
+    "GAP-129"
+  ]
+}
