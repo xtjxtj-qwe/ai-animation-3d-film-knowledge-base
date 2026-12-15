@@ -30,7 +30,7 @@
 - 适用技术版本：Three.js r187 / WebGL2 / HeadlessChrome/158；Blender 4.x 基线未变
 - 实际项目验证：是（`experiments/ArchitectureFoundation04/`）；真实性等级仍为 `STRUCTURE_VALIDATED`，不升 PHYSICS/ENGINEERING；GAP-114～122 全部 OPEN；ARCH-17/18/19 仍未开始；未启动 Stage20
 - 仓库保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage16 `412e078`、Stage17 `4360717`、Stage18 归档提交未修改；性能 JSON SHA256 `dc7d82ff76fb60a2415a2d24d50cab4613da7e827bbd31d0a681aff0f09e6fff`、视频 SHA256 `7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71` 不变
-- 归档提交 SHA：待回填
+- 归档提交 SHA：`e5c6bd3b3d6ed52d50863dea4b05b19b95221f4e`（其后 SHA 回填提交以本分支 HEAD 为准）
 
 ---
 
