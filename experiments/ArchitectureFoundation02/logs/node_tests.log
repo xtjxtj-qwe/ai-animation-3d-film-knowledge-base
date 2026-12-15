@@ -1,0 +1,53 @@
+==============================================================================
+time      : 2026-12-15T11:01:45.411Z  (local Tue Dec 15 2026 19:01:45 GMT+0800 (中国标准时间))
+host      : DESKTOP-LIUV0SU  win32 10.0.19045
+node      : v26.11.1
+cwd       : G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation02
+command   : node tests/run_node_tests.js
+note      : 默认模型 + 3/8 层变体 + 12 项负向变异
+------------------------------------------------------------------------------
+PASS T01-BUILD 默认模型可构建、构件与关系非空 :: 652 构件 / 842 关系 / hash 49c3bd29
+PASS T02-CHECKS-ALL 全部结构检查通过 :: 25/25（A/B/C/D/E/F/G 七组）
+PASS T03-COMPONENT-FORMULA 构件数量=参数推导值（不写死） :: foundation=16 column=96 beam_x=72 beam_y=72 beam_secondary=36 slab=49 stair_step=144 stair_landing=12 lift_door=12
+PASS T04-SLAB-LAYOUT 楼板按分格扣除核心筒，屋面满铺 :: 6 个有板层，核心筒分格仅在屋面铺板
+PASS T05-RELATION-FORMULA 关系数量=构件数量推导值 :: 关系合计 842，板四边 196 条
+PASS T06-HASH-STABILITY 同参数重建哈希一致，参数变化则变化 :: 默认 49c3bd29 / 7 层 279712ac / 变轴网 814d087e
+PASS T07-DETERMINISTIC-ORDER 构件与关系生成顺序确定（可复现） :: 652 构件 / 842 关系顺序稳定
+PASS T08-SLAB-FOUR-EDGE 复用 Stage 16 校验器：每板四边都有真实边梁 :: 49 块板 × 4 边 = 196 条边梁支承，四边全覆盖（49/49 板完整），接触面积>0、梁顶=板底
+PASS T09-BEAM-SUPPORT-GEOMETRY 主梁两端几何上真的落在柱面（独立重算） :: 144 根主梁独立复核通过
+PASS T10-COLUMN-CHAIN-GEOMETRY 柱链从基础到屋面连续（独立重算，不依赖关系表） :: 16 条柱链 × 6 段连续
+PASS T11-WALL-CHAIN-GEOMETRY 剪力墙与筒壁上下连续（独立重算） :: 8 组墙链（含门洞两侧与过梁处理）
+PASS T12-LEVELS-AND-HEIGHT 六个有板层（5 层楼板 + 屋面）与总高一致 :: F2/F3/F4/F5/F6/RF，总高 23400 mm
+PASS T13-SLAB-BEAM-LEVEL 板顶=楼层标高、板底=梁顶（逐板重算） :: 49 块板逐块核对
+PASS T14-NO-INTERPENETRATION 构件两两无体积穿插 :: 652 构件两两比对，最大穿插 0 mm³
+PASS T15-STAIR-RISERS 每层 26 级、逐级 150（独立重算） :: 26 级/层 × 6 层
+PASS T16-STAIR-TREADS 踏步 280 连续、不越出楼梯井 :: 12 级/跑 × 2 跑 × 6 层
+PASS T17-STAIR-LANDINGS 楼层平台/中间平台标高与支承关系正确 :: 6 层平台标高与搭接通过
+PASS T18-LIFT-CAR 轿厢在井道净空内、四侧留净距、不跨层 :: 轿厢 1800×1600×2300 停靠 F3，净距 ≥ 100 mm
+PASS T19-LIFT-DOORS 每层两扇层门位于门洞内、门底=楼层 :: 12 扇层门位置正确
+PASS T20-SHAFT-CONTINUITY 井道壁逐层连续 :: 5 组井道壁连续
+PASS T21-NO-BEAM-IN-CORE 核心筒净空无梁穿越 :: 180 根梁均在筒外
+PASS T22-SYSTEM-TAGGING 体系标记与结构/非结构角色自洽，身份不靠厚度 :: 结构墙最薄 200 > 隔墙最厚 100
+PASS T23-SAMPLE-SYSTEMS 六种结构体系样本自检通过且互不相同 :: masonry=22 frame=70 shear_wall=26 frame_shear=74 frame_core=76 steel_frame=70
+PASS T24-MUTATE-DELETE-COLUMN-SEGMENT 删除某层一段柱 → 竖向连续性检查必须失败 :: D1-COLUMN-CONTINUITY 检出：2B 柱段 5 ≠ 6; 2B COL-S2-2B顶+板厚 ≠ COL-S4-2B底; 2B 缺少 COL-S2-2B→COL-S4-2B 
+PASS T25-MUTATE-OFFSET-WALL 把一段筒壁错开 100 mm → 墙体连续性检查必须失败 :: D2-WALL-CONTINUITY 检出：CORE:CORE-W-S*-W 平面错位; CORE:CORE-W-S*-W 平面错位
+PASS T26-MUTATE-BEAM-ELEVATION 把一根主梁抬高 80 mm → 梁柱/板梁标高检查必须失败 :: 检出 A3-NO-INTERPENETRATION,B1-BEAM-ENDS-ON-COLUMN,C1-SLAB-EDGE-SUPPORT,C2-SLAB-LEVEL-MATCH
+PASS T27-MUTATE-SLAB-ELEVATION 把一块板抬 100 mm → 板标高检查必须失败 :: C2-SLAB-LEVEL-MATCH 检出：SLB-F4-A1 板顶 11800 ≠ 标高 11700; REL-SLB-F4-A1-Y_MIN 梁顶 11580 ≠ 板底 11680
+PASS T28-MUTATE-DROP-SLAB-EDGE 删除任意一条板边支承关系 → 四边支承检查必须失败 :: 逐条删除 196 条边关系，全部检出
+PASS T29-MUTATE-DROP-STAIR-STEP 删除任一级踏步 → 楼梯级数/连续性检查必须失败 :: E1-STAIR-RISERS 检出：S4 缺少 1 级踏步/平台（应 25 件）
+PASS T30-MUTATE-CAR-OUTSIDE 把轿厢移出井道 → 轿厢检查必须失败 :: E4-LIFT-CAR-IN-SHAFT 检出：轿厢 y 向净距不足
+PASS T31-MUTATE-PARTITION-AS-STRUCTURE 把隔墙标成结构墙 → 体系标记检查必须失败 :: G1-SYSTEM-TAGGING 检出：WAL-PART-S2-1 非结构墙被标记为结构; WAL-PART-S2-1 wall_partition 不应标为结构构件
+PASS T32-MUTATE-WRONG-SLAB-EDGE-TARGET 把板边关系指向错误梁 → 四边支承检查必须失败 :: C1-SLAB-EDGE-SUPPORT 检出：195/196 边，完整板 48/49；问题 REL-SLB-F2-A1-Y_MIN: 梁层 F4 ≠ 板层 F2; SLB-F2-A1: 
+PASS T33-NEGATIVE-CONTROL-LEGACY 回退“每板两条边梁”的旧实现 → 四边支承必须失败 :: C1-SLAB-EDGE-SUPPORT 检出：98/196 边，完整板 0/49；问题 SLB-F2-A1: 缺少 Y_MAX 边界支承; SLB-F2-A1: 缺少 X_MAX 边界支
+PASS T34-VARIANTS 层数变体（3 / 8 层）检查全通过且数量随参数变化 :: 3层:334构件/416关系/ef8c6e36 8层:864构件/1126关系/a53ee229
+PASS T35-VARIANT-HASH-DISTINCT 变体与默认模型哈希互不相同（模型身份可区分） :: 49c3bd29 / ef8c6e36 / a53ee229
+
+SUMMARY 35/35 passed, 0 failed
+MODEL hash=49c3bd29 components=652 relations=842
+CHECKS 25/25
+
+
+------------------------------------------------------------------------------
+exit_code : 0
+duration  : 12.7 s
+finished  : 2026-12-15T11:01:58.109Z

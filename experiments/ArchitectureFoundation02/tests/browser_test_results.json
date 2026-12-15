@@ -1,0 +1,235 @@
+{
+  "suite": "ArchitectureFoundation02 browser QA",
+  "generated_by": "tests/run_browser_qa.mjs",
+  "scene": "experiments/ArchitectureFoundation02/src/scenes/demo_scene.html",
+  "node_parity": {
+    "node_hash": "49c3bd29",
+    "browser_hash": "49c3bd29",
+    "node_components": 652,
+    "browser_components": 652
+  },
+  "states": {
+    "A": {
+      "total": 652,
+      "visible": 652,
+      "byGroup": {
+        "foundation": 16,
+        "frame": 276,
+        "slab": 49,
+        "core": 106,
+        "wall": 36,
+        "shear": 12,
+        "circulation": 157
+      },
+      "byType": {
+        "foundation": 16,
+        "column": 96,
+        "beam_x": 72,
+        "beam_y": 72,
+        "beam_secondary": 36,
+        "slab": 49,
+        "core_floor": 10,
+        "wall_envelope": 24,
+        "wall_partition": 12,
+        "wall_shear": 12,
+        "wall_core": 48,
+        "stair_landing": 12,
+        "stair_step": 144,
+        "lift_shaft_wall": 36,
+        "lift_door": 12,
+        "lift_car": 1
+      },
+      "envelopeVisible": 36,
+      "structureVisible": 411
+    },
+    "B": {
+      "total": 652,
+      "visible": 616,
+      "byGroup": {
+        "foundation": 16,
+        "frame": 276,
+        "slab": 49,
+        "core": 106,
+        "shear": 12,
+        "circulation": 157
+      },
+      "byType": {
+        "foundation": 16,
+        "column": 96,
+        "beam_x": 72,
+        "beam_y": 72,
+        "beam_secondary": 36,
+        "slab": 49,
+        "core_floor": 10,
+        "wall_shear": 12,
+        "wall_core": 48,
+        "stair_landing": 12,
+        "stair_step": 144,
+        "lift_shaft_wall": 36,
+        "lift_door": 12,
+        "lift_car": 1
+      },
+      "envelopeVisible": 0,
+      "structureVisible": 411
+    },
+    "C": {
+      "total": 652,
+      "visible": 616,
+      "byGroup": {
+        "foundation": 16,
+        "frame": 276,
+        "slab": 49,
+        "core": 106,
+        "shear": 12,
+        "circulation": 157
+      },
+      "byType": {
+        "foundation": 16,
+        "column": 96,
+        "beam_x": 72,
+        "beam_y": 72,
+        "beam_secondary": 36,
+        "slab": 49,
+        "core_floor": 10,
+        "wall_shear": 12,
+        "wall_core": 48,
+        "stair_landing": 12,
+        "stair_step": 144,
+        "lift_shaft_wall": 36,
+        "lift_door": 12,
+        "lift_car": 1
+      },
+      "envelopeVisible": 0,
+      "structureVisible": 411
+    }
+  },
+  "samples": [
+    {
+      "id": "masonry",
+      "components": 22,
+      "hash": "ced05224",
+      "canvas": 1
+    },
+    {
+      "id": "frame",
+      "components": 70,
+      "hash": "8927ad70",
+      "canvas": 1
+    },
+    {
+      "id": "shear_wall",
+      "components": 26,
+      "hash": "2ee57a3d",
+      "canvas": 1
+    },
+    {
+      "id": "frame_shear",
+      "components": 74,
+      "hash": "2cd4849e",
+      "canvas": 1
+    },
+    {
+      "id": "frame_core",
+      "components": 76,
+      "hash": "69482a30",
+      "canvas": 1
+    },
+    {
+      "id": "steel_frame",
+      "components": 70,
+      "hash": "3278b6e8",
+      "canvas": 1
+    }
+  ],
+  "checks": [
+    {
+      "id": "B01-READY",
+      "name": "场景加载并完成模型构建",
+      "pass": true,
+      "detail": "three r160 构件 652"
+    },
+    {
+      "id": "B02-HASH-PARITY",
+      "name": "Node 与浏览器模型哈希一致",
+      "pass": true,
+      "detail": "browser 49c3bd29 / node 49c3bd29"
+    },
+    {
+      "id": "B03-COUNT-PARITY",
+      "name": "构件/关系数量一致",
+      "pass": true,
+      "detail": "652/842 vs 652/842"
+    },
+    {
+      "id": "B04-SLAB-EDGE-PARITY",
+      "name": "板四边支承关系数一致（slabs×4）",
+      "pass": true,
+      "detail": "browser 196 / node 196"
+    },
+    {
+      "id": "B05-CHECKS-IN-BROWSER",
+      "name": "浏览器内 25 项检查全通过",
+      "pass": true,
+      "detail": "25/25"
+    },
+    {
+      "id": "B06-STATE-A",
+      "name": "A 完整建筑：外围护与隔墙可见",
+      "pass": true,
+      "detail": "外围护/隔墙 36，结构 411，总可见 652"
+    },
+    {
+      "id": "B07-STATE-B",
+      "name": "B 结构裸露：外围护/隔墙隐藏，结构仍在",
+      "pass": true,
+      "detail": "外围护/隔墙 0，结构 411"
+    },
+    {
+      "id": "B08-STATE-C",
+      "name": "C 分层拆解：外围护已隐藏、结构构件整体上移分离",
+      "pass": true,
+      "detail": "结构 411，总可见 616"
+    },
+    {
+      "id": "B09-FRAME-DETERMINISM",
+      "name": "同一帧两次求值位置完全一致",
+      "pass": true,
+      "detail": "第 120 帧快照 18 个构件一致"
+    },
+    {
+      "id": "B10-FRAME-MOTION",
+      "name": "首帧与拆解帧位置不同（存在真实构件运动）",
+      "pass": true,
+      "detail": "第 0 帧 ≠ 第 120 帧"
+    },
+    {
+      "id": "B11-FRAME-MONOTONIC",
+      "name": "第 60 帧介于首帧与拆解帧之间（无跳变）",
+      "pass": true,
+      "detail": "三帧互不相同"
+    },
+    {
+      "id": "B12-SECTION-VIEW",
+      "name": "剖切视图启用裁剪平面",
+      "pass": true,
+      "detail": "clipping plane y=9300"
+    },
+    {
+      "id": "B13-SYSTEM-VIEWS",
+      "name": "六种体系样本均可渲染",
+      "pass": true,
+      "detail": "masonry,frame,shear_wall,frame_shear,frame_core,steel_frame"
+    },
+    {
+      "id": "B14-NO-PAGE-ERRORS",
+      "name": "运行期间无页面异常",
+      "pass": true,
+      "detail": "0 error"
+    }
+  ],
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0
+  }
+}

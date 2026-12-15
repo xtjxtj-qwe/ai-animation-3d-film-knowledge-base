@@ -1,0 +1,731 @@
+/* ArchitectureFoundation02 / 六层教学建筑参数化模型（ARCH-06 / ARCH-08 主线）。
+ *
+ * 复用约定（不回写 Stage 16）：
+ *   - 单位、容差、哈希      -> experiments/ArchitectureFoundation01/src/core/units.js
+ *   - 轴网 / 分格            -> experiments/ArchitectureFoundation01/src/core/grid.js
+ *   - 板四边支承校验         -> experiments/ArchitectureFoundation01/src/validation/slab_support.js
+ * 本文件只新增 Stage 17 需要的东西：主次梁、剪力墙、核心筒、楼梯、电梯、竖向连续性关系。
+ *
+ * 建模口径（全部为教学假设，不是规范值）：
+ *   - 楼层标高 = 楼板顶；梁顶 = 板底；柱顶 = 板底；柱顶 + 板厚 = 上层柱底（分段建模）。
+ *   - 柱、墙按层分段，段与段之间用“穿越楼板”的连接关系显式记录，不当作无关构件。
+ *   - F1 为地面层，不设楼板；楼板层为 F2..Fn + 屋面 RF。
+ *   - 墙下基础、地下结构不在本阶段范围（GAP-110）。
+ */
+(function (global) {
+  'use strict';
+  const ARCHKB = (global.ARCHKB = global.ARCHKB || {});
+  const units = ARCHKB.units || require('../../../ArchitectureFoundation01/src/core/units.js');
+  const gridMod = ARCHKB.grid || require('../../../ArchitectureFoundation01/src/core/grid.js');
+  const demoParams = ARCHKB.demoParams || require('../../config/demo.js');
+
+  const DEFAULTS = demoParams;
+
+  function isObj(v) { return v && typeof v === 'object' && !Array.isArray(v); }
+  function merge(base, over) {
+    const out = Array.isArray(base) ? base.slice() : Object.assign({}, base);
+    if (!over) return out;
+    for (const k of Object.keys(over)) {
+      if (isObj(base[k]) && isObj(over[k]) && !Array.isArray(over[k])) out[k] = merge(base[k], over[k]);
+      else out[k] = over[k];
+    }
+    return out;
+  }
+
+  /* ---------------- 参数校验与派生 ---------------- */
+  function validate(raw) {
+    const errors = [];
+    const warnings = [];
+    const p = merge(DEFAULTS, raw || {});
+    const h = p.storey_height_mm;
+    const n = p.storeys;
+
+    if (!(Number.isInteger(n) && n >= 2 && n <= 12)) errors.push({ code: 'E_STOREYS', message: `storeys 必须是 2..12 的整数（当前 ${n}）` });
+    if (!(h > 2000 && h < 6000)) errors.push({ code: 'E_HEIGHT', message: `层高异常 ${h}` });
+
+    const risers = h / p.stair.riser;
+    if (!Number.isInteger(risers) || risers % 2 !== 0) {
+      errors.push({ code: 'E_RISERS', message: `层高 ${h} / 踢面 ${p.stair.riser} = ${risers}，必须为偶数整数（双跑各半）` });
+    }
+    if (p.stair.tread <= 0 || p.stair.flight_width <= 0) errors.push({ code: 'E_STAIR', message: '踏步/梯段宽必须为正' });
+
+    const g = gridMod.build(p.grid);
+    if (g.n_axes_x < 2 || g.n_axes_y < 2) errors.push({ code: 'E_GRID', message: '轴网至少 2×2' });
+
+    // 核心筒必须在某个分格内且留出筒壁
+    const coreBay = g.bays.find(b => b.id === p.core.bay);
+    if (!coreBay) errors.push({ code: 'E_CORE_BAY', message: `核心筒分格 ${p.core.bay} 不存在` });
+    else {
+      if (p.core.x0 < coreBay.x0 || p.core.x1 > coreBay.x1 || p.core.y0 < coreBay.y0 || p.core.y1 > coreBay.y1) {
+        errors.push({ code: 'E_CORE_RANGE', message: `核心筒 ${p.core.x0}..${p.core.x1} / ${p.core.y0}..${p.core.y1} 超出分格 ${coreBay.id}` });
+      }
+    }
+
+    // 楼梯井必须在核心筒内部
+    const well = p.stair.well;
+    if (well.x0 < p.core.x0 || well.x1 > p.core.x1 || well.y0 < p.core.y0 || well.y1 > p.core.y1) {
+      errors.push({ code: 'E_STAIR_WELL', message: '楼梯井超出核心筒范围' });
+    }
+    // 电梯井必须在核心筒内部且与楼梯井不重叠
+    const lv = p.lift.void;
+    if (lv.x0 < p.core.x0 || lv.x1 > p.core.x1 || lv.y0 < p.core.y0 || lv.y1 > p.core.y1) {
+      errors.push({ code: 'E_LIFT_RANGE', message: '电梯井超出核心筒范围' });
+    }
+    if (lv.y0 < well.y1) warnings.push({ code: 'W_LIFT_OVERLAP', message: '电梯井与楼梯井在 y 方向重叠，需人工确认' });
+
+    // 层与标高
+    const levels = [];
+    levels.push({ name: 'F1', index: 1, z: 0, has_slab: false, kind: 'ground' });
+    for (let i = 2; i <= n; i++) levels.push({ name: `F${i}`, index: i, z: (i - 1) * h, has_slab: true, kind: 'floor' });
+    levels.push({ name: 'RF', index: n + 1, z: n * h, has_slab: true, kind: 'roof' });
+
+    const storeys = [];
+    for (let s = 1; s <= n; s++) {
+      storeys.push({
+        index: s, name: `S${s}`,
+        z0: (s - 1) * h, z1: s * h,
+        level_below: s === 1 ? 'F1' : `F${s}`,
+        level_above: s === n ? 'RF' : `F${s + 1}`,
+        clear_height: h - p.slab_mm
+      });
+    }
+
+    const params = Object.assign({}, p, {
+      gridInfo: g,
+      levels,
+      storeys,
+      derived: {
+        height_total_mm: n * h,
+        risers_per_storey: risers,
+        risers_per_flight: risers / 2,
+        treads_per_flight: risers / 2 - 1,
+        mid_landing_z_mm: (risers / 2) * p.stair.riser,
+        slab_levels: levels.filter(l => l.has_slab).map(l => l.name)
+      }
+    });
+
+    return { ok: errors.length === 0, params, errors, warnings };
+  }
+
+  /* ---------------- 构件工厂 ---------------- */
+  function mk(id, type, group, level, system, role, x0, x1, y0, y1, z0, z1, extra) {
+    const min = [Math.min(x0, x1), Math.min(y0, y1), Math.min(z0, z1)];
+    const max = [Math.max(x0, x1), Math.max(y0, y1), Math.max(z0, z1)];
+    const size = [max[0] - min[0], max[1] - min[1], max[2] - min[2]];
+    const c = {
+      id, type, group, level, system, role,
+      center: [(min[0] + max[0]) / 2, (min[1] + max[1]) / 2, (min[2] + max[2]) / 2],
+      size,
+      bbox: { min, max },
+      z_range: [min[2], max[2]],
+      volume_mm3: size[0] * size[1] * size[2]
+    };
+    if (extra) Object.assign(c, extra);
+    return c;
+  }
+
+  const SYSTEM = {
+    FRAME: 'frame', SHEAR: 'shear_wall', CORE: 'core', ENVELOPE: 'envelope',
+    PARTITION: 'partition', CIRCULATION: 'circulation', FOUNDATION: 'foundation'
+  };
+
+  /* ---------------- 主体生成 ---------------- */
+  function buildComponents(p) {
+    const g = p.gridInfo;
+    const h = p.storey_height_mm;
+    const slab = p.slab_mm;
+    const col = p.column;
+    const bp = p.beam_primary;
+    const bs = p.beam_secondary;
+    const comps = [];
+
+    /* 1. 柱下独立基础（沿用 Stage 16 口径：基础顶 = 柱底 = 地面 0） */
+    const fHalf = p.foundation.size / 2;
+    for (let j = 0; j < g.n_axes_y; j++) {
+      for (let i = 0; i < g.n_axes_x; i++) {
+        const xl = g.x.labels[i], yl = g.y.labels[j];
+        const x = g.x.positions[i], y = g.y.positions[j];
+        comps.push(mk(`FND-${xl}${yl}`, 'foundation', 'foundation', 'F1', SYSTEM.FOUNDATION, 'structural',
+          x - fHalf, x + fHalf, y - fHalf, y + fHalf, -p.foundation.depth, 0,
+          { note: '柱下独立基础，教学尺寸', axes: `${xl}${yl}` }));
+      }
+    }
+
+    /* 2. 柱：按层分段（S1..Sn），段顶 = 板底 */
+    for (const s of p.storeys) {
+      for (let j = 0; j < g.n_axes_y; j++) {
+        for (let i = 0; i < g.n_axes_x; i++) {
+          const xl = g.x.labels[i], yl = g.y.labels[j];
+          const x = g.x.positions[i], y = g.y.positions[j];
+          comps.push(mk(`COL-S${s.index}-${xl}${yl}`, 'column', 'frame', s.level_above === 'RF' ? 'RF' : s.level_above,
+            SYSTEM.FRAME, 'structural',
+            x - col.x / 2, x + col.x / 2, y - col.y / 2, y + col.y / 2,
+            s.z0, s.z1 - slab,
+            { storey: s.index, axes: `${xl}${yl}`, segment: true, note: '柱按层分段，段间以穿越楼板的关系相连' }));
+        }
+      }
+    }
+
+    /* 3. 主梁 + 次梁（每个有板层） */
+    for (const lv of p.levels) {
+      if (!lv.has_slab) continue;
+      const zTop = lv.z - slab;
+      const zBot = zTop - bp.height;
+      for (let j = 0; j < g.n_axes_y; j++) {
+        for (let i = 1; i <= g.nx; i++) {
+          const yl = g.y.labels[j];
+          const y = g.y.positions[j];
+          comps.push(mk(`BMX-${lv.name}-${yl}-${i}`, 'beam_x', 'frame', lv.name, SYSTEM.FRAME, 'structural',
+            g.x.positions[i - 1] + col.x / 2, g.x.positions[i] - col.x / 2,
+            y - bp.width / 2, y + bp.width / 2, zBot, zTop,
+            { axis_line: 'y', axis_label: yl, span: i, primary: true }));
+        }
+      }
+      for (let i = 0; i < g.n_axes_x; i++) {
+        for (let j = 1; j <= g.ny; j++) {
+          const xl = g.x.labels[i];
+          const x = g.x.positions[i];
+          comps.push(mk(`BMY-${lv.name}-${xl}-${j}`, 'beam_y', 'frame', lv.name, SYSTEM.FRAME, 'structural',
+            x - bp.width / 2, x + bp.width / 2,
+            g.y.positions[j - 1] + col.y / 2, g.y.positions[j] - col.y / 2, zBot, zTop,
+            { axis_line: 'x', axis_label: xl, span: j, primary: true }));
+        }
+      }
+      const zTopS = zTop;
+      for (const bayId of p.bays.secondary) {
+        const bay = g.bay(bayId);
+        if (!bay) continue;
+        comps.push(mk(`BMS-${lv.name}-${bayId}`, 'beam_secondary', 'frame', lv.name, SYSTEM.FRAME, 'structural',
+          bay.x0 + bp.width / 2, bay.x1 - bp.width / 2,
+          bay.center_mm[1] - bs.width / 2, bay.center_mm[1] + bs.width / 2,
+          zTopS - bs.height, zTopS,
+          { bay: bayId, primary: false, note: '次梁：两端支承在主梁上，梁顶与主梁同高' }));
+      }
+    }
+
+    /* 4. 楼板：除核心筒分格外的每个分格（核心筒分格在屋面才铺板） */
+    for (const lv of p.levels) {
+      if (!lv.has_slab) continue;
+      for (const bay of g.bays) {
+        const isCore = bay.id === p.core.bay;
+        if (isCore && lv.kind !== 'roof') continue;
+        comps.push(mk(`SLB-${lv.name}-${bay.id}`, 'slab', 'slab', lv.name, SYSTEM.FRAME, 'structural',
+          bay.x0, bay.x1, bay.y0, bay.y1, lv.z - slab, lv.z,
+          { bay: bay.id, note: '板底与梁顶接触，四边由主梁支承' }));
+      }
+    }
+
+    /* 5. 核心筒楼面（筒内除楼梯井、电梯井之外的部分） */
+    for (const lv of p.levels) {
+      if (!lv.has_slab || lv.kind === 'roof') continue;
+      comps.push(mk(`CORE-FLOOR-${lv.name}-N`, 'core_floor', 'core', lv.name, SYSTEM.CORE, 'structural',
+        9200, p.core.x1 - 100, p.stair.well.y1, p.core.y1 - 100, lv.z - slab, lv.z,
+        { note: '核心筒内走道楼面，边缘支承在筒壁/井道壁上' }));
+      comps.push(mk(`CORE-FLOOR-${lv.name}-S`, 'core_floor', 'core', lv.name, SYSTEM.CORE, 'structural',
+        p.core.x0 + p.core.wall, 9200, p.stair.well.y1, 9700, lv.z - slab, lv.z,
+        { note: '核心筒内走道楼面（楼梯与电梯之间）' }));
+    }
+
+    /* 6. 外围护墙（非结构） */
+    for (const s of p.storeys) {
+      const z0 = s.z0, z1 = s.z1 - slab;
+      const t = p.envelope.thickness;
+      const ox = p.envelope.offset;
+      const W = g.width_mm, D = g.depth_mm;
+      comps.push(mk(`WAL-ENV-S${s.index}-S`, 'wall_envelope', 'wall', s.level_above, SYSTEM.ENVELOPE, 'non_structural',
+        -ox, W + ox, -ox - t, -ox, z0, z1, { side: 'S' }));
+      comps.push(mk(`WAL-ENV-S${s.index}-N`, 'wall_envelope', 'wall', s.level_above, SYSTEM.ENVELOPE, 'non_structural',
+        -ox, W + ox, D + ox, D + ox + t, z0, z1, { side: 'N' }));
+      comps.push(mk(`WAL-ENV-S${s.index}-W`, 'wall_envelope', 'wall', s.level_above, SYSTEM.ENVELOPE, 'non_structural',
+        -ox - t, -ox, -ox, D + ox, z0, z1, { side: 'W' }));
+      comps.push(mk(`WAL-ENV-S${s.index}-E`, 'wall_envelope', 'wall', s.level_above, SYSTEM.ENVELOPE, 'non_structural',
+        W + ox, W + ox + t, -ox, D + ox, z0, z1, { side: 'E' }));
+    }
+
+    /* 7. 非承重隔墙（到次梁梁底，避免与梁体积互相穿插） */
+    const partTopOffset = slab + bs.height;
+    const p1 = g.bay('A2'), p2 = g.bay('C2');
+    for (const s of p.storeys) {
+      const z0 = s.z0, z1 = s.z1 - partTopOffset;
+      if (p1) {
+        comps.push(mk(`WAL-PART-S${s.index}-1`, 'wall_partition', 'wall', s.level_above, SYSTEM.PARTITION, 'non_structural',
+          p1.x0 + col.x / 2, p1.x1 - col.x / 2,
+          p1.center_mm[1] - p.partition.thickness / 2, p1.center_mm[1] + p.partition.thickness / 2,
+          z0, z1, { note: '非承重隔墙，顶到次梁梁底' }));
+      }
+      if (p2) {
+        comps.push(mk(`WAL-PART-S${s.index}-2`, 'wall_partition', 'wall', s.level_above, SYSTEM.PARTITION, 'non_structural',
+          p2.center_mm[0] - p.partition.thickness / 2, p2.center_mm[0] + p.partition.thickness / 2,
+          p2.y0 + col.y / 2, p2.y1 - col.y / 2,
+          z0, z1, { note: '非承重隔墙，顶到次梁梁底' }));
+      }
+    }
+
+    /* 8. 剪力墙墙肢（结构，按层分段） */
+    for (const s of p.storeys) {
+      p.shear_walls.forEach((sw, k) => {
+        comps.push(mk(`SW-S${s.index}-${k + 1}`, 'wall_shear', 'shear', s.level_above, SYSTEM.SHEAR, 'structural',
+          sw.x0, sw.x1, sw.y0, sw.y1, s.z0, s.z1 - slab,
+          { wall_tag: sw.id, storey: s.index, note: '剪力墙墙肢，贯通各层（分段建模）' }));
+      });
+    }
+
+    /* 9. 核心筒筒壁（含楼梯门洞、电梯门洞与过梁） */
+    const c = p.core;
+    const t = c.wall;
+    const doorTop = c.door_stair.height;
+    for (const s of p.storeys) {
+      const z0 = s.z0, z1 = s.z1 - slab;
+      const sid = `S${s.index}`;
+      comps.push(mk(`CORE-W-${sid}-W`, 'wall_core', 'core', s.level_above, SYSTEM.CORE, 'structural',
+        c.x0, c.x0 + t, c.y0, c.y1, z0, z1, { side: 'W', note: '核心筒西侧筒壁' }));
+      comps.push(mk(`CORE-W-${sid}-N`, 'wall_core', 'core', s.level_above, SYSTEM.CORE, 'structural',
+        c.x0 + t, c.x1 - t, c.y1 - t, c.y1, z0, z1, { side: 'N', note: '核心筒北侧筒壁' }));
+      // 南侧：楼梯门洞
+      comps.push(mk(`CORE-W-${sid}-S-1`, 'wall_core', 'core', s.level_above, SYSTEM.CORE, 'structural',
+        c.x0 + t, c.door_stair.from, c.y0, c.y0 + t, z0, z1, { side: 'S' }));
+      comps.push(mk(`CORE-W-${sid}-S-2`, 'wall_core', 'core', s.level_above, SYSTEM.CORE, 'structural',
+        c.door_stair.to, c.x1 - t, c.y0, c.y0 + t, z0, z1, { side: 'S' }));
+      if (z1 > z0 + doorTop) {
+        comps.push(mk(`CORE-W-${sid}-S-L`, 'wall_core', 'core', s.level_above, SYSTEM.CORE, 'structural',
+          c.door_stair.from, c.door_stair.to, c.y0, c.y0 + t, z0 + doorTop, z1, { side: 'S', lintel: true }));
+      }
+      // 东侧：电梯门洞
+      comps.push(mk(`CORE-W-${sid}-E-1`, 'wall_core', 'core', s.level_above, SYSTEM.CORE, 'structural',
+        c.x1 - t, c.x1, c.y0, c.door_lift.from, z0, z1, { side: 'E' }));
+      comps.push(mk(`CORE-W-${sid}-E-2`, 'wall_core', 'core', s.level_above, SYSTEM.CORE, 'structural',
+        c.x1 - t, c.x1, c.door_lift.to, c.y1, z0, z1, { side: 'E' }));
+      if (z1 > z0 + doorTop) {
+        comps.push(mk(`CORE-W-${sid}-E-L`, 'wall_core', 'core', s.level_above, SYSTEM.CORE, 'structural',
+          c.x1 - t, c.x1, c.door_lift.from, c.door_lift.to, z0 + doorTop, z1, { side: 'E', lintel: true }));
+      }
+      // 东西筒壁在 y 方向覆盖角部（避免与南/北壁重叠）
+    }
+
+    /* 10. 楼梯：双跑，每跑 12 级踏步 + 中间平台 */
+    const riser = p.stair.riser, tread = p.stair.tread;
+    const well = p.stair.well;
+    const fx0 = p.stair.flights.x0, fx1 = p.stair.flights.x1;
+    const nTreads = p.derived.treads_per_flight;
+    const midZ = p.derived.mid_landing_z_mm;
+    for (const s of p.storeys) {
+      const z0 = s.z0;
+      // 楼层平台（与地面/楼面同高，120 厚板）
+      comps.push(mk(`STAIR-${s.index}-LOW`, 'stair_landing', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
+        well.x0, fx0, well.y0, well.y1, z0 - slab, z0, { kind: 'lower_landing' }));
+      // 中间平台：从楼梯井东边缘延伸到核心筒东壁，靠筒壁支承
+      comps.push(mk(`STAIR-${s.index}-MID`, 'stair_landing', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
+        fx1, c.x1 - t, well.y0, well.y1, z0 + midZ - slab, z0 + midZ, { kind: 'mid_landing' }));
+      // 第一跑：+x 上行，y 带 [well.y0, well.y0+flight_width]
+      for (let k = 1; k <= nTreads; k++) {
+        const x0 = fx0 + (k - 1) * tread;
+        comps.push(mk(`STAIR-${s.index}-A-${k}`, 'stair_step', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
+          x0, x0 + tread, well.y0, well.y0 + p.stair.flight_width, z0, z0 + k * riser,
+          { flight: 'A', step: k, tread_mm: tread, riser_mm: riser }));
+      }
+      // 第二跑：-x 上行，y 带 [well.y1-flight_width, well.y1]
+      for (let k = 1; k <= nTreads; k++) {
+        const x1 = fx1 - (k - 1) * tread;
+        comps.push(mk(`STAIR-${s.index}-B-${k}`, 'stair_step', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
+          x1 - tread, x1, well.y1 - p.stair.flight_width, well.y1, z0 + midZ, z0 + midZ + k * riser,
+          { flight: 'B', step: k, tread_mm: tread, riser_mm: riser }));
+      }
+    }
+
+    /* 11. 电梯：井道壁（东壁开门洞）、层门、轿厢 */
+    const lvv = p.lift.void;
+    const lw = p.lift.wall;
+    const door = p.lift.door;
+    for (const s of p.storeys) {
+      const z0 = s.z0, z1 = s.z1 - slab;
+      const sid = `S${s.index}`;
+      comps.push(mk(`LIFT-W-${sid}-S`, 'lift_shaft_wall', 'core', s.level_above, SYSTEM.CIRCULATION, 'circulation',
+        lvv.x0 - lw, lvv.x1 + lw, lvv.y0 - lw, lvv.y0, z0, z1, { side: 'S' }));
+      comps.push(mk(`LIFT-W-${sid}-N`, 'lift_shaft_wall', 'core', s.level_above, SYSTEM.CIRCULATION, 'circulation',
+        lvv.x0 - lw, lvv.x1 + lw, lvv.y1, lvv.y1 + lw, z0, z1, { side: 'N' }));
+      comps.push(mk(`LIFT-W-${sid}-W`, 'lift_shaft_wall', 'core', s.level_above, SYSTEM.CIRCULATION, 'circulation',
+        lvv.x0 - lw, lvv.x0, lvv.y0, lvv.y1, z0, z1, { side: 'W' }));
+      comps.push(mk(`LIFT-W-${sid}-E-1`, 'lift_shaft_wall', 'core', s.level_above, SYSTEM.CIRCULATION, 'circulation',
+        lvv.x1, lvv.x1 + lw, lvv.y0, door.from, z0, z1, { side: 'E' }));
+      comps.push(mk(`LIFT-W-${sid}-E-2`, 'lift_shaft_wall', 'core', s.level_above, SYSTEM.CIRCULATION, 'circulation',
+        lvv.x1, lvv.x1 + lw, door.to, lvv.y1, z0, z1, { side: 'E' }));
+      if (z1 > z0 + door.height) {
+        comps.push(mk(`LIFT-W-${sid}-E-L`, 'lift_shaft_wall', 'core', s.level_above, SYSTEM.CIRCULATION, 'circulation',
+          lvv.x1, lvv.x1 + lw, door.from, door.to, z0 + door.height, z1, { side: 'E', lintel: true }));
+      }
+    }
+    // 层门（每层两扇）
+    for (const s of p.storeys) {
+      const z0 = s.z0;
+      const midY = (door.from + door.to) / 2;
+      for (let k = 1; k <= 2; k++) {
+        const y0 = k === 1 ? door.from : midY;
+        const y1 = k === 1 ? midY : door.to;
+        comps.push(mk(`LIFT-DOOR-S${s.index}-${k}`, 'lift_door', 'core', s.level_below, SYSTEM.CIRCULATION, 'circulation',
+          lvv.x1 + lw / 2 - 30, lvv.x1 + lw / 2 + 30, y0 + 20, y1 - 20, z0, z0 + door.height,
+          { leaf: k, note: '层门（简化两扇），位于井道东壁门洞内' }));
+      }
+    }
+    // 轿厢
+    const car = p.lift.car;
+    const carLevel = p.levels.find(l => l.name === car.level) || p.levels[2];
+    const carZ0 = carLevel.z + 50;
+    comps.push(mk('LIFT-CAR', 'lift_car', 'circulation', car.level, SYSTEM.CIRCULATION, 'circulation',
+      lvv.x0 + (lvv.x1 - lvv.x0 - car.x) / 2, lvv.x0 + (lvv.x1 - lvv.x0 + car.x) / 2,
+      lvv.y0 + (lvv.y1 - lvv.y0 - car.y) / 2, lvv.y0 + (lvv.y1 - lvv.y0 + car.y) / 2,
+      carZ0, carZ0 + car.h, { note: '简化轿厢，不做运行控制' }));
+
+    return comps;
+  }
+
+  /* ---------------- 关系生成 ---------------- */
+  function buildRelations(p, byId) {
+    const g = p.gridInfo;
+    const rel = [];
+    const push = (r) => {
+      if (!byId.has(r.from) || !byId.has(r.to)) return; // 不允许悬空关系
+      rel.push(r);
+    };
+    const col = p.column;
+    const slab = p.slab_mm;
+
+    // 1. 基础 -> 一层柱
+    for (let j = 0; j < g.n_axes_y; j++) {
+      for (let i = 0; i < g.n_axes_x; i++) {
+        const xl = g.x.labels[i], yl = g.y.labels[j];
+        push({
+          id: `REL-FND-${xl}${yl}`, kind: 'foundation_supports_column',
+          from: `FND-${xl}${yl}`, to: `COL-S1-${xl}${yl}`, plane: 'z', tolerance_mm: units.TOL_MM,
+          note: '基础顶面与首层柱底接触'
+        });
+      }
+    }
+
+    // 2. 柱段连续性（穿越楼板连接，不是两条无关的柱）
+    for (let s = 1; s < p.storeys.length; s++) {
+      for (let j = 0; j < g.n_axes_y; j++) {
+        for (let i = 0; i < g.n_axes_x; i++) {
+          const xl = g.x.labels[i], yl = g.y.labels[j];
+          push({
+            id: `REL-COL-CONT-S${s}-${xl}${yl}`, kind: 'column_continues_through_slab',
+            from: `COL-S${s}-${xl}${yl}`, to: `COL-S${s + 1}-${xl}${yl}`, plane: 'z', tolerance_mm: units.TOL_MM,
+            level: `F${s + 1}`, note: '上下柱段经楼板节点连续：下段柱顶 + 板厚 = 上段柱底'
+          });
+        }
+      }
+    }
+
+    // 3. 梁端支承：主梁 -> 柱（每个有板层）
+    for (const lv of p.levels) {
+      if (!lv.has_slab) continue;
+      const sIdx = lv.kind === 'roof' ? p.storeys.length : lv.index - 1;
+      for (let j = 0; j < g.n_axes_y; j++) {
+        const yl = g.y.labels[j];
+        for (let i = 1; i <= g.nx; i++) {
+          push({
+            id: `REL-BMX-${lv.name}-${yl}-${i}-L`, kind: 'beam_end_on_column',
+            from: `BMX-${lv.name}-${yl}-${i}`, to: `COL-S${sIdx}-${g.x.labels[i - 1]}${yl}`,
+            plane: 'x', tolerance_mm: units.TOL_MM, note: '主梁左端支承在柱侧面'
+          });
+          push({
+            id: `REL-BMX-${lv.name}-${yl}-${i}-R`, kind: 'beam_end_on_column',
+            from: `BMX-${lv.name}-${yl}-${i}`, to: `COL-S${sIdx}-${g.x.labels[i]}${yl}`,
+            plane: 'x', tolerance_mm: units.TOL_MM, note: '主梁右端支承在柱侧面'
+          });
+        }
+      }
+      for (let i = 0; i < g.n_axes_x; i++) {
+        const xl = g.x.labels[i];
+        for (let j = 1; j <= g.ny; j++) {
+          push({
+            id: `REL-BMY-${lv.name}-${xl}-${j}-F`, kind: 'beam_end_on_column',
+            from: `BMY-${lv.name}-${xl}-${j}`, to: `COL-S${sIdx}-${xl}${g.y.labels[j - 1]}`,
+            plane: 'y', tolerance_mm: units.TOL_MM, note: '主梁前端支承在柱侧面'
+          });
+          push({
+            id: `REL-BMY-${lv.name}-${xl}-${j}-B`, kind: 'beam_end_on_column',
+            from: `BMY-${lv.name}-${xl}-${j}`, to: `COL-S${sIdx}-${xl}${g.y.labels[j]}`,
+            plane: 'y', tolerance_mm: units.TOL_MM, note: '主梁后端支承在柱侧面'
+          });
+        }
+      }
+      // 次梁 -> 主梁（两端）
+      for (const bayId of p.bays.secondary) {
+        const bay = g.bay(bayId);
+        if (!bay) continue;
+        push({
+          id: `REL-BMS-${lv.name}-${bayId}-L`, kind: 'beam_end_on_beam',
+          from: `BMS-${lv.name}-${bayId}`, to: `BMY-${lv.name}-${bay.x_from}-${bay.j + 1}`,
+          plane: 'x', tolerance_mm: units.TOL_MM, note: '次梁左端搭在主梁侧面'
+        });
+        push({
+          id: `REL-BMS-${lv.name}-${bayId}-R`, kind: 'beam_end_on_beam',
+          from: `BMS-${lv.name}-${bayId}`, to: `BMY-${lv.name}-${bay.x_to}-${bay.j + 1}`,
+          plane: 'x', tolerance_mm: units.TOL_MM, note: '次梁右端搭在主梁侧面'
+        });
+      }
+    }
+
+    // 4. 板四边支承（复用 Stage 16 的边界语义与校验器）
+    for (const lv of p.levels) {
+      if (!lv.has_slab) continue;
+      for (const bay of g.bays) {
+        const isCore = bay.id === p.core.bay;
+        if (isCore && lv.kind !== 'roof') continue;
+        const edges = [
+          { edge: 'Y_MIN', to: `BMX-${lv.name}-${bay.y_from}-${bay.i}`, at: bay.y0 },
+          { edge: 'Y_MAX', to: `BMX-${lv.name}-${bay.y_to}-${bay.i}`, at: bay.y1 },
+          { edge: 'X_MIN', to: `BMY-${lv.name}-${bay.x_from}-${bay.j + 1}`, at: bay.x0 },
+          { edge: 'X_MAX', to: `BMY-${lv.name}-${bay.x_to}-${bay.j + 1}`, at: bay.x1 }
+        ];
+        for (const e of edges) {
+          push({
+            id: `REL-SLB-${lv.name}-${bay.id}-${e.edge}`, kind: 'slab_on_beam',
+            from: `SLB-${lv.name}-${bay.id}`, to: e.to,
+            plane: 'z', tolerance_mm: units.TOL_MM, edge: e.edge, edge_at_mm: e.at,
+            note: `板底与梁顶接触（${e.edge} 边由主梁承担）`
+          });
+        }
+        // 次梁与板：板在中部还压在次梁上（单向/双向板判定未做，见 GAP-107）
+        if (p.bays.secondary.indexOf(bay.id) >= 0) {
+          push({
+            id: `REL-SLB-SEC-${lv.name}-${bay.id}`, kind: 'slab_on_secondary',
+            from: `SLB-${lv.name}-${bay.id}`, to: `BMS-${lv.name}-${bay.id}`,
+            plane: 'z', tolerance_mm: units.TOL_MM, note: '板底与次梁顶接触（板中部支承）'
+          });
+        }
+      }
+    }
+
+    // 5. 核心筒楼面 -> 筒壁/井道壁
+    for (const lv of p.levels) {
+      if (!lv.has_slab || lv.kind === 'roof') continue;
+      const sIdx = lv.index - 1;
+      push({
+        id: `REL-COREFLOOR-${lv.name}-N`, kind: 'core_floor_on_wall',
+        from: `CORE-FLOOR-${lv.name}-N`, to: `CORE-W-S${sIdx}-E-1`, plane: 'z', tolerance_mm: units.TOL_MM,
+        note: '核心筒走道楼面东边缘搭在筒壁上'
+      });
+      push({
+        id: `REL-COREFLOOR-${lv.name}-S`, kind: 'core_floor_on_wall',
+        from: `CORE-FLOOR-${lv.name}-S`, to: `LIFT-W-S${sIdx}-S`, plane: 'z', tolerance_mm: units.TOL_MM,
+        note: '核心筒走道楼面南边缘搭在井道壁上'
+      });
+    }
+
+    // 6. 墙的竖向关系：剪力墙/核心筒按层分段，段间连续
+    for (let s = 1; s < p.storeys.length; s++) {
+      p.shear_walls.forEach((sw, k) => {
+        push({
+          id: `REL-SW-CONT-S${s}-${k + 1}`, kind: 'wall_continues_through_slab',
+          from: `SW-S${s}-${k + 1}`, to: `SW-S${s + 1}-${k + 1}`, plane: 'z', tolerance_mm: units.TOL_MM,
+          level: `F${s + 1}`, wall_tag: sw.id, note: '剪力墙上下层墙肢连续'
+        });
+      });
+      for (const side of ['W', 'N']) {
+        push({
+          id: `REL-CORE-CONT-S${s}-${side}`, kind: 'wall_continues_through_slab',
+          from: `CORE-W-S${s}-${side}`, to: `CORE-W-S${s + 1}-${side}`, plane: 'z', tolerance_mm: units.TOL_MM,
+          level: `F${s + 1}`, note: '核心筒筒壁上下层连续'
+        });
+      }
+      for (const side of ['E-1', 'E-2', 'S-2']) {
+        push({
+          id: `REL-CORE-CONT-S${s}-${side}`, kind: 'wall_continues_through_slab',
+          from: `CORE-W-S${s}-${side}`, to: `CORE-W-S${s + 1}-${side}`, plane: 'z', tolerance_mm: units.TOL_MM,
+          level: `F${s + 1}`, note: '核心筒筒壁（门洞两侧）上下层连续'
+        });
+      }
+    }
+
+    // 7. 外围护墙、隔墙的定位关系（非结构：只记录附着，不当作支承）
+    for (const s of p.storeys) {
+      for (const side of ['S', 'N', 'W', 'E']) {
+        const to = side === 'S' || side === 'N'
+          ? `COL-S${s.index}-${g.x.labels[0]}${side === 'S' ? g.y.labels[0] : g.y.labels[g.n_axes_y - 1]}`
+          : `COL-S${s.index}-${side === 'W' ? g.x.labels[0] : g.x.labels[g.n_axes_x - 1]}${g.y.labels[0]}`;
+        push({
+          id: `REL-ENV-S${s.index}-${side}`, kind: 'envelope_attached_to_column',
+          from: `WAL-ENV-S${s.index}-${side}`, to, plane: side === 'S' || side === 'N' ? 'y' : 'x',
+          tolerance_mm: units.TOL_MM, note: '外围护墙为非结构构件，仅与柱定位贴合'
+        });
+      }
+      // 隔墙 -> 上方次梁（顶到梁底）
+      const lvName = s.level_above;
+      const sIdx = s.index;
+      if (byId.has(`BMS-${lvName}-A2`)) {
+        push({
+          id: `REL-PART-S${sIdx}-1`, kind: 'partition_under_beam',
+          from: `WAL-PART-S${sIdx}-1`, to: `BMS-${lvName}-A2`, plane: 'z', tolerance_mm: units.TOL_MM,
+          note: '非承重隔墙顶到次梁梁底（不承担竖向荷载）'
+        });
+      }
+      if (byId.has(`BMS-${lvName}-C2`)) {
+        push({
+          id: `REL-PART-S${sIdx}-2`, kind: 'partition_under_beam',
+          from: `WAL-PART-S${sIdx}-2`, to: `BMS-${lvName}-C2`, plane: 'z', tolerance_mm: units.TOL_MM,
+          note: '非承重隔墙顶到次梁梁底（不承担竖向荷载）'
+        });
+      }
+    }
+
+    // 8. 楼梯：楼层平台、梯段、中间平台的支承与衔接
+    const t = p.core.wall;
+    for (const s of p.storeys) {
+      const nT = p.derived.treads_per_flight;
+      push({
+        id: `REL-STAIR-${s.index}-LOW-WALL`, kind: 'stair_landing_on_wall',
+        from: `STAIR-${s.index}-LOW`, to: `CORE-W-S${s.index}-W`, plane: 'x', tolerance_mm: units.TOL_MM,
+        note: '楼层平台西边缘与核心筒西壁相接'
+      });
+      if (s.index > 1) {
+        push({
+          id: `REL-STAIR-${s.index}-LOW-FLOOR`, kind: 'stair_landing_on_floor',
+          from: `STAIR-${s.index}-LOW`, to: `CORE-FLOOR-${s.level_below}-S`, plane: 'y', tolerance_mm: units.TOL_MM,
+          note: '楼层平台与核心筒楼面相邻，同标高连续'
+        });
+      }
+      push({
+        id: `REL-STAIR-${s.index}-MID-WALL`, kind: 'stair_landing_on_wall',
+        from: `STAIR-${s.index}-MID`, to: `CORE-W-S${s.index}-E-1`, plane: 'x', tolerance_mm: units.TOL_MM,
+        note: '中间平台东边缘搭在核心筒东壁（门洞以南段）'
+      });
+      push({
+        id: `REL-STAIR-${s.index}-A-BASE`, kind: 'stair_flight_base',
+        from: `STAIR-${s.index}-A-1`, to: `STAIR-${s.index}-LOW`, plane: 'z', tolerance_mm: units.TOL_MM,
+        note: '第一跑起步踏步落在楼层平台上'
+      });
+      push({
+        id: `REL-STAIR-${s.index}-B-BASE`, kind: 'stair_flight_base',
+        from: `STAIR-${s.index}-B-1`, to: `STAIR-${s.index}-MID`, plane: 'z', tolerance_mm: units.TOL_MM,
+        note: '第二跑起步踏步落在中间平台上'
+      });
+      if (s.index < p.storeys.length) {
+        push({
+          id: `REL-STAIR-${s.index}-TOP`, kind: 'stair_flight_top',
+          from: `STAIR-${s.index}-B-${nT}`, to: `STAIR-${s.index + 1}-LOW`, plane: 'z', tolerance_mm: units.TOL_MM,
+          note: '第二跑末级踏步升到上一层楼层平台'
+        });
+      } else {
+        push({
+          id: `REL-STAIR-${s.index}-TOP`, kind: 'stair_flight_top',
+          from: `STAIR-${s.index}-B-${nT}`, to: `SLB-RF-${p.core.bay}`, plane: 'z', tolerance_mm: units.TOL_MM,
+          note: '顶层第二跑末级踏步升到屋面'
+        });
+      }
+    }
+
+    // 9. 电梯：井道壁竖向连续、层门在门洞内、轿厢在井道内
+    for (let s = 1; s < p.storeys.length; s++) {
+      for (const side of ['S', 'N', 'W', 'E-1', 'E-2']) {
+        push({
+          id: `REL-LIFT-CONT-S${s}-${side}`, kind: 'shaft_wall_continues',
+          from: `LIFT-W-S${s}-${side}`, to: `LIFT-W-S${s + 1}-${side}`, plane: 'z', tolerance_mm: units.TOL_MM,
+          level: `F${s + 1}`, note: '电梯井道壁上下层连续'
+        });
+      }
+    }
+    for (const s of p.storeys) {
+      for (let k = 1; k <= 2; k++) {
+        push({
+          id: `REL-LIFT-DOOR-S${s.index}-${k}`, kind: 'lift_door_in_opening',
+          from: `LIFT-DOOR-S${s.index}-${k}`, to: `LIFT-W-S${s.index}-E-1`, plane: 'x', tolerance_mm: units.TOL_MM,
+          note: '层门位于井道东壁门洞内（简化两扇）'
+        });
+      }
+    }
+    push({
+      id: 'REL-LIFT-CAR', kind: 'lift_car_in_shaft',
+      from: 'LIFT-CAR', to: `LIFT-W-S${(p.lift.car.level === 'RF' ? p.storeys.length : parseInt(p.lift.car.level.slice(1)))}-W`,
+      plane: 'none', tolerance_mm: units.TOL_MM, note: '轿厢位于井道净空内（含 100 mm 侧向净距）'
+    });
+
+    return rel;
+  }
+
+  /* ---------------- 组装 ---------------- */
+  function build(raw, options) {
+    options = options || {};
+    const v = validate(raw);
+    if (!v.ok) {
+      const err = new Error('INVALID_PARAMS: ' + v.errors.map(e => `${e.code} ${e.message}`).join(' | '));
+      err.errors = v.errors;
+      throw err;
+    }
+    const p = v.params;
+    const components = buildComponents(p);
+    const byId = new Map();
+    for (const c of components) {
+      if (byId.has(c.id)) throw new Error('DUPLICATE_COMPONENT_ID: ' + c.id);
+      byId.set(c.id, c);
+    }
+    const relations = buildRelations(p, byId);
+
+    const counts = {};
+    const systemCounts = {};
+    let vol = 0;
+    for (const c of components) {
+      counts[c.type] = (counts[c.type] || 0) + 1;
+      systemCounts[c.system] = (systemCounts[c.system] || 0) + 1;
+      if (c.role === 'structural') vol += c.volume_mm3;
+    }
+
+    const bbox = (() => {
+      const min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+      for (const c of components) for (let k = 0; k < 3; k++) {
+        min[k] = Math.min(min[k], c.bbox.min[k]);
+        max[k] = Math.max(max[k], c.bbox.max[k]);
+      }
+      return { min, max, size: [max[0] - min[0], max[1] - min[1], max[2] - min[2]] };
+    })();
+
+    const relationsByKind = {};
+    for (const r of relations) relationsByKind[r.kind] = (relationsByKind[r.kind] || 0) + 1;
+
+    const model = {
+      meta: {
+        name: p.meta.name, revision: p.meta.revision, units: p.meta.units, purpose: p.meta.purpose,
+        builder: 'ArchitectureFoundation02/src/core/model.js',
+        reused: ['ArchitectureFoundation01/src/core/units.js', 'ArchitectureFoundation01/src/core/grid.js',
+          'ArchitectureFoundation01/src/validation/slab_support.js', 'ArchitectureFoundation01/src/validation/geometry.js']
+      },
+      params: p,
+      grid: p.gridInfo,
+      levels: p.levels,
+      storeys: p.storeys,
+      components,
+      byId,
+      relations,
+      relationsByKind,
+      counts,
+      systemCounts,
+      bbox,
+      totals: {
+        components: components.length,
+        relations: relations.length,
+        structural_volume_m3: vol / 1e9,
+        storeys: p.storeys.length,
+        slab_levels: p.derived.slab_levels.length,
+        height_mm: p.derived.height_total_mm
+      },
+      componentById(id) { return byId.get(id) || null; },
+      componentsByType(type) { return components.filter(c => c.type === type); },
+      componentsByGroup(group) { return components.filter(c => c.group === group); },
+      componentsBySystem(sys) { return components.filter(c => c.system === sys); }
+    };
+
+    model.hash = units.hashOf({
+      meta: { name: model.meta.name, revision: model.meta.revision },
+      grid: { x: model.grid.x.positions, y: model.grid.y.positions },
+      storeys: model.storeys.map(s => [s.index, s.z0, s.z1]),
+      components: components.map(c => ({ id: c.id, t: c.type, c: c.center, s: c.size })),
+      relations: relations.map(r => ({ id: r.id, k: r.kind, f: r.from, t: r.to, e: r.edge || null }))
+    });
+
+    return model;
+  }
+
+  const api = { build, validate, DEFAULTS, SYSTEM };
+  ARCHKB.model02 = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+})(typeof globalThis !== 'undefined' ? globalThis : this);

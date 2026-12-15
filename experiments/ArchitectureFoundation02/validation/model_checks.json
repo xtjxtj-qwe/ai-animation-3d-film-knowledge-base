@@ -1,0 +1,223 @@
+{
+  "generated_by": "src/validation/checks.js",
+  "model": {
+    "name": "SIX-STOREY-STRUCTURAL-SYSTEMS-DEMO",
+    "revision": "A0-R1",
+    "hash": "49c3bd29",
+    "components": 652,
+    "relations": 842
+  },
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "byGroup": {
+      "A": {
+        "total": 4,
+        "passed": 4
+      },
+      "B": {
+        "total": 3,
+        "passed": 3
+      },
+      "C": {
+        "total": 3,
+        "passed": 3
+      },
+      "D": {
+        "total": 4,
+        "passed": 4
+      },
+      "E": {
+        "total": 6,
+        "passed": 6
+      },
+      "F": {
+        "total": 4,
+        "passed": 4
+      },
+      "G": {
+        "total": 1,
+        "passed": 1
+      }
+    },
+    "ok": true
+  },
+  "checks": [
+    {
+      "id": "A1-COMPONENT-VALID",
+      "group": "A",
+      "name": "构件 ID 唯一、尺寸为正、楼层有效",
+      "pass": true,
+      "detail": "652 构件全部合法"
+    },
+    {
+      "id": "A2-LEVEL-DATUM",
+      "group": "A",
+      "name": "楼层标高与模型总高符合参数推导",
+      "pass": true,
+      "detail": "7 个标高，总高 23400 mm"
+    },
+    {
+      "id": "A3-NO-INTERPENETRATION",
+      "group": "A",
+      "name": "构件之间无未声明的体积穿插",
+      "pass": true,
+      "detail": "652 构件两两比对，0 处体积穿插"
+    },
+    {
+      "id": "A4-RELATION-INTEGRITY",
+      "group": "A",
+      "name": "关系 ID 唯一且两端构件都存在",
+      "pass": true,
+      "detail": "842 条关系全部可追溯"
+    },
+    {
+      "id": "B1-BEAM-ENDS-ON-COLUMN",
+      "group": "B",
+      "name": "每根主梁两端真实支承在柱上（梁顶=柱顶）",
+      "pass": true,
+      "detail": "144 根主梁 × 2 端全部接触柱面"
+    },
+    {
+      "id": "B2-SECONDARY-ON-PRIMARY",
+      "group": "B",
+      "name": "次梁两端支承在主梁上且梁顶齐平",
+      "pass": true,
+      "detail": "36 根次梁两级传力关系成立"
+    },
+    {
+      "id": "B3-COLUMN-ON-GRID",
+      "group": "B",
+      "name": "柱段全部落在轴网交点、数量=交点数×层数",
+      "pass": true,
+      "detail": "96 段柱 / 16 个交点"
+    },
+    {
+      "id": "C1-SLAB-EDGE-SUPPORT",
+      "group": "C",
+      "name": "楼板四边由主梁支承且接触真实",
+      "pass": true,
+      "detail": "49 块板 × 4 边 = 196 条边梁支承，四边全覆盖（49/49 板完整），接触面积>0、梁顶=板底"
+    },
+    {
+      "id": "C2-SLAB-LEVEL-MATCH",
+      "group": "C",
+      "name": "板顶=楼层标高、板厚一致、梁顶=板底",
+      "pass": true,
+      "detail": "49 块板标高与梁板关系一致"
+    },
+    {
+      "id": "C3-CORE-FLOOR-SUPPORT",
+      "group": "C",
+      "name": "核心筒楼面落在筒壁/井道壁上且不越界",
+      "pass": true,
+      "detail": "10 块核心筒楼面均有真实支承"
+    },
+    {
+      "id": "D1-COLUMN-CONTINUITY",
+      "group": "D",
+      "name": "柱按层分段但竖向连续（段顶+板厚=上段底，有显式连接关系）",
+      "pass": true,
+      "detail": "16 条柱链 × 6 段，段间关系齐全"
+    },
+    {
+      "id": "D2-WALL-CONTINUITY",
+      "group": "D",
+      "name": "剪力墙与筒壁上下层连续、不错位、不无故变截面",
+      "pass": true,
+      "detail": "8 组墙链均连续（含门洞两侧）"
+    },
+    {
+      "id": "D3-LEVEL-PLATE-COMPLETE",
+      "group": "D",
+      "name": "每个有板层的楼板数量/四边关系/核心筒楼面齐全",
+      "pass": true,
+      "detail": "6 个有板层（5 层楼板 + 屋面）"
+    },
+    {
+      "id": "D4-VERTICAL-HEIGHT",
+      "group": "D",
+      "name": "层高/净高/总高由参数推导一致",
+      "pass": true,
+      "detail": "6 层 × 3900 = 23400 mm，净高 3780"
+    },
+    {
+      "id": "E1-STAIR-RISERS",
+      "group": "E",
+      "name": "每层踢面数=层高/踢面高，逐级等高且首末级对上楼层标高",
+      "pass": true,
+      "detail": "26 级/层 × 6 层，逐级 150 mm"
+    },
+    {
+      "id": "E2-STAIR-TREADS",
+      "group": "E",
+      "name": "踏步深度一致、逐级连续、不越出楼梯井",
+      "pass": true,
+      "detail": "12 级/跑 × 2 跑 × 6 层，踏步 280 连续"
+    },
+    {
+      "id": "E3-STAIR-LANDINGS",
+      "group": "E",
+      "name": "楼层平台=楼层标高、中间平台=半层标高、平台有墙支承",
+      "pass": true,
+      "detail": "6 层平台标高与支承关系正确"
+    },
+    {
+      "id": "E4-LIFT-CAR-IN-SHAFT",
+      "group": "E",
+      "name": "轿厢位于井道净空内、留 100 mm 净距、不跨层",
+      "pass": true,
+      "detail": "轿厢 1800×1600×2300 位于 F3 井道内"
+    },
+    {
+      "id": "E5-LIFT-DOORS",
+      "group": "E",
+      "name": "每层两扇层门位于门洞内、门底=楼层标高",
+      "pass": true,
+      "detail": "12 扇层门（6 层 × 2）位置正确"
+    },
+    {
+      "id": "E6-SHAFT-CONTINUITY",
+      "group": "E",
+      "name": "井道壁上下层连续（与筒壁、楼板标高协调）",
+      "pass": true,
+      "detail": "5 组井道壁 × 6 层连续"
+    },
+    {
+      "id": "F1-NO-BEAM-IN-CORE",
+      "group": "F",
+      "name": "核心筒净空内没有梁穿过",
+      "pass": true,
+      "detail": "梁全部在筒外按轴网布置"
+    },
+    {
+      "id": "F2-STAIR-WELL-EXCLUSIVE",
+      "group": "F",
+      "name": "楼梯井体量内只有楼梯构件",
+      "pass": true,
+      "detail": "楼梯井内无其他构件侵入"
+    },
+    {
+      "id": "F3-STAIR-NOT-THROUGH-SLAB",
+      "group": "F",
+      "name": "楼梯不穿透楼板/核心筒楼面",
+      "pass": true,
+      "detail": "156 个楼梯构件与 59 块楼板无穿插"
+    },
+    {
+      "id": "F4-LIFT-VOID-EXCLUSIVE",
+      "group": "F",
+      "name": "电梯井净空内只有电梯构件",
+      "pass": true,
+      "detail": "井道净空内无其他构件侵入"
+    },
+    {
+      "id": "G1-SYSTEM-TAGGING",
+      "group": "G",
+      "name": "体系标记完整、结构/非结构角色一致、身份不靠厚度推断",
+      "pass": true,
+      "detail": "结构墙最薄 200 > 隔墙最厚 100，角色标记自洽"
+    }
+  ]
+}
