@@ -224,7 +224,11 @@ node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 ## 16. STAGE19-ARCHIVE 正式归档记录
 
 - **审核结果**：正式技术审核通过；Stage 19（ARCH-13～16）状态由“开发完成 / 待正式审核”改为 **正式通过 / 已归档**，审核通过日期 **2026-12-16**。
-- **技术基线提交**：`62d2b94350a7bf7e12034cc09b28c50d7d0bb857`（归档前最终技术状态；本轮归档只同步状态文档与一致性检查，不改模型、参数、测试逻辑、性能 JSON 或视频）。
+- **技术基线提交**：`62d2b94350a7bf7e12034cc09b28c50d7d0bb857`（归档前最终技术状态，不是归档提交）。
+- **正式归档提交 SHA**：`e5c6bd3b3d6ed52d50863dea4b05b19b95221f4e`（仅同步状态文档与一致性检查，不改模型、参数、测试逻辑、性能 JSON 或视频）。
+- **SHA 回填提交 SHA**：`d5b973f95d10b06f7666f642d801249b052deb66`（只回填 CHANGELOG 归档提交 SHA）。
+- **当前分支 HEAD**：`d5b973f95d10b06f7666f642d801249b052deb66`（`learning/architecture-foundation-04`；本轮归档元数据补齐前的 HEAD）。
+- **三者区分**：技术基线是归档前最终技术状态；归档提交完成状态同步；回填提交只记录归档 SHA，三者不得混用。
 - **保留的最终技术数据**：506 构件 / 320 关系；geometry hash `e92ecf33` / full hash `915f7ac2`；结构 37/37、Node 37/37、FIX 22/22、Hash 5/5、Browser 23/23、清单负向 5/5；8 关键帧 + 6 视图；视频 1280×720 / 30 fps / 240 帧 / 8 s；性能以 `validation/performance_results.json` 为权威源。
 - **真实性边界**：`STRUCTURE_VALIDATED`；不升级 PHYSICS/ENGINEERING_VALIDATED。GAP-114～122 全部 OPEN，ARCH-17（地基与基础工程）、ARCH-18（地下结构、防水与回填）、ARCH-19（楼盖体系与楼板类型）仍未开始。Stage 19 归档不代表建筑基础体系全部完成，也不代表物理仿真或工程验证完成。
-- **文档一致性检查**：`tests/check_doc_consistency.mjs` 12/12 PASS；实际日志 `logs/stage19_archive_doc_check.log`。
+- **文档一致性检查**：`tests/check_doc_consistency.mjs` 13/13 PASS（D13 核对归档 SHA 与 INDEX 日期）；实际日志 `logs/stage19_archive_final_doc_check.log`。

@@ -257,6 +257,31 @@ check('D12', '报告 / INDEX / ROADMAP / CHANGELOG 四处 Stage19 归档状态�
   return '4/4 文件归档状态、基线 SHA、GAP/未启动边界一致';
 });
 
+/* STAGE19-ARCHIVE-FINAL：只核对归档元数据回填，不改任何技术口径。 */
+const ARCHIVE_COMMIT = 'e5c6bd3b3d6ed52d50863dea4b05b19b95221f4e';
+const ARCHIVE_BACKFILL = 'd5b973f95d10b06f7666f642d801249b052deb66';
+
+check('D13', '报告 §16 / INDEX §40.6 归档 SHA 与 INDEX 最后更新一致', () => {
+  const s = text.report.indexOf('## 16. STAGE19-ARCHIVE');
+  assert(s >= 0, '报告缺 §16 归档记录');
+  const sec16 = text.report.slice(s);
+  assert(sec16.includes(ARCHIVE_COMMIT), '报告 §16 缺正式归档提交 SHA');
+  assert(sec16.includes(ARCHIVE_BACKFILL), '报告 §16 缺 SHA 回填提交 SHA');
+  assert(sec16.includes(ARCHIVE_SHA), '报告 §16 缺技术基线 SHA');
+  assert(/正式归档提交 SHA/.test(sec16) && /SHA 回填提交 SHA/.test(sec16), '报告 §16 未区分归档提交与回填提交');
+
+  const t = text.index.indexOf('### 40.6');
+  assert(t >= 0, 'INDEX 缺 §40.6');
+  const sec406 = text.index.slice(t);
+  assert(sec406.includes(ARCHIVE_COMMIT), 'INDEX §40.6 缺正式归档提交 SHA');
+  assert(sec406.includes(ARCHIVE_BACKFILL), 'INDEX §40.6 缺 SHA 回填提交 SHA');
+  assert(sec406.includes(ARCHIVE_SHA), 'INDEX §40.6 缺技术基线 SHA');
+
+  const dateLine = text.index.split(/\r?\n/).find(l => /^-\s*最后更新：/.test(l));
+  assert(dateLine && /^-\s*最后更新：2026-12-16\s*$/.test(dateLine), `INDEX 最后更新非 2026-12-16：${dateLine}`);
+  return '报告§16 + INDEX§40.6 三 SHA 齐全 · 最后更新 2026-12-16';
+});
+
 const passed = results.filter(r => r.pass).length;
 const summary = {
   total: results.length, passed, failed: results.length - passed, ok: passed === results.length,
