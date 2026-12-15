@@ -205,7 +205,15 @@
 
 ## 15. 提交、推送与保护证据
 
-（本节在提交后回填实际 SHA、推送结果、未修改证据与差异统计。）
+- **分支**：`learning/architecture-foundation-05`，由 `learning/architecture-foundation-04`（基线 `6ad12469b32d41e232a84ddeedd12927d3ed9de4`，Stage 19 归档后状态）创建；未切到 `main` 提交。
+- **实现提交**：`5d35d5bd482c065dc17350b1a64163f465d3832e`（2026-12-16 02:17:18 +0800，`feat(architecture): complete ARCH-17 foundation systems learning stage`；114 files changed, 24384 insertions(+), 9 deletions(-)）。
+- **推送**：`git push -u origin learning/architecture-foundation-05` 成功（exit 0，`* [new branch] learning/architecture-foundation-05 -> learning/architecture-foundation-05`，已设置 upstream；GitHub PR 链接 `https://github.com/xtjxtj-qwe/ai-animation-3d-film-knowledge-base/pull/new/learning/architecture-foundation-05`）。此前曾遇到远端 `git fetch` 的 `Empty reply from server`，本轮 push 已成功，不再是阻塞。
+- **SHA 回填提交**：本报告与 `00_Overview/CHANGELOG.md` 的提交记录回填提交（只改文档中的提交 SHA/保护证据，不改代码、模型、JSON、视频或测试）；该回填提交即分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
+- **改动范围核对**：`git diff --name-only 6ad12469b32d41e232a84ddeedd12927d3ed9de4 <实现提交>` 仅包含 `.gitignore`（1 文件）、`00_Overview/{CHANGELOG,GAPS,INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`（4 文件）与 `experiments/ArchitectureFoundation05/`（109 文件）；无其他路径（`git diff --cached --name-only` 过滤 AF05/overview/.gitignore 为空）。
+- **main 未修改**：`origin/main` 与本地 `main` 均为 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（与任务前一致）；本分支未向 `main` 提交或合并。
+- **ARCH-01～16 未修改**：`git diff --stat 6ad12469b32d41e232a84ddeedd12927d3ed9de4 <实现提交> -- experiments/ArchitectureFoundation01 experiments/ArchitectureFoundation02 experiments/ArchitectureFoundation03 experiments/ArchitectureFoundation04` 输出为空（0 文件变更）；归档提交引用保持不变：Stage 16 `412e078`、Stage 17 `4360717`、Stage 19 归档提交 `e5c6bd3b3d6ed52d50863dea4b05b19b95221f4e`（`git log --oneline -1` 可复核）。
+- **用户文件与忽略项**：三个未跟踪用户文件 `修复双扇门铰链与内外开启方向.miora`、`开始第九阶段任务.miora`、`第八阶段任务书.miora` 未加入提交（实现提交中 `miora` 匹配数 0），保持原样；`node_modules/`、`renders/plates/`（360 帧，可由 `tests/render_plates.mjs` 重跑）、`logs/.chrome-cdp-profile/` 由 `.gitignore` 忽略，未入库；`.blend1` 备份已删除。提交后工作树仅剩上述 3 个未跟踪 `.miora` 文件。
+- **提交内容**：八课 + 术语表 + 3 篇知识文档 + 五场景模型与检查 + Three.js/React 面板/Remotion 视频 + 6 SVG + BLEND/GLB + 23 张视图/关键帧 + 6 张解码帧 + 12 份 validation JSON + 14 篇日志/日志说明 + 总览四文档更新。
 
 ## 16. 最终交付核对
 

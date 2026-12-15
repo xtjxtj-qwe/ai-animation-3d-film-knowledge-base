@@ -33,7 +33,7 @@
 - 适用技术版本：Blender 4.5.10 LTS / Three.js r160 / Remotion 4.0.550 / React 18.3 / TypeScript 5.6 / Node v22.23.2
 - 实际项目验证：是（`experiments/ArchitectureFoundation05/`）；真实性等级 `STRUCTURE_VALIDATED`；未正式审核、未归档
 - 仓库保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage 16 `412e078`、Stage 17 `4360717`、Stage 18、Stage 19 归档提交 `e5c6bd3b3d6ed52d50863dea4b05b19b95221f4e` 及 ARCH-01～16 实验目录未修改；用户未跟踪 `.miora` 文件未提交；改动限于 `experiments/ArchitectureFoundation05/`、`.gitignore` 追加段与 `00_Overview/` 四个文档
-- 提交 SHA：待回填（见 `experiments/ArchitectureFoundation05/STAGE17_REPORT.md` §15）
+- 提交 SHA：`5d35d5bd482c065dc17350b1a64163f465d3832e`（实现提交，114 文件，+24384/-9；已推送至 `origin/learning/architecture-foundation-05`）；随后文档 SHA 回填提交只更新本行与本阶段报告 §15，最终 HEAD 以分支 `git rev-parse HEAD` 为准（见 `experiments/ArchitectureFoundation05/STAGE17_REPORT.md` §15）
 
 ---
 
