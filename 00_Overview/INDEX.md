@@ -2212,31 +2212,40 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - `00_Overview/DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md`：九项强制检查、六级标签（VISUAL_ONLY→ENGINEERING_VALIDATED）、逐级升级条件、6 条禁止升级红线、证据包与验收记录模板
 - `experiments/ArchitectureFoundation01/knowledge/A01_SPACE_AND_SCALE.md`：轴网/层高/截面空间参数化、尺度量级口径（不来自规范条文）
 - `experiments/ArchitectureFoundation01/knowledge/A02_DRAWING_TO_MODEL.md`：图纸由模型派生、三视图表达边界、E1-E6 交叉校验设计
-- `experiments/ArchitectureFoundation01/knowledge/A03_BASE_MEMBERS.md`：221 构件与 332 条支承关系、竖向标高恒等式、墙贴柱外侧定位、结构/非结构区分
+- `experiments/ArchitectureFoundation01/knowledge/A03_BASE_MEMBERS.md`：221 构件与 404 条支承关系（板四边 144 条）、竖向标高恒等式、墙贴柱外侧定位、结构/非结构区分
 - `experiments/ArchitectureFoundation01/knowledge/A04_INTEGRATED_SCENE.md`：四视图、拆解分层错位、参数变体、测试矩阵、等级判定理由
 - `experiments/ArchitectureFoundation01/knowledge/BUILDING_TERMINOLOGY.md`：建筑术语（本项目口径 + 易错点）
-- `experiments/ArchitectureFoundation01/knowledge/COMMON_ERRORS.md`：12 条真实踩坑与修法 + 下阶段预警
-- `experiments/ArchitectureFoundation01/knowledge/ACCEPTANCE_ARCH-01_03.md`：按统一模板填写的验收记录（24 项已验证 / 8 条假设 / 8 项未验证）
+- `experiments/ArchitectureFoundation01/knowledge/COMMON_ERRORS.md`：13 条真实踩坑与修法 + 下阶段预警（第 13 条：板只连两条边梁却称四边支承）
+- `experiments/ArchitectureFoundation01/knowledge/ACCEPTANCE_ARCH-01_03.md`：按统一模板填写的验收记录（31 项已验证 / 9 条假设 / 9 项未验证）
 - `experiments/ArchitectureFoundation01/STAGE16_REPORT.md`：阶段报告
 
 ### 37.2 实验资产
-- `experiments/ArchitectureFoundation01/`：`config/{building_default,variants}.js`；`src/core/{units,grid,params,model}.js`；`src/components/members.js`；`src/validation/{geometry,checks,grading}.js`；`src/drawings/{builders,svg,drawing_checks}.js`；`src/runtime/{assembly,views}.js`；`src/scenes/building_scene.{html,js}`；`tests/` 6 个脚本；`tools/` 2 个；`drawings/` 5 张 SVG；`renders/`（7 关键帧 + 5 图纸预览 + 120 帧 + 5s MP4 + contact sheet）；`validation/` 6 份 JSON；`logs/` 5 份日志；`knowledge/` 7 篇
+- `experiments/ArchitectureFoundation01/`：`config/{building_default,variants}.js`；`src/core/{units,grid,params,model}.js`；`src/components/members.js`；`src/validation/{geometry,checks,slab_support,grading}.js`；`src/drawings/{builders,svg,drawing_checks}.js`；`src/runtime/{assembly,views}.js`；`src/scenes/building_scene.{html,js}`；`tests/` 7 个脚本（含 `replay_legacy_defect.js` 负向对照）；`tools/` 3 个（含 `stamp_log.mjs`）；`drawings/` 5 张 SVG；`renders/`（7 关键帧 + 5 图纸预览 + 120 帧 + 5s MP4 + contact sheet）；`validation/` 6 份 JSON；`logs/` 9 份日志（含 2 份失败记录）；`knowledge/` 7 篇
 - 复用（只读未改）：`experiments/Mechanical3DRenderingHyperFrames01/src/three.min.js`；CDP 捕获思路（重写）；`seekFrame` 帧驱动协议
 
 ### 37.3 关键结论
-1. 默认建筑 `ARCH-FOUNDATION-A04-DEMO`：轴网 x 6000/6000/5400/5400（22800，轴 1–5）、y 6000/3600/6000（15600，轴 A–D）；层高 3900/3900/3600，总高 11400；构件 221（FND 20 / COL 60 / BMX 48 / BMY 45 / SLB 36 / WAL 12），关系 332（基础-柱 20 / 梁端-柱 186 / 板-梁 72 / 墙-柱 54），hash `a7328e8b`。
+1. 默认建筑 `ARCH-FOUNDATION-A04-DEMO`：轴网 x 6000/6000/5400/5400（22800，轴 1–5）、y 6000/3600/6000（15600，轴 A–D）；层高 3900/3900/3600，总高 11400；构件 221（FND 20 / COL 60 / BMX 48 / BMY 45 / SLB 36 / WAL 12），关系 404（基础-柱 20 / 梁端-柱 186 / 板-梁 **144** / 墙-柱 54），hash `3d09aef2`（STAGE16-FIX：板由每块 2 条边梁补为四边各 1 条，关系纳入哈希）。
 2. 竖向恒等式 `柱顶 + 板厚 = 上层柱底`（3780+120=3900 / 11280+120=11400）；梁顶=板底，板顶=楼层标高；净高 3180/3180/2880（下限 2200）。
 3. 图纸全部由模型派生且可反推：E1 柱切 20/20、E2 外包 (-450,-450)~(23250,16050)、E3 楼层线 0/3900/7800/11400、E4 柱 15/15 基础 5/5、E5 覆盖 20/20·60/60·12/12、E6 由图纸反推参数重建 221=221。
-4. 测试：Node **22/22**、浏览器 **10/10**（hash/构件/关系/检查/图纸五项对齐；9 帧 Node↔浏览器逐位一致；f119=f0=`a2412d9c`）、图纸 **6/6**、模型检查 **21/21**、渲染产物 4 项通过；参数变体 `variant_wide`(90)/`variant_tall`(207) 均 21/21。
-5. 样片：1280×720 / 24 fps / 120 帧 / 5.000 s / h264 / 722280 B / sha256 `4885fe3e…baeaf`；图纸 SVG 两次导出逐字节一致。
+4. 测试：Node **29/29**（T23–T29 为板边支承专项，含单删 144 次与同板双删 216 组的变异测试）、浏览器 **10/10**（hash/构件/关系/检查/图纸五项对齐，关系 404/404；9 帧 Node↔浏览器逐位一致；f119=f0=`a2412d9c`）、图纸 **6/6**、模型检查 **22/22**（含 C7-SLAB-EDGE-SUPPORT）、渲染产物 4 项通过；参数变体 `variant_wide`(90 构件/156 关系)/`variant_tall`(207 构件/372 关系) 均 22/22，关系数由 `4×板数` 公式推导而非写死。
+5. 样片：1280×720 / 24 fps / 120 帧 / 5.000 s / h264 / 722843 B / sha256 `1a7cf6b1…a1a38`；图纸 SVG 两次导出逐字节一致。
 6. 等级：ARCH-01/02 `GEOMETRY_VALIDATED`，ARCH-03/04 `STRUCTURE_VALIDATED`；**不声称** KINEMATICS/PHYSICS/ENGINEERING（拆解为展示位移，无运动副与物理求解，无规范依据）。
 
 ### 37.4 检索词
 跨领域三维路线 · 六域基础体系 · 建筑空间与尺度 · 轴网/层高/开间/进深 · 平面立面剖面 · 图纸可回溯 provenance · 模型往返一致 roundtrip · 框架结构基础构件 · 独立基础/梁柱板墙 · 支承关系 contact · 传力路径 · 结构/非结构构件 · 拆解 explosion 分层错位 · 正交取景 fitOrtho · 质量等级 GEOMETRY/STRUCTURE_VALIDATED · 教学剖视
 
 ### 37.5 调用说明
-1. 验证：`cd experiments/ArchitectureFoundation01` → `node tests/run_node_tests.js`（22）→ `node tests/run_browser_qa.mjs`（10）→ `node tools/build_drawings.mjs`（5 SVG + E1-E6）→ `node tests/capture_scene.mjs --mode=keyframes|video` → `node tests/encode_video.mjs` → `node tests/write_render_manifest.mjs`。
+1. 验证：`cd experiments/ArchitectureFoundation01` → `node tests/run_node_tests.js`（29）→ `node tests/run_browser_qa.mjs`（10）→ `node tools/build_drawings.mjs`（5 SVG + E1-E6）→ `node tests/capture_scene.mjs --mode=keyframes|video` → `node tests/encode_video.mjs` → `node tests/write_render_manifest.mjs` → `node tests/replay_legacy_defect.js`（负向对照，须 FAIL）。NODE: `node tools/stamp_log.mjs --log=logs/xxx.log --command="..." --exit=0` 给日志加"命令/环境/退出码"戳。
 2. 改尺寸只改 `config/building_default.js`；构件位置一律派生，禁止在 `src/` 内写死坐标。改完必须重跑 Node 全量 + 图纸校验，两者会交叉暴露错误。
 3. 建筑尺寸为教学量级，不来自规范条文；引用时必须同时说明"非规范值"。门窗/楼梯/幕墙/次梁/节点构造均未建模。
-4. GAP：新增 **GAP-099~106**（教学量级尺寸、三维剖切无实体切面、柱按层分段无柱-柱关系、门窗楼梯未建、AABB 非网格级、大场景性能未验证、材质灯光仅文档、画面检查用字节代理）。建筑域仅完成 ARCH-01~04，后续 ARCH-05~16 见路线文档第 3 节。
+4. GAP：新增 **GAP-099~108**（099~106 见首轮；STAGE16-FIX 新增 107 板四边支承只到几何接触层、108 超大网格关系生成/校验性能未验证）。建筑域仅完成 ARCH-01~04，后续 ARCH-05~16 见路线文档第 3 节。
 5. 功能提交 SHA `82f2a6bdefc6e03a4e52ca0bdc66c890463691a5`（代码 + 三份总纲）、`3972870fae48ff9dab27c674d66117ee6d73a23b`（图纸/渲染/校验产物）、`b2e6fb3`（知识文档/阶段报告/索引更新）；基于 Stage 15 归档 `6bec435`，未改 `main`、未合并。
+
+### 37.6 STAGE16-FIX 复核修正（2026-12-15）
+
+复核发现两处问题，只修这两处，未重做实验、未改跨域路线规划：
+
+1. **楼板支承关系遗漏**：原每块板只连 2 条边梁（72 条），而 A03/A04 文档声称「板四周落在梁上」；C1 的期望公式同样是 `2×板数`，属于用错的公式验证错的实现。现改为四条边界各一条（`REL-SLB-<层>-<分格>-Y_MIN|Y_MAX|X_MIN|X_MAX`），关系 72→**144**、总数 332→**404**；公式改 `4×板数`，变体 wide 156 / tall 372 全部由公式推导，**不写死 404**。关系纳入模型哈希，hash `a7328e8b` → **`3d09aef2`**。
+2. **支承完整性证据**：新增 `src/validation/slab_support.js` 与检查 **C7-SLAB-EDGE-SUPPORT**（模型检查 21→22 项）。判定不看关系自带的 `edge` 标签，而是**从梁坐标反推它属于哪条边界**，再与「该板该边界应有的梁 ID」比对；同时核查梁存在、类型、同层、梁顶=板底（≤0.5 mm）、接触轴为 z、接触面积>0、沿边搭接长度>0。测试 T23–T29 含**逐条删除 144 次**与**同板双删 216 组**的变异测试，另留 T29 负向对照（回退旧实现必须 FAIL）。
+3. **运行日志入库**：`tools/stamp_log.mjs` 给日志统一加「命令 / CWD / 环境 / 输出 / 退出码 / 结论」，本次实际产出 8 份入 `logs/`（node_tests、browser_qa、drawings、capture_keyframes、capture_video、render_ffmpeg、render_manifest、legacy_defect_replay），保留 browser_qa 首跑失败（场景漏加载 `slab_support.js`）与修复过程。
+4. **回归**：Node **29/29**、浏览器 **10/10**（关系 404/404）、图纸 **6/6**、模型检查 **22/22**、样片重渲 722843 B / sha256 `1a7cf6b1…a1a38`；等级不变（ARCH-03/04 仍 `STRUCTURE_VALIDATED`），新增 GAP-107/108。

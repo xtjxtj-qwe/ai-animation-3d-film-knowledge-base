@@ -5,10 +5,10 @@
 | 阶段 | 第十六阶段（Stage 16） |
 | 分支 | `learning/architecture-foundation-01` |
 | 基线提交 | `6bec4354d85ea577e9309fc847f391c3642ba861`（Stage 15 正式归档，与 `origin/learning/mechanical-multi-mechanism-physics-01` 同步） |
-| 本阶段提交 | `82f2a6b`（代码 + 三份总纲）、`3972870`（图纸/渲染/校验产物）、`b2e6fb3`（知识文档/阶段报告/INDEX/CHANGELOG/GAPS） |
+| 本阶段提交 | `82f2a6b`（代码 + 三份总纲）、`3972870`（图纸/渲染/校验产物）、`b2e6fb3`（知识文档/阶段报告/INDEX/CHANGELOG/GAPS）、`a86a859`（SHA 回填）、`STAGE16-FIX`（四边支承修正 + 日志归档，SHA 见 §12） |
 | main | 未改动（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`） |
 | 日期 | 2026-12-15 |
-| 结论 | 通过（建筑基础第一组完成，跨领域路线与共用标准建立） |
+| 结论 | 通过（建筑基础第一组完成，跨领域路线与共用标准建立；STAGE16-FIX 补全楼板四边支承与运行日志） |
 
 ---
 
@@ -47,17 +47,17 @@
 | 配置（唯一尺寸来源） | `config/building_default.js`、`config/variants.js` |
 | 核心 | `src/core/{units,grid,params,model}.js` |
 | 构件 | `src/components/members.js` |
-| 校验 | `src/validation/{geometry,checks,grading}.js` |
+| 校验 | `src/validation/{geometry,slab_support,checks,grading}.js` |
 | 图纸 | `src/drawings/{builders,svg,drawing_checks}.js` |
 | 运行时 | `src/runtime/{assembly,views}.js` |
 | 场景 | `src/scenes/building_scene.html`、`building_scene.js` |
-| 测试 | `tests/{run_node_tests.js,run_browser_qa.mjs,browser_harness.mjs,capture_scene.mjs,encode_video.mjs,write_render_manifest.mjs}` |
-| 工具 | `tools/{build_drawings.mjs,preview_drawings.mjs}` |
+| 测试 | `tests/{run_node_tests.js,run_browser_qa.mjs,browser_harness.mjs,capture_scene.mjs,encode_video.mjs,write_render_manifest.mjs,replay_legacy_defect.js}` |
+| 工具 | `tools/{build_drawings.mjs,preview_drawings.mjs,stamp_log.mjs}` |
 | 知识文档 | `knowledge/{A01_SPACE_AND_SCALE,A02_DRAWING_TO_MODEL,A03_BASE_MEMBERS,A04_INTEGRATED_SCENE,BUILDING_TERMINOLOGY,COMMON_ERRORS,ACCEPTANCE_ARCH-01_03}.md`（7 篇） |
 | 图纸 | `drawings/{plan_F1,plan_F2,plan_F3,elevation_south,section_B}.svg` |
 | 渲染 | `renders/keyframes/`（7 张）、`renders/drawings_preview/`（5 张）、`renders/frames/`（120 帧，gitignore）、`renders/architecture_structure_5s.mp4`、`renders/contact_sheet.png` |
 | 校验产物 | `validation/{model_checks,drawing_model,keyframe_manifest,render_manifest,render_encode,video_frame_trace}.json` |
-| 日志 | `logs/{node_tests,drawings,capture_video,render_ffmpeg,browser_qa}.log` |
+| 日志（带命令/环境/退出码） | `logs/{node_tests,drawings,browser_qa,capture_keyframes,capture_video,render_ffmpeg,render_manifest,legacy_defect_replay,capture_try1}.log`（9 份，含 2 份失败记录） |
 
 ---
 
@@ -84,18 +84,18 @@
 
 | 层 | 项数 | 结果 | 证据文件 |
 |----|------|------|----------|
-| Node（模型/检查/图纸/变体/确定性） | 22 | **22/22** | `tests/node_test_results.json`、`logs/node_tests.log` |
+| Node（模型/检查/图纸/变体/确定性/四边支承） | 29 | **29/29** | `tests/node_test_results.json`、`logs/node_tests.log` |
 | 浏览器 QA（CDP + headless Chrome + SwiftShader） | 10 | **10/10** | `tests/browser_test_results.json`、`logs/browser_qa.log` |
 | 图纸交叉校验 E1–E6 | 6 | **6/6** | `validation/drawing_model.json` |
-| 模型检查（A/B/C/D 组） | 21 | **21/21** | `validation/model_checks.json` |
+| 模型检查（A/B/C/D 组，含 C7 四边支承） | 22 | **22/22** | `validation/model_checks.json` |
 | 渲染产物（ffprobe + 帧数 + 哈希） | 4 | 通过 | `validation/render_encode.json`、`render_manifest.json` |
 
 关键数字：
 
-- 模型：221 构件（FND 20 / COL 60 / BMX 48 / BMY 45 / SLB 36 / WAL 12），关系 332，hash `a7328e8b`，bbox `(-900,-900,-1350)~(23700,16500,11400)`。
+- 模型：221 构件（FND 20 / COL 60 / BMX 48 / BMY 45 / SLB 36 / WAL 12），关系 404（板四边 144），hash `3d09aef2`，bbox `(-900,-900,-1350)~(23700,16500,11400)`。
 - 一致性：浏览器 hash = Node hash；9 个抽样帧位置哈希逐位一致；f119（重组）= f0（装配）= `a2412d9c`。
-- 参数变体：`variant_wide`（90 构件）、`variant_tall`（207 构件）均 21/21 通过。
-- 影片：1280×720 / 24 fps / 120 帧 / 5.000 s / h264 yuv420p / 722280 B / sha256 `4885fe3e…baeaf`。
+- 参数变体：`variant_wide`（90 构件 / 关系 156）、`variant_tall`（207 构件 / 关系 372）均 22/22 通过。
+- 影片：1280×720 / 24 fps / 120 帧 / 5.000 s / h264 yuv420p / 722843 B / sha256 `1a7cf6b1…221a38`（STAGE16-FIX 重渲，关系线增至 144 条板边关系后帧内容变化）。
 - 图纸确定性：同一模型两次导出 SVG 逐字节一致。
 
 ---
@@ -106,7 +106,7 @@
 |------|------|------|
 | ARCH-01 空间与尺度 | `GEOMETRY_VALIDATED` | 轴网/层高/截面自洽、变体复现、参数校验拒绝非法配置 |
 | ARCH-02 图纸↔模型 | `GEOMETRY_VALIDATED` | E1–E6 全通过，含参数往返一致 |
-| ARCH-03 基础构件 | `STRUCTURE_VALIDATED` | 332 条关系全解析、传力标高连续、墙标为非结构 |
+| ARCH-03 基础构件 | `STRUCTURE_VALIDATED` | 404 条关系全解析、板四边支承 144/144 全覆盖、传力标高连续、墙标为非结构 |
 | ARCH-04 综合验证 | `STRUCTURE_VALIDATED` | 四视图 + 拆解重组确定性 + 图纸三向对应 |
 
 **明确不声称**：
@@ -174,7 +174,7 @@
 
 ```bash
 cd experiments/ArchitectureFoundation01
-node tests/run_node_tests.js           # 22/22
+node tests/run_node_tests.js           # 29/29
 node tests/run_browser_qa.mjs          # 10/10
 node tools/build_drawings.mjs          # 5 SVG + E1-E6
 node tools/preview_drawings.mjs        # PNG 预览
@@ -182,9 +182,12 @@ node tests/capture_scene.mjs --mode=keyframes
 node tests/capture_scene.mjs --mode=video
 node tests/encode_video.mjs
 node tests/write_render_manifest.mjs
+node tests/replay_legacy_defect.js     # 负向对照：旧缺陷必须被 C7 拒绝
+# 每步之后给日志加戳（命令/环境/退出码/结论）：
+node tools/stamp_log.mjs --log=logs/node_tests.log --command="node tests/run_node_tests.js" --exit=0
 ```
 
-环境：Node v22.23.2、ffmpeg 9.1、Chrome（CDP `--headless=new --enable-unsafe-swiftshader --use-angle=swiftshader`）。
+环境：STAGE16-FIX 复跑使用 Node v26.11.1、ffmpeg 9.1、Chrome（CDP `--headless=new --enable-unsafe-swiftshader --use-angle=swiftshader`）。首轮（`82f2a6b`）为 Node v22.23.2，两套 Node 下关系数、哈希与检查结果一致。
 
 ---
 
@@ -199,6 +202,73 @@ node tests/write_render_manifest.mjs
 
 ## 11. 结论
 
-本阶段交付了跨领域六域路线规划（建筑 16 / 桥梁 14 / 地形 13 / 城市 11 / 人物车辆 10 个实质模块）、共用技术底座（10 项能力，状态可查）与统一验收标准（九项检查 + 六级标签 + 升级红线），并以建筑第一组 A01–A04 做了完整闭环验证：221 构件、332 条支承关系、5 张派生图纸、E1–E6 全通过、Node 22/22、浏览器 10/10、5 秒样片与 7 张关键帧。
+本阶段交付了跨领域六域路线规划（建筑 16 / 桥梁 14 / 地形 13 / 城市 11 / 人物车辆 10 个实质模块）、共用技术底座（10 项能力，状态可查）与统一验收标准（九项检查 + 六级标签 + 升级红线），并以建筑第一组 A01–A04 做了完整闭环验证：221 构件、404 条支承关系（含板四边 144 条）、5 张派生图纸、E1–E6 全通过、Node 29/29、浏览器 10/10、5 秒样片与 7 张关键帧。
 
 **本阶段只是建筑基础体系的第一组，不代表建筑基础完成。** 后续必须按 ARCH-05~16 的课程顺序继续深入，直到建筑 16 个模块全部完成，再转向桥梁域；六域基础全部完成后，才进入统一进阶阶段。
+---
+
+## 12. STAGE16-FIX（复核修正：楼板四边支承 + 运行日志归档）
+
+### 12.1 复核发现的两个问题
+
+| # | 问题 | 性质 |
+|---|------|------|
+| 1 | `buildRelations()` 每块楼板只建 2 条边梁关系（`y_from` 的 X 向梁、`x_from` 的 Y 向梁），共 72 条；而 A03/A04 文档写"板四周落在梁上" | **结构关系遗漏**，且 C1 的期望公式同样用 `2 × 板数`，等于用错误公式验证错误实现 |
+| 2 | 阶段报告列出 `logs/*.log`，但这些日志未入库（`.gitignore` 未忽略，实际是没提交），且内容不含命令/环境/退出码 | 证据不可审计 |
+
+### 12.2 修正内容
+
+**A. 四边支承（`src/core/model.js`）**
+
+- 四条边各一条关系，ID 规则 `REL-SLB-<楼层>-<分格>-<边界>`，边界取 `Y_MIN / Y_MAX / X_MIN / X_MAX`，另带 `edge` 与 `edge_at_mm` 元数据便于追溯。
+- 默认模型：36 板 × 4 = **144** 条，总关系 332 → **404**。
+- 期望公式改为 `4 × 板数`（`checks.js::C1`），**不写死 404**：`variant_wide` 12 板 → 156 条，`variant_tall` 30 板 → 372 条，均由公式推导。
+- 关系纳入模型哈希（此前只哈希构件）：构件不动但支承图变化，就不再是同一个模型。哈希 `a7328e8b` → **`3d09aef2`**。
+
+**B. 支承完整性检查（`src/validation/slab_support.js` + C7）**
+
+- 不看关系自己的 `edge` 标签，而是**从梁的坐标反推它落在哪条边界**，再与"该板该边界应有的梁 `BMX/BMY-<层>-<轴>-<跨>`"比对——标签写错或关系虚构都会失败。
+- 逐条核查：梁存在、类型（X 向梁托 Y 边界 / Y 向梁托 X 边界）、同层、梁顶 = 板底（≤0.5 mm）、接触轴为 z、接触面积 > 0、沿边方向有实际搭接长度。
+- 新检查 **C7-SLAB-EDGE-SUPPORT**，模型检查由 21 项增至 22 项。
+
+**C. 专项测试（`tests/run_node_tests.js` T23–T29）**
+
+| 测试 | 断言 | 结果 |
+|------|------|------|
+| T23-SLAB-EDGE-COUNT | 每板恰好 4 条、四个边界各 36 次 | PASS |
+| T24-SLAB-EDGE-TARGETS | 144 条逐条命中"该板该边界应有的梁"，且真实接触 | PASS |
+| T25-SLAB-EDGE-MUTATION-1 | **逐条删除 144 次**，每次都必须被检出失败 | 144/144 检出 |
+| T26-SLAB-EDGE-MUTATION-2 | **同板双删 36×6=216 组**，每次都必须失败 | 216/216 检出 |
+| T27-SLAB-EDGE-VARIANTS | 默认/wide/tall 均满足四边覆盖且关系数=公式 | 404 / 156 / 372 |
+| T28-SLAB-EDGE-IDS | 404 条 ID 无重复、重建稳定、可按板号+边界追溯 | PASS |
+| T29-SLAB-EDGE-LEGACY-GUARD | 负向对照：回退"每板 2 条"后 C7 必须 FAIL | FAIL(正确)，缺 72 条边 |
+
+另新增 `tests/replay_legacy_defect.js` 作为可复现的负向对照，输出归档在 `logs/legacy_defect_replay.log`。
+
+**D. 运行日志（Task C）**
+
+- 新增 `tools/stamp_log.mjs`：为日志写入 `COMMAND / CWD / ENV（node、平台、ffmpeg）/ 输出 / EXIT CODE / RESULT`，正文原样保留，重复加戳不重复。
+- 本次实际执行并归档 9 份：`logs/node_tests.log`、`logs/browser_qa.log`、`logs/drawings.log`、`logs/capture_keyframes.log`、`logs/capture_video.log`、`logs/render_ffmpeg.log`、`logs/render_manifest.log`、`logs/legacy_defect_replay.log`，以及首轮捕获超时的原始失败记录 `logs/capture_try1.log`（exit 1，未据此产出任何帧）。
+- **保留失败记录**：`browser_qa.log` 的最初一次运行因 `building_scene.html` 未加载新增的 `slab_support.js` 而失败（`scene init failed: Cannot read properties of undefined (reading 'run')`，退出码 1）；补上 `<script src="../validation/slab_support.js">` 后重跑 10/10。失败与修复都写在日志 note 与 Git 历史里。
+- `.gitignore` 检查（修正后）：根 `.gitignore` 原有一条全局 `*.log`，会把全部日志挡在版本库外——已加反例 `!experiments/ArchitectureFoundation01/logs/*.log`，并用 `git add -n` 验证 9 份日志均可入库；仍忽略 `logs/.chrome-cdp-profile/`（临时浏览器 profile）与 `logs/scene_page_errors.log`（页面错误中转）。
+
+### 12.3 回归结果（STAGE16-FIX 复跑，Node v26.11.1）
+
+| 项 | 结果 |
+|----|------|
+| Node 全量 | **29/29**（新增 T23–T29 七项） |
+| 浏览器 QA | **10/10**；B2 关系 404/404、hash `3d09aef2` 一致；B10 浏览器内 checks 22/22 |
+| 图纸 E1–E6 | **6/6**（不受关系变化影响，图纸由构件派生） |
+| 模型检查 | **22/22**（C7 通过） |
+| 参数变体 | wide 156 条 / tall 372 条，22/22 |
+| 关键帧 | 7 张重捕获（`logs/capture_keyframes.log`） |
+| 样片 | 120 帧重渲 → 722843 B / sha256 `1a7cf6b1bc890788916ce0802cff09ddc7660b81c4a11e0c27fe92ed5a221a38` |
+| 等级 | 仍为 `STRUCTURE_VALIDATED`，未越级；`KINEMATICS/PHYSICS/ENGINEERING` 仍不声称 |
+
+### 12.4 新增缺口
+
+GAP-107（四边支承为几何接触关系，未做单向/双向板判断与内力）、GAP-108（关系数量随分格线性增长，未做超大网格的关系生成性能）。详见 `00_Overview/GAPS.md`。
+
+### 12.5 本阶段边界（再次声明）
+
+四边支承修的是**结构关系完整性**，不是板的受力正确性：没有单向/双向板判定、没有弯矩挠度、没有连续板负弯矩、没有次梁。这些留给 ARCH-08（楼盖体系）与统一进阶阶段。

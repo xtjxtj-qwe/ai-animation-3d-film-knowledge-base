@@ -17,6 +17,25 @@
 
 ---
 
+## 2026-12-15（第十六阶段 · STAGE16-FIX 复核修正：楼板四边支承 + 运行日志归档）
+- 变更类型：修改（缺陷修正，不重做实验、不改跨域路线规划、不改 main、不改 Stage 13/14/15 归档）
+- 涉及条目：`ARCH-FOUNDATION-001`（ARCH-03 基础构件 / ARCH-04 综合场景）；新增 `src/validation/slab_support.js`、检查 C7、测试 T23–T29、`tools/stamp_log.mjs`、`tests/replay_legacy_defect.js`；知识文档 `COMMON_ERRORS.md` 第 13 条
+- 知识来源：本阶段实测（Node 29 项 / 浏览器 10 项 / 图纸 E1–E6 / ffprobe 与 sha256）；复核指出的两处缺陷
+- 变更内容：
+  - **缺陷 1（结构关系遗漏）**：`buildRelations()` 每块楼板只连 2 条边梁（X 向 1 条 + Y 向 1 条，共 72 条），而 A03/A04 文档写「板四周落在梁上」。更严重的是 C1 的期望公式同样是 `2×板数`——用错的公式验证错的实现，测试因此一直"通过"。
+  - **修正**：每块板四条边界各建一条关系（`Y_MIN/Y_MAX` 对应两条 X 向梁、`X_MIN/X_MAX` 对应两条 Y 向梁），ID `REL-SLB-<层>-<分格>-<边界>`，附 `edge`/`edge_at_mm`。默认 36 板 → 板-梁关系 72→**144**、总关系 332→**404**（基础-柱 20 / 梁端-柱 186 / 板-梁 144 / 墙-柱 54）。期望公式改 `4×板数`，**不写死 404**：`variant_wide` 12 板→156、`variant_tall` 30 板→372。
+  - **哈希口径**：关系纳入模型哈希（`relations:[{id,from,to,edge}]`）。构件坐标未变但支承图变了就不再是同一模型，hash `a7328e8b`→**`3d09aef2`**。
+  - **缺陷 2（证据不可审计）**：阶段报告列出的 `logs/*.log` 未真正入库，且内容不含命令/环境/退出码。
+  - **修正**：新增 `tools/stamp_log.mjs`（ESM，原地加「RUN 时间 · note / COMMAND / CWD / ENV / 输出 / EXIT CODE / RESULT」，重复执行不叠加）；9 份真实日志入 `logs/`（含 2 份失败记录）：`node_tests`、`browser_qa`、`drawings`、`capture_keyframes`、`capture_video`、`render_ffmpeg`、`render_manifest`、`legacy_defect_replay`。保留 `browser_qa.log` 首跑失败（`building_scene.html` 漏加载 `slab_support.js`，exit 1）与修复过程；`.gitignore` 确认不忽略这些日志。
+  - **新增专项检查/测试**：`slab_support.js` 不看关系自带 `edge` 标签，而从梁坐标反推边界再与应有梁 ID 比对，并核验梁存在/类型/同层/梁顶=板底(≤0.5 mm)/接触轴 z/接触面积>0/沿边搭接>0；检查 **C7-SLAB-EDGE-SUPPORT**（模型检查 21→22 项）。T23 每板恰 4 条且四边界各 36、T24 逐条命中、T25 单删 144 次全部检出、T26 同板双删 216 组全部检出、T27 默认+wide+tall 按公式通过、T28 ID 唯一稳定可追溯、T29 回退旧实现必须 FAIL（缺 72 条边）。
+- 验证方式：示例可运行 + 产物校验 + 全量回归。Node **29/29**、浏览器 **10/10**（B2 关系 404/404、hash `3d09aef2` 与 Node 一致、checks 22/22）、图纸 **6/6**（E1–E6 不受影响）、模型检查 **22/22**、变体 156/372 均 22/22、样片重渲 120 帧 722843 B / sha256 `1a7cf6b1bc890788916ce0802cff09ddc7660b81c4a11e0c27fe92ed5a221a38`。
+- 适用技术版本：Three.js r150+、Node v26.11.1（首轮 v22.23.2，两版结果一致）、ffmpeg 9.1、Chrome CDP（`--headless=new --enable-unsafe-swiftshader --use-angle=swiftshader`）
+- 实际项目验证：否（教学级模型；四边支承只到几何接触层，无板的受力计算）
+- 等级声明：不变。ARCH-01/02 `GEOMETRY_VALIDATED`；ARCH-03/04 `STRUCTURE_VALIDATED`；**不声称** KINEMATICS/PHYSICS/ENGINEERING_VALIDATED
+- 新增缺口：GAP-107（四边支承为几何接触，未做单向/双向板判断与内力）、GAP-108（关系随分格线性增长，超大网格性能未验证）
+- 分支：`learning/architecture-foundation-01`
+
+---
 ## 2026-12-15（第十六阶段 · 跨领域三维基础体系规划 + 建筑基础 ARCH-01~04）
 - 变更类型：新增（不改 main、不改 Stage 13/14/15 归档成果；所有内容留在 `learning/architecture-foundation-01`）
 - 涉及条目：`OVERVIEW-MULTI-DOMAIN-ROADMAP`、`OVERVIEW-CROSS-DOMAIN-FOUNDATION`、`OVERVIEW-DOMAIN-FOUNDATION-ACCEPTANCE`、实验资产 `ARCH-FOUNDATION-001`（ARCH-01~04）
@@ -25,11 +44,11 @@
   - **路线总规划**：`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 建立六域体系（机械回顾 + 建筑 16 / 桥梁 14 / 地形 13 / 城市 11 / 人物车辆 10 个实质模块），明确"先横向铺满基础、再统一进阶"、依赖与并行规则、阶段拆分（Stage 16~31）与进阶门槛；机械已归档的十五阶段不重排，仅列 5 项补课盲区。
   - **共用技术底座**：`00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md` 给出 10 项能力及状态（7 EXECUTABLE / 3 DOC_ONLY / 0 MISSING）、Blender/Three.js/Remotion/HyperFrames 职责边界、8 项跨域接口协议、5 条复用红线（含"机械运动学模块不得当作通用物理系统"）、跨域验证诚实清单（仅机械+建筑已验证）。
   - **统一验收标准**：`00_Overview/DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md` 九项强制检查、六级标签 VISUAL_ONLY→ENGINEERING_VALIDATED、逐级升级条件、6 条禁止升级红线（画面漂亮/测试数量/AABB 通过均不得升级）、证据包与验收记录模板。
-  - **建筑实验**：`experiments/ArchitectureFoundation01/` 完成 A01–A04。参数化生成 221 构件（FND 20 / COL 60 / BMX 48 / BMY 45 / SLB 36 / WAL 12）与 332 条支承关系，hash `a7328e8b`，bbox `(-900,-900,-1350)~(23700,16500,11400)`；轴网 x 6000/6000/5400/5400（22800）、y 6000/3600/6000（15600），层高 3900/3900/3600，总高 11400。
+  - **建筑实验**：`experiments/ArchitectureFoundation01/` 完成 A01–A04。参数化生成 221 构件（FND 20 / COL 60 / BMX 48 / BMY 45 / SLB 36 / WAL 12）与 332 条支承关系，hash `a7328e8b`（此两处已于同日 STAGE16-FIX 修正为 404 条 / `3d09aef2`，见上一条），bbox `(-900,-900,-1350)~(23700,16500,11400)`；轴网 x 6000/6000/5400/5400（22800）、y 6000/3600/6000（15600），层高 3900/3900/3600，总高 11400。
   - **图纸派生与校验**：平面 F1/F2/F3、南立面、B 轴剖面共 5 张 SVG 全部由模型派生（`data-cid` 可回溯）；E1–E6 交叉校验 6/6，含"由图纸反推参数重建 221=221"的往返一致证明；SVG 两次导出逐字节一致。
   - **四视图场景与动画**：overview/plan(切 5100)/elevation/section 四视图，拆解按类型+楼层分层错位（板 1500/层、梁 1000/层、墙 300/层+外推、基础 -2400），关系线改为接触面中心到接触面中心；5 s 样片 1280×720/24fps/120 帧（sha256 `4885fe3e…baeaf`），7 张关键帧 + contact sheet。
   - **知识沉淀**：`knowledge/` 7 篇（A01 空间尺度、A02 图纸↔模型、A03 基础构件、A04 综合验证、术语表、常见错误 12 条、验收记录）。
-- 验证方式：来源核验 + 示例可运行 + 视觉检查 + 产物校验。Node **22/22**、浏览器 **10/10**（模型 hash/构件/关系/检查/图纸五项对齐；9 帧 Node↔浏览器逐位一致；f119=f0=`a2412d9c`）、图纸 **6/6**、模型检查 **21/21**、变体 `variant_wide`(90)/`variant_tall`(207) 均 21/21、渲染产物 4 项通过。
+- 验证方式：来源核验 + 示例可运行 + 视觉检查 + 产物校验。Node **22/22**、浏览器 **10/10**（模型 hash/构件/关系/检查/图纸五项对齐；9 帧 Node↔浏览器逐位一致；f119=f0=`a2412d9c`）、图纸 **6/6**、模型检查 **21/21**、变体 `variant_wide`(90)/`variant_tall`(207) 均 21/21、渲染产物 4 项通过。（以上计数为首轮基线；同日 STAGE16-FIX 后为 Node 29/29、模型检查 22/22、关系 404、hash `3d09aef2`）
 - 适用技术版本：Three.js r150+（只读复用 Stage 11 `three.min.js`）、Node v22.23.2、ffmpeg 9.1、Chrome CDP（`--headless=new --enable-unsafe-swiftshader --use-angle=swiftshader`）
 - 实际项目验证：否（教学级模型；尺寸不来自规范，无外部工程校核）
 - 等级声明：ARCH-01/02 `GEOMETRY_VALIDATED`；ARCH-03/04 `STRUCTURE_VALIDATED`；**不声称** KINEMATICS/PHYSICS/ENGINEERING_VALIDATED
@@ -669,4 +688,3 @@
 - 验证方式：A/B/C 三组纯 Python 测试 `23 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Blender 96 帧实测齿轮转角误差 3.286e−6°、齿条位移误差 1.370e−8 m；视频 1280×720 / 24 fps / 4.000 s / 96 帧
 - 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
 - 实际项目验证：否（仅实验工程与运动学/几何筛查；真实接触/导轨/负载未验证）
-
