@@ -5,7 +5,7 @@
 | 阶段 | 第十六阶段（Stage 16） |
 | 分支 | `learning/architecture-foundation-01` |
 | 基线提交 | `6bec4354d85ea577e9309fc847f391c3642ba861`（Stage 15 正式归档，与 `origin/learning/mechanical-multi-mechanism-physics-01` 同步） |
-| 本阶段提交 | `82f2a6b`（代码 + 三份总纲）、`3972870`（图纸/渲染/校验产物）、`b2e6fb3`（知识文档/阶段报告/INDEX/CHANGELOG/GAPS）、`a86a859`（SHA 回填）、`STAGE16-FIX`（四边支承修正 + 日志归档，SHA 见 §12） |
+| 本阶段提交 | `82f2a6b`（代码 + 三份总纲）、`3972870`（图纸/渲染/校验产物）、`b2e6fb3`（知识文档/阶段报告/INDEX/CHANGELOG/GAPS）、`a86a859`（SHA 回填）、`295a0ec`（四边支承 + C7 + T23–T29 + 日志工具）、`0d2a411`（9 份运行日志 + 全量回归 JSON + 重渲染）、`9b51ecd`（知识文档/阶段报告/INDEX/CHANGELOG/GAPS 同步） |
 | main | 未改动（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`） |
 | 日期 | 2026-12-15 |
 | 结论 | 通过（建筑基础第一组完成，跨领域路线与共用标准建立；STAGE16-FIX 补全楼板四边支承与运行日志） |
@@ -76,7 +76,7 @@
 | 拆解位移 | 按类型 + 楼层分级（板 1500/层、梁 1000/层、墙 300/层 + 外推 2600、基础 -2400） | 同一位移会导致楼板穿插 |
 | 外墙表达 | `opacity 0.34, depthWrite:false` + 文档标注"教学剖视" | 让框架透出；明确不是玻璃幕墙 |
 | 等级判定 | 由检查结果推导（`grading.js`） | 防止真实性虚高 |
-| 测试分层 | Node 22 + 浏览器 10 + 图纸 6 + 渲染 4 | 覆盖模型、运行时、图纸、产物四层 |
+| 测试分层 | Node 29 + 浏览器 10 + 图纸 6 + 渲染 4 | 覆盖模型、运行时、图纸、产物四层 |
 
 ---
 
@@ -265,10 +265,18 @@ node tools/stamp_log.mjs --log=logs/node_tests.log --command="node tests/run_nod
 | 样片 | 120 帧重渲 → 722843 B / sha256 `1a7cf6b1bc890788916ce0802cff09ddc7660b81c4a11e0c27fe92ed5a221a38` |
 | 等级 | 仍为 `STRUCTURE_VALIDATED`，未越级；`KINEMATICS/PHYSICS/ENGINEERING` 仍不声称 |
 
-### 12.4 新增缺口
+### 12.4 提交
+
+| SHA | 内容 |
+|-----|------|
+| `295a0ec` | `model.js`（四边支承 + 关系入哈希）、`checks.js`（C1 公式 + C7）、`slab_support.js`、`building_scene.html`、`run_node_tests.js`（T23–T29）、`replay_legacy_defect.js`、`stamp_log.mjs`、`.gitignore` 放行日志 |
+| `0d2a411` | `logs/` 9 份、`tests/*_results.json`、`validation/*.json`、`renders/`（7 关键帧 + contact sheet + 5s 样片） |
+| `9b51ecd` | `README.md`、`STAGE16_REPORT.md`、`knowledge/` 4 篇、`00_Overview/{INDEX,CHANGELOG,GAPS}.md` |
+
+### 12.5 新增缺口
 
 GAP-107（四边支承为几何接触关系，未做单向/双向板判断与内力）、GAP-108（关系数量随分格线性增长，未做超大网格的关系生成性能）。详见 `00_Overview/GAPS.md`。
 
-### 12.5 本阶段边界（再次声明）
+### 12.6 本阶段边界（再次声明）
 
 四边支承修的是**结构关系完整性**，不是板的受力正确性：没有单向/双向板判定、没有弯矩挠度、没有连续板负弯矩、没有次梁。这些留给 ARCH-08（楼盖体系）与统一进阶阶段。

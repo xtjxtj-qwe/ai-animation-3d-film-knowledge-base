@@ -34,6 +34,7 @@
 - 等级声明：不变。ARCH-01/02 `GEOMETRY_VALIDATED`；ARCH-03/04 `STRUCTURE_VALIDATED`；**不声称** KINEMATICS/PHYSICS/ENGINEERING_VALIDATED
 - 新增缺口：GAP-107（四边支承为几何接触，未做单向/双向板判断与内力）、GAP-108（关系随分格线性增长，超大网格性能未验证）
 - 分支：`learning/architecture-foundation-01`
+- 提交：`295a0ec`（四边支承 + C7 + T23–T29 + 日志工具 + gitignore 放行）、`0d2a411`（9 份运行日志 + 回归 JSON + 重渲染）、`9b51ecd`（知识文档/报告/INDEX/CHANGELOG/GAPS）
 
 ---
 ## 2026-12-15（第十六阶段 · 跨领域三维基础体系规划 + 建筑基础 ARCH-01~04）

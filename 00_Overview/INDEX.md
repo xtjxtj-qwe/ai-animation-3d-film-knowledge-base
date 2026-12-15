@@ -2247,5 +2247,6 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 1. **楼板支承关系遗漏**：原每块板只连 2 条边梁（72 条），而 A03/A04 文档声称「板四周落在梁上」；C1 的期望公式同样是 `2×板数`，属于用错的公式验证错的实现。现改为四条边界各一条（`REL-SLB-<层>-<分格>-Y_MIN|Y_MAX|X_MIN|X_MAX`），关系 72→**144**、总数 332→**404**；公式改 `4×板数`，变体 wide 156 / tall 372 全部由公式推导，**不写死 404**。关系纳入模型哈希，hash `a7328e8b` → **`3d09aef2`**。
 2. **支承完整性证据**：新增 `src/validation/slab_support.js` 与检查 **C7-SLAB-EDGE-SUPPORT**（模型检查 21→22 项）。判定不看关系自带的 `edge` 标签，而是**从梁坐标反推它属于哪条边界**，再与「该板该边界应有的梁 ID」比对；同时核查梁存在、类型、同层、梁顶=板底（≤0.5 mm）、接触轴为 z、接触面积>0、沿边搭接长度>0。测试 T23–T29 含**逐条删除 144 次**与**同板双删 216 组**的变异测试，另留 T29 负向对照（回退旧实现必须 FAIL）。
-3. **运行日志入库**：`tools/stamp_log.mjs` 给日志统一加「命令 / CWD / 环境 / 输出 / 退出码 / 结论」，本次实际产出 8 份入 `logs/`（node_tests、browser_qa、drawings、capture_keyframes、capture_video、render_ffmpeg、render_manifest、legacy_defect_replay），保留 browser_qa 首跑失败（场景漏加载 `slab_support.js`）与修复过程。
+3. **运行日志入库**：`tools/stamp_log.mjs` 给日志统一加「命令 / CWD / 环境 / 输出 / 退出码 / 结论」，本次实际产出 9 份入 `logs/`（node_tests、browser_qa、drawings、capture_keyframes、capture_video、render_ffmpeg、render_manifest、legacy_defect_replay、capture_try1），保留 capture 首跑超时与 browser_qa 首跑失败（场景漏加载 `slab_support.js`）的原始记录和修复过程；根 `.gitignore` 的全局 `*.log` 已加反例放行本实验日志。
 4. **回归**：Node **29/29**、浏览器 **10/10**（关系 404/404）、图纸 **6/6**、模型检查 **22/22**、样片重渲 722843 B / sha256 `1a7cf6b1…a1a38`；等级不变（ARCH-03/04 仍 `STRUCTURE_VALIDATED`），新增 GAP-107/108。
+5. 修正提交：`295a0ec`（四边支承 + C7 + T23–T29 + 日志工具 + gitignore 放行）、`0d2a411`（9 份日志 + 回归 JSON + 重渲染）、`9b51ecd`（知识文档/报告/INDEX/CHANGELOG/GAPS）；基于 `a86a859`，未改 `main`、未合并。

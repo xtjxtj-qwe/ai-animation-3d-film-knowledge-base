@@ -20,7 +20,7 @@ drawings/        5 张 SVG（plan_F1/F2/F3、elevation_south、section_B）
 renders/         关键帧、PNG 图纸预览、120 帧序列、mp4、contact sheet
 validation/      model_checks.json、drawing_model.json、keyframe/render manifest、render_encode.json
 knowledge/       A01–A04 知识文档、术语表、常见错误、验收记录
-logs/            带命令/环境/退出码的运行日志（含 1 次真实失败与修复、旧缺陷回放）
+logs/            9 份带命令/环境/退出码的运行日志（含 capture 首跑超时、browser_qa 首跑失败与修复、旧缺陷回放）
 ```
 
 ## 运行
