@@ -1,4 +1,4 @@
-Stage 15 node tests: 33/33 tests, 421 assertions, 2662 ms
+Stage 15 node tests: 42/42 tests, 483 assertions, 3353 ms
 PASS [F1 coordination] cycle 0 is judged DELIVERED from physical evidence
 PASS [F1 coordination] second stroke without a fresh blank is BLOCKED, never DELIVERED
 PASS [F1 coordination] no feed advance into the transfer lane while the indexer is moving
@@ -27,8 +27,17 @@ PASS [F5 zone + process completion] zone membership is exact at the boundaries
 PASS [F5 zone + process completion] rest threshold uses speed, not the clock
 PASS [F5 zone + process completion] missing blank: no delivery claimed and nothing teleported
 PASS [F5 zone + process completion] blind observation: index refused, Geneva delayed, no delivery claim
-PASS [F5 zone + process completion] feeder stroke inside the index window is flagged as a violation
+PASS [F5 zone + process completion] feeder stroke timed into the index window is DEFERRED, never a recorded conflict
 PASS [F5 zone + process completion] static end stop stops the part with a measurable velocity change
 PASS [F5 zone + process completion] lateral drift produces a guard contact, not an unexpected collision
+PASS [F7 abnormal timing interlock] scheduler: an index cannot start while the feeder export is advancing
+PASS [F7 abnormal timing interlock] scheduler: a started index segment is completed, and the feed is held instead
+PASS [F7 abnormal timing interlock] scheduler: a hold that would open mid-stroke is classified as such (never happens in a run)
+PASS [F7 abnormal timing interlock] feeder clock bridge reports the export length limit instead of running off the data
+PASS [F7 abnormal timing interlock] the nominal trajectory is bit-identical to the pre-fix baseline
+PASS [F7 abnormal timing interlock] index requested while the pusher is still in the lane is deferred until the face is clear
+PASS [F7 abnormal timing interlock] a stroke that would start inside the index window is held at the stroke start
+PASS [F7 abnormal timing interlock] feed request raised during indexing is queued, not executed
+PASS [F7 abnormal timing interlock] abnormal scenario artifact is complete and passing
 PASS [F6 architecture guards] physics layer is reused by identity, not re-implemented
 PASS [F6 architecture guards] runtime never hand-sets a dynamic transform

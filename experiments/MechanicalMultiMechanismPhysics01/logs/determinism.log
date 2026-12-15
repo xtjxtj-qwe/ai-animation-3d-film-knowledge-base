@@ -1,9 +1,11 @@
-Stage 15 determinism: 7/7 checks passed in 4703 ms
+Stage 15 determinism: 9/9 checks passed in 6101 ms
 baseline frames=144 physics_steps=715 final workpiece x=0.222633
 PASS sequential_repeat :: two independent 144-frame runs, per-frame hash comparison
 PASS random_access_rebuild :: fixed seed 20261215; each target rebuilt from the initial spec and replayed
 PASS repeat_access :: 15 frames x 3 fresh-world accesses
 PASS independent_rebuild_replay :: new runtime instance, 11 targets
 PASS snapshot_resume :: takeSnapshot at f=50, restore into a second runtime, continue to f=80
+PASS scheduler_state_survives_snapshot :: abnormal feeder phase (index deferred 1..29): snapshot at f=20, restore, continue to f=143
+PASS nominal_matches_prefix_baseline :: STAGE15-FIX must not move the nominal trajectory (commit 3c881cedff64fe12cb5f7b6b48c33eb6cedb6642)
 PASS unrelated_body_not_polluted :: staged blank transform identical across the sequential runs
 PASS hash_covers_process_state :: mutating delivered_count changes the frame hash (hash is not position-only)

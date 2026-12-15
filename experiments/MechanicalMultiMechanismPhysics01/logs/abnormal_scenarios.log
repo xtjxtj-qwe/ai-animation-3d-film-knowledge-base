@@ -1,0 +1,98 @@
+Stage 15 FIX abnormal timing runs (4)
+
+[feed_during_index] PASS
+  overrides: {"feeder_offset_override":55}
+  index_starts: 30,88  delay=29
+  deferrals: 1-29 FEEDER_ADVANCING+FEEDER_NOT_CLEAR
+  feed_holds: none
+  requests: none
+  delivered: 0  verdicts: BLOCKED_NO_WORKPIECE@88
+  violations: none
+  PASS no_feed_advance_during_index_frames :: 0 frames: 
+  PASS no_feed_advance_during_index_violation :: none
+  PASS no_mid_stroke_freeze :: mid_stroke_holds=0
+  PASS pusher_pose_continuous :: max |dFace| = 5.749 mm/frame (export peak 5.749)
+  PASS geneva_angle_continuous :: max |dAngle| = 14.790 deg/frame (export peak 14.925)
+  PASS geneva_holds_only_at_dwell_boundary :: 0 mid-slot holds: 
+  PASS every_index_segment_completed :: 30-43(14) 88-101(14)
+  PASS workpiece_never_teleported :: teleports=0 max|dx|=0.005620 m
+  PASS feeder_export_not_exhausted :: max feed clock 143 <= 144
+  PASS verdicts_only_from_physical_state :: BLOCKED_NO_WORKPIECE@88
+  PASS index_deferred_until_stroke_finished :: 1-29 (29 frames)
+  PASS deferral_reason_is_feeder_advancing :: FEEDER_ADVANCING+FEEDER_NOT_CLEAR
+  PASS wheel_held_while_stroke_runs :: 29 deferral frames, moving=0
+  PASS part_reaches_receiver_zone :: zone frames=132
+  PASS pre_run_delivery_never_claimed_by_a_cycle :: delivered=0 zone_at_start=true
+
+[index_while_feeder_not_retracted] PASS
+  overrides: {"feeder_offset_override":16}
+  index_starts: 11,69,127  delay=10
+  deferrals: 1-10 FEEDER_NOT_CLEAR
+  feed_holds: none
+  requests: none
+  delivered: 1  verdicts: BLOCKED_INCOMPLETE@69 DELIVERED@127
+  violations: none
+  PASS no_feed_advance_during_index_frames :: 0 frames: 
+  PASS no_feed_advance_during_index_violation :: none
+  PASS no_mid_stroke_freeze :: mid_stroke_holds=0
+  PASS pusher_pose_continuous :: max |dFace| = 5.749 mm/frame (export peak 5.749)
+  PASS geneva_angle_continuous :: max |dAngle| = 14.925 deg/frame (export peak 14.925)
+  PASS geneva_holds_only_at_dwell_boundary :: 0 mid-slot holds: 
+  PASS every_index_segment_completed :: 11-24(14) 69-82(14) 127-139(13)
+  PASS workpiece_never_teleported :: teleports=0 max|dx|=0.005538 m
+  PASS feeder_export_not_exhausted :: max feed clock 143 <= 183
+  PASS verdicts_only_from_physical_state :: BLOCKED_INCOMPLETE@69 DELIVERED@127
+  PASS index_requested_with_pusher_inside_lane :: face 0.2679 < clear 0.3
+  PASS deferral_reason_is_feeder_not_clear :: FEEDER_NOT_CLEAR
+  PASS index_starts_only_after_face_clear :: frame 11 face 0.3068
+  PASS pusher_retreats_monotonically_while_waiting :: 11 frames, face 0.2679 -> 0.3068
+  PASS no_unexpected_collision :: worst status SAFE, guard penetration 0 mm
+
+[feed_request_during_index] PASS
+  overrides: {"feed_request_frames":[62,63]}
+  index_starts: 1,59,117  delay=0
+  deferrals: 
+  feed_holds: none
+  requests: 62->74,63->74
+  delivered: 1  verdicts: DELIVERED@59 BLOCKED_NO_WORKPIECE@117
+  violations: none
+  PASS no_feed_advance_during_index_frames :: 0 frames: 
+  PASS no_feed_advance_during_index_violation :: none
+  PASS no_mid_stroke_freeze :: mid_stroke_holds=0
+  PASS pusher_pose_continuous :: max |dFace| = 5.749 mm/frame (export peak 5.749)
+  PASS geneva_angle_continuous :: max |dAngle| = 14.925 deg/frame (export peak 14.925)
+  PASS geneva_holds_only_at_dwell_boundary :: 0 mid-slot holds: 
+  PASS every_index_segment_completed :: 1-14(14) 59-72(14) 117-129(13)
+  PASS workpiece_never_teleported :: teleports=0 max|dx|=0.005620 m
+  PASS feeder_export_not_exhausted :: max feed clock 143 <= 170
+  PASS verdicts_only_from_physical_state :: DELIVERED@59 BLOCKED_NO_WORKPIECE@117
+  PASS requests_recorded :: [{"request_frame":62,"granted":false,"deferred":true,"reason":"GENEVA_INDEXING","resolved_frame":74},{"request_frame":63,"granted":false,"deferred":true,"reason":"GENEVA_INDEXING","resolved_frame":74}]
+  PASS requests_refused_not_granted :: 
+  PASS requests_reason_is_indexing :: 
+  PASS requests_resolved_in_later_window :: 62->74,63->74
+  PASS no_immediate_advance_after_request :: 0 frames
+
+[feed_gate_hold] PASS
+  overrides: {"feeder_offset_override":40}
+  index_starts: 1,59,117  delay=0
+  deferrals: 
+  feed_holds: 6-14:STROKE_START,72-72:STROKE_START
+  requests: none
+  delivered: 1  verdicts: BLOCKED_INCOMPLETE@59 DELIVERED@117
+  violations: none
+  PASS no_feed_advance_during_index_frames :: 0 frames: 
+  PASS no_feed_advance_during_index_violation :: none
+  PASS no_mid_stroke_freeze :: mid_stroke_holds=0
+  PASS pusher_pose_continuous :: max |dFace| = 5.749 mm/frame (export peak 5.749)
+  PASS geneva_angle_continuous :: max |dAngle| = 14.925 deg/frame (export peak 14.925)
+  PASS geneva_holds_only_at_dwell_boundary :: 0 mid-slot holds: 
+  PASS every_index_segment_completed :: 1-14(14) 59-72(14) 117-129(13)
+  PASS workpiece_never_teleported :: teleports=0 max|dx|=0.005544 m
+  PASS feeder_export_not_exhausted :: max feed clock 133 <= 159
+  PASS verdicts_only_from_physical_state :: BLOCKED_INCOMPLETE@59 DELIVERED@117
+  PASS feeder_actually_held :: 6-14:STROKE_START,72-72:STROKE_START
+  PASS pusher_face_constant_during_hold :: 0.367492 for 9 frames
+  PASS hold_happens_while_wheel_indexes :: 9/9 moving
+  PASS hold_is_at_stroke_start :: STROKE_START
+  PASS stroke_continues_after_hold :: -0.00028,-0.00068,-0.00108,-0.00148
+  PASS delivery_still_happens :: delivered=1

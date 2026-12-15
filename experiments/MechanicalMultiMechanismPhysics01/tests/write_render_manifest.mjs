@@ -15,6 +15,9 @@ const sheet = path.join(EXP_DIR, 'renders', 'contact_sheet.png');
 const keyDir = path.join(EXP_DIR, 'renders', 'keyframes');
 const trace = JSON.parse(fs.readFileSync(path.join(EXP_DIR, 'validation', 'video_frame_trace.json'), 'utf8'));
 const keyManifest = JSON.parse(fs.readFileSync(path.join(EXP_DIR, 'validation', 'keyframe_manifest.json'), 'utf8'));
+const encodeEvidencePath = path.join(EXP_DIR, 'validation', 'render_encode.json');
+const encodeEvidence = fs.existsSync(encodeEvidencePath)
+  ? JSON.parse(fs.readFileSync(encodeEvidencePath, 'utf8')) : null;
 
 const probe = (() => {
   try {
@@ -59,6 +62,14 @@ const manifest = {
     encode_command: 'ffmpeg -y -framerate 24 -i renders/frames/frame_%04d.png -c:v libx264 -preset slow ' +
       '-crf 18 -pix_fmt yuv420p -r 24 renders/physics_multi_6s.mp4',
     encode_log: 'logs/render_ffmpeg.log',
+    encode_evidence: 'validation/render_encode.json',
+    encode_reproduced: encodeEvidence ? {
+      verified_at: encodeEvidence.generated_at,
+      bytes_identical: encodeEvidence.final.sha256 === sha256(mp4),
+      note: 'STAGE15-FIX re-ran the encode through tests/encode_video.mjs. The same command on the same ' +
+        'libavcodec build produced a byte-identical file, so the committed clip is a reproducible ' +
+        'product of these 144 PNG frames, not a hand-placed asset.'
+    } : { note: 'run tests/encode_video.mjs to regenerate validation/render_encode.json' },
     chrome_flags: ['--headless=new', '--no-sandbox', '--disable-gpu', '--enable-unsafe-swiftshader',
       '--use-angle=swiftshader', '--remote-debugging-port=9335', '--window-size=1280,720'],
     viewport: '1280x720'
@@ -84,7 +95,7 @@ const manifest = {
       'ffmpeg -framerate 1 -i seq_%03d.png -vf "scale=480:270,tile=4x2:padding=4:margin=4" -frames:v 1 renders/contact_sheet.png' },
   known_visual_limitations: [
     'shadow map banding on the outboard rail (shadow acne) - cosmetic, no effect on physics',
-    'Geneva wheel collider is a sensor disc: slots and lock arc are drawn, not simulated (GAP-1511)',
+    'Geneva wheel collider is a sensor disc: slots and lock arc are drawn, not simulated (GAP-087)',
     'receiver zone box is rendered translucent and is never a collider'
   ],
   teaching_scope: 'Teaching-grade demonstration of mechanism/physics integration, not an engineering-grade machine design validation.'

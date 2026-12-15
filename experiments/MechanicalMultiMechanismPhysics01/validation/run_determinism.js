@@ -6,7 +6,12 @@
  * position (a part can end in the same place with a different velocity history).
  *
  * Scope of the claim: SAME process, SAME build, SAME machine. Bit-identical results across platforms
- * / engines are NOT claimed (see knowledge/PHYSICS_DETERMINISM_LIMITS.md and GAP-1508).
+ * / engines are NOT claimed (see knowledge/PHYSICS_DETERMINISM_LIMITS.md and GAP-086).
+ *
+ * Stage 15 FIX adds two things the pre-fix run could not check:
+ *   * the scheduler state (both mechanism clocks, holds, queued feed requests) survives a snapshot,
+ *     proved on the abnormal feeder phase where an index is deferred across the snapshot point;
+ *   * the nominal trajectory still matches the frozen pre-fix baseline hash for hash.
  *
  * Outputs: validation/determinism.json, logs/determinism.log
  * Exit code: 0 only when every check passes.
@@ -34,10 +39,10 @@ function mulberry32(a) {
   };
 }
 
-async function newRuntime() {
+async function newRuntime(overrides) {
   const rt = new MultiMechanismPhysicsRuntime({
     rapier: reuse.rapier(), deps: reuse.deps(), data: reuse.data(), config: cfg,
-    scenario: { id: 'determinism' }
+    scenario: Object.assign({ id: 'determinism' }, overrides || {})
   });
   await rt.boot(reuse.deps().GenevaKinematicBridge);
   return rt;
@@ -155,6 +160,46 @@ function maxAbsDiff3(a, b) {
     snapshot_step: snap.step
   });
 
+  /* Scheduler state must survive a snapshot: snapshot inside an index deferral and continue. */
+  const abnSeq = await newRuntime({ feeder_offset_override: 55 });
+  abnSeq.walk(FRAMES);
+  const abnHashes = abnSeq.trace.map(r => r.hash);
+  const abnSummary = abnSeq.summary();
+  const abnSnapRt = await newRuntime({ feeder_offset_override: 55 });
+  abnSnapRt.advanceTo(20);                       // f20 is inside the 1..29 deferral
+  const deferralAt20 = abnSnapRt.scheduler.deferrals.length;
+  const snapA = abnSnapRt.snapshot();
+  const abnResume = await newRuntime({ feeder_offset_override: 55 });
+  abnResume.restore(snapA);
+  abnResume.advanceTo(FRAMES);
+  const abnMismatch = [];
+  abnResume.trace.forEach(r => {
+    if (abnHashes[r.frame] !== r.hash) abnMismatch.push({ frame: r.frame, expected: abnHashes[r.frame], got: r.hash });
+  });
+  checks.push({
+    name: 'scheduler_state_survives_snapshot',
+    detail: 'abnormal feeder phase (index deferred 1..29): snapshot at f=20, restore, continue to f=' + FRAMES,
+    pass: abnMismatch.length === 0 && deferralAt20 >= 1,
+    deferral_open_at_snapshot: deferralAt20,
+    resume_first_frame: abnResume.trace[0].frame,
+    frames_compared: abnResume.trace.length,
+    mismatches: abnMismatch.slice(0, 10),
+    index_starts_sequential: abnSummary.geneva.index_starts,
+    index_starts_resumed: abnResume.summary().geneva.index_starts
+  });
+
+  /* The nominal trajectory must still be the pre-fix trajectory, frame by frame. */
+  const preFix = require('./baseline_prefix_hashes.js');
+  const prefixMismatch = [];
+  for (let i = 0; i < preFix.frames; i++) if (base.hashes[i] !== preFix.hashes[i]) prefixMismatch.push(i);
+  checks.push({
+    name: 'nominal_matches_prefix_baseline',
+    detail: 'STAGE15-FIX must not move the nominal trajectory (commit ' + preFix.source_commit + ')',
+    pass: prefixMismatch.length === 0,
+    frames_compared: preFix.frames,
+    mismatches: prefixMismatch
+  });
+
   /* The second dynamic body must be untouched by rebuilds (no cross-object pollution). */
   checks.push({
     name: 'unrelated_body_not_polluted',
@@ -185,6 +230,9 @@ function maxAbsDiff3(a, b) {
   await snapRt.manager.destroy();
   await resumeRt.manager.destroy();
   await rtHash.manager.destroy();
+  await abnSeq.manager.destroy();
+  await abnSnapRt.manager.destroy();
+  await abnResume.manager.destroy();
 
   const passed = checks.filter(c => c.pass).length;
   const result = {

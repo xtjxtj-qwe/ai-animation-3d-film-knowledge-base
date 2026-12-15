@@ -7,12 +7,14 @@
  *
  * Two angles must be kept apart:
  *   dataAngleAt(f)      what the master timeline asks for
- *   appliedAngleAt(f)   what the machine is allowed to do  = dataAngleAt(f - delayFrames)
+ *   appliedAngleAt(f)   what the machine is allowed to do  = dataAngleAt(clockAt(f))
  *
- * `delayFrames` is owned by the process interlock: when indexing is not permitted the runtime
- * increments it instead of freezing the body, so the wheel decelerates to a hold and later resumes
- * from the held angle with NO kinematic jump (a jump would be a fake, and a freeze would need a
- * teleport to resynchronise). In the nominal run delayFrames stays 0.
+ * `clockAt` is owned by MechanismScheduler. Stage 15 originally used a `delayFrames` counter that
+ * grew by one frame per refused frame; that only ever *slowed* the wheel down (the argument
+ * f - delay stops advancing only when the delay grows as fast as f, and it does not), so a wheel
+ * could keep creeping during a refused window. A held CLOCK stops at a pose and resumes from that
+ * same pose: position continuous, no teleport, and nothing to resynchronise afterwards.
+ * In the nominal run clockAt is the identity and this file is behaviourally unchanged.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) module.exports = factory();
@@ -29,7 +31,8 @@
     this.bodyId = opts.bodyId || 'geneva_wheel';
     this.mount = opts.mount || { position: [0, 0, 0], rotation_z_deg: 0 };
     this.zCenter = opts.zCenter === undefined ? 0.011 : opts.zCenter;
-    this.delayFrames = 0;
+    /* Identity clock until MechanismScheduler installs its series. */
+    this.clockAt = function (frameFloat) { return frameFloat; };
 
     var rotZ = this.mount.rotation_z_deg * Math.PI / 180;
     var localCenter = this.geometry.wheel_center_m;
@@ -57,14 +60,14 @@
     return a0 + (a1 - a0) * a;
   };
 
-  /** Angle actually applied to the kinematic body (commanded angle delayed by the interlock). */
+  /** Angle actually applied to the kinematic body (master frame remapped through the clock). */
   GenevaKinematicBridge.prototype.appliedAngleAt = function (frameFloat) {
-    return this.dataAngleAt(frameFloat - this.delayFrames);
+    return this.dataAngleAt(this.clockAt(frameFloat));
   };
 
   GenevaKinematicBridge.prototype.crankAngleAt = function (frameFloat) {
     var n = this.frameCount - 1;
-    var f = Math.max(0, Math.min(n, frameFloat - this.delayFrames));
+    var f = Math.max(0, Math.min(n, this.clockAt(frameFloat)));
     var i0 = Math.floor(f), i1 = Math.min(n, i0 + 1), a = f - i0;
     var p0 = this.data.frames[i0].mechanism.parts.drive_crank.angle_rad;
     var p1 = this.data.frames[i1].mechanism.parts.drive_crank.angle_rad;
@@ -73,7 +76,7 @@
 
   GenevaKinematicBridge.prototype.pinPositionAt = function (frameFloat) {
     var n = this.frameCount - 1;
-    var f = Math.max(0, Math.min(n, frameFloat - this.delayFrames));
+    var f = Math.max(0, Math.min(n, this.clockAt(frameFloat)));
     var i0 = Math.floor(f), i1 = Math.min(n, i0 + 1), a = f - i0;
     var p0 = this.data.frames[i0].mechanism.parts.drive_pin.position_m;
     var p1 = this.data.frames[i1].mechanism.parts.drive_pin.position_m;
@@ -102,11 +105,6 @@
       out[self.bodyId] = { translation: pose.translation, rotation: pose.rotation };
       return out;
     };
-  };
-
-  GenevaKinematicBridge.prototype.setDelay = function (frames) {
-    this.delayFrames = Math.max(0, Math.round(frames));
-    return this.delayFrames;
   };
 
   return { GenevaKinematicBridge: GenevaKinematicBridge };

@@ -7,12 +7,17 @@
  *   zone membership). Frame numbers appear only in the log for traceability.
  *
  * What it is allowed to do
- *   * grant / refuse an index start  -> the runtime turns a refusal into a real delay of the
- *     Geneva kinematic target (`delayFrames`), so a refusal has a behavioural consequence
- *   * refuse a feed stroke request   -> exposed as a guard; the nominal mechanism data never needs
- *     it, and freezing a data-driven pusher mid-stroke would be an unphysical teleport, so the
- *     runtime deliberately does not freeze the pusher (see GAP-1512)
+ *   * grant / refuse an index start  -> MechanismScheduler HOLDS the Geneva clock when refused, so
+ *     a refusal stops the wheel at its dwell pose instead of letting it creep
+ *   * grant / refuse a feed stroke   -> the same scheduler HOLDS the feeder clock, so a stroke that
+ *     arrives during an index is deferred to the next legal window (Stage 15 FIX; before the fix
+ *     this refusal existed only as a flag and the pusher kept moving - see GAP-091)
  *   * record violations and a per-cycle verdict
+ *
+ * The permit is a PREDICTION on purpose: `FEEDER_ADVANCING` uses the commanded export direction
+ * (`pusher.advancing_next`), so a stroke that is about to start already blocks the index. A purely
+ * measured rate cannot see that, and an index that starts one frame before a stroke would then have
+ * to be frozen mid-slot.
  *
  * Verdict vocabulary
  *   DELIVERED              part entered the receiver zone, settled, feeder safely retracted
@@ -257,6 +262,9 @@
      * the lane: Stage 13 deliberately parks the pallet at the station while the wheel indexes, so
      * "part in lane" is not a refusal reason. What is refused:
      *   * feeder not clear of the transfer lane (the actual rule from the task book)
+     *   * feeder is advancing, or the export says it is about to advance (Stage 15 FIX: this is
+     *     what stops an index from starting one frame before a stroke, which used to end up as a
+     *     mid-index feed conflict)
      *   * workpiece state unknown / unsafe (UNKNOWN is never treated as SAFE)
      *   * workpiece inside the Geneva keep-out band
      */
@@ -264,6 +272,9 @@
     if (!wp.known) indexReasons.push('WORKPIECE_STATE_UNKNOWN');
     if (wp.known && wp.status !== 'SAFE') indexReasons.push('WORKPIECE_NOT_SAFE');
     if (!(face >= P.feeder_clear_face_x_m)) indexReasons.push('FEEDER_NOT_CLEAR');
+    if ((rate !== null && rate < -P.advance_rate_tol_m_per_frame) || o.pusher.advancing_next === true) {
+      indexReasons.push('FEEDER_ADVANCING');
+    }
     if (o.wheel_clearance_m !== undefined &&
         (o.wheel_clearance_m === null || !isFinite(o.wheel_clearance_m) || o.wheel_clearance_m < 0)) {
       indexReasons.push('WHEEL_KEEPOUT');

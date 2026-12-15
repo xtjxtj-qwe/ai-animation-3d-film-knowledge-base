@@ -14,23 +14,33 @@
  *   gotoFrame(f)   replay from a fresh world; {replay:true} forces it
  *   snapshot()     engine bytes + process state, restored by restore()
  *
+ * Interlock (Stage 15 FIX)
+ *   MechanismScheduler owns two clocks (Geneva, feeder). A refused step HOLDS a clock instead of
+ *   letting the mechanism keep following its export, so `permits` has a real behavioural effect:
+ *   no stroke starts during an index, no index starts before the feeder is clear and retracting.
+ *   Holds open only at motion boundaries; no mechanism is ever frozen mid-stroke, no pose jumps,
+ *   and the dynamic workpiece is still moved by Rapier only.
+ *
  * Deliberate boundaries
  *   * The runtime never writes a dynamic body transform. Only kinematic targets are set.
  *   * The runtime does not know Three.js. Rendering reads `states` / `trace`.
- *   * Interlock refusals act on the Geneva target (delay), never on the dynamic workpiece.
+ *   * Interlock refusals act on the two kinematic clocks, never on the dynamic workpiece.
  */
 (function (root, factory) {
   if (typeof module === 'object' && module.exports) {
     module.exports = factory(
       require('../coordination/process_state_machine.js'),
       require('../coordination/workpiece_zone.js'),
+      require('../coordination/mechanism_scheduler.js'),
+      require('../adapters/feeder_clock_bridge.js'),
       require('../validation/scene_validator.js'),
       require('../validation/obb.js')
     );
   } else {
-    root.STAGE15_RUNTIME = factory(root.STAGE15_FSM, root.STAGE15_ZONE, root.STAGE15_VALIDATOR, root.STAGE15_OBB);
+    root.STAGE15_RUNTIME = factory(root.STAGE15_FSM, root.STAGE15_ZONE, root.STAGE15_SCHEDULER,
+      root.STAGE15_FEEDER_CLOCK, root.STAGE15_VALIDATOR, root.STAGE15_OBB);
   }
-})(typeof globalThis !== 'undefined' ? globalThis : this, function (FSMMod, ZoneMod, ValMod, OBB) {
+})(typeof globalThis !== 'undefined' ? globalThis : this, function (FSMMod, ZoneMod, SchedMod, FeederClockMod, ValMod, OBB) {
   'use strict';
 
   var D2R = Math.PI / 180, R2D = 180 / Math.PI;
@@ -74,14 +84,17 @@
       workpiece_yaw_rad: 0,
       feeder_offset_override: null,
       friction_override: null,
-      drop_workpiece_observation: false
+      drop_workpiece_observation: false,
+      feed_request_frames: []
     }, opts.scenario || {});
 
     this.fsm = new FSMMod.ProcessStateMachine({ config: this.cfg });
+    this.scheduler = new SchedMod.MechanismScheduler({ config: this.cfg });
     this.validator = new ValMod.SceneValidator(this.cfg);
     this.manager = null;
     this.driver = null;
     this.feederBridge = null;
+    this.feederClock = null;
     this.genevaBridge = null;
     this.frame = 0;
     this.trace = [];
@@ -92,6 +105,12 @@
     this._maxPen = 0;
     this._wheelClearanceMin = Infinity;
     this._generation = 0;
+    /* Per-output-frame clocks. Index = output frame. Clocks are held (not advanced) by the
+     * scheduler, so `clock[f] <= f` always; the identity case clock[f] === f is the nominal run. */
+    this._genevaClocks = [0];
+    this._feedClocks = [0];
+    this._genevaMovedPrev = false;
+    this.schedule = null;
   }
 
   /* ------------------------------------------------------------------ construction ------------- */
@@ -121,6 +140,10 @@
         bodyId: cfg.PUSHER.id,
         halfExtents: cfg.PUSHER.half_m
       });
+      /* The frozen Stage 14 bridge is wrapped, not modified: only its time base becomes
+       * schedulable (see src/adapters/feeder_clock_bridge.js). */
+      self.feederClock = new FeederClockMod.FeederClockBridge({ bridge: self.feederBridge });
+      self.feederClock.clockAt = SchedMod.clockSeries(self._feedClocks);
       return self;
     });
   };
@@ -197,6 +220,7 @@
   /* Bridges are created after init(); these thin accessors keep body construction independent of
    * bridge instances (frame-0 pose is also what the spec stores for rebuild). */
   MultiMechanismPhysicsRuntime.prototype._feederPoseAt = function (f) {
+    if (this.feederClock) return this.feederClock.poseAt(f);
     if (this.feederBridge) return this.feederBridge.poseAt(f);
     var inst = this.data.sceneConfig.instances.find(function (i) { return i.id === 'feeder'; });
     var offset = this.scenario.feeder_offset_override === null
@@ -240,12 +264,15 @@
       bodyId: this.cfg.GENEVA.id,
       zCenter: this.cfg.GENEVA.z_center_m
     });
+    /* Time base becomes schedulable: the bridge keeps its frozen kinematics and only reads the
+     * wheel angle at clockAt(f) instead of at f (identity in the nominal run). */
+    this.genevaBridge.clockAt = SchedMod.clockSeries(this._genevaClocks);
     return this;
   };
 
   MultiMechanismPhysicsRuntime.prototype.createDriver = function () {
     var self = this, cfg = this.cfg, D = this.deps;
-    var feederProvider = this.feederBridge.provider();
+    var feederProvider = this.feederClock.provider();
     var genevaProvider = this.genevaBridge.provider();
     this.driver = new D.PhysicsFrameDriver({
       manager: this.manager,
@@ -313,14 +340,23 @@
     this._wheelClearanceMin = Infinity;
     this._indexPermit = true;
     this._lastFace = null;
+    this._genevaMovedPrev = false;
+    /* Reset the clock arrays in place: the bridge closures hold these array references. */
+    this._genevaClocks.length = 1; this._genevaClocks[0] = 0;
+    this._feedClocks.length = 1;   this._feedClocks[0] = 0;
+    this.scheduler.reset();
+    this.schedule = null;
     this.fsm.reset();
-    this.genevaBridge.setDelay(0);
     this.driver.reset();               // rebuilds every body from spec, applies frame-0 targets
     this._observe(0, { initialize: true });
     return this;
   };
 
-  /** One output frame = 5 fixed physics substeps. Interlock may delay the Geneva target first. */
+  /** One output frame = 5 fixed physics substeps.
+   *
+   * Stage 15 FIX: the frame is first handed to MechanismScheduler, which decides whether each
+   * mechanism clock advances or is held. Holding is what makes the interlock real; the physics
+   * step itself is unchanged (1/120 s solver step, 5 substeps per 24 fps frame). */
   MultiMechanismPhysicsRuntime.prototype.advanceOneFrame = function () {
     var cfg = this.cfg;
     var f = this.frame + 1;
@@ -329,16 +365,56 @@
       e.code = 'FRAME_OUT_OF_RANGE';
       throw e;
     }
-    var delay = this.genevaBridge.delayFrames;
-    var aPrev = this.genevaBridge.dataAngleAt(f - 1 - delay);
-    var aNext = this.genevaBridge.dataAngleAt(f - delay);
-    if (Math.abs((aNext - aPrev) * R2D) > cfg.PROCESS.geneva_motion_tol_deg_per_frame && !this._indexPermit) {
-      this.genevaBridge.setDelay(delay + 1);
-    }
+    var gc = this._genevaClocks[this._genevaClocks.length - 1];
+    var fc = this._feedClocks[this._feedClocks.length - 1];
+    var genevaDataMoving =
+      Math.abs((this.genevaBridge.dataAngleAt(gc + 1) - this.genevaBridge.dataAngleAt(gc)) * R2D) >
+      cfg.PROCESS.geneva_motion_tol_deg_per_frame;
+    this.schedule = this.scheduler.plan(f, {
+      genevaDataMoving: genevaDataMoving,
+      genevaInMotion: this._genevaMovedPrev,
+      indexPermit: this.fsm.permits.index,
+      indexReasons: this.fsm.permits.index_reasons,
+      feedAdvancingNext: this.feederClock.wouldAdvanceAtClock(fc)
+    });
+    this._genevaClocks.push(this.schedule.genevaClock);
+    this._feedClocks.push(this.schedule.feedClock);
     this.driver.advanceOneFrame();
     this.frame = f;
     this._observe(f, {});
+    if (this.scenario.feed_request_frames.indexOf(f) >= 0) this.requestFeed(f);
     return this.trace[this.trace.length - 1];
+  };
+
+  /**
+   * Feed stroke request from the process layer / a test.
+   * Never throws for a refusal: the refusal is a scheduled deferral, and the caller gets a record
+   * that says so. A granted request is one the machine is actually allowed to run now.
+   */
+  MultiMechanismPhysicsRuntime.prototype.requestFeed = function (frame) {
+    var f = (frame === undefined) ? this.frame : frame;
+    var res;
+    try {
+      this.fsm.requestFeed();
+      res = { request_frame: f, granted: true, deferred: false, reason: null, resolved_frame: f };
+    } catch (err) {
+      if (err.code !== 'FEED_NOT_PERMITTED') throw err;
+      res = {
+        request_frame: f, granted: false, deferred: true,
+        reason: (this.fsm.permits.feed_reasons || []).join('|') || 'GENEVA_INDEXING',
+        resolved_frame: null
+      };
+    }
+    return this.scheduler.registerRequest(res);
+  };
+
+  /** Geneva clock lag in frames (0 in the nominal run, >0 while an index is deferred). */
+  MultiMechanismPhysicsRuntime.prototype.clockLag = function () {
+    var f = this.frame;
+    return {
+      geneva: +(f - this._genevaClocks[f]).toFixed(6),
+      feed: +(f - this._feedClocks[f]).toFixed(6)
+    };
   };
 
   MultiMechanismPhysicsRuntime.prototype.advanceTo = function (target) {
@@ -400,6 +476,12 @@
     var movingDeg = Math.abs((angleApplied - anglePrev) * R2D);
     var moving = movingDeg > cfg.PROCESS.geneva_motion_tol_deg_per_frame;
     if (o.initialize) moving = false;
+    this._genevaMovedPrev = moving;
+    /* Commanded (export) direction of the feeder for the next step - the permit needs to know that
+     * a stroke is ABOUT to start, not only that the face is already in the lane. */
+    var feedClockNow = this._feedClocks[f];
+    var genevaClockNow = this._genevaClocks[f];
+    var advancingNext = this.feederClock.wouldAdvanceAtClock(feedClockNow);
 
     var wp = ZoneMod.detect(wpState, cfg);
     if (this.scenario.drop_workpiece_observation) {
@@ -412,8 +494,10 @@
     this.fsm.observe({
       frame: f,
       geneva: { angle: angleApplied, moving: moving, moving_deg: movingDeg,
-                commanded_angle: this.genevaBridge.dataAngleAt(f), delay: this.genevaBridge.delayFrames },
-      pusher: { face: face, rate: rate, gap_to_workpiece: gap },
+                commanded_angle: this.genevaBridge.dataAngleAt(f), delay: f - genevaClockNow,
+                clock: genevaClockNow },
+      pusher: { face: face, rate: rate, gap_to_workpiece: gap, advancing_next: advancingNext,
+                clock: feedClockNow },
       workpiece: wp,
       wheel_clearance_m: clearance
     });
@@ -444,9 +528,12 @@
         angle_deg: +(angleApplied * R2D).toFixed(4),
         commanded_deg: +(this.genevaBridge.dataAngleAt(f) * R2D).toFixed(4),
         moving: moving,
-        delay_frames: this.genevaBridge.delayFrames
+        delay_frames: f - genevaClockNow,
+        clock_frames: genevaClockNow
       },
-      pusher: { face_x: +face.toFixed(6), rate_m_per_frame: +rate.toFixed(6), gap_mm: gap === null ? null : +(gap * 1000).toFixed(3) },
+      pusher: { face_x: +face.toFixed(6), rate_m_per_frame: +rate.toFixed(6),
+                gap_mm: gap === null ? null : +(gap * 1000).toFixed(3),
+                advancing_next: advancingNext, clock_frames: feedClockNow },
       workpiece: {
         x: +wpState.translation[0].toFixed(6),
         y: +wpState.translation[1].toFixed(6),
@@ -470,6 +557,12 @@
         }).map(function (p) { return { name: p.name, status: p.status, depth_mm: p.depth_m === null ? null : +(p.depth_m * 1000).toFixed(4) }; })
       },
       permits: { index: this.fsm.permits.index, feed: this.fsm.permits.feed, reasons: this.fsm.permits.index_reasons },
+      schedule: this.schedule ? {
+        geneva_advanced: this.schedule.genevaAdvance,
+        feed_advanced: this.schedule.feedAdvance,
+        geneva_hold_reason: this.schedule.genevaHoldReason,
+        feed_hold_reason: this.schedule.feedHoldReason
+      } : null,
       hash: null
     };
     rec.hash = this.hashObservation(rec, states);
@@ -514,8 +607,11 @@
       step: this.manager.stepIndex,
       bytes: this.manager.snapshot(),
       fsm: this.fsm.snapshot(),
-      delay_frames: this.genevaBridge.delayFrames,
+      scheduler: this.scheduler.snapshot(),
+      geneva_clocks: this._genevaClocks.slice(),
+      feed_clocks: this._feedClocks.slice(),
       index_permit: this._indexPermit,
+      geneva_moved_prev: this._genevaMovedPrev,
       last_face: this._lastFace,
       trace_len: this.trace.length,
       hashes: this._hashes.slice()
@@ -525,8 +621,13 @@
   MultiMechanismPhysicsRuntime.prototype.restore = function (snap) {
     this.manager.restoreSnapshot(snap.bytes, snap.step);
     this.fsm.restore(snap.fsm);
-    this.genevaBridge.setDelay(snap.delay_frames);
+    this.scheduler.restore(snap.scheduler);
+    this._genevaClocks.length = 0;
+    snap.geneva_clocks.forEach(function (c) { this._genevaClocks.push(c); }, this);
+    this._feedClocks.length = 0;
+    snap.feed_clocks.forEach(function (c) { this._feedClocks.push(c); }, this);
     this._indexPermit = snap.index_permit;
+    this._genevaMovedPrev = snap.geneva_moved_prev;
     this._lastFace = snap.last_face;
     this.frame = snap.frame;
     this.driver.currentFrame = snap.frame;
@@ -583,7 +684,7 @@
         start_angle_deg: t[0].geneva.angle_deg,
         end_angle_deg: last.geneva.angle_deg,
         index_starts: this.fsm.indexStarts.slice(),
-        delay_frames: this.genevaBridge.delayFrames,
+        delay_frames: last.geneva.delay_frames,
         moving_frames: t.filter(function (r) { return r.geneva.moving; }).length
       },
       validation: {
@@ -598,6 +699,7 @@
         violations: this.fsm.violations,
         transitions: this.fsm.transitions
       },
+      schedule: this.scheduler.summary(),
       hashes: this._hashes.slice()
     };
   };

@@ -66,10 +66,23 @@ monitored pairs（8 组）：
 | no_blank_in_lane | SAFE | 0 mm | 145.955 mm | 工件停在停放区，无接触 |
 | lateral_drift_guard | SAFE | 0.0662 mm | 6.817 mm | 横向注入被导轨挡住，判 GUARD 而非 UNEXPECTED |
 | backstop_impact | SAFE | 0.0162 mm | 5.258 mm | 0.6 m/s 撞端挡，穿透有界 |
-| feed_during_index | SAFE | 0 mm | 6.813 mm | 违规由工艺层记录，空间仍安全 |
+| feed_during_index | SAFE | 0 mm | 6.813 mm | 违规由工艺层记录，空间仍安全（STAGE15-FIX 后该场景违规数为 0，见 5.1） |
 | state_unknown | SAFE | 0 mm | 6.813 mm | 空间 SAFE，但**工件观测 UNKNOWN** → 拒绝分度 |
 
 最后一行是本阶段最重要的分离：**空间安全 ≠ 工艺可继续**。`state_unknown` 的空间校验是 SAFE（几何确实没问题），但工件状态 UNKNOWN 使 permit 全部拒绝。把两者混在一起会得到"因为 SAFE 所以可以分度"的错误结论。
+
+### 5.1 四个异常时序场景的校验（STAGE15-FIX）
+
+| 场景 | 最差状态 | 护栏穿透 | 轮间隙 | 说明 |
+|------|----------|----------|--------|------|
+| A `feed_during_index`（offset 55） | SAFE | 0 mm | 6.813 mm | 互锁只推迟分度，不改变几何 |
+| B `index_while_feeder_not_retracted`（offset 16） | SAFE | 0 mm | 6.776 mm | 推头在 0.30 m 线附近等待与退回，无挤压 |
+| C `feed_request_during_index` | SAFE | 0 mm | 6.813 mm | 请求排队期间机构停在同一姿态 |
+| D `feed_gate_hold`（offset 40） | SAFE | 0 mm | 6.760 mm | 起点保持 9 帧，面位不变 |
+
+互锁不引入新的空间风险：四个场景的 `worst_status` 都是 SAFE。按本文件的悲观聚合规则（任一对 UNSAFE 即整帧 UNSAFE），SAFE 等价于全程没有 `UNEXPECTED_COLLISION`/`UNSAFE` 配对。反过来说，**互锁本身不改变空间判断**——它只改变"机构什么时候动"，空间校验仍独立读几何。
+
+注意逐帧审计文件 `abnormal_scenarios.json` 的 `per_frame` 不含 validate 结果（字段是 `f/gclk/fclk/mv/ang/face/rate/advNext/holdG/holdF/wpX/wpSpd/inZone/state/permI/reason`），空间结论在每场景的 `summary.validation` 里，这是两套独立记录。
 
 ## 6. 空间与碰撞测试（Node 侧断言）
 

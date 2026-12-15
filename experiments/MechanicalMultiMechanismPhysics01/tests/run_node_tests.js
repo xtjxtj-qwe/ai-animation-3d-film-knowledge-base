@@ -5,6 +5,7 @@
  *   F3 spatial / collision          - classifier, validator, UNKNOWN handling, no gap inflation
  *   F4 determinism                  - sequential / replay / snapshot against per-frame hashes
  *   F5 zone + process completion    - zone geometry, BLOCKED verdicts, negative scenarios
+ *   F7 abnormal timing interlock    - scheduler decisions, deferred index/feed, per-frame evidence
  *   F6 architecture guards          - reuse by identity, no hand-set dynamic transforms
  *
  * Every test states a numeric expectation; there is no "looks fine" assertion.
@@ -22,6 +23,8 @@ const Zone = require('../src/coordination/workpiece_zone.js');
 const Contact = require('../src/validation/contact_classifier.js');
 const { SceneValidator } = require('../src/validation/scene_validator.js');
 const { ProcessStateMachine } = require('../src/coordination/process_state_machine.js');
+const { MechanismScheduler } = require('../src/coordination/mechanism_scheduler.js');
+const { FeederClockBridge } = require('../src/adapters/feeder_clock_bridge.js');
 const { MultiMechanismPhysicsRuntime } = require('../src/runtime/multi_mechanism_physics_runtime.js');
 
 const results = [];
@@ -404,11 +407,24 @@ async function f5() {
     eq(r.summary.validation.worst_status, 'SAFE', 'physics itself stayed inside the guards', rec);
   });
 
-  await testAsync('feeder stroke inside the index window is flagged as a violation', async rec => {
+  await testAsync('feeder stroke timed into the index window is DEFERRED, never a recorded conflict', async rec => {
     const r = await scenario('feed_during_index', { feeder_offset_override: 55 });
     const v = r.summary.process.violations.map(x => x.code);
-    ok(v.indexOf('FEED_ADVANCE_DURING_INDEX') >= 0, 'violations: ' + v.join(','), rec);
-    ok(r.summary.geneva.delay_frames > 0, 'index delayed: ' + r.summary.geneva.delay_frames, rec);
+    eq(v.indexOf('FEED_ADVANCE_DURING_INDEX'), -1, 'no feed/index violation: ' + v.join(','), rec);
+    ok(r.summary.geneva.delay_frames > 0, 'index deferred by ' + r.summary.geneva.delay_frames + ' frames', rec);
+    const d = r.summary.schedule.deferrals[0];
+    ok(!!d && d.frames >= 10, 'deferral record: ' + JSON.stringify(d), rec);
+    ok(/FEEDER_ADVANCING|FEEDER_NOT_CLEAR/.test(d.reason), 'deferral reason: ' + d.reason, rec);
+    /* frame-by-frame: no moving frame may coincide with an advancing pusher inside the lane */
+    const bad = r.trace.filter(x => x.geneva.moving &&
+      x.pusher.rate_m_per_frame < -cfg.PROCESS.advance_rate_tol_m_per_frame &&
+      x.pusher.face_x < cfg.PROCESS.lane_x_m[1]);
+    eq(bad.map(x => x.frame), [], 'overlap frames', rec);
+    /* the wheel is at rest for every deferred frame: the hold is real, not a logged intention */
+    const heldMoving = r.trace.filter(x => x.schedule && x.schedule.geneva_advanced === false && x.geneva.moving);
+    eq(heldMoving.map(x => x.frame), [], 'held frames that still moved', rec);
+    eq(r.summary.schedule.mid_stroke_holds, 0, 'no mid-stroke freeze', rec);
+    eq(r.summary.workpiece.teleport_violations, 0, 'no workpiece teleport', rec);
   });
 
   await testAsync('static end stop stops the part with a measurable velocity change', async rec => {
@@ -430,6 +446,139 @@ async function f5() {
     const unexpected = r.trace.some(x => x.validation.contacts.some(c => c.status === 'UNEXPECTED_COLLISION'));
     eq(unexpected, false, 'no unexpected collision', rec);
     eq(r.summary.process.cycles[0].verdict, 'DELIVERED', 'still delivered', rec);
+  });
+}
+
+/* ------------------------------------------------------------------ F7 ------------------------ */
+
+async function f7() {
+  group('F7 abnormal timing interlock');
+
+  test('scheduler: an index cannot start while the feeder export is advancing', rec => {
+    const s = new MechanismScheduler({ config: cfg });
+    const d = s.plan(1, {
+      genevaDataMoving: true, genevaInMotion: false, indexPermit: false,
+      indexReasons: ['FEEDER_ADVANCING'], feedAdvancingNext: true
+    });
+    eq(d.genevaAdvance, false, 'geneva clock held', rec);
+    eq(s.genevaClock, 0, 'geneva clock value', rec);
+    eq(d.feedAdvance, true, 'feed keeps stroking', rec);
+    eq(s.feedClock, 1, 'feed clock value', rec);
+    eq(s.deferrals.length, 1, 'deferral recorded', rec);
+    eq(s.genevaHolds.length, 0, 'no feed hold needed here', rec);
+  });
+
+  test('scheduler: a started index segment is completed, and the feed is held instead', rec => {
+    const s = new MechanismScheduler({ config: cfg });
+    const d1 = s.plan(1, { genevaDataMoving: true, genevaInMotion: false, indexPermit: true, feedAdvancingNext: false });
+    eq([d1.genevaAdvance, s.genevaClock], [true, 1], 'index started', rec);
+    const d2 = s.plan(2, {
+      genevaDataMoving: true, genevaInMotion: true, indexPermit: false,
+      indexReasons: ['WORKPIECE_STATE_UNKNOWN'], feedAdvancingNext: true
+    });
+    eq(d2.genevaAdvance, true, 'segment completed, never parked mid-slot', rec);
+    eq(d2.feedAdvance, false, 'feed held', rec);
+    eq(s.feedHolds[0].impact, 'STROKE_START', 'hold opened at a stroke start', rec);
+  });
+
+  test('scheduler: a hold that would open mid-stroke is classified as such (never happens in a run)', rec => {
+    const s = new MechanismScheduler({ config: cfg });
+    s.plan(1, { genevaDataMoving: false, genevaInMotion: false, indexPermit: true, feedAdvancingNext: true });
+    s.plan(2, { genevaDataMoving: false, genevaInMotion: false, indexPermit: true, feedAdvancingNext: true });
+    const d = s.plan(3, { genevaDataMoving: true, genevaInMotion: true, indexPermit: false, feedAdvancingNext: true });
+    eq(d.feedAdvance, false, 'held', rec);
+    eq(s.feedHolds[0].impact, 'MID_STROKE', 'classified as MID_STROKE', rec);
+    eq(s.summary().mid_stroke_holds, 1, 'audit counter', rec);
+  });
+
+  test('feeder clock bridge reports the export length limit instead of running off the data', rec => {
+    const bridge = new FeederClockBridge({ bridge: reuse.deps().FeederKinematicBridge ? new (reuse.deps().FeederKinematicBridge)({
+      data: reuse.data().feeder, speed: 1, offset: 55,
+      mount: reuse.data().sceneConfig.instances.find(i => i.id === 'feeder').mount,
+      bodyId: 'pusher', halfExtents: cfg.PUSHER.half_m
+    }) : null });
+    close(bridge.maxClock, 144, 1e-9, 'max clock for offset 55', rec);
+    eq(typeof bridge.wouldAdvanceAtClock(bridge.maxClock - 1), 'boolean', 'look-ahead stays inside the export', rec);
+  });
+
+  await testAsync('the nominal trajectory is bit-identical to the pre-fix baseline', async rec => {
+    const n = await nominal();
+    const base = require('../validation/baseline_prefix_hashes.js');
+    eq(n.trace.length, base.frames, 'frame count', rec);
+    const mismatch = [];
+    for (let i = 0; i < base.frames; i++) if (n.trace[i].hash !== base.hashes[i]) mismatch.push(i);
+    eq(mismatch, [], 'pre-fix vs post-fix hash mismatch', rec);
+    eq(n.summary.schedule.mid_stroke_holds, 0, 'nominal has no holds', rec);
+  });
+
+  await testAsync('index requested while the pusher is still in the lane is deferred until the face is clear', async rec => {
+    const r = await scenario('index_while_feeder_not_retracted', { feeder_offset_override: 16 });
+    const d = r.summary.schedule.deferrals[0];
+    ok(!!d, 'deferral recorded', rec);
+    ok(d.frames >= 8, 'deferred ' + (d && d.frames) + ' frames', rec);
+    ok(!!d && d.reason.indexOf('FEEDER_NOT_CLEAR') >= 0, 'reason ' + (d && d.reason), rec);
+    const face0 = r.trace[d.from_frame].pusher.face_x;
+    ok(face0 < cfg.PROCESS.feeder_clear_face_x_m, 'face at request ' + face0, rec);
+    const start = r.summary.geneva.index_starts[0];
+    ok(r.trace[start].pusher.face_x >= cfg.PROCESS.feeder_clear_face_x_m,
+      'face at index start ' + r.trace[start].pusher.face_x, rec);
+    const win = r.trace.filter(x => x.frame >= d.from_frame && x.frame <= start);
+    let monotone = true, maxStep = 0;
+    for (let i = 1; i < win.length; i++) {
+      if (win[i].pusher.face_x < win[i - 1].pusher.face_x - 1e-6) monotone = false;
+      maxStep = Math.max(maxStep, Math.abs(win[i].pusher.face_x - win[i - 1].pusher.face_x));
+    }
+    ok(monotone, 'pusher retreats monotonically while the index waits', rec);
+    ok(maxStep <= 0.006, 'max |dFace| during wait ' + maxStep.toFixed(5) + ' m', rec);
+    eq(r.summary.validation.worst_status, 'SAFE', 'no unexpected collision', rec);
+    eq(r.summary.workpiece.teleport_violations, 0, 'no workpiece teleport', rec);
+  });
+
+  await testAsync('a stroke that would start inside the index window is held at the stroke start', async rec => {
+    const r = await scenario('feed_gate_hold', { feeder_offset_override: 40 });
+    const h = r.summary.schedule.feed_holds[0];
+    ok(!!h, 'feed hold recorded', rec);
+    eq(h.impact, 'STROKE_START', 'hold impact', rec);
+    const win = r.trace.filter(x => x.frame >= h.from_frame && x.frame <= h.last_frame);
+    ok(win.length >= 5, 'hold frames ' + win.length, rec);
+    let frozen = true, movingAll = true;
+    win.forEach(x => {
+      if (Math.abs(x.pusher.face_x - win[0].pusher.face_x) > 1e-9) frozen = false;
+      if (!x.geneva.moving) movingAll = false;
+    });
+    ok(frozen, 'pusher face constant at ' + win[0].pusher.face_x.toFixed(6) + ' m', rec);
+    ok(movingAll, 'the wheel really is indexing during the hold', rec);
+    const after = r.trace.filter(x => x.frame > h.last_frame && x.frame <= h.last_frame + 3);
+    ok(after.some(x => x.pusher.rate_m_per_frame < -cfg.PROCESS.advance_rate_tol_m_per_frame),
+      'stroke resumes after the hold', rec);
+    eq(r.summary.process.delivered_count, 1, 'the part is still delivered', rec);
+    eq(r.summary.schedule.mid_stroke_holds, 0, 'no mid-stroke freeze', rec);
+  });
+
+  await testAsync('feed request raised during indexing is queued, not executed', async rec => {
+    const r = await scenario('feed_request_during_index', { feed_request_frames: [62, 63] });
+    const rq = r.summary.schedule.requests;
+    eq(rq.length, 2, 'requests', rec);
+    rq.forEach(q => {
+      eq(q.granted, false, 'granted', rec);
+      eq(q.deferred, true, 'deferred', rec);
+      eq(q.reason, 'GENEVA_INDEXING', 'reason', rec);
+      ok(q.resolved_frame !== null && q.resolved_frame > q.request_frame,
+        'resolved frame ' + q.resolved_frame, rec);
+    });
+    const adv = r.trace.filter(x => x.frame >= 62 && x.frame <= 74 && x.geneva.moving &&
+      x.pusher.rate_m_per_frame < -cfg.PROCESS.advance_rate_tol_m_per_frame);
+    eq(adv.length, 0, 'no advance while the request waits', rec);
+  });
+
+  test('abnormal scenario artifact is complete and passing', rec => {
+    const p = path.resolve(__dirname, '../validation/abnormal_scenarios.json');
+    ok(fs.existsSync(p), 'validation/abnormal_scenarios.json exists', rec);
+    const d = JSON.parse(fs.readFileSync(p, 'utf8'));
+    eq(d.all_passed, true, 'all_passed', rec);
+    eq(d.scenarios.length, 4, 'scenario blocks', rec);
+    d.scenarios.forEach(s => ok(s.checks.length >= 12, s.scenario + ' checks: ' + s.checks.length, rec));
+    d.scenarios.forEach(s => eq(s.per_frame.length, cfg.TIMING.last_frame + 1, s.scenario + ' per-frame rows', rec));
   });
 }
 
@@ -468,6 +617,7 @@ async function f6() {
     await f3();
     await f4();
     await f5();
+    await f7();
     // F6 runs after the scene file exists (created by the render step); skipped with a note otherwise
     if (fs.existsSync(path.resolve(__dirname, '../src/scenes/multi_mechanism_physics.js'))) await f6();
     else { group('F6 architecture guards'); test('runtime never hand-sets a dynamic transform', rec => {
@@ -496,7 +646,8 @@ async function f6() {
       F3_spatial: results.filter(r => r.group.indexOf('F3') === 0).length,
       F4_determinism: results.filter(r => r.group.indexOf('F4') === 0).length,
       F5_process: results.filter(r => r.group.indexOf('F5') === 0).length,
-      F6_architecture: results.filter(r => r.group.indexOf('F6') === 0).length
+      F6_architecture: results.filter(r => r.group.indexOf('F6') === 0).length,
+      F7_abnormal_interlock: results.filter(r => r.group.indexOf('F7') === 0).length
     },
     results
   };

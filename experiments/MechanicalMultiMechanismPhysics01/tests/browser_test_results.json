@@ -1,13 +1,13 @@
 {
   "stage": 15,
-  "generated_at": "2026-12-15T05:41:43.793Z",
+  "generated_at": "2026-12-15T06:28:35.577Z",
   "viewport": "1280x720",
   "scene": "experiments/MechanicalMultiMechanismPhysics01/src/scenes/multi_mechanism_physics.html",
   "node_baseline": "validation/nominal_trace.json",
   "headless": true,
   "renderer_note": "independent CDP frame adapter, not the official HyperFrames Runtime",
-  "total": 18,
-  "passed": 18,
+  "total": 20,
+  "passed": 20,
   "failed": 0,
   "results": [
     {
@@ -103,6 +103,84 @@
       }
     },
     {
+      "group": "B6-interlock",
+      "name": "abnormal feeder phase is deferred to a legal window in the browser build too",
+      "ok": true,
+      "detail": {
+        "scenario": "browser-scenario",
+        "index_starts": [
+          30,
+          88
+        ],
+        "delay_frames": 29,
+        "delivered": 0,
+        "violations": [],
+        "deferrals": [
+          {
+            "from_frame": 1,
+            "last_frame": 29,
+            "frames": 29,
+            "reason": "FEEDER_ADVANCING+FEEDER_NOT_CLEAR",
+            "reasons": [
+              "FEEDER_ADVANCING",
+              "FEEDER_NOT_CLEAR"
+            ],
+            "impact": null
+          }
+        ],
+        "feed_holds": [],
+        "requests": [],
+        "mid_stroke_holds": 0,
+        "overlap_frames": 0,
+        "frames": 144,
+        "final_hash": "eb15f951"
+      }
+    },
+    {
+      "group": "B6-interlock",
+      "name": "feeder stroke is held at the stroke start while the wheel indexes (browser)",
+      "ok": true,
+      "detail": {
+        "scenario": "browser-scenario",
+        "index_starts": [
+          1,
+          59,
+          117
+        ],
+        "delay_frames": 0,
+        "delivered": 1,
+        "violations": [],
+        "deferrals": [],
+        "feed_holds": [
+          {
+            "from_frame": 6,
+            "last_frame": 14,
+            "frames": 9,
+            "reason": "GENEVA_INDEXING",
+            "reasons": [
+              "GENEVA_INDEXING"
+            ],
+            "impact": "STROKE_START"
+          },
+          {
+            "from_frame": 72,
+            "last_frame": 72,
+            "frames": 1,
+            "reason": "GENEVA_INDEXING",
+            "reasons": [
+              "GENEVA_INDEXING"
+            ],
+            "impact": "STROKE_START"
+          }
+        ],
+        "requests": [],
+        "mid_stroke_holds": 0,
+        "overlap_frames": 0,
+        "frames": 144,
+        "final_hash": "fa366d0c"
+      }
+    },
+    {
       "group": "B4-process",
       "name": "cycle verdicts are DELIVERED then BLOCKED_NO_WORKPIECE",
       "ok": true,
@@ -123,9 +201,12 @@
     },
     {
       "group": "B4-process",
-      "name": "no interlock violation and no index delay in the nominal run",
+      "name": "no interlock violation and no clock hold in the nominal run",
       "ok": true,
-      "detail": null
+      "detail": {
+        "geneva": 0,
+        "feed": 0
+      }
     },
     {
       "group": "B4-process",

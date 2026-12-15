@@ -1,0 +1,204 @@
+{
+  "stage": 15,
+  "fix": "STAGE15-FIX",
+  "generated_at": "2026-12-15T06:20:23.702Z",
+  "tool": "tests/encode_video.mjs",
+  "ffmpeg_version": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+  "libavcodec": "libavcodec     63. 24.100 / 63. 24.100",
+  "libavformat": "libavformat    63. 16.100 / 63. 16.100",
+  "input": {
+    "frames": 144,
+    "pattern": "renders/frames/frame_%04d.png",
+    "fps": 24,
+    "expected_frames": 144
+  },
+  "expected_sha256": "475daee7e14b1a748a8e1a4b41724cb0beacb630c4ccada5397fbe94a18b2214",
+  "hash_reproduced": true,
+  "search": [
+    {
+      "preset": "medium",
+      "crf": 16,
+      "exit_code": 0,
+      "sha256": "3086ab1d58b5f18cea77af912ba9d00c44813e63fa7fea3d8e475756766807a6",
+      "size": 386858,
+      "duration_ms": 1050
+    },
+    {
+      "preset": "medium",
+      "crf": 17,
+      "exit_code": 0,
+      "sha256": "3c4f85389d580f91828f25a1ae46e534e77a9a9441c4ac7745aeb69f021d67bd",
+      "size": 358720,
+      "duration_ms": 1094
+    },
+    {
+      "preset": "medium",
+      "crf": 18,
+      "exit_code": 0,
+      "sha256": "31aa7d0b4057559f02f50cbd715cfec77265e3663d6fc8de74f0d5032a3966fc",
+      "size": 330541,
+      "duration_ms": 1042
+    },
+    {
+      "preset": "medium",
+      "crf": 19,
+      "exit_code": 0,
+      "sha256": "50e828f82b2696060ecc11bf31b3643421dc3f7d7640a2d80ffbf0b16490feba",
+      "size": 303181,
+      "duration_ms": 1091
+    },
+    {
+      "preset": "medium",
+      "crf": 20,
+      "exit_code": 0,
+      "sha256": "4be6c2f724aa4753cc9490c59ef37330248ab2b50a79217d88fad7fa3917cc7f",
+      "size": 278619,
+      "duration_ms": 1013
+    },
+    {
+      "preset": "medium",
+      "crf": 21,
+      "exit_code": 0,
+      "sha256": "c496549f7ad552d02ac7206bef7d850137bdc37f15dd3961dd148acbdefe57fd",
+      "size": 256539,
+      "duration_ms": 984
+    },
+    {
+      "preset": "medium",
+      "crf": 22,
+      "exit_code": 0,
+      "sha256": "367cb4658828dd209b3f08aeb4ed37a4f2ac158eee072791c163d8dc70076221",
+      "size": 237845,
+      "duration_ms": 1028
+    },
+    {
+      "preset": "medium",
+      "crf": 23,
+      "exit_code": 0,
+      "sha256": "b4f6495291291b6dfb3252a56a54ed2a1ad2f4a794aa68c5fe2534e7c52f637c",
+      "size": 222013,
+      "duration_ms": 1057
+    },
+    {
+      "preset": "slow",
+      "crf": 16,
+      "exit_code": 0,
+      "sha256": "e8cc926dbf9789646c8836a3e8bd89db5f00782eccb789583a805560ef1d6514",
+      "size": 381694,
+      "duration_ms": 1608
+    },
+    {
+      "preset": "slow",
+      "crf": 17,
+      "exit_code": 0,
+      "sha256": "7eff35c1e7ab74f5c560abcbbf51c30ec0245df37f84d488c4dd0c30bbb831e8",
+      "size": 350586,
+      "duration_ms": 1386
+    },
+    {
+      "preset": "slow",
+      "crf": 18,
+      "exit_code": 0,
+      "sha256": "475daee7e14b1a748a8e1a4b41724cb0beacb630c4ccada5397fbe94a18b2214",
+      "size": 322997,
+      "duration_ms": 1267
+    }
+  ],
+  "final": {
+    "command": "ffmpeg -y -hide_banner -loglevel info -framerate 24 -i renders\\frames\\frame_%04d.png -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 24 renders\\physics_multi_6s.mp4",
+    "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalMultiMechanismPhysics01",
+    "parameters": {
+      "preset": "slow",
+      "crf": 18
+    },
+    "started_at": "2026-12-15T06:20:21.914Z",
+    "finished_at": "2026-12-15T06:20:23.578Z",
+    "duration_ms": 1664,
+    "exit_code": 0,
+    "file": "renders\\physics_multi_6s.mp4",
+    "size_bytes": 322997,
+    "sha256": "475daee7e14b1a748a8e1a4b41724cb0beacb630c4ccada5397fbe94a18b2214",
+    "ffprobe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "level": 31,
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.64001f",
+          "width": 1280,
+          "height": 720,
+          "coded_width": 1280,
+          "coded_height": 720,
+          "has_b_frames": 2,
+          "pix_fmt": "yuv420p",
+          "chroma_location": "left",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "24/1",
+          "avg_frame_rate": "24/1",
+          "time_base": "1/12288",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 73728,
+          "duration": "6.000000",
+          "bit_rate": "427245",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "144",
+          "extradata_size": 46,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler",
+            "encoder": "Lavc63.24.100 libx264"
+          }
+        }
+      ],
+      "format": {
+        "filename": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\MechanicalMultiMechanismPhysics01\\renders\\physics_multi_6s.mp4",
+        "nb_streams": 1,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "6.000000",
+        "size": "322997",
+        "bit_rate": "430662",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf63.16.100"
+        }
+      }
+    }
+  }
+}

@@ -189,8 +189,8 @@ const verdictEl = document.getElementById('verdict');
 let runtime = null;
 let lastRec = null;
 
-async function init() {
-  runtime = new RT.MultiMechanismPhysicsRuntime({
+async function makeRuntime(scenario) {
+  const rt = new RT.MultiMechanismPhysicsRuntime({
     rapier: R,
     deps: deps,
     data: {
@@ -199,9 +199,14 @@ async function init() {
       sceneConfig: window.MULTI_SCENE_CONFIG
     },
     config: cfg,
-    scenario: { id: 'browser' }
+    scenario: scenario || { id: 'browser' }
   });
-  await runtime.boot(window.STAGE15_GENEVA_BRIDGE.GenevaKinematicBridge);
+  await rt.boot(window.STAGE15_GENEVA_BRIDGE.GenevaKinematicBridge);
+  return rt;
+}
+
+async function init() {
+  runtime = await makeRuntime({ id: 'browser' });
 }
 
 function syncDynamic(id, mesh) {
@@ -211,7 +216,9 @@ function syncDynamic(id, mesh) {
 }
 
 function syncMechanisms(f) {
-  const pose = runtime.feederBridge.poseAt(f);
+  /* The rendered feeder pose follows the SCHEDULED clock, not the raw master frame: a held feeder
+   * must look held on screen too (never a render that agrees with the engine only by accident). */
+  const pose = runtime.feederClock.poseAt(f);
   pusherMesh.position.set(pose.translation[0], pose.translation[1], pose.translation[2]);
   const q = pose.rotation;
   pusherMesh.quaternion.set(q.x, q.y, q.z, q.w);
@@ -316,6 +323,34 @@ window.__stage15 = {
       delivered: runtime.fsm.deliveredCount,
       cycles: runtime.fsm.cycles.map(c => ({ index: c.index, verdict: c.verdict, verdict_frame: c.verdict_frame, zone_entry_frame: c.zone_entry_frame }))
     };
+  },
+  /**
+   * Build a second, independent runtime in the browser and run it with scenario overrides.
+   * Used by the browser QA to prove the interlock holds in the browser build too, not only in Node.
+   */
+  async runScenario(overrides) {
+    const rt = await makeRuntime(Object.assign({ id: 'browser-scenario' }, overrides || {}));
+    rt.walk(cfg.TIMING.last_frame);
+    const s = rt.summary();
+    const overlap = rt.trace.filter(r => r.geneva.moving &&
+      r.pusher.rate_m_per_frame < -cfg.PROCESS.advance_rate_tol_m_per_frame &&
+      r.pusher.face_x < cfg.PROCESS.lane_x_m[1]).length;
+    const out = {
+      scenario: s.scenario,
+      index_starts: s.geneva.index_starts,
+      delay_frames: s.geneva.delay_frames,
+      delivered: s.process.delivered_count,
+      violations: s.process.violations.map(v => v.code),
+      deferrals: s.schedule.deferrals,
+      feed_holds: s.schedule.feed_holds,
+      requests: s.schedule.requests,
+      mid_stroke_holds: s.schedule.mid_stroke_holds,
+      overlap_frames: overlap,
+      frames: rt.trace.length,
+      final_hash: rt.trace[rt.trace.length - 1].hash
+    };
+    await rt.manager.destroy();
+    return out;
   }
 };
 

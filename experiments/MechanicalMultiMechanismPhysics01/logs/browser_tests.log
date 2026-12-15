@@ -1,5 +1,5 @@
-[browser-qa] chrome up, serving 57012
-[browser-qa] scene ready in 1.0s, opening errors: 0
+[browser-qa] chrome up, serving 50684
+[browser-qa] scene ready in 1.5s, opening errors: 0
 [PASS] B1-boot :: runtime booted with the expected body set
 [PASS] B1-boot :: timing constants are fixed at 1/120 s, 24 fps, 5 substeps
 [PASS] B2-parity :: frame 0 state hash equals the Node baseline
@@ -9,8 +9,10 @@
 [PASS] B2-parity :: rendered transform equals the physics body transform (no render-layer teleport)
 [PASS] B3-determinism :: browser sequential walk reproduces all 144 Node hashes
 [PASS] B3-determinism :: repeated access to the same frame is stable
+[PASS] B6-interlock :: abnormal feeder phase is deferred to a legal window in the browser build too
+[PASS] B6-interlock :: feeder stroke is held at the stroke start while the wheel indexes (browser)
 [PASS] B4-process :: cycle verdicts are DELIVERED then BLOCKED_NO_WORKPIECE
-[PASS] B4-process :: no interlock violation and no index delay in the nominal run
+[PASS] B4-process :: no interlock violation and no clock hold in the nominal run
 [PASS] B4-process :: validation verdict was SAFE on every frame
 [PASS] B4-process :: part is outside the zone before the push and inside after it
 [PASS] B5-camera :: camera pose is byte-identical at f0 and f143 (motion cannot be a camera move)
@@ -18,4 +20,4 @@
 [PASS] B5-camera :: renderer draws real geometry and a non-blank canvas
 [PASS] B6-hud :: HUD reports frame, state, substep and verdict
 [PASS] B7-errors :: no uncaught page error or console error during the run
-[browser-qa] 18/18 passed, 0 failed
+[browser-qa] 20/20 passed, 0 failed

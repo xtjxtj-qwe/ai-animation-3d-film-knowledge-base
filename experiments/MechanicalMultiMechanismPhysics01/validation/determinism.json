@@ -1,6 +1,6 @@
 {
   "stage": 15,
-  "generated_at": "2026-12-15T05:38:07.041Z",
+  "generated_at": "2026-12-15T06:29:54.643Z",
   "engine": "rapier3d-compat@0.21.0",
   "timing": {
     "fps": 24,
@@ -262,6 +262,30 @@
       "snapshot_step": 250
     },
     {
+      "name": "scheduler_state_survives_snapshot",
+      "detail": "abnormal feeder phase (index deferred 1..29): snapshot at f=20, restore, continue to f=143",
+      "pass": true,
+      "deferral_open_at_snapshot": 1,
+      "resume_first_frame": 21,
+      "frames_compared": 123,
+      "mismatches": [],
+      "index_starts_sequential": [
+        30,
+        88
+      ],
+      "index_starts_resumed": [
+        30,
+        88
+      ]
+    },
+    {
+      "name": "nominal_matches_prefix_baseline",
+      "detail": "STAGE15-FIX must not move the nominal trajectory (commit 3c881cedff64fe12cb5f7b6b48c33eb6cedb6642)",
+      "pass": true,
+      "frames_compared": 144,
+      "mismatches": []
+    },
+    {
       "name": "unrelated_body_not_polluted",
       "detail": "staged blank transform identical across the sequential runs",
       "pass": true,
@@ -275,13 +299,13 @@
       "after": "c7ef889f"
     }
   ],
-  "passed": 7,
-  "total": 7,
+  "passed": 9,
+  "total": 9,
   "all_passed": true,
   "scope": "same process / same build / same machine; cross-platform bit equality NOT claimed",
   "notes": [
     "Random, repeat and independent accesses are residue-free rebuilds, never cached transforms.",
     "Snapshot restore re-binds JS body wrappers by enumeration order (Stage 14 limitation, body handle lookup is unreliable for index>=1 in this build)."
   ],
-  "duration_ms": 4703
+  "duration_ms": 6101
 }

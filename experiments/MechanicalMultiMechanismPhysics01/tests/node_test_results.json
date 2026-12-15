@@ -1,13 +1,13 @@
 {
   "stage": 15,
-  "generated_at": "2026-12-15T05:41:38.542Z",
+  "generated_at": "2026-12-15T06:28:30.389Z",
   "engine": "rapier3d-compat@0.21.0",
   "totals": {
-    "tests": 33,
-    "passed": 33,
+    "tests": 42,
+    "passed": 42,
     "failed": 0,
-    "assertions": 421,
-    "duration_ms": 2662
+    "assertions": 483,
+    "duration_ms": 3353
   },
   "groups": {
     "F1_coordination": 6,
@@ -15,7 +15,8 @@
     "F3_spatial": 5,
     "F4_determinism": 4,
     "F5_process": 7,
-    "F6_architecture": 2
+    "F6_architecture": 2,
+    "F7_abnormal_interlock": 9
   },
   "results": [
     {
@@ -216,9 +217,9 @@
     },
     {
       "group": "F5 zone + process completion",
-      "name": "feeder stroke inside the index window is flagged as a violation",
+      "name": "feeder stroke timed into the index window is DEFERRED, never a recorded conflict",
       "passed": true,
-      "assertions": 2,
+      "assertions": 8,
       "error": null
     },
     {
@@ -233,6 +234,69 @@
       "name": "lateral drift produces a guard contact, not an unexpected collision",
       "passed": true,
       "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F7 abnormal timing interlock",
+      "name": "scheduler: an index cannot start while the feeder export is advancing",
+      "passed": true,
+      "assertions": 6,
+      "error": null
+    },
+    {
+      "group": "F7 abnormal timing interlock",
+      "name": "scheduler: a started index segment is completed, and the feed is held instead",
+      "passed": true,
+      "assertions": 4,
+      "error": null
+    },
+    {
+      "group": "F7 abnormal timing interlock",
+      "name": "scheduler: a hold that would open mid-stroke is classified as such (never happens in a run)",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F7 abnormal timing interlock",
+      "name": "feeder clock bridge reports the export length limit instead of running off the data",
+      "passed": true,
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "group": "F7 abnormal timing interlock",
+      "name": "the nominal trajectory is bit-identical to the pre-fix baseline",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F7 abnormal timing interlock",
+      "name": "index requested while the pusher is still in the lane is deferred until the face is clear",
+      "passed": true,
+      "assertions": 9,
+      "error": null
+    },
+    {
+      "group": "F7 abnormal timing interlock",
+      "name": "a stroke that would start inside the index window is held at the stroke start",
+      "passed": true,
+      "assertions": 8,
+      "error": null
+    },
+    {
+      "group": "F7 abnormal timing interlock",
+      "name": "feed request raised during indexing is queued, not executed",
+      "passed": true,
+      "assertions": 10,
+      "error": null
+    },
+    {
+      "group": "F7 abnormal timing interlock",
+      "name": "abnormal scenario artifact is complete and passing",
+      "passed": true,
+      "assertions": 11,
       "error": null
     },
     {

@@ -97,7 +97,7 @@
   var GENEVA = {
     id: 'geneva_wheel',
     // Collision proxy only: a SENSOR disc. Slots / lock arc are not modelled as colliders, so the
-    // wheel can detect intrusion but never pushes the workpiece. See GAP-1511.
+    // wheel can detect intrusion but never pushes the workpiece. See GAP-087.
     sensor: true,
     thickness_m: 0.022,
     z_center_m: 0.011,

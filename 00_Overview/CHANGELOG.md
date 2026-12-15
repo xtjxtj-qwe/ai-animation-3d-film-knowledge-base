@@ -17,6 +17,27 @@
 
 ---
 
+## 2026-12-15（MechanicalMultiMechanismPhysics01 · STAGE15-FIX：异常时序互锁真实化 / 渲染日志补齐 / GAP 编号统一）
+- 变更类型：修正（不改 Stage 13/14 归档成果、不改 `main`、不重写 Geneva 与 Slider-Crank 运动学；所有改动留在 `experiments/MechanicalMultiMechanismPhysics01/`）
+- 涉及条目：实验资产 `MECH-MULTI-PHYS-001`；关联 `MECH-MULTI-001`（Stage13）、`MECH-PHYS-001`（Stage14）
+- 知识来源：本阶段实测（Node/浏览器/确定性/异常场景四套矩阵）；`logs/render_ffmpeg.log` 为本机 ffmpeg 9.1（libavcodec 63.24.100）真实执行输出
+- 变更内容：
+  - **互锁真实化**：新增 `src/coordination/mechanism_scheduler.js`（两个机构时钟＋三条规则 R1 无 index permit 不得进运动段／R2 已开始的运动段必须走完／R3 只有 Geneva 不动时送料才可推进）与 `src/adapters/feeder_clock_bridge.js`（只替换时间基，不碰 Stage 14 桥）；`geneva_kinematic_bridge.js` 从 `setDelay(n)` 语义改为 `clockAt(f)` 注入；`runtime` 增加 `requestFeed()`（返回 `deferred/resolved_frame`）、`clockLag()`、逐帧 `clock_frames/delay_frames/schedule`；`process_state_machine` 新增前瞻拒绝码 `FEEDER_ADVANCING`。
+  - **修正前的缺陷**（已如实记录在 `README.md` 排错 9–12 与 `GAP-091`）：`permits.feed` 运行时不控制运动；`feed_during_index`（offset 55）出现 29 帧"分度中送料推进"重叠，只记违规不拦截；`setDelay` 在角度停止后失效，形成"走一帧停一帧"的爬行。
+  - **三类异常场景 + 1 个额外证据场景**（`src/scenarios/abnormal_defs.js` + `run_abnormal.js` → `validation/abnormal_scenarios.json`，144 行/场景逐帧审计）：A `feed_during_index` offset55 → 0 重叠、0 违规、分度推迟 29 帧（`index_starts=[30,88]`）、`delivered=0`、`BLOCKED_NO_WORKPIECE@88`；B `index_while_feeder_not_retracted` offset16 → 分度推迟 10 帧、推头 face 0.2679→0.3068 单调退回、`DELIVERED@127`；C `feed_request_during_index` → 两次请求 `deferred/GENEVA_INDEXING`、`resolved_frame=74`；D `feed_gate_hold` offset40 → 推头在行程起点保持 9 帧（面位恒 0.367492，Δ≤1e-9），`impact:STROKE_START`，`mid_stroke_holds=0`。四场景 61 项断言全过。
+  - **测试**：Node **42/42（483 断言）**（新增 F7 互锁调度 9 项）、浏览器 **20/20**（新增 B6 两项在浏览器复现互锁）、确定性 **9/9**（新增 `scheduler_state_survives_snapshot`、`nominal_matches_prefix_baseline`）、场景矩阵 6/6、异常矩阵 4/4。
+  - **确定性关键结论**：nominal 144 帧哈希与修正前（`3c881ce`）逐位相同（基线由脚本从 git 产物逐字导出，非手抄），因此互锁修正没有改变名义运动。
+  - **渲染日志修复**：`logs/render_ffmpeg.log` 原为 0 字节；新增 `tests/encode_video.mjs` 真实执行编码并采集 stdout/stderr/退出码/耗时/大小/SHA256/ffprobe，写 `logs/render_ffmpeg.log` + `validation/render_encode.json`。参数搜索（4 preset × 8 crf）确认 `-c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 24`（不带 `+faststart`）重编码得到 **与入库 MP4 逐字节相同**（322997 B，sha256 `475daee7…2214`），故样片无需重渲，`git` 中该文件未被修改。
+  - **GAP 编号统一**：源码/清单里的 `GAP-1511` 统一为 `GAP-087`，`GAP-1508` 统一为 `GAP-086`；`GAPS.md` 重写 GAP-091（互锁已实现，剩余为"不可中途抢占 + 无硬件对照"），新增 GAP-097（导出表长度限制相位）、GAP-098（延后无相位恢复/节拍补偿）。
+  - 文档同步：`STAGE15_REPORT.md`（新增 3.4 / 5.1 / 第 10 节）、`README.md`、`knowledge/` 5 份（架构、工艺协调、多体接触、状态校验、确定性边界）。
+- 验证方式：`npm test`、`npm run test:browser`、`npm run test:determinism`、`npm run test:scenarios`、`npm run test:abnormal`、`npm run encode:video`、`npm run render:manifest`；`sha256sum` 比对 MP4；`git status` 确认 `renders/physics_multi_6s.mp4` 未变更。
+- 适用技术版本：Node v22.23.2；Rapier 0.21.0；ffmpeg 9.1（libavcodec 63.24.100 / libavformat 63.16.100）；HeadlessChrome（swiftshader）。
+- 实际项目验证：否（教学级；互锁为软件时钟保持，非硬件安全回路）。
+- 分支：`learning/mechanical-multi-mechanism-physics-01`；修正前 HEAD `3c881cedff64fe12cb5f7b6b48c33eb6cedb6642`。
+- 最终提交 SHA：见本条目回填行（`STAGE15_REPORT.md` 头部同步）。
+
+---
+
 ## 2026-12-15（MechanicalMultiMechanismPhysics01 · 第十五阶段：多机构协同与真实物理交互场景）
 - 变更类型：新增（多机构 × 物理整合运行时 / 工艺协调层 / 空间校验层 / 统一场景 / 6 场景矩阵 / Node+浏览器测试 / 6 秒验证样片 / 知识文档 5 份；只读复用 Stage 11/13/14，不改其源码、公式、配置与归档产物）
 - 涉及条目：实验资产 `MECH-MULTI-PHYS-001`；关联 `MECH-MULTI-001`（Stage13）、`MECH-PHYS-001`（Stage14）、`MECH-GENEVA`、送料曲柄滑块；不升级既有领域条目状态

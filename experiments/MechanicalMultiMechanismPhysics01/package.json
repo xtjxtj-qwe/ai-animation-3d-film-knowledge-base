@@ -11,10 +11,12 @@
     "test:browser": "node tests/run_browser_qa.mjs",
     "test:determinism": "node validation/run_determinism.js",
     "test:scenarios": "node src/scenarios/run_scenarios.js",
+    "test:abnormal": "node src/scenarios/run_abnormal.js",
     "capture:keyframes": "node tests/capture_scene.mjs --mode=keyframes",
     "capture:video": "node tests/capture_scene.mjs --mode=video --view=clip",
+    "encode:video": "node tests/encode_video.mjs",
     "render:manifest": "node tests/write_render_manifest.mjs",
-    "test:all": "node src/scenarios/run_scenarios.js && node validation/run_determinism.js && node tests/run_node_tests.js && node tests/run_browser_qa.mjs"
+    "test:all": "node src/scenarios/run_scenarios.js && node src/scenarios/run_abnormal.js && node validation/run_determinism.js && node tests/run_node_tests.js && node tests/run_browser_qa.mjs"
   },
   "keywords": [
     "rapier",

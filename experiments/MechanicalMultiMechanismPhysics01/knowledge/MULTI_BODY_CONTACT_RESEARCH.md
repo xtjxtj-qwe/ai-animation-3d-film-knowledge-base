@@ -76,11 +76,21 @@ f45 的几何 gap 是 **−0.054 mm**（轻微重叠，穿透在 1.5 mm 报告�
 2. **推头型面是盒体**：真实推头的倒角、毛刺、配合间隙未建模（沿用 GAP-078）。
 3. **导轨是单侧为主**：`rail_high` 全长、`rail_low` 只到 x=0.232，因为 Stage 13 滑枕包络（y ∈ [−0.036, 0.006]）会占据下半通道；这是复用约束下的取舍，已登记 GAP-088。
 4. **工件不会被"传送"**：`tests/run_node_tests.js` 的架构守卫会扫描源码，确认没有任何 `setTranslation/setNextKinematicTranslation` 作用在动态工件上。
+5. **互锁保持期间不产生接触**：STAGE15-FIX 的时钟保持在推头行程起点执行，前缘面位逐帧恒为 0.367492（Δ ≤ 1e-9），因此不会向工件输出速度，也不会被接触分类器记成 `DESIGN_CONTACT`。反过来也说明：**保持不能用来"顶住"工件**，物理上等价于停机而不是夹紧。
+
+## 7.1 STAGE15-FIX 增加的接触观察
+
+| 观察 | 场景 | 结论 |
+|------|------|------|
+| 分度被推迟期间，工件状态是否被改变 | A（offset 55） | 未被改变：推迟只发生在轮侧，工件仍由 Rapier 积分，第一周期开始前已在接收区 |
+| 送料在起点保持 9 帧期间是否产生接触 | D（offset 40） | 没有：面位恒定，工件位置零变化 |
+| 互锁是否引入非预期碰撞 | A/B/C/D | 四场景 `worst_status` 均为 SAFE（悲观聚合：全程无 UNSAFE 配对），护栏穿透 0 mm |
 
 ## 8. 复现
 
 ```bash
 node src/scenarios/run_scenarios.js     # 6 场景，写 scenario_results / nominal_trace / process_cycles
+node src/scenarios/run_abnormal.js      # 4 个异常时序场景，写 abnormal_scenarios.json
 node tests/run_node_tests.js            # 接触/工艺/空间/确定性断言
 node validation/run_determinism.js      # 逐帧哈希一致性
 ```

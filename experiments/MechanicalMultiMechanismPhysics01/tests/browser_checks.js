@@ -107,6 +107,32 @@ window.__browserQA = async function (expected) {
     return { hash: h1 };
   });
 
+  // Browser-side interlock evidence: a SECOND runtime in the same page, abnormal feeder phase.
+  try {
+    const abn = await S.runScenario({ feeder_offset_override: 55 });
+    results.push({
+      group: 'B6-interlock',
+      name: 'abnormal feeder phase is deferred to a legal window in the browser build too',
+      ok: abn.overlap_frames === 0 && abn.violations.length === 0 && abn.mid_stroke_holds === 0 &&
+        abn.deferrals.length >= 1 && abn.delay_frames >= 10,
+      detail: abn
+    });
+  } catch (e) {
+    results.push({ group: 'B6-interlock', name: 'abnormal feeder phase is deferred to a legal window in the browser build too', ok: false, error: String(e) });
+  }
+  try {
+    const held = await S.runScenario({ feeder_offset_override: 40 });
+    results.push({
+      group: 'B6-interlock',
+      name: 'feeder stroke is held at the stroke start while the wheel indexes (browser)',
+      ok: held.feed_holds.length >= 1 && held.feed_holds[0].impact === 'STROKE_START' &&
+        held.overlap_frames === 0 && held.delivered >= 1,
+      detail: held
+    });
+  } catch (e) {
+    results.push({ group: 'B6-interlock', name: 'feeder stroke is held at the stroke start while the wheel indexes (browser)', ok: false, error: String(e) });
+  }
+
   check('B4-process', 'cycle verdicts are DELIVERED then BLOCKED_NO_WORKPIECE', () => {
     S.seekFrame(143);
     const cyc = runtime.fsm.cycles.map(c => c.verdict);
@@ -115,9 +141,12 @@ window.__browserQA = async function (expected) {
     return { cycles: runtime.fsm.cycles.map(c => ({ i: c.index, v: c.verdict, f: c.verdict_frame })) };
   });
 
-  check('B4-process', 'no interlock violation and no index delay in the nominal run', () => {
+  check('B4-process', 'no interlock violation and no clock hold in the nominal run', () => {
     eq(runtime.fsm.violations.map(v => v.code), [], 'violations');
-    eq(runtime.genevaBridge.delayFrames, 0, 'delay');
+    const lag = runtime.clockLag();
+    eq(lag, { geneva: 0, feed: 0 }, 'clock lag');
+    eq(runtime.scheduler.summary().mid_stroke_holds, 0, 'mid-stroke holds');
+    return lag;
   });
 
   check('B4-process', 'validation verdict was SAFE on every frame', () => {

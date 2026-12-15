@@ -1,6 +1,6 @@
 {
   "stage": 15,
-  "generated_at": "2026-12-15T05:37:58.003Z",
+  "generated_at": "2026-12-15T06:28:13.698Z",
   "engine": "rapier3d-compat@0.21.0",
   "timing": {
     "output_fps": 24,
@@ -353,6 +353,18 @@
               "reason": "PUSHER_ADVANCING"
             }
           ]
+        },
+        "schedule": {
+          "geneva_clock": 143,
+          "feed_clock": 143,
+          "geneva_holds": [],
+          "feed_holds": [],
+          "deferrals": [],
+          "requests": [],
+          "frames_geneva_held": 0,
+          "frames_feed_held": 0,
+          "mid_stroke_holds": 0,
+          "unresolved_requests": 0
         },
         "hashes": [
           "92e8e5f0",
@@ -996,6 +1008,18 @@
               "reason": "PUSHER_ADVANCING"
             }
           ]
+        },
+        "schedule": {
+          "geneva_clock": 143,
+          "feed_clock": 143,
+          "geneva_holds": [],
+          "feed_holds": [],
+          "deferrals": [],
+          "requests": [],
+          "frames_geneva_held": 0,
+          "frames_feed_held": 0,
+          "mid_stroke_holds": 0,
+          "unresolved_requests": 0
         },
         "hashes": [
           "321be659",
@@ -1776,6 +1800,18 @@
             }
           ]
         },
+        "schedule": {
+          "geneva_clock": 143,
+          "feed_clock": 143,
+          "geneva_holds": [],
+          "feed_holds": [],
+          "deferrals": [],
+          "requests": [],
+          "frames_geneva_held": 0,
+          "frames_feed_held": 0,
+          "mid_stroke_holds": 0,
+          "unresolved_requests": 0
+        },
         "hashes": [
           "80ad0785",
           "b6cdbb95",
@@ -2387,6 +2423,18 @@
             }
           ]
         },
+        "schedule": {
+          "geneva_clock": 48,
+          "feed_clock": 48,
+          "geneva_holds": [],
+          "feed_holds": [],
+          "deferrals": [],
+          "requests": [],
+          "frames_geneva_held": 0,
+          "frames_feed_held": 0,
+          "mid_stroke_holds": 0,
+          "unresolved_requests": 0
+        },
         "hashes": [
           "a34db152",
           "61f0d96f",
@@ -2606,7 +2654,7 @@
     },
     {
       "scenario": "feed_during_index",
-      "description": "fault injection: feeder phase shifted so the push stroke runs during indexing",
+      "description": "fault injection: feeder phase shifted so the push stroke would run during indexing (index deferred by the interlock)",
       "probe": false,
       "frames_simulated": 144,
       "overrides": {
@@ -2810,11 +2858,11 @@
           "start_angle_deg": 0,
           "end_angle_deg": -180,
           "index_starts": [
-            1,
+            30,
             88
           ],
           "delay_frames": 29,
-          "moving_frames": 48
+          "moving_frames": 28
         },
         "validation": {
           "worst_status": "SAFE",
@@ -2833,7 +2881,7 @@
           "cycles": [
             {
               "index": 0,
-              "start_frame": 36,
+              "start_frame": 45,
               "zone_at_start": true,
               "empty_stroke": true,
               "contact_seen": true,
@@ -2851,27 +2899,16 @@
             }
           ],
           "delivered_count": 0,
-          "violations": [
-            {
-              "code": "FEED_ADVANCE_DURING_INDEX",
-              "first_frame": 6,
-              "last_frame": 18,
-              "count": 13,
-              "detail": {
-                "face": 0.3159881269931793,
-                "lane_entry_x": 0.32
-              }
-            }
-          ],
+          "violations": [],
           "transitions": [
             {
-              "frame": 1,
+              "frame": 30,
               "from": "BOOT",
               "to": "INDEXING",
               "reason": "GENEVA_MOVING"
             },
             {
-              "frame": 36,
+              "frame": 45,
               "from": "INDEXING",
               "to": "DWELL_READY",
               "reason": "GENEVA_AT_REST"
@@ -2932,94 +2969,118 @@
             }
           ]
         },
+        "schedule": {
+          "geneva_clock": 114,
+          "feed_clock": 143,
+          "geneva_holds": [],
+          "feed_holds": [],
+          "deferrals": [
+            {
+              "from_frame": 1,
+              "last_frame": 29,
+              "frames": 29,
+              "reason": "FEEDER_ADVANCING+FEEDER_NOT_CLEAR",
+              "reasons": [
+                "FEEDER_ADVANCING",
+                "FEEDER_NOT_CLEAR"
+              ],
+              "impact": null
+            }
+          ],
+          "requests": [],
+          "frames_geneva_held": 29,
+          "frames_feed_held": 0,
+          "mid_stroke_holds": 0,
+          "unresolved_requests": 0
+        },
         "hashes": [
           "62ee8d31",
-          "a0859581",
-          "5a9dbb3c",
-          "0e8d98f4",
-          "72543307",
-          "a2df126c",
-          "4fd6f806",
-          "6d5e9673",
-          "7a6494f9",
-          "ef7b5538",
-          "aaf7f7a8",
-          "45c06279",
-          "e496c0d2",
-          "5f9f69e6",
-          "a1505fd2",
-          "042be00b",
-          "0ff0f00f",
-          "42369a93",
-          "b44d8a64",
-          "fc20947b",
-          "cab341ff",
-          "228d4d00",
-          "a6df9943",
-          "cbd05ac5",
-          "57f5aa2b",
-          "74e94d7c",
-          "55692856",
-          "cf8153ed",
-          "dfd63634",
-          "6866d0ac",
-          "a652e628",
-          "0320eec6",
-          "941b8695",
-          "d8248437",
-          "8dc50a6f",
-          "59f21a8d",
-          "cac89ddb",
-          "55184855",
-          "2fb48d09",
-          "52037d94",
-          "bbbb4045",
-          "4144d526",
-          "968ecc6d",
-          "6e23137e",
-          "1cef4762",
-          "00c5ff32",
-          "767c5de3",
-          "43d0b88b",
-          "db25dff8",
-          "00545986",
-          "08a38a96",
-          "44ec5549",
-          "4fd3db6c",
-          "9d373140",
-          "d871cdcd",
-          "c7655a73",
-          "451ff3d1",
-          "00b5f449",
-          "edbd6f31",
-          "7073f4ce",
-          "0464df7d",
-          "1c073c4a",
-          "3c36a141",
-          "59d056c4",
-          "cbfb7a54",
-          "631788b7",
-          "974a9794",
-          "125d41fa",
-          "2f7d18e6",
-          "fb7e9de9",
-          "225643e1",
-          "ab6ddc07",
-          "47dd39b2",
-          "2aa67d2a",
-          "e44d1199",
-          "0f215e84",
-          "bb1ab4c3",
-          "5c464987",
-          "dda59962",
-          "49469aef",
-          "dd2d5b7d",
-          "16df8982",
-          "0fa4137b",
-          "2026f525",
-          "2c95d6f2",
-          "4a237969",
-          "3e7133ad",
+          "43024ee6",
+          "08a478e1",
+          "34b60f6e",
+          "3471308e",
+          "4b6324de",
+          "cd87a2ff",
+          "769d17bc",
+          "26bce736",
+          "62c9944e",
+          "a87589cf",
+          "3df58e02",
+          "d04d7813",
+          "711c8e9d",
+          "004b4319",
+          "97a7eff2",
+          "c6d281b2",
+          "51159de6",
+          "d602a899",
+          "1817be15",
+          "f987abbc",
+          "9bbbc881",
+          "d5f6a21c",
+          "986ea33a",
+          "d07716aa",
+          "29a1eac5",
+          "5e845ca7",
+          "e2d63c94",
+          "137341dd",
+          "243b9002",
+          "dcd079c4",
+          "6b303ec1",
+          "0dc98d60",
+          "22db0fa5",
+          "bb38dc9b",
+          "64f079f2",
+          "7ab78496",
+          "20a0cdd1",
+          "58c6ebdb",
+          "ec4854b8",
+          "7c8d66e3",
+          "f50b86ec",
+          "3c6e3964",
+          "75a0d5bb",
+          "2b833a58",
+          "d99df1f5",
+          "079399cc",
+          "ce9a1010",
+          "3bb75c55",
+          "8b2584ef",
+          "2826cbdf",
+          "82289080",
+          "ffb791e1",
+          "b3a4bbb9",
+          "2b3eb518",
+          "798f2c76",
+          "2830dc70",
+          "b60e99ac",
+          "1bbe3a90",
+          "df94a393",
+          "0a42f980",
+          "ae1e8fe3",
+          "81ac3608",
+          "d45a3a31",
+          "ca35aa65",
+          "cd4c11b6",
+          "94e904ad",
+          "f461f6d3",
+          "53b288df",
+          "4c87ad98",
+          "c8e71534",
+          "39bd5236",
+          "0ae7907d",
+          "59508069",
+          "1e48427c",
+          "a545d2f9",
+          "09a9f506",
+          "efea4b7c",
+          "6a7d3114",
+          "3df58586",
+          "e6ee583b",
+          "1905ecf3",
+          "d9aa6b5b",
+          "8b171702",
+          "2a9a0718",
+          "38de8f80",
+          "da0fd399",
           "74b287f7",
           "1a30ce84",
           "592009c5",
@@ -3125,9 +3186,9 @@
         {
           "frame": 10,
           "time_s": 0.416667,
-          "state": "INDEXING",
+          "state": "BOOT",
           "cycle": null,
-          "geneva_deg": -69.233,
+          "geneva_deg": 0,
           "pusher_face_x": 0.293456,
           "workpiece": {
             "x": 0.248482,
@@ -3142,14 +3203,14 @@
             "status": "SAFE"
           },
           "validation": "SAFE",
-          "hash": "aaf7f7a8"
+          "hash": "a87589cf"
         },
         {
           "frame": 20,
           "time_s": 0.833333,
-          "state": "INDEXING",
+          "state": "BOOT",
           "cycle": null,
-          "geneva_deg": -69.233,
+          "geneva_deg": 0,
           "pusher_face_x": 0.268275,
           "workpiece": {
             "x": 0.222602,
@@ -3164,14 +3225,14 @@
             "status": "SAFE"
           },
           "validation": "SAFE",
-          "hash": "cab341ff"
+          "hash": "f987abbc"
         },
         {
           "frame": 34,
           "time_s": 1.416667,
           "state": "INDEXING",
           "cycle": null,
-          "geneva_deg": -89.943,
+          "geneva_deg": -16.7779,
           "pusher_face_x": 0.331417,
           "workpiece": {
             "x": 0.222602,
@@ -3186,14 +3247,14 @@
             "status": "SAFE"
           },
           "validation": "SAFE",
-          "hash": "8dc50a6f"
+          "hash": "bb38dc9b"
         },
         {
           "frame": 38,
           "time_s": 1.583333,
-          "state": "DWELL_READY",
-          "cycle": 0,
-          "geneva_deg": -90,
+          "state": "INDEXING",
+          "cycle": null,
+          "geneva_deg": -69.233,
           "pusher_face_x": 0.349658,
           "workpiece": {
             "x": 0.222602,
@@ -3208,7 +3269,7 @@
             "status": "SAFE"
           },
           "validation": "SAFE",
-          "hash": "2fb48d09"
+          "hash": "58c6ebdb"
         },
         {
           "frame": 46,
@@ -3230,7 +3291,7 @@
             "status": "SAFE"
           },
           "validation": "SAFE",
-          "hash": "767c5de3"
+          "hash": "079399cc"
         },
         {
           "frame": 55,
@@ -3252,7 +3313,7 @@
             "status": "SAFE"
           },
           "validation": "SAFE",
-          "hash": "c7655a73"
+          "hash": "798f2c76"
         },
         {
           "frame": 59,
@@ -3274,7 +3335,7 @@
             "status": "SAFE"
           },
           "validation": "SAFE",
-          "hash": "7073f4ce"
+          "hash": "df94a393"
         },
         {
           "frame": 74,
@@ -3296,7 +3357,7 @@
             "status": "SAFE"
           },
           "validation": "SAFE",
-          "hash": "e44d1199"
+          "hash": "1e48427c"
         },
         {
           "frame": 104,
@@ -3481,6 +3542,31 @@
             }
           ],
           "transitions": []
+        },
+        "schedule": {
+          "geneva_clock": 0,
+          "feed_clock": 143,
+          "geneva_holds": [],
+          "feed_holds": [],
+          "deferrals": [
+            {
+              "from_frame": 1,
+              "last_frame": 143,
+              "frames": 143,
+              "reason": "WORKPIECE_STATE_UNKNOWN+FEEDER_ADVANCING+FEEDER_NOT_CLEAR",
+              "reasons": [
+                "WORKPIECE_STATE_UNKNOWN",
+                "FEEDER_ADVANCING",
+                "FEEDER_NOT_CLEAR"
+              ],
+              "impact": null
+            }
+          ],
+          "requests": [],
+          "frames_geneva_held": 143,
+          "frames_feed_held": 0,
+          "mid_stroke_holds": 0,
+          "unresolved_requests": 0
         },
         "hashes": [
           "92e8e5f0",

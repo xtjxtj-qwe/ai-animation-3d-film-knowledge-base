@@ -10,9 +10,11 @@
  *   backstop_impact      (probe, no cycle verdict) part coasts into the static end stop ->
  *                        measurable velocity change + penetration, and it must not reach the wheel
  *   feed_during_index    feeder time_map offset overridden so the push stroke lands inside the
- *                        index window -> FEED_ADVANCE_DURING_INDEX violation must be recorded
+ *                        index window -> the INDEX is deferred until the stroke is finished and the
+ *                        pusher is clear (Stage 15 FIX: no FEED_ADVANCE_DURING_INDEX record is
+ *                        produced any more, because the conflict is prevented, not logged)
  *   state_unknown        the workpiece observation channel is dropped -> index permit refused,
- *                        Geneva delayed, delivered_count stays 0 (UNKNOWN is never SAFE)
+ *                        Geneva clock held, delivered_count stays 0 (UNKNOWN is never SAFE)
  */
 'use strict';
 
@@ -44,7 +46,7 @@ module.exports = [
   },
   {
     id: 'feed_during_index',
-    description: 'fault injection: feeder phase shifted so the push stroke runs during indexing',
+    description: 'fault injection: feeder phase shifted so the push stroke would run during indexing (index deferred by the interlock)',
     probe: false,
     overrides: { feeder_offset_override: 55 }
   },
