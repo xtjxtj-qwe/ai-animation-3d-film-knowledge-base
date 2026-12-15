@@ -2452,4 +2452,5 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - 分支 `learning/architecture-foundation-04`，基线 `f643950`；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未变。
 - Stage 16 `412e078`、Stage 17 `4360717`、Stage 18 `7a80633` / `f643950` 未修改；所有新文件限于 Stage19 实验目录与总览文档。
 - 代码与证据提交 `eeffa76d00105887c6b5d469dd7318ab6f0cc381`（72 文件，5648 行新增；源码 / 测试 / 知识文档 / 验证 JSON / 渲染 / 日志 / 总览文档）。
-- STAGE19-FIX 修正提交：`810faa208bb386a79c6b5e0edb8d62a2f677bba8`（46 文件；FIX-01～07，全量重验与重渲）；其后 SHA 回填提交为本分支 HEAD（`main` 与 Stage16～18 不动）。
+- STAGE19-FIX 修正提交：`810faa208bb386a79c6b5e0edb8d62a2f677bba8`（46 文件；FIX-01～07，全量重验与重渲）；SHA 回填提交 `8cc7336ec9864eb2c3f0cfeabeeeba9aec98d6ef`。
+- STAGE19-FINAL-FIX 修正提交：`990089f8ca2f634c754fb5d3a93ed21379cb9b36`（23 文件；FIX-08～10，全量 hash 覆盖、性能数据一致性、日志口径；`main` 与 Stage16～18 不动）；其后 SHA 回填提交为本分支 HEAD。

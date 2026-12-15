@@ -28,6 +28,7 @@
 - 验证方式：模型确定性复算、哈希篡改负向、浏览器实测、渲染清单正/负向、同源最终运行日志
 - 适用技术版本：Three.js InstancedMesh / WebGL2（HeadlessChrome/158）；Blender 4.x 基线未变
 - 实际项目验证：是（`experiments/ArchitectureFoundation04/`）
+- 提交 SHA：修正提交 `990089f8ca2f634c754fb5d3a93ed21379cb9b36`；SHA 回填提交以本分支 HEAD 为准
 - 状态：开发完成 / 待正式审核；真实性等级 GEOMETRY/STRUCTURE/KINEMATICS_VALIDATED，不升 PHYSICS/ENGINEERING；GAP-114～122 全 OPEN
 
 ---

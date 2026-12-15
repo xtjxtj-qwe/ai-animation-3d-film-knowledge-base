@@ -200,6 +200,6 @@ node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 
 **STAGE19-FINAL-FIX（本轮）**
 
-- 修正提交：待回填。
-- SHA 回填提交 / 分支 HEAD：待回填。
+- 修正提交：`990089f8ca2f634c754fb5d3a93ed21379cb9b36`（23 文件；FIX-08～10，hash 覆盖 / 性能数据 / 日志口径；1352 行新增 / 63 行删除）。
+- SHA 回填提交 / 分支 HEAD：以本分支 HEAD 为准（该提交只回填 SHA，不改模型、测试与渲染产物）。
 - 分支 HEAD 完整值同时记录在交付回复中。
