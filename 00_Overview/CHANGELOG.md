@@ -29,7 +29,7 @@
   - **数值变化**：hash `0fb2179d`→`3ddaa824`、hash_full `64175b9d`→`990955ee`；检查 25→26、Node 40→50、浏览器 14→20；构件/关系 1731/2092 不变。8 s 样片、关键帧、视图、渲染清单按新模型全部重生成。
 - 验证方式：Node 50/50、结构检查 26/26、浏览器 20/20（含门方向正负向与外开对照）、渲染清单与负向、8 s 样片 ffprobe + SHA256、归档保护 `protected_violations=0`
 - 适用技术版本：Three.js r160 / Node（沿用 Stage 18 基线，无新增依赖）
-- 实际项目验证：是（`experiments/ArchitectureFoundation03/`，分支 `learning/architecture-foundation-03`）
+- 实际项目验证：是（`experiments/ArchitectureFoundation03/`，分支 `learning/architecture-foundation-03`）；修正提交 `7d981448293c657a57d9683976448770600bde06`
 - 真实性等级：不变（GEOMETRY / KINEMATICS / STRUCTURE 部分），**未提升** PHYSICS / ENGINEERING_VALIDATED；GAP-118~122 全部保持 OPEN
 
 ---

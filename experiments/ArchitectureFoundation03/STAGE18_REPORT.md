@@ -406,6 +406,7 @@ ARCH-10/11/12 三模块已具备知识文档、参数配置、可执行生成器
 | 基线（Stage 17 审核通过） | `4360717f89bd3f78b53d1cd1997e74a35774dfa0` |
 | 代码与证据提交 | `332596f`（源码 / 测试 / 工具 / 验证 JSON / 渲染 / 日志 / .gitignore） |
 | 文档提交 | `0f271abcb5f8c80b1ab82f0766f1859bd475ddff`（三份知识文档 + 跨模块复用 + README + 本报告 + 总览更新；STAGE18-FIX 前远程实际文档提交，原误记为 `4475632`） |
+| STAGE18-FIX 修正提交 | `7d981448293c657a57d9683976448770600bde06`（源码 / 测试 / DW10 / 文档 / 重渲 / 日志；本报告 SHA 回填为紧随其后的一个小提交） |
 | `main`（未修改） | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` |
 
-远程分支 `learning/architecture-foundation-03` 已推送，HEAD 与上表一致；本轮结束时 `git status` 仅剩两个用户自有未跟踪文件 `开始第九阶段任务.miora`、`第八阶段任务书.miora`（未提交、未删除）。
+远程分支 `learning/architecture-foundation-03` 已推送；本轮结束时 `git status` 仅剩两个用户自有未跟踪文件 `开始第九阶段任务.miora`、`第八阶段任务书.miora`（未提交、未删除）。
