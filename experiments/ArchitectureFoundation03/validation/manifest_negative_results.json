@@ -1,0 +1,52 @@
+{
+  "generated_by": "tests/manifest_negative.mjs",
+  "model_expected": {
+    "hash": "0fb2179d",
+    "components": 1731,
+    "relations": 2092
+  },
+  "cases": [
+    {
+      "id": "M1-NULL-MODEL",
+      "desc": "model 整体置空",
+      "exit": 1,
+      "verdict": "detected",
+      "errors": [
+        "关键帧清单缺少 model 元数据"
+      ]
+    },
+    {
+      "id": "M2-ZERO-COUNTS",
+      "desc": "components/relations 置 0",
+      "exit": 1,
+      "verdict": "detected",
+      "errors": [
+        "model.components 非法：0",
+        "model.relations 非法：0",
+        "model.components 0 ≠ model_checks 1731",
+        "model.relations 0 ≠ model_checks 2092",
+        "关键帧清单里的浏览器校验未通过"
+      ]
+    },
+    {
+      "id": "M3-HASH-MISMATCH",
+      "desc": "hash 与 model_checks 不一致",
+      "exit": 1,
+      "verdict": "detected",
+      "errors": [
+        "model.hash 00000000 ≠ model_checks 0fb2179d"
+      ]
+    },
+    {
+      "id": "M4-COUNT-MISMATCH",
+      "desc": "构件数与 model_checks 不一致",
+      "exit": 1,
+      "verdict": "detected",
+      "errors": [
+        "model.components 1730 ≠ model_checks 1731"
+      ]
+    }
+  ],
+  "positive_exit": 0,
+  "ok": true
+}

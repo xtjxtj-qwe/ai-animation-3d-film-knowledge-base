@@ -64,3 +64,16 @@ experiments/ArchitectureFoundation02/tests/_qa_shots/
 # 渲染清单负向测试派生的坏清单（可重跑 manifest_negative.mjs 复现，结果 JSON 入库）
 experiments/ArchitectureFoundation02/validation/_negative/
 
+
+# 第十八阶段建筑实验：运行日志属于验收证据，必须入库（含失败记录与排障过程）
+!experiments/ArchitectureFoundation03/logs/*.log
+# 浏览器临时 profile 与 smoke 中转件不入库
+experiments/ArchitectureFoundation03/logs/.chrome-cdp-profile/
+experiments/ArchitectureFoundation03/logs/.chrome-smoke/
+experiments/ArchitectureFoundation03/logs/smoke.stdout.txt
+# 逐帧 PNG（240 帧约 60 MB，可由 capture_scene.mjs --frames 重跑；交付物是关键帧 + MP4 + 清单）
+experiments/ArchitectureFoundation03/renders/frames/
+# QA 过程截图（可重跑，最终视图在 renders/views）
+experiments/ArchitectureFoundation03/tests/_qa_shots/
+# 渲染清单负向测试派生的坏清单（可重跑 manifest_negative.mjs 复现，结果 JSON 入库）
+experiments/ArchitectureFoundation03/validation/_negative/

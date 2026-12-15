@@ -1,0 +1,250 @@
+{
+  "generated_by": "src/validation/checks.js",
+  "model": {
+    "name": "STAGE18-ENVELOPE-MATERIALS-INTERIOR",
+    "revision": "A1-R0",
+    "hash": "0fb2179d",
+    "hash_full": "64175b9d",
+    "components": 1731,
+    "relations": 2092,
+    "base": {
+      "hash": "7621a315",
+      "components": 1348,
+      "relations": 1952
+    },
+    "replaced_base_walls": [
+      "WAL-ENV-S1-S",
+      "WAL-ENV-S2-S",
+      "WAL-ENV-S2-N",
+      "WAL-ENV-S3-S",
+      "WAL-ENV-S3-N",
+      "WAL-ENV-S4-N",
+      "WAL-ENV-S5-N"
+    ]
+  },
+  "summary": {
+    "total": 25,
+    "passed": 25,
+    "failed": 0,
+    "byGroup": {
+      "DW": {
+        "total": 9,
+        "passed": 9,
+        "failed": 0
+      },
+      "M": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "IN": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    "ok": true
+  },
+  "checks": [
+    {
+      "id": "DW1",
+      "group": "DW",
+      "name": "洞口与墙体位置一致：洞口范围内无墙段，且洞口厚度 = 墙厚",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "DW2",
+      "group": "DW",
+      "name": "墙面平铺完整：同层墙段互不重叠，墙段 + 洞口面积 = 墙面面积",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "DW3",
+      "group": "DW",
+      "name": "门窗框与洞口尺寸对应（框外轮廓 = 洞口内轮廓，框不越界）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "DW4",
+      "group": "DW",
+      "name": "门扇/窗扇开启净空：采样扫掠不与相邻墙体、柱、家具相交",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "DW5",
+      "group": "DW",
+      "name": "窗扇运动学：轴/枢轴/方向与开启方式一致，且真实位移 > 0",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "DW6",
+      "group": "DW",
+      "name": "幕墙分格：面板互不重叠，缝宽 = 立柱/横梁尺寸 + 2×胶缝（无无故间隙/重叠）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "DW7",
+      "group": "DW",
+      "name": "幕墙定位关系：立柱/横梁/面板互不重叠，每块面板四周被框围合且胶缝一致",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "DW8",
+      "group": "DW",
+      "name": "幕墙与主体结构连接：每根立柱经连接件与楼板边真实面接触（面积达标）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "DW9",
+      "group": "DW",
+      "name": "立柱竖向连续：同列立柱共线，层间缺口由连接件桥接（双面接触）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "M1",
+      "group": "M",
+      "name": "材质 ID 与构件类型对应：每个构件 1 个材质，且材质存在于库中",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "M2",
+      "group": "M",
+      "name": "材质参数合法：roughness/metalness/opacity/transmission/normal_scale/ior 均在区间内",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "M3",
+      "group": "M",
+      "name": "材料层构造：层厚之和 = 声明总厚，层间连续无重叠，沿声明方向排列",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "M4",
+      "group": "M",
+      "name": "改材质参数不改变几何哈希（几何与材质分离）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "M5",
+      "group": "M",
+      "name": "改几何不破坏材质绑定：绑定只由构件类型决定（逐类型一致），与实例尺寸无关",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "M6",
+      "group": "M",
+      "name": "玻璃与不透明材质在参数上可区分（opacity + transmission 差异达标）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "M7",
+      "group": "M",
+      "name": "材质不能只靠颜色区分：不同类别材质至少有一个非颜色通道差异",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "M8",
+      "group": "M",
+      "name": "分层剖切可见：剖切平面穿过样板时得到与声明一致的层序列与层厚",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "IN1",
+      "group": "IN",
+      "name": "房间边界闭合：四条边被隔墙覆盖，缺口只出现在声明门洞处",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "IN2",
+      "group": "IN",
+      "name": "房间净空与墙厚：净高 ≥ 2400，净空矩形 = 隔墙内表面围合",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "IN3",
+      "group": "IN",
+      "name": "门洞通行关系：室内门洞在隔墙上，两侧分属不同空间，洞口尺寸达标",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "IN4",
+      "group": "IN",
+      "name": "吊顶与结构之间保留设备空腔：吊顶顶面低于板底，且不与梁体积相交",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "IN5",
+      "group": "IN",
+      "name": "地面构造层顺序：自下而上垫层→找平→面层，总厚 = 参数，层间无重叠",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "IN6",
+      "group": "IN",
+      "name": "家具不穿墙不悬空：底面落在完成面，XY 在房间内且不与隔墙/柱相交",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "IN7",
+      "group": "IN",
+      "name": "室内与外部坐标一致：室内构件 z 落在本层标高内，房间在建筑轮廓内",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "IN8",
+      "group": "IN",
+      "name": "剖切只读：剖切计算不修改模型（构件数/哈希不变），且能切到预期层",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    }
+  ]
+}

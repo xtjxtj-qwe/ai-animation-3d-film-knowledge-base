@@ -1,0 +1,30 @@
+==============================================================================
+time      : 2026-12-15T14:08:36.519Z  (local Tue Dec 15 2026 22:08:36 GMT+0800 (中国标准时间))
+host      : DESKTOP-LIUV0SU  win32 10.0.19045
+node      : v26.11.1
+cwd       : G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation03
+command   : node tests/run_browser_qa.mjs
+note      : Stage18 final browser regression
+------------------------------------------------------------------------------
+PASS B01 页面加载无控制台错误 / 无 init 异常 :: no page errors
+PASS B02 浏览器内模型身份与 Node 一致（hash / 构件 / 关系） :: 0fb2179d 1731/2092
+PASS B03 浏览器内 25 项校验全绿（与 Node 同源） :: 25/25
+PASS B04 Three.js 已加载且渲染器在画布上产出像素 :: THREE r160，中心 64×64 亮度和 1261659
+PASS B05 门扇真实旋转：seekFrame 前后世界四元数改变，且铰链侧不动 :: Δrot_y=1.571rad Δpos=0.59m
+PASS B06 上悬窗真实绕水平轴：rotation.x 改变且 rotation.y 不变 :: Δrot_x=0.785rad
+PASS B07 推拉窗沿轨道平移：位移方向沿 x，y/z 不变 :: Δx=0.520m（轨道方向）
+PASS B08 幕墙玻璃沿法向拆解：位移沿模型 +y（世界 -z），且立柱不动 :: Δz=-0.900m，立柱静止
+PASS B09 材料层样板真实分离（ASSEMBLY 三层间距随帧增大） :: 层距 0.119 → 0.379 m
+PASS B10 材质参数驱动外观：玻璃 opacity<1 且混凝土 opacity=1 :: glass glass_clear(0.18) vs concrete concrete(1)
+PASS B11 室内视图：相机进入房间范围内且启用剖切 :: camera 20.2,5.6,-2.7 剖切 x=16.68
+PASS B12 视图预设齐全且都能渲染（overview/facade/curtain/materials/interior/plan/section） :: overview:58KB facade:43KB curtain:154KB materials:46KB interior:29KB plan:44KB section:40KB
+PASS B13 帧号是纯函数：同一帧两次求值快照完全一致 :: 47 个构件位置完全一致
+PASS B14 全帧扫描 0–239 无异常，且至少 3 类构件发生真实位移 :: WIN-1-SASH-1-TΔ0.07m WIN-2-SASH-1-TΔ0.10m S3-R2-1Δ0.90m MAT-A-WALL-INSULΔ0.26m
+
+SUMMARY browser 14/14 PASS
+
+
+------------------------------------------------------------------------------
+exit_code : 0
+duration  : 16.8 s
+finished  : 2026-12-15T14:08:53.308Z

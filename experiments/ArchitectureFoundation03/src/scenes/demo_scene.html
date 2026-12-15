@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>ArchitectureFoundation03 · Stage 18 · Envelope / Materials / Interior</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b0f14;font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;}
+  #hud{position:fixed;left:14px;top:12px;color:#d7e3ee;font-size:12px;line-height:1.6;
+       background:rgba(10,14,20,.74);padding:9px 12px;border:1px solid #243040;border-radius:6px;
+       pointer-events:none;white-space:pre;}
+  #state{position:fixed;left:50%;bottom:26px;transform:translateX(-50%);color:#eaf3fb;font-size:18px;
+       letter-spacing:.1em;background:rgba(10,14,20,.72);padding:7px 18px;border:1px solid #2b3a4c;border-radius:4px;
+       pointer-events:none;white-space:nowrap;}
+  #sub{position:fixed;left:50%;bottom:8px;transform:translateX(-50%);color:#8ba0b4;font-size:11px;pointer-events:none;}
+  #labels{position:fixed;right:14px;top:12px;color:#b9cbdc;font-size:12px;line-height:1.7;text-align:right;
+       background:rgba(10,14,20,.7);padding:8px 12px;border:1px solid #243040;border-radius:6px;pointer-events:none;white-space:pre;}
+  #tag{position:fixed;right:14px;bottom:10px;color:#66768a;font-size:11px;pointer-events:none;}
+</style>
+</head>
+<body>
+<div id="hud">loading…</div>
+<div id="labels"></div>
+<div id="state"></div>
+<div id="sub"></div>
+<div id="tag">ArchitectureFoundation03 · Stage 18 · ARCH-10/11/12 · 教学级</div>
+
+<!-- 只读复用同一份 Three.js（与 Stage 11/13/15/16/17 相同，不新增 vendored 副本） -->
+<script src="../../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+
+<!-- 参数层：Stage 17（基底） + Stage 18（本阶段） -->
+<script src="../../../ArchitectureFoundation02/config/demo.js"></script>
+<script src="../../config/demo.js"></script>
+
+<!-- Stage 16 共享核心（只读复用） -->
+<script src="../../../ArchitectureFoundation01/src/core/units.js"></script>
+<script src="../../../ArchitectureFoundation01/src/core/grid.js"></script>
+<script src="../../../ArchitectureFoundation01/src/validation/geometry.js"></script>
+<script src="../../../ArchitectureFoundation01/src/validation/slab_support.js"></script>
+
+<!-- Stage 17 主体模型（作为 Stage 18 的基底，不复制它的建模代码） -->
+<script src="../../../ArchitectureFoundation02/src/core/model.js"></script>
+
+<!-- Stage 18：材料库 → 模型 → 校验 -->
+<script src="../materials/library.js"></script>
+<script src="../core/model.js"></script>
+<script src="../validation/checks.js"></script>
+
+<!-- 运行时 -->
+<script src="demo_scene.js"></script>
+</body>
+</html>
