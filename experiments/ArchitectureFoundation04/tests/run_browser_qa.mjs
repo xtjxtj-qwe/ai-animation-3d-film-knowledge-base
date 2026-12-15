@@ -39,10 +39,10 @@ try {
     return `${i.hash} ${i.components}/${i.relations}`;
   });
 
-  await test('B03', '浏览器内 32 项检查全绿', async () => {
+  await test('B03', '浏览器内 37 项结构检查全绿（FIX 后新增 5 项）', async () => {
     const i = await J('window.ARCH19.getInfo()');
-    assert(i.checks.total === 32 && i.checks.passed === 32, `${i.checks.passed}/${i.checks.total}`);
-    return '32/32';
+    assert(i.checks.total === 37 && i.checks.passed === 37, `${i.checks.passed}/${i.checks.total}`);
+    return '37/37';
   });
 
   await test('B04', '视图切换真实改变相机位置/投影', async () => {
@@ -193,6 +193,117 @@ try {
     const d = dist(a, b);
     assert(d > 2, `吊臂端点世界位移 ${d.toFixed(2)} m 过小`);
     return `${jib.id} 吊臂端点 Δ${d.toFixed(2)} m`;
+  });
+
+  /* ============ FIX-01~06 浏览器专项证据 ============ */
+  await s.evaluate("(window.ARCH19.setLayout('A'), window.ARCH19.setDistribution('A'), window.ARCH19.seekFrame(0))");
+
+  await test('B17', 'FIX-03 浏览器逐层施工：柱→主梁→次梁→板，跨层不倒置', async () => {
+    const v = await J(`(() => {
+      const m = window.ARCH19.getModel(), steps = m.construction.p3_steps;
+      const byId = m.byId;
+      const pick = (bk, st, rank) => { const s = steps.find(x => x.building === bk && x.storey === st && x.rank === rank); return s ? s.component_ids[0] : null; };
+      const bld = steps[0].building, f1 = Math.min(...steps.map(x => x.storey)), f2 = f1 + 1;
+      const ids = { c1: pick(bld,f1,1), b1: pick(bld,f1,2), s1: pick(bld,f1,3), p1: pick(bld,f1,4),
+                    c2: pick(bld,f2,1), b2: pick(bld,f2,2), p2: pick(bld,f2,4) };
+      const at = f => { window.ARCH19.seekFrame(f); const o = {}; for (const k of Object.keys(ids)) o[k] = ids[k] ? window.ARCH19.probe(ids[k]).visible : null; return o; };
+      const fs = r => steps.find(x=>x.building===bld&&x.storey===f1&&x.rank===r).frame_start;
+      return { bld, f1, f2, ids, a: at(fs(1)), b: at(fs(2)), c: at(fs(3)),
+        d: at(steps.find(x=>x.building===bld&&x.storey===f2&&x.rank===1).frame_start - 1) }; })()`);
+    assert(v.ids.c1 && v.ids.b1 && v.ids.s1 && v.ids.p1 && v.ids.c2, `步骤构件缺失 ${JSON.stringify(v.ids)}`);
+    assert(v.a.c1 === true && v.a.b1 === false && v.a.p1 === false, `柱步时梁/板已装 ${JSON.stringify(v.a)}`);
+    assert(v.b.b1 === true && v.b.s1 === false, `次梁早于主梁 ${JSON.stringify(v.b)}`);
+    assert(v.c.s1 === true && v.c.p1 === false, `板早于梁 ${JSON.stringify(v.c)}`);
+    assert(v.d.p1 === true && v.d.c2 === false, `上层柱早于下层完成 ${JSON.stringify(v.d)}`);
+    return `${v.bld} F${v.f1}: 柱→梁→板→F${v.f2}柱 顺序成立`;
+  });
+
+  await test('B18', 'FIX-03 时间轴前进/回退确定性重建', async () => {
+    const sig = await J(`(() => {
+      const cap = () => { const m = window.ARCH19.getModel();
+        return m.components.filter(c => c.attrs.install_step).map(c => c.id + ':' + (window.ARCH19.probe(c.id).visible ? 1 : 0)).join('|'); };
+      window.ARCH19.seekFrame(96); const a = cap();
+      window.ARCH19.seekFrame(160); window.ARCH19.seekFrame(96); const b = cap();
+      window.ARCH19.seekFrame(239); const c = cap();
+      window.ARCH19.seekFrame(0); window.ARCH19.seekFrame(239); const d = cap();
+      return { sameMid: a === b, sameEnd: c === d, midLen: a.length, endLen: c.length }; })()`);
+    assert(sig.sameMid && sig.sameEnd, `回退重建不一致 ${JSON.stringify(sig)}`);
+    return '96/239 双向重放一致';
+  });
+
+  await test('B19', 'FIX-04 坡道为真实倾斜三角网格', async () => {
+    const r = await J('window.ARCH19.probeRamp()');
+    assert(r && r.geometry === 'BufferGeometry', `渲染几何 ${r && r.geometry}`);
+    assert(r.vertices === 4 && r.triangles === 2, `顶点/三角形 ${r.vertices}/${r.triangles}`);
+    assert(Math.abs(r.rise_mm - 600) < 1 && Math.abs(r.run_mm - 7200) < 1 && Math.abs(r.width_mm - 3000) < 1,
+      `参数不一致 ${JSON.stringify(r)}`);
+    assert(Math.abs(r.end[2] - r.start[2] - 600) < 1, `起终点高差 ${r.end[2] - r.start[2]}`);
+    return `${r.geometry} ${r.vertices}v/${r.triangles}t 高差 ${r.end[2]-r.start[2]}mm 坡比 1:${(r.run_mm/r.rise_mm).toFixed(1)}`;
+  });
+
+  await test('B20', 'FIX-05 InstancedMesh 真实分组与实例ID映射', async () => {
+    const v = await J(`(() => { const p = window.ARCH19.probeInstancing();
+      const ids = p.groups.flatMap(g => g.instanceIds);
+      const modelIds = window.ARCH19.getModel().components.filter(c => c.type === 'urban_building').map(c => c.id);
+      return { groups: p.groups, total: p.totalInstances, mapped: ids.every(x => modelIds.indexOf(x) >= 0),
+        modelCount: modelIds.length }; })()`);
+    assert(v.groups.length >= 2, `实例组仅 ${v.groups.length}`);
+    assert(v.groups.every(g => g.type === 'InstancedMesh' && g.totalMapped === g.instances), `非实例化组 ${JSON.stringify(v.groups)}`);
+    assert(v.total === v.modelCount && v.mapped, `实例映射 ${v.total}/${v.modelCount} mapped=${v.mapped}`);
+    return `${v.groups.length} 组 / ${v.total} 实例，ID 全映射`;
+  });
+
+  await test('B21', 'FIX-05 三档 LOD 切换不跳位、身份不变', async () => {
+    const v = await J(`(() => { const m = window.ARCH19.getModel();
+      const col = m.components.find(c => c.type === 'column');
+      window.ARCH19.seekFrame(239);
+      const pos0 = window.ARCH19.probe(col.id).position, h0 = window.ARCH19.getInfo().hash;
+      const rows = [];
+      for (const lv of ['near','mid','far']) { const p = window.ARCH19.setLOD(lv); rows.push(p); }
+      const pos1 = window.ARCH19.probe(col.id).position, h1 = window.ARCH19.getInfo().hash;
+      window.ARCH19.setLOD('near');
+      return { rows, pos0, pos1, h0, h1 }; })()`);
+    const counts = v.rows.map(r => r.mainMeshesVisible);
+    assert(counts[0] > counts[1] && counts[1] > counts[2], `LOD 可见数未递减 ${counts.join('/')}`);
+    assert(dist(v.pos0, v.pos1) === 0, `LOD 造成建筑跳位 ${JSON.stringify(v.pos0)}→${JSON.stringify(v.pos1)}`);
+    assert(v.h0 === v.h1, 'LOD 改变业务身份');
+    assert(v.rows[0].instancedInstances === 12, `实例数 ${v.rows[0].instancedInstances}`);
+    return `可见对象 ${counts.join('→')}；draw calls ${v.rows.map(r=>r.drawCalls).join('→')}`;
+  });
+
+  await test('B22', 'FIX-06 相机四关键帧完整且插值连续', async () => {
+    const v = await J(`(() => { const path = window.ARCH19.getModel().params04.cameras.path;
+      const valid = path.length === 4 && path.every(p => p.pos && p.target && p.pos.length === 3 && p.target.length === 3);
+      const at = f => { window.ARCH19.seekFrame(f); return window.ARCH19.probeCamera().position; };
+      return { valid, frames: path.map(p => p.f), f0: at(0), f80: at(80), f160: at(160), f240: at(240),
+        before: at(159), after: at(161) }; })()`);
+    assert(v.valid && v.frames.join(',') === '0,80,160,240', `关键帧 ${JSON.stringify(v.frames)} valid=${v.valid}`);
+    assert(dist(v.f0, v.f80) > 10 && dist(v.f80, v.f160) > 10 && dist(v.f160, v.f240) > 10, '关键帧间无位移');
+    const local = dist(v.before, v.after);
+    assert(local < 8, `f160 附近跳位 ${local.toFixed(2)} m`);
+    return `4 帧有效；f159→161 Δ${local.toFixed(2)} m`;
+  });
+
+  await test('B23', 'FIX-05 性能实测：12/100/500 Mesh vs InstancedMesh', async () => {
+    const rows = [];
+    for (const n of [12, 100, 500]) {
+      for (const mode of ['mesh', 'instanced']) {
+        const r = await J(`window.ARCH19.runPerf(${n}, '${mode}', 12)`);
+        assert(r.avg_frame_ms > 0 && Number.isFinite(r.avg_frame_ms), `帧耗时无效 ${JSON.stringify(r)}`);
+        assert(r.draw_calls > 0, `draw calls 无效 ${JSON.stringify(r)}`);
+        assert(r.gpu_memory_bytes === null && /不可测/.test(r.gpu_memory_note), '显存指标被编造');
+        rows.push(r);
+      }
+    }
+    for (const n of [12, 100, 500]) {
+      const mesh = rows.find(r => r.count === n && r.mode === 'mesh');
+      const inst = rows.find(r => r.count === n && r.mode === 'instanced');
+      assert(inst.draw_calls < mesh.draw_calls, `${n} 实例 draw calls 未下降 ${mesh.draw_calls}/${inst.draw_calls}`);
+    }
+    fs.writeFileSync(path.join(EXP_DIR, 'validation', 'performance_results.json'),
+      JSON.stringify({ source: 'browser WebGL renderer.info + performance.now', environment: rows[0].environment,
+        note: '同一设备/同一渲染器/同一几何材质；GPU 显存不可测，未估算', results: rows }, null, 2));
+    return rows.map(r => `${r.count}/${r.mode}:${r.draw_calls}dc/${r.avg_frame_ms}ms`).join(' ');
   });
 
   const passed = results.filter(r => r.pass).length;

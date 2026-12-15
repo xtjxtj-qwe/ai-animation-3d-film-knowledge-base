@@ -109,9 +109,41 @@
       const ramp = one(m, 'ramp');
       if (!ramp) e.push('缺无障碍坡道');
       else {
-        const run = ramp.attrs.run_mm, rise = ramp.attrs.rise_mm;
+        const sf = ramp.attrs.surface;
+        const run = sf ? sf.horizontal_run_mm : ramp.attrs.run_mm;
+        const rise = sf ? sf.rise_mm : ramp.attrs.rise_mm;
         if (!(run > rise * 10)) e.push(`坡道坡比 ${(run / rise).toFixed(1)} 不足 1:10 的教学要求`);
       }
+      return e;
+    }),
+
+    chk('SP9', 'SP', '坡面真实倾斜几何：起终点高差/水平投影/坡向/宽度/顶点与配置一致', m => {
+      const e = [];
+      const ramp = one(m, 'ramp');
+      if (!ramp || !ramp.attrs.surface) { e.push('坡道缺真实坡面 surface 数据'); return e; }
+      const sf = ramp.attrs.surface, cfg = m.params04.site.ramp;
+      const eq = (a, b) => Math.abs(a - b) <= TOL;
+      /* 起点接低台地、终点接高台地 */
+      const low = m.params04.site.terraces[0], high = m.params04.site.terraces[1];
+      if (!eq(sf.start[2], low.z)) e.push(`坡道起点 z=${sf.start[2]} 未接低台地 ${low.z}`);
+      if (!eq(sf.end[2], high.z)) e.push(`坡道终点 z=${sf.end[2]} 未接高台地 ${high.z}`);
+      if (!(sf.end[2] > sf.start[2])) e.push('坡面未形成高差（反向或水平）');
+      /* 水平投影与坡向 */
+      const run = Math.hypot(sf.end[0] - sf.start[0], sf.end[1] - sf.start[1]);
+      if (!eq(run, sf.horizontal_run_mm) || run < 1000) e.push(`水平投影长度异常 ${run}`);
+      if (sf.direction === '+Y' && !(sf.end[1] > sf.start[1])) e.push(`坡向与 ${sf.direction} 不符`);
+      /* 宽度与顶点 */
+      if (!eq(sf.width_mm, cfg.width_mm)) e.push(`坡道宽度 ${sf.width_mm} ≠ 配置 ${cfg.width_mm}`);
+      if (!Array.isArray(sf.vertices) || sf.vertices.length !== 4) e.push('坡面顶点数 ≠ 4');
+      else {
+        const v = sf.vertices;
+        const w = Math.hypot(v[1][0] - v[0][0], v[1][1] - v[0][1]);
+        if (!eq(w, sf.width_mm)) e.push(`顶点推导宽度 ${w} ≠ ${sf.width_mm}`);
+        if (!eq(v[2][2], sf.end[2]) || !eq(v[0][2], sf.start[2])) e.push('顶点标高与起终点不一致');
+        /* 不得被水平盒替代：顶点必须形成倾斜面 */
+        if (eq(v[0][2], v[2][2])) e.push('坡面被水平面替代（无高差）');
+      }
+      if (!Array.isArray(sf.triangles) || sf.triangles.length < 2) e.push('坡面缺三角面索引');
       return e;
     }),
 
@@ -203,16 +235,52 @@
       return e;
     }),
 
-    chk('CS5', 'CS', '吊装三要素：每个吊装对象存在，起吊/路径/目标位齐全且在建筑附近', m => {
+    chk('CS5', 'CS', '吊装三要素：对象存在、起吊/路径/目标位齐全、目标由实际构件 bbox 推导', m => {
       const e = [];
       for (const k of m.kinematics.filter(x => x.kind === 'lift')) {
-        if (!m.byId.has(k.object)) { e.push(`${k.id} 对象 ${k.object} 不存在`); continue; }
-        for (const p of [k.from, k.via, k.to]) {
+        if (!m.byId.has(k.object_id || k.object)) { e.push(`${k.id} 对象 ${k.object_id || k.object} 不存在`); continue; }
+        for (const p of [k.source_position || k.from, k.lift_via || k.via, k.installation_target || k.to]) {
           if (!Array.isArray(p) || p.length !== 3 || p.some(v => !Number.isFinite(v))) { e.push(`${k.id} 路径点非法`); break; }
         }
-        if (k.to[2] <= k.from[2]) e.push(`${k.id} 目标高度未高于起吊点（无真实吊装）`);
+        const to = k.installation_target || k.to, from = k.source_position || k.from;
+        if (to[2] <= from[2]) e.push(`${k.id} 目标高度未高于起吊点（无真实吊装）`);
         const [f0, f1] = k.frames;
         if (!(f1 > f0 && f0 >= 0 && f1 <= m.params04.timeline.frames)) e.push(`${k.id} 时间窗非法`);
+        if (k.missing_target) { e.push(`${k.id} 目标构件不存在，无法推导安装中心`); continue; }
+        /* 目标中心必须等于实际构件 bbox 中心（容差内）；目标 bbox 必须等于实际 bbox */
+        const comp = m.byId.get(k.object_id || k.object);
+        const tol = k.installation_tolerance_mm || TOL;
+        if (comp) {
+          const dc = Math.hypot(to[0] - comp.center[0], to[1] - comp.center[1], to[2] - comp.center[2]);
+          if (dc > tol) e.push(`${k.id} 目标中心与实际中心误差 ${dc.toFixed(1)} > 容差 ${tol}`);
+          const bb = k.expected_component_bbox;
+          if (!bb || bb.min.some((v, i) => Math.abs(v - comp.bbox.min[i]) > tol) ||
+              bb.max.some((v, i) => Math.abs(v - comp.bbox.max[i]) > tol))
+            e.push(`${k.id} 目标 bbox 与实际构件 bbox 不一致`);
+        }
+      }
+      return e;
+    }),
+
+    chk('CS9', 'CS', '吊装安装支承：柱底吻合基础顶、梁端吻合柱支承、路径不穿永久构件', m => {
+      const e = [];
+      for (const k of m.kinematics.filter(x => x.kind === 'lift')) {
+        if (k.missing_target || !k.support_check) continue;
+        const sc = k.support_check, tol = k.installation_tolerance_mm || TOL;
+        if (sc.kind === 'column_bottom_on_foundation_top') {
+          if (sc.support_top_z == null || sc.gap_mm == null || Math.abs(sc.gap_mm) > tol)
+            e.push(`${k.id} 柱底 z=${sc.column_bottom_z} 与基础顶 z=${sc.support_top_z} 不吻合（gap=${sc.gap_mm}）`);
+        } else if (sc.kind === 'beam_ends_on_columns') {
+          for (const end of sc.ends) {
+            if (!end.column_id || end.planar_gap_mm == null)
+              e.push(`${k.id} 梁端 ${JSON.stringify(end.endpoint)} 无对应柱支承`);
+            else if (end.planar_gap_mm > tol + 450)
+              e.push(`${k.id} 梁端与 ${end.column_id} 支承中心平面偏差 ${end.planar_gap_mm.toFixed(1)}`);
+          }
+        }
+        /* 路径中间点（提升点）应高于目标，避免水平段穿越永久构件 */
+        const target = k.installation_target || k.to, via = k.lift_path ? k.lift_path[1] : k.via;
+        if (via && via[2] <= target[2]) e.push(`${k.id} 提升点未高于安装位（路径可能穿构件）`);
       }
       return e;
     }),
@@ -242,6 +310,47 @@
         prev = z;
       }
       if (prev !== F) e.push(`最后窗口结束 ${prev} ≠ ${F}`);
+      return e;
+    }),
+
+    chk('CS10', 'CS', '逐层施工：P3 步骤由构件依赖生成，同层柱→主梁→次梁→板、跨层递增、帧窗有序', m => {
+      const e = [];
+      const steps = m.construction.p3_steps || [];
+      if (!steps.length) { e.push('无 P3 内部施工步骤'); return e; }
+      const stepIds = new Set(steps.map(s => s.id));
+      /* 构件登记的步骤必须存在（删中间步骤会导致悬空） */
+      for (const c of m.components) {
+        const sid = m.construction.componentInstallStep[c.id];
+        if (sid && !stepIds.has(sid)) e.push(`${c.id} 安装步骤 ${sid} 不存在（中间步骤被删）`);
+      }
+      /* 每步必须有构件且 rank 顺序正确 */
+      for (const s of steps) {
+        if (!s.component_ids || !s.component_ids.length) { e.push(`${s.id} 无构件`); continue; }
+        for (const id of s.component_ids) {
+          if (m.construction.componentInstallStep[id] !== s.id) e.push(`${id} 安装步骤未登记`);
+        }
+        if (!(s.frame_end > s.frame_start)) e.push(`${s.id} 帧窗非法`);
+      }
+      /* 同楼同层：rank 1<2<3<4 的 frame_start 严格递增；跨层：上层首步晚于下层末步 */
+      const byKey = {};
+      for (const s of steps) {
+        const k = s.building + '@F' + s.storey;
+        (byKey[k] = byKey[k] || []).push(s);
+      }
+      for (const [k, arr] of Object.entries(byKey)) {
+        const ranks = arr.map(s => s.rank).sort((a, b) => a - b);
+        for (let i = 1; i < ranks.length; i++)
+          if (arr.find(s => s.rank === ranks[i]).frame_start < arr.find(s => s.rank === ranks[i - 1]).frame_start)
+            e.push(`${k} rank ${ranks[i]} 早于前置 rank ${ranks[i - 1]}`);
+      }
+      for (const bk of Array.from(new Set(steps.map(s => s.building)))) {
+        const floors = Array.from(new Set(steps.filter(s => s.building === bk).map(s => s.storey))).sort((a, b) => a - b);
+        for (let i = 1; i < floors.length; i++) {
+          const prevEnd = Math.max.apply(null, steps.filter(s => s.building === bk && s.storey === floors[i - 1]).map(s => s.frame_end));
+          const curStart = Math.min.apply(null, steps.filter(s => s.building === bk && s.storey === floors[i]).map(s => s.frame_start));
+          if (curStart < prevEnd) e.push(`${bk} F${floors[i]} 早于 F${floors[i - 1]} 完成`);
+        }
+      }
       return e;
     }),
 
@@ -435,6 +544,57 @@
       const f = cams.path.map(p => p.f);
       if (f[0] !== 0 || f[f.length - 1] !== m.params04.timeline.frames) e.push('镜头路径未覆盖 0..frames');
       for (let i = 1; i < f.length; i++) if (f[i] <= f[i - 1]) e.push('镜头关键帧非递增');
+      return e;
+    }),
+
+    chk('PG9', 'PG', '相机路径四关键帧完整：f0/f80/f160/f240 均有 pos 与 target', m => {
+      const e = [];
+      const path = m.params04.cameras.path;
+      if (path.length < 4) e.push(`关键帧数 ${path.length} < 4`);
+      const needF = [0, 80, 160, 240];
+      for (const f of needF) {
+        const p = path.find(x => x.f === f);
+        if (!p) { e.push(`缺 f${f}`); continue; }
+        for (const key of ['pos', 'target']) {
+          const v = p[key];
+          if (!Array.isArray(v) || v.length !== 3 || v.some(n => !Number.isFinite(n)))
+            e.push(`f${f} ${key} 非法（相机路径过滤器会忽略）`);
+        }
+      }
+      return e;
+    }),
+
+    chk('PG10', 'PG', '建筑完整旋转一致性：rot=90 建筑所有结构构件中心落在旋转后 footprint 内且围绕旋转中心', m => {
+      const e = [];
+      const rotSpecs = m.buildingSpecs.filter(b => b.rot_deg === 90);
+      if (!rotSpecs.length) return e; // 布局 A/B 无旋转建筑
+      for (const bs of rotSpecs) {
+        const fp = { x0: bs.x0, x1: bs.x1, y0: bs.y0, y1: bs.y1 };
+        /* 结构构件中心必须在 footprint 内；围护/屋面位于边界外侧属正常，仅校验统一变换 */
+        const structMembers = m.components.filter(c => c.attrs.building === bs.key &&
+          ['column', 'beam', 'slab', 'foundation'].indexOf(c.type) >= 0);
+        const allMembers = m.components.filter(c => c.attrs.building === bs.key &&
+          ['column', 'beam', 'slab', 'foundation', 'envelope', 'roof'].indexOf(c.type) >= 0);
+        if (!allMembers.length) { e.push(`${bs.key} 旋转建筑无构件`); continue; }
+        let outside = 0, worldCenterMismatch = 0;
+        for (const c of structMembers) {
+          if (!(c.center[0] >= fp.x0 - TOL && c.center[0] <= fp.x1 + TOL &&
+                c.center[1] >= fp.y0 - TOL && c.center[1] <= fp.y1 + TOL)) outside++;
+        }
+        for (const c of allMembers) {
+          if (c.attrs.world_center) {
+            const d = Math.hypot(c.center[0] - c.attrs.world_center[0], c.center[1] - c.attrs.world_center[1]);
+            if (d > TOL) worldCenterMismatch++;
+          }
+        }
+        if (outside) e.push(`${bs.key} ${outside} 个结构构件中心越出旋转后 footprint（疑似只转外墙）`);
+        if (worldCenterMismatch) e.push(`${bs.key} ${worldCenterMismatch} 个构件未用统一变换`);
+        /* footprint 必须是交换后的 AABB（D×W），不是原始 W×D */
+        const spec = m.params04.buildings[bs.key];
+        const W = spec.x_spans[spec.x_spans.length - 1], D = spec.y_spans[spec.y_spans.length - 1];
+        if (Math.abs((bs.x1 - bs.x0) - D) > TOL || Math.abs((bs.y1 - bs.y0) - W) > TOL)
+          e.push(`${bs.key} footprint 未随 rot=90 交换（${(bs.x1 - bs.x0)}×${(bs.y1 - bs.y0)} ≠ ${D}×${W}）`);
+      }
       return e;
     }),
 

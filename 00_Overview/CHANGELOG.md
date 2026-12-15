@@ -17,6 +17,25 @@
 
 ---
 
+## 2026-12-16（STAGE19-FIX · 定点修正与全量重验）
+- 变更类型：修改（STAGE19-FIX：修正几何/施工/坡道/实例化真实缺陷，不改 `main`、不改 Stage16～18、不关闭 GAP、不启动 ARCH-17～19）
+- 涉及条目：ARCH-13/14/15/16 知识文档、跨模块复用说明、Stage19 README/报告、`INDEX.md` §40、`GAPS.md` STAGE19-FIX 复核说明；不改 V1.1 的 30 条知识条目状态
+- 知识来源：Stage19 最终统一模型、37 项结构检查、37 项 Node、22 项 FIX 专项（20 负向）、23 项浏览器 QA、12/100/500 性能实测、8 关键帧 + 6 视图 + 240 帧 + 8 s 样片与清单负向证据
+- 变更内容：
+  - FIX-01：新增 `makeTransform()` 统一局部→世界变换，基础/柱/梁/板/围护/屋面/室内全部同源旋转；布局 C 的 BLD-EAST 完整旋转 90°；新增 SP9/PG10 与 5 项负向。
+  - FIX-02：吊装终点由真实 bbox 推导，路径点统一为构件中心；新增柱底对基础顶、梁端对柱支承检查 CS9 与 5 项负向。
+  - FIX-03：按真实依赖生成 36 个 P3 逐层步骤与构件安装帧；新增 CS10、浏览器 B17/B18 与 5 项负向。
+  - FIX-04：坡道改为 4 顶点/2 三角形倾斜网格；SP6 扩展几何检查，新增 B19 与 5 项负向。
+  - FIX-05：3 组 Three.js `InstancedMesh` + instanceId 映射、三档 LOD、12/100/500 浏览器实测；新增 B20/B21/B23 与 `performance_results.json`。
+  - FIX-06：相机 f160 补完整 `pos`/`target`；新增 PG9 与 B22。
+  - FIX-07：全量重验与 240 帧重渲，生成 `logs/final_run_STAGE19-FIX.log`，视频重算 SHA，渲染清单绑定最终哈希 `e92ecf33`。
+- 验证方式：结构检查 **37/37**；Node **37/37**（11 正向 + 26 负向）；FIX 专项 **22/22**；浏览器 **23/23**（B01–B23）；渲染清单负向 **5/5**；样片 1280×720 / 30 fps / 240 帧 / 8.000 s / **1,078,466 B** / sha256 `7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71`
+- 适用技术版本：Three.js r160 / 无头 Chrome CDP / Node.js；无新增 npm 依赖
+- 实际项目验证：是（`experiments/ArchitectureFoundation04/`）；状态**开发完成 / 待正式审核**，真实性等级保持 `STRUCTURE_VALIDATED`；GAP-114～122 全部 OPEN；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`
+- 提交 SHA：STAGE19-FIX 修正提交待回填（本分支 HEAD）
+
+---
+
 ## 2026-12-15（STAGE19 · 建筑群体、场地布局、施工过程与程序化场景）
 - 变更类型：新增（新分支 `learning/architecture-foundation-04`，新实验目录 `experiments/ArchitectureFoundation04/`；不改 `main`、不改 Stage 16/17/18 归档、不关闭 GAP、不启动 ARCH-17~19）
 - 涉及条目：ARCH-13 场地与建筑群、ARCH-14 施工过程与阶段变化、ARCH-15 街区尺度、ARCH-16 程序化生成与镜头；不改 V1.1 的 30 条知识条目状态

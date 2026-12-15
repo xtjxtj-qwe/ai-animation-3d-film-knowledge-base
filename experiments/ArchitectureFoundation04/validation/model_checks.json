@@ -3,21 +3,21 @@
     "components": 506,
     "relations": 320,
     "hash": "e92ecf33",
-    "hash_full": "88b244b1"
+    "hash_full": "c6b77f95"
   },
   "summary": {
-    "total": 32,
-    "passed": 32,
+    "total": 37,
+    "passed": 37,
     "failed": 0,
     "byGroup": {
       "SP": {
-        "total": 8,
-        "passed": 8,
+        "total": 9,
+        "passed": 9,
         "failed": 0
       },
       "CS": {
-        "total": 8,
-        "passed": 8,
+        "total": 10,
+        "passed": 10,
         "failed": 0
       },
       "UB": {
@@ -26,8 +26,8 @@
         "failed": 0
       },
       "PG": {
-        "total": 8,
-        "passed": 8,
+        "total": 10,
+        "passed": 10,
         "failed": 0
       }
     },
@@ -83,6 +83,14 @@
       "fail_count": 0
     },
     {
+      "id": "SP9",
+      "group": "SP",
+      "name": "坡面真实倾斜几何：起终点高差/水平投影/坡向/宽度/顶点与配置一致",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
       "id": "SP7",
       "group": "SP",
       "name": "场地总空间关系：广场/绿地/道路均落在红线内且互不穿建筑",
@@ -133,7 +141,15 @@
     {
       "id": "CS5",
       "group": "CS",
-      "name": "吊装三要素：每个吊装对象存在，起吊/路径/目标位齐全且在建筑附近",
+      "name": "吊装三要素：对象存在、起吊/路径/目标位齐全、目标由实际构件 bbox 推导",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS9",
+      "group": "CS",
+      "name": "吊装安装支承：柱底吻合基础顶、梁端吻合柱支承、路径不穿永久构件",
       "ok": true,
       "failures": [],
       "fail_count": 0
@@ -150,6 +166,14 @@
       "id": "CS7",
       "group": "CS",
       "name": "阶段切换时间轴：6 个窗口覆盖 0..frames 且单调递增",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS10",
+      "group": "CS",
+      "name": "逐层施工：P3 步骤由构件依赖生成，同层柱→主梁→次梁→板、跨层递增、帧窗有序",
       "ok": true,
       "failures": [],
       "fail_count": 0
@@ -278,6 +302,22 @@
       "id": "PG7",
       "group": "PG",
       "name": "镜头模板库：五种镜头预设存在且路径关键帧覆盖时间轴",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG9",
+      "group": "PG",
+      "name": "相机路径四关键帧完整：f0/f80/f160/f240 均有 pos 与 target",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG10",
+      "group": "PG",
+      "name": "建筑完整旋转一致性：rot=90 建筑所有结构构件中心落在旋转后 footprint 内且围绕旋转中心",
       "ok": true,
       "failures": [],
       "fail_count": 0

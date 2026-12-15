@@ -61,12 +61,13 @@ test('S01', '模型身份：构件/关系/哈希与确定性', () => {
   assert(base.hash === again.hash && base.hash_full === again.hash_full, '同参哈希不一致');
   return `${base.components.length}/${base.relations.length} hash ${base.hash}`;
 });
-test('S02', '32 项结构检查全绿（SP/CS/UB/PG 各 8）', () => {
-  assert(baseChk.summary.total === 32, `总数 ${baseChk.summary.total}`);
+test('S02', '37 项结构检查全绿（SP9 / CS10 / UB8 / PG10，含 FIX 新增）', () => {
+  assert(baseChk.summary.total === 37, `总数 ${baseChk.summary.total}`);
   assert(baseChk.summary.ok, `失败 ${failedIds(baseChk).join(',')}`);
   const g = baseChk.summary.byGroup;
-  for (const k of ['SP', 'CS', 'UB', 'PG']) assert(g[k].total === 8 && g[k].passed === 8, `${k} ${g[k].passed}/${g[k].total}`);
-  return 'SP 8/8 CS 8/8 UB 8/8 PG 8/8';
+  const expect = { SP: 9, CS: 10, UB: 8, PG: 10 };
+  for (const k of Object.keys(expect)) assert(g[k].total === expect[k] && g[k].passed === expect[k], `${k} ${g[k].passed}/${g[k].total}`);
+  return 'SP 9/9 CS 10/10 UB 8/8 PG 10/10';
 });
 test('S03', '真实性等级不超过 STRUCTURE_VALIDATED', () => {
   const g = base.params.grading_ceiling;
@@ -111,6 +112,16 @@ test('S08', '楼层参数变化引起构件数量与关系正确更新', () => {
   assert(v.components.length > base.components.length, '总构件未增加');
   assert(checksMod.run(v).summary.ok, '楼层变体检查未全绿');
   return `${base.components.length} → ${v.components.length} 构件`;
+});
+test('S11', '参数化轴网变体：增加一跨改变构件数/哈希且检查全绿', () => {
+  const src = base.params04.buildings['BLD-EAST'];
+  const spans = src.x_spans.concat([src.x_spans[src.x_spans.length - 1] + 6000]);
+  const v = modelMod.build({ buildings: Object.assign({}, base.params04.buildings,
+    { 'BLD-EAST': Object.assign({}, src, { x_spans: spans }) }) });
+  assert(v.components.length > base.components.length, '轴网加跨后构件数未增加');
+  assert(v.hash !== base.hash, '轴网参数未参与哈希');
+  assert(checksMod.run(v).summary.ok, '轴网变体检查未全绿');
+  return `${base.components.length} → ${v.components.length} 构件，hash ${base.hash} → ${v.hash}`;
 });
 test('S09', '施工阶段 0–5 覆盖全部构件，吊装与塔吊运动齐备', () => {
   const lifts = base.kinematics.filter(k => k.kind === 'lift');
@@ -196,7 +207,8 @@ test('N23', '负向：临时设施改标永久构件 → CS4 失败', () => {
 });
 test('N24', '负向：吊装目标低于起吊点 → CS5 失败', () => {
   const m = cloneOf(base);
-  m.kinematics.find(k => k.kind === 'lift').to[2] = 0;
+  const k = m.kinematics.find(x => x.kind === 'lift');
+  k.installation_target[2] = 0; k.to[2] = 0;
   return expectFail(m, 'CS5', '吊装路径非法');
 });
 test('N25', '负向：删除永久构件 → CS6 失败', () => {
@@ -211,7 +223,7 @@ test('N26', '负向：阶段时间窗不连续 → CS7 失败', () => {
 test('N27', '负向：吊装位移归零（无真实物体运动） → CS8 失败', () => {
   const m = cloneOf(base);
   const k = m.kinematics.find(x => x.kind === 'lift');
-  k.to = k.from.slice();
+  k.installation_target = k.source_position.slice(); k.to = k.from.slice();
   return expectFail(m, 'CS8', '伪造运动');
 });
 

@@ -1,22 +1,22 @@
 {
   "summary": {
-    "total": 36,
-    "passed": 36,
+    "total": 37,
+    "passed": 37,
     "failed": 0,
     "ok": true,
     "checks": {
-      "total": 32,
-      "passed": 32,
+      "total": 37,
+      "passed": 37,
       "failed": 0,
       "byGroup": {
         "SP": {
-          "total": 8,
-          "passed": 8,
+          "total": 9,
+          "passed": 9,
           "failed": 0
         },
         "CS": {
-          "total": 8,
-          "passed": 8,
+          "total": 10,
+          "passed": 10,
           "failed": 0
         },
         "UB": {
@@ -25,8 +25,8 @@
           "failed": 0
         },
         "PG": {
-          "total": 8,
-          "passed": 8,
+          "total": 10,
+          "passed": 10,
           "failed": 0
         }
       },
@@ -36,7 +36,7 @@
       "components": 506,
       "relations": 320,
       "hash": "e92ecf33",
-      "hash_full": "88b244b1"
+      "hash_full": "c6b77f95"
     }
   },
   "results": [
@@ -48,9 +48,9 @@
     },
     {
       "id": "S02",
-      "name": "32 项结构检查全绿（SP/CS/UB/PG 各 8）",
+      "name": "37 项结构检查全绿（SP9 / CS10 / UB8 / PG10，含 FIX 新增）",
       "pass": true,
-      "detail": "SP 8/8 CS 8/8 UB 8/8 PG 8/8"
+      "detail": "SP 9/9 CS 10/10 UB 8/8 PG 10/10"
     },
     {
       "id": "S03",
@@ -87,6 +87,12 @@
       "name": "楼层参数变化引起构件数量与关系正确更新",
       "pass": true,
       "detail": "506 → 604 构件"
+    },
+    {
+      "id": "S11",
+      "name": "参数化轴网变体：增加一跨改变构件数/哈希且检查全绿",
+      "pass": true,
+      "detail": "506 → 539 构件，hash e92ecf33 → aa3a68e7"
     },
     {
       "id": "S09",
@@ -128,7 +134,7 @@
       "id": "N14",
       "name": "负向：主楼旋转朝向与配置不符 → SP5 失败",
       "pass": true,
-      "detail": "SP5 检出；失败项 SP5,SP8"
+      "detail": "SP5 检出；失败项 SP5,SP8,PG10"
     },
     {
       "id": "N15",

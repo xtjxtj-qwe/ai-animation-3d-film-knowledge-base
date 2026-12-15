@@ -1,0 +1,142 @@
+{
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "FX01-N1",
+      "name": "负向：仅旋转外围墙，内部结构保持原方向 → PG10 失败",
+      "pass": true,
+      "detail": "PG10 检出；失败项 PG10"
+    },
+    {
+      "id": "FX01-N2",
+      "name": "负向：仅旋转屋面，柱梁板未旋转 → PG10 失败",
+      "pass": true,
+      "detail": "PG10 检出；失败项 PG10"
+    },
+    {
+      "id": "FX01-N3",
+      "name": "负向：旋转后柱超出 footprint → PG10 失败",
+      "pass": true,
+      "detail": "PG10 检出；失败项 PG10"
+    },
+    {
+      "id": "FX01-N4",
+      "name": "负向：旋转后梁柱关系失效（world_center 不一致） → PG10 失败",
+      "pass": true,
+      "detail": "PG10 检出；失败项 PG10"
+    },
+    {
+      "id": "FX01-N5",
+      "name": "负向：buildingSpecs 仍用未旋转旧范围 → PG10 失败",
+      "pass": true,
+      "detail": "PG10 检出；失败项 PG10"
+    },
+    {
+      "id": "FX02-N1",
+      "name": "负向：柱终点降低一个构件高度 → CS5 失败",
+      "pass": true,
+      "detail": "CS5 检出；失败项 CS5"
+    },
+    {
+      "id": "FX02-N2",
+      "name": "负向：梁终点偏移一个轴跨 → CS5 失败",
+      "pass": true,
+      "detail": "CS5 检出；失败项 CS5"
+    },
+    {
+      "id": "FX02-N3",
+      "name": "负向：梁终点降到地面以下 → CS5 失败",
+      "pass": true,
+      "detail": "CS5 检出；失败项 CS5"
+    },
+    {
+      "id": "FX02-N4",
+      "name": "负向：目标构件 ID 错误 → CS5 失败",
+      "pass": true,
+      "detail": "CS5 检出；失败项 CS5"
+    },
+    {
+      "id": "FX02-N5",
+      "name": "负向：目标位置与实际 bbox 不一致 → CS5 失败",
+      "pass": true,
+      "detail": "CS5 检出；失败项 CS5"
+    },
+    {
+      "id": "FX02-P1",
+      "name": "正向：柱底与基础顶吻合、梁端与柱支承吻合 → CS9 通过",
+      "pass": true,
+      "detail": "柱底 gap=0mm 梁端 gap=0/0mm"
+    },
+    {
+      "id": "FX03-N1",
+      "name": "负向：梁先于柱安装（rank 倒置） → CS10 失败",
+      "pass": true,
+      "detail": "CS10 检出；失败项 CS10"
+    },
+    {
+      "id": "FX03-N2",
+      "name": "负向：楼板先于梁安装 → CS10 失败",
+      "pass": true,
+      "detail": "CS10 检出；失败项 CS10"
+    },
+    {
+      "id": "FX03-N3",
+      "name": "负向：上层柱早于下层结构完成 → CS10 失败",
+      "pass": true,
+      "detail": "CS10 检出；失败项 CS10"
+    },
+    {
+      "id": "FX03-N4",
+      "name": "负向：删除中间施工步骤 → CS10 失败",
+      "pass": true,
+      "detail": "CS10 检出；失败项 CS10"
+    },
+    {
+      "id": "FX03-N5",
+      "name": "负向：构件安装时间早于前置步骤 → CS10 失败",
+      "pass": true,
+      "detail": "CS10 检出；失败项 CS10"
+    },
+    {
+      "id": "FX04-N1",
+      "name": "负向：坡道反向（终点标高低于起点） → SP9 失败",
+      "pass": true,
+      "detail": "SP9 检出；失败项 SP9"
+    },
+    {
+      "id": "FX04-N2",
+      "name": "负向：终点标高错误（未接高台地） → SP9 失败",
+      "pass": true,
+      "detail": "SP9 检出；失败项 SP9"
+    },
+    {
+      "id": "FX04-N3",
+      "name": "负向：坡面长度错误（顶点与配置不符） → SP9 失败",
+      "pass": true,
+      "detail": "SP9 检出；失败项 SP9"
+    },
+    {
+      "id": "FX04-N4",
+      "name": "负向：坡道与台地脱开（起点标高错） → SP9 失败",
+      "pass": true,
+      "detail": "SP9 检出；失败项 SP9"
+    },
+    {
+      "id": "FX04-N5",
+      "name": "负向：坡面被水平盒替代（顶点无高差） → SP9 失败",
+      "pass": true,
+      "detail": "SP9 检出；失败项 SP9"
+    },
+    {
+      "id": "FX06-N1",
+      "name": "负向：f160 缺 pos/target（旧问题） → PG9 失败",
+      "pass": true,
+      "detail": "PG9 检出；失败项 SP9,PG9"
+    }
+  ]
+}

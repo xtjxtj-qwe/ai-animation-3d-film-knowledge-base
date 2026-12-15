@@ -36,6 +36,35 @@
     return (x > TOL && y > TOL) ? x * y : 0;
   }
 
+  const csOf = deg => Math.round(Math.cos((deg || 0) * Math.PI / 180));
+  const snOf = deg => Math.round(Math.sin((deg || 0) * Math.PI / 180));
+
+  /* FIX-01：统一建筑局部→世界变换。局部原点 (0,0)，范围 [0,W]×[0,D]，
+   * 旋转中心为局部形心 (W/2,D/2)；loc.x0/y0 是旋转后世界 AABB 左下角。
+   * 所有构件、轴网节点、基础、围护、屋面、室内与 footprint 必须共用同一 xf。 */
+  function makeXform(loc, W, D) {
+    const rot = loc.rot || 0;
+    const rad = rot * Math.PI / 180;
+    /* 仅支持 0/90/180/270，取整避免 6e-17 级浮点漂移 */
+    const cs = Math.round(Math.cos(rad)), sn = Math.round(Math.sin(rad));
+    const swap = (rot === 90 || rot === 270);
+    const AW = swap ? D : W, AD = swap ? W : D;
+    const cx = W / 2, cy = D / 2;
+    const wx = loc.x0 + AW / 2, wy = loc.y0 + AD / 2;
+    const T = (u, v) => {
+      const du = u - cx, dv = v - cy;
+      return [wx + du * cs - dv * sn, wy + du * sn + dv * cs];
+    };
+    /* 局部轴对齐盒 [u0,u1]×[v0,v1] → 世界 AABB（四角变换取包围） */
+    const TBox = (u0, u1, v0, v1) => {
+      const pts = [T(u0, v0), T(u1, v0), T(u0, v1), T(u1, v1)];
+      const xs = pts.map(p => p[0]), ys = pts.map(p => p[1]);
+      return [Math.min.apply(null, xs), Math.max.apply(null, xs),
+        Math.min.apply(null, ys), Math.max.apply(null, ys)];
+    };
+    return { rot, W, D, AW, AD, cx, cy, wx, wy, T, TBox };
+  }
+
   function build(rawOverride) {
     const P = Object.assign({}, cfg);
     const override = rawOverride || {};
@@ -83,10 +112,29 @@
       spaces.push({ id: 'TERRACE-' + t.id, kind: 'terrace', x0: boundary.x0, x1: boundary.x1, y0: t.y0, y1: t.y1, z: t.z });
     }
     const ramp = site.ramp;
+    /* FIX-04：坡面为真实倾斜三角网格（局部 mm）。起点接南台地(z=0)，终点接北台地(z=rise)。
+     * 顶点顺序：低台地左右两点(a,b) + 高台地左右两点(c,d)；三角形 a-b-c 与 b-d-c。 */
+    const rp0 = ramp.start, rp1 = ramp.end, halfW = ramp.width_mm / 2;
+    const rampVertices = [
+      [rp0[0] - halfW, rp0[1], rp0[2]], // a 低-左
+      [rp0[0] + halfW, rp0[1], rp0[2]], // b 低-右
+      [rp1[0] - halfW, rp1[1], rp1[2]], // c 高-左
+      [rp1[0] + halfW, rp1[1], rp1[2]]  // d 高-右
+    ];
+    const rampSurface = {
+      start: rp0.slice(), end: rp1.slice(), direction: ramp.direction,
+      width_mm: ramp.width_mm,
+      horizontal_run_mm: Math.hypot(rp1[0] - rp0[0], rp1[1] - rp0[1]),
+      rise_mm: rp1[2] - rp0[2],
+      slope_ratio: Math.hypot(rp1[0] - rp0[0], rp1[1] - rp0[1]) / (rp1[2] - rp0[2]),
+      vertices: rampVertices, triangles: [[0, 1, 2], [1, 3, 2]],
+      note: ramp.note
+    };
     push(mk('SITE-RAMP', 'ramp', 'site', 'SITE', 'access',
-      ramp.x0, ramp.x1, ramp.y0, ramp.y1, datum, datum + ramp.rise,
-      { kind: 'accessible_ramp', rise_mm: ramp.rise, run_mm: ramp.y1 - ramp.y0,
-        slope_ratio: (ramp.y1 - ramp.y0) / ramp.rise, note: ramp.note }));
+      ramp.x0, ramp.x1, ramp.y0, ramp.y1, Math.min(rp0[2], rp1[2]), Math.max(rp0[2], rp1[2]),
+      { kind: 'accessible_ramp', surface: rampSurface,
+        rise_mm: rampSurface.rise_mm, run_mm: rampSurface.horizontal_run_mm,
+        slope_ratio: rampSurface.slope_ratio, note: ramp.note }));
 
     for (const rd of site.roads) {
       push(mk(rd.id, 'road', 'site', 'SITE', 'access',
@@ -135,17 +183,19 @@
     function placeBuilding(key, spec, loc) {
       const xs = spec.x_spans, ys = spec.y_spans;
       const W = xs[xs.length - 1], D = ys[ys.length - 1];
-      const cx = loc.x0 + W / 2, cy = loc.y0 + D / 2;
-      const tz = terraceZ(cy);
-      const z0 = tz.z;
       const rot = loc.rot || 0;
+      /* FIX-01：唯一变换；platform/构件/footprint/buildingSpecs 全部取自 xf */
+      const xf = makeXform(loc, W, D);
+      const tz = terraceZ(xf.wy);
+      const z0 = tz.z;
+      const ch = xf.TBox(0, W, 0, D);
       const meta = { building: key, rot_deg: rot, base_x: loc.x0, base_y: loc.y0, base_z: z0,
+        rot_center_local: [xf.cx, xf.cy], rot_center_world: [xf.wx, xf.wy, z0],
+        rot_matrix: [csOf(rot), -snOf(rot), snOf(rot), csOf(rot)],
         bays_x: xs.length - 1, bays_y: ys.length - 1, storeys: spec.storeys };
-      buildingSpecs.push(Object.assign({ key }, meta, { x0: loc.x0, x1: loc.x0 + W, y0: loc.y0, y1: loc.y0 + D, z: z0 }));
-      /* 建筑轮廓（旋转 90° 时交换占位） */
-      const ox0 = rot === 90 ? loc.x0 : loc.x0, oy0 = loc.y0;
-      const ow = rot === 90 ? D : W, od = rot === 90 ? W : D;
-      spaces.push({ id: key + '-FOOTPRINT', kind: 'footprint', x0: ox0, x1: ox0 + ow, y0: oy0, y1: oy0 + od, z: z0 });
+      /* footprint 与 buildingSpecs 使用同一世界 AABB（不再手填未旋转旧范围） */
+      buildingSpecs.push(Object.assign({ key }, meta, { x0: ch[0], x1: ch[1], y0: ch[2], y1: ch[3], z: z0 }));
+      spaces.push({ id: key + '-FOOTPRINT', kind: 'footprint', x0: ch[0], x1: ch[1], y0: ch[2], y1: ch[3], z: z0 });
 
       const phaseOf = type => {
         const row = constr.sequence.find(s => s.type === type);
@@ -163,74 +213,85 @@
       /* 基础：每柱位一块（P2）。教学假设，不做承载力验算（GAP-110 延续） */
       for (let iy = 0; iy < ys.length; iy++) {
         for (let ix = 0; ix < xs.length; ix++) {
-          const x = loc.x0 + xs[ix], y = loc.y0 + ys[iy];
+          const fb = xf.TBox(xs[ix] - 450, xs[ix] + 450, ys[iy] - 450, ys[iy] + 450);
           const id = key + '-FND-' + axisX(ix) + axisY(iy);
           add(id, 'foundation', 'structure', 'structural',
-            x - 450, x + 450, y - 450, y + 450, z0 - 900, z0,
-            { axis: axisX(ix) + axisY(iy), note: '独立基础（教学假设 900×900×900）' });
+            fb[0], fb[1], fb[2], fb[3], z0 - 900, z0,
+            { axis: axisX(ix) + axisY(iy), local_center: [xs[ix], ys[iy]],
+              world_center: xf.T(xs[ix], ys[iy]), note: '独立基础（教学假设 900×900×900）' });
         }
       }
       /* 逐层：柱 → 梁 → 板 → 围护 → 屋面/隔墙/吊顶 */
       for (let lv = 1; lv <= spec.storeys; lv++) {
         const fl = z0 + (lv - 1) * spec.storey_mm;
         const top = fl + spec.storey_mm;
-        /* 柱 */
+        /* 柱：同一 xf 变换（FIX-01） */
         for (let iy = 0; iy < ys.length; iy++) {
           for (let ix = 0; ix < xs.length; ix++) {
-            const x = loc.x0 + xs[ix], y = loc.y0 + ys[iy];
+            const cb = xf.TBox(xs[ix] - spec.col.w / 2, xs[ix] + spec.col.w / 2,
+              ys[iy] - spec.col.d / 2, ys[iy] + spec.col.d / 2);
             const id = key + `-F${lv}-COL-${axisX(ix)}${axisY(iy)}`;
             add(id, 'column', 'structure', 'structural',
-              x - spec.col.w / 2, x + spec.col.w / 2, y - spec.col.d / 2, y + spec.col.d / 2, fl, top - spec.slab_mm,
-              { axis: axisX(ix) + axisY(iy), storey: lv, note: '框架柱（教学截面）' });
+              cb[0], cb[1], cb[2], cb[3], fl, top - spec.slab_mm,
+              { axis: axisX(ix) + axisY(iy), storey: lv,
+                local_center: [xs[ix], ys[iy]], world_center: xf.T(xs[ix], ys[iy]),
+                support_z: lv === 1 ? z0 : z0 + (lv - 1) * spec.storey_mm,
+                note: '框架柱（教学截面）' });
             if (lv === 1) {
               const fnd = key + '-FND-' + axisX(ix) + axisY(iy);
               rel(`REL-${id}-FND`, 'column_on_foundation', fnd, id, '柱落于独立基础', { plane: 'z', contact_z: z0 });
             }
           }
         }
-        /* 主梁（x 向）+ 次梁（y 向） */
+        /* 主梁（局部 x 向）+ 次梁（局部 y 向），均经同一 xf 变换 */
         for (let iy = 0; iy < ys.length; iy++) {
           for (let ix = 0; ix < xs.length - 1; ix++) {
-            const xa = loc.x0 + xs[ix], xb = loc.x0 + xs[ix + 1], y = loc.y0 + ys[iy];
+            const bb = xf.TBox(xs[ix], xs[ix + 1], ys[iy] - spec.beam_main.w / 2, ys[iy] + spec.beam_main.w / 2);
             const id = key + `-F${lv}-BM-${axisX(ix)}${axisY(iy)}-${axisX(ix + 1)}${axisY(iy)}`;
             add(id, 'beam', 'structure', 'structural',
-              xa, xb, y - spec.beam_main.w / 2, y + spec.beam_main.w / 2,
+              bb[0], bb[1], bb[2], bb[3],
               top - spec.slab_mm - spec.beam_main.h, top - spec.slab_mm,
-              { axis: `${axisX(ix)}${axisY(iy)}-${axisX(ix + 1)}${axisY(iy)}`, storey: lv, beam_class: 'main' });
+              { axis: `${axisX(ix)}${axisY(iy)}-${axisX(ix + 1)}${axisY(iy)}`, storey: lv, beam_class: 'main',
+                local_endpoints: [[xs[ix], ys[iy]], [xs[ix + 1], ys[iy]]],
+                world_endpoints: [xf.T(xs[ix], ys[iy]), xf.T(xs[ix + 1], ys[iy])] });
             rel(`REL-${id}-L`, 'beam_end_on_column', key + `-F${lv}-COL-${axisX(ix)}${axisY(iy)}`, id,
-              '梁端搭左柱', { plane: 'x' });
+              '梁端搭左柱', { plane: 'beam_axis' });
             rel(`REL-${id}-R`, 'beam_end_on_column', key + `-F${lv}-COL-${axisX(ix + 1)}${axisY(iy)}`, id,
-              '梁端搭右柱', { plane: 'x' });
+              '梁端搭右柱', { plane: 'beam_axis' });
           }
         }
         for (let ix = 0; ix < xs.length; ix++) {
           for (let iy = 0; iy < ys.length - 1; iy++) {
-            const ya = loc.y0 + ys[iy], yb = loc.y0 + ys[iy + 1], x = loc.x0 + xs[ix];
+            const bb = xf.TBox(xs[ix] - spec.beam_second.w / 2, xs[ix] + spec.beam_second.w / 2, ys[iy], ys[iy + 1]);
             const id = key + `-F${lv}-BM2-${axisX(ix)}${axisY(iy)}-${axisX(ix)}${axisY(iy + 1)}`;
             add(id, 'beam', 'structure', 'structural',
-              x - spec.beam_second.w / 2, x + spec.beam_second.w / 2, ya, yb,
+              bb[0], bb[1], bb[2], bb[3],
               top - spec.slab_mm - spec.beam_second.h, top - spec.slab_mm,
-              { axis: `${axisX(ix)}${axisY(iy)}-${axisX(ix)}${axisY(iy + 1)}`, storey: lv, beam_class: 'second' });
+              { axis: `${axisX(ix)}${axisY(iy)}-${axisX(ix)}${axisY(iy + 1)}`, storey: lv, beam_class: 'second',
+                local_endpoints: [[xs[ix], ys[iy]], [xs[ix], ys[iy + 1]]],
+                world_endpoints: [xf.T(xs[ix], ys[iy]), xf.T(xs[ix], ys[iy + 1])] });
           }
         }
-        /* 板：每跨一块 */
+        /* 板：每跨一块，经 xf 变换 */
         for (let iy = 0; iy < ys.length - 1; iy++) {
           for (let ix = 0; ix < xs.length - 1; ix++) {
+            const sb = xf.TBox(xs[ix], xs[ix + 1], ys[iy], ys[iy + 1]);
             const id = key + `-F${lv}-SLB-${axisX(ix)}${axisY(iy)}`;
             add(id, 'slab', 'structure', 'structural',
-              loc.x0 + xs[ix], loc.x0 + xs[ix + 1], loc.y0 + ys[iy], loc.y0 + ys[iy + 1],
-              top - spec.slab_mm, top, { bay: `${axisX(ix)}${axisY(iy)}`, storey: lv });
+              sb[0], sb[1], sb[2], sb[3], top - spec.slab_mm, top,
+              { bay: `${axisX(ix)}${axisY(iy)}`, storey: lv,
+                local_center: [(xs[ix] + xs[ix + 1]) / 2, (ys[iy] + ys[iy + 1]) / 2] });
             rel(`REL-${id}-SUP`, 'slab_on_beam', key + `-F${lv}-BM-${axisX(ix)}${axisY(iy)}-${axisX(ix + 1)}${axisY(iy)}`, id,
               '板支承于主梁', { plane: 'z', contact_z: top - spec.slab_mm });
           }
         }
-        /* 围护：四面墙段（教学简化，洞口留到 P4 的窗/门占位） */
+        /* 围护：四面墙段（局部坐标定义后经 xf 变换，FIX-01） */
         const wt = spec.envelope.thickness;
         const walls = [
-          { id: 'S', box: [ox0, ox0 + ow, oy0 - wt, oy0] },
-          { id: 'N', box: [ox0, ox0 + ow, oy0 + od, oy0 + od + wt] },
-          { id: 'W', box: [ox0 - wt, ox0, oy0, oy0 + od] },
-          { id: 'E', box: [ox0 + ow, ox0 + ow + wt, oy0, oy0 + od] }
+          { id: 'S', box: xf.TBox(0, W, -wt, 0) },
+          { id: 'N', box: xf.TBox(0, W, D, D + wt) },
+          { id: 'W', box: xf.TBox(-wt, 0, 0, D) },
+          { id: 'E', box: xf.TBox(W, W + wt, 0, D) }
         ];
         for (const w of walls) {
           const id = key + `-F${lv}-ENV-${w.id}`;
@@ -238,22 +299,23 @@
             { side: w.id, storey: lv, note: '外围护墙段（教学简化；洞口与幕墙细节见 ARCH-10）' });
         }
       }
-      /* 屋面 P5 */
+      /* 屋面 P5：经 xf 变换 */
       const roofZ = z0 + spec.storeys * spec.storey_mm;
-      add(key + '-ROOF', 'roof', 'envelope', 'non_structural', ox0, ox0 + ow, oy0, oy0 + od,
+      const rb = xf.TBox(0, W, 0, D);
+      add(key + '-ROOF', 'roof', 'envelope', 'non_structural', rb[0], rb[1], rb[2], rb[3],
         roofZ - spec.slab_mm, roofZ, { note: '屋面（不含出屋面构造，GAP-115 延续）' });
 
-      /* 室内 P5：隔墙、吊顶、面层（每栋一套样板） */
-      const partitionX = ox0 + ow * 0.55;
-      add(key + '-PART', 'partition', 'interior', 'non_structural',
-        partitionX - 60, partitionX + 60, oy0 + 1000, oy0 + od - 1000, z0, z0 + 2700,
+      /* 室内 P5：隔墙、吊顶、面层（局部坐标经 xf 变换） */
+      const px = W * 0.55;
+      const pb = xf.TBox(px - 60, px + 60, 1000, D - 1000);
+      add(key + '-PART', 'partition', 'interior', 'non_structural', pb[0], pb[1], pb[2], pb[3], z0, z0 + 2700,
         { storey: 1, note: '室内隔墙样板' });
-      add(key + '-CEIL', 'ceiling', 'interior', 'non_structural',
-        ox0 + 200, ox0 + ow - 200, oy0 + 200, oy0 + od - 200,
+      const cb = xf.TBox(200, W - 200, 200, D - 200);
+      add(key + '-CEIL', 'ceiling', 'interior', 'non_structural', cb[0], cb[1], cb[2], cb[3],
         roofZ - spec.storey_mm + 2600, roofZ - spec.storey_mm + 2620,
         { storey: spec.storeys, note: '吊顶样板' });
-      add(key + '-FINISH', 'finishes', 'interior', 'non_structural',
-        ox0 + 200, ox0 + ow - 200, oy0 + 200, oy0 + od - 200,
+      const fb = xf.TBox(200, W - 200, 200, D - 200);
+      add(key + '-FINISH', 'finishes', 'interior', 'non_structural', fb[0], fb[1], fb[2], fb[3],
         z0 + 1, z0 + 21, { note: '地面面层样板 20 mm' });
     }
 
@@ -359,12 +421,59 @@
       for (const d of s.depends_on || []) construction.dependencies.push({ type: s.type, phase: s.phase, depends_on: d });
     }
 
-    /* =============== 运动学：吊装（真实平移路径）+ 塔吊回转 =============== */
+    /* =============== 运动学：吊装（真实平移路径）+ 塔吊回转 ===============
+     * FIX-02：安装目标/目标 bbox 从实际构件推导，不再手填。
+     * 坐标语义 = mesh.position 驱动的构件 bbox 中心。 */
+    const compIndex = new Map(comps.map(c => [c.id, c]));
     for (const lift of constr.lifts) {
+      const targetComp = compIndex.get(lift.object_id);
+      if (!targetComp) {
+        /* 目标构件不存在仍生成运动，但用标记让 CS9 检出（不静默跳过） */
+        kinematics.push({ id: 'KIN-' + lift.id, kind: 'lift', axis: 'xyz',
+          object: lift.object_id, source_position: lift.source_position,
+          lift_path: [lift.source_position, lift.lift_via, lift.source_position],
+          installation_target: null, expected_component_bbox: null,
+          from: lift.source_position, via: lift.lift_via, to: lift.source_position,
+          frames: [lift.start_frame, lift.end_frame], missing_target: true, note: lift.note });
+        continue;
+      }
+      const instCenter = targetComp.center.slice();
+      const instBBox = { min: targetComp.bbox.min.slice(), max: targetComp.bbox.max.slice() };
+      /* 柱：验证柱底与基础顶吻合；梁：验证梁端与对应柱支承吻合 */
+      let supportCheck = null;
+      if (targetComp.type === 'column') {
+        const fndId = targetComp.attrs.building + '-FND-' + targetComp.attrs.axis;
+        const fnd = compIndex.get(fndId);
+        supportCheck = { kind: 'column_bottom_on_foundation_top', support_id: fndId,
+          column_bottom_z: instBBox.min[2], support_top_z: fnd ? fnd.bbox.max[2] : null,
+          gap_mm: fnd ? instBBox.min[2] - fnd.bbox.max[2] : null };
+      } else if (targetComp.type === 'beam') {
+        const ends = (targetComp.attrs.world_endpoints || []).map(p => p.slice());
+        const cols = [];
+        for (const ep of ends) {
+          let best = null, bd = Infinity;
+          for (const c of comps) {
+            if (c.type !== 'column' || c.attrs.storey !== targetComp.attrs.storey || c.attrs.building !== targetComp.attrs.building) continue;
+            const d = Math.hypot(c.center[0] - ep[0], c.center[1] - ep[1]);
+            if (d < bd) { bd = d; best = c; }
+          }
+          cols.push({ endpoint: ep, column_id: best ? best.id : null,
+            column_center: best ? best.center.slice() : null, planar_gap_mm: best ? bd : null });
+        }
+        supportCheck = { kind: 'beam_ends_on_columns', ends: cols };
+      }
+      const path = [lift.source_position.slice(), lift.lift_via.slice(), instCenter.slice()];
       kinematics.push({
         id: 'KIN-' + lift.id, kind: 'lift', axis: 'xyz',
-        object: lift.object, from: lift.from, via: lift.via, to: lift.to,
-        frames: lift.frames, note: lift.note
+        object: lift.object_id, object_id: lift.object_id,
+        source_position: lift.source_position.slice(), lift_path: path,
+        installation_target: instCenter, expected_component_bbox: instBBox,
+        installation_tolerance_mm: lift.installation_tolerance_mm,
+        support_check: supportCheck,
+        /* 渲染别名：路径点 = 构件中心位置（不是底面标高） */
+        from: lift.source_position.slice(), via: lift.lift_via.slice(), to: instCenter.slice(),
+        frames: [lift.start_frame, lift.end_frame],
+        start_frame: lift.start_frame, end_frame: lift.end_frame, note: lift.note
       });
     }
     const crane = constr.temp_facilities.find(f => f.kind === 'tower_crane');
@@ -382,6 +491,62 @@
         construction.componentPhase[c.id] = 0;
       }
     }
+
+    /* =============== FIX-03：P3 内部逐层施工时间轴 ===============
+     * 从构件真实 (building, storey, 结构类型) 依赖生成步骤，不硬编码层数。
+     * 顺序：每栋每层 = 柱 → 主梁 → 次梁 → 板；跨楼层按 storey 递增。
+     * 每构件带 install_step / install_frame_start / install_frame_end，供按帧回放。
+     */
+    const p3Window = constr.phase_frames[3]; // [84,170]
+    const structureTypes = { column: 1, beam_main: 2, beam_second: 3, slab: 4 };
+    const rankOf = c => {
+      if (c.type === 'column') return 1;
+      if (c.type === 'beam') return c.attrs.beam_class === 'main' ? 2 : 3;
+      if (c.type === 'slab') return 4;
+      return 0;
+    };
+    const structComps = comps.filter(c => c.group === 'structure' && c.attrs.storey != null);
+    const floors = Array.from(new Set(structComps.map(c => c.attrs.storey))).sort((a, b) => a - b);
+    const buildingsOrdered = buildingSpecs.map(b => b.key);
+    const p3Steps = [];
+    const span = p3Window[1] - p3Window[0];
+    const groups = []; // {storey, building, rank, members}
+    for (const st of floors) {
+      for (const bk of buildingsOrdered) {
+        for (const rank of [1, 2, 3, 4]) {
+          const members = structComps.filter(c => c.attrs.storey === st && c.attrs.building === bk && rankOf(c) === rank);
+          if (members.length) groups.push({ storey: st, building: bk, rank, members });
+        }
+      }
+    }
+    const stepName = { 1: '柱安装', 2: '主梁安装', 3: '次梁安装', 4: '楼板安装' };
+    groups.forEach((g, i) => {
+      const t0 = p3Window[0] + Math.round(span * i / groups.length);
+      const t1 = p3Window[0] + Math.round(span * (i + 1) / groups.length);
+      const stepId = 'P3-' + String(i + 1).padStart(2, '0');
+      const depends = [];
+      /* 前置：同楼同层上一 rank；否则同楼下一层最后一步 */
+      const prevSame = groups.find(x => x.storey === g.storey && x.building === g.building && x.rank === g.rank - 1);
+      if (prevSame) depends.push('P3-' + String(groups.indexOf(prevSame) + 1).padStart(2, '0'));
+      else {
+        const prevFloor = groups.filter(x => x.building === g.building && x.storey === g.storey - 1).pop();
+        if (prevFloor) depends.push('P3-' + String(groups.indexOf(prevFloor) + 1).padStart(2, '0'));
+      }
+      p3Steps.push({ id: stepId, phase: 3, storey: g.storey, building: g.building, rank: g.rank,
+        type: ['column', 'beam_main', 'beam_second', 'slab'][g.rank - 1],
+        label: `P3-${String(i + 1).padStart(2, '0')} ${g.building} F${g.storey} ${stepName[g.rank]}`,
+        depends_on: depends, component_ids: g.members.map(c => c.id),
+        frame_start: t0, frame_end: t1 });
+      for (const c of g.members) {
+        c.attrs.install_step = stepId;
+        c.attrs.install_frame_start = t0;
+        c.attrs.install_frame_end = t1;
+      }
+    });
+    construction.p3_steps = p3Steps;
+    /* 构件安装步骤映射（可按帧确定重建） */
+    construction.componentInstallStep = {};
+    for (const c of comps) if (c.attrs.install_step) construction.componentInstallStep[c.id] = c.attrs.install_step;
 
     /* =============== 派生数据 =============== */
     const byId = new Map(comps.map(c => [c.id, c]));

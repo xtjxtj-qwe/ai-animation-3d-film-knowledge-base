@@ -33,7 +33,12 @@
         { id: 'T-SOUTH', y0: 0, y1: 70000, z: 0 },
         { id: 'T-NORTH', y0: 70000, y1: 140000, z: 600 }
       ],
-      ramp: { id: 'RAMP-ACCESS', x0: 150000, x1: 153000, y0: 65200, y1: 72400, rise: 600,
+      /* FIX-04：坡道改为显式三维坡面。坡向 +Y，起点接南台地(z=0)，终点接北台地(z=600)。
+       * 顶点由 start/end + width 推导；不再用水平 AABB 盒体冒充坡面。
+       * 1:12 仍为教学假设，不得据此宣称满足实际无障碍规范。 */
+      ramp: { id: 'SITE-RAMP', x0: 150000, x1: 153000, y0: 65200, y1: 72400, rise: 600,
+        start: [151500, 65200, 0], end: [151500, 72400, 600],
+        width_mm: 3000, direction: '+Y',
         note: '1:12 无障碍坡道教学表达（坡长 7200 / 高差 600），非规范符合性声明' },
       /* 道路：环路（宽 6000）+ 主入口（南）+ 次入口（东） */
       roads: [
@@ -183,14 +188,18 @@
         { id: 'SCAFF-1', kind: 'scaffold', x0: 60000, x1: 89000, y0: 80000, y1: 83000, h: 12000,
           active_phases: [3, 4] }
       ],
-      /* 吊装动画三要素：对象、起吊路径、目标位与完成态 */
+      /* FIX-02：吊装数据结构化。坐标语义统一为“构件 bbox 中心位置”（运动驱动 mesh.position）。
+       * installation_target / bbox 由 model.js 从实际构件 bbox 计算并回写，禁止手填旧范围。
+       * from/via/to 保留为渲染插值别名（= source_position / lift_path / installation_target）。 */
       lifts: [
-        { id: 'LIFT-COL-1', object: 'BLD-MAIN-F1-COL-1A',
-          from: [38000, 70000, 200], via: [52000, 82000, 6000], to: [52000, 82000, 600],
-          frames: [86, 104], note: '教学假设：柱从场地堆场起吊至 F1 轴 A1 就位' },
-        { id: 'LIFT-BEAM-1', object: 'BLD-MAIN-F1-BM-1A-2A',
-          from: [40000, 68000, 200], via: [64000, 82000, 5200], to: [64000, 82000, 420],
-          frames: [112, 132], note: '教学假设：主梁起吊至 F1 A1-A2 就位' }
+        { id: 'LIFT-COL-1', object_id: 'BLD-MAIN-F1-COL-1A',
+          source_position: [38000, 70000, 400], lift_via: [45000, 76000, 6000],
+          installation_tolerance_mm: 50, start_frame: 86, end_frame: 104,
+          note: '教学假设：柱从场地堆场平放起吊至 F1 轴 1A 就位；目标中心由实际 bbox 推导' },
+        { id: 'LIFT-BEAM-1', object_id: 'BLD-MAIN-F1-BM-1A-2A',
+          source_position: [40000, 68000, 300], lift_via: [50000, 76000, 5200],
+          installation_tolerance_mm: 50, start_frame: 112, end_frame: 132,
+          note: '教学假设：主梁起吊至 F1 轴 1A-2A 就位；目标中心由实际 bbox 推导' }
       ],
       /* 阶段切换时间轴（240 帧 / 8s） */
       phase_frames: [[0, 30], [30, 56], [56, 84], [84, 170], [170, 205], [205, 240]]
@@ -212,12 +221,13 @@
         bird: { type: 'persp', dir: [0.4, -0.6, 0.8], label: '鸟瞰' },
         street: { type: 'persp', dir: [0.1, -1, 0.15], label: '街道视角' }
       },
-      /* 相机路径关键帧（世界坐标 m）：真实镜头位移 */
+      /* 相机路径关键帧（世界坐标 m）：真实镜头位移。
+       * FIX-06：f160 原仅有 dir 描述，被相机插值过滤器忽略；现补齐 pos/target。 */
       path: [
-        { f: 0, pos: [0, 175, 185], target: [0, 0, 0] },
-        { f: 80, pos: [-105, 140, 150], target: [0, 0, 0] },
-        { f: 160, dir: [0.4, -0.6, 0.8], label: '鸟瞰推进' },
-        { f: 240, pos: [35, 95, 125], target: [0, 5, 0] }
+        { f: 0, pos: [0, 175, 185], target: [0, 0, 0], role: '全景起点' },
+        { f: 80, pos: [-105, 140, 150], target: [0, 0, 0], role: '西向推进' },
+        { f: 160, pos: [-40, 118, 158], target: [0, 3, 0], role: '鸟瞰推进（原缺失关键帧）' },
+        { f: 240, pos: [35, 95, 125], target: [0, 5, 0], role: '终点俯瞰' }
       ]
     },
 

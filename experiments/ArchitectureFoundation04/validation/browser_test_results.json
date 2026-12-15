@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total": 16,
-    "passed": 16,
+    "total": 23,
+    "passed": 23,
     "failed": 0,
     "ok": true
   },
@@ -20,9 +20,9 @@
     },
     {
       "id": "B03",
-      "name": "浏览器内 32 项检查全绿",
+      "name": "浏览器内 37 项结构检查全绿（FIX 后新增 5 项）",
       "pass": true,
-      "detail": "32/32"
+      "detail": "37/37"
     },
     {
       "id": "B04",
@@ -34,13 +34,13 @@
       "id": "B05",
       "name": "施工阶段随帧推进，可见构件数单调增加",
       "pass": true,
-      "detail": "P0:23 → P1:26 → P2:69 → P3:446 → P4:482 → P5:506"
+      "detail": "P0:23 → P1:26 → P2:69 → P3:241 → P4:482 → P5:494"
     },
     {
       "id": "B06",
       "name": "吊装构件世界坐标随帧真实位移（非相机冒充）",
       "pass": true,
-      "detail": "BLD-MAIN-F1-COL-1A Δ18.44 m [-52,0.2,0]→[-38,0.6,-12]"
+      "detail": "BLD-MAIN-F1-COL-1A Δ18.54 m [-52,0.4,0]→[-38,2.31,-12]"
     },
     {
       "id": "B07",
@@ -52,13 +52,13 @@
       "id": "B08",
       "name": "相机随帧真实移动（独立于物体运动）",
       "pass": true,
-      "detail": "Δcam 82.4 m"
+      "detail": "Δcam 74.7 m"
     },
     {
       "id": "B09",
       "name": "布局 A/B/C 切换改变真实建筑坐标与 hash",
       "pass": true,
-      "detail": "e92ecf33 / 18a43f4d / 43d075c1"
+      "detail": "e92ecf33 / 18a43f4d / 6c21fcfb"
     },
     {
       "id": "B10",
@@ -101,6 +101,48 @@
       "name": "塔吊臂为可见子构件且随父节点真实扫过",
       "pass": true,
       "detail": "CRANE-1 吊臂端点 Δ16.97 m"
+    },
+    {
+      "id": "B17",
+      "name": "FIX-03 浏览器逐层施工：柱→主梁→次梁→板，跨层不倒置",
+      "pass": true,
+      "detail": "BLD-MAIN F1: 柱→梁→板→F2柱 顺序成立"
+    },
+    {
+      "id": "B18",
+      "name": "FIX-03 时间轴前进/回退确定性重建",
+      "pass": true,
+      "detail": "96/239 双向重放一致"
+    },
+    {
+      "id": "B19",
+      "name": "FIX-04 坡道为真实倾斜三角网格",
+      "pass": true,
+      "detail": "BufferGeometry 4v/2t 高差 600mm 坡比 1:12.0"
+    },
+    {
+      "id": "B20",
+      "name": "FIX-05 InstancedMesh 真实分组与实例ID映射",
+      "pass": true,
+      "detail": "3 组 / 12 实例，ID 全映射"
+    },
+    {
+      "id": "B21",
+      "name": "FIX-05 三档 LOD 切换不跳位、身份不变",
+      "pass": true,
+      "detail": "可见对象 494→417→0；draw calls 555→422→5"
+    },
+    {
+      "id": "B22",
+      "name": "FIX-06 相机四关键帧完整且插值连续",
+      "pass": true,
+      "detail": "4 帧有效；f159→161 Δ1.86 m"
+    },
+    {
+      "id": "B23",
+      "name": "FIX-05 性能实测：12/100/500 Mesh vs InstancedMesh",
+      "pass": true,
+      "detail": "12/mesh:12dc/0.283ms 12/instanced:1dc/0.225ms 100/mesh:100dc/0.483ms 100/instanced:1dc/0.25ms 500/mesh:500dc/1.892ms 500/instanced:1dc/0.25ms"
     }
   ]
 }

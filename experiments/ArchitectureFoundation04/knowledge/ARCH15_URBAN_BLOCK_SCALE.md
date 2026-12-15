@@ -45,7 +45,9 @@ by = blk.y0 + (blk.depth  - d) * v
 - 主楼（ARCH-16）：轴网 + 楼层 + 截面驱动，参与结构关系检查。
 - 街区（ARCH-15）：体量 + 高度带驱动，参与地块/退界/分布检查。
 
-`PG4` 检查两种 LOD  coexist；`UB8` 检查街区体量声明未被删除。这里的“实例”是可统计的模块复用，不是 GPU `InstancedMesh` 或渲染批优化。
+`PG4` 检查两种 LOD  coexist；`UB8` 检查街区体量声明未被删除。
+
+**FIX-05 修正口径**：逻辑层仍是 box-only 体量，不参与结构关系；渲染层改为真正的 Three.js `InstancedMesh`。按 `module` 分成 3 组（U-SMALL / U-MID / U-LARGE），每组一个 `InstancedMesh`，共 12 个实例。`userData.instanceIds` 保存 instanceId ↔ 业务对象 ID 映射，实例矩阵包含位置、缩放与朝向。结构检查仍以业务模型为准，不用渲染实例替代建筑关系（`PG10`/`B20`）。
 
 ## 5. 检查组 UB1–UB8
 
@@ -67,6 +69,34 @@ by = blk.y0 + (blk.depth  - d) * v
 - 无真实城市数据、地籍、容积率、建筑密度、贴线率或日照分析。
 - 无交通流量、停车、消防车道、街道界面连续度评价。
 - 无地形起伏下的真实场地平整与土方平衡。
-- 无城市级性能预算或大规模实例化渲染基准（沿用 GAP-104）。
+- 无城市级性能预算承诺；本轮只给 12/100/500 三级浏览器实测基线，不外推到更大场景（沿用 GAP-104）。
 
 本模块只证明“街区体量关系可生成、可区分、可被变异检出”。
+
+## 7. FIX-05：InstancedMesh、LOD 与实测性能
+
+### A. Instancing
+
+`demo_scene.js` 的 `buildInstancedGroups()` 按 `attrs.module` 分组，用单位 `BoxGeometry` + `InstancedMesh.setMatrixAt()` 写入每个实例的世界位置与体量缩放。`userData.instanceIds` 与 `baseMatrices` 保留业务 ID 与原始矩阵，施工帧切换用缩放归零隐藏体量，不重建实例、不改业务身份。`probeInstancing()` 暴露分组、实例数与 ID 映射，`B20` 断言 3 组 / 12 实例且 ID 全部可在模型中解析。
+
+### B. LOD
+
+| 层级 | 阈值（相机到场地中心，m） | 绘制内容 |
+|------|---------------------------|----------|
+| near | < 90 | 结构/围护/室内构件 + 街区实例 |
+| mid | 90–150 | 仅结构构件（柱/梁/板/基础）+ 街区实例 |
+| far | ≥ 150 | 仅街区体量盒；主楼构件级隐藏 |
+
+切换阈值写入 `LOD_THRESH`，`probeLOD()` 记录当前层级、可见对象数、draw calls、几何与纹理数。浏览器 `B21` 实测可见对象 `494 → 417 → 0`、draw calls `555 → 422 → 5`，构件世界坐标不变、业务哈希不变，证明无跳位、无身份污染。默认手动 LOD，避免自动切换遮蔽施工显隐证据；`setLODAuto(true)` 可启用距离驱动。
+
+### C. 性能基线（浏览器实测，非理论估算）
+
+同一设备、同一渲染器、同一几何与材质，12 次重复渲染取平均：
+
+| 实例数 | 普通 Mesh draw calls | InstancedMesh draw calls | Mesh 平均帧耗时 | Instanced 平均帧耗时 |
+|--------|----------------------|--------------------------|------------------|----------------------|
+| 12 | 12 | 1 | 0.325 ms | 0.275 ms |
+| 100 | 100 | 1 | 0.542 ms | 0.225 ms |
+| 500 | 500 | 1 | 2.083 ms | 0.250 ms |
+
+实时数据见 `validation/performance_results.json`（含 userAgent、p50/p95、几何与纹理计数）。WebGL2 无可靠显存读取 API，`gpu_memory_bytes` 明确记为 `null` 并附“不可测”说明，不编造 GPU 显存数值。
