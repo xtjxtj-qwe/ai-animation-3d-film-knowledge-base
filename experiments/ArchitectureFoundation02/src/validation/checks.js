@@ -277,7 +277,7 @@
     /* E. 竖向交通 ---------------------------------------------------------- */
     (function E1() {
       const errs = [];
-      const riser = p.stair.riser;
+      const riser = p.stair.riser, tt = p.stair.tread_thickness, rt = p.stair.riser_thickness;
       const nT = p.derived.treads_per_flight;
       for (const s of p.storeys) {
         const seq = [];
@@ -291,22 +291,40 @@
           if (!c) { missing++; continue; }
           seq.push(c.z_range[1]);
         }
-        if (missing) { errs.push(`S${s.index} 缺少 ${missing} 级踏步/平台（应 ${need.length} 件）`); continue; }
+        if (missing) { errs.push(`S${s.index} 缺少 ${missing} 级踏面/平台（应 ${need.length} 件）`); continue; }
         seq.push(s.z1);
         let prev = s.z0;
         for (const top of seq) {
           if (!units.isClose(top - prev, riser, TOL)) errs.push(`S${s.index} 踢面 ${(top - prev).toFixed(1)} ≠ ${riser}`);
           prev = top;
         }
+
+        /* 每一级必须有独立踢面板：高 + 踏面厚 = 150，顶面顶住踏面底，宽度 = riser_thickness，
+           且位于该级踏面的前缘（A 跑在前缘 +x 侧，B 跑在前缘 -x 侧）。 */
+        for (const f of ['A', 'B']) {
+          for (let k = 1; k <= nT; k++) {
+            const t = model.byId.get(`STAIR-${s.index}-${f}-${k}`);
+            const rb = model.byId.get(`STAIR-${s.index}-${f}-${k}-R`);
+            if (!t) { errs.push(`S${s.index}${f}-${k} 踏面缺失`); continue; }
+            if (!rb) { errs.push(`S${s.index}${f}-${k} 踢面板缺失`); continue; }
+            if (!units.isClose(rb.size[2] + tt, riser, TOL)) errs.push(`${rb.id} 踢面板 ${rb.size[2]} + 踏面 ${tt} ≠ ${riser}`);
+            if (!units.isClose(rb.z_range[1], t.z_range[0], TOL)) errs.push(`${rb.id} 顶 ${rb.z_range[1]} ≠ 踏面底 ${t.z_range[0]}`);
+            if (!units.isClose(rb.z_range[0], t.z_range[0] - (riser - tt), TOL)) errs.push(`${rb.id} 底标高与踢面高不符`);
+            if (!units.isClose(rb.size[0], rt, TOL)) errs.push(`${rb.id} 踢面板宽 ${rb.size[0]} ≠ ${rt}`);
+            if (f === 'A' && !units.isClose(rb.bbox.min[0], t.bbox.min[0], TOL)) errs.push(`${rb.id} 不在踏面前缘（+x）`);
+            if (f === 'B' && !units.isClose(rb.bbox.max[0], t.bbox.max[0], TOL)) errs.push(`${rb.id} 不在踏面前缘（-x）`);
+          }
+        }
       }
-      add('E1-STAIR-RISERS', 'E', '每层踢面数=层高/踢面高，逐级等高且首末级对上楼层标高', errs.length === 0,
-        errs.length ? errs.slice(0, 3).join('; ') : `${p.derived.risers_per_storey} 级/层 × ${p.storeys.length} 层，逐级 150 mm`);
+      add('E1-STAIR-RISERS', 'E', '每层 26 个竖向高差、逐级=踢面高；每一级都有踢面板且高+踏面厚=踢面高', errs.length === 0,
+        errs.length ? errs.slice(0, 4).join('; ') : `${p.derived.risers_per_storey} 个高差/层 × ${p.storeys.length} 层，踢面板 ${riser - tt}+${tt}=${riser} mm`);
     })();
 
     (function E2() {
       const errs = [];
       const nT = p.derived.treads_per_flight;
-      const tread = p.stair.tread;
+      const tread = p.stair.tread, tt = p.stair.tread_thickness, rt = p.stair.riser_thickness, wt = p.stair.waist_thickness;
+      const fw = p.stair.flight_width;
       const well = p.stair.well;
       for (const s of p.storeys) {
         for (const f of ['A', 'B']) {
@@ -317,39 +335,99 @@
             if (!st) { lost++; continue; }
             steps.push(st);
           }
-          if (lost) { errs.push(`S${s.index}${f} 缺少 ${lost} 级踏步`); continue; }
+          if (lost) { errs.push(`S${s.index}${f} 缺少 ${lost} 块踏面`); continue; }
           for (const st of steps) {
-            if (!units.isClose(st.size[0], tread, TOL)) errs.push(`${st.id} 踏步深 ${st.size[0]} ≠ ${tread}`);
+            if (!units.isClose(st.size[0], tread, TOL)) errs.push(`${st.id} 踏面深 ${st.size[0]} ≠ ${tread}`);
+            if (!units.isClose(st.size[2], tt, TOL)) errs.push(`${st.id} 踏面厚 ${st.size[2]} ≠ ${tt}（踏面厚度必须独立且恒定）`);
+            if (!units.isClose(st.size[1], fw, TOL)) errs.push(`${st.id} 梯段宽 ${st.size[1]} ≠ ${fw}`);
             if (!insideRect(st, well)) errs.push(`${st.id} 超出楼梯井`);
           }
           steps.sort((a, b) => a.center[0] - b.center[0]);
           for (let i = 0; i + 1 < steps.length; i++) {
             const gap = steps[i + 1].bbox.min[0] - steps[i].bbox.max[0];
-            if (!units.isClose(gap, 0, TOL)) errs.push(`S${s.index}${f} 第 ${i + 1}/${i + 2} 级不连续（${gap.toFixed(1)}）`);
+            if (!units.isClose(gap, 0, TOL)) errs.push(`S${s.index}${f} 第 ${i + 1}/${i + 2} 级间有 ${gap.toFixed(1)} 缝隙`);
+          }
+          /* 沿上行方向逐级升高：A 跑 +x，B 跑 -x。位置顺序与编号必须一致，
+             否则就是梯段方向接反（踢面会朝下）。 */
+          const upOrder = f === 'A' ? steps : steps.slice().reverse();
+          for (let i = 0; i + 1 < upOrder.length; i++) {
+            const rise = upOrder[i + 1].z_range[1] - upOrder[i].z_range[1];
+            if (!units.isClose(rise, p.stair.riser, TOL)) errs.push(`S${s.index}${f} ${upOrder[i].id}→${upOrder[i + 1].id} 上升 ${rise.toFixed(1)}（方向或标高错误）`);
+          }
+          /* 梯段板：每级一块，托在踏面下，从踏面前缘退让 rt，厚度恒定 */
+          for (let k = 1; k <= nT; k++) {
+            const w = model.byId.get(`STAIR-${s.index}-${f}-${k}-W`);
+            const t = model.byId.get(`STAIR-${s.index}-${f}-${k}`);
+            if (!w) { errs.push(`STAIR-${s.index}-${f}-${k}-W 梯段板缺失`); continue; }
+            if (!units.isClose(w.size[2], wt, TOL)) errs.push(`${w.id} 梯段板厚 ${w.size[2]} ≠ ${wt}`);
+            if (!units.isClose(w.z_range[1], t.z_range[0], TOL)) errs.push(`${w.id} 顶未托住踏面底`);
+            if (!units.isClose(w.size[1], fw, TOL)) errs.push(`${w.id} 梯段板宽 ${w.size[1]} ≠ ${fw}`);
+          }
+          /* 同层楼梯构件之间不得有未声明的体积穿插（踏面/踢面/梯段板/平台） */
+          const parts = model.components.filter(c => c.type.indexOf('stair_') === 0 && c.level === s.level_below);
+          for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
+            const v = overlapVolume(parts[i], parts[j]);
+            if (v > 1000) errs.push(`${parts[i].id} × ${parts[j].id} 穿插 ${Math.round(v / 1000)}k mm³`);
           }
         }
       }
-      add('E2-STAIR-TREADS', 'E', '踏步深度一致、逐级连续、不越出楼梯井', errs.length === 0,
-        errs.length ? errs.slice(0, 3).join('; ') : `${nT} 级/跑 × 2 跑 × ${p.storeys.length} 层，踏步 280 连续`);
+      add('E2-STAIR-TREADS', 'E', '踏面深度/厚度恒定、逐级连续、方向正确、梯段板托住踏面、楼梯构件互不穿插', errs.length === 0,
+        errs.length ? errs.slice(0, 4).join('; ') : `${nT} 级/跑 × 2 跑 × ${p.storeys.length} 层，踏面 ${tread}×${tt}，梯段板 ${wt}`);
     })();
 
     (function E3() {
       const errs = [];
       const midZ = p.derived.mid_landing_z_mm;
+      const lt = p.stair.landing_thickness, riser = p.stair.riser, nT = p.derived.treads_per_flight;
       for (const s of p.storeys) {
         const low = model.byId.get(`STAIR-${s.index}-LOW`);
         const mid = model.byId.get(`STAIR-${s.index}-MID`);
+        if (!low || !mid) { errs.push(`S${s.index} 平台缺失`); continue; }
         if (!units.isClose(low.z_range[1], s.z0, TOL)) errs.push(`${low.id} 顶 ${low.z_range[1]} ≠ 楼层 ${s.z0}`);
         if (!units.isClose(mid.z_range[1], s.z0 + midZ, TOL)) errs.push(`${mid.id} 顶 ${mid.z_range[1]} ≠ 半层 ${s.z0 + midZ}`);
+        if (!units.isClose(low.size[2], lt, TOL)) errs.push(`${low.id} 厚 ${low.size[2]} ≠ ${lt}（平台厚=踢面高，边缘即第 13 级踢面）`);
+        if (!units.isClose(mid.size[2], lt, TOL)) errs.push(`${mid.id} 厚 ${mid.size[2]} ≠ ${lt}`);
         const eWall = model.byId.get(`CORE-W-S${s.index}-E-1`);
         if (!touch(mid, eWall, 'x').ok) errs.push(`${mid.id} 未搭在东侧筒壁`);
         if (s.index > 1) {
           const plate = model.byId.get(`CORE-FLOOR-${s.level_below}-S`);
           if (!touch(low, plate, 'y').ok) errs.push(`${low.id} 与同层核心筒楼面不连续`);
         }
+        /* 四处必须真实衔接（面接触，不是贴边）：
+           1) 楼层平台 ← A 跑起步踢面板（z）
+           2) 中间平台 ← B 跑起步踢面板（z）
+           3) 中间平台底 ← A 跑末级踏面顶（z）
+           4) 上层楼层平台底 ← B 跑末级踏面顶（z） */
+        const a1 = model.byId.get(`STAIR-${s.index}-A-1-R`);
+        if (!a1) errs.push(`S${s.index} A 跑起步踢面板缺失`);
+        else if (!touch(a1, low, 'z').ok) errs.push(`${a1.id} 未落在楼层平台上`);
+        const b1 = model.byId.get(`STAIR-${s.index}-B-1-R`);
+        if (!b1) errs.push(`S${s.index} B 跑起步踢面板缺失`);
+        else if (!touch(b1, mid, 'z').ok) errs.push(`${b1.id} 未落在中间平台上`);
+        const aTop = model.byId.get(`STAIR-${s.index}-A-${nT}`);
+        if (!aTop) errs.push(`S${s.index} A 跑末级踏面缺失`);
+        else if (!touch(aTop, mid, 'z').ok) errs.push(`${aTop.id} 与中间平台底未接触`);
+        const bTop = model.byId.get(`STAIR-${s.index}-B-${nT}`);
+        if (!bTop) errs.push(`S${s.index} B 跑末级踏面缺失`);
+        else if (s.index < p.storeys.length) {
+          const upLow = model.byId.get(`STAIR-${s.index + 1}-LOW`);
+          if (!touch(bTop, upLow, 'z').ok) errs.push(`${bTop.id} 与上层楼层平台底未接触`);
+          if (!units.isClose(bTop.z_range[1], s.z1 - riser, TOL)) errs.push(`${bTop.id} 顶 ${bTop.z_range[1]} ≠ ${s.z1 - riser}`);
+        } else {
+          /* 顶层：到达面由屋面板承担。屋面板厚 120 < 踢面 150，
+             还剩 30 mm 收口未表达（未开楼梯洞口，见 GAP-115）。这里只核对可核对的量。 */
+          const roof = model.byId.get(`SLB-RF-${p.core.bay}`);
+          if (!roof) errs.push('屋面核心筒分格板缺失');
+          else {
+            if (!units.isClose(roof.z_range[0] - bTop.z_range[1], riser - p.slab_mm, TOL)) {
+              errs.push(`顶层到达：踏面顶 ${bTop.z_range[1]} 到屋面板底 ${roof.z_range[0]} 的收口 ${(roof.z_range[0] - bTop.z_range[1]).toFixed(1)} ≠ ${riser - p.slab_mm}`);
+            }
+            if (!units.isClose(bTop.z_range[1], s.z1 - riser, TOL)) errs.push(`顶层末级踏面顶 ${bTop.z_range[1]} ≠ ${s.z1 - riser}`);
+          }
+        }
       }
-      add('E3-STAIR-LANDINGS', 'E', '楼层平台=楼层标高、中间平台=半层标高、平台有墙支承', errs.length === 0,
-        errs.length ? errs.slice(0, 4).join('; ') : `${p.storeys.length} 层平台标高与支承关系正确`);
+      add('E3-STAIR-LANDINGS', 'E', '平台标高/厚度正确，四处踏面↔平台衔接为真实面接触', errs.length === 0,
+        errs.length ? errs.slice(0, 4).join('; ') : `${p.storeys.length} 层平台标高/厚度正确，起步与到达共 ${p.storeys.length * 4} 处面接触`);
     })();
 
     (function E4() {
@@ -425,7 +503,7 @@
       const well = { min: [p.stair.well.x0, p.stair.well.y0, 0], max: [p.stair.well.x1, p.stair.well.y1, p.storeys.length * h - slab] };
       const intruders = [];
       for (const c of model.components) {
-        if (c.type === 'stair_step' || c.type === 'stair_landing') continue;
+        if (c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_waist' || c.type === 'stair_landing') continue;
         if (c.type === 'wall_core' || c.type === 'lift_shaft_wall') continue; // 边界墙体可贴边
         const inter = c.bbox.max[0] > well.min[0] + TOL && c.bbox.min[0] < well.max[0] - TOL &&
           c.bbox.max[1] > well.min[1] + TOL && c.bbox.min[1] < well.max[1] - TOL &&
@@ -437,7 +515,7 @@
     })();
 
     (function F3() {
-      const stair = model.components.filter(c => c.type === 'stair_step' || c.type === 'stair_landing');
+      const stair = model.components.filter(c => c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_waist' || c.type === 'stair_landing');
       const plates = model.components.filter(c => c.type === 'slab' || c.type === 'core_floor');
       const bad = [];
       for (const s of stair) for (const p2 of plates) {
@@ -478,7 +556,7 @@
       // 非结构类不得标成 structural（防止只改角色绕过结构身份判定）
       const structuralTypes = new Set(['foundation', 'column', 'beam_x', 'beam_y', 'beam_secondary',
         'slab', 'core_floor', 'wall_shear', 'wall_core']);
-      const circulationTypes = new Set(['stair_step', 'stair_landing', 'lift_shaft_wall', 'lift_door', 'lift_car']);
+      const circulationTypes = new Set(['stair_step', 'stair_riser', 'stair_waist', 'stair_landing', 'lift_shaft_wall', 'lift_door', 'lift_car']);
       for (const c of model.components) {
         if (structuralTypes.has(c.type) && c.role !== 'structural') errs.push(`${c.id} ${c.type} 应为结构构件`);
         if (circulationTypes.has(c.type) && c.role !== 'circulation') errs.push(`${c.id} ${c.type} 应为交通构件`);

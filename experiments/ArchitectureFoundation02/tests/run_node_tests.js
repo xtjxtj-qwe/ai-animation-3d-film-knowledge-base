@@ -95,6 +95,8 @@ test('T03-COMPONENT-FORMULA', '构件数量=参数推导值（不写死）', () 
     beam_secondary: p.bays.secondary.length * slabLevels,
     slab: (g.bays.length - 1) * (slabLevels - 1) + g.bays.length,
     stair_step: p.storeys.length * p.derived.treads_per_flight * 2,
+    stair_riser: p.storeys.length * p.derived.treads_per_flight * 2,
+    stair_waist: p.storeys.length * p.derived.treads_per_flight * 2,
     stair_landing: p.storeys.length * 2,
     lift_door: p.storeys.length * 2
   };
@@ -245,9 +247,9 @@ test('T14-NO-INTERPENETRATION', '构件两两无体积穿插', () => {
 });
 
 /* ---------------- 楼梯 ---------------- */
-test('T15-STAIR-RISERS', '每层 26 级、逐级 150（独立重算）', () => {
+test('T15-STAIR-RISERS', '每层 26 个竖向高差、逐级 150；踢面板 90 + 踏面 60 = 150（独立重算）', () => {
   const p = m.params;
-  const riser = p.stair.riser;
+  const riser = p.stair.riser, tt = p.stair.tread_thickness, rt = p.stair.riser_thickness;
   for (const s of p.storeys) {
     const tops = [];
     for (let k = 1; k <= p.derived.treads_per_flight; k++) tops.push(m.byId.get(`STAIR-${s.index}-A-${k}`).z_range[1]);
@@ -256,46 +258,89 @@ test('T15-STAIR-RISERS', '每层 26 级、逐级 150（独立重算）', () => {
     tops.push(s.z1);
     let prev = s.z0;
     for (const t of tops) { assert(units.isClose(t - prev, riser, TOL), `S${s.index} 踢面 ${(t - prev).toFixed(1)}`); prev = t; }
-    const distinct = new Set(tops.map(t => Math.round(t))).size;
-    assert(distinct === p.derived.risers_per_storey, `S${s.index} 级数 ${distinct}`);
+    assert(new Set(tops.map(t => Math.round(t))).size === p.derived.risers_per_storey, `S${s.index} 级数不符`);
+    for (const f of ['A', 'B']) {
+      for (let k = 1; k <= p.derived.treads_per_flight; k++) {
+        const t = m.byId.get(`STAIR-${s.index}-${f}-${k}`);
+        const rb = m.byId.get(`STAIR-${s.index}-${f}-${k}-R`);
+        assert(rb, `S${s.index}${f}-${k} 踢面板缺失`);
+        assert(units.isClose(rb.size[2], riser - tt, TOL), `${rb.id} 踢面板高 ${rb.size[2]} ≠ ${riser - tt}`);
+        assert(units.isClose(rb.size[0], rt, TOL), `${rb.id} 踢面板宽 ${rb.size[0]} ≠ ${rt}`);
+        assert(units.isClose(rb.z_range[1], t.z_range[0], TOL), `${rb.id} 未顶住踏面底`);
+      }
+    }
   }
-  return `${p.derived.risers_per_storey} 级/层 × ${p.storeys.length} 层`;
+  return `${p.derived.risers_per_storey} 个高差/层 × ${p.storeys.length} 层，踢面板 ${riser - tt}+${tt}=${riser}`;
 });
 
-test('T16-STAIR-TREADS', '踏步 280 连续、不越出楼梯井', () => {
+test('T16-STAIR-TREADS', '踏面 280×1200×60、逐级连续、方向正确、梯段板托住（独立重算）', () => {
   const p = m.params;
   const well = p.stair.well;
+  const tt = p.stair.tread_thickness, wt = p.stair.waist_thickness;
   for (const s of p.storeys) {
     for (const f of ['A', 'B']) {
       const steps = [];
-      for (let k = 1; k <= p.derived.treads_per_flight; k++) steps.push(m.byId.get(`STAIR-${s.index}-${f}-${k}`));
+      for (let k = 1; k <= p.derived.treads_per_flight; k++) {
+        const st = m.byId.get(`STAIR-${s.index}-${f}-${k}`);
+        assert(st, `STAIR-${s.index}-${f}-${k} 缺失`);
+        steps.push(st);
+      }
       steps.sort((a, b) => a.center[0] - b.center[0]);
       for (const st of steps) {
-        assert(units.isClose(st.size[0], p.stair.tread, TOL), `${st.id} 踏步深 ${st.size[0]}`);
+        assert(units.isClose(st.size[0], p.stair.tread, TOL), `${st.id} 踏面深 ${st.size[0]}`);
+        assert(units.isClose(st.size[2], tt, TOL), `${st.id} 踏面厚 ${st.size[2]}`);
         assert(st.bbox.min[0] >= well.x0 - TOL && st.bbox.max[0] <= well.x1 + TOL, `${st.id} 越出楼梯井`);
         assert(st.bbox.min[1] >= well.y0 - TOL && st.bbox.max[1] <= well.y1 + TOL, `${st.id} 越出楼梯井`);
+        /* 旧实现的“整块从楼面堆到顶”：厚度会等于 k×150，必须被这条挡下 */
+        assert(st.size[2] < p.stair.riser, `${st.id} 踏面厚 ${st.size[2]} 超过一个踢面，疑似回退为实体大块`);
       }
       for (let i = 0; i + 1 < steps.length; i++) {
         const gap = steps[i + 1].bbox.min[0] - steps[i].bbox.max[0];
         assert(units.isClose(gap, 0, TOL), `${steps[i].id}→${steps[i + 1].id} 不连续 ${gap}`);
       }
+      /* 沿上行方向逐级升高：A 跑 +x，B 跑 −x；方向接反会在这里暴露 */
+      const upOrder = f === 'A' ? steps : steps.slice().reverse();
+      for (let i = 0; i + 1 < upOrder.length; i++) {
+        const rise = upOrder[i + 1].z_range[1] - upOrder[i].z_range[1];
+        assert(units.isClose(rise, p.stair.riser, TOL), `${upOrder[i].id}→${upOrder[i + 1].id} 上升 ${rise}`);
+      }
+      for (let k = 1; k <= p.derived.treads_per_flight; k++) {
+        const w = m.byId.get(`STAIR-${s.index}-${f}-${k}-W`);
+        const st = m.byId.get(`STAIR-${s.index}-${f}-${k}`);
+        assert(w, `STAIR-${s.index}-${f}-${k}-W 梯段板缺失`);
+        assert(units.isClose(w.size[2], wt, TOL), `${w.id} 梯段板厚 ${w.size[2]}`);
+        assert(units.isClose(w.z_range[1], st.z_range[0], TOL), `${w.id} 未托住踏面`);
+      }
     }
   }
-  return `${p.derived.treads_per_flight} 级/跑 × 2 跑 × ${p.storeys.length} 层`;
+  return `${p.derived.treads_per_flight} 级/跑 × 2 跑 × ${p.storeys.length} 层，踏面 ${tt} 厚，梯段板 ${wt}`;
 });
 
-test('T17-STAIR-LANDINGS', '楼层平台/中间平台标高与支承关系正确', () => {
+test('T17-STAIR-LANDINGS', '楼层/中间平台标高与厚度正确，四处踏面↔平台真实衔接', () => {
   const p = m.params;
+  const lt = p.stair.landing_thickness;
   for (const s of p.storeys) {
     const low = m.byId.get(`STAIR-${s.index}-LOW`);
     const mid = m.byId.get(`STAIR-${s.index}-MID`);
     assert(units.isClose(low.z_range[1], s.z0, TOL), `${low.id} 顶标高不符`);
     assert(units.isClose(mid.z_range[1], s.z0 + p.derived.mid_landing_z_mm, TOL), `${mid.id} 顶标高不符`);
+    assert(units.isClose(low.size[2], lt, TOL) && units.isClose(mid.size[2], lt, TOL), '平台厚度不等于踢面高');
     const wall = m.byId.get(`CORE-W-S${s.index}-E-1`);
     const ct = geo.contact(mid, wall, TOL);
     assert(ct && ct.axis === 'x' && ct.area_mm2 > 0, `${mid.id} 未真正搭在筒壁上`);
+    const pairs = [
+      [`STAIR-${s.index}-A-1-R`, `STAIR-${s.index}-LOW`, 'A 跑起步'],
+      [`STAIR-${s.index}-B-1-R`, `STAIR-${s.index}-MID`, 'B 跑起步'],
+      [`STAIR-${s.index}-A-${p.derived.treads_per_flight}`, `STAIR-${s.index}-MID`, 'A 跑到达']
+    ];
+    if (s.index < p.storeys.length) pairs.push([`STAIR-${s.index}-B-${p.derived.treads_per_flight}`, `STAIR-${s.index + 1}-LOW`, 'B 跑到达']);
+    for (const [a, b, label] of pairs) {
+      const ca = m.byId.get(a), cb = m.byId.get(b);
+      const ct2 = geo.contact(ca, cb, TOL);
+      assert(ct2 && ct2.axis === 'z' && ct2.area_mm2 > 0 && Math.abs(ct2.gap_mm) <= TOL, `${label} ${a} ↔ ${b} 未形成真实面接触`);
+    }
   }
-  return `${p.storeys.length} 层平台标高与搭接通过`;
+  return `${p.storeys.length} 层平台标高/厚度正确，起步与到达面接触齐全`;
 });
 
 /* ---------------- 电梯 ---------------- */
@@ -439,7 +484,104 @@ test('T33-NEGATIVE-CONTROL-LEGACY', '回退“每板两条边梁”的旧实现 
   return mustFail(mm, 'C1-SLAB-EDGE-SUPPORT', '旧的两边支承实现');
 });
 
-/* ---------------- 参数变体 ---------------- */
+/* ---------------- 楼梯负向变异（STAGE17-FIX 新增） ---------------- */
+const setBottom = (c, z) => {
+  c.bbox.min[2] = z; c.z_range[0] = z;
+  c.size[2] = c.bbox.max[2] - z; c.center[2] = (c.bbox.max[2] + z) / 2;
+  c.volume_mm3 = c.size[0] * c.size[1] * c.size[2];
+};
+const setTop = (c, z) => {
+  c.bbox.max[2] = z; c.z_range[1] = z;
+  c.size[2] = z - c.bbox.min[2]; c.center[2] = (z + c.bbox.min[2]) / 2;
+  c.volume_mm3 = c.size[0] * c.size[1] * c.size[2];
+};
+const setX = (c, x0, x1) => {
+  c.bbox.min[0] = x0; c.bbox.max[0] = x1;
+  c.size[0] = x1 - x0; c.center[0] = (x0 + x1) / 2;
+  c.volume_mm3 = c.size[0] * c.size[1] * c.size[2];
+};
+
+test('T36-MUTATE-TREAD-HEIGHT', '把某一级踏面抬高 30 mm → 踢面序列检查必须失败', () => {
+  const mm = mutated(x => shift(x.byId.get('STAIR-3-A-5'), [0, 0, 30]));
+  return mustFail(mm, 'E1-STAIR-RISERS', '踏面标高被改');
+});
+
+test('T37-MUTATE-TREAD-BOTTOM', '把某一级踏面底部压低 40 mm（厚 100）→ 踏面厚度检查必须失败', () => {
+  const mm = mutated(x => { const c = x.byId.get('STAIR-2-A-4'); setBottom(c, c.z_range[0] - 40); });
+  return mustFail(mm, 'E2-STAIR-TREADS', '踏面底部标高被改');
+});
+
+test('T38-MUTATE-TREAD-THICKNESS', '把某一级踏面做薄到 40 mm → 踏面厚度检查必须失败', () => {
+  const mm = mutated(x => { const c = x.byId.get('STAIR-5-B-3'); setTop(c, c.z_range[1] - 20); });
+  return mustFail(mm, 'E2-STAIR-TREADS', '踏面厚度被改');
+});
+
+test('T39-MUTATE-DROP-TREAD', '删除一块踏面 → 踢面序列/踏面连续检查必须失败', () => {
+  const mm = mutated(x => dropComponent(x, 'STAIR-4-B-7'));
+  return mustFail(mm, 'E1-STAIR-RISERS', '删踏面');
+});
+
+test('T40-MUTATE-DROP-RISER', '删除一块踢面板 → 踢面序列检查必须失败', () => {
+  const mm = mutated(x => dropComponent(x, 'STAIR-4-B-7-R'));
+  return mustFail(mm, 'E1-STAIR-RISERS', '删踢面板');
+});
+
+test('T41-MUTATE-FLIGHT-DIRECTION', '把第一跑踏面镜像（梯段方向接反）→ 踏面方向检查必须失败', () => {
+  const mm = mutated(x => {
+    const fx0 = x.params.stair.flights.x0, fx1 = x.params.stair.flights.x1;
+    for (let k = 1; k <= x.params.derived.treads_per_flight; k++) {
+      const c = x.byId.get(`STAIR-1-A-${k}`);
+      setX(c, fx0 + fx1 - c.bbox.max[0], fx0 + fx1 - c.bbox.min[0]);
+    }
+  });
+  return mustFail(mm, 'E2-STAIR-TREADS', '梯段方向接反');
+});
+
+test('T42-MUTATE-TREAD-GAP', '把某一级踏面沿行进方向挪 40 mm（出现缝隙）→ 踏面连续检查必须失败', () => {
+  const mm = mutated(x => shift(x.byId.get('STAIR-3-A-6'), [40, 0, 0]));
+  return mustFail(mm, 'E2-STAIR-TREADS', '踏面之间出现缝隙');
+});
+
+test('T43-MUTATE-BREAK-LANDING', '把中间平台抬高 40 mm（破坏与踏面的衔接）→ 平台衔接检查必须失败', () => {
+  const mm = mutated(x => shift(x.byId.get('STAIR-4-MID'), [0, 0, 40]));
+  return mustFail(mm, 'E3-STAIR-LANDINGS', '踏面与平台衔接被破坏');
+});
+
+/* ---------------- 渲染清单元数据负向（STAGE17-FIX） ---------------- */
+test('T44-MANIFEST-METADATA-NEGATIVE', '清空/置 0/改错模型元数据 → 渲染清单必须判失败', () => {
+  const r = require('node:child_process').spawnSync(process.execPath, [path.join(__dirname, 'manifest_negative.mjs')], { encoding: 'utf8' });
+  assert(r.status === 0, `manifest_negative 退出码 ${r.status}：${(r.stdout || '').slice(-300)}`);
+  const out = JSON.parse(fs.readFileSync(path.join(EXP, 'validation', 'manifest_negative_results.json'), 'utf8'));
+  assert(out.ok === true, '负向用例未全部检出');
+  assert(out.cases.length >= 4, '负向用例偏少');
+  return `${out.cases.length} 个坏清单全部被判失败，真实清单通过`;
+});
+
+/* 核心筒平面换尺寸的变体：核心筒 6400..13600 / 6400..12200、壁厚 220、井道与楼梯井同步调整，
+   用来证明核心筒楼面不是写死 9200/9700 得来的（楼面范围由筒壁/井道/楼梯井推导）。 */
+const CORE_WIDE = {
+  core: {
+    x0: 6400, x1: 13600, y0: 6400, y1: 12200, wall: 220,
+    door_stair: { from: 6800, to: 8000 }, door_lift: { from: 9900, to: 11100 }
+  },
+  stair: { well: { x0: 6800, x1: 12960, y0: 6620, y1: 9170 }, flights: { x0: 7800, x1: 11160 } },
+  lift: { void: { x0: 7000, x1: 9000, y0: 9600, y1: 11400 } }
+};
+
+test('T45-VARIANT-CORE-PLAN', '核心筒换平面尺寸（6400..13600 / 壁 220）→ 25 项全通过，楼面范围随之变化', () => {
+  const vm = modelMod.build(CORE_WIDE);
+  const r = checksMod.run(vm);
+  const bad = r.checks.filter(c => !c.pass);
+  assert(bad.length === 0, `核心筒变体失败：${bad.map(c => c.id + ':' + c.detail).slice(0, 3).join(' | ')}`);
+  const n = vm.componentsByType('core_floor').find(f => f.id.endsWith('-N'));
+  const s = vm.componentsByType('core_floor').find(f => f.id.endsWith('-S'));
+  const expectSplit = CORE_WIDE.lift.void.x1 + vm.params.lift.wall;
+  assert(units.isClose(n.bbox.min[0], expectSplit, TOL), `北楼面西边界 ${n.bbox.min[0]} ≠ 井道东壁外皮 ${expectSplit}`);
+  assert(units.isClose(s.bbox.max[0], expectSplit, TOL), `南楼面东边界 ${s.bbox.max[0]} ≠ ${expectSplit}`);
+  assert(!units.isClose(n.bbox.max[0], m.componentsByType('core_floor').find(f => f.id.endsWith('-N')).bbox.max[0], TOL), '变体楼面尺寸未随核心筒变化');
+  return `变体 ${vm.components.length}构件/${vm.relations.length}关系/${vm.hash}，楼面分界 ${expectSplit}，25/25`;
+});
+
 test('T34-VARIANTS', '层数变体（3 / 8 层）检查全通过且数量随参数变化', () => {
   const out = [];
   for (const n of [3, 8]) {
@@ -456,8 +598,8 @@ test('T34-VARIANTS', '层数变体（3 / 8 层）检查全通过且数量随参�
 });
 
 test('T35-VARIANT-HASH-DISTINCT', '变体与默认模型哈希互不相同（模型身份可区分）', () => {
-  const h = [m.hash, modelMod.build({ storeys: 3 }).hash, modelMod.build({ storeys: 8 }).hash];
-  assert(new Set(h).size === 3, `哈希重复 ${h.join(',')}`);
+  const h = [m.hash, modelMod.build({ storeys: 3 }).hash, modelMod.build({ storeys: 8 }).hash, modelMod.build(CORE_WIDE).hash];
+  assert(new Set(h).size === h.length, `哈希重复 ${h.join(',')}`);
   return h.join(' / ');
 });
 
@@ -485,7 +627,16 @@ const payload = {
     const vm = modelMod.build({ storeys: n });
     const r = checksMod.run(vm);
     return { storeys: n, hash: vm.hash, components: vm.components.length, relations: vm.relations.length, checks: `${r.summary.passed}/${r.summary.total}` };
-  }),
+  }).concat([(() => {
+    const vm = modelMod.build(CORE_WIDE);
+    const r = checksMod.run(vm);
+    const n = vm.componentsByType('core_floor').find(f => f.id.endsWith('-N'));
+    return {
+      name: 'core_wide', hash: vm.hash, components: vm.components.length, relations: vm.relations.length,
+      checks: `${r.summary.passed}/${r.summary.total}`,
+      core_floor: { N: n.bbox, split_x: vm.params.derived.core_walk.split_x }
+    };
+  })()]),
   systems: systems.list().map(s => systems.validate(s.id)),
   tests: results,
   summary

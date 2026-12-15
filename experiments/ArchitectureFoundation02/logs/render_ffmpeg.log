@@ -15,3 +15,19 @@ ENCODED renders/six_storey_structural_systems_6s.mp4 1143983 B sha256 7dac98237e
 exit_code : 0
 duration  : 3.0 s
 finished  : 2026-12-15T11:05:17.187Z
+==============================================================================
+time      : 2026-12-15T12:22:12.289Z  (local Tue Dec 15 2026 20:22:12 GMT+0800 (中国标准时间))
+host      : DESKTOP-LIUV0SU  win32 10.0.19045
+node      : v26.11.1
+cwd       : G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation02
+command   : node tests/encode_video.mjs
+------------------------------------------------------------------------------
+ffmpeg -y -framerate 30 -i G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation02\renders\frames\frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart -vf scale=1280:720:flags=lanczos G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation02\renders\six_storey_structural_systems_6s.mp4
+ENCODED renders/six_storey_structural_systems_6s.mp4 1149359 B sha256 973bad972bcabbb13f665ac5c7267efd7c61bcac62a13489a5241d16ebd54789
+{"codec_name":"h264","width":1280,"height":720,"r_frame_rate":"30/1","duration":"6.000000","nb_frames":"180"}
+
+
+------------------------------------------------------------------------------
+exit_code : 0
+duration  : 4.3 s
+finished  : 2026-12-15T12:22:16.620Z

@@ -19,6 +19,7 @@
     foundation: 0x5b6570, column: 0x4a6fa5, beam_x: 0x6f96c9, beam_y: 0x6f96c9, beam_secondary: 0x86a9d4,
     slab: 0xc3d2e6, core_floor: 0xb6c4d8, wall_shear: 0x8f6fae, wall_core: 0x9c5f5f,
     wall_envelope: 0xd9c9a8, wall_partition: 0xcfcfcf, stair_step: 0xe0b070, stair_landing: 0xd8a45f,
+    stair_riser: 0xc98a4e, stair_waist: 0xb87a42,
     lift_shaft_wall: 0x7d8fa6, lift_door: 0x8fd0ff, lift_car: 0xe05f5f,
     wall_bearing: 0xc98f5a
   };
@@ -220,7 +221,7 @@
     if (kinds.has('wall_core')) label.push('核心筒');
     if (kinds.has('wall_envelope')) label.push('外围护');
     if (kinds.has('wall_partition')) label.push('隔墙');
-    if (kinds.has('stair_step')) label.push('楼梯');
+    if (kinds.has('stair_step') || kinds.has('stair_riser')) label.push('楼梯');
     if (kinds.has('lift_car')) label.push('电梯');
     return label.join(' + ');
   }

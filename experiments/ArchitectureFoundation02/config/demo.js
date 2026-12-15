@@ -48,17 +48,31 @@
       bay: 'B2',
       x0: 6600, x1: 13200, y0: 6600, y1: 12000,
       wall: 200,
+      /* 走道楼面伸入筒壁/井壁的深度：用于形成真实 z 向接触（不是规范值）。
+         楼面分界由电梯井东壁外皮（lift.void.x1 + lift.wall）推导，不写死坐标。 */
+      walk: { embed: 100 },
       door_stair: { from: 7000, to: 8200, height: 2200 },
       door_lift: { from: 10100, to: 11300, height: 2200 }
     },
 
-    /* 双跑楼梯：26 级 × 150 = 3900；每跑 12 级踏步（13 级踢面）；踏步 280；平台 1200 */
+    /* 双跑楼梯：26 级 × 150 = 3900；每跑 12 级踏面（13 个竖向高差）；踏步 280；平台 1200
+     *
+     * 几何口径（STAGE17-FIX 重写）：
+     *   一级踏步 = 踏面板（tread × 梯段宽 × tread_thickness）
+     *            + 踢面板（riser_thickness 宽 × 梯段宽 × riser − tread_thickness 高，藏在踏面下方）
+     *            + 梯段板（waist_thickness 厚，托在踏面下方，沿行进方向逐级错台）
+     *   平台板厚 = 踢面高，平台边缘因此自身构成该跑的最后一个踢面（第 13 级高差）。
+     *   平台向梯段方向伸出 riser_thickness，与起步/到达的踏面形成真实面接触。 */
     stair: {
       riser: 150,
       tread: 280,
       flight_width: 1200,
       landing: 1200,
       gap: 150,
+      tread_thickness: 60,
+      riser_thickness: 30,
+      waist_thickness: 120,
+      landing_thickness: 150,
       well: { x0: 6800, x1: 12560, y0: 6800, y1: 9350 },
       flights: { x0: 8000, x1: 11360, gap_y0: 8000, gap_y1: 8150 }
     },

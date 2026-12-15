@@ -3,9 +3,9 @@
   "model": {
     "name": "SIX-STOREY-STRUCTURAL-SYSTEMS-DEMO",
     "revision": "A0-R1",
-    "hash": "49c3bd29",
-    "components": 652,
-    "relations": 842
+    "hash": "9b9ebbf9",
+    "components": 940,
+    "relations": 848
   },
   "summary": {
     "total": 25,
@@ -49,7 +49,7 @@
       "group": "A",
       "name": "构件 ID 唯一、尺寸为正、楼层有效",
       "pass": true,
-      "detail": "652 构件全部合法"
+      "detail": "940 构件全部合法"
     },
     {
       "id": "A2-LEVEL-DATUM",
@@ -63,14 +63,14 @@
       "group": "A",
       "name": "构件之间无未声明的体积穿插",
       "pass": true,
-      "detail": "652 构件两两比对，0 处体积穿插"
+      "detail": "940 构件两两比对，0 处体积穿插"
     },
     {
       "id": "A4-RELATION-INTEGRITY",
       "group": "A",
       "name": "关系 ID 唯一且两端构件都存在",
       "pass": true,
-      "detail": "842 条关系全部可追溯"
+      "detail": "848 条关系全部可追溯"
     },
     {
       "id": "B1-BEAM-ENDS-ON-COLUMN",
@@ -145,23 +145,23 @@
     {
       "id": "E1-STAIR-RISERS",
       "group": "E",
-      "name": "每层踢面数=层高/踢面高，逐级等高且首末级对上楼层标高",
+      "name": "每层 26 个竖向高差、逐级=踢面高；每一级都有踢面板且高+踏面厚=踢面高",
       "pass": true,
-      "detail": "26 级/层 × 6 层，逐级 150 mm"
+      "detail": "26 个高差/层 × 6 层，踢面板 90+60=150 mm"
     },
     {
       "id": "E2-STAIR-TREADS",
       "group": "E",
-      "name": "踏步深度一致、逐级连续、不越出楼梯井",
+      "name": "踏面深度/厚度恒定、逐级连续、方向正确、梯段板托住踏面、楼梯构件互不穿插",
       "pass": true,
-      "detail": "12 级/跑 × 2 跑 × 6 层，踏步 280 连续"
+      "detail": "12 级/跑 × 2 跑 × 6 层，踏面 280×60，梯段板 120"
     },
     {
       "id": "E3-STAIR-LANDINGS",
       "group": "E",
-      "name": "楼层平台=楼层标高、中间平台=半层标高、平台有墙支承",
+      "name": "平台标高/厚度正确，四处踏面↔平台衔接为真实面接触",
       "pass": true,
-      "detail": "6 层平台标高与支承关系正确"
+      "detail": "6 层平台标高/厚度正确，起步与到达共 24 处面接触"
     },
     {
       "id": "E4-LIFT-CAR-IN-SHAFT",
@@ -203,7 +203,7 @@
       "group": "F",
       "name": "楼梯不穿透楼板/核心筒楼面",
       "pass": true,
-      "detail": "156 个楼梯构件与 59 块楼板无穿插"
+      "detail": "444 个楼梯构件与 59 块楼板无穿插"
     },
     {
       "id": "F4-LIFT-VOID-EXCLUSIVE",

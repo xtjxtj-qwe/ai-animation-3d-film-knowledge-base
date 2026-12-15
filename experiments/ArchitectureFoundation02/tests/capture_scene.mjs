@@ -25,6 +25,10 @@ try {
   await s.navigate(s.sceneUrl(SCENE));
   await s.waitReady(120000);
 
+  /* 模型元数据必须在主场景页取（系统样本页的 HUD 被隐藏、模型是 sample），
+     且要在切到体系图之前取；否则 hash/components/relations 会是 null / 0（STAGE17-FIX）。 */
+  const info = await s.evaluate('JSON.stringify(window.ARCH02.getInfo())').then(JSON.parse);
+
   if (mode === 'frames') {
     for (let f = 0; f < 180; f++) {
       await s.evaluate(`window.ARCH02.seekFrame(${f})`);
@@ -62,12 +66,16 @@ try {
     }
   }
 
-  const info = mode === 'frames' ? null : await s.evaluate('JSON.stringify(window.ARCH02.getInfo())').then(JSON.parse);
+  const model = {
+    hash: info.hash, components: info.components, relations: info.relations,
+    checks: info.checks, three: info.three, scene_phase: info.phase
+  };
+  if (!model.hash || !(model.components > 0) || !(model.relations > 0)) {
+    throw new Error(`模型元数据缺失：hash=${model.hash} components=${model.components} relations=${model.relations}`);
+  }
   if (mode !== 'frames') {
     fs.writeFileSync(path.join(EXP_DIR, 'validation', 'keyframe_manifest.json'), JSON.stringify({
-      scene: SCENE, fps: 30, total_frames: 180,
-      model: info ? { hash: info.hash, components: info.components, relations: info.relations } : null,
-      keyframes: shots, systems
+      scene: SCENE, fps: 30, total_frames: 180, model, keyframes: shots, systems
     }, null, 2) + '\n');
   }
   fs.writeFileSync(path.join(EXP_DIR, 'validation', mode === 'frames' ? 'frame_manifest.json' : 'keyframe_runs.json'), JSON.stringify({
