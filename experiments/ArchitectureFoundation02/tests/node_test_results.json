@@ -8,9 +8,9 @@
   "model": {
     "name": "SIX-STOREY-STRUCTURAL-SYSTEMS-DEMO",
     "revision": "A0-R1",
-    "hash": "77a5b717",
-    "components": 1084,
-    "relations": 1424,
+    "hash": "7621a315",
+    "components": 1348,
+    "relations": 1952,
     "counts": {
       "foundation": 16,
       "column": 96,
@@ -27,6 +27,7 @@
       "stair_step": 144,
       "stair_riser": 144,
       "stair_stringer": 288,
+      "stair_stringer_splice": 264,
       "lift_shaft_wall": 36,
       "lift_door": 12,
       "lift_car": 1
@@ -38,7 +39,7 @@
       "envelope": 24,
       "partition": 12,
       "shear_wall": 12,
-      "circulation": 637
+      "circulation": 901
     },
     "relations_by_kind": {
       "foundation_supports_column": 16,
@@ -54,6 +55,7 @@
       "stair_landing_on_wall": 12,
       "stair_flight_base": 36,
       "stair_stringer_segment_link": 264,
+      "stair_splice_on_stringer": 528,
       "stair_tread_on_stringer": 288,
       "stair_flight_top": 12,
       "stair_landing_on_floor": 5,
@@ -90,8 +92,8 @@
   },
   "checks": {
     "summary": {
-      "total": 26,
-      "passed": 26,
+      "total": 27,
+      "passed": 27,
       "failed": 0,
       "byGroup": {
         "A": {
@@ -111,8 +113,8 @@
           "passed": 4
         },
         "E": {
-          "total": 7,
-          "passed": 7
+          "total": 8,
+          "passed": 8
         },
         "F": {
           "total": 4,
@@ -131,7 +133,7 @@
         "group": "A",
         "name": "构件 ID 唯一、尺寸为正、楼层有效",
         "pass": true,
-        "detail": "1084 构件全部合法"
+        "detail": "1348 构件全部合法"
       },
       {
         "id": "A2-LEVEL-DATUM",
@@ -145,14 +147,14 @@
         "group": "A",
         "name": "构件之间无未声明的体积穿插",
         "pass": true,
-        "detail": "1084 构件两两比对，0 处体积穿插"
+        "detail": "1348 构件两两比对，0 处体积穿插"
       },
       {
         "id": "A4-RELATION-INTEGRITY",
         "group": "A",
         "name": "关系 ID 唯一且两端构件都存在",
         "pass": true,
-        "detail": "1424 条关系全部可追溯"
+        "detail": "1952 条关系全部可追溯"
       },
       {
         "id": "B1-BEAM-ENDS-ON-COLUMN",
@@ -274,6 +276,13 @@
         "detail": "24 条梯梁链（6 层 × 2 跑 × 2 侧）× 12 段，梁 150×300，接缝重叠 150 mm"
       },
       {
+        "id": "E8-STAIR-STRINGER-JOINTS",
+        "group": "E",
+        "name": "每处梯梁接缝由拼接板真实跨接（贴面接触 + 覆盖范围 + 板厚），路径首尾完整，断点可定位",
+        "pass": true,
+        "detail": "264 处接缝 × 拼接板 264 块，单侧覆盖 100 mm、竖向覆盖 150 mm（阈值 ≥60/90）"
+      },
+      {
         "id": "F1-NO-BEAM-IN-CORE",
         "group": "F",
         "name": "核心筒净空内没有梁穿过",
@@ -292,7 +301,7 @@
         "group": "F",
         "name": "楼梯不穿透楼板/核心筒楼面",
         "pass": true,
-        "detail": "588 个楼梯构件与 59 块楼板无穿插"
+        "detail": "852 个楼梯构件与 59 块楼板无穿插"
       },
       {
         "id": "F4-LIFT-VOID-EXCLUSIVE",
@@ -313,24 +322,24 @@
   "variants": [
     {
       "storeys": 3,
-      "hash": "5c9830bf",
-      "components": 550,
-      "relations": 707,
-      "checks": "26/26"
+      "hash": "67ea4142",
+      "components": 682,
+      "relations": 971,
+      "checks": "27/27"
     },
     {
       "storeys": 8,
-      "hash": "6cd11ad9",
-      "components": 1440,
-      "relations": 1902,
-      "checks": "26/26"
+      "hash": "e106d31f",
+      "components": 1792,
+      "relations": 2606,
+      "checks": "27/27"
     },
     {
       "name": "core_wide",
-      "hash": "0486b1c6",
-      "components": 1084,
-      "relations": 1424,
-      "checks": "26/26",
+      "hash": "48a6960c",
+      "components": 1348,
+      "relations": 1952,
+      "checks": "27/27",
       "core_floor": {
         "N": {
           "min": [
@@ -433,22 +442,22 @@
       "id": "T01-BUILD",
       "name": "默认模型可构建、构件与关系非空",
       "pass": true,
-      "detail": "1084 构件 / 1424 关系 / hash 77a5b717",
+      "detail": "1348 构件 / 1952 关系 / hash 7621a315",
       "ms": 0
     },
     {
       "id": "T02-CHECKS-ALL",
       "name": "全部结构检查通过",
       "pass": true,
-      "detail": "26/26（A/B/C/D/E/F/G 七组）",
-      "ms": 200
+      "detail": "27/27（A/B/C/D/E/F/G 七组）",
+      "ms": 338
     },
     {
       "id": "T03-COMPONENT-FORMULA",
       "name": "构件数量=参数推导值（不写死）",
       "pass": true,
-      "detail": "foundation=16 column=96 beam_x=72 beam_y=72 beam_secondary=36 slab=49 stair_step=144 stair_riser=144 stair_stringer=288 stair_landing=12 lift_door=12",
-      "ms": 1
+      "detail": "foundation=16 column=96 beam_x=72 beam_y=72 beam_secondary=36 slab=49 stair_step=144 stair_riser=144 stair_stringer=288 stair_stringer_splice=264 stair_landing=12 lift_door=12",
+      "ms": 0
     },
     {
       "id": "T04-SLAB-LAYOUT",
@@ -461,43 +470,43 @@
       "id": "T05-RELATION-FORMULA",
       "name": "关系数量=构件数量推导值",
       "pass": true,
-      "detail": "关系合计 1424，板四边 196 条",
-      "ms": 0
+      "detail": "关系合计 1952，板四边 196 条",
+      "ms": 1
     },
     {
       "id": "T06-HASH-STABILITY",
       "name": "同参数重建哈希一致，参数变化则变化",
       "pass": true,
-      "detail": "默认 77a5b717 / 7 层 9ac5914b / 变轴网 bb4659ea",
-      "ms": 56
+      "detail": "默认 7621a315 / 7 层 84de83d8 / 变轴网 65365028",
+      "ms": 75
     },
     {
       "id": "T07-DETERMINISTIC-ORDER",
       "name": "构件与关系生成顺序确定（可复现）",
       "pass": true,
-      "detail": "1084 构件 / 1424 关系顺序稳定",
-      "ms": 24
+      "detail": "1348 构件 / 1952 关系顺序稳定",
+      "ms": 34
     },
     {
       "id": "T08-SLAB-FOUR-EDGE",
       "name": "复用 Stage 16 校验器：每板四边都有真实边梁",
       "pass": true,
       "detail": "49 块板 × 4 边 = 196 条边梁支承，四边全覆盖（49/49 板完整），接触面积>0、梁顶=板底",
-      "ms": 2
+      "ms": 6
     },
     {
       "id": "T09-BEAM-SUPPORT-GEOMETRY",
       "name": "主梁两端几何上真的落在柱面（独立重算）",
       "pass": true,
       "detail": "144 根主梁独立复核通过",
-      "ms": 13
+      "ms": 21
     },
     {
       "id": "T10-COLUMN-CHAIN-GEOMETRY",
       "name": "柱链从基础到屋面连续（独立重算，不依赖关系表）",
       "pass": true,
       "detail": "16 条柱链 × 6 段连续",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "T11-WALL-CHAIN-GEOMETRY",
@@ -524,8 +533,8 @@
       "id": "T14-NO-INTERPENETRATION",
       "name": "构件两两无体积穿插",
       "pass": true,
-      "detail": "1084 构件两两比对，最大穿插 0 mm³",
-      "ms": 118
+      "detail": "1348 构件两两比对，最大穿插 0 mm³",
+      "ms": 206
     },
     {
       "id": "T15-STAIR-RISERS",
@@ -546,7 +555,7 @@
       "name": "楼层/中间平台标高与厚度正确，四处踏面↔平台真实衔接",
       "pass": true,
       "detail": "6 层平台标高/厚度正确，起步与到达面接触齐全",
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "T18-LIFT-CAR",
@@ -567,229 +576,271 @@
       "name": "井道壁逐层连续",
       "pass": true,
       "detail": "5 组井道壁连续",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "T21-NO-BEAM-IN-CORE",
       "name": "核心筒净空无梁穿越",
       "pass": true,
       "detail": "180 根梁均在筒外",
-      "ms": 1
+      "ms": 0
     },
     {
       "id": "T22-SYSTEM-TAGGING",
       "name": "体系标记与结构/非结构角色自洽，身份不靠厚度",
       "pass": true,
       "detail": "结构墙最薄 200 > 隔墙最厚 100",
-      "ms": 0
+      "ms": 1
     },
     {
       "id": "T23-SAMPLE-SYSTEMS",
       "name": "六种结构体系样本自检通过且互不相同",
       "pass": true,
       "detail": "masonry=22 frame=70 shear_wall=26 frame_shear=74 frame_core=76 steel_frame=70",
-      "ms": 4
+      "ms": 3
     },
     {
       "id": "T24-MUTATE-DELETE-COLUMN-SEGMENT",
       "name": "删除某层一段柱 → 竖向连续性检查必须失败",
       "pass": true,
       "detail": "D1-COLUMN-CONTINUITY 检出：2B 柱段 5 ≠ 6; 2B COL-S2-2B顶+板厚 ≠ COL-S4-2B底; 2B 缺少 COL-S2-2B→COL-S4-2B ",
-      "ms": 195
+      "ms": 288
     },
     {
       "id": "T25-MUTATE-OFFSET-WALL",
       "name": "把一段筒壁错开 100 mm → 墙体连续性检查必须失败",
       "pass": true,
       "detail": "D2-WALL-CONTINUITY 检出：CORE:CORE-W-S*-W 平面错位; CORE:CORE-W-S*-W 平面错位",
-      "ms": 236
+      "ms": 301
     },
     {
       "id": "T26-MUTATE-BEAM-ELEVATION",
       "name": "把一根主梁抬高 80 mm → 梁柱/板梁标高检查必须失败",
       "pass": true,
       "detail": "检出 A3-NO-INTERPENETRATION,B1-BEAM-ENDS-ON-COLUMN,C1-SLAB-EDGE-SUPPORT,C2-SLAB-LEVEL-MATCH",
-      "ms": 202
+      "ms": 257
     },
     {
       "id": "T27-MUTATE-SLAB-ELEVATION",
       "name": "把一块板抬 100 mm → 板标高检查必须失败",
       "pass": true,
       "detail": "C2-SLAB-LEVEL-MATCH 检出：SLB-F4-A1 板顶 11800 ≠ 标高 11700; REL-SLB-F4-A1-Y_MIN 梁顶 11580 ≠ 板底 11680",
-      "ms": 195
+      "ms": 226
     },
     {
       "id": "T28-MUTATE-DROP-SLAB-EDGE",
       "name": "删除任意一条板边支承关系 → 四边支承检查必须失败",
       "pass": true,
       "detail": "逐条删除 196 条边关系，全部检出",
-      "ms": 30546
+      "ms": 47939
     },
     {
       "id": "T29-MUTATE-DROP-STAIR-STEP",
       "name": "删除任一级踏步 → 楼梯级数/连续性检查必须失败",
       "pass": true,
       "detail": "E1-STAIR-RISERS 检出：S4 缺少 1 级踏面/平台（应 25 件）",
-      "ms": 142
+      "ms": 246
     },
     {
       "id": "T30-MUTATE-CAR-OUTSIDE",
       "name": "把轿厢移出井道 → 轿厢检查必须失败",
       "pass": true,
       "detail": "E4-LIFT-CAR-IN-SHAFT 检出：轿厢 y 向净距不足",
-      "ms": 166
+      "ms": 227
     },
     {
       "id": "T31-MUTATE-PARTITION-AS-STRUCTURE",
       "name": "把隔墙标成结构墙 → 体系标记检查必须失败",
       "pass": true,
       "detail": "G1-SYSTEM-TAGGING 检出：WAL-PART-S2-1 非结构墙被标记为结构; WAL-PART-S2-1 wall_partition 不应标为结构构件",
-      "ms": 152
+      "ms": 227
     },
     {
       "id": "T32-MUTATE-WRONG-SLAB-EDGE-TARGET",
       "name": "把板边关系指向错误梁 → 四边支承检查必须失败",
       "pass": true,
       "detail": "C1-SLAB-EDGE-SUPPORT 检出：195/196 边，完整板 48/49；问题 REL-SLB-F2-A1-Y_MIN: 梁层 F4 ≠ 板层 F2; SLB-F2-A1: ",
-      "ms": 169
+      "ms": 263
     },
     {
       "id": "T33-NEGATIVE-CONTROL-LEGACY",
       "name": "回退“每板两条边梁”的旧实现 → 四边支承必须失败",
       "pass": true,
       "detail": "C1-SLAB-EDGE-SUPPORT 检出：98/196 边，完整板 0/49；问题 SLB-F2-A1: 缺少 Y_MAX 边界支承; SLB-F2-A1: 缺少 X_MAX 边界支",
-      "ms": 183
+      "ms": 259
     },
     {
       "id": "T36-MUTATE-TREAD-HEIGHT",
       "name": "把某一级踏面抬高 30 mm → 踢面序列检查必须失败",
       "pass": true,
       "detail": "E1-STAIR-RISERS 检出：S3 踢面 180.0 ≠ 150; S3 踢面 120.0 ≠ 150; STAIR-3-A-5-R 顶 8490 ≠ 踏面底 8520;",
-      "ms": 188
+      "ms": 336
     },
     {
       "id": "T37-MUTATE-TREAD-BOTTOM",
       "name": "把某一级踏面底部压低 40 mm（厚 100）→ 踏面厚度检查必须失败",
       "pass": true,
       "detail": "E2-STAIR-TREADS 检出：STAIR-2-A-4 踏面厚 100 ≠ 60（踏面厚度必须独立且恒定）; STAIR-2-A-STR-1-4 梁顶未顶住踏面底; STA",
-      "ms": 174
+      "ms": 329
     },
     {
       "id": "T38-MUTATE-TREAD-THICKNESS",
       "name": "把某一级踏面做薄到 40 mm → 踏面厚度检查必须失败",
       "pass": true,
       "detail": "E2-STAIR-TREADS 检出：STAIR-5-B-3 踏面厚 40 ≠ 60（踏面厚度必须独立且恒定）; S5B STAIR-5-B-2→STAIR-5-B-3 上升 1",
-      "ms": 163
+      "ms": 328
     },
     {
       "id": "T39-MUTATE-DROP-TREAD",
       "name": "删除一块踏面 → 踢面序列/踏面连续检查必须失败",
       "pass": true,
       "detail": "E1-STAIR-RISERS 检出：S4 缺少 1 级踏面/平台（应 25 件）",
-      "ms": 132
+      "ms": 236
     },
     {
       "id": "T40-MUTATE-DROP-RISER",
       "name": "删除一块踢面板 → 踢面序列检查必须失败",
       "pass": true,
       "detail": "E1-STAIR-RISERS 检出：S4B-7 踢面板缺失",
-      "ms": 167
+      "ms": 244
     },
     {
       "id": "T41-MUTATE-FLIGHT-DIRECTION",
       "name": "把第一跑踏面镜像（梯段方向接反）→ 踏面方向检查必须失败",
       "pass": true,
       "detail": "E2-STAIR-TREADS 检出：S1A STAIR-1-A-12→STAIR-1-A-11 上升 -150.0（方向或标高错误）; S1A STAIR-1-A-11→STA",
-      "ms": 160
+      "ms": 245
     },
     {
       "id": "T42-MUTATE-TREAD-GAP",
       "name": "把某一级踏面沿行进方向挪 40 mm（出现缝隙）→ 踏面连续检查必须失败",
       "pass": true,
       "detail": "E2-STAIR-TREADS 检出：S3A 第 5/6 级间有 40.0 缝隙; S3A 第 6/7 级间有 -40.0 缝隙; STAIR-3-A-6 × STAIR-3-A",
-      "ms": 194
+      "ms": 245
     },
     {
       "id": "T43-MUTATE-BREAK-LANDING",
       "name": "把中间平台抬高 40 mm（破坏与踏面的衔接）→ 平台衔接检查必须失败",
       "pass": true,
       "detail": "E3-STAIR-LANDINGS 检出：STAIR-4-MID 顶 13690 ≠ 半层 13650; STAIR-4-B-1-R 未落在中间平台上; STAIR-4-A-12 与",
-      "ms": 197
+      "ms": 241
     },
     {
       "id": "T46-STAIR-STRINGER-CHAIN",
       "name": "每跑两侧梯梁 12 段首尾相接成连续链、两端接平台（独立重算，不看关系表）",
       "pass": true,
       "detail": "24 条梯梁链 / 264 处段间接缝，梁高 300 > 踢面 150，接缝重叠 150 mm",
-      "ms": 1
+      "ms": 2
     },
     {
       "id": "T47-MUTATE-DROP-STRINGER-SEGMENT",
       "name": "删除一段梯梁 → 支承路径检查必须失败",
       "pass": true,
       "detail": "E7-STAIR-STRINGER-PATH 检出：S3A 第 1 侧梯梁第 6 段缺失（支承链断开）; S3A 第 1 侧梯梁只有 11/12 段",
-      "ms": 151
+      "ms": 273
     },
     {
       "id": "T48-MUTATE-LOWER-STRINGER",
       "name": "把一段梯梁下移 60 mm → 支承路径检查必须失败",
       "pass": true,
       "detail": "E7-STAIR-STRINGER-PATH 检出：STAIR-2-B-STR-2-8 梁顶 6930 ≠ 踏面底 6990; STAIR-2-B-STR-2-7→STAIR-2-B-STR-",
-      "ms": 147
+      "ms": 222
     },
     {
       "id": "T49-MUTATE-STRINGER-OFF-LANDING",
       "name": "把起步段梯梁沿 x 挪开 200 mm（与平台分离）→ 支承路径检查必须失败",
       "pass": true,
       "detail": "E7-STAIR-STRINGER-PATH 检出：STAIR-4-A-STR-1-1 ↔ STAIR-4-A-STR-1-2 未连续（接缝无面接触）; STAIR-4-A-STR-1-1 端",
-      "ms": 184
+      "ms": 250
     },
     {
       "id": "T50-MUTATE-DROP-ONE-STRINGER-SIDE",
       "name": "删除某一跑的一整侧梯梁 → 支承路径检查必须失败",
       "pass": true,
       "detail": "E7-STAIR-STRINGER-PATH 检出：S5A 第 2 侧梯梁第 1 段缺失（支承链断开）; S5A 第 2 侧梯梁第 2 段缺失（支承链断开）; S5A 第 2 侧梯梁第 3 段",
-      "ms": 138
+      "ms": 280
     },
     {
       "id": "T51-MUTATE-TREAD-OFF-STRINGER",
       "name": "把某一级踏面沿 y 挪出梯梁支承范围 → 支承路径检查必须失败",
       "pass": true,
       "detail": "E7 检出：STAIR-2-A-7 未被 STAIR-2-A-STR-1-7 有效托住（接触面积 0 mm²）",
-      "ms": 162
+      "ms": 300
+    },
+    {
+      "id": "T52-MUTATE-DROP-SPLICE",
+      "name": "删除一块段间拼接板 → 接缝连接检查必须失败并定位到该接缝",
+      "pass": true,
+      "detail": "E8 检出：断点 x=9680 z=8640：STAIR-3-A-STR-1-6 ↔ STAIR-3-A-STR-1-7 之间缺少拼接板 STAIR-3-A-SPL-1-6",
+      "ms": 287
+    },
+    {
+      "id": "T53-MUTATE-SPLICE-OFF-CONTACT",
+      "name": "把拼接板沿 y 挪 60 mm 脱离梁侧 → 贴面接触检查必须失败",
+      "pass": true,
+      "detail": "E8 检出：STAIR-3-A-SPL-1-6 与 STAIR-3-A-STR-1-6 无有效贴面接触（不得只靠 AABB 相交）; STAIR-3-A-SPL-1-6 与",
+      "ms": 310
+    },
+    {
+      "id": "T54-MUTATE-SHRINK-SPLICE",
+      "name": "把拼接板缩到单侧覆盖 40 mm（< 60）→ 有效连接覆盖检查必须失败",
+      "pass": true,
+      "detail": "E8 检出：STAIR-3-A-SPL-1-6 前段覆盖 40 < 60 mm（x=9680 接缝连接长度不足）; STAIR-3-A-SPL-1-6 后段覆盖 40 < ",
+      "ms": 308
+    },
+    {
+      "id": "T55-MUTATE-THIN-SPLICE",
+      "name": "把拼接板减薄到 2 mm（< 6）→ 板厚与技术尺寸检查必须失败",
+      "pass": true,
+      "detail": "E8 检出：STAIR-3-A-SPL-1-6 板厚 2 < 6 mm; STAIR-3-A-SPL-1-6 尺寸 200×2×150 与参数 200×12 不一致",
+      "ms": 270
+    },
+    {
+      "id": "T56-MUTATE-BREAK-STRINGER-LOCATE",
+      "name": "删除中段梯梁 → E8 必须给出断点坐标与具体缺失段",
+      "pass": true,
+      "detail": "E8 定位：梯梁断点：STAIR-4-B-STR-2-7 缺失（x≈9400, 梁顶 z≈14640）",
+      "ms": 264
+    },
+    {
+      "id": "T57-SPLICE-ALL-VERIFIED",
+      "name": "264 块拼接板逐一验证贴面接触/覆盖/板厚，并核对路径首尾（独立重算）",
+      "pass": true,
+      "detail": "264 块拼接板全部通过（最小单侧覆盖 100 mm / 最小竖向覆盖 150 mm），路径首尾接触成立",
+      "ms": 2
     },
     {
       "id": "T44-MANIFEST-METADATA-NEGATIVE",
       "name": "清空/置 0/改错模型元数据 → 渲染清单必须判失败",
       "pass": true,
       "detail": "4 个坏清单全部被判失败，真实清单通过",
-      "ms": 1185
+      "ms": 1135
     },
     {
       "id": "T45-VARIANT-CORE-PLAN",
-      "name": "核心筒换平面尺寸（6400..13600 / 壁 220）→ 26 项全通过，楼面范围随之变化",
+      "name": "核心筒换平面尺寸（6400..13600 / 壁 220）→ 27 项全通过，楼面范围随之变化",
       "pass": true,
-      "detail": "变体 1084构件/1424关系/0486b1c6，楼面分界 9200，26/26",
-      "ms": 195
+      "detail": "变体 1348构件/1952关系/48a6960c，楼面分界 9200，27/27",
+      "ms": 270
     },
     {
       "id": "T34-VARIANTS",
       "name": "层数变体（3 / 8 层）检查全通过且数量随参数变化",
       "pass": true,
-      "detail": "3层:550构件/707关系/5c9830bf 8层:1440构件/1902关系/6cd11ad9",
-      "ms": 368
+      "detail": "3层:682构件/971关系/67ea4142 8层:1792构件/2606关系/e106d31f",
+      "ms": 488
     },
     {
       "id": "T35-VARIANT-HASH-DISTINCT",
       "name": "变体与默认模型哈希互不相同（模型身份可区分）",
       "pass": true,
-      "detail": "77a5b717 / 5c9830bf / 6cd11ad9 / 0486b1c6",
-      "ms": 28
+      "detail": "7621a315 / 67ea4142 / e106d31f / 48a6960c",
+      "ms": 29
     }
   ],
   "summary": {
-    "total": 51,
-    "passed": 51,
+    "total": 57,
+    "passed": 57,
     "failed": 0
   }
 }

@@ -20,6 +20,9 @@
   const demoParams = ARCHKB.demoParams || require('../../config/demo.js');
 
   const DEFAULTS = demoParams;
+  /* 段间拼接板的有效覆盖下限（mm）：单侧跨接长度低于此值即视为"接缝未得到有效连接"。
+     这是判定阈值，不是构造做法——真实节点由计算与详图决定。 */
+  const MIN_SPLICE_COVER_MM = 60;
 
   function isObj(v) { return v && typeof v === 'object' && !Array.isArray(v); }
   function merge(base, over) {
@@ -54,6 +57,10 @@
     const sg = st.stringer || {};
     if (!(sg.width > 0 && sg.width * 2 < st.flight_width)) errors.push({ code: 'E_STAIR_STR_W', message: `梯梁宽 ${sg.width} 必须为正且两侧之和小于梯段宽 ${st.flight_width}` });
     if (!(sg.depth > st.riser)) errors.push({ code: 'E_STAIR_STR_D', message: `梯梁高 ${sg.depth} 必须大于踢面高 ${st.riser}（否则相邻梁段在接缝处不重叠、支承链断开）` });
+    const sp = sg.splice || {};
+    if (!sp || !(sp.thickness >= 6 && sp.thickness <= 40)) errors.push({ code: 'E_STAIR_SPL_T', message: `段间拼接板厚 ${sp && sp.thickness} 必须在 6..40 之间` });
+    if (!(sp.length > 0 && sp.length < st.tread * 2)) errors.push({ code: 'E_STAIR_SPL_L', message: `拼接板长 ${sp.length} 必须为正且小于两个踏步深（${st.tread * 2}），否则会跨到下一个接缝` });
+    else if (!(sp.length / 2 >= MIN_SPLICE_COVER_MM)) errors.push({ code: 'E_STAIR_SPL_C', message: `拼接板单侧跨接长度 ${sp.length / 2} 小于有效覆盖 ${MIN_SPLICE_COVER_MM}，接缝得不到有效连接` });
     if (!(Math.abs(st.landing_thickness - st.riser) <= 0.5)) errors.push({ code: 'E_STAIR_LT', message: `平台板厚 ${st.landing_thickness} 必须等于踢面高 ${st.riser}（平台边缘构成第 13 级踢面）` });
     // 两跑必须正好覆盖 12 个踏面深（0.5 mm 容差），否则中间平台/到达平台接不上
     const flightSpan = (h / st.riser / 2 - 1) * st.tread;
@@ -357,6 +364,7 @@
     const tt = p.stair.tread_thickness, rt = p.stair.riser_thickness;
     const lt = p.stair.landing_thickness;
     const sw = p.stair.stringer.width, sd = p.stair.stringer.depth;
+    const sl = p.stair.stringer.splice.length, st = p.stair.stringer.splice.thickness;
     const fw = p.stair.flight_width;
     const well = p.stair.well;
     const fx0 = p.stair.flights.x0, fx1 = p.stair.flights.x1;
@@ -405,6 +413,25 @@
               sx0, sx1, side.y0, side.y1, zt - tt - sd, zt - tt,
               { flight: fl.f, side: side.n, step: k, width_mm: sw, depth_mm: sd,
                 top_z: zt - tt, note: '锯齿形梯梁段（梁顶托该级踏面底，段间竖直接缝重叠成连续支承链）' }));
+          }
+        }
+        /* 段间连接构造：内侧拼接板（方案 B）
+         *   第 k 块跨接第 k 段与第 k+1 段的接缝，沿 x 各伸 length/2，
+         *   竖向覆盖两段在接缝处的重叠高度（sd − riser），
+         *   贴在内侧腹板面（side1 的 y = ay0+sw，side2 的 y = ay1−sw）——
+         *   与两侧梁段都是零体积的面接触，不靠体积穿插冒充连接。 */
+        for (let k = 1; k < nTreads; k++) {
+          const xj = fl.dir > 0 ? fx0 + k * tread : fx1 - k * tread;      // 接缝所在的 x
+          const ztK = (fl.dir > 0 ? z0 + k * riser : z0 + midZ + k * riser) - tt;  // 第 k 段梁顶
+          const z0s = ztK + riser - sd, z1s = ztK;                        // 两段重叠区
+          for (const side of sides) {
+            const py = side.n === 1 ? side.y1 : side.y0 - st;             // side1 贴内侧面东侧，side2 贴西侧
+            comps.push(mk(`STAIR-${s.index}-${fl.f}-SPL-${side.n}-${k}`, 'stair_stringer_splice', 'circulation',
+              s.level_below, SYSTEM.CIRCULATION, 'circulation',
+              xj - sl / 2, xj + sl / 2, py, py + st, z0s, z1s,
+              { flight: fl.f, side: side.n, joint: k, joint_x: xj, thickness_mm: st, length_mm: sl,
+                coverage_mm: sl / 2, overlap_height_mm: sd - riser,
+                note: '内侧拼接板（跨接第 k / k+1 段接缝，教学级连接表达，非工程节点详图）' }));
           }
         }
       }
@@ -688,6 +715,15 @@
               plane: 'x', tolerance_mm: units.TOL_MM,
               note: '锯齿形梯梁第 k 段与第 k+1 段竖直接缝面接触（连续支承链）'
             });
+            /* 拼接板：一条关系指向前一段、一条指向后一段，plane 'y'（内侧腹板面） */
+            for (const [suf, seg] of [['A', k], ['B', k + 1]]) {
+              push({
+                id: `REL-STAIR-${s.index}-${f}-SPL${side}-${k}-${suf}`, kind: 'stair_splice_on_stringer',
+                from: `STAIR-${s.index}-${f}-SPL-${side}-${k}`, to: `STAIR-${s.index}-${f}-STR-${side}-${seg}`,
+                plane: 'y', tolerance_mm: units.TOL_MM,
+                note: '拼接板贴在第 k/k+1 段内侧腹板面上（零体积面接触，教学级连接表达）'
+              });
+            }
           }
         }
         for (let k = 1; k <= nT; k++) {

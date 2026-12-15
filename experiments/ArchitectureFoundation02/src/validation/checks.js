@@ -574,6 +574,82 @@
           : `${chains} 条梯梁链（${p.storeys.length} 层 × 2 跑 × 2 侧）× ${nT} 段，梁 ${sw}×${sd}，接缝重叠 ${sd - riser} mm`);
     })();
 
+    /* E8. 梯梁段间连接构造（内侧拼接板）—— 判定的是"接缝是否真的被连接构件跨接"，
+          不是"AABB 有没有碰上"。三个量必须同时成立：
+            1. 存在拼接板，且与**两侧**梁段都是 y 向面接触（零体积穿插，不靠重叠冒充）
+            2. 覆盖范围：接缝两侧各伸 ≥ 60 mm、竖向覆盖 ≥ 接缝重叠高度的 60%
+            3. 板厚 ≥ 6 mm（能被认作板件，而不是退化的薄片）
+          另核对整条路径的首尾（下平台 / 到达平台）与断点定位信息。 */
+    (function E8() {
+      const errs = [];
+      const nT = p.derived.treads_per_flight;
+      const sw = p.stair.stringer.width, sd = p.stair.stringer.depth;
+      const riser = p.stair.riser;
+      const sp = p.stair.stringer.splice;
+      const MIN_COVER = 60;
+      const overlapH = sd - riser;
+      const MIN_Z = overlapH * 0.6;
+      let joints = 0, verified = 0;
+      const span = (a0, a1, b0, b1) => Math.min(a1, b1) - Math.max(a0, b0);
+      for (const s of p.storeys) {
+        for (const f of ['A', 'B']) {
+          for (const side of [1, 2]) {
+            const segs = [];
+            for (let k = 1; k <= nT; k++) {
+              const seg = model.byId.get(`STAIR-${s.index}-${f}-STR-${side}-${k}`);
+              if (!seg) {
+                const xAt = f === 'A' ? p.stair.flights.x0 + (k - 1) * p.stair.tread : p.stair.flights.x1 - k * p.stair.tread;
+                const zAt = (f === 'A' ? s.z0 : s.z0 + p.derived.mid_landing_z_mm) + k * riser - p.stair.tread_thickness;
+                errs.push(`梯梁断点：STAIR-${s.index}-${f}-STR-${side}-${k} 缺失（x≈${xAt}, 梁顶 z≈${zAt}）`);
+              }
+              segs.push(seg || null);
+            }
+            /* 首尾路径 */
+            const startLanding = model.byId.get(f === 'A' ? `STAIR-${s.index}-LOW` : `STAIR-${s.index}-MID`);
+            if (segs[0] && startLanding) {
+              const c = geo.contact(segs[0], startLanding, TOL);
+              if (!c || c.axis !== 'x' || !(c.area_mm2 > 0)) errs.push(`${segs[0].id} 未抵下平台 ${startLanding.id}（路径起点断开）`);
+            }
+            const topTread = model.byId.get(`STAIR-${s.index}-${f}-${nT}`);
+            const upperId = f === 'A' ? `STAIR-${s.index}-MID` : (s.index < p.storeys.length ? `STAIR-${s.index + 1}-LOW` : null);
+            const upper = upperId ? model.byId.get(upperId) : null;
+            if (topTread && upper) {
+              const c = geo.contact(topTread, upper, TOL);
+              if (!c || c.axis !== 'z' || !(c.area_mm2 > 0)) errs.push(`${topTread.id} 未接到 ${upper.id}（路径终点断开）`);
+            }
+            for (let k = 1; k < nT; k++) {
+              const a = segs[k - 1], b = segs[k];
+              const xj = f === 'A' ? p.stair.flights.x0 + k * p.stair.tread : p.stair.flights.x1 - k * p.stair.tread;
+              const ztK = (f === 'A' ? s.z0 : s.z0 + p.derived.mid_landing_z_mm) + k * riser - p.stair.tread_thickness;
+              if (!a || !b) continue;
+              joints++;
+              const id = `STAIR-${s.index}-${f}-SPL-${side}-${k}`;
+              const spl = model.byId.get(id);
+              if (!spl) { errs.push(`断点 x=${xj} z=${ztK}：${a.id} ↔ ${b.id} 之间缺少拼接板 ${id}`); continue; }
+              if (spl.type !== 'stair_stringer_splice') { errs.push(`${id} 类型为 ${spl.type}，不是连接构件`); continue; }
+              const ca = geo.contact(spl, a, TOL), cb = geo.contact(spl, b, TOL);
+              if (!ca || ca.axis !== 'y' || !(ca.area_mm2 > 0)) errs.push(`${id} 与 ${a.id} 无有效贴面接触（不得只靠 AABB 相交）`);
+              if (!cb || cb.axis !== 'y' || !(cb.area_mm2 > 0)) errs.push(`${id} 与 ${b.id} 无有效贴面接触（不得只靠 AABB 相交）`);
+              const covA = span(spl.bbox.min[0], spl.bbox.max[0], a.bbox.min[0], a.bbox.max[0]);
+              const covB = span(spl.bbox.min[0], spl.bbox.max[0], b.bbox.min[0], b.bbox.max[0]);
+              const covZ = span(spl.bbox.min[2], spl.bbox.max[2], Math.max(a.bbox.min[2], b.bbox.min[2]), Math.min(a.bbox.max[2], b.bbox.max[2]));
+              if (!(covA >= MIN_COVER)) errs.push(`${id} 前段覆盖 ${covA.toFixed(0)} < ${MIN_COVER} mm（x=${xj} 接缝连接长度不足）`);
+              if (!(covB >= MIN_COVER)) errs.push(`${id} 后段覆盖 ${covB.toFixed(0)} < ${MIN_COVER} mm（x=${xj} 接缝连接长度不足）`);
+              if (!(covZ >= MIN_Z)) errs.push(`${id} 竖向覆盖 ${covZ.toFixed(0)} < ${MIN_Z.toFixed(0)} mm（接缝重叠区未覆盖）`);
+              if (!(spl.size[1] >= 6)) errs.push(`${id} 板厚 ${spl.size[1]} < 6 mm`);
+              if (!units.isClose(spl.size[1], sp.thickness, TOL) || !units.isClose(spl.size[0], sp.length, TOL)) {
+                errs.push(`${id} 尺寸 ${spl.size.map(v => Math.round(v)).join('×')} 与参数 ${sp.length}×${sp.thickness} 不一致`);
+              }
+              verified++;
+            }
+          }
+        }
+      }
+      add('E8-STAIR-STRINGER-JOINTS', 'E', '每处梯梁接缝由拼接板真实跨接（贴面接触 + 覆盖范围 + 板厚），路径首尾完整，断点可定位', errs.length === 0,
+        errs.length ? errs.slice(0, 5).join('; ')
+          : `${joints} 处接缝 × 拼接板 ${verified} 块，单侧覆盖 ${sp.length / 2} mm、竖向覆盖 ${overlapH} mm（阈值 ≥${MIN_COVER}/${MIN_Z.toFixed(0)}）`);
+    })();
+
     /* F. 空间冲突 ---------------------------------------------------------- */
     (function F1() {
       const coreBox = { min: [p.core.x0, p.core.y0, 0], max: [p.core.x1, p.core.y1, p.storeys.length * h] };
@@ -589,7 +665,7 @@
       const well = { min: [p.stair.well.x0, p.stair.well.y0, 0], max: [p.stair.well.x1, p.stair.well.y1, p.storeys.length * h - slab] };
       const intruders = [];
       for (const c of model.components) {
-        if (c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_stringer' || c.type === 'stair_landing') continue;
+        if (c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_stringer' || c.type === 'stair_stringer_splice' || c.type === 'stair_landing') continue;
         if (c.type === 'wall_core' || c.type === 'lift_shaft_wall') continue; // 边界墙体可贴边
         const inter = c.bbox.max[0] > well.min[0] + TOL && c.bbox.min[0] < well.max[0] - TOL &&
           c.bbox.max[1] > well.min[1] + TOL && c.bbox.min[1] < well.max[1] - TOL &&
@@ -601,7 +677,7 @@
     })();
 
     (function F3() {
-      const stair = model.components.filter(c => c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_stringer' || c.type === 'stair_landing');
+      const stair = model.components.filter(c => c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_stringer' || c.type === 'stair_stringer_splice' || c.type === 'stair_landing');
       const plates = model.components.filter(c => c.type === 'slab' || c.type === 'core_floor');
       const bad = [];
       for (const s of stair) for (const p2 of plates) {
@@ -642,7 +718,7 @@
       // 非结构类不得标成 structural（防止只改角色绕过结构身份判定）
       const structuralTypes = new Set(['foundation', 'column', 'beam_x', 'beam_y', 'beam_secondary',
         'slab', 'core_floor', 'wall_shear', 'wall_core']);
-      const circulationTypes = new Set(['stair_step', 'stair_riser', 'stair_stringer', 'stair_landing', 'lift_shaft_wall', 'lift_door', 'lift_car']);
+      const circulationTypes = new Set(['stair_step', 'stair_riser', 'stair_stringer', 'stair_stringer_splice', 'stair_landing', 'lift_shaft_wall', 'lift_door', 'lift_car']);
       for (const c of model.components) {
         if (structuralTypes.has(c.type) && c.role !== 'structural') errs.push(`${c.id} ${c.type} 应为结构构件`);
         if (circulationTypes.has(c.type) && c.role !== 'circulation') errs.push(`${c.id} ${c.type} 应为交通构件`);

@@ -1,7 +1,7 @@
 {
   "generated_by": "tests/stair_compare.mjs",
-  "legacy_rev": "936a5429dc9f26bf0ef9e9b1b90360f34b7252bc",
-  "legacy_note": "上一轮 STAGE17-FIX：每级一块独立水平垫块 stair_waist，未形成连续支承、也没有梯梁",
+  "legacy_rev": "7b96c9a23647b5e3f5d993e678378a72dada023b",
+  "legacy_note": "上一轮 STAGE17-FIX2：两侧锯齿形梯梁，12 段各自独立，段间只有几何端面接触，模型中没有连接构件",
   "storey": 2,
   "views": [
     "plan x–y",
@@ -9,12 +9,12 @@
     "axonometrie xyz"
   ],
   "before": {
-    "model_hash": "9b9ebbf9",
-    "stair_components_in_flight": 37,
+    "model_hash": "77a5b717",
+    "stair_components_in_flight": 49,
     "by_type": {
       "stair_step": 12,
       "stair_riser": 12,
-      "stair_waist": 12,
+      "stair_stringer": 24,
       "stair_landing": 1
     },
     "step_heights_mm": [
@@ -31,17 +31,19 @@
       60,
       60
     ],
-    "waist_thickness_mm": 120,
-    "support_chain": "逐级独立垫块：块与块之间只有 x 向 30 mm 缝隙处的面接触，不是一条连续构件",
+    "splice_components": 0,
+    "waist_thickness_mm": 0,
+    "support_chain": "锯齿梁链：段间仅靠竖直接缝的几何端面接触（150×150），连接只体现在关系表标签里，模型中没有连接构造",
     "step_volume_m3": 0.242
   },
   "after": {
-    "model_hash": "77a5b717",
-    "stair_components_in_flight": 49,
+    "model_hash": "7621a315",
+    "stair_components_in_flight": 71,
     "by_type": {
       "stair_step": 12,
       "stair_riser": 12,
       "stair_stringer": 24,
+      "stair_stringer_splice": 22,
       "stair_landing": 1
     },
     "tread_heights_mm": [
@@ -52,7 +54,15 @@
     ],
     "stringer_segments_per_side": 12,
     "stringer_joint_overlap_mm": 150,
-    "support_chain": "两侧锯齿形梯梁：每侧 12 段首尾相接（竖直接缝重叠 150 mm），下端抵平台侧面、上端经末级踏面接平台",
+    "splice_components": 22,
+    "splice_size_mm": [
+      200,
+      12,
+      150
+    ],
+    "splice_cover_mm": 100,
+    "splice_note": "每处接缝一块内侧拼接板（贴梁内侧腹板面，零体积面接触），单侧跨接 100 mm、竖向覆盖 150 mm",
+    "support_chain": "两侧锯齿形梯梁 12 段 + 11 处内侧拼接板/侧：段间由真实存在的板件跨接，路径首尾抵平台（教学级连接，非工程节点）",
     "tread_volume_m3": 0.242
   }
 }

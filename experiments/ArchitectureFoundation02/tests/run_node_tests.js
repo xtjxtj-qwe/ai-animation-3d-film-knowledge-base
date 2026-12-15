@@ -97,6 +97,7 @@ test('T03-COMPONENT-FORMULA', '构件数量=参数推导值（不写死）', () 
     stair_step: p.storeys.length * p.derived.treads_per_flight * 2,
     stair_riser: p.storeys.length * p.derived.treads_per_flight * 2,
     stair_stringer: p.storeys.length * p.derived.treads_per_flight * 4,
+    stair_stringer_splice: p.storeys.length * (p.derived.treads_per_flight - 1) * 4,
     stair_landing: p.storeys.length * 2,
     lift_door: p.storeys.length * 2
   };
@@ -127,6 +128,10 @@ test('T05-RELATION-FORMULA', '关系数量=构件数量推导值', () => {
   assert(rel.beam_end_on_beam === p.bays.secondary.length * slabLevels * 2, '次梁端关系数不符');
   assert(rel.slab_on_beam === m.counts.slab * 4, '板四边关系数不符');
   assert(rel.slab_on_secondary === p.bays.secondary.length * slabLevels, '板-次梁关系数不符');
+  const nT = p.derived.treads_per_flight;
+  assert(rel.stair_stringer_segment_link === p.storeys.length * (nT - 1) * 4, '梯梁段间接缝关系数不符');
+  assert(rel.stair_splice_on_stringer === p.storeys.length * (nT - 1) * 4 * 2, '拼接板-梁段关系数不符（每块板连两段）');
+  assert(rel.stair_tread_on_stringer === p.storeys.length * nT * 4, '踏面-梯梁关系数不符（每级两端各一）');
   return `关系合计 ${m.relations.length}，板四边 ${rel.slab_on_beam} 条`;
 });
 
@@ -624,6 +629,105 @@ test('T51-MUTATE-TREAD-OFF-STRINGER', '把某一级踏面沿 y 挪出梯梁支�
 });
 
 /* ---------------- 渲染清单元数据负向（STAGE17-FIX） ---------------- */
+/* ---------------- 梯梁段间连接构造（内侧拼接板）正负向（STAGE17-FIX3 新增） ---------------- */
+test('T52-MUTATE-DROP-SPLICE', '删除一块段间拼接板 → 接缝连接检查必须失败并定位到该接缝', () => {
+  const mm = mutated(x => dropComponent(x, 'STAIR-3-A-SPL-1-6'));
+  const r = checksMod.run(mm);
+  const c = checkById(r, 'E8-STAIR-STRINGER-JOINTS');
+  assert(c && !c.pass, '删拼接板未被 E8 检出');
+  assert(/缺少拼接板/.test(c.detail) && /STAIR-3-A-SPL-1-6/.test(c.detail), `E8 未定位到缺失的接缝：${c.detail.slice(0, 90)}`);
+  return `E8 检出：${c.detail.slice(0, 80)}`;
+});
+
+test('T53-MUTATE-SPLICE-OFF-CONTACT', '把拼接板沿 y 挪 60 mm 脱离梁侧 → 贴面接触检查必须失败', () => {
+  const mm = mutated(x => shift(x.byId.get('STAIR-3-A-SPL-1-6'), [0, 60, 0]));
+  const r = checksMod.run(mm);
+  const c = checkById(r, 'E8-STAIR-STRINGER-JOINTS');
+  assert(c && !c.pass, '拼接板脱离接触未被 E8 检出');
+  assert(/无有效贴面接触/.test(c.detail), `E8 失败原因不是贴面接触缺失：${c.detail.slice(0, 90)}`);
+  return `E8 检出：${c.detail.slice(0, 80)}`;
+});
+
+test('T54-MUTATE-SHRINK-SPLICE', '把拼接板缩到单侧覆盖 40 mm（< 60）→ 有效连接覆盖检查必须失败', () => {
+  const mm = mutated(x => {
+    const c = x.byId.get('STAIR-3-A-SPL-1-6');
+    const mid = (c.bbox.min[0] + c.bbox.max[0]) / 2;
+    c.bbox.min[0] = mid - 40; c.bbox.max[0] = mid + 40;
+    c.size[0] = 80; c.center[0] = mid;
+  });
+  const r = checksMod.run(mm);
+  const c = checkById(r, 'E8-STAIR-STRINGER-JOINTS');
+  assert(c && !c.pass, '覆盖不足未被 E8 检出');
+  assert(/覆盖 40 < 60/.test(c.detail), `E8 未报覆盖不足：${c.detail.slice(0, 90)}`);
+  return `E8 检出：${c.detail.slice(0, 80)}`;
+});
+
+test('T55-MUTATE-THIN-SPLICE', '把拼接板减薄到 2 mm（< 6）→ 板厚与技术尺寸检查必须失败', () => {
+  const mm = mutated(x => {
+    const c = x.byId.get('STAIR-3-A-SPL-1-6');
+    c.bbox.max[1] = c.bbox.min[1] + 2; c.size[1] = 2; c.center[1] = c.bbox.min[1] + 1;
+  });
+  const r = checksMod.run(mm);
+  const c = checkById(r, 'E8-STAIR-STRINGER-JOINTS');
+  assert(c && !c.pass, '板厚退化未被 E8 检出');
+  assert(/板厚 2 < 6/.test(c.detail), `E8 未报板厚不足：${c.detail.slice(0, 90)}`);
+  return `E8 检出：${c.detail.slice(0, 80)}`;
+});
+
+test('T56-MUTATE-BREAK-STRINGER-LOCATE', '删除中段梯梁 → E8 必须给出断点坐标与具体缺失段', () => {
+  const mm = mutated(x => dropComponent(x, 'STAIR-4-B-STR-2-7'));
+  const r = checksMod.run(mm);
+  const c = checkById(r, 'E8-STAIR-STRINGER-JOINTS');
+  assert(c && !c.pass, '梯梁断开未被 E8 检出');
+  assert(/梯梁断点/.test(c.detail) && /STAIR-4-B-STR-2-7/.test(c.detail) && /x≈/.test(c.detail),
+    `E8 未定位断点：${c.detail.slice(0, 100)}`);
+  return `E8 定位：${c.detail.slice(0, 80)}`;
+});
+
+test('T57-SPLICE-ALL-VERIFIED', '264 块拼接板逐一验证贴面接触/覆盖/板厚，并核对路径首尾（独立重算）', () => {
+  const p = m.params, nT = p.derived.treads_per_flight;
+  const sp = p.stair.stringer.splice, sd = p.stair.stringer.depth, riser = p.stair.riser;
+  const ov = (a0, a1, b0, b1) => Math.min(a1, b1) - Math.max(a0, b0);
+  let n = 0, minCov = Infinity, minZ = Infinity;
+  for (const s of p.storeys) {
+    for (const f of ['A', 'B']) {
+      for (const side of [1, 2]) {
+        for (let k = 1; k < nT; k++) {
+          const spl = m.byId.get(`STAIR-${s.index}-${f}-SPL-${side}-${k}`);
+          const a = m.byId.get(`STAIR-${s.index}-${f}-STR-${side}-${k}`);
+          const b = m.byId.get(`STAIR-${s.index}-${f}-STR-${side}-${k + 1}`);
+          assert(spl && a && b, `S${s.index}${f} 侧${side} 接缝 ${k} 构件缺失`);
+          const ca = geo.contact(spl, a, TOL), cb = geo.contact(spl, b, TOL);
+          assert(ca && ca.axis === 'y' && ca.area_mm2 > 0, `${spl.id} 与前段无 y 向贴面接触`);
+          assert(cb && cb.axis === 'y' && cb.area_mm2 > 0, `${spl.id} 与后段无 y 向贴面接触`);
+          const covA = ov(spl.bbox.min[0], spl.bbox.max[0], a.bbox.min[0], a.bbox.max[0]);
+          const covB = ov(spl.bbox.min[0], spl.bbox.max[0], b.bbox.min[0], b.bbox.max[0]);
+          const covZ = ov(spl.bbox.min[2], spl.bbox.max[2], Math.max(a.bbox.min[2], b.bbox.min[2]), Math.min(a.bbox.max[2], b.bbox.max[2]));
+          assert(covA >= 60 && covB >= 60, `${spl.id} 单侧覆盖不足（${covA}/${covB}）`);
+          assert(covZ >= (sd - riser) * 0.6, `${spl.id} 竖向覆盖不足 ${covZ}`);
+          assert(spl.size[1] >= 6, `${spl.id} 板厚 ${spl.size[1]} < 6`);
+          assert(units.isClose(spl.size[0], sp.length, TOL) && units.isClose(spl.size[1], sp.thickness, TOL), `${spl.id} 尺寸与参数不一致`);
+          minCov = Math.min(minCov, covA, covB); minZ = Math.min(minZ, covZ);
+          n++;
+        }
+        /* 路径首尾：起步段抵下平台，末级踏面接到达平台 */
+        const start = m.byId.get(f === 'A' ? `STAIR-${s.index}-LOW` : `STAIR-${s.index}-MID`);
+        const first = m.byId.get(`STAIR-${s.index}-${f}-STR-${side}-1`);
+        const cs = geo.contact(first, start, TOL);
+        assert(cs && cs.axis === 'x' && cs.area_mm2 > 0, `${first.id} 未抵 ${start.id}`);
+      }
+      const topTread = m.byId.get(`STAIR-${s.index}-${f}-${nT}`);
+      const upperId = f === 'A' ? `STAIR-${s.index}-MID` : (s.index < p.storeys.length ? `STAIR-${s.index + 1}-LOW` : null);
+      if (upperId) {
+        const upper = m.byId.get(upperId);
+        const ct = geo.contact(topTread, upper, TOL);
+        assert(ct && ct.axis === 'z' && ct.area_mm2 > 0, `${topTread.id} 未接 ${upper.id}`);
+      }
+    }
+  }
+  return `${n} 块拼接板全部通过（最小单侧覆盖 ${minCov.toFixed(0)} mm / 最小竖向覆盖 ${minZ.toFixed(0)} mm），路径首尾接触成立`;
+});
+
 test('T44-MANIFEST-METADATA-NEGATIVE', '清空/置 0/改错模型元数据 → 渲染清单必须判失败', () => {
   const r = require('node:child_process').spawnSync(process.execPath, [path.join(__dirname, 'manifest_negative.mjs')], { encoding: 'utf8' });
   assert(r.status === 0, `manifest_negative 退出码 ${r.status}：${(r.stdout || '').slice(-300)}`);
@@ -644,7 +748,7 @@ const CORE_WIDE = {
   lift: { void: { x0: 7000, x1: 9000, y0: 9600, y1: 11400 } }
 };
 
-test('T45-VARIANT-CORE-PLAN', '核心筒换平面尺寸（6400..13600 / 壁 220）→ 26 项全通过，楼面范围随之变化', () => {
+test('T45-VARIANT-CORE-PLAN', '核心筒换平面尺寸（6400..13600 / 壁 220）→ 27 项全通过，楼面范围随之变化', () => {
   const vm = modelMod.build(CORE_WIDE);
   const r = checksMod.run(vm);
   const bad = r.checks.filter(c => !c.pass);

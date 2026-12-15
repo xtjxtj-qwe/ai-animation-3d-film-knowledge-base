@@ -19,7 +19,7 @@
     foundation: 0x5b6570, column: 0x4a6fa5, beam_x: 0x6f96c9, beam_y: 0x6f96c9, beam_secondary: 0x86a9d4,
     slab: 0xc3d2e6, core_floor: 0xb6c4d8, wall_shear: 0x8f6fae, wall_core: 0x9c5f5f,
     wall_envelope: 0xd9c9a8, wall_partition: 0xcfcfcf, stair_step: 0xe0b070, stair_landing: 0xd8a45f,
-    stair_riser: 0xc98a4e, stair_stringer: 0x8a6540,
+    stair_riser: 0xc98a4e, stair_stringer: 0x8a6540, stair_stringer_splice: 0x5f4426,
     lift_shaft_wall: 0x7d8fa6, lift_door: 0x8fd0ff, lift_car: 0xe05f5f,
     wall_bearing: 0xc98f5a
   };

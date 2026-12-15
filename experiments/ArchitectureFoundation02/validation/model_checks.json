@@ -3,13 +3,13 @@
   "model": {
     "name": "SIX-STOREY-STRUCTURAL-SYSTEMS-DEMO",
     "revision": "A0-R1",
-    "hash": "77a5b717",
-    "components": 1084,
-    "relations": 1424
+    "hash": "7621a315",
+    "components": 1348,
+    "relations": 1952
   },
   "summary": {
-    "total": 26,
-    "passed": 26,
+    "total": 27,
+    "passed": 27,
     "failed": 0,
     "byGroup": {
       "A": {
@@ -29,8 +29,8 @@
         "passed": 4
       },
       "E": {
-        "total": 7,
-        "passed": 7
+        "total": 8,
+        "passed": 8
       },
       "F": {
         "total": 4,
@@ -49,7 +49,7 @@
       "group": "A",
       "name": "构件 ID 唯一、尺寸为正、楼层有效",
       "pass": true,
-      "detail": "1084 构件全部合法"
+      "detail": "1348 构件全部合法"
     },
     {
       "id": "A2-LEVEL-DATUM",
@@ -63,14 +63,14 @@
       "group": "A",
       "name": "构件之间无未声明的体积穿插",
       "pass": true,
-      "detail": "1084 构件两两比对，0 处体积穿插"
+      "detail": "1348 构件两两比对，0 处体积穿插"
     },
     {
       "id": "A4-RELATION-INTEGRITY",
       "group": "A",
       "name": "关系 ID 唯一且两端构件都存在",
       "pass": true,
-      "detail": "1424 条关系全部可追溯"
+      "detail": "1952 条关系全部可追溯"
     },
     {
       "id": "B1-BEAM-ENDS-ON-COLUMN",
@@ -192,6 +192,13 @@
       "detail": "24 条梯梁链（6 层 × 2 跑 × 2 侧）× 12 段，梁 150×300，接缝重叠 150 mm"
     },
     {
+      "id": "E8-STAIR-STRINGER-JOINTS",
+      "group": "E",
+      "name": "每处梯梁接缝由拼接板真实跨接（贴面接触 + 覆盖范围 + 板厚），路径首尾完整，断点可定位",
+      "pass": true,
+      "detail": "264 处接缝 × 拼接板 264 块，单侧覆盖 100 mm、竖向覆盖 150 mm（阈值 ≥60/90）"
+    },
+    {
       "id": "F1-NO-BEAM-IN-CORE",
       "group": "F",
       "name": "核心筒净空内没有梁穿过",
@@ -210,7 +217,7 @@
       "group": "F",
       "name": "楼梯不穿透楼板/核心筒楼面",
       "pass": true,
-      "detail": "588 个楼梯构件与 59 块楼板无穿插"
+      "detail": "852 个楼梯构件与 59 块楼板无穿插"
     },
     {
       "id": "F4-LIFT-VOID-EXCLUSIVE",

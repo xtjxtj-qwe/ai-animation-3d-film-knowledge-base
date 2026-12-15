@@ -1,12 +1,13 @@
-// ArchitectureFoundation02 / 楼梯梯段支承结构修正前后对比图（STAGE17-FIX2）。
+// ArchitectureFoundation02 / 楼梯梯段支承结构修正前后对比图（STAGE17-FIX3）。
 //
 // 不是渲染，而是**按模型数据投影**的三视图：
-//   平面（x–y）看踏面/梯梁的平面占位与两侧梁带；
-//   侧面（x–z）看踏面标高、梯梁锯齿与平台衔接；
-//   三维（轴测）看锯齿形梯梁链相对踏面的位置关系。
+//   平面（x–y）看踏面/梯梁的平面占位、两侧梁带与内侧拼接板；
+//   侧面（x–z）看踏面标高、梯梁锯齿、段间拼接板与平台衔接；
+//   三维（轴测）看锯齿形梯梁链 + 拼接板接缝处的位置关系。
 //
-// 对比基线：上一轮 STAGE17-FIX 的提交（936a5429，逐级独立水平垫块 stair_waist）——
-// 这是被复审判定“未形成连续支承、没有梯梁”的那一版；当前版本为两侧锯齿形梯梁。
+// 对比基线：上一轮 STAGE17-FIX2 的提交（7b96c9a2，两侧锯齿形梯梁、段间仅靠端面接触）——
+// 这是被复审判定“相邻段只有几何端面接触、没有明确结构连接构造”的那一版；
+// 当前版本在每处接缝增加内侧拼接板（方案 B）。
 //
 // 输出：
 //   renders/compare/{stair_plan_before,stair_plan_after,stair_elev_before,stair_elev_after,
@@ -20,7 +21,7 @@ import { execFileSync } from 'node:child_process';
 import { EXP_DIR, REPO_ROOT, startSession, sleep } from './browser_harness.mjs';
 
 const require = createRequire(import.meta.url);
-const LEGACY_REV = '936a5429dc9f26bf0ef9e9b1b90360f34b7252bc';
+const LEGACY_REV = '7b96c9a23647b5e3f5d993e678378a72dada023b';
 const LEGACY_SRC = path.join(EXP_DIR, 'src', 'core', '_legacy_model.js');
 const LEGACY_CFG = path.join(EXP_DIR, 'config', '_legacy_demo.js');
 
@@ -67,7 +68,7 @@ const A = partsOf(before), B = partsOf(after);
 const COLORS = {
   legacy_step: '#c47a4a',
   stair_step: '#e8b978', stair_riser: '#c98a4e', stair_stringer: '#7d5a35',
-  stair_waist: '#8d5a2e', stair_landing: '#d8a45f'
+  stair_stringer_splice: '#3f7f8f', stair_waist: '#8d5a2e', stair_landing: '#d8a45f'
 };
 const colorOf = (c, legacy) => (legacy ? (COLORS[c.type] || COLORS.legacy_step) : (COLORS[c.type] || '#999'));
 
@@ -85,7 +86,10 @@ function svgPlan(parts, title, sub, legacy) {
     const ww = ((c.bbox.max[0] - c.bbox.min[0]) * pS).toFixed(1);
     const hh = ((c.bbox.max[1] - c.bbox.min[1]) * pS).toFixed(1);
     const op = (c.type === 'stair_stringer' || c.type === 'stair_waist') ? 1 : 0.55;
-    return `<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${colorOf(c, legacy)}" fill-opacity="${op}" stroke="rgba(30,20,10,.45)" stroke-width="0.6"><title>${c.id} ${c.size.map(v => Math.round(v)).join('×')}</title></rect>`;
+    /* 拼接板在平面只占 12 mm 宽（≈1.4 px），加描边让"接缝处有一块板"可见，尺寸仍按真实值标注 */
+    const stroke = c.type === 'stair_stringer_splice' ? '#8fe3f0' : 'rgba(30,20,10,.45)';
+    const sw2 = c.type === 'stair_stringer_splice' ? 1.6 : 0.6;
+    return `<rect x="${x}" y="${y}" width="${ww}" height="${hh}" fill="${colorOf(c, legacy)}" fill-opacity="${op}" stroke="${stroke}" stroke-width="${sw2}"><title>${c.id} ${c.size.map(v => Math.round(v)).join('×')}</title></rect>`;
   }).join('');
   return `<svg viewBox="0 0 ${PW} ${PH}" width="${PW}" height="${PH}" xmlns="http://www.w3.org/2000/svg" style="background:#101820;border-radius:8px">
     <text x="10" y="18" fill="#e8eef4" font-size="15" font-weight="600">${title}</text>
@@ -184,11 +188,13 @@ const afterTypes = B.reduce((acc, c) => { acc[c.type] = (acc[c.type] || 0) + 1; 
 const beforeStepHeights = A.filter(c => c.type === 'stair_step').map(c => c.size[2]);
 const afterTread = B.filter(c => c.type === 'stair_step');
 const afterStringer = B.filter(c => c.type === 'stair_stringer');
+const beforeSplice = A.filter(c => c.type === 'stair_stringer_splice');
+const afterSplice = B.filter(c => c.type === 'stair_stringer_splice');
 
 const facts = {
   generated_by: 'tests/stair_compare.mjs',
   legacy_rev: LEGACY_REV,
-  legacy_note: '上一轮 STAGE17-FIX：每级一块独立水平垫块 stair_waist，未形成连续支承、也没有梯梁',
+  legacy_note: '上一轮 STAGE17-FIX2：两侧锯齿形梯梁，12 段各自独立，段间只有几何端面接触，模型中没有连接构件',
   storey: STOREY,
   views: ['plan x–y', 'elevation x–z', 'axonometrie xyz'],
   before: {
@@ -196,8 +202,9 @@ const facts = {
     stair_components_in_flight: A.length,
     by_type: beforeTypes,
     step_heights_mm: beforeStepHeights,
+    splice_components: beforeSplice.length,
     waist_thickness_mm: +[...new Set(A.filter(c => c.type === 'stair_waist').map(c => c.size[2]))].join('/'),
-    support_chain: '逐级独立垫块：块与块之间只有 x 向 30 mm 缝隙处的面接触，不是一条连续构件',
+    support_chain: '锯齿梁链：段间仅靠竖直接缝的几何端面接触（150×150），连接只体现在关系表标签里，模型中没有连接构造',
     step_volume_m3: +(A.filter(c => c.type === 'stair_step').reduce((a, c) => a + c.volume_mm3, 0) / 1e9).toFixed(3)
   },
   after: {
@@ -208,7 +215,11 @@ const facts = {
     stringer_sections_mm: [...new Set(afterStringer.map(c => `${c.size[1]}×${c.size[2]}`))],
     stringer_segments_per_side: afterStringer.length / 2,
     stringer_joint_overlap_mm: afterStringer.length ? afterStringer[0].size[2] - after.params.stair.riser : null,
-    support_chain: '两侧锯齿形梯梁：每侧 12 段首尾相接（竖直接缝重叠 150 mm），下端抵平台侧面、上端经末级踏面接平台',
+    splice_components: afterSplice.length,
+    splice_size_mm: afterSplice.length ? afterSplice[0].size.map(v => Math.round(v)) : null,
+    splice_cover_mm: afterSplice.length ? afterSplice[0].size[0] / 2 : null,
+    splice_note: '每处接缝一块内侧拼接板（贴梁内侧腹板面，零体积面接触），单侧跨接 100 mm、竖向覆盖 150 mm',
+    support_chain: '两侧锯齿形梯梁 12 段 + 11 处内侧拼接板/侧：段间由真实存在的板件跨接，路径首尾抵平台（教学级连接，非工程节点）',
     tread_volume_m3: +(afterTread.reduce((a, c) => a + c.volume_mm3, 0) / 1e9).toFixed(3)
   }
 };
@@ -217,38 +228,58 @@ fs.writeFileSync(path.join(EXP_DIR, 'validation', 'stair_compare.json'), JSON.st
 
 /* ---------- 六个视图 ---------- */
 const views = {
-  before_plan: svgPlan(A, '修正前 · 平面（x–y）', `模型 ${before.hash}：支承垫块只有 ${before.params.stair.waist_thickness || 120} 宽、位于踏面中部，两端无梁带`, true),
-  after_plan: svgPlan(B, '修正后 · 平面（x–y）', `模型 ${after.hash}：踏面 1200 宽，两端各 150 宽梯梁（深色带）沿整跑贯通`, false),
-  before_elev: svgElev(A, `修正前 · 侧面（x–z）逐级独立垫块 ${beforeTypes.stair_waist} 块`, `模型 ${before.hash}：每级 = 踏面 60 + 踢面 90 + 水平垫块 120，块与块之间靠 30 mm 缝隙相接`, true),
-  after_elev: svgElev(B, '修正后 · 侧面（x–z）锯齿形梯梁', `模型 ${after.hash}：踏面 60 + 踢面 90 + 两侧梯梁 150×300（梁顶=踏面底，段间重叠 150）`, false),
-  before_iso: svgIso(A, '修正前 · 三维轴测', `模型 ${before.hash}：垫块逐级独立、只托住本级踏面，未形成连续斜向构件`, true),
-  after_iso: svgIso(B, '修正后 · 三维轴测', `模型 ${after.hash}：两侧锯齿梁链各 12 段首尾相接，梁端抵平台`, false)
+  before_plan: svgPlan(A, '修正前 · 平面（x–y）', `模型 ${before.hash}：两侧 150 宽梯梁带贯通，但接缝处没有任何连接板件（只有段端面）`, true),
+  after_plan: svgPlan(B, '修正后 · 平面（x–y）', `模型 ${after.hash}：每处接缝多出内侧拼接板（青色细条，200 长 × 12 厚），跨接相邻两段`, false),
+  before_elev: svgElev(A, '修正前 · 侧面（x–z）锯齿梁链（段间无连接件）', `模型 ${before.hash}：梁顶=踏面底，段与段只在竖直接缝处贴面（150×150），模型里没有跨接构件`, true),
+  after_elev: svgElev(B, '修正后 · 侧面（x–z）锯齿梁链 + 内侧拼接板', `模型 ${after.hash}：接缝两侧各 100 mm 由拼接板（青色）跨接，竖向覆盖 150 mm 重叠区`, false),
+  before_iso: svgIso(A, '修正前 · 三维轴测', `模型 ${before.hash}：梁链连续但接缝只有端面接触，连接构造成分仅存在于关系表`, true),
+  after_iso: svgIso(B, '修正后 · 三维轴测', `模型 ${after.hash}：接缝处出现真实板件（青色），与两侧梁段腹板面接触`, false)
 };
 
 const CMP = path.join(EXP_DIR, 'renders', 'compare');
+
+/* ---------- 接缝局部三维（去掉踏面/踢面，露出接缝区） ---------- */
+/* 整跑轴测里拼接板几乎被踏面与梁体盖住（它本来就在梁内侧腹板面上），
+   所以补一张只留梯梁与连接件的局部三维：看"接缝两端到底有没有东西跨过去"。 */
+const tX0 = after.params.stair.flights.x0 + 3 * after.params.stair.tread - 260;
+const tX1 = after.params.stair.flights.x0 + 6 * after.params.stair.tread + 260;
+const jointSubset = model => model.components.filter(c =>
+  (c.type === 'stair_stringer' || c.type === 'stair_stringer_splice') &&
+  c.level === s.level_below && c.bbox.min[1] >= after.params.stair.well.y0 - 1 &&
+  c.bbox.max[1] <= after.params.stair.well.y0 + after.params.stair.flight_width + 1 &&
+  c.bbox.min[0] >= tX0 - 1 && c.bbox.max[0] <= tX1 + 1);
+
+const jA = jointSubset(before), jB = jointSubset(after);
+views.before_joint = svgIso(jA, '修正前 · 接缝局部三维（仅两侧梯梁段）',
+  `模型 ${before.hash}：梁段端面相接，接缝里没有任何跨接件`, true);
+views.after_joint = svgIso(jB, '修正后 · 接缝局部三维（梯梁段 + 拼接板）',
+  `模型 ${after.hash}：每处接缝一块青色拼接板跨接两侧梁段（贴内侧腹板面）`, false);
+
 for (const [k, v] of Object.entries(views)) fs.writeFileSync(path.join(CMP, `stair_${k}.svg`), v);
 
-const html = `<!doctype html><html><head><meta charset="utf-8"><title>STAIR17-FIX2</title>
+const html = `<!doctype html><html><head><meta charset="utf-8"><title>STAIR17-FIX3</title>
 <style>body{margin:0;background:#0b0f14;color:#e8eef4;font-family:"Microsoft YaHei",system-ui,sans-serif}
-.wrap{padding:16px 18px}.h{font-size:20px;font-weight:700;margin:0 0 4px}.s{font-size:12px;color:#9fb0c0;margin-bottom:12px}
+.wrap{padding:16px 18px 28px}.h{font-size:20px;font-weight:700;margin:0 0 4px}.s{font-size:12px;color:#9fb0c0;margin-bottom:12px}
 .row{display:flex;gap:14px;margin-bottom:12px}figure{margin:0}figcaption{font-size:11px;color:#93a4b4;margin-top:4px}
 .k{display:flex;gap:22px;font-size:12px;color:#c8d4e0;margin:2px 0 12px}
 .k b{color:#ffcf8a}</style></head>
 <body><div class="wrap">
-<div class="h">Stage 17 STAGE17-FIX2 · 楼梯梯段支承结构修正前后（S${STOREY} 第一跑 + 中间平台）</div>
-<div class="s">三次投影取自同一份模型数据：平面看两侧梁带是否贯通、侧面看锯齿梁与踏面标高、轴测看梁链相对踏面的空间关系。修正前 = 逐级独立水平垫块（${before.hash}），修正后 = 两侧锯齿形梯梁（${after.hash}）。</div>
-<div class="k"><span>修正前 stair_waist：<b>${beforeTypes.stair_waist || 0} 块/跑</b></span>
-<span>修正后 stair_stringer：<b>${afterStringer.length} 段/跑（两侧 × ${afterStringer.length / 2}）</b></span>
-<span>接缝重叠：<b>${facts.after.stringer_joint_overlap_mm} mm</b></span>
+<div class="h">Stage 17 STAGE17-FIX3 · 梯梁段间连接构造（S${STOREY} 第一跑 + 中间平台）</div>
+<div class="s">三次投影取自同一份模型数据：平面看接缝处是否出现跨接板件、侧面看拼接板覆盖范围、轴测看板与两侧梁段的接触位置。修正前 = 分段锯齿梁、段间仅端面接触（${before.hash}），修正后 = 分段锯齿梁 + 内侧拼接板（${after.hash}）。</div>
+<div class="k"><span>修正前拼接板：<b>${beforeSplice.length} 块/跑</b></span>
+<span>修正后拼接板：<b>${afterSplice.length} 块/跑（两侧 × 11 处接缝）</b></span>
+<span>单侧跨接：<b>${facts.after.splice_cover_mm} mm</b></span>
+<span>竖向覆盖：<b>${facts.after.stringer_joint_overlap_mm} mm</b></span>
 <span>构件数：<b>${A.length} → ${B.length}</b></span></div>
 <div class="row"><figure>${views.before_plan}<figcaption>before · 平面</figcaption></figure><figure>${views.after_plan}<figcaption>after · 平面</figcaption></figure></div>
 <div class="row"><figure>${views.before_elev}<figcaption>before · 侧面</figcaption></figure><figure>${views.after_elev}<figcaption>after · 侧面</figcaption></figure></div>
-<div class="row"><figure>${views.before_iso}<figcaption>before · 三维轴测</figcaption></figure><figure>${views.after_iso}<figcaption>after · 三维轴测</figcaption></figure></div>
+<div class="row"><figure>${views.before_iso}<figcaption>before · 三维轴测（整跑）</figcaption></figure><figure>${views.after_iso}<figcaption>after · 三维轴测（整跑）</figcaption></figure></div>
+<div class="row"><figure>${views.before_joint}<figcaption>before · 接缝局部三维</figcaption></figure><figure>${views.after_joint}<figcaption>after · 接缝局部三维</figcaption></figure></div>
 </div><script>window.__ready=true;</script></body></html>`;
 fs.writeFileSync(path.join(CMP, 'stair_before_after.html'), html);
 
 /* ---------- 截图 ---------- */
-const sess = await startSession({ debugPort: 9407, viewport: [1860, 1420] });
+const sess = await startSession({ debugPort: 9407, viewport: [1860, 2060] });
 try {
   await sess.navigate(sess.sceneUrl(path.relative(REPO_ROOT, path.join(CMP, 'stair_before_after.html')).split(path.sep).join('/')));
   await sess.waitReady(30000);
@@ -259,5 +290,5 @@ try {
   await sess.close();
 }
 
-console.log(`STAIR-COMPARE before ${before.hash} waist=${beforeTypes.stair_waist || 0} | after ${after.hash} stringer=${afterStringer.length} sections=${facts.after.stringer_sections_mm.join(',')}`);
+console.log(`STAIR-COMPARE before ${before.hash} splice=${beforeSplice.length} | after ${after.hash} splice=${afterSplice.length} sections=${facts.after.stringer_sections_mm.join(',')}`);
 console.log('WROTE renders/compare/stair_{plan,elev,iso}_{before,after}.svg + stair_before_after.png + validation/stair_compare.json');
