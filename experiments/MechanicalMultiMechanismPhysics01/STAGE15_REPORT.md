@@ -3,6 +3,7 @@
 - 实验目录：`experiments/MechanicalMultiMechanismPhysics01/`
 - 分支：`learning/mechanical-multi-mechanism-physics-01`
 - 基础提交（第十四阶段最终提交，`git ls-remote` 核验）：`cccc083e31df889c02eb5050a16d9b498ca44019`
+- 本阶段功能+证据提交：`47fb7e0b3d8ac9ea1ca6e152f378d9e5b89ab778`
 - 未修改：`main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、第十三阶段归档目录、第十四阶段归档目录
 - 性质：知识库能力建设 / 教学级验证，不是最终成片，也不是工程级机械设计验证
 

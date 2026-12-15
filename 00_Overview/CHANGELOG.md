@@ -36,7 +36,7 @@
 - 适用技术版本：Node v22.23.2；npm 10.9.8；Rapier 0.21.0；Three.js（复用 Stage13 内置版本）；ffmpeg 9.1；HeadlessChrome（swiftshader）。
 - 实际项目验证：否（教学级多机构物理 demo；参数未标定，非产线节拍/夹具/安全/寿命结论）。
 - 分支：`learning/mechanical-multi-mechanism-physics-01`；基础提交 `cccc083e31df889c02eb5050a16d9b498ca44019`（第十四阶段最终提交，`git ls-remote` 核验）。
-- 最终提交 SHA：见本节末"提交记录"。
+- 最终提交 SHA：`47fb7e0b3d8ac9ea1ca6e152f378d9e5b89ab778`（功能 + 文档 + 验证产物一次提交；本条 SHA 回填为证据提交）。
 
 ---
 
