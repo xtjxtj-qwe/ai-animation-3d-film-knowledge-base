@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-15
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/architecture-foundation-02`（第十七阶段：建筑结构体系与竖向空间组织 ARCH-05～09，**待补充修正审核**；同分支 `STAGE17-FIX` 完成楼梯几何 / 渲染清单元数据 / 核心筒楼面参数化修正，`STAGE17-FIX2` 完成楼梯梯段支承结构（逐级垫块 → 两侧锯齿形梯梁）修正，**均为待审核状态，未标为正式通过**）；第十六阶段 `learning/architecture-foundation-01`（建筑基础 A01–A04）已归档 `412e078`；第十五阶段 `learning/mechanical-multi-mechanism-physics-01`（多机构协同 + 真实物理交互）已归档；第十四阶段 `learning/mechanical-physics-interaction-01`（含 D2b 补充修正）已推送；第十三阶段及更早阶段分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/architecture-foundation-02`（第十七阶段：建筑结构体系与竖向空间组织 ARCH-05～09，**待补充修正审核**；同分支 `STAGE17-FIX` 完成楼梯几何 / 渲染清单元数据 / 核心筒楼面参数化修正，`STAGE17-FIX2` 完成楼梯梯段支承结构（逐级垫块 → 两侧锯齿形梯梁）修正，`STAGE17-FIX3` 完成梯梁**段间连接构造**（每处接缝一块内侧拼接板 + 新增 E8 判定，模型 1348/1952/`7621a315`），**均为待审核状态，未标为正式通过**）；第十六阶段 `learning/architecture-foundation-01`（建筑基础 A01–A04）已归档 `412e078`；第十五阶段 `learning/mechanical-multi-mechanism-physics-01`（多机构协同 + 真实物理交互）已归档；第十四阶段 `learning/mechanical-physics-interaction-01`（含 D2b 补充修正）已推送；第十三阶段及更早阶段分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -2258,33 +2258,33 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - `experiments/ArchitectureFoundation02/knowledge/ARCH06_FRAME_STRUCTURE.md`：柱网↔梁网对应、主次梁层级、梁柱交接位置、边跨/中跨/角部、框架与填充墙分离、参数化生成与裸框架视图
 - `experiments/ArchitectureFoundation02/knowledge/ARCH07_SHEAR_WALL_CORE.md`：剪力墙布置、墙肢与连梁、核心筒组成（楼梯井+电梯井+走道板）、框剪与框筒差异、墙体开洞表达、"身份不靠厚度"判据
 - `experiments/ArchitectureFoundation02/knowledge/ARCH08_VERTICAL_CONTINUITY.md`：楼层标高 vs 结构标高、层高/净高/构件高度关系、柱墙分段与连续性关系、屋面结构、剖面连续性、4 类竖向异常与自动识别
-- `experiments/ArchitectureFoundation02/knowledge/ARCH09_VERTICAL_CIRCULATION.md`：双跑楼梯构成（26 个 150 高差 / 280 踏面，每跑 12 踏面 + 13 高差）、构造类型（梁式楼梯 vs 板式楼梯的选择理由与真实性等级）、踏面板/踢面板 + 两侧锯齿形梯梁、梯段支承路径 E7、平台标高推导、电梯井/层门/轿厢空间关系、楼梯井与梁板冲突检查
-- `experiments/ArchitectureFoundation02/STAGE17_REPORT.md`：阶段报告（含 17 条修复过程、等级判定、GAP、§21 STAGE17-FIX 补充修正）
+- `experiments/ArchitectureFoundation02/knowledge/ARCH09_VERTICAL_CIRCULATION.md`：双跑楼梯构成（26 个 150 高差 / 280 踏面，每跑 12 踏面 + 13 高差）、构造类型（梁式楼梯 vs 板式楼梯的选择理由与真实性等级）、踏面板/踢面板 + 两侧锯齿形梯梁、段间连接构造（内侧拼接板，§1.2）、梯段支承路径 E7 + 段间连接 E8、平台标高推导、电梯井/层门/轿厢空间关系、楼梯井与梁板冲突检查
+- `experiments/ArchitectureFoundation02/STAGE17_REPORT.md`：阶段报告（含 27 条修复过程、等级判定、GAP、§21 STAGE17-FIX / §22 STAGE17-FIX2 / §23 STAGE17-FIX3 补充修正）
 - `experiments/ArchitectureFoundation02/README.md`：复现入口与真实结果表
 
 ### 38.2 实验资产
-- `experiments/ArchitectureFoundation02/`：`config/demo.js`；`src/core/model.js`（1084 构件/1424 关系/hash `77a5b717`）；`src/validation/checks.js`（26 项 A–G，含 E7 梯段支承路径）；`src/systems/samples.js`（6 体系样本）；`src/scenes/demo_scene.{html,js}`（三状态、180 帧纯函数时间线）；`tests/` 9 个脚本 + 2 份结果 JSON；`tools/` 2 个（日志封装、归档只读检查）；`logs/` 9 份真实日志；`renders/`（9 关键帧 + 6 体系图 + 楼梯平面/侧面/三维三视对比 + 180 帧 + 6 s MP4）；`validation/` 8 份 JSON
+- `experiments/ArchitectureFoundation02/`：`config/demo.js`；`src/core/model.js`（1348 构件/1952 关系/hash `7621a315`）；`src/validation/checks.js`（27 项 A–G，含 E7 梯段支承路径、E8 段间连接构造）；`src/systems/samples.js`（6 体系样本）；`src/scenes/demo_scene.{html,js}`（三状态、180 帧纯函数时间线）；`tests/` 9 个脚本 + 2 份结果 JSON；`tools/` 2 个（日志封装、归档只读检查）；`logs/` 9 份真实日志；`renders/`（9 关键帧 + 6 体系图 + 楼梯平面/侧面/三维/接缝局部四组对比 + 180 帧 + 6 s MP4）；`validation/` 8 份 JSON
 - 复用（只读未改）：`ArchitectureFoundation01/src/core/{units,grid}.js`、`src/validation/{geometry,slab_support}.js`；`Mechanical3DRenderingHyperFrames01/src/three.min.js`
 - 新增薄粘合：`tests/browser_harness.mjs`（Stage 16 版写死实验目录，复用会把截图写回归档，故重写约 150 行 CDP 层，不含模型/校验逻辑）
 
 ### 38.3 关键结论
-1. 六层教学建筑 `Six-Storey-Structural-Systems-Demo`：轴网 x 6000/7800/6000（19800）、y 6000/6600/6000（18600），6 层、层高 3900、总高 23400；构件 1084（基础 16 / 柱 96 / BMX 72 / BMY 72 / 次梁 36 / 板 49 / 核心筒楼面 10 / 外围护 24 / 隔墙 12 / 剪力墙 12 / 筒壁 48 / 平台 12 / 踏面 144 / 踢面 144 / 梯梁 288 / 井壁 36 / 层门 12 / 轿厢 1），关系 1424，hash `77a5b717`（`STAGE17-FIX` 前为 652/842/`49c3bd29`，`STAGE17-FIX` 后为 940/848/`9b9ebbf9`）。
+1. 六层教学建筑 `Six-Storey-Structural-Systems-Demo`：轴网 x 6000/7800/6000（19800）、y 6000/6600/6000（18600），6 层、层高 3900、总高 23400；构件 1348（基础 16 / 柱 96 / BMX 72 / BMY 72 / 次梁 36 / 板 49 / 核心筒楼面 10 / 外围护 24 / 隔墙 12 / 剪力墙 12 / 筒壁 48 / 平台 12 / 踏面 144 / 踢面 144 / 梯梁 288 / 内侧拼接板 264 / 井壁 36 / 层门 12 / 轿厢 1），关系 1952，hash `7621a315`（`STAGE17-FIX3` 前为 1084/1424/`77a5b717`，`STAGE17-FIX` 前为 652/842/`49c3bd29`，`STAGE17-FIX` 后为 940/848/`9b9ebbf9`）。
 2. 板四边支承沿用 Stage 16 STAGE16-FIX 的 `4×板数` 公式：49 板 → `slab_on_beam` **196**，逐边校验接触面/方向/面积（复用 `slab_support.js`，未改一行）；次梁托板另记 36 条。期望值全部由参数推导，3 层变体 419、8 层变体 1134，未写死。
-3. 26 项检查（A1–A4 / B1–B3 / C1–C3 / D1–D4 / E1–E7 / F1–F4 / G1）全部几何判定：梁端真实落在柱面（独立重算，不信关系表）、柱链/墙链/井壁链逐层对接、板顶=楼层标高且梁顶=板底、核心筒楼面 100 mm 真实 z 向嵌入、核心筒无梁穿越、楼梯 26 个高差逐级 + 踏面/踢面尺寸与方向 + **梯梁支承链连续性（E7）**、轿厢四侧净距 ≥100 且不跨层、体系身份不靠厚度。
-4. 测试：Node **51/51**（含 T24–T33 + T36–T43 共 20 项结构负向、T46 梯梁链正算 + T47–T51 五项梯段支承负向、4 类渲染清单元数据破坏；逐条抽掉 196 条板边关系每条都须报错）；浏览器 **14/14**（hash/构件/关系/检查四项 Node↔浏览器一致，浏览器内 26/26）；参数变体 3 层 550/707 `5c9830bf`、8 层 1440/1902 `6cd11ad9`、核心筒换尺寸 1084/1424 `0486b1c6`，均 26/26。
+3. 27 项检查（A1–A4 / B1–B3 / C1–C3 / D1–D4 / E1–E8 / F1–F4 / G1）全部几何判定：梁端真实落在柱面（独立重算，不信关系表）、柱链/墙链/井壁链逐层对接、板顶=楼层标高且梁顶=板底、核心筒楼面 100 mm 真实 z 向嵌入、核心筒无梁穿越、楼梯 26 个高差逐级 + 踏面/踢面尺寸与方向 + **梯梁支承链连续性（E7）** + **段间连接构造真实性（E8：板存在/双侧贴面/单侧覆盖 ≥60/竖向覆盖 ≥90/板厚 ≥6/断点定位）**、轿厢四侧净距 ≥100 且不跨层、体系身份不靠厚度。
+4. 测试：Node **57/57**（含 T24–T33 + T36–T43 共 20 项结构负向、T46 梯梁链正算 + T47–T51 五项梯段支承负向、T52–T56 五项拼接板负向 + T57 264 块逐一正算、4 类渲染清单元数据破坏；逐条抽掉 196 条板边关系每条都须报错）；浏览器 **14/14**（hash/构件/关系/检查四项 Node↔浏览器一致，浏览器内 27/27）；参数变体 3 层 682/971 `67ea4142`、8 层 1792/2606 `e106d31f`、核心筒换尺寸 1348/1952 `48a6960c`，均 27/27。
 5. 六体系样本：masonry 22 / frame 70 / shear_wall 26 / frame_shear 74 / frame_core 76 / steel_frame 70 构件，哈希各异，`renders/systems/*.png` 为实拍不是手绘。
-6. 样片：1280×720 / 30 fps / 180 帧 / 6.000 s / H.264 / 1149319 B / sha256 `74948be6…f538a483`；三状态 A 完整 → B 结构裸露 → C 分层拆解，轿厢 48–104 帧上行 7.8 m，同帧两次求值位级一致。
+6. 样片：1280×720 / 30 fps / 180 帧 / 6.000 s / H.264 / 1150829 B / sha256 `648b0afc…fe2be64d`；三状态 A 完整 → B 结构裸露 → C 分层拆解，轿厢 48–104 帧上行 7.8 m，同帧两次求值位级一致。
 7. 等级：ARCH-05 `GEOMETRY_VALIDATED`，ARCH-06~09 `STRUCTURE_VALIDATED`；**不声称** KINEMATICS/PHYSICS/ENGINEERING——拆解是渲染位移、轿厢是展示位移、无配筋/无内力/无构造判定。
 
 ### 38.4 检索词
 结构体系分类 · 砌体/框架/剪力墙/框剪/框筒/钢框架 · 柱网梁网 · 主梁次梁 · 梁柱节点 · 剪力墙墙肢连梁 · 核心筒 · 楼梯井电梯井 · 楼层标高与结构标高 · 竖向连续性 · 柱链墙链 · 双跑楼梯 26×150 · 轿厢净距 · 分层拆解 · 结构裸露 · 六层教学建筑
 
 ### 38.5 调用说明
-1. 验证：`cd experiments/ArchitectureFoundation02` → `node tools/run_with_log.mjs --log=logs/node_tests.log --node=tests/run_node_tests.js`（51）→ `--node=tests/run_browser_qa.mjs`（14）→ `--node=tools/check_archives.mjs`（Stage 16 只读 + 5 图纸 SHA256）→ `--node=tests/capture_scene.mjs` → `--node=tests/capture_scene.mjs --frames` → `--node=tests/encode_video.mjs` → `--node=tests/write_render_manifest.mjs` → `--node=tests/stair_compare.mjs`。
+1. 验证：`cd experiments/ArchitectureFoundation02` → `node tools/run_with_log.mjs --log=logs/node_tests.log --node=tests/run_node_tests.js`（57）→ `--node=tests/run_browser_qa.mjs`（14）→ `--node=tools/check_archives.mjs`（Stage 16 只读 + 5 图纸 SHA256）→ `--node=tests/capture_scene.mjs` → `--node=tests/capture_scene.mjs --frames` → `--node=tests/encode_video.mjs` → `--node=tests/write_render_manifest.mjs` → `--node=tests/stair_compare.mjs`。
 2. 改尺寸只改 `config/demo.js`；构件与关系数量、检查期望值全部派生，禁止在 `src/` 内写死 404/196/9200 这类常数（核心筒楼面已改为 `p.derived.core_walk` 推导）。改完必须重跑 Node 全量 + 浏览器 QA，哈希不一致会立刻暴露双端差异。
 3. 场景是 Z-up 模型进 Y-up 场景，换轴在 `box()` 内完成（`BoxGeometry(sx, sz, sy)`、`position(x, z, -y)`），**不要**对根节点做 `rotation.x`，否则立面会出现伪透视。
 4. 参数为教学假设，不来自规范条文；不得表述为"符合规范"。门窗幕墙、屋顶构造、设备层、配筋、承载力均未做。
-5. GAP：新增 **GAP-109~116**（教学假设参数、墙下基础/地下结构缺失、墙身份靠标签+厚度、梁柱节点无构造判定、拆解与轿厢位移非动力学、ARCH 编号口径冲突、屋面楼梯洞口未开、连续斜板/斜梁受 AABB 内核限制未建）。GAP-114、GAP-115 保留未关闭——路线图原定的地基基础与楼盖板型仍未学习，顶层屋面出口仍未开洞。建筑域已完成 9/16 模块，仍为未完成态。
+5. GAP：新增 **GAP-109~117**（教学假设参数、墙下基础/地下结构缺失、墙身份靠标签+厚度、梁柱节点无构造判定、拆解与轿厢位移非动力学、ARCH 编号口径冲突、屋面楼梯洞口未开、连续斜板/斜梁受 AABB 内核限制未建、拼接板为教学级连接表达无螺栓/焊缝/承载力验算）。GAP-114、GAP-115、GAP-116 保留未关闭——路线图原定的地基基础与楼盖板型仍未学习，顶层屋面出口仍未开洞，连续斜梁仍未实现。建筑域已完成 9/16 模块，仍为未完成态。
 6. 功能提交 SHA 见 §38.6；基于 Stage 16 归档 `412e078`，未改 `main`、未合并、未开始 Stage 18，**状态为待补充修正审核**。
 
 ### 38.6 提交与保护
@@ -2319,11 +2319,27 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 修正后全量：构件 **1084**、关系 **1424**、hash **`77a5b717`**；检查 **26/26**；Node **51/51**；浏览器 **14/14**（hash 与 Node 一致，浏览器内 26/26）；变体 3 层 550/707 `5c9830bf`、8 层 1440/1902 `6cd11ad9`、核心筒换尺寸 1084/1424 `0486b1c6`，全部 26/26；归档保护 `protected_violations=0`；样片重编码 1149319 B / sha256 `74948be6691bf8e8b249603ef086d76afde018d841a7bfc90a954074f538a483`；渲染清单 `ok=true`（`77a5b717/1084/1424`）。新增 **GAP-116**（连续斜板/斜梁受 AABB 内核限制未建，现为锯齿近似），GAP-109~115 全部保留（含 GAP-114、GAP-115）。代码与证据提交 `7b96c9a23647b5e3f5d993e678378a72dada023b`（文档提交以它为父提交）。
 
-### 38.9 未完成与后续
+### 38.9 STAGE17-FIX3 梯梁段间连接构造修正（针对第二次复审）
+
+复审指出：锯齿梁仍由 12 段独立长方体组成，相邻段只有几何端面接触，模型中没有连接构件，"连续支承"仅存在于关系表标签。已在同分支修正，踏步尺寸/标高、楼梯井位置、六层模型、六体系样本、归档均未改动：
+
+| 项 | 内容 |
+|----|------|
+| 方案选择 | A 一体式锯齿形梯梁**不可行**（构件 schema 为单 AABB，内核只有 AABB 判定，拼成"一体"会被 A3 判穿插）→ 采用 **B 分段式 + 显式连接构造**，局限如实记录 |
+| 几何 | 每处接缝一块 `stair_stringer_splice`（200×12×150），贴梯梁**内侧腹板面**，与前后段各 100 mm 单侧跨接、竖向覆盖 150 mm 重叠区；零体积面接触，不用体积叠合冒充连接；6 层×2 跑×2 侧×11 = **264 块**，关系 `stair_splice_on_stringer` **528** 条 |
+| 排除的两种摆法 | 跨缝夹板会与两段各叠 135 000 mm³（违反无穿插）；外侧贴板会穿进筒壁（楼梯井外 y 6600…6800） |
+| 检查 | 新增 **E8-STAIR-STRINGER-JOINTS**（总 **27** 项）：板存在 + 双侧 y 向贴面（面积>0）+ 单侧覆盖 ≥60 + 竖向覆盖 ≥90 + 板厚 ≥6 + 路径首尾；**不把单纯 AABB 相交当结构连接**；梁段缺失时报出断点 ID 与坐标 |
+| 负向 | `T52` 删一块板、`T53` 板移出接触 60、`T54` 缩到单侧覆盖 40、`T55` 减薄到 2 mm、`T56` 删中段梁验证断点定位；`T57` 正算 264 块逐一验证 + 路径首尾。`T47–T51` 原样保留未放宽 |
+| 对比图 | `renders/compare/stair_before_after.png`：平面 / 侧面 / 整跑轴测 / **接缝局部三维** 四组 × 前后两版（基线 `7b96c9a2` 的 `77a5b717`，无连接板），数据 `validation/stair_compare.json` |
+
+修正后全量：构件 **1348**、关系 **1952**、hash **`7621a315`**；检查 **27/27**；Node **57/57**；浏览器 **14/14**（hash 与 Node 一致，浏览器内 27/27）；变体 3 层 682/971 `67ea4142`、8 层 1792/2606 `e106d31f`、核心筒换尺寸 1348/1952 `48a6960c`，全部 27/27；归档保护 `protected_violations=0`；关键帧 9 + 体系图 6 + 180 帧重抓；样片重编码 1150829 B / sha256 `648b0afc946417c2ed782007f78451bb9df7db95444c19b43d0e312bfe2be64d`；渲染清单 `ok=true`（`7621a315/1348/1952`，checks 27/27），4 个坏清单全部 exit 1。新增 **GAP-117**（拼接板为教学级连接表达，无螺栓/焊缝/承载力验算），**GAP-116 保持开放**（加连接板 ≠ 实现连续斜梁），GAP-114、GAP-115 保留未关闭。真实性等级仍为 STRUCTURE_VALIDATED。
+
+### 38.10 未完成与后续
 - 地基基础、地下结构、地下室（GAP-110，路线图原 ARCH-05）
 - 楼盖板型与单向/双向板判定（GAP-107，路线图原 ARCH-08）
 - ARCH 编号口径冲突未收口（GAP-114，保留）
 - 屋面楼梯洞口与出屋面构造（GAP-115，保留）
-- 连续斜向梯段板/斜梁与 OBB/SAT 验证能力（GAP-116）
+- 连续斜向梯段板/斜梁与 OBB/SAT 验证能力（GAP-116，保留）
+- 梯梁连接板的教学级表达 vs 真实节点设计（GAP-117）
 - 结构进阶（节点构造、配筋、内力）、动画进阶（结构动力学）均未做
 - Stage 18 未启动
