@@ -1,8 +1,8 @@
 {
   "suite": "stage14_node_tests",
   "engine": "rapier3d-compat@0.21.0",
-  "total": 88,
-  "passed": 88,
+  "total": 94,
+  "passed": 94,
   "failed": 0,
   "byGroup": {
     "F1_body_management": {
@@ -27,6 +27,10 @@
     },
     "F6_evidence_artifacts": {
       "pass": 4,
+      "fail": 0
+    },
+    "F8_d2b_obstacle_collision": {
+      "pass": 6,
       "fail": 0
     },
     "F7_adapters_and_snapshots": {
@@ -413,6 +417,36 @@
     {
       "group": "F6_evidence_artifacts",
       "name": "D3 joint repeatability recorded",
+      "ok": true
+    },
+    {
+      "group": "F8_d2b_obstacle_collision",
+      "name": "D2b artifact exists with all numeric checks passing",
+      "ok": true
+    },
+    {
+      "group": "F8_d2b_obstacle_collision",
+      "name": "D2b matched case reverses velocity and keeps e_eff 0.6",
+      "ok": true
+    },
+    {
+      "group": "F8_d2b_obstacle_collision",
+      "name": "D2b one-sided wall halves restitution (average combine rule)",
+      "ok": true
+    },
+    {
+      "group": "F8_d2b_obstacle_collision",
+      "name": "D2b geometric contact window bounded penetration",
+      "ok": true
+    },
+    {
+      "group": "F8_d2b_obstacle_collision",
+      "name": "D2b raw events kept separate and force marked unverified",
+      "ok": true
+    },
+    {
+      "group": "F8_d2b_obstacle_collision",
+      "name": "D2b repeat deterministic and projectile recedes",
       "ok": true
     },
     {

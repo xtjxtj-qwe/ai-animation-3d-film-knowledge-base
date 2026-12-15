@@ -18,9 +18,9 @@
 | A 引擎调研/选型/最小基准 | TESTED | `knowledge/PHYSICS_ENGINE_RESEARCH.md`、`ENGINE_COMPARISON.md`、`reports/ENGINE_BENCHMARK_REPORT.md`、`validation/engine_benchmark.json` |
 | B 通用物理适配层（6 模块） | IMPLEMENTED/TESTED | `src/physics/*`、`src/adapters/*`，F1/F2/F3/F7 测试 |
 | C 固定步长与确定性 | TESTED（同进程） | `reports/DETERMINISM_REPORT.md`、`validation/determinism.json` |
-| D 接触/摩擦/关节三实验 | TESTED（教学参数） | `validation/d1_feeder_push.json`、`d2_friction.json`、`d3_joints.json` |
+| D 接触/摩擦/关节实验（D1/D2/D2b/D3） | TESTED（教学参数） | `validation/d1_feeder_push.json`、`d2_friction.json`、`d2b_obstacle_collision.json`、`d3_joints.json` |
 | E Geneva+Feeder+工件综合场景 | IMPLEMENTED/TESTED | `src/scenes/`、`renders/keyframes/`、F5 复用测试 |
-| F Node≥80 / 浏览器≥20 | TESTED | Node **88/88**、浏览器 **20/20** |
+| F Node≥80 / 浏览器≥20 | TESTED | Node **94/94**（含 F8 D2b 6 项）、浏览器 **20/20** |
 | G 6–8s 样片 + ≥5 关键帧 | TESTED（辅助渲染） | `renders/physics_interaction_6s.mp4`（144 帧/6.000s）、`contact_sheet.png`、6 张关键帧 |
 | H 知识文档/索引/GAP | DONE | `knowledge/` 10 份、`reports/` 4 份、根 `00_Overview/{INDEX,CHANGELOG,GAPS}` |
 
@@ -32,7 +32,7 @@
 
 三引擎均真实安装；Rapier 与 cannon-es 完成同一最小实验（固定地面 + 动态方块/球 + 运动学推块 + 重置复跑），Jolt 完成安装、ESM/WASM 加载与 API 调研（未跑同一基准，原因见研究文档，记 GAP）。
 
-| 指标（本机，dt=1/120 等效基准脚本步长 1/120? 以脚本为准） | Rapier 0.21 | cannon-es 0.20 |
+| 指标（本机，固定步长 1/120 s，与主场景一致） | Rapier 0.21 | cannon-es 0.20 |
 |---|---|---|
 | 初始化 ms | 88.9 | 139.5 |
 | 平均单步 ms | 0.3248 | 0.3079 |
@@ -91,6 +91,23 @@ Master Timeline(frame f, 24fps)
 - 20° 斜面 + 平面；μ=0.05 沿斜面行程 **1.4117 m**，μ=0.8 仅 **0.0011 m**（高摩擦近似自锁/保持）。
 - 平面初速 1 m/s：μ=0.05 停距 **1.0183 m** / 2.017 s（理论 `v²/(2μg)=1.0194 m`）；μ=0.8 停距 **0.0626 m** / 0.125 s（理论 0.0637 m）。三项对比布尔均为 true。低 μ 组另含动态球（高速滚出，记录于 JSON）。
 
+### D2b 固定障碍物碰撞（补充修正新增）
+
+D2 只覆盖重力/斜面/摩擦，缺独立 STATIC 障碍物撞击。新增 `src/experiments/exp_d2b_obstacle_collision.js`：无摩擦地面（STATIC）+ 固定墙（STATIC，面 x=0.58 m）+ 60 mm 动态方块（DYNAMIC，密度 800，CCD），一次性给定 1.5 m/s 初速后不再干预；120 Hz、360 步（3.0 s）。
+
+| 用例 | 方块 e | 墙 e | 有效 e（平均合成） | 撞击 step | vx 前→后 | 实测 e |
+|---|---|---|---|---|---|---|
+| matched | 0.6 | 0.6 | 0.6 | 35 | 1.5 → **−0.8838** | 0.5892 |
+| one-sided | 0.6 | 0.0 | 0.3 | 35 | 1.5 → **−0.4440** | 0.2960 |
+
+- 几何接触：最小间隙 **0 mm**（step 35），最大穿透未超 3 mm 阈值；末态匹配组 x=−1.83618 m（已反弹离开墙面），单侧组 x=−0.64888 m。
+- 原始事件单列：匹配组 started 2 / ended 1、接触力记录 **0 条**（`contact_force_events_verified=false`）；事件不当作接触力。
+- 复现性：两次运行指纹 `43523ef0` 一致。
+- 数值断言 **11/11 通过**（初速达标、速度反向、e 符合合成律、单侧 e 减半、几何接触存在、穿透有界、反弹后退、重复确定、START 事件存在、无传送跳变、事件与响应用分离）。
+- 产物：`validation/d2b_obstacle_collision.json`、`logs/d2b_obstacle_collision.log`。
+
+> 该 e 结果同时说明引擎细节：Rapier 默认按**两侧恢复系数平均值**合成，故单侧 0.6 只能得到 0.3 的有效反弹，必须两侧同时设置才能得到目标值。这是数值事实，不是参数错误。
+
 ### D3 关节（impulse joints）
 
 - Revolute（Y 轴摆杆）：最大锚点漂移 **0.032 mm**，离轴角速度 0，摆杆确实摆动。
@@ -112,7 +129,7 @@ Master Timeline(frame f, 24fps)
 
 **范围声明**：这是同进程、同构建、同创建顺序的位级一致；未做跨浏览器进程/Node/OS/架构比对，未启用 Rapier 官方 `deterministic` 特性，因此**不宣称跨平台位级确定**（GAP-076）。物理确定性 ≠ 整个动画系统确定性（渲染/摄像机/IO 另算）。
 
-测试：Node **88/88**（F1 18、F2 13、F3 11、F4 15、F5 15、F6 4、F7 12）；浏览器真实 HeadlessChrome+WASM **20/20**。F5 经 Stage13 `validation/_harness.js` 的 `buildScene` 验证：offset 29/0、200 帧送料、144 帧 Geneva、Rz180/mount、`dataIndex=f+29`、源数据不被修改、互锁 walk 合法 0 违规、分度窗 44 帧、`carrier.delivered_frame===44`。
+测试：Node **94/94**（F1 18、F2 13、F3 11、F4 15、F5 15、F6 4、F7 12、F8 D2b 6）；浏览器真实 HeadlessChrome+WASM **20/20**。F5 经 Stage13 `validation/_harness.js` 的 `buildScene` 验证：offset 29/0、200 帧送料、144 帧 Geneva、Rz180/mount、`dataIndex=f+29`、源数据不被修改、互锁 walk 合法 0 违规、分度窗 44 帧、`carrier.delivered_frame===44`。
 
 ---
 
@@ -144,6 +161,19 @@ Master Timeline(frame f, 24fps)
 
 ---
 
+## 7b. 补充修正轮（物理实验完整性与交付入口）
+
+本轮为小型补充修正，不重新开发第十四阶段：
+
+1. **D2b 固定障碍物碰撞**：新增 `src/experiments/exp_d2b_obstacle_collision.js`，STATIC 墙 + DYNAMIC 方块真实撞击，11 项数值断言全通过；产物 `validation/d2b_obstacle_collision.json`、`logs/d2b_obstacle_collision.log`；Node 测试新增 `F8_d2b_obstacle_collision` 6 项，总数 88 → **94**。
+2. **测试入口**：`package.json` 的 `test` 由占位失败命令改为 `node tests/run_node_tests.js`；新增 `test:browser`、`test:determinism`、`test:d2b`、`test:all`。失败时返回非零（已用缺失产物做过负向验证：退出码 1）。
+3. **报告修正**：清除 `STAGE14_REPORT.md` 步长表格中残留的疑问标记，统一表述为“固定物理步长 1/120 秒”；`ENGINE_BENCHMARK_REPORT.md` 明确“固定物理步长 1/120 秒、24 fps 输出、每帧 5 个子步”。
+4. **索引**：`00_Overview/INDEX.md` / `CHANGELOG.md` / `GAPS.md` 加入 D2b 条目与日志链接；原有 GAP-076~085 全部保留且未关闭（D2b 的新观察并入 GAP-077 说明）。
+
+D1、D3、6 秒样片、适配层均未重写或重制。
+
+---
+
 ## 8. 未解决问题（摘要，详见 GAPS）
 
 1. 跨平台/跨浏览器位级确定性未验证，未启用官方 deterministic 特性（GAP-076）。
@@ -155,6 +185,7 @@ Master Timeline(frame f, 24fps)
 7. 官方 HyperFrames 渲染未接入/未跑；当前 MP4 为辅助逐帧渲染（GAP-083，关联 GAP-061）。
 8. E 场景工件未实现“入分度槽/随转盘携带/交接”，与 Stage13 GAP-068 同源；综合场景为教学级简化几何（GAP-084）。
 9. 浏览器测试仅覆盖 headless Chromium 单版本，未覆盖 Firefox/Safari/真机 GPU（GAP-085）。
+10. D2b 显示 Rapier 默认按平均律合成两侧恢复系数（单侧 0.6 → 有效 0.3）；接触仍是单帧短促撞击，未验证高速/多接触/连续接触时段（并入 GAP-077/078 说明，不新增关闭）。
 
 ---
 

@@ -1,0 +1,26 @@
+D2b fixed obstacle collision (dynamic box -> STATIC wall)
+engine=rapier3d-compat@0.21.0 physics=120Hz dt=0.008333s output_fps=24 substeps=5
+launch v0=1.5 m/s; projectile e=0.6; combine rule=average
+
+[matched] wall e=0.6 -> e_eff=0.6
+  impact step=35 vx_before=1.5 vx_after=-0.8838 measured_e=0.5892
+  min gap=0 mm at step 35; contact samples=1
+  final x=-1.83618 m vx=-0.8838 m/s
+  raw events started=2 ended=1 forces=0 (unverified)
+[one-sided] wall e=0 -> e_eff=0.3 measured_e=0.296
+  impact step=35 vx_before=1.5 vx_after=-0.444
+  final x=-0.64888 m vx=-0.444 m/s
+
+determinism fingerprint 43523ef0 / 43523ef0 identical=true
+checks: 11/11 passed
+  PASS c1_launch_speed_reached
+  PASS c2_velocity_reversed
+  PASS c3_restitution_matches_combined_0p6
+  PASS c4_one_sided_restitution_halved
+  PASS c5_geometric_contact_observed
+  PASS c6_penetration_bounded
+  PASS c7_projectile_recedes
+  PASS c8_repeat_deterministic
+  PASS c9_start_event_recorded
+  PASS c10_no_hand_set_teleport
+  PASS c11_event_response_separated

@@ -11,6 +11,8 @@
  *   F4 timeline / fixed step / random access
  *   F5 hybrid reuse of Stage13 kinematics + interlock (no source modification)
  *   F6 experiment evidence artifacts
+ *   F7 adapters / snapshots
+ *   F8 D2b fixed-obstacle collision artifact
  */
 'use strict';
 const fs = require('fs');
@@ -394,6 +396,45 @@ async function newWorld(opts) {
   await check('D3 joint repeatability recorded', () => {
     const d = JSON.parse(fs.readFileSync(d3Path, 'utf8'));
     assert(d.repeatability.identical && d.acceptance.revolute_swings);
+  });
+
+  // --------------------------------------------------------------- F8 D2b obstacle collision
+  describe('F8_d2b_obstacle_collision');
+  const d2bPath = path.join(ROOT, 'validation', 'd2b_obstacle_collision.json');
+  const d2bLoad = () => JSON.parse(fs.readFileSync(d2bPath, 'utf8'));
+
+  await check('D2b artifact exists with all numeric checks passing', () => {
+    const d = d2bLoad();
+    assert(d.summary.total >= 5, 'expected >=5 checks, got ' + d.summary.total);
+    assert(d.summary.failed === 0, 'failed checks: ' + d.summary.failed_checks.join(','));
+  });
+  await check('D2b matched case reverses velocity and keeps e_eff 0.6', () => {
+    const m = d2bLoad().cases.matched;
+    assert(m.impact.vx_before > 1.4);
+    assert(m.impact.vx_after < -0.1);
+    assert(Math.abs(m.impact.measured_restitution - m.effective_restitution_avg_law) < 0.06);
+  });
+  await check('D2b one-sided wall halves restitution (average combine rule)', () => {
+    const o = d2bLoad().cases.one_sided;
+    assert(o.wall_restitution === 0);
+    assert(Math.abs(o.impact.measured_restitution - 0.3) < 0.06, String(o.impact.measured_restitution));
+  });
+  await check('D2b geometric contact window bounded penetration', () => {
+    const c = d2bLoad().cases.matched.geometric_contact;
+    assert(c.sample_count > 0);
+    assert(c.min_gap_mm > -3.0, String(c.min_gap_mm));
+    assert(c.first_step !== null);
+  });
+  await check('D2b raw events kept separate and force marked unverified', () => {
+    const ev = d2bLoad().cases.matched.raw_events;
+    assert(ev.started.length > 0);
+    assert(ev.contact_force_events_verified === false);
+    assert(typeof ev.note === 'string' && ev.note.length > 0);
+  });
+  await check('D2b repeat deterministic and projectile recedes', () => {
+    const d = d2bLoad();
+    assert(d.determinism.identical);
+    assert(d.cases.matched.final.x < d.setup.obstacle_static.face_x_m - d.setup.box_half_extent_m);
   });
 
   // --------------------------------------------------------------- F7 adapter/snapshot extras

@@ -45,9 +45,21 @@
 
 ## 4. 自动化测试
 
-- Node：**88/88 通过**。分组 F1 刚体管理 18、F2 碰撞接触 13、F3 关节 11、F4 时间轴 15、F5 混合/Stage13 复用 15、F6 证据产物 4、F7 适配器/快照 12。
+- Node：**94/94 通过**。分组 F1 刚体管理 18、F2 碰撞接触 13、F3 关节 11、F4 时间轴 15、F5 混合/Stage13 复用 15、F6 证据产物 4、F7 适配器/快照 12、**F8 D2b 障碍物碰撞 6**。
 - 浏览器（HeadlessChrome/158 + WASM）：**20/20 通过**，含重力、碰撞 START/END、kinematic 推箱 >30mm、关节摆动、5 子步、两次全新运行 f143 一致、offset=29/200 帧/`f+29` 映射。
 - F5 经 Stage13 `_harness.buildScene`：互锁 walk 合法 0 违规；状态 INDEXING44/DWELL55/FEEDING20/RETRACTING17/READY8；`carrier.delivered_frame===44`。
+- 统一入口：`npm test`（Node 94）、`npm run test:browser`、`npm run test:determinism`、`npm run test:d2b`、`npm run test:all`；失败返回非零（已负向验证）。
+
+## 4b. D2b 固定障碍物碰撞（补充）
+
+见 `../validation/d2b_obstacle_collision.json`。无摩擦地面 + STATIC 墙（面 x=0.58 m）+ 60 mm 方块（e=0.6，v0=1.5 m/s，120 Hz，360 步）：
+
+| 用例 | 墙 e | 有效 e | 撞击 step | vx 前→后 | 实测 e |
+|---|---|---|---|---|---|
+| matched | 0.6 | 0.6 | 35 | 1.5 → −0.8838 | 0.5892 |
+| one-sided | 0.0 | 0.3 | 35 | 1.5 → −0.4440 | 0.2960 |
+
+几何最小间隙 0 mm、穿透有界；原始事件 started 2 / ended 1、接触力 0 条（未验证）；重复指纹 `43523ef0` 一致；11/11 断言通过。结论：Rapier 默认按两侧恢复系数**平均值**合成，单侧设置只能得到一半反弹。
 
 ## 5. 未通过/未验证项（不掩盖）
 

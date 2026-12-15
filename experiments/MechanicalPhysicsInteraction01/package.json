@@ -1,15 +1,24 @@
 {
   "name": "mechanicalphysicsinteraction01",
-  "version": "1.0.0",
-  "description": "",
+  "version": "1.1.0",
+  "description": "Stage 14: hybrid deterministic kinematics + Rapier dynamics (adapters, experiments, tests)",
   "main": "index.js",
   "directories": {
     "test": "tests"
   },
   "scripts": {
-    "test": "echo \"Error: no test specified\" && exit 1"
+    "test": "node tests/run_node_tests.js",
+    "test:browser": "python tests/run_browser_qa.py",
+    "test:determinism": "node validation/run_determinism.js",
+    "test:d2b": "node src/experiments/exp_d2b_obstacle_collision.js",
+    "test:all": "node validation/run_determinism.js && node src/experiments/exp_d2b_obstacle_collision.js && node tests/run_node_tests.js && python tests/run_browser_qa.py"
   },
-  "keywords": [],
+  "keywords": [
+    "rapier",
+    "physics",
+    "animation",
+    "determinism"
+  ],
   "author": "",
   "license": "ISC",
   "dependencies": {

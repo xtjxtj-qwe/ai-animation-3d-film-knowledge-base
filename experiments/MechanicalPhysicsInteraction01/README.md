@@ -37,26 +37,29 @@ MechanicalPhysicsInteraction01/
 cd experiments/MechanicalPhysicsInteraction01
 npm install                       # 安装三引擎（node_modules 不入库）
 
+# 一键质量闸门（确定性 + D2b + Node 94 项 + 浏览器 20 项）
+npm run test:all
+
+# 分项
+npm test                          # = node tests/run_node_tests.js（94 项）
+npm run test:browser              # = python tests/run_browser_qa.py（20 项）
+npm run test:determinism          # = node validation/run_determinism.js
+npm run test:d2b                  # = node src/experiments/exp_d2b_obstacle_collision.js
+
 # 引擎基准与 D1/D2/D3
 node src/experiments/engine_benchmark.js
 node src/experiments/exp_d1_feeder_push.js
 node src/experiments/exp_d2_friction.js
 node src/experiments/exp_d3_joints.js
 
-# 确定性（144 顺序 / 30 随机 / 15×3 / 11 重放 / 快照）
-node validation/run_determinism.js
-
-# Node 测试 88 项
-node tests/run_node_tests.js
-
-# 浏览器测试 20 项（自动找本机 Chrome/Edge，起本地 http）
-python tests/run_browser_qa.py
-
 # E 场景取证截图 / 逐帧（独立辅助渲染，非官方 HyperFrames）
 node tests/capture_scene.mjs --mode=keyframes
 node tests/capture_scene.mjs --mode=video
 ffmpeg -y -framerate 24 -i renders/frames/frame_%04d.png -c:v libx264 -pix_fmt yuv420p renders/physics_interaction_6s.mp4
 ```
+
+> 退出码语义：各 runner 在存在失败时返回非零（`run_node_tests.js` 末尾 `process.exit(failed ? 1 : 0)`），
+> 可直接用于 CI。`F8_d2b_obstacle_collision` 读取 `validation/d2b_obstacle_collision.json`，缺失即判失败。
 
 ## 关键边界（不得误读）
 
