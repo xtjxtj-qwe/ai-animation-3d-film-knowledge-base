@@ -9,7 +9,7 @@
 
 ```powershell
 cd experiments/ArchitectureFoundation02
-node tests/run_node_tests.js          # 45 项（含 20 项负向变异 + 3 个参数变体 + 元数据负向）
+node tests/run_node_tests.js          # 51 项（含 25 项负向变异 + 3 个参数变体 + 元数据负向 + 梯梁链正算）
 node tests/run_browser_qa.mjs         # 14 项（Node↔浏览器一致性 + 三状态 + 剖切 + 体系样本）
 node tools/check_archives.mjs         # Stage 13–16 归档只读 + 5 张图纸 SHA256 比对
 node tests/capture_scene.mjs          # 关键帧 + 剖切/平面 + 6 张体系示意图
@@ -30,16 +30,16 @@ node tools/run_with_log.mjs --log=logs/node_tests.log --node=tests/run_node_test
 
 | 项 | 值 |
 |----|----|
-| 构件 | 940（16 基础 / 96 柱 / 72 BMX / 72 BMY / 36 次梁 / 49 板 / 10 核心筒楼面 / 24 外围护 / 12 隔墙 / 12 剪力墙 / 48 筒壁 / 12 平台 / 144 踏面 / 144 踢面 / 144 梯段板 / 36 井壁 / 12 层门 / 1 轿厢） |
-| 关系 | 848（板四边 196、梁端柱 288、次梁端 72、柱连续 80、墙连续 35 …） |
-| 模型哈希 | `9b9ebbf9`（STAGE17-FIX 前为 `49c3bd29` / 652 构件） |
-| Node 测试 | **45/45** |
-| 结构检查 | **25/25**（A–G 七组） |
+| 构件 | 1084（16 基础 / 96 柱 / 72 BMX / 72 BMY / 36 次梁 / 49 板 / 10 核心筒楼面 / 24 外围护 / 12 隔墙 / 12 剪力墙 / 48 筒壁 / 12 平台 / 144 踏面 / 144 踢面 / 288 梯梁段 / 36 井壁 / 12 层门 / 1 轿厢） |
+| 关系 | 1424（板四边 196、梁端柱 288、次梁端 72、柱连续 80、墙连续 35、踏面-梯梁 288、梯梁段间 264 …） |
+| 模型哈希 | `77a5b717`（`STAGE17-FIX2` 前为 `9b9ebbf9` / 940 构件，`STAGE17-FIX` 前为 `49c3bd29` / 652 构件） |
+| Node 测试 | **51/51** |
+| 结构检查 | **26/26**（A–G 七组，含 E7 梯段支承路径） |
 | 浏览器 QA | **14/14**（hash/构件/关系/检查四项与 Node 一致） |
-| 参数变体 | 3 层 478/419 `eb8e27fb`；8 层 1248/1134 `f8a2d4ad`；核心筒换尺寸 940/848 `1b422ba8`，均 25/25 |
+| 参数变体 | 3 层 550/707 `5c9830bf`；8 层 1440/1902 `6cd11ad9`；核心筒换尺寸 1084/1424 `0486b1c6`，均 26/26 |
 | 体系样本 | 6 个（masonry 22 / frame 70 / shear_wall 26 / frame_shear 74 / frame_core 76 / steel_frame 70） |
-| 样片 | 1280×720 / 30 fps / 180 帧 / 6.000 s / 1149359 B / sha256 `973bad97…ebd54789` |
-| 楼梯对比 | `renders/compare/stair_before_after.png`（修正前一级 1800 mm 堆叠块 → 修正后踏面 60 + 踢面 90 + 梯段板 120） |
+| 样片 | 1280×720 / 30 fps / 180 帧 / 6.000 s / 1149319 B / sha256 `74948be6…f538a483` |
+| 楼梯对比 | `renders/compare/stair_before_after.png`（平面 / 侧面 / 三维三视图：逐级水平垫块 → 两侧锯齿形梯梁连续支承链） |
 
 ## 复用关系（不复制核心代码）
 
@@ -58,7 +58,7 @@ node tools/run_with_log.mjs --log=logs/node_tests.log --node=tests/run_node_test
 ```
 config/demo.js              参数（轴网/层数/截面/核心筒/楼梯/电梯/分格用途）
 src/core/model.js           构件生成 + 关系 + 哈希（复用 Stage 16 core）
-src/validation/checks.js    25 项 A–G 检查（几何判定，不写死数量）
+src/validation/checks.js    26 项 A–G 检查（几何判定，不写死数量；E7 为梯段支承路径）
 src/systems/samples.js      6 种结构体系示意样本 + 自检
 src/scenes/demo_scene.*     三状态场景（A 完整 / B 结构裸露 / C 分层拆解）
 tests/                      Node 测试、浏览器 QA、关键帧、编码、渲染清单、清单元数据负向、楼梯对比、harness
@@ -73,7 +73,7 @@ knowledge/                  ARCH05–09 五篇
 
 - 任何承载力、配筋、刚度、位移计算；单向/双向板判定（GAP-107 未关闭）
 - 门窗幕墙、女儿墙、屋顶构造、设备层/避难层/转换层；屋面楼梯洞口（GAP-115）
-- 楼梯栏杆；梯段板只是几何托板，不是配筋计算的梯梁
+- 楼梯栏杆；梯梁是几何支承构件（锯齿形），不是配筋计算的梁，连续斜板/斜梁未建（GAP-116）
 - 墙下基础与地下结构（GAP-110）、地基基础与楼盖板型（GAP-114）
 - 真实电梯控制系统、结构动力学
 - 城市级规模与性能基线
