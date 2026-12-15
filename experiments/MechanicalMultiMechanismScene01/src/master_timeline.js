@@ -5,12 +5,12 @@
  *
  *     data_frame = master_frame * speed + offset_frames      (speed defaults to 1)
  *
- * Why a mapping and not "both start at 0": the two exported data sets have different crank
- * speeds in Stage 12 (indexer 150 deg/s, feeder 120 deg/s). Stage 13 re-samples the feeder
- * at 150 deg/s (same kinematic module) so one master frame advances both cranks equally;
- * the remaining degree of freedom is a constant frame offset, which is chosen so the
- * feeder's crank TDC lands in the middle of the indexer's index window. The value is in
- * config (offset_frames = 9) and the derivation is printed by `report()`.
+ * Why not start both at 0: the Stage-12 exports differ in crank speed (indexer 150 deg/s,
+ * feeder 120 deg/s); Stage 13 re-samples the feeder at 150 deg/s from the same solve, so one
+ * master frame advances both cranks and only a constant offset is free - derived from the
+ * index windows, not taste: IDX speed 1 / offset 0, FEED speed 1 / offset_frames = 29
+ * (config). Windows 0..14 / 58..72 / 116..129 open at feeder frame 29 / 87 / 145 =
+ * 81.25 / 83.75 / 86.25 deg past TDC (feeder frame 16 = master -13): already retracting.
  *
  * Guarantees
  *   * pure: evaluate(f) depends on f only - no cursor, no accumulated time;
