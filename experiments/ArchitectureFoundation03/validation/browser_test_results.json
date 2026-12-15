@@ -2,13 +2,13 @@
   "generated_by": "tests/run_browser_qa.mjs",
   "scene": "experiments/ArchitectureFoundation03/src/scenes/demo_scene.html",
   "model": {
-    "hash": "0fb2179d",
+    "hash": "3ddaa824",
     "components": 1731,
     "relations": 2092
   },
   "summary": {
-    "total": 14,
-    "passed": 14,
+    "total": 20,
+    "passed": 20,
     "failed": 0,
     "ok": true
   },
@@ -24,13 +24,13 @@
       "id": "B02",
       "name": "浏览器内模型身份与 Node 一致（hash / 构件 / 关系）",
       "pass": true,
-      "detail": "0fb2179d 1731/2092"
+      "detail": "3ddaa824 1731/2092"
     },
     {
       "id": "B03",
-      "name": "浏览器内 25 项校验全绿（与 Node 同源）",
+      "name": "浏览器内 26 项校验全绿（与 Node 同源）",
       "pass": true,
-      "detail": "25/25"
+      "detail": "26/26"
     },
     {
       "id": "B04",
@@ -84,7 +84,7 @@
       "id": "B12",
       "name": "视图预设齐全且都能渲染（overview/facade/curtain/materials/interior/plan/section）",
       "pass": true,
-      "detail": "overview:58KB facade:43KB curtain:154KB materials:46KB interior:29KB plan:44KB section:40KB"
+      "detail": "overview:58KB facade:43KB curtain:154KB materials:46KB interior:29KB plan:43KB section:40KB"
     },
     {
       "id": "B13",
@@ -97,6 +97,42 @@
       "name": "全帧扫描 0–239 无异常，且至少 3 类构件发生真实位移",
       "pass": true,
       "detail": "WIN-1-SASH-1-TΔ0.07m WIN-2-SASH-1-TΔ0.10m S3-R2-1Δ0.90m MAT-A-WALL-INSULΔ0.26m"
+    },
+    {
+      "id": "B15",
+      "name": "双扇门两扇独立旋转：两扇 rot_y 反向且非零，枢轴不重合",
+      "pass": true,
+      "detail": "L1 1.5708rad@x=17.563 L2 -1.5708rad@x=19.237"
+    },
+    {
+      "id": "B16",
+      "name": "双扇门枢轴固定：旋转前后铰链端世界坐标不动（非相机位移）",
+      "pass": true,
+      "detail": "铰链 Δ0.0000m，自由端 Δ1.18m"
+    },
+    {
+      "id": "B17",
+      "name": "双扇自由边向中间会合/离开：关闭态两自由端相邻，开启后向两侧外框张开",
+      "pass": true,
+      "detail": "自由端 x 间距 0.003 → 1.674m"
+    },
+    {
+      "id": "B18",
+      "name": "外门内开进建筑内部：自由端世界 z 向 −z（模型 +Y）移动",
+      "pass": true,
+      "detail": "DOOR-2 swing=in，自由端 Δz=-0.774m（模型 +Y）"
+    },
+    {
+      "id": "B19",
+      "name": "外门外开对照：临时反转 to_deg 后自由端世界 z 向 +z（模型 −Y 外部）",
+      "pass": true,
+      "detail": "DOOR-2 反转 to_deg=+90，自由端 Δz=+0.774m（模型 −Y）"
+    },
+    {
+      "id": "B20",
+      "name": "室内门外开进走廊：自由端世界 x 从房间侧跨到走廊侧且不进会议室",
+      "pass": true,
+      "detail": "D-INT swing=out，自由端 x 16.71 → 17.484m（走廊）"
     }
   ]
 }

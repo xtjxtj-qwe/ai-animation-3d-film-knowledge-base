@@ -157,34 +157,48 @@
       rel(`REL-${prefix}-FRAME`, 'door_frame_in_opening', `${prefix}-JAMB-L`, `OPEN-${op.id}`, 'z',
         '门框竖梃与洞口上下对齐（框外轮廓 = 洞口内轮廓）');
 
-      /* 扇：双扇各一半；铰链在 x0 侧或 x1 侧 */
+      /* 扇：双扇各一半。左扇铰链固定在左外框（x0 侧），右扇铰链固定在右外框（x1 侧）；
+         单扇按配置 hinge。两扇的 hingeSide / pivot / dirSign 彼此独立，自由边在中间会合。 */
       const leafW = isDouble ? (clearW - gap) / 2 : clearW;
       const leaves = isDouble ? 2 : 1;
+      const swing = op.cfg.swing || 'in';
+      const singleHinge = op.cfg.hinge || 'x0';
       for (let i = 0; i < leaves; i++) {
         const lx0 = x0 + df.jamb + gap + i * (leafW + gap);
+        const hingeSide = isDouble ? (i === 0 ? 'x0' : 'x1') : singleHinge;
+        const freeSide = hingeSide === 'x0' ? 'x1' : 'x0';
         const id = `${prefix}-LEAF-${i + 1}`;
         push(mk(id, 'door_leaf', 'envelope', storey.level_above, 'ENVELOPE', 'movable',
           lx0, lx0 + leafW, yIn + 20, yIn + 20 + df.leaf, zb0 + gap, zb0 + gap + leafH,
-          { openingId: op.id, leafIndex: i + 1, hingeSide: op.cfg.hinge || 'x0',
-            note: '门扇（真实旋转件，绕铰链轴 z 旋转）' }));
-        /* 五金：把手贴扇内表面，靠近自由边 */
-        const hx0 = (op.cfg.hinge === 'x1') ? lx0 + 60 : lx0 + leafW - 60 - df.handle.l;
+          { openingId: op.id, leafIndex: i + 1, hingeSide, freeSide, swing, isDouble,
+            note: '门扇（真实旋转件，绕本扇铰链竖轴 z 旋转）' }));
+        /* 把手贴扇面，靠近本扇自由边（双扇即中间会合边） */
+        const hx0 = (hingeSide === 'x1') ? lx0 + 60 : lx0 + leafW - 60 - df.handle.l;
         push(mk(`${id}-HANDLE`, 'door_hardware', 'envelope', storey.level_above, 'ENVELOPE', 'non_structural',
           hx0, hx0 + df.handle.l, yIn + 20 + df.leaf, yIn + 20 + df.leaf + df.handle.w,
           zb0 + 1000, zb0 + 1000 + df.handle.h,
-          { openingId: op.id, kind: 'lever_handle', note: '把手（贴扇面，沿自由边内 60）' }));
+          { openingId: op.id, kind: 'lever_handle', hingeSide, freeSide,
+            note: '把手（贴扇面，距自由边内 60）' }));
 
-        /* 运动学：绕竖轴 z 旋转，铰链在指定侧 */
-        const hingeX = (op.cfg.hinge === 'x1') ? lx0 + leafW : lx0;
-        const dirSign = (op.cfg.hinge === 'x1') ? -1 : 1;
+        /* 运动学：绕本扇铰链竖轴旋转。坐标约定：南立面建筑内部 = +Y，外部 = −Y。
+           门扇沿 x 展开，dirX = (x0 铰链 ? +1 : −1)；右手绕 +z 旋转 deg 时自由边 Δy ≈ dirX·sin(deg)·leafW。
+           故 in（进 +Y）要求 deg 与 dirX 同号，out（进 −Y）要求反号：
+             to_deg = door_deg × dirX × (swing==='in' ? +1 : −1)
+           该式对左/右铰链、单/双扇统一成立，不写死任何一樘门。 */
+        const hingeX = (hingeSide === 'x1') ? lx0 + leafW : lx0;
+        const dirX = (hingeSide === 'x0') ? 1 : -1;
+        const swingSign = (swing === 'in') ? 1 : -1;
         kinematics.push({
           id: `KIN-${id}`, kind: 'hinge', axis: 'z',
-          pivot: [hingeX, (yIn + 20 + yIn + 20 + df.leaf) / 2],
-          from_deg: 0, to_deg: facadeCfg.motion.door_deg * dirSign,
+          pivot: [hingeX, yIn + 20 + df.leaf / 2],
+          from_deg: 0, to_deg: facadeCfg.motion.door_deg * dirX * swingSign,
           components: [id, `${id}-HANDLE`],
+          openingId: op.id, leafIndex: i + 1, hingeSide, freeSide, swing, isDouble, dirX,
+          hingeCoord: hingeX, freeEdgeCoord: hingeX + dirX * leafW, normalAxis: 'y',
+          targetDir: swingSign, targetSpace: swing === 'in' ? 'interior' : 'exterior',
           hostWall: `FAC-S${idx}`,
           t0: cfg.timeline.door_open[0], t1: cfg.timeline.door_open[1],
-          note: '门扇绕铰链竖轴旋转开启'
+          note: `门扇绕 ${hingeSide} 铰链竖轴旋转（${swing === 'in' ? '内开→+Y' : '外开→−Y'}）`
         });
       }
       push(mk(`${prefix}-THRESHOLD`, 'door_threshold', 'envelope', storey.level_above, 'ENVELOPE', 'non_structural',
@@ -401,22 +415,45 @@
           pw.x0, pw.x1, o.y0 + frameW, o.y1 - frameW, zb1 - frameW, zb1, { openingId: o.id, part: 'head' }));
         const leafT = 40;
         const lxm = (pw.x0 + pw.x1) / 2 - leafT / 2;
+        const leafY0 = o.y0 + frameW + 3, leafY1 = o.y1 - frameW - 3;
+        const hingeSide = o.hinge || 'y1';
+        /* 门扇在 y 方向铺开，厚度在 x 方向。绕 z 轴旋转后自由边的 x 位移：
+           点 (x,y) 绕 pivot(px,py) 转 θ：x' = px + dx·cosθ − dy·sinθ。
+           室内门初始 dx≈0，故 Δx ≈ −dy·sinθ，dy = freeY − hingeY。
+           - hinge=y1：铰链在 y1 端，自由边在 y0 端 → dy<0 → Δx 与 sinθ 同号（θ>0 → +x）。
+           - hinge=y0：dy>0 → Δx 与 sinθ 反号（θ<0 → +x）。
+           “+x”是不是走廊，由空间关系判定，不写死在本门坐标上。 */
+        const signFree = (hingeSide === 'y1') ? 1 : -1;   // sinθ 取正时自由边朝 +x 的符号
+        const roomCx = (it.room.x0 + it.room.x1) / 2;
+        const corrCx = (it.corridor.x0 + it.corridor.x1) / 2;
+        const corridorDir = Math.sign(corrCx - roomCx) || 1;  // 从房间指向走廊的 x 符号
+        const swing = o.swing || 'in';
+        /* swing='out'：离开房间、进走廊；swing='in'：进房间。目标 x 方向： */
+        const targetDir = (swing === 'out') ? corridorDir : -corridorDir;
+        /* 令 sign(Δx)=targetDir：signFree·sign(sinθ)=targetDir → sign(sinθ)=targetDir·signFree */
+        const toDeg = facadeCfg.motion.door_deg * targetDir * signFree;
+        const freeY = (hingeSide === 'y1') ? leafY0 : leafY1;
+        const hingeY = (hingeSide === 'y1') ? leafY1 : leafY0;
         push(mk(`ID-${o.id}-LEAF`, 'door_leaf', 'interior', lvIn, 'INTERIOR', 'movable',
-          lxm, lxm + leafT, o.y0 + frameW + 3, o.y1 - frameW - 3, zb0 + 3, zb1 - frameW - 3,
-          { openingId: o.id, hingeSide: o.hinge || 'y1', note: '室内门扇（绕铰链竖轴旋转）' }));
+          lxm, lxm + leafT, leafY0, leafY1, zb0 + 3, zb1 - frameW - 3,
+          { openingId: o.id, hingeSide, freeSide: hingeSide === 'y1' ? 'y0' : 'y1', swing,
+            targetDir, note: '室内门扇（绕铰链竖轴旋转）' }));
+        /* 把手在自由边一侧，横向贴扇面（靠近自由边 y 端） */
+        const handleY = (hingeSide === 'y1') ? leafY0 + 90 : leafY1 - 90 - 140;
         push(mk(`ID-${o.id}-HANDLE`, 'door_hardware', 'interior', lvIn, 'INTERIOR', 'non_structural',
-          lxm - 22, lxm, o.y0 + frameW + 90, o.y0 + frameW + 90 + 140, zb0 + 1000, zb0 + 1022,
-          { openingId: o.id, kind: 'lever_handle' }));
-        const hingeY = (o.hinge === 'y0') ? o.y0 + frameW + 3 : o.y1 - frameW - 3;
-        const sign = (o.hinge === 'y0') ? 1 : -1;
+          lxm - 22, lxm, handleY, handleY + 140, zb0 + 1000, zb0 + 1022,
+          { openingId: o.id, kind: 'lever_handle', hingeSide }));
         kinematics.push({
           id: `KIN-ID-${o.id}-LEAF`, kind: 'hinge', axis: 'z',
           pivot: [(pw.x0 + pw.x1) / 2, hingeY],
-          from_deg: 0, to_deg: 90 * sign,
+          from_deg: 0, to_deg: toDeg,
           components: [`ID-${o.id}-LEAF`, `ID-${o.id}-HANDLE`],
+          openingId: o.id, leafIndex: 1, hingeSide, freeSide: hingeSide === 'y1' ? 'y0' : 'y1',
+          swing, isDouble: false, signFree, corridorDir, targetDir,
+          hingeCoord: hingeY, freeEdgeCoord: freeY, normalAxis: 'x',
           hostWall: `IP-${pw.id}`, hostWallId: `IP-${pw.id}`,
           t0: cfg.timeline.door_open[0], t1: cfg.timeline.door_open[1],
-          note: '室内门扇绕铰链竖轴旋转（向房间内开）'
+          note: `室内门绕 ${hingeSide} 铰链竖轴旋转（${swing === 'out' ? '出房间→走廊' : '进房间'}，方向由空间关系推导）`
         });
         openings.push({ id: o.id, kind: 'door', openType: 'single', storey: it.storey,
           x0: pw.x0, x1: pw.x1, y0: o.y0, y1: o.y1, z0: zb0, z1: zb1,

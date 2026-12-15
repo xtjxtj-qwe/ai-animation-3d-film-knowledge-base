@@ -1,0 +1,3 @@
+ffmpeg -y -framerate 30 -i G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation03\renders\frames\frame_%04d.png -c:v libx264 -pix_fmt yuv420p -crf 20 -movflags +faststart -vf scale=1280:720:flags=lanczos G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation03\renders\envelope_materials_interior_8s.mp4
+ENCODED renders/envelope_materials_interior_8s.mp4 1383301 B sha256 3d10e5a3ed9e78254f8dde8efb5e44f632441e2911d25982df886965fa7cf75b
+{"codec_name":"h264","width":1280,"height":720,"r_frame_rate":"30/1","duration":"8.000000","nb_frames":"240"}

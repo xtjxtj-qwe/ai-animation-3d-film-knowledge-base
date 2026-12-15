@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-15（STAGE18-FIX · 门扇铰链、双扇构造与内外开方向定点修正）
+- 变更类型：修改（Stage 18 定点缺陷修正，不改 main / Stage16 / Stage17 归档，不重建项目，不删知识文档/测试/GAP）
+- 涉及条目：`ARCH-DOOR-WINDOW-CURTAIN-001`（ARCH-10 门窗与幕墙）；路线图 ARCH-19 前置依赖；GAP-118~122（保持 OPEN）；INDEX §39.7
+- 知识来源：本分支 HEAD `0f271ab` 的实际几何/运动学复核 + `DW10` 负向变异实测 + 浏览器世界坐标实测
+- 变更内容：
+  - **双扇门真实铰链**：`buildDoor()` 左扇铰链在左外框（x=17563）、右扇在右外框（x=19237），两扇独立 `hingeSide/pivot/to_deg`（左 +90° / 右 −90°），自由边在中间会合（中缝 3 mm），把手贴各自自由边；修正前两扇共用 `hinge:'x0'` 导致右扇绕中缝旋转、互相穿过。
+  - **`swing` 真正参与运动**：外门 `to_deg = door_deg × dirX × (in?+1:−1)`，`dirX=(hinge==='x0'?+1:−1)`，兼容左/右铰链、单/双扇（DOOR-2 in −90° 进内部 / 反转 +90° 进外部）；室内门 `D-INT`（hinge y1、swing out）由房间-走廊空间关系推导 +90°，自由边 x 16690→17484 进走廊，修正前 −90° 开进会议室。
+  - **校验/测试**：新增 `DW10`（按 `rotPt(to_deg)` 实际旋转落点判方向，不读 `swing` 字符串）与 6 项负向 `N21–N26`、4 项正向 `D01–D04`；浏览器新增 `B15–B20`（双扇反向、枢轴固定、自由边张开、内外开对照、室内门进走廊）。
+  - **文档与数据**：知识文档 ARCH-10 增 §1.1b/§1.1c（双扇铰链、坐标与角度符号、内外开公式）；幕墙横梁统一为每层 3 道（底/窗台/顶，代码 96 根 = 8 跨×3×4 层）；报告文档提交 SHA 由误记 `4475632` 更正为 `0f271abcb5f8c80b1ab82f0766f1859bd475ddff`；路线图 ARCH-19 前置移除"ARCH-19 自身"循环依赖。
+  - **数值变化**：hash `0fb2179d`→`3ddaa824`、hash_full `64175b9d`→`990955ee`；检查 25→26、Node 40→50、浏览器 14→20；构件/关系 1731/2092 不变。8 s 样片、关键帧、视图、渲染清单按新模型全部重生成。
+- 验证方式：Node 50/50、结构检查 26/26、浏览器 20/20（含门方向正负向与外开对照）、渲染清单与负向、8 s 样片 ffprobe + SHA256、归档保护 `protected_violations=0`
+- 适用技术版本：Three.js r160 / Node（沿用 Stage 18 基线，无新增依赖）
+- 实际项目验证：是（`experiments/ArchitectureFoundation03/`，分支 `learning/architecture-foundation-03`）
+- 真实性等级：不变（GEOMETRY / KINEMATICS / STRUCTURE 部分），**未提升** PHYSICS / ENGINEERING_VALIDATED；GAP-118~122 全部保持 OPEN
+
+---
+
 ## 2026-12-15（第十八阶段 · Stage 18：建筑围护系统、材料与室内空间基础 + ARCH 编号统一）
 - 变更类型：新增（新分支 `learning/architecture-foundation-03`，新实验目录 `experiments/ArchitectureFoundation03/`；不改 `main`、不改 Stage 16/17 归档、不启动 Stage 19）＋ 修改（路线图 ARCH 编号口径统一）
 - 涉及条目：新增 `ARCH-10`（`ARCH-DOOR-WINDOW-CURTAIN-001`）、`ARCH-11`（`ARCH-MATERIAL-001`）、`ARCH-12`（`ARCH-INTERIOR-001`）；修改路线图 B 组 ARCH-05/08/09 定义、新增 F 组 `ARCH-17`/`ARCH-18`/`ARCH-19` 登记；综合项目 `Six-Storey-Structural-Systems-Demo` 增加围护、幕墙、室内与材料样板子系统

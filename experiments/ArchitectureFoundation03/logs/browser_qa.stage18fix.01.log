@@ -1,0 +1,22 @@
+PASS B01 页面加载无控制台错误 / 无 init 异常 :: no page errors
+PASS B02 浏览器内模型身份与 Node 一致（hash / 构件 / 关系） :: 3ddaa824 1731/2092
+PASS B03 浏览器内 26 项校验全绿（与 Node 同源） :: 26/26
+PASS B04 Three.js 已加载且渲染器在画布上产出像素 :: THREE r160，中心 64×64 亮度和 1261659
+PASS B05 门扇真实旋转：seekFrame 前后世界四元数改变，且铰链侧不动 :: Δrot_y=1.571rad Δpos=0.59m
+PASS B06 上悬窗真实绕水平轴：rotation.x 改变且 rotation.y 不变 :: Δrot_x=0.785rad
+PASS B07 推拉窗沿轨道平移：位移方向沿 x，y/z 不变 :: Δx=0.520m（轨道方向）
+PASS B08 幕墙玻璃沿法向拆解：位移沿模型 +y（世界 -z），且立柱不动 :: Δz=-0.900m，立柱静止
+PASS B09 材料层样板真实分离（ASSEMBLY 三层间距随帧增大） :: 层距 0.119 → 0.379 m
+PASS B10 材质参数驱动外观：玻璃 opacity<1 且混凝土 opacity=1 :: glass glass_clear(0.18) vs concrete concrete(1)
+PASS B11 室内视图：相机进入房间范围内且启用剖切 :: camera 20.2,5.6,-2.7 剖切 x=16.68
+PASS B12 视图预设齐全且都能渲染（overview/facade/curtain/materials/interior/plan/section） :: overview:58KB facade:43KB curtain:154KB materials:46KB interior:29KB plan:43KB section:40KB
+PASS B13 帧号是纯函数：同一帧两次求值快照完全一致 :: 47 个构件位置完全一致
+PASS B14 全帧扫描 0–239 无异常，且至少 3 类构件发生真实位移 :: WIN-1-SASH-1-TΔ0.07m WIN-2-SASH-1-TΔ0.10m S3-R2-1Δ0.90m MAT-A-WALL-INSULΔ0.26m
+PASS B15 双扇门两扇独立旋转：两扇 rot_y 反向且非零，枢轴不重合 :: L1 1.5708rad@x=17.563 L2 -1.5708rad@x=19.237
+PASS B16 双扇门枢轴固定：旋转前后铰链端世界坐标不动（非相机位移） :: 铰链 Δ0.0000m，自由端 Δ1.18m
+PASS B17 双扇自由边向中间会合/离开：关闭态两自由端相邻，开启后向两侧外框张开 :: 自由端 x 间距 0.003 → 1.674m
+PASS B18 外门内开进建筑内部：自由端世界 z 向 −z（模型 +Y）移动 :: DOOR-2 swing=in，自由端 Δz=-0.774m（模型 +Y）
+PASS B19 外门外开对照：临时反转 to_deg 后自由端世界 z 向 +z（模型 −Y 外部） :: DOOR-2 反转 to_deg=+90，自由端 Δz=+0.774m（模型 −Y）
+PASS B20 室内门外开进走廊：自由端世界 x 从房间侧跨到走廊侧且不进会议室 :: D-INT swing=out，自由端 x 16.71 → 17.484m（走廊）
+
+SUMMARY browser 20/20 PASS

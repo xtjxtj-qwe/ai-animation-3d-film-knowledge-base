@@ -5,7 +5,7 @@
 - 版本：V1.2（第十八阶段：围护、材料与室内；ARCH 编号统一）
 - 最后更新：2026-12-15
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/architecture-foundation-03`（第十八阶段：建筑围护系统、材料与室内空间基础 ARCH-10～12，模型 1731/2092/`0fb2179d`，**待审核**；同阶段统一 ARCH 编号口径，原 ARCH-05/08 的地基基础与楼盖板型迁移为 ARCH-17/18/19，见 §39）；第十七阶段 `learning/architecture-foundation-02`（建筑结构体系与竖向空间组织 ARCH-05～09）经 `STAGE17-FIX` / `STAGE17-FIX2` / `STAGE17-FIX3` 三轮修正后**已完成并审核通过**，归档提交 `4360717`（模型 1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（建筑基础 A01–A04）已归档 `412e078`；第十五阶段 `learning/mechanical-multi-mechanism-physics-01`（多机构协同 + 真实物理交互）已归档；第十四阶段 `learning/mechanical-physics-interaction-01`（含 D2b 补充修正）已推送；第十三阶段及更早阶段分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/architecture-foundation-03`（第十八阶段：建筑围护系统、材料与室内空间基础 ARCH-10～12，模型 1731/2092/`3ddaa824`（STAGE18-FIX 后），**待审核**；同阶段统一 ARCH 编号口径，原 ARCH-05/08 的地基基础与楼盖板型迁移为 ARCH-17/18/19，见 §39）；第十七阶段 `learning/architecture-foundation-02`（建筑结构体系与竖向空间组织 ARCH-05～09）经 `STAGE17-FIX` / `STAGE17-FIX2` / `STAGE17-FIX3` 三轮修正后**已完成并审核通过**，归档提交 `4360717`（模型 1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（建筑基础 A01–A04）已归档 `412e078`；第十五阶段 `learning/mechanical-multi-mechanism-physics-01`（多机构协同 + 真实物理交互）已归档；第十四阶段 `learning/mechanical-physics-interaction-01`（含 D2b 补充修正）已推送；第十三阶段及更早阶段分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -2358,27 +2358,27 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - `experiments/ArchitectureFoundation03/README.md`：复现入口与真实结果表
 
 ### 39.2 实验资产
-- `experiments/ArchitectureFoundation03/`：`config/demo.js`（洞口表/幕墙/室内/材料样板/时间轴，唯一参数真值）；`src/core/model.js`（1731 构件/2092 关系/hash `0fb2179d`/hash_full `64175b9d`，`wallSegments()` 切墙 + `buildDoor()`/`buildWindow()` + 幕墙段 + 室内段 + 材料样板段）；`src/materials/library.js`（15 材质/10 类 + `TYPE_MAP` + `LIMITS`）；`src/validation/checks.js`（DW1–DW9 / M1–M8 / IN1–IN8 共 25 项 + `refit()` 变异工具）；`src/scenes/demo_scene.{html,js}`（材质驱动外观、真实物体运动、7 视图预设、`ARCH03.getInfo/probe/setView/seekFrame/snapshot`）；`tests/` 10 个脚本；`tools/` 2 个；`logs/` 9 份真实日志；`renders/`（8 关键帧 + 7 视图 + 240 帧 + 8 s MP4）；`validation/` 8 份 JSON
+- `experiments/ArchitectureFoundation03/`：`config/demo.js`（洞口表/幕墙/室内/材料样板/时间轴，唯一参数真值）；`src/core/model.js`（1731 构件/2092 关系/hash `3ddaa824`/hash_full `990955ee`（STAGE18-FIX 后），`wallSegments()` 切墙 + `buildDoor()`/`buildWindow()` + 幕墙段 + 室内段 + 材料样板段）；`src/materials/library.js`（15 材质/10 类 + `TYPE_MAP` + `LIMITS`）；`src/validation/checks.js`（DW1–DW10 / M1–M8 / IN1–IN8 共 26 项 + `refit()` 变异工具）；`src/scenes/demo_scene.{html,js}`（材质驱动外观、真实物体运动、7 视图预设、`ARCH03.getInfo/probe/probeDoor/setDoorToDeg/setView/seekFrame/snapshot`）；`tests/` 10 个脚本；`tools/` 2 个；`logs/` 9 份真实日志；`renders/`（8 关键帧 + 7 视图 + 240 帧 + 8 s MP4）；`validation/` 8 份 JSON
 - 复用（只读未改）：`ArchitectureFoundation01/src/core/{units,grid}.js`、`src/validation/geometry.js`；`ArchitectureFoundation02/src/core/model.js`（作为 `base` 直接调用）
 - 新增薄粘合：`tests/browser_harness.mjs`（由 Exp02 复制）、`tests/manifest_negative.mjs`、`tools/check_archives.mjs`
 
 ### 39.3 关键结论
-1. 模型 1731 构件 / 2092 关系 / 几何 hash `0fb2179d` / 全量 hash `64175b9d`；基底 Stage 17 的 1348/1952/`7621a315` 原样未改（`S01` 每轮核对）。新增：`facade_wall` 25（南 F1–F3 参数化分段墙）、`opening` 8、门族 `door_frame/leaf/hardware/threshold` 6/4/4/2、窗族 `window_frame/mullion/sash/glass` 24/5/40/11、幕墙 `curtain_mullion/transom/panel/bracket` 36/96/64/36、室内 `interior_partition/door_frame/ceiling/floor_layer` 6/3/2/6、`furniture` 4、`assembly_layer` 8。
+1. 模型 1731 构件 / 2092 关系 / 几何 hash `3ddaa824` / 全量 hash `990955ee`；基底 Stage 17 的 1348/1952/`7621a315` 原样未改（`S01` 每轮核对）。新增：`facade_wall` 25（南 F1–F3 参数化分段墙）、`opening` 8、门族 `door_frame/leaf/hardware/threshold` 6/4/4/2、窗族 `window_frame/mullion/sash/glass` 24/5/40/11、幕墙 `curtain_mullion/transom/panel/bracket` 36/96/64/36、室内 `interior_partition/door_frame/ceiling/floor_layer` 6/3/2/6、`furniture` 4、`assembly_layer` 8。
 2. **洞口是真空缺**：内核无 CSG，改用"整片墙替换 + 按洞口表切成 pier/spandrel/lintel"。实际移除 7 片基底整片外墙（`WAL-ENV-S1-S/S2-S/S2-N/S3-S/S3-N/S4-N/S5-N`），洞口体积内无任何墙段；`DW2` 用 `Σ墙段+Σ洞口 = (W+2×offset)×层净高` 面积平铺反证（总面积由参数推导，非由墙段包围盒推导——这是本轮修掉的一个会让负向测试失效的坑）。
 3. **幕墙连接不是贴表皮**：北立面 F2–F5 去墙后立柱在 y 18700…18800；连接件 `curtain_bracket` 150×100×**360** 同时与楼板边（y=18600，18000 mm²）和立柱背面（y=18700，18000 mm²）面积接触，并桥接上下层立柱 120 缺口；`DW8` 用面积阈值 5000 mm²，36 个连接件最小实测 18000 mm²。
-4. 门窗运动学：门绕 z 竖轴 90°、平开窗绕 z 60°、上悬窗绕 x（枢轴扇顶边）45°、推拉窗沿 x 平移 520（两扇 y 错开 40 分占双轨）。净空用绝对跨度等分采样扫掠（±5°）+ 2D SAT。
+4. 门窗运动学：门绕 z 竖轴 90°、平开窗绕 z 60°、上悬窗绕 x（枢轴扇顶边）45°、推拉窗沿 x 平移 520（两扇 y 错开 40 分占双轨）。净空用绝对跨度等分采样扫掠（±5°）+ 2D SAT。STAGE18-FIX：双扇门左右外框各一铰链、自由边中间会合、两扇反向旋转；`swing` 经 `to_deg=door_deg×dirX×(in?+1:−1)` 真正驱动方向；室内门外开由走廊空间关系推导（见 §39.7）。
 5. 材料与几何分离：几何 `hash` 排除全部材质字段，另存 `hash_full`；绑定由类型→材质推导，仅分层件用 `attrs.material` 覆盖；三组样板 A-WALL 250（砖 200+岩棉 38+涂料 12）、A-FLOOR 80（面层 20+找平 30+垫层 30）、A-CEIL 50。
 6. 室内：F2 东南角会议室 2350×3600（x 14300–16650 / y 900–4500），四道 120 厚隔墙，`P-E` 上开 900×2100 室内门通走廊；净高 **3060**（3900−120−620−20−80），空腔 620 容纳 600 深主梁；家具 4 件落在完成面 3980。
-7. 检查 **25/25**（DW 9 / M 8 / IN 8），每一项都是几何或参数判定。Node **40/40**（含 `S01–S08` 基线 8 项、ARCH-10 正向 5 项、负向 `N1–N7`+`N20` 8 项、ARCH-11 正向 3 + 负向 5、ARCH-12 正向 5 + 负向 6）。浏览器 **14/14**（含 Δrot_y 1.571 rad、Δrot_x 0.785 rad、Δx 0.520 m、幕墙 Δz −0.900 m、材料层距 0.119→0.379 m、全帧扫描 4 类构件真实位移）。渲染清单负向 **5/5** 识别。
+7. 检查 **26/26**（DW 10 / M 8 / IN 8；STAGE18-FIX 新增 DW10），每一项都是几何或参数判定。Node **50/50**（含 `S01–S08` 基线 8 项、ARCH-10 正向 5 项、负向 `N1–N7`+`N20` 8 项、门方向正向 `D01–D04` 4 项 + 负向 `N21–N26` 6 项、ARCH-11 正向 3 + 负向 5、ARCH-12 正向 5 + 负向 6）。浏览器 **20/20**（含 Δrot_y 1.571 rad、Δrot_x 0.785 rad、Δx 0.520 m、幕墙 Δz −0.900 m、材料层距 0.119→0.379 m、全帧扫描 4 类构件位移，及门专项 B15–B20：双扇反向旋转、枢轴固定、自由边张开、外门内开进 +Y/反转进 −Y、室内门进走廊）。渲染清单负向 **5/5** 识别。
 8. 参数变体：幕墙 `cols=6` 后仍全绿（面板数按公式变）、吊顶空腔 720 后净高 2960 且 `IN` 组仍全绿——证明分格与净高是推导值不是常量。
-9. 样片：1280×720 / 30 fps / 240 帧 / **8.000 s** / H.264 / **1,382,968 B** / sha256 `19476faa2072cb599e8261922c49a34cd5d0f374b0f3153e4b08b5f7481bc209`；时间轴以物体运动为主（门 10–70、平开窗 60–110、上悬窗 100–150、幕墙拆解 140–190、材料层展开 180–225），相机运动独立，不以镜头平移冒充物体运动。
+9. 样片（STAGE18-FIX 重渲）：1280×720 / 30 fps / 240 帧 / **8.000 s** / H.264 / **1,383,301 B** / sha256 `3d10e5a3ed9e78254f8dde8efb5e44f632441e2911d25982df886965fa7cf75b`；时间轴以物体运动为主（门 10–70、平开窗 60–110、上悬窗 100–150、幕墙拆解 140–190、材料层展开 180–225），相机运动独立，不以镜头平移冒充物体运动。
 10. **ARCH 编号统一（GAP-114 处理）**：路线图 B 组 ARCH-05～09 只保留 Stage 17 实际执行的定义，新增 §3.1 编号历史；新增 F 组登记 **ARCH-17 地基与基础工程 / ARCH-18 地下结构、防水与回填 / ARCH-19 楼盖体系与楼板类型**（必修，不得删除）；进度看板 ARCH 总数 16→19，已完成 12、未完成 7。
 
 ### 39.4 检索词
 门窗洞口 · 真空调 vs 贴片 · 洞口表 · pier/spandrel/lintel · 门框门扇门槛五金 · 铰链轴与开启方向 · 开启净空扫掠 · 平开窗上悬窗推拉窗固定窗 · 中梃 · 窗台即窗下墙 · 幕墙立柱横梁面板 · 玻璃分格与胶缝 · 幕墙连接件 · 双面面积接触 · 材质不靠颜色 · PBR 参数 · transmission vs opacity · 几何材质分离 · 双哈希 · 分层构造 · A-WALL/A-FLOOR/A-CEIL · 剖切只读 · 净高推导 · 吊顶设备空腔 · 地面层序 · 人体尺度家具 · 综合场景 · 8 s 竖向围护样片 · ARCH-17/18/19 编号迁移
 
 ### 39.5 调用说明
-1. 验证：`cd experiments/ArchitectureFoundation03` → `node tools/run_with_log.mjs --log=logs/node_tests.log --node=tests/run_node_tests.js`（40）→ `--node=tests/run_browser_qa.mjs`（14）→ `--node=tests/capture_scene.mjs --views` → `--node=tests/capture_scene.mjs --frames` → `--node=tests/encode_video.mjs` → `--node=tests/write_render_manifest.mjs` → `--node=tests/manifest_negative.mjs`。
+1. 验证：`cd experiments/ArchitectureFoundation03` → `node tools/run_with_log.mjs --log=logs/node_tests.log --node=tests/run_node_tests.js`（50）→ `--node=tests/run_browser_qa.mjs`（20）→ `--node=tests/capture_scene.mjs --views` → `--node=tests/capture_scene.mjs --frames` → `--node=tests/encode_video.mjs` → `--node=tests/write_render_manifest.mjs` → `--node=tests/manifest_negative.mjs`。
 2. 改洞口/分格/室内尺寸只改 `config/demo.js`；墙段、框、扇、面板数量与检查期望值全部派生，禁止在 `src/` 内写死。改完必须重跑 Node 全量 + 浏览器 QA + 关键帧/240 帧/编码/清单，否则清单负向测试会因指向旧哈希而红。
 3. 场景是 Z-up 模型进 Y-up 场景，换轴在 `box()` 内完成，**不要**对根节点做 `rotation.x`。
 4. 材质由 `src/materials/library.js` 单一真值驱动外观，场景内不得硬编码颜色；分层件用 `attrs.material` 覆盖是唯一允许的实例级绑定点。
@@ -2388,5 +2388,13 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ### 39.6 提交与保护
 - 分支 `learning/architecture-foundation-03`（基于 `4360717`），`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未变。
-- 代码与证据提交 `332596f`（源码 / 测试 / 工具 / 验证 JSON / 渲染 / 日志 / .gitignore）；文档提交 `4475632`（知识文档 + 跨模块复用 + README + STAGE18_REPORT + 本索引与总览更新）。
+- 代码与证据提交 `332596f`（源码 / 测试 / 工具 / 验证 JSON / 渲染 / 日志 / .gitignore）；文档提交 `0f271abcb5f8c80b1ab82f0766f1859bd475ddff`（知识文档 + 跨模块复用 + README + STAGE18_REPORT + 本索引与总览更新；STAGE18-FIX 前远程实际文档提交，原误记为 `4475632`）。
 - Stage 16 归档 `412e078`、Stage 17 成果 `4360717` 零改动：`tools/check_archives.mjs` 实跑 `protected_violations=0`、5 张图纸逐个 SHA256 `unchanged`；`S01` 每轮核对基底 hash/构件/关系/检查。
+
+### 39.7 STAGE18-FIX（门扇铰链 / 双扇构造 / 内外开方向定点修正）
+- 基线 = 本分支 HEAD `0f271ab`（原文档提交 SHA 由误记 `4475632` 更正为 `0f271abcb5f8c80b1ab82f0766f1859bd475ddff`）；未改 main / Stage16 / Stage17，未重建项目、未删知识文档/测试/GAP。
+- 修正：`buildDoor()` 双扇左右外框各一铰链、自由边中间会合、把手贴自由边、两扇独立 `hingeSide/pivot/to_deg`（门厅左 +90°@x=17563 / 右 −90°@x=19237，中缝 3 mm）；外门 `swing` 经 `to_deg=door_deg×dirX×(in?+1:−1)` 真正驱动，`dirX=(hinge==='x0'?+1:−1)`，兼容左右铰链/单双扇；室内门 `D-INT`（hinge y1、swing out）按走廊空间关系得 +90°，自由边 x 16690→17484 进走廊而非会议室。动画驱动本就读取 `to_deg`，新增 `probeDoor()/setDoorToDeg()` 供浏览器按世界坐标验证。
+- 新增 `DW10`（用 `rotPt(to_deg)` 算自由边落点判方向，非读 `swing` 字符串）+ 正向 `D01–D04` + 负向 `N21–N26`（铰链移中缝 / 把手错边 / 外门旋向反转 / 室内门反转 / 枢轴偏移 / 双扇旋向反转）；浏览器新增 `B15–B20`（双扇反向、枢轴固定、自由边张开、内开进 +Y/反转进 −Y、室内门进走廊）。
+- 复测：hash `0fb2179d`→**`3ddaa824`**（hash_full `64175b9d`→`990955ee`），构件/关系 1731/2092 不变；检查 25→**26**、Node 40→**50**、浏览器 14→**20**。
+- 文档：横梁数量统一为每层 3 道（底/窗台/顶），路线图 ARCH-19 移除"自身"循环前置；GAP-118~122 **全部保持 OPEN**，真实性等级未提升（不达 PHYSICS/ENGINEERING_VALIDATED）。
+- 提交 SHA 见 §39.6 末（最终实际 SHA 以本轮推送后为准）。

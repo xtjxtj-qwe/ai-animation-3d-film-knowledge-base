@@ -40,10 +40,10 @@ try {
     return `${info.hash} ${info.components}/${info.relations}`;
   });
 
-  await test('B03', '浏览器内 25 项校验全绿（与 Node 同源）', async () => {
+  await test('B03', '浏览器内 26 项校验全绿（与 Node 同源）', async () => {
     const info = await J('window.ARCH03.getInfo()');
     assert(info.checks.ok, `failed: ${info.checks.failed.join(',')}`);
-    assert(info.checks.total === 25, `total ${info.checks.total}`);
+    assert(info.checks.total === 26, `total ${info.checks.total}`);
     return `${info.checks.passed}/${info.checks.total}`;
   });
 
@@ -181,6 +181,75 @@ try {
     assert(movers.length >= 3, `只有 ${movers.length} 个构件真的移动`);
     assert(moved.find(x => x.id === 'COL-S1-1A').d < 0.001, '柱子不该动');
     return movers.map(x => `${x.id.replace(/^(D-|W-|CWP-)/, '')}Δ${x.d.toFixed(2)}m`).join(' ');
+  });
+
+  /* ===== STAGE18-FIX：门铰链 / 双扇 / 内外开方向（真实世界坐标，非相机） ===== */
+  await test('B15', '双扇门两扇独立旋转：两扇 rot_y 反向且非零，枢轴不重合', async () => {
+    await s.evaluate('window.ARCH03.seekFrame(70)');
+    const a = await J('window.ARCH03.probeDoor("D-DOOR-MAIN-LEAF-1")');
+    const c = await J('window.ARCH03.probeDoor("D-DOOR-MAIN-LEAF-2")');
+    assert(a && c, 'probeDoor 返回空');
+    assert(Math.abs(a.rotY) > 1.2 && Math.abs(c.rotY) > 1.2, `旋转量过小 ${a.rotY}/${c.rotY}`);
+    assert(Math.sign(a.rotY) === -Math.sign(c.rotY), `双扇未反向 ${a.rotY}/${c.rotY}`);
+    const dHinge = Math.abs(a.hinge[0] - c.hinge[0]);
+    assert(dHinge > 1, `两扇枢轴世界 x 差 ${dHinge.toFixed(2)}m 过小（应分列左右外框）`);
+    return `L1 ${a.rotY}rad@x=${a.hinge[0]} L2 ${c.rotY}rad@x=${c.hinge[0]}`;
+  });
+
+  await test('B16', '双扇门枢轴固定：旋转前后铰链端世界坐标不动（非相机位移）', async () => {
+    await s.evaluate('window.ARCH03.seekFrame(0)');
+    const a = await J('window.ARCH03.probeDoor("D-DOOR-MAIN-LEAF-1")');
+    await s.evaluate('window.ARCH03.seekFrame(70)');
+    const c = await J('window.ARCH03.probeDoor("D-DOOR-MAIN-LEAF-1")');
+    const dh = Math.hypot(c.hinge[0] - a.hinge[0], c.hinge[1] - a.hinge[1], c.hinge[2] - a.hinge[2]);
+    assert(dh < 0.01, `铰链端移动了 ${dh.toFixed(3)}m（枢轴错误）`);
+    const df = Math.hypot(c.free[0] - a.free[0], c.free[2] - a.free[2]);
+    assert(df > 0.4, `自由端位移 ${df.toFixed(3)}m 过小`);
+    return `铰链 Δ${dh.toFixed(4)}m，自由端 Δ${df.toFixed(2)}m`;
+  });
+
+  await test('B17', '双扇自由边向中间会合/离开：关闭态两自由端相邻，开启后向两侧外框张开', async () => {
+    await s.evaluate('window.ARCH03.seekFrame(0)');
+    const c0 = await J('[window.ARCH03.probeDoor("D-DOOR-MAIN-LEAF-1").free,window.ARCH03.probeDoor("D-DOOR-MAIN-LEAF-2").free]');
+    await s.evaluate('window.ARCH03.seekFrame(70)');
+    const c1 = await J('[window.ARCH03.probeDoor("D-DOOR-MAIN-LEAF-1").free,window.ARCH03.probeDoor("D-DOOR-MAIN-LEAF-2").free]');
+    const gapClosed = Math.abs(c0[0][0] - c0[1][0]);
+    const gapOpen = Math.abs(c1[0][0] - c1[1][0]);
+    assert(gapClosed < 0.02, `关闭态两自由端未会合（间距 ${gapClosed.toFixed(3)}m）`);
+    assert(gapOpen > gapClosed + 0.5, `开启后未向两侧张开（${gapClosed.toFixed(3)} → ${gapOpen.toFixed(3)}m）`);
+    return `自由端 x 间距 ${gapClosed.toFixed(3)} → ${gapOpen.toFixed(3)}m`;
+  });
+
+  await test('B18', '外门内开进建筑内部：自由端世界 z 向 −z（模型 +Y）移动', async () => {
+    await s.evaluate('window.ARCH03.seekFrame(0)');
+    const a = await J('window.ARCH03.probeDoor("D-DOOR-2-LEAF-1")');
+    await s.evaluate('window.ARCH03.seekFrame(70)');
+    const c = await J('window.ARCH03.probeDoor("D-DOOR-2-LEAF-1")');
+    const dz = c.free[2] - a.free[2];
+    assert(dz < -0.4, `内开自由端 Δz=${dz.toFixed(3)}m（应 < −0.4，进 +Y 内部）`);
+    return `DOOR-2 swing=in，自由端 Δz=${dz.toFixed(3)}m（模型 +Y）`;
+  });
+
+  await test('B19', '外门外开对照：临时反转 to_deg 后自由端世界 z 向 +z（模型 −Y 外部）', async () => {
+    await s.evaluate('window.ARCH03.seekFrame(0)');
+    const a = await J('window.ARCH03.probeDoor("D-DOOR-2-LEAF-1")');
+    await s.evaluate('window.ARCH03.setDoorToDeg("D-DOOR-2-LEAF-1", 90); window.ARCH03.seekFrame(70)');
+    const c = await J('window.ARCH03.probeDoor("D-DOOR-2-LEAF-1")');
+    const dz = c.free[2] - a.free[2];
+    assert(dz > 0.4, `外开自由端 Δz=${dz.toFixed(3)}m（应 > +0.4，进 −Y 外部）`);
+    await s.evaluate('window.ARCH03.setDoorToDeg("D-DOOR-2-LEAF-1", -90); window.ARCH03.seekFrame(0)');
+    return `DOOR-2 反转 to_deg=+90，自由端 Δz=+${dz.toFixed(3)}m（模型 −Y）`;
+  });
+
+  await test('B20', '室内门外开进走廊：自由端世界 x 从房间侧跨到走廊侧且不进会议室', async () => {
+    await s.evaluate('window.ARCH03.seekFrame(0)');
+    const a = await J('window.ARCH03.probeDoor("ID-D-INT-LEAF")');
+    await s.evaluate('window.ARCH03.seekFrame(70)');
+    const c = await J('window.ARCH03.probeDoor("ID-D-INT-LEAF")');
+    const dx = c.free[0] - a.free[0];
+    assert(dx > 0.4, `室内门自由端 Δx=${dx.toFixed(3)}m（应 > +0.4 进走廊）`);
+    assert(c.free[0] > 16.77 - 0.02, `自由端 x=${c.free[0]}m 未进入走廊（走廊 x>16.77m）`);
+    return `D-INT swing=out，自由端 x ${a.free[0]} → ${c.free[0]}m（走廊）`;
   });
 
   const passed = results.filter(r => r.pass).length;

@@ -1,0 +1,42 @@
+PASS S01 基底 Stage 17 未被改动（hash / 构件 / 关系 / 检查） :: set17 hash=7621a315 1348/1952 checks 27/27
+PASS S02 被替换的整片外墙：南 F1–F3 + 北 F2–F5 共 7 片，且已不在模型中 :: WAL-ENV-S1-S,WAL-ENV-S2-S,WAL-ENV-S2-N,WAL-ENV-S3-S,WAL-ENV-S3-N,WAL-ENV-S4-N,WAL-ENV-S5-N
+PASS S03 构件数与参数推导一致（立面墙段 / 幕墙四件套 / 室内构件） :: mullion 36 transom 96 panel 64 bracket 36 openings 9
+PASS S04 关系完整性：没有指向不存在构件的关系 :: 2092 条关系全部有效，28 种
+PASS S05 模型哈希确定性与几何/材质分离（hash ≠ hash_full） :: hash 3ddaa824 hash_full 990955ee
+PASS S06 25 项 Stage 18 校验全部通过（DW9 + M8 + IN8） :: DW 9/9 M 8/8 IN 8/8
+PASS S07 参数变体：幕墙分格 cols=6 后仍全绿，面板数按公式变化 :: cols=6 panels=48 hash=595e2376 checks 25/25
+PASS S08 参数变体：吊顶空腔 720 后净高下降但 IN 仍全绿 :: 净高 2960mm
+PASS S10 南立面洞口为真实空腔（洞内无墙段，墙段+洞口面积平铺） :: 25 段墙 + 8 个洞口，平铺面积校验通过
+PASS S11 门族：门框/门扇/五金齐全，铰链轴为 z，开启 90° :: 4 扇门全部有框/扇/五金/绕 z 铰接
+PASS S12 窗族：6 樘窗，固定窗无运动条目，推拉窗两扇各占一条轨道 :: 6 窗 / 固定 1 / 推拉 1（双轨 -530..-500 与 -490..-460）
+PASS S13 幕墙分格：面板间胶缝 = 立柱宽 + 2×胶缝，横梁跨内分段 :: gw=150+2×12=174mm，横梁分段 96 根
+PASS S14 幕墙连接：36 个连接件与楼板/立柱均为面积接触（≥5000mm²） :: 36 个连接件，最小接触面积 18000 mm²
+PASS N1 负向：删除一根幕墙立柱 → DW8/DW9 必须失败 :: DW8 失败：CWB-S3-5: 指向不存在的立柱 CWM-S3-5 ｜ DW9 失败：第 5 列立柱数量 3 ≠ 4
+PASS N2 负向：删除一个连接件 → DW8 必须失败 :: DW8 失败：CWM-S4-3: 连接件数量 0 ≠ 1
+PASS N3 负向：玻璃面板沿法向移出 200mm → DW7（定位关系）必须失败 :: DW7 失败：CWP-S3-R2-2: 面板 y 不在立柱进深范围内
+PASS N4 负向：把入口门扇开启角改成 -170°（扫向墙墩）→ DW4 净空必须失败 :: DW4 失败：KIN-D-DOOR-MAIN-LEAF-1/D-DOOR-MAIN-LEAF-1 @-130°: 与 FAC-S1-PIER-7(facade_wall) 干涉
+PASS N5 负向：平开窗运动轴改成 x → DW5 运动学必须失败 :: DW5 失败：WIN-1: 平开窗必须绕 z 轴旋转
+PASS N6 负向：洞口高度 +300 而墙段不动 → DW2 平铺必须失败 :: DW2 失败：S1: 墙段 67.99 + 洞口 9.60 ≠ 墙面 77.11 m²（差 0.62%）
+PASS N7 负向：删除一片南立面墙段 → DW2 必须失败 :: DW2 失败：S1: 墙段 44.18 + 洞口 9.12 ≠ 墙面 77.11 m²（差 30.88%）
+PASS M01 材料库：15 种材质覆盖 7 个物理类别，构件全部完成绑定 :: 15 种材质 / 10 类（concrete,masonry,metal,glass,wood,coating,stone,board,insulation,membrane）
+PASS M02 材料层样板：三组，层厚和 = 总厚（外墙 250 / 楼面 80 / 吊顶 50） :: A-WALL:250/250 A-FLOOR:80/80 A-CEIL:50/50
+PASS M03 改材质参数不影响几何哈希（M4 通过 + 直接对比） :: hash 保持 3ddaa824
+PASS N8 负向：把材质 roughness 改成 1.4（非法）→ M2 必须失败 :: M2 失败：brick_masonry: brick_masonry.roughness=1.4 超出 [0,1]
+PASS N9 负向：玻璃改成完全不透明（opacity=1, transmission=0）→ M6 必须失败 :: M6 失败：glass_clear: 玻璃类却不是半透明（opacity=1 且 transmission=0）
+PASS N10 负向：外墙样板首层加厚 10mm（层厚和 ≠ 总厚）→ M3 必须失败 :: M3 失败：A-WALL: 第 1/2 层在 y 向间隙 -10.0
+PASS N11 负向：把某构件绑定到不存在的材质 → M1 必须失败 :: M1 失败：COL-S1-1A: 材质 unobtanium 不在库中
+PASS N12 负向：把混凝土柱绑到木材（与类型映射不符）→ M5 必须失败 :: M5 失败：类型 column 绑定了 2 种材质（concrete,wood_oak）
+PASS IN01 房间：会议室 2350×3600，净高 3060 ≥ 2400，四边由隔墙围合 :: 2350×3600 净高 3060（层高 3900 − 板 120 − 空腔 620 − 吊顶 20 − 地面 80）
+PASS IN02 门洞通行：室内门宽 900 / 高 2100，两侧为房间与走廊 :: D-INT 900×2100，房间 ROOM-MEET ↔ 走廊 CORRIDOR
+PASS IN03 地面分层：三层 SUB/LEVEL/FINISH，厚 30/30/20，总 80 :: SUB:30,LEVEL:30,FINISH:20
+PASS IN04 吊顶与楼板：空腔 620（容纳 600 深主梁），吊顶与梁不干涉 :: 空腔 620mm，梁底 7080mm < 吊顶顶 7060
+PASS IN05 家具：4 件全部落在完成面（±0.5mm），且在房间内 :: 4 件，完成面 3980mm
+PASS N14 负向：删除东侧隔墙一段 → IN1 边界闭合必须失败 :: IN1 失败：E 边覆盖 2500 < 3600（未闭合；缺口需为声明门洞）
+PASS N15 负向：把室内门洞平移到隔墙之外 → IN3 通行关系必须失败 :: IN3 失败：D-INT: 门洞不在隔墙范围内
+PASS N16 负向：吊顶上移 200（空腔变 420）→ IN4 必须失败 :: IN4 失败：CEIL-ROOM: 空腔 420 ≠ 参数 620
+PASS N17 负向：家具上移 200（悬空）→ IN6 必须失败 :: IN6 失败：FURN-DESK: 底面 4180 ≠ 完成面 3980（悬空或埋入）
+PASS N18 负向：交换地面找平层与垫层厚度 → IN5 层序必须失败 :: IN5 失败：FLR-ROOM: 第 1/2 层 z 向间隙 -10
+PASS N19 负向：删除一层地面构造 → IN5 必须失败 :: IN5 失败：FLR-CORR: 层厚和 50 ≠ 80
+PASS N20 负向：删除一块幕墙玻璃 → DW6 分格必须失败 :: DW6 失败：S4/R1: 第 3/4 块面板 x 向缝 2649.0 ≠ 174
+
+SUMMARY node 40/40 PASS  model 3ddaa824 1731/2092  checks 25/25

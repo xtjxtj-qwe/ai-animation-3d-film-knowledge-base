@@ -1,0 +1,6 @@
+PASS M1-NULL-MODEL model 整体置空 :: exit=1 关键帧清单缺少 model 元数据
+PASS M2-ZERO-COUNTS components/relations 置 0 :: exit=1 model.components 非法：0 | model.relations 非法：0
+PASS M3-HASH-MISMATCH hash 与 model_checks 不一致 :: exit=1 model.hash 00000000 ≠ model_checks 3ddaa824
+PASS M4-COUNT-MISMATCH 构件数与 model_checks 不一致 :: exit=1 model.components 1730 ≠ model_checks 1731
+PASS M0-POSITIVE 真实清单应通过 :: exit=0
+SUMMARY manifest negative all detected

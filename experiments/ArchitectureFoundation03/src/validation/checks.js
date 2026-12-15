@@ -345,6 +345,118 @@
       return errs;
     }),
 
+    /* DW10：门铰链/自由边/把手/旋向。判据全部取自实际几何 + 运动学数值：
+       铰链边、自由边由门扇 bbox 与 hingeSide 定；旋向由 to_deg 经 rotPt 算出自由边落点，
+       再与"南立面内部=+Y / 室内门房间↔走廊空间关系"比对。不读取 swing 字符串作为通过依据。 */
+    chk('DW10', 'DW', '门铰链与开启方向：单双扇铰链就位、自由边中间会合、把手在开启边、实际旋向进入目标空间且不穿框墙', m => {
+      const errs = [];
+      const leaves = m.components.filter(c => c.type === 'door_leaf');
+      const kinOf = id => m.kinematics.find(k => k.components.indexOf(id) >= 0 && k.kind === 'hinge' && k.axis === 'z');
+      const df = m.params18.facade.door_frame;
+      const near = (a, c, t = 2) => Math.abs(a - c) <= t;
+      const room = m.spaces.find(s => s.kind === 'room');
+      const corr = m.spaces.find(s => s.kind === 'corridor');
+      const roomCx = room ? (room.x0 + room.x1) / 2 : null;
+      /* 运动障碍（不含门框/门槛：关闭态本就贴框，查它会假阳性） */
+      const obstacles = m.components.filter(c =>
+        ['facade_wall', 'interior_partition', 'wall_envelope', 'wall_shear', 'wall_core',
+         'lift_shaft_wall', 'column', 'furniture', 'wall_partition'].indexOf(c.type) >= 0);
+      const moving = new Set();
+      for (const k of m.kinematics) for (const id of k.components) moving.add(id);
+
+      for (const leaf of leaves) {
+        const oid = leaf.attrs.openingId;
+        const k = kinOf(leaf.id);
+        if (!k) { errs.push(`${leaf.id}: 无绕 z 铰接运动学`); continue; }
+        const L = b(leaf);
+        const interior = leaf.group === 'interior';
+        const hingeSide = leaf.attrs.hingeSide;
+        const spanLen = interior ? (L.y1 - L.y0) : (L.x1 - L.x0);
+        /* 铰链边 / 自由边（门扇自身几何） */
+        const hingeEdge = interior ? (hingeSide === 'y1' ? L.y1 : L.y0) : (hingeSide === 'x1' ? L.x1 : L.x0);
+        const freeEdge = interior ? (hingeSide === 'y1' ? L.y0 : L.y1) : (hingeSide === 'x1' ? L.x0 : L.x1);
+        /* 枢轴必须落在铰链边（容差 2mm） */
+        const pvSpan = interior ? k.pivot[1] : k.pivot[0];
+        if (!near(pvSpan, hingeEdge)) errs.push(`${leaf.id}: 枢轴 ${pvSpan.toFixed(1)} 偏离 ${hingeSide} 铰链边 ${hingeEdge.toFixed(1)}`);
+        /* 关闭态自由边中点 → 按实际 to_deg 旋转 → 落点 */
+        const midN = interior ? (L.x0 + L.x1) / 2 : (L.y0 + L.y1) / 2;
+        const freePt = interior ? [midN, freeEdge] : [freeEdge, midN];
+        const openPt = rotPt(freePt, [k.pivot[0], k.pivot[1]], k.to_deg - k.from_deg);
+        const moved = interior ? openPt[0] - freePt[0] : openPt[1] - freePt[1];
+        if (Math.abs(moved) < spanLen * 0.5) errs.push(`${leaf.id}: 全开后自由边位移 ${Math.abs(moved).toFixed(0)} < 扇宽一半 ${(spanLen / 2).toFixed(0)}`);
+        /* 目标空间：外立面南向内部=+Y；室内门按房间/走廊中心方向 */
+        if (interior) {
+          if (!room || !corr) { errs.push(`${leaf.id}: 缺房间/走廊空间定义`); continue; }
+          const corrCx = (corr.x0 + corr.x1) / 2;
+          const wantDir = leaf.attrs.swing === 'out' ? Math.sign(corrCx - roomCx) : -Math.sign(corrCx - roomCx);
+          if (!wantDir || Math.sign(moved) !== wantDir)
+            errs.push(`${leaf.id}: swing=${leaf.attrs.swing} 应朝 ${wantDir > 0 ? '+x(走廊)' : '-x(房间)'}，实际自由边 Δx=${moved.toFixed(0)}`);
+          /* 落点必须真正进入目标空间（不只是方向对） */
+          const target = leaf.attrs.swing === 'out' ? corr : room;
+          if (!(openPt[0] >= target.x0 - TOL && openPt[0] <= target.x1 + TOL &&
+                openPt[1] >= target.y0 - TOL && openPt[1] <= target.y1 + TOL))
+            errs.push(`${leaf.id}: 全开自由边 (${openPt[0].toFixed(0)},${openPt[1].toFixed(0)}) 未进入 ${target.id}`);
+        } else {
+          const wantY = leaf.attrs.swing === 'in' ? 1 : -1;   // 南立面内部 +Y
+          if (Math.sign(moved) !== wantY)
+            errs.push(`${leaf.id}: swing=${leaf.attrs.swing} 应朝 ${wantY > 0 ? '+Y(内部)' : '-Y(外部)'}，实际 Δy=${moved.toFixed(0)}`);
+        }
+        /* 把手必须靠自由边（沿展开轴 200mm 内） */
+        const hw = m.components.find(c => c.type === 'door_hardware' && c.attrs.openingId === oid &&
+          (c.id === `${leaf.id}-HANDLE` || (interior && c.id.indexOf(`ID-${oid}-HANDLE`) === 0)));
+        if (!hw) errs.push(`${leaf.id}: 缺把手`);
+        else {
+          const H = b(hw);
+          const hwSpan = interior ? (H.y0 + H.y1) / 2 : (H.x0 + H.x1) / 2;
+          if (Math.abs(hwSpan - freeEdge) > 200)
+            errs.push(`${leaf.id}: 把手中心 ${hwSpan.toFixed(0)} 不在自由边 ${freeEdge.toFixed(0)} 附近`);
+        }
+        /* 开启扫掠不得撞固定墙/柱/家具（门框/门槛关闭态即贴靠，排除以免假阳性） */
+        const pl = planeOf(L, 'z');
+        const step = 5, dir = Math.sign(k.to_deg - k.from_deg) || 1, n = Math.max(1, Math.ceil(Math.abs(k.to_deg - k.from_deg) / step));
+        for (let i = 0; i <= n; i++) {
+          const ang = k.from_deg + (k.to_deg - k.from_deg) * i / n;
+          const quad = polyOf(pl, 'z', [k.pivot[0], k.pivot[1]], ang);
+          for (const o of obstacles) {
+            if (moving.has(o.id)) continue;
+            if (o.attrs && (o.attrs.opening === oid || o.attrs.openingId === oid)) continue;
+            const O = b(o), op = planeOf(O, 'z');
+            if (ov(pl.third[0], pl.third[1], op.third[0], op.third[1]) <= TOL) continue;
+            if (polyIntersect(quad, rectPoly(op.a0, op.b0, op.a1, op.b1), 0.5)) {
+              errs.push(`${leaf.id} @${ang.toFixed(0)}°: 扫掠撞 ${o.id}(${o.type})`);
+              break;
+            }
+          }
+        }
+      }
+
+      /* 双扇门：两扇分接左右外框，自由边在中间会合，缝宽一致，宽度一致 */
+      for (const op of m.openings.filter(o => o.kind === 'door' && o.openType === 'double')) {
+        const pair = leaves.filter(l => l.attrs.openingId === op.id)
+          .sort((p, q) => (p.attrs.leafIndex || 0) - (q.attrs.leafIndex || 0));
+        if (pair.length !== 2) { errs.push(`${op.id}: 双扇门实有 ${pair.length} 扇`); continue; }
+        const A = b(pair[0]), B = b(pair[1]);
+        const ka = kinOf(pair[0].id), kb = kinOf(pair[1].id);
+        if (!ka || !kb) { errs.push(`${op.id}: 双扇缺运动学`); continue; }
+        if (pair[0].attrs.hingeSide === pair[1].attrs.hingeSide)
+          errs.push(`${op.id}: 两扇共用 hingeSide=${pair[0].attrs.hingeSide}`);
+        /* 左扇枢轴=左外框，右扇枢轴=右外框（以枢轴为准，非构件名） */
+        if (!near(ka.pivot[0], op.x0 + df.jamb + df.clear_gap))
+          errs.push(`${op.id}: 左扇枢轴 ${ka.pivot[0].toFixed(1)} ≠ 左外框 ${(op.x0 + df.jamb + df.clear_gap).toFixed(1)}`);
+        if (!near(kb.pivot[0], op.x1 - df.jamb - df.clear_gap))
+          errs.push(`${op.id}: 右扇枢轴 ${kb.pivot[0].toFixed(1)} ≠ 右外框 ${(op.x1 - df.jamb - df.clear_gap).toFixed(1)}`);
+        if (!near(A.x1 + df.clear_gap, B.x0))
+          errs.push(`${op.id}: 两扇中缝 ${(B.x0 - A.x1).toFixed(1)} ≠ clear_gap ${df.clear_gap}`);
+        if (!near(A.x1 - A.x0, B.x1 - B.x0))
+          errs.push(`${op.id}: 两扇宽度 ${(A.x1 - A.x0).toFixed(1)} / ${(B.x1 - B.x0).toFixed(1)} 不一致`);
+        /* 两扇自由边均在中间会合处（相向 3mm 缝） */
+        const freeA = A.x1, freeB = B.x0;
+        if (!(freeA > (op.x0 + op.x1) / 2 - 5 && freeB < (op.x0 + op.x1) / 2 + 5))
+          errs.push(`${op.id}: 自由边 ${freeA.toFixed(1)}/${freeB.toFixed(1)} 不在中间会合处`);
+      }
+      return errs;
+    }),
+
     chk('DW9', 'DW', '立柱竖向连续：同列立柱共线，层间缺口由连接件桥接（双面接触）', m => {
       const errs = [];
       const cfg = m.params18.curtain;

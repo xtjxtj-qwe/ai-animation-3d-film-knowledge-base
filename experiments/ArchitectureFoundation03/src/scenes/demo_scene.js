@@ -284,6 +284,48 @@
     };
   }
 
+  /* 门扇铰链端 / 自由端的世界坐标（STAGE18-FIX 浏览器验证用）。
+     端点取自门扇 bbox 与 hingeSide，再经枢轴组变换到世界：
+     世界点 = pivotWorld + R(group) · (W(模型点) − pivotWorld)。相机运动不参与。 */
+  function probeDoor(id) {
+    const rec = meshes.find(m => m.comp.id === id);
+    if (!rec || rec.comp.type !== 'door_leaf') return null;
+    const kg = kinGroups.find(x => x.k.components.indexOf(id) >= 0);
+    if (!kg) return null;
+    const C = rec.comp, hs = C.attrs.hingeSide, interior = C.group === 'interior';
+    let hp, fp;
+    if (interior) {
+      const mx = (C.bbox.min[0] + C.bbox.max[0]) / 2;
+      hp = [mx, hs === 'y1' ? C.bbox.max[1] : C.bbox.min[1], C.center[2]];
+      fp = [mx, hs === 'y1' ? C.bbox.min[1] : C.bbox.max[1], C.center[2]];
+    } else {
+      const my = (C.bbox.min[1] + C.bbox.max[1]) / 2;
+      hp = [hs === 'x1' ? C.bbox.max[0] : C.bbox.min[0], my, C.center[2]];
+      fp = [hs === 'x1' ? C.bbox.min[0] : C.bbox.max[0], my, C.center[2]];
+    }
+    kg.group.updateWorldMatrix(true, false);
+    const conv = p => {
+      const v = new THREE.Vector3(p[0] * S, p[2] * S, -p[1] * S).sub(kg.pivotWorld);
+      const w = kg.group.localToWorld(v);
+      return [w.x, w.y, w.z].map(n => +n.toFixed(4));
+    };
+    return {
+      id, hingeSide: hs, swing: C.attrs.swing || null,
+      hinge: conv(hp), free: conv(fp),
+      rotY: +kg.group.rotation.y.toFixed(4), to_deg: kg.k.to_deg
+    };
+  }
+
+  /* 仅改浏览器端运动学副本的开启角（不写模型几何、不改 hash），用于外开/内开方向对照。 */
+  function setDoorToDeg(id, deg) {
+    const kg = kinGroups.find(x => x.k.components.indexOf(id) >= 0);
+    if (!kg) return null;
+    kg.k.to_deg = deg;
+    applyFrame(currentFrame);
+    renderer.render(scene, camera);
+    return { id, to_deg: deg };
+  }
+
   function snapshot(step) {
     return meshes.filter((m, i) => i % (step || 41) === 0).map(m => ({
       id: m.comp.id, p: m.mesh.position.toArray().map(n => +n.toFixed(4))
@@ -319,7 +361,7 @@
   }
 
   const ARCH03 = {
-    getInfo, setView, seekFrame: renderFrame, probe, snapshot,
+    getInfo, setView, seekFrame: renderFrame, probe, probeDoor, setDoorToDeg, snapshot,
     viewList: () => Object.keys(VIEWS),
     /* 只改材质参数（不改几何）——用于"材质改了但几何哈希不变"的浏览器端验证 */
     setMaterialParam(id, key, value) {

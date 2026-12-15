@@ -114,8 +114,8 @@ test('S05', '模型哈希确定性与几何/材质分离（hash ≠ hash_full）
   return `hash ${m.hash} hash_full ${m.hash_full}`;
 });
 
-test('S06', '25 项 Stage 18 校验全部通过（DW9 + M8 + IN8）', () => {
-  assert(chk.summary.total === 25, `检查总数 ${chk.summary.total} ≠ 25`);
+test('S06', '26 项 Stage 18 校验全部通过（DW10 + M8 + IN8）', () => {
+  assert(chk.summary.total === 26, `检查总数 ${chk.summary.total} ≠ 26`);
   assert(chk.summary.ok, `未全绿：${failedIds.join(',')}`);
   const g = chk.summary.byGroup;
   return `DW ${g.DW.passed}/${g.DW.total} M ${g.M.passed}/${g.M.total} IN ${g.IN.passed}/${g.IN.total}`;
@@ -270,6 +270,115 @@ test('N7', '负向：删除一片南立面墙段 → DW2 必须失败', () => {
   const seg = m.components.find(c => c.type === 'facade_wall' && c.attrs.role === 'pier');
   const v = checksMod.refit(m, list => drop(list, seg.id));
   return expectFail(v, 'DW2', '删墙段');
+});
+
+/* ================= STAGE18-FIX：双扇铰链与 swing 方向 ================= */
+const near0 = (a, c, t = 2) => Math.abs(a - c) <= t;
+const kinOfLeaf = (model, id) => model.kinematics.find(k => k.components.indexOf(id) >= 0);
+const rotPt = checksMod.helpers.rotPt;
+
+test('D01', '正向：双扇门左/右扇枢轴分别落在外框，两扇自由边在中间会合且缝宽一致', () => {
+  const op = m.openings.find(o => o.id === 'DOOR-MAIN');
+  const A = m.byId.get('D-DOOR-MAIN-LEAF-1'), B = m.byId.get('D-DOOR-MAIN-LEAF-2');
+  const ka = kinOfLeaf(m, A.id), kb = kinOfLeaf(m, B.id);
+  const df = m.params18.facade.door_frame;
+  assert(near0(ka.pivot[0], op.x0 + df.jamb + df.clear_gap), `左枢轴 ${ka.pivot[0]} ≠ 左外框`);
+  assert(near0(kb.pivot[0], op.x1 - df.jamb - df.clear_gap), `右枢轴 ${kb.pivot[0]} ≠ 右外框`);
+  assert(near0(A.bbox.max[0] + df.clear_gap, B.bbox.min[0]), `中缝 ${B.bbox.min[0] - A.bbox.max[0]} ≠ ${df.clear_gap}`);
+  assert(near0(A.bbox.max[0] - A.bbox.min[0], B.bbox.max[0] - B.bbox.min[0]), '两扇宽度不一致');
+  assert(A.attrs.hingeSide !== B.attrs.hingeSide, '两扇共用铰链侧');
+  return `左枢轴 x=${ka.pivot[0].toFixed(0)} 右枢轴 x=${kb.pivot[0].toFixed(0)} 中缝 ${(B.bbox.min[0] - A.bbox.max[0]).toFixed(0)}mm`;
+});
+
+test('D02', '正向：swing 参数真正参与——同一樘外门 in/out 的自由边落点分处墙两侧', () => {
+  const cfg = require('../config/demo.js');
+  const sched = JSON.parse(JSON.stringify(cfg.facade.schedules));
+  const door2 = sched[2].find(o => o.id === 'DOOR-2');
+  const s0 = Math.sign(kinOfLeaf(m, 'D-DOOR-2-LEAF-1').to_deg);
+  door2.swing = 'out';
+  const v = modelMod.build({ facade: { schedules: sched } });
+  const vk = kinOfLeaf(v, 'D-DOOR-2-LEAF-1');
+  assert(vk.to_deg === 0 || Math.sign(vk.to_deg) === -s0,
+    `swing=out 未反转方向（in ${s0} → out ${Math.sign(vk.to_deg)}）`);
+  assert(vk.pivot[0] === kinOfLeaf(m, 'D-DOOR-2-LEAF-1').pivot[0], '改 swing 不应移动铰链');
+  return `DOOR-2 hinge=x1：in ${s0 * 90}° → out ${vk.to_deg}°，枢轴 x=${vk.pivot[0].toFixed(0)} 不变`;
+});
+
+test('D03', '正向：外门内开进建筑内部(+Y)，室内门外开进走廊（非会议室）', () => {
+  const main = kinOfLeaf(m, 'D-DOOR-MAIN-LEAF-1');
+  const leafA = m.byId.get('D-DOOR-MAIN-LEAF-1');
+  const midY = (leafA.bbox.min[1] + leafA.bbox.max[1]) / 2;
+  const inPt = rotPt([leafA.bbox.max[0], midY], main.pivot, main.to_deg);
+  assert(inPt[1] > midY + 100, `外门内开未进 +Y：Δy=${(inPt[1] - midY).toFixed(0)}`);
+  const kInt = kinOfLeaf(m, 'ID-D-INT-LEAF');
+  const lf = m.byId.get('ID-D-INT-LEAF');
+  const corr = m.spaces.find(s => s.kind === 'corridor');
+  const room = m.spaces.find(s => s.kind === 'room');
+  const openPt = rotPt([(lf.bbox.min[0] + lf.bbox.max[0]) / 2, lf.bbox.min[1]], kInt.pivot, kInt.to_deg);
+  assert(openPt[0] > corr.x0 && openPt[0] < corr.x1, `室内门自由边落点 x=${openPt[0].toFixed(0)} 未在走廊 ${corr.x0}..${corr.x1}`);
+  assert(!(openPt[0] > room.x0 && openPt[0] < room.x1), '室内门自由边落进了会议室');
+  return `外门 Δy=+${(inPt[1] - midY).toFixed(0)}mm；室内门落点 x=${openPt[0].toFixed(0)} ∈ 走廊`;
+});
+
+test('D04', '正向：门厅双扇两扇独立反向旋转（枢轴在左右外框、方向相反）', () => {
+  const ka = kinOfLeaf(m, 'D-DOOR-MAIN-LEAF-1'), kb = kinOfLeaf(m, 'D-DOOR-MAIN-LEAF-2');
+  assert(Math.sign(ka.to_deg) === -Math.sign(kb.to_deg), '双扇旋转方向未相反');
+  assert(Math.abs(ka.pivot[0] - kb.pivot[0]) > 1000, '双扇枢轴未分列两侧');
+  return `LEAF-1 ${ka.to_deg}° @x=${ka.pivot[0].toFixed(0)}；LEAF-2 ${kb.to_deg}° @x=${kb.pivot[0].toFixed(0)}`;
+});
+
+test('N21', '负向：第二扇铰链移到中间会合边 → DW10 必须失败', () => {
+  const v = checksMod.refit(m, () => { });
+  v.kinematics = m.kinematics.map(k => {
+    if (k.id !== 'KIN-D-DOOR-MAIN-LEAF-2') return k;
+    const kk = JSON.parse(JSON.stringify(k)); kk.pivot[0] = 18401; return kk;   // 中间会合处
+  });
+  return expectFail(v, 'DW10', '第二扇铰链移到中间');
+});
+
+test('N22', '负向：第二扇把手移到错误边缘（靠右外框）→ DW10 必须失败', () => {
+  const v = checksMod.refit(m, list => {
+    const h = list.find(c => c.id === 'D-DOOR-MAIN-LEAF-2-HANDLE');
+    const l = list.find(c => c.id === 'D-DOOR-MAIN-LEAF-2');
+    shift(h, [(l.bbox.max[0] - 200) - h.bbox.min[0], 0, 0]);
+  });
+  return expectFail(v, 'DW10', '把手错边');
+});
+
+test('N23', '负向：外开门 DOOR-2 旋向反转（in→实际外开）→ DW10 必须失败', () => {
+  const v = checksMod.refit(m, () => { });
+  v.kinematics = m.kinematics.map(k => {
+    if (k.id !== 'KIN-D-DOOR-2-LEAF-1') return k;
+    const kk = JSON.parse(JSON.stringify(k)); kk.to_deg = -kk.to_deg; return kk;
+  });
+  return expectFail(v, 'DW10', '外门旋向反转');
+});
+
+test('N24', '负向：室内门外开方向反转（开回会议室）→ DW10 必须失败', () => {
+  const v = checksMod.refit(m, () => { });
+  v.kinematics = m.kinematics.map(k => {
+    if (k.id !== 'KIN-ID-D-INT-LEAF') return k;
+    const kk = JSON.parse(JSON.stringify(k)); kk.to_deg = -kk.to_deg; return kk;
+  });
+  return expectFail(v, 'DW10', '室内门方向反转');
+});
+
+test('N25', '负向：门扇铰链枢轴偏移 100mm → DW10 必须失败', () => {
+  const v = checksMod.refit(m, () => { });
+  v.kinematics = m.kinematics.map(k => {
+    if (k.id !== 'KIN-D-DOOR-MAIN-LEAF-1') return k;
+    const kk = JSON.parse(JSON.stringify(k)); kk.pivot[0] += 100; return kk;
+  });
+  return expectFail(v, 'DW10', '枢轴偏移');
+});
+
+test('N26', '负向：双扇第二扇旋转方向反转（不再向中间让开）→ DW10 必须失败', () => {
+  const v = checksMod.refit(m, () => { });
+  v.kinematics = m.kinematics.map(k => {
+    if (k.id !== 'KIN-D-DOOR-MAIN-LEAF-2') return k;
+    const kk = JSON.parse(JSON.stringify(k)); kk.to_deg = Math.abs(kk.to_deg); return kk;
+  });
+  return expectFail(v, 'DW10', '双扇旋向反转');
 });
 
 /* ================= ARCH-11 ================= */
