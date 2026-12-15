@@ -5,7 +5,7 @@
 - 版本：V1.2（第十八阶段：围护、材料与室内；ARCH 编号统一）
 - 最后更新：2026-12-15
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/architecture-foundation-03`（第十八阶段：建筑围护系统、材料与室内空间基础 ARCH-10～12，模型 1731/2092/`3ddaa824`（STAGE18-FIX 后），**待审核**；同阶段统一 ARCH 编号口径，原 ARCH-05/08 的地基基础与楼盖板型迁移为 ARCH-17/18/19，见 §39）；第十七阶段 `learning/architecture-foundation-02`（建筑结构体系与竖向空间组织 ARCH-05～09）经 `STAGE17-FIX` / `STAGE17-FIX2` / `STAGE17-FIX3` 三轮修正后**已完成并审核通过**，归档提交 `4360717`（模型 1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（建筑基础 A01–A04）已归档 `412e078`；第十五阶段 `learning/mechanical-multi-mechanism-physics-01`（多机构协同 + 真实物理交互）已归档；第十四阶段 `learning/mechanical-physics-interaction-01`（含 D2b 补充修正）已推送；第十三阶段及更早阶段分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/architecture-foundation-03`（**Stage 18 已正式通过 / 已归档**，2026-12-15；学习范围 ARCH-10 门窗与幕墙、ARCH-11 建筑材料/表面与材质表达、ARCH-12 室内空间与内部构造；模型 1731 构件 / 2092 关系 / 几何 hash `3ddaa824`，结构检查 26/26、Node 50/50、浏览器 20/20，真实性等级仍为 **STRUCTURE_VALIDATED**，未提升；同阶段统一 ARCH 编号口径，原 ARCH-05/08 的地基基础与楼盖板型迁移为 ARCH-17/18/19，见 §39 与 §39.8）；第十七阶段 `learning/architecture-foundation-02`（建筑结构体系与竖向空间组织 ARCH-05～09）经 `STAGE17-FIX` / `STAGE17-FIX2` / `STAGE17-FIX3` 三轮修正后**已完成并审核通过**，归档提交 `4360717`（模型 1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（建筑基础 A01–A04）已归档 `412e078`；第十五阶段 `learning/mechanical-multi-mechanism-physics-01`（多机构协同 + 真实物理交互）已归档；第十四阶段 `learning/mechanical-physics-interaction-01`（含 D2b 补充修正）已推送；第十三阶段及更早阶段分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -2384,7 +2384,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 4. 材质由 `src/materials/library.js` 单一真值驱动外观，场景内不得硬编码颜色；分层件用 `attrs.material` 覆盖是唯一允许的实例级绑定点。
 5. 参数为教学假设，不来自规范条文；不得表述为"符合规范"。转角幕墙、推拉门、踢脚线、设备层实体、疏散与声光热环境均未做。
 6. GAP：新增 **GAP-118~122**（AABB 无布尔挖洞 / 围护整片替换非构件级口缺 / 材质仅视觉参数 / 幕墙连接教学级 / 开启净空采样扫掠）。GAP-114 编号已统一但**保持 OPEN**（待 ARCH-17~19 真正完成），GAP-115、GAP-116、GAP-117 **全部保留未关闭**。建筑域已完成 12/16（+3 追加必修），仍为未完成态。
-7. 提交 SHA 见 §39.6；基于 Stage 17 审核通过提交 `4360717`，未改 `main`、未合并、**未启动 Stage 19**，状态为**待审核**。
+7. 提交 SHA 见 §39.6 与 §39.8；基于 Stage 17 审核通过提交 `4360717`，未改 `main`、未合并、**未启动 Stage 19**，状态为**正式通过 / 已归档**（2026-12-15）。
 
 ### 39.6 提交与保护
 - 分支 `learning/architecture-foundation-03`（基于 `4360717`），`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未变。
@@ -2397,4 +2397,12 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - 新增 `DW10`（用 `rotPt(to_deg)` 算自由边落点判方向，非读 `swing` 字符串）+ 正向 `D01–D04` + 负向 `N21–N26`（铰链移中缝 / 把手错边 / 外门旋向反转 / 室内门反转 / 枢轴偏移 / 双扇旋向反转）；浏览器新增 `B15–B20`（双扇反向、枢轴固定、自由边张开、内开进 +Y/反转进 −Y、室内门进走廊）。
 - 复测：hash `0fb2179d`→**`3ddaa824`**（hash_full `64175b9d`→`990955ee`），构件/关系 1731/2092 不变；检查 25→**26**、Node 40→**50**、浏览器 14→**20**。
 - 文档：横梁数量统一为每层 3 道（底/窗台/顶），路线图 ARCH-19 移除"自身"循环前置；GAP-118~122 **全部保持 OPEN**，真实性等级未提升（不达 PHYSICS/ENGINEERING_VALIDATED）。
-- 本轮修正提交 `7d981448293c657a57d9683976448770600bde06`（源码/测试/文档/重渲/日志），其后仅有一次 SHA 回填文档提交；前文 `332596f` / `0f271abcb5f8c80b1ab82f0766f1859bd475ddff` 为修正前历史提交，保持不变。GAP-118~122 保持 OPEN，等待正式审核。
+- 本轮修正提交 `7d981448293c657a57d9683976448770600bde06`（源码/测试/文档/重渲/日志），其后仅有一次 SHA 回填文档提交；前文 `332596f` / `0f271abcb5f8c80b1ab82f0766f1859bd475ddff` 为修正前历史提交，保持不变。GAP-118~122 保持 OPEN；此后 STAGE18-DOC-FINAL 完成文档数字同步（提交 `9ee97d5ad4bf302b61ccaa45ec09618162c48e83`），状态见 §39.8。
+
+### 39.8 STAGE18-ARCHIVE：Stage 18 正式通过 / 已归档（2026-12-15）
+
+- **状态**：`正式通过 / 已归档`。学习范围：ARCH-10 门窗与幕墙、ARCH-11 建筑材料、表面与材质表达、ARCH-12 室内空间与内部构造。归档只更新文档状态，不触碰源码、模型参数、测试逻辑或渲染产物。
+- **归档数据**：1731 构件 / 2092 关系 / 几何 hash `3ddaa824`（hash_full `990955ee`）；结构检查 **26/26**（DW10+M8+IN8）、Node **50/50**、浏览器 **20/20**、渲染清单负向 **5/5**；8 s 样片 sha256 `3d10e5a3ed9e78254f8dde8efb5e44f632441e2911d25982df886965fa7cf75b`。
+- **真实性等级**：仍为 **STRUCTURE_VALIDATED**（仅几何/运动学/局部支承链层面的证据），未提升，未达到且不得宣称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。本阶段不构成建筑工程设计认证。
+- **未闭环项**：GAP-114～122 全部保持各自原有 OPEN 状态；ARCH-13～16 与 ARCH-17～19 仍未完成，不因 Stage 18 通过而关闭任何 GAP，也不提前启动 Stage 19。
+- **保护核对**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage 16 `412e078`、Stage 17 `4360717` 归档未修改，`tools/check_archives.mjs` 实测 `protected_violations=0`、5 张图纸 SHA256 `unchanged`。本轮归档提交 SHA 以推送后的分支 HEAD 为准，不预写未产生 SHA。

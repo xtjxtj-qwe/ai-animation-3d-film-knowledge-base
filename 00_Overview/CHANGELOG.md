@@ -17,6 +17,19 @@
 
 ---
 
+## 2026-12-15（STAGE18-ARCHIVE · 建筑基础第二组正式归档）
+- 变更类型：状态归档（Stage 18 由「待审核」改为「正式通过 / 已归档」；仅文档同步，不改源码、模型、测试、渲染、GAP 状态或真实性等级）
+- 阶段与范围：第十八阶段 **ARCH-10 门窗与幕墙 / ARCH-11 建筑材料、表面与材质表达 / ARCH-12 室内空间与内部构造**
+- 审核结果：**正式审核通过**；归档日期 **2026-12-15**；分支 `learning/architecture-foundation-03`（当前基线 `9ee97d5ad4bf302b61ccaa45ec09618162c48e83`）
+- 关键技术成果：真实洞口的参数化分段外墙；门窗运动学（双扇左右外框独立铰链、自由边中间会合、`swing` 真正驱动内外开、室内门按走廊空间关系定向）；幕墙四件套与每层三道横梁；几何/材质哈希分离与 15 材质库；室内净高、地面层序与家具落位。
+- 最终模型：1731 构件 / 2092 关系 / 几何 hash **`3ddaa824`**（hash_full `990955ee`）；样片 8 s / 240 帧，sha256 `3d10e5a3ed9e78254f8dde8efb5e44f632441e2911d25982df886965fa7cf75b`。
+- 测试结果：结构检查 **26/26**（DW10+M8+IN8）、Node **50/50**、浏览器 **20/20**、渲染清单负向 **5/5**；归档保护 `protected_violations=0`、5 张图纸 SHA256 `unchanged`。
+- 真实性等级：仍为 **STRUCTURE_VALIDATED**，未提升；本阶段不构成建筑工程设计认证。GAP-114～122 全部保持 OPEN，ARCH-13～16 与 ARCH-17～19 仍未完成；未启动 Stage 19。
+- 对应分支与本轮归档提交：分支 `learning/architecture-foundation-03`；本轮归档提交 SHA 以推送后的 `git rev-parse HEAD` 为准，不预写尚未产生的 SHA。
+- 实际项目验证：是（`experiments/ArchitectureFoundation03/`）；main `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`、Stage 16 `412e078`、Stage 17 `4360717` 均未修改。
+
+---
+
 ## 2026-12-15（STAGE18-FIX · 门扇铰链、双扇构造与内外开方向定点修正）
 - 变更类型：修改（Stage 18 定点缺陷修正，不改 main / Stage16 / Stage17 归档，不重建项目，不删知识文档/测试/GAP）
 - 涉及条目：`ARCH-DOOR-WINDOW-CURTAIN-001`（ARCH-10 门窗与幕墙）；路线图 ARCH-19 前置依赖；GAP-118~122（保持 OPEN）；INDEX §39.7
