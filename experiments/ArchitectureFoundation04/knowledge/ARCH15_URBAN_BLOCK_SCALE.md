@@ -97,11 +97,11 @@ by = blk.y0 + (blk.depth  - d) * v
 
 | 实例数 | 模式 | reps | avg_frame_ms | p50_ms | p95_ms | draw_calls | geometries | textures | gpu_memory_bytes |
 |--------|------|------|--------------|--------|--------|------------|------------|----------|------------------|
-| 12 | Mesh | 12 | 0.350 | 0.1 | 3.3 | 12 | 421 | 0 | null |
-| 12 | InstancedMesh | 12 | 0.275 | 0.0 | 2.9 | 1 | 421 | 0 | null |
-| 100 | Mesh | 12 | 0.525 | 0.3 | 2.9 | 100 | 421 | 0 | null |
-| 100 | InstancedMesh | 12 | 0.275 | 0.0 | 3.2 | 1 | 421 | 0 | null |
-| 500 | Mesh | 12 | 1.942 | 1.7 | 4.6 | 500 | 421 | 0 | null |
-| 500 | InstancedMesh | 12 | 0.267 | 0.0 | 3.0 | 1 | 421 | 0 | null |
+| 12 | Mesh | 12 | 0.283 | 0.1 | 2.6 | 12 | 421 | 0 | null |
+| 12 | InstancedMesh | 12 | 0.242 | 0 | 2.5 | 1 | 421 | 0 | null |
+| 100 | Mesh | 12 | 0.492 | 0.3 | 2.7 | 100 | 421 | 0 | null |
+| 100 | InstancedMesh | 12 | 0.242 | 0 | 2.7 | 1 | 421 | 0 | null |
+| 500 | Mesh | 12 | 1.825 | 1.7 | 4.2 | 500 | 421 | 0 | null |
+| 500 | InstancedMesh | 12 | 0.258 | 0 | 2.9 | 1 | 421 | 0 | null |
 
 每组保留 `userAgent`、`gpu_memory_note`；WebGL2 无可靠显存读取 API，`gpu_memory_bytes` 明确为 `null` 并附“不可测”，不编造 GPU 显存数值。

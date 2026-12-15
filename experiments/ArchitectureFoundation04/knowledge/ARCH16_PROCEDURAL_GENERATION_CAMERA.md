@@ -66,7 +66,7 @@
 - **统一变换**：`makeTransform(loc, W, D)` 返回 `T/TBox`，所有构件与 footprint、buildingSpecs、空间关系同源。旋转后 AABB 由四角变换重算，非交换宽深。详见 ARCH-13 §6。
 - **安装中心**：`installation_target` 与 `expected_component_bbox` 由真实构件 bbox 推导；路径点统一为构件中心。详见 ARCH-14 §7。
 - **逐层时间轴**：P3 步骤由构件 `(building, storey, type)` 依赖生成，构件带 `install_step` 与安装帧。详见 ARCH-14 §7。
-- **InstancedMesh / LOD / 性能**：按 module 分组实例化，三档阈值与渲染开销实测。详见 ARCH-15 §7。权威数据 `validation/performance_results.json`（B23 重跑，每组 12 次）：12/100/500 实例 Mesh avg 0.350/0.525/1.942 ms、draw calls 12/100/500；InstancedMesh avg 0.275/0.275/0.267 ms、draw calls 均 1；p50/p95、geometries=421、textures=0、gpu_memory_bytes=null（不可测）与 userAgent 见原始 JSON，文档不另写一套数字。
+- **InstancedMesh / LOD / 性能**：按 module 分组实例化，三档阈值与渲染开销实测。详见 ARCH-15 §7。权威数据 `validation/performance_results.json`（B23 最终数据，每组 12 次）：12/100/500 实例 Mesh avg 0.283/0.492/1.825 ms、draw calls 12/100/500；InstancedMesh avg 0.242/0.242/0.258 ms、draw calls 均 1；p50 0.1/0.3/1.7→0/0/0 ms、p95 2.6/2.7/4.2→2.5/2.7/2.9 ms，geometries=421、textures=0、gpu_memory_bytes=null（不可测）与 userAgent 见原始 JSON，文档不另写一套数字。
 - **相机 f160**：原仅有 `dir` 描述，会被路径过滤器忽略；现补完整 `pos`/`target`，四帧均有效，`PG9`/`B22` 固定防回归。
 
 **失败案例范式**（写入负向测试）：现象 → 根因 → 修正 → 验证 → 防复发。本轮 20 项 FIX 负向（`FX01-N1~N5`、`FX02-N1~N5`、`FX03-N1~N5`、`FX04-N1~N5`）均由 `tests/run_fix_tests.js` 构造变异并重跑检查，结果见 `validation/fix_test_results.json`，不是靠改报告文字声明修复。

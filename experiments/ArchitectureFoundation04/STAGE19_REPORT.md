@@ -113,12 +113,12 @@ B21 实测切换前后构件世界坐标完全一致、业务哈希不变；默�
 
 | 实例数 | 模式 | reps | avg_frame_ms | p50_ms | p95_ms | draw_calls | geometries | textures | gpu_memory_bytes |
 |--------|------|------|--------------|--------|--------|------------|------------|----------|------------------|
-| 12 | Mesh | 12 | 0.350 | 0.1 | 3.3 | 12 | 421 | 0 | null |
-| 12 | InstancedMesh | 12 | 0.275 | 0.0 | 2.9 | 1 | 421 | 0 | null |
-| 100 | Mesh | 12 | 0.525 | 0.3 | 2.9 | 100 | 421 | 0 | null |
-| 100 | InstancedMesh | 12 | 0.275 | 0.0 | 3.2 | 1 | 421 | 0 | null |
-| 500 | Mesh | 12 | 1.942 | 1.7 | 4.6 | 500 | 421 | 0 | null |
-| 500 | InstancedMesh | 12 | 0.267 | 0.0 | 3.0 | 1 | 421 | 0 | null |
+| 12 | Mesh | 12 | 0.283 | 0.1 | 2.6 | 12 | 421 | 0 | null |
+| 12 | InstancedMesh | 12 | 0.242 | 0 | 2.5 | 1 | 421 | 0 | null |
+| 100 | Mesh | 12 | 0.492 | 0.3 | 2.7 | 100 | 421 | 0 | null |
+| 100 | InstancedMesh | 12 | 0.242 | 0 | 2.7 | 1 | 421 | 0 | null |
+| 500 | Mesh | 12 | 1.825 | 1.7 | 4.2 | 500 | 421 | 0 | null |
+| 500 | InstancedMesh | 12 | 0.258 | 0 | 2.9 | 1 | 421 | 0 | null |
 
 WebGL2 无可靠显存读取 API，`gpu_memory_bytes=null` 并附 `gpu_memory_note`“不可测”，未编造 GPU 显存数值。所有组的 `environment` 字段与上方 userAgent 一致。
 
@@ -203,3 +203,19 @@ node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 - 修正提交：`990089f8ca2f634c754fb5d3a93ed21379cb9b36`（23 文件；FIX-08～10，hash 覆盖 / 性能数据 / 日志口径；1352 行新增 / 63 行删除）。
 - SHA 回填提交 / 分支 HEAD：以本分支 HEAD 为准（该提交只回填 SHA，不改模型、测试与渲染产物）。
 - 分支 HEAD 完整值同时记录在交付回复中。
+
+## 15. STAGE19-DOC-FINAL 修改文件清单
+
+| 文件 | 修改内容 |
+|------|----------|
+| `experiments/ArchitectureFoundation04/STAGE19_REPORT.md` | §7 性能表逐字段替换为最终 JSON 数据；新增本清单 |
+| `experiments/ArchitectureFoundation04/README.md` | 性能基线单行替换为最终 6 个 avg 与 p50/p95 |
+| `experiments/ArchitectureFoundation04/knowledge/ARCH15_URBAN_BLOCK_SCALE.md` | §C 性能表逐字段替换 |
+| `experiments/ArchitectureFoundation04/knowledge/ARCH16_PROCEDURAL_GENERATION_CAMERA.md` | §6 性能引用替换为最终数值 |
+| `00_Overview/INDEX.md` | §40 街区性能条替换为最终数值（统计与双 hash 口径不变） |
+| `00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` | 建筑域证据索引统一统计与最终性能数值 |
+| `00_Overview/CHANGELOG.md` | 新增 STAGE19-DOC-FINAL 条目；原 FIX-09 旧值明确标注“历史测试数据” |
+| `experiments/ArchitectureFoundation04/tests/check_doc_consistency.mjs` | 新增：文档一致性检查脚本 |
+| `experiments/ArchitectureFoundation04/validation/doc_consistency_results.json` | 新增：检查执行结果 |
+
+未修改：`src/core/model.js`、测试逻辑、`config/demo.js`、渲染画面、`validation/performance_results.json`、视频文件、`GAPS.md`（GAP 状态未变）。提交前后性能 JSON SHA256 `dc7d82ff76fb60a2415a2d24d50cab4613da7e827bbd31d0a681aff0f09e6fff`、视频 SHA256 `7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71` 保持一致。

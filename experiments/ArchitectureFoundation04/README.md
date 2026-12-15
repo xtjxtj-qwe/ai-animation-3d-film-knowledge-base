@@ -82,7 +82,7 @@ node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 - **安装中心从 bbox 推导**：路径点语义是构件中心，不是底面标高（CS5/CS9）。
 - **P3 逐层施工**：步骤由依赖生成，可双向确定性重放（CS10/B17/B18）。
 - **实例化只负责绘制**：结构验证仍以业务模型为准；LOD 切换不改身份与世界坐标（B20/B21）。
-- **性能基线（唯一数据源 `validation/performance_results.json`，B23 重跑，每组 12 次）**：HeadlessChrome/158 同一设备/渲染器/几何材质。12/100/500 实例 Mesh avg 0.350/0.525/1.942 ms、draw calls 12/100/500；InstancedMesh avg 0.275/0.275/0.267 ms、draw calls 全为 1；p50 0.1/0.3/1.7→0.0/0.0/0.0 ms，p95 3.3/2.9/4.6→2.9/3.2/3.0 ms；geometries 421、textures 0、`gpu_memory_bytes=null`（WebGL2 不可测，未估算）。
+- **性能基线（唯一数据源 `validation/performance_results.json`，B23 最终数据，每组 12 次）**：HeadlessChrome/158 同一设备/渲染器/几何材质。12/100/500 实例 Mesh avg 0.283/0.492/1.825 ms、draw calls 12/100/500；InstancedMesh avg 0.242/0.242/0.258 ms、draw calls 全为 1；p50 0.1/0.3/1.7→0/0/0 ms，p95 2.6/2.7/4.2→2.5/2.7/2.9 ms；geometries 421、textures 0、`gpu_memory_bytes=null`（WebGL2 不可测，未估算）。
 
 ## 4.5 视觉修复记录
 

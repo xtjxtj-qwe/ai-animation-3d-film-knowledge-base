@@ -17,13 +17,28 @@
 
 ---
 
+## 2026-12-16（STAGE19-DOC-FINAL · 性能数据与全阶段统计最终一致性）
+- 变更类型：修改（只改文档与新增一致性检查脚本；不改 `model.js`、测试逻辑、模型参数、渲染画面；不重编码视频；不改等级与 GAP）
+- 涉及条目：Stage19 报告/README/ARCH15/ARCH16、`INDEX.md`、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`、本日志、`tests/check_doc_consistency.mjs`
+- 知识来源：唯一权威 `experiments/ArchitectureFoundation04/validation/performance_results.json`（SHA256 `dc7d82ff76fb60a2415a2d24d50cab4613da7e827bbd31d0a681aff0f09e6fff`）、最终日志 `logs/final_run_STAGE19-FINAL-FIX.log` B23
+- 变更内容：
+  - 性能最终数据：12/100/500 Mesh avg `0.283/0.492/1.825` ms、InstancedMesh avg `0.242/0.242/0.258` ms；p50 Mesh `0.1/0.3/1.7`、Instanced `0/0/0`；p95 Mesh `2.6/2.7/4.2`、Instanced `2.5/2.7/2.9`；draw calls `12/100/500 → 1/1/1`；geometries `421`、textures `0`、`gpu_memory_bytes=null`。6 个 avg 数值在 6 份最终文档中完全一致，CHANGELOG 旧值明确标注为历史测试数据。
+  - 统计统一：506 构件 / 320 关系、结构 37/37、Node 37/37、FIX 22/22、Hash 5/5、Browser 23/23、清单负向 5/5、8 关键帧 + 6 视图、视频 1280×720/30fps/240 帧/8 s、geometry hash `e92ecf33` / full hash `915f7ac2`；等级统一 `STRUCTURE_VALIDATED`；GAP-114～122 全 OPEN；ARCH-17/18/19 未启动；状态“开发完成 / 待正式审核”。
+  - 新增 `tests/check_doc_consistency.mjs`：逐字段核对 JSON ↔ 文档、统计 JSON、旧值残留（历史须标注）、GAP 与状态；结果 `validation/doc_consistency_results.json`。
+- 验证方式：文档一致性脚本、link/metadata 校验、JSON 与视频 SHA256 提交前后比对
+- 适用技术版本：Three.js r187 / WebGL2 / HeadlessChrome/158；Blender 4.x 基线未变
+- 实际项目验证：是（`experiments/ArchitectureFoundation04/`）
+- 状态：开发完成 / 待正式审核，不宣布归档；提交 SHA 见本文件修正条目之后回填
+
+---
+
 ## 2026-12-16（STAGE19-FINAL-FIX · 全量哈希完整性、性能数据一致性与归档准备）
 - 变更类型：修改（只处理数据一致性与文档收尾；不改几何/施工/Instancing/LOD/相机实现；不动 `main` 与 Stage16～18；不关闭 GAP；不启动 Stage20）
 - 涉及条目：`experiments/ArchitectureFoundation04/src/core/model.js`、`tests/run_hash_tests.js`、Stage19 报告/README/ARCH15/ARCH16、`INDEX.md` §40、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`、本日志
 - 知识来源：Stage19 最终统一模型、FIX-08 哈希专项 5 项、重跑浏览器 QA B23 性能原始 JSON、同源最终运行日志
 - 变更内容：
   - FIX-08：`full hash` 升级为 `stage19-full-v2`，单一真值函数 `hashFullOf()` 覆盖 12 类字段（geometry、布局/分布身份、phases、sequence、phase_frames、tempIds、componentPhase、p3_steps、componentInstallStep、kinematics、cameras.path、timeline.frames/layout_switch）；`stableStringify` 键排序保证确定性；geometry hash 仍只绑构件身份与几何。新增 `tests/run_hash_tests.js` 5/5（步骤顺序/install_step/帧区间/相机关键帧篡改均被 full hash 捕获，geometry hash 不受非几何篡改影响）。
-  - FIX-09：重跑 B23 生成权威 `validation/performance_results.json`，12/100/500 实例各 12 次；avg Mesh 0.350/0.525/1.942 ms → Instanced 0.275/0.275/0.267 ms，draw calls 12/100/500 → 1/1/1；p50/p95、userAgent、geometries 421、textures 0、gpu_memory_bytes=null 全部以原始 JSON 为准，报告/ARCH15/ARCH16/README/INDEX/ROADMAP 同步同一组数值。
+  - FIX-09（历史测试数据，仅作过程记录；最终 B23 数据见本文件 STAGE19-DOC-FINAL 条目与 `validation/performance_results.json`）：重跑 B23 生成当时版本的性能 JSON，avg Mesh 0.350/0.525/1.942 ms → Instanced 0.275/0.275/0.267 ms，draw calls 12/100/500 → 1/1/1；该组数值已被最终 JSON 取代，不得当成本阶段最终结果。
   - FIX-10：明确历史日志（只到 B14）与最终完整日志的口径分界；重跑 Node/FIX/hash/Browser/清单负向；重生成绑定新 full hash 的清单产物。
 - 验证方式：模型确定性复算、哈希篡改负向、浏览器实测、渲染清单正/负向、同源最终运行日志
 - 适用技术版本：Three.js InstancedMesh / WebGL2（HeadlessChrome/158）；Blender 4.x 基线未变
