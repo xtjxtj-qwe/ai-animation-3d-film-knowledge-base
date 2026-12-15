@@ -34,7 +34,7 @@
 - 适用技术版本：Node v22.23.2；Rapier 0.21.0；ffmpeg 9.1（libavcodec 63.24.100 / libavformat 63.16.100）；HeadlessChrome（swiftshader）。
 - 实际项目验证：否（教学级；互锁为软件时钟保持，非硬件安全回路）。
 - 分支：`learning/mechanical-multi-mechanism-physics-01`；修正前 HEAD `3c881cedff64fe12cb5f7b6b48c33eb6cedb6642`。
-- 最终提交 SHA：见本条目回填行（`STAGE15_REPORT.md` 头部同步）。
+- 最终提交 SHA：`a1203c799e94d6b1d3aad0a66ebe59d742fb9a56`（功能 + 文档 + 验证产物；本条为 SHA 回填提交）。
 
 ---
 
