@@ -164,6 +164,42 @@ check('D09', 'Stage19 仍为开发完成 / 待正式审核', () => {
 });
 function textFromRoadmap() { return read(path.join(ROOT, '00_Overview', 'MULTI_DOMAIN_3D_LEARNING_ROADMAP.md')); }
 
+/* STAGE19-ROADMAP-FINAL：直接解析建筑阶段进度表 Stage 19 行，防止统计只出现在证据索引段而进度表滞后。 */
+function roadmapStage19Row() {
+  const rows = textFromRoadmap().split(/\r?\n/).filter(l => /^\|\s*Stage\s*19\s*\|/.test(l));
+  assert(rows.length === 1, `进度表 Stage 19 行数 ${rows.length}，期望 1`);
+  return rows[0];
+}
+
+check('D10', '路线图进度表 Stage19 行使用最终统计且无旧口径', () => {
+  const row = roadmapStage19Row();
+  const must = [
+    'ARCH-13~16', '506 构件', '320 关系', 'e92ecf33', '915f7ac2',
+    '结构检查 37/37', 'Node 37/37', 'FIX 专项 22/22', 'Hash 专项 5/5',
+    'Browser 23/23', '渲染清单负向 5/5', '8 张关键帧', '6 张视图',
+    '1280×720', '30fps', '240 帧', '8 s',
+    'performance_results.json', 'STRUCTURE_VALIDATED', 'GAP-114～122', '待正式审核'
+  ];
+  for (const t of must) assert(row.includes(t), `Stage19 行缺 ${t}`);
+  for (const s of ['32/32', '36/36', '16/16']) assert(!row.includes(s), `Stage19 行残留旧口径 ${s}`);
+  assert(!/正式通过|已归档/.test(row), 'Stage19 行不得标记正式通过/已归档');
+  assert(!/检查 32\/32/.test(row), 'Stage19 行残留“检查 32/32”');
+  return `Stage19 行 ${must.length} 项最终字段齐全 · 旧口径 3 项零残留`;
+});
+
+check('D11', '路线图 V1.5 历史行保留旧数字并明确标注已被取代', () => {
+  const lines = textFromRoadmap().split(/\r?\n/).filter(l => /^\|\s*2026-12-15\s*\|\s*V1\.5\s*\|/.test(l));
+  assert(lines.length === 1, `V1.5 历史行数 ${lines.length}，期望 1`);
+  const line = lines[0];
+  for (const s of ['32/32', '36/36', '16/16']) assert(line.includes(s), `V1.5 历史数字 ${s} 被删除`);
+  assert(line.includes('历史测试结果'), 'V1.5 行未标注“历史测试结果”');
+  assert(line.includes('STAGE19-FIX') && line.includes('STAGE19-FINAL-FIX'), 'V1.5 行未写明取代来源');
+  assert(line.includes('取代') && line.includes('不得视为当前最终数据'), 'V1.5 行未说明不得当最终数据');
+  const row = roadmapStage19Row();
+  assert(!row.includes('32/32') && !row.includes('36/36') && !row.includes('16/16'), '历史数字污染当前进度表');
+  return 'V1.5 历史数据保留 + 取代说明完整 + 未污染当前行';
+});
+
 const passed = results.filter(r => r.pass).length;
 const summary = {
   total: results.length, passed, failed: results.length - passed, ok: passed === results.length,

@@ -17,6 +17,22 @@
 
 ---
 
+## 2026-12-16（STAGE19-ROADMAP-FINAL · 路线图阶段进度表同步与检查补强）
+- 变更类型：修改（只改路线图进度表、变更记录与文档检查脚本；不改 `model.js`、测试逻辑、参数、性能 JSON、渲染画面；不重编码视频；不改等级与 GAP）
+- 涉及条目：`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` Stage 19 进度行与 V1.5 历史行、`tests/check_doc_consistency.mjs`、`validation/doc_consistency_results.json`、`logs/roadmap_doc_check_STAGE19-ROADMAP-FINAL.log`、本日志
+- 知识来源：最终验证 JSON 组与 `validation/performance_results.json`；历史数据来自路线图 V1.5 原始记录
+- 变更内容：
+  - Stage 19 进度行改用最终口径：ARCH-13~16、506 构件 / 320 关系、geometry hash `e92ecf33` / full hash `915f7ac2`、结构 37/37、Node 37/37、FIX 22/22、Hash 5/5、Browser 23/23、清单负向 5/5、8 关键帧 + 6 视图、1280×720/30fps/240 帧/8 s 视频；性能以 `validation/performance_results.json` 为准；等级 `STRUCTURE_VALIDATED`；GAP-114～122 全 OPEN；状态“开发完成 / 待正式审核”。
+  - V1.5 历史行保留初始测试数据，新增“已被 STAGE19-FIX / STAGE19-FINAL-FIX 最终验证取代、不得视为当前最终数据”说明；历史过程不删除，当前行不再出现旧口径。
+  - `check_doc_consistency.mjs` 新增 D10（直接解析进度表 Stage 19 行，核对 21 项最终字段、禁止正式通过/已归档、禁止旧口径）与 D11（V1.5 旧数字保留且必须标注取代关系），检查项由 9 扩至 11。
+- 验证方式：`node tests/check_doc_consistency.mjs` → 11/11 PASS（`validation/doc_consistency_results.json`）；实际执行日志 `logs/roadmap_doc_check_STAGE19-ROADMAP-FINAL.log`；link/metadata 校验；性能 JSON 与视频 SHA256 提交前后比对
+- 适用技术版本：Three.js r187 / WebGL2 / HeadlessChrome/158；Blender 4.x 基线未变
+- 实际项目验证：是（`experiments/ArchitectureFoundation04/`）
+- 提交 SHA：待回填
+- 状态：开发完成 / 待正式审核，不宣布归档
+
+---
+
 ## 2026-12-16（STAGE19-DOC-FINAL · 性能数据与全阶段统计最终一致性）
 - 变更类型：修改（只改文档与新增一致性检查脚本；不改 `model.js`、测试逻辑、模型参数、渲染画面；不重编码视频；不改等级与 GAP）
 - 涉及条目：Stage19 报告/README/ARCH15/ARCH16、`INDEX.md`、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`、本日志、`tests/check_doc_consistency.mjs`
