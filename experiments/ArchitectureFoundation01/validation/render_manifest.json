@@ -1,0 +1,71 @@
+{
+  "stage": 16,
+  "adapter": "independent CDP frame adapter + ffmpeg (NOT the official HyperFrames Runtime)",
+  "resolution": [
+    1280,
+    720
+  ],
+  "fps": 24,
+  "camera": "static per view (camera probe recorded per keyframe in validation/keyframe_manifest.json)",
+  "keyframes": [
+    {
+      "file": "renders/keyframes/f000_elevation_south.png",
+      "bytes": 32373,
+      "sha256": "279519f778111e96887ce76ee98a5d7fdcd14ff4acfe1a2c2f1126f383e2c54e"
+    },
+    {
+      "file": "renders/keyframes/f000_overview_assembled.png",
+      "bytes": 100461,
+      "sha256": "467ae87e554f7577a6f63d9b1e154b572706897f48e2cc39b922a22ca79eaa9e"
+    },
+    {
+      "file": "renders/keyframes/f000_plan_F1_cut1200.png",
+      "bytes": 35395,
+      "sha256": "e0f85834545f58de5cad77ec8143e70a51df226fc4317793a5cda7bfdbc42462"
+    },
+    {
+      "file": "renders/keyframes/f000_plan_F2_cut5100.png",
+      "bytes": 38828,
+      "sha256": "1163d6fbcab71c60d7c0e55b816ae5ad6f660124698b0dac5950a576925254a5"
+    },
+    {
+      "file": "renders/keyframes/f000_section_axisB.png",
+      "bytes": 34321,
+      "sha256": "227e35f22bdf626b83e01e263f84c9db5350b5343f5e0904c150127bb00cbd0c"
+    },
+    {
+      "file": "renders/keyframes/f030_overview_exploding.png",
+      "bytes": 123101,
+      "sha256": "750bd0ead9a5683971597eb1843272ee9a27d1a3471c67b442074cf86a9f4673"
+    },
+    {
+      "file": "renders/keyframes/f060_overview_exploded_relations.png",
+      "bytes": 137178,
+      "sha256": "145e5db9fc74d9932814ab272435e3ba5e55f6da0e3340fdec6355e11d99cb0f"
+    },
+    {
+      "file": "renders/keyframes/f119_overview_reassembled.png",
+      "bytes": 100739,
+      "sha256": "66915e5c39cd06234ac4e3c009ea1a8318264cee323c3f578a708b96b687404b"
+    }
+  ],
+  "contact_sheet": {
+    "file": "renders/contact_sheet.png",
+    "ok": true,
+    "exit_code": 0,
+    "bytes": 285644
+  },
+  "video": {
+    "file": "renders/architecture_structure_5s.mp4",
+    "bytes": 722280,
+    "sha256": "4885fe3eccd2cdf5a094f977ed619a37f5059df96747c810b318dc73fffbaeaf",
+    "duration_s": 5,
+    "frames": 120,
+    "reproducible_encode": {
+      "command": "ffmpeg -y -framerate 24 -i G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\ArchitectureFoundation01\\renders\\frames\\frame_%04d.png -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 24 -movflags +faststart G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\ArchitectureFoundation01\\renders\\architecture_structure_5s.mp4",
+      "sha256": "4885fe3eccd2cdf5a094f977ed619a37f5059df96747c810b318dc73fffbaeaf",
+      "identical_to_file": true
+    }
+  },
+  "note": "关键帧与样片均为自研逐帧适配器输出；未使用官方 HyperFrames render，故不得声称官方运行时验证"
+}

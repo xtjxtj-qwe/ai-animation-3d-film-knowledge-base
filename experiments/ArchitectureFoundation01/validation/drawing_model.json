@@ -1,0 +1,132 @@
+{
+  "generated_by": "tools/build_drawings.mjs",
+  "model": {
+    "name": "ARCH-FOUNDATION-A04-DEMO",
+    "hash": "a7328e8b",
+    "components": 221
+  },
+  "units": "mm",
+  "note": "SVG 由模型投影生成；data-cid 属性可回溯到构件 ID；未注比例（等比缩放）",
+  "sheets": [
+    {
+      "file": "plan_F1.svg",
+      "view": "plan",
+      "level": "F1",
+      "cut_z_mm": 1200,
+      "entities": 83,
+      "provenance": 44,
+      "bytes": 16746,
+      "sha256": "bc58c62603a2e586c0b7978c71874c8d74837533d2e6e3ea37175ff62886c07d"
+    },
+    {
+      "file": "plan_F2.svg",
+      "view": "plan",
+      "level": "F2",
+      "cut_z_mm": 5100,
+      "entities": 63,
+      "provenance": 24,
+      "bytes": 13775,
+      "sha256": "644e60dbff5d945f5193ff85203c06f1605163e80ec65ff98dd956ea02583bbc"
+    },
+    {
+      "file": "plan_F3.svg",
+      "view": "plan",
+      "level": "F3",
+      "cut_z_mm": 9000,
+      "entities": 63,
+      "provenance": 24,
+      "bytes": 13775,
+      "sha256": "444863d362f2628727ead1dedf4526736e66550d34e71c7f3bbf35f2883f782a"
+    },
+    {
+      "file": "elevation_south.svg",
+      "view": "elevation",
+      "side": "south",
+      "entities": 43,
+      "provenance": 23,
+      "bytes": 8131,
+      "sha256": "3f17ce1563a85e0a8b3c4543036f05cbf935d6674492bf007341233b2d6b5fd1"
+    },
+    {
+      "file": "section_B.svg",
+      "view": "section",
+      "axis": "B",
+      "cut_y_mm": 6000,
+      "entities": 81,
+      "provenance": 65,
+      "bytes": 13128,
+      "sha256": "90b25959d73c09e2771d8dd06e25f7a345192af952b049723138ee0d1f5e9e23"
+    }
+  ],
+  "cross_checks": {
+    "summary": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "ok": true
+    },
+    "checks": [
+      {
+        "id": "E1-PLAN-CUT-MEMBERS",
+        "group": "E",
+        "name": "平面图剖切构件数量与截面尺寸",
+        "pass": true,
+        "detail": "柱切 20/20；墙切 4；截面异常 0"
+      },
+      {
+        "id": "E2-PLAN-EXTENT",
+        "group": "E",
+        "name": "平面图外包尺寸=轴网+外墙带",
+        "pass": true,
+        "detail": "剖切构件外包 (-450,-450)~(23250,16050)；期望 (-450,-450)~(23250,16050)"
+      },
+      {
+        "id": "E3-ELEVATION-HEIGHTS",
+        "group": "E",
+        "name": "立面楼层线与总高一致",
+        "pass": true,
+        "detail": "楼层线 0/3900/7800/11400；层高标注 3900/3900/3600/11400/1350"
+      },
+      {
+        "id": "E4-SECTION-MEMBER-SIZES",
+        "group": "E",
+        "name": "剖面构件厚度/深度与参数一致",
+        "pass": true,
+        "detail": "柱切 15（期望 15）基础 5（期望 5）板 12 梁 12；异常 无"
+      },
+      {
+        "id": "E5-PROVENANCE",
+        "group": "E",
+        "name": "图纸实体可回溯到构件，且主要构件类型全覆盖",
+        "pass": true,
+        "detail": "基础 20/20 柱 60/60 墙 12/12；板/纵梁/横梁覆盖楼层 3/3/3（共 3）"
+      },
+      {
+        "id": "E6-DRAWING-ROUNDTRIP",
+        "group": "E",
+        "name": "由图纸轴线与楼层线反推参数后重建模型一致",
+        "pass": true,
+        "detail": "反推 x=6000/6000/5400/5400 y=6000/3600/6000 h=3900/3900/3600；重建 221 构件 vs 原 221"
+      }
+    ]
+  },
+  "drawings": {
+    "plan": {
+      "level": "F1",
+      "cut_z_mm": 1200,
+      "entities": 83,
+      "provenance": 44
+    },
+    "elevation": {
+      "side": "south",
+      "entities": 43,
+      "provenance": 23
+    },
+    "section": {
+      "axis": "B",
+      "cut_y_mm": 6000,
+      "entities": 81,
+      "provenance": 65
+    }
+  }
+}

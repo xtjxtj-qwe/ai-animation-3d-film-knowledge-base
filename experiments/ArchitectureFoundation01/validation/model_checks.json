@@ -1,0 +1,184 @@
+{
+  "model_hash": "a7328e8b",
+  "checks": [
+    {
+      "id": "A1-PARAMS-VALID",
+      "group": "A",
+      "name": "参数通过 schema 校验",
+      "pass": true,
+      "detail": "ARCH-FOUNDATION-A04-DEMO rev A04-R1；3 层；轴网 4×3"
+    },
+    {
+      "id": "A2-GRID-AXES",
+      "group": "A",
+      "name": "轴网轴线数量与总尺寸",
+      "pass": true,
+      "detail": "X 轴 1/2/3/4/5 总长 22800 mm；Y 轴 A/B/C/D 总深 15600 mm"
+    },
+    {
+      "id": "A3-LEVELS-CHAIN",
+      "group": "A",
+      "name": "楼层标高链与层高累加一致",
+      "pass": true,
+      "detail": "F1=0 / F2=3900 / F3=7800 / ROOF=11400；总高 11400 mm"
+    },
+    {
+      "id": "A4-PROGRAM-TILING-AREA",
+      "group": "A",
+      "name": "各层功能分区面积与楼层面积一致",
+      "pass": true,
+      "detail": "F1: 3 区 / 355.7 m²；F2: 3 区 / 355.7 m²；F3: 3 区 / 355.7 m²；单层 355.7 m²"
+    },
+    {
+      "id": "A5-PROGRAM-EXCLUSIVE",
+      "group": "A",
+      "name": "每个 bay 在每个功能区中只出现一次",
+      "pass": true,
+      "detail": "F1: 12/12；F2: 12/12；F3: 12/12"
+    },
+    {
+      "id": "B1-COUNT-FORMULA",
+      "group": "B",
+      "name": "构件数量符合参数公式",
+      "pass": true,
+      "detail": "foundation 20 / column 60 / beam_x 48 / beam_y 45 / slab 36 / wall 12"
+    },
+    {
+      "id": "B2-ROLE-SPLIT",
+      "group": "B",
+      "name": "结构构件与非结构构件分层明确",
+      "pass": true,
+      "detail": "结构 209 / 非结构 12；墙体全部标记为非结构=true"
+    },
+    {
+      "id": "B3-SIZE-POSITIVE",
+      "group": "B",
+      "name": "所有构件尺寸为正且无 NaN",
+      "pass": true,
+      "detail": "221 个构件尺寸均为正"
+    },
+    {
+      "id": "B4-BBOX-CONSISTENT",
+      "group": "B",
+      "name": "构件包围盒与中心/尺寸自洽",
+      "pass": true,
+      "detail": "全部自洽（1e-6 mm）"
+    },
+    {
+      "id": "B5-NO-VOLUME-OVERLAP",
+      "group": "B",
+      "name": "构件之间无计划外实体重叠（仅允许面接触）",
+      "pass": true,
+      "detail": "221 个构件两两 AABB 检查（24310 对）无体积重叠"
+    },
+    {
+      "id": "B6-GROUP-COVERAGE",
+      "group": "B",
+      "name": "构件分组完整（基础/柱/梁/板/墙）",
+      "pass": true,
+      "detail": "foundation=20 / frame_columns=60 / frame_beams=93 / slabs=36 / envelope_walls=12"
+    },
+    {
+      "id": "C1-RELATIONS-RESOLVED",
+      "group": "C",
+      "name": "支承/定位关系全部可解析且数量符合公式",
+      "pass": true,
+      "detail": "关系 332（期望 332）；悬空 0；丢弃 0"
+    },
+    {
+      "id": "C2-RELATIONS-CONTACT",
+      "group": "C",
+      "name": "每条关系在声明平面上真实接触（≤0.5 mm）",
+      "pass": true,
+      "detail": "332 条关系接触面积最小 180000 mm²"
+    },
+    {
+      "id": "C3-BEARING-ELEVATION",
+      "group": "C",
+      "name": "梁顶=板底=柱顶（每层）",
+      "pass": true,
+      "detail": "F2=3780 / F3=7680 / ROOF=11280 mm（梁顶/板底/柱顶一致）"
+    },
+    {
+      "id": "C4-COLUMN-STACK",
+      "group": "C",
+      "name": "柱在楼层处连续搭接（柱顶+板厚=上层柱底）",
+      "pass": true,
+      "detail": "3 段柱逐层对齐（柱顶+板厚=上层柱底）"
+    },
+    {
+      "id": "C5-WALL-INNER-FACE",
+      "group": "C",
+      "name": "外墙带内表面与柱外表面齐平，墙底为楼层标高",
+      "pass": true,
+      "detail": "S/N 面 y=∓250 / ∓450；W/E 面 x=∓250"
+    },
+    {
+      "id": "C6-FOUNDATION-TOP",
+      "group": "C",
+      "name": "柱底落在基础顶面且基础覆盖柱截面",
+      "pass": true,
+      "detail": "20 个独立基础 1800×1800，顶面 -900 mm，底面 -1350 mm"
+    },
+    {
+      "id": "D1-SLAB-TILING",
+      "group": "D",
+      "name": "楼板按分格铺满楼层且不重叠",
+      "pass": true,
+      "detail": "3 层 × 12 块板，每层面积 355.68 m²"
+    },
+    {
+      "id": "D2-SLAB-IN-FOOTPRINT",
+      "group": "D",
+      "name": "楼板不出轴网外轮廓",
+      "pass": true,
+      "detail": "板范围 0~22800 / 0~15600 mm"
+    },
+    {
+      "id": "D3-CLEAR-HEIGHT",
+      "group": "D",
+      "name": "各层净高（层高−板厚−梁高）满足设置",
+      "pass": true,
+      "detail": "S1:3180mm / S2:3180mm / S3:2880mm（下限 2200）"
+    },
+    {
+      "id": "D4-WALL-CORNER",
+      "group": "D",
+      "name": "四道外墙带转角无重叠（S/N 包角，W/E 裁短）",
+      "pass": true,
+      "detail": "转角仅面接触"
+    }
+  ],
+  "summary": {
+    "total": 21,
+    "passed": 21,
+    "failed": 0,
+    "byGroup": {
+      "A": {
+        "total": 5,
+        "passed": 5
+      },
+      "B": {
+        "total": 6,
+        "passed": 6
+      },
+      "C": {
+        "total": 6,
+        "passed": 6
+      },
+      "D": {
+        "total": 4,
+        "passed": 4
+      }
+    },
+    "ok": true
+  },
+  "totals": {
+    "components": 221,
+    "structural_volume_mm3": 270742800000,
+    "structural_volume_m3": 270.7428,
+    "grid_footprint_mm2": 355680000,
+    "gross_floor_area_mm2": 1067040000,
+    "slab_panel_area_mm2": 1067040000
+  }
+}
