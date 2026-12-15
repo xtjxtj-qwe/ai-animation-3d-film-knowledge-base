@@ -5,7 +5,7 @@
 - 版本：V1.3（第十九阶段：场地、施工、街区与程序化；ARCH-13~16 开发完成/待审核）
 - 最后更新：2026-12-15
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/architecture-foundation-04`（**Stage 19 开发完成 / 待正式审核**，2026-12-15；学习范围 ARCH-13 场地与建筑群、ARCH-14 施工过程、ARCH-15 街区尺度、ARCH-16 程序化与镜头；模型 506 构件 / 320 关系 / 几何 hash `e92ecf33`，结构检查 37/37、Node 37/37、FIX 专项 22/22、浏览器 23/23，真实性等级仍为 **STRUCTURE_VALIDATED**，未提升；GAP-114～122 全部 OPEN，见 §40）；`learning/architecture-foundation-03`（**Stage 18 已正式通过 / 已归档**；ARCH-10~12；1731/2092/`3ddaa824`；检查 26/26、Node 50/50、浏览器 20/20；统一 ARCH 编号口径，ARCH-17/18/19 仍为必修，见 §39 与 §39.8）；第十七阶段 `learning/architecture-foundation-02`（ARCH-05～09）经三轮修正后**已完成并审核通过**，归档提交 `4360717`（1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（A01–A04）已归档 `412e078`；第十五阶段及更早机械分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/architecture-foundation-04`（**Stage 19 开发完成 / 待正式审核**，2026-12-15；学习范围 ARCH-13 场地与建筑群、ARCH-14 施工过程、ARCH-15 街区尺度、ARCH-16 程序化与镜头；模型 506 构件 / 320 关系 / 几何 hash `e92ecf33` / full hash `915f7ac2`（stage19-full-v2），结构检查 37/37、Node 37/37、FIX 专项 22/22、hash 专项 5/5、浏览器 23/23，真实性等级仍为 **STRUCTURE_VALIDATED**，未提升；GAP-114～122 全部 OPEN，见 §40）；`learning/architecture-foundation-03`（**Stage 18 已正式通过 / 已归档**；ARCH-10~12；1731/2092/`3ddaa824`；检查 26/26、Node 50/50、浏览器 20/20；统一 ARCH 编号口径，ARCH-17/18/19 仍为必修，见 §39 与 §39.8）；第十七阶段 `learning/architecture-foundation-02`（ARCH-05～09）经三轮修正后**已完成并审核通过**，归档提交 `4360717`（1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（A01–A04）已归档 `412e078`；第十五阶段及更早机械分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -2423,26 +2423,26 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - `experiments/ArchitectureFoundation04/README.md`：复现入口与结果表
 
 ### 40.2 实验资产
-- `experiments/ArchitectureFoundation04/`：`config/demo.js`（唯一参数真值）；`src/core/model.js`（506 构件 / 320 关系 / hash `e92ecf33` / hash_full `c6b77f95`）；`src/validation/checks.js`（SP/CS/UB/PG 共 37 项 + `refit()`）；`src/scenes/demo_scene.{html,js}`（逐层显隐、物体运动、相机路径、InstancedMesh/LOD、6 视图）；`tests/` 8 个脚本（含 `run_fix_tests.js`）；`validation/` 10 份 JSON + `_baseline_fix/` 修正前源码；`renders/`（8 关键帧 + 6 视图 + 240 帧 + 8 s MP4）；`logs/final_run_STAGE19-FIX.log` 最终真实执行日志。
+- `experiments/ArchitectureFoundation04/`：`config/demo.js`（唯一参数真值）；`src/core/model.js`（506 构件 / 320 关系 / hash `e92ecf33` / hash_full `915f7ac2`）；`src/validation/checks.js`（SP/CS/UB/PG 共 37 项 + `refit()`）；`src/scenes/demo_scene.{html,js}`（逐层显隐、物体运动、相机路径、InstancedMesh/LOD、6 视图）；`tests/` 9 个脚本（含 `run_fix_tests.js`、`run_hash_tests.js`）；`validation/` 11 份 JSON + `_baseline_fix/` / `_baseline_final/` 修正前源码；`renders/`（8 关键帧 + 6 视图 + 240 帧 + 8 s MP4）；`logs/final_run_STAGE19-FINAL-FIX.log` 最终真实执行日志，`logs/README.md` 标注历史日志口径。
 - 复用（未改）：`ArchitectureFoundation01/src/core/units.js` 的单位、容差与哈希；Stage16–18 的对象 schema、关系表达、CDP 渲染链与负向测试范式。
 - 新增薄粘合：`tests/browser_harness.mjs` 适配 Stage19 端口/profile；`tests/write_render_manifest.mjs` 把视图期望改为 6 张。
 
 ### 40.3 关键结论
-1. 模型 **506 构件 / 320 关系 / 几何 hash `e92ecf33` / 全量 hash `c6b77f95`**（FIX 后 P3 逐层步骤参与全量哈希）；构件分组：场地 17、结构 417、围护 39、室内 9、街区 16、临设 8。关系：`gate_to_road` 2、`column_on_foundation` 42、`beam_end_on_column` 198、`slab_on_beam` 66、`building_on_parcel` 12。
+1. 模型 **506 构件 / 320 关系 / 几何 hash `e92ecf33` / 全量 hash `915f7ac2`**（FIX 后 P3 逐层步骤参与全量哈希）；构件分组：场地 17、结构 417、围护 39、室内 9、街区 16、临设 8。关系：`gate_to_road` 2、`column_on_foundation` 42、`beam_end_on_column` 198、`slab_on_beam` 66、`building_on_parcel` 12。
 2. 场地：180000×140000 教学红线，控制线内缩 12000，两台地高差 600；坡道为 4 顶点/2 三角形倾斜面，水平投影 7200、高差 600、宽 3000，坡比 1:12 仅教学假设。布局 C 配楼 90° 旋转后 footprint 12×18 m，基础/柱/梁/板/围护/屋面全部同源变换。
 3. 施工：P0–P5 六阶段覆盖 0–240 帧；P3 内部按真实依赖生成 36 个逐层步骤（柱→主梁→次梁→板），可双向确定性重放。浏览器实测可见构件 `23→26→69→241→482→494` 单调增加。
 4. 运动：吊装柱世界位移 18.54 m，安装目标由 bbox 推导（柱底 gap=0、梁端 gap=0，容差 50 mm）；塔吊 Δrot_y 1.571 rad、吊臂端点位移 16.97 m；相机四关键帧有效，独立位移 74.7 m，f159→f161 局部仅 1.86 m。物体运动与相机运动分别探测。
-5. 街区：4 地块 × 3 模块 = 12 栋 box-only 体量；三种分布坐标真实不同；渲染层用 3 组 `InstancedMesh`（12 实例，ID 全映射）+ 三档 LOD。12/100/500 实测 draw calls：Mesh 12/100/500 → Instanced 1/1/1；对应平均帧耗时 Mesh 0.325/0.542/2.083 ms → Instanced 0.275/0.225/0.250 ms；GPU 显存不可测，明确不编造。
-6. 检查 **37/37**（SP 9 / CS 10 / UB 8 / PG 10）；Node **37/37**（11 正向 + 26 负向）；FIX 专项 **22/22**（20 项负向）；浏览器 **23/23**（B01–B23）；渲染清单负向 **5/5**。
+5. 街区：4 地块 × 3 模块 = 12 栋 box-only 体量；三种分布坐标真实不同；渲染层用 3 组 `InstancedMesh`（12 实例，ID 全映射）+ 三档 LOD。权威数据 `experiments/ArchitectureFoundation04/validation/performance_results.json`（B23 重跑，每组 12 次，HeadlessChrome/158）：12/100/500 实测 draw calls Mesh 12/100/500 → Instanced 1/1/1；avg 帧耗时 Mesh 0.350/0.525/1.942 ms → Instanced 0.275/0.275/0.267 ms；p50/p95、geometries 421、textures 0、userAgent 均以原始 JSON 为准；GPU 显存不可测，`gpu_memory_bytes=null`，不编造。
+6. 检查 **37/37**（SP 9 / CS 10 / UB 8 / PG 10）；Node **37/37**（11 正向 + 26 负向）；FIX 专项 **22/22**（20 项负向）；hash 专项 **5/5**（4 项篡改负向 + 确定性/几何敏感性）；浏览器 **23/23**（B01–B23）；渲染清单负向 **5/5**。
 7. 样片：1280×720 / 30 fps / 240 帧 / **8.000 s** / H.264 / **1,078,466 B** / sha256 `7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71`。
-8. 真实修复：先修出入口接路、广场压楼、吊装 ID、街区重叠、阶段覆盖、依赖顺序、相机 target、红线实体板、吊臂不可读、清单视图数、参数克隆污染；STAGE19-FIX 再修整栋旋转、安装中心、逐层施工、真实坡面、Instancing/LOD/性能、相机 f160 与证据链版本绑定，均附负向检出证据。
+8. 真实修复：先修出入口接路、广场压楼、吊装 ID、街区重叠、阶段覆盖、依赖顺序、相机 target、红线实体板、吊臂不可读、清单视图数、参数克隆污染；STAGE19-FIX 再修整栋旋转、安装中心、逐层施工、真实坡面、Instancing/LOD/性能、相机 f160 与证据链版本绑定；STAGE19-FINAL-FIX 补齐 full hash 12 类字段覆盖（4 类篡改可检出）、统一性能数据原始源、区分历史与最终日志，均附负向检出证据。
 9. **GAP-114～122 全部保持 OPEN**；ARCH-17/18/19 仍未开始。真实性等级保持 `STRUCTURE_VALIDATED`，未达到 PHYSICS/ENGINEERING_VALIDATED。
 
 ### 40.4 检索词
 场地红线 · 建筑控制线 · 退界 · 台地与坡道 · 道路接出入口 · 建筑群布局 A/B/C · 施工阶段状态机 P0–P5 · 构件依赖链 · 临时设施 · 吊装三要素 · 塔吊回转 · 街区地块 · 高度分布 · box-only LOD · 程序化轴网 · 楼层驱动 · 双哈希 · 物体运动与相机运动分离 · 6 视图 · 8 s 群体施工样片 · ARCH-13~16
 
 ### 40.5 调用说明
-1. 复现：`node tests/run_node_tests.js` → `node tests/run_fix_tests.js` → `node tests/run_browser_qa.mjs` → `node tests/capture_scene.mjs` → `node tests/capture_scene.mjs --frames` → `node tests/encode_video.mjs` → `node tests/write_render_manifest.mjs` → `node tests/manifest_negative.mjs`（在 `experiments/ArchitectureFoundation04/` 下执行）。最终同源运行记录见 `logs/final_run_STAGE19-FIX.log`。
+1. 复现：`node tests/run_node_tests.js` → `node tests/run_fix_tests.js` → `node tests/run_hash_tests.js` → `node tests/run_browser_qa.mjs` → `node tests/capture_scene.mjs` → `node tests/capture_scene.mjs --frames` → `node tests/write_render_manifest.mjs` → `node tests/manifest_negative.mjs`（在 `experiments/ArchitectureFoundation04/` 下执行；`encode_video.mjs` 仅在几何/渲染内容变化时重编码）。最终同源运行记录见 `logs/final_run_STAGE19-FINAL-FIX.log`；`browser_qa.final*.log` 等只到 B14 的记录是历史测试，不得当最终 23/23。
 2. 改场地、建筑、街区、施工或镜头参数只改 `config/demo.js`；构件、关系、哈希、检查与渲染清单随之派生。改完必须重跑全量验证与重渲，不能用旧帧配新模型。
 3. 红线/控制线必须保持轮廓渲染；贴地要素必须保持层序偏移；塔吊臂必须保持可见子构件；坡道必须是倾斜网格而非水平盒；旋转建筑所有构件必须走同一变换；吊装路径点必须是构件中心。浏览器 `B15`/`B16`/`B19`/`B20`/`B21` 与 `SP9`/`PG10`/`CS9`/`CS10` 是防回归证据。
 4. 参数为教学假设，不得表述为符合规划、消防、日照、施工组织或工程规范。未做 ARCH-17 地基基础、ARCH-18 地下结构防水回填、ARCH-19 楼盖板型。

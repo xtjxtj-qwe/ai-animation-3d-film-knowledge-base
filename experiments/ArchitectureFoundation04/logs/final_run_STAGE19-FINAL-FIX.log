@@ -1,0 +1,154 @@
+=== FINAL RUN STAGE19-FINAL-FIX ===
+2026-12-16 00:47:41    
+--- GIT (提交前) ---
+learning/architecture-foundation-04
+8cc7336ec9864eb2c3f0cfeabeeeba9aec98d6ef
+--- MODEL IDENTITY ---
+{"components":506,"relations":320,"geometry_hash":"e92ecf33","full_hash":"915f7ac2","hash_schema":"stage19-full-v2"}
+--- NODE TESTS (37) ---
+PASS S01 模型身份：构件/关系/哈希与确定性 — 506/320 hash e92ecf33
+PASS S02 37 项结构检查全绿（SP9 / CS10 / UB8 / PG10，含 FIX 新增） — SP 9/9 CS 10/10 UB 8/8 PG 10/10
+PASS S03 真实性等级不超过 STRUCTURE_VALIDATED — STRUCTURE_VALIDATED
+PASS S04 建筑群布局 A/B/C 坐标真实变化且均有效 — 3 布局变体均全绿
+PASS S05 街区分布 A/B/C 位置真实变化且均有效 — 3 分布变体均全绿
+PASS S06 街区生成器对主楼冲突自动空间避让（非改名） — 3 栋自动避让，UB7 通过
+PASS S07 参数变化导致哈希变化（参数参与哈希） — e92ecf33 → 868b02df
+PASS S08 楼层参数变化引起构件数量与关系正确更新 — 506 → 604 构件
+PASS S11 参数化轴网变体：增加一跨改变构件数/哈希且检查全绿 — 506 → 539 构件，hash e92ecf33 → aa3a68e7
+PASS S09 施工阶段 0–5 覆盖全部构件，吊装与塔吊运动齐备 — 2 吊装 + 1 回转，6 阶段
+PASS S10 镜头模板 5 种且路径覆盖 0..240 — site_plan/axon/section/bird/street
+PASS N10 负向：删除用地红线 → SP1 失败 — SP1 检出；失败项 SP1,SP7,CS6,UB1
+PASS N11 负向：主楼越出建筑控制线 → SP2 失败 — SP2 检出；失败项 SP2,SP4,SP8,UB7
+PASS N12 负向：两栋主楼间距压到最小以下 → SP3 失败 — SP3 检出；失败项 SP3,SP8
+PASS N13 负向：删除出入口接路关系 → SP4 失败 — SP4 检出；失败项 SP4
+PASS N14 负向：主楼旋转朝向与配置不符 → SP5 失败 — SP5 检出；失败项 SP5,SP8,PG10
+PASS N15 负向：主楼基底标高离开台地 → SP6 失败 — SP6 检出；失败项 SP6
+PASS N16 负向：广场移出用地红线 → SP7 失败 — SP7 检出；失败项 SP7
+PASS N17 负向：道路穿过主楼 → SP4 失败 — SP4 检出；失败项 SP4
+PASS N20 负向：删去一个施工阶段 → CS1 失败 — CS1 检出；失败项 CS1
+PASS N21 负向：依赖链顺序颠倒 → CS2 失败 — CS2 检出；失败项 CS2
+PASS N22 负向：柱提前到基坑阶段（越级安装） → CS3 失败 — CS3 检出；失败项 CS3
+PASS N23 负向：临时设施改标永久构件 → CS4 失败 — CS4 检出；失败项 CS4
+PASS N24 负向：吊装目标低于起吊点 → CS5 失败 — CS5 检出；失败项 CS5
+PASS N25 负向：删除永久构件 → CS6 失败 — CS6 检出；失败项 CS5,CS6,PG8
+PASS N26 负向：阶段时间窗不连续 → CS7 失败 — CS7 检出；失败项 CS7
+PASS N27 负向：吊装位移归零（无真实物体运动） → CS8 失败 — CS8 检出；失败项 CS5,CS8
+PASS N30 负向：街区地块相互重叠 → UB1 失败 — UB1 检出；失败项 UB1
+PASS N31 负向：删除中等体量 → UB2 失败 — UB2 检出；失败项 UB2
+PASS N32 负向：街区建筑越出所属地块 → UB3 失败 — UB3 检出；失败项 UB3
+PASS N33 负向：所有街区建筑坐标归一（一栋复制） → UB4 失败 — UB4 检出；失败项 UB4,UB6,PG5
+PASS N34 负向：删除大体量公共建筑 → UB5 失败 — UB5 检出；失败项 UB2,UB5
+PASS N35 负向：街区建筑压到主楼 → UB7 失败 — UB7 检出；失败项 UB7
+PASS N36 负向：删除 box-only LOD 声明 → UB8 失败 — UB8 检出；失败项 UB8
+PASS N40 负向：删除镜头预设 → PG7 失败 — PG7 检出；失败项 PG7
+PASS N41 负向：删除柱落基础关系 → PG8 失败 — PG8 检出；失败项 PG8
+PASS N42 负向：塔吊回转位移归零 → CS8 失败 — CS8 检出；失败项 CS8
+SUMMARY {"total":37,"passed":37,"failed":0,"ok":true,"checks":{"total":37,"passed":37,"failed":0,"byGroup":{"SP":{"total":9,"passed":9,"failed":0},"CS":{"total":10,"passed":10,"failed":0},"UB":{"total":8,"passed":8,"failed":0},"PG":{"total":10,"passed":10,"failed":0}},"ok":true},"model":{"components":506,"relations":320,"hash":"e92ecf33","hash_full":"915f7ac2"}}
+--- FIX TESTS (22) ---
+PASS FX01-N1 负向：仅旋转外围墙，内部结构保持原方向 → PG10 失败 — PG10 检出；失败项 PG10
+PASS FX01-N2 负向：仅旋转屋面，柱梁板未旋转 → PG10 失败 — PG10 检出；失败项 PG10
+PASS FX01-N3 负向：旋转后柱超出 footprint → PG10 失败 — PG10 检出；失败项 PG10
+PASS FX01-N4 负向：旋转后梁柱关系失效（world_center 不一致） → PG10 失败 — PG10 检出；失败项 PG10
+PASS FX01-N5 负向：buildingSpecs 仍用未旋转旧范围 → PG10 失败 — PG10 检出；失败项 PG10
+PASS FX02-N1 负向：柱终点降低一个构件高度 → CS5 失败 — CS5 检出；失败项 CS5
+PASS FX02-N2 负向：梁终点偏移一个轴跨 → CS5 失败 — CS5 检出；失败项 CS5
+PASS FX02-N3 负向：梁终点降到地面以下 → CS5 失败 — CS5 检出；失败项 CS5
+PASS FX02-N4 负向：目标构件 ID 错误 → CS5 失败 — CS5 检出；失败项 CS5
+PASS FX02-N5 负向：目标位置与实际 bbox 不一致 → CS5 失败 — CS5 检出；失败项 CS5
+PASS FX02-P1 正向：柱底与基础顶吻合、梁端与柱支承吻合 → CS9 通过 — 柱底 gap=0mm 梁端 gap=0/0mm
+PASS FX03-N1 负向：梁先于柱安装（rank 倒置） → CS10 失败 — CS10 检出；失败项 CS10
+PASS FX03-N2 负向：楼板先于梁安装 → CS10 失败 — CS10 检出；失败项 CS10
+PASS FX03-N3 负向：上层柱早于下层结构完成 → CS10 失败 — CS10 检出；失败项 CS10
+PASS FX03-N4 负向：删除中间施工步骤 → CS10 失败 — CS10 检出；失败项 CS10
+PASS FX03-N5 负向：构件安装时间早于前置步骤 → CS10 失败 — CS10 检出；失败项 CS10
+PASS FX04-N1 负向：坡道反向（终点标高低于起点） → SP9 失败 — SP9 检出；失败项 SP9
+PASS FX04-N2 负向：终点标高错误（未接高台地） → SP9 失败 — SP9 检出；失败项 SP9
+PASS FX04-N3 负向：坡面长度错误（顶点与配置不符） → SP9 失败 — SP9 检出；失败项 SP9
+PASS FX04-N4 负向：坡道与台地脱开（起点标高错） → SP9 失败 — SP9 检出；失败项 SP9
+PASS FX04-N5 负向：坡面被水平盒替代（顶点无高差） → SP9 失败 — SP9 检出；失败项 SP9
+PASS FX06-N1 负向：f160 缺 pos/target（旧问题） → PG9 失败 — PG9 检出；失败项 SP9,PG9
+SUMMARY {"total":22,"passed":22,"failed":0,"ok":true}
+--- HASH TESTS (5) ---
+PASS H01 相同参数重复构建确定性；键顺序无关；几何变更同时改变双哈希 — geo=e92ecf33 full=915f7ac2 确定性/键顺序/几何敏感性均通过
+PASS H02 负向：P3 步骤顺序篡改 → full hash 变化，geometry hash 不变 — 步骤 P3-01/P3-02 对调 → full 变化、geo 不变
+PASS H03 负向：构件 install_step 映射篡改 → full hash 变化，geometry hash 不变 — BLD-MAIN-F1-COL-1A P3-01→P3-36 → full 变化、geo 不变
+PASS H04 负向：安装帧区间篡改 → full hash 变化，geometry hash 不变 — P3-01 [84,86]→[87,91] → full 变化、geo 不变
+PASS H05 负向：相机关键帧篡改 → full hash 变化，geometry hash 不变 — f160 pos x -40→-30 → full 变化、geo 不变
+SUMMARY {"total":5,"passed":5,"failed":0,"ok":true,"geometry_hash":"e92ecf33","full_hash":"915f7ac2","schema":"stage19-full-v2"}
+--- BROWSER QA (23) ---
+PASS B01 页面加载无控制台错误 / 无 init 异常 :: no page errors
+PASS B02 浏览器模型身份与 Node 一致 :: e92ecf33 506/320
+PASS B03 浏览器内 37 项结构检查全绿（FIX 后新增 5 项） :: 37/37
+PASS B04 视图切换真实改变相机位置/投影 :: site_plan→street Δ264.3 m
+PASS B05 施工阶段随帧推进，可见构件数单调增加 :: P0:23 → P1:26 → P2:69 → P3:241 → P4:482 → P5:494
+PASS B06 吊装构件世界坐标随帧真实位移（非相机冒充） :: BLD-MAIN-F1-COL-1A Δ18.54 m [-52,0.4,0]→[-38,2.31,-12]
+PASS B07 塔吊臂真实旋转（rotation_y 变化） :: CRANE-1 Δrot_y 1.571 rad
+PASS B08 相机随帧真实移动（独立于物体运动） :: Δcam 74.7 m
+PASS B09 布局 A/B/C 切换改变真实建筑坐标与 hash :: e92ecf33 / 18a43f4d / 6c21fcfb
+PASS B10 街区分布 A/B/C 切换改变真实体量坐标 :: 3 种街区分布真实不同
+PASS B11 临时设施按阶段出现，永久构件不早于依赖阶段 :: CRANE-1 P2 阶段前隐藏/阶段后显示
+PASS B12 全帧扫描：吊装对象与塔吊持续产生真实位移 :: 3/3 对象真实运动
+PASS B13 切换回基线后模型身份确定（同参同 hash） :: e92ecf33
+PASS B14 物体运动/相机运动分别声明且均为 true :: object_motion=true camera_motion=true, grade unchanged
+PASS B15 场地边界为轮廓，道路/广场/绿地不被台地遮挡 :: 轮廓 LineSegments；overlay Δy 0.18 m
+PASS B16 塔吊臂为可见子构件且随父节点真实扫过 :: CRANE-1 吊臂端点 Δ16.97 m
+PASS B17 FIX-03 浏览器逐层施工：柱→主梁→次梁→板，跨层不倒置 :: BLD-MAIN F1: 柱→梁→板→F2柱 顺序成立
+PASS B18 FIX-03 时间轴前进/回退确定性重建 :: 96/239 双向重放一致
+PASS B19 FIX-04 坡道为真实倾斜三角网格 :: BufferGeometry 4v/2t 高差 600mm 坡比 1:12.0
+PASS B20 FIX-05 InstancedMesh 真实分组与实例ID映射 :: 3 组 / 12 实例，ID 全映射
+PASS B21 FIX-05 三档 LOD 切换不跳位、身份不变 :: 可见对象 494→417→0；draw calls 555→422→5
+PASS B22 FIX-06 相机四关键帧完整且插值连续 :: 4 帧有效；f159→161 Δ1.86 m
+PASS B23 FIX-05 性能实测：12/100/500 Mesh vs InstancedMesh :: 12/mesh:12dc/0.283ms 12/instanced:1dc/0.242ms 100/mesh:100dc/0.492ms 100/instanced:1dc/0.242ms 500/mesh:500dc/1.825ms 500/instanced:1dc/0.258ms
+SUMMARY {"total":23,"passed":23,"failed":0,"ok":true}
+--- CAPTURE KEYFRAMES/VIEWS (8+6) ---
+captured f000_site_preparation layout=A phase=0
+captured f036_excavation layout=A phase=1
+captured f070_foundation layout=A phase=2
+captured f120_superstructure layout=A phase=3
+captured f190_envelope layout=A phase=4
+captured f210_layout_b_fitout layout=B phase=5
+captured f230_layout_c layout=C phase=5
+captured f239_layout_c_complete layout=C phase=5
+captured view site_plan @0
+captured view axon @120
+captured view section @120
+captured view bird @120
+captured view street @210
+captured view overview @239
+SUMMARY captured 8 keyframes + 6 views
+--- CAPTURE 240 FRAMES ---
+captured frame 0
+captured frame 40
+captured frame 80
+captured frame 120
+captured frame 160
+captured frame 200
+SUMMARY captured 240 frames
+--- VIDEO (未重编码：几何与渲染内容未变) ---
+7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71 *renders/stage19_site_construction_urban_8s.mp4
+codec_name=h264
+width=1280
+height=720
+r_frame_rate=30/1
+nb_frames=240
+--- RENDER MANIFEST ---
+MANIFEST keyframes=8 views=6 video=1078466B model=e92ecf33/506/320 ok=true
+--- MANIFEST NEGATIVE (5) ---
+PASS M1-NULL-MODEL model 整体置空 :: exit=1 关键帧清单缺少 model 元数据
+PASS M2-ZERO-COUNTS components/relations 置 0 :: exit=1 model.components 非法：0 | model.relations 非法：0
+PASS M3-HASH-MISMATCH hash 与 model_checks 不一致 :: exit=1 model.hash 00000000 ≠ model_checks e92ecf33
+PASS M4-COUNT-MISMATCH 构件数与 model_checks 不一致 :: exit=1 model.components 505 ≠ model_checks 506
+PASS M0-POSITIVE 真实清单应通过 :: exit=0
+SUMMARY manifest negative all detected
+--- ARTIFACT SHAS ---
+59936f7d428e21b6c33ff0972794e9fc4a5f1312e871d315eb3dfc1cd3c7821c *renders/keyframes/f000_site_preparation.png
+54a5208ab91c23547923ac1faa980cd8efb31bfb07b63a01af229a0e1be65b90 *renders/keyframes/f036_excavation.png
+96ea53784222b7dc4860664cfbf6a2ac505e1edbf90b2df7af65a13b7b161548 *renders/keyframes/f070_foundation.png
+f1a610bd8cdd8ff53c04271a1170b0476c62b8e2283c2097c57273cd327eac05 *renders/keyframes/f120_superstructure.png
+d3cda1f2ee27801ecb92359aa3ee350ca40c1cac4b3c5f579c5b04fdae8b52b1 *renders/keyframes/f190_envelope.png
+d5a982b2546d01388b24fb8a092bde77fa6e35b0676eda5e378b0feceace6a74 *renders/keyframes/f210_layout_b_fitout.png
+86b72a79475f26a98a8353bf3fe42a043cddd04ed7f569fde33b46dd0399cf90 *renders/keyframes/f230_layout_c.png
+7a21bd9fe11b490186ecec8d6ed1e565e3b3a5dfa35e28c6b8fe7cb8c57ea3ab *renders/keyframes/f239_layout_c_complete.png
+7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71 *renders/stage19_site_construction_urban_8s.mp4
+--- END ---
+2026-12-16 00:49:00    

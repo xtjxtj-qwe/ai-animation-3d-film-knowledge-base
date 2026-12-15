@@ -36,6 +36,38 @@
     return (x > TOL && y > TOL) ? x * y : 0;
   }
 
+  /* FIX-08：full hash 的单一真值函数。build 与负向测试共用，避免"测试复刻算法"的假证据。
+   * units.stableStringify 对对象键排序 → 字段书写顺序不影响结果；数组顺序参与哈希。 */
+  function fullHashPayload(m) {
+    const P = m.params || {};
+    const p4 = m.params04 || {};
+    const urbanCfg = p4.urban || {};
+    const constr = p4.construction || {};
+    const c = m.construction || {};
+    return {
+      schema: 'stage19-full-v2',
+      geometry: m.components.map(x => ({ i: x.id, t: x.type, b: x.bbox, s: x.size })),
+      layout_identity: { key: m.layoutKey, layout: m.layout },
+      distribution_identity: { key: m.distribKey, distribution: urbanCfg.distributions[m.distribKey] || null },
+      construction: {
+        phases: constr.phases,
+        sequence: constr.sequence,
+        phase_frames: constr.phase_frames,
+        tempIds: c.tempIds,
+        componentPhase: c.componentPhase,
+        p3_steps: c.p3_steps,
+        componentInstallStep: c.componentInstallStep
+      },
+      kinematics: m.kinematics,
+      cameras: { path: P.cameras && P.cameras.path },
+      timeline: { frames: P.timeline && P.timeline.frames, layout_switch: P.timeline && P.timeline.layout_switch }
+    };
+  }
+  function hashFullOf(m) { return units.hashOf(fullHashPayload(m)); }
+  function hashGeometryOf(m) {
+    return units.hashOf(m.components.map(x => ({ i: x.id, t: x.type, b: x.bbox, s: x.size })));
+  }
+
   const csOf = deg => Math.round(Math.cos((deg || 0) * Math.PI / 180));
   const snOf = deg => Math.round(Math.sin((deg || 0) * Math.PI / 180));
 
@@ -561,28 +593,24 @@
       bbox.min[i] = Math.min(bbox.min[i], c.bbox.min[i]);
       bbox.max[i] = Math.max(bbox.max[i], c.bbox.max[i]);
     }
-    const geometryPayload = comps.map(c => ({ i: c.id, t: c.type, b: c.bbox, s: c.size }));
-    const hash = units.hashOf(geometryPayload);
-    const hash_full = units.hashOf({
-      geometry: geometryPayload, layout: layoutKey, distribution: distribKey,
-      construction: { phases: constr.phases, sequence: constr.sequence, tempIds: construction.tempIds },
-      kinematics
-    });
-
-    return {
+    /* FIX-08：geometry hash 只绑定构件身份与几何；full hash 由单一真值函数生成。 */
+    const model = {
       meta: P.meta, params: P, params04: { site, buildings: bldCfg, urban: urbanCfg, construction: constr, timeline: P.timeline, cameras: P.cameras },
       layoutKey, distribKey, layout, buildingSpecs,
       grid: { width_mm: boundary.x1 - boundary.x0, depth_mm: boundary.y1 - boundary.y0, datum_level_mm: datum },
       components: comps, byId, relations: cleanRelations, counts, relationsByKind,
-      bbox, hash, hash_full, spaces, construction, kinematics,
+      bbox, spaces, construction, kinematics,
       controls: { control_line: ctl, boundary, layoutKey, distribKey },
       componentsByType(t) { return comps.filter(c => c.type === t); },
       relationsOf(kind) { return cleanRelations.filter(r => r.kind === kind); },
       phaseOf(id) { return construction.componentPhase[id] == null ? null : construction.componentPhase[id]; }
     };
+    model.hash = hashGeometryOf(model);
+    model.hash_full = hashFullOf(model);
+    return model;
   }
 
-  const api = { build, mk, TOL };
+  const api = { build, mk, TOL, hashFullOf, hashGeometryOf, fullHashPayload };
   ARCHKB.model04 = api;
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);

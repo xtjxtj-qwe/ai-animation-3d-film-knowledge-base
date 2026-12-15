@@ -2,8 +2,9 @@
 
 > 分支：`learning/architecture-foundation-04`　基线：`f6439506fd79092f9ef8a873c89a5ae183c119fd`（Stage 18 文档口径修正提交）
 > 覆盖课程：**ARCH-13 场地与建筑群 / ARCH-14 施工过程 / ARCH-15 街区尺度 / ARCH-16 程序化生成与镜头**
-> 模型：**506 构件 / 320 关系 / hash `e92ecf33` / hash_full `c6b77f95`**（FIX 轮次把 P3 逐层步骤纳入全量哈希）
-> 验证：结构检查 **37/37**（SP 9 / CS 10 / UB 8 / PG 10）、Node **37/37**（含 26 项负向）、FIX 专项 **22/22**（20 项负向 + 2 项正向）、浏览器 **23/23**（B01–B23）、渲染清单负向 **5/5**
+> 模型：**506 构件 / 320 关系 / hash `e92ecf33` / hash_full `915f7ac2`**（FIX 轮次把 P3 逐层步骤纳入全量哈希）
+> 验证：结构检查 **37/37**（SP 9 / CS 10 / UB 8 / PG 10）、Node **37/37**（含 26 项负向）、FIX 专项 **22/22**（20 项负向 + 2 项正向）、hash 专项 **5/5**、浏览器 **23/23**（B01–B23）、渲染清单负向 **5/5**
+> 唯一最终运行证据：`logs/final_run_STAGE19-FINAL-FIX.log`；日志口径与历史日志标注见 `logs/README.md`
 > 样片：`renders/stage19_site_construction_urban_8s.mp4`，240 帧 @30fps = **8.0 s**，1,078,466 B，sha256 `7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71`
 > FIX 轮次：整栋 90° 旋转、吊装安装中心、逐层施工、真实坡面、GPU Instancing/LOD/性能实测、相机 f160 关键帧，全部重验并重渲；分支 HEAD 见 `STAGE19_REPORT.md`。
 
@@ -29,6 +30,7 @@ ArchitectureFoundation04/
 ├── tests/
 │   ├── run_node_tests.js           # 37 项（11 正向 + 26 负向）
 │   ├── run_fix_tests.js            # 22 项 FIX 专项（20 负向 + 2 正向）
+│   ├── run_hash_tests.js           # 5 项 hash 专项（4 篡改负向 + 确定性）
 │   ├── run_browser_qa.mjs          # B01–B23
 │   ├── capture_scene.mjs           # 关键帧 / 240 帧 / 6 视图
 │   ├── encode_video.mjs            # ffmpeg + ffprobe + SHA256
@@ -48,10 +50,11 @@ ArchitectureFoundation04/
 ```bash
 node experiments/ArchitectureFoundation04/tests/run_node_tests.js
 node experiments/ArchitectureFoundation04/tests/run_fix_tests.js
+node experiments/ArchitectureFoundation04/tests/run_hash_tests.js
 node experiments/ArchitectureFoundation04/tests/run_browser_qa.mjs
 node experiments/ArchitectureFoundation04/tests/capture_scene.mjs
 node experiments/ArchitectureFoundation04/tests/capture_scene.mjs --frames
-node experiments/ArchitectureFoundation04/tests/encode_video.mjs
+# encode_video.mjs 仅在几何/渲染内容变化时重编码；FINAL-FIX 保留原视频并验证 SHA 绑定
 node experiments/ArchitectureFoundation04/tests/write_render_manifest.mjs
 node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 ```
@@ -79,6 +82,7 @@ node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 - **安装中心从 bbox 推导**：路径点语义是构件中心，不是底面标高（CS5/CS9）。
 - **P3 逐层施工**：步骤由依赖生成，可双向确定性重放（CS10/B17/B18）。
 - **实例化只负责绘制**：结构验证仍以业务模型为准；LOD 切换不改身份与世界坐标（B20/B21）。
+- **性能基线（唯一数据源 `validation/performance_results.json`，B23 重跑，每组 12 次）**：HeadlessChrome/158 同一设备/渲染器/几何材质。12/100/500 实例 Mesh avg 0.350/0.525/1.942 ms、draw calls 12/100/500；InstancedMesh avg 0.275/0.275/0.267 ms、draw calls 全为 1；p50 0.1/0.3/1.7→0.0/0.0/0.0 ms，p95 3.3/2.9/4.6→2.9/3.2/3.0 ms；geometries 421、textures 0、`gpu_memory_bytes=null`（WebGL2 不可测，未估算）。
 
 ## 4.5 视觉修复记录
 

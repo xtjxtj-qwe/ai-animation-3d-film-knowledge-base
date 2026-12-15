@@ -165,6 +165,8 @@
 >
 > **STAGE19-FIX 复核（2026-12-16）**：定点修复整栋 90° 旋转、吊装安装中心、P3 逐层施工、真实坡面几何、InstancedMesh/LOD/性能实测与相机 f160 关键帧；重验 37 项结构检查 / 37 项 Node / 22 项 FIX 专项 / 23 项浏览器 QA，重渲 8 s 样片并绑定最终哈希 `e92ecf33`。这些修正仍停留在几何、工序与渲染表达层：内核仍为 AABB，无 CSG/OBB/SAT；GPU 显存指标不可测；实例化基线只覆盖 12/100/500，不构成城市级性能承诺；1:12 坡比仍是教学假设而非规范符合性。**GAP-114～122 九项全部继续 OPEN**，真实性等级保持 `STRUCTURE_VALIDATED`，ARCH-17/18/19 未启动。
 
+> **STAGE19-FINAL-FIX 复核（2026-12-16）**：只做数据一致性和文档收尾。full hash 升级为 `stage19-full-v2`（`915f7ac2`），覆盖布局/分布身份、12 类施工与时间轴字段，4 类篡改负向可检出；性能数据以重跑的 `validation/performance_results.json` 为唯一原始源；历史日志（`browser_qa.final*.log` 等，只到 B14）明确保留但不作最终证据。重验 37/37 结构、37/37 Node、22/22 FIX、5/5 hash、23/23 浏览器、5/5 清单负向；关键帧与视频 SHA256 逐位不变，渲染清单一键绑定新 full hash。本轮未新增工程物理、材料或规范验证证据，**GAP-114～122 九项全部继续 OPEN**；真实性等级保持 GEOMETRY / STRUCTURE / KINEMATICS_VALIDATED，不升 PHYSICS/ENGINEERING_VALIDATED；ARCH-17/18/19 未启动。
+
 ## 优先级说明
 
 - P0：阻断「专业级」判定（GAP-009、GAP-045）。

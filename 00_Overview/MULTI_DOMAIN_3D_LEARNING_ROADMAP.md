@@ -309,7 +309,7 @@
 | CITY | 11 | 0 | 0 | 11 |
 | ACT | 10 | 0 | 0 | 10 |
 
-建筑域证据索引：`experiments/ArchitectureFoundation01/`（ARCH-01~04，Stage 16，含图纸与渲染）、`experiments/ArchitectureFoundation02/`（ARCH-05~09，Stage 17，**1348 构件 / 1952 关系 / hash `7621a315` / 27 项检查 / 57 项 Node / 六体系样本 / 6 s 样片 / 楼梯三视对比图**）、`experiments/ArchitectureFoundation03/`（ARCH-10~12，Stage 18，**STAGE18-FIX 后：1731 构件 / 2092 关系 / 几何 hash `3ddaa824` / 26 项检查 / 50 项 Node / 20 项浏览器 / 8 s 样片 / 平面·立面·剖面·三维与材料分层视图**）、`experiments/ArchitectureFoundation04/`（ARCH-13~16，Stage 19 开发完成/待审核，**506 构件 / 320 关系 / hash `e92ecf33` / 32 项检查 / 36 项 Node / 16 项浏览器 / 8 s 样片 / 8 关键帧 + 6 视图**），知识文档见各自目录 `knowledge/`。
+建筑域证据索引：`experiments/ArchitectureFoundation01/`（ARCH-01~04，Stage 16，含图纸与渲染）、`experiments/ArchitectureFoundation02/`（ARCH-05~09，Stage 17，**1348 构件 / 1952 关系 / hash `7621a315` / 27 项检查 / 57 项 Node / 六体系样本 / 6 s 样片 / 楼梯三视对比图**）、`experiments/ArchitectureFoundation03/`（ARCH-10~12，Stage 18，**STAGE18-FIX 后：1731 构件 / 2092 关系 / 几何 hash `3ddaa824` / 26 项检查 / 50 项 Node / 20 项浏览器 / 8 s 样片 / 平面·立面·剖面·三维与材料分层视图**）、`experiments/ArchitectureFoundation04/`（ARCH-13~16，Stage 19 开发完成/待审核，**506 构件 / 320 关系 / geometry hash `e92ecf33` / full hash `915f7ac2`（stage19-full-v2，覆盖 12 类字段）/ 37 项结构检查 / 37 项 Node / 22 项 FIX 专项 / 5 项 hash 专项 / 23 项浏览器 / 8 s 样片 / 8 关键帧 + 6 视图**；性能基线以 `validation/performance_results.json` 为唯一原始数据：12/100/500 实例 Mesh avg 0.350/0.525/1.942 ms、InstancedMesh 0.275/0.275/0.267 ms，draw calls 12/100/500 → 1/1/1，GPU 显存不可测记 null），知识文档见各自目录 `knowledge/`。
 
 ---
 

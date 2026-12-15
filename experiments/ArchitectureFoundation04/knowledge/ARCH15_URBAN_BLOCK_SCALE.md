@@ -93,10 +93,15 @@ by = blk.y0 + (blk.depth  - d) * v
 
 同一设备、同一渲染器、同一几何与材质，12 次重复渲染取平均：
 
-| 实例数 | 普通 Mesh draw calls | InstancedMesh draw calls | Mesh 平均帧耗时 | Instanced 平均帧耗时 |
-|--------|----------------------|--------------------------|------------------|----------------------|
-| 12 | 12 | 1 | 0.325 ms | 0.275 ms |
-| 100 | 100 | 1 | 0.542 ms | 0.225 ms |
-| 500 | 500 | 1 | 2.083 ms | 0.250 ms |
+唯一原始数据：`experiments/ArchitectureFoundation04/validation/performance_results.json`（浏览器 QA B23 重跑生成）。测试环境 userAgent：`Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36`。
 
-实时数据见 `validation/performance_results.json`（含 userAgent、p50/p95、几何与纹理计数）。WebGL2 无可靠显存读取 API，`gpu_memory_bytes` 明确记为 `null` 并附“不可测”说明，不编造 GPU 显存数值。
+| 实例数 | 模式 | reps | avg_frame_ms | p50_ms | p95_ms | draw_calls | geometries | textures | gpu_memory_bytes |
+|--------|------|------|--------------|--------|--------|------------|------------|----------|------------------|
+| 12 | Mesh | 12 | 0.350 | 0.1 | 3.3 | 12 | 421 | 0 | null |
+| 12 | InstancedMesh | 12 | 0.275 | 0.0 | 2.9 | 1 | 421 | 0 | null |
+| 100 | Mesh | 12 | 0.525 | 0.3 | 2.9 | 100 | 421 | 0 | null |
+| 100 | InstancedMesh | 12 | 0.275 | 0.0 | 3.2 | 1 | 421 | 0 | null |
+| 500 | Mesh | 12 | 1.942 | 1.7 | 4.6 | 500 | 421 | 0 | null |
+| 500 | InstancedMesh | 12 | 0.267 | 0.0 | 3.0 | 1 | 421 | 0 | null |
+
+每组保留 `userAgent`、`gpu_memory_note`；WebGL2 无可靠显存读取 API，`gpu_memory_bytes` 明确为 `null` 并附“不可测”，不编造 GPU 显存数值。

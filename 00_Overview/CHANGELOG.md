@@ -17,6 +17,21 @@
 
 ---
 
+## 2026-12-16（STAGE19-FINAL-FIX · 全量哈希完整性、性能数据一致性与归档准备）
+- 变更类型：修改（只处理数据一致性与文档收尾；不改几何/施工/Instancing/LOD/相机实现；不动 `main` 与 Stage16～18；不关闭 GAP；不启动 Stage20）
+- 涉及条目：`experiments/ArchitectureFoundation04/src/core/model.js`、`tests/run_hash_tests.js`、Stage19 报告/README/ARCH15/ARCH16、`INDEX.md` §40、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`、本日志
+- 知识来源：Stage19 最终统一模型、FIX-08 哈希专项 5 项、重跑浏览器 QA B23 性能原始 JSON、同源最终运行日志
+- 变更内容：
+  - FIX-08：`full hash` 升级为 `stage19-full-v2`，单一真值函数 `hashFullOf()` 覆盖 12 类字段（geometry、布局/分布身份、phases、sequence、phase_frames、tempIds、componentPhase、p3_steps、componentInstallStep、kinematics、cameras.path、timeline.frames/layout_switch）；`stableStringify` 键排序保证确定性；geometry hash 仍只绑构件身份与几何。新增 `tests/run_hash_tests.js` 5/5（步骤顺序/install_step/帧区间/相机关键帧篡改均被 full hash 捕获，geometry hash 不受非几何篡改影响）。
+  - FIX-09：重跑 B23 生成权威 `validation/performance_results.json`，12/100/500 实例各 12 次；avg Mesh 0.350/0.525/1.942 ms → Instanced 0.275/0.275/0.267 ms，draw calls 12/100/500 → 1/1/1；p50/p95、userAgent、geometries 421、textures 0、gpu_memory_bytes=null 全部以原始 JSON 为准，报告/ARCH15/ARCH16/README/INDEX/ROADMAP 同步同一组数值。
+  - FIX-10：明确历史日志（只到 B14）与最终完整日志的口径分界；重跑 Node/FIX/hash/Browser/清单负向；重生成绑定新 full hash 的清单产物。
+- 验证方式：模型确定性复算、哈希篡改负向、浏览器实测、渲染清单正/负向、同源最终运行日志
+- 适用技术版本：Three.js InstancedMesh / WebGL2（HeadlessChrome/158）；Blender 4.x 基线未变
+- 实际项目验证：是（`experiments/ArchitectureFoundation04/`）
+- 状态：开发完成 / 待正式审核；真实性等级 GEOMETRY/STRUCTURE/KINEMATICS_VALIDATED，不升 PHYSICS/ENGINEERING；GAP-114～122 全 OPEN
+
+---
+
 ## 2026-12-16（STAGE19-FIX · 定点修正与全量重验）
 - 变更类型：修改（STAGE19-FIX：修正几何/施工/坡道/实例化真实缺陷，不改 `main`、不改 Stage16～18、不关闭 GAP、不启动 ARCH-17～19）
 - 涉及条目：ARCH-13/14/15/16 知识文档、跨模块复用说明、Stage19 README/报告、`INDEX.md` §40、`GAPS.md` STAGE19-FIX 复核说明；不改 V1.1 的 30 条知识条目状态

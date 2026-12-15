@@ -2,7 +2,8 @@
 
 - **分支**：`learning/architecture-foundation-04`
 - **基线**：`f6439506fd79092f9ef8a873c89a5ae183c119fd`（Stage 18 文档口径修正提交）
-- **本轮性质**：STAGE19-FIX 定点修正 + 全量重验 + 重渲；不推倒重做，不启动 Stage20 / ARCH-17～19
+- **本轮性质**：STAGE19-FINAL-FIX 数据一致性与文档收尾（承接 STAGE19-FIX 的几何/施工/实例化修正）；不改已通过实现，不启动 Stage20 / ARCH-17～19
+- **实际起始 HEAD**：`8cc7336ec9864eb2c3f0cfeabeeeba9aec98d6ef`（任务书所列 `42f139f` 为更早基线，上一轮 FIX 已推进）
 - **状态**：开发完成 / 待正式审核；不提前归档
 - **日期**：2026-12-16
 
@@ -18,7 +19,10 @@
 | 04 | `SITE-RAMP` 是水平 AABB，SP6 只查数值坡比 | 数据几何与视觉几何脱节 | `attrs.surface` 4 顶点/2 三角形倾斜网格；渲染用 `BufferGeometry` | SP6、FX04-N1~N5、B19 |
 | 05 | ARCH-16 只做模块复用 + box-only LOD，无 GPU Instancing | 渲染层未实现实例化与性能基线 | 3 组 `InstancedMesh` + instanceId 映射；near/mid/far 三档；12/100/500 浏览器实测 | B20/B21/B23、`performance_results.json` |
 | 06 | f160 只有 `dir`，被相机路径过滤器忽略 | 关键帧字段不完整，插值缺中间锚点 | 补完整 `pos`/`target`，四帧有效 | PG9、B22 |
-| 07 | 旧日志/视频来自旧源码，不能证明最终模型 | 证据链未与最终哈希绑定 | 全部测试重跑、240 帧重渲、视频重算 SHA、清单绑定模型哈希 | `logs/final_run_STAGE19-FIX.log`、`validation/` |
+| 07 | 旧日志/视频来自旧源码，不能证明最终模型 | 证据链未与最终哈希绑定 | 全部测试重跑、240 帧重渲、视频重算 SHA、清单绑定模型哈希 | `logs/final_run_STAGE19-FINAL-FIX.log`、`validation/` |
+| 08 | 全量 hash 未覆盖 P3 步骤/安装映射/相机 | 非几何篡改无法被身份发现 | `stage19-full-v2` 单一真值函数覆盖 12 类字段 + 5 项篡改负向 | `validation/hash_test_results.json`、H01–H05 |
+| 09 | 报告性能数值与原始 JSON 不一致 | 手工复制旧值 | 重跑 B23，7 份文档逐字段抄录同一 JSON | `validation/performance_results.json` |
+| 10 | 历史日志被误读为最终 23/23 | 命名含 `final` 但只到 B14 | `logs/README.md` 标注口径；仅新同源日志为最终证据 | `logs/README.md`、`logs/final_run_STAGE19-FINAL-FIX.log` |
 
 修正前源码备份：`validation/_baseline_fix/model.js.before`、`checks.js.before`、`demo.js.before`、`demo_scene.js.before`。
 
@@ -27,10 +31,11 @@
 | 项 | 结果 |
 |----|------|
 | 构件 / 关系 | **506 / 320** |
-| 几何 hash / 全量 hash | **`e92ecf33` / `c6b77f95`** |
+| 几何 hash / 全量 hash | **`e92ecf33` / `915f7ac2`** |
 | 结构检查 | **37/37**（SP 9/9、CS 10/10、UB 8/8、PG 10/10） |
 | Node 测试 | **37/37**（11 正向 + 26 负向，含新增轴网变体 S11） |
 | FIX 专项 | **22/22**（20 项负向 + 2 项正向） |
+| hash 专项（FIX-08） | **5/5**（4 项篡改负向 + 1 项确定性/几何敏感性） |
 | 浏览器 QA | **23/23**（B01–B23，原 B01–B16 全部保留并新增 7 项） |
 | 渲染清单负向 | **5/5**（4 类篡改全部检出，真实清单通过） |
 | 关键帧 / 视图 | 8 张关键帧 + 6 张观察视图 |
@@ -104,13 +109,18 @@ B21 实测切换前后构件世界坐标完全一致、业务哈希不变；默�
 
 ### 性能（同一设备/渲染器/几何材质，12 次重复实测）
 
-| 实例数 | Mesh draw calls | Instanced draw calls | Mesh 均值 | Instanced 均值 |
-|--------|-----------------|----------------------|-----------|----------------|
-| 12 | 12 | 1 | 0.325 ms | 0.275 ms |
-| 100 | 100 | 1 | 0.542 ms | 0.225 ms |
-| 500 | 500 | 1 | 2.083 ms | 0.250 ms |
+权威原始数据：`validation/performance_results.json`（由 2026-12-16 重跑的浏览器 QA B23 生成；本节数值逐字段抄录，非手工估算）。测试环境 userAgent：`Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/158.0.0.0 Safari/537.36`。
 
-原始 p50/p95、userAgent、几何与纹理计数见 `validation/performance_results.json`。WebGL2 无可靠显存读取 API，`gpu_memory_bytes=null`，明确记“不可测”，未编造 GPU 显存数值。
+| 实例数 | 模式 | reps | avg_frame_ms | p50_ms | p95_ms | draw_calls | geometries | textures | gpu_memory_bytes |
+|--------|------|------|--------------|--------|--------|------------|------------|----------|------------------|
+| 12 | Mesh | 12 | 0.350 | 0.1 | 3.3 | 12 | 421 | 0 | null |
+| 12 | InstancedMesh | 12 | 0.275 | 0.0 | 2.9 | 1 | 421 | 0 | null |
+| 100 | Mesh | 12 | 0.525 | 0.3 | 2.9 | 100 | 421 | 0 | null |
+| 100 | InstancedMesh | 12 | 0.275 | 0.0 | 3.2 | 1 | 421 | 0 | null |
+| 500 | Mesh | 12 | 1.942 | 1.7 | 4.6 | 500 | 421 | 0 | null |
+| 500 | InstancedMesh | 12 | 0.267 | 0.0 | 3.0 | 1 | 421 | 0 | null |
+
+WebGL2 无可靠显存读取 API，`gpu_memory_bytes=null` 并附 `gpu_memory_note`“不可测”，未编造 GPU 显存数值。所有组的 `environment` 字段与上方 userAgent 一致。
 
 ## 8. FIX-06：相机四关键帧
 
@@ -125,7 +135,7 @@ B08 实测 f0→f160 相机位移 74.7 m；B22 实测四帧有效、帧间均有
 
 ## 9. 全量验证与渲染产物
 
-最终运行日志：`logs/final_run_STAGE19-FIX.log`（136 行，含 Node / FIX / B01–B23 / 关键帧 / 240 帧 / 编码 / 清单 / 负向 / 视频 SHA；同一源码版本一次跑完，无拼接旧日志）。
+最终运行日志：`logs/final_run_STAGE19-FINAL-FIX.log`（154 行，含模型身份 / Node 37 / FIX 22 / hash 5 / B01–B23 / 关键帧 8 + 视图 6 / 240 帧 / 视频 SHA 验证 / 清单正向 + 负向 5；同一源码版本一次跑完，无拼接旧日志）。`logs/README.md` 明确标注：`browser_qa.final*.log` 等只到 B14 的早期记录为历史日志，不得作为最终 23/23 证据；上一轮 `final_run_STAGE19-FIX.log` 已被本轮同源日志取代。本轮视频几何与渲染内容未变，未重编码；关键帧 8 张与视频 SHA256 在重生成清单前后逐位一致，清单 `model.hash_full` 已更新为 `915f7ac2`。
 
 | 产物 | 路径 |
 |------|------|
@@ -166,10 +176,11 @@ GAP-114～122 **全部保持 OPEN**；ARCH-17 地基基础、ARCH-18 地下防�
 ```bash
 node experiments/ArchitectureFoundation04/tests/run_node_tests.js
 node experiments/ArchitectureFoundation04/tests/run_fix_tests.js
+node experiments/ArchitectureFoundation04/tests/run_hash_tests.js
 node experiments/ArchitectureFoundation04/tests/run_browser_qa.mjs
 node experiments/ArchitectureFoundation04/tests/capture_scene.mjs
 node experiments/ArchitectureFoundation04/tests/capture_scene.mjs --frames
-node experiments/ArchitectureFoundation04/tests/encode_video.mjs
+# encode_video.mjs：仅当几何/渲染内容变化时才重编码；FINAL-FIX 轮次保留原视频并验证 SHA 绑定
 node experiments/ArchitectureFoundation04/tests/write_render_manifest.mjs
 node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 ```
@@ -182,6 +193,13 @@ node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 
 ## 14. SHA 回填
 
-- STAGE19-FIX 修正提交：`810faa208bb386a79c6b5e0edb8d62a2f677bba8`（46 文件，3324 行新增 / 355 行删除）。
-- SHA 回填提交：本分支 HEAD（以 `git rev-parse HEAD` 为准；该提交只回填 SHA 与校验时间戳，不改模型、测试与渲染产物）。
+**STAGE19-FIX（上一轮）**
+
+- 修正提交：`810faa208bb386a79c6b5e0edb8d62a2f677bba8`（46 文件，3324 行新增 / 355 行删除）。
+- SHA 回填提交：`8cc7336ec9864eb2c3f0cfeabeeeba9aec98d6ef`（只回填 SHA 与校验时间戳，不改模型、测试与渲染产物）。
+
+**STAGE19-FINAL-FIX（本轮）**
+
+- 修正提交：待回填。
+- SHA 回填提交 / 分支 HEAD：待回填。
 - 分支 HEAD 完整值同时记录在交付回复中。
