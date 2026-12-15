@@ -17,6 +17,27 @@
 
 ---
 
+## 2026-12-15（第十六阶段 · 跨领域三维基础体系规划 + 建筑基础 ARCH-01~04）
+- 变更类型：新增（不改 main、不改 Stage 13/14/15 归档成果；所有内容留在 `learning/architecture-foundation-01`）
+- 涉及条目：`OVERVIEW-MULTI-DOMAIN-ROADMAP`、`OVERVIEW-CROSS-DOMAIN-FOUNDATION`、`OVERVIEW-DOMAIN-FOUNDATION-ACCEPTANCE`、实验资产 `ARCH-FOUNDATION-001`（ARCH-01~04）
+- 知识来源：本阶段实测（Node 22 项 / 浏览器 10 项 / 图纸 E1-E6 / 渲染 ffprobe）；建筑构造与制图常识（未引用规范条文，尺寸标注为教学量级）
+- 变更内容：
+  - **路线总规划**：`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 建立六域体系（机械回顾 + 建筑 16 / 桥梁 14 / 地形 13 / 城市 11 / 人物车辆 10 个实质模块），明确"先横向铺满基础、再统一进阶"、依赖与并行规则、阶段拆分（Stage 16~31）与进阶门槛；机械已归档的十五阶段不重排，仅列 5 项补课盲区。
+  - **共用技术底座**：`00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md` 给出 10 项能力及状态（7 EXECUTABLE / 3 DOC_ONLY / 0 MISSING）、Blender/Three.js/Remotion/HyperFrames 职责边界、8 项跨域接口协议、5 条复用红线（含"机械运动学模块不得当作通用物理系统"）、跨域验证诚实清单（仅机械+建筑已验证）。
+  - **统一验收标准**：`00_Overview/DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md` 九项强制检查、六级标签 VISUAL_ONLY→ENGINEERING_VALIDATED、逐级升级条件、6 条禁止升级红线（画面漂亮/测试数量/AABB 通过均不得升级）、证据包与验收记录模板。
+  - **建筑实验**：`experiments/ArchitectureFoundation01/` 完成 A01–A04。参数化生成 221 构件（FND 20 / COL 60 / BMX 48 / BMY 45 / SLB 36 / WAL 12）与 332 条支承关系，hash `a7328e8b`，bbox `(-900,-900,-1350)~(23700,16500,11400)`；轴网 x 6000/6000/5400/5400（22800）、y 6000/3600/6000（15600），层高 3900/3900/3600，总高 11400。
+  - **图纸派生与校验**：平面 F1/F2/F3、南立面、B 轴剖面共 5 张 SVG 全部由模型派生（`data-cid` 可回溯）；E1–E6 交叉校验 6/6，含"由图纸反推参数重建 221=221"的往返一致证明；SVG 两次导出逐字节一致。
+  - **四视图场景与动画**：overview/plan(切 5100)/elevation/section 四视图，拆解按类型+楼层分层错位（板 1500/层、梁 1000/层、墙 300/层+外推、基础 -2400），关系线改为接触面中心到接触面中心；5 s 样片 1280×720/24fps/120 帧（sha256 `4885fe3e…baeaf`），7 张关键帧 + contact sheet。
+  - **知识沉淀**：`knowledge/` 7 篇（A01 空间尺度、A02 图纸↔模型、A03 基础构件、A04 综合验证、术语表、常见错误 12 条、验收记录）。
+- 验证方式：来源核验 + 示例可运行 + 视觉检查 + 产物校验。Node **22/22**、浏览器 **10/10**（模型 hash/构件/关系/检查/图纸五项对齐；9 帧 Node↔浏览器逐位一致；f119=f0=`a2412d9c`）、图纸 **6/6**、模型检查 **21/21**、变体 `variant_wide`(90)/`variant_tall`(207) 均 21/21、渲染产物 4 项通过。
+- 适用技术版本：Three.js r150+（只读复用 Stage 11 `three.min.js`）、Node v22.23.2、ffmpeg 9.1、Chrome CDP（`--headless=new --enable-unsafe-swiftshader --use-angle=swiftshader`）
+- 实际项目验证：否（教学级模型；尺寸不来自规范，无外部工程校核）
+- 等级声明：ARCH-01/02 `GEOMETRY_VALIDATED`；ARCH-03/04 `STRUCTURE_VALIDATED`；**不声称** KINEMATICS/PHYSICS/ENGINEERING_VALIDATED
+- 分支：`learning/architecture-foundation-01`（基于 Stage 15 归档 `6bec435`）
+- 提交：`82f2a6bdefc6e03a4e52ca0bdc66c890463691a5`（代码 + 三份总纲）、`3972870fae48ff9dab27c674d66117ee6d73a23b`（图纸/渲染/校验产物）、文档提交见本节末尾 SHA
+
+---
+
 ## 2026-12-15（MechanicalMultiMechanismPhysics01 · STAGE15-FIX：异常时序互锁真实化 / 渲染日志补齐 / GAP 编号统一）
 - 变更类型：修正（不改 Stage 13/14 归档成果、不改 `main`、不重写 Geneva 与 Slider-Crank 运动学；所有改动留在 `experiments/MechanicalMultiMechanismPhysics01/`）
 - 涉及条目：实验资产 `MECH-MULTI-PHYS-001`；关联 `MECH-MULTI-001`（Stage13）、`MECH-PHYS-001`（Stage14）

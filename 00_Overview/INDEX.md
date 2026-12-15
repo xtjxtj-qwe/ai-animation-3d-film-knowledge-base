@@ -5,7 +5,7 @@
 - 版本：V1.1（架构审查与专业化升级）
 - 最后更新：2026-12-15
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/mechanical-multi-mechanism-physics-01`（第十五阶段：多机构协同 + 真实物理交互，已完成待审核）；第十四阶段 `learning/mechanical-physics-interaction-01`（含 D2b 补充修正）已推送；第十三阶段及更早阶段分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/architecture-foundation-01`（第十六阶段：跨领域三维基础体系规划 + 建筑基础 A01–A04，已完成待审核）；第十五阶段 `learning/mechanical-multi-mechanism-physics-01`（多机构协同 + 真实物理交互）已归档；第十四阶段 `learning/mechanical-physics-interaction-01`（含 D2b 补充修正）已推送；第十三阶段及更早阶段分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -21,6 +21,9 @@
 | [TECH_BASELINE.md](./TECH_BASELINE.md) | 工具版本范围、验证锚点、升级触发 |
 | [ALIASES.md](./ALIASES.md) / `aliases.json` | 中文自然语言 → 条目 ID |
 | [GAPS.md](./GAPS.md) / [CHANGELOG.md](./CHANGELOG.md) | 未解决缺口与变更记录 |
+| [MULTI_DOMAIN_3D_LEARNING_ROADMAP.md](./MULTI_DOMAIN_3D_LEARNING_ROADMAP.md) | **跨领域六域路线总规划**（Stage 16 起；做任何非机械领域任务前必读） |
+| [CROSS_DOMAIN_3D_FOUNDATION.md](./CROSS_DOMAIN_3D_FOUNDATION.md) | 跨领域共用技术底座（10 项能力状态、工具职责、接口协议、复用红线） |
+| [DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md](./DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md) | 领域基础模块统一验收标准（九项检查 + 六级标签 + 升级红线） |
 | [V1.1_REVIEW_REPORT.md](./V1.1_REVIEW_REPORT.md) | 本轮审查发现与修改理由（含第二轮修复） |
 | [V1.1_VALIDATION_REPORT.md](./V1.1_VALIDATION_REPORT.md) | 自动化校验结果与未完成验证（含 V1.2 14/14） |
 | [V1.2_FILE_CHANGES.md](./V1.2_FILE_CHANGES.md) | 第二轮修复文件变更清单 |
@@ -2200,3 +2203,40 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 3. 布局/映射改动后必须按 `validation/` 断言复核：送达帧、状态计数、最小间隙与空间分级均为数据派生，不得手填。
 4. GAP：**GAP-063 CLOSED**（多机构同场景已验证）；新增 **GAP-068~075**（工件槽内携带未实现、工件-机架 UNKNOWN、离散帧空间检测、互锁无传感器/故障注入、3+ 机构未验证、教学级几何、性能仅 Node、镜头可读性无观众验证）。所有 `UNKNOWN` 保持 UNKNOWN，未改 PASS。
 5. 功能提交 SHA `cc09f95a0336dba87977835c6a90c40ecfd81839`；未改 `main`、未合并、未开始第十四阶段，等待审核。
+
+## 37. 第十六阶段 · 跨领域三维基础体系规划与建筑基础学习启动（ARCH-01~04）
+
+### 37.1 正式知识条目
+- `00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`：六域路线总规划（机械回顾 + 建筑 16 + 桥梁 14 + 地形 13 + 城市 11 + 人物车辆 10 个模块）、依赖与并行规则、阶段拆分、统一进阶门槛
+- `00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md`：10 项共用能力（7 EXECUTABLE / 3 DOC_ONLY / 0 MISSING）、工具职责边界（Blender 建模 / Three.js 表达 / Remotion+HyperFrames 时间轴）、跨域接口协议、5 条复用红线、跨域验证诚实清单
+- `00_Overview/DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md`：九项强制检查、六级标签（VISUAL_ONLY→ENGINEERING_VALIDATED）、逐级升级条件、6 条禁止升级红线、证据包与验收记录模板
+- `experiments/ArchitectureFoundation01/knowledge/A01_SPACE_AND_SCALE.md`：轴网/层高/截面空间参数化、尺度量级口径（不来自规范条文）
+- `experiments/ArchitectureFoundation01/knowledge/A02_DRAWING_TO_MODEL.md`：图纸由模型派生、三视图表达边界、E1-E6 交叉校验设计
+- `experiments/ArchitectureFoundation01/knowledge/A03_BASE_MEMBERS.md`：221 构件与 332 条支承关系、竖向标高恒等式、墙贴柱外侧定位、结构/非结构区分
+- `experiments/ArchitectureFoundation01/knowledge/A04_INTEGRATED_SCENE.md`：四视图、拆解分层错位、参数变体、测试矩阵、等级判定理由
+- `experiments/ArchitectureFoundation01/knowledge/BUILDING_TERMINOLOGY.md`：建筑术语（本项目口径 + 易错点）
+- `experiments/ArchitectureFoundation01/knowledge/COMMON_ERRORS.md`：12 条真实踩坑与修法 + 下阶段预警
+- `experiments/ArchitectureFoundation01/knowledge/ACCEPTANCE_ARCH-01_03.md`：按统一模板填写的验收记录（24 项已验证 / 8 条假设 / 8 项未验证）
+- `experiments/ArchitectureFoundation01/STAGE16_REPORT.md`：阶段报告
+
+### 37.2 实验资产
+- `experiments/ArchitectureFoundation01/`：`config/{building_default,variants}.js`；`src/core/{units,grid,params,model}.js`；`src/components/members.js`；`src/validation/{geometry,checks,grading}.js`；`src/drawings/{builders,svg,drawing_checks}.js`；`src/runtime/{assembly,views}.js`；`src/scenes/building_scene.{html,js}`；`tests/` 6 个脚本；`tools/` 2 个；`drawings/` 5 张 SVG；`renders/`（7 关键帧 + 5 图纸预览 + 120 帧 + 5s MP4 + contact sheet）；`validation/` 6 份 JSON；`logs/` 5 份日志；`knowledge/` 7 篇
+- 复用（只读未改）：`experiments/Mechanical3DRenderingHyperFrames01/src/three.min.js`；CDP 捕获思路（重写）；`seekFrame` 帧驱动协议
+
+### 37.3 关键结论
+1. 默认建筑 `ARCH-FOUNDATION-A04-DEMO`：轴网 x 6000/6000/5400/5400（22800，轴 1–5）、y 6000/3600/6000（15600，轴 A–D）；层高 3900/3900/3600，总高 11400；构件 221（FND 20 / COL 60 / BMX 48 / BMY 45 / SLB 36 / WAL 12），关系 332（基础-柱 20 / 梁端-柱 186 / 板-梁 72 / 墙-柱 54），hash `a7328e8b`。
+2. 竖向恒等式 `柱顶 + 板厚 = 上层柱底`（3780+120=3900 / 11280+120=11400）；梁顶=板底，板顶=楼层标高；净高 3180/3180/2880（下限 2200）。
+3. 图纸全部由模型派生且可反推：E1 柱切 20/20、E2 外包 (-450,-450)~(23250,16050)、E3 楼层线 0/3900/7800/11400、E4 柱 15/15 基础 5/5、E5 覆盖 20/20·60/60·12/12、E6 由图纸反推参数重建 221=221。
+4. 测试：Node **22/22**、浏览器 **10/10**（hash/构件/关系/检查/图纸五项对齐；9 帧 Node↔浏览器逐位一致；f119=f0=`a2412d9c`）、图纸 **6/6**、模型检查 **21/21**、渲染产物 4 项通过；参数变体 `variant_wide`(90)/`variant_tall`(207) 均 21/21。
+5. 样片：1280×720 / 24 fps / 120 帧 / 5.000 s / h264 / 722280 B / sha256 `4885fe3e…baeaf`；图纸 SVG 两次导出逐字节一致。
+6. 等级：ARCH-01/02 `GEOMETRY_VALIDATED`，ARCH-03/04 `STRUCTURE_VALIDATED`；**不声称** KINEMATICS/PHYSICS/ENGINEERING（拆解为展示位移，无运动副与物理求解，无规范依据）。
+
+### 37.4 检索词
+跨领域三维路线 · 六域基础体系 · 建筑空间与尺度 · 轴网/层高/开间/进深 · 平面立面剖面 · 图纸可回溯 provenance · 模型往返一致 roundtrip · 框架结构基础构件 · 独立基础/梁柱板墙 · 支承关系 contact · 传力路径 · 结构/非结构构件 · 拆解 explosion 分层错位 · 正交取景 fitOrtho · 质量等级 GEOMETRY/STRUCTURE_VALIDATED · 教学剖视
+
+### 37.5 调用说明
+1. 验证：`cd experiments/ArchitectureFoundation01` → `node tests/run_node_tests.js`（22）→ `node tests/run_browser_qa.mjs`（10）→ `node tools/build_drawings.mjs`（5 SVG + E1-E6）→ `node tests/capture_scene.mjs --mode=keyframes|video` → `node tests/encode_video.mjs` → `node tests/write_render_manifest.mjs`。
+2. 改尺寸只改 `config/building_default.js`；构件位置一律派生，禁止在 `src/` 内写死坐标。改完必须重跑 Node 全量 + 图纸校验，两者会交叉暴露错误。
+3. 建筑尺寸为教学量级，不来自规范条文；引用时必须同时说明"非规范值"。门窗/楼梯/幕墙/次梁/节点构造均未建模。
+4. GAP：新增 **GAP-099~106**（教学量级尺寸、三维剖切无实体切面、柱按层分段无柱-柱关系、门窗楼梯未建、AABB 非网格级、大场景性能未验证、材质灯光仅文档、画面检查用字节代理）。建筑域仅完成 ARCH-01~04，后续 ARCH-05~16 见路线文档第 3 节。
+5. 功能提交 SHA `82f2a6bdefc6e03a4e52ca0bdc66c890463691a5`（代码 + 三份总纲）、`3972870fae48ff9dab27c674d66117ee6d73a23b`（图纸/渲染/校验产物）；基于 Stage 15 归档 `6bec435`，未改 `main`、未合并。
