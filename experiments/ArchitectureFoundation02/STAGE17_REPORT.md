@@ -5,7 +5,8 @@
 - 实验目录：`experiments/ArchitectureFoundation02/`
 - 综合项目：`Six-Storey-Structural-Systems-Demo`
 - 未触碰：`main`（`2e09056`）、Stage 13/14/15/16 归档目录
-- 状态：完成本阶段既定范围，等待审核；**未**开始 Stage 18
+- 状态：**待补充修正审核**（首轮审核提出 P0 楼梯几何、P1 渲染清单元数据、P1 核心筒楼面坐标参数化三项问题，已在本分支完成修正，见 §21）
+- **未**开始 Stage 18，**未**合并 `main`
 
 ---
 
@@ -77,7 +78,7 @@ learning/architecture-foundation-01  412e078   （Stage 16 归档，未修改）
 
 ## 5. 模型
 
-### 5.1 构件（652）
+### 5.1 构件（940）
 
 | 类型 | 数量 | ID 规则 |
 |------|------|---------|
@@ -93,14 +94,18 @@ learning/architecture-foundation-01  412e078   （Stage 16 归档，未修改）
 | wall_shear | 12 | `SW-S<n>-{1,2}` |
 | wall_core | 48 | `CORE-W-S<n>-{W,N,S-1,S-2,S-L,E-1,E-2,E-L}` |
 | stair_landing | 12 | `STAIR-<s>-{LOW,MID}` |
-| stair_step | 144 | `STAIR-<s>-{A,B}-<k>` |
+| stair_step（踏面板） | 144 | `STAIR-<s>-{A,B}-<k>` |
+| stair_riser（踢面板） | 144 | `STAIR-<s>-{A,B}-<k>-R` |
+| stair_waist（梯段板） | 144 | `STAIR-<s>-{A,B}-<k>-W` |
 | lift_shaft_wall | 36 | `LIFT-W-S<n>-*` |
 | lift_door | 12 | `LIFT-DOOR-S<n>-{1,2}` |
 | lift_car | 1 | `LIFT-CAR` |
 
-包围盒 `(-800, -800, -1500) ~ (20600, 19400, 23400)`，尺寸 21400 × 20200 × 24900 mm。模型哈希 **`49c3bd29`**。
+包围盒 `(-800, -800, -1500) ~ (20600, 19400, 23400)`，尺寸 21400 × 20200 × 24900 mm。模型哈希 **`9b9ebbf9`**（STAGE17-FIX 前为 `49c3bd29`／652 构件）。
 
-### 5.2 关系（842）
+> 楼梯不再用"一级一个从楼面堆到该级顶部的实体块"表达：每级由踏面板 280×1200×60、踢面板 30×1200×90、梯段板 250×1200×120 三个独立构件组成，构件名即几何尺寸。详见 §21.1 与 `renders/compare/stair_before_after.png`。
+
+### 5.2 关系（848）
 
 | 关系 | 数量 | 含义 |
 |------|------|------|
@@ -115,13 +120,13 @@ learning/architecture-foundation-01  412e078   （Stage 16 归档，未修改）
 | envelope_attached_to_column | 24 | 外围护挂柱（非承重） |
 | partition_under_beam | 12 | 隔墙位于梁下（非承重） |
 | stair_landing_on_wall | 12 | 平台搭筒壁 |
-| stair_flight_base / top | 12 / 6 | 梯段起终点 |
+| stair_flight_base / top | 12 / 12 | 梯段起终点（base 指向起始踢面板，top 指向末级踏面/上层平台） |
 | stair_landing_on_floor | 5 | 楼层平台由楼面支承 |
 | shaft_wall_continues | 25 | 井壁逐层连续 |
 | lift_door_in_opening | 12 | 层门在门洞内 |
 | lift_car_in_shaft | 1 | 轿厢在井道内 |
 
-体系归属：`foundation 16 / frame 325 / core 58 / envelope 24 / partition 12 / shear_wall 12 / circulation 205`。
+体系归属：`foundation 16 / frame 325 / core 58 / envelope 24 / partition 12 / shear_wall 12 / circulation 493`（circulation 含 stair_step 144 + stair_riser 144 + stair_waist 144 + landing 12 + 电梯 49）。
 
 ### 5.3 关系公式（不写死）
 
@@ -131,7 +136,7 @@ learning/architecture-foundation-01  412e078   （Stage 16 归档，未修改）
 - 柱连续：`(层数−1) × 柱数`，屋面层不再向上。
 - 墙连续：按每道墙的分段数 − 1 累加。
 
-3 层变体 → 416 关系；8 层变体 → 1126 关系，均自动推导，未出现 404/196 之类的硬编码（旧 Stage 16 公式 332 = 2×板数 已废弃）。
+3 层变体 → 419 关系；8 层变体 → 1134 关系，均自动推导，未出现 404/196 之类的硬编码（旧 Stage 16 公式 332 = 2×板数 已废弃）。
 
 ---
 
@@ -153,9 +158,9 @@ learning/architecture-foundation-01  412e078   （Stage 16 归档，未修改）
 | D2 | 墙链连续 | 剪力墙/筒壁/井壁逐层对接 |
 | D3 | 各层板数齐全 | 每层板数 = 分格扣除核心筒 |
 | D4 | 层高/净高/总高 | 与 config 推导一致 |
-| E1 | 踢面逐级 | 26 级，逐级 150 |
-| E2 | 踏步连续 | 相邻踏步间隙 0，不越出楼梯井 |
-| E3 | 平台标高与搭接 | 中平台 +1950 = 13×150；楼层平台 = 楼层标高 |
+| E1 | 踢面逐级 | 26 个高差逐个 150（A-1…A-12 顶 → 中平台顶 → B-1…B-12 顶 → 上层楼面）；每级必须有踢面板，踢面板高 + 踏面厚 = 150，顶面贴踏面底、位于踏面前缘 |
+| E2 | 踏面与梯段 | 踏面深 280、厚 60、宽 1200，不越井；逐级无缝；沿上行方向逐级升高（A 跑 +x、B 跑 −x，接反即报错）；梯段板 120 厚托住踏面底；同层楼梯构件两两无穿插 |
+| E3 | 平台标高与搭接 | 中平台顶 = +1950（13×150）、楼层平台顶 = 楼层标高、平台板厚 = 踢面高 150；四处真实面接触（A-1 踢面↔LOW、B-1 踢面↔MID、A-12 踏面↔MID、B-12 踏面↔上层 LOW） |
 | E4 | 轿厢在井内 | 四侧净距 ≥ 100，不跨层 |
 | E5 | 每层 2 扇层门 | 门底 = 楼层标高，位于门洞内 |
 | E6 | 井壁连续 | 逐层对接，过滤 `-L` 过梁段 |
@@ -213,11 +218,12 @@ learning/architecture-foundation-01  412e078   （Stage 16 归档，未修改）
 
 ### ARCH-09 楼梯与电梯井
 
-- 双跑楼梯 6 套（每层 A/B 两跑，26 级）
+- 双跑楼梯 6 套（每层 A/B 两跑，26 级 = 13 个竖向高差 × 2）
+- 每级由踏面板 / 踢面板 / 梯段板三件组成（§5.1），平台板厚 = 踢面高，平台边缘自身构成该跑第 13 级踢面
 - 电梯井 + 轿厢，层门 2 扇/层
-- 核心交通空间 = 核心筒（楼梯井 + 电梯井 + 走道板）
+- 核心交通空间 = 核心筒（楼梯井 + 电梯井 + 走道板），走道板范围由 `core.walk` 布局参数推导（§21.3）
 - 冲突检查：F1–F4
-- 负向：T29（删踏步）、T30（轿厢移出井道）被检出
+- 负向：T29（删踏面）、T30（轿厢移出井道）、T36–T43（8 项楼梯几何变异）全部被检出
 
 ---
 
@@ -229,13 +235,17 @@ learning/architecture-foundation-01  412e078   （Stage 16 归档，未修改）
 | B 结构裸露 | 外围护/隔墙隐藏，框架 + 剪力墙 + 核心筒 + 楼梯电梯可见 | B07 |
 | C 分层拆解 | 6 层沿竖向分离，按 `levelIndex × 层高 × 1.15` 位移 | B08 |
 
-时间线（180 帧 / 30 fps，`seekFrame` 纯函数）：
+时间线（180 帧 / 30 fps，`seekFrame` 纯函数，数值取自 `demo_scene.js` 的 `timeline()`）：
 
-- 0–28：A 状态，镜头环绕
-- 28–56：外围护/隔墙淡出 → B
-- 56–112：B 状态，轿厢第 48–104 帧上行 7.8 m，第 90 帧切核心筒视角
-- 112–168：C 状态分层拆解，第 138–168 帧轿厢回落
-- 168–179：A 重组收束
+| 帧段 | phase | 真实发生的位移/材质变化 |
+|------|-------|------------------------|
+| 0–22 | A | 外围护/隔墙不透明，镜头环绕 |
+| 22–42 | A→B | 外围护/隔墙透明度 1 → 0（真实透明变化），结构露出 |
+| 44–78 | B | 核心筒自发光 44–70 渐显；轿厢 48–104 帧上行 7.8 m |
+| 78–108 | B→C | 拆解量 0 → 1，各层沿 `levelIndex × 层高 × 1.15` 分离，构件组横向错开（frame/核 core ±1.35、circulation 0.7） |
+| 108–142 | C | 拆解保持，可观察竖向连续性与构件层级；f090 关键帧即此段 |
+| 138–168 | C→A2 | 轿厢回落；142–176 拆解量 1 → 0（楼层重新组合） |
+| 168–180 | A2 | 外围护淡入，回到完整建筑 |
 
 确定性：同帧两次求值位置完全一致（B09）；首帧≠拆解帧（B10）；第 60 帧介于两者之间、无跳变（B11）。
 
@@ -243,11 +253,12 @@ learning/architecture-foundation-01  412e078   （Stage 16 归档，未修改）
 
 ## 9. 测试结果
 
-### 9.1 Node（35/35）
+### 9.1 Node（45/45）
 
 - 建模与几何：T01–T23（哈希稳定、生成顺序确定、四边支承、梁端/柱链/墙链独立重算、标高协调、无穿插、楼梯电梯、体系标记、六样本自检）
-- 负向变异：T24–T33（12 项，见 §7 与下表）
-- 参数变体：T34–T35
+- 负向变异：T24–T33 + T36–T43（20 项，见 §7 与下表）
+- 参数变体：T34–T35、T45（核心筒换平面尺寸）
+- 元数据负向：T44（渲染清单模型信息）
 
 | ID | 变异 | 必须失败于 | 结果 |
 |----|------|-----------|------|
@@ -256,27 +267,38 @@ learning/architecture-foundation-01  412e078   （Stage 16 归档，未修改）
 | T26 | 主梁抬高 80 mm | B1 / C1 / C2 / A3 | ✅ 检出 |
 | T27 | 板抬高 100 mm | C2 板梁标高 | ✅ 检出 |
 | T28 | 逐条删除 196 条板边关系（每条都试） | C1 四边支承 | ✅ 196/196 检出 |
-| T29 | 删任一级踏步 | E1 / E2 | ✅ 检出 |
+| T29 | 删任一级踏面 | E1 / E2 | ✅ 检出 |
 | T30 | 轿厢移出井道 | E4 轿厢 | ✅ 检出 |
 | T31 | 隔墙标成结构墙 | G1 体系标记 | ✅ 检出 |
 | T32 | 板边关系指向错误梁 | C1 接触面 | ✅ 检出 |
 | T33 | 回退"每板两条边梁"旧实现 | C1 四边支承 | ✅ 检出（负向对照） |
+| T36 | 某级踏面抬高 30 mm | E1 逐级 150 | ✅ 检出 |
+| T37 | 某级踏面底部压低 40 mm | E2 踏面厚度 | ✅ 检出 |
+| T38 | 某级踏面做薄 20 mm | E2 踏面厚度 | ✅ 检出 |
+| T39 | 删除一块踏面 | E1 缺失踏面 | ✅ 检出 |
+| T40 | 删除一块踢面板 | E1 缺失踢面 | ✅ 检出 |
+| T41 | 第一跑镜像（上行方向接反） | E2 方向 | ✅ 检出 |
+| T42 | 某级踏面横移 40 mm（缝隙） | E2 逐级无缝 | ✅ 检出 |
+| T43 | 中间平台抬高 40 mm | E3 平台标高 | ✅ 检出 |
+| T44 | 清空 / 置 0 / 改错渲染清单模型元数据 | 渲染清单必须判失败 | ✅ 4 个坏清单全部 exit=1 |
+| T45 | 核心筒平面换成 6400–13600 / 壁 220 | 25 项必须全过且楼面范围随之变化 | ✅ 25/25，楼面分界随之改变 |
 
-T28 是本次最关键的证据：**不是数量断言**，而是把 196 条边关系逐条抽掉，每次都必须让四边支承检查报错。
+T28 与 T36–T43 是本阶段最关键的证据：都不是数量断言，而是真实几何变异——逐条抽掉 196 条边关系、逐个改动踏面标高/厚度/位置/方向/平台，每次都必须让对应检查报错。
 
 ### 9.2 浏览器（14/14）
 
 B01 加载构建 / B02 哈希一致 / B03 构件关系数量一致 / B04 板边关系 = 板数×4 / B05 浏览器内 25 项检查全过 / B06–B08 三状态 / B09–B11 帧确定性 / B12 剖切 / B13 六样本渲染 / B14 无页面异常。
 
-Node 与浏览器共用同一份 `model.js`、`checks.js`、`units.js`、`grid.js`、`slab_support.js`，哈希同为 `49c3bd29`。
+Node 与浏览器共用同一份 `model.js`、`checks.js`、`units.js`、`grid.js`、`slab_support.js`，哈希同为 `9b9ebbf9`（B02 实测一致）。
 
 ### 9.3 参数变体
 
-| 层数 | 构件 | 关系 | 哈希 | 检查 |
+| 变体 | 构件 | 关系 | 哈希 | 检查 |
 |------|------|------|------|------|
-| 3 | 334 | 416 | `ef8c6e36` | 25/25 |
-| 6（默认） | 652 | 842 | `49c3bd29` | 25/25 |
-| 8 | 864 | 1126 | `a53ee229` | 25/25 |
+| 3 层 | 478 | 419 | `eb8e27fb` | 25/25 |
+| 6 层（默认） | 940 | 848 | `9b9ebbf9` | 25/25 |
+| 8 层 | 1248 | 1134 | `f8a2d4ad` | 25/25 |
+| 核心筒换平面（6400–13600 / 壁 220） | 940 | 848 | `1b422ba8` | 25/25，楼面分界随布局改变 |
 
 ---
 
@@ -298,12 +320,13 @@ Node 与浏览器共用同一份 `model.js`、`checks.js`、`units.js`、`grid.j
 |----|----|
 | 样片 | `renders/six_storey_structural_systems_6s.mp4` |
 | 规格 | H.264 / 1280×720 / 30 fps / 180 帧 / 6.000 s |
-| 字节 | 1,143,983 |
-| SHA256 | `7dac98237e73ab3239a6c92f6e8128525de3c2eae4d9afcfad96f41e37f62e49` |
+| 字节 | 1,149,359 |
+| SHA256 | `973bad972bcabbb13f665ac5c7267efd7c61bcac62a13489a5241d16ebd54789` |
 | 关键帧 | 9 张（`renders/keyframes/`） |
 | 体系图 | 6 张（`renders/systems/`） |
+| 楼梯前后对比 | `renders/compare/stair_before_after.png`（+ 2 张 SVG，由 `tests/stair_compare.mjs` 从两版模型投影生成） |
 | 逐帧 | 180 张（`renders/frames/`，不入库，由 `--frames` 可重跑） |
-| 清单 | `validation/render_manifest.json`（`ok=true`，逐文件 SHA256 + 尺寸，与编码记录一致） |
+| 清单 | `validation/render_manifest.json`（`ok=true`，`model = 9b9ebbf9 / 940 / 848`，逐文件 SHA256 + 尺寸，与编码记录一致） |
 
 `renders/frames/` 约 23.5 MB，gitignore 处理，留痕方式：`validation/frame_manifest.json` 记录 180 帧的序号、路径、字节、SHA256；重跑 `capture_scene.mjs --frames` 可逐帧核对。
 
@@ -350,13 +373,14 @@ Node 与浏览器共用同一份 `model.js`、`checks.js`、`units.js`、`grid.j
 
 | 日志 | 内容 | 退出码 |
 |------|------|--------|
-| `logs/node_tests.log` | Node 35 项全量 | 0 |
+| `logs/node_tests.log` | Node 45 项全量 | 0 |
 | `logs/browser_qa.log` | 浏览器 14 项 | 0 |
 | `logs/drawings.log` | 图纸/归档只读校验（`check_archives.mjs`） | 0 |
 | `logs/capture_keyframes.log` | 关键帧 + 剖切/平面 + 体系图 | 0 |
 | `logs/capture_video.log` | 180 帧抓取 | 0 |
 | `logs/render_ffmpeg.log` | ffmpeg 编码 | 0 |
 | `logs/render_manifest.log` | 渲染清单与 SHA256 核对 | 0 |
+| `logs/stair_compare.log` | 楼梯几何修正前后对比图生成 | 0 |
 
 每条日志由 `tools/run_with_log.mjs` 生成，包含：UTC+8 时间、主机名、Node 版本、cwd、完整命令行、stdout、stderr、退出码、耗时。失败也照写（`exit_code` 非 0 时保留 stderr）。根 `.gitignore` 已加 `!experiments/ArchitectureFoundation02/logs/*.log` 放行。
 
@@ -389,6 +413,7 @@ Node 与浏览器共用同一份 `model.js`、`checks.js`、`units.js`、`grid.j
 | GAP-112 | 梁柱节点仅几何接触，无节点域、无刚接/铰接判定、无钢筋构造 | 节点行为不可信 | 结构进阶 |
 | GAP-113 | 拆解动画与轿厢位移为渲染变换/展示位移，非结构动力学、非电梯控制系统 | 不可作为施工模拟或运行仿真 | 动画进阶 / 控制仿真 |
 | GAP-114 | ARCH 编号口径冲突：路线图 ARCH-05=地基基础 / ARCH-08=楼盖 / ARCH-09=竖向交通与屋顶，任务书 ARCH-05~09 另有定义 | 地基基础与楼盖板型本阶段未覆盖（见 GAP-110、GAP-107） | 文档收口（需统一编号或加映射表） |
+| GAP-115 | 屋面板未开楼梯洞口：顶层第 6 跑末级踏面顶 = 屋面底 −30 mm，顶层"到达"由屋面板边缘（120 厚）与 30 mm 收口承担，未建洞口与屋面出屋面构造 | 顶层楼梯与屋面的真实关系不完整（E3 只核对 `roof.bottom − 末级踏面顶 = 踢面 − 板厚`） | 建筑进阶（屋面与洞口） |
 
 历史 GAP 至 GAP-108，未覆盖、未改写。
 
@@ -399,8 +424,8 @@ Node 与浏览器共用同一份 `model.js`、`checks.js`、`units.js`、`grid.j
 ## 17. 明确未做
 
 - 承载力、配筋、刚度、位移、单向/双向板判定（GAP-107 未关闭）
-- 门窗幕墙、女儿墙、屋顶构造、设备层/避难层/转换层
-- 楼梯栏杆、梯梁、电梯导轨、缓冲器、机房
+- 门窗幕墙、女儿墙、屋顶构造、设备层/避难层/转换层；屋面楼梯洞口（GAP-115）
+- 楼梯栏杆、梯梁（本轮已加梯段板 `stair_waist`，但仍是几何托板，不是配筋计算的梯梁）、电梯导轨、缓冲器、机房
 - 城市级规模、LOD、性能基线
 - Stage 18 内容（未启动）
 
@@ -417,9 +442,12 @@ node tools/run_with_log.mjs --log=logs/capture_keyframes.log --node=tests/captur
 node tools/run_with_log.mjs --log=logs/capture_video.log --node=tests/capture_scene.mjs --frames
 node tools/run_with_log.mjs --log=logs/render_ffmpeg.log --node=tests/encode_video.mjs
 node tools/run_with_log.mjs --log=logs/render_manifest.log --node=tests/write_render_manifest.mjs
+node tools/run_with_log.mjs --log=logs/stair_compare.log --node=tests/stair_compare.mjs
 ```
 
-预期：Node 35/35、浏览器 14/14、`render_manifest.ok = true`、样片 SHA256 `7dac9823…7f62e49` 不变（同机同版本 ffmpeg）。
+预期：Node 45/45、浏览器 14/14、`render_manifest.ok = true` 且 `model = 9b9ebbf9 / 940 / 848`、样片 SHA256 `973bad97…ebd54789`（同机同版本 ffmpeg）。
+
+`write_render_manifest.mjs` 现在支持 `--keyframes= --checks= --out=`，并在模型信息为 null / 0 / 与 `model_checks.json` 不一致时直接 exit 1。
 
 ---
 
@@ -437,14 +465,17 @@ experiments/ArchitectureFoundation02/
 ├── src/systems/samples.js
 ├── src/scenes/demo_scene.html, demo_scene.js
 ├── tests/{browser_harness.mjs,run_node_tests.js,run_browser_qa.mjs,capture_scene.mjs,
-│          encode_video.mjs,write_render_manifest.mjs,
+│          encode_video.mjs,write_render_manifest.mjs,manifest_negative.mjs,stair_compare.mjs,
 │          node_test_results.json,browser_test_results.json}
 ├── tools/{run_with_log.mjs,check_archives.mjs}
-├── logs/{node_tests,browser_qa,drawings,capture_keyframes,capture_video,render_ffmpeg,render_manifest}.log
+├── logs/{node_tests,browser_qa,drawings,capture_keyframes,capture_video,render_ffmpeg,
+│         render_manifest,stair_compare}.log
 ├── renders/keyframes/*.png（9）
 ├── renders/systems/*.png（6）
+├── renders/compare/{stair_before_after.png,stair_before.svg,stair_after.svg,stair_before_after.html}
 ├── renders/six_storey_structural_systems_6s.mp4
-└── validation/{model_checks,keyframe_manifest,keyframe_runs,frame_manifest,render_encode,render_manifest}.json
+└── validation/{model_checks,keyframe_manifest,keyframe_runs,frame_manifest,render_encode,
+                render_manifest,manifest_negative_results,stair_compare}.json
 ```
 
 `renders/frames/`（180 张）与 `tests/_qa_shots/` 为可重跑产物，已 gitignore，留痕见 `validation/frame_manifest.json` 与 `tests/browser_test_results.json`。
@@ -453,6 +484,113 @@ experiments/ArchitectureFoundation02/
 
 ## 20. 结论
 
-本阶段把"结构体系"从文字分类推进到**可计算的三维空间关系**：六类体系各有可渲染样本，六层教学建筑具备框架 + 剪力墙 + 核心筒 + 竖向交通的完整几何链，25 项检查全部依赖真实几何而非数量断言，12 项负向变异（含逐条抽掉 196 条板边关系）全部能被检出。
+本阶段把"结构体系"从文字分类推进到**可计算的三维空间关系**：六类体系各有可渲染样本，六层教学建筑具备框架 + 剪力墙 + 核心筒 + 竖向交通的完整几何链，25 项检查全部依赖真实几何而非数量断言，20 项负向变异（含逐条抽掉 196 条板边关系、8 类楼梯几何破坏、4 类渲染清单元数据破坏）全部能被检出。
+
+首轮审核指出的三个问题已在 `STAGE17-FIX` 修正：楼梯从"每级堆到顶的实体块"改成踏面板 / 踢面板 / 梯段板三件套；渲染清单不再继承 `null / 0` 的模型信息（不一致即失败）；核心筒楼面坐标由布局参数推导并新增换尺寸变体。详见 §21。
 
 真实达到的是 `STRUCTURE_VALIDATED`；承载、构造、动力、控制都未做，不做任何越级声明。等待审核，不合并 `main`，不开始 Stage 18。
+
+---
+
+## 21. STAGE17-FIX 补充修正（针对首轮审核意见）
+
+### 21.1 P0 楼梯三维几何：从"堆叠实体块"到踏面/踢面/梯段板
+
+原实现（`model.js` 第 320–331 行）对每一级 `k` 生成一个从本层楼面 `z0` 到 `z0 + k×150` 的长方体，第一跑从 `z0` 起、第二跑从中间平台起。构件名叫 `stair_step`，实际几何却是"楼面到该级顶部的整块实体"——高度 150…1800 mm 逐级递增，体积合计 3.931 m³/跑。
+
+现改为每级三个独立构件，尺寸即名称：
+
+| 构件 | ID | 尺寸（mm） | 说明 |
+|------|----|-----------|------|
+| 踏面板 | `STAIR-<s>-{A,B}-<k>` | 280 × 1200 × 60 | 顶面 = 该级标高 `z_k` |
+| 踢面板 | `STAIR-<s>-{A,B}-<k>-R` | 30 × 1200 × 90 | 顶面顶住踏面底，组合踢面 = 90 + 60 = 150 |
+| 梯段板 | `STAIR-<s>-{A,B}-<k>-W` | 250 × 1200 × 120 | 从踏面前缘退让 30 起，托在踏面下，随行进方向逐级错台 |
+
+平台口径：`landing_thickness` = 踢面高 = 150（平台边缘自身构成该跑第 13 级踢面）；LOW 平台向东伸 30 mm 托住 A 跑起步踢面板，MID 平台向西伸 30 mm 托住 B 跑起步踢面板——四处衔接都是 30 × 1200 的真实面接触，不是贴边。
+
+对比证据（同一份模型数据投影，非手绘示意图）：`renders/compare/stair_before_after.png`，数据见 `validation/stair_compare.json`。
+
+| 项 | 修正前 `49c3bd29` | 修正后 `9b9ebbf9` |
+|----|------------------|------------------|
+| 一跑构件数 | 13（12 踏步 + 平台） | 37（12 踏面 + 12 踢面 + 12 梯段板 + 平台） |
+| 单级最高构件 | 1800 mm（从楼面堆起） | 150 mm（踏面顶 − 踏面底 60 / 踢面 90） |
+| 踏面体积合计 | 3.931 m³ | 0.242 m³ |
+| 踢面尺寸一致性 | 无独立踢面 | 全部 30 × 1200 × 90，高 + 踏面厚 = 150 |
+
+修正后新增参数（`config/demo.js`）：`tread_thickness 60`、`riser_thickness 30`、`waist_thickness 120`、`landing_thickness 150`，并加 `validate()` 校验 `E_STAIR_TT/RT/WT/LT/SPAN/WELL_DEPTH`——取值不合理（如 `landing_thickness ≠ riser`、梯段长度 ≠ (层高/踢面/2−1)×踏面、井深不足 2 个梯段宽 + 梯间）直接拒绝构建，而不是默默生成错几何。
+
+检查重写：E1（26 个高差逐个 150、踢面板存在且高+踏面厚=150、贴踏面前缘）、E2（踏面 280/60、逐级无缝、沿上行方向逐级升高、梯段板托底、同层楼梯构件两两无穿插）、E3（平台标高与板厚、四处真实面接触）。负向测试 8 项（T36–T43）逐项对应"改高度 / 改底部标高 / 改厚度 / 删踏面 / 删踢面 / 反向 / 缝隙 / 平台错位"，全部被对应检查检出，且不靠构件数量断言。
+
+### 21.2 P1 渲染清单模型元数据
+
+根因：`capture_scene.mjs` 在遍历完 6 个体系样本页之后才读 `getInfo()`，而样本页隐藏 HUD、模型是 sample，于是 `keyframe_manifest.json` 里 `model.hash = null`、`components/relations = 0`；`write_render_manifest.mjs` 只是把这份元数据搬过去，仍然 `ok = true`。
+
+修法：
+1. `capture_scene.mjs` 在主场景 `waitReady` 后立刻取 `info`，并校验 `hash` 为 8 位十六进制、`components/relations > 0`，否则直接抛错；关键帧清单写入 `{hash, components, relations, checks, three, scene_phase}`。
+2. `write_render_manifest.mjs` 重写：支持 `--keyframes/--checks/--out`，逐项校验 hash 格式、数量为正整数、与 `model_checks.json` 的 `model.{hash,components,relations}` 完全一致、`model_checks.summary.ok === true`；任一不符即写入 `errors` 并 `exit 1`。
+3. 新增 `tests/manifest_negative.mjs`（T44）：从真实清单派生 4 份坏清单，逐个 spawn 生成脚本并要求 `exit = 1`，再用真实清单要求 `exit = 0`：
+
+| 坏例 | 变异 | 结果 |
+|------|------|------|
+| M1-NULL-MODEL | `model` 整体置空 | detected（"关键帧清单缺少 model 元数据"） |
+| M2-ZERO-COUNTS | `components/relations` 置 0 | detected（4 条错误，含与 model_checks 不一致） |
+| M3-HASH-MISMATCH | hash 改 `00000000` | detected |
+| M4-COUNT-MISMATCH | components 改 939 | detected |
+
+结果文件：`validation/manifest_negative_results.json`（`ok: true`，正向 `exit 0`）。当前 `validation/render_manifest.json` 为 `ok = true`、`model = 9b9ebbf9 / 940 / 848`，与 `validation/model_checks.json` 一致。
+
+### 21.3 P1 核心筒楼面坐标参数化
+
+原 `model.js` 第 221–225 行在核心筒楼面生成逻辑里写死 `9200`、`9700`。现改为由布局推导，写进 `p.derived.core_walk`：
+
+```text
+split_x = lift.void.x1 + lift.wall                       （默认 9000 + 200 = 9200）
+N: x [split_x, core.x1 − embed] × y [well.y1, core.y1 − embed]
+S: x [core.x0 + wall, split_x]  × y [well.y1, lift.void.y0 − lift.wall + embed]
+```
+
+默认参数下得到 `N: x 9200–13100 × y 9350–11900`、`S: x 6800–9200 × y 9350–9700`，与修正前的几何位置一致（关系与 C3 检查未改），但数值不再散落在生成逻辑里。新增 `core.walk.embed = 100`（板伸入墙内形成真实接触的深度），并校验 `E_CORE_WALK_EMBED`（须 > 0 且 < 墙厚）与 `E_CORE_WALK_N/S`（推导出的矩形必须为正，否则明确报"该布局组合不支持"，而不是生成负尺寸板）。
+
+变体验证（T45）：核心筒改为 `6400–13600 / 6400–12200`、壁 220、门洞相应调整，模型 940 构件 / 848 关系 / 哈希 `1b422ba8`，25 项全过，且楼面分界随布局改变（不再是 9200）。
+
+### 21.4 全量回归（本轮实跑）
+
+| 项 | 结果 | 证据 |
+|----|------|------|
+| Node | 45/45 | `tests/node_test_results.json`、`logs/node_tests.log` |
+| 结构检查 | 25/25 | `validation/model_checks.json`（`model 9b9ebbf9 / 940 / 848`） |
+| 浏览器 QA | 14/14，哈希与 Node 一致 | `tests/browser_test_results.json`、`logs/browser_qa.log` |
+| 参数变体 | 3 层 / 6 层 / 8 层 / 核心筒换尺寸 全部 25/25 | §9.3、T34/T35/T45 |
+| 归档保护 | `protected_violations = 0`，5 张图纸 `unchanged` | `logs/drawings.log` |
+| 关键帧 + 体系图 | 9 + 6 张重抓 | `logs/capture_keyframes.log`、`validation/keyframe_manifest.json` |
+| 逐帧 | 180 帧重抓 | `logs/capture_video.log`、`validation/frame_manifest.json` |
+| 编码 | 1,149,359 B / `973bad97…ebd54789` / h264 1280×720 30fps 6.000 s | `logs/render_ffmpeg.log`、`validation/render_encode.json` |
+| 渲染清单 | `ok = true` | `logs/render_manifest.log`、`validation/render_manifest.json` |
+| 楼梯对比图 | 生成成功 | `logs/stair_compare.log`、`renders/compare/*` |
+
+未退化确认：梁柱（B1/B2/B3）、墙链（D2）、板四边支承（C1，196 条关系逐条仍成立）、体系标记（G1）在本轮 25 项与 45 项测试中全部保持通过；楼梯改动只新增了 `stair_riser` / `stair_waist` 两个类型与相应的 F2/F3/G1 白名单，未放宽任何既有判定。
+
+### 21.5 本轮修正过程记录（保留失败）
+
+| # | 现象 | 原因 | 修法 |
+|---|------|------|------|
+| 13 | 删掉旧踏步循环后 A3 仍报重叠 | 新循环被插在旧循环之前，旧 12 级大块仍在 | 删除旧循环体后重新构建 |
+| 14 | T45 得到 NaN | 变体里没写 `lift.wall` | 取默认 `params.lift.wall` |
+| 15 | 变体首版把楼梯井压到基础 / 嵌进筒壁 | `well.y0 = 6600` 落在 6400–6620 筒壁内，`well.x0 = 6620` 使 LOW 平台压到 `FND-2B` | 井道收到 `6800–12960 / 6620–9170`，梯段 `7800–11160` |
+| 16 | T44 一直红 | 用的还是旧的 `null / 0` 关键帧清单 | 先重抓关键帧，再跑 T44 |
+| 17 | 对比图标签互相压字、画布下方留白 | 三个标注统一 x 坐标、viewport 过高 | 逐个指定标注 x，viewport 收到 1880×648 |
+
+失败执行仍保留在 `logs/`，未删改；本轮所有日志由 `tools/run_with_log.mjs` 覆盖写入，含命令行、stdout、stderr、退出码与耗时。
+
+### 21.6 本轮新增 GAP
+
+`GAP-115`：屋面板未开楼梯洞口，顶层第 6 跑末级踏面顶 = 屋面底 −30 mm，顶层"到达"由屋面板边缘 + 30 mm 收口承担；未建洞口与出屋面构造。已在 `00_Overview/GAPS.md` 与 §16 登记。GAP-109～114 全部保留，未关闭任何一个。
+
+### 21.7 提交
+
+本轮修正分两个提交，均在本分支 `learning/architecture-foundation-02`：
+
+1. **代码与证据提交**：`936a5429dc9f26bf0ef9e9b1b90360f34b7252bc` — `config/ src/ tests/ logs/ renders/ validation/`（含楼梯对比图、清单负向结果、8 份日志、重编码样片）
+2. **文档提交**：本报告、`README.md`、`knowledge/ARCH06|08|09`、`00_Overview/*`、根 `.gitignore`（父提交为上面的代码提交；本报告随该提交入库，无法自指自身 SHA）
+
+`main` 未改动（仍 `2e09056`），Stage 13–16 归档目录 `git status` clean，未合并、未启动 Stage 18。

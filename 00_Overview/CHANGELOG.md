@@ -17,6 +17,25 @@
 
 ---
 
+## 2026-12-15（第十七阶段 · STAGE17-FIX 补充修正：楼梯几何 / 渲染清单元数据 / 核心筒楼面参数化）
+- 变更类型：修改（缺陷修正，不重做实验、不推翻六层模型、不改六体系样本、不改 main、不改 Stage 13/14/15/16 归档）
+- 涉及条目：`ARCH-VERTICAL-001`（ARCH-08）、`ARCH-CIRCULATION-001`（ARCH-09）、`ARCH-SHEAR-CORE-001`（ARCH-07 走道板参数化）；综合项目 `Six-Storey-Structural-Systems-Demo`
+- 知识来源：首轮审核意见 + 本阶段实测（Node 45 项 / 浏览器 14 项 / 25 项结构检查 / 4 个参数变体 / 180 帧 / ffprobe 与 sha256）
+- 变更内容：
+  - **P0 楼梯几何**：`src/core/model.js` 原实现每级生成"从本层楼面到该级顶部的实体块"（高度 150…1800 递增，一跑 3.931 m³）。改为每级三个有名字的构件：踏面板 `280×1200×60`（顶面=该级标高）、踢面板 `30×1200×90`（顶面顶住踏面底，组合踢面 90+60=150）、梯段板 `250×1200×120`（托在踏面下、逐级错台）；平台板厚 = 踢面高 150，平台边缘即该跑第 13 级踢面，平台侧向 30 mm 外伸与起步踢面板形成真实面接触。构件总数 652 → 940。
+  - **P0 检查与测试**：E1（26 个高差逐个 150 + 踢面板存在且高+踏面厚=150）、E2（踏面 280/60、逐级无缝、沿上行方向逐级升高、梯段板托底、同层无穿插）、E3（平台标高与板厚、四处面接触）全部重写；新增 8 项楼梯负向测试 T36–T43（抬高/压低/减薄/删踏面/删踢面/反向/缝隙/平台错位），Node 由 35 项增至 45 项。
+  - **P1 渲染清单元数据**：`capture_scene.mjs` 改为在主场景 `waitReady` 后立即取 info 并校验（hash 8 位十六进制、counts > 0），修掉"遍历完体系样本页后取到 sample 模型导致 hash=null、counts=0"的根因；`write_render_manifest.mjs` 重写为与 `model_checks.json` 逐项比对、不一致即 exit 1；新增 `manifest_negative.mjs` 4 个坏例（M1–M4）全部被判失败。
+  - **P1 核心筒楼面参数化**：写死的 `9200 / 9700` 改为 `p.derived.core_walk`（`split_x = lift.void.x1 + lift.wall`，N/S 板向墙内伸 `core.walk.embed=100`），新增 `E_CORE_WALK_EMBED`、`E_CORE_WALK_N/S` 校验；新增核心筒换平面尺寸变体（6400–13600 / 壁 220），940/848 `1b422ba8`，25/25，楼面分界随布局改变。
+  - **参数**：`config/demo.js` 新增 `tread_thickness 60`、`riser_thickness 30`、`waist_thickness 120`、`landing_thickness 150`、`core.walk.embed 100`，并加 `E_STAIR_TT/RT/WT/LT/SPAN/WELL_DEPTH` 校验。
+  - **实测**：模型 940 构件 / 848 关系 / hash `9b9ebbf9`；Node 45/45；结构检查 25/25；浏览器 14/14（hash 与 Node 一致）；变体 3 层 478/419 `eb8e27fb`、8 层 1248/1134 `f8a2d4ad`、核心筒换尺寸 `1b422ba8`；归档保护 `protected_violations=0`、5 张图纸 `unchanged`。
+  - **渲染**：关键帧 9 + 体系图 6 重抓，180 帧重抓，样片重编码 1149359 B / sha256 `973bad97…ebd54789`（H.264 1280×720 30fps 6.000 s），`render_manifest.ok=true` 且 `model=9b9ebbf9/940/848`。新增 `renders/compare/stair_before_after.png`（修正前后同尺度立面投影对比，由两版 `model.js` 各建模型生成）。
+  - **日志**：8 份（新增 `logs/stair_compare.log`），全部由 `tools/run_with_log.mjs` 覆盖写入。
+  - **GAP**：新增 GAP-115（屋面板未开楼梯洞口，顶层由 30 mm 收口承担）；GAP-109~114 全部保留未关闭，其中 GAP-114（ARCH 编号口径冲突）明确保留，路线图原定的地基基础与楼盖板型仍未学习。
+  - **状态**：Stage 17 标记为**待补充修正审核**，未标为正式通过。
+- 验证方式：示例可运行 + 成片验证（Node/浏览器/图纸哈希/ffprobe/sha256 交叉核对）
+- 适用技术版本：Three.js r160 / Node v26.11.1 / ffmpeg 9.1
+- 实际项目验证：是（`experiments/ArchitectureFoundation02/`）
+
 ## 2026-12-15（第十七阶段 · 建筑结构体系与竖向空间组织 ARCH-05~09）
 - 变更类型：新增（新分支 `learning/architecture-foundation-02`，不改 main、不改 Stage 13/14/15/16 归档）
 - 涉及条目：`ARCH-STRUCT-001`（ARCH-05 体系分类）、`ARCH-FRAME-001`（ARCH-06 梁柱框架）、`ARCH-SHEAR-CORE-001`（ARCH-07 剪力墙与核心筒）、`ARCH-VERTICAL-001`（ARCH-08 楼层与竖向连续性）、`ARCH-CIRCULATION-001`（ARCH-09 楼梯电梯井）；综合项目 `Six-Storey-Structural-Systems-Demo`
