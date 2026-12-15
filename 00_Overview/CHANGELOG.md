@@ -28,7 +28,8 @@
 - 验证方式：文档一致性脚本、link/metadata 校验、JSON 与视频 SHA256 提交前后比对
 - 适用技术版本：Three.js r187 / WebGL2 / HeadlessChrome/158；Blender 4.x 基线未变
 - 实际项目验证：是（`experiments/ArchitectureFoundation04/`）
-- 状态：开发完成 / 待正式审核，不宣布归档；提交 SHA 见本文件修正条目之后回填
+- 提交 SHA：修正提交 `3b24e15c25747cbc6927977882d9d586c96b4f5f`（11 文件）；SHA 回填提交以本分支 HEAD 为准
+- 状态：开发完成 / 待正式审核，不宣布归档
 
 ---
 
