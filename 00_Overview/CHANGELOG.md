@@ -17,6 +17,25 @@
 
 ---
 
+## 2026-12-15（MechanicalPhysicsInteraction01 · 第十四阶段补充修正：D2b 障碍物碰撞与测试入口）
+- 变更类型：修正/补充（新增 D2b 实验与测试入口；不改 Stage13、不改 D1/D3、不重制样片、不改适配层）
+- 涉及条目：实验资产 `MECH-PHYS-001`；关联 `MECH-MULTI-001`、D2 摩擦实验
+- 知识来源：Rapier `@dimforge/rapier3d-compat@0.21.0` 实测；D2b 自建场景
+- 变更内容：
+  - 新增 `src/experiments/exp_d2b_obstacle_collision.js`：无摩擦 STATIC 地面 + STATIC 墙（面 x=0.58 m）+ 60 mm DYNAMIC 方块（e=0.6、v0=1.5 m/s、CCD、120 Hz × 360 步）；两用例（墙 e=0.6 匹配 / 墙 e=0 单侧），记录碰撞前/后速度、位置、几何最小间隙、原始 START/END 与接触力记录（0 条，未验证）。
+  - D2b 结果：匹配组 vx 1.5 → −0.8838（实测 e 0.5892）；单侧组 vx 1.5 → −0.4440（实测 e 0.2960）。证实 Rapier 默认按两侧恢复系数**平均值**合成；重复指纹 `43523ef0` 一致；11/11 数值断言通过。产物 `validation/d2b_obstacle_collision.json`、`logs/d2b_obstacle_collision.log`。
+  - 测试：`tests/run_node_tests.js` 新增 `F8_d2b_obstacle_collision` 6 项，Node 总数 88 → **94/94**；浏览器仍 20/20。
+  - 入口：`package.json` 的 `test` 改为 `node tests/run_node_tests.js`；新增 `test:browser` / `test:determinism` / `test:d2b` / `test:all`；已验证失败返回非零（缺失 D2b 产物时 exit 1）。
+  - 报告：`STAGE14_REPORT.md` 清除步长表格残留疑问标记，统一“固定步长 1/120 s、24 fps、每帧 5 子步”；`ENGINE_BENCHMARK_REPORT.md`、`PHYSICS_VALIDATION_REPORT.md` 同步 D2b 与 94 项测试数字；`knowledge/CONTACT_AND_COLLISION.md` 新增恢复系数合成律说明。
+  - 索引：`INDEX.md` 增加 D2b 与测试入口行；`GAPS.md` 中 GAP-077/079 补充 D2b 观察，**GAP-076~085 全部保持 OPEN，未关闭**。
+- 验证方式：`npm test`（94 pass）、`npm run test:all`（确定性 + D2b 11/11 + Node 94 + 浏览器 20）、负向缺失产物测试（exit 1）、D2b 日志与 JSON 核对。
+- 适用技术版本：Node v22.23.2；Rapier 0.21.0；HeadlessChrome 158（浏览器用例）。
+- 实际项目验证：否（教学参数，非工业动力学结论）。
+- 分支：`learning/mechanical-physics-interaction-01`；补充修正基线 `3fc39ef7fd78beed99d94d45c462747ad642cdf7`。
+- 代码/文档提交 SHA：`1f457788442f26bd007bcbe82577234f7678ec45`。
+
+---
+
 ## 2026-12-15（MechanicalPhysicsInteraction01 · 第十四阶段：机械物理交互与混合动力学）
 - 变更类型：新增（物理适配层 / 混合场景 / 实验与测试 / 渲染证据 / 知识文档；只读复用 Stage13，不改其源码、公式、配置、帧数据）
 - 涉及条目：实验资产 `MECH-PHYS-001`；关联 `MECH-MULTI-001`（Stage13）、`MECH-GENEVA`、送料曲柄滑块；不升级既有领域条目状态

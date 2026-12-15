@@ -64,7 +64,7 @@
 
 ### 物理交互 / 混合动力学资产（2026-12-15 · Stage14）
 
-> 实验目录：[`experiments/MechanicalPhysicsInteraction01/`](../experiments/MechanicalPhysicsInteraction01/)；分支 `learning/mechanical-physics-interaction-01`；基线 `e94814b`。状态：适配层/固定步长/同进程确定性/Node88+浏览器20 为 **TESTED**；跨平台确定性、接触力事件、官方 HyperFrames Render 为 **NOT VERIFIED/BLOCKED**（见 [GAPS.md](./GAPS.md) GAP-076~085）。
+> 实验目录：[`experiments/MechanicalPhysicsInteraction01/`](../experiments/MechanicalPhysicsInteraction01/)；分支 `learning/mechanical-physics-interaction-01`；基线 `e94814b`，补充修正基线 `3fc39ef`。状态：适配层/固定步长/同进程确定性/Node94+浏览器20/D2b 为 **TESTED**；跨平台确定性、接触力事件、官方 HyperFrames Render 为 **NOT VERIFIED/BLOCKED**（见 [GAPS.md](./GAPS.md) GAP-076~085）。
 
 | 主题 | 入口 | 适用 |
 |------|------|------|
@@ -72,7 +72,7 @@
 | 引擎调研/对比 | [PHYSICS_ENGINE_RESEARCH.md](../experiments/MechanicalPhysicsInteraction01/knowledge/PHYSICS_ENGINE_RESEARCH.md) · [ENGINE_COMPARISON.md](../experiments/MechanicalPhysicsInteraction01/knowledge/ENGINE_COMPARISON.md) | Rapier/cannon-es/Jolt、选型证据、版本与链接 |
 | 刚体/碰撞体 | [RIGID_BODY_AND_COLLIDER.md](../experiments/MechanicalPhysicsInteraction01/knowledge/RIGID_BODY_AND_COLLIDER.md) | STATIC/DYNAMIC/KINEMATIC、碰撞体、单位四元数、注册与快照重绑 |
 | 关节约束 | [JOINT_CONSTRAINTS.md](../experiments/MechanicalPhysicsInteraction01/knowledge/JOINT_CONSTRAINTS.md) | revolute/prismatic/fixed/spherical、sensor 防互撞、漂移与重置 |
-| 接触与碰撞 | [CONTACT_AND_COLLISION.md](../experiments/MechanicalPhysicsInteraction01/knowledge/CONTACT_AND_COLLISION.md) | 事件生命周期、几何 signed-gap、Rapier 句柄/接触力限制 |
+| 接触与碰撞 | [CONTACT_AND_COLLISION.md](../experiments/MechanicalPhysicsInteraction01/knowledge/CONTACT_AND_COLLISION.md) | 事件生命周期、几何 signed-gap、Rapier 句柄/接触力限制、恢复系数平均合成律 |
 | 固定步长 | [FIXED_TIMESTEP_SIMULATION.md](../experiments/MechanicalPhysicsInteraction01/knowledge/FIXED_TIMESTEP_SIMULATION.md) | 24fps/120Hz/5 子步、帧边界、随机访问重放 |
 | 确定性 | [DETERMINISTIC_PHYSICS.md](../experiments/MechanicalPhysicsInteraction01/knowledge/DETERMINISTIC_PHYSICS.md) | 144/30/15×3/11 重放/快照、同进程范围、跨平台未验证 |
 | 混合运动学+动力学 | [HYBRID_KINEMATICS_DYNAMICS.md](../experiments/MechanicalPhysicsInteraction01/knowledge/HYBRID_KINEMATICS_DYNAMICS.md) | Master→机构→kinematic 体→Rapier→动态工件→Three、复用 Stage13 offset=29 与互锁 |
@@ -80,6 +80,8 @@
 | 最佳实践 | [PHYSICS_ANIMATION_BEST_PRACTICES.md](../experiments/MechanicalPhysicsInteraction01/knowledge/PHYSICS_ANIMATION_BEST_PRACTICES.md) | 推工件检查清单、防穿透/抖动、镜头与措辞红线 |
 | 验证报告 | [ENGINE_BENCHMARK_REPORT.md](../experiments/MechanicalPhysicsInteraction01/reports/ENGINE_BENCHMARK_REPORT.md) · [PHYSICS_VALIDATION_REPORT.md](../experiments/MechanicalPhysicsInteraction01/reports/PHYSICS_VALIDATION_REPORT.md) · [DETERMINISM_REPORT.md](../experiments/MechanicalPhysicsInteraction01/reports/DETERMINISM_REPORT.md) · [VISUAL_REVIEW.md](../experiments/MechanicalPhysicsInteraction01/reports/VISUAL_REVIEW.md) | 基准/D1-D3/确定性/视觉与官方渲染阻断记录 |
 | 可复用代码 | `experiments/MechanicalPhysicsInteraction01/src/physics/`、`src/adapters/` | WorldManager、BodyRegistry、FrameDriver、EventCollector、SnapshotManager、contact_geometry、ThreeAdapter、FeederKinematicBridge |
+| D2b 固定障碍物碰撞 | [exp_d2b_obstacle_collision.js](../experiments/MechanicalPhysicsInteraction01/src/experiments/exp_d2b_obstacle_collision.js) · [d2b_obstacle_collision.json](../experiments/MechanicalPhysicsInteraction01/validation/d2b_obstacle_collision.json) · [d2b 日志](../experiments/MechanicalPhysicsInteraction01/logs/d2b_obstacle_collision.log) | STATIC 墙 + DYNAMIC 方块真实撞击；11/11 数值断言（速度反向、e 合成律、穿透有界、重复一致），事件与响应分离 |
+| 测试入口 | [package.json](../experiments/MechanicalPhysicsInteraction01/package.json) · [tests/node_test_results.json](../experiments/MechanicalPhysicsInteraction01/tests/node_test_results.json) | `npm test`（94 项）· `test:browser`（20 项）· `test:determinism` · `test:d2b` · `test:all`；失败非零退出 |
 | 样片/关键帧 | [physics_interaction_6s.mp4](../experiments/MechanicalPhysicsInteraction01/renders/physics_interaction_6s.mp4) · [contact_sheet.png](../experiments/MechanicalPhysicsInteraction01/renders/contact_sheet.png) | 1280×720/24fps/144 帧/6.000s；独立逐帧辅助渲染，非官方 HyperFrames |
 
 
