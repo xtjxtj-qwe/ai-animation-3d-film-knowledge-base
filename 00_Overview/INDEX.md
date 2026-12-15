@@ -2250,3 +2250,44 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 3. **运行日志入库**：`tools/stamp_log.mjs` 给日志统一加「命令 / CWD / 环境 / 输出 / 退出码 / 结论」，本次实际产出 9 份入 `logs/`（node_tests、browser_qa、drawings、capture_keyframes、capture_video、render_ffmpeg、render_manifest、legacy_defect_replay、capture_try1），保留 capture 首跑超时与 browser_qa 首跑失败（场景漏加载 `slab_support.js`）的原始记录和修复过程；根 `.gitignore` 的全局 `*.log` 已加反例放行本实验日志。
 4. **回归**：Node **29/29**、浏览器 **10/10**（关系 404/404）、图纸 **6/6**、模型检查 **22/22**、样片重渲 722843 B / sha256 `1a7cf6b1…a1a38`；等级不变（ARCH-03/04 仍 `STRUCTURE_VALIDATED`），新增 GAP-107/108。
 5. 修正提交：`295a0ec`（四边支承 + C7 + T23–T29 + 日志工具 + gitignore 放行）、`0d2a411`（9 份日志 + 回归 JSON + 重渲染）、`9b51ecd`（知识文档/报告/INDEX/CHANGELOG/GAPS）；基于 `a86a859`，未改 `main`、未合并。
+
+## 38. 第十七阶段 · 建筑结构体系与竖向空间组织（ARCH-05~09）
+
+### 38.1 正式知识条目
+- `experiments/ArchitectureFoundation02/knowledge/ARCH05_STRUCTURE_SYSTEMS.md`：六类结构体系（砌体/框架/剪力墙/框架-剪力墙/框架-核心筒/钢框架）的构件组成、空间特点、适用形态与三维表达方法对照
+- `experiments/ArchitectureFoundation02/knowledge/ARCH06_FRAME_STRUCTURE.md`：柱网↔梁网对应、主次梁层级、梁柱交接位置、边跨/中跨/角部、框架与填充墙分离、参数化生成与裸框架视图
+- `experiments/ArchitectureFoundation02/knowledge/ARCH07_SHEAR_WALL_CORE.md`：剪力墙布置、墙肢与连梁、核心筒组成（楼梯井+电梯井+走道板）、框剪与框筒差异、墙体开洞表达、"身份不靠厚度"判据
+- `experiments/ArchitectureFoundation02/knowledge/ARCH08_VERTICAL_CONTINUITY.md`：楼层标高 vs 结构标高、层高/净高/构件高度关系、柱墙分段与连续性关系、屋面结构、剖面连续性、4 类竖向异常与自动识别
+- `experiments/ArchitectureFoundation02/knowledge/ARCH09_VERTICAL_CIRCULATION.md`：双跑楼梯构成（26×150/280）、平台标高推导、电梯井/层门/轿厢空间关系、楼梯井与梁板冲突检查
+- `experiments/ArchitectureFoundation02/STAGE17_REPORT.md`：阶段报告（含 12 条修复过程、等级判定、GAP）
+- `experiments/ArchitectureFoundation02/README.md`：复现入口与真实结果表
+
+### 38.2 实验资产
+- `experiments/ArchitectureFoundation02/`：`config/demo.js`；`src/core/model.js`（652 构件/842 关系/hash `49c3bd29`）；`src/validation/checks.js`（25 项 A–G）；`src/systems/samples.js`（6 体系样本）；`src/scenes/demo_scene.{html,js}`（三状态、180 帧纯函数时间线）；`tests/` 6 个脚本 + 2 份结果 JSON；`tools/` 2 个（日志封装、归档只读检查）；`logs/` 7 份真实日志；`renders/`（9 关键帧 + 6 体系图 + 180 帧 + 6 s MP4）；`validation/` 6 份 JSON
+- 复用（只读未改）：`ArchitectureFoundation01/src/core/{units,grid}.js`、`src/validation/{geometry,slab_support}.js`；`Mechanical3DRenderingHyperFrames01/src/three.min.js`
+- 新增薄粘合：`tests/browser_harness.mjs`（Stage 16 版写死实验目录，复用会把截图写回归档，故重写约 150 行 CDP 层，不含模型/校验逻辑）
+
+### 38.3 关键结论
+1. 六层教学建筑 `Six-Storey-Structural-Systems-Demo`：轴网 x 6000/7800/6000（19800）、y 6000/6600/6000（18600），6 层、层高 3900、总高 23400；构件 652（基础 16 / 柱 96 / BMX 72 / BMY 72 / 次梁 36 / 板 49 / 核心筒楼面 10 / 外围护 24 / 隔墙 12 / 剪力墙 12 / 筒壁 48 / 平台 12 / 踏步 144 / 井壁 36 / 层门 12 / 轿厢 1），关系 842，hash `49c3bd29`。
+2. 板四边支承沿用 Stage 16 STAGE16-FIX 的 `4×板数` 公式：49 板 → `slab_on_beam` **196**，逐边校验接触面/方向/面积（复用 `slab_support.js`，未改一行）；次梁托板另记 36 条。期望值全部由参数推导，3 层变体 416、8 层变体 1126，未写死。
+3. 25 项检查（A1–A4 / B1–B3 / C1–C3 / D1–D4 / E1–E6 / F1–F4 / G1）全部几何判定：梁端真实落在柱面（独立重算，不信关系表）、柱链/墙链/井壁链逐层对接、板顶=楼层标高且梁顶=板底、核心筒楼面 100 mm 真实 z 向嵌入、核心筒无梁穿越、楼梯 26 级逐级、轿厢四侧净距 ≥100 且不跨层、体系身份不靠厚度。
+4. 测试：Node **35/35**（T24–T33 共 12 项负向变异，含逐条抽掉 196 条板边关系每条都须报错、回退"每板两条边"旧实现必须失败）；浏览器 **14/14**（hash/构件/关系/检查四项 Node↔浏览器一致，浏览器内 25/25）；层数变体 3 层 334/416 `ef8c6e36`、8 层 864/1126 `a53ee229`，均 25/25。
+5. 六体系样本：masonry 22 / frame 70 / shear_wall 26 / frame_shear 74 / frame_core 76 / steel_frame 70 构件，哈希各异，`renders/systems/*.png` 为实拍不是手绘。
+6. 样片：1280×720 / 30 fps / 180 帧 / 6.000 s / H.264 / 1143983 B / sha256 `7dac9823…7f62e49`；三状态 A 完整 → B 结构裸露 → C 分层拆解，轿厢 48–104 帧上行 7.8 m，同帧两次求值位级一致。
+7. 等级：ARCH-05 `GEOMETRY_VALIDATED`，ARCH-06~09 `STRUCTURE_VALIDATED`；**不声称** KINEMATICS/PHYSICS/ENGINEERING——拆解是渲染位移、轿厢是展示位移、无配筋/无内力/无构造判定。
+
+### 38.4 检索词
+结构体系分类 · 砌体/框架/剪力墙/框剪/框筒/钢框架 · 柱网梁网 · 主梁次梁 · 梁柱节点 · 剪力墙墙肢连梁 · 核心筒 · 楼梯井电梯井 · 楼层标高与结构标高 · 竖向连续性 · 柱链墙链 · 双跑楼梯 26×150 · 轿厢净距 · 分层拆解 · 结构裸露 · 六层教学建筑
+
+### 38.5 调用说明
+1. 验证：`cd experiments/ArchitectureFoundation02` → `node tools/run_with_log.mjs --log=logs/node_tests.log --node=tests/run_node_tests.js`（35）→ `--node=tests/run_browser_qa.mjs`（14）→ `--node=tools/check_archives.mjs`（Stage 16 只读 + 5 图纸 SHA256）→ `--node=tests/capture_scene.mjs` → `--node=tests/capture_scene.mjs --frames` → `--node=tests/encode_video.mjs` → `--node=tests/write_render_manifest.mjs`。
+2. 改尺寸只改 `config/demo.js`；构件与关系数量、检查期望值全部派生，禁止在 `src/` 内写死 404/196 这类常数。改完必须重跑 Node 全量 + 浏览器 QA，哈希不一致会立刻暴露双端差异。
+3. 场景是 Z-up 模型进 Y-up 场景，换轴在 `box()` 内完成（`BoxGeometry(sx, sz, sy)`、`position(x, z, -y)`），**不要**对根节点做 `rotation.x`，否则立面会出现伪透视。
+4. 参数为教学假设，不来自规范条文；不得表述为"符合规范"。门窗幕墙、屋顶构造、设备层、配筋、承载力均未做。
+5. GAP：新增 **GAP-109~114**（教学假设参数、墙下基础/地下结构缺失、墙身份靠标签+厚度、梁柱节点无构造判定、拆解与轿厢位移非动力学、ARCH 编号口径冲突）。建筑域已完成 9/16 模块，仍为未完成态。
+6. 功能提交 SHA 见 §38.6；基于 Stage 16 归档 `412e078`，未改 `main`、未合并、未开始 Stage 18，等待审核。
+
+### 38.6 提交与保护
+- 分支 `learning/architecture-foundation-02`（基于 `412e078`），`main` 保持 `2e09056` 未变。
+- 代码与证据提交 `fdc063d63388f245bca2a9faac6de49270dda8e5`；文档提交（本文件、CHANGELOG、GAPS、路线图、报告、README、`.gitignore`）SHA 见交付说明。
+- Stage 13/14/15/16 归档目录零改动：`tools/check_archives.mjs` 实跑 Stage 16 `git status` clean，5 张图纸逐个 SHA256 与 `validation/drawing_model.json` 一致（`svg-ok unchanged`）。

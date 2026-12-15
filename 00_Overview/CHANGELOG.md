@@ -17,6 +17,25 @@
 
 ---
 
+## 2026-12-15（第十七阶段 · 建筑结构体系与竖向空间组织 ARCH-05~09）
+- 变更类型：新增（新分支 `learning/architecture-foundation-02`，不改 main、不改 Stage 13/14/15/16 归档）
+- 涉及条目：`ARCH-STRUCT-001`（ARCH-05 体系分类）、`ARCH-FRAME-001`（ARCH-06 梁柱框架）、`ARCH-SHEAR-CORE-001`（ARCH-07 剪力墙与核心筒）、`ARCH-VERTICAL-001`（ARCH-08 楼层与竖向连续性）、`ARCH-CIRCULATION-001`（ARCH-09 楼梯电梯井）；综合项目 `Six-Storey-Structural-Systems-Demo`
+- 知识来源：本阶段实测（Node 35 项 / 浏览器 14 项 / 25 项结构检查 / 6 体系样本 / 180 帧渲染 / ffprobe 与 sha256）
+- 变更内容：
+  - **模型**：六层教学建筑 652 构件 / 842 关系 / hash `49c3bd29`，包围盒 `(-800,-800,-1500)~(20600,19400,23400)`。板四边支承沿用 Stage 16 的 `4×板数` 公式（49 板 → 196 条），未回退到"每板两条边"。
+  - **检查**：25 项 A–G 全部几何判定（梁端真实落在柱面、柱链/墙链/井壁链独立重算、板顶=标高且梁顶=板底、核心筒楼面无梁穿越、楼梯 26 级逐级、轿厢净距 ≥100、体系身份不靠厚度），无一项依赖常数断言。
+  - **样本**：砌体 22 / 框架 70 / 剪力墙 26 / 框架-剪力墙 74 / 框架-核心筒 76 / 钢框架 70 六个三维样本 + 六张实拍体系图。
+  - **场景**：A 完整 / B 结构裸露 / C 分层拆解三状态，`seekFrame` 纯函数 180 帧 @30fps，同帧两次求值一致。
+  - **测试**：Node 35/35（含 12 项负向变异：删柱段、错位筒壁、抬梁、抬板、删踏步、轿厢越界、隔墙当结构、板边指错梁、回退旧实现）；浏览器 14/14（hash/构件/关系/检查四项与 Node 一致，浏览器内 25/25）；层数变体 3 层 `ef8c6e36`（334/416）、8 层 `a53ee229`（864/1126）均 25/25，关系数由参数推导。
+  - **渲染**：`renders/six_storey_structural_systems_6s.mp4` 1143983 B / sha256 `7dac9823…7f62e49`，H.264 1280×720 30fps 180 帧 6.000 s；9 关键帧 + 6 体系图 + 180 逐帧（逐帧不入库，`validation/frame_manifest.json` 留痕）。
+  - **日志**：`tools/run_with_log.mjs` 生成 7 份真实日志（命令 / 环境 / stdout / stderr / exit_code / 耗时），根 `.gitignore` 加 `!experiments/ArchitectureFoundation02/logs/*.log` 放行。
+  - **复用**：`units.js`、`grid.js`、`geometry.js`、`slab_support.js` 直接从 Stage 16 引用（未改一行）；`browser_harness.mjs` 因 Stage 16 版本写死实验目录而重写薄粘合层，已记入 GAP/报告。
+  - **等级**：ARCH-05 `GEOMETRY_VALIDATED`，ARCH-06~09 `STRUCTURE_VALIDATED`；不声称 KINEMATICS/PHYSICS/ENGINEERING。
+  - **GAP**：新增 GAP-109（教学假设参数）、GAP-110（墙下基础/地下结构缺失）、GAP-111（墙身份靠标签+厚度）、GAP-112（梁柱节点无构造/刚接判定）、GAP-113（拆解与轿厢位移非动力学/控制系统）。
+- 验证方式：示例可运行 + 成片验证（Node/浏览器/图纸哈希/ffprobe/sha256 交叉核对）
+- 适用技术版本：Three.js r160 / Node v26.11.1 / ffmpeg 9.1
+- 实际项目验证：是（`experiments/ArchitectureFoundation02/`）
+
 ## 2026-12-15（第十六阶段 · STAGE16-FIX 复核修正：楼板四边支承 + 运行日志归档）
 - 变更类型：修改（缺陷修正，不重做实验、不改跨域路线规划、不改 main、不改 Stage 13/14/15 归档）
 - 涉及条目：`ARCH-FOUNDATION-001`（ARCH-03 基础构件 / ARCH-04 综合场景）；新增 `src/validation/slab_support.js`、检查 C7、测试 T23–T29、`tools/stamp_log.mjs`、`tests/replay_legacy_defect.js`；知识文档 `COMMON_ERRORS.md` 第 13 条

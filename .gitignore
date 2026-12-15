@@ -53,3 +53,12 @@ experiments/MechanicalMultiMechanismScene01/renders/.*.hf-transaction-*/
 experiments/ArchitectureFoundation01/logs/.chrome-cdp-profile/
 experiments/ArchitectureFoundation01/logs/scene_page_errors.log
 
+# 第十七阶段建筑实验：运行日志同样属于验收证据，必须入库（含失败记录与修复过程）
+!experiments/ArchitectureFoundation02/logs/*.log
+# 浏览器临时 profile 不入库
+experiments/ArchitectureFoundation02/logs/.chrome-cdp-profile/
+# 逐帧 PNG（180 帧约 23 MB，可由 capture_scene.mjs --frames 重跑；交付物是关键帧 + MP4 + 清单）
+experiments/ArchitectureFoundation02/renders/frames/
+# QA 过程截图（可重跑，最终关键帧在 renders/keyframes）
+experiments/ArchitectureFoundation02/tests/_qa_shots/
+
