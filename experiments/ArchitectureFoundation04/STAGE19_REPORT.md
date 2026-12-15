@@ -132,4 +132,4 @@ node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 - 分支 `learning/architecture-foundation-04`，基线 `f643950`。
 - `main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未变。
 - Stage 16 `412e078`、Stage 17 `4360717`、Stage 18 `7a80633` / `f643950` 未修改。
-- 本轮提交 SHA：**待提交后回填**。
+- 代码与证据提交：`eeffa76d00105887c6b5d469dd7318ab6f0cc381`（72 文件，5648 行新增；源码 / 测试 / 知识文档 / 验证 JSON / 渲染 / 日志 / 总览文档）。SHA 回填提交以本分支 HEAD 为准。

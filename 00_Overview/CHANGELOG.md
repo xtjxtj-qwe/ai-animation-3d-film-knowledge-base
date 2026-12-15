@@ -30,6 +30,7 @@
 - 验证方式：结构检查 **32/32**；Node **36/36**（10 正向 + 26 负向）；浏览器 **16/16**（B01–B16，含轮廓渲染与吊臂扫掠）；渲染清单负向 **5/5**；样片 1280×720 / 30 fps / 240 帧 / 8.000 s / **1,113,962 B** / sha256 `bfcfb481ae499787ede7ec948f3bc4eb74b8605ff1d7ff1626695f1d23dc65a2`
 - 适用技术版本：Three.js r160 / 无头 Chrome CDP / Node.js；无新增 npm 依赖
 - 实际项目验证：是（`experiments/ArchitectureFoundation04/`）；状态**开发完成 / 待正式审核**，真实性等级保持 `STRUCTURE_VALIDATED`；GAP-114～122 全部 OPEN；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`
+- 提交 SHA：代码与证据提交 `eeffa76d00105887c6b5d469dd7318ab6f0cc381`（72 文件，5648 行新增）；SHA 回填提交以本分支 HEAD 为准
 
 ---
 
