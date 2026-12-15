@@ -51,7 +51,9 @@
     const st = p.stair;
     if (!(st.tread_thickness > 0 && st.tread_thickness < st.riser)) errors.push({ code: 'E_STAIR_TT', message: `踏面厚度 ${st.tread_thickness} 必须在 (0, 踢面 ${st.riser}) 之间` });
     if (!(st.riser_thickness > 0 && st.riser_thickness < st.tread)) errors.push({ code: 'E_STAIR_RT', message: `踢面板厚 ${st.riser_thickness} 必须在 (0, 踏步 ${st.tread}) 之间` });
-    if (!(st.waist_thickness > 0)) errors.push({ code: 'E_STAIR_WT', message: `梯段板厚 ${st.waist_thickness} 必须为正` });
+    const sg = st.stringer || {};
+    if (!(sg.width > 0 && sg.width * 2 < st.flight_width)) errors.push({ code: 'E_STAIR_STR_W', message: `梯梁宽 ${sg.width} 必须为正且两侧之和小于梯段宽 ${st.flight_width}` });
+    if (!(sg.depth > st.riser)) errors.push({ code: 'E_STAIR_STR_D', message: `梯梁高 ${sg.depth} 必须大于踢面高 ${st.riser}（否则相邻梁段在接缝处不重叠、支承链断开）` });
     if (!(Math.abs(st.landing_thickness - st.riser) <= 0.5)) errors.push({ code: 'E_STAIR_LT', message: `平台板厚 ${st.landing_thickness} 必须等于踢面高 ${st.riser}（平台边缘构成第 13 级踢面）` });
     // 两跑必须正好覆盖 12 个踏面深（0.5 mm 容差），否则中间平台/到达平台接不上
     const flightSpan = (h / st.riser / 2 - 1) * st.tread;
@@ -338,18 +340,23 @@
       // 东西筒壁在 y 方向覆盖角部（避免与南/北壁重叠）
     }
 
-    /* 10. 楼梯：双跑，每跑 12 级踏面（13 个竖向高差）
+    /* 10. 楼梯：双跑、梁式构造（锯齿形梯梁 + 踏步板）
      *
-     * 一级踏步拆成三个有名字的构件（STAGE17-FIX）：
-     *   STAIR-s-A-k     踏面板 tread × 梯段宽 × tread_thickness，顶面 = 该级标高
-     *   STAIR-s-A-k-R   踢面板 riser_thickness 宽 × tread_thickness 下方那一段（高 = riser − 踏面厚）
-     *   STAIR-s-A-k-W   梯段板（waist），托在踏面下，沿行进方向逐级错台
-     * 平台板厚取 = 踢面高，平台边缘自身构成本跑第 13 级踢面；
-     * 平台向梯段伸出 riser_thickness，与起步/到达踏面形成真实面接触（不是贴边）。
+     * 构造（STAGE17-FIX2）：
+     *   STAIR-s-A-k        踏面板 tread × 梯段宽 × tread_thickness，顶面 = 该级标高
+     *   STAIR-s-A-k-R      踢面板 riser_thickness 宽 × 净宽 × (riser − 踏面厚)，顶面顶住踏面底，
+     *                      夹在两根梯梁之间（净宽 = 梯段宽 − 2×梁宽）
+     *   STAIR-s-A-STR-1|2-k 梯梁段：每跑每侧一根锯齿形梯梁，逐级一段。段顶 = 该级踏面底，
+     *                      梁高 stringer.depth > 踢面高，因此相邻段在竖直接缝处重叠 ≥ depth − riser，
+     *                      12 段首尾相接成一条从下平台通到上平台的连续支承链（E7 检查）。
+     *   A 跑起步段从平台外皮（fx0 + riser_thickness）起，梁端抵在平台竖向侧面上；
+     *   B 跑同理抵在中间平台西侧面上。上端经末级踏步与到达平台相接。
+     *   平台板厚 = 踢面高，平台边缘自身构成本跑第 13 级踢面。
      */
     const riser = p.stair.riser, tread = p.stair.tread;
     const tt = p.stair.tread_thickness, rt = p.stair.riser_thickness;
-    const wt = p.stair.waist_thickness, lt = p.stair.landing_thickness;
+    const lt = p.stair.landing_thickness;
+    const sw = p.stair.stringer.width, sd = p.stair.stringer.depth;
     const fw = p.stair.flight_width;
     const well = p.stair.well;
     const fx0 = p.stair.flights.x0, fx1 = p.stair.flights.x1;
@@ -358,48 +365,48 @@
     for (const s of p.storeys) {
       const z0 = s.z0;
       // 楼层平台：顶 = 本层楼面，厚 = 踢面高（平台边缘即本跑第 13 级踢面）
-      // 向东伸出 rt，托住 A 跑起步踢面板；向西的到达边由下一层的同一块平台承担
       comps.push(mk(`STAIR-${s.index}-LOW`, 'stair_landing', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
         well.x0, fx0 + rt, well.y0, well.y1, z0 - lt, z0,
-        { kind: 'lower_landing', thickness_mm: lt, note: '楼层平台：边缘构成第 13 级踢面，向东伸出托住 A 跑起步' }));
-      // 中间平台：顶 = +1950，厚 = 踢面高；向西伸出 rt，托住 B 跑起步
+        { kind: 'lower_landing', thickness_mm: lt, note: '楼层平台：边缘构成第 13 级踢面，向东伸出托住 A 跑起步踢面与梯梁端' }));
+      // 中间平台：顶 = +1950，厚 = 踢面高；西边缘托住 B 跑起步
       comps.push(mk(`STAIR-${s.index}-MID`, 'stair_landing', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
         fx1 - rt, c.x1 - t, well.y0, well.y1, z0 + midZ - lt, z0 + midZ,
-        { kind: 'mid_landing', thickness_mm: lt, note: '中间平台：边缘构成 A 跑第 13 级踢面，向西伸出托住 B 跑起步' }));
+        { kind: 'mid_landing', thickness_mm: lt, note: '中间平台：边缘构成 A 跑第 13 级踢面，西边缘托住 B 跑起步梯梁端' }));
 
-      // 第一跑：+x 上行，y 带 [well.y0, well.y0+fw]
-      const ay0 = well.y0, ay1 = well.y0 + fw;
-      for (let k = 1; k <= nTreads; k++) {
-        const xf = fx0 + (k - 1) * tread;           // 该级前缘
-        const zt = z0 + k * riser;                  // 该级踏面顶
-        comps.push(mk(`STAIR-${s.index}-A-${k}`, 'stair_step', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
-          xf, xf + tread, ay0, ay1, zt - tt, zt,
-          { flight: 'A', step: k, tread_mm: tread, thickness_mm: tt, top_z: zt,
-            note: '第一跑踏面板（顶面=该级标高）' }));
-        comps.push(mk(`STAIR-${s.index}-A-${k}-R`, 'stair_riser', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
-          xf, xf + rt, ay0, ay1, zt - riser, zt - tt,
-          { flight: 'A', step: k, width_mm: rt, height_mm: riser - tt, rises_to: zt,
-            note: '第一跑踢面板（高=踢面高−踏面厚，上方由踏面边缘补齐 150）' }));
-        comps.push(mk(`STAIR-${s.index}-A-${k}-W`, 'stair_waist', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
-          xf + rt, xf + tread, ay0, ay1, zt - tt - wt, zt - tt,
-          { flight: 'A', step: k, thickness_mm: wt, note: '第一跑梯段板（逐级错台，托住踏面板）' }));
-      }
-      // 第二跑：-x 上行，y 带 [well.y1-fw, well.y1]
-      const by0 = well.y1 - fw, by1 = well.y1;
-      for (let k = 1; k <= nTreads; k++) {
-        const xb = fx1 - (k - 1) * tread;           // 该级前缘（+x 侧）
-        const zt = z0 + midZ + k * riser;
-        comps.push(mk(`STAIR-${s.index}-B-${k}`, 'stair_step', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
-          xb - tread, xb, by0, by1, zt - tt, zt,
-          { flight: 'B', step: k, tread_mm: tread, thickness_mm: tt, top_z: zt,
-            note: '第二跑踏面板（顶面=该级标高）' }));
-        comps.push(mk(`STAIR-${s.index}-B-${k}-R`, 'stair_riser', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
-          xb - rt, xb, by0, by1, zt - riser, zt - tt,
-          { flight: 'B', step: k, width_mm: rt, height_mm: riser - tt, rises_to: zt,
-            note: '第二跑踢面板（−x 上行，踢面在高 x 侧）' }));
-        comps.push(mk(`STAIR-${s.index}-B-${k}-W`, 'stair_waist', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
-          xb - tread, xb - rt, by0, by1, zt - tt - wt, zt - tt,
-          { flight: 'B', step: k, thickness_mm: wt, note: '第二跑梯段板（逐级错台）' }));
+      const flights = [
+        { f: 'A', y0: well.y0, dir: 1 },              // +x 上行
+        { f: 'B', y0: well.y1 - fw, dir: -1 }         // −x 上行
+      ];
+      for (const fl of flights) {
+        const ay0 = fl.y0, ay1 = fl.y0 + fw;
+        const ry0 = ay0 + sw, ry1 = ay1 - sw;         // 两梁之间净宽（踢面板只占净宽）
+        const sides = [
+          { n: 1, y0: ay0, y1: ay0 + sw },
+          { n: 2, y0: ay1 - sw, y1: ay1 }
+        ];
+        for (let k = 1; k <= nTreads; k++) {
+          const xf = fl.dir > 0 ? fx0 + (k - 1) * tread : fx1 - k * tread;   // 该级踏面西边
+          const zt = fl.dir > 0 ? z0 + k * riser : z0 + midZ + k * riser;    // 该级踏面顶
+          const xr0 = fl.dir > 0 ? xf : xf + tread - rt;                     // 踢面板位于前缘
+          comps.push(mk(`STAIR-${s.index}-${fl.f}-${k}`, 'stair_step', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
+            xf, xf + tread, ay0, ay1, zt - tt, zt,
+            { flight: fl.f, step: k, tread_mm: tread, thickness_mm: tt, top_z: zt,
+              note: '踏面板（顶面=该级标高，两端搁在两根梯梁上）' }));
+          comps.push(mk(`STAIR-${s.index}-${fl.f}-${k}-R`, 'stair_riser', 'circulation', s.level_below, SYSTEM.CIRCULATION, 'circulation',
+            xr0, xr0 + rt, ry0, ry1, zt - riser, zt - tt,
+            { flight: fl.f, step: k, width_mm: rt, height_mm: riser - tt, clear_width_mm: ry1 - ry0, rises_to: zt,
+              note: '踢面板（夹在两梁之间，高=踢面高−踏面厚，上方由踏面边缘补齐 150）' }));
+          // 梯梁段：顶 = 踏面底；A 跑首段从平台外皮起，B 跑首段止于中间平台西面
+          const sx0 = fl.dir > 0 ? (k === 1 ? fx0 + rt : xf) : xf;
+          const sx1 = fl.dir > 0 ? xf + tread : (k === 1 ? fx1 - rt : xf + tread);
+          for (const side of sides) {
+            comps.push(mk(`STAIR-${s.index}-${fl.f}-STR-${side.n}-${k}`, 'stair_stringer', 'circulation',
+              s.level_below, SYSTEM.CIRCULATION, 'circulation',
+              sx0, sx1, side.y0, side.y1, zt - tt - sd, zt - tt,
+              { flight: fl.f, side: side.n, step: k, width_mm: sw, depth_mm: sd,
+                top_z: zt - tt, note: '锯齿形梯梁段（梁顶托该级踏面底，段间竖直接缝重叠成连续支承链）' }));
+          }
+        }
       }
     }
 
@@ -661,15 +668,48 @@
         from: `STAIR-${s.index}-MID`, to: `CORE-W-S${s.index}-E-1`, plane: 'x', tolerance_mm: units.TOL_MM,
         note: '中间平台东边缘搭在核心筒东壁（门洞以南段）'
       });
+      /* 梯段支承：两侧锯齿形梯梁
+         - 梁段 k 与 k+1 在竖直接缝处面接触（梁高 > 踢面高，重叠 ≥ depth − riser）
+         - 梁段 1 的端面抵在平台竖向侧面上（A 跑→楼层平台东面，B 跑→中间平台西面）
+         - 每级踏面两端各搁在一根梁上（z 向面接触，接触宽度 = 梁宽）
+         - 上端经末级踏面与到达平台相接（stair_flight_top） */
+      for (const f of ['A', 'B']) {
+        const startLanding = f === 'A' ? `STAIR-${s.index}-LOW` : `STAIR-${s.index}-MID`;
+        for (const side of [1, 2]) {
+          push({
+            id: `REL-STAIR-${s.index}-${f}-STR${side}-BASE`, kind: 'stair_flight_base',
+            from: `STAIR-${s.index}-${f}-STR-${side}-1`, to: startLanding, plane: 'x', tolerance_mm: units.TOL_MM,
+            note: '梯梁下端面抵在平台竖向侧面上（梁端搭接，不是贴边）'
+          });
+          for (let k = 1; k < nT; k++) {
+            push({
+              id: `REL-STAIR-${s.index}-${f}-STR${side}-LINK-${k}`, kind: 'stair_stringer_segment_link',
+              from: `STAIR-${s.index}-${f}-STR-${side}-${k}`, to: `STAIR-${s.index}-${f}-STR-${side}-${k + 1}`,
+              plane: 'x', tolerance_mm: units.TOL_MM,
+              note: '锯齿形梯梁第 k 段与第 k+1 段竖直接缝面接触（连续支承链）'
+            });
+          }
+        }
+        for (let k = 1; k <= nT; k++) {
+          for (const side of [1, 2]) {
+            push({
+              id: `REL-STAIR-${s.index}-${f}-T${k}-STR${side}`, kind: 'stair_tread_on_stringer',
+              from: `STAIR-${s.index}-${f}-${k}`, to: `STAIR-${s.index}-${f}-STR-${side}-${k}`,
+              plane: 'z', tolerance_mm: units.TOL_MM,
+              note: '踏面一端搁在梯梁顶面上（每级两级支承）'
+            });
+          }
+        }
+      }
       push({
         id: `REL-STAIR-${s.index}-A-BASE`, kind: 'stair_flight_base',
         from: `STAIR-${s.index}-A-1-R`, to: `STAIR-${s.index}-LOW`, plane: 'z', tolerance_mm: units.TOL_MM,
-        note: '第一跑起步踢面板直接立在楼层平台上（平台向东伸出 30 mm 形成面接触）'
+        note: '第一跑起步踢面板立在楼层平台上（平台向东伸出 30 mm 形成面接触）'
       });
       push({
         id: `REL-STAIR-${s.index}-B-BASE`, kind: 'stair_flight_base',
         from: `STAIR-${s.index}-B-1-R`, to: `STAIR-${s.index}-MID`, plane: 'z', tolerance_mm: units.TOL_MM,
-        note: '第二跑起步踢面板直接立在中间平台上（平台向西伸出 30 mm 形成面接触）'
+        note: '第二跑起步踢面板立在中间平台上（平台向西伸出 30 mm 形成面接触）'
       });
       push({
         id: `REL-STAIR-${s.index}-A-TOP`, kind: 'stair_flight_top',

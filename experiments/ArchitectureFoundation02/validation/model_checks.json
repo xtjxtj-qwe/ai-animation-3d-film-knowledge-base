@@ -3,13 +3,13 @@
   "model": {
     "name": "SIX-STOREY-STRUCTURAL-SYSTEMS-DEMO",
     "revision": "A0-R1",
-    "hash": "9b9ebbf9",
-    "components": 940,
-    "relations": 848
+    "hash": "77a5b717",
+    "components": 1084,
+    "relations": 1424
   },
   "summary": {
-    "total": 25,
-    "passed": 25,
+    "total": 26,
+    "passed": 26,
     "failed": 0,
     "byGroup": {
       "A": {
@@ -29,8 +29,8 @@
         "passed": 4
       },
       "E": {
-        "total": 6,
-        "passed": 6
+        "total": 7,
+        "passed": 7
       },
       "F": {
         "total": 4,
@@ -49,7 +49,7 @@
       "group": "A",
       "name": "构件 ID 唯一、尺寸为正、楼层有效",
       "pass": true,
-      "detail": "940 构件全部合法"
+      "detail": "1084 构件全部合法"
     },
     {
       "id": "A2-LEVEL-DATUM",
@@ -63,14 +63,14 @@
       "group": "A",
       "name": "构件之间无未声明的体积穿插",
       "pass": true,
-      "detail": "940 构件两两比对，0 处体积穿插"
+      "detail": "1084 构件两两比对，0 处体积穿插"
     },
     {
       "id": "A4-RELATION-INTEGRITY",
       "group": "A",
       "name": "关系 ID 唯一且两端构件都存在",
       "pass": true,
-      "detail": "848 条关系全部可追溯"
+      "detail": "1424 条关系全部可追溯"
     },
     {
       "id": "B1-BEAM-ENDS-ON-COLUMN",
@@ -152,9 +152,9 @@
     {
       "id": "E2-STAIR-TREADS",
       "group": "E",
-      "name": "踏面深度/厚度恒定、逐级连续、方向正确、梯段板托住踏面、楼梯构件互不穿插",
+      "name": "踏面深度/厚度恒定、逐级连续、方向正确、梯梁顶托踏面底、楼梯构件互不穿插",
       "pass": true,
-      "detail": "12 级/跑 × 2 跑 × 6 层，踏面 280×60，梯段板 120"
+      "detail": "12 级/跑 × 2 跑 × 6 层，踏面 280×60，梯梁 150×300"
     },
     {
       "id": "E3-STAIR-LANDINGS",
@@ -185,6 +185,13 @@
       "detail": "5 组井道壁 × 6 层连续"
     },
     {
+      "id": "E7-STAIR-STRINGER-PATH",
+      "group": "E",
+      "name": "梯梁两侧连续成链、两端真实连接平台、每级踏面双梁支承、无悬空无穿插",
+      "pass": true,
+      "detail": "24 条梯梁链（6 层 × 2 跑 × 2 侧）× 12 段，梁 150×300，接缝重叠 150 mm"
+    },
+    {
       "id": "F1-NO-BEAM-IN-CORE",
       "group": "F",
       "name": "核心筒净空内没有梁穿过",
@@ -203,7 +210,7 @@
       "group": "F",
       "name": "楼梯不穿透楼板/核心筒楼面",
       "pass": true,
-      "detail": "444 个楼梯构件与 59 块楼板无穿插"
+      "detail": "588 个楼梯构件与 59 块楼板无穿插"
     },
     {
       "id": "F4-LIFT-VOID-EXCLUSIVE",

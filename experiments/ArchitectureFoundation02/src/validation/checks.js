@@ -323,7 +323,7 @@
     (function E2() {
       const errs = [];
       const nT = p.derived.treads_per_flight;
-      const tread = p.stair.tread, tt = p.stair.tread_thickness, rt = p.stair.riser_thickness, wt = p.stair.waist_thickness;
+      const tread = p.stair.tread, tt = p.stair.tread_thickness;
       const fw = p.stair.flight_width;
       const well = p.stair.well;
       for (const s of p.storeys) {
@@ -354,16 +354,19 @@
             const rise = upOrder[i + 1].z_range[1] - upOrder[i].z_range[1];
             if (!units.isClose(rise, p.stair.riser, TOL)) errs.push(`S${s.index}${f} ${upOrder[i].id}→${upOrder[i + 1].id} 上升 ${rise.toFixed(1)}（方向或标高错误）`);
           }
-          /* 梯段板：每级一块，托在踏面下，从踏面前缘退让 rt，厚度恒定 */
-          for (let k = 1; k <= nT; k++) {
-            const w = model.byId.get(`STAIR-${s.index}-${f}-${k}-W`);
-            const t = model.byId.get(`STAIR-${s.index}-${f}-${k}`);
-            if (!w) { errs.push(`STAIR-${s.index}-${f}-${k}-W 梯段板缺失`); continue; }
-            if (!units.isClose(w.size[2], wt, TOL)) errs.push(`${w.id} 梯段板厚 ${w.size[2]} ≠ ${wt}`);
-            if (!units.isClose(w.z_range[1], t.z_range[0], TOL)) errs.push(`${w.id} 顶未托住踏面底`);
-            if (!units.isClose(w.size[1], fw, TOL)) errs.push(`${w.id} 梯段板宽 ${w.size[1]} ≠ ${fw}`);
+          /* 梯梁：不是垫块，是连续支承链的一部分。每级两块（两侧），梁顶=踏面底，梁高恒定 */
+          const sw = p.stair.stringer.width, sd = p.stair.stringer.depth;
+          for (const side of [1, 2]) {
+            for (let k = 1; k <= nT; k++) {
+              const sg = model.byId.get(`STAIR-${s.index}-${f}-STR-${side}-${k}`);
+              if (!sg) { errs.push(`STAIR-${s.index}-${f}-STR-${side}-${k} 梯梁段缺失`); continue; }
+              if (!units.isClose(sg.size[1], sw, TOL)) errs.push(`${sg.id} 梁宽 ${sg.size[1]} ≠ ${sw}`);
+              if (!units.isClose(sg.size[2], sd, TOL)) errs.push(`${sg.id} 梁高 ${sg.size[2]} ≠ ${sd}`);
+              if (!units.isClose(sg.z_range[1], model.byId.get(`STAIR-${s.index}-${f}-${k}`).z_range[0], TOL)) errs.push(`${sg.id} 梁顶未顶住踏面底`);
+            }
           }
-          /* 同层楼梯构件之间不得有未声明的体积穿插（踏面/踢面/梯段板/平台） */
+          /* 同层楼梯构件之间不得有未声明的体积穿插（踏面/踢面/梯梁/平台）。
+             梯梁与踏面之间只有 z 向贴面，若梁顶抬高就会在这里暴露。 */
           const parts = model.components.filter(c => c.type.indexOf('stair_') === 0 && c.level === s.level_below);
           for (let i = 0; i < parts.length; i++) for (let j = i + 1; j < parts.length; j++) {
             const v = overlapVolume(parts[i], parts[j]);
@@ -371,8 +374,8 @@
           }
         }
       }
-      add('E2-STAIR-TREADS', 'E', '踏面深度/厚度恒定、逐级连续、方向正确、梯段板托住踏面、楼梯构件互不穿插', errs.length === 0,
-        errs.length ? errs.slice(0, 4).join('; ') : `${nT} 级/跑 × 2 跑 × ${p.storeys.length} 层，踏面 ${tread}×${tt}，梯段板 ${wt}`);
+      add('E2-STAIR-TREADS', 'E', '踏面深度/厚度恒定、逐级连续、方向正确、梯梁顶托踏面底、楼梯构件互不穿插', errs.length === 0,
+        errs.length ? errs.slice(0, 4).join('; ') : `${nT} 级/跑 × 2 跑 × ${p.storeys.length} 层，踏面 ${tread}×${tt}，梯梁 ${p.stair.stringer.width}×${p.stair.stringer.depth}`);
     })();
 
     (function E3() {
@@ -488,6 +491,89 @@
         errs.length ? errs.slice(0, 3).join('; ') : `${groups.size} 组井道壁 × ${p.storeys.length} 层连续`);
     })();
 
+    /* E7. 梯段支承结构（锯齿形梯梁）—— 不是数量检查，是支承路径的连通性检查
+       1. 每跑两侧各一根梯梁，共 nT 段；梁宽/梁高恒定，梁顶 = 该级踏面底
+       2. 相邻梁段在竖直接缝处真实面接触（间隙 ≤ TOL、接触面积 > 0），首尾相接成连续支承链
+       3. 梁段 1 的端面真实抵在平台竖向侧面上（A 跑→楼层平台，B 跑→中间平台）
+       4. 每级踏面两端各有一根梁托住（z 向面接触，面积 ≥ 梁宽 × 200）
+       5. 链条末端经末级踏面与到达平台衔接（顶层经屋面收口，见 GAP-115）
+       6. 梯梁与筒壁/井壁/楼板/平台之间没有未声明的穿插 */
+    (function E7() {
+      const errs = [];
+      const nT = p.derived.treads_per_flight;
+      const sw = p.stair.stringer.width, sd = p.stair.stringer.depth;
+      const riser = p.stair.riser;
+      const plates = model.components.filter(c => c.type === 'slab' || c.type === 'core_floor' ||
+        c.type === 'wall_core' || c.type === 'lift_shaft_wall');
+      let chains = 0;
+      for (const s of p.storeys) {
+        for (const f of ['A', 'B']) {
+          const startLanding = model.byId.get(f === 'A' ? `STAIR-${s.index}-LOW` : `STAIR-${s.index}-MID`);
+          for (const side of [1, 2]) {
+            const segs = [];
+            for (let k = 1; k <= nT; k++) {
+              const seg = model.byId.get(`STAIR-${s.index}-${f}-STR-${side}-${k}`);
+              const tread = model.byId.get(`STAIR-${s.index}-${f}-${k}`);
+              if (!seg) { errs.push(`S${s.index}${f} 第 ${side} 侧梯梁第 ${k} 段缺失（支承链断开）`); continue; }
+              if (!tread) { errs.push(`S${s.index}${f} 第 ${k} 级踏面缺失`); continue; }
+              segs.push({ k, seg, tread });
+              if (!units.isClose(seg.size[1], sw, TOL)) errs.push(`${seg.id} 梁宽 ${seg.size[1]} ≠ ${sw}`);
+              if (!units.isClose(seg.size[2], sd, TOL)) errs.push(`${seg.id} 梁高 ${seg.size[2]} ≠ ${sd}`);
+              if (!units.isClose(seg.z_range[1], tread.z_range[0], TOL)) errs.push(`${seg.id} 梁顶 ${seg.z_range[1]} ≠ 踏面底 ${tread.z_range[0]}`);
+              if (!(sd > riser)) errs.push(`${seg.id} 梁高 ${sd} 不大于踢面 ${riser}，相邻段在接缝处不重叠`);
+            }
+            if (segs.length !== nT) { errs.push(`S${s.index}${f} 第 ${side} 侧梯梁只有 ${segs.length}/${nT} 段`); continue; }
+            /* 1) 段间连续 */
+            for (let i = 0; i + 1 < segs.length; i++) {
+              const a = segs[i].seg, b = segs[i + 1].seg;
+              const c = geo.contact(a, b, TOL);
+              if (!c || c.axis !== 'x' || !(c.area_mm2 > 0)) errs.push(`${a.id} ↔ ${b.id} 未连续（接缝无面接触）`);
+              else if (Math.abs(c.gap_mm) > TOL) errs.push(`${a.id} ↔ ${b.id} 接缝间隙 ${c.gap_mm.toFixed(2)}`);
+              if (!units.isClose(a.z_range[1] + riser, b.z_range[1], TOL)) errs.push(`${a.id}→${b.id} 梁顶上升 ≠ 踢面 ${riser}`);
+            }
+            /* 2) 下端抵在平台上 */
+            if (!startLanding) errs.push(`S${s.index}${f} 起始平台缺失`);
+            else {
+              const c = geo.contact(segs[0].seg, startLanding, TOL);
+              if (!c || c.axis !== 'x' || !(c.area_mm2 > 0)) errs.push(`${segs[0].seg.id} 端部未抵在 ${startLanding.id} 上（悬空）`);
+            }
+            /* 3) 每级踏面两端各被一根梁托住 */
+            for (const item of segs) {
+              const c = geo.contact(item.tread, item.seg, TOL);
+              if (!c || c.axis !== 'z' || !(c.area_mm2 >= sw * 200 - 1)) errs.push(`${item.tread.id} 未被 ${item.seg.id} 有效托住（接触面积 ${c ? Math.round(c.area_mm2) : 0} mm²）`);
+            }
+            /* 4) 上端经末级踏面接到到达平台：A 跑→本层中间平台，B 跑→上层楼层平台 */
+            const topTread = segs[nT - 1].tread;
+            const upperId = f === 'A' ? `STAIR-${s.index}-MID`
+              : (s.index < p.storeys.length ? `STAIR-${s.index + 1}-LOW` : null);
+            const upper = upperId ? model.byId.get(upperId) : null;
+            if (upper) {
+              const c = geo.contact(topTread, upper, TOL);
+              if (!c || c.axis !== 'z' || !(c.area_mm2 > 0)) errs.push(`S${s.index}${f} 上端 ${topTread.id} 未接到 ${upper.id}`);
+            } else if (!units.isClose(topTread.z_range[1], s.z1 - riser, TOL)) {
+              /* 顶层：屋面未开洞，到达面由屋面边缘承担，这里只核对末级踏面标高（GAP-115） */
+              errs.push(`S${s.index}${f} 顶层末级踏面顶 ${topTread.z_range[1]} ≠ ${s.z1 - riser}`);
+            }
+            /* 5) 梯梁不得穿墙/穿板/穿平台 */
+            for (const item of segs) {
+              for (const pl of plates) {
+                const v = overlapVolume(item.seg, pl);
+                if (v > 1000) errs.push(`${item.seg.id} × ${pl.id} 穿插 ${Math.round(v / 1000)}k mm³`);
+              }
+              for (const land of [`STAIR-${s.index}-LOW`, `STAIR-${s.index}-MID`]) {
+                const L = model.byId.get(land);
+                if (L && overlapVolume(item.seg, L) > 1000) errs.push(`${item.seg.id} × ${L.id} 穿插`);
+              }
+            }
+            chains++;
+          }
+        }
+      }
+      add('E7-STAIR-STRINGER-PATH', 'E', '梯梁两侧连续成链、两端真实连接平台、每级踏面双梁支承、无悬空无穿插', errs.length === 0,
+        errs.length ? errs.slice(0, 4).join('; ')
+          : `${chains} 条梯梁链（${p.storeys.length} 层 × 2 跑 × 2 侧）× ${nT} 段，梁 ${sw}×${sd}，接缝重叠 ${sd - riser} mm`);
+    })();
+
     /* F. 空间冲突 ---------------------------------------------------------- */
     (function F1() {
       const coreBox = { min: [p.core.x0, p.core.y0, 0], max: [p.core.x1, p.core.y1, p.storeys.length * h] };
@@ -503,7 +589,7 @@
       const well = { min: [p.stair.well.x0, p.stair.well.y0, 0], max: [p.stair.well.x1, p.stair.well.y1, p.storeys.length * h - slab] };
       const intruders = [];
       for (const c of model.components) {
-        if (c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_waist' || c.type === 'stair_landing') continue;
+        if (c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_stringer' || c.type === 'stair_landing') continue;
         if (c.type === 'wall_core' || c.type === 'lift_shaft_wall') continue; // 边界墙体可贴边
         const inter = c.bbox.max[0] > well.min[0] + TOL && c.bbox.min[0] < well.max[0] - TOL &&
           c.bbox.max[1] > well.min[1] + TOL && c.bbox.min[1] < well.max[1] - TOL &&
@@ -515,7 +601,7 @@
     })();
 
     (function F3() {
-      const stair = model.components.filter(c => c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_waist' || c.type === 'stair_landing');
+      const stair = model.components.filter(c => c.type === 'stair_step' || c.type === 'stair_riser' || c.type === 'stair_stringer' || c.type === 'stair_landing');
       const plates = model.components.filter(c => c.type === 'slab' || c.type === 'core_floor');
       const bad = [];
       for (const s of stair) for (const p2 of plates) {
@@ -556,7 +642,7 @@
       // 非结构类不得标成 structural（防止只改角色绕过结构身份判定）
       const structuralTypes = new Set(['foundation', 'column', 'beam_x', 'beam_y', 'beam_secondary',
         'slab', 'core_floor', 'wall_shear', 'wall_core']);
-      const circulationTypes = new Set(['stair_step', 'stair_riser', 'stair_waist', 'stair_landing', 'lift_shaft_wall', 'lift_door', 'lift_car']);
+      const circulationTypes = new Set(['stair_step', 'stair_riser', 'stair_stringer', 'stair_landing', 'lift_shaft_wall', 'lift_door', 'lift_car']);
       for (const c of model.components) {
         if (structuralTypes.has(c.type) && c.role !== 'structural') errs.push(`${c.id} ${c.type} 应为结构构件`);
         if (circulationTypes.has(c.type) && c.role !== 'circulation') errs.push(`${c.id} ${c.type} 应为交通构件`);

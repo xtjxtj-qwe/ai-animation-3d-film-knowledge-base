@@ -57,12 +57,15 @@
 
     /* 双跑楼梯：26 级 × 150 = 3900；每跑 12 级踏面（13 个竖向高差）；踏步 280；平台 1200
      *
-     * 几何口径（STAGE17-FIX 重写）：
-     *   一级踏步 = 踏面板（tread × 梯段宽 × tread_thickness）
-     *            + 踢面板（riser_thickness 宽 × 梯段宽 × riser − tread_thickness 高，藏在踏面下方）
-     *            + 梯段板（waist_thickness 厚，托在踏面下方，沿行进方向逐级错台）
+     * 构造类型（STAGE17-FIX2 定案）：**梁式楼梯（锯齿形梯梁 / 钢梁式踏步板）**
+     *   一级踏步 = 踏面板（tread × 梯段宽 × tread_thickness，顶面 = 该级标高）
+     *            + 踢面板（riser_thickness 宽 × 净宽 × (riser − tread_thickness) 高，夹在两梁之间）
+     *   梯段支承 = 两侧各一根锯齿形梯梁（stringer），逐级一段、段间以竖直接缝面接触，
+     *              梁顶与该级踏面底齐平（踏步板搁在两根梁上，两侧各 150 宽接触面），
+     *              梁高 stringer.depth 必须大于踢面高，否则相邻段在接缝处不会重叠。
      *   平台板厚 = 踢面高，平台边缘因此自身构成该跑的最后一个踢面（第 13 级高差）。
-     *   平台向梯段方向伸出 riser_thickness，与起步/到达的踏面形成真实面接触。 */
+     *   梯梁下端抵在下平台的竖向侧面（梁端搭接），上端经末级踏步与到达平台相接（见 E7）。
+     *   锯齿形是对斜梁的阶梯近似：真实连续斜面需要非轴对齐几何，记为 GAP-116。 */
     stair: {
       riser: 150,
       tread: 280,
@@ -71,8 +74,8 @@
       gap: 150,
       tread_thickness: 60,
       riser_thickness: 30,
-      waist_thickness: 120,
       landing_thickness: 150,
+      stringer: { width: 150, depth: 300 },
       well: { x0: 6800, x1: 12560, y0: 6800, y1: 9350 },
       flights: { x0: 8000, x1: 11360, gap_y0: 8000, gap_y1: 8150 }
     },

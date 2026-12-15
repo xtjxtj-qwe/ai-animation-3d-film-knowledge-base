@@ -57,3 +57,61 @@ SUMMARY 14/14 passed, 0 failed
 exit_code : 0
 duration  : 9.5 s
 finished  : 2026-12-15T12:21:02.371Z
+==============================================================================
+time      : 2026-12-15T12:50:35.491Z  (local Tue Dec 15 2026 20:50:35 GMT+0800 (中国标准时间))
+host      : DESKTOP-LIUV0SU  win32 10.0.19045
+node      : v26.11.1
+cwd       : G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation02
+command   : node tests/run_browser_qa.mjs
+------------------------------------------------------------------------------
+PASS B01-READY 场景加载并完成模型构建 :: three r160 构件 1084
+PASS B02-HASH-PARITY Node 与浏览器模型哈希一致 :: browser 77a5b717 / node 77a5b717
+PASS B03-COUNT-PARITY 构件/关系数量一致 :: 1084/1424 vs 1084/1424
+PASS B04-SLAB-EDGE-PARITY 板四边支承关系数一致（slabs×4） :: browser 196 / node 196
+PASS B05-CHECKS-IN-BROWSER 浏览器内 25 项检查全通过 :: 26/26
+PASS B06-STATE-A A 完整建筑：外围护与隔墙可见 :: 外围护/隔墙 36，结构 411，总可见 1084
+PASS B07-STATE-B B 结构裸露：外围护/隔墙隐藏，结构仍在 :: 外围护/隔墙 0，结构 411
+PASS B08-STATE-C C 分层拆解：外围护已隐藏、结构构件整体上移分离 :: 结构 411，总可见 1048
+PASS B09-FRAME-DETERMINISM 同一帧两次求值位置完全一致 :: 第 120 帧快照 30 个构件一致
+PASS B10-FRAME-MOTION 首帧与拆解帧位置不同（存在真实构件运动） :: 第 0 帧 ≠ 第 120 帧
+PASS B11-FRAME-MONOTONIC 第 60 帧介于首帧与拆解帧之间（无跳变） :: 三帧互不相同
+PASS B12-SECTION-VIEW 剖切视图启用裁剪平面 :: clipping plane y=9300
+PASS B13-SYSTEM-VIEWS 六种体系样本均可渲染 :: masonry,frame,shear_wall,frame_shear,frame_core,steel_frame
+PASS B14-NO-PAGE-ERRORS 运行期间无页面异常 :: 0 error
+
+SUMMARY 14/14 passed, 0 failed
+
+
+------------------------------------------------------------------------------
+exit_code : 0
+duration  : 8.4 s
+finished  : 2026-12-15T12:50:43.917Z
+==============================================================================
+time      : 2026-12-15T12:52:52.057Z  (local Tue Dec 15 2026 20:52:52 GMT+0800 (中国标准时间))
+host      : DESKTOP-LIUV0SU  win32 10.0.19045
+node      : v26.11.1
+cwd       : G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation02
+command   : node tests/run_browser_qa.mjs
+------------------------------------------------------------------------------
+PASS B01-READY 场景加载并完成模型构建 :: three r160 构件 1084
+PASS B02-HASH-PARITY Node 与浏览器模型哈希一致 :: browser 77a5b717 / node 77a5b717
+PASS B03-COUNT-PARITY 构件/关系数量一致 :: 1084/1424 vs 1084/1424
+PASS B04-SLAB-EDGE-PARITY 板四边支承关系数一致（slabs×4） :: browser 196 / node 196
+PASS B05-CHECKS-IN-BROWSER 浏览器内 26 项检查全通过 :: 26/26
+PASS B06-STATE-A A 完整建筑：外围护与隔墙可见 :: 外围护/隔墙 36，结构 411，总可见 1084
+PASS B07-STATE-B B 结构裸露：外围护/隔墙隐藏，结构仍在 :: 外围护/隔墙 0，结构 411
+PASS B08-STATE-C C 分层拆解：外围护已隐藏、结构构件整体上移分离 :: 结构 411，总可见 1048
+PASS B09-FRAME-DETERMINISM 同一帧两次求值位置完全一致 :: 第 120 帧快照 30 个构件一致
+PASS B10-FRAME-MOTION 首帧与拆解帧位置不同（存在真实构件运动） :: 第 0 帧 ≠ 第 120 帧
+PASS B11-FRAME-MONOTONIC 第 60 帧介于首帧与拆解帧之间（无跳变） :: 三帧互不相同
+PASS B12-SECTION-VIEW 剖切视图启用裁剪平面 :: clipping plane y=9300
+PASS B13-SYSTEM-VIEWS 六种体系样本均可渲染 :: masonry,frame,shear_wall,frame_shear,frame_core,steel_frame
+PASS B14-NO-PAGE-ERRORS 运行期间无页面异常 :: 0 error
+
+SUMMARY 14/14 passed, 0 failed
+
+
+------------------------------------------------------------------------------
+exit_code : 0
+duration  : 9.0 s
+finished  : 2026-12-15T12:53:01.106Z

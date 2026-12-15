@@ -3,15 +3,15 @@
   "generated_by": "tests/run_browser_qa.mjs",
   "scene": "experiments/ArchitectureFoundation02/src/scenes/demo_scene.html",
   "node_parity": {
-    "node_hash": "9b9ebbf9",
-    "browser_hash": "9b9ebbf9",
-    "node_components": 940,
-    "browser_components": 940
+    "node_hash": "77a5b717",
+    "browser_hash": "77a5b717",
+    "node_components": 1084,
+    "browser_components": 1084
   },
   "states": {
     "A": {
-      "total": 940,
-      "visible": 940,
+      "total": 1084,
+      "visible": 1084,
       "byGroup": {
         "foundation": 16,
         "frame": 276,
@@ -19,7 +19,7 @@
         "core": 106,
         "wall": 36,
         "shear": 12,
-        "circulation": 445
+        "circulation": 589
       },
       "byType": {
         "foundation": 16,
@@ -36,7 +36,7 @@
         "stair_landing": 12,
         "stair_step": 144,
         "stair_riser": 144,
-        "stair_waist": 144,
+        "stair_stringer": 288,
         "lift_shaft_wall": 36,
         "lift_door": 12,
         "lift_car": 1
@@ -45,15 +45,15 @@
       "structureVisible": 411
     },
     "B": {
-      "total": 940,
-      "visible": 904,
+      "total": 1084,
+      "visible": 1048,
       "byGroup": {
         "foundation": 16,
         "frame": 276,
         "slab": 49,
         "core": 106,
         "shear": 12,
-        "circulation": 445
+        "circulation": 589
       },
       "byType": {
         "foundation": 16,
@@ -68,7 +68,7 @@
         "stair_landing": 12,
         "stair_step": 144,
         "stair_riser": 144,
-        "stair_waist": 144,
+        "stair_stringer": 288,
         "lift_shaft_wall": 36,
         "lift_door": 12,
         "lift_car": 1
@@ -77,15 +77,15 @@
       "structureVisible": 411
     },
     "C": {
-      "total": 940,
-      "visible": 904,
+      "total": 1084,
+      "visible": 1048,
       "byGroup": {
         "foundation": 16,
         "frame": 276,
         "slab": 49,
         "core": 106,
         "shear": 12,
-        "circulation": 445
+        "circulation": 589
       },
       "byType": {
         "foundation": 16,
@@ -100,7 +100,7 @@
         "stair_landing": 12,
         "stair_step": 144,
         "stair_riser": 144,
-        "stair_waist": 144,
+        "stair_stringer": 288,
         "lift_shaft_wall": 36,
         "lift_door": 12,
         "lift_car": 1
@@ -152,19 +152,19 @@
       "id": "B01-READY",
       "name": "场景加载并完成模型构建",
       "pass": true,
-      "detail": "three r160 构件 940"
+      "detail": "three r160 构件 1084"
     },
     {
       "id": "B02-HASH-PARITY",
       "name": "Node 与浏览器模型哈希一致",
       "pass": true,
-      "detail": "browser 9b9ebbf9 / node 9b9ebbf9"
+      "detail": "browser 77a5b717 / node 77a5b717"
     },
     {
       "id": "B03-COUNT-PARITY",
       "name": "构件/关系数量一致",
       "pass": true,
-      "detail": "940/848 vs 940/848"
+      "detail": "1084/1424 vs 1084/1424"
     },
     {
       "id": "B04-SLAB-EDGE-PARITY",
@@ -174,15 +174,15 @@
     },
     {
       "id": "B05-CHECKS-IN-BROWSER",
-      "name": "浏览器内 25 项检查全通过",
+      "name": "浏览器内 26 项检查全通过",
       "pass": true,
-      "detail": "25/25"
+      "detail": "26/26"
     },
     {
       "id": "B06-STATE-A",
       "name": "A 完整建筑：外围护与隔墙可见",
       "pass": true,
-      "detail": "外围护/隔墙 36，结构 411，总可见 940"
+      "detail": "外围护/隔墙 36，结构 411，总可见 1084"
     },
     {
       "id": "B07-STATE-B",
@@ -194,13 +194,13 @@
       "id": "B08-STATE-C",
       "name": "C 分层拆解：外围护已隐藏、结构构件整体上移分离",
       "pass": true,
-      "detail": "结构 411，总可见 904"
+      "detail": "结构 411，总可见 1048"
     },
     {
       "id": "B09-FRAME-DETERMINISM",
       "name": "同一帧两次求值位置完全一致",
       "pass": true,
-      "detail": "第 120 帧快照 26 个构件一致"
+      "detail": "第 120 帧快照 30 个构件一致"
     },
     {
       "id": "B10-FRAME-MOTION",

@@ -24,7 +24,7 @@ try {
     `${info.components}/${info.relations} vs ${nm.components}/${nm.relations}`);
   add('B04-SLAB-EDGE-PARITY', '板四边支承关系数一致（slabs×4）', info.relationsByKind.slab_on_beam === nm.relations_by_kind.slab_on_beam,
     `browser ${info.relationsByKind.slab_on_beam} / node ${nm.relations_by_kind.slab_on_beam}`);
-  add('B05-CHECKS-IN-BROWSER', '浏览器内 25 项检查全通过', info.checks && info.checks.ok,
+  add('B05-CHECKS-IN-BROWSER', '浏览器内 26 项检查全通过', info.checks && info.checks.ok,
     `${info.checks.passed}/${info.checks.total}`);
 
   /* 三状态切换 */
