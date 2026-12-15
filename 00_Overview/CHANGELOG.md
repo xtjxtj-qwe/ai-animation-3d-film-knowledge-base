@@ -17,6 +17,26 @@
 
 ---
 
+## 2026-12-15（MechanicalPhysicsInteraction01 · 第十四阶段：机械物理交互与混合动力学）
+- 变更类型：新增（物理适配层 / 混合场景 / 实验与测试 / 渲染证据 / 知识文档；只读复用 Stage13，不改其源码、公式、配置、帧数据）
+- 涉及条目：实验资产 `MECH-PHYS-001`；关联 `MECH-MULTI-001`（Stage13）、`MECH-GENEVA`、送料曲柄滑块；不升级既有领域条目状态
+- 知识来源：Rapier `@dimforge/rapier3d-compat@0.21.0`、cannon-es `0.20.0`、jolt-physics `1.1.2` 官方文档/实测；Stage13 `feeder_data.js`/`scene_config.js`/`_harness.js`、Stage11 `geneva_data.js`
+- 变更内容：
+  - 新增 `experiments/MechanicalPhysicsInteraction01/`：`src/physics/`（WorldManager、BodyRegistry、FrameDriver、EventCollector、SnapshotManager、contact_geometry、constants）、`src/adapters/`（PhysicsThreeAdapter、FeederKinematicBridge）、`src/util/stage13_loader.js`、`src/experiments/`（基准、D1 推工件、D2 摩擦、D3 关节、确定性场景）、`src/scenes/`（Geneva+Feeder+动态工件 E 场景，四视角与 `seekFrame` 钩子）。
+  - 时间与复用：24fps/120Hz/每帧 5 子步/144 帧；`IDX speed=1 offset=0`、`FEED speed=1 offset=29`、分度窗 0–14/58–72/116–129；桥 `dataIndex=f+29`、mount Rz180/[0.495,0,0.022]；保留 Stage13 互锁（F5 经 `buildScene` 验证 walk 0 违规、`delivered_frame=44`）。
+  - 实验数值：D1 工件 x 0.26127→0.22260 m（−38.67 mm）、峰值 0.1372 m/s、几何接触约 f34–46、最大重叠 0.073 mm；D2 μ=.05/.8 斜面行程 1.4117/0.0011 m、平面停距 1.0183/0.0626 m（理论 1.0194/0.0637）；D3 revolute 锚点漂移 0.032 mm、prismatic 横向 0 mm 且 z→−0.25，指纹可复现。
+  - 确定性：144 顺序 + 30 固定种子随机 + 15 帧×3 + 11 个全新世界重放 + f50 快照恢复续跑，全部哈希一致/`maxAbsDiff=0`；仅声明同进程同构建，不宣称跨平台位级一致。
+  - 测试与渲染：Node **88/88**（F1–F7）、headless Chrome158 WASM 浏览器 **20/20**；独立逐帧辅助渲染 MP4 1280×720/24fps/144 帧/6.000s + 联系表 + 6 关键帧（官方 HyperFrames Render 未接入，标 NOT_ATTEMPTED/BLOCKED）。
+  - 文档：`knowledge/` 10 份、`reports/` 4 份、`README.md`、`STAGE14_REPORT.md`；更新 `INDEX.md`、本 CHANGELOG、`GAPS.md`（新增 GAP-076~085）。
+- 验证方式：`node tests/run_node_tests.js`（88 pass）、`python tests/run_browser_qa.py`（20 pass）、`node validation/run_determinism.js`、D1/D2/D3/基准脚本与 JSON、ffprobe、CDP 截图人工核对。
+- 适用技术版本：Node v22.23.2；Rapier 0.21.0 / cannon-es 0.20.0 / jolt-physics 1.1.2；Three.js（复用 Stage13 内置版本）；ffmpeg 9.1；HeadlessChrome 158。
+- 实际项目验证：否（教学级物理 demo 与自动化验证；参数未标定，非工业动力学结论）。
+- 分支：`learning/mechanical-physics-interaction-01`；基线 `e94814b1f5f705003b057b47ffe9b129ac42e3e4`。
+- 功能提交 SHA：`79c52ae760926fe746d0af2702f7e05e93d435f8`。
+- 证据/文档提交 SHA：`8c6932a17640c43f674576aaacda6ebe5ff8f372`。
+
+---
+
 ## 2026-12-15（MechanicalMultiMechanismScene01 · 第十三阶段：多机构同场景运行与运动协调）
 - 变更类型：新增（多机构场景层 8 个运行时模块 / 配置 / 页面 / 6 个脚本 / 4 套 Node 测试 / 统一 QA / 知识文档 5 份 / 样片与官方 render 证据）
 - 涉及条目：实验资产 `MECH-MULTI-001`；沿用 `UNIVERSAL_MECHANICAL_FRAME_DRIVER.md`、`MECHANISM_SCENE_TEMPLATE.md`、`COORDINATE_AND_TRANSFORM_ADAPTER.md`、`SPATIAL_VALIDATION_GUIDE.md`，不改其条目状态
