@@ -47,3 +47,9 @@ experiments/MechanicalMultiMechanismScene01/renders/_probe/
 
 # 官方 CLI 渲染事务临时目录
 experiments/MechanicalMultiMechanismScene01/renders/.*.hf-transaction-*/
+# 第十六阶段建筑实验：运行日志属于验收证据，必须入库（含失败记录）
+!experiments/ArchitectureFoundation01/logs/*.log
+# 但仍忽略浏览器临时 profile 与页面错误中转文件
+experiments/ArchitectureFoundation01/logs/.chrome-cdp-profile/
+experiments/ArchitectureFoundation01/logs/scene_page_errors.log
+

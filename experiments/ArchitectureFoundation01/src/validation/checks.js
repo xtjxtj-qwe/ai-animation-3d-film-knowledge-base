@@ -11,6 +11,7 @@
   const ARCHKB = (global.ARCHKB = global.ARCHKB || {});
   const units = ARCHKB.units || require('../core/units.js');
   const geo = ARCHKB.geometry || require('./geometry.js');
+  const slabSupport = ARCHKB.slabSupport || require('./slab_support.js');
 
   const TOL = units.TOL_MM;
 
@@ -154,7 +155,7 @@
       const nSlabLv = slabLevels.length;
       const expected = g.n_axes_x * g.n_axes_y
         + 2 * (model.counts.beam_x + model.counts.beam_y)
-        + 2 * model.counts.slab
+        + 4 * model.counts.slab
         + p.storeys.length * (2 * g.n_axes_x + 2 * g.n_axes_y);
       const missing = model.relations.filter(r => !model.byId.has(r.from) || !model.byId.has(r.to));
       return {
@@ -242,6 +243,12 @@
           { min: [f.bbox.min[0], f.bbox.min[1], 0], max: [f.bbox.max[0], f.bbox.max[1], 0] })) bad.push(`${f.id}:未覆盖柱截面`);
       }
       return { pass: bad.length === 0, detail: bad.length ? bad.slice(0, 6).join('; ') : `${fnd.length} 个独立基础 ${fw}×${fd}，顶面 ${p.foundation_top_mm} mm，底面 ${p.foundation_bottom_mm} mm` };
+    });
+
+    /* STAGE16-FIX: 四边支承完整性——不看关系数量，看每块板的四条边是否真被对应的梁托着 */
+    ck('C7-SLAB-EDGE-SUPPORT', 'C', '每块楼板四条边界均由对应边梁真实支承（四边覆盖）', () => {
+      const r = slabSupport.validate(model);
+      return { pass: r.pass, detail: r.detail };
     });
 
     /* ---------------- D 板与空间 ---------------- */

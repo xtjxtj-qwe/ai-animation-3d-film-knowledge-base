@@ -85,20 +85,28 @@
       }
     }
 
-    // 3. slab panel rests on perimeter beams
+    // 3. slab panel rests on ALL FOUR perimeter beams (四边支承).
+    //    A bay sits between axes (x_from..x_to) x (y_from..y_to), so its four edges are
+    //    carried by BMX on axis line y_from, BMX on y_to, BMY on x_from, BMY on x_to.
+    //    The STAGE16-FIX corridor: the first version only linked the y_from / x_from
+    //    beams (72 of 144), while the docs claimed four-sided support.
     for (const level of p.levels) {
       if (!level.has_slab) continue;
       for (const bay of g.bays) {
-        push({
-          id: `REL-SLB-${level.name}-${bay.id}-X`, kind: 'slab_on_beam',
-          from: `SLB-${level.name}-${bay.id}`, to: `BMX-${level.name}-${bay.y_from}-${bay.i}`,
-          plane: 'z', tolerance_mm: units.TOL_MM, note: '板底与梁顶接触（板按分格搭在梁上）'
-        });
-        push({
-          id: `REL-SLB-${level.name}-${bay.id}-Y`, kind: 'slab_on_beam',
-          from: `SLB-${level.name}-${bay.id}`, to: `BMY-${level.name}-${bay.x_from}-${bay.j + 1}`,
-          plane: 'z', tolerance_mm: units.TOL_MM, note: '板底与梁顶接触（板按分格搭在梁上）'
-        });
+        const edges = [
+          { edge: 'Y_MIN', kind: 'x_beam', to: `BMX-${level.name}-${bay.y_from}-${bay.i}`, at_mm: bay.y0 },
+          { edge: 'Y_MAX', kind: 'x_beam', to: `BMX-${level.name}-${bay.y_to}-${bay.i}`, at_mm: bay.y1 },
+          { edge: 'X_MIN', kind: 'y_beam', to: `BMY-${level.name}-${bay.x_from}-${bay.j + 1}`, at_mm: bay.x0 },
+          { edge: 'X_MAX', kind: 'y_beam', to: `BMY-${level.name}-${bay.x_to}-${bay.j + 1}`, at_mm: bay.x1 }
+        ];
+        for (const e of edges) {
+          push({
+            id: `REL-SLB-${level.name}-${bay.id}-${e.edge}`, kind: 'slab_on_beam',
+            from: `SLB-${level.name}-${bay.id}`, to: e.to,
+            plane: 'z', tolerance_mm: units.TOL_MM, edge: e.edge, edge_at_mm: e.at_mm,
+            note: `板底与梁顶接触（板四边支承：${e.edge} 边由 ${e.kind} 承担）`
+          });
+        }
       }
     }
 
@@ -218,7 +226,10 @@
     model.hash = units.hashOf({
       meta: model.meta,
       grid: { x: g.x.positions, y: g.y.positions },
-      components: components.map(c => ({ id: c.id, c: c.center, s: c.size }))
+      components: components.map(c => ({ id: c.id, c: c.center, s: c.size })),
+      // relations participate in identity: a model whose support graph changed is a
+      // different model, even when every component sits at the same coordinates.
+      relations: model.relations.map(r => ({ id: r.id, from: r.from, to: r.to, edge: r.edge || null }))
     });
 
     return model;

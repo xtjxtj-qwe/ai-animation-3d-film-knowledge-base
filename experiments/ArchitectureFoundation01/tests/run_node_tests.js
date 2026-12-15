@@ -72,7 +72,7 @@ t('T02-REJECT-BAD-PARAMS', '非法参数被拒绝并给出确定错误码', () =
 });
 
 /* ---------------------------------------------------------------- T03 model --- */
-t('T03-MODEL-CHECKS', '默认建筑 21 项模型检查全通过', () => ({
+t('T03-MODEL-CHECKS', '默认建筑模型检查（含四边支承）全通过', () => ({
   pass: checks.summary.ok,
   detail: `${checks.summary.passed}/${checks.summary.total}；分组 ` + Object.keys(checks.summary.byGroup).map(g => `${g}${checks.summary.byGroup[g].passed}/${checks.summary.byGroup[g].total}`).join(' ')
 }));
@@ -89,7 +89,7 @@ t('T05-NO-OVERLAP', '221 个构件两两无体积重叠', () => {
   return { pass: r.pass, detail: r.detail };
 });
 
-t('T06-RELATIONS', '332 条支承/定位关系真实面接触', () => {
+t('T06-RELATIONS', '全部支承/定位关系（含四边支承 144 条）真实面接触', () => {
   const c1 = checks.checks.find(x => x.id === 'C1-RELATIONS-RESOLVED');
   const c2 = checks.checks.find(x => x.id === 'C2-RELATIONS-CONTACT');
   return { pass: c1.pass && c2.pass, detail: `${c1.detail}｜${c2.detail}` };
@@ -262,6 +262,135 @@ t('T21-ENVELOPE', '拆解包络覆盖全部位移且相机可容纳', () => {
 t('T22-DRAWING-COVERAGE', '图纸可回溯覆盖全部基础/柱/墙', () => {
   const c = drawings.checks.find(x => x.id === 'E5-PROVENANCE');
   return { pass: c.pass, detail: c.detail };
+});
+
+/* ------------------------------------------- T23-T29 四边支承完整性（STAGE16-FIX） */
+const SS = K.slabSupport;
+const EDGES = SS.EDGES;
+
+function withRelations(list) { return Object.assign({}, model, { relations: list }); }
+function slabRels(m) { return m.relations.filter(r => r.kind === 'slab_on_beam'); }
+
+t('T23-SLAB-EDGE-COUNT', '每块楼板恰好 4 条边梁关系，且覆盖 4 个不同边界', () => {
+  const a = SS.analyze(model);
+  const bad = a.slabs.filter(s => s.relations !== 4 || s.edges.filter(e => e.ok).length !== 4 || !s.complete);
+  const perEdge = {};
+  for (const s of a.slabs) for (const e of s.edges) if (e.ok) perEdge[e.edge] = (perEdge[e.edge] || 0) + 1;
+  return {
+    pass: bad.length === 0 && a.ok && a.summary.edges_found === a.summary.edges_expected,
+    detail: bad.length
+      ? bad.slice(0, 4).map(s => `${s.id}:${s.relations}条/${s.edges.filter(e => e.ok).length}边`).join('; ')
+      : `${a.summary.slabs} 块板，边梁关系 ${slabRels(model).length} 条 = 4×${a.summary.slabs}；四边界计数 ` + EDGES.map(e => `${e}=${perEdge[e] || 0}`).join(' / ')
+  };
+});
+
+t('T24-SLAB-EDGE-TARGETS', '四条关系分别指向该边界应有的梁，且真实面接触、梁顶=板底、沿边有搭接', () => {
+  const bad = [];
+  for (const slab of model.componentsByType('slab')) {
+    const bay = model.grid.bay(slab.bay);
+    for (const edge of EDGES) {
+      const wantId = SS.expectedBeamId(slab.level, bay, edge);
+      const rel = model.relations.find(r => r.from === slab.id && r.to === wantId);
+      const beam = model.byId.get(wantId);
+      if (!rel) { bad.push(`${slab.id}:缺 ${edge}→${wantId}`); continue; }
+      if (!beam) { bad.push(`${rel.id}:目标不存在`); continue; }
+      const wantType = (edge === 'Y_MIN' || edge === 'Y_MAX') ? 'beam_x' : 'beam_y';
+      if (beam.type !== wantType) bad.push(`${rel.id}:类型 ${beam.type}≠${wantType}`);
+      if (beam.level !== slab.level) bad.push(`${rel.id}:层不同`);
+      const c = K.geometry.contact(slab, beam, rel.tolerance_mm);
+      if (!c || c.axis !== 'z' || !(c.area_mm2 > 0)) bad.push(`${rel.id}:接触异常`);
+      if (!K.units.isClose(beam.z_range[1], slab.z_range[0])) bad.push(`${rel.id}:梁顶≠板底`);
+      // no relation may point at a beam that is not on one of the four boundaries
+      const extra = model.relations.filter(r => r.from === slab.id && r.kind === 'slab_on_beam')
+        .filter(r => !EDGES.some(e => r.to === SS.expectedBeamId(slab.level, bay, e)));
+      if (extra.length) bad.push(`${slab.id}:存在非边界梁关系 ${extra.map(r => r.to).join(',')}`);
+    }
+  }
+  return { pass: bad.length === 0, detail: bad.length ? bad.slice(0, 5).join('; ') : `${slabRels(model).length} 条关系逐条命中"该板该边界应有的梁"，接触轴 z、面积>0、梁顶=板底` };
+});
+
+t('T25-SLAB-EDGE-MUTATION-1', '删除任意一条边界关系，检查必须失败（144 次逐条变异）', () => {
+  const rels = slabRels(model);
+  const missed = [];
+  for (const r of rels) {
+    const m2 = withRelations(model.relations.filter(x => x !== r));
+    const v = SS.validate(m2);
+    if (v.pass) missed.push(r.id);
+  }
+  return { pass: missed.length === 0, detail: `${rels.length} 条逐条删除，未被检出 ${missed.length} 条${missed.length ? '：' + missed.slice(0, 3).join(',') : ''}` };
+});
+
+t('T26-SLAB-EDGE-MUTATION-2', '同一块楼板删除两条不同边界关系，检查必须失败（36 板 × 6 组合）', () => {
+  const missed = [];
+  let cases = 0;
+  for (const slab of model.componentsByType('slab')) {
+    const rs = model.relations.filter(r => r.from === slab.id && r.kind === 'slab_on_beam');
+    for (let i = 0; i < rs.length; i++) {
+      for (let j = i + 1; j < rs.length; j++) {
+        cases++;
+        const drop = new Set([rs[i], rs[j]]);
+        const v = SS.validate(withRelations(model.relations.filter(x => !drop.has(x))));
+        if (v.pass) missed.push(`${slab.id}:${rs[i].edge}+${rs[j].edge}`);
+      }
+    }
+  }
+  return { pass: missed.length === 0, detail: `${cases} 组双删，全部被检出为失败${missed.length ? '；漏检 ' + missed.slice(0, 3).join(' ') : ''}` };
+});
+
+t('T27-SLAB-EDGE-VARIANTS', '默认建筑与两个参数变体均满足四边支承，关系数=4×板数（不写死 404）', () => {
+  const rows = [];
+  let ok = true;
+  for (const [name, cfg] of [['default', cfgDefault], ['wide', variants.variant_wide], ['tall', variants.variant_tall]]) {
+    const m = name === 'default' ? model : K.model.build(cfg);
+    const v = SS.validate(m);
+    const c1 = K.checks.run(m).checks.find(c => c.id === 'C1-RELATIONS-RESOLVED');
+    const slabN = m.counts.slab;
+    const countOk = m.relations.length ===
+      m.grid.n_axes_x * m.grid.n_axes_y + 2 * (m.counts.beam_x + m.counts.beam_y) + 4 * slabN +
+      m.storeys.length * (2 * m.grid.n_axes_x + 2 * m.grid.n_axes_y);
+    if (!v.pass || !countOk || !c1.pass) ok = false;
+    rows.push(`${name}: 板${slabN} 边梁${slabRels(m).length} 总关系${m.relations.length} 公式${countOk ? 'ok' : 'MISMATCH'} 检查${v.pass ? 'PASS' : 'FAIL'}`);
+  }
+  return { pass: ok, detail: rows.join('；') };
+});
+
+t('T28-SLAB-EDGE-IDS', '边梁关系 ID 唯一、稳定、可从板号与边界追溯', () => {
+  const all = model.relations.map(r => r.id);
+  const dup = all.filter((id, i) => all.indexOf(id) !== i);
+  const rebuilt = K.model.build(deepFreeze(cfgDefault)).relations.map(r => r.id).sort();
+  const stable = JSON.stringify(all.slice().sort()) === JSON.stringify(rebuilt);
+  const bad = [];
+  for (const slab of model.componentsByType('slab')) {
+    const rs = model.relations.filter(r => r.from === slab.id && r.kind === 'slab_on_beam');
+    const suffixes = rs.map(r => {
+      const m = /^REL-SLB-(.+)-([A-Z]+_[A-Z]+)$/.exec(r.id);
+      if (!m) { bad.push(r.id); return null; }
+      return m[2];
+    }).filter(Boolean);
+    const want = `REL-SLB-${slab.level}-${slab.bay}`;
+    if (!rs.every(r => r.id.startsWith(want + '-'))) bad.push(slab.id + ':前缀不符');
+    if (new Set(suffixes).size !== 4) bad.push(slab.id + ':边界后缀重复 ' + suffixes.join(','));
+  }
+  return {
+    pass: dup.length === 0 && stable && bad.length === 0,
+    detail: `${all.length} 条关系 ID；重复 ${dup.length}；重建后一致 ${stable}；可追溯异常 ${bad.length}${bad.length ? '（' + bad.slice(0, 3).join(',') + '）' : ''}`
+  };
+});
+
+t('T29-SLAB-EDGE-LEGACY-GUARD', '负向对照：回退到"每板 2 条"旧缺陷时 C7 必须失败（证明能识别历史问题）', () => {
+  const keep = new Set();
+  for (const slab of model.componentsByType('slab')) {
+    const bay = model.grid.bay(slab.bay);
+    keep.add(`REL-SLB-${slab.level}-${slab.bay}-Y_MIN`);
+    keep.add(`REL-SLB-${slab.level}-${slab.bay}-X_MIN`);
+  }
+  const legacy = withRelations(model.relations.filter(r => r.kind !== 'slab_on_beam' || keep.has(r.id)));
+  const v = SS.validate(legacy);
+  const c7 = K.checks.run(legacy).checks.find(c => c.id === 'C7-SLAB-EDGE-SUPPORT');
+  return {
+    pass: !v.pass && !c7.pass && legacy.relations.length === model.relations.length - 72,
+    detail: `旧缺陷模型 ${legacy.relations.length} 条关系（边梁 72）；C7 ${c7.pass ? 'PASS(错误)' : 'FAIL(正确)'}；缺失 ${v.analysis ? v.analysis.summary.edges_expected - v.analysis.summary.edges_found : '?'} 条边`
+  };
 });
 
 /* -------------------------------------------------------------------- write --- */
