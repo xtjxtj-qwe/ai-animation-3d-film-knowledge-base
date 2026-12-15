@@ -1,0 +1,222 @@
+{
+  "suite": "ArchitectureFoundation01 node tests",
+  "generated_by": "tests/run_node_tests.js",
+  "environment": {
+    "node": "v22.23.2",
+    "platform": "win32"
+  },
+  "model": {
+    "name": "ARCH-FOUNDATION-A04-DEMO",
+    "hash": "a7328e8b",
+    "components": 221,
+    "relations": 332,
+    "counts": {
+      "foundation": 20,
+      "column": 60,
+      "beam_x": 48,
+      "beam_y": 45,
+      "slab": 36,
+      "wall": 12
+    },
+    "bbox_mm": {
+      "min": [
+        -900,
+        -900,
+        -1350
+      ],
+      "max": [
+        23700,
+        16500,
+        11400
+      ],
+      "size": [
+        24600,
+        17400,
+        12750
+      ],
+      "center": [
+        11400,
+        7800,
+        5025
+      ]
+    },
+    "total_height_mm": 11400
+  },
+  "checks": {
+    "model": {
+      "total": 21,
+      "passed": 21,
+      "failed": 0,
+      "byGroup": {
+        "A": {
+          "total": 5,
+          "passed": 5
+        },
+        "B": {
+          "total": 6,
+          "passed": 6
+        },
+        "C": {
+          "total": 6,
+          "passed": 6
+        },
+        "D": {
+          "total": 4,
+          "passed": 4
+        }
+      },
+      "ok": true
+    },
+    "drawings": {
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "ok": true
+    },
+    "grade": "STRUCTURE_VALIDATED"
+  },
+  "variants": [
+    "ARCH-VARIANT-WIDE",
+    "ARCH-VARIANT-TALL"
+  ],
+  "tests": [
+    {
+      "id": "T01-DEFAULT-VALID",
+      "name": "默认参数通过校验且无警告",
+      "pass": true,
+      "detail": "errors 0 warnings none"
+    },
+    {
+      "id": "T02-REJECT-BAD-PARAMS",
+      "name": "非法参数被拒绝并给出确定错误码",
+      "pass": true,
+      "detail": "8 个非法参数全部被拒绝（E_BAY_TOO_SMALL / E_STOREY_TOO_LOW|E_CLEAR_HEIGHT / E_CLEAR_HEIGHT / E_BEAM_WIDER_THAN_COLUMN / E_SYSTEM_NOT_IMPLEMENTED / E_OPENINGS_NOT_IMPLEMENTED / E_PROGRAM_COVERAGE / E_PAD_TOO_SMALL）"
+    },
+    {
+      "id": "T03-MODEL-CHECKS",
+      "name": "默认建筑 21 项模型检查全通过",
+      "pass": true,
+      "detail": "21/21；分组 A5/5 B6/6 C6/6 D4/4"
+    },
+    {
+      "id": "T04-COUNTS",
+      "name": "构件数量与参数公式一致",
+      "pass": true,
+      "detail": "FND20 COL60 BMX48 BMY45 SLB36 WAL12"
+    },
+    {
+      "id": "T05-NO-OVERLAP",
+      "name": "221 个构件两两无体积重叠",
+      "pass": true,
+      "detail": "221 个构件两两 AABB 检查（24310 对）无体积重叠"
+    },
+    {
+      "id": "T06-RELATIONS",
+      "name": "332 条支承/定位关系真实面接触",
+      "pass": true,
+      "detail": "关系 332（期望 332）；悬空 0；丢弃 0｜332 条关系接触面积最小 180000 mm²"
+    },
+    {
+      "id": "T07-VARIANTS",
+      "name": "两个参数变体均可构建并通过全部检查",
+      "pass": true,
+      "detail": "wide: 90 构件 21000×15000×8400 checks 21/21；tall: 207 构件 14400×9600×17700 checks 21/21"
+    },
+    {
+      "id": "T08-NO-HARDCODED-DIMS",
+      "name": "改动参数会传播到所有构件（无写死尺寸）",
+      "pass": true,
+      "detail": "柱 500→600；梁净跨 5500→5400（-100）；板跨不变=true；外墙带随柱外移=true"
+    },
+    {
+      "id": "T09-STOREY-CHANGE",
+      "name": "改变层数/层高会重建楼层链与竖向构件",
+      "pass": true,
+      "detail": "总高 16200 mm；柱层 4；构件 288；checks 21/21"
+    },
+    {
+      "id": "T10-DETERMINISM-MODEL",
+      "name": "同一参数两次构建逐位一致",
+      "pass": true,
+      "detail": "hash a7328e8b / a7328e8b"
+    },
+    {
+      "id": "T11-DETERMINISM-FRAMES",
+      "name": "120 帧状态可重复且装配帧一致",
+      "pass": true,
+      "detail": "唯一帧 73/120；f0==f119 true；重复访问一致 true"
+    },
+    {
+      "id": "T12-EXPLODE-GEOMETRY",
+      "name": "分层拆解位移方向与层进量正确",
+      "pass": true,
+      "detail": "ROOF 板 +4500；F2 板 +1500；基础 -2400；S 墙 y-2600"
+    },
+    {
+      "id": "T13-REASSEMBLY",
+      "name": "重组帧与初始装配帧位置逐位一致",
+      "pass": true,
+      "detail": "221 个构件位置完全一致=true"
+    },
+    {
+      "id": "T14-UNIQUE-IDS",
+      "name": "构件 ID 唯一且可反查",
+      "pass": true,
+      "detail": "221 个唯一 ID"
+    },
+    {
+      "id": "T15-DRAWINGS",
+      "name": "平面/立面/剖面 6 项交叉校验全通过",
+      "pass": true,
+      "detail": "E1-PLAN-CUT-MEMBERS:ok E2-PLAN-EXTENT:ok E3-ELEVATION-HEIGHTS:ok E4-SECTION-MEMBER-SIZES:ok E5-PROVENANCE:ok E6-DRAWING-ROUNDTRIP:ok | 6/6"
+    },
+    {
+      "id": "T16-SVG-DETERMINISTIC",
+      "name": "同一模型两次导出 SVG 逐字节一致",
+      "pass": true,
+      "detail": "plan 13849B（F1 平面 data-cid 44）、elev 8140B、sect 13108B；两次一致 true"
+    },
+    {
+      "id": "T17-DRAWING-CUTS",
+      "name": "剖面剖切数量与图纸标注数值一致",
+      "pass": true,
+      "detail": "剖到柱 15；尺寸链 3900/3900/3600/11400/1350/22800；板厚标注 true"
+    },
+    {
+      "id": "T18-GRADE",
+      "name": "等级判定为 STRUCTURE_VALIDATED 且未越级",
+      "pass": true,
+      "detail": "label STRUCTURE_VALIDATED｜achieved VISUAL_ONLY>GEOMETRY_VALIDATED>STRUCTURE_VALIDATED｜未声称 KINEMATICS_VALIDATED,PHYSICS_VALIDATED,ENGINEERING_VALIDATED"
+    },
+    {
+      "id": "T19-GRADE-DEGRADES",
+      "name": "结构关系失效时等级自动降为 GEOMETRY_VALIDATED",
+      "pass": true,
+      "detail": "降级后 label GEOMETRY_VALIDATED"
+    },
+    {
+      "id": "T20-CAMERA",
+      "name": "四种视图相机位置与裁切由模型派生",
+      "pass": true,
+      "detail": "plan cut 5100；section y 6000；elev y -62605；overview z 26810"
+    },
+    {
+      "id": "T21-ENVELOPE",
+      "name": "拆解包络覆盖全部位移且相机可容纳",
+      "pass": true,
+      "detail": "包络 z -3750~15900；相机 z 26810"
+    },
+    {
+      "id": "T22-DRAWING-COVERAGE",
+      "name": "图纸可回溯覆盖全部基础/柱/墙",
+      "pass": true,
+      "detail": "基础 20/20 柱 60/60 墙 12/12；板/纵梁/横梁覆盖楼层 3/3/3（共 3）"
+    }
+  ],
+  "summary": {
+    "total": 22,
+    "passed": 22,
+    "failed": 0,
+    "ok": true
+  }
+}

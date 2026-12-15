@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>ArchitectureFoundation01 · A04 综合建筑场景</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0d1116;font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;}
+  #hud{position:fixed;left:14px;top:12px;color:#d7e3ee;font-size:12px;line-height:1.62;
+       background:rgba(10,14,20,.72);padding:9px 12px;border:1px solid #243040;border-radius:6px;
+       pointer-events:none;white-space:pre;}
+  #hud b{color:#8fd0ff;}
+  #tag{position:fixed;right:14px;bottom:12px;color:#7d8b99;font-size:11px;pointer-events:none;text-align:right;}
+  #viewlabel{position:fixed;left:14px;bottom:12px;color:#9fb3c6;font-size:12px;pointer-events:none;}
+</style>
+</head>
+<body>
+<div id="hud">loading…</div>
+<div id="viewlabel"></div>
+<div id="tag">ArchitectureFoundation01 · A04 · 参数化构件 · 静态相机 · 教学级</div>
+
+<!-- read-only reused asset: same Three.js build already used by Stage 11/13/15 (no new vendored copy) -->
+<script src="../../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+
+<!-- parameter layer -->
+<script src="../../config/building_default.js"></script>
+
+<!-- core (UMD: the same files run in the Node tests) -->
+<script src="../core/units.js"></script>
+<script src="../core/grid.js"></script>
+<script src="../core/params.js"></script>
+<script src="../../src/components/members.js"></script>
+<script src="../core/model.js"></script>
+
+<!-- validation + drawings (computed in-browser so the HUD grade is derived, not asserted) -->
+<script src="../validation/geometry.js"></script>
+<script src="../validation/checks.js"></script>
+<script src="../validation/grading.js"></script>
+<script src="../drawings/builders.js"></script>
+<script src="../drawings/svg.js"></script>
+<script src="../drawings/drawing_checks.js"></script>
+
+<!-- runtime -->
+<script src="../runtime/assembly.js"></script>
+<script src="../runtime/views.js"></script>
+<script src="building_scene.js"></script>
+</body>
+</html>

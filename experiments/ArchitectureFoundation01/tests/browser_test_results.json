@@ -1,0 +1,120 @@
+{
+  "suite": "ArchitectureFoundation01 browser QA",
+  "generated_by": "tests/run_browser_qa.mjs",
+  "environment": {
+    "node": "v22.23.2",
+    "viewport": [
+      1280,
+      720
+    ],
+    "chrome": "headless new + swiftshader",
+    "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+  },
+  "model": {
+    "hash": "a7328e8b",
+    "components": 221,
+    "relations": 332
+  },
+  "frames_checked": [
+    0,
+    12,
+    30,
+    52,
+    60,
+    72,
+    90,
+    108,
+    119
+  ],
+  "shots": [
+    {
+      "view": "overview",
+      "bytes": 137178,
+      "sha256": "145e5db9fc74d993"
+    },
+    {
+      "view": "plan",
+      "bytes": 37650,
+      "sha256": "a93502941e805395"
+    },
+    {
+      "view": "elevation",
+      "bytes": 35235,
+      "sha256": "8e27355884c5173e"
+    },
+    {
+      "view": "section",
+      "bytes": 37866,
+      "sha256": "23f2916b7d0087c4"
+    }
+  ],
+  "checks": [
+    {
+      "id": "B1-READY",
+      "name": "场景初始化成功、无页面错误",
+      "pass": true,
+      "detail": "meshes 221；model_hash a7328e8b；page errors 0；gl WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+    },
+    {
+      "id": "B2-MODEL-PARITY",
+      "name": "浏览器模型与 Node 模型一致",
+      "pass": true,
+      "detail": "hash a7328e8b=a7328e8b；构件 221/221；关系 332/332；checks 21/21；drawings 6/6"
+    },
+    {
+      "id": "B3-VIEWS",
+      "name": "四种视图可切换且相机/裁切正确",
+      "pass": true,
+      "detail": "overview:perspective/clip0 plan:ortho/clip1 elevation:ortho/clip0 section:ortho/clip1"
+    },
+    {
+      "id": "B4-FRAME-PARITY",
+      "name": "Node 与浏览器逐帧位置哈希一致",
+      "pass": true,
+      "detail": "9 帧一致：f0:a2412d9c f12:a2412d9c f30:4d18b640 f52:ff6f1308 … f119:a2412d9c"
+    },
+    {
+      "id": "B5-DETERMINISM",
+      "name": "同帧重复与乱序访问结果一致",
+      "pass": true,
+      "detail": "f60 ff6f1308 / 重复 ff6f1308 / 乱序后 ff6f1308"
+    },
+    {
+      "id": "B6-EXPLODE",
+      "name": "拆解曲线与关系线显隐正确",
+      "pass": true,
+      "detail": "explode f0=0 f30=0.42525 f60=1 f110=0 f119=0；关系线 f0=false f30=true f60=true"
+    },
+    {
+      "id": "B7-REASSEMBLY",
+      "name": "重组后与原装配状态逐位一致",
+      "pass": true,
+      "detail": "f0=a2412d9c f119=a2412d9c f60=ff6f1308"
+    },
+    {
+      "id": "B8-VIEW-INDEPENDENT",
+      "name": "切换视图不改变构件位置",
+      "pass": true,
+      "detail": "overview:ff6f1308 plan:ff6f1308 elevation:ff6f1308 section:ff6f1308"
+    },
+    {
+      "id": "B9-RENDER",
+      "name": "四种视图均产生有效画面（非空白且彼此不同）",
+      "pass": true,
+      "detail": "overview:137178B plan:37650B elevation:35235B section:37866B；唯一画面 4/4；triangles 2640；draw calls 435"
+    },
+    {
+      "id": "B10-GRADE",
+      "name": "浏览器内计算的等级与检查一致",
+      "pass": true,
+      "detail": "grade STRUCTURE_VALIDATED；checks 21/21；drawings 6/6"
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0,
+    "ok": true
+  },
+  "page_errors": []
+}

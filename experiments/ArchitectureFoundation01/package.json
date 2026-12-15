@@ -1,0 +1,20 @@
+{
+  "name": "architecturefoundation01",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stage 16 / A01-A04: parametric building foundation (space & scale, drawing-to-model, base members, integrated scene). No runtime deps: Three.js is reused read-only from the Stage 11 asset in this repo.",
+  "main": "src/core/model.js",
+  "scripts": {
+    "test": "node tests/run_node_tests.js",
+    "test:browser": "node tests/run_browser_qa.mjs",
+    "drawings": "node tools/build_drawings.mjs",
+    "evidence": "node tools/build_evidence.mjs",
+    "capture:keyframes": "node tests/capture_scene.mjs --mode=keyframes",
+    "capture:video": "node tests/capture_scene.mjs --mode=video",
+    "encode:video": "node tests/encode_video.mjs",
+    "render:manifest": "node tests/write_render_manifest.mjs",
+    "test:all": "node tests/run_node_tests.js && node tools/build_drawings.mjs && node tests/run_browser_qa.mjs && node tests/capture_scene.mjs --mode=keyframes && node tests/capture_scene.mjs --mode=video && node tests/encode_video.mjs && node tests/write_render_manifest.mjs"
+  },
+  "keywords": ["architecture", "parametric", "threejs", "drawings", "stage16"],
+  "license": "ISC"
+}
