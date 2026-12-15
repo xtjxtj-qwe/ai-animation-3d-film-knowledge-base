@@ -180,6 +180,8 @@ node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 - Stage16 `412e078`、Stage17 `4360717`、Stage18 `7a80633`/`f643950` 未修改；原有 Stage19 提交 `eeffa76`、`42f139f` 保留。
 - 本轮提交 SHA 与分支 HEAD：**见 §14 SHA 回填**。
 
-## 14. SHA 回填（提交后补写）
+## 14. SHA 回填
 
-待回填。
+- STAGE19-FIX 修正提交：`810faa208bb386a79c6b5e0edb8d62a2f677bba8`（46 文件，3324 行新增 / 355 行删除）。
+- SHA 回填提交：本分支 HEAD（以 `git rev-parse HEAD` 为准；该提交只回填 SHA 与校验时间戳，不改模型、测试与渲染产物）。
+- 分支 HEAD 完整值同时记录在交付回复中。

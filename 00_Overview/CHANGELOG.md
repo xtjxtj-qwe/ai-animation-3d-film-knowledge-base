@@ -32,7 +32,7 @@
 - 验证方式：结构检查 **37/37**；Node **37/37**（11 正向 + 26 负向）；FIX 专项 **22/22**；浏览器 **23/23**（B01–B23）；渲染清单负向 **5/5**；样片 1280×720 / 30 fps / 240 帧 / 8.000 s / **1,078,466 B** / sha256 `7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71`
 - 适用技术版本：Three.js r160 / 无头 Chrome CDP / Node.js；无新增 npm 依赖
 - 实际项目验证：是（`experiments/ArchitectureFoundation04/`）；状态**开发完成 / 待正式审核**，真实性等级保持 `STRUCTURE_VALIDATED`；GAP-114～122 全部 OPEN；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`
-- 提交 SHA：STAGE19-FIX 修正提交待回填（本分支 HEAD）
+- 提交 SHA：STAGE19-FIX 修正提交 `810faa208bb386a79c6b5e0edb8d62a2f677bba8`（46 文件，3324 行新增 / 355 行删除）；其后 SHA 回填提交为本分支 HEAD
 
 ---
 
