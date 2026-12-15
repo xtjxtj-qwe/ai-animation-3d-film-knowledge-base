@@ -2,10 +2,10 @@
 
 > Agent 首读入口。任务开始 → 读本文件 → 判断领域 → 读条目 → 按状态与规则类别使用 → 验证后交付。
 
-- 版本：V1.2（第十八阶段：围护、材料与室内；ARCH 编号统一）
+- 版本：V1.3（第十九阶段：场地、施工、街区与程序化；ARCH-13~16 开发完成/待审核）
 - 最后更新：2026-12-15
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/architecture-foundation-03`（**Stage 18 已正式通过 / 已归档**，2026-12-15；学习范围 ARCH-10 门窗与幕墙、ARCH-11 建筑材料/表面与材质表达、ARCH-12 室内空间与内部构造；模型 1731 构件 / 2092 关系 / 几何 hash `3ddaa824`，结构检查 26/26、Node 50/50、浏览器 20/20，真实性等级仍为 **STRUCTURE_VALIDATED**，未提升；同阶段统一 ARCH 编号口径，原 ARCH-05/08 的地基基础与楼盖板型迁移为 ARCH-17/18/19，见 §39 与 §39.8）；第十七阶段 `learning/architecture-foundation-02`（建筑结构体系与竖向空间组织 ARCH-05～09）经 `STAGE17-FIX` / `STAGE17-FIX2` / `STAGE17-FIX3` 三轮修正后**已完成并审核通过**，归档提交 `4360717`（模型 1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（建筑基础 A01–A04）已归档 `412e078`；第十五阶段 `learning/mechanical-multi-mechanism-physics-01`（多机构协同 + 真实物理交互）已归档；第十四阶段 `learning/mechanical-physics-interaction-01`（含 D2b 补充修正）已推送；第十三阶段及更早阶段分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/architecture-foundation-04`（**Stage 19 开发完成 / 待正式审核**，2026-12-15；学习范围 ARCH-13 场地与建筑群、ARCH-14 施工过程、ARCH-15 街区尺度、ARCH-16 程序化与镜头；模型 506 构件 / 320 关系 / 几何 hash `e92ecf33`，结构检查 32/32、Node 36/36、浏览器 16/16，真实性等级仍为 **STRUCTURE_VALIDATED**，未提升；GAP-114～122 全部 OPEN，见 §40）；`learning/architecture-foundation-03`（**Stage 18 已正式通过 / 已归档**；ARCH-10~12；1731/2092/`3ddaa824`；检查 26/26、Node 50/50、浏览器 20/20；统一 ARCH 编号口径，ARCH-17/18/19 仍为必修，见 §39 与 §39.8）；第十七阶段 `learning/architecture-foundation-02`（ARCH-05～09）经三轮修正后**已完成并审核通过**，归档提交 `4360717`（1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（A01–A04）已归档 `412e078`；第十五阶段及更早机械分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -2406,3 +2406,49 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **真实性等级**：仍为 **STRUCTURE_VALIDATED**（仅几何/运动学/局部支承链层面的证据），未提升，未达到且不得宣称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。本阶段不构成建筑工程设计认证。
 - **未闭环项**：GAP-114～122 全部保持各自原有 OPEN 状态；ARCH-13～16 与 ARCH-17～19 仍未完成，不因 Stage 18 通过而关闭任何 GAP，也不提前启动 Stage 19。
 - **保护核对**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage 16 `412e078`、Stage 17 `4360717` 归档未修改，`tools/check_archives.mjs` 实测 `protected_violations=0`、5 张图纸 SHA256 `unchanged`。本轮归档提交 SHA 以推送后的分支 HEAD 为准，不预写未产生 SHA。
+
+---
+
+## 40. 第十九阶段 · 建筑群体、场地布局、施工过程与程序化场景（ARCH-13~16）
+
+> Stage 18 归档时“不提前启动 Stage 19”的记录保持不变；Stage 19 是归档后用户另行下达的任务，基线 `f6439506fd79092f9ef8a873c89a5ae183c119fd`。当前状态：**开发完成 / 待正式审核**，不提前归档，不启动 ARCH-17~19。
+
+### 40.1 正式知识条目
+- `experiments/ArchitectureFoundation04/knowledge/ARCH13_SITE_LAYOUT_BUILDING_GROUP.md`：红线/控制线/退界、两台地与 1:12 坡道、环路与出入口接路、广场绿地、A/B/C 建筑群布局，以及“边界在模型里是占位盒、在渲染里必须是轮廓”的口径
+- `experiments/ArchitectureFoundation04/knowledge/ARCH14_CONSTRUCTION_PROCESS_STATE_MACHINE.md`：P0–P5 六阶段、类型级依赖链、临设标记、吊装三要素、塔吊回转、时间窗与真实物体运动，明确不是施工组织设计或动力学
+- `experiments/ArchitectureFoundation04/knowledge/ARCH15_URBAN_BLOCK_SCALE.md`：4 地块、3 体量模块、12 栋街区体量、A/B/C 分布、冲突时地块内沿 y 搜索避让、box-only LOD 与“非 GPU 实例化”的边界
+- `experiments/ArchitectureFoundation04/knowledge/ARCH16_PROCEDURAL_GENERATION_CAMERA.md`：轴网/楼层/截面生成器、506/320 模型身份、双哈希、6 视图与相机路径、物体运动与相机运动分离、PG 组与负向证据
+- `experiments/ArchitectureFoundation04/knowledge/00_CROSS_MODULE_REUSE.md`：四课共用底座、接口边界、坐标与渲染层序硬约束、分组归属与复用限制
+- `experiments/ArchitectureFoundation04/STAGE19_REPORT.md`：阶段报告（含 12 条真实缺陷修复、负向证据、等级判定、GAP 与范围外）
+- `experiments/ArchitectureFoundation04/README.md`：复现入口与结果表
+
+### 40.2 实验资产
+- `experiments/ArchitectureFoundation04/`：`config/demo.js`（唯一参数真值）；`src/core/model.js`（506 构件 / 320 关系 / hash `e92ecf33` / hash_full `88b244b1`）；`src/validation/checks.js`（SP/CS/UB/PG 共 32 项 + `refit()`）；`src/scenes/demo_scene.{html,js}`（阶段显隐、物体运动、相机路径、6 视图）；`tests/` 7 个脚本；`validation/` 8 份 JSON；`renders/`（8 关键帧 + 6 视图 + 240 帧 + 8 s MP4）；`logs/` 真实执行日志。
+- 复用（未改）：`ArchitectureFoundation01/src/core/units.js` 的单位、容差与哈希；Stage16–18 的对象 schema、关系表达、CDP 渲染链与负向测试范式。
+- 新增薄粘合：`tests/browser_harness.mjs` 适配 Stage19 端口/profile；`tests/write_render_manifest.mjs` 把视图期望改为 6 张。
+
+### 40.3 关键结论
+1. 模型 **506 构件 / 320 关系 / 几何 hash `e92ecf33` / 全量 hash `88b244b1`**；构件分组：场地 17、结构 417、围护 39、室内 9、街区 16、临设 8。关系：`gate_to_road` 2、`column_on_foundation` 42、`beam_end_on_column` 198、`slab_on_beam` 66、`building_on_parcel` 12。
+2. 场地：180000×140000 教学红线，控制线内缩 12000，两台地高差 600，坡道 7200/600；主/次出入口由几何投影推导接路。布局 A/B/C 坐标真实不同，配楼在 C 中转 90°。
+3. 施工：P0–P5 六阶段覆盖 0–240 帧，依赖链完整；临设不进永久装配。浏览器实测可见构件 `23→26→69→446→482→506` 单调增加。
+4. 运动：吊装柱世界位移 18.44 m、塔吊 Δrot_y 1.571 rad、吊臂端点位移 16.97 m；相机独立位移 82.4 m。物体运动与相机运动分别探测，不以镜头冒充构件运动。
+5. 街区：4 地块 × 3 模块 = 12 栋 box-only 体量；三种分布坐标真实不同；与主楼冲突时在地块内沿 y 搜索最近无冲突位，无法避让则 UB7 失败而非改名。
+6. 检查 **32/32**（SP/CS/UB/PG 各 8）；Node **36/36**（10 正向 + 26 负向）；浏览器 **16/16**（B01–B16）；渲染清单负向 **5/5**。
+7. 样片：1280×720 / 30 fps / 240 帧 / **8.000 s** / H.264 / **1,113,962 B** / sha256 `bfcfb481ae499787ede7ec948f3bc4eb74b8605ff1d7ff1626695f1d23dc65a2`。
+8. 真实修复：出入口接路、广场压楼、吊装对象 ID、街区重叠/压主楼、阶段覆盖、同阶段依赖顺序、浏览器无 `require`、相机 target 空画面、红线实体板遮挡、吊臂不可读、清单视图数 7→6、参数变体自比较/克隆污染。
+9. **GAP-114～122 全部保持 OPEN**；ARCH-17/18/19 仍未开始。真实性等级保持 `STRUCTURE_VALIDATED`，未达到 PHYSICS/ENGINEERING_VALIDATED。
+
+### 40.4 检索词
+场地红线 · 建筑控制线 · 退界 · 台地与坡道 · 道路接出入口 · 建筑群布局 A/B/C · 施工阶段状态机 P0–P5 · 构件依赖链 · 临时设施 · 吊装三要素 · 塔吊回转 · 街区地块 · 高度分布 · box-only LOD · 程序化轴网 · 楼层驱动 · 双哈希 · 物体运动与相机运动分离 · 6 视图 · 8 s 群体施工样片 · ARCH-13~16
+
+### 40.5 调用说明
+1. 复现：`node tests/run_node_tests.js` → `node tests/run_browser_qa.mjs` → `node tests/capture_scene.mjs` → `node tests/capture_scene.mjs --frames` → `node tests/encode_video.mjs` → `node tests/write_render_manifest.mjs` → `node tests/manifest_negative.mjs`（在 `experiments/ArchitectureFoundation04/` 下执行）。
+2. 改场地、建筑、街区、施工或镜头参数只改 `config/demo.js`；构件、关系、哈希、检查与渲染清单随之派生。改完必须重跑全量验证与重渲，不能用旧帧配新模型。
+3. 红线/控制线必须保持轮廓渲染；贴地要素必须保持层序偏移；塔吊臂必须保持可见子构件。浏览器 `B15`/`B16` 是防回归证据。
+4. 参数为教学假设，不得表述为符合规划、消防、日照、施工组织或工程规范。未做 ARCH-17 地基基础、ARCH-18 地下结构防水回填、ARCH-19 楼盖板型。
+5. 状态为**开发完成 / 待正式审核**；不提前归档，不启动下一阶段。本轮提交 SHA 在推送后回填。
+
+### 40.6 提交与保护
+- 分支 `learning/architecture-foundation-04`，基线 `f643950`；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未变。
+- Stage 16 `412e078`、Stage 17 `4360717`、Stage 18 `7a80633` / `f643950` 未修改；所有新文件限于 Stage19 实验目录与总览文档。
+- 本轮提交 SHA：**待提交后回填**。

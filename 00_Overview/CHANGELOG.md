@@ -17,6 +17,22 @@
 
 ---
 
+## 2026-12-15（STAGE19 · 建筑群体、场地布局、施工过程与程序化场景）
+- 变更类型：新增（新分支 `learning/architecture-foundation-04`，新实验目录 `experiments/ArchitectureFoundation04/`；不改 `main`、不改 Stage 16/17/18 归档、不关闭 GAP、不启动 ARCH-17~19）
+- 涉及条目：ARCH-13 场地与建筑群、ARCH-14 施工过程与阶段变化、ARCH-15 街区尺度、ARCH-16 程序化生成与镜头；不改 V1.1 的 30 条知识条目状态
+- 知识来源：Stage19 统一模型、32 项结构检查、36 项 Node 测试、16 项浏览器 QA、8 关键帧 + 6 视图 + 8 s 样片与清单负向证据
+- 变更内容：
+  - 新增 `config/demo.js`（场地/建筑/街区/施工/镜头唯一参数真值）、`src/core/model.js`（506 构件 / 320 关系 / hash `e92ecf33` / hash_full `88b244b1`）、`src/validation/checks.js`（SP/CS/UB/PG 共 32 项 + `refit()`）、`src/scenes/demo_scene.{html,js}`（阶段显隐、真实物体运动、相机路径、6 视图）。
+  - 新增 `tests/` 7 个脚本与 `validation/` 8 份 JSON；新增 `renders/`（8 关键帧 + 6 视图 + 240 帧 + 8 s MP4）与 `logs/` 真实执行日志。
+  - 新增 `knowledge/` 五份文档（ARCH13–ARCH16 + 跨模块复用）、`README.md`、`STAGE19_REPORT.md`。
+  - 修复红线/控制线实体板遮挡、贴地要素层序、塔吊吊臂不可读、相机 target 空画面、清单视图数误用 Stage18 的 7 张、参数变体自比较与克隆污染。
+  - 更新 `INDEX.md` §40、`GAPS.md` STAGE19 复核说明、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` Stage19 行/进度看板/证据索引/V1.5 变更记录、根 `.gitignore`。
+- 验证方式：结构检查 **32/32**；Node **36/36**（10 正向 + 26 负向）；浏览器 **16/16**（B01–B16，含轮廓渲染与吊臂扫掠）；渲染清单负向 **5/5**；样片 1280×720 / 30 fps / 240 帧 / 8.000 s / **1,113,962 B** / sha256 `bfcfb481ae499787ede7ec948f3bc4eb74b8605ff1d7ff1626695f1d23dc65a2`
+- 适用技术版本：Three.js r160 / 无头 Chrome CDP / Node.js；无新增 npm 依赖
+- 实际项目验证：是（`experiments/ArchitectureFoundation04/`）；状态**开发完成 / 待正式审核**，真实性等级保持 `STRUCTURE_VALIDATED`；GAP-114～122 全部 OPEN；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`
+
+---
+
 ## 2026-12-15（STAGE18-ARCHIVE · 建筑基础第二组正式归档）
 - 变更类型：状态归档（Stage 18 由「待审核」改为「正式通过 / 已归档」；仅文档同步，不改源码、模型、测试、渲染、GAP 状态或真实性等级）
 - 阶段与范围：第十八阶段 **ARCH-10 门窗与幕墙 / ARCH-11 建筑材料、表面与材质表达 / ARCH-12 室内空间与内部构造**

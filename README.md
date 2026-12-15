@@ -19,6 +19,7 @@
 | [TECH_BASELINE.md](00_Overview/TECH_BASELINE.md) | 工具版本范围、锚点与复审触发 |
 | [ALIASES.md](00_Overview/ALIASES.md) | 中文关键词 → 条目 ID |
 | [GAPS.md](00_Overview/GAPS.md) · [CHANGELOG.md](00_Overview/CHANGELOG.md) | 未解决缺口与变更记录 |
+| [ArchitectureFoundation04 / Stage 19](experiments/ArchitectureFoundation04/README.md) | 建筑群体、场地布局、施工过程与程序化场景（ARCH-13~16，开发完成/待审核） |
 | [MechanicalCamFollower01 实验资产](experiments/MechanicalCamFollower01/knowledge/CAM_FOLLOWER_PRINCIPLES.md) | 径向凸轮—滚子从动件原理、运动规律、可复用模块与验证边界（2026-12-14 归档） |
 | [V1.1_REVIEW_REPORT.md](00_Overview/V1.1_REVIEW_REPORT.md) · [V1.1_VALIDATION_REPORT.md](00_Overview/V1.1_VALIDATION_REPORT.md) | 本轮审查与验证结果 |
 
@@ -26,6 +27,7 @@
 
 - 30 条知识条目：9 `LIMITED_PRODUCTION` / 2 `VERIFIED` / 19 `REVIEWED`；**当前无 PRODUCTION**。
 - 机械实验资产：`MechanicalCamFollower01`（凸轮—滚子运动学/几何验证，非动力学；不占 30 条计数）。
+- 建筑实验资产：Stage 19 `ArchitectureFoundation04`（ARCH-13~16，506 构件 / 320 关系 / 32 项检查 / 8 s 样片，开发完成/待审核；不占 30 条计数）。
 - 13 个专业领域：原 10 个 + 角色绑定、视觉特效、后期声音。
 - TC-001：PASSED，但仅验证最小 Web 技术用例；不能证明完整 3D 影视生产能力。
 - GAP-001~005 已关闭；新增 GAP-006~012 记录未验证方向与 LEVEL 3/4 缺口。

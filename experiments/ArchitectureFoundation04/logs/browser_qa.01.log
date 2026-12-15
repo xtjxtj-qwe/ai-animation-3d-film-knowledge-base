@@ -1,0 +1,15 @@
+PASS B01 页面加载无控制台错误 / 无 init 异常 :: no page errors
+FAIL B02 浏览器模型身份与 Node 一致 :: Cannot read properties of undefined (reading 'hash')
+FAIL B03 浏览器内 32 项检查全绿 :: 26/32
+PASS B04 视图切换真实改变相机位置/投影 :: site_plan→street Δ264.3 m
+PASS B05 施工阶段随帧推进，可见构件数单调增加 :: P0:23 → P1:26 → P2:69 → P3:446 → P4:482 → P5:506
+PASS B06 吊装构件世界坐标随帧真实位移（非相机冒充） :: BLD-MAIN-F1-COL-1A Δ18.44 m [-52,0.2,0]→[-38,0.6,-12]
+PASS B07 塔吊臂真实旋转（rotation_y 变化） :: CRANE-1 Δrot_y 1.571 rad
+PASS B08 相机随帧真实移动（独立于物体运动） :: Δcam 129.2 m
+PASS B09 布局 A/B/C 切换改变真实建筑坐标与 hash :: e92ecf33 / 18a43f4d / 43d075c1
+PASS B10 街区分布 A/B/C 切换改变真实体量坐标 :: 3 种街区分布真实不同
+PASS B11 临时设施按阶段出现，永久构件不早于依赖阶段 :: CRANE-1 P2 阶段前隐藏/阶段后显示
+PASS B12 全帧扫描：吊装对象与塔吊持续产生真实位移 :: 3/3 对象真实运动
+FAIL B13 切换回基线后模型身份确定（同参同 hash） :: Cannot read properties of undefined (reading 'hash')
+PASS B14 物体运动/相机运动分别声明且均为 true :: object_motion=true camera_motion=true, grade unchanged
+SUMMARY {"total":14,"passed":11,"failed":3,"ok":false}

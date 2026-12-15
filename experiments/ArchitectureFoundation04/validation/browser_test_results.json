@@ -1,0 +1,106 @@
+{
+  "summary": {
+    "total": 16,
+    "passed": 16,
+    "failed": 0,
+    "ok": true
+  },
+  "results": [
+    {
+      "id": "B01",
+      "name": "页面加载无控制台错误 / 无 init 异常",
+      "pass": true,
+      "detail": "no page errors"
+    },
+    {
+      "id": "B02",
+      "name": "浏览器模型身份与 Node 一致",
+      "pass": true,
+      "detail": "e92ecf33 506/320"
+    },
+    {
+      "id": "B03",
+      "name": "浏览器内 32 项检查全绿",
+      "pass": true,
+      "detail": "32/32"
+    },
+    {
+      "id": "B04",
+      "name": "视图切换真实改变相机位置/投影",
+      "pass": true,
+      "detail": "site_plan→street Δ264.3 m"
+    },
+    {
+      "id": "B05",
+      "name": "施工阶段随帧推进，可见构件数单调增加",
+      "pass": true,
+      "detail": "P0:23 → P1:26 → P2:69 → P3:446 → P4:482 → P5:506"
+    },
+    {
+      "id": "B06",
+      "name": "吊装构件世界坐标随帧真实位移（非相机冒充）",
+      "pass": true,
+      "detail": "BLD-MAIN-F1-COL-1A Δ18.44 m [-52,0.2,0]→[-38,0.6,-12]"
+    },
+    {
+      "id": "B07",
+      "name": "塔吊臂真实旋转（rotation_y 变化）",
+      "pass": true,
+      "detail": "CRANE-1 Δrot_y 1.571 rad"
+    },
+    {
+      "id": "B08",
+      "name": "相机随帧真实移动（独立于物体运动）",
+      "pass": true,
+      "detail": "Δcam 82.4 m"
+    },
+    {
+      "id": "B09",
+      "name": "布局 A/B/C 切换改变真实建筑坐标与 hash",
+      "pass": true,
+      "detail": "e92ecf33 / 18a43f4d / 43d075c1"
+    },
+    {
+      "id": "B10",
+      "name": "街区分布 A/B/C 切换改变真实体量坐标",
+      "pass": true,
+      "detail": "3 种街区分布真实不同"
+    },
+    {
+      "id": "B11",
+      "name": "临时设施按阶段出现，永久构件不早于依赖阶段",
+      "pass": true,
+      "detail": "CRANE-1 P2 阶段前隐藏/阶段后显示"
+    },
+    {
+      "id": "B12",
+      "name": "全帧扫描：吊装对象与塔吊持续产生真实位移",
+      "pass": true,
+      "detail": "3/3 对象真实运动"
+    },
+    {
+      "id": "B13",
+      "name": "切换回基线后模型身份确定（同参同 hash）",
+      "pass": true,
+      "detail": "e92ecf33"
+    },
+    {
+      "id": "B14",
+      "name": "物体运动/相机运动分别声明且均为 true",
+      "pass": true,
+      "detail": "object_motion=true camera_motion=true, grade unchanged"
+    },
+    {
+      "id": "B15",
+      "name": "场地边界为轮廓，道路/广场/绿地不被台地遮挡",
+      "pass": true,
+      "detail": "轮廓 LineSegments；overlay Δy 0.18 m"
+    },
+    {
+      "id": "B16",
+      "name": "塔吊臂为可见子构件且随父节点真实扫过",
+      "pass": true,
+      "detail": "CRANE-1 吊臂端点 Δ16.97 m"
+    }
+  ]
+}

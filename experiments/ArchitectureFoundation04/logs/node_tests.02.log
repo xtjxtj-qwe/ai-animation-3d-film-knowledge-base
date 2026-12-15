@@ -1,0 +1,37 @@
+PASS S01 模型身份：构件/关系/哈希与确定性 — 506/320 hash e92ecf33
+PASS S02 32 项结构检查全绿（SP/CS/UB/PG 各 8） — SP 8/8 CS 8/8 UB 8/8 PG 8/8
+PASS S03 真实性等级不超过 STRUCTURE_VALIDATED — STRUCTURE_VALIDATED
+FAIL S04 建筑群布局 A/B/C 坐标真实变化且均有效 — FAIL: 布局 A 检查未全绿
+FAIL S05 街区分布 A/B/C 位置真实变化且均有效 — FAIL: 分布 A 检查未全绿
+PASS S06 街区生成器对主楼冲突自动空间避让（非改名） — 3 栋自动避让，UB7 通过
+PASS S07 参数变化导致哈希变化（参数参与哈希） — e92ecf33 → 868b02df
+PASS S08 楼层参数变化引起构件数量与关系正确更新 — 506 → 604 构件
+PASS S09 施工阶段 0–5 覆盖全部构件，吊装与塔吊运动齐备 — 2 吊装 + 1 回转，6 阶段
+PASS S10 镜头模板 5 种且路径覆盖 0..240 — site_plan/axon/section/bird/street
+PASS N10 负向：删除用地红线 → SP1 失败 — SP1 检出；失败项 SP1,SP7,CS6,UB1
+PASS N11 负向：主楼越出建筑控制线 → SP2 失败 — SP2 检出；失败项 SP2,SP4,SP8,UB7
+PASS N12 负向：两栋主楼间距压到最小以下 → SP3 失败 — SP3 检出；失败项 SP3,SP8
+PASS N13 负向：删除出入口接路关系 → SP4 失败 — SP4 检出；失败项 SP4
+PASS N14 负向：主楼旋转朝向与配置不符 → SP5 失败 — SP5 检出；失败项 SP5,SP8
+PASS N15 负向：主楼基底标高离开台地 → SP6 失败 — SP6 检出；失败项 SP6
+PASS N16 负向：广场移出用地红线 → SP7 失败 — SP7 检出；失败项 SP7
+PASS N17 负向：道路穿过主楼 → SP4 失败 — SP4 检出；失败项 SP4
+PASS N20 负向：删去一个施工阶段 → CS1 失败 — CS1 检出；失败项 CS1
+PASS N21 负向：依赖链顺序颠倒 → CS2 失败 — CS2 检出；失败项 CS2
+PASS N22 负向：柱提前到基坑阶段（越级安装） → CS3 失败 — CS3 检出；失败项 CS3
+FAIL N23 负向：临时设施改标永久构件 → CS4 失败 — FAIL: 临设混淆：期望 CS4 失败，实际失败 无
+PASS N24 负向：吊装目标低于起吊点 → CS5 失败 — CS5 检出；失败项 CS5
+PASS N25 负向：删除永久构件 → CS6 失败 — CS6 检出；失败项 CS5,CS6,PG8
+PASS N26 负向：阶段时间窗不连续 → CS7 失败 — CS7 检出；失败项 CS7
+PASS N27 负向：吊装位移归零（无真实物体运动） → CS8 失败 — CS8 检出；失败项 CS5,CS8
+PASS N30 负向：街区地块相互重叠 → UB1 失败 — UB1 检出；失败项 UB1
+PASS N31 负向：删除中等体量 → UB2 失败 — UB2 检出；失败项 UB2
+PASS N32 负向：街区建筑越出所属地块 → UB3 失败 — UB3 检出；失败项 UB3
+PASS N33 负向：所有街区建筑坐标归一（一栋复制） → UB4 失败 — UB4 检出；失败项 UB4,UB6,PG5
+PASS N34 负向：删除大体量公共建筑 → UB5 失败 — UB5 检出；失败项 UB2,UB5
+PASS N35 负向：街区建筑压到主楼 → UB7 失败 — UB7 检出；失败项 UB7
+PASS N36 负向：删除 box-only LOD 声明 → UB8 失败 — UB8 检出；失败项 UB8
+PASS N40 负向：删除镜头预设 → PG7 失败 — PG7 检出；失败项 PG7
+PASS N41 负向：删除柱落基础关系 → PG8 失败 — PG8 检出；失败项 PG8
+PASS N42 负向：塔吊回转位移归零 → CS8 失败 — CS8 检出；失败项 CS8
+SUMMARY {"total":36,"passed":33,"failed":3,"ok":false,"checks":{"total":32,"passed":32,"failed":0,"byGroup":{"SP":{"total":8,"passed":8,"failed":0},"CS":{"total":8,"passed":8,"failed":0},"UB":{"total":8,"passed":8,"failed":0},"PG":{"total":8,"passed":8,"failed":0}},"ok":true},"model":{"components":506,"relations":320,"hash":"e92ecf33","hash_full":"88b244b1"}}

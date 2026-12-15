@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>ArchitectureFoundation04 · Stage 19 · Site / Construction / Urban / Procedural</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0b1016;font-family:ui-monospace,Consolas,"Microsoft YaHei",monospace;}
+  #hud{position:fixed;left:14px;top:12px;color:#d8e6f2;font-size:12px;line-height:1.6;
+       background:rgba(10,14,20,.76);padding:9px 12px;border:1px solid #25364a;border-radius:6px;
+       pointer-events:none;white-space:pre;}
+  #labels{position:fixed;right:14px;top:12px;color:#a9c0d4;font-size:12px;line-height:1.7;text-align:right;
+       background:rgba(10,14,20,.72);padding:8px 12px;border:1px solid #25364a;border-radius:6px;pointer-events:none;white-space:pre;}
+  #state{position:fixed;left:50%;bottom:28px;transform:translateX(-50%);color:#f0f6fb;font-size:18px;
+       letter-spacing:.08em;background:rgba(10,14,20,.74);padding:7px 18px;border:1px solid #2d4056;border-radius:4px;
+       pointer-events:none;white-space:nowrap;}
+  #sub{position:fixed;left:50%;bottom:9px;transform:translateX(-50%);color:#8ba0b4;font-size:11px;pointer-events:none;}
+  #tag{position:fixed;right:14px;bottom:10px;color:#64788c;font-size:11px;pointer-events:none;}
+</style>
+</head>
+<body>
+<div id="hud">loading…</div>
+<div id="labels"></div>
+<div id="state"></div>
+<div id="sub"></div>
+<div id="tag">ArchitectureFoundation04 · Stage 19 · ARCH-13/14/15/16 · 教学级</div>
+
+<!-- 只读复用同一份 Three.js（与 Stage16~18 相同，不新增 vendored 副本） -->
+<script src="../../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+<!-- 参数层与共享底层 -->
+<script src="../../config/demo.js"></script>
+<script src="../../../ArchitectureFoundation01/src/core/units.js"></script>
+<script src="../../../ArchitectureFoundation01/src/core/grid.js"></script>
+<script src="../../../ArchitectureFoundation01/src/validation/geometry.js"></script>
+<!-- Stage 19：模型 → 校验 → 场景 -->
+<script src="../core/model.js"></script>
+<script src="../validation/checks.js"></script>
+<script src="demo_scene.js"></script>
+</body>
+</html>

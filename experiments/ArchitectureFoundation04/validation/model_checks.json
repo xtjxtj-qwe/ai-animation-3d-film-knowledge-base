@@ -1,0 +1,297 @@
+{
+  "model": {
+    "components": 506,
+    "relations": 320,
+    "hash": "e92ecf33",
+    "hash_full": "88b244b1"
+  },
+  "summary": {
+    "total": 32,
+    "passed": 32,
+    "failed": 0,
+    "byGroup": {
+      "SP": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "CS": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "UB": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      },
+      "PG": {
+        "total": 8,
+        "passed": 8,
+        "failed": 0
+      }
+    },
+    "ok": true
+  },
+  "checks": [
+    {
+      "id": "SP1",
+      "group": "SP",
+      "name": "用地红线闭合：存在唯一红线且控制线在红线内",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "SP2",
+      "group": "SP",
+      "name": "建筑退界：三栋建筑控制线内，且退距 ≥ 配置值",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "SP3",
+      "group": "SP",
+      "name": "场地建筑间距 ≥ 配置最小净距（几何投影分离）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "SP4",
+      "group": "SP",
+      "name": "道路与出入口：每个出入口接到一条道路，且道路不穿建筑",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "SP5",
+      "group": "SP",
+      "name": "建筑朝向：主楼长边沿配置朝向（旋转 0° 时长边沿 x）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "SP6",
+      "group": "SP",
+      "name": "场地高程：每台地有明确标高，建筑基底落在所在台地，坡道跨越两台地",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "SP7",
+      "group": "SP",
+      "name": "场地总空间关系：广场/绿地/道路均落在红线内且互不穿建筑",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "SP8",
+      "group": "SP",
+      "name": "建筑群布局：三种布局生成的建筑坐标不同且均有效（非同一套复制）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS1",
+      "group": "CS",
+      "name": "施工阶段状态机完整：0–5 六阶段且构件均映射阶段",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS2",
+      "group": "CS",
+      "name": "构件依赖链完整：依赖类型存在且前置阶段 ≤ 后续阶段，同阶段内按 sequence 顺序",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS3",
+      "group": "CS",
+      "name": "越级安装防护：若柱提前到 P1（基坑阶段）必须检出依赖破坏",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS4",
+      "group": "CS",
+      "name": "永久构件/临时设施区分：group 与 temporary 标记一致，临设不进装配关系",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS5",
+      "group": "CS",
+      "name": "吊装三要素：每个吊装对象存在，起吊/路径/目标位齐全且在建筑附近",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS6",
+      "group": "CS",
+      "name": "施工状态与最终模型一致：全阶段完成后永久构件齐全，阶段映射无悬空",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS7",
+      "group": "CS",
+      "name": "阶段切换时间轴：6 个窗口覆盖 0..frames 且单调递增",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "CS8",
+      "group": "CS",
+      "name": "施工动画真实物体运动：吊装/塔吊回转使构件世界坐标变化",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "UB1",
+      "group": "UB",
+      "name": "地块-道路拓扑：4 个地块由道路划分，地块在红线内且互不重叠",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "UB2",
+      "group": "UB",
+      "name": "建筑高度分布：小/中/大三种体量同时存在且高度分层",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "UB3",
+      "group": "UB",
+      "name": "街区退界：街区建筑在所属地块内并留街道退界",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "UB4",
+      "group": "UB",
+      "name": "实例数量与位置：街区建筑 ≥ 9 栋且坐标各不相同（非一栋复制）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "UB5",
+      "group": "UB",
+      "name": "混合体量：存在大体量公共建筑且街区与三栋主楼共存",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "UB6",
+      "group": "UB",
+      "name": "街区变体：A/B/C 三种分布位置互不相同且均有效",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "UB7",
+      "group": "UB",
+      "name": "街区建筑不压主楼建筑群（平面投影分离）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "UB8",
+      "group": "UB",
+      "name": "LOD 规则声明：街区体量为 box-only 且带 module/role 元数据",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG1",
+      "group": "PG",
+      "name": "轴网变体：改 x_spans 后构件数/位置随参数更新且关系完整",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG2",
+      "group": "PG",
+      "name": "楼层变体：改 storeys 后柱/梁/板数量按比例变化",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG3",
+      "group": "PG",
+      "name": "体量变体：改 y_spans 后围护与板尺寸更新",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG4",
+      "group": "PG",
+      "name": "LOD 分级：街区体量与主楼构件级共存，远景仅体量",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG5",
+      "group": "PG",
+      "name": "实例化与非实例化对比：街区同模块实例数量可统计且位置分散",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG6",
+      "group": "PG",
+      "name": "参数变化后模型哈希与关系一致性（同参确定，异参不同）",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG7",
+      "group": "PG",
+      "name": "镜头模板库：五种镜头预设存在且路径关键帧覆盖时间轴",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    },
+    {
+      "id": "PG8",
+      "group": "PG",
+      "name": "主楼参数化装配关系：柱落基础/梁搭柱/板落梁关系存在且指向有效构件",
+      "ok": true,
+      "failures": [],
+      "fail_count": 0
+    }
+  ],
+  "layout": "A",
+  "distribution": "A",
+  "grading_ceiling": "STRUCTURE_VALIDATED"
+}

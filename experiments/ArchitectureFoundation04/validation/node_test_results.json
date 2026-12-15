@@ -1,0 +1,260 @@
+{
+  "summary": {
+    "total": 36,
+    "passed": 36,
+    "failed": 0,
+    "ok": true,
+    "checks": {
+      "total": 32,
+      "passed": 32,
+      "failed": 0,
+      "byGroup": {
+        "SP": {
+          "total": 8,
+          "passed": 8,
+          "failed": 0
+        },
+        "CS": {
+          "total": 8,
+          "passed": 8,
+          "failed": 0
+        },
+        "UB": {
+          "total": 8,
+          "passed": 8,
+          "failed": 0
+        },
+        "PG": {
+          "total": 8,
+          "passed": 8,
+          "failed": 0
+        }
+      },
+      "ok": true
+    },
+    "model": {
+      "components": 506,
+      "relations": 320,
+      "hash": "e92ecf33",
+      "hash_full": "88b244b1"
+    }
+  },
+  "results": [
+    {
+      "id": "S01",
+      "name": "模型身份：构件/关系/哈希与确定性",
+      "pass": true,
+      "detail": "506/320 hash e92ecf33"
+    },
+    {
+      "id": "S02",
+      "name": "32 项结构检查全绿（SP/CS/UB/PG 各 8）",
+      "pass": true,
+      "detail": "SP 8/8 CS 8/8 UB 8/8 PG 8/8"
+    },
+    {
+      "id": "S03",
+      "name": "真实性等级不超过 STRUCTURE_VALIDATED",
+      "pass": true,
+      "detail": "STRUCTURE_VALIDATED"
+    },
+    {
+      "id": "S04",
+      "name": "建筑群布局 A/B/C 坐标真实变化且均有效",
+      "pass": true,
+      "detail": "3 布局变体均全绿"
+    },
+    {
+      "id": "S05",
+      "name": "街区分布 A/B/C 位置真实变化且均有效",
+      "pass": true,
+      "detail": "3 分布变体均全绿"
+    },
+    {
+      "id": "S06",
+      "name": "街区生成器对主楼冲突自动空间避让（非改名）",
+      "pass": true,
+      "detail": "3 栋自动避让，UB7 通过"
+    },
+    {
+      "id": "S07",
+      "name": "参数变化导致哈希变化（参数参与哈希）",
+      "pass": true,
+      "detail": "e92ecf33 → 868b02df"
+    },
+    {
+      "id": "S08",
+      "name": "楼层参数变化引起构件数量与关系正确更新",
+      "pass": true,
+      "detail": "506 → 604 构件"
+    },
+    {
+      "id": "S09",
+      "name": "施工阶段 0–5 覆盖全部构件，吊装与塔吊运动齐备",
+      "pass": true,
+      "detail": "2 吊装 + 1 回转，6 阶段"
+    },
+    {
+      "id": "S10",
+      "name": "镜头模板 5 种且路径覆盖 0..240",
+      "pass": true,
+      "detail": "site_plan/axon/section/bird/street"
+    },
+    {
+      "id": "N10",
+      "name": "负向：删除用地红线 → SP1 失败",
+      "pass": true,
+      "detail": "SP1 检出；失败项 SP1,SP7,CS6,UB1"
+    },
+    {
+      "id": "N11",
+      "name": "负向：主楼越出建筑控制线 → SP2 失败",
+      "pass": true,
+      "detail": "SP2 检出；失败项 SP2,SP4,SP8,UB7"
+    },
+    {
+      "id": "N12",
+      "name": "负向：两栋主楼间距压到最小以下 → SP3 失败",
+      "pass": true,
+      "detail": "SP3 检出；失败项 SP3,SP8"
+    },
+    {
+      "id": "N13",
+      "name": "负向：删除出入口接路关系 → SP4 失败",
+      "pass": true,
+      "detail": "SP4 检出；失败项 SP4"
+    },
+    {
+      "id": "N14",
+      "name": "负向：主楼旋转朝向与配置不符 → SP5 失败",
+      "pass": true,
+      "detail": "SP5 检出；失败项 SP5,SP8"
+    },
+    {
+      "id": "N15",
+      "name": "负向：主楼基底标高离开台地 → SP6 失败",
+      "pass": true,
+      "detail": "SP6 检出；失败项 SP6"
+    },
+    {
+      "id": "N16",
+      "name": "负向：广场移出用地红线 → SP7 失败",
+      "pass": true,
+      "detail": "SP7 检出；失败项 SP7"
+    },
+    {
+      "id": "N17",
+      "name": "负向：道路穿过主楼 → SP4 失败",
+      "pass": true,
+      "detail": "SP4 检出；失败项 SP4"
+    },
+    {
+      "id": "N20",
+      "name": "负向：删去一个施工阶段 → CS1 失败",
+      "pass": true,
+      "detail": "CS1 检出；失败项 CS1"
+    },
+    {
+      "id": "N21",
+      "name": "负向：依赖链顺序颠倒 → CS2 失败",
+      "pass": true,
+      "detail": "CS2 检出；失败项 CS2"
+    },
+    {
+      "id": "N22",
+      "name": "负向：柱提前到基坑阶段（越级安装） → CS3 失败",
+      "pass": true,
+      "detail": "CS3 检出；失败项 CS3"
+    },
+    {
+      "id": "N23",
+      "name": "负向：临时设施改标永久构件 → CS4 失败",
+      "pass": true,
+      "detail": "CS4 检出；失败项 CS4"
+    },
+    {
+      "id": "N24",
+      "name": "负向：吊装目标低于起吊点 → CS5 失败",
+      "pass": true,
+      "detail": "CS5 检出；失败项 CS5"
+    },
+    {
+      "id": "N25",
+      "name": "负向：删除永久构件 → CS6 失败",
+      "pass": true,
+      "detail": "CS6 检出；失败项 CS5,CS6,PG8"
+    },
+    {
+      "id": "N26",
+      "name": "负向：阶段时间窗不连续 → CS7 失败",
+      "pass": true,
+      "detail": "CS7 检出；失败项 CS7"
+    },
+    {
+      "id": "N27",
+      "name": "负向：吊装位移归零（无真实物体运动） → CS8 失败",
+      "pass": true,
+      "detail": "CS8 检出；失败项 CS5,CS8"
+    },
+    {
+      "id": "N30",
+      "name": "负向：街区地块相互重叠 → UB1 失败",
+      "pass": true,
+      "detail": "UB1 检出；失败项 UB1"
+    },
+    {
+      "id": "N31",
+      "name": "负向：删除中等体量 → UB2 失败",
+      "pass": true,
+      "detail": "UB2 检出；失败项 UB2"
+    },
+    {
+      "id": "N32",
+      "name": "负向：街区建筑越出所属地块 → UB3 失败",
+      "pass": true,
+      "detail": "UB3 检出；失败项 UB3"
+    },
+    {
+      "id": "N33",
+      "name": "负向：所有街区建筑坐标归一（一栋复制） → UB4 失败",
+      "pass": true,
+      "detail": "UB4 检出；失败项 UB4,UB6,PG5"
+    },
+    {
+      "id": "N34",
+      "name": "负向：删除大体量公共建筑 → UB5 失败",
+      "pass": true,
+      "detail": "UB5 检出；失败项 UB2,UB5"
+    },
+    {
+      "id": "N35",
+      "name": "负向：街区建筑压到主楼 → UB7 失败",
+      "pass": true,
+      "detail": "UB7 检出；失败项 UB7"
+    },
+    {
+      "id": "N36",
+      "name": "负向：删除 box-only LOD 声明 → UB8 失败",
+      "pass": true,
+      "detail": "UB8 检出；失败项 UB8"
+    },
+    {
+      "id": "N40",
+      "name": "负向：删除镜头预设 → PG7 失败",
+      "pass": true,
+      "detail": "PG7 检出；失败项 PG7"
+    },
+    {
+      "id": "N41",
+      "name": "负向：删除柱落基础关系 → PG8 失败",
+      "pass": true,
+      "detail": "PG8 检出；失败项 PG8"
+    },
+    {
+      "id": "N42",
+      "name": "负向：塔吊回转位移归零 → CS8 失败",
+      "pass": true,
+      "detail": "CS8 检出；失败项 CS8"
+    }
+  ]
+}
