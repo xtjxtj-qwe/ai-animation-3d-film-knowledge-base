@@ -1,0 +1,21 @@
+=== RUN 2026-12-15T10:21:07.479Z · 图纸重建与 E1-E6 交叉校验 ===
+COMMAND: node tools/build_drawings.mjs
+CWD: G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation01
+ENV: node v26.11.1 | win32 x64 | ffmpeg 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers | Chrome via CDP (auto-detected by browser_harness.mjs)
+--- output ---
+model ARCH-FOUNDATION-A04-DEMO hash 3d09aef2 components 221
+plan_F1.svg	83 entities	44 provenance	16746 B	sha256 bc58c62603a2e586
+plan_F2.svg	63 entities	24 provenance	13775 B	sha256 644e60dbff5d945f
+plan_F3.svg	63 entities	24 provenance	13775 B	sha256 444863d362f26287
+elevation_south.svg	43 entities	23 provenance	8131 B	sha256 3f17ce1563a85e0a
+section_B.svg	81 entities	65 provenance	13128 B	sha256 90b25959d73c09e2
+cross-checks 6/6
+PASS E1-PLAN-CUT-MEMBERS 柱切 20/20；墙切 4；截面异常 0
+PASS E2-PLAN-EXTENT 剖切构件外包 (-450,-450)~(23250,16050)；期望 (-450,-450)~(23250,16050)
+PASS E3-ELEVATION-HEIGHTS 楼层线 0/3900/7800/11400；层高标注 3900/3900/3600/11400/1350
+PASS E4-SECTION-MEMBER-SIZES 柱切 15（期望 15）基础 5（期望 5）板 12 梁 12；异常 无
+PASS E5-PROVENANCE 基础 20/20 柱 60/60 墙 12/12；板/纵梁/横梁覆盖楼层 3/3/3（共 3）
+PASS E6-DRAWING-ROUNDTRIP 反推 x=6000/6000/5400/5400 y=6000/3600/6000 h=3900/3900/3600；重建 221 构件 vs 原 221
+--- output end ---
+EXIT CODE: 0
+RESULT: PASS

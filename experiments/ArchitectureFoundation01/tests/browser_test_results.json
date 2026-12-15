@@ -2,7 +2,7 @@
   "suite": "ArchitectureFoundation01 browser QA",
   "generated_by": "tests/run_browser_qa.mjs",
   "environment": {
-    "node": "v22.23.2",
+    "node": "v26.11.1",
     "viewport": [
       1280,
       720
@@ -11,9 +11,9 @@
     "gl": "WebGL 2.0 (OpenGL ES 3.0 Chromium)"
   },
   "model": {
-    "hash": "a7328e8b",
+    "hash": "3d09aef2",
     "components": 221,
-    "relations": 332
+    "relations": 404
   },
   "frames_checked": [
     0,
@@ -29,23 +29,23 @@
   "shots": [
     {
       "view": "overview",
-      "bytes": 137178,
-      "sha256": "145e5db9fc74d993"
+      "bytes": 137579,
+      "sha256": "016dd81534164a9e"
     },
     {
       "view": "plan",
-      "bytes": 37650,
-      "sha256": "a93502941e805395"
+      "bytes": 38568,
+      "sha256": "99a0d000114e75a5"
     },
     {
       "view": "elevation",
-      "bytes": 35235,
-      "sha256": "8e27355884c5173e"
+      "bytes": 36988,
+      "sha256": "e8dc28cf0c1f9e1b"
     },
     {
       "view": "section",
-      "bytes": 37866,
-      "sha256": "23f2916b7d0087c4"
+      "bytes": 39837,
+      "sha256": "111cee327d0d2011"
     }
   ],
   "checks": [
@@ -53,13 +53,13 @@
       "id": "B1-READY",
       "name": "场景初始化成功、无页面错误",
       "pass": true,
-      "detail": "meshes 221；model_hash a7328e8b；page errors 0；gl WebGL 2.0 (OpenGL ES 3.0 Chromium)"
+      "detail": "meshes 221；model_hash 3d09aef2；page errors 0；gl WebGL 2.0 (OpenGL ES 3.0 Chromium)"
     },
     {
       "id": "B2-MODEL-PARITY",
       "name": "浏览器模型与 Node 模型一致",
       "pass": true,
-      "detail": "hash a7328e8b=a7328e8b；构件 221/221；关系 332/332；checks 21/21；drawings 6/6"
+      "detail": "hash 3d09aef2=3d09aef2；构件 221/221；关系 404/404；checks 22/22；drawings 6/6"
     },
     {
       "id": "B3-VIEWS",
@@ -101,13 +101,13 @@
       "id": "B9-RENDER",
       "name": "四种视图均产生有效画面（非空白且彼此不同）",
       "pass": true,
-      "detail": "overview:137178B plan:37650B elevation:35235B section:37866B；唯一画面 4/4；triangles 2640；draw calls 435"
+      "detail": "overview:137579B plan:38568B elevation:36988B section:39837B；唯一画面 4/4；triangles 2640；draw calls 435"
     },
     {
       "id": "B10-GRADE",
       "name": "浏览器内计算的等级与检查一致",
       "pass": true,
-      "detail": "grade STRUCTURE_VALIDATED；checks 21/21；drawings 6/6"
+      "detail": "grade STRUCTURE_VALIDATED；checks 22/22；drawings 6/6"
     }
   ],
   "summary": {

@@ -1,0 +1,13 @@
+=== RUN 2026-12-15T10:28:43.469Z · 首次捕获失败：scene ready timeout（building_scene.js appendChild null），该次未产出任何帧 ===
+COMMAND: node tests/capture_scene.mjs --mode=keyframes
+CWD: G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation01
+ENV: node v26.11.1 | win32 x64 | ffmpeg 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers | Chrome via CDP (auto-detected by browser_harness.mjs)
+--- output ---
+CAPTURE_FAILED Error: scene ready timeout; page errors: TypeError: Cannot read properties of null (reading 'appendChild')
+    at http://127.0.0.1:63363/experiments/ArchitectureFoundation01/src/scenes/building_scene.js:47:17
+    at http://127.0.0.1:63363/experiments/ArchitectureFoundation01/src/scenes/building_scene.js:304:3
+    at Object.waitReady (file:///G:/mywork/AI/Project/AI%E4%BB%A3%E7%A0%81%E5%8A%A8%E7%94%BB%E4%B8%8E3D%E5%BD%B1%E8%A7%86%E5%88%B6%E4%BD%9C%E7%9F%A5%E8%AF%86%E5%BA%93/experiments/ArchitectureFoundation01/tests/browser_harness.mjs:113:11)
+    at async main (file:///G:/mywork/AI/Project/AI%E4%BB%A3%E7%A0%81%E5%8A%A8%E7%94%BB%E4%B8%8E3D%E5%BD%B1%E8%A7%86%E5%88%B6%E4%BD%9C%E7%9F%A5%E8%AF%86%E5%BA%93/experiments/ArchitectureFoundation01/tests/capture_scene.mjs:27:3)
+--- output end ---
+EXIT CODE: 1
+RESULT: FAIL

@@ -1,0 +1,20 @@
+=== RUN 2026-12-15T10:21:42.392Z · 浏览器 QA 10 项（首次失败：场景未加载 slab_support.js，修正后重跑） ===
+COMMAND: node tests/run_browser_qa.mjs
+CWD: G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation01
+ENV: node v26.11.1 | win32 x64 | ffmpeg 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers | Chrome via CDP (auto-detected by browser_harness.mjs)
+--- output ---
+PASS B1-READY 场景初始化成功、无页面错误 :: meshes 221；model_hash 3d09aef2；page errors 0；gl WebGL 2.0 (OpenGL ES 3.0 Chromium)
+PASS B2-MODEL-PARITY 浏览器模型与 Node 模型一致 :: hash 3d09aef2=3d09aef2；构件 221/221；关系 404/404；checks 22/22；drawings 6/6
+PASS B3-VIEWS 四种视图可切换且相机/裁切正确 :: overview:perspective/clip0 plan:ortho/clip1 elevation:ortho/clip0 section:ortho/clip1
+PASS B4-FRAME-PARITY Node 与浏览器逐帧位置哈希一致 :: 9 帧一致：f0:a2412d9c f12:a2412d9c f30:4d18b640 f52:ff6f1308 … f119:a2412d9c
+PASS B5-DETERMINISM 同帧重复与乱序访问结果一致 :: f60 ff6f1308 / 重复 ff6f1308 / 乱序后 ff6f1308
+PASS B6-EXPLODE 拆解曲线与关系线显隐正确 :: explode f0=0 f30=0.42525 f60=1 f110=0 f119=0；关系线 f0=false f30=true f60=true
+PASS B7-REASSEMBLY 重组后与原装配状态逐位一致 :: f0=a2412d9c f119=a2412d9c f60=ff6f1308
+PASS B8-VIEW-INDEPENDENT 切换视图不改变构件位置 :: overview:ff6f1308 plan:ff6f1308 elevation:ff6f1308 section:ff6f1308
+PASS B9-RENDER 四种视图均产生有效画面（非空白且彼此不同） :: overview:137579B plan:38568B elevation:36988B section:39837B；唯一画面 4/4；triangles 2640；draw calls 435
+PASS B10-GRADE 浏览器内计算的等级与检查一致 :: grade STRUCTURE_VALIDATED；checks 22/22；drawings 6/6
+
+SUMMARY 10/10
+--- output end ---
+EXIT CODE: 0
+RESULT: PASS

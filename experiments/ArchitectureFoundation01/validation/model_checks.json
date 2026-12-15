@@ -1,5 +1,5 @@
 {
-  "model_hash": "a7328e8b",
+  "model_hash": "3d09aef2",
   "checks": [
     {
       "id": "A1-PARAMS-VALID",
@@ -83,14 +83,14 @@
       "group": "C",
       "name": "支承/定位关系全部可解析且数量符合公式",
       "pass": true,
-      "detail": "关系 332（期望 332）；悬空 0；丢弃 0"
+      "detail": "关系 404（期望 404）；悬空 0；丢弃 0"
     },
     {
       "id": "C2-RELATIONS-CONTACT",
       "group": "C",
       "name": "每条关系在声明平面上真实接触（≤0.5 mm）",
       "pass": true,
-      "detail": "332 条关系接触面积最小 180000 mm²"
+      "detail": "404 条关系接触面积最小 180000 mm²"
     },
     {
       "id": "C3-BEARING-ELEVATION",
@@ -119,6 +119,13 @@
       "name": "柱底落在基础顶面且基础覆盖柱截面",
       "pass": true,
       "detail": "20 个独立基础 1800×1800，顶面 -900 mm，底面 -1350 mm"
+    },
+    {
+      "id": "C7-SLAB-EDGE-SUPPORT",
+      "group": "C",
+      "name": "每块楼板四条边界均由对应边梁真实支承（四边覆盖）",
+      "pass": true,
+      "detail": "36 块板 × 4 边 = 144 条边梁支承，四边全覆盖（36/36 板完整），接触面积>0、梁顶=板底"
     },
     {
       "id": "D1-SLAB-TILING",
@@ -150,8 +157,8 @@
     }
   ],
   "summary": {
-    "total": 21,
-    "passed": 21,
+    "total": 22,
+    "passed": 22,
     "failed": 0,
     "byGroup": {
       "A": {
@@ -163,8 +170,8 @@
         "passed": 6
       },
       "C": {
-        "total": 6,
-        "passed": 6
+        "total": 7,
+        "passed": 7
       },
       "D": {
         "total": 4,

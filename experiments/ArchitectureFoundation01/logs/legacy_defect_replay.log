@@ -1,0 +1,12 @@
+=== RUN 2026-12-15T10:20:59.310Z · 四边支承负向对照：复现旧缺陷（每板 2 条边梁） ===
+COMMAND: node tests/replay_legacy_defect.js
+CWD: G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation01
+ENV: node v26.11.1 | win32 x64 | ffmpeg 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers | Chrome via CDP (auto-detected by browser_harness.mjs)
+--- output ---
+replay: 旧缺陷模型（每板 2 条边梁）关系 332 条，其中边梁 72 条
+C7-SLAB-EDGE-SUPPORT: FAIL :: 72/144 边，完整板 0/36；问题 SLB-F2-A1: 缺少 Y_MAX 边界支承; SLB-F2-A1: 缺少 X_MAX 边界支承; SLB-F2-A1: 边梁关系 2 条（应为 4）; SLB-F2-A2: 缺少 Y_MAX 边界支承 …共 108 条
+summary: 期望边 144 / 实得 72；完整板 0/36；问题 108 条
+NEGATIVE-CONTROL OK：C7 能识别"每板仅两侧支承"的真实缺陷（缺 72 条边）
+--- output end ---
+EXIT CODE: 0
+RESULT: PASS

@@ -1,0 +1,39 @@
+=== RUN 2026-12-15T10:21:06.925Z · STAGE16-FIX 全量 Node 回归（29 项） ===
+COMMAND: node tests/run_node_tests.js
+CWD: G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\ArchitectureFoundation01
+ENV: node v26.11.1 | win32 x64 | ffmpeg 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers | Chrome via CDP (auto-detected by browser_harness.mjs)
+--- output ---
+PASS T01-DEFAULT-VALID 默认参数通过校验且无警告 :: errors 0 warnings none
+PASS T02-REJECT-BAD-PARAMS 非法参数被拒绝并给出确定错误码 :: 8 个非法参数全部被拒绝（E_BAY_TOO_SMALL / E_STOREY_TOO_LOW|E_CLEAR_HEIGHT / E_CLEAR_HEIGHT / E_BEAM_WIDER_THAN_COLUMN / E_SYSTEM_NOT_IMPLEMENTED / E_OPENINGS_NOT_IMPLEMENTED / E_PROGRAM_COVERAGE / E_PAD_TOO_SMALL）
+PASS T03-MODEL-CHECKS 默认建筑模型检查（含四边支承）全通过 :: 22/22；分组 A5/5 B6/6 C7/7 D4/4
+PASS T04-COUNTS 构件数量与参数公式一致 :: FND20 COL60 BMX48 BMY45 SLB36 WAL12
+PASS T05-NO-OVERLAP 221 个构件两两无体积重叠 :: 221 个构件两两 AABB 检查（24310 对）无体积重叠
+PASS T06-RELATIONS 全部支承/定位关系（含四边支承 144 条）真实面接触 :: 关系 404（期望 404）；悬空 0；丢弃 0｜404 条关系接触面积最小 180000 mm²
+PASS T07-VARIANTS 两个参数变体均可构建并通过全部检查 :: wide: 90 构件 21000×15000×8400 checks 22/22；tall: 207 构件 14400×9600×17700 checks 22/22
+PASS T08-NO-HARDCODED-DIMS 改动参数会传播到所有构件（无写死尺寸） :: 柱 500→600；梁净跨 5500→5400（-100）；板跨不变=true；外墙带随柱外移=true
+PASS T09-STOREY-CHANGE 改变层数/层高会重建楼层链与竖向构件 :: 总高 16200 mm；柱层 4；构件 288；checks 22/22
+PASS T10-DETERMINISM-MODEL 同一参数两次构建逐位一致 :: hash 3d09aef2 / 3d09aef2
+PASS T11-DETERMINISM-FRAMES 120 帧状态可重复且装配帧一致 :: 唯一帧 73/120；f0==f119 true；重复访问一致 true
+PASS T12-EXPLODE-GEOMETRY 分层拆解位移方向与层进量正确 :: ROOF 板 +4500；F2 板 +1500；基础 -2400；S 墙 y-2600
+PASS T13-REASSEMBLY 重组帧与初始装配帧位置逐位一致 :: 221 个构件位置完全一致=true
+PASS T14-UNIQUE-IDS 构件 ID 唯一且可反查 :: 221 个唯一 ID
+PASS T15-DRAWINGS 平面/立面/剖面 6 项交叉校验全通过 :: E1-PLAN-CUT-MEMBERS:ok E2-PLAN-EXTENT:ok E3-ELEVATION-HEIGHTS:ok E4-SECTION-MEMBER-SIZES:ok E5-PROVENANCE:ok E6-DRAWING-ROUNDTRIP:ok | 6/6
+PASS T16-SVG-DETERMINISTIC 同一模型两次导出 SVG 逐字节一致 :: plan 13849B（F1 平面 data-cid 44）、elev 8140B、sect 13108B；两次一致 true
+PASS T17-DRAWING-CUTS 剖面剖切数量与图纸标注数值一致 :: 剖到柱 15；尺寸链 3900/3900/3600/11400/1350/22800；板厚标注 true
+PASS T18-GRADE 等级判定为 STRUCTURE_VALIDATED 且未越级 :: label STRUCTURE_VALIDATED｜achieved VISUAL_ONLY>GEOMETRY_VALIDATED>STRUCTURE_VALIDATED｜未声称 KINEMATICS_VALIDATED,PHYSICS_VALIDATED,ENGINEERING_VALIDATED
+PASS T19-GRADE-DEGRADES 结构关系失效时等级自动降为 GEOMETRY_VALIDATED :: 降级后 label GEOMETRY_VALIDATED
+PASS T20-CAMERA 四种视图相机位置与裁切由模型派生 :: plan cut 5100；section y 6000；elev y -62605；overview z 26810
+PASS T21-ENVELOPE 拆解包络覆盖全部位移且相机可容纳 :: 包络 z -3750~15900；相机 z 26810
+PASS T22-DRAWING-COVERAGE 图纸可回溯覆盖全部基础/柱/墙 :: 基础 20/20 柱 60/60 墙 12/12；板/纵梁/横梁覆盖楼层 3/3/3（共 3）
+PASS T23-SLAB-EDGE-COUNT 每块楼板恰好 4 条边梁关系，且覆盖 4 个不同边界 :: 36 块板，边梁关系 144 条 = 4×36；四边界计数 Y_MIN=36 / Y_MAX=36 / X_MIN=36 / X_MAX=36
+PASS T24-SLAB-EDGE-TARGETS 四条关系分别指向该边界应有的梁，且真实面接触、梁顶=板底、沿边有搭接 :: 144 条关系逐条命中"该板该边界应有的梁"，接触轴 z、面积>0、梁顶=板底
+PASS T25-SLAB-EDGE-MUTATION-1 删除任意一条边界关系，检查必须失败（144 次逐条变异） :: 144 条逐条删除，未被检出 0 条
+PASS T26-SLAB-EDGE-MUTATION-2 同一块楼板删除两条不同边界关系，检查必须失败（36 板 × 6 组合） :: 216 组双删，全部被检出为失败
+PASS T27-SLAB-EDGE-VARIANTS 默认建筑与两个参数变体均满足四边支承，关系数=4×板数（不写死 404） :: default: 板36 边梁144 总关系404 公式ok 检查PASS；wide: 板12 边梁48 总关系156 公式ok 检查PASS；tall: 板30 边梁120 总关系372 公式ok 检查PASS
+PASS T28-SLAB-EDGE-IDS 边梁关系 ID 唯一、稳定、可从板号与边界追溯 :: 404 条关系 ID；重复 0；重建后一致 true；可追溯异常 0
+PASS T29-SLAB-EDGE-LEGACY-GUARD 负向对照：回退到"每板 2 条"旧缺陷时 C7 必须失败（证明能识别历史问题） :: 旧缺陷模型 332 条关系（边梁 72）；C7 FAIL(正确)；缺失 72 条边
+
+SUMMARY 29/29
+--- output end ---
+EXIT CODE: 0
+RESULT: PASS

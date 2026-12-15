@@ -2,14 +2,14 @@
   "suite": "ArchitectureFoundation01 node tests",
   "generated_by": "tests/run_node_tests.js",
   "environment": {
-    "node": "v22.23.2",
+    "node": "v26.11.1",
     "platform": "win32"
   },
   "model": {
     "name": "ARCH-FOUNDATION-A04-DEMO",
-    "hash": "a7328e8b",
+    "hash": "3d09aef2",
     "components": 221,
-    "relations": 332,
+    "relations": 404,
     "counts": {
       "foundation": 20,
       "column": 60,
@@ -44,8 +44,8 @@
   },
   "checks": {
     "model": {
-      "total": 21,
-      "passed": 21,
+      "total": 22,
+      "passed": 22,
       "failed": 0,
       "byGroup": {
         "A": {
@@ -57,8 +57,8 @@
           "passed": 6
         },
         "C": {
-          "total": 6,
-          "passed": 6
+          "total": 7,
+          "passed": 7
         },
         "D": {
           "total": 4,
@@ -94,9 +94,9 @@
     },
     {
       "id": "T03-MODEL-CHECKS",
-      "name": "默认建筑 21 项模型检查全通过",
+      "name": "默认建筑模型检查（含四边支承）全通过",
       "pass": true,
-      "detail": "21/21；分组 A5/5 B6/6 C6/6 D4/4"
+      "detail": "22/22；分组 A5/5 B6/6 C7/7 D4/4"
     },
     {
       "id": "T04-COUNTS",
@@ -112,15 +112,15 @@
     },
     {
       "id": "T06-RELATIONS",
-      "name": "332 条支承/定位关系真实面接触",
+      "name": "全部支承/定位关系（含四边支承 144 条）真实面接触",
       "pass": true,
-      "detail": "关系 332（期望 332）；悬空 0；丢弃 0｜332 条关系接触面积最小 180000 mm²"
+      "detail": "关系 404（期望 404）；悬空 0；丢弃 0｜404 条关系接触面积最小 180000 mm²"
     },
     {
       "id": "T07-VARIANTS",
       "name": "两个参数变体均可构建并通过全部检查",
       "pass": true,
-      "detail": "wide: 90 构件 21000×15000×8400 checks 21/21；tall: 207 构件 14400×9600×17700 checks 21/21"
+      "detail": "wide: 90 构件 21000×15000×8400 checks 22/22；tall: 207 构件 14400×9600×17700 checks 22/22"
     },
     {
       "id": "T08-NO-HARDCODED-DIMS",
@@ -132,13 +132,13 @@
       "id": "T09-STOREY-CHANGE",
       "name": "改变层数/层高会重建楼层链与竖向构件",
       "pass": true,
-      "detail": "总高 16200 mm；柱层 4；构件 288；checks 21/21"
+      "detail": "总高 16200 mm；柱层 4；构件 288；checks 22/22"
     },
     {
       "id": "T10-DETERMINISM-MODEL",
       "name": "同一参数两次构建逐位一致",
       "pass": true,
-      "detail": "hash a7328e8b / a7328e8b"
+      "detail": "hash 3d09aef2 / 3d09aef2"
     },
     {
       "id": "T11-DETERMINISM-FRAMES",
@@ -211,11 +211,53 @@
       "name": "图纸可回溯覆盖全部基础/柱/墙",
       "pass": true,
       "detail": "基础 20/20 柱 60/60 墙 12/12；板/纵梁/横梁覆盖楼层 3/3/3（共 3）"
+    },
+    {
+      "id": "T23-SLAB-EDGE-COUNT",
+      "name": "每块楼板恰好 4 条边梁关系，且覆盖 4 个不同边界",
+      "pass": true,
+      "detail": "36 块板，边梁关系 144 条 = 4×36；四边界计数 Y_MIN=36 / Y_MAX=36 / X_MIN=36 / X_MAX=36"
+    },
+    {
+      "id": "T24-SLAB-EDGE-TARGETS",
+      "name": "四条关系分别指向该边界应有的梁，且真实面接触、梁顶=板底、沿边有搭接",
+      "pass": true,
+      "detail": "144 条关系逐条命中\"该板该边界应有的梁\"，接触轴 z、面积>0、梁顶=板底"
+    },
+    {
+      "id": "T25-SLAB-EDGE-MUTATION-1",
+      "name": "删除任意一条边界关系，检查必须失败（144 次逐条变异）",
+      "pass": true,
+      "detail": "144 条逐条删除，未被检出 0 条"
+    },
+    {
+      "id": "T26-SLAB-EDGE-MUTATION-2",
+      "name": "同一块楼板删除两条不同边界关系，检查必须失败（36 板 × 6 组合）",
+      "pass": true,
+      "detail": "216 组双删，全部被检出为失败"
+    },
+    {
+      "id": "T27-SLAB-EDGE-VARIANTS",
+      "name": "默认建筑与两个参数变体均满足四边支承，关系数=4×板数（不写死 404）",
+      "pass": true,
+      "detail": "default: 板36 边梁144 总关系404 公式ok 检查PASS；wide: 板12 边梁48 总关系156 公式ok 检查PASS；tall: 板30 边梁120 总关系372 公式ok 检查PASS"
+    },
+    {
+      "id": "T28-SLAB-EDGE-IDS",
+      "name": "边梁关系 ID 唯一、稳定、可从板号与边界追溯",
+      "pass": true,
+      "detail": "404 条关系 ID；重复 0；重建后一致 true；可追溯异常 0"
+    },
+    {
+      "id": "T29-SLAB-EDGE-LEGACY-GUARD",
+      "name": "负向对照：回退到\"每板 2 条\"旧缺陷时 C7 必须失败（证明能识别历史问题）",
+      "pass": true,
+      "detail": "旧缺陷模型 332 条关系（边梁 72）；C7 FAIL(正确)；缺失 72 条边"
     }
   ],
   "summary": {
-    "total": 22,
-    "passed": 22,
+    "total": 29,
+    "passed": 29,
     "failed": 0,
     "ok": true
   }
