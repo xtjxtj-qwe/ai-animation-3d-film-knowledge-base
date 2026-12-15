@@ -100,10 +100,28 @@
 | GAP-084 | 工件未实现入槽/转盘携带交接，E 场景为教学简化几何 | 场景/工艺 | 2026-12-15 | P1 | OPEN | E 综合场景只表现首次直线推送后工件停于台面，未实现 Geneva 槽内携带、入槽/出槽交接、转盘摩擦/定位；与 Stage13 GAP-068/073 同源。机构为程序化低模，无 CAD 公差/紧固/强度。关闭需重新布置携带路径或增加转盘约束并验证全程位姿连续、无穿透 |
 | GAP-085 | 浏览器验证仅覆盖单版本 headless Chromium | 测试矩阵 | 2026-12-15 | P2 | OPEN | 浏览器 20/20 在 HeadlessChrome/158 + WASM 通过；未覆盖 Firefox/Safari、不同 Chrome 版本、真机 GPU/开关 WebGL、移动端与 CI。关闭需多浏览器矩阵与渲染一致性记录 |
 
+## Stage15 多机构协同物理缺口（2026-12-15）
+
+> 关联实验：`experiments/MechanicalMultiMechanismPhysics01/`。状态标签：RESEARCHED / IMPLEMENTED / TESTED / NOT VERIFIED；下列均为 OPEN，未因报告完成而关闭。沿用 Stage14 GAP-076~085 不关闭。
+
+| 缺口 ID | 主题 | 关联领域 | 发现日期 | 优先级 | 状态 | 关闭条件 / 当前说明 |
+|---------|------|----------|----------|--------|------|----------------------|
+| GAP-086 | 多机构场景的跨平台/跨浏览器位级确定性未验证 | 12/物理 | 2026-12-15 | P1 | OPEN | 仅验证同一 WASM 构建、同一机器、Node 与 HeadlessChrome 之间 144 帧哈希完全一致（`tests/browser_test_results.json` 的 144/144 parity），以及同进程 7 项确定性检查；未做跨 OS/CPU/浏览器/版本比对，未启用 Rapier 官方 deterministic 特性。关闭需 ≥2 平台导出逐帧哈希与容差报告（沿用 GAP-076） |
+| GAP-087 | Geneva 槽/锁止弧未建模，轮在物理世界是 sensor，分度不携带工件 | 场景/物理 | 2026-12-15 | P1 | OPEN | 轮为 `KINEMATIC_POSITION` + 圆柱 sensor，只做侵入检测与渲染（nominal 轮盘最小间隙 6.813 mm）；槽销接触、锁止共轭、入槽/出槽交接均未求解，因此工件不会被轮带走，也不得据此宣称分度精度。关闭需建模槽/锁止面并验证携带全过程位姿连续、无穿透（与 GAP-027、GAP-084 同源） |
+| GAP-088 | 下半导轨受 Stage13 滑枕包络限制，导向为单侧为主 | 场景/几何 | 2026-12-15 | P2 | OPEN | `rail_low` 只覆盖 x∈[0.172,0.232]，因为复用滑枕包络 y∈[−0.036,0.006] 会占据下半通道；因此工件下侧导向不完整，横向约束主要来自 `rail_high` 与台面。`lateral_drift_guard` 证明导轨能挡住 0.30 m/s 横向注入（穿透 0.0662 mm），但未证明长料/偏载工况。关闭需与 Stage13 协商收窄推头包络或改用侧向滚轮，恢复双侧导向并重跑矩阵 |
+| GAP-089 | 摩擦/恢复参数未做敏感性扫描 | 物理/材料 | 2026-12-15 | P2 | OPEN | 全部使用 Stage14 教学值（工件 μ0.45、台面 0.65、推头 0.55、e0.05），只有单组结果；未做 μ 三档对照、未覆盖静/动摩擦、粘滑、磨损、温湿度。停稳时间≈3 帧与 μ0.45 定性相容，但不构成参数敏感性结论。关闭需 ≥3 组 μ 的场景矩阵与量化对比 |
+| GAP-090 | 多体场景的接触力/接触流形仍未验证 | 物理/接触 | 2026-12-15 | P1 | OPEN | 本阶段以 120 Hz 几何 signed gap 为接触主证据（要求同通道），引擎配对事件仅作旁证；`drainContactForceEvents` 仍 0 条。两台 kinematic 同时作用下的流形数量、法向冲量、接触点分布均无数据。关闭需可靠接触力事件或自建接触层（沿用 GAP-077、GAP-078） |
+| GAP-091 | 送料与分度冲突只检测不冻结 | 工艺/行为 | 2026-12-15 | P2 | OPEN | 数据驱动 kinematic 推头若中途冻结会产生非物理跳变（工件被穿过或凭空脱离），因此冲突只记录 `FEED_ADVANCE_DURING_INDEX` 并把 Geneva 推迟（delay 29），不中止推头。真实设备应有硬件互锁/伺服使能。关闭需可控的推头中止策略（速度斜坡/力矩限制）及其物理验证 |
+| GAP-092 | 随机访问为 O(f) 全量重放，多体长周期成本未测 | 时间轴/性能 | 2026-12-15 | P2 | OPEN | `gotoFrame(f,{replay:true})` 从初始 spec 重放；快照仅用于 f50 续跑检查。未测 >144 帧、多动态体、稀疏检查点链的耗时与内存。关闭需检查点策略与基准数据（沿用 GAP-081） |
+| GAP-093 | Stage15 未接入官方 HyperFrames Render | 渲染/交付 | 2026-12-15 | P1 | OPEN | 样片由自研 CDP 逐帧适配器（静态 HTTP + headless Chrome + `Page.captureScreenshot` + ffmpeg）生成，`render_manifest.json` 已标注 `official_hyperframes_runtime: false`；无官方 CLI 日志、未钉版官方 assembly/video-state。关闭需按 Stage13 `assemble_official_project.py` 模式接入并保留官方日志与 ffprobe（沿用 GAP-083） |
+| GAP-094 | 接收区/工位为矩形坐标判据，无真实料道/传感器/夹具 | 场景/工艺 | 2026-12-15 | P2 | OPEN | `ZONE` 是 x/y/z/yaw 的矩形+角度判据，`allowed_region` 是两个矩形；没有真实料道、挡料气缸、光电/接近传感器、夹具与定位销。工艺完成判定因此是"几何到位+停稳"，不是"被夹具接纳"。关闭需物理化料道与传感器模型并验证误判率 |
+| GAP-095 | 浏览器矩阵仍为单版本 headless Chromium | 测试矩阵 | 2026-12-15 | P2 | OPEN | 浏览器 18/18 在 HeadlessChrome + swiftshader 通过；未覆盖 Firefox/Safari、不同 Chrome 版本、真机 GPU、移动端与 CI。关闭需多浏览器矩阵与渲染一致性记录（沿用 GAP-085） |
+| GAP-096 | 教学级单盒体工件，不可用于产线/夹具/安全/寿命结论 | 物理能力边界 | 2026-12-15 | P1 | OPEN | 工件为单一盒体（90×24×14 mm，密度 1000），无倒角/柔性/颗粒/真实材料；机构为程序化低模，无公差、紧固、强度。所有数值（−38.637 mm、0.137 m/s、6.813 mm 等）均为教学演示量，不得外推为节拍、夹持力、寿命或安全结论（沿用 GAP-012~034、GAP-082、GAP-084） |
+
 ## 优先级说明
 
 - P0：阻断「专业级」判定（GAP-009、GAP-045）。
-- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051、GAP-055、GAP-056、GAP-061、GAP-068、GAP-069、GAP-070、GAP-071、GAP-073）。
-- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054、GAP-057、GAP-058、GAP-059、GAP-060、GAP-062、GAP-063、GAP-064、GAP-065、GAP-066、GAP-067、GAP-072、GAP-074、GAP-075）。
+- P1：影响主要制作路线的可信度（GAP-006~008、GAP-012、GAP-013、GAP-014、GAP-016、GAP-018、GAP-019、GAP-020、GAP-022、GAP-023、GAP-024、GAP-025、GAP-029、GAP-030、GAP-031、GAP-032、GAP-033、GAP-034、GAP-035、GAP-036、GAP-037、GAP-038、GAP-042、GAP-046、GAP-047、GAP-048、GAP-049、GAP-051、GAP-055、GAP-056、GAP-061、GAP-068、GAP-069、GAP-070、GAP-071、GAP-073、GAP-076、GAP-077、GAP-078、GAP-083、GAP-084、GAP-086、GAP-087、GAP-090、GAP-093、GAP-096）。
+- P2：提升检索与案例质量（GAP-010、GAP-011、GAP-015、GAP-021、GAP-039、GAP-040、GAP-041、GAP-043、GAP-044、GAP-050、GAP-052、GAP-053、GAP-054、GAP-057、GAP-058、GAP-059、GAP-060、GAP-062、GAP-063、GAP-064、GAP-065、GAP-066、GAP-067、GAP-072、GAP-074、GAP-075、GAP-079、GAP-080、GAP-081、GAP-082、GAP-085、GAP-088、GAP-089、GAP-091、GAP-092、GAP-094、GAP-095）。
 
 所有 OPEN 缺口在关闭前，相关条目不得升级到 PRODUCTION。

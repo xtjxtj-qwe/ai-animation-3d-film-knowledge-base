@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>Stage15 Multi-Mechanism + Rapier Station</title>
+<style>
+  html,body{margin:0;height:100%;overflow:hidden;background:#0e1116;font-family:ui-monospace,Consolas,monospace;}
+  #hud{position:fixed;left:12px;top:10px;color:#d7e3ee;font-size:12px;line-height:1.55;
+       background:rgba(10,14,20,.66);padding:8px 10px;border:1px solid #243040;border-radius:6px;
+       pointer-events:none;white-space:pre;}
+  #hud b{color:#8fd0ff;}
+  #tag{position:fixed;right:12px;bottom:10px;color:#7d8b99;font-size:11px;pointer-events:none;}
+  #verdict{position:fixed;left:12px;bottom:10px;color:#9fb3c6;font-size:12px;pointer-events:none;}
+</style>
+<!-- read-only reused assets (Stage 11 / 13 / 14) -->
+<script src="../../../MechanicalMultiMechanismScene01/official_multi_mechanism_scene/assets/three.min.js"></script>
+<script src="../../../MechanicalMultiMechanismScene01/scene/feeder_data.js"></script>
+<script src="../../../MechanicalAnimationGeneralization01/scene/geneva_data.js"></script>
+<script src="../../../MechanicalMultiMechanismScene01/config/scene_config.js"></script>
+<script src="../../../MechanicalPhysicsInteraction01/src/physics/constants.js"></script>
+<script src="../../../MechanicalPhysicsInteraction01/src/physics/physics_body_registry.js"></script>
+<script src="../../../MechanicalPhysicsInteraction01/src/physics/physics_event_collector.js"></script>
+<script src="../../../MechanicalPhysicsInteraction01/src/physics/physics_world_manager.js"></script>
+<script src="../../../MechanicalPhysicsInteraction01/src/physics/physics_frame_driver.js"></script>
+<script src="../../../MechanicalPhysicsInteraction01/src/physics/contact_geometry.js"></script>
+<script src="../../../MechanicalPhysicsInteraction01/src/adapters/physics_three_adapter.js"></script>
+<script src="../../../MechanicalPhysicsInteraction01/src/adapters/feeder_kinematic_bridge.js"></script>
+<!-- Stage 15 modules -->
+<script src="../../config/scene_config.js"></script>
+<script src="../validation/obb.js"></script>
+<script src="../validation/contact_classifier.js"></script>
+<script src="../validation/scene_validator.js"></script>
+<script src="../coordination/workpiece_zone.js"></script>
+<script src="../coordination/process_state_machine.js"></script>
+<script src="../adapters/geneva_kinematic_bridge.js"></script>
+<script src="../runtime/multi_mechanism_physics_runtime.js"></script>
+</head>
+<body>
+<div id="hud">loading…</div>
+<div id="verdict"></div>
+<div id="tag">Stage15 · frozen Stage11/13 kinematics + Rapier 0.21 dynamics · camera is static · teaching-demo params</div>
+<script type="module" src="./multi_mechanism_physics.js"></script>
+</body>
+</html>

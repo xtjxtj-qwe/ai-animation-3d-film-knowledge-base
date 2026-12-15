@@ -17,6 +17,29 @@
 
 ---
 
+## 2026-12-15（MechanicalMultiMechanismPhysics01 · 第十五阶段：多机构协同与真实物理交互场景）
+- 变更类型：新增（多机构 × 物理整合运行时 / 工艺协调层 / 空间校验层 / 统一场景 / 6 场景矩阵 / Node+浏览器测试 / 6 秒验证样片 / 知识文档 5 份；只读复用 Stage 11/13/14，不改其源码、公式、配置与归档产物）
+- 涉及条目：实验资产 `MECH-MULTI-PHYS-001`；关联 `MECH-MULTI-001`（Stage13）、`MECH-PHYS-001`（Stage14）、`MECH-GENEVA`、送料曲柄滑块；不升级既有领域条目状态
+- 知识来源：Rapier `@dimforge/rapier3d-compat@0.21.0` 实测；Stage 13 `feeder_data.js` / `scene_config.js`（实例 mount）；Stage 11 `geneva_data.js`；Stage 14 `src/physics/*`、`src/adapters/*`、`contact_geometry`
+- 变更内容：
+  - 新增 `experiments/MechanicalMultiMechanismPhysics01/`：`config/scene_config.js`（单一数据源）、`src/adapters/geneva_kinematic_bridge.js`（含 delay 相位）、`src/coordination/{workpiece_zone,process_state_machine}.js`、`src/validation/{obb,contact_classifier,scene_validator}.js`、`src/runtime/multi_mechanism_physics_runtime.js`（boot/reset/advance/gotoFrame/walk/snapshot/summary + 逐帧哈希）、`src/scenes/multi_mechanism_physics.{html,js}`（统一 Three.js 场景、固定相机、四视角 + `clip` 视角、`seekFrame` 钩子）、`src/scenarios/{scenario_defs,run_scenarios}.js`、`src/util/reuse.js`。
+  - 架构：Master Timeline → 冻结机构数据（`dataIndex=f+29`）→ 工艺协调 → kinematic 刚体 → Rapier → 动态工件 → 物理状态校验 → Three.js（单向，渲染层不得写动态刚体）。工件位置 100% 来自物理积分。
+  - 互锁：全部依据实测机构位姿与工件状态（推头前缘 ≥0.30 m、通道 `[0.245,0.320]`、推进率 0.4 mm/帧、分度 0.30°/帧），不使用帧号；拒绝分度通过 `setDelay(n+1)` 形成真实相位延迟（不冻结、不瞬移）；送料冲突只做检测+违规（`FEED_ADVANCE_DURING_INDEX`），不冻结数据驱动推头（GAP-091）。
+  - 名义数值：工件 0.261270 → 0.222633 m（−38.637 mm），峰值 0.13717 m/s；几何接触 step 167–231（f33.4–46.2）与 500–520（f100–104，再接触）；最大 |yaw| 0.2193°；护栏穿透 0；轮盘最小间隙 6.813 mm；周期 #0 `DELIVERED`（判定 f59）、#1 `BLOCKED_NO_WORKPIECE`（判定 f117），delivered 1；`physics_step=715`（144 帧，f0 初始态）。
+  - 场景矩阵 6 个：`nominal`、`no_blank_in_lane`（两周期均 BLOCKED，位移 −0.007 mm，不瞬移补料）、`lateral_drift_guard`（GUARD_CONTACT 仍 DELIVERED）、`backstop_impact`（0.60 m/s 停靠 0.221041，穿透 0.0162 mm）、`feed_during_index`（违规 + delay 29）、`state_unknown`（违规 + delay 143，全程拒绝分度）。
+  - 确定性 7/7：144 顺序重复、30 帧定种子随机访问、15×3 重复、11 次独立重放、f50 快照续跑、停放件不污染（漂移 7.0 µm）、哈希含工艺状态；仅声明同进程同构建，不宣称跨平台位级一致（GAP-086）。
+  - 测试：Node **33/33（421 断言）**、浏览器 **18/18**（含 `window.__stage15.runAll()` 144 帧哈希与 `nominal_trace.json` 逐帧一致、相机 f0==f143、HUD/渲染非空、无 console 错误）；`npm test` / `test:browser` / `test:determinism` / `test:scenarios` / `test:all`，失败非零退出。
+  - 渲染：MP4 1280×720/24fps/144 帧/6.000s（sha256 `475daee7…`），固定单相机（`view=clip`，探针 f0 与 f143 完全相同）+ 8 关键帧 + 4×2 联系表 + `render_manifest.json`；**自研 CDP 逐帧适配器，未运行官方 HyperFrames Runtime**（GAP-093 保持 OPEN）。
+  - 修正本轮自测发现的三处真实问题：① 导轨穿过 Geneva 轮盘体积 → 起点改到 x=0.172（避让轮缘 2 mm）；② `rail_low` 与 Stage 13 滑枕包络冲突 → 下半导轨止于 x=0.232（GAP-088）；③ 面间隙判据忽略 Y 向导致停放区工件被判"全域接触" → 增加同通道判据。
+  - 文档：`knowledge/` 5 份（架构 / 工艺协调 / 多体接触 / 状态校验 / 确定性边界）、`STAGE15_REPORT.md`、`README.md`（含 8 条排错）、`.gitignore`；更新 `INDEX.md`（Stage15 资产段）、本 CHANGELOG、`GAPS.md`（新增 GAP-086~096，全部 OPEN）。
+- 验证方式：`npm run test:all`（scenarios 6 + determinism 7/7 + Node 33/33 + 浏览器 18/18）、`npm test` 退出码、ffprobe、CDP 截图人工核对、f45 重渲染与 MP4 源帧 sha256 逐字节一致。
+- 适用技术版本：Node v22.23.2；npm 10.9.8；Rapier 0.21.0；Three.js（复用 Stage13 内置版本）；ffmpeg 9.1；HeadlessChrome（swiftshader）。
+- 实际项目验证：否（教学级多机构物理 demo；参数未标定，非产线节拍/夹具/安全/寿命结论）。
+- 分支：`learning/mechanical-multi-mechanism-physics-01`；基础提交 `cccc083e31df889c02eb5050a16d9b498ca44019`（第十四阶段最终提交，`git ls-remote` 核验）。
+- 最终提交 SHA：见本节末"提交记录"。
+
+---
+
 ## 2026-12-15（MechanicalPhysicsInteraction01 · 第十四阶段补充修正：D2b 障碍物碰撞与测试入口）
 - 变更类型：修正/补充（新增 D2b 实验与测试入口；不改 Stage13、不改 D1/D3、不重制样片、不改适配层）
 - 涉及条目：实验资产 `MECH-PHYS-001`；关联 `MECH-MULTI-001`、D2 摩擦实验

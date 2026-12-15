@@ -1,0 +1,32 @@
+{
+  "name": "mechanicalmultimechanismphysics01",
+  "version": "1.0.0",
+  "description": "Stage 15: multi-mechanism coordination driving real Rapier dynamics (Geneva index + crank-slider feed + dynamic workpiece + static guides)",
+  "main": "src/runtime/multi_mechanism_physics_runtime.js",
+  "directories": {
+    "test": "tests"
+  },
+  "scripts": {
+    "test": "node tests/run_node_tests.js",
+    "test:browser": "node tests/run_browser_qa.mjs",
+    "test:determinism": "node validation/run_determinism.js",
+    "test:scenarios": "node src/scenarios/run_scenarios.js",
+    "capture:keyframes": "node tests/capture_scene.mjs --mode=keyframes",
+    "capture:video": "node tests/capture_scene.mjs --mode=video --view=clip",
+    "render:manifest": "node tests/write_render_manifest.mjs",
+    "test:all": "node src/scenarios/run_scenarios.js && node validation/run_determinism.js && node tests/run_node_tests.js && node tests/run_browser_qa.mjs"
+  },
+  "keywords": [
+    "rapier",
+    "physics",
+    "geneva",
+    "slider-crank",
+    "determinism",
+    "stage15"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@dimforge/rapier3d-compat": "^0.21.0"
+  }
+}

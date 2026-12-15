@@ -1,0 +1,171 @@
+{
+  "stage": 15,
+  "generated_at": "2026-12-15T05:35:17.792Z",
+  "artifact": {
+    "file": "renders/physics_multi_6s.mp4",
+    "bytes": 322997,
+    "sha256": "475daee7e14b1a748a8e1a4b41724cb0beacb630c4ccada5397fbe94a18b2214",
+    "duration_s": 6,
+    "resolution": [
+      1280,
+      720
+    ],
+    "fps": 24,
+    "frames": 144,
+    "codec": "h264 / yuv420p / crf 18 / preset slow",
+    "ffprobe": {
+      "streams": [
+        {
+          "codec_name": "h264",
+          "width": 1280,
+          "height": 720,
+          "pix_fmt": "yuv420p",
+          "r_frame_rate": "24/1",
+          "nb_frames": "144"
+        }
+      ],
+      "format": {
+        "duration": "6.000000",
+        "size": "322997",
+        "bit_rate": "430662"
+      }
+    }
+  },
+  "capture_path": {
+    "tool": "tests/capture_scene.mjs",
+    "adapter": "independent Chrome DevTools Protocol frame adapter, one screenshot per seekFrame()",
+    "official_hyperframes_runtime": false,
+    "note": "This is NOT an official HyperFrames render. No official HyperFrames command was executed for this clip; the GAP for official-runtime verification stays open. The adapter is a self-written per-frame driver: static HTTP server + CDP Page.captureScreenshot, headless=new + swiftshader.",
+    "command": "node tests/capture_scene.mjs --mode=video --view=clip",
+    "encode_command": "ffmpeg -y -framerate 24 -i renders/frames/frame_%04d.png -c:v libx264 -preset slow -crf 18 -pix_fmt yuv420p -r 24 renders/physics_multi_6s.mp4",
+    "encode_log": "logs/render_ffmpeg.log",
+    "chrome_flags": [
+      "--headless=new",
+      "--no-sandbox",
+      "--disable-gpu",
+      "--enable-unsafe-swiftshader",
+      "--use-angle=swiftshader",
+      "--remote-debugging-port=9335",
+      "--window-size=1280,720"
+    ],
+    "viewport": "1280x720"
+  },
+  "camera": {
+    "view": "clip",
+    "static_across_all_frames": true,
+    "probe_start": {
+      "view": "clip",
+      "position": [
+        0.4,
+        -0.4,
+        0.3
+      ],
+      "quaternion": [
+        0.468898467,
+        0.081665,
+        0.150899817,
+        0.866426166
+      ],
+      "fov": 36
+    },
+    "probe_end": {
+      "view": "clip",
+      "position": [
+        0.4,
+        -0.4,
+        0.3
+      ],
+      "quaternion": [
+        0.468898467,
+        0.081665,
+        0.150899817,
+        0.866426166
+      ],
+      "fov": 36
+    },
+    "interpretation": "One fixed camera for all 144 frames: apparent part motion in the MP4 cannot be a camera move."
+  },
+  "determinism": {
+    "frame_trace": "validation/video_frame_trace.json",
+    "per_frame_state_hash_recorded": true,
+    "hash_matches_node_baseline": "checked by tests/run_browser_qa.mjs against validation/nominal_trace.json",
+    "scope": "same build / same machine / same browser engine; not a cross-platform bit-level claim"
+  },
+  "frames": {
+    "directory": "renders/frames",
+    "count": 144,
+    "committed": false,
+    "note": "renders/frames is a working directory (144 PNG), reproducible with the command above"
+  },
+  "keyframes": [
+    {
+      "file": "renders/keyframes/f020_cycle0_feed_advance.png",
+      "bytes": 95597,
+      "sha256": "f757e88dc66ceb4b4ae27ce02001c47470cb4be8a51a0ccb986e11965ac473b6",
+      "frame": 20,
+      "view": "overview"
+    },
+    {
+      "file": "renders/keyframes/f036_first_contact.png",
+      "bytes": 98250,
+      "sha256": "6cf3487d94d21e8e0b445c7140737a1c67815e9b393010960dbf1e31d2e51e1a",
+      "frame": 36,
+      "view": "contact"
+    },
+    {
+      "file": "renders/keyframes/f045_pushing_contact.png",
+      "bytes": 96078,
+      "sha256": "3ebbb8770704a3a1f958013a47e1f43470f3e7b8ae86c2412749b6f2862e12d1",
+      "frame": 45,
+      "view": "contact"
+    },
+    {
+      "file": "renders/keyframes/f048_part_in_receiver_zone.png",
+      "bytes": 60748,
+      "sha256": "73326cb8d0213d78c0edc210758cfcc2c99a70f6bd60a3fdfec64c02ca9f1b30",
+      "frame": 48,
+      "view": "zone"
+    },
+    {
+      "file": "renders/keyframes/f062_feeder_retracted_geneva_indexing.png",
+      "bytes": 95045,
+      "sha256": "1acf6cfea6d67862151d927ea41faff83e6a8f10a49aaadf294046f43a3dee6d",
+      "frame": 62,
+      "view": "overview"
+    },
+    {
+      "file": "renders/keyframes/f090_cycle1_advance_again.png",
+      "bytes": 96645,
+      "sha256": "e452372edca878d3de9a9923219dec14ba8313024b71c1794a082c2df7126a34",
+      "frame": 90,
+      "view": "overview"
+    },
+    {
+      "file": "renders/keyframes/f128_geneva_index_second_window.png",
+      "bytes": 110293,
+      "sha256": "62f6922ad0dacac8c4ba005bef2ebf3e92c979b72fd63870bbf9043f513d5866",
+      "frame": 128,
+      "view": "geneva"
+    },
+    {
+      "file": "renders/keyframes/f143_final_rest.png",
+      "bytes": 96058,
+      "sha256": "8a9c1136c60b1b79828f7795801fc7de566a42bc8ee1f345fe557442c1ed5316",
+      "frame": 143,
+      "view": "overview"
+    }
+  ],
+  "contact_sheet": {
+    "file": "renders/contact_sheet.png",
+    "bytes": 301595,
+    "sha256": "66f02ff2bc2e67300321c2f96ba902f69277a13656fdb5cfac255d5760587175",
+    "layout": "4x2 tile of 8 keyframes, 480x270 each",
+    "build_command": "ffmpeg -framerate 1 -i seq_%03d.png -vf \"scale=480:270,tile=4x2:padding=4:margin=4\" -frames:v 1 renders/contact_sheet.png"
+  },
+  "known_visual_limitations": [
+    "shadow map banding on the outboard rail (shadow acne) - cosmetic, no effect on physics",
+    "Geneva wheel collider is a sensor disc: slots and lock arc are drawn, not simulated (GAP-1511)",
+    "receiver zone box is rendered translucent and is never a collider"
+  ],
+  "teaching_scope": "Teaching-grade demonstration of mechanism/physics integration, not an engineering-grade machine design validation."
+}

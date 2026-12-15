@@ -1,0 +1,147 @@
+{
+  "stage": 15,
+  "scenario": "nominal",
+  "cycles": [
+    {
+      "index": 0,
+      "start_frame": 16,
+      "zone_at_start": false,
+      "empty_stroke": false,
+      "contact_seen": true,
+      "contact_first_frame": 34,
+      "delivered": true,
+      "zone_entry_frame": 38,
+      "rest_confirmed_frame": 49,
+      "zone_exit_frame": null,
+      "left_zone_after_delivery": false,
+      "stroke_start_frame": 18,
+      "retracted_safe_frame": 55,
+      "verdict": "DELIVERED",
+      "verdict_frame": 59,
+      "verdict_trigger": "INDEX_START"
+    },
+    {
+      "index": 1,
+      "start_frame": 74,
+      "zone_at_start": true,
+      "empty_stroke": true,
+      "contact_seen": true,
+      "contact_first_frame": 101,
+      "delivered": false,
+      "zone_entry_frame": null,
+      "rest_confirmed_frame": null,
+      "zone_exit_frame": null,
+      "left_zone_after_delivery": false,
+      "stroke_start_frame": 75,
+      "retracted_safe_frame": 113,
+      "verdict": "BLOCKED_NO_WORKPIECE",
+      "verdict_frame": 117,
+      "verdict_trigger": "INDEX_START"
+    }
+  ],
+  "transitions": [
+    {
+      "frame": 1,
+      "from": "BOOT",
+      "to": "INDEXING",
+      "reason": "GENEVA_MOVING"
+    },
+    {
+      "frame": 16,
+      "from": "INDEXING",
+      "to": "DWELL_READY",
+      "reason": "GENEVA_AT_REST"
+    },
+    {
+      "frame": 18,
+      "from": "DWELL_READY",
+      "to": "FEED_ADVANCE",
+      "reason": "PUSHER_ADVANCING"
+    },
+    {
+      "frame": 34,
+      "from": "FEED_ADVANCE",
+      "to": "FEED_CONTACT",
+      "reason": "GEOMETRIC_CONTACT"
+    },
+    {
+      "frame": 35,
+      "from": "FEED_CONTACT",
+      "to": "FEED_PUSH",
+      "reason": "PART_MOVING_UNDER_CONTACT"
+    },
+    {
+      "frame": 46,
+      "from": "FEED_PUSH",
+      "to": "FEED_RETURN",
+      "reason": "PUSHER_RETRACTING"
+    },
+    {
+      "frame": 55,
+      "from": "FEED_RETURN",
+      "to": "RETRACTED_SAFE",
+      "reason": "PUSHER_CLEAR"
+    },
+    {
+      "frame": 59,
+      "from": "RETRACTED_SAFE",
+      "to": "INDEXING",
+      "reason": "GENEVA_MOVING"
+    },
+    {
+      "frame": 74,
+      "from": "INDEXING",
+      "to": "DWELL_READY",
+      "reason": "GENEVA_AT_REST"
+    },
+    {
+      "frame": 75,
+      "from": "DWELL_READY",
+      "to": "FEED_ADVANCE",
+      "reason": "PUSHER_ADVANCING"
+    },
+    {
+      "frame": 101,
+      "from": "FEED_ADVANCE",
+      "to": "FEED_CONTACT",
+      "reason": "GEOMETRIC_CONTACT"
+    },
+    {
+      "frame": 104,
+      "from": "FEED_CONTACT",
+      "to": "FEED_RETURN",
+      "reason": "PUSHER_RETRACTING"
+    },
+    {
+      "frame": 113,
+      "from": "FEED_RETURN",
+      "to": "RETRACTED_SAFE",
+      "reason": "PUSHER_CLEAR"
+    },
+    {
+      "frame": 117,
+      "from": "RETRACTED_SAFE",
+      "to": "INDEXING",
+      "reason": "GENEVA_MOVING"
+    },
+    {
+      "frame": 131,
+      "from": "INDEXING",
+      "to": "DWELL_READY",
+      "reason": "GENEVA_AT_REST"
+    },
+    {
+      "frame": 133,
+      "from": "DWELL_READY",
+      "to": "FEED_ADVANCE",
+      "reason": "PUSHER_ADVANCING"
+    }
+  ],
+  "violations": [],
+  "index_starts": [
+    1,
+    59,
+    117
+  ],
+  "delivered_count": 1
+}

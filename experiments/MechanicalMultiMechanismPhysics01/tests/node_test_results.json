@@ -1,0 +1,253 @@
+{
+  "stage": 15,
+  "generated_at": "2026-12-15T05:41:38.542Z",
+  "engine": "rapier3d-compat@0.21.0",
+  "totals": {
+    "tests": 33,
+    "passed": 33,
+    "failed": 0,
+    "assertions": 421,
+    "duration_ms": 2662
+  },
+  "groups": {
+    "F1_coordination": 6,
+    "F2_physics": 9,
+    "F3_spatial": 5,
+    "F4_determinism": 4,
+    "F5_process": 7,
+    "F6_architecture": 2
+  },
+  "results": [
+    {
+      "group": "F1 coordination",
+      "name": "cycle 0 is judged DELIVERED from physical evidence",
+      "passed": true,
+      "assertions": 6,
+      "error": null
+    },
+    {
+      "group": "F1 coordination",
+      "name": "second stroke without a fresh blank is BLOCKED, never DELIVERED",
+      "passed": true,
+      "assertions": 5,
+      "error": null
+    },
+    {
+      "group": "F1 coordination",
+      "name": "no feed advance into the transfer lane while the indexer is moving",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F1 coordination",
+      "name": "every index start happens with the feeder clear",
+      "passed": true,
+      "assertions": 4,
+      "error": null
+    },
+    {
+      "group": "F1 coordination",
+      "name": "illegal transition guards reject the wrong request",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F1 coordination",
+      "name": "index while the feeder is not retracted is flagged",
+      "passed": true,
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "group": "F2 physics interaction",
+      "name": "workpiece displacement matches the pusher stroke (physics, not timeline)",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F2 physics interaction",
+      "name": "velocity response is physical and bounded",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F2 physics interaction",
+      "name": "workpiece keeps its plane and orientation",
+      "passed": true,
+      "assertions": 288,
+      "error": null
+    },
+    {
+      "group": "F2 physics interaction",
+      "name": "no teleport: per-frame displacement stays small",
+      "passed": true,
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "group": "F2 physics interaction",
+      "name": "geometric contact interval spans the push, and the re-contact is separate",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F2 physics interaction",
+      "name": "design contact is classified as DESIGN_CONTACT only while pushing",
+      "passed": true,
+      "assertions": 14,
+      "error": null
+    },
+    {
+      "group": "F2 physics interaction",
+      "name": "two kinematic drives coexist; the wheel is not decorative",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F2 physics interaction",
+      "name": "part never enters the Geneva keep-out band",
+      "passed": true,
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "group": "F2 physics interaction",
+      "name": "unrelated dynamic body is untouched",
+      "passed": true,
+      "assertions": 1,
+      "error": null
+    },
+    {
+      "group": "F3 spatial / collision",
+      "name": "classifier: separated, design, guard, unexpected, unknown",
+      "passed": true,
+      "assertions": 7,
+      "error": null
+    },
+    {
+      "group": "F3 spatial / collision",
+      "name": "validator: UNKNOWN is never SAFE",
+      "passed": true,
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "group": "F3 spatial / collision",
+      "name": "validator measures real penetration instead of hiding it",
+      "passed": true,
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "group": "F3 spatial / collision",
+      "name": "nominal guard penetration stays below the report limit",
+      "passed": true,
+      "assertions": 1,
+      "error": null
+    },
+    {
+      "group": "F3 spatial / collision",
+      "name": "zone detector refuses partial state",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F4 determinism",
+      "name": "random access replay reproduces the sequential hashes",
+      "passed": true,
+      "assertions": 11,
+      "error": null
+    },
+    {
+      "group": "F4 determinism",
+      "name": "repeat access is stable",
+      "passed": true,
+      "assertions": 10,
+      "error": null
+    },
+    {
+      "group": "F4 determinism",
+      "name": "snapshot resume matches the sequential run",
+      "passed": true,
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "group": "F4 determinism",
+      "name": "determinism artifact is complete and passing",
+      "passed": true,
+      "assertions": 5,
+      "error": null
+    },
+    {
+      "group": "F5 zone + process completion",
+      "name": "zone membership is exact at the boundaries",
+      "passed": true,
+      "assertions": 6,
+      "error": null
+    },
+    {
+      "group": "F5 zone + process completion",
+      "name": "rest threshold uses speed, not the clock",
+      "passed": true,
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "group": "F5 zone + process completion",
+      "name": "missing blank: no delivery claimed and nothing teleported",
+      "passed": true,
+      "assertions": 5,
+      "error": null
+    },
+    {
+      "group": "F5 zone + process completion",
+      "name": "blind observation: index refused, Geneva delayed, no delivery claim",
+      "passed": true,
+      "assertions": 4,
+      "error": null
+    },
+    {
+      "group": "F5 zone + process completion",
+      "name": "feeder stroke inside the index window is flagged as a violation",
+      "passed": true,
+      "assertions": 2,
+      "error": null
+    },
+    {
+      "group": "F5 zone + process completion",
+      "name": "static end stop stops the part with a measurable velocity change",
+      "passed": true,
+      "assertions": 5,
+      "error": null
+    },
+    {
+      "group": "F5 zone + process completion",
+      "name": "lateral drift produces a guard contact, not an unexpected collision",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F6 architecture guards",
+      "name": "physics layer is reused by identity, not re-implemented",
+      "passed": true,
+      "assertions": 3,
+      "error": null
+    },
+    {
+      "group": "F6 architecture guards",
+      "name": "runtime never hand-sets a dynamic transform",
+      "passed": true,
+      "assertions": 6,
+      "error": null
+    }
+  ]
+}
