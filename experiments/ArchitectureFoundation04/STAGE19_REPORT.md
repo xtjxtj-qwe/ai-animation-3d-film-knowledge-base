@@ -4,7 +4,8 @@
 - **基线**：`f6439506fd79092f9ef8a873c89a5ae183c119fd`（Stage 18 文档口径修正提交）
 - **本轮性质**：STAGE19-FINAL-FIX 数据一致性与文档收尾（承接 STAGE19-FIX 的几何/施工/实例化修正）；不改已通过实现，不启动 Stage20 / ARCH-17～19
 - **实际起始 HEAD**：`8cc7336ec9864eb2c3f0cfeabeeeba9aec98d6ef`（任务书所列 `42f139f` 为更早基线，上一轮 FIX 已推进）
-- **状态**：开发完成 / 待正式审核；不提前归档
+- **状态**：**正式通过 / 已归档**（正式审核通过日期：2026-12-16）
+- **技术基线提交**：`62d2b94350a7bf7e12034cc09b28c50d7d0bb857`（`learning/architecture-foundation-04`；归档前最终技术状态）
 - **日期**：2026-12-16
 
 ---
@@ -219,3 +220,11 @@ node experiments/ArchitectureFoundation04/tests/manifest_negative.mjs
 | `experiments/ArchitectureFoundation04/validation/doc_consistency_results.json` | 新增：检查执行结果 |
 
 未修改：`src/core/model.js`、测试逻辑、`config/demo.js`、渲染画面、`validation/performance_results.json`、视频文件、`GAPS.md`（GAP 状态未变）。提交前后性能 JSON SHA256 `dc7d82ff76fb60a2415a2d24d50cab4613da7e827bbd31d0a681aff0f09e6fff`、视频 SHA256 `7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71` 保持一致。
+
+## 16. STAGE19-ARCHIVE 正式归档记录
+
+- **审核结果**：正式技术审核通过；Stage 19（ARCH-13～16）状态由“开发完成 / 待正式审核”改为 **正式通过 / 已归档**，审核通过日期 **2026-12-16**。
+- **技术基线提交**：`62d2b94350a7bf7e12034cc09b28c50d7d0bb857`（归档前最终技术状态；本轮归档只同步状态文档与一致性检查，不改模型、参数、测试逻辑、性能 JSON 或视频）。
+- **保留的最终技术数据**：506 构件 / 320 关系；geometry hash `e92ecf33` / full hash `915f7ac2`；结构 37/37、Node 37/37、FIX 22/22、Hash 5/5、Browser 23/23、清单负向 5/5；8 关键帧 + 6 视图；视频 1280×720 / 30 fps / 240 帧 / 8 s；性能以 `validation/performance_results.json` 为权威源。
+- **真实性边界**：`STRUCTURE_VALIDATED`；不升级 PHYSICS/ENGINEERING_VALIDATED。GAP-114～122 全部 OPEN，ARCH-17（地基与基础工程）、ARCH-18（地下结构、防水与回填）、ARCH-19（楼盖体系与楼板类型）仍未开始。Stage 19 归档不代表建筑基础体系全部完成，也不代表物理仿真或工程验证完成。
+- **文档一致性检查**：`tests/check_doc_consistency.mjs` 12/12 PASS；实际日志 `logs/stage19_archive_doc_check.log`。

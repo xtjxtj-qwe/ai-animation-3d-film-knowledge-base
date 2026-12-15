@@ -1,0 +1,108 @@
+=== STAGE19-ARCHIVE DOC CONSISTENCY CHECK ===
+2026-12-16 01:09:52    
+BRANCH: learning/architecture-foundation-04
+HEAD: 62d2b94350a7bf7e12034cc09b28c50d7d0bb857
+BASELINE: 62d2b94350a7bf7e12034cc09b28c50d7d0bb857
+STATUS: 正式通过 / 已归档 (2026-12-16)
+--- CHECKS ---
+PASS D01 表格文档逐字段核对 JSON：报告 — report 6 行 × 10 字段逐项一致
+PASS D02 表格文档逐字段核对 JSON：ARCH15 — arch15 6 行 × 10 字段逐项一致
+PASS D03 6 份最终文档使用同一组 6 个 avg 数值 — Mesh 0.283/0.492/1.825 / Instanced 0.242/0.242/0.258 ms
+PASS D04 最终文档性能语境无旧 avg 残留（历史须标注） — 最终文档零残留
+PASS D05 CHANGELOG 中旧值仅作为“历史测试数据”出现 — 1 行旧值均标注为历史
+PASS D06 验证 JSON 统计与最终口径一致 — 506/320 · 结构37 · Node37 · FIX22 · hash5 · Browser23 · 清单4负+1正 全部一致
+PASS D07 统计口径写入报告/INDEX/ROADMAP — 三份文档统计与等级一致
+PASS D08 GAP-114～122 全部 OPEN — 9/9 OPEN
+PASS D09 Stage19 报告/INDEX 状态为正式通过 / 已归档 — 报告状态字段 + INDEX §40 归档口径一致
+PASS D10 路线图进度表 Stage19 行使用最终统计且无旧口径 — Stage19 行 23 项字段齐全 · 归档状态/基线正确 · 旧口径零残留
+PASS D11 路线图 V1.5 历史行保留旧数字并明确标注已被取代 — V1.5 历史数据保留 + 取代说明完整 + 未污染当前行
+PASS D12 报告 / INDEX / ROADMAP / CHANGELOG 四处 Stage19 归档状态一致 — 4/4 文件归档状态、基线 SHA、GAP/未启动边界一致
+SUMMARY {"total":12,"passed":12,"failed":0,"ok":true,"source_json":"validation/performance_results.json","final_avg_mesh_ms":"0.283/0.492/1.825","final_avg_instanced_ms":"0.242/0.242/0.258"}
+--- RESULT JSON ---
+{
+  "summary": {
+    "total": 12,
+    "passed": 12,
+    "failed": 0,
+    "ok": true,
+    "source_json": "validation/performance_results.json",
+    "final_avg_mesh_ms": "0.283/0.492/1.825",
+    "final_avg_instanced_ms": "0.242/0.242/0.258"
+  },
+  "results": [
+    {
+      "id": "D01",
+      "name": "表格文档逐字段核对 JSON：报告",
+      "pass": true,
+      "detail": "report 6 行 × 10 字段逐项一致"
+    },
+    {
+      "id": "D02",
+      "name": "表格文档逐字段核对 JSON：ARCH15",
+      "pass": true,
+      "detail": "arch15 6 行 × 10 字段逐项一致"
+    },
+    {
+      "id": "D03",
+      "name": "6 份最终文档使用同一组 6 个 avg 数值",
+      "pass": true,
+      "detail": "Mesh 0.283/0.492/1.825 / Instanced 0.242/0.242/0.258 ms"
+    },
+    {
+      "id": "D04",
+      "name": "最终文档性能语境无旧 avg 残留（历史须标注）",
+      "pass": true,
+      "detail": "最终文档零残留"
+    },
+    {
+      "id": "D05",
+      "name": "CHANGELOG 中旧值仅作为“历史测试数据”出现",
+      "pass": true,
+      "detail": "1 行旧值均标注为历史"
+    },
+    {
+      "id": "D06",
+      "name": "验证 JSON 统计与最终口径一致",
+      "pass": true,
+      "detail": "506/320 · 结构37 · Node37 · FIX22 · hash5 · Browser23 · 清单4负+1正 全部一致"
+    },
+    {
+      "id": "D07",
+      "name": "统计口径写入报告/INDEX/ROADMAP",
+      "pass": true,
+      "detail": "三份文档统计与等级一致"
+    },
+    {
+      "id": "D08",
+      "name": "GAP-114～122 全部 OPEN",
+      "pass": true,
+      "detail": "9/9 OPEN"
+    },
+    {
+      "id": "D09",
+      "name": "Stage19 报告/INDEX 状态为正式通过 / 已归档",
+      "pass": true,
+      "detail": "报告状态字段 + INDEX §40 归档口径一致"
+    },
+    {
+      "id": "D10",
+      "name": "路线图进度表 Stage19 行使用最终统计且无旧口径",
+      "pass": true,
+      "detail": "Stage19 行 23 项字段齐全 · 归档状态/基线正确 · 旧口径零残留"
+    },
+    {
+      "id": "D11",
+      "name": "路线图 V1.5 历史行保留旧数字并明确标注已被取代",
+      "pass": true,
+      "detail": "V1.5 历史数据保留 + 取代说明完整 + 未污染当前行"
+    },
+    {
+      "id": "D12",
+      "name": "报告 / INDEX / ROADMAP / CHANGELOG 四处 Stage19 归档状态一致",
+      "pass": true,
+      "detail": "4/4 文件归档状态、基线 SHA、GAP/未启动边界一致"
+    }
+  ]
+}
+--- END ---
+2026-12-16 01:09:53    

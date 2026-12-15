@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-16（STAGE19-ARCHIVE · 第十九阶段正式归档与状态同步）
+- 变更类型：状态归档（仅同步 Stage19 状态文档与一致性检查；不改模型源码、参数、测试逻辑、性能 JSON、渲染画面、GAP 状态或真实性等级）
+- 涉及条目：Stage 19（ARCH-13～16）报告、README、`INDEX.md` §40、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 建筑阶段进度表与本日志；`tests/check_doc_consistency.mjs`、`validation/doc_consistency_results.json`、`logs/stage19_archive_doc_check.log`
+- 知识来源：正式技术审核结论（审核通过 2026-12-16）；技术基线提交 `62d2b94350a7bf7e12034cc09b28c50d7d0bb857`（`learning/architecture-foundation-04`）
+- 变更内容：
+  - **审核结果：正式通过 / 已归档**。学习范围 ARCH-13 场地与建筑群 / ARCH-14 施工过程与状态机 / ARCH-15 街区尺度 / ARCH-16 程序化生成与镜头；四课共用同一模型与证据链。
+  - 最终验证：506 构件 / 320 关系；geometry hash `e92ecf33` / full hash `915f7ac2`；结构 37/37、Node 37/37、FIX 22/22、Hash 5/5、Browser 23/23、渲染清单负向 5/5；8 关键帧 + 6 视图；视频 1280×720 / 30 fps / 240 帧 / 8 s；性能以 `validation/performance_results.json` 为唯一权威源。最终同源运行记录 `logs/final_run_STAGE19-FINAL-FIX.log`。
+  - 文档一致性检查由 11 项扩至 12 项：D09/D10 改为归档状态检查，新增 D12 四处状态一致性（报告状态字段、INDEX §40、ROADMAP Stage19 行、本日志归档条目）；结果 12/12 PASS，实际日志 `logs/stage19_archive_doc_check.log`。
+  - 历史说明：本日志中此前各条及路线图 V1.5 中的“开发完成 / 待正式审核”均为**归档前历史状态**，已被本条正式归档结论取代；历史过程保留，不删除、不误读为当前状态。
+- 验证方式：`node tests/check_doc_consistency.mjs`（12/12 PASS）；link/metadata 校验；性能 JSON 与视频 SHA256 提交前后比对；main/Stage16～18 提交未变核对
+- 适用技术版本：Three.js r187 / WebGL2 / HeadlessChrome/158；Blender 4.x 基线未变
+- 实际项目验证：是（`experiments/ArchitectureFoundation04/`）；真实性等级仍为 `STRUCTURE_VALIDATED`，不升 PHYSICS/ENGINEERING；GAP-114～122 全部 OPEN；ARCH-17/18/19 仍未开始；未启动 Stage20
+- 仓库保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage16 `412e078`、Stage17 `4360717`、Stage18 归档提交未修改；性能 JSON SHA256 `dc7d82ff76fb60a2415a2d24d50cab4613da7e827bbd31d0a681aff0f09e6fff`、视频 SHA256 `7e5fb5aac1ca810fca10ea9cdf2f6fee7e3f3d9b55e15b3327a2214e90152c71` 不变
+- 归档提交 SHA：待回填
+
+---
+
 ## 2026-12-16（STAGE19-ROADMAP-FINAL · 路线图阶段进度表同步与检查补强）
 - 变更类型：修改（只改路线图进度表、变更记录与文档检查脚本；不改 `model.js`、测试逻辑、参数、性能 JSON、渲染画面；不重编码视频；不改等级与 GAP）
 - 涉及条目：`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` Stage 19 进度行与 V1.5 历史行、`tests/check_doc_consistency.mjs`、`validation/doc_consistency_results.json`、`logs/roadmap_doc_check_STAGE19-ROADMAP-FINAL.log`、本日志

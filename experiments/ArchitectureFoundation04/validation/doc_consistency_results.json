@@ -1,7 +1,7 @@
 {
   "summary": {
-    "total": 11,
-    "passed": 11,
+    "total": 12,
+    "passed": 12,
     "failed": 0,
     "ok": true,
     "source_json": "validation/performance_results.json",
@@ -59,21 +59,27 @@
     },
     {
       "id": "D09",
-      "name": "Stage19 仍为开发完成 / 待正式审核",
+      "name": "Stage19 报告/INDEX 状态为正式通过 / 已归档",
       "pass": true,
-      "detail": "INDEX §40.5 / 报告 / ROADMAP 口径一致"
+      "detail": "报告状态字段 + INDEX §40 归档口径一致"
     },
     {
       "id": "D10",
       "name": "路线图进度表 Stage19 行使用最终统计且无旧口径",
       "pass": true,
-      "detail": "Stage19 行 21 项最终字段齐全 · 旧口径 3 项零残留"
+      "detail": "Stage19 行 23 项字段齐全 · 归档状态/基线正确 · 旧口径零残留"
     },
     {
       "id": "D11",
       "name": "路线图 V1.5 历史行保留旧数字并明确标注已被取代",
       "pass": true,
       "detail": "V1.5 历史数据保留 + 取代说明完整 + 未污染当前行"
+    },
+    {
+      "id": "D12",
+      "name": "报告 / INDEX / ROADMAP / CHANGELOG 四处 Stage19 归档状态一致",
+      "pass": true,
+      "detail": "4/4 文件归档状态、基线 SHA、GAP/未启动边界一致"
     }
   ]
 }

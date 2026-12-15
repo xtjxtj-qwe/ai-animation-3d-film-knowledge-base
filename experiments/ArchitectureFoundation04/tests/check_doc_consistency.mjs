@@ -153,14 +153,34 @@ check('D08', 'GAP-114～122 全部 OPEN', () => {
 });
 function textFromGaps() { return read(path.join(ROOT, '00_Overview', 'GAPS.md')); }
 
-check('D09', 'Stage19 仍为开发完成 / 待正式审核', () => {
-  const sec = text.index.slice(text.index.indexOf('### 40.5'), text.index.indexOf('### 40.6'));
-  assert(sec.includes('开发完成 / 待正式审核'), 'INDEX §40.5 状态不符');
-  assert(!/Stage\s*19.*正式通过|Stage\s*19.*已归档/i.test(sec), 'INDEX §40.5 出现正式通过/已归档');
-  assert(text.report.includes('开发完成 / 待正式审核'), '报告状态不符');
+const ARCHIVE_SHA = '62d2b94350a7bf7e12034cc09b28c50d7d0bb857';
+const ARCHIVE_LABEL = '正式通过 / 已归档';
+
+function indexSection40() {
+  const s = text.index.indexOf('## 40.');
+  assert(s >= 0, 'INDEX 缺 §40');
+  const e = text.index.indexOf('## 41.', s);
+  return text.index.slice(s, e < 0 ? text.index.length : e);
+}
+function reportStatusLine() {
+  const l = text.report.split(/\r?\n/).find(x => /^-\s*\*\*状态\*\*：/.test(x));
+  assert(l, '报告缺状态字段');
+  return l;
+}
+
+check('D09', 'Stage19 报告/INDEX 状态为正式通过 / 已归档', () => {
+  const st = reportStatusLine();
+  assert(st.includes(ARCHIVE_LABEL), `报告状态字段非归档：${st}`);
+  assert(st.includes('2026-12-16'), '报告缺正式审核通过日期');
+  const bl = text.report.split(/\r?\n/).find(x => /^-\s*\*\*技术基线提交\*\*：/.test(x));
+  assert(bl && bl.includes(ARCHIVE_SHA), '报告技术基线 SHA 缺失');
+  const sec = indexSection40();
+  assert(sec.includes(ARCHIVE_LABEL), 'INDEX §40 未标注正式归档');
+  assert(sec.includes(ARCHIVE_SHA), 'INDEX §40 缺归档技术基线');
+  assert(!sec.includes('待正式审核'), 'INDEX §40 仍含待审核旧状态');
   const rm = textFromRoadmap();
   assert(/ARCH-17[\s\S]{0,80}未开始|⏳ 未开始/.test(rm), 'ARCH-17/18/19 未标注未启动');
-  return 'INDEX §40.5 / 报告 / ROADMAP 口径一致';
+  return '报告状态字段 + INDEX §40 归档口径一致';
 });
 function textFromRoadmap() { return read(path.join(ROOT, '00_Overview', 'MULTI_DOMAIN_3D_LEARNING_ROADMAP.md')); }
 
@@ -178,13 +198,13 @@ check('D10', '路线图进度表 Stage19 行使用最终统计且无旧口径', 
     '结构检查 37/37', 'Node 37/37', 'FIX 专项 22/22', 'Hash 专项 5/5',
     'Browser 23/23', '渲染清单负向 5/5', '8 张关键帧', '6 张视图',
     '1280×720', '30fps', '240 帧', '8 s',
-    'performance_results.json', 'STRUCTURE_VALIDATED', 'GAP-114～122', '待正式审核'
+    'performance_results.json', 'STRUCTURE_VALIDATED', 'GAP-114～122',
+    ARCHIVE_LABEL, '2026-12-16', ARCHIVE_SHA
   ];
   for (const t of must) assert(row.includes(t), `Stage19 行缺 ${t}`);
-  for (const s of ['32/32', '36/36', '16/16']) assert(!row.includes(s), `Stage19 行残留旧口径 ${s}`);
-  assert(!/正式通过|已归档/.test(row), 'Stage19 行不得标记正式通过/已归档');
-  assert(!/检查 32\/32/.test(row), 'Stage19 行残留“检查 32/32”');
-  return `Stage19 行 ${must.length} 项最终字段齐全 · 旧口径 3 项零残留`;
+  for (const s of ['32/32', '36/36', '16/16', '待正式审核', '待审核']) assert(!row.includes(s), `Stage19 行残留旧口径 ${s}`);
+  assert(/^\|\s*Stage\s*19\s*\|[^|]*\|[^|]*\|\s*\*\*正式通过 \/ 已归档\*\*/.test(row), 'Stage19 状态列非归档状态');
+  return `Stage19 行 ${must.length} 项字段齐全 · 归档状态/基线正确 · 旧口径零残留`;
 });
 
 check('D11', '路线图 V1.5 历史行保留旧数字并明确标注已被取代', () => {
@@ -198,6 +218,43 @@ check('D11', '路线图 V1.5 历史行保留旧数字并明确标注已被取代
   const row = roadmapStage19Row();
   assert(!row.includes('32/32') && !row.includes('36/36') && !row.includes('16/16'), '历史数字污染当前进度表');
   return 'V1.5 历史数据保留 + 取代说明完整 + 未污染当前行';
+});
+
+/* STAGE19-ARCHIVE：四处归档状态交叉核对，逐段读取实际状态字段/段落，不做全文关键词搜索。 */
+check('D12', '报告 / INDEX / ROADMAP / CHANGELOG 四处 Stage19 归档状态一致', () => {
+  /* 1. 报告：状态字段与技术基线字段 */
+  const st = reportStatusLine();
+  assert(st.includes(ARCHIVE_LABEL) && st.includes('2026-12-16'), `报告归档状态字段不一致：${st}`);
+  assert(text.report.includes(ARCHIVE_SHA), '报告缺归档技术基线');
+  assert(/不升级 PHYSICS\/ENGINEERING_VALIDATED/.test(text.report), '报告缺真实性边界');
+  assert(/GAP-114～122 全部 OPEN/.test(text.report), '报告 GAP 口径缺失');
+
+  /* 2. INDEX：维护分支行 + §40 段 */
+  const head = text.index.split(/\r?\n/).find(l => l.includes('当前索引维护分支'));
+  assert(head && head.includes('Stage 19 ' + ARCHIVE_LABEL), 'INDEX 维护分支行状态非归档');
+  assert(head.includes(ARCHIVE_SHA), 'INDEX 维护分支行缺技术基线');
+  const sec = indexSection40();
+  assert(sec.includes(ARCHIVE_LABEL) && sec.includes(ARCHIVE_SHA), 'INDEX §40 归档状态/基线不一致');
+  assert(!sec.includes('待正式审核'), 'INDEX §40 仍含待审核旧状态');
+  assert(/GAP-114～122 全部保持 OPEN/.test(sec), 'INDEX §40 GAP 口径缺失');
+
+  /* 3. ROADMAP：进度表状态列 + 完成说明 + 未启动课程 */
+  const row = roadmapStage19Row();
+  assert(row.includes(ARCHIVE_LABEL) && row.includes(ARCHIVE_SHA), 'ROADMAP 进度表归档状态/基线不一致');
+  const done = textFromRoadmap().split(/\r?\n/).find(l => l.includes('建筑基础体系完成'));
+  assert(done && done.includes('16/16 原定模块全部完成并归档'), 'ROADMAP 建筑域完成说明未更新');
+  assert(done.includes('ARCH-17（地基与基础工程）') && done.includes('ARCH-18（地下结构、防水与回填）') &&
+    done.includes('ARCH-19（楼盖体系与楼板类型）') && done.includes('仍为必修且未开始'), 'ROADMAP ARCH-17~19 未标注未开始');
+
+  /* 4. CHANGELOG：首条归档记录（历史条目允许保留旧状态） */
+  const top = text.changelog.slice(0, text.changelog.indexOf('\n---', text.changelog.indexOf('## 2026-12-16')));
+  assert(top.includes('STAGE19-ARCHIVE'), 'CHANGELOG 缺归档条目');
+  assert(top.includes(ARCHIVE_LABEL) && top.includes(ARCHIVE_SHA), 'CHANGELOG 归档条目状态/基线不一致');
+  assert(top.includes('2026-12-16') && top.includes('不改模型源码'), 'CHANGELOG 缺审核日期或保护声明');
+  assert(top.includes('12/12 PASS'), 'CHANGELOG 缺检查结果');
+  assert(/归档前历史状态/.test(top), 'CHANGELOG 未标注历史状态已被取代');
+
+  return '4/4 文件归档状态、基线 SHA、GAP/未启动边界一致';
 });
 
 const passed = results.filter(r => r.pass).length;
