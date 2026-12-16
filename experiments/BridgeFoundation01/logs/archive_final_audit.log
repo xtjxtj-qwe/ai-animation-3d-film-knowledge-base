@@ -1,0 +1,125 @@
+[2026-12-16T12:44:02.305Z] run=stage23-archive-20261216124358091-59732 FINAL ARCHIVE EVIDENCE AUDIT: PASS
+{
+  "generated_by": "tests/audit_archive_evidence.mjs",
+  "generated_at": "2026-12-16T12:44:02.305Z",
+  "task": "BRIDGE-STAGE23-ARCHIVE-EVIDENCE-FIX-01",
+  "read_only": true,
+  "ok": true,
+  "run_id": "stage23-archive-20261216124358091-59732",
+  "checks": [
+    {
+      "id": "E01",
+      "status": "PASS",
+      "detail": "dp=stage23-archive-20261216124358091-59732 rm=stage23-archive-20261216124358091-59732 ar=stage23-archive-20261216124358091-59732 env=stage23-archive-20261216124358091-59732"
+    },
+    {
+      "id": "E02",
+      "status": "PASS",
+      "detail": "document_path=2026-12-16T12:43:58.394Z render_manifest=2026-12-16T12:43:59.538Z archive_consistency=2026-12-16T12:44:00.214Z"
+    },
+    {
+      "id": "E03",
+      "status": "PASS",
+      "detail": "dpFresh=true/1 rmFresh=true/1 arFresh=true/1"
+    },
+    {
+      "id": "E04",
+      "status": "PASS",
+      "detail": "ok=true files=17 total=538 PASS=538 FAIL=0 resultPASS=538 resultFAIL=0 self=7/7 failed=0"
+    },
+    {
+      "id": "E05",
+      "status": "PASS",
+      "detail": "allOk=true files=79 entries=79 checks=14/14 unique=true exists=true rehash=true inputOk=true dpEntryOk=true selfExcluded=true policy=true"
+    },
+    {
+      "id": "E06",
+      "status": "PASS",
+      "detail": "legacy24Pass=true totals=24/24 lineage=true manifestFiles=79 archiveFilesRead=79 countOk=true"
+    },
+    {
+      "id": "E07",
+      "status": "PASS",
+      "detail": "new=3 reused=12 selfExcluded=3 historicalRerun=false"
+    },
+    {
+      "id": "E08",
+      "status": "PASS",
+      "detail": "protected diff empty"
+    },
+    {
+      "id": "E09",
+      "status": "PASS",
+      "detail": "main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f origin/main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f"
+    }
+  ],
+  "failures": [],
+  "order": {
+    "document_path_report_at": "2026-12-16T12:43:58.394Z",
+    "render_manifest_at": "2026-12-16T12:43:59.538Z",
+    "archive_consistency_report_at": "2026-12-16T12:44:00.214Z",
+    "strict_order": true
+  },
+  "reports": {
+    "document_path_report": {
+      "path": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "generated_at": "2026-12-16T12:43:58.394Z",
+      "run_id": "stage23-archive-20261216124358091-59732",
+      "sha256": "a5203517df30777df09ff5818891156ee3b00b91999a74ae5257b9d7859ee4f6",
+      "ok": true,
+      "markdown_files_scanned": 17,
+      "references_checked": 538,
+      "passed": 538,
+      "failed": 0,
+      "self_tests_passed": 7,
+      "self_tests_total": 7
+    },
+    "render_manifest": {
+      "path": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "generated_at": "2026-12-16T12:43:59.538Z",
+      "run_id": "stage23-archive-20261216124358091-59732",
+      "sha256": "f580b3666d05f76a227050211f643ebdb68cab3fbe15274569b0b8ea11311a0c",
+      "allOk": true,
+      "files": 79,
+      "entries": 79,
+      "checks_passed": 14,
+      "checks_total": 14
+    },
+    "archive_consistency_report": {
+      "path": "experiments/BridgeFoundation01/validation/archive_consistency_report.json",
+      "generated_at": "2026-12-16T12:44:00.214Z",
+      "run_id": "stage23-archive-20261216124358091-59732",
+      "sha256": "8ae1589cab39a81f5092ec357cf30f10be45fefcbb6152d2de9bcf4b409b1cde",
+      "ok": true,
+      "checks_passed": 24,
+      "checks_total": 24,
+      "render_manifest_files_read": 79
+    }
+  },
+  "logs": {
+    "document_path_check": {
+      "path": "experiments/BridgeFoundation01/logs/document_path_check.log",
+      "sha256": "7c62569749a0630d5a162fb9ea5b54c367c356882e1ac35ec305d53ae29871c2",
+      "header_count": 1,
+      "fresh_single_run": true
+    },
+    "render_manifest": {
+      "path": "experiments/BridgeFoundation01/logs/render_manifest.log",
+      "sha256": "2bbf2cab14f0debe186ccdc83616dfd93b0b63c4a0e191e7ce9c4b923f244d59",
+      "header_count": 1,
+      "fresh_single_run": true
+    },
+    "archive_consistency": {
+      "path": "experiments/BridgeFoundation01/logs/archive_consistency.log",
+      "sha256": "f27266871a262c6cd9e48a49999b73322d863646e777663805202f2da6245b48",
+      "header_count": 1,
+      "fresh_single_run": true
+    }
+  },
+  "manifest_files": 79,
+  "archive_report_manifest_files": 79,
+  "self_referential_in_manifest": false,
+  "protected_diff": "empty",
+  "main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+  "origin_main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f"
+}

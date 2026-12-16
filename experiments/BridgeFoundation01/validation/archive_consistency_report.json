@@ -1,6 +1,9 @@
 {
   "generated_by": "tests/check_stage23_archive.mjs",
-  "generated_at": "2026-12-16T12:16:14.855Z",
+  "generated_at": "2026-12-16T12:44:00.214Z",
+  "run_id": "stage23-archive-20261216124358091-59732",
+  "archive_verification_task": "BRIDGE-STAGE23-ARCHIVE-EVIDENCE-FIX-01",
+  "step": 3,
   "task": "BRIDGE-STAGE23-FINAL-ARCHIVE-01",
   "stage": 23,
   "courses": "BRDG-01～04",
@@ -11,6 +14,96 @@
   "upstream_architecture_archive_baseline": "caec301e747959042ecdb8e9ccc5442291e95637",
   "main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
   "archive_date": "2026-12-16",
+  "verification_flow": [
+    {
+      "step": 1,
+      "artifact": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "generated_at": "2026-12-16T12:43:58.394Z",
+      "run_id": "stage23-archive-20261216124358091-59732",
+      "sha256": "a5203517df30777df09ff5818891156ee3b00b91999a74ae5257b9d7859ee4f6"
+    },
+    {
+      "step": 2,
+      "artifact": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "generated_at": "2026-12-16T12:43:59.538Z",
+      "run_id": "stage23-archive-20261216124358091-59732",
+      "sha256": "f580b3666d05f76a227050211f643ebdb68cab3fbe15274569b0b8ea11311a0c"
+    },
+    {
+      "step": 3,
+      "artifact": "experiments/BridgeFoundation01/validation/archive_consistency_report.json",
+      "generated_at": "2026-12-16T12:44:00.214Z",
+      "run_id": "stage23-archive-20261216124358091-59732",
+      "note": "本报告由步骤 3 生成，属归档自引用证据，不纳入渲染清单绑定范围"
+    }
+  ],
+  "lineage": {
+    "document_path_report": {
+      "path": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "generated_at": "2026-12-16T12:43:58.394Z",
+      "run_id": "stage23-archive-20261216124358091-59732",
+      "sha256": "a5203517df30777df09ff5818891156ee3b00b91999a74ae5257b9d7859ee4f6"
+    },
+    "render_manifest": {
+      "path": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "generated_at": "2026-12-16T12:43:59.538Z",
+      "run_id": "stage23-archive-20261216124358091-59732",
+      "sha256": "f580b3666d05f76a227050211f643ebdb68cab3fbe15274569b0b8ea11311a0c"
+    },
+    "archive_consistency_report": {
+      "path": "experiments/BridgeFoundation01/validation/archive_consistency_report.json",
+      "generated_at": "2026-12-16T12:44:00.214Z",
+      "run_id": "stage23-archive-20261216124358091-59732"
+    }
+  },
+  "render_manifest_files": 79,
+  "render_manifest_checks": {
+    "allOk": true,
+    "passed": 14,
+    "checks": 14,
+    "files": 79,
+    "entries": 79
+  },
+  "document_path_totals": {
+    "references_checked": 538,
+    "passed": 538,
+    "failed": 0,
+    "skipped_external": 0,
+    "skipped_non_path": 0
+  },
+  "document_path_self_tests": {
+    "passed": 7,
+    "total": 7,
+    "failed": 0
+  },
+  "evidence_classification": {
+    "newly_generated_this_run": [
+      "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "experiments/BridgeFoundation01/validation/archive_consistency_report.json"
+    ],
+    "reused_from_audit": [
+      "experiments/BridgeFoundation01/validation/model_structure_checks.json",
+      "experiments/BridgeFoundation01/validation/node_test_results.json",
+      "experiments/BridgeFoundation01/validation/negative_test_results.json",
+      "experiments/BridgeFoundation01/validation/variant_test_results.json",
+      "experiments/BridgeFoundation01/validation/hash_test_results.json",
+      "experiments/BridgeFoundation01/validation/svg_parameter_report.json",
+      "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "experiments/BridgeFoundation01/validation/browser_qa_report.json",
+      "experiments/BridgeFoundation01/validation/video_render_report.json",
+      "experiments/BridgeFoundation01/validation/video_frame_object_evidence.json",
+      "experiments/BridgeFoundation01/validation/scene_screenshots.json",
+      "experiments/BridgeFoundation01/validation/document_consistency_report.json"
+    ],
+    "self_referential_excluded_from_manifest": [
+      "validation/render_manifest.json",
+      "validation/archive_consistency_report.json",
+      "logs/archive_consistency.log"
+    ],
+    "historical_technical_results_rerun": false,
+    "historical_note": "A17/A19 等技术审核结果沿用审核通过 SHA 2d8627e6811d767c7e34b79c6b4943497395980a 的历史验证证据，本轮未重跑模型、技术测试、Blender、浏览器或视频渲染；本轮只重新生成文档路径报告、渲染清单与归档一致性报告。"
+  },
   "totals": {
     "tests": 24,
     "passed": 24,
@@ -149,7 +242,7 @@
     },
     {
       "id": "A17",
-      "desc": "主要技术验证报告真实结果保持：模型 266/0/214、Node 66/66、负向 27/27、变体 73/73、哈希 39/39、SVG 78/78",
+      "desc": "主要技术验证报告真实结果沿用审核通过版本（本轮未重跑，历史技术证据）：模型 266/0/214、Node 66/66、负向 27/27、变体 73/73、哈希 39/39、SVG 78/78",
       "file": "experiments/BridgeFoundation01/validation/{model_structure_checks,node_test_results,negative_test_results,variant_test_results,hash_test_results,svg_parameter_report}.json",
       "expected": "266/0/214 + 66/66 + 27/27 + 73/73 + 39/39 + 78/78",
       "actual": "model=266/0/214 node=66/66 neg=27/27 var=73/73 hash=39/39 svg=78/78",
@@ -157,15 +250,15 @@
     },
     {
       "id": "A18",
-      "desc": "Markdown 本地路径检查报告无 FAIL 且检查器自检全部通过",
-      "file": "experiments/BridgeFoundation01/validation/document_path_report.json",
-      "expected": "FAIL=0, self PASS=total",
-      "actual": "files=17 total=538 PASS=538 FAIL=0 self=7/7",
+      "desc": "最终 Markdown 本地路径检查报告存在且无 FAIL、检查器自检全部通过，且日志为同一 run_id 本轮唯一记录（无旧日志混入）",
+      "file": "experiments/BridgeFoundation01/validation/document_path_report.json; logs/document_path_check.log",
+      "expected": "exists + FAIL=0 + self PASS=total + fresh single-run log",
+      "actual": "exists=true files=17 total=538 PASS=538 FAIL=0 self=7/7 runMatch=true logFresh=true",
       "status": "PASS"
     },
     {
       "id": "A19",
-      "desc": "归档前文档一致性报告保留为历史证据（26/26 PASS，未改写验证逻辑）",
+      "desc": "归档前文档一致性报告保留为历史证据（26/26 PASS，未改写验证逻辑；本轮未重跑）",
       "file": "experiments/BridgeFoundation01/validation/document_consistency_report.json",
       "expected": "26/26 PASS historical",
       "actual": "26/26",
@@ -173,10 +266,10 @@
     },
     {
       "id": "A20",
-      "desc": "渲染清单 allOk=true、无失败且绑定文件全部真实存在",
-      "file": "experiments/BridgeFoundation01/validation/render_manifest.json",
-      "expected": "allOk true + all entries exist",
-      "actual": "files=79 checks=11/11",
+      "desc": "渲染清单 allOk=true、无失败，文件数与 entries 实际数量一致且全部存在/无重复/SHA256 匹配；排除归档自引用证据并绑定本轮最终文档路径报告",
+      "file": "experiments/BridgeFoundation01/validation/render_manifest.json; logs/render_manifest.log",
+      "expected": "allOk=true + files=entries + all exists/unique/rehash + final document_path_report input + self evidence excluded",
+      "actual": "exists=true files=79 entries=79 checks=14/14 unique=true existsAll=true rehashAll=true inputOk=true selfExcluded=true runMatch=true logFresh=true",
       "status": "PASS"
     },
     {
@@ -205,10 +298,10 @@
     },
     {
       "id": "A24",
-      "desc": "STAGE23_REPORT 归档章节包含审核结论/日期、证据索引、未解决 GAP 与真实性边界字段",
-      "file": "experiments/BridgeFoundation01/STAGE23_REPORT.md",
-      "expected": "audit conclusion/date + evidence index + GAP + truthfulness",
-      "actual": "fields=true",
+      "desc": "STAGE23_REPORT 归档章节字段完整，且归档报告明确记录前序最终产物 lineage SHA256、严格时间顺序、同轮 run_id 与证据分类（本轮新生成/历史沿用/自引用排除）",
+      "file": "experiments/BridgeFoundation01/STAGE23_REPORT.md; validation/archive_consistency_report.json",
+      "expected": "audit conclusion/date + evidence index + GAP + truthfulness + lineage/time/run_id/classification",
+      "actual": "fields=true lineage=true timeOrder=true runId=true classification=true manifestOk=true pathOk=true",
       "status": "PASS"
     }
   ]

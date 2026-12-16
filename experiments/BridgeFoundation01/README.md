@@ -74,12 +74,10 @@ node tests/browser_harness.mjs
 node tests/capture_scene.mjs
 npx remotion render src/remotion/index.tsx BridgeFoundationLesson renders/BRIDGE01_bridge_foundation_lesson.mp4 --browser-executable="C:\Program Files\Google\Chrome\Application\chrome.exe" --codec=h264 --crf=18 --concurrency=1
 node tests/check_video.mjs
-node tests/check_document_paths.mjs
-node tests/check_stage23_archive.mjs
-node tests/write_render_manifest.mjs
+node tests/run_archive_verification.mjs
 ```
 
-> 归档后状态一致性以 `tests/check_stage23_archive.mjs` 为准；`tests/check_document_consistency.mjs` 的 26/26 是归档前历史证据，断言针对“开发完成 / 待独立审核”，归档后不再改写或重跑。依赖通过不入库的共享 `node_modules`（指向 `experiments/ArchitectureFoundation05/node_modules`）复用现有 React/Remotion/Three.js 等包；浏览器检查使用本地 Chrome headless CDP。
+> 归档后验证唯一入口为在 experiments/BridgeFoundation01 下运行 node tests/run_archive_verification.mjs：调度器使用同一 STAGE23_ARCHIVE_RUN_ID 与 fresh-log 模式，严格按“文档路径检查 → 渲染清单 → 归档一致性检查 → 只读最终审计”单向执行，每步覆盖旧报告/日志并校验时间顺序与 SHA256。归档一致性报告与归档日志不参与渲染清单哈希绑定（仅排除清单自身和步骤 3 归档自引用证据，避免循环依赖；普通课程/模型/图纸/视频/测试报告照常绑定），所以渲染清单绑定文件数为 79。归档后状态一致性以 `tests/check_stage23_archive.mjs`（24 项，已增强 A18/A20/A24 证据链校验）为准；`tests/check_document_consistency.mjs` 的 26/26 是归档前历史证据，断言针对“开发完成 / 待独立审核”，归档后不再改写或重跑；模型结构/Node/负向/变体/哈希/SVG/Blender/浏览器/视频等技术审核结果沿用历史证据，本轮未重跑。依赖通过不入库的共享 `node_modules`（指向 `experiments/ArchitectureFoundation05/node_modules`）复用现有 React/Remotion/Three.js 等包；浏览器检查使用本地 Chrome headless CDP。
 
 ## 4. 验证结果摘要（以 `validation/*.json` 为准）
 
@@ -88,7 +86,7 @@ node tests/write_render_manifest.mjs
 - Blender：5 场景 262 对象（33/35/40/57/97），拓扑/非流形/包围盒复核通过，`ok=true`。
 - 浏览器 QA：28/28，6 张截图（S/C/H/A/P overview + compare_view）。
 - 视频：`renders/BRIDGE01_bridge_foundation_lesson.mp4` 12.0s / 360 帧 / 30fps / 1280×720 / H.264，SHA256 `8697365cf83de9ad76dc388d1170d39634dad007feb942ce5cfb6f27be67bc26`，freezedetect 无冻结；视频检查 10/10；固定相机 S/C/P 各 119/119 帧对对象几何变化（`unchangedPairs=0`、`camera_motion_used=false`）。
-- 文档一致性检查、文档路径检查与渲染清单：归档前文档一致性 **26/26 PASS** 作为历史证据保留；归档状态一致性 **24/24 PASS**（`validation/archive_consistency_report.json`、`logs/archive_consistency.log`）；文档路径检查 **538/538 PASS（17 份 Markdown，FAIL 0）**、检查器自检 **7/7**，见 `validation/document_path_report.json`、`logs/document_path_check.log`；渲染清单 **11/11 PASS**，见 `validation/render_manifest.json`、`logs/render_manifest.log`。
+- 文档一致性检查、文档路径检查与渲染清单：归档前文档一致性 **26/26 PASS** 作为历史证据保留；归档状态一致性 **24/24 PASS**（`validation/archive_consistency_report.json`、`logs/archive_consistency.log`）；文档路径检查 **538/538 PASS（17 份 Markdown，FAIL 0）**、检查器自检 **7/7**，见 `validation/document_path_report.json`、`logs/document_path_check.log`；渲染清单 **79 文件 / 14 checks PASS（allOk=true）**，见 `validation/render_manifest.json`、`logs/render_manifest.log`；三份归档证据报告同一 run_id、严格时间顺序、文件数 79 一致，只读最终审计 9/9 PASS（见 logs/archive_final_audit.log）。
 
 ## 5. 真实性等级、GAP 与边界
 
@@ -100,6 +98,7 @@ node tests/write_render_manifest.mjs
 ## 6. 状态与后续
 
 Stage 23 状态为 **正式归档 / 已通过独立审核**（2026-12-16 审核通过并归档；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`）；`BRDG-STAGE23-REVIEW-FIX-01` 三项审核修正已随审核通过版本归档。Stage 24（BRDG-05～08）与 Stage 25（BRDG-09～14）待开展；不自动启动 ARCH-20 或后续桥梁阶段、地形、城市、人物车辆课程。
+
 
 
 

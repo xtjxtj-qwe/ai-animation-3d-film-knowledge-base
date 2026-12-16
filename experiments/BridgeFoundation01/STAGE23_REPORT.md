@@ -273,10 +273,10 @@ Stage 23（BRDG-01～04）已完成四门课程、八份知识文档、术语表
 | 负向测试 | **27/27 PASS**（均真实触发预期检查 FAIL） | `experiments/BridgeFoundation01/validation/negative_test_results.json`；`experiments/BridgeFoundation01/logs/negative_tests.log` |
 | 参数变体测试 | **73/73 PASS** | `experiments/BridgeFoundation01/validation/variant_test_results.json`；`experiments/BridgeFoundation01/logs/variant_tests.log` |
 | 哈希确定性测试 | **39/39 PASS**（五场景 standard/wide 零坡度哈希基线不变） | `experiments/BridgeFoundation01/validation/hash_test_results.json`；`experiments/BridgeFoundation01/logs/hash_tests.log` |
-| 文档路径检查 | **538/538 PASS**（17 份 Markdown，**FAIL 0**，检查器自检 **7/7 PASS**） | `experiments/BridgeFoundation01/validation/document_path_report.json`；`experiments/BridgeFoundation01/logs/document_path_check.log` |
-| 归档状态一致性检查（含文档一致性、GAP、SHA 区分、证据/模型/哈希基线） | **24/24 PASS**（`tests/check_stage23_archive.mjs` 真实执行） | `experiments/BridgeFoundation01/validation/archive_consistency_report.json`；`experiments/BridgeFoundation01/logs/archive_consistency.log` |
+| 文档路径检查 | **538/538 PASS**（17 份 Markdown，**FAIL 0**，检查器自检 **7/7 PASS**；本轮 fresh-log 单轮 run_id） | `experiments/BridgeFoundation01/validation/document_path_report.json`；`experiments/BridgeFoundation01/logs/document_path_check.log` |
+| 归档状态一致性检查（含文档一致性、GAP、SHA 区分、证据/模型/哈希基线、证据链 lineage/时间顺序/日志 freshness/文件数一致性） | **24/24 PASS**（原有 24 项全部通过；A18/A20/A24 已增强证据链一致性校验，`tests/check_stage23_archive.mjs` 真实执行） | `experiments/BridgeFoundation01/validation/archive_consistency_report.json`；`experiments/BridgeFoundation01/logs/archive_consistency.log` |
 
-- 其余沿用审核通过版本的技术证据：SVG 参数对应 78/78（`experiments/BridgeFoundation01/validation/svg_parameter_report.json`）；Blender 5 场景 262 对象（`experiments/BridgeFoundation01/validation/blender_geometry_report.json`）；浏览器 QA 28/28（`experiments/BridgeFoundation01/validation/browser_qa_report.json`）；视频检查 10/10 与固定相机对象逐帧变化证据（`experiments/BridgeFoundation01/validation/video_render_report.json`、`experiments/BridgeFoundation01/validation/video_frame_object_evidence.json`）；渲染清单 11/11（`experiments/BridgeFoundation01/validation/render_manifest.json`、`experiments/BridgeFoundation01/logs/render_manifest.log`）。
+- 其余沿用审核通过版本的技术证据：SVG 参数对应 78/78（`experiments/BridgeFoundation01/validation/svg_parameter_report.json`）；Blender 5 场景 262 对象（`experiments/BridgeFoundation01/validation/blender_geometry_report.json`）；浏览器 QA 28/28（`experiments/BridgeFoundation01/validation/browser_qa_report.json`）；视频检查 10/10 与固定相机对象逐帧变化证据（`experiments/BridgeFoundation01/validation/video_render_report.json`、`experiments/BridgeFoundation01/validation/video_frame_object_evidence.json`）；渲染清单 **79 文件 / 14 checks PASS（allOk=true，明确排除归档自引用证据）**（`experiments/BridgeFoundation01/validation/render_manifest.json`、`experiments/BridgeFoundation01/logs/render_manifest.log`）；只读最终审计 **9/9 PASS**（见 logs/archive_final_audit.log）。
 - **归档前文档一致性报告口径说明**：`experiments/BridgeFoundation01/validation/document_consistency_report.json` 与 `experiments/BridgeFoundation01/logs/document_consistency.log` 中保留的 **26/26 PASS** 是归档前“开发完成 / 待独立审核”状态的文档一致性历史证据，归档任务未改写该验证逻辑或历史报告；归档后状态、文档、GAP、SHA 区分、证据存在性与零坡度哈希基线一致性以 `experiments/BridgeFoundation01/validation/archive_consistency_report.json` 与 `experiments/BridgeFoundation01/logs/archive_consistency.log` 为准。
 
 ### 12.2 五个桥梁模型名称、用途与资产位置
@@ -334,6 +334,15 @@ Stage 23（BRDG-01～04）已完成四门课程、八份知识文档、术语表
   - 历史 **GAP-123～156** 全部保持 OPEN，未关闭/合并/重编号或删除；**GAP-114** 保持 OPEN；归档阶段未新增 GAP。
 - **真实性边界**：当前真实性等级保持 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），未达到且不得声称 **PHYSICS_VALIDATED** / **ENGINEERING_VALIDATED**。不得声称已通过桥梁承载力验算、抗震/抗风/疲劳/稳定验算、实际桥梁工程设计规范符合性、预应力/钢索应力/材料本构或施工安全验证。全部跨度、梁高、截面等参数为教学假设，不构成工程选型或设计依据。
 - **后续阶段入口**：Stage 24（BRDG-05～08）待开展；Stage 25（BRDG-09～14）待开展；本归档任务不启动 Stage 24，不修改 ARCH-01～19 已归档状态；完成后停止，等待下一步指令。
+### 12.6 归档证据链最终一致性修正补充（BRIDGE-STAGE23-ARCHIVE-EVIDENCE-FIX-01）
+
+- **根因**：旧流程中归档一致性检查先于最终渲染清单执行、文档路径检查又在清单之后重跑；渲染清单用通配方式把 validation 下所有 JSON（含步骤 3 的 archive_consistency_report.json）纳入哈希绑定，形成清单与归档报告之间的循环依赖，导致清单记录 80 文件、归档报告 A20 仍读取旧清单 79 文件，三份报告时间顺序也不一致。
+- **修正流程**：唯一调度入口 tests/run_archive_verification.mjs 以同一 STAGE23_ARCHIVE_RUN_ID 和 fresh-log 模式从干净日志状态依次执行：步骤 1 文档路径检查（覆盖生成本轮 document_path_report 与日志）→ 清理旧渲染清单/归档报告及对应旧日志 → 步骤 2 渲染清单（读取本轮最终文档路径报告并记录其 SHA256/时间/run_id）→ 步骤 3 归档一致性检查（读取前两步最终报告并记录 lineage、严格时间顺序、文件数与证据分类）→ 步骤 4 只读最终审计（不写三份报告，核对报告/日志/哈希/文件数/受保护目录与 main）。
+- **显式排除规则**：渲染清单仅排除 validation/render_manifest.json（清单自身）、validation/archive_consistency_report.json 与 logs/archive_consistency.log（步骤 3 才生成的归档自引用证据），以避免循环依赖；普通课程文档、模型、图纸、视频、关键帧、浏览器视图与技术测试报告均照常绑定，未做规避性排除。修正后渲染清单绑定 **79 文件 / 14 checks PASS**，归档报告读取文件数 **79**，两者一致。
+- **证据分类**：本轮新生成并重跑的是 document_path_report、render_manifest、archive_consistency_report 及最终只读审计日志；模型结构/Node/负向/参数变体/哈希/SVG/Blender/浏览器/视频及归档前文档一致性报告沿用审核通过版本历史证据，本轮未重跑、未伪装为新一轮结果；归档自引用证据不参与渲染清单绑定。
+- **状态保持**：Stage 23 正式归档、BRDG-01～04 已完成、Stage 24/25 待开展、GAP-157～165 与历史 GAP 全部 OPEN、真实性等级 STRUCTURE_VALIDATED、main 与 origin/main 保持固定基线，均未改变。
+
+
 
 
 

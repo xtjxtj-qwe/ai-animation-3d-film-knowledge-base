@@ -5,6 +5,8 @@ import { fileURLToPath } from 'node:url';
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXP = path.resolve(__dirname, '..');
 const REPO = path.resolve(EXP, '../..');
+const RUN_ID = process.env.STAGE23_ARCHIVE_RUN_ID || '';
+const GENERATED_AT = new Date().toISOString();
 const SKIP_DIR = new Set(['node_modules', '.git', '.obsidian', 'video_frames']);
 const FILE_EXT_RE = /\.(md|markdown|js|mjs|cjs|json|svg|png|jpg|jpeg|mp4|html|py|tsx|ts|css|blend|txt|log|ya?ml)$/i;
 const KNOWN_DIRS = new Set(['src', 'config', 'knowledge', 'lessons', 'tests', 'validation', 'drawings', 'renders', 'assets', 'logs', 'experiments', '00_Overview']);
@@ -170,7 +172,10 @@ const passed = results.filter(r => r.status === 'PASS').length;
 const failed = results.filter(r => r.status === 'FAIL').length;
 const report = {
   generated_by: 'tests/check_document_paths.mjs',
-  generated_at: new Date().toISOString(),
+  generated_at: GENERATED_AT,
+  run_id: RUN_ID || null,
+  archive_verification_task: 'BRIDGE-STAGE23-ARCHIVE-EVIDENCE-FIX-01',
+  step: 1,
   stage: 23,
   task: 'BRDG-STAGE23-REVIEW-FIX-01',
   scope: 'experiments/BridgeFoundation01/**/*.md',
@@ -182,7 +187,10 @@ const report = {
   results
 };
 fs.writeFileSync(path.join(EXP, 'validation', 'document_path_report.json'), JSON.stringify(report, null, 2) + '\n');
-fs.appendFileSync(path.join(EXP, 'logs', 'document_path_check.log'), `[${report.generated_at}] DOCUMENT PATH CHECK files=${mdFiles.length} total=${results.length} PASS=${passed} FAIL=${failed} skipped_external=${skippedExternal}\n` + results.map(r => `${r.status} ${r.file}:${r.line} [${r.kind}] ${r.ref}${r.status === 'FAIL' ? ' :: ' + r.error : ''}`).join('\n') + '\n');
+const pathLogText = `[${report.generated_at}] run=${RUN_ID || 'UNSET'} DOCUMENT PATH CHECK files=${mdFiles.length} total=${results.length} PASS=${passed} FAIL=${failed} skipped_external=${skippedExternal}\n` + results.map(r => `${r.status} ${r.file}:${r.line} [${r.kind}] ${r.ref}${r.status === 'FAIL' ? ' :: ' + r.error : ''}`).join('\n') + '\n';
+const pathLogFile = path.join(EXP, 'logs', 'document_path_check.log');
+if (process.env.STAGE23_ARCHIVE_FRESH_LOG === '1') fs.writeFileSync(pathLogFile, pathLogText);
+else fs.appendFileSync(pathLogFile, pathLogText);
 console.log(`DOCUMENT PATH CHECK total=${results.length} PASS=${passed} FAIL=${failed} skipped_external=${skippedExternal} files=${mdFiles.length} self=${selfTests.filter(x => x.pass).length}/${selfTests.length}`); if (!report.ok) { for (const x of selfTests.filter(x => !x.pass)) console.log("SELF-TEST FAIL", x.name); process.exitCode = 1; }
 if (failed) { for (const r of results.filter(x => x.status === 'FAIL')) console.log('FAIL', `${r.file}:${r.line}`, r.ref, '::', r.error); process.exitCode = 1; }
 

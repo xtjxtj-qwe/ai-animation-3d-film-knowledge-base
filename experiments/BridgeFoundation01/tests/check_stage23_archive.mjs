@@ -10,6 +10,8 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const EXP = path.resolve(__dirname, '..');
 const ROOT = path.resolve(EXP, '..', '..');
 const NO_WRITE = process.argv.includes('--no-write');
+const RUN_ID = process.env.STAGE23_ARCHIVE_RUN_ID || '';
+const GENERATED_AT = new Date().toISOString();
 const rel = p => path.relative(ROOT, p).replace(/\\/g, '/');
 const read = r => fs.readFileSync(path.join(ROOT, r), 'utf8');
 const existsNonEmpty = r => { const p = path.join(ROOT, r); return fs.existsSync(p) && fs.statSync(p).isFile() && fs.statSync(p).size > 0; };
@@ -176,16 +178,84 @@ const vr = JSON.parse(read('experiments/BridgeFoundation01/validation/variant_te
 const hs = JSON.parse(read('experiments/BridgeFoundation01/validation/hash_test_results.json'));
 const sv = JSON.parse(read('experiments/BridgeFoundation01/validation/svg_parameter_report.json'));
 const reportsOk = mc.totals.passed === 266 && mc.totals.failed === 0 && mc.totals.not_applicable === 214 && nt.totals.passed === 66 && nt.totals.tests === 66 && ng.totals.passed === 27 && ng.totals.tests === 27 && vr.totals.passed === 73 && vr.totals.tests === 73 && hs.totals.passed === 39 && hs.totals.tests === 39 && sv.totals.passed === 78 && sv.totals.tests === 78;
-add('A17', '主要技术验证报告真实结果保持：模型 266/0/214、Node 66/66、负向 27/27、变体 73/73、哈希 39/39、SVG 78/78', 'experiments/BridgeFoundation01/validation/{model_structure_checks,node_test_results,negative_test_results,variant_test_results,hash_test_results,svg_parameter_report}.json', '266/0/214 + 66/66 + 27/27 + 73/73 + 39/39 + 78/78', `model=${mc.totals.passed}/${mc.totals.failed}/${mc.totals.not_applicable} node=${nt.totals.passed}/${nt.totals.tests} neg=${ng.totals.passed}/${ng.totals.tests} var=${vr.totals.passed}/${vr.totals.tests} hash=${hs.totals.passed}/${hs.totals.tests} svg=${sv.totals.passed}/${sv.totals.tests}`, reportsOk);
-const dp = JSON.parse(read('experiments/BridgeFoundation01/validation/document_path_report.json'));
-const dpOk = dp.ok === true && dp.totals.failed === 0 && dp.totals.passed === dp.totals.references_checked && dp.self_tests && dp.self_tests.passed === dp.self_tests.total && dp.self_tests.failed === 0;
-add('A18', 'Markdown 本地路径检查报告无 FAIL 且检查器自检全部通过', 'experiments/BridgeFoundation01/validation/document_path_report.json', 'FAIL=0, self PASS=total', `files=${dp.markdown_files_scanned} total=${dp.totals.references_checked} PASS=${dp.totals.passed} FAIL=${dp.totals.failed} self=${dp.self_tests?.passed}/${dp.self_tests?.total}`, dpOk);
+add('A17', '主要技术验证报告真实结果沿用审核通过版本（本轮未重跑，历史技术证据）：模型 266/0/214、Node 66/66、负向 27/27、变体 73/73、哈希 39/39、SVG 78/78', 'experiments/BridgeFoundation01/validation/{model_structure_checks,node_test_results,negative_test_results,variant_test_results,hash_test_results,svg_parameter_report}.json', '266/0/214 + 66/66 + 27/27 + 73/73 + 39/39 + 78/78', `model=${mc.totals.passed}/${mc.totals.failed}/${mc.totals.not_applicable} node=${nt.totals.passed}/${nt.totals.tests} neg=${ng.totals.passed}/${ng.totals.tests} var=${vr.totals.passed}/${vr.totals.tests} hash=${hs.totals.passed}/${hs.totals.tests} svg=${sv.totals.passed}/${sv.totals.tests}`, reportsOk);
+const dpPathFull = path.join(EXP, 'validation', 'document_path_report.json');
+const rmPathFull = path.join(EXP, 'validation', 'render_manifest.json');
+const dpExists = fs.existsSync(dpPathFull) && fs.statSync(dpPathFull).isFile();
+const rmExists = fs.existsSync(rmPathFull) && fs.statSync(rmPathFull).isFile();
+const dp = dpExists ? JSON.parse(fs.readFileSync(dpPathFull, 'utf8')) : {};
+const rm = rmExists ? JSON.parse(fs.readFileSync(rmPathFull, 'utf8')) : {};
+const dpSha = dpExists ? sha256(dpPathFull) : '';
+const rmSha = rmExists ? sha256(rmPathFull) : '';
+const logHeaderCount = (logPath) => {
+  if (!fs.existsSync(logPath)) return { exists: false, count: 0, first: '' };
+  const lines = fs.readFileSync(logPath, 'utf8').split(/\r?\n/);
+  const headers = lines.filter(l => /^\[[^\]]+\] run=\S+ /.test(l));
+  return { exists: true, count: headers.length, first: lines[0] || '' };
+};
+const checkLogFor = (logPath, report, marker) => {
+  const info = logHeaderCount(logPath);
+  const ok = info.exists && info.count === 1 && RUN_ID !== '' && info.first.startsWith(`[${report.generated_at}] run=${RUN_ID} `) && info.first.includes(marker);
+  return { ...info, ok };
+};
+const dpLog = checkLogFor(path.join(EXP, 'logs', 'document_path_check.log'), dp, 'DOCUMENT PATH CHECK');
+const rmLog = checkLogFor(path.join(EXP, 'logs', 'render_manifest.log'), rm, 'render manifest:');
+const dpOk = dpExists && dp.ok === true && dp.totals?.failed === 0 && dp.totals?.passed === dp.totals?.references_checked && dp.self_tests && dp.self_tests.passed === dp.self_tests.total && dp.self_tests.failed === 0 && RUN_ID !== '' && dp.run_id === RUN_ID && dpLog.ok;
+add('A18', '最终 Markdown 本地路径检查报告存在且无 FAIL、检查器自检全部通过，且日志为同一 run_id 本轮唯一记录（无旧日志混入）', 'experiments/BridgeFoundation01/validation/document_path_report.json; logs/document_path_check.log', 'exists + FAIL=0 + self PASS=total + fresh single-run log', `exists=${dpExists} files=${dp.markdown_files_scanned} total=${dp.totals?.references_checked} PASS=${dp.totals?.passed} FAIL=${dp.totals?.failed} self=${dp.self_tests?.passed}/${dp.self_tests?.total} runMatch=${RUN_ID !== '' && dp.run_id === RUN_ID} logFresh=${dpLog.ok}`, dpOk);
 const dc = JSON.parse(read('experiments/BridgeFoundation01/validation/document_consistency_report.json'));
 const dcOk = dc.ok === true && dc.totals.tests === 26 && dc.totals.passed === 26 && dc.totals.failed === 0;
-add('A19', '归档前文档一致性报告保留为历史证据（26/26 PASS，未改写验证逻辑）', 'experiments/BridgeFoundation01/validation/document_consistency_report.json', '26/26 PASS historical', `${dc.totals?.passed}/${dc.totals?.tests}`, dcOk);
-const rm = JSON.parse(read('experiments/BridgeFoundation01/validation/render_manifest.json'));
-const rmOk = rm.allOk === true && rm.totals.failed === 0 && rm.totals.passed === rm.totals.checks && rm.entries.every(e => fs.existsSync(path.join(EXP, e.path)));
-add('A20', '渲染清单 allOk=true、无失败且绑定文件全部真实存在', 'experiments/BridgeFoundation01/validation/render_manifest.json', 'allOk true + all entries exist', `files=${rm.totals?.files} checks=${rm.totals?.passed}/${rm.totals?.checks}`, rmOk);
+add('A19', '归档前文档一致性报告保留为历史证据（26/26 PASS，未改写验证逻辑；本轮未重跑）', 'experiments/BridgeFoundation01/validation/document_consistency_report.json', '26/26 PASS historical', `${dc.totals?.passed}/${dc.totals?.tests}`, dcOk);
+const rmEntries = Array.isArray(rm.entries) ? rm.entries : [];
+const rmEntryPaths = rmEntries.map(e => e.path);
+const rmUnique = new Set(rmEntryPaths).size === rmEntries.length;
+const rmAllExist = rmEntries.length > 0 && rmEntries.every(e => fs.existsSync(path.join(EXP, e.path)) && fs.statSync(path.join(EXP, e.path)).isFile());
+const rmAllHashMatch = rmEntries.length > 0 && rmEntries.every(e => {
+  const full = path.join(EXP, e.path);
+  return fs.existsSync(full) && sha256(full) === e.sha256 && fs.statSync(full).size === e.bytes;
+});
+const rmDpEntry = rmEntries.find(e => e.path === 'validation/document_path_report.json');
+const rmInput = rm.inputs?.document_path_report;
+const rmSelfPaths = ['validation/render_manifest.json', 'validation/archive_consistency_report.json', 'logs/archive_consistency.log'];
+const rmSelfExcluded = Array.isArray(rm.excluded_self_evidence) && rmSelfPaths.every(p => rm.excluded_self_evidence.includes(p)) && Array.isArray(rm.binding_policy?.excluded_self_evidence);
+const rmSelfNotBound = rmSelfPaths.every(p => !rmEntryPaths.includes(p)) && Array.isArray(rm.binding_policy?.excluded_self_evidence) && rm.binding_policy.excluded_self_evidence.every(x => !rmEntryPaths.includes(x.path));
+const rmInputOk = !!rmInput && rmInput.path === 'experiments/BridgeFoundation01/validation/document_path_report.json' && rmInput.generated_at === dp.generated_at && rmInput.run_id === RUN_ID && rmInput.sha256 === dpSha && !!rmDpEntry && rmDpEntry.sha256 === dpSha && dpExists && rmDpEntry.bytes === fs.statSync(dpPathFull).size;
+const rmOk = rmExists && rm.allOk === true && rm.totals?.failed === 0 && rm.totals?.passed === rm.totals?.checks && rm.totals?.files === rmEntries.length && rmUnique && rmAllExist && rmAllHashMatch && rm.run_id === RUN_ID && rmLog.ok && rmSelfExcluded && rmSelfNotBound && rmInputOk;
+add('A20', '渲染清单 allOk=true、无失败，文件数与 entries 实际数量一致且全部存在/无重复/SHA256 匹配；排除归档自引用证据并绑定本轮最终文档路径报告', 'experiments/BridgeFoundation01/validation/render_manifest.json; logs/render_manifest.log', 'allOk=true + files=entries + all exists/unique/rehash + final document_path_report input + self evidence excluded', `exists=${rmExists} files=${rm.totals?.files} entries=${rmEntries.length} checks=${rm.totals?.passed}/${rm.totals?.checks} unique=${rmUnique} existsAll=${rmAllExist} rehashAll=${rmAllHashMatch} inputOk=${rmInputOk} selfExcluded=${rmSelfExcluded && rmSelfNotBound} runMatch=${RUN_ID !== '' && rm.run_id === RUN_ID} logFresh=${rmLog.ok}`, rmOk);
+const dpTime = Date.parse(dp.generated_at || '');
+const rmTime = Date.parse(rm.generated_at || '');
+const arTime = Date.parse(GENERATED_AT);
+const timeOrderOk = Number.isFinite(dpTime) && Number.isFinite(rmTime) && Number.isFinite(arTime) && dpTime < rmTime && rmTime < arTime;
+const runIdOk = RUN_ID !== '' && dp.run_id === RUN_ID && rm.run_id === RUN_ID;
+const lineage = {
+  document_path_report: { path: 'experiments/BridgeFoundation01/validation/document_path_report.json', generated_at: dp.generated_at ?? null, run_id: dp.run_id ?? null, sha256: dpSha },
+  render_manifest: { path: 'experiments/BridgeFoundation01/validation/render_manifest.json', generated_at: rm.generated_at ?? null, run_id: rm.run_id ?? null, sha256: rmSha },
+  archive_consistency_report: { path: 'experiments/BridgeFoundation01/validation/archive_consistency_report.json', generated_at: GENERATED_AT, run_id: RUN_ID || null },
+};
+const evidenceClassification = {
+  newly_generated_this_run: [
+    'experiments/BridgeFoundation01/validation/document_path_report.json',
+    'experiments/BridgeFoundation01/validation/render_manifest.json',
+    'experiments/BridgeFoundation01/validation/archive_consistency_report.json',
+  ],
+  reused_from_audit: [
+    'experiments/BridgeFoundation01/validation/model_structure_checks.json',
+    'experiments/BridgeFoundation01/validation/node_test_results.json',
+    'experiments/BridgeFoundation01/validation/negative_test_results.json',
+    'experiments/BridgeFoundation01/validation/variant_test_results.json',
+    'experiments/BridgeFoundation01/validation/hash_test_results.json',
+    'experiments/BridgeFoundation01/validation/svg_parameter_report.json',
+    'experiments/BridgeFoundation01/validation/blender_geometry_report.json',
+    'experiments/BridgeFoundation01/validation/browser_qa_report.json',
+    'experiments/BridgeFoundation01/validation/video_render_report.json',
+    'experiments/BridgeFoundation01/validation/video_frame_object_evidence.json',
+    'experiments/BridgeFoundation01/validation/scene_screenshots.json',
+    'experiments/BridgeFoundation01/validation/document_consistency_report.json',
+  ],
+  self_referential_excluded_from_manifest: rmSelfPaths,
+  historical_technical_results_rerun: false,
+  historical_note: 'A17/A19 等技术审核结果沿用审核通过 SHA 2d8627e6811d767c7e34b79c6b4943497395980a 的历史验证证据，本轮未重跑模型、技术测试、Blender、浏览器或视频渲染；本轮只重新生成文档路径报告、渲染清单与归档一致性报告。',
+};
+const classificationOk = evidenceClassification.newly_generated_this_run.length === 3 && evidenceClassification.reused_from_audit.length === 12 && rmSelfPaths.every(p => evidenceClassification.self_referential_excluded_from_manifest.includes(p)) && evidenceClassification.historical_technical_results_rerun === false;
 
 // A21-A22 protected core/model files unchanged since audit SHA
 const gitDiff = (paths) => {
@@ -223,13 +293,18 @@ add('A22', 'main 与 origin/main 保持基线 SHA 未修改（分支保护）', 
 const upstreamOk = ROADMAP.includes(UPSTREAM_BASELINE) && REPORT.includes(UPSTREAM_BASELINE) && INDEX.includes(UPSTREAM_BASELINE) && CHANGELOG.includes(UPSTREAM_BASELINE);
 add('A23', '上游建筑基础归档基线 caec301e… 记录保留，ARCH-01～19 归档状态未改（仅文档引用同步）', '00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG}.md', UPSTREAM_BASELINE, `upstreamRecorded=${upstreamOk}`, upstreamOk);
 const reportEvidenceOk = ['逐项证据索引', '通过独立技术审核', '本次归档提交 SHA', '未解决 GAP', '真实性边界'].every(k => REPORT.includes(k));
-add('A24', 'STAGE23_REPORT 归档章节包含审核结论/日期、证据索引、未解决 GAP 与真实性边界字段', 'experiments/BridgeFoundation01/STAGE23_REPORT.md', 'audit conclusion/date + evidence index + GAP + truthfulness', `fields=${reportEvidenceOk}`, reportEvidenceOk);
+const lineageOk = !!dp && !!rm && lineage.document_path_report.sha256 === dpSha && lineage.render_manifest.sha256 === rmSha && lineage.document_path_report.generated_at === dp.generated_at && lineage.render_manifest.generated_at === rm.generated_at;
+const metadataOk = reportEvidenceOk && lineageOk && timeOrderOk && runIdOk && classificationOk && rmOk && dpOk;
+add('A24', 'STAGE23_REPORT 归档章节字段完整，且归档报告明确记录前序最终产物 lineage SHA256、严格时间顺序、同轮 run_id 与证据分类（本轮新生成/历史沿用/自引用排除）', 'experiments/BridgeFoundation01/STAGE23_REPORT.md; validation/archive_consistency_report.json', 'audit conclusion/date + evidence index + GAP + truthfulness + lineage/time/run_id/classification', `fields=${reportEvidenceOk} lineage=${lineageOk} timeOrder=${timeOrderOk} runId=${runIdOk} classification=${classificationOk} manifestOk=${rmOk} pathOk=${dpOk}`, metadataOk);
 
 const passed = checks.filter(c => c.status === 'PASS').length;
 const failed = checks.length - passed;
 const report = {
   generated_by: 'tests/check_stage23_archive.mjs',
-  generated_at: new Date().toISOString(),
+  generated_at: GENERATED_AT,
+  run_id: RUN_ID || null,
+  archive_verification_task: 'BRIDGE-STAGE23-ARCHIVE-EVIDENCE-FIX-01',
+  step: 3,
   task: 'BRIDGE-STAGE23-FINAL-ARCHIVE-01',
   stage: 23,
   courses: 'BRDG-01～04',
@@ -240,16 +315,30 @@ const report = {
   upstream_architecture_archive_baseline: UPSTREAM_BASELINE,
   main_sha: MAIN_SHA,
   archive_date: ARCHIVE_DATE,
+  verification_flow: [
+    { step: 1, artifact: 'experiments/BridgeFoundation01/validation/document_path_report.json', generated_at: dp.generated_at ?? null, run_id: dp.run_id ?? null, sha256: dpSha },
+    { step: 2, artifact: 'experiments/BridgeFoundation01/validation/render_manifest.json', generated_at: rm.generated_at ?? null, run_id: rm.run_id ?? null, sha256: rmSha },
+    { step: 3, artifact: 'experiments/BridgeFoundation01/validation/archive_consistency_report.json', generated_at: GENERATED_AT, run_id: RUN_ID || null, note: '本报告由步骤 3 生成，属归档自引用证据，不纳入渲染清单绑定范围' },
+  ],
+  lineage,
+  render_manifest_files: rm.totals?.files ?? null,
+  render_manifest_checks: { allOk: rm.allOk ?? false, passed: rm.totals?.passed ?? null, checks: rm.totals?.checks ?? null, files: rm.totals?.files ?? null, entries: rmEntries.length },
+  document_path_totals: dp.totals ?? null,
+  document_path_self_tests: dp.self_tests ? { passed: dp.self_tests.passed, total: dp.self_tests.total, failed: dp.self_tests.failed } : null,
+  evidence_classification: evidenceClassification,
   totals: { tests: checks.length, passed, failed, not_applicable: 0 },
   ok: failed === 0,
   checks,
 };
 if (!NO_WRITE) {
   fs.writeFileSync(path.join(EXP, 'validation', 'archive_consistency_report.json'), JSON.stringify(report, null, 2) + '\n');
-  const lines = [`[${report.generated_at}] BRIDGE-STAGE23-FINAL-ARCHIVE-01 archive consistency: ${passed}/${checks.length} PASS (failed=${failed}) audit=${AUDIT_SHA} archive=${archiveSha}`];
+  const lines = [`[${report.generated_at}] run=${RUN_ID || 'UNSET'} BRIDGE-STAGE23-FINAL-ARCHIVE-01 archive consistency: ${passed}/${checks.length} PASS (failed=${failed}) audit=${AUDIT_SHA} archive=${archiveSha}`];
   for (const c of checks) lines.push(`[${c.status}] ${c.id} ${c.desc} | file=${c.file} | expected=${c.expected} | actual=${c.actual}`);
-  fs.appendFileSync(path.join(EXP, 'logs', 'archive_consistency.log'), lines.join('\n') + '\n');
+  const archiveLogText = lines.join('\n') + '\n';
+  const archiveLogFile = path.join(EXP, 'logs', 'archive_consistency.log');
+  if (process.env.STAGE23_ARCHIVE_FRESH_LOG === '1') fs.writeFileSync(archiveLogFile, archiveLogText);
+  else fs.appendFileSync(archiveLogFile, archiveLogText);
 }
-console.log(`Archive consistency: ${passed}/${checks.length} PASS (failed=${failed}) audit=${AUDIT_SHA.slice(0,7)} archive=${archiveSha.slice(0,7)}`);
+console.log(`Archive consistency: ${passed}/${checks.length} PASS (failed=${failed}) audit=${AUDIT_SHA.slice(0,7)} archive=${archiveSha.slice(0,7)} run=${RUN_ID || 'UNSET'}`);
 for (const c of checks.filter(c => c.status === 'FAIL')) console.log(`FAIL ${c.id} ${c.desc} :: expected=${c.expected} actual=${c.actual}`);
 process.exit(report.ok ? 0 : 1);

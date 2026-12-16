@@ -16,9 +16,12 @@
 | `tests/browser_harness.mjs` | 启动本地 Chrome headless CDP 测试服务 | `logs/browser_qa.log` |
 | `tests/capture_scene.mjs` | 浏览器 QA（双变体、场景、进度、对照页、零错误）与 6 张截图 | `validation/browser_qa_report.json`, `validation/scene_screenshots.json`, `renders/views/*.png`, `logs/browser_qa.log` |
 | `tests/check_video.mjs` | 视频属性、freezedetect、关键帧/采样帧、固定相机对象逐帧几何变化证据 | `validation/video_render_report.json`, `validation/video_frame_object_evidence.json`, `logs/video_check.log` |
-| `tests/check_document_consistency.mjs` | 文档一致性检查（README/STAGE23_REPORT/INDEX/ROADMAP/CHANGELOG/GAPS，26 项，含文档路径报告与审核修正记录） | `validation/document_consistency_report.json`, `logs/document_consistency.log` |\n| `tests/check_document_paths.mjs` | Stage 23 全部 Markdown 本地路径引用检查（外部 URL 排除，缺失/已删除/目录误写判 FAIL，内置 7 项检查器自检） | `validation/document_path_report.json`, `logs/document_path_check.log` |
-| `tests/check_stage23_archive.mjs` | Stage 23 正式归档状态一致性检查（24 项：阶段报告/README/INDEX/ROADMAP/CHANGELOG 状态、审核 SHA 与归档 SHA 区分、证据与五模型资产存在、GAP OPEN、零坡度哈希基线、核心/资产零修改、main 保护） | `validation/archive_consistency_report.json`, `logs/archive_consistency.log` |
-| `tests/write_render_manifest.mjs` | 绑定模型/视频/截图/图纸/验证报告的 SHA256 渲染清单 | `validation/render_manifest.json`, `logs/render_manifest.log` |
+| `tests/check_document_consistency.mjs` | 文档一致性检查（README/STAGE23_REPORT/INDEX/ROADMAP/CHANGELOG/GAPS，26 项，含文档路径报告与审核修正记录） | `validation/document_consistency_report.json`, `logs/document_consistency.log` |
+| `tests/check_document_paths.mjs` | Stage 23 全部 Markdown 本地路径引用检查（外部 URL 排除，缺失/已删除/目录误写判 FAIL，内置 7 项检查器自检；参与归档流程时记录 run_id 并 fresh-log 覆盖日志） | `validation/document_path_report.json`, `logs/document_path_check.log` |
+| `tests/check_stage23_archive.mjs` | Stage 23 正式归档状态一致性检查（24 项：阶段报告/README/INDEX/ROADMAP/CHANGELOG 状态、审核 SHA 与归档 SHA 区分、证据与五模型资产存在、GAP OPEN、零坡度哈希基线、核心/资产零修改、main 保护；A18/A20/A24 已增强本轮 run_id、日志 freshness、manifest 文件数/哈希、lineage 时间顺序与证据分类校验） | `validation/archive_consistency_report.json`, `logs/archive_consistency.log` |
+| `tests/write_render_manifest.mjs` | 绑定模型/视频/截图/图纸/文档/验证报告与最终文档路径报告的 SHA256 渲染清单；明确排除自身与步骤 3 归档自引用报告/日志（避免循环依赖） | `validation/render_manifest.json`, `logs/render_manifest.log` |
+
+归档证据链最终一致性流程（BRIDGE-STAGE23-ARCHIVE-EVIDENCE-FIX-01）：唯一调度入口为 tests/run_archive_verification.mjs，按 document_path_report → render_manifest → archive_consistency_report → 只读最终审计单向执行，四步共享同一 STAGE23_ARCHIVE_RUN_ID，并用 fresh-log 覆盖写入旧报告/日志，避免旧日志追加或旧结果复用。渲染清单只排除 validation/render_manifest.json（清单自身）、validation/archive_consistency_report.json 与 logs/archive_consistency.log（步骤 3 才生成的归档自引用证据），不排除任何普通课程、模型、图纸、视频或技术测试报告；因此渲染清单绑定文件数为 79，归档报告 A20 读取文件数同为 79。只读最终审计脚本为 tests/audit_archive_evidence.mjs，不写三份报告，仅校验三份报告存在、同一 run_id、严格时间顺序、PASS/FAIL、SHA256、文件数量、日志单轮 freshness、受保护目录 diff 与 main，并在 logs/archive_final_audit.log 留痕。
 
 ## 2. 运行顺序
 
@@ -29,17 +32,18 @@
 - 所有 JSON 结果包含 `generated_at`、`stage: 23`、`totals` 或等价汇总字段；以最新一次真实执行结果为准。
 - 模型检查中 `NOT_APPLICABLE` 单列，不计入 `passed`；任何必需构件缺失或适用检查失败都会使 `failed > 0` 且 `ok=false`。
 - 负向测试只有在预期检查 ID 真实返回 `FAIL` 时才算通过；不得只断言“模型可运行”。
-- 日志可能保留早期开发重试记录（追加写入），最终结果以 `validation/*.json` 为准；不得手工改写 JSON 或伪造时间戳。
+- 归档证据链三份报告日志由调度器以 fresh-log 模式覆盖写入（每轮仅 1 条 run 头），不混入旧日志；其他开发日志可能保留早期重试记录；最终结果以 `validation/*.json` 与只读审计为准；不得手工改写 JSON 或伪造时间戳。
 - 验证边界：全部结果只证明几何、空间、构件组成、支承/连接关系、参数变体、确定性与表达链一致性，不证明承载力/抗震/抗风/疲劳/稳定/预应力/规范符合性（GAP-157～164）。
 
 ## 4. 当前结果摘要（2026-12-16）
 
 - 模型结构检查：480 项总项，PASS 266 / FAIL 0 / NOT_APPLICABLE 214。
-- Node 66/66、负向 27/27、哈希 39/39、参数变体 73/73、SVG 参数对应 78/78；文档路径检查 17 份 Markdown，共 538 项，PASS 538 / FAIL 0，自检 7/7（归档后重跑结果，以 `validation/document_path_report.json` 为准）；归档状态一致性 24/24（`validation/archive_consistency_report.json`）。
+- Node 66/66、负向 27/27、哈希 39/39、参数变体 73/73、SVG 参数对应 78/78；文档路径检查 17 份 Markdown，共 538 项，PASS 538 / FAIL 0，自检 7/7（归档后重跑结果，以 `validation/document_path_report.json` 为准）；归档状态一致性 24/24（`validation/archive_consistency_report.json`，A18/A20/A24 已含证据链一致性校验）；渲染清单 79 文件 / 14 checks PASS（allOk=true），归档报告读取文件数同为 79；只读最终审计 E01～E09 全部 PASS（logs/archive_final_audit.log）。
 - Blender：5 场景 262 对象，ok=true。
 - 浏览器 QA 28/28，截图 6 张。
 - 视频 10/10：12 s / 360 帧 / 30 fps / 1280×720，freezedetect 无冻结；S/C/P 各 119/119 帧对对象几何变化。
-- 归档前文档一致性 26/26 保留为历史证据（`validation/document_consistency_report.json`）；归档后状态一致性以 `tests/check_stage23_archive.mjs` 实测与 `validation/archive_consistency_report.json` 为准；渲染清单以 `validation/render_manifest.json` 为准。
+- 归档前文档一致性 26/26 保留为历史证据（`validation/document_consistency_report.json`）；归档后状态一致性以 `tests/check_stage23_archive.mjs` 实测与 `validation/archive_consistency_report.json` 为准；渲染清单以 `validation/render_manifest.json` 为准（79 文件，排除归档自引用证据）；最终审计见 logs/archive_final_audit.log。
+
 
 
 

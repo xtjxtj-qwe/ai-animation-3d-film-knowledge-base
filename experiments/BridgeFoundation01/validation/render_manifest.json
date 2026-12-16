@@ -1,16 +1,57 @@
 {
   "generated_by": "tests/write_render_manifest.mjs",
-  "generated_at": "2026-12-16T12:16:15.258Z",
+  "generated_at": "2026-12-16T12:43:59.538Z",
+  "run_id": "stage23-archive-20261216124358091-59732",
+  "archive_verification_task": "BRIDGE-STAGE23-ARCHIVE-EVIDENCE-FIX-01",
+  "step": 2,
   "stage": 23,
   "branch": "learning/bridge-foundation-01",
   "allOk": true,
   "totals": {
-    "files": 80,
-    "checks": 11,
-    "passed": 11,
+    "files": 79,
+    "checks": 14,
+    "passed": 14,
     "failed": 0
   },
   "video_sha256": "8697365cf83de9ad76dc388d1170d39634dad007feb942ce5cfb6f27be67bc26",
+  "inputs": {
+    "document_path_report": {
+      "path": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "entry_path": "validation/document_path_report.json",
+      "generated_at": "2026-12-16T12:43:58.394Z",
+      "run_id": "stage23-archive-20261216124358091-59732",
+      "sha256": "a5203517df30777df09ff5818891156ee3b00b91999a74ae5257b9d7859ee4f6",
+      "bytes": 149888,
+      "ok": true,
+      "references_checked": 538,
+      "passed": 538,
+      "failed": 0,
+      "self_tests_passed": 7,
+      "self_tests_total": 7
+    }
+  },
+  "binding_policy": {
+    "description": "渲染清单绑定普通模型/视频/图纸/文档/测试报告与文档路径报告；仅排除清单自身与步骤 3 才生成的归档自引用证据，避免循环依赖。",
+    "excluded_self_evidence": [
+      {
+        "path": "validation/render_manifest.json",
+        "reason": "渲染清单不能绑定自身（自引用）"
+      },
+      {
+        "path": "validation/archive_consistency_report.json",
+        "reason": "步骤 3 在渲染清单之后生成，绑定它会形成循环依赖并导致文件数与时间顺序错乱"
+      },
+      {
+        "path": "logs/archive_consistency.log",
+        "reason": "归档一致性检查日志由步骤 3 生成，属归档自引用证据，不纳入渲染清单哈希绑定"
+      }
+    ]
+  },
+  "excluded_self_evidence": [
+    "validation/render_manifest.json",
+    "validation/archive_consistency_report.json",
+    "logs/archive_consistency.log"
+  ],
   "entries": [
     {
       "group": "model",
@@ -380,12 +421,6 @@
     },
     {
       "group": "validation",
-      "path": "validation/archive_consistency_report.json",
-      "bytes": 9870,
-      "sha256": "c66c80b66ff06c6b47486875e1cb5bfe38a663624abb5a18d20353444ba45d09"
-    },
-    {
-      "group": "validation",
       "path": "validation/blender_geometry_report.json",
       "bytes": 2116,
       "sha256": "2b8c9e42a3a55c06dd6756ef32f816d33cf5b160fd50f09f8a43707324112350"
@@ -405,8 +440,8 @@
     {
       "group": "validation",
       "path": "validation/document_path_report.json",
-      "bytes": 149743,
-      "sha256": "ff902d77e9567c5628e9625a45772f0c4a2bd714c6d32cbc6da91ba46cdd489c"
+      "bytes": 149888,
+      "sha256": "a5203517df30777df09ff5818891156ee3b00b91999a74ae5257b9d7859ee4f6"
     },
     {
       "group": "validation",
@@ -471,8 +506,8 @@
     {
       "group": "document",
       "path": "README.md",
-      "bytes": 14174,
-      "sha256": "656fb99f38424360ef3bf6197fd512c3bd301129e84944a6be93ba885e19cf5f"
+      "bytes": 15084,
+      "sha256": "189b2ca471c9ddfb6eb39e1735141dc17a0e701714f22d7dba0b750b21941724"
     },
     {
       "group": "document",
@@ -483,14 +518,14 @@
     {
       "group": "document",
       "path": "STAGE23_REPORT.md",
-      "bytes": 44398,
-      "sha256": "71ffd970a310e4b7f0d57f4568d42b28f55f5287858e297ea2d81f0c03148d64"
+      "bytes": 47039,
+      "sha256": "938ebd39cb015905b8198564f7329dde6f9c6682bac6e59ed5945433c875121d"
     },
     {
       "group": "document",
       "path": "tests/README.md",
-      "bytes": 5805,
-      "sha256": "89c56e6e7b3457378b551008a8511db5fa65af4cfc30408f6362342876b96a1b"
+      "bytes": 7605,
+      "sha256": "2a36e59855dbc376f76ccb2f5a838827406a2b43d46e231b630a6a69bbdcb3dc"
     }
   ],
   "checks": [
@@ -537,7 +572,7 @@
     {
       "id": "RM09",
       "status": "PASS",
-      "detail": "validation reports bound=14"
+      "detail": "validation reports bound=13; excluded self evidence=validation/render_manifest.json,validation/archive_consistency_report.json,logs/archive_consistency.log"
     },
     {
       "id": "RM10",
@@ -548,6 +583,21 @@
       "id": "RM11",
       "status": "PASS",
       "detail": "sample_frames=18 (expected 18) all SHA256/bytes match video_render_report.json"
+    },
+    {
+      "id": "RM12",
+      "status": "PASS",
+      "detail": "final document_path_report run=stage23-archive-20261216124358091-59732 generated_at=2026-12-16T12:43:58.394Z total=538 PASS=538 FAIL=0 self=7/7"
+    },
+    {
+      "id": "RM13",
+      "status": "PASS",
+      "detail": "manifest document_path_report entry sha256=a5203517df30777df09ff5818891156ee3b00b91999a74ae5257b9d7859ee4f6 actual=a5203517df30777df09ff5818891156ee3b00b91999a74ae5257b9d7859ee4f6 bytes=149888/149888"
+    },
+    {
+      "id": "RM14",
+      "status": "PASS",
+      "detail": "excluded self evidence bound=none; document_path_report included=true"
     }
   ]
 }
