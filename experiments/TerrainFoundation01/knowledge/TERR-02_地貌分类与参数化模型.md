@@ -156,7 +156,7 @@
 
 ## 10. 自动化检查与边界
 
-测试报告：`validation/terrain02_tests.json`（9/9 PASS）：
+测试报告：`validation/terrain02_tests.json`（10/10 PASS）：
 
 - CLS-01/02：9 类分类定义完整、字段齐全、与知识文档关联；
 - MODEL-01：确定性参数函数，两次生成一致、网格有效、来源标注正确；

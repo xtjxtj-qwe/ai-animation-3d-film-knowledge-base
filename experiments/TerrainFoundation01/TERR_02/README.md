@@ -13,7 +13,7 @@
 | 地貌剖面图 | `drawings/TERR-02_landform_profiles.svg`；资产 `profile_center_row/col` |
 | 地貌形成机制说明 | 配置 `mechanism` + 知识文档 §2/§3/§4 |
 | 建模参数说明 | 配置 `params` + 知识文档 §4/§6 |
-| 自动化检查 | `tests/test_terrain02.mjs` → `validation/terrain02_tests.json`（9/9 PASS） |
+| 自动化检查 | `tests/test_terrain02.mjs` → `validation/terrain02_tests.json`（10/10 PASS） |
 | 失败案例和 GAP | 知识文档 §8；`GAPS/STAGE26_GAPS.md`（GAP-185 等） |
 
 ## 9 类模型清单

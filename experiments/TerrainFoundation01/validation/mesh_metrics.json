@@ -1,27 +1,27 @@
 {
-  "generated_at": "2026-12-16T16:32:11.546Z",
+  "generated_at": "2026-12-16T16:48:13.992Z",
   "schema": "terrain-stage26-metrics-v1",
   "node_version": "v22.23.2",
   "units": "SI m",
   "timings": {
-    "regular_step1_ms": 2.175,
-    "regular_step2_ms": 0.32,
-    "regular_step4_ms": 0.538,
-    "tin_step1_ms": 127.966,
-    "tin_step2_ms": 18.918,
-    "lod0_ms": 1.606,
-    "lod1_ms": 0.705,
-    "lod2_ms": 0.14,
-    "tiles_2x2_ms": 1.605,
-    "landform_mountain_mesh_ms": 2.716,
-    "landform_hills_mesh_ms": 1.183,
-    "landform_plain_mesh_ms": 1.566,
-    "landform_plateau_mesh_ms": 1.18,
-    "landform_basin_mesh_ms": 1.524,
-    "landform_river_valley_mesh_ms": 0.764,
-    "landform_canyon_mesh_ms": 0.207,
-    "landform_karst_peak_forest_mesh_ms": 0.189,
-    "landform_glacier_valley_mesh_ms": 0.321
+    "regular_step1_ms": 3.89,
+    "regular_step2_ms": 1.039,
+    "regular_step4_ms": 0.26,
+    "tin_step1_ms": 200.417,
+    "tin_step2_ms": 28.836,
+    "lod0_ms": 1.746,
+    "lod1_ms": 0.456,
+    "lod2_ms": 0.194,
+    "tiles_2x2_ms": 3.002,
+    "landform_mountain_mesh_ms": 2.008,
+    "landform_hills_mesh_ms": 1.953,
+    "landform_plain_mesh_ms": 1.977,
+    "landform_plateau_mesh_ms": 1.412,
+    "landform_basin_mesh_ms": 1.116,
+    "landform_river_valley_mesh_ms": 0.421,
+    "landform_canyon_mesh_ms": 0.801,
+    "landform_karst_peak_forest_mesh_ms": 0.259,
+    "landform_glacier_valley_mesh_ms": 0.716
   },
   "teaching": {
     "raw_stats": {
@@ -174,7 +174,7 @@
       "step": 1,
       "vertices": 1089,
       "triangles": 2048,
-      "build_ms": 1.4643999999999835,
+      "build_ms": 1.5571999999999662,
       "validation_ok": true,
       "estimated_memory_bytes": 94272
     },
@@ -183,7 +183,7 @@
       "step": 2,
       "vertices": 289,
       "triangles": 512,
-      "build_ms": 0.660899999999998,
+      "build_ms": 0.3838000000000079,
       "validation_ok": true,
       "estimated_memory_bytes": 24640
     },
@@ -192,7 +192,7 @@
       "step": 4,
       "vertices": 81,
       "triangles": 128,
-      "build_ms": 0.1185000000000116,
+      "build_ms": 0.11570000000000391,
       "validation_ok": true,
       "estimated_memory_bytes": 6720
     }
@@ -218,6 +218,9 @@
     "seam_report": {
       "ok": true,
       "tolerance_m": 0.00001,
+      "normal_tolerance_component": 0.0001,
+      "tolerance_normal_component": 0.0001,
+      "normal_tolerance_rule": "max abs per-component difference of unit normals <= 0.0001",
       "seam_count": 4,
       "max_position_diff_m": 0,
       "max_normal_component_diff": 0,
@@ -268,7 +271,7 @@
         }
       ]
     },
-    "build_ms": 1.2131000000000256
+    "build_ms": 2.371600000000001
   },
   "landforms": [
     {
@@ -277,7 +280,7 @@
       "vertices": 1089,
       "triangles": 2048,
       "mesh_ok": true,
-      "build_ms": 2.6575000000000273,
+      "build_ms": 1.8423999999999978,
       "metrics": {
         "total_cells": 1089,
         "valid_count": 1089,
@@ -314,7 +317,7 @@
       "vertices": 1089,
       "triangles": 2048,
       "mesh_ok": true,
-      "build_ms": 1.1696999999999775,
+      "build_ms": 1.8701000000000363,
       "metrics": {
         "total_cells": 1089,
         "valid_count": 1089,
@@ -351,7 +354,7 @@
       "vertices": 1089,
       "triangles": 2048,
       "mesh_ok": true,
-      "build_ms": 1.5428999999999746,
+      "build_ms": 1.8783999999999992,
       "metrics": {
         "total_cells": 1089,
         "valid_count": 1089,
@@ -388,7 +391,7 @@
       "vertices": 1089,
       "triangles": 2048,
       "mesh_ok": true,
-      "build_ms": 1.157199999999989,
+      "build_ms": 1.3181000000000154,
       "metrics": {
         "total_cells": 1089,
         "valid_count": 1089,
@@ -425,7 +428,7 @@
       "vertices": 1089,
       "triangles": 2048,
       "mesh_ok": true,
-      "build_ms": 1.4968000000000075,
+      "build_ms": 1.0408000000001039,
       "metrics": {
         "total_cells": 1089,
         "valid_count": 1089,
@@ -462,7 +465,7 @@
       "vertices": 1089,
       "triangles": 2048,
       "mesh_ok": true,
-      "build_ms": 0.7535000000000309,
+      "build_ms": 0.3420000000000982,
       "metrics": {
         "total_cells": 1089,
         "valid_count": 1089,
@@ -499,7 +502,7 @@
       "vertices": 1089,
       "triangles": 2048,
       "mesh_ok": true,
-      "build_ms": 0.19990000000001373,
+      "build_ms": 0.6064999999999827,
       "metrics": {
         "total_cells": 1089,
         "valid_count": 1089,
@@ -536,7 +539,7 @@
       "vertices": 1089,
       "triangles": 2048,
       "mesh_ok": true,
-      "build_ms": 0.18189999999998463,
+      "build_ms": 0.21539999999993142,
       "metrics": {
         "total_cells": 1089,
         "valid_count": 1089,
@@ -573,7 +576,7 @@
       "vertices": 1089,
       "triangles": 2048,
       "mesh_ok": true,
-      "build_ms": 0.31119999999998527,
+      "build_ms": 0.3530999999999267,
       "metrics": {
         "total_cells": 1089,
         "valid_count": 1089,
@@ -775,7 +778,7 @@
         "step": 1,
         "vertices": 1089,
         "triangles": 2048,
-        "build_ms": 1.4643999999999835,
+        "build_ms": 1.5571999999999662,
         "validation_ok": true,
         "estimated_memory_bytes": 94272
       },
@@ -784,7 +787,7 @@
         "step": 2,
         "vertices": 289,
         "triangles": 512,
-        "build_ms": 0.660899999999998,
+        "build_ms": 0.3838000000000079,
         "validation_ok": true,
         "estimated_memory_bytes": 24640
       },
@@ -793,17 +796,17 @@
         "step": 4,
         "vertices": 81,
         "triangles": 128,
-        "build_ms": 0.1185000000000116,
+        "build_ms": 0.11570000000000391,
         "validation_ok": true,
         "estimated_memory_bytes": 6720
       }
     ],
-    "tin_build_ms": 127.6983,
+    "tin_build_ms": 200.0093,
     "seed": 2601
   },
   "assets": {
     "path": "assets/terrain_meshes.json",
-    "bytes": 1243691,
-    "sha256": "d63d20e8bed9c99ea5bb5e039cf81843b2ac28d7b8ff9e8e83dcf45dc5d84ca9"
+    "bytes": 1243897,
+    "sha256": "df651134697e1dadd2ccef4c986d67de86ed36e2eb0db799910675bd1f375516"
   }
 }

@@ -3,7 +3,9 @@
 > 状态：**开发完成，等待独立审核**（未正式归档，不自行宣布归档）  
 > 分支名称：`learning/terrain-foundation-01`  
 > 基线 SHA：`03b745f1b84bd53221c5451332bc27abe4ed5219`  
-> 实现提交 SHA：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（阶段实现提交；其后的 SHA 回填提交为分支最终 HEAD，以交付消息与 `git rev-parse HEAD` 为准）  
+> 阶段实现提交 SHA：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`  
+> SHA 回填提交（原阶段最终 HEAD）：`46f68a6c1bb794daf4a1222e621b33dd1091f498`  
+> 独立审核修正：见 §14（修正提交 SHA 与修正后最终 HEAD 以交付消息与 `git rev-parse HEAD` 为准，不预先猜测）  
 > 实验目录：`experiments/TerrainFoundation01/`  
 > 真实性等级上限：**GEOMETRY_VALIDATED**（教学合成高程 + 参数化教学地貌；非真实 DEM/GIS/地质/工程模型；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
@@ -15,7 +17,7 @@
 | 分支 | `learning/terrain-foundation-01`（从指定基线创建） |
 | 基线 SHA | `03b745f1b84bd53221c5451332bc27abe4ed5219` |
 | `main` | 未修改（保持原状） |
-| 提交记录 | 见 `git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD`；以单个 Stage 26 阶段提交推送至 `origin/learning/terrain-foundation-01` |
+| 提交记录 | 阶段实现提交 `9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression）；SHA 回填提交 `46f68a6c1bb794daf4a1222e621b33dd1091f498`（docs(terrain): record stage 26 implementation commit SHA）；独立审核修正提交见 §14，`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录 |
 | 当前状态 | 开发完成，等待独立审核 |
 
 ## 2. 三门课程完成情况
@@ -24,7 +26,7 @@
 |---|---|---|---|
 | TERR-01 | 地形坐标、高程与地形数据 | 完成：WGS84/Web Mercator/UTM/局部 EN/单位换算；33×33 教学高程样例（3 nodata + 1 个 9999 m 异常）；清洗/重采样/垂直夸张/双线性；Horn 坡度坡向/粗糙度/marching squares 等高线/山体阴影/剖面；SVG 与 Three.js 展示；失败案例 | `validation/terrain01_tests.json` **18/18 PASS** |
 | TERR-02 | 地貌学基础与地貌分类 | 完成：地貌学基础与 9 类分类体系；9 种确定性参数化模型（山地/丘陵/平原/高原/盆地/河谷/峡谷/喀斯特峰林/冰川谷）；每类形态特征规则 9/9 PASS；剖面与机制/参数说明；与 TERR-01/03 关联索引；失败案例 | `validation/terrain02_tests.json` **10/10 PASS** |
-| TERR-03 | 地形网格、拓扑与三维表达 | 完成：规则网格与 Bowyer–Watson TIN；网格质量检查（索引/法线/退化/重复/边界）；LOD0/1/2；2×2 分块与接缝检查；Blender 资产与 Three.js 转换链（Blender `.blend` + Three.js 场景）；性能/内存指标；失败案例 | `validation/terrain03_tests.json` **11/11 PASS**；Blender **16/16**；浏览器 QA **12/12** |
+| TERR-03 | 地形网格、拓扑与三维表达 | 完成：规则网格与 Bowyer–Watson TIN；网格质量检查（索引/法线/退化/重复/边界）；LOD0/1/2；2×2 分块与接缝检查；Blender 资产与 Three.js 转换链（Blender `.blend` + Three.js 场景）；性能/内存指标；失败案例 | `validation/terrain03_tests.json` **14/14 PASS**；Blender **16/16**；浏览器 QA **12/12** |
 
 ## 3. 文件清单
 
@@ -62,7 +64,7 @@
 - **复用评估（GEN-TER-01）**：原 `experiments/BridgeFoundation01/src/core/stage25/generic/terrain.js` 仅支持分段矩形剖面（`createTerrain/validateTerrain/terrainHeightAt/terrainZRange/buildTerrain/fitStructuresToTerrain`），不支持真实高程栅格、坐标转换、网格质量控制、LOD 与分块；存在 mm 单位、无显式法线、分段阶跃边界、无宽度细分等问题。详见 `GENERIC_MODULES_EXTENSION.md`。
 - **新增扩展（GEN-TER-02）**：`experiments/TerrainFoundation01/src/generic/gen_terrain_02.js`；提供 `audit()`、`createGridFromProfile`、`profileTerrainFromGridRow`、栅格清洗/查询/重采样与网格构建/校验转发；`.legacy` 与 GEN-TER-01 导出对象同引用（向后兼容）。
 - **原文件保护**：GEN-TER-01 未修改，SHA256 `b1e378d3145a2157db2960bd3eeb266c7dd345b92092db7932c402873402097d`；GEN-ROAD-01/WAT-01/CMP-01/ASM-01/KIN-01 未修改。
-- **回归测试**：`validation/generic_regression.json` **9/9 PASS**（含 3 个 GEN-TER-01 校验反例、融合规则正/负例、剖面↔栅格适配往返与边界采样混叠记录）。
+- **回归测试**：`validation/generic_regression.json` **12/12 PASS**（含 3 个 GEN-TER-01 校验反例、融合规则正/负例、剖面↔栅格适配往返与边界采样混叠记录；独立审核新增 G2-06 非法剖面拒绝、G2-07 目标行 null/NaN/Infinity 拒绝、G2-08 非法行号/网格形状/数据长度拒绝）。
 
 ## 5. 自动化测试结果与证据
 
@@ -70,20 +72,20 @@
 |---|---|---|---|
 | TERR-01 | `tests/test_terrain01.mjs` | `validation/terrain01_tests.json` | **18/18 PASS** |
 | TERR-02 | `tests/test_terrain02.mjs` | `validation/terrain02_tests.json` | **10/10 PASS** |
-| TERR-03 | `tests/test_terrain03.mjs` | `validation/terrain03_tests.json` | **11/11 PASS** |
-| GEN-TER 回归 | `tests/test_generic_regression.mjs` | `validation/generic_regression.json` | **9/9 PASS** |
+| TERR-03 | `tests/test_terrain03.mjs` | `validation/terrain03_tests.json` | **14/14 PASS** |
+| GEN-TER 回归 | `tests/test_generic_regression.mjs` | `validation/generic_regression.json` | **12/12 PASS** |
 | Three.js 浏览器 QA | `tests/test_browser_qa.mjs` | `validation/browser_qa_report.json` | **12/12 PASS**（9 张截图，0 页面异常） |
 | 文档与索引检查 | `tests/test_documents.mjs` | `validation/document_check_report.json` | **10/10 PASS** |
-| **合计** | `tests/run_all.mjs` | `validation/stage26_test_summary.json` | **6/6 套件；70/70 检查 PASS，0 FAIL** |
+| **合计** | `tests/run_all.mjs` | `validation/stage26_test_summary.json` | **6/6 套件；76/76 检查 PASS，0 FAIL** |
 
-每项检查均记录 `id / area / target / method / expected / actual / pass / cannot_prove`；完整清单见 `reports/STAGE26_TEST_REPORT.md`。测试通过只证明教学级公式、数据结构、拓扑与单机表达链一致，不关闭真实数据/测绘/工程/性能缺口。
+每项检查均记录 `id / area / target / method / expected / actual / pass / cannot_prove`；完整清单见 `reports/STAGE26_TEST_REPORT.md`。测试通过只证明教学级公式、数据结构、拓扑与单机表达链一致，不关闭真实数据/测绘/工程/性能缺口。独立审核新增负例已实际执行：TERR-03 `MESH-10`（X/Y 接缝法线篡改）、`MESH-11`（tile Z bounds 非零/负高程/夸张）、`MESH-12`（nodata 邻域与非法参数）；GEN-TER 回归 `G2-06/07/08`（适配器拒绝非法输入）。
 
 ## 6. Blender 资产检查结果
 
-- 文件：`assets/TERRAIN01_stage26_library.blend`（`validation/blender_geometry_report.json`；`.blend` SHA256 `64f722aec5f9f679247526c5a18a876af4d888aa31e932f67741a3c211958286`，报告 16/16 ok）
+- 文件：`assets/TERRAIN01_stage26_library.blend`（`validation/blender_geometry_report.json`；`.blend` SHA256 `e1521ed7e5501c67f3b32e4ff5aa65395757716b4a5fd826325bd76de11b7085`，报告 16/16 ok；独立审核修正后因 tile bounds Z 由占位 0 改为实际 minZ/maxZ，资产与 `.blend` 已重新导出/重建）
 - Blender 版本：4.5.10 LTS（后台 `--factory-startup`）；单位 METRIC、scale_length=1.0、METERS；X 东 / Y 北 / Z 高程（m）；场景自定义属性记录分支/基线/真实性/来源/夸张政策
 - Collection：`TERRAIN_STAGE26_LIBRARY` 下 `TERR01_Teaching_Data`（规则网格 LOD0 + LOD1 + LOD2）、`TERR02_Landforms_9`（9 地貌）、`TERR03_Tiles_2x2`（4 分块）
-- 对象：**16 个全部 ok（16/16）**；顶点 **12416**、三角形 **23168**；每个对象计数、有限坐标、多边形法线有效、零面积面 0、边界与资产元数据一致；保存后 `open_mainfile` 重开验证 `reopen_verified=true`
+- 对象：**16 个全部 ok（16/16）**；顶点 **12416**、三角形 **23168**；每个对象计数、有限坐标、多边形法线有效、零面积面 0、X/Y/Z 三轴边界与资产元数据一致（tile bounds 实际 Z：`T0_0 18.34–295.64`、`T0_1 67.54–292.36`、`T1_0 50.91–348.92`、`T1_1 114.31–378.72` m）；保存后 `open_mainfile` 重开验证 `reopen_verified=true`
 - 已知限制：`karst_peak_forest` 等陡峰处 3 个三角形解析顶点法线均值与面法线点积 ≤0（`winding_negative_total=3`），作为法线不连续限制记录，未伪装为通过；未导入 UV/材质/动画（GAP-186/188）
 
 ## 7. Three.js 运行验证结果
@@ -103,11 +105,11 @@
 
 来自 `validation/mesh_metrics.json`：
 
-- regular step1/2/4：约 2.2 / 0.32 / 0.54 ms，1089/289/81 顶点，2048/512/128 三角形；
-- TIN step1：约 128 ms（1089v/2048t）；TIN step2：约 18.9 ms（289v/512t）；
-- LOD0/1/2 构建：约 1.6 / 0.7 / 0.14 ms；2×2 分块：约 1.6 ms（4×289v/4×512t，4 接缝 max_position_diff=0）；
-- 9 地貌网格构建：约 0.19–2.7 ms/类；估算 regular step1 原始数组内存约 94 KB；
-- `assets/terrain_meshes.json` 1,243,691 字节（约 1.24 MB），SHA256 `d63d20e8bed9c99ea5bb5e039cf81843b2ac28d7b8ff9e8e83dcf45dc5d84ca9`，与 `validation/mesh_metrics.json` 及 `terrain03_tests.json` 记录一致；未测 GPU 上传/显存/流式加载/百万级点云性能。
+- regular step1/2/4：约 3.9 / 1.0 / 0.26 ms，1089/289/81 顶点，2048/512/128 三角形；
+- TIN step1：约 200 ms（1089v/2048t）；TIN step2：约 28.8 ms（289v/512t）；
+- LOD0/1/2 构建：约 1.75 / 0.46 / 0.19 ms；2×2 分块：约 3.0 ms（4×289v/4×512t，4 接缝 max_position_diff=0、max_normal_component_diff=0，法线容差 1e-4）；
+- 9 地貌网格构建：约 0.26–2.0 ms/类；估算 regular step1 原始数组内存约 94 KB；
+- `assets/terrain_meshes.json` 1,243,897 字节（约 1.24 MB），SHA256 `df651134697e1dadd2ccef4c986d67de86ed36e2eb0db799910675bd1f375516`，与 `validation/mesh_metrics.json` 及 `terrain03_tests.json` 记录一致；未测 GPU 上传/显存/流式加载/百万级点云性能。
 
 ## 9. 失败案例和 GAP
 
@@ -119,7 +121,10 @@
 4. `teaching_data.js`/`landforms.js` `require('../../../config/terrain_params.js')` 路径错误（被全局参数掩盖），已修正为 `../../config/...` 并独立 require 验证；
 5. `buildTINMesh` 仅接受 `sampleStep`，传 `step` 会静默按 1 生成，已兼容别名；
 6. 剖面→栅格边界采样混叠（阶跃边界半格中心最大 20 m 偏差），节点重建误差 0；已在 GAP-187 记录；
-7. Blender 分块元数据 Z 为占位 0 与法线点积阈值过严导致初版 5 个对象失败，已按实际语义修正检查并保留 3 个法线异常记录。
+7. Blender 分块元数据 Z 为占位 0 与法线点积阈值过严导致初版 5 个对象失败，已按实际语义修正检查并保留 3 个法线异常记录；独立审核后 tile bounds Z 已改为实际 minZ/maxZ 并按 X/Y/Z 三轴校验，见 §14；
+8. 独立审核发现初版 `tileSeamReport` 未把法线差异纳入 `seamOk`（尽管已计算 `max_normal_component_diff`），修正后加入法线容差 1e-4 与 X/Y 负例（MESH-10）；
+9. 独立审核发现 `profileTerrainFromGridRow` 对目标行 `null` 直接乘 1000 得 0、`createGridFromProfile` 未拒绝校验失败剖面，已加固并补负例（G2-06/07/08）；
+10. 独立审核发现 `buildRegularMesh/buildTINMesh/buildTiles` 入口未完整拦截 nodata 与 Infinity/非法参数，已统一校验并在 `normalAtGrid` 显式拒绝非有限高程（MESH-12）。
 
 ### 9.2 GAP（全部 OPEN，详见 `GAPS/STAGE26_GAPS.md`）
 
@@ -139,13 +144,43 @@ GAP-182 合成数据非真实 DEM/假定垂直基准；GAP-183 投影/基准有�
 ## 12. 后续 Stage 27 建议
 
 1. 公开真实 DEM 接入对比实验：选定至少一个公开数据源（如 SRTM / Copernicus DEM / USGS 3DEP 候选），核验许可、版本、CRS、垂直基准、分辨率，记录校验和并完成真实-教学同区域对比与误差评估（推进 GAP-189/182/183）；
-2. 网格与法线改进：约束 Delaunay（河道/断裂线）、法线平滑或统一间接法线、分块元数据 Z 语义修正、跨块/跨级接缝消除与简化误差度量（推进 GAP-186）；
+2. 网格与法线改进：约束 Delaunay（河道/断裂线）、法线平滑或统一间接法线、跨块/跨级接缝消除与简化误差度量（推进 GAP-186；tile bounds Z 与接缝法线容差已在独立审核修正中补齐）；
 3. 跨模块集成回归：将 GEN-TER-02 栅格/网格接入 GEN-ROAD-01/GEN-WAT-01/GEN-CMP-01，建立小规模综合场景并跑回归（推进 GAP-187、历史 GAP-177/181）；
 4. 再进入地貌演化/侵蚀模板与地表材质课程（TERR 后续模块），保持真实性标签与 GAP 透明。
 
 ## 13. 提交记录与当前状态
 
 - 基线：`03b745f1b84bd53221c5451332bc27abe4ed5219`
-- 实现提交：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression，含实验目录与根索引更新）；`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录；SHA 回填提交为分支最终 HEAD，以交付消息和 `git rev-parse HEAD` 为准
+- 阶段实现提交：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression，含实验目录与根索引更新）
+- SHA 回填提交（原阶段最终 HEAD）：`46f68a6c1bb794daf4a1222e621b33dd1091f498`（docs(terrain): record stage 26 implementation commit SHA）
+- 独立审核修正提交与修正后最终 HEAD：见 §14 与交付消息（`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查；不预先猜测 SHA）
 - 分支推送：`origin learning/terrain-foundation-01`
 - 当前状态：**开发完成，等待独立审核**，不自行宣布正式归档；完成后停止，等待审核意见。
+
+## 14. 独立审核修正（Stage 26 审核修正任务，TASK-01～04）
+
+> 本轮在现有分支 `learning/terrain-foundation-01` 继续提交，未新建仓库/分支，未修改 `main`，未覆盖 Stage 23～25 已有成果；修正提交 SHA 与修正后最终 HEAD 见交付消息与 `git rev-parse HEAD`（SHA 回填提交为修正后最终 HEAD）。
+
+| TASK | 修正内容 | 验证证据 |
+|---|---|---|
+| TASK-01 | `terrain_mesh.js` `tileSeamReport` 新增明确法线容差 `normal_tolerance_component = 1e-4`（单位法线逐分量最大绝对差；同时写 `tolerance_normal_component`、`normal_tolerance_rule`），X/Y 两方向接缝 `seamOk` 同时要求 `mP <= 1e-5` 与 `mN <= 1e-4`，保留原有字段；新增 MESH-10：正例 4 接缝 ok，X 接缝（`T0_1` 左边界法线）与 Y 接缝（`T1_0` 下边界法线）篡改后位置差仍 0 但对应 seam 与全局 `ok=false`、`mN>1e-4` | `validation/terrain03_tests.json` MESH-10 PASS；`mesh_metrics.json` `seam_report.normal_tolerance_component=1e-4` |
+| TASK-02 | `terrain_mesh.js` `buildTiles` 按每块实际顶点 `positions`（含 `heightScale`）计算 `bounds.min[2]=minZ`、`bounds.max[2]=maxZ`；新增 MESH-11：2×2 教学分块 X/Y/Z 三轴与 positions 一致且 Z 非零（18.34–378.72 m），负高程 3×3 网格 minZ<0，heightScale=2/1.5 时 Z 与 positions 一致，validateMesh 与接缝 ok；重新导出资产并重建 Blender 资产，Blender 报告三轴 bounds 全部匹配 | MESH-11 PASS；`blender_geometry_report.json` 16/16 ok、`bounds_match_asset_metadata=true`；`assets/terrain_meshes.json` SHA256 `df651134…`、`.blend` SHA256 `e1521ed7…` |
+| TASK-03 | `gen_terrain_02.js` v1.1.0：`createGridFromProfile` 明确拒绝 legacy 校验失败剖面（抛错含错误码，不返回栅格）；`profileTerrainFromGridRow` 检查 grid 宽高/cell_size_m/data 长度、row 为范围内整数，目标行 `null`/`NaN`/`Infinity` 明确拒绝不转 0；新增 G2-06（非法剖面）、G2-07（目标行缺失/非有限）、G2-08（非法行号/网格形状/数据长度）负例；原 GEN-TER-01 API 与语义不变（`.legacy` 同一引用，原文件 SHA256 `b1e378d3…` 未改） | `validation/generic_regression.json` 12/12 PASS（含 G2-06/07/08 及 G1-01 原文件未改） |
+| TASK-04 | `terrain_mesh.js` 新增统一 `validateGridForMesh` 与参数校验：`buildRegularMesh`/`buildTINMesh`/`buildTiles` 拒绝含 null/NaN/Infinity 高程的未清洗栅格，拒绝非法 step/sampleStep、heightScale（有限 >0）、tilesX/tilesY（正整数且不超过对应轴格数）；`normalAtGrid` 显式拒绝非有限高程；新增 MESH-12 覆盖中心 nodata 邻域（regular/TIN/tiles/normalAtGrid）与 12 项非法参数；正常教学样例结果不变（1089v/2048t、LOD 1089/289/81、分块 4×289v） | `validation/terrain03_tests.json` MESH-12 PASS；MESH-01/02/06/07/11 与 Blender/Three.js 回归保持 PASS |
+
+**修正前后关键指标对照**
+
+| 项 | 修正前 | 修正后 |
+|---|---|---|
+| 接缝法线检查 | `seamOk` 仅判位置差，法线差仅供报告 | `seamOk` 同时判位置 ≤1e-5 m 与法线分量 ≤1e-4；X/Y 法线负例均 fail |
+| tile bounds Z | 占位 `0 / 0` | 各块实际 minZ/maxZ（含 heightScale）：T0_0 18.34–295.64、T0_1 67.54–292.36、T1_0 50.91–348.92、T1_1 114.31–378.72 m；Blender X/Y/Z 全部匹配 |
+| GEN-TER-02 缺失值/非法剖面 | null×1000 得 0；忽略 legacy 校验失败 | 明确抛错拒绝（G2-06/07/08）；合法输入行为不变 |
+| 网格入口非法输入 | 部分入口仅 `z == null`，Infinity/NaN/非法 tiles 数量未统一拦截 | 全部入口明确抛错；正常样例顶点/面数/接缝结果不变 |
+| TERR-03 测试 | 11/11 | 14/14（新增 MESH-10/11/12） |
+| GEN-TER 回归 | 9/9 | 12/12（新增 G2-06/07/08） |
+| 全量测试 | 70/70 | 76/76（6/6 套件） |
+| 资产 SHA256 | `terrain_meshes.json` `d63d20e8…`、`.blend` `64f722ae…` | `terrain_meshes.json` `df651134…`（1,243,897 B）、`.blend` `e1521ed7…` |
+| Blender/Three.js | 16/16；浏览器 12/12 | 16/16（三轴 bounds 校验恢复）；浏览器 12/12；0 页面异常 |
+| GAP | GAP-182～190 全 OPEN；陡峰 3 法线异常保留 | 全部保持 OPEN；3 个陡峰法线异常三角形保留（`winding_negative_total=3`）；未提升真实性等级 |
+
+**本轮未解决问题**：真实 DEM 接入/基准/地理验证仍缺（GAP-182/183/184/189/190 全部 OPEN）；地貌仍为参数化教学形态（GAP-185 OPEN）；自适应四叉树/流式/简化误差界/跨块消除/GPU 位移与陡峰解析法线不连续仍未解决（GAP-186 OPEN，3 个异常三角形保留）；GEN-TER-01 未合并及跨模块（ROAD/WAT/CMP/ASM/KIN）回归未做（GAP-187 OPEN）；Blender 材质/UV/动画与跨 GPU/浏览器验证未做（GAP-188 OPEN）。本阶段仍为 **GEOMETRY_VALIDATED**，**开发完成，等待独立审核**，不自行宣布正式归档。

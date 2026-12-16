@@ -1,16 +1,16 @@
 # Stage 26 自动化测试报告（TERR-01～03）
 
-> 分支：`learning/terrain-foundation-01` · 生成时间：2026-12-16T16:34:01.059Z · Node v22.23.2
+> 分支：`learning/terrain-foundation-01` · 生成时间：2026-12-16T16:50:57.518Z · Node v22.23.2
 > 权威机器可读汇总：`validation/stage26_test_summary.json`；各分项报告见 `validation/*.json`；每条测试的 `cannot_prove` 字段说明“不能证明什么”。
 
-## 总览：**6/6 测试套件通过；70/70 检查项 PASS，失败 0**
+## 总览：**6/6 测试套件通过；76/76 检查项 PASS，失败 0**
 
 | 测试套件 | 脚本 | 报告 | 检查数 | PASS | FAIL | 结果 |
 |---|---|---|---:|---:|---:|---|
 | TERR-01 | `tests/test_terrain01.mjs` | `validation/terrain01_tests.json` | 18 | 18 | 0 | PASS |
 | TERR-02 | `tests/test_terrain02.mjs` | `validation/terrain02_tests.json` | 10 | 10 | 0 | PASS |
-| TERR-03 | `tests/test_terrain03.mjs` | `validation/terrain03_tests.json` | 11 | 11 | 0 | PASS |
-| GEN-TER 回归 | `tests/test_generic_regression.mjs` | `validation/generic_regression.json` | 9 | 9 | 0 | PASS |
+| TERR-03 | `tests/test_terrain03.mjs` | `validation/terrain03_tests.json` | 14 | 14 | 0 | PASS |
+| GEN-TER 回归 | `tests/test_generic_regression.mjs` | `validation/generic_regression.json` | 12 | 12 | 0 | PASS |
 | Three.js 浏览器 QA | `tests/test_browser_qa.mjs` | `validation/browser_qa_report.json` | 12 | 12 | 0 | PASS |
 | 文档与索引检查 | `tests/test_documents.mjs` | `validation/document_check_report.json` | 10 | 10 | 0 | PASS |
 
@@ -65,6 +65,9 @@
 | MESH-05 | 地形网格边界连续性（规则网格边界顶点均在域边界） | PASS | 只能证明数据结构、索引/法线/边界与教学网格算法一致性；不能证明生产级地形引擎性能、真实 DEM 几何精度或工程验算 |
 | MESH-06 | LOD 分级与阈值选择 | PASS | 只能证明数据结构、索引/法线/边界与教学网格算法一致性；不能证明生产级地形引擎性能、真实 DEM 几何精度或工程验算 |
 | MESH-07 | 2×2 分块组织与接缝一致性（负例：移动顶点破坏接缝） | PASS | 只验证 2×2 分块与顶点级接缝；不能证明更大规模流式分块/浮点原点偏移/LOD 跨块裂缝消除 |
+| MESH-10 | 分块接缝法线连续性（正例 + X/Y 方向法线篡改负例） | PASS | 只证明接缝法线按给定分量容差检测；不能证明渲染时跨块光照视觉完全无缝或法线贴图切线一致性 |
+| MESH-11 | 分块 Z 轴包围盒（非零高程/负高程/垂直夸张） | PASS | 只证明分块元数据包围盒与生成的 positions 一致；不证明真实地理范围、跨块 LOD 包围盒层级或 GPU 视锥裁剪性能 |
+| MESH-12 | 网格构建入口输入边界与非法参数负例 | PASS | 只证明入口对教学级非法输入显式拒绝；不能证明生产级流式数据修复/插值策略或实时容错加载 |
 | MESH-08 | Blender 资产转换与几何检查报告 | PASS | Blender 后台验证只证明资产可打开/网格计数与边界一致；不证明材质节点、UV 展开、动画或渲染效果 |
 | MESH-09 | Three.js 运行验证与 Blender/资产一致性 | PASS | Three.js 一致性仅基于单机 headless SwiftShader QA；不证明跨浏览器/GPU 兼容 |
 | PERF-01 | 性能与网格规模指标记录 | PASS | 单机 Node 计时只作同环境回归基线，不代表生产/移动端或真实大数据的绝对性能 |
@@ -83,6 +86,9 @@
 | G2-03 | 高程栅格行 → GEN-TER-01 分段剖面（往返适配） | PASS | 不能替代真实测绘/工程验证 |
 | G2-04 | 扩展网格能力（规则网格 + TIN + 分块 + 法线/索引校验） | PASS | 不能替代真实测绘/工程验证 |
 | G2-05 | 栅格→剖面→节点采样往返与边界采样混叠记录 | PASS | 不能替代真实测绘/工程验证 |
+| G2-06 | 非法 GEN-TER-01 剖面被 createGridFromProfile 明确拒绝（负例） | PASS | 只证明适配器拒绝经 legacy.validateTerrain 判失败的输入；不能证明对任意畸形对象都给出穷尽诊断或替代合法剖面 |
+| G2-07 | profileTerrainFromGridRow 拒绝目标行缺失/非有限高程（负例） | PASS | 只证明目标行非有限数据被显式拒绝；不能证明对缺失区域执行插值/修复后才转换的替代策略 |
+| G2-08 | profileTerrainFromGridRow 拒绝非法行号/网格形状/数据长度（负例） | PASS | 只证明适配器对所列非法输入显式拒绝；不能证明对任意外部 GIS 栅格格式的容错或自动修复能力 |
 
 ### Three.js 浏览器 QA
 

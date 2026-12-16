@@ -81,5 +81,48 @@ R.ok('G2-05', 'GEN-TER-02', '栅格→剖面→节点采样往返与边界采样
   for (let i = 0; i < g.width; i++) { const xc = (i + 0.5) * g.cell_size_m * 1000; const a = G1.terrainHeightAt(back, xc) / 1000; const b = G1.terrainHeightAt(prof, xc) / 1000; maxCellCenterErr = Math.max(maxCellCenterErr, Math.abs(a - b)); }
   return { ok: maxNodeErr <= 0.01, detail: { grid_to_profile_node_error_m: maxNodeErr, original_step_profile_half_cell_sampling_error_m: maxCellCenterErr, limitation: 'createGridFromProfile 在网格节点采样分段常值剖面，阶跃边界落在节点处时半格中心存在 up to 一格高差的采样混叠' } };
 });
+R.ok('G2-06', 'GEN-TER-02', '非法 GEN-TER-01 剖面被 createGridFromProfile 明确拒绝（负例）', '对平坦剖面、少于 3 段剖面、不连续剖面分别调用 createGridFromProfile；先确认 legacy.validateTerrain 返回 ok=false', 'legacy 校验均失败；createGridFromProfile 全部抛错且消息含 invalid GEN-TER-01 profile terrain 与对应错误码，不生成貌似有效栅格', () => {
+  const attempt = fn => { try { const r = fn(); return { threw: false, msg: null, returned: !!r }; } catch (e) { return { threw: true, msg: String(e && e.message || e) }; } };
+  const flat = G1.createTerrain({ thickness_mm: 1000, y_half_mm: 100, profile: [{ x_min_mm: 0, x_max_mm: 10, top_z_mm: 5 }, { x_min_mm: 10, x_max_mm: 20, top_z_mm: 5 }, { x_min_mm: 20, x_max_mm: 30, top_z_mm: 5 }] });
+  const few = G1.createTerrain({ thickness_mm: 1000, y_half_mm: 100, profile: [{ x_min_mm: 0, x_max_mm: 10, top_z_mm: 5 }, { x_min_mm: 10, x_max_mm: 20, top_z_mm: 10 }] });
+  const disc = G1.createTerrain({ thickness_mm: 1000, y_half_mm: 100, profile: [{ x_min_mm: 0, x_max_mm: 10, top_z_mm: 5 }, { x_min_mm: 11, x_max_mm: 20, top_z_mm: 10 }, { x_min_mm: 20, x_max_mm: 30, top_z_mm: 8 }] });
+  const vFlat = G1.validateTerrain(flat), vFew = G1.validateTerrain(few), vDisc = G1.validateTerrain(disc);
+  const rFlat = attempt(() => G2.createGridFromProfile(flat, { rows: 5, width: 6 }));
+  const rFew = attempt(() => G2.createGridFromProfile(few, { rows: 5, width: 6 }));
+  const rDisc = attempt(() => G2.createGridFromProfile(disc, { rows: 5, width: 6 }));
+  const ok = vFlat.ok === false && vFew.ok === false && vDisc.ok === false && rFlat.threw && rFew.threw && rDisc.threw && /invalid GEN-TER-01 profile terrain/.test(rFlat.msg) && /terrain_flat_no_relief/.test(rFlat.msg) && /invalid GEN-TER-01 profile terrain/.test(rFew.msg) && /terrain_patches_too_few/.test(rFew.msg) && /invalid GEN-TER-01 profile terrain/.test(rDisc.msg) && /profile_discontinuity/.test(rDisc.msg) && rFlat.returned !== true && rFew.returned !== true && rDisc.returned !== true;
+  return { ok, detail: { legacy_errors: { flat: vFlat.errors, few: vFew.errors, disc: vDisc.errors }, adapter_errors: { flat: rFlat.msg, few: rFew.msg, disc: rDisc.msg } } };
+}, '只证明适配器拒绝经 legacy.validateTerrain 判失败的输入；不能证明对任意畸形对象都给出穷尽诊断或替代合法剖面');
+R.ok('G2-07', 'GEN-TER-02', 'profileTerrainFromGridRow 拒绝目标行缺失/非有限高程（负例）', '在有效栅格第 4 行第 3 列分别注入 null、NaN、Infinity 后调用 profileTerrainFromGridRow', '三种输入均抛错（消息含 target row 4 invalid elevation column 3 与 not converted to 0），不得静默生成 top_z_mm=0 剖面', () => {
+  const base = G2.createGridFromProfile(prof, { rows: 9, width: 11 });
+  const attempt = fn => { try { const r = fn(); return { threw: false, msg: null, topAt3: r && r.profile && r.profile[3] ? r.profile[3].top_z_mm : null }; } catch (e) { return { threw: true, msg: String(e && e.message || e), topAt3: null }; } };
+  const mk = v => { const g = JSON.parse(JSON.stringify(base)); g.data[4 * g.width + 3] = v; return g; };
+  const rNull = attempt(() => G2.profileTerrainFromGridRow(mk(null), 4));
+  const rNaN = attempt(() => G2.profileTerrainFromGridRow(mk(NaN), 4));
+  const rInf = attempt(() => G2.profileTerrainFromGridRow(mk(Infinity), 4));
+  const bad = r => r.threw && /target row 4 has invalid elevation at column 3/.test(r.msg) && /not converted to 0/.test(r.msg) && r.topAt3 === null;
+  return { ok: bad(rNull) && bad(rNaN) && bad(rInf), detail: { null: rNull, nan: rNaN, inf: rInf } };
+}, '只证明目标行非有限数据被显式拒绝；不能证明对缺失区域执行插值/修复后才转换的替代策略');
+R.ok('G2-08', 'GEN-TER-02', 'profileTerrainFromGridRow 拒绝非法行号/网格形状/数据长度（负例）', '分别传入 row=-1、row=height、row=1.5、row="4"、grid=null、width=1、height=0、cell_size_m=0/NaN、data 长度少/多 1', '所有非法输入均抛错并包含可理解参数原因（row/grid/width/cell_size_m/data length），不返回貌似有效的剖面', () => {
+  const base = G2.createGridFromProfile(prof, { rows: 9, width: 11 });
+  const attempt = fn => { try { fn(); return { threw: false, msg: null }; } catch (e) { return { threw: true, msg: String(e && e.message || e) }; } };
+  const mk = patch => Object.assign({}, base, patch);
+  const cases = {
+    row_neg: attempt(() => G2.profileTerrainFromGridRow(base, -1)),
+    row_high: attempt(() => G2.profileTerrainFromGridRow(base, base.height)),
+    row_float: attempt(() => G2.profileTerrainFromGridRow(base, 1.5)),
+    row_string: attempt(() => G2.profileTerrainFromGridRow(base, '4')),
+    grid_null: attempt(() => G2.profileTerrainFromGridRow(null, 4)),
+    width_1: attempt(() => G2.profileTerrainFromGridRow(mk({ width: 1 }), 4)),
+    height_0: attempt(() => G2.profileTerrainFromGridRow(mk({ height: 0 }), 4)),
+    cell_zero: attempt(() => G2.profileTerrainFromGridRow(mk({ cell_size_m: 0 }), 4)),
+    cell_nan: attempt(() => G2.profileTerrainFromGridRow(mk({ cell_size_m: NaN }), 4)),
+    data_short: attempt(() => G2.profileTerrainFromGridRow(mk({ data: base.data.slice(0, -1) }), 4)),
+    data_long: attempt(() => G2.profileTerrainFromGridRow(mk({ data: base.data.concat([1]) }), 4))
+  };
+  const expects = { row_neg: 'row out of range', row_high: 'row out of range', row_float: 'row must be an integer', row_string: 'row must be an integer', grid_null: 'grid required', width_1: 'width/height', height_0: 'width/height', cell_zero: 'cell_size_m', cell_nan: 'cell_size_m', data_short: 'data length', data_long: 'data length' };
+  const ok = Object.entries(expects).every(([k, kw]) => cases[k].threw && cases[k].msg.includes(kw));
+  return { ok, detail: cases };
+}, '只证明适配器对所列非法输入显式拒绝；不能证明对任意外部 GIS 栅格格式的容错或自动修复能力');
 const summary = R.write('generic_regression.json', { modules: ['GEN-TER-01', 'GEN-TER-02'], gen_ter_01_sha256: origSha, gen_ter_01_modified: false });
 process.exit(summary.ok ? 0 : 1);

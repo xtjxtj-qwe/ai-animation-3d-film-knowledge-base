@@ -3,7 +3,7 @@
 > Stage 26 · 分支 `learning/terrain-foundation-01` · 状态：开发完成，等待独立审核  
 > 完整知识：[../knowledge/TERR-02_地貌分类与参数化模型.md](../knowledge/TERR-02_地貌分类与参数化模型.md)  
 > 对应模块：`src/core/landforms.js`、`config/terrain_params.js`（landforms）、`assets/terrain_meshes.json`、`data/landforms_metrics.json`、`drawings/TERR-02_landform_profiles.svg`  
-> 自动化测试：`tests/test_terrain02.mjs` → `validation/terrain02_tests.json`（9/9 PASS）
+> 自动化测试：`tests/test_terrain02.mjs` → `validation/terrain02_tests.json`（10/10 PASS）
 
 ## 1. 学习目标
 

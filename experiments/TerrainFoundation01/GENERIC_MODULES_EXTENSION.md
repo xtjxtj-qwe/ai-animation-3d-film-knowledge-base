@@ -7,7 +7,7 @@
 
 | 模块 | 现有路径（Stage 25 通用模块） | 现有能力 | 本阶段处理 |
 |---|---|---|---|
-| **GEN-TER-01** 地形生成 | `experiments/BridgeFoundation01/src/core/stage25/generic/terrain.js` | `createTerrain`（分段矩形剖面 `generic-terrain-v1`：`thickness_mm`、`y_half_mm`、`profile[{x_min_mm,x_max_mm,top_z_mm,thickness_mm}]`）、`validateTerrain`、`terrainHeightAt`（分段常值查询）、`terrainZRange`、`buildTerrain`（向场景库输出 terrain_patch 盒体）、`fitStructuresToTerrain`（foundation 嵌入 / deck 悬空规则） | **只读不改**；在 GEN-TER-02 中通过 `.legacy` 原样透传；新增回归测试 `tests/test_generic_regression.mjs`（9/9 PASS） |
+| **GEN-TER-01** 地形生成 | `experiments/BridgeFoundation01/src/core/stage25/generic/terrain.js` | `createTerrain`（分段矩形剖面 `generic-terrain-v1`：`thickness_mm`、`y_half_mm`、`profile[{x_min_mm,x_max_mm,top_z_mm,thickness_mm}]`）、`validateTerrain`、`terrainHeightAt`（分段常值查询）、`terrainZRange`、`buildTerrain`（向场景库输出 terrain_patch 盒体）、`fitStructuresToTerrain`（foundation 嵌入 / deck 悬空规则） | **只读不改**；在 GEN-TER-02 中通过 `.legacy` 原样透传；新增回归测试 `tests/test_generic_regression.mjs`（12/12 PASS） |
 | GEN-ROAD-01 道路生成 | `experiments/BridgeFoundation01/src/core/stage25/generic/` | 桥梁阶段教学道路几何 | 仅接口评估；本阶段地形道路适配不在范围，记录为跨模块集成 GAP-187 |
 | GEN-WAT-01 河流与水域 | 同上 | 桥梁阶段河流/水域段落与水面 | 仅接口评估；地形河网/汇流/水面未实现（GAP-187） |
 | GEN-CMP-01 场景组合 | 同上 | 结构+环境场景组合 | 仅接口评估；未接入 Stage 26 地形网格，GAP-187 |
@@ -51,10 +51,11 @@ G2.buildRegularMesh / G2.buildTINMesh / G2.buildLODMesh / G2.selectLOD / G2.buil
 - 新增适配只增不改：`createGridFromProfile` 在 X 方向采样、Y 方向等值延拓，`crs = LOCAL_PROFILE`，明确 `real_world_accuracy = none`；不冒充真实地理定位。
 - 扩展网格能力对任意 `terrain-grid-v1` 生效（不限于剖面来源）。
 - `buildTINMesh` 保留原 `sampleStep` 选项，同时兼容 `step` 别名（`opts.step` 且未传 `sampleStep` 时生效），默认行为不变。
+- **独立审核修正（v1.1.0，TASK-03）**：`createGridFromProfile` 在 `legacy.validateTerrain()` 返回 `ok=false` 时明确抛错拒绝（消息含 `invalid GEN-TER-01 profile terrain` 与错误码），不再生成貌似有效的栅格；`profileTerrainFromGridRow` 检查 `grid` 宽高（整数 ≥2）、`cell_size_m`（有限 >0）、`data` 长度（`width*height`）、`row`（整数且在 `[0,height-1]`），目标行出现 `null`/`NaN`/`Infinity` 明确抛错拒绝，不静默转成 0；原 GEN-TER-01 API 与语义保持不变（`.legacy` 同一引用，负例见 G2-06/07/08）。
 
 ## 4. 回归测试
 
-`tests/test_generic_regression.mjs` → `validation/generic_regression.json`（9/9 PASS）：
+`tests/test_generic_regression.mjs` → `validation/generic_regression.json`（12/12 PASS）：
 
 | 编号 | 检查组 | 结论 |
 |---|---|---|
@@ -67,6 +68,9 @@ G2.buildRegularMesh / G2.buildTINMesh / G2.buildLODMesh / G2.selectLOD / G2.buil
 | G2-03 | 栅格行→剖面往返 | 11 段连续剖面、校验 ok、中点/节点重建误差 0 mm |
 | G2-04 | 扩展网格能力 | 规则网格与 TIN 99v/160t 有效；2×2 分块接缝 ok |
 | G2-05 | 节点往返与边界采样混叠记录 | grid→profile 节点重建误差 0；原始阶跃剖面半格中心最大偏差 20 m 作为已知限制记录 |
+| G2-06 | 非法 GEN-TER-01 剖面被拒绝（负例） | 平坦/少于 3 段/不连续剖面经 legacy 校验均失败；`createGridFromProfile` 全部抛错且含对应错误码，不返回栅格 |
+| G2-07 | 目标行缺失/非有限高程被拒绝（负例） | 第 4 行第 3 列注入 `null`/`NaN`/`Infinity` 均抛错（含 target row 4 / column 3 / not converted to 0），不会生成 `top_z_mm=0` 剖面 |
+| G2-08 | 非法行号/网格形状/数据长度被拒绝（负例） | `row=-1/height/1.5/"4"`、`grid=null`、`width=1`、`height=0`、`cell_size_m=0/NaN`、`data` 长度少/多 1 全部抛错并含参数原因 |
 
 **测试不能证明**：GEN-TER-01/02 的剖面几何满足桥梁/地质工程要求；不能证明真实地形精度、跨领域（道路/河流/城市）集成兼容、大规模性能或跨 GPU 表现；对应 GAP-187 及历史 GAP-177/181 保持 OPEN。
 

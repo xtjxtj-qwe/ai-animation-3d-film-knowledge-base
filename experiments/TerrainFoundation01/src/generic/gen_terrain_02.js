@@ -28,10 +28,19 @@
     ];
   }
   function createGridFromProfile(profileTerrain, opts) {
+    if (!profileTerrain || typeof profileTerrain !== 'object') throw new Error('createGridFromProfile: GEN-TER-01 profile terrain object required');
     const o = Object.assign({ rows: 9, width: 33 }, opts || {});
-    legacy.validateTerrain(profileTerrain); // 原模块校验保持不变（未通过时调用方仍可处理）
+    if (!Number.isInteger(o.rows) || o.rows < 1) throw new Error('createGridFromProfile: rows must be positive integer');
+    if (!Number.isInteger(o.width) || o.width < 2) throw new Error('createGridFromProfile: width must be integer >= 2');
+    const v = legacy.validateTerrain(profileTerrain);
+    if (!v || v.ok !== true) {
+      const errs = (v && Array.isArray(v.errors) && v.errors.length) ? v.errors.join(', ') : 'unknown validation error';
+      throw new Error('createGridFromProfile: invalid GEN-TER-01 profile terrain rejected (' + errs + ')');
+    }
     const prof = profileTerrain.profile;
+    if (!Array.isArray(prof) || prof.length < 2) throw new Error('createGridFromProfile: profile must contain at least 2 patches after validation');
     const xmin = prof[0].x_min_mm, xmax = prof[prof.length - 1].x_max_mm;
+    if (!Number.isFinite(xmin) || !Number.isFinite(xmax) || !(xmax > xmin)) throw new Error('createGridFromProfile: profile must have finite x extent with xmax > xmin');
     const rows = o.rows, W = o.width, H = rows, cell = (xmax - xmin) / 1000 / (W - 1);
     const data = [];
     for (let j = 0; j < H; j++) for (let i = 0; i < W; i++) {
@@ -50,20 +59,33 @@
     };
   }
   function profileTerrainFromGridRow(grid, row, opts) {
-    if (!grid || !grid.data) throw new Error('grid required');
+    if (!grid || typeof grid !== 'object') throw new Error('profileTerrainFromGridRow: grid required');
+    const W = grid.width, H = grid.height;
+    if (!Number.isInteger(W) || !Number.isInteger(H) || W < 2 || H < 2) throw new Error('profileTerrainFromGridRow: grid width/height must be integers >= 2');
+    if (!Number.isFinite(grid.cell_size_m) || !(grid.cell_size_m > 0)) throw new Error('profileTerrainFromGridRow: grid cell_size_m must be finite > 0');
+    if (!Array.isArray(grid.data) || grid.data.length !== W * H) throw new Error('profileTerrainFromGridRow: grid data length must equal width*height (' + (W * H) + ')');
+    if (!Number.isInteger(row)) throw new Error('profileTerrainFromGridRow: row must be an integer in [0, ' + (H - 1) + '] (got ' + String(row) + ')');
+    if (row < 0 || row >= H) throw new Error('profileTerrainFromGridRow: row out of range [0, ' + (H - 1) + '] (got ' + row + ')');
     const o = Object.assign({ thickness_mm: 10000, name: 'grid-row-profile' }, opts || {});
-    const W = grid.width, c = grid.cell_size_m * 1000;
-    const clearance = (grid.data.filter(v => v != null).length ? Math.max(...grid.data.filter(v => v != null)) : 0) + 100;
+    const c = grid.cell_size_m * 1000;
+    const rowStart = row * W;
+    let maxFinite = -Infinity;
+    for (let i = 0; i < W; i++) {
+      const z = grid.data[rowStart + i];
+      if (typeof z !== 'number' || !Number.isFinite(z)) throw new Error('profileTerrainFromGridRow: target row ' + row + ' has invalid elevation at column ' + i + ' (' + String(z) + '); null/NaN/Infinity is rejected and not converted to 0');
+    }
+    for (let k = 0; k < grid.data.length; k++) { const v = grid.data[k]; if (typeof v === 'number' && Number.isFinite(v) && v > maxFinite) maxFinite = v; }
+    const clearance = (Number.isFinite(maxFinite) ? maxFinite : 0) + 100;
     const thickness = Math.max(o.thickness_mm, clearance);
     const profile = [];
     for (let i = 0; i < W; i++) {
-      const z = grid.data[row * W + i] * 1000;
+      const z = grid.data[rowStart + i] * 1000;
       profile.push({ patch_index: i + 1, x_min_mm: i * c, x_max_mm: (i + 1) * c, top_z_mm: z, thickness_mm: thickness });
     }
-    return legacy.createTerrain({ terrain_id: grid.id + '-ROW' + row, name: o.name, thickness_mm: thickness, y_half_mm: (grid.height - 1) * grid.cell_size_m * 1000 / 2, profile, profile_type: 'piecewise_rect_profile', note: '由 GEN-TER-02 高程栅格行转换（教学适配）' });
+    return legacy.createTerrain({ terrain_id: grid.id + '-ROW' + row, name: o.name, thickness_mm: thickness, y_half_mm: (H - 1) * grid.cell_size_m * 1000 / 2, profile, profile_type: 'piecewise_rect_profile', note: '由 GEN-TER-02 高程栅格行转换（教学适配）' });
   }
   const api = {
-    id: 'GEN-TER-02', name: 'Heightfield & Terrain Mesh Extension', version: '1.0.0', backward_compatible_with: 'GEN-TER-01',
+    id: 'GEN-TER-02', name: 'Heightfield & Terrain Mesh Extension', version: '1.1.0', backward_compatible_with: 'GEN-TER-01',
     legacy, audit, createGridFromProfile, profileTerrainFromGridRow,
     cleanGrid: (...a) => gridApi.cleanGrid(...a), elevationAt: (...a) => gridApi.elevationAt(...a), resampleGrid: (...a) => gridApi.resampleGrid(...a), stats: (...a) => gridApi.stats(...a),
     buildRegularMesh: (...a) => meshApi.buildRegularMesh(...a), buildTINMesh: (...a) => meshApi.buildTINMesh(...a), buildLODMesh: (...a) => meshApi.buildLODMesh(...a), selectLOD: (...a) => meshApi.selectLOD(...a), buildTiles: (...a) => meshApi.buildTiles(...a), tileSeamReport: (...a) => meshApi.tileSeamReport(...a), validateMesh: (...a) => meshApi.validateMesh(...a)

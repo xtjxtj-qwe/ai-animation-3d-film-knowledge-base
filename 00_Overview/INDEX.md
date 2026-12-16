@@ -2739,7 +2739,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **地貌模型**：9 类（山地、丘陵、平原、高原、盆地、河谷、峡谷、喀斯特峰林、冰川谷），确定性参数函数 + 特征规则 9/9 PASS；非成因/演化模拟。
 - **网格与资产**：规则网格 1089v/2048t、TIN 1089v/2048t、LOD0/1/2=1089/289/81 顶点、2×2 分块 4 块接缝零差；`assets/terrain_meshes.json` 约 1.24 MB；`assets/TERRAIN01_stage26_library.blend` 16 对象/12416 顶点/23168 三角形（4 collection，重开验证通过；陡峰 3 个解析法线不连续三角形已记录为限制）。
 - **Three.js**：`src/scenes/terrain.html` + `terrain_scene.js`（`window.TERRAIN26`）；headless Chrome QA 12/12 PASS + 9 张截图 + 0 页面异常。
-- **测试**：TERR-01 18/18、TERR-02 9/9、TERR-03 11/11、GEN-TER 回归 9/9、浏览器 QA 12/12、文档检查 10/10；详见 `validation/stage26_test_summary.json`。每条检查含 `cannot_prove` 边界说明。
+- **测试**：TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 回归 12/12、浏览器 QA 12/12、文档检查 10/10；详见 `validation/stage26_test_summary.json`。每条检查含 `cannot_prove` 边界说明。
 
 ### 46.3 GAP、真实性与后续
 

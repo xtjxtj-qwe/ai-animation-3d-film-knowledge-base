@@ -1,9 +1,9 @@
 {
   "schema": "terrain-stage26-test-v1",
   "test_suite": "TERR-03 terrain mesh, topology, LOD & tiles",
-  "generated_at": "2026-12-16T16:33:52.248Z",
-  "total": 11,
-  "passed": 11,
+  "generated_at": "2026-12-16T16:50:47.686Z",
+  "total": 14,
+  "passed": 14,
   "failed": 0,
   "ok": true,
   "course": "TERR-03",
@@ -80,7 +80,7 @@
             "t": 2048,
             "boundary_edges": 128,
             "area_m2": 1068787.7717270402,
-            "build_ms": 134.9591
+            "build_ms": 166.488
           },
           "tin2": {
             "v": 289,
@@ -240,6 +240,174 @@
       "cannot_prove": "只验证 2×2 分块与顶点级接缝；不能证明更大规模流式分块/浮点原点偏移/LOD 跨块裂缝消除"
     },
     {
+      "id": "MESH-10",
+      "area": "TERR-03",
+      "target": "分块接缝法线连续性（正例 + X/Y 方向法线篡改负例）",
+      "method": "tileSeamReport 检查 tolerance 与 normal_tolerance_component；分别篡改 T0_1 左边界(X 接缝)、T1_0 下边界(Y 接缝)的顶点法线后复查",
+      "expected": "正例 4 接缝 ok、max_normal_component_diff=0；X/Y 负例位置差仍为 0 但对应接缝 ok=false 且 seam.ok=false、mN>normal_tolerance_component",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "normal_tolerance_component": 0.0001,
+          "positive": {
+            "ok": true,
+            "max_pos": 0,
+            "max_nrm": 0
+          },
+          "x_negative": {
+            "ok": false,
+            "seam_ok": false,
+            "max_pos": 0,
+            "max_nrm": 0.844529
+          },
+          "y_negative": {
+            "ok": false,
+            "seam_ok": false,
+            "max_pos": 0,
+            "max_nrm": 0.919249
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明接缝法线按给定分量容差检测；不能证明渲染时跨块光照视觉完全无缝或法线贴图切线一致性"
+    },
+    {
+      "id": "MESH-11",
+      "area": "TERR-03",
+      "target": "分块 Z 轴包围盒（非零高程/负高程/垂直夸张）",
+      "method": "检查 2×2 分块每个 tile metadata.bounds 的 X/Y/Z 与 positions 实际极值；另建含负高程 3×3 教学网格并测试 heightScale=1.5",
+      "expected": "所有 tile bounds 三轴与实际顶点极值一致（1e-4 内）；base 分块 Z 非零；负高程网格至少一块 minZ<0；heightScale=2/1.5 时 Z 范围随缩放且与 positions 一致；validateMesh 与接缝 ok",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "base_tile_z": [
+            [
+              "T0_0",
+              18.34,
+              295.64
+            ],
+            [
+              "T0_1",
+              67.54,
+              292.36
+            ],
+            [
+              "T1_0",
+              50.91,
+              348.92
+            ],
+            [
+              "T1_1",
+              114.31,
+              378.72
+            ]
+          ],
+          "exag_z": [
+            [
+              "T0_0",
+              36.68,
+              591.28
+            ],
+            [
+              "T0_1",
+              135.08,
+              584.72
+            ],
+            [
+              "T1_0",
+              101.82,
+              697.84
+            ],
+            [
+              "T1_1",
+              228.62,
+              757.44
+            ]
+          ],
+          "negative_z": [
+            [
+              "T0_0",
+              -75,
+              -7.5
+            ],
+            [
+              "T0_1",
+              -30,
+              7.5
+            ],
+            [
+              "T1_0",
+              -45,
+              0
+            ],
+            [
+              "T1_1",
+              -7.5,
+              45
+            ]
+          ],
+          "negative_grid_bounds_match": true,
+          "negative_seam_ok": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明分块元数据包围盒与生成的 positions 一致；不证明真实地理范围、跨块 LOD 包围盒层级或 GPU 视锥裁剪性能"
+    },
+    {
+      "id": "MESH-12",
+      "area": "TERR-03",
+      "target": "网格构建入口输入边界与非法参数负例",
+      "method": "construct 负例：中心 nodata 网格（null/NaN/Infinity）调用 buildRegularMesh/buildTINMesh/buildTiles/normalAtGrid；非法 step、heightScale、tilesX/tilesY 各入口",
+      "expected": "所有 Nodata 入口抛错误且不把 null/NaN 当 0；非法 step/heightScale/tilesX/tilesY 抛明确错误（消息含对应参数名）；清洁网格构建不受影响",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "data_checks": {
+            "regular_null": {
+              "threw": true,
+              "msg": "buildRegularMesh: grid requires cleaned finite elevation data (invalid value null at i=16,j=16)"
+            },
+            "regular_nan": {
+              "threw": true,
+              "msg": "buildRegularMesh: grid requires cleaned finite elevation data (invalid value NaN at i=16,j=16)"
+            },
+            "regular_inf": {
+              "threw": true,
+              "msg": "buildRegularMesh: grid requires cleaned finite elevation data (invalid value Infinity at i=16,j=16)"
+            },
+            "tin_null": {
+              "threw": true,
+              "msg": "buildTINMesh: grid requires cleaned finite elevation data (invalid value null at i=16,j=16)"
+            },
+            "tiles_nan": {
+              "threw": true,
+              "msg": "buildTiles: grid requires cleaned finite elevation data (invalid value NaN at i=16,j=16)"
+            },
+            "normal_neighbor_null": {
+              "threw": true,
+              "msg": "normalAtGrid requires cleaned finite elevation data (null/NaN/Infinity is not treated as 0)"
+            }
+          },
+          "param_checks": {
+            "regular_step_0": "buildRegularMesh: step must be positive integer",
+            "regular_step_float": "buildRegularMesh: step must be positive integer",
+            "tin_step_0": "buildTINMesh: sampleStep/step must be positive integer",
+            "regular_scale_0": "buildRegularMesh: heightScale must be finite > 0",
+            "regular_scale_nan": "buildRegularMesh: heightScale must be finite > 0",
+            "regular_scale_inf": "buildRegularMesh: heightScale must be finite > 0",
+            "tin_scale_neg": "buildTINMesh: heightScale must be finite > 0",
+            "tiles_step_float": "buildTiles: step must be positive integer",
+            "tiles_scale_inf": "buildTiles: heightScale must be finite > 0",
+            "tiles_x_zero": "buildTiles: tilesX must be positive integer",
+            "tiles_x_too_many": "buildTiles: tilesX must be <= 32 (grid cells along this axis)",
+            "tiles_y_float": "buildTiles: tilesY must be positive integer"
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明入口对教学级非法输入显式拒绝；不能证明生产级流式数据修复/插值策略或实时容错加载"
+    },
+    {
       "id": "MESH-08",
       "area": "TERR-03",
       "target": "Blender 资产转换与几何检查报告",
@@ -250,7 +418,7 @@
         "detail": {
           "blender_version": "4.5.10 LTS",
           "blend_bytes": 2015392,
-          "blend_sha256": "64f722aec5f9f679247526c5a18a876af4d888aa31e932f67741a3c211958286",
+          "blend_sha256": "e1521ed7e5501c67f3b32e4ff5aa65395757716b4a5fd826325bd76de11b7085",
           "objects": 16,
           "vertices": 12416,
           "triangles": 23168,
@@ -342,81 +510,81 @@
         "ok": true,
         "detail": {
           "timings_ms": {
-            "regular_step1_ms": 2.175,
-            "regular_step2_ms": 0.32,
-            "regular_step4_ms": 0.538,
-            "tin_step1_ms": 127.966,
-            "tin_step2_ms": 18.918,
-            "lod0_ms": 1.606,
-            "lod1_ms": 0.705,
-            "lod2_ms": 0.14,
-            "tiles_2x2_ms": 1.605,
-            "landform_mountain_mesh_ms": 2.716,
-            "landform_hills_mesh_ms": 1.183,
-            "landform_plain_mesh_ms": 1.566,
-            "landform_plateau_mesh_ms": 1.18,
-            "landform_basin_mesh_ms": 1.524,
-            "landform_river_valley_mesh_ms": 0.764,
-            "landform_canyon_mesh_ms": 0.207,
-            "landform_karst_peak_forest_mesh_ms": 0.189,
-            "landform_glacier_valley_mesh_ms": 0.321
+            "regular_step1_ms": 3.89,
+            "regular_step2_ms": 1.039,
+            "regular_step4_ms": 0.26,
+            "tin_step1_ms": 200.417,
+            "tin_step2_ms": 28.836,
+            "lod0_ms": 1.746,
+            "lod1_ms": 0.456,
+            "lod2_ms": 0.194,
+            "tiles_2x2_ms": 3.002,
+            "landform_mountain_mesh_ms": 2.008,
+            "landform_hills_mesh_ms": 1.953,
+            "landform_plain_mesh_ms": 1.977,
+            "landform_plateau_mesh_ms": 1.412,
+            "landform_basin_mesh_ms": 1.116,
+            "landform_river_valley_mesh_ms": 0.421,
+            "landform_canyon_mesh_ms": 0.801,
+            "landform_karst_peak_forest_mesh_ms": 0.259,
+            "landform_glacier_valley_mesh_ms": 0.716
           },
-          "asset_bytes": 1243691,
-          "asset_sha256": "d63d20e8bed9c99ea5bb5e039cf81843b2ac28d7b8ff9e8e83dcf45dc5d84ca9",
+          "asset_bytes": 1243897,
+          "asset_sha256": "df651134697e1dadd2ccef4c986d67de86ed36e2eb0db799910675bd1f375516",
           "landform_meshes": [
             {
               "id": "mountain",
               "v": 1089,
               "t": 2048,
-              "build_ms": 2.6575000000000273
+              "build_ms": 1.8423999999999978
             },
             {
               "id": "hills",
               "v": 1089,
               "t": 2048,
-              "build_ms": 1.1696999999999775
+              "build_ms": 1.8701000000000363
             },
             {
               "id": "plain",
               "v": 1089,
               "t": 2048,
-              "build_ms": 1.5428999999999746
+              "build_ms": 1.8783999999999992
             },
             {
               "id": "plateau",
               "v": 1089,
               "t": 2048,
-              "build_ms": 1.157199999999989
+              "build_ms": 1.3181000000000154
             },
             {
               "id": "basin",
               "v": 1089,
               "t": 2048,
-              "build_ms": 1.4968000000000075
+              "build_ms": 1.0408000000001039
             },
             {
               "id": "river_valley",
               "v": 1089,
               "t": 2048,
-              "build_ms": 0.7535000000000309
+              "build_ms": 0.3420000000000982
             },
             {
               "id": "canyon",
               "v": 1089,
               "t": 2048,
-              "build_ms": 0.19990000000001373
+              "build_ms": 0.6064999999999827
             },
             {
               "id": "karst_peak_forest",
               "v": 1089,
               "t": 2048,
-              "build_ms": 0.18189999999998463
+              "build_ms": 0.21539999999993142
             },
             {
               "id": "glacier_valley",
               "v": 1089,
               "t": 2048,
-              "build_ms": 0.31119999999998527
+              "build_ms": 0.3530999999999267
             }
           ],
           "tin_vs_regular": {
@@ -444,7 +612,7 @@
       "actual": {
         "ok": true,
         "detail": {
-          "asset_bytes": 1243691,
+          "asset_bytes": 1243897,
           "teaching_lods": [
             [
               0,

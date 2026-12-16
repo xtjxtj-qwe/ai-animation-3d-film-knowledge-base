@@ -32,7 +32,7 @@ TERR-01（坐标/高程/栅格/分析）
 
 | 模块 | 位置 | 本阶段状态 |
 |---|---|---|
-| GEN-TER-01 地形生成（分段剖面） | `experiments/BridgeFoundation01/src/core/stage25/generic/terrain.js` | **原文件未修改**；补充回归测试 9/9 PASS |
+| GEN-TER-01 地形生成（分段剖面） | `experiments/BridgeFoundation01/src/core/stage25/generic/terrain.js` | **原文件未修改**；补充回归测试 12/12 PASS |
 | GEN-TER-02 高程栅格与地形网格扩展 | `experiments/TerrainFoundation01/src/generic/gen_terrain_02.js` | 新增扩展；`legacy` 透传 GEN-TER-01；向后兼容回归通过 |
 | GEN-ROAD-01 / GEN-WAT-01 / GEN-CMP-01 / GEN-ASM-01 / GEN-KIN-01 | `experiments/BridgeFoundation01/src/core/stage25/generic/*.js` | 仅评估接口与边界，本阶段不修改、不重复建设 |
 

@@ -61,8 +61,10 @@
 
 - 网格外边界：顶点数 128、边界边 128（规则网格与 TIN 一致）；
 - 分块接缝：2×2 分块在 X 向/ Y 向相邻块共享整条边上的顶点（17 顶点/条），逐点检查位置差与法线各分量差；
+- 容差：位置 `tolerance_m = 1e-5` m；法线 `normal_tolerance_component = 1e-4`（单位法线逐分量最大绝对差；`normal_tolerance_rule` 写入报告）；X/Y 两方向接缝均要求位置与法线同时满足容差，任一超差即 `ok=false`；
 - 当前结果：4 条接缝全部匹配，`max_position_diff_m = 0`、`max_normal_component_diff = 0`；
-- 负例：把 `T1_0` 接缝顶点 Z 抬高 5 m 后，`tileSeamReport` 判定 `ok=false`（验证检查器真实有效）。
+- 负例：① 把 `T1_0` 接缝顶点 Z 抬高 5 m 后，`tileSeamReport` 判定 `ok=false`；② 仅篡改 `T0_1` 左边界（X 接缝）顶点法线或 `T1_0` 下边界（Y 接缝）顶点法线，位置差保持 0，但对应接缝 `ok=false` 且 `seam.ok=false`、`max_normal_component_diff > 1e-4`（MESH-10）；
+- 分块 `metadata.bounds` 的 X/Y/Z 三轴均按该块实际 `positions` 极值计算，Z 考虑 `heightScale`；非零高程、负高程与垂直夸张场景均校验与 positions 一致（MESH-11）。
 
 ## 4. LOD 基础与分块组织
 
@@ -115,7 +117,7 @@ terrain_params.js + teaching_data.js
 - 单位：`METRIC`、`scale_length=1.0`、`length_unit=METERS`；坐标 X 东 / Y 北 / Z 高程（m）；场景自定义属性记录分支、基线、真实性、数据来源与垂直夸张政策；
 - 4 个 collection：`TERRAIN_STAGE26_LIBRARY`、`TERR01_Teaching_Data`（规则网格 + LOD1 + LOD2）、`TERR02_Landforms_9`（9 地貌）、`TERR03_Tiles_2x2`（4 块）；
 - 共 **16 个对象 / 12416 顶点 / 23168 三角形**（1×1089 + 289 + 81 + 4×289 + 9×1089 顶点；1×2048 + 512 + 128 + 4×512 + 9×2048 三角形）；
-- 所有对象计数/位置/面法线有效/零退化面/边界与资产元数据一致（tile 元数据 Z 为占位 0 时只比较 XY，Z 范围另记）；`reopen_verified = true`（保存后 `open_mainfile` 重开，对象与集合一致）；
+- 所有对象计数/位置/面法线有效/零退化面/边界与资产元数据一致（X/Y/Z 三轴 bounds 均与资产元数据一致，tile 的 Z 已按实际顶点高程与 heightScale 计算）；`reopen_verified = true`（保存后 `open_mainfile` 重开，对象与集合一致）；
 - 已知限制：陡峰 3 个三角形法线方向不连续（见 §3.1）；无 UV 展开（有 uvs 属性但未保存到 Blender UV layer）、无材质节点导入、无动画。
 
 ### 6.3 Three.js 场景
@@ -169,16 +171,19 @@ terrain_params.js + teaching_data.js
 
 1. **TIN 选项名不一致**：初版 `buildTINMesh` 只接受 `sampleStep`，外部按规则网格习惯传 `step` 时会静默按 step=1 生成 1089v（测试捕获），已兼容 `step` 别名（默认仍 `sampleStep=1`）。
 2. **直角陡峰法线不连续**：解析梯度法线在尖锐孤峰处与面法线方向不一致（karst 3/2048 三角形点积≤0）；若用于高光/法线贴图需平滑或重算法线。
-3. **分块元数据 Z 为占位 0**：Blender 校验最初误把 `bounds min/max` 的 Z=0 当作真实边界导致 4 块失败；修正为 tile 元数据仅比较 XY，Z 由顶点实际范围单独记录（这也提示导出元数据需要明确 z 占位语义）。
+3. **分块元数据 Z 为占位 0（独立审核后已修复）**：初版 tile 元数据 bounds 的 Z 为占位 0，Blender 校验曾只比较 XY；独立审核修正 TASK-02 后按每块实际顶点高程（含 heightScale）计算 minZ/maxZ，Blender 恢复三轴比较并与 positions 一致；MESH-11 覆盖非零/负高程/垂直夸张。历史记录保留，相关缺口仍未关闭部分见 GAP-186。
 4. **法线检测阈值过严**：最初要求所有三角形面法线与顶点法线点积>0，导致 karst 对象失败；最终按“有效法线 + 面积非零 + ≥99% 绕序一致”且把 3 个异常三角形如实记录为限制，而不是修改资产伪装通过。
 5. **剖面转换采样混叠**：GEN-TER-02 剖面→栅格在节点采样阶跃剖面，半格中心存在一格高差混叠；grid→profile 节点误差为 0，已在回归测试中记录。
 6. **浏览器页面等待条件**：复用的 Stage 25 harness `waitReady` 只检查 `window.BRIDGE`，本阶段页面用 `window.TERRAIN26.ready`，QA 脚本改为轮询本阶段 API。
 7. **Blender 法线/材质仅为几何检查**：未验证 UV 贴图、PBR 材质、动画关键帧、渲染输出。
 8. **单机性能不可外推**：TIN 构建耗时约 150 ms 仅针对 1089 点，不能代表百万级点云的浏览器/GPU 表现。
+9. **接缝法线漏检（独立审核后已修复）**：初版 `tileSeamReport` 虽计算 `max_normal_component_diff`，但 `seamOk` 只判位置差；修正后定义法线分量容差 `1e-4`，X/Y 接缝同时检查位置与法线，MESH-10 的 X/Y 法线篡改负例均检出 `ok=false`。
+10. **GEN-TER-02 适配器缺失值转 0（独立审核后已修复）**：初版 `profileTerrainFromGridRow` 对目标行 `null` 直接 `*1000` 得 0，且 `createGridFromProfile` 忽略 profile 校验失败；修正后显式拒绝非法剖面、非法行号/网格形状/数据长度与目标行 `null`/`NaN`/`Infinity`，G2-06/07/08 覆盖。
+11. **网格入口未拦截 nodata/非法参数（独立审核后已修复）**：`buildRegularMesh`/`buildTINMesh`/`buildTiles`/`normalAtGrid` 明确拒绝 `null`/`NaN`/`Infinity` 高程与非法 step、heightScale、tilesX/tilesY，MESH-12 覆盖。
 
 ## 10. 测试报告与边界
 
-`validation/terrain03_tests.json`（11/11 PASS）：
+`validation/terrain03_tests.json`（14/14 PASS）：
 
 - MESH-01 规则网格密度与质量（1089/289/81 顶点；边界 128；无越界/退化/重复）；
 - MESH-02 TIN 有效性（1089v/2048t，step2 289v/512t）；
@@ -187,6 +192,9 @@ terrain_params.js + teaching_data.js
 - MESH-05 边界顶点数（128）；
 - MESH-06 LOD 选择阈值与三档网格；
 - MESH-07 分块 4 块、接缝 0 差、扰动负例；
+- MESH-10 接缝法线容差（1e-4）与 X/Y 方向法线篡改负例（位置差为 0 仍判 fail）；
+- MESH-11 分块 Z 轴包围盒（非零高程、负高程 3×3 网格、heightScale=2/1.5 与 positions 三轴一致）；
+- MESH-12 网格入口边界与非法参数负例（nodata 邻域、null/NaN/Infinity、非法 step/heightScale/tilesX/tilesY）；
 - MESH-08 Blender 报告（16 对象、12416v/23168t、reopen、3 个法线异常记录）；
 - MESH-09 Three.js QA 与 Blender/资产一致性；
 - PERF-01 性能指标与资产 SHA；

@@ -7,7 +7,33 @@
   const isNode = typeof module !== 'undefined' && module.exports;
   const r4 = v => Math.round(v * 1e4) / 1e4;
   const r6 = v => Math.round(v * 1e6) / 1e6;
+  const SEAM_POS_TOL_M = 1e-5;
+  const SEAM_NORMAL_TOL_COMPONENT = 1e-4;
   function nowMs() { return (typeof performance !== 'undefined' && performance.now) ? performance.now() : Date.now(); }
+  function isFiniteElevation(v) { return typeof v === 'number' && Number.isFinite(v); }
+  function validateGridForMesh(g, where) {
+    if (!g || typeof g !== 'object') throw new Error(where + ': grid object required');
+    const W = g.width, H = g.height;
+    if (!Number.isInteger(W) || !Number.isInteger(H) || W < 2 || H < 2) throw new Error(where + ': grid width/height must be integers >= 2');
+    if (!Number.isFinite(g.cell_size_m) || !(g.cell_size_m > 0)) throw new Error(where + ': cell_size_m must be finite > 0');
+    if (!Array.isArray(g.data) || g.data.length !== W * H) throw new Error(where + ': grid data length must equal width*height (' + (W * H) + ')');
+    for (let k = 0; k < g.data.length; k++) {
+      if (!isFiniteElevation(g.data[k])) {
+        const j = Math.floor(k / W), i = k % W;
+        throw new Error(where + ': grid requires cleaned finite elevation data (invalid value ' + String(g.data[k]) + ' at i=' + i + ',j=' + j + ')');
+      }
+    }
+  }
+  function validateStep(step, name, where) {
+    if (!Number.isInteger(step) || step < 1) throw new Error(where + ': ' + name + ' must be positive integer');
+  }
+  function validateHeightScale(heightScale, where) {
+    if (typeof heightScale !== 'number' || !Number.isFinite(heightScale) || !(heightScale > 0)) throw new Error(where + ': heightScale must be finite > 0');
+  }
+  function validateTileCount(n, name, dim, where) {
+    if (!Number.isInteger(n) || n < 1) throw new Error(where + ': ' + name + ' must be positive integer');
+    if (n > dim - 1) throw new Error(where + ': ' + name + ' must be <= ' + (dim - 1) + ' (grid cells along this axis)');
+  }
 
   function indexList(start, end, step) {
     const out = [];
@@ -19,8 +45,10 @@
     const W = g.width, H = g.height, c = g.cell_size_m;
     const ip = Math.min(W - 1, i + step), im = Math.max(0, i - step), jp = Math.min(H - 1, j + step), jm = Math.max(0, j - step);
     const dxCells = (ip - im); const dyCells = (jp - jm);
-    const dzdx = dxCells ? (g.data[j * W + ip] - g.data[j * W + im]) / (dxCells * c) : 0;
-    const dzdy = dyCells ? (g.data[jp * W + i] - g.data[jm * W + i]) / (dyCells * c) : 0;
+    const zxp = g.data[j * W + ip], zxm = g.data[j * W + im], zyp = g.data[jp * W + i], zym = g.data[jm * W + i];
+    if (![zxp, zxm, zyp, zym].every(isFiniteElevation)) throw new Error('normalAtGrid requires cleaned finite elevation data (null/NaN/Infinity is not treated as 0)');
+    const dzdx = dxCells ? (zxp - zxm) / (dxCells * c) : 0;
+    const dzdy = dyCells ? (zyp - zym) / (dyCells * c) : 0;
     const nx = -dzdx * heightScale, ny = -dzdy * heightScale, nz = 1;
     const len = Math.hypot(nx, ny, nz);
     return [r6(nx / len), r6(ny / len), r6(nz / len)];
@@ -53,8 +81,9 @@
   function N_INDEX(g, axis) { return axis === 'x' ? g.width - 1 : g.height - 1; }
   function buildRegularMesh(g, opts) {
     const o = Object.assign({ step: 1, heightScale: 1 }, opts || {});
-    if (!Number.isInteger(o.step) || o.step < 1) throw new Error('step must be positive integer');
-    if (!(o.heightScale > 0)) throw new Error('heightScale must be > 0');
+    validateGridForMesh(g, 'buildRegularMesh');
+    validateStep(o.step, 'step', 'buildRegularMesh');
+    validateHeightScale(o.heightScale, 'buildRegularMesh');
     const t0 = nowMs();
     const iIdx = indexList(0, g.width - 1, o.step), jIdx = indexList(0, g.height - 1, o.step);
     const mesh = makeMeshFromIndices(g, iIdx, jIdx, o.step, o.heightScale, 'regular_grid');
@@ -115,7 +144,9 @@
   function buildTINMesh(g, opts) {
     const o = Object.assign({ sampleStep: 1, heightScale: 1 }, opts || {});
     if (opts && opts.step != null && opts.sampleStep == null) o.sampleStep = opts.step;
-    if (!Number.isInteger(o.sampleStep) || o.sampleStep < 1) throw new Error('sampleStep must be positive integer');
+    validateGridForMesh(g, 'buildTINMesh');
+    validateStep(o.sampleStep, 'sampleStep/step', 'buildTINMesh');
+    validateHeightScale(o.heightScale, 'buildTINMesh');
     const t0 = nowMs();
     const W = g.width, H = g.height, c = g.cell_size_m;
     const iIdx = indexList(0, W - 1, o.sampleStep), jIdx = indexList(0, H - 1, o.sampleStep);
@@ -158,6 +189,11 @@
   }
   function buildTiles(g, opts) {
     const o = Object.assign({ tilesX: 2, tilesY: 2, step: 1, heightScale: 1 }, opts || {});
+    validateGridForMesh(g, 'buildTiles');
+    validateStep(o.step, 'step', 'buildTiles');
+    validateHeightScale(o.heightScale, 'buildTiles');
+    validateTileCount(o.tilesX, 'tilesX', g.width, 'buildTiles');
+    validateTileCount(o.tilesY, 'tilesY', g.height, 'buildTiles');
     const t0 = nowMs(); const W = g.width, H = g.height, c = g.cell_size_m;
     const tiles = [];
     const colBound = []; for (let tx = 0; tx <= o.tilesX; tx++) colBound.push(Math.round((W - 1) * tx / o.tilesX));
@@ -167,10 +203,13 @@
       const iIdx = indexList(colBound[tx], colBound[tx + 1], o.step);
       const jIdx = indexList(rowBound[ty], rowBound[ty + 1], o.step);
       const nx = iIdx.length, ny = jIdx.length; const positions = [], normals = [], uvs = [], indices = [];
+      let minZ = Infinity, maxZ = -Infinity;
       for (let b = 0; b < ny; b++) for (let a = 0; a < nx; a++) {
         const i = iIdx[a], j = jIdx[b]; const z = g.data[j * W + i];
-        if (z == null) throw new Error('tiles require cleaned grid');
-        positions.push(r4(i * c), r4(j * c), r4(z * o.heightScale));
+        if (!isFiniteElevation(z)) throw new Error('tiles require cleaned finite grid');
+        const pz = r4(z * o.heightScale);
+        positions.push(r4(i * c), r4(j * c), pz);
+        if (pz < minZ) minZ = pz; if (pz > maxZ) maxZ = pz;
         const n = normalAtGrid(g, i, j, o.step, o.heightScale); normals.push(n[0], n[1], n[2]);
         uvs.push(r6(i * c / maxX), r6(j * c / maxY));
       }
@@ -181,13 +220,13 @@
       tiles.push({
         schema: 'terrain-mesh-v1', kind: 'tile', tile_id: `T${ty}_${tx}`, tile_col: tx, tile_row: ty, grid_id: g.id,
         positions, normals, uvs, indices,
-        metadata: { step: o.step, height_scale: o.heightScale, nx, ny, vertex_count: positions.length / 3, triangle_count: indices.length / 3, cell_size_m: o.step * c, bounds: { min: [iIdx[0] * c, jIdx[0] * c, 0], max: [iIdx[nx - 1] * c, jIdx[ny - 1] * c, 0] } }
+        metadata: { step: o.step, height_scale: o.heightScale, nx, ny, vertex_count: positions.length / 3, triangle_count: indices.length / 3, cell_size_m: o.step * c, bounds: { min: [r4(iIdx[0] * c), r4(jIdx[0] * c), r4(minZ)], max: [r4(iIdx[nx - 1] * c), r4(jIdx[ny - 1] * c), r4(maxZ)] } }
       });
     }
     return { schema: 'terrain-tileset-v1', grid_id: g.id, tiles_x: o.tilesX, tiles_y: o.tilesY, step: o.step, tiles, build_ms: nowMs() - t0 };
   }
   function tileSeamReport(tileset) {
-    const tol = 1e-5; const seams = []; let maxPos = 0, maxNrm = 0, ok = true;
+    const tol = SEAM_POS_TOL_M, nrmTol = SEAM_NORMAL_TOL_COMPONENT; const seams = []; let maxPos = 0, maxNrm = 0, ok = true;
     const getVerts = t => { const out = []; for (let k = 0; k < t.positions.length; k += 3) out.push({ x: t.positions[k], y: t.positions[k + 1], p: [t.positions[k], t.positions[k + 1], t.positions[k + 2]], n: [t.normals[k], t.normals[k + 1], t.normals[k + 2]] }); return out; };
     const byId = {}; for (const t of tileset.tiles) byId[t.tile_id] = t;
     for (let ty = 0; ty < tileset.tiles_y; ty++) for (let tx = 0; tx < tileset.tiles_x - 1; tx++) {
@@ -201,7 +240,7 @@
         for (const vb of bSeam) { const d = Math.abs(va.y - vb.y); if (d < bd) { bd = d; best = vb; } }
         if (best && bd < 1e-4) { matched++; mP = Math.max(mP, Math.hypot(va.x - best.x, va.y - best.y, va.p[2] - best.p[2])); mN = Math.max(mN, Math.max(Math.abs(va.n[0] - best.n[0]), Math.abs(va.n[1] - best.n[1]), Math.abs(va.n[2] - best.n[2]))); }
       }
-      const seamOk = aSeam.length === bSeam.length && matched === aSeam.length && mP <= tol;
+      const seamOk = aSeam.length === bSeam.length && matched === aSeam.length && mP <= tol && mN <= nrmTol;
       if (!seamOk) ok = false;
       maxPos = Math.max(maxPos, mP); maxNrm = Math.max(maxNrm, mN);
       seams.push({ between: [A.tile_id, B.tile_id], axis: 'x_vertical_seam', shared_vertices: matched, max_position_diff_m: mP, max_normal_component_diff: mN, ok: seamOk });
@@ -217,12 +256,12 @@
         for (const vb of bSeam) { const d = Math.abs(va.x - vb.x); if (d < bd) { bd = d; best = vb; } }
         if (best && bd < 1e-4) { matched++; mP = Math.max(mP, Math.hypot(va.x - best.x, va.y - best.y, va.p[2] - best.p[2])); mN = Math.max(mN, Math.max(Math.abs(va.n[0] - best.n[0]), Math.abs(va.n[1] - best.n[1]), Math.abs(va.n[2] - best.n[2]))); }
       }
-      const seamOk = aSeam.length === bSeam.length && matched === aSeam.length && mP <= tol;
+      const seamOk = aSeam.length === bSeam.length && matched === aSeam.length && mP <= tol && mN <= nrmTol;
       if (!seamOk) ok = false;
       maxPos = Math.max(maxPos, mP); maxNrm = Math.max(maxNrm, mN);
       seams.push({ between: [A.tile_id, B.tile_id], axis: 'y_horizontal_seam', shared_vertices: matched, max_position_diff_m: mP, max_normal_component_diff: mN, ok: seamOk });
     }
-    return { ok, tolerance_m: tol, seam_count: seams.length, max_position_diff_m: maxPos, max_normal_component_diff: maxNrm, seams };
+    return { ok, tolerance_m: tol, normal_tolerance_component: nrmTol, tolerance_normal_component: nrmTol, normal_tolerance_rule: 'max abs per-component difference of unit normals <= ' + nrmTol, seam_count: seams.length, max_position_diff_m: maxPos, max_normal_component_diff: maxNrm, seams };
   }
   function validateMesh(mesh) {
     const errors = [];

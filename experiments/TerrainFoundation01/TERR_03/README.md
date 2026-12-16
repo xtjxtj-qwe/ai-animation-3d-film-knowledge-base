@@ -16,7 +16,7 @@
 | 地形分块示例 | `buildTiles(2×2)`、`tileSeamReport`、Blender 4 tile 对象、截图 `terrain_03_tiles.png` |
 | 网格质量检测脚本 | `validateMesh`、`tileSeamReport`、`tests/test_terrain03.mjs` |
 | 性能记录 | `validation/mesh_metrics.json`（构建耗时、规模、估算内存、资产 SHA256） |
-| 测试报告 | `validation/terrain03_tests.json`（11/11 PASS）、`validation/blender_geometry_report.json`（16/16 ok）、`validation/browser_qa_report.json`（12/12 PASS） |
+| 测试报告 | `validation/terrain03_tests.json`（14/14 PASS）、`validation/blender_geometry_report.json`（16/16 ok）、`validation/browser_qa_report.json`（12/12 PASS） |
 | 失败案例及 GAP | 知识文档 §9；`GAPS/STAGE26_GAPS.md`（GAP-186/187/188） |
 
 ## 实践验收
@@ -25,7 +25,7 @@
 - B 密度对比：step 1/2/4 → 1089/289/81 顶点；
 - C LOD：selectLOD 阈值 [0,0,1,1,2]；LOD0/1/2 计数与画面切换；
 - D 分块：2×2 共 4 块，覆盖全域；
-- E 接缝：4 条接缝 max_position_diff=0、max_normal_diff=0；扰动负例检出；
+- E 接缝：4 条接缝 max_position_diff=0、max_normal_diff=0、法线分量容差 1e-4；位置扰动与 X/Y 法线篡改负例均检出（MESH-07/10）；tile bounds X/Y/Z 与 positions 一致（MESH-11）；入口非法高程/参数显式拒绝（MESH-12）；
 - F Blender↔Three.js：报告计数/边界/资产 SHA 一致；
 - G 性能指标：`mesh_metrics.json` 记录所有构建耗时、顶点/面数、资产字节数/SHA256；
 - H 线框/法线/材质展示：Three.js 5 种显示模式 + 截图 + SVG。

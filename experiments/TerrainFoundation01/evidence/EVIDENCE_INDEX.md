@@ -5,9 +5,9 @@
 | 证据 | 对应课程/模块 | 文件 | 摘要 |
 |---|---|---|---|
 | TERR-01 测试 | TERR-01 | `validation/terrain01_tests.json`、`logs/terrain01_tests.log` | 18/18 PASS（坐标、单位、高程读取、缺失/异常、重采样、坡度/坡向、等高线、夸张） |
-| TERR-02 测试 | TERR-02 | `validation/terrain02_tests.json`、`logs/terrain02_tests.log` | 9/9 PASS（分类体系、9 地貌特征规则、资产对应、参数异常） |
-| TERR-03 测试 | TERR-03 | `validation/terrain03_tests.json`、`logs/terrain03_tests.log` | 11/11 PASS（规则/TIN、法线、边界、LOD、分块接缝、Blender/Three 一致性、性能） |
-| 通用模块回归 | GEN-TER-01/02 | `validation/generic_regression.json`、`logs/generic_regression.log` | 9/9 PASS（GEN-TER-01 原文件未改 + 原 API 回归；GEN-TER-02 适配/网格） |
+| TERR-02 测试 | TERR-02 | `validation/terrain02_tests.json`、`logs/terrain02_tests.log` | 10/10 PASS（分类体系、9 地貌特征规则、资产对应、参数异常） |
+| TERR-03 测试 | TERR-03 | `validation/terrain03_tests.json`、`logs/terrain03_tests.log` | 14/14 PASS（规则/TIN、法线、边界、LOD、分块接缝、Blender/Three 一致性、性能） |
+| 通用模块回归 | GEN-TER-01/02 | `validation/generic_regression.json`、`logs/generic_regression.log` | 12/12 PASS（GEN-TER-01 原文件未改 + 原 API 回归；GEN-TER-02 适配/网格） |
 | Blender 几何 | TERR-03 | `validation/blender_geometry_report.json` | 16/16 对象 ok、重开验证、16 对象/12416 顶点/23168 三角形；3 个陡峰法线异常三角形已记录 |
 | 浏览器 QA | TERR-01/02/03 | `validation/browser_qa_report.json`、`logs/browser_qa_report.log`、`renders/views/terrain_*.png` | 12/12 PASS；9 张截图；0 页面异常 |
 | 网格指标/性能 | TERR-03 | `validation/mesh_metrics.json` | 构建耗时、规模、估算内存、资产 SHA256 |

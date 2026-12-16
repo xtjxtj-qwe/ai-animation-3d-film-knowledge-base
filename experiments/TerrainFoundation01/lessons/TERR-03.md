@@ -3,7 +3,7 @@
 > Stage 26 · 分支 `learning/terrain-foundation-01` · 状态：开发完成，等待独立审核  
 > 完整知识：[../knowledge/TERR-03_地形网格拓扑与三维表达.md](../knowledge/TERR-03_地形网格拓扑与三维表达.md)  
 > 对应模块：`src/core/terrain_mesh.js`、`src/generic/gen_terrain_02.js`、`scripts/export_terrain_assets.mjs`、`scripts/build_blender_asset.py`、`src/scenes/terrain_scene.js`  
-> 自动化测试：`tests/test_terrain03.mjs` → `validation/terrain03_tests.json`（11/11 PASS）；Blender 报告 `validation/blender_geometry_report.json`；浏览器 QA `validation/browser_qa_report.json`（12/12 PASS）
+> 自动化测试：`tests/test_terrain03.mjs` → `validation/terrain03_tests.json`（14/14 PASS）；Blender 报告 `validation/blender_geometry_report.json`；浏览器 QA `validation/browser_qa_report.json`（12/12 PASS）
 
 ## 1. 学习目标
 
@@ -35,7 +35,7 @@
 | B 不同网格密度质量对比 | step=1/2/4、页面 LOD 或分辨率切换 | 1089/289/81 顶点；2048/512/128 三角形；截图/报告 |
 | C 至少一种地形 LOD 演示 | `selectLOD` + `buildLODMesh` + 页面 `setLodLevel` | 阈值→[0,0,1,1,2]；WEB-08 |
 | D 地形分块示例 | `buildTiles(clean,{tilesX:2,tilesY:2})` | 4 块 ×289v/512t；Blender 4 tile 对象 |
-| E 验证相邻块边界连续性 | `tileSeamReport(tiles)` + 负例（Z+5 m 扰动） | 4 接缝，max_position_diff=0、max_normal_diff=0；负例 ok=false |
+| E 验证相邻块边界连续性 | `tileSeamReport(tiles)` + 负例（Z+5 m 扰动、X/Y 边界法线篡改） | 4 接缝，max_position_diff=0、max_normal_diff=0；法线容差 1e-4；位置/法线负例均 ok=false（MESH-07/10） |
 | F Blender↔Three.js 转换流程 | 运行 `node scripts/export_terrain_assets.mjs` → Blender 脚本 → `node tests/test_browser_qa.mjs` | 16 对象/12416v/23168t 与 Three.js 显示计数一致；MESH-08/09 |
 | G 网格/顶点/面/加载时间指标 | 查看 `validation/mesh_metrics.json` | timings、lod、tiles、landforms、assets sha256；PERF-01 |
 | H 线框/法线/材质展示 | Three.js 页面显示方式：线框/法线/高程设色/坡度/坡向 | `renders/views/terrain_03_*.png`；`drawings/TERR-03_lod_wireframes.svg`；WEB-04/07/08 |
@@ -47,7 +47,8 @@
 - 无退化三角形（面积 ≤1e-12）、无重复三角形（同 3 顶点集合）；
 - 法线单位长度（±1e-3）且朝上（nz>0）；
 - 边界边数符合规则网格（step=1 为 128）；
-- 分块接缝：共享顶点位置差 0、法线分量差 0；
+- 分块接缝：共享顶点位置差 ≤1e-5 m、法线逐分量差 ≤1e-4；
+- 网格入口：高程必须全部为有限数值（拒绝 null/NaN/Infinity），step/heightScale/tilesX/tilesY 必须合法；
 - Blender 导入后顶点/面数量、包围盒与资产一致，对象可重开；
 - Three.js：页面加载无异常、glError=0、非背景像素比例合理、各模式/视图可切换。
 

@@ -369,7 +369,7 @@
 > 分支 `learning/terrain-foundation-01`，基线 `03b745f1b84bd53221c5451332bc27abe4ed5219`，实验目录 `experiments/TerrainFoundation01/`。为解除 GAP-163 阶段编号复用冲突，本轮将地形域首阶段重排为 **Stage 26（TERR-01～03：地形坐标/高程/数据、地貌学与参数化分类、地形网格/拓扑/LOD/分块）**；上文 §5 原“Stage 23～25”地形建议文字保留作历史记录，不再作为阶段编号使用，后续地形模块编号在独立审核后另行评估。
 
 - 状态：**开发完成，等待独立审核**（未正式归档）；真实性等级上限 **GEOMETRY_VALIDATED**（教学合成数据/参数化地貌；非真实 DEM/GIS/工程模型）。
-- 已完成：TERR-01 教学数据样例/坐标与单位转换/清洗/重采样/坡度坡向/等高线/垂直夸张；TERR-02 九种参数化地貌模型（山地/丘陵/平原/高原/盆地/河谷/峡谷/喀斯特峰林/冰川谷）与形态特征规则；TERR-03 规则网格/Bowyer–Watson TIN/LOD/2×2 分块/接缝检查/Blender 16 对象/Three.js 交互场景；GEN-TER-02 扩展（GEN-TER-01 原文件未改，回归 9/9）。
-- 验证：TERR-01 18/18、TERR-02 9/9、TERR-03 11/11、GEN-TER 回归 9/9、浏览器 QA 12/12 + 9 截图、文档检查 10/10；Blender 16/16 ok；详见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`。
+- 已完成：TERR-01 教学数据样例/坐标与单位转换/清洗/重采样/坡度坡向/等高线/垂直夸张；TERR-02 九种参数化地貌模型（山地/丘陵/平原/高原/盆地/河谷/峡谷/喀斯特峰林/冰川谷）与形态特征规则；TERR-03 规则网格/Bowyer–Watson TIN/LOD/2×2 分块/接缝检查/Blender 16 对象/Three.js 交互场景；GEN-TER-02 扩展（GEN-TER-01 原文件未改，回归 12/12）。
+- 验证：TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 回归 12/12、浏览器 QA 12/12 + 9 截图、文档检查 10/10；Blender 16/16 ok；详见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`。
 - 新增 GAP-182～190 全部 OPEN；历史 GAP-163/177/181 等保持 OPEN。
 - 后续建议：公开真实 DEM 接入对比实验、约束 TIN/法线平滑、GEN-TER/ROAD/WAT/CMP 跨模块集成回归，然后再推进地貌演化/侵蚀模板与地表材质。

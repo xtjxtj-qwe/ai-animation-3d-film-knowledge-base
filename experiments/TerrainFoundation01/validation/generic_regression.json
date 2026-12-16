@@ -1,9 +1,9 @@
 {
   "schema": "terrain-stage26-test-v1",
   "test_suite": "GEN-TER generic regression (GEN-TER-01 / GEN-TER-02)",
-  "generated_at": "2026-12-16T16:33:52.424Z",
-  "total": 9,
-  "passed": 9,
+  "generated_at": "2026-12-16T16:50:47.879Z",
+  "total": 12,
+  "passed": 12,
   "failed": 0,
   "ok": true,
   "modules": [
@@ -244,6 +244,123 @@
       },
       "pass": true,
       "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "G2-06",
+      "area": "GEN-TER-02",
+      "target": "非法 GEN-TER-01 剖面被 createGridFromProfile 明确拒绝（负例）",
+      "method": "对平坦剖面、少于 3 段剖面、不连续剖面分别调用 createGridFromProfile；先确认 legacy.validateTerrain 返回 ok=false",
+      "expected": "legacy 校验均失败；createGridFromProfile 全部抛错且消息含 invalid GEN-TER-01 profile terrain 与对应错误码，不生成貌似有效栅格",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "legacy_errors": {
+            "flat": [
+              "terrain_flat_no_relief"
+            ],
+            "few": [
+              "terrain_patches_too_few"
+            ],
+            "disc": [
+              "profile_discontinuity:2"
+            ]
+          },
+          "adapter_errors": {
+            "flat": "createGridFromProfile: invalid GEN-TER-01 profile terrain rejected (terrain_flat_no_relief)",
+            "few": "createGridFromProfile: invalid GEN-TER-01 profile terrain rejected (terrain_patches_too_few)",
+            "disc": "createGridFromProfile: invalid GEN-TER-01 profile terrain rejected (profile_discontinuity:2)"
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明适配器拒绝经 legacy.validateTerrain 判失败的输入；不能证明对任意畸形对象都给出穷尽诊断或替代合法剖面"
+    },
+    {
+      "id": "G2-07",
+      "area": "GEN-TER-02",
+      "target": "profileTerrainFromGridRow 拒绝目标行缺失/非有限高程（负例）",
+      "method": "在有效栅格第 4 行第 3 列分别注入 null、NaN、Infinity 后调用 profileTerrainFromGridRow",
+      "expected": "三种输入均抛错（消息含 target row 4 invalid elevation column 3 与 not converted to 0），不得静默生成 top_z_mm=0 剖面",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "null": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: target row 4 has invalid elevation at column 3 (null); null/NaN/Infinity is rejected and not converted to 0",
+            "topAt3": null
+          },
+          "nan": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: target row 4 has invalid elevation at column 3 (NaN); null/NaN/Infinity is rejected and not converted to 0",
+            "topAt3": null
+          },
+          "inf": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: target row 4 has invalid elevation at column 3 (Infinity); null/NaN/Infinity is rejected and not converted to 0",
+            "topAt3": null
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明目标行非有限数据被显式拒绝；不能证明对缺失区域执行插值/修复后才转换的替代策略"
+    },
+    {
+      "id": "G2-08",
+      "area": "GEN-TER-02",
+      "target": "profileTerrainFromGridRow 拒绝非法行号/网格形状/数据长度（负例）",
+      "method": "分别传入 row=-1、row=height、row=1.5、row=\"4\"、grid=null、width=1、height=0、cell_size_m=0/NaN、data 长度少/多 1",
+      "expected": "所有非法输入均抛错并包含可理解参数原因（row/grid/width/cell_size_m/data length），不返回貌似有效的剖面",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "row_neg": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: row out of range [0, 8] (got -1)"
+          },
+          "row_high": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: row out of range [0, 8] (got 9)"
+          },
+          "row_float": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: row must be an integer in [0, 8] (got 1.5)"
+          },
+          "row_string": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: row must be an integer in [0, 8] (got 4)"
+          },
+          "grid_null": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: grid required"
+          },
+          "width_1": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: grid width/height must be integers >= 2"
+          },
+          "height_0": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: grid width/height must be integers >= 2"
+          },
+          "cell_zero": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: grid cell_size_m must be finite > 0"
+          },
+          "cell_nan": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: grid cell_size_m must be finite > 0"
+          },
+          "data_short": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: grid data length must equal width*height (99)"
+          },
+          "data_long": {
+            "threw": true,
+            "msg": "profileTerrainFromGridRow: grid data length must equal width*height (99)"
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明适配器对所列非法输入显式拒绝；不能证明对任意外部 GIS 栅格格式的容错或自动修复能力"
     }
   ]
 }

@@ -60,6 +60,62 @@ R.ok('MESH-07', 'TERR-03', '2×2 分块组织与接缝一致性（负例：移�
   const coverX = Math.min(...tiles.tiles.map(t => t.metadata.bounds.min[0])) === 0 && Math.max(...tiles.tiles.map(t => t.metadata.bounds.max[0])) === 960 && Math.min(...tiles.tiles.map(t => t.metadata.bounds.min[1])) === 0 && Math.max(...tiles.tiles.map(t => t.metadata.bounds.max[1])) === 960;
   return { ok: tiles.tiles.length === 4 && tiles.tiles.every(t => t.metadata.vertex_count === 289 && t.metadata.triangle_count === 512 && M.validateMesh(t).ok) && seam.ok === true && seam.seam_count === 4 && seam.max_position_diff_m === 0 && seam.max_normal_component_diff === 0 && coverX && bad.ok === false, detail: { tile_count: tiles.tiles.length, tile_cells: tiles.tiles.map(t => [t.tile_id, t.metadata.vertex_count, t.metadata.triangle_count]), seam_summary: { seam_count: seam.seam_count, ok: seam.ok, max_position_diff_m: seam.max_position_diff_m, max_normal_component_diff: seam.max_normal_component_diff }, tampered_seam_ok: bad.ok, tampered_max_diff_m: bad.max_position_diff_m, tampered_vertices: seamVerts.length, full_extent_covered: coverX } };
 }, '只验证 2×2 分块与顶点级接缝；不能证明更大规模流式分块/浮点原点偏移/LOD 跨块裂缝消除');
+R.ok('MESH-10', 'TERR-03', '分块接缝法线连续性（正例 + X/Y 方向法线篡改负例）', 'tileSeamReport 检查 tolerance 与 normal_tolerance_component；分别篡改 T0_1 左边界(X 接缝)、T1_0 下边界(Y 接缝)的顶点法线后复查', '正例 4 接缝 ok、max_normal_component_diff=0；X/Y 负例位置差仍为 0 但对应接缝 ok=false 且 seam.ok=false、mN>normal_tolerance_component', () => {
+  const tolN = seam.normal_tolerance_component;
+  const tX = JSON.parse(JSON.stringify(tiles));
+  const bX = tX.tiles.find(x => x.tile_id === 'T0_1');
+  for (let k = 0; k < bX.positions.length; k += 3) if (Math.abs(bX.positions[k] - bX.metadata.bounds.min[0]) < 1e-6) { bX.normals[k] = 0.6; bX.normals[k + 1] = 0; bX.normals[k + 2] = 0.8; }
+  const badX = M.tileSeamReport(tX);
+  const xSeam = badX.seams.find(s => s.between[0] === 'T0_0' && s.between[1] === 'T0_1');
+  const tY = JSON.parse(JSON.stringify(tiles));
+  const bY = tY.tiles.find(x => x.tile_id === 'T1_0');
+  for (let k = 0; k < bY.positions.length; k += 3) if (Math.abs(bY.positions[k + 1] - bY.metadata.bounds.min[1]) < 1e-6) { bY.normals[k] = 0; bY.normals[k + 1] = -0.6; bY.normals[k + 2] = 0.8; }
+  const badY = M.tileSeamReport(tY);
+  const ySeam = badY.seams.find(s => s.between[0] === 'T0_0' && s.between[1] === 'T1_0');
+  const ok = tolN > 0 && seam.ok === true && seam.seams.every(s => s.ok && s.max_normal_component_diff === 0) && badX.ok === false && xSeam && xSeam.ok === false && badX.max_position_diff_m === 0 && badX.max_normal_component_diff > tolN && badY.ok === false && ySeam && ySeam.ok === false && badY.max_position_diff_m === 0 && badY.max_normal_component_diff > tolN;
+  return { ok, detail: { normal_tolerance_component: tolN, positive: { ok: seam.ok, max_pos: seam.max_position_diff_m, max_nrm: seam.max_normal_component_diff }, x_negative: { ok: badX.ok, seam_ok: xSeam && xSeam.ok, max_pos: badX.max_position_diff_m, max_nrm: badX.max_normal_component_diff }, y_negative: { ok: badY.ok, seam_ok: ySeam && ySeam.ok, max_pos: badY.max_position_diff_m, max_nrm: badY.max_normal_component_diff } } };
+}, '只证明接缝法线按给定分量容差检测；不能证明渲染时跨块光照视觉完全无缝或法线贴图切线一致性');
+R.ok('MESH-11', 'TERR-03', '分块 Z 轴包围盒（非零高程/负高程/垂直夸张）', '检查 2×2 分块每个 tile metadata.bounds 的 X/Y/Z 与 positions 实际极值；另建含负高程 3×3 教学网格并测试 heightScale=1.5', '所有 tile bounds 三轴与实际顶点极值一致（1e-4 内）；base 分块 Z 非零；负高程网格至少一块 minZ<0；heightScale=2/1.5 时 Z 范围随缩放且与 positions 一致；validateMesh 与接缝 ok', () => {
+  const boundsOf = t => { let mnx = Infinity, mny = Infinity, mnz = Infinity, mxx = -Infinity, mxy = -Infinity, mxz = -Infinity; for (let k = 0; k < t.positions.length; k += 3) { const x = t.positions[k], y = t.positions[k + 1], z = t.positions[k + 2]; mnx = Math.min(mnx, x); mxx = Math.max(mxx, x); mny = Math.min(mny, y); mxy = Math.max(mxy, y); mnz = Math.min(mnz, z); mxz = Math.max(mxz, z); } return { min: [mnx, mny, mnz], max: [mxx, mxy, mxz] }; };
+  const match = (ts) => ts.tiles.every(t => { const a = boundsOf(t), b = t.metadata.bounds; return a.min.every((v, k) => Math.abs(v - b.min[k]) <= 1e-4) && a.max.every((v, k) => Math.abs(v - b.max[k]) <= 1e-4); });
+  const baseOk = match(tiles) && tiles.tiles.every(t => t.metadata.bounds.min[2] > 0 && t.metadata.bounds.max[2] > t.metadata.bounds.min[2]);
+  const exag = M.buildTiles(clean, { tilesX: 2, tilesY: 2, step: 1, heightScale: 2 });
+  const exagOk = match(exag) && exag.tiles.every(t => { const b = t.metadata.bounds; const base = tiles.tiles.find(x => x.tile_id === t.tile_id).metadata.bounds; return Math.abs(b.min[2] - base.min[2] * 2) <= 1e-4 && Math.abs(b.max[2] - base.max[2] * 2) <= 1e-4; });
+  const negGrid = { schema: 'terrain-grid-v1', id: 'NEG-TILE-TEST', width: 3, height: 3, cell_size_m: 10, data: [-50, -20, -10, -30, -5, 5, -25, 0, 30] };
+  const neg = M.buildTiles(negGrid, { tilesX: 2, tilesY: 2, step: 1, heightScale: 1.5 });
+  const negSeam = M.tileSeamReport(neg);
+  const negOk = match(neg) && neg.tiles.some(t => t.metadata.bounds.min[2] < 0) && neg.tiles.every(t => M.validateMesh(t).ok) && negSeam.ok;
+  return { ok: baseOk && exagOk && negOk, detail: { base_tile_z: tiles.tiles.map(t => [t.tile_id, t.metadata.bounds.min[2], t.metadata.bounds.max[2]]), exag_z: exag.tiles.map(t => [t.tile_id, t.metadata.bounds.min[2], t.metadata.bounds.max[2]]), negative_z: neg.tiles.map(t => [t.tile_id, t.metadata.bounds.min[2], t.metadata.bounds.max[2]]), negative_grid_bounds_match: match(neg), negative_seam_ok: negSeam.ok } };
+}, '只证明分块元数据包围盒与生成的 positions 一致；不证明真实地理范围、跨块 LOD 包围盒层级或 GPU 视锥裁剪性能');
+R.ok('MESH-12', 'TERR-03', '网格构建入口输入边界与非法参数负例', 'construct 负例：中心 nodata 网格（null/NaN/Infinity）调用 buildRegularMesh/buildTINMesh/buildTiles/normalAtGrid；非法 step、heightScale、tilesX/tilesY 各入口', '所有 Nodata 入口抛错误且不把 null/NaN 当 0；非法 step/heightScale/tilesX/tilesY 抛明确错误（消息含对应参数名）；清洁网格构建不受影响', () => {
+  const attempt = fn => { try { fn(); return { threw: false, msg: null }; } catch (e) { return { threw: true, msg: String(e && e.message || e) }; } };
+  const mkBad = (v) => { const g = Object.assign({}, clean, { data: clean.data.slice() }); g.data[16 * clean.width + 16] = v; return g; };
+  const cases = {
+    regular_null: attempt(() => M.buildRegularMesh(mkBad(null), { step: 1 })),
+    regular_nan: attempt(() => M.buildRegularMesh(mkBad(NaN), { step: 1 })),
+    regular_inf: attempt(() => M.buildRegularMesh(mkBad(Infinity), { step: 1 })),
+    tin_null: attempt(() => M.buildTINMesh(mkBad(null), { step: 1 })),
+    tiles_nan: attempt(() => M.buildTiles(mkBad(NaN), { tilesX: 2, tilesY: 2 })),
+    normal_neighbor_null: attempt(() => M.normalAtGrid(mkBad(null), 15, 16, 1, 1)),
+    regular_step_0: attempt(() => M.buildRegularMesh(clean, { step: 0 })),
+    regular_step_float: attempt(() => M.buildRegularMesh(clean, { step: 1.5 })),
+    tin_step_0: attempt(() => M.buildTINMesh(clean, { step: 0 })),
+    regular_scale_0: attempt(() => M.buildRegularMesh(clean, { heightScale: 0 })),
+    regular_scale_nan: attempt(() => M.buildRegularMesh(clean, { heightScale: NaN })),
+    regular_scale_inf: attempt(() => M.buildRegularMesh(clean, { heightScale: Infinity })),
+    tin_scale_neg: attempt(() => M.buildTINMesh(clean, { heightScale: -2 })),
+    tiles_step_float: attempt(() => M.buildTiles(clean, { tilesX: 2, tilesY: 2, step: 2.5 })),
+    tiles_scale_inf: attempt(() => M.buildTiles(clean, { tilesX: 2, tilesY: 2, heightScale: Infinity })),
+    tiles_x_zero: attempt(() => M.buildTiles(clean, { tilesX: 0, tilesY: 2 })),
+    tiles_x_too_many: attempt(() => M.buildTiles(clean, { tilesX: 33, tilesY: 2 })),
+    tiles_y_float: attempt(() => M.buildTiles(clean, { tilesX: 2, tilesY: 1.5 }))
+  };
+  const dataChecks = ['regular_null', 'regular_nan', 'regular_inf', 'tin_null', 'tiles_nan', 'normal_neighbor_null'];
+  const paramExpect = { regular_step_0: 'step', regular_step_float: 'step', tin_step_0: 'sampleStep', regular_scale_0: 'heightScale', regular_scale_nan: 'heightScale', regular_scale_inf: 'heightScale', tin_scale_neg: 'heightScale', tiles_step_float: 'step', tiles_scale_inf: 'heightScale', tiles_x_zero: 'tilesX', tiles_x_too_many: 'tilesX', tiles_y_float: 'tilesY' };
+  const dataOk = dataChecks.every(k => cases[k].threw && /cleaned finite elevation data/.test(cases[k].msg));
+  const paramOk = Object.entries(paramExpect).every(([k, kw]) => cases[k].threw && cases[k].msg.includes(kw));
+  return { ok: dataOk && paramOk, detail: { data_checks: Object.fromEntries(dataChecks.map(k => [k, cases[k]])), param_checks: Object.fromEntries(Object.keys(paramExpect).map(k => [k, cases[k].msg])) } };
+}, '只证明入口对教学级非法输入显式拒绝；不能证明生产级流式数据修复/插值策略或实时容错加载');
 R.ok('MESH-08', 'TERR-03', 'Blender 资产转换与几何检查报告', '读取 validation/blender_geometry_report.json，与 assets/terrain_meshes.json 对比', 'Blender 报告 ok=true、reopen_verified=true、16 个对象全部 ok、顶点/三角形/边界与资产一致；.blend 文件存在且 SHA256 匹配', () => {
   const br = JSON.parse(fs.readFileSync(path.join(EXP_DIR, 'validation', 'blender_geometry_report.json'), 'utf8'));
   const assets = JSON.parse(fs.readFileSync(path.join(EXP_DIR, 'assets', 'terrain_meshes.json'), 'utf8'));

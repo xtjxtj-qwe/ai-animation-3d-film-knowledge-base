@@ -1,6 +1,6 @@
 {
   "schema": "terrain-stage26-test-summary-v1",
-  "generated_at": "2026-12-16T16:34:01.059Z",
+  "generated_at": "2026-12-16T16:50:57.518Z",
   "node_version": "v22.23.2",
   "branch": "learning/terrain-foundation-01",
   "suites": [
@@ -29,8 +29,8 @@
       "script": "tests/test_terrain03.mjs",
       "report": "validation/terrain03_tests.json",
       "exit_code": 0,
-      "total": 11,
-      "passed": 11,
+      "total": 14,
+      "passed": 14,
       "failed": 0,
       "ok": true
     },
@@ -39,8 +39,8 @@
       "script": "tests/test_generic_regression.mjs",
       "report": "validation/generic_regression.json",
       "exit_code": 0,
-      "total": 9,
-      "passed": 9,
+      "total": 12,
+      "passed": 12,
       "failed": 0,
       "ok": true
     },
@@ -68,8 +68,8 @@
   "totals": {
     "suites": 6,
     "suites_ok": 6,
-    "checks": 70,
-    "passed": 70,
+    "checks": 76,
+    "passed": 76,
     "failed": 0
   },
   "all_ok": true,
@@ -298,6 +298,24 @@
           "cannot_prove": "只验证 2×2 分块与顶点级接缝；不能证明更大规模流式分块/浮点原点偏移/LOD 跨块裂缝消除"
         },
         {
+          "id": "MESH-10",
+          "pass": true,
+          "target": "分块接缝法线连续性（正例 + X/Y 方向法线篡改负例）",
+          "cannot_prove": "只证明接缝法线按给定分量容差检测；不能证明渲染时跨块光照视觉完全无缝或法线贴图切线一致性"
+        },
+        {
+          "id": "MESH-11",
+          "pass": true,
+          "target": "分块 Z 轴包围盒（非零高程/负高程/垂直夸张）",
+          "cannot_prove": "只证明分块元数据包围盒与生成的 positions 一致；不证明真实地理范围、跨块 LOD 包围盒层级或 GPU 视锥裁剪性能"
+        },
+        {
+          "id": "MESH-12",
+          "pass": true,
+          "target": "网格构建入口输入边界与非法参数负例",
+          "cannot_prove": "只证明入口对教学级非法输入显式拒绝；不能证明生产级流式数据修复/插值策略或实时容错加载"
+        },
+        {
           "id": "MESH-08",
           "pass": true,
           "target": "Blender 资产转换与几何检查报告",
@@ -379,6 +397,24 @@
           "pass": true,
           "target": "栅格→剖面→节点采样往返与边界采样混叠记录",
           "cannot_prove": "不能替代真实测绘/工程验证"
+        },
+        {
+          "id": "G2-06",
+          "pass": true,
+          "target": "非法 GEN-TER-01 剖面被 createGridFromProfile 明确拒绝（负例）",
+          "cannot_prove": "只证明适配器拒绝经 legacy.validateTerrain 判失败的输入；不能证明对任意畸形对象都给出穷尽诊断或替代合法剖面"
+        },
+        {
+          "id": "G2-07",
+          "pass": true,
+          "target": "profileTerrainFromGridRow 拒绝目标行缺失/非有限高程（负例）",
+          "cannot_prove": "只证明目标行非有限数据被显式拒绝；不能证明对缺失区域执行插值/修复后才转换的替代策略"
+        },
+        {
+          "id": "G2-08",
+          "pass": true,
+          "target": "profileTerrainFromGridRow 拒绝非法行号/网格形状/数据长度（负例）",
+          "cannot_prove": "只证明适配器对所列非法输入显式拒绝；不能证明对任意外部 GIS 栅格格式的容错或自动修复能力"
         }
       ]
     },
