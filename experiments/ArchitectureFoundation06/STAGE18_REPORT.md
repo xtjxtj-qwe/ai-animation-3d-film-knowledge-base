@@ -140,7 +140,7 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 
 - **分支**：`learning/architecture-foundation-06`，由远程 `learning/architecture-foundation-05` 归档后 HEAD `9ccf9913a5dfb7392163021ae8d7b98aa0426702` 创建；未切到 `main`、未合并。
 - **实现提交 SHA（原始 ARCH-18）**：`84587a94f5aca91b3c93864004c58ea1549caeff`；基线同步提交 `3edeec504cd90ae5420868fe6847c692cf353b6d`。
-- **ARCH-18-FIX-01 修正提交 SHA**：以本分支当前 `git rev-parse HEAD` 为准（见提交说明；SHA 回填提交不预写自引用 SHA）；推送至 `origin/learning/architecture-foundation-06`。
+- **ARCH-18-FIX-01 修正提交 SHA**：`64e9277d478a1a0cd9969d5d9283e571d2a59802`（90 files changed, 34814 insertions(+), 3225 deletions(-)）；推送至 `origin/learning/architecture-foundation-06`；SHA 回填提交不预写自引用 SHA。
 - **改动范围（FIX-01）**：`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js`、`src/scenes/scene.js`、`tests/*`、`validation/*`、`logs/*`、`renders/*`、`assets/*`、`lessons/*`、`knowledge/*`、`CONVENTIONS.md`、`README.md`、`STAGE18_REPORT.md`、`00_Overview/{GAPS,INDEX,CHANGELOG,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`、`package.json`；未改 `main`、未改 ARCH-01～17。
 - **main 未修改**：本地与 `origin/main` 均 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`。
 - **ARCH-01～17 未修改**：相对基线 `3edeec504cd90ae5420868fe6847c692cf353b6d`，`experiments/ArchitectureFoundation01`～`05` 无文件变更；其归档提交与 ARCH-17 FIX-01/归档链保持不变。
@@ -231,5 +231,5 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 
 ### 13.8 修正提交与复审
 
-- 修正提交 SHA、推送结果以 GitHub 分支 `learning/architecture-foundation-06` 当前 HEAD 为准；本报告不预写自引用 SHA。
+- 修正提交 `64e9277d478a1a0cd9969d5d9283e571d2a59802` 已提交并推送至 `origin/learning/architecture-foundation-06`；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准。
 - 本轮完成后停止，不启动 ARCH-19，等待独立复审。
