@@ -3,8 +3,8 @@
 > 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base`  
 > 分支：`learning/terrain-foundation-02`  
 > 基线：Stage 26 正式归档 HEAD `bb775ff7ad267064d7d2550829d5de1f02264aad`（`learning/terrain-foundation-01`）  
-> 实现提交 SHA：待最终提交后回填（提交后由 SHA 回填提交更新，不预先猜测）  
-> 最终 HEAD：待最终提交后回填（真实 `git rev-parse HEAD`）  
+> 实现提交 SHA：`089e093955785af521471d6a1cc8318fd28507c6`（feat(terrain): complete stage 27 canyon, water, surface materials and DEM experiments）  
+> 最终 HEAD：SHA 回填提交（实现提交之后的文档回填提交；以交付消息与 `git rev-parse HEAD` 为准，不预先猜测）  
 > 状态：**开发完成，等待独立审核**（不自行宣布归档，不启动 Stage 28）  
 > 真实性等级：**GEOMETRY_VALIDATED**（TASK-A 真实 DEM 仅限采样与可视化管线验证；未提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
@@ -112,10 +112,10 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 6. 河流/湖泊/海岸/材质为教学形态与参数，不是真实水文/地质/生态/工程模型（GAP-182/184/185/190）。
 7. 水体材质/三平面投影以参数与顶点色演示为主；未实现真实世界坐标三平面 Shader、UV 展开、纹理烘焙与跨浏览器/GPU 验证（GAP-188）。
 8. 跨模块组合仅基础 river grid 单场景；未合并 GEN-TER-01/02 命名空间、未集成 GEN-ASM/KIN（GAP-187）。
-9. 阶段报告提交 SHA/HEAD 待最终提交后回填；阶段未归档，等待独立审核。
+9. 阶段报告已回填实现提交 SHA；最终 HEAD 为 SHA 回填提交（见交付消息与 `git rev-parse HEAD`）；阶段未归档，等待独立审核。
 
 ## 8. 提交与真实 SHA
 
-- 实现内容提交：待最终提交后回填（真实 `git commit` SHA）
-- 最终 HEAD：待最终提交后回填（真实 `git rev-parse HEAD`）
-- 说明：本报告不预填猜测的 SHA；提交完成后通过独立 SHA 回填提交更新本报告及索引，并再次验证测试。
+- 实现内容提交：`089e093955785af521471d6a1cc8318fd28507c6`（feat(terrain): complete stage 27 canyon, water, surface materials and DEM experiments）
+- 最终 HEAD：SHA 回填提交（实现提交之后的文档回填提交；以交付消息与 `git rev-parse HEAD` 为准）
+- 说明：本报告不预填猜测的 SHA；实现提交完成后通过独立 SHA 回填提交更新本报告，并再次验证文档/索引检查。
