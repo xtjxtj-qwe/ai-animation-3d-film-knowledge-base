@@ -90,4 +90,5 @@
 - **真实性等级**：保持 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），未提升为 PHYSICS_VALIDATED 或 ENGINEERING_VALIDATED。
 - **GAP 状态**：**GAP-149～156 全部保持 OPEN**；历史 GAP-123～148 全部保持 OPEN；GAP-114 保持 OPEN；未关闭、合并、重编号或删除任何 GAP。
 - **分支与目录**：沿用 `learning/architecture-foundation-07` 与 `experiments/ArchitectureFoundation07/`。
-- **归档前历史状态记录（仅历史记录，非当前状态）**：当前状态：**开发完成 / 待独立审核**（2026-12-16 独立技术审核通过后更新为正式通过 / 已归档）。
+- **归档前历史状态记录（仅历史记录，非当前状态）**：归档前状态：**开发完成 / 待独立审核**（2026-12-16 独立技术审核通过后更新为正式通过 / 已归档）。
+- **文档一致性检查口径说明**：`validation/document_consistency_report.json` 与 `logs/document_consistency.log` 中保留的 **8/8 PASS** 为 ARCH-19 正式归档前的文档一致性检查口径（验证归档前未提前声称归档及归档前技术证据链），仅作为归档前历史检查证据保留，不再作为归档后状态一致性的独立证据；归档后正式归档状态一致性以独立归档状态审计 `validation/archive_consistency_report.json` 与 `logs/archive_consistency.log` 为准。

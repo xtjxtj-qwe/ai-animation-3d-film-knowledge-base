@@ -1,0 +1,187 @@
+{
+  "stage": "ARCH-19",
+  "check": "ARCH-19-ARCHIVE-FIX-01",
+  "generated_by": "validation/check_archive_consistency.mjs",
+  "generated_at": "2026-12-16T07:53:30.407Z",
+  "branch": "learning/architecture-foundation-07",
+  "head": "cabd524018e5b443d4658105ef5b470966847860",
+  "archive_commit": "f89887dd3e7973a8674c49ab800c38f3645eaab0",
+  "technical_baseline": "a92d8893b7ba2d1ecc5dbd768df8201934851aab",
+  "legacy_document_consistency_note": "validation/document_consistency_report.json (8/8 ok=true, generated_at=2026-12-16T07:44:37.222Z) 是 ARCH-19 正式归档前检查口径，仅作归档前历史技术证据保留，不是归档后状态一致性的独立证据；归档后状态一致性以本报告 validation/archive_consistency_report.json 与 logs/archive_consistency.log 为准。",
+  "checks": [
+    {
+      "id": "AC01",
+      "name": "STAGE22_REPORT.md 当前状态为正式通过 / 已归档",
+      "files": [
+        "experiments/ArchitectureFoundation07/STAGE22_REPORT.md"
+      ],
+      "expected": "正式通过 / 已归档",
+      "actual": "top=正式通过 / 已归档; declarations=1; mismatches=0",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC02",
+      "name": "README.md 当前状态为正式通过 / 已归档",
+      "files": [
+        "experiments/ArchitectureFoundation07/README.md"
+      ],
+      "expected": "正式通过 / 已归档",
+      "actual": "top=正式通过 / 已归档; declarations=2; mismatches=0",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC03",
+      "name": "归档前状态文字清晰标注为历史记录，不作为当前状态",
+      "files": [
+        "experiments/ArchitectureFoundation07/STAGE22_REPORT.md",
+        "experiments/ArchitectureFoundation07/README.md"
+      ],
+      "expected": "归档前状态：**开发完成 / 待独立审核**；所有待独立审核文字均带历史标注",
+      "actual": "history labels + prearchive wording OK",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC04",
+      "name": "INDEX.md 当前 ARCH-19 状态为正式通过 / 已归档",
+      "files": [
+        "00_Overview/INDEX.md"
+      ],
+      "expected": "正式通过 / 已归档",
+      "actual": "version=正式通过 / 已归档; branch=正式通过 / 已归档; section43=正式通过 / 已归档",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC05",
+      "name": "INDEX.md 当前建筑基础体系统计为 19 门已归档、0 门待审核",
+      "files": [
+        "00_Overview/INDEX.md"
+      ],
+      "expected": "total=19 archived=19 pending=0 notStarted=0",
+      "actual": "total=19 archived=19 pending=0 notStarted=0",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC06",
+      "name": "ROADMAP 中 ARCH-19 与 Stage 22 当前状态为正式通过 / 已归档",
+      "files": [
+        "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md"
+      ],
+      "expected": "ARCH-19=✅ **正式通过 / 已归档**; Stage 22=**正式通过 / 已归档**",
+      "actual": "ARCH-19=✅ **正式通过 / 已归档**（2026-12-16 正式审核通过；`le; Stage22=**正式通过 / 已归档**（2026-12-16 正式审核通过；`lear",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC07",
+      "name": "ROADMAP 建筑基础体系进度统计与 INDEX 一致",
+      "files": [
+        "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+        "00_Overview/INDEX.md"
+      ],
+      "expected": "INDEX archived=19 pending=0; ROADMAP -> archived=19 pending=0 notStarted=0",
+      "actual": "ROADMAP archived=19 pending=0 notStartedCell=0 独立未开始（建筑基础体系 19 门全部正式通",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC08",
+      "name": "CHANGELOG 正式归档提交 SHA 与实际提交一致",
+      "files": [
+        "00_Overview/CHANGELOG.md"
+      ],
+      "expected": "f89887dd3e7973a8674c49ab800c38f3645eaab0 (git commit, parent=a92d8893b7ba2d1ecc5dbd768df8201934851aab, ancestor of HEAD)",
+      "actual": "changelog=f89887dd3e7973a8674c49ab800c38f3645eaab0; type=commit; parent=a92d8893b7ba2d1ecc5dbd768df8201934851aab; ancestor=true; msg=docs(architecture): ARCH-19-ARCHIVE-01 formally archive ARCH-19",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC09",
+      "name": "五份归档文档正式归档提交 SHA 一致且为 f89887d...",
+      "files": [
+        "experiments/ArchitectureFoundation07/STAGE22_REPORT.md",
+        "experiments/ArchitectureFoundation07/README.md",
+        "00_Overview/INDEX.md",
+        "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+        "00_Overview/CHANGELOG.md"
+      ],
+      "expected": "f89887dd3e7973a8674c49ab800c38f3645eaab0; all 5 docs consistent",
+      "actual": "all consistent (STAGE22_REPORT.md:2, README.md:2, INDEX.md:3, ROADMAP:6, CHANGELOG.md:1)",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC10",
+      "name": "当前状态声明中不存在 ARCH-19 仍为待独立审核的矛盾记录",
+      "files": [
+        "experiments/ArchitectureFoundation07/STAGE22_REPORT.md",
+        "experiments/ArchitectureFoundation07/README.md",
+        "00_Overview/INDEX.md",
+        "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+        "00_Overview/CHANGELOG.md"
+      ],
+      "expected": "当前声明均为正式通过 / 已归档；待独立审核仅存在于历史记录",
+      "actual": "no contradictory current pending status",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC11",
+      "name": "GAP-123～148 全部保持 OPEN",
+      "files": [
+        "00_Overview/GAPS.md"
+      ],
+      "expected": "26/26 OPEN",
+      "actual": "OPEN=26/26; missing=none",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC12",
+      "name": "GAP-149～156 全部保持 OPEN",
+      "files": [
+        "00_Overview/GAPS.md"
+      ],
+      "expected": "8/8 OPEN",
+      "actual": "OPEN=8/8; missing=none",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC13",
+      "name": "真实性等级保持 STRUCTURE_VALIDATED 且未提升",
+      "files": [
+        "experiments/ArchitectureFoundation07/STAGE22_REPORT.md",
+        "experiments/ArchitectureFoundation07/README.md",
+        "00_Overview/INDEX.md",
+        "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+        "00_Overview/CHANGELOG.md",
+        "experiments/ArchitectureFoundation07/config/floor_system.js"
+      ],
+      "expected": "STRUCTURE_VALIDATED; config ceiling=STRUCTURE_VALIDATED; teaching_only=true",
+      "actual": "config ceiling=STRUCTURE_VALIDATED; docs_ok=true",
+      "status": "PASS",
+      "ok": true
+    },
+    {
+      "id": "AC14",
+      "name": "旧文档一致性报告 8/8 保留并明确标注为归档前检查口径",
+      "files": [
+        "experiments/ArchitectureFoundation07/validation/document_consistency_report.json",
+        "experiments/ArchitectureFoundation07/STAGE22_REPORT.md"
+      ],
+      "expected": "legacy report 8/8 preserved + pre-archive caliber note in STAGE22_REPORT.md",
+      "actual": "legacy=8/8 ok=true generated_at=2026-12-16T07:44:37.222Z; note=true",
+      "status": "PASS",
+      "ok": true
+    }
+  ],
+  "passed": 14,
+  "failed": 0,
+  "total": 14,
+  "ok": true
+}
