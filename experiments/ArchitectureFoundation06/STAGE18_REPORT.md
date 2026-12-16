@@ -8,7 +8,7 @@
 > 阶段状态：**正式通过 / 已归档**（正式审核通过日期：2026-12-16；独立技术审核结论：正式通过）
 > 技术审核 HEAD（归档前分支 HEAD）：`ea393ed10b0dbe970797fbdfd03808f5c65f7442`
 > ARCH-18-FIX-01 修正提交：`64e9277d478a1a0cd9969d5d9283e571d2a59802`；ARCH-18-FIX-02 修正提交：`5312c5660e99a9365a25e7458a92286ac9a7736a`；ARCH-18-FIX-02-CLOSEOUT 提交：`ea393ed10b0dbe970797fbdfd03808f5c65f7442`
-> 本次归档提交：`__ARCHIVE_COMMIT_SHA__`（状态正式变更提交）；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准
+> 本次归档提交：`fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`（状态正式变更提交）；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准
 > 真实性等级：**STRUCTURE_VALIDATED**（同时满足 GEOMETRY_VALIDATED）
 > 统一契约：`CONVENTIONS.md`；唯一参数源：`config/basement.js`
 > 权威运行记录：`logs/*.log`；结果 JSON：`validation/*.json`
@@ -364,7 +364,7 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
   - ARCH-18-FIX-01 修正提交：`64e9277d478a1a0cd9969d5d9283e571d2a59802`
   - ARCH-18-FIX-02 修正提交：`5312c5660e99a9365a25e7458a92286ac9a7736a`
   - ARCH-18-FIX-02-CLOSEOUT 提交（= 技术审核基线 HEAD）：`ea393ed10b0dbe970797fbdfd03808f5c65f7442`
-  - **本次正式归档提交**：`__ARCHIVE_COMMIT_SHA__`（仅同步归档文档、课程状态与提交证据；不修改模型源码、参数、几何、资产、视频、测试标准、测试结果和历史日志）
+  - **本次正式归档提交**：`fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`（仅同步归档文档、课程状态与提交证据；不修改模型源码、参数、几何、资产、视频、测试标准、测试结果和历史日志）
   - **后续 SHA 回填提交**：将本次归档提交 SHA 回填至本报告与总览文档，随后单独提交；该回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不在归档提交内预写自引用 SHA。
 - **分支与目录**：沿用 `learning/architecture-foundation-06`，实验目录 `experiments/ArchitectureFoundation06/`；未新建分支或项目目录，未修改 `main`，未修改 ARCH-01～17。
 

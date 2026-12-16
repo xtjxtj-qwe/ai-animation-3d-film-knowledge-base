@@ -23,7 +23,7 @@
 - 知识来源：ARCH-18 独立技术审核结论（正式审核通过日期 **2026-12-16**）；技术审核基线 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`
 - 变更内容：
   - **审核结果：正式通过 / 已归档**。ARCH-18 地下结构、防水与回填课程正式归档，状态更新为 **正式通过 / 已归档**（正式审核通过日期 2026-12-16）。
-  - **提交标识**：原始实现提交 `84587a94f5aca91b3c93864004c58ea1549caeff`；ARCH-18-FIX-01 修正提交 `64e9277d478a1a0cd9969d5d9283e571d2a59802`；ARCH-18-FIX-02 修正提交 `5312c5660e99a9365a25e7458a92286ac9a7736a`；ARCH-18-FIX-02-CLOSEOUT 提交（= 技术审核基线 HEAD / 归档前分支 HEAD）`ea393ed10b0dbe970797fbdfd03808f5c65f7442`；**正式归档提交** `__ARCHIVE_COMMIT_SHA__`；随后单独提交 SHA 回填，回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
+  - **提交标识**：原始实现提交 `84587a94f5aca91b3c93864004c58ea1549caeff`；ARCH-18-FIX-01 修正提交 `64e9277d478a1a0cd9969d5d9283e571d2a59802`；ARCH-18-FIX-02 修正提交 `5312c5660e99a9365a25e7458a92286ac9a7736a`；ARCH-18-FIX-02-CLOSEOUT 提交（= 技术审核基线 HEAD / 归档前分支 HEAD）`ea393ed10b0dbe970797fbdfd03808f5c65f7442`；**正式归档提交** `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`；随后单独提交 SHA 回填，回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
   - **分支与目录**：沿用 `learning/architecture-foundation-06`，实验目录 `experiments/ArchitectureFoundation06/`；未新建项目目录或分支。
   - **最终测试指标（沿用归档前权威结果，未重跑技术测试、未修改测试结果 JSON）**：模型三分类 10 场景 **PASS 432/432、FAIL 0、NOT_APPLICABLE 158**；Node 67/67；负向 20/20；进度 7/7；哈希 8/8；文档一致性 8/8；浏览器 33/33（页面错误 0）；截图 20/20；Blender 87/87；逐帧图版 360/360（`component_state_changes=359`、`camera_motion_used=false`）；视频检查 5/5（12 s / 360 帧 / freezedetect hits=0）；渲染清单 `allOk=true`；最终审计 36/36（`validation/final_audit.json`、`logs/final_run_ARCH18.log`、`logs/final_audit.log` 最新块一致为 36/36）。
   - **视频 SHA256**：`renders/ARCH18_basement_lesson.mp4`，1,877,162 B，SHA256 `cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1`（与视频报告、渲染清单一致，未重渲）。
@@ -33,7 +33,7 @@
 - 适用技术版本：Blender 4.5.10 LTS / Three.js r160 / Remotion 4 / React 18.3 / TypeScript 5.6 / Node v22（本轮均未改动）
 - 实际项目验证：是（`experiments/ArchitectureFoundation06/` 归档文档同步）；真实性等级保持 **STRUCTURE_VALIDATED**，不提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED
 - 仓库保护：`main` 与 `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 历史成果零变更；GAP-123～148 全部保持 OPEN（GAP-123～129 与 GAP-130～148 均未关闭、未改写、未重编号），GAP-114 保持 OPEN；ARCH-19 仍为独立未开始必修课程，未创建实现目录或开发内容；用户未跟踪 `.miora` 文件未提交
-- 归档提交 SHA：`__ARCHIVE_COMMIT_SHA__`（其后 SHA 回填提交以本分支最终 HEAD 为准）
+- 归档提交 SHA：`fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`（其后 SHA 回填提交以本分支最终 HEAD 为准）
 
 ---
 

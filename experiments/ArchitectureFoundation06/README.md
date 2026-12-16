@@ -1,9 +1,9 @@
 # ARCH-18 · 地下结构、防水与回填
 
 > 分支：`learning/architecture-foundation-06`　基线：`9ccf9913a5dfb7392163021ae8d7b98aa0426702`（远程 `learning/architecture-foundation-05` 归档后 HEAD）
-> 阶段状态：**正式通过 / 已归档**（正式审核通过日期：2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `__ARCHIVE_COMMIT_SHA__`，SHA 回填提交为分支最终 HEAD）
+> 阶段状态：**正式通过 / 已归档**（正式审核通过日期：2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`，SHA 回填提交为分支最终 HEAD）
 > 真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；不声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
-> 归档记录：正式审核通过日期 2026-12-16；FIX-01 `64e9277d478a1a0cd9969d5d9283e571d2a59802`、FIX-02 `5312c5660e99a9365a25e7458a92286ac9a7736a`、FIX-02-CLOSEOUT `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `__ARCHIVE_COMMIT_SHA__`；GAP-123～148 全部保持 OPEN；ARCH-19 仍未开始。详见 `STAGE18_REPORT.md` §16。
+> 归档记录：正式审核通过日期 2026-12-16；FIX-01 `64e9277d478a1a0cd9969d5d9283e571d2a59802`、FIX-02 `5312c5660e99a9365a25e7458a92286ac9a7736a`、FIX-02-CLOSEOUT `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`；GAP-123～148 全部保持 OPEN；ARCH-19 仍未开始。详见 `STAGE18_REPORT.md` §16。
 > 统一契约：`CONVENTIONS.md`（单位、坐标、构件 schema、场景键、ID、文件所有权）
 
 本阶段是建筑基础第八门必修课：地下建筑空间、地下室结构体系、地下室外墙/底板/顶板构造、地下工程防水体系、施工缝/后浇带/穿墙节点、基坑与地下水、肥槽与回填、施工阶段状态机与程序化综合场景。**不是工程设计，也不是结构/防水/岩土计算**。
