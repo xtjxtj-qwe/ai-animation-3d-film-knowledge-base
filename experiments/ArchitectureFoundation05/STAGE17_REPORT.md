@@ -263,4 +263,4 @@
 - **未重生成证据**：`validation/*.json`（除新增一致性报告）、`assets/`、`renders/` 视频与关键帧、`config/`、`src/`、`tests/run_*.js` 均未改动；视频 SHA 仍 `b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf`。
 - **main 未改**：本地与 `origin/main` 均 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`。ARCH-01～16 实验目录相对基线 `6ad12469` 零变更（DC06）。
 - **GAP/等级**：GAP-123～129 全 OPEN；真实性 STRUCTURE_VALIDATED。
-- **本轮修正提交 SHA**：`PENDING_FIX_SHA`（提交后回填，不预写自引用 SHA）；回填提交为本分支最终 HEAD，以 `git rev-parse HEAD` 为准。
+- **本轮修正提交 SHA**：`822ea6216e4f46df9a257a0ead3bd45958c65643`（`fix(architecture): align ARCH-17 soil elevations and clarify pile-spacing 3d scope`）；回填提交为本分支最终 HEAD，以 `git rev-parse HEAD` 为准。
