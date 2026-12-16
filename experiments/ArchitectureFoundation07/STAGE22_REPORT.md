@@ -1,6 +1,6 @@
 # STAGE22_REPORT · ARCH-19 楼盖体系与楼板类型
 
-> 阶段：第二十二阶段 Stage 22；课程：ARCH-19 楼盖体系与楼板类型；分支：`learning/architecture-foundation-07`；基线 HEAD：`73b9ee779260e49f55a93ce3fdb98e60449a28c3`（ARCH-18 正式归档后 HEAD）；技术审核基线 HEAD：`a92d8893b7ba2d1ecc5dbd768df8201934851aab`。阶段状态：**正式通过 / 已归档**（正式审核通过日期：2026-12-16；独立技术审核结论：正式通过；正式归档提交 `ARCHIVE_COMMIT_SHA_PENDING`，SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）。真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
+> 阶段：第二十二阶段 Stage 22；课程：ARCH-19 楼盖体系与楼板类型；分支：`learning/architecture-foundation-07`；基线 HEAD：`73b9ee779260e49f55a93ce3fdb98e60449a28c3`（ARCH-18 正式归档后 HEAD）；技术审核基线 HEAD：`a92d8893b7ba2d1ecc5dbd768df8201934851aab`。阶段状态：**正式通过 / 已归档**（正式审核通过日期：2026-12-16；独立技术审核结论：正式通过；正式归档提交 `f89887dd3e7973a8674c49ab800c38f3645eaab0`，SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）。真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
 
 ## 1. 目标与范围
 按任务书完成楼盖体系基础学习与参数化建模：先研究真实构造概念，再建立唯一参数源与统一数据结构，形成八课、术语表、八份知识文档、六类独立场景、图纸、Blender 资产、Three.js/React 交互场景、约 12 秒 Remotion 教学动画与完整真实验证证据链。只做几何/结构关系/表达验证，不做承载力/配筋/冲切/施工阶段设计计算或规范符合性结论。
@@ -81,7 +81,7 @@
 
 - **正式归档状态**：**正式通过 / 已归档**（独立技术审核结论：正式通过；正式审核通过日期：2026-12-16）。
 - **技术审核基线 SHA**：`a92d8893b7ba2d1ecc5dbd768df8201934851aab`（Stage 22 / ARCH-19 完整实现提交，独立技术审核通过版本）。
-- **正式归档提交 SHA**：`ARCHIVE_COMMIT_SHA_PENDING`（第一次提交：归档状态、报告、索引、路线图与 CHANGELOG 同步）。
+- **正式归档提交 SHA**：`f89887dd3e7973a8674c49ab800c38f3645eaab0`（第一次提交：归档状态、报告、索引、路线图与 CHANGELOG 同步）。
 - **SHA 回填提交**：第二次提交，将第一次归档提交 SHA 回填至本报告、`README.md`、`INDEX.md`、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 与 `CHANGELOG.md`；该提交即分支最终 HEAD，具体 SHA 以 `git rev-parse HEAD` 为准。
 - **归档日期**：2026-12-16。
 - **归档范围**：仅同步 `STAGE22_REPORT.md`、`README.md`、`00_Overview/INDEX.md`、`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`、`00_Overview/CHANGELOG.md`，以及为留存检查证据而由真实执行产生的文档一致性报告与日志；不重新开发模型、不重跑技术测试、不重渲视频、不修改既有技术验证结果。

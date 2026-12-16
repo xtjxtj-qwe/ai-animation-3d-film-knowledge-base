@@ -24,7 +24,7 @@
 - 变更内容：
   - **审核结果：正式通过 / 已归档**。ARCH-19 楼盖体系与楼板类型课程正式归档，状态更新为 **正式通过 / 已归档**。归档前历史状态为“开发完成 / 待独立审核”，仅作历史记录保留。
   - **分支与目录**：沿用 `learning/architecture-foundation-07`，实验目录 `experiments/ArchitectureFoundation07/`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`；未创建新分支或额外项目目录。
-  - **提交标识**：技术审核基线 HEAD / 归档前分支 HEAD `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；**正式归档提交**（第一次提交，归档状态与文档同步）`ARCHIVE_COMMIT_SHA_PENDING`；**SHA 回填提交**（第二次提交，回填正式归档提交 SHA）为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
+  - **提交标识**：技术审核基线 HEAD / 归档前分支 HEAD `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；**正式归档提交**（第一次提交，归档状态与文档同步）`f89887dd3e7973a8674c49ab800c38f3645eaab0`；**SHA 回填提交**（第二次提交，回填正式归档提交 SHA）为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
   - **归档范围**：同步 `STAGE22_REPORT.md`（新增 §12 正式归档记录）、`README.md`、`00_Overview/INDEX.md`（V1.10，§43 归档记录与证据索引）、`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`（V2.2，ARCH-19 与 Stage 22 完成状态、进度看板与证据索引）与本 CHANGELOG；并留存文档一致性检查真实报告与日志。`00_Overview/GAPS.md` 仅核对，未改写。`GAP-123～148` 全部保持 OPEN，`GAP-149～156` 全部保持 OPEN，GAP-114 保持 OPEN。
   - **最终技术指标（沿用归档前权威结果，未重跑技术测试、未修改技术结果 JSON）**：模型检查 standard 63/63 + wide 63/63（126/126；NOT_APPLICABLE 单列不计 PASS）、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 6 场景 230 对象、浏览器 29/29（7 张截图）、SVG 9 张、视频检查 10/10（12.0s / 360 帧 / 1280×720 / 30fps / H.264，freezedetect 0 命中，A/C/E 各 119/119 帧对对象几何变化）、文档一致性 8/8、最终审计 24/24；`renders/ARCH19_floor_system_lesson.mp4` SHA256 `14285f6cf010607a6ade619f6177e4a5ba1e60f6a8114bbcf4004f5d49782724`。
   - **真实性等级**：保持 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），未提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。
