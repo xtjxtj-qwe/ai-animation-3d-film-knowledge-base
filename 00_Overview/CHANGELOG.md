@@ -23,9 +23,9 @@
 - 阶段范围：Stage 23 / BRDG-01～04（桥梁类型与基本组成、总体布置与孔径、梁桥、拱桥），四门全部必修，未压缩为单阶段；分支 `learning/bridge-foundation-01`；上游建筑基础归档基线 `caec301e747959042ecdb8e9ccc5442291e95637`；`main` / `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改
 - 阶段状态：**正式归档 / 已通过独立审核**（独立技术审核结论：正式通过；审核日期：2026-12-16；Archive 任务：`BRIDGE-STAGE23-FINAL-ARCHIVE-01`）
 - 审核通过 SHA：`2d8627e6811d767c7e34b79c6b4943497395980a`（审核通过 HEAD，所有技术证据与零坡度模型哈希沿用该版本）
-- 本次归档提交 SHA：`{{ARCHIVE_SHA}}`（第一次归档提交：归档状态、文档、索引与证据引用同步；不冒充审核通过 SHA；其后 SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）
+- 本次归档提交 SHA：`ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`（第一次归档提交：归档状态、文档、索引与证据引用同步；不冒充审核通过 SHA；其后 SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）
 - 阶段入口与归档证据：`experiments/BridgeFoundation01/README.md`（四门课程学习顺序、五模型入口、验证/日志/渲染入口）、`experiments/BridgeFoundation01/STAGE23_REPORT.md`（§12 正式归档记录、五项模型资产位置、证据索引、未解决 GAP 与真实性边界）；四课 `experiments/BridgeFoundation01/lessons/BRDG-01.md`～`BRDG-04.md` 与 `experiments/BridgeFoundation01/lessons/GLOSSARY.md`；五个模型资产 `experiments/BridgeFoundation01/assets/model_dump.json`、`experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`
-- 主要验证结果（沿用审核通过版本真实执行）：模型结构检查 480 总项 **PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（NA 单列不计 PASS）；Node **66/66**；负向 **27/27**；参数变体 **73/73**；哈希 **39/39**（五场景 standard/wide 零坡度哈希基线不变）；SVG 参数对应 **78/78**；Blender **262 对象**；浏览器 **28/28**；视频 **10/10**；文档路径检查 **FAIL 0 + 自检 7/7**；归档状态一致性检查 **24/24 PASS**（`experiments/BridgeFoundation01/validation/archive_consistency_report.json`、`experiments/BridgeFoundation01/logs/archive_consistency.log`）
+- 主要验证结果（沿用审核通过版本真实执行）：模型结构检查 480 总项 **PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（NA 单列不计 PASS）；Node **66/66**；负向 **27/27**；参数变体 **73/73**；哈希 **39/39**（五场景 standard/wide 零坡度哈希基线不变）；SVG 参数对应 **78/78**；Blender **262 对象**；浏览器 **28/28**；视频 **10/10**；文档路径检查 **538/538 PASS（17 份 Markdown，FAIL 0）+ 自检 7/7**；归档状态一致性检查 **24/24 PASS**（`experiments/BridgeFoundation01/validation/archive_consistency_report.json`、`experiments/BridgeFoundation01/logs/archive_consistency.log`）
 - 资产保护：五场景模型、零坡度哈希、Blender 资产、21 张 SVG、12 秒 MP4、13 张关键帧、18 张采样帧、6 张浏览器视图均未修改或重渲；ARCH-01～19 历史归档成果与机械历史成果未修改；既有归档前文档一致性报告 26/26 保留为历史证据，未改写验证逻辑
 - GAP 状态：**GAP-157～164 全部保持 OPEN；GAP-165 保持 OPEN；历史 GAP-123～156 与 GAP-114 保持 OPEN；未关闭/合并/重编号/删除任何 GAP，未新增 GAP**（详见 `00_Overview/GAPS.md`）
 - 真实性等级：保持 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）；不得宣称承载力/抗震/抗风/疲劳/稳定/预应力/材料本构/施工安全/规范符合性验算通过
@@ -1140,6 +1140,9 @@
 - 验证方式：A/B/C 三组纯 Python 测试 `23 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Blender 96 帧实测齿轮转角误差 3.286e−6°、齿条位移误差 1.370e−8 m；视频 1280×720 / 24 fps / 4.000 s / 96 帧
 - 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
 - 实际项目验证：否（仅实验工程与运动学/几何筛查；真实接触/导轨/负载未验证）
+
+
+
 
 
 

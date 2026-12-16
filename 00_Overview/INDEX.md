@@ -2611,7 +2611,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ## 44. 第二十三阶段 · 桥梁基础主线 Stage 23（BRDG-01～04）
 
-> 分支 `learning/bridge-foundation-01`；上游建筑基础归档基线 `caec301e747959042ecdb8e9ccc5442291e95637`（ARCH-19 归档后 `learning/architecture-foundation-07` HEAD）；实验目录 `experiments/BridgeFoundation01/`。阶段状态：**正式归档 / 已通过独立审核**（归档日期 2026-12-16；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`{{ARCHIVE_SHA}}`）。真实性等级 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达 PHYSICS/ENGINEERING）。跨领域路线桥梁阶段编号已修正为 **Stage 23（BRDG-01～04）/ Stage 24（BRDG-05～08）/ Stage 25（BRDG-09～14）**；BRDG 基础体系 14 模块全部必修，Stage 23 四门正式归档，Stage 24/25 待开展。阶段入口 `experiments/BridgeFoundation01/README.md`、报告 `experiments/BridgeFoundation01/STAGE23_REPORT.md`，统一接口见 `experiments/BridgeFoundation01/CONVENTIONS.md`。
+> 分支 `learning/bridge-foundation-01`；上游建筑基础归档基线 `caec301e747959042ecdb8e9ccc5442291e95637`（ARCH-19 归档后 `learning/architecture-foundation-07` HEAD）；实验目录 `experiments/BridgeFoundation01/`。阶段状态：**正式归档 / 已通过独立审核**（归档日期 2026-12-16；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`）。真实性等级 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达 PHYSICS/ENGINEERING）。跨领域路线桥梁阶段编号已修正为 **Stage 23（BRDG-01～04）/ Stage 24（BRDG-05～08）/ Stage 25（BRDG-09～14）**；BRDG 基础体系 14 模块全部必修，Stage 23 四门正式归档，Stage 24/25 待开展。阶段入口 `experiments/BridgeFoundation01/README.md`、报告 `experiments/BridgeFoundation01/STAGE23_REPORT.md`，统一接口见 `experiments/BridgeFoundation01/CONVENTIONS.md`。
 
 ### 44.1 课程与知识文档
 
@@ -2634,7 +2634,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 ### 44.3 验证结果（以 `validation/*.json` 为权威源）
 
 - **模型结构检查**：5 场景 × 2 变体 × 48 项 = **480 总项；PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（NA 单列不计 PASS；standard：S 25+23NA、C 26+22NA、H 25+23NA、A 28+20NA、P 29+19NA，wide 同结构）。
-- **专项测试（审核通过版本）**：Node **66/66**；负向 **27/27**（原 22 项 + NEG-23～27 均真实触发预期 FAIL）；哈希 **39/39**（五场景 standard/wide 零坡度哈希基线不变）；参数变体 **73/73**；SVG 参数对应 **78/78**；文档路径检查 FAIL 0 + 自检 7/7；归档状态一致性检查 24/24（`experiments/BridgeFoundation01/validation/archive_consistency_report.json`）。
+- **专项测试（审核通过版本）**：Node **66/66**；负向 **27/27**（原 22 项 + NEG-23～27 均真实触发预期 FAIL）；哈希 **39/39**（五场景 standard/wide 零坡度哈希基线不变）；参数变体 **73/73**；SVG 参数对应 **78/78**；文档路径检查 **538/538 PASS（17 份 Markdown，FAIL 0）** + 自检 7/7；归档状态一致性检查 24/24（`experiments/BridgeFoundation01/validation/archive_consistency_report.json`）。
 - **Blender**：5 场景 **262 对象**（33/35/40/57/97），拓扑/非流形/包围盒复核 `ok=true`。
 - **浏览器 QA**：**28/28**，6 张截图（5 场景 overview + compare_view），零页面错误。
 - **视频**：**10/10**（12.0 s / 360 帧 / 30 fps / 1280×720；SHA256 `8697365cf83de9ad76dc388d1170d39634dad007feb942ce5cfb6f27be67bc26`；freezedetect 无冻结；固定相机 S/C/P 各 119/119 帧对对象几何变化、`unchangedPairs=0`、`camera_motion_used=false`）。
@@ -2655,7 +2655,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 - **任务与基线**：在既有分支 `learning/bridge-foundation-01`、基线 `566c1c3df1ffda15901d4f0f14a01fce405d361b` 上完成审核修正；不修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、ARCH-01～19 历史成果、机械历史成果与跨领域统一验收标准；不重建目录、不删除或重渲既有资产。
 - **三项修正**：① `src/core/classifier.js` 刚构桥必须同时具备主梁、桥墩与刚性连接标志，组合体系必须为两个不同已知主体系且各自主体系基本结构特征齐全；② `src/core/layout.js` 支持统一/左右独立引道纵坡，采用“+ 引道远离桥台方向远端升高、− 降低”的约定，按长度计算远端标高并生成坡面几何，`validateLayout()` 校验实际高程差、水平长度、计算坡度、连接连续性和 4% 上限；非零坡度模型生成 `ramp_slab` 几何，零坡度保持原字段与原几何；③ 修复 `lessons/BRDG-01.md` 错误引用为 `knowledge/08_parameters_sources_and_assumptions.md`，新增 `tests/check_document_paths.mjs` 检查 Stage 23 全部 Markdown 本地路径引用（外部 URL 排除，缺失/已删除文件与目录误写判 FAIL，内置 7 项自检）。
-- **回归结果**：Node **66/66**、模型结构检查 **PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（480 总项）、负向 **27/27**（新增 NEG-23～27 均真实触发预期 FAIL）、哈希 **39/39**、参数变体 **73/73**、SVG **78/78**、文档路径检查 **325/325 PASS（17 份 Markdown，FAIL 0）**、自检 7/7、文档一致性 **26/26**、渲染清单 **11/11**。
+- **回归结果**：Node **66/66**、模型结构检查 **PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（480 总项）、负向 **27/27**（新增 NEG-23～27 均真实触发预期 FAIL）、哈希 **39/39**、参数变体 **73/73**、SVG **78/78**、文档路径检查 **325/325 PASS（17 份 Markdown，FAIL 0）**、自检 7/7（审核修正当时口径；归档新增文档引用后重跑为 **538/538 PASS**，见 §44.7）、文档一致性 **26/26**（归档前历史）、渲染清单 **11/11**。
 - **零坡度哈希保持**：五场景 standard 保持 S `e89a586d`、C `48530166`、H `306aaa89`、A `b69145e7`、P `cefc40a3`，wide 保持 `a4705e52` / `2e804027` / `4abcccbf` / `2a91f500` / `405b7092`；原有五场景模型导出、Blender 262 对象、21 SVG、12 秒 MP4、13 关键帧、18 采样帧、6 浏览器视图未受影响。
 - **边界与状态**：新增 **GAP-165（OPEN）**——引道纵坡仅几何表达，未做道路纵断面/竖曲线/排水/规范验算；GAP-157～164 保持 OPEN，历史 GAP-123～156 与 GAP-114 保持 OPEN；真实性等级保持 **STRUCTURE_VALIDATED**；阶段状态在审核修正期保持开发完成 / 待独立审核；2026-12-16 独立技术审核通过后转为 **正式归档 / 已通过独立审核**，见 §44.7。
 
@@ -2663,16 +2663,19 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 - **归档状态**：**Stage 23 正式归档完成**；阶段状态：**正式归档 / 已通过独立审核**（审核日期：2026-12-16；审核结论：独立技术审核通过）。
 - **阶段范围**：阶段编号 Stage 23，课程范围 BRDG-01～04（桥梁类型与基本组成、总体布置与孔径、梁桥、拱桥），四个课程全部必修并完整保留；未压缩为单阶段，未修改 ARCH-01～19 归档状态。
-- **SHA 记录**：最终审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`{{ARCHIVE_SHA}}`（归档提交仅同步状态/文档/索引/证据引用，不冒充审核通过 SHA；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）。
+- **SHA 记录**：最终审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`（归档提交仅同步状态/文档/索引/证据引用，不冒充审核通过 SHA；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）。
 - **阶段入口与证据导航**：
   - 阶段总入口：`experiments/BridgeFoundation01/README.md`（四课学习顺序、五模型入口、验证/日志/渲染证据入口）
   - 阶段报告与归档记录：`experiments/BridgeFoundation01/STAGE23_REPORT.md`（§12 正式归档记录与逐项证据索引）
   - 四门课程：`experiments/BridgeFoundation01/lessons/BRDG-01.md`、`experiments/BridgeFoundation01/lessons/BRDG-02.md`、`experiments/BridgeFoundation01/lessons/BRDG-03.md`、`experiments/BridgeFoundation01/lessons/BRDG-04.md`、`experiments/BridgeFoundation01/lessons/GLOSSARY.md`
   - 五个模型与资产：`experiments/BridgeFoundation01/assets/model_dump.json`、`experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`；交互入口 `experiments/BridgeFoundation01/src/scenes/index.html`、`experiments/BridgeFoundation01/src/scenes/compare.html`
   - 归档验证报告：`experiments/BridgeFoundation01/validation/archive_consistency_report.json`、`experiments/BridgeFoundation01/logs/archive_consistency.log`；文档路径 `experiments/BridgeFoundation01/validation/document_path_report.json`、`experiments/BridgeFoundation01/logs/document_path_check.log`；渲染清单 `experiments/BridgeFoundation01/validation/render_manifest.json`
-- **主要验证结果（沿用审核通过版本真实执行）**：模型结构检查 480 总项 PASS 266 / FAIL 0 / NOT_APPLICABLE 214；Node 66/66；负向 27/27；参数变体 73/73；哈希 39/39（五场景 zero-grade standard/wide 哈希不变）；SVG 78/78；Blender 262 对象；浏览器 28/28；视频 10/10；归档状态一致性检查 24/24。
+- **主要验证结果（沿用审核通过版本真实执行）**：模型结构检查 480 总项 PASS 266 / FAIL 0 / NOT_APPLICABLE 214；Node 66/66；负向 27/27；参数变体 73/73；哈希 39/39（五场景 zero-grade standard/wide 哈希不变）；SVG 78/78；Blender 262 对象；浏览器 28/28；视频 10/10；归档状态一致性检查 24/24；文档路径检查 538/538 PASS（17 份 Markdown，FAIL 0）+ 自检 7/7。
 - **GAP 与真实性边界**：GAP-157～164 全部 OPEN，GAP-165 保持 OPEN，历史 GAP-123～156 与 GAP-114 保持 OPEN；不关闭任何未完成工程验证缺口；真实性等级保持 **STRUCTURE_VALIDATED**，未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。
 - **后续阶段**：Stage 24（BRDG-05～08）待开展；Stage 25（BRDG-09～14）待开展；本归档任务完成后停止，等待下一步指令。
+
+
+
 
 
 

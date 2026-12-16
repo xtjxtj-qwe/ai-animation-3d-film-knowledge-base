@@ -1,0 +1,215 @@
+{
+  "generated_by": "tests/check_stage23_archive.mjs",
+  "generated_at": "2026-12-16T12:16:14.855Z",
+  "task": "BRIDGE-STAGE23-FINAL-ARCHIVE-01",
+  "stage": 23,
+  "courses": "BRDG-01～04",
+  "branch": "learning/bridge-foundation-01",
+  "status": "正式归档 / 已通过独立审核",
+  "audit_sha": "2d8627e6811d767c7e34b79c6b4943497395980a",
+  "archive_commit_sha": "ea1113b82b7fe6a2e759b1eeb56ce50a163654a3",
+  "upstream_architecture_archive_baseline": "caec301e747959042ecdb8e9ccc5442291e95637",
+  "main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+  "archive_date": "2026-12-16",
+  "totals": {
+    "tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "not_applicable": 0
+  },
+  "ok": true,
+  "checks": [
+    {
+      "id": "A01",
+      "desc": "STAGE23_REPORT 顶部/§12 记录 Stage 23、BRDG-01～04、正式归档状态、审核通过 SHA 与审核日期",
+      "file": "experiments/BridgeFoundation01/STAGE23_REPORT.md",
+      "expected": "Stage 23 + BRDG-01～04 + 正式归档 / 已通过独立审核 + audit SHA + 2026-12-16",
+      "actual": "topStatus=true §12=true audit=true",
+      "status": "PASS"
+    },
+    {
+      "id": "A02",
+      "desc": "README 明确本阶段已正式归档并包含课程入口、模型入口、验证/日志/渲染入口与真实性边界",
+      "file": "experiments/BridgeFoundation01/README.md",
+      "expected": "本阶段已正式归档 + 四课入口 + 五模型入口 + 证据入口 + STRUCTURE_VALIDATED",
+      "actual": "archived=true courses=true models=true",
+      "status": "PASS"
+    },
+    {
+      "id": "A03",
+      "desc": "INDEX §44 登记 Stage 23 正式归档并提供阶段入口 README/STAGE23_REPORT 路径",
+      "file": "00_Overview/INDEX.md",
+      "expected": "STATUS + experiments/BridgeFoundation01/README.md + STAGE23_REPORT.md",
+      "actual": "status=true nav=true",
+      "status": "PASS"
+    },
+    {
+      "id": "A04",
+      "desc": "ROADMAP 确认 Stage 23 正式归档、Stage 24/25 待开展、BRDG 14 模块全部必修且未压缩",
+      "file": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "expected": "Stage 23 archived + Stage 24/25 待开展 + 14 modules",
+      "actual": "stage23=true stage24=true pending=true",
+      "status": "PASS"
+    },
+    {
+      "id": "A05",
+      "desc": "GAPS 保留 GAP-157～165 与历史 GAP-123～156 全部 OPEN，未因归档关闭任何未完成缺口",
+      "file": "00_Overview/GAPS.md",
+      "expected": "GAP-157..165 OPEN + GAP-123..156 OPEN",
+      "actual": "newBad=none histBad=none",
+      "status": "PASS"
+    },
+    {
+      "id": "A06",
+      "desc": "CHANGELOG 顶部记录 Stage 23 正式归档、审核 SHA、主要验证结果、真实性等级与后续阶段入口",
+      "file": "00_Overview/CHANGELOG.md",
+      "expected": "archive entry + audit SHA + truthfulness + Stage 24/25",
+      "actual": "archive=true audit=true",
+      "status": "PASS"
+    },
+    {
+      "id": "A07",
+      "desc": "审核通过 SHA 在阶段报告/README/INDEX/ROADMAP/CHANGELOG 均明确记录为 2d8627e…",
+      "file": "STAGE23_REPORT.md; README.md; 00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG}.md",
+      "expected": "2d8627e6811d767c7e34b79c6b4943497395980a",
+      "actual": "allDocsAudit=true",
+      "status": "PASS"
+    },
+    {
+      "id": "A08",
+      "desc": "归档提交 SHA 已在报告/README/INDEX/ROADMAP/CHANGELOG 回填且一致为 40 位 SHA",
+      "file": "STAGE23_REPORT.md; README.md; 00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG}.md",
+      "expected": "consistent 40-hex archive SHA",
+      "actual": "{\"report\":\"ea1113b82b7fe6a2e759b1eeb56ce50a163654a3\",\"readme\":\"ea1113b82b7fe6a2e759b1eeb56ce50a163654a3\",\"index\":\"ea1113b82b7fe6a2e759b1eeb56ce50a163654a3\",\"roadmap\":\"ea1113b82b7fe6a2e759b1eeb56ce50a163654a3\",\"changelog\":\"ea1113b82b7fe6a2e759b1eeb56ce50a163654a3\"}",
+      "status": "PASS"
+    },
+    {
+      "id": "A09",
+      "desc": "审核通过 SHA 与归档提交 SHA 明确区分（不相等，不互相冒充）",
+      "file": "STAGE23_REPORT.md; 00_Overview/CHANGELOG.md",
+      "expected": "archiveSha != auditSha",
+      "actual": "audit=2d8627e archive=ea1113b distinct=true",
+      "status": "PASS"
+    },
+    {
+      "id": "A10",
+      "desc": "归档证据索引中的阶段报告/四课/知识/模型/测试报告/日志/视频/场景入口文件全部真实存在且非空",
+      "file": "experiments/BridgeFoundation01/**",
+      "expected": "44 evidence files exist",
+      "actual": "missing=none",
+      "status": "PASS"
+    },
+    {
+      "id": "A11",
+      "desc": "21 张 SVG 图纸（五场景 15 张 + 六类桥型 6 张）全部存在",
+      "file": "experiments/BridgeFoundation01/drawings/*.svg",
+      "expected": "21 SVG files",
+      "actual": "count=21 missing=none",
+      "status": "PASS"
+    },
+    {
+      "id": "A12",
+      "desc": "视频关键帧 13 张、浏览器视图 6 张、采样帧 18 张全部存在且数量匹配",
+      "file": "experiments/BridgeFoundation01/renders/{keyframes,views,video_frames}",
+      "expected": "13 keyframes + 6 views + 18 sample frames",
+      "actual": "keyframes=13 views=6 samples=18",
+      "status": "PASS"
+    },
+    {
+      "id": "A13",
+      "desc": "五个桥梁模型资产在 model_dump.json 中全部存在且 standard 构件/关系/哈希与基线一致",
+      "file": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "expected": "S/C/H/A/P scenes with baseline hashes & counts",
+      "actual": "S:e89a586d/33 C:48530166/35 H:306aaa89/40 A:b69145e7/57 P:cefc40a3/97",
+      "status": "PASS"
+    },
+    {
+      "id": "A14",
+      "desc": "零坡度模型哈希基线未被改变：当前核心模型构建 standard/wide 哈希与审核基线一致",
+      "file": "experiments/BridgeFoundation01/src/core/model.js; assets/model_dump.json",
+      "expected": "S e89a586d/a4705e52; C 48530166/2e804027; H 306aaa89/4abcccbf; A b69145e7/2a91f500; P cefc40a3/405b7092",
+      "actual": "S:e89a586d/a4705e52 C:48530166/2e804027 H:306aaa89/4abcccbf A:b69145e7/2a91f500 P:cefc40a3/405b7092",
+      "status": "PASS"
+    },
+    {
+      "id": "A15",
+      "desc": "Blender 桥梁资产文件存在且非空（262 对象资产沿用审核通过版本，未重渲）",
+      "file": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+      "expected": "blend exists nonempty",
+      "actual": "1761988 bytes",
+      "status": "PASS"
+    },
+    {
+      "id": "A16",
+      "desc": "12 秒视频文件存在且 SHA256 与审核通过的 video_render_report.json 一致",
+      "file": "experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4",
+      "expected": "sha256=8697365cf83de9ad76dc388d1170d39634dad007feb942ce5cfb6f27be67bc26 + 10/10 report",
+      "actual": "exists=true shaMatch=true",
+      "status": "PASS"
+    },
+    {
+      "id": "A17",
+      "desc": "主要技术验证报告真实结果保持：模型 266/0/214、Node 66/66、负向 27/27、变体 73/73、哈希 39/39、SVG 78/78",
+      "file": "experiments/BridgeFoundation01/validation/{model_structure_checks,node_test_results,negative_test_results,variant_test_results,hash_test_results,svg_parameter_report}.json",
+      "expected": "266/0/214 + 66/66 + 27/27 + 73/73 + 39/39 + 78/78",
+      "actual": "model=266/0/214 node=66/66 neg=27/27 var=73/73 hash=39/39 svg=78/78",
+      "status": "PASS"
+    },
+    {
+      "id": "A18",
+      "desc": "Markdown 本地路径检查报告无 FAIL 且检查器自检全部通过",
+      "file": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "expected": "FAIL=0, self PASS=total",
+      "actual": "files=17 total=538 PASS=538 FAIL=0 self=7/7",
+      "status": "PASS"
+    },
+    {
+      "id": "A19",
+      "desc": "归档前文档一致性报告保留为历史证据（26/26 PASS，未改写验证逻辑）",
+      "file": "experiments/BridgeFoundation01/validation/document_consistency_report.json",
+      "expected": "26/26 PASS historical",
+      "actual": "26/26",
+      "status": "PASS"
+    },
+    {
+      "id": "A20",
+      "desc": "渲染清单 allOk=true、无失败且绑定文件全部真实存在",
+      "file": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "expected": "allOk true + all entries exist",
+      "actual": "files=79 checks=11/11",
+      "status": "PASS"
+    },
+    {
+      "id": "A21",
+      "desc": "自审核通过 SHA 以来核心模型/算法/参数/既有验证逻辑与模型/图纸/视频/资产零修改",
+      "file": "git diff 2d8627e6811d767c7e34b79c6b4943497395980a",
+      "expected": "protected paths diff empty",
+      "actual": "empty",
+      "status": "PASS"
+    },
+    {
+      "id": "A22",
+      "desc": "main 与 origin/main 保持基线 SHA 未修改（分支保护）",
+      "file": "git rev-parse main; git rev-parse origin/main",
+      "expected": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+      "actual": "main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f origin/main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+      "status": "PASS"
+    },
+    {
+      "id": "A23",
+      "desc": "上游建筑基础归档基线 caec301e… 记录保留，ARCH-01～19 归档状态未改（仅文档引用同步）",
+      "file": "00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG}.md",
+      "expected": "caec301e747959042ecdb8e9ccc5442291e95637",
+      "actual": "upstreamRecorded=true",
+      "status": "PASS"
+    },
+    {
+      "id": "A24",
+      "desc": "STAGE23_REPORT 归档章节包含审核结论/日期、证据索引、未解决 GAP 与真实性边界字段",
+      "file": "experiments/BridgeFoundation01/STAGE23_REPORT.md",
+      "expected": "audit conclusion/date + evidence index + GAP + truthfulness",
+      "actual": "fields=true",
+      "status": "PASS"
+    }
+  ]
+}

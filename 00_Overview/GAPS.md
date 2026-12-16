@@ -235,7 +235,7 @@
 
 > **BRIDGE-FOUNDATION-01 独立审核修正记录（2026-12-16，BRDG-STAGE23-REVIEW-FIX-01，开发完成 / 待独立审核）**：在基线 566c1c3df1ffda15901d4f0f14a01fce405d361b 上完成桥型判别器刚构/组合体系修正、引道纵坡几何与校验、文档错误引用修复及文档路径检查。回归真实执行：Node 66/66、模型检查 480 总项 PASS 266 / FAIL 0 / NOT_APPLICABLE 214、负向 27/27（新增 NEG-23～27 均触发预期 FAIL）、哈希 39/39（五场景 standard/wide 零坡度哈希不变）、参数变体 73/73、SVG 78/78、文档路径检查 325/325 PASS + 检查器自检 7/7、文档一致性 26/26、渲染清单 11/11（以 xperiments/BridgeFoundation01/validation/*.json 与 logs/*.log 为准）。新增 **GAP-165（OPEN）**；GAP-157～164 全部保持 OPEN，历史 GAP-123～156 与 GAP-114 保持 OPEN；真实性等级保持 STRUCTURE_VALIDATED，阶段状态保持开发完成 / 待独立审核，未归档，等待独立复核。
 
-> **BRIDGE-FOUNDATION-01 正式归档记录（2026-12-16，BRIDGE-STAGE23-FINAL-ARCHIVE-01，Stage 23 正式归档 / 已通过独立审核）**：Stage 23（BRDG-01～04）独立技术审核通过并正式归档；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`{{ARCHIVE_SHA}}`；分支 `learning/bridge-foundation-01`；归档日期 2026-12-16。归档仅同步状态/文档/索引/证据引用，不修改已审核模型、核心算法、验证逻辑或既有技术证据。**GAP-157～164 全部保持 OPEN；GAP-165（引道纵坡工程设计与验证边界）保持 OPEN；历史 GAP-123～156 与 GAP-114 保持 OPEN；归档阶段未关闭、合并、重编号或删除任何 GAP，也未新增 GAP。** 真实性等级保持 `STRUCTURE_VALIDATED`（未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）；Stage 24（BRDG-05～08）与 Stage 25（BRDG-09～14）待开展，未启动下一阶段。
+> **BRIDGE-FOUNDATION-01 正式归档记录（2026-12-16，BRIDGE-STAGE23-FINAL-ARCHIVE-01，Stage 23 正式归档 / 已通过独立审核）**：Stage 23（BRDG-01～04）独立技术审核通过并正式归档；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`；分支 `learning/bridge-foundation-01`；归档日期 2026-12-16。归档仅同步状态/文档/索引/证据引用，不修改已审核模型、核心算法、验证逻辑或既有技术证据。**GAP-157～164 全部保持 OPEN；GAP-165（引道纵坡工程设计与验证边界）保持 OPEN；历史 GAP-123～156 与 GAP-114 保持 OPEN；归档阶段未关闭、合并、重编号或删除任何 GAP，也未新增 GAP。** 真实性等级保持 `STRUCTURE_VALIDATED`（未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）；Stage 24（BRDG-05～08）与 Stage 25（BRDG-09～14）待开展，未启动下一阶段。
 ## 优先级说明
 
 - P0：阻断「专业级」判定（GAP-009、GAP-045）。
@@ -245,6 +245,7 @@
 - P3：可用性/代理指标改进（GAP-106、GAP-108）。
 
 所有 OPEN 缺口在关闭前，相关条目不得升级到 PRODUCTION。
+
 
 
 

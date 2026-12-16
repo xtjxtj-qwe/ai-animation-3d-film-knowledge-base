@@ -35,10 +35,13 @@
 ## 4. 当前结果摘要（2026-12-16）
 
 - 模型结构检查：480 项总项，PASS 266 / FAIL 0 / NOT_APPLICABLE 214。
-- Node 66/66、负向 27/27、哈希 39/39、参数变体 73/73、SVG 参数对应 78/78；文档路径检查 17 份 Markdown，共 325 项，PASS 325 / FAIL 0，自检 7/7（以 `validation/document_path_report.json` 为准）。
+- Node 66/66、负向 27/27、哈希 39/39、参数变体 73/73、SVG 参数对应 78/78；文档路径检查 17 份 Markdown，共 538 项，PASS 538 / FAIL 0，自检 7/7（归档后重跑结果，以 `validation/document_path_report.json` 为准）；归档状态一致性 24/24（`validation/archive_consistency_report.json`）。
 - Blender：5 场景 262 对象，ok=true。
 - 浏览器 QA 28/28，截图 6 张。
 - 视频 10/10：12 s / 360 帧 / 30 fps / 1280×720，freezedetect 无冻结；S/C/P 各 119/119 帧对对象几何变化。
 - 归档前文档一致性 26/26 保留为历史证据（`validation/document_consistency_report.json`）；归档后状态一致性以 `tests/check_stage23_archive.mjs` 实测与 `validation/archive_consistency_report.json` 为准；渲染清单以 `validation/render_manifest.json` 为准。
+
+
+
 
 
