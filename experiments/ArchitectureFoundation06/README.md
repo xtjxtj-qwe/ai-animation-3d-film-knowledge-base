@@ -13,6 +13,7 @@
 - `knowledge/` 五类正式知识：地下结构构件与空间组织、防水体系与节点、施工顺序与状态变化、程序化建模方法、真实性验证与常见错误。
 - 新 GAP 从 **GAP-130** 起独立登记（见 `00_Overview/GAPS.md`）；ARCH-17 的 GAP-123～129 全部保持 OPEN。
 - **ARCH-18-FIX-01 修正**：`stateAtProgress(stageId, progress, scenario)` 驱动阶段内真实构件进度；土体拆分为坑内可开挖体/坑外保留体；补齐顶板防水与保护层；WP_B 墙面找平层改为四面完整层；穿墙节点补齐大面防水、管根附加层与收头，并以 `waterstops` 区分翼环止水与 `wp_continuous` 防水连续；检查采用 PASS / FAIL / NOT_APPLICABLE 三分类，必需构件缺失判 FAIL；新缺口 GAP-144～148 保持 OPEN。
+- **ARCH-18-FIX-02 修正**：只校正节点特写讲解字幕、课程说明与视频证据的一致性——墙底节点（底板/外墙/止水钢板为已完成结构；S07 出现侧墙防水与阴阳角附加层）、后浇带节点（墙体已完成；S07 出现后浇带与止水带构件，不模拟后期浇筑工艺）、穿墙管道（墙体/套管/管道/止水翼环已安装完成；S07 表现大面防水、管根附加层与收头）；章节重划为 CH-A～CH-F（CH-F 330–360 防水节点特写）；新增 `AUD-16` 字幕语义审计与渲染清单 `node_subtitle_evidence`；模型几何/参数/真实性等级/既有测试标准均未改变。渲染侧另按 `CONVENTIONS.md` §7.3 将保护层与附加层同主防水层分色（仅渲染配色，模型哈希不受影响），修复 S03 段 ≥0.5 s 画面冻结（V05）。
 
 ## 2. 复现命令
 
@@ -42,7 +43,7 @@ node tests/final_audit.mjs
 
 - 唯一参数源：`config/basement.js`（尺寸/土层/水位/防水层次/节点/基坑/回填/阶段/时轴），全部为教学假设。
 - 核心模型：`src/core/model18.js`；施工状态机：`src/core/simulation18.js`（`stateAtProgress` 为阶段内进度权威 API，`stateAt` 仅保留阶段开始兼容语义）。
-- 场景层 `ARCH18.setProgress(p)` 直接调用 `stateAtProgress`；视频底片逐帧保存关键构件状态证据（`validation/component_progress_evidence.json`），**不使用相机轨道作为施工动画证据**。
+- 场景层 `ARCH18.setProgress(p)` 直接调用 `stateAtProgress`；视频底片逐帧保存关键构件状态证据（`validation/component_progress_evidence.json`），**不使用相机轨道作为施工动画证据**。节点特写字幕（330–360 帧 / CH-F）遵循 `CONVENTIONS.md` §7.2 语义规则，并写入 `renders/plates/plate_report.json` 的 `node_subtitle_semantics`。
 - 场景键：`FULL`、`SECTION`、`WP_A`、`WP_B`、`NODE_WALL_SLAB`、`NODE_JOINT`、`NODE_PIPE`、`BACKFILL_BEFORE`、`BACKFILL_DURING`、`BACKFILL_AFTER`。
 - 哈希 schema：`arch18-full-v1`，几何 hash + 全量 hash 双哈希。
 

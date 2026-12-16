@@ -59,10 +59,14 @@ function framePlan(f) {
         cam: { t: [16, -1.0, 0], r: 18, th: 0.9, ph: 1.15 }, hide: ['water'], subtitle: '顶板覆土先于地面恢复，所有覆土位于顶板防水保护层之上' };
   }
   const k = Math.floor((f - 330) / 10);
+  // ARCH-18-FIX-02：节点特写字幕必须区分“已完成结构/安装构件”与“S07 后续防水处理”。
   const map = [
-    { scenario: 'NODE_WALL_SLAB', view: 'slab_node', subtitle: '墙底节点：阴阳角附加层与止水钢板随进度出现' },
-    { scenario: 'NODE_JOINT', view: 'joint_node', subtitle: '施工缝/后浇带：止水带与后浇带空间关系逐项形成' },
-    { scenario: 'NODE_PIPE', view: 'pipe_node', subtitle: '穿墙管道：套管、翼环止水、大面防水与管根收头分层出现' }
+    { scenario: 'NODE_WALL_SLAB', view: 'slab_node',
+      subtitle: '墙底节点：底板、外墙与止水钢板为已完成结构；S07 依次出现侧墙防水与阴阳角附加层' },
+    { scenario: 'NODE_JOINT', view: 'joint_node',
+      subtitle: '后浇带节点：墙体为已完成结构；S07 出现后浇带与止水带构件（仅表达构造关系，不模拟后期浇筑工艺）' },
+    { scenario: 'NODE_PIPE', view: 'pipe_node',
+      subtitle: '穿墙管道：墙体、套管、管道与止水翼环已安装完成；S07 表现大面防水、管根附加层与收头' }
   ];
   const m = map[Math.min(k, 2)];
   return { ...m, stage: 'S07', progress: ((f - 330) % 10) / 9, cut: { x: null, y: null },
@@ -76,9 +80,12 @@ function keyIds(p) {
   if (p.stage === 'S04') return ['SLAB_BASE'];
   if (p.stage === 'S05') return ['WALL_EXT_1','COL_BASE_1','BEAM_BASE_X1'];
   if (p.stage === 'S06') return ['SLAB_ROOF'];
-  if (p.stage === 'S07') return p.scenario.startsWith('NODE_')
-    ? ['NODE_WS_EXTRA','NODE_WS_PLATE','NODE_JOINT_STRIP','NODE_JOINT_BAND','NODE_PIPE_RING','NODE_PIPE_WP_ROOT_W']
-    : ['WP_A_MEM_WALL_1','WP_A_MEM_ROOF','WP_A_PROT_ROOF'];
+  if (p.stage === 'S07') {
+    if (p.scenario === 'NODE_WALL_SLAB') return ['SLAB_BASE','WALL_EXT_1','NODE_WS_PLATE','WP_A_MEM_WALL_1','NODE_WS_EXTRA'];
+    if (p.scenario === 'NODE_JOINT') return ['WALL_EXT_1','WALL_EXT_2','NODE_JOINT_STRIP','NODE_JOINT_BAND'];
+    if (p.scenario === 'NODE_PIPE') return ['WALL_EXT_1','NODE_PIPE_SLEEVE','NODE_PIPE_BODY','NODE_PIPE_RING','NODE_PIPE_WP_WALL','NODE_PIPE_WP_ROOT_W'];
+    return ['WP_A_MEM_WALL_1','WP_A_MEM_ROOF','WP_A_PROT_ROOF'];
+  }
   if (p.stage === 'S08') return ['BACKFILL_1_W','BACKFILL_3_W','BACKFILL_5_W'];
   return ['TOP_SOIL','GROUND_RESTORE'];
 }
@@ -91,12 +98,18 @@ const chapterOf = f => chapters.find(c => f >= c.start && f < c.end) || chapters
 const framesData = [];
 const evidence = [];
 const report = {
-  generated_by: 'tests/render_plates.mjs', revision: 'ARCH-18-FIX-01',
+  generated_by: 'tests/render_plates.mjs', revision: 'ARCH-18-FIX-02',
   generated_at: new Date().toISOString(), stage: 'ARCH-18', frames: N,
   width: 1280, height: 720, chapters: {}, errors: [],
   animation_driver: 'ARCH18.setProgress() -> simulation18.stateAtProgress()',
   camera_motion_used: false,
-  camera_note: '镜头在单个镜头内固定；画面变化来自构件可见性、缩放、位置与透明度，不来自相机轨道。'
+  camera_note: '镜头在单个镜头内固定；画面变化来自构件可见性、缩放、位置与透明度，不来自相机轨道。',
+  subtitle_revision: 'ARCH-18-FIX-02',
+  node_subtitle_semantics: {
+    NODE_WALL_SLAB: '底板/外墙/止水钢板为已完成结构；S07 出现侧墙防水与阴阳角附加层',
+    NODE_JOINT: '墙体为已完成结构；S07 出现后浇带与止水带构件；不模拟后期浇筑工艺',
+    NODE_PIPE: '墙体/套管/管道/止水翼环已安装完成；S07 出现大面防水、管根附加层与收头'
+  }
 };
 const session = await startSession({ debugPort: 9407 });
 let lastKey = '';
@@ -161,7 +174,7 @@ try {
   report.sha256_last = framesData.length ? sha(path.join(OUT, `frame_${String(N-1).padStart(4,'0')}.jpg`)) : null;
   fs.writeFileSync(path.join(OUT, 'plate_report.json'), JSON.stringify(report, null, 2) + '\n');
   fs.writeFileSync(path.join(EXP_DIR, 'validation', 'component_progress_evidence.json'),
-    JSON.stringify({ generated_by: 'tests/render_plates.mjs', revision: 'ARCH-18-FIX-01',
+    JSON.stringify({ generated_by: 'tests/render_plates.mjs', revision: 'ARCH-18-FIX-02',
       generated_at: new Date().toISOString(), frames: evidence.length,
       camera_motion_used: false, component_state_changes: changed, frames_data: evidence }, null, 2) + '\n');
   baseMeta.framesData = framesData;

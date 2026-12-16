@@ -1,7 +1,7 @@
 {
   "schema": "arch18-render-manifest-v1",
   "generated_by": "tests/write_render_manifest.mjs",
-  "generated_at": "2026-12-16T05:19:28.223Z",
+  "generated_at": "2026-12-16T06:28:22.329Z",
   "stage": "ARCH-18 地下结构、防水与回填",
   "status": "开发完成 / 待独立审核",
   "authenticity": "STRUCTURE_VALIDATED",
@@ -670,8 +670,8 @@
     "video": {
       "ok": true,
       "file": "renders/ARCH18_basement_lesson.mp4",
-      "size_bytes": 1773026,
-      "sha256": "26dcde3a2f59d41df081a0724e2b204944ef6af6a5686567c33467b66494f1a5",
+      "size_bytes": 1877162,
+      "sha256": "cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1",
       "duration_s": 12,
       "video": {
         "codec": "h264",
@@ -690,7 +690,7 @@
           "id": "V01",
           "description": "MP4 文件存在且体积合理",
           "ok": true,
-          "detail": "1773026 bytes"
+          "detail": "1877162 bytes"
         },
         {
           "id": "V02",
@@ -733,6 +733,14 @@
       "frames": 360,
       "camera_motion_used": false,
       "component_state_changes": 359
+    },
+    "node_subtitle_evidence": {
+      "subtitle_revision": "ARCH-18-FIX-02",
+      "node_subtitle_semantics": {
+        "NODE_WALL_SLAB": "底板/外墙/止水钢板为已完成结构；S07 出现侧墙防水与阴阳角附加层",
+        "NODE_JOINT": "墙体为已完成结构；S07 出现后浇带与止水带构件；不模拟后期浇筑工艺",
+        "NODE_PIPE": "墙体/套管/管道/止水翼环已安装完成；S07 出现大面防水、管根附加层与收头"
+      }
     }
   },
   "key_files": [
@@ -763,8 +771,8 @@
     {
       "path": "src/scenes/scene.js",
       "optional": false,
-      "size_bytes": 25076,
-      "sha256": "0e695f508df56f02c036971b7a62be1f040ee7a27f0dcc50b632fe373ca1e97b"
+      "size_bytes": 25935,
+      "sha256": "cefd33879545b4556ab084d2f96886b6752f3f0a218764ffb70acbed5e80ab1b"
     },
     {
       "path": "src/scenes/index.html",
@@ -788,19 +796,19 @@
       "path": "assets/model_dump.json",
       "optional": false,
       "size_bytes": 272788,
-      "sha256": "be9e1bbb052043916abf3fbfa418dc077960a64091b2fa03579f9f03efe5503d"
+      "sha256": "f477eb2df9358e23602317f1762705efec61e29c64f7325a41eba303f0bf3695"
     },
     {
       "path": "renders/ARCH18_basement_lesson.mp4",
       "optional": false,
-      "size_bytes": 1773026,
-      "sha256": "26dcde3a2f59d41df081a0724e2b204944ef6af6a5686567c33467b66494f1a5"
+      "size_bytes": 1877162,
+      "sha256": "cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1"
     },
     {
       "path": "assets/basement_library.blend",
       "optional": true,
       "size_bytes": 7493059,
-      "sha256": "f64bc6e7a7b530a18b871e09539f098eda53a2d4e74ac05a26ac1baa32b1fc0b"
+      "sha256": "3186717571d84d1e05e93ed174ace072e6a241158773ac158cf11546fc70a4c6"
     },
     {
       "path": "assets/basement_library.glb",
@@ -849,29 +857,29 @@
       "path": "renders/views/FULL_overview.png",
       "kind": "view",
       "ok": true,
-      "size_bytes": 124702,
-      "sha256": "407b768e802f4d9de71517a4eb072c8976dcdeeaba043ae0e8162e58458095e7"
+      "size_bytes": 125107,
+      "sha256": "ac7af0fd716dab321ea09399db05204e903764446e43abf8f41f057be98b393a"
     },
     {
       "path": "renders/views/SECTION_cut.png",
       "kind": "view",
       "ok": true,
-      "size_bytes": 130366,
-      "sha256": "83b270ad6ac0c934fe8f31df6737d9d41e5d1a5706a85c84201812bcfe96d09a"
+      "size_bytes": 130658,
+      "sha256": "f413acd2ccab89b66aa71271826bf1aa3801ca00c3a0c1a09f6a86bee0f48a95"
     },
     {
       "path": "renders/views/WP_A_waterproof.png",
       "kind": "view",
       "ok": true,
-      "size_bytes": 120814,
-      "sha256": "36685f41b95c856167c4cb2dc5b5f1ff688586477d87fc8aa171d40535cfcbfc"
+      "size_bytes": 120932,
+      "sha256": "448aef7787b6b1ee1ba5a506462673904883c41aba57912450a2ac5443672aab"
     },
     {
       "path": "renders/views/WP_B_waterproof.png",
       "kind": "view",
       "ok": true,
-      "size_bytes": 121321,
-      "sha256": "47140e1153b8c9d1d8c772c1d86a65159ec563459c057bc246727838226215f9"
+      "size_bytes": 121892,
+      "sha256": "8853f8ccc8c48b88d13c754994c4217a5a7cbf5290531bdf3237bd7c830a2b24"
     },
     {
       "path": "renders/views/NODE_WALL_SLAB.png",
@@ -898,8 +906,8 @@
       "path": "renders/views/BACKFILL_AFTER.png",
       "kind": "view",
       "ok": true,
-      "size_bytes": 132328,
-      "sha256": "271ffc6258e892e7751577ca56ba7eaa230ed984f211abf2bfcfbad32199b91b"
+      "size_bytes": 132094,
+      "sha256": "cab6cb295400559189e73b1bbbfc64043042ab2e032075fc51a8edcca705b61d"
     },
     {
       "path": "renders/keyframes/kf_S00_excavation.png",
@@ -926,64 +934,64 @@
       "path": "renders/keyframes/kf_S03_wp_slab.png",
       "kind": "keyframe",
       "ok": true,
-      "size_bytes": 117998,
-      "sha256": "c94d333a8b1cba1fbc2d57915a0bd167a14bb5a940f9f00591992cf42b303fa5"
+      "size_bytes": 119878,
+      "sha256": "c2e5b9816a60f4c08f6d9ff768b68900844c48204e90cab5806ea8392e8e0608"
     },
     {
       "path": "renders/keyframes/kf_S04_slab.png",
       "kind": "keyframe",
       "ok": true,
-      "size_bytes": 120044,
-      "sha256": "f0a4b94e6eee160c2b50134747a81c0cbd550e1bd0d6377b11a7f9200f80ff03"
+      "size_bytes": 120136,
+      "sha256": "e56ce2c9309def41949bb6800ccd725b4edf19d95b6d570a9cb126e613eaca34"
     },
     {
       "path": "renders/keyframes/kf_S05_walls.png",
       "kind": "keyframe",
       "ok": true,
-      "size_bytes": 139349,
-      "sha256": "a18655430ec41d97935c9406083cd40b1e31d951cff320fe6597416bf8753e46"
+      "size_bytes": 139479,
+      "sha256": "0803968ce18d6102c0deb04019a7a64f8b895ed6234d8e76cbc86be357449341"
     },
     {
       "path": "renders/keyframes/kf_S06_roof.png",
       "kind": "keyframe",
       "ok": true,
-      "size_bytes": 155144,
-      "sha256": "ec8a25a19a579149f34a889f6e94579fb870d82362afac61ea4ce58378eede23"
+      "size_bytes": 155260,
+      "sha256": "3639b69d42f374e6bd6dc6d0332f53a3a40030b6174d1325403f9c6711c709aa"
     },
     {
       "path": "renders/keyframes/kf_S07_wp_wall.png",
       "kind": "keyframe",
       "ok": true,
-      "size_bytes": 121568,
-      "sha256": "65f60fd8f567ad1f1880adcdb70bf5f6143c2c409e5809dd855525a5683cfa1e"
+      "size_bytes": 121578,
+      "sha256": "1ac5c69c861f1956199b0a6236af3118406862a291a4c2cd72c0d4c2e335f74e"
     },
     {
       "path": "renders/keyframes/kf_S08_backfill.png",
       "kind": "keyframe",
       "ok": true,
-      "size_bytes": 118490,
-      "sha256": "3f865e845fa568f257ad4b96dd3c036324c2271ad23d00cb14b3d0c284aba5bf"
+      "size_bytes": 118932,
+      "sha256": "9007cb72cae54398df7381993945a2c02daedc7f7b22f560d2bcb920d32f8d15"
     },
     {
       "path": "renders/keyframes/kf_S09_restore.png",
       "kind": "keyframe",
       "ok": true,
-      "size_bytes": 124705,
-      "sha256": "72580016ba048107eb7898f99a9ba473398389bc77a18664ec86904bcf7e2368"
+      "size_bytes": 125105,
+      "sha256": "0404331d55e99a2b25b683fcef4d7ec4299820cfce08fa877a568736550f8698"
     },
     {
       "path": "renders/keyframes/kf_BF_during.png",
       "kind": "keyframe",
       "ok": true,
-      "size_bytes": 126951,
-      "sha256": "db2a289cc9bde06db5df4b46182d9760284634fec8d93b6f58416ea85ce03507"
+      "size_bytes": 127294,
+      "sha256": "4c826d4bf9e26f3241e702bfdfd1c6eec26f32518b5fa6c07faadf7ea05d1355"
     },
     {
       "path": "renders/keyframes/kf_WP_B_system.png",
       "kind": "keyframe",
       "ok": true,
-      "size_bytes": 121321,
-      "sha256": "47140e1153b8c9d1d8c772c1d86a65159ec563459c057bc246727838226215f9"
+      "size_bytes": 121892,
+      "sha256": "8853f8ccc8c48b88d13c754994c4217a5a7cbf5290531bdf3237bd7c830a2b24"
     }
   ],
   "gaps": [

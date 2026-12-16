@@ -90,6 +90,7 @@
 | 哈希不含关系/attrs | M | 改关系哈希不变检出 |
 | 教学参数当工程数据、越级标记 | OV/W/M | 注入 validated=true 检出 |
 | 把几何正确表述为承载力/规范符合 | OV | 文档越级用语检出 |
+| 节点字幕把已完成结构说成“随进度出现”或暗示完整浇筑工艺 | 讲解语义 | AUD-16 字幕语义校验失败 |
 
 ## 验证方法
 - **组检查**：按 OV/S/C/W/N/E/P/M 分组执行，每场景覆盖对应组；每项检查有说明与错误列表，不以测试数量替代质量。
@@ -119,3 +120,8 @@
 - **修正的误判模式**：删除顶板防水/保护层、管根收头、WP_B 找平层、坑内土体等变异必须被对应检查检出；新增负向用例 NEG-15～20。
 - **进度证据链**：`progress_state_tests.json` 证明阶段内构件状态；`component_progress_evidence.json` 证明 360 帧由构件状态驱动且 `camera_motion_used=false`；固定相机 B13/B14 排除相机/字幕伪装。
 - **不提升等级**：新增检查只增强几何、关系、层次与表达一致性证据；未做水密性、抗渗、材料、压实或规范符合性验证，等级仍为 STRUCTURE_VALIDATED。
+
+## ARCH-18-FIX-02 修正说明
+- **讲解语义纳入审计**：`tests/final_audit.mjs` 新增 `AUD-16`，校验 `lesson_meta.json` 三段节点特写字幕关键词、`CH-F`（330–360 帧“防水节点特写”）章节范围，以及 `renders/plates/plate_report.json` 的 `subtitle_revision='ARCH-18-FIX-02'` 与 `node_subtitle_semantics`。
+- **字幕语义规则**：墙底节点须写明底板/外墙/止水钢板为已完成结构、S07 出现侧墙防水与阴阳角附加层；后浇带节点须写明墙体为已完成结构、S07 出现后浇带与止水带构件且不模拟后期浇筑工艺；穿墙管道须写明墙体/套管/管道/止水翼环已安装完成、S07 表现大面防水、管根附加层与收头。
+- **边界不变**：`AUD-16` 只校验讲解与阶段语义一致性，不改变模型几何、参数、检查规则、真实性等级或既有测试标准；`plate_report.json` 的 `revision` 与 `component_progress_evidence.json` 的 `revision` 同步标记为 `ARCH-18-FIX-02`。

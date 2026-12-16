@@ -6,14 +6,14 @@
 
 ## 学习目标
 1. 顺序复述 S00～S09 十阶段及其前置条件，说明每步必须在前一步之后的原因。
-2. 掌握状态机 API `stateAt(stageId, scenario)` 的返回结构与四个状态字段的语义。
+2. 掌握状态机 API `stateAtProgress(stageId, progress, scenario)`（阶段内权威）与兼容入口 `stateAt(stageId, scenario)` 的返回结构与四个状态字段的语义。
 3. 识别各阶段的"暂时暴露状态"与"不能同时出现的状态"对。
 4. 把施工表达理解成构件真实出现/长高/安装/隐藏，而非镜头移动或换贴图。
 5. 能把阶段与场景键（尤其 `BACKFILL_BEFORE/DURING/AFTER`）对应起来并守住真实性边界。
 
 ## 关键概念
 1. **阶段列表**：`config.stages` 固定 S00…S09 十项，Node 与浏览器共用。
-2. **状态机 API**：`stateAt(stageId, scenario) → { stage, states: Map<id,{visible,scaleY,offset_mm,opacity}>, summary }`；浏览器暴露 `ARCHKB.simulation18`。
+2. **状态机 API**：`stateAtProgress(stageId, progress, scenario) → { stage, label, index, progress, states: Map<id,{visible,scaleY,offset_mm,opacity,bottomAnchor,stage,progress}>, summary, model }`（阶段内权威）；`stateAt(stageId, scenario)` 等价 `progress=0.02` 的阶段开始兼容入口；浏览器暴露 `ARCHKB.simulation18`。
 3. **四字段**：`visible`（出现与否）、`scaleY`（自底长出 0→1）、`offset_mm`（从上方落位归零）、`opacity`（暴露/覆盖提示，非真实材料透明）。
 4. **前置条件**：后一阶段建立在前一阶段构件完成之上（垫层→防水→底板→墙→顶板→外墙防水→回填→地面）。
 5. **暴露窗口**：防水完成后、被下一道工序覆盖前，可检查连续性（底板防水 S03、外墙防水 S07）。
@@ -51,7 +51,7 @@
 ### 阶段—场景交叉判据（正交性）
 - `BACKFILL_BEFORE` 对应 S07 后（肥槽空、防水外露）；`BACKFILL_DURING` 对应 S08 中（部分层、`scaleY` 增长）；`BACKFILL_AFTER` 对应 S09（5 层 + 覆土 + 地面）。
 - 固定阶段切相机：`states` 完全不变；固定相机切阶段：相机参数不变——二者互不耦合，是"非镜头移动"判据。
-- 节点构件出现时间：`NODE_WS_PLATE` 随 S04、`NODE_PIPE_SLEEVE` 随 S05、`NODE_JOINT_STRIP` 属后期补浇（概念）；不得全阶段常显。
+- 节点构件出现时间：`NODE_WS_PLATE` 随 S04、`NODE_PIPE_SLEEVE/BODY/RING` 随 S05、`NODE_JOINT_STRIP/BAND` 与 `NODE_WS_EXTRA`、`NODE_PIPE_WP_WALL`/`NODE_PIPE_WP_ROOT_*` 随 S07 作为节点构造/防水构件出现；不得全阶段常显。后浇带浇筑全过程未建模，阶段只表达构造关系。
 - 互斥：`soil_excavation` 退场后 `backfill` 才出现，二者不"双完整"；防水外露与回填覆盖不可同时为真。
 
 ### 典型负向用例（施工阶段组）
@@ -69,7 +69,7 @@
 - 阶段切换不改场景/相机；相机切换是独立 UI（window.ARCH18.camera）——这是"非镜头移动"判据。
 - 互斥由状态机保证：同一 id 单阶段 `visible/scaleY` 唯一；`soil_excavation` S00 后退场、`backfill` S08 才出现，不重叠为完整实体。
 - 前置条件体现在 `summary` 与状态依赖：跳过前置阶段时后续 `visible` 不成立，测试可构造"倒序"负例检出。
-- 节点场景 `NODE_*` 任意阶段可放大，但节点构件出现时间遵循所属阶段（墙底止水钢板随 S04、穿墙套管随 S05）。
+- 节点场景 `NODE_*` 任意阶段可放大，但节点构件出现时间遵循所属阶段（墙底止水钢板随 S04、穿墙套管/管道/翼环随 S05、后浇带/止水带与节点附加层在 S07 作为构造表达出现）。
 
 ## 常见错误
 | 错误 | 后果 | 对应检查 |
@@ -109,3 +109,7 @@
 - **真实构件运动**：S00 坑内土体 `SOIL_<key>_PIT` 自上而下退场、`SOIL_EXCAVATION` 自下而上形成坑空间，坑外土 `SOIL_<key>_OUT_*` 保留；垫层/底板/墙柱梁/顶板按 `scaleY` 自底生长；防水先于保护层；回填按层号逐层推进；覆土先于地面恢复。
 - **测试与证据**：`PG-01..07` 采样 0/0.25/0.5/0.75/1 验证单调性、顺序、确定性；浏览器 `B13/B14` 固定相机验证构件变化；逐帧底片由 `setProgress` 驱动并保存 `component_progress_evidence.json`，`camera_motion_used=false`。相机/镜头/字幕不得作为动画证据。
 - **边界**：进度函数是教学确定性插值，不是工序逻辑、资源约束或真实工期（GAP-144）。
+
+## ARCH-18-FIX-02 修正说明
+- **节点阶段语义**：`NODE_JOINT` 不再写“S04~S06 / 后期补浇（概念）”，按状态机实际为：S05 墙体已完成，S07 后浇带 `NODE_JOINT_STRIP` 与止水带 `NODE_JOINT_BAND` 作为节点构造构件出现；`NODE_WALL_SLAB` 在 S04 形成止水钢板、S05 形成外墙、S07 出现侧墙防水与 `NODE_WS_EXTRA`；`NODE_PIPE` 在 S05 安装套管/管道/翼环、S07 出现大面防水与管根收头。
+- **字幕与讲解一致**：节点特写字幕与课程说明均区分“已完成结构/已安装构件”与“S07 后续防水处理”，并明确后浇带只表达构造关系、不模拟后期浇筑工艺；模型几何/参数/状态机规则未修改。

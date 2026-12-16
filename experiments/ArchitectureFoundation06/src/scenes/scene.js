@@ -37,8 +37,15 @@
     groundwater: 0x3aa6e8,
     backfill: 0x8a6b4a, top_soil: 0x6f8f5a, restored_ground: 0x9aa87a
   };
-  // WP_A / WP_B  bright 区分（即便 type 相同也按 system 上色）
+  // WP_A / WP_B 体系区分：主防水层（卷材/涂膜）按体系上色。
   var WP_SYSTEM_COLOR = { wp_A: 0xff7ab8, wp_B: 0x9b7bf0 };
+  // ARCH-18-FIX-02：保护层与附加层属于不同材料，不能与主防水层同色。
+  // 原因有二：(1) 教学正确性——卷材与细石混凝土保护层必须能在画面上区分；
+  // (2) 视频证据——若保护层与卷材同色，其厚度"生长"在远景中几乎不改变像素，
+  //     S03 段会出现 ≥0.5s 的画面冻结（V05 失败）。此处仅改渲染配色，
+  //     不改变任何构件几何、尺寸、参数、阶段归属与真实性等级。
+  var WP_PROT_COLOR = { wp_A: 0x2fc99b, wp_B: 0x2f8fd6 };   // 保护层：绿 / 青蓝
+  var WP_EXTRA_COLOR = { wp_A: 0xffd166, wp_B: 0xf08a24 };  // 附加层/找平层：黄 / 橙
 
   var state = {
     scenario: 'FULL',
@@ -113,9 +120,13 @@
 
   /* ---------- 材质与几何 ---------- */
   function colorOf(comp) {
-    var c = COLORS[comp.type];
-    if (comp.type && comp.type.indexOf('wp_') === 0 && WP_SYSTEM_COLOR[comp.system]) {
-      c = WP_SYSTEM_COLOR[comp.system];
+    var t = comp.type || '';
+    var sys = comp.system;
+    if (t === 'wp_protection' && WP_PROT_COLOR[sys]) return WP_PROT_COLOR[sys];
+    if (t === 'wp_extra' && WP_EXTRA_COLOR[sys]) return WP_EXTRA_COLOR[sys];
+    var c = COLORS[t];
+    if (t.indexOf('wp_') === 0 && WP_SYSTEM_COLOR[sys]) {
+      c = WP_SYSTEM_COLOR[sys];
     }
     return c == null ? 0xa0a8b0 : c;
   }

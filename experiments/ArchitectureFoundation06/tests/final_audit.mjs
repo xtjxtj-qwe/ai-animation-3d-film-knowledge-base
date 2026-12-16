@@ -130,6 +130,29 @@ check('AUD-15', '三分类检查按场景报告 PASS/FAIL/NOT_APPLICABLE，且�
     ? `PASS=${model.classification.passed} FAIL=${model.classification.failed} NA=${model.classification.not_applicable}`
     : 'missing classification');
 
+/* 10. ARCH-18-FIX-02：节点特写字幕与阶段语义一致性（只校验讲解语义，不改模型/测试标准） */
+const meta = read('src/remotion/lesson_meta.json');
+const platesReportPath = path.join(EXP, 'renders', 'plates', 'plate_report.json');
+const platesReport = fs.existsSync(platesReportPath)
+  ? JSON.parse(fs.readFileSync(platesReportPath, 'utf8')) : null;
+const subOf = prefix => {
+  const f = (meta.framesData || []).find(x => String(x.subtitle || '').startsWith(prefix));
+  return f ? String(f.subtitle) : '';
+};
+const sWall = subOf('墙底节点'), sJoint = subOf('后浇带节点'), sPipe = subOf('穿墙管道');
+const nodeSubtitleOk =
+  /已完成结构/.test(sWall) && /S07/.test(sWall) && /阴阳角附加层/.test(sWall) && !/止水钢板随进度出现/.test(sWall) &&
+  /已完成结构/.test(sJoint) && /不模拟后期浇筑工艺/.test(sJoint) &&
+  /已安装完成/.test(sPipe) && /S07/.test(sPipe) && /管根/.test(sPipe);
+const chF = (meta.chapters || []).find(c => c.id === 'CH-F');
+const chapterOk = !!chF && chF.start === 330 && chF.end === 360 && /防水节点特写/.test(chF.label);
+const plateSemanticsOk = !!platesReport && platesReport.subtitle_revision === 'ARCH-18-FIX-02' &&
+  platesReport.node_subtitle_semantics && platesReport.node_subtitle_semantics.NODE_WALL_SLAB &&
+  platesReport.node_subtitle_semantics.NODE_JOINT && platesReport.node_subtitle_semantics.NODE_PIPE;
+check('AUD-16', '节点特写字幕区分已完成结构与 S07 后续防水处理，后浇带不暗示完整浇筑工艺，章节与画面一致',
+  nodeSubtitleOk && chapterOk && plateSemanticsOk,
+  `wall=${!!sWall} joint=${!!sJoint} pipe=${!!sPipe} CH-F=${chF ? chF.start + '-' + chF.end : 'missing'} semantics=${plateSemanticsOk}`);
+
 const ok = results.every(r => r.ok);
 const out = {
   generated_by: 'tests/final_audit.mjs', generated_at: new Date().toISOString(),

@@ -1,10 +1,10 @@
 {
   "generated_by": "tests/final_audit.mjs",
-  "generated_at": "2026-12-16T05:19:28.533Z",
+  "generated_at": "2026-12-16T06:28:22.656Z",
   "stage": "ARCH-18",
   "ok": true,
-  "total": 35,
-  "passed": 35,
+  "total": 36,
+  "passed": 36,
   "results": [
     {
       "id": "AUD-H-FULL",
@@ -172,7 +172,7 @@
       "id": "AUD-08",
       "desc": "视频文件存在、SHA256 与报告一致且检查全部通过",
       "ok": true,
-      "detail": "sha=26dcde3a2f59d41df081a0724e2b204944ef6af6a5686567c33467b66494f1a5 frames=360"
+      "detail": "sha=cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1 frames=360"
     },
     {
       "id": "AUD-09",
@@ -215,6 +215,12 @@
       "desc": "三分类检查按场景报告 PASS/FAIL/NOT_APPLICABLE，且不适用项不计入通过",
       "ok": true,
       "detail": "PASS=432 FAIL=0 NA=158"
+    },
+    {
+      "id": "AUD-16",
+      "desc": "节点特写字幕区分已完成结构与 S07 后续防水处理，后浇带不暗示完整浇筑工艺，章节与画面一致",
+      "ok": true,
+      "detail": "wall=true joint=true pipe=true CH-F=330-360 semantics=墙体/套管/管道/止水翼环已安装完成；S07 出现大面防水、管根附加层与收头"
     }
   ]
 }

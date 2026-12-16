@@ -85,9 +85,9 @@
 
 `tests/capture_scene.mjs`：**20/20**（8 视图 + 12 关键帧，全部 nonBg>0.05、glError=0、visible>0）；文件在 `renders/views/`、`renders/keyframes/`，结果 `validation/scene_screenshots.json`，日志 `logs/capture_scene.log`。
 
-`tests/render_plates.mjs`：**360/360 帧**，每帧调用 `ARCH18.setStage(stage, progress)` → `stateAtProgress()`；镜头在每个镜头内**固定**（`camera_motion_used=false`），画面变化来自构件可见性、`scaleY`、位置与透明度；内部构造镜头隐藏土体/水位图层、开挖镜头使用高对比开挖空间颜色以保持薄层与坑体可读。逐帧构件状态写入 `validation/component_progress_evidence.json`：`frames=360`、`component_state_changes=359`（相邻帧 359/359 均有构件状态变化）。图版报告 `renders/plates/plate_report.json`，日志 `logs/render_plates.log`。
+`tests/render_plates.mjs`：**360/360 帧**，每帧调用 `ARCH18.setStage(stage, progress)` → `stateAtProgress()`；镜头在每个镜头内**固定**（`camera_motion_used=false`），画面变化来自构件可见性、`scaleY`、位置与透明度；内部构造镜头隐藏土体/水位图层、开挖镜头使用高对比开挖空间颜色以保持薄层与坑体可读；ARCH-18-FIX-02 起保护层/附加层与主防水层分色（见 §14.5），S03 段呈现“卷材铺设 → 保护层覆盖”的真实递进。逐帧构件状态写入 `validation/component_progress_evidence.json`：`frames=360`、`component_state_changes=359`（相邻帧 359/359 均有构件状态变化）。图版报告 `renders/plates/plate_report.json`，日志 `logs/render_plates.log`。
 
-`src/remotion/index.tsx` 叠加章节、阶段标签、真实性标识、字幕与进度条，输出 `renders/ARCH18_basement_lesson.mp4`：H.264 / yuvj420p / 1280×720 / 30 fps / 360 帧 / **12.000 s** / 1,773,026 B / SHA256 `26dcde3a2f59d41df081a0724e2b204944ef6af6a5686567c33467b66494f1a5`；无音轨；`--concurrency=1 --crf=16`（并发 2 在本机不稳定，已改为单并发以保证可复现）。
+`src/remotion/index.tsx` 叠加章节、阶段标签、真实性标识、字幕与进度条，输出 `renders/ARCH18_basement_lesson.mp4`：H.264 / yuvj420p / 1280×720 / 30 fps / 360 帧 / **12.000 s** / **1,877,162 B** / SHA256 `cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1`（ARCH-18-FIX-02 后版本；FIX-01 版本为 1,773,026 B / `26dcde3a2f59d41df081a0724e2b204944ef6af6a5686567c33467b66494f1a5`）；无音轨；`--concurrency=1 --crf=16`（并发 2 在本机不稳定，已改为单并发以保证可复现）；同一输入连续两次渲染输出**字节一致**，渲染具备确定性。
 
 `tests/check_video.mjs`：**5/5 PASS**——V01 文件存在且体积合理、V02 编码/分辨率/帧率、V03 360 帧/12.000 s、V04 六个解码抽帧互异、V05 全片无 ≥0.5 s 冻结段（freezedetect hits=0）。结果 `validation/video_render_report.json`，日志 `logs/video_check.log`、`logs/remotion_render.log`。
 
@@ -141,7 +141,9 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 - **分支**：`learning/architecture-foundation-06`，由远程 `learning/architecture-foundation-05` 归档后 HEAD `9ccf9913a5dfb7392163021ae8d7b98aa0426702` 创建；未切到 `main`、未合并。
 - **实现提交 SHA（原始 ARCH-18）**：`84587a94f5aca91b3c93864004c58ea1549caeff`；基线同步提交 `3edeec504cd90ae5420868fe6847c692cf353b6d`。
 - **ARCH-18-FIX-01 修正提交 SHA**：`64e9277d478a1a0cd9969d5d9283e571d2a59802`（90 files changed, 34814 insertions(+), 3225 deletions(-)）；推送至 `origin/learning/architecture-foundation-06`；SHA 回填提交不预写自引用 SHA。
+- **ARCH-18-FIX-02 修正提交 SHA**：见 §14.7（SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）。
 - **改动范围（FIX-01）**：`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js`、`src/scenes/scene.js`、`tests/*`、`validation/*`、`logs/*`、`renders/*`、`assets/*`、`lessons/*`、`knowledge/*`、`CONVENTIONS.md`、`README.md`、`STAGE18_REPORT.md`、`00_Overview/{GAPS,INDEX,CHANGELOG,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`、`package.json`；未改 `main`、未改 ARCH-01～17。
+- **改动范围（FIX-02）**：仅 `src/scenes/scene.js`（渲染配色）、`tests/render_plates.mjs`（节点字幕、S07 分场景关键构件、章节口径）、`tests/final_audit.mjs`（新增 AUD-16）、`tests/write_render_manifest.mjs`（新增 `node_subtitle_evidence`）、`lessons/ARCH-18-05`、`lessons/ARCH-18-07`、`knowledge/*`（3 篇）、`CONVENTIONS.md`（新增 §7.2 / §7.3）、`README.md`、`STAGE18_REPORT.md`、`00_Overview/{INDEX,CHANGELOG,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`、`src/remotion/lesson_meta.json`、`validation/*`、`logs/*`、`renders/*`；**未改** `config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js` 的几何/参数/检查标准，未改 `main`、未改 ARCH-01～17。
 - **main 未修改**：本地与 `origin/main` 均 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`。
 - **ARCH-01～17 未修改**：相对基线 `3edeec504cd90ae5420868fe6847c692cf353b6d`，`experiments/ArchitectureFoundation01`～`05` 无文件变更；其归档提交与 ARCH-17 FIX-01/归档链保持不变。
 - **GAP 未关闭**：GAP-123～129 全部 OPEN 且原文未改；GAP-130～148 全部 OPEN，登记于 `00_Overview/GAPS.md`；GAP-114 保持 OPEN。
@@ -149,13 +151,14 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 - **ARCH-19 未启动**：仍为独立“未开始”必修课程；建筑基础体系总课程数仍为 19（16 原定 + 3 追加），未合并、未删减。
 - **用户文件**：三个未跟踪 `.miora` 文件 `修复双扇门铰链与内外开启方向.miora`、`开始第九阶段任务.miora`、`第八阶段任务书.miora` 未加入提交，保持原样。
 - **验证证据链（FIX-01 后）**：模型三分类 PASS 432/432、FAIL 0、NA 158；Node 67/67；负向 20/20；进度 7/7；哈希 8/8；文档 8/8；浏览器 33/33；截图 20/20；Blender 87/87；视频 5/5；逐帧图版 360/360（`component_state_changes=359`、`camera_motion_used=false`）；渲染清单通过；最终审计 35/35。均来自本阶段真实执行日志与 `validation/*.json`。
+- **验证证据链（FIX-02 后）**：模型三分类 PASS 432/432、FAIL 0、NA 158；Node 67/67；负向 20/20；进度 7/7；哈希 8/8；文档 8/8；浏览器 33/33；截图 20/20；Blender 87/87；视频 5/5（V05 freezedetect hits=0）；逐帧图版 360/360（`component_state_changes=359`、`camera_motion_used=false`、`plate_report.revision='ARCH-18-FIX-02'`）；渲染清单 `allOk=true`（含 `node_subtitle_evidence`）；最终审计 **36/36**（新增 AUD-16）。全部来自本轮真实执行日志与 `validation/*.json`。
 
 ## 12. 最终交付核对
 
 - [x] 新分支 `learning/architecture-foundation-06`、基线 `9ccf9913a5dfb7392163021ae8d7b98aa0426702`、修正基线 `3edeec504cd90ae5420868fe6847c692cf353b6d`、实验目录 `experiments/ArchitectureFoundation06/`
 - [x] 八课独立文档 + 术语表 + 5 类正式知识文档，每份含 8 个必需小节
 - [x] 唯一参数源、程序化模型、10 场景、两套防水体系（含顶板防水/保护层/覆土）、WP_B 四面完整找平层、三类节点（含管根收头与 `waterstops`/`wp_continuous` 拆分）、基坑水位肥槽回填、`stateAtProgress` 阶段内真实进度
-- [x] 模型 10 场景 58 项三分类检查 PASS 432/432、FAIL 0、NA 158；Node 67/67；负向 20/20；进度 7/7；哈希 8/8；文档 8/8；浏览器 33/33；截图 20/20；Blender 87/87；视频 5/5；最终审计 35/35
+- [x] 模型 10 场景 58 项三分类检查 PASS 432/432、FAIL 0、NA 158；Node 67/67；负向 20/20；进度 7/7；哈希 8/8；文档 8/8；浏览器 33/33；截图 20/20；Blender 87/87；视频 5/5；最终审计 **36/36**（FIX-02 后新增 AUD-16）
 - [x] 8 张 SVG 构造图、BLEND/GLB 资产、12 s 教学短片（360 帧、无冻结段、视频 SHA256 已记录）、360 张固定相机底片与逐帧构件状态证据
 - [x] 真实性等级 `STRUCTURE_VALIDATED`，未越级；GAP-130～148 全部 OPEN，GAP-123～129 未动
 - [x] `INDEX.md` §42、`ROADMAP.md` V1.8/Stage 21/`CHANGELOG.md` 同步；状态为“开发完成 / 待独立审核”，未宣称通过/归档
@@ -233,3 +236,95 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 
 - 修正提交 `64e9277d478a1a0cd9969d5d9283e571d2a59802` 已提交并推送至 `origin/learning/architecture-foundation-06`；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准。
 - 本轮完成后停止，不启动 ARCH-19，等待独立复审。
+
+## 14. ARCH-18-FIX-02 修正记录（节点特写施工顺序字幕与阶段语义校正）
+
+### 14.1 基线锁定与任务边界
+
+- 修正前本地与 `origin/learning/architecture-foundation-06` 均为 `cb9f74be9ab249c002b510bff75dcc453b980823`，ahead/behind 0/0；`origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`。
+- 本轮**只**校正节点特写的讲解字幕、课程说明与视频证据的一致性：不重新设计模型、不扩大任务范围。
+- **未改变**：构件几何、构件尺寸与参数、构件阶段归属、关系语义、真实性等级（仍 `STRUCTURE_VALIDATED`）、既有测试标准与阈值；`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js` **零改动**。
+- 未修改 `main`、未修改 ARCH-01～17、未启动 ARCH-19、未删除任何检查、未降低任何检查标准。
+
+### 14.2 三类节点的施工顺序与阶段语义实测核对
+
+依据 `src/core/simulation18.js` 的 `stageOfComponent()` 与 `stateAtProgress()` 逐阶段、逐进度实测（不是按经验推断）：
+
+| 节点场景 | 已完成结构 / 已安装构件 | 出现阶段 | 后续防水处理（S07） |
+|---|---|---|---|
+| `NODE_WALL_SLAB` | `SLAB_BASE`、`WP_A_MEM_SLAB`、`NODE_WS_PLATE`（止水钢板） | **S04**（止水钢板随底板结构成形）；S05 追加 `WALL_EXT_1` | `WP_A_MEM_WALL_1` 侧墙防水（进度窗口 **0.1–0.6**）、`NODE_WS_EXTRA` 阴阳角附加层（**0.4–0.8**，晚于侧墙防水） |
+| `NODE_JOINT` | `WALL_EXT_1`、`WALL_EXT_2` | **S05** | `NODE_JOINT_STRIP` 后浇带、`NODE_JOINT_BAND` 止水带（随 S07 进度同步生长） |
+| `NODE_PIPE` | `WALL_EXT_1`、`NODE_PIPE_SLEEVE` 套管、`NODE_PIPE_BODY` 管道、`NODE_PIPE_RING` 止水翼环 | **S05** | `NODE_PIPE_WP_WALL` 大面防水（**0.15–0.7**）、`NODE_PIPE_WP_ROOT_W/E/S/N` 管根附加层与收头（**0.62–1**） |
+
+- 阶段归属规则（`stageOfComponent`）：`NODE_WS_PLATE` → S04；`NODE_PIPE_(SLEEVE|BODY|RING)` → S05；其余 `group==='node'` 构件与非 `_SLAB` 防水构件 → S07。
+- **后浇带工艺边界**：本模型仅表达后浇带带体与止水带的**构造关系与出现时机**，未模拟后浇带混凝土浇筑全过程（无支模、无浇筑体积、无龄期与强度发展过程）。因此字幕不得暗示“已完整模拟后浇带施工工艺”。
+
+### 14.3 节点特写字幕口径对照
+
+| 节点 | 修正前字幕（与状态机矛盾） | 修正后字幕 |
+|---|---|---|
+| 墙底 | “阴阳角附加层与止水钢板**随进度出现**”——止水钢板实为 S04 已完成结构 | “墙底节点：底板、外墙与止水钢板为已完成结构；S07 依次出现侧墙防水与阴阳角附加层” |
+| 后浇带 | “止水带与后浇带**空间关系逐项形成**”——暗示完整后浇带工艺 | “后浇带节点：墙体为已完成结构；S07 出现后浇带与止水带构件（仅表达构造关系，不模拟后期浇筑工艺）” |
+| 穿墙管道 | “套管、翼环止水、大面防水与管根收头**分层出现**”——套管/翼环实为 S05 已安装完成 | “穿墙管道：墙体、套管、管道与止水翼环已安装完成；S07 表现大面防水、管根附加层与收头” |
+
+配套修正：
+
+- **S07 分场景关键构件**：原实现对三个节点场景共用同一关键构件清单（含在对应场景并不存在的构件，如 `NODE_WS_PLATE` 出现在 `NODE_PIPE` 场景）；现按场景分别取 `NODE_WALL_SLAB` / `NODE_JOINT` / `NODE_PIPE` 各自的真实构件 ID。
+- **章节重划**：修正前 CH-F（324–360）标注为“地面恢复”，而 330–360 帧实际是节点特写镜头——画面与章节标签不一致。现重划为 CH-A 0–60 基坑开挖与坑底处理、CH-B 60–120 垫层与底板防水、CH-C 120–190 底板结构与外墙柱梁、CH-D 190–250 顶板与外墙/顶板防水、CH-E 250–330 肥槽回填与地面恢复、**CH-F 330–360 防水节点特写**。
+
+### 14.4 修改文件清单
+
+| 类别 | 文件 | 关键内容 |
+|---|---|---|
+| 字幕与镜头 | `tests/render_plates.mjs` | 三类节点字幕改写为 §14.3 口径；S07 分场景 `keyIds`；S03 镜头恢复为 FIX-01 有效机位 `{ t:[0,-6.0,0], r:22, th:0.78, ph:1.15 }`；`plate_report.json` 增加 `subtitle_revision`、`node_subtitle_semantics` |
+| 渲染配色 | `src/scenes/scene.js` | `colorOf()` 拆出 `WP_PROT_COLOR` / `WP_EXTRA_COLOR`，保护层与附加层不再被 `WP_SYSTEM_COLOR` 覆盖（仅渲染层，模型哈希不变） |
+| 审计 | `tests/final_audit.mjs` | 新增 **AUD-16**：校验三条节点字幕关键词、CH-F 章节范围 330–360、`plate_report.json` 的 `subtitle_revision='ARCH-18-FIX-02'` 与 `node_subtitle_semantics` 三项齐全 |
+| 渲染清单 | `tests/write_render_manifest.mjs` | 新增 `validation.node_subtitle_evidence`；`allOk` 增加 FIX-02 语义字段条件，并修正 `allOk` 被赋成末位操作数（非布尔）的问题 |
+| 课程 | `lessons/ARCH-18-05-joints-penetrations.md`、`lessons/ARCH-18-07-construction-stages.md` | 三节点“真实构造逻辑”增加阶段语义段；阶段—场景映射表按 S04/S05/S07 表述；新增 `## ARCH-18-FIX-02 修正说明` |
+| 知识 | `knowledge/KNOWLEDGE_WATERPROOF_SYSTEMS_AND_NODES.md`、`KNOWLEDGE_CONSTRUCTION_SEQUENCE.md`、`KNOWLEDGE_VALIDATION_AND_COMMON_ERRORS.md` | 节点条目补阶段语义与进度窗口；API 表述统一为 `stateAtProgress` 权威；常见错误表新增“节点字幕混淆已完成结构 / 暗示完整浇筑工艺 → AUD-16” |
+| 规范与入口 | `CONVENTIONS.md`（新增 §7.2 节点特写字幕与阶段语义规则、§7.3 防水构件渲染配色规则）、`README.md` | 字幕口径、配色规则与证据落盘位置 |
+| 报告与总览 | `STAGE18_REPORT.md`、`00_Overview/{INDEX,CHANGELOG,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md` | 本节与版本/证据同步 |
+
+### 14.5 视频证据修复：V05 冻结与渲染配色
+
+- **症状**：首次重渲后 `check_video.mjs` 报 `FAIL V05 全片无 ≥0.5s 冻结段落 :: freezedetect hits=1`，命中区间 **3.5 s–4.0 s**（帧 105–119，S03 底板防水段后半程）。
+- **诊断（两个叠加原因）**：
+  1. S03 镜头一度被压到 `r=3.5` 的**退化近景**（`th=1.35, ph=0.15`），相机几乎贴到构件内部，画面只剩一条粉色边缘——第 105 帧与第 118 帧目视几乎完全相同；
+  2. `colorOf()` 原先用 `WP_SYSTEM_COLOR[comp.system]` 覆盖**所有** `wp_*` 类型颜色，`WP_A_MEM_SLAB`（8 mm 卷材）与 `WP_A_PROT_SLAB`（50 mm 保护层）同为粉色 `0xff7ab8`，远景下保护层厚度“生长”几乎不改变像素。逐帧 YAVG 差仅 **0.02–0.05**，远低于约 **0.45** 的冻结判定门槛。
+- **修复**：
+  1. S03 镜头恢复为 FIX-01 的有效机位 `{ t:[0,-6.0,0], r:22, th:0.78, ph:1.15 }`（保持镜头内固定相机，不引入相机运动证据）；
+  2. 按新增的 `CONVENTIONS.md` §7.3 将保护层与附加层同主防水层**分色**：主防水层 WP_A 粉 `0xff7ab8` / WP_B 紫 `0x9b7bf0` 不变；保护层 WP_A 绿 `0x2fc99b` / WP_B 青蓝 `0x2f8fd6`；附加层/找平层 WP_A 黄 `0xffd166` / WP_B 橙 `0xf08a24`。该改动**仅作用于渲染配色**，不改变任何构件几何、尺寸、参数、阶段归属、关系与真实性等级；`hashGeometryOf` 只哈希 `id/type/bbox`，模型几何哈希与全量哈希**不变**（哈希测试 8/8 通过可证）。
+- **结果**：S03 段画面呈现“粉色卷材铺设 → 绿色保护层逐段覆盖 → 完全覆盖”的真实施工递进（底片第 92 / 110 / 118 帧可复核）；全片 `freezedetect hits=0`，**V05 PASS**；同一输入连续两次渲染输出**字节一致**（SHA256 均为 `cb7443c6…42ffd1`），渲染确定性成立。
+- **新视频证据**：`renders/ARCH18_basement_lesson.mp4`，H.264 / yuvj420p / 1280×720 / 30 fps / 360 帧 / 12.000 s / **1,877,162 B** / SHA256 `cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1`。
+
+### 14.6 新增审计证据
+
+| 证据 | 位置 | 内容 |
+|---|---|---|
+| 字幕修订号 | `renders/plates/plate_report.json` → `subtitle_revision` | `ARCH-18-FIX-02`（`revision` 同步） |
+| 节点阶段语义 | `renders/plates/plate_report.json` → `node_subtitle_semantics` | 三节点各一句阶段语义（已完成结构/已安装构件 vs S07 后续防水处理；后浇带明示不模拟浇筑工艺） |
+| 逐帧构件状态 | `validation/component_progress_evidence.json` | `revision='ARCH-18-FIX-02'`、`frames=360`、`component_state_changes=359`、`camera_motion_used=false` |
+| 渲染清单 | `validation/render_manifest.json` → `validation.node_subtitle_evidence` | 引用 `subtitle_revision` 与 `node_subtitle_semantics`；`allOk=true` |
+| 最终审计 | `tests/final_audit.mjs` → **AUD-16** | 字幕关键词 + CH-F 章节范围 330–360 + 语义字段齐全；最终审计 **36/36** |
+
+### 14.7 验证结果与复审
+
+| 检查层 | 结果 | 证据 |
+|---|---|---|
+| 模型三分类（58 项 ×10 场景） | **PASS 432/432、FAIL 0、NA 158** | `validation/model_structure_checks.json` |
+| Node 测试 | **67/67** | `validation/node_test_results.json` |
+| 负向测试 | **20/20** | `validation/negative_test_results.json` |
+| 进度采样（PG-01～07） | **7/7** | `validation/progress_state_tests.json` |
+| 哈希测试 | **8/8** | `validation/hash_test_results.json` |
+| 文档一致性（DC-01～08） | **8/8** | `validation/document_consistency_report.json` |
+| 浏览器 QA（含 B13～B15） | **33/33**，页面错误 0 | `validation/browser_qa_report.json` |
+| 场景截图 | **20/20** | `validation/scene_screenshots.json` |
+| Blender 几何检查 | **87/87** | `validation/blender_geometry_report.json` |
+| 逐帧图版 | **360/360**，`component_state_changes=359` | `renders/plates/plate_report.json` |
+| 视频检查（V01～V05） | **5/5**，freezedetect hits=0 | `validation/video_render_report.json` |
+| 渲染清单 | `allOk=true` | `validation/render_manifest.json` |
+| **最终审计** | **36/36**（新增 AUD-16） | `validation/final_audit_report.json` |
+
+- **提交**：ARCH-18-FIX-02 使用**独立提交**推送至原分支 `learning/architecture-foundation-06`；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准。
+- **保护**：`main` 与 `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 实验目录零变更；三个未跟踪 `.miora` 文件未加入提交；真实性等级仍为 `STRUCTURE_VALIDATED`；GAP-130～148 全部保持 OPEN，未新增、未关闭、未重编号。
+- 本轮完成后**停止**，不启动 ARCH-19，等待独立复审。

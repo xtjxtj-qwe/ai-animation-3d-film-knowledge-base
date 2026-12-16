@@ -96,6 +96,23 @@ scenarioLabel(k)
 - 每个场景按必需构件清单判定；必需构件缺失必须为 `FAIL`，不得因 `if (!obj) return ok()` 误判通过。
 - `NOT_APPLICABLE` 不计入适用检查总数，也不计入通过数；`run()` 返回 `ok,total,passed,failed,not_applicable,results,summary`，每个场景单独报告 `applicable/passed/not_applicable/failed`。
 
+## 7.2 节点特写字幕与阶段语义规则（ARCH-18-FIX-02）
+
+- 节点特写镜头统一为 S07 场景（`NODE_WALL_SLAB` / `NODE_JOINT` / `NODE_PIPE`），章节为 CH-F（330–360 帧“防水节点特写”）。
+- 字幕必须区分**已完成结构/已安装构件**与**S07 后续防水处理**：
+  - 墙底节点：底板、外墙、止水钢板为已完成结构；S07 依次出现侧墙防水与阴阳角附加层 `NODE_WS_EXTRA`。
+  - 后浇带节点：墙体为已完成结构；S07 出现后浇带 `NODE_JOINT_STRIP` 与止水带 `NODE_JOINT_BAND` 构件（仅表达构造关系，**不模拟后期浇筑工艺**）。
+  - 穿墙管道：墙体、套管、管道、止水翼环已安装完成；S07 表现大面防水 `NODE_PIPE_WP_WALL`、管根附加层与收头 `NODE_PIPE_WP_ROOT_*`。
+- 禁止把已在 S04/S05 完成的结构/安装构件描述为“随进度出现”，禁止用字幕暗示模型已完整模拟后浇带混凝土浇筑工艺。
+- 证据落盘：`renders/plates/plate_report.json` 记录 `subtitle_revision='ARCH-18-FIX-02'` 与 `node_subtitle_semantics`；`validation/render_manifest.json` 的 `node_subtitle_evidence` 引用该字段；`final_audit.mjs` 的 `AUD-16` 校验字幕关键词、CH-F 章节范围与语义字段。
+
+## 7.3 防水构件渲染配色规则（ARCH-18-FIX-02）
+
+- 主防水层（`wp_membrane` / `wp_coating`）按体系上色：WP_A 粉 `0xff7ab8`、WP_B 紫 `0x9b7bf0`。
+- 保护层（`wp_protection`）与附加层/找平层（`wp_extra`）**不得与主防水层同色**：保护层 WP_A 绿 `0x2fc99b`、WP_B 青蓝 `0x2f8fd6`；附加层 WP_A 黄 `0xffd166`、WP_B 橙 `0xf08a24`；非体系构件（如止水翼环）沿用 `wp_extra` 类型色。
+- 理由：卷材与细石混凝土保护层在教学上必须可区分；且同色时保护层厚度"生长"在远景中几乎不改变像素，会导致 S03 段出现 ≥0.5 s 画面冻结（V05 失败）。
+- 该规则**仅作用于渲染配色**，不改变任何构件几何、尺寸、参数、阶段归属、关系与真实性等级；模型几何哈希与全量哈希不受影响。
+
 ## 8. 浏览器全局
 
 `index.html` 依次加载：three.min.js → units.js → config/basement.js → core/model18.js → core/simulation18.js → scenes/scene.js → ui 面板 bundle。

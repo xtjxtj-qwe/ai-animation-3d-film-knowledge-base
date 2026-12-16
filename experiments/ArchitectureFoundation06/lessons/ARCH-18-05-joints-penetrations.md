@@ -28,16 +28,19 @@
    - 构件层次（由结构到外）：底板结构 `SLAB_BASE` → 底板防水层 `WP_A_MEM_SLAB`/`WP_B_COAT_SLAB` 在墙根向上转折 → 阴角附加层 `NODE_WS_EXTRA`（`wp_extra`，`layer_index` 大于防水层）→ 外贴防水层继续上翻为 `WP_A_MEM_WALL`/`WP_B_COAT_WALL` → 保护层 → 肥槽回填。
    - 止水钢板 `NODE_WS_PLATE`（`waterstop_plate`）**竖向埋设**在缝截面中部：下半埋入底板混凝土、上半埋入墙身，板宽约 300（教学），与缝两侧各埋约一半；它不参加结构传力，不是受力构件。
    - 防水连续性：底板防水与侧墙防水在此转折搭接，`wp_continuous` 端点落在本节点；附加层覆盖阴角圆弧范围。
+   - **阶段语义**：底板 `SLAB_BASE` 与止水钢板 `NODE_WS_PLATE` 在 S04 随底板结构形成，外墙 `WALL_EXT_<N>` 在 S05 形成，S04/S05 完成后它们都是**已完成的结构构件**；S07 才出现侧墙防水 `WP_A_MEM_WALL`/`WP_B_COAT_WALL`（或找平层）与阴阳角附加层 `NODE_WS_EXTRA`（`wp_extra`），属于**后续防水处理**。讲解与字幕不得把止水钢板说成“随进度出现”。
 2. **节点二：施工缝 / 后浇带（`NODE_JOINT`）**
    - 空间位置：后浇带 `NODE_JOINT_STRIP`（`joint_post_pour`）为一条穿越底板/外墙/顶板的竖向带状缝（教学宽度取 800~1000）；施工缝 `joint_construction` 为局部水平/竖向间歇缝。
    - 构件层次：缝两侧为结构混凝土（`SLAB_BASE`/`WALL_EXT`/`SLAB_ROOF`）→ 缝中部埋设止水带 `NODE_JOINT_BAND`（`waterstop_band`），沿缝通长布置 → 缝口外侧（迎水面）贴防水附加层 `wp_extra` → 外侧防水层/保护层接续。
    - 止水带位置：埋在板/墙厚度中部，带体宽度方向横跨缝两侧、中心对准缝；关系 `joint_at` 指向被切分的结构构件。
    - 防水逻辑：后浇带是结构"后补"的缺口，最容易渗漏，必须靠止水带 + 外侧附加层 + 后期浇筑密实共同成立；仅做其中一项不算完成。
+   - **阶段语义**：本场景中的墙体 `WALL_EXT_1`/`WALL_EXT_2` 在 S05 形成，属于**已完成结构**；后浇带 `NODE_JOINT_STRIP` 与止水带 `NODE_JOINT_BAND` 在 S07 作为节点构造构件出现（随 S07 进度长出）。本模型**没有表达后浇带混凝土浇筑全过程**（无凿毛、清理、支模、浇筑、养护、拆模等工序），只表达构造关系与空间位置，字幕和课程不得暗示已经完整模拟施工工艺。
 3. **节点三：穿墙套管（`NODE_PIPE`）**
    - 空间位置：套管 `NODE_PIPE_SLEEVE`（`sleeve`）预埋穿越外墙 `WALL_EXT_<N>`，轴线水平；管道 `NODE_PIPE_BODY`（`pipe`）从套管内穿过墙体内外侧。
    - 构件层次（沿管轴由内到外）：室内管道 → 套管内间隙（填料密封，概念）→ 墙体 `WALL_EXT` → 套管外壁中部止水翼环 `NODE_PIPE_RING`（`wp_extra`）→ 墙外侧防水层收头于管根 → 保护层 → 回填。
    - 止水翼环位置：焊接在套管外壁**墙体厚度中段**，环形板垂直于管轴，与套管满焊；它增大渗水路径长度，不替代防水节点密封。
    - 关系：`pierces`（管道穿墙/穿套管）、`sleeved_by`（管道被套管套）、`wp_covers`/`wp_continuous`（防水层在管根收头并与外墙防水连续）。
+   - **阶段语义**：墙体 `WALL_EXT_<N>` 与套管 `NODE_PIPE_SLEEVE`、管道 `NODE_PIPE_BODY`、止水翼环 `NODE_PIPE_RING` 在 S05 已安装完成，属于**已完成结构/安装构件**；S07 主要表现大面防水 `NODE_PIPE_WP_WALL`（先，约进度 0.15~0.7）、管根附加防水与收头 `NODE_PIPE_WP_ROOT_W/E/S/N`（后，约进度 0.62~1）。讲解与字幕必须区分结构安装与后续防水施工，不得把套管/翼环说成随防水进度出现。
 
 ### 三节点构件清单（按规范 ID 查询，契约 §10）
 
@@ -135,7 +138,7 @@
 - ← 课程 02：墙底施工缝由墙—板 `adjacent` 接触关系定位，止水钢板不计入 `support`。
 - ← 课程 04：节点是防水连续性 `wp_continuous` 的断点风险处，靠 `wp_extra` 补强。
 - → 课程 06：外墙防水在穿墙套管处收头，肥槽回填从保护层外侧填筑。
-- → 课程 07：`NODE_WS_PLATE` 随 S04 埋设、`NODE_PIPE_SLEEVE` 随 S05 预埋、`NODE_JOINT_STRIP` 属后期补浇。
+- → 课程 07：`NODE_WS_PLATE` 随 S04 底板结构形成、`NODE_PIPE_SLEEVE/BODY/RING` 随 S05 外墙安装完成；`NODE_JOINT_STRIP`/`NODE_JOINT_BAND` 与 `NODE_WS_EXTRA`、管根防水在 S07 作为节点构造/防水构件出现（不模拟后期浇筑工艺）。
 
 ### 节点落地检查清单（逐项核对）
 - [ ] 三节点场景 ID 齐全：`NODE_WS_*` / `NODE_JOINT_*` / `NODE_PIPE_*`
@@ -156,10 +159,17 @@
 - **变形缝未独立建模**：无 `deformation_joint` type，以止水带 + 后浇带概念表达，需后续评估是否新增构件。
 - **密封材料未指定**：套管填料、遇水膨胀止水条、密封胶等未做材料取值与耐久性校核。
 - **水压未校核**：节点抗渗路径在水头 −2000 以下是否足够未计算（GAP 待补）。
-- **施工顺序关联**：节点实际安装时机在课程 07 施工阶段中仅部分体现（后浇带属后期浇筑），未细化到每道工序。
+- **施工顺序关联**：节点构件按所属阶段出现（`NODE_WS_PLATE` S04、`NODE_PIPE_SLEEVE/BODY/RING` S05、其余节点构件与节点防水 S07），但未细化到每道真实工序；后浇带混凝土浇筑全过程未建模（仅构造关系表达，见 GAP-134、GAP-136）。
 
 ## ARCH-18-FIX-01 修正说明
 - **穿墙管道方向修正**：`NODE_PIPE_BODY` 与 `NODE_PIPE_SLEEVE` 改为沿 Y 轴穿过墙厚，`NODE_PIPE_RING` 为垂直于管轴的翼环薄板；不再用竖向管线冒充穿墙管。
 - **补齐大面防水与管根收头**：新增 `NODE_PIPE_WP_WALL`（穿墙处大面防水，`wp_covers` 覆盖 `WALL_EXT_1`）及 `NODE_PIPE_WP_ROOT_W/E/S/N` 四个管根附加防水/收头构件（`wp_extra`，`layer_index=4`）；`wp_continuous` 只连接 `NODE_PIPE_WP_WALL` 与四个管根附加层。
 - **拆分止水与防水连续**：`NODE_PIPE_RING → NODE_PIPE_SLEEVE` 使用 `waterstops` 关系，表示钢止水构造；禁止把翼环/套管几何相邻写成 `wp_continuous`。检查 WP14/NT09 专门拦截这种误用，负向用例 NEG-17/18 验证。
 - **边界**：管根附加层为矩形分层示意，未表达圆弧过渡、密封膏/止水条/焊接工艺与材料性能（GAP-146/147）；节点仍非施工图。
+
+## ARCH-18-FIX-02 修正说明
+- **节点特写字幕与阶段语义**：节点特写镜头（视频 330~360 帧 / CH-F）统一为 S07 场景，字幕明确区分“已完成结构/已安装构件”与“S07 后续防水处理”：
+  - `NODE_WALL_SLAB`：底板、外墙与止水钢板为已完成结构；S07 依次出现侧墙防水与阴阳角附加层。
+  - `NODE_JOINT`：墙体为已完成结构；S07 出现后浇带与止水带构件（仅表达构造关系，不模拟后期浇筑工艺）。
+  - `NODE_PIPE`：墙体、套管、管道与止水翼环已安装完成；S07 表现大面防水、管根附加层与收头。
+- **状态机核对**：S04 可见 `SLAB_BASE`、`WP_A_MEM_SLAB`、`NODE_WS_PLATE`；S05 增加 `WALL_EXT_1` 及 `NODE_PIPE_SLEEVE/BODY/RING`；S07 增加 `WP_A_MEM_WALL_1`、`NODE_WS_EXTRA`（0.4~0.8 窗口，晚于侧墙防水 0.1~0.6）、`NODE_JOINT_STRIP/BAND`、`NODE_PIPE_WP_WALL`（0.15~0.7）与 `NODE_PIPE_WP_ROOT_*`（0.62~1）。模型几何、参数、真实性等级与既有测试标准均未改变。

@@ -17,6 +17,26 @@
 
 ---
 
+## 2026-12-16（ARCH-18-FIX-02 · 节点特写施工顺序字幕与阶段语义校正）
+- 变更类型：修改（ARCH-18 定点修正：只校正节点特写讲解字幕、课程说明与视频证据的一致性；不重新设计模型、不扩大任务范围；不开启新阶段、不改 `main`、不改 ARCH-01～17、不启动 ARCH-19、不删除检查/不降低标准；状态保持“开发完成 / 待独立审核”，真实性保持 `STRUCTURE_VALIDATED`）
+- 涉及条目：ARCH-18 地下结构 / 防水体系与节点 / 施工缝后浇带穿墙节点 / 施工阶段；`experiments/ArchitectureFoundation06/`（`src/scenes/scene.js`、`tests/render_plates.mjs`、`tests/final_audit.mjs`、`tests/write_render_manifest.mjs`、`src/remotion/lesson_meta.json`、`lessons/ARCH-18-05`、`lessons/ARCH-18-07`、`knowledge/KNOWLEDGE_WATERPROOF_SYSTEMS_AND_NODES.md`、`knowledge/KNOWLEDGE_CONSTRUCTION_SEQUENCE.md`、`knowledge/KNOWLEDGE_VALIDATION_AND_COMMON_ERRORS.md`、`CONVENTIONS.md`、`README.md`、`STAGE18_REPORT.md`、`validation/*`、`logs/*`、`renders/*`）；`00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`
+- 知识来源：ARCH-18-FIX-02 任务书；GB 50108-2008、GB 50208-2011、GB 50010-2010（2015 年版）、GB 50007-2011、JGJ 120-2012（仅术语/概念核对，未做规范符合性结论）
+- 变更内容：
+  - **A 节点阶段语义实测核对**：按 `simulation18.js` 的 `stageOfComponent()` 与 `stateAtProgress()` 逐阶段逐进度实测——墙底节点 `SLAB_BASE`/`WP_A_MEM_SLAB`/`NODE_WS_PLATE` 为 **S04 已完成结构**（S05 追加 `WALL_EXT_1`，S07 出现 `WP_A_MEM_WALL_1` 0.1–0.6 与 `NODE_WS_EXTRA` 0.4–0.8）；后浇带节点 `WALL_EXT_1/2` 为 **S05 已完成结构**（S07 才出现 `NODE_JOINT_STRIP`/`NODE_JOINT_BAND`）；穿墙管道 `WALL_EXT_1`/`NODE_PIPE_SLEEVE`/`BODY`/`RING` 为 **S05 已安装完成**（S07 出现 `NODE_PIPE_WP_WALL` 0.15–0.7 与 `NODE_PIPE_WP_ROOT_W/E/S/N` 0.62–1）。
+  - **B 字幕口径校正**：三条节点字幕改为区分“已完成结构/已安装构件”与“S07 后续防水处理”；后浇带字幕明示“仅表达构造关系，不模拟后期浇筑工艺”（本模型未模拟后浇带混凝土浇筑全过程）。
+  - **C 关键构件与章节口径**：S07 关键构件由三个节点共用同一清单改为按场景分别取真实构件 ID；章节重划为 CH-A～CH-F，**CH-F 330–360 = 防水节点特写**（修正前 CH-F 标注“地面恢复”而实际画面为节点特写）。
+  - **D 视频证据修复（V05）**：首轮重渲 `freezedetect hits=1`（命中 3.5–4.0 s / 帧 105–119）。根因为 S03 镜头被压到 `r=3.5` 退化近景，且 `WP_A_MEM_SLAB`（8 mm 卷材）与 `WP_A_PROT_SLAB`（50 mm 保护层）被 `WP_SYSTEM_COLOR` 覆盖为同一粉色导致保护层生长几乎不改变像素（逐帧 YAVG 差 0.02–0.05，低于约 0.45 门槛）。修复：恢复 S03 有效机位 `{ t:[0,-6.0,0], r:22, th:0.78, ph:1.15 }`，并按新增 `CONVENTIONS.md` §7.3 将保护层/附加层同主防水层分色（保护层 WP_A 绿 `0x2fc99b`/WP_B 青蓝 `0x2f8fd6`；附加层 WP_A 黄 `0xffd166`/WP_B 橙 `0xf08a24`）——**仅渲染配色，模型几何与全量哈希不变**。
+  - **E 审计与证据**：新增最终审计 **AUD-16**（字幕关键词 + CH-F 章节范围 330–360 + `plate_report.json` 的 `subtitle_revision='ARCH-18-FIX-02'` 与 `node_subtitle_semantics` 三项齐全）；渲染清单新增 `validation.node_subtitle_evidence` 并纳入 `allOk`；修正 `allOk` 被赋成末位 `&&` 操作数（非布尔）的问题。
+  - **F 文档同步**：`lessons/ARCH-18-05`、`lessons/ARCH-18-07` 与三篇知识文档补阶段语义段与 FIX-02 修正说明；`CONVENTIONS.md` 新增 §7.2 节点特写字幕与阶段语义规则、§7.3 防水构件渲染配色规则；`README.md`、`STAGE18_REPORT.md`（新增 §14）、INDEX §42 与 ROADMAP V1.9 同步。
+  - **验证结果（FIX-02 后真实执行）**：模型三分类 58 项 ×10 场景 **PASS 432/432、FAIL 0、NOT_APPLICABLE 158**；Node 67/67；负向 20/20；进度 7/7；哈希 8/8；文档一致性 8/8；浏览器 33/33（含 B13～B15）；截图 20/20；Blender 87/87；视频 5/5（12 s / 360 帧 / **freezedetect hits=0** / sha256 `cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1` / 1,877,162 B，两次渲染字节一致）；逐帧图版 360/360（`component_state_changes=359`、`camera_motion_used=false`、`plate_report.revision='ARCH-18-FIX-02'`）；渲染清单 `allOk=true`；最终审计 **36/36**。
+- 验证方式：全部验证脚本真实重跑，结果以 `experiments/ArchitectureFoundation06/validation/*.json` 与 `logs/*.log` 为权威源；节点阶段语义以 `stateAtProgress` 实测为准，字幕口径以 `plate_report.json` 与 AUD-16 为准
+- 适用技术版本：Blender 4.5.10 LTS / Three.js r160 / Remotion 4 / React 18.3 / TypeScript 5.6 / Node v22（未升级）
+- 实际项目验证：是（`experiments/ArchitectureFoundation06/`）；真实性等级 `STRUCTURE_VALIDATED`；状态“开发完成 / 待独立审核”，未正式审核、未归档
+- 仓库保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 未修改；`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js` 零改动；用户未跟踪 `.miora` 文件未提交；未启动 ARCH-19；GAP-130～148 全部保持 OPEN，未新增、未关闭、未重编号
+- 提交 SHA：修正基线 `cb9f74be9ab249c002b510bff75dcc453b980823`；修正提交与推送 SHA 见 `experiments/ArchitectureFoundation06/STAGE18_REPORT.md` §11、§14（以 `git rev-parse HEAD` 为准）
+
+---
+
 ## 2026-12-16（ARCH-18-FIX-01 · 地下结构施工状态机、防水体系完整性与验证规则修正）
 - 变更类型：修改（ARCH-18 定点技术修正：真实构件进度状态机、土体开挖分段退场、顶板防水体系、WP_B 四面找平层、穿墙管根防水与关系拆分、检查三分类与新增负向/进度测试、固定相机逐帧证据与文档同步；不开启新阶段、不改 `main`、不改 ARCH-01～17、不启动 ARCH-19、不删除检查/不降低标准；状态保持“开发完成 / 待独立审核”，真实性保持 `STRUCTURE_VALIDATED`）
 - 涉及条目：ARCH-18 地下结构 / 防水体系 / 施工缝后浇带穿墙节点 / 基坑回填 / 施工阶段 / 程序化综合；`experiments/ArchitectureFoundation06/`（`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js`、`src/scenes/scene.js`、`tests/*`、`validation/*`、`logs/*`、`renders/*`、`assets/*`、`lessons/*`、`knowledge/*`、`CONVENTIONS.md`、`README.md`、`STAGE18_REPORT.md`）；`00_Overview/{GAPS,INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`；`package.json`
