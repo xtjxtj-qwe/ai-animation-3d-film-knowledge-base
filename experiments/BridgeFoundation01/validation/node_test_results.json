@@ -1,0 +1,209 @@
+{
+  "generated_by": "tests/node_tests.mjs",
+  "generated_at": "2026-12-16T10:29:54.422Z",
+  "stage": 23,
+  "totals": {
+    "tests": 39,
+    "passed": 39,
+    "failed": 0,
+    "not_applicable": 0
+  },
+  "tests": [
+    {
+      "name": "classify positive beam",
+      "status": "PASS",
+      "detail": "beam :: 主梁通过支座传至桥墩/桥台，构成梁体系"
+    },
+    {
+      "name": "classify positive arch",
+      "status": "PASS",
+      "detail": "arch :: 主拱圈与两端拱脚支承共同构成拱体系"
+    },
+    {
+      "name": "classify positive rigid_frame",
+      "status": "PASS",
+      "detail": "rigid_frame :: 主梁与桥墩刚性连接，未通过支座形成铰接支承"
+    },
+    {
+      "name": "classify positive cable_stayed",
+      "status": "PASS",
+      "detail": "cable_stayed :: 塔—斜拉索—主梁锚固组合构成斜拉体系"
+    },
+    {
+      "name": "classify positive suspension",
+      "status": "PASS",
+      "detail": "suspension :: 塔—主缆—吊索—锚碇组合构成悬索体系"
+    },
+    {
+      "name": "classify positive composite",
+      "status": "PASS",
+      "detail": "composite :: 检测到多种主体系组合: arch + beam"
+    },
+    {
+      "name": "classify negative empty input",
+      "status": "PASS",
+      "detail": "invalid_no_primary_system :: 未识别到梁、拱、刚构、索体系或组合体系特征"
+    },
+    {
+      "name": "classify negative arch missing springing",
+      "status": "PASS",
+      "detail": "invalid_arch_incomplete :: 拱桥必须有两个拱脚支承（起拱点）"
+    },
+    {
+      "name": "classify negative cable system incomplete",
+      "status": "PASS",
+      "detail": "invalid_cable_system_incomplete :: 索体系特征不完整：需塔/索/锚固或主缆/吊索/锚碇成套出现"
+    },
+    {
+      "name": "classify negative beam missing bearing_supports",
+      "status": "PASS",
+      "detail": "invalid_beam_incomplete :: 梁桥必须有至少两处支座支承"
+    },
+    {
+      "name": "classify negative mixed beam+arch without combined declaration",
+      "status": "PASS",
+      "detail": "ambiguous_multiple_systems :: 检测到多个未声明为组合体系的主体系: arch, beam"
+    },
+    {
+      "name": "classify negative composite only one system declared",
+      "status": "PASS",
+      "detail": "invalid_composite_incomplete :: 组合体系必须至少声明两种共同工作的主体系"
+    },
+    {
+      "name": "classify negative null input",
+      "status": "PASS",
+      "detail": "invalid_input :: 缺少桥梁特征对象"
+    },
+    {
+      "name": "component parts four-way classification",
+      "status": "PASS",
+      "detail": "four-way"
+    },
+    {
+      "name": "component dictionary covers all model component types",
+      "status": "PASS",
+      "detail": "dictionary"
+    },
+    {
+      "name": "config has 14 bridge modules all required",
+      "status": "PASS",
+      "detail": "14"
+    },
+    {
+      "name": "config bridge stages are 23/24/25 only",
+      "status": "PASS",
+      "detail": "23,24,25"
+    },
+    {
+      "name": "config has six bridge types",
+      "status": "PASS",
+      "detail": "beam,arch,rigid_frame,cable_stayed,suspension,composite"
+    },
+    {
+      "name": "layout spans sum + 2 abutments = bridge length",
+      "status": "PASS",
+      "detail": "42400"
+    },
+    {
+      "name": "layout support stations count spans+1",
+      "status": "PASS",
+      "detail": "[1200,19200,41200]"
+    },
+    {
+      "name": "layout cross-section exact deck width",
+      "status": "PASS",
+      "detail": "12000"
+    },
+    {
+      "name": "layout z ordering deck>soffit>riverbed",
+      "status": "PASS",
+      "detail": "0/-260/-8500"
+    },
+    {
+      "name": "layout approaches at deck level both sides",
+      "status": "PASS",
+      "detail": "[0,0]"
+    },
+    {
+      "name": "layout validation returns ok",
+      "status": "PASS",
+      "detail": "[]"
+    },
+    {
+      "name": "layout rejects negative span",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "arch axis circle endpoints & crown",
+      "status": "PASS",
+      "detail": "[[-12000,0],[12000,0],[0,4800]]"
+    },
+    {
+      "name": "arch axis circle arc length > span and < span+2*rise",
+      "status": "PASS",
+      "detail": "26473.0"
+    },
+    {
+      "name": "arch axis parabola endpoints & crown",
+      "status": "PASS",
+      "detail": "[[-12000,0],[12000,0],[0,4800]]"
+    },
+    {
+      "name": "arch axis parabola arc length > span and < span+2*rise",
+      "status": "PASS",
+      "detail": "26349.7"
+    },
+    {
+      "name": "arch axis catenary endpoints & crown",
+      "status": "PASS",
+      "detail": "[[-12000,9.094947017729282e-13],[12000,9.094947017729282e-13],[0,4800]]"
+    },
+    {
+      "name": "arch axis catenary arc length > span and < span+2*rise",
+      "status": "PASS",
+      "detail": "26384.9"
+    },
+    {
+      "name": "arch axis rejects negative rise",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "arch axis rejects unknown type",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "arch rise parameter changes axis length",
+      "status": "PASS",
+      "detail": "24623.1 < 28330.3"
+    },
+    {
+      "name": "five independent scene models exist",
+      "status": "PASS",
+      "detail": "S,C,H,A,P"
+    },
+    {
+      "name": "all models declare deck_level_mm and pier_stations",
+      "status": "PASS",
+      "detail": "protocol"
+    },
+    {
+      "name": "all standard models pass checks",
+      "status": "PASS",
+      "detail": "scene checks"
+    },
+    {
+      "name": "continuous and simply supported models structurally distinct",
+      "status": "PASS",
+      "detail": "S vs C"
+    },
+    {
+      "name": "six bridge type schematic drawings metadata defined",
+      "status": "PASS",
+      "detail": "six types"
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,34 @@
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const EXP = path.resolve(__dirname, '..');
+const M = require('../src/core/model.js');
+const U = require('../../ArchitectureFoundation01/src/core/units.js');
+const tests = [];
+const add = (name, ok, detail) => tests.push({ name, status: ok ? 'PASS' : 'FAIL', detail: detail || '' });
+for (const s of M.SCENES) {
+  const a = M.build(s, 'standard'), b = M.build(s, 'standard');
+  add(`${s} repeated build hash identical`, a.hash === b.hash && a.hash_full === b.hash_full, `${a.hash}/${a.hash_full}`);
+  add(`${s} standard vs wide hash differs`, M.build(s, 'standard').hash !== M.build(s, 'wide').hash, `${M.build(s, 'standard').hash} vs ${M.build(s, 'wide').hash}`);
+  add(`${s} hash format 8 hex`, /^[0-9a-f]{8}$/.test(a.hash) && /^[0-9a-f]{8}$/.test(a.hash_full), `${a.hash}/${a.hash_full}`);
+}
+const aBase = M.build('A', 'standard', { arch_axis: 'circle', rise_ratio: 0.2 });
+const aPar = M.build('A', 'standard', { arch_axis: 'parabola', rise_ratio: 0.2 });
+const aCat = M.build('A', 'standard', { arch_axis: 'catenary', rise_ratio: 0.2 });
+add('A axis overrides produce distinct hashes', new Set([aBase.hash, aPar.hash, aCat.hash]).size === 3, `${aBase.hash}/${aPar.hash}/${aCat.hash}`);
+const aR1 = M.build('A', 'standard', { rise_ratio: 0.12 }), aR2 = M.build('A', 'standard', { rise_ratio: 0.28 });
+add('A rise overrides produce distinct hashes', aR1.hash !== aR2.hash && aR1.hash !== aBase.hash, `${aR1.hash}/${aR2.hash}`);
+add('stableStringify key order independent', U.stableStringify({ b: 1, a: 2 }) === U.stableStringify({ a: 2, b: 1 }), U.stableStringify({ b: 1, a: 2 }));
+add('hashOf same content identical', U.hashOf({ x: 1, y: [2, 3] }) === U.hashOf({ y: [2, 3], x: 1 }), U.hashOf({ x: 1, y: [2, 3] }));
+add('hashOf changed numeric value differs', U.hashOf({ x: 1 }) !== U.hashOf({ x: 2 }), `${U.hashOf({ x: 1 })}/${U.hashOf({ x: 2 })}`);
+const wide = M.build('S', 'wide');
+add('wide variant differs only in width-derived geometry and hash', wide.params.deck_width_mm === 16000 && wide.components.length === M.build('S', 'standard').components.length, `${wide.components.length} comps`);
+const passed = tests.filter(t => t.status === 'PASS').length, failed = tests.filter(t => t.status === 'FAIL').length;
+const out = { generated_by: 'tests/hash_tests.mjs', generated_at: new Date().toISOString(), stage: 23, totals: { tests: tests.length, passed, failed, not_applicable: 0 }, tests, ok: failed === 0 };
+fs.writeFileSync(path.join(EXP, 'validation', 'hash_test_results.json'), JSON.stringify(out, null, 2) + '\n');
+fs.appendFileSync(path.join(EXP, 'logs', 'hash_tests.log'), `[${new Date().toISOString()}] HASH TESTS PASS=${passed}/${tests.length} FAIL=${failed} NA=0\n` + tests.map(t => `${t.status} ${t.name} :: ${t.detail}`).join('\n') + '\n');
+console.log(`HASH TESTS PASS=${passed}/${tests.length} FAIL=${failed}`);
+if (failed) process.exitCode = 1;

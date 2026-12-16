@@ -1,0 +1,123 @@
+[2026-12-16T10:16:00.661Z] NODE TESTS PASS=39/42 FAIL=3 NA=0
+PASS classify positive beam :: beam :: 主梁通过支座传至桥墩/桥台，构成梁体系
+PASS classify positive arch :: arch :: 主拱圈与两端拱脚支承共同构成拱体系
+FAIL classify positive rigid_frame :: ambiguous_multiple_systems :: 检测到多个未声明为组合体系的主体系: rigid_frame, beam
+PASS classify positive cable_stayed :: cable_stayed :: 塔—斜拉索—主梁锚固组合构成斜拉体系
+PASS classify positive suspension :: suspension :: 塔—主缆—吊索—锚碇组合构成悬索体系
+PASS classify positive composite :: composite :: 检测到多种主体系组合: arch + beam
+PASS classify negative empty input :: invalid_no_primary_system :: 未识别到梁、拱、刚构、索体系或组合体系特征
+PASS classify negative arch missing springing :: invalid_arch_incomplete :: 拱桥必须有两个拱脚支承（起拱点）
+PASS classify negative cable system incomplete :: invalid_cable_system_incomplete :: 索体系特征不完整：需塔/索/锚固或主缆/吊索/锚碇成套出现
+PASS classify negative beam missing bearing_supports :: invalid_beam_incomplete :: 梁桥必须有至少两处支座支承
+PASS classify negative mixed beam+arch without combined declaration :: ambiguous_multiple_systems :: 检测到多个未声明为组合体系的主体系: arch, beam
+PASS classify negative composite only one system declared :: invalid_composite_incomplete :: 组合体系必须至少声明两种共同工作的主体系
+PASS classify negative null input :: invalid_input :: 缺少桥梁特征对象
+PASS component parts four-way classification :: four-way
+PASS component dictionary covers all model component types :: dictionary
+PASS config has 14 bridge modules all required :: 14
+PASS config bridge stages are 23/24/25 only :: 23,24,25
+PASS config has six bridge types :: beam,arch,rigid_frame,cable_stayed,suspension,composite
+FAIL layout spans sum + 2 abutments = bridge length :: 42400
+PASS layout support stations count spans+1 :: [1200,19200,41200]
+PASS layout cross-section exact deck width :: 12000
+PASS layout z ordering deck>soffit>riverbed :: 0/-260/-8500
+PASS layout approaches at deck level both sides :: [0,0]
+PASS layout validation returns ok :: []
+PASS layout rejects negative span :: true
+PASS arch axis circle endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis circle symmetric :: len=26473.0
+PASS arch axis circle arc length > span and < span+2*rise :: 26473.0
+PASS arch axis parabola endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis parabola symmetric :: len=26349.7
+PASS arch axis parabola arc length > span and < span+2*rise :: 26349.7
+FAIL arch axis catenary endpoints & crown :: [[-12000,4799.999999999999],[12000,4799.999999999999],[0,4800]]
+PASS arch axis catenary symmetric :: len=26384.9
+PASS arch axis catenary arc length > span and < span+2*rise :: 26384.9
+PASS arch axis rejects negative rise :: true
+PASS arch axis rejects unknown type :: true
+PASS arch rise parameter changes axis length :: 24623.1 < 28330.3
+PASS five independent scene models exist :: S,C,H,A,P
+PASS all models declare deck_level_mm and pier_stations :: protocol
+PASS all standard models pass checks :: scene checks
+PASS continuous and simply supported models structurally distinct :: S vs C
+PASS six bridge type schematic drawings metadata defined :: six types
+[2026-12-16T10:16:28.002Z] NODE TESTS PASS=39/39 FAIL=0 NA=0
+PASS classify positive beam :: beam :: 主梁通过支座传至桥墩/桥台，构成梁体系
+PASS classify positive arch :: arch :: 主拱圈与两端拱脚支承共同构成拱体系
+PASS classify positive rigid_frame :: rigid_frame :: 主梁与桥墩刚性连接，未通过支座形成铰接支承
+PASS classify positive cable_stayed :: cable_stayed :: 塔—斜拉索—主梁锚固组合构成斜拉体系
+PASS classify positive suspension :: suspension :: 塔—主缆—吊索—锚碇组合构成悬索体系
+PASS classify positive composite :: composite :: 检测到多种主体系组合: arch + beam
+PASS classify negative empty input :: invalid_no_primary_system :: 未识别到梁、拱、刚构、索体系或组合体系特征
+PASS classify negative arch missing springing :: invalid_arch_incomplete :: 拱桥必须有两个拱脚支承（起拱点）
+PASS classify negative cable system incomplete :: invalid_cable_system_incomplete :: 索体系特征不完整：需塔/索/锚固或主缆/吊索/锚碇成套出现
+PASS classify negative beam missing bearing_supports :: invalid_beam_incomplete :: 梁桥必须有至少两处支座支承
+PASS classify negative mixed beam+arch without combined declaration :: ambiguous_multiple_systems :: 检测到多个未声明为组合体系的主体系: arch, beam
+PASS classify negative composite only one system declared :: invalid_composite_incomplete :: 组合体系必须至少声明两种共同工作的主体系
+PASS classify negative null input :: invalid_input :: 缺少桥梁特征对象
+PASS component parts four-way classification :: four-way
+PASS component dictionary covers all model component types :: dictionary
+PASS config has 14 bridge modules all required :: 14
+PASS config bridge stages are 23/24/25 only :: 23,24,25
+PASS config has six bridge types :: beam,arch,rigid_frame,cable_stayed,suspension,composite
+PASS layout spans sum + 2 abutments = bridge length :: 42400
+PASS layout support stations count spans+1 :: [1200,19200,41200]
+PASS layout cross-section exact deck width :: 12000
+PASS layout z ordering deck>soffit>riverbed :: 0/-260/-8500
+PASS layout approaches at deck level both sides :: [0,0]
+PASS layout validation returns ok :: []
+PASS layout rejects negative span :: true
+PASS arch axis circle endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis circle arc length > span and < span+2*rise :: 26473.0
+PASS arch axis parabola endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis parabola arc length > span and < span+2*rise :: 26349.7
+PASS arch axis catenary endpoints & crown :: [[-12000,9.094947017729282e-13],[12000,9.094947017729282e-13],[0,4800]]
+PASS arch axis catenary arc length > span and < span+2*rise :: 26384.9
+PASS arch axis rejects negative rise :: true
+PASS arch axis rejects unknown type :: true
+PASS arch rise parameter changes axis length :: 24623.1 < 28330.3
+PASS five independent scene models exist :: S,C,H,A,P
+PASS all models declare deck_level_mm and pier_stations :: protocol
+PASS all standard models pass checks :: scene checks
+PASS continuous and simply supported models structurally distinct :: S vs C
+PASS six bridge type schematic drawings metadata defined :: six types
+[2026-12-16T10:29:54.425Z] NODE TESTS PASS=39/39 FAIL=0 NA=0
+PASS classify positive beam :: beam :: 主梁通过支座传至桥墩/桥台，构成梁体系
+PASS classify positive arch :: arch :: 主拱圈与两端拱脚支承共同构成拱体系
+PASS classify positive rigid_frame :: rigid_frame :: 主梁与桥墩刚性连接，未通过支座形成铰接支承
+PASS classify positive cable_stayed :: cable_stayed :: 塔—斜拉索—主梁锚固组合构成斜拉体系
+PASS classify positive suspension :: suspension :: 塔—主缆—吊索—锚碇组合构成悬索体系
+PASS classify positive composite :: composite :: 检测到多种主体系组合: arch + beam
+PASS classify negative empty input :: invalid_no_primary_system :: 未识别到梁、拱、刚构、索体系或组合体系特征
+PASS classify negative arch missing springing :: invalid_arch_incomplete :: 拱桥必须有两个拱脚支承（起拱点）
+PASS classify negative cable system incomplete :: invalid_cable_system_incomplete :: 索体系特征不完整：需塔/索/锚固或主缆/吊索/锚碇成套出现
+PASS classify negative beam missing bearing_supports :: invalid_beam_incomplete :: 梁桥必须有至少两处支座支承
+PASS classify negative mixed beam+arch without combined declaration :: ambiguous_multiple_systems :: 检测到多个未声明为组合体系的主体系: arch, beam
+PASS classify negative composite only one system declared :: invalid_composite_incomplete :: 组合体系必须至少声明两种共同工作的主体系
+PASS classify negative null input :: invalid_input :: 缺少桥梁特征对象
+PASS component parts four-way classification :: four-way
+PASS component dictionary covers all model component types :: dictionary
+PASS config has 14 bridge modules all required :: 14
+PASS config bridge stages are 23/24/25 only :: 23,24,25
+PASS config has six bridge types :: beam,arch,rigid_frame,cable_stayed,suspension,composite
+PASS layout spans sum + 2 abutments = bridge length :: 42400
+PASS layout support stations count spans+1 :: [1200,19200,41200]
+PASS layout cross-section exact deck width :: 12000
+PASS layout z ordering deck>soffit>riverbed :: 0/-260/-8500
+PASS layout approaches at deck level both sides :: [0,0]
+PASS layout validation returns ok :: []
+PASS layout rejects negative span :: true
+PASS arch axis circle endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis circle arc length > span and < span+2*rise :: 26473.0
+PASS arch axis parabola endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis parabola arc length > span and < span+2*rise :: 26349.7
+PASS arch axis catenary endpoints & crown :: [[-12000,9.094947017729282e-13],[12000,9.094947017729282e-13],[0,4800]]
+PASS arch axis catenary arc length > span and < span+2*rise :: 26384.9
+PASS arch axis rejects negative rise :: true
+PASS arch axis rejects unknown type :: true
+PASS arch rise parameter changes axis length :: 24623.1 < 28330.3
+PASS five independent scene models exist :: S,C,H,A,P
+PASS all models declare deck_level_mm and pier_stations :: protocol
+PASS all standard models pass checks :: scene checks
+PASS continuous and simply supported models structurally distinct :: S vs C
+PASS six bridge type schematic drawings metadata defined :: six types

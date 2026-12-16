@@ -1,0 +1,209 @@
+{
+  "generated_by": "tests/check_document_consistency.mjs",
+  "generated_at": "2026-12-16T10:31:10.230Z",
+  "stage": 23,
+  "branch": "learning/bridge-foundation-01",
+  "baseline": "caec301e747959042ecdb8e9ccc5442291e95637",
+  "status_under_review": "开发完成 / 待独立审核",
+  "totals": {
+    "tests": 24,
+    "passed": 24,
+    "failed": 0,
+    "not_applicable": 0
+  },
+  "ok": true,
+  "checks": [
+    {
+      "id": "D01",
+      "description": "README 当前阶段状态为开发完成 / 待独立审核",
+      "file": "experiments/BridgeFoundation01/README.md",
+      "expected": "阶段状态：**开发完成 / 待独立审核**",
+      "actual": "阶段状态：**开发完成 / 待独立审核**",
+      "status": "PASS"
+    },
+    {
+      "id": "D02",
+      "description": "README 未把当前状态写为正式通过 / 已归档",
+      "file": "experiments/BridgeFoundation01/README.md",
+      "expected": "不含「当前状态为正式通过/已归档」",
+      "actual": true,
+      "status": "PASS"
+    },
+    {
+      "id": "D03",
+      "description": "STAGE23_REPORT 当前状态为开发完成 / 待独立审核",
+      "file": "experiments/BridgeFoundation01/STAGE23_REPORT.md",
+      "expected": "当前状态：**开发完成 / 待独立审核**",
+      "actual": "当前状态：**开发完成 / 待独立审核**",
+      "status": "PASS"
+    },
+    {
+      "id": "D04",
+      "description": "STAGE23_REPORT 记录分支 learning/bridge-foundation-01 与基线 SHA",
+      "file": "experiments/BridgeFoundation01/STAGE23_REPORT.md",
+      "expected": "learning/bridge-foundation-01 + caec301e747959042ecdb8e9ccc5442291e95637",
+      "actual": "branch=true baseline=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D05",
+      "description": "课程 BRDG-01～04 在 STAGE23_REPORT 与 INDEX 均出现",
+      "file": "experiments/BridgeFoundation01/STAGE23_REPORT.md; 00_Overview/INDEX.md",
+      "expected": "BRDG-01,BRDG-02,BRDG-03,BRDG-04",
+      "actual": "all present",
+      "status": "PASS"
+    },
+    {
+      "id": "D06",
+      "description": "四课 + 术语表 + 8 份知识文档存在",
+      "file": "experiments/BridgeFoundation01/lessons; knowledge",
+      "expected": "5 lesson/glossary files + 8 knowledge files",
+      "actual": "missingLessons=0 knowledge=8",
+      "status": "PASS"
+    },
+    {
+      "id": "D07",
+      "description": "config 14 个 BRDG 模块全部必修且 Stage 23/24/25 映射正确（01-04/05-08/09-14）",
+      "file": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "expected": "14 modules; 23:BRDG-01~04,24:BRDG-05~08,25:BRDG-09~14",
+      "actual": "BRDG-01=23,BRDG-02=23,BRDG-03=23,BRDG-04=23,BRDG-05=24,BRDG-06=24,BRDG-07=24,BRDG-08=24,BRDG-09=25,BRDG-10=25,BRDG-11=25,BRDG-12=25,BRDG-13=25,BRDG-14=25",
+      "status": "PASS"
+    },
+    {
+      "id": "D08",
+      "description": "ROADMAP 桥梁阶段拆分为 Stage 23（BRDG-01～04）/24（05～08）/25（09～14）",
+      "file": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "expected": "Stage 23 BRDG-01~04, Stage 24 BRDG-05~08, Stage 25 BRDG-09~14",
+      "actual": "23=true 24=true 25=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D09",
+      "description": "ROADMAP 保留 BRDG 14 模块完整表格且全部必修",
+      "file": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "expected": "14 BRDG rows; 全部必修",
+      "actual": "rows=14 allRequired=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D10",
+      "description": "ROADMAP 保留 TERR 原 Stage 23～25 原文并登记 GAP-163 冲突待重排",
+      "file": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "expected": "TERR 原文 + GAP-163",
+      "actual": "terrText=true gap163=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D11",
+      "description": "ROADMAP 进度看板 BRDG 为 4 门有资产+证据（Stage 23）、10 门未开始",
+      "file": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "expected": "| BRDG | 14 | 4（Stage 23：BRDG-01～04 开发完成 / 待独立审核... | 10（Stage 24...",
+      "actual": "| BRDG | 14 | 4（Stage 23：BRDG-01～04 开发完成 / 待独立审核，有资产+真实证据；分支 `learning/bridge-fo",
+      "status": "PASS"
+    },
+    {
+      "id": "D12",
+      "description": "INDEX §44 记录 Stage 23 / BRDG-01～04 当前状态为开发完成 / 待独立审核",
+      "file": "00_Overview/INDEX.md",
+      "expected": "阶段状态：**开发完成 / 待独立审核**",
+      "actual": "阶段状态：**开发完成 / 待独立审核**",
+      "status": "PASS"
+    },
+    {
+      "id": "D13",
+      "description": "INDEX §44 记录分支 learning/bridge-foundation-01 与基线 SHA",
+      "file": "00_Overview/INDEX.md",
+      "expected": "branch + caec301e747959042ecdb8e9ccc5442291e95637",
+      "actual": "branch=true base=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D14",
+      "description": "INDEX 总览记录 BRDG 4 门有资产+证据、10 门未开始",
+      "file": "00_Overview/INDEX.md",
+      "expected": "BRDG 14 模块中 4 门有资产+证据（Stage 23）、10 门未开始",
+      "actual": "present",
+      "status": "PASS"
+    },
+    {
+      "id": "D15",
+      "description": "INDEX §43 ARCH-19 归档状态与正式归档提交保持存在",
+      "file": "00_Overview/INDEX.md",
+      "expected": "ARCH-19 正式通过 / 已归档 + f89887dd3e7973a8674c49ab800c38f3645eaab0",
+      "actual": "section43=true archiveSha=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D16",
+      "description": "CHANGELOG 顶部追加 BRIDGE-FOUNDATION-01 记录（状态开发完成/待独立审核）",
+      "file": "00_Overview/CHANGELOG.md",
+      "expected": "BRIDGE-FOUNDATION-01 + 开发完成 / 待独立审核 + branch + baseline",
+      "actual": "title=true status=true branch=true base=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D17",
+      "description": "GAPS 新增 GAP-157～164 全部存在且状态 OPEN",
+      "file": "00_Overview/GAPS.md",
+      "expected": "GAP-157..164 all OPEN",
+      "actual": "all 8 OPEN",
+      "status": "PASS"
+    },
+    {
+      "id": "D18",
+      "description": "GAPS 历史 GAP-123～156 全部保持 OPEN 且未删除/重编号",
+      "file": "00_Overview/GAPS.md",
+      "expected": "GAP-123..156 all OPEN",
+      "actual": "all 34 OPEN",
+      "status": "PASS"
+    },
+    {
+      "id": "D19",
+      "description": "GAPS 含 BRIDGE-FOUNDATION-01 复核记录且明确未提前归档",
+      "file": "00_Overview/GAPS.md",
+      "expected": "BRIDGE-FOUNDATION-01 复核记录 + 开发完成 / 待独立审核",
+      "actual": "present",
+      "status": "PASS"
+    },
+    {
+      "id": "D20",
+      "description": "README/STAGE23_REPORT 真实性等级保持 STRUCTURE_VALIDATED，未宣称 PHYSICS/ENGINEERING 通过",
+      "file": "experiments/BridgeFoundation01/README.md; STAGE23_REPORT.md",
+      "expected": "STRUCTURE_VALIDATED + 未达/不得声称 PHYSICS/ENGINEERING",
+      "actual": "readme=true report=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D21",
+      "description": "验证 JSON 汇总与 README/报告一致且测试无失败",
+      "file": "experiments/BridgeFoundation01/validation/*.json; README.md",
+      "expected": "model 266/0/214, node 39/39, neg 22/22, hash 21/21, variant 64/64, svg 78/78",
+      "actual": "model=266/0/214 node=39/39 neg=22/22 hash=21/21 variant=64/64 svg=78/78 docs=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D22",
+      "description": "Blender 262 对象/浏览器 28/28/视频 10/10 与固定相机对象逐帧变化证据一致",
+      "file": "experiments/BridgeFoundation01/validation/{blender_geometry_report,browser_qa_report,video_render_report,video_frame_object_evidence}.json",
+      "expected": "blender ok true 262 objects; browser 28/28; video 10/10; S/C/P 119/119 unchanged=0",
+      "actual": "blender=true/262 browser=28/28 video=10/10 evidence=10/10 obj=true",
+      "status": "PASS"
+    },
+    {
+      "id": "D23",
+      "description": "README/CONVENTIONS/STAGE23_REPORT/tests README 存在且非空",
+      "file": "experiments/BridgeFoundation01/*.md",
+      "expected": "4 docs > 500 chars",
+      "actual": "5346/4741/11073/3080",
+      "status": "PASS"
+    },
+    {
+      "id": "D24",
+      "description": "README/STAGE23_REPORT/INDEX §44 均无当前状态提前写成正式通过/已归档的矛盾记录",
+      "file": "README.md; STAGE23_REPORT.md; 00_Overview/INDEX.md",
+      "expected": "no current status = 正式通过",
+      "actual": "archiveClaim=false",
+      "status": "PASS"
+    }
+  ]
+}

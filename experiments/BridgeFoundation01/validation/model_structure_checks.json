@@ -1,0 +1,3300 @@
+{
+  "generated_by": "tests/run_model_checks.mjs",
+  "generated_at": "2026-12-16T10:22:08.690Z",
+  "stage": 23,
+  "variants": {
+    "standard": {
+      "scenes": {
+        "S": {
+          "name": "简支T梁桥",
+          "hash": "e89a586d",
+          "hash_full": "6f6b9dba",
+          "components": 33,
+          "relations": 30,
+          "openings": 0,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 2,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "deck_slab": 1,
+            "girder_web": 4,
+            "girder_flange": 4,
+            "bearing": 8
+          },
+          "relations_by_type": {
+            "support": 28,
+            "connect": 2
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 25,
+            "passed": 25,
+            "failed": 0,
+            "not_applicable": 23,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        },
+        "C": {
+          "name": "连续箱梁桥",
+          "hash": "48530166",
+          "hash_full": "bf6b8d45",
+          "components": 35,
+          "relations": 35,
+          "openings": 0,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 3,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "pier_cap": 1,
+            "pier": 1,
+            "box_bottom": 1,
+            "box_top": 1,
+            "box_web": 4,
+            "diaphragm": 3,
+            "bearing": 6,
+            "deck_slab": 1
+          },
+          "relations_by_type": {
+            "support": 19,
+            "connect": 16
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 26,
+            "passed": 26,
+            "failed": 0,
+            "not_applicable": 22,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        },
+        "H": {
+          "name": "空心板梁桥",
+          "hash": "306aaa89",
+          "hash_full": "acaf329e",
+          "components": 40,
+          "relations": 52,
+          "openings": 6,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 2,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "deck_slab": 1,
+            "hollow_slab": 6,
+            "bearing": 12,
+            "wet_joint": 5
+          },
+          "relations_by_type": {
+            "support": 34,
+            "connect": 12,
+            "opening_in": 6
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 25,
+            "passed": 25,
+            "failed": 0,
+            "not_applicable": 23,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        },
+        "A": {
+          "name": "实腹式拱桥",
+          "hash": "b69145e7",
+          "hash_full": "1fee0a42",
+          "components": 57,
+          "relations": 64,
+          "openings": 0,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 2,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "deck_slab": 1,
+            "arch_rib_segment": 32,
+            "spandrel_fill": 8
+          },
+          "relations_by_type": {
+            "support": 32,
+            "connect": 32
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 28,
+            "passed": 28,
+            "failed": 0,
+            "not_applicable": 20,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        },
+        "P": {
+          "name": "空腹式拱桥",
+          "hash": "cefc40a3",
+          "hash_full": "3b3a057a",
+          "components": 97,
+          "relations": 116,
+          "openings": 0,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 2,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "deck_slab": 1,
+            "arch_rib_segment": 40,
+            "spandrel_column": 16,
+            "transverse_brace": 8,
+            "spandrel_arch_segment": 16
+          },
+          "relations_by_type": {
+            "support": 48,
+            "connect": 68
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 29,
+            "passed": 29,
+            "failed": 0,
+            "not_applicable": 19,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        }
+      },
+      "totals": {
+        "scenes": 5,
+        "checks": 240,
+        "passed": 133,
+        "failed": 0,
+        "not_applicable": 107,
+        "applicable": 133
+      }
+    },
+    "wide": {
+      "scenes": {
+        "S": {
+          "name": "简支T梁桥",
+          "hash": "a4705e52",
+          "hash_full": "1adc7f29",
+          "components": 33,
+          "relations": 30,
+          "openings": 0,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 2,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "deck_slab": 1,
+            "girder_web": 4,
+            "girder_flange": 4,
+            "bearing": 8
+          },
+          "relations_by_type": {
+            "support": 28,
+            "connect": 2
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 25,
+            "passed": 25,
+            "failed": 0,
+            "not_applicable": 23,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        },
+        "C": {
+          "name": "连续箱梁桥",
+          "hash": "2e804027",
+          "hash_full": "f3182ac0",
+          "components": 35,
+          "relations": 35,
+          "openings": 0,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 3,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "pier_cap": 1,
+            "pier": 1,
+            "box_bottom": 1,
+            "box_top": 1,
+            "box_web": 4,
+            "diaphragm": 3,
+            "bearing": 6,
+            "deck_slab": 1
+          },
+          "relations_by_type": {
+            "support": 19,
+            "connect": 16
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 26,
+            "passed": 26,
+            "failed": 0,
+            "not_applicable": 22,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        },
+        "H": {
+          "name": "空心板梁桥",
+          "hash": "4abcccbf",
+          "hash_full": "2b9edf2e",
+          "components": 40,
+          "relations": 52,
+          "openings": 6,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 2,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "deck_slab": 1,
+            "hollow_slab": 6,
+            "bearing": 12,
+            "wet_joint": 5
+          },
+          "relations_by_type": {
+            "support": 34,
+            "connect": 12,
+            "opening_in": 6
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 25,
+            "passed": 25,
+            "failed": 0,
+            "not_applicable": 23,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        },
+        "A": {
+          "name": "实腹式拱桥",
+          "hash": "2a91f500",
+          "hash_full": "d27e2a01",
+          "components": 57,
+          "relations": 64,
+          "openings": 0,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 2,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "deck_slab": 1,
+            "arch_rib_segment": 32,
+            "spandrel_fill": 8
+          },
+          "relations_by_type": {
+            "support": 32,
+            "connect": 32
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 28,
+            "passed": 28,
+            "failed": 0,
+            "not_applicable": 20,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        },
+        "P": {
+          "name": "空腹式拱桥",
+          "hash": "405b7092",
+          "hash_full": "954f1a13",
+          "components": 97,
+          "relations": 116,
+          "openings": 0,
+          "zones": 1,
+          "by_type": {
+            "abutment": 2,
+            "foundation": 2,
+            "riverbed_terrain": 1,
+            "approach_road": 2,
+            "barrier": 2,
+            "sidewalk": 2,
+            "lane": 4,
+            "median": 1,
+            "deck_slab": 1,
+            "arch_rib_segment": 40,
+            "spandrel_column": 16,
+            "transverse_brace": 8,
+            "spandrel_arch_segment": 16
+          },
+          "relations_by_type": {
+            "support": 48,
+            "connect": 68
+          },
+          "checks": {
+            "ok": true,
+            "total": 48,
+            "applicable": 29,
+            "passed": 29,
+            "failed": 0,
+            "not_applicable": 19,
+            "results": [
+              {
+                "id": "OV01",
+                "name": "数据层 schema/单位/坐标系/状态/真实性上限正确",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV02",
+                "name": "构件 ID 唯一且符合大写连字符命名；关系引用完整",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV03",
+                "name": "所有构件 bbox/尺寸有效、中心一致（含旋转拱段）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV04",
+                "name": "结构/非结构分类与四分法 group 标签一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV05",
+                "name": "确定性哈希有效且无越级真实性声明",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV06",
+                "name": "构件 type 均在桥梁构件字典内",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV07",
+                "name": "关系 type/contact/tolerance 字段有效",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "OV08",
+                "name": "桥梁 meta.pier_stations 与 layout 跨径/站点一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT01",
+                "name": "总体布置 layout 校验通过（桥长=跨径和+桥台、标高顺序、坡度）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT02",
+                "name": "桥面横断面分带总宽等于桥宽且车道净宽满足教学下限",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT03",
+                "name": "桥面标高/梁底标高/河床标高空间顺序正确且桥面板定位匹配",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT04",
+                "name": "两端桥头引道存在、顶层标高与桥面连续并连接桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT05",
+                "name": "横断面含车道/人行道/中央分隔带/护栏，均为非结构且不充当支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "LAYOUT06",
+                "name": "桥墩站点与桥墩构件匹配：多跨有墩、单跨无墩",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM01",
+                "name": "梁桥桥面板为单块并覆盖全桥长/全桥宽",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM02",
+                "name": "全部支座与上部梁体/下部桥台或盖梁真实接触并建立 seat 支承关系",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM03",
+                "name": "桥面板由结构构件支承且至少有两个有效支承",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "BEAM04",
+                "name": "梁桥截面族独立存在：T/箱/空心板对应构件类型完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "BEAM05",
+                "name": "所有 support 关系的源与目标均为结构构件",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "S01",
+                "name": "S 简支T梁：N 片 T 梁（腹板+翼缘成对）与桥宽匹配",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S02",
+                "name": "S 简支T梁：每片梁两端各 1 个支座，共 2N 个，且均由桥台支承",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S03",
+                "name": "S 简支T梁：无桥墩、结构体系为简支、梁段长度等于单跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "S04",
+                "name": "S 简支T梁：T 截面竖向关系（腹板→翼缘→桥面板）与支承关系正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C01",
+                "name": "C 连续箱梁：箱梁顶板/底板/腹板/横隔板构件完整",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C02",
+                "name": "C 连续箱梁：底板为连续单构件并跨过中墩支座",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C03",
+                "name": "C 连续箱梁：桥墩/盖梁/基础对齐中墩站点，支座共 2×(跨数+1) 且均支承底板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C04",
+                "name": "C 连续箱梁：箱形截面竖向层次（底板→腹板→顶板→桥面板）正确",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "C05",
+                "name": "C 连续箱梁与 S 简支梁结构差异：C 含中墩且底板连续，S 无墩且梁段分跨",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H01",
+                "name": "H 空心板：N 块独立板梁 + (N-1) 道湿接缝，横向连续覆盖车道区",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H02",
+                "name": "H 空心板：每个单元包含位于自身 bbox 内的纵向 void 孔洞记录",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H03",
+                "name": "H 空心板：每块板两端各 1 个支座并由桥台支承，共 2N 个",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "H04",
+                "name": "H 空心板：单跨无墩、截面族为 hollow、板深与参数一致",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "ARCH01",
+                "name": "拱轴线样本满足声明的 circle/parabola/catenary 方程（误差 ≤ 1 mm）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH02",
+                "name": "矢高/矢跨比与桥梁跨度配置一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH03",
+                "name": "两片拱肋共 2N 个旋转拱段，位置沿拱轴线且尺寸层厚一致",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH04",
+                "name": "每片拱肋首尾拱段均以 springing 接触支承于左右桥台",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH05",
+                "name": "每片拱肋相邻拱段均有 connect joint 拼接关系（N-1 条/片）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH06",
+                "name": "拱桥桥面板覆盖全桥、两端由桥台支承，桥台置于扩大基础上",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "ARCH07",
+                "name": "拱上构件不与桥面板重叠且都位于桥面以下（结构几何层次）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "AS01",
+                "name": "A 实腹式拱：存在填充墙 slices，无拱上立柱",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS02",
+                "name": "A 实腹式拱：填充块位于拱圈上方/桥面下方，并由拱圈支承、支承桥面板",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "AS03",
+                "name": "A 实腹式拱：填充 slices 沿跨径有序覆盖",
+                "status": "NOT_APPLICABLE",
+                "error": ""
+              },
+              {
+                "id": "P01",
+                "name": "P 空腹式拱：无实腹填充，拱上立柱成对存在，支承于拱圈并支承桥面板",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "P02",
+                "name": "P 空腹式拱：每对立柱处有横向联系并连接左右立柱",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "P03",
+                "name": "P 空腹式拱：腹拱分段连续且两端 springing 支承于拱上立柱",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "P04",
+                "name": "P 空腹式拱：立柱位于拱圈与桥面之间，横向联系位于桥面以下",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D01",
+                "name": "桥面板结构顶/底标高与铺装层关系正确（全场景）",
+                "status": "PASS",
+                "error": ""
+              },
+              {
+                "id": "D02",
+                "name": "桥面系附属构件位于桥面板范围内且不参与支承（全场景）",
+                "status": "PASS",
+                "error": ""
+              }
+            ]
+          }
+        }
+      },
+      "totals": {
+        "scenes": 5,
+        "checks": 240,
+        "passed": 133,
+        "failed": 0,
+        "not_applicable": 107,
+        "applicable": 133
+      }
+    }
+  },
+  "totals": {
+    "scenes": 10,
+    "checks": 480,
+    "passed": 266,
+    "failed": 0,
+    "not_applicable": 214,
+    "applicable": 266
+  },
+  "all_scenes_ok": true
+}

@@ -1,0 +1,521 @@
+{
+  "generated_by": "tests/negative_tests.mjs",
+  "generated_at": "2026-12-16T10:16:28.405Z",
+  "stage": 23,
+  "totals": {
+    "tests": 22,
+    "passed": 22,
+    "failed": 0,
+    "not_applicable": 0
+  },
+  "note": "负向测试必须真实触发预期检查 FAIL；仅当错误被检测到时记为 PASS。",
+  "results": [
+    {
+      "id": "NEG-01",
+      "desc": "S 缺少一个支座",
+      "scene": "S",
+      "expected_check_ids": [
+        "BEAM02",
+        "S02"
+      ],
+      "failed_check_ids": [
+        "S02"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "S02",
+          "error": "支座数 7 != 8"
+        }
+      ]
+    },
+    {
+      "id": "NEG-02",
+      "desc": "S T梁腹板错位（竖向脱离支座与翼缘）",
+      "scene": "S",
+      "expected_check_ids": [
+        "BEAM02",
+        "S04"
+      ],
+      "failed_check_ids": [
+        "BEAM02",
+        "S04"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "BEAM02",
+          "error": "BEARING-ELASTOMERIC-ABUT-L-01 与上部梁底标高不接触"
+        },
+        {
+          "id": "S04",
+          "error": "GIRDER-T-FLANGE-01 腹板顶与翼缘底不接触"
+        }
+      ]
+    },
+    {
+      "id": "NEG-03",
+      "desc": "S 支座悬空（与桥台顶脱离）",
+      "scene": "S",
+      "expected_check_ids": [
+        "BEAM02"
+      ],
+      "failed_check_ids": [
+        "BEAM02"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "BEAM02",
+          "error": "BEARING-ELASTOMERIC-ABUT-L-01 与上部梁底标高不接触"
+        }
+      ]
+    },
+    {
+      "id": "NEG-04",
+      "desc": "S 桥面板长度不足/桥面断开",
+      "scene": "S",
+      "expected_check_ids": [
+        "BEAM01"
+      ],
+      "failed_check_ids": [
+        "BEAM01",
+        "D02"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "BEAM01",
+          "error": "桥面板未覆盖全桥长"
+        },
+        {
+          "id": "D02",
+          "error": "BARRIER-LEFT-01 超出桥面纵向范围"
+        }
+      ]
+    },
+    {
+      "id": "NEG-05",
+      "desc": "C 缺少桥墩及其盖梁/基础",
+      "scene": "C",
+      "expected_check_ids": [
+        "C03",
+        "LAYOUT06",
+        "BEAM02"
+      ],
+      "failed_check_ids": [
+        "LAYOUT06",
+        "BEAM02",
+        "C03",
+        "C05"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "LAYOUT06",
+          "error": "桥墩数量与 pier_stations 不一致"
+        },
+        {
+          "id": "BEAM02",
+          "error": "BEARING-POT-PIER-C-01 未安放在下部支承上"
+        },
+        {
+          "id": "C03",
+          "error": "缺少中墩盖梁/墩身/基础"
+        },
+        {
+          "id": "C05",
+          "error": "连续梁特征不成立"
+        }
+      ]
+    },
+    {
+      "id": "NEG-06",
+      "desc": "C 连续底板在中墩处断开",
+      "scene": "C",
+      "expected_check_ids": [
+        "C02"
+      ],
+      "failed_check_ids": [
+        "C02"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "C02",
+          "error": "底板未连续跨过中墩"
+        }
+      ]
+    },
+    {
+      "id": "NEG-07",
+      "desc": "C 箱梁腹板与顶底板脱开",
+      "scene": "C",
+      "expected_check_ids": [
+        "C04"
+      ],
+      "failed_check_ids": [
+        "C04"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "C04",
+          "error": "BOX-GIRDER-WEB-01 与顶/底板接触错误"
+        }
+      ]
+    },
+    {
+      "id": "NEG-08",
+      "desc": "C 桥墩墩身偏离中墩站点",
+      "scene": "C",
+      "expected_check_ids": [
+        "LAYOUT06",
+        "C03"
+      ],
+      "failed_check_ids": [
+        "LAYOUT06",
+        "C03"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "LAYOUT06",
+          "error": "桥墩未对齐站点 19200"
+        },
+        {
+          "id": "C03",
+          "error": "墩身未对齐中墩站点"
+        }
+      ]
+    },
+    {
+      "id": "NEG-09",
+      "desc": "H 空心板 void 孔洞越出单元 bbox",
+      "scene": "H",
+      "expected_check_ids": [
+        "H02"
+      ],
+      "failed_check_ids": [
+        "H02"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "H02",
+          "error": "VOID-HOLLOW-01 超出单元 bbox 或未留壁厚"
+        }
+      ]
+    },
+    {
+      "id": "NEG-10",
+      "desc": "H 缺少一道湿接缝",
+      "scene": "H",
+      "expected_check_ids": [
+        "H01"
+      ],
+      "failed_check_ids": [
+        "BEAM04",
+        "H01"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "BEAM04",
+          "error": "空心板单元/湿接缝数量不符"
+        },
+        {
+          "id": "H01",
+          "error": "湿接缝数 4 != 5"
+        }
+      ]
+    },
+    {
+      "id": "NEG-11",
+      "desc": "H 非结构护栏被错误用作支承",
+      "scene": "H",
+      "expected_check_ids": [
+        "BEAM05",
+        "LAYOUT05"
+      ],
+      "failed_check_ids": [
+        "LAYOUT05",
+        "BEAM03",
+        "BEAM05"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "LAYOUT05",
+          "error": "非结构构件参与支承: REL-NEG-01"
+        },
+        {
+          "id": "BEAM03",
+          "error": "桥面板由非结构/缺失构件支承: BARRIER-LEFT-01"
+        },
+        {
+          "id": "BEAM05",
+          "error": "support 涉及非结构/缺失构件: REL-NEG-01"
+        }
+      ]
+    },
+    {
+      "id": "NEG-12",
+      "desc": "H 空心板截面族被错误标记为 T",
+      "scene": "H",
+      "expected_check_ids": [
+        "H04"
+      ],
+      "failed_check_ids": [
+        "H04"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "H04",
+          "error": "空心板截面族/深度错误: HOLLOW-SLAB-UNIT-01"
+        }
+      ]
+    },
+    {
+      "id": "NEG-13",
+      "desc": "A 拱脚脱离桥台（删除 springing 支承）",
+      "scene": "A",
+      "expected_check_ids": [
+        "ARCH04"
+      ],
+      "failed_check_ids": [
+        "ARCH04"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "ARCH04",
+          "error": "拱肋 1 起拱点支承关系缺失"
+        }
+      ]
+    },
+    {
+      "id": "NEG-14",
+      "desc": "A 拱轴线样本扭曲偏离圆弧方程",
+      "scene": "A",
+      "expected_check_ids": [
+        "ARCH01"
+      ],
+      "failed_check_ids": [
+        "ARCH01",
+        "ARCH03"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "ARCH01",
+          "error": "圆弧拱轴线偏离圆弧方程"
+        },
+        {
+          "id": "ARCH03",
+          "error": "ARCH-RIB-1-SEG-03 中心未沿拱轴线"
+        }
+      ]
+    },
+    {
+      "id": "NEG-15",
+      "desc": "A 实腹填充穿入桥面板",
+      "scene": "A",
+      "expected_check_ids": [
+        "AS02"
+      ],
+      "failed_check_ids": [
+        "AS02"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "AS02",
+          "error": "SPANDREL-FILL-01 顶面未贴桥面板底"
+        }
+      ]
+    },
+    {
+      "id": "NEG-16",
+      "desc": "P 缺乏横向联系",
+      "scene": "P",
+      "expected_check_ids": [
+        "P02"
+      ],
+      "failed_check_ids": [
+        "P02"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "P02",
+          "error": "横向联系与立柱对数不匹配"
+        }
+      ]
+    },
+    {
+      "id": "NEG-17",
+      "desc": "P 拱上立柱未支承桥面板",
+      "scene": "P",
+      "expected_check_ids": [
+        "P01"
+      ],
+      "failed_check_ids": [
+        "P01"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "P01",
+          "error": "SPANDREL-COLUMN-R1-01 未支承桥面板"
+        }
+      ]
+    },
+    {
+      "id": "NEG-18",
+      "desc": "P 腹拱脱离拱上立柱",
+      "scene": "P",
+      "expected_check_ids": [
+        "P03"
+      ],
+      "failed_check_ids": [
+        "P03"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "P03",
+          "error": "SPANDREL-ARCH-L-R1-SEG-01 左脚支承缺失"
+        }
+      ]
+    },
+    {
+      "id": "NEG-19",
+      "desc": "S 桥面板与结构支承关系全部断开",
+      "scene": "S",
+      "expected_check_ids": [
+        "BEAM03"
+      ],
+      "failed_check_ids": [
+        "BEAM03",
+        "S04"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "BEAM03",
+          "error": "桥面板支承关系少于 2"
+        },
+        {
+          "id": "S04",
+          "error": "GIRDER-T-FLANGE-01 未支承桥面板"
+        }
+      ]
+    },
+    {
+      "id": "NEG-20",
+      "desc": "S 构件 ID 重复",
+      "scene": "S",
+      "expected_check_ids": [
+        "OV02"
+      ],
+      "failed_check_ids": [
+        "OV02",
+        "LAYOUT04",
+        "BEAM02",
+        "BEAM03",
+        "BEAM05"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "OV02",
+          "error": "构件 ID 重复"
+        },
+        {
+          "id": "LAYOUT04",
+          "error": "APPROACH-ROAD-RIGHT 未与桥台衔接"
+        },
+        {
+          "id": "BEAM02",
+          "error": "BEARING-ELASTOMERIC-ABUT-L-01 与下部支承平面无重叠"
+        },
+        {
+          "id": "BEAM03",
+          "error": "桥面板由非结构/缺失构件支承: ABUTMENT-CONCRETE-RIGHT-02"
+        }
+      ]
+    },
+    {
+      "id": "NEG-21",
+      "desc": "S structural 属性与 category 矛盾",
+      "scene": "S",
+      "expected_check_ids": [
+        "OV04"
+      ],
+      "failed_check_ids": [
+        "OV04",
+        "BEAM05"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "OV04",
+          "error": "DECK-SLAB-RC-01:attr"
+        },
+        {
+          "id": "BEAM05",
+          "error": "support 涉及非结构/缺失构件: REL-005,REL-006,REL-008"
+        }
+      ]
+    },
+    {
+      "id": "NEG-22",
+      "desc": "P 拱段方向错误（改为普通 box 且旋转丢失）",
+      "scene": "P",
+      "expected_check_ids": [
+        "OV03",
+        "ARCH03"
+      ],
+      "failed_check_ids": [
+        "OV03",
+        "ARCH03"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "OV03",
+          "error": "无效 bbox: ARCH-RIB-1-SEG-01"
+        },
+        {
+          "id": "ARCH03",
+          "error": "ARCH-RIB-1-SEG-01 不是旋转拱段"
+        }
+      ]
+    }
+  ],
+  "ok": true
+}
