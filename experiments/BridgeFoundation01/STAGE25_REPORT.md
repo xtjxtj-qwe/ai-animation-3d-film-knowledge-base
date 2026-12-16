@@ -153,7 +153,21 @@
 
 ### 9.1 提交证据（回填）
 
-- （待提交完成后写入实际 commit SHA 与 push 结果。）
+- 分支：`learning/bridge-foundation-03`；基线（父提交）：`7af74da443627712e10b94d992b08f886a38a01f`（Stage 24 最终提交）；`main` 未修改。
+- 推送：`git push origin learning/bridge-foundation-03` → `* [new branch] learning/bridge-foundation-03 -> learning/bridge-foundation-03`（经本机系统代理 `127.0.0.1:7890` 完成；首次直连因 TLS 握手失败已重试成功）。
+
+| 组 | 提交 SHA | 主题 |
+|----|----------|------|
+| 1 | `58ad23b71530aa5a4e178a8d02ccb2971d7e8502` | feat(bridge): add stage 25 shared foundation and BRDG-09 deck system |
+| 2 | `fa2431349e818d906942ee49c6500dbdca038f6b` | feat(bridge): add BRDG-10 spatial assembly system |
+| 3 | `97678e9f07b1b2dd2391031605f9817597fe17a4` | feat(bridge): add BRDG-11 construction stage system |
+| 4 | `101568ccbee8e841eeea5fff25bef01f7b4e02bd` | feat(bridge): add BRDG-12 road river terrain environments |
+| 5 | `ab731a6454f66045ce5048c506c3542f88d48df0` | feat(bridge): add BRDG-13 showcase animation and motion samples |
+| 6 | `074370bd47e867c4a2f7caa963aad0ce2966de11` | feat(bridge): add BRDG-14 comprehensive scene and stage 25 assets |
+| 7 | `b9b477bc02b21520a1dbab87f06c9aa7c77c6a3d` | docs(bridge): archive stage 25 lessons gaps indexes and verification |
+| 8 | 本节所在提交（`docs(bridge): record stage 25 commit evidence and final verification`） | 回填提交 SHA、补充 `.gitignore` 忽略逐帧中间帧目录 |
+
+- 说明：逐帧序列 `renders/stage25/frames/` 为捕获脚本生成的中间产物（280 文件 / 37.3 MB），按 Stage 24 惯例不入库并由 `.gitignore` 忽略，交付视频 MP4 与 11 张截图已入库；`.miora` 文件未提交；`logs/stage25_*.log` 以 `git add -f` 强制入库（`.gitignore` 默认忽略 `*.log`，与 Stage 24 一致）。
 
 ## 10. 复现命令（在 `experiments/BridgeFoundation01/` 下执行）
 
