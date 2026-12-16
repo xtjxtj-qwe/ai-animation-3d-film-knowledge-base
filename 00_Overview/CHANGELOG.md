@@ -17,6 +17,25 @@
 
 ---
 
+## 2026-12-16（ARCH-17-ARCHIVE-01 · ARCH-17 正式归档与状态同步）
+- 变更类型：状态归档（仅同步四份文档的状态口径与提交标识；不改模型源码/配置/参数、测试逻辑、原验证 JSON、视频/截图/Blender 资产、GAP 状态或真实性等级）
+- 涉及条目：ARCH-17 地基与基础工程；`experiments/ArchitectureFoundation05/STAGE17_REPORT.md`（文首状态、§15/§16/§17 与新增 §18）；`00_Overview/INDEX.md`（版本行、分支行、§41 引言与 §41.5）；`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`（ARCH-17 行、Stage 20 行、编号口径说明、总述、进度看板、证据索引与 V1.6 历史说明）；本日志
+- 知识来源：正式技术审核结论（正式审核通过 2026-12-16）；技术审核 HEAD `c80ea1550af4c1b0766489ad9af5dd8b48e7b291`；ARCH-17-FIX-01 修正提交 `822ea6216e4f46df9a257a0ead3bd45958c65643`
+- 变更内容：
+  - **审核结果：正式通过 / 已归档**。ARCH-17 状态由“开发完成 / 待正式审核”改为“正式通过 / 已归档”，正式审核通过日期 2026-12-16；仅做文档状态同步，不重新制作模型、不重跑模型测试、不重生成原验证 JSON。
+  - **提交标识**：技术审核 HEAD `c80ea1550af4c1b0766489ad9af5dd8b48e7b291`（归档前分支 HEAD）；FIX-01 修正提交 `822ea6216e4f46df9a257a0ead3bd45958c65643`；本次归档提交 `__ARCHIVE_COMMIT_SHA__`（状态正式变更提交）；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
+  - **ARCH-17-FIX-01 修正（文档级）**：土层边界统一到唯一参数源（密实砂砾持力层 `-7000~-13500`、风化岩 `-13500~-22000`）；四处补充“≥3d 是本教学模型桩距检查阈值，真实工程须按桩型/施工方法/地质条件/适用规范与设计要求确定”的适用范围说明；`config/foundation.js`、`src/core/model.js`、`src/validation/checks.js` 零改动，DP3/NEG-12 保持在位，五场景哈希未变。
+  - **8/8 文档一致性检查**：`tests/check_document_consistency.mjs` DC01～DC08 全部 PASS（土层标高、3d 表述、ARCH-18/19 未开始、ARCH-01～16 零变更、GAP-123～129 全 OPEN、真实性等级未越级），结果 `validation/document_consistency_report.json`（`ok=true`），日志 `logs/document_consistency.log`。**该 8/8 是文档检查，不得与模型测试混为一谈**；模型/渲染权威结果仍为模型 250/250、Node 56/56、负向 38/38、哈希 9/9、浏览器 29/29、截图 23/23、Blender 28/28、视频 6/6、最终审计 27/27，均未重跑、未改变。
+  - **状态一致性**：四份文档当前状态一致为“正式通过 / 已归档（2026-12-16）”；ARCH-18、ARCH-19 仍各自独立“未开始”，未启动 ARCH-18；建筑基础体系总课程数仍为 19（16 原定 + 3 追加），未增删。
+  - 历史说明：本日志此前 STAGE20 条目中的“开发完成 / 待正式审核”“未归档”以及路线图 V1.6 中的同口径表述均为**归档前历史状态**，已被本条正式归档结论取代；历史过程保留，不删除、不误读为当前状态。
+- 验证方式：`node tests/check_document_consistency.mjs` 8/8 PASS（仅文档层，未触碰模型/参数/JSON）；四文档状态交叉核对；main/ARCH-01～16/GAP/等级/视频与验证 JSON 的 SHA256 归档前后比对
+- 适用技术版本：Blender 4.5.10 LTS / Three.js r160 / Remotion 4（本轮均未改动）
+- 实际项目验证：是（`experiments/ArchitectureFoundation05/` 文档归档）；真实性等级仍为 `STRUCTURE_VALIDATED`（含 GEOMETRY_VALIDATED），不升 PHYSICS/ENGINEERING
+- 仓库保护：`main` 与 `origin/main` 均 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未改；ARCH-01～16 相对基线 `6ad12469b32d41e232a84ddeedd12927d3ed9de4` 零变更；GAP-123～129 全 OPEN（`00_Overview/GAPS.md` 未改）；视频 SHA256 `b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf` 与 12 份验证 JSON SHA256 未变；三个未跟踪 `.miora` 文件未提交
+- 归档提交 SHA：`__ARCHIVE_COMMIT_SHA__`（其后 SHA 回填提交以本分支 HEAD 为准）
+
+---
+
 ## 2026-12-16（STAGE20-ARCH17 · ARCH-17 地基与基础工程开发完成 / 待正式审核）
 - 变更类型：新增（新实验目录、八课文档、三类正式知识、五场景参数化模型、验证/渲染证据与总览更新；不改 ARCH-01～16 归档成果，不改 `main`；ARCH-17 仅标“开发完成 / 待正式审核”，未归档）
 - 涉及条目：ARCH-17 地基与基础工程（ARCH-17-01 概论 / 02 浅基础 / 03 桩基础 / 04 地层与地下水 / 05 构造与钢筋 / 06 施工流程 / 07 与上部结构连接 / 08 程序化与综合验证）；`experiments/ArchitectureFoundation05/`；`00_Overview/INDEX.md` §41、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`（V1.6，ARCH-17 行 / Stage 20 行 / 进度看板 / 证据索引）、`GAPS.md`（GAP-123～129）；`.gitignore`（仅追加 ARCH-17 日志与忽略规则）

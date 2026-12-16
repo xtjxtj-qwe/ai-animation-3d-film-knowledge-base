@@ -4,7 +4,10 @@
 > 分支：`learning/architecture-foundation-05`
 > 创建基点：`6ad12469b32d41e232a84ddeedd12927d3ed9de4`（原分支 `learning/architecture-foundation-04`，Stage 19 归档基线）
 > 实验目录：`experiments/ArchitectureFoundation05/`
-> 阶段状态：**开发完成 / 待正式审核**（未宣称“正式通过/已归档”）
+> 阶段状态：**正式通过 / 已归档**（正式审核通过日期：2026-12-16）
+> 技术审核 HEAD（归档前分支 HEAD）：`c80ea1550af4c1b0766489ad9af5dd8b48e7b291`
+> ARCH-17-FIX-01 修正提交：`822ea6216e4f46df9a257a0ead3bd45958c65643`
+> 本次归档提交：`__ARCHIVE_COMMIT_SHA__`（状态正式变更提交）；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准
 > 真实性等级：**STRUCTURE_VALIDATED**（同时满足 GEOMETRY_VALIDATED）
 > 权威运行记录：`logs/final_run_ARCH17.log`；结果 JSON：`validation/*.json`
 
@@ -149,7 +152,7 @@
 
 ### 10.2 正式知识库（`00_Overview/`）
 - `INDEX.md`：版本与当前分支更新到 ARCH-17 开发分支；新增 §41 记录八课、模型、检查、渲染、真实性、GAP 与证据索引。
-- `MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`：ARCH-17 状态改为“开发完成 / 待正式审核”；Stage 20 进度与统计更新；ARCH-18、ARCH-19 仍各自独立“未开始”；证据索引与变更记录追加 V1.6。
+- `MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`：ARCH-17 状态在开发阶段改为“开发完成 / 待正式审核”（归档前历史状态，已由 §18 的“正式通过 / 已归档”取代）；Stage 20 进度与统计更新；ARCH-18、ARCH-19 仍各自独立“未开始”；证据索引与变更记录追加 V1.6。
 - `CHANGELOG.md`：顶部新增 ARCH-17 条目（按现有 7 字段模板，日期 2026-12-16），记录新增/修改/复用/验证/未验证边界。
 - `GAPS.md`：登记 GAP-123～GAP-129（全部 OPEN），并更新 P2 汇总；GAP-114 保持 OPEN（ARCH-18/19 未开始）。
 
@@ -209,6 +212,7 @@
 - **实现提交**：`5d35d5bd482c065dc17350b1a64163f465d3832e`（2026-12-16 02:17:18 +0800，`feat(architecture): complete ARCH-17 foundation systems learning stage`；114 files changed, 24384 insertions(+), 9 deletions(-)）。
 - **推送**：`git push -u origin learning/architecture-foundation-05` 成功（exit 0，`* [new branch] learning/architecture-foundation-05 -> learning/architecture-foundation-05`，已设置 upstream；GitHub PR 链接 `https://github.com/xtjxtj-qwe/ai-animation-3d-film-knowledge-base/pull/new/learning/architecture-foundation-05`）。此前曾遇到远端 `git fetch` 的 `Empty reply from server`，本轮 push 已成功，不再是阻塞。
 - **SHA 回填提交**：本报告与 `00_Overview/CHANGELOG.md` 的提交记录回填提交（只改文档中的提交 SHA/保护证据，不改代码、模型、JSON、视频或测试）；该回填提交即分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
+- **ARCH-17-ARCHIVE-01 归档提交链**：状态正式变更提交（归档提交）为 `__ARCHIVE_COMMIT_SHA__`，只同步文档状态；随后 SHA 回填提交把该 SHA 写入本报告文首、§15 与 §18，并为分支最终 HEAD。归档前技术审核 HEAD 为 `c80ea1550af4c1b0766489ad9af5dd8b48e7b291`；FIX-01 修正提交为 `822ea6216e4f46df9a257a0ead3bd45958c65643`（详见 §18.1）。
 - **改动范围核对**：`git diff --name-only 6ad12469b32d41e232a84ddeedd12927d3ed9de4 <实现提交>` 仅包含 `.gitignore`（1 文件）、`00_Overview/{CHANGELOG,GAPS,INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`（4 文件）与 `experiments/ArchitectureFoundation05/`（109 文件）；无其他路径（`git diff --cached --name-only` 过滤 AF05/overview/.gitignore 为空）。
 - **main 未修改**：`origin/main` 与本地 `main` 均为 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（与任务前一致）；本分支未向 `main` 提交或合并。
 - **ARCH-01～16 未修改**：`git diff --stat 6ad12469b32d41e232a84ddeedd12927d3ed9de4 <实现提交> -- experiments/ArchitectureFoundation01 experiments/ArchitectureFoundation02 experiments/ArchitectureFoundation03 experiments/ArchitectureFoundation04` 输出为空（0 文件变更）；归档提交引用保持不变：Stage 16 `412e078`、Stage 17 `4360717`、Stage 19 归档提交 `e5c6bd3b3d6ed52d50863dea4b05b19b95221f4e`（`git log --oneline -1` 可复核）。
@@ -226,14 +230,14 @@
 - [x] 23 张截图/关键帧 + 6 张视频解码帧 + 12 s MP4 + 360 帧底片（本地）
 - [x] 真实执行日志 `logs/final_run_ARCH17.log` 及分项日志
 - [x] 未修改 main、未修改 ARCH-01～16 归档成果、未提交用户 `.miora` 文件（§15）
-- [x] ARCH-17 标“开发完成 / 待正式审核”；ARCH-18、ARCH-19 保持独立未开始
+- [x] ARCH-17 已正式通过 / 已归档（2026-12-16；§18）；ARCH-18、ARCH-19 保持独立未开始
 - [x] GAP-123～129 独立编号、全部 OPEN
 
 ---
 
 ## 17. ARCH-17-FIX-01：土层标高一致性与桩距 3d 表述修正（文档级）
 
-本轮为**文档一致性修正**，不重新制作模型、不改几何/参数/视频、不增加验证等级。分支仍为 `learning/architecture-foundation-05`，STATUS 仍为“开发完成 / 待正式审核”，未宣称通过/归档。
+本轮为**文档一致性修正**，不重新制作模型、不改几何/参数/视频、不增加验证等级。分支仍为 `learning/architecture-foundation-05`，修正当时的 STATUS 仍为“开发完成 / 待正式审核”，未宣称通过/归档（归档前历史状态；正式归档结论见 §18）。
 
 ### 17.1 土层标高统一（唯一参数源：`config/foundation.js`，未修改）
 
@@ -264,3 +268,44 @@
 - **main 未改**：本地与 `origin/main` 均 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`。ARCH-01～16 实验目录相对基线 `6ad12469` 零变更（DC06）。
 - **GAP/等级**：GAP-123～129 全 OPEN；真实性 STRUCTURE_VALIDATED。
 - **本轮修正提交 SHA**：`822ea6216e4f46df9a257a0ead3bd45958c65643`（`fix(architecture): align ARCH-17 soil elevations and clarify pile-spacing 3d scope`）；回填提交为本分支最终 HEAD，以 `git rev-parse HEAD` 为准。
+
+---
+
+## 18. ARCH-17-ARCHIVE-01：正式审核通过后的归档状态同步
+
+> 本节为正式归档记录，状态口径以本节与文首为准。§1～§17 中的原始测试数据、GAP、真实性等级与开发/修正过程历史一律保留，不重写、不删除。
+
+### 18.1 审核决定与提交标识
+- **审核决定**：ARCH-17 技术审核**正式通过**；正式审核通过日期 **2026-12-16**；阶段状态由“开发完成 / 待正式审核”改为 **正式通过 / 已归档**。
+- **技术审核 HEAD（归档前分支 HEAD）**：`c80ea1550af4c1b0766489ad9af5dd8b48e7b291`。
+- **ARCH-17-FIX-01 修正提交**：`822ea6216e4f46df9a257a0ead3bd45958c65643`（`fix(architecture): align ARCH-17 soil elevations and clarify pile-spacing 3d scope`）。
+- **本次归档提交**：`__ARCHIVE_COMMIT_SHA__`（状态正式变更提交，只同步文档状态，不改代码/参数/证据）。回填该 SHA 的提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准；不在同一提交内预写自引用 SHA。
+- **分支与推送**：仍为 `learning/architecture-foundation-05`（原分支）；归档提交与 SHA 回填提交均推送到该分支，未切到 `main`、未合并。
+
+### 18.2 文档同步范围（仅四个文件）
+| 文件 | 同步内容 |
+|---|---|
+| `experiments/ArchitectureFoundation05/STAGE17_REPORT.md` | 文首状态、日期与三个 SHA；§15 归档提交链；§16 核对项；§17 历史状态标注；新增 §18 |
+| `00_Overview/INDEX.md` | 版本行与分支行状态；§41 引言、§41.5 提交与调用；保留 §41.1～41.3 原始八课与验证证据 |
+| `00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` | ARCH-17 行、Stage 20 行、编号口径说明、总述、进度看板与证据索引状态；ARCH-18/19 保持未开始；总课程数 19 不变 |
+| `00_Overview/CHANGELOG.md` | 顶部新增归档条目（含 FIX-01 修正与 8/8 文档一致性检查结果）；旧条目保留为归档前历史 |
+
+### 18.3 FIX-01 修正与 8/8 文档一致性检查（与模型测试严格区分）
+- FIX-01 是**文档级修正**：土层边界统一到唯一参数源（`bearing_sand -7000~-13500`、`weathered_rock -13500~-22000`），并在四处补充“≥3d 为本教学模型桩距检查阈值，真实工程须按桩型/施工方法/地质条件/规范与设计要求确定”的适用范围说明；`config/foundation.js`、`src/core/model.js`、`src/validation/checks.js` 零改动，DP3 与 NEG-12 未变。
+- `tests/check_document_consistency.mjs` 的 **8/8 PASS（DC01～DC08）** 是**文档一致性检查**，结果 `validation/document_consistency_report.json`（`ok=true`），真实执行日志 `logs/document_consistency.log`；检查对象为土层标高、3d 表述、ARCH-18/19 状态、ARCH-01～16 保护、GAP-123～129 与真实性等级。
+- **不得混同**：8/8 文档检查 ≠ 模型测试。模型/渲染验证仍以原有权威结果为准：模型结构 **250/250**、Node **56/56**、负向 **38/38**、哈希 **9/9**、浏览器 **29/29**、截图 **23/23**、Blender **28/28**、视频 **6/6**、最终审计 **27/27**。本归档不重跑模型测试、不重生成任何原验证 JSON，也未新增验证等级。
+
+### 18.4 保护范围复核（归档前后一致）
+- **模型源码/配置/参数**：`config/foundation.js`、`src/core/model.js`、`src/core/simulation.js` 未修改；五场景构件/关系/几何与全量哈希保持 A `05b7b95d`/`6206fecc`、B `4dbe12d9`/`104d9080`、C `8b5ced93`/`0c7e11ee`、D `e12c072a`/`7313f3ed`、TYPES `a9725a3d`/`8cf2cb03`。
+- **视频/截图/Blender 资产**：未修改；视频 SHA256 仍 `b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf`。
+- **验证 JSON**：`validation/*.json`（12 份）未重新生成，归档前后 SHA256 逐份比对一致。
+- **GAP**：GAP-123～GAP-129 全部保持 **OPEN**，`00_Overview/GAPS.md` 未修改；GAP-114 保持 OPEN。
+- **真实性等级**：仍为 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），未升 PHYSICS/ENGINEERING。
+- **ARCH-01～16**：相对基线 `6ad12469b32d41e232a84ddeedd12927d3ed9de4` 零文件变更；Stage 16 `412e078`、Stage 17 `4360717`、Stage 18 归档提交、Stage 19 归档提交 `e5c6bd3b3d6ed52d50863dea4b05b19b95221f4e` 引用不变。
+- **main**：本地与 `origin/main` 均 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`，未修改、未合并。
+- **ARCH-18 / ARCH-19**：仍各自独立“未开始”，未启动 ARCH-18；建筑基础体系总课程数仍为 19（16 原定 + 3 追加）。
+- **用户文件**：三个未跟踪 `.miora` 文件未加入提交。
+
+### 18.5 状态一致性核对
+- 四份文档当前状态均为“正式通过 / 已归档（2026-12-16）”；路线图中 ARCH-18/19 仍为“未开始”；旧“开发完成 / 待正式审核”字样仅出现在明确标注为归档前历史的位置。
+- 文档检查：`tests/check_document_consistency.mjs` 8/8 PASS；另核对报告文首、INDEX 版本行与 §41、ROADMAP ARCH-17 行与 Stage 20 行、CHANGELOG 顶部归档条目，状态全部一致。
