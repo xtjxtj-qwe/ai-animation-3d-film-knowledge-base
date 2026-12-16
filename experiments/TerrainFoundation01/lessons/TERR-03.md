@@ -1,6 +1,6 @@
 # TERR-03 课程导读 · 地形网格、拓扑与三维表达
 
-> Stage 26 · 分支 `learning/terrain-foundation-01` · 状态：开发完成，等待独立审核  
+> Stage 26 · 分支 `learning/terrain-foundation-01` · 状态：独立审核通过，正式归档完成（2026-12-17）  
 > 完整知识：[../knowledge/TERR-03_地形网格拓扑与三维表达.md](../knowledge/TERR-03_地形网格拓扑与三维表达.md)  
 > 对应模块：`src/core/terrain_mesh.js`、`src/generic/gen_terrain_02.js`、`scripts/export_terrain_assets.mjs`、`scripts/build_blender_asset.py`、`src/scenes/terrain_scene.js`  
 > 自动化测试：`tests/test_terrain03.mjs` → `validation/terrain03_tests.json`（14/14 PASS）；Blender 报告 `validation/blender_geometry_report.json`；浏览器 QA `validation/browser_qa_report.json`（12/12 PASS）

@@ -4,7 +4,7 @@
 > 阶段：Stage 26（课程 TERR-01 / TERR-02 / TERR-03）  
 > 分支：`learning/terrain-foundation-01`  
 > 基线：`03b745f1b84bd53221c5451332bc27abe4ed5219`  
-> 状态：**开发完成，等待独立审核**（尚未正式归档）  
+> 状态：**独立审核通过，正式归档完成**（归档日期 2026-12-17；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `__ARCHIVE_COMMIT_SHA__`）  
 > 真实性等级上限：**GEOMETRY_VALIDATED**（教学合成高程 + 参数化教学地貌；非真实 DEM / GIS / 地质模型；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
 ## 1. 阶段定位
@@ -88,7 +88,7 @@ experiments/TerrainFoundation01/
 - **真实性分级**：所有普通教学地形/地貌模型上限为 `GEOMETRY_VALIDATED`；不得声称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
 - **通用模块**：原桥梁阶段通用模块 `GEN-TER-01`（`experiments/BridgeFoundation01/src/core/stage25/generic/terrain.js`）是分段矩形剖面地形，仅支持剖面高度查询/结构融合，不支持 DEM/坐标转换/网格质量/LOD/分块。本阶段**未修改原文件**，在其上新增向后兼容的扩展模块 `GEN-TER-02`（`src/generic/gen_terrain_02.js`），原 `GEN-TER-01` 保持原样并补充回归测试。
 - **未完成/边界**：未下载或核验公开真实 DEM（仅文献候选）；未做基准七参数/格网改正；未做水文/填洼/工程验算；未做自适应四叉树/流式加载/GPU 位移；未做 Blender 动画/UV 展开；详见 `GAPS/STAGE26_GAPS.md` GAP-182～190。
-- **状态**：开发完成，等待独立审核；不得自行宣布正式归档。
+- **状态**：**独立审核通过，正式归档完成**（2026-12-17；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `__ARCHIVE_COMMIT_SHA__`；最终归档 HEAD 为其后 SHA 回填提交）。归档沿用最终审核收尾 6/6 套件 77/77 PASS 的真实结果，保留完整调查/Blender/Three.js/性能证据；GAP-182～190 全部保持 OPEN，真实性等级保持 `GEOMETRY_VALIDATED`，未修改 `main`，未启动 Stage 27。详见 `reports/STAGE26_REPORT.md` §16 与 `validation/archive_consistency_report.json`。
 
 ## 5. 关联入口
 

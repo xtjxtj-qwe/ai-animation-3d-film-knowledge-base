@@ -364,13 +364,14 @@
 
 ---
 
-## Stage 26 地形基础启动记录（2026-12-17，开发完成 / 等待独立审核）
+## Stage 26 地形基础归档记录（2026-12-17，独立审核通过 / 正式归档完成）
 
 > 分支 `learning/terrain-foundation-01`，基线 `03b745f1b84bd53221c5451332bc27abe4ed5219`，实验目录 `experiments/TerrainFoundation01/`。为解除 GAP-163 阶段编号复用冲突，本轮将地形域首阶段重排为 **Stage 26（TERR-01～03：地形坐标/高程/数据、地貌学与参数化分类、地形网格/拓扑/LOD/分块）**；上文 §5 原“Stage 23～25”地形建议文字保留作历史记录，不再作为阶段编号使用，后续地形模块编号在独立审核后另行评估。
 
-- 状态：**开发完成，等待独立审核**（未正式归档）；真实性等级上限 **GEOMETRY_VALIDATED**（教学合成数据/参数化地貌；非真实 DEM/GIS/工程模型）。
+- 状态：**独立审核通过，正式归档完成**（归档日期 2026-12-17；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `__ARCHIVE_COMMIT_SHA__`；最终归档 HEAD 为其后 SHA 回填提交，以交付消息与 `git rev-parse HEAD` 为准）；真实性等级上限 **GEOMETRY_VALIDATED**（教学合成数据/参数化地貌；非真实 DEM/GIS/工程模型；不得标记为 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`）。
 - 已完成：TERR-01 教学数据样例/坐标与单位转换/清洗/重采样/坡度坡向/等高线/垂直夸张；TERR-02 九种参数化地貌模型（山地/丘陵/平原/高原/盆地/河谷/峡谷/喀斯特峰林/冰川谷）与形态特征规则；TERR-03 规则网格/Bowyer–Watson TIN/LOD/2×2 分块/接缝检查/Blender 16 对象/Three.js 交互场景；GEN-TER-02 扩展（GEN-TER-01 原文件未改，回归 12/12）。
 - 验证：TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 回归 12/12、浏览器 QA 12/12 + 9 截图、文档检查 11/11（含 DOC-11 性能数字一致性），全量 6/6 套件 77/77 PASS；Blender 16/16 ok（`winding_negative_total=3` 保留）；详见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`。
-- 最终审核收尾 TASK-01～03：3 个陡峰异常三角形（`[361,1135,1686]`）XY 有向面积均 +450 m²、面法线 nz>0、符合统一朝上 CCW 绕序，不是 winding 错误，而是解析顶点法线与面法线不一致，保留拓扑/资产；`knowledge/TERR-03` §7 与阶段报告 §8/§9 已按 `mesh_metrics.json` 顶层 `timings.*` 精确同步（regular 3.89/1.039/0.26 ms、TIN 200.417/28.836 ms、LOD 1.746/0.456/0.194 ms、2×2 tiles 3.002 ms、9 地貌 0.259–2.008 ms）；调查证据 `reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md` 与 `validation/karst_normal_anomaly_report.json`（原始快照 `validation/karst_original_blender_geometry_report.json`）；GAP-182～190 全部保持 OPEN（GAP-186 补充定性后仍 OPEN），真实性保持 `GEOMETRY_VALIDATED`，不自行宣布正式归档。
-- 新增 GAP-182～190 全部 OPEN；历史 GAP-163/177/181 等保持 OPEN。
-- 后续建议：公开真实 DEM 接入对比实验、约束 TIN/法线平滑、GEN-TER/ROAD/WAT/CMP 跨模块集成回归，然后再推进地貌演化/侵蚀模板与地表材质。
+- 最终审核收尾 TASK-01～03：3 个陡峰异常三角形（`[361,1135,1686]`）XY 有向面积均 +450 m²、面法线 nz>0、符合统一朝上 CCW 绕序，不是 winding 错误，而是解析顶点法线与面法线不一致，保留拓扑/资产；`knowledge/TERR-03` §7 与阶段报告 §8/§9 已按 `mesh_metrics.json` 顶层 `timings.*` 精确同步（regular 3.89/1.039/0.26 ms、TIN 200.417/28.836 ms、LOD 1.746/0.456/0.194 ms、2×2 tiles 3.002 ms、9 地貌 0.259–2.008 ms）；调查证据 `reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md` 与 `validation/karst_normal_anomaly_report.json`（原始快照 `validation/karst_original_blender_geometry_report.json`）；GAP-182～190 全部保持 OPEN（GAP-186 补充定性后仍 OPEN），真实性保持 `GEOMETRY_VALIDATED`。
+- 正式归档（2026-12-17）：归档前状态 `开发完成，等待独立审核` → 归档后 **`独立审核通过，正式归档完成`**；保留最终审核 HEAD 与本次归档提交 SHA；归档不修改模型/参数/知识/测试/资产，不关闭任何 GAP，不覆盖 Stage 23～25 成果，不修改 `main`，不启动 Stage 27；新增独立归档审计 `validation/archive_consistency_report.json`（详见 `reports/STAGE26_REPORT.md` §16）。
+- GAP 状态：新增 GAP-182～190 全部保持 OPEN；历史 GAP-163/177/181 等保持原状态 OPEN，未关闭、未重编号、未合并。
+- 后续建议：公开真实 DEM 接入对比实验、约束 TIN/法线平滑、GEN-TER/ROAD/WAT/CMP 跨模块集成回归，然后再推进地貌演化/侵蚀模板与地表材质（Stage 27 尚未启动）。

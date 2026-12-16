@@ -1,6 +1,6 @@
 # TERR-01 课程导读 · 地形坐标、高程与地形数据
 
-> Stage 26 · 分支 `learning/terrain-foundation-01` · 状态：开发完成，等待独立审核  
+> Stage 26 · 分支 `learning/terrain-foundation-01` · 状态：独立审核通过，正式归档完成（2026-12-17）  
 > 完整知识：[../knowledge/TERR-01_地形坐标高程与地形数据.md](../knowledge/TERR-01_地形坐标高程与地形数据.md)  
 > 对应模块：`src/core/geo_reference.js`、`src/core/teaching_data.js`、`src/core/elevation_grid.js`、`src/core/terrain_analysis.js`  
 > 自动化测试：`tests/test_terrain01.mjs` → `validation/terrain01_tests.json`（18/18 PASS）
