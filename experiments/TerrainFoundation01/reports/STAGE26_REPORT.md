@@ -3,7 +3,7 @@
 > 状态：**开发完成，等待独立审核**（未正式归档，不自行宣布归档）  
 > 分支名称：`learning/terrain-foundation-01`  
 > 基线 SHA：`03b745f1b84bd53221c5451332bc27abe4ed5219`  
-> 实现提交 / 最终 HEAD SHA：见本文末尾“提交记录”与交付消息（`git rev-parse HEAD` 为准）  
+> 实现提交 SHA：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（阶段实现提交；其后的 SHA 回填提交为分支最终 HEAD，以交付消息与 `git rev-parse HEAD` 为准）  
 > 实验目录：`experiments/TerrainFoundation01/`  
 > 真实性等级上限：**GEOMETRY_VALIDATED**（教学合成高程 + 参数化教学地貌；非真实 DEM/GIS/地质/工程模型；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
@@ -146,6 +146,6 @@ GAP-182 合成数据非真实 DEM/假定垂直基准；GAP-183 投影/基准有�
 ## 13. 提交记录与当前状态
 
 - 基线：`03b745f1b84bd53221c5451332bc27abe4ed5219`
-- 提交：实现提交与文档提交见 `git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD`；最终 HEAD SHA 以交付消息和 `git rev-parse HEAD` 为准
+- 实现提交：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression，含实验目录与根索引更新）；`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录；SHA 回填提交为分支最终 HEAD，以交付消息和 `git rev-parse HEAD` 为准
 - 分支推送：`origin learning/terrain-foundation-01`
 - 当前状态：**开发完成，等待独立审核**，不自行宣布正式归档；完成后停止，等待审核意见。
