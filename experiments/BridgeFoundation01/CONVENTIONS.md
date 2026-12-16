@@ -13,6 +13,19 @@
 - **真实性与 GAP**：Stage 24 保持 `STRUCTURE_VALIDATED`；新增 GAP-166～173 全部 OPEN，历史 GAP-157～165、GAP-123～156、GAP-114 保持 OPEN；不得宣称承载力/抗震/抗风/疲劳/稳定/索力找形/支座力学/地基承载力/规范符合性验算。Stage 25（BRDG-09～14）待开展，不启动。
 - **Stage 24 新增内容放置**：仅在既有 `experiments/BridgeFoundation01/` 下新增 `config/stage24_params.js`、`src/core/stage24/`、`src/validation/stage24_checks.js`、`src/scenes/stage24.*`、`tests/stage24_*`、`assets/stage24_*`、`assets/BRIDGE01_stage24_library.blend`、`drawings/stage24/`、`renders/stage24/`、`validation/stage24_*.json`、`logs/stage24_*.log`、`lessons/BRDG-05～08_*.md`、`knowledge/stage24/`、`STAGE24_REPORT.md`、`STAGE24_GAPS.md`；不修改 Stage 23 受保护核心与历史资产。
 
+## 0A. Stage 25 补充约定（BRDG-09～14，`learning/bridge-foundation-03`）
+
+- **沿用同一坐标系与单位协议**：X 顺桥向、Y 横桥向（桥面中心线为 0）、Z 向上、桥面铺装顶面 0 mm 基准、数据 mm / 场景 m、`TOL_MM = 0.5`、FNV-1a + `stableStringify`，不另立坐标或哈希算法。
+- **唯一参数源**：`config/stage25_params.js`（`B25`，`meta.truthfulness_level = STRUCTURE_VALIDATED`、`meta.grading_ceiling = KINEMATICS_VALIDATED`、`meta.teaching_assumption = true`）；九个场景 `DECK/ASM/CONB/CONC/ENVP/ENVV/ENVU/ANIM/CMP`，只通过 `model25.js` 的 `build(sceneId, { variant, overrides })` 合并参数；未知参数键、越界数值、非正时长/帧率一律拒绝（`validateParams`）。
+- **统一构件库与场景输出**：`src/core/stage25/component_library25.js` 定义类型/分类/图层/关系语义；`model25.build` 统一输出 `components / relations / openings / zones / assemblies` 及各场景系统对象（`deck_system / assembly_system / assembly_demo / construction / animation / environment / comprehensive`）与 `hash / hash_full`。
+- **通用模块与桥梁专用模块分离**：通用 7 个（`GEN-ASM-01`、`GEN-CON-01`、`GEN-ROAD-01`、`GEN-WAT-01`、`GEN-TER-01`、`GEN-KIN-01`、`GEN-CMP-01`，位于 `src/core/stage25/generic/`）不得依赖桥梁专用语义；桥梁专用 6 个（`BRDG-M09`～`BRDG-M14`）。跨领域调用前不得声称“已跨领域工程验证”。
+- **装配系统**：每个节点含 `node_id / component_id / parent_id / local_position_mm / world_position_mm / local_frame / connections / connection_types / constraints / assembly_order / disassembly_order / state`；`setAssemblyState(p)` 对 `p∈[0,1]` 连续可逆，`disassemble(p)` 与 `assemble(1−p)` 严格互逆；`validateAssembly` 与 `checkConstraints` 不通过不得标记装配/运动学有效。
+- **施工阶段数据结构**：`stage_id / name / order / component_ids / initial_positions_mm / target_positions_mm / start_s / end_s / preconditions / state / trajectories / switch_logic`；`demonstration_kind = procedural_construction_demonstration`、`not_real_simulation = true`；程序化施工演示≠真实施工仿真，只有时间顺序、位姿、约束、轨迹验证通过才可在该范围内标记 `KINEMATICS_VALIDATED`。
+- **动画时间轴**：`duration_s / fps / tracks / events / constraints / playback`；轨道按 `role`（multi / layer_reveal / single / follower / camera）分离，镜头运动（camera 轨道）与物体运动可分别开关；`evaluateTimeline` 确定性可复现。
+- **检查器与证据**：`src/validation/stage25_checks.js` 60 项（U01–U12、D01–D08、A01–A09、C01–C08、T01–T09、E01–E08、M01–M06），`PASS/FAIL/NOT_APPLICABLE` 三分类单列，NA 不计 PASS；统一 dump `assets/stage25_model_dump.json`、Blender 资产 `assets/BRIDGE01_stage25_library.blend`、Three.js `src/scenes/stage25.html`（`window.BRIDGE25`）、验证报告 `validation/stage25_*.json`、日志 `logs/stage25_*.log`。
+- **真实性与 GAP**：模型/资产/场景保持 `STRUCTURE_VALIDATED`（含 `GEOMETRY_VALIDATED`）；程序化施工/展示动画上限 `KINEMATICS_VALIDATED`；未达到且不得声称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。新增 GAP-174～181 全部 OPEN；历史 GAP 全部保持 OPEN，不关闭、不合并、不重编号。Stage 25 完成后停止，不自动开始其他领域或下一阶段。
+- **Stage 25 新增内容放置**：仅在既有 `experiments/BridgeFoundation01/` 下新增 `config/stage25_params.js`、`src/core/stage25/`、`src/validation/stage25_checks.js`、`src/scenes/stage25.*`、`tests/stage25_*`、`assets/stage25_model_dump.json`、`assets/BRIDGE01_stage25_library.blend`、`renders/stage25/`、`validation/stage25_*.json`、`logs/stage25_*.log`、`lessons/BRDG-09～14_*.md`、`knowledge/stage25/`、`STAGE25_REPORT.md`、`STAGE25_GAPS.md`、`GENERIC_MODULES_INDEX.md`、`BRDG_01_14_TOTAL_INDEX.md`；不修改 Stage 23、Stage 24 受保护核心与历史资产。
+
 ## 1. 坐标与单位协议
 
 - 纵向（跨径/y 向布置的桥长方向）：**X**，从 0 到 `total_bridge_length_mm`；引道位于 `x < 0` 与 `x > total_bridge_length_mm`。

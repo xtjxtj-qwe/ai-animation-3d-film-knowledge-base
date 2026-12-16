@@ -1,0 +1,936 @@
+{
+  "stage": 25,
+  "schema": "stage25-browser-qa-v1",
+  "started_at": "2026-12-16T15:39:45.471Z",
+  "scenes": [
+    {
+      "scene": "DECK",
+      "hash": "18774164",
+      "hash_full": "6526fba5",
+      "components": 123,
+      "relations": 85,
+      "layers": 16,
+      "has_assembly": false,
+      "has_construction": false,
+      "has_animation": false
+    },
+    {
+      "scene": "ASM",
+      "hash": "b8939fcd",
+      "hash_full": "f6253c7a",
+      "components": 147,
+      "relations": 123,
+      "layers": 19,
+      "has_assembly": true,
+      "has_construction": false,
+      "has_animation": false
+    },
+    {
+      "scene": "CONB",
+      "hash": "5192b810",
+      "hash_full": "4a3fe367",
+      "components": 62,
+      "relations": 96,
+      "layers": 7,
+      "has_assembly": false,
+      "has_construction": true,
+      "has_animation": false
+    },
+    {
+      "scene": "CONC",
+      "hash": "602a6e43",
+      "hash_full": "852c0462",
+      "components": 58,
+      "relations": 93,
+      "layers": 5,
+      "has_assembly": false,
+      "has_construction": true,
+      "has_animation": false
+    },
+    {
+      "scene": "ENVP",
+      "hash": "a2c21364",
+      "hash_full": "3cc6235d",
+      "components": 219,
+      "relations": 125,
+      "layers": 23,
+      "has_assembly": false,
+      "has_construction": false,
+      "has_animation": false
+    },
+    {
+      "scene": "ENVV",
+      "hash": "7efd2cbf",
+      "hash_full": "65d94578",
+      "components": 301,
+      "relations": 190,
+      "layers": 23,
+      "has_assembly": false,
+      "has_construction": false,
+      "has_animation": false
+    },
+    {
+      "scene": "ENVU",
+      "hash": "f8223d27",
+      "hash_full": "23f8d3ba",
+      "components": 248,
+      "relations": 125,
+      "layers": 23,
+      "has_assembly": false,
+      "has_construction": false,
+      "has_animation": false
+    },
+    {
+      "scene": "ANIM",
+      "hash": "339bc016",
+      "hash_full": "1d00bb95",
+      "components": 215,
+      "relations": 125,
+      "layers": 24,
+      "has_assembly": false,
+      "has_construction": false,
+      "has_animation": true
+    },
+    {
+      "scene": "CMP",
+      "hash": "1b3e315f",
+      "hash_full": "7c485614",
+      "components": 221,
+      "relations": 125,
+      "layers": 24,
+      "has_assembly": true,
+      "has_construction": true,
+      "has_animation": true
+    }
+  ],
+  "checks": [
+    {
+      "id": "load",
+      "scene": "DECK",
+      "target": "Three.js 场景加载与网格构建",
+      "method": "setScene + probe",
+      "expected": "meshCount=components 且非背景像素比例>0.01 且 glError=0",
+      "actual": {
+        "components": 123,
+        "meshCount": 123,
+        "nonBackgroundRatio": 0.2272,
+        "glError": 0
+      },
+      "passed": true,
+      "evidence": "renders/stage25/views/"
+    },
+    {
+      "id": "layer_visibility",
+      "scene": "DECK",
+      "target": "分层显隐与恢复",
+      "method": "setLayer(largest layer,false) → restoreAll",
+      "expected": "hidden = before - count, restored = before",
+      "actual": {
+        "layer": "diaphragm",
+        "count": 18,
+        "before": 123,
+        "hidden": 105,
+        "restored": 123
+      },
+      "passed": true,
+      "evidence": "probe().visibleMeshes"
+    },
+    {
+      "id": "explode",
+      "scene": "DECK",
+      "target": "拆解因子驱动构件位移",
+      "method": "setExplode(0/0.5/1)",
+      "expected": "movedMeshes(0)=0, moved(0.5)>0, moved(1)>=moved(0.5)",
+      "actual": {
+        "moved05": 123,
+        "moved1": 123,
+        "moved0": 0,
+        "total": 123
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "variant",
+      "scene": "DECK",
+      "target": "变体切换（standard/wide）",
+      "method": "setVariant wide → standard",
+      "expected": "wide 可加载 visible=components，恢复 standard",
+      "actual": {
+        "wideComponents": 125,
+        "wideVariant": "wide",
+        "wideVisible": 125,
+        "backVariant": "standard",
+        "backComponents": 123
+      },
+      "passed": true,
+      "evidence": "getInfo()"
+    },
+    {
+      "id": "load",
+      "scene": "ASM",
+      "target": "Three.js 场景加载与网格构建",
+      "method": "setScene + probe",
+      "expected": "meshCount=components 且非背景像素比例>0.01 且 glError=0",
+      "actual": {
+        "components": 147,
+        "meshCount": 147,
+        "nonBackgroundRatio": 0.1303,
+        "glError": 0
+      },
+      "passed": true,
+      "evidence": "renders/stage25/views/"
+    },
+    {
+      "id": "layer_visibility",
+      "scene": "ASM",
+      "target": "分层显隐与恢复",
+      "method": "setLayer(largest layer,false) → restoreAll",
+      "expected": "hidden = before - count, restored = before",
+      "actual": {
+        "layer": "diaphragm",
+        "count": 18,
+        "before": 147,
+        "hidden": 129,
+        "restored": 147
+      },
+      "passed": true,
+      "evidence": "probe().visibleMeshes"
+    },
+    {
+      "id": "explode",
+      "scene": "ASM",
+      "target": "拆解因子驱动构件位移",
+      "method": "setExplode(0/0.5/1)",
+      "expected": "movedMeshes(0)=0, moved(0.5)>0, moved(1)>=moved(0.5)",
+      "actual": {
+        "moved05": 147,
+        "moved1": 147,
+        "moved0": 0,
+        "total": 147
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "assembly_demo",
+      "scene": "ASM",
+      "target": "装配/拆解演示（构件真实位移）",
+      "method": "setAssemblyState 0/0.5/1 与 disassemble 0.25 比较 meshPositions",
+      "expected": "p=0 全部离位(moved>0)，p=1 全部归位(moved=0)，0.5 中间态，disassemble(0.25) 与 assemble(0.5) 有节点不同",
+      "actual": {
+        "a0": {
+          "state_label": "separated",
+          "assembled_count": 0,
+          "total": 147,
+          "offsets_applied": 147
+        },
+        "a5": {
+          "state_label": "assembling",
+          "assembled_count": 73,
+          "total": 147,
+          "offsets_applied": 74
+        },
+        "a1": {
+          "state_label": "assembled",
+          "assembled_count": 147,
+          "total": 147,
+          "offsets_applied": 0
+        },
+        "d": {
+          "state_label": "disassembling",
+          "assembled_count": 110,
+          "total": 147,
+          "offsets_applied": 37
+        },
+        "moved0": 147,
+        "moved5": 74,
+        "moved1": 0,
+        "diff_dis25_vs_as50": 38
+      },
+      "passed": true,
+      "evidence": "meshPositions() 与 assembly_state"
+    },
+    {
+      "id": "variant",
+      "scene": "ASM",
+      "target": "变体切换（standard/wide）",
+      "method": "setVariant wide → standard",
+      "expected": "wide 可加载 visible=components，恢复 standard",
+      "actual": {
+        "wideComponents": 149,
+        "wideVariant": "wide",
+        "wideVisible": 149,
+        "backVariant": "standard",
+        "backComponents": 147
+      },
+      "passed": true,
+      "evidence": "getInfo()"
+    },
+    {
+      "id": "load",
+      "scene": "CONB",
+      "target": "Three.js 场景加载与网格构建",
+      "method": "setScene + probe",
+      "expected": "meshCount=components 且非背景像素比例>0.01 且 glError=0",
+      "actual": {
+        "components": 62,
+        "meshCount": 62,
+        "nonBackgroundRatio": 0.2147,
+        "glError": 0
+      },
+      "passed": true,
+      "evidence": "renders/stage25/views/"
+    },
+    {
+      "id": "layer_visibility",
+      "scene": "CONB",
+      "target": "分层显隐与恢复",
+      "method": "setLayer(largest layer,false) → restoreAll",
+      "expected": "hidden = before - count, restored = before",
+      "actual": {
+        "layer": "diaphragm",
+        "count": 18,
+        "before": 62,
+        "hidden": 44,
+        "restored": 62
+      },
+      "passed": true,
+      "evidence": "probe().visibleMeshes"
+    },
+    {
+      "id": "explode",
+      "scene": "CONB",
+      "target": "拆解因子驱动构件位移",
+      "method": "setExplode(0/0.5/1)",
+      "expected": "movedMeshes(0)=0, moved(0.5)>0, moved(1)>=moved(0.5)",
+      "actual": {
+        "moved05": 62,
+        "moved1": 62,
+        "moved0": 0,
+        "total": 62
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "timeline_motion",
+      "scene": "CONB",
+      "target": "时间轴对象运动（construction）",
+      "method": "setTime(0/中点/末)",
+      "expected": "中点存在 movedMeshes>0 且末态与初态不同（末态多数构件回落至静止位）",
+      "actual": {
+        "d": 14,
+        "tm": 7,
+        "moved0": 62,
+        "movedMid": 37,
+        "movedEnd": 0,
+        "timeline": {
+          "source": "construction",
+          "time": 7,
+          "duration": 14,
+          "playing": false,
+          "playCount": 0,
+          "camera_motion": true,
+          "object_motion": true,
+          "camera_override_defined": false,
+          "camera_track_defined": false
+        }
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "variant",
+      "scene": "CONB",
+      "target": "变体切换（standard/wide）",
+      "method": "setVariant wide → standard",
+      "expected": "wide 可加载 visible=components，恢复 standard",
+      "actual": {
+        "wideComponents": 62,
+        "wideVariant": "wide",
+        "wideVisible": 62,
+        "backVariant": "standard",
+        "backComponents": 62
+      },
+      "passed": true,
+      "evidence": "getInfo()"
+    },
+    {
+      "id": "load",
+      "scene": "CONC",
+      "target": "Three.js 场景加载与网格构建",
+      "method": "setScene + probe",
+      "expected": "meshCount=components 且非背景像素比例>0.01 且 glError=0",
+      "actual": {
+        "components": 58,
+        "meshCount": 58,
+        "nonBackgroundRatio": 0.1187,
+        "glError": 0
+      },
+      "passed": true,
+      "evidence": "renders/stage25/views/"
+    },
+    {
+      "id": "layer_visibility",
+      "scene": "CONC",
+      "target": "分层显隐与恢复",
+      "method": "setLayer(largest layer,false) → restoreAll",
+      "expected": "hidden = before - count, restored = before",
+      "actual": {
+        "layer": "construction_aux",
+        "count": 24,
+        "before": 58,
+        "hidden": 34,
+        "restored": 58
+      },
+      "passed": true,
+      "evidence": "probe().visibleMeshes"
+    },
+    {
+      "id": "explode",
+      "scene": "CONC",
+      "target": "拆解因子驱动构件位移",
+      "method": "setExplode(0/0.5/1)",
+      "expected": "movedMeshes(0)=0, moved(0.5)>0, moved(1)>=moved(0.5)",
+      "actual": {
+        "moved05": 58,
+        "moved1": 58,
+        "moved0": 0,
+        "total": 58
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "timeline_motion",
+      "scene": "CONC",
+      "target": "时间轴对象运动（construction）",
+      "method": "setTime(0/中点/末)",
+      "expected": "中点存在 movedMeshes>0 且末态与初态不同（末态多数构件回落至静止位）",
+      "actual": {
+        "d": 16,
+        "tm": 8,
+        "moved0": 58,
+        "movedMid": 28,
+        "movedEnd": 0,
+        "timeline": {
+          "source": "construction",
+          "time": 8,
+          "duration": 16,
+          "playing": false,
+          "playCount": 0,
+          "camera_motion": true,
+          "object_motion": true,
+          "camera_override_defined": false,
+          "camera_track_defined": false
+        }
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "variant",
+      "scene": "CONC",
+      "target": "变体切换（standard/wide）",
+      "method": "setVariant wide → standard",
+      "expected": "wide 可加载 visible=components，恢复 standard",
+      "actual": {
+        "wideComponents": 58,
+        "wideVariant": "wide",
+        "wideVisible": 58,
+        "backVariant": "standard",
+        "backComponents": 58
+      },
+      "passed": true,
+      "evidence": "getInfo()"
+    },
+    {
+      "id": "load",
+      "scene": "ENVP",
+      "target": "Three.js 场景加载与网格构建",
+      "method": "setScene + probe",
+      "expected": "meshCount=components 且非背景像素比例>0.01 且 glError=0",
+      "actual": {
+        "components": 219,
+        "meshCount": 219,
+        "nonBackgroundRatio": 0.3092,
+        "glError": 0
+      },
+      "passed": true,
+      "evidence": "renders/stage25/views/"
+    },
+    {
+      "id": "layer_visibility",
+      "scene": "ENVP",
+      "target": "分层显隐与恢复",
+      "method": "setLayer(largest layer,false) → restoreAll",
+      "expected": "hidden = before - count, restored = before",
+      "actual": {
+        "layer": "road",
+        "count": 48,
+        "before": 219,
+        "hidden": 171,
+        "restored": 219
+      },
+      "passed": true,
+      "evidence": "probe().visibleMeshes"
+    },
+    {
+      "id": "explode",
+      "scene": "ENVP",
+      "target": "拆解因子驱动构件位移",
+      "method": "setExplode(0/0.5/1)",
+      "expected": "movedMeshes(0)=0, moved(0.5)>0, moved(1)>=moved(0.5)",
+      "actual": {
+        "moved05": 208,
+        "moved1": 208,
+        "moved0": 0,
+        "total": 219
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "variant",
+      "scene": "ENVP",
+      "target": "变体切换（standard/wide）",
+      "method": "setVariant wide → standard",
+      "expected": "wide 可加载 visible=components，恢复 standard",
+      "actual": {
+        "wideComponents": 237,
+        "wideVariant": "wide",
+        "wideVisible": 237,
+        "backVariant": "standard",
+        "backComponents": 219
+      },
+      "passed": true,
+      "evidence": "getInfo()"
+    },
+    {
+      "id": "load",
+      "scene": "ENVV",
+      "target": "Three.js 场景加载与网格构建",
+      "method": "setScene + probe",
+      "expected": "meshCount=components 且非背景像素比例>0.01 且 glError=0",
+      "actual": {
+        "components": 301,
+        "meshCount": 301,
+        "nonBackgroundRatio": 0.2713,
+        "glError": 0
+      },
+      "passed": true,
+      "evidence": "renders/stage25/views/"
+    },
+    {
+      "id": "layer_visibility",
+      "scene": "ENVV",
+      "target": "分层显隐与恢复",
+      "method": "setLayer(largest layer,false) → restoreAll",
+      "expected": "hidden = before - count, restored = before",
+      "actual": {
+        "layer": "road",
+        "count": 48,
+        "before": 301,
+        "hidden": 253,
+        "restored": 301
+      },
+      "passed": true,
+      "evidence": "probe().visibleMeshes"
+    },
+    {
+      "id": "explode",
+      "scene": "ENVV",
+      "target": "拆解因子驱动构件位移",
+      "method": "setExplode(0/0.5/1)",
+      "expected": "movedMeshes(0)=0, moved(0.5)>0, moved(1)>=moved(0.5)",
+      "actual": {
+        "moved05": 288,
+        "moved1": 288,
+        "moved0": 0,
+        "total": 301
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "variant",
+      "scene": "ENVV",
+      "target": "变体切换（standard/wide）",
+      "method": "setVariant wide → standard",
+      "expected": "wide 可加载 visible=components，恢复 standard",
+      "actual": {
+        "wideComponents": 320,
+        "wideVariant": "wide",
+        "wideVisible": 320,
+        "backVariant": "standard",
+        "backComponents": 301
+      },
+      "passed": true,
+      "evidence": "getInfo()"
+    },
+    {
+      "id": "load",
+      "scene": "ENVU",
+      "target": "Three.js 场景加载与网格构建",
+      "method": "setScene + probe",
+      "expected": "meshCount=components 且非背景像素比例>0.01 且 glError=0",
+      "actual": {
+        "components": 248,
+        "meshCount": 248,
+        "nonBackgroundRatio": 0.3119,
+        "glError": 0
+      },
+      "passed": true,
+      "evidence": "renders/stage25/views/"
+    },
+    {
+      "id": "layer_visibility",
+      "scene": "ENVU",
+      "target": "分层显隐与恢复",
+      "method": "setLayer(largest layer,false) → restoreAll",
+      "expected": "hidden = before - count, restored = before",
+      "actual": {
+        "layer": "road",
+        "count": 56,
+        "before": 248,
+        "hidden": 192,
+        "restored": 248
+      },
+      "passed": true,
+      "evidence": "probe().visibleMeshes"
+    },
+    {
+      "id": "explode",
+      "scene": "ENVU",
+      "target": "拆解因子驱动构件位移",
+      "method": "setExplode(0/0.5/1)",
+      "expected": "movedMeshes(0)=0, moved(0.5)>0, moved(1)>=moved(0.5)",
+      "actual": {
+        "moved05": 216,
+        "moved1": 216,
+        "moved0": 0,
+        "total": 248
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "variant",
+      "scene": "ENVU",
+      "target": "变体切换（standard/wide）",
+      "method": "setVariant wide → standard",
+      "expected": "wide 可加载 visible=components，恢复 standard",
+      "actual": {
+        "wideComponents": 266,
+        "wideVariant": "wide",
+        "wideVisible": 266,
+        "backVariant": "standard",
+        "backComponents": 248
+      },
+      "passed": true,
+      "evidence": "getInfo()"
+    },
+    {
+      "id": "load",
+      "scene": "ANIM",
+      "target": "Three.js 场景加载与网格构建",
+      "method": "setScene + probe",
+      "expected": "meshCount=components 且非背景像素比例>0.01 且 glError=0",
+      "actual": {
+        "components": 215,
+        "meshCount": 215,
+        "nonBackgroundRatio": 0.3106,
+        "glError": 0
+      },
+      "passed": true,
+      "evidence": "renders/stage25/views/"
+    },
+    {
+      "id": "layer_visibility",
+      "scene": "ANIM",
+      "target": "分层显隐与恢复",
+      "method": "setLayer(largest layer,false) → restoreAll",
+      "expected": "hidden = before - count, restored = before",
+      "actual": {
+        "layer": "road",
+        "count": 48,
+        "before": 215,
+        "hidden": 167,
+        "restored": 215
+      },
+      "passed": true,
+      "evidence": "probe().visibleMeshes"
+    },
+    {
+      "id": "explode",
+      "scene": "ANIM",
+      "target": "拆解因子驱动构件位移",
+      "method": "setExplode(0/0.5/1)",
+      "expected": "movedMeshes(0)=0, moved(0.5)>0, moved(1)>=moved(0.5)",
+      "actual": {
+        "moved05": 207,
+        "moved1": 207,
+        "moved0": 0,
+        "total": 215
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "timeline_motion",
+      "scene": "ANIM",
+      "target": "时间轴对象运动（animation）",
+      "method": "setTime(0/中点/末)",
+      "expected": "中点存在 movedMeshes>0 且末态与初态不同（末态多数构件回落至静止位）",
+      "actual": {
+        "d": 15,
+        "tm": 7.5,
+        "moved0": 0,
+        "movedMid": 22,
+        "movedEnd": 0,
+        "timeline": {
+          "source": "animation",
+          "time": 7.5,
+          "duration": 15,
+          "playing": false,
+          "playCount": 0,
+          "camera_motion": true,
+          "object_motion": true,
+          "camera_override_defined": true,
+          "camera_track_defined": true
+        }
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "motion_channels",
+      "scene": "ANIM",
+      "target": "镜头运动与物体运动分别控制",
+      "method": "setObjectMotion(false)/setCameraMotion(false)/播放控制",
+      "expected": "物体关闭→movedMeshes=0；镜头关闭→camera_override_defined=false；play→advance 推进时间；pause/resume/replay 状态正确",
+      "actual": {
+        "movedOn": 22,
+        "movedObjectOff": 0,
+        "cameraOn": true,
+        "cameraOffTrack": false,
+        "tAfter": 2,
+        "tPaused": false,
+        "tResumed": 3,
+        "tReplay": 0,
+        "playCount": 1
+      },
+      "passed": true,
+      "evidence": "probe() 与 getInfo().timeline"
+    },
+    {
+      "id": "variant",
+      "scene": "ANIM",
+      "target": "变体切换（standard/wide）",
+      "method": "setVariant wide → standard",
+      "expected": "wide 可加载 visible=components，恢复 standard",
+      "actual": {
+        "wideComponents": 233,
+        "wideVariant": "wide",
+        "wideVisible": 233,
+        "backVariant": "standard",
+        "backComponents": 215
+      },
+      "passed": true,
+      "evidence": "getInfo()"
+    },
+    {
+      "id": "load",
+      "scene": "CMP",
+      "target": "Three.js 场景加载与网格构建",
+      "method": "setScene + probe",
+      "expected": "meshCount=components 且非背景像素比例>0.01 且 glError=0",
+      "actual": {
+        "components": 221,
+        "meshCount": 221,
+        "nonBackgroundRatio": 0.3084,
+        "glError": 0
+      },
+      "passed": true,
+      "evidence": "renders/stage25/views/"
+    },
+    {
+      "id": "layer_visibility",
+      "scene": "CMP",
+      "target": "分层显隐与恢复",
+      "method": "setLayer(largest layer,false) → restoreAll",
+      "expected": "hidden = before - count, restored = before",
+      "actual": {
+        "layer": "road",
+        "count": 48,
+        "before": 221,
+        "hidden": 173,
+        "restored": 221
+      },
+      "passed": true,
+      "evidence": "probe().visibleMeshes"
+    },
+    {
+      "id": "explode",
+      "scene": "CMP",
+      "target": "拆解因子驱动构件位移",
+      "method": "setExplode(0/0.5/1)",
+      "expected": "movedMeshes(0)=0, moved(0.5)>0, moved(1)>=moved(0.5)",
+      "actual": {
+        "moved05": 209,
+        "moved1": 209,
+        "moved0": 0,
+        "total": 221
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "assembly_demo",
+      "scene": "CMP",
+      "target": "装配/拆解演示（构件真实位移）",
+      "method": "setAssemblyState 0/0.5/1 与 disassemble 0.25 比较 meshPositions",
+      "expected": "p=0 全部离位(moved>0)，p=1 全部归位(moved=0)，0.5 中间态，disassemble(0.25) 与 assemble(0.5) 有节点不同",
+      "actual": {
+        "a0": {
+          "state_label": "separated",
+          "assembled_count": 12,
+          "total": 221,
+          "offsets_applied": 209
+        },
+        "a5": {
+          "state_label": "assembling",
+          "assembled_count": 122,
+          "total": 221,
+          "offsets_applied": 99
+        },
+        "a1": {
+          "state_label": "assembled",
+          "assembled_count": 221,
+          "total": 221,
+          "offsets_applied": 0
+        },
+        "d": {
+          "state_label": "disassembling",
+          "assembled_count": 165,
+          "total": 221,
+          "offsets_applied": 56
+        },
+        "moved0": 209,
+        "moved5": 99,
+        "moved1": 0,
+        "diff_dis25_vs_as50": 44
+      },
+      "passed": true,
+      "evidence": "meshPositions() 与 assembly_state"
+    },
+    {
+      "id": "timeline_motion",
+      "scene": "CMP",
+      "target": "时间轴对象运动（construction）",
+      "method": "setTime(0/中点/末)",
+      "expected": "中点存在 movedMeshes>0 且末态与初态不同（末态多数构件回落至静止位）",
+      "actual": {
+        "d": 7,
+        "tm": 3.5,
+        "moved0": 8,
+        "movedMid": 5,
+        "movedEnd": 0,
+        "timeline": {
+          "source": "construction",
+          "time": 3.5,
+          "duration": 7,
+          "playing": false,
+          "playCount": 0,
+          "camera_motion": true,
+          "object_motion": true,
+          "camera_override_defined": false,
+          "camera_track_defined": false
+        }
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "timeline_motion",
+      "scene": "CMP",
+      "target": "时间轴对象运动（animation）",
+      "method": "setTime(0/中点/末)",
+      "expected": "中点存在 movedMeshes>0 且末态与初态不同（末态多数构件回落至静止位）",
+      "actual": {
+        "d": 8,
+        "tm": 4,
+        "moved0": 0,
+        "movedMid": 10,
+        "movedEnd": 0,
+        "timeline": {
+          "source": "animation",
+          "time": 4,
+          "duration": 8,
+          "playing": false,
+          "playCount": 0,
+          "camera_motion": true,
+          "object_motion": true,
+          "camera_override_defined": true,
+          "camera_track_defined": true
+        }
+      },
+      "passed": true,
+      "evidence": "probe().movedMeshes"
+    },
+    {
+      "id": "motion_channels",
+      "scene": "CMP",
+      "target": "镜头运动与物体运动分别控制",
+      "method": "setObjectMotion(false)/setCameraMotion(false)/播放控制",
+      "expected": "物体关闭→movedMeshes=0；镜头关闭→camera_override_defined=false；play→advance 推进时间；pause/resume/replay 状态正确",
+      "actual": {
+        "movedOn": 6,
+        "movedObjectOff": 0,
+        "cameraOn": true,
+        "cameraOffTrack": false,
+        "tAfter": 2,
+        "tPaused": false,
+        "tResumed": 3,
+        "tReplay": 0,
+        "playCount": 1
+      },
+      "passed": true,
+      "evidence": "probe() 与 getInfo().timeline"
+    },
+    {
+      "id": "variant",
+      "scene": "CMP",
+      "target": "变体切换（standard/wide）",
+      "method": "setVariant wide → standard",
+      "expected": "wide 可加载 visible=components，恢复 standard",
+      "actual": {
+        "wideComponents": 239,
+        "wideVariant": "wide",
+        "wideVisible": 239,
+        "backVariant": "standard",
+        "backComponents": 221
+      },
+      "passed": true,
+      "evidence": "getInfo()"
+    },
+    {
+      "id": "page_errors",
+      "scene": "*",
+      "target": "无页面异常",
+      "method": "Runtime.exceptionThrown / console.error",
+      "expected": "0 条",
+      "actual": [],
+      "passed": true,
+      "evidence": "CDP events"
+    }
+  ],
+  "ok": true,
+  "page_errors": [],
+  "fatal": null,
+  "finished_at": "2026-12-16T15:40:11.688Z",
+  "total_checks": 46,
+  "passed": 46,
+  "failed": 0
+}

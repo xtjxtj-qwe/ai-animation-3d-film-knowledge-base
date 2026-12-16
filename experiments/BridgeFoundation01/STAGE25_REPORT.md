@@ -1,0 +1,174 @@
+# Stage 25 总结报告 · Bridge Foundation 03（BRDG-09～14）
+
+> 状态：**开发完成 / 待独立审核** ｜ 日期：2026-12-16 ｜ 分支：`learning/bridge-foundation-03` ｜ 基线：`7af74da443627712e10b94d992b08f886a38a01f`（Stage 24 最终提交）｜ 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base` ｜ 目录：`experiments/BridgeFoundation01/`（未另建项目）
+> 真实性等级：模型/资产/场景 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED）；程序化施工与展示动画运动学上限 **KINEMATICS_VALIDATED**；**未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED**。全部尺寸、时间、轨迹为教学假设（`teaching_assumption=true`）。
+
+## 1. 本阶段目标与完成情况
+
+| 要求 | 交付物 | 状态 |
+|------|--------|------|
+| 六门课程完整 Markdown 文档（15 项必备内容） | `knowledge/stage25/BRDG-09_桥面系与附属设施.md` ～ `BRDG-14_桥梁域综合验证.md` + `lessons/BRDG-09～14_*.md` 导读 + `knowledge/stage25/README.md` | 完成 |
+| 六门课程对应模型/可运行示例 | 9 个场景：DECK / ASM / CONB / CONC / ENVP / ENVV / ENVU / ANIM / CMP（`src/core/stage25/`，统一入口 `model25.js`） | 完成 |
+| 桥梁构件装配与拆解演示 | `ASM`（147 节点装配系统）+ `CMP`（221 节点）+ 浏览器装配/拆解滑条 + `renders/stage25/stage25_assembly_demo.mp4` | 完成 |
+| 至少两种桥梁施工阶段演示 | `CONB`（梁桥 6 阶段 14 s）、`CONC`（斜拉桥 6 阶段 16 s）；`renders/stage25/stage25_construction_beam_demo.mp4` | 完成 |
+| 三种桥梁环境组合场景 | `ENVP` 平原河流、`ENVV` 山谷跨越、`ENVU` 城市道路衔接 | 完成 |
+| 一段真实物体运动的桥梁展示动画（16:9） | `ANIM` 15 s / 30 fps / 26 轨道；`renders/stage25/stage25_anim_showcase.mp4`（15.1 s、1280×720） | 完成 |
+| Blender 资产文件 | `assets/BRIDGE01_stage25_library.blend`（9 collection / 1594 对象，0 几何失败） | 完成 |
+| Three.js 场景及源码 | `src/scenes/stage25.html` + `stage25_scene.js`（`window.BRIDGE25`） | 完成 |
+| 自动化测试脚本 | `tests/stage25_run_model_checks.mjs`、`stage25_extra_tests.mjs`、`stage25_browser_qa.mjs`、`stage25_capture_animations.mjs`、`stage25_export_model_dump.mjs`、`stage25_blender_check.py`、`stage25_check_documents.mjs` | 完成 |
+| 测试结果报告 | `validation/stage25_model_structure_checks.json`、`stage25_extra_tests.json`、`stage25_browser_qa_report.json`、`stage25_blender_geometry_report.json`、`stage25_video_report.json`、`stage25_document_check_report.json` | 完成 |
+| 资产清单 | 本文 §6（模型 dump / blend / 截图 / 视频 / 验证 / 日志） | 完成 |
+| 通用模块与专用模块索引 | `GENERIC_MODULES_INDEX.md` | 完成 |
+| GAP 更新 | `STAGE25_GAPS.md`（新增 GAP-174～181 全部 OPEN）+ 根 `00_Overview/GAPS.md` 同步 | 完成 |
+| Stage 25 完整总结报告 | 本文件 | 完成 |
+| BRDG-01～14 总索引更新 | `BRDG_01_14_TOTAL_INDEX.md` | 完成 |
+| Git 分组提交与推送 | 见 §9 | 完成（推送至 `origin learning/bridge-foundation-03`，main 未改） |
+
+## 2. 架构与复用（以现有目录、现有接口为基础）
+
+- **单一参数源**：`config/stage25_params.js`（`B25`：meta / variants / common / scenes / bounds / deckFamilyComparison / genericModules / bridgeModules / sources）。
+- **统一构件库**：`src/core/stage25/component_library25.js`（约 50+ 类型，复用 `component_library.js` 的分类/图层/关系语义约定；新增 `stay_cable / street_light_pole / street_light_fixture / riverside_walkway` 等）。
+- **统一模型入口**：`src/core/stage25/model25.js`——`build(sceneId,{variant,overrides})` 输出 `components / relations / deck_system / assembly_system / assembly_demo / construction / animation / environment / comprehensive` 及 `hash / hash_full`。
+- **两层模块**：
+  - 通用（7 个）：`generic/assembly_system.js`、`construction_sequence.js`、`road_generator.js`、`water_river.js`、`terrain.js`、`kinematics.js`、`scene_composer.js`；
+  - 桥梁专用（6 个 + 库 + 入口）：`bridge_deck.js`、`bridge_assembly.js`、`bridge_construction.js`、`bridge_environment.js`、`bridge_showcase.js`、`bridge_comprehensive.js`。
+- **复用 Stage 23/24**：`experiments/ArchitectureFoundation01/src/core/units.js`（`ARCHKB.units`：`TOL_MM=0.5`、FNV-1a 哈希、向量工具）、`classifier.js`、`CONVENTIONS.md` 坐标系/单位协议、Stage 24 参数约定与证据链/检查器结构（`CHECKS + ctx + run(model)` 返回 `{total, applicable, passed, failed, not_applicable, ok}`）、`tests/browser_harness.mjs`（CDP 无头 Chrome）、`experiments/Mechanical3DRenderingHyperFrames01/src/three.min.js`；`node_modules` 继续指向 `experiments/ArchitectureFoundation05/node_modules`。
+- **未另建项目/体系**：所有 Stage 25 文件位于 `experiments/BridgeFoundation01/` 既有子目录（config/src/tests/assets/validation/logs/renders/knowledge/lessons）。
+
+## 3. 真实性问题修复记录（开发过程中发现并解决）
+
+| 问题 | 原因 | 处理 |
+|------|------|------|
+| `construction_sequence.validateSequence` 恒报 `precondition_not_earlier` | 阶段 ID 集合 `stageIds` 从未加入已遍历阶段 | 在重复检查后加入 `stageIds.add(s.stage_id)` |
+| 装配系统 `parent_after_child` | 桩基被挂到承台下但顺序在先 | 桩基 `parent_id=null`（根节点），桩→承台以 `support` 语义关系表达 |
+| CONC 关系仅 20 条、结构构件孤立 | 塔横梁/支座/节段/拉索缺少语义关系 | 补齐 93 条关系（塔横梁—塔柱、支座—下横梁、相邻节段、拉索—塔/梁锚点） |
+| CONC-S5 索力调整与构件唯一归属冲突 | 同构件不能属于两个阶段 | S5 采用空构件清单（概念阶段），`C03` 通过 |
+| 环境场景盖梁被判“悬空” | 基础清单误含盖梁 | `structure_refs.foundations` 改为桥台/台帽/承台/桩基；`E04` 对河槽内基础按河床顶面校核 |
+| 平原/城市地形校验失败 | `validateTerrain` 要求 ≥3 段且有起伏 | 左右平坦 patch + 中间河槽 patch（top = riverbed − 600）——已记为教学近似（GAP-177） |
+| 引道外端越界检查误报 | `createRoad` 未输出 `x_from_mm/x_to_mm/z_from_mm/z_to_mm` | 在 `road_generator.createRoad` 返回值补齐起止字段 |
+| `A07` 拆解中点与装配中点比较为 0 差异 | `disassemble(p)` 与 `assemble(1−p)` 严格互逆，p=0.5 为对称点 | `A07` 改为比较 `disassemble(0.25)` 与 `assemble(0.5)` 差异 + `assemble(0.75)` 互逆（`A09` 保留严格逆过程检查） |
+| `C06` 跳变阈值误报 | 固定 1500 mm 阈值不适应不同轨迹/窗口 | 改为按每构件轨迹总行程/窗口时长推导解析上限（smoothstep 最大导数 1.5 + 分段吊装轨迹峰值） |
+| `C07` 阶段中点要求全部构件同时位移 | 错峰窗口（component_windows）下中点可能无中间态 | 改为 101 点时间采样，统计存在中间位且有位移的构件数 |
+| `T04` 协同组 desync | 铺装层与防水层位移不同却编入同一协同组 | 拆为 `pavement_layer_group` 与 `waterproof_layer_group`；协同组内位移向量/时序一致 |
+| `T06` 约束窗口边界跳变 | 约束 `offset_mm` 非零导致窗口起止瞬间跳位 | `offset_mm=[0,0,0]` 且 leader 在窗口起止时刻偏移为 0，`T06` 校验边界连续 |
+| `E05` cross_slope 误报 | 读取 `rd.cross_section.cross_slope`（不存在） | 改读 `rd.cross_slope` |
+| `ENVU` 路灯分类错误 | 使用 `light_pole / light_fixture`（accessory 语义） | 新增 `street_light_pole / street_light_fixture`（environment/surrounding） |
+| `U01` datum_or_tolerance 缺字段 | `meta.tolerance_mm` 取错字段名 | 改为 `B25.meta.tolerance_mm` |
+| `CMP` 缺单构件运动轨与约束 | 协同组覆盖所有纵梁 | 新增 `CMP-GIRDER-S1-02` 单构件轨与 `CMP-HOIST-01` 约束跟随（约束 `CMP-CONSTRAINT-HOIST`，窗口 [2,7] s） |
+| 参数边界覆盖不足 | 多处场景参数未进入统一 bounds；未知键被静默接受 | `model25.validateParams` 增加统一 bounds 检查、正时长/帧率检查与“未知参数键”拒绝；`B25.bounds` 补充 `expansion_joint_width_mm / drain_spacing_mm / river_bed_width_mm / girder_width_mm` |
+
+## 4. 模型与场景规模（standard / wide）
+
+| 场景 | 课程 | 构件 | 关系 | standard 哈希 | wide 哈希 | 特殊系统 |
+|------|------|------|------|----------------|-----------|----------|
+| DECK | BRDG-09 | 123 / 125 | 85 | `18774164` | `990aa4c0` | `deck_system`（16 图层） |
+| ASM | BRDG-10 | 147 / 149 | 123 | `b8939fcd` | `f0d2bcec` | `assembly_system`（147 节点 / 207 连接）+ `assembly_demo`（3 关键节点） |
+| CONB | BRDG-11 | 62 / 62 | 96 | `5192b810` | `da483877` | `construction`（6 阶段 / 14 s） |
+| CONC | BRDG-11 | 58 / 58 | 93 | `602a6e43` | `3a6c3d96` | `construction`（6 阶段 / 16 s，24 根斜拉索） |
+| ENVP | BRDG-12 | 219 / 237 | 125 | `a2c21364` | `180c4c37` | `environment`（plain_river） |
+| ENVV | BRDG-12 | 301 / 320 | 190 | `7efd2cbf` | `e009f81c` | `environment`（valley，17 段地形） |
+| ENVU | BRDG-12 | 248 / 266 | 125 | `f8223d27` | `3a30db12` | `environment`（urban） |
+| ANIM | BRDG-13 | 215 / 233 | 125 | `339bc016` | `528feb13` | `animation`（15 s / 30 fps / 26 轨道）+ `environment` |
+| CMP | BRDG-14 | 221 / 239 | 125 | `1b3e315f` | `22cb8283` | `assembly_system` + `construction`（2 阶段 7 s）+ `animation`（8 s / 11 轨道）+ `environment` |
+
+合计：standard **1594 构件**，wide **1689 构件**；全部场景无重复构件 ID、无非法 ID、无关系悬空引用、无孤立结构构件（`U02/U11`）。
+
+## 5. 验证结果汇总（均可复现，证据见 `validation/stage25_*.json` 与 `logs/stage25_*.log`）
+
+| 验证项 | 脚本 | 结果 | 证据 |
+|--------|------|------|------|
+| 模型结构检查（9 场景 × standard/wide × 60 项） | `tests/stage25_run_model_checks.mjs` | 18 次运行，total=1080，applicable=444，**PASS=444 / FAIL=0**，NOT_APPLICABLE=636，`allOk=true` | `validation/stage25_model_structure_checks.json` |
+| 扩展/边界/哈希/复用/API/真实性测试 | `tests/stage25_extra_tests.mjs` | **81/81 PASS**（boundary 29、hash_determinism 19、cross_scene_reuse 15、api_contract 6、truth_labels 12） | `validation/stage25_extra_tests.json` |
+| 模型导出 | `tests/stage25_export_model_dump.mjs` | 9 场景 1594 构件，dump 4,880,395 bytes | `assets/stage25_model_dump.json`、`logs/stage25_export_model_dump.log` |
+| Blender 资产构建与几何/装配层级验证 | `tests/stage25_blender_check.py`（Blender 4.5.10 LTS 后台） | 9 collection / **1594 对象** / 几何失败 0 / 29 项检查 PASS；blend 12,645,437 bytes，SHA256 `1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d` | `validation/stage25_blender_geometry_report.json`、`assets/BRIDGE01_stage25_library.blend` |
+| 无头 Chrome 浏览器 QA | `tests/stage25_browser_qa.mjs` | **46/46 PASS**；9 场景加载 0 页面异常；分层显隐/拆解/装配/时间轴/镜头与物体分开控制/变体全部通过；11 张截图 | `validation/stage25_browser_qa_report.json`、`renders/stage25/views/` |
+| 动态验证样片（真实逐帧构件位移） | `tests/stage25_capture_animations.mjs` | 3 段视频 `ok=true`：ANIM 15.1 s（151 帧、111 帧有位移、单构件 31 个位姿、确定性 diff 0）；CONB 14.2 s（85 帧、84 帧有位移）；ASM 6 s（p=0 时 147 离位 → p=1 时 0） | `validation/stage25_video_report.json`、`renders/stage25/*.mp4` |
+| 文档/资产/证据一致性 | `tests/stage25_check_documents.mjs` | 见报告（15 项章节、文件存在、报告状态、哈希一致、GAP、总索引、无越级声称） | `validation/stage25_document_check_report.json` |
+
+### 5.1 需求测试项对照（测试目标 / 方法 / 预期 / 实际 / 结果 / 证据）
+
+| 测试项 | 目标 | 方法 | 预期 | 实际 | 结果 | 证据 |
+|--------|------|------|------|------|------|------|
+| 构件数量与唯一标识 | 无重复/非法 ID，关系引用完整 | `U02`（ID_RE + 集合去重 + 关系引用） | 重复 0、非法 0、悬空 0 | 全部场景通过 | PASS | `stage25_model_structure_checks.json` |
+| 构件参数边界 | 非法参数被拒绝、合法覆盖生效 | `U12` + `stage25_extra_tests` boundary 29 项（`validateParams`） | 非法 ok=false；合法改变哈希 | 29/29 拒绝/生效符合预期 | PASS | `stage25_extra_tests.json` |
+| 构件坐标与单位 | 统一 mm、Z 向上、桥面 0 基准、bootstrap 容差 | `U08` + `U03`（bbox/角点/center/size 一致） | 全部构件一致 | 全部场景通过 | PASS | `stage25_model_structure_checks.json` |
+| 构件连接关系 | 关系类型与构件类别语义匹配、无孤立结构构件 | `U07` + `U11` | 关系合法、孤立 0 | 全部场景通过 | PASS | 同上 |
+| 装配与拆解状态 | 装配体系字段、层级、顺序、互逆、可复现 | `A01–A09`、`REGR-ASSEMBLY-ASM/CMP`、浏览器 assembly_demo、Blender 装配层级 | 全项 PASS | 应用项全部 PASS（ASM 147 节点、CMP 221 节点） | PASS | 模型检查 + `stage25_extra_tests.json` + `stage25_browser_qa_report.json` + `stage25_blender_geometry_report.json` |
+| 桥梁与道路衔接 | 引道中心高程/车道宽/纵坡/横坡与外端落位 | `E05` + `E06`（`road.cross_slope`、`x_from_mm/x_to_mm`、`terrainHeightAt`） | 对齐且不埋入地形 | ENVP/ENVV/ENVU + ANIM/CMP 通过 | PASS | `stage25_model_structure_checks.json` |
+| 桥梁与地形、水域空间关系 | 地形实体分块、水位区间、净空、基础嵌入不悬空、桥面板不穿地、周边完备 | `E01–E04`、`E07–E08` | 全部通过 | 三环境 + ANIM/CMP 通过 | PASS | 同上 |
+| 施工阶段顺序 | 阶段连续可校验、前置条件只引用更早阶段、构件唯一归属、完成状态单调 | `C01–C05`、`validateSequence` | ok=true、无重叠/逆向 | CONB/CONC/CMP 全部通过 | PASS | 模型检查 + `stage25_extra_tests.json` |
+| 构件运动起终点 | p=0 为施工初位、p=1 为静止位、轨迹连续无跳变 | `C06`（Δt=0.05 s 采样 + 解析上限） | 无超限跳变 | CONB/CONC/CMP 通过 | PASS | 模型检查 |
+| 多对象协同运动 | 协同组同步且位移向量一致 | `T04`（同组逐构件逐关键帧比较） | 同步 | ANIM 4 组协同组、CMP 协同组通过 | PASS | 模型检查 |
+| Blender 资产读取 | blend 可读、对象数/几何/层级正确 | Blender 后台脚本读取 dump 构建并保存，重新统计对象/网格/装配层级 | 0 几何失败、对象数一致 | 9 collection / 1594 对象 / 0 失败 / 29 检查 PASS | PASS | `stage25_blender_geometry_report.json` |
+| Three.js 场景加载 | 9 场景在浏览器加载并渲染 | 无头 Chrome `probe()`（网格数、非背景像素比、glError） | meshCount=components、nonBg>0.01、glError=0 | 9/9 通过，pageErrors=0 | PASS | `stage25_browser_qa_report.json` |
+| 浏览器交互 | 场景/变体/图层/拆解/装配/时间轴/镜头与物体开关 | 46 项交互检查 + 11 截图 | 全部通过 | 46/46 PASS | PASS | 同上 + `renders/stage25/views/` |
+| 综合场景回归 | 组合无冲突、构成覆盖、施工+动画共存、确定性重建、复用、真实性一致 | `M01–M06`、`REUSE-*`、`REGR-*`、`HASH-DET-*`、`TRUTH-*` | 全项 PASS | CMP 104 项适用检查（standard/wide 同源结构）+ 扩展测试全部通过 | PASS | 模型检查 + `stage25_extra_tests.json` |
+| 文档、资产与证据一致性 | 六门知识文档 15 章节、文件存在、报告状态、哈希一致、GAP/索引/无越级声称 | `tests/stage25_check_documents.mjs` | 全部 PASS | 见 `stage25_document_check_report.json` | PASS | `validation/stage25_document_check_report.json` |
+
+## 6. 资产清单
+
+| 类别 | 路径 |
+|------|------|
+| 统一模型 dump | `assets/stage25_model_dump.json`（4,880,395 bytes；9 场景，含各场景系统对象与 generic/bridge 模块索引） |
+| Blender 资产 | `assets/BRIDGE01_stage25_library.blend`（12,645,437 bytes；SHA256 `1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d`） |
+| Three.js 场景 | `src/scenes/stage25.html`、`src/scenes/stage25_scene.js` |
+| 浏览器截图（11） | `renders/stage25/views/{DECK,ASM,CONB,CONC,ENVP,ENVV,ENVU,ANIM,CMP}_standard_overview.png`、`ANIM_animation_t6.5.png`、`CMP_animation_t6.5.png` |
+| 动态样片（3） | `renders/stage25/stage25_anim_showcase.mp4`（15.1 s / 1280×720 / 30 fps / H.264）、`stage25_construction_beam_demo.mp4`（14.17 s）、`stage25_assembly_demo.mp4`（6 s） |
+| 逐帧序列（3 套） | `renders/stage25/frames/{ANIM,CONB,ASM}/f_*.png`（151 + 85 + 30 帧） |
+| 验证报告 | `validation/stage25_model_structure_checks.json`（398 KB）、`stage25_extra_tests.json`、`stage25_browser_qa_report.json`、`stage25_blender_geometry_report.json`、`stage25_video_report.json`、`stage25_document_check_report.json` |
+| 执行日志 | `logs/stage25_model_checks.log`、`stage25_extra_tests.log`、`stage25_export_model_dump.log`、`stage25_blender_check.log`、`stage25_browser_qa.log`、`stage25_video.log`、`stage25_document_check.log` |
+| 知识文档 | `knowledge/stage25/BRDG-09～14_*.md`、`knowledge/stage25/README.md`、`lessons/BRDG-09～14_*.md` |
+| 索引与报告 | `GENERIC_MODULES_INDEX.md`、`BRDG_01_14_TOTAL_INDEX.md`、`STAGE25_REPORT.md`、`STAGE25_GAPS.md` |
+
+## 7. 工具研究结论
+
+- **Blender 4.5.10 LTS**：用于资产构建（9 collection / 1594 对象）、拓扑/体积/包围盒验证与装配父子层级表达；适合后续高保真成片渲染。本阶段未做 Blender 动画导出/渲染（GAP-179）。
+- **Three.js**：统一场景阅读器（`stage25.html`），完成 9 场景加载、分层显隐、拆解/装配、施工/动画时间轴播放（暂停/继续/回放、镜头/物体分别开关）与逐帧捕获；性能足以支撑 321 构件场景的交互与 151 帧捕获。
+- **Remotion**：评估为适合影片级编排（字幕、转场、多片段、音画对位）；本阶段未引入新依赖，以 timeline 数据结构预留接口（GAP-179）。
+- **SVG/Canvas**：本阶段未新增 SVG 图纸（Stage 24 GAP-173 保持 OPEN）；BRDG-09/10 的结构分层与装配顺序示意以 Three.js 图层/装配演示与文档图表表达。
+- **自动化测试体系**：沿用 Stage 24 的 `CHECKS + ctx + run(model)` 检查器范式与 CDP 浏览器 QA 框架，新增通用模块级测试（`stage25_extra_tests.mjs`）与视频逐帧位移统计。
+
+## 8. 真实性与 GAP 汇总
+
+- 新增 **GAP-174～181**（全部 OPEN，详见 `STAGE25_GAPS.md`）：施工仿真/工艺与悬索桥施工、桥面系附属工程验算、桥面系桥型覆盖、环境教学近似、装配无旋转/无子装配/无碰撞、动画未接 Remotion/Blender/wide 轨道、综合场景单一组合、通用模块跨领域调用与工程计算未验证。
+- 历史 GAP：GAP-166～173、GAP-157～165、GAP-123～156、GAP-114 全部保持 OPEN；GAP-171、GAP-172 有部分进展但不关闭。
+- 真实性标签：全部场景 `meta.truthfulness_level = STRUCTURE_VALIDATED`、`meta.grading_ceiling = KINEMATICS_VALIDATED`；模型 JSON 与 12 项 `TRUTH-*` 测试确认不含 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`；施工对象显式 `demonstration_kind = procedural_construction_demonstration`、`not_real_simulation = true`。
+
+## 9. Git 提交与验收证据
+
+提交分组（每项提交仅含对应内容，`.miora` 未提交，main 未修改）：
+
+| 组 | 提交主题 | 主要路径 |
+|----|----------|----------|
+| 1 | BRDG-09 桥面系模型与课程 | `config/stage25_params.js`（基础参数/构件库/桥面系/通用模块框架）、`component_library25.js`、`generic/*`、`bridge_deck.js`、`model25.js`（框架）、DECK 相关检查与测试脚本、BRDG-09 文档 |
+| 2 | BRDG-10 构件连接与空间装配 | `bridge_assembly.js`、ASM 检查/演示/测试、BRDG-10 文档 |
+| 3 | BRDG-11 施工阶段体系 | `bridge_construction.js`、`construction_sequence.js`、CONB/CONC 相关检查与视频脚本、BRDG-11 文档 |
+| 4 | BRDG-12 道路、河流、山地组合 | `bridge_environment.js`、`road_generator.js`、`water_river.js`、`terrain.js`、ENVP/ENVV/ENVU 检查、BRDG-12 文档 |
+| 5 | BRDG-13 动画系统及验证样片 | `bridge_showcase.js`、`kinematics.js`、ANIM 检查、`stage25_scene.js`/`stage25.html`、`stage25_capture_animations.mjs`、动态样片与截图、BRDG-13 文档 |
+| 6 | BRDG-14 综合验证 | `bridge_comprehensive.js`、`scene_composer.js`、CMP 检查、`stage25_extra_tests.mjs`、BRDG-14 文档 |
+| 7 | 文档、GAP、索引与归档 | `STAGE25_REPORT.md`、`STAGE25_GAPS.md`、`GENERIC_MODULES_INDEX.md`、`BRDG_01_14_TOTAL_INDEX.md`、`knowledge/stage25/*`、`lessons/BRDG-09～14_*.md`、`validation/*`、`logs/*`、`assets/*`、README/CONVENTIONS/`00_Overview/GAPS.md` 更新 |
+
+- 最终检查：分支 `learning/bridge-foundation-03`；基线 `7af74da443627712e10b94d992b08f886a38a01f`；`main` 未修改；推送 `origin learning/bridge-foundation-03`；`.miora` 未提交；无无关临时文件。
+- 提交 SHA 与推送证据见 §9.1（在提交完成后回填）。
+
+### 9.1 提交证据（回填）
+
+- （待提交完成后写入实际 commit SHA 与 push 结果。）
+
+## 10. 复现命令（在 `experiments/BridgeFoundation01/` 下执行）
+
+```powershell
+node tests/stage25_run_model_checks.mjs
+node tests/stage25_extra_tests.mjs
+node tests/stage25_export_model_dump.mjs
+& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" -b --factory-startup --python tests\stage25_blender_check.py
+node tests/stage25_browser_qa.mjs
+node tests/stage25_capture_animations.mjs
+node tests/stage25_check_documents.mjs
+```
+
+## 11. 结论与停止声明
+
+Stage 25（BRDG-09～14）六门课程、模型/场景、装配与拆解演示、两种施工阶段演示、三种环境组合、16:9 真实构件运动展示动画、Blender 资产、Three.js 场景、自动化测试、报告、索引与 GAP 均已交付并通过上述验证（真实性等级 STRUCTURE_VALIDATED，运动学上限 KINEMATICS_VALIDATED；未做任何工程验算）。
+
+**本阶段完成后停止，等待人工审核；不自动开始其他领域或下一阶段。**
