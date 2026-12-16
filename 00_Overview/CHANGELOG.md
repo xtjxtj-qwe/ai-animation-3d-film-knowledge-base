@@ -17,6 +17,27 @@
 
 ---
 
+## 2026-12-16（BRIDGE-FOUNDATION-01 · 桥梁基础主线启动与 Stage 23 BRDG-01～04 开发完成 / 待独立审核）
+- 变更类型：新增（启动跨领域桥梁基础主线；修正跨领域总路线桥梁阶段编号冲突；完成 Stage 23 四门课程与首批可复用桥梁知识/参数化模型/验证资产；状态为**开发完成 / 待独立审核**，**未提前正式通过或归档**；不修改 `main`、ARCH-01～19 历史成果、机械历史成果、跨领域统一验收标准；不启动 ARCH-20、Stage 24/25 或地形/城市/人物车辆等其他课程；不新建仓库或仓库外知识库）
+- 涉及条目：BRDG-01 桥梁类型与基本组成、BRDG-02 桥梁总体布置与孔径、BRDG-03 梁桥、BRDG-04 拱桥（Stage 23）；`experiments/BridgeFoundation01/`（`config/bridge_params.js`、`src/core/*`、`src/validation/checks.js`、`src/scenes/*`、`src/remotion/index.tsx`、`lessons/BRDG-01~04.md`、`lessons/GLOSSARY.md`、`knowledge/*.md`、`drawings/*.svg`、`assets/`、`renders/`、`tests/*`、`validation/*.json`、`logs/*.log`、`README.md`、`CONVENTIONS.md`、`STAGE23_REPORT.md`、`tests/README.md`）；`00_Overview/{MULTI_DOMAIN_3D_LEARNING_ROADMAP,INDEX,CHANGELOG,GAPS}.md`；根 `.gitignore`、`package.json`
+- 知识来源：桥梁基础通用教学概念（梁/拱/刚构/斜拉/悬索/组合体系、四分法、桥位/跨径/横断面、拱轴线、支承与拱上构造等）与本阶段参数化模型/真实测试证据；**未引用任何具体规范条文、图集号或工程数值，未编造来源**；全部跨径/桥宽/梁高/板厚/拱圈厚/矢跨比/支座/桥台/河床/引道参数均为教学假设并逐构件标注
+- 变更内容：
+  - **分支与基线**：新建分支 `learning/bridge-foundation-01`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`（上游 `learning/architecture-foundation-07` ARCH-19 归档后 HEAD）；实验目录 `experiments/BridgeFoundation01/`；`main` / `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`。
+  - **路线编号修正**：跨领域总路线桥梁阶段由原冲突的 Stage 20～22 修正为 **Stage 23（BRDG-01～04）、Stage 24（BRDG-05～08）、Stage 25（BRDG-09～14）**；保留 BRDG 14 模块全部内容与顺序，全部必修；明确桥梁基础完成后才进入地形/城市/人物车辆等其他领域后续基础学习，所有领域基础完成后再统一开展工程与物理进阶；地形 TERR 原 Stage 23～25 原文保留不删改，登记编号复用冲突 **GAP-163** 待地形启动前重排；不修改其他领域规划顺序。
+  - **四门课程与知识文档**：`lessons/BRDG-01.md`（六类桥型判别决策表、四分法、构件字典、命名规范、负向样本）、`BRDG-02.md`（总体布置与孔径、横断面、竖向标高、引道、跨河/谷/道路定性差异）、`BRDG-03.md`（简支/连续梁、T 梁/箱梁/空心板三独立截面族、支承关系表、湿接缝/横隔板）、`BRDG-04.md`（主拱圈、圆弧/抛物线/悬链线拱轴、矢高/矢跨比/拱脚/拱顶、实腹/空腹式、推力定性、错误清单）；`lessons/GLOSSARY.md`；`knowledge/` 8 份文档（原理组成、构件字典、判别逻辑、总体布置、梁桥建模、拱桥建模、验证与真实性边界、参数来源与教学假设）。
+  - **参数与模型**：唯一参数源 `config/bridge_params.js`（5 场景 S/C/H/A/P、standard/wide、14 模块阶段映射、六类桥型表）；`src/core/layout.js` 总体布置生成器（桥长=跨径和+2×桥台厚、横断面分带精确闭合、墩站点、标高与引道）；`src/core/arch_axis.js` 拱轴线生成器（circle/parabola/倒置 catenary，ARCH01 方程回代误差 ≤ 1 mm）；`src/core/classifier.js` 桥型判别与 25 类构件四分法；`src/core/model.js` 五独立场景（旋转拱段 `arch_segment` + AABB + 关系 + openings + 确定性 hash）；`src/core/simulation.js` 逐构件装配与旋转拱段真实生长。
+  - **五场景规模**：S 简支 T 梁桥 33 构件 / 30 关系 / 0 洞口 / hash `e89a586d`（wide `a4705e52`）；C 连续箱梁桥 35 / 35 / 0 / `48530166`（wide `2e804027`）；H 空心板梁桥 40 / 52 / 6 void / `306aaa89`（wide `4abcccbf`）；A 实腹式拱桥 57 / 64 / 0 / `b69145e7`（wide `2a91f500`）；P 空腹式拱桥 97 / 116 / 0 / `cefc40a3`（wide `405b7092`）。共 5 独立场景、2 变体、10 组检查实例。
+  - **验证结果（真实执行，以 `validation/*.json` 为准）**：模型结构检查 480 总项 **PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（NA 单列不计 PASS；S 25+23NA、C 26+22NA、H 25+23NA、A 28+20NA、P 29+19NA，wide 同结构）；Node **39/39**；负向 **22/22**（均真实触发预期检查 FAIL）；哈希 **21/21**；参数变体 **64/64**；SVG 参数对应 **78/78**（21 张 SVG：15 模型视图 + 6 桥型示意）；Blender 5 场景 **262 对象** `ok=true`（`assets/BRIDGE01_bridge_library.blend`）；浏览器 QA **28/28** + 6 张截图；视频 **10/10**（`renders/BRIDGE01_bridge_foundation_lesson.mp4`，12.0 s / 360 帧 / 30 fps / 1280×720 / H.264，SHA256 `8697365cf83de9ad76dc388d1170d39634dad007feb942ce5cfb6f27be67bc26`，freezedetect 无冻结，固定相机 S/C/P 各 119/119 帧对对象几何变化、`unchangedPairs=0`、`camera_motion_used=false`）；文档一致性与渲染清单见 `validation/document_consistency_report.json`、`validation/render_manifest.json` 与对应日志。
+  - **真实性等级**：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED）；未提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED；未验证承载力、抗震、抗风、疲劳、稳定、预应力、钢索应力、材料本构、施工安全或实际工程规范符合性；基础/河床冲刷仅示意、空心板 void 为孔洞记录而非布尔网格、拱桥为离散旋转盒体近似、斜拉/悬索/刚构/组合仅分类示意未建独立模型。
+  - **GAP**：历史 GAP-123～156 全部保持原状态；新增 **GAP-157～164 全部 OPEN**（结构验算未做、参数教学假设、基础/河床冲刷仅示意、拱桥离散分段与推力未验证、斜拉/悬索/刚构/组合仅分类示意、桥面系/支座/伸缩缝/施工阶段简化、Stage 编号跨域复用冲突待重排、跨 GPU/BIM/规范审查未做）；GAP-114 保持 OPEN。
+  - **提交分组**：按 `feat(bridge)`（模型/场景/配置）、`test(bridge)`（测试/验证/资产/图纸/渲染/日志）、`docs(bridge)`（四课/知识文档/README/CONVENTIONS/STAGE23_REPORT/总览索引/路线图/GAPS/CHANGELOG）分组提交并推送 `learning/bridge-foundation-01`；各提交 SHA 记录于 `experiments/BridgeFoundation01/STAGE23_REPORT.md` §9 与最终交付报告；不自行标记正式通过或归档，等待独立审核。
+  - **保护证据**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～19 历史实验目录、机械历史成果、跨领域统一验收标准未修改；用户 3 个既有未跟踪 `.miora` 文件未纳入提交；未启动 ARCH-20、Stage 24/25、地形/城市/人物车辆。
+- 验证方式：全部测试/验证/视频脚本真实执行并输出 JSON 与日志；文档一致性检查真实读取文件校验；渲染清单绑定文件 SHA256
+- 适用技术版本：Blender 4.5.10 LTS / Three.js（共享 ARCH 依赖） / Remotion 4 / Node v22.23.2 / Chrome headless CDP / ffmpeg 9.1
+- 实际项目验证：是（`experiments/BridgeFoundation01/` Stage 23）；真实性等级 STRUCTURE_VALIDATED，GAP-157～164 全部 OPEN
+
+---
+
 ## 2026-12-16（ARCH-19-ARCHIVE-01 · 楼盖体系与楼板类型课程正式归档）
 - 变更类型：状态升级（ARCH-19 经独立技术审核**正式通过**，状态由“开发完成 / 待独立审核”更新为 **正式通过 / 已归档**；仅做文档、课程状态与提交证据同步，不重新开发模型、不重跑技术测试、不重渲视频；不修改 `main`、ARCH-01～18 历史实验目录与归档成果、ARCH-19 模型源码/参数/几何/资产/视频/图纸/测试源码/其余技术验证结果/历史日志，不改跨领域统一验收标准，不改历史 GAP 编号与状态，不启动 ARCH-20 或桥梁、地形等其他领域课程）
 - 涉及条目：ARCH-19 楼盖体系与楼板类型（Stage 22，`STAGE-22 / ARCH-19`）；`experiments/ArchitectureFoundation07/{STAGE22_REPORT.md,README.md,validation/document_consistency_report.json,logs/document_consistency.log}`；`00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG}.md`（`GAPS.md` 仅核对，内容未改）

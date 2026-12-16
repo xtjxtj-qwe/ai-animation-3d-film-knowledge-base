@@ -1,0 +1,77 @@
+# BridgeFoundation01 · 桥梁基础主线 Stage 23（BRDG-01～04）
+
+> 分支 `learning/bridge-foundation-01`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`（ARCH-19 归档后 `learning/architecture-foundation-07` 的 HEAD）；实验目录 `experiments/BridgeFoundation01/`。阶段状态：**开发完成 / 待独立审核**（尚未正式归档，不得提前标记正式通过）。真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。本阶段只做桥梁基础学习、参数化几何/关系建模、图纸/场景/动画表达与验证，不做承载力/抗震/抗风/疲劳/稳定/预应力/规范符合性计算或结论。
+
+## 1. 交付内容
+
+- 四课与术语表：`lessons/BRDG-01.md`～`BRDG-04.md`、`lessons/GLOSSARY.md`。
+- 八份知识文档：`knowledge/01_bridge_principles_and_composition.md`～`08_parameters_sources_and_assumptions.md`（桥梁原理与组成、构件字典与命名、分类判别、总体布置、梁桥建模、拱桥建模、验证与真实性边界、参数来源与教学假设）。
+- 唯一参数源：`config/bridge_params.js`（5 场景 S/C/H/A/P、standard/wide 两变体、14 个 BRDG 模块及 Stage 23/24/25 映射、六类桥型分类表、教学假设声明）。
+- 核心代码：`src/core/layout.js`（BRDG-02 总体布置生成器）、`src/core/arch_axis.js`（BRDG-04 拱轴线生成器，支持 circle/parabola/catenary）、`src/core/classifier.js`（BRDG-01 六类桥型判别与构件四分法）、`src/core/model.js`（五场景独立参数化模型 + 确定性哈希）、`src/core/simulation.js`（逐构件装配状态与旋转拱段生长）、`src/validation/checks.js`（通用/LAYOUT/BEAM/S/C/H/ARCH/AS/P/D 检查，PASS/FAIL/NOT_APPLICABLE 三分类）。
+- 五类独立桥梁场景：
+  - S 简支 T 梁桥（4 片 T 梁 + 8 支座）
+  - C 连续箱梁桥（两跨 18000 + 22000，中墩/盖梁/基础 + 6 支座）
+  - H 空心板梁桥（6 块空心板 + 5 道湿接缝 + 6 个 void 记录）
+  - A 实腹式拱桥（圆弧拱轴，2 片拱肋 × 16 旋转拱段 + 8 块实腹填充）
+  - P 空腹式拱桥（抛物线拱轴，2 片拱肋 × 20 旋转拱段 + 16 根立柱 + 8 道横向联系 + 16 段腹拱）
+- 图纸：`drawings/` 21 张 SVG（S/C/H/A/P 各 plan/elevation/section 共 15 张 + `type_beam/type_arch/type_rigid_frame/type_cable_stayed/type_suspension/type_composite.svg` 6 张）。
+- 资产：`assets/model_dump.json`、`assets/BRIDGE01_bridge_library.blend`（5 场景 262 对象）。
+- 交互场景：`src/scenes/index.html` + `scene.js`（Three.js）+ `compare.html` 统一对照视图；浏览器截图 6 张于 `renders/views/`。
+- 教学动画：`renders/BRIDGE01_bridge_foundation_lesson.mp4`（12.0 s / 360 帧 / 30fps / 1280×720 / H.264），固定相机真实构件装配；关键帧 `renders/keyframes/` 13 张，采样帧 `renders/video_frames/` 18 张。
+- 验证与日志：`validation/*.json`、`logs/*.log`（真实执行日志）。
+- 文档：`README.md`、`CONVENTIONS.md`、`STAGE23_REPORT.md`、`tests/README.md`。
+- 新分支说明：`learning/architecture-foundation-07` 保持 ARCH-19 归档结果不变；Stage 23 在新分支 `learning/bridge-foundation-01` 开发，`main` 未修改。
+
+## 2. 五场景与参数变体
+
+| 场景 | 内容 | standard 构件/关系/洞口 | standard hash | wide hash |
+|------|------|--------------------------|---------------|-----------|
+| S | 简支 T 梁桥 | 33 / 30 / 0 | `e89a586d` | `a4705e52` |
+| C | 连续箱梁桥 | 35 / 35 / 0 | `48530166` | `2e804027` |
+| H | 空心板梁桥 | 40 / 52 / 6 | `306aaa89` | `4abcccbf` |
+| A | 实腹式拱桥 | 57 / 64 / 0 | `b69145e7` | `2a91f500` |
+| P | 空腹式拱桥 | 97 / 116 / 0 | `cefc40a3` | `405b7092` |
+
+wide 变体保持构件/关系/洞口数量和截面厚度不变，改变桥宽与横断面分带；两变体均通过同一套检查且哈希不同。全部参数均为教学假设（GAP-158）。
+
+## 3. 复现命令（在 `experiments/BridgeFoundation01` 下执行）
+
+```powershell
+node tests/export_model_dump.mjs
+node tests/run_model_checks.mjs
+node tests/node_tests.mjs
+node tests/negative_tests.mjs
+node tests/hash_tests.mjs
+node tests/variant_tests.mjs
+node tests/generate_drawings.mjs
+node tests/check_drawings.mjs
+& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" -b --factory-startup --python tests/blender_build_check.py
+node tests/browser_harness.mjs
+node tests/capture_scene.mjs
+npx remotion render src/remotion/index.tsx BridgeFoundationLesson renders/BRIDGE01_bridge_foundation_lesson.mp4 --browser-executable="C:\Program Files\Google\Chrome\Application\chrome.exe" --codec=h264 --crf=18 --concurrency=1
+node tests/check_video.mjs
+node tests/check_document_consistency.mjs
+node tests/write_render_manifest.mjs
+```
+
+依赖通过不入库的共享 `node_modules`（指向 `experiments/ArchitectureFoundation05/node_modules`）复用现有 React/Remotion/Three.js 等包；浏览器检查使用本地 Chrome headless CDP。
+
+## 4. 验证结果摘要（以 `validation/*.json` 为准）
+
+- 模型结构检查：5 场景 × 2 变体，合计 **480 项**（总项含 NA）：**PASS 266 / FAIL 0 / NOT_APPLICABLE 214**；NA 单列不计入 PASS；分场景 standard：S 25/25 + 23NA，C 26/26 + 22NA，H 25/25 + 23NA，A 28/28 + 20NA，P 29/29 + 19NA。
+- Node 功能测试 39/39；负向测试 22/22（缺支座、错位、悬空、桥面断开、缺中墩、底板断开、腹板脱离、墩偏位、void 越界、缺湿接缝、非结构支承、截面族错误、拱脚脱离、拱轴样本错误、填充穿模、缺横向联系、立柱失联、腹拱脱脚、桥面板支承断开、ID 重复、属性矛盾、拱段方向退化）；哈希测试 21/21；参数变体测试 64/64；SVG 参数对应 78/78（21 张 SVG）。
+- Blender：5 场景 262 对象（33/35/40/57/97），拓扑/非流形/包围盒复核通过，`ok=true`。
+- 浏览器 QA：28/28，6 张截图（S/C/H/A/P overview + compare_view）。
+- 视频：`renders/BRIDGE01_bridge_foundation_lesson.mp4` 12.0s / 360 帧 / 30fps / 1280×720 / H.264，SHA256 `8697365cf83de9ad76dc388d1170d39634dad007feb942ce5cfb6f27be67bc26`，freezedetect 无冻结；视频检查 10/10；固定相机 S/C/P 各 119/119 帧对对象几何变化（`unchangedPairs=0`、`camera_motion_used=false`）。
+- 文档一致性检查与渲染清单：文档一致性 **24/24 PASS**、渲染清单 **11/11 PASS（78 个文件绑定）**，见 `validation/document_consistency_report.json`、`validation/render_manifest.json`、`logs/document_consistency.log`、`logs/render_manifest.log`。
+
+## 5. 真实性等级、GAP 与边界
+
+- **真实性等级 STRUCTURE_VALIDATED**：验证几何、参数、构件组成、分类判别、支承/连接关系、空间层次、参数变体、确定性哈希、图纸/Blender/浏览器/动画表达一致性；不含任何工程承载力或物理计算。
+- **新增 GAP-157～164（全部 OPEN）**：结构验算未做（157）；参数为教学假设（158）；基础/桩基/河床冲刷仅示意（159）；拱桥离散分段/盒体与推力效应未验证（160）；斜拉/悬索/刚构/组合仅分类示意未建独立模型（161）；桥面系/支座/伸缩缝/排水/护栏与施工阶段简化（162）；Stage 编号跨域复用/冲突登记与重排（163）；仅单机短动画验证，未做跨 GPU/BIM/IFC/规范审查（164）。历史 GAP-123～156 保持原状态，未关闭/未重编号。
+- **禁止宣称**：已通过承载力验算、抗震/抗风/疲劳/稳定验算、符合实际桥梁工程设计规范、已验证预应力/钢索应力/材料本构/施工安全。
+- **保护**：不修改 `main`、ARCH-01～19 历史实验目录、机械历史成果、跨领域统一验收标准；未新建仓库或额外项目目录；用户未跟踪 `.miora` 文件未提交。
+
+## 6. 状态与后续
+
+Stage 23 状态为 **开发完成 / 待独立审核**；等待独立审核，不自行标记正式通过或归档，不启动 ARCH-20 或桥梁后续阶段（Stage 24/25）、地形、城市、人物车辆等课程。下一步由独立审核确认文档、提交分组、保护范围、测试证据与动画真实性，再决定是否归档。

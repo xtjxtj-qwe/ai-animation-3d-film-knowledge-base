@@ -2,10 +2,10 @@
 
 > Agent 首读入口。任务开始 → 读本文件 → 判断领域 → 读条目 → 按状态与规则类别使用 → 验证后交付。
 
-- 版本：V1.10（第二十二阶段：**ARCH-19 楼盖体系与楼板类型 正式通过 / 已归档**（正式审核通过日期 2026-12-16）；ARCH-01～18 已正式通过 / 已归档，其中 ARCH-18 归档于 2026-12-16；建筑基础体系 19 门中已归档 19 门、开发完成/待独立审核 0 门、独立未开始 0 门；2026-12-16）
+- 版本：V1.11（第二十三阶段：**桥梁基础主线 Stage 23 / BRDG-01～04 开发完成 / 待独立审核**（`learning/bridge-foundation-01`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`；跨领域路线桥梁阶段修正为 Stage 23/24/25）；ARCH-01～19 保持正式通过 / 已归档（建筑体系 19 门已归档、待审核 0 门）；BRDG 14 模块中 4 门有资产+证据（Stage 23）、10 门未开始；真实性等级 STRUCTURE_VALIDATED；GAP-157～164 全部 OPEN；2026-12-16）
 - 最后更新：2026-12-16
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/architecture-foundation-07`（**ARCH-19 楼盖体系与楼板类型 正式通过 / 已归档**，实验目录 `experiments/ArchitectureFoundation07/`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`，技术审核基线 `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；正式归档提交 `f89887dd3e7973a8674c49ab800c38f3645eaab0`，SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准；八课 ARCH-19-01～08 + 术语表 + 8 份知识文档；六场景 A～F 参数化模型，standard 63/63 + wide 63/63 模型检查、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 230 对象、浏览器 29/29、视频 10/10、文档一致性 8/8；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN，GAP-149～156 全部保持 OPEN；详见 §43）。此前归档分支保留：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 正式通过 / 已归档**（正式审核通过 2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`，SHA 回填提交为分支最终 HEAD），实验目录 `experiments/ArchitectureFoundation06/`，详见 §42）；`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（2026-12-16），详见 §41）；`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，详见 §40）；`learning/architecture-foundation-03`（**Stage 18 正式通过 / 已归档**，详见 §39）；`learning/architecture-foundation-02`（ARCH-05～09 已完成并审核通过，归档提交 `4360717`）；`learning/architecture-foundation-01`（A01–A04 已归档 `412e078`）；知识库基础分支 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/bridge-foundation-01`（**桥梁基础主线 Stage 23 / BRDG-01～04 开发完成 / 待独立审核**，实验目录 `experiments/BridgeFoundation01/`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`；四课 BRDG-01～04 + 术语表 + 8 份知识文档；五场景 S/C/H/A/P + standard/wide；模型检查 PASS 266 / FAIL 0 / NOT_APPLICABLE 214（480 总项），Node 39/39、负向 22/22、哈希 21/21、变体 64/64、SVG 78/78（21 张）、Blender 262 对象、浏览器 28/28、视频 10/10；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～156 保持 OPEN，GAP-157～164 全部 OPEN；未提前标记正式通过或归档；详见 §44）。ARCH-19 归档分支保留：`learning/architecture-foundation-07`（**ARCH-19 楼盖体系与楼板类型 正式通过 / 已归档**，实验目录 `experiments/ArchitectureFoundation07/`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`，技术审核基线 `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；正式归档提交 `f89887dd3e7973a8674c49ab800c38f3645eaab0`，SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准；八课 ARCH-19-01～08 + 术语表 + 8 份知识文档；六场景 A～F 参数化模型，standard 63/63 + wide 63/63 模型检查、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 230 对象、浏览器 29/29、视频 10/10、文档一致性 8/8；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN，GAP-149～156 全部保持 OPEN；详见 §43）。此前归档分支保留：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 正式通过 / 已归档**（正式审核通过 2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`，SHA 回填提交为分支最终 HEAD），实验目录 `experiments/ArchitectureFoundation06/`，详见 §42）；`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（2026-12-16），详见 §41）；`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，详见 §40）；`learning/architecture-foundation-03`（**Stage 18 正式通过 / 已归档**，详见 §39）；`learning/architecture-foundation-02`（ARCH-05～09 已完成并审核通过，归档提交 `4360717`）；`learning/architecture-foundation-01`（A01–A04 已归档 `412e078`）；知识库基础分支 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -2606,4 +2606,49 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **提交链**：技术审核基线 `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；正式归档提交（第一次提交，归档文档同步）`f89887dd3e7973a8674c49ab800c38f3645eaab0`；SHA 回填提交（第二次提交，将正式归档提交 SHA 回填至报告、README、INDEX、路线图与 CHANGELOG）为分支最终 HEAD，以 `git rev-parse HEAD` 为准。
 - **归档保护**：仅修改归档状态、报告、索引、路线图与 CHANGELOG（以及真实执行文档一致性检查产生的报告/日志）；未修改 `main`、ARCH-01～18 历史成果、ARCH-19 模型源码/参数/几何/视频/图纸/测试源码/其余技术验证结果、跨领域统一验收标准与历史 GAP 状态；未创建新分支或项目目录。
 - **证据索引**：`experiments/ArchitectureFoundation07/STAGE22_REPORT.md` §12（正式归档记录）、`README.md`、`CONVENTIONS.md`、`tests/README.md`、`validation/*.json`（含 `final_audit.json`、`document_consistency_report.json`）、`logs/*.log`（含 `final_run_ARCH19.log`、`final_audit.log`、`document_consistency.log`）、`renders/ARCH19_floor_system_lesson.mp4`（SHA256 `14285f6cf010607a6ade619f6177e4a5ba1e60f6a8114bbcf4004f5d49782724`）、`assets/ARCH19_floor_library.blend`、`drawings/`、`renders/`；总览证据见 `00_Overview/{CHANGELOG,MULTI_DOMAIN_3D_LEARNING_ROADMAP,GAPS}.md`。
+
+---
+
+## 44. 第二十三阶段 · 桥梁基础主线 Stage 23（BRDG-01～04）
+
+> 分支 `learning/bridge-foundation-01`；基线 `caec301e747959042ecdb8e9ccc5442291e95637`（ARCH-19 归档后 `learning/architecture-foundation-07` HEAD）；实验目录 `experiments/BridgeFoundation01/`。阶段状态：**开发完成 / 待独立审核**（未提前标记正式通过或归档）。真实性等级 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达 PHYSICS/ENGINEERING）。跨领域路线桥梁阶段编号已修正为 **Stage 23（BRDG-01～04）/ Stage 24（BRDG-05～08）/ Stage 25（BRDG-09～14）**；BRDG 基础体系 14 模块全部必修，当前完成 Stage 23 四门（有资产+证据），Stage 24/25 未开始。统一接口见该目录 `CONVENTIONS.md`。
+
+### 44.1 课程与知识文档
+
+- **四课文档**（`experiments/BridgeFoundation01/lessons/`）：`BRDG-01.md` 桥梁类型与基本组成；`BRDG-02.md` 桥梁总体布置与孔径；`BRDG-03.md` 梁桥；`BRDG-04.md` 拱桥；`GLOSSARY.md` 桥梁基础术语表。
+- **八份知识文档**（`knowledge/`）：`01_bridge_principles_and_composition.md`、`02_bridge_components_dictionary.md`、`03_classification_logic.md`、`04_layout_and_alignment_method.md`、`05_girder_bridge_modeling.md`、`06_arch_bridge_modeling.md`、`07_validation_and_truthfulness.md`、`08_parameters_sources_and_assumptions.md`。
+- **入口与报告**：`README.md`、`CONVENTIONS.md`、`STAGE23_REPORT.md`、`tests/README.md`、`logs/*.log`。
+
+### 44.2 模型、五场景与表达
+
+- **唯一参数源**：`config/bridge_params.js`（5 场景 S/C/H/A/P、standard/wide 两变体、14 个 BRDG 模块及 Stage 23/24/25 映射、六类桥型分类表与教学假设声明；数据层 mm、X 纵向/Y 横向/Z 向上、桥面 0 mm 基准，场景层 m）。
+- **五类独立参数化场景**（`src/core/model.js`，每类独立参数、构件、关系、洞口、检查与哈希）：
+  - S 简支 T 梁桥：**33 构件 / 30 关系 / 0 洞口 / hash `e89a586d`**（wide `a4705e52`）。
+  - C 连续箱梁桥：**35 / 35 / 0 / `48530166`**（wide `2e804027`），两跨 18000+22000，中墩 19200 mm。
+  - H 空心板梁桥：**40 / 52 / 6 void / `306aaa89`**（wide `4abcccbf`），6 块空心板 + 5 道湿接缝。
+  - A 实腹式拱桥：**57 / 64 / 0 / `b69145e7`**（wide `2a91f500`），圆弧拱轴，32 旋转拱段 + 8 块实腹填充。
+  - P 空腹式拱桥：**97 / 116 / 0 / `cefc40a3`**（wide `405b7092`），抛物线拱轴，40 旋转拱段 + 16 立柱 + 8 横向联系 + 16 腹拱段。
+- **生成器/判别器**：`src/core/layout.js`（BRDG-02 总体布置）、`src/core/arch_axis.js`（圆弧/抛物线/悬链线拱轴）、`src/core/classifier.js`（六类桥型判别 + 25 类构件四分法）、`src/core/simulation.js`（逐构件装配与旋转拱段真实生长）。
+- **图纸/资产/动画**：`drawings/` 21 张 SVG（15 模型视图 + 6 桥型示意 `type_beam/arch/rigid_frame/cable_stayed/suspension/composite.svg`）；`assets/model_dump.json`、`assets/BRIDGE01_bridge_library.blend`（5 场景 262 对象）；`renders/BRIDGE01_bridge_foundation_lesson.mp4` 12.0 s / 360 帧 / 30 fps / 1280×720 / H.264，固定相机 S/C/P 真实构件装配；`renders/views/` 6 张截图、`renders/keyframes/` 13 张关键帧、`renders/video_frames/` 18 张采样帧；`src/scenes/{index,compare}.html` + `scene.js`。
+
+### 44.3 验证结果（以 `validation/*.json` 为权威源）
+
+- **模型结构检查**：5 场景 × 2 变体 × 48 项 = **480 总项；PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（NA 单列不计 PASS；standard：S 25+23NA、C 26+22NA、H 25+23NA、A 28+20NA、P 29+19NA，wide 同结构）。
+- **专项测试**：Node **39/39**；负向 **22/22**（缺支座/错位/悬空/桥面断开/缺中墩/底板断开/腹板脱离/墩偏位/void 越界/缺湿接缝/非结构支承/截面族错误/拱脚脱离/拱轴样本错误/填充穿模/缺横向联系/立柱失联/腹拱脱脚/桥面板支承断开/ID 重复/属性矛盾/拱段方向退化，均真实触发预期 FAIL）；哈希 **21/21**；参数变体 **64/64**；SVG 参数对应 **78/78**。
+- **Blender**：5 场景 **262 对象**（33/35/40/57/97），拓扑/非流形/包围盒复核 `ok=true`。
+- **浏览器 QA**：**28/28**，6 张截图（5 场景 overview + compare_view），零页面错误。
+- **视频**：**10/10**（12.0 s / 360 帧 / 30 fps / 1280×720；SHA256 `8697365cf83de9ad76dc388d1170d39634dad007feb942ce5cfb6f27be67bc26`；freezedetect 无冻结；固定相机 S/C/P 各 119/119 帧对对象几何变化、`unchangedPairs=0`、`camera_motion_used=false`）。
+- **文档一致性与渲染清单**：见 `validation/document_consistency_report.json`、`validation/render_manifest.json`、`logs/document_consistency.log`、`logs/render_manifest.log`。8/8 等文档检查属于文档层，不与模型/结构检查混为一谈。
+
+### 44.4 真实性等级、GAP 与保护
+
+- **真实性等级：STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED）；未达且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED；不宣称承载力/抗震/抗风/疲劳/稳定/预应力/材料本构/施工安全/规范符合性验证通过；全部参数为教学假设。
+- **GAP**：历史 GAP-123～156 全部保持原状态（OPEN，不改动/不合并/不重编号）；新增 **GAP-157～164** 全部 OPEN（结构验算未做、参数教学假设、基础/河床冲刷仅示意、拱桥离散分段与推力未验证、斜拉/悬索/刚构/组合仅分类示意、桥面系/支座/施工阶段简化、Stage 编号跨域复用冲突待重排、跨 GPU/BIM/规范审查未做）；GAP-114 保持 OPEN。
+- **保护**：`main` / `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～19 历史实验目录、机械历史成果与跨领域统一验收标准未修改；本轮未新建仓库或额外项目目录；用户 3 个未跟踪 `.miora` 文件未提交；未启动 ARCH-20、Stage 24/25 或地形/城市/人物车辆等其他领域课程。
+
+### 44.5 提交、证据索引与后续
+
+- **分支与基线**：`learning/bridge-foundation-01`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`；提交按 `feat(bridge)`（模型/场景/配置）、`test(bridge)`（测试/验证/资产/图纸/渲染/日志）、`docs(bridge)`（四课/知识文档/索引/阶段报告）分组；各提交 SHA 以 `git log learning/bridge-foundation-01` 与 `STAGE23_REPORT.md` §9 为准。
+- **证据索引**：`experiments/BridgeFoundation01/{README,CONVENTIONS,STAGE23_REPORT}.md`、`tests/README.md`、`lessons/BRDG-01~04.md`、`lessons/GLOSSARY.md`、`knowledge/*.md`、`config/bridge_params.js`、`src/**`、`tests/**`、`validation/*.json`、`logs/*.log`、`drawings/`、`renders/`、`assets/`；总览证据见 `00_Overview/{MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG,GAPS}.md`。
+- **后续**：等待独立审核；不自行标记正式通过或归档，不启动 ARCH-20、Stage 24/25 或任何其他课程。
 
