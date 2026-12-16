@@ -1,0 +1,543 @@
+{
+  "generated_by": "tests/run_node_tests.js",
+  "generated_at": "2026-12-16T03:46:06.156Z",
+  "stage": "ARCH-18",
+  "environment": {
+    "node": "v22.23.4",
+    "platform": "win32"
+  },
+  "summary": {
+    "total": 60,
+    "passed": 60,
+    "failed": 0,
+    "ok": true,
+    "checkjs_calls": 52,
+    "groups": {
+      "OV": {
+        "passed": 5,
+        "total": 5
+      },
+      "ST": {
+        "passed": 8,
+        "total": 8
+      },
+      "WP": {
+        "passed": 11,
+        "total": 11
+      },
+      "NT": {
+        "passed": 8,
+        "total": 8
+      },
+      "EX": {
+        "passed": 5,
+        "total": 5
+      },
+      "BF": {
+        "passed": 6,
+        "total": 6
+      },
+      "SG": {
+        "passed": 5,
+        "total": 5
+      },
+      "HS": {
+        "passed": 4,
+        "total": 4
+      },
+      "NODE": {
+        "passed": 8,
+        "total": 8
+      }
+    },
+    "model": {
+      "scenario": "FULL",
+      "hash": "2d59cdf5",
+      "hashFull": "b63d554a",
+      "components": 75,
+      "relations": 35
+    }
+  },
+  "tests": [
+    {
+      "id": "OV01",
+      "group": "OV",
+      "name": "数据层单位/schema/等级口径",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "OV02",
+      "group": "OV",
+      "name": "构件 ID 唯一",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "OV03",
+      "group": "OV",
+      "name": "bbox 与尺寸有效",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "OV04",
+      "group": "OV",
+      "name": "真实性标记完整",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "OV05",
+      "group": "OV",
+      "name": "未越级到 PHYSICS/ENGINEERING",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "ST01",
+      "group": "ST",
+      "name": "底板/外墙/顶板空间关系",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "ST02",
+      "group": "ST",
+      "name": "外墙与底板支承关系",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "ST03",
+      "group": "ST",
+      "name": "外墙与顶板关系",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "ST04",
+      "group": "ST",
+      "name": "柱位于底板投影内",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "ST05",
+      "group": "ST",
+      "name": "内墙位于外墙范围内",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "ST06",
+      "group": "ST",
+      "name": "垫层位于底板之下",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "ST07",
+      "group": "ST",
+      "name": "顶板高于室外地坪以下且有覆土关系",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "ST08",
+      "group": "ST",
+      "name": "地上主体与地下室连接关系",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP01",
+      "group": "WP",
+      "name": "防水层存在（防水场景）",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP02",
+      "group": "WP",
+      "name": "保护层存在",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP03",
+      "group": "WP",
+      "name": "底板防水层位于结构底板之下",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP04",
+      "group": "WP",
+      "name": "保护层位于防水层之上、底板之下",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP05",
+      "group": "WP",
+      "name": "侧墙防水层位于墙外侧",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP06",
+      "group": "WP",
+      "name": "墙保护层位于防水层外侧",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP07",
+      "group": "WP",
+      "name": "wp_covers 关系在位",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP08",
+      "group": "WP",
+      "name": "wp_protected_by 关系在位",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP09",
+      "group": "WP",
+      "name": "防水层连续性关系",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP10",
+      "group": "WP",
+      "name": "两套防水体系配置并存",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP11",
+      "group": "WP",
+      "name": "层次序号递增合理且防水层先于保护层",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "NT01",
+      "group": "NT",
+      "name": "墙底节点附加层与止水钢板",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "NT02",
+      "group": "NT",
+      "name": "后浇带与止水带",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "NT03",
+      "group": "NT",
+      "name": "套管/管道/翼环齐全",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "NT04",
+      "group": "NT",
+      "name": "管道与套管同轴",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "NT05",
+      "group": "NT",
+      "name": "翼环与套管相交",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "NT06",
+      "group": "NT",
+      "name": "穿墙关系与套管关系",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "NT07",
+      "group": "NT",
+      "name": "节点构件有教学标记",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "NT08",
+      "group": "NT",
+      "name": "节点三种类型独立命名",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "EX01",
+      "group": "EX",
+      "name": "坑底低于底板底",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "EX02",
+      "group": "EX",
+      "name": "肥槽宽度为正且合理",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "EX03",
+      "group": "EX",
+      "name": "地下水位在土层范围内",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "EX04",
+      "group": "EX",
+      "name": "土层竖向连续且基坑在配置边界内",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "EX05",
+      "group": "EX",
+      "name": "水位随参数一致（含几何标高）",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "BF01",
+      "group": "BF",
+      "name": "回填场景内有回填构件",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "BF02",
+      "group": "BF",
+      "name": "回填不侵入地下室内部空间",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "BF03",
+      "group": "BF",
+      "name": "回填层不超过地坪",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "BF04",
+      "group": "BF",
+      "name": "顶板覆土位于顶板之上",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "BF05",
+      "group": "BF",
+      "name": "回填—肥槽关系",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "BF06",
+      "group": "BF",
+      "name": "回填层数与配置一致",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "SG01",
+      "group": "SG",
+      "name": "阶段数与时轴覆盖",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "SG02",
+      "group": "SG",
+      "name": "阶段状态不回退且顺序规范",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "SG03",
+      "group": "SG",
+      "name": "S04 不提前出现回填",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "SG04",
+      "group": "SG",
+      "name": "S05 不提前出现顶板",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "SG05",
+      "group": "SG",
+      "name": "S00 与 S09 可见构件数单调变化",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "HS01",
+      "group": "HS",
+      "name": "几何/全量哈希为 8 位十六进制",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "HS02",
+      "group": "HS",
+      "name": "同参重建哈希一致",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "HS03",
+      "group": "HS",
+      "name": "全量载荷含 attrs 与关系",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "HS04",
+      "group": "HS",
+      "name": "场景标签存在",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "N01",
+      "group": "NODE",
+      "name": "simulation18 阶段列表与 config.stages 完全一致",
+      "pass": true,
+      "detail": "10 stages: S00→S01→S02→S03→S04→S05→S06→S07→S08→S09",
+      "errors": []
+    },
+    {
+      "id": "N02",
+      "group": "NODE",
+      "name": "stateAt 返回完整状态表且覆盖模型全部构件",
+      "pass": true,
+      "detail": "10 阶段 × 75 构件状态字段完整",
+      "errors": []
+    },
+    {
+      "id": "N03",
+      "group": "NODE",
+      "name": "阶段单调性：结构构件首次出现阶段正确且可见后不回退",
+      "pass": true,
+      "detail": "cushion:1 basement_slab:1 wall_exterior:4 roof_slab:1 backfill:20 top_soil:1 restored_ground:1；S02→S07 结构可见数非递减",
+      "errors": []
+    },
+    {
+      "id": "N04",
+      "group": "NODE",
+      "name": "阶段互斥：回填/顶板/地面恢复不得提前，且状态机 invariantCheck 通过",
+      "pass": true,
+      "detail": "invariantCheck ok；回填 S08 起、顶板 S06 起、地面恢复 S09 起",
+      "errors": []
+    },
+    {
+      "id": "N05",
+      "group": "NODE",
+      "name": "真实对象变化：存在 scaleY 增长构件与可见数增长，offset 字段合法",
+      "pass": true,
+      "detail": "growing 阶段=8/10，scaleY<1 状态数=44，最大可见=62（本阶段 offset_mm 恒为 [0,0,0]，仅校验字段合法）",
+      "errors": []
+    },
+    {
+      "id": "N06",
+      "group": "NODE",
+      "name": "节点场景结构：墙底/施工缝/穿墙管套管节点构件与关系齐全",
+      "pass": true,
+      "detail": "3 个节点场景构件/关系齐全",
+      "errors": []
+    },
+    {
+      "id": "N07",
+      "group": "NODE",
+      "name": "10 场景构件 ID 唯一且关系端点均存在",
+      "pass": true,
+      "detail": "10 场景 ID/关系端点有效",
+      "errors": []
+    },
+    {
+      "id": "N08",
+      "group": "NODE",
+      "name": "真实性边界：全部构件含教学标记且未越级声明验证",
+      "pass": true,
+      "detail": "10 场景真实性标记完整，上限 STRUCTURE_VALIDATED",
+      "errors": []
+    }
+  ]
+}

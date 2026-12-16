@@ -1,0 +1,95 @@
+{
+  "generated_by": "tests/check_video.mjs",
+  "generated_at": "2026-12-16T04:11:14.737Z",
+  "stage": "ARCH-18",
+  "file": "renders/ARCH18_basement_lesson.mp4",
+  "size_bytes": 1496450,
+  "sha256": "565bcd58269472f19c7c76b6f3e50f67e6d38c1b510b89392e73f7896d22ba3a",
+  "container": "mov,mp4,m4a,3gp,3g2,mj2",
+  "duration_s": 12,
+  "bit_rate": 997633,
+  "video": {
+    "codec": "h264",
+    "width": 1280,
+    "height": 720,
+    "pix_fmt": "yuvj420p",
+    "fps": "30/1",
+    "avg_frame_rate": "30/1",
+    "nb_frames": 360,
+    "duration_s": 12
+  },
+  "audio_streams": 0,
+  "decoded_frame_evidence": [
+    {
+      "time_s": 0.5,
+      "file": "renders/video_frames/video_t0_5.jpg",
+      "size_bytes": 79198,
+      "sha256": "036d7133449fbf29407c95c763ca157407ea584507882bc940418a91ea876c6c"
+    },
+    {
+      "time_s": 2.5,
+      "file": "renders/video_frames/video_t2_5.jpg",
+      "size_bytes": 55770,
+      "sha256": "dff1e6ab6e90e09f4ddea81c541d26eb9c713be4718bf751f531cd6d56fb1568"
+    },
+    {
+      "time_s": 4.5,
+      "file": "renders/video_frames/video_t4_5.jpg",
+      "size_bytes": 60741,
+      "sha256": "205c4b9db181b9bce82bdea77aed680e5079975998caa9a4c8dfa96a47ba4d43"
+    },
+    {
+      "time_s": 7,
+      "file": "renders/video_frames/video_t7.jpg",
+      "size_bytes": 53975,
+      "sha256": "e3e9f2d5ebf62b7f899324b316f82820396de14b1b231748b8ef5028dc53a77f"
+    },
+    {
+      "time_s": 9,
+      "file": "renders/video_frames/video_t9.jpg",
+      "size_bytes": 64988,
+      "sha256": "3d63e2e323b0b9108cd1bd1fe777b421ea226b71a1df9d44fe9ff3cbcb5a6e4e"
+    },
+    {
+      "time_s": 11,
+      "file": "renders/video_frames/video_t11.jpg",
+      "size_bytes": 54820,
+      "sha256": "bbd438fb3f13a4f3c41d91589fdf6be5299ac688443b2110e373fbda597ff193"
+    }
+  ],
+  "distinct_decoded_frames": 6,
+  "freezedetect_hits": 0,
+  "checks": [
+    {
+      "id": "V01",
+      "description": "MP4 文件存在且体积合理",
+      "ok": true,
+      "detail": "1496450 bytes"
+    },
+    {
+      "id": "V02",
+      "description": "视频编码 H.264 / 1280×720 / 30fps",
+      "ok": true,
+      "detail": "h264 1280x720 30/1"
+    },
+    {
+      "id": "V03",
+      "description": "总帧数 360、时长约 12.000s",
+      "ok": true,
+      "detail": "frames=360 duration=12.000000s"
+    },
+    {
+      "id": "V04",
+      "description": "解码抽取的 6 帧图像互不相同（真实画面变化）",
+      "ok": true,
+      "detail": "6/6 distinct"
+    },
+    {
+      "id": "V05",
+      "description": "全片无 ≥0.5s 冻结段落",
+      "ok": true,
+      "detail": "freezedetect hits=0"
+    }
+  ],
+  "ok": true
+}

@@ -1,0 +1,130 @@
+# ARCH-18 统一接口契约（各工作包必须遵守）
+
+> 本文件是 `learning/architecture-foundation-06` 内所有代码的**唯一接口约定**。主 Agent 负责维护；各工作包只修改自己拥有的文件，遇到接口问题先按本文件执行，不自行改名。
+
+## 1. 单位与坐标
+
+- 数据层：毫米 mm，+Z 向上，右手系；与 ARCH-17 完全一致。
+- 场景层：米 m，转换**只**在 `src/scenes/scene.js` 内进行：
+  `W(x,y,z) = [(x-CX)*0.001, z*0.001, -(y-CY)*0.001]`，`CX=30000`，`CY=22000`。
+- 图纸：模型 mm 缩放到 SVG px，标注单位 mm。
+- 不得在核心模型内混入米制。
+
+## 2. 可复用底座（只读复用，不改源文件）
+
+| 复用 | 路径 | 用法 |
+|---|---|---|
+| 单位/容差/哈希 | `experiments/ArchitectureFoundation01/src/core/units.js` | 浏览器 `<script src="../../../ArchitectureFoundation01/src/core/units.js">`；Node `require('../../../ArchitectureFoundation01/src/core/units.js')` |
+| Three.js | `experiments/Mechanical3DRenderingHyperFrames01/src/three.min.js` | 浏览器脚本引用，不使用 CDN |
+| 浏览器测试范式 | `experiments/ArchitectureFoundation05/tests/browser_harness.mjs` | 复制范式到本阶段 `tests/`，改 `EXP_DIR` 与调试端口 9406，不改原文件 |
+| Remotion / esbuild / TS | `experiments/ArchitectureFoundation05/package.json`、`src/remotion/index.tsx` | 本阶段复制 `package.json` 并改名 `architecture-foundation06`，场景/字幕元数据改为本阶段 |
+| Blender 检查范式 | `experiments/ArchitectureFoundation05/tests/blender_build_check.py` | 改本阶段资产名 `basement_library.blend/.glb` |
+| ARCH-17 场景 D 的地层/基坑/水位/施工状态表达 | `experiments/ArchitectureFoundation05/config/foundation.js` 的 `soil`、`src/core/simulation.js` 的开挖状态机 | **只复用范式与土层边界数值**，不复制场景改名充当新成果；本阶段必须新增地下结构/防水/回填语义 |
+
+## 3. 唯一参数源
+
+`config/basement.js`（IIFE，暴露 `ARCHKB.basementParams`，Node `module.exports`）。
+顶层字段固定：`meta`、`site`、`soil`、`basement`、`waterproof`、`nodes`、`pit`、`backfill`、`stages`、`timeline`、`assumptions`。
+`meta.units='mm'`，`meta.grading_ceiling='STRUCTURE_VALIDATED'`，`meta.schema='arch18-full-v1'`。
+所有尺寸/土层/水位/工期均为教学假设；禁止在参数中写入工程实测值。
+
+教学参数基线（可由 `config` 调整，但测试须随之更新）：
+
+- 场地 60000×44000，室外地坪 0，场地中心 `CX=30000, CY=22000`。
+- 地下室主体 `x:12000..48000, y:10000..34000`（36m×24m），默认 1 层（可参数化 1~2 层）。
+- 底板：顶 -5200、底 **-6042**（下方为保护层 50 / 防水层 8 / 垫层 100，垫层底 -6200）；顶板：顶 -600、底 -1100；外墙厚 350，内墙厚 200；柱 600×600；梁 300×600。
+- 基坑：`x:11200..48800, y:9200..34800, bottom:-7200`；肥槽宽 800。
+- 地下水位 -2000；土层五层与 ARCH-17 相同（0/-800/-3200/-7000/-13500/-22000）。
+- 防水体系 A（外贴卷材+保护层）：膜厚 8、保护层 50；体系 B（涂料+结构自防水）：涂层 4、保护层 30、找平层 24（两体系叠合总厚均 58 mm）。
+- 回填 5 层×1440（至地坪）；顶板覆土 500。
+- 施工阶段 S00…S09：基坑开挖 → 坑底处理 → 垫层 → 底板防水 → 底板结构 → 外墙 → 顶板 → 外墙防水及保护层 → 分层回填 → 地面恢复。
+
+## 4. 核心模型 API（`src/core/model18.js`）
+
+与 ARCH-17 的 `model05` 同形：
+
+```js
+build({ scenario })            // 返回模型对象
+validateParams(override)       // {ok, errors}
+fullHashPayload(model)         // 确定性载荷
+hashGeometryOf(model)          // 几何 hash（8位）
+hashFullOf(model)              // 全量 hash（8位）
+layerKeyAt(z)                  // 土层 key
+scenarioLabel(k)
+```
+
+模型对象字段：
+`meta, scenario, scenarioLabel, params, components, relations, byId, spaces, soil, groundwater, timeline, summary, hashPayload, hash, hashFull`。
+`relationsOf(kind)` 为函数。
+
+**场景键（固定）**：`FULL`（完整综合）、`SECTION`（剖切）、`WP_A`（卷材外防水）、`WP_B`（涂料+自防水）、`NODE_WALL_SLAB`（墙底交接节点）、`NODE_JOINT`（施工缝/后浇带节点）、`NODE_PIPE`（穿墙套管节点）、`BACKFILL_BEFORE`、`BACKFILL_DURING`、`BACKFILL_AFTER`。
+
+## 5. 构件 schema（固定）
+
+```js
+{ id, type, role, group, system,
+  bbox: { min:[x,y,z], max:[x,y,z] },
+  size:[sx,sy,sz], center:[x,y,z], z_range:[z0,z1], volume_mm3,
+  attrs: { ... } }
+```
+
+`type` 白名单（不得自造）：
+`basement_slab, wall_exterior, wall_interior, basement_column, basement_beam, roof_slab, cushion, superstructure_column, superstructure_slab, wp_membrane, wp_coating, wp_protection, wp_extra, waterstop_plate, waterstop_band, sleeve, pipe, joint_post_pour, joint_construction, soil_layer, soil_excavation, groundwater, backfill, top_soil, restored_ground`
+
+`group`：`structure | waterproof | node | soil | water | backfill | superstructure`
+`system`：`basement | wp_A | wp_B | joint | excavation | backfill | site`
+
+`attrs` 必含真实性标记之一：`teaching_assumption` / `visual_only` / `teaching_only`（布尔或标记串），防水/节点构件另含 `layer_index`（层次序号，越大越靠外）。
+
+## 6. 关系 kind（固定）
+
+`support, adjacent, wp_covers, wp_protected_by, wp_continuous, pierces, sleeved_by, backfills, excavates, joint_at, story_link`
+
+## 7. 施工状态机 API（`src/core/simulation18.js`）
+
+`stateAt(stageId, scenario)` 返回 `{ stage, states: Map<id,{visible,scaleY,offset_mm,opacity}>, summary }`；
+`stages` 列表与 `config.stages` 一致；浏览器暴露 `ARCHKB.simulation18`。
+
+## 8. 浏览器全局
+
+`index.html` 依次加载：three.min.js → units.js → config/basement.js → core/model18.js → core/simulation18.js → scenes/scene.js → ui 面板 bundle。
+暴露：`window.ARCHKB.basementParams / model18 / simulation18`，以及 `window.ARCH18 = { setScenario, setStage, setLayer, setCut, camera, state, model, ready }`。
+
+## 9. 文件所有权（避免冲突）
+
+| 工作包 | 独占文件 |
+|---|---|
+| 主 Agent | `CONVENTIONS.md`、`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`00_Overview/*`、`STAGE18_REPORT.md`、`README.md` |
+| A 知识 | `lessons/*.md`、`knowledge/*.md`（含 GAP 提案 `knowledge/GAP_PROPOSAL.md`） |
+| C 场景/视频 | `src/scenes/*`、`src/ui/*`、`src/remotion/*`、`package.json`、`drawings/*.svg` |
+| D 测试 | `tests/*`、`logs/*.log`、`validation/*.json`（由脚本生成） |
+| E 资产 | `assets/*`、`tests/blender_build_check.py` |
+
+只写自己拥有的文件；不要修改其他包的文件。需要接口变更时向主 Agent 报告。
+
+## 10. 规范 ID（测试与场景按 ID 查询，不猜 ID）
+
+| ID | 含义 |
+|---|---|
+| `SLAB_BASE` | 地下室底板 |
+| `WALL_EXT_<N>` | 地下室外墙（N 为序号 1…4） |
+| `WALL_INT_<N>` | 地下室内墙 |
+| `COL_BASE_<N>` | 地下室柱 |
+| `BEAM_BASE_<N>` | 地下室梁 |
+| `SLAB_ROOF` | 地下室顶板 |
+| `CUSHION_BASE` | 底板垫层 |
+| `COL_SUP_<N>` / `SLAB_SUP` | 地上主体局部柱 / 楼板 |
+| `WP_A_MEM_WALL` / `WP_A_MEM_SLAB` | 体系 A 外贴卷材（墙 / 底板） |
+| `WP_A_PROT_WALL` / `WP_A_PROT_SLAB` | 体系 A 防水保护层 |
+| `WP_B_COAT_WALL` / `WP_B_COAT_SLAB` | 体系 B 涂料防水层 |
+| `WP_B_PROT_WALL` / `WP_B_PROT_SLAB` | 体系 B 保护层 |
+| `NODE_WS_EXTRA` / `NODE_WS_PLATE` | 墙底节点附加层 / 止水钢板 |
+| `NODE_JOINT_STRIP` / `NODE_JOINT_BAND` | 后浇带 / 止水带 |
+| `NODE_PIPE_SLEEVE` / `NODE_PIPE_BODY` / `NODE_PIPE_RING` | 套管 / 管道 / 止水翼环 |
+| `SOIL_<key>` | 土层（`fill`/`bearing_clay`/`soft_clay`/`bearing_sand`/`weathered_rock`） |
+| `GW_PLANE` | 地下水位面 |
+| `BACKFILL_<n>` | 肥槽回填第 n 层（n=1…5） |
+| `TOP_SOIL` / `GROUND_RESTORE` | 顶板覆土 / 地面恢复 |
+
+节点场景（`NODE_WALL_SLAB` / `NODE_JOINT` / `NODE_PIPE`）只保留该节点的构件与少量邻近结构参照，便于局部放大剖切。
+

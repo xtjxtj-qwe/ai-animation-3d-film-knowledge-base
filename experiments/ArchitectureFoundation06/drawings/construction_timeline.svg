@@ -1,0 +1,88 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="820" viewBox="0 0 1240 820">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafc"/><stop offset="1" stop-color="#eef3f7"/></linearGradient>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#23445c"/></marker>
+</defs>
+<rect width="1240" height="820" fill="url(#bg)"/>
+<rect x="22" y="20" width="1196" height="780" rx="10" fill="none" stroke="#c5d1db"/>
+<text x="42" y="52" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#18303f">施工阶段时间轴：S00–S09（360 帧 / 30fps / 12s）</text>
+<text x="42" y="76" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" fill="#5d7384">ARCH-18-07 · 帧编排与阶段工期为教学假设；每个阶段驱动真实构件显隐/长高/拆分，镜头仅辅助</text>
+<line x1="42" y1="88" x2="1198" y2="88" stroke="#d4dee6"/>
+
+<!-- 阶段色带 -->
+<rect x="80" y="170" width="108" height="92" rx="4" fill="#5b8db8" stroke="#fff" stroke-width="1"/>
+<rect x="188" y="170" width="108" height="92" rx="4" fill="#7ba7c9" stroke="#fff" stroke-width="1"/>
+<rect x="296" y="170" width="72" height="92" rx="4" fill="#2f7d6d" stroke="#fff" stroke-width="1"/>
+<rect x="368" y="170" width="72" height="92" rx="4" fill="#3f9a86" stroke="#fff" stroke-width="1"/>
+<rect x="440" y="170" width="72" height="92" rx="4" fill="#5cb39e" stroke="#fff" stroke-width="1"/>
+<rect x="512" y="170" width="90" height="92" rx="4" fill="#b98d68" stroke="#fff" stroke-width="1"/>
+<rect x="602" y="170" width="90" height="92" rx="4" fill="#cba57e" stroke="#fff" stroke-width="1"/>
+<rect x="692" y="170" width="144" height="92" rx="4" fill="#b04a3a" stroke="#fff" stroke-width="1"/>
+<rect x="836" y="170" width="216" height="92" rx="4" fill="#6b4fa0" stroke="#fff" stroke-width="1"/>
+<rect x="1052" y="170" width="108" height="92" rx="4" fill="#4a7a4f" stroke="#fff" stroke-width="1"/>
+
+<g font-family="'Microsoft YaHei',sans-serif" font-size="11" fill="#ffffff" text-anchor="middle" font-weight="700">
+  <text x="134" y="206">S00</text><text x="134" y="226">基坑开挖</text>
+  <text x="242" y="206">S01</text><text x="242" y="226">坑底处理</text>
+  <text x="332" y="206">S02</text><text x="332" y="226">垫层</text>
+  <text x="404" y="206">S03</text><text x="404" y="226">底板防水</text>
+  <text x="476" y="206">S04</text><text x="476" y="226">底板结构</text>
+  <text x="557" y="206">S05</text><text x="557" y="226">外墙</text>
+  <text x="647" y="206">S06</text><text x="647" y="226">顶板</text>
+  <text x="764" y="206">S07</text><text x="764" y="226">外墙防水及保护层</text>
+  <text x="944" y="206">S08</text><text x="944" y="226">分层回填 + 剖切</text>
+  <text x="1106" y="206">S09</text><text x="1106" y="226">地面恢复</text>
+</g>
+<g font-family="'Microsoft YaHei',sans-serif" font-size="9.5" fill="#eef4f8" text-anchor="middle">
+  <text x="134" y="248">0–36f</text><text x="242" y="248">36–72f</text><text x="332" y="248">72–96f</text>
+  <text x="404" y="248">96–120f</text><text x="476" y="248">120–144f</text><text x="557" y="248">144–174f</text>
+  <text x="647" y="248">174–204f</text><text x="764" y="248">204–252f</text><text x="944" y="248">252–324f</text><text x="1106" y="248">324–360f</text>
+</g>
+
+<!-- 章节标注 -->
+<g font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#18303f">
+  <text x="80" y="150" font-weight="700">CH-A 基坑开挖</text>
+  <text x="296" y="150" font-weight="700">CH-B 底板防水与结构</text>
+  <text x="512" y="150" font-weight="700">CH-C 外墙顶板</text>
+  <text x="692" y="150" font-weight="700" fill="#a93226">CH-D 节点</text>
+  <text x="836" y="150" font-weight="700" fill="#5b3a9e">CH-E 剖切/回填</text>
+  <text x="1052" y="150" font-weight="700" fill="#3a5f3e">CH-F 地面恢复</text>
+</g>
+
+<!-- 阶段 → 对象状态变化说明 -->
+<rect x="80" y="300" width="1080" height="170" rx="8" fill="#fff" stroke="#cfdbe4"/>
+<text x="96" y="326" font-family="'Microsoft YaHei',sans-serif" font-size="13" font-weight="700" fill="#18303f">每个阶段的真实对象状态变化（由 simulation18.stateAt 驱动）</text>
+<g font-family="'Microsoft YaHei',sans-serif" font-size="11.5" fill="#334d5e">
+  <text x="96" y="354">S00/S01 坑底形成：土体开挖隐藏、地下水位保留、基坑边界显现</text>
+  <text x="96" y="380">S02/S03/S04 垫层→防水→底板：防水层从无到有显示，底板混凝土自底部长高</text>
+  <text x="96" y="406">S05/S06 外墙→顶板：墙体逐段长高，节点钢板/止水带随构件出现</text>
+  <text x="96" y="432">S07 外墙防水：卷材/涂料与保护层沿外墙展开，节点局部放大剖切</text>
+  <text x="96" y="458">S08/S09 分层回填→地面恢复：回填五层逐层出现，覆土与地面最后恢复</text>
+</g>
+
+<!-- 帧标尺 -->
+<line x1="80" y1="560" x2="1160" y2="560" stroke="#23445c" stroke-width="1.6"/>
+<g font-family="'Microsoft YaHei',sans-serif" font-size="10.5" fill="#4f6475" text-anchor="middle">
+  <line x1="80" y1="552" x2="80" y2="568" stroke="#23445c"/><text x="80" y="584">0f</text>
+  <line x1="170" y1="552" x2="170" y2="568" stroke="#23445c"/><text x="170" y="584">30f</text>
+  <line x1="260" y1="552" x2="260" y2="568" stroke="#23445c"/><text x="260" y="584">60f</text>
+  <line x1="350" y1="552" x2="350" y2="568" stroke="#23445c"/><text x="350" y="584">90f</text>
+  <line x1="440" y1="552" x2="440" y2="568" stroke="#23445c"/><text x="440" y="584">120f</text>
+  <line x1="530" y1="552" x2="530" y2="568" stroke="#23445c"/><text x="530" y="584">150f</text>
+  <line x1="620" y1="552" x2="620" y2="568" stroke="#23445c"/><text x="620" y="584">180f</text>
+  <line x1="710" y1="552" x2="710" y2="568" stroke="#23445c"/><text x="710" y="584">210f</text>
+  <line x1="800" y1="552" x2="800" y2="568" stroke="#23445c"/><text x="800" y="584">240f</text>
+  <line x1="890" y1="552" x2="890" y2="568" stroke="#23445c"/><text x="890" y="584">270f</text>
+  <line x1="980" y1="552" x2="980" y2="568" stroke="#23445c"/><text x="980" y="584">300f</text>
+  <line x1="1070" y1="552" x2="1070" y2="568" stroke="#23445c"/><text x="1070" y="584">330f</text>
+  <line x1="1160" y1="552" x2="1160" y2="568" stroke="#23445c"/><text x="1160" y="584">360f</text>
+</g>
+<g font-family="'Microsoft YaHei',sans-serif" font-size="10.5" fill="#4f6475" text-anchor="middle">
+  <text x="80" y="606">0s</text><text x="260" y="606">2s</text><text x="440" y="606">4s</text>
+  <text x="620" y="606">6s</text><text x="800" y="606">8s</text><text x="980" y="606">10s</text><text x="1160" y="606">12s</text>
+</g>
+
+<text x="42" y="660" font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#334d5e">状态驱动来源：src/core/simulation18.js 的 stateAt(Sxx, scenario) → visible / scaleY / offset_mm / opacity；剖切由 setCut 真实裁剪。</text>
+<text x="42" y="690" font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#334d5e">相机预设（全景/剖轴测/底板节点/后浇带节点/穿墙管节点/回填分层）仅辅助解释，不代替对象状态变化。</text>
+<text x="42" y="790" font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#6c7f8d">教学假设声明：帧数、工期与阶段编排为教学动画设计，不对应定额工期、施工组织设计或实际进度计划。</text>
+</svg>

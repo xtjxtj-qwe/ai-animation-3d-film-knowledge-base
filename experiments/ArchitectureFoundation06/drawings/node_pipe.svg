@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1240" height="820" viewBox="0 0 1240 820">
+<defs>
+  <linearGradient id="bg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f7fafc"/><stop offset="1" stop-color="#eef3f7"/></linearGradient>
+  <marker id="arr" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#23445c"/></marker>
+  <marker id="arrR" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto"><path d="M0,0 L8,3 L0,6 z" fill="#c0392b"/></marker>
+  <pattern id="concrete" width="10" height="10" patternUnits="userSpaceOnUse"><circle cx="2" cy="3" r="1" fill="#9aa5ad"/><path d="M6 7 l3 -3" stroke="#aab3ba" stroke-width="1"/></pattern>
+  <pattern id="extra" width="8" height="8" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><line x1="0" y1="0" x2="0" y2="8" stroke="#d24f9b" stroke-width="2"/></pattern>
+</defs>
+<rect width="1240" height="820" fill="url(#bg)"/>
+<rect x="22" y="20" width="1196" height="780" rx="10" fill="none" stroke="#c5d1db"/>
+<text x="42" y="52" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="24" font-weight="700" fill="#18303f">节点详图：穿墙管道套管与止水翼环</text>
+<text x="42" y="76" font-family="'Microsoft YaHei','PingFang SC',sans-serif" font-size="13" fill="#5d7384">ARCH-18-06 · 局部放大示意（非按比例）；套管、翼环与嵌缝做法为教学假设</text>
+<line x1="42" y1="88" x2="1198" y2="88" stroke="#d4dee6"/>
+
+<!-- 室内外 -->
+<rect x="80" y="180" width="320" height="500" fill="#eef3f7" stroke="#3b5668" stroke-width="1"/>
+<text x="220" y="220" font-family="'Microsoft YaHei',sans-serif" font-size="13" fill="#5b6b78" text-anchor="middle">地下室内侧</text>
+<rect x="760" y="180" width="400" height="500" fill="#cbb9a0" opacity="0.55" stroke="#3b5668" stroke-width="1"/>
+<text x="960" y="220" font-family="'Microsoft YaHei',sans-serif" font-size="13" fill="#6b5b45" text-anchor="middle">室外土 / 回填</text>
+
+<!-- 外墙 350 -->
+<rect x="400" y="180" width="350" height="500" fill="url(#concrete)" stroke="#3b5668" stroke-width="1.8"/>
+<text x="575" y="650" font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#23445c" text-anchor="middle">外墙 350</text>
+
+<!-- 外侧防水与附加层 -->
+<rect x="750" y="180" width="5" height="500" fill="#ff7ab8" stroke="#3b5668" stroke-width="1"/>
+<rect x="755" y="180" width="8" height="500" fill="#2fc99b" stroke="#3b5668" stroke-width="1"/>
+<rect x="736" y="356" width="27" height="128" fill="url(#extra)" stroke="#d24f9b" stroke-width="1"/>
+<text x="764" y="330" font-family="'Microsoft YaHei',sans-serif" font-size="10.5" fill="#8e2a63" transform="rotate(-90,764,330)">附加层</text>
+
+<!-- 套管（穿过墙） -->
+<rect x="356" y="372" width="448" height="96" fill="none" stroke="#e67e22" stroke-width="3"/>
+<text x="360" y="366" font-family="'Microsoft YaHei',sans-serif" font-size="11.5" fill="#b05f12">① 钢套管（长度按墙厚+两侧留量）</text>
+
+<!-- 管道 -->
+<rect x="330" y="392" width="500" height="56" fill="#8c969d" stroke="#3b5668" stroke-width="1.6"/>
+<text x="580" y="426" font-family="'Microsoft YaHei',sans-serif" font-size="11.5" fill="#eef3f8" text-anchor="middle">② 管道（示意直径 200）</text>
+
+<!-- 止水翼环 -->
+<rect x="563" y="344" width="12" height="152" fill="#e74c3c" stroke="#8e2a1c" stroke-width="1.4"/>
+<rect x="548" y="344" width="42" height="10" fill="#e74c3c" stroke="#8e2a1c" stroke-width="1.2"/>
+<rect x="548" y="486" width="42" height="10" fill="#e74c3c" stroke="#8e2a1c" stroke-width="1.2"/>
+<text x="596" y="348" font-family="'Microsoft YaHei',sans-serif" font-size="11.5" fill="#a93226">③ 止水翼环（宽 100，教学假设）</text>
+
+<!-- 嵌缝密封 -->
+<rect x="356" y="372" width="16" height="96" fill="#2f3b45" opacity="0.85"/>
+<rect x="788" y="372" width="16" height="96" fill="#2f3b45" opacity="0.85"/>
+<text x="330" y="500" font-family="'Microsoft YaHei',sans-serif" font-size="10.5" fill="#334d5e">④ 套管两端嵌缝密封</text>
+
+<!-- 尺寸 -->
+<line x1="400" y1="180" x2="750" y2="180" stroke="#c0392b" stroke-width="1.2" marker-end="url(#arrR)"/>
+<text x="575" y="174" font-family="'Microsoft YaHei',sans-serif" font-size="11" fill="#a93226" text-anchor="middle">墙厚 350</text>
+<line x1="392" y1="392" x2="392" y2="448" stroke="#c0392b" stroke-width="1.2" marker-end="url(#arrR)"/>
+<text x="368" y="426" font-family="'Microsoft YaHei',sans-serif" font-size="11" fill="#a93226" text-anchor="end">200</text>
+
+<!-- 图例 -->
+<g font-family="'Microsoft YaHei',sans-serif" font-size="12" fill="#334d5e">
+  <rect x="120" y="740" width="16" height="12" fill="none" stroke="#e67e22" stroke-width="2"/><text x="144" y="751">① 套管 sleeve</text>
+  <rect x="300" y="740" width="16" height="12" fill="#8c969d"/><text x="324" y="751">② 管道 pipe</text>
+  <rect x="460" y="740" width="16" height="12" fill="#e74c3c"/><text x="484" y="751">③ 翼环 waterstop_ring</text>
+  <rect x="700" y="740" width="16" height="12" fill="url(#extra)"/><text x="724" y="751">附加层 wp_extra</text>
+</g>
+<text x="42" y="790" font-family="'Microsoft YaHei',sans-serif" font-size="11.5" fill="#6c7f8d">教学假设声明：套管/翼环尺寸、嵌缝材料与附加层范围均为教学示意；实际穿墙管防水须依据设计与现行规范确定。</text>
+</svg>

@@ -1,0 +1,9 @@
+PASS H01 同参重复生成：几何 hash、全量 hash 与载荷完全一致 :: hash=2d59cdf5/2d59cdf5 full=b63d554a/b63d554a
+PASS H02 10 个场景几何 hash 与全量 hash 互不相同 :: 10/10 geo, 10/10 full
+PASS H03 仅几何变化（外墙 +10mm）同时改变几何 hash 与全量 hash :: geo 2d59cdf5->a80ee789; full b63d554a->3185dc06
+PASS H04 仅关系变化（新增重复关系）只改变全量 hash，几何 hash 不变 :: geo 2d59cdf5==2d59cdf5; full b63d554a->0a9193d3
+PASS H05 仅 attrs 变化（教学标记翻转）只改变全量 hash，几何 hash 不变 :: geo 2d59cdf5==2d59cdf5; full b63d554a->990ee7f3
+PASS H06 载荷确定性排序：同参载荷逐字节一致，且排列顺序被哈希绑定 :: stable=true geo=true rel=true fields=true orderBound=true
+PASS H07 非法参数拒绝：层数/底板厚/埋深/水位/保护层/回填层数/坑底全部拒绝 :: default=true rejected=8/8 accepted=none
+PASS H08 哈希契约：hash/hashFull 与重算一致，格式与场景/载荷绑定正确 :: 10/10 绑定一致
+SUMMARY hash tests 8/8

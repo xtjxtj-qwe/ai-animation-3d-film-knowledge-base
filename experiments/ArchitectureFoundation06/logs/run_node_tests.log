@@ -1,0 +1,9 @@
+PASS N01 simulation18 阶段列表与 config.stages 完全一致 :: 10 stages: S00→S01→S02→S03→S04→S05→S06→S07→S08→S09
+PASS N02 stateAt 返回完整状态表且覆盖模型全部构件 :: 10 阶段 × 75 构件状态字段完整
+PASS N03 阶段单调性：结构构件首次出现阶段正确且可见后不回退 :: cushion:1 basement_slab:1 wall_exterior:4 roof_slab:1 backfill:20 top_soil:1 restored_ground:1；S02→S07 结构可见数非递减
+PASS N04 阶段互斥：回填/顶板/地面恢复不得提前，且状态机 invariantCheck 通过 :: invariantCheck ok；回填 S08 起、顶板 S06 起、地面恢复 S09 起
+PASS N05 真实对象变化：存在 scaleY 增长构件与可见数增长，offset 字段合法 :: growing 阶段=8/10，scaleY<1 状态数=44，最大可见=62（本阶段 offset_mm 恒为 [0,0,0]，仅校验字段合法）
+PASS N06 节点场景结构：墙底/施工缝/穿墙管套管节点构件与关系齐全 :: 3 个节点场景构件/关系齐全
+PASS N07 10 场景构件 ID 唯一且关系端点均存在 :: 10 场景 ID/关系端点有效
+PASS N08 真实性边界：全部构件含教学标记且未越级声明验证 :: 10 场景真实性标记完整，上限 STRUCTURE_VALIDATED
+SUMMARY node tests 60/60

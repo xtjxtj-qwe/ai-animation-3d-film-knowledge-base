@@ -1,0 +1,333 @@
+{
+  "generated_by": "tests/run_negative_tests.js",
+  "generated_at": "2026-12-16T03:46:07.435Z",
+  "stage": "ARCH-18",
+  "method": "基线检查 -> 真实变异 -> 重跑检查 -> 断言目标分组出现新增失败",
+  "summary": {
+    "total": 14,
+    "passed": 14,
+    "failed": 0,
+    "ok": true
+  },
+  "group_counts": {
+    "WP": 4,
+    "ST": 3,
+    "BF": 2,
+    "NT": 2,
+    "SG": 1,
+    "OV": 2,
+    "EX": 2
+  },
+  "results": [
+    {
+      "id": "NEG-01",
+      "scenario": "FULL",
+      "target_groups": [
+        "WP"
+      ],
+      "description": "删除底板与外墙全部 WP_A 防水层构件",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "WP01",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "WP01"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "0c3aeab2",
+      "mutated_hash_full": "5420a1ba"
+    },
+    {
+      "id": "NEG-02",
+      "scenario": "WP_A",
+      "target_groups": [
+        "WP"
+      ],
+      "description": "底板防水层与保护层 layer_index 颠倒",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "WP11",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "WP11"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "2b438237",
+      "mutated_hash_full": "6a61261a"
+    },
+    {
+      "id": "NEG-03",
+      "scenario": "FULL",
+      "target_groups": [
+        "WP"
+      ],
+      "description": "删除全部 wp_continuous 连续性关系",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "WP09",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "WP09"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "2d59cdf5",
+      "mutated_hash_full": "a9d7804f"
+    },
+    {
+      "id": "NEG-04",
+      "scenario": "FULL",
+      "target_groups": [
+        "ST"
+      ],
+      "description": "外墙 WALL_EXT_1 水平错位 600mm",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "ST01",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "ST01"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "b173be39",
+      "mutated_hash_full": "5604e206"
+    },
+    {
+      "id": "NEG-05",
+      "scenario": "BACKFILL_DURING",
+      "target_groups": [
+        "BF"
+      ],
+      "description": "西侧回填层整体平移进入地下室内部",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "BF02",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "BF02"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "bb9a58e8",
+      "mutated_hash_full": "c28f25d5"
+    },
+    {
+      "id": "NEG-06",
+      "scenario": "NODE_PIPE",
+      "target_groups": [
+        "NT"
+      ],
+      "description": "穿墙管道偏离套管中心 800mm",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "NT04",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "NT04"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "b1e81eb8",
+      "mutated_hash_full": "c1fc0e00"
+    },
+    {
+      "id": "NEG-07",
+      "scenario": "FULL",
+      "target_groups": [
+        "SG",
+        "OV"
+      ],
+      "description": "配置中 S07 与 S08 施工阶段互换（倒序）",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "SG02"
+      ],
+      "target_flipped_checks": [
+        "SG02"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 51/52",
+      "mutated_hash": "2d59cdf5",
+      "mutated_hash_full": "b63d554a"
+    },
+    {
+      "id": "NEG-08",
+      "scenario": "FULL",
+      "target_groups": [
+        "ST",
+        "OV"
+      ],
+      "description": "配置底板底高于底板顶（负厚度几何失效）",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "OV03",
+        "ST01"
+      ],
+      "target_flipped_checks": [
+        "OV03",
+        "ST01"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "a23ca0b8",
+      "mutated_hash_full": "b2d04a73"
+    },
+    {
+      "id": "NEG-09",
+      "scenario": "FULL",
+      "target_groups": [
+        "ST"
+      ],
+      "description": "顶板 SLAB_ROOF 水平错位 500mm",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "ST01",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "ST01"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "bd526e9b",
+      "mutated_hash_full": "b5a7cadc"
+    },
+    {
+      "id": "NEG-10",
+      "scenario": "FULL",
+      "target_groups": [
+        "EX"
+      ],
+      "description": "地下水位标高被篡改且水位面几何未同步",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "EX05",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "EX05"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "dd968045",
+      "mutated_hash_full": "95390ef7"
+    },
+    {
+      "id": "NEG-11",
+      "scenario": "FULL",
+      "target_groups": [
+        "EX"
+      ],
+      "description": "基坑开挖对象移出配置边界",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "EX04",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "EX04"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "bd34a658",
+      "mutated_hash_full": "c9de601b"
+    },
+    {
+      "id": "NEG-12",
+      "scenario": "BACKFILL_AFTER",
+      "target_groups": [
+        "BF"
+      ],
+      "description": "删除全部 backfills 回填—肥槽关系",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "BF05",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "BF05"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "a35ef673",
+      "mutated_hash_full": "bf5eb27f"
+    },
+    {
+      "id": "NEG-13",
+      "scenario": "NODE_PIPE",
+      "target_groups": [
+        "NT"
+      ],
+      "description": "止水翼环偏离套管 600mm",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "NT05",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "NT05"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "f9723f8d",
+      "mutated_hash_full": "4e17491d"
+    },
+    {
+      "id": "NEG-14",
+      "scenario": "WP_B",
+      "target_groups": [
+        "WP"
+      ],
+      "description": "删除全部 wp_protected_by 保护层关系",
+      "pass": true,
+      "detected": true,
+      "flipped_checks": [
+        "WP08",
+        "HS02"
+      ],
+      "target_flipped_checks": [
+        "WP08"
+      ],
+      "baseline_target_failures": [],
+      "errors": [],
+      "detail": "base 52/52 -> mutated 50/52",
+      "mutated_hash": "3da8531f",
+      "mutated_hash_full": "68af8d64"
+    }
+  ]
+}

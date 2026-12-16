@@ -1,0 +1,943 @@
+{
+  "generated_by": "tests/blender_build_check.py",
+  "blender_version": "4.5.10 LTS",
+  "generated_at": "2026-12-16T03:46:48.450641+00:00",
+  "input": "assets/model_dump.json",
+  "cli": {
+    "blender": "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe",
+    "args": "--background --python tests/blender_build_check.py -- assets/model_dump.json assets/basement_library.blend assets/basement_library.glb validation/blender_geometry_report.json",
+    "cwd": "experiments/ArchitectureFoundation06",
+    "note": "所有路径可替换为绝对路径；参数顺序固定：dump blend glb report。"
+  },
+  "checks": [
+    {
+      "id": "BL18-FULL-COUNT",
+      "description": "场景 FULL Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "75/75",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-FULL-DIMS",
+      "description": "场景 FULL 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-FULL-DIMCHECK",
+      "description": "场景 FULL 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=75 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-FULL-REL",
+      "description": "场景 FULL 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=35 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-FULL-RANGE",
+      "description": "场景 FULL 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-22.00,3.78]m volume=68335.25m3 above_ground=True",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SECTION-COUNT",
+      "description": "场景 SECTION Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "75/75",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SECTION-DIMS",
+      "description": "场景 SECTION 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SECTION-DIMCHECK",
+      "description": "场景 SECTION 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=75 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SECTION-REL",
+      "description": "场景 SECTION 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=35 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SECTION-RANGE",
+      "description": "场景 SECTION 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-22.00,3.78]m volume=68335.25m3 above_ground=True",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_A-COUNT",
+      "description": "场景 WP_A Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "75/75",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_A-DIMS",
+      "description": "场景 WP_A 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_A-DIMCHECK",
+      "description": "场景 WP_A 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=75 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_A-REL",
+      "description": "场景 WP_A 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=35 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_A-RANGE",
+      "description": "场景 WP_A 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-22.00,3.78]m volume=68335.25m3 above_ground=True",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_B-COUNT",
+      "description": "场景 WP_B Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "79/79",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_B-DIMS",
+      "description": "场景 WP_B 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_B-DIMCHECK",
+      "description": "场景 WP_B 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=79 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_B-REL",
+      "description": "场景 WP_B 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=35 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP_B-RANGE",
+      "description": "场景 WP_B 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-22.00,3.78]m volume=68335.73m3 above_ground=True",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_WALL_SLAB-COUNT",
+      "description": "场景 NODE_WALL_SLAB Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "6/6",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_WALL_SLAB-DIMS",
+      "description": "场景 NODE_WALL_SLAB 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_WALL_SLAB-DIMCHECK",
+      "description": "场景 NODE_WALL_SLAB 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=6 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_WALL_SLAB-REL",
+      "description": "场景 NODE_WALL_SLAB 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=4 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_WALL_SLAB-RANGE",
+      "description": "场景 NODE_WALL_SLAB 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-6.11,-1.10]m volume=39.42m3 above_ground=False",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_JOINT-COUNT",
+      "description": "场景 NODE_JOINT Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "4/4",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_JOINT-DIMS",
+      "description": "场景 NODE_JOINT 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_JOINT-DIMCHECK",
+      "description": "场景 NODE_JOINT 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=4 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_JOINT-REL",
+      "description": "场景 NODE_JOINT 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=1 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_JOINT-RANGE",
+      "description": "场景 NODE_JOINT 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-5.20,-1.10]m volume=12.92m3 above_ground=False",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_PIPE-COUNT",
+      "description": "场景 NODE_PIPE Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "4/4",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_PIPE-DIMS",
+      "description": "场景 NODE_PIPE 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_PIPE-DIMCHECK",
+      "description": "场景 NODE_PIPE 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=4 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_PIPE-REL",
+      "description": "场景 NODE_PIPE 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=3 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NODE_PIPE-RANGE",
+      "description": "场景 NODE_PIPE 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-5.20,-1.10]m volume=13.05m3 above_ground=False",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_BEFORE-COUNT",
+      "description": "场景 BACKFILL_BEFORE Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "53/53",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_BEFORE-DIMS",
+      "description": "场景 BACKFILL_BEFORE 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_BEFORE-DIMCHECK",
+      "description": "场景 BACKFILL_BEFORE 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=53 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_BEFORE-REL",
+      "description": "场景 BACKFILL_BEFORE 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=29 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_BEFORE-RANGE",
+      "description": "场景 BACKFILL_BEFORE 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-22.00,3.78]m volume=66798.26m3 above_ground=True",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_DURING-COUNT",
+      "description": "场景 BACKFILL_DURING Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "65/65",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_DURING-DIMS",
+      "description": "场景 BACKFILL_DURING 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_DURING-DIMCHECK",
+      "description": "场景 BACKFILL_DURING 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=65 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_DURING-REL",
+      "description": "场景 BACKFILL_DURING 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=32 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_DURING-RANGE",
+      "description": "场景 BACKFILL_DURING 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-22.00,3.78]m volume=67449.70m3 above_ground=True",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_AFTER-COUNT",
+      "description": "场景 BACKFILL_AFTER Blender 网格对象数量与模型一致",
+      "ok": true,
+      "detail": "75/75",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_AFTER-DIMS",
+      "description": "场景 BACKFILL_AFTER 构件尺寸为正且有限（mm→m）",
+      "ok": true,
+      "detail": "bad_dims=0 bad_bounds=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_AFTER-DIMCHECK",
+      "description": "场景 BACKFILL_AFTER 外形尺寸误差≤2mm",
+      "ok": true,
+      "detail": "checked=75 errors=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_AFTER-REL",
+      "description": "场景 BACKFILL_AFTER 关系端点均指向存在的构件/土层/空间",
+      "ok": true,
+      "detail": "relations=35 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL_AFTER-RANGE",
+      "description": "场景 BACKFILL_AFTER 竖向范围含地下结构且高程有效",
+      "ok": true,
+      "detail": "z=[-22.00,3.78]m volume=68335.25m3 above_ground=True",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-INPUT-PARSE",
+      "description": "输入 JSON 可解析且包含构件数据",
+      "ok": true,
+      "detail": "scenarios=10 components=511",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SCEN-KEYS",
+      "description": "场景键属于 CONVENTIONS 规定的 10 个固定键",
+      "ok": true,
+      "detail": "keys=['BACKFILL_AFTER', 'BACKFILL_BEFORE', 'BACKFILL_DURING', 'FULL', 'NODE_JOINT', 'NODE_PIPE', 'NODE_WALL_SLAB', 'SECTION', 'WP_A', 'WP_B'] bad=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-TOTAL-COUNT",
+      "description": "全部场景网格对象总数与输入构件总数一致",
+      "ok": true,
+      "detail": "511/511",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-UNIQUE-NAMES",
+      "description": "Blender 对象命名唯一",
+      "ok": true,
+      "detail": "total=511 duplicates=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-TYPE-WHITELIST",
+      "description": "所有构件 type 在白名单内",
+      "ok": true,
+      "detail": "bad=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-GROUP-WHITELIST",
+      "description": "所有构件 group 在白名单内",
+      "ok": true,
+      "detail": "bad=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SYSTEM-WHITELIST",
+      "description": "所有构件 system 在白名单内（大小写归一）",
+      "ok": true,
+      "detail": "seen=['backfill', 'basement', 'excavation', 'joint', 'site', 'wp_A', 'wp_B'] bad=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-ID-UNIQUE",
+      "description": "每个场景内构件 id 唯一",
+      "ok": true,
+      "detail": "bad_scenarios=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-NO-NAN-COORDS",
+      "description": "所有构件坐标均为有限数值",
+      "ok": true,
+      "detail": "bad=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-COORD-MM2M",
+      "description": "Blender 位置与模型 center×0.001 一致（mm→m，Z 向上）",
+      "ok": true,
+      "detail": "checked=511 errors=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-UNIT-SCALE",
+      "description": "场景单位 METRIC 且 scale_length=1",
+      "ok": true,
+      "detail": "system=METRIC scale=1.0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-Z-UP",
+      "description": "所有网格无旋转，Z 轴保持向上",
+      "ok": true,
+      "detail": "rotated=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-HASH-PROPS",
+      "description": "每场景根 Empty 记录 model hash",
+      "ok": true,
+      "detail": "missing=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-COLLECTIONS",
+      "description": "构件落入 group/system/type 分层集合",
+      "ok": true,
+      "detail": "checked=511 bad=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-REL-KINDS",
+      "description": "关系 kind 在白名单内",
+      "ok": true,
+      "detail": "bad=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-ATTR-TRUTH",
+      "description": "构件 attrs 含教学/可视化真实性标记",
+      "ok": true,
+      "detail": "missing=0 sample=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-VERT-CONTINUITY",
+      "description": "底板顶—外墙底—外墙顶—顶板底竖向连续（≤2mm）",
+      "ok": true,
+      "detail": "slab_top=-5200.0 wall_bottom=[-5200.0, -5200.0, -5200.0, -5200.0] wall_top=[-1100.0, -1100.0, -1100.0, -1100.0] roof_bottom=-1100.0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-CUSHION-BELOW-SLAB",
+      "description": "垫层位于底板之下，其间防水叠层间隙合理",
+      "ok": true,
+      "detail": "cushion_top=-6100.0 slab_bottom=-6042.0 gap=58.0mm",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP-TOUCH-STRUCTURE",
+      "description": "防水膜/涂层与结构面贴合（≤2mm）",
+      "ok": true,
+      "detail": "membranes=7 touch_fail=0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP-THICKNESS",
+      "description": "卷材/涂层厚度≤20mm、保护层厚度≤80mm 且为正",
+      "ok": true,
+      "detail": "thin_bad=[] prot_bad=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WP-PROT-OUTSIDE",
+      "description": "保护层位于防水层外侧（layer_index / 几何）",
+      "ok": true,
+      "detail": "protections=5 bad=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SLEEVE-PIPE-COAXIAL",
+      "description": "穿墙套管与管道同轴（非轴向中心偏差≤2mm）",
+      "ok": true,
+      "detail": "axis=Z offset_mm=[0.0, 0.0]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SLEEVE-ENCLOSE",
+      "description": "套管横截面大于管道（包围管道）",
+      "ok": true,
+      "detail": "sleeve=[320.0, 320.0, 320.0] pipe=[200.0, 200.0, 2400.0]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-RING-COAXIAL",
+      "description": "止水翼环位于管道轴线上（偏差≤2mm）",
+      "ok": true,
+      "detail": "offset_mm=[0.0, 0.0]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL-NO-INTRUSION",
+      "description": "回填不侵入地下室外墙包围的内部空间",
+      "ok": true,
+      "detail": "layers=20 intrude=[]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BACKFILL-LAYERS",
+      "description": "回填分层厚度为正",
+      "ok": true,
+      "detail": "layers=20 thickness_mm=[1208.0, 1208.0, 1208.0, 1208.0, 1208.0, 1208.0]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-TOP-SOIL",
+      "description": "顶板覆土位于顶板之上且厚度为正",
+      "ok": true,
+      "detail": "topsoil_bottom=-600.0 roof_top=-600.0 thickness=500.0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-GW-ELEVATION",
+      "description": "地下水位标高与配置一致",
+      "ok": true,
+      "detail": "config=-2000.0mm plane_z=[-2020.0,-1980.0]mm",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SOIL-LAYERS",
+      "description": "土层厚度为正",
+      "ok": true,
+      "detail": "layers=5 thickness_mm=[800.0, 2400.0, 3800.0, 6500.0, 8500.0]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SOIL-CONFIG-COUNT",
+      "description": "土层数量与配置一致",
+      "ok": true,
+      "detail": "model=5 config=5",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-WS-EXTRA-JOINT",
+      "description": "墙底节点附加层位于底板/垫层防水标高带内",
+      "ok": true,
+      "detail": "extra_z=[-6106.0,-6100.0] slab=[-6042.0,-5200.0]",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-JOINT-STRIP",
+      "description": "后浇带位于地下室范围内且厚度为正",
+      "ok": true,
+      "detail": "center=[16500.0, 10175.0, -3150.0] thickness=350.0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-SUPERSTRUCTURE",
+      "description": "地上主体存在地面以上构件",
+      "ok": true,
+      "detail": "members=5 max_z=3780.0",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-BLEND-SAVED",
+      "description": "BLEND 资产库保存成功",
+      "ok": true,
+      "detail": "5807701 bytes",
+      "status": "pass"
+    },
+    {
+      "id": "BL18-EXPORT-GLB",
+      "description": "GLB 资产导出成功",
+      "ok": true,
+      "detail": "815388 bytes",
+      "status": "pass"
+    }
+  ],
+  "scenarios": {
+    "FULL": {
+      "label": "地下建筑综合场景（含防水与回填）",
+      "hash": "2d59cdf5",
+      "hash_full": "b63d554a",
+      "objects": 75,
+      "mesh_objects": 75,
+      "relation_markers": 35,
+      "type_counts": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 3.78,
+      "total_volume_m3": 68335.246,
+      "collection": "ARCH18_FULL",
+      "root": "ARCH18_ROOT_FULL"
+    },
+    "SECTION": {
+      "label": "剖切展示",
+      "hash": "ba431a4d",
+      "hash_full": "ae5864a2",
+      "objects": 75,
+      "mesh_objects": 75,
+      "relation_markers": 35,
+      "type_counts": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 3.78,
+      "total_volume_m3": 68335.246,
+      "collection": "ARCH18_SECTION",
+      "root": "ARCH18_ROOT_SECTION"
+    },
+    "WP_A": {
+      "label": "外贴卷材防水体系",
+      "hash": "2b438237",
+      "hash_full": "b3e7dcc0",
+      "objects": 75,
+      "mesh_objects": 75,
+      "relation_markers": 35,
+      "type_counts": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 3.78,
+      "total_volume_m3": 68335.246,
+      "collection": "ARCH18_WP_A",
+      "root": "ARCH18_ROOT_WP_A"
+    },
+    "WP_B": {
+      "label": "涂料+结构自防水体系",
+      "hash": "3da8531f",
+      "hash_full": "62105bda",
+      "objects": 79,
+      "mesh_objects": 79,
+      "relation_markers": 35,
+      "type_counts": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_coating": 5,
+        "wp_protection": 5,
+        "wp_extra": 4,
+        "wp_membrane": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 3.78,
+      "total_volume_m3": 68335.731,
+      "collection": "ARCH18_WP_B",
+      "root": "ARCH18_ROOT_WP_B"
+    },
+    "NODE_WALL_SLAB": {
+      "label": "外墙—底板交接节点",
+      "hash": "79c760fc",
+      "hash_full": "fca1e030",
+      "objects": 6,
+      "mesh_objects": 6,
+      "relation_markers": 4,
+      "type_counts": {
+        "basement_slab": 1,
+        "wall_exterior": 1,
+        "wp_membrane": 2,
+        "wp_extra": 1,
+        "waterstop_plate": 1
+      },
+      "z_min_m": -6.106,
+      "z_max_m": -1.1,
+      "total_volume_m3": 39.415,
+      "collection": "ARCH18_NODE_WALL_SLAB",
+      "root": "ARCH18_ROOT_NODE_WALL_SLAB"
+    },
+    "NODE_JOINT": {
+      "label": "施工缝/后浇带节点",
+      "hash": "728985af",
+      "hash_full": "edfef264",
+      "objects": 4,
+      "mesh_objects": 4,
+      "relation_markers": 1,
+      "type_counts": {
+        "wall_exterior": 2,
+        "joint_post_pour": 1,
+        "waterstop_band": 1
+      },
+      "z_min_m": -5.2,
+      "z_max_m": -1.1,
+      "total_volume_m3": 12.918,
+      "collection": "ARCH18_NODE_JOINT",
+      "root": "ARCH18_ROOT_NODE_JOINT"
+    },
+    "NODE_PIPE": {
+      "label": "穿墙管道套管节点",
+      "hash": "737b8630",
+      "hash_full": "a6beb008",
+      "objects": 4,
+      "mesh_objects": 4,
+      "relation_markers": 3,
+      "type_counts": {
+        "wall_exterior": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "wp_extra": 1
+      },
+      "z_min_m": -5.2,
+      "z_max_m": -1.1,
+      "total_volume_m3": 13.045,
+      "collection": "ARCH18_NODE_PIPE",
+      "root": "ARCH18_ROOT_NODE_PIPE"
+    },
+    "BACKFILL_BEFORE": {
+      "label": "回填前",
+      "hash": "f5d55f1b",
+      "hash_full": "6b1dfa5d",
+      "objects": 53,
+      "mesh_objects": 53,
+      "relation_markers": 29,
+      "type_counts": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 3.78,
+      "total_volume_m3": 66798.256,
+      "collection": "ARCH18_BACKFILL_BEFORE",
+      "root": "ARCH18_ROOT_BACKFILL_BEFORE"
+    },
+    "BACKFILL_DURING": {
+      "label": "回填中",
+      "hash": "c6a96e09",
+      "hash_full": "c79c87a0",
+      "objects": 65,
+      "mesh_objects": 65,
+      "relation_markers": 32,
+      "type_counts": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 12
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 3.78,
+      "total_volume_m3": 67449.699,
+      "collection": "ARCH18_BACKFILL_DURING",
+      "root": "ARCH18_ROOT_BACKFILL_DURING"
+    },
+    "BACKFILL_AFTER": {
+      "label": "回填后",
+      "hash": "a35ef673",
+      "hash_full": "aaaeb39c",
+      "objects": 75,
+      "mesh_objects": 75,
+      "relation_markers": 35,
+      "type_counts": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "z_min_m": -22.0,
+      "z_max_m": 3.78,
+      "total_volume_m3": 68335.246,
+      "collection": "ARCH18_BACKFILL_AFTER",
+      "root": "ARCH18_ROOT_BACKFILL_AFTER"
+    }
+  },
+  "ok": true,
+  "blend": {
+    "path": "assets/basement_library.blend",
+    "size_bytes": 5807701
+  },
+  "glb": {
+    "path": "assets/basement_library.glb",
+    "size_bytes": 815388
+  },
+  "checks_total": 85,
+  "checks_passed": 85,
+  "checks_failed": 0,
+  "checks_na": 0
+}

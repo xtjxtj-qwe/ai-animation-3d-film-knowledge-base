@@ -1,0 +1,15 @@
+PASS NEG-01 [WP] 删除底板与外墙全部 WP_A 防水层构件 :: WP01
+PASS NEG-02 [WP] 底板防水层与保护层 layer_index 颠倒 :: WP11
+PASS NEG-03 [WP] 删除全部 wp_continuous 连续性关系 :: WP09
+PASS NEG-04 [ST] 外墙 WALL_EXT_1 水平错位 600mm :: ST01
+PASS NEG-05 [BF] 西侧回填层整体平移进入地下室内部 :: BF02
+PASS NEG-06 [NT] 穿墙管道偏离套管中心 800mm :: NT04
+PASS NEG-07 [SG/OV] 配置中 S07 与 S08 施工阶段互换（倒序） :: SG02
+PASS NEG-08 [ST/OV] 配置底板底高于底板顶（负厚度几何失效） :: OV03,ST01
+PASS NEG-09 [ST] 顶板 SLAB_ROOF 水平错位 500mm :: ST01
+PASS NEG-10 [EX] 地下水位标高被篡改且水位面几何未同步 :: EX05
+PASS NEG-11 [EX] 基坑开挖对象移出配置边界 :: EX04
+PASS NEG-12 [BF] 删除全部 backfills 回填—肥槽关系 :: BF05
+PASS NEG-13 [NT] 止水翼环偏离套管 600mm :: NT05
+PASS NEG-14 [WP] 删除全部 wp_protected_by 保护层关系 :: WP08
+SUMMARY negative tests 14/14

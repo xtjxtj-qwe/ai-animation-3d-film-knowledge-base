@@ -1,0 +1,301 @@
+{
+  "generated_by": "tests/run_browser_qa.mjs",
+  "generated_at": "2026-12-16T03:46:31.818Z",
+  "stage": "ARCH-18",
+  "scene": "experiments/ArchitectureFoundation06/src/scenes/index.html",
+  "viewport": [
+    1280,
+    720
+  ],
+  "summary": {
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "ok": true
+  },
+  "hash_compare": {
+    "FULL": {
+      "browser": "2d59cdf5",
+      "browserFull": "b63d554a",
+      "node": "2d59cdf5",
+      "nodeFull": "b63d554a",
+      "match": true
+    },
+    "SECTION": {
+      "browser": "ba431a4d",
+      "browserFull": "ae5864a2",
+      "node": "ba431a4d",
+      "nodeFull": "ae5864a2",
+      "match": true
+    },
+    "WP_A": {
+      "browser": "2b438237",
+      "browserFull": "b3e7dcc0",
+      "node": "2b438237",
+      "nodeFull": "b3e7dcc0",
+      "match": true
+    },
+    "WP_B": {
+      "browser": "3da8531f",
+      "browserFull": "62105bda",
+      "node": "3da8531f",
+      "nodeFull": "62105bda",
+      "match": true
+    },
+    "NODE_WALL_SLAB": {
+      "browser": "79c760fc",
+      "browserFull": "fca1e030",
+      "node": "79c760fc",
+      "nodeFull": "fca1e030",
+      "match": true
+    },
+    "NODE_JOINT": {
+      "browser": "728985af",
+      "browserFull": "edfef264",
+      "node": "728985af",
+      "nodeFull": "edfef264",
+      "match": true
+    },
+    "NODE_PIPE": {
+      "browser": "737b8630",
+      "browserFull": "a6beb008",
+      "node": "737b8630",
+      "nodeFull": "a6beb008",
+      "match": true
+    },
+    "BACKFILL_BEFORE": {
+      "browser": "f5d55f1b",
+      "browserFull": "6b1dfa5d",
+      "node": "f5d55f1b",
+      "nodeFull": "6b1dfa5d",
+      "match": true
+    },
+    "BACKFILL_DURING": {
+      "browser": "c6a96e09",
+      "browserFull": "c79c87a0",
+      "node": "c6a96e09",
+      "nodeFull": "c79c87a0",
+      "match": true
+    },
+    "BACKFILL_AFTER": {
+      "browser": "a35ef673",
+      "browserFull": "aaaeb39c",
+      "node": "a35ef673",
+      "nodeFull": "aaaeb39c",
+      "match": true
+    }
+  },
+  "results": [
+    {
+      "id": "B01",
+      "description": "场景加载完成且无初始化错误",
+      "ok": true,
+      "detail": "{\"init\":null,\"boot\":null,\"panel\":null}",
+      "evidence": null
+    },
+    {
+      "id": "B02",
+      "description": "WebGL 渲染器可用、Three.js 已加载、画布为 1280×720",
+      "ok": true,
+      "detail": "three=r160 canvas={\"width\":1280,\"height\":720} grading=STRUCTURE_VALIDATED",
+      "evidence": null
+    },
+    {
+      "id": "B03-FULL",
+      "description": "场景 FULL：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=2d59cdf5/2d59cdf5 full=b63d554a/b63d554a comps=75/75 rels=35/35 mesh=75",
+      "evidence": null
+    },
+    {
+      "id": "B04-FULL",
+      "description": "场景 FULL：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.353 glError=0 visible=68/75",
+      "evidence": null
+    },
+    {
+      "id": "B03-SECTION",
+      "description": "场景 SECTION：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=ba431a4d/ba431a4d full=ae5864a2/ae5864a2 comps=75/75 rels=35/35 mesh=75",
+      "evidence": null
+    },
+    {
+      "id": "B04-SECTION",
+      "description": "场景 SECTION：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.237 glError=0 visible=68/75",
+      "evidence": null
+    },
+    {
+      "id": "B03-WP_A",
+      "description": "场景 WP_A：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=2b438237/2b438237 full=b3e7dcc0/b3e7dcc0 comps=75/75 rels=35/35 mesh=75",
+      "evidence": null
+    },
+    {
+      "id": "B04-WP_A",
+      "description": "场景 WP_A：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.172 glError=0 visible=68/75",
+      "evidence": null
+    },
+    {
+      "id": "B03-WP_B",
+      "description": "场景 WP_B：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=3da8531f/3da8531f full=62105bda/62105bda comps=79/79 rels=35/35 mesh=79",
+      "evidence": null
+    },
+    {
+      "id": "B04-WP_B",
+      "description": "场景 WP_B：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.172 glError=0 visible=72/79",
+      "evidence": null
+    },
+    {
+      "id": "B03-NODE_WALL_SLAB",
+      "description": "场景 NODE_WALL_SLAB：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=79c760fc/79c760fc full=fca1e030/fca1e030 comps=6/6 rels=4/4 mesh=6",
+      "evidence": null
+    },
+    {
+      "id": "B04-NODE_WALL_SLAB",
+      "description": "场景 NODE_WALL_SLAB：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.240 glError=0 visible=6/6",
+      "evidence": null
+    },
+    {
+      "id": "B03-NODE_JOINT",
+      "description": "场景 NODE_JOINT：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=728985af/728985af full=edfef264/edfef264 comps=4/4 rels=1/1 mesh=4",
+      "evidence": null
+    },
+    {
+      "id": "B04-NODE_JOINT",
+      "description": "场景 NODE_JOINT：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.125 glError=0 visible=4/4",
+      "evidence": null
+    },
+    {
+      "id": "B03-NODE_PIPE",
+      "description": "场景 NODE_PIPE：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=737b8630/737b8630 full=a6beb008/a6beb008 comps=4/4 rels=3/3 mesh=4",
+      "evidence": null
+    },
+    {
+      "id": "B04-NODE_PIPE",
+      "description": "场景 NODE_PIPE：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.128 glError=0 visible=4/4",
+      "evidence": null
+    },
+    {
+      "id": "B03-BACKFILL_BEFORE",
+      "description": "场景 BACKFILL_BEFORE：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=f5d55f1b/f5d55f1b full=6b1dfa5d/6b1dfa5d comps=53/53 rels=29/29 mesh=53",
+      "evidence": null
+    },
+    {
+      "id": "B04-BACKFILL_BEFORE",
+      "description": "场景 BACKFILL_BEFORE：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.287 glError=0 visible=46/53",
+      "evidence": null
+    },
+    {
+      "id": "B03-BACKFILL_DURING",
+      "description": "场景 BACKFILL_DURING：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=c6a96e09/c6a96e09 full=c79c87a0/c79c87a0 comps=65/65 rels=32/32 mesh=65",
+      "evidence": null
+    },
+    {
+      "id": "B04-BACKFILL_DURING",
+      "description": "场景 BACKFILL_DURING：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.287 glError=0 visible=58/65",
+      "evidence": null
+    },
+    {
+      "id": "B03-BACKFILL_AFTER",
+      "description": "场景 BACKFILL_AFTER：浏览器哈希/构件数/关系数与 Node 模型一致",
+      "ok": true,
+      "detail": "hash=a35ef673/a35ef673 full=aaaeb39c/aaaeb39c comps=75/75 rels=35/35 mesh=75",
+      "evidence": null
+    },
+    {
+      "id": "B04-BACKFILL_AFTER",
+      "description": "场景 BACKFILL_AFTER：WebGL 画面非空、无 GL 错误且可见构件 > 0",
+      "ok": true,
+      "detail": "nonBg=0.287 glError=0 visible=68/75",
+      "evidence": null
+    },
+    {
+      "id": "B05",
+      "description": "S00~S09 驱动真实对象变化（visible / scaleY 逐阶段出现与生长）",
+      "ok": true,
+      "detail": "S00 cushion=false S02 cushion.y=0.02 S04 slab.y=0.02 S05 wall.y=0.02 S06 roof.y=0.02 S08 bf.y=0.02 S09 top=true",
+      "evidence": null
+    },
+    {
+      "id": "B06",
+      "description": "阶段互斥：回填不早于 S08、顶板不早于 S06、覆土仅在 S09",
+      "ok": true,
+      "detail": "bf@S04=false bf@S07=false bf@S08=true roof@S05=false roof@S06=true top@S08=false top@S09=true",
+      "evidence": null
+    },
+    {
+      "id": "B07",
+      "description": "分层显隐：逐层关闭防水/回填/结构/土层均真实减少可见构件并可恢复",
+      "ok": true,
+      "detail": "base=68 afterOff={\"waterproof\":57,\"backfill\":46,\"structure\":44,\"soil\":62}",
+      "evidence": null
+    },
+    {
+      "id": "B08",
+      "description": "剖切：setCut 真实改变裁剪平面与画面（非仅相机移动）",
+      "ok": true,
+      "detail": "cut={\"x\":0,\"y\":null} nonBg 0.353→0.172",
+      "evidence": null
+    },
+    {
+      "id": "B09",
+      "description": "相机预设：6 种视角产生至少 5 组不同的相机位置/目标",
+      "ok": true,
+      "detail": "unique=6/6 overview.pos=24.1,71.6,33.8 pipe_node.pos=-10.6,7.0,15.4",
+      "evidence": null
+    },
+    {
+      "id": "B10",
+      "description": "节点场景切换：穿墙套管与后浇带节点构件真实存在",
+      "ok": true,
+      "detail": "pipe=4 joint=4",
+      "evidence": null
+    },
+    {
+      "id": "B11",
+      "description": "浏览器内重复生成确定性（切走再切回哈希一致）",
+      "ok": true,
+      "detail": "h1=2d59cdf5 h2=2d59cdf5",
+      "evidence": null
+    },
+    {
+      "id": "B12",
+      "description": "浏览器运行期间无未捕获 JS / WebGL 错误",
+      "ok": true,
+      "detail": "no page errors; hash match=10/10",
+      "evidence": null
+    }
+  ],
+  "page_errors": []
+}

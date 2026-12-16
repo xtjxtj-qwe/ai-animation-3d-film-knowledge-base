@@ -1,0 +1,4456 @@
+{
+  "generated_by": "tests/run_model_checks.js",
+  "generated_at": "2026-12-16T03:46:05.498Z",
+  "stage": "ARCH-18",
+  "schema": "arch18-full-v1",
+  "total_checks": 52,
+  "by_group": {
+    "OV": {
+      "passed": 5,
+      "total": 5
+    },
+    "ST": {
+      "passed": 8,
+      "total": 8
+    },
+    "WP": {
+      "passed": 11,
+      "total": 11
+    },
+    "NT": {
+      "passed": 8,
+      "total": 8
+    },
+    "EX": {
+      "passed": 5,
+      "total": 5
+    },
+    "BF": {
+      "passed": 6,
+      "total": 6
+    },
+    "SG": {
+      "passed": 5,
+      "total": 5
+    },
+    "HS": {
+      "passed": 4,
+      "total": 4
+    }
+  },
+  "group_defs": [
+    {
+      "prefix": "OV",
+      "label": "总体"
+    },
+    {
+      "prefix": "ST",
+      "label": "结构"
+    },
+    {
+      "prefix": "WP",
+      "label": "防水"
+    },
+    {
+      "prefix": "NT",
+      "label": "节点"
+    },
+    {
+      "prefix": "EX",
+      "label": "基坑水位"
+    },
+    {
+      "prefix": "BF",
+      "label": "回填"
+    },
+    {
+      "prefix": "SG",
+      "label": "施工阶段"
+    },
+    {
+      "prefix": "HS",
+      "label": "哈希确定性"
+    }
+  ],
+  "coverage_errors": [],
+  "all_scenarios_ok": true,
+  "scenario_matrix": {
+    "FULL": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    },
+    "SECTION": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    },
+    "WP_A": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    },
+    "WP_B": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    },
+    "NODE_WALL_SLAB": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    },
+    "NODE_JOINT": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    },
+    "NODE_PIPE": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    },
+    "BACKFILL_BEFORE": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    },
+    "BACKFILL_DURING": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    },
+    "BACKFILL_AFTER": {
+      "passed": 52,
+      "total": 52,
+      "ok": true
+    }
+  },
+  "checks": [
+    {
+      "id": "OV01",
+      "group": "OV",
+      "name": "数据层单位/schema/等级口径",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "OV02",
+      "group": "OV",
+      "name": "构件 ID 唯一",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "OV03",
+      "group": "OV",
+      "name": "bbox 与尺寸有效",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "OV04",
+      "group": "OV",
+      "name": "真实性标记完整",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "OV05",
+      "group": "OV",
+      "name": "未越级到 PHYSICS/ENGINEERING",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "ST01",
+      "group": "ST",
+      "name": "底板/外墙/顶板空间关系",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "ST02",
+      "group": "ST",
+      "name": "外墙与底板支承关系",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "ST03",
+      "group": "ST",
+      "name": "外墙与顶板关系",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "ST04",
+      "group": "ST",
+      "name": "柱位于底板投影内",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "ST05",
+      "group": "ST",
+      "name": "内墙位于外墙范围内",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "ST06",
+      "group": "ST",
+      "name": "垫层位于底板之下",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "ST07",
+      "group": "ST",
+      "name": "顶板高于室外地坪以下且有覆土关系",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "ST08",
+      "group": "ST",
+      "name": "地上主体与地下室连接关系",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP01",
+      "group": "WP",
+      "name": "防水层存在（防水场景）",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP02",
+      "group": "WP",
+      "name": "保护层存在",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP03",
+      "group": "WP",
+      "name": "底板防水层位于结构底板之下",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP04",
+      "group": "WP",
+      "name": "保护层位于防水层之上、底板之下",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP05",
+      "group": "WP",
+      "name": "侧墙防水层位于墙外侧",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP06",
+      "group": "WP",
+      "name": "墙保护层位于防水层外侧",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP07",
+      "group": "WP",
+      "name": "wp_covers 关系在位",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP08",
+      "group": "WP",
+      "name": "wp_protected_by 关系在位",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP09",
+      "group": "WP",
+      "name": "防水层连续性关系",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP10",
+      "group": "WP",
+      "name": "两套防水体系配置并存",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "WP11",
+      "group": "WP",
+      "name": "层次序号递增合理且防水层先于保护层",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "NT01",
+      "group": "NT",
+      "name": "墙底节点附加层与止水钢板",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "NT02",
+      "group": "NT",
+      "name": "后浇带与止水带",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "NT03",
+      "group": "NT",
+      "name": "套管/管道/翼环齐全",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "NT04",
+      "group": "NT",
+      "name": "管道与套管同轴",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "NT05",
+      "group": "NT",
+      "name": "翼环与套管相交",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "NT06",
+      "group": "NT",
+      "name": "穿墙关系与套管关系",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "NT07",
+      "group": "NT",
+      "name": "节点构件有教学标记",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "NT08",
+      "group": "NT",
+      "name": "节点三种类型独立命名",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "EX01",
+      "group": "EX",
+      "name": "坑底低于底板底",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "EX02",
+      "group": "EX",
+      "name": "肥槽宽度为正且合理",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "EX03",
+      "group": "EX",
+      "name": "地下水位在土层范围内",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "EX04",
+      "group": "EX",
+      "name": "土层竖向连续且基坑在配置边界内",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "EX05",
+      "group": "EX",
+      "name": "水位随参数一致（含几何标高）",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "BF01",
+      "group": "BF",
+      "name": "回填场景内有回填构件",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "BF02",
+      "group": "BF",
+      "name": "回填不侵入地下室内部空间",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "BF03",
+      "group": "BF",
+      "name": "回填层不超过地坪",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "BF04",
+      "group": "BF",
+      "name": "顶板覆土位于顶板之上",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "BF05",
+      "group": "BF",
+      "name": "回填—肥槽关系",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "BF06",
+      "group": "BF",
+      "name": "回填层数与配置一致",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "SG01",
+      "group": "SG",
+      "name": "阶段数与时轴覆盖",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "SG02",
+      "group": "SG",
+      "name": "阶段状态不回退且顺序规范",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "SG03",
+      "group": "SG",
+      "name": "S04 不提前出现回填",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "SG04",
+      "group": "SG",
+      "name": "S05 不提前出现顶板",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "SG05",
+      "group": "SG",
+      "name": "S00 与 S09 可见构件数单调变化",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "HS01",
+      "group": "HS",
+      "name": "几何/全量哈希为 8 位十六进制",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "HS02",
+      "group": "HS",
+      "name": "同参重建哈希一致",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "HS03",
+      "group": "HS",
+      "name": "全量载荷含 attrs 与关系",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    },
+    {
+      "id": "HS04",
+      "group": "HS",
+      "name": "场景标签存在",
+      "scenario": "FULL",
+      "ok": true,
+      "errors": []
+    }
+  ],
+  "models": {
+    "FULL": {
+      "label": "地下建筑综合场景（含防水与回填）",
+      "components": 75,
+      "relations": 35,
+      "hash": "2d59cdf5",
+      "hashFull": "b63d554a",
+      "z_min": -22000,
+      "z_max": 3780,
+      "byType": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "byGroup": {
+        "soil": 6,
+        "water": 1,
+        "structure": 24,
+        "superstructure": 5,
+        "waterproof": 11,
+        "node": 6,
+        "backfill": 22
+      }
+    },
+    "SECTION": {
+      "label": "剖切展示",
+      "components": 75,
+      "relations": 35,
+      "hash": "ba431a4d",
+      "hashFull": "ae5864a2",
+      "z_min": -22000,
+      "z_max": 3780,
+      "byType": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "byGroup": {
+        "soil": 6,
+        "water": 1,
+        "structure": 24,
+        "superstructure": 5,
+        "waterproof": 11,
+        "node": 6,
+        "backfill": 22
+      }
+    },
+    "WP_A": {
+      "label": "外贴卷材防水体系",
+      "components": 75,
+      "relations": 35,
+      "hash": "2b438237",
+      "hashFull": "b3e7dcc0",
+      "z_min": -22000,
+      "z_max": 3780,
+      "byType": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "byGroup": {
+        "soil": 6,
+        "water": 1,
+        "structure": 24,
+        "superstructure": 5,
+        "waterproof": 11,
+        "node": 6,
+        "backfill": 22
+      }
+    },
+    "WP_B": {
+      "label": "涂料+结构自防水体系",
+      "components": 79,
+      "relations": 35,
+      "hash": "3da8531f",
+      "hashFull": "62105bda",
+      "z_min": -22000,
+      "z_max": 3780,
+      "byType": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_coating": 5,
+        "wp_protection": 5,
+        "wp_extra": 4,
+        "wp_membrane": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "byGroup": {
+        "soil": 6,
+        "water": 1,
+        "structure": 24,
+        "superstructure": 5,
+        "waterproof": 15,
+        "node": 6,
+        "backfill": 22
+      }
+    },
+    "NODE_WALL_SLAB": {
+      "label": "外墙—底板交接节点",
+      "components": 6,
+      "relations": 4,
+      "hash": "79c760fc",
+      "hashFull": "fca1e030",
+      "z_min": -6106,
+      "z_max": -1100,
+      "byType": {
+        "basement_slab": 1,
+        "wall_exterior": 1,
+        "wp_membrane": 2,
+        "wp_extra": 1,
+        "waterstop_plate": 1
+      },
+      "byGroup": {
+        "structure": 2,
+        "waterproof": 3,
+        "node": 1
+      }
+    },
+    "NODE_JOINT": {
+      "label": "施工缝/后浇带节点",
+      "components": 4,
+      "relations": 1,
+      "hash": "728985af",
+      "hashFull": "edfef264",
+      "z_min": -5200,
+      "z_max": -1100,
+      "byType": {
+        "wall_exterior": 2,
+        "joint_post_pour": 1,
+        "waterstop_band": 1
+      },
+      "byGroup": {
+        "structure": 2,
+        "node": 2
+      }
+    },
+    "NODE_PIPE": {
+      "label": "穿墙管道套管节点",
+      "components": 4,
+      "relations": 3,
+      "hash": "737b8630",
+      "hashFull": "a6beb008",
+      "z_min": -5200,
+      "z_max": -1100,
+      "byType": {
+        "wall_exterior": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "wp_extra": 1
+      },
+      "byGroup": {
+        "structure": 1,
+        "node": 3
+      }
+    },
+    "BACKFILL_BEFORE": {
+      "label": "回填前",
+      "components": 53,
+      "relations": 29,
+      "hash": "f5d55f1b",
+      "hashFull": "6b1dfa5d",
+      "z_min": -22000,
+      "z_max": 3780,
+      "byType": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1
+      },
+      "byGroup": {
+        "soil": 6,
+        "water": 1,
+        "structure": 24,
+        "superstructure": 5,
+        "waterproof": 11,
+        "node": 6
+      }
+    },
+    "BACKFILL_DURING": {
+      "label": "回填中",
+      "components": 65,
+      "relations": 32,
+      "hash": "c6a96e09",
+      "hashFull": "c79c87a0",
+      "z_min": -22000,
+      "z_max": 3780,
+      "byType": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 12
+      },
+      "byGroup": {
+        "soil": 6,
+        "water": 1,
+        "structure": 24,
+        "superstructure": 5,
+        "waterproof": 11,
+        "node": 6,
+        "backfill": 12
+      }
+    },
+    "BACKFILL_AFTER": {
+      "label": "回填后",
+      "components": 75,
+      "relations": 35,
+      "hash": "a35ef673",
+      "hashFull": "aaaeb39c",
+      "z_min": -22000,
+      "z_max": 3780,
+      "byType": {
+        "soil_layer": 5,
+        "soil_excavation": 1,
+        "groundwater": 1,
+        "cushion": 1,
+        "basement_slab": 1,
+        "wall_exterior": 4,
+        "wall_interior": 2,
+        "basement_column": 9,
+        "basement_beam": 6,
+        "roof_slab": 1,
+        "superstructure_column": 4,
+        "superstructure_slab": 1,
+        "wp_membrane": 5,
+        "wp_protection": 5,
+        "wp_extra": 2,
+        "waterstop_plate": 1,
+        "joint_post_pour": 1,
+        "waterstop_band": 1,
+        "sleeve": 1,
+        "pipe": 1,
+        "backfill": 20,
+        "top_soil": 1,
+        "restored_ground": 1
+      },
+      "byGroup": {
+        "soil": 6,
+        "water": 1,
+        "structure": 24,
+        "superstructure": 5,
+        "waterproof": 11,
+        "node": 6,
+        "backfill": 22
+      }
+    }
+  },
+  "per_scenario_results": {
+    "FULL": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    },
+    "SECTION": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    },
+    "WP_A": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    },
+    "WP_B": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    },
+    "NODE_WALL_SLAB": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    },
+    "NODE_JOINT": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    },
+    "NODE_PIPE": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    },
+    "BACKFILL_BEFORE": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    },
+    "BACKFILL_DURING": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    },
+    "BACKFILL_AFTER": {
+      "ok": true,
+      "total": 52,
+      "passed": 52,
+      "results": [
+        {
+          "id": "OV01",
+          "name": "数据层单位/schema/等级口径",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV02",
+          "name": "构件 ID 唯一",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV03",
+          "name": "bbox 与尺寸有效",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV04",
+          "name": "真实性标记完整",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "OV05",
+          "name": "未越级到 PHYSICS/ENGINEERING",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST01",
+          "name": "底板/外墙/顶板空间关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST02",
+          "name": "外墙与底板支承关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST03",
+          "name": "外墙与顶板关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST04",
+          "name": "柱位于底板投影内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST05",
+          "name": "内墙位于外墙范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST06",
+          "name": "垫层位于底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST07",
+          "name": "顶板高于室外地坪以下且有覆土关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "ST08",
+          "name": "地上主体与地下室连接关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP01",
+          "name": "防水层存在（防水场景）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP02",
+          "name": "保护层存在",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP03",
+          "name": "底板防水层位于结构底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP04",
+          "name": "保护层位于防水层之上、底板之下",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP05",
+          "name": "侧墙防水层位于墙外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP06",
+          "name": "墙保护层位于防水层外侧",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP07",
+          "name": "wp_covers 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP08",
+          "name": "wp_protected_by 关系在位",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP09",
+          "name": "防水层连续性关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP10",
+          "name": "两套防水体系配置并存",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "WP11",
+          "name": "层次序号递增合理且防水层先于保护层",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT01",
+          "name": "墙底节点附加层与止水钢板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT02",
+          "name": "后浇带与止水带",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT03",
+          "name": "套管/管道/翼环齐全",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT04",
+          "name": "管道与套管同轴",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT05",
+          "name": "翼环与套管相交",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT06",
+          "name": "穿墙关系与套管关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT07",
+          "name": "节点构件有教学标记",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "NT08",
+          "name": "节点三种类型独立命名",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX01",
+          "name": "坑底低于底板底",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX02",
+          "name": "肥槽宽度为正且合理",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX03",
+          "name": "地下水位在土层范围内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX04",
+          "name": "土层竖向连续且基坑在配置边界内",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "EX05",
+          "name": "水位随参数一致（含几何标高）",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF01",
+          "name": "回填场景内有回填构件",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF02",
+          "name": "回填不侵入地下室内部空间",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF03",
+          "name": "回填层不超过地坪",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF04",
+          "name": "顶板覆土位于顶板之上",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF05",
+          "name": "回填—肥槽关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "BF06",
+          "name": "回填层数与配置一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG01",
+          "name": "阶段数与时轴覆盖",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG02",
+          "name": "阶段状态不回退且顺序规范",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG03",
+          "name": "S04 不提前出现回填",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG04",
+          "name": "S05 不提前出现顶板",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "SG05",
+          "name": "S00 与 S09 可见构件数单调变化",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS01",
+          "name": "几何/全量哈希为 8 位十六进制",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS02",
+          "name": "同参重建哈希一致",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS03",
+          "name": "全量载荷含 attrs 与关系",
+          "ok": true,
+          "errors": []
+        },
+        {
+          "id": "HS04",
+          "name": "场景标签存在",
+          "ok": true,
+          "errors": []
+        }
+      ],
+      "byGroup": {
+        "OV": {
+          "passed": 5,
+          "total": 5
+        },
+        "ST": {
+          "passed": 8,
+          "total": 8
+        },
+        "WP": {
+          "passed": 11,
+          "total": 11
+        },
+        "NT": {
+          "passed": 8,
+          "total": 8
+        },
+        "EX": {
+          "passed": 5,
+          "total": 5
+        },
+        "BF": {
+          "passed": 6,
+          "total": 6
+        },
+        "SG": {
+          "passed": 5,
+          "total": 5
+        },
+        "HS": {
+          "passed": 4,
+          "total": 4
+        }
+      },
+      "raw_ok": true
+    }
+  },
+  "baseline_model": {
+    "scenario": "FULL",
+    "components": 75,
+    "relations": 35,
+    "hash": "2d59cdf5",
+    "hashFull": "b63d554a"
+  },
+  "checks_api": {
+    "run_returns": "ok,total,passed,results[{id,name,ok,errors}]",
+    "group_from_id_prefix": true
+  }
+}

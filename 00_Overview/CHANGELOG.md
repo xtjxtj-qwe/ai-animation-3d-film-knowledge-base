@@ -17,6 +17,25 @@
 
 ---
 
+## 2026-12-16（STAGE21-ARCH18 · 地下结构、防水与回填开发完成 / 待独立审核）
+- 变更类型：新增（新实验目录、八课与五类知识、参数化地下建筑模型、两套防水体系、三类节点、基坑水位回填场景、施工状态机、验证/渲染证据与总览同步；不改 ARCH-01～17 归档成果，不改 `main`；ARCH-18 仅标“开发完成 / 待独立审核”，未正式审核、未归档）
+- 涉及条目：ARCH-18 地下结构与空间组织 / 地下室结构体系 / 墙底板顶板构造 / 地下防水体系 / 施工缝后浇带穿墙节点 / 基坑地下水与回填 / 施工阶段 / 程序化综合；`experiments/ArchitectureFoundation06/`（`CONVENTIONS.md`、`README.md`、`STAGE18_REPORT.md`）；`00_Overview/INDEX.md` §42、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`（V1.7，ARCH-18 行 / Stage 21 行 / 进度看板 / 证据索引 / 变更记录）、`GAPS.md`（GAP-130～143）；`.gitignore`（日志入库例外与忽略规则）
+- 知识来源：ARCH-18 任务书；概念核对资料 GB 50108-2008《地下工程防水技术规范》、GB 50208-2011《地下防水工程质量验收规范》、GB 50010-2010（2015 年版）《混凝土结构设计规范》、GB 50007-2011《建筑地基基础设计规范》、JGJ 120-2012《建筑基坑支护技术规程》（仅术语/概念核对，未逐条实现或做规范符合性结论）
+- 变更内容：
+  - **八课与五类知识**：`lessons/ARCH-18-01`～`08` + `GLOSSARY.md`；`knowledge/KNOWLEDGE_UNDERGROUND_STRUCTURE.md`、`KNOWLEDGE_WATERPROOF_SYSTEMS_AND_NODES.md`、`KNOWLEDGE_CONSTRUCTION_SEQUENCE.md`、`KNOWLEDGE_PROCEDURAL_BASEMENT_MODELING.md`、`KNOWLEDGE_VALIDATION_AND_COMMON_ERRORS.md`，每份均含学习目标、关键概念、真实构造逻辑、三维建模方法、常见错误、验证方法、可复用资产与未解决问题。
+  - **参数化模型**：唯一参数源 `config/basement.js`；`src/core/model18.js` 十场景双哈希 `arch18-full-v1`；`src/core/simulation18.js` 的 S00～S09 状态机驱动构件真实出现、长高、隐藏，不以相机移动冒充施工。
+  - **防水与节点**：WP_A 外贴卷材 8 + 保护层 50 与 WP_B 涂料 4 + 保护层 30 + 找平层 24 两套体系，均含底板下防水、侧墙外防水、保护层与 `wp_covers`/`wp_protected_by`/`wp_continuous` 关系；墙底交接（附加层+止水钢板）、后浇带（止水带）、穿墙管道（套管+管道+翼环）三类节点为独立构件与关系。
+  - **基坑/水位/回填**：坑底 -7200、肥槽 800、水位 -2000、5×1440 分层回填与顶板覆土均为教学假设；检查覆盖回填不侵入地下室内部、水位与参数一致。
+  - **检查与结果**：52 项模型层检查 ×10 场景 = **520/520**（几何尺寸/空间关系、防水位置与层次、节点同轴相交、回填空间、阶段顺序与哈希确定性）；Node、负向、哈希、浏览器、截图、Blender、视频、最终审计与文档一致性检查的结果与日志以 `validation/*.json`、`logs/` 和 `STAGE18_REPORT.md` 为准，不在此预写未产生的数字。
+  - **真实性等级与 GAP**：`STRUCTURE_VALIDATED`（含 GEOMETRY_VALIDATED）；未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED（无地勘、水压力/渗流、抗浮、土压力、结构承载力、防水等级规范符合性、支护稳定、压实度与配筋校核）。新增 GAP-130～143 全部 OPEN；GAP-114 与 GAP-123～129 保持 OPEN；ARCH-19 仍为独立“未开始”，未合并未删减。
+- 验证方式：模型层 10 场景 ×52 项检查实际运行通过；其余验证以本阶段 `validation/` 权威 JSON 与 `logs/` 执行日志为准；概念解释与实际模型构件/关系交叉核对
+- 适用技术版本：Blender 4.5.10 LTS / Three.js r160 / Remotion 4 / React 18.3 / TypeScript 5.6 / Node v22（沿用现有底座，未升级）
+- 实际项目验证：是（`experiments/ArchitectureFoundation06/`）；真实性等级 `STRUCTURE_VALIDATED`；未正式审核、未归档
+- 仓库保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 实验目录与归档提交未修改；ARCH-17 模型/参数/视频/资产/验证证据未动；用户未跟踪 `.miora` 文件未提交；未启动 ARCH-19
+- 提交 SHA：基线 `9ccf9913a5dfb7392163021ae8d7b98aa0426702`；实现提交与推送 SHA 见 `experiments/ArchitectureFoundation06/STAGE18_REPORT.md` §11
+
+---
+
 ## 2026-12-16（ARCH-17-ARCHIVE-01 · ARCH-17 正式归档与状态同步）
 - 变更类型：状态归档（仅同步四份文档的状态口径与提交标识；不改模型源码/配置/参数、测试逻辑、原验证 JSON、视频/截图/Blender 资产、GAP 状态或真实性等级）
 - 涉及条目：ARCH-17 地基与基础工程；`experiments/ArchitectureFoundation05/STAGE17_REPORT.md`（文首状态、§15/§16/§17 与新增 §18）；`00_Overview/INDEX.md`（版本行、分支行、§41 引言与 §41.5）；`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`（ARCH-17 行、Stage 20 行、编号口径说明、总述、进度看板、证据索引与 V1.6 历史说明）；本日志

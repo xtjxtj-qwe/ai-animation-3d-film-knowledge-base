@@ -97,3 +97,12 @@ experiments/ArchitectureFoundation05/logs/.chrome-cdp-profile/
 experiments/ArchitectureFoundation05/renders/plates/
 # 依赖目录由 npm install 安装，不入库（lockfile 入库）
 experiments/ArchitectureFoundation05/node_modules/
+
+# 第二十一阶段建筑实验（ARCH-18）：运行日志属于验收证据，必须入库（含失败/修复过程）
+!experiments/ArchitectureFoundation06/logs/*.log
+# 浏览器临时 profile 不入库（含按调试端口命名的 .chrome-cdp-profile-18）
+experiments/ArchitectureFoundation06/logs/.chrome-cdp-profile*/
+# 逐帧 JPEG 底片可由脚本重跑；交付物是关键帧/视图/字幕版 MP4/渲染清单
+experiments/ArchitectureFoundation06/renders/plates/
+# 依赖目录不入库
+experiments/ArchitectureFoundation06/node_modules/

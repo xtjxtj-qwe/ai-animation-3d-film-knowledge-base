@@ -1,0 +1,119 @@
+// ARCH-18 最终交叉审计：模型哈希、浏览器 vs Node、视频 SHA、清单、文档与日志一致性。
+import fs from 'node:fs';
+import path from 'node:path';
+import crypto from 'node:crypto';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+
+const require = createRequire(import.meta.url);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const EXP = path.resolve(__dirname, '..');
+const read = f => JSON.parse(fs.readFileSync(path.join(EXP, f), 'utf8'));
+const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
+const { build } = require(path.join(EXP, 'src/core/model18.js'));
+const results = [];
+const check = (id, desc, ok, detail = '') => {
+  results.push({ id, desc, ok: !!ok, detail });
+  console.log(`${ok ? 'PASS' : 'FAIL'} ${id} ${desc}${detail ? ' — ' + detail : ''}`);
+};
+
+/* 1. 当前 Node 模型哈希 vs 哈希测试记录 */
+const hashRes = read('validation/hash_test_results.json');
+const scenarios = hashRes.scenarios || {};
+const keys = Object.keys(scenarios);
+for (const key of keys) {
+  const m = build({ scenario: key });
+  check(`AUD-H-${key}`, `场景 ${key} 当前模型哈希与 hash_test_results 一致`,
+    m.hash === scenarios[key].hash && m.hashFull === scenarios[key].hashFull,
+    `hash=${m.hash}/${scenarios[key].hash} full=${m.hashFull}/${scenarios[key].hashFull}`);
+  check(`AUD-C-${key}`, `场景 ${key} 构件数/关系数与记录一致`,
+    m.components.length === scenarios[key].components && m.relations.length === scenarios[key].relations,
+    `${m.components.length}/${scenarios[key].components} comps, ${m.relations.length}/${scenarios[key].relations} rels`);
+}
+
+/* 2. 各验证脚本汇总 */
+const model = read('validation/model_structure_checks.json');
+const modelOk = model.all_scenarios_ok === true && keys.length === 10 &&
+  keys.every(k => model.scenario_matrix[k] && model.scenario_matrix[k].ok);
+check('AUD-01', '模型结构检查 10 场景全部通过且覆盖全部分组', modelOk,
+  `scenarios=${keys.length} groups=${Object.keys(model.by_group || {}).join(',')}`);
+const node = read('validation/node_test_results.json');
+check('AUD-02', 'Node 测试全部通过', node.summary.ok && node.summary.passed === node.summary.total,
+  `${node.summary.passed}/${node.summary.total}`);
+const neg = read('validation/negative_test_results.json');
+check('AUD-03', '负向测试全部通过', neg.summary.ok && neg.summary.passed === neg.summary.total,
+  `${neg.summary.passed}/${neg.summary.total}`);
+const hashSum = hashRes.summary;
+check('AUD-04', '哈希测试全部通过', hashSum.ok && hashSum.passed === hashSum.total,
+  `${hashSum.passed}/${hashSum.total}`);
+const browser = read('validation/browser_qa_report.json');
+check('AUD-05', '浏览器 QA 全部通过且无页面错误',
+  browser.summary.ok && (browser.page_errors || []).length === 0,
+  `${browser.summary.passed}/${browser.summary.total} page_errors=${(browser.page_errors || []).length}`);
+const cmp = browser.hash_compare || {};
+const cmpOk = keys.length === 10 && keys.every(k => cmp[k] && cmp[k].match &&
+  cmp[k].browser === scenarios[k].hash && cmp[k].node === scenarios[k].hash);
+check('AUD-06', '浏览器与 Node 十场景哈希全部一致', cmpOk,
+  `${keys.filter(k => cmp[k] && cmp[k].match).length}/10`);
+
+/* 3. 截图 */
+const shots = read('validation/scene_screenshots.json');
+const missingShots = shots.shots.filter(s => !s.ok || !fs.existsSync(path.join(EXP, s.file))).map(s => s.file);
+check('AUD-07', '截图 8 视图 + 12 关键帧全部存在且有效',
+  shots.shots.length === 20 && missingShots.length === 0,
+  `shots=${shots.shots.length} missing=${missingShots.length}`);
+
+/* 4. 视频 SHA 与检查 */
+const video = read('validation/video_render_report.json');
+const videoPath = path.join(EXP, video.file);
+const actualSha = fs.existsSync(videoPath) ? sha(videoPath) : null;
+check('AUD-08', '视频文件存在、SHA256 与报告一致且检查全部通过',
+  video.ok === true && actualSha === video.sha256 && video.video.nb_frames === 360 &&
+  video.video.width === 1280 && video.video.height === 720 &&
+  (video.checks || []).every(c => c.ok),
+  `sha=${actualSha} frames=${video.video.nb_frames}`);
+
+/* 5. 清单哈希 */
+const manifest = read('validation/render_manifest.json');
+const stale = manifest.key_files.filter(f => {
+  const p = path.join(EXP, f.path);
+  return !fs.existsSync(p) || sha(p) !== f.sha256;
+}).map(f => f.path);
+check('AUD-09', '渲染清单关键文件哈希与实际文件一致',
+  stale.length === 0 && (manifest.missing_required || []).length === 0,
+  `files=${manifest.key_files.length} stale=${stale.length} missing=${(manifest.missing_required || []).length}`);
+
+/* 6. 文档一致性 */
+const docPath = path.join(EXP, 'validation', 'document_consistency_report.json');
+const doc = fs.existsSync(docPath) ? read('validation/document_consistency_report.json') : null;
+check('AUD-10', '文档一致性检查存在且全部通过',
+  !!doc && doc.ok === true && doc.passed === doc.total,
+  doc ? `${doc.passed}/${doc.total}` : 'missing document_consistency_report.json');
+
+/* 7. 日志 */
+const requiredLogs = [
+  'model_checks.log', 'negative_tests.log', 'hash_tests.log', 'node_tests.log',
+  'browser_qa.log', 'capture_scene.log', 'video_check.log', 'document_consistency.log'
+];
+const missingLogs = requiredLogs.filter(f => !fs.existsSync(path.join(EXP, 'logs', f)));
+check('AUD-11', '各验证脚本真实执行日志全部存在', missingLogs.length === 0,
+  missingLogs.length ? 'missing=' + missingLogs.join(',') : `${requiredLogs.length} logs`);
+
+/* 8. 真实性/状态边界 */
+const P = require(path.join(EXP, 'config/basement.js'));
+const statusOk = P.meta.status === '开发完成 / 待独立审核' &&
+  P.meta.grading_ceiling === 'STRUCTURE_VALIDATED' && P.meta.schema === 'arch18-full-v1';
+check('AUD-12', '阶段状态为“开发完成 / 待独立审核”且真实性未越级', statusOk,
+  `status=${P.meta.status} grading=${P.meta.grading_ceiling} schema=${P.meta.schema}`);
+
+const ok = results.every(r => r.ok);
+const out = {
+  generated_by: 'tests/final_audit.mjs', generated_at: new Date().toISOString(),
+  stage: 'ARCH-18', ok, total: results.length,
+  passed: results.filter(r => r.ok).length, results
+};
+fs.writeFileSync(path.join(EXP, 'validation', 'final_audit.json'), JSON.stringify(out, null, 2) + '\n');
+fs.appendFileSync(path.join(EXP, 'logs', 'final_run_ARCH18.log'),
+  `[${new Date().toISOString()}] FINAL AUDIT ${out.passed}/${out.total} ok=${ok}\n`);
+console.log(`FINAL AUDIT ${out.passed}/${out.total} ok=${ok}`);
+process.exit(ok ? 0 : 1);

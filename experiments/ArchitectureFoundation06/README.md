@@ -1,0 +1,62 @@
+# ARCH-18 · 地下结构、防水与回填
+
+> 分支：`learning/architecture-foundation-06`　基线：`9ccf9913a5dfb7392163021ae8d7b98aa0426702`（远程 `learning/architecture-foundation-05` 归档后 HEAD）
+> 阶段状态：**开发完成 / 待独立审核**（未宣称正式通过 / 已归档）
+> 真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；不声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
+> 统一契约：`CONVENTIONS.md`（单位、坐标、构件 schema、场景键、ID、文件所有权）
+
+本阶段是建筑基础第八门必修课：地下建筑空间、地下室结构体系、地下室外墙/底板/顶板构造、地下工程防水体系、施工缝/后浇带/穿墙节点、基坑与地下水、肥槽与回填、施工阶段状态机与程序化综合场景。**不是工程设计，也不是结构/防水/岩土计算**。
+
+## 1. 八课与知识沉淀
+
+- `lessons/ARCH-18-01` ～ `ARCH-18-08`：八个独立学习模块；`lessons/GLOSSARY.md` 术语表。
+- `knowledge/` 五类正式知识：地下结构构件与空间组织、防水体系与节点、施工顺序与状态变化、程序化建模方法、真实性验证与常见错误。
+- 新 GAP 从 **GAP-130** 起独立登记（见 `00_Overview/GAPS.md`）；ARCH-17 的 GAP-123～129 全部保持 OPEN。
+
+## 2. 复现命令
+
+在 `experiments/ArchitectureFoundation06/` 下执行（Node ≥ 18）：
+
+```bash
+node tests/run_model_checks.js
+node tests/run_node_tests.js
+node tests/run_negative_tests.js
+node tests/run_hash_tests.js
+node tests/check_document_consistency.mjs
+node tests/export_model_json.js
+blender -b --python tests/blender_build_check.py -- assets/model_dump.json assets/basement_library.blend assets/basement_library.glb validation/blender_geometry_report.json
+node tests/run_browser_qa.mjs
+node tests/capture_scene.mjs
+node tests/render_plates.mjs
+npm run remotion:render
+node tests/check_video.mjs
+node tests/write_render_manifest.mjs
+node tests/final_audit.mjs
+```
+
+完整同源执行记录见 `logs/final_run_ARCH18.log`，分项日志见 `logs/`，权威结果 JSON 见 `validation/`。
+
+## 3. 参数与场景
+
+- 唯一参数源：`config/basement.js`（尺寸/土层/水位/防水层次/节点/基坑/回填/阶段/时轴），全部为教学假设。
+- 核心模型：`src/core/model18.js`；施工状态机：`src/core/simulation18.js`。
+- 场景键：`FULL`、`SECTION`、`WP_A`、`WP_B`、`NODE_WALL_SLAB`、`NODE_JOINT`、`NODE_PIPE`、`BACKFILL_BEFORE`、`BACKFILL_DURING`、`BACKFILL_AFTER`。
+- 哈希 schema：`arch18-full-v1`，几何 hash + 全量 hash 双哈希。
+
+## 4. 真实性边界
+
+本阶段验证的是：几何尺寸、空间关系、构造层次、防水层与保护层次序、节点构件同轴/相交关系、回填不侵入地下室内部、基坑与水位参数一致、施工阶段对象真实出现/变化、确定性哈希。
+
+**未进行**：地勘、地下水压力与渗流、抗浮、土压力、结构承载力与裂缝、防水等级与规范条文符合性、基坑支护稳定、回填压实度与沉降、施工组织与安全。概念核对资料（GB 50108-2008、GB 50208-2011、GB 50010-2010(2015)、GB 50007-2011、JGJ 120-2012）仅用于术语与概念核对，**未做条文符合性验证**。几何正确 ≠ 地下工程安全。
+
+## 5. 复用清单
+
+| 复用 | 来源 | 本阶段处理 |
+|---|---|---|
+| 单位/容差/稳定哈希 | `ArchitectureFoundation01/src/core/units.js` | 只读复用，不改源文件 |
+| 土层边界数值与施工状态机范式 | `ArchitectureFoundation05/config/foundation.js`、`src/core/simulation.js` | 复用范式与五层边界数值；新增地下结构/防水/回填语义，未复制场景改名 |
+| Three.js 表达范式 | `ArchitectureFoundation05/src/scenes/scene.js` | 重写场景与交互，新增 10 场景 / 10 阶段 / 防水与节点显隐 |
+| 浏览器 QA 范式 | `ArchitectureFoundation05/tests/browser_harness.mjs` | 复制范式到本目录，改 EXP_DIR 与端口 9406，不改原文件 |
+| Remotion / Blender / SVG 范式 | `ArchitectureFoundation05` 同名脚本 | 改为本阶段资产、字幕与图纸 |
+
+完整报告见 `STAGE18_REPORT.md`。

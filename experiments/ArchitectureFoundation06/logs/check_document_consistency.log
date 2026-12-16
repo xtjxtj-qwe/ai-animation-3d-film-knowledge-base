@@ -1,0 +1,9 @@
+PASS DC01 八课 ARCH-18-01～08 全部存在且内容非空 — lessons=8 bad=none
+PASS DC02 术语表 + 5 类正式知识文档存在且内容非空 — glossary=true knowledge=5 bad=none
+PASS DC03 GAP 提案编号自 130 连续、已登记项均 OPEN，ARCH-17 GAP-123～129 保持 OPEN — ids=GAP-130,GAP-131,GAP-132,GAP-133,GAP-134,GAP-135,GAP-136,GAP-137,GAP-138,GAP-139,GAP-140,GAP-141,GAP-142,GAP-143 OPEN=14 状态异常=none 待登记=none 旧GAP异常=none
+PASS DC04 总览中 ARCH-18 状态为“开发完成 / 待独立审核”，未越级 — ARCH-18 行状态正确
+PASS DC05 ARCH-01～17 历史归档未修改且 ARCH-17 仍为正式通过/已归档 — changed=none ARCH17状态=true
+PASS DC06 本阶段状态为“开发完成 / 待独立审核”，无“正式通过/已归档”当前声明 — config.status=开发完成 / 待独立审核 违规行=none
+PASS DC07 真实性等级保持 STRUCTURE_VALIDATED，未越级 — grading=STRUCTURE_VALIDATED schema=arch18-full-v1
+PASS DC08 参数源含教学假设与真实性边界声明 — assumptions=5
+DOCUMENT CONSISTENCY 8/8 ok=true

@@ -1,0 +1,21 @@
+{
+  "name": "architecture-foundation06",
+  "version": "18.0.0",
+  "private": true,
+  "description": "ARCH-18 地下结构、防水与回填：Three.js 场景、原生 JS 控制面板与 Remotion 教学短片构建脚本",
+  "scripts": {
+    "remotion:render": "remotion render src/remotion/index.tsx BasementLesson renders/ARCH18_basement_lesson.mp4 --public-dir=renders --browser-executable=\"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\" --codec=h264 --crf=20 --concurrency=2"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "@remotion/cli": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.3"
+  }
+}

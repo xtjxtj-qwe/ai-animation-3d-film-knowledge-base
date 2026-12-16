@@ -1,0 +1,94 @@
+{
+  "generated_by": "tests/check_document_consistency.mjs",
+  "generated_at": "2026-12-16T04:13:56.475Z",
+  "stage": "ARCH-18",
+  "authority": "experiments/ArchitectureFoundation06/config/basement.js",
+  "ok": true,
+  "total": 8,
+  "passed": 8,
+  "gap_ids": [
+    "GAP-123",
+    "GAP-127",
+    "GAP-130",
+    "GAP-131",
+    "GAP-132",
+    "GAP-133",
+    "GAP-134",
+    "GAP-135",
+    "GAP-136",
+    "GAP-137",
+    "GAP-138",
+    "GAP-139",
+    "GAP-140",
+    "GAP-141",
+    "GAP-142",
+    "GAP-143"
+  ],
+  "lesson_files": [
+    "ARCH-18-01-underground-space-basics.md",
+    "ARCH-18-02-basement-structure.md",
+    "ARCH-18-03-wall-slab-roof-construction.md",
+    "ARCH-18-04-waterproofing-system.md",
+    "ARCH-18-05-joints-penetrations.md",
+    "ARCH-18-06-excavation-groundwater-backfill.md",
+    "ARCH-18-07-construction-stages.md",
+    "ARCH-18-08-procedural-modeling-validation.md"
+  ],
+  "knowledge_files": [
+    "KNOWLEDGE_CONSTRUCTION_SEQUENCE.md",
+    "KNOWLEDGE_PROCEDURAL_BASEMENT_MODELING.md",
+    "KNOWLEDGE_UNDERGROUND_STRUCTURE.md",
+    "KNOWLEDGE_VALIDATION_AND_COMMON_ERRORS.md",
+    "KNOWLEDGE_WATERPROOF_SYSTEMS_AND_NODES.md"
+  ],
+  "results": [
+    {
+      "id": "DC01",
+      "desc": "八课 ARCH-18-01～08 全部存在且内容非空",
+      "ok": true,
+      "detail": "lessons=8 bad=none"
+    },
+    {
+      "id": "DC02",
+      "desc": "术语表 + 5 类正式知识文档存在且内容非空",
+      "ok": true,
+      "detail": "glossary=true knowledge=5 bad=none"
+    },
+    {
+      "id": "DC03",
+      "desc": "GAP 提案编号自 130 连续、已登记项均 OPEN，ARCH-17 GAP-123～129 保持 OPEN",
+      "ok": true,
+      "detail": "ids=GAP-130,GAP-131,GAP-132,GAP-133,GAP-134,GAP-135,GAP-136,GAP-137,GAP-138,GAP-139,GAP-140,GAP-141,GAP-142,GAP-143 OPEN=14 状态异常=none 待登记=none 旧GAP异常=none"
+    },
+    {
+      "id": "DC04",
+      "desc": "总览中 ARCH-18 状态为“开发完成 / 待独立审核”，未越级",
+      "ok": true,
+      "detail": "ARCH-18 行状态正确"
+    },
+    {
+      "id": "DC05",
+      "desc": "ARCH-01～17 历史归档未修改且 ARCH-17 仍为正式通过/已归档",
+      "ok": true,
+      "detail": "changed=none ARCH17状态=true"
+    },
+    {
+      "id": "DC06",
+      "desc": "本阶段状态为“开发完成 / 待独立审核”，无“正式通过/已归档”当前声明",
+      "ok": true,
+      "detail": "config.status=开发完成 / 待独立审核 违规行=none"
+    },
+    {
+      "id": "DC07",
+      "desc": "真实性等级保持 STRUCTURE_VALIDATED，未越级",
+      "ok": true,
+      "detail": "grading=STRUCTURE_VALIDATED schema=arch18-full-v1"
+    },
+    {
+      "id": "DC08",
+      "desc": "参数源含教学假设与真实性边界声明",
+      "ok": true,
+      "detail": "assumptions=5"
+    }
+  ]
+}
