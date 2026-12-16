@@ -1,0 +1,409 @@
+{
+  "schema": "terrain-stage26-test-v1",
+  "test_suite": "TERR-01 terrain data & coordinates",
+  "generated_at": "2026-12-16T16:33:51.405Z",
+  "total": 18,
+  "passed": 18,
+  "failed": 0,
+  "ok": true,
+  "course": "TERR-01",
+  "data_provenance": "synthetic_teaching_sample",
+  "grid_stats": {
+    "total_cells": 1089,
+    "valid_count": 1089,
+    "nodata_count": 0,
+    "min_m": 18.34,
+    "max_m": 378.72,
+    "mean_m": 124.33103764921938,
+    "std_m": 71.74793707613391,
+    "relief_m": 360.38000000000005,
+    "median_m": 105.67,
+    "q1_m": 73.68,
+    "q3_m": 144.39
+  },
+  "checks": [
+    {
+      "id": "GEO-01",
+      "area": "TERR-01",
+      "target": "Web Mercator 正反算往返一致",
+      "method": "lonLatToWebMercator → webMercatorToLonLat（118.10E,24.45N; -73.9,40.7）",
+      "expected": "往返误差 < 1e-6°",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "max_err_deg": 1.4210854715202004e-14
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明教学级公式与样例一致；不能证明基准转换精度、测绘合规或真实地理精度"
+    },
+    {
+      "id": "GEO-02",
+      "area": "TERR-01",
+      "target": "WGS84 经纬度→UTM 50N 正反算往返",
+      "method": "lonLatToUTM / utmToLonLat（118.10E,24.45N）",
+      "expected": "zone=50N，往返误差 < 1e-5°（约 1 m 内）",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "zone": 50,
+          "hemisphere": "N",
+          "easting_m": 611494.233,
+          "northing_m": 2704492.288,
+          "roundtrip_err_deg": 4.550955285943364e-10
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明教学级公式与样例一致；不能证明基准转换精度、测绘合规或真实地理精度"
+    },
+    {
+      "id": "GEO-03",
+      "area": "TERR-01",
+      "target": "局部切平面 EN 与地理坐标互转",
+      "method": "lonLatToLocalEN / localENToLonLat（原点 118.10,24.45；测试点 118.101,24.4505）",
+      "expected": "往返误差 < 1e-9°，东向/北向为正",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "east_m": 101.39482994486853,
+          "north_m": 55.382381868748645,
+          "roundtrip_err_deg": 0
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明教学级公式与样例一致；不能证明基准转换精度、测绘合规或真实地理精度"
+    },
+    {
+      "id": "GEO-04",
+      "area": "TERR-01",
+      "target": "球面距离与局部 30 m 网格间距一致",
+      "method": "haversineDistanceM（原点与 30 m 东向局部点）",
+      "expected": "与 30 m 网格格距误差 < 0.2 m（局部切平面近似与球面距离差异）",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "haversine_m": 29.949283871387088,
+          "local_east_m": 1.013948299765685
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明教学级公式与样例一致；不能证明基准转换精度、测绘合规或真实地理精度"
+    },
+    {
+      "id": "GEO-05",
+      "area": "TERR-01",
+      "target": "度分秒与十进制度、米/英尺单位换算",
+      "method": "dmsToDecimal / decimalToDMS / metersToFeet / feetToMeters",
+      "expected": "118°06′00″=118.1°；1000 m=3280.84 ft",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "dms_deg": 118.1,
+          "back_dms": {
+            "deg": 118,
+            "min": 5,
+            "sec": 59.999999999979536
+          },
+          "feet_per_1000m": 3280.839895013123
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能证明测量仪器精度或投影变形"
+    },
+    {
+      "id": "GEO-06",
+      "area": "TERR-01",
+      "target": "坐标参考元数据校验与非法输入拒绝",
+      "method": "validateGeoref + Web Mercator 越界 lat=90 / UTM lat=-85 抛错",
+      "expected": "缺垂直基准/非 EPSG:4326 判不合格；越界抛错",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "bad_errors": [
+            "unsupported_crs:EPSG:3857",
+            "vertical_datum_missing"
+          ],
+          "web_mercator_lat90_throws": true,
+          "utm_lat85_throws": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明教学级公式与样例一致；不能证明基准转换精度、测绘合规或真实地理精度"
+    },
+    {
+      "id": "DATA-01",
+      "area": "TERR-01",
+      "target": "教学高程数据样例结构、来源与单位元数据",
+      "method": "generateTeachingGrid + validateGrid + source/georef 检查",
+      "expected": "33×33、格距 30 m、EPSG:4326、垂直单位 m、来源标注 synthetic_teaching_sample、真实验证 none",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "valid": true,
+          "width": 33,
+          "height": 33,
+          "cell_size_m": 30,
+          "crs": "EPSG:4326",
+          "source_type": "synthetic_teaching_sample",
+          "vertical_datum": "synthetic_local_datum (非 EGM2008/1985 国家高程基准)"
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不代表任何真实地点；无真实测绘精度"
+    },
+    {
+      "id": "DATA-02",
+      "area": "TERR-01",
+      "target": "原始样例包含注入的缺失值与异常值",
+      "method": "检查 raw.data 中 null=3、9999=1",
+      "expected": "nodata=3，异常值=1",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "nulls": 3,
+          "outliers_9999": 1,
+          "raw_max": 9999
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DATA-03",
+      "area": "TERR-01",
+      "target": "缺失值填充与异常值剔除",
+      "method": "cleanGrid(raw) 后统计清洗报告与结果",
+      "expected": "outliers_removed=1，nodata_initial=4，cells_filled=4，无 null，最大高程 < 1000 m",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "outliers_removed": 1,
+          "nodata_initial": 4,
+          "cells_filled": 4,
+          "outlier_rule": "Q1/Q3 ± 8*IQR (k robust for skewed relief; default 8)",
+          "values_are_synthetic": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DATA-04",
+      "area": "TERR-01",
+      "target": "清洗后网格高程读取与双线性插值",
+      "method": "elevationAt：节点值、网格中点均值、越界返回 null",
+      "expected": "节点值精确相等；中点 = 四角均值；越界 null",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "node_m": 73.48,
+          "bilinear_mid_m": 88.5025,
+          "corner_avg_m": 88.5025,
+          "out_of_range_null": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DATA-05",
+      "area": "TERR-01",
+      "target": "非法网格数据校验与全空网格处理",
+      "method": "validateGrid(data 长度不匹配) / cleanGrid(全 null 网格)",
+      "expected": "validateGrid ok=false 含 data_length_mismatch；全空网格 cleanGrid ok=false 不崩溃",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "bad_errors": [
+            "data_length_mismatch:10!=1089"
+          ],
+          "empty_clean": "no_valid_values"
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DATA-06",
+      "area": "TERR-01",
+      "target": "不同数据分辨率重采样（33→17→9→5）",
+      "method": "resampleGrid factor=2/4/8：尺寸、格距、角点保持、起伏被平滑",
+      "expected": "尺寸 17/9/5，格距 60/120/240 m，四角高程不变，平均坡度与高程标准差随降采样下降（局部极值/起伏被平滑）",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "r2": [
+            17,
+            17,
+            60
+          ],
+          "r4": [
+            9,
+            9,
+            120
+          ],
+          "r8": [
+            5,
+            5,
+            240
+          ],
+          "mean_slope_deg": {
+            "fine": 20.676718700854355,
+            "coarse120m": 14.908272490577023
+          },
+          "std_m": {
+            "fine": 71.74793707613391,
+            "coarse120m": 68.33449356593614
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能证明重采样算法对真实 DEM 的保真度（未用第三方 GIS 交叉验证）"
+    },
+    {
+      "id": "DATA-07",
+      "area": "TERR-01",
+      "target": "垂直夸张仅改变显示高程（1×/1.5×/2×/3×）",
+      "method": "applyVerticalExaggeration 后比较 Z 范围与 XY/元数据",
+      "expected": "Z 线性放大、min/max×scale、display_only=true、原网格不变",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "relief_1x": 360.38000000000005,
+          "relief_2x": 720.7600000000001,
+          "relief_3x": 1081.14,
+          "display_only": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "垂直夸张不能用于坡度/面积/体积计算"
+    },
+    {
+      "id": "ANALYSIS-01",
+      "area": "TERR-01",
+      "target": "平坡/东升坡/北升坡的坡度与坡向",
+      "method": "Horn 3×3：z=100+x·tan10°、z=100+y·tan15°、z=100",
+      "expected": "10° 坡坡向 270°(西)；15° 坡坡向 180°(南)；平地 aspect=null",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "eastRising": {
+            "slope_deg": 9.99850072636691,
+            "aspect_deg": 270,
+            "dzdx": 0.17629999999999982,
+            "dzdy": 0
+          },
+          "northRising": {
+            "slope_deg": 15.000043170758047,
+            "aspect_deg": 180,
+            "dzdx": 0,
+            "dzdy": 0.26795000000000047
+          },
+          "flat": {
+            "slope_deg": 0,
+            "aspect_deg": null,
+            "dzdx": 0,
+            "dzdy": 0
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "Horn 差分在网格尺度上工作；不能证明与真实测绘坡度完全一致（分辨率/边界效应）"
+    },
+    {
+      "id": "ANALYSIS-02",
+      "area": "TERR-01",
+      "target": "粗糙度与地形统计指标",
+      "method": "roughnessGrid 平地=0、单峰 >0；教学网格坡度/坡度分级统计",
+      "expected": "平地 roughness=0；单峰 roughness>0；教学样例 mean_slope 在 5°–35°",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "flat_roughness": 0,
+          "peak_roughness": 12.03237037037037,
+          "teaching": {
+            "mean_slope_deg": 20.676718700854355,
+            "max_slope_deg": 62.65209792259788,
+            "steep_fraction": 0.35537190082644626,
+            "flat_fraction": 0.0707070707070707
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "ANALYSIS-03",
+      "area": "TERR-01",
+      "target": "等高线 marching squares 正确性（平面与圆锥）",
+      "method": "planar z=x 间距 10 m、等高距 20 m；圆锥网格等高线闭合段数",
+      "expected": "平面每条等高线端点 x=level（±1e-5），level 为 20 的倍数；圆锥每级段数 ≥4；非法 interval 抛错",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "plane_segments": 48,
+          "plane_levels": [
+            20,
+            40,
+            60
+          ],
+          "cone_segments_per_level": {
+            "0": 12,
+            "40": 52,
+            "80": 44,
+            "120": 28,
+            "160": 12
+          },
+          "invalid_interval_throws": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅验证栅格 marching squares 数学一致性；未做等高线注记/平滑/拓扑闭合追踪"
+    },
+    {
+      "id": "ANALYSIS-04",
+      "area": "TERR-01",
+      "target": "坡向 8 方位分类与山体阴影范围",
+      "method": "compassClass 与 hillshadeGrid 输出范围",
+      "expected": "N/NE/E/SE/S/SW/W/NW/ flat 分类正确；hillshade ∈ [0,1]",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "classes": [
+            "N",
+            "NE",
+            "E",
+            "SE",
+            "S",
+            "SW",
+            "W",
+            "NW",
+            "flat"
+          ],
+          "hillshade_min": 0.046778028923017745,
+          "hillshade_max": 0.9981016972545633
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DATA-08",
+      "area": "TERR-01",
+      "target": "教学数据落盘文件与重新生成一致（确定性）",
+      "method": "读取 data/teaching_terrain.json 与 generateTeachingGrid() 比较哈希/内容",
+      "expected": "文件存在、可解析、data 长度 1089、与生成器结果逐值一致",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "width": 33,
+          "height": 33,
+          "same_as_generator": true,
+          "provenance": "synthetic_teaching_sample"
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    }
+  ]
+}

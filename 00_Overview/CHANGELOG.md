@@ -17,6 +17,19 @@
 
 ---
 
+## 2026-12-17（Stage 26 · 地形基础与空间表达 / TERR-01～03 开发完成，等待独立审核）
+
+- 变更类型：新增 + 开发阶段记录（**开发完成 / 等待独立审核**；不修改 `main`、不覆盖 Stage 23～25 成果与资产；不正式归档、不自行宣布归档；不关闭任何 GAP）
+- 阶段范围：Stage 26（三门课程 TERR-01 地形坐标/高程/地形数据、TERR-02 地貌学基础与地貌分类、TERR-03 地形网格/拓扑/三维表达）；分支 `learning/terrain-foundation-01`；基线 `03b745f1b84bd53221c5451332bc27abe4ed5219`；实验目录 `experiments/TerrainFoundation01/`
+- 新增内容：唯一参数源 `config/terrain_params.js`（T26）；核心模块 `src/core/geo_reference.js`（WGS84/Web Mercator/UTM/局部 EN/单位）、`teaching_data.js`（33×33 合成教学高程，3 nodata + 1 个 9999 m 异常）、`elevation_grid.js`（校验/清洗/重采样/双线性/垂直夸张）、`terrain_analysis.js`（Horn 坡度坡向/粗糙度/marching squares 等高线/山体阴影/剖面）、`terrain_mesh.js`（规则网格/Bowyer–Watson TIN/LOD/2×2 分块/法线/validateMesh）、`landforms.js`（9 种确定性参数化教学地貌 + 特征规则）；通用扩展模块 `src/generic/gen_terrain_02.js`（GEN-TER-02，`.legacy` 透传 GEN-TER-01；原 GEN-TER-01 文件未修改）；数据 `data/teaching_terrain*.json`、`data/landforms_metrics.json`；资产 `assets/terrain_meshes.json`（约 1.24 MB）、`assets/TERRAIN01_stage26_library.blend`（16 对象/4 collection/12416 顶点/23168 三角形）；4 张 SVG（`drawings/TERR-01_contours.svg`、`TERR-01_slope_aspect.svg`、`TERR-02_landform_profiles.svg`、`TERR-03_lod_wireframes.svg`）；Three.js 场景 `src/scenes/terrain.html` + `terrain_scene.js`（`window.TERRAIN26`）；9 张截图在 `renders/views/`；知识文档 `knowledge/TERR-01～03_*.md`、课程导读 `lessons/TERR-01～03.md`、`TERRAIN_TOTAL_INDEX.md`、`GENERIC_MODULES_EXTENSION.md`、`README.md`、`CONVENTIONS.md`、`reports/STAGE26_REPORT.md`、`reports/STAGE26_TEST_REPORT.md`、`GAPS/STAGE26_GAPS.md`、`evidence/EVIDENCE_INDEX.md`；测试 `tests/test_terrain01/02/03.mjs`、`test_generic_regression.mjs`、`test_browser_qa.mjs`、`test_documents.mjs`、`run_all.mjs`；机器可读证据 `validation/*.json`、`logs/*.log`
+- 知识来源：通用地形/测绘/地貌/计算机图形学教材概念（DEM/DSM/DTM、WGS84/Web Mercator/UTM、Horn 1981 坡度算法、marching squares、Bowyer–Watson Delaunay）与仓库 Stage 25 通用模块现状；未引用未经核验的规范条文或真实 DEM 数据（GAP-189/190 OPEN）
+- 验证方式：TERR-01 18/18、TERR-02 9/9、TERR-03 11/11、GEN-TER 回归 9/9、Three.js 浏览器 QA 12/12（9 截图、0 页面异常）、文档与索引一致性 10/10；Blender 16/16 对象 ok + 重开验证；每条检查含 `cannot_prove` 边界说明；汇总 `validation/stage26_test_summary.json`
+- 真实性等级：**GEOMETRY_VALIDATED**（教学合成高程 + 参数化教学地貌；非真实 DEM/GIS/地质/工程模型；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
+- GAP 状态：新增 **GAP-182～190 全部 OPEN**；历史 GAP（含 GAP-163/177/181 等）全部保持 OPEN；未关闭、未重编号、未合并
+- 保护与后续：未修改 `main`；未覆盖 Stage 23～25 已审核/既有成果与资产（GEN-TER-01 原文件未修改）；用户原有未跟踪 `.miora` 文件未提交；不自行宣布正式归档；完成后等待独立审核
+
+---
+
 ## 2026-12-16（Stage 24 · BRDG-05～08 桥梁基础第二阶段开发完成 / 待独立审核）
 
 - 变更类型：新增 + 开发阶段记录（**Stage 24 开发完成 / 待独立审核**；不修改 `main`、Stage 23 已归档成果与受保护历史资产；不正式归档）

@@ -361,3 +361,15 @@
 
 
 | 2026-12-16 | V2.4 | **BRIDGE-FOUNDATION-02 Stage 24（BRDG-05～08）开发完成 / 待独立审核**（`learning/bridge-foundation-02`，基线 `5429362daebf063a882e64a8dc5763cfd698e835`，实验目录 `experiments/BridgeFoundation01/`）：四课 BRDG-05～08 + `knowledge/stage24/`（索引 + 6 专题）+ `STAGE24_REPORT.md`、`STAGE24_GAPS.md`；唯一参数源 `config/stage24_params.js` + 统一构件库 40 类；五场景 CS/CSH/SB/SUB/LIB（standard/wide，537 构件；standard hash `7dfc3804`/`a224820d`/`d9fa9381`/`18eaed87`/`a796dad9`，wide 均不同）；模型结构检查 480 总项 **PASS 260 / FAIL 0 / NOT_APPLICABLE 220**（allOk=true）；Node 58/58、负向 48/48（逐项真实触发目标 FAIL）、参数变体 29/29、哈希 8/8、SVG 17 文件/22 检查、Blender 5 collection/537 对象/16 检查（blend SHA256 `0c10a2b6139b9f205fb21f9dc6d4febad44779f044919ace3d828a51716a0649`）、浏览器 QA 52/52 + 16 截图、短验证预览 28.77 s / 1280×720 / 30 fps / H.264（截图蒙太奇，非施工/受力动画）；真实性等级保持 STRUCTURE_VALIDATED（未达 PHYSICS/ENGINEERING）；新增 GAP-166～173 全部 OPEN，历史 GAP-157～165、GAP-123～156 与 GAP-114 保持 OPEN；Stage 24 未正式归档，Stage 25（BRDG-09～14）待开展；`main` 与 Stage 23 受保护成果未修改，用户 `.miora` 文件未提交 | Stage 24 BRIDGE-FOUNDATION-02 |
+
+---
+
+## Stage 26 地形基础启动记录（2026-12-17，开发完成 / 等待独立审核）
+
+> 分支 `learning/terrain-foundation-01`，基线 `03b745f1b84bd53221c5451332bc27abe4ed5219`，实验目录 `experiments/TerrainFoundation01/`。为解除 GAP-163 阶段编号复用冲突，本轮将地形域首阶段重排为 **Stage 26（TERR-01～03：地形坐标/高程/数据、地貌学与参数化分类、地形网格/拓扑/LOD/分块）**；上文 §5 原“Stage 23～25”地形建议文字保留作历史记录，不再作为阶段编号使用，后续地形模块编号在独立审核后另行评估。
+
+- 状态：**开发完成，等待独立审核**（未正式归档）；真实性等级上限 **GEOMETRY_VALIDATED**（教学合成数据/参数化地貌；非真实 DEM/GIS/工程模型）。
+- 已完成：TERR-01 教学数据样例/坐标与单位转换/清洗/重采样/坡度坡向/等高线/垂直夸张；TERR-02 九种参数化地貌模型（山地/丘陵/平原/高原/盆地/河谷/峡谷/喀斯特峰林/冰川谷）与形态特征规则；TERR-03 规则网格/Bowyer–Watson TIN/LOD/2×2 分块/接缝检查/Blender 16 对象/Three.js 交互场景；GEN-TER-02 扩展（GEN-TER-01 原文件未改，回归 9/9）。
+- 验证：TERR-01 18/18、TERR-02 9/9、TERR-03 11/11、GEN-TER 回归 9/9、浏览器 QA 12/12 + 9 截图、文档检查 10/10；Blender 16/16 ok；详见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`。
+- 新增 GAP-182～190 全部 OPEN；历史 GAP-163/177/181 等保持 OPEN。
+- 后续建议：公开真实 DEM 接入对比实验、约束 TIN/法线平滑、GEN-TER/ROAD/WAT/CMP 跨模块集成回归，然后再推进地貌演化/侵蚀模板与地表材质。

@@ -1,0 +1,22 @@
+{
+  "name": "terrain-foundation-01-stage26",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stage 26 · 地形基础与空间表达（TERR-01～03）教学与验证工具集",
+  "branch": "learning/terrain-foundation-01",
+  "baseline_commit": "03b745f1b84bd53221c5451332bc27abe4ed5219",
+  "truthfulness_level": "GEOMETRY_VALIDATED",
+  "scripts": {
+    "generate:data": "node scripts/generate_teaching_data.mjs",
+    "generate:assets": "node scripts/export_terrain_assets.mjs",
+    "generate:drawings": "node scripts/generate_drawings.mjs",
+    "build:blender": "blender -b --factory-startup --python scripts/build_blender_asset.py",
+    "test:terr01": "node tests/test_terrain01.mjs",
+    "test:terr02": "node tests/test_terrain02.mjs",
+    "test:terr03": "node tests/test_terrain03.mjs",
+    "test:generic": "node tests/test_generic_regression.mjs",
+    "test:browser": "node tests/test_browser_qa.mjs",
+    "test:docs": "node tests/test_documents.mjs",
+    "test": "node tests/run_all.mjs"
+  }
+}

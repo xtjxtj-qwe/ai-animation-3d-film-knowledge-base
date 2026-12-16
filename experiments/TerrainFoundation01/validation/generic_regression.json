@@ -1,0 +1,249 @@
+{
+  "schema": "terrain-stage26-test-v1",
+  "test_suite": "GEN-TER generic regression (GEN-TER-01 / GEN-TER-02)",
+  "generated_at": "2026-12-16T16:33:52.424Z",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "ok": true,
+  "modules": [
+    "GEN-TER-01",
+    "GEN-TER-02"
+  ],
+  "gen_ter_01_sha256": "b1e378d3145a2157db2960bd3eeb266c7dd345b92092db7932c402873402097d",
+  "gen_ter_01_modified": false,
+  "checks": [
+    {
+      "id": "G1-01",
+      "area": "GEN-TER-01",
+      "target": "原模块文件未被本阶段修改",
+      "method": "比较原阶段文件 SHA256 与导出 API，记录文件摘要",
+      "expected": "原文件不被编辑（本阶段只新增扩展模块），6 个 API 完整",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "path": "experiments/BridgeFoundation01/src/core/stage25/generic/terrain.js",
+          "sha256": "b1e378d3145a2157db2960bd3eeb266c7dd345b92092db7932c402873402097d",
+          "exports": [
+            "createTerrain",
+            "validateTerrain",
+            "terrainHeightAt",
+            "terrainZRange",
+            "buildTerrain",
+            "fitStructuresToTerrain"
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "G1-02",
+      "area": "GEN-TER-01",
+      "target": "createTerrain 与 validateTerrain 正常/异常输入",
+      "method": "createTerrain(5 段连续剖面) → validateTerrain；另造 少于 3 段、剖面不连续、完全平坦 3 个反例",
+      "expected": "正常 ok=true；三类反例分别报 patches_too_few / profile_discontinuity / terrain_flat_no_relief",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "valid": {
+            "patches": 5,
+            "min_top_z_mm": 10000,
+            "max_top_z_mm": 50000
+          },
+          "few_errors": [
+            "terrain_patches_too_few"
+          ],
+          "disc_errors": [
+            "profile_discontinuity:2"
+          ],
+          "flat_errors": [
+            "terrain_flat_no_relief"
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "G1-03",
+      "area": "GEN-TER-01",
+      "target": "terrainHeightAt / terrainZRange 查询行为",
+      "method": "查询各分段内部与越界点；计算 Z 范围",
+      "expected": "x=50000→30000 mm；x=999999→null；Z 范围 [min top-thickness, max top]=[-10000, 50000]",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "h_50k": 30000,
+          "out_of_range": null,
+          "z_range_mm": {
+            "min": -10000,
+            "max": 50000
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "G1-04",
+      "area": "GEN-TER-01",
+      "target": "buildTerrain 与 fitStructuresToTerrain 融合规则",
+      "method": "mock Lib.box 记录输出；构造 foundation 嵌入/悬空、deck 悬空/穿地、越界结构",
+      "expected": "输出 5 个 terrain_patch；嵌入+悬空 deck 通过；悬空 foundation、穿地 deck、越界均报告 issue",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "ids": [
+            "PFX-TER-01",
+            "PFX-TER-02",
+            "PFX-TER-03",
+            "PFX-TER-04",
+            "PFX-TER-05"
+          ],
+          "fit_ok_relations": [
+            {
+              "id": "F1",
+              "kind": "foundation",
+              "ground_level_mm": 30000,
+              "z_bottom_mm": 20000,
+              "relation": "embedded_or_bearing_on_ground"
+            },
+            {
+              "id": "D1",
+              "kind": "deck",
+              "ground_level_mm": 30000,
+              "z_bottom_mm": 35000,
+              "relation": "above_terrain"
+            }
+          ],
+          "fit_bad_issues": [
+            {
+              "id": "F2",
+              "issue": "floating_above_terrain",
+              "z_bottom_mm": 35000,
+              "ground_mm": 30000
+            },
+            {
+              "id": "D2",
+              "issue": "deck_intersects_terrain",
+              "z_bottom_mm": 25000,
+              "ground_mm": 30000
+            },
+            {
+              "id": "X1",
+              "issue": "outside_terrain",
+              "x_mm": -5
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "G2-01",
+      "area": "GEN-TER-02",
+      "target": "能力审计与 GEN-TER-01 原样透传",
+      "method": "G2.audit() / G2.legacy === GEN-TER-01 导出",
+      "expected": "审计列出 reuse/extended/gap 状态；legacy API 与 GEN-TER-01 完全一致",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "audit_items": 8,
+          "statuses": [
+            "reuse",
+            "extended",
+            "extended_dependency",
+            "gap"
+          ],
+          "legacy_same_functions": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "G2-02",
+      "area": "GEN-TER-02",
+      "target": "剖面地形 → 高程栅格适配",
+      "method": "createGridFromProfile(prof, {rows:9, width:11})",
+      "expected": "grid 11×9、cell=20 m（x 范围 0..200000 mm）、全部 11 个节点 x 处数据=terrainHeightAt(x)/1000（±0.01 m）、crs=LOCAL_PROFILE、validateGrid=true",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "width": 11,
+          "height": 9,
+          "cell_size_m": 20,
+          "crs": "LOCAL_PROFILE",
+          "valid": true,
+          "max_diff_m": 0
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "G2-03",
+      "area": "GEN-TER-02",
+      "target": "高程栅格行 → GEN-TER-01 分段剖面（往返适配）",
+      "method": "profileTerrainFromGridRow(grid, 4) → validateTerrain / terrainHeightAt / 与栅格行值比较",
+      "expected": "生成 11 段连续剖面、校验 ok、内部中点高度=grid 值×1000 mm（误差 0）",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "valid": true,
+          "patches": 11,
+          "midpoint_diff_mm": 0,
+          "node_epsilon_diff_mm": 0
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "G2-04",
+      "area": "GEN-TER-02",
+      "target": "扩展网格能力（规则网格 + TIN + 分块 + 法线/索引校验）",
+      "method": "对剖面转换栅格调用 buildRegularMesh / buildTINMesh / buildTiles / validateMesh / tileSeamReport",
+      "expected": "规则网格 99 顶点 160 面有效、TIN 99 顶点 160 面有效、2×2 分块接缝 ok",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "regular": {
+            "v": 99,
+            "t": 160,
+            "valid": true
+          },
+          "tin": {
+            "v": 99,
+            "t": 160,
+            "valid": true
+          },
+          "tiles": 4,
+          "seam_ok": true,
+          "seam_max_pos_diff": 0
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "G2-05",
+      "area": "GEN-TER-02",
+      "target": "栅格→剖面→节点采样往返与边界采样混叠记录",
+      "method": "grid row 4 → profileTerrainFromGridRow → terrainHeightAt(节点左沿 i*cell) 与 grid 值比较；并记录原始阶跃剖面在半格中心处的采样偏差",
+      "expected": "grid→profile 节点重建误差 = 0；原始阶跃剖面在半格中心最大偏差记录为已知限制（不作为通过条件）",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "grid_to_profile_node_error_m": 0,
+          "original_step_profile_half_cell_sampling_error_m": 20,
+          "limitation": "createGridFromProfile 在网格节点采样分段常值剖面，阶跃边界落在节点处时半格中心存在 up to 一格高差的采样混叠"
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    }
+  ]
+}

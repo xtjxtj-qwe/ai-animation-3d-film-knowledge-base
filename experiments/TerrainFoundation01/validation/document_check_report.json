@@ -1,0 +1,306 @@
+{
+  "schema": "terrain-stage26-test-v1",
+  "test_suite": "Stage 26 documents & index consistency",
+  "generated_at": "2026-12-16T16:34:01.044Z",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "ok": true,
+  "checked_files": "experiments/TerrainFoundation01 required set + root 00_Overview indexes",
+  "checks": [
+    {
+      "id": "DOC-01",
+      "area": "文档",
+      "target": "Stage 26 必备交付文件存在",
+      "method": "按任务书“必须输出/交付”逐项检查文件路径",
+      "expected": "知识文档 3、课程导读 3、数据/脚本/资产/Blender/SVG/截图/测试/报告/GAP/索引齐备",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "checked": 66,
+          "missing": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DOC-02",
+      "area": "文档",
+      "target": "三篇知识文档包含学习目标/必学知识/实践/常见错误与真实性边界",
+      "method": "关键词与章节检查 knowledge/TERR-01～03",
+      "expected": "每篇包含“学习目标”“必须完成的实践”“常见错误”“不能证明”与 GEOMETRY_VALIDATED",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "doc": "knowledge/TERR-01_地形坐标高程与地形数据.md",
+            "chars": 8090,
+            "keys": {
+              "学习目标": true,
+              "必须完成的实践": true,
+              "常见错误": true,
+              "不能证明": true,
+              "GEOMETRY_VALIDATED": true
+            }
+          },
+          {
+            "doc": "knowledge/TERR-02_地貌分类与参数化模型.md",
+            "chars": 9958,
+            "keys": {
+              "学习目标": true,
+              "必须完成的实践": true,
+              "常见错误": true,
+              "不能证明": true,
+              "GEOMETRY_VALIDATED": true
+            }
+          },
+          {
+            "doc": "knowledge/TERR-03_地形网格拓扑与三维表达.md",
+            "chars": 8593,
+            "keys": {
+              "学习目标": true,
+              "必须完成的实践": true,
+              "常见错误": true,
+              "不能证明": true,
+              "GEOMETRY_VALIDATED": true
+            }
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DOC-03",
+      "area": "文档",
+      "target": "9 地貌分类与知识/课程/资产交叉引用",
+      "method": "检查 TERR-02 文档列出 9 个 id 且含 TERR-01/TERR-03/landforms.js；TERRAIN_TOTAL_INDEX 含三门课程与依赖",
+      "expected": "9/9 id 出现；交叉引用齐全",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "landform_ids_present": [
+            "mountain",
+            "hills",
+            "plain",
+            "plateau",
+            "basin",
+            "river_valley",
+            "canyon",
+            "karst_peak_forest",
+            "glacier_valley"
+          ],
+          "index_courses": [
+            "TERR-01",
+            "TERR-02",
+            "TERR-03"
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DOC-04",
+      "area": "文档",
+      "target": "示意图 SVG 结构完整且为非空教学示意",
+      "method": "解析 4 个 SVG 文件：包含 <svg、闭合标签、path/line/polyline/circle 等图元与说明文字",
+      "expected": "4/4 SVG 非空、含 <svg 与 </svg>、>3 KB、含至少 10 个图元",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "file": "drawings/TERR-01_contours.svg",
+            "bytes": 132925,
+            "has_svg": true,
+            "primitives": 1403
+          },
+          {
+            "file": "drawings/TERR-01_slope_aspect.svg",
+            "bytes": 98955,
+            "has_svg": true,
+            "primitives": 1185
+          },
+          {
+            "file": "drawings/TERR-02_landform_profiles.svg",
+            "bytes": 20526,
+            "has_svg": true,
+            "primitives": 103
+          },
+          {
+            "file": "drawings/TERR-03_lod_wireframes.svg",
+            "bytes": 198964,
+            "has_svg": true,
+            "primitives": 1351
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DOC-05",
+      "area": "文档",
+      "target": "阶段报告含任务书要求的交付字段",
+      "method": "检查 reports/STAGE26_REPORT.md 关键词：分支、基线 SHA、HEAD、三门课程、文件清单、通用模块、测试、Blender、Three.js、性能、失败案例/GAP、真实性、未完成、后续建议、独立审核",
+      "expected": "报告 >3000 字符且 17 个关键词齐全，并声明等待独立审核",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "chars": 9799,
+          "missing_keys": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明报告文本覆盖任务书字段与状态声明；不能证明报告数值与资产完全一致（由其余测试与人工审核独立核对）"
+    },
+    {
+      "id": "DOC-06",
+      "area": "文档",
+      "target": "GAP-182～190 全部在阶段 GAP 与根 GAPS 中记录为 OPEN，历史 GAP 未关闭",
+      "method": "检查 experiments GAPS/STAGE26_GAPS.md 与 00_Overview/GAPS.md",
+      "expected": "GAP-182..190 均存在且 OPEN；根 GAPS 中 GAP-163/177/181 仍 OPEN",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "local_ok": true,
+          "root_ok": true,
+          "history_open": true,
+          "gap_ids": [
+            "GAP-182",
+            "GAP-183",
+            "GAP-184",
+            "GAP-185",
+            "GAP-186",
+            "GAP-187",
+            "GAP-188",
+            "GAP-189",
+            "GAP-190"
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DOC-07",
+      "area": "文档",
+      "target": "根知识库索引 / 别名 / CHANGELOG / 路线图 / README 更新",
+      "method": "检查 00_Overview/INDEX.md、ALIASES.md、aliases.json、CHANGELOG.md、MULTI_DOMAIN_3D_LEARNING_ROADMAP.md、根 README.md 含 Stage 26 地形记录",
+      "expected": "INDEX 含 Stage 26 与“开发完成，等待独立审核”；别名/JSON/CHANGELOG/roadmap/README 含 TerrainFoundation01 或地形基础",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "index_stage26": true,
+          "aliases_md": true,
+          "aliases_json": true,
+          "changelog": true,
+          "roadmap": true,
+          "readme": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DOC-08",
+      "area": "文档",
+      "target": "真实性标签与测试边界字段完整（防夸大声明）",
+      "method": "检查 config T26、所有 validation 测试报告的每条检查含 cannot_prove，且 teaching_assumption=true、禁止等级未用于通过项",
+      "expected": "T26=GEOMETRY_VALIDATED；5 份测试报告全部 pass=true 且 each check 有非空 cannot_prove；资产 meta 无 PHYSICS/ENGINEERING 通过声明",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "t26_truthfulness": "GEOMETRY_VALIDATED",
+          "teaching_assumption": true,
+          "asset_meta_ok": true,
+          "reports": [
+            {
+              "report": "terrain01_tests.json",
+              "ok": true,
+              "total": 18,
+              "failed": 0,
+              "checks_without_cannot_prove": []
+            },
+            {
+              "report": "terrain02_tests.json",
+              "ok": true,
+              "total": 10,
+              "failed": 0,
+              "checks_without_cannot_prove": []
+            },
+            {
+              "report": "terrain03_tests.json",
+              "ok": true,
+              "total": 11,
+              "failed": 0,
+              "checks_without_cannot_prove": []
+            },
+            {
+              "report": "generic_regression.json",
+              "ok": true,
+              "total": 9,
+              "failed": 0,
+              "checks_without_cannot_prove": []
+            },
+            {
+              "report": "browser_qa_report.json",
+              "ok": true,
+              "total": 12,
+              "failed": 0,
+              "checks_without_cannot_prove": []
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DOC-09",
+      "area": "文档",
+      "target": "阶段状态为“开发完成，等待独立审核”，不自行宣布归档",
+      "method": "检查 README/TERRAIN_TOTAL_INDEX/STAGE26_REPORT/INDEX 状态表述",
+      "expected": "明确等待独立审核；未写“正式归档”为已完成状态（仅在否定/禁止语境出现）",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "file": "README.md",
+            "waiting_review": true,
+            "not_archived_phrase": true
+          },
+          {
+            "file": "TERRAIN_TOTAL_INDEX.md",
+            "waiting_review": true,
+            "not_archived_phrase": true
+          },
+          {
+            "file": "reports/STAGE26_REPORT.md",
+            "waiting_review": true,
+            "not_archived_phrase": true
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DOC-10",
+      "area": "文档",
+      "target": "通用模块评估覆盖任务要求的 7 项能力问题与 GEN-* 盘点",
+      "method": "检查 GENERIC_MODULES_EXTENSION.md 关键词",
+      "expected": "含 GEN-TER-01/02、GEN-ROAD-01/WAT-01/CMP-01/ASM-01/KIN-01、真实高程、坐标转换、网格质量、LOD、分块、单位/法线/接缝、向后兼容",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "keys_checked": 16,
+          "missing": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    }
+  ]
+}

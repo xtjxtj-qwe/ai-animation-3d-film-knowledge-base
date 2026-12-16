@@ -1,0 +1,20 @@
+// 生成 TERR-01 教学高程数据样例（synthetic_teaching_sample，非真实 DEM）。
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const EXP_DIR = path.resolve(__dirname, '..');
+require('../config/terrain_params.js');
+const { generateTeachingGrid } = require('../src/core/teaching_data.js');
+const G = require('../src/core/elevation_grid.js');
+const raw = generateTeachingGrid();
+const v = G.validateGrid(raw);
+if (!v.ok) throw new Error('teaching grid invalid: ' + v.errors.join(','));
+fs.mkdirSync(path.join(EXP_DIR, 'data'), { recursive: true });
+fs.writeFileSync(path.join(EXP_DIR, 'data', 'teaching_terrain.json'), JSON.stringify(raw, null, 2) + '\n');
+const clean = G.cleanGrid(raw);
+fs.writeFileSync(path.join(EXP_DIR, 'data', 'teaching_terrain_clean.json'), JSON.stringify(clean.grid, null, 2) + '\n');
+fs.writeFileSync(path.join(EXP_DIR, 'data', 'teaching_terrain_cleaning_report.json'), JSON.stringify({ raw_stats: G.stats(raw), cleaning: clean.summary, clean_stats: clean.stats }, null, 2) + '\n');
+console.log('teaching_terrain.json written:', raw.width + 'x' + raw.height, 'raw valid', G.stats(raw).valid_count, 'clean', G.stats(clean.grid).valid_count);

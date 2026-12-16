@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Stage 26 · 地形基础与空间表达（TERR-01～03）Three.js 展示</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1220; color: #dbe7f3; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; overflow: hidden; }
+  #app { position: relative; width: 100vw; height: 100vh; }
+  #scene-canvas { display: block; width: 100%; height: 100%; }
+  #panel { position: absolute; top: 12px; left: 12px; width: 344px; max-height: calc(100vh - 24px); overflow-y: auto; background: rgba(10, 18, 32, 0.88); border: 1px solid #2b4664; border-radius: 10px; padding: 10px 13px; box-sizing: border-box; font-size: 12px; line-height: 1.5; backdrop-filter: blur(6px); }
+  #panel h1 { font-size: 14px; margin: 0 0 4px; color: #8fd3ff; font-weight: 600; }
+  #panel .sub { color: #8fa9c4; margin-bottom: 6px; font-size: 11px; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 5px 0; flex-wrap: wrap; }
+  .row label { color: #a9c0d8; min-width: 62px; }
+  select, button { background: #14243a; color: #e6f0fa; border: 1px solid #365a80; border-radius: 5px; padding: 3px 6px; font-size: 12px; }
+  button { cursor: pointer; } button:hover { background: #1d3552; } button.active { background: #1f5c8f; border-color: #6bb9ff; }
+  input[type=range] { flex: 1; }
+  .sect { margin-top: 7px; border-top: 1px solid #22384f; padding-top: 5px; }
+  .sect-title { color: #8fa9c4; margin-bottom: 2px; font-size: 11.5px; }
+  #info { margin-top: 7px; border-top: 1px solid #22384f; padding-top: 5px; color: #b8cde0; white-space: pre-wrap; word-break: break-all; font-size: 11.5px; }
+  #disclaimer { margin-top: 7px; color: #e7c46a; font-size: 11px; border-top: 1px solid #22384f; padding-top: 5px; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #9fc7ea; font-size: 16px; background: #0b1220; z-index: 5; }
+  .hidden { display: none !important; }
+  .legend { display: flex; gap: 8px; flex-wrap: wrap; font-size: 10.5px; color: #9fb6cc; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene-canvas"></canvas>
+  <div id="panel">
+    <h1>Stage 26 · 地形基础与空间表达</h1>
+    <div class="sub">TERR-01 地形数据 · TERR-02 地貌分类 · TERR-03 地形网格与 LOD</div>
+    <div class="row"><label for="course-select">课程</label><select id="course-select">
+      <option value="TERR-01">TERR-01 教学地形数据</option>
+      <option value="TERR-02">TERR-02 地貌模型</option>
+      <option value="TERR-03">TERR-03 网格 / LOD / 分块</option>
+    </select></div>
+    <div class="row" id="landform-row"><label for="landform-select">地貌</label><select id="landform-select"></select></div>
+    <div class="row" id="resolution-row"><label for="resolution-select">分辨率</label><select id="resolution-select"></select></div>
+    <div class="row" id="exag-row"><label>Z 夸张</label><input id="exag-range" type="range" min="1" max="3" step="0.5" value="1"><span id="exag-val">1.0×</span></div>
+    <div class="row" id="meshmode-row"><label for="mesh-mode-select">网格类型</label><select id="mesh-mode-select">
+      <option value="regular">规则网格</option>
+      <option value="tin">Delaunay TIN</option>
+      <option value="lod">LOD 分级</option>
+      <option value="tiles">2×2 分块</option>
+    </select></div>
+    <div class="row" id="lod-row"><label for="lod-select">LOD 级别</label><select id="lod-select"><option value="0">LOD0 · 30 m · 1089v</option><option value="1">LOD1 · 60 m · 289v</option><option value="2">LOD2 · 120 m · 81v</option></select></div>
+    <div class="sect">
+      <div class="sect-title">显示方式</div>
+      <div class="row" id="display-modes">
+        <button data-display="elevation" class="active">高程设色</button>
+        <button data-display="wireframe">线框</button>
+        <button data-display="normals">法线</button>
+        <button data-display="slope">坡度</button>
+        <button data-display="aspect">坡向</button>
+      </div>
+      <div class="row"><label style="min-width:0"><input type="checkbox" id="contour-toggle"> 等高线叠加（50 m）</label></div>
+      <div class="row"><label style="min-width:0"><input type="checkbox" id="wire-overlay"> 线框叠加</label></div>
+    </div>
+    <div class="row" style="margin-top:6px"><label>视图</label><button data-view="iso" class="active">轴测</button><button data-view="top">俯视</button><button data-view="front">南立面</button><button data-view="side">东立面</button></div>
+    <div id="info">初始化中…</div>
+    <div class="legend"><span>低 → 高：绿 → 黄 → 棕 → 白灰</span></div>
+    <div id="disclaimer">真实性等级：GEOMETRY_VALIDATED（教学合成高程与参数化地貌模型；非真实测绘/DEM/地质模型；未做真实尺寸、工程或地理精度验证）。垂直夸张仅用于显示。</div>
+  </div>
+  <div id="loading">加载 Stage 26 地形 Three.js 场景…</div>
+</div>
+<script src="../../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+<script src="../../config/terrain_params.js"></script>
+<script src="../core/geo_reference.js"></script>
+<script src="../core/teaching_data.js"></script>
+<script src="../core/elevation_grid.js"></script>
+<script src="../core/terrain_analysis.js"></script>
+<script src="../core/terrain_mesh.js"></script>
+<script src="../core/landforms.js"></script>
+<script src="./terrain_scene.js"></script>
+</body>
+</html>

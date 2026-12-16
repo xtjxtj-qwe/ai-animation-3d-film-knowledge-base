@@ -1,6 +1,6 @@
 {
   "schema": "alias-index/v1.1",
-  "updated": "2026-12-12",
+  "updated": "2026-12-17",
   "note": "中文口语/术语 → 条目 ID 或资源路径。歧义词见 ambiguous。",
   "entries": [
     { "id": "AP-001", "aliases": ["动画原理", "时间间距", "Timing", "Spacing", "缓动", "速度曲线", "重力感", "重量感", "惯性", "挤压拉伸", "弹跳动画", "错帧", "过冲", "动作节奏"] },
@@ -32,7 +32,10 @@
     { "id": "VFX-003", "aliases": ["Shader", "GLSL", "Geometry Nodes", "程序化材质", "噪声", "节点图"] },
     { "id": "PP-001", "aliases": ["剪辑", "转场", "节奏", "声画同步", "handle", "剪辑点"] },
     { "id": "PP-002", "aliases": ["调色", "合成", "镜头匹配", "LUT", "post-processing", "示波器"] },
-    { "id": "PP-003", "aliases": ["音效", "拟音", "混音", "空间音频", "对白", "Web Audio", "响度"] }
+    { "id": "PP-003", "aliases": ["音效", "拟音", "混音", "空间音频", "对白", "Web Audio", "响度"] },
+    { "id": "TERR-01", "aliases": ["地形坐标", "高程数据", "经纬度", "投影", "DEM", "DSM", "DTM", "高程栅格", "等高线", "等高距", "坡度", "坡向", "起伏度", "垂直夸张", "重采样", "坐标转换", "地形数据清洗"] },
+    { "id": "TERR-02", "aliases": ["地貌学", "地貌分类", "内营力", "外营力", "风化", "侵蚀", "搬运", "沉积", "山地", "丘陵", "平原", "高原", "盆地", "河谷", "峡谷", "喀斯特", "峰林", "冰川谷", "U形谷", "V形谷", "地貌模型"] },
+    { "id": "TERR-03", "aliases": ["地形网格", "规则网格", "TIN", "Delaunay", "三角网", "顶点", "法线", "网格拓扑", "网格质量", "LOD", "地形分块", "接缝", "UV", "Blender地形", "Three.js地形"] }
   ],
   "resources": [
     { "aliases": ["状态", "可信度", "证据等级", "能不能信", "降级"], "path": "00_Overview/STATUS_SYSTEM.md" },
@@ -49,7 +52,9 @@
     { "aliases": ["链接检查", "失效链接"], "path": "00_Overview/link_checker.mjs" },
     { "aliases": ["审查报告", "V1.1 审查"], "path": "00_Overview/V1.1_REVIEW_REPORT.md" },
     { "aliases": ["验证报告", "自动化结果"], "path": "00_Overview/V1.1_VALIDATION_REPORT.md" },
-    { "aliases": ["成片", "预览视频"], "path": "artifacts/TC-001/preview.mp4" }
+    { "aliases": ["成片", "预览视频"], "path": "artifacts/TC-001/preview.mp4" },
+    { "aliases": ["Stage 26", "地形基础", "地形阶段", "地形领域总索引", "TerrainFoundation01", "terrain-foundation-01"], "path": "experiments/TerrainFoundation01/TERRAIN_TOTAL_INDEX.md" },
+    { "aliases": ["地形课程", "TERR-01", "TERR-02", "TERR-03", "地形知识文档"], "path": "experiments/TerrainFoundation01/README.md" }
   ],
   "ambiguous": [
     { "term": "镜头太僵硬", "primary": "AP-001", "secondary": ["CINE-001", "FC-001"] },

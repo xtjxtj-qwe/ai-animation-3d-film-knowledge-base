@@ -1,0 +1,571 @@
+{
+  "schema": "terrain-stage26-test-v1",
+  "test_suite": "TERR-02 landform classification & parametric models",
+  "generated_at": "2026-12-16T16:33:51.694Z",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "ok": true,
+  "course": "TERR-02",
+  "landforms": [
+    "mountain",
+    "hills",
+    "plain",
+    "plateau",
+    "basin",
+    "river_valley",
+    "canyon",
+    "karst_peak_forest",
+    "glacier_valley"
+  ],
+  "truthfulness_level": "GEOMETRY_VALIDATED",
+  "summary": {
+    "mountain": {
+      "ok": true,
+      "feature_rule": "relief>=400 m, mean_slope>=12°, steep_fraction>=0.15, peaks>=2",
+      "relief_m": 404.14000000000004,
+      "mean_slope_deg": 20.940920769831894
+    },
+    "hills": {
+      "ok": true,
+      "feature_rule": "60<=relief<=420 m, 2°<=mean_slope<=15°, steep_fraction<0.05",
+      "relief_m": 113.06,
+      "mean_slope_deg": 14.257809838029615
+    },
+    "plain": {
+      "ok": true,
+      "feature_rule": "relief<=60 m, mean_slope<=3°, flat_fraction>=0.8",
+      "relief_m": 14.75,
+      "mean_slope_deg": 0.8578947181740512
+    },
+    "plateau": {
+      "ok": true,
+      "feature_rule": "high_fraction>=0.25, steep_fraction>=0.05, edge-cen<-100 m",
+      "relief_m": 388.33000000000004,
+      "mean_slope_deg": 19.013579863774254
+    },
+    "basin": {
+      "ok": true,
+      "feature_rule": "center-mean<-60 m, edge-center>=150 m, relief>=300 m",
+      "relief_m": 483.08000000000004,
+      "mean_slope_deg": 26.841757501483524
+    },
+    "river_valley": {
+      "ok": true,
+      "feature_rule": "edge-center>=120 m, 0.15<=floor_frac<=0.75, relief>=200 m",
+      "relief_m": 355.99,
+      "mean_slope_deg": 31.61646262797544
+    },
+    "canyon": {
+      "ok": true,
+      "feature_rule": "floor_frac<=0.35, steep>=0.12, relief>=250 m, edge-mean minus min>=250 m",
+      "relief_m": 390,
+      "mean_slope_deg": 17.22746479201778
+    },
+    "karst_peak_forest": {
+      "ok": true,
+      "feature_rule": "peaks>=7, base_flat>=0.35, steep>=0.10, relief>=250 m, max_slope>=45°",
+      "relief_m": 498.28,
+      "mean_slope_deg": 12.609399481140795
+    },
+    "glacier_valley": {
+      "ok": true,
+      "feature_rule": "low_floor_flat>=0.20, floor_frac>=0.35, edge-center>=120 m, relief>=200 m",
+      "relief_m": 388.13,
+      "mean_slope_deg": 28.434277067408466
+    }
+  },
+  "checks": [
+    {
+      "id": "CLS-01",
+      "area": "TERR-02",
+      "target": "地貌分类体系定义完整（9 类，覆盖任务要求的 ≥8 类）",
+      "method": "读取 config.landforms 与 landforms.landformDefs()",
+      "expected": "数量=9，id 唯一，每类含 zh/en/mechanism/section/color/params 且非空",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "count": 9,
+          "ids": [
+            "mountain",
+            "hills",
+            "plain",
+            "plateau",
+            "basin",
+            "river_valley",
+            "canyon",
+            "karst_peak_forest",
+            "glacier_valley"
+          ],
+          "required_present": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能证明分类体系与现行地理学教材/国标逐条一致"
+    },
+    {
+      "id": "CLS-02",
+      "area": "TERR-02",
+      "target": "地貌类型与课程关联索引字段存在",
+      "method": "检查 config.landforms 的 section（剖面/结构说明）与 mechanism（形成机制）及 TERR-01/03 关联键",
+      "expected": "每类均有 section、mechanism，总索引/知识文档中建立关联（见文档检查测试）",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "section_mechanism_ok": true,
+          "related_index_doc_exists": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "MODEL-01",
+      "area": "TERR-02",
+      "target": "9 种地貌模型均为确定性参数函数且数据有效",
+      "method": "generateAll() 两次生成比较 data 哈希；validateGrid 检查 33×33、无 null、来源= synthetic_parametric_landform",
+      "expected": "9/9 网格有效、两次生成一致、truthfulness_level=GEOMETRY_VALIDATED、teaching_assumption=true",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "id": "mountain",
+            "same": true,
+            "valid": true,
+            "truth": "GEOMETRY_VALIDATED",
+            "source": "synthetic_parametric_landform"
+          },
+          {
+            "id": "hills",
+            "same": true,
+            "valid": true,
+            "truth": "GEOMETRY_VALIDATED",
+            "source": "synthetic_parametric_landform"
+          },
+          {
+            "id": "plain",
+            "same": true,
+            "valid": true,
+            "truth": "GEOMETRY_VALIDATED",
+            "source": "synthetic_parametric_landform"
+          },
+          {
+            "id": "plateau",
+            "same": true,
+            "valid": true,
+            "truth": "GEOMETRY_VALIDATED",
+            "source": "synthetic_parametric_landform"
+          },
+          {
+            "id": "basin",
+            "same": true,
+            "valid": true,
+            "truth": "GEOMETRY_VALIDATED",
+            "source": "synthetic_parametric_landform"
+          },
+          {
+            "id": "river_valley",
+            "same": true,
+            "valid": true,
+            "truth": "GEOMETRY_VALIDATED",
+            "source": "synthetic_parametric_landform"
+          },
+          {
+            "id": "canyon",
+            "same": true,
+            "valid": true,
+            "truth": "GEOMETRY_VALIDATED",
+            "source": "synthetic_parametric_landform"
+          },
+          {
+            "id": "karst_peak_forest",
+            "same": true,
+            "valid": true,
+            "truth": "GEOMETRY_VALIDATED",
+            "source": "synthetic_parametric_landform"
+          },
+          {
+            "id": "glacier_valley",
+            "same": true,
+            "valid": true,
+            "truth": "GEOMETRY_VALIDATED",
+            "source": "synthetic_parametric_landform"
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "不能证明与真实地貌数据吻合"
+    },
+    {
+      "id": "MODEL-02",
+      "area": "TERR-02",
+      "target": "形态特征规则 9/9 通过（非随机噪声山包）",
+      "method": "validateLandform(grid) 对每种地貌检查 FEATURE_RULES：高差、坡度、峰数、顶部/谷底宽比、高低占比等",
+      "expected": "9 种全部 feature_pass=true 且 ok=true",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "mountain": {
+            "ok": true,
+            "feature_pass": true,
+            "rule": "relief>=400 m, mean_slope>=12°, steep_fraction>=0.15, peaks>=2",
+            "failed": []
+          },
+          "hills": {
+            "ok": true,
+            "feature_pass": true,
+            "rule": "60<=relief<=420 m, 2°<=mean_slope<=15°, steep_fraction<0.05",
+            "failed": []
+          },
+          "plain": {
+            "ok": true,
+            "feature_pass": true,
+            "rule": "relief<=60 m, mean_slope<=3°, flat_fraction>=0.8",
+            "failed": []
+          },
+          "plateau": {
+            "ok": true,
+            "feature_pass": true,
+            "rule": "high_fraction>=0.25, steep_fraction>=0.05, edge-cen<-100 m",
+            "failed": []
+          },
+          "basin": {
+            "ok": true,
+            "feature_pass": true,
+            "rule": "center-mean<-60 m, edge-center>=150 m, relief>=300 m",
+            "failed": []
+          },
+          "river_valley": {
+            "ok": true,
+            "feature_pass": true,
+            "rule": "edge-center>=120 m, 0.15<=floor_frac<=0.75, relief>=200 m",
+            "failed": []
+          },
+          "canyon": {
+            "ok": true,
+            "feature_pass": true,
+            "rule": "floor_frac<=0.35, steep>=0.12, relief>=250 m, edge-mean minus min>=250 m",
+            "failed": []
+          },
+          "karst_peak_forest": {
+            "ok": true,
+            "feature_pass": true,
+            "rule": "peaks>=7, base_flat>=0.35, steep>=0.10, relief>=250 m, max_slope>=45°",
+            "failed": []
+          },
+          "glacier_valley": {
+            "ok": true,
+            "feature_pass": true,
+            "rule": "low_floor_flat>=0.20, floor_frac>=0.35, edge-center>=120 m, relief>=200 m",
+            "failed": []
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明教学参数函数输出满足预设形态侧写；不能证明真实地貌成因、演化、分类学完备性或测绘/地质工程精度"
+    },
+    {
+      "id": "MODEL-03",
+      "area": "TERR-02",
+      "target": "各类地貌关键形态差异可区分（跨类型对比）",
+      "method": "比较 metrics：relief、mean_slope、high_fraction、center_mean_minus_mean、center_row_floor_fraction、peak_count、base_flat_fraction、low_floor_flat_fraction",
+      "expected": "平原起伏<丘陵<山地；高原 high_fraction≥0.25；盆地中心低；峡谷谷底占比<河谷；冰川谷底宽平占比>峡谷；喀斯特峰数≥7 且基面平",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "cond": {
+            "relief_plain_lt_hills_lt_mountain": true,
+            "slope_plain_lt_hills_lt_mountain": true,
+            "plateau_high_flat": true,
+            "basin_center_low": true,
+            "canyon_narrower_floor_than_river": true,
+            "glacier_floor_wider_than_river": true,
+            "karst_many_peaks": true
+          },
+          "summary": {
+            "mountain": {
+              "relief_m": 404.1,
+              "mean_slope_deg": 20.94,
+              "peak_count": 3,
+              "center_row_floor_fraction": 0.515,
+              "base_flat_fraction": 0.058
+            },
+            "hills": {
+              "relief_m": 113.1,
+              "mean_slope_deg": 14.26,
+              "peak_count": 3,
+              "center_row_floor_fraction": 0.242,
+              "base_flat_fraction": 0.002
+            },
+            "plain": {
+              "relief_m": 14.8,
+              "mean_slope_deg": 0.86,
+              "peak_count": 0,
+              "center_row_floor_fraction": 0.273,
+              "base_flat_fraction": 0.133
+            },
+            "plateau": {
+              "relief_m": 388.3,
+              "mean_slope_deg": 19.01,
+              "peak_count": 5,
+              "center_row_floor_fraction": 0.303,
+              "base_flat_fraction": 0.472
+            },
+            "basin": {
+              "relief_m": 483.1,
+              "mean_slope_deg": 26.84,
+              "peak_count": 2,
+              "center_row_floor_fraction": 0.333,
+              "base_flat_fraction": 0.019
+            },
+            "river_valley": {
+              "relief_m": 356,
+              "mean_slope_deg": 31.62,
+              "peak_count": 2,
+              "center_row_floor_fraction": 0.303,
+              "base_flat_fraction": 0.036
+            },
+            "canyon": {
+              "relief_m": 390,
+              "mean_slope_deg": 17.23,
+              "peak_count": 22,
+              "center_row_floor_fraction": 0.061,
+              "base_flat_fraction": 0
+            },
+            "karst_peak_forest": {
+              "relief_m": 498.3,
+              "mean_slope_deg": 12.61,
+              "peak_count": 11,
+              "center_row_floor_fraction": 0.909,
+              "base_flat_fraction": 0.771
+            },
+            "glacier_valley": {
+              "relief_m": 388.1,
+              "mean_slope_deg": 28.43,
+              "peak_count": 12,
+              "center_row_floor_fraction": 0.394,
+              "base_flat_fraction": 0.142
+            }
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明教学参数函数输出满足预设形态侧写；不能证明真实地貌成因、演化、分类学完备性或测绘/地质工程精度"
+    },
+    {
+      "id": "MODEL-04",
+      "area": "TERR-02",
+      "target": "参数范围与异常输入检查",
+      "method": "generateLandform(def) 对非法 id 抛错；validateLandform 对未知 landform_id / 被篡改平坦网格判失败；params 字段数值均有限",
+      "expected": "params 全为有限非负数；非法 id 抛 unknown landform；未知 id 与被篡改平坦网格均返回 ok=false",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "params_finite_nonneg": true,
+          "unknown_landform_throws": true,
+          "unknown_id_validation": [
+            "unknown_landform"
+          ],
+          "flat_tamper_validation": [
+            "morphology_feature_failed:hills",
+            "flat_model"
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明参数域有限与非法输入会被拒绝；不能证明参数取值符合真实地貌测量范围或成因规律"
+    },
+    {
+      "id": "MODEL-05",
+      "area": "TERR-02",
+      "target": "地貌剖面数据（中心行/中心列）存在且可复现",
+      "method": "generateLandform→profile 读取：比较 assets 中的 profile_center_row / profile_center_col 与网格中心行/列",
+      "expected": "中心行 33 点、中心列 33 点，z_m 值等于网格对应行/列",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "row_len": 33,
+          "col_len": 33,
+          "matches_asset": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明资产剖面与网格中心行列一致；不能证明剖面符合真实地貌实测剖面或地质解释"
+    },
+    {
+      "id": "ASSET-01",
+      "area": "TERR-02",
+      "target": "地貌分类与模型资产一一对应（9 类 ↔ 9 个网格/网格资产）",
+      "method": "比较 config.landforms id、assets/terrain_meshes.json landforms[].id、data/landforms_metrics.json",
+      "expected": "id 集合完全一致、数量=9、无缺漏/多余；每个资产 mesh_validation.ok=true、feature_validation.ok=true",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "cfg_count": 9,
+          "asset_count": 9,
+          "metric_count": 9,
+          "per": [
+            {
+              "id": "mountain",
+              "grid_valid": true,
+              "mesh_valid": true,
+              "feature_ok": true,
+              "asset_zh_match": true
+            },
+            {
+              "id": "hills",
+              "grid_valid": true,
+              "mesh_valid": true,
+              "feature_ok": true,
+              "asset_zh_match": true
+            },
+            {
+              "id": "plain",
+              "grid_valid": true,
+              "mesh_valid": true,
+              "feature_ok": true,
+              "asset_zh_match": true
+            },
+            {
+              "id": "plateau",
+              "grid_valid": true,
+              "mesh_valid": true,
+              "feature_ok": true,
+              "asset_zh_match": true
+            },
+            {
+              "id": "basin",
+              "grid_valid": true,
+              "mesh_valid": true,
+              "feature_ok": true,
+              "asset_zh_match": true
+            },
+            {
+              "id": "river_valley",
+              "grid_valid": true,
+              "mesh_valid": true,
+              "feature_ok": true,
+              "asset_zh_match": true
+            },
+            {
+              "id": "canyon",
+              "grid_valid": true,
+              "mesh_valid": true,
+              "feature_ok": true,
+              "asset_zh_match": true
+            },
+            {
+              "id": "karst_peak_forest",
+              "grid_valid": true,
+              "mesh_valid": true,
+              "feature_ok": true,
+              "asset_zh_match": true
+            },
+            {
+              "id": "glacier_valley",
+              "grid_valid": true,
+              "mesh_valid": true,
+              "feature_ok": true,
+              "asset_zh_match": true
+            }
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "该对应只保证教学资产与配置一致；不证明资产为真实地貌"
+    },
+    {
+      "id": "ASSET-02",
+      "area": "TERR-02",
+      "target": "地貌网格资产几何有效性与规模",
+      "method": "读取 assets landforms[].mesh：validateMesh 风格检查 positions/normals/indices 长度与索引范围",
+      "expected": "33×33 网格共 1089 顶点、2048 三角形；位置/法线有限；索引 < 顶点数；无 NaN",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "id": "mountain",
+            "vertices": 1089,
+            "triangles": 2048,
+            "finite": true,
+            "inRange": true
+          },
+          {
+            "id": "hills",
+            "vertices": 1089,
+            "triangles": 2048,
+            "finite": true,
+            "inRange": true
+          },
+          {
+            "id": "plain",
+            "vertices": 1089,
+            "triangles": 2048,
+            "finite": true,
+            "inRange": true
+          },
+          {
+            "id": "plateau",
+            "vertices": 1089,
+            "triangles": 2048,
+            "finite": true,
+            "inRange": true
+          },
+          {
+            "id": "basin",
+            "vertices": 1089,
+            "triangles": 2048,
+            "finite": true,
+            "inRange": true
+          },
+          {
+            "id": "river_valley",
+            "vertices": 1089,
+            "triangles": 2048,
+            "finite": true,
+            "inRange": true
+          },
+          {
+            "id": "canyon",
+            "vertices": 1089,
+            "triangles": 2048,
+            "finite": true,
+            "inRange": true
+          },
+          {
+            "id": "karst_peak_forest",
+            "vertices": 1089,
+            "triangles": 2048,
+            "finite": true,
+            "inRange": true
+          },
+          {
+            "id": "glacier_valley",
+            "vertices": 1089,
+            "triangles": 2048,
+            "finite": true,
+            "inRange": true
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "ASSET-03",
+      "area": "TERR-02",
+      "target": "地貌模型与剖面可关联到 TERR-01/TERR-03 课程（知识文档存在性检查）",
+      "method": "检查 knowledge/lessons 文档中交叉引用 TERR-01/TERR-03 与网格生成模块",
+      "expected": "TERR-02 知识文档和课程导读存在且提到 TERR-01、TERR-03、landforms.js",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "knowledge_chars": 9958,
+          "lesson_chars": 3308
+        }
+      },
+      "pass": true,
+      "cannot_prove": "不能替代真实测绘/工程验证"
+    }
+  ]
+}
