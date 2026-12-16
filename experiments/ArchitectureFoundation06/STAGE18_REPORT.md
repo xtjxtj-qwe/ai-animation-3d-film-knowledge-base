@@ -5,7 +5,10 @@
 > 基线：`9ccf9913a5dfb7392163021ae8d7b98aa0426702`（远程 `learning/architecture-foundation-05` 归档后 HEAD）
 > ARCH-18-FIX-01 修正基线：`3edeec504cd90ae5420868fe6847c692cf353b6d`（本分支修正前 HEAD，已与远程核对 0/0）
 > 实验目录：`experiments/ArchitectureFoundation06/`
-> 阶段状态：**开发完成 / 待独立审核**（ARCH-18-FIX-01 已重新提交证据，等待独立复审；未宣称“正式通过 / 已归档”）
+> 阶段状态：**正式通过 / 已归档**（正式审核通过日期：2026-12-16；独立技术审核结论：正式通过）
+> 技术审核 HEAD（归档前分支 HEAD）：`ea393ed10b0dbe970797fbdfd03808f5c65f7442`
+> ARCH-18-FIX-01 修正提交：`64e9277d478a1a0cd9969d5d9283e571d2a59802`；ARCH-18-FIX-02 修正提交：`5312c5660e99a9365a25e7458a92286ac9a7736a`；ARCH-18-FIX-02-CLOSEOUT 提交：`ea393ed10b0dbe970797fbdfd03808f5c65f7442`
+> 本次归档提交：`__ARCHIVE_COMMIT_SHA__`（状态正式变更提交）；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准
 > 真实性等级：**STRUCTURE_VALIDATED**（同时满足 GEOMETRY_VALIDATED）
 > 统一契约：`CONVENTIONS.md`；唯一参数源：`config/basement.js`
 > 权威运行记录：`logs/*.log`；结果 JSON：`validation/*.json`
@@ -34,7 +37,7 @@
 | 程序化建模方法 | `knowledge/KNOWLEDGE_PROCEDURAL_BASEMENT_MODELING.md` | 参数源/生成器/状态机/渲染链 |
 | 真实性与常见错误清单 | `knowledge/KNOWLEDGE_VALIDATION_AND_COMMON_ERRORS.md` | 等级口径、错误模式、三分类验证、GAP |
 | 新 GAP 独立编号 | `00_Overview/GAPS.md` GAP-130～148 | 全部 OPEN；GAP-123～129 未动 |
-| 总览同步但不提前归档 | `00_Overview/{INDEX,ROADMAP,CHANGELOG}.md` | ARCH-18 = 开发完成 / 待独立审核；ARCH-19 未开始 |
+| 总览同步但不提前归档 | `00_Overview/{INDEX,ROADMAP,CHANGELOG}.md` | 归档前历史状态：ARCH-18 = 开发完成 / 待独立审核；ARCH-19 未开始（正式归档结论见 §16） |
 
 ## 3. 参数源与场景
 
@@ -161,7 +164,7 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 - [x] 模型 10 场景 58 项三分类检查 PASS 432/432、FAIL 0、NA 158；Node 67/67；负向 20/20；进度 7/7；哈希 8/8；文档 8/8；浏览器 33/33；截图 20/20；Blender 87/87；视频 5/5；最终审计 **36/36**（FIX-02 后新增 AUD-16）
 - [x] 8 张 SVG 构造图、BLEND/GLB 资产、12 s 教学短片（360 帧、无冻结段、视频 SHA256 已记录）、360 张固定相机底片与逐帧构件状态证据
 - [x] 真实性等级 `STRUCTURE_VALIDATED`，未越级；GAP-130～148 全部 OPEN，GAP-123～129 未动
-- [x] `INDEX.md` §42、`ROADMAP.md` V1.8/Stage 21/`CHANGELOG.md` 同步；状态为“开发完成 / 待独立审核”，未宣称通过/归档
+- [x] `INDEX.md` §42、`ROADMAP.md` V1.8/Stage 21/`CHANGELOG.md` 同步；归档前历史状态为“开发完成 / 待独立审核”，当时未宣称通过/归档（正式归档结论见 §16）
 - [x] 未修改 main、ARCH-01～17、ARCH-17 资产与证据；未启动 ARCH-19；未提交用户 `.miora` 文件
 - [x] 完整基线 SHA、修正提交 SHA、测试结果与视频 SHA256 记录（§11、§13）；全部日志与 JSON 入库
 
@@ -346,5 +349,38 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 ### 15.3 边界与状态
 
 - 本轮仅修改 `tests/final_audit.mjs` 的日志追加方式、收尾记录文档与对应 `logs/*` / `validation/*` 执行证据；**未修改**模型几何/参数/施工状态机（`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js` 零改动），**未修改**视频与渲染素材，未降低测试标准，未删除历史日志，未改 `main`，未修改 ARCH-01～17，未启动 ARCH-19，未创建新分支或新实验目录。
-- 阶段状态保持 **开发完成 / 待独立审核**，真实性等级保持 `STRUCTURE_VALIDATED`；本记录不代表正式审核结论，不提前宣告归档状态，独立审核确认后另行处理正式归档。
+- 归档前历史状态：阶段状态曾保持 **开发完成 / 待独立审核**，真实性等级保持 `STRUCTURE_VALIDATED`；本记录不代表正式审核结论，不提前宣告归档状态，独立审核确认后另行处理正式归档（正式归档结论见 §16）。
 - 提交位于原分支 `learning/architecture-foundation-06`，以 `git rev-parse HEAD` 为准。
+
+## 16. ARCH-18-ARCHIVE-01 正式归档记录
+
+### 16.1 审核结论与提交链
+
+- **审核结论**：ARCH-18 已完成独立技术审核，**正式通过**；阶段状态由归档前“开发完成 / 待独立审核”更新为 **正式通过 / 已归档**。
+- **正式审核通过日期**：**2026-12-16**。
+- **技术审核基线 HEAD（归档前分支 HEAD）**：`ea393ed10b0dbe970797fbdfd03808f5c65f7442`。
+- **提交链**：
+  - 原始 ARCH-18 实现提交：`84587a94f5aca91b3c93864004c58ea1549caeff`
+  - ARCH-18-FIX-01 修正提交：`64e9277d478a1a0cd9969d5d9283e571d2a59802`
+  - ARCH-18-FIX-02 修正提交：`5312c5660e99a9365a25e7458a92286ac9a7736a`
+  - ARCH-18-FIX-02-CLOSEOUT 提交（= 技术审核基线 HEAD）：`ea393ed10b0dbe970797fbdfd03808f5c65f7442`
+  - **本次正式归档提交**：`__ARCHIVE_COMMIT_SHA__`（仅同步归档文档、课程状态与提交证据；不修改模型源码、参数、几何、资产、视频、测试标准、测试结果和历史日志）
+  - **后续 SHA 回填提交**：将本次归档提交 SHA 回填至本报告与总览文档，随后单独提交；该回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不在归档提交内预写自引用 SHA。
+- **分支与目录**：沿用 `learning/architecture-foundation-06`，实验目录 `experiments/ArchitectureFoundation06/`；未新建分支或项目目录，未修改 `main`，未修改 ARCH-01～17。
+
+### 16.2 最终测试指标与视频证据（沿用归档前权威结果，本轮未重跑技术测试、未重渲视频）
+
+- 模型三分类检查（10 场景）：**PASS 432/432、FAIL 0、NOT_APPLICABLE 158**。
+- Node 测试：**67/67**；负向测试：**20/20**；进度采样 PG-01～07：**7/7**；哈希测试：**8/8**；浏览器 QA：**33/33**（页面错误 0）；场景截图：**20/20**；Blender 几何检查：**87/87**。
+- 逐帧图版：**360/360**（`component_state_changes=359`、`camera_motion_used=false`）；视频检查：**5/5**（freezedetect hits=0）。
+- 渲染清单：`allOk=true`；最终一致性审计：**36/36**（`validation/final_audit.json`、`logs/final_run_ARCH18.log`、`logs/final_audit.log` 最新块均为 36/36）。
+- 教学短片：`renders/ARCH18_basement_lesson.mp4`，H.264 / yuvj420p / 1280×720 / 30 fps / 360 帧 / 12.000 s / 1,877,162 B / SHA256 `cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1`（与视频报告、渲染清单一致，未重渲）。
+- 文档一致性检查（归档同步后真实执行 `node tests/check_document_consistency.mjs`）：**8/8 PASS**，结果见 `validation/document_consistency_report.json`，历史与最新汇总见 `logs/document_consistency.log`。
+
+### 16.3 真实性、GAP 与归档保护
+
+- **真实性等级**：继续保持 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），不提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。
+- **GAP 状态**：**GAP-123～148 全部保持 OPEN**（GAP-123～129 与 GAP-130～148 均未关闭、未改写、未重编号）；GAP-114 保持 OPEN。归档不关闭任何 GAP。
+- **ARCH-19**：楼盖体系与楼板类型仍为独立“未开始”必修课程，完整定义保留，未合并、未删减、未提前创建实现目录或开发内容。
+- **未修改**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 历史成果零变更；ARCH-18 的 `config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js`、`src/scenes/scene.js`、`src/ui/panel.js`、`src/remotion/*`、`assets/*`、`drawings/*`、`renders/*`、既有测试结果 JSON 与历史日志均未修改；三个未跟踪 `.miora` 文件未提交。
+- **检查脚本同步说明**：因阶段状态正式由“开发完成 / 待独立审核”变更为“正式通过 / 已归档”，`tests/check_document_consistency.mjs` 的 DC04/DC06 必须同步更新状态口径，否则会继续要求归档前状态而必然失败。更新仅调整文档状态断言（要求总览、报告、README 等当前状态一致为“正式通过 / 已归档”，并保留归档前历史说明的合法性），同时保持并强化原有课程、知识、GAP、ARCH-01～17 保护与真实性等级检查；未降低任何检查标准，未修改 `tests/final_audit.mjs` 及其技术判定标准。归档后真实执行结果仍为 **8/8 PASS**。
