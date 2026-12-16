@@ -33,7 +33,7 @@
     waterstop_plate: 0xe74c3c, waterstop_band: 0xd63c6f,
     sleeve: 0xe67e22, pipe: 0xd35400,
     joint_post_pour: 0xc0392b, joint_construction: 0xe08e2d,
-    soil_layer: 0x9c8b6e, soil_excavation: 0x7a6a52,
+    soil_layer: 0x9c8b6e, soil_excavation: 0x2e6e8e,
     groundwater: 0x3aa6e8,
     backfill: 0x8a6b4a, top_soil: 0x6f8f5a, restored_ground: 0x9aa87a
   };
@@ -43,6 +43,7 @@
   var state = {
     scenario: 'FULL',
     stage: 'S00',
+    progress: 0.02,
     view: 'overview',
     layers: { structure: true, waterproof: true, node: true, soil: true, water: true, backfill: true, superstructure: true },
     showEdges: true
@@ -241,9 +242,9 @@
   function applyState() {
     if (!model) return;
     var res = null;
-    try { res = SIM.stateAt(state.stage, state.scenario); }
+    try { res = SIM.stateAtProgress(state.stage, state.progress, state.scenario); }
     catch (e1) {
-      try { res = SIM.stateAt(state.stage); } catch (e2) { res = null; }
+      try { res = SIM.stateAt(state.stage, state.scenario); } catch (e2) { res = null; }
     }
     currentState = res || { stage: state.stage, states: null, summary: null };
     var states = normalizeStates(res);
@@ -255,8 +256,7 @@
       if (!rec) continue;
       var st = getStateFor(states, comp.id) || {};
       var vis = st.visible !== false;
-      // 坑外土层作为半透明上下文始终保留（坑内移除由剖切表达），由“土层”图层开关统一控制
-      if (rec.group === 'soil') vis = true;
+      // 坑外土层由状态机保持可见，坑内可开挖土层按进度退场；此处不再强制整组常显。
       if (!state.layers[rec.group]) vis = false;
       rec.mesh.visible = vis;
       if (rec.edge) rec.edge.visible = vis && state.showEdges;
@@ -316,7 +316,7 @@
     hud.innerHTML =
       '<div class="hud-title">ARCH-18 · 地下结构、防水与回填</div>' +
       '<div class="hud-row">场景 <b>' + esc(state.scenario) + '</b> · ' + esc(label) + '</div>' +
-      '<div class="hud-row">阶段 <b>' + esc(state.stage) + '</b> · ' + esc(stageLabel()) + ' · 可见构件 ' + visible + '/' + total + '</div>' +
+      '<div class="hud-row">阶段 <b>' + esc(state.stage) + '</b> · ' + esc(stageLabel()) + ' · 进度 ' + Number(state.progress).toFixed(2) + ' · 可见构件 ' + visible + '/' + total + '</div>' +
       '<div class="hud-row">几何 hash <b>' + esc(model.hash) + '</b> · 全量 hash <b>' + esc(model.hashFull) + '</b></div>' +
       '<div class="hud-row">真实性等级 <b style="color:#9fe0b0">' + esc(grading) + '</b> · 教学假设构件 ' + teachCount + '</div>' +
       '<div class="hud-row hud-warn">教学假设提示：' + esc(assumptionsText()) + '</div>';
@@ -412,11 +412,18 @@
     return getInfo();
   }
 
-  function setStage(s) {
+  function setStage(s, progress) {
     if (typeof s === 'number') s = 'S' + String(s).padStart(2, '0');
     s = String(s || 'S00').toUpperCase();
     if (STAGES.indexOf(s) < 0) s = 'S00';
     state.stage = s;
+    state.progress = progress == null ? (SIM.LEGACY_PROGRESS || 0.02) : clamp(num(progress, 0), 0, 1);
+    applyState();
+    return getInfo();
+  }
+
+  function setProgress(v) {
+    state.progress = clamp(num(v, 0), 0, 1);
     applyState();
     return getInfo();
   }
@@ -477,7 +484,7 @@
     var s = currentState && currentState.summary ? currentState.summary : {};
     return {
       ready: ready, bootError: bootError,
-      scenario: state.scenario, stage: state.stage, stageLabel: stageLabel(), view: state.view,
+      scenario: state.scenario, stage: state.stage, progress: state.progress, stageLabel: stageLabel(), view: state.view,
       label: model ? (model.scenarioLabel || state.scenario) : '',
       hash: model ? model.hash : null, hashFull: model ? model.hashFull : null,
       components: model && model.components ? model.components.length : 0,
@@ -526,15 +533,37 @@
       radius: cam.radius, theta: cam.theta, phi: cam.phi, view: state.view
     };
   }
+  function probeComponent(id) {
+    var rec = meshMap.get(String(id));
+    if (!rec) return null;
+    var st = currentState ? normalizeStates(currentState) : null;
+    var stateRec = getStateFor(st, String(id)) || {};
+    return {
+      id: String(id), visible: rec.mesh.visible,
+      scaleY: rec.mesh.scale.y,
+      position: rec.mesh.position.toArray(),
+      opacity: rec.mesh.material ? rec.mesh.material.opacity : null,
+      stateVisible: stateRec.visible === true,
+      progress: stateRec.progress == null ? null : stateRec.progress
+    };
+  }
+  function probeComponents(ids) {
+    var list = Array.isArray(ids) ? ids : [ids];
+    var out = {};
+    for (var i = 0; i < list.length; i++) out[list[i]] = probeComponent(list[i]);
+    return out;
+  }
 
   var ARCH18 = {
     ready: false,
     get model() { return model; },
     get state() { return currentState; },
     get camera() { return camera; },
-    setScenario: setScenario, setStage: setStage, setLayer: setLayer, setCut: setCut,
+    setScenario: setScenario, setStage: setStage, setProgress: setProgress,
+    setLayer: setLayer, setCut: setCut,
     setCamera: applyView, setView: applyView, setOption: setOption, setCinema: setCinema,
     getCut: getCut, getInfo: getInfo, getScene: getScene, probe: probe, probeCamera: probeCamera,
+    probeComponent: probeComponent, probeComponents: probeComponents,
     W: W, getModel: function () { return model; }, getState: function () { return currentState; }
   };
   window.ARCH18 = ARCH18;
@@ -570,7 +599,7 @@
       return;
     }
     if (!M || !M.build) bootError = 'model18 missing';
-    if (!SIM || !SIM.stateAt) bootError = (bootError ? bootError + ' | ' : '') + 'simulation18 missing';
+    if (!SIM || !SIM.stateAtProgress || !SIM.stateAt) bootError = (bootError ? bootError + ' | ' : '') + 'simulation18 missing';
     try {
       setScenario('FULL');
       setStage('S00');

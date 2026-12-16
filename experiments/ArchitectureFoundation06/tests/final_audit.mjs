@@ -93,7 +93,8 @@ check('AUD-10', '文档一致性检查存在且全部通过',
 /* 7. 日志 */
 const requiredLogs = [
   'model_checks.log', 'negative_tests.log', 'hash_tests.log', 'node_tests.log',
-  'browser_qa.log', 'capture_scene.log', 'video_check.log', 'document_consistency.log'
+  'browser_qa.log', 'capture_scene.log', 'video_check.log', 'document_consistency.log',
+  'progress_tests.log'
 ];
 const missingLogs = requiredLogs.filter(f => !fs.existsSync(path.join(EXP, 'logs', f)));
 check('AUD-11', '各验证脚本真实执行日志全部存在', missingLogs.length === 0,
@@ -105,6 +106,29 @@ const statusOk = P.meta.status === '开发完成 / 待独立审核' &&
   P.meta.grading_ceiling === 'STRUCTURE_VALIDATED' && P.meta.schema === 'arch18-full-v1';
 check('AUD-12', '阶段状态为“开发完成 / 待独立审核”且真实性未越级', statusOk,
   `status=${P.meta.status} grading=${P.meta.grading_ceiling} schema=${P.meta.schema}`);
+
+/* 9. ARCH-18-FIX-01：阶段内进度测试与真实构件逐帧证据 */
+const progressPath = path.join(EXP, 'validation', 'progress_state_tests.json');
+const progress = fs.existsSync(progressPath) ? read('validation/progress_state_tests.json') : null;
+check('AUD-13', '阶段内进度采样测试全部通过',
+  !!progress && progress.summary.ok === true && progress.summary.passed === progress.summary.total,
+  progress ? `${progress.summary.passed}/${progress.summary.total}` : 'missing progress_state_tests.json');
+const evidencePath = path.join(EXP, 'validation', 'component_progress_evidence.json');
+const evidence = fs.existsSync(evidencePath) ? read('validation/component_progress_evidence.json') : null;
+check('AUD-14', '逐帧证据由构件状态驱动、无相机动画伪装且覆盖 360 帧',
+  !!evidence && evidence.frames === 360 && evidence.camera_motion_used === false &&
+  evidence.component_state_changes >= 358,
+  evidence ? `frames=${evidence.frames} camera_motion_used=${evidence.camera_motion_used} changes=${evidence.component_state_changes}` : 'missing component_progress_evidence.json');
+const classOk = model.classification && model.classification.failed === 0 &&
+  model.classification.not_applicable > 0 &&
+  Object.values(model.scenario_matrix || {}).every(x =>
+    typeof x.applicable === 'number' && typeof x.passed === 'number' &&
+    typeof x.not_applicable === 'number' && typeof x.failed === 'number' &&
+    x.passed === x.applicable && x.failed === 0);
+check('AUD-15', '三分类检查按场景报告 PASS/FAIL/NOT_APPLICABLE，且不适用项不计入通过',
+  classOk, model.classification
+    ? `PASS=${model.classification.passed} FAIL=${model.classification.failed} NA=${model.classification.not_applicable}`
+    : 'missing classification');
 
 const ok = results.every(r => r.ok);
 const out = {

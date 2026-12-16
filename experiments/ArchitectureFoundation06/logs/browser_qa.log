@@ -1,2 +1,35 @@
-[2026-12-16T03:45:45.104Z] 27/30 hashMatch=10/10
-[2026-12-16T03:46:31.821Z] 30/30 hashMatch=10/10
+PASS B01 场景加载完成且无初始化错误 :: {"init":null,"boot":null,"panel":null}
+PASS B02 WebGL 渲染器可用、Three.js 已加载、画布为 1280×720 :: three=r160 canvas={"width":1280,"height":720} grading=STRUCTURE_VALIDATED
+PASS B03-FULL 场景 FULL：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=9a7fac63/9a7fac63 full=849b267e/849b267e comps=102/102 rels=43/43 mesh=102
+PASS B04-FULL 场景 FULL：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.354 glError=0 visible=91/102
+PASS B03-SECTION 场景 SECTION：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=46131133/46131133 full=f25e7b3e/f25e7b3e comps=102/102 rels=43/43 mesh=102
+PASS B04-SECTION 场景 SECTION：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.251 glError=0 visible=91/102
+PASS B03-WP_A 场景 WP_A：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=e5988c89/e5988c89 full=31fd51e8/31fd51e8 comps=102/102 rels=43/43 mesh=102
+PASS B04-WP_A 场景 WP_A：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.182 glError=0 visible=91/102
+PASS B03-WP_B 场景 WP_B：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=dbce36c8/dbce36c8 full=0f0a46c5/0f0a46c5 comps=110/110 rels=47/47 mesh=110
+PASS B04-WP_B 场景 WP_B：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.182 glError=0 visible=99/110
+PASS B03-NODE_WALL_SLAB 场景 NODE_WALL_SLAB：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=26b0d030/26b0d030 full=c535cb8c/c535cb8c comps=6/6 rels=4/4 mesh=6
+PASS B04-NODE_WALL_SLAB 场景 NODE_WALL_SLAB：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.248 glError=0 visible=6/6
+PASS B03-NODE_JOINT 场景 NODE_JOINT：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=728985af/728985af full=edfef264/edfef264 comps=4/4 rels=1/1 mesh=4
+PASS B04-NODE_JOINT 场景 NODE_JOINT：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.125 glError=0 visible=4/4
+PASS B03-NODE_PIPE 场景 NODE_PIPE：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=5c83d124/5c83d124 full=70ca4077/70ca4077 comps=9/9 rels=8/8 mesh=9
+PASS B04-NODE_PIPE 场景 NODE_PIPE：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.130 glError=0 visible=9/9
+PASS B03-BACKFILL_BEFORE 场景 BACKFILL_BEFORE：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=7db1648b/7db1648b full=0eaf33c8/0eaf33c8 comps=80/80 rels=37/37 mesh=80
+PASS B04-BACKFILL_BEFORE 场景 BACKFILL_BEFORE：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.297 glError=0 visible=70/80
+PASS B03-BACKFILL_DURING 场景 BACKFILL_DURING：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=73b7b799/73b7b799 full=ce132eb5/ce132eb5 comps=92/92 rels=40/40 mesh=92
+PASS B04-BACKFILL_DURING 场景 BACKFILL_DURING：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.297 glError=0 visible=82/92
+PASS B03-BACKFILL_AFTER 场景 BACKFILL_AFTER：浏览器哈希/构件数/关系数与 Node 模型一致 :: hash=bac4ecb1/bac4ecb1 full=6973c444/6973c444 comps=102/102 rels=43/43 mesh=102
+PASS B04-BACKFILL_AFTER 场景 BACKFILL_AFTER：WebGL 画面非空、无 GL 错误且可见构件 > 0 :: nonBg=0.297 glError=0 visible=91/102
+PASS B05 S00~S09 驱动真实对象变化（visible / scaleY 逐阶段出现与生长） :: S00 cushion=false S02 cushion.y=0.02 S04 slab.y=0.02 S05 wall.y=0.02 S06 roof.y=0.02 S08 bf.y=0.1 S09 top=true
+PASS B06 阶段互斥：回填不早于 S08、顶板不早于 S06、覆土仅在 S09 :: bf@S04=false bf@S07=false bf@S08=true roof@S05=false roof@S06=true top@S08=false top@S09=true
+PASS B07 分层显隐：逐层关闭防水/回填/结构/土层均真实减少可见构件并可恢复 :: base=91 afterOff={"waterproof":73,"backfill":70,"structure":67,"soil":68}
+PASS B08 剖切：setCut 真实改变裁剪平面与画面（非仅相机移动） :: cut={"x":0,"y":null} nonBg 0.354→0.182
+PASS B09 相机预设：6 种视角产生至少 5 组不同的相机位置/目标 :: unique=6/6 overview.pos=24.1,71.6,33.8 pipe_node.pos=-10.6,7.0,15.4
+PASS B10 节点场景切换：穿墙套管与后浇带节点构件真实存在 :: pipe=9 joint=4
+PASS B11 浏览器内重复生成确定性（切走再切回哈希一致） :: h1=9a7fac63 h2=9a7fac63
+PASS B12 浏览器运行期间无未捕获 JS / WebGL 错误 :: no page errors; hash match=10/10
+PASS B13 固定相机下 S04 底板构件随 progress 真实生长（非相机/字幕证据） :: camera=[20.782698150541062,60.84343004911075,21.008294951159495]→[20.782698150541062,60.84343004911075,21.008294951159495] slab scale=1→0.5→1 y=-5.832→-5.621
+PASS B14 固定相机下 S00 坑内土体退场与基坑空间形成 :: pit=true→false void=false→true mid=0.5
+PASS B15 穿墙节点含大面防水与四个管根收头构件 :: components=9 missing=none
+SUMMARY browser QA 33/33
+] 33/33 hashMatch=10/10

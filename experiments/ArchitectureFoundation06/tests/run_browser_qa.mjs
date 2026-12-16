@@ -142,6 +142,53 @@ try {
   add('B12', '浏览器运行期间无未捕获 JS / WebGL 错误',
     pageErrors.length === 0 && Object.values(hashCompare).every(x => x.match),
     pageErrors.length ? pageErrors.slice(0, 3).join(' | ') : `no page errors; hash match=${Object.values(hashCompare).filter(x => x.match).length}/10`);
+
+  // ARCH-18-FIX-01: 固定相机下的真实构件进度证据（相机不作为动画证据）。
+  await session.evaluate("window.ARCH18.setScenario('FULL'); window.ARCH18.setView('section'); window.ARCH18.setStage('S04', 0);");
+  await sleep(120);
+  const cameraFixed0 = await session.evaluate('window.ARCH18.probeCamera()');
+  const slab0 = await session.evaluate("window.ARCH18.probeComponent('SLAB_BASE')");
+  await session.evaluate('window.ARCH18.setProgress(0.5);');
+  await sleep(120);
+  const slabMid = await session.evaluate("window.ARCH18.probeComponent('SLAB_BASE')");
+  await session.evaluate('window.ARCH18.setProgress(1);');
+  await sleep(120);
+  const slab1 = await session.evaluate("window.ARCH18.probeComponent('SLAB_BASE')");
+  const cameraFixed1 = await session.evaluate('window.ARCH18.probeCamera()');
+  const fixedCameraOk = JSON.stringify(cameraFixed0) === JSON.stringify(cameraFixed1) &&
+    slab0.visible === false && slabMid.scaleY > 0 && slabMid.scaleY < 1 && slab1.scaleY === 1 &&
+    slabMid.position[1] !== slab1.position[1];
+  add('B13', '固定相机下 S04 底板构件随 progress 真实生长（非相机/字幕证据）', fixedCameraOk,
+    `camera=${JSON.stringify(cameraFixed0.position)}→${JSON.stringify(cameraFixed1.position)} slab scale=${slab0.scaleY}→${slabMid.scaleY}→${slab1.scaleY} y=${slabMid.position[1].toFixed(3)}→${slab1.position[1].toFixed(3)}`,
+    { cameraFixed0, cameraFixed1, slab0, slabMid, slab1 });
+
+  await session.evaluate("window.ARCH18.setStage('S00', 0);");
+  await sleep(120);
+  const camExc0 = await session.evaluate('window.ARCH18.probeCamera()');
+  const soil0 = await session.evaluate("window.ARCH18.probeComponents(['SOIL_fill_PIT','SOIL_EXCAVATION'])");
+  await session.evaluate('window.ARCH18.setProgress(0.5);');
+  await sleep(120);
+  const soilMid = await session.evaluate("window.ARCH18.probeComponents(['SOIL_fill_PIT','SOIL_EXCAVATION'])");
+  await session.evaluate('window.ARCH18.setProgress(1);');
+  await sleep(120);
+  const soil1 = await session.evaluate("window.ARCH18.probeComponents(['SOIL_fill_PIT','SOIL_EXCAVATION'])");
+  const camExc1 = await session.evaluate('window.ARCH18.probeCamera()');
+  const excavationOk = JSON.stringify(camExc0) === JSON.stringify(camExc1) &&
+    soil0['SOIL_fill_PIT'].visible === true && soil1['SOIL_fill_PIT'].visible === false &&
+    soil0['SOIL_EXCAVATION'].visible === false && soil1['SOIL_EXCAVATION'].visible === true &&
+    soilMid['SOIL_EXCAVATION'].scaleY > 0 && soilMid['SOIL_EXCAVATION'].scaleY < 1;
+  add('B14', '固定相机下 S00 坑内土体退场与基坑空间形成', excavationOk,
+    `pit=${soil0['SOIL_fill_PIT'].visible}→${soil1['SOIL_fill_PIT'].visible} void=${soil0['SOIL_EXCAVATION'].visible}→${soil1['SOIL_EXCAVATION'].visible} mid=${soilMid['SOIL_EXCAVATION'].scaleY}`,
+    { camExc0, camExc1, soil0, soilMid, soil1 });
+
+  await session.evaluate("window.ARCH18.setScenario('NODE_PIPE'); window.ARCH18.setStage('S07', 1);");
+  await sleep(120);
+  const pipeNode = await session.evaluate("window.ARCH18.getScene().components.map(c=>c.id)");
+  const pipeOk = ['NODE_PIPE_SLEEVE','NODE_PIPE_BODY','NODE_PIPE_RING','NODE_PIPE_WP_WALL',
+    'NODE_PIPE_WP_ROOT_W','NODE_PIPE_WP_ROOT_E','NODE_PIPE_WP_ROOT_S','NODE_PIPE_WP_ROOT_N']
+    .every(id => pipeNode.includes(id));
+  add('B15', '穿墙节点含大面防水与四个管根收头构件', pipeOk,
+    `components=${pipeNode.length} missing=${['NODE_PIPE_WP_WALL','NODE_PIPE_WP_ROOT_W'].filter(id=>!pipeNode.includes(id)).join(',') || 'none'}`);
 } catch (err) {
   add('B-EXCEPTION', '浏览器 QA 执行异常', false, String(err && err.stack || err));
 } finally {

@@ -12,6 +12,7 @@
 - `lessons/ARCH-18-01` ～ `ARCH-18-08`：八个独立学习模块；`lessons/GLOSSARY.md` 术语表。
 - `knowledge/` 五类正式知识：地下结构构件与空间组织、防水体系与节点、施工顺序与状态变化、程序化建模方法、真实性验证与常见错误。
 - 新 GAP 从 **GAP-130** 起独立登记（见 `00_Overview/GAPS.md`）；ARCH-17 的 GAP-123～129 全部保持 OPEN。
+- **ARCH-18-FIX-01 修正**：`stateAtProgress(stageId, progress, scenario)` 驱动阶段内真实构件进度；土体拆分为坑内可开挖体/坑外保留体；补齐顶板防水与保护层；WP_B 墙面找平层改为四面完整层；穿墙节点补齐大面防水、管根附加层与收头，并以 `waterstops` 区分翼环止水与 `wp_continuous` 防水连续；检查采用 PASS / FAIL / NOT_APPLICABLE 三分类，必需构件缺失判 FAIL；新缺口 GAP-144～148 保持 OPEN。
 
 ## 2. 复现命令
 
@@ -19,6 +20,7 @@
 
 ```bash
 node tests/run_model_checks.js
+node tests/run_progress_tests.js
 node tests/run_node_tests.js
 node tests/run_negative_tests.js
 node tests/run_hash_tests.js
@@ -39,7 +41,8 @@ node tests/final_audit.mjs
 ## 3. 参数与场景
 
 - 唯一参数源：`config/basement.js`（尺寸/土层/水位/防水层次/节点/基坑/回填/阶段/时轴），全部为教学假设。
-- 核心模型：`src/core/model18.js`；施工状态机：`src/core/simulation18.js`。
+- 核心模型：`src/core/model18.js`；施工状态机：`src/core/simulation18.js`（`stateAtProgress` 为阶段内进度权威 API，`stateAt` 仅保留阶段开始兼容语义）。
+- 场景层 `ARCH18.setProgress(p)` 直接调用 `stateAtProgress`；视频底片逐帧保存关键构件状态证据（`validation/component_progress_evidence.json`），**不使用相机轨道作为施工动画证据**。
 - 场景键：`FULL`、`SECTION`、`WP_A`、`WP_B`、`NODE_WALL_SLAB`、`NODE_JOINT`、`NODE_PIPE`、`BACKFILL_BEFORE`、`BACKFILL_DURING`、`BACKFILL_AFTER`。
 - 哈希 schema：`arch18-full-v1`，几何 hash + 全量 hash 双哈希。
 

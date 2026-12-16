@@ -10,7 +10,7 @@ const fs = require('node:fs');
 
 const perScenario = {};
 const models = {};
-let allOk = true, totalRuns = 0, passedRuns = 0;
+let allOk = true, totalRuns = 0, passedRuns = 0, failedRuns = 0, notApplicableRuns = 0;
 
 for (const s of SCENARIOS) {
   const m = M.build({ scenario: s });
@@ -29,9 +29,11 @@ for (const s of SCENARIOS) {
   };
   totalRuns += r.total;
   passedRuns += r.passed;
+  failedRuns += r.failed;
+  notApplicableRuns += r.not_applicable;
   if (!r.ok || !r.raw_ok) allOk = false;
-  console.log(`[${s}] ${r.passed}/${r.total}`);
-  for (const x of r.results.filter(x => x.ok !== true)) {
+  console.log(`[${s}] PASS ${r.passed}/${r.total} FAIL ${r.failed} NA ${r.not_applicable}`);
+  for (const x of r.results.filter(x => x.status === 'FAIL')) {
     console.log(`  FAIL ${x.id} ${x.name} :: ${(x.errors || []).join(' | ')}`);
   }
 }
@@ -50,6 +52,7 @@ const checks = base.results.map(x => ({
   group: groupOf(x.id),
   name: x.name,
   scenario: 'FULL',
+  status: x.status || (x.ok === true ? 'PASS' : 'FAIL'),
   ok: x.ok === true,
   errors: x.errors || []
 }));
@@ -65,7 +68,9 @@ const payload = {
   coverage_errors: coverageErrors,
   all_scenarios_ok: allOk,
   scenario_matrix: Object.fromEntries(SCENARIOS.map(s => [s, {
-    passed: perScenario[s].passed, total: perScenario[s].total, ok: perScenario[s].ok
+    applicable: perScenario[s].total, passed: perScenario[s].passed,
+    not_applicable: perScenario[s].not_applicable, failed: perScenario[s].failed,
+    total: perScenario[s].total, ok: perScenario[s].ok
   }])),
   checks,
   models,
@@ -74,9 +79,11 @@ const payload = {
     scenario: 'FULL', components: models.FULL.components, relations: models.FULL.relations,
     hash: models.FULL.hash, hashFull: models.FULL.hashFull
   },
-  checks_api: { run_returns: 'ok,total,passed,results[{id,name,ok,errors}]', group_from_id_prefix: true }
+  classification: { passed: passedRuns, failed: failedRuns, not_applicable: notApplicableRuns,
+    note: 'NOT_APPLICABLE 不计入适用性检查总数，也不计入通过数' },
+  checks_api: { run_returns: 'ok,total,passed,failed,not_applicable,results[{id,name,status,ok,errors}]', group_from_id_prefix: true }
 };
 writeJson('model_structure_checks.json', payload);
-writeLog('model_checks.log', `[${new Date().toISOString()}] checks=${checks.length} scenarios=${SCENARIOS.length} passed=${passedRuns}/${totalRuns} all_ok=${allOk} coverage_errors=${coverageErrors.length}`);
-console.log(`SUMMARY model checks ${passedRuns}/${totalRuns} across ${SCENARIOS.length} scenarios; groups=${Object.keys(base.byGroup).join(',')}`);
+writeLog('model_checks.log', `[${new Date().toISOString()}] checks=${checks.length} scenarios=${SCENARIOS.length} PASS=${passedRuns}/${totalRuns} FAIL=${failedRuns} NA=${notApplicableRuns} all_ok=${allOk} coverage_errors=${coverageErrors.length}`);
+console.log(`SUMMARY model checks PASS ${passedRuns}/${totalRuns} FAIL ${failedRuns} NA ${notApplicableRuns} across ${SCENARIOS.length} scenarios; groups=${Object.keys(base.byGroup).join(',')}`);
 if (!allOk) process.exit(1);

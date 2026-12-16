@@ -22,6 +22,10 @@ function addTest(id, name, fn) {
 const STAGES = P.stages.map(s => s.id);
 const stageMap = {};
 for (const s of STAGES) stageMap[s] = SIM.stateAt(s, 'FULL');
+// FIX-01：阶段归属按“阶段完成时刻（progress=1）”判定；stateAt 仅保留阶段起点样本，
+// 阶段内构件按进度逐步出现，不得用起点样本判定某构件不属于该阶段。
+const stageEnd = {};
+for (const s of STAGES) stageEnd[s] = SIM.stateAtProgress(s, 1, 'FULL');
 
 addTest('N01', 'simulation18 阶段列表与 config.stages 完全一致', () => {
   if (SIM.stages.length !== STAGES.length || SIM.stages.some((s, i) => s !== STAGES[i])) {
@@ -58,8 +62,8 @@ addTest('N03', '阶段单调性：结构构件首次出现阶段正确且可见�
     if (!comps.length) throw new Error(`FULL 缺 ${type} 构件`);
     for (const c of comps) {
       let first = -1;
-      for (let i = 0; i < STAGES.length; i++) if (stageMap[STAGES[i]].states.get(c.id).visible) { first = i; break; }
-      if (first !== want) throw new Error(`${c.id} 首次可见 S0${first} ≠ S0${want}`);
+      for (let i = 0; i < STAGES.length; i++) if (stageEnd[STAGES[i]].states.get(c.id).visible) { first = i; break; }
+      if (first !== want) throw new Error(`${c.id} 阶段完成时首次可见 S0${first} ≠ S0${want}`);
       seen[type] = (seen[type] || 0) + 1;
     }
   }
@@ -80,14 +84,16 @@ addTest('N04', '阶段互斥：回填/顶板/地面恢复不得提前，且状�
   const inv = SIM.invariantCheck();
   if (!inv.ok) throw new Error(inv.errors.join('; '));
   const at = id => stageMap[id].states;
+  const atEnd = id => stageEnd[id].states;
   for (const c of baseline.components.filter(c => c.type === 'backfill')) {
-    if (at('S04').get(c.id).visible) throw new Error(`S04 提前出现 ${c.id}`);
-    if (at('S07').get(c.id).visible) throw new Error(`S07 提前出现 ${c.id}`);
-    if (!at('S09').get(c.id).visible) throw new Error(`S09 缺失 ${c.id}`);
+    if (atEnd('S04').get(c.id).visible) throw new Error(`S04 提前出现 ${c.id}`);
+    if (atEnd('S07').get(c.id).visible) throw new Error(`S07 提前出现 ${c.id}`);
+    if (!atEnd('S09').get(c.id).visible) throw new Error(`S09 缺失 ${c.id}`);
   }
-  if (at('S05').get('SLAB_ROOF').visible) throw new Error('顶板早于 S06 出现');
-  if (!at('S09').get('GROUND_RESTORE').visible) throw new Error('S09 缺地面恢复构件');
-  return 'invariantCheck ok；回填 S08 起、顶板 S06 起、地面恢复 S09 起';
+  if (atEnd('S05').get('SLAB_ROOF').visible) throw new Error('顶板早于 S06 出现');
+  if (!atEnd('S09').get('GROUND_RESTORE').visible) throw new Error('S09 缺地面恢复构件');
+  if (at('S09').get('GROUND_RESTORE').visible) throw new Error('S09 起点即出现地面恢复，缺少阶段内先后');
+  return 'invariantCheck ok；回填 S08 起、顶板 S06 起、地面恢复 S09 内 60% 后出现';
 });
 
 addTest('N05', '真实对象变化：存在 scaleY 增长构件与可见数增长，offset 字段合法', () => {

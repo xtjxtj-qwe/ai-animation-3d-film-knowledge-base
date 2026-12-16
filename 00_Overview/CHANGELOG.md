@@ -17,6 +17,26 @@
 
 ---
 
+## 2026-12-16（ARCH-18-FIX-01 · 地下结构施工状态机、防水体系完整性与验证规则修正）
+- 变更类型：修改（ARCH-18 定点技术修正：真实构件进度状态机、土体开挖分段退场、顶板防水体系、WP_B 四面找平层、穿墙管根防水与关系拆分、检查三分类与新增负向/进度测试、固定相机逐帧证据与文档同步；不开启新阶段、不改 `main`、不改 ARCH-01～17、不启动 ARCH-19、不删除检查/不降低标准；状态保持“开发完成 / 待独立审核”，真实性保持 `STRUCTURE_VALIDATED`）
+- 涉及条目：ARCH-18 地下结构 / 防水体系 / 施工缝后浇带穿墙节点 / 基坑回填 / 施工阶段 / 程序化综合；`experiments/ArchitectureFoundation06/`（`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js`、`src/scenes/scene.js`、`tests/*`、`validation/*`、`logs/*`、`renders/*`、`assets/*`、`lessons/*`、`knowledge/*`、`CONVENTIONS.md`、`README.md`、`STAGE18_REPORT.md`）；`00_Overview/{GAPS,INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`；`package.json`
+- 知识来源：ARCH-18-FIX-01 任务书；GB 50108-2008、GB 50208-2011、GB 50010-2010（2015 年版）、GB 50007-2011、JGJ 120-2012（仅术语/概念核对，未做规范符合性结论）
+- 变更内容：
+  - **A 施工状态机与土体开挖**：`simulation18.js` 新增 `stateAtProgress(stageId, progress, scenario)`，阶段内按进度驱动真实构件生长/退场（S00 坑内土体按 `cutZ` 自上而下退场 + `SOIL_EXCAVATION` 形成坑空间 + 坑外保留；S02/S04/S05/S06 自底锚生长；S03/S07 防水先于保护层；S08 回填逐层；S09 覆土先于地面恢复）；`stateAt` 保留为 `progress=0.02` 旧语义。`model18.js` 土层拆为 `SOIL_<key>_PIT` + 四个 `SOIL_<key>_OUT_*`；`scene.js` 取消 `group==='soil'` 强制常显，新增 `setProgress`/`probeComponent(s)`，开挖空间高对比色。新增 `tests/run_progress_tests.js`（PG-01～07，采样 0/0.25/0.5/0.75/1）。
+  - **B 顶板防水体系**：`waterproof.wall_top` -1100→-600；新增 `WP_A_MEM_ROOF`/`WP_A_PROT_ROOF`、`WP_B_LEVEL_ROOF`/`WP_B_MEM_ROOF`/`WP_B_PROT_ROOF`；`TOP_SOIL` 底标高改为顶板顶 + 叠合总厚 = -542；新增 `R_<sys>_COVER_ROOF`、`R_<sys>_PROT_ROOF`、`R_<sys>_CONTINUE_ROOF`。
+  - **C WP_B 墙面找平层**：`wallWaterproof` 按四面叠加找平层 24 + 涂层 4 + 保护层 30，新增 `WP_B_LEVEL_WALL_1..4` 与 `R_<sys>_LEVEL_W<i>`，修正原局部墙角块语义。
+  - **D 穿墙管道节点**：管道/套管沿 Y 穿墙（`pen_len=900`、`embed_len=900`、`wp_patch=1800`、`root_w=220`）；新增 `NODE_PIPE_WP_WALL`（大面防水覆盖 `WALL_EXT_1`）与 `NODE_PIPE_WP_ROOT_W/E/S/N`（管根收头）；新增关系 kind `waterstops`，`R_PIPE_RING` 用 `waterstops`，`wp_continuous` 仅连接大面防水与四个管根收头。
+  - **E 三分类验证**：`checks.js` 每条检查新增 `applies`，不适用返回 `NOT_APPLICABLE` 且不计入通过数；必需构件缺失一律 FAIL；新增 WP12（顶板防水/保护层/覆土）、WP13（WP_B 四面完整找平层）、WP14（管根防水与关系）、NT09（翼环不得冒充防水连续）、SG06/SG07/SG08（进度/顺序/开挖变化）；负向测试 14→20（NEG-15～20）。
+  - **F 文档同步**：CONVENTIONS 关系 kind `waterstops` 与 `stateAtProgress` 权威 API、三分类验证；README/STAGE18_REPORT 新增 FIX-01 章节；四课与三篇知识文档增加 FIX-01 修正说明；新增 GAP-144～148（全部 OPEN，旧 GAP 未关闭）；ROADMAP V1.8、INDEX V1.6/§42、本条目。
+  - **验证结果（FIX-01 后真实执行）**：模型三分类 58 项 ×10 场景 **PASS 432/432、FAIL 0、NOT_APPLICABLE 158**；Node 67/67；负向 20/20；进度 7/7；哈希 8/8；文档一致性 8/8；浏览器 33/33（含 B13～B15 固定相机证据）；截图 20/20；Blender 87/87；视频 5/5（12 s / 360 帧 / sha256 `26dcde3a2f59d41df081a0724e2b204944ef6af6a5686567c33467b66494f1a5`）；逐帧图版 360/360（`component_state_changes=359`、`camera_motion_used=false`）；渲染清单通过；最终审计 35/35。
+- 验证方式：全部验证脚本真实重跑，结果以 `experiments/ArchitectureFoundation06/validation/*.json` 与 `logs/*.log` 为权威源；固定相机逐帧证据 `component_progress_evidence.json`；三分类结果 `model_structure_checks.json`
+- 适用技术版本：Blender 4.5.10 LTS / Three.js r160 / Remotion 4 / React 18.3 / TypeScript 5.6 / Node v22（未升级）
+- 实际项目验证：是（`experiments/ArchitectureFoundation06/`）；真实性等级 `STRUCTURE_VALIDATED`；状态“开发完成 / 待独立审核”，未正式审核、未归档
+- 仓库保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 未修改；用户未跟踪 `.miora` 文件未提交；未启动 ARCH-19
+- 提交 SHA：修正基线 `3edeec504cd90ae5420868fe6847c692cf353b6d`；修正提交与推送 SHA 见 `experiments/ArchitectureFoundation06/STAGE18_REPORT.md` §11、§13（以 `git rev-parse HEAD` 为准）
+
+---
+
 ## 2026-12-16（STAGE21-ARCH18 · 地下结构、防水与回填开发完成 / 待独立审核）
 - 变更类型：新增（新实验目录、八课与五类知识、参数化地下建筑模型、两套防水体系、三类节点、基坑水位回填场景、施工状态机、验证/渲染证据与总览同步；不改 ARCH-01～17 归档成果，不改 `main`；ARCH-18 仅标“开发完成 / 待独立审核”，未正式审核、未归档）
 - 涉及条目：ARCH-18 地下结构与空间组织 / 地下室结构体系 / 墙底板顶板构造 / 地下防水体系 / 施工缝后浇带穿墙节点 / 基坑地下水与回填 / 施工阶段 / 程序化综合；`experiments/ArchitectureFoundation06/`（`CONVENTIONS.md`、`README.md`、`STAGE18_REPORT.md`）；`00_Overview/INDEX.md` §42、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`（V1.7，ARCH-18 行 / Stage 21 行 / 进度看板 / 证据索引 / 变更记录）、`GAPS.md`（GAP-130～143）；`.gitignore`（日志入库例外与忽略规则）

@@ -41,6 +41,10 @@ const shots = read('scene_screenshots.json');
 const video = read('video_render_report.json');
 const doc = fs.existsSync(path.join(VAL, 'document_consistency_report.json'))
   ? read('document_consistency_report.json') : null;
+const progress = fs.existsSync(path.join(VAL, 'progress_state_tests.json'))
+  ? read('progress_state_tests.json') : null;
+const componentEvidence = fs.existsSync(path.join(VAL, 'component_progress_evidence.json'))
+  ? read('component_progress_evidence.json') : null;
 
 const screenshots = shots.shots.map(s => ({
   path: s.file, kind: s.kind, ok: s.ok,
@@ -79,7 +83,13 @@ const manifest = {
       distinct_decoded_frames: video.distinct_decoded_frames,
       freezedetect_hits: video.freezedetect_hits, checks: video.checks
     },
-    document_consistency: doc ? { ok: doc.ok, total: doc.total, passed: doc.passed } : null
+    document_consistency: doc ? { ok: doc.ok, total: doc.total, passed: doc.passed } : null,
+    progress_tests: progress ? progress.summary : null,
+    component_progress_evidence: componentEvidence ? {
+      frames: componentEvidence.frames,
+      camera_motion_used: componentEvidence.camera_motion_used,
+      component_state_changes: componentEvidence.component_state_changes
+    } : null
   },
   key_files: keyFiles,
   missing_required: missingRequired,
@@ -92,7 +102,10 @@ fs.writeFileSync(path.join(VAL, 'render_manifest.json'), JSON.stringify(manifest
 const allOk = missingRequired.length === 0 && model.all_scenarios_ok &&
   node.summary.ok && neg.summary.ok && hash.summary.ok && browser.summary.ok &&
   video.ok && shots.shots.length === 20 && shots.shots.every(s => s.ok) &&
-  (!doc || doc.ok === true);
+  (!doc || doc.ok === true) &&
+  (!progress || progress.summary.ok === true) &&
+  (!componentEvidence || (componentEvidence.frames === 360 &&
+    componentEvidence.camera_motion_used === false && componentEvidence.component_state_changes >= 358));
 console.log('WROTE validation/render_manifest.json',
   `files=${keyFiles.length} drawings=${drawings.length} screenshots=${screenshots.length} gaps=${gaps.length} allOk=${allOk}`);
 if (!allOk) { console.error('MANIFEST VALIDATION FAILED', missingRequired.join(',')); process.exit(1); }

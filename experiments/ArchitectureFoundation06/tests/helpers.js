@@ -35,23 +35,30 @@ function groupOf(id) {
   return g ? g.prefix : 'OTHER';
 }
 
-/* 归一化 checks.js 的返回：兼容 {ok,total,passed,results} 与 {ok,summary,results}。 */
+/* 归一化 checks.js 三分类返回：PASS / FAIL / NOT_APPLICABLE。
+ * total 只统计适用检查，NOT_APPLICABLE 不计入通过数。 */
 function runResult(model) {
   const r = C.run(model) || {};
   const results = Array.isArray(r.results) ? r.results : [];
-  const total = typeof r.total === 'number' ? r.total : results.length;
+  const statusOf = x => x.status || (x.ok === true ? 'PASS' : 'FAIL');
   const passed = typeof r.passed === 'number'
-    ? r.passed : results.filter(x => x.ok === true).length;
+    ? r.passed : results.filter(x => statusOf(x) === 'PASS').length;
+  const failed = typeof r.failed === 'number'
+    ? r.failed : results.filter(x => statusOf(x) === 'FAIL').length;
+  const notApplicable = typeof r.not_applicable === 'number'
+    ? r.not_applicable : results.filter(x => statusOf(x) === 'NOT_APPLICABLE').length;
+  const total = typeof r.total === 'number' ? r.total : passed + failed;
   const byGroup = {};
   for (const x of results) {
     const g = groupOf(x.id);
-    byGroup[g] = byGroup[g] || { passed: 0, total: 0 };
-    byGroup[g].total++;
-    if (x.ok === true) byGroup[g].passed++;
+    byGroup[g] = byGroup[g] || { passed: 0, failed: 0, not_applicable: 0, total: 0 };
+    const st = statusOf(x);
+    if (st === 'NOT_APPLICABLE') byGroup[g].not_applicable++;
+    else { byGroup[g].total++; if (st === 'PASS') byGroup[g].passed++; else byGroup[g].failed++; }
   }
   return {
-    ok: passed === total && total > 0,
-    total, passed, results, byGroup,
+    ok: failed === 0 && total > 0,
+    total, passed, failed, not_applicable: notApplicable, results, byGroup,
     raw_ok: r.ok === true
   };
 }
@@ -121,6 +128,10 @@ function removeRel(m, kind, pred) {
   m.relations = m.relations.filter(r => !(r.kind === kind && (!pred || pred(r))));
   return before - m.relations.length;
 }
+function addRel(m, id, kind, from, to, note) {
+  m.relations.push({ id, kind, from, to, tolerance_mm: 2, note: note || '' });
+  return m;
+}
 
 function ensureDir(dir) {
   fs.mkdirSync(dir, { recursive: true });
@@ -149,6 +160,6 @@ function runOnly(m, checkId) {
 module.exports = {
   EXP_DIR, P, M, C, SIM,
   SCENARIOS, GROUP_DEFS, groupOf, runResult,
-  cloneModel, hashModel, mutate, syncBox, shift, removeRel,
+  cloneModel, hashModel, mutate, syncBox, shift, removeRel, addRel,
   writeJson, writeLog, runOnly
 };

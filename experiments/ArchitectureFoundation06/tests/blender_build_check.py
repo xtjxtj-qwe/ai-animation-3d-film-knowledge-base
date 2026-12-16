@@ -164,7 +164,7 @@ VALID_GROUPS = {'structure', 'waterproof', 'node', 'soil', 'water', 'backfill', 
 VALID_SYSTEMS = {'basement', 'wp_A', 'wp_B', 'joint', 'excavation', 'backfill', 'site'}
 VALID_REL_KINDS = {
     'support', 'adjacent', 'wp_covers', 'wp_protected_by', 'wp_continuous', 'pierces',
-    'sleeved_by', 'backfills', 'excavates', 'joint_at', 'story_link'
+    'sleeved_by', 'waterstops', 'backfills', 'excavates', 'joint_at', 'story_link'
 }
 CANON_KEYS = {
     'FULL', 'SECTION', 'WP_A', 'WP_B', 'NODE_WALL_SLAB', 'NODE_JOINT', 'NODE_PIPE',
@@ -591,14 +591,21 @@ else:
     else:
         add_na('BL18-CUSHION-BELOW-SLAB', '垫层位置', '缺少垫层或底板')
 
-    # 防水层：卷材/涂料贴结构，保护层贴防水层
+    # 防水层：卷材/涂层贴结构，保护层贴防水层。
+    # FIX-01：WP_B 体系在结构面与涂料之间设找平层，涂料贴找平层、找平层贴结构，
+    # 两者均视为合法承托面；但找平层自身必须与结构面贴合，不得悬空。
     membranes = [c for c in comps if c.get('type') in ('wp_membrane', 'wp_coating')]
     protections = by_type('wp_protection')
+    levelings = [c for c in comps if c.get('type') == 'wp_extra' and '_LEVEL_' in str(c.get('id', ''))]
     if membranes:
-        ok = all(any(bbox_touch(c, s) for s in structures) for c in membranes)
-        add_check('BL18-WP-TOUCH-STRUCTURE', '防水膜/涂层与结构面贴合（≤2mm）',
-                  ok, 'membranes=%d touch_fail=%d'
-                  % (len(membranes), sum(1 for c in membranes if not any(bbox_touch(c, s) for s in structures))))
+        substrates = structures + levelings
+        mem_bad = [c.get('id') for c in membranes if not any(bbox_touch(c, s) for s in substrates)]
+        lev_bad = [c.get('id') for c in levelings if not any(bbox_touch(c, s) for s in structures)]
+        ok = not mem_bad and not lev_bad
+        add_check('BL18-WP-TOUCH-STRUCTURE', '防水膜/涂层贴结构面或找平层，找平层贴结构面（≤2mm）',
+                  ok, 'membranes=%d touch_fail=%d levelings=%d leveling_fail=%d bad=%s'
+                  % (len(membranes), len(mem_bad), len(levelings), len(lev_bad),
+                     (mem_bad + lev_bad)[:4]))
     else:
         add_na('BL18-WP-TOUCH-STRUCTURE', '防水膜/涂层位置', '缺少防水层构件')
 
@@ -644,6 +651,21 @@ else:
     else:
         add_na('BL18-WP-PROT-OUTSIDE', '保护层位置', '缺少保护层或防水层')
 
+    # FIX-01: 顶板防水/保护层必须在顶板上方，且覆土不得直接压在结构上。
+    roof_mem = find_id('WP_A_MEM_ROOF') or find_id('WP_B_MEM_ROOF')
+    roof_prot = find_id('WP_A_PROT_ROOF') or find_id('WP_B_PROT_ROOF')
+    topsoil = find_id_or_type('TOP_SOIL', 'top_soil')
+    if roof and roof_mem and roof_prot and topsoil:
+        ok = (zr(roof_mem)[0] >= zr(roof)[1] - 2.0 and
+              zr(roof_prot)[0] >= zr(roof_mem)[1] - 2.0 and
+              zr(topsoil)[0] >= zr(roof_prot)[1] - 2.0)
+        add_check('BL18-ROOF-WATERPROOF-STACK', '顶板防水→保护层→覆土层次正确',
+                  ok, 'roof=%s mem=%s prot=%s soil=%s'
+                  % ([round(x, 1) for x in zr(roof)], [round(x, 1) for x in zr(roof_mem)],
+                     [round(x, 1) for x in zr(roof_prot)], [round(x, 1) for x in zr(topsoil)]))
+    else:
+        add_na('BL18-ROOF-WATERPROOF-STACK', '顶板防水叠层', '缺少顶板防水/保护层或覆土')
+
     # 穿墙套管与管道同轴：取管道最长边为轴向，另两轴中心对齐
     sleeve = find_id_or_type('NODE_PIPE_SLEEVE', 'sleeve')
     pipe = find_id_or_type('NODE_PIPE_BODY', 'pipe')
@@ -675,6 +697,17 @@ else:
                   all(v <= 2.0 for v in off), 'offset_mm=%s' % [round(v, 2) for v in off])
     else:
         add_na('BL18-RING-COAXIAL', '止水翼环轴线', '缺少翼环或管道')
+
+    root_ids = ['NODE_PIPE_WP_ROOT_W', 'NODE_PIPE_WP_ROOT_E', 'NODE_PIPE_WP_ROOT_S', 'NODE_PIPE_WP_ROOT_N']
+    pipe_wp = find_id('NODE_PIPE_WP_WALL')
+    roots = [find_id(x) for x in root_ids]
+    if pipe_wp and all(roots):
+        touch_ok = all(bbox_touch(pipe_wp, x, 20.0) for x in roots)
+        add_check('BL18-PIPE-ROOT-WP', '穿墙管根大面防水与四个附加收头构件存在且搭接',
+                  touch_ok, 'patch=1 roots=%d touch_fail=%d'
+                  % (len(roots), sum(1 for x in roots if not bbox_touch(pipe_wp, x, 20.0))))
+    else:
+        add_na('BL18-PIPE-ROOT-WP', '管根防水', '缺少大面防水或管根收头构件')
 
     # 回填不侵入地下室内部（外墙外包矩形）
     backfills = by_type('backfill')
@@ -750,9 +783,18 @@ else:
                   'layers=%d thickness_mm=%s'
                   % (len(soil_comps), [round(comp_thickness(s), 1) for s in soil_comps[:6]]))
         if isinstance(cfg_layers, list) and cfg_layers:
-            add_check('BL18-SOIL-CONFIG-COUNT', '土层数量与配置一致',
-                      len(soil_comps) == len(cfg_layers),
-                      'model=%d config=%d' % (len(soil_comps), len(cfg_layers)))
+            # FIX-01: 每层土被拆成坑外保留体与坑内可开挖体；按 soil_key 唯一值计数，
+            # 而不是按构件数计数，才能真实表达开挖前后几何而不误判为层数增加。
+            soil_keys = sorted({str(c.get('attrs', {}).get('soil_key'))
+                                for c in soil_comps if isinstance(c.get('attrs'), dict)
+                                and c.get('attrs', {}).get('soil_key')})
+            if all(isinstance(x, str) for x in cfg_layers):
+                cfg_keys = sorted({str(x) for x in cfg_layers})
+            else:
+                cfg_keys = sorted({str(x.get('key')) for x in cfg_layers if isinstance(x, dict) and x.get('key')})
+            add_check('BL18-SOIL-CONFIG-COUNT', '土层键集合与配置一致（坑内/坑外分段不重复计数）',
+                      soil_keys == cfg_keys,
+                      'model_keys=%s config_keys=%s segments=%d' % (soil_keys, cfg_keys, len(soil_comps)))
         else:
             add_na('BL18-SOIL-CONFIG-COUNT', '土层数量与配置一致', '配置未提供可解析的土层列表')
     else:

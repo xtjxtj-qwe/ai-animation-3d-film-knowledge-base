@@ -1,0 +1,7916 @@
+{
+  "generated_by": "tests/run_progress_tests.js",
+  "generated_at": "2026-12-16T05:16:13.764Z",
+  "stage": "ARCH-18",
+  "revision": "ARCH-18-FIX-01",
+  "method": "progress=0/0.25/0.5/0.75/1 采样真实 stateAtProgress 状态；不读取相机或字幕",
+  "summary": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "ok": true
+  },
+  "progress_grid": [
+    0,
+    0.25,
+    0.5,
+    0.75,
+    1
+  ],
+  "results": [
+    {
+      "id": "PG-01",
+      "description": "同一 stage+progress 重复调用状态完全一致",
+      "ok": true,
+      "detail": "S05@0.5 chars=12998 deterministic=true",
+      "evidence": null
+    },
+    {
+      "id": "PG-02",
+      "description": "S00 开挖前/中/后：坑内土体逐步退场、坑外土保留、基坑空间形成",
+      "ok": true,
+      "detail": "残留=5.00→3.58→2.89→2.42→1.97 坑空间=0→0.25→0.5→0.75→1 坑外=true/1",
+      "evidence": {
+        "pit_remaining": [
+          5,
+          3.5833,
+          2.8947000000000003,
+          2.4211,
+          1.9691999999999998
+        ],
+        "void_scale": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1
+        ],
+        "outside": {
+          "visible": true,
+          "scaleY": 1,
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0.46
+        }
+      }
+    },
+    {
+      "id": "PG-03",
+      "description": "垫层/底板/外墙/顶板在各自阶段内按 progress 连续生长",
+      "ok": true,
+      "detail": "S02/CUSHION_BASE:0,0.25,0.5,0.75,1 | S04/SLAB_BASE:0,0.25,0.5,0.75,1 | S05/WALL_EXT_1:0,0.25,0.5,0.75,1 | S06/SLAB_ROOF:0,0.25,0.5,0.75,1",
+      "evidence": [
+        {
+          "stage": "S02",
+          "id": "CUSHION_BASE",
+          "seq": [
+            {
+              "visible": false,
+              "scaleY": 0,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.55
+            },
+            {
+              "visible": true,
+              "scaleY": 0.25,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.6625
+            },
+            {
+              "visible": true,
+              "scaleY": 0.5,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.775
+            },
+            {
+              "visible": true,
+              "scaleY": 0.75,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.8875
+            },
+            {
+              "visible": true,
+              "scaleY": 1,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 1
+            }
+          ]
+        },
+        {
+          "stage": "S04",
+          "id": "SLAB_BASE",
+          "seq": [
+            {
+              "visible": false,
+              "scaleY": 0,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.55
+            },
+            {
+              "visible": true,
+              "scaleY": 0.25,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.6625
+            },
+            {
+              "visible": true,
+              "scaleY": 0.5,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.775
+            },
+            {
+              "visible": true,
+              "scaleY": 0.75,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.8875
+            },
+            {
+              "visible": true,
+              "scaleY": 1,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 1
+            }
+          ]
+        },
+        {
+          "stage": "S05",
+          "id": "WALL_EXT_1",
+          "seq": [
+            {
+              "visible": false,
+              "scaleY": 0,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.55
+            },
+            {
+              "visible": true,
+              "scaleY": 0.25,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.6625
+            },
+            {
+              "visible": true,
+              "scaleY": 0.5,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.775
+            },
+            {
+              "visible": true,
+              "scaleY": 0.75,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.8875
+            },
+            {
+              "visible": true,
+              "scaleY": 1,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 1
+            }
+          ]
+        },
+        {
+          "stage": "S06",
+          "id": "SLAB_ROOF",
+          "seq": [
+            {
+              "visible": false,
+              "scaleY": 0,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.55
+            },
+            {
+              "visible": true,
+              "scaleY": 0.25,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.6625
+            },
+            {
+              "visible": true,
+              "scaleY": 0.5,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.775
+            },
+            {
+              "visible": true,
+              "scaleY": 0.75,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 0.8875
+            },
+            {
+              "visible": true,
+              "scaleY": 1,
+              "offset_mm": [
+                0,
+                0,
+                0
+              ],
+              "opacity": 1
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "PG-04",
+      "description": "底板防水→保护层、顶板防水→保护层、WP_B 找平→涂层→保护层顺序正确",
+      "ok": true,
+      "detail": "slab=1,2 roof=3,4 wpB(full)=2,3,4",
+      "evidence": {
+        "slab": [
+          {
+            "id": "WP_A_MEM_SLAB",
+            "seq": [
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": true,
+                "scaleY": 0.4545,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.6836
+              },
+              {
+                "visible": true,
+                "scaleY": 0.9091,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.9473
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "WP_A_PROT_SLAB",
+            "seq": [
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": true,
+                "scaleY": 0.1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.478
+              },
+              {
+                "visible": true,
+                "scaleY": 0.6,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.768
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              }
+            ]
+          }
+        ],
+        "roof": [
+          {
+            "id": "WP_A_MEM_ROOF",
+            "seq": [
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": true,
+                "scaleY": 0.6071,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.7721
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "WP_A_PROT_ROOF",
+            "seq": [
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              }
+            ]
+          }
+        ],
+        "wpB": [
+          {
+            "id": "WP_B_LEVEL_SLAB",
+            "seq": [
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": true,
+                "scaleY": 0.7143,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.8343
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "WP_B_MEM_SLAB",
+            "seq": [
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": true,
+                "scaleY": 0.2727,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.5782
+              },
+              {
+                "visible": true,
+                "scaleY": 0.7273,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.8418
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              }
+            ]
+          },
+          {
+            "id": "WP_B_PROT_SLAB",
+            "seq": [
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": false,
+                "scaleY": 0,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.42
+              },
+              {
+                "visible": true,
+                "scaleY": 0.5,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 0.71
+              },
+              {
+                "visible": true,
+                "scaleY": 1,
+                "offset_mm": [
+                  0,
+                  0,
+                  0
+                ],
+                "opacity": 1
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "id": "PG-05",
+      "description": "回填不早于防水与保护层，且 S08 内下层先于上层完成",
+      "ok": true,
+      "detail": "S07回填=false 下层=0,1,1,1,1 上层=0,0,0,0,1",
+      "evidence": {
+        "early_backfill": false,
+        "low": [
+          {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          }
+        ],
+        "high": [
+          {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          }
+        ]
+      }
+    },
+    {
+      "id": "PG-06",
+      "description": "回填开始前坑内土体退场、基坑空间形成且防水分层完成",
+      "ok": true,
+      "detail": "退场=3/5 坑空间=1 S07顶板防水=true/true S07回填=false",
+      "evidence": {
+        "removed": [
+          "SOIL_fill_PIT",
+          "SOIL_bearing_clay_PIT",
+          "SOIL_soft_clay_PIT"
+        ],
+        "pitIds": [
+          "SOIL_fill_PIT",
+          "SOIL_bearing_clay_PIT",
+          "SOIL_soft_clay_PIT",
+          "SOIL_bearing_sand_PIT",
+          "SOIL_weathered_rock_PIT"
+        ],
+        "voidFinal": {
+          "visible": true,
+          "scaleY": 1,
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0.58
+        },
+        "wpDone": {
+          "visible": true,
+          "scaleY": 1,
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        "protDone": {
+          "visible": true,
+          "scaleY": 1,
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        "earlyBackfill": false
+      }
+    },
+    {
+      "id": "PG-07",
+      "description": "外墙先于顶板、覆土与地面恢复在回填完成后按顺序出现",
+      "ok": true,
+      "detail": "S05墙=1 S05顶=false S06顶=1 S08覆土=false S09覆土=1 地面=false,false,false,true,true",
+      "evidence": {
+        "wallAtS05": {
+          "visible": true,
+          "scaleY": 1,
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        "roofAtS05": {
+          "visible": false,
+          "scaleY": 0,
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0.55
+        },
+        "roofAtS06": {
+          "visible": true,
+          "scaleY": 1,
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 1
+        },
+        "topAtS08": {
+          "visible": false,
+          "scaleY": 0,
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0.6
+        },
+        "topAtS09": {
+          "visible": true,
+          "scaleY": 1,
+          "offset_mm": [
+            0,
+            0,
+            0
+          ],
+          "opacity": 0.9
+        },
+        "groundSeq": [
+          {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          {
+            "visible": true,
+            "scaleY": 0.375,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.7125
+          },
+          {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.9
+          }
+        ]
+      }
+    }
+  ],
+  "samples": {
+    "S00": {
+      "0": {
+        "summary": {
+          "stage": "S00",
+          "label": "基坑开挖",
+          "progress": 0,
+          "visible": 26,
+          "growing": 0,
+          "hidden": 76,
+          "excavation": 0,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.36
+          },
+          "SOIL_EXCAVATION": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.3
+          },
+          "CUSHION_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "1": {
+        "summary": {
+          "stage": "S00",
+          "label": "基坑开挖",
+          "progress": 1,
+          "visible": 24,
+          "growing": 1,
+          "hidden": 78,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.25": {
+        "summary": {
+          "stage": "S00",
+          "label": "基坑开挖",
+          "progress": 0.25,
+          "visible": 26,
+          "growing": 2,
+          "hidden": 76,
+          "excavation": 0.25,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 0.25,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.37
+          },
+          "CUSHION_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.5": {
+        "summary": {
+          "stage": "S00",
+          "label": "基坑开挖",
+          "progress": 0.5,
+          "visible": 25,
+          "growing": 2,
+          "hidden": 77,
+          "excavation": 0.5,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 0.5,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.44
+          },
+          "CUSHION_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.75": {
+        "summary": {
+          "stage": "S00",
+          "label": "基坑开挖",
+          "progress": 0.75,
+          "visible": 25,
+          "growing": 2,
+          "hidden": 77,
+          "excavation": 0.75,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 0.75,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.51
+          },
+          "CUSHION_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      }
+    },
+    "S02": {
+      "0": {
+        "summary": {
+          "stage": "S02",
+          "label": "垫层施工",
+          "progress": 0,
+          "visible": 24,
+          "growing": 1,
+          "hidden": 78,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "1": {
+        "summary": {
+          "stage": "S02",
+          "label": "垫层施工",
+          "progress": 1,
+          "visible": 25,
+          "growing": 1,
+          "hidden": 77,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.25": {
+        "summary": {
+          "stage": "S02",
+          "label": "垫层施工",
+          "progress": 0.25,
+          "visible": 25,
+          "growing": 2,
+          "hidden": 77,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 0.25,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6625
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.5": {
+        "summary": {
+          "stage": "S02",
+          "label": "垫层施工",
+          "progress": 0.5,
+          "visible": 25,
+          "growing": 2,
+          "hidden": 77,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 0.5,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.775
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.75": {
+        "summary": {
+          "stage": "S02",
+          "label": "垫层施工",
+          "progress": 0.75,
+          "visible": 25,
+          "growing": 2,
+          "hidden": 77,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 0.75,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.8875
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      }
+    },
+    "S03": {
+      "0": {
+        "summary": {
+          "stage": "S03",
+          "label": "底板防水及保护层施工",
+          "progress": 0,
+          "visible": 25,
+          "growing": 1,
+          "hidden": 77,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "1": {
+        "summary": {
+          "stage": "S03",
+          "label": "底板防水及保护层施工",
+          "progress": 1,
+          "visible": 27,
+          "growing": 1,
+          "hidden": 75,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.25": {
+        "summary": {
+          "stage": "S03",
+          "label": "底板防水及保护层施工",
+          "progress": 0.25,
+          "visible": 26,
+          "growing": 2,
+          "hidden": 76,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 0.4545,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6836
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.5": {
+        "summary": {
+          "stage": "S03",
+          "label": "底板防水及保护层施工",
+          "progress": 0.5,
+          "visible": 27,
+          "growing": 3,
+          "hidden": 75,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 0.9091,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.9473
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 0.1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.478
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.75": {
+        "summary": {
+          "stage": "S03",
+          "label": "底板防水及保护层施工",
+          "progress": 0.75,
+          "visible": 27,
+          "growing": 2,
+          "hidden": 75,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 0.6,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.768
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      }
+    },
+    "S04": {
+      "0": {
+        "summary": {
+          "stage": "S04",
+          "label": "地下室底板结构施工",
+          "progress": 0,
+          "visible": 27,
+          "growing": 1,
+          "hidden": 75,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "1": {
+        "summary": {
+          "stage": "S04",
+          "label": "地下室底板结构施工",
+          "progress": 1,
+          "visible": 28,
+          "growing": 1,
+          "hidden": 74,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.25": {
+        "summary": {
+          "stage": "S04",
+          "label": "地下室底板结构施工",
+          "progress": 0.25,
+          "visible": 28,
+          "growing": 2,
+          "hidden": 74,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 0.25,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6625
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.5": {
+        "summary": {
+          "stage": "S04",
+          "label": "地下室底板结构施工",
+          "progress": 0.5,
+          "visible": 28,
+          "growing": 2,
+          "hidden": 74,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 0.5,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.775
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.75": {
+        "summary": {
+          "stage": "S04",
+          "label": "地下室底板结构施工",
+          "progress": 0.75,
+          "visible": 28,
+          "growing": 2,
+          "hidden": 74,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 0.75,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.8875
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      }
+    },
+    "S05": {
+      "0": {
+        "summary": {
+          "stage": "S05",
+          "label": "地下室外墙与内墙施工",
+          "progress": 0,
+          "visible": 28,
+          "growing": 1,
+          "hidden": 74,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "1": {
+        "summary": {
+          "stage": "S05",
+          "label": "地下室外墙与内墙施工",
+          "progress": 1,
+          "visible": 49,
+          "growing": 1,
+          "hidden": 53,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.25": {
+        "summary": {
+          "stage": "S05",
+          "label": "地下室外墙与内墙施工",
+          "progress": 0.25,
+          "visible": 49,
+          "growing": 22,
+          "hidden": 53,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 0.25,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6625
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.5": {
+        "summary": {
+          "stage": "S05",
+          "label": "地下室外墙与内墙施工",
+          "progress": 0.5,
+          "visible": 49,
+          "growing": 22,
+          "hidden": 53,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 0.5,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.775
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.75": {
+        "summary": {
+          "stage": "S05",
+          "label": "地下室外墙与内墙施工",
+          "progress": 0.75,
+          "visible": 49,
+          "growing": 22,
+          "hidden": 53,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 0.75,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.8875
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      }
+    },
+    "S06": {
+      "0": {
+        "summary": {
+          "stage": "S06",
+          "label": "地下室顶板施工",
+          "progress": 0,
+          "visible": 49,
+          "growing": 1,
+          "hidden": 53,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "1": {
+        "summary": {
+          "stage": "S06",
+          "label": "地下室顶板施工",
+          "progress": 1,
+          "visible": 50,
+          "growing": 1,
+          "hidden": 52,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.25": {
+        "summary": {
+          "stage": "S06",
+          "label": "地下室顶板施工",
+          "progress": 0.25,
+          "visible": 50,
+          "growing": 2,
+          "hidden": 52,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 0.25,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6625
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.5": {
+        "summary": {
+          "stage": "S06",
+          "label": "地下室顶板施工",
+          "progress": 0.5,
+          "visible": 50,
+          "growing": 2,
+          "hidden": 52,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 0.5,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.775
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.75": {
+        "summary": {
+          "stage": "S06",
+          "label": "地下室顶板施工",
+          "progress": 0.75,
+          "visible": 50,
+          "growing": 2,
+          "hidden": 52,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 0.75,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.8875
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      }
+    },
+    "S07": {
+      "0": {
+        "summary": {
+          "stage": "S07",
+          "label": "外墙防水及保护层施工",
+          "progress": 0,
+          "visible": 50,
+          "growing": 1,
+          "hidden": 52,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "1": {
+        "summary": {
+          "stage": "S07",
+          "label": "外墙防水及保护层施工",
+          "progress": 1,
+          "visible": 66,
+          "growing": 1,
+          "hidden": 36,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.25": {
+        "summary": {
+          "stage": "S07",
+          "label": "外墙防水及保护层施工",
+          "progress": 0.25,
+          "visible": 55,
+          "growing": 6,
+          "hidden": 47,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.5": {
+        "summary": {
+          "stage": "S07",
+          "label": "外墙防水及保护层施工",
+          "progress": 0.5,
+          "visible": 56,
+          "growing": 7,
+          "hidden": 46,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.75": {
+        "summary": {
+          "stage": "S07",
+          "label": "外墙防水及保护层施工",
+          "progress": 0.75,
+          "visible": 65,
+          "growing": 11,
+          "hidden": 37,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 0.6071,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.7721
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.42
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      }
+    },
+    "S08": {
+      "0": {
+        "summary": {
+          "stage": "S08",
+          "label": "肥槽分层回填",
+          "progress": 0,
+          "visible": 66,
+          "growing": 1,
+          "hidden": 36,
+          "excavation": 1,
+          "backfill": 0
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "1": {
+        "summary": {
+          "stage": "S08",
+          "label": "肥槽分层回填",
+          "progress": 1,
+          "visible": 86,
+          "growing": 1,
+          "hidden": 16,
+          "excavation": 1,
+          "backfill": 1
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "BACKFILL_5_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.25": {
+        "summary": {
+          "stage": "S08",
+          "label": "肥槽分层回填",
+          "progress": 0.25,
+          "visible": 74,
+          "growing": 5,
+          "hidden": 28,
+          "excavation": 1,
+          "backfill": 0.25
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.5": {
+        "summary": {
+          "stage": "S08",
+          "label": "肥槽分层回填",
+          "progress": 0.5,
+          "visible": 78,
+          "growing": 5,
+          "hidden": 24,
+          "excavation": 1,
+          "backfill": 0.5
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.75": {
+        "summary": {
+          "stage": "S08",
+          "label": "肥槽分层回填",
+          "progress": 0.75,
+          "visible": 82,
+          "growing": 5,
+          "hidden": 20,
+          "excavation": 1,
+          "backfill": 0.75
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "BACKFILL_5_W": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.55
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      }
+    },
+    "S09": {
+      "0": {
+        "summary": {
+          "stage": "S09",
+          "label": "地面恢复与顶板覆土",
+          "progress": 0,
+          "visible": 85,
+          "growing": 1,
+          "hidden": 17,
+          "excavation": 1,
+          "backfill": 1
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "BACKFILL_5_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "TOP_SOIL": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "1": {
+        "summary": {
+          "stage": "S09",
+          "label": "地面恢复与顶板覆土",
+          "progress": 1,
+          "visible": 92,
+          "growing": 1,
+          "hidden": 10,
+          "excavation": 1,
+          "backfill": 1
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "BACKFILL_5_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "TOP_SOIL": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.9
+          },
+          "GROUND_RESTORE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.9
+          }
+        }
+      },
+      "0.25": {
+        "summary": {
+          "stage": "S09",
+          "label": "地面恢复与顶板覆土",
+          "progress": 0.25,
+          "visible": 91,
+          "growing": 7,
+          "hidden": 11,
+          "excavation": 1,
+          "backfill": 1
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "BACKFILL_5_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "TOP_SOIL": {
+            "visible": true,
+            "scaleY": 0.3846,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.7154
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.5": {
+        "summary": {
+          "stage": "S09",
+          "label": "地面恢复与顶板覆土",
+          "progress": 0.5,
+          "visible": 91,
+          "growing": 7,
+          "hidden": 11,
+          "excavation": 1,
+          "backfill": 1
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "BACKFILL_5_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "TOP_SOIL": {
+            "visible": true,
+            "scaleY": 0.7692,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.8308
+          },
+          "GROUND_RESTORE": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.6
+          }
+        }
+      },
+      "0.75": {
+        "summary": {
+          "stage": "S09",
+          "label": "地面恢复与顶板覆土",
+          "progress": 0.75,
+          "visible": 92,
+          "growing": 7,
+          "hidden": 10,
+          "excavation": 1,
+          "backfill": 1
+        },
+        "pick": {
+          "SOIL_fill_PIT": {
+            "visible": false,
+            "scaleY": 0,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.26
+          },
+          "SOIL_EXCAVATION": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.58
+          },
+          "CUSHION_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_SLAB": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_BASE": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WALL_EXT_1": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "SLAB_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_MEM_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "WP_A_PROT_ROOF": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 1
+          },
+          "BACKFILL_1_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "BACKFILL_5_W": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.85
+          },
+          "TOP_SOIL": {
+            "visible": true,
+            "scaleY": 1,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.9
+          },
+          "GROUND_RESTORE": {
+            "visible": true,
+            "scaleY": 0.375,
+            "offset_mm": [
+              0,
+              0,
+              0
+            ],
+            "opacity": 0.7125
+          }
+        }
+      }
+    }
+  }
+}

@@ -15,7 +15,7 @@
   const P = {
     meta: {
       name: 'STAGE18-ARCH18-BASEMENT-WATERPROOF-BACKFILL',
-      revision: 'A1-R0',
+      revision: 'A1-R1',
       units: 'mm',
       purpose: 'ARCH-18 地下结构、防水与回填：八课统一参数真值（教学假设，非工程设计）',
       schema: 'arch18-full-v1',
@@ -75,14 +75,15 @@
       stack_total_mm: 58,
       WP_A: { membrane_t: 8, protection_t: 50, extra_t: 0 },
       WP_B: { coating_t: 4, protection_t: 30, extra_t: 24 },
-      wall_top: -1100, wall_bottom: -5200,
+      wall_top: -600, wall_bottom: -5200,
       corner_extra_w: 500, corner_extra_t: 6
     },
 
     nodes: {
       wall_slab: { plate_w: 300, plate_t: 3, extra_w: 500, extra_t: 6 },
       joint: { strip_w: 800, band_w: 300, band_t: 8, wall_len: 9000 },
-      pipe: { sleeve_d: 300, sleeve_t: 10, pipe_d: 200, pipe_t: 8, ring_w: 80, ring_t: 8, wall_len: 9000 }
+      pipe: { sleeve_d: 300, sleeve_t: 10, pipe_d: 200, pipe_t: 8, ring_w: 80, ring_t: 8, wall_len: 9000,
+        pen_len: 900, embed_len: 900, wp_patch: 1800, root_w: 220 }
     },
 
     pit: {

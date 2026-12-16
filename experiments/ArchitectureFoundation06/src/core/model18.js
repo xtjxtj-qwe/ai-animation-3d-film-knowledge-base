@@ -32,14 +32,30 @@
 
   /* ---------- 分层构造片段 ---------- */
   function soilParts(out) {
+    // 土层被拆成“坑外保留体 + 坑内可开挖体”。坑内体在 S00 内按进度真实退场，
+    // 坑外体始终保留，因此开挖后能看到基坑空间，而不是只把整层土淡出。
     for (const L of P.soil.layers) {
-      out.components.push(box(`SOIL_${L.key}`, 'soil_layer', 'soil stratum', 'soil', 'site',
-        [P.site.x0, P.site.y0, L.bottom], [P.site.x1, P.site.y1, L.top],
-        { visual_only: true, assumed: true, color: L.color, soil_key: L.key, removed_after_stage: 'S00' }));
+      const z0 = L.bottom, z1 = L.top;
+      const outside = [
+        ['W', [P.site.x0, P.site.y0, z0], [PT.x0, P.site.y1, z1]],
+        ['E', [PT.x1, P.site.y0, z0], [P.site.x1, P.site.y1, z1]],
+        ['S', [PT.x0, P.site.y0, z0], [PT.x1, PT.y0, z1]],
+        ['N', [PT.x0, PT.y1, z0], [PT.x1, P.site.y1, z1]]
+      ];
+      for (const [part, mn, mx] of outside) {
+        out.components.push(box(`SOIL_${L.key}_OUT_${part}`, 'soil_layer', 'soil stratum outside pit', 'soil', 'site',
+          mn, mx, { visual_only: true, assumed: true, soil_key: L.key, region: 'outside_pit', color: L.color,
+            note: '坑外保留土体' }));
+      }
+      out.components.push(box(`SOIL_${L.key}_PIT`, 'soil_layer', 'soil stratum removable in pit', 'soil', 'excavation',
+        [PT.x0, PT.y0, z0], [PT.x1, PT.y1, z1],
+        { visual_only: true, assumed: true, soil_key: L.key, region: 'pit_removable', color: L.color,
+          removed_after_stage: 'S00', note: '坑内可开挖土体，S00 期间自上而下退场' }));
     }
     out.components.push(box('SOIL_EXCAVATION', 'soil_excavation', 'excavation void', 'soil', 'excavation',
       [PT.x0, PT.y0, PT.bottom], [PT.x1, PT.y1, 0],
-      { visual_only: true, teaching_only: true, void: true, note: '基坑开挖范围为教学设定，非支护设计' }));
+      { visual_only: true, teaching_only: true, void: true, region: 'excavation_void',
+        note: '基坑开挖范围为教学设定，非支护设计；进度状态表达坑内土体退场后形成的空间' }));
     out.components.push(box('GW_PLANE', 'groundwater', 'groundwater level', 'water', 'site',
       [PT.x0, PT.y0, P.soil.groundwater_z - 20], [PT.x1, PT.y1, P.soil.groundwater_z + 20],
       { visual_only: true, assumed: true, level_mm: P.soil.groundwater_z, note: '教学水位，无渗流/压力/抗浮计算' }));
@@ -103,62 +119,89 @@
     r.push(rel('R_CUSHION_SLAB', 'support', 'SLAB_BASE', 'CUSHION_BASE', '底板坐于垫层及防水保护层之上'));
   }
 
-  function wallWaterproof(out, sys, layerId, protId, extraId) {
+  function offsetBox(axis, side, surface, d1, d2, spanA, z0, z1) {
+    const a = surface + side * d1, b = surface + side * d2;
+    const lo = Math.min(a, b), hi = Math.max(a, b);
+    if (axis === 0) return [[lo, spanA[0], z0], [hi, spanA[1], z1]];
+    return [[spanA[0], lo, z0], [spanA[1], hi, z1]];
+  }
+
+  function wallWaterproof(out, sys, layerId, protId, levelId) {
     const cfg = WP[sys], c = out.components, r = out.relations;
-    const wt = B.wall_t, z0 = WP.wall_bottom, z1 = WP.wall_top;
     const t = sys === 'WP_A' ? cfg.membrane_t : cfg.coating_t;
     const pt = cfg.protection_t, et = cfg.extra_t || 0;
+    const z0 = WP.wall_bottom, z1 = WP.wall_top;
     const faces = [
-      [1, [B.x0-t, B.y0, z0], [B.x0, B.y1, z1], [-pt-et, 0]],
-      [2, [B.x1, B.y0, z0], [B.x1+t, B.y1, z1], [0, pt+et]],
-      [3, [B.x0, B.y0-t, z0], [B.x1, B.y0, z1], [0, 0]],
-      [4, [B.x0, B.y1, z0], [B.x1, B.y1+t, z1], [0, 0]]
+      [1, 0, -1, B.x0, [B.y0, B.y1]],
+      [2, 0,  1, B.x1, [B.y0, B.y1]],
+      [3, 1, -1, B.y0, [B.x0, B.x1]],
+      [4, 1,  1, B.y1, [B.x0, B.x1]]
     ];
-    // 南北向保护/找平层需在 y 方向外扩；东西向在 x 方向外扩。
-    faces.forEach(([i, mn, mx, dx], k) => {
-      const id = `${layerId}_${i}`, pid = `${protId}_${i}`;
-      c.push(box(id, sys === 'WP_A' ? 'wp_membrane' : 'wp_coating',
-        sys === 'WP_A' ? 'external membrane waterproof' : 'external coating waterproof',
-        'waterproof', sysId(sys), mn, mx,
-        { layer_index: 2, system_side: sys, method: cfg.method, note: '附加防水层，厚度教学假设' }));
-      const pmn = mn.slice(), pmx = mx.slice();
-      if (i === 1) { pmn[0] -= (pt+et); pmx[0] = mn[0]; }
-      else if (i === 2) { pmn[0] = mx[0]; pmx[0] += (pt+et); }
-      else if (i === 3) { pmn[1] -= (pt+et); pmx[1] = mn[1]; }
-      else { pmn[1] = mx[1]; pmx[1] += (pt+et); }
-      c.push(box(pid, 'wp_protection', 'waterproof protection layer', 'waterproof', sysId(sys), pmn, pmx,
-        { layer_index: 3, system_side: sys, note: '保护层位于防水层外侧' }));
-      r.push(rel(`R_${sys}_COVER_W${i}`, 'wp_covers', id, `WALL_EXT_${k+1}`, '防水层覆盖外墙外表面'));
-      r.push(rel(`R_${sys}_PROT_W${i}`, 'wp_protected_by', id, pid, '保护层位于防水层外侧'));
+    const mainType = sys === 'WP_A' ? 'wp_membrane' : 'wp_coating';
+    faces.forEach(([i, axis, side, surface, span]) => {
+      const mn0 = [0, 0, 0], mx0 = [0, 0, 0];
+      // 找平/基面层紧贴结构面，防水层居中，保护层位于最外侧。
+      const stack = [];
+      if (levelId && et > 0) stack.push({ id: `${levelId}_${i}`, type: 'wp_extra', role: 'wall leveling layer', layer: 2, d1: 0, d2: et, note: '墙面找平/基面层紧贴结构面，不是墙角局部附加块' });
+      stack.push({ id: `${layerId}_${i}`, type: mainType,
+        role: sys === 'WP_A' ? 'external membrane waterproof' : 'external coating waterproof',
+        layer: levelId ? 3 : 2, d1: levelId ? et : 0, d2: (levelId ? et : 0) + t,
+        note: '附加防水层，厚度教学假设' });
+      stack.push({ id: `${protId}_${i}`, type: 'wp_protection', role: 'waterproof protection layer',
+        layer: levelId ? 4 : 3, d1: (levelId ? et : 0) + t, d2: (levelId ? et : 0) + t + pt,
+        note: '保护层位于防水层外侧' });
+      for (const s of stack) {
+        const [mn, mx] = offsetBox(axis, side, surface, s.d1, s.d2, span, z0, z1);
+        c.push(box(s.id, s.type, s.role, 'waterproof', sysId(sys), mn, mx,
+          { layer_index: s.layer, system_side: sys, method: cfg.method, note: s.note }));
+      }
+      r.push(rel(`R_${sys}_COVER_W${i}`, 'wp_covers', `${layerId}_${i}`, `WALL_EXT_${i}`, '防水层覆盖外墙外表面'));
+      r.push(rel(`R_${sys}_PROT_W${i}`, 'wp_protected_by', `${layerId}_${i}`, `${protId}_${i}`, '保护层位于防水层外侧'));
+      if (levelId && et > 0) r.push(rel(`R_${sys}_LEVEL_W${i}`, 'adjacent', `${levelId}_${i}`, `WALL_EXT_${i}`, '找平层紧贴结构墙面'));
     });
-    if (extraId) {
-      c.push(box(extraId, 'wp_extra', 'leveling / additional layer', 'waterproof', sysId(sys),
-        [B.x0-pt-et, B.y0-pt-et, WP.wall_bottom], [B.x0-pt, B.y0-pt, WP.wall_bottom+WP.corner_extra_t],
-        { layer_index: 3, teaching_only: true, note: '体系 B 找平层，教学表达' }));
-    }
   }
 
   function waterproofParts(out, sys) {
     const cfg = WP[sys], c = out.components, r = out.relations;
-    const bottom = B.cushion.bottom + B.cushion.t; // -6100
+    const type = sys === 'WP_A' ? 'wp_membrane' : 'wp_coating';
     const t = sys === 'WP_A' ? cfg.membrane_t : cfg.coating_t;
     const pt = cfg.protection_t, et = cfg.extra_t || 0;
-    const type = sys === 'WP_A' ? 'wp_membrane' : 'wp_coating';
-    const memId = `${sys}_MEM_SLAB`, protId = `${sys}_PROT_SLAB`;
-    c.push(box(memId, type, 'base slab waterproof layer', 'waterproof', sysId(sys),
-      [B.x0, B.y0, bottom], [B.x1, B.y1, bottom+t],
-      { layer_index: 2, system_side: sys, method: cfg.method, note: '底板下附加防水层' }));
-    c.push(box(protId, 'wp_protection', 'base slab waterproof protection', 'waterproof', sysId(sys),
-      [B.x0, B.y0, bottom+t], [B.x1, B.y1, bottom+t+pt],
-      { layer_index: 3, system_side: sys, note: '保护层在防水层之上、结构底板之下' }));
-    if (et > 0) c.push(box(`${sys}_EXTRA_SLAB`, 'wp_extra', 'leveling layer', 'waterproof', sysId(sys),
-      [B.x0, B.y0, bottom+t+pt], [B.x1, B.y1, bottom+t+pt+et],
-      { layer_index: 3, system_side: sys, teaching_only: true }));
-    wallWaterproof(out, sys, `${sys}_MEM_WALL`, `${sys}_PROT_WALL`, sys === 'WP_B' ? 'WP_B_EXTRA_WALL' : null);
+    const slabBottom = B.cushion.bottom + B.cushion.t; // -6100
+    const roofTop = B.roof_top;                        // -600
+    const leveling = et > 0;
+    const memId = `${sys}_MEM_SLAB`, protId = `${sys}_PROT_SLAB`, levelId = `${sys}_LEVEL_SLAB`;
+    const roofMemId = `${sys}_MEM_ROOF`, roofProtId = `${sys}_PROT_ROOF`, roofLevelId = `${sys}_LEVEL_ROOF`;
+
+    function stack(ids, z0, note) {
+      let cursor = z0;
+      if (leveling) {
+        c.push(box(ids.level, 'wp_extra', `${note} leveling layer`, 'waterproof', sysId(sys),
+          [B.x0, B.y0, cursor], [B.x1, B.y1, cursor + et],
+          { layer_index: 2, system_side: sys, teaching_only: true, note: '找平层紧贴结构基层' }));
+        cursor += et;
+      }
+      c.push(box(ids.mem, type, `${note} waterproof layer`, 'waterproof', sysId(sys),
+        [B.x0, B.y0, cursor], [B.x1, B.y1, cursor + t],
+        { layer_index: leveling ? 3 : 2, system_side: sys, method: cfg.method, note: '附加防水层' }));
+      cursor += t;
+      c.push(box(ids.prot, 'wp_protection', `${note} waterproof protection`, 'waterproof', sysId(sys),
+        [B.x0, B.y0, cursor], [B.x1, B.y1, cursor + pt],
+        { layer_index: leveling ? 4 : 3, system_side: sys, note: '保护层位于防水层之上、结构层之下' }));
+    }
+    // 底板防水叠层：WP_A 为膜+保护层；WP_B 为找平层+涂层+保护层。
+    stack({ level: levelId, mem: memId, prot: protId }, slabBottom, 'base slab');
+    // 顶板防水叠层位于结构顶板之上、覆土之下。
+    stack({ level: roofLevelId, mem: roofMemId, prot: roofProtId }, roofTop, 'roof slab');
+
+    wallWaterproof(out, sys, `${sys}_MEM_WALL`, `${sys}_PROT_WALL`, leveling ? `${sys}_LEVEL_WALL` : null);
+
     r.push(rel(`R_${sys}_COVER_SLAB`, 'wp_covers', memId, 'CUSHION_BASE', '防水层覆盖垫层顶面'));
     r.push(rel(`R_${sys}_PROT_SLAB`, 'wp_protected_by', memId, protId, '保护层位于防水层之上'));
+    r.push(rel(`R_${sys}_COVER_ROOF`, 'wp_covers', roofMemId, 'SLAB_ROOF', '顶板防水层覆盖顶板结构面'));
+    r.push(rel(`R_${sys}_PROT_ROOF`, 'wp_protected_by', roofMemId, roofProtId, '顶板保护层位于防水层之上'));
     r.push(rel(`R_${sys}_CONTINUE`, 'wp_continuous', memId, `${sys}_MEM_WALL_1`, '底板与侧墙防水层在阴角处连续（概念）'));
     r.push(rel(`R_${sys}_CONTINUE2`, 'wp_continuous', `${sys}_MEM_WALL_1`, `${sys}_MEM_WALL_2`, '侧墙四周防水层连续（概念）'));
+    r.push(rel(`R_${sys}_CONTINUE_ROOF`, 'wp_continuous', `${sys}_MEM_WALL_2`, roofMemId, '侧墙防水上翻至顶板并形成封闭壳体（概念）'));
   }
 
   function nodeParts(out, which) {
@@ -173,7 +216,7 @@
       c.push(box('WP_A_MEM_SLAB', 'wp_membrane', 'base waterproof at corner', 'waterproof', 'wp_A',
         [x, y, -6100], [x+6000, y+6000, -6092], { layer_index: 2 }));
       c.push(box('WP_A_MEM_WALL_1', 'wp_membrane', 'wall waterproof at corner', 'waterproof', 'wp_A',
-        [x-WP.WP_A.membrane_t, y, z1], [x, y+6000, B.roof_bottom], { layer_index: 2 }));
+        [x-WP.WP_A.membrane_t, y, z1], [x, y+6000, WP.wall_top], { layer_index: 2 }));
       c.push(box('NODE_WS_EXTRA', 'wp_extra', 'corner additional layer', 'waterproof', 'wp_A',
         [x-WP.corner_extra_w, y-WP.corner_extra_w, -6100-WP.corner_extra_t],
         [x+WP.corner_extra_w, y+WP.corner_extra_w, -6100],
@@ -201,24 +244,49 @@
         { layer_index: 4, teaching_only: true }));
       r.push(rel('R_JOINT_AT', 'joint_at', 'NODE_JOINT_STRIP', 'WALL_EXT_1', '后浇带位于外墙施工缝处'));
     } else if (which === 'NODE_PIPE') {
-      const L = ND.pipe.wall_len, cx = B.x0+L/2, cy = B.y0+B.wall_t/2, cz = -3000;
+      // 管道轴线沿 Y 穿过墙厚；这是穿墙节点的真实方向，不再用竖向管线冒充。
+      const L = ND.pipe.wall_len, pen = ND.pipe.pen_len, embed = ND.pipe.embed_len;
+      const cx = B.x0+L/2, cy = B.y0+B.wall_t/2, cz = -3000;
+      const sd = ND.pipe.sleeve_d, st = ND.pipe.sleeve_t, pd = ND.pipe.pipe_d;
+      const rw = ND.pipe.ring_w, rt = ND.pipe.ring_t, root = ND.pipe.root_w;
       c.push(box('WALL_EXT_1', 'wall_exterior', 'wall with penetration', 'structure', 'basement',
         [B.x0, B.y0, z1], [B.x0+L, B.y0+B.wall_t, B.roof_bottom], { layer_index: 4, node_ref: true }));
       c.push(box('NODE_PIPE_SLEEVE', 'sleeve', 'waterproof sleeve', 'node', 'joint',
-        [cx-ND.pipe.sleeve_d/2-ND.pipe.sleeve_t, cy-ND.pipe.sleeve_d/2-ND.pipe.sleeve_t, cz-ND.pipe.sleeve_d/2-ND.pipe.sleeve_t],
-        [cx+ND.pipe.sleeve_d/2+ND.pipe.sleeve_t, cy+ND.pipe.sleeve_d/2+ND.pipe.sleeve_t, cz+ND.pipe.sleeve_d/2+ND.pipe.sleeve_t],
+        [cx-sd/2-st, cy-pen/2, cz-sd/2-st], [cx+sd/2+st, cy+pen/2, cz+sd/2+st],
         { layer_index: 4, teaching_only: true }));
       c.push(box('NODE_PIPE_BODY', 'pipe', 'penetrating pipe', 'node', 'joint',
-        [cx-ND.pipe.pipe_d/2, cy-ND.pipe.pipe_d/2, cz-1200],
-        [cx+ND.pipe.pipe_d/2, cy+ND.pipe.pipe_d/2, cz+1200],
+        [cx-pd/2, cy-pen/2-embed, cz-pd/2], [cx+pd/2, cy+pen/2+embed, cz+pd/2],
         { layer_index: 4, teaching_only: true }));
       c.push(box('NODE_PIPE_RING', 'wp_extra', 'waterstop wing ring', 'node', 'joint',
-        [cx-ND.pipe.sleeve_d/2-ND.pipe.ring_w, cy-ND.pipe.sleeve_d/2-ND.pipe.ring_w, cz-ND.pipe.ring_t/2],
-        [cx+ND.pipe.sleeve_d/2+ND.pipe.ring_w, cy+ND.pipe.sleeve_d/2+ND.pipe.ring_w, cz+ND.pipe.ring_t/2],
-        { layer_index: 4, teaching_only: true }));
+        [cx-sd/2-rw, cy-rt/2, cz-sd/2-rw], [cx+sd/2+rw, cy+rt/2, cz+sd/2+rw],
+        { layer_index: 4, teaching_only: true, note: '翼环是钢止水构造，不等同于防水层连续' }));
+
+      const wpT = WP.WP_A.membrane_t;
+      const patch = ND.pipe.wp_patch;
+      c.push(box('NODE_PIPE_WP_WALL', 'wp_membrane', 'large-area waterproof at pipe wall face', 'waterproof', 'wp_A',
+        [cx-patch/2, B.y0-wpT, cz-patch/2], [cx+patch/2, B.y0, cz+patch/2],
+        { layer_index: 2, system_side: 'WP_A', method: WP.WP_A.method,
+          note: '穿墙处大面防水层，与外墙防水层连续' }));
+      const inner = sd/2+st, outer = inner+root;
+      const rootY0 = B.y0-wpT-root, rootY1 = B.y0-wpT;
+      const strips = [
+        ['W', [cx-outer, cz-outer], [cx-inner, cz+outer]],
+        ['E', [cx+inner, cz-outer], [cx+outer, cz+outer]],
+        ['S', [cx-inner, cz-outer], [cx+inner, cz-inner]],
+        ['N', [cx-inner, cz+inner], [cx+inner, cz+outer]]
+      ];
+      for (const [side, mn2, mx2] of strips) {
+        c.push(box(`NODE_PIPE_WP_ROOT_${side}`, 'wp_extra', 'pipe root additional waterproof / termination',
+          'waterproof', 'wp_A', [mn2[0], rootY0, mn2[1]], [mx2[0], rootY1, mx2[1]],
+          { layer_index: 4, system_side: 'WP_A', teaching_only: true,
+            note: '管根附加防水与收头（矩形分层示意，非密封材料验算）' }));
+        r.push(rel(`R_PIPE_WP_ROOT_${side}`, 'wp_continuous', 'NODE_PIPE_WP_WALL',
+          `NODE_PIPE_WP_ROOT_${side}`, '管根附加层与大面防水层连续'));
+      }
       r.push(rel('R_PIPE_PIERCE', 'pierces', 'NODE_PIPE_BODY', 'WALL_EXT_1', '管道穿墙'));
       r.push(rel('R_PIPE_SLEEVE', 'sleeved_by', 'NODE_PIPE_BODY', 'NODE_PIPE_SLEEVE', '管道由套管包裹'));
-      r.push(rel('R_PIPE_RING', 'wp_continuous', 'NODE_PIPE_RING', 'NODE_PIPE_SLEEVE', '翼环与套管形成止水节点'));
+      r.push(rel('R_PIPE_RING', 'waterstops', 'NODE_PIPE_RING', 'NODE_PIPE_SLEEVE', '翼环与套管形成钢止水节点，不替代防水连续关系'));
+      r.push(rel('R_PIPE_WP_COVER', 'wp_covers', 'NODE_PIPE_WP_WALL', 'WALL_EXT_1', '大面防水覆盖穿墙外墙'));
     }
   }
 
@@ -242,13 +310,15 @@
       r.push(rel(`R_BF_${i}`, 'backfills', `BACKFILL_${i}_W`, 'WALL_EXT_3', '回填与肥槽对应关系'));
     }
     if (count >= BF.layers) {
+      // 顶板防水/保护层占 stack_total_mm，覆土必须压在其上而非直接压结构顶板。
+      const coverZ0 = B.roof_top + WP.stack_total_mm;
       c.push(box('TOP_SOIL', 'top_soil', 'roof slab cover soil', 'backfill', 'backfill',
-        [B.x0, B.y0, B.roof_top], [B.x1, B.y1, B.roof_top+BF.top_soil_t],
+        [B.x0, B.y0, coverZ0], [B.x1, B.y1, coverZ0+BF.top_soil_t],
         { layer_index: BF.layers+1, teaching_assumption: true }));
       c.push(box('GROUND_RESTORE', 'restored_ground', 'restored ground surface', 'backfill', 'backfill',
         [PT.x0, PT.y0, -20], [PT.x1, PT.y1, 0],
         { layer_index: BF.layers+2, teaching_assumption: true }));
-      r.push(rel('R_TOP_SOIL', 'support', 'TOP_SOIL', 'SLAB_ROOF', '顶板覆土位于顶板之上'));
+      r.push(rel('R_TOP_SOIL', 'support', 'TOP_SOIL', 'SLAB_ROOF', '顶板覆土位于顶板防水保护层之上'));
     }
   }
 

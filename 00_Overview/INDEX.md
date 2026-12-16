@@ -2,10 +2,10 @@
 
 > Agent 首读入口。任务开始 → 读本文件 → 判断领域 → 读条目 → 按状态与规则类别使用 → 验证后交付。
 
-- 版本：V1.5（第二十一阶段：**ARCH-18 地下结构、防水与回填 开发完成 / 待独立审核**；ARCH-17 已归档，ARCH-19 仍未开始；2026-12-16）
+- 版本：V1.6（第二十一阶段：**ARCH-18 地下结构、防水与回填 开发完成 / 待独立审核**（ARCH-18-FIX-01 后）；ARCH-17 已归档，ARCH-19 仍未开始；2026-12-16）
 - 最后更新：2026-12-16
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 开发完成 / 待独立审核**，实验目录 `experiments/ArchitectureFoundation06/`，基线 `9ccf9913a5dfb7392163021ae8d7b98aa0426702`；八课 ARCH-18-01～08 + 术语表 + 5 类知识文档；十场景 52 项模型检查 ×10 = 520/520；两套防水体系 + 三类地下防水节点 + 基坑水位肥槽回填 + S00～S09 施工状态机；真实性等级 **STRUCTURE_VALIDATED**；GAP-130～143 OPEN；ARCH-19 仍未开始，详见 §42）。此前归档分支保留：`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（正式审核通过 2026-12-16），实验目录 `experiments/ArchitectureFoundation05/`，基线 `6ad12469b32d41e232a84ddeedd12927d3ed9de4`；八课 ARCH-17-01～08 + 术语表 + 3 篇知识文档；五场景 A/B/C/D/TYPES 分别为 420/63/261/144/208 构件，几何 hash `05b7b95d`/`4dbe12d9`/`8b5ced93`/`e12c072a`/`a9725a3d`；模型检查 5×50=250/250、Node 56/56、负向 38/38、哈希 9/9、浏览器 29/29、Blender 28/28、视频 6/6、最终审计 27/27；12 s 教学短片 `renders/ARCH17_foundation_lesson.mp4` sha256 `b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf`；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～129 OPEN；ARCH-18、ARCH-19 仍未开始；归档提交 `338f17dd13b4f0961af6dbbb456f540a4c0b32df`，SHA 回填提交为分支最终 HEAD（`git rev-parse HEAD`），详见 §41）。此前归档分支保留：`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，审核通过 2026-12-16，技术基线 `62d2b94350a7bf7e12034cc09b28c50d7d0bb857`；学习范围 ARCH-13 场地与建筑群、ARCH-14 施工过程、ARCH-15 街区尺度、ARCH-16 程序化与镜头；模型 506 构件 / 320 关系 / 几何 hash `e92ecf33` / full hash `915f7ac2`（stage19-full-v2），结构检查 37/37、Node 37/37、FIX 专项 22/22、hash 专项 5/5、浏览器 23/23，真实性等级仍为 **STRUCTURE_VALIDATED**，未提升；GAP-114～122 全部 OPEN，见 §40）；`learning/architecture-foundation-03`（**Stage 18 已正式通过 / 已归档**；ARCH-10~12；1731/2092/`3ddaa824`；检查 26/26、Node 50/50、浏览器 20/20；统一 ARCH 编号口径，ARCH-17/18/19 仍为必修，见 §39 与 §39.8）；第十七阶段 `learning/architecture-foundation-02`（ARCH-05～09）经三轮修正后**已完成并审核通过**，归档提交 `4360717`（1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（A01–A04）已归档 `412e078`；第十五阶段及更早机械分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 开发完成 / 待独立审核**，实验目录 `experiments/ArchitectureFoundation06/`，基线 `9ccf9913a5dfb7392163021ae8d7b98aa0426702`；八课 ARCH-18-01～08 + 术语表 + 5 类知识文档；ARCH-18-FIX-01 后十场景 58 项三分类检查 PASS 432/432、FAIL 0、NOT_APPLICABLE 158（负向 20/20、进度 7/7、Node 67/67、哈希 8/8、浏览器 33/33、Blender 87/87、逐帧图版 360/360 且 `camera_motion_used=false`）；`stateAtProgress` 阶段内真实构件进度 + 坑内/坑外土体分段 + 顶板防水与保护层 + WP_B 四面完整找平层 + 穿墙管大面防水与四个管根收头 + `waterstops`/`wp_continuous` 拆分；真实性等级 **STRUCTURE_VALIDATED**；GAP-130～148 OPEN；ARCH-19 仍未开始，详见 §42）。此前归档分支保留：`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（正式审核通过 2026-12-16），实验目录 `experiments/ArchitectureFoundation05/`，基线 `6ad12469b32d41e232a84ddeedd12927d3ed9de4`；八课 ARCH-17-01～08 + 术语表 + 3 篇知识文档；五场景 A/B/C/D/TYPES 分别为 420/63/261/144/208 构件，几何 hash `05b7b95d`/`4dbe12d9`/`8b5ced93`/`e12c072a`/`a9725a3d`；模型检查 5×50=250/250、Node 56/56、负向 38/38、哈希 9/9、浏览器 29/29、Blender 28/28、视频 6/6、最终审计 27/27；12 s 教学短片 `renders/ARCH17_foundation_lesson.mp4` sha256 `b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf`；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～129 OPEN；ARCH-18、ARCH-19 仍未开始；归档提交 `338f17dd13b4f0961af6dbbb456f540a4c0b32df`，SHA 回填提交为分支最终 HEAD（`git rev-parse HEAD`），详见 §41）。此前归档分支保留：`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，审核通过 2026-12-16，技术基线 `62d2b94350a7bf7e12034cc09b28c50d7d0bb857`；学习范围 ARCH-13 场地与建筑群、ARCH-14 施工过程、ARCH-15 街区尺度、ARCH-16 程序化与镜头；模型 506 构件 / 320 关系 / 几何 hash `e92ecf33` / full hash `915f7ac2`（stage19-full-v2），结构检查 37/37、Node 37/37、FIX 专项 22/22、hash 专项 5/5、浏览器 23/23，真实性等级仍为 **STRUCTURE_VALIDATED**，未提升；GAP-114～122 全部 OPEN，见 §40）；`learning/architecture-foundation-03`（**Stage 18 已正式通过 / 已归档**；ARCH-10~12；1731/2092/`3ddaa824`；检查 26/26、Node 50/50、浏览器 20/20；统一 ARCH 编号口径，ARCH-17/18/19 仍为必修，见 §39 与 §39.8）；第十七阶段 `learning/architecture-foundation-02`（ARCH-05～09）经三轮修正后**已完成并审核通过**，归档提交 `4360717`（1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（A01–A04）已归档 `412e078`；第十五阶段及更早机械分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -2534,7 +2534,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ## 42. 第二十一阶段 · 地下结构、防水与回填（ARCH-18）
 
-> 分支 `learning/architecture-foundation-06`；基线 `9ccf9913a5dfb7392163021ae8d7b98aa0426702`（远程 `learning/architecture-foundation-05` 归档后 HEAD）；实验目录 `experiments/ArchitectureFoundation06/`。当前状态：**开发完成 / 待独立审核**（未正式审核、未归档）。ARCH-19 楼盖体系与楼板类型仍为独立“未开始”必修课程，未合并、未删减；建筑基础体系总课程数仍为 19（16 原定 + 3 追加）。统一接口见该目录 `CONVENTIONS.md`。
+> 分支 `learning/architecture-foundation-06`；基线 `9ccf9913a5dfb7392163021ae8d7b98aa0426702`（远程 `learning/architecture-foundation-05` 归档后 HEAD）；实验目录 `experiments/ArchitectureFoundation06/`。当前状态：**开发完成 / 待独立审核**（未正式审核、未归档；已完成 ARCH-18-FIX-01 定点修正并重新提交证据，待独立复审）。ARCH-19 楼盖体系与楼板类型仍为独立“未开始”必修课程，未合并、未删减；建筑基础体系总课程数仍为 19（16 原定 + 3 追加）。统一接口见该目录 `CONVENTIONS.md`。
 
 ### 42.1 课程与正式知识条目
 - **八课文档**（`experiments/ArchitectureFoundation06/lessons/`）：`ARCH-18-01-underground-space-basics`（地下空间与地坪/首层/基础关系、平面剖面、出入口）、`02-basement-structure`（底板/外墙/内墙/柱梁/顶板与上部结构）、`03-wall-slab-roof-construction`（分层构造与交接）、`04-waterproofing-system`（WP_A 外贴卷材 / WP_B 涂料+结构自防水、内外防水、保护层与连续性）、`05-joints-penetrations`（施工缝/后浇带/止水钢板/止水带/穿墙套管）、`06-excavation-groundwater-backfill`（基坑/水位/肥槽/分层回填/覆土）、`07-construction-stages`（S00～S09 阶段状态机与互斥）、`08-procedural-modeling-validation`（参数化综合场景与验证）；`GLOSSARY.md` 术语表。
@@ -2544,20 +2544,21 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 ### 42.2 模型、场景与资产
 - **唯一参数源**：`config/basement.js`；场地 60000×44000 mm，地下室 36000×24000 mm，默认 1 层（支持 1~2 层）；底板顶 -5200 / 底 -6042，顶板 -1100~-600，外墙 350；基坑底 -7200、肥槽 800、水位 -2000；回填 5×1440；全部为教学假设。
 - **十场景**：`FULL`、`SECTION`、`WP_A`、`WP_B`、`NODE_WALL_SLAB`、`NODE_JOINT`、`NODE_PIPE`、`BACKFILL_BEFORE`、`BACKFILL_DURING`、`BACKFILL_AFTER`。
-- **两套防水体系**：WP_A 外贴卷材 8 + 保护层 50；WP_B 涂料 4 + 保护层 30 + 找平层 24；叠合总厚均 58 mm；均表达底板下防水与侧墙外防水、保护层及 `wp_continuous` 连续关系。
-- **三类节点**：墙—底板交接（附加层 + 止水钢板）、施工缝/后浇带（后浇带 + 止水带）、穿墙管道（套管 + 管道 + 翼环），均为独立构件与关系，不以文字标签代替构造。
-- **核心代码**：`src/core/model18.js`（双哈希 `arch18-full-v1`）、`src/core/simulation18.js`（S00～S09 构件真实出现/长高/隐藏）、`src/validation/checks.js`（52 项检查）。
+- **两套防水体系**：WP_A 外贴卷材 8 + 保护层 50；WP_B 找平层 24 + 涂料 4 + 保护层 30；叠合总厚均 58 mm；均表达底板下防水、侧墙外防水（四面完整）、**顶板防水 + 保护层 + 覆土层次**、保护层及 `wp_continuous` 连续关系；`waterproof.wall_top` 为 -600，侧墙防水上翻至顶板顶。
+- **三类节点**：墙—底板交接（附加层 + 止水钢板）、施工缝/后浇带（后浇带 + 止水带）、穿墙管道（套管 + 管道 + 翼环沿 Y 穿墙 + 大面防水 `NODE_PIPE_WP_WALL` + 四个管根收头 `NODE_PIPE_WP_ROOT_W/E/S/N`）；`R_PIPE_RING` 使用 `waterstops`，不冒充 `wp_continuous`；均为独立构件与关系。
+- **核心代码**：`src/core/model18.js`（双哈希 `arch18-full-v1`；土体坑内/坑外分段）、`src/core/simulation18.js`（`stateAtProgress(stageId, progress, scenario)` 阶段内真实构件进度，`stateAt` 为 `progress=0.02` 旧语义）、`src/validation/checks.js`（58 项检查，按场景三分类 PASS/FAIL/NOT_APPLICABLE，必需构件缺失判 FAIL）。
 - **渲染与图纸**：`drawings/` 地下空间剖面、结构分层、防水体系对比、三类节点、施工时间轴、基坑回填剖面；`renders/` 教学短片与视图/关键帧；`assets/` Blender 分层构造与节点资产。
 
 ### 42.3 验证结果（以 `validation/*.json` 为权威源）
-- 模型层：52 项检查 ×10 场景 = **520/520**（几何尺寸/空间关系、防水位置与层次、节点同轴相交、回填不侵入内部、水位参数一致、阶段顺序与哈希确定性）。
-- 其余 Node、负向、哈希、浏览器、截图、Blender、视频、最终审计与文档一致性检查的结果、日志与 SHA 见 `STAGE18_REPORT.md` §5–§8 与 `validation/` 权威 JSON。
+- 模型层：58 项检查按场景三分类，10 场景合计 **PASS 432/432、FAIL 0、NOT_APPLICABLE 158**（FULL/SECTION 各 58 适用 +1 NA；WP_A 50+9；WP_B 51+8；NODE_WALL_SLAB 25+34；NODE_JOINT 19+40；NODE_PIPE 27+32；BACKFILL_BEFORE 45+14；BACKFILL_DURING 49+10；BACKFILL_AFTER 50+9）；NOT_APPLICABLE 不计入通过数。
+- 专项层：负向测试 20/20（含 NEG-15～20：顶板防水/保护层缺失、管根收头缺失、翼环冒充防水连续、WP_B 找平层局部块、坑内土体缺失）；进度采样 PG-01～07 7/7（`validation/progress_state_tests.json`）；逐帧构件状态证据 360 帧、`component_state_changes=359`、`camera_motion_used=false`（`validation/component_progress_evidence.json`）；Node 67/67、哈希 8/8、浏览器 33/33（含 B13～B15 固定相机证据）、Blender 87/87。
+- 其余截图、视频、最终审计与文档一致性检查的结果、日志与 SHA 见 `STAGE18_REPORT.md` §5–§8 与 `validation/` 权威 JSON。
 - 8/8 等文档检查属于文档一致性层，不得与模型/结构测试混为一谈。
 
 ### 42.4 真实性等级、GAP 与保护
 - **真实性等级：STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED）；**未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED**。
 - **未验证**：地勘、水压力/渗流、抗浮、土压力、结构承载力与沉降、防水等级与规范符合性、基坑支护稳定、回填压实度、配筋与裂缝、施工机械与安全。
-- **GAP**：新增 GAP-130～143 全部 OPEN；GAP-123～129 保持 OPEN，未被关闭、覆盖或重编号；GAP-114 保持 OPEN。
+- **GAP**：新增 GAP-130～148 全部 OPEN（GAP-144～148 由 ARCH-18-FIX-01 登记）；GAP-123～129 保持 OPEN，未被关闭、覆盖或重编号；GAP-114 保持 OPEN。
 - **保护**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 实验目录与归档提交未修改；ARCH-17 模型、参数、视频、资产与验证证据未动；ARCH-19 未启动；用户未跟踪 `.miora` / `.miora` 类文件未提交。
 
 ### 42.5 提交与调用

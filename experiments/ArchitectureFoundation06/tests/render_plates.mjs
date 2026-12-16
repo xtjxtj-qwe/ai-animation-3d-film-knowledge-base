@@ -1,112 +1,172 @@
-// ARCH-18 逐帧底片：用真实 Three.js 场景按帧改变场景/阶段/剖切/相机，写入 360 张 JPEG。
-// 不是“静止画面 + 字幕”；每帧都有对象状态、剖切或相机位置的真实变化。
+// ARCH-18-FIX-01 plates: every rendered frame is driven by stateAtProgress real component state.
+// Camera is fixed inside each shot; camera movement is never used as construction evidence.
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { startSession, sleep, EXP_DIR } from './browser_harness.mjs';
+import { fileURLToPath } from 'node:url';
+import { startSession, sleep } from './browser_harness.mjs';
 
 const SCENE = 'experiments/ArchitectureFoundation06/src/scenes/index.html';
-const OUT = 'renders/plates';
-const META = 'src/remotion/lesson_meta.json';
-const N = 360, FPS = 30;
-const baseMeta = JSON.parse(fs.readFileSync(path.join(EXP_DIR, META), 'utf8'));
+const EXP_DIR = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const META = path.join(EXP_DIR, 'src', 'remotion', 'lesson_meta.json');
+const OUT = path.join(EXP_DIR, 'renders', 'plates');
+const N = 360;
+const stageLabels = ['基坑开挖','坑底处理与验槽','垫层施工','底板防水及保护层','底板结构','外墙与柱梁','顶板施工','外墙/顶板防水','肥槽分层回填','地面恢复与覆土'];
 
-const chapters = baseMeta.chapters;
-const stageLabels = ['基坑开挖','坑底处理','垫层施工','底板防水','底板结构','地下室外墙','顶板施工','外墙防水','分层回填','地面恢复'];
-function chapterOf(f) { return chapters.find(c => f >= c.start && f < c.end) || chapters[chapters.length-1]; }
+// Each shot keeps a fixed camera; only component states driven by stateAtProgress change.
+// Soil/groundwater layers are hidden in interior construction shots so thin layers stay readable.
 function framePlan(f) {
-  const ch = chapterOf(f);
-  const rel = f - ch.start, len = ch.end - ch.start;
-  let scenario = 'FULL', stage = 'S00', view = 'overview', cut = null, camera = 'overview';
-  let subtitle = '';
-  if (ch.id === 'CH-A') {
-    scenario = 'FULL'; stage = rel < 36 ? 'S00' : 'S01'; view = rel < 24 ? 'overview' : 'section';
-    subtitle = rel < 36 ? '基坑开挖至 -7.2m；土层与 -2.0m 水位同步显露' : '坑底处理：基底标高与肥槽边界教学表达';
-  } else if (ch.id === 'CH-B') {
-    scenario = 'WP_A'; stage = rel < 24 ? 'S02' : rel < 48 ? 'S03' : 'S04'; view = 'section';
-    cut = { x: 0.35 + 0.3 * (rel / len) }; camera = 'section';
-    subtitle = stage === 'S02' ? '垫层 100mm 就位' : stage === 'S03' ? '底板防水层与保护层按层出现' : '底板结构在防水层之上施工';
-  } else if (ch.id === 'CH-C') {
-    scenario = 'FULL'; stage = rel < 32 ? 'S05' : 'S06'; view = rel < 20 ? 'section' : 'overview';
-    cut = { x: 0.55 }; camera = rel < 20 ? 'section' : 'overview';
-    subtitle = stage === 'S05' ? '外墙 350mm / 内墙 200mm 与柱梁逐件出现' : '顶板 500mm 闭合地下盒体，并与上部结构连接';
-  } else if (ch.id === 'CH-D') {
-    const k = Math.floor(rel / 8) % 3;
-    scenario = ['NODE_WALL_SLAB','NODE_JOINT','NODE_PIPE'][k];
-    view = ['slab_node','joint_node','pipe_node'][k]; camera = view; stage = 'S07';
-    subtitle = ['墙底交接：附加层与止水钢板','施工缝/后浇带：止水带与后浇带空间关系','穿墙管道：套管与翼环同轴节点'][k];
-  } else if (ch.id === 'CH-E') {
-    scenario = 'SECTION'; stage = rel < 36 ? 'S07' : 'S08'; view = rel < 48 ? 'section' : 'backfill';
-    cut = { x: 0.85 - 0.55 * (rel / len), y: rel > 24 ? 0.2 + 0.5 * ((rel-24)/(len-24)) : null };
-    camera = 'section'; subtitle = stage === 'S07' ? '剖切揭示防水层与保护层的真实空间层次' : '肥槽 5 层回填逐层出现，不侵入地下室内部';
-  } else {
-    scenario = 'BACKFILL_AFTER'; stage = 'S09'; view = 'backfill'; camera = 'backfill';
-    subtitle = '地面恢复与顶板覆土；全程教学假设，非工程设计与规范符合性依据';
+  if (f < 60) {
+    return { scenario: 'FULL', stage: 'S00', progress: f / 59, view: 'overview', cut: { x: null, y: null },
+      cam: { t: [0, -4.0, 0], r: 40, th: 0.62, ph: 1.18 }, hide: ['water'],
+      subtitle: f < 45 ? '坑内土体自上而下退场，坑外土层保留，基坑空间逐步形成'
+        : '开挖至坑底 -7200mm；坑底处理为教学概念，未做验槽/支护计算' };
   }
-  return { ch, rel, len, scenario, stage, view, cut, camera, subtitle };
+  if (f < 120) {
+    const s = f - 60;
+    return s < 30
+      ? { scenario: 'WP_A', stage: 'S02', progress: s / 29, view: 'section', cut: { x: 0, y: null },
+        cam: { t: [0, -6.05, 0], r: 22, th: 0.78, ph: 1.15 }, hide: ['soil', 'water'], subtitle: '垫层自坑底向上形成，位于防水层之下' }
+      : { scenario: 'WP_A', stage: 'S03', progress: (s - 30) / 29, view: 'section', cut: { x: 0, y: null },
+        cam: { t: [0, -6.0, 0], r: 22, th: 0.78, ph: 1.15 }, hide: ['soil', 'water'], subtitle: '底板防水卷材先铺设，细石混凝土保护层随后覆盖' };
+  }
+  if (f < 190) {
+    const s = f - 120;
+    return s < 35
+      ? { scenario: 'FULL', stage: 'S04', progress: s / 34, view: 'section', cut: { x: 0, y: null },
+        cam: { t: [0, -5.6, 0], r: 24, th: 0.78, ph: 1.15 }, hide: ['soil', 'water'], subtitle: '底板结构从下向上形成，坐于垫层与防水保护层之上' }
+      : { scenario: 'FULL', stage: 'S05', progress: (s - 35) / 34, view: 'section', cut: { x: 0, y: null },
+        cam: { t: [0, -3.0, 0], r: 30, th: 0.78, ph: 1.12 }, hide: ['soil', 'water'], subtitle: '外墙、内墙、柱梁按阶段真实长高，不是镜头切换' };
+  }
+  if (f < 250) {
+    const s = f - 190;
+    if (s < 30) {
+      return { scenario: 'FULL', stage: 'S06', progress: s / 29, view: 'section', cut: { x: 0, y: null },
+        cam: { t: [0, -1.0, 0], r: 30, th: 0.78, ph: 1.12 }, hide: ['soil', 'water'], subtitle: '顶板在外墙与柱梁形成后落位并闭合地下盒体' };
+    }
+    return s < 45
+      ? { scenario: 'FULL', stage: 'S07', progress: (s - 30) / 29, view: 'section', cut: { x: 0, y: null },
+        cam: { t: [-18, -2.8, 0], r: 12, th: -0.9, ph: 1.15 }, hide: ['soil', 'water'], subtitle: '侧墙防水自底板向上翻起，包覆外墙并上翻至顶板' }
+      : { scenario: 'FULL', stage: 'S07', progress: (s - 30) / 29, view: 'section', cut: { x: null, y: null },
+        cam: { t: [0, -0.6, 0], r: 26, th: 0.78, ph: 0.95 }, hide: ['soil', 'water'], subtitle: '顶板防水与保护层随后完成，封闭壳体防水体系' };
+  }
+  if (f < 330) {
+    const s = f - 250;
+    return s < 60
+      ? { scenario: 'SECTION', stage: 'S08', progress: s / 59, view: 'section', cut: { x: 18.4, y: null },
+        cam: { t: [17.5, -2.0, 0], r: 14, th: 1.0, ph: 1.2 }, hide: ['soil', 'water'], subtitle: '肥槽回填自下而上逐层推进，不侵入地下室内部空间' }
+      : { scenario: 'SECTION', stage: 'S09', progress: (s - 60) / 19, view: 'section', cut: { x: 18.4, y: null },
+        cam: { t: [16, -1.0, 0], r: 18, th: 0.9, ph: 1.15 }, hide: ['water'], subtitle: '顶板覆土先于地面恢复，所有覆土位于顶板防水保护层之上' };
+  }
+  const k = Math.floor((f - 330) / 10);
+  const map = [
+    { scenario: 'NODE_WALL_SLAB', view: 'slab_node', subtitle: '墙底节点：阴阳角附加层与止水钢板随进度出现' },
+    { scenario: 'NODE_JOINT', view: 'joint_node', subtitle: '施工缝/后浇带：止水带与后浇带空间关系逐项形成' },
+    { scenario: 'NODE_PIPE', view: 'pipe_node', subtitle: '穿墙管道：套管、翼环止水、大面防水与管根收头分层出现' }
+  ];
+  const m = map[Math.min(k, 2)];
+  return { ...m, stage: 'S07', progress: ((f - 330) % 10) / 9, cut: { x: null, y: null },
+    cam: null, hide: [] };
 }
 
-fs.mkdirSync(path.join(EXP_DIR, OUT), { recursive: true });
+function keyIds(p) {
+  if (p.stage === 'S00' || p.stage === 'S01') return ['SOIL_fill_PIT','SOIL_bearing_clay_PIT','SOIL_EXCAVATION','SOIL_fill_OUT_W'];
+  if (p.stage === 'S02') return ['CUSHION_BASE'];
+  if (p.stage === 'S03') return ['WP_A_MEM_SLAB','WP_A_PROT_SLAB'];
+  if (p.stage === 'S04') return ['SLAB_BASE'];
+  if (p.stage === 'S05') return ['WALL_EXT_1','COL_BASE_1','BEAM_BASE_X1'];
+  if (p.stage === 'S06') return ['SLAB_ROOF'];
+  if (p.stage === 'S07') return p.scenario.startsWith('NODE_')
+    ? ['NODE_WS_EXTRA','NODE_WS_PLATE','NODE_JOINT_STRIP','NODE_JOINT_BAND','NODE_PIPE_RING','NODE_PIPE_WP_ROOT_W']
+    : ['WP_A_MEM_WALL_1','WP_A_MEM_ROOF','WP_A_PROT_ROOF'];
+  if (p.stage === 'S08') return ['BACKFILL_1_W','BACKFILL_3_W','BACKFILL_5_W'];
+  return ['TOP_SOIL','GROUND_RESTORE'];
+}
+
+fs.mkdirSync(OUT, { recursive: true });
+const baseMeta = JSON.parse(fs.readFileSync(META, 'utf8'));
+const chapters = baseMeta.chapters;
+const chapterOf = f => chapters.find(c => f >= c.start && f < c.end) || chapters[chapters.length - 1];
+
 const framesData = [];
-const report = { generated_by: 'tests/render_plates.mjs', generated_at: new Date().toISOString(),
-  stage: 'ARCH-18', frames: N, width: 1280, height: 720, chapters: {}, errors: [] };
+const evidence = [];
+const report = {
+  generated_by: 'tests/render_plates.mjs', revision: 'ARCH-18-FIX-01',
+  generated_at: new Date().toISOString(), stage: 'ARCH-18', frames: N,
+  width: 1280, height: 720, chapters: {}, errors: [],
+  animation_driver: 'ARCH18.setProgress() -> simulation18.stateAtProgress()',
+  camera_motion_used: false,
+  camera_note: '镜头在单个镜头内固定；画面变化来自构件可见性、缩放、位置与透明度，不来自相机轨道。'
+};
 const session = await startSession({ debugPort: 9407 });
+let lastKey = '';
 try {
   await session.navigate(session.sceneUrl(SCENE));
   await session.waitReady(120000);
   await session.evaluate('window.ARCH18.setCinema(true);');
-  let lastKey = '';
   for (let f = 0; f < N; f++) {
     const p = framePlan(f);
-    const key = [p.scenario, p.stage, p.view, p.cut && p.cut.x, p.cut && p.cut.y].join('|');
+    const ch = chapterOf(f);
+    const key = [p.scenario, p.view, JSON.stringify(p.cut), JSON.stringify(p.hide), JSON.stringify(p.cam)].join('|');
     if (key !== lastKey) {
       await session.evaluate(`window.ARCH18.setScenario(${JSON.stringify(p.scenario)});`);
       await session.evaluate(`window.ARCH18.setView(${JSON.stringify(p.view)});`);
-      await session.evaluate(`window.ARCH18.setStage(${JSON.stringify(p.stage)});`);
-      await session.evaluate(`window.ARCH18.setCut(${JSON.stringify(p.cut ? p.cut : { x: null, y: null })});`);
+      await session.evaluate(`window.ARCH18.setCut(${JSON.stringify(p.cut)});`);
+      for (const [k, on] of [['soil', !p.hide.includes('soil')], ['water', !p.hide.includes('water')],
+        ['waterproof', true], ['structure', true], ['node', true], ['backfill', true], ['superstructure', true]]) {
+        await session.evaluate(`window.ARCH18.setLayer(${JSON.stringify(k)}, ${on});`);
+      }
+      if (p.cam) {
+        const { t, r, th, ph } = p.cam;
+        await session.evaluate(`(()=>{const A=window.ARCH18,c=A.camera;` +
+          `c.position.set(${t[0]}+${r}*Math.cos(${ph})*Math.sin(${th}),${t[1]}+${r}*Math.sin(${ph}),${t[2]}+${r}*Math.cos(${ph})*Math.cos(${th}));` +
+          `c.lookAt(${t[0]},${t[1]},${t[2]});c.updateMatrixWorld();A.probe();return true;})()`);
+      }
       lastKey = key;
     }
-    // 每帧连续相机轨道：即使场景/阶段未切换，画面也真实变化（避免冻结帧）。
-    const nodeScene = p.scenario.startsWith('NODE_');
-    if (nodeScene && f % 4 === 0) await session.evaluate(`window.ARCH18.setLayer('waterproof', ${f % 8 === 0});`);
-    if (!nodeScene && f % 4 === 0) await session.evaluate("window.ARCH18.setLayer('waterproof', true);");
-    const theta = nodeScene ? 0.62 + f * 0.018 : 0.62 + f * 0.0042;
-    const phi = nodeScene ? 0.62 + 0.14 * Math.sin(f / 9) : 0.90 + 0.10 * Math.sin(f / 37);
-    const radius = nodeScene ? 9 + 1.6 * Math.sin(f / 7) : 42 + 3.5 * Math.sin(f / 29);
-    await session.evaluate(`(()=>{const A=window.ARCH18,c=A.camera,t=A.probeCamera().target;` +
-      `const th=${theta},ph=${phi},r=${radius};` +
-      `c.position.set(t[0]+r*Math.cos(ph)*Math.sin(th),t[1]+r*Math.sin(ph),t[2]+r*Math.cos(ph)*Math.cos(th));` +
-      `c.lookAt(t[0],t[1],t[2]);c.updateMatrixWorld();A.probe();return true;})()`);
+    await session.evaluate(`window.ARCH18.setStage(${JSON.stringify(p.stage)}, ${p.progress});`);
+    const ids = keyIds(p);
+    const probe = await session.evaluate(`window.ARCH18.probeComponents(${JSON.stringify(ids)})`);
+    const camera = await session.evaluate('window.ARCH18.probeCamera()');
     await sleep(6);
-    const file = path.join(EXP_DIR, OUT, `frame_${String(f).padStart(4,'0')}.jpg`);
+    const file = path.join(OUT, `frame_${String(f).padStart(4,'0')}.jpg`);
     await session.shotJpeg(file, 82);
-    if (!report.chapters[p.ch.id]) {
+    if (!report.chapters[ch.id]) {
       const info = await session.evaluate('window.ARCH18.getInfo()');
-      report.chapters[p.ch.id] = { scenario: p.scenario, stage: p.stage, hash: info.hash, hashFull: info.hashFull, start: f };
+      report.chapters[ch.id] = { scenario: p.scenario, stage: p.stage, hash: info.hash, hashFull: info.hashFull, start: f };
     }
     framesData.push({
-      chapterId: p.ch.id, chapterLabel: p.ch.label, stageId: p.stage,
+      chapterId: ch.id, chapterLabel: ch.label, stageId: p.stage,
       stageLabel: stageLabels[Number(p.stage.slice(1))] || p.stage,
-      camera: p.camera, cutX: p.cut && p.cut.x != null ? p.cut.x * 24 : null,
-      cutY: p.cut && p.cut.y != null ? p.cut.y * -22 : null,
-      rel: p.rel, len: p.len, subtitle: p.subtitle
+      progress: Number(p.progress.toFixed(4)), camera: p.view,
+      cutX: p.cut.x == null ? null : p.cut.x,
+      cutY: p.cut.y == null ? null : p.cut.y,
+      rel: f - ch.start, len: ch.end - ch.start, subtitle: p.subtitle
     });
-    if (f % 60 === 0) console.log(`plate ${f}/${N} ${p.scenario}/${p.stage}`);
+    evidence.push({ frame: f, scenario: p.scenario, stageId: p.stage, view: p.view,
+      progress: Number(p.progress.toFixed(4)), camera, components: probe });
+    if (f % 60 === 0) console.log(`plate ${f}/${N} ${p.scenario}/${p.stage} progress=${p.progress.toFixed(2)}`);
   }
 } catch (e) {
   report.errors.push(String(e && e.stack || e));
 } finally {
   report.page_errors = session.pageErrors;
   report.plates_written = framesData.length;
-  const hash = (p) => {
-    return crypto.createHash('sha256').update(fs.readFileSync(path.join(EXP_DIR, p))).digest('hex');
-  };
-  report.sha256_first = framesData.length ? hash(path.join(OUT, 'frame_0000.jpg')) : null;
-  report.sha256_last = framesData.length ? hash(path.join(OUT, `frame_${String(N-1).padStart(4,'0')}.jpg`)) : null;
-  fs.writeFileSync(path.join(EXP_DIR, OUT, 'plate_report.json'), JSON.stringify(report, null, 2) + '\n');
+  const changed = evidence.filter((e,i) => i > 0 &&
+    JSON.stringify(e.components) !== JSON.stringify(evidence[i-1].components)).length;
+  report.component_state_changes = changed;
+  report.component_change_ratio = Number((changed / Math.max(1, evidence.length - 1)).toFixed(4));
+  const sha = p => crypto.createHash('sha256').update(fs.readFileSync(p)).digest('hex');
+  report.sha256_first = framesData.length ? sha(path.join(OUT, 'frame_0000.jpg')) : null;
+  report.sha256_last = framesData.length ? sha(path.join(OUT, `frame_${String(N-1).padStart(4,'0')}.jpg`)) : null;
+  fs.writeFileSync(path.join(OUT, 'plate_report.json'), JSON.stringify(report, null, 2) + '\n');
+  fs.writeFileSync(path.join(EXP_DIR, 'validation', 'component_progress_evidence.json'),
+    JSON.stringify({ generated_by: 'tests/render_plates.mjs', revision: 'ARCH-18-FIX-01',
+      generated_at: new Date().toISOString(), frames: evidence.length,
+      camera_motion_used: false, component_state_changes: changed, frames_data: evidence }, null, 2) + '\n');
   baseMeta.framesData = framesData;
-  fs.writeFileSync(path.join(EXP_DIR, META), JSON.stringify(baseMeta, null, 2) + '\n');
+  fs.writeFileSync(META, JSON.stringify(baseMeta, null, 2) + '\n');
   await session.close();
 }
-console.log(`PLATES ${framesData.length}/${N} errors=${report.errors.length}`);
-if (framesData.length !== N || report.errors.length) process.exit(1);
+console.log(`PLATES ${framesData.length}/${N} errors=${report.errors.length} component_changes=${report.component_state_changes}`);
+if (framesData.length !== N || report.errors.length || report.component_state_changes < N - 2) process.exit(1);

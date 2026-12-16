@@ -35,8 +35,8 @@
 - 底板：顶 -5200、底 **-6042**（下方为保护层 50 / 防水层 8 / 垫层 100，垫层底 -6200）；顶板：顶 -600、底 -1100；外墙厚 350，内墙厚 200；柱 600×600；梁 300×600。
 - 基坑：`x:11200..48800, y:9200..34800, bottom:-7200`；肥槽宽 800。
 - 地下水位 -2000；土层五层与 ARCH-17 相同（0/-800/-3200/-7000/-13500/-22000）。
-- 防水体系 A（外贴卷材+保护层）：膜厚 8、保护层 50；体系 B（涂料+结构自防水）：涂层 4、保护层 30、找平层 24（两体系叠合总厚均 58 mm）。
-- 回填 5 层×1440（至地坪）；顶板覆土 500。
+- 防水体系 A（外贴卷材+保护层）：膜厚 8、保护层 50；体系 B（涂料+结构自防水）：找平层 24 + 涂层 4 + 保护层 30（两体系叠合总厚均 58 mm）。顶板防水/保护层同样置于结构顶板之上，覆土不得直接压结构板。
+- 回填 5 层×1440（至地坪）；顶板覆土 500，覆土底标高为 `roof_top + stack_total_mm`（-542）。
 - 施工阶段 S00…S09：基坑开挖 → 坑底处理 → 垫层 → 底板防水 → 底板结构 → 外墙 → 顶板 → 外墙防水及保护层 → 分层回填 → 地面恢复。
 
 ## 4. 核心模型 API（`src/core/model18.js`）
@@ -78,17 +78,28 @@ scenarioLabel(k)
 
 ## 6. 关系 kind（固定）
 
-`support, adjacent, wp_covers, wp_protected_by, wp_continuous, pierces, sleeved_by, backfills, excavates, joint_at, story_link`
+`support, adjacent, wp_covers, wp_protected_by, wp_continuous, pierces, sleeved_by, waterstops, backfills, excavates, joint_at, story_link`
+
+> FIX-01 语义：`waterstops` 专指翼环—套管钢止水构造；不得用 `wp_continuous` 把翼环或套管几何相邻冒充防水层连续。`wp_continuous` 只连接防水层/附加防水层构件。
 
 ## 7. 施工状态机 API（`src/core/simulation18.js`）
 
-`stateAt(stageId, scenario)` 返回 `{ stage, states: Map<id,{visible,scaleY,offset_mm,opacity}>, summary }`；
-`stages` 列表与 `config.stages` 一致；浏览器暴露 `ARCHKB.simulation18`。
+- `stateAtProgress(stageId, progress, scenario)`：阶段内连续进度 `progress∈[0,1]` 的权威 API，返回 `{ stage, label, index, progress, states: Map<id,{visible,scaleY,offset_mm,opacity,bottomAnchor,stage,progress}>, summary, model }`。
+- `stateAt(stageId, scenario)`：保留旧的“阶段刚开始”语义（等价 `progress=0.02`），仅用于兼容阶段级测试/截图。
+- 构件状态由真实规则驱动：S00 坑内土体自上而下退场并形成基坑空间；垫层/底板/墙柱梁/顶板自下而上生长；防水层先于保护层；回填逐层自下而上且不早于防水；覆土与地面恢复最后。
+- 相机运动、镜头切换、字幕变化不得作为构件动画或施工进度证据；固定相机下必须能观察到构件状态变化。
+- `stages` 列表与 `config.stages` 一致；浏览器暴露 `ARCHKB.simulation18`。
+
+## 7.1 验证分类（`src/validation/checks.js`）
+
+- 检查状态固定为 `PASS` / `FAIL` / `NOT_APPLICABLE`。
+- 每个场景按必需构件清单判定；必需构件缺失必须为 `FAIL`，不得因 `if (!obj) return ok()` 误判通过。
+- `NOT_APPLICABLE` 不计入适用检查总数，也不计入通过数；`run()` 返回 `ok,total,passed,failed,not_applicable,results,summary`，每个场景单独报告 `applicable/passed/not_applicable/failed`。
 
 ## 8. 浏览器全局
 
 `index.html` 依次加载：three.min.js → units.js → config/basement.js → core/model18.js → core/simulation18.js → scenes/scene.js → ui 面板 bundle。
-暴露：`window.ARCHKB.basementParams / model18 / simulation18`，以及 `window.ARCH18 = { setScenario, setStage, setLayer, setCut, camera, state, model, ready }`。
+暴露：`window.ARCHKB.basementParams / model18 / simulation18`，以及 `window.ARCH18 = { setScenario, setStage, setProgress, setLayer, setCut, probeComponent, probeComponents, camera, state, model, ready }`。
 
 ## 9. 文件所有权（避免冲突）
 
@@ -114,14 +125,18 @@ scenarioLabel(k)
 | `SLAB_ROOF` | 地下室顶板 |
 | `CUSHION_BASE` | 底板垫层 |
 | `COL_SUP_<N>` / `SLAB_SUP` | 地上主体局部柱 / 楼板 |
-| `WP_A_MEM_WALL` / `WP_A_MEM_SLAB` | 体系 A 外贴卷材（墙 / 底板） |
-| `WP_A_PROT_WALL` / `WP_A_PROT_SLAB` | 体系 A 防水保护层 |
-| `WP_B_COAT_WALL` / `WP_B_COAT_SLAB` | 体系 B 涂料防水层 |
-| `WP_B_PROT_WALL` / `WP_B_PROT_SLAB` | 体系 B 保护层 |
+| `WP_A_MEM_WALL_<N>` / `WP_A_MEM_SLAB` / `WP_A_MEM_ROOF` | 体系 A 外贴卷材（墙四面 / 底板 / 顶板） |
+| `WP_A_PROT_WALL_<N>` / `WP_A_PROT_SLAB` / `WP_A_PROT_ROOF` | 体系 A 防水保护层 |
+| `WP_B_LEVEL_WALL_<N>` / `WP_B_LEVEL_SLAB` / `WP_B_LEVEL_ROOF` | 体系 B 完整找平层（墙面四面 / 底板 / 顶板） |
+| `WP_B_MEM_WALL_<N>` / `WP_B_MEM_SLAB` / `WP_B_MEM_ROOF` | 体系 B 涂料防水层（沿用 `MEM` 命名以保持 `*_MEM_*` 查询一致） |
+| `WP_B_PROT_WALL_<N>` / `WP_B_PROT_SLAB` / `WP_B_PROT_ROOF` | 体系 B 保护层 |
 | `NODE_WS_EXTRA` / `NODE_WS_PLATE` | 墙底节点附加层 / 止水钢板 |
 | `NODE_JOINT_STRIP` / `NODE_JOINT_BAND` | 后浇带 / 止水带 |
-| `NODE_PIPE_SLEEVE` / `NODE_PIPE_BODY` / `NODE_PIPE_RING` | 套管 / 管道 / 止水翼环 |
-| `SOIL_<key>` | 土层（`fill`/`bearing_clay`/`soft_clay`/`bearing_sand`/`weathered_rock`） |
+| `NODE_PIPE_SLEEVE` / `NODE_PIPE_BODY` / `NODE_PIPE_RING` | 套管 / 管道 / 止水翼环（管道沿 Y 穿墙） |
+| `NODE_PIPE_WP_WALL` / `NODE_PIPE_WP_ROOT_W/E/S/N` | 穿墙处大面防水 / 管根附加防水与收头（四边矩形示意） |
+| `SOIL_<key>_PIT` | 坑内可开挖土体（S00 期间退场） |
+| `SOIL_<key>_OUT_W/E/S/N` | 坑外保留土体（始终保留，形成真实坑外土层） |
+| `SOIL_<key>` 旧说明 | 仅用于历史文档/ARCH-17；本阶段已拆分为坑内/坑外分段，不再作为单一整块 ID |
 | `GW_PLANE` | 地下水位面 |
 | `BACKFILL_<n>` | 肥槽回填第 n 层（n=1…5） |
 | `TOP_SOIL` / `GROUND_RESTORE` | 顶板覆土 / 地面恢复 |

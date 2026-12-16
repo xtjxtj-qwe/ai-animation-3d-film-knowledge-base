@@ -5,7 +5,7 @@
  */
 const {
   P, M, groupOf, runResult,
-  cloneModel, hashModel, mutate, shift, removeRel,
+  cloneModel, hashModel, mutate, shift, removeRel, addRel,
   writeJson, writeLog
 } = require('./helpers.js');
 
@@ -112,6 +112,42 @@ add('NEG-14', 'WP_B', ['WP'], '删除全部 wp_protected_by 保护层关系', pl
   removeRel(m, 'wp_protected_by');
 }));
 
+/* 15. 顶板防水层整体缺失 */
+add('NEG-15', 'FULL', ['WP'], '删除顶板防水层与顶板保护层', plain('FULL', m => {
+  m.components = m.components.filter(c => c.id !== 'WP_A_MEM_ROOF' && c.id !== 'WP_A_PROT_ROOF');
+  m.byId = new Map(m.components.map(c => [c.id, c]));
+}));
+
+/* 16. 顶板保护层单独缺失 */
+add('NEG-16', 'WP_A', ['WP'], '仅删除顶板防水保护层，保留防水层', plain('WP_A', m => {
+  m.components = m.components.filter(c => c.id !== 'WP_A_PROT_ROOF');
+  m.byId = new Map(m.components.map(c => [c.id, c]));
+}));
+
+/* 17. 管根附加防水/收头缺失 */
+add('NEG-17', 'NODE_PIPE', ['WP', 'NT'], '删除四个管根附加防水与收头构件', plain('NODE_PIPE', m => {
+  m.components = m.components.filter(c => !/^NODE_PIPE_WP_ROOT_/.test(c.id));
+  m.byId = new Map(m.components.map(c => [c.id, c]));
+}));
+
+/* 18. 用翼环冒充防水连续 */
+add('NEG-18', 'NODE_PIPE', ['WP', 'NT'], '删除管根 wp_continuous 并伪造翼环—套管防水连续关系', plain('NODE_PIPE', m => {
+  removeRel(m, 'wp_continuous');
+  addRel(m, 'R_FAKE_RING_WP', 'wp_continuous', 'NODE_PIPE_RING', 'NODE_PIPE_SLEEVE', '错误：翼环止水不等于防水连续');
+}));
+
+/* 19. WP_B 墙面找平层不完整 */
+add('NEG-19', 'WP_B', ['WP'], '将 WP_B 西墙找平层缩短为局部块', plain('WP_B', m => {
+  const level = m.byId.get('WP_B_LEVEL_WALL_3');
+  if (level) level.bbox.max[2] = P.waterproof.wall_bottom + 500;
+}));
+
+/* 20. 坑内可开挖土体缺失 */
+add('NEG-20', 'FULL', ['EX'], '删除 SOIL_fill_PIT 坑内土体构件', plain('FULL', m => {
+  m.components = m.components.filter(c => c.id !== 'SOIL_fill_PIT');
+  m.byId = new Map(m.components.map(c => [c.id, c]));
+}));
+
 const baseCache = {};
 function base(scenario) {
   if (!baseCache[scenario]) baseCache[scenario] = runResult(M.build({ scenario }));
@@ -124,16 +160,16 @@ for (const c of cases) {
   try {
     const b = base(c.scenario);
     const baselineTargetFailures = b.results
-      .filter(x => c.groups.includes(groupOf(x.id)) && x.ok !== true)
+      .filter(x => c.groups.includes(groupOf(x.id)) && (x.status || (x.ok === true ? 'PASS' : 'FAIL')) === 'FAIL')
       .map(x => x.id);
     mut = c.make();
     const after = runResult(mut);
     const flipped = b.results
-      .filter(x => x.ok === true)
+      .filter(x => (x.status || (x.ok === true ? 'PASS' : 'FAIL')) === 'PASS')
       .map(x => ({ id: x.id, group: groupOf(x.id) }))
       .filter(x => {
         const now = after.results.find(y => y.id === x.id);
-        return now && now.ok === false;
+        return now && (now.status || (now.ok === true ? 'PASS' : 'FAIL')) === 'FAIL';
       })
       .map(x => x.id);
     const targetFlipped = flipped.filter(id => c.groups.includes(groupOf(id)));

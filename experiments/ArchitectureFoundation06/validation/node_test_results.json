@@ -1,17 +1,17 @@
 {
   "generated_by": "tests/run_node_tests.js",
-  "generated_at": "2026-12-16T03:46:06.156Z",
+  "generated_at": "2026-12-16T05:16:15.995Z",
   "stage": "ARCH-18",
   "environment": {
     "node": "v22.23.4",
     "platform": "win32"
   },
   "summary": {
-    "total": 60,
-    "passed": 60,
+    "total": 67,
+    "passed": 67,
     "failed": 0,
     "ok": true,
-    "checkjs_calls": 52,
+    "checkjs_calls": 58,
     "groups": {
       "OV": {
         "passed": 5,
@@ -22,12 +22,12 @@
         "total": 8
       },
       "WP": {
-        "passed": 11,
-        "total": 11
+        "passed": 14,
+        "total": 14
       },
       "NT": {
-        "passed": 8,
-        "total": 8
+        "passed": 9,
+        "total": 9
       },
       "EX": {
         "passed": 5,
@@ -38,8 +38,8 @@
         "total": 6
       },
       "SG": {
-        "passed": 5,
-        "total": 5
+        "passed": 8,
+        "total": 8
       },
       "HS": {
         "passed": 4,
@@ -52,10 +52,10 @@
     },
     "model": {
       "scenario": "FULL",
-      "hash": "2d59cdf5",
-      "hashFull": "b63d554a",
-      "components": 75,
-      "relations": 35
+      "hash": "9a7fac63",
+      "hashFull": "849b267e",
+      "components": 102,
+      "relations": 43
     }
   },
   "tests": [
@@ -150,7 +150,7 @@
     {
       "id": "ST07",
       "group": "ST",
-      "name": "顶板高于室外地坪以下且有覆土关系",
+      "name": "顶板低于地坪且有覆土关系",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -166,7 +166,7 @@
     {
       "id": "WP01",
       "group": "WP",
-      "name": "防水层存在（防水场景）",
+      "name": "防水层存在且为必需构件",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -230,7 +230,7 @@
     {
       "id": "WP09",
       "group": "WP",
-      "name": "防水层连续性关系",
+      "name": "wp_continuous 关系在位",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -246,7 +246,31 @@
     {
       "id": "WP11",
       "group": "WP",
-      "name": "层次序号递增合理且防水层先于保护层",
+      "name": "层次序号递增且防水层先于保护层",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP12",
+      "group": "WP",
+      "name": "顶板防水层/保护层齐备且在覆土之下",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP13",
+      "group": "WP",
+      "name": "WP_B 墙面找平层为四面完整层",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "WP14",
+      "group": "WP",
+      "name": "穿墙管根大面防水、附加层与收头关系完整",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -294,7 +318,7 @@
     {
       "id": "NT06",
       "group": "NT",
-      "name": "穿墙关系与套管关系",
+      "name": "pierces / sleeved_by 穿墙关系完整",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -302,7 +326,7 @@
     {
       "id": "NT07",
       "group": "NT",
-      "name": "节点构件有教学标记",
+      "name": "节点构件带教学标记",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -310,7 +334,15 @@
     {
       "id": "NT08",
       "group": "NT",
-      "name": "节点三种类型独立命名",
+      "name": "三类节点独立命名且可追踪",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "NT09",
+      "group": "NT",
+      "name": "翼环止水关系不得冒充防水连续",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -342,7 +374,7 @@
     {
       "id": "EX04",
       "group": "EX",
-      "name": "土层竖向连续且基坑在配置边界内",
+      "name": "土层竖向连续且坑内外土体均建模",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -358,7 +390,7 @@
     {
       "id": "BF01",
       "group": "BF",
-      "name": "回填场景内有回填构件",
+      "name": "回填场景内有/无回填构件符合场景定义",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -382,7 +414,7 @@
     {
       "id": "BF04",
       "group": "BF",
-      "name": "顶板覆土位于顶板之上",
+      "name": "顶板覆土位于顶板防水保护层之上",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -390,7 +422,7 @@
     {
       "id": "BF05",
       "group": "BF",
-      "name": "回填—肥槽关系",
+      "name": "backfills 回填—肥槽关系",
       "pass": true,
       "detail": "pass",
       "errors": []
@@ -444,6 +476,30 @@
       "errors": []
     },
     {
+      "id": "SG06",
+      "group": "SG",
+      "name": "阶段内进度采样：尺寸/位置/显隐单调且确定性",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "SG07",
+      "group": "SG",
+      "name": "构件顺序：防水先于回填、外墙先于顶板、覆土最后",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
+      "id": "SG08",
+      "group": "SG",
+      "name": "开挖前/中/后土体与基坑空间真实变化",
+      "pass": true,
+      "detail": "pass",
+      "errors": []
+    },
+    {
       "id": "HS01",
       "group": "HS",
       "name": "几何/全量哈希为 8 位十六进制",
@@ -488,7 +544,7 @@
       "group": "NODE",
       "name": "stateAt 返回完整状态表且覆盖模型全部构件",
       "pass": true,
-      "detail": "10 阶段 × 75 构件状态字段完整",
+      "detail": "10 阶段 × 102 构件状态字段完整",
       "errors": []
     },
     {
@@ -504,7 +560,7 @@
       "group": "NODE",
       "name": "阶段互斥：回填/顶板/地面恢复不得提前，且状态机 invariantCheck 通过",
       "pass": true,
-      "detail": "invariantCheck ok；回填 S08 起、顶板 S06 起、地面恢复 S09 起",
+      "detail": "invariantCheck ok；回填 S08 起、顶板 S06 起、地面恢复 S09 内 60% 后出现",
       "errors": []
     },
     {
@@ -512,7 +568,7 @@
       "group": "NODE",
       "name": "真实对象变化：存在 scaleY 增长构件与可见数增长，offset 字段合法",
       "pass": true,
-      "detail": "growing 阶段=8/10，scaleY<1 状态数=44，最大可见=62（本阶段 offset_mm 恒为 [0,0,0]，仅校验字段合法）",
+      "detail": "growing 阶段=10/10，scaleY<1 状态数=46，最大可见=91（本阶段 offset_mm 恒为 [0,0,0]，仅校验字段合法）",
       "errors": []
     },
     {
