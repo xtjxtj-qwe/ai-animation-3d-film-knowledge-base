@@ -128,8 +128,8 @@ GAP-130～143 全部 OPEN，详见 `00_Overview/GAPS.md`；GAP-123～129 保持 
 ## 11. 提交、推送与保护证据
 
 - **分支**：`learning/architecture-foundation-06`，由远程 `learning/architecture-foundation-05` 归档后 HEAD `9ccf9913a5dfb7392163021ae8d7b98aa0426702` 创建；未切到 `main`、未合并。
-- **实现提交 SHA**：`__IMPL_COMMIT_SHA__`（本阶段全部新文件、总览同步与 `.gitignore` 例外）；推送至 `origin/learning/architecture-foundation-06`。
-- **提交 SHA 回填**：`__FINAL_HEAD_SHA__`（把实现提交 SHA 写入本报告 §11 与 §12，不改代码/参数/资产/验证 JSON/视频）；如发生回填提交，以 `git rev-parse HEAD` 为最终 HEAD。
+- **实现提交 SHA**：`84587a94f5aca91b3c93864004c58ea1549caeff`（本阶段全部新文件、总览同步与 `.gitignore` 例外，119 files changed, 22558 insertions(+), 8 deletions(-)）；推送至 `origin/learning/architecture-foundation-06`。
+- **提交 SHA 回填**：回填提交把实现提交 SHA 写入本报告 §11 与 §12，不改代码/参数/资产/验证 JSON/视频；回填提交即分支最终 HEAD，以 `git rev-parse HEAD` 为准（不在同一提交内预写自引用 SHA）。
 - **改动范围**：`.gitignore`（ARCH-18 日志入库与忽略规则）、`00_Overview/{CHANGELOG,GAPS,INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`、`experiments/ArchitectureFoundation06/`（全部新文件）；无其他路径。
 - **main 未修改**：本地与 `origin/main` 均 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（与任务前一致）。
 - **ARCH-01～17 未修改**：相对基线 `9ccf9913a5dfb7392163021ae8d7b98aa0426702`，`experiments/ArchitectureFoundation01`～`05` 输出为空（0 文件变更）；其归档提交与 ARCH-17 FIX-01/归档链保持不变。ARCH-17 模型、参数、视频、资产与验证证据未改。
