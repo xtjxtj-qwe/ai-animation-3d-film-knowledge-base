@@ -1,6 +1,33 @@
-# BridgeFoundation01 · 桥梁基础主线 Stage 23（BRDG-01～04）
+# BridgeFoundation01 · 桥梁基础主线（Stage 23 归档 + Stage 24 开发完成待审核）
 
-> 分支 `learning/bridge-foundation-01`，上游建筑基础归档基线 `caec301e747959042ecdb8e9ccc5442291e95637`；实验目录 `experiments/BridgeFoundation01/`。阶段状态：**正式归档 / 已通过独立审核**（归档日期：2026-12-16；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`；本阶段已正式归档）。真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。本阶段只做桥梁基础学习、参数化几何/关系建模、图纸/场景/动画表达与验证，不做承载力/抗震/抗风/疲劳/稳定/预应力/规范符合性计算或结论。
+> **当前开发分支**：`learning/bridge-foundation-02`（从 Stage 23 最终审核 HEAD `5429362daebf063a882e64a8dc5763cfd698e835` 创建）。**Stage 24（BRDG-05～08）状态：开发完成 / 待独立审核**，真实性等级 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达 PHYSICS/ENGINEERING）。四门课程：`lessons/BRDG-05_CABLE_STAYED_BRIDGE.md`、`BRDG-06_SUSPENSION_BRIDGE.md`、`BRDG-07_SUBSTRUCTURE_BEARINGS_FOUNDATIONS.md`、`BRDG-08_BRIDGE_COMPONENT_MODELING.md`；知识索引 `knowledge/stage24/README.md`；阶段报告 `STAGE24_REPORT.md`；GAP 清单 `STAGE24_GAPS.md`（新增 GAP-166～173 全部 OPEN；历史 GAP-157～165、GAP-123～156、GAP-114 保持 OPEN）。统一 Three.js 入口 `src/scenes/stage24.html`（`window.BRIDGE24`）；模型 dump `assets/stage24_model_dump.json`（5 场景 537 构件）；Blender 资产 `assets/BRIDGE01_stage24_library.blend`（5 collection 537 对象）；图纸 `drawings/stage24/`（17 SVG）；截图 `renders/stage24/views/`（16 张）；短验证预览 `renders/stage24/stage24_validation_preview.mp4`（28.77 s 截图蒙太奇，非施工动画）；验证结果 `validation/stage24_*.json`；**Stage 25（BRDG-09～14）保持待开展，本阶段未启动**。
+>
+> **Stage 23 归档记录（保持正式归档）**：分支 `learning/bridge-foundation-01`，上游建筑基础归档基线 `caec301e747959042ecdb8e9ccc5442291e95637`；实验目录 `experiments/BridgeFoundation01/`。阶段状态：**正式归档 / 已通过独立审核**（归档日期：2026-12-16；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`；本阶段已正式归档）。真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。本阶段只做桥梁基础学习、参数化几何/关系建模、图纸/场景/动画表达与验证，不做承载力/抗震/抗风/疲劳/稳定/预应力/规范符合性计算或结论。
+
+## 0A. Stage 24 导航与验证入口
+
+- **四门课程入口**：`lessons/BRDG-05_CABLE_STAYED_BRIDGE.md`（斜拉桥）、`lessons/BRDG-06_SUSPENSION_BRIDGE.md`（悬索桥）、`lessons/BRDG-07_SUBSTRUCTURE_BEARINGS_FOUNDATIONS.md`（桥墩/桥台/支座/基础）、`lessons/BRDG-08_BRIDGE_COMPONENT_MODELING.md`（统一构件库）；专题知识见 `knowledge/stage24/README.md`。
+- **统一模型入口**：`src/core/stage24/model24.js`（`SCENE_IDS = CS/CSH/SB/SUB/LIB`）；五个场景 standard/wide 哈希：CS `7dfc3804`/`a7191fa4`、CSH `a224820d`/`096f3015`、SB `d9fa9381`/`1101ee0f`、SUB `18eaed87`/`3320c10e`、LIB `a796dad9`/`d99efe7b`；合计 537 构件。
+- **展示与资产**：`src/scenes/stage24.html` + `stage24_scene.js`（切换场景/变体/覆盖参数/图层显隐/单件隐藏/拆解/恢复/查询）；`assets/BRIDGE01_stage24_library.blend`；`drawings/stage24/` 17 SVG；`renders/stage24/views/` 16 截图；`renders/stage24/stage24_validation_preview.mp4`。
+- **Stage 24 验证结果（以 `validation/stage24_*.json` 为准）**：模型结构检查 480 总项 **PASS 260 / FAIL 0 / NOT_APPLICABLE 220**（allOk=true）；Node **58/58**；负向 **48/48**；参数变体 **29/29**；哈希 **8/8**；SVG **17 文件 / 22 检查 PASS**；Blender **5 collection / 537 对象 / 16 检查 PASS**；浏览器 QA **52/52 + 16 截图**；短验证视频 `ok=true`（28.77 s / 1280×720 / 30 fps / H.264，截图蒙太奇）；文档与证据一致性检查见 `validation/stage24_document_check_report.json`。
+- **Stage 24 复现命令（在 `experiments/BridgeFoundation01` 下执行）**：
+
+```powershell
+node tests/stage24_export_model_dump.mjs
+node tests/stage24_run_model_checks.mjs
+node tests/stage24_node_tests.mjs
+node tests/stage24_negative_tests.mjs
+node tests/stage24_variant_tests.mjs
+node tests/stage24_hash_tests.mjs
+node tests/stage24_generate_drawings.mjs
+node tests/stage24_check_drawings.mjs
+node tests/stage24_capture_scene.mjs
+node tests/stage24_make_preview_video.mjs
+& "C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --factory-startup --python tests\stage24_blender_check.py --python-exit-code 1
+node tests/stage24_check_documents.mjs
+```
+
+> Stage 24 新增 GAP-166～173 全部保持 OPEN；历史 GAP-157～165、GAP-123～156、GAP-114 保持 OPEN；不得宣称承载力/抗震/抗风/疲劳/稳定/支座力学/地基承载力/规范符合性验算通过。Stage 24 完成后停止，不启动 Stage 25。
 
 ## 0. 正式归档与导航入口
 

@@ -1,4 +1,31 @@
-# 测试与验证说明（BridgeFoundation01 / Stage 23）
+# 测试与验证说明（BridgeFoundation01 / Stage 23 归档 + Stage 24）
+
+## 0. Stage 24 测试与验证（BRDG-05～08，`learning/bridge-foundation-02`）
+
+Stage 24 全部测试脚本均位于 `tests/`，结果写入 `validation/stage24_*.json` 与 `logs/stage24_*.log`；不修改 Stage 23 历史验证证据。当前状态：**开发完成 / 待独立审核**，真实性等级 **STRUCTURE_VALIDATED**。
+
+| 脚本 | 作用 | 输出 |
+|------|------|------|
+| `tests/stage24_export_model_dump.mjs` | 统一导出 5 场景（CS/CSH/SB/SUB/LIB）standard/wide 参数、构件、关系、装配、区与哈希 | `assets/stage24_model_dump.json`、`logs/stage24_export_model_dump.log` |
+| `tests/stage24_run_model_checks.mjs` | 5 场景 × standard/wide × 48 项检查（U01～U12 + CS01～10 + SB01～10 + SUB01～08 + LIB01～08），三分类 PASS/FAIL/NOT_APPLICABLE | `validation/stage24_model_structure_checks.json`、`logs/stage24_model_checks.log` |
+| `tests/stage24_node_tests.mjs` | 58 项 Node 功能/参数/接口/关系/拆解/恢复/兼容测试 | `validation/stage24_node_test_results.json`、`logs/stage24_node_tests.log` |
+| `tests/stage24_negative_tests.mjs` | 48 项真实单点破坏负向测试，逐项确认目标检查 ID FAIL | `validation/stage24_negative_test_results.json`、`logs/stage24_negative_tests.log` |
+| `tests/stage24_variant_tests.mjs` | 29 个跨场景 standard/wide/overrides 参数变体，完整检查与哈希变更 | `validation/stage24_variant_test_results.json`、`logs/stage24_variant_tests.log` |
+| `tests/stage24_hash_tests.mjs` | 8 项哈希基线/确定性/敏感性/操作不变/键顺序/Stage 23 兼容测试 | `validation/stage24_hash_test_results.json`、`logs/stage24_hash_tests.log` |
+| `tests/stage24_generate_drawings.mjs` | 从 dump 生成 17 张 Stage 24 SVG 图纸（CS/CSH/SB/SUB/LIB 各视图） | `drawings/stage24/*.svg`、`validation/stage24_svg_drawing_manifest.json`、`logs/stage24_generate_drawings.log` |
+| `tests/stage24_check_drawings.mjs` | 校验 SVG 存在、XML/svg 属性、参数 metadata/页脚与 dump 一致、hash/计数/ID 唯一/非法值 | `validation/stage24_svg_parameter_report.json`、`logs/stage24_check_drawings.log` |
+| `tests/stage24_capture_scene.mjs` | Chrome headless 浏览器 QA：5 场景 × standard/wide、WebGL、同步、截图、视图、overrides、查询、隐藏/图层/拆解、面板切换 | `validation/stage24_browser_qa_report.json`、`validation/stage24_scene_screenshots.json`、`renders/stage24/views/*.png`、`logs/stage24_browser_qa.log` |
+| `tests/stage24_make_preview_video.mjs` | 将 16 张真实截图合成 28.77 s 短验证预览视频（截图蒙太奇，非施工/受力动画） | `renders/stage24/stage24_validation_preview.mp4`、`validation/stage24_video_report.json`、`logs/stage24_video.log` |
+| `tests/stage24_blender_check.py` | Blender 4.5.10 后台构建 5 collection / 537 对象，验证闭合网格/非流形/体积/包围盒误差并保存 `.blend` | `assets/BRIDGE01_stage24_library.blend`、`validation/stage24_blender_geometry_report.json`、`logs/stage24_blender_check.log` |
+| `tests/stage24_check_documents.mjs` | Stage 24 文档本地链接、关键路径、验证报告数值一致性与 GAP/状态保护自检 | `validation/stage24_document_check_report.json`、`logs/stage24_document_check.log` |
+
+Stage 24 运行顺序：`stage24_export_model_dump.mjs` → `stage24_run_model_checks.mjs` → `stage24_node_tests.mjs` → `stage24_negative_tests.mjs` → `stage24_variant_tests.mjs` → `stage24_hash_tests.mjs` → `stage24_generate_drawings.mjs` → `stage24_check_drawings.mjs` → Blender `stage24_blender_check.py` → `stage24_capture_scene.mjs` → `stage24_make_preview_video.mjs` → `stage24_check_documents.mjs`。
+
+Stage 24 结果摘要（以 `validation/stage24_*.json` 为准）：模型结构检查 480 总项 **PASS 260 / FAIL 0 / NOT_APPLICABLE 220**（allOk=true）；Node 58/58；负向 48/48；变体 29/29；哈希 8/8；SVG 17 文件 / 22 检查 PASS；Blender 5 collection / 537 对象 / 16 检查 PASS（blend SHA256 `0c10a2b6139b9f205fb21f9dc6d4febad44779f044919ace3d828a51716a0649`）；浏览器 QA 52/52 + 16 截图；短验证视频 28.77 s / 1280×720 / 30 fps / H.264 / SHA256 `67ed2cf1b1189db1addc400de050385f4d45cf96799155bbddb4b9de60a4a14b`。`NOT_APPLICABLE` 单列不计 PASS；负向测试必须真实触发目标检查 FAIL。Stage 24 新增 GAP-166～173 全部 OPEN；不关闭历史 GAP。
+
+---
+
+# Stage 23 测试与历史证据（BRDG-01～04）
 
 ## 1. 脚本列表
 

@@ -17,6 +17,19 @@
 
 ---
 
+## 2026-12-16（Stage 24 · BRDG-05～08 桥梁基础第二阶段开发完成 / 待独立审核）
+
+- 变更类型：新增 + 开发阶段记录（**Stage 24 开发完成 / 待独立审核**；不修改 `main`、Stage 23 已归档成果与受保护历史资产；不正式归档）
+- 阶段范围：Stage 24 / BRDG-05～08（斜拉桥、悬索桥、桥墩/桥台/支座与基础、桥梁主要构件三维表达）；分支 `learning/bridge-foundation-02`；基线 `5429362daebf063a882e64a8dc5763cfd698e835`（Stage 23 最终审核 HEAD）；`main` / `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`
+- 知识来源：姚玲森《桥梁工程》、林元培《斜拉桥》、钱冬生/陈仁福《大跨悬索桥》、FHWA *Bridge Inspector's Reference Manual (BIRM)*、基础工程教材及 Stage 23 本地知识文档（仅概念核对，未把规范条文写入代码或做规范符合性结论）
+- 新增内容：`experiments/BridgeFoundation01/` 下四课 `lessons/BRDG-05_CABLE_STAYED_BRIDGE.md`～`BRDG-08_BRIDGE_COMPONENT_MODELING.md`、`knowledge/stage24/` 索引 + 6 专题、`STAGE24_REPORT.md`、`STAGE24_GAPS.md`；唯一参数源 `config/stage24_params.js`；统一构件库 `src/core/stage24/component_library.js`（40 类 `TYPE_DEFS`）；场景构建器 `cable_stayed.js`、`suspension.js`、`substructure.js`、`library_scene.js`、`model24.js`；检查器 `src/validation/stage24_checks.js`（48 项：U01～12、CS01～10、SB01～10、SUB01～08、LIB01～08）；Three.js 统一场景 `src/scenes/stage24.html` + `stage24_scene.js`（`window.BRIDGE24`）；五场景 `CS/CSH/SB/SUB/LIB`（standard/wide，合计 537 构件；standard hash `7dfc3804`/`a224820d`/`d9fa9381`/`18eaed87`/`a796dad9`，wide 哈希均不同）；Blender 资产 `assets/BRIDGE01_stage24_library.blend`（5 collection/537 对象，SHA256 `0c10a2b6139b9f205fb21f9dc6d4febad44779f044919ace3d828a51716a0649`）；17 张 SVG；16 张浏览器截图；28.77 s / 1280×720 / 30 fps / H.264 短验证预览（截图蒙太奇，非施工/受力动画，SHA256 `67ed2cf1b1189db1addc400de050385f4d45cf96799155bbddb4b9de60a4a14b`）；测试脚本 `tests/stage24_*`、模型 dump、验证报告 `validation/stage24_*.json` 与日志 `logs/stage24_*.log`
+- 验证方式：真实执行并写入机器可读报告——模型结构检查 480 总项 **PASS 260 / FAIL 0 / NOT_APPLICABLE 220**（allOk=true，NA 单列不计 PASS）；Node **58/58**；负向破坏 **48/48**（逐项真实触发目标检查 FAIL）；参数变体 **29/29**；哈希 **8/8**；SVG 参数对应 **17 文件 / 22 检查 PASS**；Blender 几何检查 **16/16 PASS**（537 对象、几何失败 0、最大包围盒误差 ≤ 0.003052 mm）；浏览器 QA **52/52 PASS** + 16 截图 + 0 页面异常；短验证视频报告 `ok=true`；文档/证据自检见 `validation/stage24_document_check_report.json`
+- 真实性等级：保持 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）；未做承载力/抗震/抗风/疲劳/稳定/索力找形/支座力学/地基承载力/规范符合性验算
+- GAP 状态：**新增 GAP-166～173 全部 OPEN**；历史 GAP-157～165、GAP-123～156、GAP-114 保持 OPEN（GAP-161 因斜拉/悬索已有独立模型但刚构/组合等未闭环且关闭需审核，保持 OPEN）；未关闭、未合并、未重编号任何 GAP
+- 保护与后续：未修改 Stage 23 已审核核心/验证逻辑/五模型/旧资产/旧视频/历史测试报告及零坡度哈希基线；未提交用户原有 3 个未跟踪 `.miora` 文件；未新建项目目录；Stage 25（BRDG-09～14）保持待开展，本阶段完成后停止，等待独立审核
+
+---
+
 ## 2026-12-16（BRIDGE-STAGE23-FINAL-ARCHIVE-01 · Stage 23 桥梁基础第一阶段正式归档）
 
 - 变更类型：文档与归档状态同步（**Stage 23 正式归档**；仅同步阶段状态、阶段报告、README、总索引、路线图、GAP 总账、CHANGELOG 与归档证据引用；**不修改已通过审核的模型、核心算法、参数配置、验证逻辑、既有技术验证结果或渲染资产**）

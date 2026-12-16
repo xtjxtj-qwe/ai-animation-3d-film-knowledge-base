@@ -1,6 +1,17 @@
-# BridgeFoundation01 · 工程约定与接口（Stage 23）
+# BridgeFoundation01 · 工程约定与接口（Stage 23 归档 + Stage 24）
 
 > 适用于 `experiments/BridgeFoundation01/`。与 `00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md`、`DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md`、`AGENT_USAGE.md` 保持一致；坐标、单位、哈希、关系字段与场景结构复用 ArchitectureFoundation01 及后续 ARCH 实验约定，不另立桥梁专用坐标系。
+
+## 0. Stage 24 补充约定（BRDG-05～08，`learning/bridge-foundation-02`）
+
+- **复用同一坐标系与单位协议**：沿用下方 §1（X 顺桥向、Y 横桥向、Z 向上、桥面 0 mm 基准、数据 mm / 场景 m、`TOL_MM = 0.5`、FNV-1a + `stableStringify`），不另立坐标或哈希算法。
+- **唯一参数源**：`config/stage24_params.js`（`B24`，含 `meta.truthfulness_level = STRUCTURE_VALIDATED` 与 `meta.engineering_boundary`）；五场景 `CS/CSH/SB/SUB/LIB`，仅通过 `model24.js` 的 `build(sceneId, { variant, overrides })` 合并参数。
+- **统一构件库**：`src/core/stage24/component_library.js` 定义 40 个 `TYPE_DEFS`；所有构件必须有唯一 ID、type、category、group、layer、attrs、bbox、材质/颜色与显示属性；拉索/主缆/吊索使用 `oriented_segment` 并带起终点/方向/长度；索塔通过 `buildTowerAssembly`（h/a/portal/column_beam）生成装配；非结构附件 `category=non_structural`、`attrs.structural=false`，禁止作为 `support` 的 `to`。
+- **关系语义**：沿用 `support` / `connect` / `opening_in` / `attach` 等，`support` 的 `from` 为被支承构件、`to` 为支承构件；新增关系需在检查器与负向测试中同步验证。
+- **三分类与负向规则**：Stage 24 检查 48 项（U01～U12、CS01～10、SB01～10、SUB01～08、LIB01～08），`PASS`/`FAIL`/`NOT_APPLICABLE` 单列，NA 不计 PASS；每项均须有真实单点破坏负向样例验证目标检查 FAIL。
+- **统一 API 与表达边界**：Three.js 统一入口 `src/scenes/stage24.html`（`window.BRIDGE24`），Blender 资产 `assets/BRIDGE01_stage24_library.blend`，SVG `drawings/stage24/`，短验证预览为截图蒙太奇（非施工/受力动画）；查询/显隐/拆解操作不得改变原模型哈希。
+- **真实性与 GAP**：Stage 24 保持 `STRUCTURE_VALIDATED`；新增 GAP-166～173 全部 OPEN，历史 GAP-157～165、GAP-123～156、GAP-114 保持 OPEN；不得宣称承载力/抗震/抗风/疲劳/稳定/索力找形/支座力学/地基承载力/规范符合性验算。Stage 25（BRDG-09～14）待开展，不启动。
+- **Stage 24 新增内容放置**：仅在既有 `experiments/BridgeFoundation01/` 下新增 `config/stage24_params.js`、`src/core/stage24/`、`src/validation/stage24_checks.js`、`src/scenes/stage24.*`、`tests/stage24_*`、`assets/stage24_*`、`assets/BRIDGE01_stage24_library.blend`、`drawings/stage24/`、`renders/stage24/`、`validation/stage24_*.json`、`logs/stage24_*.log`、`lessons/BRDG-05～08_*.md`、`knowledge/stage24/`、`STAGE24_REPORT.md`、`STAGE24_GAPS.md`；不修改 Stage 23 受保护核心与历史资产。
 
 ## 1. 坐标与单位协议
 
