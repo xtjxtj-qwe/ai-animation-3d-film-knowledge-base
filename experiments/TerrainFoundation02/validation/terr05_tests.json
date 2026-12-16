@@ -1,0 +1,290 @@
+{
+  "schema": "terrain-stage27-test-v1",
+  "test_suite": "TERR-05 river lake coast",
+  "generated_at": "2026-12-16T19:08:42.538Z",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "ok": true,
+  "course": "TERR-05",
+  "branch": "learning/terrain-foundation-02",
+  "checks": [
+    {
+      "id": "T5-01",
+      "area": "TERR-05",
+      "target": "河流/河谷参数化生成与弯曲河道",
+      "method": "generateRiverScene() + validateRiverScene()",
+      "expected": "水面网格有效、河道切入地形、河岸高于水面、流向 +Y",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "metrics": {
+            "status": "ok",
+            "water_level_upstream_m": 36,
+            "water_level_downstream_m": 8,
+            "water_level_drop_m": 28,
+            "channel_width_upstream_m": 37.44,
+            "channel_width_downstream_m": 66.04,
+            "depth_upstream_m": 4.9,
+            "depth_downstream_m": 9.1,
+            "mid_center_terrain_m": 15,
+            "mid_water_level_m": 22,
+            "banks_m": [
+              30.878,
+              30.903
+            ],
+            "water_vertices": 98,
+            "water_triangles": 96,
+            "channel_incised": true,
+            "banks_above_water": true
+          },
+          "errors": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明教学河谷/河道几何表达；不证明真实汇流、流速或冲淤"
+    },
+    {
+      "id": "T5-02",
+      "area": "TERR-05",
+      "target": "河流上游→下游水面下降、河宽与水深增加",
+      "method": "检查 centerline 水面高程单调下降、宽度/深度增长",
+      "expected": "下游水位低于上游；宽度与深度均沿程增大",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "upstream": {
+            "wl": 36,
+            "width": 37.44,
+            "depth": 4.9
+          },
+          "downstream": {
+            "wl": 8,
+            "width": 66.04,
+            "depth": 9.1
+          },
+          "monotonic": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明参数化沿程变化；不代表水文站实测或水力学演进"
+    },
+    {
+      "id": "T5-03",
+      "area": "TERR-05",
+      "target": "河流-地形剖面对接：河道切蚀与两岸高于水面",
+      "method": "沿 y 方向抽取 3 个典型行检查中心/岸侧高程",
+      "expected": "3/3 行中心低于水位且两侧岸点高于水位",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "row": 10,
+            "center_z": 24.392,
+            "water_level": 30.167,
+            "left_bank": 33.331,
+            "right_bank": 34.523,
+            "ok": true
+          },
+          {
+            "row": 24,
+            "center_z": 15,
+            "water_level": 22,
+            "left_bank": 30.878,
+            "right_bank": 30.903,
+            "ok": true
+          },
+          {
+            "row": 38,
+            "center_z": 5.608,
+            "water_level": 13.833,
+            "left_bank": 25.305,
+            "right_bank": 25.305,
+            "ok": true
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "仅证明地形与水面几何关系；不代表洪水淹没范围"
+    },
+    {
+      "id": "T5-04",
+      "area": "TERR-05",
+      "target": "湖泊湖盆、岸线与容量代理指标",
+      "method": "generateLakeScene() + validateLakeScene()",
+      "expected": "湖面圆盘网格有效、湖心低于水位、岸线交点>=24、容量代理>0",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "metrics": {
+            "center_terrain_z_m": 18,
+            "water_level_m": 42,
+            "max_depth_grid_m": 24,
+            "basin_cells": 710,
+            "shoreline_segment_count": 122,
+            "capacity_proxy_m3": 850836.8,
+            "water_vertices": 49,
+            "water_triangles": 48,
+            "water_mesh_ok": true
+          },
+          "errors": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "容量仅为网格几何体积代理，不是真实库容/水文计算"
+    },
+    {
+      "id": "T5-05",
+      "area": "TERR-05",
+      "target": "湖泊与周围地形衔接（湖盆/岸坡/外缘）",
+      "method": "检查湖盆中心、岸线与外缘高程关系",
+      "expected": "中心 z 低于水位 20m 以上；存在高于水位 20m 的外缘；岸线点接近水位",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "center_z": 18,
+          "water_level": 42,
+          "rim_cells_above_20m": 1407,
+          "shoreline_cells": 122,
+          "shore_x_span_m": [
+            81.338,
+            398.662
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明湖泊与地形几何衔接；不代表地下水位或真实湖岸线测量"
+    },
+    {
+      "id": "T5-06",
+      "area": "TERR-05",
+      "target": "海岸：沙滩/潮间带、岩石海岸、海岸悬崖分区",
+      "method": "generateCoastScene() + validateCoastScene()",
+      "expected": "存在 beach_intertidal、coastal_cliff、tidal；沙滩坡<=15°，海岸悬崖>=55°；海面网格有效",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "metrics": {
+            "shoreline_segment_count": 45,
+            "zone_counts": {
+              "beach_intertidal": 240,
+              "tidal": 53,
+              "coastal_cliff": 20,
+              "rocky_sea": 0,
+              "sea": 432,
+              "sea_rock": 291,
+              "cliff_top": 38,
+              "land": 1327
+            },
+            "max_beach_slope_deg": 8.03,
+            "mean_beach_slope_deg": 5.095,
+            "max_cliff_slope_deg": 74.691,
+            "water_vertices": 170,
+            "water_triangles": 288,
+            "water_mesh_ok": true
+          },
+          "errors": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明教学海岸分区与坡度表达；不代表潮位频率、侵蚀或海岸工程"
+    },
+    {
+      "id": "T5-07",
+      "area": "TERR-05",
+      "target": "海岸线提取与海陆交界水位关系",
+      "method": "检查海岸线交点数量、海面 z、海床低于水位",
+      "expected": "shoreline>=20 段、海面全部 z=0、近海海床<=0",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "segments": 45,
+          "shoreline_types": [
+            "beach",
+            "rock_cliff"
+          ],
+          "water_z_all_zero": true,
+          "nearshore_sea_floor_below_zero": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明教学岸线提取；不代表真实海岸线测量或潮汐模型"
+    },
+    {
+      "id": "T5-08",
+      "area": "TERR-05",
+      "target": "水体基础材质预设（透明度/反射/粗糙度/折射率）",
+      "method": "waterMaterialPreset(river/lake/coast) + validateWaterMaterial",
+      "expected": "3 种水体预设齐全、PBR 参数在有效范围且含 Three.js/Blender 映射",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "kind": "river",
+            "roughness": 0.18,
+            "opacity": 0.84,
+            "transmission": 0.35,
+            "ior": 1.333,
+            "normal_scale": 0.35
+          },
+          {
+            "kind": "lake",
+            "roughness": 0.12,
+            "opacity": 0.88,
+            "transmission": 0.28,
+            "ior": 1.333,
+            "normal_scale": 0.18
+          },
+          {
+            "kind": "coast",
+            "roughness": 0.22,
+            "opacity": 0.9,
+            "transmission": 0.2,
+            "ior": 1.333,
+            "normal_scale": 0.4
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "仅证明材质参数预设与表达式；不代表物理光学或水体渲染质量"
+    },
+    {
+      "id": "T5-09",
+      "area": "TERR-05",
+      "target": "河流流向视觉表达数据（flowField）",
+      "method": "flowField(riverScene)",
+      "expected": "每行返回 +Y 方向速度示意向量，覆盖全部 centerline 点",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "vectors": 49,
+          "direction": [
+            0,
+            1,
+            0
+          ],
+          "first_y": 0,
+          "last_y": 480
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明流向示意数据；不是真实流速场/流量计算"
+    },
+    {
+      "id": "T5-10",
+      "area": "TERR-05",
+      "target": "非法水体输入与场景结构明确拒绝",
+      "method": "未知材质、非法粗糙度、空场景验证",
+      "expected": "未知材质抛错；非法材质 ok=false；空场景 validate River/Lake/Coast 返回 ok=false",
+      "actual": {
+        "material": "unknown water material: lava",
+        "badMatOk": false,
+        "emptyRiver": false,
+        "emptyLake": false,
+        "emptyCoast": false
+      },
+      "pass": true,
+      "cannot_prove": "只证明输入校验；不证明浏览器容错"
+    }
+  ]
+}

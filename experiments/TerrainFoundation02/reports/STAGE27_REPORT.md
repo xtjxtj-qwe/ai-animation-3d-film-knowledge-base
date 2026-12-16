@@ -1,0 +1,121 @@
+# Stage 27 阶段报告 · 峡谷、河流与地表材质基础
+
+> 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base`  
+> 分支：`learning/terrain-foundation-02`  
+> 基线：Stage 26 正式归档 HEAD `bb775ff7ad267064d7d2550829d5de1f02264aad`（`learning/terrain-foundation-01`）  
+> 实现提交 SHA：待最终提交后回填（提交后由 SHA 回填提交更新，不预先猜测）  
+> 最终 HEAD：待最终提交后回填（真实 `git rev-parse HEAD`）  
+> 状态：**开发完成，等待独立审核**（不自行宣布归档，不启动 Stage 28）  
+> 真实性等级：**GEOMETRY_VALIDATED**（TASK-A 真实 DEM 仅限采样与可视化管线验证；未提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
+
+## 1. 执行摘要
+
+Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 Stage 26 正式归档 HEAD 创建并继承其成果；未修改 `main`、未修改 Stage 23～25 与 Stage 26 归档成果、未新建仓库。本阶段完成：
+
+- 三门课程 TERR-04（峡谷、悬崖与陡坡）、TERR-05（河流、湖泊与海岸）、TERR-06（岩石、土壤与地表材质）的完整知识文档、课程导读、参数化核心模块、Blender 资产和 Three.js 验证场景；
+- TASK-A 真实 DEM 调查与小规模接入（Copernicus DEM GLO-90 / Open-Meteo Elevation API，17×17 Mount Rainier 采样）；
+- TASK-B 地形网格进阶有限范围实验（断裂线约束 TIN、陡峰法线连续性改善、陡坡红绿细分、悬崖独立崖面衔接）；
+- TASK-C 跨通用模块基础组合验证（GEN-TER-01/02 + GEN-ROAD-01 + GEN-WAT-01 + GEN-CMP-01，原模块零修改）；
+- 自动化测试 9 套件、82/82 项通过；机器可读指标、Blender 几何报告、Three.js 浏览器 QA 报告与截图；
+- GAP-182～190 说明更新，全部保持 OPEN；知识库索引/根文档同步。
+
+## 2. 仓库与基线核对
+
+| 项 | 结果 |
+|---|---|
+| 仓库 | `xtjxtj-qwe/ai-animation-3d-film-knowledge-base` |
+| 分支 | `learning/terrain-foundation-02`（从 `learning/terrain-foundation-01` HEAD 创建） |
+| 基线 HEAD | `bb775ff7ad267064d7d2550829d5de1f02264aad`（Stage 26 正式归档后 HEAD） |
+| `main` / `origin/main` | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（未修改） |
+| 用户未跟踪文件 | 3 个 `.miora` 文件保持不提交 |
+| 复用模块 | Stage 26 `elevation_grid.js` / `terrain_mesh.js` / `landforms.js`；Stage 25 `terrain.js` / `road_generator.js` / `water_river.js` / `scene_composer.js`；原文件未修改（GR-01 哈希校验） |
+
+## 3. 交付内容
+
+### 3.1 TERR-04 峡谷、悬崖与陡坡
+
+- 模块：`src/core/canyon_cliff.js`；参数：`config/terrain_params.js` `canyon` / `cliff`。
+- 预设：V 形/U 形/箱形峡谷（49×49，10 m 格距，2401v/4608t）；近垂直崖壁/陡坡/崩积坡/碎石堆（49×41，8 m 格距，2009v/3840t）。
+- 校验：V/U/BOX `flat_floor_fraction` 0.10/0.364/0.714，max slope 58.967°/63.345°/81.415°；崖壁分区与陡坡诊断。
+- 资产/场景：Blender collection `TERR04_Canyon_Cliff_SteepSlope`（6 对象）；Three.js 6 案例通过。
+
+### 3.2 TERR-05 河流、湖泊与海岸
+
+- 模块：`src/core/water_system.js`；参数：`water`（含 river/lake/coast 场景与 3 个水体材质预设）。
+- 河流：水位 36→8 m，宽 37.44→66.04 m，深 4.9→9.1 m，水面 98v/96t；河谷切入、两岸高于水位。
+- 湖泊：湖心 18 m、水位 42 m、最大水深 24 m、岸线 122 段、`capacity_proxy_m3` 850836.8（几何代理量），水面 49v/48t。
+- 海岸：岸线 45 段、沙滩最大坡度 8.03°、崖带最大坡度 74.691°，水面 170v/288t。
+- 资产/场景：Blender collection `TERR05_Water_River_Lake_Coast`（6 对象）+ 3 水体材质；Three.js 3 案例通过。
+
+### 3.3 TERR-06 岩石、土壤与地表材质
+
+- 模块：`src/core/surface_material.js`；参数：`material`（5 PBR 材质、混合阈值、岩层节理参数）。
+- 5 种材质：rock/soil/grass/sand/gravel；5 种混合模式（elevation/slope/aspect/height_slope/combined）。
+- 权重：无负权重、权重和误差 0；combined 最大邻接权重差 0.812（≤0.9）；接缝一致性所有模式 `max_delta=0`；三平面权重和=1。
+- 岩层/节理/裂隙：4 层、2 组节理、平均裂隙密度 0.295、高裂隙单元 82。
+- 资产/场景：5 个 `TERR06_PBR_*` 材质节点（Principled BSDF + Mapping/Noise/Voronoi/Bump 教学近似）；Three.js 3 模式通过。
+
+### 3.4 TASK-A 真实 DEM 数据源调查与小规模接入
+
+详见 `reports/TASK_A_REAL_DEM_REPORT.md`。摘要：
+- 数据源：Open-Meteo Elevation API（底层 Copernicus DEM GLO-90 / COP-DEM GLO-90，3 arcsec / 约 90 m，EPSG:4326，EGM2008，DSM，Free & Open licence + Open-Meteo 条款）。
+- 区域：Mount Rainier 附近（lat 46.83～46.87 / lon −121.78～−121.74），17×17、289 点、cell_size_m 233.3 m；高程 2882–4399 m，relief 1517 m，mean 3688.315 m；获取时间 2026-12-16T18:47:23.319Z；SHA256 前缀 `75db08811f2b4005`。
+- 管线：`fetch_real_dem.mjs`（curl.exe 抓取）→ 校验 → `dem_adapter.js` 局部米制网格 → Stage 26 网格（289v/512t）→ Three.js 显示（显示垂直缩放 0.35× 仅显示）；与 Stage 26 合成地形（49×49，10 m，relief 106.1 m）对照。
+- 局限：仅 API 采样，不是下载/核验原始 GeoTIFF/DTED 瓦片；未验证绝对精度/定位/基准转换/DTM；GAP-189 保持 OPEN。
+
+### 3.5 TASK-B 地形网格进阶
+
+详见 `reports/TASK_B_MESH_ADVANCED_REPORT.md`。摘要：
+- 特征线约束 TIN（box_canyon）：加密采样 + 约束边翻转恢复；2466v/4736t；64/64 约束边恢复；边界共线点可能无法恢复是限制。
+- 陡峰法线连续性改善（karst_peak_forest）：面积加权顶点法线；失配 3→0，min dot −0.1078→0.0798；**未修改拓扑/未翻转三角形**；Stage 26 原始 3 个异常记录保留，GAP-186 保持 OPEN。
+- 陡坡局部细分（talus_apron）：红绿细分 max_level=1；3840→4160 三角形，2009→2170 顶点，陡坡原始三角形 80，非流形边 0、tjunction_risk=false。
+- 悬崖垂直面衔接（vertical_cliff）：独立崖面 40 quads（160v/80t），顶/脚接缝误差 0、最大水平空隙 0；不含悬挑/凹腔。
+- 明确未实现：四叉树、流式加载、GPU 位移、完整约束 Delaunay、误差界与简化。
+
+### 3.6 TASK-C 通用模块组合
+
+详见 `reports/TASK_C_CROSS_MODULE_REPORT.md`。摘要：适配器未修改原模块；GEN-TER-01/02 + GEN-ROAD-01 + GEN-WAT-01 + GEN-CMP-01 组合 49 地形 patch + 32 道路构件 + 4 河流构件 = 85 构件、3 模块、2 关系；道路-地形最大间隙 0 m（容差 0.05 m）；河道中心地形 15 m < 水位 22 m、两岸约 32.7 m > 水位；原始模块哈希回归通过。
+
+## 4. 测试与验证结果
+
+- Node 测试：9 套件 82/82 PASS（TERR04 10、TERR05 10、TERR06 10、DEM 9、网格进阶 9、通用回归 6、跨模块 6、浏览器 QA 11、文档检查 11）。详见 `reports/STAGE27_TEST_REPORT.md` 与 `validation/stage27_test_summary.json`。
+- Blender 4.5：`assets/TERRAIN02_stage27_library.blend` 18/18 对象 ok（28933 顶点/54976 三角形），重开验证通过，`winding_negative_total=0`；10 材质全部含 Principled BSDF，5 个 PBR 材质节点完整。
+- Three.js：headless Chrome（debugPort 9422，1280×720，SwiftShader）11/11 PASS；12 张截图保存 `renders/views/stage27_*.png`；`pageErrors=0`。
+- 证据：`validation/stage27_mesh_metrics.json`、`validation/stage27_blender_report.json`、`validation/browser_qa_report.json`、`validation/terr03_perf_sync.json`（DOC-11）、`evidence/EVIDENCE_INDEX.md`。
+
+## 5. 关键指标对照（Stage 26 → Stage 27）
+
+| 项 | Stage 26 归档 | Stage 27 新增/变化 |
+|---|---|---|
+| 课程 | TERR-01～03 | 新增 TERR-04～06（3 门） |
+| 核心模块 | terrain/elevation/landforms/mesh | 新增 canyon_cliff / water_system / surface_material / dem_adapter / mesh_advanced + 跨模块适配器 |
+| 网格规模 | 49×49 / 49×41 阶梯地形 | 新增峡谷 49×49、水系 49×49、崖坡 49×41、DEM 17×17（289v/512t）、约束 TIN 2466v/4736t、细分 2170v/4160t、崖面 160v/80t |
+| 材质 | 基础几何/展示 | 5 PBR 材质 + 3 水体材质预设 + Blender 程序化节点教学近似 |
+| 真实数据 | 合成教学数据（GAP-189 OPEN） | 新增 Copernicus GLO-90 小块真实采样管线（仍 OPEN，非测绘精度） |
+| 陡峰法线 | 3/2048 解析法线失配（记录为限制） | 改进法线实验 0 失配（不改拓扑，原记录保留，GAP-186 OPEN） |
+| 测试 | 77/77 | 82/82（9 套件） |
+| 真实性等级 | GEOMETRY_VALIDATED | GEOMETRY_VALIDATED（未提升） |
+
+## 6. GAP 与真实性状态
+
+- GAP-182～190 全部保持 **OPEN**（详见 `GAPS/STAGE27_GAPS.md` 与根 `00_Overview/GAPS.md`）；历史 GAP-163、177、181 等保持 OPEN。
+- 真实性等级保持 `GEOMETRY_VALIDATED`；未标记 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+- 未将合成高程标记为真实 DEM；真实 DEM 采样单独记录来源与验证范围；河流/湖泊/海岸/材质均标注教学边界。
+
+## 7. 未解决问题与限制
+
+1. 真实 DEM 仅 API 采样，未下载原始瓦片/未做绝对精度/基准转换/DTM；许可未做法务审核（GAP-189）。
+2. 特征线约束 TIN 在凸包边界共线点可能无法恢复约束边；未实现完整约束 Delaunay/误差界（GAP-186）。
+3. 法线改善仅面积加权实验网格，未统一硬边/平滑管线、未修改 Stage 26 资产（GAP-186）。
+4. 陡坡细分仅红绿细分 max_level=1；未做自适应四叉树/流式/GPU 位移（GAP-186）。
+5. 悬崖独立崖面不含悬挑/凹腔/崖顶圆角；高度场仍不能直接表达垂直面。
+6. 河流/湖泊/海岸/材质为教学形态与参数，不是真实水文/地质/生态/工程模型（GAP-182/184/185/190）。
+7. 水体材质/三平面投影以参数与顶点色演示为主；未实现真实世界坐标三平面 Shader、UV 展开、纹理烘焙与跨浏览器/GPU 验证（GAP-188）。
+8. 跨模块组合仅基础 river grid 单场景；未合并 GEN-TER-01/02 命名空间、未集成 GEN-ASM/KIN（GAP-187）。
+9. 阶段报告提交 SHA/HEAD 待最终提交后回填；阶段未归档，等待独立审核。
+
+## 8. 提交与真实 SHA
+
+- 实现内容提交：待最终提交后回填（真实 `git commit` SHA）
+- 最终 HEAD：待最终提交后回填（真实 `git rev-parse HEAD`）
+- 说明：本报告不预填猜测的 SHA；提交完成后通过独立 SHA 回填提交更新本报告及索引，并再次验证测试。

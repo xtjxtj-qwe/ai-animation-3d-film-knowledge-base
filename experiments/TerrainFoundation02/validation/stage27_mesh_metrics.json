@@ -1,0 +1,1502 @@
+{
+  "generated_at": "2026-12-16T19:01:25.057Z",
+  "schema": "terrain-stage27-metrics-v1",
+  "node_version": "v22.23.2",
+  "units": "SI m",
+  "branch": "learning/terrain-foundation-02",
+  "baseline_commit": "bb775ff7ad267064d7d2550829d5de1f02264aad",
+  "truthfulness_level": "GEOMETRY_VALIDATED",
+  "timings": {
+    "terr04_v_canyon_mesh_ms": 4.6,
+    "terr04_u_canyon_mesh_ms": 4.609,
+    "terr04_box_canyon_mesh_ms": 1.416,
+    "terr04_vertical_cliff_mesh_ms": 1.87,
+    "terr04_steep_slope_mesh_ms": 0.311,
+    "terr04_talus_apron_mesh_ms": 0.313,
+    "terr05_river_terrain_ms": 2.624,
+    "terr05_lake_terrain_ms": 2.39,
+    "terr05_coast_terrain_ms": 2.088,
+    "terr06_talus_material_mesh_ms": 1.835,
+    "taskA_dem_validate_ms": 1.344,
+    "taskA_dem_mesh_ms": 2.486,
+    "taskA_dem_compare_ms": 2.914,
+    "taskB_improved_normal_ms": 4.065,
+    "taskB_breakline_tin_ms": 577.852,
+    "taskB_subdivide_steep_ms": 13.915,
+    "taskB_extract_cliff_wall_ms": 0.695,
+    "taskC_cross_module_ms": 4.561
+  },
+  "courses": {
+    "terr04": {
+      "v_canyon": {
+        "kind": "canyon",
+        "mesh": {
+          "vertices": 2401,
+          "triangles": 4608,
+          "build_ms": 4.236999999999995,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2401,
+              "triangles": 4608,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 192,
+              "non_manifold_edges": 0,
+              "area_m2": 290733.96137214353,
+              "min_z_m": 15,
+              "max_z_m": 130,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  15
+                ],
+                "max": [
+                  480,
+                  480,
+                  130
+                ]
+              },
+              "estimated_memory_bytes": 208960
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              15
+            ],
+            "max": [
+              480,
+              480,
+              130
+            ]
+          },
+          "normals_kind": "grid_gradient_analytic"
+        },
+        "feature_validation_ok": true,
+        "canyon_meta": {
+          "width": 49,
+          "height": 49,
+          "cell_size_m": 10,
+          "floor_half_width_m": 12,
+          "rim_half_width_m": 105,
+          "depth_m": 115,
+          "plateau_z_m": 130,
+          "meander_amplitude_m": 38,
+          "meander_wavelength_m": 360,
+          "type": "V",
+          "zh": "V 形峡谷",
+          "color": "#b08a6a",
+          "preset_id": "v_canyon"
+        },
+        "max_slope_deg": 58.967,
+        "metrics": {
+          "row": 24,
+          "width": 49,
+          "min_z_m": 15,
+          "max_z_m": 130,
+          "depth_m": 115,
+          "floor_width_m": 20,
+          "rim_span_m": 200,
+          "flat_floor_fraction": 0.1,
+          "max_wall_slope_deg": 54.563,
+          "floor_center_index": 21,
+          "type": "V",
+          "expected_type": "V",
+          "max_slope_deg": 58.967,
+          "mean_slope_deg": 20.875,
+          "shape_rule": "V flat_floor_fraction in [0,0.22]"
+        }
+      },
+      "u_canyon": {
+        "kind": "canyon",
+        "mesh": {
+          "vertices": 2401,
+          "triangles": 4608,
+          "build_ms": 4.460700000000003,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2401,
+              "triangles": 4608,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 192,
+              "non_manifold_edges": 0,
+              "area_m2": 285360.2863861824,
+              "min_z_m": 20,
+              "max_z_m": 125,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  20
+                ],
+                "max": [
+                  480,
+                  480,
+                  125
+                ]
+              },
+              "estimated_memory_bytes": 208960
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              20
+            ],
+            "max": [
+              480,
+              480,
+              125
+            ]
+          },
+          "normals_kind": "grid_gradient_analytic"
+        },
+        "feature_validation_ok": true,
+        "canyon_meta": {
+          "width": 49,
+          "height": 49,
+          "cell_size_m": 10,
+          "floor_half_width_m": 38,
+          "rim_half_width_m": 125,
+          "depth_m": 105,
+          "plateau_z_m": 125,
+          "meander_amplitude_m": 26,
+          "meander_wavelength_m": 420,
+          "type": "U",
+          "zh": "U 形峡谷",
+          "color": "#a98f74",
+          "preset_id": "u_canyon"
+        },
+        "max_slope_deg": 63.345,
+        "metrics": {
+          "row": 24,
+          "width": 49,
+          "min_z_m": 20,
+          "max_z_m": 125,
+          "depth_m": 105,
+          "floor_width_m": 80,
+          "rim_span_m": 220,
+          "flat_floor_fraction": 0.364,
+          "max_wall_slope_deg": 61.983,
+          "floor_center_index": 23,
+          "type": "U",
+          "expected_type": "U",
+          "max_slope_deg": 63.345,
+          "mean_slope_deg": 17.019,
+          "shape_rule": "U flat_floor_fraction in [0.18,0.62]"
+        }
+      },
+      "box_canyon": {
+        "kind": "canyon",
+        "mesh": {
+          "vertices": 2401,
+          "triangles": 4608,
+          "build_ms": 1.3375000000000057,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2401,
+              "triangles": 4608,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 192,
+              "non_manifold_edges": 0,
+              "area_m2": 331780.10696198297,
+              "min_z_m": 15,
+              "max_z_m": 135,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  15
+                ],
+                "max": [
+                  480,
+                  480,
+                  135
+                ]
+              },
+              "estimated_memory_bytes": 208960
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              15
+            ],
+            "max": [
+              480,
+              480,
+              135
+            ]
+          },
+          "normals_kind": "grid_gradient_analytic"
+        },
+        "feature_validation_ok": true,
+        "canyon_meta": {
+          "width": 49,
+          "height": 49,
+          "cell_size_m": 10,
+          "floor_half_width_m": 58,
+          "rim_half_width_m": 72,
+          "depth_m": 120,
+          "plateau_z_m": 135,
+          "meander_amplitude_m": 18,
+          "meander_wavelength_m": 480,
+          "type": "BOX",
+          "zh": "箱形峡谷",
+          "color": "#9c7f66",
+          "preset_id": "box_canyon"
+        },
+        "max_slope_deg": 81.415,
+        "metrics": {
+          "row": 24,
+          "width": 49,
+          "min_z_m": 15,
+          "max_z_m": 135,
+          "depth_m": 120,
+          "floor_width_m": 100,
+          "rim_span_m": 140,
+          "flat_floor_fraction": 0.714,
+          "max_wall_slope_deg": 84.646,
+          "floor_center_index": 24,
+          "type": "BOX",
+          "expected_type": "BOX",
+          "max_slope_deg": 81.415,
+          "mean_slope_deg": 8.721,
+          "shape_rule": "BOX flat_floor_fraction in [0.6,1]"
+        }
+      },
+      "vertical_cliff": {
+        "kind": "cliff",
+        "mesh": {
+          "vertices": 2009,
+          "triangles": 3840,
+          "build_ms": 1.754700000000014,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2009,
+              "triangles": 3840,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 176,
+              "non_manifold_edges": 0,
+              "area_m2": 154017.38268768048,
+              "min_z_m": 45,
+              "max_z_m": 150,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  45
+                ],
+                "max": [
+                  384,
+                  320,
+                  150
+                ]
+              },
+              "estimated_memory_bytes": 174656
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              45
+            ],
+            "max": [
+              384,
+              320,
+              150
+            ]
+          },
+          "normals_kind": "grid_gradient_analytic"
+        },
+        "feature_validation_ok": true,
+        "cliff_meta": {
+          "width": 49,
+          "height": 41,
+          "cell_size_m": 8,
+          "top_z_m": 150,
+          "foot_z_m": 45,
+          "valley_z_m": 20,
+          "cliff_x_frac": 0.52,
+          "cliff_width_m": 4,
+          "talus_width_m": 0,
+          "kind": "vertical_cliff",
+          "zh": "近垂直岩壁",
+          "color": "#8e857b",
+          "preset_id": "vertical_cliff"
+        },
+        "steep_slope_diagnostics": {
+          "vertices": 2009,
+          "triangles": 3840,
+          "max_slope_deg": 85.643,
+          "steep_triangles": 80,
+          "very_steep_triangles": 80,
+          "steep_fraction": 0.021,
+          "max_edge_aspect_ratio": 1.414,
+          "analytic_normal_face_mismatch_triangles": 0,
+          "notes": [
+            "高度场规则网格在近垂直崖壁处只能以单个或少量格网斜三角形表达，会拉伸三角形并产生法线/阴影断裂",
+            "需要局部细分、崖面独立网格或非高度场几何表达"
+          ],
+          "mesh_validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2009,
+              "triangles": 3840,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 176,
+              "non_manifold_edges": 0,
+              "area_m2": 154017.38268768048,
+              "min_z_m": 45,
+              "max_z_m": 150,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  45
+                ],
+                "max": [
+                  384,
+                  320,
+                  150
+                ]
+              },
+              "estimated_memory_bytes": 174656
+            }
+          }
+        },
+        "metrics": {
+          "kind": "vertical_cliff",
+          "max_slope_deg": 81.336,
+          "zone_counts": {
+            "cliff_top": 984,
+            "cliff_face": 82,
+            "cliff_foot": 0,
+            "talus": 0,
+            "valley": 943
+          },
+          "rule": "max_slope_deg >= 75 && cliff_face > 0 && cliff_top > 0"
+        }
+      },
+      "steep_slope": {
+        "kind": "cliff",
+        "mesh": {
+          "vertices": 2009,
+          "triangles": 3840,
+          "build_ms": 0.2886000000000024,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2009,
+              "triangles": 3840,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 176,
+              "non_manifold_edges": 0,
+              "area_m2": 138470.01896142226,
+              "min_z_m": 45,
+              "max_z_m": 150,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  45
+                ],
+                "max": [
+                  384,
+                  320,
+                  150
+                ]
+              },
+              "estimated_memory_bytes": 174656
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              45
+            ],
+            "max": [
+              384,
+              320,
+              150
+            ]
+          },
+          "normals_kind": "grid_gradient_analytic"
+        },
+        "feature_validation_ok": true,
+        "cliff_meta": {
+          "width": 49,
+          "height": 41,
+          "cell_size_m": 8,
+          "top_z_m": 150,
+          "foot_z_m": 45,
+          "valley_z_m": 20,
+          "cliff_x_frac": 0.52,
+          "cliff_width_m": 88,
+          "talus_width_m": 0,
+          "kind": "steep_slope",
+          "zh": "陡坡（约 50°）",
+          "color": "#9a8d78",
+          "preset_id": "steep_slope"
+        },
+        "steep_slope_diagnostics": {
+          "vertices": 2009,
+          "triangles": 3840,
+          "max_slope_deg": 50.035,
+          "steep_triangles": 800,
+          "very_steep_triangles": 0,
+          "steep_fraction": 0.208,
+          "max_edge_aspect_ratio": 1.414,
+          "analytic_normal_face_mismatch_triangles": 0,
+          "notes": [
+            "高度场规则网格在近垂直崖壁处只能以单个或少量格网斜三角形表达，会拉伸三角形并产生法线/阴影断裂",
+            "需要局部细分、崖面独立网格或非高度场几何表达"
+          ],
+          "mesh_validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2009,
+              "triangles": 3840,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 176,
+              "non_manifold_edges": 0,
+              "area_m2": 138470.01896142226,
+              "min_z_m": 45,
+              "max_z_m": 150,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  45
+                ],
+                "max": [
+                  384,
+                  320,
+                  150
+                ]
+              },
+              "estimated_memory_bytes": 174656
+            }
+          }
+        },
+        "metrics": {
+          "kind": "steep_slope",
+          "max_slope_deg": 50.034,
+          "zone_counts": {
+            "cliff_top": 1107,
+            "cliff_face": 0,
+            "cliff_foot": 0,
+            "talus": 410,
+            "valley": 492
+          },
+          "rule": "40 <= max_slope_deg <= 65 && cliff_top > 0"
+        }
+      },
+      "talus_apron": {
+        "kind": "cliff",
+        "mesh": {
+          "vertices": 2009,
+          "triangles": 3840,
+          "build_ms": 0.2960999999999956,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2009,
+              "triangles": 3840,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 176,
+              "non_manifold_edges": 0,
+              "area_m2": 154072.25897315601,
+              "min_z_m": 15,
+              "max_z_m": 150,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  15
+                ],
+                "max": [
+                  384,
+                  320,
+                  150
+                ]
+              },
+              "estimated_memory_bytes": 174656
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              15
+            ],
+            "max": [
+              384,
+              320,
+              150
+            ]
+          },
+          "normals_kind": "grid_gradient_analytic"
+        },
+        "feature_validation_ok": true,
+        "cliff_meta": {
+          "width": 49,
+          "height": 41,
+          "cell_size_m": 8,
+          "top_z_m": 150,
+          "foot_z_m": 52,
+          "valley_z_m": 15,
+          "cliff_x_frac": 0.42,
+          "cliff_width_m": 5,
+          "talus_width_m": 120,
+          "kind": "talus_apron",
+          "zh": "崖脚崩积坡与碎石堆",
+          "color": "#a39076",
+          "preset_id": "talus_apron"
+        },
+        "steep_slope_diagnostics": {
+          "vertices": 2009,
+          "triangles": 3840,
+          "max_slope_deg": 85.374,
+          "steep_triangles": 80,
+          "very_steep_triangles": 80,
+          "steep_fraction": 0.021,
+          "max_edge_aspect_ratio": 1.414,
+          "analytic_normal_face_mismatch_triangles": 0,
+          "notes": [
+            "高度场规则网格在近垂直崖壁处只能以单个或少量格网斜三角形表达，会拉伸三角形并产生法线/阴影断裂",
+            "需要局部细分、崖面独立网格或非高度场几何表达"
+          ],
+          "mesh_validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2009,
+              "triangles": 3840,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 176,
+              "non_manifold_edges": 0,
+              "area_m2": 154072.25897315601,
+              "min_z_m": 15,
+              "max_z_m": 150,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  15
+                ],
+                "max": [
+                  384,
+                  320,
+                  150
+                ]
+              },
+              "estimated_memory_bytes": 174656
+            }
+          }
+        },
+        "metrics": {
+          "kind": "talus_apron",
+          "max_slope_deg": 81.155,
+          "zone_counts": {
+            "cliff_top": 820,
+            "cliff_face": 82,
+            "cliff_foot": 123,
+            "talus": 205,
+            "valley": 779
+          },
+          "rule": "talus > 0 && max_slope_deg >= 70 && valley > 0"
+        }
+      }
+    },
+    "terr05": {
+      "river": {
+        "validation_ok": true,
+        "errors": [],
+        "terrain_mesh": {
+          "vertices": 2401,
+          "triangles": 4608,
+          "build_ms": 2.485800000000012,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2401,
+              "triangles": 4608,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 192,
+              "non_manifold_edges": 0,
+              "area_m2": 270402.4378384029,
+              "min_z_m": -1.1,
+              "max_z_m": 105,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  -1.1
+                ],
+                "max": [
+                  480,
+                  480,
+                  105
+                ]
+              },
+              "estimated_memory_bytes": 208960
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              -1.1
+            ],
+            "max": [
+              480,
+              480,
+              105
+            ]
+          },
+          "normals_kind": "grid_gradient_analytic"
+        },
+        "water_mesh": {
+          "vertices": 98,
+          "triangles": 96,
+          "kind": "water_surface_ribbon"
+        },
+        "water_material": {
+          "preset_key": "river",
+          "base_color": "#2f7fa3",
+          "roughness": 0.18,
+          "opacity": 0.84,
+          "transmission": 0.35,
+          "ior": 1.333,
+          "validation_ok": true
+        },
+        "stats": {
+          "status": "ok",
+          "water_level_upstream_m": 36,
+          "water_level_downstream_m": 8,
+          "water_level_drop_m": 28,
+          "channel_width_upstream_m": 37.44,
+          "channel_width_downstream_m": 66.04,
+          "depth_upstream_m": 4.9,
+          "depth_downstream_m": 9.1,
+          "mid_center_terrain_m": 15,
+          "mid_water_level_m": 22,
+          "banks_m": [
+            30.878,
+            30.903
+          ],
+          "water_vertices": 98,
+          "water_triangles": 96,
+          "channel_incised": true,
+          "banks_above_water": true
+        }
+      },
+      "lake": {
+        "validation_ok": true,
+        "errors": [],
+        "terrain_mesh": {
+          "vertices": 2401,
+          "triangles": 4608,
+          "build_ms": 2.2911999999999466,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2401,
+              "triangles": 4608,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 192,
+              "non_manifold_edges": 0,
+              "area_m2": 251723.79805880316,
+              "min_z_m": 18,
+              "max_z_m": 86,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  18
+                ],
+                "max": [
+                  480,
+                  480,
+                  86
+                ]
+              },
+              "estimated_memory_bytes": 208960
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              18
+            ],
+            "max": [
+              480,
+              480,
+              86
+            ]
+          },
+          "normals_kind": "grid_gradient_analytic"
+        },
+        "water_mesh": {
+          "vertices": 49,
+          "triangles": 48,
+          "kind": "water_surface_lake_disc"
+        },
+        "water_material": {
+          "preset_key": "lake",
+          "base_color": "#2a7895",
+          "roughness": 0.12,
+          "opacity": 0.88,
+          "transmission": 0.28,
+          "ior": 1.333,
+          "validation_ok": true
+        },
+        "stats": {
+          "center_terrain_z_m": 18,
+          "water_level_m": 42,
+          "max_depth_grid_m": 24,
+          "basin_cells": 710,
+          "shoreline_segment_count": 122,
+          "capacity_proxy_m3": 850836.8,
+          "water_vertices": 49,
+          "water_triangles": 48,
+          "water_mesh_ok": true
+        }
+      },
+      "coast": {
+        "validation_ok": true,
+        "errors": [],
+        "terrain_mesh": {
+          "vertices": 2401,
+          "triangles": 4608,
+          "build_ms": 1.981999999999971,
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 2401,
+              "triangles": 4608,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 192,
+              "non_manifold_edges": 0,
+              "area_m2": 241014.8324448309,
+              "min_z_m": -18,
+              "max_z_m": 37.995,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  -18
+                ],
+                "max": [
+                  480,
+                  480,
+                  37.995
+                ]
+              },
+              "estimated_memory_bytes": 208960
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              -18
+            ],
+            "max": [
+              480,
+              480,
+              37.995
+            ]
+          },
+          "normals_kind": "grid_gradient_analytic"
+        },
+        "water_mesh": {
+          "vertices": 170,
+          "triangles": 288,
+          "kind": "water_surface_sea_plane"
+        },
+        "water_material": {
+          "preset_key": "coast",
+          "base_color": "#24789a",
+          "roughness": 0.22,
+          "opacity": 0.9,
+          "transmission": 0.2,
+          "ior": 1.333,
+          "validation_ok": true
+        },
+        "stats": {
+          "shoreline_segment_count": 45,
+          "zone_counts": {
+            "beach_intertidal": 240,
+            "tidal": 53,
+            "coastal_cliff": 20,
+            "rocky_sea": 0,
+            "sea": 432,
+            "sea_rock": 291,
+            "cliff_top": 38,
+            "land": 1327
+          },
+          "max_beach_slope_deg": 8.03,
+          "mean_beach_slope_deg": 5.095,
+          "max_cliff_slope_deg": 74.691,
+          "water_vertices": 170,
+          "water_triangles": 288,
+          "water_mesh_ok": true
+        }
+      }
+    },
+    "terr06": {
+      "validation_ok": true,
+      "mesh": {
+        "vertices": 2009,
+        "triangles": 3840,
+        "build_ms": 1.7246000000000095,
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "stats": {
+            "vertices": 2009,
+            "triangles": 3840,
+            "index_out_of_range": 0,
+            "degenerate_triangles": 0,
+            "duplicate_triangles": 0,
+            "normal_invalid": 0,
+            "boundary_edges": 176,
+            "non_manifold_edges": 0,
+            "area_m2": 154072.25897315601,
+            "min_z_m": 15,
+            "max_z_m": 150,
+            "bounds_m": {
+              "min": [
+                0,
+                0,
+                15
+              ],
+              "max": [
+                384,
+                320,
+                150
+              ]
+            },
+            "estimated_memory_bytes": 174656
+          }
+        },
+        "bounds": {
+          "min": [
+            0,
+            0,
+            15
+          ],
+          "max": [
+            384,
+            320,
+            150
+          ]
+        },
+        "normals_kind": "grid_gradient_analytic"
+      },
+      "material_library_ok": true,
+      "checks": {
+        "combined": {
+          "ok": true,
+          "neighbor_transition_ok": true,
+          "counts": {
+            "grass": 1927,
+            "rock": 82
+          },
+          "max_neighbor_weight_delta": 0.812,
+          "weight_sum_max_error": 0
+        },
+        "elevation": {
+          "ok": true,
+          "counts": {
+            "grass": 2009
+          }
+        },
+        "slope": {
+          "ok": true,
+          "neighbor_transition_ok": false,
+          "counts": {
+            "soil": 1927,
+            "rock": 82
+          },
+          "max_neighbor_weight_delta": 0.9514
+        },
+        "aspect": {
+          "ok": true,
+          "counts": {
+            "soil": 1312,
+            "grass": 697
+          }
+        },
+        "height_slope": {
+          "ok": true,
+          "neighbor_transition_ok": true,
+          "counts": {
+            "grass": 1927,
+            "rock": 82
+          },
+          "max_neighbor_weight_delta": 0.8386
+        }
+      },
+      "seam": {
+        "ok": true,
+        "summary": null
+      },
+      "triplanar": {
+        "sample": {
+          "scale": 12,
+          "weights": {
+            "x": 0.0018,
+            "y": 0.0001,
+            "z": 0.9981
+          },
+          "dominant": "z",
+          "uvs": {
+            "x": [
+              288,
+              1440
+            ],
+            "y": [
+              576,
+              1440
+            ],
+            "z": [
+              576,
+              288
+            ]
+          },
+          "world_position": [
+            48,
+            24,
+            120
+          ],
+          "note": "世界坐标三平面投影；权重不依赖 UV 或 tile 边界"
+        },
+        "continuity_ok": true
+      },
+      "rock_structure": {
+        "ok": true,
+        "strata_layers": 4,
+        "joint_sets": 2,
+        "mean_fracture_density": 0.295,
+        "high_fracture_cells": 82
+      },
+      "materials": {
+        "rock": {
+          "zh": "岩石/裸岩",
+          "base_color": "#7d7a72",
+          "roughness": 0.82,
+          "metalness": 0,
+          "normal_strength": 0.9
+        },
+        "soil": {
+          "zh": "裸土",
+          "base_color": "#7a5d42",
+          "roughness": 0.94,
+          "metalness": 0,
+          "normal_strength": 0.45
+        },
+        "grass": {
+          "zh": "草地",
+          "base_color": "#5e7f4a",
+          "roughness": 0.97,
+          "metalness": 0,
+          "normal_strength": 0.3
+        },
+        "sand": {
+          "zh": "沙地/沙滩",
+          "base_color": "#c9b88d",
+          "roughness": 0.9,
+          "metalness": 0,
+          "normal_strength": 0.25
+        },
+        "gravel": {
+          "zh": "碎石地表",
+          "base_color": "#8c877d",
+          "roughness": 0.93,
+          "metalness": 0,
+          "normal_strength": 0.6
+        }
+      }
+    }
+  },
+  "advanced": {
+    "improved_normal": {
+      "triangles": 2048,
+      "vertices": 1089,
+      "baseline_mismatch": 3,
+      "improved_mismatch": 0,
+      "baseline_min_dot": -0.1078,
+      "improved_min_dot": 0.0798,
+      "validation_ok": true
+    },
+    "breakline_tin": {
+      "vertices": 2466,
+      "triangles": 4736,
+      "report": {
+        "constraint_edges_total": 64,
+        "constraint_edges_recovered": 64,
+        "failed_edges": [],
+        "edge_flips": 0,
+        "all_constraints_recovered": true
+      },
+      "validation_ok": true
+    },
+    "subdivide_steep": {
+      "baseline_triangles": 3840,
+      "triangles": 4160,
+      "vertices": 2170,
+      "tjunction_report": {
+        "edges": 6329,
+        "boundary_edges": 178,
+        "non_manifold_edges": 0,
+        "tjunction_risk": false,
+        "note": "红绿细分共享中点缓存；非流形边=0 表示无重复/悬挂边，边界边数量因细分增加属预期"
+      },
+      "validation_ok": true,
+      "metadata": {
+        "steep_threshold_deg": 32,
+        "height_scale": 1,
+        "base_vertices": 2009,
+        "base_triangles": 3840,
+        "vertex_count": 2170,
+        "triangle_count": 4160,
+        "marked_edges": 161,
+        "steep_original_triangles": 80,
+        "split_3_edge": 80,
+        "split_2_edge": 0,
+        "split_1_edge": 80,
+        "kept_triangles": 3680,
+        "normals": "area_weighted_face_average",
+        "bounds": {
+          "min": [
+            0,
+            0,
+            15
+          ],
+          "max": [
+            384,
+            320,
+            150
+          ]
+        },
+        "refinement_rule": "red-green refinement; shared marked edges split consistently to avoid T-junctions"
+      }
+    },
+    "cliff_wall": {
+      "wall_triangles": 80,
+      "wall_vertices": 160,
+      "connection_report": {
+        "ok": true,
+        "wall_quads": 40,
+        "max_top_seam_error_m": 0,
+        "max_foot_seam_error_m": 0,
+        "max_horizontal_gap_m": 0,
+        "heightfield_limitation": "高度场规则网格以相邻节点弦线近似陡崖，无法表达垂直悬空面；独立崖面网格补足垂直表达，但会引入双射/接缝管理，需保证顶脚边与高度场边界一致。",
+        "limitations": [
+          "未做崖面法线与高度场法线的统一平滑（独立面法线用于硬边）",
+          "未实现崖顶圆角/悬挑/凹腔等非高度场特征"
+        ]
+      },
+      "validation_ok": true
+    }
+  },
+  "cross_module": {
+    "regression_summary": {
+      "ok": true,
+      "checks": [
+        {
+          "id": "GEN-CMP-ID",
+          "ok": true,
+          "detail": {
+            "scene_id": "STAGE27-CROSSMOD",
+            "modules": 3,
+            "components": 85,
+            "relations": 2,
+            "generic_modules": 3,
+            "bridge_modules": 0,
+            "module_index": [
+              {
+                "module_id": "GEN-TER-01",
+                "domain": "generic",
+                "prefix": "S27-TER",
+                "components": 49,
+                "relations": 0,
+                "start_index": 0
+              },
+              {
+                "module_id": "GEN-ROAD-01",
+                "domain": "generic",
+                "prefix": "S27-RD",
+                "components": 32,
+                "relations": 0,
+                "start_index": 49
+              },
+              {
+                "module_id": "GEN-WAT-01",
+                "domain": "generic",
+                "prefix": "S27-RIV",
+                "components": 4,
+                "relations": 0,
+                "start_index": 81
+              }
+            ]
+          }
+        },
+        {
+          "id": "GEN-ROAD-TERRAIN-CONTACT",
+          "ok": true,
+          "detail": {
+            "max_gap_m": 0,
+            "tolerance_m": 0.05
+          }
+        },
+        {
+          "id": "GEN-WAT-TERRAIN-INCISION",
+          "ok": true,
+          "detail": {
+            "ok": true,
+            "sample_y_m": 240,
+            "center_x_m": 214.985,
+            "center_terrain_z_m": 15,
+            "water_level_m": 22,
+            "bank_left_z_m": 32.698,
+            "bank_right_z_m": 32.696,
+            "channel_incised": true,
+            "banks_above_water": true
+          }
+        },
+        {
+          "id": "GEN-TER-ADAPTER",
+          "ok": true,
+          "detail": {
+            "profile_patches": 49,
+            "grid_width": 49
+          }
+        },
+        {
+          "id": "RELATIONS",
+          "ok": true,
+          "detail": {
+            "relations": 2
+          }
+        }
+      ]
+    },
+    "finalize_ok": true,
+    "module_count": 3,
+    "component_counts": {
+      "terrain_patches": 49,
+      "road_components": 28,
+      "river_water_components": 1,
+      "river_total_components": 4
+    },
+    "validations": {
+      "gen_ter_01": {
+        "ok": true,
+        "errors": [],
+        "stats": {
+          "patches": 49,
+          "min_top_z_mm": 31100,
+          "max_top_z_mm": 105000
+        }
+      },
+      "gen_road_01": {
+        "ok": true,
+        "errors": [],
+        "stats": {
+          "segments": 4,
+          "total_width_mm": 8500
+        }
+      },
+      "gen_wat_01": {
+        "ok": true,
+        "errors": [],
+        "stats": {
+          "total_top_width_mm": 80000,
+          "water_width_mm": 43111.11111111111
+        }
+      },
+      "gen_cmp_01": {
+        "ok": true,
+        "errors": [],
+        "summary": {
+          "scene_id": "STAGE27-CROSSMOD",
+          "modules": 3,
+          "components": 85,
+          "relations": 2,
+          "generic_modules": 3,
+          "bridge_modules": 0,
+          "module_index": [
+            {
+              "module_id": "GEN-TER-01",
+              "domain": "generic",
+              "prefix": "S27-TER",
+              "components": 49,
+              "relations": 0,
+              "start_index": 0
+            },
+            {
+              "module_id": "GEN-ROAD-01",
+              "domain": "generic",
+              "prefix": "S27-RD",
+              "components": 32,
+              "relations": 0,
+              "start_index": 49
+            },
+            {
+              "module_id": "GEN-WAT-01",
+              "domain": "generic",
+              "prefix": "S27-RIV",
+              "components": 4,
+              "relations": 0,
+              "start_index": 81
+            }
+          ]
+        }
+      }
+    },
+    "road_terrain_contact": {
+      "ok": true,
+      "max_vertical_gap_m": 0,
+      "tolerance_m": 0.05
+    },
+    "river_terrain_relation": {
+      "ok": true,
+      "sample_y_m": 240,
+      "center_x_m": 214.985,
+      "center_terrain_z_m": 15,
+      "water_level_m": 22,
+      "bank_left_z_m": 32.698,
+      "bank_right_z_m": 32.696,
+      "channel_incised": true,
+      "banks_above_water": true
+    },
+    "relations": [
+      {
+        "from": "S27-RD-01-SHOULDER-01",
+        "to": "S27-TER-TER-25",
+        "kind": "road_follows_terrain",
+        "note": "道路廊道位于地形剖面台地；检查线性道路与地形高程贴合"
+      },
+      {
+        "from": "S27-RIVER-WATER-01",
+        "to": "S27-TER-TER-25",
+        "kind": "water_incised_in_terrain",
+        "note": "表示水体与河谷地形空间关系，非水力计算"
+      }
+    ],
+    "profile_patches": 49
+  },
+  "dem": {
+    "validation_ok": true,
+    "errors": [],
+    "stats": {
+      "valid_count": 289,
+      "nodata_count": 0,
+      "min_m": 2882,
+      "max_m": 4399,
+      "relief_m": 1517,
+      "mean_m": 3688.315
+    },
+    "grid": {
+      "width": 17,
+      "height": 17,
+      "cell_size_m": 233.3,
+      "crs": "EPSG:4326 (WGS84) -> local equirectangular meters (teaching approximation)"
+    },
+    "mesh": {
+      "vertices": 289,
+      "triangles": 512,
+      "build_ms": 0.5536999999999921,
+      "validation": {
+        "ok": true,
+        "errors": [],
+        "stats": {
+          "vertices": 289,
+          "triangles": 512,
+          "index_out_of_range": 0,
+          "degenerate_triangles": 0,
+          "duplicate_triangles": 0,
+          "normal_invalid": 0,
+          "boundary_edges": 64,
+          "non_manifold_edges": 0,
+          "area_m2": 17386411.15930653,
+          "min_z_m": 2882,
+          "max_z_m": 4399,
+          "bounds_m": {
+            "min": [
+              0,
+              0,
+              2882
+            ],
+            "max": [
+              3732.8,
+              3732.8,
+              4399
+            ]
+          },
+          "estimated_memory_bytes": 24640
+        }
+      },
+      "bounds": {
+        "min": [
+          0,
+          0,
+          2882
+        ],
+        "max": [
+          3732.8,
+          3732.8,
+          4399
+        ]
+      },
+      "normals_kind": "grid_gradient_analytic"
+    },
+    "source": {
+      "provider": "Open-Meteo Elevation API",
+      "underlying_dem": "Copernicus DEM GLO-90 (COP-DEM GLO-90)",
+      "official_dataset_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+      "license": "Copernicus DEM GLO-90: Free & Open licence (European Union / ESA / Eurogeographics 条款；Open-Meteo API 服务条款同时适用)",
+      "resolution_arcsec": 3,
+      "approx_resolution_m": 90,
+      "crs": "EPSG:4326 (WGS84)",
+      "vertical_datum": "EGM2008",
+      "product_type": "DSM（数字表面模型，包含植被/建筑等表面；不等同于裸地 DTM）"
+    },
+    "region": {
+      "name": "Mount Rainier area, Washington, USA (sample window)",
+      "lat_min": 46.83,
+      "lat_max": 46.87,
+      "lon_min": -121.78,
+      "lon_max": -121.74,
+      "nx": 17,
+      "ny": 17,
+      "spacing_lat_deg": 0.0025,
+      "spacing_lon_deg": 0.0025,
+      "approx_spacing_x_m_at_center": 190.3,
+      "approx_spacing_y_m_at_center": 276.3,
+      "approx_cell_size_m": 233.3
+    },
+    "retrieved_at": "2026-12-16T18:47:23.319Z",
+    "checksum_prefix": "75db08811f2b4005",
+    "validation_scope": "real_dem_sampling_pipeline_and_visualization_only_not_survey_or_engineering",
+    "compare_with_synthetic": {
+      "schema": "terrain-dem-comparison-v1",
+      "real": {
+        "id": "DEM-MT-RAINIER-GLO90-17x17",
+        "data_kind": "real_dem_sampled_dsm",
+        "source_type": "real_dem_sampled_dsm",
+        "width": 17,
+        "height": 17,
+        "cell_size_m": 233.3,
+        "stats": {
+          "valid_count": 289,
+          "nodata_count": 0,
+          "min_m": 2882,
+          "max_m": 4399,
+          "relief_m": 1517,
+          "mean_m": 3688.315
+        },
+        "vertical_datum": "EGM2008",
+        "truthfulness_level": "GEOMETRY_VALIDATED"
+      },
+      "synthesis": {
+        "id": "TERR05-RIVER",
+        "width": 49,
+        "height": 49,
+        "cell_size_m": 10,
+        "stats": {
+          "valid_count": 2401,
+          "nodata_count": 0,
+          "min_m": -1.1,
+          "max_m": 105,
+          "relief_m": 106.1,
+          "mean_m": 79.612
+        },
+        "source_type": "synthetic_parametric_teaching",
+        "truthfulness_level": "GEOMETRY_VALIDATED"
+      },
+      "differences": {
+        "real_minus_synthetic_relief_m": 1410.9,
+        "resolution_ratio_cell_m": 23.33,
+        "data_origin": "real_sampled_dem_vs_synthetic_parametric"
+      },
+      "note": "对照仅证明真实数据管线可以接入并与合成教学地形区分；不证明真实 DEM 的绝对高程/定位精度或工程适用性"
+    }
+  },
+  "summary": {
+    "terr04_features": 6,
+    "terr05_features": 3,
+    "terr06_modes": 5,
+    "advanced_experiments": 4,
+    "dem_points": 289,
+    "cross_module_modules": 3
+  },
+  "assets": {
+    "stage27_assets": {
+      "path": "assets/stage27_assets.json",
+      "bytes": 5254827,
+      "sha256": "9b760c53c084222fe2597651c96d55331e8fed0854964fe38e77d92fa6a25c33"
+    }
+  }
+}

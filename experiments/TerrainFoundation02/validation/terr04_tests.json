@@ -1,0 +1,267 @@
+{
+  "schema": "terrain-stage27-test-v1",
+  "test_suite": "TERR-04 canyon cliff steep slope",
+  "generated_at": "2026-12-16T19:08:42.388Z",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "ok": true,
+  "course": "TERR-04",
+  "branch": "learning/terrain-foundation-02",
+  "checks": [
+    {
+      "id": "T4-01",
+      "area": "TERR-04",
+      "target": "V 形峡谷参数化生成与形态规则",
+      "method": "generateCanyon(\"v_canyon\") + validateCanyon + canyonCrossSection",
+      "expected": "深度约 115m、flat_floor_fraction<0.22、网格有限且 mesh 可验证",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "metrics": {
+            "row": 24,
+            "width": 49,
+            "min_z_m": 15,
+            "max_z_m": 130,
+            "depth_m": 115,
+            "floor_width_m": 20,
+            "rim_span_m": 200,
+            "flat_floor_fraction": 0.1,
+            "max_wall_slope_deg": 54.563,
+            "floor_center_index": 21,
+            "type": "V",
+            "expected_type": "V",
+            "max_slope_deg": 58.967,
+            "mean_slope_deg": 20.875,
+            "shape_rule": "V flat_floor_fraction in [0,0.22]"
+          },
+          "mesh_ok": true,
+          "errors": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明参数化 V 形剖面规则；不证明真实峡谷侵蚀演化或边坡稳定"
+    },
+    {
+      "id": "T4-02",
+      "area": "TERR-04",
+      "target": "U 形峡谷参数化生成与形态规则",
+      "method": "generateCanyon(\"u_canyon\") + validateCanyon",
+      "expected": "flat_floor_fraction 介于 V 与箱形之间（0.18~0.62）且深度约 105m",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "metrics": {
+            "row": 24,
+            "width": 49,
+            "min_z_m": 20,
+            "max_z_m": 125,
+            "depth_m": 105,
+            "floor_width_m": 80,
+            "rim_span_m": 220,
+            "flat_floor_fraction": 0.364,
+            "max_wall_slope_deg": 61.983,
+            "floor_center_index": 23,
+            "type": "U",
+            "expected_type": "U",
+            "max_slope_deg": 63.345,
+            "mean_slope_deg": 17.019,
+            "shape_rule": "U flat_floor_fraction in [0.18,0.62]"
+          },
+          "errors": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明 U 形剖面参数化表达；不证明冰川/河流成因分类精度"
+    },
+    {
+      "id": "T4-03",
+      "area": "TERR-04",
+      "target": "箱形峡谷参数化生成与陡壁规则",
+      "method": "generateCanyon(\"box_canyon\") + validateCanyon",
+      "expected": "flat_floor_fraction>=0.6、最大坡角>70°、谷宽窄于 V/U",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "metrics": {
+            "row": 24,
+            "width": 49,
+            "min_z_m": 15,
+            "max_z_m": 135,
+            "depth_m": 120,
+            "floor_width_m": 100,
+            "rim_span_m": 140,
+            "flat_floor_fraction": 0.714,
+            "max_wall_slope_deg": 84.646,
+            "floor_center_index": 24,
+            "type": "BOX",
+            "expected_type": "BOX",
+            "max_slope_deg": 81.415,
+            "mean_slope_deg": 8.721,
+            "shape_rule": "BOX flat_floor_fraction in [0.6,1]"
+          },
+          "errors": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明箱形剖面参数化表达；不证明真实地质构造解释"
+    },
+    {
+      "id": "T4-04",
+      "area": "TERR-04",
+      "target": "三种峡谷横断面形态可区分且纵断面可提取",
+      "method": "比较 V/U/BOX flat_floor_fraction 与 canyonLongProfile 中心线摆动",
+      "expected": "flat_floor_fraction: V < U < BOX；纵断面中心线随曲流摆动",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "V": 0.1,
+          "U": 0.364,
+          "BOX": 0.714,
+          "thalweg_x_span_m": 80
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明教学剖面指标区分；不证明真实曲流动力学"
+    },
+    {
+      "id": "T4-05",
+      "area": "TERR-04",
+      "target": "近垂直悬崖：崖顶/崖壁/崖脚分区与坡度",
+      "method": "generateCliff(\"vertical_cliff\") + validateCliff + classifyCliffZones",
+      "expected": "max_slope>=75°，存在 cliff_top 与 cliff_face 分区",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "metrics": {
+            "kind": "vertical_cliff",
+            "max_slope_deg": 81.336,
+            "zone_counts": {
+              "cliff_top": 984,
+              "cliff_face": 82,
+              "cliff_foot": 0,
+              "talus": 0,
+              "valley": 943
+            },
+            "rule": "max_slope_deg >= 75 && cliff_face > 0 && cliff_top > 0"
+          },
+          "errors": []
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明高度场近垂直陡坎几何；不证明岩壁稳定性或裂隙控制"
+    },
+    {
+      "id": "T4-06",
+      "area": "TERR-04",
+      "target": "陡坡（约 50°）与崩积坡/碎石堆分区",
+      "method": "generateCliff(\"steep_slope\"/\"talus_apron\") + validateCliff",
+      "expected": "陡坡 max_slope 40~65°；崩积坡存在 talus、valley 分区与陡崖",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "steep": {
+            "kind": "steep_slope",
+            "max_slope_deg": 50.034,
+            "zone_counts": {
+              "cliff_top": 1107,
+              "cliff_face": 0,
+              "cliff_foot": 0,
+              "talus": 410,
+              "valley": 492
+            },
+            "rule": "40 <= max_slope_deg <= 65 && cliff_top > 0"
+          },
+          "talus": {
+            "kind": "talus_apron",
+            "max_slope_deg": 81.155,
+            "zone_counts": {
+              "cliff_top": 820,
+              "cliff_face": 82,
+              "cliff_foot": 123,
+              "talus": 205,
+              "valley": 779
+            },
+            "rule": "talus > 0 && max_slope_deg >= 70 && valley > 0"
+          },
+          "errors": [
+            [],
+            []
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明悬崖坡形/碎石坡的教学分区规则；不证明崩积过程或粒径模拟"
+    },
+    {
+      "id": "T4-07",
+      "area": "TERR-04",
+      "target": "陡坡网格问题诊断：三角形拉伸、坡角与法线失配",
+      "method": "steepSlopeDiagnostics(vertical_cliff) 与陡坡网格验证",
+      "expected": "规则网格可验证；记录 max_slope、steep/very_steep 三角形数、max_edge_aspect_ratio 与解析法线失配数",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "max_slope_deg": 85.643,
+          "steep_triangles": 80,
+          "very_steep_triangles": 80,
+          "max_edge_aspect_ratio": 1.414,
+          "analytic_normal_face_mismatch_triangles": 0
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明诊断指标可计算；不证明渲染阴影断裂或跨引擎法线一致性"
+    },
+    {
+      "id": "T4-08",
+      "area": "TERR-04",
+      "target": "地形高度场在悬崖处的局限可复现",
+      "method": "比较垂直悬崖与缓坡网格的 very_steep 三角形数量",
+      "expected": "垂直悬崖的 very_steep 三角形数明显大于 50° 陡坡，证明高度场用弦线拉伸表达陡崖",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "vertical_very_steep": 80,
+          "steep50_very_steep": 0,
+          "vertical_max_slope": 85.643
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明网格诊断差异；不代表实际岩壁建模必须采用高度场"
+    },
+    {
+      "id": "T4-09",
+      "area": "TERR-04",
+      "target": "非法峡谷/悬崖参数明确拒绝",
+      "method": "调用未知预设与非法行号",
+      "expected": "unknown preset、row 越界均抛出可理解错误",
+      "actual": {
+        "canyon": "unknown canyon preset: not_a_canyon",
+        "cliff": "unknown cliff preset: not_a_cliff",
+        "row": "canyonCrossSection: row out of range [0,48]"
+      },
+      "pass": true,
+      "cannot_prove": "仅证明输入参数防御；不证明对任意恶意数据的容错"
+    },
+    {
+      "id": "T4-10",
+      "area": "TERR-04",
+      "target": "含 nodata/非有限值的高程网格被拒绝",
+      "method": "构造 data 含 null/NaN 的伪峡谷网格调用 validateCanyon/validateCliff",
+      "expected": "validateCanyon 与 validateCliff 返回 ok=false 且包含 non_finite 错误",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "canyon_errors": [
+            "non_finite_elevation"
+          ],
+          "cliff_errors": [
+            "non_finite_elevation"
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明未清洗网格被拒绝；不证明真实 DEM nodata 处理（另见 DEM 测试）"
+    }
+  ]
+}

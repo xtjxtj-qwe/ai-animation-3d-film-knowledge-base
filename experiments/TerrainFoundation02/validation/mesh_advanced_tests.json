@@ -1,0 +1,280 @@
+{
+  "schema": "terrain-stage27-test-v1",
+  "test_suite": "TASK-B advanced terrain mesh",
+  "generated_at": "2026-12-16T19:08:43.349Z",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "ok": true,
+  "task": "TASK-B",
+  "branch": "learning/terrain-foundation-02",
+  "checks": [
+    {
+      "id": "ADV-01",
+      "area": "TASK-B",
+      "target": "特征线约束 TIN：加密采样与约束边恢复",
+      "method": "buildBreaklineTIN(box_canyon, 内部折线, sampleStep=2)",
+      "expected": "特征线顶点增加；内部约束边 100% 恢复；网格验证通过",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "metadata": {
+            "vertices": 685,
+            "triangles": 1272,
+            "grid_vertices": 625,
+            "breakline_vertices_added": 59
+          },
+          "breakline_report": {
+            "constraint_edges_total": 60,
+            "constraint_edges_recovered": 60,
+            "failed_edges": [],
+            "edge_flips": 0,
+            "all_constraints_recovered": true
+          },
+          "mesh_validation": {
+            "ok": true,
+            "errors": []
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明教学级约束边恢复算法在该采样案例成功；不保证任意复杂断层/退化输入的 CDT 鲁棒性"
+    },
+    {
+      "id": "ADV-02",
+      "area": "TASK-B",
+      "target": "断裂线输入校验与边界限制记录",
+      "method": "传入空数组、单点折线应抛错",
+      "expected": "空断裂线/无效折线被拒绝",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "empty_breaklines_rejected": true,
+          "single_point_line_rejected": true,
+          "known_limitation": "位于凸包边界的共线特征点可能不被 Delaunay 连接；本实验使用内部特征线验证"
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明输入校验；不证明所有边界特征线情形"
+    },
+    {
+      "id": "ADV-03",
+      "area": "TASK-B",
+      "target": "陡峰法线连续性改善：Stage 26 karst 异常 3→0",
+      "method": "Stage26 karst_peak_forest 网格：解析法线 vs 面积加权面平均法线 normalContinuityReport",
+      "expected": "解析法线失配=3（GAP-186 原记录），改进法线失配=0 且 min_dot>0",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "analytic": {
+            "triangles": 2048,
+            "mismatch_triangles_dot_le_zero": 3,
+            "mismatch_fraction": 0.001465,
+            "min_dot": -0.1078,
+            "normal_mode": "grid_gradient_analytic"
+          },
+          "improved": {
+            "triangles": 2048,
+            "mismatch_triangles_dot_le_zero": 0,
+            "mismatch_fraction": 0,
+            "min_dot": 0.0798,
+            "normal_mode": "area_weighted_face_average"
+          },
+          "improved_mesh_validation_ok": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明顶点法线重算改善面法线与平均顶点法线点积；不证明阴影无伪影或真实地质法线；不关闭 GAP-186（须独立审核）"
+    },
+    {
+      "id": "ADV-04",
+      "area": "TASK-B",
+      "target": "改进法线在峡谷/陡崖网格上保持验证通过且失配不增加",
+      "method": "buildImprovedNormalMesh(box_canyon/talus_apron) + normalContinuityReport",
+      "expected": "网格校验通过；失配数 <= 解析法线基线；法线均为单位且 nz>0",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "analytic": {
+            "triangles": 3840,
+            "mismatch_triangles_dot_le_zero": 0,
+            "mismatch_fraction": 0,
+            "min_dot": 0.5557,
+            "normal_mode": "grid_gradient_analytic"
+          },
+          "improved": {
+            "triangles": 3840,
+            "mismatch_triangles_dot_le_zero": 0,
+            "mismatch_fraction": 0,
+            "min_dot": 0.543,
+            "normal_mode": "area_weighted_face_average"
+          },
+          "validation": {
+            "ok": true,
+            "errors": []
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明该案例法线一致性指标；不证明所有陡坡/跨渲染器一致"
+    },
+    {
+      "id": "ADV-05",
+      "area": "TASK-B",
+      "target": "陡坡区域局部网格细分（红绿细分）",
+      "method": "subdivideSteepMesh(box_canyon, threshold=32°)",
+      "expected": "三角形数增加；保持非流形边=0；validateMesh 通过；记录 split 统计",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "base_vertices": 2401,
+          "base_triangles": 4608,
+          "refined_vertices": 3115,
+          "refined_triangles": 6024,
+          "steep_original": 404,
+          "marked_edges": 714,
+          "split": {
+            "s3": 404,
+            "s2": 0,
+            "s1": 204,
+            "kept": 4000
+          },
+          "validation": {
+            "ok": true,
+            "errors": []
+          },
+          "topology": {
+            "edges": 9138,
+            "boundary_edges": 204,
+            "non_manifold_edges": 0,
+            "tjunction_risk": false,
+            "note": "红绿细分共享中点缓存；非流形边=0 表示无重复/悬挂边，边界边数量因细分增加属预期"
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明局部细分拓扑一致；不证明视觉质量提升或 GPU 性能"
+    },
+    {
+      "id": "ADV-06",
+      "area": "TASK-B",
+      "target": "红绿细分计数闭合与共享中点缓存",
+      "method": "校验细分数关系与顶点数增量",
+      "expected": "新增顶点数 = 标记边数；细分三角形数 = 4*s3+3*s2+2*s1+kept",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "vertices_check": [
+            3115,
+            3115
+          ],
+          "triangles_check": [
+            6024,
+            6024
+          ],
+          "steep_original": 404
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明细分拓扑计数一致；不证明三角形质量处处最优"
+    },
+    {
+      "id": "ADV-07",
+      "area": "TASK-B",
+      "target": "悬崖垂直面独立网格与高度场衔接",
+      "method": "extractCliffWall(vertical_cliff) + cliffConnectionReport + validateGeneralMesh",
+      "expected": "wall_quads>0；顶/脚接缝误差<1e-3m；水平缝隙<=半格；垂直面网格有效；记录高度场局限",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "connection": {
+            "ok": true,
+            "wall_quads": 40,
+            "max_top_seam_error_m": 0,
+            "max_foot_seam_error_m": 0,
+            "max_horizontal_gap_m": 0,
+            "heightfield_limitation": "高度场规则网格以相邻节点弦线近似陡崖，无法表达垂直悬空面；独立崖面网格补足垂直表达，但会引入双射/接缝管理，需保证顶脚边与高度场边界一致。",
+            "limitations": [
+              "未做崖面法线与高度场法线的统一平滑（独立面法线用于硬边）",
+              "未实现崖顶圆角/悬挑/凹腔等非高度场特征"
+            ]
+          },
+          "wall": {
+            "quads": 40,
+            "triangles": 80,
+            "validation": {
+              "ok": true,
+              "errors": [],
+              "stats": {
+                "vertices": 160,
+                "triangles": 80,
+                "degenerate_triangles": 0
+              }
+            }
+          },
+          "heightfield_very_steep_triangles": 80
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明独立崖面与高度场边界数值衔接；不证明悬挑/凹腔、真实岩壁细部或渲染无裂缝"
+    },
+    {
+      "id": "ADV-08",
+      "area": "TASK-B",
+      "target": "不同网格策略对比（几何统计与代价）",
+      "method": "比较 regular / improved normals / steep subdivided / breakline TIN",
+      "expected": "输出各策略顶点/三角/法线失配/约束恢复，显示分辨率与法线质量取舍",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "strategy": "regular_grid_analytic_normals",
+            "vertices": 2401,
+            "triangles": 4608,
+            "normal_mismatch": 0
+          },
+          {
+            "strategy": "regular_grid_improved_normals",
+            "vertices": 2401,
+            "triangles": 4608,
+            "normal_mismatch": 0
+          },
+          {
+            "strategy": "steep_local_subdivided",
+            "vertices": 3115,
+            "triangles": 6024,
+            "normal_mismatch": 0
+          },
+          {
+            "strategy": "breakline_constrained_tin",
+            "vertices": 685,
+            "triangles": 1272,
+            "normal_mismatch": 0,
+            "constraints_recovered": {
+              "constraint_edges_total": 60,
+              "constraint_edges_recovered": 60,
+              "failed_edges": [],
+              "edge_flips": 0,
+              "all_constraints_recovered": true
+            }
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "只证明有限案例策略对比；不证明四叉树/流式加载/GPU 地形或生产性能"
+    },
+    {
+      "id": "ADV-09",
+      "area": "TASK-B",
+      "target": "平坦网格无悬崖时崖面提取不伪造几何",
+      "method": "extractCliffWall 平坦网格",
+      "expected": "wall_quads=0，cliffConnectionReport ok=false",
+      "actual": {
+        "wall_quads": 0,
+        "ok": false
+      },
+      "pass": true,
+      "cannot_prove": "只证明平坦输入不生成伪崖面；不证明任意无崖地形分类"
+    }
+  ]
+}

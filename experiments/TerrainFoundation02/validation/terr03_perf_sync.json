@@ -1,0 +1,128 @@
+{
+  "generated_at": "2026-12-16T19:01:26.281Z",
+  "source_path": "experiments/TerrainFoundation01/validation/mesh_metrics.json",
+  "source_schema": "terrain-stage26-metrics-v1",
+  "timings_ms": {
+    "regular_step1_ms": 3.89,
+    "regular_step2_ms": 1.039,
+    "regular_step4_ms": 0.26,
+    "tin_step1_ms": 200.417,
+    "tin_step2_ms": 28.836,
+    "lod0_ms": 1.746,
+    "lod1_ms": 0.456,
+    "lod2_ms": 0.194,
+    "tiles_2x2_ms": 3.002,
+    "landform_mountain_mesh_ms": 2.008,
+    "landform_hills_mesh_ms": 1.953,
+    "landform_plain_mesh_ms": 1.977,
+    "landform_plateau_mesh_ms": 1.412,
+    "landform_basin_mesh_ms": 1.116,
+    "landform_river_valley_mesh_ms": 0.421,
+    "landform_canyon_mesh_ms": 0.801,
+    "landform_karst_peak_forest_mesh_ms": 0.259,
+    "landform_glacier_valley_mesh_ms": 0.716
+  },
+  "lod": [
+    {
+      "level": 0,
+      "step": 1,
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 1.5571999999999662,
+      "validation_ok": true,
+      "estimated_memory_bytes": 94272
+    },
+    {
+      "level": 1,
+      "step": 2,
+      "vertices": 289,
+      "triangles": 512,
+      "build_ms": 0.3838000000000079,
+      "validation_ok": true,
+      "estimated_memory_bytes": 24640
+    },
+    {
+      "level": 2,
+      "step": 4,
+      "vertices": 81,
+      "triangles": 128,
+      "build_ms": 0.11570000000000391,
+      "validation_ok": true,
+      "estimated_memory_bytes": 6720
+    }
+  ],
+  "tin_vs_regular": {
+    "regular_step1": {
+      "vertices": 1089,
+      "triangles": 2048
+    },
+    "tin_step1": {
+      "vertices": 1089,
+      "triangles": 2048
+    },
+    "note": "同一组 1089 高程点；规则网格与 Delaunay TIN 三角剖分不同（对角线方向/退化处理），拓扑统计应一致"
+  },
+  "tiles": {
+    "tile_count": 4,
+    "total_vertices": 1156,
+    "total_triangles": 2048,
+    "build_ms": 2.371600000000001
+  },
+  "landforms": [
+    {
+      "id": "mountain",
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 1.8423999999999978
+    },
+    {
+      "id": "hills",
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 1.8701000000000363
+    },
+    {
+      "id": "plain",
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 1.8783999999999992
+    },
+    {
+      "id": "plateau",
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 1.3181000000000154
+    },
+    {
+      "id": "basin",
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 1.0408000000001039
+    },
+    {
+      "id": "river_valley",
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 0.3420000000000982
+    },
+    {
+      "id": "canyon",
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 0.6064999999999827
+    },
+    {
+      "id": "karst_peak_forest",
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 0.21539999999993142
+    },
+    {
+      "id": "glacier_valley",
+      "vertices": 1089,
+      "triangles": 2048,
+      "build_ms": 0.3530999999999267
+    }
+  ],
+  "note": "DOC-11: TERR-03 第7节性能与内存指标一致性校验基线；数值来源于 Stage 26 归档 mesh_metrics.json，未改动测试数据"
+}

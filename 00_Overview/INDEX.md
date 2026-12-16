@@ -2748,3 +2748,33 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **状态**：**独立审核通过，正式归档完成**（2026-12-17）。归档严格保持现有 `learning/terrain-foundation-01` 分支，不修改 `main`，不覆盖 Stage 23～25 技术成果与资产，不启动 Stage 27；归档沿用最终审核收尾 6/6 套件 77/77 PASS 的真实结果，保留完整调查/Blender/Three.js/性能/测试报告及修正前证据；新增独立归档审计 `tests/check_stage26_archive.mjs` → `validation/archive_consistency_report.json`；GAP-182～190 全部保持 OPEN，历史 GAP-163/177/181 等保持 OPEN，真实性等级保持 `GEOMETRY_VALIDATED`；3 个用户原有未跟踪 `.miora` 文件未提交。
 - **归档前后状态**：归档前 `开发完成，等待独立审核` → 归档后 `独立审核通过，正式归档完成`；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`，本次归档提交 SHA `0f21372096b13b66e6d1437b04a1af9ed14de572`，详细归档记录见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md` §16。
 - 后续 Stage 27 建议：先做公开真实 DEM 接入对比实验、约束 TIN/法线平滑、跨模块 GEN-TER/ROAD/WAT/CMP 集成回归，再进入地貌演化/侵蚀模板与地表材质。
+
+## 47. 第二十七阶段 · 峡谷、河流与地表材质基础（Stage 27 / TERR-04～06 + TASK-A/B/C，开发完成 / 等待独立审核）
+
+> 分支 `learning/terrain-foundation-02`；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`（Stage 26 正式归档 HEAD）；实验目录 `experiments/TerrainFoundation02/`。阶段状态：**开发完成，等待独立审核**（未归档；不自行宣布归档，不启动 Stage 28）。真实性等级上限 **GEOMETRY_VALIDATED**（教学合成/参数化地形、水体、材质；TASK-A 真实 DEM 仅限采样与可视化管线验证；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
+
+### 47.1 课程与文档
+
+- 地形领域总索引：`TERRAIN_TOTAL_INDEX.md`；通用模块扩展说明：`GENERIC_MODULES_EXTENSION.md`；入口 `README.md`、`CONVENTIONS.md`；GAP：`GAPS/STAGE27_GAPS.md`。
+- `TERR-04 峡谷、悬崖与陡坡`：`knowledge/TERR-04_峡谷悬崖与陡坡.md`、`lessons/TERR-04.md`、`TERR_04/README.md`。
+- `TERR-05 河流、湖泊与海岸`：`knowledge/TERR-05_河流湖泊与海岸.md`、`lessons/TERR-05.md`、`TERR_05/README.md`。
+- `TERR-06 岩石、土壤与地表材质`：`knowledge/TERR-06_岩石土壤与地表材质.md`、`lessons/TERR-06.md`、`TERR_06/README.md`。
+- 专项报告：`reports/STAGE27_REPORT.md`、`reports/STAGE27_TEST_REPORT.md`、`reports/TASK_A_REAL_DEM_REPORT.md`、`reports/TASK_B_MESH_ADVANCED_REPORT.md`、`reports/TASK_C_CROSS_MODULE_REPORT.md`；证据 `evidence/EVIDENCE_INDEX.md`。
+
+### 47.2 模块、资产与验证摘要
+
+- **唯一参数源**：`config/terrain_params.js`；核心模块：`src/core/canyon_cliff.js`（`TF27.canyonCliff`）、`water_system.js`（`TF27.water`）、`surface_material.js`（`TF27.surface`）、`dem_adapter.js`（`TF27.dem`）、`mesh_advanced.js`（`TF27.meshAdvanced`）；跨模块适配器：`src/generic/terrain27_cross_modules.js`（只读复用 Stage 25/26 原模块，未修改原文件）。
+- **TERR-04**：V/U/箱形峡谷（49×49、10 m，2401v/4608t；max slope 58.967°/63.345°/81.415°；flat_floor_fraction 0.10/0.364/0.714）；近垂直崖壁/陡坡/崩积坡（49×41、8 m，2009v/3840t；max slope 81.336°/50.034°/81.155°；陡坡诊断 mismatch 0）。
+- **TERR-05**：河流上游→下游水位 36→8 m、宽 37.44→66.04 m、深 4.9→9.1 m（水面 98v/96t）；湖泊湖心 18 m、水位 42 m、最大水深 24 m、岸线 122 段、几何容量代理 850836.8（水面 49v/48t）；海岸岸线 45 段、沙滩最大坡度 8.03°、崖带 74.691°（水面 170v/288t）；3 个水体材质预设校验 ok。教学形态表达，**非真实水文/水力计算**。
+- **TERR-06**：5 PBR 材质（rock/soil/grass/sand/gravel）、5 混合模式（elevation/slope/aspect/height_slope/combined）；无负权重、权重和误差 0、接缝一致性 max_delta=0、三平面权重和=1；combined 最大邻接权重差 0.812（≤0.9），slope 在离散陡崖处阶跃 1.0 属几何阶跃并拆分报告字段；岩层 4 层/节理 2 组/平均裂隙密度 0.295。
+- **TASK-A 真实 DEM**：Open-Meteo Elevation API（底层 Copernicus DEM GLO-90；3 arcsec/约 90 m；EPSG:4326；EGM2008；DSM；Free & Open）；Mount Rainier 窗口 17×17=289 点，实际 cell 233.3 m，高程 2882–4399 m，relief 1517 m，mean 3688.315 m；获取时间 2026-12-16T18:47:23.319Z，SHA256 前缀 `75db08811f2b4005`；网格 289v/512t；仅验证采样/坐标/网格/可视化管线，GAP-189 保持 OPEN。
+- **TASK-B 网格进阶**：面积加权法线使 karst 失配 3→0（min dot −0.1078→0.0798，**不改拓扑/不翻转**，Stage 26 原始 3 异常记录保留）；约束 TIN box_canyon 2466v/4736t、约束边 64/64；红绿细分 talus 3840→4160t、2170v、非流形 0、tjunction false；独立崖面 160v/80t、顶/脚接缝误差 0、ok=true；GAP-186 保持 OPEN。
+- **TASK-C 跨模块**：3 模块 / 85 构件（49 terrain_patch + 32 road + 4 river）/ 2 关系；道路–地形最大间隙 0 m（容差 0.05）；河道中心地形 15 m < 水位 22 m、两岸 32.698/32.696 m > 水位；原模块哈希回归通过；GAP-187/181 保持 OPEN。
+- **资产/Blender**：`assets/TERRAIN02_stage27_library.blend` 18/18 对象 ok、28933 顶点/54976 三角形、`winding_negative_total=0`、重开验证通过；10 材质全部含 Principled BSDF，5 PBR 材质含 TexCoord→Mapping→Noise/Voronoi→Bump 节点；`validation/stage27_blender_report.json`。
+- **Three.js**：`src/scenes/terrain27.html` + `terrain27_scene.js`（`window.TERRAIN27`）；headless Chrome QA 11/11 PASS + 12 张截图 + 0 页面异常；`validation/browser_qa_report.json`。
+- **测试**：TERR-04 10/10、TERR-05 10/10、TERR-06 10/10、DEM 9/9、网格进阶 9/9、GEN-TER 回归 6/6、跨模块 6/6、浏览器 QA 11/11、文档检查 11/11；全量 9/9 套件 **82/82 PASS**；详见 `validation/stage27_test_summary.json`；TERR-03 §7 旧性能数字一致性由 DOC-11（`validation/terr03_perf_sync.json`）核验。
+
+### 47.3 GAP、真实性与后续
+
+- **GAP-182～190 全部保持 OPEN**（说明更新见 `GAPS/STAGE27_GAPS.md` 与根 `00_Overview/GAPS.md`）；历史 GAP-163/177/181 等保持原状态 OPEN，未关闭、未重编号。
+- **状态**：**开发完成，等待独立审核**；保留真实提交 SHA 与最终 HEAD（提交后回填，以 `reports/STAGE27_REPORT.md` 与 `git log` 为准）；未修改 `main`、未修改/覆盖 Stage 23～26 归档成果、未新建仓库、未启动 Stage 28；3 个用户原有未跟踪 `.miora` 文件未提交；真实性等级保持 `GEOMETRY_VALIDATED`。

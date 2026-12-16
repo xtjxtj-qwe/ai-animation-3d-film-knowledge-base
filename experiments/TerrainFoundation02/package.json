@@ -1,0 +1,23 @@
+{
+  "name": "terrain-foundation-02",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stage 27 地形基础第二阶段：TERR-04 峡谷/悬崖/陡坡、TERR-05 河流/湖泊/海岸、TERR-06 岩石/土壤/地表材质；TASK-A 真实 DEM 小规模接入、TASK-B 网格进阶、TASK-C 跨模块组合（开发完成，等待独立审核）",
+  "scripts": {
+    "test": "node tests/run_all.mjs",
+    "test:terr04": "node tests/test_terr04.mjs",
+    "test:terr05": "node tests/test_terr05.mjs",
+    "test:terr06": "node tests/test_terr06.mjs",
+    "test:dem": "node tests/test_dem.mjs",
+    "test:mesh": "node tests/test_mesh_advanced.mjs",
+    "test:generic": "node tests/test_generic_regression.mjs",
+    "test:cross": "node tests/test_cross_module.mjs",
+    "test:browser": "node tests/test_browser_qa.mjs",
+    "test:documents": "node tests/test_documents.mjs",
+    "export:assets": "node scripts/export_stage27_assets.mjs",
+    "fetch:dem": "node scripts/fetch_real_dem.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

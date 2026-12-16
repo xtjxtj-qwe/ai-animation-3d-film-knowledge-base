@@ -1,0 +1,311 @@
+{
+  "schema": "terrain-stage27-test-v1",
+  "test_suite": "TERR DEM real data adapter",
+  "generated_at": "2026-12-16T19:08:42.949Z",
+  "total": 9,
+  "passed": 9,
+  "failed": 0,
+  "ok": true,
+  "task": "TASK-A",
+  "branch": "learning/terrain-foundation-02",
+  "checks": [
+    {
+      "id": "DEM-01",
+      "area": "TERR-DEM",
+      "target": "真实 DEM 数据源元数据完整（官方来源/访问/许可/分辨率/CRS/垂直基准/版本/日期）",
+      "method": "读取 data/real_dem_mount_rainier.json 并 validateDemDataset",
+      "expected": "source 字段齐全；retrieved_at 有效；Gemini 任务要求字段均存在",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "errors": [],
+          "source": {
+            "provider": "Open-Meteo Elevation API",
+            "provider_url": "https://open-meteo.com/en/docs/elevation-api",
+            "underlying_dem": "Copernicus DEM GLO-90 (COP-DEM GLO-90)",
+            "official_dataset_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+            "access_method": "HTTPS GET 示例点查询（Open-Meteo Elevation API 按坐标返回 Copernicus DEM GLO-90 高程采样；非原始 GeoTIFF/DTED 瓦片阵列）",
+            "license": "Copernicus DEM GLO-90: Free & Open licence (European Union / ESA / Eurogeographics 条款；Open-Meteo API 服务条款同时适用)",
+            "resolution_arcsec": 3,
+            "approx_resolution_m": 90,
+            "crs": "EPSG:4326 (WGS84)",
+            "vertical_datum": "EGM2008",
+            "product_type": "DSM（数字表面模型，包含植被/建筑等表面；不等同于裸地 DTM）"
+          },
+          "retrieved_at": "2026-12-16T18:47:23.319Z",
+          "data_kind": "real_dem_sampled_dsm"
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明记录的数据源元数据字段完整；不证明已取得 Copernicus 官方原始瓦片或独立测绘精度"
+    },
+    {
+      "id": "DEM-02",
+      "area": "TERR-DEM",
+      "target": "真实 DEM 采样校验和与请求记录可复算",
+      "method": "按 checksum_scope 对 elevations 重算 SHA256；检查 retrieval 请求数/URL",
+      "expected": "SHA256 与记录一致；289 点；5 个 Open-Meteo HTTPS 请求 URL",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "checksum": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+          "recomputed": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+          "points": 289,
+          "requests": 6
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明本地数据文件与摘要一致；不证明远端数据未被服务方更新或采样误差"
+    },
+    {
+      "id": "DEM-03",
+      "area": "TERR-DEM",
+      "target": "ESRI ASCII Grid 解析与 JSON 高程一致（且拒绝损坏长度）",
+      "method": "parseEsriAsciiGrid + 按 south_to_north 重排对比 elevations；构造短行文本",
+      "expected": "17×17 网格值逐点一致；长度不匹配抛错",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "asc_shape": [
+            17,
+            17
+          ],
+          "match": true,
+          "bad_length_rejected": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明 ASCII 解析器行为；不代表 GeoTIFF/COG/DTED 全格式解析能力"
+    },
+    {
+      "id": "DEM-04",
+      "area": "TERR-DEM",
+      "target": "真实 DEM 转 terrain-grid-v1：局部米制坐标、CRS/基准与统计",
+      "method": "buildRealDemGrid(dataset) + statsOf",
+      "expected": "17×17 栅格、无 nodata、relief>1000m、crs/vertical_datum 保留、real_dem_validation_only=true",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "stats": {
+            "valid_count": 289,
+            "nodata_count": 0,
+            "min_m": 2882,
+            "max_m": 4399,
+            "relief_m": 1517,
+            "mean_m": 3688.315
+          },
+          "georef": {
+            "crs": "EPSG:4326 (WGS84) -> local equirectangular meters (teaching approximation)",
+            "source_crs": "EPSG:4326 (WGS84)",
+            "origin_lon_deg": -121.78,
+            "origin_lat_deg": 46.83,
+            "cell_size_m": 233.3,
+            "dx_m": 190.332,
+            "dy_m": 276.35,
+            "horizontal_unit": "m (local teaching projection)",
+            "vertical_unit": "m",
+            "vertical_datum": "EGM2008"
+          },
+          "source": {
+            "provider": "Open-Meteo Elevation API",
+            "underlying_dem": "Copernicus DEM GLO-90 (COP-DEM GLO-90)",
+            "validation_scope": "real_dem_sampling_pipeline_and_visualization_only_not_survey_or_engineering"
+          },
+          "truthfulness_level": "GEOMETRY_VALIDATED"
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明采样数据接入后的统计与元数据；真实高程绝对精度、基准转换精度未验证"
+    },
+    {
+      "id": "DEM-05",
+      "area": "TERR-DEM",
+      "target": "WGS84 经纬度→局部切平面米制近似转换",
+      "method": "localMetersFromLatLon 对 0.01° 经/纬偏移计算",
+      "expected": "经向约 760m、纬向约 1105m（教学等距矩形近似）且 x/y 有限",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "lon_0p01": {
+            "x_m": 761.471,
+            "y_m": 0,
+            "note": "教学局部切平面近似（equirectangular）；非严格的 UTM/投影基准转换"
+          },
+          "lat_0p01": {
+            "x_m": 0,
+            "y_m": 1105.4,
+            "note": "教学局部切平面近似（equirectangular）；非严格的 UTM/投影基准转换"
+          },
+          "approx_spacing_m": 233.3
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明教学局部近似坐标换算；不证明严格 UTM/地理投影或基准转换精度"
+    },
+    {
+      "id": "DEM-06",
+      "area": "TERR-DEM",
+      "target": "真实 DEM 三维网格生成与网格质量验证",
+      "method": "buildDemMesh(dataset) + validateMesh",
+      "expected": "289 顶点/512 三角形、mesh_validation ok、bounds.z 与统计 min/max 一致",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "vertices": 289,
+              "triangles": 512,
+              "index_out_of_range": 0,
+              "degenerate_triangles": 0,
+              "duplicate_triangles": 0,
+              "normal_invalid": 0,
+              "boundary_edges": 64,
+              "non_manifold_edges": 0,
+              "area_m2": 17386411.15930653,
+              "min_z_m": 2882,
+              "max_z_m": 4399,
+              "bounds_m": {
+                "min": [
+                  0,
+                  0,
+                  2882
+                ],
+                "max": [
+                  3732.8,
+                  3732.8,
+                  4399
+                ]
+              },
+              "estimated_memory_bytes": 24640
+            }
+          },
+          "bounds": {
+            "min": [
+              0,
+              0,
+              2882
+            ],
+            "max": [
+              3732.8,
+              3732.8,
+              4399
+            ]
+          },
+          "stats": {
+            "valid_count": 289,
+            "nodata_count": 0,
+            "min_m": 2882,
+            "max_m": 4399,
+            "relief_m": 1517,
+            "mean_m": 3688.315
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明网格完整可验证；不证明真实地形渲染视觉保真或 DEM 采样精度"
+    },
+    {
+      "id": "DEM-07",
+      "area": "TERR-DEM",
+      "target": "与 Stage 26 合成教学地形对照",
+      "method": "compareWithSynthetic(realGrid, Stage26 clean grid)",
+      "expected": "真实/合成来源字段可区分、真实 relief 明显更大、分辨率与 stats 对照写入",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "real": {
+            "id": "DEM-MT-RAINIER-GLO90-17x17",
+            "data_kind": "real_dem_sampled_dsm",
+            "source_type": "real_dem_sampled_dsm",
+            "width": 17,
+            "height": 17,
+            "cell_size_m": 233.3,
+            "stats": {
+              "valid_count": 289,
+              "nodata_count": 0,
+              "min_m": 2882,
+              "max_m": 4399,
+              "relief_m": 1517,
+              "mean_m": 3688.315
+            },
+            "vertical_datum": "EGM2008",
+            "truthfulness_level": "GEOMETRY_VALIDATED"
+          },
+          "synthesis": {
+            "id": "TERR-TEACH-01",
+            "width": 33,
+            "height": 33,
+            "cell_size_m": 30,
+            "stats": {
+              "valid_count": 1089,
+              "nodata_count": 0,
+              "min_m": 18.34,
+              "max_m": 378.72,
+              "relief_m": 360.38,
+              "mean_m": 124.331
+            },
+            "source_type": "synthetic_teaching_sample",
+            "truthfulness_level": "GEOMETRY_VALIDATED"
+          },
+          "differences": {
+            "real_minus_synthetic_relief_m": 1156.62,
+            "resolution_ratio_cell_m": 7.777,
+            "data_origin": "real_sampled_dem_vs_synthetic_parametric"
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明真实采样与合成教学地形在来源/尺度/起伏上可区分；不对比绝对精度或地貌真实性"
+    },
+    {
+      "id": "DEM-08",
+      "area": "TERR-DEM",
+      "target": "真实 DEM 验证范围与禁止夸大声明",
+      "method": "provenanceReport(dataset, grid, meshValidation)",
+      "expected": "ok=true；not_proven 明确列出绝对精度/DTM/水文/工程；truthfulness_level 仍 GPU GEOMETRY_VALIDATED",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "ok": true,
+          "source": "Copernicus DEM GLO-90 (COP-DEM GLO-90)",
+          "validation_scope": "real DEM sampling pipeline + local teaching coordinate conversion + 3D visualization only",
+          "not_proven": [
+            "absolute vertical accuracy",
+            "horizontal georeferencing precision",
+            "bare-earth DTM fidelity (product is DSM)",
+            "hydrologic connectivity",
+            "engineering design use"
+          ],
+          "truthfulness_level": "GEOMETRY_VALIDATED",
+          "mesh_ok": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明报告如实追踪验证边界；不代表已实现真实测绘级 DEM 处理"
+    },
+    {
+      "id": "DEM-09",
+      "area": "TERR-DEM",
+      "target": "非法 DEM 数据集与 nodata 明确拒绝",
+      "method": "删除许可/篡改 checksum/插入 null/ASC 含 NODATA 值",
+      "expected": "validateDemDataset 失败；buildRealDemGrid 抛错；parseAscToDataset 遇 nodata 拒绝",
+      "actual": {
+        "bad1": [
+          "source_metadata_missing:license"
+        ],
+        "bad2": [
+          "elevation_non_finite_at:0"
+        ],
+        "bad3": [
+          "checksum_mismatch"
+        ],
+        "buildThrew": true,
+        "nodataRejected": true
+      },
+      "pass": true,
+      "cannot_prove": "只证明本地输入校验；不证明任意未知 DEM 格式和异常策略"
+    }
+  ]
+}

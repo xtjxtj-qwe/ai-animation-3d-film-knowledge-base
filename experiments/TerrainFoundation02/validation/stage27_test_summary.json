@@ -1,0 +1,646 @@
+{
+  "schema": "terrain-stage27-test-summary-v1",
+  "generated_at": "2026-12-16T19:08:53.061Z",
+  "node_version": "v22.23.2",
+  "branch": "learning/terrain-foundation-02",
+  "preliminary": false,
+  "suites": [
+    {
+      "suite": "TERR-04 峡谷/悬崖/陡坡",
+      "script": "tests/test_terr04.mjs",
+      "report": "validation/terr04_tests.json",
+      "exit_code": 0,
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "TERR-05 河流/湖泊/海岸",
+      "script": "tests/test_terr05.mjs",
+      "report": "validation/terr05_tests.json",
+      "exit_code": 0,
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "TERR-06 岩石/土壤/地表材质",
+      "script": "tests/test_terr06.mjs",
+      "report": "validation/terr06_tests.json",
+      "exit_code": 0,
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "TASK-A 真实 DEM 接入",
+      "script": "tests/test_dem.mjs",
+      "report": "validation/dem_tests.json",
+      "exit_code": 0,
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "TASK-B 地形网格进阶",
+      "script": "tests/test_mesh_advanced.mjs",
+      "report": "validation/mesh_advanced_tests.json",
+      "exit_code": 0,
+      "total": 9,
+      "passed": 9,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "GEN-TER 通用回归",
+      "script": "tests/test_generic_regression.mjs",
+      "report": "validation/generic_regression.json",
+      "exit_code": 0,
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "TASK-C 跨模块组合",
+      "script": "tests/test_cross_module.mjs",
+      "report": "validation/cross_module_tests.json",
+      "exit_code": 0,
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "Three.js 浏览器 QA",
+      "script": "tests/test_browser_qa.mjs",
+      "report": "validation/browser_qa_report.json",
+      "exit_code": 0,
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "ok": true
+    },
+    {
+      "suite": "文档/索引/证据检查",
+      "script": "tests/test_documents.mjs",
+      "report": "validation/document_check_report.json",
+      "exit_code": 0,
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "ok": true
+    }
+  ],
+  "totals": {
+    "suites": 9,
+    "suites_ok": 9,
+    "checks": 82,
+    "passed": 82,
+    "failed": 0
+  },
+  "all_ok": true,
+  "reports": [
+    {
+      "suite": "TERR-04 峡谷/悬崖/陡坡",
+      "checks": [
+        {
+          "id": "T4-01",
+          "pass": true,
+          "target": "V 形峡谷参数化生成与形态规则",
+          "cannot_prove": "只证明参数化 V 形剖面规则；不证明真实峡谷侵蚀演化或边坡稳定"
+        },
+        {
+          "id": "T4-02",
+          "pass": true,
+          "target": "U 形峡谷参数化生成与形态规则",
+          "cannot_prove": "只证明 U 形剖面参数化表达；不证明冰川/河流成因分类精度"
+        },
+        {
+          "id": "T4-03",
+          "pass": true,
+          "target": "箱形峡谷参数化生成与陡壁规则",
+          "cannot_prove": "只证明箱形剖面参数化表达；不证明真实地质构造解释"
+        },
+        {
+          "id": "T4-04",
+          "pass": true,
+          "target": "三种峡谷横断面形态可区分且纵断面可提取",
+          "cannot_prove": "只证明教学剖面指标区分；不证明真实曲流动力学"
+        },
+        {
+          "id": "T4-05",
+          "pass": true,
+          "target": "近垂直悬崖：崖顶/崖壁/崖脚分区与坡度",
+          "cannot_prove": "只证明高度场近垂直陡坎几何；不证明岩壁稳定性或裂隙控制"
+        },
+        {
+          "id": "T4-06",
+          "pass": true,
+          "target": "陡坡（约 50°）与崩积坡/碎石堆分区",
+          "cannot_prove": "只证明悬崖坡形/碎石坡的教学分区规则；不证明崩积过程或粒径模拟"
+        },
+        {
+          "id": "T4-07",
+          "pass": true,
+          "target": "陡坡网格问题诊断：三角形拉伸、坡角与法线失配",
+          "cannot_prove": "只证明诊断指标可计算；不证明渲染阴影断裂或跨引擎法线一致性"
+        },
+        {
+          "id": "T4-08",
+          "pass": true,
+          "target": "地形高度场在悬崖处的局限可复现",
+          "cannot_prove": "仅证明网格诊断差异；不代表实际岩壁建模必须采用高度场"
+        },
+        {
+          "id": "T4-09",
+          "pass": true,
+          "target": "非法峡谷/悬崖参数明确拒绝",
+          "cannot_prove": "仅证明输入参数防御；不证明对任意恶意数据的容错"
+        },
+        {
+          "id": "T4-10",
+          "pass": true,
+          "target": "含 nodata/非有限值的高程网格被拒绝",
+          "cannot_prove": "只证明未清洗网格被拒绝；不证明真实 DEM nodata 处理（另见 DEM 测试）"
+        }
+      ]
+    },
+    {
+      "suite": "TERR-05 河流/湖泊/海岸",
+      "checks": [
+        {
+          "id": "T5-01",
+          "pass": true,
+          "target": "河流/河谷参数化生成与弯曲河道",
+          "cannot_prove": "仅证明教学河谷/河道几何表达；不证明真实汇流、流速或冲淤"
+        },
+        {
+          "id": "T5-02",
+          "pass": true,
+          "target": "河流上游→下游水面下降、河宽与水深增加",
+          "cannot_prove": "只证明参数化沿程变化；不代表水文站实测或水力学演进"
+        },
+        {
+          "id": "T5-03",
+          "pass": true,
+          "target": "河流-地形剖面对接：河道切蚀与两岸高于水面",
+          "cannot_prove": "仅证明地形与水面几何关系；不代表洪水淹没范围"
+        },
+        {
+          "id": "T5-04",
+          "pass": true,
+          "target": "湖泊湖盆、岸线与容量代理指标",
+          "cannot_prove": "容量仅为网格几何体积代理，不是真实库容/水文计算"
+        },
+        {
+          "id": "T5-05",
+          "pass": true,
+          "target": "湖泊与周围地形衔接（湖盆/岸坡/外缘）",
+          "cannot_prove": "只证明湖泊与地形几何衔接；不代表地下水位或真实湖岸线测量"
+        },
+        {
+          "id": "T5-06",
+          "pass": true,
+          "target": "海岸：沙滩/潮间带、岩石海岸、海岸悬崖分区",
+          "cannot_prove": "仅证明教学海岸分区与坡度表达；不代表潮位频率、侵蚀或海岸工程"
+        },
+        {
+          "id": "T5-07",
+          "pass": true,
+          "target": "海岸线提取与海陆交界水位关系",
+          "cannot_prove": "只证明教学岸线提取；不代表真实海岸线测量或潮汐模型"
+        },
+        {
+          "id": "T5-08",
+          "pass": true,
+          "target": "水体基础材质预设（透明度/反射/粗糙度/折射率）",
+          "cannot_prove": "仅证明材质参数预设与表达式；不代表物理光学或水体渲染质量"
+        },
+        {
+          "id": "T5-09",
+          "pass": true,
+          "target": "河流流向视觉表达数据（flowField）",
+          "cannot_prove": "仅证明流向示意数据；不是真实流速场/流量计算"
+        },
+        {
+          "id": "T5-10",
+          "pass": true,
+          "target": "非法水体输入与场景结构明确拒绝",
+          "cannot_prove": "只证明输入校验；不证明浏览器容错"
+        }
+      ]
+    },
+    {
+      "suite": "TERR-06 岩石/土壤/地表材质",
+      "checks": [
+        {
+          "id": "T6-01",
+          "pass": true,
+          "target": "PBR 材质库（岩石/裸土/草地/沙地/碎石）参数完整",
+          "cannot_prove": "仅证明材质参数定义有效；不代表真实材质扫描或物理光谱测量"
+        },
+        {
+          "id": "T6-02",
+          "pass": true,
+          "target": "五种混合模式可计算且权重归一",
+          "cannot_prove": "仅证明材质权重算法可计算；不代表地表覆盖分类精度"
+        },
+        {
+          "id": "T6-03",
+          "pass": true,
+          "target": "坡度混合：陡坡偏岩石、缓坡偏土壤/草地",
+          "cannot_prove": "只证明坡度阈值混合公式符合设计；不证明真实风化/植被关系"
+        },
+        {
+          "id": "T6-04",
+          "pass": true,
+          "target": "高程混合：高海拔偏岩石/裸岩、低海拔偏草地",
+          "cannot_prove": "仅证明高程混合规则；不代表垂直植被带真实分布"
+        },
+        {
+          "id": "T6-05",
+          "pass": true,
+          "target": "朝向混合：南坡/北坡权重差异",
+          "cannot_prove": "仅证明朝向权重公式；不代表真实微气候/水分模型"
+        },
+        {
+          "id": "T6-06",
+          "pass": true,
+          "target": "高度+坡度联合混合及材质过渡连续性",
+          "cannot_prove": "只证明权重过渡在网格上平滑有界且无非负缺陷；不证明跨引擎着色器无接缝"
+        },
+        {
+          "id": "T6-07",
+          "pass": true,
+          "target": "材质接缝控制：同一世界坐标跨 tile 权重一致",
+          "cannot_prove": "仅证明权重计算与世界坐标/纯函数一致；不证明实际 UV 贴图接缝或纹理过滤"
+        },
+        {
+          "id": "T6-08",
+          "pass": true,
+          "target": "三平面投影（Triplanar Mapping）权重与连续性",
+          "cannot_prove": "只证明三平面权重/投影 UV 数学连续性；不证明 GPU 三平面采样实现或纹理尺度在成片中的观感"
+        },
+        {
+          "id": "T6-09",
+          "pass": true,
+          "target": "岩层、节理、裂隙教学表达",
+          "cannot_prove": "仅证明岩层/节理/裂隙教学参数表达；不代表真实地质产状、节理测量或岩体质量分级"
+        },
+        {
+          "id": "T6-10",
+          "pass": true,
+          "target": "非法材质模式/网格/材质名明确拒绝",
+          "cannot_prove": "只证明输入校验；不证明着色器运行时容错"
+        }
+      ]
+    },
+    {
+      "suite": "TASK-A 真实 DEM 接入",
+      "checks": [
+        {
+          "id": "DEM-01",
+          "pass": true,
+          "target": "真实 DEM 数据源元数据完整（官方来源/访问/许可/分辨率/CRS/垂直基准/版本/日期）",
+          "cannot_prove": "只证明记录的数据源元数据字段完整；不证明已取得 Copernicus 官方原始瓦片或独立测绘精度"
+        },
+        {
+          "id": "DEM-02",
+          "pass": true,
+          "target": "真实 DEM 采样校验和与请求记录可复算",
+          "cannot_prove": "仅证明本地数据文件与摘要一致；不证明远端数据未被服务方更新或采样误差"
+        },
+        {
+          "id": "DEM-03",
+          "pass": true,
+          "target": "ESRI ASCII Grid 解析与 JSON 高程一致（且拒绝损坏长度）",
+          "cannot_prove": "只证明 ASCII 解析器行为；不代表 GeoTIFF/COG/DTED 全格式解析能力"
+        },
+        {
+          "id": "DEM-04",
+          "pass": true,
+          "target": "真实 DEM 转 terrain-grid-v1：局部米制坐标、CRS/基准与统计",
+          "cannot_prove": "仅证明采样数据接入后的统计与元数据；真实高程绝对精度、基准转换精度未验证"
+        },
+        {
+          "id": "DEM-05",
+          "pass": true,
+          "target": "WGS84 经纬度→局部切平面米制近似转换",
+          "cannot_prove": "只证明教学局部近似坐标换算；不证明严格 UTM/地理投影或基准转换精度"
+        },
+        {
+          "id": "DEM-06",
+          "pass": true,
+          "target": "真实 DEM 三维网格生成与网格质量验证",
+          "cannot_prove": "仅证明网格完整可验证；不证明真实地形渲染视觉保真或 DEM 采样精度"
+        },
+        {
+          "id": "DEM-07",
+          "pass": true,
+          "target": "与 Stage 26 合成教学地形对照",
+          "cannot_prove": "只证明真实采样与合成教学地形在来源/尺度/起伏上可区分；不对比绝对精度或地貌真实性"
+        },
+        {
+          "id": "DEM-08",
+          "pass": true,
+          "target": "真实 DEM 验证范围与禁止夸大声明",
+          "cannot_prove": "仅证明报告如实追踪验证边界；不代表已实现真实测绘级 DEM 处理"
+        },
+        {
+          "id": "DEM-09",
+          "pass": true,
+          "target": "非法 DEM 数据集与 nodata 明确拒绝",
+          "cannot_prove": "只证明本地输入校验；不证明任意未知 DEM 格式和异常策略"
+        }
+      ]
+    },
+    {
+      "suite": "TASK-B 地形网格进阶",
+      "checks": [
+        {
+          "id": "ADV-01",
+          "pass": true,
+          "target": "特征线约束 TIN：加密采样与约束边恢复",
+          "cannot_prove": "只证明教学级约束边恢复算法在该采样案例成功；不保证任意复杂断层/退化输入的 CDT 鲁棒性"
+        },
+        {
+          "id": "ADV-02",
+          "pass": true,
+          "target": "断裂线输入校验与边界限制记录",
+          "cannot_prove": "只证明输入校验；不证明所有边界特征线情形"
+        },
+        {
+          "id": "ADV-03",
+          "pass": true,
+          "target": "陡峰法线连续性改善：Stage 26 karst 异常 3→0",
+          "cannot_prove": "只证明顶点法线重算改善面法线与平均顶点法线点积；不证明阴影无伪影或真实地质法线；不关闭 GAP-186（须独立审核）"
+        },
+        {
+          "id": "ADV-04",
+          "pass": true,
+          "target": "改进法线在峡谷/陡崖网格上保持验证通过且失配不增加",
+          "cannot_prove": "仅证明该案例法线一致性指标；不证明所有陡坡/跨渲染器一致"
+        },
+        {
+          "id": "ADV-05",
+          "pass": true,
+          "target": "陡坡区域局部网格细分（红绿细分）",
+          "cannot_prove": "只证明局部细分拓扑一致；不证明视觉质量提升或 GPU 性能"
+        },
+        {
+          "id": "ADV-06",
+          "pass": true,
+          "target": "红绿细分计数闭合与共享中点缓存",
+          "cannot_prove": "仅证明细分拓扑计数一致；不证明三角形质量处处最优"
+        },
+        {
+          "id": "ADV-07",
+          "pass": true,
+          "target": "悬崖垂直面独立网格与高度场衔接",
+          "cannot_prove": "只证明独立崖面与高度场边界数值衔接；不证明悬挑/凹腔、真实岩壁细部或渲染无裂缝"
+        },
+        {
+          "id": "ADV-08",
+          "pass": true,
+          "target": "不同网格策略对比（几何统计与代价）",
+          "cannot_prove": "只证明有限案例策略对比；不证明四叉树/流式加载/GPU 地形或生产性能"
+        },
+        {
+          "id": "ADV-09",
+          "pass": true,
+          "target": "平坦网格无悬崖时崖面提取不伪造几何",
+          "cannot_prove": "只证明平坦输入不生成伪崖面；不证明任意无崖地形分类"
+        }
+      ]
+    },
+    {
+      "suite": "GEN-TER 通用回归",
+      "checks": [
+        {
+          "id": "GR-01",
+          "pass": true,
+          "target": "Stage 25 原始模块与 Stage 26 GEN-TER-02 文件零修改",
+          "cannot_prove": "只证明这些文件哈希与归档基线一致；不代表整个 Stage 23～26 仓库无其他变化"
+        },
+        {
+          "id": "GR-02",
+          "pass": true,
+          "target": "GEN-TER-01 原有 create/validate/heightAt/zRange 语义保持不变",
+          "cannot_prove": "仅证明基本 API 回归；不证明完整 Stage 25 全量测试已重跑"
+        },
+        {
+          "id": "GR-03",
+          "pass": true,
+          "target": "GEN-TER-02 栅格/剖面兼容适配器行为回归",
+          "cannot_prove": "只证明适配器回归；不证明真实 DEM 精度或 Stage 26 其他功能"
+        },
+        {
+          "id": "GR-04",
+          "pass": true,
+          "target": "GEN-ROAD-01 原有道路生成与校验语义不变",
+          "cannot_prove": "只证明原道路模块基础语义回归；不证明道路规范验算"
+        },
+        {
+          "id": "GR-05",
+          "pass": true,
+          "target": "GEN-WAT-01 原有河流/水体生成与校验语义不变",
+          "cannot_prove": "仅证明原水体模块基础语义回归；不证明水文计算"
+        },
+        {
+          "id": "GR-06",
+          "pass": true,
+          "target": "GEN-CMP-01 原有场景组合与 ID 冲突检查语义不变",
+          "cannot_prove": "只证明组合器基础语义回归；不证明 Stage 25 全量组合场景"
+        }
+      ]
+    },
+    {
+      "suite": "TASK-C 跨模块组合",
+      "checks": [
+        {
+          "id": "XM-01",
+          "pass": true,
+          "target": "地形 + 道路 + 河流 + 组合器场景可构建",
+          "cannot_prove": "仅证明教学地形/道路/河流通用模块能够组合；不证明真实场地、道路规范或水力安全"
+        },
+        {
+          "id": "XM-02",
+          "pass": true,
+          "target": "GEN-ROAD 道路与地形高程贴合",
+          "cannot_prove": "只证明线性道路落在平坦台地网格高程上；不证明复杂山地道路纵断面/横断面贴合与土方"
+        },
+        {
+          "id": "XM-03",
+          "pass": true,
+          "target": "GEN-WAT 河流与地形切入关系",
+          "cannot_prove": "只证明水体与地形几何关系；不证明水文流量、汇流或淹没计算"
+        },
+        {
+          "id": "XM-04",
+          "pass": true,
+          "target": "组合场景构件 ID 唯一且关系引用有效",
+          "cannot_prove": "只证明组合器命名空间与引用完整性；不证明几何不相交或真实空间冲突"
+        },
+        {
+          "id": "XM-05",
+          "pass": true,
+          "target": "地形栅格与组合网格契约一致",
+          "cannot_prove": "只证明适配器输出契约一致；不证明坐标单位在更多模块间完全统一"
+        },
+        {
+          "id": "XM-06",
+          "pass": true,
+          "target": "非法跨模块输入明确拒绝",
+          "cannot_prove": "只证明输入异常路径；不证明任意错误恢复能力"
+        }
+      ]
+    },
+    {
+      "suite": "Three.js 浏览器 QA",
+      "checks": [
+        {
+          "id": "WEB-01",
+          "pass": true,
+          "target": "页面加载、场景初始化与首帧渲染",
+          "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+        },
+        {
+          "id": "WEB-02",
+          "pass": true,
+          "target": "6 个峡谷/悬崖/陡坡案例逐一渲染与校验",
+          "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+        },
+        {
+          "id": "WEB-03",
+          "pass": true,
+          "target": "河流/湖泊/海岸 3 个水系案例渲染与校验",
+          "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+        },
+        {
+          "id": "WEB-04",
+          "pass": true,
+          "target": "地表材质联合混合/高度坡度/三平面投影 3 个案例渲染",
+          "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+        },
+        {
+          "id": "WEB-05",
+          "pass": true,
+          "target": "真实 DEM 采样数据在 Three.js 中加载并显示",
+          "cannot_prove": "仅证明真实 DEM 采样与可视化管线；不证明测绘精度、CRS 转换或 DTM 正确性"
+        },
+        {
+          "id": "WEB-06",
+          "pass": true,
+          "target": "4 个网格进阶案例逐一渲染",
+          "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+        },
+        {
+          "id": "WEB-07",
+          "pass": true,
+          "target": "4 种显示方式切换均正常渲染",
+          "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+        },
+        {
+          "id": "WEB-08",
+          "pass": true,
+          "target": "iso/top/front/side 四种视角均正常渲染",
+          "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+        },
+        {
+          "id": "WEB-09",
+          "pass": true,
+          "target": "非法课程/案例/显示模式/视图参数被拒绝",
+          "cannot_prove": "仅证明前端 API 输入校验，不等于后端/文件容错"
+        },
+        {
+          "id": "WEB-10",
+          "pass": true,
+          "target": "页面全程无未捕获异常与 console.error",
+          "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+        },
+        {
+          "id": "WEB-11",
+          "pass": true,
+          "target": "渲染截图证据保存到 renders/views/",
+          "cannot_prove": "截图仅为人眼辅助证据，不替代 DOM/数值验证"
+        }
+      ]
+    },
+    {
+      "suite": "文档/索引/证据检查",
+      "checks": [
+        {
+          "id": "DOC-01",
+          "pass": true,
+          "target": "Stage 27 必备交付文件存在且非空",
+          "cannot_prove": "不能替代真实测绘/工程/水文验证"
+        },
+        {
+          "id": "DOC-02",
+          "pass": true,
+          "target": "TERR-04/05/06 知识文档包含必需概念、实现与标准化章节",
+          "cannot_prove": "只能证明知识文档覆盖必需概念与边界关键词；不能替代领域专家对内容正确性的审阅"
+        },
+        {
+          "id": "DOC-03",
+          "pass": true,
+          "target": "课程导读、TERR_0X README、Stage 27 README/CONVENTIONS/总索引/通用扩展完整",
+          "cannot_prove": "不能替代真实测绘/工程/水文验证"
+        },
+        {
+          "id": "DOC-04",
+          "pass": true,
+          "target": "阶段报告与专项报告字段完整且保留真实 SHA 回填位",
+          "cannot_prove": "不能替代真实测绘/工程/水文验证"
+        },
+        {
+          "id": "DOC-05",
+          "pass": true,
+          "target": "根 README / INDEX §47 / CHANGELOG / ROADMAP / ALIASES / aliases.json 同步 Stage 27",
+          "cannot_prove": "不能替代真实测绘/工程/水文验证"
+        },
+        {
+          "id": "DOC-06",
+          "pass": true,
+          "target": "GAP-182～190 全部保持 OPEN，历史 GAP 保持 OPEN，真实性未提升",
+          "cannot_prove": "只校验 GAP 文本状态与 OPEN 字段；GAP 关闭条件的实质满足需独立审核"
+        },
+        {
+          "id": "DOC-07",
+          "pass": true,
+          "target": "机器可读指标与知识文档/报告关键数字一致",
+          "cannot_prove": "不能替代真实测绘/工程/水文验证"
+        },
+        {
+          "id": "DOC-08",
+          "pass": true,
+          "target": "资产、Blender、浏览器、测试与历史证据文件完整且可与报告核对",
+          "cannot_prove": "仅证明证据文件存在且摘要字段一致；不代表 Blender/浏览器结果可跨环境复现"
+        },
+        {
+          "id": "DOC-09",
+          "pass": true,
+          "target": "分支/main/Stage 23～26 原成果/原通用模块/用户未跟踪文件保护约束",
+          "cannot_prove": "不能替代真实测绘/工程/水文验证"
+        },
+        {
+          "id": "DOC-10",
+          "pass": true,
+          "target": "各测试套件报告均为全部通过且汇总与分项一致",
+          "cannot_prove": "不能替代真实测绘/工程/水文验证"
+        },
+        {
+          "id": "DOC-11",
+          "pass": true,
+          "target": "TERR-03 第 7 节性能数字与 Stage 26 mesh_metrics.json / terr03_perf_sync.json 一致",
+          "cannot_prove": "仅校验 TERR-03 §7 与同步基线的数值文本一致；未重跑 Stage 26 性能基准"
+        }
+      ]
+    }
+  ]
+}

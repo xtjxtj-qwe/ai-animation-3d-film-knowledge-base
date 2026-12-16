@@ -1,0 +1,576 @@
+{
+  "schema": "terrain-stage27-test-v1",
+  "test_suite": "Stage 27 Three.js browser QA",
+  "generated_at": "2026-12-16T19:08:51.605Z",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "ok": true,
+  "scene": "experiments/TerrainFoundation02/src/scenes/terrain27.html",
+  "viewport": [
+    1280,
+    720
+  ],
+  "debug_port": 9422,
+  "page_errors": [],
+  "screenshots": [
+    "renders/views/stage27_01_terr04_v_canyon.png",
+    "renders/views/stage27_02_terr04_u_canyon.png",
+    "renders/views/stage27_03_terr04_vertical_cliff.png",
+    "renders/views/stage27_04_terr05_river.png",
+    "renders/views/stage27_05_terr05_lake.png",
+    "renders/views/stage27_06_terr05_coast.png",
+    "renders/views/stage27_07_terr06_combined.png",
+    "renders/views/stage27_08_taskA_real_dem.png",
+    "renders/views/stage27_09_taskB_improved_normal.png",
+    "renders/views/stage27_10_taskB_breakline_tin.png",
+    "renders/views/stage27_11_taskB_subdivide_steep.png",
+    "renders/views/stage27_12_taskB_cliff_wall.png"
+  ],
+  "checks": [
+    {
+      "id": "WEB-01",
+      "area": "Stage 27 Three.js",
+      "target": "页面加载、场景初始化与首帧渲染",
+      "method": "headless Chrome 打开 terrain27.html，轮询 window.TERRAIN27.ready，读取 probe()",
+      "expected": "ready=true、loading 隐藏、非背景像素占比 > 0.05、glError=0",
+      "actual": {
+        "ready": true,
+        "initError": null,
+        "loadingHidden": true,
+        "probe": {
+          "nonBackgroundRatio": 0.2360655737704918,
+          "glError": 0,
+          "width": 1280,
+          "height": 720,
+          "meshCount": 1,
+          "triangles": 4608,
+          "calls": 1,
+          "course": "TERR-04",
+          "feature": "v_canyon"
+        },
+        "info": {
+          "course": "TERR-04",
+          "feature": "v_canyon",
+          "display_mode": "elevation",
+          "view": "iso",
+          "vertices": 2401,
+          "triangles": 4608,
+          "mesh_count": 1,
+          "build_ms": 3.5,
+          "z_range": [
+            15,
+            130
+          ],
+          "kind": "canyon_heightfield",
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "summary": {
+              "row": 24,
+              "width": 49,
+              "min_z_m": 15,
+              "max_z_m": 130,
+              "depth_m": 115,
+              "floor_width_m": 20,
+              "rim_span_m": 200,
+              "flat_floor_fraction": 0.1,
+              "max_wall_slope_deg": 54.563,
+              "floor_center_index": 21,
+              "type": "V",
+              "expected_type": "V",
+              "max_slope_deg": 58.967,
+              "mean_slope_deg": 20.875,
+              "shape_rule": "V flat_floor_fraction in [0,0.22]"
+            }
+          },
+          "material_counts": null,
+          "water_material": null,
+          "dem": null,
+          "advanced": null,
+          "notes": [
+            "参数化峡谷横断面沿 Y 方向延伸为高度场"
+          ],
+          "truthfulness_level": "GEOMETRY_VALIDATED",
+          "teaching_assumption": true,
+          "data_provenance": "synthetic_parametric_teaching"
+        },
+        "three": "160"
+      },
+      "pass": true,
+      "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+    },
+    {
+      "id": "WEB-02",
+      "area": "TERR-04 Three.js",
+      "target": "6 个峡谷/悬崖/陡坡案例逐一渲染与校验",
+      "method": "setFeature(v_canyon/u_canyon/box_canyon/vertical_cliff/steep_slope/talus_apron) + probe()/getInfo()",
+      "expected": "6/6 返回对应 feature、validation.ok=true、顶点>0、非背景比 >0.05、glError=0",
+      "actual": [
+        {
+          "id": "v_canyon",
+          "returned": "v_canyon",
+          "kind": "canyon_heightfield",
+          "vertices": 2401,
+          "triangles": 4608,
+          "validation_ok": true,
+          "nonBg": 0.2360655737704918,
+          "glError": 0
+        },
+        {
+          "id": "u_canyon",
+          "returned": "u_canyon",
+          "kind": "canyon_heightfield",
+          "vertices": 2401,
+          "triangles": 4608,
+          "validation_ok": true,
+          "nonBg": 0.2370511319281811,
+          "glError": 0
+        },
+        {
+          "id": "box_canyon",
+          "returned": "box_canyon",
+          "kind": "canyon_heightfield",
+          "vertices": 2401,
+          "triangles": 4608,
+          "validation_ok": true,
+          "nonBg": 0.24438914910226386,
+          "glError": 0
+        },
+        {
+          "id": "vertical_cliff",
+          "returned": "vertical_cliff",
+          "kind": "cliff_heightfield",
+          "vertices": 2009,
+          "triangles": 3840,
+          "validation_ok": true,
+          "nonBg": 0.22639539422326307,
+          "glError": 0
+        },
+        {
+          "id": "steep_slope",
+          "returned": "steep_slope",
+          "kind": "cliff_heightfield",
+          "vertices": 2009,
+          "triangles": 3840,
+          "validation_ok": true,
+          "nonBg": 0.2258294301327088,
+          "glError": 0
+        },
+        {
+          "id": "talus_apron",
+          "returned": "talus_apron",
+          "kind": "cliff_heightfield",
+          "vertices": 2009,
+          "triangles": 3840,
+          "validation_ok": true,
+          "nonBg": 0.23657298985167838,
+          "glError": 0
+        }
+      ],
+      "pass": true,
+      "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+    },
+    {
+      "id": "WEB-03",
+      "area": "TERR-05 Three.js",
+      "target": "河流/湖泊/海岸 3 个水系案例渲染与校验",
+      "method": "setFeature(river/lake/coast) + probe()/getInfo()",
+      "expected": "3/3 feature 正确、mesh_count>=2、water_material 非空、validation.ok=true、非背景比 >0.05、glError=0",
+      "actual": [
+        {
+          "id": "river",
+          "returned": "river",
+          "kind": "water_river",
+          "vertices": 2499,
+          "triangles": 4704,
+          "mesh_count": 2,
+          "water_material": "river",
+          "validation_ok": true,
+          "nonBg": 0.23051327088212334,
+          "glError": 0
+        },
+        {
+          "id": "lake",
+          "returned": "lake",
+          "kind": "water_lake",
+          "vertices": 2450,
+          "triangles": 4656,
+          "mesh_count": 2,
+          "water_material": "lake",
+          "validation_ok": true,
+          "nonBg": 0.23225019516003123,
+          "glError": 0
+        },
+        {
+          "id": "coast",
+          "returned": "coast",
+          "kind": "water_coast",
+          "vertices": 2571,
+          "triangles": 4896,
+          "mesh_count": 2,
+          "water_material": "coast",
+          "validation_ok": true,
+          "nonBg": 0.25025370804059327,
+          "glError": 0
+        }
+      ],
+      "pass": true,
+      "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+    },
+    {
+      "id": "WEB-04",
+      "area": "TERR-06 Three.js",
+      "target": "地表材质联合混合/高度坡度/三平面投影 3 个案例渲染",
+      "method": "setFeature(combined/height_slope/triplanar) + probe()/getInfo()",
+      "expected": "3/3 validation.ok=true、非背景比 >0.05、glError=0；前两者 material_counts 非空",
+      "actual": [
+        {
+          "id": "combined",
+          "returned": "combined",
+          "vertices": 2009,
+          "triangles": 3840,
+          "validation_ok": true,
+          "material_counts": {
+            "grass": 1927,
+            "rock": 82
+          },
+          "nonBg": 0.23657298985167838,
+          "glError": 0
+        },
+        {
+          "id": "height_slope",
+          "returned": "height_slope",
+          "vertices": 2009,
+          "triangles": 3840,
+          "validation_ok": true,
+          "material_counts": {
+            "grass": 1927,
+            "rock": 82
+          },
+          "nonBg": 0.23657298985167838,
+          "glError": 0
+        },
+        {
+          "id": "triplanar",
+          "returned": "triplanar",
+          "vertices": 2009,
+          "triangles": 3840,
+          "validation_ok": true,
+          "material_counts": {
+            "grass": 1927,
+            "rock": 82
+          },
+          "nonBg": 0.23657298985167838,
+          "glError": 0
+        }
+      ],
+      "pass": true,
+      "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+    },
+    {
+      "id": "WEB-05",
+      "area": "TASK-A Real DEM Three.js",
+      "target": "真实 DEM 采样数据在 Three.js 中加载并显示",
+      "method": "setCourse(DEM) + probe()/getInfo()",
+      "expected": "289 顶点 / 512 三角形、来源包含 Copernicus、17×17 区域、validation.ok=true、非背景比 >0.05、glError=0",
+      "actual": {
+        "info": {
+          "course": "DEM",
+          "feature": "mount_rainier",
+          "display_mode": "elevation",
+          "view": "iso",
+          "vertices": 289,
+          "triangles": 512,
+          "mesh_count": 1,
+          "build_ms": 0.6999999992549419,
+          "z_range": [
+            0,
+            530.95
+          ],
+          "kind": "real_dem_sampled_dsm",
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "summary": {
+              "stats": {
+                "valid_count": 289,
+                "nodata_count": 0,
+                "min_m": 2882,
+                "max_m": 4399,
+                "relief_m": 1517,
+                "mean_m": 3688.315
+              }
+            }
+          },
+          "material_counts": null,
+          "water_material": null,
+          "dem": {
+            "source": {
+              "provider": "Open-Meteo Elevation API",
+              "provider_url": "https://open-meteo.com/en/docs/elevation-api",
+              "underlying_dem": "Copernicus DEM GLO-90 (COP-DEM GLO-90)",
+              "official_dataset_url": "https://dataspace.copernicus.eu/explore-data/data-collections/copernicus-contributing-missions/collections-description/COP-DEM",
+              "access_method": "HTTPS GET 示例点查询（Open-Meteo Elevation API 按坐标返回 Copernicus DEM GLO-90 高程采样；非原始 GeoTIFF/DTED 瓦片阵列）",
+              "license": "Copernicus DEM GLO-90: Free & Open licence (European Union / ESA / Eurogeographics 条款；Open-Meteo API 服务条款同时适用)",
+              "resolution_arcsec": 3,
+              "approx_resolution_m": 90,
+              "crs": "EPSG:4326 (WGS84)",
+              "vertical_datum": "EGM2008",
+              "product_type": "DSM（数字表面模型，包含植被/建筑等表面；不等同于裸地 DTM）"
+            },
+            "region": {
+              "name": "Mount Rainier area, Washington, USA (sample window)",
+              "lat_min": 46.83,
+              "lat_max": 46.87,
+              "lon_min": -121.78,
+              "lon_max": -121.74,
+              "nx": 17,
+              "ny": 17,
+              "spacing_lat_deg": 0.0025,
+              "spacing_lon_deg": 0.0025,
+              "approx_spacing_x_m_at_center": 190.3,
+              "approx_spacing_y_m_at_center": 276.3,
+              "approx_cell_size_m": 233.3
+            },
+            "retrieved_at": "2026-12-16T18:47:23.319Z",
+            "checksum_prefix": "75db08811f2b4005",
+            "validation_scope": "real_dem_sampling_pipeline_and_visualization_only_not_survey_or_engineering",
+            "stats": {
+              "valid_count": 289,
+              "nodata_count": 0,
+              "min_m": 2882,
+              "max_m": 4399,
+              "relief_m": 1517,
+              "mean_m": 3688.315
+            },
+            "display_vertical_scale": 0.35
+          },
+          "advanced": null,
+          "notes": [
+            "真实 DEM 采样数据（Copernicus DEM GLO-90 / Open-Meteo Elevation API）仅验证读取/坐标/可视化管线，不证明测绘精度"
+          ],
+          "truthfulness_level": "GEOMETRY_VALIDATED",
+          "teaching_assumption": false,
+          "data_provenance": "real_dem_sampled_dsm_copernicus_glo90_via_open_meteo"
+        },
+        "nonBg": 0.23573380171740826,
+        "glError": 0
+      },
+      "pass": true,
+      "cannot_prove": "仅证明真实 DEM 采样与可视化管线；不证明测绘精度、CRS 转换或 DTM 正确性"
+    },
+    {
+      "id": "WEB-06",
+      "area": "TASK-B 网格进阶 Three.js",
+      "target": "4 个网格进阶案例逐一渲染",
+      "method": "setFeature(improved_normal/breakline_tin/subdivide_steep/cliff_wall) + probe()/getInfo()",
+      "expected": "4/4 feature 正确、validation.ok=true、非背景比 >0.05、glError=0",
+      "actual": [
+        {
+          "id": "improved_normal",
+          "returned": "improved_normal",
+          "kind": "advanced_improved_normal",
+          "vertices": 1089,
+          "triangles": 2048,
+          "validation_ok": true,
+          "advanced_keys": [
+            "report",
+            "metadata",
+            "method"
+          ],
+          "nonBg": 0.21040202966432475,
+          "glError": 0
+        },
+        {
+          "id": "breakline_tin",
+          "returned": "breakline_tin",
+          "kind": "advanced_breakline_tin",
+          "vertices": 690,
+          "triangles": 1280,
+          "validation_ok": true,
+          "advanced_keys": [
+            "breakline_report",
+            "metadata"
+          ],
+          "nonBg": 0.243628024980484,
+          "glError": 0
+        },
+        {
+          "id": "subdivide_steep",
+          "returned": "subdivide_steep",
+          "kind": "advanced_subdivide_steep",
+          "vertices": 2170,
+          "triangles": 4160,
+          "validation_ok": true,
+          "advanced_keys": [
+            "metadata",
+            "tjunction_report"
+          ],
+          "nonBg": 0.2365632318501171,
+          "glError": 0
+        },
+        {
+          "id": "cliff_wall",
+          "returned": "cliff_wall",
+          "kind": "advanced_cliff_wall",
+          "vertices": 2169,
+          "triangles": 3920,
+          "validation_ok": true,
+          "advanced_keys": [
+            "connection",
+            "segments",
+            "metadata"
+          ],
+          "nonBg": 0.2266295862607338,
+          "glError": 0
+        }
+      ],
+      "pass": true,
+      "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+    },
+    {
+      "id": "WEB-07",
+      "area": "Stage 27 Three.js",
+      "target": "4 种显示方式切换均正常渲染",
+      "method": "setDisplayMode(elevation/slope/wireframe/normals) + probe()",
+      "expected": "4/4 非背景比 >0.05、glError=0",
+      "actual": {
+        "elevation": {
+          "display": "elevation",
+          "nonBg": 0.2360655737704918,
+          "glError": 0
+        },
+        "slope": {
+          "display": "slope",
+          "nonBg": 0.2360655737704918,
+          "glError": 0
+        },
+        "wireframe": {
+          "display": "wireframe",
+          "nonBg": 0.1270686963309914,
+          "glError": 0
+        },
+        "normals": {
+          "display": "normals",
+          "nonBg": 0.2360655737704918,
+          "glError": 0
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+    },
+    {
+      "id": "WEB-08",
+      "area": "Stage 27 Three.js",
+      "target": "iso/top/front/side 四种视角均正常渲染",
+      "method": "setView 4 视角 + probe()",
+      "expected": "4 视角非背景比 >0.03、glError=0",
+      "actual": {
+        "iso": {
+          "nonBg": 0.2360655737704918,
+          "glError": 0
+        },
+        "top": {
+          "nonBg": 0.38583138173302106,
+          "glError": 0
+        },
+        "front": {
+          "nonBg": 0.061524199843871974,
+          "glError": 0
+        },
+        "side": {
+          "nonBg": 0.09926814988290399,
+          "glError": 0
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+    },
+    {
+      "id": "WEB-09",
+      "area": "Stage 27 Three.js",
+      "target": "非法课程/案例/显示模式/视图参数被拒绝",
+      "method": "5 个非法 API 调用",
+      "expected": "5/5 抛错（不是 NO_ERROR）",
+      "actual": {
+        "badCourse": "unknown course: TERR-99",
+        "badFeature": "unknown feature for TERR-04: not_a_feature",
+        "wrongFeatureCourse": "unknown feature for TERR-04: river",
+        "badDisplay": "unknown display mode: magic",
+        "badView": "unknown view"
+      },
+      "pass": true,
+      "cannot_prove": "仅证明前端 API 输入校验，不等于后端/文件容错"
+    },
+    {
+      "id": "WEB-10",
+      "area": "Stage 27 Three.js",
+      "target": "页面全程无未捕获异常与 console.error",
+      "method": "收集 CDP Runtime.exceptionThrown 与 console.error",
+      "expected": "0 条页面错误",
+      "actual": [],
+      "pass": true,
+      "cannot_prove": "只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果"
+    },
+    {
+      "id": "WEB-11",
+      "area": "Stage 27 Three.js",
+      "target": "渲染截图证据保存到 renders/views/",
+      "method": "检查 stage27_*.png 存在且非空",
+      "expected": ">= 10 张截图，每张 > 10 KB",
+      "actual": [
+        {
+          "file": "stage27_01_terr04_v_canyon.png",
+          "bytes": 123661
+        },
+        {
+          "file": "stage27_02_terr04_u_canyon.png",
+          "bytes": 95958
+        },
+        {
+          "file": "stage27_03_terr04_vertical_cliff.png",
+          "bytes": 88178
+        },
+        {
+          "file": "stage27_04_terr05_river.png",
+          "bytes": 123631
+        },
+        {
+          "file": "stage27_05_terr05_lake.png",
+          "bytes": 127717
+        },
+        {
+          "file": "stage27_06_terr05_coast.png",
+          "bytes": 123636
+        },
+        {
+          "file": "stage27_07_terr06_combined.png",
+          "bytes": 98408
+        },
+        {
+          "file": "stage27_08_taskA_real_dem.png",
+          "bytes": 130050
+        },
+        {
+          "file": "stage27_09_taskB_improved_normal.png",
+          "bytes": 109023
+        },
+        {
+          "file": "stage27_10_taskB_breakline_tin.png",
+          "bytes": 135265
+        },
+        {
+          "file": "stage27_11_taskB_subdivide_steep.png",
+          "bytes": 124233
+        },
+        {
+          "file": "stage27_12_taskB_cliff_wall.png",
+          "bytes": 109001
+        }
+      ],
+      "pass": true,
+      "cannot_prove": "截图仅为人眼辅助证据，不替代 DOM/数值验证"
+    }
+  ]
+}

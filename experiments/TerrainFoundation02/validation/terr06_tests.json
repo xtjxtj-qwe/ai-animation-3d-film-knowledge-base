@@ -1,0 +1,453 @@
+{
+  "schema": "terrain-stage27-test-v1",
+  "test_suite": "TERR-06 surface materials",
+  "generated_at": "2026-12-16T19:08:42.786Z",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "ok": true,
+  "course": "TERR-06",
+  "branch": "learning/terrain-foundation-02",
+  "checks": [
+    {
+      "id": "T6-01",
+      "area": "TERR-06",
+      "target": "PBR 材质库（岩石/裸土/草地/沙地/碎石）参数完整",
+      "method": "validateMaterialLibrary() + pbrParameters(5)",
+      "expected": "5 种材质 BaseColor/Roughness/Normal/Displacement/UV 尺度均有效，并有 Three.js/Blender 字段映射",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "library": [
+            {
+              "name": "rock",
+              "ok": true,
+              "base_color": "#7d7a72",
+              "roughness": 0.82
+            },
+            {
+              "name": "soil",
+              "ok": true,
+              "base_color": "#7a5d42",
+              "roughness": 0.94
+            },
+            {
+              "name": "grass",
+              "ok": true,
+              "base_color": "#5e7f4a",
+              "roughness": 0.97
+            },
+            {
+              "name": "sand",
+              "ok": true,
+              "base_color": "#c9b88d",
+              "roughness": 0.9
+            },
+            {
+              "name": "gravel",
+              "ok": true,
+              "base_color": "#8c877d",
+              "roughness": 0.93
+            }
+          ],
+          "pbr_count": 5
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明材质参数定义有效；不代表真实材质扫描或物理光谱测量"
+    },
+    {
+      "id": "T6-02",
+      "area": "TERR-06",
+      "target": "五种混合模式可计算且权重归一",
+      "method": "classifySurface(canyon, elevation/slope/aspect/height_slope/combined)",
+      "expected": "每种模式覆盖全部顶点、权重和≈1、dominant 属于材质集合",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "mode": "elevation",
+            "sample_count": 2401,
+            "weight_sum_max_err": 2.220446049250313e-16,
+            "dominant_types": [
+              "grass"
+            ],
+            "ok": true
+          },
+          {
+            "mode": "slope",
+            "sample_count": 2401,
+            "weight_sum_max_err": 1.1102230246251565e-16,
+            "dominant_types": [
+              "soil",
+              "rock",
+              "gravel"
+            ],
+            "ok": true
+          },
+          {
+            "mode": "aspect",
+            "sample_count": 2401,
+            "weight_sum_max_err": 2.220446049250313e-16,
+            "dominant_types": [
+              "soil",
+              "grass"
+            ],
+            "ok": true
+          },
+          {
+            "mode": "height_slope",
+            "sample_count": 2401,
+            "weight_sum_max_err": 2.220446049250313e-16,
+            "dominant_types": [
+              "grass",
+              "rock",
+              "gravel"
+            ],
+            "ok": true
+          },
+          {
+            "mode": "combined",
+            "sample_count": 2401,
+            "weight_sum_max_err": 2.220446049250313e-16,
+            "dominant_types": [
+              "grass",
+              "rock",
+              "gravel"
+            ],
+            "ok": true
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "仅证明材质权重算法可计算；不代表地表覆盖分类精度"
+    },
+    {
+      "id": "T6-03",
+      "area": "TERR-06",
+      "target": "坡度混合：陡坡偏岩石、缓坡偏土壤/草地",
+      "method": "materialWeightsAt(高坡度 68° vs 缓坡 5°, slope)",
+      "expected": "陡坡 rock 权重大于缓坡；缓坡 soil+grass 权重大于陡坡",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "steep": {
+            "rock": 1,
+            "soil": 0,
+            "grass": 0,
+            "sand": 0,
+            "gravel": 0
+          },
+          "gentle": {
+            "rock": 0.0552,
+            "soil": 0.4827,
+            "grass": 0.3793,
+            "sand": 0.0828,
+            "gravel": 0
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明坡度阈值混合公式符合设计；不证明真实风化/植被关系"
+    },
+    {
+      "id": "T6-04",
+      "area": "TERR-06",
+      "target": "高程混合：高海拔偏岩石/裸岩、低海拔偏草地",
+      "method": "materialWeightsAt(elev=360m vs 80m, elevation)",
+      "expected": "高海拔 rock 权重显著高于低海拔；低海拔 grass 更高",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "high": {
+            "rock": 0.9545,
+            "soil": 0,
+            "grass": 0,
+            "sand": 0,
+            "gravel": 0.0455
+          },
+          "low": {
+            "rock": 0.0345,
+            "soil": 0.2414,
+            "grass": 0.5862,
+            "sand": 0.1034,
+            "gravel": 0.0345
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明高程混合规则；不代表垂直植被带真实分布"
+    },
+    {
+      "id": "T6-05",
+      "area": "TERR-06",
+      "target": "朝向混合：南坡/北坡权重差异",
+      "method": "materialWeightsAt(aspect 180° vs 0°, aspect)",
+      "expected": "北坡 grass 权重高于南坡；南坡 soil/rock 权重更高",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "south": {
+            "rock": 0.1796,
+            "soil": 0.3413,
+            "grass": 0.3114,
+            "sand": 0.1198,
+            "gravel": 0.0479
+          },
+          "north": {
+            "rock": 0.1233,
+            "soil": 0.2192,
+            "grass": 0.5479,
+            "sand": 0.0548,
+            "gravel": 0.0548
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明朝向权重公式；不代表真实微气候/水分模型"
+    },
+    {
+      "id": "T6-06",
+      "area": "TERR-06",
+      "target": "高度+坡度联合混合及材质过渡连续性",
+      "method": "materialBlendReport(talus_apron, height_slope/combined)",
+      "expected": "权重和误差<2e-4；相邻顶点最大权重变化<=0.9（陡崖几何跃变）；无负权重；陡坡/崖壁 rock 主导比例高",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "height_slope": {
+            "ok": true,
+            "neighbor_transition_ok": true,
+            "counts": {
+              "grass": 1927,
+              "rock": 82
+            },
+            "max_delta": 0.8386,
+            "sum_err": 0
+          },
+          "combined": {
+            "ok": true,
+            "neighbor_transition_ok": true,
+            "counts": {
+              "grass": 1927,
+              "rock": 82
+            },
+            "max_delta": 0.812,
+            "sum_err": 0
+          },
+          "negative_weights": false,
+          "high_steep_combined": {
+            "rock": 0.7828,
+            "soil": 0.1029,
+            "grass": 0,
+            "sand": 0.0457,
+            "gravel": 0.0686
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明权重过渡在网格上平滑有界且无非负缺陷；不证明跨引擎着色器无接缝"
+    },
+    {
+      "id": "T6-07",
+      "area": "TERR-06",
+      "target": "材质接缝控制：同一世界坐标跨 tile 权重一致",
+      "method": "seamConsistencyCheck(combined) 与 5 种模式",
+      "expected": "tile 索引/边界变化不影响权重，max_delta=0",
+      "actual": {
+        "ok": true,
+        "detail": [
+          {
+            "mode": "elevation",
+            "max_delta": 0,
+            "ok": true
+          },
+          {
+            "mode": "slope",
+            "max_delta": 0,
+            "ok": true
+          },
+          {
+            "mode": "aspect",
+            "max_delta": 0,
+            "ok": true
+          },
+          {
+            "mode": "height_slope",
+            "max_delta": 0,
+            "ok": true
+          },
+          {
+            "mode": "combined",
+            "max_delta": 0,
+            "ok": true
+          }
+        ]
+      },
+      "pass": true,
+      "cannot_prove": "仅证明权重计算与世界坐标/纯函数一致；不证明实际 UV 贴图接缝或纹理过滤"
+    },
+    {
+      "id": "T6-08",
+      "area": "TERR-06",
+      "target": "三平面投影（Triplanar Mapping）权重与连续性",
+      "method": "triplanarSample 法线 [0,0,1]、倾斜法线；triplanarContinuityCheck",
+      "expected": "竖直法线 z 权重=1；倾斜法线三轴权重和为 1 且均>0；相同世界坐标跨 tile UV 一致",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "flat": {
+            "scale": 0.12,
+            "weights": {
+              "x": 0,
+              "y": 0,
+              "z": 1
+            },
+            "dominant": "z",
+            "uvs": {
+              "x": [
+                2.4,
+                3.6
+              ],
+              "y": [
+                1.2,
+                3.6
+              ],
+              "z": [
+                1.2,
+                2.4
+              ]
+            },
+            "world_position": [
+              10,
+              20,
+              30
+            ],
+            "note": "世界坐标三平面投影；权重不依赖 UV 或 tile 边界"
+          },
+          "tilted": {
+            "scale": 0.12,
+            "weights": {
+              "x": 0.0807,
+              "y": 0.0295,
+              "z": 0.8898
+            },
+            "dominant": "z",
+            "uvs": {
+              "x": [
+                2.4,
+                3.6
+              ],
+              "y": [
+                1.2,
+                3.6
+              ],
+              "z": [
+                1.2,
+                2.4
+              ]
+            },
+            "world_position": [
+              10,
+              20,
+              30
+            ],
+            "note": "世界坐标三平面投影；权重不依赖 UV 或 tile 边界"
+          },
+          "continuity": {
+            "ok": true,
+            "sample": {
+              "scale": 0.12,
+              "weights": {
+                "x": 0.0807,
+                "y": 0.0295,
+                "z": 0.8898
+              },
+              "dominant": "z",
+              "uvs": {
+                "x": [
+                  9.468,
+                  5.424
+                ],
+                "y": [
+                  14.8147,
+                  5.424
+                ],
+                "z": [
+                  14.8147,
+                  9.468
+                ]
+              },
+              "world_position": [
+                123.456,
+                78.9,
+                45.2
+              ],
+              "note": "世界坐标三平面投影；权重不依赖 UV 或 tile 边界"
+            },
+            "seam_variation": 0
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明三平面权重/投影 UV 数学连续性；不证明 GPU 三平面采样实现或纹理尺度在成片中的观感"
+    },
+    {
+      "id": "T6-09",
+      "area": "TERR-06",
+      "target": "岩层、节理、裂隙教学表达",
+      "method": "rockStructureSummary(talus_apron) + rockStructureAt 不同高程",
+      "expected": "至少 2 个岩层索引；节理/裂隙密度可计算且随坡度变化；block_size_proxy 有效",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "summary": {
+            "ok": true,
+            "strata_layers": 4,
+            "joint_sets": 2,
+            "mean_fracture_density": 0.295,
+            "high_fracture_cells": 82
+          },
+          "low_sample": {
+            "strata_index": 0,
+            "strata_phase": 0.3571,
+            "strata_thickness_m": 14,
+            "joint_set": "J2_cross",
+            "joint_spacing_m": 18,
+            "fracture_density": 0.3575,
+            "block_size_proxy_m": 22.365,
+            "pbr_material": "rock",
+            "note": "教学岩层/节理/裂隙表达，不是地质调查或岩体力学模型"
+          },
+          "steep_sample": {
+            "strata_index": 4,
+            "strata_phase": 0.6429,
+            "strata_thickness_m": 14,
+            "joint_set": "J2_cross",
+            "joint_spacing_m": 18,
+            "fracture_density": 0.7187,
+            "block_size_proxy_m": 15.8634,
+            "pbr_material": "rock",
+            "note": "教学岩层/节理/裂隙表达，不是地质调查或岩体力学模型"
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明岩层/节理/裂隙教学参数表达；不代表真实地质产状、节理测量或岩体质量分级"
+    },
+    {
+      "id": "T6-10",
+      "area": "TERR-06",
+      "target": "非法材质模式/网格/材质名明确拒绝",
+      "method": "调用未知混合模式、非有限网格、未知材质",
+      "expected": "未知模式/材质抛错；含 null 网格 classifySurface 抛错",
+      "actual": {
+        "mode": "unknown material blend mode: magic",
+        "material": "unknown material: water",
+        "grid": "classifySurface: grid must contain finite elevations only"
+      },
+      "pass": true,
+      "cannot_prove": "只证明输入校验；不证明着色器运行时容错"
+    }
+  ]
+}

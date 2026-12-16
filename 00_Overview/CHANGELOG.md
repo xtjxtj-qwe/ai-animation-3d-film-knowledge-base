@@ -1187,3 +1187,27 @@
 
 
 
+
+---
+
+## 2026-12-17（Stage 27 · 峡谷、河流与地表材质基础 TERR-04～06 + TASK-A/B/C，开发完成 / 等待独立审核）
+- 变更类型：新增（新分支 `learning/terrain-foundation-02`，从 Stage 26 正式归档 HEAD `bb775ff7ad267064d7d2550829d5de1f02264aad` 创建；未修改 main；未修改/覆盖 Stage 23～26 归档成果；无 30 条领域条目状态升级）
+- 涉及条目/实验资产：`TerrainFoundation02`、TERR-04、TERR-05、TERR-06、TASK-A（真实 DEM 采样）、TASK-B（网格进阶）、TASK-C（跨模块组合）；不占 30 条计数
+- 知识来源：本轮程序化地形/水系/材质模块与测试；Open-Meteo Elevation API（Copernicus DEM GLO-90 / COP-DEM GLO-90）Mount Rainier 小区域采样；Stage 25/26 原通用模块只读复用
+- 变更内容：
+  - 新增 TERR-04/05/06 知识文档、课程导读、`TERR_0X/README.md`、`README.md`、`CONVENTIONS.md`、`TERRAIN_TOTAL_INDEX.md`、`GENERIC_MODULES_EXTENSION.md`、`GAPS/STAGE27_GAPS.md`。
+  - 新增核心模块 `canyon_cliff.js`、`water_system.js`、`surface_material.js`、`dem_adapter.js`、`mesh_advanced.js`、`src/generic/terrain27_cross_modules.js` 与参数源 `config/terrain_params.js`。
+  - 新增真实 DEM 采样 `data/real_dem_mount_rainier.json` / `.asc` 与抓取/适配管线；新增 Three.js 场景 `src/scenes/terrain27.html`、`terrain27_scene.js`、`dem_data.js`；Blender 资产 `assets/TERRAIN02_stage27_library.blend`（18/18 对象 ok、重开验证通过）与 `assets/stage27_assets.json`。
+  - 新增 9 套件自动化测试与机器可读报告 `validation/stage27_mesh_metrics.json`、`stage27_blender_report.json`、`browser_qa_report.json`、`terr03_perf_sync.json`、`terr0X_tests.json`、`dem_tests.json`、`mesh_advanced_tests.json`、`generic_regression.json`、`cross_module_tests.json`、`stage27_test_summary.json`；12 张截图 `renders/views/stage27_*.png`。
+  - 新增 `reports/STAGE27_REPORT.md`、`STAGE27_TEST_REPORT.md`、`TASK_A_REAL_DEM_REPORT.md`、`TASK_B_MESH_ADVANCED_REPORT.md`、`TASK_C_CROSS_MODULE_REPORT.md`、`evidence/EVIDENCE_INDEX.md`。
+  - 更新根 `README.md`、`00_Overview/INDEX.md` 第 47 节、本 CHANGELOG、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`、`GAPS.md`、`ALIASES.md`、`aliases.json`。
+- 验证方式：Node 测试 TERR-04 10/10、TERR-05 10/10、TERR-06 10/10、DEM 9/9、网格进阶 9/9、GEN-TER 回归 6/6、跨模块 6/6、浏览器 QA 11/11、文档 11/11 → 9/9 套件 82/82 PASS；Blender 4.5.10 LTS 18/18 对象 ok（28933 顶点/54976 三角形，winding_negative_total=0，10 材质含 Principled BSDF，重开验证 true）；TERR-03 §7 性能与 `validation/terr03_perf_sync.json` 一致（DOC-11）。
+- 状态与边界：**开发完成，等待独立审核**，未自行宣布归档；真实性等级保持 `GEOMETRY_VALIDATED`（真实 DEM 仅采样/可视化管线验证，不代表测绘/工程精度；河流/湖泊/海岸/材质为教学表达）；GAP-182～190 全部保持 OPEN，GAP-163/177/181 等历史 GAP 保持 OPEN；提交 SHA 与最终 HEAD 提交后回填，不预先猜测。
+
+---
+
+## Stage 27 地形里程碑（2026-12-17，开发完成 / 等待独立审核）
+
+| 日期 | 版本标记 | 内容 | 标记 |
+|---|---|---|---|
+| 2026-12-17 | V2.5 | **TERRAIN-FOUNDATION-02 Stage 27（TERR-04～06 + TASK-A/B/C）开发完成 / 等待独立审核**（`learning/terrain-foundation-02`，基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`，实验目录 `experiments/TerrainFoundation02/`）：三门课程知识文档/课程导读/核心模块/Blender/Three.js 验证；TASK-A 真实 DEM（Copernicus GLO-90 / Open-Meteo，17×17 Mount Rainier 采样，289v/512t）；TASK-B 网格进阶（法线失配 3→0、约束 TIN 64/64、红绿细分 3840→4160t、独立崖面接缝误差 0）；TASK-C 跨模块组合（3 模块/85 构件/2 关系、道路–地形间隙 0 m）；9 套件 82/82 PASS；Blender 18/18 ok；Three.js 11/11 + 12 截图；真实性 **GEOMETRY_VALIDATED**；GAP-182～190 全部 OPEN；`main` 未修改、Stage 23～26 未修改/覆盖；**未归档，等待独立审核，未启动 Stage 28**；提交 SHA/最终 HEAD 提交后回填（以 `reports/STAGE27_REPORT.md` 与 `git log` 为准） | Stage 27 TERRAIN-FOUNDATION-02 |

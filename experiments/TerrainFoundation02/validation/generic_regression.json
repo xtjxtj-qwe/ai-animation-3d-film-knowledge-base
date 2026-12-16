@@ -1,0 +1,171 @@
+{
+  "schema": "terrain-stage27-test-v1",
+  "test_suite": "GEN original modules regression & adapters",
+  "generated_at": "2026-12-16T19:08:43.513Z",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "ok": true,
+  "note": "Stage 27 original modules regression",
+  "branch": "learning/terrain-foundation-02",
+  "checks": [
+    {
+      "id": "GR-01",
+      "area": "GEN 回归",
+      "target": "Stage 25 原始模块与 Stage 26 GEN-TER-02 文件零修改",
+      "method": "对归档原始文件计算 SHA256 并与基线固定值比较",
+      "expected": "terrain.js b1e378d3…、road_generator.js 4efdc384…、water_river.js 89cf8295…、scene_composer.js 65f9a38f…、gen_terrain_02.js 91406eba… 完全一致",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "checked": 5,
+          "mismatches": [],
+          "actual": {
+            "terrain.js": "b1e378d3145a",
+            "road_generator.js": "4efdc38494ef",
+            "water_river.js": "89cf82952bc0",
+            "scene_composer.js": "65f9a38f1acd",
+            "gen_terrain_02.js": "91406eba2114"
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明这些文件哈希与归档基线一致；不代表整个 Stage 23～26 仓库无其他变化"
+    },
+    {
+      "id": "GR-02",
+      "area": "GEN 回归",
+      "target": "GEN-TER-01 原有 create/validate/heightAt/zRange 语义保持不变",
+      "method": "用分段剖面创建 terrain，验证有效/无效案例与查询",
+      "expected": "有效剖面 ok；null 高度 0m 查询正确；坡度/厚度非法被拒绝",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "validation": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "patches": 3,
+              "min_top_z_mm": 0,
+              "max_top_z_mm": 20000
+            }
+          },
+          "height_at_1500": 12000,
+          "z_range": {
+            "min": -5000,
+            "max": 20000
+          },
+          "invalid_ok": false
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明基本 API 回归；不证明完整 Stage 25 全量测试已重跑"
+    },
+    {
+      "id": "GR-03",
+      "area": "GEN 回归",
+      "target": "GEN-TER-02 栅格/剖面兼容适配器行为回归",
+      "method": "profileTerrainFromGridRow → validateTerrain → createGridFromProfile 回环；无效剖面与 null 行拒绝",
+      "expected": "有效行可回环为 17×9 栅格；null 行与非法剖面明确抛错",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "profile_patches": 9,
+          "roundtrip_size": [
+            9,
+            5
+          ],
+          "null_row_rejected": true,
+          "invalid_profile_rejected": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明适配器回归；不证明真实 DEM 精度或 Stage 26 其他功能"
+    },
+    {
+      "id": "GR-04",
+      "area": "GEN 回归",
+      "target": "GEN-ROAD-01 原有道路生成与校验语义不变",
+      "method": "createRoad/validateRoad 有效与奇数车道负例",
+      "expected": "2 车道有效道路 ok；奇数 lane_count 被拒绝",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "valid": {
+            "ok": true,
+            "errors": [],
+            "stats": {
+              "segments": 2,
+              "total_width_mm": 8500
+            }
+          },
+          "total_width_mm": 8500,
+          "odd_lane_rejected": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明原道路模块基础语义回归；不证明道路规范验算"
+    },
+    {
+      "id": "GR-05",
+      "area": "GEN 回归",
+      "target": "GEN-WAT-01 原有河流/水体生成与校验语义不变",
+      "method": "createRiver/validateRiver/riverClearance 有效与水位超岸负例",
+      "expected": "有效河流 ok；water_level 高于 bank_top 被拒绝",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "valid": {
+            "total_top_width_mm": 80000,
+            "water_width_mm": 53333.33333333333
+          },
+          "clearance": {
+            "clearance_mm": 8000,
+            "ok": true,
+            "note": "几何净空仅表示水面到梁底竖向距离，不代表通航/排洪净空验算"
+          },
+          "above_bank_rejected": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明原水体模块基础语义回归；不证明水文计算"
+    },
+    {
+      "id": "GR-06",
+      "area": "GEN 回归",
+      "target": "GEN-CMP-01 原有场景组合与 ID 冲突检查语义不变",
+      "method": "composeModule 正常组合 + 重复 ID 抛错 + finalize",
+      "expected": "重复 ID 抛错；正常组合 finalize ok 且统计 1 模块/1 构件",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "duplicate_id_rejected": true,
+          "finalize": {
+            "ok": true,
+            "errors": [],
+            "summary": {
+              "scene_id": "REG-CMP",
+              "modules": 1,
+              "components": 1,
+              "relations": 0,
+              "generic_modules": 1,
+              "bridge_modules": 0,
+              "module_index": [
+                {
+                  "module_id": "M1",
+                  "domain": "generic",
+                  "prefix": null,
+                  "components": 1,
+                  "relations": 0,
+                  "start_index": 0
+                }
+              ]
+            }
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明组合器基础语义回归；不证明 Stage 25 全量组合场景"
+    }
+  ]
+}

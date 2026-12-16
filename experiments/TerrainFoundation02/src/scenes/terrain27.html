@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Stage 27 · 峡谷、河流与地表材质基础（TERR-04～06 + DEM + 网格进阶）Three.js 展示</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1220; color: #dbe7f3; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; overflow: hidden; }
+  #app { position: relative; width: 100vw; height: 100vh; }
+  #scene-canvas { display: block; width: 100%; height: 100%; }
+  #panel { position: absolute; top: 12px; left: 12px; width: 360px; max-height: calc(100vh - 24px); overflow-y: auto; background: rgba(10, 18, 32, 0.88); border: 1px solid #2b4664; border-radius: 10px; padding: 10px 13px; box-sizing: border-box; font-size: 12px; line-height: 1.5; backdrop-filter: blur(6px); }
+  #panel h1 { font-size: 14px; margin: 0 0 4px; color: #8fd3ff; font-weight: 600; }
+  #panel .sub { color: #8fa9c4; margin-bottom: 6px; font-size: 11px; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 5px 0; flex-wrap: wrap; }
+  .row label { color: #a9c0d8; min-width: 62px; }
+  select, button { background: #14243a; color: #e6f0fa; border: 1px solid #365a80; border-radius: 5px; padding: 3px 6px; font-size: 12px; }
+  button { cursor: pointer; } button:hover { background: #1d3552; } button.active { background: #1f5c8f; border-color: #6bb9ff; }
+  .sect { margin-top: 7px; border-top: 1px solid #22384f; padding-top: 5px; }
+  .sect-title { color: #8fa9c4; margin-bottom: 2px; font-size: 11.5px; }
+  #info { margin-top: 7px; border-top: 1px solid #22384f; padding-top: 5px; color: #b8cde0; white-space: pre-wrap; word-break: break-all; font-size: 11.5px; }
+  #disclaimer { margin-top: 7px; color: #e7c46a; font-size: 11px; border-top: 1px solid #22384f; padding-top: 5px; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #9fc7ea; font-size: 16px; background: #0b1220; z-index: 5; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene-canvas"></canvas>
+  <div id="panel">
+    <h1>Stage 27 · 峡谷、河流与地表材质基础</h1>
+    <div class="sub">TERR-04 峡谷/悬崖 · TERR-05 河流/湖泊/海岸 · TERR-06 地表材质 · TASK-A 真实 DEM · TASK-B 网格进阶</div>
+    <div class="row"><label for="course-select">课程</label><select id="course-select">
+      <option value="TERR-04">TERR-04 峡谷与陡坡</option>
+      <option value="TERR-05">TERR-05 河流、湖泊与海岸</option>
+      <option value="TERR-06">TERR-06 岩石、土壤与材质</option>
+      <option value="DEM">TASK-A 真实 DEM 采样</option>
+      <option value="ADV">TASK-B 地形网格进阶</option>
+    </select></div>
+    <div class="row"><label for="feature-select">案例</label><select id="feature-select"></select></div>
+    <div class="sect">
+      <div class="sect-title">显示方式</div>
+      <div class="row" id="display-buttons">
+        <button data-display="elevation" class="active">高程设色</button>
+        <button data-display="slope">坡度强调</button>
+        <button data-display="wireframe">线框</button>
+        <button data-display="normals">法线</button>
+      </div>
+    </div>
+    <div class="row" style="margin-top:6px"><label>视图</label><button data-view="iso" class="active">轴测</button><button data-view="top">俯视</button><button data-view="front">南立面</button><button data-view="side">东立面</button></div>
+    <div id="info">初始化中…</div>
+    <div id="disclaimer">真实性等级：GEOMETRY_VALIDATED（TERR-04～06 为教学合成几何/材质参数，非地质/水文/工程分析；真实 DEM 仅验证采样与可视化管线，非测绘精度；河流/湖岸/海岸为教学形态表达，非真实水文或水力计算）。</div>
+  </div>
+  <div id="loading">加载 Stage 27 地形 Three.js 场景…</div>
+</div>
+<script src="../../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+<script src="../../../TerrainFoundation01/config/terrain_params.js"></script>
+<script src="../../../TerrainFoundation01/src/core/geo_reference.js"></script>
+<script src="../../../TerrainFoundation01/src/core/teaching_data.js"></script>
+<script src="../../../TerrainFoundation01/src/core/elevation_grid.js"></script>
+<script src="../../../TerrainFoundation01/src/core/terrain_analysis.js"></script>
+<script src="../../../TerrainFoundation01/src/core/terrain_mesh.js"></script>
+<script src="../../../TerrainFoundation01/src/core/landforms.js"></script>
+<script src="../../config/terrain_params.js"></script>
+<script src="../core/canyon_cliff.js"></script>
+<script src="../core/water_system.js"></script>
+<script src="../core/surface_material.js"></script>
+<script src="../core/dem_adapter.js"></script>
+<script src="../core/mesh_advanced.js"></script>
+<script src="./dem_data.js"></script>
+<script src="./terrain27_scene.js"></script>
+</body>
+</html>

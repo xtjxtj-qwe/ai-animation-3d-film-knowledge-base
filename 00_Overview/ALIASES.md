@@ -69,6 +69,17 @@
 | TERR-03 | 地形网格、规则网格、TIN、Delaunay、三角网、顶点、法线、网格拓扑、网格质量、LOD、地形分块、接缝、UV、Blender地形、Three.js地形 |
 | TerrainFoundation01 | 地形基础、Stage 26、地形阶段、TerrainFoundation01、地形领域总索引 |
 
+## 2.2 Stage 27 地形资源别名（新增）
+
+| 条目/资源 | 中文别名（口语/术语/问题表述） |
+|---|---|
+| TERR-04 | 峡谷、V形峡谷、U形峡谷、箱形峡谷、悬崖、陡坡、崖壁、崖顶、崖脚、崩积坡、碎石堆、峡谷横断面、峡谷纵断面、陡坡网格、地形高度场局限 |
+| TERR-05 | 河流、河谷、河道、河床、河岸、上游、下游、河网、汇流、湖泊、湖盆、岸线、水位、水库、海岸、沙滩、潮间带、岩石海岸、海岸悬崖、水面网格、水体材质、流向、水流 |
+| TERR-06 | 岩石、岩层、节理、裂隙、碎石、裸岩、裸土、草地、沙地、土壤、地表材质、PBR、Base Color、Roughness、Normal、Displacement、三平面投影、Triplanar、UV、材质混合、高程混合、坡度混合、朝向混合、高度坡度混合 |
+| TerrainFoundation02 | Stage 27、地形第二阶段、峡谷河流地表材质、TerrainFoundation02、terrain-foundation-02 |
+| TASK-A | 真实 DEM、公开 DEM、Copernicus DEM、GLO-90、Open-Meteo Elevation、DEM 接入、DEM 对照 |
+| TASK-B | 地形网格进阶、特征线约束 TIN、断裂线 TIN、陡峰法线连续性、面积加权法线、局部网格细分、红绿细分、悬崖垂直面 |
+| TASK-C | 地形与通用模块组合、GEN-TER 组合、GEN-ROAD 组合、GEN-WAT 组合、GEN-CMP 组合、跨模块集成 |
 ## 3. 歧义词处理
 
 | 用户输入 | 首选条目 | 加读条目 | 判定依据 |
