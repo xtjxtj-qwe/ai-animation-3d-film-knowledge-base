@@ -1,0 +1,49 @@
+PASS	U01	CS	FAIL	meta.truthfulness_level 越级改为 ENGINEERING_VALIDATED	truthfulness_ceiling
+PASS	U02	CS	FAIL	复制首个构件制造重复 ID	dup_id:CS-DECK-GIRDER-01
+PASS	U03	CS	FAIL	首个构件 bbox.max[0] 偏离 100mm	CS-DECK-GIRDER-01:box_size_bbox_mismatch
+PASS	U04	CS	FAIL	首个构件 group 改为非法 cable_system	group:CS-DECK-GIRDER-01;classifier:CS-DECK-GIRDER-01
+PASS	U05	CS	FAIL	zone.truthfulness_note 写入“承载力验算通过”	zone_overclaim
+PASS	U06	CS	FAIL	删除首个构件 connection_points 字段	CS-DECK-GIRDER-01.connection_points
+PASS	U07	CS	FAIL	新增非结构构件 barrier 支承桥面的 support 关系	support_from_nonstructural:REL-999:CS-BARRIER-LEFT-01
+PASS	U08	CS	FAIL	layout.units 改为 m	layout
+PASS	U09	CS	FAIL	从 decomposition_order 删除首个使用图层	layer_not_in_decomp:deck
+PASS	U10	CS	FAIL	meta.sceneId 改为非法 XX（与 sceneId 不一致）	meta_scene_id
+PASS	U11	CS	FAIL	删除桥面横梁全部关系使其成为孤立结构构件	orphan_structural:CS-DECK-CROSS-BEAM-01
+PASS	U12	CS	FAIL	zone.course 改为 BRDG-99	course
+PASS	CS01	CS	FAIL	移除全部 stay_cable 构件	stay_cables
+PASS	CS02	CS	FAIL	zone.tower_top_z_mm 增加 1000mm	tower_top,assembly_top,column_z:CS-TOWER-01-LEG-L,column_z:CS-TOWER-01-LEG-R,assembly_top,column_z:CS-TOWER-02-LEG-L,column_z:CS-TOWER-02-LEG-R
+PASS	CS03	CS	FAIL	移除一根 stay_cable 构件	count:47!=48,bucket:1|L|0=5
+PASS	CS04	CS	FAIL	首根 la 索起点 X 偏 300mm	start_point_mismatch:CS-CABLE-T01-L-P1-01
+PASS	CS05	CS	FAIL	全部 la 索 tower_anchor_fraction 强制为 0.5（扇形展开消失）	fan_spread:1|L|0,fan_monotonic:1|L|0,fan_spread:1|R|0,fan_monotonic:1|R|0,fan_spread:1|L|1,fan_monotonic:1|L|1,fan_spread:1|R|1,fan_monotonic:1|R|1
+PASS	CS06	CS	FAIL	zone.cable_plane_y_mm 偏 500mm	zone_plane_y
+PASS	CS07	CS	FAIL	首根索塔柱 bbox 横向侵入桥面宽度	tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-01,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-02,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-03,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-04,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-05,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-06,tower_anchor_not_touching_tower:CS-ANCH-T01-R-P1-01,tower_anchor_not_touching_tower:CS-ANCH-T01-R-P1-02
+PASS	CS08	CS	FAIL	删除首根塔柱→承台的 tower_foundation 支承关系	leg_support:CS-TOWER-01-LEG-L
+PASS	CS09	CS	FAIL	params.cables_per_side 改为非法值 1	params_invalid:cables_per_side 必须为 2~10 的整数,cable_index:CS-CABLE-T01-L-P1-02,cable_index:CS-CABLE-T01-L-P1-03,cable_index:CS-CABLE-T01-L-P1-04,cable_index:CS-CABLE-T01-L-P1-05,cable_index:CS-CABLE-T01-L-P1-06,cable_index:CS-CABLE-T01-R-P1-02,cable_index:CS-CABLE-T01-R-P1-03
+PASS	CS10	CS	FAIL	zone.total_stay_cables 虚增 5	zone_total_cables
+PASS	SB01	SB	FAIL	移除全部 cable_saddle 鞍座构件	saddle,saddle_count
+PASS	SB02	SB	FAIL	主跨第 3 段主缆起点 X 偏 500mm（分段断缝）	main_gap:SB-MAIN-CABLE-L-03
+PASS	SB03	SB	FAIL	zone.sag_mm 虚增 1000mm	sag_param,a_mismatch,low_z_meta,point_off_catenary:SB-MAIN-CABLE-L-01,point_off_catenary:SB-MAIN-CABLE-L-02,point_off_catenary:SB-MAIN-CABLE-L-03,point_off_catenary:SB-MAIN-CABLE-L-04,point_off_catenary:SB-MAIN-CABLE-L-05
+PASS	SB04	SB	FAIL	zone.hanger_spacing_mm 虚增 50mm	zone_spacing,attrs:SB-HANGER-L-01,spacing:SB-HANGER-L-02,attrs:SB-HANGER-L-02,spacing:SB-HANGER-L-03,attrs:SB-HANGER-L-03,spacing:SB-HANGER-L-04,attrs:SB-HANGER-L-04
+PASS	SB05	SB	FAIL	首根吊索上端 Z 偏 500mm（脱离主缆曲线）	top_off_cable:SB-HANGER-L-01
+PASS	SB06	SB	FAIL	删除鞍座→塔顶横梁 tower_beam 支承关系	rel_beam:SB-SADDLE-T01-L,rel_beam:SB-SADDLE-T01-R,rel_beam:SB-SADDLE-T02-L,rel_beam:SB-SADDLE-T02-R
+PASS	SB07	SB	FAIL	首个锚碇 anchor_point_mm Z 偏 100mm	anchor_point:SB-ANCHORAGE-LEFT-L,cable_endpoint_mismatch:SB-ANCHORAGE-LEFT-L
+PASS	SB08	SB	FAIL	首根吊索下端 X 移出加劲梁平面（下端悬空）	hanger_bottom_floating:SB-HANGER-L-01
+PASS	SB09	SB	FAIL	删除加劲梁→吊索全部 hanger 支承关系	girder_hanger_rels,support:SB-HANGER-L-01,support:SB-HANGER-L-02,support:SB-HANGER-L-03,support:SB-HANGER-L-04,support:SB-HANGER-L-05,support:SB-HANGER-L-06,support:SB-HANGER-L-07
+PASS	SB10	SB	FAIL	zone.span_layout 改为 single_span（与三跨矛盾）	span_layout
+PASS	SUB01	SUB	FAIL	移除全部 wing_wall 翼墙构件	missing_wing_wall,wing_wall_count
+PASS	SUB02	SUB	FAIL	删除首个桥台 台帽→台身 support 关系	abut_cap_body:LEFT
+PASS	SUB03	SUB	FAIL	首个支座整体上移 200mm（与梁底/台帽脱开）	top_gap:SUB-ABUT-LEFT-BEARING-L,seat_gap:SUB-ABUT-LEFT-BEARING-L
+PASS	SUB04	SUB	FAIL	首根桩水平偏位 500mm（超出承台/间距错误）	grid_shape:SUB-PIER-01,spacing_x:SUB-PIER-01,not_centered:SUB-PIER-01
+PASS	SUB05	SUB	FAIL	首根墩柱横向偏位 6000mm（超出盖梁/承台）	col_outside_cap_xy:SUB-PIER-01-COLUMN-01,col_outside_pilecap_xy:SUB-PIER-01-COLUMN-01
+PASS	SUB06	SUB	FAIL	首个引道 X 向偏移 500mm（与背墙脱开）	left_interface
+PASS	SUB07	SUB	FAIL	首个地层占位改为 structural（违反非结构边界）	ground_structural:SUB-PIER-01
+PASS	SUB08	SUB	FAIL	首个支座 attrs.decompose_offset_mm 破坏为非数组	explode_offset:SUB-ABUT-LEFT-BEARING-L
+PASS	LIB01	LIB	FAIL	移除全部 diaphragm 横隔板构件（目录缺项/索引失效）	missing_type:diaphragm,index_stale:diaphragm,index_missing_id:LIB-BEAM-DIAPHRAGM,component_count_stale
+PASS	LIB02	LIB	FAIL	A 形索塔斜柱端点 Y 拉平（丧失倾斜）	a_not_inclined:LIB-TOWER-CAT-A-TOWER
+PASS	LIB03	LIB	FAIL	首个构件 connection_points.start 移出包围盒 1e6mm	cp_start_outside:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER
+PASS	LIB04	LIB	FAIL	首个 oriented_segment 的 obb_basis.u 改为非单位 [1,1,1]	LIB-TOWER-CAT-A-TOWER-LEG-L:bbox_corner_mismatch,basis_nonunit,basis_not_orthogonal
+PASS	LIB05	LIB	FAIL	首个构件 attrs.library_ref 改为 other	library_ref:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER
+PASS	LIB06	LIB	FAIL	首个构件 attrs.decompose_offset_mm 改为 [1,2,3]（与图层拆解向量不一致）	offset_meta:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER,explode_center:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER
+PASS	LIB07	LIB	FAIL	meta.tolerance_mm 改为 5（破坏统一容差兼容）	datum_tolerance
+PASS	LIB08	LIB	FAIL	首个构件 system 改为 other（系统绑定冲突）	system:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER:other
+STAGE24_NEGATIVE_TESTS total=48 detected=48 pass=48 fail=0 ok=true

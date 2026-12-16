@@ -1,0 +1,346 @@
+{
+  "stage": 24,
+  "generated_at": "2026-12-16T13:44:14.326Z",
+  "total_files": 17,
+  "on_disk": 17,
+  "total_checks": 22,
+  "passed": 22,
+  "failed": 0,
+  "ok": true,
+  "expected_params_policy": "页脚字段与 assets/stage24_model_dump.json 中 model.params 独立比对；metadata 含完整 params 且与 dump 深等",
+  "checks": [
+    {
+      "name": "图纸目录存在且 SVG 文件数不少于 17",
+      "ok": true,
+      "detail": "onDisk=17"
+    },
+    {
+      "name": "全部期望图纸文件存在且无缺失",
+      "ok": true,
+      "detail": "missing="
+    },
+    {
+      "name": "图纸 CS/plan 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=168, hash=7dfc3804"
+    },
+    {
+      "name": "图纸 CS/elevation 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=168, hash=7dfc3804"
+    },
+    {
+      "name": "图纸 CS/section 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=168, hash=7dfc3804"
+    },
+    {
+      "name": "图纸 CS/decomposition 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=168, hash=7dfc3804"
+    },
+    {
+      "name": "图纸 CSH/plan 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=168, hash=a224820d"
+    },
+    {
+      "name": "图纸 CSH/elevation 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=168, hash=a224820d"
+    },
+    {
+      "name": "图纸 SB/plan 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=126, hash=d9fa9381"
+    },
+    {
+      "name": "图纸 SB/elevation 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=126, hash=d9fa9381"
+    },
+    {
+      "name": "图纸 SB/section 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=126, hash=d9fa9381"
+    },
+    {
+      "name": "图纸 SB/decomposition 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=126, hash=d9fa9381"
+    },
+    {
+      "name": "图纸 SUB/plan 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=36, hash=18eaed87"
+    },
+    {
+      "name": "图纸 SUB/elevation 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=36, hash=18eaed87"
+    },
+    {
+      "name": "图纸 SUB/section 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=36, hash=18eaed87"
+    },
+    {
+      "name": "图纸 SUB/decomposition 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=36, hash=18eaed87"
+    },
+    {
+      "name": "图纸 LIB/plan 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=39, hash=a796dad9"
+    },
+    {
+      "name": "图纸 LIB/elevation 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=39, hash=a796dad9"
+    },
+    {
+      "name": "图纸 LIB/section 参数/哈希/构件 ID/形状数一致",
+      "ok": true,
+      "detail": "shapes=39, hash=a796dad9"
+    },
+    {
+      "name": "同场景不同视图使用同一模型哈希",
+      "ok": true,
+      "detail": "{\"CS\":[\"7dfc3804\"],\"CSH\":[\"a224820d\"],\"SB\":[\"d9fa9381\"],\"SUB\":[\"18eaed87\"],\"LIB\":[\"a796dad9\"]}"
+    },
+    {
+      "name": "CS 与 CSH 对比场景哈希不同",
+      "ok": true,
+      "detail": "7dfc3804 vs a224820d"
+    },
+    {
+      "name": "全部图纸检查汇总",
+      "ok": true,
+      "detail": "checks=21 fail=0"
+    }
+  ],
+  "drawings": [
+    {
+      "file": "drawings/stage24/CS_plan.svg",
+      "scene": "CS",
+      "mode": "plan",
+      "variant": "standard",
+      "hash": "7dfc3804",
+      "components": 168,
+      "polygons": 168,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/CS_elevation.svg",
+      "scene": "CS",
+      "mode": "elevation",
+      "variant": "standard",
+      "hash": "7dfc3804",
+      "components": 168,
+      "polygons": 168,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/CS_section.svg",
+      "scene": "CS",
+      "mode": "section",
+      "variant": "standard",
+      "hash": "7dfc3804",
+      "components": 168,
+      "polygons": 168,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/CS_decomposition.svg",
+      "scene": "CS",
+      "mode": "decomposition",
+      "variant": "standard",
+      "hash": "7dfc3804",
+      "components": 168,
+      "polygons": 168,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/CSH_plan.svg",
+      "scene": "CSH",
+      "mode": "plan",
+      "variant": "standard",
+      "hash": "a224820d",
+      "components": 168,
+      "polygons": 168,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/CSH_elevation.svg",
+      "scene": "CSH",
+      "mode": "elevation",
+      "variant": "standard",
+      "hash": "a224820d",
+      "components": 168,
+      "polygons": 168,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/SB_plan.svg",
+      "scene": "SB",
+      "mode": "plan",
+      "variant": "standard",
+      "hash": "d9fa9381",
+      "components": 126,
+      "polygons": 126,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/SB_elevation.svg",
+      "scene": "SB",
+      "mode": "elevation",
+      "variant": "standard",
+      "hash": "d9fa9381",
+      "components": 126,
+      "polygons": 126,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/SB_section.svg",
+      "scene": "SB",
+      "mode": "section",
+      "variant": "standard",
+      "hash": "d9fa9381",
+      "components": 126,
+      "polygons": 126,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/SB_decomposition.svg",
+      "scene": "SB",
+      "mode": "decomposition",
+      "variant": "standard",
+      "hash": "d9fa9381",
+      "components": 126,
+      "polygons": 126,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/SUB_plan.svg",
+      "scene": "SUB",
+      "mode": "plan",
+      "variant": "standard",
+      "hash": "18eaed87",
+      "components": 36,
+      "polygons": 36,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/SUB_elevation.svg",
+      "scene": "SUB",
+      "mode": "elevation",
+      "variant": "standard",
+      "hash": "18eaed87",
+      "components": 36,
+      "polygons": 36,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/SUB_section.svg",
+      "scene": "SUB",
+      "mode": "section",
+      "variant": "standard",
+      "hash": "18eaed87",
+      "components": 36,
+      "polygons": 36,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/SUB_decomposition.svg",
+      "scene": "SUB",
+      "mode": "decomposition",
+      "variant": "standard",
+      "hash": "18eaed87",
+      "components": 36,
+      "polygons": 36,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/LIB_plan.svg",
+      "scene": "LIB",
+      "mode": "plan",
+      "variant": "standard",
+      "hash": "a796dad9",
+      "components": 39,
+      "polygons": 39,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/LIB_elevation.svg",
+      "scene": "LIB",
+      "mode": "elevation",
+      "variant": "standard",
+      "hash": "a796dad9",
+      "components": 39,
+      "polygons": 39,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    },
+    {
+      "file": "drawings/stage24/LIB_section.svg",
+      "scene": "LIB",
+      "mode": "section",
+      "variant": "standard",
+      "hash": "a796dad9",
+      "components": 39,
+      "polygons": 39,
+      "lines": 0,
+      "circles": 0,
+      "ok": true,
+      "errors": []
+    }
+  ]
+}

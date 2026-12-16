@@ -1,0 +1,708 @@
+{
+  "stage": 24,
+  "generated_at": "2026-12-16T13:39:30.953Z",
+  "description": "负向测试：逐项真实破坏模型单点，确认检查器返回 FAIL（不是只验证正常模型）；每项基于该场景 standard 基线模型克隆。",
+  "total": 48,
+  "detected": 48,
+  "passed": 48,
+  "failed": 0,
+  "ok": true,
+  "results": [
+    {
+      "target": "U01",
+      "scene": "CS",
+      "description": "meta.truthfulness_level 越级改为 ENGINEERING_VALIDATED",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "truthfulness_ceiling",
+      "all_failed_ids": [
+        "U01",
+        "U05"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U02",
+      "scene": "CS",
+      "description": "复制首个构件制造重复 ID",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "dup_id:CS-DECK-GIRDER-01",
+      "all_failed_ids": [
+        "U02"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U03",
+      "scene": "CS",
+      "description": "首个构件 bbox.max[0] 偏离 100mm",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "CS-DECK-GIRDER-01:box_size_bbox_mismatch",
+      "all_failed_ids": [
+        "U03",
+        "CS07",
+        "CS10",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U04",
+      "scene": "CS",
+      "description": "首个构件 group 改为非法 cable_system",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "group:CS-DECK-GIRDER-01;classifier:CS-DECK-GIRDER-01",
+      "all_failed_ids": [
+        "U03",
+        "U04",
+        "LIB04",
+        "LIB07",
+        "LIB08"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U05",
+      "scene": "CS",
+      "description": "zone.truthfulness_note 写入“承载力验算通过”",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "zone_overclaim",
+      "all_failed_ids": [
+        "U05"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U06",
+      "scene": "CS",
+      "description": "删除首个构件 connection_points 字段",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "CS-DECK-GIRDER-01.connection_points",
+      "all_failed_ids": [
+        "U03",
+        "U06",
+        "LIB03",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U07",
+      "scene": "CS",
+      "description": "新增非结构构件 barrier 支承桥面的 support 关系",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "support_from_nonstructural:REL-999:CS-BARRIER-LEFT-01",
+      "all_failed_ids": [
+        "U07",
+        "LIB07"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U08",
+      "scene": "CS",
+      "description": "layout.units 改为 m",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "layout",
+      "all_failed_ids": [
+        "U08"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U09",
+      "scene": "CS",
+      "description": "从 decomposition_order 删除首个使用图层",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "layer_not_in_decomp:deck",
+      "all_failed_ids": [
+        "U09"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U10",
+      "scene": "CS",
+      "description": "meta.sceneId 改为非法 XX（与 sceneId 不一致）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "meta_scene_id",
+      "all_failed_ids": [
+        "U10"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U11",
+      "scene": "CS",
+      "description": "删除桥面横梁全部关系使其成为孤立结构构件",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "orphan_structural:CS-DECK-CROSS-BEAM-01",
+      "all_failed_ids": [
+        "U11",
+        "CS08"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "U12",
+      "scene": "CS",
+      "description": "zone.course 改为 BRDG-99",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "course",
+      "all_failed_ids": [
+        "U12"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS01",
+      "scene": "CS",
+      "description": "移除全部 stay_cable 构件",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "stay_cables",
+      "all_failed_ids": [
+        "U02",
+        "U07",
+        "CS01",
+        "CS03",
+        "CS05",
+        "CS06",
+        "CS09",
+        "CS10",
+        "LIB07"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS02",
+      "scene": "CS",
+      "description": "zone.tower_top_z_mm 增加 1000mm",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "tower_top,assembly_top,column_z:CS-TOWER-01-LEG-L,column_z:CS-TOWER-01-LEG-R,assembly_top,column_z:CS-TOWER-02-LEG-L,column_z:CS-TOWER-02-LEG-R",
+      "all_failed_ids": [
+        "CS02"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS03",
+      "scene": "CS",
+      "description": "移除一根 stay_cable 构件",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "count:47!=48,bucket:1|L|0=5",
+      "all_failed_ids": [
+        "U02",
+        "U07",
+        "CS03",
+        "CS06",
+        "CS09",
+        "CS10",
+        "LIB07"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS04",
+      "scene": "CS",
+      "description": "首根 la 索起点 X 偏 300mm",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "start_point_mismatch:CS-CABLE-T01-L-P1-01",
+      "all_failed_ids": [
+        "U03",
+        "CS04",
+        "CS05",
+        "CS07",
+        "CS10",
+        "LIB03",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS05",
+      "scene": "CS",
+      "description": "全部 la 索 tower_anchor_fraction 强制为 0.5（扇形展开消失）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "fan_spread:1|L|0,fan_monotonic:1|L|0,fan_spread:1|R|0,fan_monotonic:1|R|0,fan_spread:1|L|1,fan_monotonic:1|L|1,fan_spread:1|R|1,fan_monotonic:1|R|1",
+      "all_failed_ids": [
+        "CS05"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS06",
+      "scene": "CS",
+      "description": "zone.cable_plane_y_mm 偏 500mm",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "zone_plane_y",
+      "all_failed_ids": [
+        "CS06"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS07",
+      "scene": "CS",
+      "description": "首根索塔柱 bbox 横向侵入桥面宽度",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-01,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-02,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-03,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-04,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-05,tower_anchor_not_touching_tower:CS-ANCH-T01-L-P1-06,tower_anchor_not_touching_tower:CS-ANCH-T01-R-P1-01,tower_anchor_not_touching_tower:CS-ANCH-T01-R-P1-02",
+      "all_failed_ids": [
+        "U03",
+        "CS07",
+        "LIB03",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS08",
+      "scene": "CS",
+      "description": "删除首根塔柱→承台的 tower_foundation 支承关系",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "leg_support:CS-TOWER-01-LEG-L",
+      "all_failed_ids": [
+        "CS08"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS09",
+      "scene": "CS",
+      "description": "params.cables_per_side 改为非法值 1",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "params_invalid:cables_per_side 必须为 2~10 的整数,cable_index:CS-CABLE-T01-L-P1-02,cable_index:CS-CABLE-T01-L-P1-03,cable_index:CS-CABLE-T01-L-P1-04,cable_index:CS-CABLE-T01-L-P1-05,cable_index:CS-CABLE-T01-L-P1-06,cable_index:CS-CABLE-T01-R-P1-02,cable_index:CS-CABLE-T01-R-P1-03",
+      "all_failed_ids": [
+        "CS03",
+        "CS09",
+        "CS10"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "CS10",
+      "scene": "CS",
+      "description": "zone.total_stay_cables 虚增 5",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "zone_total_cables",
+      "all_failed_ids": [
+        "CS10"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB01",
+      "scene": "SB",
+      "description": "移除全部 cable_saddle 鞍座构件",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "saddle,saddle_count",
+      "all_failed_ids": [
+        "U02",
+        "U07",
+        "SB01",
+        "SB02",
+        "SB06",
+        "SB10",
+        "LIB07"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB02",
+      "scene": "SB",
+      "description": "主跨第 3 段主缆起点 X 偏 500mm（分段断缝）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "main_gap:SB-MAIN-CABLE-L-03",
+      "all_failed_ids": [
+        "U03",
+        "SB02",
+        "SB03",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB03",
+      "scene": "SB",
+      "description": "zone.sag_mm 虚增 1000mm",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "sag_param,a_mismatch,low_z_meta,point_off_catenary:SB-MAIN-CABLE-L-01,point_off_catenary:SB-MAIN-CABLE-L-02,point_off_catenary:SB-MAIN-CABLE-L-03,point_off_catenary:SB-MAIN-CABLE-L-04,point_off_catenary:SB-MAIN-CABLE-L-05",
+      "all_failed_ids": [
+        "SB03"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB04",
+      "scene": "SB",
+      "description": "zone.hanger_spacing_mm 虚增 50mm",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "zone_spacing,attrs:SB-HANGER-L-01,spacing:SB-HANGER-L-02,attrs:SB-HANGER-L-02,spacing:SB-HANGER-L-03,attrs:SB-HANGER-L-03,spacing:SB-HANGER-L-04,attrs:SB-HANGER-L-04",
+      "all_failed_ids": [
+        "SB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB05",
+      "scene": "SB",
+      "description": "首根吊索上端 Z 偏 500mm（脱离主缆曲线）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "top_off_cable:SB-HANGER-L-01",
+      "all_failed_ids": [
+        "U03",
+        "SB05",
+        "LIB03",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB06",
+      "scene": "SB",
+      "description": "删除鞍座→塔顶横梁 tower_beam 支承关系",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "rel_beam:SB-SADDLE-T01-L,rel_beam:SB-SADDLE-T01-R,rel_beam:SB-SADDLE-T02-L,rel_beam:SB-SADDLE-T02-R",
+      "all_failed_ids": [
+        "SB06"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB07",
+      "scene": "SB",
+      "description": "首个锚碇 anchor_point_mm Z 偏 100mm",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "anchor_point:SB-ANCHORAGE-LEFT-L,cable_endpoint_mismatch:SB-ANCHORAGE-LEFT-L",
+      "all_failed_ids": [
+        "SB02",
+        "SB07"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB08",
+      "scene": "SB",
+      "description": "首根吊索下端 X 移出加劲梁平面（下端悬空）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "hanger_bottom_floating:SB-HANGER-L-01",
+      "all_failed_ids": [
+        "U03",
+        "SB04",
+        "SB05",
+        "SB08",
+        "LIB03",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB09",
+      "scene": "SB",
+      "description": "删除加劲梁→吊索全部 hanger 支承关系",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "girder_hanger_rels,support:SB-HANGER-L-01,support:SB-HANGER-L-02,support:SB-HANGER-L-03,support:SB-HANGER-L-04,support:SB-HANGER-L-05,support:SB-HANGER-L-06,support:SB-HANGER-L-07",
+      "all_failed_ids": [
+        "U11",
+        "SB05",
+        "SB09"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SB10",
+      "scene": "SB",
+      "description": "zone.span_layout 改为 single_span（与三跨矛盾）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "span_layout",
+      "all_failed_ids": [
+        "SB10"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SUB01",
+      "scene": "SUB",
+      "description": "移除全部 wing_wall 翼墙构件",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "missing_wing_wall,wing_wall_count",
+      "all_failed_ids": [
+        "U02",
+        "U07",
+        "SUB01",
+        "SUB06"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SUB02",
+      "scene": "SUB",
+      "description": "删除首个桥台 台帽→台身 support 关系",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "abut_cap_body:LEFT",
+      "all_failed_ids": [
+        "SUB02"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SUB03",
+      "scene": "SUB",
+      "description": "首个支座整体上移 200mm（与梁底/台帽脱开）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "top_gap:SUB-ABUT-LEFT-BEARING-L,seat_gap:SUB-ABUT-LEFT-BEARING-L",
+      "all_failed_ids": [
+        "SUB03"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SUB04",
+      "scene": "SUB",
+      "description": "首根桩水平偏位 500mm（超出承台/间距错误）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "grid_shape:SUB-PIER-01,spacing_x:SUB-PIER-01,not_centered:SUB-PIER-01",
+      "all_failed_ids": [
+        "SUB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SUB05",
+      "scene": "SUB",
+      "description": "首根墩柱横向偏位 6000mm（超出盖梁/承台）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "col_outside_cap_xy:SUB-PIER-01-COLUMN-01,col_outside_pilecap_xy:SUB-PIER-01-COLUMN-01",
+      "all_failed_ids": [
+        "SUB05"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SUB06",
+      "scene": "SUB",
+      "description": "首个引道 X 向偏移 500mm（与背墙脱开）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "left_interface",
+      "all_failed_ids": [
+        "SUB06"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SUB07",
+      "scene": "SUB",
+      "description": "首个地层占位改为 structural（违反非结构边界）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "ground_structural:SUB-PIER-01",
+      "all_failed_ids": [
+        "SUB07"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "SUB08",
+      "scene": "SUB",
+      "description": "首个支座 attrs.decompose_offset_mm 破坏为非数组",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "explode_offset:SUB-ABUT-LEFT-BEARING-L",
+      "all_failed_ids": [
+        "SUB08",
+        "LIB03",
+        "LIB06"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "LIB01",
+      "scene": "LIB",
+      "description": "移除全部 diaphragm 横隔板构件（目录缺项/索引失效）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "missing_type:diaphragm,index_stale:diaphragm,index_missing_id:LIB-BEAM-DIAPHRAGM,component_count_stale",
+      "all_failed_ids": [
+        "LIB01",
+        "LIB05"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "LIB02",
+      "scene": "LIB",
+      "description": "A 形索塔斜柱端点 Y 拉平（丧失倾斜）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "a_not_inclined:LIB-TOWER-CAT-A-TOWER",
+      "all_failed_ids": [
+        "U03",
+        "LIB02",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "LIB03",
+      "scene": "LIB",
+      "description": "首个构件 connection_points.start 移出包围盒 1e6mm",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "cp_start_outside:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER",
+      "all_failed_ids": [
+        "U03",
+        "LIB03",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "LIB04",
+      "scene": "LIB",
+      "description": "首个 oriented_segment 的 obb_basis.u 改为非单位 [1,1,1]",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "LIB-TOWER-CAT-A-TOWER-LEG-L:bbox_corner_mismatch,basis_nonunit,basis_not_orthogonal",
+      "all_failed_ids": [
+        "U03",
+        "LIB04"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "LIB05",
+      "scene": "LIB",
+      "description": "首个构件 attrs.library_ref 改为 other",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "library_ref:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER",
+      "all_failed_ids": [
+        "U03",
+        "LIB04",
+        "LIB05"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "LIB06",
+      "scene": "LIB",
+      "description": "首个构件 attrs.decompose_offset_mm 改为 [1,2,3]（与图层拆解向量不一致）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "offset_meta:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER,explode_center:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER",
+      "all_failed_ids": [
+        "LIB06"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "LIB07",
+      "scene": "LIB",
+      "description": "meta.tolerance_mm 改为 5（破坏统一容差兼容）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "datum_tolerance",
+      "all_failed_ids": [
+        "U01",
+        "LIB07"
+      ],
+      "detected": true,
+      "ok": true
+    },
+    {
+      "target": "LIB08",
+      "scene": "LIB",
+      "description": "首个构件 system 改为 other（系统绑定冲突）",
+      "baseline_status": "PASS",
+      "mutated_status": "FAIL",
+      "detail": "system:LIB-BEAM-SIMPLY-SUPPORTED-GIRDER:other",
+      "all_failed_ids": [
+        "LIB08"
+      ],
+      "detected": true,
+      "ok": true
+    }
+  ]
+}

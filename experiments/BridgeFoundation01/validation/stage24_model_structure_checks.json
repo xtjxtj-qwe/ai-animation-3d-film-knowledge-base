@@ -1,0 +1,4240 @@
+{
+  "stage": 24,
+  "generated_at": "2026-12-16T13:44:13.367Z",
+  "checker": "experiments/BridgeFoundation01/src/validation/stage24_checks.js",
+  "truthfulness_level": "STRUCTURE_VALIDATED",
+  "truthfulness_note": "仅验证几何、参数化、构件注册、端点/锚固、支承/连接空间关系与表达链一致性；未做索力、塔梁内力、主缆找形/受力、基础承载力、沉降、冲刷、支座力学、抗震/抗风/疲劳/稳定或规范符合性计算。",
+  "check_definitions": [
+    {
+      "id": "U01",
+      "title": "元数据协议、教学假设与真实性等级上限",
+      "scope": "all"
+    },
+    {
+      "id": "U02",
+      "title": "构件 ID 唯一性、命名与关系引用完整性",
+      "scope": "all"
+    },
+    {
+      "id": "U03",
+      "title": "构件几何与包围盒/角点一致性",
+      "scope": "all"
+    },
+    {
+      "id": "U04",
+      "title": "构件分类、结构/非结构标志、图层与显示属性",
+      "scope": "all"
+    },
+    {
+      "id": "U05",
+      "title": "真实性边界：未越级声称为力学或工程验证",
+      "scope": "all"
+    },
+    {
+      "id": "U06",
+      "title": "构件类型字典与统一接口字段完整性",
+      "scope": "all"
+    },
+    {
+      "id": "U07",
+      "title": "关系语义与非结构构件约束",
+      "scope": "all"
+    },
+    {
+      "id": "U08",
+      "title": "统一坐标、单位与基准面一致性",
+      "scope": "all"
+    },
+    {
+      "id": "U09",
+      "title": "图层/拆解元数据与模型层级覆盖",
+      "scope": "all"
+    },
+    {
+      "id": "U10",
+      "title": "模型身份、参数绑定与确定性哈希字段",
+      "scope": "all"
+    },
+    {
+      "id": "U11",
+      "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+      "scope": "all"
+    },
+    {
+      "id": "U12",
+      "title": "场景区元数据与期望类型一致性",
+      "scope": "all"
+    },
+    {
+      "id": "CS01",
+      "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "CS02",
+      "title": "索塔数量/位置/高度与参数一致",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "CS03",
+      "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "CS04",
+      "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "CS05",
+      "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "CS06",
+      "title": "单索面/双索面与索面位置配置一致",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "CS07",
+      "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "CS08",
+      "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "CS09",
+      "title": "参数边界、非法组合与锚固/拉索唯一性",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "CS10",
+      "title": "区域元数据与构件数量/几何/参数化状态同步",
+      "scope": "cable_stayed"
+    },
+    {
+      "id": "SB01",
+      "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+      "scope": "suspension"
+    },
+    {
+      "id": "SB02",
+      "title": "主缆主跨/边跨分段连续且端点衔接正确",
+      "scope": "suspension"
+    },
+    {
+      "id": "SB03",
+      "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+      "scope": "suspension"
+    },
+    {
+      "id": "SB04",
+      "title": "吊索数量、间距与参数配置一致",
+      "scope": "suspension"
+    },
+    {
+      "id": "SB05",
+      "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+      "scope": "suspension"
+    },
+    {
+      "id": "SB06",
+      "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+      "scope": "suspension"
+    },
+    {
+      "id": "SB07",
+      "title": "主缆与锚碇连接关系及锚固点正确",
+      "scope": "suspension"
+    },
+    {
+      "id": "SB08",
+      "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+      "scope": "suspension"
+    },
+    {
+      "id": "SB09",
+      "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+      "scope": "suspension"
+    },
+    {
+      "id": "SB10",
+      "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+      "scope": "suspension"
+    },
+    {
+      "id": "SUB01",
+      "title": "下部结构/支座/基础必需构件齐全",
+      "scope": "substructure_assembly"
+    },
+    {
+      "id": "SUB02",
+      "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+      "scope": "substructure_assembly"
+    },
+    {
+      "id": "SUB03",
+      "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+      "scope": "substructure_assembly"
+    },
+    {
+      "id": "SUB04",
+      "title": "群桩数量、间距、排列与锚固层参数化正确",
+      "scope": "substructure_assembly"
+    },
+    {
+      "id": "SUB05",
+      "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+      "scope": "substructure_assembly"
+    },
+    {
+      "id": "SUB06",
+      "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+      "scope": "substructure_assembly"
+    },
+    {
+      "id": "SUB07",
+      "title": "扩大基础、承台与地层占位关系及真实性边界",
+      "scope": "substructure_assembly"
+    },
+    {
+      "id": "SUB08",
+      "title": "分层拆解/隐藏/显示/恢复与确定性",
+      "scope": "substructure_assembly"
+    },
+    {
+      "id": "LIB01",
+      "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+      "scope": "component_library"
+    },
+    {
+      "id": "LIB02",
+      "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+      "scope": "component_library"
+    },
+    {
+      "id": "LIB03",
+      "title": "统一构件接口/参数/显示属性/连接端点完备性",
+      "scope": "all"
+    },
+    {
+      "id": "LIB04",
+      "title": "构件几何有效性、变换与端点长度/方向一致性",
+      "scope": "all"
+    },
+    {
+      "id": "LIB05",
+      "title": "构件库统一接口复用与语义类型注册一致性",
+      "scope": "all"
+    },
+    {
+      "id": "LIB06",
+      "title": "构件分组、隐藏、显示、拆解与恢复行为",
+      "scope": "all"
+    },
+    {
+      "id": "LIB07",
+      "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+      "scope": "all"
+    },
+    {
+      "id": "LIB08",
+      "title": "跨课程统一命名、系统绑定与接口冲突检查",
+      "scope": "all"
+    }
+  ],
+  "scenes": {
+    "CS": {
+      "standard": {
+        "sceneId": "CS",
+        "variant": "standard",
+        "hash": "7dfc3804",
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件 ID 唯一，262 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,anchor,cable,deck,foundation,tower 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=CS variant=standard hash=7dfc3804 hash_full=e5a12916"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有结构构件均参与至少一条连接/支承/锚固关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=CS-ZONE-MAIN kind=cable_stayed_bridge course=BRDG-05"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "towers=2, stay_cables=48, anchors=96, deck_cross_beams=2, tower_piles=8"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "tower_count=2, tower_x=[9000,27000]，塔顶 z=22000 mm 与参数一致"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拉索 48=2塔×2侧×6索×2索面"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "每条斜拉索起终点与塔上/梁端锚固块 anchor_point 完全一致，锚固关系存在"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "arrangement=fan，各塔/侧/索面布置形制满足几何判据"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "cable_planes=2，索面 y=-6700/6700 与配置一致"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拉索无悬空、不穿入桥面；塔上/梁端锚固块与塔柱/桥面接触有效"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "梁-索-锚-塔-横梁-承台-桩基关系完整，概念传力路径成立"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "参数校验通过，拉索槽位/锚固点无重复，锚固高度在有效范围"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone 统计、拉索明细与实际几何完全同步"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,deck,tower,cable,anchor,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 CS- 统一，10 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      },
+      "wide": {
+        "sceneId": "CS",
+        "variant": "wide",
+        "hash": "a7191fa4",
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件 ID 唯一，262 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,anchor,cable,deck,foundation,tower 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=CS variant=wide hash=a7191fa4 hash_full=5eb8ee02"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有结构构件均参与至少一条连接/支承/锚固关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=CS-ZONE-MAIN kind=cable_stayed_bridge course=BRDG-05"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "towers=2, stay_cables=48, anchors=96, deck_cross_beams=2, tower_piles=8"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "tower_count=2, tower_x=[9000,27000]，塔顶 z=22000 mm 与参数一致"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拉索 48=2塔×2侧×6索×2索面"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "每条斜拉索起终点与塔上/梁端锚固块 anchor_point 完全一致，锚固关系存在"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "arrangement=fan，各塔/侧/索面布置形制满足几何判据"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "cable_planes=2，索面 y=-8700/8700 与配置一致"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拉索无悬空、不穿入桥面；塔上/梁端锚固块与塔柱/桥面接触有效"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "梁-索-锚-塔-横梁-承台-桩基关系完整，概念传力路径成立"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "参数校验通过，拉索槽位/锚固点无重复，锚固高度在有效范围"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone 统计、拉索明细与实际几何完全同步"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,deck,tower,cable,anchor,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 CS- 统一，10 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      }
+    },
+    "CSH": {
+      "standard": {
+        "sceneId": "CSH",
+        "variant": "standard",
+        "hash": "a224820d",
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件 ID 唯一，262 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,anchor,cable,deck,foundation,tower 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=CSH variant=standard hash=a224820d hash_full=b5bc30f3"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有结构构件均参与至少一条连接/支承/锚固关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=CSH-ZONE-MAIN kind=cable_stayed_bridge course=BRDG-05"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "towers=2, stay_cables=48, anchors=96, deck_cross_beams=2, tower_piles=8"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "tower_count=2, tower_x=[9000,27000]，塔顶 z=22000 mm 与参数一致"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拉索 48=2塔×2侧×6索×2索面"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "每条斜拉索起终点与塔上/梁端锚固块 anchor_point 完全一致，锚固关系存在"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "arrangement=harp，各塔/侧/索面布置形制满足几何判据"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "cable_planes=2，索面 y=-6700/6700 与配置一致"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拉索无悬空、不穿入桥面；塔上/梁端锚固块与塔柱/桥面接触有效"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "梁-索-锚-塔-横梁-承台-桩基关系完整，概念传力路径成立"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "参数校验通过，拉索槽位/锚固点无重复，锚固高度在有效范围"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone 统计、拉索明细与实际几何完全同步"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,deck,tower,cable,anchor,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 CSH- 统一，10 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      },
+      "wide": {
+        "sceneId": "CSH",
+        "variant": "wide",
+        "hash": "096f3015",
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件 ID 唯一，262 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,anchor,cable,deck,foundation,tower 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=CSH variant=wide hash=096f3015 hash_full=65e79457"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有结构构件均参与至少一条连接/支承/锚固关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=CSH-ZONE-MAIN kind=cable_stayed_bridge course=BRDG-05"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "towers=2, stay_cables=48, anchors=96, deck_cross_beams=2, tower_piles=8"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "tower_count=2, tower_x=[9000,27000]，塔顶 z=22000 mm 与参数一致"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拉索 48=2塔×2侧×6索×2索面"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "每条斜拉索起终点与塔上/梁端锚固块 anchor_point 完全一致，锚固关系存在"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "arrangement=harp，各塔/侧/索面布置形制满足几何判据"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "cable_planes=2，索面 y=-8700/8700 与配置一致"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拉索无悬空、不穿入桥面；塔上/梁端锚固块与塔柱/桥面接触有效"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "梁-索-锚-塔-横梁-承台-桩基关系完整，概念传力路径成立"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "参数校验通过，拉索槽位/锚固点无重复，锚固高度在有效范围"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone 统计、拉索明细与实际几何完全同步"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "168 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,deck,tower,cable,anchor,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 CSH- 统一，10 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      }
+    },
+    "SB": {
+      "standard": {
+        "sceneId": "SB",
+        "variant": "standard",
+        "hash": "d9fa9381",
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "126 构件 ID 唯一，162 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "126 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,cable,deck,foundation,tower 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=SB variant=standard hash=d9fa9381 hash_full=0bc8d395"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有结构构件均参与至少一条连接/支承/锚固关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=SB-ZONE-MAIN kind=suspension_bridge course=BRDG-06"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "main_cable_segments=56, hangers=38, saddles=4, anchorages=4"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "主跨悬链线分段与两侧边跨分段端点逐段连续，鞍座/锚碇端点吻合"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "catenary a=45587.7 mm, sag=3600 mm, 主跨分段端点贴合悬链线且左右对称"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "吊索 38 根 = 19/索面×2，实际间距 1800.00 mm"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "38 根吊索上端贴合悬链线、下端贴合加劲梁顶面，关系完整"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "4 个鞍座坐落塔顶横梁、鞍座点与主缆端点一致"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "4 个锚碇与边跨主缆端点一一锚固，且与地层占位关系明确"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "吊索垂直无悬空，主缆在桥面范围内始终高于桥面，塔柱不穿入桥面"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "加劲梁-吊索-主缆-鞍座-塔柱-承台-桩基关系链完整"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "layout=three_span, 主跨=36000, 边跨=12000, 无斜拉索，悬吊体系明确"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "126 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "126 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,deck,tower,cable,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 SB- 统一，12 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      },
+      "wide": {
+        "sceneId": "SB",
+        "variant": "wide",
+        "hash": "1101ee0f",
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "126 构件 ID 唯一，162 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "126 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,cable,deck,foundation,tower 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=SB variant=wide hash=1101ee0f hash_full=cfc140f3"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有结构构件均参与至少一条连接/支承/锚固关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=SB-ZONE-MAIN kind=suspension_bridge course=BRDG-06"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "main_cable_segments=56, hangers=38, saddles=4, anchorages=4"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "主跨悬链线分段与两侧边跨分段端点逐段连续，鞍座/锚碇端点吻合"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "catenary a=45587.7 mm, sag=3600 mm, 主跨分段端点贴合悬链线且左右对称"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "吊索 38 根 = 19/索面×2，实际间距 1800.00 mm"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "38 根吊索上端贴合悬链线、下端贴合加劲梁顶面，关系完整"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "4 个鞍座坐落塔顶横梁、鞍座点与主缆端点一致"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "4 个锚碇与边跨主缆端点一一锚固，且与地层占位关系明确"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "吊索垂直无悬空，主缆在桥面范围内始终高于桥面，塔柱不穿入桥面"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "加劲梁-吊索-主缆-鞍座-塔柱-承台-桩基关系链完整"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "layout=three_span, 主跨=36000, 边跨=12000, 无斜拉索，悬吊体系明确"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "126 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "126 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,deck,tower,cable,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 SB- 统一，12 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      }
+    },
+    "SUB": {
+      "standard": {
+        "sceneId": "SUB",
+        "variant": "standard",
+        "hash": "18eaed87",
+        "total": 48,
+        "applicable": 26,
+        "passed": 26,
+        "failed": 0,
+        "not_applicable": 22,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "36 构件 ID 唯一，41 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "36 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,bearing,deck,foundation,substructure 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=SUB variant=standard hash=18eaed87 hash_full=7d9edbf5"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有结构构件均参与至少一条连接/支承/锚固关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=SUB-ZONE-MAIN kind=beam_bridge_substructure_assembly course=BRDG-07"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "girder=1, pier=2柱, piles=6, bearings=6（含2种类型）"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "桥面板→主梁→支座→盖梁/台帽→墩柱/台身→承台/扩大基础→桩基关系链完整"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "6 个支座上下接触精确，含固定 2/活动 4（仅概念标注）与橡胶/盆式两类教学模型"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "群桩 2×3=6 根/墩，间距 1900×1900 mm，网格规则且全部位于承台内"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "墩帽/盖梁/墩柱/承台/桩基与桥台/台帽/台身/扩大基础竖向和平面位置关系正确"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "桥台台身-背墙-引道-翼墙在 X/Y/Z 界面贴合，衔接关系与界面属性一致"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "扩大基础与承台+桩基础层级清晰，桩端与地层占位接触（非地基承载力模型）"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拆解偏移/隐藏/单件隐藏/恢复均确定且不修改原始模型"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "36 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "36 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,deck,bearing,substructure,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 SUB- 统一，16 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      },
+      "wide": {
+        "sceneId": "SUB",
+        "variant": "wide",
+        "hash": "3320c10e",
+        "total": 48,
+        "applicable": 26,
+        "passed": 26,
+        "failed": 0,
+        "not_applicable": 22,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "36 构件 ID 唯一，41 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "36 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,bearing,deck,foundation,substructure 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=SUB variant=wide hash=3320c10e hash_full=7c647eea"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有结构构件均参与至少一条连接/支承/锚固关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=SUB-ZONE-MAIN kind=beam_bridge_substructure_assembly course=BRDG-07"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "girder=1, pier=2柱, piles=6, bearings=6（含2种类型）"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "桥面板→主梁→支座→盖梁/台帽→墩柱/台身→承台/扩大基础→桩基关系链完整"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "6 个支座上下接触精确，含固定 2/活动 4（仅概念标注）与橡胶/盆式两类教学模型"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "群桩 2×3=6 根/墩，间距 1900×1900 mm，网格规则且全部位于承台内"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "墩帽/盖梁/墩柱/承台/桩基与桥台/台帽/台身/扩大基础竖向和平面位置关系正确"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "桥台台身-背墙-引道-翼墙在 X/Y/Z 界面贴合，衔接关系与界面属性一致"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "扩大基础与承台+桩基础层级清晰，桩端与地层占位接触（非地基承载力模型）"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "拆解偏移/隐藏/单件隐藏/恢复均确定且不修改原始模型"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非构件库目录场景"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "36 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "36 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,deck,bearing,substructure,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 SUB- 统一，16 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      }
+    },
+    "LIB": {
+      "standard": {
+        "sceneId": "LIB",
+        "variant": "standard",
+        "hash": "a796dad9",
+        "total": 48,
+        "applicable": 20,
+        "passed": 20,
+        "failed": 0,
+        "not_applicable": 28,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "39 构件 ID 唯一，12 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "39 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,anchor,bearing,cable,deck,foundation,substructure,tower 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=LIB variant=standard hash=a796dad9 hash_full=c78f20c3"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "构件库目录独立陈列件允许无连接；索塔装配与主缆曲线展示件均有连接关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=LIB-ZONE-CATALOG kind=component_library_catalog course=BRDG-08"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "覆盖类型 30 种；梁类7、索塔4形制、拉索5类、下部结构/支座12类全部注册"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "H（2柱2梁）、A（2斜柱1梁）、门形（2柱1梁）、塔柱+横梁（1柱2梁）四形制装配与连接齐全"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "39 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "39 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,bearing,deck,substructure,tower,cable,anchor,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 LIB- 统一，26 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      },
+      "wide": {
+        "sceneId": "LIB",
+        "variant": "wide",
+        "hash": "d99efe7b",
+        "total": 48,
+        "applicable": 20,
+        "passed": 20,
+        "failed": 0,
+        "not_applicable": 28,
+        "ok": true,
+        "results": [
+          {
+            "id": "U01",
+            "title": "元数据协议、教学假设与真实性等级上限",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "元数据协议完整，真实性等级封顶 STRUCTURE_VALIDATED"
+          },
+          {
+            "id": "U02",
+            "title": "构件 ID 唯一性、命名与关系引用完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "39 构件 ID 唯一，12 关系引用有效且无重复"
+          },
+          {
+            "id": "U03",
+            "title": "构件几何与包围盒/角点一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "39 构件几何尺寸、bbox、角点、连接端点与旋转有效"
+          },
+          {
+            "id": "U04",
+            "title": "构件分类、结构/非结构标志、图层与显示属性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "分类/四分法 group/结构标志/图层/显示属性全部一致"
+          },
+          {
+            "id": "U05",
+            "title": "真实性边界：未越级声称为力学或工程验证",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "未声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，边界声明完整"
+          },
+          {
+            "id": "U06",
+            "title": "构件类型字典与统一接口字段完整性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件类型均可识别，统一接口字段齐全"
+          },
+          {
+            "id": "U07",
+            "title": "关系语义与非结构构件约束",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "关系类型/接触/容差有效，非结构构件不参与结构支承"
+          },
+          {
+            "id": "U08",
+            "title": "统一坐标、单位与基准面一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "统一 mm 数据层、右手 +Z 向上、deck_level_mm=0，量级一致"
+          },
+          {
+            "id": "U09",
+            "title": "图层/拆解元数据与模型层级覆盖",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层 accessory,anchor,bearing,cable,deck,foundation,substructure,tower 元数据与拆解顺序完整"
+          },
+          {
+            "id": "U10",
+            "title": "模型身份、参数绑定与确定性哈希字段",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "scene=LIB variant=wide hash=d99efe7b hash_full=958c162d"
+          },
+          {
+            "id": "U11",
+            "title": "结构构件连接/关系覆盖（无孤立结构构件）",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "构件库目录独立陈列件允许无连接；索塔装配与主缆曲线展示件均有连接关系"
+          },
+          {
+            "id": "U12",
+            "title": "场景区元数据与期望类型一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "zone=LIB-ZONE-CATALOG kind=component_library_catalog course=BRDG-08"
+          },
+          {
+            "id": "CS01",
+            "title": "斜拉桥必需构件注册完整（主梁/索塔/拉索/锚固/横梁/基础）",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS02",
+            "title": "索塔数量/位置/高度与参数一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS03",
+            "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS04",
+            "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS05",
+            "title": "拉索布置形制（扇形/辐射形/竖琴形）几何正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS06",
+            "title": "单索面/双索面与索面位置配置一致",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS07",
+            "title": "拉索空间关系：无悬空、无穿入桥面、锚固接触正确",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS08",
+            "title": "斜拉桥支承/连接/锚固关系与概念传力路径完整",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS09",
+            "title": "参数边界、非法组合与锚固/拉索唯一性",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "CS10",
+            "title": "区域元数据与构件数量/几何/参数化状态同步",
+            "scope": "cable_stayed",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非斜拉桥场景"
+          },
+          {
+            "id": "SB01",
+            "title": "悬索桥必需构件注册完整（主缆/吊索/加劲梁/索塔/鞍座/锚碇）",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB02",
+            "title": "主缆主跨/边跨分段连续且端点衔接正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB03",
+            "title": "主缆悬链线教学近似形态、垂度与对称性正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB04",
+            "title": "吊索数量、间距与参数配置一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB05",
+            "title": "吊索端点连接：上端在主缆曲线上、下端在加劲梁顶面",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB06",
+            "title": "塔顶鞍座与主缆/塔顶横梁位置关系合理",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB07",
+            "title": "主缆与锚碇连接关系及锚固点正确",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB08",
+            "title": "悬索桥空间关系：无穿模、无断裂/悬空",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB09",
+            "title": "悬索桥吊索-主缆-鞍座-索塔-基础支承/连接体系完整",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SB10",
+            "title": "悬索桥与斜拉桥结构体系区分及跨径布局一致",
+            "scope": "suspension",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非悬索桥场景"
+          },
+          {
+            "id": "SUB01",
+            "title": "下部结构/支座/基础必需构件齐全",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB02",
+            "title": "梁体-支座-盖梁-墩身-承台-桩基/桥台关系层级正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB03",
+            "title": "支座与梁体/盖梁（台帽）接触位置及固定/活动概念标注",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB04",
+            "title": "群桩数量、间距、排列与锚固层参数化正确",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB05",
+            "title": "桥墩/桥台与基础几何位置及盖梁/台帽层级合理",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB06",
+            "title": "桥台与路基/引道衔接关系清楚（背墙/翼墙/引道）",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB07",
+            "title": "扩大基础、承台与地层占位关系及真实性边界",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "SUB08",
+            "title": "分层拆解/隐藏/显示/恢复与确定性",
+            "scope": "substructure_assembly",
+            "status": "NOT_APPLICABLE",
+            "applicable": false,
+            "detail": "非梁桥下部结构装配场景"
+          },
+          {
+            "id": "LIB01",
+            "title": "构件库必需类型覆盖（梁/索塔/拉索/下部结构补充）",
+            "scope": "component_library",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "覆盖类型 30 种；梁类7、索塔4形制、拉索5类、下部结构/支座12类全部注册"
+          },
+          {
+            "id": "LIB02",
+            "title": "H/A/门形/塔柱+横梁索塔形制装配表达与连接正确",
+            "scope": "component_library",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "H（2柱2梁）、A（2斜柱1梁）、门形（2柱1梁）、塔柱+横梁（1柱2梁）四形制装配与连接齐全"
+          },
+          {
+            "id": "LIB03",
+            "title": "统一构件接口/参数/显示属性/连接端点完备性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "39 构件接口、参数、材质显示与连接端点（位于包围盒内）完整"
+          },
+          {
+            "id": "LIB04",
+            "title": "构件几何有效性、变换与端点长度/方向一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "39 构件几何有效，变换/端点/长度/方向自洽"
+          },
+          {
+            "id": "LIB05",
+            "title": "构件库统一接口复用与语义类型注册一致性",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "所有构件经统一语义接口注册（library_ref/分类/装配部件/目录索引一致）"
+          },
+          {
+            "id": "LIB06",
+            "title": "构件分组、隐藏、显示、拆解与恢复行为",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "图层分组 accessory,bearing,deck,substructure,tower,cable,anchor,foundation 隐藏/恢复与拆解/还原行为确定一致"
+          },
+          {
+            "id": "LIB07",
+            "title": "与 Stage 23 坐标/单位/分类/支承规则兼容",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "坐标/单位/容差/基准面/四分法 group/非结构支承规则与 Stage 23 兼容"
+          },
+          {
+            "id": "LIB08",
+            "title": "跨课程统一命名、系统绑定与接口冲突检查",
+            "scope": "all",
+            "status": "PASS",
+            "applicable": true,
+            "detail": "命名前缀 LIB- 统一，26 类语义构件系统绑定/分类无冲突"
+          }
+        ]
+      }
+    }
+  },
+  "totals": {
+    "runs": 10,
+    "total": 480,
+    "applicable": 260,
+    "passed": 260,
+    "failed": 0,
+    "not_applicable": 220
+  },
+  "allOk": true
+}

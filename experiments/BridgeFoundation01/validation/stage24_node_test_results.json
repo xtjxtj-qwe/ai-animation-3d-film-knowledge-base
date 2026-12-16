@@ -1,0 +1,422 @@
+{
+  "stage": 24,
+  "generated_at": "2026-12-16T13:38:21.528Z",
+  "total": 58,
+  "passed": 58,
+  "failed": 0,
+  "ok": true,
+  "tests": [
+    {
+      "id": "A01",
+      "group": "component_library",
+      "name": "box 语义构件创建与校验",
+      "ok": true,
+      "detail": "{\"errors\":[],\"group\":\"superstructure\",\"cls\":\"beam\"}"
+    },
+    {
+      "id": "A02",
+      "group": "component_library",
+      "name": "segment 斜向构件基向量正交归一与端点保留",
+      "ok": true,
+      "detail": "{\"len\":[5099.019514,1.0000000000798615,0.9999999999467538,1.0000000003350737],\"orth\":[0,4.240575668390534e-10,3.162277939505742e-10]}"
+    },
+    {
+      "id": "A03",
+      "group": "component_library",
+      "name": "非法 box 输入被拒绝",
+      "ok": true,
+      "detail": "rejected=6 created=0"
+    },
+    {
+      "id": "A04",
+      "group": "component_library",
+      "name": "非法 segment 输入被拒绝",
+      "ok": true,
+      "detail": "rejected=5"
+    },
+    {
+      "id": "A05",
+      "group": "component_library",
+      "name": "buildTowerAssembly 四种索塔形制生成语义构件",
+      "ok": true,
+      "detail": "{\"h\":4,\"a\":3,\"portal\":3,\"column_beam\":3}"
+    },
+    {
+      "id": "A06",
+      "group": "component_library",
+      "name": "构件分类/材质/颜色语义元数据",
+      "ok": true,
+      "detail": "deck_slab:beam/superstructure/deck; stay_cable:cable/superstructure/cable; main_cable_segment:cable/superstructure/cable; hanger:cable/superstructure/cable; h_tower:tower/superstructure/tower; pier_column:substructure/substructure/substructure; pile:substructure/substructure/foundation; bearing_elastomeric:bearing/bearing/bearing; ground_stratum:accessory/accessory/accessory"
+    },
+    {
+      "id": "A07",
+      "group": "component_library",
+      "name": "关系 API 校验关系类型/接触类型/自引用并自动编号",
+      "ok": true,
+      "detail": "relId=REL-001 rejected=true"
+    },
+    {
+      "id": "A08",
+      "group": "component_library",
+      "name": "角点/包围盒与 validateComponent 破坏检测",
+      "ok": true,
+      "detail": "boxMatch=true segMatch=true detected=true"
+    },
+    {
+      "id": "A09",
+      "group": "component_library",
+      "name": "构件确定性哈希与参数敏感性",
+      "ok": true,
+      "detail": "0d9674b6 0d9674b6 58fc513c"
+    },
+    {
+      "id": "A10",
+      "group": "component_library",
+      "name": "非结构构件 category/structural/opacity 语义一致",
+      "ok": true,
+      "detail": "{\"go\":0.5,\"bo\":0.5}"
+    },
+    {
+      "id": "B01",
+      "group": "model_registry",
+      "name": "五个场景与 standard/wide 构建成功",
+      "ok": true,
+      "detail": "{\"CS\":{\"sc\":168,\"wc\":168,\"sh\":\"7dfc3804\",\"wh\":\"a7191fa4\"},\"CSH\":{\"sc\":168,\"wc\":168,\"sh\":\"a224820d\",\"wh\":\"096f3015\"},\"SB\":{\"sc\":126,\"wc\":126,\"sh\":\"d9fa9381\",\"wh\":\"1101ee0f\"},\"SUB\":{\"sc\":36,\"wc\":36,\"sh\":\"18eaed87\",\"wh\":\"3320c10e\"},\"LIB\":{\"sc\":39,\"wc\":39,\"sh\":\"a796dad9\",\"wh\":\"d99efe7b\"}}"
+    },
+    {
+      "id": "B02",
+      "group": "model_registry",
+      "name": "重复构建确定性：hash/构件/关系/装配完全一致",
+      "ok": true,
+      "detail": "{\"CS\":{\"same\":true,\"hash\":\"7dfc3804\",\"len\":8},\"CSH\":{\"same\":true,\"hash\":\"a224820d\",\"len\":8},\"SB\":{\"same\":true,\"hash\":\"d9fa9381\",\"len\":8},\"SUB\":{\"same\":true,\"hash\":\"18eaed87\",\"len\":8},\"LIB\":{\"same\":true,\"hash\":\"a796dad9\",\"len\":8}}"
+    },
+    {
+      "id": "B03",
+      "group": "model_registry",
+      "name": "standard/wide 哈希全部不同",
+      "ok": true,
+      "detail": {
+        "CS": "7dfc3804!=a7191fa4",
+        "CSH": "a224820d!=096f3015",
+        "SB": "d9fa9381!=1101ee0f",
+        "SUB": "18eaed87!=3320c10e",
+        "LIB": "a796dad9!=d99efe7b"
+      }
+    },
+    {
+      "id": "B04",
+      "group": "model_registry",
+      "name": "未知场景/变体/非法 overrides 抛错",
+      "ok": true,
+      "detail": "未知 Stage 24 场景: NOPE | 未知 variant: nope | Stage 24 场景 CS 参数无效: cable_planes 必须为 1 或 2 | Stage 24 场景 SB 参数无效: hanger_spacing_mm 必须在 500~12000 之间 | Stage 24 场景 SUB 参数无效: pile_grid_x 必须为 1~6 的整数 | Stage 24 场景 LIB 参数无效: catalog_origin_mm 必须为 3 维坐标"
+    },
+    {
+      "id": "B05",
+      "group": "model_registry",
+      "name": "validateParams 默认通过、非法 overrides 返回 errors",
+      "ok": true,
+      "detail": "[{\"id\":\"CS\",\"ok\":true,\"errors\":[\"cables_per_side 必须为 2~10 的整数\"]},{\"id\":\"CS\",\"ok\":true,\"errors\":[\"cable_arrangement 必须为 fan/radial/harp\"]},{\"id\":\"SB\",\"ok\":true,\"errors\":[\"sag_ratio 必须为 0.03~0.25 教学范围\",\"sag_mm 必须介于 max(500, 0.02*main_span) 与 0.35*main_span 之间\"]},{\"id\":\"SUB\",\"ok\":true,\"errors\":[\"spans_mm 必须为 2~3 跨的数组（至少 1 个中间桥墩）\"]},{\"id\":\"LIB\",\"ok\":true,\"errors\":[\"catalog_row_spacing_mm 必须 >= 4000\"]}]"
+    },
+    {
+      "id": "B06",
+      "group": "model_registry",
+      "name": "overrides 不污染默认配置/默认哈希稳定",
+      "ok": true,
+      "detail": "7dfc3804/7dfc3804"
+    },
+    {
+      "id": "B07",
+      "group": "model_registry",
+      "name": "五场景统一 schema/单位/坐标系/容差/桥面基准",
+      "ok": true,
+      "detail": "{\"schema\":\"bridge-foundation-stage24-v1\",\"sv\":1,\"units\":\"mm\",\"tol\":0.5,\"deck\":0,\"coord\":\"right-handed-z-up\",\"axes\":[\"X\",\"Y\",\"Z\"]}"
+    },
+    {
+      "id": "B08",
+      "group": "model_registry",
+      "name": "五场景真实性等级均为 STRUCTURE_VALIDATED 且包含限制说明",
+      "ok": true,
+      "detail": "STRUCTURE_VALIDATED,STRUCTURE_VALIDATED,STRUCTURE_VALIDATED,STRUCTURE_VALIDATED,STRUCTURE_VALIDATED"
+    },
+    {
+      "id": "B09",
+      "group": "model_registry",
+      "name": "构件 ID 唯一、关系 ID 唯一且引用存在、类型已知、校验全通过",
+      "ok": true,
+      "detail": "{\"CS\":{\"comps\":168,\"rels\":262,\"dupIds\":0,\"badComp\":0,\"badRel\":0,\"unknown\":0},\"CSH\":{\"comps\":168,\"rels\":262,\"dupIds\":0,\"badComp\":0,\"badRel\":0,\"unknown\":0},\"SB\":{\"comps\":126,\"rels\":162,\"dupIds\":0,\"badComp\":0,\"badRel\":0,\"unknown\":0},\"SUB\":{\"comps\":36,\"rels\":41,\"dupIds\":0,\"badComp\":0,\"badRel\":0,\"unknown\":0},\"LIB\":{\"comps\":39,\"rels\":12,\"dupIds\":0,\"badComp\":0,\"badRel\":0,\"unknown\":0}}"
+    },
+    {
+      "id": "B10",
+      "group": "model_registry",
+      "name": "固定默认构件/关系计数快照",
+      "ok": true,
+      "detail": "{\"CS\":[168,262,2],\"CSH\":[168,262,2],\"SB\":[126,162,2],\"SUB\":[36,41,0],\"LIB\":[39,12,4]}"
+    },
+    {
+      "id": "C01",
+      "group": "parameter_sensitivity",
+      "name": "CS 每侧索数增加：拉索与锚固块同步增加、哈希变化",
+      "ok": true,
+      "detail": "stay 40->48, anchor 80->96"
+    },
+    {
+      "id": "C02",
+      "group": "parameter_sensitivity",
+      "name": "CS 塔高变化：索塔顶部 Z 与总高同步变化",
+      "ok": true,
+      "detail": "20000 -> 26000"
+    },
+    {
+      "id": "C03",
+      "group": "parameter_sensitivity",
+      "name": "CS 塔距变化：塔柱 X 位置移动且空间有效",
+      "ok": true,
+      "detail": "15000 -> 22000"
+    },
+    {
+      "id": "C04",
+      "group": "parameter_sensitivity",
+      "name": "CS 拉索布置方式 fan/harp/radial 与塔形 portal 改变模型",
+      "ok": true,
+      "detail": "hashes=7dfc3804,c103461e,c88c756e,aaf1cca7 harpSlopes=1 fanSlopes=6"
+    },
+    {
+      "id": "C05",
+      "group": "parameter_sensitivity",
+      "name": "CS 单索面/三塔/主梁长度参数化能力",
+      "ok": true,
+      "detail": "{\"pylonSingle\":0,\"towerX\":[12000,30000,48000],\"deck\":[36000,50000]}"
+    },
+    {
+      "id": "C06",
+      "group": "parameter_sensitivity",
+      "name": "SB 主跨/边跨/单跨参数影响桥面与主缆范围",
+      "ok": true,
+      "detail": "{\"xspan\":[63033.728784000006,75033.728784,39059.663726],\"girder\":[60000,36000]}"
+    },
+    {
+      "id": "C07",
+      "group": "parameter_sensitivity",
+      "name": "SB 主缆垂度增大：最低点 Z 降低、鞍座高度不变",
+      "ok": true,
+      "detail": "{\"low\":[23420,21620],\"saddle\":[26300,26300]}"
+    },
+    {
+      "id": "C08",
+      "group": "parameter_sensitivity",
+      "name": "SB 吊索数量/间距/索面数参数化",
+      "ok": true,
+      "detail": "{\"hc\":[38,24,19],\"diffs\":[2400]}"
+    },
+    {
+      "id": "C09",
+      "group": "parameter_sensitivity",
+      "name": "SUB 群桩网格/间距与墩柱数量参数化",
+      "ok": true,
+      "detail": "{\"piles\":[6,9,6],\"cols\":[2,1],\"dx\":[2000]}"
+    },
+    {
+      "id": "C10",
+      "group": "parameter_sensitivity",
+      "name": "SUB 跨数增加生成新桥墩与承台，支座尺寸变化生效",
+      "ok": true,
+      "detail": "{\"piers\":[1,2],\"bearingY\":[620,700]}"
+    },
+    {
+      "id": "C11",
+      "group": "parameter_sensitivity",
+      "name": "LIB 目录原点/行距参数生效",
+      "ok": true,
+      "detail": "{\"dx\":1000,\"dz\":500,\"counts\":[39,39]}"
+    },
+    {
+      "id": "C12",
+      "group": "parameter_sensitivity",
+      "name": "CS 塔距过近/梁长过短等边界参数被拒绝",
+      "ok": true,
+      "detail": "Stage 24 场景 CS 参数无效: 索塔位置距梁端不足 2500 mm 或塔距与梁长不匹配; tower_distance_mm 与 deck_length_mm 不匹配; 塔 x=0 左侧梁端锚固空间不足（索数/塔距/梁长组合过密）; 塔 x=36000 右侧梁端锚固空间不足（索数/塔距/梁长组合过密） | Stage 24 场景 CS 参数无效: deck_length_mm 超出教学范围 [12000, 160000]: 9000; 索塔位置距梁端不足 2500 mm 或塔距与梁长不匹配; tower_distance_mm 与 deck_length_mm 不匹配; 塔 x=-4500 左侧梁端锚固空间不足（索数/塔距/梁长组合过密）; 塔 x=13500 右侧梁端锚固空间不足（索数/塔距/梁长组合过密） | Stage 24 场景 CS 参数无效: 索塔位置距梁端不足 2500 mm 或塔距与梁长不匹配; 三塔布置要求塔距为相邻塔间距且 deck_length_mm/2 + tower_distance_mm 不超过梁端保护范围; 塔 x=0 左侧梁端锚固空间不足（索数/塔距/梁长组合过密）; 塔 x=36000 右侧梁端锚固空间不足（索数/塔距/梁长组合过密） | Stage 24 场景 SB 参数无效: side_span_mm 超出教学范围 [0, 60000]: -100 | Stage 24 场景 SUB 参数无效: pile_spacing_x_mm 超出教学范围 [900, 6000]: 500; 群桩间距必须大于桩径 + 300 mm"
+    },
+    {
+      "id": "D01",
+      "group": "query_hierarchy",
+      "name": "类型/组/层级/分类/类别查询",
+      "ok": true,
+      "detail": "{\"q1\":155,\"q2\":48,\"q3\":48,\"q4\":3,\"q5\":48,\"total\":168}"
+    },
+    {
+      "id": "D02",
+      "group": "query_hierarchy",
+      "name": "关系查询 connected_to / relation_type / has_relation_type",
+      "ok": true,
+      "detail": "{\"rels\":15,\"connected\":15,\"qConn\":15,\"qSupport\":1,\"expectedSupport\":1,\"anyTower\":111}"
+    },
+    {
+      "id": "D03",
+      "group": "query_hierarchy",
+      "name": "塔/索 ID 与属性过滤",
+      "ok": true,
+      "detail": "{\"towerId\":\"CS-TOWER-01\",\"csTowerCount\":58,\"connectedIds\":[\"CS-DECK-GIRDER-01\",\"CS-ANCH-T01-L-P1-01\",\"CS-DECK-ANCH-T01-L-P1-01\"],\"sbHanger\":38}"
+    },
+    {
+      "id": "D04",
+      "group": "query_hierarchy",
+      "name": "hierarchy 汇总与 decomposition_order 一致",
+      "ok": true,
+      "detail": "{\"CS\":{\"layers\":[\"accessory\",\"deck\",\"tower\",\"cable\",\"anchor\",\"foundation\"],\"sums\":[168,168,168],\"total\":168,\"orderOk\":true},\"CSH\":{\"layers\":[\"accessory\",\"deck\",\"tower\",\"cable\",\"anchor\",\"foundation\"],\"sums\":[168,168,168],\"total\":168,\"orderOk\":true},\"SB\":{\"layers\":[\"accessory\",\"deck\",\"tower\",\"cable\",\"foundation\"],\"sums\":[126,126,126],\"total\":126,\"orderOk\":true},\"SUB\":{\"layers\":[\"accessory\",\"deck\",\"bearing\",\"substructure\",\"foundation\"],\"sums\":[36,36,36],\"total\":36,\"orderOk\":true},\"LIB\":{\"layers\":[\"accessory\",\"bearing\",\"deck\",\"substructure\",\"tower\",\"cable\",\"anchor\",\"foundation\"],\"sums\":[39,39,39],\"total\":39,\"orderOk\":true}}"
+    },
+    {
+      "id": "D05",
+      "group": "query_hierarchy",
+      "name": "getComponent / relationsFor / 未知过滤",
+      "ok": true,
+      "detail": "{\"rels\":38,\"sup\":38}"
+    },
+    {
+      "id": "D06",
+      "group": "query_hierarchy",
+      "name": "applyVisibility 图层/分组/单件隐藏且不修改原模型",
+      "ok": true,
+      "detail": "{\"beforeLoaded\":168,\"cableCount\":48,\"vis1\":120,\"vis2\":167,\"vis3\":168,\"unchanged\":true}"
+    },
+    {
+      "id": "D07",
+      "group": "query_hierarchy",
+      "name": "applyExplode 分层拆解向量、可逆且不修改原模型",
+      "ok": true,
+      "detail": "{\"deckDz\":4800,\"foundDz\":-6800,\"maxDiff\":0}"
+    },
+    {
+      "id": "D08",
+      "group": "query_hierarchy",
+      "name": "applyExplode 非法 factor 抛错且零因子等于原模型",
+      "ok": true,
+      "detail": "explode factor 必须为有限数值 | explode factor 必须为有限数值"
+    },
+    {
+      "id": "D09",
+      "group": "query_hierarchy",
+      "name": "可见性/拆解不改变构件 ID、关系与计数",
+      "ok": true,
+      "detail": "count=126"
+    },
+    {
+      "id": "D10",
+      "group": "query_hierarchy",
+      "name": "五场景通用查询/层级/拆解恢复可用",
+      "ok": true,
+      "detail": "{\"CS\":{\"back\":true,\"hv\":true,\"q\":true,\"layers\":6},\"CSH\":{\"back\":true,\"hv\":true,\"q\":true,\"layers\":6},\"SB\":{\"back\":true,\"hv\":true,\"q\":true,\"layers\":5},\"SUB\":{\"back\":true,\"hv\":true,\"q\":true,\"layers\":5},\"LIB\":{\"back\":true,\"hv\":true,\"q\":true,\"layers\":8}}"
+    },
+    {
+      "id": "E01",
+      "group": "cross_course",
+      "name": "五场景构件接口字段集合一致",
+      "ok": true,
+      "detail": "{\"baseKeys\":[\"attrs\",\"bbox\",\"category\",\"center\",\"connection_points\",\"display\",\"geometry_kind\",\"group\",\"id\",\"layer\",\"rotation_rad\",\"size\",\"subgroup\",\"system\",\"type\",\"z_range\",\"zone\"],\"rows\":{\"CS\":{\"boxVariants\":1,\"segVariants\":1,\"segs\":48},\"CSH\":{\"boxVariants\":1,\"segVariants\":1,\"segs\":48},\"SB\":{\"boxVariants\":1,\"segVariants\":1,\"segs\":94},\"SUB\":{\"boxVariants\":1,\"segVariants\":0,\"segs\":0},\"LIB\":{\"boxVariants\":1,\"segVariants\":1,\"segs\":7}}}"
+    },
+    {
+      "id": "E02",
+      "group": "cross_course",
+      "name": "五场景所有构件类型均注册且无 unknown",
+      "ok": true,
+      "detail": "types=32 unknown=none"
+    },
+    {
+      "id": "E03",
+      "group": "cross_course",
+      "name": "五场景关系合法性：类型/接触/自引用",
+      "ok": true,
+      "detail": "counts={\"CS\":262,\"CSH\":262,\"SB\":162,\"SUB\":41,\"LIB\":12} bad="
+    },
+    {
+      "id": "E04",
+      "group": "cross_course",
+      "name": "五场景图层均属于统一 LAYERS 且拆解向量有效",
+      "ok": true,
+      "detail": "all layers valid"
+    },
+    {
+      "id": "E05",
+      "group": "cross_course",
+      "name": "五场景几何坐标在统一毫米教学尺度内",
+      "ok": true,
+      "detail": "{\"CS\":{\"comps\":168,\"maxAbs\":36000},\"CSH\":{\"comps\":168,\"maxAbs\":36000},\"SB\":{\"comps\":126,\"maxAbs\":62600},\"SUB\":{\"comps\":36,\"maxAbs\":30750},\"LIB\":{\"comps\":39,\"maxAbs\":78800}}"
+    },
+    {
+      "id": "E06",
+      "group": "cross_course",
+      "name": "跨课程按构件类型/层级/连接的统一查询",
+      "ok": true,
+      "detail": "{\"CS\":{\"beam\":3,\"tower\":8,\"cable\":48,\"substructure\":10,\"bearing\":0,\"foundation\":10,\"non_structural\":3,\"support_any\":111},\"CSH\":{\"beam\":3,\"tower\":8,\"cable\":48,\"substructure\":10,\"bearing\":0,\"foundation\":10,\"non_structural\":3,\"support_any\":111},\"SB\":{\"beam\":1,\"tower\":10,\"cable\":94,\"substructure\":14,\"bearing\":0,\"foundation\":14,\"non_structural\":7,\"support_any\":59},\"SUB\":{\"beam\":2,\"tower\":0,\"cable\":0,\"substructure\":22,\"bearing\":6,\"foundation\":9,\"non_structural\":6,\"support_any\":24},\"LIB\":{\"beam\":7,\"tower\":13,\"cable\":5,\"substructure\":8,\"bearing\":3,\"foundation\":3,\"non_structural\":1,\"support_any\":0}}"
+    },
+    {
+      "id": "E07",
+      "group": "cross_course",
+      "name": "五场景统一拆解/隐藏/恢复综合流程",
+      "ok": true,
+      "detail": "{\"CS\":{\"hideLayer\":\"cable\",\"hiddenCount\":48,\"visOk\":true,\"expOk\":true},\"CSH\":{\"hideLayer\":\"cable\",\"hiddenCount\":48,\"visOk\":true,\"expOk\":true},\"SB\":{\"hideLayer\":\"cable\",\"hiddenCount\":94,\"visOk\":true,\"expOk\":true},\"SUB\":{\"hideLayer\":\"accessory\",\"hiddenCount\":6,\"visOk\":true,\"expOk\":true},\"LIB\":{\"hideLayer\":\"cable\",\"hiddenCount\":5,\"visOk\":true,\"expOk\":true}}"
+    },
+    {
+      "id": "E08",
+      "group": "cross_course",
+      "name": "构件库目录覆盖梁/塔/索/下部结构/支座并支持复用实例化",
+      "ok": true,
+      "detail": "{\"count\":39,\"types\":26,\"missing\":[],\"missingAssembly\":[],\"missingIdx\":[],\"covered\":[\"h_tower\",\"a_tower\",\"portal_tower\",\"tower_column_beam_combo\"]}"
+    },
+    {
+      "id": "E09",
+      "group": "cross_course",
+      "name": "Stage 23 原有模型/分类器保持可用且哈希未受 Stage 24 构建影响",
+      "ok": true,
+      "detail": "{\"s23Scenes\":5,\"s23Hash\":\"e89a586d\",\"comps\":33,\"cls\":\"superstructure\"}"
+    },
+    {
+      "id": "E10",
+      "group": "cross_course",
+      "name": "模型构件数/关系数与 Stage 24 参数文档声明摘要一致",
+      "ok": true,
+      "detail": "[{\"id\":\"CS\",\"c\":168,\"r\":262,\"a\":2},{\"id\":\"CSH\",\"c\":168,\"r\":262,\"a\":2},{\"id\":\"SB\",\"c\":126,\"r\":162,\"a\":2},{\"id\":\"SUB\",\"c\":36,\"r\":41,\"a\":0},{\"id\":\"LIB\",\"c\":39,\"r\":12,\"a\":4}]"
+    },
+    {
+      "id": "F01",
+      "group": "negative_input",
+      "name": "validateParams 对空/非对象 overrides 安全处理",
+      "ok": true,
+      "detail": "{\"a\":true,\"b\":false,\"bErrors\":[\"overrides 必须为对象\"],\"c\":true}"
+    },
+    {
+      "id": "F02",
+      "group": "negative_input",
+      "name": "非法参数类型/负尺寸/NaN 被校验拒绝",
+      "ok": true,
+      "detail": "[{\"id\":\"CS\",\"ok\":true,\"errors\":[\"cables_per_side 必须为 2~10 的整数\",\"塔 x=9000 左侧梁端锚固空间不足（索数/塔距/梁长组合过密）\",\"塔 x=9000 右侧梁端锚固空间不足（索数/塔距/梁长组合过密）\",\"塔 x=27000 左侧梁端锚固空间不足（索数/塔距/梁长组合过密）\",\"塔 x=27000 右侧梁端锚固空间不足（索数/塔距/梁长组合过密）\"]},{\"id\":\"CS\",\"ok\":true,\"errors\":[\"tower_height_mm 超出教学范围 [4000, 60000]: -1\"]},{\"id\":\"SB\",\"ok\":true,\"errors\":[\"hanger_spacing_mm 必须在 500~12000 之间\"]},{\"id\":\"SUB\",\"ok\":true,\"errors\":[\"pile_diameter_mm 超出教学范围 [300, 2500]: 0\"]},{\"id\":\"LIB\",\"ok\":true,\"errors\":[\"catalog_col_spacing_mm 必须 >= 5000\"]}]"
+    },
+    {
+      "id": "F03",
+      "group": "negative_input",
+      "name": "overrides 输入对象深度不被 build 修改",
+      "ok": true,
+      "detail": "after={\"cables_per_side\":4,\"cable_arrangement\":\"radial\"}"
+    },
+    {
+      "id": "F04",
+      "group": "negative_input",
+      "name": "applyVisibility 全隐藏后构件数/ID 不变且可完全恢复",
+      "ok": true,
+      "detail": "layers=8 zero=true restored=true"
+    },
+    {
+      "id": "F05",
+      "group": "negative_input",
+      "name": "构件校验器能识别缺失/破坏字段与非法几何",
+      "ok": true,
+      "detail": "id_format,unknown_type,group_mismatch,category,structural_flag,teaching_assumption,library_ref,layer,geometry_kind,bbox_invalid,size_invalid,center_invalid,classification,connection_points_missing"
+    },
+    {
+      "id": "F06",
+      "group": "negative_input",
+      "name": "未知类型/重复关系自引用/非法查询结果安全",
+      "ok": true,
+      "detail": "{\"rejectedUnknownType\":true,\"selfRelReject\":true,\"qEmpty\":true,\"visited\":true}"
+    }
+  ]
+}

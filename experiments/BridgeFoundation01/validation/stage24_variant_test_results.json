@@ -1,0 +1,855 @@
+{
+  "stage": 24,
+  "generated_at": "2026-12-16T13:40:07.151Z",
+  "description": "参数变体测试：每个变体构建后执行完整 48 项检查，并确认 hash 相对同场景同 variant 基线发生变化。",
+  "total": 29,
+  "passed": 29,
+  "failed": 0,
+  "allOk": true,
+  "variants": [
+    {
+      "id": "CS_single_radial",
+      "scene": "CS",
+      "variant": "standard",
+      "overrides": {
+        "cable_planes": 1,
+        "cables_per_side": 4,
+        "cable_arrangement": "radial"
+      },
+      "hash": "b0ec67ee",
+      "base_hash": "7dfc3804",
+      "hash_changed": true,
+      "components": 74,
+      "relations": 106,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CS_single_fan6",
+      "scene": "CS",
+      "variant": "standard",
+      "overrides": {
+        "cable_planes": 1
+      },
+      "hash": "8bf16fdc",
+      "base_hash": "7dfc3804",
+      "hash_changed": true,
+      "components": 98,
+      "relations": 146,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CS_single_harp3",
+      "scene": "CS",
+      "variant": "standard",
+      "overrides": {
+        "cable_planes": 1,
+        "cables_per_side": 3,
+        "cable_arrangement": "harp"
+      },
+      "hash": "fac34b5a",
+      "base_hash": "7dfc3804",
+      "hash_changed": true,
+      "components": 62,
+      "relations": 86,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CS_three_towers_fan",
+      "scene": "CS",
+      "variant": "standard",
+      "overrides": {
+        "tower_count": 3,
+        "deck_length_mm": 60000,
+        "tower_distance_mm": 18000
+      },
+      "hash": "c58af698",
+      "base_hash": "7dfc3804",
+      "hash_changed": true,
+      "components": 250,
+      "relations": 393,
+      "zones": 1,
+      "assemblies": 3,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CS_three_towers_single_radial",
+      "scene": "CS",
+      "variant": "standard",
+      "overrides": {
+        "tower_count": 3,
+        "deck_length_mm": 54000,
+        "tower_distance_mm": 15000,
+        "cable_planes": 1,
+        "cables_per_side": 3,
+        "cable_arrangement": "radial"
+      },
+      "hash": "b731383f",
+      "base_hash": "7dfc3804",
+      "hash_changed": true,
+      "components": 91,
+      "relations": 129,
+      "zones": 1,
+      "assemblies": 3,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CS_one_tower_fan",
+      "scene": "CS",
+      "variant": "standard",
+      "overrides": {
+        "tower_count": 1,
+        "deck_length_mm": 30000
+      },
+      "hash": "7c318c75",
+      "base_hash": "7dfc3804",
+      "hash_changed": true,
+      "components": 86,
+      "relations": 131,
+      "zones": 1,
+      "assemblies": 1,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CS_wide_h8",
+      "scene": "CS",
+      "variant": "wide",
+      "overrides": {
+        "cables_per_side": 8,
+        "tower_height_mm": 26000
+      },
+      "hash": "283b2173",
+      "base_hash": "a7191fa4",
+      "hash_changed": true,
+      "components": 216,
+      "relations": 342,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CS_portal_radial10",
+      "scene": "CS",
+      "variant": "standard",
+      "overrides": {
+        "tower_shape": "portal",
+        "cables_per_side": 10,
+        "cable_arrangement": "radial"
+      },
+      "hash": "52bf7245",
+      "base_hash": "7dfc3804",
+      "hash_changed": true,
+      "components": 262,
+      "relations": 418,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CS_short_dense_fan",
+      "scene": "CS",
+      "variant": "standard",
+      "overrides": {
+        "deck_length_mm": 24000,
+        "tower_distance_mm": 12000,
+        "tower_height_mm": 16000,
+        "cables_per_side": 3,
+        "cable_arrangement": "fan"
+      },
+      "hash": "a344b47f",
+      "base_hash": "7dfc3804",
+      "hash_changed": true,
+      "components": 96,
+      "relations": 142,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CS_wide_single_harp4",
+      "scene": "CS",
+      "variant": "wide",
+      "overrides": {
+        "cable_planes": 1,
+        "cables_per_side": 4,
+        "cable_arrangement": "harp"
+      },
+      "hash": "5615a66a",
+      "base_hash": "a7191fa4",
+      "hash_changed": true,
+      "components": 74,
+      "relations": 106,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CSH_radial3",
+      "scene": "CSH",
+      "variant": "standard",
+      "overrides": {
+        "cables_per_side": 3,
+        "cable_arrangement": "radial"
+      },
+      "hash": "f43ecc92",
+      "base_hash": "a224820d",
+      "hash_changed": true,
+      "components": 96,
+      "relations": 142,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CSH_wide_three_towers_single_harp",
+      "scene": "CSH",
+      "variant": "wide",
+      "overrides": {
+        "tower_count": 3,
+        "deck_length_mm": 60000,
+        "tower_distance_mm": 18000,
+        "cable_planes": 1,
+        "cables_per_side": 4,
+        "cable_arrangement": "harp"
+      },
+      "hash": "fd555995",
+      "base_hash": "096f3015",
+      "hash_changed": true,
+      "components": 109,
+      "relations": 159,
+      "zones": 1,
+      "assemblies": 3,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "CSH_portal_fan8",
+      "scene": "CSH",
+      "variant": "standard",
+      "overrides": {
+        "tower_shape": "portal",
+        "cables_per_side": 8,
+        "tower_height_mm": 28000
+      },
+      "hash": "ac688b43",
+      "base_hash": "a224820d",
+      "hash_changed": true,
+      "components": 214,
+      "relations": 338,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SB_single_span",
+      "scene": "SB",
+      "variant": "standard",
+      "overrides": {
+        "side_span_mm": 0
+      },
+      "hash": "0780866a",
+      "base_hash": "d9fa9381",
+      "hash_changed": true,
+      "components": 126,
+      "relations": 162,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SB_explicit_hanger12",
+      "scene": "SB",
+      "variant": "standard",
+      "overrides": {
+        "hanger_count": 12,
+        "sag_ratio": 0.15
+      },
+      "hash": "e1f6b368",
+      "base_hash": "d9fa9381",
+      "hash_changed": true,
+      "components": 112,
+      "relations": 134,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SB_long_wide",
+      "scene": "SB",
+      "variant": "wide",
+      "overrides": {
+        "main_span_mm": 48000,
+        "side_span_mm": 16000,
+        "hanger_spacing_mm": 2000,
+        "tower_height_mm": 30000
+      },
+      "hash": "4c57609b",
+      "base_hash": "1101ee0f",
+      "hash_changed": true,
+      "components": 134,
+      "relations": 178,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SB_single_plane",
+      "scene": "SB",
+      "variant": "standard",
+      "overrides": {
+        "cable_planes": 1,
+        "cable_plane_y_ratio": 0,
+        "hanger_spacing_mm": 2200
+      },
+      "hash": "819d1bae",
+      "base_hash": "d9fa9381",
+      "hash_changed": true,
+      "components": 69,
+      "relations": 81,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SB_short_shallow",
+      "scene": "SB",
+      "variant": "standard",
+      "overrides": {
+        "main_span_mm": 24000,
+        "side_span_mm": 8000,
+        "sag_ratio": 0.05,
+        "hanger_count": 8
+      },
+      "hash": "5b793920",
+      "base_hash": "d9fa9381",
+      "hash_changed": true,
+      "components": 104,
+      "relations": 118,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SB_deep_sag_wide",
+      "scene": "SB",
+      "variant": "wide",
+      "overrides": {
+        "sag_ratio": 0.2,
+        "main_cable_segments": 32,
+        "side_cable_segments": 6,
+        "hanger_spacing_mm": 1600
+      },
+      "hash": "1ae1c404",
+      "base_hash": "1101ee0f",
+      "hash_changed": true,
+      "components": 164,
+      "relations": 206,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SB_dense_explicit",
+      "scene": "SB",
+      "variant": "standard",
+      "overrides": {
+        "hanger_count": 24,
+        "main_span_mm": 42000,
+        "side_span_mm": 14000
+      },
+      "hash": "b457b050",
+      "base_hash": "d9fa9381",
+      "hash_changed": true,
+      "components": 136,
+      "relations": 182,
+      "zones": 1,
+      "assemblies": 2,
+      "checks": {
+        "total": 48,
+        "applicable": 28,
+        "passed": 28,
+        "failed": 0,
+        "not_applicable": 20,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SUB_wide_piles",
+      "scene": "SUB",
+      "variant": "wide",
+      "overrides": {
+        "pile_grid_x": 3,
+        "pile_grid_y": 2,
+        "pile_spacing_x_mm": 2000,
+        "pile_spacing_y_mm": 2400
+      },
+      "hash": "aacee6e9",
+      "base_hash": "3320c10e",
+      "hash_changed": true,
+      "components": 36,
+      "relations": 41,
+      "zones": 1,
+      "assemblies": 0,
+      "checks": {
+        "total": 48,
+        "applicable": 26,
+        "passed": 26,
+        "failed": 0,
+        "not_applicable": 22,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SUB_three_span_single_col",
+      "scene": "SUB",
+      "variant": "standard",
+      "overrides": {
+        "spans_mm": [
+          10000,
+          10000,
+          10000
+        ],
+        "pier_column_count": 1,
+        "pile_grid_x": 2,
+        "pile_grid_y": 2
+      },
+      "hash": "dd3c2f45",
+      "base_hash": "18eaed87",
+      "hash_changed": true,
+      "components": 43,
+      "relations": 49,
+      "zones": 1,
+      "assemblies": 0,
+      "checks": {
+        "total": 48,
+        "applicable": 26,
+        "passed": 26,
+        "failed": 0,
+        "not_applicable": 22,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SUB_3col_4x4",
+      "scene": "SUB",
+      "variant": "standard",
+      "overrides": {
+        "pier_column_count": 3,
+        "pile_grid_x": 4,
+        "pile_grid_y": 4,
+        "pile_spacing_x_mm": 1500,
+        "pile_spacing_y_mm": 1500
+      },
+      "hash": "4d3a42f4",
+      "base_hash": "18eaed87",
+      "hash_changed": true,
+      "components": 47,
+      "relations": 63,
+      "zones": 1,
+      "assemblies": 0,
+      "checks": {
+        "total": 48,
+        "applicable": 26,
+        "passed": 26,
+        "failed": 0,
+        "not_applicable": 22,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SUB_three_span_wide",
+      "scene": "SUB",
+      "variant": "wide",
+      "overrides": {
+        "spans_mm": [
+          9000,
+          11000,
+          9000
+        ],
+        "pier_column_count": 2,
+        "pile_grid_x": 3,
+        "pile_grid_y": 2,
+        "pile_spacing_x_mm": 2000,
+        "pile_spacing_y_mm": 2200
+      },
+      "hash": "9f077efd",
+      "base_hash": "3320c10e",
+      "hash_changed": true,
+      "components": 49,
+      "relations": 61,
+      "zones": 1,
+      "assemblies": 0,
+      "checks": {
+        "total": 48,
+        "applicable": 26,
+        "passed": 26,
+        "failed": 0,
+        "not_applicable": 22,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SUB_bearing_wing_approach",
+      "scene": "SUB",
+      "variant": "standard",
+      "overrides": {
+        "bearing_elastomeric_size_mm": [
+          600,
+          700,
+          120
+        ],
+        "bearing_pot_size_mm": [
+          760,
+          760,
+          120
+        ],
+        "wing_wall_length_mm": 3600,
+        "approach_length_mm": 5000
+      },
+      "hash": "e6093d78",
+      "base_hash": "18eaed87",
+      "hash_changed": true,
+      "components": 36,
+      "relations": 41,
+      "zones": 1,
+      "assemblies": 0,
+      "checks": {
+        "total": 48,
+        "applicable": 26,
+        "passed": 26,
+        "failed": 0,
+        "not_applicable": 22,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "SUB_two_span_asym",
+      "scene": "SUB",
+      "variant": "standard",
+      "overrides": {
+        "spans_mm": [
+          15000,
+          9000
+        ],
+        "pier_column_count": 1,
+        "pile_grid_x": 2,
+        "pile_grid_y": 3,
+        "pile_spacing_x_mm": 1900,
+        "pile_spacing_y_mm": 1900
+      },
+      "hash": "41cf5b1f",
+      "base_hash": "18eaed87",
+      "hash_changed": true,
+      "components": 35,
+      "relations": 39,
+      "zones": 1,
+      "assemblies": 0,
+      "checks": {
+        "total": 48,
+        "applicable": 26,
+        "passed": 26,
+        "failed": 0,
+        "not_applicable": 22,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "LIB_origin_shift",
+      "scene": "LIB",
+      "variant": "standard",
+      "overrides": {
+        "catalog_origin_mm": [
+          -20000,
+          -15000,
+          0
+        ]
+      },
+      "hash": "aec464d5",
+      "base_hash": "a796dad9",
+      "hash_changed": true,
+      "components": 39,
+      "relations": 12,
+      "zones": 1,
+      "assemblies": 4,
+      "checks": {
+        "total": 48,
+        "applicable": 20,
+        "passed": 20,
+        "failed": 0,
+        "not_applicable": 28,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "LIB_wide_spacing",
+      "scene": "LIB",
+      "variant": "wide",
+      "overrides": {
+        "catalog_col_spacing_mm": 14000
+      },
+      "hash": "be1c8fcb",
+      "base_hash": "d99efe7b",
+      "hash_changed": true,
+      "components": 39,
+      "relations": 12,
+      "zones": 1,
+      "assemblies": 4,
+      "checks": {
+        "total": 48,
+        "applicable": 20,
+        "passed": 20,
+        "failed": 0,
+        "not_applicable": 28,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    },
+    {
+      "id": "LIB_compact",
+      "scene": "LIB",
+      "variant": "standard",
+      "overrides": {
+        "catalog_row_spacing_mm": 8500,
+        "catalog_col_spacing_mm": 11000
+      },
+      "hash": "0f028af5",
+      "base_hash": "a796dad9",
+      "hash_changed": true,
+      "components": 39,
+      "relations": 12,
+      "zones": 1,
+      "assemblies": 4,
+      "checks": {
+        "total": 48,
+        "applicable": 20,
+        "passed": 20,
+        "failed": 0,
+        "not_applicable": 28,
+        "ok": true
+      },
+      "failed_details": [],
+      "error": null,
+      "ok": true
+    }
+  ]
+}

@@ -1,0 +1,165 @@
+{
+  "stage": 24,
+  "generated_at": "2026-12-16T13:52:41.436364+00:00",
+  "blender_version": "4.5.10 LTS",
+  "dump": "assets/stage24_model_dump.json",
+  "blend_file": "assets/BRIDGE01_stage24_library.blend",
+  "bbox_tolerance_mm": 2.0,
+  "units": "Blender 场景使用米 m（由模型 mm / 1000），坐标系保持 X 顺桥向 / Y 横桥向 / Z 向上",
+  "truthfulness_level": "STRUCTURE_VALIDATED",
+  "scenes": {
+    "CS": {
+      "collection": "STAGE24_CS",
+      "scene_name": "双塔扇形斜拉桥",
+      "course": "BRDG-05",
+      "model_hash": "7dfc3804",
+      "model_hash_full": "e5a12916",
+      "expected_components": 168,
+      "blender_objects": 168,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.001773,
+      "total_volume_m3": 517.891075
+    },
+    "CSH": {
+      "collection": "STAGE24_CSH",
+      "scene_name": "双塔竖琴形斜拉桥（对比模型）",
+      "course": "BRDG-05",
+      "model_hash": "a224820d",
+      "model_hash_full": "b5bc30f3",
+      "expected_components": 168,
+      "blender_objects": 168,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.001587,
+      "total_volume_m3": 514.949267
+    },
+    "SB": {
+      "collection": "STAGE24_SB",
+      "scene_name": "双塔三跨悬索桥",
+      "course": "BRDG-06",
+      "model_hash": "d9fa9381",
+      "model_hash_full": "0bc8d395",
+      "expected_components": 126,
+      "blender_objects": 126,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.001904,
+      "total_volume_m3": 1075.89222
+    },
+    "SUB": {
+      "collection": "STAGE24_SUB",
+      "scene_name": "梁桥下部结构、支座与基础装配",
+      "course": "BRDG-07",
+      "model_hash": "18eaed87",
+      "model_hash_full": "7d9edbf5",
+      "expected_components": 36,
+      "blender_objects": 36,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.000916,
+      "total_volume_m3": 814.252103
+    },
+    "LIB": {
+      "collection": "STAGE24_LIB",
+      "scene_name": "桥梁构件库目录（BRDG-08）",
+      "course": "BRDG-08",
+      "model_hash": "a796dad9",
+      "model_hash_full": "c78f20c3",
+      "expected_components": 39,
+      "blender_objects": 39,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.003052,
+      "total_volume_m3": 167.710337
+    }
+  },
+  "totals": {
+    "collections": 5,
+    "objects": 537,
+    "expected_objects": 537,
+    "vertices": 4296,
+    "faces": 3222,
+    "geometry_failures": 0
+  },
+  "checks": [
+    {
+      "name": "SCENE CS 对象数一致 (168)",
+      "ok": true,
+      "detail": "blender=168 expected=168"
+    },
+    {
+      "name": "SCENE CS 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.001773"
+    },
+    {
+      "name": "SCENE CSH 对象数一致 (168)",
+      "ok": true,
+      "detail": "blender=168 expected=168"
+    },
+    {
+      "name": "SCENE CSH 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.001587"
+    },
+    {
+      "name": "SCENE SB 对象数一致 (126)",
+      "ok": true,
+      "detail": "blender=126 expected=126"
+    },
+    {
+      "name": "SCENE SB 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.001904"
+    },
+    {
+      "name": "SCENE SUB 对象数一致 (36)",
+      "ok": true,
+      "detail": "blender=36 expected=36"
+    },
+    {
+      "name": "SCENE SUB 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.000916"
+    },
+    {
+      "name": "SCENE LIB 对象数一致 (39)",
+      "ok": true,
+      "detail": "blender=39 expected=39"
+    },
+    {
+      "name": "SCENE LIB 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.003052"
+    },
+    {
+      "name": "总对象数 = 537",
+      "ok": true,
+      "detail": "objects=537 expected=537"
+    },
+    {
+      "name": "全局对象名唯一（构件 ID 无重复）",
+      "ok": true,
+      "detail": "names=537 unique=537"
+    },
+    {
+      "name": "collection 数 = 5",
+      "ok": true,
+      "detail": "collections=5"
+    },
+    {
+      "name": "构件对象均带自定义语义属性",
+      "ok": true,
+      "detail": "checked=537"
+    },
+    {
+      "name": "场景使用公制米单位",
+      "ok": true,
+      "detail": "METRIC scale=1.0"
+    },
+    {
+      "name": "Blender 资产文件已保存",
+      "ok": true,
+      "detail": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\BridgeFoundation01\\assets\\BRIDGE01_stage24_library.blend"
+    }
+  ],
+  "ok": true,
+  "blend_sha256": "0c10a2b6139b9f205fb21f9dc6d4febad44779f044919ace3d828a51716a0649",
+  "blend_bytes": 4898251
+}
