@@ -33,7 +33,7 @@
 - 适用技术版本：Blender 4.5.10 LTS / Three.js r160 / Remotion 4 / React 18.3 / TypeScript 5.6 / Node v22（未升级）
 - 实际项目验证：是（`experiments/ArchitectureFoundation06/`）；真实性等级 `STRUCTURE_VALIDATED`；状态“开发完成 / 待独立审核”，未正式审核、未归档
 - 仓库保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 未修改；`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js` 零改动；用户未跟踪 `.miora` 文件未提交；未启动 ARCH-19；GAP-130～148 全部保持 OPEN，未新增、未关闭、未重编号
-- 提交 SHA：修正基线 `cb9f74be9ab249c002b510bff75dcc453b980823`；修正提交与推送 SHA 见 `experiments/ArchitectureFoundation06/STAGE18_REPORT.md` §11、§14（以 `git rev-parse HEAD` 为准）
+- 提交 SHA：修正基线 `cb9f74be9ab249c002b510bff75dcc453b980823`；修正提交 `5312c5660e99a9365a25e7458a92286ac9a7736a`（70 files changed, 2877 insertions(+), 1561 deletions(-)）已推送至 `origin/learning/architecture-foundation-06`；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准（见 `experiments/ArchitectureFoundation06/STAGE18_REPORT.md` §11、§14）
 
 ---
 

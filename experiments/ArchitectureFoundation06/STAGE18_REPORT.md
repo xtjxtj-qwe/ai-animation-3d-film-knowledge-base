@@ -141,7 +141,7 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 - **分支**：`learning/architecture-foundation-06`，由远程 `learning/architecture-foundation-05` 归档后 HEAD `9ccf9913a5dfb7392163021ae8d7b98aa0426702` 创建；未切到 `main`、未合并。
 - **实现提交 SHA（原始 ARCH-18）**：`84587a94f5aca91b3c93864004c58ea1549caeff`；基线同步提交 `3edeec504cd90ae5420868fe6847c692cf353b6d`。
 - **ARCH-18-FIX-01 修正提交 SHA**：`64e9277d478a1a0cd9969d5d9283e571d2a59802`（90 files changed, 34814 insertions(+), 3225 deletions(-)）；推送至 `origin/learning/architecture-foundation-06`；SHA 回填提交不预写自引用 SHA。
-- **ARCH-18-FIX-02 修正提交 SHA**：见 §14.7（SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）。
+- **ARCH-18-FIX-02 修正提交 SHA**：`5312c5660e99a9365a25e7458a92286ac9a7736a`（70 files changed, 2877 insertions(+), 1561 deletions(-)）；推送至 `origin/learning/architecture-foundation-06`；SHA 回填提交不预写自引用 SHA。
 - **改动范围（FIX-01）**：`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js`、`src/scenes/scene.js`、`tests/*`、`validation/*`、`logs/*`、`renders/*`、`assets/*`、`lessons/*`、`knowledge/*`、`CONVENTIONS.md`、`README.md`、`STAGE18_REPORT.md`、`00_Overview/{GAPS,INDEX,CHANGELOG,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`、`package.json`；未改 `main`、未改 ARCH-01～17。
 - **改动范围（FIX-02）**：仅 `src/scenes/scene.js`（渲染配色）、`tests/render_plates.mjs`（节点字幕、S07 分场景关键构件、章节口径）、`tests/final_audit.mjs`（新增 AUD-16）、`tests/write_render_manifest.mjs`（新增 `node_subtitle_evidence`）、`lessons/ARCH-18-05`、`lessons/ARCH-18-07`、`knowledge/*`（3 篇）、`CONVENTIONS.md`（新增 §7.2 / §7.3）、`README.md`、`STAGE18_REPORT.md`、`00_Overview/{INDEX,CHANGELOG,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`、`src/remotion/lesson_meta.json`、`validation/*`、`logs/*`、`renders/*`；**未改** `config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js` 的几何/参数/检查标准，未改 `main`、未改 ARCH-01～17。
 - **main 未修改**：本地与 `origin/main` 均 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`。
@@ -325,6 +325,6 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 | 渲染清单 | `allOk=true` | `validation/render_manifest.json` |
 | **最终审计** | **36/36**（新增 AUD-16） | `validation/final_audit_report.json` |
 
-- **提交**：ARCH-18-FIX-02 使用**独立提交**推送至原分支 `learning/architecture-foundation-06`；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准。
+- **提交**：ARCH-18-FIX-02 修正提交 `5312c5660e99a9365a25e7458a92286ac9a7736a`（70 files changed, 2877 insertions(+), 1561 deletions(-)）已提交并推送至 `origin/learning/architecture-foundation-06`；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准。
 - **保护**：`main` 与 `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 实验目录零变更；三个未跟踪 `.miora` 文件未加入提交；真实性等级仍为 `STRUCTURE_VALIDATED`；GAP-130～148 全部保持 OPEN，未新增、未关闭、未重编号。
 - 本轮完成后**停止**，不启动 ARCH-19，等待独立复审。
