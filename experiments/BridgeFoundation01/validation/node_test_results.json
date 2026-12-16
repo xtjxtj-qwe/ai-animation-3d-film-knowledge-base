@@ -1,10 +1,10 @@
 {
   "generated_by": "tests/node_tests.mjs",
-  "generated_at": "2026-12-16T10:29:54.422Z",
+  "generated_at": "2026-12-16T11:47:22.349Z",
   "stage": 23,
   "totals": {
-    "tests": 39,
-    "passed": 39,
+    "tests": 66,
+    "passed": 66,
     "failed": 0,
     "not_applicable": 0
   },
@@ -75,6 +75,76 @@
       "detail": "invalid_input :: 缺少桥梁特征对象"
     },
     {
+      "name": "classify negative rigid missing pier",
+      "status": "PASS",
+      "detail": "invalid_rigid_frame_incomplete :: 刚构体系必须同时具备主梁、桥墩与刚性连接标志"
+    },
+    {
+      "name": "classify negative rigid missing girder",
+      "status": "PASS",
+      "detail": "invalid_rigid_frame_incomplete :: 刚构体系必须同时具备主梁、桥墩与刚性连接标志"
+    },
+    {
+      "name": "classify negative rigid girder+pier without rigid joint",
+      "status": "PASS",
+      "detail": "invalid_beam_incomplete :: 梁桥必须有至少两处支座支承"
+    },
+    {
+      "name": "classify negative rigid joint flag only",
+      "status": "PASS",
+      "detail": "invalid_rigid_frame_incomplete :: 刚构体系必须同时具备主梁、桥墩与刚性连接标志"
+    },
+    {
+      "name": "classify negative pier only without girder",
+      "status": "PASS",
+      "detail": "invalid_rigid_frame_incomplete :: 仅有桥墩而无主梁，不构成刚构体系"
+    },
+    {
+      "name": "classify composite positive arch+beam",
+      "status": "PASS",
+      "detail": "composite :: 检测到多种主体系组合: arch + beam"
+    },
+    {
+      "name": "classify composite positive cable_stayed+beam",
+      "status": "PASS",
+      "detail": "composite :: 检测到多种主体系组合: cable_stayed + beam"
+    },
+    {
+      "name": "classify composite positive rigid_frame+beam",
+      "status": "PASS",
+      "detail": "composite :: 检测到多种主体系组合: rigid_frame + beam"
+    },
+    {
+      "name": "classify composite negative composite unknown system",
+      "status": "PASS",
+      "detail": "invalid_composite_unknown_system :: 组合体系包含未知主体系: truss"
+    },
+    {
+      "name": "classify composite negative composite duplicate member",
+      "status": "PASS",
+      "detail": "invalid_composite_duplicate_system :: 组合体系声明存在重复成员，不能冒充两种主体系: arch + arch"
+    },
+    {
+      "name": "classify composite negative composite arch+beam missing beam bearings",
+      "status": "PASS",
+      "detail": "invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: beam"
+    },
+    {
+      "name": "classify composite negative composite arch+beam missing arch springing",
+      "status": "PASS",
+      "detail": "invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: arch"
+    },
+    {
+      "name": "classify composite negative composite cable_stayed+beam missing deck anchor",
+      "status": "PASS",
+      "detail": "invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: cable_stayed"
+    },
+    {
+      "name": "classify composite negative composite rigid_frame+beam missing pier",
+      "status": "PASS",
+      "detail": "invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: rigid_frame"
+    },
+    {
       "name": "component parts four-way classification",
       "status": "PASS",
       "detail": "four-way"
@@ -133,6 +203,71 @@
       "name": "layout rejects negative span",
       "status": "PASS",
       "detail": "true"
+    },
+    {
+      "name": "layout 0% flat keeps legacy road fields only",
+      "status": "PASS",
+      "detail": "[[\"id\",\"side\",\"x_min\",\"x_max\",\"top_level_mm\",\"thickness_mm\"],[\"id\",\"side\",\"x_min\",\"x_max\",\"top_level_mm\",\"thickness_mm\"]]"
+    },
+    {
+      "name": "layout +2% far end raised 120mm and connected at deck level",
+      "status": "PASS",
+      "detail": "120/120"
+    },
+    {
+      "name": "layout +2% top surface ends follow left/right sign direction",
+      "status": "PASS",
+      "detail": "[[{\"x\":-6000,\"z\":120},{\"x\":0,\"z\":0}],[{\"x\":42400,\"z\":0},{\"x\":48400,\"z\":120}]]"
+    },
+    {
+      "name": "layout -2% far end lowered 120mm both sides",
+      "status": "PASS",
+      "detail": "[-120,-120]"
+    },
+    {
+      "name": "layout independent left +2% / right -2% supported",
+      "status": "PASS",
+      "detail": "[[2,120],[-2,-120]]"
+    },
+    {
+      "name": "layout 4% boundary accepted",
+      "status": "PASS",
+      "detail": "240"
+    },
+    {
+      "name": "layout rejects grade above 4% limit",
+      "status": "PASS",
+      "detail": "true/true"
+    },
+    {
+      "name": "validateLayout rejects oversize configured grade",
+      "status": "PASS",
+      "detail": "[\"APPROACH-ROAD-LEFT 纵坡超过教学限值\",\"APPROACH-ROAD-LEFT 实际高程差与坡度计算不一致\",\"APPROACH-ROAD-LEFT 实际计算坡度与配置不一致\",\"APPROACH-ROAD-LEFT 引道 grade_pct 与总布置配置不一致\"]"
+    },
+    {
+      "name": "validateLayout detects wrong far endpoint elevation",
+      "status": "PASS",
+      "detail": "[\"APPROACH-ROAD-LEFT 实际高程差与坡度计算不一致\",\"APPROACH-ROAD-LEFT 实际计算坡度与配置不一致\",\"APPROACH-ROAD-LEFT 引道 rise_mm 与实际高程差不一致\",\"APPROACH-ROAD-LEFT 引道 slope_length_mm 与几何不一致\",\"APPROACH-ROAD-LEFT 顶面远端标高与 far_top_level_mm 不一致\"]"
+    },
+    {
+      "name": "validateLayout detects connection discontinuity",
+      "status": "PASS",
+      "detail": "[\"APPROACH-ROAD-RIGHT 连接端标高与桥面设计标高不连续\",\"APPROACH-ROAD-RIGHT 实际高程差与坡度计算不一致\",\"APPROACH-ROAD-RIGHT 实际计算坡度与配置不一致\",\"APPROACH-ROAD-RIGHT 引道 rise_mm 与实际高程差不一致\",\"APPROACH-ROAD-RIGHT 引道 slope_length_mm 与几何不一致\",\"APPROACH-ROAD-RIGHT 顶面连接端标高不连续\"]"
+    },
+    {
+      "name": "validateLayout detects top surface endpoint geometry mismatch",
+      "status": "PASS",
+      "detail": "[\"APPROACH-ROAD-LEFT 顶面远端标高与 far_top_level_mm 不一致\"]"
+    },
+    {
+      "name": "sloped approach model generates ramp_slab geometry and passes checks",
+      "status": "PASS",
+      "detail": "25/25 25/25"
+    },
+    {
+      "name": "explicit 0% grade preserves standard S hash",
+      "status": "PASS",
+      "detail": "e89a586d"
     },
     {
       "name": "arch axis circle endpoints & crown",

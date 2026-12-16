@@ -128,3 +128,151 @@ PASS layout validation passes multi-span :: []
 PASS layout width parameter changes cross-section total :: 2160->2880
 PASS layout invalid empty spans rejected :: true
 PASS layout too-small width rejected :: true
+[2026-12-16T11:42:35.163Z] VARIANT TESTS PASS=73/73 FAIL=0 NA=0
+PASS scene S standard checks all PASS :: 25/25 FAIL=0 NA=23
+PASS scene S wide checks all PASS :: 25/25 FAIL=0 NA=23
+PASS scene S standard/wide hash differ :: e89a586d vs a4705e52
+PASS scene S wide deck wider :: 12000->16000
+PASS scene C standard checks all PASS :: 26/26 FAIL=0 NA=22
+PASS scene C wide checks all PASS :: 26/26 FAIL=0 NA=22
+PASS scene C standard/wide hash differ :: 48530166 vs 2e804027
+PASS scene C wide deck wider :: 12000->16000
+PASS scene H standard checks all PASS :: 25/25 FAIL=0 NA=23
+PASS scene H wide checks all PASS :: 25/25 FAIL=0 NA=23
+PASS scene H standard/wide hash differ :: 306aaa89 vs 4abcccbf
+PASS scene H wide deck wider :: 12000->16000
+PASS scene A standard checks all PASS :: 28/28 FAIL=0 NA=20
+PASS scene A wide checks all PASS :: 28/28 FAIL=0 NA=20
+PASS scene A standard/wide hash differ :: b69145e7 vs 2a91f500
+PASS scene A wide deck wider :: 12000->16000
+PASS scene P standard checks all PASS :: 29/29 FAIL=0 NA=19
+PASS scene P wide checks all PASS :: 29/29 FAIL=0 NA=19
+PASS scene P standard/wide hash differ :: cefc40a3 vs 405b7092
+PASS scene P wide deck wider :: 12000->16000
+PASS A arch circle rise_ratio=0.12 axis/rise consistent :: rise=2880 ratio=0.12
+PASS A arch circle rise_ratio=0.12 checks PASS :: 28/28 hash=b22696a6
+PASS A arch circle rise_ratio=0.2 axis/rise consistent :: rise=4800 ratio=0.2
+PASS A arch circle rise_ratio=0.2 checks PASS :: 28/28 hash=b69145e7
+PASS A arch circle rise_ratio=0.28 axis/rise consistent :: rise=6720.000000000001 ratio=0.28
+PASS A arch circle rise_ratio=0.28 checks PASS :: 28/28 hash=453f4d94
+PASS A arch parabola rise_ratio=0.12 axis/rise consistent :: rise=2880 ratio=0.12
+PASS A arch parabola rise_ratio=0.12 checks PASS :: 28/28 hash=1b592a1e
+PASS A arch parabola rise_ratio=0.2 axis/rise consistent :: rise=4800 ratio=0.2
+PASS A arch parabola rise_ratio=0.2 checks PASS :: 28/28 hash=eedfb0ab
+PASS A arch parabola rise_ratio=0.28 axis/rise consistent :: rise=6720.000000000001 ratio=0.28
+PASS A arch parabola rise_ratio=0.28 checks PASS :: 28/28 hash=0e336b72
+PASS A arch catenary rise_ratio=0.12 axis/rise consistent :: rise=2880 ratio=0.12
+PASS A arch catenary rise_ratio=0.12 checks PASS :: 28/28 hash=fb82e9d6
+PASS A arch catenary rise_ratio=0.2 axis/rise consistent :: rise=4800 ratio=0.2
+PASS A arch catenary rise_ratio=0.2 checks PASS :: 28/28 hash=1ff45403
+PASS A arch catenary rise_ratio=0.28 axis/rise consistent :: rise=6720.000000000001 ratio=0.28
+PASS A arch catenary rise_ratio=0.28 checks PASS :: 28/28 hash=bcb97c4c
+PASS A arch axis/rise override changes hash :: b69145e7/1ff45403/453f4d94
+PASS P arch circle rise_ratio=0.12 axis/rise consistent :: rise=3600 ratio=0.12
+PASS P arch circle rise_ratio=0.12 checks PASS :: 29/29 hash=2bad58c6
+PASS P arch circle rise_ratio=0.2 axis/rise consistent :: rise=6000 ratio=0.2
+PASS P arch circle rise_ratio=0.2 checks PASS :: 29/29 hash=0a2148a0
+PASS P arch circle rise_ratio=0.28 axis/rise consistent :: rise=8400 ratio=0.28
+PASS P arch circle rise_ratio=0.28 checks PASS :: 29/29 hash=cbc107d1
+PASS P arch parabola rise_ratio=0.12 axis/rise consistent :: rise=3600 ratio=0.12
+PASS P arch parabola rise_ratio=0.12 checks PASS :: 29/29 hash=7f663f14
+PASS P arch parabola rise_ratio=0.2 axis/rise consistent :: rise=6000 ratio=0.2
+PASS P arch parabola rise_ratio=0.2 checks PASS :: 29/29 hash=456b69e8
+PASS P arch parabola rise_ratio=0.28 axis/rise consistent :: rise=8400 ratio=0.28
+PASS P arch parabola rise_ratio=0.28 checks PASS :: 29/29 hash=06ddea65
+PASS P arch catenary rise_ratio=0.12 axis/rise consistent :: rise=3600 ratio=0.12
+PASS P arch catenary rise_ratio=0.12 checks PASS :: 29/29 hash=889f0ec6
+PASS P arch catenary rise_ratio=0.2 axis/rise consistent :: rise=6000 ratio=0.2
+PASS P arch catenary rise_ratio=0.2 checks PASS :: 29/29 hash=b9b4227c
+PASS P arch catenary rise_ratio=0.28 axis/rise consistent :: rise=8400 ratio=0.28
+PASS P arch catenary rise_ratio=0.28 checks PASS :: 29/29 hash=97ded0ab
+PASS P arch axis/rise override changes hash :: cefc40a3/e75044ed/06ddea65
+PASS layout multi-span bridge length 32400 :: 32400
+PASS layout pier stations two at 11200/23200 :: [11200,23200]
+PASS layout validation passes multi-span :: []
+PASS layout width parameter changes cross-section total :: 2160->2880
+PASS layout invalid empty spans rejected :: true
+PASS layout too-small width rejected :: true
+PASS S approach grade +2% geometry/validation :: [[2,120],[2,120]]
+PASS S approach grade +2% checks PASS and ramp geometry :: hash=86245d9d FAIL=0
+PASS S approach grade -2% geometry/validation :: [[-2,-120],[-2,-120]]
+PASS S approach grade -2% checks PASS and ramp geometry :: hash=e11e80de FAIL=0
+PASS S approach grade +4% geometry/validation :: [[4,240],[4,240]]
+PASS S approach grade +4% checks PASS and ramp geometry :: hash=955204b7 FAIL=0
+PASS S explicit 0% grade preserves standard geometry/hash :: e89a586d vs e89a586d
+PASS S independent left +2% / right -2% variant passes :: 25/25 hash=5d2fedbc
+PASS S over-4% approach grade rejected at layout creation :: true
+[2026-12-16T11:47:23.706Z] VARIANT TESTS PASS=73/73 FAIL=0 NA=0
+PASS scene S standard checks all PASS :: 25/25 FAIL=0 NA=23
+PASS scene S wide checks all PASS :: 25/25 FAIL=0 NA=23
+PASS scene S standard/wide hash differ :: e89a586d vs a4705e52
+PASS scene S wide deck wider :: 12000->16000
+PASS scene C standard checks all PASS :: 26/26 FAIL=0 NA=22
+PASS scene C wide checks all PASS :: 26/26 FAIL=0 NA=22
+PASS scene C standard/wide hash differ :: 48530166 vs 2e804027
+PASS scene C wide deck wider :: 12000->16000
+PASS scene H standard checks all PASS :: 25/25 FAIL=0 NA=23
+PASS scene H wide checks all PASS :: 25/25 FAIL=0 NA=23
+PASS scene H standard/wide hash differ :: 306aaa89 vs 4abcccbf
+PASS scene H wide deck wider :: 12000->16000
+PASS scene A standard checks all PASS :: 28/28 FAIL=0 NA=20
+PASS scene A wide checks all PASS :: 28/28 FAIL=0 NA=20
+PASS scene A standard/wide hash differ :: b69145e7 vs 2a91f500
+PASS scene A wide deck wider :: 12000->16000
+PASS scene P standard checks all PASS :: 29/29 FAIL=0 NA=19
+PASS scene P wide checks all PASS :: 29/29 FAIL=0 NA=19
+PASS scene P standard/wide hash differ :: cefc40a3 vs 405b7092
+PASS scene P wide deck wider :: 12000->16000
+PASS A arch circle rise_ratio=0.12 axis/rise consistent :: rise=2880 ratio=0.12
+PASS A arch circle rise_ratio=0.12 checks PASS :: 28/28 hash=b22696a6
+PASS A arch circle rise_ratio=0.2 axis/rise consistent :: rise=4800 ratio=0.2
+PASS A arch circle rise_ratio=0.2 checks PASS :: 28/28 hash=b69145e7
+PASS A arch circle rise_ratio=0.28 axis/rise consistent :: rise=6720.000000000001 ratio=0.28
+PASS A arch circle rise_ratio=0.28 checks PASS :: 28/28 hash=453f4d94
+PASS A arch parabola rise_ratio=0.12 axis/rise consistent :: rise=2880 ratio=0.12
+PASS A arch parabola rise_ratio=0.12 checks PASS :: 28/28 hash=1b592a1e
+PASS A arch parabola rise_ratio=0.2 axis/rise consistent :: rise=4800 ratio=0.2
+PASS A arch parabola rise_ratio=0.2 checks PASS :: 28/28 hash=eedfb0ab
+PASS A arch parabola rise_ratio=0.28 axis/rise consistent :: rise=6720.000000000001 ratio=0.28
+PASS A arch parabola rise_ratio=0.28 checks PASS :: 28/28 hash=0e336b72
+PASS A arch catenary rise_ratio=0.12 axis/rise consistent :: rise=2880 ratio=0.12
+PASS A arch catenary rise_ratio=0.12 checks PASS :: 28/28 hash=fb82e9d6
+PASS A arch catenary rise_ratio=0.2 axis/rise consistent :: rise=4800 ratio=0.2
+PASS A arch catenary rise_ratio=0.2 checks PASS :: 28/28 hash=1ff45403
+PASS A arch catenary rise_ratio=0.28 axis/rise consistent :: rise=6720.000000000001 ratio=0.28
+PASS A arch catenary rise_ratio=0.28 checks PASS :: 28/28 hash=bcb97c4c
+PASS A arch axis/rise override changes hash :: b69145e7/1ff45403/453f4d94
+PASS P arch circle rise_ratio=0.12 axis/rise consistent :: rise=3600 ratio=0.12
+PASS P arch circle rise_ratio=0.12 checks PASS :: 29/29 hash=2bad58c6
+PASS P arch circle rise_ratio=0.2 axis/rise consistent :: rise=6000 ratio=0.2
+PASS P arch circle rise_ratio=0.2 checks PASS :: 29/29 hash=0a2148a0
+PASS P arch circle rise_ratio=0.28 axis/rise consistent :: rise=8400 ratio=0.28
+PASS P arch circle rise_ratio=0.28 checks PASS :: 29/29 hash=cbc107d1
+PASS P arch parabola rise_ratio=0.12 axis/rise consistent :: rise=3600 ratio=0.12
+PASS P arch parabola rise_ratio=0.12 checks PASS :: 29/29 hash=7f663f14
+PASS P arch parabola rise_ratio=0.2 axis/rise consistent :: rise=6000 ratio=0.2
+PASS P arch parabola rise_ratio=0.2 checks PASS :: 29/29 hash=456b69e8
+PASS P arch parabola rise_ratio=0.28 axis/rise consistent :: rise=8400 ratio=0.28
+PASS P arch parabola rise_ratio=0.28 checks PASS :: 29/29 hash=06ddea65
+PASS P arch catenary rise_ratio=0.12 axis/rise consistent :: rise=3600 ratio=0.12
+PASS P arch catenary rise_ratio=0.12 checks PASS :: 29/29 hash=889f0ec6
+PASS P arch catenary rise_ratio=0.2 axis/rise consistent :: rise=6000 ratio=0.2
+PASS P arch catenary rise_ratio=0.2 checks PASS :: 29/29 hash=b9b4227c
+PASS P arch catenary rise_ratio=0.28 axis/rise consistent :: rise=8400 ratio=0.28
+PASS P arch catenary rise_ratio=0.28 checks PASS :: 29/29 hash=97ded0ab
+PASS P arch axis/rise override changes hash :: cefc40a3/e75044ed/06ddea65
+PASS layout multi-span bridge length 32400 :: 32400
+PASS layout pier stations two at 11200/23200 :: [11200,23200]
+PASS layout validation passes multi-span :: []
+PASS layout width parameter changes cross-section total :: 2160->2880
+PASS layout invalid empty spans rejected :: true
+PASS layout too-small width rejected :: true
+PASS S approach grade +2% geometry/validation :: [[2,120],[2,120]]
+PASS S approach grade +2% checks PASS and ramp geometry :: hash=86245d9d FAIL=0
+PASS S approach grade -2% geometry/validation :: [[-2,-120],[-2,-120]]
+PASS S approach grade -2% checks PASS and ramp geometry :: hash=e11e80de FAIL=0
+PASS S approach grade +4% geometry/validation :: [[4,240],[4,240]]
+PASS S approach grade +4% checks PASS and ramp geometry :: hash=955204b7 FAIL=0
+PASS S explicit 0% grade preserves standard geometry/hash :: e89a586d vs e89a586d
+PASS S independent left +2% / right -2% variant passes :: 25/25 hash=5d2fedbc
+PASS S over-4% approach grade rejected at layout creation :: true

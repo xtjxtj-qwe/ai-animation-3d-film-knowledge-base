@@ -1,10 +1,10 @@
 {
   "generated_by": "tests/negative_tests.mjs",
-  "generated_at": "2026-12-16T10:16:28.405Z",
+  "generated_at": "2026-12-16T11:47:22.939Z",
   "stage": 23,
   "totals": {
-    "tests": 22,
-    "passed": 22,
+    "tests": 27,
+    "passed": 27,
     "failed": 0,
     "not_applicable": 0
   },
@@ -513,6 +513,119 @@
         {
           "id": "ARCH03",
           "error": "ARCH-RIB-1-SEG-01 不是旋转拱段"
+        }
+      ]
+    },
+    {
+      "id": "NEG-23",
+      "desc": "S +2% 坡度模型引道远端标高错误（与计算坡度不一致）",
+      "scene": "S",
+      "expected_check_ids": [
+        "LAYOUT01",
+        "LAYOUT04"
+      ],
+      "failed_check_ids": [
+        "LAYOUT01",
+        "LAYOUT04"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "LAYOUT01",
+          "error": "APPROACH-ROAD-LEFT 实际高程差与坡度计算不一致; APPROACH-ROAD-LEFT 实际计算坡度与配置不一致; APPROACH-ROAD-LEFT 引道 rise_mm 与实际高程差不一致; APPROACH-ROAD-LEFT 引道 slope_length_mm 与几何不一致; APPROACH-ROAD-LEFT 顶面远端标高与 far_top_level_mm 不一致"
+        },
+        {
+          "id": "LAYOUT04",
+          "error": "APPROACH-ROAD-LEFT 坡面旋转方向与配置坡度方向不一致"
+        }
+      ]
+    },
+    {
+      "id": "NEG-24",
+      "desc": "S +2% 坡度模型引道连接端与桥面不连续",
+      "scene": "S",
+      "expected_check_ids": [
+        "LAYOUT01",
+        "LAYOUT04"
+      ],
+      "failed_check_ids": [
+        "LAYOUT01",
+        "LAYOUT04"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "LAYOUT01",
+          "error": "APPROACH-ROAD-RIGHT 连接端标高与桥面设计标高不连续; APPROACH-ROAD-RIGHT 实际高程差与坡度计算不一致; APPROACH-ROAD-RIGHT 实际计算坡度与配置不一致; APPROACH-ROAD-RIGHT 引道 rise_mm 与实际高程差不一致; APPROACH-ROAD-RIGHT 引道 slope_length_mm 与几何不一致; APPROACH-ROAD-RIGHT 顶面连接端标高不连续"
+        },
+        {
+          "id": "LAYOUT04",
+          "error": "APPROACH-ROAD-RIGHT 连接端与桥面标高不连续"
+        }
+      ]
+    },
+    {
+      "id": "NEG-25",
+      "desc": "S +2% 坡度模型坡面几何丢失（退化为平坡 box）",
+      "scene": "S",
+      "expected_check_ids": [
+        "LAYOUT04",
+        "OV03"
+      ],
+      "failed_check_ids": [
+        "OV03",
+        "LAYOUT04"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "OV03",
+          "error": "无效 bbox: APPROACH-ROAD-LEFT"
+        },
+        {
+          "id": "LAYOUT04",
+          "error": "APPROACH-ROAD-LEFT 非零坡度未生成坡面几何"
+        }
+      ]
+    },
+    {
+      "id": "NEG-26",
+      "desc": "S 左 +2% / 右 -2% 模型左侧坡向反转",
+      "scene": "S",
+      "expected_check_ids": [
+        "LAYOUT04"
+      ],
+      "failed_check_ids": [
+        "LAYOUT04"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "LAYOUT04",
+          "error": "APPROACH-ROAD-LEFT 坡面旋转方向与配置坡度方向不一致"
+        }
+      ]
+    },
+    {
+      "id": "NEG-27",
+      "desc": "S +2% 坡度模型配置被篡改为超过 4% 上限",
+      "scene": "S",
+      "expected_check_ids": [
+        "LAYOUT01"
+      ],
+      "failed_check_ids": [
+        "LAYOUT01"
+      ],
+      "detected": true,
+      "status": "PASS",
+      "failed_details": [
+        {
+          "id": "LAYOUT01",
+          "error": "APPROACH-ROAD-LEFT 纵坡超过教学限值; APPROACH-ROAD-LEFT 实际高程差与坡度计算不一致; APPROACH-ROAD-LEFT 实际计算坡度与配置不一致; APPROACH-ROAD-LEFT 引道 grade_pct 与总布置配置不一致"
         }
       ]
     }

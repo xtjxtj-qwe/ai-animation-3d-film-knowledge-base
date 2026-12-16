@@ -121,3 +121,137 @@ PASS all models declare deck_level_mm and pier_stations :: protocol
 PASS all standard models pass checks :: scene checks
 PASS continuous and simply supported models structurally distinct :: S vs C
 PASS six bridge type schematic drawings metadata defined :: six types
+[2026-12-16T11:41:58.265Z] NODE TESTS PASS=66/66 FAIL=0 NA=0
+PASS classify positive beam :: beam :: 主梁通过支座传至桥墩/桥台，构成梁体系
+PASS classify positive arch :: arch :: 主拱圈与两端拱脚支承共同构成拱体系
+PASS classify positive rigid_frame :: rigid_frame :: 主梁与桥墩刚性连接，未通过支座形成铰接支承
+PASS classify positive cable_stayed :: cable_stayed :: 塔—斜拉索—主梁锚固组合构成斜拉体系
+PASS classify positive suspension :: suspension :: 塔—主缆—吊索—锚碇组合构成悬索体系
+PASS classify positive composite :: composite :: 检测到多种主体系组合: arch + beam
+PASS classify negative empty input :: invalid_no_primary_system :: 未识别到梁、拱、刚构、索体系或组合体系特征
+PASS classify negative arch missing springing :: invalid_arch_incomplete :: 拱桥必须有两个拱脚支承（起拱点）
+PASS classify negative cable system incomplete :: invalid_cable_system_incomplete :: 索体系特征不完整：需塔/索/锚固或主缆/吊索/锚碇成套出现
+PASS classify negative beam missing bearing_supports :: invalid_beam_incomplete :: 梁桥必须有至少两处支座支承
+PASS classify negative mixed beam+arch without combined declaration :: ambiguous_multiple_systems :: 检测到多个未声明为组合体系的主体系: arch, beam
+PASS classify negative composite only one system declared :: invalid_composite_incomplete :: 组合体系必须至少声明两种共同工作的主体系
+PASS classify negative null input :: invalid_input :: 缺少桥梁特征对象
+PASS classify negative rigid missing pier :: invalid_rigid_frame_incomplete :: 刚构体系必须同时具备主梁、桥墩与刚性连接标志
+PASS classify negative rigid missing girder :: invalid_rigid_frame_incomplete :: 刚构体系必须同时具备主梁、桥墩与刚性连接标志
+PASS classify negative rigid girder+pier without rigid joint :: invalid_beam_incomplete :: 梁桥必须有至少两处支座支承
+PASS classify negative rigid joint flag only :: invalid_rigid_frame_incomplete :: 刚构体系必须同时具备主梁、桥墩与刚性连接标志
+PASS classify negative pier only without girder :: invalid_rigid_frame_incomplete :: 仅有桥墩而无主梁，不构成刚构体系
+PASS classify composite positive arch+beam :: composite :: 检测到多种主体系组合: arch + beam
+PASS classify composite positive cable_stayed+beam :: composite :: 检测到多种主体系组合: cable_stayed + beam
+PASS classify composite positive rigid_frame+beam :: composite :: 检测到多种主体系组合: rigid_frame + beam
+PASS classify composite negative composite unknown system :: invalid_composite_unknown_system :: 组合体系包含未知主体系: truss
+PASS classify composite negative composite duplicate member :: invalid_composite_duplicate_system :: 组合体系声明存在重复成员，不能冒充两种主体系: arch + arch
+PASS classify composite negative composite arch+beam missing beam bearings :: invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: beam
+PASS classify composite negative composite arch+beam missing arch springing :: invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: arch
+PASS classify composite negative composite cable_stayed+beam missing deck anchor :: invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: cable_stayed
+PASS classify composite negative composite rigid_frame+beam missing pier :: invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: rigid_frame
+PASS component parts four-way classification :: four-way
+PASS component dictionary covers all model component types :: dictionary
+PASS config has 14 bridge modules all required :: 14
+PASS config bridge stages are 23/24/25 only :: 23,24,25
+PASS config has six bridge types :: beam,arch,rigid_frame,cable_stayed,suspension,composite
+PASS layout spans sum + 2 abutments = bridge length :: 42400
+PASS layout support stations count spans+1 :: [1200,19200,41200]
+PASS layout cross-section exact deck width :: 12000
+PASS layout z ordering deck>soffit>riverbed :: 0/-260/-8500
+PASS layout approaches at deck level both sides :: [0,0]
+PASS layout validation returns ok :: []
+PASS layout rejects negative span :: true
+PASS layout 0% flat keeps legacy road fields only :: [["id","side","x_min","x_max","top_level_mm","thickness_mm"],["id","side","x_min","x_max","top_level_mm","thickness_mm"]]
+PASS layout +2% far end raised 120mm and connected at deck level :: 120/120
+PASS layout +2% top surface ends follow left/right sign direction :: [[{"x":-6000,"z":120},{"x":0,"z":0}],[{"x":42400,"z":0},{"x":48400,"z":120}]]
+PASS layout -2% far end lowered 120mm both sides :: [-120,-120]
+PASS layout independent left +2% / right -2% supported :: [[2,120],[-2,-120]]
+PASS layout 4% boundary accepted :: 240
+PASS layout rejects grade above 4% limit :: true/true
+PASS validateLayout rejects oversize configured grade :: ["APPROACH-ROAD-LEFT 纵坡超过教学限值","APPROACH-ROAD-LEFT 实际高程差与坡度计算不一致","APPROACH-ROAD-LEFT 实际计算坡度与配置不一致","APPROACH-ROAD-LEFT 引道 grade_pct 与总布置配置不一致"]
+PASS validateLayout detects wrong far endpoint elevation :: ["APPROACH-ROAD-LEFT 实际高程差与坡度计算不一致","APPROACH-ROAD-LEFT 实际计算坡度与配置不一致","APPROACH-ROAD-LEFT 引道 rise_mm 与实际高程差不一致","APPROACH-ROAD-LEFT 引道 slope_length_mm 与几何不一致","APPROACH-ROAD-LEFT 顶面远端标高与 far_top_level_mm 不一致"]
+PASS validateLayout detects connection discontinuity :: ["APPROACH-ROAD-RIGHT 连接端标高与桥面设计标高不连续","APPROACH-ROAD-RIGHT 实际高程差与坡度计算不一致","APPROACH-ROAD-RIGHT 实际计算坡度与配置不一致","APPROACH-ROAD-RIGHT 引道 rise_mm 与实际高程差不一致","APPROACH-ROAD-RIGHT 引道 slope_length_mm 与几何不一致","APPROACH-ROAD-RIGHT 顶面连接端标高不连续"]
+PASS validateLayout detects top surface endpoint geometry mismatch :: ["APPROACH-ROAD-LEFT 顶面远端标高与 far_top_level_mm 不一致"]
+PASS sloped approach model generates ramp_slab geometry and passes checks :: 25/25 25/25
+PASS explicit 0% grade preserves standard S hash :: e89a586d
+PASS arch axis circle endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis circle arc length > span and < span+2*rise :: 26473.0
+PASS arch axis parabola endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis parabola arc length > span and < span+2*rise :: 26349.7
+PASS arch axis catenary endpoints & crown :: [[-12000,9.094947017729282e-13],[12000,9.094947017729282e-13],[0,4800]]
+PASS arch axis catenary arc length > span and < span+2*rise :: 26384.9
+PASS arch axis rejects negative rise :: true
+PASS arch axis rejects unknown type :: true
+PASS arch rise parameter changes axis length :: 24623.1 < 28330.3
+PASS five independent scene models exist :: S,C,H,A,P
+PASS all models declare deck_level_mm and pier_stations :: protocol
+PASS all standard models pass checks :: scene checks
+PASS continuous and simply supported models structurally distinct :: S vs C
+PASS six bridge type schematic drawings metadata defined :: six types
+[2026-12-16T11:47:22.352Z] NODE TESTS PASS=66/66 FAIL=0 NA=0
+PASS classify positive beam :: beam :: 主梁通过支座传至桥墩/桥台，构成梁体系
+PASS classify positive arch :: arch :: 主拱圈与两端拱脚支承共同构成拱体系
+PASS classify positive rigid_frame :: rigid_frame :: 主梁与桥墩刚性连接，未通过支座形成铰接支承
+PASS classify positive cable_stayed :: cable_stayed :: 塔—斜拉索—主梁锚固组合构成斜拉体系
+PASS classify positive suspension :: suspension :: 塔—主缆—吊索—锚碇组合构成悬索体系
+PASS classify positive composite :: composite :: 检测到多种主体系组合: arch + beam
+PASS classify negative empty input :: invalid_no_primary_system :: 未识别到梁、拱、刚构、索体系或组合体系特征
+PASS classify negative arch missing springing :: invalid_arch_incomplete :: 拱桥必须有两个拱脚支承（起拱点）
+PASS classify negative cable system incomplete :: invalid_cable_system_incomplete :: 索体系特征不完整：需塔/索/锚固或主缆/吊索/锚碇成套出现
+PASS classify negative beam missing bearing_supports :: invalid_beam_incomplete :: 梁桥必须有至少两处支座支承
+PASS classify negative mixed beam+arch without combined declaration :: ambiguous_multiple_systems :: 检测到多个未声明为组合体系的主体系: arch, beam
+PASS classify negative composite only one system declared :: invalid_composite_incomplete :: 组合体系必须至少声明两种共同工作的主体系
+PASS classify negative null input :: invalid_input :: 缺少桥梁特征对象
+PASS classify negative rigid missing pier :: invalid_rigid_frame_incomplete :: 刚构体系必须同时具备主梁、桥墩与刚性连接标志
+PASS classify negative rigid missing girder :: invalid_rigid_frame_incomplete :: 刚构体系必须同时具备主梁、桥墩与刚性连接标志
+PASS classify negative rigid girder+pier without rigid joint :: invalid_beam_incomplete :: 梁桥必须有至少两处支座支承
+PASS classify negative rigid joint flag only :: invalid_rigid_frame_incomplete :: 刚构体系必须同时具备主梁、桥墩与刚性连接标志
+PASS classify negative pier only without girder :: invalid_rigid_frame_incomplete :: 仅有桥墩而无主梁，不构成刚构体系
+PASS classify composite positive arch+beam :: composite :: 检测到多种主体系组合: arch + beam
+PASS classify composite positive cable_stayed+beam :: composite :: 检测到多种主体系组合: cable_stayed + beam
+PASS classify composite positive rigid_frame+beam :: composite :: 检测到多种主体系组合: rigid_frame + beam
+PASS classify composite negative composite unknown system :: invalid_composite_unknown_system :: 组合体系包含未知主体系: truss
+PASS classify composite negative composite duplicate member :: invalid_composite_duplicate_system :: 组合体系声明存在重复成员，不能冒充两种主体系: arch + arch
+PASS classify composite negative composite arch+beam missing beam bearings :: invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: beam
+PASS classify composite negative composite arch+beam missing arch springing :: invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: arch
+PASS classify composite negative composite cable_stayed+beam missing deck anchor :: invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: cable_stayed
+PASS classify composite negative composite rigid_frame+beam missing pier :: invalid_composite_incomplete :: 组合体系声明的主体系缺少基本结构特征: rigid_frame
+PASS component parts four-way classification :: four-way
+PASS component dictionary covers all model component types :: dictionary
+PASS config has 14 bridge modules all required :: 14
+PASS config bridge stages are 23/24/25 only :: 23,24,25
+PASS config has six bridge types :: beam,arch,rigid_frame,cable_stayed,suspension,composite
+PASS layout spans sum + 2 abutments = bridge length :: 42400
+PASS layout support stations count spans+1 :: [1200,19200,41200]
+PASS layout cross-section exact deck width :: 12000
+PASS layout z ordering deck>soffit>riverbed :: 0/-260/-8500
+PASS layout approaches at deck level both sides :: [0,0]
+PASS layout validation returns ok :: []
+PASS layout rejects negative span :: true
+PASS layout 0% flat keeps legacy road fields only :: [["id","side","x_min","x_max","top_level_mm","thickness_mm"],["id","side","x_min","x_max","top_level_mm","thickness_mm"]]
+PASS layout +2% far end raised 120mm and connected at deck level :: 120/120
+PASS layout +2% top surface ends follow left/right sign direction :: [[{"x":-6000,"z":120},{"x":0,"z":0}],[{"x":42400,"z":0},{"x":48400,"z":120}]]
+PASS layout -2% far end lowered 120mm both sides :: [-120,-120]
+PASS layout independent left +2% / right -2% supported :: [[2,120],[-2,-120]]
+PASS layout 4% boundary accepted :: 240
+PASS layout rejects grade above 4% limit :: true/true
+PASS validateLayout rejects oversize configured grade :: ["APPROACH-ROAD-LEFT 纵坡超过教学限值","APPROACH-ROAD-LEFT 实际高程差与坡度计算不一致","APPROACH-ROAD-LEFT 实际计算坡度与配置不一致","APPROACH-ROAD-LEFT 引道 grade_pct 与总布置配置不一致"]
+PASS validateLayout detects wrong far endpoint elevation :: ["APPROACH-ROAD-LEFT 实际高程差与坡度计算不一致","APPROACH-ROAD-LEFT 实际计算坡度与配置不一致","APPROACH-ROAD-LEFT 引道 rise_mm 与实际高程差不一致","APPROACH-ROAD-LEFT 引道 slope_length_mm 与几何不一致","APPROACH-ROAD-LEFT 顶面远端标高与 far_top_level_mm 不一致"]
+PASS validateLayout detects connection discontinuity :: ["APPROACH-ROAD-RIGHT 连接端标高与桥面设计标高不连续","APPROACH-ROAD-RIGHT 实际高程差与坡度计算不一致","APPROACH-ROAD-RIGHT 实际计算坡度与配置不一致","APPROACH-ROAD-RIGHT 引道 rise_mm 与实际高程差不一致","APPROACH-ROAD-RIGHT 引道 slope_length_mm 与几何不一致","APPROACH-ROAD-RIGHT 顶面连接端标高不连续"]
+PASS validateLayout detects top surface endpoint geometry mismatch :: ["APPROACH-ROAD-LEFT 顶面远端标高与 far_top_level_mm 不一致"]
+PASS sloped approach model generates ramp_slab geometry and passes checks :: 25/25 25/25
+PASS explicit 0% grade preserves standard S hash :: e89a586d
+PASS arch axis circle endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis circle arc length > span and < span+2*rise :: 26473.0
+PASS arch axis parabola endpoints & crown :: [[-12000,0],[12000,0],[0,4800]]
+PASS arch axis parabola arc length > span and < span+2*rise :: 26349.7
+PASS arch axis catenary endpoints & crown :: [[-12000,9.094947017729282e-13],[12000,9.094947017729282e-13],[0,4800]]
+PASS arch axis catenary arc length > span and < span+2*rise :: 26384.9
+PASS arch axis rejects negative rise :: true
+PASS arch axis rejects unknown type :: true
+PASS arch rise parameter changes axis length :: 24623.1 < 28330.3
+PASS five independent scene models exist :: S,C,H,A,P
+PASS all models declare deck_level_mm and pier_stations :: protocol
+PASS all standard models pass checks :: scene checks
+PASS continuous and simply supported models structurally distinct :: S vs C
+PASS six bridge type schematic drawings metadata defined :: six types

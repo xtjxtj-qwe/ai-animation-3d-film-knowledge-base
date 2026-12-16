@@ -101,9 +101,9 @@ const hs = JSON.parse(read('experiments/BridgeFoundation01/validation/hash_test_
 const vr = JSON.parse(read('experiments/BridgeFoundation01/validation/variant_test_results.json'));
 const sv = JSON.parse(read('experiments/BridgeFoundation01/validation/svg_parameter_report.json'));
 const totalActual = `model=${mc.totals.passed}/${mc.totals.failed}/${mc.totals.not_applicable} node=${nt.totals.passed}/${nt.totals.tests} neg=${ng.totals.passed}/${ng.totals.tests} hash=${hs.totals.passed}/${hs.totals.tests} variant=${vr.totals.passed}/${vr.totals.tests} svg=${sv.totals.passed}/${sv.totals.tests}`;
-const docHasTotals = README.includes('PASS 266 / FAIL 0 / NOT_APPLICABLE 214') && README.includes('39/39') && README.includes('22/22') && README.includes('21/21') && README.includes('64/64') && README.includes('78/78');
-const dataMatches = mc.totals.passed === 266 && mc.totals.failed === 0 && mc.totals.not_applicable === 214 && nt.totals.passed === 39 && ng.totals.passed === 22 && hs.totals.passed === 21 && vr.totals.passed === 64 && sv.totals.passed === 78;
-add('D21', '验证 JSON 汇总与 README/报告一致且测试无失败', 'experiments/BridgeFoundation01/validation/*.json; README.md', 'model 266/0/214, node 39/39, neg 22/22, hash 21/21, variant 64/64, svg 78/78', totalActual + ` docs=${docHasTotals}`, dataMatches && docHasTotals);
+const docHasTotals = README.includes('PASS 266 / FAIL 0 / NOT_APPLICABLE 214') && README.includes('66/66') && README.includes('27/27') && README.includes('39/39') && README.includes('73/73') && README.includes('78/78');
+const dataMatches = mc.totals.passed === 266 && mc.totals.failed === 0 && mc.totals.not_applicable === 214 && nt.totals.passed === 66 && nt.totals.tests === 66 && ng.totals.passed === 27 && ng.totals.tests === 27 && hs.totals.passed === 39 && hs.totals.tests === 39 && vr.totals.passed === 73 && vr.totals.tests === 73 && sv.totals.passed === 78 && sv.totals.tests === 78;
+add('D21', '验证 JSON 汇总与 README/报告一致且测试无失败', 'experiments/BridgeFoundation01/validation/*.json; README.md', 'model 266/0/214, node 66/66, neg 27/27, hash 39/39, variant 73/73, svg 78/78', totalActual + ` docs=${docHasTotals}`, dataMatches && docHasTotals);
 // D22 Blender/browser/video reports ok
 const bl = JSON.parse(read('experiments/BridgeFoundation01/validation/blender_geometry_report.json'));
 const bq = JSON.parse(read('experiments/BridgeFoundation01/validation/browser_qa_report.json'));
@@ -117,6 +117,15 @@ add('D23', 'README/CONVENTIONS/STAGE23_REPORT/tests README 存在且非空', 'ex
 const archiveClaim = /阶段状态[：:]\s*\*\*正式通过|当前状态[：:]\s*\*\*正式通过/.test(README) || /当前状态[：:]\s*\*\*正式通过/.test(REPORT) || idx44.includes('阶段状态：**正式通过');
 add('D24', 'README/STAGE23_REPORT/INDEX §44 均无当前状态提前写成正式通过/已归档的矛盾记录', 'README.md; STAGE23_REPORT.md; 00_Overview/INDEX.md', 'no current status = 正式通过', `archiveClaim=${archiveClaim}`, !archiveClaim);
 
+// D25 document path report PASS and self-test PASS
+const dp = JSON.parse(read('experiments/BridgeFoundation01/validation/document_path_report.json'));
+const dpOk = dp.ok === true && dp.totals.references_checked === dp.totals.passed && dp.totals.failed === 0 && dp.self_tests && dp.self_tests.failed === 0 && dp.self_tests.passed === dp.self_tests.total && dp.markdown_files_scanned >= 17;
+add('D25', '文档路径检查报告无 FAIL 且检查器自检全部通过（外部 URL 排除，缺失路径/目录误写可检出）', 'experiments/BridgeFoundation01/validation/document_path_report.json', 'references PASS=checked, FAIL=0, self PASS=total, md>=17', `files=${dp.markdown_files_scanned} total=${dp.totals.references_checked} PASS=${dp.totals.passed} FAIL=${dp.totals.failed} self=${dp.self_tests?.passed}/${dp.self_tests?.total}`, dpOk);
+// D26 review-fix records synchronized, status remains pending, GAP-165 OPEN
+const hasReview = [README, REPORT, CHANGELOG, INDEX].every(x => x.includes('BRDG-STAGE23-REVIEW-FIX-01'));
+const gap165 = gapRows['GAP-165'];
+const reviewOk = hasReview && gap165 && gap165.status === 'OPEN' && !/阶段状态：\*\*正式通过/.test(README) && !/当前状态：\*\*正式通过/.test(REPORT) && !/阶段状态：\*\*正式通过/.test(idx44) && REPORT.includes('566c1c3df1ffda15901d4f0f14a01fce405d361b');
+add('D26', '审核修正记录在 README/STAGE23_REPORT/CHANGELOG/INDEX 同步，修正基线正确，GAP-165 OPEN，状态仍为开发完成/待独立审核', 'README.md; STAGE23_REPORT.md; 00_Overview/{CHANGELOG,INDEX,GAPS}.md', 'review fix record + baseline 566c1c3 + GAP-165 OPEN + status pending', `reviewRecords=${hasReview} gap165=${gap165?.status || 'missing'} baseline=${REPORT.includes('566c1c3df1ffda15901d4f0f14a01fce405d361b')}`, reviewOk);
 const passed = checks.filter(c => c.status === 'PASS').length;
 const report = {
   generated_by: 'tests/check_document_consistency.mjs',
@@ -136,3 +145,5 @@ fs.appendFileSync(path.join(EXP, 'logs', 'document_consistency.log'), lines.join
 console.log(`Document consistency: ${passed}/${checks.length} PASS`);
 for (const c of checks.filter(c => c.status === 'FAIL')) console.log(`FAIL ${c.id} ${c.description} :: expected=${c.expected} actual=${c.actual}`);
 process.exit(report.ok ? 0 : 1);
+
+

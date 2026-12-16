@@ -42,3 +42,83 @@ PASS stableStringify key order independent :: {"a":2,"b":1}
 PASS hashOf same content identical :: 07a044d6
 PASS hashOf changed numeric value differs :: e028e096/e02b1f2d
 PASS wide variant differs only in width-derived geometry and hash :: 33 comps
+[2026-12-16T11:42:48.877Z] HASH TESTS PASS=39/39 FAIL=0 NA=0
+PASS S repeated build hash identical :: e89a586d/6f6b9dba
+PASS S standard vs wide hash differs :: e89a586d vs a4705e52
+PASS S hash format 8 hex :: e89a586d/6f6b9dba
+PASS C repeated build hash identical :: 48530166/bf6b8d45
+PASS C standard vs wide hash differs :: 48530166 vs 2e804027
+PASS C hash format 8 hex :: 48530166/bf6b8d45
+PASS H repeated build hash identical :: 306aaa89/acaf329e
+PASS H standard vs wide hash differs :: 306aaa89 vs 4abcccbf
+PASS H hash format 8 hex :: 306aaa89/acaf329e
+PASS A repeated build hash identical :: b69145e7/1fee0a42
+PASS A standard vs wide hash differs :: b69145e7 vs 2a91f500
+PASS A hash format 8 hex :: b69145e7/1fee0a42
+PASS P repeated build hash identical :: cefc40a3/3b3a057a
+PASS P standard vs wide hash differs :: cefc40a3 vs 405b7092
+PASS P hash format 8 hex :: cefc40a3/3b3a057a
+PASS A axis overrides produce distinct hashes :: b69145e7/eedfb0ab/1ff45403
+PASS A rise overrides produce distinct hashes :: b22696a6/453f4d94
+PASS stableStringify key order independent :: {"a":2,"b":1}
+PASS hashOf same content identical :: 07a044d6
+PASS hashOf changed numeric value differs :: e028e096/e02b1f2d
+PASS wide variant differs only in width-derived geometry and hash :: 33 comps
+PASS S standard hash matches pre-fix baseline :: e89a586d/6f6b9dba
+PASS S wide hash matches pre-fix baseline :: a4705e52/1adc7f29
+PASS S explicit 0% slope hash equals standard :: e89a586d/6f6b9dba
+PASS C standard hash matches pre-fix baseline :: 48530166/bf6b8d45
+PASS C wide hash matches pre-fix baseline :: 2e804027/f3182ac0
+PASS C explicit 0% slope hash equals standard :: 48530166/bf6b8d45
+PASS H standard hash matches pre-fix baseline :: 306aaa89/acaf329e
+PASS H wide hash matches pre-fix baseline :: 4abcccbf/2b9edf2e
+PASS H explicit 0% slope hash equals standard :: 306aaa89/acaf329e
+PASS A standard hash matches pre-fix baseline :: b69145e7/1fee0a42
+PASS A wide hash matches pre-fix baseline :: 2a91f500/d27e2a01
+PASS A explicit 0% slope hash equals standard :: b69145e7/1fee0a42
+PASS P standard hash matches pre-fix baseline :: cefc40a3/3b3a057a
+PASS P wide hash matches pre-fix baseline :: 405b7092/954f1a13
+PASS P explicit 0% slope hash equals standard :: cefc40a3/3b3a057a
+PASS S 2% slope hash deterministic and differs from flat :: 86245d9d/abe5d4ae
+PASS S -2% slope hash deterministic and differs from flat :: e11e80de/e03587ef
+PASS S left/right independent slope hash deterministic :: 5d2fedbc/700a090d
+[2026-12-16T11:47:23.326Z] HASH TESTS PASS=39/39 FAIL=0 NA=0
+PASS S repeated build hash identical :: e89a586d/6f6b9dba
+PASS S standard vs wide hash differs :: e89a586d vs a4705e52
+PASS S hash format 8 hex :: e89a586d/6f6b9dba
+PASS C repeated build hash identical :: 48530166/bf6b8d45
+PASS C standard vs wide hash differs :: 48530166 vs 2e804027
+PASS C hash format 8 hex :: 48530166/bf6b8d45
+PASS H repeated build hash identical :: 306aaa89/acaf329e
+PASS H standard vs wide hash differs :: 306aaa89 vs 4abcccbf
+PASS H hash format 8 hex :: 306aaa89/acaf329e
+PASS A repeated build hash identical :: b69145e7/1fee0a42
+PASS A standard vs wide hash differs :: b69145e7 vs 2a91f500
+PASS A hash format 8 hex :: b69145e7/1fee0a42
+PASS P repeated build hash identical :: cefc40a3/3b3a057a
+PASS P standard vs wide hash differs :: cefc40a3 vs 405b7092
+PASS P hash format 8 hex :: cefc40a3/3b3a057a
+PASS A axis overrides produce distinct hashes :: b69145e7/eedfb0ab/1ff45403
+PASS A rise overrides produce distinct hashes :: b22696a6/453f4d94
+PASS stableStringify key order independent :: {"a":2,"b":1}
+PASS hashOf same content identical :: 07a044d6
+PASS hashOf changed numeric value differs :: e028e096/e02b1f2d
+PASS wide variant differs only in width-derived geometry and hash :: 33 comps
+PASS S standard hash matches pre-fix baseline :: e89a586d/6f6b9dba
+PASS S wide hash matches pre-fix baseline :: a4705e52/1adc7f29
+PASS S explicit 0% slope hash equals standard :: e89a586d/6f6b9dba
+PASS C standard hash matches pre-fix baseline :: 48530166/bf6b8d45
+PASS C wide hash matches pre-fix baseline :: 2e804027/f3182ac0
+PASS C explicit 0% slope hash equals standard :: 48530166/bf6b8d45
+PASS H standard hash matches pre-fix baseline :: 306aaa89/acaf329e
+PASS H wide hash matches pre-fix baseline :: 4abcccbf/2b9edf2e
+PASS H explicit 0% slope hash equals standard :: 306aaa89/acaf329e
+PASS A standard hash matches pre-fix baseline :: b69145e7/1fee0a42
+PASS A wide hash matches pre-fix baseline :: 2a91f500/d27e2a01
+PASS A explicit 0% slope hash equals standard :: b69145e7/1fee0a42
+PASS P standard hash matches pre-fix baseline :: cefc40a3/3b3a057a
+PASS P wide hash matches pre-fix baseline :: 405b7092/954f1a13
+PASS P explicit 0% slope hash equals standard :: cefc40a3/3b3a057a
+PASS S 2% slope hash deterministic and differs from flat :: 86245d9d/abe5d4ae
+PASS S -2% slope hash deterministic and differs from flat :: e11e80de/e03587ef
+PASS S left/right independent slope hash deterministic :: 5d2fedbc/700a090d

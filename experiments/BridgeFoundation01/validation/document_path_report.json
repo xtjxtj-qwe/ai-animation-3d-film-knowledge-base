@@ -1,0 +1,2986 @@
+{
+  "generated_by": "tests/check_document_paths.mjs",
+  "generated_at": "2026-12-16T11:47:48.521Z",
+  "stage": 23,
+  "task": "BRDG-STAGE23-REVIEW-FIX-01",
+  "scope": "experiments/BridgeFoundation01/**/*.md",
+  "policy": "检查 Markdown 链接与反引号代码中的本地路径引用；外部 URL（http/https/mailto/tel/data/javascript）不纳入本地检查；相对路径不存在、引用已删除文件或把目录名误写成文件名均记为 FAIL。",
+  "markdown_files_scanned": 17,
+  "totals": {
+    "references_checked": 325,
+    "passed": 325,
+    "failed": 0,
+    "skipped_external": 0,
+    "skipped_non_path": 0
+  },
+  "self_tests": {
+    "total": 7,
+    "passed": 7,
+    "failed": 0,
+    "cases": [
+      {
+        "name": "valid knowledge path",
+        "ref": "knowledge/08_parameters_sources_and_assumptions.md",
+        "pass": true
+      },
+      {
+        "name": "deleted/wrong knowledge path fails",
+        "ref": "knowledge/07_parameters_and_sources.md",
+        "pass": true
+      },
+      {
+        "name": "nonexistent relative path fails",
+        "ref": "theory/does_not_exist.md",
+        "pass": true
+      },
+      {
+        "name": "valid drawing path",
+        "ref": "drawings/type_beam.svg",
+        "pass": true
+      },
+      {
+        "name": "directory path valid",
+        "ref": "src/core",
+        "pass": true
+      },
+      {
+        "name": "file with trailing slash fails",
+        "ref": "knowledge/08_parameters_sources_and_assumptions.md/",
+        "pass": true
+      },
+      {
+        "name": "external URL skipped",
+        "ref": "https://example.com/not-local.md",
+        "pass": true
+      }
+    ]
+  },
+  "ok": true,
+  "results": [
+    {
+      "file": "CONVENTIONS.md",
+      "line": 3,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 3,
+      "kind": "inline-code-path",
+      "ref": "00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 3,
+      "kind": "inline-code-path",
+      "ref": "DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 3,
+      "kind": "inline-code-path",
+      "ref": "AGENT_USAGE.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/AGENT_USAGE.md",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 11,
+      "kind": "inline-code-path",
+      "ref": "ArchitectureFoundation01/src/core/units.js",
+      "status": "PASS",
+      "resolved_to": "experiments/ArchitectureFoundation01/src/core/units.js",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 18,
+      "kind": "inline-code-path",
+      "ref": "config/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 18,
+      "kind": "inline-code-path",
+      "ref": "bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "src/core/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 20,
+      "kind": "inline-code-path",
+      "ref": "src/validation/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/validation",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 21,
+      "kind": "inline-code-path",
+      "ref": "src/scenes/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/scenes",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 22,
+      "kind": "inline-code-path",
+      "ref": "src/remotion/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/remotion",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 23,
+      "kind": "inline-code-path",
+      "ref": "tests/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 24,
+      "kind": "inline-code-path",
+      "ref": "lessons/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 24,
+      "kind": "inline-code-path",
+      "ref": "knowledge/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/knowledge",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 25,
+      "kind": "inline-code-path",
+      "ref": "drawings/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 25,
+      "kind": "inline-code-path",
+      "ref": "assets/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 25,
+      "kind": "inline-code-path",
+      "ref": "renders/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/renders",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 26,
+      "kind": "inline-code-path",
+      "ref": "validation/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 26,
+      "kind": "inline-code-path",
+      "ref": "logs/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 51,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 51,
+      "kind": "inline-code-path",
+      "ref": "model.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/model.js",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 52,
+      "kind": "inline-code-path",
+      "ref": "blender_build_check.py",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/blender_build_check.py",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 57,
+      "kind": "inline-code-path",
+      "ref": "checks.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/validation/checks.js",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 60,
+      "kind": "inline-code-path",
+      "ref": "validation/negative_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/negative_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 60,
+      "kind": "inline-code-path",
+      "ref": "validation/model_structure_checks.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/model_structure_checks.json",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 64,
+      "kind": "inline-code-path",
+      "ref": "check_drawings.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_drawings.mjs",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 64,
+      "kind": "inline-code-path",
+      "ref": "assets/model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 65,
+      "kind": "inline-code-path",
+      "ref": "assets/BRIDGE01_bridge_library.blend",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 66,
+      "kind": "inline-code-path",
+      "ref": "assets/model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 66,
+      "kind": "inline-code-path",
+      "ref": "model.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/model.js",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 66,
+      "kind": "inline-code-path",
+      "ref": "compare.html",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/scenes/compare.html",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 67,
+      "kind": "inline-code-path",
+      "ref": "simulation.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/simulation.js",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 67,
+      "kind": "inline-code-path",
+      "ref": "check_video.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_video.mjs",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 71,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 79,
+      "kind": "inline-code-path",
+      "ref": "validation/*.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "CONVENTIONS.md",
+      "line": 80,
+      "kind": "inline-code-path",
+      "ref": "STAGE23_REPORT.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/STAGE23_REPORT.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 3,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "kind": "inline-code-path",
+      "ref": "lessons/BRDG-01.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/BRDG-01.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "kind": "inline-code-path",
+      "ref": "BRDG-04.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/BRDG-04.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 7,
+      "kind": "inline-code-path",
+      "ref": "lessons/GLOSSARY.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/GLOSSARY.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 8,
+      "kind": "inline-code-path",
+      "ref": "knowledge/01_bridge_principles_and_composition.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/knowledge/01_bridge_principles_and_composition.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 8,
+      "kind": "inline-code-path",
+      "ref": "08_parameters_sources_and_assumptions.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/knowledge/08_parameters_sources_and_assumptions.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 9,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 10,
+      "kind": "inline-code-path",
+      "ref": "src/core/layout.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/layout.js",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 10,
+      "kind": "inline-code-path",
+      "ref": "src/core/arch_axis.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/arch_axis.js",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 10,
+      "kind": "inline-code-path",
+      "ref": "src/core/classifier.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/classifier.js",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 10,
+      "kind": "inline-code-path",
+      "ref": "src/core/model.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/model.js",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 10,
+      "kind": "inline-code-path",
+      "ref": "src/core/simulation.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/simulation.js",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 10,
+      "kind": "inline-code-path",
+      "ref": "src/validation/checks.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/validation/checks.js",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 17,
+      "kind": "inline-code-path",
+      "ref": "drawings/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 17,
+      "kind": "inline-code-path",
+      "ref": "drawings/type_*.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_arch.svg",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 18,
+      "kind": "inline-code-path",
+      "ref": "assets/model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 18,
+      "kind": "inline-code-path",
+      "ref": "assets/BRIDGE01_bridge_library.blend",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "src/scenes/index.html",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/scenes/index.html",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "scene.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/scenes/scene.js",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "compare.html",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/scenes/compare.html",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "renders/views/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/renders/views",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 20,
+      "kind": "inline-code-path",
+      "ref": "renders/BRIDGE01_bridge_foundation_lesson.mp4",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 20,
+      "kind": "inline-code-path",
+      "ref": "renders/keyframes/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/renders/keyframes",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 20,
+      "kind": "inline-code-path",
+      "ref": "renders/video_frames/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/renders/video_frames",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 21,
+      "kind": "inline-code-path",
+      "ref": "validation/*.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 21,
+      "kind": "inline-code-path",
+      "ref": "logs/*.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/blender_checks.log",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 22,
+      "kind": "inline-code-path",
+      "ref": "README.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/README.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 22,
+      "kind": "inline-code-path",
+      "ref": "CONVENTIONS.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/CONVENTIONS.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 22,
+      "kind": "inline-code-path",
+      "ref": "STAGE23_REPORT.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/STAGE23_REPORT.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 22,
+      "kind": "inline-code-path",
+      "ref": "tests/README.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/README.md",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 57,
+      "kind": "inline-code-path",
+      "ref": "experiments/ArchitectureFoundation05/node_modules",
+      "status": "PASS",
+      "resolved_to": "experiments/ArchitectureFoundation05/node_modules",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 59,
+      "kind": "inline-code-path",
+      "ref": "validation/*.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 65,
+      "kind": "inline-code-path",
+      "ref": "renders/BRIDGE01_bridge_foundation_lesson.mp4",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 66,
+      "kind": "inline-code-path",
+      "ref": "validation/document_path_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 66,
+      "kind": "inline-code-path",
+      "ref": "logs/document_path_check.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/document_path_check.log",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 66,
+      "kind": "inline-code-path",
+      "ref": "validation/render_manifest.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "error": ""
+    },
+    {
+      "file": "README.md",
+      "line": 66,
+      "kind": "inline-code-path",
+      "ref": "logs/render_manifest.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/render_manifest.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 16,
+      "kind": "inline-code-path",
+      "ref": "00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 16,
+      "kind": "inline-code-path",
+      "ref": "DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/DOMAIN_FOUNDATION_ACCEPTANCE_STANDARD.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 16,
+      "kind": "inline-code-path",
+      "ref": "AGENT_USAGE.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/AGENT_USAGE.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 16,
+      "kind": "inline-code-path",
+      "ref": "MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 22,
+      "kind": "inline-code-path",
+      "ref": "experiments/ArchitectureFoundation01/src/core/units.js",
+      "status": "PASS",
+      "resolved_to": "experiments/ArchitectureFoundation01/src/core/units.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 23,
+      "kind": "inline-code-path",
+      "ref": "CROSS_DOMAIN_3D_FOUNDATION.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 26,
+      "kind": "inline-code-path",
+      "ref": "blender_build_check.py",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/blender_build_check.py",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 28,
+      "kind": "inline-code-path",
+      "ref": "capture_scene.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/capture_scene.mjs",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 29,
+      "kind": "inline-code-path",
+      "ref": "validation/*.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 30,
+      "kind": "inline-code-path",
+      "ref": "experiments/ArchitectureFoundation05/node_modules",
+      "status": "PASS",
+      "resolved_to": "experiments/ArchitectureFoundation05/node_modules",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 34,
+      "kind": "inline-code-path",
+      "ref": "src/core/layout.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/layout.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 35,
+      "kind": "inline-code-path",
+      "ref": "src/core/arch_axis.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/arch_axis.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 36,
+      "kind": "inline-code-path",
+      "ref": "src/core/classifier.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/classifier.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 37,
+      "kind": "inline-code-path",
+      "ref": "src/core/model.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/model.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 38,
+      "kind": "inline-code-path",
+      "ref": "src/validation/checks.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/validation/checks.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 59,
+      "kind": "inline-code-path",
+      "ref": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 65,
+      "kind": "inline-code-path",
+      "ref": "INDEX.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/INDEX.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 65,
+      "kind": "inline-code-path",
+      "ref": "CHANGELOG.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/CHANGELOG.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 65,
+      "kind": "inline-code-path",
+      "ref": "GAPS.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/GAPS.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 71,
+      "kind": "inline-code-path",
+      "ref": "lessons/BRDG-01.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/BRDG-01.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 71,
+      "kind": "inline-code-path",
+      "ref": "lessons/GLOSSARY.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/GLOSSARY.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 71,
+      "kind": "inline-code-path",
+      "ref": "type_*.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_arch.svg",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 71,
+      "kind": "inline-code-path",
+      "ref": "classifier.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/classifier.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 72,
+      "kind": "inline-code-path",
+      "ref": "lessons/BRDG-02.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/BRDG-02.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 72,
+      "kind": "inline-code-path",
+      "ref": "GLOSSARY.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/GLOSSARY.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 72,
+      "kind": "inline-code-path",
+      "ref": "layout.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/layout.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 73,
+      "kind": "inline-code-path",
+      "ref": "lessons/BRDG-03.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/BRDG-03.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 73,
+      "kind": "inline-code-path",
+      "ref": "GLOSSARY.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/GLOSSARY.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 74,
+      "kind": "inline-code-path",
+      "ref": "lessons/BRDG-04.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/BRDG-04.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 74,
+      "kind": "inline-code-path",
+      "ref": "GLOSSARY.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/GLOSSARY.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 74,
+      "kind": "inline-code-path",
+      "ref": "arch_axis.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/arch_axis.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 113,
+      "kind": "inline-code-path",
+      "ref": "validation/document_consistency_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/document_consistency_report.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 113,
+      "kind": "inline-code-path",
+      "ref": "logs/document_consistency.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/document_consistency.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 114,
+      "kind": "inline-code-path",
+      "ref": "validation/render_manifest.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 114,
+      "kind": "inline-code-path",
+      "ref": "logs/render_manifest.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/render_manifest.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 116,
+      "kind": "inline-code-path",
+      "ref": "validation/*.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 120,
+      "kind": "inline-code-path",
+      "ref": "renders/BRIDGE01_bridge_foundation_lesson.mp4",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 123,
+      "kind": "inline-code-path",
+      "ref": "simulation.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/simulation.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 123,
+      "kind": "inline-code-path",
+      "ref": "validation/video_frame_object_evidence.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/video_frame_object_evidence.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 158,
+      "kind": "inline-code-path",
+      "ref": "package.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/package.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 168,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 169,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/src/core/{layout,arch_axis,classifier,model,simulation}.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/layout.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 170,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/src/validation/checks.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/validation/checks.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 171,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/src/scenes/{index.html,scene.js,compare.html}",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/scenes/index.html",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 172,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/src/remotion/index.tsx",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/remotion/index.tsx",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 173,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/tests/*",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/blender_build_check.py",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 173,
+      "kind": "inline-code-path",
+      "ref": "tests/README.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/README.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 174,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/validation/*.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 175,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/logs/*.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/blender_checks.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 176,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/assets/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 176,
+      "kind": "inline-code-path",
+      "ref": "model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 176,
+      "kind": "inline-code-path",
+      "ref": "BRIDGE01_bridge_library.blend",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 177,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/drawings/*.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/A_elevation.svg",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 178,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/renders/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/renders",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 179,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/lessons/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 179,
+      "kind": "inline-code-path",
+      "ref": "knowledge/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/knowledge",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 180,
+      "kind": "inline-code-path",
+      "ref": "experiments/BridgeFoundation01/{README,CONVENTIONS,STAGE23_REPORT}.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/README.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 181,
+      "kind": "inline-code-path",
+      "ref": "00_Overview/{MULTI_DOMAIN_3D_LEARNING_ROADMAP,INDEX,CHANGELOG,GAPS}.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 182,
+      "kind": "inline-code-path",
+      "ref": "package.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/package.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 207,
+      "kind": "inline-code-path",
+      "ref": "layout.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/layout.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 208,
+      "kind": "inline-code-path",
+      "ref": "lessons/BRDG-01.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/BRDG-01.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 208,
+      "kind": "inline-code-path",
+      "ref": "knowledge/",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/knowledge",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 208,
+      "kind": "inline-code-path",
+      "ref": "knowledge/08_parameters_sources_and_assumptions.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/knowledge/08_parameters_sources_and_assumptions.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 208,
+      "kind": "inline-code-path",
+      "ref": "drawings/type_*.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_arch.svg",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 208,
+      "kind": "inline-code-path",
+      "ref": "tests/check_document_paths.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_document_paths.mjs",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 212,
+      "kind": "inline-code-path",
+      "ref": "src/core/classifier.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/classifier.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 212,
+      "kind": "inline-code-path",
+      "ref": "src/core/layout.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/layout.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 212,
+      "kind": "inline-code-path",
+      "ref": "src/core/model.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/model.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 212,
+      "kind": "inline-code-path",
+      "ref": "src/core/simulation.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/simulation.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 212,
+      "kind": "inline-code-path",
+      "ref": "src/validation/checks.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/validation/checks.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 213,
+      "kind": "inline-code-path",
+      "ref": "tests/node_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/node_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 213,
+      "kind": "inline-code-path",
+      "ref": "tests/negative_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/negative_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 213,
+      "kind": "inline-code-path",
+      "ref": "tests/hash_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/hash_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 213,
+      "kind": "inline-code-path",
+      "ref": "tests/variant_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/variant_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 213,
+      "kind": "inline-code-path",
+      "ref": "tests/check_document_paths.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_document_paths.mjs",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 213,
+      "kind": "inline-code-path",
+      "ref": "tests/check_document_consistency.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_document_consistency.mjs",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 214,
+      "kind": "inline-code-path",
+      "ref": "lessons/BRDG-01.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/lessons/BRDG-01.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 214,
+      "kind": "inline-code-path",
+      "ref": "README.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/README.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 214,
+      "kind": "inline-code-path",
+      "ref": "tests/README.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/README.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 214,
+      "kind": "inline-code-path",
+      "ref": "STAGE23_REPORT.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/STAGE23_REPORT.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 214,
+      "kind": "inline-code-path",
+      "ref": "00_Overview/{CHANGELOG,INDEX,GAPS}.md",
+      "status": "PASS",
+      "resolved_to": "00_Overview/CHANGELOG.md",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 215,
+      "kind": "inline-code-path",
+      "ref": "validation/{model_structure_checks,node_test_results,negative_test_results,hash_test_results,variant_test_results,document_path_report,document_consistency_report,render_manifest}.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/model_structure_checks.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 215,
+      "kind": "inline-code-path",
+      "ref": "logs/{node_tests,negative_tests,hash_tests,variant_tests,model_checks,document_path_check,document_consistency,render_manifest}.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/node_tests.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 216,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 216,
+      "kind": "inline-code-path",
+      "ref": "assets/model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 216,
+      "kind": "inline-code-path",
+      "ref": "assets/BRIDGE01_bridge_library.blend",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 220,
+      "kind": "inline-code-path",
+      "ref": "logs/node_tests.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/node_tests.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 221,
+      "kind": "inline-code-path",
+      "ref": "logs/model_checks.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/model_checks.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 222,
+      "kind": "inline-code-path",
+      "ref": "logs/negative_tests.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/negative_tests.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 223,
+      "kind": "inline-code-path",
+      "ref": "logs/variant_tests.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/variant_tests.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 224,
+      "kind": "inline-code-path",
+      "ref": "logs/hash_tests.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/hash_tests.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 226,
+      "kind": "inline-code-path",
+      "ref": "validation/document_path_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 226,
+      "kind": "inline-code-path",
+      "ref": "logs/document_path_check.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/document_path_check.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 227,
+      "kind": "inline-code-path",
+      "ref": "logs/document_consistency.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/document_consistency.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 228,
+      "kind": "inline-code-path",
+      "ref": "logs/render_manifest.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/render_manifest.log",
+      "error": ""
+    },
+    {
+      "file": "STAGE23_REPORT.md",
+      "line": 245,
+      "kind": "inline-code-path",
+      "ref": "validation/render_manifest.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/01_bridge_principles_and_composition.md",
+      "line": 25,
+      "kind": "inline-code-path",
+      "ref": "src/core/classifier.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/classifier.js",
+      "error": ""
+    },
+    {
+      "file": "knowledge/01_bridge_principles_and_composition.md",
+      "line": 25,
+      "kind": "inline-code-path",
+      "ref": "validation/node_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/node_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/02_bridge_components_dictionary.md",
+      "line": 5,
+      "kind": "inline-code-path",
+      "ref": "src/core/classifier.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/classifier.js",
+      "error": ""
+    },
+    {
+      "file": "knowledge/02_bridge_components_dictionary.md",
+      "line": 23,
+      "kind": "inline-code-path",
+      "ref": "S_plan.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/S_plan.svg",
+      "error": ""
+    },
+    {
+      "file": "knowledge/02_bridge_components_dictionary.md",
+      "line": 23,
+      "kind": "inline-code-path",
+      "ref": "A_elevation.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/A_elevation.svg",
+      "error": ""
+    },
+    {
+      "file": "knowledge/02_bridge_components_dictionary.md",
+      "line": 23,
+      "kind": "inline-code-path",
+      "ref": "type_arch.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_arch.svg",
+      "error": ""
+    },
+    {
+      "file": "knowledge/03_classification_logic.md",
+      "line": 5,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "knowledge/03_classification_logic.md",
+      "line": 5,
+      "kind": "inline-code-path",
+      "ref": "drawings/type_*.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_arch.svg",
+      "error": ""
+    },
+    {
+      "file": "knowledge/03_classification_logic.md",
+      "line": 21,
+      "kind": "inline-code-path",
+      "ref": "tests/node_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/node_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/04_layout_and_alignment_method.md",
+      "line": 5,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "knowledge/04_layout_and_alignment_method.md",
+      "line": 5,
+      "kind": "inline-code-path",
+      "ref": "src/core/model.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/model.js",
+      "error": ""
+    },
+    {
+      "file": "knowledge/04_layout_and_alignment_method.md",
+      "line": 27,
+      "kind": "inline-code-path",
+      "ref": "assets/model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/04_layout_and_alignment_method.md",
+      "line": 27,
+      "kind": "inline-code-path",
+      "ref": "check_drawings.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_drawings.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/04_layout_and_alignment_method.md",
+      "line": 28,
+      "kind": "inline-code-path",
+      "ref": "src/scenes/scene.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/scenes/scene.js",
+      "error": ""
+    },
+    {
+      "file": "knowledge/05_girder_bridge_modeling.md",
+      "line": 27,
+      "kind": "inline-code-path",
+      "ref": "variant_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/variant_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/06_arch_bridge_modeling.md",
+      "line": 5,
+      "kind": "inline-code-path",
+      "ref": "src/core/arch_axis.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/arch_axis.js",
+      "error": ""
+    },
+    {
+      "file": "knowledge/06_arch_bridge_modeling.md",
+      "line": 34,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "knowledge/06_arch_bridge_modeling.md",
+      "line": 35,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "knowledge/06_arch_bridge_modeling.md",
+      "line": 36,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "knowledge/06_arch_bridge_modeling.md",
+      "line": 37,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "knowledge/06_arch_bridge_modeling.md",
+      "line": 38,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 20,
+      "kind": "inline-code-path",
+      "ref": "tests/run_model_checks.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/run_model_checks.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 20,
+      "kind": "inline-code-path",
+      "ref": "validation/model_structure_checks.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/model_structure_checks.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 21,
+      "kind": "inline-code-path",
+      "ref": "tests/node_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/node_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 21,
+      "kind": "inline-code-path",
+      "ref": "validation/node_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/node_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 22,
+      "kind": "inline-code-path",
+      "ref": "tests/negative_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/negative_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 22,
+      "kind": "inline-code-path",
+      "ref": "validation/negative_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/negative_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 23,
+      "kind": "inline-code-path",
+      "ref": "tests/hash_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/hash_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 23,
+      "kind": "inline-code-path",
+      "ref": "validation/hash_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/hash_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 24,
+      "kind": "inline-code-path",
+      "ref": "tests/variant_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/variant_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 24,
+      "kind": "inline-code-path",
+      "ref": "validation/variant_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/variant_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 25,
+      "kind": "inline-code-path",
+      "ref": "tests/check_drawings.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_drawings.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 25,
+      "kind": "inline-code-path",
+      "ref": "validation/svg_parameter_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/svg_parameter_report.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 26,
+      "kind": "inline-code-path",
+      "ref": "tests/blender_build_check.py",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/blender_build_check.py",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 26,
+      "kind": "inline-code-path",
+      "ref": "validation/blender_geometry_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 27,
+      "kind": "inline-code-path",
+      "ref": "tests/capture_scene.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/capture_scene.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 27,
+      "kind": "inline-code-path",
+      "ref": "validation/browser_qa_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/browser_qa_report.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 28,
+      "kind": "inline-code-path",
+      "ref": "tests/check_video.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_video.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 28,
+      "kind": "inline-code-path",
+      "ref": "validation/video_render_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/video_render_report.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 34,
+      "kind": "inline-code-path",
+      "ref": "negative_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/negative_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 45,
+      "kind": "inline-code-path",
+      "ref": "assets/model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/07_validation_and_truthfulness.md",
+      "line": 45,
+      "kind": "inline-code-path",
+      "ref": "validation/*.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/08_parameters_sources_and_assumptions.md",
+      "line": 5,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "knowledge/08_parameters_sources_and_assumptions.md",
+      "line": 29,
+      "kind": "inline-code-path",
+      "ref": "assets/model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "knowledge/08_parameters_sources_and_assumptions.md",
+      "line": 29,
+      "kind": "inline-code-path",
+      "ref": "validation/*.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 21,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 21,
+      "kind": "inline-code-path",
+      "ref": "src/core/classifier.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/classifier.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 42,
+      "kind": "inline-code-path",
+      "ref": "validation/node_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/node_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 52,
+      "kind": "inline-code-path",
+      "ref": "knowledge/08_parameters_sources_and_assumptions.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/knowledge/08_parameters_sources_and_assumptions.md",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 56,
+      "kind": "inline-code-path",
+      "ref": "drawings/type_beam.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_beam.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 56,
+      "kind": "inline-code-path",
+      "ref": "type_arch.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_arch.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 56,
+      "kind": "inline-code-path",
+      "ref": "type_rigid_frame.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_rigid_frame.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 56,
+      "kind": "inline-code-path",
+      "ref": "type_cable_stayed.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_cable_stayed.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 56,
+      "kind": "inline-code-path",
+      "ref": "type_suspension.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_suspension.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 56,
+      "kind": "inline-code-path",
+      "ref": "type_composite.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_composite.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 57,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 57,
+      "kind": "inline-code-path",
+      "ref": "src/core/classifier.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/classifier.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-01.md",
+      "line": 60,
+      "kind": "inline-code-path",
+      "ref": "tests/node_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/node_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-02.md",
+      "line": 8,
+      "kind": "inline-code-path",
+      "ref": "src/core/layout.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/layout.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-02.md",
+      "line": 8,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-02.md",
+      "line": 36,
+      "kind": "inline-code-path",
+      "ref": "validation/variant_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/variant_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-02.md",
+      "line": 75,
+      "kind": "inline-code-path",
+      "ref": "src/scenes/scene.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/scenes/scene.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-02.md",
+      "line": 76,
+      "kind": "inline-code-path",
+      "ref": "tests/check_drawings.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_drawings.mjs",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-02.md",
+      "line": 76,
+      "kind": "inline-code-path",
+      "ref": "assets/model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-02.md",
+      "line": 80,
+      "kind": "inline-code-path",
+      "ref": "src/core/layout.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/layout.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-02.md",
+      "line": 81,
+      "kind": "inline-code-path",
+      "ref": "config/bridge_params.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-02.md",
+      "line": 83,
+      "kind": "inline-code-path",
+      "ref": "variant_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/variant_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 29,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 30,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 31,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 32,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 42,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 81,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 90,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 91,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 92,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 93,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 94,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 95,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 99,
+      "kind": "inline-code-path",
+      "ref": "src/core/model.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/model.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-03.md",
+      "line": 100,
+      "kind": "inline-code-path",
+      "ref": "src/validation/checks.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/validation/checks.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 8,
+      "kind": "inline-code-path",
+      "ref": "src/core/arch_axis.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/arch_axis.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 24,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 31,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 33,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 39,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 41,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 46,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 69,
+      "kind": "inline-code-path",
+      "ref": "/",
+      "status": "PASS",
+      "resolved_to": "../../../..",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 84,
+      "kind": "inline-code-path",
+      "ref": "src/core/arch_axis.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/arch_axis.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 86,
+      "kind": "inline-code-path",
+      "ref": "variant_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/variant_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 87,
+      "kind": "inline-code-path",
+      "ref": "drawings/A_elevation.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/A_elevation.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 87,
+      "kind": "inline-code-path",
+      "ref": "A_plan.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/A_plan.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 87,
+      "kind": "inline-code-path",
+      "ref": "A_section.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/A_section.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 87,
+      "kind": "inline-code-path",
+      "ref": "P_elevation.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/P_elevation.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 87,
+      "kind": "inline-code-path",
+      "ref": "P_plan.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/P_plan.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 87,
+      "kind": "inline-code-path",
+      "ref": "P_section.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/P_section.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/BRDG-04.md",
+      "line": 87,
+      "kind": "inline-code-path",
+      "ref": "type_arch.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/type_arch.svg",
+      "error": ""
+    },
+    {
+      "file": "lessons/GLOSSARY.md",
+      "line": 5,
+      "kind": "inline-code-path",
+      "ref": "checks.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/validation/checks.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/GLOSSARY.md",
+      "line": 6,
+      "kind": "inline-code-path",
+      "ref": "model.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/model.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/GLOSSARY.md",
+      "line": 14,
+      "kind": "inline-code-path",
+      "ref": "arch_axis.js",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/src/core/arch_axis.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/GLOSSARY.md",
+      "line": 31,
+      "kind": "inline-code-path",
+      "ref": "units.js",
+      "status": "PASS",
+      "resolved_to": "experiments/ArchitectureFoundation01/src/core/units.js",
+      "error": ""
+    },
+    {
+      "file": "lessons/GLOSSARY.md",
+      "line": 31,
+      "kind": "inline-code-path",
+      "ref": "hash_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/hash_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 7,
+      "kind": "inline-code-path",
+      "ref": "tests/export_model_dump.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/export_model_dump.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 7,
+      "kind": "inline-code-path",
+      "ref": "assets/model_dump.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 7,
+      "kind": "inline-code-path",
+      "ref": "logs/export_model_dump.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/export_model_dump.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 8,
+      "kind": "inline-code-path",
+      "ref": "tests/run_model_checks.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/run_model_checks.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 8,
+      "kind": "inline-code-path",
+      "ref": "validation/model_structure_checks.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/model_structure_checks.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 8,
+      "kind": "inline-code-path",
+      "ref": "logs/model_checks.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/model_checks.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 9,
+      "kind": "inline-code-path",
+      "ref": "tests/node_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/node_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 9,
+      "kind": "inline-code-path",
+      "ref": "validation/node_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/node_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 9,
+      "kind": "inline-code-path",
+      "ref": "logs/node_tests.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/node_tests.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 10,
+      "kind": "inline-code-path",
+      "ref": "tests/negative_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/negative_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 10,
+      "kind": "inline-code-path",
+      "ref": "validation/negative_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/negative_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 10,
+      "kind": "inline-code-path",
+      "ref": "logs/negative_tests.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/negative_tests.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 11,
+      "kind": "inline-code-path",
+      "ref": "tests/hash_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/hash_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 11,
+      "kind": "inline-code-path",
+      "ref": "validation/hash_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/hash_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 11,
+      "kind": "inline-code-path",
+      "ref": "logs/hash_tests.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/hash_tests.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 12,
+      "kind": "inline-code-path",
+      "ref": "tests/variant_tests.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/variant_tests.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 12,
+      "kind": "inline-code-path",
+      "ref": "validation/variant_test_results.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/variant_test_results.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 12,
+      "kind": "inline-code-path",
+      "ref": "logs/variant_tests.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/variant_tests.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 13,
+      "kind": "inline-code-path",
+      "ref": "tests/generate_drawings.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/generate_drawings.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 13,
+      "kind": "inline-code-path",
+      "ref": "drawings/*.svg",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/drawings/A_elevation.svg",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 13,
+      "kind": "inline-code-path",
+      "ref": "logs/generate_drawings.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/generate_drawings.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 14,
+      "kind": "inline-code-path",
+      "ref": "tests/check_drawings.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_drawings.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 14,
+      "kind": "inline-code-path",
+      "ref": "validation/svg_parameter_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/svg_parameter_report.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 14,
+      "kind": "inline-code-path",
+      "ref": "logs/svg_parameter_check.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/svg_parameter_check.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 15,
+      "kind": "inline-code-path",
+      "ref": "tests/blender_build_check.py",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/blender_build_check.py",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 15,
+      "kind": "inline-code-path",
+      "ref": "assets/BRIDGE01_bridge_library.blend",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 15,
+      "kind": "inline-code-path",
+      "ref": "validation/blender_geometry_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 15,
+      "kind": "inline-code-path",
+      "ref": "logs/blender_checks.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/blender_checks.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 16,
+      "kind": "inline-code-path",
+      "ref": "tests/browser_harness.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/browser_harness.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 16,
+      "kind": "inline-code-path",
+      "ref": "logs/browser_qa.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/browser_qa.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 17,
+      "kind": "inline-code-path",
+      "ref": "tests/capture_scene.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/capture_scene.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 17,
+      "kind": "inline-code-path",
+      "ref": "validation/browser_qa_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/browser_qa_report.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 17,
+      "kind": "inline-code-path",
+      "ref": "validation/scene_screenshots.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/scene_screenshots.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 17,
+      "kind": "inline-code-path",
+      "ref": "renders/views/*.png",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/renders/views/A_overview.png",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 17,
+      "kind": "inline-code-path",
+      "ref": "logs/browser_qa.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/browser_qa.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 18,
+      "kind": "inline-code-path",
+      "ref": "tests/check_video.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_video.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 18,
+      "kind": "inline-code-path",
+      "ref": "validation/video_render_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/video_render_report.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 18,
+      "kind": "inline-code-path",
+      "ref": "validation/video_frame_object_evidence.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/video_frame_object_evidence.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 18,
+      "kind": "inline-code-path",
+      "ref": "logs/video_check.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/video_check.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "tests/check_document_consistency.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_document_consistency.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "validation/document_consistency_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/document_consistency_report.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "logs/document_consistency.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/document_consistency.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "tests/check_document_paths.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/check_document_paths.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "validation/document_path_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 19,
+      "kind": "inline-code-path",
+      "ref": "logs/document_path_check.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/document_path_check.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 20,
+      "kind": "inline-code-path",
+      "ref": "tests/write_render_manifest.mjs",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/write_render_manifest.mjs",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 20,
+      "kind": "inline-code-path",
+      "ref": "validation/render_manifest.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 20,
+      "kind": "inline-code-path",
+      "ref": "logs/render_manifest.log",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/logs/render_manifest.log",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 24,
+      "kind": "inline-code-path",
+      "ref": "README.md",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/tests/README.md",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 24,
+      "kind": "inline-code-path",
+      "ref": "package.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/package.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 31,
+      "kind": "inline-code-path",
+      "ref": "validation/*.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 37,
+      "kind": "inline-code-path",
+      "ref": "validation/document_path_report.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "error": ""
+    },
+    {
+      "file": "tests/README.md",
+      "line": 41,
+      "kind": "inline-code-path",
+      "ref": "validation/render_manifest.json",
+      "status": "PASS",
+      "resolved_to": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "error": ""
+    }
+  ]
+}

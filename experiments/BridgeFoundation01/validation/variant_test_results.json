@@ -1,10 +1,10 @@
 {
   "generated_by": "tests/variant_tests.mjs",
-  "generated_at": "2026-12-16T10:16:29.384Z",
+  "generated_at": "2026-12-16T11:47:23.704Z",
   "stage": 23,
   "totals": {
-    "tests": 64,
-    "passed": 64,
+    "tests": 73,
+    "passed": 73,
     "failed": 0,
     "not_applicable": 0
   },
@@ -326,6 +326,51 @@
     },
     {
       "name": "layout too-small width rejected",
+      "status": "PASS",
+      "detail": "true"
+    },
+    {
+      "name": "S approach grade +2% geometry/validation",
+      "status": "PASS",
+      "detail": "[[2,120],[2,120]]"
+    },
+    {
+      "name": "S approach grade +2% checks PASS and ramp geometry",
+      "status": "PASS",
+      "detail": "hash=86245d9d FAIL=0"
+    },
+    {
+      "name": "S approach grade -2% geometry/validation",
+      "status": "PASS",
+      "detail": "[[-2,-120],[-2,-120]]"
+    },
+    {
+      "name": "S approach grade -2% checks PASS and ramp geometry",
+      "status": "PASS",
+      "detail": "hash=e11e80de FAIL=0"
+    },
+    {
+      "name": "S approach grade +4% geometry/validation",
+      "status": "PASS",
+      "detail": "[[4,240],[4,240]]"
+    },
+    {
+      "name": "S approach grade +4% checks PASS and ramp geometry",
+      "status": "PASS",
+      "detail": "hash=955204b7 FAIL=0"
+    },
+    {
+      "name": "S explicit 0% grade preserves standard geometry/hash",
+      "status": "PASS",
+      "detail": "e89a586d vs e89a586d"
+    },
+    {
+      "name": "S independent left +2% / right -2% variant passes",
+      "status": "PASS",
+      "detail": "25/25 hash=5d2fedbc"
+    },
+    {
+      "name": "S over-4% approach grade rejected at layout creation",
       "status": "PASS",
       "detail": "true"
     }

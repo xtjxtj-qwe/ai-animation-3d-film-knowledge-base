@@ -20,7 +20,7 @@ const pos = {
   rigid_frame: { has_girder: true, has_pier: true, has_rigid_pier_joint: true },
   cable_stayed: { has_tower: true, has_stay_cables: true, has_deck_anchor: true },
   suspension: { has_tower: true, has_main_cable: true, has_hangers: true, has_anchorage: true },
-  composite: { has_arch_rib: true, springing_supports: ['a', 'b'], combined_systems: ['arch', 'beam'] }
+  composite: { has_arch_rib: true, springing_supports: ['a', 'b'], has_girder: true, bearing_supports: ['a', 'b'], combined_systems: ['arch', 'beam'] }
 };
 for (const [expect, feat] of Object.entries(pos)) {
   const r = Cl.classifyBridge(feat);
@@ -40,6 +40,44 @@ for (const [name, [feat, exp]] of Object.entries(negs)) {
   const r = Cl.classifyBridge(feat);
   add(`classify negative ${name}`, r.type === exp, `${r.type} :: ${r.reason}`);
 }
+// BRDG-01 审核修正：刚构桥必要条件（主梁 + 桥墩 + 刚性连接）缺一不可
+const rigidNegs = {
+  'rigid missing pier': [{ has_girder: true, has_rigid_pier_joint: true }, 'invalid_rigid_frame_incomplete'],
+  'rigid missing girder': [{ has_pier: true, has_rigid_pier_joint: true }, 'invalid_rigid_frame_incomplete'],
+  'rigid girder+pier without rigid joint': [{ has_girder: true, has_pier: true }, 'invalid_beam_incomplete'],
+  'rigid joint flag only': [{ has_rigid_pier_joint: true }, 'invalid_rigid_frame_incomplete'],
+  'pier only without girder': [{ has_pier: true }, 'invalid_rigid_frame_incomplete']
+};
+for (const [name, [feat, exp]] of Object.entries(rigidNegs)) {
+  const r = Cl.classifyBridge(feat);
+  add(`classify negative ${name}`, r.type === exp && r.type !== 'rigid_frame', `${r.type} :: ${r.reason}`);
+}
+// BRDG-01 审核修正：组合体系必须声明两个不同已知体系，且各自主体系基本特征齐全
+const archFeat = { has_arch_rib: true, springing_supports: ['a', 'b'] };
+const beamFeat = { has_girder: true, bearing_supports: ['a', 'b'] };
+const cableStayFeat = { has_tower: true, has_stay_cables: true, has_deck_anchor: true };
+const rigidFeat = { has_girder: true, has_pier: true, has_rigid_pier_joint: true };
+const compPos = {
+  'arch+beam': Object.assign({}, archFeat, beamFeat, { combined_systems: ['arch', 'beam'] }),
+  'cable_stayed+beam': Object.assign({}, cableStayFeat, beamFeat, { combined_systems: ['cable_stayed', 'beam'] }),
+  'rigid_frame+beam': Object.assign({}, rigidFeat, { bearing_supports: ['a', 'b'], combined_systems: ['rigid_frame', 'beam'] })
+};
+for (const [name, feat] of Object.entries(compPos)) {
+  const r = Cl.classifyBridge(feat);
+  add(`classify composite positive ${name}`, r.type === 'composite', `${r.type} :: ${r.reason}`);
+}
+const compNegs = {
+  'composite unknown system': [Object.assign({}, archFeat, { combined_systems: ['arch', 'truss'] }), 'invalid_composite_unknown_system'],
+  'composite duplicate member': [Object.assign({}, archFeat, { combined_systems: ['arch', 'arch'] }), 'invalid_composite_duplicate_system'],
+  'composite arch+beam missing beam bearings': [Object.assign({}, archFeat, { has_girder: true, combined_systems: ['arch', 'beam'] }), 'invalid_composite_incomplete'],
+  'composite arch+beam missing arch springing': [Object.assign({}, beamFeat, { has_arch_rib: true, combined_systems: ['arch', 'beam'] }), 'invalid_composite_incomplete'],
+  'composite cable_stayed+beam missing deck anchor': [Object.assign({}, beamFeat, { has_tower: true, has_stay_cables: true, combined_systems: ['cable_stayed', 'beam'] }), 'invalid_composite_incomplete'],
+  'composite rigid_frame+beam missing pier': [Object.assign({}, beamFeat, { has_rigid_pier_joint: true, combined_systems: ['rigid_frame', 'beam'] }), 'invalid_composite_incomplete']
+};
+for (const [name, [feat, exp]] of Object.entries(compNegs)) {
+  const r = Cl.classifyBridge(feat);
+  add(`classify composite negative ${name}`, r.type === exp && r.type !== 'composite', `${r.type} :: ${r.reason}`);
+}
 // 构件四分法
 add('component parts four-way classification', Cl.classifyComponent('deck_slab') === 'superstructure' && Cl.classifyComponent('abutment') === 'substructure' && Cl.classifyComponent('bearing') === 'bearing' && Cl.classifyComponent('barrier') === 'accessory' && Cl.classifyComponent('nope') === 'unknown', 'four-way');
 add('component dictionary covers all model component types', (() => { for (const s of M.SCENES) for (const c of M.build(s, 'standard').components) if (Cl.classifyComponent(c.type) === 'unknown') return false; return true; })(), 'dictionary');
@@ -56,6 +94,37 @@ add('layout approaches at deck level both sides', l.approach_roads.length === 2 
 add('layout validation returns ok', Layout.validateLayout(l).ok, JSON.stringify(Layout.validateLayout(l).errors));
 let invalid = false; try { Layout.createLayout({ spans_mm: [-1000], deck_width_mm: 12000 }); } catch { invalid = true; }
 add('layout rejects negative span', invalid, String(invalid));
+
+// BRDG-02 审核修正：引道纵坡真实几何表达（+ 远端高于连接端；- 远端低于连接端）
+const baseLay = { spans_mm: [18000, 22000], deck_width_mm: 12000, lane_count: 4, approach_length_mm: 6000 };
+const flatRoads = l.approach_roads;
+add('layout 0% flat keeps legacy road fields only', flatRoads.every(a => !('far_top_level_mm' in a) && !('top_surface_ends_mm' in a) && a.top_level_mm === 0), JSON.stringify(flatRoads.map(a => Object.keys(a))));
+const layUp = Layout.createLayout(Object.assign({}, baseLay, { approach_grade_pct: 2 }));
+const layDown = Layout.createLayout(Object.assign({}, baseLay, { approach_grade_pct: -2 }));
+const layLR = Layout.createLayout(Object.assign({}, baseLay, { approach_grade_left_pct: 2, approach_grade_right_pct: -2 }));
+const lay4 = Layout.createLayout(Object.assign({}, baseLay, { approach_grade_pct: 4 }));
+const layL = layUp.approach_roads[0], layR = layUp.approach_roads[1];
+add('layout +2% far end raised 120mm and connected at deck level', Math.abs(layL.far_top_level_mm - 120) < 1e-6 && Math.abs(layR.far_top_level_mm - 120) < 1e-6 && layL.connection_top_level_mm === 0 && layR.connection_top_level_mm === 0 && Layout.validateLayout(layUp).ok, `${layL.far_top_level_mm}/${layR.far_top_level_mm}`);
+add('layout +2% top surface ends follow left/right sign direction', layL.top_surface_ends_mm[0].z === 120 && layL.top_surface_ends_mm[1].z === 0 && layR.top_surface_ends_mm[0].z === 0 && layR.top_surface_ends_mm[1].z === 120, JSON.stringify([layL.top_surface_ends_mm, layR.top_surface_ends_mm]));
+add('layout -2% far end lowered 120mm both sides', layDown.approach_roads.every(a => Math.abs(a.far_top_level_mm + 120) < 1e-6 && a.top_surface_ends_mm.some(p => p.z === -120)) && Layout.validateLayout(layDown).ok, JSON.stringify(layDown.approach_roads.map(a => a.far_top_level_mm)));
+add('layout independent left +2% / right -2% supported', layLR.approach_roads[0].grade_pct === 2 && layLR.approach_roads[1].grade_pct === -2 && Math.abs(layLR.approach_roads[0].far_top_level_mm - 120) < 1e-6 && Math.abs(layLR.approach_roads[1].far_top_level_mm + 120) < 1e-6 && Layout.validateLayout(layLR).ok, JSON.stringify(layLR.approach_roads.map(a => [a.grade_pct, a.far_top_level_mm])));
+add('layout 4% boundary accepted', Math.abs(lay4.approach_roads[0].far_top_level_mm - 240) < 1e-6 && Layout.validateLayout(lay4).ok, String(lay4.approach_roads[0].far_top_level_mm));
+let badUp = false; try { Layout.createLayout(Object.assign({}, baseLay, { approach_grade_pct: 4.01 })); } catch { badUp = true; }
+let badDown = false; try { Layout.createLayout(Object.assign({}, baseLay, { approach_grade_left_pct: -4.01 })); } catch { badDown = true; }
+add('layout rejects grade above 4% limit', badUp && badDown, `${badUp}/${badDown}`);
+const badGradeLayout = JSON.parse(JSON.stringify(layUp)); badGradeLayout.approach_grade_left_pct = 5;
+add('validateLayout rejects oversize configured grade', !Layout.validateLayout(badGradeLayout).ok && Layout.validateLayout(badGradeLayout).errors.some(e => e.includes('超过教学限值')), JSON.stringify(Layout.validateLayout(badGradeLayout).errors));
+const badFar = JSON.parse(JSON.stringify(layUp)); badFar.approach_roads[0].far_top_level_mm += 60;
+add('validateLayout detects wrong far endpoint elevation', !Layout.validateLayout(badFar).ok && Layout.validateLayout(badFar).errors.some(e => e.includes('高程差') || e.includes('坡度')), JSON.stringify(Layout.validateLayout(badFar).errors));
+const badConn = JSON.parse(JSON.stringify(layUp)); badConn.approach_roads[1].connection_top_level_mm = 150;
+add('validateLayout detects connection discontinuity', !Layout.validateLayout(badConn).ok && Layout.validateLayout(badConn).errors.some(e => e.includes('不连续')), JSON.stringify(Layout.validateLayout(badConn).errors));
+const badEnds = JSON.parse(JSON.stringify(layDown)); badEnds.approach_roads[0].top_surface_ends_mm[0].z = 0;
+add('validateLayout detects top surface endpoint geometry mismatch', !Layout.validateLayout(badEnds).ok && Layout.validateLayout(badEnds).errors.some(e => e.includes('顶面')), JSON.stringify(Layout.validateLayout(badEnds).errors));
+const mSlope = M.build('S', 'standard', { approach_grade_pct: 2 });
+const lSlope = M.build('S', 'standard', { approach_grade_left_pct: 2, approach_grade_right_pct: -2 });
+const rSlope = C.run(mSlope), rLR = C.run(lSlope);
+add('sloped approach model generates ramp_slab geometry and passes checks', mSlope.components.filter(c => c.type === 'approach_road').every(c => c.geometry_kind === 'ramp_slab' && Math.abs(c.rotation_rad[1]) > 1e-6) && rSlope.ok && rLR.ok, `${rSlope.passed}/${rSlope.applicable} ${rLR.passed}/${rLR.applicable}`);
+add('explicit 0% grade preserves standard S hash', M.build('S', 'standard', { approach_grade_pct: 0 }).hash === M.build('S', 'standard').hash, M.build('S', 'standard').hash);
 // BRDG-04 arch axis generator
 for (const type of ['circle', 'parabola', 'catenary']) {
   const ax = Axis.generateArchAxis({ span_mm: 24000, rise_mm: 4800, type, samples: 17 });

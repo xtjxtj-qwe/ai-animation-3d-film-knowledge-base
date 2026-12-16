@@ -1,13 +1,13 @@
 {
   "generated_by": "tests/check_document_consistency.mjs",
-  "generated_at": "2026-12-16T10:32:19.517Z",
+  "generated_at": "2026-12-16T11:47:48.713Z",
   "stage": 23,
   "branch": "learning/bridge-foundation-01",
   "baseline": "caec301e747959042ecdb8e9ccc5442291e95637",
   "status_under_review": "开发完成 / 待独立审核",
   "totals": {
-    "tests": 24,
-    "passed": 24,
+    "tests": 26,
+    "passed": 26,
     "failed": 0,
     "not_applicable": 0
   },
@@ -177,8 +177,8 @@
       "id": "D21",
       "description": "验证 JSON 汇总与 README/报告一致且测试无失败",
       "file": "experiments/BridgeFoundation01/validation/*.json; README.md",
-      "expected": "model 266/0/214, node 39/39, neg 22/22, hash 21/21, variant 64/64, svg 78/78",
-      "actual": "model=266/0/214 node=39/39 neg=22/22 hash=21/21 variant=64/64 svg=78/78 docs=true",
+      "expected": "model 266/0/214, node 66/66, neg 27/27, hash 39/39, variant 73/73, svg 78/78",
+      "actual": "model=266/0/214 node=66/66 neg=27/27 hash=39/39 variant=73/73 svg=78/78 docs=true",
       "status": "PASS"
     },
     {
@@ -194,7 +194,7 @@
       "description": "README/CONVENTIONS/STAGE23_REPORT/tests README 存在且非空",
       "file": "experiments/BridgeFoundation01/*.md",
       "expected": "4 docs > 500 chars",
-      "actual": "5346/4741/11126/3080",
+      "actual": "5540/4741/16410/3540",
       "status": "PASS"
     },
     {
@@ -203,6 +203,22 @@
       "file": "README.md; STAGE23_REPORT.md; 00_Overview/INDEX.md",
       "expected": "no current status = 正式通过",
       "actual": "archiveClaim=false",
+      "status": "PASS"
+    },
+    {
+      "id": "D25",
+      "description": "文档路径检查报告无 FAIL 且检查器自检全部通过（外部 URL 排除，缺失路径/目录误写可检出）",
+      "file": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "expected": "references PASS=checked, FAIL=0, self PASS=total, md>=17",
+      "actual": "files=17 total=325 PASS=325 FAIL=0 self=7/7",
+      "status": "PASS"
+    },
+    {
+      "id": "D26",
+      "description": "审核修正记录在 README/STAGE23_REPORT/CHANGELOG/INDEX 同步，修正基线正确，GAP-165 OPEN，状态仍为开发完成/待独立审核",
+      "file": "README.md; STAGE23_REPORT.md; 00_Overview/{CHANGELOG,INDEX,GAPS}.md",
+      "expected": "review fix record + baseline 566c1c3 + GAP-165 OPEN + status pending",
+      "actual": "reviewRecords=true gap165=OPEN baseline=true",
       "status": "PASS"
     }
   ]

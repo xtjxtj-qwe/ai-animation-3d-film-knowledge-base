@@ -12,7 +12,7 @@ const comp = (m, id) => m.components.find(c => c.id === id);
 const removeComp = (m, id) => { m.components = m.components.filter(c => c.id !== id); m.relations = m.relations.filter(r => r.from !== id && r.to !== id); };
 const shiftComp = (m, id, dx, dy, dz) => { const c = comp(m, id); c.bbox.min[0] += dx; c.bbox.max[0] += dx; c.bbox.min[1] += dy; c.bbox.max[1] += dy; c.bbox.min[2] += dz; c.bbox.max[2] += dz; c.center[0] += dx; c.center[1] += dy; c.center[2] += dz; c.z_range = [c.bbox.min[2], c.bbox.max[2]]; };
 const cases = [];
-const addCase = (id, desc, scene, expected, mutate) => cases.push({ id, desc, scene, expected, mutate });
+const addCase = (id, desc, scene, expected, mutate, overrides) => cases.push({ id, desc, scene, expected, mutate, overrides: overrides || {} });
 
 addCase('NEG-01', 'S 缺少一个支座', 'S', ['BEAM02', 'S02'], m => removeComp(m, 'BEARING-ELASTOMERIC-ABUT-L-01'));
 addCase('NEG-02', 'S T梁腹板错位（竖向脱离支座与翼缘）', 'S', ['BEAM02', 'S04'], m => shiftComp(m, 'GIRDER-T-WEB-01', 0, 0, 500));
@@ -37,10 +37,16 @@ addCase('NEG-20', 'S 构件 ID 重复', 'S', ['OV02'], m => { comp(m, 'ABUTMENT-
 addCase('NEG-21', 'S structural 属性与 category 矛盾', 'S', ['OV04'], m => { comp(m, 'DECK-SLAB-RC-01').attrs.structural = false; });
 addCase('NEG-22', 'P 拱段方向错误（改为普通 box 且旋转丢失）', 'P', ['OV03', 'ARCH03'], m => { const s = m.components.find(c => c.type === 'arch_rib_segment'); s.geometry_kind = 'box'; s.rotation_rad = [0, 0, 0]; });
 
+addCase('NEG-23', 'S +2% 坡度模型引道远端标高错误（与计算坡度不一致）', 'S', ['LAYOUT01', 'LAYOUT04'], m => { m.params.layout.approach_roads[0].far_top_level_mm += 60; }, { approach_grade_pct: 2 });
+addCase('NEG-24', 'S +2% 坡度模型引道连接端与桥面不连续', 'S', ['LAYOUT01', 'LAYOUT04'], m => { m.params.layout.approach_roads[1].connection_top_level_mm = 150; }, { approach_grade_pct: 2 });
+addCase('NEG-25', 'S +2% 坡度模型坡面几何丢失（退化为平坡 box）', 'S', ['LAYOUT04', 'OV03'], m => { const r = comp(m, 'APPROACH-ROAD-LEFT'); r.geometry_kind = 'box'; r.rotation_rad = [0, 0, 0]; }, { approach_grade_pct: 2 });
+addCase('NEG-26', 'S 左 +2% / 右 -2% 模型左侧坡向反转', 'S', ['LAYOUT04'], m => { const r = comp(m, 'APPROACH-ROAD-LEFT'); r.rotation_rad[1] = -r.rotation_rad[1]; }, { approach_grade_left_pct: 2, approach_grade_right_pct: -2 });
+addCase('NEG-27', 'S +2% 坡度模型配置被篡改为超过 4% 上限', 'S', ['LAYOUT01'], m => { m.params.layout.approach_grade_left_pct = 5; }, { approach_grade_pct: 2 });
+
 const results = [];
 let detectedCount = 0;
 for (const c of cases) {
-  const base = clone(M.build(c.scene, 'standard'));
+  const base = clone(M.build(c.scene, 'standard', c.overrides));
   c.mutate(base);
   const r = C.run(base);
   const failures = r.results.filter(x => x.status === 'FAIL');

@@ -1,10 +1,10 @@
 {
   "generated_by": "tests/hash_tests.mjs",
-  "generated_at": "2026-12-16T10:16:28.874Z",
+  "generated_at": "2026-12-16T11:47:23.324Z",
   "stage": 23,
   "totals": {
-    "tests": 21,
-    "passed": 21,
+    "tests": 39,
+    "passed": 39,
     "failed": 0,
     "not_applicable": 0
   },
@@ -113,6 +113,96 @@
       "name": "wide variant differs only in width-derived geometry and hash",
       "status": "PASS",
       "detail": "33 comps"
+    },
+    {
+      "name": "S standard hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "e89a586d/6f6b9dba"
+    },
+    {
+      "name": "S wide hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "a4705e52/1adc7f29"
+    },
+    {
+      "name": "S explicit 0% slope hash equals standard",
+      "status": "PASS",
+      "detail": "e89a586d/6f6b9dba"
+    },
+    {
+      "name": "C standard hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "48530166/bf6b8d45"
+    },
+    {
+      "name": "C wide hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "2e804027/f3182ac0"
+    },
+    {
+      "name": "C explicit 0% slope hash equals standard",
+      "status": "PASS",
+      "detail": "48530166/bf6b8d45"
+    },
+    {
+      "name": "H standard hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "306aaa89/acaf329e"
+    },
+    {
+      "name": "H wide hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "4abcccbf/2b9edf2e"
+    },
+    {
+      "name": "H explicit 0% slope hash equals standard",
+      "status": "PASS",
+      "detail": "306aaa89/acaf329e"
+    },
+    {
+      "name": "A standard hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "b69145e7/1fee0a42"
+    },
+    {
+      "name": "A wide hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "2a91f500/d27e2a01"
+    },
+    {
+      "name": "A explicit 0% slope hash equals standard",
+      "status": "PASS",
+      "detail": "b69145e7/1fee0a42"
+    },
+    {
+      "name": "P standard hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "cefc40a3/3b3a057a"
+    },
+    {
+      "name": "P wide hash matches pre-fix baseline",
+      "status": "PASS",
+      "detail": "405b7092/954f1a13"
+    },
+    {
+      "name": "P explicit 0% slope hash equals standard",
+      "status": "PASS",
+      "detail": "cefc40a3/3b3a057a"
+    },
+    {
+      "name": "S 2% slope hash deterministic and differs from flat",
+      "status": "PASS",
+      "detail": "86245d9d/abe5d4ae"
+    },
+    {
+      "name": "S -2% slope hash deterministic and differs from flat",
+      "status": "PASS",
+      "detail": "e11e80de/e03587ef"
+    },
+    {
+      "name": "S left/right independent slope hash deterministic",
+      "status": "PASS",
+      "detail": "5d2fedbc/700a090d"
     }
   ],
   "ok": true
