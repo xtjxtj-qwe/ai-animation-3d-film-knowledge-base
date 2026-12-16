@@ -23,7 +23,7 @@
 - 知识来源：正式技术审核结论（正式审核通过 2026-12-16）；技术审核 HEAD `c80ea1550af4c1b0766489ad9af5dd8b48e7b291`；ARCH-17-FIX-01 修正提交 `822ea6216e4f46df9a257a0ead3bd45958c65643`
 - 变更内容：
   - **审核结果：正式通过 / 已归档**。ARCH-17 状态由“开发完成 / 待正式审核”改为“正式通过 / 已归档”，正式审核通过日期 2026-12-16；仅做文档状态同步，不重新制作模型、不重跑模型测试、不重生成原验证 JSON。
-  - **提交标识**：技术审核 HEAD `c80ea1550af4c1b0766489ad9af5dd8b48e7b291`（归档前分支 HEAD）；FIX-01 修正提交 `822ea6216e4f46df9a257a0ead3bd45958c65643`；本次归档提交 `__ARCHIVE_COMMIT_SHA__`（状态正式变更提交）；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
+  - **提交标识**：技术审核 HEAD `c80ea1550af4c1b0766489ad9af5dd8b48e7b291`（归档前分支 HEAD）；FIX-01 修正提交 `822ea6216e4f46df9a257a0ead3bd45958c65643`；本次归档提交 `338f17dd13b4f0961af6dbbb456f540a4c0b32df`（状态正式变更提交）；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
   - **ARCH-17-FIX-01 修正（文档级）**：土层边界统一到唯一参数源（密实砂砾持力层 `-7000~-13500`、风化岩 `-13500~-22000`）；四处补充“≥3d 是本教学模型桩距检查阈值，真实工程须按桩型/施工方法/地质条件/适用规范与设计要求确定”的适用范围说明；`config/foundation.js`、`src/core/model.js`、`src/validation/checks.js` 零改动，DP3/NEG-12 保持在位，五场景哈希未变。
   - **8/8 文档一致性检查**：`tests/check_document_consistency.mjs` DC01～DC08 全部 PASS（土层标高、3d 表述、ARCH-18/19 未开始、ARCH-01～16 零变更、GAP-123～129 全 OPEN、真实性等级未越级），结果 `validation/document_consistency_report.json`（`ok=true`），日志 `logs/document_consistency.log`。**该 8/8 是文档检查，不得与模型测试混为一谈**；模型/渲染权威结果仍为模型 250/250、Node 56/56、负向 38/38、哈希 9/9、浏览器 29/29、截图 23/23、Blender 28/28、视频 6/6、最终审计 27/27，均未重跑、未改变。
   - **状态一致性**：四份文档当前状态一致为“正式通过 / 已归档（2026-12-16）”；ARCH-18、ARCH-19 仍各自独立“未开始”，未启动 ARCH-18；建筑基础体系总课程数仍为 19（16 原定 + 3 追加），未增删。
@@ -32,7 +32,7 @@
 - 适用技术版本：Blender 4.5.10 LTS / Three.js r160 / Remotion 4（本轮均未改动）
 - 实际项目验证：是（`experiments/ArchitectureFoundation05/` 文档归档）；真实性等级仍为 `STRUCTURE_VALIDATED`（含 GEOMETRY_VALIDATED），不升 PHYSICS/ENGINEERING
 - 仓库保护：`main` 与 `origin/main` 均 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未改；ARCH-01～16 相对基线 `6ad12469b32d41e232a84ddeedd12927d3ed9de4` 零变更；GAP-123～129 全 OPEN（`00_Overview/GAPS.md` 未改）；视频 SHA256 `b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf` 与 12 份验证 JSON SHA256 未变；三个未跟踪 `.miora` 文件未提交
-- 归档提交 SHA：`__ARCHIVE_COMMIT_SHA__`（其后 SHA 回填提交以本分支 HEAD 为准）
+- 归档提交 SHA：`338f17dd13b4f0961af6dbbb456f540a4c0b32df`（其后 SHA 回填提交以本分支 HEAD 为准）
 
 ---
 

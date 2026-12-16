@@ -7,7 +7,7 @@
 > 阶段状态：**正式通过 / 已归档**（正式审核通过日期：2026-12-16）
 > 技术审核 HEAD（归档前分支 HEAD）：`c80ea1550af4c1b0766489ad9af5dd8b48e7b291`
 > ARCH-17-FIX-01 修正提交：`822ea6216e4f46df9a257a0ead3bd45958c65643`
-> 本次归档提交：`__ARCHIVE_COMMIT_SHA__`（状态正式变更提交）；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准
+> 本次归档提交：`338f17dd13b4f0961af6dbbb456f540a4c0b32df`（状态正式变更提交）；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准
 > 真实性等级：**STRUCTURE_VALIDATED**（同时满足 GEOMETRY_VALIDATED）
 > 权威运行记录：`logs/final_run_ARCH17.log`；结果 JSON：`validation/*.json`
 
@@ -212,7 +212,7 @@
 - **实现提交**：`5d35d5bd482c065dc17350b1a64163f465d3832e`（2026-12-16 02:17:18 +0800，`feat(architecture): complete ARCH-17 foundation systems learning stage`；114 files changed, 24384 insertions(+), 9 deletions(-)）。
 - **推送**：`git push -u origin learning/architecture-foundation-05` 成功（exit 0，`* [new branch] learning/architecture-foundation-05 -> learning/architecture-foundation-05`，已设置 upstream；GitHub PR 链接 `https://github.com/xtjxtj-qwe/ai-animation-3d-film-knowledge-base/pull/new/learning/architecture-foundation-05`）。此前曾遇到远端 `git fetch` 的 `Empty reply from server`，本轮 push 已成功，不再是阻塞。
 - **SHA 回填提交**：本报告与 `00_Overview/CHANGELOG.md` 的提交记录回填提交（只改文档中的提交 SHA/保护证据，不改代码、模型、JSON、视频或测试）；该回填提交即分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
-- **ARCH-17-ARCHIVE-01 归档提交链**：状态正式变更提交（归档提交）为 `__ARCHIVE_COMMIT_SHA__`，只同步文档状态；随后 SHA 回填提交把该 SHA 写入本报告文首、§15 与 §18，并为分支最终 HEAD。归档前技术审核 HEAD 为 `c80ea1550af4c1b0766489ad9af5dd8b48e7b291`；FIX-01 修正提交为 `822ea6216e4f46df9a257a0ead3bd45958c65643`（详见 §18.1）。
+- **ARCH-17-ARCHIVE-01 归档提交链**：状态正式变更提交（归档提交）为 `338f17dd13b4f0961af6dbbb456f540a4c0b32df`，只同步文档状态；随后 SHA 回填提交把该 SHA 写入本报告文首、§15 与 §18，并为分支最终 HEAD。归档前技术审核 HEAD 为 `c80ea1550af4c1b0766489ad9af5dd8b48e7b291`；FIX-01 修正提交为 `822ea6216e4f46df9a257a0ead3bd45958c65643`（详见 §18.1）。
 - **改动范围核对**：`git diff --name-only 6ad12469b32d41e232a84ddeedd12927d3ed9de4 <实现提交>` 仅包含 `.gitignore`（1 文件）、`00_Overview/{CHANGELOG,GAPS,INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`（4 文件）与 `experiments/ArchitectureFoundation05/`（109 文件）；无其他路径（`git diff --cached --name-only` 过滤 AF05/overview/.gitignore 为空）。
 - **main 未修改**：`origin/main` 与本地 `main` 均为 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（与任务前一致）；本分支未向 `main` 提交或合并。
 - **ARCH-01～16 未修改**：`git diff --stat 6ad12469b32d41e232a84ddeedd12927d3ed9de4 <实现提交> -- experiments/ArchitectureFoundation01 experiments/ArchitectureFoundation02 experiments/ArchitectureFoundation03 experiments/ArchitectureFoundation04` 输出为空（0 文件变更）；归档提交引用保持不变：Stage 16 `412e078`、Stage 17 `4360717`、Stage 19 归档提交 `e5c6bd3b3d6ed52d50863dea4b05b19b95221f4e`（`git log --oneline -1` 可复核）。
@@ -279,7 +279,7 @@
 - **审核决定**：ARCH-17 技术审核**正式通过**；正式审核通过日期 **2026-12-16**；阶段状态由“开发完成 / 待正式审核”改为 **正式通过 / 已归档**。
 - **技术审核 HEAD（归档前分支 HEAD）**：`c80ea1550af4c1b0766489ad9af5dd8b48e7b291`。
 - **ARCH-17-FIX-01 修正提交**：`822ea6216e4f46df9a257a0ead3bd45958c65643`（`fix(architecture): align ARCH-17 soil elevations and clarify pile-spacing 3d scope`）。
-- **本次归档提交**：`__ARCHIVE_COMMIT_SHA__`（状态正式变更提交，只同步文档状态，不改代码/参数/证据）。回填该 SHA 的提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准；不在同一提交内预写自引用 SHA。
+- **本次归档提交**：`338f17dd13b4f0961af6dbbb456f540a4c0b32df`（状态正式变更提交，只同步文档状态，不改代码/参数/证据）。回填该 SHA 的提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准；不在同一提交内预写自引用 SHA。
 - **分支与推送**：仍为 `learning/architecture-foundation-05`（原分支）；归档提交与 SHA 回填提交均推送到该分支，未切到 `main`、未合并。
 
 ### 18.2 文档同步范围（仅四个文件）
