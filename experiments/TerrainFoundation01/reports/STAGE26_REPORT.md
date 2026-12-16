@@ -6,7 +6,7 @@
 > 阶段实现提交 SHA：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`  
 > SHA 回填提交（原阶段最终 HEAD）：`46f68a6c1bb794daf4a1222e621b33dd1091f498`  
 > 独立审核修正提交：`91865609162c0d9d2a383278de58d9806bed5aec`（fix(terrain): harden stage 26 mesh seams, tile bounds, and adapters；修正后最终 HEAD 为该提交之后的 SHA 回填提交，以交付消息与 `git rev-parse HEAD` 为准）  
-> 最终审核收尾（TASK-01～03）：见 §15（收尾提交 SHA 与最终 HEAD 在交付消息中给出；不预先猜测 SHA）  
+> 最终审核收尾（TASK-01～03）：修正提交 `b1f2c455a706c0df7ceb3da68fe3e4f3f18b8eb7`（fix(terrain): finalize stage 26 audit investigation and metrics；最终 HEAD 为其后的 SHA 回填提交，以交付消息与 `git rev-parse HEAD` 为准；详见 §15）  
 > 实验目录：`experiments/TerrainFoundation01/`  
 > 真实性等级上限：**GEOMETRY_VALIDATED**（教学合成高程 + 参数化教学地貌；非真实 DEM/GIS/地质/工程模型；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
@@ -18,7 +18,7 @@
 | 分支 | `learning/terrain-foundation-01`（从指定基线创建） |
 | 基线 SHA | `03b745f1b84bd53221c5451332bc27abe4ed5219` |
 | `main` | 未修改（保持原状） |
-| 提交记录 | 阶段实现提交 `9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression）；SHA 回填提交 `46f68a6c1bb794daf4a1222e621b33dd1091f498`（docs(terrain): record stage 26 implementation commit SHA）；独立审核修正提交见 §14，最终审核收尾提交见 §15，`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录 |
+| 提交记录 | 阶段实现提交 `9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression）；SHA 回填提交 `46f68a6c1bb794daf4a1222e621b33dd1091f498`（docs(terrain): record stage 26 implementation commit SHA）；独立审核修正提交见 §14；最终审核收尾提交 `b1f2c455a706c0df7ceb3da68fe3e4f3f18b8eb7`（fix(terrain): finalize stage 26 audit investigation and metrics），最终 HEAD 为其后的 SHA 回填提交（见 §15/交付消息）；`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录 |
 | 当前状态 | 开发完成，等待独立审核 |
 
 ## 2. 三门课程完成情况
@@ -155,6 +155,7 @@ GAP-182 合成数据非真实 DEM/假定垂直基准；GAP-183 投影/基准有�
 - 阶段实现提交：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression，含实验目录与根索引更新）
 - SHA 回填提交（原阶段最终 HEAD）：`46f68a6c1bb794daf4a1222e621b33dd1091f498`（docs(terrain): record stage 26 implementation commit SHA）
 - 独立审核修正提交：`91865609162c0d9d2a383278de58d9806bed5aec`（fix(terrain): harden stage 26 mesh seams, tile bounds, and adapters）；修正后最终 HEAD 为其后的 SHA 回填提交（交付消息与 `git rev-parse HEAD` 为准）；`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录
+- 最终审核收尾修正提交：`b1f2c455a706c0df7ceb3da68fe3e4f3f18b8eb7`（fix(terrain): finalize stage 26 audit investigation and metrics）；最终 HEAD 为其后的 SHA 回填提交（交付消息与 `git rev-parse HEAD` 为准）
 - 分支推送：`origin learning/terrain-foundation-01`
 - 当前状态：**开发完成，等待独立审核**，不自行宣布正式归档；完成后停止，等待审核意见。
 
@@ -189,7 +190,7 @@ GAP-182 合成数据非真实 DEM/假定垂直基准；GAP-183 投影/基准有�
 
 ## 15. 最终审核收尾核查（TASK-01～03）
 
-> 本轮在现有分支 `learning/terrain-foundation-01` 继续提交，未新建仓库/分支，未修改 `main`，未覆盖 Stage 23～25 成果，未启动 Stage 27，不自行宣布正式归档。
+> 本轮在现有分支 `learning/terrain-foundation-01` 继续提交，未新建仓库/分支，未修改 `main`，未覆盖 Stage 23～25 成果，未启动 Stage 27，不自行宣布正式归档；收尾修正提交为 `b1f2c455a706c0df7ceb3da68fe3e4f3f18b8eb7`，最终 HEAD 为其后的 SHA 回填提交（交付消息与 `git rev-parse HEAD` 为准）。
 
 | TASK | 核查/修正内容 | 结果与证据 |
 |---|---|---|
