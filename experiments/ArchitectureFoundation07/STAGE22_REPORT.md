@@ -1,6 +1,6 @@
 # STAGE22_REPORT · ARCH-19 楼盖体系与楼板类型
 
-> 阶段：第二十二阶段 Stage 22；课程：ARCH-19 楼盖体系与楼板类型；分支：`learning/architecture-foundation-07`；基线 HEAD：`73b9ee779260e49f55a93ce3fdb98e60449a28c3`（ARCH-18 正式归档后 HEAD）。当前状态：**开发完成 / 待独立审核**（非正式归档）。真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
+> 阶段：第二十二阶段 Stage 22；课程：ARCH-19 楼盖体系与楼板类型；分支：`learning/architecture-foundation-07`；基线 HEAD：`73b9ee779260e49f55a93ce3fdb98e60449a28c3`（ARCH-18 正式归档后 HEAD）；技术审核基线 HEAD：`a92d8893b7ba2d1ecc5dbd768df8201934851aab`。阶段状态：**正式通过 / 已归档**（正式审核通过日期：2026-12-16；独立技术审核结论：正式通过；正式归档提交 `ARCHIVE_COMMIT_SHA_PENDING`，SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）。真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
 
 ## 1. 目标与范围
 按任务书完成楼盖体系基础学习与参数化建模：先研究真实构造概念，再建立唯一参数源与统一数据结构，形成八课、术语表、八份知识文档、六类独立场景、图纸、Blender 资产、Three.js/React 交互场景、约 12 秒 Remotion 教学动画与完整真实验证证据链。只做几何/结构关系/表达验证，不做承载力/配筋/冲切/施工阶段设计计算或规范符合性结论。
@@ -75,4 +75,19 @@
 
 ## 11. 阶段保护与提交
 - 分支 `learning/architecture-foundation-07` 从 `73b9ee779260e49f55a93ce3fdb98e60449a28c3` 创建；未修改 `main`、ARCH-01～18 历史目录（尤其 ARCH-18 正式归档成果）、跨领域统一验收标准、历史 GAP 编号/状态；未重渲 ARCH-18；未启动 ARCH-19 之外内容，未创建新分支/额外项目目录；未跟踪 `.miora` 文件未提交。
-- 本报告与 README、文档一致性检查、渲染清单、最终审计共同构成 ARCH-19 开发完成、待独立审核的证据链；正式归档须待独立审核确认后由后续归档任务执行。提交 SHA 与最终 HEAD 以 GitHub `learning/architecture-foundation-07` 分支与交付回填记录为准。
+- 本报告与 README、文档一致性检查、渲染清单、最终审计共同构成 ARCH-19 开发完成阶段的证据链；独立技术审核已正式通过，正式归档记录见 §12。提交 SHA 与最终 HEAD 以 GitHub `learning/architecture-foundation-07` 分支与 SHA 回填提交记录为准。
+
+## 12. 正式归档记录（ARCH-19-ARCHIVE-01）
+
+- **正式归档状态**：**正式通过 / 已归档**（独立技术审核结论：正式通过；正式审核通过日期：2026-12-16）。
+- **技术审核基线 SHA**：`a92d8893b7ba2d1ecc5dbd768df8201934851aab`（Stage 22 / ARCH-19 完整实现提交，独立技术审核通过版本）。
+- **正式归档提交 SHA**：`ARCHIVE_COMMIT_SHA_PENDING`（第一次提交：归档状态、报告、索引、路线图与 CHANGELOG 同步）。
+- **SHA 回填提交**：第二次提交，将第一次归档提交 SHA 回填至本报告、`README.md`、`INDEX.md`、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 与 `CHANGELOG.md`；该提交即分支最终 HEAD，具体 SHA 以 `git rev-parse HEAD` 为准。
+- **归档日期**：2026-12-16。
+- **归档范围**：仅同步 `STAGE22_REPORT.md`、`README.md`、`00_Overview/INDEX.md`、`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`、`00_Overview/CHANGELOG.md`，以及为留存检查证据而由真实执行产生的文档一致性报告与日志；不重新开发模型、不重跑技术测试、不重渲视频、不修改既有技术验证结果。
+- **归档保护范围**：`main` 未修改；ARCH-01～18 历史实验目录与归档成果未修改；ARCH-19 模型源码、参数配置、六类场景模型、验证规则与测试源码、Blender 文件、SVG 图纸、MP4 视频、渲染截图、逐帧证据与其余 JSON 验证结果均未修改；跨领域统一验收标准未修改；历史 GAP 编号与状态未修改；未创建新分支或项目目录，未开始 ARCH-20 或其他领域课程。
+- **最终技术指标与视频 SHA256（沿用归档前权威结果，未重跑、未改写）**：模型检查 standard 63/63 + wide 63/63（126/126）、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 6 场景 230 对象、浏览器 29/29、视频检查 10/10、最终审计 24/24；`renders/ARCH19_floor_system_lesson.mp4` SHA256 `14285f6cf010607a6ade619f6177e4a5ba1e60f6a8114bbcf4004f5d49782724`（12.0 s / 360 帧 / 1280×720 / 30fps / H.264）。
+- **真实性等级**：保持 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），未提升为 PHYSICS_VALIDATED 或 ENGINEERING_VALIDATED。
+- **GAP 状态**：**GAP-149～156 全部保持 OPEN**；历史 GAP-123～148 全部保持 OPEN；GAP-114 保持 OPEN；未关闭、合并、重编号或删除任何 GAP。
+- **分支与目录**：沿用 `learning/architecture-foundation-07` 与 `experiments/ArchitectureFoundation07/`。
+- **归档前历史状态记录（仅历史记录，非当前状态）**：当前状态：**开发完成 / 待独立审核**（2026-12-16 独立技术审核通过后更新为正式通过 / 已归档）。

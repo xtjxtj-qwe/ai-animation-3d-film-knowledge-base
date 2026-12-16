@@ -17,6 +17,25 @@
 
 ---
 
+## 2026-12-16（ARCH-19-ARCHIVE-01 · 楼盖体系与楼板类型课程正式归档）
+- 变更类型：状态升级（ARCH-19 经独立技术审核**正式通过**，状态由“开发完成 / 待独立审核”更新为 **正式通过 / 已归档**；仅做文档、课程状态与提交证据同步，不重新开发模型、不重跑技术测试、不重渲视频；不修改 `main`、ARCH-01～18 历史实验目录与归档成果、ARCH-19 模型源码/参数/几何/资产/视频/图纸/测试源码/其余技术验证结果/历史日志，不改跨领域统一验收标准，不改历史 GAP 编号与状态，不启动 ARCH-20 或桥梁、地形等其他领域课程）
+- 涉及条目：ARCH-19 楼盖体系与楼板类型（Stage 22，`STAGE-22 / ARCH-19`）；`experiments/ArchitectureFoundation07/{STAGE22_REPORT.md,README.md,validation/document_consistency_report.json,logs/document_consistency.log}`；`00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG}.md`（`GAPS.md` 仅核对，内容未改）
+- 知识来源：ARCH-19 独立技术审核结论（正式审核通过日期 **2026-12-16**）；技术审核基线 HEAD `a92d8893b7ba2d1ecc5dbd768df8201934851aab`
+- 变更内容：
+  - **审核结果：正式通过 / 已归档**。ARCH-19 楼盖体系与楼板类型课程正式归档，状态更新为 **正式通过 / 已归档**。归档前历史状态为“开发完成 / 待独立审核”，仅作历史记录保留。
+  - **分支与目录**：沿用 `learning/architecture-foundation-07`，实验目录 `experiments/ArchitectureFoundation07/`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`；未创建新分支或额外项目目录。
+  - **提交标识**：技术审核基线 HEAD / 归档前分支 HEAD `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；**正式归档提交**（第一次提交，归档状态与文档同步）`ARCHIVE_COMMIT_SHA_PENDING`；**SHA 回填提交**（第二次提交，回填正式归档提交 SHA）为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不预写自引用 SHA。
+  - **归档范围**：同步 `STAGE22_REPORT.md`（新增 §12 正式归档记录）、`README.md`、`00_Overview/INDEX.md`（V1.10，§43 归档记录与证据索引）、`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`（V2.2，ARCH-19 与 Stage 22 完成状态、进度看板与证据索引）与本 CHANGELOG；并留存文档一致性检查真实报告与日志。`00_Overview/GAPS.md` 仅核对，未改写。`GAP-123～148` 全部保持 OPEN，`GAP-149～156` 全部保持 OPEN，GAP-114 保持 OPEN。
+  - **最终技术指标（沿用归档前权威结果，未重跑技术测试、未修改技术结果 JSON）**：模型检查 standard 63/63 + wide 63/63（126/126；NOT_APPLICABLE 单列不计 PASS）、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 6 场景 230 对象、浏览器 29/29（7 张截图）、SVG 9 张、视频检查 10/10（12.0s / 360 帧 / 1280×720 / 30fps / H.264，freezedetect 0 命中，A/C/E 各 119/119 帧对对象几何变化）、文档一致性 8/8、最终审计 24/24；`renders/ARCH19_floor_system_lesson.mp4` SHA256 `14285f6cf010607a6ade619f6177e4a5ba1e60f6a8114bbcf4004f5d49782724`。
+  - **真实性等级**：保持 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），未提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。
+  - **建筑基础进度**：建筑基础体系 19 门全部正式通过 / 已归档（ARCH-01～19）；归档前历史计数：已正式归档 18 门、待独立审核 1 门（仅作历史记录）。ARCH-20 与桥梁、地形等其他领域课程未启动。
+  - **保护证据**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～18 历史成果与跨领域统一验收标准未修改；ARCH-19 模型源码、参数配置、六类场景模型、验证规则与测试源码、Blender 文件、SVG 图纸、MP4 视频、渲染截图、逐帧证据与其余 JSON 技术验证结果均未修改；用户未跟踪 `.miora` 文件未提交。
+- 验证方式：归档后真实执行文档一致性检查 8/8 PASS；模型/渲染/最终审计等权威技术结果沿用归档前真实执行证据，未重跑、未改写、未重渲
+- 适用技术版本：Blender 4.5.10 LTS / Three.js r160（共享） / Remotion 4 / React 18.3 / TypeScript 5.6 / Node v22 / Chrome headless CDP 9407
+- 实际项目验证：是（`experiments/ArchitectureFoundation07/` Stage 22 / ARCH-19 正式归档同步）；真实性等级保持 STRUCTURE_VALIDATED，GAP-123～156 保持 OPEN
+
+---
+
 ## 2026-12-16（STAGE-22 / ARCH-19 · 楼盖体系与楼板类型 开发完成 / 待独立审核）
 - 变更类型：新增（Stage 22 / ARCH-19 楼盖体系与楼板类型完整基础学习；状态为**开发完成 / 待独立审核**，**未提前正式归档**；不修改 `main`、不修改 ARCH-01～18 历史成果（尤其 ARCH-18 正式归档成果）、不改跨领域统一验收标准、不改历史 GAP 编号/状态、不启动建筑以外内容、不创建额外分支或项目目录）
 - 涉及条目：ARCH-19 楼盖体系与楼板类型（Stage 22）；`experiments/ArchitectureFoundation07/`（`config/floor_system.js`、`src/core/model19.js`、`src/core/classifier.js`、`src/core/simulation19.js`、`src/validation/checks.js`、`src/scenes/`、`src/ui/panel.tsx`、`src/remotion/index.tsx`、`lessons/`、`knowledge/`、`drawings/`、`assets/`、`renders/`、`tests/`、`validation/`、`logs/`、`README.md`、`STAGE22_REPORT.md`、`CONVENTIONS.md`）；`00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG,GAPS}.md`；`.gitignore`

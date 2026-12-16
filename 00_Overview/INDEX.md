@@ -2,10 +2,10 @@
 
 > Agent 首读入口。任务开始 → 读本文件 → 判断领域 → 读条目 → 按状态与规则类别使用 → 验证后交付。
 
-- 版本：V1.9（第二十二阶段：**ARCH-19 楼盖体系与楼板类型 开发完成 / 待独立审核**（尚未正式归档）；ARCH-01～18 已正式通过 / 已归档，其中 ARCH-18 归档于 2026-12-16；建筑基础体系 19 门中已归档 18 门、开发完成/待独立审核 1 门（ARCH-19）、独立未开始 0 门；2026-12-16）
+- 版本：V1.10（第二十二阶段：**ARCH-19 楼盖体系与楼板类型 正式通过 / 已归档**（正式审核通过日期 2026-12-16）；ARCH-01～18 已正式通过 / 已归档，其中 ARCH-18 归档于 2026-12-16；建筑基础体系 19 门中已归档 19 门、开发完成/待独立审核 0 门、独立未开始 0 门；2026-12-16）
 - 最后更新：2026-12-16
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/architecture-foundation-07`（**ARCH-19 楼盖体系与楼板类型 开发完成 / 待独立审核**，实验目录 `experiments/ArchitectureFoundation07/`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`；八课 ARCH-19-01～08 + 术语表 + 8 份知识文档；六场景 A～F 参数化模型，standard 63/63 + wide 63/63 模型检查、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 230 对象、浏览器 29/29、视频 10/10、文档一致性 8/8；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN，本阶段新增 GAP-149～156 全部 OPEN；**尚未正式归档**，详见 §43）。此前归档分支保留：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 正式通过 / 已归档**（正式审核通过 2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`，SHA 回填提交为分支最终 HEAD），实验目录 `experiments/ArchitectureFoundation06/`，详见 §42）；`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（2026-12-16），详见 §41）；`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，详见 §40）；`learning/architecture-foundation-03`（**Stage 18 正式通过 / 已归档**，详见 §39）；`learning/architecture-foundation-02`（ARCH-05～09 已完成并审核通过，归档提交 `4360717`）；`learning/architecture-foundation-01`（A01–A04 已归档 `412e078`）；知识库基础分支 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/architecture-foundation-07`（**ARCH-19 楼盖体系与楼板类型 正式通过 / 已归档**，实验目录 `experiments/ArchitectureFoundation07/`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`，技术审核基线 `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；正式归档提交 `ARCHIVE_COMMIT_SHA_PENDING`，SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准；八课 ARCH-19-01～08 + 术语表 + 8 份知识文档；六场景 A～F 参数化模型，standard 63/63 + wide 63/63 模型检查、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 230 对象、浏览器 29/29、视频 10/10、文档一致性 8/8；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN，GAP-149～156 全部保持 OPEN；详见 §43）。此前归档分支保留：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 正式通过 / 已归档**（正式审核通过 2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`，SHA 回填提交为分支最终 HEAD），实验目录 `experiments/ArchitectureFoundation06/`，详见 §42）；`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（2026-12-16），详见 §41）；`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，详见 §40）；`learning/architecture-foundation-03`（**Stage 18 正式通过 / 已归档**，详见 §39）；`learning/architecture-foundation-02`（ARCH-05～09 已完成并审核通过，归档提交 `4360717`）；`learning/architecture-foundation-01`（A01–A04 已归档 `412e078`）；知识库基础分支 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -2571,7 +2571,8 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ## 43. 第二十二阶段 · 楼盖体系与楼板类型（ARCH-19）
 
-> 分支 `learning/architecture-foundation-07`；基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`（ARCH-18 正式归档后 HEAD）；实验目录 `experiments/ArchitectureFoundation07/`。当前状态：**开发完成 / 待独立审核**（正式归档由独立审核确认后执行，本阶段不提前写成已归档）。真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN；新增 GAP-149～156 全部 OPEN。建筑基础体系 19 门中已归档 18 门（ARCH-01～18），ARCH-19 为开发完成 / 待独立审核 1 门（尚未计入正式归档）。统一接口见该目录 `CONVENTIONS.md`。
+> 分支 `learning/architecture-foundation-07`；基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`（ARCH-18 正式归档后 HEAD）；技术审核基线 `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；实验目录 `experiments/ArchitectureFoundation07/`。阶段状态：**正式通过 / 已归档**（正式审核通过日期 2026-12-16；正式归档提交 `ARCHIVE_COMMIT_SHA_PENDING`，SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准）。真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN；GAP-149～156 全部保持 OPEN。建筑基础体系 19 门全部正式通过 / 已归档（ARCH-01～19）。统一接口见该目录 `CONVENTIONS.md`。
+> ARCH-19 归档记录与证据索引见 §43.5。归档前历史状态记录（仅历史记录，非当前状态）：ARCH-19 楼盖体系与楼板类型 开发完成 / 待独立审核；归档前历史计数：已归档 18 门、待独立审核 1 门（2026-12-16 正式归档后已更新为已归档 19 门）。
 
 ### 43.1 课程与正式知识条目
 - **八课文档**（`experiments/ArchitectureFoundation07/lessons/`）：`ARCH-19-01` 楼盖体系概论与基本组成；`02` 单向板与双向板；`03` 梁板式楼盖与主次梁体系；`04` 肋梁楼盖与井字梁楼盖（含密肋）；`05` 无梁楼盖；`06` 压型钢板组合楼板；`07` 预制楼板及其他楼板形式；`08` 楼盖体系综合建模与验证；`GLOSSARY.md` 术语表。
@@ -2599,7 +2600,10 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **GAP**：历史 GAP-123～148 全部保持 OPEN；新增 **GAP-149～156** 全部 OPEN（参数教学假设；未做结构计算；判别器/边界教学简化；洞口样本有限；组合楼板几何示意；预制吊装接缝未验证；无梁柱帽冲切未验算；像素级运动学/BIM/性能未评估）；GAP-114 保持 OPEN。
 - **保护**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～18 历史实验目录与归档提交未修改（含 ARCH-18 正式归档成果，未重渲 ARCH-18）；跨领域统一验收标准未修改；未启动建筑以外领域，未创建额外分支或项目目录；用户未跟踪 `.miora` 文件未提交。
 
-### 43.5 提交与后续
-- 分支 `learning/architecture-foundation-07`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`；提交 SHA/最终 HEAD 以 GitHub 分支记录与最终交付回填为准（不预写自引用 SHA）。
-- ARCH-19 当前为**开发完成 / 待独立审核**；等待独立审核确认后再执行正式归档。
+### 43.5 正式归档记录、提交与证据索引
+- **正式归档状态**：ARCH-19 楼盖体系与楼板类型已通过独立技术审核，阶段状态为 **正式通过 / 已归档**（正式审核通过日期：2026-12-16）；未开发新功能、未重跑技术测试、未重渲视频。
+- **分支与目录**：沿用 `learning/architecture-foundation-07`，实验目录 `experiments/ArchitectureFoundation07/`；基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`，技术审核基线 HEAD `a92d8893b7ba2d1ecc5dbd768df8201934851aab`。
+- **提交链**：技术审核基线 `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；正式归档提交（第一次提交，归档文档同步）`ARCHIVE_COMMIT_SHA_PENDING`；SHA 回填提交（第二次提交，将正式归档提交 SHA 回填至报告、README、INDEX、路线图与 CHANGELOG）为分支最终 HEAD，以 `git rev-parse HEAD` 为准。
+- **归档保护**：仅修改归档状态、报告、索引、路线图与 CHANGELOG（以及真实执行文档一致性检查产生的报告/日志）；未修改 `main`、ARCH-01～18 历史成果、ARCH-19 模型源码/参数/几何/视频/图纸/测试源码/其余技术验证结果、跨领域统一验收标准与历史 GAP 状态；未创建新分支或项目目录。
+- **证据索引**：`experiments/ArchitectureFoundation07/STAGE22_REPORT.md` §12（正式归档记录）、`README.md`、`CONVENTIONS.md`、`tests/README.md`、`validation/*.json`（含 `final_audit.json`、`document_consistency_report.json`）、`logs/*.log`（含 `final_run_ARCH19.log`、`final_audit.log`、`document_consistency.log`）、`renders/ARCH19_floor_system_lesson.mp4`（SHA256 `14285f6cf010607a6ade619f6177e4a5ba1e60f6a8114bbcf4004f5d49782724`）、`assets/ARCH19_floor_library.blend`、`drawings/`、`renders/`；总览证据见 `00_Overview/{CHANGELOG,MULTI_DOMAIN_3D_LEARNING_ROADMAP,GAPS}.md`。
 
