@@ -40,7 +40,7 @@ node tests/final_audit.mjs              # 13. 交叉审计（最后运行）
 | `export_model_json.js` | 导出 10 场景模型供 Blender 使用 | `assets/model_dump.json` |
 | `write_render_manifest.mjs` | 关键文件 SHA256、图纸、截图、模型与验证汇总 | `validation/render_manifest.json` |
 | `check_document_consistency.mjs` | 八课 + 术语表 + 5 知识 + GAP + 总览状态 + ARCH-17 保护 + 真实性等级；本阶段状态必须为“开发完成 / 待独立审核” | `validation/document_consistency_report.json`、`logs/document_consistency.log` |
-| `final_audit.mjs` | 交叉核对模型哈希、浏览器 vs Node、视频 SHA、清单、文档与日志 | `validation/final_audit.json`、`logs/final_run_ARCH18.log` |
+| `final_audit.mjs` | 交叉核对模型哈希、浏览器 vs Node、视频 SHA、清单、文档与日志 | `validation/final_audit.json`、`logs/final_audit.log`（完整逐项输出追加，保留历史块）、`logs/final_run_ARCH18.log`（单行摘要追加） |
 
 ## 说明
 

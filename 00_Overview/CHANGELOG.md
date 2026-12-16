@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-16（ARCH-18-FIX-02-CLOSEOUT · 最终审计日志一致性收尾）
+- 变更类型：修改（ARCH-18-FIX-02 收尾：修复最终审计完整日志与摘要日志/结果 JSON 的历史口径不一致；不修改模型几何、参数、施工状态机，不修改视频与渲染素材，不降低测试标准，不删除历史日志，不改 `main`，不改 ARCH-01～17，不启动 ARCH-19，不创建新分支或新实验目录；状态保持“开发完成 / 待独立审核”，真实性保持 `STRUCTURE_VALIDATED`）
+- 涉及条目：ARCH-18 地下结构、防水与回填（最终审计证据链）；`experiments/ArchitectureFoundation06/`（`tests/final_audit.mjs`、`README.md`、`tests/README.md`、`STAGE18_REPORT.md`、`logs/*`、`validation/*`）；`00_Overview/CHANGELOG.md`
+- 知识来源：ARCH-18-FIX-02-CLOSEOUT 任务书；`tests/final_audit.mjs` 实际日志输出方式核查
+- 变更内容：
+  - **问题**：收尾前 `validation/final_audit.json` 为 36/36 PASS、`logs/final_run_ARCH18.log` 最新为 36/36 PASS，但 `logs/final_audit.log` 仍停留在旧的 32/32 PASS 完整输出。根因是 `final_audit.mjs` 只打印逐项 stdout 并向 `final_run_ARCH18.log` 追加摘要，不写 `final_audit.log`。
+  - **修复**：`tests/final_audit.mjs` 保持 36 项检查与判定逻辑不变，新增将逐项 `PASS/FAIL` 完整输出与汇总行以同一完成时间戳追加写入 `logs/final_audit.log`；旧 32/32 记录保留为历史块，不删除、不改写。
+  - **真实重跑**：文档一致性检查 8/8 PASS；渲染清单 `allOk=true` 且关键文件哈希与实际一致；最终审计 36/36 PASS；`validation/final_audit.json` 36/36 PASS；`logs/final_run_ARCH18.log` 与 `logs/final_audit.log` 最新结果与时间戳一致；视频 SHA256 `cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1` 与报告/清单一致。
+  - **收尾记录**：`STAGE18_REPORT.md` 新增 §15，并修正 §14.7 证据表内 `validation/final_audit_report.json` 笔误为 `validation/final_audit.json`；`README.md` 与 `tests/README.md` 同步日志写入方式。
+- 验证方式：本分支真实执行 `node tests/check_document_consistency.mjs`、`node tests/write_render_manifest.mjs`、`node tests/final_audit.mjs`，日志与 `validation/*.json` 为权威证据
+- 适用技术版本：Node v22 / Three.js r160 / Remotion 4（未升级）
+- 实际项目验证：是（`experiments/ArchitectureFoundation06/`）；状态“开发完成 / 待独立审核”，未提前归档，等待独立审核
+- 仓库保护：`main` 与 `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 零变更；用户未跟踪 `.miora` 文件未提交
+- 提交 SHA：本轮独立提交推送至 `origin/learning/architecture-foundation-06`，最终 HEAD 与本次提交 SHA 以 `git rev-parse HEAD` 为准
+
+---
+
 ## 2026-12-16（ARCH-18-FIX-02 · 节点特写施工顺序字幕与阶段语义校正）
 - 变更类型：修改（ARCH-18 定点修正：只校正节点特写讲解字幕、课程说明与视频证据的一致性；不重新设计模型、不扩大任务范围；不开启新阶段、不改 `main`、不改 ARCH-01～17、不启动 ARCH-19、不删除检查/不降低标准；状态保持“开发完成 / 待独立审核”，真实性保持 `STRUCTURE_VALIDATED`）
 - 涉及条目：ARCH-18 地下结构 / 防水体系与节点 / 施工缝后浇带穿墙节点 / 施工阶段；`experiments/ArchitectureFoundation06/`（`src/scenes/scene.js`、`tests/render_plates.mjs`、`tests/final_audit.mjs`、`tests/write_render_manifest.mjs`、`src/remotion/lesson_meta.json`、`lessons/ARCH-18-05`、`lessons/ARCH-18-07`、`knowledge/KNOWLEDGE_WATERPROOF_SYSTEMS_AND_NODES.md`、`knowledge/KNOWLEDGE_CONSTRUCTION_SEQUENCE.md`、`knowledge/KNOWLEDGE_VALIDATION_AND_COMMON_ERRORS.md`、`CONVENTIONS.md`、`README.md`、`STAGE18_REPORT.md`、`validation/*`、`logs/*`、`renders/*`）；`00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`

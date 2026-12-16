@@ -31,3 +31,42 @@ PASS AUD-10 文档一致性检查存在且全部通过 — 8/8
 PASS AUD-11 各验证脚本真实执行日志全部存在 — 8 logs
 PASS AUD-12 阶段状态为“开发完成 / 待独立审核”且真实性未越级 — status=开发完成 / 待独立审核 grading=STRUCTURE_VALIDATED schema=arch18-full-v1
 FINAL AUDIT 32/32 ok=true
+
+[2026-12-16T06:46:58.660Z] ===== FINAL AUDIT FULL OUTPUT (36 checks) =====
+PASS AUD-H-FULL 场景 FULL 当前模型哈希与 hash_test_results 一致 — hash=9a7fac63/9a7fac63 full=849b267e/849b267e
+PASS AUD-C-FULL 场景 FULL 构件数/关系数与记录一致 — 102/102 comps, 43/43 rels
+PASS AUD-H-SECTION 场景 SECTION 当前模型哈希与 hash_test_results 一致 — hash=46131133/46131133 full=f25e7b3e/f25e7b3e
+PASS AUD-C-SECTION 场景 SECTION 构件数/关系数与记录一致 — 102/102 comps, 43/43 rels
+PASS AUD-H-WP_A 场景 WP_A 当前模型哈希与 hash_test_results 一致 — hash=e5988c89/e5988c89 full=31fd51e8/31fd51e8
+PASS AUD-C-WP_A 场景 WP_A 构件数/关系数与记录一致 — 102/102 comps, 43/43 rels
+PASS AUD-H-WP_B 场景 WP_B 当前模型哈希与 hash_test_results 一致 — hash=dbce36c8/dbce36c8 full=0f0a46c5/0f0a46c5
+PASS AUD-C-WP_B 场景 WP_B 构件数/关系数与记录一致 — 110/110 comps, 47/47 rels
+PASS AUD-H-NODE_WALL_SLAB 场景 NODE_WALL_SLAB 当前模型哈希与 hash_test_results 一致 — hash=26b0d030/26b0d030 full=c535cb8c/c535cb8c
+PASS AUD-C-NODE_WALL_SLAB 场景 NODE_WALL_SLAB 构件数/关系数与记录一致 — 6/6 comps, 4/4 rels
+PASS AUD-H-NODE_JOINT 场景 NODE_JOINT 当前模型哈希与 hash_test_results 一致 — hash=728985af/728985af full=edfef264/edfef264
+PASS AUD-C-NODE_JOINT 场景 NODE_JOINT 构件数/关系数与记录一致 — 4/4 comps, 1/1 rels
+PASS AUD-H-NODE_PIPE 场景 NODE_PIPE 当前模型哈希与 hash_test_results 一致 — hash=5c83d124/5c83d124 full=70ca4077/70ca4077
+PASS AUD-C-NODE_PIPE 场景 NODE_PIPE 构件数/关系数与记录一致 — 9/9 comps, 8/8 rels
+PASS AUD-H-BACKFILL_BEFORE 场景 BACKFILL_BEFORE 当前模型哈希与 hash_test_results 一致 — hash=7db1648b/7db1648b full=0eaf33c8/0eaf33c8
+PASS AUD-C-BACKFILL_BEFORE 场景 BACKFILL_BEFORE 构件数/关系数与记录一致 — 80/80 comps, 37/37 rels
+PASS AUD-H-BACKFILL_DURING 场景 BACKFILL_DURING 当前模型哈希与 hash_test_results 一致 — hash=73b7b799/73b7b799 full=ce132eb5/ce132eb5
+PASS AUD-C-BACKFILL_DURING 场景 BACKFILL_DURING 构件数/关系数与记录一致 — 92/92 comps, 40/40 rels
+PASS AUD-H-BACKFILL_AFTER 场景 BACKFILL_AFTER 当前模型哈希与 hash_test_results 一致 — hash=bac4ecb1/bac4ecb1 full=6973c444/6973c444
+PASS AUD-C-BACKFILL_AFTER 场景 BACKFILL_AFTER 构件数/关系数与记录一致 — 102/102 comps, 43/43 rels
+PASS AUD-01 模型结构检查 10 场景全部通过且覆盖全部分组 — scenarios=10 groups=OV,ST,WP,NT,EX,BF,SG,HS
+PASS AUD-02 Node 测试全部通过 — 67/67
+PASS AUD-03 负向测试全部通过 — 20/20
+PASS AUD-04 哈希测试全部通过 — 8/8
+PASS AUD-05 浏览器 QA 全部通过且无页面错误 — 33/33 page_errors=0
+PASS AUD-06 浏览器与 Node 十场景哈希全部一致 — 10/10
+PASS AUD-07 截图 8 视图 + 12 关键帧全部存在且有效 — shots=20 missing=0
+PASS AUD-08 视频文件存在、SHA256 与报告一致且检查全部通过 — sha=cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1 frames=360
+PASS AUD-09 渲染清单关键文件哈希与实际文件一致 — files=12 stale=0 missing=0
+PASS AUD-10 文档一致性检查存在且全部通过 — 8/8
+PASS AUD-11 各验证脚本真实执行日志全部存在 — 9 logs
+PASS AUD-12 阶段状态为“开发完成 / 待独立审核”且真实性未越级 — status=开发完成 / 待独立审核 grading=STRUCTURE_VALIDATED schema=arch18-full-v1
+PASS AUD-13 阶段内进度采样测试全部通过 — 7/7
+PASS AUD-14 逐帧证据由构件状态驱动、无相机动画伪装且覆盖 360 帧 — frames=360 camera_motion_used=false changes=359
+PASS AUD-15 三分类检查按场景报告 PASS/FAIL/NOT_APPLICABLE，且不适用项不计入通过 — PASS=432 FAIL=0 NA=158
+PASS AUD-16 节点特写字幕区分已完成结构与 S07 后续防水处理，后浇带不暗示完整浇筑工艺，章节与画面一致 — wall=true joint=true pipe=true CH-F=330-360 semantics=墙体/套管/管道/止水翼环已安装完成；S07 出现大面防水、管根附加层与收头
+FINAL AUDIT 36/36 ok=true

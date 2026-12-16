@@ -12,9 +12,12 @@ const read = f => JSON.parse(fs.readFileSync(path.join(EXP, f), 'utf8'));
 const sha = f => crypto.createHash('sha256').update(fs.readFileSync(f)).digest('hex');
 const { build } = require(path.join(EXP, 'src/core/model18.js'));
 const results = [];
+const logLines = [];
 const check = (id, desc, ok, detail = '') => {
   results.push({ id, desc, ok: !!ok, detail });
-  console.log(`${ok ? 'PASS' : 'FAIL'} ${id} ${desc}${detail ? ' — ' + detail : ''}`);
+  const line = `${ok ? 'PASS' : 'FAIL'} ${id} ${desc}${detail ? ' — ' + detail : ''}`;
+  logLines.push(line);
+  console.log(line);
 };
 
 /* 1. 当前 Node 模型哈希 vs 哈希测试记录 */
@@ -154,13 +157,19 @@ check('AUD-16', '节点特写字幕区分已完成结构与 S07 后续防水处�
   `wall=${!!sWall} joint=${!!sJoint} pipe=${!!sPipe} CH-F=${chF ? chF.start + '-' + chF.end : 'missing'} semantics=${plateSemanticsOk}`);
 
 const ok = results.every(r => r.ok);
+const finishedAt = new Date().toISOString();
 const out = {
-  generated_by: 'tests/final_audit.mjs', generated_at: new Date().toISOString(),
+  generated_by: 'tests/final_audit.mjs', generated_at: finishedAt,
   stage: 'ARCH-18', ok, total: results.length,
   passed: results.filter(r => r.ok).length, results
 };
 fs.writeFileSync(path.join(EXP, 'validation', 'final_audit.json'), JSON.stringify(out, null, 2) + '\n');
+const summaryLine = `FINAL AUDIT ${out.passed}/${out.total} ok=${ok}`;
 fs.appendFileSync(path.join(EXP, 'logs', 'final_run_ARCH18.log'),
-  `[${new Date().toISOString()}] FINAL AUDIT ${out.passed}/${out.total} ok=${ok}\n`);
-console.log(`FINAL AUDIT ${out.passed}/${out.total} ok=${ok}`);
+  `[${finishedAt}] FINAL AUDIT ${out.passed}/${out.total} ok=${ok}\n`);
+// 完整逐项输出与汇总行使用同一完成时间戳，追加写入 logs/final_audit.log，保留历史运行记录。
+fs.appendFileSync(path.join(EXP, 'logs', 'final_audit.log'),
+  `\n[${finishedAt}] ===== FINAL AUDIT FULL OUTPUT (${results.length} checks) =====\n` +
+  `${logLines.join('\n')}\n${summaryLine}\n`);
+console.log(summaryLine);
 process.exit(ok ? 0 : 1);

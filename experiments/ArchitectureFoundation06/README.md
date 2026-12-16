@@ -37,7 +37,7 @@ node tests/write_render_manifest.mjs
 node tests/final_audit.mjs
 ```
 
-完整同源执行记录见 `logs/final_run_ARCH18.log`，分项日志见 `logs/`，权威结果 JSON 见 `validation/`。
+最终审计每次运行的完整逐项输出追加至 `logs/final_audit.log`（保留历史运行块），单行结果摘要追加至 `logs/final_run_ARCH18.log`（二者时间戳与结果一致）；分项日志见 `logs/`，权威结果 JSON 见 `validation/`。`final_audit.mjs` 的完整输出由脚本自身追加写入，不依赖手工重定向。
 
 ## 3. 参数与场景
 

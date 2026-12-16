@@ -323,8 +323,28 @@ GAP-130～148 全部 OPEN，详见 `00_Overview/GAPS.md`；其中 GAP-144～148 
 | 逐帧图版 | **360/360**，`component_state_changes=359` | `renders/plates/plate_report.json` |
 | 视频检查（V01～V05） | **5/5**，freezedetect hits=0 | `validation/video_render_report.json` |
 | 渲染清单 | `allOk=true` | `validation/render_manifest.json` |
-| **最终审计** | **36/36**（新增 AUD-16） | `validation/final_audit_report.json` |
+| **最终审计** | **36/36**（新增 AUD-16） | `validation/final_audit.json` |
 
 - **提交**：ARCH-18-FIX-02 修正提交 `5312c5660e99a9365a25e7458a92286ac9a7736a`（70 files changed, 2877 insertions(+), 1561 deletions(-)）已提交并推送至 `origin/learning/architecture-foundation-06`；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准。
 - **保护**：`main` 与 `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～17 实验目录零变更；三个未跟踪 `.miora` 文件未加入提交；真实性等级仍为 `STRUCTURE_VALIDATED`；GAP-130～148 全部保持 OPEN，未新增、未关闭、未重编号。
 - 本轮完成后**停止**，不启动 ARCH-19，等待独立复审。
+
+## 15. ARCH-18-FIX-02-CLOSEOUT 收尾记录（最终审计日志一致性）
+
+### 15.1 问题与原因
+
+- 收尾前已核实：`validation/final_audit.json` 为 **36/36 PASS**；`logs/final_run_ARCH18.log` 最新记录为 **36/36 PASS**；但 `logs/final_audit.log` 仍停留在旧版 **32/32 PASS**（FIX-01 新增 AUD-13～15、FIX-02 新增 AUD-16 之前的完整 stdout），三份证据的历史口径不一致。
+- 原因（检查 `tests/final_audit.mjs` 实际输出方式）：脚本只把逐项 `PASS/FAIL` 行打印到 stdout，把结果写入 `validation/final_audit.json`，并仅向 `logs/final_run_ARCH18.log` 追加一行 `[时间戳] FINAL AUDIT passed/total ok=...` 摘要；脚本本身**不写** `logs/final_audit.log`。旧 `logs/final_audit.log` 是一次性的完整 stdout 重定向产物，后续重跑只更新了摘要日志，导致完整日志陈旧。
+
+### 15.2 修复与真实执行结果
+
+- `tests/final_audit.mjs`：在保持全部 36 项检查与判定逻辑不变的前提下，收集逐项 `PASS/FAIL` 输出；结束时以与 `logs/final_run_ARCH18.log` 摘要行**相同的完成时间戳**，将完整逐项输出与 `FINAL AUDIT` 汇总行追加到 `logs/final_audit.log`（保留历史块，不删除、不改写旧记录）。
+- 收尾执行：先真实运行 `node tests/check_document_consistency.mjs`（文档一致性 **8/8 PASS**），再真实运行 `node tests/write_render_manifest.mjs`（渲染清单 `allOk=true`，关键文件 SHA256 与新文档报告同步），最后真实运行 `node tests/final_audit.mjs`（最终审计 **36/36 PASS**）。
+- 日志一致性：`logs/final_audit.log` 保留原有 **32/32** 完整历史块作为历史记录，并按同一时间戳追加本次 **36/36** 完整逐项输出块；`logs/final_run_ARCH18.log` 最新摘要行与本次完整输出块时间戳、结果一致（36/36）；`validation/final_audit.json` 为本次运行生成的 **36/36 PASS**。
+- 产物核对：`validation/render_manifest.json` 关键文件哈希与磁盘实际文件一致（`stale=0`、`missing=0`，`allOk=true`）；`renders/ARCH18_basement_lesson.mp4` 的 SHA256 为 `cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1`（与视频报告、渲染清单一致，1,877,162 B / 360 帧 / 12.000 s / freezedetect hits=0）；`validation/document_consistency_report.json` 为 **8/8 PASS**。
+
+### 15.3 边界与状态
+
+- 本轮仅修改 `tests/final_audit.mjs` 的日志追加方式、收尾记录文档与对应 `logs/*` / `validation/*` 执行证据；**未修改**模型几何/参数/施工状态机（`config/basement.js`、`src/core/model18.js`、`src/core/simulation18.js`、`src/validation/checks.js` 零改动），**未修改**视频与渲染素材，未降低测试标准，未删除历史日志，未改 `main`，未修改 ARCH-01～17，未启动 ARCH-19，未创建新分支或新实验目录。
+- 阶段状态保持 **开发完成 / 待独立审核**，真实性等级保持 `STRUCTURE_VALIDATED`；本记录不代表正式审核结论，不提前宣告归档状态，独立审核确认后另行处理正式归档。
+- 提交位于原分支 `learning/architecture-foundation-06`，以 `git rev-parse HEAD` 为准。
