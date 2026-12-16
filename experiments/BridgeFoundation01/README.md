@@ -1,6 +1,30 @@
 # BridgeFoundation01 · 桥梁基础主线 Stage 23（BRDG-01～04）
 
-> 分支 `learning/bridge-foundation-01`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`（ARCH-19 归档后 `learning/architecture-foundation-07` 的 HEAD）；实验目录 `experiments/BridgeFoundation01/`。阶段状态：**开发完成 / 待独立审核**（尚未正式归档，不得提前标记正式通过）。审核修正任务 **BRDG-STAGE23-REVIEW-FIX-01** 已在基线 `566c1c3df1ffda15901d4f0f14a01fce405d361b` 上完成桥型判别器、引道纵坡几何与文档路径三项修正，当前仍为独立审核修正稿，等待复核。真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。本阶段只做桥梁基础学习、参数化几何/关系建模、图纸/场景/动画表达与验证，不做承载力/抗震/抗风/疲劳/稳定/预应力/规范符合性计算或结论。
+> 分支 `learning/bridge-foundation-01`，上游建筑基础归档基线 `caec301e747959042ecdb8e9ccc5442291e95637`；实验目录 `experiments/BridgeFoundation01/`。阶段状态：**正式归档 / 已通过独立审核**（归档日期：2026-12-16；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`{{ARCHIVE_SHA}}`；本阶段已正式归档）。真实性等级：**STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。本阶段只做桥梁基础学习、参数化几何/关系建模、图纸/场景/动画表达与验证，不做承载力/抗震/抗风/疲劳/稳定/预应力/规范符合性计算或结论。
+
+## 0. 正式归档与导航入口
+
+- **归档结论**：Stage 23（BRDG-01～04，桥梁基础第一阶段）已通过独立技术审核并**正式归档**（阶段状态：**正式归档 / 已通过独立审核**；审核日期：2026-12-16；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`{{ARCHIVE_SHA}}`）。
+- **四门课程入口（学习顺序）**：
+  1. `lessons/BRDG-01.md`（`experiments/BridgeFoundation01/lessons/BRDG-01.md`）：桥梁类型与基本组成 → 先建立六类桥型分类、通用构件字典与命名规范。
+  2. `experiments/BridgeFoundation01/lessons/BRDG-02.md`：桥梁总体布置与孔径 → 再学习桥位、跨径布置、横断面、引道与标高关系。
+  3. `experiments/BridgeFoundation01/lessons/BRDG-03.md`：梁桥 → 学习简支梁、连续梁、T 梁、箱梁、空心板五类内容与支座关系。
+  4. `experiments/BridgeFoundation01/lessons/BRDG-04.md`：拱桥 → 学习主拱圈、拱轴线、矢跨比、实腹式/空腹式与拱上构造。
+  - 术语表：`experiments/BridgeFoundation01/lessons/GLOSSARY.md`；知识文档：`experiments/BridgeFoundation01/knowledge/01_bridge_principles_and_composition.md` ～ `experiments/BridgeFoundation01/knowledge/08_parameters_sources_and_assumptions.md`。
+- **五个桥梁模型入口**：
+  - S 简支 T 梁桥：`experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.S`），交互查看 `experiments/BridgeFoundation01/src/scenes/index.html`，构件导出 `experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`。
+  - C 连续箱梁桥：`experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.C`），交互视图 `experiments/BridgeFoundation01/src/scenes/index.html`，Blender 集合 `experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`。
+  - H 空心板梁桥：`experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.H`），交互视图 `experiments/BridgeFoundation01/src/scenes/compare.html`，Blender 集合 `experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`。
+  - A 实腹式拱桥：`experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.A`），交互视图 `experiments/BridgeFoundation01/src/scenes/index.html`，Blender 集合 `experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`。
+  - P 空腹式拱桥：`experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.P`），交互视图 `experiments/BridgeFoundation01/src/scenes/compare.html`，Blender 集合 `experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`。
+  - 统一对照：`experiments/BridgeFoundation01/src/scenes/compare.html`；模型生成源：`experiments/BridgeFoundation01/src/core/model.js`；唯一参数源：`experiments/BridgeFoundation01/config/bridge_params.js`。
+- **如何查看测试结果、日志与渲染资产**：
+  - 完整归档报告：`experiments/BridgeFoundation01/STAGE23_REPORT.md`（§12 正式归档记录与逐项证据索引）。
+  - 验证报告：`experiments/BridgeFoundation01/validation/model_structure_checks.json`、`experiments/BridgeFoundation01/validation/node_test_results.json`、`experiments/BridgeFoundation01/validation/negative_test_results.json`、`experiments/BridgeFoundation01/validation/variant_test_results.json`、`experiments/BridgeFoundation01/validation/hash_test_results.json`、`experiments/BridgeFoundation01/validation/document_path_report.json`、`experiments/BridgeFoundation01/validation/archive_consistency_report.json`、`experiments/BridgeFoundation01/validation/render_manifest.json`。
+  - 执行日志：`experiments/BridgeFoundation01/logs/node_tests.log`、`experiments/BridgeFoundation01/logs/negative_tests.log`、`experiments/BridgeFoundation01/logs/variant_tests.log`、`experiments/BridgeFoundation01/logs/hash_tests.log`、`experiments/BridgeFoundation01/logs/model_checks.log`、`experiments/BridgeFoundation01/logs/document_path_check.log`、`experiments/BridgeFoundation01/logs/archive_consistency.log`。
+  - 渲染与表达资产：`experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4`（12 秒教学动画）；`experiments/BridgeFoundation01/renders/keyframes/`（13 张关键帧）；`experiments/BridgeFoundation01/renders/video_frames/`（18 张采样帧）；`experiments/BridgeFoundation01/renders/views/`（6 张浏览器截图）；`experiments/BridgeFoundation01/drawings/`（21 张 SVG 图纸）。
+- **真实性等级与未验证内容**：当前真实性等级 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED；未做桥梁承载力/抗震/抗风/疲劳/稳定/预应力/材料本构/施工安全/规范符合性验算。GAP-157～165 与历史 GAP-123～156 全部保持 OPEN，详见 `00_Overview/GAPS.md` 与 `experiments/BridgeFoundation01/STAGE23_REPORT.md` §12.5。
+- **后续阶段**：Stage 24（BRDG-05～08）待开展；Stage 25（BRDG-09～14）待开展；本归档任务不启动 Stage 24。
 
 ## 1. 交付内容
 
@@ -74,6 +98,8 @@ node tests/write_render_manifest.mjs
 
 ## 6. 状态与后续
 
-Stage 23 状态保持 **开发完成 / 待独立审核**；`BRDG-STAGE23-REVIEW-FIX-01` 三项审核修正已完成并等待独立复核，不自行标记正式通过或归档，不启动 ARCH-20 或桥梁后续阶段（Stage 24/25）、地形、城市、人物车辆等课程。
+Stage 23 状态为 **正式归档 / 已通过独立审核**（2026-12-16 审核通过并归档；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`{{ARCHIVE_SHA}}`）；`BRDG-STAGE23-REVIEW-FIX-01` 三项审核修正已随审核通过版本归档。Stage 24（BRDG-05～08）与 Stage 25（BRDG-09～14）待开展；不自动启动 ARCH-20 或后续桥梁阶段、地形、城市、人物车辆课程。
+
+
 
 

@@ -248,3 +248,91 @@ Stage 23（BRDG-01～04）已完成四门课程、八份知识文档、术语表
 - `main` 未修改证据：`git rev-parse main` 与 `git rev-parse origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；本次修正仅在 `learning/bridge-foundation-01` 内提交并推送等待独立复核。
 
 
+
+---
+
+## 12. 正式归档记录（BRIDGE-STAGE23-FINAL-ARCHIVE-01）
+
+- **任务**：Stage 23 桥梁基础第一阶段正式归档（仅归档状态、文档、索引与证据引用同步；不修改已通过审核的模型、核心算法或验证逻辑）。
+- 阶段编号：**Stage 23**
+- 课程范围：**BRDG-01～04**（BRDG-01 桥梁类型与基本组成、BRDG-02 桥梁总体布置与孔径、BRDG-03 梁桥、BRDG-04 拱桥；四门全部必修，未压缩阶段或减少课程）。
+- 阶段状态：**正式归档 / 已通过独立审核**
+- **审核结论**：通过独立技术审核（正式通过；审核日期：**2026-12-16**）。审核依据为审核通过 HEAD（审核通过 SHA）`2d8627e6811d767c7e34b79c6b4943497395980a`。
+- **最终审核通过 SHA**：`2d8627e6811d767c7e34b79c6b4943497395980a`
+- 本次归档提交 SHA：`{{ARCHIVE_SHA}}`（第一次归档提交，仅同步归档状态、文档、索引与证据引用；后续 SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准，不在同一提交内预写自引用 SHA）
+- **归档日期**：2026-12-16
+- **分支与上游基线**：分支 `learning/bridge-foundation-01`；上游建筑基础归档基线 `caec301e747959042ecdb8e9ccc5442291e95637`；`main` / `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；ARCH-01～19 历史归档成果未修改。
+- **SHA 区分说明**：审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a` 与本次归档提交 SHA：`{{ARCHIVE_SHA}}` 是两个不同用途的提交标识；归档提交不冒充审核通过 SHA，所有技术验证结果沿用审核通过版本。
+
+### 12.1 六项主要测试结果与模型结构检查
+
+| 检查项 | 真实执行结果 | 证据路径 |
+|---|---|---|
+| 模型结构检查（5 场景 × 2 变体） | 480 总项 **PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（NA 单列不计 PASS） | `experiments/BridgeFoundation01/validation/model_structure_checks.json`；`experiments/BridgeFoundation01/logs/model_checks.log` |
+| Node 功能测试 | **66/66 PASS** | `experiments/BridgeFoundation01/validation/node_test_results.json`；`experiments/BridgeFoundation01/logs/node_tests.log` |
+| 负向测试 | **27/27 PASS**（均真实触发预期检查 FAIL） | `experiments/BridgeFoundation01/validation/negative_test_results.json`；`experiments/BridgeFoundation01/logs/negative_tests.log` |
+| 参数变体测试 | **73/73 PASS** | `experiments/BridgeFoundation01/validation/variant_test_results.json`；`experiments/BridgeFoundation01/logs/variant_tests.log` |
+| 哈希确定性测试 | **39/39 PASS**（五场景 standard/wide 零坡度哈希基线不变） | `experiments/BridgeFoundation01/validation/hash_test_results.json`；`experiments/BridgeFoundation01/logs/hash_tests.log` |
+| 文档路径检查 | 以归档后真实执行为准：**全部已检引用 PASS / FAIL 0**，检查器自检 **7/7 PASS** | `experiments/BridgeFoundation01/validation/document_path_report.json`；`experiments/BridgeFoundation01/logs/document_path_check.log` |
+| 归档状态一致性检查（含文档一致性、GAP、SHA 区分、证据/模型/哈希基线） | **24/24 PASS**（`tests/check_stage23_archive.mjs` 真实执行） | `experiments/BridgeFoundation01/validation/archive_consistency_report.json`；`experiments/BridgeFoundation01/logs/archive_consistency.log` |
+
+- 其余沿用审核通过版本的技术证据：SVG 参数对应 78/78（`experiments/BridgeFoundation01/validation/svg_parameter_report.json`）；Blender 5 场景 262 对象（`experiments/BridgeFoundation01/validation/blender_geometry_report.json`）；浏览器 QA 28/28（`experiments/BridgeFoundation01/validation/browser_qa_report.json`）；视频检查 10/10 与固定相机对象逐帧变化证据（`experiments/BridgeFoundation01/validation/video_render_report.json`、`experiments/BridgeFoundation01/validation/video_frame_object_evidence.json`）；渲染清单 11/11（`experiments/BridgeFoundation01/validation/render_manifest.json`、`experiments/BridgeFoundation01/logs/render_manifest.log`）。
+- **归档前文档一致性报告口径说明**：`experiments/BridgeFoundation01/validation/document_consistency_report.json` 与 `experiments/BridgeFoundation01/logs/document_consistency.log` 中保留的 **26/26 PASS** 是归档前“开发完成 / 待独立审核”状态的文档一致性历史证据，归档任务未改写该验证逻辑或历史报告；归档后状态、文档、GAP、SHA 区分、证据存在性与零坡度哈希基线一致性以 `experiments/BridgeFoundation01/validation/archive_consistency_report.json` 与 `experiments/BridgeFoundation01/logs/archive_consistency.log` 为准。
+
+### 12.2 五个桥梁模型名称、用途与资产位置
+
+| 场景 | 模型名称 | 教学用途 | standard / wide 哈希 | 构件/关系/洞口 | 资产位置 |
+|---|---|---|---|---|---|
+| S | 简支 T 梁桥 | 简支梁桥支承关系、T 梁截面族、支座与横向连接（4 片 T 梁 + 8 支座） | `e89a586d` / `a4705e52` | 33 / 30 / 0 | `experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.S`）；`experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`；交互入口 `experiments/BridgeFoundation01/src/scenes/index.html` |
+| C | 连续箱梁桥 | 连续梁桥两跨 18000 + 22000 布置、中墩/盖梁/基础、支点与跨中定性差异（6 支座） | `48530166` / `2e804027` | 35 / 35 / 0 | `experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.C`）；`experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`；交互入口 `experiments/BridgeFoundation01/src/scenes/index.html` |
+| H | 空心板梁桥 | 空心板截面族、湿接缝与 void 洞口表达（6 块空心板 + 5 道湿接缝 + 6 个 void 记录） | `306aaa89` / `4abcccbf` | 40 / 52 / 6 | `experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.H`）；`experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`；交互入口 `experiments/BridgeFoundation01/src/scenes/index.html` |
+| A | 实腹式拱桥 | 圆弧拱轴线、拱脚/拱顶、实腹式拱上填充与桥台关系（2 片拱肋 × 16 旋转拱段 + 8 块实腹填充） | `b69145e7` / `2a91f500` | 57 / 64 / 0 | `experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.A`）；`experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`；交互入口 `experiments/BridgeFoundation01/src/scenes/index.html` |
+| P | 空腹式拱桥 | 抛物线拱轴线、空腹式拱上立柱、横向联系与腹拱（2 片拱肋 × 20 旋转拱段 + 16 根立柱 + 8 道横向联系 + 16 段腹拱） | `cefc40a3` / `405b7092` | 97 / 116 / 0 | `experiments/BridgeFoundation01/assets/model_dump.json`（`scenes.P`）；`experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`；交互入口 `experiments/BridgeFoundation01/src/scenes/index.html` |
+
+- 统一对照入口：`experiments/BridgeFoundation01/src/scenes/compare.html`；模型构建源：`experiments/BridgeFoundation01/src/core/model.js`；唯一参数源：`experiments/BridgeFoundation01/config/bridge_params.js`。
+- 五场景资产未在归档阶段修改或重渲；零坡度 standard/wide 哈希基线保持与审核通过版本一致。
+
+### 12.3 视频、图纸、关键帧与浏览器视图证据索引
+
+- **教学动画（12 秒 MP4）**：`experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4`（12.0 s / 360 帧 / 30 fps / 1280×720 / H.264；SHA256 `8697365cf83de9ad76dc388d1170d39634dad007feb942ce5cfb6f27be67bc26`；报告 `experiments/BridgeFoundation01/validation/video_render_report.json`、`experiments/BridgeFoundation01/validation/video_frame_object_evidence.json`）。
+- **SVG 图纸（21 张）**：`experiments/BridgeFoundation01/drawings/`，含五场景平/立/横断面 15 张：`experiments/BridgeFoundation01/drawings/S_plan.svg`、`experiments/BridgeFoundation01/drawings/S_elevation.svg`、`experiments/BridgeFoundation01/drawings/S_section.svg`、`experiments/BridgeFoundation01/drawings/C_plan.svg`、`experiments/BridgeFoundation01/drawings/C_elevation.svg`、`experiments/BridgeFoundation01/drawings/C_section.svg`、`experiments/BridgeFoundation01/drawings/H_plan.svg`、`experiments/BridgeFoundation01/drawings/H_elevation.svg`、`experiments/BridgeFoundation01/drawings/H_section.svg`、`experiments/BridgeFoundation01/drawings/A_plan.svg`、`experiments/BridgeFoundation01/drawings/A_elevation.svg`、`experiments/BridgeFoundation01/drawings/A_section.svg`、`experiments/BridgeFoundation01/drawings/P_plan.svg`、`experiments/BridgeFoundation01/drawings/P_elevation.svg`、`experiments/BridgeFoundation01/drawings/P_section.svg`；六类桥型示意 6 张：`experiments/BridgeFoundation01/drawings/type_beam.svg`、`experiments/BridgeFoundation01/drawings/type_arch.svg`、`experiments/BridgeFoundation01/drawings/type_rigid_frame.svg`、`experiments/BridgeFoundation01/drawings/type_cable_stayed.svg`、`experiments/BridgeFoundation01/drawings/type_suspension.svg`、`experiments/BridgeFoundation01/drawings/type_composite.svg`；参数对应报告 `experiments/BridgeFoundation01/validation/svg_parameter_report.json`。
+- **关键帧（13 张）**：`experiments/BridgeFoundation01/renders/keyframes/S_frame_0000.png`、`experiments/BridgeFoundation01/renders/keyframes/S_frame_0030.png`、`experiments/BridgeFoundation01/renders/keyframes/S_frame_0059.png`、`experiments/BridgeFoundation01/renders/keyframes/S_frame_0119.png`、`experiments/BridgeFoundation01/renders/keyframes/C_frame_0120.png`、`experiments/BridgeFoundation01/renders/keyframes/C_frame_0150.png`、`experiments/BridgeFoundation01/renders/keyframes/C_frame_0180.png`、`experiments/BridgeFoundation01/renders/keyframes/C_frame_0239.png`、`experiments/BridgeFoundation01/renders/keyframes/P_frame_0240.png`、`experiments/BridgeFoundation01/renders/keyframes/P_frame_0270.png`、`experiments/BridgeFoundation01/renders/keyframes/P_frame_0300.png`、`experiments/BridgeFoundation01/renders/keyframes/P_frame_0330.png`、`experiments/BridgeFoundation01/renders/keyframes/P_frame_0359.png`。
+- **采样帧（18 张）**：`experiments/BridgeFoundation01/renders/video_frames/`（`sample_*.png`，18 张，SHA256/字节数记录于视频报告与渲染清单）。
+- **浏览器视图（6 张）**：`experiments/BridgeFoundation01/renders/views/S_overview.png`、`experiments/BridgeFoundation01/renders/views/C_overview.png`、`experiments/BridgeFoundation01/renders/views/H_overview.png`、`experiments/BridgeFoundation01/renders/views/A_overview.png`、`experiments/BridgeFoundation01/renders/views/P_overview.png`、`experiments/BridgeFoundation01/renders/views/compare_view.png`；问答报告 `experiments/BridgeFoundation01/validation/browser_qa_report.json`、截图记录 `experiments/BridgeFoundation01/validation/scene_screenshots.json`。
+- **Blender 资产**：`experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`（5 场景 262 对象；报告 `experiments/BridgeFoundation01/validation/blender_geometry_report.json`）。
+
+### 12.4 逐项证据索引（归档证据真实仓库相对路径）
+
+- **阶段报告与阶段入口**：`experiments/BridgeFoundation01/STAGE23_REPORT.md`、`experiments/BridgeFoundation01/README.md`、`experiments/BridgeFoundation01/CONVENTIONS.md`、`experiments/BridgeFoundation01/tests/README.md`。
+- **四门课程与知识文档**：`experiments/BridgeFoundation01/lessons/BRDG-01.md`、`experiments/BridgeFoundation01/lessons/BRDG-02.md`、`experiments/BridgeFoundation01/lessons/BRDG-03.md`、`experiments/BridgeFoundation01/lessons/BRDG-04.md`、`experiments/BridgeFoundation01/lessons/GLOSSARY.md`；知识文档 `experiments/BridgeFoundation01/knowledge/01_bridge_principles_and_composition.md`、`experiments/BridgeFoundation01/knowledge/02_bridge_components_dictionary.md`、`experiments/BridgeFoundation01/knowledge/03_classification_logic.md`、`experiments/BridgeFoundation01/knowledge/04_layout_and_alignment_method.md`、`experiments/BridgeFoundation01/knowledge/05_girder_bridge_modeling.md`、`experiments/BridgeFoundation01/knowledge/06_arch_bridge_modeling.md`、`experiments/BridgeFoundation01/knowledge/07_validation_and_truthfulness.md`、`experiments/BridgeFoundation01/knowledge/08_parameters_sources_and_assumptions.md`。
+- **五个桥梁模型资产**：`experiments/BridgeFoundation01/assets/model_dump.json`、`experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend`；源配置与模型生成 `experiments/BridgeFoundation01/config/bridge_params.js`、`experiments/BridgeFoundation01/src/core/model.js`、`experiments/BridgeFoundation01/src/core/layout.js`、`experiments/BridgeFoundation01/src/core/arch_axis.js`、`experiments/BridgeFoundation01/src/core/classifier.js`、`experiments/BridgeFoundation01/src/core/simulation.js`。
+- **测试报告与日志**：
+  - 模型结构：`experiments/BridgeFoundation01/validation/model_structure_checks.json`、`experiments/BridgeFoundation01/logs/model_checks.log`
+  - Node：`experiments/BridgeFoundation01/validation/node_test_results.json`、`experiments/BridgeFoundation01/logs/node_tests.log`
+  - 负向：`experiments/BridgeFoundation01/validation/negative_test_results.json`、`experiments/BridgeFoundation01/logs/negative_tests.log`
+  - 参数变体：`experiments/BridgeFoundation01/validation/variant_test_results.json`、`experiments/BridgeFoundation01/logs/variant_tests.log`
+  - 哈希回归：`experiments/BridgeFoundation01/validation/hash_test_results.json`、`experiments/BridgeFoundation01/logs/hash_tests.log`
+  - SVG 参数对应：`experiments/BridgeFoundation01/validation/svg_parameter_report.json`
+  - 归档前文档一致性（历史）：`experiments/BridgeFoundation01/validation/document_consistency_report.json`、`experiments/BridgeFoundation01/logs/document_consistency.log`
+  - 文档路径：`experiments/BridgeFoundation01/validation/document_path_report.json`、`experiments/BridgeFoundation01/logs/document_path_check.log`
+  - 归档状态一致性：`experiments/BridgeFoundation01/validation/archive_consistency_report.json`、`experiments/BridgeFoundation01/logs/archive_consistency.log`
+- **渲染与表达证据**：`experiments/BridgeFoundation01/validation/render_manifest.json`、`experiments/BridgeFoundation01/logs/render_manifest.log`；`experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4`；`experiments/BridgeFoundation01/renders/keyframes/`（13 张）；`experiments/BridgeFoundation01/renders/video_frames/`（18 张 `sample_*.png`）；`experiments/BridgeFoundation01/renders/views/`（6 张）；`experiments/BridgeFoundation01/drawings/`（21 张 SVG）；`experiments/BridgeFoundation01/src/scenes/index.html`、`experiments/BridgeFoundation01/src/scenes/compare.html`。
+- **总览与索引**：`00_Overview/INDEX.md`、`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`、`00_Overview/GAPS.md`、`00_Overview/CHANGELOG.md`。
+
+### 12.5 未解决 GAP 清单与真实性边界
+
+- **未解决 GAP（全部保持 OPEN，不得因归档关闭）**：
+  - **GAP-157**：桥梁承载力/抗震/抗风/疲劳/稳定/预应力/材料本构/施工安全与规范符合性未验算。
+  - **GAP-158**：桥梁全部参数为教学假设，未按规范或实测资料标定。
+  - **GAP-159**：桥梁基础/桩基/河床/冲刷/水文与地形仅占位示意。
+  - **GAP-160**：拱桥为离散旋转盒体分段近似，未验证光滑拱壳、复杂拱上构造与推力效应。
+  - **GAP-161**：斜拉桥/悬索桥/刚构桥/组合体系仅分类表与教学示意，未建独立参数化模型。
+  - **GAP-162**：桥面系/支座/伸缩缝/排水/护栏与施工阶段为简化块体。
+  - **GAP-163**：跨领域 Stage 编号复用冲突（地形 TERR 原 Stage 23～25 待重排）。
+  - **GAP-164**：桥梁仅单机 Node/Blender/浏览器/12 s 短动画验证，未做跨 GPU、动力学、BIM/IFC 与工程 BIM 交换。
+  - **GAP-165**：引道纵坡仅为几何坡面表达，未做道路纵断面/竖曲线/排水/道路规范验算。
+  - 历史 **GAP-123～156** 全部保持 OPEN，未关闭/合并/重编号或删除；**GAP-114** 保持 OPEN；归档阶段未新增 GAP。
+- **真实性边界**：当前真实性等级保持 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），未达到且不得声称 **PHYSICS_VALIDATED** / **ENGINEERING_VALIDATED**。不得声称已通过桥梁承载力验算、抗震/抗风/疲劳/稳定验算、实际桥梁工程设计规范符合性、预应力/钢索应力/材料本构或施工安全验证。全部跨度、梁高、截面等参数为教学假设，不构成工程选型或设计依据。
+- **后续阶段入口**：Stage 24（BRDG-05～08）待开展；Stage 25（BRDG-09～14）待开展；本归档任务不启动 Stage 24，不修改 ARCH-01～19 已归档状态；完成后停止，等待下一步指令。
+
+

@@ -17,6 +17,7 @@
 | `tests/capture_scene.mjs` | 浏览器 QA（双变体、场景、进度、对照页、零错误）与 6 张截图 | `validation/browser_qa_report.json`, `validation/scene_screenshots.json`, `renders/views/*.png`, `logs/browser_qa.log` |
 | `tests/check_video.mjs` | 视频属性、freezedetect、关键帧/采样帧、固定相机对象逐帧几何变化证据 | `validation/video_render_report.json`, `validation/video_frame_object_evidence.json`, `logs/video_check.log` |
 | `tests/check_document_consistency.mjs` | 文档一致性检查（README/STAGE23_REPORT/INDEX/ROADMAP/CHANGELOG/GAPS，26 项，含文档路径报告与审核修正记录） | `validation/document_consistency_report.json`, `logs/document_consistency.log` |\n| `tests/check_document_paths.mjs` | Stage 23 全部 Markdown 本地路径引用检查（外部 URL 排除，缺失/已删除/目录误写判 FAIL，内置 7 项检查器自检） | `validation/document_path_report.json`, `logs/document_path_check.log` |
+| `tests/check_stage23_archive.mjs` | Stage 23 正式归档状态一致性检查（24 项：阶段报告/README/INDEX/ROADMAP/CHANGELOG 状态、审核 SHA 与归档 SHA 区分、证据与五模型资产存在、GAP OPEN、零坡度哈希基线、核心/资产零修改、main 保护） | `validation/archive_consistency_report.json`, `logs/archive_consistency.log` |
 | `tests/write_render_manifest.mjs` | 绑定模型/视频/截图/图纸/验证报告的 SHA256 渲染清单 | `validation/render_manifest.json`, `logs/render_manifest.log` |
 
 ## 2. 运行顺序
@@ -38,5 +39,6 @@
 - Blender：5 场景 262 对象，ok=true。
 - 浏览器 QA 28/28，截图 6 张。
 - 视频 10/10：12 s / 360 帧 / 30 fps / 1280×720，freezedetect 无冻结；S/C/P 各 119/119 帧对对象几何变化。
-- 文档一致性 26/26；渲染清单以 `validation/render_manifest.json` 为准。
+- 归档前文档一致性 26/26 保留为历史证据（`validation/document_consistency_report.json`）；归档后状态一致性以 `tests/check_stage23_archive.mjs` 实测与 `validation/archive_consistency_report.json` 为准；渲染清单以 `validation/render_manifest.json` 为准。
+
 
