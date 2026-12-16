@@ -49,7 +49,7 @@
 - **桥高/梁高**：本阶段以 `deck_level_mm` 为桥面顶标高基准，`deck_soffit_level_mm = deck_level_mm − 铺装层厚 − 桥面板厚`。
 - 桥梁纵向为 **X**，横向为 **Y**，竖向为 **Z（+Z 向上）**；数据层 mm，场景层 m。
 
-> 所有尺度均为教学假设参数，不是规范限值或工程选型依据。参数来源与限制见 `knowledge/07_parameters_and_sources.md`。
+> 所有尺度均为教学假设参数，不是规范限值或工程选型依据。参数来源与限制见 `knowledge/08_parameters_sources_and_assumptions.md`。
 
 ## 4. 本课产出与验证资产
 

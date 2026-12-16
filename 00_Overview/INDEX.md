@@ -2651,4 +2651,13 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **分支与基线**：`learning/bridge-foundation-01`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`；提交按 `feat(bridge)`（模型/场景/配置）、`test(bridge)`（测试/验证/资产/图纸/渲染/日志）、`docs(bridge)`（四课/知识文档/索引/阶段报告）分组；各提交 SHA 以 `git log learning/bridge-foundation-01` 与 `STAGE23_REPORT.md` §9 为准。
 - **证据索引**：`experiments/BridgeFoundation01/{README,CONVENTIONS,STAGE23_REPORT}.md`、`tests/README.md`、`lessons/BRDG-01~04.md`、`lessons/GLOSSARY.md`、`knowledge/*.md`、`config/bridge_params.js`、`src/**`、`tests/**`、`validation/*.json`、`logs/*.log`、`drawings/`、`renders/`、`assets/`；总览证据见 `00_Overview/{MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG,GAPS}.md`。
 - **后续**：等待独立审核；不自行标记正式通过或归档，不启动 ARCH-20、Stage 24/25 或任何其他课程。
+### 44.6 独立审核修正（BRDG-STAGE23-REVIEW-FIX-01）
+
+- **任务与基线**：在既有分支 `learning/bridge-foundation-01`、基线 `566c1c3df1ffda15901d4f0f14a01fce405d361b` 上完成审核修正；不修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、ARCH-01～19 历史成果、机械历史成果与跨领域统一验收标准；不重建目录、不删除或重渲既有资产。
+- **三项修正**：① `src/core/classifier.js` 刚构桥必须同时具备主梁、桥墩与刚性连接标志，组合体系必须为两个不同已知主体系且各自主体系基本结构特征齐全；② `src/core/layout.js` 支持统一/左右独立引道纵坡，采用“+ 引道远离桥台方向远端升高、− 降低”的约定，按长度计算远端标高并生成坡面几何，`validateLayout()` 校验实际高程差、水平长度、计算坡度、连接连续性和 4% 上限；非零坡度模型生成 `ramp_slab` 几何，零坡度保持原字段与原几何；③ 修复 `lessons/BRDG-01.md` 错误引用为 `knowledge/08_parameters_sources_and_assumptions.md`，新增 `tests/check_document_paths.mjs` 检查 Stage 23 全部 Markdown 本地路径引用（外部 URL 排除，缺失/已删除文件与目录误写判 FAIL，内置 7 项自检）。
+- **回归结果**：Node **66/66**、模型结构检查 **PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（480 总项）、负向 **27/27**（新增 NEG-23～27 均真实触发预期 FAIL）、哈希 **39/39**、参数变体 **73/73**、SVG **78/78**、文档路径检查 **325/325 PASS（17 份 Markdown，FAIL 0）**、自检 7/7、文档一致性 **26/26**、渲染清单 **11/11**。
+- **零坡度哈希保持**：五场景 standard 保持 S `e89a586d`、C `48530166`、H `306aaa89`、A `b69145e7`、P `cefc40a3`，wide 保持 `a4705e52` / `2e804027` / `4abcccbf` / `2a91f500` / `405b7092`；原有五场景模型导出、Blender 262 对象、21 SVG、12 秒 MP4、13 关键帧、18 采样帧、6 浏览器视图未受影响。
+- **边界与状态**：新增 **GAP-165（OPEN）**——引道纵坡仅几何表达，未做道路纵断面/竖曲线/排水/规范验算；GAP-157～164 保持 OPEN，历史 GAP-123～156 与 GAP-114 保持 OPEN；真实性等级保持 **STRUCTURE_VALIDATED**；阶段状态保持 **开发完成 / 待独立审核**，推送远程后等待独立复核，不自行归档。
+
+
 

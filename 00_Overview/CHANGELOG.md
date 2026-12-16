@@ -17,6 +17,23 @@
 
 ---
 
+## 2026-12-16（BRDG-STAGE23-REVIEW-FIX-01 · 桥梁基础第一阶段独立审核修正）
+- 变更类型：修改（按 Stage 23 独立审核意见完成三项针对性修正；**不是重新开发 Stage 23**；不修改 `main`、ARCH-01～19 历史归档成果、机械历史实验成果与跨领域统一验收标准；不删除或重建五场景模型、Blender 262 对象、21 张 SVG、12 秒 MP4、13 张关键帧、18 张采样帧、6 张浏览器视图；不归档、不宣布正式通过，阶段状态保持**开发完成 / 待独立审核**）
+- 涉及条目：Stage 23 / BRDG-01～04 `experiments/BridgeFoundation01/`；`src/core/{classifier,layout,model,simulation}.js`、`src/validation/checks.js`、`tests/{node_tests,negative_tests,hash_tests,variant_tests,check_document_paths,check_document_consistency}.mjs`、`lessons/BRDG-01.md`、`README.md`、`STAGE23_REPORT.md`、`tests/README.md`、`validation/*.json`、`logs/*.log`；`00_Overview/{CHANGELOG,INDEX,GAPS}.md`
+- 知识来源：Stage 23 独立审核意见（刚构/组合判别漏洞、引道纵坡仅有字段无几何、文档错误引用）；全部参数仍为教学假设，未引用规范条文或工程选型结论
+- 变更内容：
+  - **基线与分支**：仓库 `xtjxtj-qwe/ai-animation-3d-film-knowledge-base`，分支 `learning/bridge-foundation-01`，修正基线 `566c1c3df1ffda15901d4f0f14a01fce405d361b`；`main` / `origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`。
+  - **修正一（桥型判别器）**：刚构桥必须同时 `has_girder === true`、`has_pier === true`、`has_rigid_pier_joint === true`，否则返回 `invalid_rigid_frame_incomplete` 或等价 `invalid_*`，不再误判；组合体系必须包含两个及以上不同且已知主体系（`arch` / `beam` / `rigid_frame` / `cable_stayed` / `suspension`），未知体系 `invalid_composite_unknown_system`、重复成员 `invalid_composite_duplicate_system`、缺少任一体系基本结构特征 `invalid_composite_incomplete`；保留原六类桥型正确判别。
+  - **修正二（引道纵坡几何）**：明确约定“坡度% =（远端顶标高 − 桥台连接端顶标高）/ 水平长度 × 100；+ 向外上坡，− 向外下坡，0 平坡”；支持统一 `approach_grade_pct` 与独立 `approach_grade_left_pct` / `approach_grade_right_pct`；按引道长度计算远端标高并生成 `top_surface_ends_mm` / `far_top_level_mm` / `slope_length_mm` 等真实几何字段；非零坡度模型生成 `ramp_slab` 旋转坡面板，零坡度保持原 `box` 路径与原字段结构；`validateLayout()` 校验连接端连续、水平长度、实际高程差、计算坡度、端点标高与 4% 教学上限；未实现的道路纵断面/竖曲线/排水/规范验算登记 **GAP-165（OPEN）**。
+  - **修正三（文档引用）**：`lessons/BRDG-01.md` 错误路径 `knowledge/07_parameters_and_sources.md` 改为真实存在的 `knowledge/08_parameters_sources_and_assumptions.md`；README 组合桥型示意路径改为 `drawings/type_*.svg`；新增 `tests/check_document_paths.mjs`，扫描 Stage 23 全部 17 份 Markdown，覆盖本地相对路径存在性、已删除/缺失文件、目录误写成文件名，外部 URL 不纳入本地检查，内置 7 项检查器自检并输出总数/ PASS / FAIL。
+  - **回归与证据**：Node **66/66**、模型结构检查 **480 总项 PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（NA 单列）、负向 **27/27**（新增 NEG-23～27 均真实触发预期 FAIL）、参数变体 **73/73**、哈希 **39/39**、SVG 参数对应 **78/78**、文档路径检查 **325/325 PASS + 自检 7/7**、文档一致性 **26/26**、渲染清单 **11/11**（均真实执行并写入 `experiments/BridgeFoundation01/validation/*.json` 与 `logs/*.log`）。
+  - **零坡度哈希保持**：五场景 standard 保持 S `e89a586d` / C `48530166` / H `306aaa89` / A `b69145e7` / P `cefc40a3`（hash_full `6f6b9dba` / `bf6b8d45` / `acaf329e` / `1fee0a42` / `3b3a057a`），wide 保持 `a4705e52` / `2e804027` / `4abcccbf` / `2a91f500` / `405b7092`；显式 0% 与默认 standard 哈希一致，因此原有导出模型、Blender 262 对象、21 SVG、12 秒 MP4 与全部关键帧/采样帧/浏览器截图无需重建或重渲。
+  - **保护与状态**：未修改 `main`、ARCH-01～19 历史成果、机械历史实验成果与跨领域统一验收标准；未提交用户 3 个未跟踪 `.miora` 文件；GAP-157～164 保持 OPEN，新增 GAP-165 OPEN，历史 GAP-123～156 与 GAP-114 保持 OPEN；真实性等级保持 `STRUCTURE_VALIDATED`；Stage 23 状态保持 **开发完成 / 待独立审核**，推送远程后等待独立复核，不自行归档。
+- 验证方式：Node / 模型检查 / 负向 / 参数变体 / 哈希 / 文档路径 / 文档一致性 / 渲染清单真实执行并输出 JSON 与日志；未改动视频与图纸资产，沿用既有真实执行报告
+- 适用技术版本：Node v22.23.2 / Blender 4.5.10 LTS（资产沿用）/ Three.js（共享依赖）/ Remotion 4（资产沿用）
+- 实际项目验证：是（`experiments/BridgeFoundation01/` Stage 23 独立审核修正）；真实性等级保持 STRUCTURE_VALIDATED，GAP-165 新增 OPEN
+
+---
 ## 2026-12-16（BRIDGE-FOUNDATION-01 · 桥梁基础主线启动与 Stage 23 BRDG-01～04 开发完成 / 待独立审核）
 - 变更类型：新增（启动跨领域桥梁基础主线；修正跨领域总路线桥梁阶段编号冲突；完成 Stage 23 四门课程与首批可复用桥梁知识/参数化模型/验证资产；状态为**开发完成 / 待独立审核**，**未提前正式通过或归档**；不修改 `main`、ARCH-01～19 历史成果、机械历史成果、跨领域统一验收标准；不启动 ARCH-20、Stage 24/25 或地形/城市/人物车辆等其他课程；不新建仓库或仓库外知识库）
 - 涉及条目：BRDG-01 桥梁类型与基本组成、BRDG-02 桥梁总体布置与孔径、BRDG-03 梁桥、BRDG-04 拱桥（Stage 23）；`experiments/BridgeFoundation01/`（`config/bridge_params.js`、`src/core/*`、`src/validation/checks.js`、`src/scenes/*`、`src/remotion/index.tsx`、`lessons/BRDG-01~04.md`、`lessons/GLOSSARY.md`、`knowledge/*.md`、`drawings/*.svg`、`assets/`、`renders/`、`tests/*`、`validation/*.json`、`logs/*.log`、`README.md`、`CONVENTIONS.md`、`STAGE23_REPORT.md`、`tests/README.md`）；`00_Overview/{MULTI_DOMAIN_3D_LEARNING_ROADMAP,INDEX,CHANGELOG,GAPS}.md`；根 `.gitignore`、`package.json`
@@ -1108,4 +1125,6 @@
 - 验证方式：A/B/C 三组纯 Python 测试 `23 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Blender 96 帧实测齿轮转角误差 3.286e−6°、齿条位移误差 1.370e−8 m；视频 1280×720 / 24 fps / 4.000 s / 96 帧
 - 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
 - 实际项目验证：否（仅实验工程与运动学/几何筛查；真实接触/导轨/负载未验证）
+
+
 

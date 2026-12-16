@@ -192,3 +192,59 @@
 ## 10. 结论
 
 Stage 23（BRDG-01～04）已完成四门课程、八份知识文档、术语表、统一参数、五独立桥型场景（含 standard/wide 共 10 组检查实例）、桥型判别与负向样本、21 张 SVG、Blender 262 对象、Three.js 场景与浏览器 QA、12 s 固定相机真实构件变化动画以及全套测试/日志/JSON 证据；跨领域路线桥梁阶段编号已修正为 Stage 23/24/25 并同步总览文档。当前状态为 **开发完成 / 待独立审核**，真实性等级 **STRUCTURE_VALIDATED**，GAP-157～164 全部 OPEN，历史 GAP 未改动。等待独立审核，不自行标记正式通过/归档。
+---
+
+## 11. BRDG-STAGE23-REVIEW-FIX-01 审核修正记录
+
+> 任务性质：根据 Stage 23 独立审核意见完成三项针对性修正，不是重新开发 Stage 23；所有修正均在既有分支与目录内完成。基线提交 `566c1c3df1ffda15901d4f0f14a01fce405d361b`；分支 `learning/bridge-foundation-01`；阶段状态保持 **开发完成 / 待独立审核**，未归档，不自行标记正式通过。
+
+### 11.1 修正前后问题说明
+
+| 项 | 修正前 | 修正后 |
+|----|--------|--------|
+| 桥型判别器 · 刚构桥 | 只要 `has_rigid_pier_joint=true` 且“主梁或桥墩”任一存在即判为刚构；仅有刚性连接标志也会误判 | 必须同时满足 `has_girder === true`、`has_pier === true`、`has_rigid_pier_joint === true`；缺一返回 `invalid_rigid_frame_incomplete`（主梁+桥墩无刚接且缺支座返回 `invalid_beam_incomplete`），不再判为刚构 |
+| 桥型判别器 · 组合体系 | 只要 `combined_systems.length >= 2` 即判为组合体系，不检查名称、重复成员与结构特征 | 必须是两个及以上不同且已知的主体系（`arch`/`beam`/`rigid_frame`/`cable_stayed`/`suspension`）；未知体系返回 `invalid_composite_unknown_system`，重复成员返回 `invalid_composite_duplicate_system`，缺少对应基本结构特征返回 `invalid_composite_incomplete`；覆盖拱梁、斜拉梁、刚构梁组合与未知/重复/缺构件/单体系负向 |
+| 引道纵坡 · 能力边界 | `layout.js` 仅保存 `approach_grade_pct` 字段；左右引道顶标高都固定为桥面 0，没有真实坡面几何，校验仅检查同高程与总坡度上限 | 明确采用“坡度% =（远端顶标高 − 连接端顶标高）/ 水平长度 × 100；+ 为远离桥台方向升高，− 为降低，0 为平坡”的约定；支持 `approach_grade_pct` 统一坡度和 `approach_grade_left_pct` / `approach_grade_right_pct` 左右独立坡度；按长度计算远端标高，生成引道连接端/远端标高、顶面端点与坡长几何；非零坡度模型生成 `ramp_slab` 旋转坡面板；`validateLayout()` 复算实际高程差、水平长度、计算坡度、端点标高、连接连续性与 4% 教学上限 |
+| 文档引用 | `lessons/BRDG-01.md` 引用了 `knowledge/` 目录下一个不存在的旧文件名；无自动文档路径检查 | 修正为真实存在的 `knowledge/08_parameters_sources_and_assumptions.md`；同时修正 README 中组合桥型示意文件路径写法为 `drawings/type_*.svg`；新增 `tests/check_document_paths.mjs` 扫描 Stage 23 全部 Markdown 链接与代码路径，检查相对路径存在、缺失/已删除文件、目录误写，排除外部 URL，并带 7 项检查器自检 |
+
+### 11.2 修改文件列表
+
+- 核心模型/生成/检查：`src/core/classifier.js`、`src/core/layout.js`、`src/core/model.js`（新增 `rampBox` 与非零坡度引道几何；零坡度调用保持原样）、`src/core/simulation.js`（`ramp_slab` 按坡向生长）、`src/validation/checks.js`（`OV03` 支持 `ramp_slab`；`LAYOUT04` 校验连接端连续、坡面几何/坡长/旋转方向/端点属性）。
+- 测试：`tests/node_tests.mjs`、`tests/negative_tests.mjs`、`tests/hash_tests.mjs`、`tests/variant_tests.mjs`、`tests/check_document_paths.mjs`（新增）、`tests/check_document_consistency.mjs`。
+- 文档与总览：`lessons/BRDG-01.md`、`README.md`、`tests/README.md`、`STAGE23_REPORT.md`；`00_Overview/{CHANGELOG,INDEX,GAPS}.md`。
+- 验证证据：`validation/{model_structure_checks,node_test_results,negative_test_results,hash_test_results,variant_test_results,document_path_report,document_consistency_report,render_manifest}.json`、`logs/{node_tests,negative_tests,hash_tests,variant_tests,model_checks,document_path_check,document_consistency,render_manifest}.log`。
+- 未修改：`main`、ARCH-01～19 历史成果、机械历史实验成果、`config/bridge_params.js`、五场景标准模型几何导出、`assets/model_dump.json`、`assets/BRIDGE01_bridge_library.blend`、21 张 SVG、12 秒 MP4、13 张关键帧、18 张采样帧、6 张浏览器视图。
+
+### 11.3 新增测试与真实执行结果
+
+- Node 功能测试 **66/66 PASS**：原 39 项 + 刚构桥 5 类负向 + 组合体系 3 类正样本与 6 类负向 + 引道纵坡几何/方向/端点/连续/超限/模型坡面等测试；执行日志 `logs/node_tests.log`。
+- 模型结构检查：5 场景 × 2 变体，480 总项 **PASS 266 / FAIL 0 / NOT_APPLICABLE 214**（NA 单列），与修正前一致；日志 `logs/model_checks.log`。
+- 负向测试 **27/27 PASS**：原 22 项 + NEG-23 远端标高错误、NEG-24 连接端不连续、NEG-25 坡面几何退化为平坡、NEG-26 坡向反转、NEG-27 纵坡配置超限；均真实触发预期检查 `FAIL`；日志 `logs/negative_tests.log`。
+- 参数变体测试 **73/73 PASS**：原 64 项 + 0% 平坡保持、+2%/-2%/4% 边界、左右独立 +2%/-2%、超 4% 拒绝、非零坡度模型检查通过；日志 `logs/variant_tests.log`。
+- 哈希测试 **39/39 PASS**：含修正前五场景 standard/wide 哈希冻结断言、显式 0% 坡度等于 standard、非零坡度哈希确定且与平坡不同；日志 `logs/hash_tests.log`。
+- SVG 参数对应 78/78（未改动图纸，沿用既有真实结果）。
+- 文档路径检查：扫描 Stage 23 全部 17 份 Markdown，检查 Markdown 链接与反引号本地路径引用，共检查 **325 项**，**PASS 325 / FAIL 0**，检查器自检 **7/7 PASS**（以 `validation/document_path_report.json` 与 `logs/document_path_check.log` 为准）。
+- 文档一致性检查：**26/26 PASS**，日志 `logs/document_consistency.log`。
+- 渲染清单：11/11 PASS，日志 `logs/render_manifest.log`（重新绑定更新后的验证报告与文档，资产文件本身未重渲）。
+
+### 11.4 五场景模型哈希对照（零坡度保持不变）
+
+| 场景 | 修正前 standard hash / hash_full | 修正后 standard hash / hash_full | wide hash（修正前后一致） | 构件/关系/洞口 |
+|------|----------------------------------|----------------------------------|---------------------------|----------------|
+| S 简支 T 梁桥 | `e89a586d` / `6f6b9dba` | `e89a586d` / `6f6b9dba` | `a4705e52` / `1adc7f29` | 33 / 30 / 0 |
+| C 连续箱梁桥 | `48530166` / `bf6b8d45` | `48530166` / `bf6b8d45` | `2e804027` / `f3182ac0` | 35 / 35 / 0 |
+| H 空心板梁桥 | `306aaa89` / `acaf329e` | `306aaa89` / `acaf329e` | `4abcccbf` / `2b9edf2e` | 40 / 52 / 6 |
+| A 实腹式拱桥 | `b69145e7` / `1fee0a42` | `b69145e7` / `1fee0a42` | `2a91f500` / `d27e2a01` | 57 / 64 / 0 |
+| P 空腹式拱桥 | `cefc40a3` / `3b3a057a` | `cefc40a3` / `3b3a057a` | `405b7092` / `954f1a13` | 97 / 116 / 0 |
+
+- 零坡度路径不向 `layout` / 引道对象追加新字段，`addApproachRoad` 零坡度仍走原 `box` 分支，因此五场景 standard/wide 哈希与构件数量完全不变；显式 `approach_grade_pct: 0` 与默认 standard 哈希一致。
+- 非零坡度属于新增变体：例如 S +2% 生成两个 `ramp_slab` 坡面引道，校验全部通过，哈希与平坡不同；不会改写原有五场景 standard/wide 资产。
+
+### 11.5 资产保护与未验证边界
+
+- 原有资产保留：五场景模型、Blender 262 对象、21 张 SVG、12 秒 MP4、13 张关键帧、18 张采样帧、6 张浏览器视图均未重建/删除；由于标准场景模型输出未变化，不需要重渲/重建；`validation/render_manifest.json` 仅重新绑定更新后的报告与文档哈希。
+- 已验证：桥型判别对刚构与组合体系的必要条件/负向输入；引道 0%/±2%/±4% 与左右独立坡度的几何表达、连接端连续、端点标高与坡度一致性、超限拒绝与真实模型 `ramp_slab` 几何；Stage 23 文档本地路径引用与检查器自检。
+- 未验证/新增 GAP：**GAP-165（OPEN）**——引道纵坡仅完成几何坡度表达，未做道路纵断面工程设计、竖曲线半径计算、排水设计或道路规范验算；GAP-157～164 全部保持 OPEN，历史 GAP-123～156 与 GAP-114 保持 OPEN；真实性等级保持 **STRUCTURE_VALIDATED**，不宣称任何工程验算或规范符合性。
+- `main` 未修改证据：`git rev-parse main` 与 `git rev-parse origin/main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；本次修正仅在 `learning/bridge-foundation-01` 内提交并推送等待独立复核。
+
+
