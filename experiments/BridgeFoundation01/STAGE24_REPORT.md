@@ -109,11 +109,30 @@
 - 最终 `git diff --name-only 5429362d..HEAD` 检查与 `main`/`origin/main` SHA 核对结果见 §9 回填与最终交付说明。
 - 未提交用户原有 3 个未跟踪 `.miora` 文件；未修改 `main`；未新建项目目录；未重写历史提交。
 
-## 9. 提交记录、文件变更与最终复核（提交后回填）
+## 9. 提交记录、文件变更与最终复核
 
-- 提交按主题拆分并推送至 `learning/bridge-foundation-02`；最终 HEAD 与各提交 SHA 以本报告回填版本和 `git log` 为准。
-- 最终复核检查项：`git status`、`git diff --name-only 5429362d..HEAD`（受保护路径筛选）、`main`/`origin/main` SHA、远程分支推送结果、文档路径/证据一致性检查。
-- 回填记录：（见本报告末尾“提交与最终复核记录”更新）
+### 9.1 提交记录（分支 `learning/bridge-foundation-02`，基线 `5429362daebf063a882e64a8dc5763cfd698e835`）
+
+| 序号 | 提交主题 | 完整 SHA | 内容 |
+|------|----------|----------|------|
+| 1 | `feat(bridge): add stage 24 bridge foundation models and component library` | `9cf923338cca835767c689a24f9ecd110529255b` | `config/stage24_params.js`、`src/core/stage24/*`、`src/validation/stage24_checks.js`、`src/scenes/stage24.html` + `stage24_scene.js` |
+| 2 | `test(bridge): validate stage 24 bridge foundation` | `aa1937269ec7dda0e95bc5bd1ab7bbc648e703de` | `tests/stage24_*`、`assets/stage24_model_dump.json`、`assets/BRIDGE01_stage24_library.blend`、`drawings/stage24/`、`renders/stage24/`、`validation/stage24_*.json`、`logs/stage24_*.log` |
+| 3 | `docs(bridge): add stage 24 lessons and knowledge base` | `ae4cbce2835aec95177e7bd6df31f78db8f1e6a9` | `lessons/BRDG-05～08_*.md`、`knowledge/stage24/*` |
+| 4 | `docs(bridge): archive stage 24 learning materials` | `6d49347dc324f08e8be3f3b118b91b2b34ecd870` | `STAGE24_REPORT.md`、`STAGE24_GAPS.md`、`README.md`、`CONVENTIONS.md`、`tests/README.md`、`00_Overview/{GAPS,INDEX,CHANGELOG,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md` |
+| 5 | `docs(bridge): record stage 24 commit evidence and final verification` | 本报告回填提交（最终 HEAD，以 `git rev-parse HEAD` / 远程分支为准） | 回填本 §9 提交记录、受保护 diff 复核结果、文档/证据自检结果与推送记录 |
+
+### 9.2 受保护目录 diff 检查（基线 `5429362d..` 至第 4 提交）
+
+- 自基线以来工作区（已提交范围）共 96 个新增文件（A）+ 7 个修改文件（M）；7 个修改文件均为允许的文档：`00_Overview/{CHANGELOG,GAPS,INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP}.md`、`experiments/BridgeFoundation01/{README,CONVENTIONS,tests/README}.md`。
+- 受保护既有文件检查：`git diff --name-status 5429362d..6d49347 -- experiments/BridgeFoundation01/src/core experiments/BridgeFoundation01/src/validation experiments/BridgeFoundation01/config experiments/BridgeFoundation01/assets/model_dump.json experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend experiments/BridgeFoundation01/drawings experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4 experiments/BridgeFoundation01/renders/keyframes experiments/BridgeFoundation01/renders/video_frames experiments/BridgeFoundation01/renders/views experiments/BridgeFoundation01/validation/{document_path_report,render_manifest,archive_consistency_report,model_structure_checks}.json experiments/BridgeFoundation01/tests/check_stage23_archive.mjs experiments/BridgeFoundation01/lessons/BRDG-01.md experiments/BridgeFoundation01/lessons/BRDG-02.md experiments/BridgeFoundation01/lessons/BRDG-03.md experiments/BridgeFoundation01/lessons/BRDG-04.md experiments/BridgeFoundation01/knowledge` 仅返回 **A（新增）** 条目：`config/stage24_params.js`、`src/core/stage24/*`、`src/validation/stage24_checks.js`、`drawings/stage24/*`、`knowledge/stage24/*`；**没有任何 M/D（修改/删除）受保护的既有核心、验证逻辑、五模型参数、旧资产、旧图纸、旧视频/关键帧、历史技术测试报告**。
+- Stage 23 五场景零坡度哈希只读复核（直接 `require('./src/core/model.js')` 构建，不写历史结果文件）：S `e89a586d` / wide `a4705e52`；C `48530166` / `2e804027`；H `306aaa89` / `4abcccbf`；A `b69145e7` / `2a91f500`；P `cefc40a3` / `405b7092`，与归档基线完全一致。
+- `main` 与 `origin/main` 均为 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`，未修改；当前分支 `learning/bridge-foundation-02`；用户原有 3 个未跟踪 `.miora` 文件（`修复双扇门铰链与内外开启方向.miora`、`开始第九阶段任务.miora`、`第八阶段任务书.miora`）保持未跟踪且未提交。
+
+### 9.3 最终复核与推送
+
+- `tests/stage24_check_documents.mjs` 复核结果以 `validation/stage24_document_check_report.json` / `logs/stage24_document_check.log` 为准（包含本地链接、关键文档/资产路径、全部 Stage 24 验证数值、真实性等级与 GAP OPEN 状态检查）。
+- 分支 `learning/bridge-foundation-02` 推送至远程 `xtjxtj-qwe/ai-animation-3d-film-knowledge-base`；推送后远程分支 HEAD 与本地 HEAD 一致（以最终交付说明为准）。
+- 本阶段完成后停止，不启动 Stage 25（BRDG-09～14），等待独立审核。
 
 ## 10. 结论与后续
 
