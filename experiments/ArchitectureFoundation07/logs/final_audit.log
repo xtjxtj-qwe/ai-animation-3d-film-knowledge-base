@@ -1,0 +1,78 @@
+[2026-12-16T07:33:07.628Z] ARCH-19 FINAL AUDIT branch=learning/architecture-foundation-07 head=73b9ee779260e49f55a93ce3fdb98e60449a28c3
+PASS AUD01 当前分支为 learning/architecture-foundation-07 :: learning/architecture-foundation-07
+PASS AUD02 基线 73b9ee7 为当前 HEAD 祖先（从 ARCH-18 归档后 HEAD 分出） :: HEAD=73b9ee779260e49f55a93ce3fdb98e60449a28c3
+PASS AUD03 main 与 origin/main 保持基线不变 :: main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f origin/main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+PASS AUD04 ARCH-01～18 历史实验目录与 ARCH-18 正式归档成果未修改 :: diff=none arch18_commit=commit
+PASS AUD05 跨领域统一验收标准与状态体系未修改 :: unchanged
+PASS AUD06 六类独立场景 current 模型存在且标准/宽变体哈希与基准一致 :: 6 scenes x 2 variants hashes ok
+PASS AUD07 模型结构/关系检查 standard 63/63、wide 63/63、FAIL=0、NA 单列 :: {"scenes":6,"checks":198,"passed":63,"failed":0,"not_applicable":135,"applicable":63}
+PASS AUD08 参数变体同一规则验证 126/126 PASS（standard/wide 各 63） :: standard=63/63 wide=63/63
+PASS AUD09 负向测试 20/20 捕获真实错误（删构件/错位/删关系/改标签等） :: 20/20
+PASS AUD10 Node 专项测试 22/22（单位/坐标/判别器/变体/层次/哈希） :: 22/22
+PASS AUD11 哈希确定性 18/18（同参一致、双变体差异、双变体检查） :: 18/18
+PASS AUD12 进度状态 7/7（A/C/E 纯函数装配、固定相机无 camera 参数） :: passed=7/7 fixed_camera=true
+PASS AUD13 Blender 几何检查 6 场景 230 对象通过且 .blend 资产存在 :: objects=230 blend=true
+PASS AUD14 浏览器 QA 29/29、零页面错误、7 张截图哈希一致 :: qa=29/29 shots=7
+PASS AUD15 视频检查 10/10：360 帧 12.0s 1280×720 30fps H.264、无冻结、SHA 绑定 :: sha=14285f6cf010 freeze=false
+PASS AUD16 逐帧对象证据：360 帧、A/C/E 各 119/119 帧对真实几何变化、固定相机 :: {"A":{"changedPairs":119,"unchangedPairs":0,"unchangedFrames":[],"totalComponents":14,"atT1Visible":14},"C":{"changedPairs":119,"unchangedPairs":0,"unchangedFrames":[],"totalComponents":53,"atT1Visible":53},"E":{"changedPairs":119,"unchangedPairs":0,"unchangedFrames":[],"totalComponents":59,"atT1Visible":59}}
+PASS AUD17 SVG 图纸 9 张与统一对比视图截图存在 :: svg=9 compare_view=true
+PASS AUD18 渲染清单 allOk=true、13/13 校验通过、视频 SHA256 与当前文件一致 :: files=106 allOk=true
+PASS AUD19 文档一致性检查 8/8 PASS :: 8/8
+PASS AUD20 八课 + 术语表 + 8 份知识文档（每份 11 节）+ README/STAGE22 齐全 :: lessons=8 knowledge=8
+PASS AUD21 真实性等级 STRUCTURE_VALIDATED；ARCH-19 开发完成/待独立审核，未提前归档 :: STRUCTURE_VALIDATED; status 开发完成 / 待独立审核
+PASS AUD22 历史 GAP-123～148 保持 OPEN；新增 GAP-149～156 全部 OPEN :: 123..156 OPEN
+FAIL AUD23 真实测试日志最新摘要与各权威 JSON 一致 :: model,node,negative,hash,progress,blender,doc
+PASS AUD24 model_dump 与当前模型双变体一致；改动范围仅限 ARCH-19/总览/.gitignore，无越界或新增 .miora :: dump match; scope allowed
+[2026-12-16T07:33:07.628Z] FINAL AUDIT RESULT 23/24 ok=false
+[2026-12-16T07:33:53.411Z] ARCH-19 FINAL AUDIT branch=learning/architecture-foundation-07 head=73b9ee779260e49f55a93ce3fdb98e60449a28c3
+PASS AUD01 当前分支为 learning/architecture-foundation-07 :: learning/architecture-foundation-07
+PASS AUD02 基线 73b9ee7 为当前 HEAD 祖先（从 ARCH-18 归档后 HEAD 分出） :: HEAD=73b9ee779260e49f55a93ce3fdb98e60449a28c3
+PASS AUD03 main 与 origin/main 保持基线不变 :: main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f origin/main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+PASS AUD04 ARCH-01～18 历史实验目录与 ARCH-18 正式归档成果未修改 :: diff=none arch18_commit=commit
+PASS AUD05 跨领域统一验收标准与状态体系未修改 :: unchanged
+PASS AUD06 六类独立场景 current 模型存在且标准/宽变体哈希与基准一致 :: 6 scenes x 2 variants hashes ok
+PASS AUD07 模型结构/关系检查 standard 63/63、wide 63/63、FAIL=0、NA 单列 :: {"scenes":6,"checks":198,"passed":63,"failed":0,"not_applicable":135,"applicable":63}
+PASS AUD08 参数变体同一规则验证 126/126 PASS（standard/wide 各 63） :: standard=63/63 wide=63/63
+PASS AUD09 负向测试 20/20 捕获真实错误（删构件/错位/删关系/改标签等） :: 20/20
+PASS AUD10 Node 专项测试 22/22（单位/坐标/判别器/变体/层次/哈希） :: 22/22
+PASS AUD11 哈希确定性 18/18（同参一致、双变体差异、双变体检查） :: 18/18
+PASS AUD12 进度状态 7/7（A/C/E 纯函数装配、固定相机无 camera 参数） :: passed=7/7 fixed_camera=true
+PASS AUD13 Blender 几何检查 6 场景 230 对象通过且 .blend 资产存在 :: objects=230 blend=true
+PASS AUD14 浏览器 QA 29/29、零页面错误、7 张截图哈希一致 :: qa=29/29 shots=7
+PASS AUD15 视频检查 10/10：360 帧 12.0s 1280×720 30fps H.264、无冻结、SHA 绑定 :: sha=14285f6cf010 freeze=false
+PASS AUD16 逐帧对象证据：360 帧、A/C/E 各 119/119 帧对真实几何变化、固定相机 :: {"A":{"changedPairs":119,"unchangedPairs":0,"unchangedFrames":[],"totalComponents":14,"atT1Visible":14},"C":{"changedPairs":119,"unchangedPairs":0,"unchangedFrames":[],"totalComponents":53,"atT1Visible":53},"E":{"changedPairs":119,"unchangedPairs":0,"unchangedFrames":[],"totalComponents":59,"atT1Visible":59}}
+PASS AUD17 SVG 图纸 9 张与统一对比视图截图存在 :: svg=9 compare_view=true
+PASS AUD18 渲染清单 allOk=true、13/13 校验通过、视频 SHA256 与当前文件一致 :: files=106 allOk=true
+PASS AUD19 文档一致性检查 8/8 PASS :: 8/8
+PASS AUD20 八课 + 术语表 + 8 份知识文档（每份 11 节）+ README/STAGE22 齐全 :: lessons=8 knowledge=8
+PASS AUD21 真实性等级 STRUCTURE_VALIDATED；ARCH-19 开发完成/待独立审核，未提前归档 :: STRUCTURE_VALIDATED; status 开发完成 / 待独立审核
+PASS AUD22 历史 GAP-123～148 保持 OPEN；新增 GAP-149～156 全部 OPEN :: 123..156 OPEN
+FAIL AUD23 真实测试日志最新摘要与各权威 JSON 一致 :: doc
+PASS AUD24 model_dump 与当前模型双变体一致；改动范围仅限 ARCH-19/总览/.gitignore，无越界或新增 .miora :: dump match; scope allowed
+[2026-12-16T07:33:53.411Z] FINAL AUDIT RESULT 23/24 ok=false
+[2026-12-16T07:34:36.396Z] ARCH-19 FINAL AUDIT branch=learning/architecture-foundation-07 head=73b9ee779260e49f55a93ce3fdb98e60449a28c3
+PASS AUD01 当前分支为 learning/architecture-foundation-07 :: learning/architecture-foundation-07
+PASS AUD02 基线 73b9ee7 为当前 HEAD 祖先（从 ARCH-18 归档后 HEAD 分出） :: HEAD=73b9ee779260e49f55a93ce3fdb98e60449a28c3
+PASS AUD03 main 与 origin/main 保持基线不变 :: main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f origin/main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+PASS AUD04 ARCH-01～18 历史实验目录与 ARCH-18 正式归档成果未修改 :: diff=none arch18_commit=commit
+PASS AUD05 跨领域统一验收标准与状态体系未修改 :: unchanged
+PASS AUD06 六类独立场景 current 模型存在且标准/宽变体哈希与基准一致 :: 6 scenes x 2 variants hashes ok
+PASS AUD07 模型结构/关系检查 standard 63/63、wide 63/63、FAIL=0、NA 单列 :: {"scenes":6,"checks":198,"passed":63,"failed":0,"not_applicable":135,"applicable":63}
+PASS AUD08 参数变体同一规则验证 126/126 PASS（standard/wide 各 63） :: standard=63/63 wide=63/63
+PASS AUD09 负向测试 20/20 捕获真实错误（删构件/错位/删关系/改标签等） :: 20/20
+PASS AUD10 Node 专项测试 22/22（单位/坐标/判别器/变体/层次/哈希） :: 22/22
+PASS AUD11 哈希确定性 18/18（同参一致、双变体差异、双变体检查） :: 18/18
+PASS AUD12 进度状态 7/7（A/C/E 纯函数装配、固定相机无 camera 参数） :: passed=7/7 fixed_camera=true
+PASS AUD13 Blender 几何检查 6 场景 230 对象通过且 .blend 资产存在 :: objects=230 blend=true
+PASS AUD14 浏览器 QA 29/29、零页面错误、7 张截图哈希一致 :: qa=29/29 shots=7
+PASS AUD15 视频检查 10/10：360 帧 12.0s 1280×720 30fps H.264、无冻结、SHA 绑定 :: sha=14285f6cf010 freeze=false
+PASS AUD16 逐帧对象证据：360 帧、A/C/E 各 119/119 帧对真实几何变化、固定相机 :: {"A":{"changedPairs":119,"unchangedPairs":0,"unchangedFrames":[],"totalComponents":14,"atT1Visible":14},"C":{"changedPairs":119,"unchangedPairs":0,"unchangedFrames":[],"totalComponents":53,"atT1Visible":53},"E":{"changedPairs":119,"unchangedPairs":0,"unchangedFrames":[],"totalComponents":59,"atT1Visible":59}}
+PASS AUD17 SVG 图纸 9 张与统一对比视图截图存在 :: svg=9 compare_view=true
+PASS AUD18 渲染清单 allOk=true、13/13 校验通过、视频 SHA256 与当前文件一致 :: files=106 allOk=true
+PASS AUD19 文档一致性检查 8/8 PASS :: 8/8
+PASS AUD20 八课 + 术语表 + 8 份知识文档（每份 11 节）+ README/STAGE22 齐全 :: lessons=8 knowledge=8
+PASS AUD21 真实性等级 STRUCTURE_VALIDATED；ARCH-19 开发完成/待独立审核，未提前归档 :: STRUCTURE_VALIDATED; status 开发完成 / 待独立审核
+PASS AUD22 历史 GAP-123～148 保持 OPEN；新增 GAP-149～156 全部 OPEN :: 123..156 OPEN
+PASS AUD23 真实测试日志最新摘要与各权威 JSON 一致 :: 10 logs consistent
+PASS AUD24 model_dump 与当前模型双变体一致；改动范围仅限 ARCH-19/总览/.gitignore，无越界或新增 .miora :: dump match; scope allowed
+[2026-12-16T07:34:36.396Z] FINAL AUDIT RESULT 24/24 ok=true

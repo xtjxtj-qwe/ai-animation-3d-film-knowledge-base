@@ -1,0 +1,58 @@
+{
+  "stage": "ARCH-19",
+  "generated_by": "tests/check_document_consistency.mjs",
+  "generated_at": "2026-12-16T07:33:51.079Z",
+  "checks": [
+    {
+      "id": "DC01",
+      "name": "八课文档与术语表齐全且含学习目标/验证边界/参考资料",
+      "ok": true,
+      "detail": "lessons=8 missing=none glossary=true"
+    },
+    {
+      "id": "DC02",
+      "name": "八份正式知识文档均含 11 个规定章节与参考链接",
+      "ok": true,
+      "detail": "8/8 x 11 sections"
+    },
+    {
+      "id": "DC03",
+      "name": "README/STAGE22 与权威模型六场景数量/哈希一致（双变体）",
+      "ok": true,
+      "detail": "6 scenes standard+wide consistent"
+    },
+    {
+      "id": "DC04",
+      "name": "真实性等级 STRUCTURE_VALIDATED 且 ARCH-19 为开发完成/待独立审核（未提前归档）",
+      "ok": true,
+      "detail": "STRUCTURE_VALIDATED; 开发完成 / 待独立审核"
+    },
+    {
+      "id": "DC05",
+      "name": "INDEX/ROADMAP/CHANGELOG/GAPS 同步 Stage22/ARCH-19 状态与计数",
+      "ok": true,
+      "detail": "INDEX+ROADMAP+CHANGELOG+GAPS synced"
+    },
+    {
+      "id": "DC06",
+      "name": "保护范围：main 不变、ARCH-01～18 与统一验收标准零变更、无越界改动",
+      "ok": true,
+      "detail": "main=2e090561 protected diff empty"
+    },
+    {
+      "id": "DC07",
+      "name": "视频/逐帧对象证据/截图/Blender/SVG 文件与哈希一致",
+      "ok": true,
+      "detail": "video sha=14285f6cf010 frames=360 shots=7 blend=230 svg=9"
+    },
+    {
+      "id": "DC08",
+      "name": "专项验证 JSON/日志齐全且六场景双变体结果与当前模型一致",
+      "ok": true,
+      "detail": "model 63/63 + wide 63/63; neg20 node22 hash18 variant126 progress7 browser29 blender230"
+    }
+  ],
+  "passed": 8,
+  "total": 8,
+  "ok": true
+}

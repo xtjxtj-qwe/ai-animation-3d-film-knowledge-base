@@ -17,6 +17,24 @@
 
 ---
 
+## 2026-12-16（STAGE-22 / ARCH-19 · 楼盖体系与楼板类型 开发完成 / 待独立审核）
+- 变更类型：新增（Stage 22 / ARCH-19 楼盖体系与楼板类型完整基础学习；状态为**开发完成 / 待独立审核**，**未提前正式归档**；不修改 `main`、不修改 ARCH-01～18 历史成果（尤其 ARCH-18 正式归档成果）、不改跨领域统一验收标准、不改历史 GAP 编号/状态、不启动建筑以外内容、不创建额外分支或项目目录）
+- 涉及条目：ARCH-19 楼盖体系与楼板类型（Stage 22）；`experiments/ArchitectureFoundation07/`（`config/floor_system.js`、`src/core/model19.js`、`src/core/classifier.js`、`src/core/simulation19.js`、`src/validation/checks.js`、`src/scenes/`、`src/ui/panel.tsx`、`src/remotion/index.tsx`、`lessons/`、`knowledge/`、`drawings/`、`assets/`、`renders/`、`tests/`、`validation/`、`logs/`、`README.md`、`STAGE22_REPORT.md`、`CONVENTIONS.md`）；`00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG,GAPS}.md`；`.gitignore`
+- 知识来源：公开机构/大学/行业概念资料与标准名称概念核对（住房和城乡建设部、国家标准全文公开系统、The Concrete Centre、SteelConstruction.info、PCI、NPCA、MIT OCW 等；未编造条文编号/设计数值）；本阶段六场景参数化模型与真实测试证据
+- 变更内容：
+  - **分支与基线**：沿用 `learning/architecture-foundation-07`，由 ARCH-18 正式归档后基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3` 创建；实验目录 `experiments/ArchitectureFoundation07/`。
+  - **八课与知识文档**：`lessons/ARCH-19-01.md`～`08.md` + `GLOSSARY.md`；`knowledge/` 8 份文档（楼盖分类、单双向板判别、梁板支承与传力、肋梁/井字/无梁差异、压型钢板组合、预制楼板、洞口边界连续性、建模常见错误与检查），每份含 11 个规定章节（学习目标/基本原理/真实构件组成/典型构造/三维建模方法/参数和量级/常见错误/已验证内容/教学假设/未验证内容/参考资料与来源链接）。
+  - **唯一参数与统一模型**：`config/floor_system.js`（schema `arch19-floor-v1`，mm 数据层、Z 向上右手系、standard/wide 两变体、判别阈值 3.0 标注教学辅助、10 行跨度—板厚/梁高量级表逐行注明限制）；统一数据结构 `components`/`relations`（support/adjacent/assembly/opening_in/embedded_in）/`openings`/`zones`/`attrs`；`classifier.js` 板型判别器（含三边/角部歧义与 caveats）；`simulation19.js` 纯函数装配状态与 `animatedBbox`。
+  - **六类独立场景**（每个独立参数/构件清单/关系清单/几何检查/结构检查/哈希，独立查看 + 统一对比视图）：A 普通梁板式 14 构件/24 关系/2 洞口/hash `11d1a128`（wide `23e1b98c`）；B 单向/双向对比 5 样本 40/55/0/hash `f1df52a1`（wide `0e33878b`）；C 单向肋/井字/密肋 53/147/0/hash `6b720092`（wide `f7fb19ea`）；D 无梁楼盖 Flat Plate/柱帽/局部加厚 37/34/0/hash `0a87efaf`（wide `779a3b3c`）；E 压型钢板组合楼板钢柱/钢梁/钢板/肋/栓钉/叠合层 59/84/0/hash `4c82f18c`（wide 67/95/0/hash `a4d464ed`）；F 预制空心板（16 void）/叠合板/板缝/支承 27/52/16/hash `89a9d31a`（wide `f1e0c29d`）。
+  - **验证结果（真实运行 JSON/日志）**：模型检查 standard 63/63 + wide 63/63 PASS（合计 126/126；NOT_APPLICABLE 单列不计 PASS；缺失必需构件 FAIL）；负向 20/20；Node 22/22；哈希 18/18；参数变体 126/126；进度 7/7；Blender 6 场景 230 对象几何检查通过；浏览器 QA 29/29 + 7 张截图；SVG 9 张；Remotion 12s/360 帧/30fps/1280×720 教学短片（A/C/E 固定正交相机真实构件装配、各 119/119 帧对对象几何变化、freezedetect 0 命中）；视频检查 10/10；文档一致性 8/8；渲染清单与最终审计见 `validation/`、`logs/`。
+  - **真实性等级与 GAP**：真实性等级由证据推导为 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），不提升为 PHYSICS_VALIDATED/ENGINEERING_VALIDATED；历史 GAP-123～148 全部保持 OPEN、未改写/未重编号，GAP-114 保持 OPEN；新增 **GAP-149～156**（教学假设、未做结构计算、判别器边界简化、洞口样本有限、组合楼板未验算、预制吊装接缝未验证、无梁柱帽冲切未验算、像素级运动学/BIM/性能未评估）全部 OPEN。
+  - **文档同步**：`STAGE22_REPORT.md`、`README.md`、`CONVENTIONS.md`、`tests/README.md`；`00_Overview/INDEX.md` 新增 §43 并更新版本/当前分支；`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 更新 ARCH-19 完整必修定义与状态为开发完成/待独立审核、新增 Stage 22 行、更新进度看板为已归档 18 门 + 待独立审核 1 门；`GAPS.md` 新增 GAP-149～156 并保持历史 OPEN；`.gitignore` 放行本阶段 logs 并忽略临时 profile/node_modules。
+  - **阶段状态**：ARCH-19 **开发完成 / 待独立审核**，未提前写成“正式通过 / 已归档”；正式归档待独立审核确认后执行。保护：`main` 与 ARCH-01～18 未修改；未跟踪 `.miora` 文件未提交。
+- 验证方式：本阶段真实执行模型/负向/Node/哈希/变体/进度/Blender/浏览器/视频/文档一致性/渲染清单/最终审计脚本，日志与 JSON 为权威证据
+- 适用技术版本：Blender 4.5.10 LTS / Three.js r160（共享） / Remotion 4 / React 18.3 / TypeScript 5.6 / Node v22 / Chrome headless CDP 9407
+- 实际项目验证：是（`experiments/ArchitectureFoundation07/` Stage 22 / ARCH-19 开发验证）；真实性等级保持 STRUCTURE_VALIDATED，状态待独立审核
+
+---
 ## 2026-12-16（ARCH-18-ARCHIVE-01 · 地下结构、防水与回填课程正式归档）
 - 变更类型：状态升级（ARCH-18 经独立技术审核**正式通过**，状态由“开发完成 / 待独立审核”更新为 **正式通过 / 已归档**；仅做文档、课程状态与提交证据同步，不重新开发模型、不重跑技术测试、不重渲视频；不改 `main`、不改 ARCH-01～17、不修改 ARCH-18 模型源码/参数/几何/资产/视频/既有测试标准/测试结果/历史日志；不启动 ARCH-19、不创建新分支或实现目录）
 - 涉及条目：ARCH-18 地下结构、防水与回填（Stage 21）；`experiments/ArchitectureFoundation06/{STAGE18_REPORT.md,README.md,tests/check_document_consistency.mjs,validation/document_consistency_report.json,logs/document_consistency.log}`；`00_Overview/{INDEX,MULTI_DOMAIN_3D_LEARNING_ROADMAP,CHANGELOG}.md`
@@ -1050,3 +1068,4 @@
 - 验证方式：A/B/C 三组纯 Python 测试 `23 PASS, 0 FAIL`；最小示例实际运行 `MINIMAL_EXAMPLE_OK`；Blender 96 帧实测齿轮转角误差 3.286e−6°、齿条位移误差 1.370e−8 m；视频 1280×720 / 24 fps / 4.000 s / 96 帧
 - 适用技术版本：Python 3.13.16；Blender 4.5.10 LTS
 - 实际项目验证：否（仅实验工程与运动学/几何筛查；真实接触/导轨/负载未验证）
+

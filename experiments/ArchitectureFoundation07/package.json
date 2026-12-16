@@ -1,0 +1,22 @@
+{
+  "name": "architecture-foundation07",
+  "version": "19.0.0",
+  "private": true,
+  "description": "ARCH-19 楼盖体系与楼板类型：参数化模型、六类场景、验证、Blender 检查、Three.js/React 场景与 Remotion 教学短片",
+  "scripts": {
+    "panel:build": "esbuild src/ui/panel.tsx --bundle --format=iife --target=es2019 --outfile=src/scenes/control_panel.bundle.js",
+    "remotion:render": "remotion render src/remotion/index.tsx FloorSystemLesson renders/ARCH19_floor_system_lesson.mp4 --browser-executable=\"C:\\\\Program Files\\\\Google\\\\Chrome\\\\Application\\\\chrome.exe\" --codec=h264 --crf=16 --concurrency=1"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "@remotion/cli": "^4.0.550"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.12",
+    "@types/react-dom": "^18.3.1",
+    "esbuild": "^0.25.0",
+    "typescript": "^5.6.3"
+  }
+}

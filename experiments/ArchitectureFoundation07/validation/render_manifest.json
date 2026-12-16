@@ -1,0 +1,660 @@
+{
+  "stage": "ARCH-19",
+  "branch": "learning/architecture-foundation-07",
+  "generated_by": "tests/write_render_manifest.mjs",
+  "generated_at": "2026-12-16T07:33:49.654Z",
+  "files": [
+    {
+      "path": "config/floor_system.js",
+      "size": 8611,
+      "sha256": "085aa4666319ae8869bc6fe94b3a57cac89a55ec5a6158c389afabab9bb80926"
+    },
+    {
+      "path": "src/core/model19.js",
+      "size": 32356,
+      "sha256": "c53bc0b746c5b78f624aafd2dcb3b1f2527fc158dc2af2a34036415d475d9729"
+    },
+    {
+      "path": "src/core/classifier.js",
+      "size": 2630,
+      "sha256": "6cc675da32c3cd73e2ab7ef45e0177ada86525164f9e1e3d180bf034f3e4d7c3"
+    },
+    {
+      "path": "src/core/simulation19.js",
+      "size": 3510,
+      "sha256": "7ca3946d8c5bb4103bed4baf0b308ced2df477d2ef88d0f2d2be295c559a3149"
+    },
+    {
+      "path": "src/validation/checks.js",
+      "size": 31884,
+      "sha256": "33454c6e7ca5408d5a2499e2f207fe31292b2836fe15f720adc43507d49ba0c4"
+    },
+    {
+      "path": "src/scenes/scene.js",
+      "size": 9886,
+      "sha256": "e723dabe0343b34e5d5397bb5cd6d29156bf4947a75c1a8ecd423b2ff436d7cb"
+    },
+    {
+      "path": "src/scenes/index.html",
+      "size": 2771,
+      "sha256": "02bb2aab3399eb58e86f351d35d5b28e41189600920777ec70ac6d77e517e0f3"
+    },
+    {
+      "path": "src/scenes/compare.html",
+      "size": 3917,
+      "sha256": "23f8832e02c3a558215676382a876bfa92cb60fa8edc4a2e9a2abc53d9577186"
+    },
+    {
+      "path": "src/scenes/control_panel.bundle.js",
+      "size": 1062705,
+      "sha256": "4b37dd10e71a91a6ab50b59acddb575b643dc9a1b08f1ac4608b75291d538d01"
+    },
+    {
+      "path": "src/ui/panel.tsx",
+      "size": 2364,
+      "sha256": "732af82856ea810c4068dd7a9ff5e50023aef1eecca1b51f72de4f6274d43e4a"
+    },
+    {
+      "path": "src/remotion/index.tsx",
+      "size": 9785,
+      "sha256": "9e6b83004eb156fa6a087da5d41ef0d27ff991e5c15a293fc0be443f19e0baea"
+    },
+    {
+      "path": "README.md",
+      "size": 6295,
+      "sha256": "ac253fa2b8e55b99dd2a439d75cd0844873fa0248d8a7e09afd5f9caa1061720"
+    },
+    {
+      "path": "STAGE22_REPORT.md",
+      "size": 11787,
+      "sha256": "872b33042bd35c8817cdd0ba954cc5bec636f66e70cf1a3801388fda371872b7"
+    },
+    {
+      "path": "CONVENTIONS.md",
+      "size": 4921,
+      "sha256": "b287abf6da7e4adb49fec9225589ae9f02cbfe4839df8c530d996af5514f9927"
+    },
+    {
+      "path": "tests/README.md",
+      "size": 3640,
+      "sha256": "4679ddb2db5ce4ecfe6c0d32f893ff8a4cbf4faa9e7969c021633b3447bd9068"
+    },
+    {
+      "path": "lessons/GLOSSARY.md",
+      "size": 4022,
+      "sha256": "e4f68b6ab08e59ca71a0b95f0fea6da77364888922fcbd5d3af36df2a9eee9a2"
+    },
+    {
+      "path": "lessons/ARCH-19-01.md",
+      "size": 1974,
+      "sha256": "f02da79b3417cd540dfad071278b468c96a5f4f4cd55b308a6b793c1cf3b58e5"
+    },
+    {
+      "path": "lessons/ARCH-19-02.md",
+      "size": 2427,
+      "sha256": "2985b5aa15c24e6686354e8b21e3c1be6af0a6ec91b45106eafa00337644cd2d"
+    },
+    {
+      "path": "lessons/ARCH-19-03.md",
+      "size": 2339,
+      "sha256": "94b84f56a838f43a50c17e4fe57361073941c4610044d530d40db9b8c36ed580"
+    },
+    {
+      "path": "lessons/ARCH-19-04.md",
+      "size": 2133,
+      "sha256": "f2915513e6c59198930155b65d23afe570ef2e0d77b64eeeadf269d2ecc20732"
+    },
+    {
+      "path": "lessons/ARCH-19-05.md",
+      "size": 2338,
+      "sha256": "8d37f0b5916b4fc0e0735e806b1bdb17f5e2052fba0c4f71af1903f0cf154d4e"
+    },
+    {
+      "path": "lessons/ARCH-19-06.md",
+      "size": 2549,
+      "sha256": "ad5d5e553b5a65ed6aa29e58947e66140fc35f40ea2d3d4ff7cef4b7b653c3c3"
+    },
+    {
+      "path": "lessons/ARCH-19-07.md",
+      "size": 2762,
+      "sha256": "ee4e15233441237321d271f6955ed944714e8e1c87f3127b996ce81ace9f8e76"
+    },
+    {
+      "path": "lessons/ARCH-19-08.md",
+      "size": 3513,
+      "sha256": "0b5c7d43218445cbcdea2538a396c0b2a14dec39e567c9178fe90faa35454f58"
+    },
+    {
+      "path": "knowledge/01_floor_system_classification.md",
+      "size": 5178,
+      "sha256": "a933a775d2399c2c1ba0eeb0f9cbc0e9e9b44ccfe57152071cd2d4066a2891b2"
+    },
+    {
+      "path": "knowledge/02_one_way_two_way_plate.md",
+      "size": 4820,
+      "sha256": "a2fa89dffeb684bcae75a36ce3882babed7a4f904f9fa0febc0ade47e002cd3a"
+    },
+    {
+      "path": "knowledge/03_beam_slab_support_load_path.md",
+      "size": 4350,
+      "sha256": "65e6650ae9d9ca014b495a3304c5cb2fbef658e38ba246c9b0e9cce803857b6d"
+    },
+    {
+      "path": "knowledge/04_rib_waffle_flat_slab.md",
+      "size": 4592,
+      "sha256": "2f57fc55a0d7c39dda2d6b3034422fd30e6554ecb8aada3472ede4acd96133fc"
+    },
+    {
+      "path": "knowledge/05_composite_steel_deck.md",
+      "size": 4625,
+      "sha256": "a71ca182c459ab4fd0af4c90b3c6ea1955c182c4fe2a33d961d0a35891123001"
+    },
+    {
+      "path": "knowledge/06_precast_floor.md",
+      "size": 4708,
+      "sha256": "6daed6112a1a0ed3efa03ab263e632a410fcd703320b7527c6a91f2df9e954ab"
+    },
+    {
+      "path": "knowledge/07_openings_boundary_continuity.md",
+      "size": 4575,
+      "sha256": "13d624fc85070f9b47e7aeca9578af036ef30c4298950b98e889fd610010f77d"
+    },
+    {
+      "path": "knowledge/08_modeling_errors_and_checks.md",
+      "size": 5309,
+      "sha256": "3bafe69afb0df7d67b4d28b19fac3d12806b5c37e9e79aa799cf29a7547508d8"
+    },
+    {
+      "path": "assets/model_dump.json",
+      "size": 239143,
+      "sha256": "5857c8b3c5a080962c2e09e6cafadd54c618cbcde875626974ae7a52eb4435a1"
+    },
+    {
+      "path": "assets/ARCH19_floor_library.blend",
+      "size": 1593156,
+      "sha256": "6378950ffc8905821fb92a844970e245d422341c004b634e4771ec736b7813fe"
+    },
+    {
+      "path": "drawings/A_beam_slab_plan.svg",
+      "size": 8557,
+      "sha256": "1dfad42af306141fd15bfc4bc8a9b2ceb8192da88b2a5b9a76bc72a6784f1cb6"
+    },
+    {
+      "path": "drawings/A_beam_slab_section.svg",
+      "size": 7485,
+      "sha256": "24652c9cabec4ed8756696e11ec22d9aacbd08eb6a4b35f7f45d5e2cafee9076"
+    },
+    {
+      "path": "drawings/B_one_two_way_plan.svg",
+      "size": 16634,
+      "sha256": "e7dcdcb49369fc9c0105bb1dab3b8d86d0eab9864a3c5c589599ac5654a7aa43"
+    },
+    {
+      "path": "drawings/C_rib_waffle_plan.svg",
+      "size": 17083,
+      "sha256": "6101cd91debdc4ad7159bedfff4a883b6fcf3c22b1873714efe12454489ebf4f"
+    },
+    {
+      "path": "drawings/D_flat_slab_section.svg",
+      "size": 14568,
+      "sha256": "dadacf468ce8c81db6aa63b4cbb9cb78f7770b76b79d936839b73e7bbdfde9ac"
+    },
+    {
+      "path": "drawings/E_composite_deck_section.svg",
+      "size": 15131,
+      "sha256": "0a09e676368fd4ab3265a1834e56311040b8a48ee1d172f7ccabdbe20b6c1780"
+    },
+    {
+      "path": "drawings/F_hollow_core_section.svg",
+      "size": 9110,
+      "sha256": "b6fe7946d7507092ef63c6327337c1ac89e75f1bf01f10ba244c50c97d9c7285"
+    },
+    {
+      "path": "drawings/F_precast_composite_section.svg",
+      "size": 9104,
+      "sha256": "93d913d10e57877bb2d5d6038641a0b9e5f08f3fcbe8e15c89242e67ceba9491"
+    },
+    {
+      "path": "drawings/floor_system_comparison.svg",
+      "size": 8576,
+      "sha256": "271d548ce73eca339766f3949c0d363a1329c1bb2f080a80c396aa09d50f7093"
+    },
+    {
+      "path": "renders/views/A_overview.png",
+      "size": 195067,
+      "sha256": "f29e86677d24e27c42b25073f43993430ac6a5fc8285d39a5329bb9f7126a741"
+    },
+    {
+      "path": "renders/views/B_overview.png",
+      "size": 224581,
+      "sha256": "a5576eea356d5cac4d8b6e0b30328d90e2efe6f583b897dbf798c699d75d6da0"
+    },
+    {
+      "path": "renders/views/C_overview.png",
+      "size": 238302,
+      "sha256": "39a5aefdcaa5b2402e3d6d5d770b561f0780415f36fed60d060f22469ffbc66c"
+    },
+    {
+      "path": "renders/views/D_overview.png",
+      "size": 198406,
+      "sha256": "ec475d7a6ceb4d5eddb446c126a03d91aae5bc054e274d54080724f8e0971f2b"
+    },
+    {
+      "path": "renders/views/E_overview.png",
+      "size": 190907,
+      "sha256": "6b36ef91282f6f597f7dbad320ab8f2377f10738d65dadbb3d6e2574b1d0bd09"
+    },
+    {
+      "path": "renders/views/F_overview.png",
+      "size": 189597,
+      "sha256": "b0c7ee223b869ce98e4fc497845428c976bfa6dee39977a0dcf6c01ee9ecf337"
+    },
+    {
+      "path": "renders/views/compare_view.png",
+      "size": 102546,
+      "sha256": "aefd891d12160fdae30a2b4827bd6e2f260be6369746a633c906a7854cf4583e"
+    },
+    {
+      "path": "renders/ARCH19_floor_system_lesson.mp4",
+      "size": 1858766,
+      "sha256": "14285f6cf010607a6ade619f6177e4a5ba1e60f6a8114bbcf4004f5d49782724"
+    },
+    {
+      "path": "renders/keyframes/A_frame_0000.png",
+      "size": 118803,
+      "sha256": "dfe4a87d402864da8de2036aaa596ea7cbd0f30513d8972155170040f9c9e2d9"
+    },
+    {
+      "path": "renders/keyframes/A_frame_0030.png",
+      "size": 205049,
+      "sha256": "0f819064b958c38d5532701e244825cda27e4d775e59330b18c15a3c5195d52a"
+    },
+    {
+      "path": "renders/keyframes/A_frame_0059.png",
+      "size": 259072,
+      "sha256": "387a7b208df7aea370277fd54127bd5ed811430155bcdf7745c880facebf7513"
+    },
+    {
+      "path": "renders/keyframes/A_frame_0119.png",
+      "size": 222875,
+      "sha256": "befa9dfd8070f78fe385662255da61737f75e9aaf5825424630111864a2e549e"
+    },
+    {
+      "path": "renders/keyframes/C_frame_0120.png",
+      "size": 72824,
+      "sha256": "625fca271f8ec7886b1884d1a2cb3901e8e6fa5d81861a0ad3d9bc2c11d81dcd"
+    },
+    {
+      "path": "renders/keyframes/C_frame_0150.png",
+      "size": 386927,
+      "sha256": "f46d7f05371a64bb0e3f4b9a05cf4e902becae56b72bb99e71104457eb4bc917"
+    },
+    {
+      "path": "renders/keyframes/C_frame_0180.png",
+      "size": 726564,
+      "sha256": "f369b9155e76ab06dbc31f1ebc87c0265721815222cbf9e0c129d96637325f78"
+    },
+    {
+      "path": "renders/keyframes/C_frame_0239.png",
+      "size": 682894,
+      "sha256": "b6b509135233cc7e4e7afdc08f62d8e9f091e8725a5f19eb055367dca25309cf"
+    },
+    {
+      "path": "renders/keyframes/E_frame_0240.png",
+      "size": 75268,
+      "sha256": "ccbf8194d28334f39f09185b26371cdc4996d829326b6465d6aa965d54816191"
+    },
+    {
+      "path": "renders/keyframes/E_frame_0270.png",
+      "size": 206928,
+      "sha256": "2185f2dc6ffc4edab03e4b1ae185f651e5849b81612a1e90388f6621087c59c5"
+    },
+    {
+      "path": "renders/keyframes/E_frame_0300.png",
+      "size": 458933,
+      "sha256": "93ce85d32d25a7835af4cf66b6dcb5033cd300c621061cb295d07b12f020008a"
+    },
+    {
+      "path": "renders/keyframes/E_frame_0330.png",
+      "size": 483689,
+      "sha256": "800ee1e1fee087a539e286a75895d91bbaf1e5be17694d63a17c2336b2a153cc"
+    },
+    {
+      "path": "renders/keyframes/E_frame_0359.png",
+      "size": 342589,
+      "sha256": "677c9a7ae386a450d6103e3452c1f9346983cb010913856d2012cbc38a2d487b"
+    },
+    {
+      "path": "renders/video_frames/sample_0000.png",
+      "size": 118803,
+      "sha256": "dfe4a87d402864da8de2036aaa596ea7cbd0f30513d8972155170040f9c9e2d9"
+    },
+    {
+      "path": "renders/video_frames/sample_0024.png",
+      "size": 201595,
+      "sha256": "48bbcfbf60b35748864fd6101359c3002752865b6858c2dfeb793f60edad8efe"
+    },
+    {
+      "path": "renders/video_frames/sample_0048.png",
+      "size": 244497,
+      "sha256": "9402f99b98ffc812e8895d09305cb11e61460132d659efea350ba0f66d661513"
+    },
+    {
+      "path": "renders/video_frames/sample_0072.png",
+      "size": 261024,
+      "sha256": "880a13384633aa37b0e5dd90b15341c8d243bfcac573e9eb4094d0ff693f1b2f"
+    },
+    {
+      "path": "renders/video_frames/sample_0096.png",
+      "size": 260362,
+      "sha256": "feb26a372ad400fc8a2890b1e0aab4b2f59a186cc0213d7eb6a73ee27b2466a9"
+    },
+    {
+      "path": "renders/video_frames/sample_0119.png",
+      "size": 222875,
+      "sha256": "befa9dfd8070f78fe385662255da61737f75e9aaf5825424630111864a2e549e"
+    },
+    {
+      "path": "renders/video_frames/sample_0120.png",
+      "size": 72824,
+      "sha256": "625fca271f8ec7886b1884d1a2cb3901e8e6fa5d81861a0ad3d9bc2c11d81dcd"
+    },
+    {
+      "path": "renders/video_frames/sample_0144.png",
+      "size": 301330,
+      "sha256": "b05d0edaa7a7a89f823294161f6c7080e49ace27e9f8a0f5163bb36fc697ef7b"
+    },
+    {
+      "path": "renders/video_frames/sample_0168.png",
+      "size": 616613,
+      "sha256": "58cde36d11c2d8167afe614774151304b24a19781f571278895edc1f0c88a00d"
+    },
+    {
+      "path": "renders/video_frames/sample_0192.png",
+      "size": 829706,
+      "sha256": "ce73c9a1486ed1e8fffde2074a9d5f09ca4f239335710cbe1b7b5df3808b67f7"
+    },
+    {
+      "path": "renders/video_frames/sample_0216.png",
+      "size": 827918,
+      "sha256": "c4efe07eba18340eebe0ff08b5757be4e74f5f115ba54b9a79d75dc18af53e73"
+    },
+    {
+      "path": "renders/video_frames/sample_0239.png",
+      "size": 682894,
+      "sha256": "b6b509135233cc7e4e7afdc08f62d8e9f091e8725a5f19eb055367dca25309cf"
+    },
+    {
+      "path": "renders/video_frames/sample_0240.png",
+      "size": 75268,
+      "sha256": "ccbf8194d28334f39f09185b26371cdc4996d829326b6465d6aa965d54816191"
+    },
+    {
+      "path": "renders/video_frames/sample_0264.png",
+      "size": 173213,
+      "sha256": "bd8c3ea50a0d016e3e603881d256f34731de73c05fb786796daef827d2915081"
+    },
+    {
+      "path": "renders/video_frames/sample_0288.png",
+      "size": 373027,
+      "sha256": "9d081ae2544f373fd3dc781331a7a3025eda7f1f835883f3b2d92b54f484cc88"
+    },
+    {
+      "path": "renders/video_frames/sample_0312.png",
+      "size": 512892,
+      "sha256": "b9cb27449f35f5e7b60c514cffb62cf18b57e065403246300cfe69e2caf53a36"
+    },
+    {
+      "path": "renders/video_frames/sample_0336.png",
+      "size": 463885,
+      "sha256": "b96defeb7623244fe1f37112e0a5314965d0f7f6d0f382a3a604b2baad72b1ba"
+    },
+    {
+      "path": "renders/video_frames/sample_0359.png",
+      "size": 342589,
+      "sha256": "677c9a7ae386a450d6103e3452c1f9346983cb010913856d2012cbc38a2d487b"
+    },
+    {
+      "path": "validation/model_structure_checks.json",
+      "size": 48844,
+      "sha256": "617999124b2a6bb4800e21655730ecba26c454706b5956c08af39bf1ff9a2b0f"
+    },
+    {
+      "path": "validation/variant_test_results.json",
+      "size": 3565,
+      "sha256": "4ceb271b1f7e0ba25c322bd51794b1cc6ee83858ac0da1d3976ed20b235e6934"
+    },
+    {
+      "path": "validation/node_test_results.json",
+      "size": 3416,
+      "sha256": "ef126a11742a68601dc8ba78c1a89183198bca128d1f7c69dd295a99236b7b02"
+    },
+    {
+      "path": "validation/negative_test_results.json",
+      "size": 7460,
+      "sha256": "56f306cd3d2230185811870866ffe874edeece23f034af27980b06d75fad8563"
+    },
+    {
+      "path": "validation/hash_test_results.json",
+      "size": 2919,
+      "sha256": "eb25978951bff0a23326c323485d3aeb3aa0a7e4b43b3b14584b9d8013509203"
+    },
+    {
+      "path": "validation/progress_state_tests.json",
+      "size": 2109,
+      "sha256": "6b1b13a761082d5e13d4a99edeeeb7281a04e52bc3102c0dbd46eb1e7bf344a9"
+    },
+    {
+      "path": "validation/browser_qa_report.json",
+      "size": 11732,
+      "sha256": "55a6eb1a9056878d3db9d41b71e62a8286ed3c7d5735bc66b935402c5a2ee59b"
+    },
+    {
+      "path": "validation/blender_geometry_report.json",
+      "size": 2306,
+      "sha256": "4b9a6e74596c7328f3006bdef16cd95578592717d222425fff05ab163b4a9dc1"
+    },
+    {
+      "path": "validation/video_render_report.json",
+      "size": 7980,
+      "sha256": "82c1b40158709babbeef48a82f4624608e23ba756611b73f97f375227cfc3400"
+    },
+    {
+      "path": "validation/video_frame_object_evidence.json",
+      "size": 85263,
+      "sha256": "625710686d570e01d50c1e96f94c96922651d538fdad71c8a103474a5efeef30"
+    },
+    {
+      "path": "validation/scene_screenshots.json",
+      "size": 1239,
+      "sha256": "0520466b46fbb346f0aa2cb2c6b76efd8111eefa26705c455a1e544c525600d7"
+    },
+    {
+      "path": "validation/document_consistency_report.json",
+      "size": 1856,
+      "sha256": "c7bfb355f3f6a1262faa34d625e95fac6bad044264cc3476204f0c521a088040"
+    },
+    {
+      "path": "logs/model_checks.log",
+      "size": 2088,
+      "sha256": "8aec88c67c6b5fe1b92fe846ecb309ae943cbcfa08c0b8637911bbe883d3c817"
+    },
+    {
+      "path": "logs/variant_tests.log",
+      "size": 150,
+      "sha256": "5438458888be299a6f91ef6e088a9980ee31259f609723408a58ef7c3d1093a2"
+    },
+    {
+      "path": "logs/node_tests.log",
+      "size": 104,
+      "sha256": "28e2b1f2de18c96cc898d71d3d8026e927db1965cf11d6b25561ac7ab5873a1b"
+    },
+    {
+      "path": "logs/negative_tests.log",
+      "size": 190,
+      "sha256": "beb63eef1f7f7d83ff1f0ec47316ec37e9d9a9b146d01a07741513bf8780f02e"
+    },
+    {
+      "path": "logs/hash_tests.log",
+      "size": 120,
+      "sha256": "bcd0825573af441aa90545d396ff4bb05d1c29a05ebce2766335c12e2a461554"
+    },
+    {
+      "path": "logs/progress_tests.log",
+      "size": 270,
+      "sha256": "4c9560f6b1a46f888454187e89da2479995bacf96bb4f27aa67627e31df8c6df"
+    },
+    {
+      "path": "logs/export_model_dump.log",
+      "size": 120,
+      "sha256": "8c8d9f3dd1c098b664013d57d2d9c5ac42352b9e85c37d4bc1cbca56f423bcd1"
+    },
+    {
+      "path": "logs/generate_drawings.log",
+      "size": 46,
+      "sha256": "c4caff4181a04e001a7be4f9dbaddbc9e08ff9b58183d1af4cffb97a49a8d515"
+    },
+    {
+      "path": "logs/blender_checks.log",
+      "size": 116,
+      "sha256": "c89471bd06e6eb0e0d5efbea38776325f70600ab185ddce9835d6b2a605a4f82"
+    },
+    {
+      "path": "logs/browser_qa.log",
+      "size": 132,
+      "sha256": "94b227573ff0f39a1ecb6e97ff4c80d0c68990d9073cdcfa11fcb684bbaa6c4b"
+    },
+    {
+      "path": "logs/video_check.log",
+      "size": 477,
+      "sha256": "64efc355b6239b4cf483a206c13389fb795d141ff1ef7f1e7174c86a994a3e76"
+    },
+    {
+      "path": "logs/document_consistency.log",
+      "size": 400,
+      "sha256": "57c18e2227865da6042c7e1698a6e6f99944f85c66cb4a94009600e2eb1449dc"
+    }
+  ],
+  "cross_checks": [
+    {
+      "name": "all listed files exist and non-zero",
+      "ok": true
+    },
+    {
+      "name": "video sha256 matches report",
+      "ok": true
+    },
+    {
+      "name": "video report ok 10/10",
+      "ok": true
+    },
+    {
+      "name": "video keyframes hashes match report",
+      "ok": true
+    },
+    {
+      "name": "video sample frames distinct 18 and hashes match",
+      "ok": true
+    },
+    {
+      "name": "screenshots 7 hashes match scene_screenshots.json",
+      "ok": true
+    },
+    {
+      "name": "video evidence no freeze & A/C/E 119/119 object changes",
+      "ok": true
+    },
+    {
+      "name": "model_dump 六场景双变体 hash/counts 与当前模型一致",
+      "ok": true
+    },
+    {
+      "name": "browser QA 29/29 & zero page errors",
+      "ok": true
+    },
+    {
+      "name": "blender 6 scenes 230 objects ok",
+      "ok": true
+    },
+    {
+      "name": "SVG drawings >= 8 and valid",
+      "ok": true
+    },
+    {
+      "name": "document consistency 8/8 PASS",
+      "ok": true
+    },
+    {
+      "name": "variant tests standard 63/63 & wide 63/63",
+      "ok": true
+    }
+  ],
+  "checks": [
+    {
+      "name": "all listed files exist and non-zero",
+      "ok": true,
+      "detail": "files=106"
+    },
+    {
+      "name": "video sha256 matches report",
+      "ok": true,
+      "detail": "14285f6cf010607a6ade619f6177e4a5ba1e60f6a8114bbcf4004f5d49782724"
+    },
+    {
+      "name": "video report ok 10/10",
+      "ok": true,
+      "detail": "10/10"
+    },
+    {
+      "name": "video keyframes hashes match report",
+      "ok": true,
+      "detail": "keyframes=13"
+    },
+    {
+      "name": "video sample frames distinct 18 and hashes match",
+      "ok": true,
+      "detail": "samples=18"
+    },
+    {
+      "name": "screenshots 7 hashes match scene_screenshots.json",
+      "ok": true,
+      "detail": "shots=7"
+    },
+    {
+      "name": "video evidence no freeze & A/C/E 119/119 object changes",
+      "ok": true,
+      "detail": "fixed camera object state"
+    },
+    {
+      "name": "model_dump 六场景双变体 hash/counts 与当前模型一致",
+      "ok": true,
+      "detail": "6 scenes x 2 variants match"
+    },
+    {
+      "name": "browser QA 29/29 & zero page errors",
+      "ok": true,
+      "detail": "29/29"
+    },
+    {
+      "name": "blender 6 scenes 230 objects ok",
+      "ok": true,
+      "detail": "230 objects"
+    },
+    {
+      "name": "SVG drawings >= 8 and valid",
+      "ok": true,
+      "detail": "drawings=9"
+    },
+    {
+      "name": "document consistency 8/8 PASS",
+      "ok": true,
+      "detail": "8/8"
+    },
+    {
+      "name": "variant tests standard 63/63 & wide 63/63",
+      "ok": true,
+      "detail": "126/126"
+    }
+  ],
+  "allOk": true
+}

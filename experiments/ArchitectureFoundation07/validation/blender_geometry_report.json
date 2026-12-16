@@ -1,0 +1,118 @@
+{
+  "generated_by": "tests/blender_build_check.py",
+  "blender_version": "4.5.10 LTS",
+  "stage": "ARCH-19",
+  "scenes": {
+    "A": {
+      "name": "普通梁板式楼盖",
+      "objects_expected": 14,
+      "objects_created": 14,
+      "components_with_voids": 2,
+      "bbox_min_mm": [
+        -250,
+        -250,
+        -3400
+      ],
+      "bbox_max_mm": [
+        12250,
+        6250,
+        30
+      ],
+      "bad": [],
+      "ok": true
+    },
+    "B": {
+      "name": "单向板与双向板对比",
+      "objects_expected": 40,
+      "objects_created": 40,
+      "components_with_voids": 0,
+      "bbox_min_mm": [
+        -200,
+        -200,
+        -3000
+      ],
+      "bbox_max_mm": [
+        33500,
+        5200,
+        0
+      ],
+      "bad": [],
+      "ok": true
+    },
+    "C": {
+      "name": "肋梁/井字梁/密肋楼盖",
+      "objects_expected": 53,
+      "objects_created": 53,
+      "components_with_voids": 0,
+      "bbox_min_mm": [
+        -225,
+        -225,
+        -3050
+      ],
+      "bbox_max_mm": [
+        15025,
+        14425,
+        0
+      ],
+      "bad": [],
+      "ok": true
+    },
+    "D": {
+      "name": "无梁楼盖",
+      "objects_expected": 37,
+      "objects_created": 37,
+      "components_with_voids": 0,
+      "bbox_min_mm": [
+        -250,
+        -700,
+        -3380
+      ],
+      "bbox_max_mm": [
+        27200,
+        26750,
+        25
+      ],
+      "bad": [],
+      "ok": true
+    },
+    "E": {
+      "name": "压型钢板组合楼盖",
+      "objects_expected": 59,
+      "objects_created": 59,
+      "components_with_voids": 0,
+      "bbox_min_mm": [
+        -150,
+        -150,
+        -3300
+      ],
+      "bbox_max_mm": [
+        9150,
+        6150,
+        166
+      ],
+      "bad": [],
+      "ok": true
+    },
+    "F": {
+      "name": "预制楼盖（空心板/叠合板）",
+      "objects_expected": 27,
+      "objects_created": 27,
+      "components_with_voids": 16,
+      "bbox_min_mm": [
+        -250,
+        -250,
+        -3100
+      ],
+      "bbox_max_mm": [
+        6250,
+        13950,
+        205
+      ],
+      "bad": [],
+      "ok": true
+    }
+  },
+  "errors": [],
+  "total_objects": 230,
+  "ok": true
+}

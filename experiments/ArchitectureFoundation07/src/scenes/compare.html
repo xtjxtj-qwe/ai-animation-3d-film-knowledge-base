@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<title>ARCH-19 六类楼盖体系统一对比视图</title>
+<style>
+  html,body{margin:0;background:#0f141a;color:#e8eef4;font-family:"Microsoft YaHei",system-ui,sans-serif}
+  h1{font-size:22px;margin:18px 24px 4px} .sub{margin:0 24px 12px;color:#9fb6ca;font-size:12.5px}
+  #grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;padding:0 20px 18px}
+  .card{background:#121b24;border:1px solid #2a4157;border-radius:10px;padding:8px}
+  .card h2{font-size:14px;margin:2px 4px 6px} .card small{color:#8fa6bb;display:block;margin:4px 4px 0;font-size:11px}
+  svg{width:100%;height:220px;display:block;background:#0d141b;border-radius:6px}
+</style>
+</head>
+<body>
+<h1>ARCH-19 楼盖体系 · 六类独立场景统一对比视图</h1>
+<p class="sub">数据来自 assets/model_dump.json（唯一参数源 config/floor_system.js）· STRUCTURE_VALIDATED 教学模型 · 非规范/承载力依据</p>
+<div id="grid"></div>
+<script>
+const COLORS = { column:'#7d8a99', main_beam:'#d18a2e', secondary_beam:'#e3ac4a', edge_beam:'#b36b2d', slab:'#b8c7d6', screed:'#d9d0b8', rib:'#d99a45', column_capital:'#8a6bb0', drop_panel:'#735592', steel_column:'#3c5a7a', steel_beam:'#2f6ea8', steel_deck:'#6f90aa', deck_rib:'#86a7bf', shear_stud:'#e0503c', concrete_topping:'#cfcfc8', precast_hollow_slab:'#9fc194', precast_composite_panel:'#8aa87f', topping_layer:'#c9c9bd', joint_fill:'#918f82', joint_sealant:'#3c3c3c', support_beam:'#c58a42', finish_layer:'#e3dfcf' };
+fetch('../../assets/model_dump.json').then(r => r.json()).then(dump => {
+  const grid = document.getElementById('grid');
+  const ids = ['A','B','C','D','E','F'];
+  for (const id of ids) {
+    const sc = dump.scenes[id];
+    let xmin=1e9,xmax=-1e9,ymin=1e9,ymax=-1e9,zmin=1e9,zmax=-1e9;
+    for (const c of sc.components) { xmin=Math.min(xmin,c.bbox.min[0]); xmax=Math.max(xmax,c.bbox.max[0]); ymin=Math.min(ymin,c.bbox.min[1]); ymax=Math.max(ymax,c.bbox.max[1]); zmin=Math.min(zmin,c.bbox.min[2]); zmax=Math.max(zmax,c.bbox.max[2]); }
+    const cx=(xmin+xmax)/2, cy=(ymin+ymax)/2, cz=(zmin+zmax)/2;
+    const span=Math.max(xmax-xmin,ymax-ymin,zmax-zmin)*1.15;
+    const proj=(x,y,z)=>[500+(((x-cx)-(y-cy))/span)*520, 215-(((((x-cx)+(y-cy))/2)-cz)*0.58-(z-cz))/span*300];
+    const sorted=sc.components.slice().sort((a,b)=> (a.center[0]+a.center[1]+a.center[2])-(b.center[0]+b.center[1]+b.center[2]));
+    let shapes='';
+    for (const c of sorted) {
+      const b=c.bbox; const xs=[b.min[0],b.max[0]], ys=[b.min[1],b.max[1]], zs=[b.min[2],b.max[2]];
+      // draw top face + front/south face + east face as isometric quads
+      const quad=(pts,fill,op)=>{const p=pts.map(q=>proj(...q).map(v=>v.toFixed(1)).join(',')).join(' ');return `<polygon points="${p}" fill="${fill}" fill-opacity="${op}" stroke="#16212c" stroke-width="0.7"/>`;};
+      const col=COLORS[c.type]||'#999'; const op=c.category==='non_structural'?0.35:0.86;
+      // top
+      shapes+=quad([[xs[0],ys[0],zs[1]],[xs[1],ys[0],zs[1]],[xs[1],ys[1],zs[1]],[xs[0],ys[1],zs[1]]],col,op);
+      // south face
+      shapes+=quad([[xs[0],ys[0],zs[0]],[xs[1],ys[0],zs[0]],[xs[1],ys[0],zs[1]],[xs[0],ys[0],zs[1]]],col,Math.min(0.75,op*0.78));
+      // east face
+      shapes+=quad([[xs[1],ys[0],zs[0]],[xs[1],ys[1],zs[0]],[xs[1],ys[1],zs[1]],[xs[1],ys[0],zs[1]]],col,Math.min(0.65,op*0.62));
+    }
+    const card=document.createElement('div'); card.className='card'; card.setAttribute('data-scene',id);
+    card.innerHTML=`<h2>${id} · ${sc.name}</h2><svg viewBox="0 0 1000 380" role="img" aria-label="${id} ${sc.name}">${shapes}</svg><small>构件 ${sc.components.length} · 关系 ${sc.relations.length} · 洞口/void ${sc.openings.length} · hash ${sc.hash}</small>`;
+    grid.appendChild(card);
+  }
+  window.__compareReady = true;
+}).catch(e => { window.__compareError = String(e); console.error(e); });
+</script>
+</body>
+</html>

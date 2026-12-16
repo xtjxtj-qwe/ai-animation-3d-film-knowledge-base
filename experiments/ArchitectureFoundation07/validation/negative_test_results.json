@@ -1,0 +1,325 @@
+{
+  "generated_by": "tests/run_negative_tests.js",
+  "generated_at": "2026-12-16T07:31:12.425Z",
+  "stage": "ARCH-19",
+  "ok": true,
+  "total": 20,
+  "passed": 20,
+  "failed": 0,
+  "results": [
+    {
+      "id": "NEG-01",
+      "desc": "A 删除楼板",
+      "scene": "A",
+      "expect_fail": "A01",
+      "caught": true,
+      "expected_error": "A 板/面层 必需构件缺失: A_SLAB",
+      "all_failed": [
+        "OV02",
+        "A01",
+        "A02",
+        "A05",
+        "A06"
+      ],
+      "ok": false,
+      "passed": 7,
+      "failed": 5,
+      "not_applicable": 21
+    },
+    {
+      "id": "NEG-02",
+      "desc": "A 把楼板抬高 50mm 造成梁板标高错位",
+      "scene": "A",
+      "expect_fail": "A02",
+      "caught": true,
+      "expected_error": "梁板标高关系错误: A_MAIN_BEAM_1,A_MAIN_BEAM_2,A_SEC_BEAM_1",
+      "all_failed": [
+        "A02",
+        "A06"
+      ],
+      "ok": false,
+      "passed": 10,
+      "failed": 2,
+      "not_applicable": 21
+    },
+    {
+      "id": "NEG-03",
+      "desc": "A 删除板—主梁支承关系",
+      "scene": "A",
+      "expect_fail": "A03",
+      "caught": true,
+      "expected_error": "板未与全部梁建立支承关系",
+      "all_failed": [
+        "A03"
+      ],
+      "ok": false,
+      "passed": 11,
+      "failed": 1,
+      "not_applicable": 21
+    },
+    {
+      "id": "NEG-04",
+      "desc": "A 把洞口移到楼板外",
+      "scene": "A",
+      "expect_fail": "A05",
+      "caught": true,
+      "expected_error": "洞口 A_OPEN_STAIR 超出楼板边界",
+      "all_failed": [
+        "A05"
+      ],
+      "ok": false,
+      "passed": 11,
+      "failed": 1,
+      "not_applicable": 21
+    },
+    {
+      "id": "NEG-05",
+      "desc": "B 删除单向板北侧支承边梁",
+      "scene": "B",
+      "expect_fail": "B02",
+      "caught": true,
+      "expected_error": "面板 OW_3_1 缺 N 支承边梁",
+      "all_failed": [
+        "OV02",
+        "B02"
+      ],
+      "ok": false,
+      "passed": 8,
+      "failed": 2,
+      "not_applicable": 23
+    },
+    {
+      "id": "NEG-06",
+      "desc": "B 改板长宽但保留原参数标签（几何不一致）",
+      "scene": "B",
+      "expect_fail": "B03",
+      "caught": true,
+      "expected_error": "TW_1_2 尺寸/板厚与参数不符",
+      "all_failed": [
+        "OV03",
+        "B03"
+      ],
+      "ok": false,
+      "passed": 8,
+      "failed": 2,
+      "not_applicable": 23
+    },
+    {
+      "id": "NEG-07",
+      "desc": "B 篡改双向板模型标签",
+      "scene": "B",
+      "expect_fail": "B04",
+      "caught": true,
+      "expected_error": "TW_1_2 模型标签与判别器不一致",
+      "all_failed": [
+        "B04"
+      ],
+      "ok": false,
+      "passed": 9,
+      "failed": 1,
+      "not_applicable": 23
+    },
+    {
+      "id": "NEG-08",
+      "desc": "C 删除一根井字肋梁",
+      "scene": "C",
+      "expect_fail": "C02",
+      "caught": true,
+      "expected_error": "C_WAFFLE 肋梁数量不符 Y=4/5 X=5/5",
+      "all_failed": [
+        "OV02",
+        "C02"
+      ],
+      "ok": false,
+      "passed": 8,
+      "failed": 2,
+      "not_applicable": 23
+    },
+    {
+      "id": "NEG-09",
+      "desc": "C 把肋梁下移 40mm 脱离面板",
+      "scene": "C",
+      "expect_fail": "C03",
+      "caught": true,
+      "expected_error": "C_DENSE_RIB_Y_1 肋顶未贴面板底",
+      "all_failed": [
+        "OV03",
+        "C02",
+        "C03"
+      ],
+      "ok": false,
+      "passed": 7,
+      "failed": 3,
+      "not_applicable": 23
+    },
+    {
+      "id": "NEG-10",
+      "desc": "C 删除肋梁—边界梁支承关系",
+      "scene": "C",
+      "expect_fail": "C04",
+      "caught": true,
+      "expected_error": "C_ONE_WAY_RIB_Y_1 端部未支承于边界梁",
+      "all_failed": [
+        "C04"
+      ],
+      "ok": false,
+      "passed": 9,
+      "failed": 1,
+      "not_applicable": 23
+    },
+    {
+      "id": "NEG-11",
+      "desc": "D 删除一根柱（局部加厚板区）",
+      "scene": "D",
+      "expect_fail": "D02",
+      "caught": true,
+      "expected_error": "D_DROP 柱数错误",
+      "all_failed": [
+        "OV02",
+        "D02"
+      ],
+      "ok": false,
+      "passed": 7,
+      "failed": 2,
+      "not_applicable": 24
+    },
+    {
+      "id": "NEG-12",
+      "desc": "D 把局部加厚板顶面下移 30mm",
+      "scene": "D",
+      "expect_fail": "D03",
+      "caught": true,
+      "expected_error": "D_DROP_DROP_5 局部加厚板顶未与板顶齐平",
+      "all_failed": [
+        "OV03",
+        "D03"
+      ],
+      "ok": false,
+      "passed": 7,
+      "failed": 2,
+      "not_applicable": 24
+    },
+    {
+      "id": "NEG-13",
+      "desc": "E 删除一颗栓钉",
+      "scene": "E",
+      "expect_fail": "E01",
+      "caught": true,
+      "expected_error": "栓钉数量 17",
+      "all_failed": [
+        "OV02",
+        "E01"
+      ],
+      "ok": false,
+      "passed": 8,
+      "failed": 2,
+      "not_applicable": 23
+    },
+    {
+      "id": "NEG-14",
+      "desc": "E 把混凝土叠合层下移 20mm",
+      "scene": "E",
+      "expect_fail": "E03",
+      "caught": true,
+      "expected_error": "混凝土叠合层厚度或标高错误",
+      "all_failed": [
+        "E03"
+      ],
+      "ok": false,
+      "passed": 9,
+      "failed": 1,
+      "not_applicable": 23
+    },
+    {
+      "id": "NEG-15",
+      "desc": "E 把一颗栓钉移出钢梁顶",
+      "scene": "E",
+      "expect_fail": "E04",
+      "caught": true,
+      "expected_error": "E_STUD_2 未焊于钢梁顶",
+      "all_failed": [
+        "E04"
+      ],
+      "ok": false,
+      "passed": 9,
+      "failed": 1,
+      "not_applicable": 23
+    },
+    {
+      "id": "NEG-16",
+      "desc": "F 把一块空心板抬高 20mm 脱离支承梁",
+      "scene": "F",
+      "expect_fail": "F02",
+      "caught": true,
+      "expected_error": "F_HOLLOW_SLAB_1 板底未落在支承梁顶",
+      "all_failed": [
+        "F02"
+      ],
+      "ok": false,
+      "passed": 11,
+      "failed": 1,
+      "not_applicable": 21
+    },
+    {
+      "id": "NEG-17",
+      "desc": "F 删除一个空心板孔洞 void",
+      "scene": "F",
+      "expect_fail": "F03",
+      "caught": true,
+      "expected_error": "孔洞数量 15/16",
+      "all_failed": [
+        "F03"
+      ],
+      "ok": false,
+      "passed": 11,
+      "failed": 1,
+      "not_applicable": 21
+    },
+    {
+      "id": "NEG-18",
+      "desc": "F 让两块空心板碰撞（板缝为负）",
+      "scene": "F",
+      "expect_fail": "F04",
+      "caught": true,
+      "expected_error": "空心板板缝 -10 与配置 20 不符",
+      "all_failed": [
+        "OV03",
+        "F04"
+      ],
+      "ok": false,
+      "passed": 10,
+      "failed": 2,
+      "not_applicable": 21
+    },
+    {
+      "id": "NEG-19",
+      "desc": "F 把叠合层抬高 25mm 脱离预制底板",
+      "scene": "F",
+      "expect_fail": "F05",
+      "caught": true,
+      "expected_error": "叠合层标高或厚度错误",
+      "all_failed": [
+        "F05"
+      ],
+      "ok": false,
+      "passed": 11,
+      "failed": 1,
+      "not_applicable": 21
+    },
+    {
+      "id": "NEG-20",
+      "desc": "F 删除叠合板支承梁—柱支承关系",
+      "scene": "F",
+      "expect_fail": "F06",
+      "caught": true,
+      "expected_error": "F_COMP_BEAM_W 支承柱不足",
+      "all_failed": [
+        "F06"
+      ],
+      "ok": false,
+      "passed": 11,
+      "failed": 1,
+      "not_applicable": 21
+    }
+  ]
+}

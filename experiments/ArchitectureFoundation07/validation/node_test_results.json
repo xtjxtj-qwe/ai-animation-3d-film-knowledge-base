@@ -1,0 +1,143 @@
+{
+  "generated_by": "tests/run_node_tests.js",
+  "generated_at": "2026-12-16T07:31:12.105Z",
+  "stage": "ARCH-19",
+  "ok": true,
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "tests": [
+    {
+      "id": "NT01",
+      "name": "单位换算集中：mm↔m 往返一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT02",
+      "name": "数据层坐标系声明 right-handed-z-up / mm",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT03",
+      "name": "唯一参数源提供 standard/wide 两组变体",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT04",
+      "name": "六类场景均存在且可构建",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT05",
+      "name": "跨域单位量级：板厚/跨度/肋高均落在教学合理区间",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT06",
+      "name": "判别器：两条相对支承边 → one_way（即使长宽比接近 1）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT07",
+      "name": "判别器：四边支承 6m×5m → two_way（ratio 1.2）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT08",
+      "name": "判别器：四边支承 6m×1.5m → one_way（ratio 4 > 教学辅助阈值 3.0）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT09",
+      "name": "判别器：三边支承 → three_edge_ambiguous（阈值不能直接定论）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT10",
+      "name": "判别器：两条相邻边 → corner_supported_ambiguous",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT11",
+      "name": "判别器：少于两条支承边 → invalid_support",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT12",
+      "name": "判别器结果始终标注 thresholdAuxiliary=true",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT13",
+      "name": "场景 A 洞口避让梁柱：2 个洞口均在板内且占比 < 25%",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT14",
+      "name": "场景 B 包含 5 种边界对照样本",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT15",
+      "name": "场景 C 包含单向肋/井字/密肋三种子体系",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT16",
+      "name": "场景 D 包含 Flat Plate/柱帽/局部加厚板三类",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT17",
+      "name": "场景 E 压型钢板肋方向为 Y 且混凝土叠合层在波峰之上",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT18",
+      "name": "场景 F 空心板含 void 元数据且叠合板含叠合层",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT19",
+      "name": "哈希：同场景同变体两次构建哈希一致",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT20",
+      "name": "哈希：standard 与 wide 变体哈希不同（参数真正生效）",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT21",
+      "name": "模型元数据标记 teaching_only 与 STRUCTURE_VALIDATED 上限",
+      "ok": true,
+      "detail": ""
+    },
+    {
+      "id": "NT22",
+      "name": "模型包含 support/adjacent/assembly/opening_in 多类关系",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

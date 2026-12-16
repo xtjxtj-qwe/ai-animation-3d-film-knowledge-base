@@ -1,0 +1,88 @@
+{
+  "generated_by": "tests/run_progress_tests.js",
+  "generated_at": "2026-12-16T07:31:13.592Z",
+  "stage": "ARCH-19",
+  "ok": true,
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "animated_scenes": [
+    "A",
+    "C",
+    "E"
+  ],
+  "fixed_camera": true,
+  "scenes": {
+    "A": {
+      "total_components": 14,
+      "samples": 121,
+      "unique_states": 121,
+      "start_visible": 0,
+      "end_visible": 14,
+      "monotonic": true,
+      "change_frames": 120
+    },
+    "C": {
+      "total_components": 53,
+      "samples": 121,
+      "unique_states": 121,
+      "start_visible": 0,
+      "end_visible": 53,
+      "monotonic": true,
+      "change_frames": 120
+    },
+    "E": {
+      "total_components": 59,
+      "samples": 121,
+      "unique_states": 121,
+      "start_visible": 0,
+      "end_visible": 59,
+      "monotonic": true,
+      "change_frames": 120
+    }
+  },
+  "tests": [
+    {
+      "id": "PG-A-1",
+      "name": "A 固定相机下构件真实出现：可见数量由 0 增至 14/14",
+      "ok": true,
+      "detail": "visible 0→14"
+    },
+    {
+      "id": "PG-A-2",
+      "name": "A 装配进度单调不减且存在大量真实状态变化",
+      "ok": true,
+      "detail": "unique=121 changeFrames=120"
+    },
+    {
+      "id": "PG-C-1",
+      "name": "C 固定相机下构件真实出现：可见数量由 0 增至 53/53",
+      "ok": true,
+      "detail": "visible 0→53"
+    },
+    {
+      "id": "PG-C-2",
+      "name": "C 装配进度单调不减且存在大量真实状态变化",
+      "ok": true,
+      "detail": "unique=121 changeFrames=120"
+    },
+    {
+      "id": "PG-E-1",
+      "name": "E 固定相机下构件真实出现：可见数量由 0 增至 59/59",
+      "ok": true,
+      "detail": "visible 0→59"
+    },
+    {
+      "id": "PG-E-2",
+      "name": "E 装配进度单调不减且存在大量真实状态变化",
+      "ok": true,
+      "detail": "unique=121 changeFrames=120"
+    },
+    {
+      "id": "PG-CAM",
+      "name": "动画不依赖相机运动：三场景状态函数无相机参数且相机固定",
+      "ok": true,
+      "detail": ""
+    }
+  ]
+}

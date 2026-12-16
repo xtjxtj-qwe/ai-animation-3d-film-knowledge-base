@@ -1,0 +1,1605 @@
+{
+  "generated_by": "tests/run_model_checks.js",
+  "generated_at": "2026-12-16T07:31:11.464Z",
+  "stage": "ARCH-19",
+  "variant": "standard",
+  "all_scenes_ok": true,
+  "scenes": {
+    "A": {
+      "name": "普通梁板式楼盖",
+      "hash": "11d1a128",
+      "hash_full": "11d1a128",
+      "components": 14,
+      "relations": 24,
+      "openings": 2,
+      "zones": 1,
+      "by_type": {
+        "column": 6,
+        "main_beam": 2,
+        "edge_beam": 2,
+        "secondary_beam": 2,
+        "slab": 1,
+        "screed": 1
+      },
+      "by_category": {
+        "structural": 13,
+        "non_structural": 1
+      },
+      "relations_by_kind": {
+        "opening_in": 2,
+        "support": 20,
+        "adjacent": 1,
+        "assembly": 1
+      },
+      "checks": {
+        "ok": true,
+        "applicable": 12,
+        "passed": 12,
+        "failed": 0,
+        "not_applicable": 21,
+        "results": [
+          {
+            "id": "OV01",
+            "name": "数据层 schema/单位/等级/坐标系正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV02",
+            "name": "构件 ID 唯一且关系引用均存在",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV03",
+            "name": "所有构件 bbox 与尺寸有效（非退化、单位量级合理）",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV04",
+            "name": "真实性/教学假设标签完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV05",
+            "name": "结构/非结构构件分类正确，非结构不得充当支承构件",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV06",
+            "name": "参数化模型含确定性哈希且无越级等级",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A01",
+            "name": "A 主梁/次梁/边梁/柱/板必需构件齐全",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A02",
+            "name": "A 梁顶与板顶齐平、板底高于梁底（梁板高度关系）",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A03",
+            "name": "A 传力关系完整：板→梁、次梁→主梁、主梁/边梁→柱",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A04",
+            "name": "A 梁柱几何对位：柱位于主梁/边梁下方且柱顶接触梁底",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A05",
+            "name": "A 楼板洞口位于板内、避让梁柱且面积占比合理",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A06",
+            "name": "A 板厚/柱网/梁截面来自唯一参数源",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "B01",
+            "name": "B 全部对比板与角柱构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B02",
+            "name": "B 每块板的每条支承边均有对应方向边梁且建立支承关系",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B03",
+            "name": "B 板厚、长宽尺寸与参数变体一致且梁顶与板顶齐平",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B04",
+            "name": "B 板型判别器联合支承条件/连续性/长短跨比判定正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C01",
+            "name": "C 三个肋梁区（单向肋/井字/密肋）构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C02",
+            "name": "C 肋间距/肋高/肋宽与参数变体一致且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C03",
+            "name": "C 肋梁与面板几何关系：肋顶贴面板底、肋在边界内、面板厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C04",
+            "name": "C 肋梁—面板—边界梁—角柱支承与连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D01",
+            "name": "D 三个无梁区（Flat Plate/柱帽/局部加厚板）齐全且全场景无梁构件",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D02",
+            "name": "D 柱板直接连接与柱帽/柱托板传力关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D03",
+            "name": "D 柱帽/局部加厚板几何关系与参数正确（仅构造概念，非冲切验算）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E01",
+            "name": "E 钢梁/钢柱/压型钢板/肋/混凝土叠合层/栓钉齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E02",
+            "name": "E 钢柱—钢梁—压型钢板支承关系与标高正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E03",
+            "name": "E 压型钢板肋方向/分布/叠合层层次与厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E04",
+            "name": "E 栓钉锚固关系：焊于钢梁顶、伸入叠合层、连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F01",
+            "name": "F 空心板/叠合板/支承梁/板缝/叠合层/密封件齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F02",
+            "name": "F 空心板两端支承、支承长度与支承梁标高/关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F03",
+            "name": "F 空心板孔洞（void）数量、位置、覆盖层与边界正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F04",
+            "name": "F 空心板板缝与叠合板板缝几何宽度正确、相邻关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F05",
+            "name": "F 叠合板预制底板支承、叠合层标高/覆盖及装配关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F06",
+            "name": "F 叠合板区支承梁由柱支承且几何对位",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          }
+        ]
+      }
+    },
+    "B": {
+      "name": "单向板与双向板对比",
+      "hash": "f1df52a1",
+      "hash_full": "f1df52a1",
+      "components": 40,
+      "relations": 55,
+      "openings": 0,
+      "zones": 5,
+      "by_type": {
+        "slab": 5,
+        "edge_beam": 15,
+        "column": 20
+      },
+      "by_category": {
+        "structural": 40
+      },
+      "relations_by_kind": {
+        "support": 45,
+        "adjacent": 10
+      },
+      "checks": {
+        "ok": true,
+        "applicable": 10,
+        "passed": 10,
+        "failed": 0,
+        "not_applicable": 23,
+        "results": [
+          {
+            "id": "OV01",
+            "name": "数据层 schema/单位/等级/坐标系正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV02",
+            "name": "构件 ID 唯一且关系引用均存在",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV03",
+            "name": "所有构件 bbox 与尺寸有效（非退化、单位量级合理）",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV04",
+            "name": "真实性/教学假设标签完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV05",
+            "name": "结构/非结构构件分类正确，非结构不得充当支承构件",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV06",
+            "name": "参数化模型含确定性哈希且无越级等级",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A01",
+            "name": "A 主梁/次梁/边梁/柱/板必需构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A02",
+            "name": "A 梁顶与板顶齐平、板底高于梁底（梁板高度关系）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A03",
+            "name": "A 传力关系完整：板→梁、次梁→主梁、主梁/边梁→柱",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A04",
+            "name": "A 梁柱几何对位：柱位于主梁/边梁下方且柱顶接触梁底",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A05",
+            "name": "A 楼板洞口位于板内、避让梁柱且面积占比合理",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A06",
+            "name": "A 板厚/柱网/梁截面来自唯一参数源",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B01",
+            "name": "B 全部对比板与角柱构件齐全",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "B02",
+            "name": "B 每块板的每条支承边均有对应方向边梁且建立支承关系",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "B03",
+            "name": "B 板厚、长宽尺寸与参数变体一致且梁顶与板顶齐平",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "B04",
+            "name": "B 板型判别器联合支承条件/连续性/长短跨比判定正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "C01",
+            "name": "C 三个肋梁区（单向肋/井字/密肋）构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C02",
+            "name": "C 肋间距/肋高/肋宽与参数变体一致且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C03",
+            "name": "C 肋梁与面板几何关系：肋顶贴面板底、肋在边界内、面板厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C04",
+            "name": "C 肋梁—面板—边界梁—角柱支承与连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D01",
+            "name": "D 三个无梁区（Flat Plate/柱帽/局部加厚板）齐全且全场景无梁构件",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D02",
+            "name": "D 柱板直接连接与柱帽/柱托板传力关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D03",
+            "name": "D 柱帽/局部加厚板几何关系与参数正确（仅构造概念，非冲切验算）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E01",
+            "name": "E 钢梁/钢柱/压型钢板/肋/混凝土叠合层/栓钉齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E02",
+            "name": "E 钢柱—钢梁—压型钢板支承关系与标高正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E03",
+            "name": "E 压型钢板肋方向/分布/叠合层层次与厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E04",
+            "name": "E 栓钉锚固关系：焊于钢梁顶、伸入叠合层、连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F01",
+            "name": "F 空心板/叠合板/支承梁/板缝/叠合层/密封件齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F02",
+            "name": "F 空心板两端支承、支承长度与支承梁标高/关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F03",
+            "name": "F 空心板孔洞（void）数量、位置、覆盖层与边界正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F04",
+            "name": "F 空心板板缝与叠合板板缝几何宽度正确、相邻关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F05",
+            "name": "F 叠合板预制底板支承、叠合层标高/覆盖及装配关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F06",
+            "name": "F 叠合板区支承梁由柱支承且几何对位",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          }
+        ]
+      }
+    },
+    "C": {
+      "name": "肋梁/井字梁/密肋楼盖",
+      "hash": "6b720092",
+      "hash_full": "6b720092",
+      "components": 53,
+      "relations": 147,
+      "openings": 0,
+      "zones": 3,
+      "by_type": {
+        "edge_beam": 12,
+        "column": 12,
+        "slab": 3,
+        "rib": 26
+      },
+      "by_category": {
+        "structural": 53
+      },
+      "relations_by_kind": {
+        "support": 114,
+        "assembly": 26,
+        "adjacent": 7
+      },
+      "checks": {
+        "ok": true,
+        "applicable": 10,
+        "passed": 10,
+        "failed": 0,
+        "not_applicable": 23,
+        "results": [
+          {
+            "id": "OV01",
+            "name": "数据层 schema/单位/等级/坐标系正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV02",
+            "name": "构件 ID 唯一且关系引用均存在",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV03",
+            "name": "所有构件 bbox 与尺寸有效（非退化、单位量级合理）",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV04",
+            "name": "真实性/教学假设标签完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV05",
+            "name": "结构/非结构构件分类正确，非结构不得充当支承构件",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV06",
+            "name": "参数化模型含确定性哈希且无越级等级",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A01",
+            "name": "A 主梁/次梁/边梁/柱/板必需构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A02",
+            "name": "A 梁顶与板顶齐平、板底高于梁底（梁板高度关系）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A03",
+            "name": "A 传力关系完整：板→梁、次梁→主梁、主梁/边梁→柱",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A04",
+            "name": "A 梁柱几何对位：柱位于主梁/边梁下方且柱顶接触梁底",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A05",
+            "name": "A 楼板洞口位于板内、避让梁柱且面积占比合理",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A06",
+            "name": "A 板厚/柱网/梁截面来自唯一参数源",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B01",
+            "name": "B 全部对比板与角柱构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B02",
+            "name": "B 每块板的每条支承边均有对应方向边梁且建立支承关系",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B03",
+            "name": "B 板厚、长宽尺寸与参数变体一致且梁顶与板顶齐平",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B04",
+            "name": "B 板型判别器联合支承条件/连续性/长短跨比判定正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C01",
+            "name": "C 三个肋梁区（单向肋/井字/密肋）构件齐全",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "C02",
+            "name": "C 肋间距/肋高/肋宽与参数变体一致且数量正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "C03",
+            "name": "C 肋梁与面板几何关系：肋顶贴面板底、肋在边界内、面板厚度正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "C04",
+            "name": "C 肋梁—面板—边界梁—角柱支承与连接关系完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "D01",
+            "name": "D 三个无梁区（Flat Plate/柱帽/局部加厚板）齐全且全场景无梁构件",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D02",
+            "name": "D 柱板直接连接与柱帽/柱托板传力关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D03",
+            "name": "D 柱帽/局部加厚板几何关系与参数正确（仅构造概念，非冲切验算）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E01",
+            "name": "E 钢梁/钢柱/压型钢板/肋/混凝土叠合层/栓钉齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E02",
+            "name": "E 钢柱—钢梁—压型钢板支承关系与标高正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E03",
+            "name": "E 压型钢板肋方向/分布/叠合层层次与厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E04",
+            "name": "E 栓钉锚固关系：焊于钢梁顶、伸入叠合层、连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F01",
+            "name": "F 空心板/叠合板/支承梁/板缝/叠合层/密封件齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F02",
+            "name": "F 空心板两端支承、支承长度与支承梁标高/关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F03",
+            "name": "F 空心板孔洞（void）数量、位置、覆盖层与边界正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F04",
+            "name": "F 空心板板缝与叠合板板缝几何宽度正确、相邻关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F05",
+            "name": "F 叠合板预制底板支承、叠合层标高/覆盖及装配关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F06",
+            "name": "F 叠合板区支承梁由柱支承且几何对位",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          }
+        ]
+      }
+    },
+    "D": {
+      "name": "无梁楼盖",
+      "hash": "0a87efaf",
+      "hash_full": "0a87efaf",
+      "components": 37,
+      "relations": 34,
+      "openings": 0,
+      "zones": 3,
+      "by_type": {
+        "slab": 3,
+        "finish_layer": 1,
+        "column": 27,
+        "column_capital": 5,
+        "drop_panel": 1
+      },
+      "by_category": {
+        "structural": 36,
+        "non_structural": 1
+      },
+      "relations_by_kind": {
+        "assembly": 1,
+        "support": 33
+      },
+      "checks": {
+        "ok": true,
+        "applicable": 9,
+        "passed": 9,
+        "failed": 0,
+        "not_applicable": 24,
+        "results": [
+          {
+            "id": "OV01",
+            "name": "数据层 schema/单位/等级/坐标系正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV02",
+            "name": "构件 ID 唯一且关系引用均存在",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV03",
+            "name": "所有构件 bbox 与尺寸有效（非退化、单位量级合理）",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV04",
+            "name": "真实性/教学假设标签完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV05",
+            "name": "结构/非结构构件分类正确，非结构不得充当支承构件",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV06",
+            "name": "参数化模型含确定性哈希且无越级等级",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A01",
+            "name": "A 主梁/次梁/边梁/柱/板必需构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A02",
+            "name": "A 梁顶与板顶齐平、板底高于梁底（梁板高度关系）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A03",
+            "name": "A 传力关系完整：板→梁、次梁→主梁、主梁/边梁→柱",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A04",
+            "name": "A 梁柱几何对位：柱位于主梁/边梁下方且柱顶接触梁底",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A05",
+            "name": "A 楼板洞口位于板内、避让梁柱且面积占比合理",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A06",
+            "name": "A 板厚/柱网/梁截面来自唯一参数源",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B01",
+            "name": "B 全部对比板与角柱构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B02",
+            "name": "B 每块板的每条支承边均有对应方向边梁且建立支承关系",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B03",
+            "name": "B 板厚、长宽尺寸与参数变体一致且梁顶与板顶齐平",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B04",
+            "name": "B 板型判别器联合支承条件/连续性/长短跨比判定正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C01",
+            "name": "C 三个肋梁区（单向肋/井字/密肋）构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C02",
+            "name": "C 肋间距/肋高/肋宽与参数变体一致且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C03",
+            "name": "C 肋梁与面板几何关系：肋顶贴面板底、肋在边界内、面板厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C04",
+            "name": "C 肋梁—面板—边界梁—角柱支承与连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D01",
+            "name": "D 三个无梁区（Flat Plate/柱帽/局部加厚板）齐全且全场景无梁构件",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "D02",
+            "name": "D 柱板直接连接与柱帽/柱托板传力关系完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "D03",
+            "name": "D 柱帽/局部加厚板几何关系与参数正确（仅构造概念，非冲切验算）",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "E01",
+            "name": "E 钢梁/钢柱/压型钢板/肋/混凝土叠合层/栓钉齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E02",
+            "name": "E 钢柱—钢梁—压型钢板支承关系与标高正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E03",
+            "name": "E 压型钢板肋方向/分布/叠合层层次与厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E04",
+            "name": "E 栓钉锚固关系：焊于钢梁顶、伸入叠合层、连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F01",
+            "name": "F 空心板/叠合板/支承梁/板缝/叠合层/密封件齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F02",
+            "name": "F 空心板两端支承、支承长度与支承梁标高/关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F03",
+            "name": "F 空心板孔洞（void）数量、位置、覆盖层与边界正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F04",
+            "name": "F 空心板板缝与叠合板板缝几何宽度正确、相邻关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F05",
+            "name": "F 叠合板预制底板支承、叠合层标高/覆盖及装配关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F06",
+            "name": "F 叠合板区支承梁由柱支承且几何对位",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          }
+        ]
+      }
+    },
+    "E": {
+      "name": "压型钢板组合楼盖",
+      "hash": "4c82f18c",
+      "hash_full": "4c82f18c",
+      "components": 59,
+      "relations": 84,
+      "openings": 0,
+      "zones": 0,
+      "by_type": {
+        "steel_column": 4,
+        "steel_beam": 5,
+        "steel_deck": 1,
+        "deck_rib": 30,
+        "concrete_topping": 1,
+        "shear_stud": 18
+      },
+      "by_category": {
+        "structural": 59
+      },
+      "relations_by_kind": {
+        "support": 33,
+        "assembly": 31,
+        "embedded_in": 18,
+        "adjacent": 2
+      },
+      "checks": {
+        "ok": true,
+        "applicable": 10,
+        "passed": 10,
+        "failed": 0,
+        "not_applicable": 23,
+        "results": [
+          {
+            "id": "OV01",
+            "name": "数据层 schema/单位/等级/坐标系正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV02",
+            "name": "构件 ID 唯一且关系引用均存在",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV03",
+            "name": "所有构件 bbox 与尺寸有效（非退化、单位量级合理）",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV04",
+            "name": "真实性/教学假设标签完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV05",
+            "name": "结构/非结构构件分类正确，非结构不得充当支承构件",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV06",
+            "name": "参数化模型含确定性哈希且无越级等级",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A01",
+            "name": "A 主梁/次梁/边梁/柱/板必需构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A02",
+            "name": "A 梁顶与板顶齐平、板底高于梁底（梁板高度关系）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A03",
+            "name": "A 传力关系完整：板→梁、次梁→主梁、主梁/边梁→柱",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A04",
+            "name": "A 梁柱几何对位：柱位于主梁/边梁下方且柱顶接触梁底",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A05",
+            "name": "A 楼板洞口位于板内、避让梁柱且面积占比合理",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A06",
+            "name": "A 板厚/柱网/梁截面来自唯一参数源",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B01",
+            "name": "B 全部对比板与角柱构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B02",
+            "name": "B 每块板的每条支承边均有对应方向边梁且建立支承关系",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B03",
+            "name": "B 板厚、长宽尺寸与参数变体一致且梁顶与板顶齐平",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B04",
+            "name": "B 板型判别器联合支承条件/连续性/长短跨比判定正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C01",
+            "name": "C 三个肋梁区（单向肋/井字/密肋）构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C02",
+            "name": "C 肋间距/肋高/肋宽与参数变体一致且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C03",
+            "name": "C 肋梁与面板几何关系：肋顶贴面板底、肋在边界内、面板厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C04",
+            "name": "C 肋梁—面板—边界梁—角柱支承与连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D01",
+            "name": "D 三个无梁区（Flat Plate/柱帽/局部加厚板）齐全且全场景无梁构件",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D02",
+            "name": "D 柱板直接连接与柱帽/柱托板传力关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D03",
+            "name": "D 柱帽/局部加厚板几何关系与参数正确（仅构造概念，非冲切验算）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E01",
+            "name": "E 钢梁/钢柱/压型钢板/肋/混凝土叠合层/栓钉齐全且数量正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "E02",
+            "name": "E 钢柱—钢梁—压型钢板支承关系与标高正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "E03",
+            "name": "E 压型钢板肋方向/分布/叠合层层次与厚度正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "E04",
+            "name": "E 栓钉锚固关系：焊于钢梁顶、伸入叠合层、连接关系完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "F01",
+            "name": "F 空心板/叠合板/支承梁/板缝/叠合层/密封件齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F02",
+            "name": "F 空心板两端支承、支承长度与支承梁标高/关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F03",
+            "name": "F 空心板孔洞（void）数量、位置、覆盖层与边界正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F04",
+            "name": "F 空心板板缝与叠合板板缝几何宽度正确、相邻关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F05",
+            "name": "F 叠合板预制底板支承、叠合层标高/覆盖及装配关系正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F06",
+            "name": "F 叠合板区支承梁由柱支承且几何对位",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          }
+        ]
+      }
+    },
+    "F": {
+      "name": "预制楼盖（空心板/叠合板）",
+      "hash": "89a9d31a",
+      "hash_full": "89a9d31a",
+      "components": 27,
+      "relations": 52,
+      "openings": 16,
+      "zones": 2,
+      "by_type": {
+        "support_beam": 4,
+        "column": 8,
+        "precast_hollow_slab": 4,
+        "joint_sealant": 3,
+        "precast_composite_panel": 4,
+        "joint_fill": 3,
+        "topping_layer": 1
+      },
+      "by_category": {
+        "structural": 24,
+        "non_structural": 3
+      },
+      "relations_by_kind": {
+        "support": 24,
+        "adjacent": 21,
+        "assembly": 7
+      },
+      "checks": {
+        "ok": true,
+        "applicable": 12,
+        "passed": 12,
+        "failed": 0,
+        "not_applicable": 21,
+        "results": [
+          {
+            "id": "OV01",
+            "name": "数据层 schema/单位/等级/坐标系正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV02",
+            "name": "构件 ID 唯一且关系引用均存在",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV03",
+            "name": "所有构件 bbox 与尺寸有效（非退化、单位量级合理）",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV04",
+            "name": "真实性/教学假设标签完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV05",
+            "name": "结构/非结构构件分类正确，非结构不得充当支承构件",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "OV06",
+            "name": "参数化模型含确定性哈希且无越级等级",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "A01",
+            "name": "A 主梁/次梁/边梁/柱/板必需构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A02",
+            "name": "A 梁顶与板顶齐平、板底高于梁底（梁板高度关系）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A03",
+            "name": "A 传力关系完整：板→梁、次梁→主梁、主梁/边梁→柱",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A04",
+            "name": "A 梁柱几何对位：柱位于主梁/边梁下方且柱顶接触梁底",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A05",
+            "name": "A 楼板洞口位于板内、避让梁柱且面积占比合理",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "A06",
+            "name": "A 板厚/柱网/梁截面来自唯一参数源",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B01",
+            "name": "B 全部对比板与角柱构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B02",
+            "name": "B 每块板的每条支承边均有对应方向边梁且建立支承关系",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B03",
+            "name": "B 板厚、长宽尺寸与参数变体一致且梁顶与板顶齐平",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "B04",
+            "name": "B 板型判别器联合支承条件/连续性/长短跨比判定正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C01",
+            "name": "C 三个肋梁区（单向肋/井字/密肋）构件齐全",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C02",
+            "name": "C 肋间距/肋高/肋宽与参数变体一致且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C03",
+            "name": "C 肋梁与面板几何关系：肋顶贴面板底、肋在边界内、面板厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "C04",
+            "name": "C 肋梁—面板—边界梁—角柱支承与连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D01",
+            "name": "D 三个无梁区（Flat Plate/柱帽/局部加厚板）齐全且全场景无梁构件",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D02",
+            "name": "D 柱板直接连接与柱帽/柱托板传力关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "D03",
+            "name": "D 柱帽/局部加厚板几何关系与参数正确（仅构造概念，非冲切验算）",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E01",
+            "name": "E 钢梁/钢柱/压型钢板/肋/混凝土叠合层/栓钉齐全且数量正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E02",
+            "name": "E 钢柱—钢梁—压型钢板支承关系与标高正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E03",
+            "name": "E 压型钢板肋方向/分布/叠合层层次与厚度正确",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "E04",
+            "name": "E 栓钉锚固关系：焊于钢梁顶、伸入叠合层、连接关系完整",
+            "status": "NOT_APPLICABLE",
+            "ok": null,
+            "error": ""
+          },
+          {
+            "id": "F01",
+            "name": "F 空心板/叠合板/支承梁/板缝/叠合层/密封件齐全且数量正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "F02",
+            "name": "F 空心板两端支承、支承长度与支承梁标高/关系正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "F03",
+            "name": "F 空心板孔洞（void）数量、位置、覆盖层与边界正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "F04",
+            "name": "F 空心板板缝与叠合板板缝几何宽度正确、相邻关系完整",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "F05",
+            "name": "F 叠合板预制底板支承、叠合层标高/覆盖及装配关系正确",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          },
+          {
+            "id": "F06",
+            "name": "F 叠合板区支承梁由柱支承且几何对位",
+            "status": "PASS",
+            "ok": true,
+            "error": ""
+          }
+        ]
+      }
+    }
+  },
+  "totals": {
+    "scenes": 6,
+    "checks": 198,
+    "passed": 63,
+    "failed": 0,
+    "not_applicable": 135,
+    "applicable": 63
+  }
+}

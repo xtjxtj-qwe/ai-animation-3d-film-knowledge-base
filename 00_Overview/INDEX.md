@@ -2,10 +2,10 @@
 
 > Agent 首读入口。任务开始 → 读本文件 → 判断领域 → 读条目 → 按状态与规则类别使用 → 验证后交付。
 
-- 版本：V1.8（第二十一阶段：**ARCH-18 地下结构、防水与回填 正式通过 / 已归档**（正式审核通过 2026-12-16）；ARCH-17 已归档，ARCH-19 仍未开始；建筑基础体系 19 门已完成并归档 18 门、未完成 1 门；2026-12-16）
+- 版本：V1.9（第二十二阶段：**ARCH-19 楼盖体系与楼板类型 开发完成 / 待独立审核**（尚未正式归档）；ARCH-01～18 已正式通过 / 已归档，其中 ARCH-18 归档于 2026-12-16；建筑基础体系 19 门中已归档 18 门、开发完成/待独立审核 1 门（ARCH-19）、独立未开始 0 门；2026-12-16）
 - 最后更新：2026-12-16
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
-- 当前索引维护分支：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 正式通过 / 已归档**（正式审核通过 2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；FIX-01 `64e9277d478a1a0cd9969d5d9283e571d2a59802`、FIX-02 `5312c5660e99a9365a25e7458a92286ac9a7736a`、FIX-02-CLOSEOUT `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`，SHA 回填提交为分支最终 HEAD），实验目录 `experiments/ArchitectureFoundation06/`，基线 `9ccf9913a5dfb7392163021ae8d7b98aa0426702`；八课 ARCH-18-01～08 + 术语表 + 5 类知识文档；ARCH-18-FIX-02 后十场景 58 项三分类检查 PASS 432/432、FAIL 0、NOT_APPLICABLE 158（负向 20/20、进度 7/7、Node 67/67、哈希 8/8、浏览器 33/33、Blender 87/87、逐帧图版 360/360 且 `camera_motion_used=false`）；`stateAtProgress` 阶段内真实构件进度 + 坑内/坑外土体分段 + 顶板防水与保护层 + WP_B 四面完整找平层 + 穿墙管大面防水与四个管根收头 + `waterstops`/`wp_continuous` 拆分；**节点特写字幕按阶段语义校正**（墙底/后浇带/穿墙管道区分“已完成结构/已安装构件”与“S07 后续防水处理”，后浇带明示不模拟浇筑工艺；章节 CH-F 330–360 为防水节点特写，新审计 AUD-16 + 渲染清单 `node_subtitle_evidence`）；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部 OPEN（GAP-130～148 未关闭、未重编号）；建筑基础体系 19 门中已完成并归档 18 门（ARCH-01～18），未完成 1 门（ARCH-19 仍为独立未开始必修课程，未合并、未删减），详见 §42）。此前归档分支保留：`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（正式审核通过 2026-12-16），实验目录 `experiments/ArchitectureFoundation05/`，基线 `6ad12469b32d41e232a84ddeedd12927d3ed9de4`；八课 ARCH-17-01～08 + 术语表 + 3 篇知识文档；五场景 A/B/C/D/TYPES 分别为 420/63/261/144/208 构件，几何 hash `05b7b95d`/`4dbe12d9`/`8b5ced93`/`e12c072a`/`a9725a3d`；模型检查 5×50=250/250、Node 56/56、负向 38/38、哈希 9/9、浏览器 29/29、Blender 28/28、视频 6/6、最终审计 27/27；12 s 教学短片 `renders/ARCH17_foundation_lesson.mp4` sha256 `b61a2b902c4885a448c77eda7bcb6b17fa94a63eb838be709e821af494a253cf`；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～129 OPEN；ARCH-18、ARCH-19 仍未开始；归档提交 `338f17dd13b4f0961af6dbbb456f540a4c0b32df`，SHA 回填提交为分支最终 HEAD（`git rev-parse HEAD`），详见 §41）。此前归档分支保留：`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，审核通过 2026-12-16，技术基线 `62d2b94350a7bf7e12034cc09b28c50d7d0bb857`；学习范围 ARCH-13 场地与建筑群、ARCH-14 施工过程、ARCH-15 街区尺度、ARCH-16 程序化与镜头；模型 506 构件 / 320 关系 / 几何 hash `e92ecf33` / full hash `915f7ac2`（stage19-full-v2），结构检查 37/37、Node 37/37、FIX 专项 22/22、hash 专项 5/5、浏览器 23/23，真实性等级仍为 **STRUCTURE_VALIDATED**，未提升；GAP-114～122 全部 OPEN，见 §40）；`learning/architecture-foundation-03`（**Stage 18 已正式通过 / 已归档**；ARCH-10~12；1731/2092/`3ddaa824`；检查 26/26、Node 50/50、浏览器 20/20；统一 ARCH 编号口径，ARCH-17/18/19 仍为必修，见 §39 与 §39.8）；第十七阶段 `learning/architecture-foundation-02`（ARCH-05～09）经三轮修正后**已完成并审核通过**，归档提交 `4360717`（1348/1952/`7621a315`），作为 Stage 18 基线；第十六阶段 `learning/architecture-foundation-01`（A01–A04）已归档 `412e078`；第十五阶段及更早机械分支已推送；知识库基础分支仍为 `knowledge-base-v1.1`（不修改 main）
+- 当前索引维护分支：`learning/architecture-foundation-07`（**ARCH-19 楼盖体系与楼板类型 开发完成 / 待独立审核**，实验目录 `experiments/ArchitectureFoundation07/`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`；八课 ARCH-19-01～08 + 术语表 + 8 份知识文档；六场景 A～F 参数化模型，standard 63/63 + wide 63/63 模型检查、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 230 对象、浏览器 29/29、视频 10/10、文档一致性 8/8；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN，本阶段新增 GAP-149～156 全部 OPEN；**尚未正式归档**，详见 §43）。此前归档分支保留：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 正式通过 / 已归档**（正式审核通过 2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`，SHA 回填提交为分支最终 HEAD），实验目录 `experiments/ArchitectureFoundation06/`，详见 §42）；`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（2026-12-16），详见 §41）；`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，详见 §40）；`learning/architecture-foundation-03`（**Stage 18 正式通过 / 已归档**，详见 §39）；`learning/architecture-foundation-02`（ARCH-05～09 已完成并审核通过，归档提交 `4360717`）；`learning/architecture-foundation-01`（A01–A04 已归档 `412e078`）；知识库基础分支 `knowledge-base-v1.1`（不修改 main）
 
 ## 0. 必读入口
 
@@ -2566,3 +2566,40 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 ### 42.5 提交与调用
 - 分支 `learning/architecture-foundation-06`，实验目录 `experiments/ArchitectureFoundation06/`，基线与提交链见 `STAGE18_REPORT.md` §11、§14、§16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`、FIX-01 `64e9277d478a1a0cd9969d5d9283e571d2a59802`、FIX-02 `5312c5660e99a9365a25e7458a92286ac9a7736a`、FIX-02-CLOSEOUT `ea393ed10b0dbe970797fbdfd03808f5c65f7442`、归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`；SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准。
 - 复现入口：`experiments/ArchitectureFoundation06/README.md` §2；调用规则：改参数只改 `config/basement.js` 并重跑全部检查与重渲；新增检查须同步加入可失败负向用例；视觉简化必须保留真实性标记并登记 GAP；节点特写字幕改动须同步更新 `plate_report.json` 的 `node_subtitle_semantics` 并通过 AUD-16。
+
+---
+
+## 43. 第二十二阶段 · 楼盖体系与楼板类型（ARCH-19）
+
+> 分支 `learning/architecture-foundation-07`；基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`（ARCH-18 正式归档后 HEAD）；实验目录 `experiments/ArchitectureFoundation07/`。当前状态：**开发完成 / 待独立审核**（正式归档由独立审核确认后执行，本阶段不提前写成已归档）。真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN；新增 GAP-149～156 全部 OPEN。建筑基础体系 19 门中已归档 18 门（ARCH-01～18），ARCH-19 为开发完成 / 待独立审核 1 门（尚未计入正式归档）。统一接口见该目录 `CONVENTIONS.md`。
+
+### 43.1 课程与正式知识条目
+- **八课文档**（`experiments/ArchitectureFoundation07/lessons/`）：`ARCH-19-01` 楼盖体系概论与基本组成；`02` 单向板与双向板；`03` 梁板式楼盖与主次梁体系；`04` 肋梁楼盖与井字梁楼盖（含密肋）；`05` 无梁楼盖；`06` 压型钢板组合楼板；`07` 预制楼板及其他楼板形式；`08` 楼盖体系综合建模与验证；`GLOSSARY.md` 术语表。
+- **八份知识文档**（`knowledge/`，每份含 11 节：学习目标/基本原理/真实构件组成/典型构造/三维建模方法/参数和量级/常见错误/已验证内容/教学假设/未验证内容/参考资料与来源链接）：`01_floor_system_classification.md`、`02_one_way_two_way_plate.md`、`03_beam_slab_support_load_path.md`、`04_rib_waffle_flat_slab.md`、`05_composite_steel_deck.md`、`06_precast_floor.md`、`07_openings_boundary_continuity.md`、`08_modeling_errors_and_checks.md`。
+- **入口与报告**：`README.md`、`STAGE22_REPORT.md`、`CONVENTIONS.md`、`tests/README.md`、`logs/final_run_ARCH19.log` / `logs/final_audit.log`。
+
+### 43.2 模型、六场景与表达
+- **唯一参数源**：`config/floor_system.js`（schema `arch19-floor-v1`；standard/wide 两套教学参数；10 行跨度—板厚/梁高量级表；判别阈值 3.0 仅教学辅助；数据层 mm、Z 向上右手系，场景层统一换算 m）。
+- **六类独立综合场景**（`src/core/model19.js`，每类独立参数/构件清单/关系清单/洞口/检查/哈希）：
+  - A 普通梁板式：14 构件 / 24 关系 / 2 洞口 / hash `11d1a128`（wide `23e1b98c`）。
+  - B 单向板与双向板对比：5 块对照板，40 / 55 / 0 / hash `f1df52a1`（wide `0e33878b`）。
+  - C 肋梁与井字梁/密肋：三子体系，53 / 147 / 0 / hash `6b720092`（wide `f7fb19ea`）。
+  - D 无梁楼盖：Flat Plate / 柱帽 / 局部加厚板，37 / 34 / 0 / hash `0a87efaf`（wide `779a3b3c`）。
+  - E 钢结构组合楼盖：59 / 84 / 0 / hash `4c82f18c`（wide 67 / 95 / 0 / hash `a4d464ed`）。
+  - F 预制楼盖：27 / 52 / 16 void / hash `89a9d31a`（wide `f1e0c29d`）。
+- **图纸/资产/动画**：`drawings/` 9 张 SVG；`assets/model_dump.json`、`assets/ARCH19_floor_library.blend`（6 场景 230 对象）；`renders/ARCH19_floor_system_lesson.mp4` 12.0s / 360 帧 / 30fps / 1280×720 / H.264，A/C/E 固定正交相机真实构件装配；`renders/views/` 7 张截图、`renders/keyframes/` 13 张关键帧、`renders/video_frames/` 18 张采样帧；`src/scenes/index.html` 六场景独立查看 + `compare.html` 统一对比视图 + React+TS 控制面板。
+
+### 43.3 验证结果（以 `validation/*.json` 为权威源）
+- 模型/结构关系检查：standard 63/63 PASS、wide 63/63 PASS（合计 126/126；NOT_APPLICABLE 135 单列不计入 PASS；缺失必需构件 FAIL）；负向 20/20；Node 22/22；哈希 18/18；参数变体 126/126；进度状态 7/7。
+- Blender：6 场景 230 对象，拓扑/尺寸/非流形检查通过。浏览器 QA：29/29（双变体、5 视角、面板切换、进度、统一对比视图、零页面错误），截图 7 张。视频：10/10（无 ≥0.5s freezedetect；A/C/E 各 119/119 帧对对象几何变化；SHA256 与渲染清单一致）。
+- 文档一致性 8/8 PASS；渲染清单 `allOk=true`；最终审计结果见 `validation/final_audit.json` 与 `logs/final_run_ARCH19.log` / `logs/final_audit.log`。8/8 等文档检查属于文档一致性层，不与模型/结构检查混为一谈。
+
+### 43.4 真实性等级、GAP 与保护
+- **真实性等级：STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED）；未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED；未做承载力/配筋/冲切/抗震/防火/耐久/施工阶段验算或规范符合性结论。
+- **GAP**：历史 GAP-123～148 全部保持 OPEN；新增 **GAP-149～156** 全部 OPEN（参数教学假设；未做结构计算；判别器/边界教学简化；洞口样本有限；组合楼板几何示意；预制吊装接缝未验证；无梁柱帽冲切未验算；像素级运动学/BIM/性能未评估）；GAP-114 保持 OPEN。
+- **保护**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；ARCH-01～18 历史实验目录与归档提交未修改（含 ARCH-18 正式归档成果，未重渲 ARCH-18）；跨领域统一验收标准未修改；未启动建筑以外领域，未创建额外分支或项目目录；用户未跟踪 `.miora` 文件未提交。
+
+### 43.5 提交与后续
+- 分支 `learning/architecture-foundation-07`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`；提交 SHA/最终 HEAD 以 GitHub 分支记录与最终交付回填为准（不预写自引用 SHA）。
+- ARCH-19 当前为**开发完成 / 待独立审核**；等待独立审核确认后再执行正式归档。
+
