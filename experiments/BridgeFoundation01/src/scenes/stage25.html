@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>Stage 25 · 桥梁基础第三阶段（BRDG-09～14）统一 Three.js 场景</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b1220; color: #dbe7f3; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; overflow: hidden; }
+  #app { position: relative; width: 100vw; height: 100vh; }
+  #scene-canvas { display: block; width: 100%; height: 100%; }
+  #panel { position: absolute; top: 14px; left: 14px; width: 336px; max-height: calc(100vh - 28px); overflow-y: auto; background: rgba(10, 18, 32, 0.86); border: 1px solid #2b4664; border-radius: 10px; padding: 12px 14px; box-sizing: border-box; font-size: 12px; line-height: 1.55; backdrop-filter: blur(6px); }
+  #panel h1 { font-size: 14px; margin: 0 0 6px; color: #8fd3ff; font-weight: 600; }
+  #panel .sub { color: #8fa9c4; margin-bottom: 8px; }
+  .row { display: flex; gap: 6px; align-items: center; margin: 6px 0; flex-wrap: wrap; }
+  .row label { color: #a9c0d8; min-width: 58px; }
+  select, button { background: #14243a; color: #e6f0fa; border: 1px solid #365a80; border-radius: 5px; padding: 4px 6px; font-size: 12px; }
+  button { cursor: pointer; }
+  button:hover { background: #1d3552; }
+  button.active { background: #1f5c8f; border-color: #6bb9ff; }
+  input[type=range] { flex: 1; }
+  .sect { margin-top: 8px; border-top: 1px solid #22384f; padding-top: 6px; }
+  .sect-title { color: #8fa9c4; margin-bottom: 3px; }
+  .layer-item { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 1px 0; }
+  .layer-item span.swatch { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; }
+  #info { margin-top: 8px; border-top: 1px solid #22384f; padding-top: 6px; color: #b8cde0; white-space: pre-wrap; word-break: break-all; }
+  #disclaimer { margin-top: 8px; color: #e7c46a; font-size: 11px; border-top: 1px solid #22384f; padding-top: 6px; }
+  #loading { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #9fc7ea; font-size: 16px; background: #0b1220; z-index: 5; }
+  .hidden { display: none !important; }
+</style>
+</head>
+<body>
+<div id="app">
+  <canvas id="scene-canvas"></canvas>
+  <div id="panel">
+    <h1>Stage 25 · 桥梁基础第三阶段</h1>
+    <div class="sub">BRDG-09 桥面系 · BRDG-10 空间装配 · BRDG-11 施工阶段 · BRDG-12 环境组合 · BRDG-13 展示动画 · BRDG-14 综合验证</div>
+    <div class="row"><label for="stage25-scene-select">场景</label><select id="stage25-scene-select"></select></div>
+    <div class="row"><label for="stage25-variant-select">变体</label><select id="stage25-variant-select"></select></div>
+    <div class="row"><label>视图</label>
+      <button data-view="overview" class="active">轴测</button>
+      <button data-view="top">平面</button>
+      <button data-view="front">立面</button>
+      <button data-view="side">侧视</button>
+    </div>
+    <div class="sect">
+      <div class="sect-title">拆解（分层显隐 / 拆解偏移）</div>
+      <div class="row"><label>拆解</label><input id="stage25-explode" type="range" min="0" max="1" step="0.01" value="0"><span id="explode-val">0.00</span></div>
+      <div class="row"><button id="stage25-restore">恢复全部可见性</button><button id="stage25-reset">重置参数</button></div>
+    </div>
+    <div class="sect" id="assembly-sect">
+      <div class="sect-title">装配 / 拆解演示（BRDG-10）</div>
+      <div class="row"><label>方向</label>
+        <button data-direction="assemble" class="active">装配</button>
+        <button data-direction="disassemble">拆解</button>
+      </div>
+      <div class="row"><label>进度</label><input id="stage25-assembly-progress" type="range" min="0" max="1" step="0.01" value="1"><span id="assembly-val">1.00</span></div>
+      <div class="row"><button id="stage25-assembly-play">播放装配</button><button id="stage25-assembly-reset">完全分离</button></div>
+    </div>
+    <div class="sect" id="timeline-sect">
+      <div class="sect-title">施工阶段 / 动画时间轴（BRDG-11 / BRDG-13）</div>
+      <div class="row" id="timeline-source-row"><label>时间轴</label><select id="stage25-timeline-source">
+        <option value="construction">施工序列</option>
+        <option value="animation">动画时间轴</option>
+      </select></div>
+      <div class="row"><label>时间</label><input id="stage25-time" type="range" min="0" max="1" step="0.01" value="0"><span id="time-val">0.00 s</span></div>
+      <div class="row">
+        <button id="stage25-play">播放</button>
+        <button id="stage25-pause">暂停</button>
+        <button id="stage25-resume">继续</button>
+        <button id="stage25-replay">回放</button>
+      </div>
+      <div class="row"><label>控制</label>
+        <label style="min-width:0"><input type="checkbox" id="stage25-camera-motion" checked> 镜头运动</label>
+        <label style="min-width:0"><input type="checkbox" id="stage25-object-motion" checked> 物体运动</label>
+      </div>
+    </div>
+    <div class="sect" id="layers"></div>
+    <div id="info">初始化中…</div>
+    <div id="disclaimer">真实性等级：STRUCTURE_VALIDATED；程序化施工/动画运动学上限 KINEMATICS_VALIDATED（仅时间顺序、位姿、约束、轨迹验证）。程序化施工演示不等于真实施工仿真；所有尺寸为教学假设；未做承载力、稳定、索力、施工安全或规范验算。</div>
+  </div>
+  <div id="loading">加载 Stage 25 Three.js 场景…</div>
+</div>
+<script src="../../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+<script src="../../../ArchitectureFoundation01/src/core/units.js"></script>
+<script src="../../config/bridge_params.js"></script>
+<script src="../core/classifier.js"></script>
+<script src="../../config/stage25_params.js"></script>
+<script src="../core/stage25/component_library25.js"></script>
+<script src="../core/stage25/generic/assembly_system.js"></script>
+<script src="../core/stage25/generic/construction_sequence.js"></script>
+<script src="../core/stage25/generic/road_generator.js"></script>
+<script src="../core/stage25/generic/water_river.js"></script>
+<script src="../core/stage25/generic/terrain.js"></script>
+<script src="../core/stage25/generic/kinematics.js"></script>
+<script src="../core/stage25/generic/scene_composer.js"></script>
+<script src="../core/stage25/bridge_deck.js"></script>
+<script src="../core/stage25/bridge_assembly.js"></script>
+<script src="../core/stage25/bridge_construction.js"></script>
+<script src="../core/stage25/bridge_environment.js"></script>
+<script src="../core/stage25/bridge_showcase.js"></script>
+<script src="../core/stage25/bridge_comprehensive.js"></script>
+<script src="../core/stage25/model25.js"></script>
+<script src="./stage25_scene.js"></script>
+</body>
+</html>
