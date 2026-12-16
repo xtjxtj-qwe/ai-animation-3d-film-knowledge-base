@@ -35,7 +35,7 @@
     const size = c.size.slice(), center = c.center.slice(), rotation = (c.rotation_rad || [0, 0, 0]).slice();
     if (!(p > 0)) return { visible: false, progress: 0, center, size, rotation };
     if (p >= 1) return { visible: true, progress: 1, center, size, rotation };
-    if (c.geometry_kind === 'arch_segment') {
+    if (c.geometry_kind === 'arch_segment' || c.geometry_kind === 'ramp_slab') {
       const ry = rotation[1] || 0;
       const axis = [Math.cos(ry), 0, -Math.sin(ry)];
       const start = [center[0] - axis[0] * size[0] / 2, center[1], center[2] - axis[2] * size[0] / 2];

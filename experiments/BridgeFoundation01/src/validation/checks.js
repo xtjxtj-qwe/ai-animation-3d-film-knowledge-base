@@ -48,7 +48,7 @@
         if (!c.bbox || !c.size) return true;
         if (c.bbox.min.some((v, i) => !Number.isFinite(v) || !Number.isFinite(c.bbox.max[i]) || !(v < c.bbox.max[i]))) return true;
         if (c.size.some(s => !(s > 0) || s > 80000)) return true;
-        if (c.geometry_kind === 'arch_segment') {
+        if (c.geometry_kind === 'arch_segment' || c.geometry_kind === 'ramp_slab') {
           if (!Array.isArray(c.rotation_rad) || c.rotation_rad.length !== 3 || !c.rotation_rad.every(Number.isFinite)) return true;
         } else if (c.size.some((s, i) => !close(s, c.bbox.max[i] - c.bbox.min[i]))) return true;
         return c.center.some((v, i) => !close(v, (c.bbox.min[i] + c.bbox.max[i]) / 2, 1.0));
@@ -106,14 +106,34 @@
       if (!(l.deck_level_mm > l.deck_soffit_level_mm && l.deck_soffit_level_mm > l.riverbed_level_mm)) return '标高顺序错误';
       return '';
     });
-    add('LAYOUT04', '两端桥头引道存在、顶层标高与桥面连续并连接桥台', m => {
+    add('LAYOUT04', '两端桥头引道存在、连接端与桥面连续、坡面几何与配置一致并连接桥台', m => {
       const l = m.params.layout;
       const roads = byType('approach_road');
       if (roads.length !== 2) return '引道数量应为 2';
       for (const a of l.approach_roads) {
         const r = byId.get(a.id);
         if (!r) return '缺少引道 ' + a.id;
-        if (!close(r.bbox.max[2], l.deck_level_mm)) return a.id + ' 顶标高与桥面不连续';
+        const near = a.connection_top_level_mm !== undefined ? a.connection_top_level_mm : a.top_level_mm;
+        if (!close(near, l.deck_level_mm)) return a.id + ' 连接端与桥面标高不连续';
+        if (a.far_top_level_mm !== undefined && Math.abs(a.far_top_level_mm - near) > 1e-9) {
+          if (r.geometry_kind !== 'ramp_slab') return a.id + ' 非零坡度未生成坡面几何';
+          if (!r.rotation_rad || !(Math.abs(r.rotation_rad[1]) > 1e-9)) return a.id + ' 坡面缺少旋转角';
+          const expectDz = a.side === 'left' ? (near - a.far_top_level_mm) : (a.far_top_level_mm - near);
+          const expectRy = -Math.atan2(expectDz, a.x_max - a.x_min);
+          if (!close(r.rotation_rad[1], expectRy, 1e-6)) return a.id + ' 坡面旋转方向与配置坡度方向不一致';
+          if (Array.isArray(r.attrs.top_surface_ends_mm)) {
+            const ends = r.attrs.top_surface_ends_mm;
+            if (ends.length !== 2 || !close(ends[0].z, a.top_surface_ends_mm[0].z, 0.5) || !close(ends[1].z, a.top_surface_ends_mm[1].z, 0.5)) return a.id + ' 坡面顶面端点与总布置不一致';
+          }
+          const expectMaxZ = Math.max(near, a.far_top_level_mm);
+          if (!close(r.bbox.max[2], expectMaxZ)) return a.id + ' 坡面顶标高与配置不一致';
+          const expectSlopeLen = Math.hypot(a.x_max - a.x_min, a.far_top_level_mm - near);
+          if (!close(r.size[0], expectSlopeLen, 1.0)) return a.id + ' 坡面长度与纵坡几何不一致';
+          if (r.attrs.grade_pct !== a.grade_pct) return a.id + ' 坡面属性坡度与总布置不一致';
+        } else {
+          if (r.geometry_kind !== 'box') return a.id + ' 零坡度引道应保持平坡盒体';
+          if (!close(r.bbox.max[2], l.deck_level_mm)) return a.id + ' 顶标高与桥面不连续';
+        }
         const con = rels.filter(x => x.type === 'connect' && x.from === a.id && byId.get(x.to) && byId.get(x.to).type === 'abutment');
         if (!con.length) return a.id + ' 未与桥台衔接';
       }
@@ -536,3 +556,4 @@
   if (global.BRIDGEPARAMS) global.BRIDGEPARAMS.checks = api;
   if (isNode) module.exports = api;
 })(typeof globalThis !== 'undefined' ? globalThis : this);
+

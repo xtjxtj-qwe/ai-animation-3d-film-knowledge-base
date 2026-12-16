@@ -115,6 +115,51 @@
     out.openings.push(Object.assign({ tolerance_mm: TOL }, o));
   }
 
+  function rampBox(out, id, type, category, group, zone, center, size, ry, attrs) {
+    if (size.some(v => !(v > 0))) throw new Error('invalid ramp box ' + id);
+    const cos = Math.cos(ry), sin = Math.sin(ry);
+    let min = [Infinity, Infinity, Infinity], max = [-Infinity, -Infinity, -Infinity];
+    for (const sx of [-1, 1]) for (const sy of [-1, 1]) for (const sz of [-1, 1]) {
+      const lx = sx * size[0] / 2, ly = sy * size[1] / 2, lz = sz * size[2] / 2;
+      const wx = center[0] + lx * cos + lz * sin;
+      const wy = center[1] + ly;
+      const wz = center[2] - lx * sin + lz * cos;
+      min = [Math.min(min[0], wx), Math.min(min[1], wy), Math.min(min[2], wz)];
+      max = [Math.max(max[0], wx), Math.max(max[1], wy), Math.max(max[2], wz)];
+    }
+    const c = {
+      id, type, category, group: group || Classifier.classifyComponent(type), system: out.meta.bridge_type, zone: zone || out.sceneId,
+      geometry_kind: 'ramp_slab', bbox: { min, max }, size: size.slice(), center: center.slice(),
+      z_range: [min[2], max[2]], rotation_rad: [0, ry, 0],
+      attrs: Object.assign({ teaching_assumption: true, structural: category === 'structural' }, attrs || {})
+    };
+    out.components.push(c);
+    return c;
+  }
+
+  function addApproachRoad(out, layout, a, hb) {
+    const ends = a.top_surface_ends_mm;
+    const dz = ends && ends.length === 2 ? Number(ends[1].z) - Number(ends[0].z) : 0;
+    if (!(Math.abs(dz) > 1e-9)) {
+      return box(out, a.id, 'approach_road', 'non_structural', 'accessory', out.sceneId,
+        [a.x_min, -hb, a.top_level_mm - a.thickness_mm], [a.x_max, hb, a.top_level_mm],
+        { visual_only: true, material: 'road_pavement_teaching', grade_pct: layout.approach_grade_pct, note: '桥头引道占位；与桥面同高程' });
+    }
+    const p0 = ends[0], p1 = ends[1];
+    const dx = Number(p1.x) - Number(p0.x);
+    if (!(dx > 0)) throw new Error('invalid approach slope ends ' + a.id);
+    const L = Math.hypot(dx, dz), thick = Number(a.thickness_mm) || 300;
+    const ry = -Math.atan2(dz, dx);
+    const nUpX = -dz / L, nUpZ = dx / L;
+    const mx = (Number(p0.x) + Number(p1.x)) / 2, mz = (Number(p0.z) + Number(p1.z)) / 2;
+    const center = [mx - nUpX * thick / 2, 0, mz - nUpZ * thick / 2];
+    return rampBox(out, a.id, 'approach_road', 'non_structural', 'accessory', out.sceneId, center, [L, 2 * hb, thick], ry,
+      { visual_only: true, material: 'road_pavement_teaching', grade_pct: a.grade_pct,
+        connection_top_level_mm: a.connection_top_level_mm, far_top_level_mm: a.far_top_level_mm,
+        top_surface_ends_mm: ends, slope_length_mm: L, grade_convention: layout.approach_grade_convention,
+        note: '桥头引道占位；按配置纵坡生成坡面几何（教学几何表达，非道路纵断面设计）' });
+  }
+
   function addSite(out, p, layout, abutmentRefs) {
     const total = layout.total_bridge_length_mm, hb = layout.deck_width_mm / 2;
     const river = layout.riverbed_level_mm, surfT = p.surface_thickness_mm;
@@ -122,11 +167,7 @@
     box(out, terrainId, 'riverbed_terrain', 'non_structural', 'accessory', out.sceneId,
       [-layout.approach_length_mm, -hb - 8000, river - 1000], [total + layout.approach_length_mm, hb + 8000, river],
       { visual_only: true, terrain_placeholder: true, material: 'riverbed_teaching_placeholder', note: '简化河床/地面占位，不是地质或冲刷模型' });
-    for (const a of layout.approach_roads) {
-      box(out, a.id, 'approach_road', 'non_structural', 'accessory', out.sceneId,
-        [a.x_min, -hb, a.top_level_mm - a.thickness_mm], [a.x_max, hb, a.top_level_mm],
-        { visual_only: true, material: 'road_pavement_teaching', grade_pct: layout.approach_grade_pct, note: '桥头引道占位；与桥面同高程' });
-    }
+    for (const a of layout.approach_roads) addApproachRoad(out, layout, a, hb);
     const surfaceIds = [];
     const mkSurface = (id, type, seg) => {
       const h = seg.height;
