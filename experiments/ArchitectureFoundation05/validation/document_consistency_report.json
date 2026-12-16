@@ -1,0 +1,87 @@
+{
+  "generated_by": "tests/check_document_consistency.mjs",
+  "generated_at": "2026-12-16T03:03:45.343Z",
+  "stage": "ARCH-17",
+  "task": "ARCH-17-FIX-01",
+  "authority": "experiments/ArchitectureFoundation05/config/foundation.js",
+  "soil_layers": [
+    {
+      "key": "fill",
+      "top": 0,
+      "bottom": -800
+    },
+    {
+      "key": "bearing_clay",
+      "top": -800,
+      "bottom": -3200
+    },
+    {
+      "key": "soft_clay",
+      "top": -3200,
+      "bottom": -7000
+    },
+    {
+      "key": "bearing_sand",
+      "top": -7000,
+      "bottom": -13500
+    },
+    {
+      "key": "weathered_rock",
+      "top": -13500,
+      "bottom": -22000
+    }
+  ],
+  "ok": true,
+  "total": 8,
+  "passed": 8,
+  "results": [
+    {
+      "id": "DC01",
+      "desc": "五层土边界与 config/foundation.js 一致（参数源仍为权威值）",
+      "ok": true,
+      "detail": "config=0~-800 | -800~-3200 | -3200~-7000 | -7000~-13500 | -13500~-22000"
+    },
+    {
+      "id": "DC02",
+      "desc": "风化岩顶部为 -13500mm（配置与剖面文档一致）",
+      "ok": true,
+      "detail": "config.top=-13500；文档缺项=无"
+    },
+    {
+      "id": "DC03",
+      "desc": "现行正文无旧 -12000mm 土层边界（§17 对照行除外）",
+      "ok": true,
+      "detail": "扫描 19 份文档，正文无残留"
+    },
+    {
+      "id": "DC04",
+      "desc": "桩距 3d 均标注教学条件/适用范围，DP3 与 NEG-12 保留",
+      "ok": true,
+      "detail": "4/4 文件含适用范围说明；DP3/NEG-12 在位"
+    },
+    {
+      "id": "DC05",
+      "desc": "ARCH-18、ARCH-19 仍独立未开始，未合并/未删除",
+      "ok": true,
+      "detail": "ARCH-18=未开始/独立行；ARCH-19=未开始/独立行；汇总计数=true"
+    },
+    {
+      "id": "DC06",
+      "desc": "ARCH-01～16 历史归档文件未修改（相对基线）",
+      "ok": true,
+      "detail": "0 文件变更"
+    },
+    {
+      "id": "DC07",
+      "desc": "GAP-123～129 全部保持 OPEN",
+      "ok": true,
+      "detail": "7/7 OPEN"
+    },
+    {
+      "id": "DC08",
+      "desc": "真实性等级保持 STRUCTURE_VALIDATED，未越级",
+      "ok": true,
+      "detail": "报告/README/知识库一致"
+    }
+  ]
+}
