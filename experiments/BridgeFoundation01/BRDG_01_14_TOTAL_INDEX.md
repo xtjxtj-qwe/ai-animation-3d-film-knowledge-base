@@ -1,6 +1,6 @@
 # BRDG-01～14 桥梁基础课程总索引
 
-> 主线：BridgeFoundation01（`experiments/BridgeFoundation01/`） ｜ 三个阶段：Stage 23（BRDG-01～04，正式归档）、Stage 24（BRDG-05～08，开发完成待独立审核）、Stage 25（BRDG-09～14，开发完成待独立审核）。 ｜ 全体系真实性等级 **STRUCTURE_VALIDATED**；Stage 25 程序化运动学上限为 **KINEMATICS_VALIDATED**；不得声称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+> 主线：BridgeFoundation01（`experiments/BridgeFoundation01/`） ｜ 三个阶段：Stage 23（BRDG-01～04，正式归档）、Stage 24（BRDG-05～08，独立审核通过，尚未正式归档/待正式归档）、Stage 25（BRDG-09～14，开发完成，等待独立审核）。 ｜ 全体系真实性等级 **STRUCTURE_VALIDATED**；Stage 25 程序化运动学上限为 **KINEMATICS_VALIDATED**；不得声称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
 
 ## 1. 课程全景（BRDG-01～14）
 
@@ -10,24 +10,24 @@
 | BRDG-02 | 桥梁总体布置与孔径 | Stage 23（已归档） | `lessons/BRDG-02.md` | `knowledge/03_*`、`04_*` | 同上 | — |
 | BRDG-03 | 梁桥（简支梁/连续梁/T梁/箱梁/空心板） | Stage 23（已归档） | `lessons/BRDG-03.md` | `knowledge/05_*` | S/C/H | — |
 | BRDG-04 | 拱桥（实腹式/空腹式） | Stage 23（已归档） | `lessons/BRDG-04.md` | `knowledge/06_*` | A/P | — |
-| BRDG-05 | 斜拉桥 | Stage 24 · `learning/bridge-foundation-02`（待审核） | `lessons/BRDG-05_CABLE_STAYED_BRIDGE.md` | `knowledge/stage24/` | `model24.js` / `stage24.html`（CS、CSH） | CS 76 / CSH…（详见 STAGE24_REPORT） |
-| BRDG-06 | 悬索桥 | Stage 24（待审核） | `lessons/BRDG-06_SUSPENSION_BRIDGE.md` | `knowledge/stage24/02_suspension_modeling.md` | SB | — |
-| BRDG-07 | 下部结构、支座与基础 | Stage 24（待审核） | `lessons/BRDG-07_SUBSTRUCTURE_BEARINGS_FOUNDATIONS.md` | `knowledge/stage24/03_substructure_bearings_foundations.md` | SUB | — |
-| BRDG-08 | 桥梁构件建模（统一构件库） | Stage 24（待审核） | `lessons/BRDG-08_BRIDGE_COMPONENT_MODELING.md` | `knowledge/stage24/04_component_library_and_interfaces.md` | LIB + `component_library.js` | 40 类型 |
-| BRDG-09 | 桥面系与附属设施 | Stage 25 · `learning/bridge-foundation-03`（待审核） | `lessons/BRDG-09_桥面系与附属设施.md` | `knowledge/stage25/BRDG-09_桥面系与附属设施.md` | DECK（`stage25.html`） | 123 构件 / 85 关系 |
-| BRDG-10 | 桥梁构件连接与空间装配 | Stage 25（待审核） | `lessons/BRDG-10_桥梁构件连接与空间装配.md` | `knowledge/stage25/BRDG-10_桥梁构件连接与空间装配.md` | ASM（CMP 复用） | 147 构件 / 123 关系 / 207 装配连接 |
-| BRDG-11 | 桥梁施工阶段 | Stage 25（待审核） | `lessons/BRDG-11_桥梁施工阶段.md` | `knowledge/stage25/BRDG-11_桥梁施工阶段.md` | CONB / CONC | 62 / 58 构件，各 6 阶段 |
-| BRDG-12 | 桥梁与道路、河流、山地组合 | Stage 25（待审核） | `lessons/BRDG-12_桥梁与道路河流山地组合.md` | `knowledge/stage25/BRDG-12_桥梁与道路河流山地组合.md` | ENVP / ENVV / ENVU | 219 / 301 / 248 构件 |
-| BRDG-13 | 桥梁结构展示动画 | Stage 25（待审核） | `lessons/BRDG-13_桥梁结构展示动画.md` | `knowledge/stage25/BRDG-13_桥梁结构展示动画.md` | ANIM（`stage25_anim_showcase.mp4`） | 215 构件，26 轨道，15 s / 30 fps |
-| BRDG-14 | 桥梁域综合验证 | Stage 25（待审核） | `lessons/BRDG-14_桥梁域综合验证.md` | `knowledge/stage25/BRDG-14_桥梁域综合验证.md` | CMP | 221 构件，3 组合模块，四套系统 |
+| BRDG-05 | 斜拉桥 | Stage 24 · `learning/bridge-foundation-02`（独立审核通过，待正式归档） | `lessons/BRDG-05_CABLE_STAYED_BRIDGE.md` | `knowledge/stage24/` | `model24.js` / `stage24.html`（CS、CSH） | CS 76 / CSH…（详见 STAGE24_REPORT） |
+| BRDG-06 | 悬索桥 | Stage 24（独立审核通过，待正式归档） | `lessons/BRDG-06_SUSPENSION_BRIDGE.md` | `knowledge/stage24/02_suspension_modeling.md` | SB | — |
+| BRDG-07 | 下部结构、支座与基础 | Stage 24（独立审核通过，待正式归档） | `lessons/BRDG-07_SUBSTRUCTURE_BEARINGS_FOUNDATIONS.md` | `knowledge/stage24/03_substructure_bearings_foundations.md` | SUB | — |
+| BRDG-08 | 桥梁构件建模（统一构件库） | Stage 24（独立审核通过，待正式归档） | `lessons/BRDG-08_BRIDGE_COMPONENT_MODELING.md` | `knowledge/stage24/04_component_library_and_interfaces.md` | LIB + `component_library.js` | 40 类型 |
+| BRDG-09 | 桥面系与附属设施 | Stage 25 · `learning/bridge-foundation-03`（开发完成，等待独立审核） | `lessons/BRDG-09_桥面系与附属设施.md` | `knowledge/stage25/BRDG-09_桥面系与附属设施.md` | DECK（`stage25.html`） | 123 构件 / 85 关系 |
+| BRDG-10 | 桥梁构件连接与空间装配 | Stage 25（开发完成，等待独立审核） | `lessons/BRDG-10_桥梁构件连接与空间装配.md` | `knowledge/stage25/BRDG-10_桥梁构件连接与空间装配.md` | ASM（CMP 复用） | 147 构件 / 123 关系 / 207 装配连接 |
+| BRDG-11 | 桥梁施工阶段 | Stage 25（开发完成，等待独立审核） | `lessons/BRDG-11_桥梁施工阶段.md` | `knowledge/stage25/BRDG-11_桥梁施工阶段.md` | CONB / CONC | 62 / 58 构件，各 6 阶段 |
+| BRDG-12 | 桥梁与道路、河流、山地组合 | Stage 25（开发完成，等待独立审核） | `lessons/BRDG-12_桥梁与道路河流山地组合.md` | `knowledge/stage25/BRDG-12_桥梁与道路河流山地组合.md` | ENVP / ENVV / ENVU | 219 / 301 / 248 构件 |
+| BRDG-13 | 桥梁结构展示动画 | Stage 25（开发完成，等待独立审核） | `lessons/BRDG-13_桥梁结构展示动画.md` | `knowledge/stage25/BRDG-13_桥梁结构展示动画.md` | ANIM（`stage25_anim_showcase.mp4`） | 215 构件，26 轨道，15 s / 30 fps |
+| BRDG-14 | 桥梁域综合验证 | Stage 25（开发完成，等待独立审核） | `lessons/BRDG-14_桥梁域综合验证.md` | `knowledge/stage25/BRDG-14_桥梁域综合验证.md` | CMP | 221 构件，3 组合模块，四套系统 |
 
 ## 2. 技术主线演进
 
-| 阶段 | 核心能力 | 代表性证据 |
-|------|----------|------------|
-| Stage 23 | 桥梁分类、总体布置、梁桥/拱桥五类参数化模型、图纸/场景/教学动画 | `STAGE23_REPORT.md`、`validation/model_structure_checks.json` 等（已归档） |
-| Stage 24 | 斜拉桥/悬索桥/下部结构/构件库、统一构件接口与关系语义、统一 dump/Blender/Three.js/SVG | `STAGE24_REPORT.md`、`validation/stage24_*.json` |
-| Stage 25 | 桥面系与附属设施、空间装配体系、施工阶段数据结构与程序化演示、桥-路-河-地形环境组合、展示动画时间轴、综合验证；提炼 7 个通用模块 | `STAGE25_REPORT.md`、`validation/stage25_*.json`、`renders/stage25/*.mp4` |
+| 阶段 | 状态 | 核心能力 | 代表性证据 |
+|------|------|----------|------------|
+| Stage 23 | 已归档（正式归档 / 已通过独立审核） | 桥梁分类、总体布置、梁桥/拱桥五类参数化模型、图纸/场景/教学动画 | `STAGE23_REPORT.md`、`validation/model_structure_checks.json` 等（已归档） |
+| Stage 24 | 独立审核通过，尚未正式归档（待正式归档） | 斜拉桥/悬索桥/下部结构/构件库、统一构件接口与关系语义、统一 dump/Blender/Three.js/SVG | `STAGE24_REPORT.md`、`validation/stage24_*.json` |
+| Stage 25 | 开发完成，等待独立审核 | 桥面系与附属设施、空间装配体系、施工阶段数据结构与程序化演示、桥-路-河-地形环境组合、展示动画时间轴、综合验证；提炼 7 个通用模块 | `STAGE25_REPORT.md`、`validation/stage25_*.json`、`renders/stage25/*.mp4` |
 
 ## 3. Stage 25 新增体系
 
