@@ -55,7 +55,7 @@
 ## 5. 逐步练习
 
 1. 在 Node 中构造 `bad = JSON.parse(JSON.stringify(reg1)); bad.indices[0] = 99999`，运行 `validateMesh(bad)`，观察 `index_out_of_range`。
-2. 读取 `validation/mesh_metrics.json`，解释为什么 TIN step1 比规则网格慢（约 131–150 ms vs 2.5 ms）但面数相同。
+2. 读取 `validation/mesh_metrics.json`，解释为什么 TIN step1 比规则网格慢（200.417 ms vs 3.89 ms）但面数相同。
 3. 修改分块中 `T1_0` 一个接缝顶点 Z 值，观察 `tileSeamReport` 如何报告不连续。
 4. 观察 `drawings/TERR-03_lod_wireframes.svg`：对比 LOD0/1/2 网格密度减少但大形态仍保留。
 5. 运行浏览器 QA 并打开 `renders/views/terrain_03_tiles.png`、`terrain_03_tin_wireframe.png`、`terrain_03_lod2.png`，对照指标理解显示模式。
@@ -68,7 +68,7 @@
 - 分块时各块独立重算法线导致接缝法线跳变（本阶段用全网格解析梯度避免）；
 - 认为 LOD 只是“少画点”而忽略跨块/跨级接缝与误差度量；
 - 把单机 headless 浏览器通过当作跨 GPU/生产性能验证；
-- 陡峰解析法线不连续（karst 3/2048 三角形）未记录；
+- 陡峰解析法线不连续（karst 3/2048 三角形；最终审核收尾已核实它们是正常朝上 CCW 绕序、不是 winding 错误，而是解析顶点法线与面法线不一致）；
 - 把 `sampleStep` 与 `step` 选项混用造成静默降级（已兼容别名）。
 
 ## 7. 交付与边界

@@ -6,6 +6,7 @@
 > 阶段实现提交 SHA：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`  
 > SHA 回填提交（原阶段最终 HEAD）：`46f68a6c1bb794daf4a1222e621b33dd1091f498`  
 > 独立审核修正提交：`91865609162c0d9d2a383278de58d9806bed5aec`（fix(terrain): harden stage 26 mesh seams, tile bounds, and adapters；修正后最终 HEAD 为该提交之后的 SHA 回填提交，以交付消息与 `git rev-parse HEAD` 为准）  
+> 最终审核收尾（TASK-01～03）：见 §15（收尾提交 SHA 与最终 HEAD 在交付消息中给出；不预先猜测 SHA）  
 > 实验目录：`experiments/TerrainFoundation01/`  
 > 真实性等级上限：**GEOMETRY_VALIDATED**（教学合成高程 + 参数化教学地貌；非真实 DEM/GIS/地质/工程模型；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
@@ -17,7 +18,7 @@
 | 分支 | `learning/terrain-foundation-01`（从指定基线创建） |
 | 基线 SHA | `03b745f1b84bd53221c5451332bc27abe4ed5219` |
 | `main` | 未修改（保持原状） |
-| 提交记录 | 阶段实现提交 `9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression）；SHA 回填提交 `46f68a6c1bb794daf4a1222e621b33dd1091f498`（docs(terrain): record stage 26 implementation commit SHA）；独立审核修正提交见 §14，`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录 |
+| 提交记录 | 阶段实现提交 `9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression）；SHA 回填提交 `46f68a6c1bb794daf4a1222e621b33dd1091f498`（docs(terrain): record stage 26 implementation commit SHA）；独立审核修正提交见 §14，最终审核收尾提交见 §15，`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录 |
 | 当前状态 | 开发完成，等待独立审核 |
 
 ## 2. 三门课程完成情况
@@ -75,18 +76,18 @@
 | TERR-03 | `tests/test_terrain03.mjs` | `validation/terrain03_tests.json` | **14/14 PASS** |
 | GEN-TER 回归 | `tests/test_generic_regression.mjs` | `validation/generic_regression.json` | **12/12 PASS** |
 | Three.js 浏览器 QA | `tests/test_browser_qa.mjs` | `validation/browser_qa_report.json` | **12/12 PASS**（9 张截图，0 页面异常） |
-| 文档与索引检查 | `tests/test_documents.mjs` | `validation/document_check_report.json` | **10/10 PASS** |
-| **合计** | `tests/run_all.mjs` | `validation/stage26_test_summary.json` | **6/6 套件；76/76 检查 PASS，0 FAIL** |
+| 文档与索引检查 | `tests/test_documents.mjs` | `validation/document_check_report.json` | **11/11 PASS**（新增 DOC-11 性能数字一致性） |
+| **合计** | `tests/run_all.mjs` | `validation/stage26_test_summary.json` | **6/6 套件；77/77 检查 PASS，0 FAIL** |
 
 每项检查均记录 `id / area / target / method / expected / actual / pass / cannot_prove`；完整清单见 `reports/STAGE26_TEST_REPORT.md`。测试通过只证明教学级公式、数据结构、拓扑与单机表达链一致，不关闭真实数据/测绘/工程/性能缺口。独立审核新增负例已实际执行：TERR-03 `MESH-10`（X/Y 接缝法线篡改）、`MESH-11`（tile Z bounds 非零/负高程/夸张）、`MESH-12`（nodata 邻域与非法参数）；GEN-TER 回归 `G2-06/07/08`（适配器拒绝非法输入）。
 
 ## 6. Blender 资产检查结果
 
-- 文件：`assets/TERRAIN01_stage26_library.blend`（`validation/blender_geometry_report.json`；`.blend` SHA256 `e1521ed7e5501c67f3b32e4ff5aa65395757716b4a5fd826325bd76de11b7085`，报告 16/16 ok；独立审核修正后因 tile bounds Z 由占位 0 改为实际 minZ/maxZ，资产与 `.blend` 已重新导出/重建）
+- 文件：`assets/TERRAIN01_stage26_library.blend`（`validation/blender_geometry_report.json`；`.blend` SHA256 `9311e192301e631f9f7d986c237229d517f80a53fb4827ea7467094613f070e4`，报告 16/16 ok；独立审核修正后因 tile bounds Z 改为实际 minZ/maxZ 已重新导出/重建；最终审核收尾 TASK-01 未修改几何/拓扑或重新导出资产，仅重跑 Blender 报告加入异常绕序诊断字段后 `.blend` SHA 更新）
 - Blender 版本：4.5.10 LTS（后台 `--factory-startup`）；单位 METRIC、scale_length=1.0、METERS；X 东 / Y 北 / Z 高程（m）；场景自定义属性记录分支/基线/真实性/来源/夸张政策
 - Collection：`TERRAIN_STAGE26_LIBRARY` 下 `TERR01_Teaching_Data`（规则网格 LOD0 + LOD1 + LOD2）、`TERR02_Landforms_9`（9 地貌）、`TERR03_Tiles_2x2`（4 分块）
 - 对象：**16 个全部 ok（16/16）**；顶点 **12416**、三角形 **23168**；每个对象计数、有限坐标、多边形法线有效、零面积面 0、X/Y/Z 三轴边界与资产元数据一致（tile bounds 实际 Z：`T0_0 18.34–295.64`、`T0_1 67.54–292.36`、`T1_0 50.91–348.92`、`T1_1 114.31–378.72` m）；保存后 `open_mainfile` 重开验证 `reopen_verified=true`
-- 已知限制：`karst_peak_forest` 等陡峰处 3 个三角形解析顶点法线均值与面法线点积 ≤0（`winding_negative_total=3`），作为法线不连续限制记录，未伪装为通过；未导入 UV/材质/动画（GAP-186/188）
+- 已知限制：`karst_peak_forest` 的 3/2048 个三角形（polygon 0-based `[361, 1135, 1686]`）解析顶点法线均值与面法线点积 ≤0（`winding_negative_total=3`、dot_min `-0.1078`）；最终审核收尾 TASK-01 已核实三者 XY 有向面积均为 `+450 m²`、面法线 nz 均 >0、索引顺序符合统一朝上 CCW 绕序，**不是 winding/索引顺序错误**，属陡峰处解析顶点法线不连续限制，未翻转三角形/未改拓扑；详见 `reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md` 与 `validation/karst_normal_anomaly_report.json`；未导入 UV/材质/动画（GAP-186/188）
 
 ## 7. Three.js 运行验证结果
 
@@ -103,13 +104,13 @@
 
 ## 8. 性能测试结果（Node v22，单机，仅回归基线）
 
-来自 `validation/mesh_metrics.json`：
+来自 `validation/mesh_metrics.json` 顶层 `timings.*`（精确值；Node v22，单机，仅回归基线）：
 
-- regular step1/2/4：约 3.9 / 1.0 / 0.26 ms，1089/289/81 顶点，2048/512/128 三角形；
-- TIN step1：约 200 ms（1089v/2048t）；TIN step2：约 28.8 ms（289v/512t）；
-- LOD0/1/2 构建：约 1.75 / 0.46 / 0.19 ms；2×2 分块：约 3.0 ms（4×289v/4×512t，4 接缝 max_position_diff=0、max_normal_component_diff=0，法线容差 1e-4）；
-- 9 地貌网格构建：约 0.26–2.0 ms/类；估算 regular step1 原始数组内存约 94 KB；
-- `assets/terrain_meshes.json` 1,243,897 字节（约 1.24 MB），SHA256 `df651134697e1dadd2ccef4c986d67de86ed36e2eb0db799910675bd1f375516`，与 `validation/mesh_metrics.json` 及 `terrain03_tests.json` 记录一致；未测 GPU 上传/显存/流式加载/百万级点云性能。
+- regular step1/2/4：3.89 / 1.039 / 0.26 ms，1089/289/81 顶点，2048/512/128 三角形；
+- TIN step1：200.417 ms（1089v/2048t）；TIN step2：28.836 ms（289v/512t）；
+- LOD0/1/2：1.746 / 0.456 / 0.194 ms；2×2 分块：3.002 ms（4×289v/4×512t，4 接缝 max_position_diff=0、max_normal_component_diff=0，法线容差 1e-4）；
+- 9 地貌网格构建（`timings.landform_*_mesh_ms`）：mountain 2.008、hills 1.953、plain 1.977、plateau 1.412、basin 1.116、river_valley 0.421、canyon 0.801、karst_peak_forest 0.259、glacier_valley 0.716 ms（每类 1089v/2048t）；估算 regular step1 原始数组内存 94,272 字节（LOD1 24,640、LOD2 6,720 字节）；
+- `assets/terrain_meshes.json` 1,243,897 字节（约 1.24 MB），SHA256 `df651134697e1dadd2ccef4c986d67de86ed36e2eb0db799910675bd1f375516`，与 `validation/mesh_metrics.json` 及 `terrain03_tests.json` 记录一致；未测 GPU 上传/显存/流式加载/百万级点云性能。计时口径：同文件 `lod[].build_ms`、`tiles.build_ms`、`landforms[].build_ms` 是函数内部计时，与上表顶层 `timings.*` 口径不同，不混用。
 
 ## 9. 失败案例和 GAP
 
@@ -117,11 +118,11 @@
 
 1. 清洗 IQR `k=3` 误删 10 个峰顶高值（`outliers_removed=11`）→ 改为 `k=8` 后仅删除 1 个注入 9999 m 异常；
 2. 喀斯特特征规则初版过严（`high_fraction` 导致 0 通过）→ 调整为峰数/基面/陡坡/起伏/最大坡度组合规则后 9/9 PASS；
-3. 陡峰解析法线不连续：`karst_peak_forest` 3/2048 三角形法线点积 ≤0，如实记录限制；
+3. 陡峰解析法线不连续：`karst_peak_forest` 3/2048 三角形面法线与平均解析顶点法线点积 ≤0；最终审核收尾 TASK-01 核实三者 XY 有向面积 +450 m²、面法线 nz>0，索引顺序正常，属解析法线不匹配而非 winding 错误，保留拓扑并如实记录限制；
 4. `teaching_data.js`/`landforms.js` `require('../../../config/terrain_params.js')` 路径错误（被全局参数掩盖），已修正为 `../../config/...` 并独立 require 验证；
 5. `buildTINMesh` 仅接受 `sampleStep`，传 `step` 会静默按 1 生成，已兼容别名；
 6. 剖面→栅格边界采样混叠（阶跃边界半格中心最大 20 m 偏差），节点重建误差 0；已在 GAP-187 记录；
-7. Blender 分块元数据 Z 为占位 0 与法线点积阈值过严导致初版 5 个对象失败，已按实际语义修正检查并保留 3 个法线异常记录；独立审核后 tile bounds Z 已改为实际 minZ/maxZ 并按 X/Y/Z 三轴校验，见 §14；
+7. Blender 分块元数据 Z 为占位 0 与法线点积阈值过严导致初版 5 个对象失败，已按实际语义修正检查并保留 3 个法线异常记录；独立审核后 tile bounds Z 已改为实际 minZ/maxZ 并按 X/Y/Z 三轴校验，见 §14；最终审核收尾 TASK-01 进一步确认 3 个异常三角形不是绕序错误，而是陡峰解析顶点法线不连续，见 §15；
 8. 独立审核发现初版 `tileSeamReport` 未把法线差异纳入 `seamOk`（尽管已计算 `max_normal_component_diff`），修正后加入法线容差 1e-4 与 X/Y 负例（MESH-10）；
 9. 独立审核发现 `profileTerrainFromGridRow` 对目标行 `null` 直接乘 1000 得 0、`createGridFromProfile` 未拒绝校验失败剖面，已加固并补负例（G2-06/07/08）；
 10. 独立审核发现 `buildRegularMesh/buildTINMesh/buildTiles` 入口未完整拦截 nodata 与 Infinity/非法参数，已统一校验并在 `normalAtGrid` 显式拒绝非有限高程（MESH-12）。
@@ -159,7 +160,8 @@ GAP-182 合成数据非真实 DEM/假定垂直基准；GAP-183 投影/基准有�
 
 ## 14. 独立审核修正（Stage 26 审核修正任务，TASK-01～04）
 
-> 本轮在现有分支 `learning/terrain-foundation-01` 继续提交，未新建仓库/分支，未修改 `main`，未覆盖 Stage 23～25 已有成果；修正提交为 `91865609162c0d9d2a383278de58d9806bed5aec`，修正后最终 HEAD 为其后的 SHA 回填提交（见交付消息与 `git rev-parse HEAD`）。
+> 本轮在现有分支 `learning/terrain-foundation-01` 继续提交，未新建仓库/分支，未修改 `main`，未覆盖 Stage 23～25 已有成果；修正提交为 `91865609162c0d9d2a383278de58d9806bed5aec`，修正后最终 HEAD 为其后的 SHA 回填提交（见交付消息与 `git rev-parse HEAD`）。  
+> 注：本节表格是上一轮独立审核修正的当时记录（当时全量 76/76、`.blend` SHA `e1521ed7…`）；最终审核收尾后的当前指标见 §15。
 
 | TASK | 修正内容 | 验证证据 |
 |---|---|---|
@@ -184,3 +186,29 @@ GAP-182 合成数据非真实 DEM/假定垂直基准；GAP-183 投影/基准有�
 | GAP | GAP-182～190 全 OPEN；陡峰 3 法线异常保留 | 全部保持 OPEN；3 个陡峰法线异常三角形保留（`winding_negative_total=3`）；未提升真实性等级 |
 
 **本轮未解决问题**：真实 DEM 接入/基准/地理验证仍缺（GAP-182/183/184/189/190 全部 OPEN）；地貌仍为参数化教学形态（GAP-185 OPEN）；自适应四叉树/流式/简化误差界/跨块消除/GPU 位移与陡峰解析法线不连续仍未解决（GAP-186 OPEN，3 个异常三角形保留）；GEN-TER-01 未合并及跨模块（ROAD/WAT/CMP/ASM/KIN）回归未做（GAP-187 OPEN）；Blender 材质/UV/动画与跨 GPU/浏览器验证未做（GAP-188 OPEN）。本阶段仍为 **GEOMETRY_VALIDATED**，**开发完成，等待独立审核**，不自行宣布正式归档。
+
+## 15. 最终审核收尾核查（TASK-01～03）
+
+> 本轮在现有分支 `learning/terrain-foundation-01` 继续提交，未新建仓库/分支，未修改 `main`，未覆盖 Stage 23～25 成果，未启动 Stage 27，不自行宣布正式归档。
+
+| TASK | 核查/修正内容 | 结果与证据 |
+|---|---|---|
+| TASK-01 三个陡峰三角形法线异常调查 | 逐三角形定位索引与顶点坐标，计算 XY 有向面积、3D 面积、几何面法线、三个解析顶点法线、平均法线与点积；核对统一朝上绕序 | 3 个异常三角形为 polygon 0-based `[361,1135,1686]`（1-based `[362,1136,1687]`），顶点索引 `[185,219,218]` / `[584,618,617]` / `[869,870,903]`；XY 有向面积均为 `+450 m²`，面法线 nz `0.5861421591 / 0.158134424 / 0.5639428519` 均 >0，全部 2048 三角形 CCW 朝上（有向面积均 +450、nz 均 >0）；结论 **不是 winding 错误**，是陡峰处解析顶点法线（中心差分）与局部面法线不一致（点积 `-0.05320699 / -0.04047754 / -0.10779579`），不翻转、不改拓扑；机器证据 `validation/karst_normal_anomaly_report.json`，原始证据快照 `validation/karst_original_blender_geometry_report.json`，报告 `reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md` |
+| TASK-02 TERR-03 性能数据同步 | 以 `validation/mesh_metrics.json` 顶层 `timings.*` 为唯一来源更新 `knowledge/TERR-03_地形网格拓扑与三维表达.md` §7 | regular step1/2/4 `3.89 / 1.039 / 0.26 ms`；TIN step1/2 `200.417 / 28.836 ms`；LOD0/1/2 `1.746 / 0.456 / 0.194 ms`；2×2 tiles `3.002 ms`；9 地貌 `mountain 2.008、hills 1.953、plain 1.977、plateau 1.412、basin 1.116、river_valley 0.421、canyon 0.801、karst_peak_forest 0.259、glacier_valley 0.716 ms`；同步更新本报告 §8 与 §9 旧约数；DOC-11 自动校验机器报告与文档数字一致 |
+| TASK-03 一致性检查 | 全量测试、Blender 几何报告核对、Three.js 浏览器 QA、知识与索引检查、机器可读报告与文档数字一致性检查 | `TERR-01 18/18`、`TERR-02 10/10`、`TERR-03 14/14`、`GEN-TER 回归 12/12`、`浏览器 QA 12/12`、`文档与索引 11/11`，合计 **6/6 套件 77/77 PASS、0 FAIL**；Blender `16/16` 对象 ok、reopen 验证通过、三轴 bounds 全部匹配、`winding_negative_total=3` 保留；`.blend` SHA256 `9311e192301e631f9f7d986c237229d517f80a53fb4827ea7467094613f070e4`；`assets/terrain_meshes.json` 未改动（SHA256 `df651134…`）；因 TASK-01 未改几何/拓扑，未重新导出资产，仅重跑 Blender 报告与 Three.js QA |
+
+### 15.1 修正前后对照（最终审核收尾）
+
+| 项 | 收尾前 | 收尾后 |
+|---|---|---|
+| 异常三角形定性 | 旧报告仅标注“正反/法线不连续问题”，未区分绕序与法线不匹配 | 明确 `analytic_vertex_normal_mismatch_not_winding_order`；`is_actual_winding_error=false`、`topology_changed=false` |
+| 异常三角形证据 | 仅有数量 3、dot_min -0.1078 | 精确索引 `[361,1135,1686]`、顶点坐标/法线、XY 有向面积 `[+450,+450,+450]`、面法线 nz 均 >0、平均法线点积 |
+| 几何/拓扑/资产 | `terrain_meshes.json` SHA `df651134…` | 未改动，SHA 仍为 `df651134…`；未翻转/未改索引 |
+| TERR-03 §7 性能数字 | 旧约数（~2.5、131–150、~21、~1.3、~1.6/0.4/0.13、0.19–2.2 等） | 与 `mesh_metrics.json` 顶层 `timings.*` 18 项逐项精确一致 |
+| 自动检查 | 文档检查 10 项，全量 76 项 | 新增 DOC-11 性能数字一致性检查；文档检查 11/11，全量 77/77 |
+| Blender 报告 | 16/16 ok，`winding_negative_total=3` | 16/16 ok；新增异常 polygon 索引/有向面积/法线 nz 字段与 `winding_negative_kind`；仍保留 3 个异常记录 |
+| `.blend` SHA256 | `e1521ed7…` | `9311e192301e631f9f7d986c237229d517f80a53fb4827ea7467094613f070e4`（重新生成报告后；几何不变） |
+| GAP | GAP-182～190 全 OPEN | 全部保持 OPEN（GAP-186 补充调查结论后仍 OPEN）；历史 GAP-163/177/181 等保持 OPEN |
+| 真实性等级 | `GEOMETRY_VALIDATED` | 保持 `GEOMETRY_VALIDATED`，未提升 |
+
+**遗留限制**：3 个陡峰三角形附近的解析顶点法线不连续仍存在（不翻转以保持正确绕序）；平滑/拆分法线属后续改进，GAP-186 保持 OPEN。真实 DEM/基准/GIS、地貌成因、跨模块集成、Blender 材质/UV/动画与跨 GPU 验证等缺口全部保持 OPEN。本阶段仍为 **开发完成，等待独立审核**，不自行宣布正式归档。

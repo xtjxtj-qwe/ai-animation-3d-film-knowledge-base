@@ -1,6 +1,6 @@
 {
   "schema": "terrain-stage26-test-summary-v1",
-  "generated_at": "2026-12-16T16:50:57.518Z",
+  "generated_at": "2026-12-16T18:08:42.425Z",
   "node_version": "v22.23.2",
   "branch": "learning/terrain-foundation-01",
   "suites": [
@@ -59,8 +59,8 @@
       "script": "tests/test_documents.mjs",
       "report": "validation/document_check_report.json",
       "exit_code": 0,
-      "total": 10,
-      "passed": 10,
+      "total": 11,
+      "passed": 11,
       "failed": 0,
       "ok": true
     }
@@ -68,8 +68,8 @@
   "totals": {
     "suites": 6,
     "suites_ok": 6,
-    "checks": 76,
-    "passed": 76,
+    "checks": 77,
+    "passed": 77,
     "failed": 0
   },
   "all_ok": true,
@@ -319,7 +319,7 @@
           "id": "MESH-08",
           "pass": true,
           "target": "Blender 资产转换与几何检查报告",
-          "cannot_prove": "Blender 后台验证只证明资产可打开/网格计数与边界一致；不证明材质节点、UV 展开、动画或渲染效果"
+          "cannot_prove": "Blender 后台验证只证明资产可打开/网格计数/边界/面朝向与诊断字段一致；不证明材质节点、UV 展开、动画、渲染效果或平滑着色视觉质量"
         },
         {
           "id": "MESH-09",
@@ -557,6 +557,12 @@
           "pass": true,
           "target": "通用模块评估覆盖任务要求的 7 项能力问题与 GEN-* 盘点",
           "cannot_prove": "不能替代真实测绘/工程验证"
+        },
+        {
+          "id": "DOC-11",
+          "pass": true,
+          "target": "机器可读性能指标与文档数字一致",
+          "cannot_prove": "只证明知识文档 §7 与阶段报告 §8 的数字与当前 mesh_metrics.json 精确一致；不证明计时跨机器稳定性或生产性能"
         }
       ]
     }

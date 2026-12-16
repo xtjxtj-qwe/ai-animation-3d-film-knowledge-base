@@ -17,7 +17,7 @@
 | 网格质量检测脚本 | `validateMesh`、`tileSeamReport`、`tests/test_terrain03.mjs` |
 | 性能记录 | `validation/mesh_metrics.json`（构建耗时、规模、估算内存、资产 SHA256） |
 | 测试报告 | `validation/terrain03_tests.json`（14/14 PASS）、`validation/blender_geometry_report.json`（16/16 ok）、`validation/browser_qa_report.json`（12/12 PASS） |
-| 失败案例及 GAP | 知识文档 §9；`GAPS/STAGE26_GAPS.md`（GAP-186/187/188） |
+| 失败案例及 GAP | 知识文档 §9；`reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md`、`validation/karst_normal_anomaly_report.json`；`GAPS/STAGE26_GAPS.md`（GAP-186/187/188） |
 
 ## 实践验收
 
@@ -32,4 +32,4 @@
 
 ## 边界
 
-无自适应四叉树/流式加载/简化误差界/GPU 位移/约束 Delaunay；陡峰 3 个解析法线不连续三角形已记录；仅单机 Blender 后台与 headless SwiftShader 浏览器验证（GAP-186/188，全部 OPEN）。
+无自适应四叉树/流式加载/简化误差界/GPU 位移/约束 Delaunay；陡峰 3 个解析法线不连续三角形已记录，最终审核收尾确认其 XY 有向面积均为 +450 m²、面法线 nz>0，属解析顶点法线不匹配而非 winding 错误；仅单机 Blender 后台与 headless SwiftShader 浏览器验证（GAP-186/188，全部 OPEN）。

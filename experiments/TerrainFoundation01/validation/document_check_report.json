@@ -1,9 +1,9 @@
 {
   "schema": "terrain-stage26-test-v1",
   "test_suite": "Stage 26 documents & index consistency",
-  "generated_at": "2026-12-16T16:50:57.502Z",
-  "total": 10,
-  "passed": 10,
+  "generated_at": "2026-12-16T18:08:42.408Z",
+  "total": 11,
+  "passed": 11,
   "failed": 0,
   "ok": true,
   "checked_files": "experiments/TerrainFoundation01 required set + root 00_Overview indexes",
@@ -17,7 +17,7 @@
       "actual": {
         "ok": true,
         "detail": {
-          "checked": 66,
+          "checked": 70,
           "missing": []
         }
       },
@@ -57,7 +57,7 @@
           },
           {
             "doc": "knowledge/TERR-03_地形网格拓扑与三维表达.md",
-            "chars": 9870,
+            "chars": 11139,
             "keys": {
               "学习目标": true,
               "必须完成的实践": true,
@@ -148,7 +148,7 @@
       "actual": {
         "ok": true,
         "detail": {
-          "chars": 14518,
+          "chars": 18691,
           "missing_keys": []
         }
       },
@@ -301,6 +301,35 @@
       },
       "pass": true,
       "cannot_prove": "不能替代真实测绘/工程验证"
+    },
+    {
+      "id": "DOC-11",
+      "area": "文档",
+      "target": "机器可读性能指标与文档数字一致",
+      "method": "读取 validation/mesh_metrics.json 顶层 timings，解析 knowledge/TERR-03 §7 表格并核对 reports/STAGE26_REPORT.md §8 精确数字",
+      "expected": "18 项 timings 全部与 TERR-03 §7（regular step1/2/4、TIN step1/2、LOD0/1/2、2×2 tiles、9 地貌）逐项精确一致；STAGE26_REPORT §8 同步包含全部精确值",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "timings_checked": 18,
+          "table_rows_parsed": 18,
+          "mismatches": [],
+          "landform_mismatches": [],
+          "report_missing_values": [],
+          "old_tokens": {
+            "terr03_old_range_131_150": false,
+            "terr03_old_tile_1_3": false,
+            "report_old_150": false
+          },
+          "tile_row": {
+            "raw_ms": "3.002",
+            "vertices": "4×289（总计 1156）",
+            "triangles": "4×512（总计 2048）"
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "只证明知识文档 §7 与阶段报告 §8 的数字与当前 mesh_metrics.json 精确一致；不证明计时跨机器稳定性或生产性能"
     }
   ]
 }

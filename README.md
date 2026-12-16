@@ -28,7 +28,7 @@
 - 30 条知识条目：9 `LIMITED_PRODUCTION` / 2 `VERIFIED` / 19 `REVIEWED`；**当前无 PRODUCTION**。
 - 机械实验资产：`MechanicalCamFollower01`（凸轮—滚子运动学/几何验证，非动力学；不占 30 条计数）。
 - 建筑实验资产：Stage 19 `ArchitectureFoundation04`（ARCH-13~16，506 构件 / 320 关系 / 32 项检查 / 8 s 样片，开发完成/待审核；不占 30 条计数）。
-- 地形实验资产：Stage 26 `TerrainFoundation01`（TERR-01～03：地形坐标/高程/数据、地貌学与 9 种参数化地貌模型、地形网格/TIN/LOD/2×2 分块/Blender/Three.js；18/18 + 10/10 + 14/14 + 回归 12/12 + 浏览器 12/12，开发完成/等待独立审核，真实性 GEOMETRY_VALIDATED；不占 30 条计数；详见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`）。
+- 地形实验资产：Stage 26 `TerrainFoundation01`（TERR-01～03：地形坐标/高程/数据、地貌学与 9 种参数化地貌模型、地形网格/TIN/LOD/2×2 分块/Blender/Three.js；18/18 + 10/10 + 14/14 + 回归 12/12 + 浏览器 12/12 + 文档 11/11，全量 77/77，开发完成/等待独立审核，真实性 GEOMETRY_VALIDATED；最终审核收尾 TASK-01～03 已确认 3 个陡峰异常三角形为解析法线不匹配而非绕序错误并同步性能数据；不占 30 条计数；详见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`）。
 - 桥梁实验资产：`BridgeFoundation01` Stage 25 `Bridge Foundation 03`（BRDG-09~14：桥面系、空间装配、施工阶段、桥-路-河-地形环境、展示动画、综合验证；9 场景 / 1594 构件 / 444 项模型检查 PASS / 3 段真实构件运动样片，开发完成/待独立审核；不占 30 条计数；详见 `experiments/BridgeFoundation01/STAGE25_REPORT.md`）。
 - 13 个专业领域：原 10 个 + 角色绑定、视觉特效、后期声音。
 - TC-001：PASSED，但仅验证最小 Web 技术用例；不能证明完整 3D 影视生产能力。

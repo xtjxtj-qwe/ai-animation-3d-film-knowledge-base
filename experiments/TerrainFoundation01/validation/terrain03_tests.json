@@ -1,7 +1,7 @@
 {
   "schema": "terrain-stage26-test-v1",
   "test_suite": "TERR-03 terrain mesh, topology, LOD & tiles",
-  "generated_at": "2026-12-16T16:50:47.686Z",
+  "generated_at": "2026-12-16T18:08:33.732Z",
   "total": 14,
   "passed": 14,
   "failed": 0,
@@ -80,7 +80,7 @@
             "t": 2048,
             "boundary_edges": 128,
             "area_m2": 1068787.7717270402,
-            "build_ms": 166.488
+            "build_ms": 155.31560000000002
           },
           "tin2": {
             "v": 289,
@@ -411,14 +411,14 @@
       "id": "MESH-08",
       "area": "TERR-03",
       "target": "Blender 资产转换与几何检查报告",
-      "method": "读取 validation/blender_geometry_report.json，与 assets/terrain_meshes.json 对比",
-      "expected": "Blender 报告 ok=true、reopen_verified=true、16 个对象全部 ok、顶点/三角形/边界与资产一致；.blend 文件存在且 SHA256 匹配",
+      "method": "读取 validation/blender_geometry_report.json 与 karst_normal_anomaly_report.json，与 assets/terrain_meshes.json 对比",
+      "expected": "Blender 报告 ok=true、reopen_verified=true、16 对象全部 ok、顶点/三角形/边界与资产一致；.blend SHA256 匹配；karst 3 个异常三角形均为正 XY 有向面积与正 nz（非 winding 错误、拓扑未改）",
       "actual": {
         "ok": true,
         "detail": {
           "blender_version": "4.5.10 LTS",
           "blend_bytes": 2015392,
-          "blend_sha256": "e1521ed7e5501c67f3b32e4ff5aa65395757716b4a5fd826325bd76de11b7085",
+          "blend_sha256": "9311e192301e631f9f7d986c237229d517f80a53fb4827ea7467094613f070e4",
           "objects": 16,
           "vertices": 12416,
           "triangles": 23168,
@@ -433,11 +433,35 @@
             "landforms": 9
           },
           "normal_winding_negative_total": 3,
-          "normal_winding_limitation": "karst_peak_forest 等陡峰处 3/2048 三角形解析顶点法线均值与面法线点积 <=0；为正反/法线不连续问题，记录为已知限制，不视为工程验证通过。"
+          "winding_negative_kind": "analytic_vertex_normal_mismatch_not_winding_order",
+          "karst_anomalies": {
+            "polygon_indices_0based": [
+              361,
+              1135,
+              1686
+            ],
+            "signed_area_xy_m2": [
+              450,
+              450,
+              450
+            ],
+            "face_normal_z": [
+              0.58614212,
+              0.1581344,
+              0.56394273
+            ],
+            "dot_min": -0.1078
+          },
+          "investigation": {
+            "classification": "analytic_vertex_normal_mismatch_not_winding_order",
+            "is_actual_winding_error": false,
+            "topology_changed": false
+          },
+          "normal_winding_limitation": "karst_peak_forest 的 3/2048 三角形（polygon 0-based 361/1135/1686）面法线与三个解析顶点法线均值点积 <=0；经 validation/karst_normal_anomaly_report.json 调查，这 3 个三角形 XY 有向面积均为 +450 m²、面法线 nz>0、索引顺序符合统一朝上 CCW 绕序，属于陡峰处解析顶点法线与面法线方向不一致（法线连续性限制），不是 winding/索引顺序错误；不翻转拓扑，记录为已知限制，不视为工程验证通过。"
         }
       },
       "pass": true,
-      "cannot_prove": "Blender 后台验证只证明资产可打开/网格计数与边界一致；不证明材质节点、UV 展开、动画或渲染效果"
+      "cannot_prove": "Blender 后台验证只证明资产可打开/网格计数/边界/面朝向与诊断字段一致；不证明材质节点、UV 展开、动画、渲染效果或平滑着色视觉质量"
     },
     {
       "id": "MESH-09",

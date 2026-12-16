@@ -34,7 +34,7 @@
 - `buildTINMesh(grid, { sampleStep / step })` 对采样点做 **Bowyer–Watson** Delaunay 三角剖分（教学实现）；
 - 与规则网格使用同组 1089 点（step=1）→ 同为 1089v/2048t，但三角形状/对角线方向不同；边界边同为 128；
 - 适合后续表达断裂线/河道约束与不规则采样（当前未实现约束 Delaunay，见 GAP-186）；
-- 性能提示：Bowyer–Watson 约 O(n²) 最坏情形，本机 1089 点约 150 ms；大点集需空间索引/分治或约束三角剖分（记录于 GAP-186）。
+- 性能提示：Bowyer–Watson 约 O(n²) 最坏情形，本机 1089 点实测 200.417 ms（`validation/mesh_metrics.json` `timings.tin_step1_ms`）；大点集需空间索引/分治或约束三角剖分（记录于 GAP-186）。
 
 ## 3. 网格拓扑与质量
 
@@ -137,21 +137,37 @@ terrain_params.js + teaching_data.js
 
 ## 7. 性能与内存指标
 
-来自 `validation/mesh_metrics.json`（Node v22，单机计时，仅作回归基线）：
+来自 `validation/mesh_metrics.json`（Node v22，单机计时，仅作回归基线）。下表逐项采用该报告顶层 `timings.*` 的精确值：
 
 | 项 | 构建耗时 (ms) | 顶点 | 三角形 |
-|---|---|---|---|
-| regular step1 | ~2.5 | 1089 | 2048 |
-| regular step2 | ~1.1 | 289 | 512 |
-| regular step4 | ~0.2 | 81 | 128 |
-| TIN step1 | ~131–150 | 1089 | 2048 |
-| TIN step2 | ~21 | 289 | 512 |
-| LOD0 / LOD1 / LOD2 | ~1.6 / 0.4 / 0.13 | 1089 / 289 / 81 | 2048 / 512 / 128 |
-| 2×2 tiles | ~1.3 | 4×289 | 4×512 |
-| 9 landforms mesh | 0.19–2.2 每类 | 每类 1089 | 每类 2048 |
+|---|---:|---:|---:|
+| regular step1 | 3.89 | 1089 | 2048 |
+| regular step2 | 1.039 | 289 | 512 |
+| regular step4 | 0.26 | 81 | 128 |
+| TIN step1 | 200.417 | 1089 | 2048 |
+| TIN step2 | 28.836 | 289 | 512 |
+| LOD0 | 1.746 | 1089 | 2048 |
+| LOD1 | 0.456 | 289 | 512 |
+| LOD2 | 0.194 | 81 | 128 |
+| 2×2 tiles | 3.002 | 4×289（总计 1156） | 4×512（总计 2048） |
 
-- 资产 `assets/terrain_meshes.json` 约 1.24 MB（JSON 文本，含全部网格/数据），`mesh_metrics.json` 记录其 SHA256 与字节数；
-- 估算 GPU/顶点数据内存：regular step1 约 94 KB（positions/normals/uvs/indices 原始数组）；实际 GPU 上传、材质/着色器开销未测；
+九种地貌网格构建耗时（同一 `timings.landform_*_mesh_ms`；每种均为 1089 顶点 / 2048 三角形）：
+
+| 地貌 | 构建耗时 (ms) | 顶点 | 三角形 |
+|---|---:|---:|---:|
+| mountain（山地） | 2.008 | 1089 | 2048 |
+| hills（丘陵） | 1.953 | 1089 | 2048 |
+| plain（平原） | 1.977 | 1089 | 2048 |
+| plateau（高原） | 1.412 | 1089 | 2048 |
+| basin（盆地） | 1.116 | 1089 | 2048 |
+| river_valley（河谷） | 0.421 | 1089 | 2048 |
+| canyon（峡谷） | 0.801 | 1089 | 2048 |
+| karst_peak_forest（喀斯特峰林） | 0.259 | 1089 | 2048 |
+| glacier_valley（冰川谷） | 0.716 | 1089 | 2048 |
+
+- 计时口径：本表使用 `mesh_metrics.json` 顶层 `timings.*`（`timed()` 包装耗时）；同文件 `lod[].build_ms`、`tiles.build_ms`、`landforms[].build_ms` 是函数内部计时（如 LOD0 1.5572 ms、2×2 tiles 2.3716 ms），属另一口径，不与本表混用；
+- 资产 `assets/terrain_meshes.json` 1,243,897 字节（约 1.24 MB，JSON 文本，含全部网格/数据），`mesh_metrics.json` 记录其 SHA256 `df651134697e1dadd2ccef4c986d67de86ed36e2eb0db799910675bd1f375516`；
+- 估算 GPU/顶点数据内存：regular step1 94,272 字节（约 94 KB；positions/normals/uvs/indices 原始数组），LOD1 24,640 字节、LOD2 6,720 字节；实际 GPU 上传、材质/着色器开销未测；
 - 大数据性能/流式加载/内存峰值/GPGPU/WebGL 兼容性未验证（GAP-186）。
 
 ## 8. 必须完成的实践与产出对应
@@ -170,13 +186,13 @@ terrain_params.js + teaching_data.js
 ## 9. 常见错误与失败案例（已知限制）
 
 1. **TIN 选项名不一致**：初版 `buildTINMesh` 只接受 `sampleStep`，外部按规则网格习惯传 `step` 时会静默按 step=1 生成 1089v（测试捕获），已兼容 `step` 别名（默认仍 `sampleStep=1`）。
-2. **直角陡峰法线不连续**：解析梯度法线在尖锐孤峰处与面法线方向不一致（karst 3/2048 三角形点积≤0）；若用于高光/法线贴图需平滑或重算法线。
+2. **陡峰解析法线不连续（最终审核已调查定性）**：`karst_peak_forest` 的 3/2048 个三角形（polygon 0-based 361/1135/1686）面法线与三个解析顶点法线均值点积 ≤0（最小 -0.1078）。逐三角形核查表明三者 XY 有向面积均为 +450 m²、面法线 nz 分别为 0.5861/0.1581/0.5639（均 >0），索引顺序全部符合“从 +Z 俯视逆时针朝上”约定，**不是 winding/索引顺序错误**；根因是陡峰处网格中心差分得到的解析顶点法线彼此方向相反、与局部面法线严重不一致，属于法线连续性限制。未翻转任何三角形；详见 `validation/karst_normal_anomaly_report.json` 与 `reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md`。若用于高光/法线贴图，需面积/角度加权法线或峰顶拆分法线（GAP-186 保持 OPEN）。
 3. **分块元数据 Z 为占位 0（独立审核后已修复）**：初版 tile 元数据 bounds 的 Z 为占位 0，Blender 校验曾只比较 XY；独立审核修正 TASK-02 后按每块实际顶点高程（含 heightScale）计算 minZ/maxZ，Blender 恢复三轴比较并与 positions 一致；MESH-11 覆盖非零/负高程/垂直夸张。历史记录保留，相关缺口仍未关闭部分见 GAP-186。
 4. **法线检测阈值过严**：最初要求所有三角形面法线与顶点法线点积>0，导致 karst 对象失败；最终按“有效法线 + 面积非零 + ≥99% 绕序一致”且把 3 个异常三角形如实记录为限制，而不是修改资产伪装通过。
 5. **剖面转换采样混叠**：GEN-TER-02 剖面→栅格在节点采样阶跃剖面，半格中心存在一格高差混叠；grid→profile 节点误差为 0，已在回归测试中记录。
 6. **浏览器页面等待条件**：复用的 Stage 25 harness `waitReady` 只检查 `window.BRIDGE`，本阶段页面用 `window.TERRAIN26.ready`，QA 脚本改为轮询本阶段 API。
 7. **Blender 法线/材质仅为几何检查**：未验证 UV 贴图、PBR 材质、动画关键帧、渲染输出。
-8. **单机性能不可外推**：TIN 构建耗时约 150 ms 仅针对 1089 点，不能代表百万级点云的浏览器/GPU 表现。
+8. **单机性能不可外推**：TIN 构建耗时 200.417 ms 仅针对 1089 点（`validation/mesh_metrics.json` `timings.tin_step1_ms`），不能代表百万级点云的浏览器/GPU 表现。
 9. **接缝法线漏检（独立审核后已修复）**：初版 `tileSeamReport` 虽计算 `max_normal_component_diff`，但 `seamOk` 只判位置差；修正后定义法线分量容差 `1e-4`，X/Y 接缝同时检查位置与法线，MESH-10 的 X/Y 法线篡改负例均检出 `ok=false`。
 10. **GEN-TER-02 适配器缺失值转 0（独立审核后已修复）**：初版 `profileTerrainFromGridRow` 对目标行 `null` 直接 `*1000` 得 0，且 `createGridFromProfile` 忽略 profile 校验失败；修正后显式拒绝非法剖面、非法行号/网格形状/数据长度与目标行 `null`/`NaN`/`Infinity`，G2-06/07/08 覆盖。
 11. **网格入口未拦截 nodata/非法参数（独立审核后已修复）**：`buildRegularMesh`/`buildTINMesh`/`buildTiles`/`normalAtGrid` 明确拒绝 `null`/`NaN`/`Infinity` 高程与非法 step、heightScale、tilesX/tilesY，MESH-12 覆盖。

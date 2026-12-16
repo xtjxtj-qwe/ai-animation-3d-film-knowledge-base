@@ -370,6 +370,7 @@
 
 - 状态：**开发完成，等待独立审核**（未正式归档）；真实性等级上限 **GEOMETRY_VALIDATED**（教学合成数据/参数化地貌；非真实 DEM/GIS/工程模型）。
 - 已完成：TERR-01 教学数据样例/坐标与单位转换/清洗/重采样/坡度坡向/等高线/垂直夸张；TERR-02 九种参数化地貌模型（山地/丘陵/平原/高原/盆地/河谷/峡谷/喀斯特峰林/冰川谷）与形态特征规则；TERR-03 规则网格/Bowyer–Watson TIN/LOD/2×2 分块/接缝检查/Blender 16 对象/Three.js 交互场景；GEN-TER-02 扩展（GEN-TER-01 原文件未改，回归 12/12）。
-- 验证：TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 回归 12/12、浏览器 QA 12/12 + 9 截图、文档检查 10/10；Blender 16/16 ok；详见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`。
+- 验证：TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 回归 12/12、浏览器 QA 12/12 + 9 截图、文档检查 11/11（含 DOC-11 性能数字一致性），全量 6/6 套件 77/77 PASS；Blender 16/16 ok（`winding_negative_total=3` 保留）；详见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`。
+- 最终审核收尾 TASK-01～03：3 个陡峰异常三角形（`[361,1135,1686]`）XY 有向面积均 +450 m²、面法线 nz>0、符合统一朝上 CCW 绕序，不是 winding 错误，而是解析顶点法线与面法线不一致，保留拓扑/资产；`knowledge/TERR-03` §7 与阶段报告 §8/§9 已按 `mesh_metrics.json` 顶层 `timings.*` 精确同步（regular 3.89/1.039/0.26 ms、TIN 200.417/28.836 ms、LOD 1.746/0.456/0.194 ms、2×2 tiles 3.002 ms、9 地貌 0.259–2.008 ms）；调查证据 `reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md` 与 `validation/karst_normal_anomaly_report.json`（原始快照 `validation/karst_original_blender_geometry_report.json`）；GAP-182～190 全部保持 OPEN（GAP-186 补充定性后仍 OPEN），真实性保持 `GEOMETRY_VALIDATED`，不自行宣布正式归档。
 - 新增 GAP-182～190 全部 OPEN；历史 GAP-163/177/181 等保持 OPEN。
 - 后续建议：公开真实 DEM 接入对比实验、约束 TIN/法线平滑、GEN-TER/ROAD/WAT/CMP 跨模块集成回归，然后再推进地貌演化/侵蚀模板与地表材质。

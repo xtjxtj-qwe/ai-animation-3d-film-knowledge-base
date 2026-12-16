@@ -1,9 +1,9 @@
 # Stage 26 自动化测试报告（TERR-01～03）
 
-> 分支：`learning/terrain-foundation-01` · 生成时间：2026-12-16T16:50:57.518Z · Node v22.23.2
+> 分支：`learning/terrain-foundation-01` · 生成时间：2026-12-16T18:08:42.425Z · Node v22.23.2
 > 权威机器可读汇总：`validation/stage26_test_summary.json`；各分项报告见 `validation/*.json`；每条测试的 `cannot_prove` 字段说明“不能证明什么”。
 
-## 总览：**6/6 测试套件通过；76/76 检查项 PASS，失败 0**
+## 总览：**6/6 测试套件通过；77/77 检查项 PASS，失败 0**
 
 | 测试套件 | 脚本 | 报告 | 检查数 | PASS | FAIL | 结果 |
 |---|---|---|---:|---:|---:|---|
@@ -12,7 +12,7 @@
 | TERR-03 | `tests/test_terrain03.mjs` | `validation/terrain03_tests.json` | 14 | 14 | 0 | PASS |
 | GEN-TER 回归 | `tests/test_generic_regression.mjs` | `validation/generic_regression.json` | 12 | 12 | 0 | PASS |
 | Three.js 浏览器 QA | `tests/test_browser_qa.mjs` | `validation/browser_qa_report.json` | 12 | 12 | 0 | PASS |
-| 文档与索引检查 | `tests/test_documents.mjs` | `validation/document_check_report.json` | 10 | 10 | 0 | PASS |
+| 文档与索引检查 | `tests/test_documents.mjs` | `validation/document_check_report.json` | 11 | 11 | 0 | PASS |
 
 ## 分项检查清单（含检查内容与不能证明的边界）
 
@@ -68,7 +68,7 @@
 | MESH-10 | 分块接缝法线连续性（正例 + X/Y 方向法线篡改负例） | PASS | 只证明接缝法线按给定分量容差检测；不能证明渲染时跨块光照视觉完全无缝或法线贴图切线一致性 |
 | MESH-11 | 分块 Z 轴包围盒（非零高程/负高程/垂直夸张） | PASS | 只证明分块元数据包围盒与生成的 positions 一致；不证明真实地理范围、跨块 LOD 包围盒层级或 GPU 视锥裁剪性能 |
 | MESH-12 | 网格构建入口输入边界与非法参数负例 | PASS | 只证明入口对教学级非法输入显式拒绝；不能证明生产级流式数据修复/插值策略或实时容错加载 |
-| MESH-08 | Blender 资产转换与几何检查报告 | PASS | Blender 后台验证只证明资产可打开/网格计数与边界一致；不证明材质节点、UV 展开、动画或渲染效果 |
+| MESH-08 | Blender 资产转换与几何检查报告 | PASS | Blender 后台验证只证明资产可打开/网格计数/边界/面朝向与诊断字段一致；不证明材质节点、UV 展开、动画、渲染效果或平滑着色视觉质量 |
 | MESH-09 | Three.js 运行验证与 Blender/资产一致性 | PASS | Three.js 一致性仅基于单机 headless SwiftShader QA；不证明跨浏览器/GPU 兼容 |
 | PERF-01 | 性能与网格规模指标记录 | PASS | 单机 Node 计时只作同环境回归基线，不代表生产/移动端或真实大数据的绝对性能 |
 | ASSET-04 | assets/terrain_meshes.json 结构完整性与资产可读性 | PASS | 只能证明数据结构、索引/法线/边界与教学网格算法一致性；不能证明生产级地形引擎性能、真实 DEM 几何精度或工程验算 |
@@ -121,6 +121,7 @@
 | DOC-08 | 真实性标签与测试边界字段完整（防夸大声明） | PASS | 不能替代真实测绘/工程验证 |
 | DOC-09 | 阶段状态为“开发完成，等待独立审核”，不自行宣布归档 | PASS | 不能替代真实测绘/工程验证 |
 | DOC-10 | 通用模块评估覆盖任务要求的 7 项能力问题与 GEN-* 盘点 | PASS | 不能替代真实测绘/工程验证 |
+| DOC-11 | 机器可读性能指标与文档数字一致 | PASS | 只证明知识文档 §7 与阶段报告 §8 的数字与当前 mesh_metrics.json 精确一致；不证明计时跨机器稳定性或生产性能 |
 
 ## 说明与限制
 

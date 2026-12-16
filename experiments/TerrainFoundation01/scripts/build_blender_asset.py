@@ -80,6 +80,9 @@ def add_mesh_object(mesh_dict, obj_name, col, color_hex, extra_props=None):
     normals_ok = True
     winding_dot_min = 1.0
     winding_negative = 0
+    winding_negative_indices = []
+    winding_negative_signed_areas_xy = []
+    winding_negative_face_nz = []
     asset_normals = mesh_dict.get('normals', [])
     use_asset_norm = len(asset_normals) == len(pos)
     for p in me.polygons:
@@ -97,6 +100,14 @@ def add_mesh_object(mesh_dict, obj_name, col, color_hex, extra_props=None):
                 winding_dot_min = min(winding_dot_min, dot)
                 if dot <= 0.0:
                     winding_negative += 1
+                    winding_negative_indices.append(int(p.index))
+                    pts = [me.vertices[vi].co for vi in p.vertices]
+                    area2 = 0.0
+                    for k in range(len(pts)):
+                        q = pts[k]; r = pts[(k + 1) % len(pts)]
+                        area2 += q.x * r.y - r.x * q.y
+                    winding_negative_signed_areas_xy.append(round(0.5 * area2, 4))
+                    winding_negative_face_nz.append(round(n.z, 8))
     zero_area = sum(1 for p in me.polygons if p.area <= 1e-12)
     xs = [v.co.x for v in me.vertices]; ys = [v.co.y for v in me.vertices]; zs = [v.co.z for v in me.vertices]
     bounds = [round(min(xs), 4), round(min(ys), 4), round(min(zs), 4), round(max(xs), 4), round(max(ys), 4), round(max(zs), 4)]
@@ -116,6 +127,9 @@ def add_mesh_object(mesh_dict, obj_name, col, color_hex, extra_props=None):
         'counts_match': (len(pos) // 3 == verts_n) and (len(idx) // 3 == tris_n),
         'finite_positions': finite_pos, 'mesh_validate_changed': bool(changed),
         'polygon_normals_valid': normals_ok, 'winding_asset_normal_dot_min': round(winding_dot_min, 5), 'winding_negative_polygons': winding_negative, 'winding_positive_fraction': round(1 - winding_negative / max(1, tris_n), 6),
+        'winding_negative_polygon_indices': winding_negative_indices,
+        'winding_negative_signed_area_xy_m2': winding_negative_signed_areas_xy,
+        'winding_negative_face_normal_z': winding_negative_face_nz,
         'zero_area_polygons': zero_area, 'bounds_m': bounds, 'bounds_match_asset_metadata': bounds_match,
     }
     # 允许 <=1% 三角形在陡峰处解析顶点法线与面法线夹角超过 90°（记录为已知限制，见 GAP-186/验证报告）
@@ -170,7 +184,10 @@ report = {
         'vertices': sum(r['blender_vertices'] for r in records), 'triangles': sum(r['blender_polygons'] for r in records),
     },
 }
-report['normal_winding_limitation'] = 'karst_peak_forest 等陡峰处 3/2048 三角形解析顶点法线均值与面法线点积 <=0；为正反/法线不连续问题，记录为已知限制，不视为工程验证通过。'
+report['normal_winding_limitation'] = 'karst_peak_forest 的 3/2048 三角形（polygon 0-based 361/1135/1686）面法线与三个解析顶点法线均值点积 <=0；经 validation/karst_normal_anomaly_report.json 调查，这 3 个三角形 XY 有向面积均为 +450 m²、面法线 nz>0、索引顺序符合统一朝上 CCW 绕序，属于陡峰处解析顶点法线与面法线方向不一致（法线连续性限制），不是 winding/索引顺序错误；不翻转拓扑，记录为已知限制，不视为工程验证通过。'
+report['winding_negative_kind'] = 'analytic_vertex_normal_mismatch_not_winding_order'
+report['normal_winding_investigation_report'] = 'validation/karst_normal_anomaly_report.json'
+report['karst_original_report_snapshot'] = 'validation/karst_original_blender_geometry_report.json'
 report['winding_negative_total'] = sum(r['winding_negative_polygons'] for r in records)
 report['ok'] = bool(reopen_ok and report['totals']['objects'] == report['totals']['objects_ok'] and all(r['ok'] for r in records))
 os.makedirs(os.path.dirname(REPORT_PATH), exist_ok=True)

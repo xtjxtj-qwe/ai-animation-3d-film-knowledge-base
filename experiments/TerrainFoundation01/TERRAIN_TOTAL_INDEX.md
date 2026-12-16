@@ -49,8 +49,9 @@ TERR-01（坐标/高程/栅格/分析）
 | Blender 资产 | `assets/TERRAIN01_stage26_library.blend` | 16 对象（1 规则 + 2 LOD + 4 分块 + 9 地貌）、4 collection；`validation/blender_geometry_report.json` |
 | 示意图 | `drawings/TERR-01_contours.svg`、`TERR-01_slope_aspect.svg`、`TERR-02_landform_profiles.svg`、`TERR-03_lod_wireframes.svg` | SVG 教学示意，非施工图/测绘成果 |
 | Three.js | `src/scenes/terrain.html`、`terrain_scene.js` | `window.TERRAIN26` 交互；9 张截图在 `renders/views/`；报告 `validation/browser_qa_report.json` |
-| 测试报告 | `validation/terrain01_tests.json`、`terrain02_tests.json`、`terrain03_tests.json`、`generic_regression.json`、`browser_qa_report.json`、`blender_geometry_report.json`、`document_check_report.json` | 每项含 `cannot_prove` 边界说明 |
+| 测试报告 | `validation/terrain01_tests.json`、`terrain02_tests.json`、`terrain03_tests.json`、`generic_regression.json`、`browser_qa_report.json`、`blender_geometry_report.json`、`document_check_report.json` | 每项含 `cannot_prove` 边界说明；文档检查 11/11（含 DOC-11 性能数字一致性） |
 | 阶段报告 | `reports/STAGE26_REPORT.md`、`reports/STAGE26_TEST_REPORT.md` | 交付摘要与测试证据汇总 |
+| 法线异常调查 | `reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md`、`validation/karst_normal_anomaly_report.json`、`validation/karst_original_blender_geometry_report.json` | 3 个陡峰三角形均正常朝上 CCW（+450 m²、nz>0），非 winding 错误；保留原始快照 |
 | GAP | `GAPS/STAGE26_GAPS.md`、根 `00_Overview/GAPS.md` GAP-182～190 | 全部 OPEN |
 
 ## 5. 真实性与数据分级
@@ -64,7 +65,7 @@ TERR-01（坐标/高程/栅格/分析）
 
 1. **清洗阈值误删峰顶**：最初 IQR `k=3` 把 10 个高值峰顶误判为异常（outliers_removed=11）；改为 `outlier_k=8` 后仅剔除注入的 9999 m 异常（outliers_removed=1），清洗范围 18.34–378.72 m。
 2. **喀斯特形态规则过严**：初版 `high_fraction` 规则导致 0 通过；改为峰数≥7、基面平坦占比≥0.35、陡坡占比≥0.10、起伏≥250 m、最大坡度≥45° 后通过。
-3. **陡峰解析法线不连续**：`karst_peak_forest` 等陡峰处有 3/2816（全部对象中 3 个三角形，占该对象 2048 三角形的 0.15%）解析顶点法线均值与面法线点积 ≤0，记录为 GAP-186/已知限制。
+3. **陡峰解析法线不连续**：`karst_peak_forest` 中 3/2048 个三角形（polygon 0-based `[361,1135,1686]`，占全部对象 23168 三角形的 3 个）解析顶点法线均值与面法线点积 ≤0（最小 -0.1078）；最终审核收尾确认三者 XY 有向面积均为 +450 m²、面法线 nz 均 >0、索引顺序正常，**不是 winding 错误**，属陡峰处解析顶点法线不连续限制（详见 `reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md`）；GAP-186 保持 OPEN。
 4. **剖面→栅格边界采样混叠**：`createGridFromProfile` 在网格节点采样分段常值剖面，阶跃边界落在节点处时半格中心存在最多一格高差的采样混叠；grid→profile 节点重建误差为 0，见 `tests/test_generic_regression.mjs` G2-05 与 GAP-187。
 5. **通用模块 require 路径与参数别名**：`landforms.js` 与 `teaching_data.js` 初始 `require('../../../config/terrain_params.js')` 层级错误（仅在已加载全局参数时被掩盖），已修正为 `../../config/...`；`buildTINMesh` 补充 `step` 参数别名（默认仍为 `sampleStep`）。
 

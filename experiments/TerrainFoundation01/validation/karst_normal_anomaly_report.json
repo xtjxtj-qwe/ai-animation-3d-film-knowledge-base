@@ -1,0 +1,454 @@
+{
+  "schema": "terrain-stage26-karst-normal-investigation-v1",
+  "generated_at": "2026-12-16T18:04:00.816Z",
+  "source_asset": "assets/terrain_meshes.json",
+  "source_asset_sha256": "df651134697e1dadd2ccef4c986d67de86ed36e2eb0db799910675bd1f375516",
+  "model": "TERR02_karst_peak_forest",
+  "grid": {
+    "width": 33,
+    "height": 33,
+    "cell_size_m": 30,
+    "row_order": "south_to_north",
+    "extent_m": 960
+  },
+  "total_triangles": 2048,
+  "anomaly_rule": "dot(unit face normal, unit average of the 3 analytic vertex normals) <= 0",
+  "winding_convention": "三角形索引按从 +Z 俯视逆时针（CCW）；等价于 XY 有向面积 > 0 且面法线 z 分量 > 0",
+  "asset_matches_regenerated_model": true,
+  "summary": {
+    "anomaly_count": 3,
+    "anomaly_polygon_indices_0based": [
+      361,
+      1135,
+      1686
+    ],
+    "anomaly_polygon_indices_1based": [
+      362,
+      1136,
+      1687
+    ],
+    "all_triangles_ccw_upward_xy": true,
+    "all_triangles_face_normal_z_positive": true,
+    "ccw_triangle_count": 2048,
+    "face_normal_up_count": 2048,
+    "min_signed_area_xy_m2_all": 450,
+    "max_signed_area_xy_m2_all": 450,
+    "min_face_normal_z_all": 0.0524444621,
+    "max_face_normal_z_all": 0.9999998889,
+    "anomaly_all_ccw_upward_xy": true,
+    "anomaly_all_face_normal_z_positive": true,
+    "anomaly_signed_area_xy_m2": [
+      450,
+      450,
+      450
+    ],
+    "anomaly_face_normal_z": [
+      0.5861421591,
+      0.158134424,
+      0.5639428519
+    ],
+    "anomaly_dot_face_avg_range": [
+      -0.10779579,
+      -0.04047754
+    ],
+    "classification": "analytic_vertex_normal_mismatch_not_winding_order",
+    "is_actual_winding_error": false,
+    "topology_changed": false,
+    "geometry_changed": false,
+    "action": "preserve_existing_indices_and_geometry; record as normal continuity limitation"
+  },
+  "before_investigation": {
+    "source_report": "validation/karst_original_blender_geometry_report.json",
+    "source_report_sha256": "6e9a530c085d7d307c0158994ecf59ac1f36ae2583f7badceea6df17a31f81f5",
+    "source_report_generated_at": "2026-12-16T16:48:16.639852+00:00",
+    "winding_negative_total": 3,
+    "karst_winding_negative_polygons": 3,
+    "karst_winding_asset_normal_dot_min": -0.1078,
+    "prior_limitation_text": "karst_peak_forest 等陡峰处 3/2048 三角形解析顶点法线均值与面法线点积 <=0；为正反/法线不连续问题，记录为已知限制，不视为工程验证通过。",
+    "prior_interpretation_issue": "prior report counted dot(face normal, averaged analytic vertex normals)<=0 as winding_negative; this conflates face orientation with vertex-normal shading mismatch"
+  },
+  "after_investigation": {
+    "conclusion": "3/2048 三角形均为正常朝上 CCW 绕序（XY 有向面积 +450 m²、面法线 nz>0），不是 winding/索引顺序错误；问题来自陡峰处 analytic vertex normal（网格中心差分）与局部面法线方向严重不一致。",
+    "winding_error_count": 0,
+    "analytic_normal_mismatch_count": 3,
+    "geometry_action": "不翻转三角形、不改索引、不改高程、不修改资产",
+    "rendering_impact": "面朝向/背面剔除与几何体不受影响；若使用解析顶点法线做平滑着色/法线可视化（Three.js 当前直接绑定 mesh.normals，Blender 仅做几何检查），3 个三角形附近可能出现高光/明暗不连续或法线显示突变；未来应使用面积/角度加权顶点法线或在峰顶拆分法线（GAP-186 保持 OPEN）。"
+  },
+  "triangles": [
+    {
+      "triangle_index_0based": 361,
+      "triangle_index_1based": 362,
+      "vertex_indices": [
+        185,
+        219,
+        218
+      ],
+      "grid_ij": [
+        [
+          20,
+          5
+        ],
+        [
+          21,
+          6
+        ],
+        [
+          20,
+          6
+        ]
+      ],
+      "vertices": [
+        {
+          "vertex_index": 185,
+          "i": 20,
+          "j": 5,
+          "xyz_m": [
+            600,
+            150,
+            216.08
+          ],
+          "elevation_m": 216.08
+        },
+        {
+          "vertex_index": 219,
+          "i": 21,
+          "j": 6,
+          "xyz_m": [
+            630,
+            180,
+            242.71
+          ],
+          "elevation_m": 242.71
+        },
+        {
+          "vertex_index": 218,
+          "i": 20,
+          "j": 6,
+          "xyz_m": [
+            600,
+            180,
+            255.52
+          ],
+          "elevation_m": 255.52
+        }
+      ],
+      "edge_vectors_m": {
+        "ab": [
+          30,
+          30,
+          26.63
+        ],
+        "ac": [
+          0,
+          30,
+          39.44
+        ]
+      },
+      "cross_product_unormalized": [
+        384.3,
+        -1183.2,
+        900
+      ],
+      "signed_area_xy_m2": 450,
+      "area_3d_m2": 767.73184283,
+      "face_normal": [
+        0.250282702,
+        -0.7705815586,
+        0.5861421591
+      ],
+      "face_normal_z": 0.5861421591,
+      "vertex_analytic_normals": [
+        [
+          -0.583864,
+          -0.776633,
+          0.236526
+        ],
+        [
+          0.776867,
+          0.582769,
+          0.238449
+        ],
+        [
+          -0.738998,
+          0.62947,
+          0.240103
+        ]
+      ],
+      "vertex_analytic_normal_inclination_deg_from_z": [
+        76.3184,
+        76.205,
+        76.1074
+      ],
+      "averaged_raw_normal_vector": [
+        -0.545995,
+        0.435606,
+        0.715078
+      ],
+      "averaged_unit_normal": [
+        -0.5462136184,
+        0.4357804182,
+        0.7153643199
+      ],
+      "averaged_unit_normal_z": 0.7153643199,
+      "dot_face_with_each_vertex_normal": [
+        0.59096587,
+        -0.11486966,
+        -0.5292819
+      ],
+      "dot_face_with_averaged_normal": -0.05320699,
+      "winding_ccw_upward_xy": true,
+      "face_normal_points_up": true,
+      "index_order_is_winding_error": false
+    },
+    {
+      "triangle_index_0based": 1135,
+      "triangle_index_1based": 1136,
+      "vertex_indices": [
+        584,
+        618,
+        617
+      ],
+      "grid_ij": [
+        [
+          23,
+          17
+        ],
+        [
+          24,
+          18
+        ],
+        [
+          23,
+          18
+        ]
+      ],
+      "vertices": [
+        {
+          "vertex_index": 584,
+          "i": 23,
+          "j": 17,
+          "xyz_m": [
+            690,
+            510,
+            373.13
+          ],
+          "elevation_m": 373.13
+        },
+        {
+          "vertex_index": 618,
+          "i": 24,
+          "j": 18,
+          "xyz_m": [
+            720,
+            540,
+            498.62
+          ],
+          "elevation_m": 498.62
+        },
+        {
+          "vertex_index": 617,
+          "i": 23,
+          "j": 18,
+          "xyz_m": [
+            690,
+            540,
+            552.53
+          ],
+          "elevation_m": 552.53
+        }
+      ],
+      "edge_vectors_m": {
+        "ab": [
+          30,
+          30,
+          125.49
+        ],
+        "ac": [
+          0,
+          30,
+          179.4
+        ]
+      },
+      "cross_product_unormalized": [
+        1617.3,
+        -5382,
+        900
+      ],
+      "signed_area_xy_m2": 450,
+      "area_3d_m2": 2845.68020384,
+      "face_normal": [
+        0.28416756,
+        -0.9456438557,
+        0.158134424
+      ],
+      "face_normal_z": 0.158134424,
+      "vertex_analytic_normals": [
+        [
+          -0.474557,
+          -0.873749,
+          0.106574
+        ],
+        [
+          0.922871,
+          0.366273,
+          0.118965
+        ],
+        [
+          -0.874278,
+          0.464736,
+          0.140206
+        ]
+      ],
+      "vertex_analytic_normal_inclination_deg_from_z": [
+        83.8821,
+        83.1676,
+        81.9402
+      ],
+      "averaged_raw_normal_vector": [
+        -0.425964,
+        -0.04274,
+        0.365745
+      ],
+      "averaged_unit_normal": [
+        -0.7565103592,
+        -0.0759060689,
+        0.6495616562
+      ],
+      "averaged_unit_normal_z": 0.6495616562,
+      "dot_face_with_each_vertex_normal": [
+        0.70825469,
+        -0.06530135,
+        -0.66574479
+      ],
+      "dot_face_with_averaged_normal": -0.04047754,
+      "winding_ccw_upward_xy": true,
+      "face_normal_points_up": true,
+      "index_order_is_winding_error": false
+    },
+    {
+      "triangle_index_0based": 1686,
+      "triangle_index_1based": 1687,
+      "vertex_indices": [
+        869,
+        870,
+        903
+      ],
+      "grid_ij": [
+        [
+          11,
+          26
+        ],
+        [
+          12,
+          26
+        ],
+        [
+          12,
+          27
+        ]
+      ],
+      "vertices": [
+        {
+          "vertex_index": 869,
+          "i": 11,
+          "j": 26,
+          "xyz_m": [
+            330,
+            780,
+            255.89
+          ],
+          "elevation_m": 255.89
+        },
+        {
+          "vertex_index": 870,
+          "i": 12,
+          "j": 26,
+          "xyz_m": [
+            360,
+            780,
+            269.95
+          ],
+          "elevation_m": 269.95
+        },
+        {
+          "vertex_index": 903,
+          "i": 12,
+          "j": 27,
+          "xyz_m": [
+            360,
+            810,
+            228.33
+          ],
+          "elevation_m": 228.33
+        }
+      ],
+      "edge_vectors_m": {
+        "ab": [
+          30,
+          0,
+          14.06
+        ],
+        "ac": [
+          30,
+          30,
+          -27.56
+        ]
+      },
+      "cross_product_unormalized": [
+        -421.8,
+        1248.6,
+        900
+      ],
+      "signed_area_xy_m2": 450,
+      "area_3d_m2": 797.95319412,
+      "face_normal": [
+        -0.2643012166,
+        0.7823767166,
+        0.5639428519
+      ],
+      "face_normal_z": 0.5639428519,
+      "vertex_analytic_normals": [
+        [
+          -0.780151,
+          -0.583878,
+          0.224612
+        ],
+        [
+          0.739157,
+          -0.63398,
+          0.22741
+        ],
+        [
+          0.584235,
+          0.779965,
+          0.224332
+        ]
+      ],
+      "vertex_analytic_normal_inclination_deg_from_z": [
+        77.0199,
+        76.8554,
+        77.0364
+      ],
+      "averaged_raw_normal_vector": [
+        0.543241,
+        -0.437893,
+        0.676354
+      ],
+      "averaged_unit_normal": [
+        0.5590284527,
+        -0.4506188713,
+        0.6960099295
+      ],
+      "averaged_unit_normal_z": 0.6960099295,
+      "dot_face_with_each_vertex_normal": [
+        -0.12394936,
+        -0.56312504,
+        0.58232286
+      ],
+      "dot_face_with_averaged_normal": -0.10779579,
+      "winding_ccw_upward_xy": true,
+      "face_normal_points_up": true,
+      "index_order_is_winding_error": false
+    }
+  ]
+}

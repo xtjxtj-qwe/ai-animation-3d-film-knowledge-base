@@ -2,7 +2,7 @@
 
 > Agent 首读入口。任务开始 → 读本文件 → 判断领域 → 读条目 → 按状态与规则类别使用 → 验证后交付。
 
-- 版本：V1.13（第二十六阶段：**地形基础与空间表达 Stage 26 / TERR-01～03 开发完成，等待独立审核**（`learning/terrain-foundation-01`，基线 `03b745f1b84bd53221c5451332bc27abe4ed5219`，实验目录 `experiments/TerrainFoundation01/`）；三门课程 + 教学高程样例 + 9 种参数化地貌模型 + 规则网格/TIN/LOD/2×2 分块 + GEN-TER-02 通用扩展（GEN-TER-01 原文件未改且回归通过）+ Blender 16 对象资产 + Three.js 交互场景 + 4 张 SVG + 9 张截图；真实性等级 **GEOMETRY_VALIDATED**；新增 GAP-182～190 全部 OPEN，历史 GAP 全部保持 OPEN；未正式归档，详见 §46；2026-12-17）
+- 版本：V1.13（第二十六阶段：**地形基础与空间表达 Stage 26 / TERR-01～03 开发完成，等待独立审核**（`learning/terrain-foundation-01`，基线 `03b745f1b84bd53221c5451332bc27abe4ed5219`，实验目录 `experiments/TerrainFoundation01/`）；三门课程 + 教学高程样例 + 9 种参数化地貌模型 + 规则网格/TIN/LOD/2×2 分块 + GEN-TER-02 通用扩展（GEN-TER-01 原文件未改且回归通过）+ Blender 16 对象资产 + Three.js 交互场景 + 4 张 SVG + 9 张截图；最终审核收尾 TASK-01～03 已完成（3 个陡峰异常三角形确认为解析法线不匹配而非绕序错误；TERR-03 性能数字与 `mesh_metrics.json` 逐项同步；全量 77/77 PASS）；真实性等级 **GEOMETRY_VALIDATED**；新增 GAP-182～190 全部 OPEN，历史 GAP 全部保持 OPEN；未正式归档，详见 §46；2026-12-17）
 - 最后更新：2026-12-17
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
 - 当前索引维护分支：`learning/bridge-foundation-02`（**桥梁基础主线 Stage 24 / BRDG-05～08 开发完成 / 待独立审核**，实验目录 `experiments/BridgeFoundation01/`，基线 `5429362daebf063a882e64a8dc5763cfd698e835`；四课 BRDG-05～08 + `knowledge/stage24/`（索引 + 6 专题）+ 唯一参数源 `config/stage24_params.js` + 统一构件库 40 类；五场景 CS/CSH/SB/SUB/LIB + standard/wide（537 构件）；模型检查 480 总项 PASS 260 / FAIL 0 / NOT_APPLICABLE 220，Node 58/58、负向 48/48、参数变体 29/29、哈希 8/8、SVG 17 文件/22 检查、Blender 5 collection 537 对象、浏览器 52/52+16 截图、短验证预览 28.77 s；真实性等级 **STRUCTURE_VALIDATED**；新增 GAP-166～173 全部 OPEN；未提前标记正式通过或归档；详见 §45）。Stage 23 归档分支保留：`learning/bridge-foundation-01`（**Stage 23 / BRDG-01～04 正式归档 / 已通过独立审核**，审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`，归档提交 `ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`，最终审核 HEAD `5429362daebf063a882e64a8dc5763cfd698e835`，详见 §44）。ARCH-19 归档分支保留：`learning/architecture-foundation-07`（**ARCH-19 楼盖体系与楼板类型 正式通过 / 已归档**，实验目录 `experiments/ArchitectureFoundation07/`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`，技术审核基线 `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；正式归档提交 `f89887dd3e7973a8674c49ab800c38f3645eaab0`，SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准；八课 ARCH-19-01～08 + 术语表 + 8 份知识文档；六场景 A～F 参数化模型，standard 63/63 + wide 63/63 模型检查、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 230 对象、浏览器 29/29、视频 10/10、文档一致性 8/8；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN，GAP-149～156 全部保持 OPEN；详见 §43）。此前归档分支保留：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 正式通过 / 已归档**（正式审核通过 2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`，SHA 回填提交为分支最终 HEAD），实验目录 `experiments/ArchitectureFoundation06/`，详见 §42）；`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（2026-12-16），详见 §41）；`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，详见 §40）；`learning/architecture-foundation-03`（**Stage 18 正式通过 / 已归档**，详见 §39）；`learning/architecture-foundation-02`（ARCH-05～09 已完成并审核通过，归档提交 `4360717`）；`learning/architecture-foundation-01`（A01–A04 已归档 `412e078`）；知识库基础分支 `knowledge-base-v1.1`（不修改 main）
@@ -2730,16 +2730,17 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - `TERR-01 地形坐标、高程与地形数据`：`knowledge/TERR-01_地形坐标高程与地形数据.md`、`lessons/TERR-01.md`。
 - `TERR-02 地貌学基础与地貌分类`：`knowledge/TERR-02_地貌分类与参数化模型.md`、`lessons/TERR-02.md`。
 - `TERR-03 地形网格、拓扑与三维表达`：`knowledge/TERR-03_地形网格拓扑与三维表达.md`、`lessons/TERR-03.md`。
-- 阶段报告与 GAP：`experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`、`reports/STAGE26_TEST_REPORT.md`、`GAPS/STAGE26_GAPS.md`；证据索引 `evidence/EVIDENCE_INDEX.md`。
+- 阶段报告与 GAP：`experiments/TerrainFoundation01/reports/STAGE26_REPORT.md`、`reports/STAGE26_TEST_REPORT.md`、`reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md`、`GAPS/STAGE26_GAPS.md`；证据 `evidence/EVIDENCE_INDEX.md`、`validation/karst_normal_anomaly_report.json`、原始快照 `validation/karst_original_blender_geometry_report.json`。
 
 ### 46.2 模块、资产与验证摘要
 
 - **唯一参数源**：`config/terrain_params.js`（T26）；核心模块：`src/core/geo_reference.js`、`teaching_data.js`、`elevation_grid.js`、`terrain_analysis.js`、`terrain_mesh.js`、`landforms.js`；通用模块：`src/generic/gen_terrain_02.js`（GEN-TER-02，`.legacy` 透传 GEN-TER-01；原 GEN-TER-01 文件未修改）。
 - **教学数据**：33×33、30 m 格距、960 m 范围合成高程（含 3 nodata + 1 个 9999 m 异常；清洗后 18.34–378.72 m），来源 `synthetic_teaching_sample`，不代表真实地点。
 - **地貌模型**：9 类（山地、丘陵、平原、高原、盆地、河谷、峡谷、喀斯特峰林、冰川谷），确定性参数函数 + 特征规则 9/9 PASS；非成因/演化模拟。
-- **网格与资产**：规则网格 1089v/2048t、TIN 1089v/2048t、LOD0/1/2=1089/289/81 顶点、2×2 分块 4 块接缝零差；`assets/terrain_meshes.json` 约 1.24 MB；`assets/TERRAIN01_stage26_library.blend` 16 对象/12416 顶点/23168 三角形（4 collection，重开验证通过；陡峰 3 个解析法线不连续三角形已记录为限制）。
+- **网格与资产**：规则网格 1089v/2048t、TIN 1089v/2048t、LOD0/1/2=1089/289/81 顶点、2×2 分块 4 块接缝零差（法线容差 1e-4）；`assets/terrain_meshes.json` 约 1.24 MB（SHA256 `df651134…`，最终审核未改）；`assets/TERRAIN01_stage26_library.blend` 16 对象/12416 顶点/23168 三角形（4 collection，重开验证通过；`.blend` SHA256 `9311e192301e631f9f7d986c237229d517f80a53fb4827ea7467094613f070e4`）；陡峰 3 个法线异常三角形（polygon 0-based `[361,1135,1686]`）经最终审核确认 XY 有向面积均 +450 m²、面法线 nz>0、属解析顶点法线不匹配而非 winding 错误，保留现状并记录为限制（GAP-186 OPEN）。
+- **性能数据**：`knowledge/TERR-03` §7 与阶段报告 §8 已按 `validation/mesh_metrics.json` 顶层 `timings.*` 精确同步（regular 3.89/1.039/0.26 ms、TIN 200.417/28.836 ms、LOD 1.746/0.456/0.194 ms、2×2 tiles 3.002 ms、9 地貌 0.259–2.008 ms 逐项列出），由 DOC-11 自动核验。
 - **Three.js**：`src/scenes/terrain.html` + `terrain_scene.js`（`window.TERRAIN26`）；headless Chrome QA 12/12 PASS + 9 张截图 + 0 页面异常。
-- **测试**：TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 回归 12/12、浏览器 QA 12/12、文档检查 10/10；详见 `validation/stage26_test_summary.json`。每条检查含 `cannot_prove` 边界说明。
+- **测试**：TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 回归 12/12、浏览器 QA 12/12、文档检查 11/11；全量 6/6 套件 77/77 PASS；详见 `validation/stage26_test_summary.json`。每条检查含 `cannot_prove` 边界说明。
 
 ### 46.3 GAP、真实性与后续
 

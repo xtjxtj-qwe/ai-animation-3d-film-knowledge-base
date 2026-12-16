@@ -16,7 +16,7 @@ R.ok('DOC-01', '文档', 'Stage 26 必备交付文件存在', '按任务书“�
     'config/terrain_params.js',
     'src/core/geo_reference.js', 'src/core/teaching_data.js', 'src/core/elevation_grid.js', 'src/core/terrain_analysis.js', 'src/core/terrain_mesh.js', 'src/core/landforms.js',
     'src/generic/gen_terrain_02.js', 'src/scenes/terrain.html', 'src/scenes/terrain_scene.js',
-    'scripts/generate_teaching_data.mjs', 'scripts/export_terrain_assets.mjs', 'scripts/generate_drawings.mjs', 'scripts/build_blender_asset.py',
+    'scripts/generate_teaching_data.mjs', 'scripts/export_terrain_assets.mjs', 'scripts/generate_drawings.mjs', 'scripts/build_blender_asset.py', 'scripts/investigate_karst_normals.mjs',
     'knowledge/TERR-01_地形坐标高程与地形数据.md', 'knowledge/TERR-02_地貌分类与参数化模型.md', 'knowledge/TERR-03_地形网格拓扑与三维表达.md',
     'lessons/TERR-01.md', 'lessons/TERR-02.md', 'lessons/TERR-03.md',
     'TERR_01/README.md', 'TERR_02/README.md', 'TERR_03/README.md', 'evidence/EVIDENCE_INDEX.md',
@@ -27,7 +27,8 @@ R.ok('DOC-01', '文档', 'Stage 26 必备交付文件存在', '按任务书“�
     'renders/views/terrain_02_landform_mountain.png', 'renders/views/terrain_02_landform_karst.png', 'renders/views/terrain_03_tin_wireframe.png', 'renders/views/terrain_03_tiles.png', 'renders/views/terrain_03_lod2.png',
     'tests/test_terrain01.mjs', 'tests/test_terrain02.mjs', 'tests/test_terrain03.mjs', 'tests/test_generic_regression.mjs', 'tests/test_browser_qa.mjs', 'tests/test_documents.mjs', 'tests/run_all.mjs', 'tests/test_utils.mjs',
     'validation/terrain01_tests.json', 'validation/terrain02_tests.json', 'validation/terrain03_tests.json', 'validation/generic_regression.json', 'validation/browser_qa_report.json', 'validation/blender_geometry_report.json', 'validation/mesh_metrics.json',
-    'reports/STAGE26_REPORT.md', 'reports/STAGE26_TEST_REPORT.md', 'GAPS/STAGE26_GAPS.md', 'package.json'
+    'validation/karst_normal_anomaly_report.json', 'validation/karst_original_blender_geometry_report.json',
+    'reports/STAGE26_REPORT.md', 'reports/STAGE26_TEST_REPORT.md', 'reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md', 'GAPS/STAGE26_GAPS.md', 'package.json'
   ];
   const missing = required.filter(f => !exists(f) || fs.statSync(path.join(EXP_DIR, f)).size === 0);
   return { ok: missing.length === 0, detail: { checked: required.length, missing } };
@@ -96,5 +97,41 @@ R.ok('DOC-10', '文档', '通用模块评估覆盖任务要求的 7 项能力问
   const miss = keys.filter(k => !t.includes(k));
   return { ok: miss.length === 0, detail: { keys_checked: keys.length, missing: miss } };
 });
+R.ok('DOC-11', '文档', '机器可读性能指标与文档数字一致', '读取 validation/mesh_metrics.json 顶层 timings，解析 knowledge/TERR-03 §7 表格并核对 reports/STAGE26_REPORT.md §8 精确数字', '18 项 timings 全部与 TERR-03 §7（regular step1/2/4、TIN step1/2、LOD0/1/2、2×2 tiles、9 地貌）逐项精确一致；STAGE26_REPORT §8 同步包含全部精确值', () => {
+  const mm = JSON.parse(read('validation/mesh_metrics.json'));
+  const doc = read('knowledge/TERR-03_地形网格拓扑与三维表达.md');
+  const rep = read('reports/STAGE26_REPORT.md');
+  const sec7 = doc.split('## 7. ')[1].split('\n## 8. ')[0];
+  const sec8 = rep.split('## 8. ')[1].split('\n## 9. ')[0];
+  const rows = {};
+  for (const line of sec7.split('\n')) {
+    if (!line.startsWith('|')) continue;
+    const cells = line.split('|').slice(1, -1).map(s => s.trim());
+    if (cells.length !== 4 || !/^\d+(?:\.\d+)?$/.test(cells[1])) continue;
+    rows[cells[0]] = { raw_ms: cells[1], vertices: cells[2], triangles: cells[3] };
+  }
+  const expectedLabels = {
+    regular_step1_ms: 'regular step1', regular_step2_ms: 'regular step2', regular_step4_ms: 'regular step4',
+    tin_step1_ms: 'TIN step1', tin_step2_ms: 'TIN step2',
+    lod0_ms: 'LOD0', lod1_ms: 'LOD1', lod2_ms: 'LOD2', tiles_2x2_ms: '2×2 tiles'
+  };
+  const mismatches = [];
+  for (const [key, label] of Object.entries(expectedLabels)) {
+    const row = rows[label]; const exp = String(mm.timings[key]);
+    if (!row || row.raw_ms !== exp) mismatches.push({ key, label, expected: exp, actual: row ? row.raw_ms : null });
+  }
+  const landMismatches = [];
+  for (const key of Object.keys(mm.timings).filter(k => k.startsWith('landform_') && k.endsWith('_mesh_ms'))) {
+    const id = key.slice('landform_'.length, key.length - '_mesh_ms'.length); const exp = String(mm.timings[key]);
+    const label = Object.keys(rows).find(l => l.startsWith(id + '（'));
+    const row = label ? rows[label] : null;
+    if (!row || row.raw_ms !== exp || row.vertices !== '1089' || row.triangles !== '2048') landMismatches.push({ key, id, expected: exp, actual: row || null });
+  }
+  const reportMissing = Object.keys(mm.timings).filter(k => !sec8.includes(String(mm.timings[k])));
+  const oldTokensInDocs = { terr03_old_range_131_150: sec7.includes('131–150'), terr03_old_tile_1_3: sec7.includes('~1.3'), report_old_150: sec8.includes('约 150') };
+  const tileRow = rows['2×2 tiles'];
+  const tileCountsOk = !!tileRow && tileRow.vertices.includes('4×289') && tileRow.triangles.includes('4×512');
+  return { ok: mismatches.length === 0 && landMismatches.length === 0 && reportMissing.length === 0 && tileCountsOk && Object.values(oldTokensInDocs).every(v => !v), detail: { timings_checked: Object.keys(mm.timings).length, table_rows_parsed: Object.keys(rows).length, mismatches, landform_mismatches: landMismatches, report_missing_values: reportMissing, old_tokens: oldTokensInDocs, tile_row: tileRow } };
+}, '只证明知识文档 §7 与阶段报告 §8 的数字与当前 mesh_metrics.json 精确一致；不证明计时跨机器稳定性或生产性能');
 const summary = R.write('document_check_report.json', { checked_files: 'experiments/TerrainFoundation01 required set + root 00_Overview indexes' });
 process.exit(summary.ok ? 0 : 1);
