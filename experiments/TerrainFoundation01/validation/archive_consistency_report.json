@@ -1,0 +1,142 @@
+{
+  "schema": "terrain-stage26-archive-consistency-v1",
+  "generated_by": "tests/check_stage26_archive.mjs",
+  "generated_at": "2026-12-16T18:25:43.704Z",
+  "task": "TERRAIN-FOUNDATION-01-STAGE26-FINAL-ARCHIVE",
+  "stage": 26,
+  "branch": "learning/terrain-foundation-01",
+  "status": "独立审核通过，正式归档完成",
+  "archive_date": "2026-12-17",
+  "audit_sha": "17690398420a00721b3f0e62bac685661df5aab6",
+  "archive_commit_sha": "0f21372096b13b66e6d1437b04a1af9ed14de572",
+  "checked_head": "0f21372096b13b66e6d1437b04a1af9ed14de572",
+  "main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+  "totals": {
+    "tests": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "ok": true,
+  "checks": [
+    {
+      "id": "A-01",
+      "desc": "归档状态“独立审核通过，正式归档完成”同步至根 README/INDEX/CHANGELOG/路线图与阶段 README/总索引/报告",
+      "expected": "独立审核通过，正式归档完成",
+      "actual": "missing=none",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-02",
+      "desc": "完整保留最终审核 HEAD 1769039… 于归档文档",
+      "expected": "17690398420a00721b3f0e62bac685661df5aab6",
+      "actual": "missing=none",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-03",
+      "desc": "本次归档提交 SHA 在归档文档中一致回填为 40 位 SHA，且与最终审核 HEAD 明确区分、无占位符残留",
+      "expected": "consistent 40-hex archive SHA != audit SHA; no __ARCHIVE_COMMIT_SHA__",
+      "actual": "{\"shas\":{\"rootReadme\":\"0f21372096b1\",\"index\":\"0f21372096b1\",\"changelog\":\"0f21372096b1\",\"roadmap\":\"0f21372096b1\",\"expReadme\":\"0f21372096b1\",\"totalIndex\":\"0f21372096b1\",\"report\":\"0f21372096b1\",\"rootGaps\":\"0f21372096b1\"},\"uniq\":1,\"placeholder\":false}",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-04",
+      "desc": "记录最终审核收尾真实 6/6 套件 77/77 PASS/0 FAIL 并保留机器可读汇总",
+      "expected": "stage26_test_summary 6/6 suites 77/77 checks 0 failed; docs mention 77/77",
+      "actual": "totals={\"suites\":6,\"suites_ok\":6,\"checks\":77,\"passed\":77,\"failed\":0} all_ok=true missingDocs=none",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-05",
+      "desc": "保留全量测试报告：TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 12/12、Three.js 12/12、文档 11/11",
+      "expected": "all reports ok=true and counts 18/10/14/12/12/11 with failed=0",
+      "actual": "t1=18/18 t2=10/10 t3=14/14 gen=12/12 qa=12/12 doc=11/11",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-06",
+      "desc": "TERR-03 性能数字一致性检查 DOC-11 保留且通过",
+      "expected": "test_documents.mjs contains DOC-11; document_check_report 11/11 with DOC-11 pass",
+      "actual": "doc11=true total=11/11 sourceHasDOC11=true",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-07",
+      "desc": "保留三个陡峰三角形原始调查与修正前/后 Blender 几何报告（快照 SHA 与内容可核）",
+      "expected": "original snapshot sha 6e9a530c…, 3 anomalies; current 16/16 ok, winding_total=3, kind=analytic_vertex_normal_mismatch_not_winding_order",
+      "actual": "origSha=6e9a530c085d origNeg=3 origDot=-0.1078 curOk=true curObjects=16 curNeg=3 curKind=analytic_vertex_normal_mismatch_not_winding_order",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-08",
+      "desc": "保留最新 mesh_metrics.json（18 项 timings）且资产/Blender 报告 SHA 一致",
+      "expected": "timings=18; terrain_meshes SHA=df651134…; blend SHA=9311e192… matches report",
+      "actual": "timings=18 assetSha=df651134697e blendSha=9311e192301e reportAsset=df651134697e reportBlend=9311e192301e",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-09",
+      "desc": "GAP-182～190 全部保持 OPEN，历史 GAP-163/177/181 保持 OPEN",
+      "expected": "GAP-182..190 OPEN in root & STAGE26_GAPS; GAP-163/177/181 OPEN in root",
+      "actual": "new=GAP-182:OPEN/OPEN GAP-183:OPEN/OPEN GAP-184:OPEN/OPEN GAP-185:OPEN/OPEN GAP-186:OPEN/OPEN GAP-187:OPEN/OPEN GAP-188:OPEN/OPEN GAP-189:OPEN/OPEN GAP-190:OPEN/OPEN hist=GAP-163:OPEN GAP-177:OPEN GAP-181:OPEN",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-10",
+      "desc": "真实性等级保持 GEOMETRY_VALIDATED，未标记为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED",
+      "expected": "all archive docs GEOMETRY_VALIDATED; no affirmative upgrade status",
+      "actual": "missing=none falseUpgrade=none",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-11",
+      "desc": "归档相对最终审核 HEAD 未修改技术源码/参数/资产/知识/渲染/测试源码与技术验证报告",
+      "expected": "git diff protected paths empty",
+      "actual": "empty",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-12",
+      "desc": "Stage 23～25 及既有建筑/桥梁归档目录相对最终审核 HEAD 零修改",
+      "expected": "git diff prior archive dirs empty",
+      "actual": "empty",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-13",
+      "desc": "仅在现有 learning/terrain-foundation-01 分支操作，main 与 origin/main 保持 2e090561… 未修改",
+      "expected": "learning/terrain-foundation-01; main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f; origin/main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+      "actual": "branch=learning/terrain-foundation-01 main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f origin/main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-14",
+      "desc": "归档日期 2026-12-17 与归档入口文件齐全",
+      "expected": "archive date in docs; README/TOTAL_INDEX/REPORT/GAPS/archive script exist",
+      "actual": "exists=true date=true",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-15",
+      "desc": "保留归档前状态历史与归档后状态对照，未删除历史问题记录",
+      "expected": "report contains before & after status; GAPS retain GAP-182..190 OPEN",
+      "actual": "reportBeforeAfter=true gaps=true",
+      "pass": true,
+      "status": "PASS"
+    }
+  ]
+}

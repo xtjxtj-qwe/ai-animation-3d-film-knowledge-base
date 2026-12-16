@@ -3,7 +3,7 @@
 > 状态：**独立审核通过，正式归档完成**  
 > 归档日期：`2026-12-17`  
 > 最终审核 HEAD：`17690398420a00721b3f0e62bac685661df5aab6`  
-> 本次归档提交 SHA：`__ARCHIVE_COMMIT_SHA__`（最终归档 HEAD 为其后的 SHA 回填提交，以交付消息与 `git rev-parse HEAD` 为准）  
+> 本次归档提交 SHA：`0f21372096b13b66e6d1437b04a1af9ed14de572`（最终归档 HEAD 为其后的 SHA 回填提交，以交付消息与 `git rev-parse HEAD` 为准）  
 > 分支名称：`learning/terrain-foundation-01`  
 > 基线 SHA：`03b745f1b84bd53221c5451332bc27abe4ed5219`  
 > 阶段实现提交 SHA：`9cff48970dd22afd9ba94b8a5bac9e6b0223a025`  
@@ -22,7 +22,7 @@
 | 基线 SHA | `03b745f1b84bd53221c5451332bc27abe4ed5219` |
 | `main` | 未修改（保持原状） |
 | 提交记录 | 阶段实现提交 `9cff48970dd22afd9ba94b8a5bac9e6b0223a025`（feat(terrain): complete stage 26 terrain foundation and spatial expression）；SHA 回填提交 `46f68a6c1bb794daf4a1222e621b33dd1091f498`（docs(terrain): record stage 26 implementation commit SHA）；独立审核修正提交见 §14；最终审核收尾提交 `b1f2c455a706c0df7ceb3da68fe3e4f3f18b8eb7`（fix(terrain): finalize stage 26 audit investigation and metrics），最终 HEAD 为其后的 SHA 回填提交（见 §15/交付消息）；`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录 |
-| 当前状态 | **独立审核通过，正式归档完成**（归档日期 2026-12-17；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `__ARCHIVE_COMMIT_SHA__`；详见 §16） |
+| 当前状态 | **独立审核通过，正式归档完成**（归档日期 2026-12-17；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `0f21372096b13b66e6d1437b04a1af9ed14de572`；详见 §16） |
 
 ## 2. 三门课程完成情况
 
@@ -159,7 +159,7 @@ GAP-182 合成数据非真实 DEM/假定垂直基准；GAP-183 投影/基准有�
 - SHA 回填提交（原阶段最终 HEAD）：`46f68a6c1bb794daf4a1222e621b33dd1091f498`（docs(terrain): record stage 26 implementation commit SHA）
 - 独立审核修正提交：`91865609162c0d9d2a383278de58d9806bed5aec`（fix(terrain): harden stage 26 mesh seams, tile bounds, and adapters）；修正后最终 HEAD 为其后的 SHA 回填提交（交付消息与 `git rev-parse HEAD` 为准）；`git log --oneline 03b745f1b84bd53221c5451332bc27abe4ed5219..HEAD` 可查完整记录
 - 最终审核收尾修正提交：`b1f2c455a706c0df7ceb3da68fe3e4f3f18b8eb7`（fix(terrain): finalize stage 26 audit investigation and metrics）；最终审核 HEAD（SHA 回填提交）为 `17690398420a00721b3f0e62bac685661df5aab6`
-- 正式归档提交：`__ARCHIVE_COMMIT_SHA__`（docs(terrain): archive stage 26 as independently approved）；最终归档 HEAD 为其后的 SHA 回填提交（以交付消息与 `git rev-parse HEAD` 为准）
+- 正式归档提交：`0f21372096b13b66e6d1437b04a1af9ed14de572`（docs(terrain): archive stage 26 as independently approved）；最终归档 HEAD 为其后的 SHA 回填提交（以交付消息与 `git rev-parse HEAD` 为准）
 - 分支推送：`origin learning/terrain-foundation-01`
 - 当前状态：**独立审核通过，正式归档完成**（2026-12-17）；审核结论、归档证据与保护项见 §16。
 
@@ -226,7 +226,7 @@ GAP-182 合成数据非真实 DEM/假定垂直基准；GAP-183 投影/基准有�
 | 归档日期 | `2026-12-17` |
 | 分支 / 仓库 | `learning/terrain-foundation-01` / `xtjxtj-qwe/ai-animation-3d-film-knowledge-base` |
 | 最终审核 HEAD | `17690398420a00721b3f0e62bac685661df5aab6` |
-| 本次归档提交 SHA | `__ARCHIVE_COMMIT_SHA__`（docs(terrain): archive stage 26 as independently approved） |
+| 本次归档提交 SHA | `0f21372096b13b66e6d1437b04a1af9ed14de572`（docs(terrain): archive stage 26 as independently approved） |
 | 最终归档 HEAD | 归档提交之后的 SHA 回填提交（以交付消息与 `git rev-parse HEAD` 为准） |
 | 状态变更 | `开发完成，等待独立审核` → **`独立审核通过，正式归档完成`** |
 | 技术验证记录 | 沿用最终审核收尾真实运行结果：**6/6 套件、77/77 PASS、0 FAIL**（TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 回归 12/12、Three.js 浏览器 QA 12/12、文档与索引检查 11/11 含 DOC-11）；Blender 16/16 对象 ok、重开验证通过、三轴 bounds 全部匹配、`winding_negative_total=3` 保留；`.blend` SHA256 `9311e192301e631f9f7d986c237229d517f80a53fb4827ea7467094613f070e4`；`assets/terrain_meshes.json` SHA256 `df651134697e1dadd2ccef4c986d67de86ed36e2eb0db799910675bd1f375516`；本次归档未重跑/改写技术测试与资产，仅新增归档一致性检查 |

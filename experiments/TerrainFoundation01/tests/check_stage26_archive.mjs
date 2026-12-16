@@ -49,8 +49,19 @@ add('A-02', '完整保留最终审核 HEAD 1769039… 于归档文档', AUDIT_SH
 
 // A-03 归档提交 SHA 一致且为 40 位，不是审核 HEAD，占位符已回填
 const archiveDocs = ['rootReadme', 'index', 'changelog', 'roadmap', 'expReadme', 'totalIndex', 'report', 'rootGaps'];
-const extractArchive = t => { const m = t.match(/本次归档提交 SHA[：:]\s*`?([0-9a-f]{40})`?/); return m ? m[1] : ''; };
-const shas = Object.fromEntries(archiveDocs.map(k => [k, extractArchive(text[k])]));
+const extractArchive = t => { const m = t.match(/本次归档提交 SHA[：:]?\s*`?([0-9a-f]{40})`?/); return m ? m[1] : ''; };
+const stage26DocText = k => {
+  const t = text[k];
+  const markers = {
+    roadmap: '## Stage 26 地形基础归档记录',
+    rootGaps: '**Stage 26 正式归档记录',
+    index: '## 46. 第二十六阶段',
+  };
+  if (!markers[k]) return t;
+  const i = t.indexOf(markers[k]);
+  return i >= 0 ? t.slice(i) : t;
+};
+const shas = Object.fromEntries(archiveDocs.map(k => [k, extractArchive(stage26DocText(k))]));
 const uniq = new Set(Object.values(shas).filter(Boolean));
 const noPlaceholder = archiveDocs.every(k => !text[k].includes('__ARCHIVE_COMMIT_SHA__'));
 const shaOk = Object.values(shas).every(s => /^[0-9a-f]{40}$/.test(s)) && uniq.size === 1 && [...uniq][0] !== AUDIT_SHA && noPlaceholder;
@@ -61,7 +72,7 @@ const summary = JSON.parse(read('experiments/TerrainFoundation01/validation/stag
 const sumOk = summary.totals?.suites === 6 && summary.totals?.suites_ok === 6 && summary.totals?.checks === 77 && summary.totals?.passed === 77 && summary.totals?.failed === 0;
 const docs77 = ['rootReadme', 'index', 'changelog', 'roadmap', 'expReadme', 'totalIndex', 'report'];
 const missing77 = docs77.filter(k => !text[k].includes('77/77'));
-add('A-04', '记录最终审核收尾真实 6/6 套件 77/77 PASS/0 FAIL 并保留机器可读汇总', 'stage26_test_summary 6/6 suites 77/77 checks 0 failed; docs mention 77/77', `totals=${JSON.stringify(summary.totals)} missingDocs=${missing77.join(',') || 'none'}`, sumOk && summary.ok === true && missing77.length === 0);
+add('A-04', '记录最终审核收尾真实 6/6 套件 77/77 PASS/0 FAIL 并保留机器可读汇总', 'stage26_test_summary 6/6 suites 77/77 checks 0 failed; docs mention 77/77', `totals=${JSON.stringify(summary.totals)} all_ok=${summary.all_ok} missingDocs=${missing77.join(',') || 'none'}`, sumOk && summary.all_ok === true && missing77.length === 0);
 
 // A-05 全部测试报告保留且结果一致
 const tj = n => JSON.parse(read(`experiments/TerrainFoundation01/validation/${n}`));

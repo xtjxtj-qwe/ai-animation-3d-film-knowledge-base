@@ -2,7 +2,7 @@
 
 > 分支：`learning/terrain-foundation-01`  
 > 基线：`03b745f1b84bd53221c5451332bc27abe4ed5219`  
-> 状态：**独立审核通过，正式归档完成**（归档日期 2026-12-17；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `__ARCHIVE_COMMIT_SHA__`；最终归档 HEAD 为其后 SHA 回填提交）  
+> 状态：**独立审核通过，正式归档完成**（归档日期 2026-12-17；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `0f21372096b13b66e6d1437b04a1af9ed14de572`；最终归档 HEAD 为其后 SHA 回填提交）  
 > 真实性等级：**GEOMETRY_VALIDATED**（教学合成数据/参数化教学地貌；非真实 DEM/GIS/工程模型）
 
 ## 1. 阶段与课程
@@ -76,7 +76,7 @@ TERR-01（坐标/高程/栅格/分析）
 
 ## 8. 正式归档记录（独立审核通过，2026-12-17）
 
-- 审核结论：**独立审核通过，正式归档完成**；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `__ARCHIVE_COMMIT_SHA__`（最终归档 HEAD 为其后 SHA 回填提交，以交付消息与 `git rev-parse HEAD` 为准）。
+- 审核结论：**独立审核通过，正式归档完成**；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `0f21372096b13b66e6d1437b04a1af9ed14de572`（最终归档 HEAD 为其后 SHA 回填提交，以交付消息与 `git rev-parse HEAD` 为准）。
 - 验证结果沿用最终审核收尾真实运行：**6/6 套件、77/77 PASS、0 FAIL**（TERR-01 18/18、TERR-02 10/10、TERR-03 14/14、GEN-TER 回归 12/12、Three.js 浏览器 QA 12/12、文档与索引检查 11/11 含 DOC-11）。
 - 归档证据：保留 `reports/KARST_NORMAL_ANOMALY_INVESTIGATION.md`、`validation/karst_normal_anomaly_report.json`、原始快照 `validation/karst_original_blender_geometry_report.json`、修正后 `validation/blender_geometry_report.json`、最新 `validation/mesh_metrics.json`、`validation/browser_qa_report.json`、`validation/stage26_test_summary.json` 与 `validation/document_check_report.json`；独立归档审计见 `validation/archive_consistency_report.json`。
 - GAP 与真实性：GAP-182～190 全部保持 OPEN；GAP-163、GAP-177、GAP-181 等历史 GAP 保持原状态 OPEN；真实性等级保持 **`GEOMETRY_VALIDATED`**，未提升为 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
