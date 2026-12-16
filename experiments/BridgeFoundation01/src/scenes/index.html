@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BRIDGE-FOUNDATION-01 · Stage 23 桥梁基础 Three.js 教学场景</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0f141a; font-family: "Microsoft YaHei", "PingFang SC", system-ui, sans-serif; color: #e8eef4; }
+  #scene { position: fixed; inset: 0; }
+  #hud { position: fixed; left: 18px; top: 16px; max-width: 600px; padding: 12px 16px; background: rgba(12, 18, 25, 0.8); border: 1px solid rgba(120, 160, 200, 0.28); border-radius: 10px; font-size: 13px; line-height: 1.55; pointer-events: none; }
+  .hud-title { font-size: 16px; font-weight: 700; color: #fff; margin-bottom: 4px; }
+  .hud-row { color: #c3d1de; } .hud-warn { color: #ffcf7a; }
+  #legend { position: fixed; right: 18px; bottom: 16px; display: flex; flex-wrap: wrap; gap: 8px; max-width: 640px; padding: 8px 12px; background: rgba(12, 18, 25, 0.74); border-radius: 8px; font-size: 11.5px; color: #cbd8e4; }
+  #legend .lg { display: inline-flex; align-items: center; gap: 4px; } #legend i { width: 10px; height: 10px; display: inline-block; border-radius: 2px; }
+  #panel { position: fixed; right: 16px; top: 16px; width: 270px; background: rgba(12, 18, 25, 0.88); border: 1px solid rgba(120, 160, 200, 0.28); border-radius: 10px; padding: 10px; box-sizing: border-box; font-size: 12px; }
+  #panel select, #panel input[type=range], #panel button { width: 100%; box-sizing: border-box; margin: 3px 0 8px; }
+  #panel select { background: #16232e; color: #e8eef4; border: 1px solid #34506a; border-radius: 5px; padding: 5px; }
+  #panel button { background: #1d3040; color: #dce8f2; border: 1px solid #3a5a76; border-radius: 5px; padding: 5px; cursor: pointer; }
+  #panel label { display: block; color: #9fb6ca; margin-top: 4px; }
+  .hint { position: fixed; left: 18px; bottom: 14px; font-size: 12px; color: #7f96aa; max-width: 660px; }
+</style>
+</head>
+<body>
+<div id="scene"></div>
+<div id="hud"></div>
+<div id="legend"></div>
+<div id="panel"></div>
+<div class="hint">拖拽旋转 · 滚轮缩放 · 右侧面板切换桥梁场景/参数变体/装配进度/视角 · 教学假设参数，非工程设计与规范符合性依据</div>
+<script src="../../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+<script src="../../../ArchitectureFoundation01/src/core/units.js"></script>
+<script src="../../config/bridge_params.js"></script>
+<script src="../core/layout.js"></script>
+<script src="../core/arch_axis.js"></script>
+<script src="../core/classifier.js"></script>
+<script src="../core/model.js"></script>
+<script src="../core/simulation.js"></script>
+<script src="./scene.js"></script>
+</body>
+</html>
