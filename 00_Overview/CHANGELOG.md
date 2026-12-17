@@ -17,6 +17,16 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-05-ARCHIVE-01 · Stage 30 ERO-02 正式归档）
+
+- 变更类型：状态升级（**已通过审核，正式归档**）；归档前历史状态：研究完成，等待独立审核（未正式归档）；真实性 **R0_RESEARCH** 不变。
+- 涉及条目：Stage 30 / ERO-02；分支 `learning/terrain-foundation-05`；审核通过日期 2026-12-17；正式归档日期 2026-12-17（实际执行日）。
+- 审核依据：TASK-11 内容提交 `5807ba899c084c6d168b63b5a3b842c94134cef2`、最新验证证据提交 `e0f770ec4bb97ad5a12d18a1136ce63fdcef9d7e`；归档前重新核对远程 HEAD 为后者，审核通过后无新增科学内容变更。
+- 变更内容：仅同步 `experiments/TerrainFoundation05/README.md`、`STAGE30_REPORT.md`、`evidence/EVIDENCE_INDEX.md`、`00_Overview/INDEX.md` §50、`00_Overview/GAPS.md`、全局路线图与根 README 的归档状态；不修改已审核研究正文、公式与数值例子，不新增科学内容。
+- 验证方式：`validation/stage30_docs_check.json`（D-01～D-20）20/20 PASS；仅文档/结构/关键表述检查，**不代表物理验证**，不能替代人工科学审核；阶段性质为研究与知识整理。
+- 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28/29；GAP-208～214 及历史 GAP 全部保持 OPEN；未启动 Stage 31；未创建新仓库、未制作样片。
+- 实际项目验证：否（研究阶段）。
+
 ## 2026-12-17（TERRAIN-FOUNDATION-05-TASK-11 · Stage 30 验证记录 HEAD 语义校准）
 
 - 变更类型：修改（验证记录字段语义）；阶段状态保持 **研究完成，等待独立审核（未正式归档）**；真实性 **R0_RESEARCH** 不变。

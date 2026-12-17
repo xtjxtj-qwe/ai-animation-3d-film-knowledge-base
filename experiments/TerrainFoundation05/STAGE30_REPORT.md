@@ -2,7 +2,7 @@
 
 > 阶段：Stage 30 · ERO-02 水力侵蚀与河流地貌
 > 分支：`learning/terrain-foundation-05`；实验目录：`experiments/TerrainFoundation05/`
-> 阶段状态：**研究完成，等待独立审核（未正式归档）**
+> 阶段状态：**已通过审核，正式归档**（归档日期 2026-12-17；归档前历史状态：研究完成，等待独立审核（未正式归档））
 > 真实性等级：**R0_RESEARCH**（研究/知识整理/技术路线评估；未开发完整侵蚀算法、未制作正式样片、未做物理验证）
 > 日期：2026-12-17（Asia/Shanghai）
 
@@ -20,7 +20,7 @@
 | 上游归档提交 | `ac61dabbaf710233470267dbb91a32dc57e4b43f`（Stage 29 归档） |
 | 上游最终审核提交 | `890cd583d6dbf4b588059095983915e24bcc10f2` |
 | main 基线 | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（未修改） |
-| 当前状态 | 研究完成，等待独立审核；**未归档**；未启动 Stage 31 |
+| 当前状态 | 已通过审核并正式归档（归档日期 2026-12-17；归档前历史状态：研究完成，等待独立审核（未正式归档））；不启动 Stage 31 |
 
 ## 1. 任务完成情况
 
@@ -136,7 +136,7 @@
 - **main 未修改**：`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`。
 - **Stage 26/27/28/29 未修改**：所有变更仅发生在 `learning/terrain-foundation-05` 分支与 `experiments/TerrainFoundation05/` 目录（及 `00_Overview/GAPS.md` 的 GAP 追加）。
 - **Stage 29 归档提交** `ac61dabbaf710233470267dbb91a32dc57e4b43f` 存在且未改。
-- 未创建新仓库；未启动 Stage 31；未开发完整侵蚀引擎；未制作正式样片；未归档 Stage 30。
+- 未创建新仓库；未启动 Stage 31；未开发完整侵蚀引擎；未制作正式样片；Stage 30 已通过审核并正式归档（见 §8C）。
 - 3 个用户 `.miora` 文件保持未跟踪、未提交。
 
 ## 8. 验证边界（重要）
@@ -170,11 +170,24 @@
 | TASK-11 | 验证记录 HEAD 语义校准：JSON 字段改为 `checked_content_head`（被实际检查的内容提交）、`checked_content_head_is_verified`（运行时被检查文件相对该提交无未提交修改）、`validation_record_note`（说明随后只更新本 JSON 的证据提交不改变被检查的源文档与脚本，分支最新 HEAD 与 `checked_content_head` 不同属正常，不自引用、不制造循环提交）；停用 `checked_head_is_actual_head: true`；20/20 PASS、R0_RESEARCH、GAP 与保护信息未变 | `tests/check_stage30_docs.mjs`、`validation/stage30_docs_check.json`、`evidence/EVIDENCE_INDEX.md`、`README.md` |
 | 全局/自动检查 | 交叉核对控制体边界、入渗不重复计入、速率/累计不混用、Stream Power 量纲、Manning 区分、\(G_{\mathrm{in}}/D\) 方向、阶段文档一致；`check_stage30_docs.mjs` 增至 20 项（D-01～D-20），新增控制体/入渗抵消/Stream Power/Manning 区分/\(G_{\mathrm{in}}\) 与 \(D\) 方向/公式一致性检查；自动检查不能替代人工公式审核 | `tests/check_stage30_docs.mjs`、`validation/stage30_docs_check.json`、`evidence/EVIDENCE_INDEX.md` |
 
-> 第二轮修正仍属 **R0_RESEARCH**；阶段状态保持 **研究完成，等待独立审核（未正式归档）**；不关闭 GAP-208～214，不修改 Stage 26/27/28/29，不启动 Stage 31。TASK-10 为第二轮审核后的术语方向校准（\(G_{\mathrm{in}}\) 输入 / \(D\) 输出），不改变任何公式与数值例子。
+> 第二轮修正仍属 **R0_RESEARCH**；归档前历史状态为 **研究完成，等待独立审核（未正式归档）**，现已通过审核并正式归档（见 §8C）；不关闭 GAP-208～214，不修改 Stage 26/27/28/29，不启动 Stage 31。TASK-10 为第二轮审核后的术语方向校准（\(G_{\mathrm{in}}\) 输入 / \(D\) 输出），不改变任何公式与数值例子。
+
+## 8C. 正式归档记录（2026-12-17）
+
+| 项 | 内容 |
+|---|---|
+| 审核通过日期 | 2026-12-17 |
+| 正式归档日期 | 2026-12-17（实际执行日期） |
+| 审核依据提交 | TASK-11 内容提交 `5807ba899c084c6d168b63b5a3b842c94134cef2`；最新验证证据提交 `e0f770ec4bb97ad5a12d18a1136ce63fdcef9d7e`（归档前重新核对远程 HEAD） |
+| 文档一致性检查 | `validation/stage30_docs_check.json`（D-01～D-20）20/20 PASS；仅文档/结构/关键表述检查，**不代表物理验证**，不能替代人工科学审核 |
+| 真实性等级 | **R0_RESEARCH**，不升级 |
+| 阶段性质 | 研究与知识整理；未实现侵蚀求解器、未制作正式样片、未做物理验证 |
+
+归档仅同步状态与索引：不修改已审核科学研究正文、水量平衡公式与数值例子、Stream Power 公式与量纲、Manning 研究结论、TASK-10 通量方向定义；不关闭 GAP-208～214；不修改 main 与 Stage 26/27/28/29；不创建 Stage 31，不启动下一阶段。本次归档后等待独立审核。
 
 ## 9. 下一步（仅建议，不自动启动）
 
-- 等待独立审核；**不自行归档 Stage 30，不启动 Stage 31**。
+- Stage 30 已通过审核并正式归档；**不启动 Stage 31**，后续实验仅作建议，不自动启动。
 - 审核通过后，后续阶段可按 `STAGE30_TECHNICAL_ASSESSMENT.md` §2.3 的最小实验顺序推进（SPL → Exner → MPM → 浅水 → Stage 29 契约对接 → 同源展示）。
 - 后续课程承接：ERO-03（重力/滑坡/泥石流）、ERO-04（风沙）、ERO-05（冰川）、ERO-06（海岸）、ERO-07（三维表现与综合动画）。
 

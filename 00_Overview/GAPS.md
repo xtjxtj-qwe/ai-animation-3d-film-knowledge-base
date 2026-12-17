@@ -330,9 +330,9 @@
 
 > **Stage 29 TASK-06 独立审核定点修正进展（2026-12-17，GAP 全部保持 OPEN）**：`grid_nodes` 改用节点控制面积（角 A/4、边 A/2、内 A），17×17 节点贡献面积由 15,200,921.5228722 m² 修正为 13,465,176.1586688 m²（16×16 物理足迹），最大贡献面积 1,683,147.0198336004→1,656,847.8476487002 m²，基准体积 56,065,785,025.69032→50,332,052,655.52453 m³；`volumeLedger` 检查字段由 5 扩展为 15 并显式报告 NoData 错配面积；该修正属于 GAP-203/GAP-205 的进展补充，**不得据此关闭任何 GAP**，不新增/重编号 GAP，修正前 HEAD `50646b17908585657ef0667b09e53fdcbef0a81a` 完整保留。详见 `experiments/TerrainFoundation04/STAGE29_GAP.md`、`STAGE29_REPORT.md` §12 与 `validation/stage29_task06_summary.json`。
 
-## TERRAIN-FOUNDATION-05 / Stage 30 GAP 记录（ERO-02 研究完成，等待独立审核；未归档）
+## TERRAIN-FOUNDATION-05 / Stage 30 GAP 记录（ERO-02 已通过审核，正式归档；2026-12-17）
 
-> 分支 `learning/terrain-foundation-05`，基线 `d93430a4e1ce7442d3448a551a1121145c8e88aa`，实验目录 `experiments/TerrainFoundation05/`。本阶段性质为**研究、知识整理、技术路线评估**（真实性等级 **R0_RESEARCH**；不开发完整侵蚀算法、不制作正式样片、未归档、未启动 Stage 31）。新增 **GAP-208～214 全部 OPEN**；**GAP-182～207 及历史 GAP 全部保持 OPEN**，未关闭、未合并、未重编号。Stage 29 已归档成果（归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f`、最终审核提交 `890cd583d6dbf4b588059095983915e24bcc10f2`）未修改。
+> 分支 `learning/terrain-foundation-05`，基线 `d93430a4e1ce7442d3448a551a1121145c8e88aa`，实验目录 `experiments/TerrainFoundation05/`。本阶段性质为**研究、知识整理、技术路线评估**（真实性等级 **R0_RESEARCH**；不开发完整侵蚀算法、不制作正式样片；Stage 30 已通过审核并正式归档，归档日期 2026-12-17，依据提交 `5807ba899c084c6d168b63b5a3b842c94134cef2` / `e0f770ec4bb97ad5a12d18a1136ce63fdcef9d7e`；不启动 Stage 31）。新增 **GAP-208～214 全部 OPEN**；**GAP-182～207 及历史 GAP 全部保持 OPEN**，未关闭、未合并、未重编号。Stage 29 已归档成果（归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f`、最终审核提交 `890cd583d6dbf4b588059095983915e24bcc10f2`）未修改。
 
 | ID | 问题/缺口 | 领域 | 日期 | 优先级 | 状态 | 现状与关闭条件 |
 |---|---|---|---|---|---|---|
@@ -344,4 +344,4 @@
 | GAP-213 | 泥沙供应限制（tools/cover）、河床材料/植被/岩性参数场未建模 | 泥沙/参数台账 | 2026-12-17 | P2 | OPEN | 现状：仅文献说明供应限制与河床材料/植被/岩性影响（R-30-06 等），未建参数场、未做敏感性/不确定性分析。关闭条件：建立参数来源/敏感性记录，实现供应限制或明确声明模型局限，验证质量守恒与边界通量。详见 `STAGE30_GAP.md`。 |
 | GAP-214 | 非等距网格 + 多过程耦合的守恒与数值稳定性未验证 | 数值方法/守恒 | 2026-12-17 | P2 | OPEN | 现状：继承 Stage 29 非等距网格与节点控制面积口径，但多过程（水流+侵蚀+输沙）耦合的时间步稳定性、CFL、边界通量入账未实现/未测试；Landlab 坡面流组件对 Stage 29 非等距 DEM（dx=190.332348 m，dy=276.35 m）的适配未验证，仅提出重采样/面积/高程/水量误差/边界/原始 DEM 对照的 A1～A7 适配实验设计（未执行），未修改 Stage 29 数据契约。关闭条件：在多过程最小实验中验证时间步收敛、非等距网格面积/坡度正确性、全局质量账本守恒（含边界通量），并完成 A1～A7 网格适配对照。详见 `STAGE30_GAP.md`。 |
 
-> **Stage 30 记录（研究完成，等待独立审核；未归档）**：完成 TASK-01～05 六份研究/评估报告（`STAGE30_RUNOFF_RESEARCH.md`、`STAGE30_RIVER_GEOMORPHOLOGY.md`、`STAGE30_EROSION_MODELS.md`、`STAGE30_TOOLS_RESEARCH.md`、`STAGE30_3D_VISUALIZATION_DESIGN.md`、`STAGE30_TECHNICAL_ASSESSMENT.md`）及 `STAGE30_REFERENCES.md`、`STAGE30_REPORT.md`、`README.md`、`STAGE30_GAP.md`、证据索引与文档一致性检查；真实性等级 **R0_RESEARCH**，严禁声称已实现真实水力侵蚀/河流地貌演化/泥沙输运；未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28/29 目录；未开发完整侵蚀引擎、未制作正式样片、未启动 Stage 31、未归档 Stage 30；GAP-208～214 与历史 GAP 全部保持 OPEN。
+> **Stage 30 记录（已通过审核，正式归档；2026-12-17）**：完成 TASK-01～05 六份研究/评估报告（`STAGE30_RUNOFF_RESEARCH.md`、`STAGE30_RIVER_GEOMORPHOLOGY.md`、`STAGE30_EROSION_MODELS.md`、`STAGE30_TOOLS_RESEARCH.md`、`STAGE30_3D_VISUALIZATION_DESIGN.md`、`STAGE30_TECHNICAL_ASSESSMENT.md`）及 `STAGE30_REFERENCES.md`、`STAGE30_REPORT.md`、`README.md`、`STAGE30_GAP.md`、证据索引与文档一致性检查；真实性等级 **R0_RESEARCH**，严禁声称已实现真实水力侵蚀/河流地貌演化/泥沙输运；未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28/29 目录；未开发完整侵蚀引擎、未制作正式样片、未启动 Stage 31；Stage 30 已通过审核并正式归档（2026-12-17；20/20 PASS 为文档/结构检查，非物理验证）；GAP-208～214 与历史 GAP 全部保持 OPEN。

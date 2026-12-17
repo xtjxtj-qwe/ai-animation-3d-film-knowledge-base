@@ -2800,7 +2800,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ### 48.3 课程体系、GAP 与边界
 
-- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
+- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30（ERO-02）已于 2026-12-17 通过审核并正式归档（见 §50），Stage 31 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
 - **新增 GAP-191～200 全部 OPEN**（侵蚀核心求解器/数据契约与质量账本、非等距 dx/dy 算法、水力基准、重力失稳、风蚀、冰川/海岸、三维表达、参数台账、工具许可/环境、真实性自动治理）；**GAP-182～190 及历史 GAP 均保持 OPEN**，不关闭/不合并/不重编号。
 - 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、未修改/覆盖 Stage 23～27 归档成果、未新建仓库、未写核心代码/侵蚀引擎/Demo、未把植被/道路/隧道/建筑/桥梁工程耦合混入；与 Stage 26/27 关联为只读初始条件与数据契约，与机械/桥梁通用模块仅保留未来接口关联，不迁移其工程/运动学等级。
 
@@ -2839,7 +2839,7 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 
 ## 50. 第三十阶段 · 水力侵蚀与河流地貌基础研究（Stage 30 / ERO-02）
 
-> 分支 `learning/terrain-foundation-05`；基线 `d93430a4e1ce7442d3448a551a1121145c8e88aa`；实验目录 `experiments/TerrainFoundation05/`。阶段状态：**研究完成，等待独立审核（未正式归档）**；性质：研究、知识整理、技术路线评估；**不开发完整侵蚀算法、不制作正式样片、不做物理验证**。真实性等级 **R0_RESEARCH**（未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
+> 分支 `learning/terrain-foundation-05`；基线 `d93430a4e1ce7442d3448a551a1121145c8e88aa`；实验目录 `experiments/TerrainFoundation05/`。阶段状态：**已通过审核，正式归档**（归档日期 2026-12-17；归档前历史状态：研究完成，等待独立审核（未正式归档））；性质：研究、知识整理、技术路线评估；**不开发完整侵蚀算法、不制作正式样片、不做物理验证**。真实性等级 **R0_RESEARCH**（未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
 
 ### 50.1 交付与研究结论
 
@@ -2848,11 +2848,17 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - 与 Stage 29 衔接：继承 `terrain-erosion-grid-v1`、独立 dx/dy、节点控制面积、D8/Priority-Flood、`massLedger`；**未修改 Stage 29 任何文件**；接口不足（降雨/入渗/糙率/河道中心线）记录为兼容性 GAP-208/GAP-210；Landlab 非等距网格（dx=190.332348 m，dy=276.35 m）适配未验证，仅提出 A1～A7 适配实验设计。
 - 工具核对要点：Landlab（MIT，`StreamPowerEroder` 源码 \(E=KA^mS^n-sp_{crit}\)，无 sediment flux 表述；`OverlandFlow`/`OverlandFlowBates`/`KinwaveImplicitOverlandFlow` 静态源码核对，未运行）；CAESAR-Lisflood（CSDMS 条目确认，论文 DOI `10.1002/esp.3478`，Earth Surface Processes and Landforms 38(15), 1897–1906, 2013；原 GitHub URL 404，未安装运行）；CHILD（CSDMS，TIN，许可待核）；Badlands（LGPL-3.0+，长期演化）；FastScape（**顶层 BSD-3-Clause；核心依赖 fastscapelib-fortran 与 fastscapelib 为 GPL-3.0**，运行时依赖 xarray-simlab BSD-3/numba BSD/numpy BSD-3，不得由顶层 BSD 推断整个依赖栈为 BSD，法务待确认）；GRASS GIS `r.sim.water`（Saint Venant 坡面流，输出水深/流量；`rain` = rainfall excess 源项）；WhiteboxTools（已标记 legacy 迁移 Next Gen）；Whitebox Next Gen（open-core，700+ 工具，非 LEM）。
 - 文档一致性检查：`tests/check_stage30_docs.mjs` → `validation/stage30_docs_check.json`（20 项：结构/引用/GAP/保护 + 控制体与入渗抵消、\(G_{\mathrm{in}}\)/\(D\) 方向、Stream Power 三定义、Manning 经典/阻力闭合区分等关键公式表述；不代表物理验证，不能替代人工公式审核）。
-- 审核修正记录：第一轮 TASK-01～06（水量平衡量纲、Manning n 单位、OverlandFlow 研究、FastScape 许可分层、CAESAR DOI、公式单位表）；第二轮 TASK-07～09（控制体拆分与入渗抵消、Stream Power 三定义与量纲、Manning 经典关系与阻力闭合区分）；TASK-10（\(G_{\mathrm{in}}\) = 外部地下水进入土壤控制体的输入、\(D\) = 离开土壤控制体的输出，土壤水向地下水补给计入 \(D\)、毛管上升计入 \(G_{\mathrm{in}}\)）；仍属 R0_RESEARCH，等待独立审核（未归档）。
+- 审核修正记录：第一轮 TASK-01～06（水量平衡量纲、Manning n 单位、OverlandFlow 研究、FastScape 许可分层、CAESAR DOI、公式单位表）；第二轮 TASK-07～09（控制体拆分与入渗抵消、Stream Power 三定义与量纲、Manning 经典关系与阻力闭合区分）；TASK-10（\(G_{\mathrm{in}}\) = 外部地下水进入土壤控制体的输入、\(D\) = 离开土壤控制体的输出，土壤水向地下水补给计入 \(D\)、毛管上升计入 \(G_{\mathrm{in}}\)）；归档前历史状态为研究完成、等待独立审核（未归档）；现已通过审核并正式归档（归档日期 2026-12-17，依据提交 `5807ba899c084c6d168b63b5a3b842c94134cef2` 与 `e0f770ec4bb97ad5a12d18a1136ce63fdcef9d7e`），仍属 R0_RESEARCH。
 
 ### 50.2 GAP、保护与边界
 
 - 新增 **GAP-208～214 全部 OPEN**（产流/契约字段、侵蚀/输沙求解器与参数、河岸侧蚀/曲流、工具运行与许可、三维动画契约、泥沙供应/参数场、非等距多过程耦合）；**GAP-182～207 及历史 GAP 全部保持 OPEN**。
-- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；未启动 Stage 31、未归档 Stage 30。
+- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；未启动 Stage 31；Stage 30 已通过审核并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）。
 - 边界：严禁声称已实现真实水力侵蚀/河流地貌演化/泥沙输运/通过物理验证；高度变化≠泥沙输运量（需 Stage 29 `massLedger` 的 \((1-\lambda)\) 换算）；不能通过修改高度贴图声称完成真实水力侵蚀。
 - 证据入口：`experiments/TerrainFoundation05/README.md`、`STAGE30_REPORT.md`、`STAGE30_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`validation/stage30_docs_check.json`。
+
+### 50.3 正式归档记录（2026-12-17）
+
+- 审核通过日期 2026-12-17；正式归档日期 2026-12-17；审核依据：TASK-11 内容提交 `5807ba899c084c6d168b63b5a3b842c94134cef2` 与最新验证证据提交 `e0f770ec4bb97ad5a12d18a1136ce63fdcef9d7e`（归档前复核远程 HEAD）。
+- 文档一致性检查 `validation/stage30_docs_check.json`：20/20 PASS（D-01～D-20），仅文档/结构/关键表述检查，**不代表物理验证**，不替代人工科学审核。
+- 真实性等级保持 **R0_RESEARCH**；阶段性质为研究与知识整理，不代表物理验证或算法验证。归档不新增科学内容、不改公式与数值例子、不关闭 GAP-208～214、不改其他阶段状态与统计口径。
