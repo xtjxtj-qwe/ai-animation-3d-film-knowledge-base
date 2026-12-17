@@ -1,16 +1,16 @@
 {
   "stage": "Stage 30 / ERO-02",
   "task": "文档、引用结构、GAP 与保护一致性检查",
-  "checked_at_utc": "2026-12-17T10:08:06.067Z",
-  "checked_head": "7080a0c58640adbb46047bbd988b41c055613dee",
+  "checked_at_utc": "2026-12-17T10:29:08.067Z",
+  "checked_head": "27017a73ceda337a07bb9308c5a41a1a7c91de7c",
   "checked_head_is_actual_head": true,
   "checked_branch": "learning/terrain-foundation-05",
   "baseline": "d93430a4e1ce7442d3448a551a1121145c8e88aa",
-  "scope": "docs-reference-gap-protection-structure-only-not-physics-validation",
+  "scope": "docs-reference-gap-protection-structure-and-key-scientific-expressions-only-not-physics-validation",
   "truthfulness_level": "R0_RESEARCH",
-  "scope_note": "本检查仅验证文档/引用/索引/GAP/保护结构与声明完整性；不代表物理验证，不证明算法数值正确、水文/侵蚀/泥沙模型已实现或已校准。Stage 30 为研究阶段，无算法代码、无侵蚀求解器、无三维资产。",
-  "total": 9,
-  "passed": 9,
+  "scope_note": "本检查仅验证文档/引用/索引/GAP/保护结构与声明完整性，以及关键科学表述一致性（Manning n 量纲 s·m⁻¹ᐟ³、水量平衡速率/累计形式、OverlandFlow 研究章节、FastScape 许可分层、CAESAR-Lisflood DOI、公式与变量单位表）；不代表物理验证，不证明算法数值正确、水文/侵蚀/泥沙模型已实现或已校准，不能替代人工科学审核。Stage 30 为研究阶段，无算法代码、无侵蚀求解器、无三维资产。",
+  "total": 16,
+  "passed": 16,
   "failed": 0,
   "ok": true,
   "checks": [
@@ -34,7 +34,7 @@
     },
     {
       "id": "D-04",
-      "description": "参考文献编号完整定义且均被正文引用（R-30-01..17 / O-30-01..09 / S-30-01..02）",
+      "description": "参考文献编号完整定义且均被正文引用（R-30-01..20 / O-30-01..15 / S-30-01..02）",
       "passed": true,
       "detail": "ok"
     },
@@ -65,6 +65,48 @@
     {
       "id": "D-09",
       "description": "阶段状态：研究完成等待审核、未归档、未启动 Stage 31、R0_RESEARCH",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "D-10",
+      "description": "Manning n 单位：SI 量纲 s·m⁻¹ᐟ³（不得标为无量纲），公式含变量/单位/适用条件",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "D-11",
+      "description": "水量平衡：速率形式与累计量形式区分、六概念、GRASS rain 口径、简化假设",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "D-12",
+      "description": "Landlab OverlandFlow 研究：组件、字段/参数、职责区分、网格适配未验证、有条件结论",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "D-13",
+      "description": "FastScape 许可区分：顶层 BSD-3-Clause 与核心依赖 GPLv3 分层，不作整体 BSD 推断，法务待确认",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "D-14",
+      "description": "CAESAR-Lisflood 论文 DOI 10.1002/esp.3478、卷期页码、来源类型与未安装运行声明",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "D-15",
+      "description": "公式与变量单位表：水量平衡/Manning/剪切应力/Stream Power/SPL/Exner/输沙率含单位与限制",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "D-16",
+      "description": "阶段状态与 GAP 一致性：审核修正说明、GAP-208～214 仍 OPEN、未归档/未启动 Stage31、R0 不升级",
       "passed": true,
       "detail": "ok"
     }
