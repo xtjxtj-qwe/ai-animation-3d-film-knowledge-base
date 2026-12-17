@@ -1,6 +1,6 @@
 # Stage 32 算法：风沙通量、饱和松弛与 Exner 床面演化
 
-> 真实性：P2_EMPIRICAL_PROCESS（经验闭合 + 质量守恒离散）；元胞自动机对照模型为 P0/P1 教学近似。代码：`src/wind.js`、`src/exner1d.js`、`src/exner2d.js`、`src/ca_compare.js`。所有参数默认值见 `config/defaults.json`。
+> 真实性：P2_EMPIRICAL_PROCESS（经验闭合 + 质量守恒离散）；元胞自动机对照模型为 P0/P1 教学近似。代码：`src/wind.js`、`src/thickness_update.js`、`src/exner1d.js`、`src/exner2d.js`、`src/ca_compare.js`。所有参数默认值见 `config/defaults.json`。FIX-01/02/03 修订见 §2.5、§3.4、§4。
 
 ## 0. 模型台账（TASK-02 九项字段逐模型核对）
 
@@ -58,7 +58,7 @@
 
 ### M6 沙源受限与活性层
 - **资料**：AeoLiS 文档 R-14（供给限制 `min(∂m_a/∂t, ...)` 结构，仅作对照）；Kok et al. (2012) R-13 关于沙源与跃移层的讨论。
-- **公式**：可动沙层厚度 `h_k >= 0` 覆盖在固定基底 `b_k` 上，`z_k=b_k+h_k`；侵蚀需求超过可用沙量时 `Q_out = Q_in + min(Q_demand, h_k ρ_bulk A_k / Δt)`，并在被截断时记 `sourceExhaustedEvents`；厚度触零夹到 0 并记 `clampedVolume_m3`。
+- **公式**：可动沙层厚度 `h_k >= 0` 覆盖在固定基底 `b_k` 上，`z_k=b_k+h_k`；侵蚀需求超过可用沙量时 `Q_out = Q_in + min(Q_demand, h_k ρ_bulk A_k / Δt)`，并在被截断时记 `sourceExhaustedEvents`；厚度预测值触负时夹到 0，夹零量为 `clampedVolume_m3 = (|Δh| - h_before)·A >= 0`（仅诊断，不是外部输入/边界输出/额外侵蚀，不进入守恒账本公式）；夹零事件次数记 `clampedEvents`。
 - **变量与 SI 单位**：`h_k`、`b_k`、`z_k` m；`Q` kg/s；`ρ_bulk` kg/m³；`A_k` m²；`Δt` s。
 - **适用范围**：有限厚度的松散沙层；沙丘表面活性层、薄覆盖层与硬质基底；NoData 与零厚度单元不侵蚀。
 - **前提假设**：活性层内沙量均一可用；基底不可侵蚀；无外部持续点/面沙源（2D 边界入流固定为 0）。
@@ -73,6 +73,7 @@
   - 每次轮询：随机选格点 `i`；若 `slab_i>0` 且非阴影，取走 1 个沙板，沿下风向每次跳 `hopLength_cells` 格；落入阴影区立即沉积；否则以概率 `p_sand`（落点有沙）或 `p_bare`（落点裸基底）沉积，未沉积则继续跳跃；越过边界记边界流出；最多 `maxHops` 次后沉积在最后格点。
   - 迭代：`iterations` 轮，每轮 `n` 次随机轮询（有放回）；阴影区按轮次重算。
 - **变量与 SI 单位**：沙板数（整数，无物理质量单位，以 `slabThickness_m` m 定义换算 `m³`）；`θ_s` 度；`hopLength_cells` 格；`p_sand`、`p_bare` 无量纲概率；`seed` 整数；`iterations` 轮；`dx` m。
+- **初始离散化（FIX-03）**：真实初始状态为整数沙板 `initialSlabs`；`initialThickness_m[i] = initialSlabs[i] · slabThickness_m` 为离散化后的初始厚度；原始平滑剖面保存在独立字段 `requestedInitialThickness_m`。离散化差异记录在 `quantization`（`requestedInitialVolume_m3`、`discretizedInitialVolume_m3`、`quantizationErrorVolume_m3`、`maxAbsThicknessError_m`），它是初始条件表征差异，**不属于沙量输运账本**；输运账本只在整数沙板状态上闭合。
 - **适用范围**：与连续模型的结构/方向对照实验；展示离散随机规则也能产生向下风向迁移与质量守恒；不得用于通量、速度或时间尺度预测。
 - **前提假设**：沙板不可压缩、每板等量；坡度由板数表示；无风场、无阈值、无黏聚力、无植被、无垮塌（休止角）与横向耦合。
 - **参数来源**：`slabThickness_m=0.2 m`、`θ_s=15°`、`p_sand=0.6`、`p_bare=0.4`、`hopLength_cells=1`、`maxHops=12`、`iterations=500`、`seed=42` 均为合成教学值（`config/defaults.json` 与 `validation/stage32_ca_comparison.json`），未经标定。
@@ -161,8 +162,15 @@ Q_i=q_i\,w,\qquad A_i=\Delta x\,w
    - `q_relaxed = relaxSaturatedFlux(q_in=q_face[i], q_sat=q_sat,i, ds=dx, Ls)`
    - 若 `q_relaxed>q_in`（侵蚀需求）：可用最大侵蚀质量流率 `R_erode = h_i rho_bulk A_i / dt`；`q_out = q_in + min(q_relaxed-q_in, R_erode)`；若被截断记 `sourceExhaustedEvents++`。
    - 若 `q_relaxed<=q_in`：`q_out=q_relaxed`（沉积）。
-   - `dh_i = dt(q_in-q_out)/(rho_bulk dx)`；`h_i += dh_i`；若数值上略低于 0 则夹到 0 并记录 `clampedVolume_m3`。
-4. 记账：`inflow += dt·q_face[0]·w/rho`；`outflow += dt·q_face[N]·w/rho`；侵蚀/沉积按 `|dh|·A` 累计。
+   - `dh_i = dt(q_in-q_out)/(rho_bulk dx)`；`h_i += dh_i`；若预测厚度 `< 0` 则夹到 0：实际侵蚀量记 `|Δh|·A`，超出可用沙量的被夹零部分记 `clampedVolume_m3 = (|Δh| - h_before)·A >= 0`（诊断量），并 `clampedEvents++`；见 §2.5。
+4. 记账：`inflow += dt·q_face[0]·w/rho`；`outflow += dt·q_face[N]·w/rho`；侵蚀/沉积按实际更新量累计（由 `src/thickness_update.js` 的 `applyThicknessDelta` 统一返回）。
+
+### 2.5 夹零语义（FIX-01 统一规则）
+
+`applyThicknessDelta` 同时用于 1D/2D：
+- 未触零：`erodedVolume_m3 = -Δh·A`（或 `depositedVolume_m3 = Δh·A`），`clampedVolume_m3 = 0`。
+- 触零（`h_before + Δh < 0`）：`thickness = 0`，`erodedVolume_m3 = h_before·A`，`clampedVolume_m3 = (-Δh - h_before)·A > 0`。
+- `clampedVolume_m3` 恒为非负夹零体积，**不是**边界输入、边界输出、外部沙源或额外侵蚀量，**不进入**账本公式（公式仍为 `residual = initial + inflow - outflow - final`）。夹零造成的真实质量差如实留在 `residual_m3`，不得用改公式掩盖。正常基准实验只出现机器精度级夹零量（~1e−18–1e−16 m³，来自供给截断后浮点舍入）；专项测试同时覆盖纯函数强制超量夹零与真实运行的夹零事件（`D1-14`、`D1-15`、`D2-21`）。
 
 风向 `windDirection=-1` 时数组按风向上游重排计算后逆序还原；`x_m` 保持原坐标系，位移符号按风向记录。
 
@@ -178,8 +186,8 @@ Q_i=q_i\,w,\qquad A_i=\Delta x\,w
 
 ### 2.4 输出与账本
 
-- `ledger`: `initialVolume_m3`, `finalVolume_m3`, `boundaryInflowVolume_m3`, `boundaryOutflowVolume_m3`, `erosionVolume_m3`, `depositionVolume_m3`, `clampedVolume_m3`, `residual_m3`, `sourceExhaustedEvents`。
-- `stepLedgers`: 每一步一条记录，字段 `step, time_s, initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3, boundaryOutflowVolume_m3, erosionVolume_m3, depositionVolume_m3, residual_m3`；逐步残差 `residual = initial + inflow - outflow - final`。注意：`erosion/deposition` 是过程量（可能大于净变化），且与 `residual` 无直接恒等关系；`clampedVolume_m3` 是浮点触零修正量（量级 ~1e−18 m³，不是质量源）。
+- `ledger`: `initialVolume_m3`, `finalVolume_m3`, `boundaryInflowVolume_m3`, `boundaryOutflowVolume_m3`, `erosionVolume_m3`, `depositionVolume_m3`, `clampedVolume_m3`（非负夹零量，诊断用）, `clampedEvents`, `residual_m3`, `sourceExhaustedEvents`。
+- `stepLedgers`: 每一步一条记录，字段 `step, time_s, initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3, boundaryOutflowVolume_m3, erosionVolume_m3, depositionVolume_m3, clampedVolume_m3, residual_m3`；逐步残差 `residual = initial + inflow - outflow - final`。注意：`erosion/deposition` 是过程量（可能大于净变化），且与 `residual` 无直接恒等关系；`clampedVolume_m3` 是非负夹零诊断量（基准实验中量级 ~1e−18 m³，不是质量源，也不计入输入/输出/侵蚀）。
 - 闭合关系：`residual = initial + inflow - outflow - final`；另由更新式：`final = initial + inflow - outflow + deposition - erosion`。
 - `migration`: 初始/最终质量加权质心、`centroidDisplacement_m`、`centroidVelocity_m_s`、峰值索引位移、`estimateSpeed_m_s`。
 - `snapshots`: 每 `sampleEvery` 步记录厚度、床面高程、质心。
@@ -200,7 +208,7 @@ Q_i=q_i\,w,\qquad A_i=\Delta x\,w
    - 有效过流宽度 `W_eff=|cx|·Ly+|cy|·Lx`；沿风向单元平均弦长 `ds=A_k/W_eff`。
    - 入流单宽通量 `q_in=Q_in/W_eff`；目标出流 `q_target=relaxSaturatedFlux(q_in, q_sat,k, ds, Ls)`；目标总流率 `Q_target=q_target·W_eff`。
    - 侵蚀需求 `Q_target>Q_in` 时，上限 `R_erode=h_k rho_bulk A_k/dt`；`Q_out=min(Q_target, Q_in+R_erode)`，触发上限记 `sourceExhaustedEvents`；否则 `Q_out=Q_target`。
-   - 体积变化 `dV=dt(Q_in-Q_out)/rho_bulk`；`h_k+=dV/A_k`；负值夹零并记 `clampedVolume`。
+   - 体积变化 `dV=dt(Q_in-Q_out)/rho_bulk`；`h_k+=dV/A_k`；预测为负时通过 `applyThicknessDelta` 夹零并记非负 `clampedVolume_m3`（§2.5 语义）。
    - 出流按宽度比例分配到下游面：`fracX=|cx|·Ly/W_eff`，`fracY=|cy|·Lx/W_eff`；`Qx_out=Q_out·fracX`，`Qy_out=Q_out·fracY`。若下游为边界外或 NoData，则记入 `boundaryOutflowRate`，不存入内部面；否则写入相应下游面（带符号）。
 3. 累加 `boundaryOutflowVolume += dt·boundaryOutflowRate/rho` 与侵蚀/沉积量。每步重置面通量数组。
 
@@ -210,18 +218,26 @@ Q_i=q_i\,w,\qquad A_i=\Delta x\,w
 
 `windSequence=[{fromDeg, steps, frictionVelocity_m_s|windSpeed_m_s?}, ...]` 按每步展开；总步数不足时重复最后一项，超出截断；每步重新计算方向、`u*`、`q_sat` 与坡度反馈。用于风向旋转/交替实验。
 
-### 3.4 稳定性与账本
+### 3.4 稳定性与账本（FIX-02 修正）
 
-`dtMax_s = cfl · minSpan · h_ref / (q_sat,bound/rho_bulk)`，`minSpan` 为所有有效单元最小控制跨度；`q_sat,bound` 同上保守上界。超限抛错。账本：
+实际输运距离由有效过流宽度决定：`W_eff = |cx|·Ly + |cy|·Lx`，`ds_k = A_k / W_eff`（并非固定 `minSpan`）。对风序列中**每一个**不同风状态 `w`（`fromDeg/towardDeg/u*/q_sat` 去重）与**每一个有效控制体** `k` 计算 `ds_k(w)`，取最小值 `ds_min(w)`；结合坡度反馈因子上界 3 的保守通量上界 `q_sat,bound(w) = Bagnold(3u*_w)`（`beta=0` 时用 `q_sat(w)`）：
 
-`residual = initial - boundaryOutflow - final`（`boundaryInflow=0`, `externalSourceInput=0`；有限沙源为初始厚度）。同时记录 `erosionVolume_m3`、`depositionVolume_m3`、`clampedVolume_m3`、`sourceExhaustedEvents`。测试同时检查 `initial - outflow - final` 闭合与最终厚度非负。
+\[
+\Delta t_{\max} = \min_{w \in \text{schedule}} \frac{\mathrm{cfl}\cdot ds_{\min}(w)\cdot h_{\mathrm{ref}}}{q_{\mathrm{sat,bound}}(w)/\rho_{\mathrm{bulk}}},\qquad
+ds_k(w)=\frac{A_k}{|c_x|L_y+|c_y|L_x}
+\]
 
-`stepLedgers` 每步记录 `step, time_s, windFromDeg, initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3(=0), boundaryOutflowVolume_m3, externalSourceInputVolume_m3(=0), erosionVolume_m3, depositionVolume_m3, residual_m3`；`residual_m3 = stepVolBefore - stepOutflowVol - stepVolAfter`（双精度量级 ~1e−11 m³ 或更小）。测试 `D2-13` 核对步数完整、逐步残差闭合、逐步汇总等于总账。
+- `cell_centered`、`grid_nodes`（边界角/边单元用各自 `controlSpans32` 的面积与跨度）、非等距 `dx/dy`、NoData（仅有效单元参与）统一通过控制体面积/跨度处理，无 45° 硬编码系数。
+- 对轴对齐风：`cx=±1` 时 `ds=dx`，`cy=±1` 时 `ds=dy`，与旧 `minSpan` 一致；斜向风时 `ds` 由实际方向决定（如方形网格 45° 为 `dx/√2`，而 `dx≠dy` 的 45° 可能大于 `min(dx,dy)`）。
+- 该限制是**教学模型显式体积周转稳定性条件**（限制单步通量交换不超过控制体沙量的 cfl 倍），**不是严格 PDE CFL 定理**；超限抛 `RangeError`，不降标准。`numerical` 输出 `dtMax_s`、`dtMaxBasis='volume_turnover_effective_transport_distance'`、`minEffectiveTransportDistance_m`、`minSpan_m`（仅参考）与 `dtMaxByWind`（每风状态的 `minDs`、限制单元 `limitingCellIndex`、`qSatBound`、`dtMax_s`）。
+- 账本：`residual = initial - boundaryOutflow - final`（`boundaryInflow=0`, `externalSourceInput=0`；有限沙源为初始厚度）。同时记录 `erosionVolume_m3`、`depositionVolume_m3`、`clampedVolume_m3`（非负诊断量，不进入账本）、`clampedEvents`、`sourceExhaustedEvents`。测试同时检查 `initial - outflow - final` 闭合与最终厚度非负。
+
+`stepLedgers` 每步记录 `step, time_s, windFromDeg, initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3(=0), boundaryOutflowVolume_m3, externalSourceInputVolume_m3(=0), erosionVolume_m3, depositionVolume_m3, clampedVolume_m3, residual_m3`；`residual_m3 = stepVolBefore - stepOutflowVol - stepVolAfter`（双精度量级 ~1e−11 m³ 或更小）。测试 `D2-13` 核对步数完整、逐步残差闭合、逐步汇总等于总账。
 
 ## 4. 1D 沙板元胞自动机对照模型（`simulateSlabCA`，`src/ca_compare.js`）
 
 - 工作坐标：`windDirection=1` 时索引 0 为最上风；`-1` 时先镜像数组，计算后还原；`xWork` 保持原坐标用于质心。
-- 初始厚度换算：`slabs_i = round(h_i/slabThickness_m)`（整数沙板）。
+- 初始厚度换算：`slabs_i = round(h_i/slabThickness_m)`（整数沙板）。**FIX-03**：输出 `initialSlabs` 为整数初始状态；`initialThickness_m[i] = initialSlabs[i]·slabThickness_m`；原始输入剖面单独保存在 `requestedInitialThickness_m`；`quantization` 记录 `slabThickness_m`、`requestedInitialVolume_m3`、`discretizedInitialVolume_m3`、`quantizationErrorVolume_m3 = requested - discretized`、`maxAbsThicknessError_m`。量化误差只是初始条件表征差异，不进入 `ledger`（`ledger.initialVolume_m3` 始终等于 `initialSlabCount·slabVolume_m3`）。
 - 每轮：按 `computeShadowMask` 重算阴影区；做 `n` 次有放回随机轮询；`rng` 为 `mulberry32(seed)`（确定性）。
 - 轮询：取走沙板（记侵蚀）；沿下风每次前进 `hopLength_cells` 格；出界记 `outflowSlabs`；阴影区立即沉积；否则按落点有无沙板取 `p_sand`/`p_bare` 判定沉积，未沉积继续；超过 `maxHops` 沉积于最后格点。
 - 账本：`initialSlabCount = finalSlabCount + outflowSlabs`；`erosionSlabs = depositionSlabs + outflowSlabs`；`residualSlabs=0`，`residual_m3=0`（整数精确）。

@@ -1,6 +1,8 @@
 import { makeRunner, assert, assertClose, assertThrows } from './helpers.mjs';
-import { createGrid, getSampleAreaWeights, validateWindGrid } from '../src/grid32.js';
+import { createGrid, getSampleAreaWeights, validateWindGrid, controlSpans32 } from '../src/grid32.js';
 import { simulateDune2D, centroid2D } from '../src/exner2d.js';
+import { windVectorFromMeteorological, thresholdFrictionVelocity, bagnoldMassFlux } from '../src/wind.js';
+import { applyThicknessDelta } from '../src/thickness_update.js';
 
 function makeScenario({
   W = 18,
@@ -61,6 +63,63 @@ const BASE2D = {
 
 function run2D(scenario, overrides = {}) {
   return simulateDune2D({ grid: scenario.grid, sandThickness_m: scenario.thickness, ...BASE2D, ...overrides });
+}
+
+// Independent re-derivation of the FIX-02 stability bound for a single wind state,
+// using only the Stage29 grid contract, control-volume spans and the Bagnold bound.
+function independentStability({ grid, thickness_m, windFromDeg, frictionVelocity_m_s }) {
+  const vec = windVectorFromMeteorological(windFromDeg);
+  let minDs = Infinity;
+  let limitingCellIndex = -1;
+  let hRef = 0;
+  for (let k = 0; k < thickness_m.length; k++) {
+    const h = thickness_m[k];
+    if (h === null || h === undefined || !Number.isFinite(h)) continue;
+    const sp = controlSpans32(grid, k);
+    const wEff = Math.abs(vec.x) * sp.ySpan_m + Math.abs(vec.y) * sp.xSpan_m;
+    const ds = sp.controlArea_m2 / wEff;
+    if (ds < minDs) {
+      minDs = ds;
+      limitingCellIndex = k;
+    }
+    hRef = Math.max(hRef, h);
+  }
+  const ut = thresholdFrictionVelocity({ grainDiameter_m: 0.00025, grainDensity_kg_m3: 2650, airDensity_kg_m3: 1.225, A: 0.1 });
+  const qSatBound = bagnoldMassFlux({ frictionVelocity_m_s: 3 * frictionVelocity_m_s, thresholdFrictionVelocity_m_s: ut, C_B: 1.5, airDensity_kg_m3: 1.225 });
+  return {
+    dtMax_s: (0.25 * minDs * hRef) / (qSatBound / 1600),
+    minDs,
+    limitingCellIndex,
+    hRef,
+    qSatBound,
+    vec
+  };
+}
+
+function relativeClose(actual, expected, relTol, msg) {
+  const scale = Math.max(1, Math.abs(actual), Math.abs(expected));
+  assert(Math.abs(actual - expected) <= relTol * scale, `${msg}: actual=${actual} expected=${expected}`);
+}
+
+function assertLedgerClosed(res, tol, label) {
+  assert(Math.abs(res.ledger.residual_m3) < tol, `${label}: ledger residual ${res.ledger.residual_m3}`);
+  assert(res.ledger.clampedVolume_m3 >= 0, `${label}: clampedVolume non-negative`);
+  assert(res.sandThickness_m.every((v) => v === null || v >= 0), `${label}: non-negative thickness`);
+}
+
+function assertDirectionAligned(displacement, vec, label, maxSin = 0.02) {
+  const dot = displacement.x * vec.x + displacement.y * vec.y;
+  const cross = displacement.x * vec.y - displacement.y * vec.x;
+  const mag = Math.hypot(displacement.x, displacement.y);
+  assert(dot > 0, `${label}: displacement aligned with wind (dot=${dot})`);
+  if (mag > 1e-12) {
+    const sinAngle = Math.abs(cross) / mag;
+    assert(sinAngle < maxSin, `${label}: displacement nearly parallel to wind direction (sin=${sinAngle})`);
+  }
+}
+
+function squareScenario({ W = 13, H = 13, dx_m = 20, dy_m = 20, uniformThickness = null, samplingLayout = 'cell_centered', height = 3, sigma = 2.2 } = {}) {
+  return makeScenario({ W, H, dx_m, dy_m, uniformThickness, samplingLayout, height, sigma });
 }
 
 export function runDune2DTests() {
@@ -252,6 +311,179 @@ export function runDune2DTests() {
     assertClose(sl[sl.length - 1].finalVolume_m3, res.ledger.finalVolume_m3, 1e-7, 'last step final = ledger final');
     assertClose(sl[0].initialVolume_m3, res.ledger.initialVolume_m3, 1e-7, 'first step initial = ledger initial');
     return { input: { steps: res.numerical.steps }, expected: 'stepLedgers.length=steps; each residual~0; sums match ledger', actual: { length: sl.length, maxStepResidual, outflowSumDiff: sumOut - res.ledger.boundaryOutflowVolume_m3 }, unit: 'm3', tolerance: 1e-7 };
+  });
+
+  r.check('D2-14 FIX-02 45° 斜向风（225° 吹向东北）：实际输运距离控制 dtMax，向东北迁移且账本闭合', () => {
+    const s = squareScenario();
+    const ind = independentStability({ grid: s.grid, thickness_m: s.thickness, windFromDeg: 225, frictionVelocity_m_s: 0.45 });
+    const res = run2D(s, { windFromDeg: 225, dt_s: 200, steps: 60, sampleEvery: 30 });
+    relativeClose(res.numerical.dtMax_s, ind.dtMax_s, 1e-9, '45deg dtMax matches independent ds=A/W_eff formula');
+    assertClose(res.numerical.minEffectiveTransportDistance_m, ind.minDs, 1e-9, 'min effective transport distance');
+    relativeClose(ind.dtMax_s, 0.25 * (400 / (Math.SQRT2 * 20)) * 3 / (ind.qSatBound / 1600), 1e-9, 'closed-form square ds=dx/sqrt(2)');
+    const d = { x: res.migration.centroidDisplacementX_m, y: res.migration.centroidDisplacementY_m };
+    assert(d.x > 0 && d.y > 0, 'migrates north-east');
+    relativeClose(d.x, d.y, 1e-6, 'symmetric square grid gives equal x/y displacement');
+    assertDirectionAligned(d, ind.vec, '45deg wind');
+    assertLedgerClosed(res, 1e-7, '45deg');
+    return { input: { fromDeg: 225, dx: 20, dy: 20, uStar: 0.45, dt: 200, steps: 60 }, expected: { dtMax_s: ind.dtMax_s, direction: 'NE' }, actual: { dtMax_s: res.numerical.dtMax_s, minDs: res.numerical.minEffectiveTransportDistance_m, disp: d, residual: res.ledger.residual_m3 }, unit: 's / m / m3', tolerance: 1e-9 };
+  });
+
+  r.check('D2-15 FIX-02 非 45° 斜向风（240° 吹向 60°）：dx>dy 的斜向迁移与 dtMax 校验', () => {
+    const s = squareScenario();
+    const ind = independentStability({ grid: s.grid, thickness_m: s.thickness, windFromDeg: 240, frictionVelocity_m_s: 0.45 });
+    const res = run2D(s, { windFromDeg: 240, dt_s: 200, steps: 60, sampleEvery: 30 });
+    relativeClose(res.numerical.dtMax_s, ind.dtMax_s, 1e-9, 'non-45deg dtMax matches independent formula');
+    assertClose(res.numerical.minEffectiveTransportDistance_m, ind.minDs, 1e-9, 'minDs non-45');
+    const d = { x: res.migration.centroidDisplacementX_m, y: res.migration.centroidDisplacementY_m };
+    assert(d.x > 0 && d.y > 0, 'migrates east-north-east');
+    assert(d.x > d.y, 'east component dominates for 60deg toward');
+    assertDirectionAligned(d, ind.vec, '240deg wind');
+    // ratio of displacement components should track wind direction closely for symmetric dune
+    relativeClose(d.y / d.x, ind.vec.y / ind.vec.x, 0.05, 'displacement ratio follows wind vector ratio');
+    assertLedgerClosed(res, 1e-7, 'non-45deg');
+    return { input: { fromDeg: 240, dx: 20, dy: 20 }, expected: { dtMax_s: ind.dtMax_s, dir: 'ENE' }, actual: { dtMax_s: res.numerical.dtMax_s, minDs: res.numerical.minEffectiveTransportDistance_m, disp: d }, unit: 's / m', tolerance: 1e-9 };
+  });
+
+  r.check('D2-16 FIX-02 斜向风反向（45° 吹向西南）：位移反向对称、dtMax 不变、账本闭合', () => {
+    const s = squareScenario();
+    const ne = run2D(s, { windFromDeg: 225, dt_s: 200, steps: 60, sampleEvery: 30 });
+    const sw = run2D(s, { windFromDeg: 45, dt_s: 200, steps: 60, sampleEvery: 30 });
+    const ind = independentStability({ grid: s.grid, thickness_m: s.thickness, windFromDeg: 45, frictionVelocity_m_s: 0.45 });
+    relativeClose(sw.numerical.dtMax_s, ne.numerical.dtMax_s, 1e-9, 'reverse oblique dtMax symmetric');
+    relativeClose(sw.numerical.dtMax_s, ind.dtMax_s, 1e-9, 'reverse oblique dtMax matches independent');
+    const d = { x: sw.migration.centroidDisplacementX_m, y: sw.migration.centroidDisplacementY_m };
+    assert(d.x < 0 && d.y < 0, 'migrates south-west');
+    relativeClose(d.x, -ne.migration.centroidDisplacementX_m, 1e-6, 'reverse x symmetric');
+    relativeClose(d.y, -ne.migration.centroidDisplacementY_m, 1e-6, 'reverse y symmetric');
+    assertDirectionAligned(d, ind.vec, '45deg wind');
+    assertLedgerClosed(sw, 1e-7, 'reverse-oblique');
+    return { input: { fromDeg: 45, dx: 20, dy: 20 }, expected: { dtMax_s: ind.dtMax_s, direction: 'SW' }, actual: { dtMax_s: sw.numerical.dtMax_s, disp: d, residual: sw.ledger.residual_m3 }, unit: 's / m / m3', tolerance: 1e-9 };
+  });
+
+  r.check('D2-17 FIX-02 dx≠dy 网格 45° 斜向风：ds=A/W_eff 而非 minSpan，账本闭合', () => {
+    const s = makeScenario({ W: 12, H: 12, dx_m: 10, dy_m: 30 });
+    const ind = independentStability({ grid: s.grid, thickness_m: s.thickness, windFromDeg: 225, frictionVelocity_m_s: 0.45 });
+    const res = run2D(s, { windFromDeg: 225, dt_s: 200, steps: 40, sampleEvery: 20 });
+    const expectedDs = 300 / (Math.SQRT1_2 * (10 + 30)); // A / (|cx|*Ly + |cy|*Lx)
+    assertClose(ind.minDs, expectedDs, 1e-9, 'independent ds for dx!=dy 45deg');
+    assert(ind.minDs > 10 + 1e-6, 'effective ds (10.6066) exceeds minSpan (10); minSpan would be wrong');
+    relativeClose(res.numerical.dtMax_s, ind.dtMax_s, 1e-9, 'dx!=dy dtMax uses ds');
+    const oldMinSpanDtMax = 0.25 * 10 * ind.hRef / (ind.qSatBound / 1600);
+    assert(Math.abs(res.numerical.dtMax_s - oldMinSpanDtMax) / oldMinSpanDtMax > 0.05, 'dtMax differs materially from minSpan bound');
+    assert(res.grid.dx_m === 10 && res.grid.dy_m === 30, 'nonuniform grid preserved');
+    const d = { x: res.migration.centroidDisplacementX_m, y: res.migration.centroidDisplacementY_m };
+    assert(d.x > 0 && d.y > 0, 'migrates north-east');
+    assertDirectionAligned(d, ind.vec, 'dx!=dy 45deg');
+    assertLedgerClosed(res, 1e-7, 'dx!=dy oblique');
+    return { input: { dx: 10, dy: 30, fromDeg: 225 }, expected: { minDs: expectedDs, dtMax_s: ind.dtMax_s }, actual: { minDs: res.numerical.minEffectiveTransportDistance_m, dtMax_s: res.numerical.dtMax_s, oldMinSpanDtMax }, unit: 'm / s', tolerance: 1e-9 };
+  });
+
+  r.check('D2-18 FIX-02 grid_nodes 斜向风：边界角点最小 ds 控制上限，附近接受/拒绝与账本闭合', () => {
+    const s = makeScenario({ W: 8, H: 7, dx_m: 10, dy_m: 30, samplingLayout: 'grid_nodes', uniformThickness: 2 });
+    const ind = independentStability({ grid: s.grid, thickness_m: s.thickness, windFromDeg: 225, frictionVelocity_m_s: 0.45 });
+    const cornerDs = 75 / (Math.SQRT1_2 * (5 + 15)); // corner A=dx*dy/4, spans dx/2,dy/2
+    assertClose(ind.minDs, cornerDs, 1e-9, 'grid_nodes corner ds controls');
+    const res = run2D(s, { windFromDeg: 225, dt_s: 200, steps: 30, sampleEvery: 30 });
+    relativeClose(res.numerical.dtMax_s, ind.dtMax_s, 1e-9, 'grid_nodes dtMax matches corner-controlled ds');
+    const lim = res.numerical.dtMaxByWind[0];
+    assertClose(lim.minEffectiveTransportDistance_m, cornerDs, 1e-9, 'limiting wind minDs');
+    const li = lim.limitingCellIndex;
+    const lii = li % 8;
+    const lij = Math.floor(li / 8);
+    assert((lii === 0 || lii === 7) && (lij === 0 || lij === 6), `limiting cell is a boundary corner (k=${li})`);
+    // near-limit accept / reject
+    const acc = run2D(s, { windFromDeg: 225, dt_s: res.numerical.dtMax_s * 0.99, steps: 2, sampleEvery: 1 });
+    let rejected = false;
+    try {
+      run2D(s, { windFromDeg: 225, dt_s: res.numerical.dtMax_s * 1.01, steps: 2 });
+    } catch (e) {
+      rejected = /dtMax_s/.test(e.message);
+    }
+    assert(rejected, 'dt above grid_nodes oblique limit rejected');
+    assert(Math.abs(acc.ledger.residual_m3) < 1e-7, 'accepted near-limit run ledger closed');
+    assertLedgerClosed(res, 1e-7, 'grid_nodes oblique');
+    const d = { x: res.migration.centroidDisplacementX_m, y: res.migration.centroidDisplacementY_m };
+    assert(d.x > 0 && d.y > 0, 'migrates north-east on grid_nodes oblique wind');
+    assertDirectionAligned(d, ind.vec, 'grid_nodes 45deg', 0.05);
+    return { input: { layout: 'grid_nodes', dx: 10, dy: 30, fromDeg: 225 }, expected: { cornerDs, dtMax_s: ind.dtMax_s }, actual: { dtMax_s: res.numerical.dtMax_s, limitingCellIndex: li, rejected, residual: res.ledger.residual_m3 }, unit: 'm / s / m3', tolerance: 1e-9 };
+  });
+
+  r.check('D2-19 FIX-02 风向序列包含不同斜向风：所有方向都纳入上限，最小者控制', () => {
+    const s = squareScenario({ W: 10, H: 10, dx_m: 20, dy_m: 20, uniformThickness: 2 });
+    const ind225 = independentStability({ grid: s.grid, thickness_m: s.thickness, windFromDeg: 225, frictionVelocity_m_s: 0.45 });
+    const ind300 = independentStability({ grid: s.grid, thickness_m: s.thickness, windFromDeg: 300, frictionVelocity_m_s: 0.5 });
+    const res = run2D(s, {
+      windFromDeg: 225, dt_s: 200, steps: 10, sampleEvery: 5,
+      windSequence: [
+        { fromDeg: 225, steps: 5, frictionVelocity_m_s: 0.45 },
+        { fromDeg: 300, steps: 5, frictionVelocity_m_s: 0.5 }
+      ]
+    });
+    assert(res.numerical.dtMaxByWind.length === 2, 'two wind states in stability table');
+    relativeClose(res.numerical.dtMaxByWind[0].dtMax_s, ind225.dtMax_s, 1e-9, 'wind1 dtMax');
+    relativeClose(res.numerical.dtMaxByWind[1].dtMax_s, ind300.dtMax_s, 1e-9, 'wind2 dtMax');
+    relativeClose(res.numerical.dtMax_s, Math.min(ind225.dtMax_s, ind300.dtMax_s), 1e-9, 'overall dtMax = min over all winds');
+    assert(res.numerical.dtMax_s <= ind225.dtMax_s + 1e-9 && res.numerical.dtMax_s <= ind300.dtMax_s + 1e-9, 'limit bounded by every wind');
+    let rejected = false;
+    try {
+      run2D(s, { dt_s: Math.min(ind225.dtMax_s, ind300.dtMax_s) * 1.01, steps: 2, windSequence: [{ fromDeg: 225, steps: 1, frictionVelocity_m_s: 0.45 }, { fromDeg: 300, steps: 1, frictionVelocity_m_s: 0.5 }] });
+    } catch (e) {
+      rejected = /dtMax_s/.test(e.message);
+    }
+    assert(rejected, 'dt above min limit rejected for sequence');
+    const acc = run2D(s, { dt_s: Math.min(ind225.dtMax_s, ind300.dtMax_s) * 0.99, steps: 2, sampleEvery: 1, windSequence: [{ fromDeg: 225, steps: 1, frictionVelocity_m_s: 0.45 }, { fromDeg: 300, steps: 1, frictionVelocity_m_s: 0.5 }] });
+    assert(Math.abs(acc.ledger.residual_m3) < 1e-7, 'accepted sequence ledger closed');
+    assertLedgerClosed(res, 1e-7, 'oblique sequence');
+    assert(res.migration.centroidDisplacementX_m > 0, 'both oblique winds push east');
+    assert(res.wind.uniqueWinds.length === 2, 'two wind directions recorded');
+    return { input: { sequence: [[225, 0.45], [300, 0.5]], dx: 20, dy: 20 }, expected: { dtMax_s: Math.min(ind225.dtMax_s, ind300.dtMax_s) }, actual: { dtMax_s: res.numerical.dtMax_s, byWind: res.numerical.dtMaxByWind.map((w) => ({ fromDeg: w.fromDeg, dtMax_s: w.dtMax_s, minDs: w.minEffectiveTransportDistance_m })), rejected }, unit: 's / m', tolerance: 1e-9 };
+  });
+
+  r.check('D2-20 FIX-02 上限附近接受/拒绝：dtMax*(1-1e-9) 接受，dtMax*(1+1e-9) 拒绝', () => {
+    const s = squareScenario();
+    const probe = run2D(s, { windFromDeg: 225, dt_s: 1, steps: 1, enforceStability: false });
+    const ind = independentStability({ grid: s.grid, thickness_m: s.thickness, windFromDeg: 225, frictionVelocity_m_s: 0.45 });
+    relativeClose(probe.numerical.dtMax_s, ind.dtMax_s, 1e-9, 'probe dtMax matches independent');
+    const dtAcc = probe.numerical.dtMax_s * (1 - 1e-9);
+    const dtRej = probe.numerical.dtMax_s * (1 + 1e-9);
+    const acc = run2D(s, { windFromDeg: 225, dt_s: dtAcc, steps: 2, sampleEvery: 2 });
+    assert(acc.stepLedgers.length === 2, 'accepted steps ran');
+    assert(Math.abs(acc.ledger.residual_m3) < 1e-7, 'accepted near-limit ledger closed');
+    let rejected = false;
+    try {
+      run2D(s, { windFromDeg: 225, dt_s: dtRej, steps: 2 });
+    } catch (e) {
+      rejected = /dtMax_s/.test(e.message);
+    }
+    assert(rejected, 'dt just above dtMax rejected');
+    return { input: { fromDeg: 225 }, expected: { dtAcc: 'accepted', dtRej: 'rejected' }, actual: { dtMax_s: probe.numerical.dtMax_s, dtAcc, dtRej, rejected, residual: acc.ledger.residual_m3 }, unit: 's / m3', tolerance: 1e-9 };
+  });
+
+  r.check('D2-21 FIX-01 2D 夹零语义与针对性触发：非负、不进入账本、超限侵蚀受可用沙量约束', () => {
+    const pure = applyThicknessDelta({ thickness_m: 0.1, deltaThickness_m: -0.13, area_m2: 300 });
+    assert(pure.clamped === true && pure.clampedVolume_m3 >= 0, 'helper clamp non-negative');
+    assertClose(pure.clampedVolume_m3, 0.03 * 300, 1e-12, 'helper clamp volume');
+    assertClose(pure.erodedVolume_m3, 0.1 * 300, 1e-12, 'helper eroded limited to available');
+    const s = makeScenario({ W: 5, H: 5, dx_m: 10, dy_m: 30, uniformThickness: 0.001 + 0.056 * 0.08 });
+    const res = simulateDune2D({
+      grid: s.grid, sandThickness_m: s.thickness, windFromDeg: 270,
+      frictionVelocity_m_s: 0.5, saturationLength_m: 5, slopeWindFeedbackBeta: 0,
+      dt_s: 93, steps: 150, sampleEvery: 150
+    });
+    const L = res.ledger;
+    assert(L.sourceExhaustedEvents > 0, 'supply cap activated');
+    assert(L.clampedEvents > 0, '2D clamp branch actually reached');
+    assert(L.clampedVolume_m3 >= 0, '2D clampedVolume non-negative');
+    assert(L.clampedVolume_m3 < 1e-15, '2D clamp is machine-precision for this run');
+    assert(res.sandThickness_m.every((v) => v >= 0), 'non-negative thickness');
+    const recomputed = L.initialVolume_m3 - L.boundaryOutflowVolume_m3 - L.finalVolume_m3;
+    assertClose(L.residual_m3, recomputed, 1e-18, 'residual equals unmodified 2D ledger identity');
+    assert(L.boundaryInflowVolume_m3 === 0 && L.externalSourceInputVolume_m3 === 0, 'clamp is not inflow/external source');
+    assert(L.erosionVolume_m3 <= L.initialVolume_m3 + 1e-12, 'erosion bounded by initial sand');
+    const sumStepClamped = res.stepLedgers.reduce((a, x) => a + x.clampedVolume_m3, 0);
+    assert(res.stepLedgers.every((x) => x.clampedVolume_m3 >= 0), 'step clamped non-negative');
+    assertClose(sumStepClamped, L.clampedVolume_m3, 1e-24, 'step clamped sums to total');
+    return { input: { uniformThickness_m: 0.001 + 0.056 * 0.08, dt_s: 93, steps: 150 }, expected: 'clampedEvents>0, clampedVolume>=0, residual=identity', actual: { clampedEvents: L.clampedEvents, clampedVolume: L.clampedVolume_m3, residual: L.residual_m3 }, unit: 'm3', tolerance: 1e-18 };
   });
 
   return r.results;

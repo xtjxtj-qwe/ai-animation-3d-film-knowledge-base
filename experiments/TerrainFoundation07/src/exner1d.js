@@ -14,6 +14,7 @@ import {
   DEFAULT_THRESHOLD_A,
   DEFAULT_BAGNOLD_CB
 } from './wind.js';
+import { applyThicknessDelta } from './thickness_update.js';
 
 function finiteNonNeg(v, name) {
   if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) throw new RangeError(`${name} must be finite and >= 0`);
@@ -208,6 +209,7 @@ export function simulateDune1D({
   let outflowVolume = 0;
   let sourceExhaustedEvents = 0;
   let clampedVolume = 0;
+  let clampedEvents = 0;
   let qBoundaryOutFinal = 0;
   let lastQ = new Array(n).fill(0);
   const stepLedgers = [];
@@ -241,6 +243,7 @@ export function simulateDune1D({
     const stepVolBefore = thick.reduce((s, h) => s + h * area, 0);
     let stepErosion = 0;
     let stepDeposition = 0;
+    let stepClamped = 0;
 
     const qFace = new Array(n + 1).fill(0);
     qFace[0] = upstreamInflow_kg_m_s;
@@ -263,23 +266,23 @@ export function simulateDune1D({
       }
       qFace[i + 1] = qOut;
       const dz = (dt_s * (qIn - qOut)) / (bulkDensity_kg_m3 * dx);
-      if (dz < 0) {
-        const dv = -dz * area;
-        if (thick[i] - (-dz) < 0) {
-          const before = thick[i];
-          thick[i] = 0;
-          clampedVolume += (before - (-dz)) * area;
-          erosionVolume += before * area;
-          stepErosion += before * area;
-        } else {
-          thick[i] += dz;
-          erosionVolume += dv;
-          stepErosion += dv;
+      if (dz !== 0) {
+        const upd = applyThicknessDelta({ thickness_m: thick[i], deltaThickness_m: dz, area_m2: area });
+        thick[i] = upd.thickness_m;
+        if (upd.erodedVolume_m3 > 0) {
+          erosionVolume += upd.erodedVolume_m3;
+          stepErosion += upd.erodedVolume_m3;
         }
-      } else if (dz > 0) {
-        thick[i] += dz;
-        depositionVolume += dz * area;
-        stepDeposition += dz * area;
+        if (upd.depositedVolume_m3 > 0) {
+          depositionVolume += upd.depositedVolume_m3;
+          stepDeposition += upd.depositedVolume_m3;
+        }
+        if (upd.clamped) {
+          // Non-negative clamp diagnostic only; never folded into inflow/outflow/erosion/ledger.
+          clampedVolume += upd.clampedVolume_m3;
+          stepClamped += upd.clampedVolume_m3;
+          clampedEvents++;
+        }
       }
     }
     const stepInflowVol = (dt_s * qFace[0] * width_m) / bulkDensity_kg_m3;
@@ -298,6 +301,7 @@ export function simulateDune1D({
       boundaryOutflowVolume_m3: stepOutflowVol,
       erosionVolume_m3: stepErosion,
       depositionVolume_m3: stepDeposition,
+      clampedVolume_m3: stepClamped,
       residual_m3: stepVolBefore + stepInflowVol - stepOutflowVol - stepVolAfter
     });
     if (step % sampleEvery === 0 || step === steps) {
@@ -356,6 +360,7 @@ export function simulateDune1D({
       erosionVolume_m3: erosionVolume,
       depositionVolume_m3: depositionVolume,
       clampedVolume_m3: clampedVolume,
+      clampedEvents,
       residual_m3: residual,
       balanceError_m3: residual,
       sourceExhaustedEvents

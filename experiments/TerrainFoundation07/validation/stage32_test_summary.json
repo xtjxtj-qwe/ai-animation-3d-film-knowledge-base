@@ -1,6 +1,6 @@
 {
   "stage": "Stage32",
-  "generated_at_utc": "2026-12-17T14:45:49.051Z",
+  "generated_at_utc": "2026-12-17T15:03:16.393Z",
   "node_version": "v22.23.4",
   "groups": [
     {
@@ -240,8 +240,8 @@
     },
     {
       "name": "D1_exner_1d_dune",
-      "total": 13,
-      "passed": 13,
+      "total": 15,
+      "passed": 15,
       "failed": 0,
       "results": [
         {
@@ -510,13 +510,53 @@
             "unit": "m3",
             "tolerance": 1e-9
           }
+        },
+        {
+          "name": "D1-14 FIX-01 夹零语义：非负夹零量、超量夹零分支、不改变侵蚀/沉积/账本定义",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "before_m": 0.1,
+              "delta_m": -0.13,
+              "area_m2": 6
+            },
+            "expected": {
+              "eroded": 0.6,
+              "clamped": 0.18
+            },
+            "actual": {
+              "eroded": 0.6000000000000001,
+              "clamped": 0.18
+            },
+            "unit": "m3",
+            "tolerance": 1e-15
+          }
+        },
+        {
+          "name": "D1-15 FIX-01 针对性触发 1D 夹零分支：clampedVolume 非负且不进入账本公式",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "thickness_m": 0.0162,
+              "dt_s": 175,
+              "steps": 200
+            },
+            "expected": "clampedEvents>0, clampedVolume>=0, residual=identity",
+            "actual": {
+              "clampedEvents": 1,
+              "clampedVolume": 5.421010862427522e-20,
+              "residual": -1.4432899320127035e-15
+            },
+            "unit": "m3",
+            "tolerance": 1e-18
+          }
         }
       ]
     },
     {
       "name": "D2_exner_2d_dune",
-      "total": 13,
-      "passed": 13,
+      "total": 21,
+      "passed": 21,
       "failed": 0,
       "results": [
         {
@@ -774,13 +814,220 @@
             "unit": "m3",
             "tolerance": 1e-7
           }
+        },
+        {
+          "name": "D2-14 FIX-02 45° 斜向风（225° 吹向东北）：实际输运距离控制 dtMax，向东北迁移且账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "fromDeg": 225,
+              "dx": 20,
+              "dy": 20,
+              "uStar": 0.45,
+              "dt": 200,
+              "steps": 60
+            },
+            "expected": {
+              "dtMax_s": 36824.47789298436,
+              "direction": "NE"
+            },
+            "actual": {
+              "dtMax_s": 36824.47789298436,
+              "minDs": 14.14213562373095,
+              "disp": {
+                "x": 0.07325839564208536,
+                "y": 0.0732583956421422
+              },
+              "residual": -2.1827872842550278e-11
+            },
+            "unit": "s / m / m3",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-15 FIX-02 非 45° 斜向风（240° 吹向 60°）：dx>dy 的斜向迁移与 dtMax 校验",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "fromDeg": 240,
+              "dx": 20,
+              "dy": 20
+            },
+            "expected": {
+              "dtMax_s": 38123.5048186444,
+              "dir": "ENE"
+            },
+            "actual": {
+              "dtMax_s": 38123.5048186444,
+              "minDs": 14.641016151377547,
+              "disp": {
+                "x": 0.0893442226401504,
+                "y": 0.052656093577496677
+              }
+            },
+            "unit": "s / m",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-16 FIX-02 斜向风反向（45° 吹向西南）：位移反向对称、dtMax 不变、账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "fromDeg": 45,
+              "dx": 20,
+              "dy": 20
+            },
+            "expected": {
+              "dtMax_s": 36824.47789298436,
+              "direction": "SW"
+            },
+            "actual": {
+              "dtMax_s": 36824.47789298436,
+              "disp": {
+                "x": -0.07325839564242642,
+                "y": -0.073258395642398
+              },
+              "residual": 7.275957614183426e-12
+            },
+            "unit": "s / m / m3",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-17 FIX-02 dx≠dy 网格 45° 斜向风：ds=A/W_eff 而非 minSpan，账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "dx": 10,
+              "dy": 30,
+              "fromDeg": 225
+            },
+            "expected": {
+              "minDs": 10.606601717798213,
+              "dtMax_s": 26228.007259235725
+            },
+            "actual": {
+              "minDs": 10.606601717798213,
+              "dtMax_s": 26228.007259235725,
+              "oldMinSpanDtMax": 24728.002386687433
+            },
+            "unit": "m / s",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-18 FIX-02 grid_nodes 斜向风：边界角点最小 ds 控制上限，附近接受/拒绝与账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "layout": "grid_nodes",
+              "dx": 10,
+              "dy": 30,
+              "fromDeg": 225
+            },
+            "expected": {
+              "cornerDs": 5.303300858899107,
+              "dtMax_s": 9206.119473246092
+            },
+            "actual": {
+              "dtMax_s": 9206.119473246092,
+              "limitingCellIndex": 0,
+              "rejected": true,
+              "residual": 0
+            },
+            "unit": "m / s / m3",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-19 FIX-02 风向序列包含不同斜向风：所有方向都纳入上限，最小者控制",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "sequence": [
+                [
+                  225,
+                  0.45
+                ],
+                [
+                  300,
+                  0.5
+                ]
+              ],
+              "dx": 20,
+              "dy": 20
+            },
+            "expected": {
+              "dtMax_s": 18528.023341861182
+            },
+            "actual": {
+              "dtMax_s": 18528.023341861182,
+              "byWind": [
+                {
+                  "fromDeg": 225,
+                  "dtMax_s": 24549.65192865624,
+                  "minDs": 14.14213562373095
+                },
+                {
+                  "fromDeg": 300,
+                  "dtMax_s": 18528.023341861182,
+                  "minDs": 14.641016151377547
+                }
+              ],
+              "rejected": true
+            },
+            "unit": "s / m",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-20 FIX-02 上限附近接受/拒绝：dtMax*(1-1e-9) 接受，dtMax*(1+1e-9) 拒绝",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "fromDeg": 225
+            },
+            "expected": {
+              "dtAcc": "accepted",
+              "dtRej": "rejected"
+            },
+            "actual": {
+              "dtMax_s": 36824.47789298436,
+              "dtAcc": 36824.47785615988,
+              "dtRej": 36824.47792980884,
+              "rejected": true,
+              "residual": 2.1827872842550278e-11
+            },
+            "unit": "s / m3",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-21 FIX-01 2D 夹零语义与针对性触发：非负、不进入账本、超限侵蚀受可用沙量约束",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "uniformThickness_m": 0.0054800000000000005,
+              "dt_s": 93,
+              "steps": 150
+            },
+            "expected": "clampedEvents>0, clampedVolume>=0, residual=identity",
+            "actual": {
+              "clampedEvents": 5,
+              "clampedVolume": 2.0328790734103208e-17,
+              "residual": 1.0480505352461478e-13
+            },
+            "unit": "m3",
+            "tolerance": 1e-18
+          }
         }
       ]
     },
     {
       "name": "CA_slab_cellular_automaton",
-      "total": 7,
-      "passed": 7,
+      "total": 9,
+      "passed": 9,
       "failed": 0,
       "results": [
         {
@@ -927,6 +1174,60 @@
             "unit": "-",
             "tolerance": 0
           }
+        },
+        {
+          "name": "CA-08 FIX-03 初始状态：initialThickness=整数沙板×单板厚、原始剖面独立字段、量化误差与输运账本分离",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "n": 80,
+              "slabThickness_m": 0.2
+            },
+            "expected": {
+              "initialVolume": 100,
+              "maxAbsThicknessError": "<= slab/2"
+            },
+            "actual": {
+              "initialSlabCount": 250,
+              "initialVolume": 100,
+              "quantization": {
+                "slabThickness_m": 0.2,
+                "requestedInitialThicknessSource": "initialThickness_m",
+                "requestedInitialVolume_m3": 100.26513098523989,
+                "discretizedInitialVolume_m3": 100,
+                "quantizationErrorVolume_m3": 0.2651309852398924,
+                "absQuantizationErrorVolume_m3": 0.2651309852398924,
+                "maxAbsThicknessError_m": 0.09860986943339878,
+                "note": "Initial-condition discretization difference between requested profile and integer slab state; excluded from slab transport ledger."
+              }
+            },
+            "unit": "slabs / m3 / m",
+            "tolerance": 1e-12
+          }
+        },
+        {
+          "name": "CA-09 FIX-03 整数沙板守恒与复现：最终体积+边界流出=初始体积、同种子逐字段一致",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "seed": 42,
+              "iterations": 500
+            },
+            "expected": {
+              "residualSlabs": 0,
+              "reproducible": true
+            },
+            "actual": {
+              "initial": 250,
+              "final": 250,
+              "out": 0,
+              "initialVol": 100,
+              "finalVol": 100,
+              "outVol": 0
+            },
+            "unit": "slabs / m3",
+            "tolerance": 1e-12
+          }
         }
       ]
     },
@@ -941,8 +1242,8 @@
           "status": "PASS",
           "detail": {
             "input": "data/stage32_visualization_payload.json",
-            "expected": "daf6b1f8983ac7939c24b87eea503bf2ec7fa942ae7a45520955b5edb80325eb",
-            "actual": "daf6b1f8983ac7939c24b87eea503bf2ec7fa942ae7a45520955b5edb80325eb",
+            "expected": "8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4",
+            "actual": "8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4",
             "unit": "sha256",
             "tolerance": "exact"
           }
@@ -1030,7 +1331,7 @@
       ]
     }
   ],
-  "total": 50,
-  "passed": 50,
+  "total": 62,
+  "passed": 62,
   "failed": 0
 }

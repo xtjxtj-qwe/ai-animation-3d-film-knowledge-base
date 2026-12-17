@@ -12,7 +12,7 @@
   PASS W-10 沙丘迁移速度量级估算公式
   PASS W-11 非法风沙输入拒绝
 
-[D1_exner_1d_dune] 13/13 PASS
+[D1_exner_1d_dune] 15/15 PASS
   PASS D1-01 低于起动阈值：床面不变、无流出、账本闭合
   PASS D1-02 超过阈值：侵蚀、沉积、向下风向迁移、账本闭合
   PASS D1-03 风向反转：迁移方向反向且对称幅度一致（对称沙丘）
@@ -26,8 +26,10 @@
   PASS D1-11 非法输入拒绝（厚度/风向/步长/缺风）
   PASS D1-12 质心计算函数与守恒关系
   PASS D1-13 每步沙量收支记录：步数完整、逐步残差闭合、汇总与总账一致
+  PASS D1-14 FIX-01 夹零语义：非负夹零量、超量夹零分支、不改变侵蚀/沉积/账本定义
+  PASS D1-15 FIX-01 针对性触发 1D 夹零分支：clampedVolume 非负且不进入账本公式
 
-[D2_exner_2d_dune] 13/13 PASS
+[D2_exner_2d_dune] 21/21 PASS
   PASS D2-01 非等距网格单一东风：向东迁移、通量向东、账本闭合
   PASS D2-02 风向旋转：北风向南、东风向西，方向响应正确
   PASS D2-03 两种风向交替：先东风后北风，质心向东南移动
@@ -41,8 +43,16 @@
   PASS D2-11 非法输入拒绝（厚度/长度/NoData/风序列/步长/步数）
   PASS D2-12 质心函数与体积权重一致
   PASS D2-13 每步沙量收支记录：步数完整、逐步残差闭合、汇总与总账一致
+  PASS D2-14 FIX-02 45° 斜向风（225° 吹向东北）：实际输运距离控制 dtMax，向东北迁移且账本闭合
+  PASS D2-15 FIX-02 非 45° 斜向风（240° 吹向 60°）：dx>dy 的斜向迁移与 dtMax 校验
+  PASS D2-16 FIX-02 斜向风反向（45° 吹向西南）：位移反向对称、dtMax 不变、账本闭合
+  PASS D2-17 FIX-02 dx≠dy 网格 45° 斜向风：ds=A/W_eff 而非 minSpan，账本闭合
+  PASS D2-18 FIX-02 grid_nodes 斜向风：边界角点最小 ds 控制上限，附近接受/拒绝与账本闭合
+  PASS D2-19 FIX-02 风向序列包含不同斜向风：所有方向都纳入上限，最小者控制
+  PASS D2-20 FIX-02 上限附近接受/拒绝：dtMax*(1-1e-9) 接受，dtMax*(1+1e-9) 拒绝
+  PASS D2-21 FIX-01 2D 夹零语义与针对性触发：非负、不进入账本、超限侵蚀受可用沙量约束
 
-[CA_slab_cellular_automaton] 7/7 PASS
+[CA_slab_cellular_automaton] 9/9 PASS
   PASS CA-01 质量守恒：整数沙板、初始=最终+流出、残差为 0、厚度非负
   PASS CA-02 风向反转：向下风向迁移且关于中心镜像对称
   PASS CA-03 随机种子：同种子确定一致，不同种子结果不同但方向不变
@@ -50,6 +60,8 @@
   PASS CA-05 无沙网格：不发生任何输运，账本为 0
   PASS CA-06 与连续模型对照：同风向同沙丘均向下风向迁移，但单位与时间不可直接换算
   PASS CA-07 非法输入拒绝（n/dx/厚度/风向/概率/迭代次数/种子生成器范围）
+  PASS CA-08 FIX-03 初始状态：initialThickness=整数沙板×单板厚、原始剖面独立字段、量化误差与输运账本分离
+  PASS CA-09 FIX-03 整数沙板守恒与复现：最终体积+边界流出=初始体积、同种子逐字段一致
 
 [V_visualization_consistency] 6/6 PASS
   PASS V-01 同源 payload schema 与哈希自洽
@@ -59,4 +71,4 @@
   PASS V-05 可视化数据与重新运行同参数模拟逐字段确定一致
   PASS V-06 三维页面包含交互控件与明确显示边界标注
 
-SUMMARY total=50 passed=50 failed=0
+SUMMARY total=62 passed=62 failed=0

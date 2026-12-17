@@ -17,12 +17,14 @@ function summarizeStepLedgers(stepLedgers) {
   let sumIn = 0;
   let sumEro = 0;
   let sumDep = 0;
+  let sumClamped = 0;
   for (const s of stepLedgers) {
     maxAbsResidual_m3 = Math.max(maxAbsResidual_m3, Math.abs(s.residual_m3));
     sumOut += s.boundaryOutflowVolume_m3;
     sumIn += s.boundaryInflowVolume_m3;
     sumEro += s.erosionVolume_m3;
     sumDep += s.depositionVolume_m3;
+    sumClamped += s.clampedVolume_m3 ?? 0;
   }
   return {
     stepCount: stepLedgers.length,
@@ -30,7 +32,8 @@ function summarizeStepLedgers(stepLedgers) {
     sumBoundaryOutflowVolume_m3: sumOut,
     sumBoundaryInflowVolume_m3: sumIn,
     sumErosionVolume_m3: sumEro,
-    sumDepositionVolume_m3: sumDep
+    sumDepositionVolume_m3: sumDep,
+    sumClampedVolume_m3: sumClamped
   };
 }
 
@@ -162,6 +165,20 @@ const experiments2D = {
   alternating_east_then_north: slim2D(alternating2D),
   mainSnapshots: main2D.snapshots
 };
+// FIX-02 oblique-wind experiments (same grid, new wind states).
+const obliqueNe2D = simulateDune2D({ ...base2D, windFromDeg: 225, steps: 60, sampleEvery: 60 });
+const obliqueMixed2D = simulateDune2D({
+  ...base2D,
+  dt_s: 200,
+  steps: 40,
+  sampleEvery: 20,
+  windSequence: [
+    { fromDeg: 225, steps: 20 },
+    { fromDeg: 300, steps: 20 }
+  ]
+});
+experiments2D.oblique_ne_225 = slim2D(obliqueNe2D);
+experiments2D.oblique_sequence_225_300 = slim2D(obliqueMixed2D);
 fs.writeFileSync(path.join(ROOT, 'validation', 'stage32_experiments_2d.json'), JSON.stringify(experiments2D, null, 2) + '\n');
 
 // ---------- visualization payload (single source) ----------
@@ -263,9 +280,11 @@ const ledgers = {
   generated_at_utc: new Date().toISOString(),
   one_d: Object.fromEntries(Object.entries(runs1D).map(([k, v]) => [k, { ledger: v.ledger, stepLedgerSummary: summarizeStepLedgers(v.stepLedgers), migration: v.migration, transport: v.transport }])),
   two_d: {
-    single_east: { ledger: main2D.ledger, stepLedgerSummary: summarizeStepLedgers(main2D.stepLedgers), migration: main2D.migration, transport: main2D.transport, numerical: main2D.numerical },
-    rotated_north: { ledger: rotated2D.ledger, stepLedgerSummary: summarizeStepLedgers(rotated2D.stepLedgers), migration: rotated2D.migration, transport: rotated2D.transport },
-    alternating: { ledger: alternating2D.ledger, stepLedgerSummary: summarizeStepLedgers(alternating2D.stepLedgers), migration: alternating2D.migration, transport: alternating2D.transport }
+    single_east: { ledger: main2D.ledger, stepLedgerSummary: summarizeStepLedgers(main2D.stepLedgers), migration: main2D.migration, transport: main2D.transport, numerical: main2D.numerical, wind: main2D.wind },
+    rotated_north: { ledger: rotated2D.ledger, stepLedgerSummary: summarizeStepLedgers(rotated2D.stepLedgers), migration: rotated2D.migration, transport: rotated2D.transport, numerical: rotated2D.numerical, wind: rotated2D.wind },
+    alternating: { ledger: alternating2D.ledger, stepLedgerSummary: summarizeStepLedgers(alternating2D.stepLedgers), migration: alternating2D.migration, transport: alternating2D.transport, numerical: alternating2D.numerical, wind: alternating2D.wind },
+    oblique_ne_225: { ledger: obliqueNe2D.ledger, stepLedgerSummary: summarizeStepLedgers(obliqueNe2D.stepLedgers), migration: obliqueNe2D.migration, transport: obliqueNe2D.transport, numerical: obliqueNe2D.numerical, wind: obliqueNe2D.wind },
+    oblique_sequence_225_300: { ledger: obliqueMixed2D.ledger, stepLedgerSummary: summarizeStepLedgers(obliqueMixed2D.stepLedgers), migration: obliqueMixed2D.migration, transport: obliqueMixed2D.transport, numerical: obliqueMixed2D.numerical, wind: obliqueMixed2D.wind }
   }
 };
 fs.writeFileSync(path.join(ROOT, 'validation', 'stage32_ledgers.json'), JSON.stringify(ledgers, null, 2) + '\n');
@@ -282,7 +301,9 @@ const stepLedgers = {
   two_d: {
     single_east: main2D.stepLedgers,
     rotated_north: rotated2D.stepLedgers,
-    alternating_east_then_north: alternating2D.stepLedgers
+    alternating_east_then_north: alternating2D.stepLedgers,
+    oblique_ne_225: obliqueNe2D.stepLedgers,
+    oblique_sequence_225_300: obliqueMixed2D.stepLedgers
   }
 };
 fs.writeFileSync(path.join(ROOT, 'validation', 'stage32_step_ledgers.json'), JSON.stringify(stepLedgers, null, 2) + '\n');
@@ -317,13 +338,28 @@ const caComparison = {
   ],
   warning: 'Reduced 1D slab CA subset implemented in this repository (no avalanche, no vegetation, no lateral coupling, no wind speed, no physical time). It is a structural comparison model, NOT a faithful reproduction of the cited models and NOT calibrated against the continuum model.',
   runs: {
-    wind_from_west_toward_plusX: { migration: caEast.migration, ledger: caEast.ledger, params: caEast.params, finalSlabs: caEast.finalSlabs },
-    wind_from_east_toward_minusX: { migration: caReversed.migration, ledger: caReversed.ledger, params: caReversed.params, finalSlabs: caReversed.finalSlabs },
-    seed_8_same_wind: { migration: caAltSeed.migration, ledger: caAltSeed.ledger, params: caAltSeed.params, finalSlabs: caAltSeed.finalSlabs }
+    wind_from_west_toward_plusX: { migration: caEast.migration, ledger: caEast.ledger, quantization: caEast.quantization, initialThickness_m: caEast.initialThickness_m, requestedInitialThickness_m: caEast.requestedInitialThickness_m, initialSlabs: caEast.initialSlabs, params: caEast.params, finalSlabs: caEast.finalSlabs },
+    wind_from_east_toward_minusX: { migration: caReversed.migration, ledger: caReversed.ledger, quantization: caReversed.quantization, initialSlabs: caReversed.initialSlabs, params: caReversed.params, finalSlabs: caReversed.finalSlabs },
+    seed_8_same_wind: { migration: caAltSeed.migration, ledger: caAltSeed.ledger, quantization: caAltSeed.quantization, initialSlabs: caAltSeed.initialSlabs, params: caAltSeed.params, finalSlabs: caAltSeed.finalSlabs }
+  },
+  initial_state_discretization: {
+    note: 'FIX-03: CA initial state is the integer slab array. initialThickness_m in each run equals initialSlabs * slabThickness_m; the smooth requested profile is stored separately as requestedInitialThickness_m. The quantization difference is an initial-condition representation difference and is NOT part of the slab transport ledger.',
+    slabThickness_m: caEast.slabThickness_m,
+    slabVolume_m3: caEast.slabVolume_m3,
+    requestedInitialVolume_m3: caEast.quantization.requestedInitialVolume_m3,
+    discretizedInitialVolume_m3: caEast.quantization.discretizedInitialVolume_m3,
+    quantizationErrorVolume_m3: caEast.quantization.quantizationErrorVolume_m3,
+    maxAbsThicknessError_m: caEast.quantization.maxAbsThicknessError_m,
+    initialSlabCount: caEast.ledger.initialSlabCount
   },
   continuum_comparison: {
     stage32_1d_baseline: {
+      continuum_requestedInitialVolume_m3: runs1D.baseline.ledger.initialVolume_m3,
+      ca_requestedInitialVolume_m3: caEast.quantization.requestedInitialVolume_m3,
+      ca_discretizedInitialVolume_m3: caEast.quantization.discretizedInitialVolume_m3,
+      initial_state_difference_note: 'Continuum model starts from the continuous requested profile; CA model starts from the discretized integer slab state. Even at equal requested profile, their initial volumes differ by the CA quantization error.',
       centroidDisplacement_m: runs1D.baseline.migration.centroidDisplacement_m,
+      caCentroidDisplacement_m: caEast.migration.centroidDisplacement_m,
       truthfulness: runs1D.baseline.truthfulness,
       note: 'Continuum model has physical wind speed, flux units and time in seconds; CA has none of these. Only migration direction and qualitative morphology may be compared.'
     }
@@ -332,4 +368,8 @@ const caComparison = {
 fs.writeFileSync(path.join(ROOT, 'validation', 'stage32_ca_comparison.json'), JSON.stringify(caComparison, null, 2) + '\n');
 
 console.log('CA east dx:', caEast.migration.centroidDisplacement_m, 'slabs:', caEast.ledger.initialSlabCount, '->', caEast.ledger.finalSlabCount, 'out:', caEast.ledger.outflowSlabs);
+console.log('CA quantization:', JSON.stringify(caEast.quantization));
+console.log('2D oblique NE ledger:', JSON.stringify(obliqueNe2D.ledger));
+console.log('2D oblique NE migration:', JSON.stringify(obliqueNe2D.migration));
+console.log('2D oblique NE dtMaxByWind:', JSON.stringify(obliqueNe2D.numerical.dtMaxByWind));
 console.log('files: validation/stage32_experiments_1d.json, validation/stage32_experiments_2d.json, validation/stage32_ledgers.json, validation/stage32_step_ledgers.json, validation/stage32_ca_comparison.json, data/stage32_visualization_payload.json');

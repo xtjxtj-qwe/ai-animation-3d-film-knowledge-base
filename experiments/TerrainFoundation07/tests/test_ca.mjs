@@ -105,5 +105,57 @@ export function runCATests() {
     return { input: 8, expected: 'RangeError x8 + PRNG in [0,1)', actual: 'RangeError x8', unit: '-', tolerance: 0 };
   });
 
+  r.check('CA-08 FIX-03 初始状态：initialThickness=整数沙板×单板厚、原始剖面独立字段、量化误差与输运账本分离', () => {
+    const res = runCA({ windDirection: 1 });
+    const st = res.slabThickness_m;
+    assert(res.initialSlabs.every((v) => Number.isInteger(v) && v >= 0), 'integer slabs');
+    for (let i = 0; i < res.initialSlabs.length; i++) {
+      assertClose(res.initialThickness_m[i], res.initialSlabs[i] * st, 1e-15, `initialThickness = slabs*thickness @${i}`);
+    }
+    const slabVol = st * res.dx_m * res.width_m;
+    assertClose(res.slabVolume_m3, slabVol, 1e-15, 'slab volume');
+    const count = res.initialSlabs.reduce((a, b) => a + b, 0);
+    assert(count === res.ledger.initialSlabCount, 'slab count matches ledger');
+    assertClose(res.ledger.initialVolume_m3, count * slabVol, 1e-12, 'initial volume = count * slab volume');
+    assertClose(res.quantization.discretizedInitialVolume_m3, res.ledger.initialVolume_m3, 1e-12, 'quantized initial volume matches ledger');
+    // Requested profile preserved separately and differs from the discretized initial state.
+    assert(Array.isArray(res.requestedInitialThickness_m) && res.requestedInitialThickness_m.length === res.initialSlabs.length, 'requested profile kept');
+    assertClose(res.requestedInitialThickness_m[10], PROFILE.thickness_m[10], 1e-15, 'requested profile equals input');
+    let maxDiff = 0;
+    for (let i = 0; i < res.initialSlabs.length; i++) {
+      maxDiff = Math.max(maxDiff, Math.abs(res.requestedInitialThickness_m[i] - res.initialThickness_m[i]));
+    }
+    assert(maxDiff > 0, 'quantization difference exists for the smooth gaussian profile');
+    assert(maxDiff <= st / 2 + 1e-12, 'per-cell quantization error within half slab thickness');
+    assertClose(res.quantization.maxAbsThicknessError_m, maxDiff, 1e-15, 'reported max thickness error');
+    const expectedReqVol = PROFILE.thickness_m.reduce((a, b) => a + b, 0) * res.dx_m * res.width_m;
+    assertClose(res.quantization.requestedInitialVolume_m3, expectedReqVol, 1e-12, 'requested initial volume');
+    assertClose(res.quantization.quantizationErrorVolume_m3, expectedReqVol - count * slabVol, 1e-12, 'quantization error volume');
+    // Quantization error is NOT part of the transport ledger (which closes exactly on the slab state).
+    assert(res.ledger.residualSlabs === 0, 'slab ledger residual zero');
+    assertClose(res.ledger.residual_m3, 0, 1e-15, 'ledger closes on discretized state, not on requested profile');
+    return { input: { n: 80, slabThickness_m: st }, expected: { initialVolume: count * slabVol, maxAbsThicknessError: '<= slab/2' }, actual: { initialSlabCount: count, initialVolume: res.ledger.initialVolume_m3, quantization: res.quantization }, unit: 'slabs / m3 / m', tolerance: 1e-12 };
+  });
+
+  r.check('CA-09 FIX-03 整数沙板守恒与复现：最终体积+边界流出=初始体积、同种子逐字段一致', () => {
+    const a = runCA({ windDirection: 1, seed: 42, iterations: 500 });
+    const b = runCA({ windDirection: 1, seed: 42, iterations: 500 });
+    const st = a.slabThickness_m;
+    const slabVol = a.slabVolume_m3;
+    assert(a.ledger.finalSlabCount === a.finalSlabs.reduce((x, y) => x + y, 0), 'final slab count = sum finalSlabs');
+    assert(a.finalSlabs.every((v) => Number.isInteger(v) && v >= 0), 'final slabs non-negative integers');
+    for (let i = 0; i < a.finalSlabs.length; i++) {
+      assertClose(a.sandThickness_m[i], a.finalSlabs[i] * st, 1e-15, `final thickness = finalSlabs*slab @${i}`);
+    }
+    assertClose(a.ledger.finalVolume_m3, a.ledger.finalSlabCount * slabVol, 1e-12, 'final volume = final slab count * slab volume');
+    assertClose(a.ledger.boundaryOutflowVolume_m3, a.ledger.outflowSlabs * slabVol, 1e-12, 'outflow volume = outflow slabs * slab volume');
+    assertClose(a.ledger.finalVolume_m3 + a.ledger.boundaryOutflowVolume_m3, a.ledger.initialVolume_m3, 1e-12, 'final + outflow = initial');
+    assert(a.ledger.finalSlabCount + a.ledger.outflowSlabs === a.ledger.initialSlabCount, 'integer slab balance');
+    assert(JSON.stringify(a.finalSlabs) === JSON.stringify(b.finalSlabs), 'same seed final slabs identical');
+    assert(JSON.stringify(a.snapshots) === JSON.stringify(b.snapshots), 'same seed snapshots identical');
+    assert(JSON.stringify(a.quantization) === JSON.stringify(b.quantization), 'same seed quantization identical');
+    return { input: { seed: 42, iterations: 500 }, expected: { residualSlabs: 0, reproducible: true }, actual: { initial: a.ledger.initialSlabCount, final: a.ledger.finalSlabCount, out: a.ledger.outflowSlabs, initialVol: a.ledger.initialVolume_m3, finalVol: a.ledger.finalVolume_m3, outVol: a.ledger.boundaryOutflowVolume_m3 }, unit: 'slabs / m3', tolerance: 1e-12 };
+  });
+
   return r.results;
 }

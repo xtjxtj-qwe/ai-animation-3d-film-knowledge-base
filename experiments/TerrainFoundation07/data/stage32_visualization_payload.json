@@ -1,7 +1,7 @@
 {
   "schema": "stage32-aeolian-visualization-v1",
   "scenario": "stage32-synthetic-dune-single-east-wind",
-  "generated_at_utc": "2026-12-17T14:45:47.013Z",
+  "generated_at_utc": "2026-12-17T15:03:06.255Z",
   "data_source": "data/stage32_visualization_payload.json",
   "scientific_data_modified_by_display": false,
   "truthfulness": "P2_EMPIRICAL_PROCESS",
@@ -10562,8 +10562,9 @@
     "boundaryOutflowVolume_m3": 190.82034365656162,
     "externalSourceInputVolume_m3": 0,
     "erosionVolume_m3": 202.75211005989846,
-    "depositionVolume_m3": 11.931766403338624,
-    "clampedVolume_m3": -1.2560373642148202e-16,
+    "depositionVolume_m3": 11.93176640333862,
+    "clampedVolume_m3": 1.2560373642148202e-16,
+    "clampedEvents": 34,
     "residual_m3": 2.9103830456733704e-11,
     "balanceError_m3": 2.9103830456733704e-11,
     "sourceExhaustedEvents": 17130
@@ -10585,6 +10586,20 @@
     "dtMax_s": 24728.002386687433,
     "cfl": 0.25,
     "enforceStability": true,
+    "dtMaxBasis": "volume_turnover_effective_transport_distance",
+    "minEffectiveTransportDistance_m": 10,
+    "minSpan_m": 10,
+    "dtMaxByWind": [
+      {
+        "fromDeg": 270,
+        "towardDeg": 90,
+        "frictionVelocity_m_s": 0.45,
+        "minEffectiveTransportDistance_m": 10,
+        "limitingCellIndex": 0,
+        "qSatBound_kg_m_s": 0.4608500573394496,
+        "dtMax_s": 24728.002386687433
+      }
+    ],
     "scheme": "directional_upwind_finite_volume_Exner_steady_relaxation"
   },
   "parameters": {
@@ -10597,5 +10612,5 @@
     "saturationLength_m": 10,
     "slopeWindFeedbackBeta": 0.5
   },
-  "sourceDataHash_sha256": "daf6b1f8983ac7939c24b87eea503bf2ec7fa942ae7a45520955b5edb80325eb"
+  "sourceDataHash_sha256": "8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4"
 }

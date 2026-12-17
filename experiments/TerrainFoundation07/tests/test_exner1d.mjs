@@ -1,6 +1,7 @@
 import { makeRunner, assert, assertClose, assertThrows } from './helpers.mjs';
 import { simulateDune1D, makeDuneProfile, sandCentroid1D } from '../src/exner1d.js';
 import { thresholdFrictionVelocity } from '../src/wind.js';
+import { applyThicknessDelta } from '../src/thickness_update.js';
 
 const BASE = {
   dx_m: 2,
@@ -196,6 +197,60 @@ export function runDune1DTests() {
     assertClose(sl[sl.length - 1].finalVolume_m3, res.ledger.finalVolume_m3, 1e-9, 'last step final = ledger final');
     assertClose(sl[0].initialVolume_m3, res.ledger.initialVolume_m3, 1e-9, 'first step initial = ledger initial');
     return { input: { steps: res.numerical.steps }, expected: 'stepLedgers.length=steps; each residual~0; sums match ledger', actual: { length: sl.length, maxStepResidual, outflowSumDiff: sumOut - res.ledger.boundaryOutflowVolume_m3 }, unit: 'm3', tolerance: 1e-9 };
+  });
+
+  r.check('D1-14 FIX-01 夹零语义：非负夹零量、超量夹零分支、不改变侵蚀/沉积/账本定义', () => {
+    // Forced overshoot: requested erosion 0.13 m from 0.1 m available on 6 m2 -> actual erosion 0.6 m3,
+    // clamped requested-erosion excess (0.13-0.1)*6 = 0.18 m3 >= 0 (diagnostic only).
+    const clamped = applyThicknessDelta({ thickness_m: 0.1, deltaThickness_m: -0.13, area_m2: 6 });
+    assert(clamped.clamped === true, 'clamp branch triggered');
+    assert(clamped.thickness_m === 0, 'thickness clamped to zero');
+    assertClose(clamped.erodedVolume_m3, 0.6, 1e-15, 'actual eroded volume limited to available sand');
+    assertClose(clamped.clampedVolume_m3, 0.18, 1e-15, 'clamped volume = excess requested erosion');
+    assert(clamped.clampedVolume_m3 >= 0, 'clamped volume non-negative');
+    assertClose(clamped.depositedVolume_m3, 0, 1e-18, 'no deposition in clamp branch');
+    // Normal erosion: no clamp.
+    const normal = applyThicknessDelta({ thickness_m: 1, deltaThickness_m: -0.25, area_m2: 4 });
+    assert(normal.clamped === false, 'no clamp');
+    assertClose(normal.thickness_m, 0.75, 1e-15, 'normal thickness');
+    assertClose(normal.erodedVolume_m3, 1.0, 1e-15, 'normal eroded volume');
+    assert(normal.clampedVolume_m3 === 0, 'normal clamped zero');
+    // Exact exhaustion: predicted == 0 is not a clamp event.
+    const exact = applyThicknessDelta({ thickness_m: 0.1, deltaThickness_m: -0.1, area_m2: 6 });
+    assert(exact.clamped === false && exact.clampedVolume_m3 === 0, 'exact zero not clamped');
+    assertClose(exact.erodedVolume_m3, 0.6, 1e-15, 'exact erosion');
+    // Deposition.
+    const dep = applyThicknessDelta({ thickness_m: 0.2, deltaThickness_m: 0.1, area_m2: 4 });
+    assert(dep.clamped === false && dep.erodedVolume_m3 === 0, 'deposition no erosion');
+    assertClose(dep.depositedVolume_m3, 0.4, 1e-15, 'deposition volume');
+    assertThrows(() => applyThicknessDelta({ thickness_m: -0.1, deltaThickness_m: -0.1, area_m2: 1 }), null, 'negative thickness rejected');
+    assertThrows(() => applyThicknessDelta({ thickness_m: 0.1, deltaThickness_m: -0.1, area_m2: 0 }), null, 'non-positive area rejected');
+    return { input: { before_m: 0.1, delta_m: -0.13, area_m2: 6 }, expected: { eroded: 0.6, clamped: 0.18 }, actual: { eroded: clamped.erodedVolume_m3, clamped: clamped.clampedVolume_m3 }, unit: 'm3', tolerance: 1e-15 };
+  });
+
+  r.check('D1-15 FIX-01 针对性触发 1D 夹零分支：clampedVolume 非负且不进入账本公式', () => {
+    // Thin uniform sand with supply exhaustion; floating-point rounding of the capped update
+    // actually enters the non-negative clamp branch (clampedEvents > 0).
+    const res = simulateDune1D({
+      sandThickness_m: new Array(12).fill(0.0162), dx_m: 2, saturationLength_m: 5,
+      frictionVelocity_m_s: 0.5, dt_s: 175, steps: 200, slopeWindFeedbackBeta: 0, sampleEvery: 200
+    });
+    const L = res.ledger;
+    assert(L.sourceExhaustedEvents > 0, 'supply cap activated');
+    assert(L.clampedEvents > 0, 'clamp branch actually reached');
+    assert(L.clampedVolume_m3 >= 0, 'clampedVolume non-negative');
+    assert(L.clampedVolume_m3 < 1e-15, 'only machine-precision clamp amount for this run');
+    assert(Math.min(...res.sandThickness_m) >= 0, 'thickness remains non-negative');
+    // Ledger formula is NOT modified by clampedVolume; residual equals the exact ledger identity.
+    const recomputed = L.initialVolume_m3 + L.boundaryInflowVolume_m3 - L.boundaryOutflowVolume_m3 - L.finalVolume_m3;
+    assertClose(L.residual_m3, recomputed, 1e-18, 'residual equals unmodified ledger identity');
+    assert(L.boundaryInflowVolume_m3 === 0, 'clamp is not counted as boundary inflow');
+    assert(L.erosionVolume_m3 <= L.initialVolume_m3 + 1e-12, 'actual erosion cannot exceed available sand');
+    // Sum of per-step clamped equals total clamped; each step clamped is non-negative.
+    const sumStepClamped = res.stepLedgers.reduce((s, x) => s + x.clampedVolume_m3, 0);
+    assert(res.stepLedgers.every((x) => x.clampedVolume_m3 >= 0), 'step clamped non-negative');
+    assertClose(sumStepClamped, L.clampedVolume_m3, 1e-24, 'step clamped sums to total');
+    return { input: { thickness_m: 0.0162, dt_s: 175, steps: 200 }, expected: 'clampedEvents>0, clampedVolume>=0, residual=identity', actual: { clampedEvents: L.clampedEvents, clampedVolume: L.clampedVolume_m3, residual: L.residual_m3 }, unit: 'm3', tolerance: 1e-18 };
   });
 
   return r.results;

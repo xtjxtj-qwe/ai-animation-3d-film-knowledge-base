@@ -22,6 +22,7 @@ import {
   DEFAULT_THRESHOLD_A,
   DEFAULT_BAGNOLD_CB
 } from './wind.js';
+import { applyThicknessDelta } from './thickness_update.js';
 
 function finiteNonNeg(v, name) {
   if (typeof v !== 'number' || !Number.isFinite(v) || v < 0) throw new RangeError(`${name} must be finite and >= 0`);
@@ -201,11 +202,66 @@ export function simulateDune2D({
   const initialVolume = validIndices.reduce((s, k) => s + thickness[k] * areas[k], 0);
   const initialCentroid = centroid2D({ grid, thickness_m: initialThickness, mask });
   const hRef = Math.max(...validIndices.map((k) => thickness[k]));
+
+  // FIX-02: stability upper limit based on the ACTUAL effective transport distance
+  // ds = A / W_eff, with W_eff = |cx| * Ly + |cy| * Lx, for every wind state in the
+  // schedule and the minimum over all valid control volumes (cell_centered, grid_nodes,
+  // nonuniform dx/dy and NoData all handled through the control-volume spans/areas).
+  // The flux upper bound keeps the slope-feedback factor clamp of 3.
+  // This is an explicit volume-turnover stability condition for the teaching scheme,
+  // not a strict PDE CFL theorem.
   let minSpan = Infinity;
   for (const k of validIndices) {
     const sp = spans[k];
     minSpan = Math.min(minSpan, sp.xSpan_m, sp.ySpan_m);
   }
+  const uniqueWindStates = [];
+  {
+    const seen = new Set();
+    for (const w of schedule) {
+      const key = `${w.fromDeg}|${w.towardDeg}|${w.x}|${w.y}|${w.frictionVelocity_m_s}|${w.qSat_kg_m_s}`;
+      if (seen.has(key)) continue;
+      seen.add(key);
+      uniqueWindStates.push(w);
+    }
+  }
+  const stabilityByWind = uniqueWindStates.map((w) => {
+    const acx = Math.abs(w.x);
+    const acy = Math.abs(w.y);
+    let minDs = Infinity;
+    let limitingCellIndex = -1;
+    for (const k of validIndices) {
+      const sp = spans[k];
+      const wEff = acx * sp.ySpan_m + acy * sp.xSpan_m;
+      if (!(wEff > 0)) continue;
+      const ds = sp.controlArea_m2 / wEff;
+      if (ds < minDs) {
+        minDs = ds;
+        limitingCellIndex = k;
+      }
+    }
+    const qSatBoundWind = slopeWindFeedbackBeta > 0
+      ? bagnoldMassFlux({
+          frictionVelocity_m_s: 3 * w.frictionVelocity_m_s,
+          thresholdFrictionVelocity_m_s: baseWind.thresholdFrictionVelocity_m_s,
+          C_B,
+          airDensity_kg_m3
+        })
+      : w.qSat_kg_m_s;
+    const qvBoundWind = qSatBoundWind / bulkDensity_kg_m3;
+    const dtMaxWind = qvBoundWind > 0 && hRef > 0 && Number.isFinite(minDs)
+      ? (cfl * minDs * hRef) / qvBoundWind
+      : Infinity;
+    return {
+      fromDeg: w.fromDeg,
+      towardDeg: w.towardDeg,
+      frictionVelocity_m_s: w.frictionVelocity_m_s,
+      minEffectiveTransportDistance_m: Number.isFinite(minDs) ? minDs : null,
+      limitingCellIndex,
+      qSatBound_kg_m_s: qSatBoundWind,
+      dtMax_s: Number.isFinite(dtMaxWind) ? dtMaxWind : null
+    };
+  });
   const maxBaseUStar = Math.max(...schedule.map((w) => w.frictionVelocity_m_s));
   const qSatBound = slopeWindFeedbackBeta > 0
     ? bagnoldMassFlux({
@@ -216,7 +272,12 @@ export function simulateDune2D({
       })
     : Math.max(...schedule.map((w) => w.qSat_kg_m_s));
   const qvBound = qSatBound / bulkDensity_kg_m3;
-  const dtMax_s = qvBound > 0 && hRef > 0 ? (cfl * minSpan * hRef) / qvBound : Infinity;
+  const dtMaxAll = stabilityByWind.map((s) => s.dtMax_s ?? Infinity);
+  const dtMax_s = dtMaxAll.length > 0 ? Math.min(...dtMaxAll) : Infinity;
+  const minEffectiveTransportDistance_m = stabilityByWind.reduce(
+    (m, s) => (s.minEffectiveTransportDistance_m !== null ? Math.min(m, s.minEffectiveTransportDistance_m) : m),
+    Infinity
+  );
   if (enforceStability && Number.isFinite(dtMax_s) && dt_s > dtMax_s + 1e-12) {
     throw new RangeError(`dt_s=${dt_s} exceeds stability limit dtMax_s=${dtMax_s.toFixed(6)} (cfl=${cfl}); reduce dt_s`);
   }
@@ -254,6 +315,7 @@ export function simulateDune2D({
   let boundaryOutflowVolume = 0;
   let sourceExhaustedEvents = 0;
   let clampedVolume = 0;
+  let clampedEvents = 0;
   const initialFlux = new Array(n).fill(0);
   pushSnapshot(0, 0, schedule[0], initialFlux);
   let lastFluxMag = initialFlux;
@@ -306,6 +368,7 @@ export function simulateDune2D({
     const stepVolBefore = validIndices.reduce((s, k) => s + thickness[k] * areas[k], 0);
     let stepErosion = 0;
     let stepDeposition = 0;
+    let stepClamped = 0;
     const Qx = new Array(H * (W - 1)).fill(0);
     const Qy = new Array((H - 1) * W).fill(0);
     const fluxMag = new Array(n).fill(0);
@@ -367,22 +430,23 @@ export function simulateDune2D({
       }
       const dV = (dt_s * (inRate - outRate)) / bulkDensity_kg_m3;
       const dThick = dV / A;
-      if (dThick < 0) {
-        if (thickness[k] + dThick < 0) {
-          const before = thickness[k];
-          thickness[k] = 0;
-          clampedVolume += (before + dThick) * A;
-          erosionVolume += before * A;
-          stepErosion += before * A;
-        } else {
-          thickness[k] += dThick;
-          erosionVolume += -dV;
-          stepErosion += -dV;
+      if (dThick !== 0) {
+        const upd = applyThicknessDelta({ thickness_m: thickness[k], deltaThickness_m: dThick, area_m2: A });
+        thickness[k] = upd.thickness_m;
+        if (upd.erodedVolume_m3 > 0) {
+          erosionVolume += upd.erodedVolume_m3;
+          stepErosion += upd.erodedVolume_m3;
         }
-      } else if (dThick > 0) {
-        thickness[k] += dThick;
-        depositionVolume += dV;
-        stepDeposition += dV;
+        if (upd.depositedVolume_m3 > 0) {
+          depositionVolume += upd.depositedVolume_m3;
+          stepDeposition += upd.depositedVolume_m3;
+        }
+        if (upd.clamped) {
+          // Non-negative clamp diagnostic only; never folded into inflow/outflow/erosion/ledger.
+          clampedVolume += upd.clampedVolume_m3;
+          stepClamped += upd.clampedVolume_m3;
+          clampedEvents++;
+        }
       }
       fluxMag[k] = outRate / W_eff;
 
@@ -425,6 +489,7 @@ export function simulateDune2D({
       externalSourceInputVolume_m3: 0,
       erosionVolume_m3: stepErosion,
       depositionVolume_m3: stepDeposition,
+      clampedVolume_m3: stepClamped,
       residual_m3: stepVolBefore - stepOutflowVol - stepVolAfter
     });
     lastFluxMag = fluxMag;
@@ -502,6 +567,7 @@ export function simulateDune2D({
       erosionVolume_m3: erosionVolume,
       depositionVolume_m3: depositionVolume,
       clampedVolume_m3: clampedVolume,
+      clampedEvents,
       residual_m3: residual,
       balanceError_m3: residual,
       sourceExhaustedEvents
@@ -514,6 +580,10 @@ export function simulateDune2D({
       dtMax_s: Number.isFinite(dtMax_s) ? dtMax_s : null,
       cfl,
       enforceStability,
+      dtMaxBasis: 'volume_turnover_effective_transport_distance',
+      minEffectiveTransportDistance_m: Number.isFinite(minEffectiveTransportDistance_m) ? minEffectiveTransportDistance_m : null,
+      minSpan_m: minSpan,
+      dtMaxByWind: stabilityByWind,
       scheme: 'directional_upwind_finite_volume_Exner_steady_relaxation'
     },
     params: {

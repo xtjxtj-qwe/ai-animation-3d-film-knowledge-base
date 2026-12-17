@@ -72,21 +72,46 @@ export function simulateSlabCA({
   if (!Number.isInteger(maxHops) || maxHops < 1) throw new RangeError('maxHops must be >= 1');
 
   let slabs;
+  let requestedInput;
   if (initialSlabs !== null) {
     if (!Array.isArray(initialSlabs) || initialSlabs.length !== n) throw new RangeError('initialSlabs must have length n');
     slabs = initialSlabs.map((v) => {
       if (!Number.isInteger(v) || v < 0) throw new RangeError('initialSlabs entries must be non-negative integers');
       return v;
     });
+    requestedInput = slabs.map((v) => v * slabThickness_m);
   } else if (initialThickness_m !== null) {
     if (!Array.isArray(initialThickness_m) || initialThickness_m.length !== n) throw new RangeError('initialThickness_m must have length n');
+    requestedInput = initialThickness_m.slice();
     slabs = initialThickness_m.map((h) => {
       if (!Number.isFinite(h) || h < 0) throw new RangeError('initialThickness_m entries must be finite and non-negative');
       return Math.max(0, Math.round(h / slabThickness_m));
     });
   } else {
     slabs = new Array(n).fill(0);
+    requestedInput = new Array(n).fill(0);
   }
+  // FIX-03: actual CA state is the integer slab array. initialThickness_m is derived from it;
+  // the raw requested profile is kept separately as requestedInitialThickness_m. The
+  // discretization difference is reported in `quantization` and is NOT part of the transport ledger.
+  const initialThicknessDiscrete_m = slabs.map((v) => v * slabThickness_m);
+  const initialSlabCountForQuantization = slabs.reduce((s, v) => s + v, 0);
+  const requestedInitialVolume_m3 = requestedInput.reduce((s, h) => s + h * dx_m * width_m, 0);
+  const discretizedInitialVolume_m3 = initialSlabCountForQuantization * slabThickness_m * dx_m * width_m;
+  const maxAbsThicknessError_m = requestedInput.reduce(
+    (m, h, i) => Math.max(m, Math.abs(h - initialThicknessDiscrete_m[i])),
+    0
+  );
+  const quantization = {
+    slabThickness_m,
+    requestedInitialThicknessSource: initialSlabs !== null ? 'initialSlabs' : initialThickness_m !== null ? 'initialThickness_m' : 'zero',
+    requestedInitialVolume_m3,
+    discretizedInitialVolume_m3,
+    quantizationErrorVolume_m3: requestedInitialVolume_m3 - discretizedInitialVolume_m3,
+    absQuantizationErrorVolume_m3: Math.abs(requestedInitialVolume_m3 - discretizedInitialVolume_m3),
+    maxAbsThicknessError_m,
+    note: 'Initial-condition discretization difference between requested profile and integer slab state; excluded from slab transport ledger.'
+  };
   // Work order: index 0 = upwind. For windDirection=-1 mirror the physical array.
   const toWork = (arr) => (windDirection === 1 ? arr.slice() : arr.slice().reverse());
   const fromWork = (arr) => (windDirection === 1 ? arr.slice() : arr.slice().reverse());
@@ -177,7 +202,9 @@ export function simulateSlabCA({
     windDirection,
     params: { shadowAngleDeg, hopLength_cells, maxHops, pDepositOnSand, pDepositOnBare, iterations, seed },
     initialSlabs: slabs,
-    initialThickness_m: initialThickness_m ? initialThickness_m.slice() : slabs.map((v) => v * slabThickness_m),
+    requestedInitialThickness_m: requestedInput,
+    initialThickness_m: initialThicknessDiscrete_m,
+    quantization,
     sandThickness_m: finalThickness_m,
     finalSlabs: fromWork(finalSlabsWork),
     snapshots,

@@ -57,6 +57,7 @@
 
 - 输入：`sandThickness_m[]`（m，非负有限）、`dx_m`、`width_m`、`xOrigin_m`、`substrate_m[]?`（默认 `0`，即 `z=h` 或给定固定基底）、`windDirection`（`+1`：向 `+x` 即西风向东；`-1`：向 `-x`）、`windSpeed_m_s`/`referenceHeight_m`/`roughnessLength_m` 或直接 `frictionVelocity_m_s`、`grainDiameter_m`、`grainDensity_kg_m3`、`airDensity_kg_m3`、`thresholdA`、`C_B`、`bulkDensity_kg_m3`、`saturationLength_m`、`dt_s`、`steps`、`upstreamInflow_kg_m_s`（上游边界输入，kg/s，默认 0）、`slopeWindFeedbackBeta`、`sampleEvery`、`enforceStability`、`cfl`。
 - 输出：`x_m[]`、`dx_m`、`windDirection`、`initialThickness_m[]`、`sandThickness_m[]`、`substrate_m[]`、`bedElevation_m[]`（=基底+沙层厚度）、`snapshots[]`、`transport{...}`、`migration{...}`、`ledger{...}`、`stepLedgers[]`、`numerical{dt_s,steps,totalTime_s,dtMax_s,cfl,enforceStability,timeIntegration}`、`params{...}`、`truthfulness`、`processScope`。
+- `ledger` 字段（FIX-01）：`initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3, boundaryOutflowVolume_m3, erosionVolume_m3, depositionVolume_m3, clampedVolume_m3（非负夹零诊断量）, clampedEvents, residual_m3, balanceError_m3, sourceExhaustedEvents`。
 
 ### 2.3 2D 输入/输出（`simulateDune2D`）
 
@@ -68,14 +69,17 @@
   - `wind{base, uniqueWinds[]}`。
   - `transport{qSat_kg_m_s, qSatLocalMeanLast_kg_m_s, frictionVelocity_m_s, thresholdFrictionVelocity_m_s, saturationLength_m, slopeWindFeedbackBeta, qSatBound_kg_m_s, thresholdExceededAny}`。
   - `migration{initialCentroid, finalCentroid, centroidDisplacementX_m, centroidDisplacementY_m, centroidVelocityX_m_s, centroidVelocityY_m_s}`。
-  - `ledger{...}`、`stepLedgers[]`、`numerical{dt_s,steps,totalTime_s,dtMax_s,cfl,enforceStability,scheme}`、`params{...}`、`truthfulness`、`processScope`。
+  - `ledger{...}`、`stepLedgers[]`、`numerical{dt_s,steps,totalTime_s,dtMax_s,cfl,enforceStability,dtMaxBasis,minEffectiveTransportDistance_m,minSpan_m,dtMaxByWind[],scheme}`、`params{...}`、`truthfulness`、`processScope`。
+  - `ledger` 字段（FIX-01）：同 1D，含 `clampedVolume_m3`（非负）、`clampedEvents`、`externalSourceInputVolume_m3`、`residual_m3`、`balanceError_m3`、`sourceExhaustedEvents`。
+  - `numerical.dtMaxBasis='volume_turnover_effective_transport_distance'`；`minEffectiveTransportDistance_m` 为所有风向/有效控制体最小 `ds=A_k/(|cx|Ly+|cy|Lx)`；`dtMaxByWind[]` 每项 `{fromDeg, towardDeg, frictionVelocity_m_s, minEffectiveTransportDistance_m, limitingCellIndex, qSatBound_kg_m_s, dtMax_s}`（FIX-02）。`minSpan_m` 仅作参考，不用于上限。
 - 面通量内部量：`Qx[H*(W-1)]`（x 面，带符号 kg/s）、`Qy[(H-1)*W]`（y 面，带符号 kg/s），仅用于单步计算；对外暴露 `fluxMagnitude_kg_m_s[k]=Q_out/W_eff`。
 
 ### 2.4 CA 对照字段（`simulateSlabCA`）
 
 - 输入：`n`, `dx_m`, `width_m`, `slabThickness_m`, `initialThickness_m[]` 或 `initialSlabs[]`（非负整数）, `windDirection` (±1), `shadowAngleDeg`, `hopLength_cells`, `maxHops`, `pDepositOnSand`, `pDepositOnBare`, `iterations`, `seed`, `sampleEvery`。
-- 输出：`model`, `truthfulness='P0_P1_TEACHING_APPROXIMATION'`, `processScope`, `slabVolume_m3`, `params`, `initialThickness_m[]`, `sandThickness_m[]`, `finalSlabs[]`, `snapshots[]`, `migration{initialCentroid_m, finalCentroid_m, centroidDisplacement_m}`, `ledger{initialSlabCount, finalSlabCount, erosionSlabs, depositionSlabs, outflowSlabs, initialVolume_m3, finalVolume_m3, boundaryOutflowVolume_m3, residual_m3, residualSlabs}`。
+- 输出：`model`, `truthfulness='P0_P1_TEACHING_APPROXIMATION'`, `processScope`, `slabVolume_m3`, `params`, `initialSlabs[]`, `requestedInitialThickness_m[]`, `initialThickness_m[]`（= `initialSlabs[i] × slabThickness_m`）, `quantization{slabThickness_m, requestedInitialThicknessSource, requestedInitialVolume_m3, discretizedInitialVolume_m3, quantizationErrorVolume_m3, absQuantizationErrorVolume_m3, maxAbsThicknessError_m, note}`, `sandThickness_m[]`, `finalSlabs[]`, `snapshots[]`, `migration{initialCentroid_m, finalCentroid_m, centroidDisplacement_m}`, `ledger{initialSlabCount, finalSlabCount, erosionSlabs, depositionSlabs, outflowSlabs, initialVolume_m3, finalVolume_m3, boundaryOutflowVolume_m3, residual_m3, residualSlabs}`（FIX-03）。
 - CA 无物理风速/通量/时间字段；`slabThickness_m` 只是体积换算尺度，不是真实活性层厚度。
+- `quantization` 是初始条件离散化差异（请求剖面 vs 整数沙板），不得混入 `ledger`：`ledger.initialVolume_m3` 始终等于 `initialSlabCount × slabVolume_m3`，`ledger.residual_m3/residualSlabs` 只在离散状态上计算且为 0。
 
 ## 3. 质量守恒账本口径（TASK-06 强制区分）
 
@@ -94,15 +98,15 @@ residual_m3 = 网格内沙量变化相关项 - 边界输入 - 边界输出 - 外
 | 边界输出 | `boundaryOutflowVolume_m3` | 通过开边界或流向 NoData 离开计算域的沙量 | 有 | 有 |
 | 外部沙源输入 | `externalSourceInputVolume_m3` | 计算域外人为/点面源注入（不同于边界入流） | 固定 0 | 固定 0 |
 | 过程量（非守恒项） | `erosionVolume_m3`、`depositionVolume_m3` | 累计被侵蚀/沉积的沙量，按 `|Δh|·A` 或通量差累计；可能大于净变化 | 有 | 有 |
-| 数值修正 | `clampedVolume_m3` | 浮点触零时夹到 0 的修正量，量级 ~1e−18 m³；不是物理源汇，不参与闭合式 | 有 | 有 |
-| 残差 | `residual_m3`、`balanceError_m3` | 闭合误差；1D `initial + inflow - outflow - final`；2D `initial - outflow - final` | 有 | 有 |
+| 数值夹零诊断量（非守恒项） | `clampedVolume_m3`、`clampedEvents` | **非负**夹零体积 `(|Δh|−h_before)·A`（m³）与触发次数；仅表示“请求侵蚀超出可用厚度”的诊断量，**不是**边界输入、边界输出、外部沙源或额外侵蚀，**不进入**闭合式；夹零造成的真实质量差留在 `residual_m3`。基准实验仅机器精度（1D ~1e−18、2D ~1e−17–1e−16 m³） | 有 | 有 |
+| 残差 | `residual_m3`、`balanceError_m3` | 闭合误差；1D `initial + inflow - outflow - final`；2D `initial - outflow - final`（公式未因夹零改变） | 有 | 有 |
 | 供给限制计数 | `sourceExhaustedEvents` | 侵蚀需求超过可用沙量的截断次数 | 有 | 有 |
 
-- 逐步账本 `stepLedgers[]`：1D 字段 `step, time_s, initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3, boundaryOutflowVolume_m3, erosionVolume_m3, depositionVolume_m3, residual_m3`；2D 追加 `windFromDeg`、`externalSourceInputVolume_m3`。逐步残差在双精度舍入量级（≤~1e−11 m³）。
-- 汇总一致：`sum(stepLedgers.boundaryOutflowVolume_m3) == ledger.boundaryOutflowVolume_m3` 等（测试 `D1-13`、`D2-13`）。
-- 不能把 `erosionVolume_m3 - depositionVolume_m3` 当作 `initial - final` 的替代（开边界与边界入流存在时不成立）；守恒结论只由 `residual_m3` 判定。
+- 逐步账本 `stepLedgers[]`：1D 字段 `step, time_s, initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3, boundaryOutflowVolume_m3, erosionVolume_m3, depositionVolume_m3, clampedVolume_m3, residual_m3`；2D 追加 `windFromDeg`、`externalSourceInputVolume_m3`。逐步残差在双精度舍入量级（≤~1e−11 m³）。每步 `clampedVolume_m3 >= 0`。
+- 汇总一致：`sum(stepLedgers.boundaryOutflowVolume_m3) == ledger.boundaryOutflowVolume_m3` 等（测试 `D1-13`、`D2-13`）；`sum(stepLedgers.clampedVolume_m3) == ledger.clampedVolume_m3`（`D1-15`、`D2-21`）。
+- 不能把 `erosionVolume_m3 - depositionVolume_m3` 当作 `initial - final` 的替代（开边界与边界入流存在时不成立）；也不能把 `clampedVolume_m3` 加入任何一侧来“凑平”残差；守恒结论只由 `residual_m3` 判定。
 
-CA 账本：`initialSlabCount = finalSlabCount + outflowSlabs`，`erosionSlabs = depositionSlabs + outflowSlabs`，`residualSlabs = 0`，整数精确。
+CA 账本：`initialSlabCount = finalSlabCount + outflowSlabs`，`erosionSlabs = depositionSlabs + outflowSlabs`，`residualSlabs = 0`，整数精确；`initialVolume_m3 = initialSlabCount × slabVolume_m3`、`finalVolume_m3 = finalSlabCount × slabVolume_m3`、`boundaryOutflowVolume_m3 = outflowSlabs × slabVolume_m3`。量化误差只存在于独立 `quantization` 块（FIX-03）。
 
 ## 4. 三维同源载荷（`stage32-aeolian-visualization-v1`）
 
