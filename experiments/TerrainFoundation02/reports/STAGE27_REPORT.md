@@ -5,7 +5,9 @@
 > 基线：Stage 26 正式归档 HEAD `bb775ff7ad267064d7d2550829d5de1f02264aad`（`learning/terrain-foundation-01`）  
 > 实现提交 SHA：`089e093955785af521471d6a1cc8318fd28507c6`（feat(terrain): complete stage 27 canyon, water, surface materials and DEM experiments）  
 > DEM-XY-01 修正提交 SHA：`5d88328115614d081682db2452724bd7885617aa`（fix(terrain): correct non-uniform DEM X/Y spacing (DEM-XY-01)）  
-> 最终 HEAD：`d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（DEM-XY-01 修正与 SHA 回填完成后的分支 HEAD；2026-12-17 读取自 `git rev-parse HEAD`）  
+> 内容冻结提交：`d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（DEM-XY-01 修正与 SHA 回填完成后的提交；技术内容与资产自此冻结）  
+> 前序文档收尾提交：`056d4e0a064ed7376b63076582626f077a095c90`（docs(terrain): record final Stage 27 HEAD SHA；仅文档 SHA 记录修正，不改技术内容）  
+> 最终 HEAD：以最后一次提交完成后的 GitHub 分支 `learning/terrain-foundation-02` 实际 SHA 为准，由交付报告记录，不在提交自身文件中自引用  
 > 状态：**开发完成，等待独立审核**（已按 DEM-XY-01 修正并提交，等待再次独立审核；不自行宣布归档，不启动 Stage 28）  
 > 真实性等级：**GEOMETRY_VALIDATED**（TASK-A 真实 DEM 仅限采样与可视化管线验证；未提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
@@ -115,12 +117,14 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 6. 河流/湖泊/海岸/材质为教学形态与参数，不是真实水文/地质/生态/工程模型（GAP-182/184/185/190）。
 7. 水体材质/三平面投影以参数与顶点色演示为主；未实现真实世界坐标三平面 Shader、UV 展开、纹理烘焙与跨浏览器/GPU 验证（GAP-188）。
 8. 跨模块组合仅基础 river grid 单场景；未合并 GEN-TER-01/02 命名空间、未集成 GEN-ASM/KIN（GAP-187）。
-9. 阶段报告已回填实现提交 SHA 与 DEM-XY-01 修正提交 SHA；最终 HEAD 为 `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`；阶段未归档，等待独立审核。
+9. 阶段报告已回填实现提交 SHA、DEM-XY-01 修正提交 SHA 与内容冻结提交 SHA；前序文档收尾提交为 `056d4e0a064ed7376b63076582626f077a095c90`（仅文档）；最终 HEAD 以最后一次提交完成后的 GitHub 分支实际 SHA 为准（由交付报告记录）；阶段未归档，等待独立审核。
 10. 真实 DEM 局部米制换算为局部等距圆柱近似（dx/dy 独立、非等距网格），仅适用于当前教学窗口；未做投影变形分级/标准投影正算/基准转换（GAP-183），仍需独立审核确认。
 
 ## 8. 提交与真实 SHA
 
 - 实现内容提交：`089e093955785af521471d6a1cc8318fd28507c6`（feat(terrain): complete stage 27 canyon, water, surface materials and DEM experiments）
 - DEM-XY-01 修正提交：`5d88328115614d081682db2452724bd7885617aa`（fix(terrain): correct non-uniform DEM X/Y spacing (DEM-XY-01)）
-- 最终 HEAD：`d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（分支 `learning/terrain-foundation-02` 在 DEM-XY-01 修正与 SHA 回填完成后的提交；后续仅文档终稿收尾）
-- 说明：提交 SHA 均来自真实 `git commit` / `git rev-parse HEAD`；最终 HEAD 已直接写入本报告，不再以“以交付消息为准”代替。
+- 内容冻结提交：`d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（DEM-XY-01 修正与 SHA 回填完成后的提交；技术内容与资产自此冻结，后续仅文档收尾）
+- 前序文档收尾提交：`056d4e0a064ed7376b63076582626f077a095c90`（docs(terrain): record final Stage 27 HEAD SHA；仅记录 SHA 与文档同步，不改技术源码/模型/参数/资产）
+- 最终 HEAD：以最后一次提交完成后的 GitHub 分支 `learning/terrain-foundation-02` 实际 SHA 为准，由交付报告记录，不在提交自身文件中自引用
+- 说明：提交 SHA 均来自真实 `git commit` / `git rev-parse HEAD`；内容冻结提交、前序文档收尾提交与最终分支 HEAD 的语义分开记录，不将前序提交误标为“最终 HEAD”。

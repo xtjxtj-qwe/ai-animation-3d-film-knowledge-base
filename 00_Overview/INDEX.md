@@ -2778,4 +2778,4 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 ### 47.3 GAP、真实性与后续
 
 - **GAP-182～190 全部保持 OPEN**（说明更新见 `GAPS/STAGE27_GAPS.md` 与根 `00_Overview/GAPS.md`）；历史 GAP-163/177/181 等保持原状态 OPEN，未关闭、未重编号。
-- **状态**：**开发完成，等待独立审核**；实现提交 `089e093955785af521471d6a1cc8318fd28507c6`，DEM-XY-01 修正提交 `5d88328115614d081682db2452724bd7885617aa`，最终 HEAD `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（分支 `learning/terrain-foundation-02`；详见 `reports/STAGE27_REPORT.md` 与 `git log`）；未修改 `main`、未修改/覆盖 Stage 23～26 归档成果、未新建仓库、未启动 Stage 28；3 个用户原有未跟踪 `.miora` 文件未提交；真实性等级保持 `GEOMETRY_VALIDATED`。
+- **状态**：**开发完成，等待独立审核**；实现提交 `089e093955785af521471d6a1cc8318fd28507c6`，DEM-XY-01 修正提交 `5d88328115614d081682db2452724bd7885617aa`，内容冻结提交 `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（技术内容与资产自此冻结），前序文档收尾提交 `056d4e0a064ed7376b63076582626f077a095c90`（仅文档）；最终 HEAD 以最后一次提交完成后的 GitHub 分支 `learning/terrain-foundation-02` 实际 SHA 为准，由交付报告记录（不在提交自身文件中自引用）；未修改 `main`、未修改/覆盖 Stage 23～26 归档成果、未新建仓库、未启动 Stage 28；3 个用户原有未跟踪 `.miora` 文件未提交；真实性等级保持 `GEOMETRY_VALIDATED`。

@@ -5,7 +5,7 @@
 | 阶段 | 分支 | 状态 | 课程/任务 | 真实性等级 | 入口 |
 |---|---|---|---|---|---|
 | Stage 26 | `learning/terrain-foundation-01` | 独立审核通过 / 正式归档完成（最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；归档提交 `0f21372096b13b66e6d1437b04a1af9ed14de572`） | TERR-01～03 地形数据/地貌/网格 | GEOMETRY_VALIDATED | `experiments/TerrainFoundation01/README.md` |
-| Stage 27 | `learning/terrain-foundation-02` | 开发完成，等待独立审核（已按 DEM-XY-01 修正非等距 X/Y 网格并提交；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`；最终 HEAD `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`） | TERR-04～06 + TASK-A DEM（DEM-XY-01）+ TASK-B 网格进阶 + TASK-C 跨模块 | GEOMETRY_VALIDATED | 本文件 / `experiments/TerrainFoundation02/README.md` |
+| Stage 27 | `learning/terrain-foundation-02` | 开发完成，等待独立审核（已按 DEM-XY-01 修正非等距 X/Y 网格并提交；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`；内容冻结提交 `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`；前序文档收尾提交 `056d4e0a064ed7376b63076582626f077a095c90`；最终 HEAD 以最后一次提交完成后的 GitHub 分支实际 SHA 为准） | TERR-04～06 + TASK-A DEM（DEM-XY-01）+ TASK-B 网格进阶 + TASK-C 跨模块 | GEOMETRY_VALIDATED | 本文件 / `experiments/TerrainFoundation02/README.md` |
 
 ## 2. Stage 27 课程与知识文档
 

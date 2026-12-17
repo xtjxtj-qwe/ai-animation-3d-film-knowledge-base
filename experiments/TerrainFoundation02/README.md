@@ -4,7 +4,8 @@
 > 阶段：Stage 27（课程 TERR-04 / TERR-05 / TERR-06 + TASK-A 真实 DEM + TASK-B 网格进阶 + TASK-C 跨模块组合）  
 > 分支：`learning/terrain-foundation-02`  
 > 基线：Stage 26 正式归档 HEAD `bb775ff7ad267064d7d2550829d5de1f02264aad`（`learning/terrain-foundation-01`）  
-> 最终 HEAD：`d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（DEM-XY-01 修正与 SHA 回填完成后的提交）  
+> 内容冻结提交：`d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（技术内容与资产自此冻结）；前序文档收尾提交：`056d4e0a064ed7376b63076582626f077a095c90`（仅文档）  
+> 最终 HEAD：以最后一次提交完成后的 GitHub 分支 `learning/terrain-foundation-02` 实际 SHA 为准，由交付报告记录（不在提交自身文件中自引用）  
 > 状态：**开发完成，等待独立审核**（已按 DEM-XY-01 修正真实 DEM 非等距 X/Y 网格并提交，等待再次独立审核，未自行宣布归档）  
 > 真实性等级：**GEOMETRY_VALIDATED**（TERR-04～06 为教学合成几何/材质参数；TASK-A 真实 DEM 仅验证采样/坐标/网格/可视化管线，不代表测绘/工程精度；不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
