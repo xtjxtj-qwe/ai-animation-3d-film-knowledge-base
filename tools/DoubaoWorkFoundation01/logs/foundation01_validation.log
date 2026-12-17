@@ -1,0 +1,81 @@
+TASK-DOUBAO-WORK-01 validation log
+generated_at_utc: 2026-12-17T19:05:51.226Z
+branch: tools/doubao-work-foundation-01
+head_current: 46b66c1e58b73bec920f71b046e33089d86164b9
+baseline: 46b66c1e58b73bec920f71b046e33089d86164b9
+main: 2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+task_dir_files: 41
+result: 72/72 PASS, 0 FAIL
+PASS | current branch is task branch | tools/doubao-work-foundation-01
+PASS | baseline commit is ancestor of HEAD | baseline=46b66c1e58b73bec920f71b046e33089d86164b9 head=46b66c1e58b73bec920f71b046e33089d86164b9
+PASS | main branch unchanged | 2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-01 | bb775ff7ad267064d7d2550829d5de1f02264aad
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-02 | 4de651edad276a6929c2a1520d9ae227efaaef53
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-03 | 2339c06f8b8953967c77b45e996d132cfea07b8c
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-04 | d93430a4e1ce7442d3448a551a1121145c8e88aa
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-05 | e8a46fa46f863d105dab94d8ee3ae86402794953
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-06 | 269378bdda0055d79ab56f6ecce7f8f4a691939f
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-07 | b4a9de7d637454105a6c7318a226e4d0f45a3625
+PASS | tracked changes since baseline only inside task directory | none
+PASS | ScultaFoundation01/02 unchanged since baseline | none
+PASS | required file exists: README.md
+PASS | required file exists: ENVIRONMENT_AUDIT.md
+PASS | required file exists: DOUBAO_CAPABILITY_MATRIX.md
+PASS | required file exists: INTEGRATION_OPTIONS.md
+PASS | required file exists: TOKEN_SESSION_AUDIT.md
+PASS | required file exists: MINIMAL_TEST_REPORT.md
+PASS | required file exists: GAP.md
+PASS | required file exists: evidence/EVIDENCE_INDEX.md
+PASS | required file exists: skill_draft/SKILL.md
+PASS | required file exists: skill_draft/README.md
+PASS | required file exists: evidence/environment/environment_probe.json
+PASS | required file exists: evidence/environment/sculta_mcp_stdio_probe.json
+PASS | required file exists: evidence/environment/three_probe_glb_check.json
+PASS | required file exists: evidence/client/client_probe.json
+PASS | required file exists: evidence/client/session_trace_audit.json
+PASS | required file exists: evidence/minimal_tests/minimal_tests.json
+PASS | required file exists: evidence/official_docs/sources.json
+PASS | required file exists: logs/foundation01_probes.log
+PASS | environment: Windows build 19045 x64 | {"caption":"Microsoft Windows 10 家庭版","version":"10.0.19045","build_number":"19045","architecture":"64 位","dotnet_version_string":"Microsoft Windows NT 10.0.19045.0","powershell_version":"7.6.4","powershell_edition":"Core"}
+PASS | environment: node v22.23.2 exit 0 | v22.23.2
+PASS | environment: Sculta CLI 0.4.7 exit 0 | sculta 0.4.7
+PASS | environment: Blender 4.5.10 LTS exit 0 | Blender 4.5.10 LTS
+PASS | environment: Three.js import exit 0 REVISION=160 | THREE_REVISION=160
+PASS | environment: doubao CLI not on PATH | NOT_FOUND
+PASS | environment: official npm package metadata observed | npm view exit=0
+PASS | client: running Doubao process present | count=18
+PASS | client: Doubao version 147.0.7727.149 | {"product_name":"Doubao","product_version":"147.0.7727.149","file_version":"147.0.7727.149","company_name":"Beijing Chuntian Zhiyun Technology Co., Ltd.","file_description":"Doubao"}
+PASS | client: standalone doubao CLI absent (exit 1) | cmd=null exists=false probe_exit=1
+PASS | trace audit: parse errors 0 | lines=498
+PASS | trace audit: no platform usage fields | {}
+PASS | trace audit: no model/session fields | false
+PASS | minimal test pass: local_file_read | pass=true
+PASS | minimal test pass: local_file_create | pass=true
+PASS | minimal test pass: local_command | pass=true
+PASS | minimal test pass: local_cli_sculta_geometry_export | pass=true
+PASS | minimal tests all passed | true
+PASS | minimal test: GLB magic glTF + sha256 recorded | 94c4af971a576030e1bdfc22cdebc395d00d4e81cae370416263f1cf62231264
+PASS | minimal test: read marker verified | marker
+PASS | minimal test: Sculta probe watertight metrics present | sculta_eval.stdout.txt
+PASS | three.js GLTFLoader parsed probe GLB | {"revision":"160","mesh_count":1}
+PASS | sculta MCP raw stdio probe ok | responses=3 elapsed_ms=245
+PASS | sculta MCP raw stdio tools list | eval,inspect,tx,export
+PASS | sculta MCP probe explicitly not client integration | Raw local stdio JSON-RPC probe only; NOT a registered Doubao client MCP connector.
+PASS | official docs sources >= 10 records | count=14
+PASS | official docs include CLI install + terminal + command + changelog + MCP | urls
+PASS | skill draft has YAML name/description/status-uninstalled | front matter
+PASS | skill draft is not installed anywhere (only exists under task dir) | skill_draft/SKILL.md
+PASS | README states no authorization
+PASS | README states no real A-class token data
+PASS | README states independent session not verified
+PASS | README states flange modeling not executed
+PASS | README states 12/36 experiments not started
+PASS | token audit has A/B/C/D and 0 A-class rows
+PASS | capability matrix has all four status labels
+PASS | GAP file lists 6 open gaps (DWF01-GAP-01..06)
+PASS | minimal report records failure boundary and NOT_TESTED
+PASS | minimal report records GLB sha256
+PASS | no .local login config directory created in task dir | .local absent
+PASS | no credential/cookie/secret files in task dir | none
+PASS | no tracked modifications outside task dir (final) | none
+RESULT=PASS

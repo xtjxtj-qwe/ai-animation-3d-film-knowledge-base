@@ -1,0 +1,15 @@
+TASK-DOUBAO-WORK-01 minimal real tool-call tests
+Generated UTC: 2026-12-17T19:01:53.5884783+00:00
+local_file_read : pass=True
+  file=tools\DoubaoWorkFoundation01\evidence\minimal_tests\input\specimen_read.txt bytes=126 sha256=78ae771360e6d7331ccbd48400ce137787046a5079554452141d8200bf00c996
+local_file_create : pass=True
+  file=tools\DoubaoWorkFoundation01\evidence\minimal_tests\output\created_by_doubao_work.txt bytes=100 sha256=08fd7793e0f351afc1048bcffa1f2f2d6eb76522296606fc1ae77eff933375bb
+local_command : pass=True
+  node: exit=0 stdout=LOCAL_CMD_PROBE_OK_7f3a
+  git branch: exit=0 stdout=tools/doubao-work-foundation-01
+  git HEAD: exit=0 stdout=46b66c1e58b73bec920f71b046e33089d86164b9
+local_cli_sculta_geometry_export : pass=True
+  sculta eval: exit=0
+  glb: exists=True bytes=5580 magic=glTF sha256=94c4af971a576030e1bdfc22cdebc395d00d4e81cae370416263f1cf62231264
+  boundary=Local CLI invocation only. Not a modeling trial and not an MCP client call.
+ALL_PASSED=True

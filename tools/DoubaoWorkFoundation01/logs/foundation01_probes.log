@@ -1,0 +1,89 @@
+===== tools\DoubaoWorkFoundation01\evidence\environment\environment_probe.log =====
+TASK-DOUBAO-WORK-01 environment probe
+Generated UTC: 2026-12-17T18:59:47.9455100+00:00
+OS: Microsoft Windows 10 家庭版 | version=10.0.19045 | build=19045 | arch=64 位
+PowerShell: 7.6.4 (Core)
+Path resolution:
+  node = C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node\node.exe
+  npm = C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node\npm.ps1
+  npx = C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node\npx.ps1
+  git = D:\Program Files\Git\cmd\git.exe
+  blender = NOT_FOUND
+  sculta = NOT_FOUND
+  sculta-mcp = NOT_FOUND
+  doubao = NOT_FOUND
+  codebuddy = NOT_FOUND
+  cbc = NOT_FOUND
+Version checks:
+  node : exit=0 : v22.23.2
+  node_platform_arch : exit=0 : win32-x64
+  npm : exit=0 : 10.9.8
+  npx : exit=0 : 10.9.8
+  git : exit=0 : git version 2.56.0.windows.3
+  sculta_package : exit= : sculta-3d 0.4.7
+  sculta_cli : exit=0 : sculta 0.4.7
+  sculta_cli_help : exit=0 : sculta 0.4.7 (WASM) — pure-Rust headless 3D polyhedral modeling engine for AI agents |  | USAGE: |   sculta eval [--dialect|-d pipe|compact] [--unit|-u UNIT] [--strict|--no-strict] [--json] [--critiqu...
+  blender : exit=0 : Blender 4.5.10 LTS | 	build date: 2026-05-19 | 	build time: 01:33:42 | 	build commit date: 2026-05-18 | 	build commit time: 13:28 | 	build hash: 6dc0b208d1b5 | 	build branch: blender-v4.5-release | 	b...
+Path checks:
+  exists=True : tools\ScultaFoundation01\.sculta-env\node_modules\sculta-3d\bin\sculta.mjs
+  exists=True : tools\ScultaFoundation01\.sculta-env\node_modules\sculta-3d\bin\sculta-mcp.mjs
+  exists=True : tools\ScultaFoundation01\.sculta-env\node_modules\sculta-3d\package.json
+  exists=True : C:\Program Files\Blender Foundation\Blender 4.5\blender.exe
+  exists=True : tools\ScultaFoundation01\.sculta-env\node_modules\three
+  exists=True : tools\ScultaFoundation01\.sculta-env\node_modules\three\package.json
+  exists=True : tools\ScultaFoundation01\.sculta-env\node_modules\three\build\three.module.js
+  exists=True : tools\ScultaFoundation01\.sculta-env\node_modules\three\examples\jsm\loaders\GLTFLoader.js
+Three.js: package=three 0.160.0 | import_exit=0 | THREE_REVISION=160 | GLTFLoader_exists=True
+npm global top-level: exit=0
+npm view @bytedance/doubao-cli: exit=0 : {   "version": "2.41.1",   "bin": {     "doubao": "scripts/run.cjs"   },   "dist.unpackedSize": 44683 }
+===== tools\DoubaoWorkFoundation01\evidence\client\client_probe.log =====
+TASK-DOUBAO-WORK-01 client capability/provenance probe
+Generated UTC: 2026-12-17T19:00:55.4924487+00:00
+Desktop client process count: 18
+Executable: D:\Program Files\Doubao\app\Doubao.exe
+Client metadata: ProductName=Doubao FileVersion=147.0.7727.149 Company=Beijing Chuntian Zhiyun Technology Co., Ltd.
+Installed artifacts (presence only): terminal_conpty=True, mcp_helper.dll=True, task-mode-resource=True, cloud-desktop=True, model=True, launcher=True, sbox=True, agent_infra.dll=True
+Uninstall registry entries matching Doubao/豆包: none
+Standalone doubao CLI on PATH: 
+Standalone doubao --version probe: exit=1 stdout= stderr='doubao' is not recognized as an internal or external command, operable program or batch file.
+npm global prefix: C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node
+Installed doubao.cmd at npm prefix: exists=False path=C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node\doubao.cmd
+npm view @bytedance/doubao-cli: exit=0 : {   "version": "2.41.1",   "bin": {     "doubao": "scripts/run.cjs"   },   "dist.unpackedSize": 44683 }
+Skill root user_doubao_skills: exists=True dirs=0 path=C:\Users\lms89\Doubao\skills
+Skill root user_agents_skills: exists=True dirs=12 path=C:\Users\lms89\.agents\skills
+Skill root workspace_builtin_skills: exists=True dirs=48 path=C:\Users\lms89\AppData\Local\Doubao\User Data\Profile 2\.doubao\agent_mode\workspace\.skills
+Running standalone MCP/sculta processes: 0
+===== tools\DoubaoWorkFoundation01\evidence\environment\sculta_mcp_stdio_probe.log =====
+TASK-DOUBAO-WORK-01 raw Sculta MCP stdio probe (NOT client MCP integration)
+generated_at_utc: 2026-12-17T19:01:22.019Z
+server_package_version: 0.4.7
+ok: true | responses: 3 | elapsed_ms: 245
+tools_listed: ["eval","inspect","tx","export"]
+errors: []
+===== tools\DoubaoWorkFoundation01\evidence\minimal_tests\minimal_tests.log =====
+TASK-DOUBAO-WORK-01 minimal real tool-call tests
+Generated UTC: 2026-12-17T19:01:53.5884783+00:00
+local_file_read : pass=True
+  file=tools\DoubaoWorkFoundation01\evidence\minimal_tests\input\specimen_read.txt bytes=126 sha256=78ae771360e6d7331ccbd48400ce137787046a5079554452141d8200bf00c996
+local_file_create : pass=True
+  file=tools\DoubaoWorkFoundation01\evidence\minimal_tests\output\created_by_doubao_work.txt bytes=100 sha256=08fd7793e0f351afc1048bcffa1f2f2d6eb76522296606fc1ae77eff933375bb
+local_command : pass=True
+  node: exit=0 stdout=LOCAL_CMD_PROBE_OK_7f3a
+  git branch: exit=0 stdout=tools/doubao-work-foundation-01
+  git HEAD: exit=0 stdout=46b66c1e58b73bec920f71b046e33089d86164b9
+local_cli_sculta_geometry_export : pass=True
+  sculta eval: exit=0
+  glb: exists=True bytes=5580 magic=glTF sha256=94c4af971a576030e1bdfc22cdebc395d00d4e81cae370416263f1cf62231264
+  boundary=Local CLI invocation only. Not a modeling trial and not an MCP client call.
+ALL_PASSED=True
+===== tools\DoubaoWorkFoundation01\evidence\client\session_trace_audit.log =====
+TASK-DOUBAO-WORK-01 local trajectory schema audit
+source_basename: trajectory.jsonl
+generated_at_utc: 2026-12-17T19:03:03.988Z
+line_count: 498 | bytes_snapshot: 1545109 | parse_errors: 0
+top_level_keys: {"role":498,"tool_calls":179,"content":319,"tool_call_id":314,"image_link_list":9}
+roles: {"assistant":179,"tool":314,"user":5}
+tool_call_names: {"PowerShell":133,"Read":44,"TaskCreate":4,"Edit":47,"Write":48,"TaskUpdate":4,"tool_search":3,"general_search":14,"web_fetch":12,"Grep":4,"Glob":1}
+provenance_key_paths_found: {}
+platform_token_usage_fields_found: false
+model_or_session_fields_found: false
