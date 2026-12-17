@@ -1,0 +1,22 @@
+{
+  "probe_id": "agent_tool_registry_observations",
+  "recorded_at": "2026-12-18T02:10:00+08:00",
+  "method": "当前会话初始工具清单审阅 + tool_search 查询（关键词：sculta 3d modeling CLI MCP；另查询 agent session token usage records）",
+  "observations": {
+    "sculta_mcp_tools_in_initial_tool_list": 0,
+    "sculta_mcp_tools_returned_by_tool_search": 0,
+    "platform_token_usage_tool_present": false,
+    "in_process_delegation_tool_present": true,
+    "in_process_delegation_tool": "create_agent (OrganizerAgent only)",
+    "in_process_delegation_exposes_model_session_tokens": false,
+    "in_process_delegation_inherits_original_request_and_attachments": true,
+    "suitable_as_isolated_experiment_runner": false,
+    "platform_independent_session_export_tool_present": false,
+    "shell_tool_available": true,
+    "note": "当前工具集中有本地 PowerShell 等通用工具、进程内整任务委派工具 create_agent（仅 OrganizerAgent）及若干应用连接器，但不存在 Sculta MCP 工具，也不存在可读取平台 Token usage、模型/会话 ID 或导出独立实验 Agent 会话的接口。create_agent 继承原始用户请求/附件且不返回模型/会话/usage，不能保证 Cold Start 隔离或可追溯，不用于正式试运行。"
+  },
+  "sources": [
+    "当前会话系统工具清单（运行时可观察）",
+    "evidence/environment_probe/agent_runtime/runtime_observations.json"
+  ]
+}

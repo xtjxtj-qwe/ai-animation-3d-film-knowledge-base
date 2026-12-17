@@ -1,0 +1,40 @@
+{
+  "probe_id": "sculta_mcp_stdio",
+  "recorded_at": "2026-12-17T18:09:04.482Z",
+  "mcp_entry_exists": true,
+  "steps": {
+    "initialize": {
+      "ok": true,
+      "serverInfo": {
+        "name": "sculta-mcp",
+        "version": "0.4.7"
+      }
+    },
+    "tools_list": {
+      "ok": true,
+      "tool_names": [
+        "eval",
+        "inspect",
+        "tx",
+        "export"
+      ]
+    },
+    "eval": {
+      "ok": true,
+      "isError": false,
+      "content_preview": "[{\"type\":\"text\",\"text\":\"OK [44.47ms] parts=1 unit=mm\\n- probe: V=72 F=144 WT=ok NM=0 B=0 g=1 vol=1750.284 bbox=[-10.00,-10.00,-2.50]..[10.00,10.00,2.50] size=[20.00,20.00,5.00]\\n  tags: back(2) bottom(36) front(2) left(2) right(2) side(64) top(36)\\ndiff: +probe (vol=1750.284)\\nOK exported 'mcp_probe.glb' V=72 F=144 WT=ok NM=0 vol=1750.284\"}]"
+    },
+    "inspect": {
+      "ok": true,
+      "isError": false,
+      "content_preview": "[{\"type\":\"text\",\"text\":\"OK lint: 0 findings\"}]"
+    }
+  },
+  "output_files": [
+    {
+      "file": "mcp_root/mcp_probe.glb",
+      "bytes": 5348,
+      "sha256": "f221ba99b03c867a4148e16d1c3656f306f258e83c8ad0d833d93bb6911e563e"
+    }
+  ]
+}

@@ -1,0 +1,49 @@
+{
+  "probe_id": "agent_runtime_observations",
+  "recorded_at": "2026-12-17T18:09:04.838Z",
+  "runtime": {
+    "observed_agent_host_process": "Doubao.exe",
+    "app_file_version": "147.0.7727.149",
+    "edition_env": "public",
+    "sandbox_env": "Local",
+    "language_env": "zh",
+    "node_version": "v22.23.2",
+    "platform": "win32"
+  },
+  "separate_workbuddy_installation": {
+    "version": "5.13.2",
+    "cli_package": "@genie/agent-cli",
+    "cli_version": "2.185.0",
+    "note": "Installed separately; headless probe requires interactive login (see workbuddy_cli evidence)."
+  },
+  "agent_trajectory_schema": {
+    "source": "current session local agent trajectory (trace file; path intentionally omitted)",
+    "parsed": true,
+    "bytes": 739967,
+    "sha256": "9a74493692b461ad891b1f471f68f4db418636d9659d6ebc57ab128237a3fddc",
+    "message_count": 214,
+    "roles": {
+      "assistant": 74,
+      "tool": 139,
+      "user": 1
+    },
+    "message_key_shapes": {
+      "assistant: role,tool_calls": 74,
+      "tool: content,role,tool_call_id": 139,
+      "user: content,role": 1
+    },
+    "messages_with_top_level_usage_field": 0,
+    "messages_with_top_level_model_field": 0,
+    "messages_with_top_level_session_id_field": 0,
+    "conclusion": "Trajectory records role/content/tool_calls only; no platform usage, model identifier or session identifier fields are exposed to the agent."
+  },
+  "token_usage_api_available_to_agent": false,
+  "token_data_class": "D_UNAVAILABLE",
+  "in_process_delegation_observation": {
+    "tool_present": "create_agent (OrganizerAgent only; whole-task delegation)",
+    "exposes_session_id_model_or_token_usage": false,
+    "inherits_original_request_and_attachments": true,
+    "suitable_as_isolated_12_run_benchmark_executor": false,
+    "note": "整任务委派工具不是面向实验的独立会话运行器：无平台 usage/model/session_id 返回，且继承原始用户请求/附件，不能保证 Cold Start 无先验；未用于任何试运行。"
+  }
+}

@@ -1,0 +1,47 @@
+{
+  "task": "TASK-SCULTA-02-AGENT-EXEC-01",
+  "generated_at": "2026-12-17T18:09:05.212Z",
+  "status": "INSUFFICIENT_DATA_ALL_UNAVAILABLE",
+  "runs_planned": 12,
+  "runs_completed": 0,
+  "runs_failed": 0,
+  "runs_blocked": 12,
+  "runs_with_a_class_platform_tokens": 0,
+  "allowed_token_classes_for_formal_analysis": [
+    "A_PLATFORM_REAL"
+  ],
+  "metric_definitions": {
+    "sculta_cold_avg_tokens": "mean(total_tokens) over COMPLETED A_PLATFORM_REAL runs with engine=Sculta, mode=Cold Start",
+    "sculta_skill_avg_tokens": "mean(total_tokens) over COMPLETED A_PLATFORM_REAL runs with engine=Sculta, mode=Skill Prepared",
+    "blender_cold_avg_tokens": "mean(total_tokens) over COMPLETED A_PLATFORM_REAL runs with engine=Blender, mode=Cold Start",
+    "blender_skill_avg_tokens": "mean(total_tokens) over COMPLETED A_PLATFORM_REAL runs with engine=Blender, mode=Skill Prepared",
+    "engine_diff_same_mode": "Sculta avg - Blender avg within the same mode",
+    "skill_impact_sculta": "Sculta Skill Prepared avg - Sculta Cold Start avg",
+    "skill_impact_blender": "Blender Skill Prepared avg - Blender Cold Start avg",
+    "token_savings_rate": "(Blender total_tokens - Sculta total_tokens) / Blender total_tokens * 100%",
+    "quality_vs_token": "join geometry validation pass/fail and retries with total_tokens per run",
+    "cost_breakdown": [
+      "agent_modeling_tokens",
+      "tool_call_and_env_config_cost",
+      "skill_preparation_cost",
+      "end_to_end_workflow_cost"
+    ]
+  },
+  "results": {
+    "sculta_cold_avg_tokens": "UNAVAILABLE",
+    "sculta_skill_avg_tokens": "UNAVAILABLE",
+    "blender_cold_avg_tokens": "UNAVAILABLE",
+    "blender_skill_avg_tokens": "UNAVAILABLE",
+    "sculta_vs_blender_cold_diff": "UNAVAILABLE",
+    "sculta_vs_blender_skill_diff": "UNAVAILABLE",
+    "skill_effect_on_sculta": "UNAVAILABLE",
+    "skill_effect_on_blender": "UNAVAILABLE",
+    "failure_retry_extra_cost": "UNAVAILABLE",
+    "quality_vs_token_relationship": "UNAVAILABLE",
+    "cost_breakdown": "UNAVAILABLE"
+  },
+  "notes": [
+    "没有任何运行取得 A 类平台真实 Token 数据；B/C 类估算禁止替代。",
+    "12 次初步试验未执行；不产出正式 Token 对照结论，也不提出完整 36 次可继续执行的定量结论。"
+  ]
+}

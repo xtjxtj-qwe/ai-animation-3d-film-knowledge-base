@@ -1,0 +1,103 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "sculta02-agent-exec-run-v1",
+  "title": "TASK-SCULTA-02-AGENT-EXEC-01 Agent experimental run record",
+  "description": "One record per planned Agent modeling run. Token fields are either platform-real integers (only allowed with token_source.classification=A_PLATFORM_REAL) or the literal string UNAVAILABLE. Estimates must never be written into token fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "run_id",
+    "engine",
+    "mode",
+    "object",
+    "repeat",
+    "agent_id",
+    "session_id",
+    "model",
+    "started_at",
+    "completed_at",
+    "input_tokens",
+    "output_tokens",
+    "total_tokens",
+    "token_source",
+    "tool_calls",
+    "retries",
+    "completion_status",
+    "output_files",
+    "output_hashes",
+    "validation_result",
+    "evidence"
+  ],
+  "properties": {
+    "run_id": { "type": "string", "pattern": "^(SCULTA|BLENDER)-(COLD|SKILL)-(FLANGE|GEARSHAFT|HOUSING)-01$" },
+    "engine": { "enum": ["Sculta", "Blender"] },
+    "mode": { "enum": ["Cold Start", "Skill Prepared"] },
+    "object": { "enum": ["Flange", "Gearshaft", "Bearing Housing"] },
+    "repeat": { "const": 1 },
+    "agent_id": { "type": "string", "minLength": 1 },
+    "session_id": { "type": "string", "minLength": 1 },
+    "model": { "type": "string", "minLength": 1 },
+    "started_at": { "type": "string", "minLength": 1 },
+    "completed_at": { "type": "string", "minLength": 1 },
+    "input_tokens": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "const": "UNAVAILABLE" }] },
+    "output_tokens": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "const": "UNAVAILABLE" }] },
+    "total_tokens": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "const": "UNAVAILABLE" }] },
+    "token_source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["classification", "platform_record_ref", "notes"],
+      "properties": {
+        "classification": { "enum": ["A_PLATFORM_REAL", "B_AGENT_ESTIMATE", "C_LOCAL_TOKENIZER_ESTIMATE", "D_UNAVAILABLE"] },
+        "platform_record_ref": { "type": ["string", "null"] },
+        "notes": { "type": "string" }
+      }
+    },
+    "tool_calls": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "const": "UNAVAILABLE" }] },
+    "retries": { "oneOf": [{ "type": "integer", "minimum": 0 }, { "const": "UNAVAILABLE" }] },
+    "completion_status": { "enum": ["COMPLETED", "FAILED", "BLOCKED"] },
+    "blocker_code": { "type": ["string", "null"] },
+    "output_files": { "type": "array", "items": { "type": "string" } },
+    "output_hashes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["file", "sha256"],
+        "properties": {
+          "file": { "type": "string" },
+          "sha256": { "type": "string", "pattern": "^[a-f0-9]{64}$" }
+        }
+      }
+    },
+    "validation_result": {
+      "oneOf": [
+        { "const": "UNAVAILABLE" },
+        {
+          "type": "object",
+          "required": ["passed", "summary"],
+          "properties": {
+            "passed": { "type": "boolean" },
+            "summary": { "type": "string" },
+            "evidence": { "type": "string" }
+          }
+        }
+      ]
+    },
+    "evidence": { "type": "array", "items": { "type": "string" } },
+    "notes": { "type": "string" }
+  },
+  "allOf": [
+    {
+      "if": { "properties": { "input_tokens": { "type": "integer" } }, "required": ["input_tokens"] },
+      "then": { "properties": { "token_source": { "properties": { "classification": { "const": "A_PLATFORM_REAL" }, "platform_record_ref": { "type": "string", "minLength": 1 } } } } }
+    },
+    {
+      "if": { "properties": { "output_tokens": { "type": "integer" } }, "required": ["output_tokens"] },
+      "then": { "properties": { "token_source": { "properties": { "classification": { "const": "A_PLATFORM_REAL" }, "platform_record_ref": { "type": "string", "minLength": 1 } } } } }
+    },
+    {
+      "if": { "properties": { "total_tokens": { "type": "integer" } }, "required": ["total_tokens"] },
+      "then": { "properties": { "token_source": { "properties": { "classification": { "const": "A_PLATFORM_REAL" }, "platform_record_ref": { "type": "string", "minLength": 1 } } } } }
+    }
+  ]
+}

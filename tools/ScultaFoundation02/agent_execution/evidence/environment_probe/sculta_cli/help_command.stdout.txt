@@ -1,0 +1,35 @@
+sculta 0.4.7 (WASM) — pure-Rust headless 3D polyhedral modeling engine for AI agents
+
+USAGE:
+  sculta eval [--dialect|-d pipe|compact] [--unit|-u UNIT] [--strict|--no-strict] [--json] [--critique] [--raw-box] [--scene] [--pivot origin|center|base] [--smooth DEG] [--out|-o FILE] [--render PNG] [--draw SVG] [--size PX] [--view quad|front|back|right|left|top|iso] [file|-]
+  sculta lint [--dialect|-d pipe|compact] [--unit|-u UNIT] [--strict|--no-strict] [--json] [--critique] [--raw-box] [--scene] [--pivot origin|center|base] [--smooth DEG] [--out|-o FILE] [--render PNG] [--draw SVG] [--size PX] [--view quad|front|back|right|left|top|iso] [file|-]
+  sculta render [--dialect|-d pipe|compact] [--unit|-u UNIT] [--strict|--no-strict] [--json] [--critique] [--raw-box] [--scene] [--pivot origin|center|base] [--smooth DEG] (--out|-o|--render) PNG [--draw SVG] [--size PX] [--view quad|front|back|right|left|top|iso] [file|-]
+  sculta draw [--dialect|-d pipe|compact] [--unit|-u UNIT] [--strict|--no-strict] [--json] [--critique] [--raw-box] [--scene] [--pivot origin|center|base] [--smooth DEG] (--out|-o|--draw) SVG [--render PNG] [--size PX] [--view quad|front|back|right|left|top|iso] [file|-]
+  sculta spec [--dialect|-d pipe|compact] [--topic|-t TOPIC | TOPIC] [--gbnf]
+  sculta mcp [--root DIR]... [--log FILE]
+  sculta version | sculta --version | sculta -V
+  sculta help [subcommand]
+  sculta --help
+
+KEY OPTIONS:
+  --scene               Export/render/draw ALL named parts together
+                        (default without --scene exports ONLY the last-modified part)
+  --out, -o FILE        Write a mesh or PNG. Repeat or separate paths with commas for eval and lint.
+  --render PNG          Render studio preview PNG (combine with --scene for full assembly)
+  --view VIEW           Preview angle: quad|front|back|right|left|top|iso (default: quad)
+  --size PX             Preview PNG size in pixels (default: 512)
+  --draw SVG            Emit 3-view orthographic blueprint SVG (combine with --scene for full assembly)
+  --unit, -u UNIT       Model unit: m|cm|mm|um|in|ft (default: m)
+  --strict/--no-strict  Enforce watertight manifold geometry and reject perturbed Boolean results (default: --strict)
+  --critique            Run deterministic craftsmanship lint & assembly contact checks
+  --json                Emit machine-readable JSON observation to stdout
+
+EXAMPLES:
+  sculta eval --scene --out scene.glb --render preview.png scene.sculta
+  sculta spec --topic deform   # also: curves, uv, remesh, scene
+
+EXIT CODES:
+  0  Success
+  1  Script, I/O, or export error
+  2  Invalid CLI usage or flag
+  3  Strict manifold/invariant check failed
