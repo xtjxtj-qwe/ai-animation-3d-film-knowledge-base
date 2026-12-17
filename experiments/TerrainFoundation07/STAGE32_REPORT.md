@@ -120,7 +120,7 @@ node scripts/render_stage32_3d.mjs > logs/stage32_render_run.log 2>&1
 ## 10. 正式归档记录（2026-12-17）
 
 - **技术验收通过**：技术验收基线 `d264a6674a28d0bae95123f46d2e1d4a3e102282`；证据 `logs/stage32_tests.log` **67/67 PASS、0 FAIL**（W 11 / D1 17 / D2 24 / CA 9 / V 6）、`logs/stage32_render.log` Three.js r160 几何投影 **10/10 一致性检查 PASS**；`renders/stage32_dune_3d.html` sha256 `8646667899ae29d1ba4418d17bce51e70575c04095930b2e00b8d5863637da6e`（439942 字节）；载荷哈希 `c21f93db00931a600d8c9a729576ded9e0bc30fd7c30f9fe5702c805423b74c3`。
-- **正式归档完成**：归档日期 2026-12-17；分支 `learning/terrain-foundation-07`；技术验收基线 `d264a6674a28d0bae95123f46d2e1d4a3e102282`；归档提交为本次 `docs(stage32): formally archive ERO-04 technical stage`（分支 HEAD，SHA 见交付报告）。仅同步阶段状态、索引与证据引用；不修改已验收算法、参数、源代码、测试、运行日志与 GAP。
+- **正式归档完成**：归档日期 2026-12-17；分支 `learning/terrain-foundation-07`；技术验收基线 `d264a6674a28d0bae95123f46d2e1d4a3e102282`；归档提交为 `docs(stage32): formally archive ERO-04 technical stage`（`296f8635dc6947ab36fb91db2781c74bd757215d`，分支 `learning/terrain-foundation-07`）。仅同步阶段状态、索引与证据引用；不修改已验收算法、参数、源代码、测试、运行日志与 GAP。
 - **真实性等级**：**P2_EMPIRICAL_PROCESS**（连续教学模型；CA 对照 P0/P1 教学近似）；坡度—风速反馈为未标定教学启发式；归档不构成 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
 - **三维表达边界**：Three.js r160 几何投影由 Canvas 2D 绘制，**不是 WebGL 光栅渲染**；**Blender 未安装、未运行**（`blender.executed=false`）。
 - **稳定性口径**：`dtMax_s` 为参考步长启发式（`dtMaxGuarantee=none_reference_heuristic_only`），**不构成逐控制体局部 CFL 周转保证**；未实现方案 A 逐单元局部分步约束。

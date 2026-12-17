@@ -20,7 +20,7 @@
 ## 2026-12-17（TERRAIN-FOUNDATION-07-ARCHIVE-01 · Stage 32 ERO-04 正式归档）
 
 - 变更类型：状态升级（**技术验收通过，正式归档**）；归档前历史状态：开发完成 / 已按 TASK-STAGE32-FIX-01 与 FIX-02 完成审核修正 / 等待独立审核（未正式归档）。
-- 涉及条目：Stage 32 / ERO-04（风力侵蚀、沙丘形成与迁移）；分支 `learning/terrain-foundation-07`，实验目录 `experiments/TerrainFoundation07/`；技术验收基线（最终验收 HEAD）`d264a6674a28d0bae95123f46d2e1d4a3e102282`；归档日期 2026-12-17；归档提交为本次 `docs(stage32): formally archive ERO-04 technical stage`。
+- 涉及条目：Stage 32 / ERO-04（风力侵蚀、沙丘形成与迁移）；分支 `learning/terrain-foundation-07`，实验目录 `experiments/TerrainFoundation07/`；技术验收基线（最终验收 HEAD）`d264a6674a28d0bae95123f46d2e1d4a3e102282`；归档日期 2026-12-17；归档提交为 `docs(stage32): formally archive ERO-04 technical stage`（`296f8635dc6947ab36fb91db2781c74bd757215d`）。
 - 知识来源：Stage 28 `STAGE28_ALGORITHMS.md`、`STAGE28_CURRICULUM.md`（ERO-04）；Stage 29 `STAGE29_DATA_CONTRACT.md`（只读复用）；Stage 31 归档基线 `269378bdda0055d79ab56f6ecce7f8f4a691939f`；本阶段验收日志与证据索引。
 - 变更内容：仅同步阶段状态、README/阶段报告/GAP 记录/验证文档状态行/证据索引、全局索引 §52、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` V3.4 与 TERR 注记；不改算法、数值参数、源代码、数据契约、测试、历史日志、GAP 或其他阶段状态。
 - 验证方式：`logs/stage32_tests.log` **67/67 PASS、0 FAIL**（W 11 / D1 17 / D2 24 / CA 9 / V 6）；`logs/stage32_render.log` Three.js r160 几何投影 **10/10 一致性检查 PASS**；HTML sha256 `8646667899ae29d1…`、载荷哈希 `c21f93db00931a60…` 同源一致。自动化检查仅证明结构/账本/几何投影一致性，不代表物理验证。

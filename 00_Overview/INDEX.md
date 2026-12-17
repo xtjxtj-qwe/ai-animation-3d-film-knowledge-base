@@ -2884,7 +2884,7 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 
 ## 52. 第三十二阶段 · 风力侵蚀、沙丘形成与迁移（Stage 32 / ERO-04）
 
-> 分支 `learning/terrain-foundation-07`；从 Stage31 正式归档提交 `269378bdda0055d79ab56f6ecce7f8f4a691939f` 创建；实验目录 `experiments/TerrainFoundation07/`。**技术验收通过（2026-12-17）**，技术验收基线（最终验收 HEAD）`d264a6674a28d0bae95123f46d2e1d4a3e102282`。阶段状态：**已通过技术验收，正式归档（归档日期 2026-12-17；归档前历史状态：开发完成 / 已按 TASK-STAGE32-FIX-01 与 FIX-02 完成审核修正 / 等待独立审核（未正式归档））**；归档提交为本次 `docs(stage32): formally archive ERO-04 technical stage`（分支 HEAD，SHA 见交付报告）。真实性等级 **P2_EMPIRICAL_PROCESS**（风场经验关系、阈值/Bagnold 经验闭合、饱和松弛教学模型；坡度—风速反馈为未标定教学启发式；CA 对照为 P0/P1 教学近似）；**不是** `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`，归档不构成物理或工程验证。
+> 分支 `learning/terrain-foundation-07`；从 Stage31 正式归档提交 `269378bdda0055d79ab56f6ecce7f8f4a691939f` 创建；实验目录 `experiments/TerrainFoundation07/`。**技术验收通过（2026-12-17）**，技术验收基线（最终验收 HEAD）`d264a6674a28d0bae95123f46d2e1d4a3e102282`。阶段状态：**已通过技术验收，正式归档（归档日期 2026-12-17；归档前历史状态：开发完成 / 已按 TASK-STAGE32-FIX-01 与 FIX-02 完成审核修正 / 等待独立审核（未正式归档））**；归档提交为 `docs(stage32): formally archive ERO-04 technical stage`（`296f8635dc6947ab36fb91db2781c74bd757215d`，分支 `learning/terrain-foundation-07`）。真实性等级 **P2_EMPIRICAL_PROCESS**（风场经验关系、阈值/Bagnold 经验闭合、饱和松弛教学模型；坡度—风速反馈为未标定教学启发式；CA 对照为 P0/P1 教学近似）；**不是** `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`，归档不构成物理或工程验证。
 
 ### 52.1 交付与验收证据
 

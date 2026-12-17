@@ -42,5 +42,6 @@
 - **几何投影检查**：`logs/stage32_render.log` → Three.js r160 几何投影 **10/10 一致性检查 PASS**；`renders/stage32_dune_3d.html`（439942 字节，sha256 `8646667899ae29d1…`）、`data/stage32_visualization_payload.json`（载荷内哈希 `c21f93db00931a60…`，文件 sha256 `ffbe9d31b2ea2c86…`）、`validation/stage32_cross_engine_report.json`（sha256 `616d932e6f24775f…`）同源一致。
 - **真实性等级**：**P2_EMPIRICAL_PROCESS**（连续教学模型；CA 对照 P0/P1 教学近似）；非 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
 - **边界记录**：Three.js 几何投影由 Canvas 2D 绘制，非 WebGL 光栅渲染；`validation/stage32_cross_engine_report.json` 记录 `webgl_raster_executed=false`、`blender.executed=false`（Blender 未安装、未运行）；`dtMax_s` 为参考步长启发式（`dtMaxGuarantee=none_reference_heuristic_only`），不构成逐控制体局部 CFL 保证。
+- **归档提交**：`296f8635dc6947ab36fb91db2781c74bd757215d`（`docs(stage32): formally archive ERO-04 technical stage`，分支 `learning/terrain-foundation-07`，归档日期 2026-12-17）。
 - **归档边界**：本次归档仅固化状态与证据引用，不重跑或改写测试/渲染日志，不修改算法、参数、源代码、数据契约、测试、GAP 或其他阶段状态；未完成事项（AeoLiS 实际对照、参数标定、活性层等）仍见 `STAGE32_GAP.md` 与 `STAGE32_TOOLS.md`，GAP-195/197/198/199/214 及全部历史 GAP 保持 OPEN。
 - **归档后保护**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage26～31 未修改；未创建或启动 Stage33；TERR 统计口径仍 `13 / 7 / 0 / 6`。
