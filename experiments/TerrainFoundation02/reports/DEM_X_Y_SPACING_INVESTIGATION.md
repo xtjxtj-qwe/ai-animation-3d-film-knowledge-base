@@ -1,6 +1,6 @@
 # DEM-XY-01 真实 DEM 局部米制网格 X/Y 间距修正调查报告
 
-> 分支：`learning/terrain-foundation-02` · 目录：`experiments/TerrainFoundation02/`  
+> 分支：`learning/terrain-foundation-02` · 目录：`experiments/TerrainFoundation02/` · 修正提交：`5d88328115614d081682db2452724bd7885617aa`  
 > 性质：独立审核修正（DEM-XY-01）；不修改 `main`、不修改 Stage 26 归档成果、不启动 Stage 28、不正式归档 Stage 27。  
 > 真实性等级：仍为 **GEOMETRY_VALIDATED**，仅证明真实 DEM 采样/坐标换算（局部教学近似）/非等距网格/可视化管线；不提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED，不代表测绘或工程精度。
 

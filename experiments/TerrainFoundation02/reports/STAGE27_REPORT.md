@@ -4,8 +4,8 @@
 > 分支：`learning/terrain-foundation-02`  
 > 基线：Stage 26 正式归档 HEAD `bb775ff7ad267064d7d2550829d5de1f02264aad`（`learning/terrain-foundation-01`）  
 > 实现提交 SHA：`089e093955785af521471d6a1cc8318fd28507c6`（feat(terrain): complete stage 27 canyon, water, surface materials and DEM experiments）  
-> DEM-XY-01 修正提交 SHA：本轮提交后回填（见交付消息与 `git rev-parse HEAD`；不预先猜测）  
-> 最终 HEAD：本轮最终回填提交（以交付消息与 `git rev-parse HEAD` 为准，不预先猜测）  
+> DEM-XY-01 修正提交 SHA：`5d88328115614d081682db2452724bd7885617aa`（fix(terrain): correct non-uniform DEM X/Y spacing (DEM-XY-01)）  
+> 最终 HEAD：SHA 回填提交（`5d88328115614d081682db2452724bd7885617aa` 之后的文档 SHA 回填提交；以交付消息与 `git rev-parse HEAD` 为准，不预先猜测）  
 > 状态：**开发完成，等待独立审核**（已按 DEM-XY-01 修正并提交，等待再次独立审核；不自行宣布归档，不启动 Stage 28）  
 > 真实性等级：**GEOMETRY_VALIDATED**（TASK-A 真实 DEM 仅限采样与可视化管线验证；未提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
@@ -121,6 +121,6 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 ## 8. 提交与真实 SHA
 
 - 实现内容提交：`089e093955785af521471d6a1cc8318fd28507c6`（feat(terrain): complete stage 27 canyon, water, surface materials and DEM experiments）
-- DEM-XY-01 修正提交：本轮提交后回填（`fix(terrain): correct non-uniform DEM X/Y spacing (DEM-XY-01)`）
-- 最终 HEAD：本轮最终回填提交（以交付消息与 `git rev-parse HEAD` 为准）
+- DEM-XY-01 修正提交：`5d88328115614d081682db2452724bd7885617aa`（fix(terrain): correct non-uniform DEM X/Y spacing (DEM-XY-01)）
+- 最终 HEAD：SHA 回填提交（`5d88328115614d081682db2452724bd7885617aa` 之后的文档回填提交；以交付消息与 `git rev-parse HEAD` 为准）
 - 说明：本报告不预填猜测的 SHA；实现提交完成后通过独立 SHA 回填提交更新本报告，并再次验证文档/索引检查。
