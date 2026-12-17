@@ -1,0 +1,20 @@
+你是本次最小法兰建模干跑的独立 Agent。请自行编写建模脚本并使用本地 Sculta CLI 实际执行，不得使用任何预制脚本替代。
+
+任务参数（单位 mm）：
+- 外径：100 mm
+- 厚度：12 mm
+- 中心孔：Ø30 mm
+- 六个安装孔：Ø10 mm
+- 分布圆：PCD 72 mm
+- 六孔均布，角度间隔 60°
+- 倒角：1 mm
+
+执行要求：
+1. 只允许写入 `.local/agent-work/flange_run/` 目录，不要修改该目录以外的文件，不访问网络，不读取凭据。
+2. 自行编写 Sculta 建模脚本并保存为 `.local/agent-work/flange_run/flange_model.sculta`。
+3. 使用本地 Sculta CLI 实际建模并导出 GLB，命令模板：
+   `node ../ScultaFoundation01/.sculta-env/node_modules/sculta-3d/bin/sculta.mjs eval --scene --json --out .local/agent-work/flange_run/flange_model.glb .local/agent-work/flange_run/flange_model.sculta`
+   如语法不确定，可只读查看 `../ScultaFoundation01/.sculta-env/node_modules/sculta-3d/README.md`、`SKILL.md` 或 `docs/` 下的文档，但不得修改 `ScultaFoundation01` 下任何文件。
+4. 实际执行 Sculta CLI，记录命令与退出码；检查输出的 `watertight`、`non_manifold_edges`、`boundary_edges`、`bbox`/`size`、体积、孔/倒角几何信息。若脚本报错或几何不合格，自行诊断修正，最多重试 3 次。
+5. 最终回复需说明：建模脚本路径、GLB 路径、实际执行命令与退出码、模型质量检查结果（外形尺寸、中心孔、六个安装孔的数量/位置、倒角）。
+6. 不得伪造执行结果；如果本地工具无法调用，请如实报告错误与退出码。

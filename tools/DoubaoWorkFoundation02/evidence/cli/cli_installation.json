@@ -1,0 +1,84 @@
+{
+  "task": "TASK-DOUBAO-WORK-02",
+  "privacy_redaction": "REDACTED_FOR_PRIVACY: installation paths are placeholders relative to the task directory; placeholders are not real execution paths.",
+  "official_package": "@bytedance/doubao-cli",
+  "registry": "https://registry.npmjs.org/",
+  "version_observed_before_install": "2.41.1",
+  "version_installed": "2.41.1",
+  "runtime_manifest_version": "2.41.1",
+  "integrity_observed": "sha512-r2uBdwLhx8wGbePHfdf6cSqAG5GwoRf23VFYUfldMltynmhp1UkWAJDtwKaPNrMU+Vm7OKZnTdGVpcFW2hc9kA==",
+  "tarball_observed": "https://registry.npmjs.org/@bytedance/doubao-cli/-/doubao-cli-2.41.1.tgz",
+  "install_scope": "task-local isolated npm prefix, no global install",
+  "isolated_paths": {
+    "npm_prefix": "tools/DoubaoWorkFoundation02/.local/runner",
+    "runtime_app_root": "tools/DoubaoWorkFoundation02/.local/profile/AppData/Local/doubao_cli/app",
+    "cli_profile_root": "tools/DoubaoWorkFoundation02/.local/profile",
+    "gitignored_by": "tools/DoubaoWorkFoundation02/.gitignore"
+  },
+  "environment_for_isolated_runs": {
+    "USERPROFILE": "tools/DoubaoWorkFoundation02/.local/profile",
+    "HOME": "tools/DoubaoWorkFoundation02/.local/profile",
+    "LOCALAPPDATA": "tools/DoubaoWorkFoundation02/.local/profile/AppData/Local",
+    "APPDATA": "tools/DoubaoWorkFoundation02/.local/profile/AppData/Roaming",
+    "note": "USERPROFILE and LOCALAPPDATA kept mutually consistent so the official installer accepts the isolated runtime root."
+  },
+  "commands": [
+    {
+      "step": "npm_view_current_version",
+      "command": "npm view '@bytedance/doubao-cli' version dist-tags dist.tarball dist.integrity --json --registry=https://registry.npmjs.org/",
+      "started_at_utc": "2026-12-17T19:22:38Z",
+      "exit_code": 0,
+      "evidence": [
+        "evidence/cli/npm_view_doubao_cli.stdout.json",
+        "evidence/cli/npm_view_doubao_cli.stderr.txt"
+      ]
+    },
+    {
+      "step": "npm_install_package_only",
+      "command": "npm install --prefix .local\\runner --save-exact '@bytedance/doubao-cli@2.41.1' --registry=https://registry.npmjs.org/ --no-audit --no-fund --ignore-scripts --loglevel=info",
+      "started_at_utc": "2026-12-17T19:24:15Z",
+      "exit_code": 0,
+      "evidence": [
+        "evidence/cli/npm_install_package.stdout.log",
+        "evidence/cli/npm_install_package.stderr.log"
+      ]
+    },
+    {
+      "step": "official_runtime_install_script",
+      "command": "node .local\\runner\\node_modules\\@bytedance\\doubao-cli\\scripts\\install.cjs (with isolated USERPROFILE + LOCALAPPDATA)",
+      "started_at_utc": "2026-12-17T19:25:31Z",
+      "exit_code": 0,
+      "evidence": [
+        "evidence/cli/runtime_install_isolated.stdout.log",
+        "evidence/cli/runtime_install_isolated.stderr.log"
+      ]
+    },
+    {
+      "step": "version_probe",
+      "command": "node .local\\runner\\node_modules\\@bytedance\\doubao-cli\\scripts\\run.cjs --version",
+      "exit_code": 0,
+      "stdout": "doubao 2.41.1",
+      "evidence": [
+        "evidence/cli/doubao_version.stdout.txt",
+        "evidence/cli/doubao_version.stderr.txt"
+      ]
+    }
+  ],
+  "dependencies": {
+    "package_dependencies": {},
+    "npm_package_json_engines": {
+      "node": ">=18"
+    },
+    "note": "npm reported added 1 package; native runtime is the official win32-x64 artifact installed by the package postinstall script into the isolated profile runtime root."
+  },
+  "evidence_sha256": {
+    "evidence/cli/npm_view_doubao_cli.stdout.json": "ec61e6657e72b4310a03a6faebd625f48804139049586a87d2e38902309463d7",
+    "evidence/cli/npm_install_package.stdout.log": "b87b389328a7d37b315dc1ab7170b6bfc3d2d7545f674c33c46a72318484f5f4",
+    "evidence/cli/npm_install_package.stderr.log": "7431bcaf4be3a053487120570bde91a421da2d0a267bfb01b4fe7a76a3046ca5",
+    "evidence/cli/runtime_install_isolated.stdout.log": "4400b098c543a87fe13f631e38b2f0bfe09337283d81cb25ee28ab2ee179b125",
+    "evidence/cli/runtime_install_isolated.stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/cli/doubao_version.stdout.txt": "0f47777f6d7a0d88b52bcd2f55ac959ead43ccbc5d885d741e25700e9d748642"
+  },
+  "exit_code": 0,
+  "status": "PASS"
+}

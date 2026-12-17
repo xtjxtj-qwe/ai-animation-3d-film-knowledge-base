@@ -1,0 +1,23 @@
+TASK-DOUBAO-WORK-02 Token usage audit log
+privacy_redaction: REDACTED_FOR_PRIVACY - task-relative paths only; placeholders are not real execution paths.
+generated_at_utc: 2026-12-17T19:45:41.261Z
+synthetic_tests: 14/14 PASS, 0 FAIL
+PASS | valid_integers_match | A USAGE_A_VALID exit=0
+PASS | total_missing_normalizable | B USAGE_TOTAL_MISSING_DERIVED exit=0
+PASS | total_string_165 | D USAGE_FIELD_INVALID exit=5
+PASS | total_negative | D USAGE_FIELD_INVALID exit=5
+PASS | total_decimal | D USAGE_FIELD_INVALID exit=5
+PASS | total_null | D USAGE_FIELD_INVALID exit=5
+PASS | total_nan | D USAGE_FIELD_INVALID exit=5
+PASS | total_infinity | D USAGE_FIELD_INVALID exit=5
+PASS | total_mismatch | D USAGE_TOTAL_MISMATCH exit=6
+PASS | input_string | D USAGE_FIELD_INVALID exit=5
+PASS | usage_missing | D USAGE_UNAVAILABLE exit=4
+PASS | usage_empty_object | D USAGE_UNIT_AMBIGUOUS exit=7
+PASS | usage_unknown_unit | D USAGE_UNIT_AMBIGUOUS exit=7
+PASS | usage_null | D USAGE_UNAVAILABLE exit=4
+real_runs: 3 (A=0, B=0, C=0, D=3)
+REAL | minimal_non_interactive | class=D status=USAGE_UNAVAILABLE token_fields_present=false
+REAL | flange_agent_dry_run | class=D status=USAGE_UNAVAILABLE token_fields_present=false
+REAL | session_export | class=D status=USAGE_UNAVAILABLE token_fields_present=false
+RESULT=PASS

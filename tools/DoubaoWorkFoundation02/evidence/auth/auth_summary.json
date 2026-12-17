@@ -1,0 +1,47 @@
+{
+  "task": "TASK-DOUBAO-WORK-02",
+  "privacy_redaction": "REDACTED_FOR_PRIVACY: account/device identifiers, QR temp path and local absolute paths redacted; placeholders are not real credentials or paths. No credentials/tokens/cookies are included in Git-tracked files.",
+  "authorization_method": "official CLI built-in device QR login: doubao login --qr=png",
+  "isolated_profile": "tools/DoubaoWorkFoundation02/.local/profile",
+  "profile_gitignored": true,
+  "pre_login_status": {
+    "command": "node .local/runner/node_modules/@bytedance/doubao-cli/scripts/run.cjs auth status",
+    "run_at_utc": "2026-12-17T19:26:10Z",
+    "exit_code": 4,
+    "result": "login_required (当前未登录)",
+    "evidence": [
+      "evidence/auth/auth_status_before_login.stdout.txt",
+      "evidence/auth/auth_status_before_login.stderr.txt"
+    ]
+  },
+  "login_flow": {
+    "command": "node .local/runner/node_modules/@bytedance/doubao-cli/scripts/run.cjs login --qr=png",
+    "evidence": [
+      "evidence/auth/login_qr_stdout.log",
+      "evidence/auth/login_qr_stderr.log"
+    ],
+    "user_action": "user scanned the official QR image with Doubao mobile app and confirmed authorization",
+    "observed_output": "QR_IMAGE=<TEMP_QR_IMAGE_PATH>; 登录成功，账号已通过验证"
+  },
+  "post_login_verification": {
+    "command": "node .local/runner/node_modules/@bytedance/doubao-cli/scripts/run.cjs auth status --verify",
+    "run_at_utc": "2026-12-17T19:31:14Z",
+    "exit_code": 0,
+    "result": "登录成功，账号已通过验证",
+    "account_identifiers_redacted": true,
+    "evidence": [
+      "evidence/auth/auth_status_verify.stdout.txt",
+      "evidence/auth/auth_status_verify.stderr.txt"
+    ]
+  },
+  "evidence_sha256": {
+    "evidence/auth/auth_status_before_login.stdout.txt": "38940156b79df10d8607c98a2ae5899854da46b6885f5515d720233af11466dd",
+    "evidence/auth/auth_status_before_login.stderr.txt": "51351beeb9c1750d1a7e0306e5baf7d1dc5707323b1d84900f9e9a3f65f36025",
+    "evidence/auth/login_qr_stdout.log": "c7f1aefa74c8f45963e059ee48162e37cb2e5034b1ee0dfd35aefb488b0070fa",
+    "evidence/auth/login_qr_stderr.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/auth/auth_status_verify.stdout.txt": "6f043d2c4c1dae76fdf9a6a7bda5aa8d353b3d417610f3e2f5ec112c77df54ba",
+    "evidence/auth/auth_status_verify.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "exit_code": 0,
+  "status": "PASS"
+}

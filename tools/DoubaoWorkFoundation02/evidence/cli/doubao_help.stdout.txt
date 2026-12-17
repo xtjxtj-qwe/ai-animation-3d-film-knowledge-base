@@ -1,0 +1,102 @@
+用法：doubao [选项]
+      doubao -p <提示词> [选项]
+      doubao acp serve [--model <模型>] [--effort <强度>]
+      doubao model list [输出选项]
+      doubao --list [--limit <数量> | --all] [--cursor <游标>] [输出选项]
+      doubao --resume [会话ID] [-p <提示词>] [选项]
+      doubao -c [-p <提示词>] [选项]
+      doubao delete <会话ID> [--yes]
+      doubao rename <会话ID> "新名称"
+      doubao --export <会话ID>
+      doubao <账号命令> [选项]
+
+通用选项：
+  -h, --help                 查看帮助，无需登录
+  -v, --version              查看版本，无需登录
+  -C <目录>                  设置工作区和任务运行目录；目录必须存在
+                             相对路径基于启动命令时的工作目录
+                             可放在业务参数之前或之后；每次调用只能指定一次
+
+账号命令：
+  login [--qr=small|full|png] 登录；--qr=png 输出临时二维码图片路径
+  logout                     退出登录，并停止当前账号下运行中的任务
+  auth status [--verify]     查看登录状态；--verify 验证保存的会话
+  auth login|logout          登录或退出登录的另一种写法
+
+业务命令（需要登录）：
+  不带命令                   打开交互界面（TUI）
+  -p <提示词>                执行单次任务，输出后退出
+  -p -                       将管道输入作为完整提示词，输出后退出
+  model list                 列出当前账号可用模型、模型ID和推理强度
+  --list                     列出跨目录、跨设备的未归档会话，默认最多 50 条；输出后退出
+  --all                      读取全部会话，仅用于 --list；不能与 --limit 同用
+  --limit <数量>             限制会话列表数量，仅用于 --list
+  --cursor <游标>            从上次返回的游标续页，仅用于 --list
+  -c, --continue            续接本机当前目录最近更新的未归档会话；没有匹配时退出报错
+  --resume [会话ID]          恢复指定会话；省略ID时打开交互式会话选择器
+  --export <会话ID>          只读导出主会话历史，输出 [{query,response}] JSON 数组
+  --service-start            在后台运行服务任务，不能重复启动
+  --service-stop             停止服务任务
+  --service-status           查询服务任务状态、进程号和运行时长，无需登录
+
+任务选项：
+  --model <ID或名称>         选择模型；名称须能唯一匹配，可用值见 model list
+  --effort <推理强度>        none|minimal|low|medium|high|xhigh|max
+                             以所选模型支持的推理强度为准
+  --permission-mode <模式>  ask_always（始终确认）、ask_risky（风险操作时确认）、
+                             always_allow（允许所有操作）
+  --dangerously-bypass-approvals-and-sandbox
+                             请求不受限的网络和文件访问；与 --permission-mode 互斥
+
+输出选项（仅用于 -p、--list、model list）：
+  --output-format <格式>    text（默认）、json、stream-json（逐行 JSON）
+  --json                     等价于 --output-format json；两个选项不能同时使用
+  --export 固定输出 JSON 数组，不接受输出格式选项。
+
+参数与输入：
+  -C 由前端解析；其他 Native 选项必须前置。
+  -p、--list、model list、--export、--service-start 不能同时使用。
+  delete 仅删除一个会话，默认交互确认；非交互环境必须显式传 --yes。
+  rename 仅重命名已有会话，名称含空格时请加引号；不支持 --name 创建命名会话。
+  -c 可与 -p 同用；不能与 --resume、--list 或其他只读命令同用。
+  --resume 可与 -p 同用，此时必须指定会话ID；不能与 --list 同用。
+  model list 和 --export 不接受 --resume、--model、--effort 或权限选项。
+  裸 --resume 需要标准输入和标准输出都连接终端。
+  恢复会话使用本次调用的目录；需要指定目录时使用 -C，不切回历史目录。
+  --list 默认最多 50 条；--limit 指定总条数，--all 读取全部页。
+  限量查询会提示实际条数和续页游标；JSON 对应 result.count 和 result.next_cursor。
+  提示词必须紧跟 -p，并作为一个完整参数传入；含空格时请使用引号。
+  -p "--help" 中的 --help 是提示词，不会显示帮助。
+  只有 -p 读取管道输入：指定提示词时追加为上下文；-p - 要求非空管道输入。
+  管道输入须为 UTF-8，最多 1 MiB；最终提示词最多 262,144 个 Unicode 码点。
+
+示例：
+  doubao login
+  doubao -p "解释这段代码"
+  cat notes.txt | doubao -p "总结以下内容"
+  cat prompt.txt | doubao -p -
+  doubao model list --json
+  doubao --list --all
+  doubao --list --limit 10 --json
+  doubao -C /path/to/project --resume <会话ID>
+  doubao --resume <会话ID> -p "继续分析" --output-format json
+  doubao --export <会话ID> > history.json
+  doubao -c
+  doubao -c -p "继续分析"
+  doubao delete <会话ID> --yes
+  doubao rename <会话ID> "项目排查"
+
+在交互界面中输入 /help 可查看交互命令帮助。
+
+ACP 客户端接入：
+  acp serve / --acp          通过标准输入输出提供 ACP v1 JSON-RPC 服务
+  acp --help                查看 ACP 参数说明
+  先执行 doubao login；登录或退出账号后重新启动 ACP 连接
+  ACP 使用支持 ACP Native 接口的 CLI 包，默认逐次审批有副作用的工具
+
+  exit [--yes]  退出正在运行的豆包 CLI 实例，保留登录信息。
+  --service-restart [--yes]
+                退出已有 CLI 实例后重启服务，任务会中断，保留登录信息。
+                默认确认；--yes 跳过确认。
+
+  diagnostic    收集环境信息、检查已知问题并准备反馈日志。

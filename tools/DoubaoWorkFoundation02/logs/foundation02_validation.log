@@ -1,0 +1,120 @@
+TASK-DOUBAO-WORK-02 validation log
+privacy_redaction: REDACTED_FOR_PRIVACY - paths are repository/task-relative or placeholders; placeholders are not real execution paths or credentials.
+generated_at_utc: 2026-12-17T19:45:48.621Z
+validation_mode: write mode (pre-commit validation log; head_current is the HEAD before the pending commit)
+branch: tools/doubao-work-foundation-02
+head_current: 002cef5164aac90f179b925fa5e22651c4d12c05
+baseline: 002cef5164aac90f179b925fa5e22651c4d12c05
+main: 2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+task_dir_files: 69
+result: 109/109 PASS, 0 FAIL
+PASS | current branch is task branch | tools/doubao-work-foundation-02
+PASS | baseline commit is ancestor of HEAD | baseline=002cef5164aac90f179b925fa5e22651c4d12c05 head=002cef5164aac90f179b925fa5e22651c4d12c05
+PASS | main branch unchanged | 2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-01 | bb775ff7ad267064d7d2550829d5de1f02264aad
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-02 | 4de651edad276a6929c2a1520d9ae227efaaef53
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-03 | 2339c06f8b8953967c77b45e996d132cfea07b8c
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-04 | d93430a4e1ce7442d3448a551a1121145c8e88aa
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-05 | e8a46fa46f863d105dab94d8ee3ae86402794953
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-06 | 269378bdda0055d79ab56f6ecce7f8f4a691939f
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-07 | b4a9de7d637454105a6c7318a226e4d0f45a3625
+PASS | tracked changes since baseline only inside task directory | none
+PASS | ScultaFoundation01/02 unchanged since baseline | none
+PASS | DoubaoWorkFoundation01 historical evidence unchanged since baseline | none
+PASS | required file exists: README.md
+PASS | required file exists: CLI_INSTALLATION.md
+PASS | required file exists: AUTHORIZATION_STATUS.md
+PASS | required file exists: RUNTIME_CAPABILITY_REPORT.md
+PASS | required file exists: MINIMAL_NON_INTERACTIVE_TEST.md
+PASS | required file exists: TOKEN_USAGE_AUDIT.md
+PASS | required file exists: FLANGE_AGENT_DRY_RUN.md
+PASS | required file exists: GAP.md
+PASS | required file exists: evidence/EVIDENCE_INDEX.md
+PASS | required file exists: .gitignore
+PASS | required file exists: .gitattributes
+PASS | required file exists: evidence/cli/cli_installation.json
+PASS | required file exists: evidence/cli/doubao_version.stdout.txt
+PASS | required file exists: evidence/auth/auth_summary.json
+PASS | required file exists: evidence/auth/auth_status_verify.stdout.txt
+PASS | required file exists: evidence/usage/minimal_noninteractive.stdout.json
+PASS | required file exists: evidence/usage/minimal_noninteractive_meta.json
+PASS | required file exists: evidence/usage/token_usage_audit.json
+PASS | required file exists: evidence/usage/model_list.stdout.json
+PASS | required file exists: evidence/agent/flange_agent.stream.jsonl
+PASS | required file exists: evidence/agent/flange_agent_prompt.txt
+PASS | required file exists: evidence/agent/flange_model.sculta
+PASS | required file exists: evidence/agent/flange_model.glb
+PASS | required file exists: evidence/agent/flange_preview.png
+PASS | required file exists: evidence/agent/sculta_eval.stdout.json
+PASS | required file exists: evidence/agent/blender_check.json
+PASS | required file exists: evidence/agent/three_gltf_check.json
+PASS | required file exists: evidence/agent/flange_run_meta.json
+PASS | required file exists: scripts/redact_evidence.mjs
+PASS | required file exists: scripts/token_usage_audit.mjs
+PASS | required file exists: scripts/check_flange_blender.py
+PASS | required file exists: scripts/check_flange_three.mjs
+PASS | required file exists: scripts/build_records.mjs
+PASS | required file exists: scripts/build_evidence_index.mjs
+PASS | required file exists: scripts/verify_evidence_index.mjs
+PASS | required file exists: scripts/validate_doubao_work_foundation_02.mjs
+PASS | required file exists: logs/foundation02_probes.log
+PASS | required file exists: logs/token_usage_audit.log
+PASS | .gitignore ignores .local/ and node_modules/ | .local + node_modules
+PASS | .local/profile is git-ignored | git check-ignore exit 0
+PASS | .local/runner/node_modules is git-ignored | git check-ignore exit 0
+PASS | no .local files tracked by git | none
+PASS | CLI: official npm package and version 2.41.1 | @bytedance/doubao-cli@2.41.1
+PASS | CLI: task-local isolated paths only (no absolute path) | tools/DoubaoWorkFoundation02/.local/runner
+PASS | CLI: install commands recorded with exit code 0 | commands=4
+PASS | CLI: version probe stdout is doubao 2.41.1 | doubao 2.41.1
+PASS | CLI: official runtime install log confirms 2.41.1 | evidence/cli/runtime_install_isolated.stdout.log
+PASS | CLI: npm package install exit 0 records isolated prefix command | prefix .local\runner
+PASS | auth: official CLI QR method used | official CLI built-in device QR login: doubao login --qr=png
+PASS | auth: pre-login status exit 4 login_required | exit=4
+PASS | auth: post-login verify exit 0 and verified | 登录成功，账号已通过验证
+PASS | auth: verify stdout proves official account verified (redacted IDs) | REDACTED_USER_ID present
+PASS | auth: isolated profile is git-ignored | tools/DoubaoWorkFoundation02/.local/profile
+PASS | auth: no credentials/cookies/tokens committed in evidence | filename scan
+PASS | minimal: exit 0 and READY result | type=result result=READY
+PASS | minimal: tool_calls empty | count=0
+PASS | minimal: real session_id available | 38460946894407682
+PASS | minimal: model_id request-level recorded with explicit boundary | person-deepseek-v4-1-flash-261017; response_echo=false
+PASS | minimal: no model/usage keys present in raw JSON result | none
+PASS | minimal: raw stdout and stderr evidence retained | stderr_bytes=6399
+PASS | minimal: session export contains query/response only, no usage/model | query/response only
+PASS | model list: official catalog contains selected model ID | person-deepseek-v4-1-flash-261017
+PASS | token audit: 14/14 synthetic boundary tests PASS | 14/14
+PASS | token audit: real runs A=0 B=0 C=0 D=3 | {"real_A_class_runs":0,"real_B_class_runs":0,"real_C_class_estimates":0,"real_D_class_runs":3,"token_usage_available":false,"status":"D_UNAVAILABLE"}
+PASS | token audit: conclusion D_UNAVAILABLE and no estimates | D_UNAVAILABLE
+PASS | token audit: audit log records PASS and 14/14 | logs/token_usage_audit.log
+PASS | flange: Agent execution exit 0 with independent session | session=38461048130555138
+PASS | flange: stream-json 94 lines valid JSONL and 20 tool calls | lines=94 tool_use=20 parse_errors=0
+PASS | flange: stream contains no usage/token keys | none
+PASS | flange: token usage remains D UNAVAILABLE | D/UNAVAILABLE
+PASS | flange: prompt file present and non-empty | prompt
+PASS | flange: Sculta eval ok, watertight, single component, genus 7 | {"ok":true,"watertight":true,"genus":7,"components":1}
+PASS | flange: topology non-manifold=0 boundary=0 degenerate=0 | NM=0 B=0
+PASS | flange: bbox size [100,100,12] mm, volume ~79478.856 | size=[100,100,12] vol=79478.85613209145
+PASS | flange: center bore d30 and six d10 bores on PCD72 | 7 bore features + PCD coords
+PASS | flange: three z-sections all loops=8 | loops=8 count=3
+PASS | flange: GLB exists with glTF magic and expected size | glTF 127916 B
+PASS | flange: .sculta source retained (1815 B) | 1815 B
+PASS | Blender: actual import ok, 1 object flange, dimensions 100x100x12 mm | version=4.5.10 LTS size=[12,100,100]
+PASS | Blender: welded topology 0 non-manifold / 0 boundary, volume matches | NM=0 B=0 vol=79478.857
+PASS | Three.js: r160 GLTFLoader parsed GLB, 1 mesh, dimensions 100x100x12 mm | rev=160 size=[12,100,100]
+PASS | GAP: DWF02-GAP-01..08 all present | DWF02-GAP-01,DWF02-GAP-02,DWF02-GAP-03,DWF02-GAP-04,DWF02-GAP-05,DWF02-GAP-06,DWF02-GAP-07,DWF02-GAP-08
+PASS | GAP: all DWF02 GAP rows remain OPEN | OPEN_markers=9
+PASS | GAP: DWF01 GAPs untouched in DWF01 directory | DWF02 independent numbering
+PASS | README: records A-J acceptance matrix and statuses | A-J rows
+PASS | README: states D-class token unavailable and no formal 12/36 experiments | boundary
+PASS | README: states stop and await independent review | stop notice
+PASS | privacy: no unredacted Windows user path or project absolute path in task text files | none
+PASS | privacy: every placeholder file carries REDACTED_FOR_PRIVACY marker | none
+PASS | privacy: redaction/index scripts include REDACTED_FOR_PRIVACY safeguards | scripts/redact_evidence.mjs, scripts/build_records.mjs, scripts/build_evidence_index.mjs, scripts/verify_evidence_index.mjs
+PASS | privacy: evidence index includes REDACTED_FOR_PRIVACY note | note
+PASS | privacy: evidence does not include .local/qrcode or auth raw credential files | no qrcode/credential files tracked
+PASS | privacy: flange source model contains no personal/absolute paths | clean
+PASS | evidence index: independent verification covers all files and matches bytes+SHA256 | exit=0 TOTAL=50 EXPECTED_TOTAL=50 PASS=50 FAIL=0 FAILED_FILES=none
+PASS | evidence index: excludes itself and uses relative paths | no self-row/no absolute path
+PASS | no tracked modifications outside task dir (final) | none
+RESULT=PASS

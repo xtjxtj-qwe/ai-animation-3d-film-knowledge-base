@@ -1,0 +1,357 @@
+{
+  "audit": "TASK-DOUBAO-WORK-02 Token usage audit",
+  "generated_at_utc": "2026-12-17T19:45:41.261Z",
+  "privacy_redaction": "REDACTED_FOR_PRIVACY: evidence paths are task-relative; local absolute paths are not included.",
+  "classification_policy": {
+    "A": "platform raw usage object with valid non-negative integer input/output/total and total == input + output",
+    "B": "official verifiable derived/indirect statistic; derived total when only raw input/output exist is B, never A",
+    "C": "estimate; not used in this task and forbidden for formal savings-rate comparisons",
+    "D": "UNAVAILABLE; no platform usage object returned"
+  },
+  "rules": [
+    "Missing total field with valid input/output is distinguished from invalid total field.",
+    "String, negative, decimal, null, NaN, Infinity and mismatched total values are rejected, never auto-corrected.",
+    "Unit or field meaning unclear is D-class USAGE_UNIT_AMBIGUOUS.",
+    "No Token values are estimated."
+  ],
+  "synthetic_boundary_tests": {
+    "total": 14,
+    "pass": 14,
+    "fail": 0,
+    "cases": [
+      {
+        "name": "valid_integers_match",
+        "expected": {
+          "class": "A",
+          "status": "USAGE_A_VALID",
+          "exit_code": 0
+        },
+        "actual": {
+          "class": "A",
+          "status": "USAGE_A_VALID",
+          "exit_code": 0
+        },
+        "status_detail": "USAGE_A_VALID",
+        "reasons": [],
+        "pass": true
+      },
+      {
+        "name": "total_missing_normalizable",
+        "expected": {
+          "class": "B",
+          "status": "USAGE_TOTAL_MISSING_DERIVED",
+          "exit_code": 0
+        },
+        "actual": {
+          "class": "B",
+          "status": "USAGE_TOTAL_MISSING_DERIVED",
+          "exit_code": 0
+        },
+        "status_detail": "USAGE_TOTAL_MISSING_DERIVED",
+        "reasons": [
+          "platform total_tokens missing; total derived only as B-class, not A-class raw"
+        ],
+        "pass": true
+      },
+      {
+        "name": "total_string_165",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "status_detail": "USAGE_FIELD_INVALID",
+        "reasons": [
+          "total_tokens (total_tokens) invalid: string type (not numeric)"
+        ],
+        "pass": true
+      },
+      {
+        "name": "total_negative",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "status_detail": "USAGE_FIELD_INVALID",
+        "reasons": [
+          "total_tokens (total_tokens) invalid: negative value"
+        ],
+        "pass": true
+      },
+      {
+        "name": "total_decimal",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "status_detail": "USAGE_FIELD_INVALID",
+        "reasons": [
+          "total_tokens (total_tokens) invalid: decimal value"
+        ],
+        "pass": true
+      },
+      {
+        "name": "total_null",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "status_detail": "USAGE_FIELD_INVALID",
+        "reasons": [
+          "total_tokens (total_tokens) invalid: null value"
+        ],
+        "pass": true
+      },
+      {
+        "name": "total_nan",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "status_detail": "USAGE_FIELD_INVALID",
+        "reasons": [
+          "total_tokens (total_tokens) invalid: NaN or Infinity"
+        ],
+        "pass": true
+      },
+      {
+        "name": "total_infinity",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "status_detail": "USAGE_FIELD_INVALID",
+        "reasons": [
+          "total_tokens (total_tokens) invalid: NaN or Infinity"
+        ],
+        "pass": true
+      },
+      {
+        "name": "total_mismatch",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_TOTAL_MISMATCH",
+          "exit_code": 6
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_TOTAL_MISMATCH",
+          "exit_code": 6
+        },
+        "status_detail": "USAGE_TOTAL_MISMATCH",
+        "reasons": [
+          "total_tokens=166 != input_tokens+output_tokens=165"
+        ],
+        "pass": true
+      },
+      {
+        "name": "input_string",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_FIELD_INVALID",
+          "exit_code": 5
+        },
+        "status_detail": "USAGE_FIELD_INVALID",
+        "reasons": [
+          "input_tokens (input_tokens) invalid: string type (not numeric)"
+        ],
+        "pass": true
+      },
+      {
+        "name": "usage_missing",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_UNAVAILABLE",
+          "exit_code": 4
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_UNAVAILABLE",
+          "exit_code": 4
+        },
+        "status_detail": "USAGE_UNAVAILABLE",
+        "reasons": [
+          "usage object absent"
+        ],
+        "pass": true
+      },
+      {
+        "name": "usage_empty_object",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_UNIT_AMBIGUOUS",
+          "exit_code": 7
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_UNIT_AMBIGUOUS",
+          "exit_code": 7
+        },
+        "status_detail": "USAGE_UNIT_AMBIGUOUS",
+        "reasons": [
+          "no recognized token fields; unit/field meaning unclear"
+        ],
+        "pass": true
+      },
+      {
+        "name": "usage_unknown_unit",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_UNIT_AMBIGUOUS",
+          "exit_code": 7
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_UNIT_AMBIGUOUS",
+          "exit_code": 7
+        },
+        "status_detail": "USAGE_UNIT_AMBIGUOUS",
+        "reasons": [
+          "no recognized token fields; unit/field meaning unclear"
+        ],
+        "pass": true
+      },
+      {
+        "name": "usage_null",
+        "expected": {
+          "class": "D",
+          "status": "USAGE_UNAVAILABLE",
+          "exit_code": 4
+        },
+        "actual": {
+          "class": "D",
+          "status": "USAGE_UNAVAILABLE",
+          "exit_code": 4
+        },
+        "status_detail": "USAGE_UNAVAILABLE",
+        "reasons": [
+          "usage object absent"
+        ],
+        "pass": true
+      }
+    ]
+  },
+  "real_runs": [
+    {
+      "run_id": "minimal_non_interactive",
+      "raw_file": "evidence/usage/minimal_noninteractive.stdout.json",
+      "raw_file_bytes": 255,
+      "raw_file_sha256": "07b757a1441810e4d07194535baef969f331a7ce28ae7469784c3dcb061b8eee",
+      "session_id": "38460946894407682",
+      "output_text": "READY",
+      "tool_calls_count": 0,
+      "platform_usage_object_present": false,
+      "usage_like_key_paths_found": [],
+      "token_fields_present": false,
+      "classification": "D",
+      "status": "USAGE_UNAVAILABLE",
+      "normalized": {
+        "classification": "D",
+        "status": "USAGE_UNAVAILABLE",
+        "usage_present": false,
+        "fields": {
+          "input_tokens": "UNAVAILABLE",
+          "output_tokens": "UNAVAILABLE",
+          "total_tokens": "UNAVAILABLE"
+        },
+        "raw_usage": null,
+        "reasons": [
+          "usage object absent"
+        ]
+      },
+      "token_usage": "D_UNAVAILABLE",
+      "note": "Official CLI 2.41.1 --output-format json returned no usage/token fields; no estimate is made."
+    },
+    {
+      "run_id": "flange_agent_dry_run",
+      "raw_file": "evidence/agent/flange_agent.stream.jsonl",
+      "raw_file_bytes": 161891,
+      "raw_file_sha256": "6fc459688f07b2dd021f53a0bc9702b7f156c355cca46319ee4cfb5822a6ac58",
+      "session_id": "38461048130555138",
+      "output_text_summary": "Agent completed flange modeling via local Sculta CLI; see FLANGE_AGENT_DRY_RUN.md",
+      "tool_calls_count": 20,
+      "platform_usage_object_present": false,
+      "usage_like_key_paths_found": [],
+      "token_key_names_found": [],
+      "token_fields_present": false,
+      "classification": "D",
+      "status": "USAGE_UNAVAILABLE",
+      "normalized": {
+        "classification": "D",
+        "status": "USAGE_UNAVAILABLE",
+        "usage_present": false,
+        "fields": {
+          "input_tokens": "UNAVAILABLE",
+          "output_tokens": "UNAVAILABLE",
+          "total_tokens": "UNAVAILABLE"
+        },
+        "raw_usage": null,
+        "reasons": [
+          "usage object absent"
+        ]
+      },
+      "token_usage": "D_UNAVAILABLE",
+      "note": "Official CLI 2.41.1 --output-format stream-json produced no usage/token fields; --export produced only query/response."
+    },
+    {
+      "run_id": "session_export",
+      "raw_file": "evidence/usage/session_export_38460946894407682.json",
+      "raw_file_bytes": 131,
+      "raw_file_sha256": "cc164ae8a54c494dc3d3802498408b2a34770cc1f063680b6ca31b2676151347",
+      "classification": "D",
+      "status": "USAGE_UNAVAILABLE",
+      "token_fields_present": false,
+      "usage_like_key_paths_found": [],
+      "token_usage": "D_UNAVAILABLE",
+      "note": "Official CLI --export <session_id> returned only [{query,response}]; no model or usage fields."
+    }
+  ],
+  "conclusion": {
+    "real_A_class_runs": 0,
+    "real_B_class_runs": 0,
+    "real_C_class_estimates": 0,
+    "real_D_class_runs": 3,
+    "token_usage_available": false,
+    "status": "D_UNAVAILABLE"
+  }
+}

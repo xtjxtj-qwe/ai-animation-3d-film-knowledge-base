@@ -1,0 +1,61 @@
+{
+  "task": "TASK-DOUBAO-WORK-02",
+  "privacy_redaction": "REDACTED_FOR_PRIVACY: command uses task-local relative paths; placeholders are not real execution paths.",
+  "cli_version": "2.41.1",
+  "command": "node .local/runner/node_modules/@bytedance/doubao-cli/scripts/run.cjs -C <TASK_ROOT>/.local/agent-work/minimal_test --model person-deepseek-v4-1-flash-261017 -p \"只输出 READY，不调用工具，不读取本地文件，不执行命令。\" --output-format json",
+  "prompt": "只输出 READY，不调用工具，不读取本地文件，不执行命令。",
+  "working_directory": "<TASK_ROOT>/.local/agent-work/minimal_test",
+  "isolated_profile": "tools/DoubaoWorkFoundation02/.local/profile",
+  "started_at_utc": "2026-12-17T19:32:07Z",
+  "ended_at_utc": "2026-12-17T19:33:34Z",
+  "elapsed_ms": 87279,
+  "exit_code": 0,
+  "stdout_file": "evidence/usage/minimal_noninteractive.stdout.json",
+  "stderr_file": "evidence/usage/minimal_noninteractive.stderr.log",
+  "raw_output": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "session_id": "38460946894407682",
+    "result": {
+      "type": "text",
+      "content": "READY"
+    },
+    "log_id": "20261218033340E26B604EEE5D1F51BA98",
+    "message_id": "64600200889426434",
+    "tool_calls": [],
+    "tool_calls_truncated": false
+  },
+  "parsed": {
+    "type": "result",
+    "subtype": "success",
+    "is_error": false,
+    "output_text": "READY",
+    "tool_calls": [],
+    "session_id": "38460946894407682",
+    "log_id": "20261218033340E26B604EEE5D1F51BA98",
+    "message_id": "64600200889426434"
+  },
+  "model_id": {
+    "status": "AVAILABLE_AT_REQUEST_LEVEL",
+    "requested_model_id": "person-deepseek-v4-1-flash-261017",
+    "source": "official CLI model list --json default model ID + explicit --model argument",
+    "model_id_in_run_output": false,
+    "note": "The JSON result does not echo a model_id field; model selection is traceable from the recorded command and official model catalog but not response-confirmed."
+  },
+  "session_id": {
+    "status": "AVAILABLE",
+    "value": "38460946894407682"
+  },
+  "token_usage": {
+    "classification": "D",
+    "status": "UNAVAILABLE",
+    "raw_usage_present": false,
+    "estimated": false
+  },
+  "evidence_sha256": {
+    "evidence/usage/minimal_noninteractive.stdout.json": "07b757a1441810e4d07194535baef969f331a7ce28ae7469784c3dcb061b8eee",
+    "evidence/usage/minimal_noninteractive.stderr.log": "a2d96d15f9f32b24f9ee9a605d0e05be15e0330c3969391443ec55477e9bf690"
+  },
+  "result": "PASS"
+}

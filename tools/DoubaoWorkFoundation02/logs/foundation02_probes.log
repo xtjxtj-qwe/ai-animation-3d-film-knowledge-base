@@ -1,0 +1,109 @@
+TASK-DOUBAO-WORK-02 probe and validation summary log
+privacy_redaction: REDACTED_FOR_PRIVACY - task-relative paths and placeholders only; placeholders are not real execution paths.
+generated_at_utc: 2026-12-17T19:45:00Z
+
+[CLI install]
+official_package=@bytedance/doubao-cli
+version_observed=2.41.1
+version_installed=2.41.1
+runtime_manifest_version=2.41.1
+install_scope=task-local .local/runner + .local/profile (gitignored)
+npm_view_exit=0
+npm_install_package_exit=0
+runtime_install_isolated_exit=0
+version_probe_exit=0
+version_probe_stdout=doubao 2.41.1
+
+[Authorization]
+pre_login_auth_status_exit=4 (login_required)
+login_method=official CLI QR login (doubao login --qr=png)
+user_action=user scanned official QR and confirmed authorization
+login_output=登录成功，账号已通过验证
+auth_status_verify_exit=0
+auth_status_verify_result=登录成功，账号已通过验证
+credentials_committed=false
+
+[Minimal non-interactive]
+command=run.cjs -C <TASK_ROOT>/.local/agent-work/minimal_test --model person-deepseek-v4-1-flash-261017 -p "<READY prompt>" --output-format json
+started_at_utc=2026-12-17T19:32:07Z
+ended_at_utc=2026-12-17T19:33:34Z
+elapsed_ms=87279
+exit_code=0
+result_content=READY
+is_error=false
+tool_calls_count=0
+session_id=38460946894407682
+log_id=20261218033340E26B604EEE5D1F51BA98
+message_id=64600200889426434
+model_id_request_level=person-deepseek-v4-1-flash-261017
+model_id_response_echo=absent
+platform_usage_present=false
+token_usage_class=D_UNAVAILABLE
+input_tokens=UNAVAILABLE
+output_tokens=UNAVAILABLE
+total_tokens=UNAVAILABLE
+
+[Session tracking]
+model_list_exit=0
+model_list_default=person-deepseek-v4-1-flash-261017
+session_list_exit=0 (redacted_other_sessions_count=5)
+session_export_exit=0 (query/response only; no usage/model fields)
+
+[Token usage audit]
+script=scripts/token_usage_audit.mjs
+exit_code=0
+synthetic_tests=14/14 PASS, 0 FAIL
+real_A_class=0
+real_B_class=0
+real_C_class=0
+real_D_class=3
+status=D_UNAVAILABLE
+
+[Independent flange Agent dry-run]
+executor=official CLI Agent 2.41.1
+session_id=38461048130555138
+started_at_utc=2026-12-17T19:35:04Z
+ended_at_utc=2026-12-17T19:37:29Z
+elapsed_ms=144721
+exit_code=0
+stream_lines=94
+tool_calls_count=20
+prefabricated_script_used=false
+sculta_cli_exit=0
+sculta_cli_stderr_bytes=0
+model_file=evidence/agent/flange_model.sculta (1815 bytes)
+glb_file=evidence/agent/flange_model.glb (127916 bytes)
+watertight=true
+non_manifold_edges=0
+boundary_edges=0
+components=1
+genus=7
+size_mm=[100,100,12]
+volume_mm3=79478.856132
+surface_area_mm2=19825.428258
+center_bore=d30 at [0,0]
+mounting_bores=6 x d10 on PCD72 (r=36) at 60 deg spacing
+sections_z_0.5_6_11.5_loops=8,8,8
+blender_version=4.5.10 LTS
+blender_import_exit=0
+blender_ok=true
+blender_dimensions_match=true
+blender_welded_non_manifold_edges=0
+blender_welded_boundary_edges=0
+three_revision=160
+three_exit=0
+three_ok=true
+three_mesh_count=1
+three_dimensions_match=true
+flange_token_usage_class=D_UNAVAILABLE
+
+[Privacy and protection]
+raw_local_paths_redacted=true
+auth_identifiers_redacted=true
+.local_gitignored=true
+privacy_scan=PASS
+formal_12_36_experiments_started=false
+stage33_started=false
+main_sculta_stage26_32_modified=false
+
+RESULT=PASS

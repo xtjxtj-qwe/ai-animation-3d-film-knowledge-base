@@ -1,0 +1,140 @@
+{
+  "task": "TASK-DOUBAO-WORK-02",
+  "privacy_redaction": "REDACTED_FOR_PRIVACY: task-relative paths and placeholders only; placeholders are not real execution paths.",
+  "executor": "independent official CLI Agent (Doubao CLI 2.41.1), not a prefabricated reference script",
+  "prompt_file": "evidence/agent/flange_agent_prompt.txt",
+  "prompt_sha256": "60d8b79736a34e50036709fcf14d4f40e798bc8f8ab73fa35ff01f93f7c9e1ba",
+  "command": "node .local/runner/node_modules/@bytedance/doubao-cli/scripts/run.cjs -C <TASK_ROOT> --model person-deepseek-v4-1-flash-261017 --permission-mode always_allow -p <flange prompt> --output-format stream-json",
+  "started_at_utc": "2026-12-17T19:35:04Z",
+  "ended_at_utc": "2026-12-17T19:37:29Z",
+  "elapsed_ms": 144721,
+  "exit_code": 0,
+  "session_id": "38461048130555138",
+  "stream_lines": 94,
+  "tool_calls_count": 20,
+  "model_id": {
+    "status": "AVAILABLE_AT_REQUEST_LEVEL",
+    "requested_model_id": "person-deepseek-v4-1-flash-261017",
+    "source": "official CLI model list --json default model ID + explicit --model argument",
+    "model_id_in_run_output": false,
+    "note": "No model/token/usage keys were present in stream-json output."
+  },
+  "token_usage": {
+    "classification": "D",
+    "status": "UNAVAILABLE",
+    "raw_usage_present": false,
+    "estimated": false
+  },
+  "token_or_model_keys_in_stream": [],
+  "agent_result_excerpt": "已完成建模，并通过 Sculta CLI 实际导出。首次执行即成功，未触发重试。\n\n**交付文件**\n- 建模脚本：`<REPO_ROOT>\\tools\\DoubaoWorkFoundation02\\.local\\agent-work\\flange_run\\flange_model.sculta`\n- GLB 模型：`<REPO_ROOT>\\tools\\DoubaoWorkFoundation02\\.local\\agent-work\\flange_run\\flange_model.glb`（127,916 字节）\n\n**执行记录**\n\n在项目根目录 `DoubaoWorkFoundation02` 下实际执行的命令如下：\n\n```powershell\nnode ../ScultaFoundation01/.sculta-env/node_modules/sculta-3d/bin/sculta.mjs eval --scene --json --out .local/agent-work/flange_run/flange_model.glb .local/agent-work/flange_run/flange_model.sculta\n```\n\n- 退出码：**0**\n- stderr：空\n- 完整 JSON 观测输出保存在 `.local/agent-work\\flange_run\\eval_stdout.json`\n- 额外用 `sculta render` 生成了四视角预览 `flange_preview.png`（仅用于目视检查，不是任务要求的交付物）\n\n**建模方法**：以 `units(\"mm\")` 声明单位，用 120 段 `revolve` 绘制带 1 mm 倒角的环形毛坯（外圆与中心孔上下棱边均带倒角）；再以 48 段 `revolve` 做出一枚带双面 1 mm×45° 锪锥的安装孔刀具，一次批量 `cut` 切出 PCD 72 上 60° 均布的 6 个通孔。全部几何只写在 `flange_run` 目录内，未改动其他文件、未联网、未读取凭据。\n\n**模型质量检查（来自 CLI 的 JSON 输出）**\n\n| 检查项 | 结果 |\n|---|---|\n| `watertight` | `true` |\n| `non_manifold_edges` | `0`（`non_manifold_verts` 也是 0） |\n| `boundary_edges` | `0` |\n| `consistent_winding` / `degenerate_faces` / `nan_verts` | `true` / `0` / `0` |\n| 拓扑 | 1 个连通体，V=2112、F=3696、三角面 4248、`genus`=7（1 中心孔 + 6 安装孔 = 7 个贯孔） |\n| `bbox` | [-50, -50, 0] … [50, 50, 12] |\n| `size` | **[100, 100, 12] mm**（外径 100、厚度 12，Z 轴为轴向） |\n| 体积 / 表面积 | **79,478.856 mm³** / 19,825.428 mm² |\n| `boolean_approximate` | `false`，`warnings` 为空 |\n\n**孔与倒角几何**\n\n| 特征 | CLI `features(flange)` 实测 |\n|---|---|\n| 中心孔 | `bore r=15.000 d",
+  "agent_tool_calls_include": [
+    "Bash (list/read workspace)",
+    "Read (Sculta docs)",
+    "Write (flange_model.sculta)",
+    "Bash (Sculta CLI eval/export GLB)",
+    "Bash (render preview)",
+    "Bash (GLB header check)"
+  ],
+  "model_files": {
+    "evidence/agent/flange_model.sculta": {
+      "bytes": 1815,
+      "sha256": "cc379f5eace1c67e6923af4f1392d2a7858c6d202d43ccf79c2b21ab84fbb15d"
+    },
+    "evidence/agent/flange_model.glb": {
+      "bytes": 127916,
+      "sha256": "a43adf919cf08278dd47a56d3313f50d3f527a713974960e2ed2074f18605791"
+    },
+    "evidence/agent/flange_preview.png": {
+      "bytes": 69464,
+      "sha256": "477e5f7ebe8c20334f45d8ee148fb0a510f94bf8aeb1636c62d4e578cf8aa03a"
+    }
+  },
+  "sculta_eval": {
+    "command": "node ../ScultaFoundation01/.sculta-env/node_modules/sculta-3d/bin/sculta.mjs eval --scene --json --out .local/agent-work/flange_run/flange_model.glb .local/agent-work/flange_run/flange_model.sculta",
+    "exit_code": 0,
+    "ok": true,
+    "boolean_approximate": false,
+    "warnings": [],
+    "part_metrics": {
+      "verts": 2112,
+      "edges": 5820,
+      "faces": 3696,
+      "tris": 4248,
+      "genus": 7,
+      "watertight": true,
+      "consistent_winding": true,
+      "non_manifold_edges": 0,
+      "non_manifold_verts": 0,
+      "boundary_edges": 0,
+      "degenerate_faces": 0,
+      "nan_verts": 0,
+      "components": 1,
+      "volume_mm3": 79478.85613209145,
+      "surface_area_mm2": 19825.428258407628,
+      "bbox_min_mm": [
+        -50,
+        -50,
+        0
+      ],
+      "bbox_max_mm": [
+        50,
+        50,
+        12
+      ],
+      "size_mm": [
+        100,
+        100,
+        12
+      ]
+    },
+    "features_text_present_in_eval_text": true
+  },
+  "blender_import_check": {
+    "script": "scripts/check_flange_blender.py",
+    "report": "evidence/agent/blender_check.json",
+    "blender_version": "4.5.10 LTS",
+    "exit_code": 0,
+    "ok": true,
+    "object_count": 1,
+    "object_names": [
+      "flange"
+    ],
+    "sorted_size_mm": [
+      12,
+      100,
+      100
+    ],
+    "dimensions_match_100x100x12mm": true,
+    "non_manifold_edges_welded": 0,
+    "boundary_edges_welded": 0,
+    "signed_volume_mm3": 79478.857
+  },
+  "three_js_check": {
+    "script": "scripts/check_flange_three.mjs",
+    "report": "evidence/agent/three_gltf_check.json",
+    "three_revision": "160",
+    "exit_code": 0,
+    "ok": true,
+    "mesh_count": 1,
+    "mesh_names": [
+      "flange"
+    ],
+    "sorted_size_mm": [
+      12,
+      100,
+      100
+    ],
+    "dimensions_match_100x100x12mm": true
+  },
+  "evidence_sha256": {
+    "evidence/agent/flange_agent_prompt.txt": "60d8b79736a34e50036709fcf14d4f40e798bc8f8ab73fa35ff01f93f7c9e1ba",
+    "evidence/agent/flange_agent.stream.jsonl": "6fc459688f07b2dd021f53a0bc9702b7f156c355cca46319ee4cfb5822a6ac58",
+    "evidence/agent/flange_agent.stderr.log": "e70454cfb4d7267b4ddb6af40dd8e8a220c8f8045e9b1640081d6e23ee9ee9fe",
+    "evidence/agent/sculta_eval.stdout.json": "c6e432c80239aee2f65a3ca2338ed8bd11e2d3c4db01de3d81c79f3b395e0cd7",
+    "evidence/agent/sculta_eval.stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "evidence/agent/blender_check.json": "a86cfad8c2b532dce86d890965cb223322773dea691c1580ade7006d1436d991",
+    "evidence/agent/three_gltf_check.json": "5ce13fa21dd6496c43853a298e295573e20cbafe1830ba124759eee7ecf2e27b"
+  },
+  "result": "PASS",
+  "boundary_note": "One minimal flange dry-run only; not a formal 12/36-trial experiment; no prefabricated reference script used."
+}
