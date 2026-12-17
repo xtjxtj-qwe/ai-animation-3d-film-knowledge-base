@@ -2800,7 +2800,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ### 48.3 课程体系、GAP 与边界
 
-- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30（ERO-02）已于 2026-12-17 通过审核并正式归档（见 §50），Stage 31（ERO-03）已于 2026-12-17 通过技术验收并正式归档（见 §51），Stage 32 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
+- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30（ERO-02）已于 2026-12-17 通过审核并正式归档（见 §50），Stage 31（ERO-03）已于 2026-12-17 通过技术验收并正式归档（见 §51），Stage 32（ERO-04）已于 2026-12-17 通过技术验收并正式归档（见 §52），Stage 33 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
 - **新增 GAP-191～200 全部 OPEN**（侵蚀核心求解器/数据契约与质量账本、非等距 dx/dy 算法、水力基准、重力失稳、风蚀、冰川/海岸、三维表达、参数台账、工具许可/环境、真实性自动治理）；**GAP-182～190 及历史 GAP 均保持 OPEN**，不关闭/不合并/不重编号。
 - 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、未修改/覆盖 Stage 23～27 归档成果、未新建仓库、未写核心代码/侵蚀引擎/Demo、未把植被/道路/隧道/建筑/桥梁工程耦合混入；与 Stage 26/27 关联为只读初始条件与数据契约，与机械/桥梁通用模块仅保留未来接口关联，不迁移其工程/运动学等级。
 
@@ -2853,7 +2853,7 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 ### 50.2 GAP、保护与边界
 
 - 新增 **GAP-208～214 全部 OPEN**（产流/契约字段、侵蚀/输沙求解器与参数、河岸侧蚀/曲流、工具运行与许可、三维动画契约、泥沙供应/参数场、非等距多过程耦合）；**GAP-182～207 及历史 GAP 全部保持 OPEN**。
-- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；Stage 30 已通过审核并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 31 已通过技术验收并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；未启动 Stage 32。
+- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；Stage 30 已通过审核并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 31 已通过技术验收并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 32 已通过技术验收并正式归档（2026-12-17，见 §52，仅同步状态与索引，不改统计口径）；未启动 Stage 33。
 - 边界：严禁声称已实现真实水力侵蚀/河流地貌演化/泥沙输运/通过物理验证；高度变化≠泥沙输运量（需 Stage 29 `massLedger` 的 \((1-\lambda)\) 换算）；不能通过修改高度贴图声称完成真实水力侵蚀。
 - 证据入口：`experiments/TerrainFoundation05/README.md`、`STAGE30_REPORT.md`、`STAGE30_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`validation/stage30_docs_check.json`。
 
@@ -2881,3 +2881,23 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage26～30、Stage30 归档状态与验证证据未改；未修改已验收算法、参数、数据契约、测试与历史日志；未创建 Stage32。
 - TERR 统计口径不变：Stage31 归档**不改变** `13 / 7 / 0 / 6`，ERO-03 不计为已完成课程。
 - 证据入口：`experiments/TerrainFoundation06/README.md`、`STAGE31_REPORT.md`、`STAGE31_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`logs/stage31_tests.log`、`logs/stage31_render.log`。归档完成后停止，等待用户审核。
+
+## 52. 第三十二阶段 · 风力侵蚀、沙丘形成与迁移（Stage 32 / ERO-04）
+
+> 分支 `learning/terrain-foundation-07`；从 Stage31 正式归档提交 `269378bdda0055d79ab56f6ecce7f8f4a691939f` 创建；实验目录 `experiments/TerrainFoundation07/`。**技术验收通过（2026-12-17）**，技术验收基线（最终验收 HEAD）`d264a6674a28d0bae95123f46d2e1d4a3e102282`。阶段状态：**已通过技术验收，正式归档（归档日期 2026-12-17；归档前历史状态：开发完成 / 已按 TASK-STAGE32-FIX-01 与 FIX-02 完成审核修正 / 等待独立审核（未正式归档））**；归档提交为本次 `docs(stage32): formally archive ERO-04 technical stage`（分支 HEAD，SHA 见交付报告）。真实性等级 **P2_EMPIRICAL_PROCESS**（风场经验关系、阈值/Bagnold 经验闭合、饱和松弛教学模型；坡度—风速反馈为未标定教学启发式；CA 对照为 P0/P1 教学近似）；**不是** `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`，归档不构成物理或工程验证。
+
+### 52.1 交付与验收证据
+
+- 交付：风场/摩阻速度、Bagnold 起动阈值与饱和通量、饱和松弛、1D/2D Exner 有限体积教学原型（非等距 `dx/dy`、`cell_centered`/`grid_nodes`、NoData、风向旋转/交替/斜向风、有限沙源）、夹零更新共享函数、1D 沙板 CA 对照、同源三维可视化 payload；只读复用 Stage29 `terrain-erosion-grid-v1`，未修改 Stage29。
+- 自动化证据：`node tests/run_all.mjs` → `logs/stage32_tests.log`、`validation/stage32_test_summary.json`（**67/67 PASS，0 FAIL**：W 11 / D1 17 / D2 24 / CA 9 / V 6）。
+- 三维证据：Three.js r160 几何投影 `renders/stage32_dune_3d.html`（439942 字节，sha256 `8646667899ae29d1…`）；`logs/stage32_render.log` **10/10 一致性检查 PASS**；载荷 `data/stage32_visualization_payload.json` 内嵌哈希 `c21f93db00931a60…` 一致；`validation/stage32_cross_engine_report.json` 记录 `webgl_raster_executed=false`。该页使用 **Canvas 2D** 绘制几何投影，**不是 WebGL 光栅渲染**；**Blender 未安装、未运行**（`blender.executed=false`），无 Blender 截图或跨引擎像素对照。
+- 修正链：TASK-STAGE32-FIX-01（夹零量非负诊断语义、2D 斜向风有效输运距离上限、CA 真实整数沙板初始状态与量化误差单列）与 TASK-STAGE32-FIX-02（稳定性科学口径复核，方案 B：参考步长启发式）。
+
+### 52.2 边界、GAP 与保护
+
+- 能力边界：已实现风场 → 起动 → 输沙通量 → 侵蚀/沉积 → 沙丘形态变化与迁移的教学链路与质量账本；**稳定性口径** `dtMax_s` 基于全局 `h_ref=max(h_k)` 与实际有效输运距离 `ds=A/W_eff`，仅为参考步长启发式（`dtMaxGuarantee=none_reference_heuristic_only`），**不构成逐控制体局部 CFL 周转保证**，未实现逐单元局部步长约束（方案 A），负厚度由有限沙源截断保护。
+- 尚未完成：AeoLiS/Landlab 实际运行与数值对照、参数标定（`A`/`C_B`/`L_s`/`beta` 等均为合成教学值）、活性层厚度演化、多过程物理耦合、Blender/WebGL/Remotion 完整对照、真实风洞/野外观测验证。不得描述为已完成真实物理验证或工程预测。
+- GAP：GAP-195/197/198/199/214 与全部历史 GAP 保持 **OPEN**，未关闭、未合并、未重编号；归档不改变任何 GAP 状态。
+- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage26～31 及 Stage31 归档状态与证据未改；未修改已验收算法、参数、源代码、数据契约、测试与运行日志；未创建或启动 Stage33。
+- TERR 统计口径不变：Stage32 归档**不改变** `13 / 7 / 0 / 6`，ERO-04 不计为已完成课程。
+- 证据入口：`experiments/TerrainFoundation07/README.md`、`STAGE32_REPORT.md`、`STAGE32_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`logs/stage32_tests.log`、`logs/stage32_render.log`。归档完成后停止，等待独立审核。

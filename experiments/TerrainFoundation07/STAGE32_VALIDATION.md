@@ -138,5 +138,5 @@ node tests/run_all.mjs > logs/stage32_tests.log 2>&1
 
 ## 8. 保护与未变更核对
 
-- `main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（V1.0）；未修改 Stage26～31 任何文件；Stage31 归档状态/证据未改；历史 GAP 全部保持 OPEN（未关闭/合并/重编号）；未创建 Stage33 目录；Stage32 未归档（等待独立审核）。
+- `main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（V1.0）；未修改 Stage26～31 任何文件；Stage31 归档状态/证据未改；历史 GAP 全部保持 OPEN（未关闭/合并/重编号）；未创建 Stage33 目录。开发阶段归档状态为“Stage32 未归档（等待独立审核）”；TASK-STAGE32-ARCHIVE-01 已于 2026-12-17 正式归档（技术验收基线 `d264a6674a28d0bae95123f46d2e1d4a3e102282`），归档不改变本文件任何测试/实验/验证结果。
 - 用户 3 个 `.miora` 文件仍未跟踪、未提交。

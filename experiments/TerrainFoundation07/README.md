@@ -1,7 +1,8 @@
 # Stage 32 · ERO-04 风力侵蚀、沙丘形成与迁移
 
 > 分支：`learning/terrain-foundation-07`（基线 Stage31 正式归档提交 `269378bdda0055d79ab56f6ecce7f8f4a691939f`）
-> 阶段状态：**开发完成 / 已按 TASK-STAGE32-FIX-01 与 FIX-02 完成审核修正 / 等待独立审核（未正式归档）**
+> 技术验收：**通过（2026-12-17）**；技术验收基线（最终验收 HEAD）`d264a6674a28d0bae95123f46d2e1d4a3e102282`
+> 阶段状态：**已通过技术验收，正式归档（归档日期 2026-12-17；归档前历史状态：开发完成 / 已按 TASK-STAGE32-FIX-01 与 FIX-02 完成审核修正 / 等待独立审核（未正式归档））**
 > FIX-01～03：`clampedVolume_m3` 修正为非负夹零诊断量且不进入账本公式；2D 步长上限改用实际有效输运距离 `ds=A/W_eff`（覆盖全部风向/有效控制体）；CA 初始状态改为真实整数沙板并单独报告量化误差。
 > FIX-02（科学口径）：`dtMax_s` 使用全局最大沙层厚度 `h_ref=max(h_k)`，**仅为教学参考步长启发式（`dtMaxGuarantee=none_reference_heuristic_only`）**，不宣称对所有控制体提供局部体积周转保证；薄层/零厚度单元由有限沙源截断保证非负，并以 `maxNominalTurnoverRatio_initial`、`cellsExceedingCflTurnover_initial` 等诊断字段如实暴露超 `cfl` 单元数。
 > 真实性等级：**P2_EMPIRICAL_PROCESS**（风场经验关系、阈值/Bagnold 经验闭合、饱和松弛教学模型）；坡度—风速反馈为**未标定的教学启发式**；不得宣称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
@@ -96,5 +97,15 @@ experiments/TerrainFoundation07/
 
 ## 7. 保护状态
 
-- `main` 未修改；Stage26～31 未修改；Stage31 归档状态/证据未修改；历史 GAP 全部保持 OPEN；未创建 Stage33；未自行归档 Stage32。
+- 开发/验证阶段（归档前历史记录）：`main` 未修改；Stage26～31 未修改；Stage31 归档状态/证据未修改；历史 GAP 全部保持 OPEN；未创建 Stage33；未自行归档 Stage32。
 - 3 个用户 `.miora` 文件仍未跟踪、未提交。
+
+## 8. 正式归档记录（2026-12-17）
+
+- **技术验收通过**：技术验收基线 `d264a6674a28d0bae95123f46d2e1d4a3e102282`；`logs/stage32_tests.log` **67/67 PASS、0 FAIL**（W 11 / D1 17 / D2 24 / CA 9 / V 6）；`logs/stage32_render.log` Three.js r160 几何投影 **10/10 一致性检查 PASS**；HTML sha256 `8646667899ae29d1ba4418d17bce51e70575c04095930b2e00b8d5863637da6e`（439942 字节）、载荷哈希 `c21f93db00931a600d8c9a729576ded9e0bc30fd7c30f9fe5702c805423b74c3`。
+- **正式归档完成**：归档日期 2026-12-17；分支 `learning/terrain-foundation-07`；技术验收基线 `d264a6674a28d0bae95123f46d2e1d4a3e102282`；归档提交为本次 `docs(stage32): formally archive ERO-04 technical stage`（分支 HEAD，SHA 见交付报告）。仅同步阶段状态、索引与证据引用，不修改已验收算法、参数、源代码、测试、运行日志与历史 GAP。
+- **真实性等级**：**P2_EMPIRICAL_PROCESS**（连续教学模型；CA 对照为 P0/P1 教学近似），**不是** `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`，归档不构成物理或工程验证。
+- **三维表达边界**：Three.js r160 几何投影由 Canvas 2D 绘制，**不是 WebGL 光栅渲染**；**Blender 未安装、未运行**（`blender.executed=false`），无 Blender 截图或跨引擎像素对照。
+- **稳定性口径**：`dtMax_s` 为参考步长启发式（`dtMaxGuarantee=none_reference_heuristic_only`），基于全局 `h_ref=max(h_k)`，**不构成逐控制体局部 CFL 周转保证**；未实现逐单元局部步长约束（方案 A）。
+- **尚未完成**：AeoLiS/Landlab 实际运行与数值对照、参数标定（`A`/`C_B`/`L_s`/`beta` 等均为合成值）、活性层厚度演化、多过程耦合、Blender/WebGL/Remotion 完整对照。GAP-195/197/198/199/214 及全部历史 GAP 保持 OPEN。
+- 归档后未启动 Stage33；TERR 统计口径不变（仍 `13 / 7 / 0 / 6`），ERO-04 不计为已完成课程。

@@ -1,5 +1,6 @@
 # Stage 32 证据索引
 
+> 阶段状态：**技术验收通过，正式归档（归档日期 2026-12-17；归档前历史状态：开发完成 / 已按 TASK-STAGE32-FIX-01 与 FIX-02 完成审核修正 / 等待独立审核（未正式归档））**。技术验收基线（最终验收 HEAD）`d264a6674a28d0bae95123f46d2e1d4a3e102282`。真实性 **P2_EMPIRICAL_PROCESS**（CA 对照 P0/P1 教学近似）；**物理验证未完成**，归档不等于物理或工程验证。
 > 每个论断对应可核对文件。哈希前缀为 2026-12-17 TASK-STAGE32-FIX-02（稳定性科学口径复核）修正后最后一次运行时的 sha256 前 16 位；若重新运行导出/渲染，payload 与 HTML 哈希会因 `generated_at_utc` 更新而变化，请以 `logs/` 与 `validation/` 当前内容为准。
 
 | 论断 | 证据文件 | 核对方式 | 哈希前缀（sha256） |
@@ -26,10 +27,20 @@
 | 7 个模型逐一九项字段（资料/公式/变量/SI/范围/假设/参数来源/失效边界/关系） | `STAGE32_ALGORITHMS.md §0`；`STAGE32_REFERENCES.md` R-12～R-21 | 逐卡核对 | — |
 | 参数全部合成未标定、逐参数台账与测试覆盖 | `STAGE32_PARAMETERS.md`；`config/defaults.json`；各实验 `params` 字段 | 核对每行“来源/已标定/已验证/限制” | — |
 | GAP 全部保持 OPEN 与不关闭理由 | `STAGE32_GAP.md`；`00_Overview/GAPS.md`（未改） | `git diff main -- 00_Overview/GAPS.md` 为空 | — |
-| 保护状态：main 未改、Stage26～31 未改、未归档、无 Stage33 | `STAGE32_REPORT.md §9`；`STAGE32_VALIDATION.md §8`；git 状态/日志 | `git status`、`git diff --stat 269378b..HEAD -- experiments/TerrainFoundation05 experiments/TerrainFoundation06` 等（提交前检查） | 见交付提交说明 |
+| 归档前保护状态：main 未改、Stage26～31 未改、未归档、无 Stage33 | `STAGE32_REPORT.md §9`；`STAGE32_VALIDATION.md §8`；git 状态/日志 | `git status`、`git diff --stat 269378b..HEAD -- experiments/TerrainFoundation05 experiments/TerrainFoundation06` 等（提交前检查） | 见交付提交说明（归档后状态见下节） |
 
 ## 未作为证据的内容（明确排除）
 
 - 未运行的 Blender 截图/渲染、未运行的 WebGL 像素截图、AeoLiS/Landlab 实际输出。
 - CA 随机形态不作为真实沙丘形态或输沙通量证据（仅结构对照）；CA 量化误差不作为输运账本项。
 - 任何把 `q_sat` 当实际通量、把某高度风速当摩阻速度、把过程量 `erosion/deposition` 当净质量变化、把 `clampedVolume_m3` 当边界输入/输出/外部沙源/额外侵蚀、把 `dtMax_s` 当严格 CFL 定理或全控制体局部稳定保证的表述。
+
+## 正式归档证据（2026-12-17）
+
+- **技术验收基线**：`d264a6674a28d0bae95123f46d2e1d4a3e102282`（分支 `learning/terrain-foundation-07`，Stage31 正式归档基线 `269378bdda0055d79ab56f6ecce7f8f4a691939f`）。
+- **自动化测试**：`logs/stage32_tests.log` / `validation/stage32_test_summary.json` → **67/67 PASS、0 FAIL**（W 11 / D1 17 / D2 24 / CA 9 / V 6）；日志 sha256 `e40fa80f666f2fb1…`。
+- **几何投影检查**：`logs/stage32_render.log` → Three.js r160 几何投影 **10/10 一致性检查 PASS**；`renders/stage32_dune_3d.html`（439942 字节，sha256 `8646667899ae29d1…`）、`data/stage32_visualization_payload.json`（载荷内哈希 `c21f93db00931a60…`，文件 sha256 `ffbe9d31b2ea2c86…`）、`validation/stage32_cross_engine_report.json`（sha256 `616d932e6f24775f…`）同源一致。
+- **真实性等级**：**P2_EMPIRICAL_PROCESS**（连续教学模型；CA 对照 P0/P1 教学近似）；非 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+- **边界记录**：Three.js 几何投影由 Canvas 2D 绘制，非 WebGL 光栅渲染；`validation/stage32_cross_engine_report.json` 记录 `webgl_raster_executed=false`、`blender.executed=false`（Blender 未安装、未运行）；`dtMax_s` 为参考步长启发式（`dtMaxGuarantee=none_reference_heuristic_only`），不构成逐控制体局部 CFL 保证。
+- **归档边界**：本次归档仅固化状态与证据引用，不重跑或改写测试/渲染日志，不修改算法、参数、源代码、数据契约、测试、GAP 或其他阶段状态；未完成事项（AeoLiS 实际对照、参数标定、活性层等）仍见 `STAGE32_GAP.md` 与 `STAGE32_TOOLS.md`，GAP-195/197/198/199/214 及全部历史 GAP 保持 OPEN。
+- **归档后保护**：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage26～31 未修改；未创建或启动 Stage33；TERR 统计口径仍 `13 / 7 / 0 / 6`。

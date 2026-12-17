@@ -17,6 +17,18 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-07-ARCHIVE-01 · Stage 32 ERO-04 正式归档）
+
+- 变更类型：状态升级（**技术验收通过，正式归档**）；归档前历史状态：开发完成 / 已按 TASK-STAGE32-FIX-01 与 FIX-02 完成审核修正 / 等待独立审核（未正式归档）。
+- 涉及条目：Stage 32 / ERO-04（风力侵蚀、沙丘形成与迁移）；分支 `learning/terrain-foundation-07`，实验目录 `experiments/TerrainFoundation07/`；技术验收基线（最终验收 HEAD）`d264a6674a28d0bae95123f46d2e1d4a3e102282`；归档日期 2026-12-17；归档提交为本次 `docs(stage32): formally archive ERO-04 technical stage`。
+- 知识来源：Stage 28 `STAGE28_ALGORITHMS.md`、`STAGE28_CURRICULUM.md`（ERO-04）；Stage 29 `STAGE29_DATA_CONTRACT.md`（只读复用）；Stage 31 归档基线 `269378bdda0055d79ab56f6ecce7f8f4a691939f`；本阶段验收日志与证据索引。
+- 变更内容：仅同步阶段状态、README/阶段报告/GAP 记录/验证文档状态行/证据索引、全局索引 §52、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` V3.4 与 TERR 注记；不改算法、数值参数、源代码、数据契约、测试、历史日志、GAP 或其他阶段状态。
+- 验证方式：`logs/stage32_tests.log` **67/67 PASS、0 FAIL**（W 11 / D1 17 / D2 24 / CA 9 / V 6）；`logs/stage32_render.log` Three.js r160 几何投影 **10/10 一致性检查 PASS**；HTML sha256 `8646667899ae29d1…`、载荷哈希 `c21f93db00931a60…` 同源一致。自动化检查仅证明结构/账本/几何投影一致性，不代表物理验证。
+- 适用技术版本：Node v22.23.4；Three.js r160（仓库内既有库，未安装新包）；Blender 未安装、未运行；三维页为几何投影 + Canvas 2D，**非 WebGL 光栅渲染**。
+- 真实性与边界：**P2_EMPIRICAL_PROCESS**（CA 对照 P0/P1 教学近似）不变；稳定性 `dtMax_s` 为参考步长启发式（`dtMaxGuarantee=none_reference_heuristic_only`），**不构成逐控制体局部 CFL 保证**；AeoLiS/Landlab 实际对照、参数标定、活性层厚度演化、多过程物理耦合均未完成，不得称真实物理验证。
+- 保护与 GAP：GAP-195/197/198/199/214 及历史 GAP 全部保持 OPEN，未关闭/合并/重编号；未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage26～31；未创建或启动 Stage33；TERR 统计口径仍 `13 / 7 / 0 / 6`，ERO-04 不计为已完成课程。
+- 实际项目验证：否（数值教学实验归档；归档不等于物理或工程验证）。
+
 ## 2026-12-17（TERRAIN-FOUNDATION-06-ARCHIVE-01 · Stage 31 ERO-03 正式归档）
 
 - 变更类型：状态升级（**技术验收通过，正式归档**）；归档前历史状态：开发完成 / 最终审核修正已完成 / 等待再次独立审核（未归档）。
