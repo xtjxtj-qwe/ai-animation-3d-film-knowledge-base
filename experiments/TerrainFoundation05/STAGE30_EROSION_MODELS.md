@@ -21,7 +21,7 @@
 |---|---|---|---|---|---|
 | USLE / RUSLE | 经验（坡面土壤流失） | 坡面、年尺度 | \(A=R K L S C P\) | 否（经验乘积，无守恒结构） | 仅研究 |
 | Stream Power Law | 经验/半经验（河道下切） | 基岩河道、10⁴–10⁶ 年 | \(E=K A^m S^n\) | 否（下切率关系，无泥沙守恒） | 仅研究 |
-| 浅水/虚拟管道水力侵蚀 | 过程近似（守恒骨架+经验闭合） | 坡面/河段、事件—年 | 连续方程 + Manning 闭合 | 水量可守恒；泥沙需 Exner | 仅研究（图形学对照见 R-30-04） |
+| 浅水/虚拟管道水力侵蚀 | 过程近似（守恒骨架+经验闭合） | 坡面/河段、事件—年 | 连续方程 + 动量方程 + Manning 阻力闭合 | 水量可守恒；泥沙需 Exner | 仅研究（图形学对照见 R-30-04） |
 | Shields 起动判据 | 经验判据 | 颗粒/河床 | \(\theta=\tau/[(\rho_s-\rho_w)gD]\) | 否（判据） | 仅研究 |
 | Meyer-Peter–Müller (MPM) | 经验（推移质输沙率） | 粗砂砾河床、稳态均匀流 | \(q_b^*=8(\theta-\theta_c)_+^{3/2}\) | 否（输沙率关系，需配 Exner） | 仅研究 |
 | Exner 方程 | 过程（泥沙质量守恒） | 连续介质、需闭合 | \((1-\lambda)\partial z_b/\partial t=-\nabla\cdot\mathbf q_b+D_v-E_v\) | 是（本身即守恒方程） | 仅研究 |
@@ -91,9 +91,49 @@ A = R\,K\,L\,S\,C\,P
 
 ---
 
-## 4. 河流侵蚀经验关系：Stream Power Law（SPL）
+## 4. 河流功率指标与 Stream Power Law（SPL）
 
-### 4.1 方程
+### 4.1 三个功率指标：总河流功率、单位河宽功率、单位床面面积功率（TASK-08 修正，含量纲核对）
+
+**修正前的问题**：旧文使用 \(\omega=\rho gQS\) 却把单位写成 W/m 或 W/m²，且把 \(\omega\) 与总流量 \(Q\) 的公式混用。**量纲核对（重要更正）**：
+
+- \(\rho_w g Q S\)：\(\mathrm{kg/m^3 \times m/s^2 \times m^3/s} = \mathrm{kg\cdot m/s^3} = \mathbf{W/m}\)（**单位河长功率**），**不是 W**；
+- \(\rho_w g q S\)：\(\mathrm{kg/m^3 \times m/s^2 \times m^2/s} = \mathrm{kg/s^3} = \mathbf{W/m^2}\)（**单位河宽功率**），**不是 W/m**；
+- \(\tau_b V\)：\(\mathrm{kg/(m\cdot s^2) \times m/s} = \mathrm{kg/s^3} = \mathbf{W/m^2}\)（**单位床面面积功率**）。
+
+因此，若要用 **W** 表示“总河流功率”，必须对河段长度积分：\(\Omega_{\mathrm{total}} = \rho_w g Q \Delta h = \rho_w g Q S L\)（\(\Delta h = S L\) 为河段落差，m；\(L\) 为河段长度，m）。任务书把 \(\rho_w gQS\) 的单位写为 W、把 \(\Omega/B\) 写为 W/m，经 SI 量纲核算应分别为 **W/m** 与 **W/m²**；本文按正确 SI 量纲给出，并同时列出整段总功率（W）。**不允许混用 \(\Omega\)、\(\Omega/B\) 与 \(\omega\)**。
+
+| 指标 | 符号与定义 | 变量口径 | SI 单位 | 量纲核算与说明 |
+|---|---|---|---|---|
+| **总河流功率（整段河长 \(L\)）** | \(\Omega_{\mathrm{total}} = \rho_w g Q \Delta h = \rho_w g Q S L\) | \(Q\)：总流量，m³/s；\(S\)：能量坡降/河床坡度（均匀流近似下相等），无量纲；\(\Delta h = SL\)：河段落差，m；\(L\)：河段长度，m；\(\rho_w\)：水密度，kg/m³；\(g\)：重力加速度，m/s² | **W** | \(\mathrm{kg/m^3 \times m/s^2 \times m^3/s \times m} = \mathrm{kg\cdot m^2/s^3} = W\)；**必须乘河段长度 \(L\)（或用水头差 \(\Delta h\)）**，不能直接用 \(\rho_w g Q S\) 当 W |
+| **单位河长功率**（文献常称 total stream power） | \(\Omega = \rho_w g Q S\) | \(Q\)：总流量，m³/s；\(S\)：能量坡降/河床坡度（均匀流近似），无量纲 | **W/m** | \(\mathrm{kg/m^3 \times m/s^2 \times m^3/s} = \mathrm{kg\cdot m/s^3} = W/m\)；每单位河长的功率 |
+| **单位河宽功率**（specific stream power） | \(\Omega/B = \rho_w g q S\) | \(B\)：河道宽度，m（须声明水面宽/湿周宽，沿程/断面一致）；\(q=Q/B\)：单位宽流量，m²/s | **W/m²** | \(\mathrm{kg/m^3 \times m/s^2 \times m^2/s} = \mathrm{kg/s^3} = W/m^2\)；宽浅矩形均匀流下等于 \(\omega\) |
+| **单位床面面积功率** | \(\omega = \tau_b V\) | \(\tau_b\)：床面剪切应力，Pa（N/m² = kg/(m·s²)）；\(V\)：相应代表性流速，m/s（须声明断面平均/深度平均/局地） | **W/m²** | \(\mathrm{kg/(m\cdot s^2) \times m/s} = \mathrm{kg/s^3} = W/m^2\)；常用于与单位面积侵蚀率/挟沙力联系 |
+
+**床面剪切应力与代表性流速的取值口径**：
+
+- \(\tau_b\)：宽浅均匀流近似下 \(\tau_b = \rho_w g R_h S_f \approx \rho_w g h S_f\)（\(R_h\) 水力半径，m；\(h\) 水深，m；\(S_f\) 能量坡降，无量纲；见 §3.1）；非均匀流/弯道中应用局地床面剪切应力（需模型或实测），不能用断面平均值代替。
+- \(V\)：单位床面面积功率中的 \(V\) 必须与 \(\tau_b\) 的空间口径匹配——若 \(\tau_b\) 为断面平均值，则 \(V\) 取断面平均流速；若 \(\tau_b\) 为局地值，则 \(V\) 取同位置的代表性流速（如深度平均流速）；**不得用断面平均流速与局地剪切应力混搭而不声明**。
+
+**各指标之间的换算条件**（仅在明确假设下成立）：
+
+1. 假设河道为**棱柱形宽浅矩形断面**、**恒定均匀流**（\(S_f \approx S_0 \approx S\)）、宽度 \(B\) 沿程不变、断面上流速均匀分布、\(q=Vh\)、\(\tau_b = \rho_w g h S\)，则：
+   \[
+   \omega = \tau_b V = \rho_w g h S V = \rho_w g q S = \frac{\Omega}{B}\quad(\text{均为 } W/m^2)
+   \]
+   即单位河宽功率与单位床面面积功率在数值上相等（因宽浅矩形断面单位河长床面面积 = \(B\times 1\)）。
+2. 更一般地（宽度 \(B\) 定义一致、\(V\) 取断面平均且与 \(\tau_b\) 口径匹配）：
+   \[
+   \Omega = \rho_w g Q S = \left(\rho_w g q S\right) B = \frac{\Omega}{B}\cdot B\quad(W/m),\qquad \Omega_{\mathrm{total}} = \Omega\cdot L\quad(W)
+   \]
+   但若断面非矩形、宽度沿程变化、流速/剪切应力空间不均匀、或存在回水/非均匀流，上述换算需引入形状系数、局地积分或不再成立。
+3. 若 \(S\) 用河床坡度 \(S_0\) 代替能量坡降 \(S_f\)，仅在均匀流近似下可接受；非均匀流/回水/急变流中不能直接替代。
+
+**重要结论**：**Stream Power 是功率指标（W、W/m、W/m²），不是侵蚀速率（m/s 或 m/yr）**。Stream Power Law \(E=K A^m S^n\) 是经验/半经验下切关系（§4.2），其与功率指标的联系是概念性/量纲推导性的（常假设单位面积侵蚀率与单位床面面积功率成比例，并以 \(A^m S^n\) 作为功率的汇水面积—坡度代理），必须经参数 \(K,m,n\) 标定并有适用条件；**不得把 \(\Omega_{\mathrm{total}}\)、\(\Omega\)、\(\Omega/B\) 或 \(\omega\) 直接当作侵蚀速率**。
+
+来源：Whipple & Tucker (1999)（R-30-07）讨论 stream power 与 river incision；Shields 剪切应力见 R-30-12；水力学量纲与明渠流定义见 S-30-02；Manning 关系见 §7。
+
+### 4.2 Stream Power Law 方程
 
 \[
 E = K\,A^m\,S^n
@@ -101,7 +141,7 @@ E = K\,A^m\,S^n
 
 | 符号 | 含义 | 单位 | 说明 |
 |---|---|---|---|
-| \(E\) | 河床下切速率 | m/yr（依 K 而定） | 垂向下切率 |
+| \(E\) | 河床下切速率 | m/yr（依 K 而定） | 垂向下切率，**不是功率指标** |
 | \(K\) | 侵蚀系数 | 依 m,n 而定 | 含岩性、气候、植被等，强经验性 |
 | \(A\) | 上游汇水面积 | m² | Stage 29 可提供几何汇水面积 |
 | \(S\) | 河道坡度 | — | 由高程梯度求 |
@@ -109,15 +149,15 @@ E = K\,A^m\,S^n
 
 来源：Whipple & Tucker (1999)（R-30-07，DOI 10.1029/1999JB900120，Stage 28 R-07 已 Crossref 核验）；Landlab `StreamPowerEroder` 源码实现为 \(E = K A^m S^n - sp_{crit}\)，且 \(E<0\) 时取 0，支持单位河宽形式 \(E=KA^mS^n/W\)（O-30-02，源码核对 2026-12-17）。
 
-### 4.2 Landlab 对 m、n 的处理（源码核对）
+### 4.3 Landlab 对 m、n 的处理（源码核对）
 
 Landlab `StreamPowerEroder` 支持 `sp_type` 参数：`set_mn`（直接用给定 m,n）、`Total`（m=ac, n=a）、`Unit`（m=ac(1-b), n=a）、`Shear_stress`（m=2ac(1-b)/3, n=2a/3），其中 a 为侵蚀过程项指数、b 为流量—河宽水力几何指数、c 为面积—流量水文指数，遵循 Whipple & Tucker 推导。含阈值 `threshold_sp`（`sp_crit`）。**注意**：该组件 docstring 未出现 "detachment-limited" 或 sediment flux/transport limit 表述——它是纯下切关系，**不含泥沙输运/沉积**（O-30-02）。
 
-### 4.3 适用性与限制
+### 4.4 适用性与限制
 
 - **适用**：基岩河道长期（10⁴–10⁶ 年）纵剖面演化、稳态 \(S\propto A^{-\theta}\)、基准面/构造响应。
 - **不适用**：单次洪水、侧蚀/曲流、泥沙供给限制、冲积河道沉积。
-- **强制标注**：\(K,m,n\) 为经验标定参数；Stage 29 的汇水面积是几何量，代入 SPL 只是"潜在下切率代理"，未经标定不是真实侵蚀率。
+- **强制标注**：\(K,m,n\) 为经验标定参数；Stage 29 的汇水面积是几何量，代入 SPL 只是"潜在下切率代理"，未经标定不是真实侵蚀率；Stream Power 是功率指标，不是侵蚀速率。
 
 ---
 
@@ -185,7 +225,7 @@ Exner 方程本身是**物理质量守恒方程**，但闭合（\(\mathbf q_b\) 
 
 ---
 
-## 7. 水流动力学模型（水深、流速、剪切应力）
+## 7. 水流动力学模型（水深、流速、剪切应力；Manning 经典公式与阻力闭合的区分，TASK-09）
 
 - **Manning 关系**（SI 单位制）：
 
@@ -200,7 +240,10 @@ Exner 方程本身是**物理质量守恒方程**，但闭合（\(\mathbf q_b\) 
   | \(R\) | 水力半径（= 过水断面面积 / 湿周） | m |
   | \(S_f\) | 能量坡降（沿程能量损失的水头梯度，**不是地形坡度/河床坡度**；仅均匀流近似下 \(S_f\approx S_0\)） | 无量纲（m/m） |
 
-  单宽流量 \(q=V\,h\)（m²/s）。**适用条件**：恒定、均匀、明渠充分粗糙紊流的断面平均近似；\(n\) 为经验参数需标定。**局限**：不适用于非恒定急变流、回水/壅水、惯性主导的洪水波等；**不得**把 Manning 关系当作任意地形条件下均可直接使用的通用水流求解器——它只是动量方程的经验闭合，需与连续方程/动量方程或运动波、扩散波近似配套使用（R-30-03、S-30-02）。
+  单宽流量 \(q=V\,h\)（m²/s）。必须区分两种用法（详见 `STAGE30_RUNOFF_RESEARCH.md` §3.2）：
+  - **A. 经典关系（恒定均匀明渠流）**：\(V=(1/n)R^{2/3}S_f^{1/2}\) 作为断面平均流速的代数式，适用于恒定、均匀、明渠充分粗糙紊流的断面平均近似，均匀流下可用河床坡度 \(S_0\) 近似 \(S_f\)；\(n\) 为经验参数需标定。此代数式**不能单独用于非恒定水流计算**，也不适用于急变流、水跃、回水/壅水、惯性主导洪水波等情形；**不得**把 Manning 关系当作任意地形条件下均可直接使用的通用水流求解器。
+  - **B. 非恒定浅水模型中的阻力闭合**：在浅水/Saint Venant 类模型中，Manning 关系以摩阻坡降（如 \(S_f=n^2 V|V|/R^{4/3}\)，二维宽浅形式 \(S_{f,x}=n^2u\sqrt{u^2+v^2}/h^{4/3}\)）形式进入动量方程，与连续方程、动量方程、初始/边界条件联用求解 \(h,\mathbf{v}\) 的时间演化；这是水动力学建模的常见做法（GRASS `r.sim.water`、Landlab `OverlandFlow`/`OverlandFlowBates`/`KinwaveImplicitOverlandFlow`），但其物理假设由所采用的浅水/惯性/运动波近似决定，需参数标定与验证。
+  - **避免两种绝对化表述**：既不能写"Manning 公式只能用于恒定均匀流，因此不能用于非恒定浅水模型"（阻力闭合用法不受此限）；也不能写"Manning 公式可以直接求解所有非恒定水流"（它只是局部代数闭合，不能单独构成非恒定求解器）。三种 Landlab 组件的阻力参数与方程不同，见 `STAGE30_RUNOFF_RESEARCH.md` §3.2.3 与 §5.1–5.3（R-30-03、S-30-02、O-30-10）。
 - **GRASS GIS `r.sim.water`**：用二元 Saint Venant 方程 + 连续方程，Manning 关系闭合，Green's function Monte Carlo 路径采样求解，输出水深（m）与流量（m³/s），含扩散项处理 DEM 小洼地/坡度突变（O-30-01，官方文档核对 2026-12-17）。这是"带物理过程的坡面流"的可核验范例，与 Stage 29 D8 几何汇流本质不同。
 - **Landlab 坡面流组件**：`OverlandFlow`（de Almeida 2012 浅水近似）、`OverlandFlowBates`（Bates 2010 惯性近似）、`KinwaveImplicitOverlandFlow`（隐式运动波）与 `StreamPowerEroder`（侵蚀过程，非水流）的区分与详细研究见 `STAGE30_RUNOFF_RESEARCH.md` §5、`STAGE30_TOOLS_RESEARCH.md` §2A。
 
@@ -211,7 +254,7 @@ Exner 方程本身是**物理质量守恒方程**，但闭合（\(\mathbf q_b\) 
 | 维度 | 河床侵蚀（bed incision） | 河岸侵蚀（bank erosion） |
 |---|---|---|
 | 常用模型 | SPL（基岩）、Exner+MPM（冲积） | 近岸剪切应力/流速 + 岸坡稳定判据 |
-| 主控量 | 水流功率 \(\rho g Q S\)、床面剪切 | 弯道横向环流、岸壁抗蚀性、孔隙水压 |
+| 主控量 | 整段总河流功率 \(\Omega_{\mathrm{total}}=\rho_w g Q S L\)（W）、单位河长功率 \(\Omega=\rho_w g Q S\)（W/m）、单位河宽功率 \(\Omega/B=\rho_w g q S\)（W/m²）、单位床面面积功率 \(\omega=\tau_b V\)（W/m²）——均为功率指标，非侵蚀率；床面剪切应力 \(\tau_b\)（Pa） | 弯道横向环流、岸壁抗蚀性、孔隙水压 |
 | 守恒表达 | Exner（床面固体体积） | 需额外的岸壁物质质量账本 |
 | 高度场表达 | 直接降低高程 | 需平面迁移/网格变形，单一高程场不足 |
 | ERO-02 状态 | 公式整理（SPL/Exner） | 机制整理，未找统一成熟公式（见 TASK-02 §3） |

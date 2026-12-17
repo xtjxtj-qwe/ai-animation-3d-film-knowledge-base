@@ -54,11 +54,13 @@
 ### 2A. Landlab 坡面流组件（TASK-03 补充）
 
 > 证据等级：**静态源码/docstring 核对**（master 分支源码，访问 2026-12-17；O-30-10）＋官方引用文献（R-30-18/R-30-19/R-30-20）。**未安装、未运行**。版本差异须以对应版本官方文档/源码为准。
+>
+> **Manning 用法说明（TASK-09）**：以下三个组件都把 Manning 关系作为**非恒定浅水/运动波模型中的阻力闭合**使用，而不是把经典恒定均匀流代数式单独当求解器；三个组件的物理近似、阻力参数名与作用各不相同，不能视为同一物理模型（详见 `STAGE30_RUNOFF_RESEARCH.md` §3.2 与 §5.1–5.3）。
 
 #### 2A.1 `OverlandFlow`（de Almeida et al. 2012 浅水近似）
 
 - **主要用途**：在栅格网格上模拟降雨事件后的坡面流，计算水深、流量与剪切应力；属于**浅水方程（SWE）**的简化数值方案，用于二维洪水/坡面流淹没建模。源码 docstring："simulates overland flow using the de Almeida et al., 2012 approximations of the 1D shallow water equations to be used for 2D flood inundation modeling."（O-30-10）
-- **控制方程与数值思路**：基于 de Almeida et al. (2012) 对浅水方程的稳定化近似（存储单元淹没模型 storage-cell inundation）；显式通量更新 + 稳定性修正（`alpha` 时间步系数、`theta` 权重、`steep_slopes` 陡坡修正）；自适应稳定时间步由 `calc_time_step()` 给出。参考 Adams et al. (2017) GMD 10(4):1645（R-30-18）、de Almeida et al. (2012) WRR 48(5)（R-30-19）。
+- **控制方程与数值思路**：基于 de Almeida et al. (2012) 对浅水方程的稳定化近似（存储单元淹没模型 storage-cell inundation）；显式通量更新 + 稳定性修正（`alpha` 时间步系数、`theta` 权重、`steep_slopes` 陡坡修正）；自适应稳定时间步由 `calc_time_step()` 给出。阻力参数 `mannings_n`（默认 0.03）在 link 流量更新 `calc_discharge_at_links(..., mannings_at_link, g, dt, ...)` 中作为**阻力闭合**使用（非经典均匀流代数式直接求流速）。参考 Adams et al. (2017) GMD 10(4):1645（R-30-18）、de Almeida et al. (2012) WRR 48(5)（R-30-19）。
 - **输入字段**（`_info` 源码核对）：`topographic__elevation`（m，node，in，必需）、`surface_water__depth`（m，node，inout，必需）。
 - **输出字段**：`surface_water__discharge`（m³/s，link，out）、`water_surface__gradient`（-，link，out）；`surface_water__depth` 为 inout 更新。
 - **水深/流量/流速相关变量**：水深 `surface_water__depth`（m，node）；流量 `surface_water__discharge`（m³/s，link）；源码未直接给出独立的 node 流速字段，需自行由单宽流量/水深推导（注意 link 与 node 的位置差异）。
@@ -70,7 +72,7 @@
 #### 2A.2 `OverlandFlowBates`（Bates et al. 2010 惯性近似）
 
 - **主要用途**：基于 Bates et al. (2010) 的浅水方程惯性近似（inertial formulation），用于二维洪水/坡面流淹没模拟；源码 docstring："simulates overland flow using the Bates et al., (2010) approximations of the 1D shallow water equations to be used for 2D flood inundation modeling."（O-30-10）
-- **输入/输出**：与 `OverlandFlow` 同类的字段体系（`topographic__elevation`、`surface_water__depth`、`surface_water__discharge`、`water_surface__gradient`）；参数含 `h_init`、`alpha`、`mannings_n`、`g`、`rainfall_intensity`，并支持 `input_file` 读取输入（Manning n 必需）。
+- **输入/输出**：与 `OverlandFlow` 同类的字段体系（`topographic__elevation`、`surface_water__depth`、`surface_water__discharge`、`water_surface__gradient`）；参数含 `h_init`、`alpha`、`mannings_n`、`g`、`rainfall_intensity`，并支持 `input_file` 读取输入（Manning n 必需）。`mannings_n` 在 Bates et al. (2010) 惯性近似中作为**阻力闭合**进入流量更新（源码 Eq. 11：分母含 \(g h \Delta t\,n^2|q|/h^{10/3}\) 摩阻项）。
 - **与 `OverlandFlow` 的关系与版本差异**：
   - 两者是**两个独立组件**，分别实现 Bates et al. (2010) 与 de Almeida et al. (2012) 的不同浅水近似；de Almeida et al. (2012) 标题即 "Improving the stability of a simple formulation of the shallow water equations for 2-D flood modeling"，是对同类简单 SWE 公式的稳定性改进（R-30-19）。
   - master 源码中 `OverlandFlow` 与 `OverlandFlowBates` 共享部分 `_calc` 辅助函数（如 `calc_bates_flow_height` 等），但**不得仅凭类名/共享函数推断二者完全等价或谁替代谁**；版本差异（默认参数、边界处理、稳定性修正、是否保留旧组件）必须以对应版本的官方文档与源码为准（O-30-10）。
@@ -84,7 +86,7 @@
   \frac{H^{t+1}-H^t}{\Delta t} = \frac{Q_{in}}{A} - \frac{Q_{out}}{A} + R
   \]
   单面出流 \(q=(1/C_r)H^\alpha S^{1/2}\)，\(Q_{out}=(1/C_r)H'^\alpha \sum_i S_i^{1/2}W_i\)；\(H\) 水深（m）、\(t\) 时间（s）、\(\Delta t\) 时间步（s）、\(Q_{in}/Q_{out}\) 流量（m³/s）、\(A\) 单元面积（m²）、\(R\) 局地产流率（m/s）、\(C_r\) 糙率系数（如 Manning n，SI 单位 s·m⁻¹ᐟ³）、\(\alpha=5/3\)（Manning）或 \(3/2\)（Chezy）、\(S\) 沿 link 的下坡正梯度（无量纲）、\(W_i\) 面宽（m）。
-- **输入/输出**：输出 `surface_water__depth`（m，node）、`surface_water_inflow__discharge`（m³/s，node）、`topographic__gradient`（m/m，link）；参数含 `runoff_rate`（docstring 标 mm/hr，源码以 `/3.6e6` 换算为 m/s，O-30-10）、`roughness`（Manning 糙率，单位随 `depth_exp`）、`depth_exp`（3/2 或 5/3）、`weight`（隐式权重，1=全隐式）、`changing_topo`；内部用 `FlowAccumulator`（`partition_method="square_root_of_slope"`）确定上下游顺序。
+- **输入/输出**：输出 `surface_water__depth`（m，node）、`surface_water_inflow__discharge`（m³/s，node）、`topographic__gradient`（m/m，link）；参数含 `runoff_rate`（docstring 标 mm/hr，源码以 `/3.6e6` 换算为 m/s，O-30-10）、`roughness`（默认 0.01，糙率系数，单位随 `depth_exp`：Manning 时 \(C_r=n\)，SI 量纲 s·m⁻¹ᐟ³）、`depth_exp`（默认 1.5 = Chezy/Darcy；Manning 需设 5/3）、`weight`（隐式权重，1=全隐式）、`changing_topo`；内部用 `FlowAccumulator`（`partition_method="square_root_of_slope"`）确定上下游顺序。阻力以 \(q=(1/C_r)H^\alpha S^{1/2}\) 的**阻力闭合**形式进入运动波方程。
 - **与浅水方案比较**：
   - 运动波忽略惯性项与扩散/回水效应，假设能量坡降≈床面坡降，物理假设更强，但**计算成本更低、可采用更大时间步、局部隐式较稳定**，适合长期/准稳态坡面汇流与作为侵蚀模型的流量输入；
   - 浅水方案（`OverlandFlow`/`OverlandFlowBates`）保留惯性/压力项，能表达回水、急变流等，但时间步受稳定性限制、成本更高；

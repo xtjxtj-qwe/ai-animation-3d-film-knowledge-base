@@ -280,28 +280,46 @@ check('D-10', 'Manning n 单位：SI 量纲 s·m⁻¹ᐟ³（不得标为无量�
   return issues.length ? issues.join('; ') : true;
 });
 
-check('D-11', '水量平衡：速率形式与累计量形式区分、六概念、GRASS rain 口径、简化假设', () => {
+check('D-11', '水量平衡：地表/土壤/合并控制体、入渗抵消、速率/累计形式、GRASS rain 口径、简化假设', () => {
   const issues = [];
   const run = read('STAGE30_RUNOFF_RESEARCH.md');
   for (const tok of [
-    'P = I + ET + R_s + \\frac{dS}{dt}',
-    'P_{\\mathrm{cum}} = I_{\\mathrm{cum}} + ET_{\\mathrm{cum}} + R_{s,\\mathrm{cum}} + \\Delta S',
-    '不能把速率项',
+    '地表控制体',
+    '土壤控制体',
+    '合并控制体',
+    'P = I + ET_{\\mathrm{surface}} + R_s + \\frac{dS_{\\mathrm{surface}}}{dt}',
+    'P_{\\mathrm{cum}} = I_{\\mathrm{cum}} + ET_{\\mathrm{surface,cum}} + R_{s,\\mathrm{cum}} + \\Delta S_{\\mathrm{surface}}',
+    'I = ET_{\\mathrm{soil}} + D + \\frac{dS_{\\mathrm{soil}}}{dt}',
+    'I_{\\mathrm{cum}} = ET_{\\mathrm{soil,cum}} + D_{\\mathrm{cum}} + \\Delta S_{\\mathrm{soil}}',
+    'P = ET_{\\mathrm{total}} + R_s + D + \\frac{d(S_{\\mathrm{surface}} + S_{\\mathrm{soil}})}{dt}',
+    'P_{\\mathrm{cum}} = ET_{\\mathrm{total,cum}} + R_{s,\\mathrm{cum}} + D_{\\mathrm{cum}} + \\Delta(S_{\\mathrm{surface}} + S_{\\mathrm{soil}})',
+    '内部通量',
+    '抵消',
     '实际地表出流',
     '降雨盈余',
     '地表洼蓄',
     '土壤储水变化',
+    '深层渗漏',
+    '地下水排出',
     '潜在地表径流源项',
     'rainfall excess',
     'rain-infilt',
-    '不得',
     '简化假设',
+    '修正前',
   ]) {
     if (!run.includes(tok)) issues.push(`RUNOFF 缺 ${tok}`);
   }
-  if (/P\s*=\s*I\s*\+\s*Et\s*\+\s*Rs\s*\+\s*ΔS/.test(run)) issues.push('RUNOFF 仍含量纲混用旧式 P = I + Et + Rs + ΔS');
+  // 旧式量纲混用公式只允许出现在"修正前"说明行
+  for (const line of run.split('\n')) {
+    if (/P\s*=\s*I\s*\+\s*Et\s*\+\s*Rs/.test(line) && !line.includes('修正前')) {
+      issues.push('RUNOFF 旧式 P = I + Et + Rs + ΔS 未标为修正前');
+    }
+    if (/P\s*=\s*I\s*\+\s*ET\s*\+\s*R_s\s*\+\s*\\frac\{dS\}\{dt\}/.test(line) && !line.includes('修正前')) {
+      issues.push('RUNOFF 仍把含土壤水的控制体写成 P = I + ET + R_s + dS/dt（未拆分控制体）');
+    }
+  }
   const report = read('STAGE30_REPORT.md');
-  for (const tok of ['速率形式', '累计', 'dS/dt', '\\Delta S', '潜在地表径流源项', 'rainfall excess']) {
+  for (const tok of ['地表控制体', '土壤控制体', '合并控制体', '内部通量', '抵消', '多算', 'rainfall excess', '不得把降雨盈余直接等同实际地表出流']) {
     if (!report.includes(tok)) issues.push(`REPORT 缺 ${tok}`);
   }
   return issues.length ? issues.join('; ') : true;
@@ -394,7 +412,7 @@ check('D-15', '公式与变量单位表：水量平衡/Manning/剪切应力/Stre
 check('D-16', '阶段状态与 GAP 一致性：审核修正说明、GAP-208～214 仍 OPEN、未归档/未启动 Stage31、R0 不升级', () => {
   const issues = [];
   const report = read('STAGE30_REPORT.md');
-  for (const tok of ['研究完成，等待独立审核', '未正式归档', '不启动 Stage 31', 'R0_RESEARCH', '审核修正', 'TASK-01', 'TASK-06', '自动检查不能替代人工科学审核']) {
+  for (const tok of ['研究完成，等待独立审核', '未正式归档', '不启动 Stage 31', 'R0_RESEARCH', '审核修正', 'TASK-01', 'TASK-06', 'TASK-07', 'TASK-09', '自动检查不能替代人工科学审核']) {
     if (!report.includes(tok)) issues.push(`REPORT 缺 ${tok}`);
   }
   const gap = read('STAGE30_GAP.md');
@@ -405,6 +423,142 @@ check('D-16', '阶段状态与 GAP 一致性：审核修正说明、GAP-208～21
   }
   if (!gap.includes('GPL-3.0')) issues.push('STAGE30_GAP 缺 FastScape 依赖许可进展');
   if (/GAP-20[8-9][^\n]*CLOSED|GAP-21[0-4][^\n]*CLOSED/.test(gap)) issues.push('STAGE30_GAP 出现 CLOSED');
+  return issues.length ? issues.join('; ') : true;
+});
+
+check('D-17', 'TASK-07 控制体：地表/土壤/合并定义、入渗通量抵消、数值例子与单位核算、R_s 与 D 区分', () => {
+  const issues = [];
+  const run = read('STAGE30_RUNOFF_RESEARCH.md');
+  for (const tok of ['1.1.6', '数值例子', '单位核算', '28\\ \\mathrm{mm/h}', '速率与累计量不得相加', 'R_e \\neq R_s', '不是同一物理量', '深层渗漏/地下水排出', '地表控制体', '土壤控制体', '合并控制体']) {
+    if (!run.includes(tok)) issues.push(`RUNOFF 缺 ${tok}`);
+  }
+  const assess = read('STAGE30_TECHNICAL_ASSESSMENT.md');
+  for (const tok of ['地表控制体', '土壤控制体', '合并控制体', '内部通量', '数值例子（20 = 5+5+2+8 mm/h）', '入渗 \\(I\\) 是地表—土壤界面通量']) {
+    if (!assess.includes(tok)) issues.push(`ASSESSMENT 缺 ${tok}`);
+  }
+  const report = read('STAGE30_REPORT.md');
+  for (const tok of ['1.1.6', '5+5+2+8=20', '28\\neq20', '内部通量', '抵消']) {
+    if (!report.includes(tok)) issues.push(`REPORT 缺 ${tok}`);
+  }
+  return issues.length ? issues.join('; ') : true;
+});
+
+check('D-18', 'TASK-08 Stream Power：整段总功率 Ω_total（W）、单位河长 Ω（W/m）、单位河宽 Ω/B（W/m²）、单位床面面积 ω（W/m²），SI 量纲核对，功率指标≠侵蚀速率', () => {
+  const issues = [];
+  const ero = read('STAGE30_EROSION_MODELS.md');
+  for (const tok of [
+    '总河流功率',
+    '\\Omega_{\\mathrm{total}} = \\rho_w g Q \\Delta h = \\rho_w g Q S L',
+    '单位河长功率',
+    '\\Omega = \\rho_w g Q S',
+    '单位河宽功率',
+    '\\Omega/B = \\rho_w g q S',
+    '单位床面面积功率',
+    '\\omega = \\tau_b V',
+    '量纲核对',
+    '**W**',
+    '**W/m**',
+    '**W/m²**',
+    '不是侵蚀速率',
+    '换算条件',
+    '棱柱形宽浅矩形断面',
+    '不得把',
+  ]) {
+    if (!ero.includes(tok)) issues.push(`EROSION_MODELS 缺 ${tok}`);
+  }
+  // 跨文档一致性：其余关键文档须同时出现"整段总功率(W) / 单位河长(W/m) / 单位河宽与单位床面面积(W/m²)"口径
+  const cross = {
+    'STAGE30_TECHNICAL_ASSESSMENT.md': ['总河流功率', '单位河长功率', '单位河宽功率', '单位床面面积功率', '\\Omega_{\\mathrm{total}} = \\rho_w g Q S L', '\\Omega = \\rho_w g Q S', '\\Omega/B = \\rho_w g q S', '\\omega = \\tau_b V', 'W/m²', '不是侵蚀速率'],
+    'STAGE30_REPORT.md': ['总河流功率', '单位河长功率', '单位河宽功率', '单位床面面积功率', '\\Omega_{\\mathrm{total}}', 'W/m²', '不是侵蚀速率'],
+    'README.md': ['总河流功率', '单位河长功率', '单位河宽功率', '单位床面面积功率', '\\Omega_{\\mathrm{total}}', 'W/m²', '不是侵蚀速率'],
+    'STAGE30_REFERENCES.md': ['总河流功率', '单位河长功率', '单位河宽功率', '单位床面面积功率', '\\Omega_{\\mathrm{total}}', '不是侵蚀速率'],
+  };
+  for (const [rel, toks] of Object.entries(cross)) {
+    const t = read(rel);
+    for (const tok of toks) if (!t.includes(tok)) issues.push(`${rel} 缺 ${tok}`);
+  }
+  // 证据索引须记录 SI 量纲核算（W/m、W/m² 与整段 W 的更正）
+  const ev = read('evidence/EVIDENCE_INDEX.md');
+  for (const tok of ['量纲核算', 'W/m', 'W/m²']) {
+    if (!ev.includes(tok)) issues.push(`EVIDENCE_INDEX 缺 ${tok}`);
+  }
+  // 禁止旧错误：ω = ρgQS（应为 Ω）；ω = ρgqS（应为 Ω/B）；把 ρgQS 直接标 W；把 Ω/B 直接标 W/m
+  const allDocs = [
+    ['read', 'STAGE30_EROSION_MODELS.md'],
+    ['read', 'STAGE30_TECHNICAL_ASSESSMENT.md'],
+    ['read', 'STAGE30_REPORT.md'],
+    ['read', 'README.md'],
+    ['read', 'STAGE30_REFERENCES.md'],
+    ['read', 'STAGE30_RIVER_GEOMORPHOLOGY.md'],
+    ['readRepo', '00_Overview/CHANGELOG.md'],
+    ['readRepo', '00_Overview/INDEX.md'],
+    ['readRepo', 'README.md'],
+  ];
+  for (const [fn, rel] of allDocs) {
+    const t = fn === 'read' ? read(rel) : readRepo(rel);
+    for (const line of t.split('\n')) {
+      if (line.includes('修正前')) continue;
+      if (/\\omega\s*=\s*\\rho_?w?\s*g\s*Q\s*S/.test(line)) issues.push(`${rel}: 仍把总功率写成 ω = ρgQS`);
+      if (/\\omega\s*=\s*\\rho_?w?\s*g\s*q\s*S/.test(line)) issues.push(`${rel}: 单位河宽功率应写 Ω/B 而非 ω = ρgqS`);
+      if (/\\Omega\s*=\s*\\rho_?w?\s*g\s*Q\s*S\\\)（\*?\*?W\*?\*?[；），、]/.test(line)) issues.push(`${rel}: 仍把 Ω=ρgQS 直接标为 W（应为 W/m，整段总功率须乘 L）`);
+      if (/\\Omega\/B\s*=\s*\\rho_?w?\s*g\s*q\s*S\\\)（\*?\*?W\/m\*?\*?[；），、]/.test(line)) issues.push(`${rel}: 仍把 Ω/B 直接标为 W/m（应为 W/m²）`);
+    }
+  }
+  return issues.length ? issues.join('; ') : true;
+});
+
+check('D-19', 'TASK-09 Manning：经典恒定均匀流关系与非恒定浅水阻力闭合区分，三个 Landlab 组件参数不同，避免绝对化表述', () => {
+  const issues = [];
+  const run = read('STAGE30_RUNOFF_RESEARCH.md');
+  for (const tok of [
+    '经典 Manning 关系',
+    '恒定均匀',
+    '阻力闭合',
+    '非恒定浅水',
+    '动量方程',
+    '连续方程',
+    '不能把 Manning 公式单独当成非恒定水流求解器',
+    '两种绝对化表述',
+    'mannings_n',
+    'roughness',
+    'depth_exp',
+    'depth_exp=5/3',
+    'OverlandFlow',
+    'OverlandFlowBates',
+    'KinwaveImplicitOverlandFlow',
+  ]) {
+    if (!run.includes(tok)) issues.push(`RUNOFF 缺 ${tok}`);
+  }
+  const ero = read('STAGE30_EROSION_MODELS.md');
+  for (const tok of ['经典关系（恒定均匀明渠流）', '阻力闭合', '不能单独用于非恒定水流计算', '避免两种绝对化表述']) {
+    if (!ero.includes(tok)) issues.push(`EROSION_MODELS 缺 ${tok}`);
+  }
+  const tools = read('STAGE30_TOOLS_RESEARCH.md');
+  for (const tok of ['阻力闭合', 'mannings_n', 'roughness', 'depth_exp', '不能视为同一物理模型']) {
+    if (!tools.includes(tok)) issues.push(`TOOLS 缺 ${tok}`);
+  }
+  const assess = read('STAGE30_TECHNICAL_ASSESSMENT.md');
+  for (const tok of ['阻力闭合', '不能把 Manning 公式单独当成非恒定求解器', '只能用于恒定均匀流', '可直接求解所有非恒定水流']) {
+    if (!assess.includes(tok)) issues.push(`ASSESSMENT 缺 ${tok}`);
+  }
+  const report = read('STAGE30_REPORT.md');
+  for (const tok of ['经典代数式', '阻力闭合', '不能单独当非恒定求解器', '不得说', '只能用于恒定均匀流', '可直接求解所有非恒定水流']) {
+    if (!report.includes(tok)) issues.push(`REPORT 缺 ${tok}`);
+  }
+  // 两种绝对化表述只能出现在否定/禁止语境中
+  const absolute = [/只能用于恒定均匀流/g, /可直接求解所有非恒定水流/g, /可以直接求解所有非恒定水流/g];
+  for (const rel of ['STAGE30_RUNOFF_RESEARCH.md', 'STAGE30_EROSION_MODELS.md', 'STAGE30_TECHNICAL_ASSESSMENT.md', 'STAGE30_REPORT.md', 'README.md']) {
+    const t = read(rel);
+    for (const re of absolute) {
+      let m;
+      while ((m = re.exec(t)) !== null) {
+        const win = t.slice(Math.max(0, m.index - 40), m.index);
+        if (!/不得|不能|不准确|错误|避免|两种|禁止/.test(win)) {
+          issues.push(`${rel}: 绝对化表述未加否定 "${m[0]}"`);
+        }
+      }
+    }
+  }
   return issues.length ? issues.join('; ') : true;
 });
 
@@ -419,7 +573,7 @@ const result = {
   baseline: BASELINE,
   scope: 'docs-reference-gap-protection-structure-and-key-scientific-expressions-only-not-physics-validation',
   truthfulness_level: 'R0_RESEARCH',
-  scope_note: '本检查仅验证文档/引用/索引/GAP/保护结构与声明完整性，以及关键科学表述一致性（Manning n 量纲 s·m⁻¹ᐟ³、水量平衡速率/累计形式、OverlandFlow 研究章节、FastScape 许可分层、CAESAR-Lisflood DOI、公式与变量单位表）；不代表物理验证，不证明算法数值正确、水文/侵蚀/泥沙模型已实现或已校准，不能替代人工科学审核。Stage 30 为研究阶段，无算法代码、无侵蚀求解器、无三维资产。',
+  scope_note: '本检查仅验证文档/引用/索引/GAP/保护结构与声明完整性，以及关键科学表述一致性（Manning n 量纲 s·m⁻¹ᐟ³、水量平衡控制体拆分与入渗抵消/速率与累计形式、Stream Power 三定义及单位、Manning 经典关系与阻力闭合区分、OverlandFlow 研究章节、FastScape 许可分层、CAESAR-Lisflood DOI、公式与变量单位表）；不代表物理验证，不证明算法数值正确、水文/侵蚀/泥沙模型已实现或已校准，不能替代人工公式审核/科学审核。Stage 30 为研究阶段，无算法代码、无侵蚀求解器、无三维资产。',
   total: checks.length,
   passed,
   failed: checks.length - passed,

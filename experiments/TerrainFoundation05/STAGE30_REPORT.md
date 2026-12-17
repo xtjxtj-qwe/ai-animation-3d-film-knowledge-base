@@ -41,14 +41,17 @@
 
 ## 2. 核心研究结论摘要
 
-### 2.1 径流形成（TASK-01，审核修正后）
+### 2.1 径流形成（TASK-01/07/09，第二轮修正后）
 
-- **水量平衡必须区分速率形式与累计量形式**：速率形式 \(P = I + ET + R_s + dS/dt\)（各项 L·T⁻¹，如 mm/h）；时间区间累计形式 \(P_{\mathrm{cum}} = I_{\mathrm{cum}} + ET_{\mathrm{cum}} + R_{s,\mathrm{cum}} + \Delta S\)（各项 L，如 mm）。**不得把速率（mm/h）与累计深度（mm）直接相加**。
-- 明确区分六个概念：**总降雨强度 \(P\)**、**入渗速率 \(I\)**、**降雨盈余 \(R_e\)**（源项，\(R_e=P-I\)，忽略 ET/洼蓄时）、**地表洼蓄 \(S_d\)**、**实际地表出流 \(R_s\)**（经路由/调蓄后实际离开控制体的水量）、**土壤储水变化 \(\Delta S_{\mathrm{soil}}\)**。
+- **控制体必须拆分（TASK-07）**：**A 地表控制体**（地表水层 + 洼蓄）速率形式 \(P = I + ET_{\mathrm{surface}} + R_s + dS_{\mathrm{surface}}/dt\)；**B 土壤控制体**速率形式 \(I = ET_{\mathrm{soil}} + D + dS_{\mathrm{soil}}/dt\)（有侧向地下水输入/补给时补 \(G_{\mathrm{in}}\)）；**C 合并控制体**速率形式 \(P = ET_{\mathrm{total}} + R_s + D + d(S_{\mathrm{surface}}+S_{\mathrm{soil}})/dt\)，其中 \(ET_{\mathrm{total}}=ET_{\mathrm{surface}}+ET_{\mathrm{soil}}\)。入渗 \(I\) 是地表—土壤之间的**内部通量**，在合并控制体中**抵消**，不得作为合并控制体的外部损失重复计入。
+- **速率形式与累计形式不得混写**：速率项 L·T⁻¹（如 mm/h），累计项 L（如 mm）；累计形式分别为 \(P_{\mathrm{cum}} = I_{\mathrm{cum}} + ET_{\mathrm{surface,cum}} + R_{s,\mathrm{cum}} + \Delta S_{\mathrm{surface}}\)、\(I_{\mathrm{cum}} = ET_{\mathrm{soil,cum}} + D_{\mathrm{cum}} + \Delta S_{\mathrm{soil}}\)、\(P_{\mathrm{cum}} = ET_{\mathrm{total,cum}} + R_{s,\mathrm{cum}} + D_{\mathrm{cum}} + \Delta(S_{\mathrm{surface}}+S_{\mathrm{soil}})\)。**不得把速率（mm/h）与累计深度（mm）直接相加**。
+- **数值例子（TASK-07 要求）**：取单位面积 1 m²、时段 1 h：\(P=20\)、\(I=8\)、\(ET_{\mathrm{surface}}=2\)、\(R_s=5\)、\(dS_{\mathrm{surface}}/dt=5\) mm/h；\(ET_{\mathrm{soil}}=3\)、\(D=2\)、\(dS_{\mathrm{soil}}/dt=3\) mm/h。A：\(8+2+5+5=20\) ✓；B：\(3+2+3=8\) ✓；C：\(ET_{\mathrm{total}}=5\)、储量变化率 \(=8\)，\(5+5+2+8=20\) ✓（\(I\) 抵消）；若误把 \(I\) 计入合并式得 \(8+5+5+2+8=28\neq20\)，多算的 8 mm/h 正好等于 \(I\)。同时 \(R_e=P-I=12\) mm/h \(\neq R_s=5\) mm/h，差值 7 mm/h 为地表蒸发与地表储水变化（详见 `STAGE30_RUNOFF_RESEARCH.md` §1.1.6）。
+- **概念区分**：**总降雨强度 \(P\)**、**入渗速率 \(I\)**、**降雨盈余 \(R_e=P-I\)**（地表控制体净输入源项）、**地表洼蓄 \(S_d\)**、**实际地表出流 \(R_s\)**（经路由/调蓄后穿过地表控制体侧边界）、**土壤储水变化 \(\Delta S_{\mathrm{soil}}\)**、**深层渗漏/地下水排出 \(D\)**（穿过合并控制体边界，不进入地表径流；与 Exner 的沉积通量 \(D_v\) 不是同一量）。
+- **降雨盈余 \(R_e=P-I\) 的适用条件**：仅当地表控制体中 \(ET_{\mathrm{surface}}=0\)、\(\Delta S_{\mathrm{surface}}=0\)、无侧向地表入流时才有 \(R_e=R_s\)；一般情况下 \(R_s=P-I-ET_{\mathrm{surface}}-dS_{\mathrm{surface}}/dt\)（+侧向入流），**不得把降雨盈余直接等同实际地表出流**。
 - **Horton 超渗产流**：当降雨强度超过入渗能力时，**超出入渗能力的部分成为潜在地表径流源项**（不等于立即成为实际出流）；与**饱和产流（Dunne）**（土壤饱和，湿润/凹坡/河岸带）区分。
 - **Stage 29 的 D8 汇流累积不是水流流量**；`contributingArea_m2` 是几何汇水面积（m²），必须乘降雨盈余并经汇流/损失修正才是流量（m³/s）。
-- **GRASS GIS `r.sim.water` 的 `rain` 输入**按官方定义为 **rainfall excess（rainfall intensity − infiltration rate，mm/hr）**，是源项，**不得解释成已路由后的实际出流**；实际出流是求解后输出的 `depth`（m）与 `discharge`（m³/s）。该模块基于 Saint Venant 方程 + Manning 闭合 + Monte Carlo 路径采样。
-- **Manning 糙率单位（审核修正）**：SI 制下 \(n\) 的量纲为 **s·m⁻¹ᐟ³**（不是无量纲）；\(V=\frac{1}{n}R^{2/3}S_f^{1/2}\) 中 \(R\) 为水力半径（≠地形坡度/河床坡度），\(S_f\) 为能量坡降；仅适用于恒定均匀明渠流近似，不是任意地形通用求解器。
+- **GRASS GIS `r.sim.water` 的 `rain` 输入**按官方定义为 **rainfall excess（rainfall intensity − infiltration rate，mm/hr）**，是源项，**不得解释成已路由后的实际出流**；实际出流是求解后输出的 `depth`（m）与 `discharge`（m³/s）。该模块基于 Saint Venant 方程 + Manning 阻力闭合 + Monte Carlo 路径采样。
+- **Manning 经典公式 vs 非恒定浅水阻力闭合（TASK-09）**：SI 制下 \(n\) 的量纲为 **s·m⁻¹ᐟ³**（不是无量纲）；\(V=\frac{1}{n}R^{2/3}S_f^{1/2}\) 中 \(R\) 为水力半径（≠地形坡度/河床坡度），\(S_f\) 为能量坡降。**经典代数式**适用于恒定、均匀、明渠充分粗糙紊流的断面平均近似；**非恒定浅水/惯性/运动波模型**把 Manning 关系作为**阻力闭合**（如 \(S_f=n^2V|V|/R^{4/3}\)）与连续方程、动量方程联用，不能单独当非恒定求解器。既不得说"Manning 只能用于恒定均匀流，因此不能用于非恒定浅水模型"，也不得说"Manning 可直接求解所有非恒定水流"。Landlab 三个组件（`OverlandFlow`/`OverlandFlowBates`/`KinwaveImplicitOverlandFlow`）阻力参数分别为 `mannings_n`/`mannings_n`/`roughness`+`depth_exp`，不是同一物理模型。
 
 ### 2.2 河流地貌（TASK-02）
 
@@ -57,10 +60,11 @@
 - 河床下切：基岩河道用 SPL（长期）；冲积河道用 Exner + 输沙闭合。
 - 河岸侧蚀/曲流：机制清楚（凹岸蚀/凸岸积、横向环流），但缺成熟统一公式，且单一高度场不足 → GAP-210。
 
-### 2.3 模型体系（TASK-03）
+### 2.3 模型体系（TASK-03/08）
 
 - **经验模型**：USLE/RUSLE（年均坡面土壤流失 \(A=RK L S C P\)）、SPL（\(E=KA^mS^n\)）、MPM（\(q_b^*=8(\theta-\theta_c)_+^{3/2}\)，Wong-Parker 修正 \(3.97(\theta-0.0495)_+^{3/2}\)）。
-- **物理约束**：水量连续、浅水动量、泥沙质量、Exner \((1-\lambda)\partial z_b/\partial t=-\nabla\cdot\mathbf q_b+D_v-E_v\)。
+- **Stream Power 三种功率指标（TASK-08，含量纲核对）**：**整段总河流功率** \(\Omega_{\mathrm{total}}=\rho_w g Q S L\)（**W**，需乘河段长度 \(L\) 或用水头差 \(\Delta h=SL\)；\(Q\) 总流量 m³/s）；**单位河长功率** \(\Omega=\rho_w g Q S\)（**W/m**）；**单位河宽功率** \(\Omega/B=\rho_w g q S\)（**W/m²**，\(B\) 河道宽度 m，\(q=Q/B\) m²/s）；**单位床面面积功率** \(\omega=\tau_b V\)（**W/m²**，\(\tau_b\) Pa，\(V\) 代表性流速 m/s）。**量纲核对**：\(\rho_w gQS\) 的 SI 量纲为 kg·m/s³ = W/m（不是 W），\(\rho_w gqS\) 为 kg/s³ = W/m²（不是 W/m）；任务书把 \(\rho_w gQS\) 标为 W、\(\Omega/B\) 标为 W/m，本文按正确 SI 量纲给出并说明差异。三者符号不可混用；仅在棱柱形宽浅矩形断面、恒定均匀流、流速断面均匀等假设下 \(\omega=\Omega/B\)、\(\Omega=(\Omega/B)B\)、\(\Omega_{\mathrm{total}}=\Omega L\)。**Stream Power 是功率指标，不是侵蚀速率**（侵蚀速率需 SPL 等经验/物理闭合、参数与适用条件）。
+- **物理约束**：水量连续（\(\partial h/\partial t+\nabla\cdot(h\mathbf{v})=P-I-ET_{\mathrm{surface}}\)）、浅水动量、泥沙质量、Exner \((1-\lambda)\partial z_b/\partial t=-\nabla\cdot\mathbf q_b+D_v-E_v\)。
 - **守恒口径**：Exner 左边为固体体积变化率，\(\mathbf q_b,D_v,E_v\) 必须按固体体积计；高度变化量 \(\Delta V\) 不能直接当泥沙输运量，需 Stage 29 `massLedger` 的 \((1-\lambda)\) 换算。
 - 模型对照表已明确经验/过程/几何近似三类。
 
@@ -84,7 +88,7 @@
 ### 2.5 技术选型（TECHNICAL_ASSESSMENT）
 
 - 最值得学习：Landlab（首选）、FastScape（次选，许可分层：顶层 BSD-3 / 核心依赖 GPLv3）、GRASS `r.sim.water`（水流参照）、Badlands（长期参考）、CAESAR-Lisflood（论文已核对 DOI，仓库 404、未运行）。
-- 最值得深入研究：SPL + Exner 耦合、水量连续+浅水+Manning（注意 \(n\) 量纲 s·m⁻¹ᐟ³）、浅水近似 vs 运动波、MPM 输沙、浅水/虚拟管道。
+- 最值得深入研究：SPL + Exner 耦合、水量连续+浅水+Manning 阻力闭合（注意 \(n\) 量纲 s·m⁻¹ᐟ³，经典公式与阻力闭合区分）、浅水近似 vs 运动波、MPM 输沙、浅水/虚拟管道；Stream Power 三指标（W/W/m/W/m²；整段总功率须乘河段长度 \(L\)）与侵蚀速率区分。
 - 最小实验建议（未实现）：SPL 稳态对照、Exner 1D 守恒、MPM 单位换算、浅水水量守恒、Stage 29 契约对接、Landlab 非等距网格适配实验（A1～A7）、Blender/Three.js 同源展示。
 - 不能解决：真实求解器、河岸侧蚀/曲流、泥沙供应限制、非等距多过程耦合、许可法务（FastScape 依赖 GPLv3 等，待确认）。
 - **OverlandFlow vs D8 有条件结论**：见 `STAGE30_TECHNICAL_ASSESSMENT.md` §2.1.1。
@@ -138,7 +142,7 @@
 ## 8. 验证边界（重要）
 
 - 本阶段为研究阶段，**无核心算法代码、无侵蚀求解器、无三维资产**。
-- 文档一致性检查 `tests/check_stage30_docs.mjs` **仅验证**文件存在、章节/引用/GAP/保护结构、关键单位与公式表述（Manning n 单位、水量平衡速率/累计形式、OverlandFlow 章节、FastScape 许可区分、CAESAR DOI、公式与变量单位表）与声明完整性，**不代表物理验证**，不证明任何水文/侵蚀/泥沙模型正确或已校准；**自动检查不能替代人工科学审核**。
+- 文档一致性检查 `tests/check_stage30_docs.mjs` **仅验证**文件存在、章节/引用/GAP/保护结构、关键单位与公式表述（Manning n 单位、水量平衡控制体/速率/累计形式、入渗抵消、Stream Power 三定义及单位、Manning 经典与阻力闭合区分、OverlandFlow 章节、FastScape 许可区分、CAESAR DOI、公式与变量单位表）与声明完整性，**不代表物理验证**，不证明任何水文/侵蚀/泥沙模型正确或已校准；**自动检查不能替代人工科学审核**，不得仅因字符串检查通过就声称科学正确。
 - 未安装/运行任何工具（除静态阅读 Landlab `StreamPowerEroder` 与 `overland_flow` 源码 docstring）；所有工具资料为官方仓库/文档/CSDMS 条目/Crossref 题录核对。
 - 证据等级区分：官方文档核实 / 学术论文支持（题录级，未逐页精读）/ 静态源码检查 / 实际安装运行（本阶段**无**）/ 本地数值验证（本阶段**无**）/ 尚未验证（Stage 29 非等距网格适配、CAESAR 当前版本能力、CHILD/CAESAR 许可、许可法务合规）。
 
@@ -154,6 +158,17 @@
 | TASK-06 | 全局公式与单位表（技术评估 §5）；工具覆盖 9 项与 6 类区分（§1.1）；证据等级区分；更新检查脚本与 JSON、证据索引、阶段报告、README | `STAGE30_TECHNICAL_ASSESSMENT.md`、`tests/check_stage30_docs.mjs`、`validation/stage30_docs_check.json`、`evidence/EVIDENCE_INDEX.md`、本报告、`README.md` |
 
 > 本次修正仍属 **R0_RESEARCH**，不提高真实性等级；不关闭任何 GAP；不修改 Stage 29 数据契约。
+
+## 8B. 第二轮独立审核定点修正说明（TASK-07～09）
+
+| 任务 | 修正内容 | 涉及文件 |
+|---|---|---|
+| TASK-07 | 控制体拆分为 A 地表控制体（\(P=I+ET_{\mathrm{surface}}+R_s+dS_{\mathrm{surface}}/dt\)）、B 土壤控制体（\(I=ET_{\mathrm{soil}}+D+dS_{\mathrm{soil}}/dt\)，一般式补 \(G_{\mathrm{in}}\)）、C 合并控制体（\(P=ET_{\mathrm{total}}+R_s+D+d(S_{\mathrm{surface}}+S_{\mathrm{soil}})/dt\)）；入渗 \(I\) 作为内部通量抵消；速率/累计形式分别核对；区分 \(R_s\) 与 \(D\)；重述 \(R_e=P-I\) 适用条件；更新流程图/变量表/接口字段；新增数值例子（20=5+5+2+8 mm/h，误计 \(I\) 得 28≠20） | `STAGE30_RUNOFF_RESEARCH.md` §1.1、§2.1、§4、§6.2；本报告 §2.1；`STAGE30_TECHNICAL_ASSESSMENT.md` §5；`README.md` |
+| TASK-08 | Stream Power 三定义与量纲：整段总河流功率 \(\Omega_{\mathrm{total}}=\rho_w gQS L\)（W，须乘河段长度 \(L\)）、单位河长功率 \(\Omega=\rho_w gQS\)（W/m）、单位河宽功率 \(\Omega/B=\rho_w gqS\)（W/m²）、单位床面面积功率 \(\omega=\tau_b V\)（W/m²）；**SI 量纲核对更正**（任务书把 \(\rho_w gQS\) 标 W、\(\Omega/B\) 标 W/m，核算应为 W/m 与 W/m²）；明确 \(Q\) vs \(q\)、\(\tau_b\) 与 \(V\) 口径、换算假设；强调功率指标≠侵蚀速率；更新公式/变量表/技术评估/报告/README/参考文献/证据索引 | `STAGE30_EROSION_MODELS.md` §4.1、§8；`STAGE30_TECHNICAL_ASSESSMENT.md` §5；`STAGE30_REFERENCES.md` R-30-07 注记；本报告 §2.3；`README.md` |
+| TASK-09 | 区分 Manning 经典恒定均匀流关系与浅水模型阻力闭合；说明阻力闭合与连续/动量方程配合及限制；核对 Landlab `OverlandFlow`（`mannings_n`）、`OverlandFlowBates`（`mannings_n`，Eq. 11 摩阻项）、`KinwaveImplicitOverlandFlow`（`roughness`+`depth_exp`，默认 1.5，Manning 用 5/3）；避免两种绝对化表述 | `STAGE30_RUNOFF_RESEARCH.md` §3.2、§5.1–5.3；`STAGE30_TOOLS_RESEARCH.md` §2A；`STAGE30_EROSION_MODELS.md` §7；`STAGE30_TECHNICAL_ASSESSMENT.md` §2.2、§5；本报告 §2.1；`README.md` |
+| 全局/自动检查 | 交叉核对控制体边界、入渗不重复计入、速率/累计不混用、Stream Power 量纲、Manning 区分、阶段文档一致；`check_stage30_docs.mjs` 增至 19 项（D-01～D-19），新增控制体/入渗抵消/Stream Power/Manning 区分/公式一致性检查；自动检查不能替代人工公式审核 | `tests/check_stage30_docs.mjs`、`validation/stage30_docs_check.json`、`evidence/EVIDENCE_INDEX.md` |
+
+> 第二轮修正仍属 **R0_RESEARCH**；阶段状态保持 **研究完成，等待独立审核（未正式归档）**；不关闭 GAP-208～214，不修改 Stage 26/27/28/29，不启动 Stage 31。
 
 ## 9. 下一步（仅建议，不自动启动）
 

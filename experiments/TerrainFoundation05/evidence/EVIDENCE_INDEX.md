@@ -4,6 +4,7 @@
 > 分支：`learning/terrain-foundation-05`；真实性等级：**R0_RESEARCH**
 > 日期：2026-12-17（Asia/Shanghai）
 > 性质：本阶段为研究/知识整理阶段，**无算法代码、无侵蚀求解器、无三维资产**；证据为**官方资料核对 + 文档一致性检查**，不代表物理验证。
+> 修正记录：第一轮独立审核定点修正 TASK-01～06（内容提交 `27017a7…`）；第二轮独立审核定点修正 TASK-07～09（控制体边界、Stream Power 三定义、Manning 经典关系与阻力闭合区分）。两轮修正均为**文档/公式口径修正与自洽推导**，未新增安装运行或数值验证。
 
 ## 1. 证据类型说明
 
@@ -45,7 +46,7 @@
 | O-30-07 | WhiteboxTools 官方仓库 | 2026-12-17 | GIS 水文/地形分析后端、Rust、MIT（旧仓库）、**已标记 legacy 迁移 Next Gen** | https://github.com/jblindsay/whitebox-tools |
 | O-30-08 | Whitebox Next Gen 官方仓库 | 2026-12-17 | 下一代 Rust GIS、open-core（MIT/Apache + 商业扩展）、700+ 工具、D8/D∞/FD8/Rho8/MD∞、Python/R/QGIS 前端 | https://github.com/jblindsay/whitebox_next_gen |
 | O-30-09 | ScienceDirect Topics: RUSLE overview | 2026-12-17 | RUSLE 预测年均坡面面蚀、因子乘积形式 | https://www.sciencedirect.com/topics/earth-and-planetary-sciences/revised-universal-soil-loss-equation |
-| O-30-10 | Landlab `overland_flow` 组件源码（静态阅读，master） | 2026-12-17 | `OverlandFlow`（de Almeida 2012 浅水近似：输入 `topographic__elevation`、`surface_water__depth`；输出 `surface_water__discharge`、`water_surface__gradient`；参数 `h_init/alpha/mannings_n/g/theta/rainfall_intensity/steep_slopes`；自适应时间步 `calc_time_step()`）；`OverlandFlowBates`（Bates 2010 惯性近似：参数 `h_init/alpha/mannings_n/g/rainfall_intensity/input_file`）；`KinwaveImplicitOverlandFlow`（隐式运动波：`(H^{t+1}-H^t)/Δt = Q_in/A - Q_out/A + R`，`q=(1/C_r)H^α S^{1/2}`，`α=5/3` Manning 或 `3/2` Chezy，`runoff_rate` mm/hr 源项，内部 `FlowAccumulator`） | https://github.com/landlab/landlab/tree/master/src/landlab/components/overland_flow |
+| O-30-10 | Landlab `overland_flow` 组件源码（静态阅读，master） | 2026-12-17 | `OverlandFlow`（de Almeida 2012 浅水近似：输入 `topographic__elevation`、`surface_water__depth`；输出 `surface_water__discharge`、`water_surface__gradient`；参数 `h_init/alpha/mannings_n/g/theta/rainfall_intensity/steep_slopes`；`mannings_n` 在 `calc_discharge_at_links(..., mannings_at_link, g, dt, ...)` 中作阻力闭合；自适应时间步 `calc_time_step()`）；`OverlandFlowBates`（Bates 2010 惯性近似：参数 `h_init/alpha/mannings_n/g/rainfall_intensity/input_file`；Eq. 11 流量更新分母含 \(g h \Delta t\,n^2|q|/h^{10/3}\) 摩阻项）；`KinwaveImplicitOverlandFlow`（隐式运动波：`(H^{t+1}-H^t)/Δt = Q_in/A - Q_out/A + R`，`q=(1/C_r)H^α S^{1/2}`，`roughness` 默认 0.01、`depth_exp` 默认 1.5（Chezy/Darcy），Manning 需 `depth_exp=5/3`，`α=5/3` Manning 或 `3/2` Chezy，`runoff_rate` mm/hr 源项，内部 `FlowAccumulator`）——用于 TASK-09 三组件阻力参数区分 | https://github.com/landlab/landlab/tree/master/src/landlab/components/overland_flow |
 | O-30-11 | FastScape 顶层 `LICENSE` / `pyproject.toml` | 2026-12-17 | 顶层许可 **BSD-3-Clause**（LICENSE Copyright 2018 fastscape-lem；pyproject `license = {text = "BSD-3-Clause"}`）；依赖声明仅列 `xarray-simlab>=0.5.0` 与 `numba`，未显式列 `fastscapelib-fortran`，但源码直接 `import fastscapelib_fortran`（依赖声明与代码依赖不一致的注意点） | https://github.com/fastscape-lem/fastscape/blob/master/LICENSE |
 | O-30-12 | `fastscapelib-fortran` `LICENSE` | 2026-12-17 | FastScape 核心依赖（`fastscape/processes/flow.py`、`hillslope.py` 中 `import fastscapelib_fortran`）；**GNU GPL v3**；README 标 maintenance-only（迁移至新仓库） | https://github.com/fastscape-lem/fastscapelib-fortran |
 | O-30-13 | `fastscapelib` `LICENSE` | 2026-12-17 | 新一代 fastscapelib（C++/Python）核心库；**GNU GPL v3** | https://github.com/fastscape-lem/fastscapelib |
@@ -70,7 +71,13 @@
 | `tests/check_stage30_docs.mjs` | 文档一致性检查脚本 |
 | `validation/stage30_docs_check.json` | 检查结果（结构/表述检查，非物理验证） |
 
-检查范围：文件存在、关键章节/引用/GAP 编号/保护声明/真实性声明完整性；**Manning n 单位（s·m⁻¹ᐟ³，不得标无量纲）、水量平衡速率/累计形式一致、OverlandFlow 相关研究章节、FastScape 许可分层、CAESAR-Lisflood DOI `10.1002/esp.3478`、公式与变量单位表、阶段状态与 GAP**。**自动检查不能替代人工科学审核。**
+检查范围（19 项 D-01～D-19）：文件存在、关键章节/引用/GAP 编号/保护声明/真实性声明完整性；**Manning n 单位（s·m⁻¹ᐟ³，不得标无量纲）、水量平衡控制体拆分（地表/土壤/合并）与入渗通量抵消及数值例子、速率/累计形式一致、Stream Power 三种功率定义及单位（W / W/m / W/m²，含整段总功率须乘河段长度 \(L\) 的量纲核对）、Manning 经典关系与阻力闭合区分（含三个 Landlab 组件阻力参数）、OverlandFlow 相关研究章节、FastScape 许可分层、CAESAR-Lisflood DOI `10.1002/esp.3478`、公式与变量单位表、阶段状态与 GAP**。**自动检查不能替代人工公式审核/科学审核；字符串通过不等于科学正确。**
+
+## 5A. 公式自洽推导证据（非数值验证）
+
+- **TASK-07 数值例子**（`STAGE30_RUNOFF_RESEARCH.md` §1.1.6）：单位面积 1 m²、时段 1 h，A 地表控制体 8+2+5+5=20 mm/h ✓；B 土壤控制体 3+2+3=8 mm/h=I ✓；C 合并控制体 5+5+2+8=20 mm/h ✓（\(I\) 抵消）；误计 \(I\) 得 28≠20 mm/h，多算 8 mm/h=I。属**手算自洽检验**，不是数值求解验证。
+- **TASK-08 量纲核算**：\(\rho_w gQS\) → kg/m³·m/s²·m³/s = kg·m/s³ = **W/m**（单位河长功率，不是 W）；\(\rho_w gQS L\)（乘河段长度 \(L\)）→ kg·m²/s³ = **W**（整段总河流功率）；\(\rho_w gqS\) → kg/m³·m/s²·m²/s = kg/s³ = **W/m²**（单位河宽功率，不是 W/m）；\(\tau_b V\) → kg/(m·s²)·m/s = kg/s³ = **W/m²**（单位床面面积功率）。**据此更正了任务书把 \(\rho_w gQS\) 标为 W、\(\Omega/B\) 标为 W/m 的量纲标注**。属**量纲一致性推导**，不是物理验证。
+- **TASK-09 用法区分**：Manning 经典代数式与阻力闭合的区分依据 R-30-03、S-30-02、O-30-01 及 Landlab 源码 O-30-10（静态阅读）；未运行任何组件。
 
 ## 6. 保护证据
 
@@ -88,4 +95,4 @@
 4. 未做许可证法务合规审查（FastScape 依赖 GPLv3 等兼容性判断标"待确认"）。
 5. 未验证 Landlab 组件对 Stage 29 非等距网格（dx=190.332348 m，dy=276.35 m）的适配；仅提出 A1～A7 适配实验设计，未执行。
 6. 未验证 CAESAR-Lisflood 当前版本功能与论文描述的差异。
-7. 文档一致性检查不代表科学正确性，不能替代人工科学审核。
+7. 文档一致性检查不代表科学正确性，不能替代人工科学审核/公式审核；控制体数值例子与 Stream Power 量纲核算属手算自洽推导，不是数值求解或物理验证。

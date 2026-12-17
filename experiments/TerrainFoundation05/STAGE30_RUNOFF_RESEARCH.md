@@ -18,78 +18,179 @@
 
 ## 1. 降雨—入渗—地表径流的水量平衡
 
-### 1.1 基本水量平衡（速率形式与累计量形式必须区分）
+### 1.1 基本水量平衡：地表控制体、土壤控制体与合并控制体（TASK-07 修正）
 
-落到地表的降雨并非全部变为径流。对一个**单位水平面积控制体**（含地表水层、地表洼蓄与表层土壤水），水量平衡必须区分**速率形式**与**时间区间累计量形式**，二者不可混写（审核修正点：原式把速率与累计深度直接相加，存在量纲混用）。
+落到地表的降雨并非全部变为径流。水量平衡必须先明确**控制体边界**：**入渗是地表水进入土壤的内部转移通量**，当控制体同时包含地表水与土壤水时，入渗不能再次作为整个控制体的外部损失。
 
-#### 1.1.1 速率形式（单位时间，量纲为长度/时间）
+> **修正前的问题**：旧式 \(P = I + Et + Rs + \Delta S\) 一方面把含土壤水的控制体与"入渗作为外部损失"混用，导致入渗被重复计入；另一方面把速率项与累计深度项直接相加，存在量纲混用。以下拆分为 **A 地表控制体**、**B 土壤控制体**、**C 合并控制体**，并分别给出速率形式与累计形式。
 
-\[
-P = I + ET + R_s + \frac{dS}{dt}
-\]
+#### 1.1.1 A 地表控制体（surface control volume）
 
-- \(P\)：总降雨强度，mm/h 或 m/s（量纲 L·T⁻¹）；
-- \(I\)：入渗速率，mm/h 或 m/s（L·T⁻¹）；
-- \(ET\)：蒸散发速率，mm/h 或 m/s（L·T⁻¹）；
-- \(R_s\)：**实际地表出流速率**（单位面积，mm/h 或 m/s，L·T⁻¹）；
-- \(S\)：控制体储量（地表水层 + 地表洼蓄 + 表层土壤水），mm 或 m（量纲 L）；
-- \(\frac{dS}{dt}\)：储量变化率，mm/h 或 m/s（L·T⁻¹）。
+**边界定义**：单位水平面积（1 m² 投影面积）；上边界为地表—大气界面，下边界为地表—土壤界面，侧边界为垂直断面。控制体内含**地表水层（overland flow）与地表洼蓄（depression storage）**。
 
-#### 1.1.2 时间区间 \([t_0,t_1]\) 的累计量形式（量纲为长度）
-
-对上式在时间区间积分：
+**速率形式**（简化：无侧向地表入流、无凝结/升华等其他项）：
 
 \[
-\int_{t_0}^{t_1} P\,dt = \int_{t_0}^{t_1} I\,dt + \int_{t_0}^{t_1} ET\,dt + \int_{t_0}^{t_1} R_s\,dt + \Delta S
+P = I + ET_{\mathrm{surface}} + R_s + \frac{dS_{\mathrm{surface}}}{dt}
 \]
 
-记累计深度 \(P_{\mathrm{cum}}=\int P\,dt\)、\(I_{\mathrm{cum}}=\int I\,dt\)、\(ET_{\mathrm{cum}}=\int ET\,dt\)、\(R_{s,\mathrm{cum}}=\int R_s\,dt\)、\(\Delta S=S(t_1)-S(t_0)\)，则：
-
-\[
-P_{\mathrm{cum}} = I_{\mathrm{cum}} + ET_{\mathrm{cum}} + R_{s,\mathrm{cum}} + \Delta S
-\]
-
-- 上式各项均为**累计深度**（mm 或 m），量纲一致；
-- 不能把速率项（如 mm/h）与累计深度项（如 mm）直接相加；
-- 若在稳态假设下 \(\Delta S=0\)，则 \(P=I+ET+R_s\)（均为同一时间平均的速率或同一时段的累计量）。
-
-#### 1.1.3 变量定义与单位表
-
-| 符号 | 含义 | 速率形式单位 | 累计形式单位 | 说明 |
+| 符号 | 含义 | 对地表控制体的角色 | 速率形式单位 | 累计形式单位 |
 |---|---|---|---|---|
-| \(P\) | 总降雨强度 / 累计降雨量 | mm/h（m/s） | mm（m） | 输入，落到地表的降水 |
-| \(I\) | 入渗速率 / 累计入渗量 | mm/h（m/s） | mm（m） | 进入土壤的水 |
-| \(ET\) | 蒸散发速率 / 累计蒸散量 | mm/h（m/s） | mm（m） | 本阶段常忽略 |
-| \(R_s\) | **实际地表出流**速率 / 累计出流量 | mm/h（m/s） | mm（m） | 经坡面汇流、洼蓄调蓄后实际离开控制体的地表水；不是降雨盈余本身 |
-| \(S\) | 控制体储量（地表水层+洼蓄+表层土壤水） | — | mm（m） | 状态量 |
-| \(\Delta S\) | 时段内储量变化 | — | mm（m） | \(S(t_1)-S(t_0)\) |
-| \(R_e\) | **降雨盈余**（rainfall excess） | mm/h（m/s） | mm（m） | 产流源项，\(R_e=P-I\)（忽略 ET 时）；是"潜在地表径流源"，不是已路由出流 |
-| \(S_d\) | 地表洼蓄（depression storage） | — | mm（m） | 填洼/滞留的水量，属于 \(S\) 的地表部分 |
+| \(P\) | 总降雨强度 / 累计降雨量 | 上边界输入 | mm/h（m/s） | mm（m） |
+| \(I\) | 入渗通量（进入土壤） | **下边界出流**（进入土壤控制体） | mm/h（m/s） | mm（m） |
+| \(ET_{\mathrm{surface}}\) | 地表蒸发等地表损失 | 上边界输出 | mm/h（m/s） | mm（m） |
+| \(R_s\) | 实际地表出流（经洼蓄调蓄与坡面汇流后离开控制体） | 侧边界输出 | mm/h（m/s） | mm（m） |
+| \(S_{\mathrm{surface}}\) | 地表水层 + 地表洼蓄储量 | 状态量 | — | mm（m） |
+| \(dS_{\mathrm{surface}}/dt\) | 地表储量变化率 | 储量项 | mm/h（m/s） | — |
+| \(\Delta S_{\mathrm{surface}}\) | 时段内地表储量变化 \(S_{\mathrm{surface}}(t_1)-S_{\mathrm{surface}}(t_0)\) | 储量项 | — | mm（m） |
+| \(R_{\mathrm{in,surface}}\) | 侧向地表入流（一般形式补充项） | 侧边界输入 | mm/h（m/s） | mm（m） |
 
-#### 1.1.4 关键概念区分（审核要求）
+**一般形式**（存在侧向地表入流时必须补入）：
 
-- **总降雨强度 \(P\)**：降水落到地表的通量，是产流的输入。
-- **入渗速率 \(I\)**：进入土壤的通量；受土壤入渗能力限制。
-- **降雨盈余 \(R_e\)**：扣除入渗后**可能**形成地表径流的源项，\(R_e=P-I\)（或 \(P-I-ET\)，按是否计入蒸散定义）。它是**源项**，不是最终出口流量。
-- **地表洼蓄 \(S_d\)**：被地形洼地/微地形滞留的水，先填充洼蓄才形成出流；是储量项。
-- **实际地表出流 \(R_s\)**：经坡面汇流、洼蓄调蓄、沿程损失后**实际**离开控制体的地表水通量；需要水流路由/水动力计算才能得到。
-- **土壤储水变化 \(\Delta S_{\mathrm{soil}}\)**：土壤含水量的变化，属于储量项，不能与通量混为一谈。
+\[
+P + R_{\mathrm{in,surface}} = I + ET_{\mathrm{surface}} + R_s + \frac{dS_{\mathrm{surface}}}{dt}
+\]
+
+**时间区间 \([t_0,t_1]\) 累计形式**（简化形式，各项均为累计深度 mm 或 m）：
+
+\[
+P_{\mathrm{cum}} = I_{\mathrm{cum}} + ET_{\mathrm{surface,cum}} + R_{s,\mathrm{cum}} + \Delta S_{\mathrm{surface}}
+\]
+
+**适用边界条件与忽略项**：
+
+1. 上边界只计降雨 \(P\)（忽略凝结、升华、风吹雪等，若有须补项）；
+2. 下边界只计入渗 \(I\)（忽略毛管上升、壤中流直接出露地表等，若有须补项）；
+3. 侧边界只计实际地表出流 \(R_s\)（有上游地表入流时加 \(R_{\mathrm{in,surface}}\)）；
+4. 地表水层与洼蓄合并为一个储量 \(S_{\mathrm{surface}}\)，不区分"填洼"与"坡面流带"；
+5. \(ET_{\mathrm{surface}}\) 只含地表水蒸发，不含土壤蒸散（土壤蒸散在 B 中）；
+6. 忽略降雨击溅、化学/生物过程对水量的影响。
+
+#### 1.1.2 B 土壤控制体（soil control volume）
+
+**边界定义**：上边界为地表—土壤界面；下边界为土壤控制体底界（如根系层底/包气带底/指定深度，须显式声明）；侧边界为垂直断面。控制体内为**土壤储水**。
+
+**速率形式**（简化：无侧向地下水输入/补给）：
+
+\[
+I = ET_{\mathrm{soil}} + D + \frac{dS_{\mathrm{soil}}}{dt}
+\]
+
+| 符号 | 含义 | 对土壤控制体的角色 | 速率形式单位 | 累计形式单位 |
+|---|---|---|---|---|
+| \(I\) | 入渗通量（来自地表控制体，同一界面通量） | **上边界输入** | mm/h（m/s） | mm（m） |
+| \(ET_{\mathrm{soil}}\) | 土壤蒸散（含根系吸水/土面蒸发） | 上边界输出 | mm/h（m/s） | mm（m） |
+| \(D\) | 深层渗漏 / 侧向地下水排出（穿过土壤控制体边界离开） | 下边界/侧边界输出 | mm/h（m/s） | mm（m） |
+| \(S_{\mathrm{soil}}\) | 土壤储水量 | 状态量 | — | mm（m） |
+| \(dS_{\mathrm{soil}}/dt\) | 土壤储水变化率 | 储量项 | mm/h（m/s） | — |
+| \(\Delta S_{\mathrm{soil}}\) | 时段内土壤储水变化 | 储量项 | — | mm（m） |
+| \(G_{\mathrm{in}}\) | 侧向地下水流入/地下水补给等（一般形式补充项） | 侧/下边界输入 | mm/h（m/s） | mm（m） |
+
+**一般形式**（存在侧向地下水输入、地下水补给、毛管上升等边界通量时必须补入）：
+
+\[
+I + G_{\mathrm{in}} = ET_{\mathrm{soil}} + D + \frac{dS_{\mathrm{soil}}}{dt}
+\]
+
+**时间区间累计形式**（简化形式）：
+
+\[
+I_{\mathrm{cum}} = ET_{\mathrm{soil,cum}} + D_{\mathrm{cum}} + \Delta S_{\mathrm{soil}}
+\]
+
+> 说明：\(D\) 是**穿过土壤控制体边界的排出项**（深层渗漏/侧向地下水排出）。土壤层之间的再分配、地表—土壤之间的入渗属于控制体内部或界面转移，不得在 B 中当作边界损失重复计入。本文件的 \(D\) 与 `STAGE30_EROSION_MODELS.md` Exner 方程中的悬移质沉积通量 \(D_v\) 不是同一物理量，引用时须带上下文。
+
+#### 1.1.3 C 合并控制体（地表 + 土壤）
+
+将 A 与 B 相加：入渗 \(I\) 在 A 中是下边界出流、在 B 中是上边界入流，大小相等、方向相反，**作为内部通量抵消**。
+
+**速率形式**（简化形式，A、B 均无侧向/地下水外部输入）：
+
+\[
+P = ET_{\mathrm{surface}} + ET_{\mathrm{soil}} + R_s + D + \frac{d(S_{\mathrm{surface}} + S_{\mathrm{soil}})}{dt}
+\]
+
+即：
+
+\[
+P = ET_{\mathrm{total}} + R_s + D + \frac{d(S_{\mathrm{surface}} + S_{\mathrm{soil}})}{dt},\qquad ET_{\mathrm{total}} = ET_{\mathrm{surface}} + ET_{\mathrm{soil}}
+\]
+
+**一般形式**（含侧向地表入流与地下水输入）：
+
+\[
+P + R_{\mathrm{in,surface}} + G_{\mathrm{in}} = ET_{\mathrm{total}} + R_s + D + \frac{d(S_{\mathrm{surface}} + S_{\mathrm{soil}})}{dt}
+\]
+
+**时间区间累计形式**（简化形式）：
+
+\[
+P_{\mathrm{cum}} = ET_{\mathrm{total,cum}} + R_{s,\mathrm{cum}} + D_{\mathrm{cum}} + \Delta(S_{\mathrm{surface}} + S_{\mathrm{soil}})
+\]
+
+**关键**：合并式中 \(D\) 必须代表**穿过合并控制体边界**的地下水排出或深层渗漏；不能把地表—土壤之间的入渗 \(I\) 或土壤层内部转移再次计入。合并控制体的边界为：上边界（降雨/地表蒸发）、侧边界（地表出流 \(R_s\)）、下/侧边界（地下水排出/深层渗漏 \(D\)）。
+
+**变量定义与单位表（控制体拆分后）**：各变量的速率形式单位与累计形式单位分别见 §1.1.1、§1.1.2 的表格；速率项（L·T⁻¹，如 mm/h）与累计项（L，如 mm）不得混写。
+
+#### 1.1.4 关键概念区分（TASK-07 修正）
+
+- **总降雨强度 \(P\)**：落到地表的上边界输入通量，是产流的总输入。
+- **入渗速率 \(I\)**：穿过地表—土壤界面的通量。对地表控制体是**边界出流**，对土壤控制体是**边界入流**，对合并控制体是**内部通量（抵消）**。
+- **降雨盈余 \(R_e\)**：\(R_e = P - I\)，是**地表控制体在扣除入渗后的净输入（源项）**。其适用条件：在地表控制体的速率平衡中忽略 \(ET_{\mathrm{surface}}\) 与 \(dS_{\mathrm{surface}}/dt\)（且无侧向地表入流）时，才有 \(R_e = R_s\)；一般情况下
+  \[
+  R_s = P - I - ET_{\mathrm{surface}} - \frac{dS_{\mathrm{surface}}}{dt}\;(+R_{\mathrm{in,surface}}),
+  \]
+  因此 \(R_e\) 是"潜在地表径流源项"，**不得把降雨盈余直接等同实际地表出流 \(R_s\)**。
+- **地表洼蓄 \(S_d\)**：被地形洼地/微地形滞留的水，是 \(S_{\mathrm{surface}}\) 的一部分；先填充洼蓄才形成出流。
+- **实际地表出流 \(R_s\)**：经坡面汇流、洼蓄调蓄、地表蒸发后**实际**穿过地表控制体侧边界的水通量；需要水流路由/水动力计算才能得到。
+- **土壤储水变化 \(\Delta S_{\mathrm{soil}}\)**：土壤含水量的变化，属于土壤控制体储量项。
+- **深层渗漏/地下水排出 \(D\)**：穿过土壤控制体（或合并控制体）下/侧边界离开的地下水通量；与地表出流 \(R_s\) 分属不同边界、不同介质、不同时间尺度，**\(D\) 不进入地表径流**（除非后续以泉/回归流形式再出露，那时需在边界项中显式补入）。
+- **入渗不是合并控制体的外部损失**：这是本文件 TASK-07 修正的核心。
 
 #### 1.1.5 简化假设（必须显式声明）
 
 本文件在定性讨论中若采用简化形式，必须同时声明所忽略的过程。常见简化：
 
-1. 忽略蒸散发（\(ET=0\)）；
-2. 忽略地表洼蓄与滞留（\(S_d=0\)，或将其并入损失项）；
-3. 忽略降雨过程中的土壤水动态（只把入渗视为瞬时损失）；
-4. 采用稳态、均匀降雨、无沿程损失假设。
+1. 忽略蒸散发（\(ET_{\mathrm{surface}} = ET_{\mathrm{soil}} = 0\)）；
+2. 忽略地表洼蓄与地表储水变化（\(S_{\mathrm{surface}}\) 视为常量或 0，\(\Delta S_{\mathrm{surface}}=0\)）；
+3. 忽略侧向地表入流与侧向地下水输入（\(R_{\mathrm{in,surface}}=0,\;G_{\mathrm{in}}=0\)）；
+4. 忽略深层渗漏/地下水排出（\(D=0\)）；
+5. 采用稳态假设（\(dS_{\mathrm{surface}}/dt=dS_{\mathrm{soil}}/dt=0\)）；
+6. 忽略降雨过程中的土壤水动态（只把入渗视为瞬时界面通量）。
 
-在这些简化下，才可近似写为 \(R_e \approx P - I\)（且 \(R_e\) 只是源项，仍需路由才得到实际出流 \(R_s\)）。**任何简化都不得省略声明**，更不得把 \(R_e\) 直接当作流域出口的实际流量。
+在这些简化下，才可近似写为 \(R_e \approx P - I\)（且 \(R_e\) 只是地表控制体的源项，仍需路由才得到实际出流 \(R_s\)）；只有再同时满足 \(ET_{\mathrm{surface}}=0\)、\(\Delta S_{\mathrm{surface}}=0\)、\(R_{\mathrm{in,surface}}=0\) 时，才有 \(R_e = R_s\)。**任何简化都不得省略声明**，更不得把 \(R_e\) 直接当作流域出口的实际流量。
+
+#### 1.1.6 数值例子：内部入渗通量在合并控制体时抵消（单位核算）
+
+**假设**：单位水平面积 1 m²；均匀、恒定速率；无侧向地表入流与侧向地下水输入（\(R_{\mathrm{in,surface}}=G_{\mathrm{in}}=0\)）；各量单位统一为 **mm/h**；取时段 \(\Delta t = 1\ \mathrm{h}\)，则累计深度（mm）在数值上等于速率值（mm/h × 1 h = mm）。
+
+**给定（地表控制体 A）**：\(P = 20\ \mathrm{mm/h}\)，\(I = 8\ \mathrm{mm/h}\)，\(ET_{\mathrm{surface}} = 2\ \mathrm{mm/h}\)，\(R_s = 5\ \mathrm{mm/h}\)，\(dS_{\mathrm{surface}}/dt = 5\ \mathrm{mm/h}\)。
+
+- 校核 A：\(I + ET_{\mathrm{surface}} + R_s + dS_{\mathrm{surface}}/dt = 8 + 2 + 5 + 5 = 20\ \mathrm{mm/h} = P\) ✓
+- 累计（1 h）：\(P_{\mathrm{cum}} = 20\ \mathrm{mm}\)，\(I_{\mathrm{cum}} = 8\ \mathrm{mm}\)，\(ET_{\mathrm{surface,cum}} = 2\ \mathrm{mm}\)，\(R_{s,\mathrm{cum}} = 5\ \mathrm{mm}\)，\(\Delta S_{\mathrm{surface}} = 5\ \mathrm{mm}\)；\(8+2+5+5=20\ \mathrm{mm}\) ✓
+
+**给定（土壤控制体 B）**：\(ET_{\mathrm{soil}} = 3\ \mathrm{mm/h}\)，\(D = 2\ \mathrm{mm/h}\)，\(dS_{\mathrm{soil}}/dt = 3\ \mathrm{mm/h}\)。
+
+- 校核 B：\(I = 8\ \mathrm{mm/h}\)，\(ET_{\mathrm{soil}} + D + dS_{\mathrm{soil}}/dt = 3 + 2 + 3 = 8\ \mathrm{mm/h} = I\) ✓
+- 累计（1 h）：\(ET_{\mathrm{soil,cum}} = 3\ \mathrm{mm}\)，\(D_{\mathrm{cum}} = 2\ \mathrm{mm}\)，\(\Delta S_{\mathrm{soil}} = 3\ \mathrm{mm}\)；\(3+2+3=8\ \mathrm{mm}=I_{\mathrm{cum}}\) ✓
+
+**合并控制体 C**：
+
+- \(ET_{\mathrm{total}} = ET_{\mathrm{surface}} + ET_{\mathrm{soil}} = 2 + 3 = 5\ \mathrm{mm/h}\)
+- 储量变化率：\(dS_{\mathrm{surface}}/dt + dS_{\mathrm{soil}}/dt = 5 + 3 = 8\ \mathrm{mm/h}\)
+- 校核 C：\(ET_{\mathrm{total}} + R_s + D + d(S_{\mathrm{surface}}+S_{\mathrm{soil}})/dt = 5 + 5 + 2 + 8 = 20\ \mathrm{mm/h} = P\) ✓
+- 累计（1 h）：\(ET_{\mathrm{total,cum}} + R_{s,\mathrm{cum}} + D_{\mathrm{cum}} + \Delta(S_{\mathrm{surface}}+S_{\mathrm{soil}}) = 5 + 5 + 2 + 8 = 20\ \mathrm{mm} = P_{\mathrm{cum}}\) ✓
+
+**抵消验证**：合并式左右两端均不含 \(I\)；\(I=8\ \mathrm{mm/h}\) 在 A 中为出流（−8）、在 B 中为入流（+8），相加抵消。若错误地把 \(I\) 仍作为合并控制体的外部损失，则各项之和为 \(I + ET_{\mathrm{total}} + R_s + D + dS_{\mathrm{total}}/dt = 8 + 5 + 5 + 2 + 8 = 28\ \mathrm{mm/h} \neq P = 20\ \mathrm{mm/h}\)，**多算 8 mm/h，正好等于入渗通量 \(I\)**——这就是重复计入的错误。
+
+**单位核算**：上述所有速率项单位为 mm/h（= \(10^{-3}\ \mathrm{m} / 3600\ \mathrm{s} \approx 2.78\times10^{-7}\ \mathrm{m/s}\)）；对 1 m² 单位面积，\(1\ \mathrm{mm/h} = 1\ \mathrm{L/h} = 10^{-3}\ \mathrm{m^3/h}\)。累计项单位为 mm（1 mm 深度 × 1 m² = \(10^{-3}\ \mathrm{m^3}\)）。**速率与累计量不得相加。**
+
+**与 \(R_e\) 的关系验证**：\(R_e = P - I = 20 - 8 = 12\ \mathrm{mm/h}\)，而实际地表出流 \(R_s = 5\ \mathrm{mm/h}\)，差值 \(7\ \mathrm{mm/h} = ET_{\mathrm{surface}}(2) + dS_{\mathrm{surface}}/dt(5)\)。可见 **\(R_e \neq R_s\)**：降雨盈余只是地表控制体的净输入源项，不是已路由后的实际出流。
 
 ### 1.2 超渗产流（Hortonian overland flow）
 
-- **机制**：当降雨强度 \(P\) 超过土壤入渗能力 \(f_p\) 时，超出部分无法进入土壤，成为**潜在地表径流源项**（降雨盈余）。注意：成为源项不等于立即成为实际出流——仍需经洼蓄、坡面汇流才形成出流。
-- **判据（简化）**：\(P > f_p \Rightarrow R_e = P - f_p\)（忽略蒸散发、洼蓄与土壤水动态时；\(R_e\) 为源项，mm/h 或 m/s）。
+- **机制**：当降雨强度 \(P\) 超过土壤入渗能力 \(f_p\) 时，超出部分无法进入土壤，对**地表控制体**而言成为**潜在地表径流源项**（降雨盈余）。注意：成为源项不等于立即成为实际出流——仍需经洼蓄、坡面汇流才形成出流（见 §1.1.4）。
+- **判据（简化）**：\(P > f_p \Rightarrow R_e = P - f_p\)（忽略地表蒸发、洼蓄与地表储水变化时；\(R_e\) 为地表控制体的源项，mm/h 或 m/s，仍不等于实际地表出流 \(R_s\)）。
 - **入渗能力随时间衰减**：经典 Horton 公式描述入渗能力从初始 \(f_0\) 衰减到稳定 \(f_c\)：
   \[
   f(t) = f_c + (f_0 - f_c)\,e^{-kt}
@@ -125,8 +226,8 @@ GRASS GIS `r.sim.water` 官方手册把 `rain` 定义为 **rainfall excess rate 
 
 必须注意：
 
-1. `rain` 是**降雨盈余**（rainfall intensity − infiltration rate），单位 **mm/hr**，是坡面流的**源项**。
-2. **不得**把 GRASS 的 rainfall excess 输入直接解释成"已经完成路由后的实际出流"。实际出流（水深 depth [m]、流量 discharge [m³/s]）是模型求解 Saint Venant 方程后的**输出**，与作为输入的 `rain` 是两个不同的量。
+1. `rain` 是**降雨盈余**（rainfall intensity − infiltration rate），单位 **mm/hr**，是坡面流的**源项**（相当于 §1.1.1 地表控制体中的 \(R_e = P - I\)，未扣地表蒸发与地表储水变化）。
+2. **不得**把 GRASS 的 rainfall excess 输入直接解释成"已经完成路由后的实际出流"。实际出流（水深 depth [m]、流量 discharge [m³/s]）是模型求解 Saint Venant 方程后的**输出**，对应 §1.1.1 的 \(R_s\) 的场量表达，与作为输入的 `rain` 是两个不同的量。
 3. `r.sim.water` 的 `infil`/`infil_value` 是已流动水体的额外入渗损失率（mm/hr），与产流阶段的入渗概念需按官方文档区分使用（O-30-01）。
 
 ---
@@ -135,20 +236,31 @@ GRASS GIS `r.sim.water` 官方手册把 `rain` 定义为 **rainfall excess rate 
 
 ### 2.1 从降雨到汇流的链条
 
-真实过程链条（定性）：
+真实过程链条（定性，按 §1.1 的控制体边界标注）：
 
 ```
-降雨 P（总降雨强度）
-  → 入渗 I（受土壤入渗能力限制）
-  → 降雨盈余 Re = P − I（源项，忽略 ET；超渗或饱和机制）
-  → 地表洼蓄 Sd 填充（储量调蓄）
+【地表控制体】
+降雨 P（总降雨强度，上边界输入）
+  → 地表水层 / 地表洼蓄 S_surface（填洼调蓄）
+  → 地表蒸发 ET_surface（返回大气）
   → 坡面薄层水流（sheet flow / overland flow）路由
   → 微小起伏使水流集中，形成细沟流（rill flow）
   → 细沟汇并为沟谷流（gully flow）
-  → 稳定沟谷形成河道流（channel flow）→ 实际出流 Rs
+  → 稳定沟谷形成河道流（channel flow）
+  → 实际地表出流 R_s（穿过地表控制体侧边界）
+
+【地表—土壤界面（内部通量）】
+  → 入渗 I（从地表控制体进入土壤控制体；对合并控制体为内部转移，抵消）
+
+【土壤控制体】
+入渗 I（上边界输入）
+  → 土壤储水 S_soil
+  → 土壤蒸散 ET_soil（上边界输出）
+  → 深层渗漏 / 侧向地下水排出 D（下/侧边界输出，离开合并控制体）
+  （若存在侧向地下水输入/补给，须补 G_in）
 ```
 
-注意：\(R_e\) 是**源项**，\(R_s\) 是**经路由与调蓄后的实际出流**；二者不可混同。
+注意：\(R_e = P - I\) 是**地表控制体的源项**；\(R_s\) 是**经路由与调蓄后的实际地表出流**；\(D\) 是**地下水排出/深层渗漏**。三者不可混同：\(R_e \neq R_s\)，\(R_s\) 与 \(D\) 分属不同边界与介质。
 
 ### 2.2 片流、细沟流、沟蚀、河道的区别
 
@@ -196,35 +308,61 @@ Q_{\text{proxy}}(k) = R_e \cdot A_k \quad (\text{仅稳态、均匀降雨盈余�
 
 **常见混淆**：把 `contributingArea_m2`（m²）直接标成流量（m³/s）是量纲错误。把汇水面积乘一个"经验系数"当作流量，是经验近似，必须标注系数来源与单位。
 
-### 3.2 Manning 糙率单位与公式（审核修正点）
+### 3.2 Manning 关系：经典公式与浅水模型阻力闭合（TASK-02/09 修正）
 
-**SI 单位制下 Manning 糙率 \(n\) 不是无量纲量，其量纲为 \(s\cdot m^{-1/3}\)（即 s/m^(1/3)）。** 任何文档/契约把 Manning \(n\) 标为"无量纲"或"—"都是错误的。
+**SI 单位制下 Manning 糙率 \(n\) 不是无量纲量，其量纲为 \(s\cdot m^{-1/3}\)（即 s/m^(1/3)）。** 任何文档/契约把 Manning \(n\) 标为"无量纲"或"—"都是错误的。以下必须区分**经典恒定均匀流公式**与**非恒定浅水模型中的阻力闭合**两种用法。
 
-Manning 公式（SI 单位制）：
+#### 3.2.1 A. 经典 Manning 关系（恒定均匀明渠流）
 
-\[
-V = \frac{1}{n}\,R^{2/3}\,S_f^{1/2}
-\]
+- **推导背景**：由 Chézy 型关系 \(V=C\sqrt{R S_f}\) 经验发展而来（Manning 1891，R-30-03；S-30-02）：取 \(C=(1/n)R^{1/6}\)，即得 \(V=(1/n)R^{2/3}S_f^{1/2}\)。\(n\) 为经验糙率系数。
+- **公式**（SI 单位制）：
 
-| 符号 | 含义 | SI 单位 |
-|---|---|---|
-| \(V\) | 断面平均流速 | m/s |
-| \(n\) | Manning 糙率系数 | **s·m⁻¹ᐟ³**（s/m^(1/3)） |
-| \(R\) | 水力半径（= 过水断面面积 / 湿周） | m |
-| \(S_f\) | 能量坡降（energy slope，沿程能量损失的水头梯度） | 无量纲（m/m） |
+  \[
+  V = \frac{1}{n}\,R^{2/3}\,S_f^{1/2}
+  \]
 
-**重要区分（审核要求）**：
+  | 符号 | 含义 | SI 单位 |
+  |---|---|---|
+  | \(V\) | 断面平均流速 | m/s |
+  | \(n\) | Manning 糙率系数 | **s·m⁻¹ᐟ³**（s/m^(1/3)） |
+  | \(R\) | 水力半径（= 过水断面面积 / 湿周） | m |
+  | \(S_f\) | 能量坡降（energy slope，沿程能量损失的水头梯度） | 无量纲（m/m） |
 
-1. \(R\)（水力半径）是**断面几何量**（过水面积/湿周），不是地形高程。
-2. \(S_f\)（能量坡降）是**水流能量梯度**，**不等于地形坡度，也不等于河床坡度**。在均匀流近似下才可近似取 \(S_f\approx S_0\)（河床坡度）；在非均匀流/回水/急变流中不能直接用地形坡度替代。
-3. \(V\) 是断面平均流速，不是点流速；二维模型中的流速场需按模型离散定义。
+- **均匀明渠流条件**：恒定（steady，流量/水深不随时间变化）、均匀（uniform，水深与断面平均流速沿程不变）、明渠充分粗糙紊流；均匀流中能量坡降 = 摩擦坡降 = 河床坡度（\(S_f \approx S_0\)），因此经典用法常直接用河床坡度代入。
+- **重要区分**：
 
-**适用假设与局限**：
+  1. \(R\)（水力半径）是**断面几何量**（过水面积/湿周），不是地形高程。
+  2. \(S_f\)（能量坡降）是**水流能量梯度**，**不等于地形坡度，也不等于河床坡度**。在均匀流近似下才可近似取 \(S_f\approx S_0\)（河床坡度）；在非均匀流/回水/急变流中不能直接用地形坡度替代。
+  3. \(V\) 是断面平均流速，不是点流速；二维模型中的流速场需按模型离散定义。
+- **经典公式的适用假设与局限**：
 
-- 适用于**恒定、均匀、明渠湍流（充分粗糙紊流区）**的断面平均流近似；
-- 需要糙率 \(n\) 的经验取值（与床面材料、植被、水深/相对粗糙度相关），需标定；
-- 不适用于非恒定急变流、回水/壅水、惯性主导的洪水波、植被高度接近水深等情形；
-- **不得**把 Manning 关系描述为"任意地形条件下均可直接使用的通用水流求解器"——它只是动量方程的经验闭合关系，必须与连续方程、动量方程或运动波/扩散波近似配套，并在适用条件下使用。
+  - 适用于**恒定、均匀、明渠湍流（充分粗糙紊流区）**的断面平均流近似；
+  - 需要糙率 \(n\) 的经验取值（与床面材料、植被、水深/相对粗糙度相关），需标定；
+  - 经典代数式直接以河床坡度代替 \(S_f\) 时，不适用于非恒定急变流、水跃、回水/壅水、惯性主导的洪水波、植被高度接近水深等情形；
+  - **不得**把 Manning 关系描述为"任意地形条件下均可直接使用的通用水流求解器"——经典公式只是恒定均匀流的经验代数关系，不能单独给出非恒定流场。
+
+#### 3.2.2 B. 非恒定浅水模型中的 Manning 阻力闭合
+
+- **如何作为阻力闭合使用**：在非恒定浅水（Saint Venant）类模型中，Manning 关系以**摩阻坡降（阻力项）**形式进入动量方程，例如
+  \[
+  S_f = \frac{n^2\,V|V|}{R^{4/3}}\quad(\text{SI})
+  \]
+  二维宽浅形式常写作 \(S_{f,x}=n^2 u\sqrt{u^2+v^2}/h^{4/3}\) 等（各模型离散形式不同，须以对应版本源码/文档为准）。它与**连续方程** \(\partial h/\partial t+\nabla\cdot(h\mathbf{v})=\) 净源项、**动量方程**（浅水、惯性近似、扩散波或运动波等）以及初始/边界条件联立，求解 \(h(x,y,t)\) 与 \(\mathbf{v}(x,y,t)\)。
+- **近似与限制**：\(n\) 仍是经验参数，可能随水深/植被/床面变化；宽浅近似 \(R\approx h\) 仅适用于宽浅河道/坡面流；深度平均假设忽略垂向流速结构；摩阻坡降由局地流速与水深计算，不等于河床坡度；数值稳定性与时间步受离散格式约束；急变流、水跃、强二维环流、植被阻力等需专门处理与标定。
+- **为什么不能把 Manning 公式单独当成非恒定水流求解器**：Manning 关系是"摩阻—流速—水深"的局部代数闭合，本身不含时间导数、不表达质量守恒、不含惯性/压力项，也不决定边界条件；没有连续方程与动量方程，它无法从降雨与地形算出 \(h(x,y,t)\) 与流量过程。
+- **避免两种绝对化表述**（TASK-09 要求）：
+  - **不得**写"Manning 公式只能用于恒定均匀流，因此不能用于非恒定浅水模型"——"恒定均匀"是针对直接用河床坡度求断面平均流速的**经典代数用法**；作为**阻力闭合**嵌入非恒定浅水/惯性/运动波模型是水动力学建模的常见做法（GRASS `r.sim.water`、Landlab `OverlandFlow`/`OverlandFlowBates`/`KinwaveImplicitOverlandFlow` 均如此，O-30-01、O-30-10）。
+  - **不得**写"Manning 公式可以直接求解所有非恒定水流"——它只是阻力闭合，物理真实性由所采用的连续/动量近似、参数标定与边界条件共同决定，必须验证。
+
+#### 3.2.3 C. Landlab 三个坡面流组件的阻力参数（源码静态核对，O-30-10，master 分支 2026-12-17）
+
+| 组件 | 采用的近似 | 阻力参数（源码） | 在模型中的作用 | 备注 |
+|---|---|---|---|---|
+| `OverlandFlow` | de Almeida et al. (2012) 简化浅水近似（storage-cell inundation） | `mannings_n`（默认 0.03；可为数组或字段名） | 在 link 流量更新 `calc_discharge_at_links(..., mannings_at_link, g, dt, ...)` 中作为摩阻项 | 另有 `alpha`（时间步系数，默认 0.7）、`theta`（权重，默认 0.8）、`steep_slopes` |
+| `OverlandFlowBates` | Bates et al. (2010) 惯性近似 | `mannings_n`（默认 0.03；`input_file` 中 Manning n 为必需项） | 进入惯性近似流量更新（源码 Eq. 11：分母含 \(g h \Delta t\,n^2 |q|/h^{10/3}\) 摩阻项） | 显式时间步，受稳定性/Courant 限制 |
+| `KinwaveImplicitOverlandFlow` | 二维运动波（能量坡降≈床面坡降，局部隐式） | `roughness`（默认 0.01）+ `depth_exp`（默认 1.5；Manning 用 5/3，Chezy/Darcy 用 3/2） | 单面出流 \(q=(1/C_r)H^\alpha S^{1/2}\) 中的糙率系数 \(C_r\) 与指数 \(\alpha\) | `roughness` 单位随 `depth_exp`：Manning 时 \(C_r=n\)，SI 量纲 s·m⁻¹ᐟ³；仅当 `depth_exp=5/3` 且 `roughness=n` 时为 Manning |
+
+**结论**：三个组件**不是完全相同的物理模型**：`OverlandFlow` 与 `OverlandFlowBates` 为浅水近似（分别对应 de Almeida 2012 与 Bates 2010 的不同简化/惯性形式），`KinwaveImplicitOverlandFlow` 为运动波近似；Manning 参数在各自模型中的角色都是**阻力闭合参数**，但具体方程、稳定性处理与参数名不同，须按对应版本源码/论文核对（O-30-10、R-30-18～R-30-20）。
 
 ### 3.3 适用条件小结
 
@@ -242,16 +380,17 @@ V = \frac{1}{n}\,R^{2/3}\,S_f^{1/2}
 | 经验关系 | Horton 入渗衰减、USLE/RUSLE、Manning \(n\) | 由观测拟合，参数需标定，有适用域 | 标注来源/单位/适用条件，不作为真值 |
 | 物理方程 | 连续方程、Saint Venant/浅水动量方程 | 由质量/动量守恒导出，仍需闭合与边界 | 说明守恒结构，本阶段不求解 |
 
-**连续方程（质量守恒）**是判断一个模型是否"水量守恒"的核心。以水深形式（二维浅水）：
+**连续方程（质量守恒）**是判断一个模型是否"水量守恒"的核心。以水深形式（二维浅水，对应 §1.1.1 地表控制体的微分形式）：
 
 \[
-\frac{\partial h}{\partial t} + \nabla \cdot (h\mathbf{v}) = R_e
+\frac{\partial h}{\partial t} + \nabla \cdot (h\mathbf{v}) = P - I - ET_{\mathrm{surface}}
 \]
 
 - \(h\)：水深，m；
 - \(\mathbf{v}\)：深度平均水平流速矢量，m/s；
 - \(h\mathbf{v}\)：单宽流量，m²/s；
-- \(R_e\)：**净源项**（降雨盈余 = 降雨 − 入渗），m/s（若采用总降雨 \(P\)，则右端写 \(P-I\)，不能同时把 \(R_e\) 写成 \(P-I\) 又再减一次 \(I\)）；
+- 右端 \(P - I - ET_{\mathrm{surface}}\)：**地表控制体的净源项**，m/s（若忽略地表蒸发 \(ET_{\mathrm{surface}}\)，即 \(R_e = P - I\)；不能同时把 \(R_e\) 写成 \(P-I\) 又再减一次 \(I\)）；
+- 洼蓄与地表储水变化由 \(\partial h/\partial t\) 与边界通量体现；土壤控制体的水量平衡见 §1.1.2，**入渗 \(I\) 是地表与土壤之间的内部通量**，不进入合并控制体的外部收支；
 - 该式只含**水体积**守恒；泥沙侵蚀/沉积通量不进入水量连续性方程（见 `STAGE30_EROSION_MODELS.md` §6）。
 
 GRASS GIS `r.sim.water` 使用二元 Saint Venant 方程 + 连续方程，以 Manning 关系闭合，并用 Green's function Monte Carlo 路径采样求解；输出水深（m）与流量（m³/s）（O-30-01）。这是本阶段可核验的"带物理过程的坡面流模型"范例，与 Stage 29 的几何 D8 汇流有本质区别。
@@ -265,7 +404,7 @@ GRASS GIS `r.sim.water` 使用二元 Saint Venant 方程 + 连续方程，以 Ma
 ### 5.1 `OverlandFlow`（de Almeida et al. 2012 浅水近似）
 
 - **主要用途**：在栅格网格上模拟降雨事件后的坡面流，计算水深、流量（discharge）与剪切应力；属于**浅水方程（SWE）**的简化数值方案，用于二维洪水/坡面流淹没建模。源码 docstring 原文："simulates overland flow using the de Almeida et al., 2012 approximations of the 1D shallow water equations to be used for 2D flood inundation modeling."（O-30-10）
-- **控制方程与数值思路**：基于 de Almeida et al. (2012) 对浅水方程的稳定化近似（存储单元淹没模型，storage-cell inundation）；以显式通量更新 + 稳定性修正（含 `alpha` 时间步系数、`theta` 权重、`steep_slopes` 陡坡修正）；自适应稳定时间步由 `calc_time_step()` 给出。参考：Adams et al. (2017) GMD 10(4):1645（R-30-18）、de Almeida et al. (2012) WRR 48(5)（R-30-19）。
+- **控制方程与数值思路**：基于 de Almeida et al. (2012) 对浅水方程的稳定化近似（存储单元淹没模型，storage-cell inundation）；以显式通量更新 + 稳定性修正（含 `alpha` 时间步系数、`theta` 权重、`steep_slopes` 陡坡修正）；自适应稳定时间步由 `calc_time_step()` 给出。阻力参数 `mannings_n`（默认 0.03）在 link 流量更新（`calc_discharge_at_links(..., mannings_at_link, g, dt, ...)`）中作为**阻力闭合**使用（见 §3.2.2–3.2.3）。参考：Adams et al. (2017) GMD 10(4):1645（R-30-18）、de Almeida et al. (2012) WRR 48(5)（R-30-19）。
 - **输入字段**（`_info`，源码核对）：`topographic__elevation`（m，node，in，必需）、`surface_water__depth`（m，node，inout，必需）。
 - **输出字段**：`surface_water__discharge`（m³/s，link，out）、`water_surface__gradient`（-，link，out）；`surface_water__depth` 为 inout 更新。
 - **水深/流量/流速相关变量**：水深为 `surface_water__depth`（m）；流量为 `surface_water__discharge`（m³/s，定义在 link 上）；流速可由单宽流量/水深推导（源码未直接给出独立的 node 流速字段，需自行由 q/h 计算并注意 link 与 node 的位置差异）。
@@ -277,7 +416,7 @@ GRASS GIS `r.sim.water` 使用二元 Saint Venant 方程 + 连续方程，以 Ma
 ### 5.2 `OverlandFlowBates`（Bates et al. 2010 惯性近似）
 
 - **主要用途**：基于 Bates et al. (2010) 的浅水方程惯性近似（inertial formulation），用于二维洪水/坡面流淹没模拟；源码 docstring 原文："simulates overland flow using the Bates et al., (2010) approximations of the 1D shallow water equations to be used for 2D flood inundation modeling."（O-30-10）
-- **输入/输出**：与 `OverlandFlow` 同类的字段体系（`topographic__elevation`、`surface_water__depth`、`surface_water__discharge`、`water_surface__gradient`）；参数含 `h_init`、`alpha`、`mannings_n`、`g`、`rainfall_intensity`，并支持 `input_file` 读取输入（Manning n 必需，风暴历时/降雨强度可按初始化或输入文件给定）。
+- **输入/输出**：与 `OverlandFlow` 同类的字段体系（`topographic__elevation`、`surface_water__depth`、`surface_water__discharge`、`water_surface__gradient`）；参数含 `h_init`、`alpha`、`mannings_n`、`g`、`rainfall_intensity`，并支持 `input_file` 读取输入（Manning n 必需，风暴历时/降雨强度可按初始化或输入文件给定）。`mannings_n` 在 Bates et al. (2010) 惯性近似中作为**阻力闭合**进入流量更新（源码 Eq. 11：分母含 \(g h \Delta t\,n^2|q|/h^{10/3}\) 摩阻项，见 §3.2.3）。
 - **与 `OverlandFlow` 的关系与版本差异**：
   - 两者是**两个独立组件**，分别实现 Bates et al. (2010) 与 de Almeida et al. (2012) 的不同浅水近似；de Almeida et al. (2012) 的标题即 "Improving the stability of a simple formulation of the shallow water equations for 2-D flood modeling"，可理解为对同类简单 SWE 公式的稳定性改进（R-30-19）。
   - master 源码中 `OverlandFlow` 与 `OverlandFlowBates` 共享部分 `_calc` 辅助函数（如 `calc_bates_flow_height` 等），但**不得仅凭类名/共享函数推断二者完全等价或谁替代谁**；版本差异（默认参数、边界处理、稳定性修正、是否保留旧组件）必须以对应版本的官方文档与源码为准（O-30-10）。
@@ -291,7 +430,7 @@ GRASS GIS `r.sim.water` 使用二元 Saint Venant 方程 + 连续方程，以 Ma
   \frac{H^{t+1}-H^t}{\Delta t} = \frac{Q_{in}}{A} - \frac{Q_{out}}{A} + R
   \]
   单面出流 \(q=(1/C_r)H^\alpha S^{1/2}\)，\(Q_{out}=(1/C_r)H'^\alpha \sum_i S_i^{1/2}W_i\)；\(H\) 为水深（m），\(t\) 时间（s），\(\Delta t\) 时间步（s），\(Q_{in}/Q_{out}\) 流量（m³/s），\(A\) 单元面积（m²），\(R\) 局地产流率（m/s），\(C_r\) 糙率系数（如 Manning n，SI 单位 s·m⁻¹ᐟ³），\(\alpha=5/3\)（Manning）或 \(3/2\)（Chezy），\(S\) 沿 link 的下坡正梯度（无量纲），\(W_i\) 面宽（m）。
-- **输入/输出**：输出 `surface_water__depth`（m，node）、`surface_water_inflow__discharge`（m³/s，node）、`topographic__gradient`（m/m，link）；参数含 `runoff_rate`（docstring 标 mm/hr，源码以 `/3.6e6` 换算为 m/s，O-30-10）、`roughness`（Manning 糙率，单位随 `depth_exp`）、`depth_exp`（3/2 或 5/3）、`weight`（隐式权重，1=全隐式）、`changing_topo`；内部用 `FlowAccumulator`（`partition_method="square_root_of_slope"`）确定上下游顺序。
+- **输入/输出**：输出 `surface_water__depth`（m，node）、`surface_water_inflow__discharge`（m³/s，node）、`topographic__gradient`（m/m，link）；参数含 `runoff_rate`（docstring 标 mm/hr，源码以 `/3.6e6` 换算为 m/s，O-30-10）、`roughness`（默认 0.01，糙率系数，单位随 `depth_exp`：Manning 时 \(C_r=n\)，SI 量纲 s·m⁻¹ᐟ³）、`depth_exp`（默认 1.5 = Chezy/Darcy；Manning 需设 5/3）、`weight`（隐式权重，1=全隐式）、`changing_topo`；内部用 `FlowAccumulator`（`partition_method="square_root_of_slope"`）确定上下游顺序。阻力以 \(q=(1/C_r)H^\alpha S^{1/2}\) 的**阻力闭合**形式进入运动波方程（见 §3.2.3）。
 - **与浅水方案比较**：
   - 运动波忽略惯性项与扩散/回水效应，假设能量坡降≈床面坡降，物理假设更强，但**计算成本更低、可采用更大时间步、局部隐式较稳定**，适合长期/准稳态坡面汇流与作为侵蚀模型的流量输入；
   - 浅水方案（`OverlandFlow`/`OverlandFlowBates`）保留惯性/压力项，能表达回水、急变流等，但时间步受稳定性限制（显式/半显式）、成本更高；
@@ -391,6 +530,7 @@ Stage 29 契约只描述地形与水动力无关字段。ERO-02 若要进入数�
 | `manningN` | Manning 糙率 | **s·m⁻¹ᐟ³**（SI；不得标为无量纲） | 土地覆盖/实测 |
 | `waterDepth_m` | 水深场（时间步） | m | 求解器输出 |
 | `discharge_m3_s` | 流量场（时间步） | m³/s | 求解器输出 |
+| `drainage_m_s`（可选） | 深层渗漏/地下水排出 \(D\)（合并控制体边界出流，非地表径流） | m/s | 土壤/水文参数或求解输出 |
 | `timeStep_s` / `timeScaleLabel` | 时间步与尺度标注 | s / 文本 | 必须随场保存 |
 
 **单位约定**：未来数据接口必须采用 SI 单位并**在契约中显式记录单位**，不允许只留下参数名（尤其 `manningN` 必须注明 `s·m⁻¹ᐟ³`，不得留空或标为无量纲）。参数名对应关系：接口建议字段为 `manningN`，部分工具/契约写作 `manning_n`，Landlab 坡面流组件参数为 `mannings_n`（O-30-10）——三者指同一物理量，单位一律为 SI 制 **s·m⁻¹ᐟ³**，不得只写参数名而不标单位。

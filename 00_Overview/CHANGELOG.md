@@ -17,6 +17,16 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-05-REVIEW-02 · Stage 30 第二轮独立审核定点修正 TASK-07～09）
+
+- 变更类型：修改（科学公式与控制体边界最终修正）；阶段状态保持 **研究完成，等待独立审核（未正式归档）**；真实性 **R0_RESEARCH** 不变。
+- 涉及条目：Stage 30 / ERO-02；分支 `learning/terrain-foundation-05`；审核起点 HEAD `27017a73ceda337a07bb9308c5a41a1a7c91de7c`（当前 HEAD `03fc568…` 为其后证据提交，差异仅 `validation/stage30_docs_check.json`）。
+- 知识来源：水文学控制体质量守恒与 R-30-01/R-30-02/S-30-01；R-30-03、R-30-07、R-30-12、S-30-02；GRASS `r.sim.water` 官方手册 O-30-01；Landlab `overland_flow` 源码 O-30-10（静态阅读，master，2026-12-17）；详见 `STAGE30_REFERENCES.md` §5 第二轮修正说明。
+- 变更内容：TASK-07 将水量平衡控制体拆分为 A 地表控制体（\(P=I+ET_{\mathrm{surface}}+R_s+dS_{\mathrm{surface}}/dt\)）、B 土壤控制体（\(I=ET_{\mathrm{soil}}+D+dS_{\mathrm{soil}}/dt\)，一般式补 \(G_{\mathrm{in}}\)）、C 合并控制体（\(P=ET_{\mathrm{total}}+R_s+D+d(S_{\mathrm{surface}}+S_{\mathrm{soil}})/dt\)），明确入渗 \(I\) 为内部通量并在合并控制体抵消，区分 \(R_s\) 与 \(D\)，重述 \(R_e=P-I\) 适用条件（仅当 \(ET_{\mathrm{surface}}=0\)、\(\Delta S_{\mathrm{surface}}=0\)、无侧向地表入流时 \(R_e=R_s\)），新增手算数值例子（A：8+2+5+5=20；B：3+2+3=8=I；C：5+5+2+8=20；误计 \(I\) 得 28≠20 mm/h）；TASK-08 定义 Stream Power 三指标并按 SI 量纲核对：整段总河流功率 \(\Omega_{\mathrm{total}}=\rho_w gQS L\)（W，须乘河段长度 \(L\)）、单位河长功率 \(\Omega=\rho_w gQS\)（W/m）、单位河宽功率 \(\Omega/B=\rho_w gqS\)（W/m²）、单位床面面积功率 \(\omega=\tau_b V\)（W/m²）（任务书把 \(\rho_w gQS\) 标 W、\(\Omega/B\) 标 W/m，核算应为 W/m 与 W/m²，文档按正确 SI 量纲给出并说明差异），明确 \(Q\) vs \(q\)、\(\tau_b\)/\(V\) 口径与换算假设，强调功率指标不是侵蚀速率；TASK-09 区分 Manning 经典恒定均匀流关系与浅水/惯性/运动波模型中的阻力闭合，核对 Landlab 三组件阻力参数（`OverlandFlow` `mannings_n`；`OverlandFlowBates` `mannings_n`，Eq. 11 摩阻项；`KinwaveImplicitOverlandFlow` `roughness`+`depth_exp`，默认 1.5、Manning 用 5/3），禁止两种绝对化表述；全局更新公式表/变量表/流程图/技术评估/报告/README/证据索引；`tests/check_stage30_docs.mjs` 扩为 19 项（D-01～D-19，新增 D-17 控制体与入渗抵消、D-18 Stream Power 三定义、D-19 Manning 区分）并更新 `validation/stage30_docs_check.json`。
+- 验证方式：`node tests/check_stage30_docs.mjs` → 19/19 PASS（结构/引用/GAP/保护 + 关键公式表述；**不代表物理验证，不能替代人工公式审核**）；数值例子与量纲核算为手算自洽推导，未新增安装运行或数值验证。
+- 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28/29；Stage 29 数据契约/DEM/算法/资产未改；GAP-208～214 全部保持 OPEN；未启动 Stage 31；未归档 Stage 30。
+- 实际项目验证：否（研究阶段）。
+
 ## 2026-12-17（TERRAIN-FOUNDATION-05-REVIEW-01 · Stage 30 独立审核定点修正 TASK-01～06）
 
 - 变更类型：修改（科学公式/单位/工具覆盖/引用/自动检查修正）；阶段状态保持 **研究完成，等待独立审核（未正式归档）**。
