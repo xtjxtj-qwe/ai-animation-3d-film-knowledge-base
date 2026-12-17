@@ -12,7 +12,7 @@
 | --- | --- | --- | --- |
 | 官方授权 | 合法完成 | **未通过（阻塞，等待用户）** | 打包 CLI 无头调用返回 `Authentication required`；官方 npm CLI 未安装/未登录 |
 | 非交互 Agent 运行 | 实际运行成功 | **未通过（未执行）** | 0 次非交互真实 Agent 运行 |
-| 真实 usage | A 类数据可追溯 | **未通过（UNAVAILABLE）** | 仍无真实平台 usage；`capture_usage.mjs` 仅通过 7 项合成解析器测试，不代表真实采集通过 |
+| 真实 usage | A 类数据可追溯 | **未通过（UNAVAILABLE）** | 仍无真实平台 usage；`capture_usage.mjs` 仅通过 12 项合成解析器测试，不代表真实采集通过 |
 | 独立会话 | session_id 与工作区隔离成立 | **未通过（未验证）** | `verified_session_count = 0` |
 | Agent 建模 | Agent 实际完成法兰建模 | **未通过（未执行）** | 0 个模型；未使用参考脚本冒充 |
 | 几何质量 | 全部硬性检查通过 | **不适用** | 无 Agent 输出模型 |
@@ -35,21 +35,21 @@
 7. usage/session/pilot 状态文件均为阻塞/UNAVAILABLE/NOT_EXECUTED，且 `evidence/pilot/` 无伪造 GLB；
 8. 日志包含真实 `Authentication required` 与 `NOT_EXECUTED`；
 9. `GAP.md` 中 `SCULTA-GAP-040`、`041`、`042`、`043` 四个章节均存在，且每节均包含 `问题描述`、`影响范围`、`证据`、`当前状态`、`解决条件`、`后续建议`；任务 GAP 文件不含 GAP-001～039 章节，历史 AGENT-EXEC-01 GAP 文件相对基线未变；
-10. `capture_usage.mjs` 通过 7 项合成解析器测试（含总量不一致、缺 input、缺 output、归一化 total、非法 JSON、usage 缺失），且 `evidence/usage/` 没有任何真实或合成的 A 类记录；
+10. `capture_usage.mjs` 通过 12 项合成解析器测试（含总量一致/不一致、缺 input、缺 output、真正缺失 total 的归一化、total 为字符串/负数/小数/null/非有限数的非法字段拒绝、非法 JSON、usage 缺失），并确认上述边界用例实际执行成功；且 `evidence/usage/` 没有任何真实或合成的 A 类记录；
 11. 任务目录内无凭据文件；
 12. `VALIDATION_REPORT.md` 未宣称端到端通过。
 
 验证脚本最终输出 `BLOCKED_STATE_PACKAGE_VALID` 时，只表示上述阻塞状态材料检查通过。
 
-**历史结果说明**：FIX-01 之前的 `43/43 PASS` 仅代表原阻塞包验证，不代表本次修正已通过。FIX-01～03 修正后，本次运行结果为 `53/53 PASS`，`overall = BLOCKED_STATE_PACKAGE_VALID`（见 `logs/validation.log`）。该结果覆盖阻塞状态材料、采集解析器合成测试、GAP 自动校验和仓库保护，仍不改变上述各端到端门槛的未通过状态。
+**历史结果说明**：FIX-01 之前的 `43/43 PASS` 仅代表原阻塞包验证，不代表本次修正已通过；上一轮 FIX-01 的 `53/53 PASS` 也不代表本次 FIX-02 边界修正。完成 FIX-02 后，本次运行结果为 `54/54 PASS`，`overall = BLOCKED_STATE_PACKAGE_VALID`（见 `logs/validation.log`）。该结果覆盖阻塞状态材料、采集解析器合成测试（含非法 total 边界）、GAP 自动校验和仓库保护，仍不改变上述各端到端门槛的未通过状态。
 
-## 本次 FIX-01 修正说明（仍未授权）
+## 本次 FIX-01 / FIX-02 修正说明（仍未授权）
 
 - 当前仍未授权；未安装 CLI、未启动浏览器授权、未读取任何凭据、未修改 `.local/`。
 - 仍没有真实 A 类 usage；`evidence/usage/usage_capture_status.json` 仍为 `USAGE_UNAVAILABLE`。
 - 尚未验证独立会话；`verified_session_count = 0`。
 - 尚未执行法兰建模；无 Agent 输出模型或几何验证结果。
-- 合成测试（7/7 PASS）仅验证解析器逻辑，不生成真实 usage 记录，不计入 Token 实验样本。
+- 合成测试（12/12 PASS）仅验证解析器逻辑，不生成真实 usage 记录，不计入 Token 实验样本；`total` 字段存在但为字符串/负数/小数/null/非有限数时均返回 `USAGE_TOTAL_INVALID`（exit 6），不再被误判为缺失并归一化。
 
 ## 保护检查
 

@@ -5,4 +5,9 @@ PASS | 04_missing_output_tokens | exit=3 status=USAGE_UNAVAILABLE output_tokens=
 PASS | 05_platform_omits_total_computes_normalized | exit=0 status=CAPTURED_A_CLASS total=165 source=normalized_sum_of_platform_input_output platform_raw=false
 PASS | 06_invalid_json | exit=4 output_file=absent stderr_contains=Invalid JSON
 PASS | 07_usage_missing | exit=3 status=USAGE_UNAVAILABLE all_token_fields=UNAVAILABLE
-SUMMARY total=7 passed=7 failed=0 note="synthetic parser tests only; not real usage records"
+PASS | 08_total_string_rejected | exit=6 status=USAGE_TOTAL_INVALID raw="165" consistency=INVALID
+PASS | 09_total_negative_rejected | exit=6 status=USAGE_TOTAL_INVALID raw=-1 consistency=INVALID
+PASS | 10_total_decimal_rejected | exit=6 status=USAGE_TOTAL_INVALID raw=165.5 consistency=INVALID
+PASS | 11_total_null_rejected_not_omitted | exit=6 status=USAGE_TOTAL_INVALID raw=null not_normalized
+PASS | 12_total_non_finite_rejected | exit=6 status=USAGE_TOTAL_INVALID raw=Infinity consistency=INVALID
+SUMMARY total=12 passed=12 failed=0 note="synthetic parser tests only; not real usage records"

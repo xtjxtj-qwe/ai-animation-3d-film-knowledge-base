@@ -57,16 +57,19 @@ node scripts/capture_usage.mjs <raw_result.json> <run_id> <out_record.json>
 行为与退出码：
 1. 读取原始 JSON，计算 SHA256；
 2. 从顶层或 `result` 中提取平台 `usage`（支持 `input_tokens`/`output_tokens`/`total_tokens` 以及 `prompt_tokens`/`completion_tokens` 映射）；
-3. **总量一致性（FIX-01）**：若平台同时提供 `input_tokens`、`output_tokens`、`total_tokens`，必须检查 `total_tokens === input_tokens + output_tokens`；
-   - 一致：`evidence_status: CAPTURED_A_CLASS`，`total_tokens_source: platform_field`，退出码 0；
+3. **total 字段存在性判定（FIX-02）**：先检查原始 `usage` 对象是否自有 `total_tokens` 或 `totalTokens` 字段，**不得仅凭解析后的 `null` 判断平台是否提供 total**；
+   - 字段真正缺失：进入归一化路径；
+   - 字段存在但不是非负整数（字符串数字、负数、小数、`null`、`NaN`/`Infinity` 等）：`evidence_status: USAGE_TOTAL_INVALID`，`usage_class: D_CLASS`，`total_tokens_consistency: INVALID`，标准 `total_tokens` 为 `UNAVAILABLE`，保留原始值到 `platform_total_tokens_raw`、原因到 `invalid_total_tokens_reason`，返回退出码 6，拒绝 A 类；不得当成“平台未提供 total”而做归一化；
+4. **总量一致性（FIX-01）**：若 total 字段存在且为有效非负整数，同时 `input_tokens`、`output_tokens` 有效，检查 `total_tokens === input_tokens + output_tokens`；
+   - 一致：`evidence_status: CAPTURED_A_CLASS`，`total_tokens_source: platform_field`，`total_tokens_consistency: MATCH`，退出码 0；
    - 不一致：`evidence_status: USAGE_TOTAL_MISMATCH`，`usage_class: D_CLASS`，标准 `total_tokens` 字段为 `UNAVAILABLE`，保留原始观察值到 `platform_*` / `computed_total_tokens` 并返回退出码 5，**不得标记为 A 类**；
-4. 若平台未提供 `total_tokens` 但 input/output 均为真实数字：按两者之和计算 `total_tokens`，设置 `total_tokens_source: normalized_sum_of_platform_input_output`、`total_tokens_is_platform_raw: false`、`total_tokens_is_normalized_computed: true`、`total_tokens_consistency: COMPUTED_FROM_INPUT_OUTPUT`，明确这是归一化计算值而非平台原始字段；退出码 0；
-5. 若缺少 `input_tokens` 或 `output_tokens`（或 usage 完全缺失）：`evidence_status: USAGE_UNAVAILABLE`，标准 Token 字段均为 `UNAVAILABLE`，不得用估算填补，退出码 3；
-6. 非法 JSON 或无法读取输入：退出码 4，不写出 usage 记录；
-7. 保留原始 JSON SHA256 与 `extra_usage_fields`（cache、reasoning、credits 等独立字段，原样保留，不合并、不重复计费）；
-8. 统计 JSON 中的 `tool_use` / `function_call` 块作为辅助工具调用计数（若平台提供明确字段则优先平台字段）。
+5. 若 total 字段真正缺失但 input/output 均为真实非负整数：按两者之和计算 `total_tokens`，设置 `total_tokens_source: normalized_sum_of_platform_input_output`、`total_tokens_is_platform_raw: false`、`total_tokens_is_normalized_computed: true`、`total_tokens_consistency: COMPUTED_FROM_INPUT_OUTPUT`，明确这是归一化计算值而非平台原始字段；退出码 0；
+6. 若缺少 `input_tokens` 或 `output_tokens`（或 usage 完全缺失）：`evidence_status: USAGE_UNAVAILABLE`，标准 Token 字段均为 `UNAVAILABLE`，不得用估算填补，退出码 3；
+7. 非法 JSON 或无法读取输入：退出码 4，不写出 usage 记录；
+8. 保留原始 JSON SHA256 与 `extra_usage_fields`（cache、reasoning、credits 等独立字段，原样保留，不合并、不重复计费）；
+9. 统计 JSON 中的 `tool_use` / `function_call` 块作为辅助工具调用计数（若平台提供明确字段则优先平台字段）。
 
-采集脚本已通过合成解析器测试（7/7 PASS，见下节与 `logs/capture_usage_tests.log`），但尚未对真实授权结果运行，因此真实 A 类 usage 采集仍为 **未验证**。
+采集脚本已通过合成解析器测试（12/12 PASS，见下节与 `logs/capture_usage_tests.log`），但尚未对真实授权结果运行，因此真实 A 类 usage 采集仍为 **未验证**。
 
 ## 采集脚本合成测试（FIX-02）
 
@@ -84,8 +87,13 @@ node scripts/capture_usage.mjs <raw_result.json> <run_id> <out_record.json>
 | `05_platform_omits_total_computes_normalized` | 平台无 total，按公式归一化 | PASS：exit 0，`CAPTURED_A_CLASS`，total=165，`normalized_sum_of_platform_input_output`，`platform_raw=false` |
 | `06_invalid_json` | 非法 JSON | PASS：exit 4，不生成输出文件，stderr 包含 `Invalid JSON` |
 | `07_usage_missing` | usage 完全缺失 | PASS：exit 3，`USAGE_UNAVAILABLE`，所有 Token 字段 `UNAVAILABLE` |
+| `08_total_string_rejected` | total 为字符串 `"165"`（非法字段） | PASS：exit 6，`USAGE_TOTAL_INVALID`，`D_CLASS`，`INVALID`，raw=`"165"` |
+| `09_total_negative_rejected` | total 为负数 | PASS：exit 6，`USAGE_TOTAL_INVALID`，`D_CLASS`，`INVALID`，raw=-1 |
+| `10_total_decimal_rejected` | total 为小数 | PASS：exit 6，`USAGE_TOTAL_INVALID`，`D_CLASS`，`INVALID`，raw=165.5 |
+| `11_total_null_rejected_not_omitted` | total 为 `null`，不得按缺失归一化 | PASS：exit 6，`USAGE_TOTAL_INVALID`，raw=null，未生成归一化 total |
+| `12_total_non_finite_rejected` | total 解析为非有限数 Infinity（`1e400`） | PASS：exit 6，`USAGE_TOTAL_INVALID`，raw=Infinity，`INVALID` |
 
-汇总：`total=7 passed=7 failed=0`。
+汇总：`total=12 passed=12 failed=0`。其中 `05` 证明 total 字段真正缺失时仍可归一化，`11` 证明 `total: null` 不会被误判为缺失。
 
 ## 当前阻塞证据
 

@@ -47,8 +47,9 @@ PASS | GAP present: SCULTA-GAP-043 | section found
 PASS | GAP required fields present: SCULTA-GAP-043 | 问题描述, 影响范围, 证据, 当前状态, 解决条件, 后续建议
 PASS | no GAP-001..039 section added or modified in task GAP.md
 PASS | historical AGENT-EXEC-01 GAP file unchanged from baseline
-PASS | capture_usage synthetic parser tests pass (7 cases) | SUMMARY total=7 passed=7 failed=0 note="synthetic parser tests only; not real usage records"
+PASS | capture_usage synthetic parser tests pass (12 cases) | SUMMARY total=12 passed=12 failed=0 note="synthetic parser tests only; not real usage records"
+PASS | capture_usage boundary tests executed: omitted/string/negative/decimal/null/non-finite total | 05_platform_omits_total_computes_normalized, 08_total_string_rejected, 09_total_negative_rejected, 10_total_decimal_rejected, 11_total_null_rejected_not_omitted, 12_total_non_finite_rejected
 PASS | no real or synthetic A-class usage record exists in evidence/usage
 PASS | no credential files committed under task directory
 PASS | validation report does not claim end-to-end pass
-SUMMARY {"validated_at":"2026-12-17T18:32:57.768Z","scope":"FIX-01/FIX-03 blocked-state package, GAP auto-validation, capture parser tests, and repository protection","total_checks":53,"passed":53,"failed":0,"overall":"BLOCKED_STATE_PACKAGE_VALID","note":"This result does not mean authorization, usage capture, session isolation, or the flange pilot passed."}
+SUMMARY {"validated_at":"2026-12-17T18:39:35.528Z","scope":"FIX-01/FIX-02/FIX-03 blocked-state package, GAP auto-validation, capture parser boundary tests, and repository protection","total_checks":54,"passed":54,"failed":0,"overall":"BLOCKED_STATE_PACKAGE_VALID","note":"This result does not mean authorization, usage capture, session isolation, or the flange pilot passed."}

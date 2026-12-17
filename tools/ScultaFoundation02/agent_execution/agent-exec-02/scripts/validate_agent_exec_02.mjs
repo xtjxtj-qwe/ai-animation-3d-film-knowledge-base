@@ -127,8 +127,19 @@ const historicalGapDiff = git(['diff', '--name-only', baseline, '--', 'tools/Scu
 check('historical AGENT-EXEC-01 GAP file unchanged from baseline', historicalGapDiff === '', historicalGapDiff.replaceAll('\n', ', '));
 
 const captureTests = spawnSync(process.execPath, [path.join(taskRoot, 'scripts/test_capture_usage.mjs')], { encoding: 'utf8' });
-const captureSummary = (captureTests.stdout || '').trim().split(/\r?\n/).filter(Boolean).pop() || '';
-check('capture_usage synthetic parser tests pass (7 cases)', captureTests.status === 0 && /SUMMARY total=7 passed=7 failed=0/.test(captureSummary), captureSummary || (captureTests.stderr || '').trim());
+const captureOutput = captureTests.stdout || '';
+const captureSummary = captureOutput.trim().split(/\r?\n/).filter(Boolean).pop() || '';
+check('capture_usage synthetic parser tests pass (12 cases)', captureTests.status === 0 && /SUMMARY total=12 passed=12 failed=0/.test(captureSummary), captureSummary || (captureTests.stderr || '').trim());
+const requiredCaptureBoundaryCases = [
+  '05_platform_omits_total_computes_normalized',
+  '08_total_string_rejected',
+  '09_total_negative_rejected',
+  '10_total_decimal_rejected',
+  '11_total_null_rejected_not_omitted',
+  '12_total_non_finite_rejected'
+];
+const missingCaptureBoundaryCases = requiredCaptureBoundaryCases.filter((name) => !captureOutput.includes(`PASS | ${name} |`));
+check('capture_usage boundary tests executed: omitted/string/negative/decimal/null/non-finite total', missingCaptureBoundaryCases.length === 0, missingCaptureBoundaryCases.length === 0 ? requiredCaptureBoundaryCases.join(', ') : `missing: ${missingCaptureBoundaryCases.join(', ')}`);
 
 const usageDirFiles = fs.readdirSync(path.join(taskRoot, 'evidence/usage'));
 const formalAUsageFiles = usageDirFiles.filter((file) => {
@@ -160,7 +171,7 @@ check('validation report does not claim end-to-end pass', /NOT PASSED|BLOCKED/i.
 const failed = results.filter((r) => !r.passed);
 const summary = {
   validated_at: new Date().toISOString(),
-  scope: 'FIX-01/FIX-03 blocked-state package, GAP auto-validation, capture parser tests, and repository protection',
+  scope: 'FIX-01/FIX-02/FIX-03 blocked-state package, GAP auto-validation, capture parser boundary tests, and repository protection',
   total_checks: results.length,
   passed: results.length - failed.length,
   failed: failed.length,

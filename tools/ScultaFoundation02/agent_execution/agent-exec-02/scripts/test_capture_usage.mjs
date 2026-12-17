@@ -149,6 +149,63 @@ try {
     assert(r.record.raw_result_sha256 === r.rawSha256, 'raw SHA256 mismatch');
     return 'exit=3 status=USAGE_UNAVAILABLE all_token_fields=UNAVAILABLE';
   });
+
+  testCase('08_total_string_rejected', () => {
+    const raw = JSON.stringify({ usage: { input_tokens: 120, output_tokens: 45, total_tokens: '165' } });
+    const r = runCapture('total_string', raw);
+    assert(r.exitCode === 6, `exit code expected 6, got ${r.exitCode}`);
+    assert(r.record && r.record.evidence_status === 'USAGE_TOTAL_INVALID', 'expected USAGE_TOTAL_INVALID');
+    assert(r.record.usage_class === 'D_CLASS', 'string total must not be A_CLASS');
+    assert(r.record.total_tokens === 'UNAVAILABLE' && r.record.total_tokens_consistency === 'INVALID', 'standard total/consistency wrong');
+    assert(r.record.platform_total_tokens === 'UNAVAILABLE' && r.record.platform_total_tokens_raw === '165', 'raw invalid total diagnostics wrong');
+    assert(r.record.invalid_total_tokens_reason.includes('string'), 'invalid reason should mention string');
+    assert(r.record.usage_source.startsWith('D_CLASS: INVALID_TOTAL_FIELD'), 'usage_source should flag invalid total field');
+    return 'exit=6 status=USAGE_TOTAL_INVALID raw="165" consistency=INVALID';
+  });
+
+  testCase('09_total_negative_rejected', () => {
+    const raw = JSON.stringify({ usage: { input_tokens: 120, output_tokens: 45, total_tokens: -1 } });
+    const r = runCapture('total_negative', raw);
+    assert(r.exitCode === 6, `exit code expected 6, got ${r.exitCode}`);
+    assert(r.record && r.record.evidence_status === 'USAGE_TOTAL_INVALID', 'expected USAGE_TOTAL_INVALID');
+    assert(r.record.usage_class === 'D_CLASS', 'negative total must not be A_CLASS');
+    assert(r.record.platform_total_tokens_raw === -1 && r.record.total_tokens === 'UNAVAILABLE', 'negative total diagnostics wrong');
+    assert(r.record.invalid_total_tokens_reason.includes('negative'), 'invalid reason should mention negative');
+    return 'exit=6 status=USAGE_TOTAL_INVALID raw=-1 consistency=INVALID';
+  });
+
+  testCase('10_total_decimal_rejected', () => {
+    const raw = JSON.stringify({ usage: { input_tokens: 120, output_tokens: 45, total_tokens: 165.5 } });
+    const r = runCapture('total_decimal', raw);
+    assert(r.exitCode === 6, `exit code expected 6, got ${r.exitCode}`);
+    assert(r.record && r.record.evidence_status === 'USAGE_TOTAL_INVALID', 'expected USAGE_TOTAL_INVALID');
+    assert(r.record.usage_class === 'D_CLASS', 'decimal total must not be A_CLASS');
+    assert(r.record.platform_total_tokens_raw === 165.5 && r.record.total_tokens === 'UNAVAILABLE', 'decimal total diagnostics wrong');
+    assert(r.record.invalid_total_tokens_reason.includes('non-integer'), 'invalid reason should mention non-integer');
+    return 'exit=6 status=USAGE_TOTAL_INVALID raw=165.5 consistency=INVALID';
+  });
+
+  testCase('11_total_null_rejected_not_omitted', () => {
+    const raw = JSON.stringify({ usage: { input_tokens: 120, output_tokens: 45, total_tokens: null } });
+    const r = runCapture('total_null', raw);
+    assert(r.exitCode === 6, `exit code expected 6, got ${r.exitCode}`);
+    assert(r.record && r.record.evidence_status === 'USAGE_TOTAL_INVALID', 'null total must be USAGE_TOTAL_INVALID, not omitted/normalized');
+    assert(r.record.usage_class === 'D_CLASS', 'null total must not be A_CLASS');
+    assert(r.record.total_tokens === 'UNAVAILABLE' && r.record.total_tokens_source === 'UNAVAILABLE', 'null total must not produce normalized total');
+    assert(r.record.platform_total_tokens_raw === null && r.record.invalid_total_tokens_reason.includes('null'), 'null total diagnostics wrong');
+    return 'exit=6 status=USAGE_TOTAL_INVALID raw=null not_normalized';
+  });
+
+  testCase('12_total_non_finite_rejected', () => {
+    const raw = '{"usage":{"input_tokens":120,"output_tokens":45,"total_tokens":1e400}}';
+    const r = runCapture('total_non_finite', raw);
+    assert(r.exitCode === 6, `exit code expected 6, got ${r.exitCode}`);
+    assert(r.record && r.record.evidence_status === 'USAGE_TOTAL_INVALID', 'expected USAGE_TOTAL_INVALID');
+    assert(r.record.usage_class === 'D_CLASS', 'non-finite total must not be A_CLASS');
+    assert(r.record.platform_total_tokens_raw === 'Infinity', 'non-finite total diagnostic wrong');
+    assert(r.record.invalid_total_tokens_reason.includes('Infinity'), 'invalid reason should mention Infinity');
+    return 'exit=6 status=USAGE_TOTAL_INVALID raw=Infinity consistency=INVALID';
+  });
 } finally {
   fs.rmSync(tmpRoot, { recursive: true, force: true });
 }
