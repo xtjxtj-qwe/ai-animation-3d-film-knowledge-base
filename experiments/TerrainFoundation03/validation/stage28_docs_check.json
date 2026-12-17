@@ -1,17 +1,17 @@
 {
-  "schema": "terrain-stage28-docs-check-v1",
+  "schema": "terrain-stage28-docs-check-v2",
   "stage": 28,
   "branch": "learning/terrain-foundation-03",
   "base_sha": "4de651edad276a6929c2a1520d9ae227efaaef53",
-  "checked_head": "4de651edad276a6929c2a1520d9ae227efaaef53",
+  "checked_head": "fa5fca84902efdbed90692dd9072974b8a128fb7",
   "status": "研究/课程设计完成（第一阶段），未编写核心代码，未正式归档，等待独立审核",
   "truthfulness": "R0_RESEARCH",
-  "checked_at": "2026-12-17T06:03:52.720Z",
+  "checked_at": "2026-12-17T06:43:58.922Z",
   "check_type": "DOCUMENT_AND_SCOPE_CONSISTENCY_ONLY_NOT_TECHNICAL_SIMULATION_TEST",
-  "note": "本检查仅验证文档/字段/索引/GAP/范围/保护一致性，不等同于核心代码、Blender/Three.js 技术测试或物理验证。",
+  "note": "本检查仅验证文档/字段/引用结构/索引/GAP/范围/保护一致性，不等同于核心代码、Blender/Three.js 技术测试或物理验证；论文/DOI/章节引用检查不验证公式科学正确性。",
   "totals": {
-    "checks": 16,
-    "passed": 16,
+    "checks": 18,
+    "passed": 18,
     "failed": 0
   },
   "ok": true,
@@ -21,7 +21,7 @@
       "desc": "Stage 28 必需研究/课程/索引/GAP/检查文件齐全",
       "pass": true,
       "status": "PASS",
-      "detail": "required=12 missing=none"
+      "detail": "required=13 missing=none"
     },
     {
       "id": "C-02",
@@ -56,7 +56,7 @@
       "desc": "算法研究覆盖 7 种必需算法 + 2 个补充，逐项含物理原理/数学模型/输入/输出/适用范围/成本/缺陷/动画能力/组合，并区分物理/经验/艺术近似",
       "pass": true,
       "status": "PASS",
-      "detail": "missingAlgo=none fieldCounts={\"物理原理\":9,\"数学模型\":9,\"输入参数\":9,\"输出结果\":9,\"适用范围\":10,\"计算成本\":9,\"主要缺陷\":9,\"动画表现能力\":9,\"与其他算法组合\":9} missingClass=none"
+      "detail": "missingAlgo=none fieldCounts={\"物理原理\":9,\"数学模型\":9,\"输入参数\":9,\"输出结果\":9,\"适用范围\":11,\"计算成本\":9,\"主要缺陷\":10,\"动画表现能力\":9,\"与其他算法组合\":9} missingClass=none"
     },
     {
       "id": "C-07",
@@ -127,6 +127,20 @@
       "pass": true,
       "status": "PASS",
       "detail": "dirNote=true"
+    },
+    {
+      "id": "C-17",
+      "desc": "STAGE28_REFERENCES.md 覆盖必需主题/条目字段（名称、作者、年份、DOI 或链接、支持公式、适用范围、算法章节）并与算法/课程/研究文档互链（仅引用结构，不验证科学正确性）",
+      "pass": true,
+      "status": "PASS",
+      "detail": "topicsMissing=none entries=18 problems=none linkOk=true"
+    },
+    {
+      "id": "C-18",
+      "desc": "完成 TASK-01/02/04 结构修正：水连续/泥沙质量分离、粒子容量无省略号、MPM 转换、Thermal Relaxation 术语区分、ERO-03 命名、非等距面积 52,598.3443698 m² 且无 52,589",
+      "pass": true,
+      "status": "PASS",
+      "detail": "wrongArea=false areaOk=true missingFormula=none ellipsis=false termOk=true currOk=true noOldTitle=true"
     }
   ]
 }
