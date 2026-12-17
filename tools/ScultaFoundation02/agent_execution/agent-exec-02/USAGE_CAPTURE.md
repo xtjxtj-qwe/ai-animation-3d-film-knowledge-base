@@ -4,7 +4,7 @@
 
 **USAGE_UNAVAILABLE（D 类）— 尚未取得任何真实平台 usage。**
 
-原因：官方 CLI 尚未在隔离 profile 中完成用户授权，未产生真实会话或 JSON 结果。`evidence/usage/usage_capture_status.json` 中所有 Token 字段均为 `UNAVAILABLE`，没有用估算值填充。
+当前仍未授权，仍没有真实 A 类 usage；尚未验证独立会话；尚未执行法兰建模。官方 CLI 尚未在隔离 profile 中完成用户授权，未产生真实会话或 JSON 结果。`evidence/usage/usage_capture_status.json` 中所有 Token 字段均为 `UNAVAILABLE`，没有用估算值填充。合成测试数据只用于验证解析器逻辑，不生成真实 usage 记录，也不计入 Token 实验样本。
 
 ## A / B / C / D 分类规则
 
@@ -26,7 +26,11 @@
 | `model` | 实际模型名称/版本；无则 `UNAVAILABLE` |
 | `input_tokens` | 平台真实输入 Token；A 类数字或 `UNAVAILABLE` |
 | `output_tokens` | 平台真实输出 Token；A 类数字或 `UNAVAILABLE` |
-| `total_tokens` | 平台真实总 Token；核对 `total = input + output` |
+| `total_tokens` | 平台真实总 Token；仅当总量一致或可按公式归一化时输出数字，否则 `UNAVAILABLE` |
+| `total_tokens_source` | `platform_field` 或 `normalized_sum_of_platform_input_output`；无则 `UNAVAILABLE` |
+| `total_tokens_is_platform_raw` / `total_tokens_is_normalized_computed` | 明确区分平台原始 total 字段与按公式计算的归一化 total |
+| `total_tokens_consistency` | `MATCH` / `MISMATCH` / `COMPUTED_FROM_INPUT_OUTPUT` / `UNAVAILABLE` |
+| `platform_input_tokens` / `platform_output_tokens` / `platform_total_tokens` / `computed_total_tokens` | 保留观察到的平台原始字段与计算值，便于诊断；不替代正式字段 |
 | `usage_source` | 官方来源定位（如 `official_runner_json_usage` + 原始文件路径与 SHA256） |
 | `tool_calls` | 平台字段或工具调用记录计数；无法确定则 `UNAVAILABLE` |
 | `retries` | 实际重试/修复次数；无法确定则 `UNAVAILABLE` |
@@ -50,21 +54,45 @@
 node scripts/capture_usage.mjs <raw_result.json> <run_id> <out_record.json>
 ```
 
-行为：
+行为与退出码：
 1. 读取原始 JSON，计算 SHA256；
 2. 从顶层或 `result` 中提取平台 `usage`（支持 `input_tokens`/`output_tokens`/`total_tokens` 以及 `prompt_tokens`/`completion_tokens` 映射）；
-3. 若缺少平台输入/输出 Token 字段，写入 `evidence_status: USAGE_UNAVAILABLE` 并以退出码 3 结束，不填补估算值；
-4. 保留其余 usage 字段到 `extra_usage_fields`；
-5. 若平台未给 `total_tokens` 但给出了 input/output，则按公式计算并记录规则；若平台给出 total 则校验其与分项一致；
-6. 统计 JSON 中的 `tool_use` / `function_call` 块作为辅助工具调用计数（若平台提供明确字段则优先平台字段）。
+3. **总量一致性（FIX-01）**：若平台同时提供 `input_tokens`、`output_tokens`、`total_tokens`，必须检查 `total_tokens === input_tokens + output_tokens`；
+   - 一致：`evidence_status: CAPTURED_A_CLASS`，`total_tokens_source: platform_field`，退出码 0；
+   - 不一致：`evidence_status: USAGE_TOTAL_MISMATCH`，`usage_class: D_CLASS`，标准 `total_tokens` 字段为 `UNAVAILABLE`，保留原始观察值到 `platform_*` / `computed_total_tokens` 并返回退出码 5，**不得标记为 A 类**；
+4. 若平台未提供 `total_tokens` 但 input/output 均为真实数字：按两者之和计算 `total_tokens`，设置 `total_tokens_source: normalized_sum_of_platform_input_output`、`total_tokens_is_platform_raw: false`、`total_tokens_is_normalized_computed: true`、`total_tokens_consistency: COMPUTED_FROM_INPUT_OUTPUT`，明确这是归一化计算值而非平台原始字段；退出码 0；
+5. 若缺少 `input_tokens` 或 `output_tokens`（或 usage 完全缺失）：`evidence_status: USAGE_UNAVAILABLE`，标准 Token 字段均为 `UNAVAILABLE`，不得用估算填补，退出码 3；
+6. 非法 JSON 或无法读取输入：退出码 4，不写出 usage 记录；
+7. 保留原始 JSON SHA256 与 `extra_usage_fields`（cache、reasoning、credits 等独立字段，原样保留，不合并、不重复计费）；
+8. 统计 JSON 中的 `tool_use` / `function_call` 块作为辅助工具调用计数（若平台提供明确字段则优先平台字段）。
 
-脚本目前仅完成语法检查（`node --check`），尚未对真实授权结果运行，因此不能宣称采集验证通过。
+采集脚本已通过合成解析器测试（7/7 PASS，见下节与 `logs/capture_usage_tests.log`），但尚未对真实授权结果运行，因此真实 A 类 usage 采集仍为 **未验证**。
+
+## 采集脚本合成测试（FIX-02）
+
+测试脚本：`scripts/test_capture_usage.mjs`
+测试日志：`logs/capture_usage_tests.log`
+
+全部测试数据只写入操作系统临时目录并在测试后删除，不写入 `evidence/usage/`，不计入真实 Token 实验样本；测试只验证解析器逻辑。
+
+| 用例 | 验证点 | 实际结果 |
+| --- | --- | --- |
+| `01_consistent_input_output_total` | input/output/total 完全一致，保留额外字段与 SHA256 | PASS：exit 0，`CAPTURED_A_CLASS`，total=165，`platform_field`，`MATCH` |
+| `02_platform_total_mismatch` | 平台 total 与 input+output 不一致 | PASS：exit 5，`USAGE_TOTAL_MISMATCH`，`D_CLASS`，`MISMATCH`，total=UNAVAILABLE |
+| `03_missing_input_tokens` | 缺少 input | PASS：exit 3，`USAGE_UNAVAILABLE`，`input_tokens=UNAVAILABLE` |
+| `04_missing_output_tokens` | 缺少 output | PASS：exit 3，`USAGE_UNAVAILABLE`，`output_tokens=UNAVAILABLE` |
+| `05_platform_omits_total_computes_normalized` | 平台无 total，按公式归一化 | PASS：exit 0，`CAPTURED_A_CLASS`，total=165，`normalized_sum_of_platform_input_output`，`platform_raw=false` |
+| `06_invalid_json` | 非法 JSON | PASS：exit 4，不生成输出文件，stderr 包含 `Invalid JSON` |
+| `07_usage_missing` | usage 完全缺失 | PASS：exit 3，`USAGE_UNAVAILABLE`，所有 Token 字段 `UNAVAILABLE` |
+
+汇总：`total=7 passed=7 failed=0`。
 
 ## 当前阻塞证据
 
 - `evidence/auth/auth_status.json`
 - `logs/auth_probe.log`
-- `evidence/usage/usage_capture_status.json`
+- `evidence/usage/usage_capture_status.json`（仍为 `USAGE_UNAVAILABLE`，无 A 类记录）
+- `logs/capture_usage_tests.log`（仅合成解析器测试结果，不是真实 usage）
 
 ## 后续验证（授权后）
 

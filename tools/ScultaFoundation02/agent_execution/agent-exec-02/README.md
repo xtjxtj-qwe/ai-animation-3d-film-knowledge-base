@@ -30,8 +30,9 @@
 - `evidence/usage/`：usage 阻塞状态
 - `evidence/sessions/`：会话隔离阻塞状态
 - `evidence/pilot/`：法兰干跑阻塞状态（无伪造模型）
-- `logs/`：`auth_probe.log`、`pilot_agent.log`、`validation.log`
-- `scripts/`：`run_auth_probe.ps1`、`capture_usage.mjs`、`validate_agent_exec_02.mjs`
+- `logs/`：`auth_probe.log`、`pilot_agent.log`、`capture_usage_tests.log`、`validation.log`
+- `scripts/`：`run_auth_probe.ps1`、`capture_usage.mjs`、`test_capture_usage.mjs`、`validate_agent_exec_02.mjs`
+- FIX-01～03：`capture_usage.mjs` 已增加总量一致性检查与归一化来源标记；合成解析器测试 7/7 PASS；验证脚本自动检查 GAP-040～043 必需字段与 GAP-001～039 未改动。**仍未授权、仍无真实 A 类 usage、尚未验证独立会话、尚未执行法兰建模。**
 - `.local/`：预留的隔离运行器与登录 profile，已被 `.gitignore` 忽略，禁止提交任何凭据
 
 ## 下一步

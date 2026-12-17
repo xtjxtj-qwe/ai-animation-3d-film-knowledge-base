@@ -1,0 +1,8 @@
+PASS | 01_consistent_input_output_total | exit=0 status=CAPTURED_A_CLASS total=165 source=platform_field consistency=MATCH
+PASS | 02_platform_total_mismatch | exit=5 status=USAGE_TOTAL_MISMATCH consistency=MISMATCH platform_total=166 computed=165
+PASS | 03_missing_input_tokens | exit=3 status=USAGE_UNAVAILABLE input_tokens=UNAVAILABLE
+PASS | 04_missing_output_tokens | exit=3 status=USAGE_UNAVAILABLE output_tokens=UNAVAILABLE
+PASS | 05_platform_omits_total_computes_normalized | exit=0 status=CAPTURED_A_CLASS total=165 source=normalized_sum_of_platform_input_output platform_raw=false
+PASS | 06_invalid_json | exit=4 output_file=absent stderr_contains=Invalid JSON
+PASS | 07_usage_missing | exit=3 status=USAGE_UNAVAILABLE all_token_fields=UNAVAILABLE
+SUMMARY total=7 passed=7 failed=0 note="synthetic parser tests only; not real usage records"

@@ -23,7 +23,9 @@ PASS | required file exists: GAP.md
 PASS | required file exists: logs/auth_probe.log
 PASS | required file exists: logs/pilot_agent.log
 PASS | required file exists: logs/validation.log
+PASS | required file exists: logs/capture_usage_tests.log
 PASS | required file exists: scripts/capture_usage.mjs
+PASS | required file exists: scripts/test_capture_usage.mjs
 PASS | required file exists: scripts/validate_agent_exec_02.mjs
 PASS | auth status is honestly blocked | INVESTIGATION_ONLY_BLOCKED_BY_AUTH
 PASS | auth probe observed authentication required
@@ -35,10 +37,18 @@ PASS | pilot honestly not executed
 PASS | no fabricated model artifact in evidence/pilot | pilot_status.json
 PASS | auth log contains real auth-required evidence
 PASS | pilot log records NOT_EXECUTED, not a fake run
-PASS | GAP present: SCULTA-GAP-040
-PASS | GAP present: SCULTA-GAP-041
-PASS | GAP present: SCULTA-GAP-042
-PASS | GAP 040 includes required fields
+PASS | GAP present: SCULTA-GAP-040 | section found
+PASS | GAP required fields present: SCULTA-GAP-040 | 问题描述, 影响范围, 证据, 当前状态, 解决条件, 后续建议
+PASS | GAP present: SCULTA-GAP-041 | section found
+PASS | GAP required fields present: SCULTA-GAP-041 | 问题描述, 影响范围, 证据, 当前状态, 解决条件, 后续建议
+PASS | GAP present: SCULTA-GAP-042 | section found
+PASS | GAP required fields present: SCULTA-GAP-042 | 问题描述, 影响范围, 证据, 当前状态, 解决条件, 后续建议
+PASS | GAP present: SCULTA-GAP-043 | section found
+PASS | GAP required fields present: SCULTA-GAP-043 | 问题描述, 影响范围, 证据, 当前状态, 解决条件, 后续建议
+PASS | no GAP-001..039 section added or modified in task GAP.md
+PASS | historical AGENT-EXEC-01 GAP file unchanged from baseline
+PASS | capture_usage synthetic parser tests pass (7 cases) | SUMMARY total=7 passed=7 failed=0 note="synthetic parser tests only; not real usage records"
+PASS | no real or synthetic A-class usage record exists in evidence/usage
 PASS | no credential files committed under task directory
 PASS | validation report does not claim end-to-end pass
-SUMMARY {"validated_at":"2026-12-17T18:23:57.132Z","scope":"blocked-state investigation package and repository protection","total_checks":43,"passed":43,"failed":0,"overall":"BLOCKED_STATE_PACKAGE_VALID","note":"This result does not mean authorization, usage capture, session isolation, or the flange pilot passed."}
+SUMMARY {"validated_at":"2026-12-17T18:32:32.536Z","scope":"FIX-01/FIX-03 blocked-state package, GAP auto-validation, capture parser tests, and repository protection","total_checks":53,"passed":53,"failed":0,"overall":"BLOCKED_STATE_PACKAGE_VALID","note":"This result does not mean authorization, usage capture, session isolation, or the flange pilot passed."}

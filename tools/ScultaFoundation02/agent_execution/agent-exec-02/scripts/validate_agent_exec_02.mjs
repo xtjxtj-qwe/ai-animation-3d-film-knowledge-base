@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import crypto from 'node:crypto';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -71,8 +71,8 @@ check('no staged changes outside agent-exec-02', stagedOutside.length === 0, sta
 const requiredDocs = [
   'README.md', 'RUNNER_OPTIONS.md', 'AUTH_SETUP.md', 'USAGE_CAPTURE.md',
   'SESSION_ISOLATION.md', 'PILOT_FLANGE.md', 'VALIDATION_REPORT.md', 'GAP.md',
-  'logs/auth_probe.log', 'logs/pilot_agent.log', 'logs/validation.log',
-  'scripts/capture_usage.mjs', 'scripts/validate_agent_exec_02.mjs'
+  'logs/auth_probe.log', 'logs/pilot_agent.log', 'logs/validation.log', 'logs/capture_usage_tests.log',
+  'scripts/capture_usage.mjs', 'scripts/test_capture_usage.mjs', 'scripts/validate_agent_exec_02.mjs'
 ];
 for (const rel of requiredDocs) check(`required file exists: ${rel}`, exists(rel));
 
@@ -100,10 +100,45 @@ const pilotLog = fs.readFileSync(path.join(taskRoot, 'logs/pilot_agent.log'), 'u
 check('pilot log records NOT_EXECUTED, not a fake run', pilotLog.includes('NOT_EXECUTED'));
 
 const gapText = fs.readFileSync(path.join(taskRoot, 'GAP.md'), 'utf8');
-for (const gapId of ['SCULTA-GAP-040', 'SCULTA-GAP-041', 'SCULTA-GAP-042']) {
-  check(`GAP present: ${gapId}`, gapText.includes(gapId));
+const gapIds = ['SCULTA-GAP-040', 'SCULTA-GAP-041', 'SCULTA-GAP-042', 'SCULTA-GAP-043'];
+const requiredGapFields = ['问题描述', '影响范围', '证据', '当前状态', '解决条件', '后续建议'];
+function extractGapSection(text, gapId) {
+  const lines = text.split(/\r?\n/);
+  const headingPattern = new RegExp(`^##\\s+${gapId}(?:\\b|[：:])`);
+  const start = lines.findIndex((line) => headingPattern.test(line));
+  if (start === -1) return null;
+  let end = lines.length;
+  for (let i = start + 1; i < lines.length; i += 1) {
+    if (/^##\s+/.test(lines[i])) { end = i; break; }
+  }
+  return lines.slice(start, end).join('\n');
 }
-check('GAP 040 includes required fields', ['问题描述', '影响范围', '证据', '当前状态', '解决条件', '后续建议'].every((field) => gapText.includes(field)));
+for (const gapId of gapIds) {
+  const section = extractGapSection(gapText, gapId);
+  check(`GAP present: ${gapId}`, Boolean(section), section ? 'section found' : 'missing heading');
+  const missingFields = section ? requiredGapFields.filter((field) => !section.includes(field)) : requiredGapFields;
+  check(`GAP required fields present: ${gapId}`, Boolean(section) && missingFields.length === 0, missingFields.length === 0 ? requiredGapFields.join(', ') : `missing: ${missingFields.join(', ')}`);
+}
+const legacyGapHeadings = [...gapText.matchAll(/^##\s+(SCULTA-GAP-(\d{3}))/gm)]
+  .map((match) => Number(match[2]))
+  .filter((num) => num >= 1 && num <= 39);
+check('no GAP-001..039 section added or modified in task GAP.md', legacyGapHeadings.length === 0, legacyGapHeadings.join(', '));
+const historicalGapDiff = git(['diff', '--name-only', baseline, '--', 'tools/ScultaFoundation02/agent_execution/GAP.md']);
+check('historical AGENT-EXEC-01 GAP file unchanged from baseline', historicalGapDiff === '', historicalGapDiff.replaceAll('\n', ', '));
+
+const captureTests = spawnSync(process.execPath, [path.join(taskRoot, 'scripts/test_capture_usage.mjs')], { encoding: 'utf8' });
+const captureSummary = (captureTests.stdout || '').trim().split(/\r?\n/).filter(Boolean).pop() || '';
+check('capture_usage synthetic parser tests pass (7 cases)', captureTests.status === 0 && /SUMMARY total=7 passed=7 failed=0/.test(captureSummary), captureSummary || (captureTests.stderr || '').trim());
+
+const usageDirFiles = fs.readdirSync(path.join(taskRoot, 'evidence/usage'));
+const formalAUsageFiles = usageDirFiles.filter((file) => {
+  if (!file.endsWith('.json') || file === 'usage_capture_status.json') return false;
+  try {
+    const content = JSON.parse(fs.readFileSync(path.join(taskRoot, 'evidence/usage', file), 'utf8'));
+    return content.evidence_status === 'CAPTURED_A_CLASS';
+  } catch { return true; }
+});
+check('no real or synthetic A-class usage record exists in evidence/usage', formalAUsageFiles.length === 0, formalAUsageFiles.join(', '));
 
 // Sensitive credential filename check in task tree (excluding ignored .local).
 function walk(dir, acc = []) {
@@ -125,7 +160,7 @@ check('validation report does not claim end-to-end pass', /NOT PASSED|BLOCKED/i.
 const failed = results.filter((r) => !r.passed);
 const summary = {
   validated_at: new Date().toISOString(),
-  scope: 'blocked-state investigation package and repository protection',
+  scope: 'FIX-01/FIX-03 blocked-state package, GAP auto-validation, capture parser tests, and repository protection',
   total_checks: results.length,
   passed: results.length - failed.length,
   failed: failed.length,
