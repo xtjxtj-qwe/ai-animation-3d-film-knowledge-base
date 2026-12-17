@@ -17,6 +17,18 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-06-ARCHIVE-01 · Stage 31 ERO-03 正式归档）
+
+- 变更类型：状态升级（**技术验收通过，正式归档**）；归档前历史状态：开发完成 / 最终审核修正已完成 / 等待再次独立审核（未归档）。
+- 涉及条目：Stage 31 / ERO-03（坡面重力再分配与休止角松弛）；分支 `learning/terrain-foundation-06`，实验目录 `experiments/TerrainFoundation06/`。
+- 知识来源：Stage 28 `STAGE28_ALGORITHMS.md` §2/§6；Stage 29 `STAGE29_DATA_CONTRACT.md`（只读复用）；Stage 30 归档研究；本阶段验收日志与证据索引。
+- 变更内容：仅同步阶段状态、README/阶段报告/算法文档头/GAP 记录/证据索引、全局索引 §51、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` V3.3 与 TERR 注记；不改算法、数值参数、数据契约、测试、历史日志、GAP 或其他阶段状态。
+- 验证方式：最终验收 HEAD `65f7b7cabfef39196e46a517c771879da3529188`；`logs/stage31_tests.log` **86/86 PASS、0 FAIL**；`logs/stage31_render.log` Three.js r160 几何投影 **8/8 CHECK PASS**；同源 hash `412465db…` 一致。自动化检查仅证明结构/账本/几何投影一致性，不代表物理验证。
+- 适用技术版本：Node v22.23.4；Three.js r160（仓库内既有库，未安装新包）；Blender 未安装、WebGL 光栅渲染未完成。
+- 真实性与 GAP：P1/P2 逐项分级不变；完整滑坡物理验证、真实参数标定、多过程物理耦合、Landlab/Badlands/TRIGRS 完整实际对照均未完成；GAP-194/197/198/199/200/214 与 GAP-208～214 及历史 GAP 全部保持 OPEN，未关闭/合并/重编号。
+- 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage26～30；Stage30 归档状态与验证证据未改；未创建 Stage32；TERR 统计口径仍 `13 / 7 / 0 / 6`，ERO-03 不计为已完成课程。
+- 实际项目验证：否（数值技术实验归档；归档不等于物理或工程验证）。
+
 ## 2026-12-17（TERRAIN-FOUNDATION-05-ARCHIVE-01 · Stage 30 ERO-02 正式归档）
 
 - 变更类型：状态升级（**已通过审核，正式归档**）；归档前历史状态：研究完成，等待独立审核（未正式归档）；真实性 **R0_RESEARCH** 不变。

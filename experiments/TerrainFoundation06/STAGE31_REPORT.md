@@ -1,7 +1,8 @@
 # STAGE 31 阶段报告：ERO-03 坡面重力再分配与休止角松弛
 
-> 阶段状态：**开发完成 / 最终审核修正已完成 / 等待再次独立审核（未归档）**；分支 `learning/terrain-foundation-06`；基线 Stage30 归档 HEAD `e8a46fa46f863d105dab94d8ee3ae86402794953`。
-> 真实性：P1/P2 逐项分级；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。阶段性质：数值技术实验。
+> 技术验收：**通过（2026-12-17）**；最终验收 HEAD `65f7b7cabfef39196e46a517c771879da3529188`。
+> 阶段状态：**已通过技术验收，正式归档（归档日期 2026-12-17；归档前历史状态：开发完成 / 最终审核修正已完成 / 等待再次独立审核（未归档））**；分支 `learning/terrain-foundation-06`；基线 Stage30 归档 HEAD `e8a46fa46f863d105dab94d8ee3ae86402794953`。
+> 真实性与物理验证状态：P1/P2 逐项分级；**物理模型验证未完成、真实参数未标定、多过程物理耦合未完成**，正式归档不构成物理或工程验证。阶段性质：数值技术实验。
 > 审核修正：TASK-REVIEW-FIX-01～06 已完成；FIX-01～05 基线 HEAD `d43ebdd2…`，FIX-06 基线 HEAD `8032e97…`；修正前后对比见 `evidence/REVIEW_FIX_DIFF.md`，round2 冻结副本见 `evidence/pre_fix_baseline/round2/`。
 
 ## 1. 完成情况
@@ -73,4 +74,9 @@
 5. GAP-200：自动验收嵌入真实性治理与外部审阅。
 6. GAP-214：多过程耦合稳定性与边界通量入账。
 
-完成后停止，等待独立审核；**不自行归档，不启动 Stage32**。
+## 7. 正式归档记录（2026-12-17）
+
+- **技术验收通过**：最终验收 HEAD `65f7b7cabfef39196e46a517c771879da3529188`。证据：`logs/stage31_tests.log`（86/86 PASS、0 FAIL）、`validation/stage31_test_summary.json`、`logs/stage31_render.log`（Three.js r160，8/8 CHECK PASS）、`renders/stage31_terrain_3d.html`、`data/stage31_visualization_payload.json`（同源 hash `412465db…`）。
+- **正式归档完成**：归档日期 2026-12-17；归档前历史状态为「开发完成 / 最终审核修正已完成 / 等待再次独立审核（未归档）」。本次归档只同步阶段状态、全局索引、路线图与证据引用；不修改已验收算法、参数、数据契约、测试、历史日志与 GAP，不改变 TERR 统计口径。
+- **物理模型验证状态**：未完成。已实现的是坡面扩散与休止角松弛（P1/P2 运动学/经验近似）、滑移—堆积运动学质量转移、无限斜坡安全系数判据；未完成完整滑坡物理验证、真实参数标定、多过程物理耦合、Landlab/Badlands/TRIGRS 完整实际运行对照。归档不等于物理或工程验证。
+- GAP-194/197/198/199/200/214 与 GAP-208～214 全部保持 OPEN；`main` 与 Stage26～30 未改；Stage32 未启动。归档完成后立即停止，等待用户审核。

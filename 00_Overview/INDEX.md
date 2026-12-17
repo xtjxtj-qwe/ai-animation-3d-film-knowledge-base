@@ -2800,7 +2800,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ### 48.3 课程体系、GAP 与边界
 
-- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30（ERO-02）已于 2026-12-17 通过审核并正式归档（见 §50），Stage 31 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
+- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30（ERO-02）已于 2026-12-17 通过审核并正式归档（见 §50），Stage 31（ERO-03）已于 2026-12-17 通过技术验收并正式归档（见 §51），Stage 32 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
 - **新增 GAP-191～200 全部 OPEN**（侵蚀核心求解器/数据契约与质量账本、非等距 dx/dy 算法、水力基准、重力失稳、风蚀、冰川/海岸、三维表达、参数台账、工具许可/环境、真实性自动治理）；**GAP-182～190 及历史 GAP 均保持 OPEN**，不关闭/不合并/不重编号。
 - 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、未修改/覆盖 Stage 23～27 归档成果、未新建仓库、未写核心代码/侵蚀引擎/Demo、未把植被/道路/隧道/建筑/桥梁工程耦合混入；与 Stage 26/27 关联为只读初始条件与数据契约，与机械/桥梁通用模块仅保留未来接口关联，不迁移其工程/运动学等级。
 
@@ -2853,7 +2853,7 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 ### 50.2 GAP、保护与边界
 
 - 新增 **GAP-208～214 全部 OPEN**（产流/契约字段、侵蚀/输沙求解器与参数、河岸侧蚀/曲流、工具运行与许可、三维动画契约、泥沙供应/参数场、非等距多过程耦合）；**GAP-182～207 及历史 GAP 全部保持 OPEN**。
-- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；未启动 Stage 31；Stage 30 已通过审核并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）。
+- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；Stage 30 已通过审核并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 31 已通过技术验收并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；未启动 Stage 32。
 - 边界：严禁声称已实现真实水力侵蚀/河流地貌演化/泥沙输运/通过物理验证；高度变化≠泥沙输运量（需 Stage 29 `massLedger` 的 \((1-\lambda)\) 换算）；不能通过修改高度贴图声称完成真实水力侵蚀。
 - 证据入口：`experiments/TerrainFoundation05/README.md`、`STAGE30_REPORT.md`、`STAGE30_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`validation/stage30_docs_check.json`。
 
@@ -2862,3 +2862,22 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - 审核通过日期 2026-12-17；正式归档日期 2026-12-17；审核依据：TASK-11 内容提交 `5807ba899c084c6d168b63b5a3b842c94134cef2` 与最新验证证据提交 `e0f770ec4bb97ad5a12d18a1136ce63fdcef9d7e`（归档前复核远程 HEAD）。
 - 文档一致性检查 `validation/stage30_docs_check.json`：20/20 PASS（D-01～D-20），仅文档/结构/关键表述检查，**不代表物理验证**，不替代人工科学审核。
 - 真实性等级保持 **R0_RESEARCH**；阶段性质为研究与知识整理，不代表物理验证或算法验证。归档不新增科学内容、不改公式与数值例子、不关闭 GAP-208～214、不改其他阶段状态与统计口径。
+
+## 51. 第三十一阶段 · 坡面重力再分配与休止角松弛（Stage 31 / ERO-03）
+
+> 分支 `learning/terrain-foundation-06`；从 Stage30 归档 HEAD `e8a46fa46f863d105dab94d8ee3ae86402794953` 创建；实验目录 `experiments/TerrainFoundation06/`。**技术验收通过（2026-12-17）**，最终验收 HEAD `65f7b7cabfef39196e46a517c771879da3529188`。阶段状态：**已通过技术验收，正式归档（归档日期 2026-12-17；归档前历史状态：开发完成 / 最终审核修正已完成 / 等待再次独立审核（未归档））**。真实性逐项 **P1/P2**（运动学/经验与极限平衡判据）；**物理模型验证、真实参数标定、多过程物理耦合均未完成**，归档不构成物理或工程验证。
+
+### 51.1 交付与验收证据
+
+- 交付：非等距网格上的休止角松弛（面积加权、多邻居来源上限、开放/封闭边界、NoData、floor、同步/顺序）、线性/非线性坡面扩散对照、无限斜坡安全系数 FS、受控滑移—堆积运动学质量转移、同源可视化 payload；只读复用 Stage29 `terrain-erosion-grid-v1`，未修改 Stage29。
+- 自动化证据：`node tests/run_all.mjs` → `logs/stage31_tests.log`、`validation/stage31_test_summary.json`（**86/86 PASS，0 FAIL**）；几何独立验证 `RF6-GEO-01～06` 直接断言面长预期/实际，不依赖账本闭合；逐源账本 `sourceDetails[]` 可分别核对。
+- 三维证据：Three.js r160 几何投影 `renders/stage31_terrain_3d.html`；`logs/stage31_render.log` 8/8 CHECK PASS；HTML/payload/日志同源 hash `412465db…` 一致。该页不是 WebGL/Blender 光栅渲染。
+- 修正链：TASK-REVIEW-FIX-01～06 已完成；修正前后对比 `evidence/REVIEW_FIX_DIFF.md`，冻结副本 `evidence/pre_fix_baseline/` 与 `evidence/pre_fix_baseline/round2/`。
+
+### 51.2 边界、GAP 与保护
+
+- 能力边界：已实现坡面扩散、休止角松弛、滑移—堆积运动学质量转移、无限斜坡 FS 判据；**未完成**完整滑坡物理验证、真实参数标定、多过程物理耦合、Landlab/Badlands/TRIGRS 完整实际对照。FS<1 只是稳定性判据，不生成滑速/滑距/堆积范围。
+- GAP：GAP-194/197/198/199/200/214 与 GAP-208～214 全部保持 **OPEN**；GAP-182～207 及历史 GAP 未改，未关闭、未合并、未重编号。
+- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage26～30、Stage30 归档状态与验证证据未改；未修改已验收算法、参数、数据契约、测试与历史日志；未创建 Stage32。
+- TERR 统计口径不变：Stage31 归档**不改变** `13 / 7 / 0 / 6`，ERO-03 不计为已完成课程。
+- 证据入口：`experiments/TerrainFoundation06/README.md`、`STAGE31_REPORT.md`、`STAGE31_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`logs/stage31_tests.log`、`logs/stage31_render.log`。归档完成后停止，等待用户审核。

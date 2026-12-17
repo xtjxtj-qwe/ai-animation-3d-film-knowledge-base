@@ -1,6 +1,7 @@
 # STAGE 31 算法与数值方法（ERO-03）
 
-> 状态：开发完成 / 等待独立审核；**未归档**。真实性：逐项分级，整体不得宣称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。
+> 状态：**已通过技术验收并正式归档（2026-12-17；归档前历史状态：开发完成 / 等待独立审核、未归档）**。最终验收 HEAD `65f7b7cabfef39196e46a517c771879da3529188`。
+> 真实性：逐项 P1/P2 分级；物理模型验证、真实参数标定、多过程物理耦合均未完成。归档不改变技术结论。
 > 依据：Stage 28 `STAGE28_ALGORITHMS.md` §2、§6；Stage 29 `STAGE29_DATA_CONTRACT.md`（只读复用）。
 
 ## 0. 术语与真实性边界
@@ -75,7 +76,7 @@
 2. **控制面几何独立验证**：`RF6-GEO-01～06`，直接断言共享面长/外露面长的预期值（输入/预期/实际/单位/容差），**不依赖质量账本闭合**。
 3. **Three.js 几何投影**：`scripts/render_stage31_svg.mjs` 复用 Three.js r160 `Vector3.project()` 生成 `renders/stage31_terrain_3d.html`，8/8 数据一致性检查 —— 是可查看的几何投影视图，**不是 WebGL/GPU 光栅渲染**。
 4. **WebGL / Blender 光栅渲染**：未完成（本机无 Blender、无 headless WebGL/浏览器 CLI），如实标注为未完成，不伪造。
-5. **物理验证**：未做；不宣称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。
+5. **物理验证**：未完成；正式归档只表示技术验收与证据固化，不构成物理或工程验证。
 
 ## 7. 复现
 
