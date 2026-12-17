@@ -1,5 +1,6 @@
-TASK-SCULTA-02 validation checks @ 2026-12-17T17:07:26.370Z
-branch=tools/sculta-foundation-02 head_at_run=86ccc0eda5bc83614f4aea25dbc90de00070e198 main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+TASK-SCULTA-02 / TASK-SCULTA-02-FIX-01 validation checks @ 2026-12-17T17:55:08.729Z
+script=tools/ScultaFoundation02/scripts/run_validation_checks.mjs version=sculta02-validation-checks-v2-fix01 sha256=d71711e3f28711eadbb4752761f220d37643f9096a15e6aa1eca8c88bf90efab
+branch=tools/sculta-foundation-02 head_at_run=8d196c4e0a8e87ba99096e40ff692ac89e51d1f8 content_freeze_commit=86ccc0eda5bc83614f4aea25dbc90de00070e198 base=6f0cfdf88e8432bd561bb62571f0415e736bce58 main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f remote_tracking_head=8d196c4e0a8e87ba99096e40ff692ac89e51d1f8
 [PASS] DOCS_REQUIRED_EXIST_NONEMPTY: 14 docs present
 [PASS] DIRS_REQUIRED_EXIST: 13 dirs present
 [PASS] DOCS_REQUIRED_HEADINGS: all expected headings/keywords present
@@ -8,8 +9,8 @@ branch=tools/sculta-foundation-02 head_at_run=86ccc0eda5bc83614f4aea25dbc90de000
 [PASS] MANIFEST_36_BLOCKED_AND_MATRIX: 36 unique runs (2 engines x 2 modes x 3 objects x 3 repeats), all BLOCKED; 18 reference runs not counted
 [PASS] FROZEN_HASHES_MATCH_ACTUAL: all frozen SHA256 values match actual files
 [PASS] TOKEN_BOUNDARY_NO_FABRICATION: 36 BLOCKED runs, all token fields UNAVAILABLE, all savings UNAVAILABLE; no numeric fabrication
-[PASS] QUALITY_SUMMARY_CONSISTENT: 6/6 models passed, 116/116 checks, Blender 6/6, three parse 6/6, reference_only=true, webgl=false
-[PASS] DOWNSTREAM_ALL_OK_AND_FLAGS: three 6/6 parsed (webgl false); blender 6/6 ok
+[PASS] QUALITY_SUMMARY_CONSISTENT: 6/6 models passed, 116/116 checks, quality==geometry_results, all topology zero/non-zero-volume, Blender 6/6, three parse 6/6, reference_only=true, webgl=false
+[PASS] DOWNSTREAM_ALL_OK_AND_FLAGS: three 6/6 parsed (webgl false, file_bytes match GLBs, summary consistent); blender 6/6 ok (objects/check counts match geometry_results)
 [PASS] REFERENCE_RUNS_18_OUTPUTS_VERIFIED: 18 runs exit 0; 45 output files exist with matching bytes+SHA256
 [PASS] MODELS_6_OBJECTS_PRESENT_NONEMPTY: 6 model sets (sculta .sculta/.glb/.step/.stl; blender .py/.glb/.stl) present and non-empty
 [PASS] GAP_NEW_023_TO_035_PRESENT: SCULTA-GAP-023..035 sections present with all six required fields
@@ -19,3 +20,7 @@ branch=tools/sculta-foundation-02 head_at_run=86ccc0eda5bc83614f4aea25dbc90de000
 [PASS] GIT_NO_TRACKED_CHANGES_OUTSIDE_PHASE2: no tracked changes outside tools/ScultaFoundation02 (untracked pre-existing user files ignored)
 [PASS] PHASE1_READ_ONLY_FILES_NOT_MODIFIED: phase1 skill exists; no fabricated agent run directory
 SUMMARY: 18/18 passed, 0 failed -> PASS
+AGENT_36: planned=36 completed=0 failed=0 blocked=36 status=BLOCKED token_usage=UNAVAILABLE savings=UNAVAILABLE
+REFERENCE_18: total=18 sculta=9 blender=9 all_exit_zero=true output_files_verified=45 counted_in_36=false
+QUALITY_6: models=6/6 checks=116/116 blender_import=6/6 three_parse=6/6 webgl_render_tested=false
+GAPS_OPEN(13): SCULTA-GAP-023, SCULTA-GAP-024, SCULTA-GAP-025, SCULTA-GAP-026, SCULTA-GAP-027, SCULTA-GAP-028, SCULTA-GAP-029, SCULTA-GAP-030, SCULTA-GAP-031, SCULTA-GAP-032, SCULTA-GAP-033, SCULTA-GAP-034, SCULTA-GAP-035

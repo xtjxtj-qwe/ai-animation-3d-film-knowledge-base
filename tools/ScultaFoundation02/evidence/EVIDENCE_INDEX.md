@@ -14,7 +14,7 @@
 | `validation/downstream_summary.json` | Blender 重导入 + three.js GLTFLoader.parse 汇总 | 对象数/名称/尺寸/材质/节点位置 | `scripts/downstream_validation/summarize_downstream.mjs` |
 | `validation/token_analysis_summary.json` | Token 统计分析结果 | `status=INSUFFICIENT_DATA_ALL_UNAVAILABLE`；`runs_with_numeric_token_usage=0` | `scripts/token_analysis/analyze_tokens.mjs` |
 | `validation/reference_timing_stats.json` | 18 次引擎级参考运行墙钟统计（非 Agent/非 Token） | Sculta mean 522～676 ms；Blender mean 3038～3964 ms | `scripts/token_analysis/analyze_tokens.mjs` |
-| `validation/validation_report.json` | 自动化校验汇总（文档/路径/保护/冻结哈希/JSON 一致性） | 由 `scripts/run_validation_checks.mjs` 生成；见文件内 `status` | `scripts/run_validation_checks.mjs` |
+| `validation/validation_report.json` | 自动化校验汇总（文档/路径/保护/冻结哈希/JSON 一致性、36 Agent、18 参考、6 模型、下游与 GAP 状态） | TASK-SCULTA-02-FIX-01 复跑：18/18 PASS；`head_at_run=8d196c4e0a8e87ba99096e40ff692ac89e51d1f8`；内容冻结 `86ccc0eda5bc83614f4aea25dbc90de00070e198`；脚本 `sculta02-validation-checks-v2-fix01` | `scripts/run_validation_checks.mjs` |
 
 ## 2. 原始测量证据
 
@@ -105,3 +105,12 @@ node scripts/run_validation_checks.mjs
 ```
 
 > 注：three.js 解析需先按 `scripts/downstream_validation/verify_three.mjs` 重新生成 `threejs_import.json`（只读复用第一阶段 `.sculta-env/node_modules/three`）；参考批运行脚本 `scripts/run_reference_batch.mjs` 用于重跑 18 次引擎参考（不是 Agent 实验）。
+
+### 6.1 TASK-SCULTA-02-FIX-01 最终校验记录（2026-12-18）
+
+- **执行前基线复核**：分支 `tools/sculta-foundation-02`；本地/远程 HEAD `6e56c173dced92401c7ffbee9d47511173e6d3a7` 一致；第一阶段基线 `6f0cfdf` 是祖先；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；`tools/ScultaFoundation01/` 无差异；Stage26～Stage32 对应远程分支 `learning/terrain-foundation-01..07` 的 7 个 SHA 未见变化；工作区未提交项均为既有用户文件（`.workbuddy*`、`experiments/`、`production/`、`*.miora`），未改动。
+- **验证脚本**：`scripts/run_validation_checks.mjs`，版本 `sculta02-validation-checks-v2-fix01`，SHA256 `d71711e3f28711eadbb4752761f220d37643f9096a15e6aa1eca8c88bf90efab`（同 18 项检查，强化 quality↔geometry、Blender/three 证据与 GLB 字节数交叉校验，并输出显式状态字段）。
+- **运行绑定**：`head_at_run=8d196c4e0a8e87ba99096e40ff692ac89e51d1f8`（验证脚本更新提交）；内容冻结提交 `86ccc0eda5bc83614f4aea25dbc90de00070e198`；执行时间 `2026-12-17T17:55:08.729Z`（本地 2026-12-18 01:55:08 +08:00）；结果 **18/18 PASS，0 FAIL，退出码 0**。
+- **独立复跑证据**：同一日志内记录（1）`validate_geometry.py` 经 Blender 4.5.10 重跑退出码 0，6/6 模型、116/116 检查，输出与已提交 `evidence/geometry_checks/geometry_results.json` 忽略路径字段后一致；（2）`verify_three.mjs` 重跑退出码 0，6/6 解析，输出与 `evidence/downstream_import/threejs_import.json` 完全一致；（3）18 次参考运行 9+9 全部 exit 0，45 个输出文件字节与 SHA256 与 `reference_summary.json` 一致。
+- **状态边界（未改变）**：36 次 Agent 实验 planned 36 / completed 0 / failed 0 / blocked 36（全部 `BLOCKED`）；Token 字段与节省率全部 `UNAVAILABLE`；18 次引擎参考运行不计入 36 次；6/6 参考模型通过 116/116 几何检查（仅引擎级参考）；Blender 导入 6/6；three.js r160 仅 `GLTFLoader.parse` 6/6，`webgl_render_tested=false`（未做 WebGL 渲染，不得表述为 WebGL 通过）；`SCULTA-GAP-023..035` 共 13 项仍 `OPEN`，第一阶段 GAP 未改。
+- **完整日志**：`logs/validation_checks.log`（脚本生成）；`logs/fix01_verification_run.log`（基线命令、校验命令、Blender/three 复跑命令的本地/UTC 时间、完整输出与退出码，总聚合失败命令 0）。
