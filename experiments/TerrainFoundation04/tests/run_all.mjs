@@ -39,7 +39,8 @@ function readJson(rel) {
 function loadSummary(rel) {
   const j = readJson(rel);
   if (!j) return { file: rel, available: false, total: null, passed: null, failed: null, ok: false };
-  return { file: rel, available: true, total: j.total ?? null, passed: j.passed ?? null, failed: j.failed ?? null, ok: j.ok ?? null };
+  const c = j.summary || j;
+  return { file: rel, available: true, total: c.total ?? null, passed: c.passed ?? null, failed: c.failed ?? null, ok: j.ok ?? null };
 }
 
 const runs = [];
@@ -79,7 +80,10 @@ summary.totals = {
   total_checks: labels.reduce((n, k) => n + (summary.suites[k].total || 0), 0),
   passed: labels.reduce((n, k) => n + (summary.suites[k].passed || 0), 0),
   failed: labels.reduce((n, k) => n + (summary.suites[k].failed || 0), 0),
-  all_ok: labels.every((k) => summary.suites[k].ok === true),
+  all_ok: labels.every((k) => {
+    const s = summary.suites[k];
+    return s.ok === true && Number.isFinite(s.total) && s.total > 0 && s.passed === s.total && s.failed === 0;
+  }),
 };
 fs.mkdirSync(VALIDATION, { recursive: true });
 fs.writeFileSync(path.join(VALIDATION, 'stage29_test_summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
