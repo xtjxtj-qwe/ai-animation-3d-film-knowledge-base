@@ -1,0 +1,44 @@
+PASS | branch is tools/sculta-foundation-02-agent-exec-02 | tools/sculta-foundation-02-agent-exec-02
+PASS | baseline is ancestor of HEAD | 5a05b64deae921af0e2681882bb3a558daa43e78
+PASS | local main unchanged | 2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+PASS | origin/main unchanged | 2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-01 | bb775ff7ad267064d7d2550829d5de1f02264aad
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-02 | 4de651edad276a6929c2a1520d9ae227efaaef53
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-03 | 2339c06f8b8953967c77b45e996d132cfea07b8c
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-04 | d93430a4e1ce7442d3448a551a1121145c8e88aa
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-05 | e8a46fa46f863d105dab94d8ee3ae86402794953
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-06 | 269378bdda0055d79ab56f6ecce7f8f4a691939f
+PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-07 | b4a9de7d637454105a6c7318a226e4d0f45a3625
+PASS | no tracked file outside agent-exec-02 differs from baseline
+PASS | no tracked working-tree changes outside agent-exec-02
+PASS | no staged changes outside agent-exec-02
+PASS | required file exists: README.md
+PASS | required file exists: RUNNER_OPTIONS.md
+PASS | required file exists: AUTH_SETUP.md
+PASS | required file exists: USAGE_CAPTURE.md
+PASS | required file exists: SESSION_ISOLATION.md
+PASS | required file exists: PILOT_FLANGE.md
+PASS | required file exists: VALIDATION_REPORT.md
+PASS | required file exists: GAP.md
+PASS | required file exists: logs/auth_probe.log
+PASS | required file exists: logs/pilot_agent.log
+PASS | required file exists: logs/validation.log
+PASS | required file exists: scripts/capture_usage.mjs
+PASS | required file exists: scripts/validate_agent_exec_02.mjs
+PASS | auth status is honestly blocked | INVESTIGATION_ONLY_BLOCKED_BY_AUTH
+PASS | auth probe observed authentication required
+PASS | no session or usage claimed before authorization
+PASS | no credentials read or copied recorded
+PASS | usage status is blocked/UNAVAILABLE
+PASS | session isolation honestly not verified
+PASS | pilot honestly not executed
+PASS | no fabricated model artifact in evidence/pilot | pilot_status.json
+PASS | auth log contains real auth-required evidence
+PASS | pilot log records NOT_EXECUTED, not a fake run
+PASS | GAP present: SCULTA-GAP-040
+PASS | GAP present: SCULTA-GAP-041
+PASS | GAP present: SCULTA-GAP-042
+PASS | GAP 040 includes required fields
+PASS | no credential files committed under task directory
+PASS | validation report does not claim end-to-end pass
+SUMMARY {"validated_at":"2026-12-17T18:23:02.238Z","scope":"blocked-state investigation package and repository protection","total_checks":43,"passed":43,"failed":0,"overall":"BLOCKED_STATE_PACKAGE_VALID","note":"This result does not mean authorization, usage capture, session isolation, or the flange pilot passed."}
