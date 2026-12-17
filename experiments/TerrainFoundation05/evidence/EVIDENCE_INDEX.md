@@ -69,7 +69,7 @@
 | 文件 | 说明 |
 |---|---|
 | `tests/check_stage30_docs.mjs` | 文档一致性检查脚本 |
-| `validation/stage30_docs_check.json` | 检查结果（结构/表述检查，非物理验证） |
+| `validation/stage30_docs_check.json` | 检查结果（结构/表述检查，非物理验证）；字段语义（TASK-11 校准）：`checked_content_head` = 被实际检查的内容提交（运行脚本时的 HEAD），`checked_content_head_is_verified` = 运行时被检查文件相对该提交无未提交修改，`validation_record_note` 说明本 JSON 随后作为证据单独提交（只更新本文件，不改变被检查的源文档与脚本），故分支最新 HEAD 与 `checked_content_head` 不同属正常，不自引用、不制造循环提交；不再使用 `checked_head_is_actual_head` 标记 |
 
 检查范围（20 项 D-01～D-20）：文件存在、关键章节/引用/GAP 编号/保护声明/真实性声明完整性；**Manning n 单位（s·m⁻¹ᐟ³，不得标无量纲）、水量平衡控制体拆分（地表/土壤/合并）与入渗通量抵消及数值例子、速率/累计形式一致、Stream Power 三种功率定义及单位（W / W/m / W/m²，含整段总功率须乘河段长度 \(L\) 的量纲核对）、Manning 经典关系与阻力闭合区分（含三个 Landlab 组件阻力参数）、OverlandFlow 相关研究章节、FastScape 许可分层、CAESAR-Lisflood DOI `10.1002/esp.3478`、公式与变量单位表、**\(G_{\mathrm{in}}\)（外部地下水输入）/\(D\)（输出）方向术语与"土壤水向地下水补给计入 \(D\)、毛管上升计入 \(G_{\mathrm{in}}\)"（TASK-10）**、阶段状态与 GAP**。**自动检查不能替代人工公式审核/科学审核；字符串通过不等于科学正确。**
 

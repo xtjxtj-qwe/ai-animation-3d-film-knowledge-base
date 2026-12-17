@@ -17,6 +17,15 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-05-TASK-11 · Stage 30 验证记录 HEAD 语义校准）
+
+- 变更类型：修改（验证记录字段语义）；阶段状态保持 **研究完成，等待独立审核（未正式归档）**；真实性 **R0_RESEARCH** 不变。
+- 涉及条目：Stage 30 / ERO-02；分支 `learning/terrain-foundation-05`；起点 HEAD `0585afff08fdebce692ebcd0247aa8b2f3161146`。
+- 变更内容：`validation/stage30_docs_check.json` 字段改为 `checked_content_head`（被实际检查的内容提交）、`checked_content_head_is_verified`（运行时被检查文件相对该提交无未提交修改）、`validation_record_note`（说明随后只更新本 JSON 的证据提交不改变被检查的源文档与脚本；分支最新 HEAD 与 `checked_content_head` 不同属正常，不自引用、不为追求字符串相同制造循环提交）；停用 `checked_head_is_actual_head: true`；TASK-10 的 20/20 PASS、R0_RESEARCH、GAP-208～214 OPEN、保护信息均未变；未修改水量平衡公式、数值例子与 TASK-10 正文。
+- 验证方式：`node tests/check_stage30_docs.mjs` → 20/20 PASS（不代表物理验证，不能替代人工公式审核）。
+- 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28/29；GAP-208～214 全部保持 OPEN；未启动 Stage 31；未归档 Stage 30。
+- 实际项目验证：否（研究阶段）。
+
 ## 2026-12-17（TERRAIN-FOUNDATION-05-TASK-10 · Stage 30 地下水边界通量术语与方向校准）
 
 - 变更类型：修改（边界通量术语与方向校准）；阶段状态保持 **研究完成，等待独立审核（未正式归档）**；真实性 **R0_RESEARCH** 不变。

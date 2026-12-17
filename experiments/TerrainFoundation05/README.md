@@ -57,7 +57,7 @@
 node tests/check_stage30_docs.mjs
 ```
 
-输出 `validation/stage30_docs_check.json`。
+输出 `validation/stage30_docs_check.json`。字段语义（TASK-11 校准）：`checked_content_head` 为被实际检查的内容提交，`checked_content_head_is_verified` 表示运行时被检查文件相对该提交无未提交修改，`validation_record_note` 说明随后只记录本 JSON 的证据提交与内容提交的区别（不把 `checked_head` 标为与最新 HEAD 相同，不自引用、不制造循环提交）。
 
 **重要**：该检查（20 项 D-01～D-20）**仅**验证文件存在、章节/引用/GAP/保护结构、关键单位与公式表述（Manning n 单位、水量平衡控制体/速率/累计形式、入渗通量抵消、\(G_{\mathrm{in}}\)/\(D\) 方向、Stream Power 三定义及单位、Manning 经典与阻力闭合区分、OverlandFlow 研究章节、FastScape 许可分层、CAESAR DOI、公式与变量单位表）与声明完整性，**不代表物理验证**，不证明任何水文/侵蚀/泥沙模型正确或已校准；**自动检查不能替代人工科学审核**，不得仅因字符串检查通过就声称科学正确。
 

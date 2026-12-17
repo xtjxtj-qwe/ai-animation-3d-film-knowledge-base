@@ -616,16 +616,49 @@ check('D-20', 'TASK-10 边界通量方向：G_in 仅外部地下水进入土壤�
   return issues.length ? issues.join('; ') : true;
 });
 const passed = checks.filter((c) => c.passed).length;
+
+// TASK-11：区分"被实际检查的内容提交"与"随后只记录本 JSON 的证据提交"。
+// - checked_content_head = 运行本检查时的 HEAD，即被实际检查的内容提交（文档 + 本脚本在该提交下执行）；
+// - checked_content_head_is_verified = 运行时被检查文件相对该提交无未提交修改（工作区干净），
+//   表示这 20 项检查确实针对该内容提交的源文档与脚本执行；
+// - 本 JSON 随后单独提交为证据提交，该提交只更新本文件，不改变被检查的源文档与脚本；
+//   因此分支最新 HEAD 与本文件中的 checked_content_head 不同属正常，
+//   不在本文件内自引用自身所在提交，也不为追求"与最新 HEAD 字符串相同"而制造循环提交。
+const checkedFilesForVerification = [
+  'README.md',
+  'STAGE30_RUNOFF_RESEARCH.md',
+  'STAGE30_RIVER_GEOMORPHOLOGY.md',
+  'STAGE30_EROSION_MODELS.md',
+  'STAGE30_TOOLS_RESEARCH.md',
+  'STAGE30_3D_VISUALIZATION_DESIGN.md',
+  'STAGE30_TECHNICAL_ASSESSMENT.md',
+  'STAGE30_REFERENCES.md',
+  'STAGE30_REPORT.md',
+  'STAGE30_GAP.md',
+  'evidence/EVIDENCE_INDEX.md',
+  'tests/check_stage30_docs.mjs',
+];
+const checkedDirty = git(['status', '--porcelain', '--', ...checkedFilesForVerification.map((f) => `experiments/TerrainFoundation05/${f}`)]).trim();
+const contentHeadVerified = /^[0-9a-f]{40}$/.test(actualHead) && !checkedDirty.startsWith('__ERROR__') && checkedDirty.length === 0;
+const validationRecordNote =
+  `本记录由 tests/check_stage30_docs.mjs 在内容提交 ${actualHead}（分支 ${actualBranch}）上运行生成：` +
+  'checked_content_head 为被实际检查的内容提交（源文档与该测试脚本均在该提交下执行），' +
+  `checked_content_head_is_verified=${contentHeadVerified} 表示运行时被检查文件相对该提交无未提交修改（${contentHeadVerified ? '工作区干净，检查对象与该内容提交一致' : '存在未提交修改或无法核验，检查对象不等同于该提交'}）。` +
+  '本 JSON 随后作为证据单独提交：该证据提交只更新 validation/stage30_docs_check.json，不改变被检查的源文档与测试脚本，' +
+  '因此分支最新 HEAD 与本文件中的 checked_content_head 不同属正常，本文件不自引用自身所在提交，也不为追求与最新 HEAD 字符串相同而制造循环提交。' +
+  '自动检查不能替代人工公式审核/科学审核，不代表物理验证。';
+
 const result = {
   stage: 'Stage 30 / ERO-02',
   task: '文档、引用结构、GAP 与保护一致性检查',
   checked_at_utc: new Date().toISOString(),
-  checked_head: actualHead,
-  checked_head_is_actual_head: true,
+  checked_content_head: actualHead,
+  checked_content_head_is_verified: contentHeadVerified,
   checked_branch: actualBranch,
   baseline: BASELINE,
   scope: 'docs-reference-gap-protection-structure-and-key-scientific-expressions-only-not-physics-validation',
   truthfulness_level: 'R0_RESEARCH',
+  validation_record_note: validationRecordNote,
   scope_note: '本检查仅验证文档/引用/索引/GAP/保护结构与声明完整性，以及关键科学表述一致性（Manning n 量纲 s·m⁻¹ᐟ³、水量平衡控制体拆分与入渗抵消/速率与累计形式、G_in（外部地下水进入土壤控制体的输入）/D（离开土壤控制体的输出）方向术语、Stream Power 三定义及单位、Manning 经典关系与阻力闭合区分、OverlandFlow 研究章节、FastScape 许可分层、CAESAR-Lisflood DOI、公式与变量单位表）；不代表物理验证，不证明算法数值正确、水文/侵蚀/泥沙模型已实现或已校准，不能替代人工公式审核/科学审核。Stage 30 为研究阶段，无算法代码、无侵蚀求解器、无三维资产。',
   total: checks.length,
   passed,
