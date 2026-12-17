@@ -64,8 +64,9 @@
 - `evidence/EVIDENCE_INDEX.md`：证据索引（含文件 SHA256）。
 - `evidence/`：原始日志、版本/退出码、探针模型与 GLB 等非敏感证据。
 - `skill_draft/SKILL.md`：建议的独立豆包 Skill 草案；**未安装到任何生产环境**。
-- `scripts/`：可重复执行的探针、最小测试与验证脚本。
+- `scripts/`：可重复执行的探针、最小测试与验证脚本；其中 `scripts/verify_evidence_index.mjs` 用于逐项校验证据索引的存在性、字节数与 SHA256。
 - `logs/`：汇总探针日志与最终保护验证日志。
+- `FIX02_VALIDATION_REPORT.md`：FIX-02 证据索引一致性修复、根因、提交前日志与最终提交后 `--no-write` 复核记录。
 
 ## 5. 与既有 Sculta 基线的关系
 
