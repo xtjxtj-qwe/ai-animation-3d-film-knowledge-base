@@ -37,11 +37,11 @@
 | 3 | `node tests/test_node_area_weights.mjs` | **8/8 + 7/7 PASS**（NAW/NAF/NAV 独立解析算例） | `validation/stage29_node_area_weights.json`、`validation/stage29_node_volume_ledger.json` |
 | 4 | `node tests/test_geometry_mismatch.mjs` | **15/15 PASS**（GM-01～15，拒绝而非文本匹配） | `validation/stage29_geometry_mismatch_tests.json` |
 | 5 | `node scripts/export_stage29_assets.mjs` | 生成 7 个 data 文件/质量分析/可视化 payload（节点控制面积口径） | `data/*`（不修改 Stage27） |
-| 6 | `E:\Temp\tf04-tools-venv\Scripts\python.exe scripts/compare_landlab.py` | **4/4 PASS**（LL-01～04，含节点面积语义差异核对） | `validation/landlab_comparison.json` |
+| 6 | `E:\Temp\tf04-tools-venv\Scripts\python.exe scripts/compare_landlab.py` | **4/4 PASS**（LL-01～03 数值逐格对照；LL-04 节点面积语义差异核对） | `validation/landlab_comparison.json` |
 | 7 | `E:\Temp\tf04-tools-venv\Scripts\python.exe scripts/compare_whitebox.py` | **3/3 PASS**（WB-01～03；WB-03 为异常检测并拒绝） | `validation/whitebox_comparison.json` |
 | 8 | `"C:\Program Files\Blender Foundation\Blender 4.5\blender.exe" --background --python scripts/verify_blender.py` | **4/4 PASS**（BL-01～04） | `validation/blender_report.json`、`renders/stage29_terrain_verified.blend` |
 | 9 | `node tests/test_browser_qa.mjs` | **10/10 PASS**（TH-01～08、INT-01～02）；0 页面 JS 异常 | `validation/threejs_report.json`、`renders/views/*.png` |
-| 10 | `node tests/test_documents.mjs` | 文档/引用/索引/GAP/保护/证据结构检查（D-01～D-21；**不代表物理验证**） | `validation/stage29_docs_check.json`（`checked_head` 为实际 HEAD） |
+| 10 | `node tests/test_documents.mjs` | 文档/引用/索引/GAP/保护/证据结构检查 **21/21 PASS**（D-01～D-21；**不代表物理验证**） | `validation/stage29_docs_check.json`（`checked_head` 为实际 HEAD） |
 | 11 | `node tests/run_all.mjs` | 10 套件汇总 | `validation/stage29_test_summary.json` |
 
 **真实 DEM 关键实测值**（直接读取 `validation/stage29_real_dem_run.json` / `stage29_real_dem_check.json`）：
@@ -62,6 +62,7 @@
 | LL-02（Landlab D8 5×5） | 内部 3×3 上游单元数/面积一致 | 同上 |
 | LL-03（Landlab 4×4 dx=100/dy=200） | 内部 2×2 汇流/面积一致（40000/20000 m²） | 同上 |
 | LL-04（Landlab 节点面积语义核对） | 本阶段手工解析 3×3 角 50/边 100/内 200、总和 800=4A；Landlab `cell_area_at_node` 仅 core=200、边界 0、总和 200=(W−2)²A；定义不同，显式记录差异不宣布一致 | 同上 |
+| Landlab 口径汇总 | LL-01～03 为三项实际数值逐格对照；LL-04 为语义差异核对，不是同类数值对照；综合 4/4 PASS，不宣称 core-node area 与本阶段完整节点控制面积总和一致 | 同上 |
 | WB-01（WBT 二进制 `FillDepressions`） | 5×5 pit 填后高程逐格一致、volume=400 m³ | `validation/whitebox_comparison.json` |
 | WB-02（WBT `D8Pointer` + `D8FlowAccumulation`） | 运行成功；WBT 西南角累积 25，不强制边界全 outlet；与 open_edge 策略不同，不做相等断言 | 同上 |
 | WB-03（WBT `BreachDepressions`） | 输出 max_abs 4,499,999,999,999,996（`-4.5e15` 级）非物理异常，`plausible=false`，拒绝采纳 | 同上 |

@@ -9,7 +9,7 @@
 
 | 工具 | 官方/GitHub | 许可（核验） | 本阶段实际状态 | 适合用途 |
 |---|---|---|---|---|
-| **Landlab** | https://landlab.readthedocs.io/ ；https://github.com/landlab/landlab | **MIT** | **已安装 2.12.0 并实际运行** `PriorityFloodFlowRouter(fill)` + `FlowAccumulator(D8)`，3/3 对照通过 | **实际对照/学习基准**；离线 Python + JSON 交换 |
+| **Landlab** | https://landlab.readthedocs.io/ ；https://github.com/landlab/landlab | **MIT** | **已安装 2.12.0 并实际运行** `PriorityFloodFlowRouter(fill)` + `FlowAccumulator(D8)`；LL-01～03 三项数值对照 + LL-04 语义核对，综合 4/4 通过 | **实际对照/学习基准**；离线 Python + JSON 交换 |
 | **WhiteboxTools** | https://www.whiteboxgeo.com/ ；https://github.com/jblindsay/whitebox-tools | open-core 发行版/旧仓库 **MIT**；Python frontend `whitebox` 2.3.6 MIT（PyPI） | **已安装 `whitebox 2.3.6` + 二进制 `WhiteboxTools v2.4.0` 并实际运行 CLI**；`FillDepressions` 1 项一致；D8 因边界策略不同不做相等断言；`BreachDepressions` 异常输出检测并拒绝 | **外部对照/预处理参考**；需清洗 ASCII 头并核验输出量级 |
 | **Whitebox Next Gen** | https://github.com/jblindsay/whitebox_next_gen | 仓库含 `LICENSE-MIT` 与 `LICENSE-APACHE`（GitHub API 显示 NOASSERTION，需逐文件法务核对） | 仅调研，未安装/未运行 | 后续候选；需版本/许可/稳定性评估 |
 | **RichDEM** | https://github.com/r-barnes/richdem ；https://richdem.readthedocs.io/ | **GPL-3.0**（官方仓库核验；不得当 MIT/BSD） | `richdem-rs 0.2.1`、`py-richdem 2.2.0rc3` 装在 venv；**未实际数值对照** | 学习参考；许可证需单独评估，不作直接嵌入式依赖 |
@@ -17,7 +17,7 @@
 | **GRASS GIS** | https://grass.osgeo.org/ ；https://grass.osgeo.org/license ；https://github.com/OSGeo/grass | **GPL** | 仅调研，本地无 CLI，未安装/未运行 | 学习参考（完整 GIS/水文模块）；GPL 限制 |
 | **GDAL** | https://gdal.org/ ；https://github.com/OSGeo/gdal | **MIT** | `pip install --only-binary=:all: gdal` 在 Python 3.13 Windows 无匹配 wheel，本地无 `gdalinfo`；**未实际运行**，只参考官方文档与许可证 | 未来 DEM 读取/坐标/NoData/格式适配优先候选 |
 
-**环境核验**：Node `v22.23.2`、Python `3.13.16`、Blender `4.5.10 LTS`、Chrome 可用；临时 venv：`E:\Temp\tf04-tools-venv\Scripts\python.exe`；实际安装包 `landlab==2.12.0`、`numpy==2.5.5`、`scipy==1.18.1`、`whitebox==2.3.6`、`richdem-rs==0.2.1`、`py-richdem==2.2.0rc3`。实际运行证据：`validation/landlab_comparison.json`（3/3 PASS）、`validation/whitebox_comparison.json`（3/3 PASS，含 1 项异常检测）。
+**环境核验**：Node `v22.23.2`、Python `3.13.16`、Blender `4.5.10 LTS`、Chrome 可用；临时 venv：`E:\Temp\tf04-tools-venv\Scripts\python.exe`；实际安装包 `landlab==2.12.0`、`numpy==2.5.5`、`scipy==1.18.1`、`whitebox==2.3.6`、`richdem-rs==0.2.1`、`py-richdem==2.2.0rc3`。实际运行证据：`validation/landlab_comparison.json`（4/4 PASS：LL-01～03 数值对照 + LL-04 语义核对）、`validation/whitebox_comparison.json`（3/3 PASS，含 1 项异常检测）。
 
 ## 2. 逐工具调研
 
@@ -35,8 +35,9 @@
 - **实际结果（`scripts/compare_landlab.py`）**：
   - LL-01：5×5 pit 填洼逐格一致，仅中心 1 格变化，填高体积 400 m³；
   - LL-02：5×5 方网格内部 3×3 D8 汇流累积与贡献面积逐格一致；
-  - LL-03：4×4、`dx=100/dy=200` 非等距内部 2×2 汇流累积与面积逐格一致（使 `cellArea=20000 m²` 正确进入结果）。
-  - 限制：只对照 3 个小算例；Landlab 边界/平坦区默认处理与我们的 `open_edge` 不同，不能外推真实流域水文精度。
+  - LL-03：4×4、`dx=100/dy=200` 非等距内部 2×2 汇流累积与面积逐格一致（使 `cellArea=20000 m²` 正确进入结果）；
+  - LL-04：3×3 节点控制面积手工解析（角 50/边 100/内 200 m²，总和 800=4A）与 `cell_area_at_node` 语义核对；Landlab core-node area 总和 200=(3−2)²A，边界 0，**不是与本阶段完整节点控制面积总和一致的数值对照**。
+  - 限制：LL-01～03 只对照 3 个数值小算例，LL-04 为语义核对；Landlab 边界/平坦区默认处理与我们的 `open_edge` 不同，不能外推真实流域水文精度。
 
 ### 2.2 WhiteboxTools（open core）v2.4.0 / Python frontend 2.3.6
 

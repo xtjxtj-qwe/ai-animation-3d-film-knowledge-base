@@ -15,7 +15,7 @@ ERO-01 为后续侵蚀、河流冲刷、滑坡、泥石流与沉积模拟建立�
 - **统一 DEM 数据契约**（`terrain-erosion-grid-v1`）：独立 `dx/dy`、`cellArea=dx*dy`、行列顺序 `south_to_north`、NoData=null、来源/许可/精度/真实性/哈希；区分 `cell_centered` 与 `grid_nodes`；TASK-06 起 `getSampleAreaWeights` 明确每个样本的贡献面积。
 - **Stage 27 真实 DEM 只读接入**：17×17 Mount Rainier 节点采样（`dx=190.332348 m`、`dy=276.35 m`、单格面积 52,598.3443698 m²；节点控制面积 = 物理网格足迹 13,465,176.1586688 m²；17×17 等权包络 15,200,921.5228722 m² 仅作历史对照），源文件与数据哈希运行前后不变。
 - **地形算法**：非等距坡度/坡向（中心/单侧差分）、D8 物理坡降流向、流向图合法性/环流检测、Priority-Flood 填洼、Kahn 拓扑汇流累积、高度差体积账本与填洼/质量代数账本；TASK-06 修正后汇流/体积/填洼统一使用节点控制面积，`volumeLedger` 前置 15 字段几何一致性断言。
-- **成熟工具实际对照**：Landlab 2.12.0（4/4，含 LL-04 节点面积语义差异核对）、WhiteboxTools v2.4.0 直接 CLI（3/3，含异常检测并拒绝 BreachDepressions 非物理输出）；其余工具（Whitebox Next Gen、RichDEM、TauDEM、GRASS GIS、GDAL）实际安装/运行情况及限制见 `STAGE29_TOOLS.md`。
+- **成熟工具实际对照**：Landlab 2.12.0（LL-01～03 三项数值对照 + LL-04 语义核对，综合 4/4）、WhiteboxTools v2.4.0 直接 CLI（3/3，含异常检测并拒绝 BreachDepressions 非物理输出）；其余工具（Whitebox Next Gen、RichDEM、TauDEM、GRASS GIS、GDAL）实际安装/运行情况及限制见 `STAGE29_TOOLS.md`。
 - **Blender/Three.js 同源验证**：Blender 4.5.10 LTS 4/4、Three.js r160 headless Chrome 10/10；同一 `data/stage29_visualization_payload.json` 构建 289 顶点/512 三角形科学网格，源哈希一致，显示缩放 1:1 不修改科学数据；5×5 填洼前后差异 fixture 用于展示 0→4 m（真实 17×17 窗口填洼深度为 0，不伪造差异）。
 - **文档/证据/测试**：研究、算法、工具、数据契约、质量账本、实验、GAP、报告、证据索引与自动化测试。
 
@@ -98,6 +98,7 @@ node tests/run_all.mjs
 - 节点面积权重：3×3 角/边/内 = 50/100/200 m²，总和 800；17×17 总和 = 13,465,176.1586688 m²（16×16 物理足迹），≠15,200,921.5228722 m²（等权包络）；NoData 节点权重 0。
 - 合成 5×5 内部洼地（cell_centered）：中心 0→4 m、深度 4 m、填高体积 400 m³；Landlab/WhiteboxTools 填洼逐格一致；节点填高角/边/内分别 ΔV=200/400/800 m³。
 - 非等距 4×4（dx=100/dy=200）：Landlab tuple spacing 对照内部汇流/面积逐格一致；`dx=100/dy=300` 汇流面积 60,000 m²。
+- Landlab 口径：LL-01～03 为实际数值逐格对照；LL-04 核对本阶段完整节点控制面积与 Landlab `cell_area_at_node` 的语义差异，后者仅 core 节点有面积、边界为 0、总和 `(W−2)*(H−2)*A`，不能宣称两者面积总和一致；综合 4/4 PASS。
 - Blender/Three.js：源哈希 `75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3`；水平 X 3045.317568 m、Y 4421.6 m；高程 2882–4399 m；289 顶点/512 三角形。
 - 测试：算法 22/22、真实 DEM 6/6、节点权重/汇流 8/8、节点体积 7/7、几何负向 15/15、Landlab 4/4、WhiteboxTools 3/3、Blender 4/4、Three.js/跨引擎 10/10、文档/引用/保护结构检查 21/21；汇总见 `validation/stage29_test_summary.json`。TASK-06 四份验证 JSON 见 `validation/stage29_{node_area_weights,node_volume_ledger,geometry_mismatch_tests,task06_summary}.json`。
 

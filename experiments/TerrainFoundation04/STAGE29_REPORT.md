@@ -47,7 +47,7 @@ Stage 29 / ERO-01 已按任务书 TASK-01～08 的顺序完成地形计算基础
 
 | 工具 | 实际安装/运行 | 结果/异常 | 证据 |
 |---|---|---|---|
-| Landlab 2.12.0（MIT） | venv 安装；`PriorityFloodFlowRouter(fill, epsilon=False)` + `FlowAccumulator(D8)` 实际运行 | 3/3 PASS：5×5 填洼一致（400 m³）、5×5 D8 内部累积一致、4×4 dx=100/dy=200 非等距内部 2×2 累积/面积一致 | `validation/landlab_comparison.json` |
+| Landlab 2.12.0（MIT） | venv 安装；`PriorityFloodFlowRouter(fill, epsilon=False)` + `FlowAccumulator(D8)` 实际运行，并核对 `cell_area_at_node` 语义 | 4/4 PASS：LL-01～03 为 3 项实际数值逐格对照（5×5 填洼 400 m³、5×5 D8 内部累积、4×4 dx=100/dy=200 非等距内部 2×2 累积/面积）；LL-04 为节点控制面积手工解析与 Landlab core-node area 语义差异核对，不宣称两者面积总和一致 | `validation/landlab_comparison.json` |
 | WhiteboxTools 二进制 v2.4.0 / whitebox 2.3.6（open core MIT） | venv 安装；直接 CLI 运行 `FillDepressions`、`D8Pointer`、`D8FlowAccumulation`、`BreachDepressions` | 3/3 PASS（含 1 项异常检测）：Fill 一致（400 m³）；D8 运行成功但边界策略不同（西南角累积 25，不伪造相等）；Breach 输出 -4.499e15 级非物理异常，检测并拒绝；wrapper Fill 异常大数/ASCII 头空格已记录并绕过 | `validation/whitebox_comparison.json` |
 | RichDEM（GPL-3.0） | venv 安装 `richdem-rs 0.2.1`/`py-richdem 2.2.0rc3`；未数值对照 | 已记录 GPL-3.0，不能当 MIT/BSD；不作运行结果声明 | `STAGE29_TOOLS.md` |
 | TauDEM 5.5.0（GPL v3） | 本地无 CLI，未安装/未运行 | 仅官方资料/许可调研 | `STAGE29_TOOLS.md` |
@@ -79,14 +79,16 @@ Stage 29 / ERO-01 已按任务书 TASK-01～08 的顺序完成地形计算基础
 | TASK-06 节点权重/汇流（NAW-01～04、NAF-01～04） | 8/8 | 0 | `validation/stage29_node_area_weights.json` |
 | TASK-06 节点体积账本（NAV-01～07） | 7/7 | 0 | `validation/stage29_node_volume_ledger.json` |
 | TASK-06 几何负向（GM-01～15） | 15/15 | 0 | `validation/stage29_geometry_mismatch_tests.json` |
-| Landlab 对照（LL-01～04） | 4/4 | 0 | `validation/landlab_comparison.json` |
+| Landlab 对照（LL-01～03 数值对照，LL-04 语义核对） | 4/4 | 0 | `validation/landlab_comparison.json` |
 | WhiteboxTools 对照（WB-01～03，含异常检测） | 3/3 | 0 | `validation/whitebox_comparison.json` |
 | Blender 同源读取（BL-01～04） | 4/4 | 0 | `validation/blender_report.json` |
 | Three.js + 跨引擎（TH-01～08, INT-01～02） | 10/10 | 0 | `validation/threejs_report.json` |
-| 文档/引用/索引/GAP/保护结构检查（D-01～D-21） | 见 `validation/stage29_docs_check.json` | 0（检查脚本退出码 0） | `validation/stage29_docs_check.json` |
+| 文档/引用/索引/GAP/保护结构检查（D-01～D-21） | 21/21 | 0 | `validation/stage29_docs_check.json` |
 | **全量编排汇总** | **见 `validation/stage29_test_summary.json`** | **0** | `validation/stage29_test_summary.json` |
 
 **范围声明**：文档检查仅验证文档/引用结构、数值/保护一致性，**不代表物理验证**；算法/工具/Blender/Three.js 检查也仅在其各自真实验证边界内成立，不提升真实性等级。
+
+**Landlab 口径**：Landlab `cell_area_at_node` 仅 core 节点获得完整单元面积、边界节点为 0，总和 `(W−2)*(H−2)*A`；本阶段 `grid_nodes` 为含边界的节点控制面积分区，总和 `(W−1)*(H−1)*A`。LL-04 只核对这一语义差异并给出手工解析基准，不是与前三项同类的逐格数值对照，不能宣称两者面积总和一致。
 
 ### 6.2 负向测试结果（均 PASS）
 

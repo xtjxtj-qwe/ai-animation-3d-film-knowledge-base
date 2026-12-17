@@ -1,10 +1,12 @@
 #!/usr/bin/env node
 /**
  * Stage 29 全量测试入口（Node 侧）。
- * 顺序：算法 22 → 真实 DEM 6 → TASK-06 节点权重/汇流 8 → TASK-06 节点体积 7 → TASK-06 几何负向 15
- *       → Three.js/跨引擎 10（覆盖 threejs_report.json）→ 文档/引用/保护 20。
- * 外部对照（Landlab / WhiteboxTools）与 Blender 报告由各自脚本生成；run_all 只读取其 validation JSON 计数并汇总，
- * 不会伪称重新运行了外部工具。文档检查绑定运行时的实际 HEAD（checked_head）。
+ * 本地 Node 实际执行：算法 22 → 真实 DEM 6 → TASK-06 节点权重/汇流 8 → TASK-06 几何负向 15
+ *   → Three.js 浏览器验证 10（Node 包装器启动 headless Chrome，并生成 threejs_report.json）
+ *   → 文档/引用/保护 21。
+ * 读取已有 validation JSON（不在本入口重新运行）：TASK-06 节点体积账本 7、Landlab 4、WhiteboxTools、Blender。
+ * Three.js 浏览器测试由下方 browser_threejs 实际执行；其 JSON 仅在测试完成后被汇总读取。
+ * 文档检查绑定运行时的实际 HEAD（checked_head）。
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -64,7 +66,7 @@ const summary = {
   checked_head: git(['rev-parse', 'HEAD']),
   checked_branch: git(['rev-parse', '--abbrev-ref', 'HEAD']),
   scope: 'node-tests-plus-existing-validation-json-summary-not-physics-validation',
-  scope_note: '汇总仅统计测试结构与运行结果；不代表物理验证，不证明水文/侵蚀/泥沙模型已实现或校准时。外部工具对照与 Blender 报告来自其独立脚本生成的 validation JSON，本脚本未重新运行它们。',
+  scope_note: '汇总仅统计测试结构与运行结果；不代表物理验证，不证明水文/侵蚀/泥沙模型已实现或校准时。Three.js 浏览器测试由 browser_threejs 实际启动 headless Chrome 并生成 threejs_report.json；Landlab / WhiteboxTools 对照、Blender 报告及节点体积账本仅读取已有 validation JSON，本脚本未重新运行这些项目。',
   runs,
   node_tests_all_passed: runs.every((r) => r.exit_code === 0),
   suites: {

@@ -11,6 +11,7 @@
     "numpy": "2.5.5"
   },
   "method": "实际调用 RasterModelGrid(xy_spacing=(dx,dy)) + PriorityFloodFlowRouter(depression_handler='fill', epsilon=False) / FlowAccumulator(flow_director='D8')；非仅文档引用。",
+  "check_scope": "LL-01～LL-03 为实际数值逐格对照；LL-04 为 grid_nodes 控制面积手工解析与 Landlab cell_area_at_node 语义差异核对，不是逐格数值对照；综合 4/4 PASS。",
   "checks": [
     {
       "id": "LL-01",
