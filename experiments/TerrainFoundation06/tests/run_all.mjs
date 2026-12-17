@@ -11,6 +11,7 @@ import { runRelaxationTests } from './test_relaxation.mjs';
 import { runDiffusionTests } from './test_diffusion.mjs';
 import { runFSTests } from './test_fs.mjs';
 import { runSlideTests } from './test_slide.mjs';
+import { runReviewFixTests } from './test_review_fix.mjs';
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const write = (rel, data) => {
@@ -23,7 +24,8 @@ const groups = [
   ['A_repose', runRelaxationTests()],
   ['B_diffusion', runDiffusionTests()],
   ['C_infinite_slope', runFSTests()],
-  ['D_slide_deposit', runSlideTests()]
+  ['D_slide_deposit', runSlideTests()],
+  ['G_review_fix', runReviewFixTests()]
 ];
 
 // Integrated reproducible scenario (synthetic, analytic-friendly).

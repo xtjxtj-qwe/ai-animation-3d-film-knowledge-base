@@ -1,7 +1,7 @@
 # Stage 31 · ERO-03 坡面重力再分配与休止角松弛
 
 > 分支：`learning/terrain-foundation-06`（从 Stage30 归档 HEAD `e8a46fa46f863d105dab94d8ee3ae86402794953` 创建）
-> 阶段状态：**开发完成 / 等待独立审核（未归档）**；基线：Stage30 正式归档分支。
+> 阶段状态：**开发完成 / 独立审核修正已完成 / 等待再次独立审核（未归档）**；基线：Stage30 正式归档分支；修正对比 `evidence/REVIEW_FIX_DIFF.md`。
 > 真实性：逐项 P1/P2；**未归档、不宣称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED**。
 > 阶段性质：可复现数值技术实验；不是滑坡视频制作、不是物理验证、不是工程验证。
 
@@ -38,13 +38,13 @@ cd experiments/TerrainFoundation06
 node tests/run_all.mjs > logs/stage31_tests.log 2>&1
 ```
 
-环境：Node v22.23.4，零第三方包。结果：`validation/stage31_test_summary.json` → **50/50 PASS**。
+环境：Node v22.23.4，零第三方包。结果：`validation/stage31_test_summary.json` → **73/73 PASS**（原 50 + 审核修正新增 23）。三维几何投影：`node scripts/render_stage31_svg.mjs` → `renders/stage31_terrain_3d.html`（Three.js r160，非 WebGL）。
 
 ## 3. 关键边界
 
 1. Thermal Relaxation 是图形学别名，不是地貌热侵蚀。
 2. FS<1 只是判据，不生成滑速/滑距/堆积范围。
 3. 滑移—堆积是运动学质量转移，不是完整滑坡或泥石流动力学。
-4. 无 Blender/Three.js 实际渲染；仅静态同源数据检查。
+4. 无 Blender/WebGL 实际光栅渲染；Three.js 仅做几何投影可查看页（`renders/stage31_terrain_3d.html`），非物理验证。
 5. 所有参数为合成教学值，未标定、未现场验证；GAP 全部保持 OPEN。
 6. main 与 Stage26～30 未修改；Stage30 归档状态与证据未改；未创建 Stage32。

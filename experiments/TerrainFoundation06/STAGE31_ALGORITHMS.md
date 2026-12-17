@@ -34,15 +34,19 @@
 
 多邻居防重复扣减：先收集全部 proposal，再按来源汇总 `ΣdV/A_i`，与可供体积 `A_i*(z_i - floor_i)` 比较，按比例缩放该来源全部 proposal；`floor_i` 默认 0 m，可用 `floorElevation_m` 标量或数组覆盖。同步模式先汇总再一次性更新；顺序模式按 `(from,to)` 排序、逐边重算 E 并实时扣减。确定性由固定邻居/边顺序保证。
 
-开放边界：`boundary='open'` 时，边界单元与参考高程 `boundaryReferenceElevation_m` 之间按半格距计算 Eout，超出体积记为 `outflowVolume_m3`；封闭边界无外部通量。账本：`V_initial = V_final + V_outflow`。
+开放边界（REVIEW-FIX-02 修正）：`boundary='open'` 时经统一几何层 `src/grid31.js::openBoundaryFaces()` 取各外露面——左右法向距离 `dx/2`、上下 `dy/2`（**不再用 `min(dx,dy)/2` 一刀切**）；角点有 west/east 之一与 south/north 之一两个独立面，按面长占比分摊来源，不重复扣减。超限体积记为 `outflowVolume_m3` 并按方向记 `outflowByDirection_m3`；封闭边界无外部通量。账本：`V_initial = V_final + V_outflow`。控制面几何随 `samplingLayout` 区分：cell_centered 全单元 `dx×dy`；grid_nodes 角 `dx/2×dy/2`、边半跨、内部 `dx×dy`（与 Stage29 `getSampleAreaWeights` 一致，只读复用）。
 
 验证组 A：超限触发、未超限不转移、多邻居不重复扣减、质量守恒、非等距面积加权、NoData 隔离、开放/封闭边界、迭代收敛、确定性、顺序敏感性报告、floor 约束、八邻域。
 
 ## 3. 线性/非线性坡面扩散（TASK-03）
 
-面导长度 `L=(A_i+A_j)/(2 d_ij)`；通量体积 `vol = dt * D * grad * L`（线性），`grad=(z_i-z_j)/d_ij`。非线性：`r=min(clampRatio, |grad|/Sc)`，`factor=1/(1-r²)`，`vol=dt*D*grad*factor*L`。接近 Sc 时强制截断，记录 `clampedPairs`。
+量纲（REVIEW-FIX-01 修正）：坡面比通量 `q [m²/s] = D [m²/s] × grad [-]`（单位宽度体积通量），跨面体积 `V [m³] = q × L_face [m] × dt [s]`。**修正前**误用 `dt*D*grad*factor*areas[i]`（乘控制面积 [m²]，量纲 m⁴），已废弃。
 
-稳定性：`dt_max=0.25*min(dx,dy)^2/D`，超限直接抛错，不靠降低标准“变绿”。开放边界按半格距参考高程记 outflow。账本同 §2。
+内部共享面长 `L_face` 由 `src/grid31.js::sharedFaceLength()` 取两控制域切向跨度交集，**不用 `(A_i+A_j)/(2d)` 反推面长**（角点/边缘节点会错）。`grad=(z_i-z_j)/d_ij`。线性 `q=D*grad`；非线性 `r=min(clampRatio,|grad|/Sc)`、`factor=1/(1-r²)`、`q=D*grad*factor`；接近 Sc 时截断，记录 `clampedPairs`。
+
+开放边界：逐面用真实 `faceLength_m` 与 `normalDistance_m`（左右 dx/2、上下 dy/2）。`vol >= 0` 记 `outflowVolume_m3`；`vol < 0`（参考高程高于边界单元）取绝对值记 `externalInputVolume_m3`，**不得误标为负 outflow**。账本：`V_initial + V_externalInput = V_final + V_outflow`。
+
+稳定性：`dt_max=0.25*min(dx,dy)^2/D`，超限直接抛错，不靠降低标准“变绿”。独立边界通量解析验证见 `RF-DIFF-01～04`。
 
 ## 4. 无限斜坡 FS（TASK-04）
 

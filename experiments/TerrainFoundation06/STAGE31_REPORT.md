@@ -1,7 +1,8 @@
 # STAGE 31 阶段报告：ERO-03 坡面重力再分配与休止角松弛
 
-> 阶段状态：**开发完成 / 等待独立审核（未归档）**；分支 `learning/terrain-foundation-06`；基线 Stage30 归档 HEAD `e8a46fa46f863d105dab94d8ee3ae86402794953`。
+> 阶段状态：**开发完成 / 独立审核修正已完成 / 等待再次独立审核（未归档）**；分支 `learning/terrain-foundation-06`；基线 Stage30 归档 HEAD `e8a46fa46f863d105dab94d8ee3ae86402794953`。
 > 真实性：P1/P2 逐项分级；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。阶段性质：数值技术实验。
+> 审核修正：TASK-REVIEW-FIX-01～05 已完成，修正前后对比见 `evidence/REVIEW_FIX_DIFF.md`；修正基线 HEAD `d43ebdd2…`。
 
 ## 1. 完成情况
 
@@ -14,15 +15,21 @@
 | TASK-05 滑移—堆积 | `src/slide_deposit.js`；D-01～D-07 测试 | 完成 |
 | TASK-06 同源数据 | `src/visualization_export.js`、`data/stage31_visualization_payload.json`、E-01～E-12 静态检查 | 完成（未运行引擎） |
 | TASK-07 文档收口 | 参数台账、GAP、证据索引、报告、自动化检查汇总 | 完成 |
+| REVIEW-FIX-01 扩散量纲 | 通量×面长×dt；入流/出流分账 | 完成 |
+| REVIEW-FIX-02 边界几何 | grid31 统一几何层；左右 dx/2、上下 dy/2；cell_centered/grid_nodes | 完成 |
+| REVIEW-FIX-03 滑移输入验证 | 索引/比例/体积/卷吸负向验证；moved 累计量声明 | 完成 |
+| REVIEW-FIX-04 数值验证 | +23 条独立解析/敏感性/负向用例 | 完成 |
+| REVIEW-FIX-05 三维证据 | Three.js r160 几何投影页；环境阻碍如实标注 | 完成（非 WebGL） |
 
 ## 2. 核心结果
 
-- 测试：`node tests/run_all.mjs` → `validation/stage31_test_summary.json` **50/50 PASS**，0 FAIL；日志 `logs/stage31_tests.log`。
+- 测试：`node tests/run_all.mjs` → `validation/stage31_test_summary.json` **73/73 PASS**，0 FAIL（原 50 + 审核修正新增 23）；日志 `logs/stage31_tests.log`。修正前后账本对比见 `evidence/REVIEW_FIX_DIFF.md`。
 - 休止角松弛：封闭边界账本误差 `<1e-6 m³`；多邻居按来源上限缩放；开放边界 outflow 入账；NoData 隔离；同步/顺序差异记录。
 - 扩散：线性/非线性均守恒；`dt>0.25·min(dx,dy)²/D` 被拒绝；近 Sc 截断计数写入账本。
 - FS：干燥解析 `FS=tanφ/tanβ`；`β=φ,c=u=0 → FS=1`；孔压升高 FS 降低；非法输入全部拒绝；栅格零坡/NoData 返回 null。
 - 滑移—堆积：`V0+Vin=remain+deposit+outflow+mobile` 闭合；负向 ledger 被拒绝；未实现卷吸时 `V_entrain=0`。
 - 同源数据：payload 通过 E-01～E-12；`scientific_data_modified_by_display=false`。
+- 审核修正要点：扩散开放边界从「面积乘子 m⁴」改为「通量×面长×dt=m³」并区分入流/出流；边界法向距离左右 dx/2、上下 dy/2，角点双独立面不重复扣减；滑移输入全面负向验证；新增 Three.js 几何投影三维页（8/8 一致性检查）。
 
 ## 3. 工具实际运行
 
@@ -30,10 +37,11 @@
 |---|---|---|
 | Node v22.23.4 | 是 | `logs/stage31_tests.log`、validation JSON |
 | Blender | 否（未安装） | `validation/stage31_cross_engine_report.json` |
-| Three.js | 否（静态数据检查） | 同上 |
+| Three.js r160 | **几何投影已执行**（复用仓库内既有库） | `renders/stage31_terrain_3d.html`、`logs/stage31_render.log`、`scripts/render_stage31_svg.mjs` |
+| Three.js WebGL / 浏览器 CLI | 否（无 headless WebGL） | `renders/README.md`（环境阻碍如实标注） |
 | Landlab/Badlands/TRIGRS | 否 | `STAGE31_REFERENCES.md` |
 
-未安装任何第三方包；不把未运行工具写成对照完成。
+未安装任何第三方包；Three.js 几何投影 ≠ WebGL/物理渲染；不把未运行工具写成对照完成。
 
 ## 4. 真实性分级（逐项）
 

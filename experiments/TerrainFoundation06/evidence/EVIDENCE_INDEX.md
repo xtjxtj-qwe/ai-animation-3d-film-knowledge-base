@@ -8,14 +8,19 @@
 | 项 | 路径 | 说明 |
 |---|---|---|
 | 运行命令 | `cd experiments/TerrainFoundation06 && node tests/run_all.mjs` | Node v22.23.4，零第三方包 |
-| 原始日志 | `logs/stage31_tests.log` | 50 条 PASS、0 FAIL 的真实输出 |
-| 汇总 JSON | `validation/stage31_test_summary.json` | total=50, passed=50, failed=0 |
+| 原始日志 | `logs/stage31_tests.log` | **73 条 PASS、0 FAIL** 的真实输出 |
+| 汇总 JSON | `validation/stage31_test_summary.json` | **total=73, passed=73, failed=0**（原 50 + 审核修正新增 23） |
+| 审核修正对比 | `evidence/REVIEW_FIX_DIFF.md` | 修正前后逐项对照；冻结副本 `evidence/pre_fix_baseline/` |
 | 松弛账本 | `validation/stage31_relaxation_ledger.json` | 初始/最终体积、outflow、迭代历史、converged |
 | 扩散账本 | `validation/stage31_diffusion_ledger.json` | 守恒误差、绝对通量、clampedPairs、dtMax |
 | FS 汇总 | `validation/stage31_fs_summary.json` | 栅格 FS、valid/unstable 计数、参数 |
 | 滑移账本 | `validation/stage31_slide_ledger.json` | V0/Vin/remain/deposit/outflow/mobile 与 validator |
-| 跨引擎报告 | `validation/stage31_cross_engine_report.json` | 静态数据检查；`blender_executed=false`, `threejs_executed=false` |
+| 扩散账本（修正后） | `validation/stage31_diffusion_ledger.json` | 新增入流/出流分方向账本、fluxUnit=m3 |
+| 跨引擎报告 | `validation/stage31_cross_engine_report.json` | 静态数据检查；`blender_executed=false`, `threejs_executed=false`（修正前记录，保留） |
 | 同源数据 | `data/stage31_visualization_payload.json` | 唯一数据入口，显示不修改科学字段 |
+| 三维几何投影页 | `renders/stage31_terrain_3d.html` | Three.js r160 几何投影；8/8 一致性检查；**非 WebGL/物理渲染** |
+| 渲染日志 | `logs/stage31_render.log` | 引擎版本 REVISION=160、数据来源、P/V 检查明细 |
+| 渲染脚本 | `scripts/render_stage31_svg.mjs` | 可复现命令 `node scripts/render_stage31_svg.mjs` |
 
 ## 2. 公式与单位依据
 
@@ -28,7 +33,7 @@
 
 - Node.js：**实际运行**（日志与 JSON）。
 - Blender：未安装（`command -v blender` 无输出）；`scripts/verify_blender.py` 仅预留，本阶段未运行。
-- Three.js：未安装/未执行浏览器渲染；仅静态 payload 检查。
+- Three.js r160：**复用仓库内既有库**，已在 Node 中执行几何投影（`REVISION=160`，见渲染日志）；**未执行 WebGL/浏览器光栅渲染**（无 headless WebGL/浏览器 CLI），如实标注为未完成，不伪造。
 - Landlab / Badlands / TRIGRS：未安装/未运行；不声称对照完成。
 
 ## 4. 保护证据

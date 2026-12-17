@@ -22,3 +22,9 @@
 | 卷吸体积 | V_entrain | m³ | 0 | ≥0 | 未实现则必须为 0 | 滑移—堆积账本 | D-04 | 否 | 否 | 账本项 | 不得虚构 |
 
 参考配置：`config/defaults.json`。任何真实项目使用必须先补充来源、标定过程与不确定性记录；本台账不关闭 GAP-198。
+
+## 审核修正补充（REVIEW-FIX-01/02）
+
+- 坡面比通量 `q [m²/s] = D [m²/s] × grad[-]`；体积 `V [m³] = q × L_face[m] × dt[s]`。修正前误乘控制面积（m⁴），已废弃；`diffusion` 账本新增 `fluxUnit` 字段自述。
+- 开放边界法向距离：左右 `dx/2`、上下 `dy/2`；控制面长随 `samplingLayout` 区分（cell_centered 全单元；grid_nodes 角减半、边半跨、内部全）。来源：`src/grid31.js` 几何层 + Stage29 `getSampleAreaWeights`（只读复用）。非材料参数，属**几何/离散约定**，见 `STAGE31_ALGORITHMS.md` §2/§3 与验证 `RF-GEO-*`、`RF-DIFF-01～04`。
+- 入流/出流分方向账本字段 `externalInputVolume_m3`、`outflowByDirection_m3`、`inputByDirection_m3` 为记账项，非物理参数；`movedVolume_m3` 为累计输运量（同物质可多次搬运），不计入守恒等式。

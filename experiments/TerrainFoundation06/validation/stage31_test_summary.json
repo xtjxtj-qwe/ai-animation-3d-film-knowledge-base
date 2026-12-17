@@ -1,14 +1,14 @@
 {
   "stage": "Stage31 / ERO-03",
-  "generated_at_utc": "2026-12-17T13:17:43.063Z",
+  "generated_at_utc": "2026-12-17T13:43:15.619Z",
   "environment": {
     "node": "v22.23.4",
     "third_party_packages": 0,
     "blender": "unavailable",
     "threejs": "not executed (static payload check only)"
   },
-  "total": 50,
-  "passed": 50,
+  "total": 73,
+  "passed": 73,
   "failed": 0,
   "groups": [
     {
@@ -30,6 +30,11 @@
       "name": "D_slide_deposit",
       "total": 7,
       "passed": 7
+    },
+    {
+      "name": "G_review_fix",
+      "total": 23,
+      "passed": 23
     },
     {
       "name": "E_cross_engine_static",
@@ -95,7 +100,7 @@
       "group": "A_repose",
       "name": "A-07 开放边界流出量入账",
       "passed": true,
-      "detail": 27381.197846483
+      "detail": 25969.897188463907
     },
     {
       "group": "A_repose",
@@ -179,7 +184,7 @@
       "group": "B_diffusion",
       "name": "B-07 开放边界通量入账",
       "passed": true,
-      "detail": 3600
+      "detail": 551.2000000000002
     },
     {
       "group": "C_infinite_slope",
@@ -252,10 +257,11 @@
         "initialVolume_m3": 400,
         "entrainmentVolume_m3": 0,
         "sourceRemainVolume_m3": 100,
-        "depositVolume_m3": 196.875,
-        "outflowVolume_m3": 103.125,
+        "depositVolume_m3": 103.125,
+        "outflowVolume_m3": 196.875,
         "mobileVolume_m3": 0,
         "movedVolume_m3": 862.5,
+        "movedVolumeNote": "cumulative transported volume; not unique mass; excluded from conservation balance",
         "terminalDepositVolume_m3": 196.875,
         "balanceError_m3": 0
       }
@@ -270,7 +276,7 @@
       "group": "D_slide_deposit",
       "name": "D-03 堆积体积为正",
       "passed": true,
-      "detail": 137.5
+      "detail": 43.75
     },
     {
       "group": "D_slide_deposit",
@@ -296,7 +302,630 @@
       "group": "D_slide_deposit",
       "name": "D-07 末端开放边界流出",
       "passed": true,
-      "detail": 380.07705599999997
+      "detail": 396.592128
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-GEO-01 cell_centered 边界法向距离 dx/2 与 dy/2",
+      "passed": true,
+      "detail": {
+        "input": {
+          "dx_m": 10,
+          "dy_m": 30,
+          "layout": "cell_centered",
+          "corner_index": 0
+        },
+        "expected": {
+          "west_d": 5,
+          "south_d": 15
+        },
+        "actual": {
+          "west_d": 5,
+          "south_d": 15
+        },
+        "tolerance": 1e-9,
+        "unit": "m",
+        "note": "角点两独立外露面，分别取 dx/2、dy/2",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-GEO-02 grid_nodes 控制面积与角点/边缘/内部面长",
+      "passed": true,
+      "detail": {
+        "input": {
+          "dx_m": 10,
+          "dy_m": 30,
+          "layout": "grid_nodes"
+        },
+        "expected": {
+          "corner_m2": 75,
+          "edge_m2": 150,
+          "interior_m2": 300
+        },
+        "actual": {
+          "corner_m2": 75,
+          "edge_m2": 150,
+          "interior_m2": 300
+        },
+        "tolerance": 1e-9,
+        "unit": "m2",
+        "note": "与 Stage29 getSampleAreaWeights 定义一致（只读复用，不改 Stage29）",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-GEO-03 dx/dy 交换后边界对称性",
+      "passed": true,
+      "detail": {
+        "input": {
+          "gridA": "dx10 dy30 west",
+          "gridB": "dx30 dy10 south"
+        },
+        "expected": {
+          "normalDistance_m": 5,
+          "faceLength_m": 30
+        },
+        "actual": {
+          "normalDistance_m": 5,
+          "faceLength_m": 30
+        },
+        "tolerance": 1e-9,
+        "unit": "m",
+        "note": "交换 dx/dy 后 x 向边界 ↔ y 向边界",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-DIFF-01 开放边界流出体积解析对照（正向）",
+      "passed": true,
+      "detail": {
+        "input": {
+          "D_m2_s": 2,
+          "dt_s": 0.1,
+          "z_m": 10,
+          "ref_m": 0,
+          "dx_m": 10,
+          "dy_m": 20
+        },
+        "expected": {
+          "outflow_m3": 60,
+          "input_m3": 0
+        },
+        "actual": {
+          "outflow_m3": 60,
+          "input_m3": 0
+        },
+        "tolerance": 1e-9,
+        "unit": "m3",
+        "note": "量纲 q[m2/s]*L[m]*dt[s]=m3；非面积乘子",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-DIFF-02 反向边界输入（ref>z）记作外部输入而非负流出",
+      "passed": true,
+      "detail": {
+        "input": {
+          "z_m": 0,
+          "ref_m": 8,
+          "D_m2_s": 2,
+          "dt_s": 0.1
+        },
+        "expected": {
+          "outflow_m3": 0,
+          "input_gt_zero": true,
+          "conservationError_m3": 0
+        },
+        "actual": {
+          "outflow_m3": 0,
+          "input_m3": 48,
+          "conservationError_m3": 0
+        },
+        "tolerance": 1e-8,
+        "unit": "m3",
+        "note": "负体积转为外部输入，不得误标为负向 outflow",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-DIFF-03 水平/垂直边界面长区分（dx≠dy）",
+      "passed": true,
+      "detail": {
+        "input": {
+          "dx_m": 10,
+          "dy_m": 30,
+          "z_m": 5
+        },
+        "expected": {
+          "west_over_south": 9,
+          "west_m3": 9,
+          "south_m3": 1
+        },
+        "actual": {
+          "west_over_south": 9,
+          "west_m3": 9,
+          "south_m3": 1
+        },
+        "tolerance": 1e-9,
+        "unit": "m3",
+        "note": "左右法向 dx/2、上下法向 dy/2；面长分取 dy、dx",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-DIFF-04 cell_centered 与 grid_nodes 开放边界各守恒",
+      "passed": true,
+      "detail": {
+        "input": {
+          "layouts": [
+            "cell_centered",
+            "grid_nodes"
+          ],
+          "dx_m": 10,
+          "dy_m": 30
+        },
+        "expected": {
+          "cc_error": 0,
+          "gn_error": 0,
+          "different_outflow": true
+        },
+        "actual": {
+          "cc_error": 0,
+          "gn_error": 0,
+          "cc_outflow": 18.666666666666668,
+          "gn_outflow": 14
+        },
+        "tolerance": 1e-8,
+        "unit": "m3",
+        "note": "两种采样使用各自控制面几何，不混用",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-DIFF-05 不同时间步收敛性",
+      "passed": true,
+      "detail": {
+        "input": {
+          "dt_s": [
+            12.5,
+            3.125,
+            0.78125
+          ],
+          "total_time_s": 1,
+          "dtMax_s": 25
+        },
+        "expected": {
+          "monotonic_convergence": true
+        },
+        "actual": {
+          "diff_coarse_m": 9.375,
+          "diff_fine_m": 1.875
+        },
+        "tolerance": 1e-9,
+        "unit": "m",
+        "note": "固定总时长，步长减半误差应单调下降",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-DIFF-06 非线性正则化参数敏感性",
+      "passed": true,
+      "detail": {
+        "input": {
+          "clampRatio": [
+            0.5,
+            0.9,
+            0.99
+          ],
+          "Sc": 0.5
+        },
+        "expected": {
+          "monotonic_increasing": true
+        },
+        "actual": {
+          "flux_m3": [
+            8,
+            31.578947368421066,
+            301.50753768844174
+          ]
+        },
+        "tolerance": 1e-9,
+        "unit": "m3",
+        "note": "clamp 越接近 1 放大因子越大但保持有限",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-REL-01 非等距网格单步定量解析",
+      "passed": true,
+      "detail": {
+        "input": {
+          "dx_m": 10,
+          "dy_m": 30,
+          "z_center_m": 12,
+          "alpha": 0.5,
+          "repose_deg": 20
+        },
+        "expected": {
+          "transferred_m3": 1416.1785944027858
+        },
+        "actual": {
+          "transferred_m3": 1416.1785944027858
+        },
+        "tolerance": 0.000001,
+        "unit": "m3",
+        "note": "面积调和平均 × 超限；多邻居来源受 cap 限制",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-REL-02 每轮最大超限单调下降",
+      "passed": true,
+      "detail": {
+        "input": {
+          "iterations": 2,
+          "tolerance_m": 0.001
+        },
+        "expected": {
+          "monotone_non_increasing": true
+        },
+        "actual": {
+          "first_m": 34.226497308103745,
+          "last_m": 0
+        },
+        "tolerance": 1e-9,
+        "unit": "m",
+        "note": "逐轮检查，不只首尾",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-REL-03 开放边界四方向分工（dx≠dy）",
+      "passed": true,
+      "detail": {
+        "input": {
+          "dx_m": 10,
+          "dy_m": 30,
+          "z_m": 20
+        },
+        "expected": {
+          "west_m3": 12834.936490538905,
+          "south_m3": 5102.885682970026,
+          "sum_eq_outflow": true
+        },
+        "actual": {
+          "west_m3": 12834.936490538905,
+          "east_m3": 12834.936490538905,
+          "south_m3": 5102.885682970026,
+          "north_m3": 5102.885682970026,
+          "total_m3": 35875.64434701786
+        },
+        "tolerance": 1e-9,
+        "unit": "m3",
+        "note": "角点双独立面按面长占比分摊，不重复扣减",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-REL-04 floor 下限物理含义（基底以上可搬运）",
+      "passed": true,
+      "detail": {
+        "input": {
+          "z_center_m": 10,
+          "floor_m": 8,
+          "repose_deg": 0
+        },
+        "expected": {
+          "min_elevation_m": 8,
+          "max_transfer_m3": 400
+        },
+        "actual": {
+          "final_elevation_m": 8,
+          "transferred_m3": 400
+        },
+        "tolerance": 1e-9,
+        "unit": "m / m3",
+        "note": "floor 表示不可搬运的材料基底高程，非数学截断技巧",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-FS-01 含黏聚力完整公式独立算例",
+      "passed": true,
+      "detail": {
+        "input": {
+          "c_kPa": 10,
+          "phi_deg": 30,
+          "gamma_kN_m3": 20,
+          "depth_m": 5,
+          "beta_deg": 20,
+          "u_kPa": 0
+        },
+        "expected": {
+          "FS": 1.897401593086627
+        },
+        "actual": {
+          "FS": 1.897401593086627
+        },
+        "tolerance": 1e-12,
+        "unit": "-",
+        "note": "SI 换算：kPa*1e3=Pa, kN/m3*1e3=N/m3",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-FS-02 含孔隙水压力完整公式独立算例",
+      "passed": true,
+      "detail": {
+        "input": {
+          "c_kPa": 8,
+          "phi_deg": 32,
+          "gamma_kN_m3": 19,
+          "depth_m": 4,
+          "beta_deg": 25,
+          "u_kPa": 15
+        },
+        "expected": {
+          "FS": 1.2928688393658923,
+          "dry_FS_gt": true
+        },
+        "actual": {
+          "FS": 1.2928688393658923,
+          "dry_FS": 1.6148592368117236
+        },
+        "tolerance": 1e-12,
+        "unit": "-",
+        "note": "有效应力 (γ z cos²β - u)",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-FS-03 单位换算独立验证（同物理态两种写法）",
+      "passed": true,
+      "detail": {
+        "input": {
+          "c_kPa": 0,
+          "phi_deg": 35,
+          "gamma_kN_m3": 20,
+          "depth_m": 2,
+          "beta_deg": 20
+        },
+        "expected": {
+          "FS": 1.9238044001630872
+        },
+        "actual": {
+          "FS": 1.9238044001630872
+        },
+        "tolerance": 1e-12,
+        "unit": "-",
+        "note": "kPa→Pa、kN/m3→N/m3 同乘 1e3，FS 不变",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-FS-04 坡角/摩擦角/黏聚力/孔压趋势",
+      "passed": true,
+      "detail": {
+        "input": {
+          "c_kPa": 5,
+          "phi_deg": 30,
+          "gamma_kN_m3": 20,
+          "depth_m": 3,
+          "beta_deg": 20,
+          "u_kPa": 5
+        },
+        "expected": {
+          "beta_up_down": true,
+          "phi_up_up": true,
+          "c_up_up": true,
+          "u_up_down": true
+        },
+        "actual": {
+          "base": 1.6958445371541846,
+          "betaUp": 1.0813389786187644,
+          "phiUp": 2.3471267122536346,
+          "cUp": 2.4737064505843906,
+          "uUp": 1.3964453470799933
+        },
+        "tolerance": 1e-9,
+        "unit": "-",
+        "note": "β↑FS↓、φ↑FS↑、c↑FS↑、u↑FS↓",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-FS-05 NoData 邻接坡度处理",
+      "passed": true,
+      "detail": {
+        "input": {
+          "nodata_index": 4,
+          "layout": "cell_centered"
+        },
+        "expected": {
+          "null_at_nodata": true,
+          "validCount": 8
+        },
+        "actual": {
+          "center": null,
+          "validCount": 8
+        },
+        "tolerance": 1e-9,
+        "unit": "-",
+        "note": "NoData 邻接处坡度用可用邻居计算，不对 null 求导",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-SLIDE-01 源/路径/堆积索引有效唯一且非 NoData",
+      "passed": true,
+      "detail": {
+        "input": {
+          "cases": [
+            "out_of_range",
+            "duplicate_source",
+            "bad_path",
+            "duplicate_deposit",
+            "nodata_source"
+          ]
+        },
+        "expected": {
+          "all_rejected": true
+        },
+        "actual": {
+          "rejected": [
+            "out_of_range",
+            "duplicate_source",
+            "bad_path",
+            "duplicate_deposit",
+            "nodata_source"
+          ]
+        },
+        "tolerance": 1e-9,
+        "unit": "-",
+        "note": "索引/唯一性/NoData 全负向",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-SLIDE-02 比例/厚度/卷吸/冲突负向",
+      "passed": true,
+      "detail": {
+        "input": {
+          "cases": [
+            "transfer_zero",
+            "transfer_one",
+            "retention_negative",
+            "thickness_negative",
+            "thickness_nan",
+            "entrainment_nonzero",
+            "deposit_overlap_path",
+            "deposit_overlap_source"
+          ]
+        },
+        "expected": {
+          "all_rejected": true
+        },
+        "actual": {
+          "rejected_count": 8
+        },
+        "tolerance": 1e-9,
+        "unit": "-",
+        "note": "卷吸未实现必须显式为 0",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-SLIDE-03 多源区多路径节点账本与确定性",
+      "passed": true,
+      "detail": {
+        "input": {
+          "sources": [
+            0,
+            5
+          ],
+          "path": [
+            0,
+            1,
+            6,
+            11
+          ],
+          "deposit": [
+            16,
+            17
+          ],
+          "steps": 10
+        },
+        "expected": {
+          "balanceError_m3": 0,
+          "deterministic": true
+        },
+        "actual": {
+          "balanceError_m3": 0,
+          "moved_m3": 1061.4134661120002,
+          "deposit_m3": 270
+        },
+        "tolerance": 1e-9,
+        "unit": "m3",
+        "note": "movedVolume 为累计输运量，不进守恒等式",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-SLIDE-04 路径终点开放流出与堆积对照",
+      "passed": true,
+      "detail": {
+        "input": {
+          "outflowAtLastPathNode": [
+            true,
+            false
+          ]
+        },
+        "expected": {
+          "open_outflow_gt0": true,
+          "closed_deposit_gt0": true
+        },
+        "actual": {
+          "open_outflow_m3": 396.592128,
+          "closed_deposit_m3": 400
+        },
+        "tolerance": 1e-9,
+        "unit": "m3",
+        "note": "终点规则明确区分流出与堆积",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF-SLIDE-05 账本公式本身不能伪造守恒",
+      "passed": true,
+      "detail": {
+        "input": {
+          "initialVolume_m3": 100,
+          "entrainmentVolume_m3": 0,
+          "sourceRemainVolume_m3": 0,
+          "depositVolume_m3": 0,
+          "outflowVolume_m3": 100,
+          "mobileVolume_m3": 0,
+          "movedVolume_m3": -5,
+          "balanceError_m3": 0
+        },
+        "expected": {
+          "ok": false,
+          "has_negative_moved": true
+        },
+        "actual": {
+          "ok": false,
+          "problems": [
+            "negative_moved"
+          ]
+        },
+        "tolerance": 1e-9,
+        "unit": "-",
+        "note": "负累计输运量必须被拒绝",
+        "fail_reason": null
+      }
     },
     {
       "group": "E_cross_engine_static",

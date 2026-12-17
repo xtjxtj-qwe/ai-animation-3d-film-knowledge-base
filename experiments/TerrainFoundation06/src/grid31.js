@@ -52,6 +52,59 @@ export function isBoundary(grid, k) {
   return i === 0 || i === grid.width - 1 || j === 0 || j === grid.height - 1;
 }
 
+/**
+ * Stage31 边界/控制面几何适配层（REVIEW-FIX-02）。
+ * 只读复用 Stage29 samplingLayout；不修改 Stage29 已归档文件。
+ *
+ * 控制域跨度：
+ *  - cell_centered：每个样本代表完整单元，xSpan=dx、ySpan=dy。
+ *  - grid_nodes   ：节点控制面积 corner=dx*dy/4、edge=dx*dy/2、interior=dx*dy；
+ *                   对应 x/y 控制跨度在边界节点为 dx/2、dy/2，内部为 dx、dy。
+ * 外露边界面：左右法向距离 dx/2、上下法向距离 dy/2；面长取控制域切向跨度。
+ * 角点有 west/east 之一与 south/north 之一两个独立面，分别计通量，不重复扣减来源物质。
+ */
+export function controlSpans(grid, k) {
+  if (!['cell_centered', 'grid_nodes'].includes(grid.samplingLayout)) {
+    throw new RangeError('samplingLayout must be cell_centered|grid_nodes');
+  }
+  const { i, j } = sampleXY(grid, k);
+  const isNode = grid.samplingLayout === 'grid_nodes';
+  return {
+    xSpan_m: isNode && (i === 0 || i === grid.width - 1) ? grid.dx_m / 2 : grid.dx_m,
+    ySpan_m: isNode && (j === 0 || j === grid.height - 1) ? grid.dy_m / 2 : grid.dy_m,
+    controlArea_m2: isNode
+      ? ((i === 0 || i === grid.width - 1) ? grid.dx_m / 2 : grid.dx_m)
+        * ((j === 0 || j === grid.height - 1) ? grid.dy_m / 2 : grid.dy_m)
+      : grid.dx_m * grid.dy_m
+  };
+}
+
+/** 外露开放边界面列表（内部样本返回空数组）。 */
+export function openBoundaryFaces(grid, k) {
+  if (!isBoundary(grid, k)) return [];
+  const { i, j } = sampleXY(grid, k);
+  const { xSpan_m, ySpan_m } = controlSpans(grid, k);
+  const faces = [];
+  if (i === 0) faces.push({ direction: 'west', normalDistance_m: grid.dx_m / 2, faceLength_m: ySpan_m, outward: [-1, 0] });
+  if (i === grid.width - 1) faces.push({ direction: 'east', normalDistance_m: grid.dx_m / 2, faceLength_m: ySpan_m, outward: [1, 0] });
+  if (j === 0) faces.push({ direction: 'south', normalDistance_m: grid.dy_m / 2, faceLength_m: xSpan_m, outward: [0, -1] });
+  if (j === grid.height - 1) faces.push({ direction: 'north', normalDistance_m: grid.dy_m / 2, faceLength_m: xSpan_m, outward: [0, 1] });
+  return faces;
+}
+
+/**
+ * 两个正交相邻样本之间的共享控制面长度。
+ * 不用“相邻控制面积平均 / 距离”反推面长，直接由几何跨度取交集。
+ * 对角邻居无单一共享面，返回 0（扩散只在四邻域使用；松弛对角走面积配方）。
+ */
+export function sharedFaceLength(grid, a, b, nb) {
+  const sa = controlSpans(grid, a);
+  const sb = controlSpans(grid, b);
+  if (nb.di !== 0 && nb.dj === 0) return Math.min(sa.ySpan_m, sb.ySpan_m);
+  if (nb.dj !== 0 && nb.di === 0) return Math.min(sa.xSpan_m, sb.xSpan_m);
+  return 0;
+}
+
 export function elevationVolume(grid, elevation = grid.elevation) {
   const w = getSampleAreaWeights(grid);
   let sum = 0;

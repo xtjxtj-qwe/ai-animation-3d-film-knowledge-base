@@ -1,6 +1,6 @@
 // ERO-03-01: repose-angle relaxation on non-uniform grids.
 // Kinematic/empirical P1-P2 approximation. NOT thermal erosion / NOT a landslide solver.
-import { assertValidGrid, getSampleAreaWeights, neighborIndices, isBoundary, elevationVolume } from './grid31.js';
+import { assertValidGrid, getSampleAreaWeights, neighborIndices, elevationVolume, openBoundaryFaces } from './grid31.js';
 
 const DEFAULTS = Object.freeze({
   reposeAngleDeg: 34,
@@ -30,10 +30,35 @@ function exceedance(grid, z, i, j, d, tanTheta) {
   return Math.max(0, (z[i] - z[j]) - d * tanTheta);
 }
 
+function boundaryExceedance(z, i, face, ref, tanTheta) {
+  // 法向距离按面几何：左右 dx/2、上下 dy/2（不再用 min(dx,dy)/2 一刀切）。
+  return Math.max(0, (z[i] - ref) - face.normalDistance_m * tanTheta);
+}
+
+function openBoundaryProposals(grid, z, areas, i, params, tanTheta) {
+  const faces = openBoundaryFaces(grid, i);
+  if (faces.length === 0) return [];
+  const totalLen = faces.reduce((s, f) => s + f.faceLength_m, 0);
+  return faces.flatMap((face) => {
+    const E = boundaryExceedance(z, i, face, params.boundaryReferenceElevation_m, tanTheta);
+    if (!(E > 0)) return [];
+    // 角点有两个独立外露面：按各自面长占比分摊控制面积，避免同一来源被整额重复扣减。
+    const share = totalLen > 0 ? face.faceLength_m / totalLen : 1 / faces.length;
+    return [{
+      from: i,
+      to: -1,
+      volume_m3: params.alpha * areas[i] * E * share,
+      kind: 'outflow',
+      direction: face.direction,
+      faceLength_m: face.faceLength_m,
+      normalDistance_m: face.normalDistance_m
+    }];
+  });
+}
+
 function proposalsFrom(grid, z, areas, params, tanTheta) {
   const proposals = [];
   const n = z.length;
-  const half = Math.min(grid.dx_m, grid.dy_m) / 2;
   for (let i = 0; i < n; i++) {
     if (z[i] === null) continue;
     for (const nb of neighborIndices(grid, i, { diagonal: params.diagonal })) {
@@ -48,16 +73,8 @@ function proposalsFrom(grid, z, areas, params, tanTheta) {
         });
       }
     }
-    if (params.boundary === 'open' && isBoundary(grid, i)) {
-      const E = Math.max(0, (z[i] - params.boundaryReferenceElevation_m) - half * tanTheta);
-      if (E > 0) {
-        proposals.push({
-          from: i,
-          to: -1,
-          volume_m3: params.alpha * areas[i] * E,
-          kind: 'outflow'
-        });
-      }
+    if (params.boundary === 'open') {
+      proposals.push(...openBoundaryProposals(grid, z, areas, i, params, tanTheta));
     }
   }
   return proposals;
@@ -77,16 +94,17 @@ function capBySource(proposals, z, areas, floor) {
 
 function maxExceedance(grid, z, tanTheta, params) {
   let maxE = 0;
-  const half = Math.min(grid.dx_m, grid.dy_m) / 2;
   for (let i = 0; i < z.length; i++) {
     if (z[i] === null) continue;
     for (const nb of neighborIndices(grid, i, { diagonal: params.diagonal })) {
       const E = exceedance(grid, z, i, nb.index, nb.distance_m, tanTheta);
       if (E > maxE) maxE = E;
     }
-    if (params.boundary === 'open' && isBoundary(grid, i)) {
-      const Eout = Math.max(0, (z[i] - params.boundaryReferenceElevation_m) - half * tanTheta);
-      if (Eout > maxE) maxE = Eout;
+    if (params.boundary === 'open') {
+      for (const face of openBoundaryFaces(grid, i)) {
+        const Eout = boundaryExceedance(z, i, face, params.boundaryReferenceElevation_m, tanTheta);
+        if (Eout > maxE) maxE = Eout;
+      }
     }
   }
   return maxE;
@@ -105,6 +123,7 @@ export function relaxRepose(grid, options = {}) {
   const z = grid.elevation.slice();
   const initialVolume = elevationVolume(grid, z);
   let outflow = 0;
+  const outflowByDirection = { west: 0, east: 0, south: 0, north: 0 };
   let transferred = 0;
   let iterations = 0;
   let maxE = maxExceedance(grid, z, tanTheta, params);
@@ -124,7 +143,10 @@ export function relaxRepose(grid, options = {}) {
       for (const p of proposals) {
         dz[p.from] -= p.volume_m3 / areas[p.from];
         if (p.to >= 0) dz[p.to] += p.volume_m3 / areas[p.to];
-        else outflow += p.volume_m3;
+        else {
+          outflow += p.volume_m3;
+          if (p.direction) outflowByDirection[p.direction] += p.volume_m3;
+        }
         transferred += p.volume_m3;
       }
       for (let k = 0; k < z.length; k++) if (z[k] !== null) z[k] += dz[k];
@@ -145,6 +167,7 @@ export function relaxRepose(grid, options = {}) {
           const v = p.volume_m3;
           z[p.from] -= v / areas[p.from];
           outflow += v;
+          if (p.direction) outflowByDirection[p.direction] += v;
           transferred += v;
         }
       }
@@ -159,6 +182,7 @@ export function relaxRepose(grid, options = {}) {
     initialElevationVolume_m3: initialVolume,
     finalElevationVolume_m3: finalVolume,
     outflowVolume_m3: outflow,
+    outflowByDirection_m3: outflowByDirection,
     transferredVolume_m3: transferred,
     conservationError_m3: initialVolume - (finalVolume + outflow),
     iterations,
