@@ -1,6 +1,6 @@
 {
   "schema": "terrain-stage27-test-summary-v1",
-  "generated_at": "2026-12-16T19:08:53.061Z",
+  "generated_at": "2026-12-17T00:36:45.429Z",
   "node_version": "v22.23.2",
   "branch": "learning/terrain-foundation-02",
   "preliminary": false,
@@ -40,8 +40,8 @@
       "script": "tests/test_dem.mjs",
       "report": "validation/dem_tests.json",
       "exit_code": 0,
-      "total": 9,
-      "passed": 9,
+      "total": 19,
+      "passed": 19,
       "failed": 0,
       "ok": true
     },
@@ -99,8 +99,8 @@
   "totals": {
     "suites": 9,
     "suites_ok": 9,
-    "checks": 82,
-    "passed": 82,
+    "checks": 92,
+    "passed": 92,
     "failed": 0
   },
   "all_ok": true,
@@ -356,6 +356,66 @@
           "pass": true,
           "target": "非法 DEM 数据集与 nodata 明确拒绝",
           "cannot_prove": "只证明本地输入校验；不证明任意未知 DEM 格式和异常策略"
+        },
+        {
+          "id": "DEM-10",
+          "pass": true,
+          "target": "X 方向间距与预期局部米制 dx 一致（非统一平均值）",
+          "cannot_prove": "仅证明局部等距圆柱近似下的 dx 计算与顶点 X 间距一致；不证明严格投影/GIS 坐标精度"
+        },
+        {
+          "id": "DEM-11",
+          "pass": true,
+          "target": "Y 方向间距与预期局部米制 dy 一致（非统一平均值）",
+          "cannot_prove": "仅证明局部等距圆柱近似下的 dy 计算与顶点 Y 间距一致；不证明严格投影/GIS 坐标精度"
+        },
+        {
+          "id": "DEM-12",
+          "pass": true,
+          "target": "X/Y 间距不等时不得用统一平均格距；首末行列物理范围与经纬度换算一致",
+          "cannot_prove": "仅证明局部教学窗口范围换算一致；不代表投影变形评估或 GIS 交叉验证"
+        },
+        {
+          "id": "DEM-13",
+          "pass": true,
+          "target": "非等距 DEM 网格三角形拓扑有效",
+          "cannot_prove": "仅证明网格拓扑与三角形绕序有效；不代表渲染质量或测绘成果"
+        },
+        {
+          "id": "DEM-14",
+          "pass": true,
+          "target": "网格法线有效且梯度法线分别使用 dx 与 dy",
+          "cannot_prove": "仅证明法线数学计算与 dx/dy 一致且有效；不证明光照/阴影视觉效果或法线贴图"
+        },
+        {
+          "id": "DEM-15",
+          "pass": true,
+          "target": "修正前后原始高程数据与统计一致",
+          "cannot_prove": "仅证明高程数组与统计未被修正改变；不代表高程绝对精度或基准正确性"
+        },
+        {
+          "id": "DEM-16",
+          "pass": true,
+          "target": "可读的非等距网格几何检查报告与修正前证据存在",
+          "cannot_prove": "仅证明报告/快照文件存在并与当前构建一致；不替代人工审核"
+        },
+        {
+          "id": "DEM-17",
+          "pass": true,
+          "target": "非等距网格构建拒绝非法参数与统一平均格距回退",
+          "cannot_prove": "仅证明入口拒绝非法参数与错误统一格距回退；不证明任意异常输入覆盖"
+        },
+        {
+          "id": "DEM-18",
+          "pass": true,
+          "target": "原始 EPSG:4326 数据文件与 ASCII 未修改",
+          "cannot_prove": "仅证明本地原始数据文件未改动；不证明数据来源本身精度或合规"
+        },
+        {
+          "id": "DEM-19",
+          "pass": true,
+          "target": "Stage 26 原始源码与资产哈希不变",
+          "cannot_prove": "仅证明列出的 Stage 26 文件哈希未变；不能替代完整仓库历史审计"
         }
       ]
     },
@@ -531,7 +591,7 @@
           "id": "WEB-05",
           "pass": true,
           "target": "真实 DEM 采样数据在 Three.js 中加载并显示",
-          "cannot_prove": "仅证明真实 DEM 采样与可视化管线；不证明测绘精度、CRS 转换或 DTM 正确性"
+          "cannot_prove": "仅证明真实 DEM 采样、非等距网格坐标与可视化管线；不证明测绘精度、严格 CRS 转换或 DTM 正确性"
         },
         {
           "id": "WEB-06",

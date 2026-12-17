@@ -2759,7 +2759,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - `TERR-04 峡谷、悬崖与陡坡`：`knowledge/TERR-04_峡谷悬崖与陡坡.md`、`lessons/TERR-04.md`、`TERR_04/README.md`。
 - `TERR-05 河流、湖泊与海岸`：`knowledge/TERR-05_河流湖泊与海岸.md`、`lessons/TERR-05.md`、`TERR_05/README.md`。
 - `TERR-06 岩石、土壤与地表材质`：`knowledge/TERR-06_岩石土壤与地表材质.md`、`lessons/TERR-06.md`、`TERR_06/README.md`。
-- 专项报告：`reports/STAGE27_REPORT.md`、`reports/STAGE27_TEST_REPORT.md`、`reports/TASK_A_REAL_DEM_REPORT.md`、`reports/TASK_B_MESH_ADVANCED_REPORT.md`、`reports/TASK_C_CROSS_MODULE_REPORT.md`；证据 `evidence/EVIDENCE_INDEX.md`。
+- 专项报告：`reports/STAGE27_REPORT.md`、`reports/STAGE27_TEST_REPORT.md`、`reports/TASK_A_REAL_DEM_REPORT.md`、`reports/DEM_X_Y_SPACING_INVESTIGATION.md`、`reports/TASK_B_MESH_ADVANCED_REPORT.md`、`reports/TASK_C_CROSS_MODULE_REPORT.md`；证据 `evidence/EVIDENCE_INDEX.md`。
 
 ### 47.2 模块、资产与验证摘要
 
@@ -2767,12 +2767,13 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **TERR-04**：V/U/箱形峡谷（49×49、10 m，2401v/4608t；max slope 58.967°/63.345°/81.415°；flat_floor_fraction 0.10/0.364/0.714）；近垂直崖壁/陡坡/崩积坡（49×41、8 m，2009v/3840t；max slope 81.336°/50.034°/81.155°；陡坡诊断 mismatch 0）。
 - **TERR-05**：河流上游→下游水位 36→8 m、宽 37.44→66.04 m、深 4.9→9.1 m（水面 98v/96t）；湖泊湖心 18 m、水位 42 m、最大水深 24 m、岸线 122 段、几何容量代理 850836.8（水面 49v/48t）；海岸岸线 45 段、沙滩最大坡度 8.03°、崖带 74.691°（水面 170v/288t）；3 个水体材质预设校验 ok。教学形态表达，**非真实水文/水力计算**。
 - **TERR-06**：5 PBR 材质（rock/soil/grass/sand/gravel）、5 混合模式（elevation/slope/aspect/height_slope/combined）；无负权重、权重和误差 0、接缝一致性 max_delta=0、三平面权重和=1；combined 最大邻接权重差 0.812（≤0.9），slope 在离散陡崖处阶跃 1.0 属几何阶跃并拆分报告字段；岩层 4 层/节理 2 组/平均裂隙密度 0.295。
-- **TASK-A 真实 DEM**：Open-Meteo Elevation API（底层 Copernicus DEM GLO-90；3 arcsec/约 90 m；EPSG:4326；EGM2008；DSM；Free & Open）；Mount Rainier 窗口 17×17=289 点，实际 cell 233.3 m，高程 2882–4399 m，relief 1517 m，mean 3688.315 m；获取时间 2026-12-16T18:47:23.319Z，SHA256 前缀 `75db08811f2b4005`；网格 289v/512t；仅验证采样/坐标/网格/可视化管线，GAP-189 保持 OPEN。
+- **TASK-A 真实 DEM（含 DEM-XY-01 修正）**：Open-Meteo Elevation API（底层 Copernicus DEM GLO-90；3 arcsec/约 90 m；EPSG:4326；EGM2008；DSM；Free & Open）；Mount Rainier 窗口 17×17=289 点。**DEM-XY-01**：网格由统一平均 `cell_size_m=233.3 m` 修正为 X/Y 独立局部米制非等距网格 `dx=190.332348 m`、`dy=276.35 m`（`x(i)=i*dx, y(j)=j*dy, z=原始高程`；物理范围 **3045.3176×4421.6 m**，Y/X 宽高比 1.451934，dx/dy≈0.688737；`cell_size_m=null`、`non_uniform_grid=true`），旧错误平面范围 3732.8×3732.8 m 与平均格距末列/末行误差约 ±688.141216 m 保留为修正前证据；高程 2882–4399 m，relief 1517 m，mean 3688.315 m；获取时间 2026-12-16T18:47:23.319Z，SHA256 前缀 `75db08811f2b4005`；网格 289v/512t、CCW 512/512、法线 invalid 0；几何报告 `validation/dem_nonuniform_geometry_report.json`、修正前快照 `validation/pre_fix_dem_geometry_snapshot.json`、旧报告副本 `reports/archive/TASK_A_REAL_DEM_REPORT_pre_DEM-XY-01.md`；局部等距圆柱近似仅适用于当前教学小窗口 lat 46.83～46.87 / lon −121.78～−121.74，不代表标准投影/测绘/工程精度；GAP-183、GAP-189 保持 OPEN。
 - **TASK-B 网格进阶**：面积加权法线使 karst 失配 3→0（min dot −0.1078→0.0798，**不改拓扑/不翻转**，Stage 26 原始 3 异常记录保留）；约束 TIN box_canyon 2466v/4736t、约束边 64/64；红绿细分 talus 3840→4160t、2170v、非流形 0、tjunction false；独立崖面 160v/80t、顶/脚接缝误差 0、ok=true；GAP-186 保持 OPEN。
 - **TASK-C 跨模块**：3 模块 / 85 构件（49 terrain_patch + 32 road + 4 river）/ 2 关系；道路–地形最大间隙 0 m（容差 0.05）；河道中心地形 15 m < 水位 22 m、两岸 32.698/32.696 m > 水位；原模块哈希回归通过；GAP-187/181 保持 OPEN。
 - **资产/Blender**：`assets/TERRAIN02_stage27_library.blend` 18/18 对象 ok、28933 顶点/54976 三角形、`winding_negative_total=0`、重开验证通过；10 材质全部含 Principled BSDF，5 PBR 材质含 TexCoord→Mapping→Noise/Voronoi→Bump 节点；`validation/stage27_blender_report.json`。
 - **Three.js**：`src/scenes/terrain27.html` + `terrain27_scene.js`（`window.TERRAIN27`）；headless Chrome QA 11/11 PASS + 12 张截图 + 0 页面异常；`validation/browser_qa_report.json`。
-- **测试**：TERR-04 10/10、TERR-05 10/10、TERR-06 10/10、DEM 9/9、网格进阶 9/9、GEN-TER 回归 6/6、跨模块 6/6、浏览器 QA 11/11、文档检查 11/11；全量 9/9 套件 **82/82 PASS**；详见 `validation/stage27_test_summary.json`；TERR-03 §7 旧性能数字一致性由 DOC-11（`validation/terr03_perf_sync.json`）核验。
+- **测试**：TERR-04 10/10、TERR-05 10/10、TERR-06 10/10、DEM 19/19（含 DEM-XY-01 新增 DEM-10～19）、网格进阶 9/9、GEN-TER 回归 6/6、跨模块 6/6、浏览器 QA 11/11、文档检查 11/11；全量 9/9 套件 **92/92 PASS**；详见 `validation/stage27_test_summary.json`；TERR-03 §7 旧性能数字一致性由 DOC-11（`validation/terr03_perf_sync.json`）核验。
+- **DEM-XY-01 独立审核修正**：非等距 X/Y 网格实现（`gridSpacingMeters`、`buildNonUniformDemMesh`、`nonUniformGeometryReport`）、Blender `dem_spacing_check` bounds `[0, 0, 2882, 3045.3176, 4421.6, 4399]`、Three.js WEB-05 断言 dx/dy/extents/aspect/display scale、原始数据未修改、Stage 26 源码/资产哈希不变（DEM-18/19）；修正前证据保留；不关闭 GAP-183/189，不提升真实性等级；完成后提交并推送，等待再次独立审核。
 
 ### 47.3 GAP、真实性与后续
 

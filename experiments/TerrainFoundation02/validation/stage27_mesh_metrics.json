@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-16T19:01:25.057Z",
+  "generated_at": "2026-12-17T00:32:06.865Z",
   "schema": "terrain-stage27-metrics-v1",
   "node_version": "v22.23.2",
   "units": "SI m",
@@ -7,24 +7,24 @@
   "baseline_commit": "bb775ff7ad267064d7d2550829d5de1f02264aad",
   "truthfulness_level": "GEOMETRY_VALIDATED",
   "timings": {
-    "terr04_v_canyon_mesh_ms": 4.6,
-    "terr04_u_canyon_mesh_ms": 4.609,
-    "terr04_box_canyon_mesh_ms": 1.416,
-    "terr04_vertical_cliff_mesh_ms": 1.87,
-    "terr04_steep_slope_mesh_ms": 0.311,
-    "terr04_talus_apron_mesh_ms": 0.313,
-    "terr05_river_terrain_ms": 2.624,
-    "terr05_lake_terrain_ms": 2.39,
-    "terr05_coast_terrain_ms": 2.088,
-    "terr06_talus_material_mesh_ms": 1.835,
-    "taskA_dem_validate_ms": 1.344,
-    "taskA_dem_mesh_ms": 2.486,
-    "taskA_dem_compare_ms": 2.914,
-    "taskB_improved_normal_ms": 4.065,
-    "taskB_breakline_tin_ms": 577.852,
-    "taskB_subdivide_steep_ms": 13.915,
-    "taskB_extract_cliff_wall_ms": 0.695,
-    "taskC_cross_module_ms": 4.561
+    "terr04_v_canyon_mesh_ms": 7.163,
+    "terr04_u_canyon_mesh_ms": 5.836,
+    "terr04_box_canyon_mesh_ms": 2.29,
+    "terr04_vertical_cliff_mesh_ms": 2.71,
+    "terr04_steep_slope_mesh_ms": 0.413,
+    "terr04_talus_apron_mesh_ms": 0.536,
+    "terr05_river_terrain_ms": 3.377,
+    "terr05_lake_terrain_ms": 4.942,
+    "terr05_coast_terrain_ms": 1.633,
+    "terr06_talus_material_mesh_ms": 0.725,
+    "taskA_dem_validate_ms": 1.108,
+    "taskA_dem_mesh_ms": 3.473,
+    "taskA_dem_compare_ms": 0.461,
+    "taskB_improved_normal_ms": 5.589,
+    "taskB_breakline_tin_ms": 732.214,
+    "taskB_subdivide_steep_ms": 14.464,
+    "taskB_extract_cliff_wall_ms": 1.445,
+    "taskC_cross_module_ms": 7.01
   },
   "courses": {
     "terr04": {
@@ -33,7 +33,7 @@
         "mesh": {
           "vertices": 2401,
           "triangles": 4608,
-          "build_ms": 4.236999999999995,
+          "build_ms": 6.285799999999995,
           "validation": {
             "ok": true,
             "errors": [],
@@ -118,7 +118,7 @@
         "mesh": {
           "vertices": 2401,
           "triangles": 4608,
-          "build_ms": 4.460700000000003,
+          "build_ms": 5.689799999999991,
           "validation": {
             "ok": true,
             "errors": [],
@@ -203,7 +203,7 @@
         "mesh": {
           "vertices": 2401,
           "triangles": 4608,
-          "build_ms": 1.3375000000000057,
+          "build_ms": 2.1487999999999943,
           "validation": {
             "ok": true,
             "errors": [],
@@ -288,7 +288,7 @@
         "mesh": {
           "vertices": 2009,
           "triangles": 3840,
-          "build_ms": 1.754700000000014,
+          "build_ms": 2.5596999999999923,
           "validation": {
             "ok": true,
             "errors": [],
@@ -411,7 +411,7 @@
         "mesh": {
           "vertices": 2009,
           "triangles": 3840,
-          "build_ms": 0.2886000000000024,
+          "build_ms": 0.3923000000000343,
           "validation": {
             "ok": true,
             "errors": [],
@@ -534,7 +534,7 @@
         "mesh": {
           "vertices": 2009,
           "triangles": 3840,
-          "build_ms": 0.2960999999999956,
+          "build_ms": 0.5088999999999828,
           "validation": {
             "ok": true,
             "errors": [],
@@ -660,7 +660,7 @@
         "terrain_mesh": {
           "vertices": 2401,
           "triangles": 4608,
-          "build_ms": 2.485800000000012,
+          "build_ms": 3.1441999999999553,
           "validation": {
             "ok": true,
             "errors": [],
@@ -746,7 +746,7 @@
         "terrain_mesh": {
           "vertices": 2401,
           "triangles": 4608,
-          "build_ms": 2.2911999999999466,
+          "build_ms": 4.773400000000038,
           "validation": {
             "ok": true,
             "errors": [],
@@ -823,7 +823,7 @@
         "terrain_mesh": {
           "vertices": 2401,
           "triangles": 4608,
-          "build_ms": 1.981999999999971,
+          "build_ms": 1.5394000000000005,
           "validation": {
             "ok": true,
             "errors": [],
@@ -908,7 +908,7 @@
       "mesh": {
         "vertices": 2009,
         "triangles": 3840,
-        "build_ms": 1.7246000000000095,
+        "build_ms": 0.5577999999999861,
         "validation": {
           "ok": true,
           "errors": [],
@@ -1361,13 +1361,23 @@
     "grid": {
       "width": 17,
       "height": 17,
-      "cell_size_m": 233.3,
-      "crs": "EPSG:4326 (WGS84) -> local equirectangular meters (teaching approximation)"
+      "dx_m": 190.332348,
+      "dy_m": 276.35,
+      "extent_x_m": 3045.3176,
+      "extent_y_m": 4421.6,
+      "aspect_ratio_y_over_x": 1.451934,
+      "spacing_ratio_x_over_y": 0.688737,
+      "cell_size_m": null,
+      "non_uniform_grid": true,
+      "spacing_mode": "non_uniform_equirectangular_xy",
+      "crs": "EPSG:4326 (WGS84) -> local equirectangular meters (teaching approximation, near region center only)",
+      "grid_mapping": "x(i)=i*dx, y(j)=j*dy, z(i,j)=raw elevation(i,j), with j south->north",
+      "validity_scope": "local teaching window only (lat 46.83-46.87, lon -121.78--121.74); not GIS/survey/engineering projection; no datum transformation"
     },
     "mesh": {
       "vertices": 289,
       "triangles": 512,
-      "build_ms": 0.5536999999999921,
+      "build_ms": 0.6970000000000027,
       "validation": {
         "ok": true,
         "errors": [],
@@ -1380,7 +1390,7 @@
           "normal_invalid": 0,
           "boundary_edges": 64,
           "non_manifold_edges": 0,
-          "area_m2": 17386411.15930653,
+          "area_m2": 16561261.747231115,
           "min_z_m": 2882,
           "max_z_m": 4399,
           "bounds_m": {
@@ -1390,8 +1400,8 @@
               2882
             ],
             "max": [
-              3732.8,
-              3732.8,
+              3045.317568,
+              4421.6,
               4399
             ]
           },
@@ -1405,12 +1415,91 @@
           2882
         ],
         "max": [
-          3732.8,
-          3732.8,
+          3045.3176,
+          4421.6,
           4399
         ]
       },
-      "normals_kind": "grid_gradient_analytic"
+      "normals_kind": "grid_gradient_analytic_nonuniform_xy",
+      "mesh_mode": "nonuniform_xy",
+      "dx_m": 190.332348,
+      "dy_m": 276.35,
+      "extent_x_m": 3045.3176,
+      "extent_y_m": 4421.6,
+      "aspect_ratio_x_over_y": 0.688737,
+      "aspect_ratio_y_over_x": 1.451934
+    },
+    "geometry_report_ok": true,
+    "geometry_report": {
+      "ok": true,
+      "formula": {
+        "x": "x(i)=i*dx",
+        "y": "y(j)=j*dy",
+        "z": "z(i,j)=raw elevation(i,j)*heightScale",
+        "normals": "dz/dx uses dx, dz/dy uses dy"
+      },
+      "grid": {
+        "width": 17,
+        "height": 17,
+        "dx_m": 190.332348,
+        "dy_m": 276.35,
+        "extent_x_m": 3045.317568,
+        "extent_y_m": 4421.6,
+        "spacing_ratio_x_over_y": 0.688737,
+        "extent_aspect_y_over_x": 1.451934,
+        "cell_size_m": null,
+        "non_uniform_grid": true
+      },
+      "actual": {
+        "x_spacing_min_m": 190.332348,
+        "x_spacing_max_m": 190.332348,
+        "y_spacing_min_m": 276.35,
+        "y_spacing_max_m": 276.35,
+        "max_dx_error_m": 0,
+        "max_dy_error_m": 0,
+        "first_last_x_m": [
+          0,
+          3045.317568
+        ],
+        "first_last_y_m": [
+          0,
+          4421.6
+        ],
+        "x_columns": 17,
+        "y_rows": 17
+      },
+      "bounds": {
+        "min": [
+          0,
+          0,
+          2882
+        ],
+        "max": [
+          3045.3176,
+          4421.6,
+          4399
+        ]
+      },
+      "topology": {
+        "vertices": 289,
+        "triangles": 512,
+        "ccw_up_triangles": 512,
+        "non_ccw_or_degenerate": 0,
+        "validate_mesh_ok": true,
+        "validate_errors": []
+      },
+      "normals": {
+        "valid_unit_up": 289,
+        "invalid": 0
+      },
+      "spacing_not_average": {
+        "unequal_xy": true,
+        "average_cell_m": 233.341174,
+        "if_x_used_average_error_at_last_col_m": 688.141216,
+        "if_y_used_average_error_at_last_row_m": -688.141216
+      },
+      "truthfulness_level": "GEOMETRY_VALIDATED",
+      "scope_note": "报告仅证明非等距 DEM 网格的 X/Y 格距、拓扑、法线与包围盒；不代表测绘/工程精度，不关闭 GAP-183/GAP-189"
     },
     "source": {
       "provider": "Open-Meteo Elevation API",
@@ -1448,7 +1537,12 @@
         "source_type": "real_dem_sampled_dsm",
         "width": 17,
         "height": 17,
-        "cell_size_m": 233.3,
+        "dx_m": 190.332348,
+        "dy_m": 276.35,
+        "extent_x_m": 3045.3176,
+        "extent_y_m": 4421.6,
+        "cell_size_m": null,
+        "non_uniform_grid": true,
         "stats": {
           "valid_count": 289,
           "nodata_count": 0,
@@ -1478,10 +1572,13 @@
       },
       "differences": {
         "real_minus_synthetic_relief_m": 1410.9,
-        "resolution_ratio_cell_m": 23.33,
+        "resolution_ratio_dx_vs_synthetic_cell": 19.033,
+        "resolution_ratio_dy_vs_synthetic_cell": 27.635,
+        "resolution_ratio_equivalent_cell_m": 22.934,
+        "equivalent_square_cell_only_for_ratio_m": 229.343,
         "data_origin": "real_sampled_dem_vs_synthetic_parametric"
       },
-      "note": "对照仅证明真实数据管线可以接入并与合成教学地形区分；不证明真实 DEM 的绝对高程/定位精度或工程适用性"
+      "note": "对照仅证明真实数据管线可以接入并与合成教学地形区分；不证明真实 DEM 的绝对高程/定位精度或工程适用性；等效方格仅用于比例对照，不是网格实际格距"
     }
   },
   "summary": {
@@ -1495,8 +1592,8 @@
   "assets": {
     "stage27_assets": {
       "path": "assets/stage27_assets.json",
-      "bytes": 5254827,
-      "sha256": "9b760c53c084222fe2597651c96d55331e8fed0854964fe38e77d92fa6a25c33"
+      "bytes": 5259413,
+      "sha256": "eb009ccf709216ba72d3d2d78e28dca751100932429263cb5bf3e8afd18a2f9b"
     }
   }
 }

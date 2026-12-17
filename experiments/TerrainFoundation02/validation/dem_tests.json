@@ -1,9 +1,9 @@
 {
   "schema": "terrain-stage27-test-v1",
   "test_suite": "TERR DEM real data adapter",
-  "generated_at": "2026-12-16T19:08:42.949Z",
-  "total": 9,
-  "passed": 9,
+  "generated_at": "2026-12-17T00:36:30.597Z",
+  "total": 19,
+  "passed": 19,
   "failed": 0,
   "ok": true,
   "task": "TASK-A",
@@ -95,13 +95,23 @@
             "mean_m": 3688.315
           },
           "georef": {
-            "crs": "EPSG:4326 (WGS84) -> local equirectangular meters (teaching approximation)",
+            "crs": "EPSG:4326 (WGS84) -> local equirectangular meters (teaching approximation, near region center only)",
             "source_crs": "EPSG:4326 (WGS84)",
             "origin_lon_deg": -121.78,
             "origin_lat_deg": 46.83,
-            "cell_size_m": 233.3,
-            "dx_m": 190.332,
+            "center_lat_deg": 46.85,
+            "spacing_lon_deg": 0.0025,
+            "spacing_lat_deg": 0.0025,
+            "cell_size_m": null,
+            "dx_m": 190.332348,
             "dy_m": 276.35,
+            "extent_x_m": 3045.3176,
+            "extent_y_m": 4421.6,
+            "aspect_ratio_y_over_x": 1.451934,
+            "spacing_mode": "non_uniform_equirectangular_xy",
+            "grid_mapping": "x(i)=i*dx, y(j)=j*dy, z(i,j)=raw elevation(i,j), with j south->north",
+            "validity_scope": "local teaching window only (lat 46.83-46.87, lon -121.78--121.74); not GIS/survey/engineering projection; no datum transformation",
+            "approximation_note": "dx uses cos(center latitude); within small window cos(lat) variation is small but not zero; use strict projected CRS for wider areas or engineering uses",
             "horizontal_unit": "m (local teaching projection)",
             "vertical_unit": "m",
             "vertical_datum": "EGM2008"
@@ -163,7 +173,7 @@
               "normal_invalid": 0,
               "boundary_edges": 64,
               "non_manifold_edges": 0,
-              "area_m2": 17386411.15930653,
+              "area_m2": 16561261.747231115,
               "min_z_m": 2882,
               "max_z_m": 4399,
               "bounds_m": {
@@ -173,8 +183,8 @@
                   2882
                 ],
                 "max": [
-                  3732.8,
-                  3732.8,
+                  3045.317568,
+                  4421.6,
                   4399
                 ]
               },
@@ -188,8 +198,8 @@
               2882
             ],
             "max": [
-              3732.8,
-              3732.8,
+              3045.3176,
+              4421.6,
               4399
             ]
           },
@@ -221,7 +231,12 @@
             "source_type": "real_dem_sampled_dsm",
             "width": 17,
             "height": 17,
-            "cell_size_m": 233.3,
+            "dx_m": 190.332348,
+            "dy_m": 276.35,
+            "extent_x_m": 3045.3176,
+            "extent_y_m": 4421.6,
+            "cell_size_m": null,
+            "non_uniform_grid": true,
             "stats": {
               "valid_count": 289,
               "nodata_count": 0,
@@ -251,7 +266,10 @@
           },
           "differences": {
             "real_minus_synthetic_relief_m": 1156.62,
-            "resolution_ratio_cell_m": 7.777,
+            "resolution_ratio_dx_vs_synthetic_cell": 6.344,
+            "resolution_ratio_dy_vs_synthetic_cell": 9.212,
+            "resolution_ratio_equivalent_cell_m": 7.645,
+            "equivalent_square_cell_only_for_ratio_m": 229.343,
             "data_origin": "real_sampled_dem_vs_synthetic_parametric"
           }
         }
@@ -264,19 +282,20 @@
       "area": "TERR-DEM",
       "target": "真实 DEM 验证范围与禁止夸大声明",
       "method": "provenanceReport(dataset, grid, meshValidation)",
-      "expected": "ok=true；not_proven 明确列出绝对精度/DTM/水文/工程；truthfulness_level 仍 GPU GEOMETRY_VALIDATED",
+      "expected": "ok=true；not_proven 明确列出绝对精度/DTM/水文/工程；truthfulness_level 仍为 GEOMETRY_VALIDATED",
       "actual": {
         "ok": true,
         "detail": {
           "ok": true,
           "source": "Copernicus DEM GLO-90 (COP-DEM GLO-90)",
-          "validation_scope": "real DEM sampling pipeline + local teaching coordinate conversion + 3D visualization only",
+          "validation_scope": "real DEM sampling pipeline + local teaching coordinate conversion (non-uniform dx/dy) + 3D visualization only",
           "not_proven": [
             "absolute vertical accuracy",
             "horizontal georeferencing precision",
             "bare-earth DTM fidelity (product is DSM)",
             "hydrologic connectivity",
-            "engineering design use"
+            "engineering design use",
+            "strict projection / datum transformation"
           ],
           "truthfulness_level": "GEOMETRY_VALIDATED",
           "mesh_ok": true
@@ -306,6 +325,257 @@
       },
       "pass": true,
       "cannot_prove": "只证明本地输入校验；不证明任意未知 DEM 格式和异常策略"
+    },
+    {
+      "id": "DEM-10",
+      "area": "TERR-DEM",
+      "target": "X 方向间距与预期局部米制 dx 一致（非统一平均值）",
+      "method": "检查 grid.dx_m、mesh 顶点 X 列间距、gridSpacingMeters 与经纬度公式",
+      "expected": "dx=spacing_lon*111320*cos(中心纬度)；17 列每列 x=i*dx，最大误差 <1e-4 m；dx≠(dx+dy)/2",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "expected_dx_m": 190.332348,
+          "grid_dx_m": 190.332348,
+          "steps_minus_expected_max": 0,
+          "last_x_m": 3045.317568,
+          "expected_last_x_m": 3045.317568,
+          "average_if_wrong_m": 233.341174,
+          "differs_from_average": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明局部等距圆柱近似下的 dx 计算与顶点 X 间距一致；不证明严格投影/GIS 坐标精度"
+    },
+    {
+      "id": "DEM-11",
+      "area": "TERR-DEM",
+      "target": "Y 方向间距与预期局部米制 dy 一致（非统一平均值）",
+      "method": "检查 grid.dy_m、mesh 顶点 Y 行间距、gridSpacingMeters 与经纬度公式",
+      "expected": "dy=spacing_lat*110540；17 行每行 y=j*dy，最大误差 <1e-4 m；dy≠平均值",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "expected_dy_m": 276.35,
+          "grid_dy_m": 276.35,
+          "steps_minus_expected_max": 0,
+          "last_y_m": 4421.6,
+          "expected_last_y_m": 4421.6,
+          "average_if_wrong_m": 233.341174,
+          "differs_from_average": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明局部等距圆柱近似下的 dy 计算与顶点 Y 间距一致；不证明严格投影/GIS 坐标精度"
+    },
+    {
+      "id": "DEM-12",
+      "area": "TERR-DEM",
+      "target": "X/Y 间距不等时不得用统一平均格距；首末行列物理范围与经纬度换算一致",
+      "method": "比对 grid 范围、mesh bounds 与经纬度窗口换算；检查旧平均格距造成的边界误差",
+      "expected": "extent_x=(lon_max-lon_min)*111320*cos(lat_c)=3045.317568 m；extent_y=(lat_max-lat_min)*110540=4421.6 m；不含单一 cell_size_m；平均方案误差 ±688.141 m 被记录",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "expected_extent_x_from_lonlat_m": 3045.317566,
+          "expected_extent_y_from_lonlat_m": 4421.6,
+          "grid_extent_m": [
+            3045.3176,
+            4421.6
+          ],
+          "mesh_bounds_max": [
+            3045.3176,
+            4421.6,
+            4399
+          ],
+          "extent_aspect_y_over_x": 1.451934,
+          "dx_dy_ratio": 0.688737,
+          "if_average_x_error_m": 688.141216,
+          "if_average_y_error_m": -688.141216
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明局部教学窗口范围换算一致；不代表投影变形评估或 GIS 交叉验证"
+    },
+    {
+      "id": "DEM-13",
+      "area": "TERR-DEM",
+      "target": "非等距 DEM 网格三角形拓扑有效",
+      "method": "validateMesh + 几何报告 CCW/边统计",
+      "expected": "289 顶点/512 三角形；全部三角形 XY 有向面积为正（统一朝上 CCW）；validateMesh ok；无退化/非流形/重复",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "validation_ok": true,
+          "errors": [],
+          "vertices": 289,
+          "triangles": 512,
+          "ccw_triangles": 512,
+          "non_ccw": 0,
+          "non_manifold_edges": 0,
+          "boundary_edges": 64,
+          "mean_triangle_xy_area_m2": 26299.1722,
+          "expected_half_dx_times_dy_m2": 26299.1722
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明网格拓扑与三角形绕序有效；不代表渲染质量或测绘成果"
+    },
+    {
+      "id": "DEM-14",
+      "area": "TERR-DEM",
+      "target": "网格法线有效且梯度法线分别使用 dx 与 dy",
+      "method": "validateMesh 法线检查 + 独立按 dx/dy 重算参考法线 + 对比错误平均格距法线",
+      "expected": "全部法线有限、单位长度、nz>0；与按 dx/dy 独立重算法线最大分量差 <1e-5；若误用平均格距则差异 >1e-3",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "normals_checked": 289,
+          "invalid_unit": 0,
+          "max_component_diff_vs_dx_dy_reference": 0,
+          "max_component_diff_vs_average_spacing_reference": 0.102515,
+          "reference_uses": "dx for dz/dx and dy for dz/dy",
+          "average_diff_gt_1e_3": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明法线数学计算与 dx/dy 一致且有效；不证明光照/阴影视觉效果或法线贴图"
+    },
+    {
+      "id": "DEM-15",
+      "area": "TERR-DEM",
+      "target": "修正前后原始高程数据与统计一致",
+      "method": "比对 grid.data、原始 elevations、stats 与 checksum",
+      "expected": "grid.data 逐点等于原始 elevations（south_to_north 顺序）；min 2882/max 4399/relief 1517/mean 3688.315 不变；checksum 与修正前一致",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "data_identical_to_raw": true,
+          "stats": {
+            "valid_count": 289,
+            "nodata_count": 0,
+            "min_m": 2882,
+            "max_m": 4399,
+            "relief_m": 1517,
+            "mean_m": 3688.315
+          },
+          "min_m": 2882,
+          "max_m": 4399,
+          "relief_m": 1517,
+          "mean_m": 3688.315,
+          "checksum_prefix": "75db08811f2b4005"
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明高程数组与统计未被修正改变；不代表高程绝对精度或基准正确性"
+    },
+    {
+      "id": "DEM-16",
+      "area": "证据",
+      "target": "可读的非等距网格几何检查报告与修正前证据存在",
+      "method": "检查 validation/dem_nonuniform_geometry_report.json、pre_fix_dem_geometry_snapshot.json 与旧 TASK_A 报告档案",
+      "expected": "几何报告 ok=true 且 dx/dy/拓扑/法线/平均误差字段齐全；修正前快照保留旧 bounds 3732.8/233.3；旧报告副本存在",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "geometry_report_exists": true,
+          "report_ok": true,
+          "report_matches_built": true,
+          "pre_fix_snapshot_exists": true,
+          "old_bounds_m": {
+            "min": [
+              0,
+              0,
+              2882
+            ],
+            "max": [
+              3732.8,
+              3732.8,
+              4399
+            ]
+          },
+          "old_cell_size_m": 233.3,
+          "archived_pre_fix_report": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明报告/快照文件存在并与当前构建一致；不替代人工审核"
+    },
+    {
+      "id": "DEM-17",
+      "area": "TERR-DEM",
+      "target": "非等距网格构建拒绝非法参数与统一平均格距回退",
+      "method": "buildNonUniformDemMesh 非法 heightScale/dx/dy/缺失声明；尝试用 Stage26 buildRegularMesh 处理该 grid",
+      "expected": "非法 heightScale=0/-1 抛错；缺失 non_uniform_grid 抛错；Stage26 buildRegularMesh 因 cell_size_m=null 明确抛错（不静默按平均值）",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "heightScale_zero_rejected": true,
+          "heightScale_negative_rejected": true,
+          "dx_missing_rejected": true,
+          "non_uniform_flag_missing_rejected": true,
+          "stage26_buildRegularMesh_rejected_null_cell": true
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明入口拒绝非法参数与错误统一格距回退；不证明任意异常输入覆盖"
+    },
+    {
+      "id": "DEM-18",
+      "area": "保护",
+      "target": "原始 EPSG:4326 数据文件与 ASCII 未修改",
+      "method": "比对 data/real_dem_mount_rainier.json / .asc SHA256 与修正前哈希；检查原始经纬度/EPSG:4326/高程校验",
+      "expected": "JSON SHA256 3a7199f5… 与 .asc SHA256 d301d2b9… 保持修正前值；region 经纬度/步长/elevations 未改；grid.source.original_crs 保留 EPSG:4326",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "json_sha256": "3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194",
+          "asc_sha256": "d301d2b987bd518358bd936f9efd619df82bb02c460f040997b4bff5ce89c9f0",
+          "region": {
+            "name": "Mount Rainier area, Washington, USA (sample window)",
+            "lat_min": 46.83,
+            "lat_max": 46.87,
+            "lon_min": -121.78,
+            "lon_max": -121.74,
+            "nx": 17,
+            "ny": 17,
+            "spacing_lat_deg": 0.0025,
+            "spacing_lon_deg": 0.0025,
+            "approx_spacing_x_m_at_center": 190.3,
+            "approx_spacing_y_m_at_center": 276.3,
+            "approx_cell_size_m": 233.3
+          },
+          "original_crs": "EPSG:4326 (WGS84)",
+          "grid_original_crs": "EPSG:4326 (WGS84)",
+          "approx_cell_size_m_metadata_retained": 233.3
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明本地原始数据文件未改动；不证明数据来源本身精度或合规"
+    },
+    {
+      "id": "DEM-19",
+      "area": "保护",
+      "target": "Stage 26 原始源码与资产哈希不变",
+      "method": "计算 Stage 26 terrain_mesh/elevation_grid/teaching_data/gen_terrain_02/Blender 资产/terrain_meshes.json/mesh_metrics.json SHA256 并比对基线",
+      "expected": "7 个 Stage 26 原始源码/资产哈希与基线完全相同；未直接修改 Stage 26 核心源码",
+      "actual": {
+        "ok": true,
+        "detail": {
+          "all_match": true,
+          "actual_prefixes": {
+            "TerrainFoundation01/src/core/terrain_mesh.js": "9a9827347a91f757",
+            "TerrainFoundation01/src/core/elevation_grid.js": "ad3d0cfe525551a0",
+            "TerrainFoundation01/src/core/teaching_data.js": "7ea1a9772d9b139a",
+            "TerrainFoundation01/src/generic/gen_terrain_02.js": "91406eba211418fe",
+            "TerrainFoundation01/assets/TERRAIN01_stage26_library.blend": "9311e192301e631f",
+            "TerrainFoundation01/assets/terrain_meshes.json": "df651134697e1dad",
+            "TerrainFoundation01/validation/mesh_metrics.json": "f109f9683753b5d7"
+          }
+        }
+      },
+      "pass": true,
+      "cannot_prove": "仅证明列出的 Stage 26 文件哈希未变；不能替代完整仓库历史审计"
     }
   ]
 }

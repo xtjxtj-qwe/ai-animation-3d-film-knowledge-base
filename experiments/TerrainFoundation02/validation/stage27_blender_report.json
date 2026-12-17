@@ -1,12 +1,12 @@
 {
   "schema": "terrain-stage27-blender-report-v1",
-  "generated_at": "2026-12-16T19:01:28.576522+00:00",
+  "generated_at": "2026-12-17T00:32:26.088732+00:00",
   "blender_version": "4.5.10 LTS",
   "blend_file": "assets/TERRAIN02_stage27_library.blend",
-  "blend_bytes": 3658543,
-  "blend_sha256": "c2b8633df3d4c30479e595ee062c82433c2bc36ec65c397f43fd017c74617c74",
+  "blend_bytes": 3659398,
+  "blend_sha256": "d5d61353e3bf0710499c86a9f3eac2f602d11aedbd29f838e40842e6677f57be",
   "source_asset": "assets/stage27_assets.json",
-  "source_asset_sha256": "9b760c53c084222fe2597651c96d55331e8fed0854964fe38e77d92fa6a25c33",
+  "source_asset_sha256": "eb009ccf709216ba72d3d2d78e28dca751100932429263cb5bf3e8afd18a2f9b",
   "units": {
     "system": "METRIC",
     "scale_length": 1.0,
@@ -438,7 +438,7 @@
       "finite_positions": true,
       "mesh_validate_changed": false,
       "polygon_normals_valid": true,
-      "winding_asset_normal_dot_min": 0.79132,
+      "winding_asset_normal_dot_min": 0.81127,
       "winding_negative_polygons": 0,
       "winding_positive_fraction": 1.0,
       "winding_negative_polygon_indices": [],
@@ -449,13 +449,13 @@
         0.0,
         0.0,
         2882.0,
-        3732.8,
-        3732.8,
+        3045.3176,
+        4421.6001,
         4399.0
       ],
       "bounds_match_asset_metadata": true,
       "material": "TASKA_Real_DEM_Display",
-      "notes": "真实 DEM 采样数据：仅验证读取/坐标/可视化管线，不代表测绘精度",
+      "notes": "真实 DEM 采样数据：仅验证读取/坐标/可视化管线，不代表测绘精度；X/Y 使用非等距 dx/dy",
       "ok": true
     },
     {
@@ -743,7 +743,37 @@
     "dem_underlying": "Copernicus DEM GLO-90 (COP-DEM GLO-90)",
     "dem_crs": "EPSG:4326 (WGS84)",
     "dem_vertical_datum": "EGM2008",
-    "dem_validation_scope": "real_dem_sampling_pipeline_and_visualization_only_not_survey_or_engineering"
+    "dem_validation_scope": "real_dem_sampling_pipeline_and_visualization_only_not_survey_or_engineering",
+    "dem_dx_m": 190.332348,
+    "dem_dy_m": 276.35,
+    "dem_extent_x_m": 3045.3176,
+    "dem_extent_y_m": 4421.6,
+    "dem_spacing_mode": "non_uniform_equirectangular_xy"
+  },
+  "dem_spacing_check": {
+    "object": "TASKA_Real_DEM_Mount_Rainier_GLO90_17x17",
+    "expected_bounds_m": [
+      0.0,
+      0.0,
+      2882.0,
+      3045.3176,
+      4421.6,
+      4399.0
+    ],
+    "blender_bounds_m": [
+      0.0,
+      0.0,
+      2882.0,
+      3045.3176,
+      4421.6001,
+      4399.0
+    ],
+    "dx_m": 190.332348,
+    "dy_m": 276.35,
+    "extent_x_m": 3045.3176,
+    "extent_y_m": 4421.6,
+    "aspect_ratio_y_over_x": 1.451934,
+    "note": "DEM-XY-01：Blender 资产按真实 X/Y 局部米制范围（dx≠dy）与真实高程比例（无垂直夸张）构建；X/Y bounds 与资产 metadata 及几何报告一致"
   },
   "scene_props": {
     "stage27_name": "Terrain Foundation 02 · 峡谷、河流与地表材质基础",

@@ -1,16 +1,16 @@
 # Stage 27 证据索引（EVIDENCE_INDEX）
 
-> 分支 `learning/terrain-foundation-02`；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`；状态：开发完成，等待独立审核。所有证据为本轮实际运行的机器输出或截图；测试通过不替代独立审核。
+> 分支 `learning/terrain-foundation-02`；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`；状态：开发完成，等待独立审核（已按 DEM-XY-01 修正并重跑全量验证，等待再次独立审核，未归档）。所有证据为本轮实际运行的机器输出或截图；测试通过不替代独立审核。
 
 ## 1. 自动化测试报告（`validation/`）
 
 | 证据 | 路径 | 结果 |
 |---|---|---|
-| Stage 27 全量测试汇总 | `validation/stage27_test_summary.json` | 9/9 套件 82/82 PASS（机器可读权威汇总） |
+| Stage 27 全量测试汇总 | `validation/stage27_test_summary.json` | 9/9 套件 92/92 PASS（机器可读权威汇总；DEM 19/19） |
 | TERR-04 | `validation/terr04_tests.json` | 10/10 PASS |
 | TERR-05 | `validation/terr05_tests.json` | 10/10 PASS |
 | TERR-06 | `validation/terr06_tests.json` | 10/10 PASS |
-| TASK-A 真实 DEM | `validation/dem_tests.json` | 9/9 PASS |
+| TASK-A 真实 DEM（含 DEM-XY-01 非等距 X/Y 检查） | `validation/dem_tests.json` | 19/19 PASS（DEM-01～09 + 新增 DEM-10～19） |
 | TASK-B 网格进阶 | `validation/mesh_advanced_tests.json` | 9/9 PASS |
 | GEN-TER 回归（原模块只读） | `validation/generic_regression.json` | 6/6 PASS（含 GR-01 原模块 SHA256） |
 | TASK-C 跨模块 | `validation/cross_module_tests.json` | 6/6 PASS |
@@ -22,9 +22,12 @@
 | 证据 | 路径 | 说明 |
 |---|---|---|
 | Stage 27 网格指标 | `validation/stage27_mesh_metrics.json` | TERR-04/05/06、ADV、CROSS、DEM 的顶点/三角形/坡度/权重/耗时等；文档数字的唯一数据源 |
-| Stage 27 资产数据 | `assets/stage27_assets.json` | 18 对象网格/元数据/材质/DEM/跨模块摘要（约 5.13 MB；Blender 报告记录 SHA256 `9b760c53…`） |
-| Blender 资产库 | `assets/TERRAIN02_stage27_library.blend` | 18 对象/28933 顶点/54976 三角形/10 材质；重开验证通过 |
-| Blender 几何报告 | `validation/stage27_blender_report.json` | 18/18 对象 ok，`winding_negative_total=0`，10 材质含 Principled BSDF，5 PBR 材质节点完整，DEM 对象来源属性 |
+| Stage 27 资产数据 | `assets/stage27_assets.json` | 18 对象网格/元数据/材质/DEM/跨模块摘要（约 5.26 MB；SHA256 以 `validation/stage27_mesh_metrics.json` 的 `assets.stage27_assets` 及 Blender 报告 `source_asset_sha256` 为准） |
+| Blender 资产库 | `assets/TERRAIN02_stage27_library.blend` | 18 对象/28933 顶点/54976 三角形/10 材质；重开验证通过；DEM bounds `[0, 0, 2882, 3045.3176, 4421.6, 4399]` |
+| Blender 几何报告 | `validation/stage27_blender_report.json` | 18/18 对象 ok，`winding_negative_total=0`，10 材质含 Principled BSDF，5 PBR 材质节点完整，DEM 来源属性与 `dem_spacing_check`（dx/dy/extents/aspect/bounds） |
+| DEM-XY-01 非等距几何检查报告 | `validation/dem_nonuniform_geometry_report.json` | 可读几何报告：dx=190.332348、dy=276.35、范围 3045.3176×4421.6、间距误差 0、CCW 512/512、validateMesh ok、法线 invalid 0、平均格距误差对照 ±688.141216 |
+| DEM-XY-01 修正前证据快照 | `validation/pre_fix_dem_geometry_snapshot.json` | 保留修正前旧网格 bounds 3732.8×3732.8、旧 `cell_size_m=233.3`、旧 Blender DEM 对象 bounds 等（不删除） |
+| DEM-XY-01 修正前报告副本 | `reports/archive/TASK_A_REAL_DEM_REPORT_pre_DEM-XY-01.md` | 修正前 TASK-A 报告归档副本（不覆盖历史证据） |
 | Three.js 截图（12 张） | `renders/views/stage27_01_terr04_v_canyon.png` … `stage27_12_taskB_cliff_wall.png` | 由 `tests/test_browser_qa.mjs` 实际渲染保存（1280×720） |
 | TERR-03 §7 性能同步核对 | `validation/terr03_perf_sync.json` | DOC-11 基线：TERR-03 §7 数字与 Stage 26 `mesh_metrics.json` timings 一致 |
 | 日志 | `logs/*.log` | 各测试套件逐项 PASS/FAIL 日志 |
@@ -34,15 +37,17 @@
 | 证据 | 路径 | 说明 |
 |---|---|---|
 | 采样数据集 JSON | `data/real_dem_mount_rainier.json` | 17×17=289 点；来源/请求 URL/获取时间 `2026-12-16T18:47:23.319Z`/校验和/CRS/基准/DSM/许可/scope |
-| ASCII 栅格导出 | `data/real_dem_mount_rainier.asc` | ESRI ASCII 导出（17×17，cell 233.3 m） |
+| ASCII 栅格导出 | `data/real_dem_mount_rainier.asc` | ESRI ASCII 导出（17×17；原始经纬度格网 0.0025°，未修改；文件中旧 `cell 233.3 m` 说法仅历史参考，网格以 dx/dy 非等距为准） |
+| 非等距几何报告（DEM-XY-01） | `validation/dem_nonuniform_geometry_report.json` | x(i)=i*dx, y(j)=j*dy；dx=190.332348 m、dy=276.35 m、extent 3045.3176×4421.6 m；bounds、拓扑、法线检查 |
+| 修正前证据（DEM-XY-01） | `validation/pre_fix_dem_geometry_snapshot.json`、`reports/archive/TASK_A_REAL_DEM_REPORT_pre_DEM-XY-01.md` | 保留旧 bounds 3732.8×3732.8、旧 `cell_size_m=233.3` 与旧 TASK-A 报告副本 |
 | 浏览器内嵌数据 | `src/scenes/dem_data.js` | `window.TF27_REAL_DEM`，与 JSON 同源 |
 | 抓取脚本 | `scripts/fetch_real_dem.mjs` | curl.exe 抓取 Open-Meteo Elevation API 并记录请求 |
 | 适配模块 | `src/core/dem_adapter.js` | 校验/局部坐标/网格/对照/来源报告 |
-| 报告 | `reports/TASK_A_REAL_DEM_REPORT.md` | 来源、许可、分辨率、CRS、基准、版本/日期/校验、对照、验证范围、限制 |
+| 报告 | `reports/TASK_A_REAL_DEM_REPORT.md`、`reports/DEM_X_Y_SPACING_INVESTIGATION.md` | 来源、许可、分辨率、CRS、基准、版本/日期/校验、DEM-XY-01 修正前后对照、非等距网格 dx/dy、对照、验证范围、限制 |
 
 ## 4. 报告与知识文档
 
-- `reports/STAGE27_REPORT.md`、`reports/STAGE27_TEST_REPORT.md`、`reports/TASK_A_REAL_DEM_REPORT.md`、`reports/TASK_B_MESH_ADVANCED_REPORT.md`、`reports/TASK_C_CROSS_MODULE_REPORT.md`
+- `reports/STAGE27_REPORT.md`、`reports/STAGE27_TEST_REPORT.md`、`reports/TASK_A_REAL_DEM_REPORT.md`、`reports/DEM_X_Y_SPACING_INVESTIGATION.md`、`reports/TASK_B_MESH_ADVANCED_REPORT.md`、`reports/TASK_C_CROSS_MODULE_REPORT.md`
 - `knowledge/TERR-04_峡谷悬崖与陡坡.md`、`knowledge/TERR-05_河流湖泊与海岸.md`、`knowledge/TERR-06_岩石土壤与地表材质.md`
 - `lessons/TERR-04.md`、`lessons/TERR-05.md`、`lessons/TERR-06.md`；`TERR_04/README.md`、`TERR_05/README.md`、`TERR_06/README.md`
 - `README.md`、`CONVENTIONS.md`、`TERRAIN_TOTAL_INDEX.md`、`GENERIC_MODULES_EXTENSION.md`、`GAPS/STAGE27_GAPS.md`

@@ -55,6 +55,8 @@ const dataset = {
     nx: spec.nx, ny: spec.ny, spacing_lat_deg: +dLat.toFixed(8), spacing_lon_deg: +dLon.toFixed(8),
     approx_spacing_x_m_at_center: Math.round(dLon * 111320 * Math.cos((spec.lat_min + spec.lat_max) / 2 * Math.PI / 180) * 10) / 10,
     approx_spacing_y_m_at_center: Math.round(dLat * 110540 * 10) / 10,
+    // DEM-XY-01：approx_cell_size_m 仅为历史数据集元数据（X/Y 平均参考值），不得用于三维网格格距；
+    // 网格必须分别使用 dem_adapter.gridSpacingMeters() 计算的 dx_m / dy_m 非等距 X/Y 间距。
     approx_cell_size_m: Math.round((dLon * 111320 * Math.cos((spec.lat_min + spec.lat_max) / 2 * Math.PI / 180) + dLat * 110540) / 2 * 10) / 10
   },
   retrieved_at: new Date().toISOString(),

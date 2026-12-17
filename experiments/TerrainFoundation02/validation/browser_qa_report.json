@@ -1,7 +1,7 @@
 {
   "schema": "terrain-stage27-test-v1",
   "test_suite": "Stage 27 Three.js browser QA",
-  "generated_at": "2026-12-16T19:08:51.605Z",
+  "generated_at": "2026-12-17T00:36:42.970Z",
   "total": 11,
   "passed": 11,
   "failed": 0,
@@ -57,7 +57,7 @@
           "vertices": 2401,
           "triangles": 4608,
           "mesh_count": 1,
-          "build_ms": 3.5,
+          "build_ms": 3.399999998509884,
           "z_range": [
             15,
             130
@@ -273,7 +273,7 @@
       "area": "TASK-A Real DEM Three.js",
       "target": "真实 DEM 采样数据在 Three.js 中加载并显示",
       "method": "setCourse(DEM) + probe()/getInfo()",
-      "expected": "289 顶点 / 512 三角形、来源包含 Copernicus、17×17 区域、validation.ok=true、非背景比 >0.05、glError=0",
+      "expected": "289 顶点 / 512 三角形、来源包含 Copernicus、17×17 区域、validation.ok=true、非背景比 >0.05、glError=0；DEM-XY-01：dx=190.332348、dy=276.35、物理范围 3045.3176×4421.6 m、aspect 1.451934、non_uniform_grid=true、显示层垂直缩放 0.35 与真实几何区分",
       "actual": {
         "info": {
           "course": "DEM",
@@ -283,7 +283,7 @@
           "vertices": 289,
           "triangles": 512,
           "mesh_count": 1,
-          "build_ms": 0.6999999992549419,
+          "build_ms": 0.8999999985098839,
           "z_range": [
             0,
             530.95
@@ -344,21 +344,103 @@
               "relief_m": 1517,
               "mean_m": 3688.315
             },
-            "display_vertical_scale": 0.35
+            "dx_m": 190.332348,
+            "dy_m": 276.35,
+            "extent_x_m": 3045.3176,
+            "extent_y_m": 4421.6,
+            "aspect_ratio_y_over_x": 1.451934,
+            "spacing_mode": "non_uniform_equirectangular_xy",
+            "non_uniform_grid": true,
+            "display_vertical_scale": 0.35,
+            "geometry_vertical_scale_unmodified": true,
+            "horizontal_scale_modified": false,
+            "geometry_report": {
+              "ok": true,
+              "formula": {
+                "x": "x(i)=i*dx",
+                "y": "y(j)=j*dy",
+                "z": "z(i,j)=raw elevation(i,j)*heightScale",
+                "normals": "dz/dx uses dx, dz/dy uses dy"
+              },
+              "grid": {
+                "width": 17,
+                "height": 17,
+                "dx_m": 190.332348,
+                "dy_m": 276.35,
+                "extent_x_m": 3045.317568,
+                "extent_y_m": 4421.6,
+                "spacing_ratio_x_over_y": 0.688737,
+                "extent_aspect_y_over_x": 1.451934,
+                "cell_size_m": null,
+                "non_uniform_grid": true
+              },
+              "actual": {
+                "x_spacing_min_m": 190.332348,
+                "x_spacing_max_m": 190.332348,
+                "y_spacing_min_m": 276.35,
+                "y_spacing_max_m": 276.35,
+                "max_dx_error_m": 0,
+                "max_dy_error_m": 0,
+                "first_last_x_m": [
+                  0,
+                  3045.317568
+                ],
+                "first_last_y_m": [
+                  0,
+                  4421.6
+                ],
+                "x_columns": 17,
+                "y_rows": 17
+              },
+              "bounds": {
+                "min": [
+                  0,
+                  0,
+                  2882
+                ],
+                "max": [
+                  3045.3176,
+                  4421.6,
+                  4399
+                ]
+              },
+              "topology": {
+                "vertices": 289,
+                "triangles": 512,
+                "ccw_up_triangles": 512,
+                "non_ccw_or_degenerate": 0,
+                "validate_mesh_ok": true,
+                "validate_errors": []
+              },
+              "normals": {
+                "valid_unit_up": 289,
+                "invalid": 0
+              },
+              "spacing_not_average": {
+                "unequal_xy": true,
+                "average_cell_m": 233.341174,
+                "if_x_used_average_error_at_last_col_m": 688.141216,
+                "if_y_used_average_error_at_last_row_m": -688.141216
+              },
+              "truthfulness_level": "GEOMETRY_VALIDATED",
+              "scope_note": "报告仅证明非等距 DEM 网格的 X/Y 格距、拓扑、法线与包围盒；不代表测绘/工程精度，不关闭 GAP-183/GAP-189"
+            },
+            "display_note": "显示层仅将 Z 相对 minZ 平移后乘以 0.35× 显示缩放；X/Y 保持真实局部米制范围，资产与几何尺寸不含该显示缩放"
           },
           "advanced": null,
           "notes": [
-            "真实 DEM 采样数据（Copernicus DEM GLO-90 / Open-Meteo Elevation API）仅验证读取/坐标/可视化管线，不证明测绘精度"
+            "真实 DEM 采样数据（Copernicus DEM GLO-90 / Open-Meteo Elevation API）仅验证读取/坐标/可视化管线，不证明测绘精度",
+            "DEM-XY-01：X/Y 使用非等距局部米制 grid（x=i*dx, y=j*dy）；dx=190.332348 m, dy=276.35 m；不再使用单一平均格距"
           ],
           "truthfulness_level": "GEOMETRY_VALIDATED",
           "teaching_assumption": false,
           "data_provenance": "real_dem_sampled_dsm_copernicus_glo90_via_open_meteo"
         },
-        "nonBg": 0.23573380171740826,
+        "nonBg": 0.15806986729117878,
         "glError": 0
       },
       "pass": true,
-      "cannot_prove": "仅证明真实 DEM 采样与可视化管线；不证明测绘精度、CRS 转换或 DTM 正确性"
+      "cannot_prove": "仅证明真实 DEM 采样、非等距网格坐标与可视化管线；不证明测绘精度、严格 CRS 转换或 DTM 正确性"
     },
     {
       "id": "WEB-06",
@@ -522,39 +604,39 @@
       "actual": [
         {
           "file": "stage27_01_terr04_v_canyon.png",
-          "bytes": 123661
+          "bytes": 123683
         },
         {
           "file": "stage27_02_terr04_u_canyon.png",
-          "bytes": 95958
+          "bytes": 95946
         },
         {
           "file": "stage27_03_terr04_vertical_cliff.png",
-          "bytes": 88178
+          "bytes": 88148
         },
         {
           "file": "stage27_04_terr05_river.png",
-          "bytes": 123631
+          "bytes": 123589
         },
         {
           "file": "stage27_05_terr05_lake.png",
-          "bytes": 127717
+          "bytes": 127715
         },
         {
           "file": "stage27_06_terr05_coast.png",
-          "bytes": 123636
+          "bytes": 123641
         },
         {
           "file": "stage27_07_terr06_combined.png",
-          "bytes": 98408
+          "bytes": 98348
         },
         {
           "file": "stage27_08_taskA_real_dem.png",
-          "bytes": 130050
+          "bytes": 129255
         },
         {
           "file": "stage27_09_taskB_improved_normal.png",
-          "bytes": 109023
+          "bytes": 108993
         },
         {
           "file": "stage27_10_taskB_breakline_tin.png",
@@ -566,7 +648,7 @@
         },
         {
           "file": "stage27_12_taskB_cliff_wall.png",
-          "bytes": 109001
+          "bytes": 109023
         }
       ],
       "pass": true,

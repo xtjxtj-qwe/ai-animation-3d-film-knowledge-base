@@ -4,8 +4,9 @@
 > 分支：`learning/terrain-foundation-02`  
 > 基线：Stage 26 正式归档 HEAD `bb775ff7ad267064d7d2550829d5de1f02264aad`（`learning/terrain-foundation-01`）  
 > 实现提交 SHA：`089e093955785af521471d6a1cc8318fd28507c6`（feat(terrain): complete stage 27 canyon, water, surface materials and DEM experiments）  
-> 最终 HEAD：SHA 回填提交（实现提交之后的文档回填提交；以交付消息与 `git rev-parse HEAD` 为准，不预先猜测）  
-> 状态：**开发完成，等待独立审核**（不自行宣布归档，不启动 Stage 28）  
+> DEM-XY-01 修正提交 SHA：本轮提交后回填（见交付消息与 `git rev-parse HEAD`；不预先猜测）  
+> 最终 HEAD：本轮最终回填提交（以交付消息与 `git rev-parse HEAD` 为准，不预先猜测）  
+> 状态：**开发完成，等待独立审核**（已按 DEM-XY-01 修正并提交，等待再次独立审核；不自行宣布归档，不启动 Stage 28）  
 > 真实性等级：**GEOMETRY_VALIDATED**（TASK-A 真实 DEM 仅限采样与可视化管线验证；未提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
 ## 1. 执行摘要
@@ -16,8 +17,9 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 - TASK-A 真实 DEM 调查与小规模接入（Copernicus DEM GLO-90 / Open-Meteo Elevation API，17×17 Mount Rainier 采样）；
 - TASK-B 地形网格进阶有限范围实验（断裂线约束 TIN、陡峰法线连续性改善、陡坡红绿细分、悬崖独立崖面衔接）；
 - TASK-C 跨通用模块基础组合验证（GEN-TER-01/02 + GEN-ROAD-01 + GEN-WAT-01 + GEN-CMP-01，原模块零修改）；
-- 自动化测试 9 套件、82/82 项通过；机器可读指标、Blender 几何报告、Three.js 浏览器 QA 报告与截图；
-- GAP-182～190 说明更新，全部保持 OPEN；知识库索引/根文档同步。
+- 独立审核修正 DEM-XY-01：将真实 DEM 局部米制网格由统一平均 `cell_size_m=233.3 m` 改为 X/Y 独立 `dx=190.332348 m` / `dy=276.35 m` 的非等距网格（物理范围 3045.3176 × 4421.6 m），补充 DEM-10～19 测试、几何检查报告、Blender/Three.js 同步与修正前证据保留；
+- 自动化测试 9 套件、92/92 项通过（DEM 套件 19/19）；机器可读指标、Blender 几何报告、Three.js 浏览器 QA 报告与截图；
+- GAP-182～190 说明更新，全部保持 OPEN（GAP-183/189 补充 DEM-XY-01 进展但未关闭）；知识库索引/根文档同步。
 
 ## 2. 仓库与基线核对
 
@@ -59,9 +61,9 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 
 详见 `reports/TASK_A_REAL_DEM_REPORT.md`。摘要：
 - 数据源：Open-Meteo Elevation API（底层 Copernicus DEM GLO-90 / COP-DEM GLO-90，3 arcsec / 约 90 m，EPSG:4326，EGM2008，DSM，Free & Open licence + Open-Meteo 条款）。
-- 区域：Mount Rainier 附近（lat 46.83～46.87 / lon −121.78～−121.74），17×17、289 点、cell_size_m 233.3 m；高程 2882–4399 m，relief 1517 m，mean 3688.315 m；获取时间 2026-12-16T18:47:23.319Z；SHA256 前缀 `75db08811f2b4005`。
-- 管线：`fetch_real_dem.mjs`（curl.exe 抓取）→ 校验 → `dem_adapter.js` 局部米制网格 → Stage 26 网格（289v/512t）→ Three.js 显示（显示垂直缩放 0.35× 仅显示）；与 Stage 26 合成地形（49×49，10 m，relief 106.1 m）对照。
-- 局限：仅 API 采样，不是下载/核验原始 GeoTIFF/DTED 瓦片；未验证绝对精度/定位/基准转换/DTM；GAP-189 保持 OPEN。
+- 区域：Mount Rainier 附近（lat 46.83～46.87 / lon −121.78～−121.74），17×17、289 点；**DEM-XY-01**：X/Y 独立局部米制间距 `dx_m=190.332348 m`、`dy_m=276.35 m`（非等距，dx/dy ≈ 0.688737），物理范围 `3045.3176 × 4421.6 m`（Y/X 宽高比 1.451934），`cell_size_m=null`、`non_uniform_grid=true`；旧平均格距 `233.3 m`（精确平均 233.341174）仅作为历史字段/修正前错误证据保留，不再用于网格，若用平均格距末列/末行误差约 ±688.141216 m；高程 2882–4399 m，relief 1517 m，mean 3688.315 m；获取时间 2026-12-16T18:47:23.319Z；SHA256 前缀 `75db08811f2b4005`。
+- 管线：`fetch_real_dem.mjs`（curl.exe 抓取）→ 校验 → `dem_adapter.js` 局部米制换算（`gridSpacingMeters`，局部等距圆柱近似，仅适用于当前教学小窗口）→ 新增 `buildNonUniformDemMesh` 非等距网格（289v/512t，x=i*dx / y=j*dy / z=原始高程；法线按 dx/dy 独立梯度；`validateMesh` ok；未改 Stage 26 核心源码）→ `nonUniformGeometryReport` 输出 `validation/dem_nonuniform_geometry_report.json`（ok=true，X/Y 间距误差 0，CCW 512/512，法线 invalid 0，bounds [0,0,2882]–[3045.3176,4421.6,4399]）→ Blender 对象 bounds `[0, 0, 2882, 3045.3176, 4421.6, 4399]`（`dem_spacing_check`）→ Three.js 显示（显示层 0.35× 垂直缩放仅显示，X/Y 水平尺度不修改，资产几何无垂直夸张）；与 Stage 26 合成地形（49×49，10 m，relief 106.1 m）对照。
+- 局限：仅 API 采样，不是下载/核验原始 GeoTIFF/DTED 瓦片；未验证绝对精度/定位/基准转换/DTM；局部米制为局部等距圆柱近似而非标准投影正算；GAP-183、GAP-189 保持 OPEN。详见 `reports/DEM_X_Y_SPACING_INVESTIGATION.md`。
 
 ### 3.5 TASK-B 地形网格进阶
 
@@ -78,7 +80,8 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 
 ## 4. 测试与验证结果
 
-- Node 测试：9 套件 82/82 PASS（TERR04 10、TERR05 10、TERR06 10、DEM 9、网格进阶 9、通用回归 6、跨模块 6、浏览器 QA 11、文档检查 11）。详见 `reports/STAGE27_TEST_REPORT.md` 与 `validation/stage27_test_summary.json`。
+- Node 测试：9 套件 92/92 PASS（TERR04 10、TERR05 10、TERR06 10、DEM 19（含 DEM-XY-01 新增 DEM-10～19）、网格进阶 9、通用回归 6、跨模块 6、浏览器 QA 11、文档检查 11）。详见 `reports/STAGE27_TEST_REPORT.md` 与 `validation/stage27_test_summary.json`。
+- DEM-XY-01 专项：`validation/dem_nonuniform_geometry_report.json`（只读几何检查报告）；修正前证据 `validation/pre_fix_dem_geometry_snapshot.json` 与 `reports/archive/TASK_A_REAL_DEM_REPORT_pre_DEM-XY-01.md` 保留；`reports/DEM_X_Y_SPACING_INVESTIGATION.md` 记录修正前后对照。
 - Blender 4.5：`assets/TERRAIN02_stage27_library.blend` 18/18 对象 ok（28933 顶点/54976 三角形），重开验证通过，`winding_negative_total=0`；10 材质全部含 Principled BSDF，5 个 PBR 材质节点完整。
 - Three.js：headless Chrome（debugPort 9422，1280×720，SwiftShader）11/11 PASS；12 张截图保存 `renders/views/stage27_*.png`；`pageErrors=0`。
 - 证据：`validation/stage27_mesh_metrics.json`、`validation/stage27_blender_report.json`、`validation/browser_qa_report.json`、`validation/terr03_perf_sync.json`（DOC-11）、`evidence/EVIDENCE_INDEX.md`。
@@ -93,7 +96,7 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 | 材质 | 基础几何/展示 | 5 PBR 材质 + 3 水体材质预设 + Blender 程序化节点教学近似 |
 | 真实数据 | 合成教学数据（GAP-189 OPEN） | 新增 Copernicus GLO-90 小块真实采样管线（仍 OPEN，非测绘精度） |
 | 陡峰法线 | 3/2048 解析法线失配（记录为限制） | 改进法线实验 0 失配（不改拓扑，原记录保留，GAP-186 OPEN） |
-| 测试 | 77/77 | 82/82（9 套件） |
+| 测试 | 77/77 | 92/92（9 套件；DEM 19/19） |
 | 真实性等级 | GEOMETRY_VALIDATED | GEOMETRY_VALIDATED（未提升） |
 
 ## 6. GAP 与真实性状态
@@ -112,10 +115,12 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 6. 河流/湖泊/海岸/材质为教学形态与参数，不是真实水文/地质/生态/工程模型（GAP-182/184/185/190）。
 7. 水体材质/三平面投影以参数与顶点色演示为主；未实现真实世界坐标三平面 Shader、UV 展开、纹理烘焙与跨浏览器/GPU 验证（GAP-188）。
 8. 跨模块组合仅基础 river grid 单场景；未合并 GEN-TER-01/02 命名空间、未集成 GEN-ASM/KIN（GAP-187）。
-9. 阶段报告已回填实现提交 SHA；最终 HEAD 为 SHA 回填提交（见交付消息与 `git rev-parse HEAD`）；阶段未归档，等待独立审核。
+9. 阶段报告已回填实现提交 SHA；DEM-XY-01 修正后再提交并推送；最终 HEAD 以交付消息与 `git rev-parse HEAD` 为准；阶段未归档，等待独立审核。
+10. 真实 DEM 局部米制换算为局部等距圆柱近似（dx/dy 独立、非等距网格），仅适用于当前教学窗口；未做投影变形分级/标准投影正算/基准转换（GAP-183），仍需独立审核确认。
 
 ## 8. 提交与真实 SHA
 
 - 实现内容提交：`089e093955785af521471d6a1cc8318fd28507c6`（feat(terrain): complete stage 27 canyon, water, surface materials and DEM experiments）
-- 最终 HEAD：SHA 回填提交（实现提交之后的文档回填提交；以交付消息与 `git rev-parse HEAD` 为准）
+- DEM-XY-01 修正提交：本轮提交后回填（`fix(terrain): correct non-uniform DEM X/Y spacing (DEM-XY-01)`）
+- 最终 HEAD：本轮最终回填提交（以交付消息与 `git rev-parse HEAD` 为准）
 - 说明：本报告不预填猜测的 SHA；实现提交完成后通过独立 SHA 回填提交更新本报告，并再次验证文档/索引检查。

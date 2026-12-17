@@ -1,16 +1,16 @@
 # Stage 27 自动化测试报告（TERR-04～06 + TASK-A/B/C）
 
-> 分支：`learning/terrain-foundation-02` · 基线：`bb775ff7ad267064d7d2550829d5de1f02264aad` · 生成时间：2026-12-16T19:08:53.061Z · Node v22.23.2
+> 分支：`learning/terrain-foundation-02` · 基线：`bb775ff7ad267064d7d2550829d5de1f02264aad` · 生成时间：2026-12-17T00:36:45.429Z · Node v22.23.2
 > 权威机器可读汇总：`validation/stage27_test_summary.json`；各分项报告见 `validation/*.json`；每条测试的 `cannot_prove` 字段说明“不能证明什么”。
 
-## 总览：**9/9 测试套件通过；82/82 检查项 PASS，失败 0**
+## 总览：**9/9 测试套件通过；92/92 检查项 PASS，失败 0**
 
 | 测试套件 | 脚本 | 报告 | 检查数 | PASS | FAIL | 结果 |
 |---|---|---|---:|---:|---:|---|
 | TERR-04 峡谷/悬崖/陡坡 | `tests/test_terr04.mjs` | `validation/terr04_tests.json` | 10 | 10 | 0 | PASS |
 | TERR-05 河流/湖泊/海岸 | `tests/test_terr05.mjs` | `validation/terr05_tests.json` | 10 | 10 | 0 | PASS |
 | TERR-06 岩石/土壤/地表材质 | `tests/test_terr06.mjs` | `validation/terr06_tests.json` | 10 | 10 | 0 | PASS |
-| TASK-A 真实 DEM 接入 | `tests/test_dem.mjs` | `validation/dem_tests.json` | 9 | 9 | 0 | PASS |
+| TASK-A 真实 DEM 接入 | `tests/test_dem.mjs` | `validation/dem_tests.json` | 19 | 19 | 0 | PASS |
 | TASK-B 地形网格进阶 | `tests/test_mesh_advanced.mjs` | `validation/mesh_advanced_tests.json` | 9 | 9 | 0 | PASS |
 | GEN-TER 通用回归 | `tests/test_generic_regression.mjs` | `validation/generic_regression.json` | 6 | 6 | 0 | PASS |
 | TASK-C 跨模块组合 | `tests/test_cross_module.mjs` | `validation/cross_module_tests.json` | 6 | 6 | 0 | PASS |
@@ -77,6 +77,16 @@
 | DEM-07 | 与 Stage 26 合成教学地形对照 | PASS | 只证明真实采样与合成教学地形在来源/尺度/起伏上可区分；不对比绝对精度或地貌真实性 |
 | DEM-08 | 真实 DEM 验证范围与禁止夸大声明 | PASS | 仅证明报告如实追踪验证边界；不代表已实现真实测绘级 DEM 处理 |
 | DEM-09 | 非法 DEM 数据集与 nodata 明确拒绝 | PASS | 只证明本地输入校验；不证明任意未知 DEM 格式和异常策略 |
+| DEM-10 | X 方向间距与预期局部米制 dx 一致（非统一平均值） | PASS | 仅证明局部等距圆柱近似下的 dx 计算与顶点 X 间距一致；不证明严格投影/GIS 坐标精度 |
+| DEM-11 | Y 方向间距与预期局部米制 dy 一致（非统一平均值） | PASS | 仅证明局部等距圆柱近似下的 dy 计算与顶点 Y 间距一致；不证明严格投影/GIS 坐标精度 |
+| DEM-12 | X/Y 间距不等时不得用统一平均格距；首末行列物理范围与经纬度换算一致 | PASS | 仅证明局部教学窗口范围换算一致；不代表投影变形评估或 GIS 交叉验证 |
+| DEM-13 | 非等距 DEM 网格三角形拓扑有效 | PASS | 仅证明网格拓扑与三角形绕序有效；不代表渲染质量或测绘成果 |
+| DEM-14 | 网格法线有效且梯度法线分别使用 dx 与 dy | PASS | 仅证明法线数学计算与 dx/dy 一致且有效；不证明光照/阴影视觉效果或法线贴图 |
+| DEM-15 | 修正前后原始高程数据与统计一致 | PASS | 仅证明高程数组与统计未被修正改变；不代表高程绝对精度或基准正确性 |
+| DEM-16 | 可读的非等距网格几何检查报告与修正前证据存在 | PASS | 仅证明报告/快照文件存在并与当前构建一致；不替代人工审核 |
+| DEM-17 | 非等距网格构建拒绝非法参数与统一平均格距回退 | PASS | 仅证明入口拒绝非法参数与错误统一格距回退；不证明任意异常输入覆盖 |
+| DEM-18 | 原始 EPSG:4326 数据文件与 ASCII 未修改 | PASS | 仅证明本地原始数据文件未改动；不证明数据来源本身精度或合规 |
+| DEM-19 | Stage 26 原始源码与资产哈希不变 | PASS | 仅证明列出的 Stage 26 文件哈希未变；不能替代完整仓库历史审计 |
 
 ### TASK-B 地形网格进阶
 
@@ -122,7 +132,7 @@
 | WEB-02 | 6 个峡谷/悬崖/陡坡案例逐一渲染与校验 | PASS | 只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果 |
 | WEB-03 | 河流/湖泊/海岸 3 个水系案例渲染与校验 | PASS | 只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果 |
 | WEB-04 | 地表材质联合混合/高度坡度/三平面投影 3 个案例渲染 | PASS | 只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果 |
-| WEB-05 | 真实 DEM 采样数据在 Three.js 中加载并显示 | PASS | 仅证明真实 DEM 采样与可视化管线；不证明测绘精度、CRS 转换或 DTM 正确性 |
+| WEB-05 | 真实 DEM 采样数据在 Three.js 中加载并显示 | PASS | 仅证明真实 DEM 采样、非等距网格坐标与可视化管线；不证明测绘精度、严格 CRS 转换或 DTM 正确性 |
 | WEB-06 | 4 个网格进阶案例逐一渲染 | PASS | 只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果 |
 | WEB-07 | 4 种显示方式切换均正常渲染 | PASS | 只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果 |
 | WEB-08 | iso/top/front/side 四种视角均正常渲染 | PASS | 只能证明本机 headless SwiftShader/Chrome 下页面可加载并渲染；不能证明其他 GPU/驱动/移动端兼容性或影片级视觉效果 |

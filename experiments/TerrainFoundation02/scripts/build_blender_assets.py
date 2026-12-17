@@ -245,9 +245,14 @@ add_mesh_object(assets['task_a_dem']['mesh'], 'TASKA_Real_DEM_Mount_Rainier_GLO9
     'dem_retrieved_at': str(dem_summary['retrieved_at']),
     'dem_checksum_prefix': str(dem_summary['checksum'][:16]),
     'dem_validation_scope': str(dem_summary['validation_scope']),
+    'dem_dx_m': float(assets['task_a_dem']['grid']['dx_m']),
+    'dem_dy_m': float(assets['task_a_dem']['grid']['dy_m']),
+    'dem_extent_x_m': float(assets['task_a_dem']['grid']['extent_x_m']),
+    'dem_extent_y_m': float(assets['task_a_dem']['grid']['extent_y_m']),
+    'dem_spacing_mode': str(assets['task_a_dem']['grid']['spacing_mode']),
     'truthfulness_level': 'GEOMETRY_VALIDATED',
     'teaching_assumption': False,
-}, 0.99, '真实 DEM 采样数据：仅验证读取/坐标/可视化管线，不代表测绘精度')
+}, 0.99, '真实 DEM 采样数据：仅验证读取/坐标/可视化管线，不代表测绘精度；X/Y 使用非等距 dx/dy')
 
 # TASK-B
 adv = assets['task_b_advanced']
@@ -304,7 +309,16 @@ report = {
     'material_count': len(mat_records),
     'pbr_materials_expected': ['TERR06_PBR_rock', 'TERR06_PBR_soil', 'TERR06_PBR_grass', 'TERR06_PBR_sand', 'TERR06_PBR_gravel'],
     'water_materials_expected': ['TERR05_Water_river', 'TERR05_Water_lake', 'TERR05_Water_coast'],
-    'dem_object_props': {k: asset for k, asset in [('dem_provider', str(dem_summary['source']['provider'])), ('dem_underlying', str(dem_summary['source']['underlying_dem'])), ('dem_crs', str(dem_summary['source']['crs'])), ('dem_vertical_datum', str(dem_summary['source']['vertical_datum'])), ('dem_validation_scope', str(dem_summary['validation_scope']))]},
+    'dem_object_props': {k: asset for k, asset in [('dem_provider', str(dem_summary['source']['provider'])), ('dem_underlying', str(dem_summary['source']['underlying_dem'])), ('dem_crs', str(dem_summary['source']['crs'])), ('dem_vertical_datum', str(dem_summary['source']['vertical_datum'])), ('dem_validation_scope', str(dem_summary['validation_scope'])), ('dem_dx_m', float(assets['task_a_dem']['grid']['dx_m'])), ('dem_dy_m', float(assets['task_a_dem']['grid']['dy_m'])), ('dem_extent_x_m', float(assets['task_a_dem']['grid']['extent_x_m'])), ('dem_extent_y_m', float(assets['task_a_dem']['grid']['extent_y_m'])), ('dem_spacing_mode', str(assets['task_a_dem']['grid']['spacing_mode']))]},
+    'dem_spacing_check': {
+        'object': 'TASKA_Real_DEM_Mount_Rainier_GLO90_17x17',
+        'expected_bounds_m': [0.0, 0.0, float(assets['task_a_dem']['stats']['min_m']), float(assets['task_a_dem']['grid']['extent_x_m']), float(assets['task_a_dem']['grid']['extent_y_m']), float(assets['task_a_dem']['stats']['max_m'])],
+        'blender_bounds_m': next((r['bounds_m'] for r in records if r['object'] == 'TASKA_Real_DEM_Mount_Rainier_GLO90_17x17'), None),
+        'dx_m': float(assets['task_a_dem']['grid']['dx_m']), 'dy_m': float(assets['task_a_dem']['grid']['dy_m']),
+        'extent_x_m': float(assets['task_a_dem']['grid']['extent_x_m']), 'extent_y_m': float(assets['task_a_dem']['grid']['extent_y_m']),
+        'aspect_ratio_y_over_x': float(assets['task_a_dem']['grid']['georef']['aspect_ratio_y_over_x']),
+        'note': 'DEM-XY-01：Blender 资产按真实 X/Y 局部米制范围（dx≠dy）与真实高程比例（无垂直夸张）构建；X/Y bounds 与资产 metadata 及几何报告一致'
+    },
     'scene_props': {'stage27_name': scene2.get('stage27_name', ''), 'branch': scene2.get('branch', ''), 'truthfulness_level': scene2.get('truthfulness_level', '')},
     'summary': {
         'objects_ok': sum(1 for r in records if r['ok']),

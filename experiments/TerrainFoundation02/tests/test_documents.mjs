@@ -26,7 +26,8 @@ R.ok('DOC-01', '文档', 'Stage 27 必备交付文件存在且非空', '逐项�
     'knowledge/TERR-04_峡谷悬崖与陡坡.md', 'knowledge/TERR-05_河流湖泊与海岸.md', 'knowledge/TERR-06_岩石土壤与地表材质.md',
     'lessons/TERR-04.md', 'lessons/TERR-05.md', 'lessons/TERR-06.md',
     'TERR_04/README.md', 'TERR_05/README.md', 'TERR_06/README.md',
-    'reports/STAGE27_REPORT.md', 'reports/STAGE27_TEST_REPORT.md', 'reports/TASK_A_REAL_DEM_REPORT.md', 'reports/TASK_B_MESH_ADVANCED_REPORT.md', 'reports/TASK_C_CROSS_MODULE_REPORT.md',
+    'reports/STAGE27_REPORT.md', 'reports/STAGE27_TEST_REPORT.md', 'reports/TASK_A_REAL_DEM_REPORT.md', 'reports/TASK_B_MESH_ADVANCED_REPORT.md', 'reports/TASK_C_CROSS_MODULE_REPORT.md', 'reports/DEM_X_Y_SPACING_INVESTIGATION.md', 'reports/archive/TASK_A_REAL_DEM_REPORT_pre_DEM-XY-01.md',
+    'validation/dem_nonuniform_geometry_report.json', 'validation/pre_fix_dem_geometry_snapshot.json',
     'tests/test_utils.mjs', 'tests/test_terr04.mjs', 'tests/test_terr05.mjs', 'tests/test_terr06.mjs', 'tests/test_dem.mjs', 'tests/test_mesh_advanced.mjs',
     'tests/test_generic_regression.mjs', 'tests/test_cross_module.mjs', 'tests/test_browser_qa.mjs', 'tests/test_documents.mjs', 'tests/run_all.mjs',
     'assets/stage27_assets.json', 'assets/TERRAIN02_stage27_library.blend',
@@ -68,11 +69,11 @@ R.ok('DOC-03', '文档', '课程导读、TERR_0X README、Stage 27 README/CONVEN
 
 R.ok('DOC-04', '文档', '阶段报告与专项报告字段完整且保留真实 SHA 回填位', '检查 STAGE27_REPORT 与 TASK_A/B/C 报告关键词', 'STAGE27_REPORT 含分支/基线/HEAD/三课程/TASK-A·B·C/测试/Blender/Three.js/GAP/真实性/等待独立审核；TASK_A 含来源/许可/分辨率/CRS/基准/DSM/获取时间/校验/验证范围；TASK_B 保留三异常与原证据/不翻转；TASK_C 含组合结果', () => {
   const r = read('reports/STAGE27_REPORT.md');
-  const rk = ['分支', '基线', 'HEAD', '实现提交 SHA', '最终 HEAD', 'TERR-04', 'TERR-05', 'TERR-06', 'TASK-A', 'TASK-B', 'TASK-C', '82/82', 'Blender', 'Three.js', 'GAP-182～190', '真实性', '等待独立审核', '未解决问题'];
+  const rk = ['分支', '基线', 'HEAD', '实现提交 SHA', '最终 HEAD', 'TERR-04', 'TERR-05', 'TERR-06', 'TASK-A', 'TASK-B', 'TASK-C', '92/92', 'DEM-XY-01', '190.332348', '276.35', '3045.3176', '4421.6', 'Blender', 'Three.js', 'GAP-182～190', '真实性', '等待独立审核', '未解决问题'];
   const rm = rk.filter(k => !r.includes(k));
   const shaPending = r.includes('待最终提交后回填'); const shaHex = /[0-9a-f]{40}/.test(r);
   const a = read('reports/TASK_A_REAL_DEM_REPORT.md');
-  const ak = ['Open-Meteo', 'Copernicus DEM GLO-90', '许可', '分辨率', 'EPSG:4326', 'EGM2008', 'DSM', '获取时间', 'SHA256', '75db08811f2b4005', '验证范围', '17×17', '289', '2882', '4399', '1517', '3688.315', '233.3', 'GAP-189', '限制'].filter(k => !a.includes(k));
+  const ak = ['Open-Meteo', 'Copernicus DEM GLO-90', '许可', '分辨率', 'EPSG:4326', 'EGM2008', 'DSM', '获取时间', 'SHA256', '75db08811f2b4005', '验证范围', '17×17', '289', '2882', '4399', '1517', '3688.315', '233.3', 'DEM-XY-01', '190.332348', '276.35', '3045.3176', '4421.6', '非等距', 'GAP-189', '限制'].filter(k => !a.includes(k));
   const b = read('reports/TASK_B_MESH_ADVANCED_REPORT.md');
   const bk = ['3/2048', '−0.1078', '0.0798', '不翻转', '面积加权', 'karst_normal_anomaly_report.json', '原始证据保留', '64/64', '3840', '4160', 'tjunction', '160', '80', 'GAP-186'].filter(k => !b.includes(k));
   const c = read('reports/TASK_C_CROSS_MODULE_REPORT.md');
@@ -85,9 +86,9 @@ R.ok('DOC-05', '文档', '根 README / INDEX §47 / CHANGELOG / ROADMAP / ALIASE
   const ch = readRepo('00_Overview/CHANGELOG.md'), rm = readRepo('00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md'), rd = readRepo('README.md'), gaps = readRepo('00_Overview/GAPS.md');
   const ij = idx.indexOf('## 47.'); const sect = ij >= 0 ? idx.slice(ij) : '';
   const cond = {
-    index_47: sect.includes('Stage 27') && sect.includes('TerrainFoundation02') && sect.includes('开发完成，等待独立审核') && sect.includes('82/82'),
+    index_47: sect.includes('Stage 27') && sect.includes('TerrainFoundation02') && sect.includes('开发完成，等待独立审核') && sect.includes('92/92') && sect.includes('DEM-XY-01'),
     readme_stage27: rd.includes('Stage 27') && rd.includes('TerrainFoundation02') && rd.includes('等待独立审核'),
-    changelog: ch.includes('Stage 27') && ch.includes('TerrainFoundation02') && ch.includes('82/82'),
+    changelog: ch.includes('Stage 27') && ch.includes('TerrainFoundation02') && ch.includes('92/92') && ch.includes('DEM-XY-01'),
     roadmap: rm.includes('Stage 27') && rm.includes('TerrainFoundation02'),
     aliases_md: al.includes('## 2.2 Stage 27') && al.includes('TERR-04') && al.includes('TERR-05') && al.includes('TERR-06') && al.includes('TASK-A') && al.includes('TASK-B') && al.includes('TASK-C'),
     aliases_json: ['TERR-04', 'TERR-05', 'TERR-06'].every(id => aj.entries.some(e => e.id === id)) && aj.resources.some(r => r.path.includes('TerrainFoundation02/TERRAIN_TOTAL_INDEX.md')),
@@ -110,18 +111,18 @@ R.ok('DOC-06', '文档', 'GAP-182～190 全部保持 OPEN，历史 GAP 保持 OP
   return { ok: localOk && rootOk && histOk && truth && notArchived, detail: { local_ok: localOk, root_ok: rootOk, history_open: histOk, truthfulness_declared: truth, not_archived: notArchived } };
 }, '只校验 GAP 文本状态与 OPEN 字段；GAP 关闭条件的实质满足需独立审核');
 
-R.ok('DOC-07', '文档', '机器可读指标与知识文档/报告关键数字一致', '读取 validation/stage27_mesh_metrics.json 与报告/文档比对关键数字', '82/82、9 套件、TERR-04/05/06 关键指标、TERR06 权重、DEM 来源指标、TASK-B 结果、跨模块 85 构件等在文档/报告中一致', () => {
+R.ok('DOC-07', '文档', '机器可读指标与知识文档/报告关键数字一致', '读取 validation/stage27_mesh_metrics.json 与报告/文档比对关键数字', '92/92、9 套件、TERR-04/05/06 关键指标、TERR06 权重、DEM 来源与 DEM-XY-01 dx/dy/范围指标、TASK-B 结果、跨模块 85 构件等在文档/报告中一致', () => {
   const m = JSON.parse(read('validation/stage27_mesh_metrics.json'));
   const rep = read('reports/STAGE27_REPORT.md'), idx = readRepo('00_Overview/INDEX.md');
   const t4 = read('knowledge/TERR-04_峡谷悬崖与陡坡.md'), t5 = read('knowledge/TERR-05_河流湖泊与海岸.md'), t6 = read('knowledge/TERR-06_岩石土壤与地表材质.md');
   const num = n => String(n);
   const checks = {
     summary_counts: m.summary.terr04_features === 6 && m.summary.terr05_features === 3 && m.summary.terr06_modes === 5 && m.summary.advanced_experiments === 4 && m.summary.dem_points === 289 && m.summary.cross_module_modules === 3,
-    report_82: rep.includes('82/82') && idx.includes('82/82') && idx.includes('9/9 套件'),
+    report_92: rep.includes('92/92') && idx.includes('92/92') && idx.includes('9/9 套件'),
     terr04_numbers: t4.includes('58.967') && t4.includes('63.345') && t4.includes('81.415') && t4.includes('0.364') && t4.includes('0.714') && t4.includes('2401') && t4.includes('4608') && t4.includes('2009') && t4.includes('3840'),
     terr05_numbers: t5.includes('850836.8') && t5.includes('122') && t5.includes('74.691') && t5.includes('8.03') && t5.includes('37.44') && t5.includes('66.04') && t5.includes('4.9') && t5.includes('9.1'),
     terr06_numbers: t6.includes('0.812') && t6.includes('0.8386') && t6.includes('0.295') && t6.includes('82') && t6.includes('0.82') && t6.includes('0.94') && t6.includes('0.97') && t6.includes('0.9') && t6.includes('0.93'),
-    dem_numbers: rep.includes('2882') && rep.includes('4399') && rep.includes('1517') && rep.includes('3688.315') && rep.includes('233.3') && rep.includes('75db08811f2b4005'),
+    dem_numbers: rep.includes('2882') && rep.includes('4399') && rep.includes('1517') && rep.includes('3688.315') && rep.includes('233.3') && rep.includes('75db08811f2b4005') && rep.includes('190.332348') && rep.includes('276.35') && rep.includes('3045.3176') && rep.includes('4421.6'),
     taskb_numbers: rep.includes('64/64') && rep.includes('4160') && rep.includes('2170') && rep.includes('160v/80t'),
     taskc_numbers: rep.includes('85 构件') && rep.includes('道路–地形最大间隙 0 m') || rep.includes('最大间隙 0 m'),
     blender_numbers: rep.includes('18/18') && rep.includes('28933') && rep.includes('54976') && rep.includes('10 材质')
@@ -137,11 +138,18 @@ R.ok('DOC-08', '证据', '资产、Blender、浏览器、测试与历史证据�
   const s26a = path.join(REPO, 'experiments', 'TerrainFoundation01', 'validation', 'karst_normal_anomaly_report.json');
   const s26b = path.join(REPO, 'experiments', 'TerrainFoundation01', 'validation', 'karst_original_blender_geometry_report.json');
   const shots = fs.readdirSync(path.join(EXP_DIR, 'renders', 'views')).filter(f => /^stage27_.*\.png$/.test(f));
+  const g26 = JSON.parse(read('validation/dem_nonuniform_geometry_report.json'));
+  const pre = JSON.parse(read('validation/pre_fix_dem_geometry_snapshot.json'));
+  const sp = b.dem_spacing_check || {};
+  const gb = sp.blender_bounds_m || [];
+  const eb = sp.expected_bounds_m || [];
   const cond = {
     blend_bytes: fs.statSync(path.join(EXP_DIR, 'assets', 'TERRAIN02_stage27_library.blend')).size > 1000000,
     assets_size: fs.statSync(path.join(EXP_DIR, 'assets', 'stage27_assets.json')).size > 1000000,
     blender_summary: b.summary.objects_ok === 18 && b.summary.objects_total === 18 && b.summary.all_objects_ok === true && b.summary.winding_negative_total === 0 && b.reopen_verified === true && b.material_count === 10,
     blender_materials: b.materials.length === 10 && b.materials.every(x => x.has_principled_bsdf === true) && b.materials.filter(x => /TERR06_PBR_/.test(x.name)).length === 5,
+    dem_blender_spacing: !!sp.object && gb.length === 6 && eb.length === 6 && Math.abs(gb[0] - 0) < 1e-3 && Math.abs(gb[1] - 0) < 1e-3 && Math.abs(gb[3] - 3045.3176) < 0.01 && Math.abs(gb[4] - 4421.6) < 0.01 && Math.abs(eb[3] - 3045.3176) < 0.01 && Math.abs(eb[4] - 4421.6) < 0.01 && Math.abs(sp.dx_m - 190.332348) < 1e-6 && Math.abs(sp.dy_m - 276.35) < 1e-6 && Math.abs(sp.aspect_ratio_y_over_x - 1.451934) < 1e-6 && Math.abs(gb[3] - gb[4]) > 100,
+    dem_geometry_evidence: g26.ok === true && Math.abs(g26.grid.dx_m - 190.332348) < 1e-6 && Math.abs(g26.grid.dy_m - 276.35) < 1e-6 && g26.spacing_not_average.unequal_xy === true && Math.abs(g26.actual.max_dx_error_m) < 1e-4 && Math.abs(g26.actual.max_dy_error_m) < 1e-4 && g26.topology.ccw_up_triangles === 512 && g26.normals.invalid === 0 && !!pre.old_asset_task_a_dem && pre.old_asset_task_a_dem.mesh_metadata.cell_size_m === 233.3 && Math.abs(pre.old_asset_task_a_dem.mesh_bounds.max[0] - 3732.8) < 0.1 && fs.existsSync(path.join(EXP_DIR, 'reports', 'archive', 'TASK_A_REAL_DEM_REPORT_pre_DEM-XY-01.md')),
     browser_qa: q.total === 11 && q.passed === 11 && q.failed === 0 && q.ok === true && Array.isArray(q.page_errors) && q.page_errors.length === 0 && q.screenshots.length === 12 && q.checks.every(c => c.pass === true),
     screenshots: shots.length === 12 && shots.every(f => fs.statSync(path.join(EXP_DIR, 'renders', 'views', f)).size > 5000),
     assets_schema: a.schema === 'terrain-stage27-assets-v1' && Object.keys(a).includes('terr04') && Object.keys(a).includes('terr05') && Object.keys(a).includes('terr06') && Object.keys(a).includes('task_a_dem') && Object.keys(a).includes('task_b_advanced') && Object.keys(a).includes('task_c_cross'),
@@ -182,14 +190,14 @@ R.ok('DOC-09', '保护', '分支/main/Stage 23～26 原成果/原通用模块/�
   return { ok: Object.values(cond).every(Boolean), detail: { branch, head, main: mainSha, origin_main: originMain, baseline, conditions: cond, actual_hashes_prefix: actualHashes, tracked_user_miora: trackedMiora, stage_dirs_diff: diffOut } };
 });
 
-R.ok('DOC-10', '测试', '各测试套件报告均为全部通过且汇总与分项一致', '读取 validation/*_tests.json、generic_regression.json、browser_qa_report.json 与 stage27_test_summary.json（若已生成）', 'TERR04 10/10、TERR05 10/10、TERR06 10/10、DEM 9/9、ADV 9/9、GEN 6/6、CROSS 6/6、QA 11/11；文档 11/11 由本次运行体现', () => {
-  const files = { terr04: ['terr04_tests.json', 10], terr05: ['terr05_tests.json', 10], terr06: ['terr06_tests.json', 10], dem: ['dem_tests.json', 9], adv: ['mesh_advanced_tests.json', 9], gen: ['generic_regression.json', 6], cross: ['cross_module_tests.json', 6], qa: ['browser_qa_report.json', 11] };
+R.ok('DOC-10', '测试', '各测试套件报告均为全部通过且汇总与分项一致', '读取 validation/*_tests.json、generic_regression.json、browser_qa_report.json 与 stage27_test_summary.json（若已生成）', 'TERR04 10/10、TERR05 10/10、TERR06 10/10、DEM 19/19（含 DEM-XY-01 10 项）、ADV 9/9、GEN 6/6、CROSS 6/6、QA 11/11；文档 11/11 由本次运行体现；汇总 9 套件 92/92', () => {
+  const files = { terr04: ['terr04_tests.json', 10], terr05: ['terr05_tests.json', 10], terr06: ['terr06_tests.json', 10], dem: ['dem_tests.json', 19], adv: ['mesh_advanced_tests.json', 9], gen: ['generic_regression.json', 6], cross: ['cross_module_tests.json', 6], qa: ['browser_qa_report.json', 11] };
   const det = {}; let ok = true;
   for (const [k, [f, n]] of Object.entries(files)) { try { const r = JSON.parse(read('validation/' + f)); const good = r.total === n && r.passed === n && r.failed === 0 && r.ok === true; det[k] = { total: r.total, passed: r.passed, failed: r.failed, ok: r.ok }; if (!good) ok = false; } catch (e) { det[k] = { error: String(e) }; ok = false; } }
   const sumPath = path.join(EXP_DIR, 'validation', 'stage27_test_summary.json');
   let sum = null;
   if (fs.existsSync(sumPath)) { try { const s = JSON.parse(fs.readFileSync(sumPath, 'utf8')); sum = { suites: s.totals.suites, checks: s.totals.checks, passed: s.totals.passed, failed: s.totals.failed, all_ok: s.all_ok, preliminary: !!s.preliminary }; } catch { sum = null; } }
-  const suiteCountOk = !sum || sum.preliminary === true || (sum.suites === 9 && sum.checks === 82 && sum.passed === 82 && sum.failed === 0 && sum.all_ok === true);
+  const suiteCountOk = !sum || sum.preliminary === true || (sum.suites === 9 && sum.checks === 92 && sum.passed === 92 && sum.failed === 0 && sum.all_ok === true);
   return { ok: ok && suiteCountOk, detail: { suites: det, summary: sum } };
 });
 

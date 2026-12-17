@@ -1,0 +1,71 @@
+{
+  "ok": true,
+  "formula": {
+    "x": "x(i)=i*dx",
+    "y": "y(j)=j*dy",
+    "z": "z(i,j)=raw elevation(i,j)*heightScale",
+    "normals": "dz/dx uses dx, dz/dy uses dy"
+  },
+  "grid": {
+    "width": 17,
+    "height": 17,
+    "dx_m": 190.332348,
+    "dy_m": 276.35,
+    "extent_x_m": 3045.317568,
+    "extent_y_m": 4421.6,
+    "spacing_ratio_x_over_y": 0.688737,
+    "extent_aspect_y_over_x": 1.451934,
+    "cell_size_m": null,
+    "non_uniform_grid": true
+  },
+  "actual": {
+    "x_spacing_min_m": 190.332348,
+    "x_spacing_max_m": 190.332348,
+    "y_spacing_min_m": 276.35,
+    "y_spacing_max_m": 276.35,
+    "max_dx_error_m": 0,
+    "max_dy_error_m": 0,
+    "first_last_x_m": [
+      0,
+      3045.317568
+    ],
+    "first_last_y_m": [
+      0,
+      4421.6
+    ],
+    "x_columns": 17,
+    "y_rows": 17
+  },
+  "bounds": {
+    "min": [
+      0,
+      0,
+      2882
+    ],
+    "max": [
+      3045.3176,
+      4421.6,
+      4399
+    ]
+  },
+  "topology": {
+    "vertices": 289,
+    "triangles": 512,
+    "ccw_up_triangles": 512,
+    "non_ccw_or_degenerate": 0,
+    "validate_mesh_ok": true,
+    "validate_errors": []
+  },
+  "normals": {
+    "valid_unit_up": 289,
+    "invalid": 0
+  },
+  "spacing_not_average": {
+    "unequal_xy": true,
+    "average_cell_m": 233.341174,
+    "if_x_used_average_error_at_last_col_m": 688.141216,
+    "if_y_used_average_error_at_last_row_m": -688.141216
+  },
+  "truthfulness_level": "GEOMETRY_VALIDATED",
+  "scope_note": "报告仅证明非等距 DEM 网格的 X/Y 格距、拓扑、法线与包围盒；不代表测绘/工程精度，不关闭 GAP-183/GAP-189"
+}

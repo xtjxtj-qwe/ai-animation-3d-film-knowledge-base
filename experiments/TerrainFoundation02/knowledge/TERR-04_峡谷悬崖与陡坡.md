@@ -46,6 +46,8 @@
 
 ### 4.1 本阶段实测概要（来自 `validation/stage27_mesh_metrics.json`）
 
+> **坐标补充（DEM-XY-01，真实 DEM 网格）**：高度场规则网格可假定统一 `cell_size_m`；但由 EPSG:4326 经纬度转换而来的真实 DEM（TASK-A，17×17 Mount Rainier）X/Y 实际间距不等，必须采用非等距网格：`dx=190.332348 m`、`dy=276.35 m`，`x(i)=i*dx, y(j)=j*dy, z(i,j)=原始高程`，物理范围 `3045.3176 × 4421.6 m`（Y/X≈1.451934），不得用平均 `cell_size_m=233.3 m`（旧做法错误平面范围 3732.8×3732.8 m，末列/末行误差约 ±688.141216 m）。局部米制换算为等距圆柱近似，仅适用于当前教学小窗口（lat 46.83～46.87 / lon −121.78～−121.74），不是标准投影/测绘/工程坐标（GAP-183 OPEN）；法线按 `dz/dx` 与 `dz/dy` 独立计算。详见 `reports/DEM_X_Y_SPACING_INVESTIGATION.md` 与 `validation/dem_nonuniform_geometry_report.json`。
+
 | 案例 | 网格 | 顶点/三角形 | max slope | 形态指标 |
 |---|---|---|---:|---|
 | v_canyon | 49×49，10 m | 2401 / 4608 | 58.967° | `flat_floor_fraction` 0.10 |

@@ -100,7 +100,8 @@
         rgb = elevColor(t).map(v => v * 0.78);
         // 陡坡偏红：用相邻顶点高差近似强调（仅显示）
         const x = meshObj.positions[k * 3], y = meshObj.positions[k * 3 + 1];
-        const gz = o.grid ? (TF.grid.elevationAt(o.grid, Math.min(o.grid.width - 1, Math.max(0, x / o.grid.cell_size_m)), Math.min(o.grid.height - 1, Math.max(0, y / o.grid.cell_size_m))) || z) : z;
+        const gdx = o.grid.dx_m || o.grid.cell_size_m || 1, gdy = o.grid.dy_m || o.grid.cell_size_m || 1;
+        const gz = o.grid ? (TF.grid.elevationAt(o.grid, Math.min(o.grid.width - 1, Math.max(0, x / gdx)), Math.min(o.grid.height - 1, Math.max(0, y / gdy))) || z) : z;
         rgb[0] = Math.min(1, rgb[0] + 0.25);
       } else if (samples && samples[k]) {
         const w = samples[k].weights;
@@ -201,14 +202,15 @@
       const mesh = demBuilt.mesh;
       stats.validation = { ok: demValidation.ok && demBuilt.mesh_validation.ok, errors: demValidation.errors.concat(demBuilt.mesh_validation.errors || []), summary: { stats: demBuilt.stats } };
       stats.kind = 'real_dem_sampled_dsm';
-      stats.dem = { source: demDataset.source, region: demDataset.region, retrieved_at: demDataset.retrieved_at, checksum_prefix: demDataset.checksum.slice(0, 16), validation_scope: demDataset.validation_scope, stats: demBuilt.stats, display_vertical_scale: 0.35 };
+      stats.dem = { source: demDataset.source, region: demDataset.region, retrieved_at: demDataset.retrieved_at, checksum_prefix: demDataset.checksum.slice(0, 16), validation_scope: demDataset.validation_scope, stats: demBuilt.stats, dx_m: demBuilt.grid.dx_m, dy_m: demBuilt.grid.dy_m, extent_x_m: demBuilt.grid.extent_x_m, extent_y_m: demBuilt.grid.extent_y_m, aspect_ratio_y_over_x: demBuilt.grid.georef.aspect_ratio_y_over_x, spacing_mode: demBuilt.grid.spacing_mode, non_uniform_grid: true, display_vertical_scale: 0.35, geometry_vertical_scale_unmodified: true, horizontal_scale_modified: false, geometry_report: demBuilt.geometry_report, display_note: '显示层仅将 Z 相对 minZ 平移后乘以 0.35× 显示缩放；X/Y 保持真实局部米制范围，资产与几何尺寸不含该显示缩放' };
       stats.notes.push('真实 DEM 采样数据（Copernicus DEM GLO-90 / Open-Meteo Elevation API）仅验证读取/坐标/可视化管线，不证明测绘精度');
-      // 显示时按数据实际局部米制坐标；DEM 高程为绝对高程（约 2882–4399m），这里减去 minZ 以避免相机/深度精度问题（仅显示平移，统计仍用原始值）
+      stats.notes.push('DEM-XY-01：X/Y 使用非等距局部米制 grid（x=i*dx, y=j*dy）；dx=' + demBuilt.grid.dx_m + ' m, dy=' + demBuilt.grid.dy_m + ' m；不再使用单一平均格距');
+      // 显示时按数据实际局部米制坐标；DEM 高程为绝对高程（约 2882–4399m），这里减去 minZ 以避免相机/深度精度问题（仅显示平移+垂直显示缩放，统计/资产仍用原始值）
       const minZ = Math.min.apply(null, demBuilt.grid.data);
       const displayMesh = { positions: mesh.positions.slice(), normals: mesh.normals.slice(), uvs: mesh.uvs.slice(), indices: mesh.indices, metadata: mesh.metadata };
       for (let k = 2; k < displayMesh.positions.length; k += 3) displayMesh.positions[k] = (displayMesh.positions[k] - minZ) * 0.35;
       add(displayMesh, { grid: demBuilt.grid, id: 'TASK-A-real-dem-display' });
-      stats.z_range = zRangeOf([displayMesh]); extentX = (demBuilt.grid.width - 1) * demBuilt.grid.cell_size_m; extentY = (demBuilt.grid.height - 1) * demBuilt.grid.cell_size_m; zCenter = (stats.z_range[0] + stats.z_range[1]) / 2;
+      stats.z_range = zRangeOf([displayMesh]); extentX = demBuilt.grid.extent_x_m; extentY = demBuilt.grid.extent_y_m; zCenter = (stats.z_range[0] + stats.z_range[1]) / 2;
     } else if (course === 'ADV') {
       if (feat === 'improved_normal') {
         const mesh = ADV.buildImprovedNormalMesh(karstGrid, { step: 1 });
@@ -289,7 +291,7 @@
     if (s.validation) lines.push(`校验: ${s.validation.ok ? 'PASS' : 'FAIL'}${s.validation.errors && s.validation.errors.length ? ' — ' + s.validation.errors.join(',') : ''}`);
     if (s.material_counts) lines.push(`材质主导计数: ${JSON.stringify(s.material_counts)}`);
     if (s.water_material) lines.push(`水体材质: ${s.water_material.preset_key} · 透明 ${s.water_material.opacity}`);
-    if (s.dem) { lines.push(`DEM: ${s.dem.source.underlying_dem} | CRS ${s.dem.source.crs} | ${s.dem.source.vertical_datum}`); lines.push(`区域: ${s.dem.region.nx}×${s.dem.region.ny} | 高程 ${s.dem.stats.min_m}–${s.dem.stats.max_m} m | 垂直显示缩放 ${s.dem.display_vertical_scale}×`); lines.push(`范围: ${s.dem.validation_scope}`); }
+    if (s.dem) { lines.push(`DEM: ${s.dem.source.underlying_dem} | CRS ${s.dem.source.crs} | ${s.dem.source.vertical_datum}`); lines.push(`区域: ${s.dem.region.nx}×${s.dem.region.ny} | 高程 ${s.dem.stats.min_m}–${s.dem.stats.max_m} m | 垂直显示缩放 ${s.dem.display_vertical_scale}×（仅显示，资产/几何不含）`); lines.push(`局部网格: dx ${s.dem.dx_m} m / dy ${s.dem.dy_m} m（非等距 X/Y）| 物理范围 ${s.dem.extent_x_m} × ${s.dem.extent_y_m} m | Y/X ${s.dem.aspect_ratio_y_over_x}`); lines.push(`范围: ${s.dem.validation_scope}`); }
     if (s.advanced) lines.push(`进阶: ${JSON.stringify(s.advanced).slice(0, 220)}…`);
     for (const n of (s.notes || [])) lines.push('注: ' + n);
     lines.push('真实性: GEOMETRY_VALIDATED（教学合成几何/材质；非 PHYSICS/ENGINEERING 验证）');
