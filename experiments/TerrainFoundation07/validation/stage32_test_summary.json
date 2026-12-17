@@ -1,0 +1,1036 @@
+{
+  "stage": "Stage32",
+  "generated_at_utc": "2026-12-17T14:45:49.051Z",
+  "node_version": "v22.23.4",
+  "groups": [
+    {
+      "name": "W_wind_threshold_flux",
+      "total": 11,
+      "passed": 11,
+      "failed": 0,
+      "results": [
+        {
+          "name": "W-01 对数风廓线 u* 定量反算",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "U": 10,
+              "z": 10,
+              "z0": 0.001
+            },
+            "expected": 0.43429448190325176,
+            "actual": 0.43429448190325176,
+            "unit": "m/s",
+            "tolerance": 1e-12
+          }
+        },
+        {
+          "name": "W-02 风切应力与摩阻速度换算",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "uStar": 0.4343,
+              "rho": 1.225
+            },
+            "expected": 0.23105520025000004,
+            "actual": 0.23105520025000004,
+            "unit": "Pa",
+            "tolerance": 1e-12
+          }
+        },
+        {
+          "name": "W-03 起动摩阻速度公式与粒径单调性（模型范围内）",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "d_m": 0.00025
+            },
+            "expected": 0.23028147262134022,
+            "actual": 0.23028147262134022,
+            "unit": "m/s",
+            "tolerance": 1e-14,
+            "note": "real non-monotonic fine-particle cohesion not modeled"
+          }
+        },
+        {
+          "name": "W-04 阈值以下与阈值处 Bagnold 通量为 0",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "uStar": 0.2,
+              "ut": 0.23028147262134022
+            },
+            "expected": 0,
+            "actual": 0,
+            "unit": "kg/(m s)",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "W-05 阈值以上 Bagnold 通量公式与随风速单调增加",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "ut": 0.23028147262134022,
+              "uStar": [
+                0.4,
+                0.5
+              ]
+            },
+            "expected": [
+              0.011987767584097862,
+              0.023413608562691132
+            ],
+            "actual": [
+              0.011987767584097862,
+              0.023413608562691132
+            ],
+            "unit": "kg/(m s)",
+            "tolerance": 1e-14
+          }
+        },
+        {
+          "name": "W-06 体积通量与平衡浓度单位换算",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "q": 0.012,
+              "rho_bulk": 1600,
+              "U": 10
+            },
+            "expected": [
+              0.0000075,
+              0.0012000000000000001
+            ],
+            "actual": [
+              0.0000075,
+              0.0012000000000000001
+            ],
+            "unit": [
+              "m2/s",
+              "kg/m2"
+            ],
+            "tolerance": 1e-15
+          }
+        },
+        {
+          "name": "W-07 饱和松弛解析解 q(L_s)=q_sat(1-e^-1)",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "qSat": 0.012,
+              "Ls": 10,
+              "ds": 10
+            },
+            "expected": 0.007585446705942692,
+            "actual": 0.007585446705942692,
+            "unit": "kg/(m s)",
+            "tolerance": 1e-15
+          }
+        },
+        {
+          "name": "W-08 饱和长度响应：Ls 越大同一距离通量越小；Ls=0 瞬时饱和",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "qSat": 0.012,
+              "distance": 10,
+              "Ls": [
+                5,
+                30,
+                0
+              ]
+            },
+            "expected": "qShort>qLong>0; Ls0=qSat",
+            "actual": [
+              0.010375976601160648,
+              0.003401624273114528,
+              0.012
+            ],
+            "unit": "kg/(m s)",
+            "tolerance": 1e-15
+          }
+        },
+        {
+          "name": "W-09 气象风向（来向）到输沙方向（去向）坐标转换",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "fromDeg": [
+                270,
+                0,
+                225,
+                90
+              ]
+            },
+            "expected": [
+              [
+                1,
+                0
+              ],
+              [
+                0,
+                -1
+              ],
+              [
+                0.7071,
+                0.7071
+              ],
+              [
+                -1,
+                0
+              ]
+            ],
+            "actual": [
+              {
+                "fromDeg": 270,
+                "towardDeg": 90,
+                "x": 1,
+                "y": 6.123233995736766e-17
+              },
+              {
+                "fromDeg": 0,
+                "towardDeg": 180,
+                "x": 1.2246467991473532e-16,
+                "y": -1
+              },
+              {
+                "fromDeg": 225,
+                "towardDeg": 45,
+                "x": 0.7071067811865475,
+                "y": 0.7071067811865476
+              },
+              {
+                "fromDeg": 90,
+                "towardDeg": 270,
+                "x": -1,
+                "y": -1.8369701987210297e-16
+              }
+            ],
+            "unit": "unit vector",
+            "tolerance": 1e-12
+          }
+        },
+        {
+          "name": "W-10 沙丘迁移速度量级估算公式",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "q": 0.024,
+              "H": 4
+            },
+            "expected": 0.00000375,
+            "actual": 0.00000375,
+            "unit": "m/s",
+            "tolerance": 1e-15
+          }
+        },
+        {
+          "name": "W-11 非法风沙输入拒绝",
+          "status": "PASS",
+          "detail": {
+            "input": 7,
+            "expected": "RangeError x7",
+            "actual": "RangeError x7",
+            "unit": "-",
+            "tolerance": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "D1_exner_1d_dune",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "results": [
+        {
+          "name": "D1-01 低于起动阈值：床面不变、无流出、账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "uStar": 0.2,
+              "ut": 0.23028147262134022
+            },
+            "expected": {
+              "maxDelta": 0,
+              "outflow": 0
+            },
+            "actual": {
+              "maxDelta": 0,
+              "outflow": 0
+            },
+            "unit": "m / m3",
+            "tolerance": 1e-12
+          }
+        },
+        {
+          "name": "D1-02 超过阈值：侵蚀、沉积、向下风向迁移、账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "uStar": 0.45,
+              "steps": 300,
+              "dt_s": 500
+            },
+            "expected": "erosion>0,deposition>0,outflow>0,dx>0,residual~0",
+            "actual": {
+              "erosion": 2.279988477634276,
+              "deposition": 0.7524806938080132,
+              "outflow": 1.5275077838262647,
+              "dx": 0.391952445908764,
+              "residual": -5.684341886080802e-14
+            },
+            "unit": "m3 / m",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "name": "D1-03 风向反转：迁移方向反向且对称幅度一致（对称沙丘）",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "windDirection": [
+                -1,
+                1
+              ]
+            },
+            "expected": "reverse = -forward",
+            "actual": [
+              -0.3919524459088066,
+              0.391952445908764
+            ],
+            "unit": "m",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D1-04 增大风力：输沙通量、侵蚀量与边界流出均增大",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "uStar": [
+                0.38,
+                0.5
+              ]
+            },
+            "expected": "high>low",
+            "actual": {
+              "erosion": [
+                1.3874477155271272,
+                3.104145672890375
+              ],
+              "outflow": [
+                0.92869671446877,
+                2.0809892479091263
+              ],
+              "qSat": [
+                0.010278012232415904,
+                0.023413608562691132
+              ]
+            },
+            "unit": "m3 / kg/(m s)",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "D1-05 饱和长度响应：Ls 越小越快饱和，相同时间输运更强",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "Ls": [
+                3,
+                40
+              ]
+            },
+            "expected": "Ls3>Ls40",
+            "actual": {
+              "outflow": [
+                1.5957742699753286,
+                1.2887508088894704
+              ]
+            },
+            "unit": "m3",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "D1-06 有限沙源耗尽：厚度非负、侵蚀不超初始沙量、账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "thickness_m": 0.05,
+              "n": 100
+            },
+            "expected": "events>0,min>=0,erosion<=initial,residual~0",
+            "actual": {
+              "events": 269,
+              "min": 0,
+              "erosion": 0.8780103211009032,
+              "initial": 9.99999999999998,
+              "residual": -2.1316282072803006e-14
+            },
+            "unit": "m / m3",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "name": "D1-07 充足沙源 vs 有限沙源：充足供给产生更多输运但不破坏守恒",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "baselineThickness": [
+                0.02,
+                5
+              ]
+            },
+            "expected": "abundant>limited; limited capped",
+            "actual": {
+              "outflow": [
+                1.0640169705929308,
+                1.0640208651395247
+              ],
+              "events": [
+                1587,
+                0
+              ]
+            },
+            "unit": "m3",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "name": "D1-08 不同初始沙丘形态：均向下风向迁移且账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "shapes": [
+                "gaussian",
+                "asymmetric"
+              ]
+            },
+            "expected": "shapeDiff>0; both dx>0",
+            "actual": {
+              "shapeDiff": 34.9580026199233,
+              "dx": [
+                0.272297708774083,
+                0.3739830631670884
+              ]
+            },
+            "unit": "m3 / m",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "name": "D1-09 上游边界输入：入流计入账本并影响床面",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "upstreamInflow": 0.01,
+              "steps": 100,
+              "dt": 500
+            },
+            "expected": 0.3125,
+            "actual": 0.3124999999999994,
+            "unit": "m3",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D1-10 时间步稳定性：超限拒绝，较小 dt 收敛",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "dt": [
+                1000,
+                500,
+                250
+              ],
+              "totalTime": 60000
+            },
+            "expected": "dt20000 rejected; d2<=d1",
+            "actual": {
+              "rejected": true,
+              "d1": 0.0000019323833413409375,
+              "d2": 9.645865475249593e-7,
+              "dtMax": 6909.058342747056
+            },
+            "unit": "m",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D1-11 非法输入拒绝（厚度/风向/步长/缺风）",
+          "status": "PASS",
+          "detail": {
+            "input": 8,
+            "expected": "RangeError x8",
+            "actual": "RangeError x8",
+            "unit": "-",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "D1-12 质心计算函数与守恒关系",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "x": [
+                0,
+                2,
+                4,
+                6
+              ],
+              "h": [
+                0,
+                1,
+                3,
+                0
+              ]
+            },
+            "expected": 3.5,
+            "actual": 3.5,
+            "unit": "m",
+            "tolerance": 1e-12
+          }
+        },
+        {
+          "name": "D1-13 每步沙量收支记录：步数完整、逐步残差闭合、汇总与总账一致",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "steps": 120
+            },
+            "expected": "stepLedgers.length=steps; each residual~0; sums match ledger",
+            "actual": {
+              "length": 120,
+              "maxStepResidual": 7.105427357601002e-14,
+              "outflowSumDiff": 0
+            },
+            "unit": "m3",
+            "tolerance": 1e-9
+          }
+        }
+      ]
+    },
+    {
+      "name": "D2_exner_2d_dune",
+      "total": 13,
+      "passed": 13,
+      "failed": 0,
+      "results": [
+        {
+          "name": "D2-01 非等距网格单一东风：向东迁移、通量向东、账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "dx": 10,
+              "dy": 30,
+              "fromDeg": 270
+            },
+            "expected": "dx>0,dy=0,outflow>0,residual~0",
+            "actual": {
+              "dispX": 0.16989513110222276,
+              "dispY": 4.547473508864641e-13,
+              "outflow": 80.51858004091365,
+              "residual": 4.729372449219227e-11
+            },
+            "unit": "m / m3",
+            "tolerance": 1e-7
+          }
+        },
+        {
+          "name": "D2-02 风向旋转：北风向南、东风向西，方向响应正确",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "fromDeg": [
+                0,
+                90
+              ]
+            },
+            "expected": "south: dy<0,dx~0; west: dx<0,dy~0",
+            "actual": {
+              "south": [
+                3.268496584496461e-13,
+                -0.19990122687465828
+              ],
+              "west": [
+                -0.16989513110179644,
+                4.831690603168681e-13
+              ]
+            },
+            "unit": "m",
+            "tolerance": 1e-7
+          }
+        },
+        {
+          "name": "D2-03 两种风向交替：先东风后北风，质心向东南移动",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "sequence": [
+                [
+                  270,
+                  20
+                ],
+                [
+                  0,
+                  20
+                ]
+              ]
+            },
+            "expected": "dx>0,dy<0",
+            "actual": {
+              "dx": 0.04247933056825559,
+              "dy": -0.04576490816424439
+            },
+            "unit": "m",
+            "tolerance": 1e-7
+          }
+        },
+        {
+          "name": "D2-04 有限沙源分布：零沙区不侵蚀、厚度非负、沙源耗尽被限制",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "uniformThickness_m": 0.01,
+              "W": 10,
+              "H": 8
+            },
+            "expected": "events>0,min>=0,outflow<=initial",
+            "actual": {
+              "events": 384,
+              "outflow": 56.19265962849618,
+              "initial": 240,
+              "residual": 1.7053025658242404e-13
+            },
+            "unit": "m3",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "name": "D2-05 NoData 隔断：不透传跨 NoData，越界通量记入流出，账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "noDataColumn": 5,
+              "windFromDeg": 270
+            },
+            "expected": "rightMass=0,outflow>0,residual~0",
+            "actual": {
+              "rightMass": 0,
+              "outflow": 24.44888934791589,
+              "residual": 0
+            },
+            "unit": "m3",
+            "tolerance": 1e-8
+          }
+        },
+        {
+          "name": "D2-06 grid_nodes 控制面积加权守恒",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "layout": "grid_nodes",
+              "dx": 10,
+              "dy": 30
+            },
+            "expected": 11753.611928821907,
+            "actual": 11753.611928821907,
+            "unit": "m3",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-07 低于起动阈值：平坦沙床无任何输运",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "uStar": 0.15,
+              "ut": 0.23028147262134022
+            },
+            "expected": "unchanged, outflow 0",
+            "actual": {
+              "maxFlux": 0,
+              "outflow": 0
+            },
+            "unit": "kg/(m s) / m3",
+            "tolerance": 1e-12
+          }
+        },
+        {
+          "name": "D2-08 风向 180° 反转：横向位移符号相反（非等距 dx/dy 保持）",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "fromDeg": [
+                270,
+                90
+              ]
+            },
+            "expected": "east dx>0; west dx<0",
+            "actual": [
+              0.11904536427634582,
+              -0.11904536427596213
+            ],
+            "unit": "m",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "D2-09 时间步过大被拒绝；合法步长账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "dt_rejected": 1000000,
+              "dt_accepted": 100
+            },
+            "expected": "dtMax exists; rejected; accepted ledger ok",
+            "actual": {
+              "dtMax": 24728.002386687433,
+              "rejected": true,
+              "residual": 5.4569682106375694e-11
+            },
+            "unit": "s / m3",
+            "tolerance": 1e-7
+          }
+        },
+        {
+          "name": "D2-10 网格敏感性：不同 dx/dy 分辨率均保持方向与守恒",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "coarse": [
+                20,
+                60
+              ],
+              "fine": [
+                10,
+                30
+              ]
+            },
+            "expected": "both dx>0, closed",
+            "actual": {
+              "dx": [
+                0.08625381430293544,
+                0.0893978762352674
+              ],
+              "residuals": [
+                7.275957614183426e-12,
+                3.2741809263825417e-11
+              ]
+            },
+            "unit": "m / m3",
+            "tolerance": 0.000001
+          }
+        },
+        {
+          "name": "D2-11 非法输入拒绝（厚度/长度/NoData/风序列/步长/步数）",
+          "status": "PASS",
+          "detail": {
+            "input": 11,
+            "expected": "RangeError x11",
+            "actual": "RangeError x11",
+            "unit": "-",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "D2-12 质心函数与体积权重一致",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "W": 6,
+              "H": 6,
+              "dx": 10,
+              "dy": 30
+            },
+            "expected": {
+              "x": 25,
+              "y": 75
+            },
+            "actual": {
+              "x": 25,
+              "y": 75
+            },
+            "unit": "m",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-13 每步沙量收支记录：步数完整、逐步残差闭合、汇总与总账一致",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "steps": 60
+            },
+            "expected": "stepLedgers.length=steps; each residual~0; sums match ledger",
+            "actual": {
+              "length": 60,
+              "maxStepResidual": 5.4569682106375694e-11,
+              "outflowSumDiff": 0
+            },
+            "unit": "m3",
+            "tolerance": 1e-7
+          }
+        }
+      ]
+    },
+    {
+      "name": "CA_slab_cellular_automaton",
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "results": [
+        {
+          "name": "CA-01 质量守恒：整数沙板、初始=最终+流出、残差为 0、厚度非负",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "iterations": 500,
+              "seed": 42
+            },
+            "expected": "residualSlabs=0",
+            "actual": {
+              "initial": 650,
+              "final": 648,
+              "out": 2,
+              "residual": 0
+            },
+            "unit": "slabs",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "CA-02 风向反转：向下风向迁移且关于中心镜像对称",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "windDirection": [
+                1,
+                -1
+              ]
+            },
+            "expected": "reverse = -forward",
+            "actual": [
+              21.064000000000036,
+              -21.063999999999993
+            ],
+            "unit": "m",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "CA-03 随机种子：同种子确定一致，不同种子结果不同但方向不变",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "seeds": [
+                7,
+                7,
+                8
+              ]
+            },
+            "expected": "identical for 7/7, differ for 7/8, both migrate +x",
+            "actual": {
+              "dx": [
+                23.80800000000002,
+                22.992000000000033
+              ]
+            },
+            "unit": "m",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "CA-04 阴影区判定：背风坡落在 15° 阴影角以下",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "slabs": [
+                0,
+                1,
+                4,
+                1,
+                1,
+                1,
+                1,
+                0
+              ],
+              "dx_m": 2,
+              "shadowAngleDeg": 15
+            },
+            "expected": "lee side shadowed, flat bed not shadowed",
+            "actual": [
+              false,
+              false,
+              false,
+              true,
+              true,
+              true,
+              true,
+              true
+            ],
+            "unit": "boolean",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "CA-05 无沙网格：不发生任何输运，账本为 0",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "initialSlabs": "all zero"
+            },
+            "expected": "zero events",
+            "actual": {
+              "initialSlabCount": 0,
+              "finalSlabCount": 0,
+              "erosionSlabs": 0,
+              "depositionSlabs": 0,
+              "outflowSlabs": 0,
+              "initialVolume_m3": 0,
+              "finalVolume_m3": 0,
+              "boundaryOutflowVolume_m3": 0,
+              "residual_m3": 0,
+              "residualSlabs": 0
+            },
+            "unit": "slabs",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "CA-06 与连续模型对照：同风向同沙丘均向下风向迁移，但单位与时间不可直接换算",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "caIterations": 500,
+              "continuumSteps": 300
+            },
+            "expected": "both dx>0; distinct truthfulness levels",
+            "actual": {
+              "caDx": 21.064000000000036,
+              "continuumDx": 0.3919524284147826
+            },
+            "unit": "m",
+            "tolerance": 0
+          }
+        },
+        {
+          "name": "CA-07 非法输入拒绝（n/dx/厚度/风向/概率/迭代次数/种子生成器范围）",
+          "status": "PASS",
+          "detail": {
+            "input": 8,
+            "expected": "RangeError x8 + PRNG in [0,1)",
+            "actual": "RangeError x8",
+            "unit": "-",
+            "tolerance": 0
+          }
+        }
+      ]
+    },
+    {
+      "name": "V_visualization_consistency",
+      "total": 6,
+      "passed": 6,
+      "failed": 0,
+      "results": [
+        {
+          "name": "V-01 同源 payload schema 与哈希自洽",
+          "status": "PASS",
+          "detail": {
+            "input": "data/stage32_visualization_payload.json",
+            "expected": "daf6b1f8983ac7939c24b87eea503bf2ec7fa942ae7a45520955b5edb80325eb",
+            "actual": "daf6b1f8983ac7939c24b87eea503bf2ec7fa942ae7a45520955b5edb80325eb",
+            "unit": "sha256",
+            "tolerance": "exact"
+          }
+        },
+        {
+          "name": "V-02 HTML 嵌入完整哈希，渲染日志 10/10 PASS，引擎等级如实记录",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "html": "renders/stage32_dune_3d.html",
+              "log": "logs/stage32_render.log"
+            },
+            "expected": "10/10 PASS; threejs r160 projection; WebGL/Blender false",
+            "actual": {
+              "passed": 10,
+              "total": 10,
+              "threejs": "160",
+              "webgl": false,
+              "blender": false
+            },
+            "unit": "-",
+            "tolerance": "exact"
+          }
+        },
+        {
+          "name": "V-03 剖面与最终网格逐点一致（沿风向 / 垂直风向）",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "points": [
+                20,
+                20
+              ]
+            },
+            "expected": "all match",
+            "actual": "all match",
+            "unit": "m",
+            "tolerance": 1e-12
+          }
+        },
+        {
+          "name": "V-04 时间序列最终帧与 final 字段一致，质心与账本自洽",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "snapshots": 7
+            },
+            "expected": "final match, residual~0",
+            "actual": {
+              "residual": 2.9103830456733704e-11,
+              "closure": 2.9103830456733704e-11
+            },
+            "unit": "m3",
+            "tolerance": 0.000001
+          }
+        },
+        {
+          "name": "V-05 可视化数据与重新运行同参数模拟逐字段确定一致",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "steps": 120,
+              "dt_s": 300
+            },
+            "expected": "re-run identical",
+            "actual": {
+              "maxDiff": 0,
+              "residual": 2.9103830456733704e-11
+            },
+            "unit": "m",
+            "tolerance": 1e-12
+          }
+        },
+        {
+          "name": "V-06 三维页面包含交互控件与明确显示边界标注",
+          "status": "PASS",
+          "detail": {
+            "input": "renders/stage32_dune_3d.html",
+            "expected": "controls + labels present; no WebGLRenderer",
+            "actual": "present",
+            "unit": "-",
+            "tolerance": "exact"
+          }
+        }
+      ]
+    }
+  ],
+  "total": 50,
+  "passed": 50,
+  "failed": 0
+}

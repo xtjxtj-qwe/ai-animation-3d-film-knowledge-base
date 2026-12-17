@@ -1,0 +1,80 @@
+{
+  "schema": "stage32-aeolian-defaults-v1",
+  "note": "All values are synthetic teaching defaults unless marked; none are calibrated field or engineering parameters. Changing them requires re-running tests and updating parameter register.",
+  "constants": {
+    "gravity_m_s2": 9.81,
+    "kappa": 0.4,
+    "airDensity_kg_m3": 1.225,
+    "grainDensity_kg_m3": 2650,
+    "bulkDensity_kg_m3": 1600
+  },
+  "wind": {
+    "referenceHeight_m": 10,
+    "roughnessLength_m": 0.001,
+    "displacementHeight_m": 0,
+    "grainDiameter_m": 0.00025,
+    "thresholdA": 0.1,
+    "bagnoldC_B": 1.5,
+    "saturationLength_m": 10,
+    "slopeWindFeedbackBeta": 0.5,
+    "slopeFactorMin": 0.1,
+    "slopeFactorMax": 3.0
+  },
+  "one_d": {
+    "n": 60,
+    "dx_m": 2,
+    "width_m": 1,
+    "height_m": 4,
+    "halfWidth_m": 10,
+    "shape": "gaussian",
+    "windDirection": 1,
+    "frictionVelocity_m_s": 0.45,
+    "dt_s": 500,
+    "steps": 400,
+    "sampleEvery": 100,
+    "cfl": 0.25,
+    "enforceStability": true
+  },
+  "two_d": {
+    "width": 20,
+    "height": 20,
+    "dx_m": 10,
+    "dy_m": 30,
+    "samplingLayout": "cell_centered",
+    "substrateElevation_m": 20,
+    "duneHeight_m": 3.0,
+    "duneSigmaCells": 2.2,
+    "windFromDeg": 270,
+    "frictionVelocity_m_s": 0.45,
+    "saturationLength_m": 10,
+    "dt_s": 300,
+    "steps": 120,
+    "sampleEvery": 20,
+    "cfl": 0.25,
+    "enforceStability": true
+  },
+  "ca_compare_1d": {
+    "n": 80,
+    "dx_m": 2,
+    "slabThickness_m": 0.2,
+    "initialHeight_m": 4,
+    "initialHalfWidth_m": 10,
+    "windDirection": 1,
+    "shadowAngleDeg": 15,
+    "hopLength_cells": 1,
+    "maxHops": 12,
+    "pDepositOnSand": 0.6,
+    "pDepositOnBare": 0.4,
+    "iterations": 500,
+    "seed": 42,
+    "sampleEvery": 100
+  },
+  "truthfulness": {
+    "wind_threshold_bagnold_saturation": "P2_EMPIRICAL_PROCESS",
+    "exner_1d_2d_teaching": "P2_EMPIRICAL_PROCESS",
+    "slope_wind_feedback": "teaching heuristic, synthetic/uncalibrated",
+    "slab_ca_comparison": "P0/P1 teaching approximation, uncalibrated, comparison only",
+    "particle_visualization": "not used for mass conservation proof",
+    "physics_engineering_validation": false
+  }
+}

@@ -1,0 +1,91 @@
+{
+  "schema": "stage32-cross-engine-report-v1",
+  "generated_at_utc": "2026-12-17T14:45:47.896Z",
+  "engine": {
+    "threejs": {
+      "executed": true,
+      "mode": "geometry_projection_in_node_to_canvas2d",
+      "webgl_raster_executed": false,
+      "module_path": "artifacts/TC-001/node_modules/three/build/three.module.js",
+      "revision": "160"
+    },
+    "blender": {
+      "executed": false,
+      "obstacle": "blender executable not found in PATH; Blender is not installed in this environment"
+    }
+  },
+  "data": {
+    "payload_path": "data/stage32_visualization_payload.json",
+    "payload_hash_sha256": "daf6b1f8983ac7939c24b87eea503bf2ec7fa942ae7a45520955b5edb80325eb",
+    "html_path": "renders/stage32_dune_3d.html",
+    "frame_count": 7,
+    "quads_per_frame": 361,
+    "profiles": [
+      "alongWind",
+      "crossWind"
+    ],
+    "vertical_exaggeration": 1
+  },
+  "checks": {
+    "total": 10,
+    "passed": 10,
+    "items": [
+      {
+        "id": "P-01",
+        "pass": true,
+        "detail": "THREE.REVISION=160 read from local module"
+      },
+      {
+        "id": "P-02",
+        "pass": true,
+        "detail": "schema=stage32-aeolian-visualization-v1, snapshots=7"
+      },
+      {
+        "id": "P-03",
+        "pass": true,
+        "detail": "recomputed=daf6b1f8983ac7939c24b87eea503bf2ec7fa942ae7a45520955b5edb80325eb equals payload hash"
+      },
+      {
+        "id": "P-04",
+        "pass": true,
+        "detail": "time steps monotonic; final snapshot matches payload.final"
+      },
+      {
+        "id": "P-05",
+        "pass": true,
+        "detail": "initial-outflow-final=2.9103830456733704e-11, residual=2.9103830456733704e-11"
+      },
+      {
+        "id": "P-06",
+        "pass": true,
+        "detail": "profiles match final grid values (20/20 points)"
+      },
+      {
+        "id": "P-07",
+        "pass": true,
+        "detail": "recomputed centroid=(95.317607, 285.000000) mass=27178.485021"
+      },
+      {
+        "id": "P-08",
+        "pass": true,
+        "detail": "wind unit length=1, verticalExaggeration=1, extent=190x570 m"
+      },
+      {
+        "id": "V-01",
+        "pass": true,
+        "detail": "projected frames=7, quads/frame=361, all finite"
+      },
+      {
+        "id": "V-02",
+        "pass": true,
+        "detail": "HTML embeds full payload hash and 428.9 KiB of interactive scene data"
+      }
+    ]
+  },
+  "truthfulness": "P2_EMPIRICAL_PROCESS",
+  "limitations": [
+    "Three.js used for real 3D projection math only; browser rendering is Canvas 2D vector, not WebGL raster.",
+    "Blender was not available and no Blender render or consistency run is claimed.",
+    "Visualization is not mass-conservation proof; ledger JSON is authoritative."
+  ]
+}
