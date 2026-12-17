@@ -6,7 +6,8 @@
 > 基线：Stage 26 正式归档 HEAD `bb775ff7ad267064d7d2550829d5de1f02264aad`（`learning/terrain-foundation-01`）  
 > 内容冻结提交：`d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（技术内容与资产自此冻结）；前序文档收尾提交：`056d4e0a064ed7376b63076582626f077a095c90`（仅文档）  
 > 最终 HEAD：以最后一次提交完成后的 GitHub 分支 `learning/terrain-foundation-02` 实际 SHA 为准，由交付报告记录（不在提交自身文件中自引用）  
-> 状态：**开发完成，等待独立审核**（已按 DEM-XY-01 修正真实 DEM 非等距 X/Y 网格并提交，等待再次独立审核，未自行宣布归档）  
+> 归档前审核基线 HEAD：`c92749bbccf69908a203692b51ff462eae37dca1`  
+> 状态：**独立审核通过，正式归档完成**（归档日期 2026-12-17；归档前状态：开发完成，等待独立审核；归档仅同步文档、索引与审计证据，不修改技术内容）  
 > 真实性等级：**GEOMETRY_VALIDATED**（TERR-04～06 为教学合成几何/材质参数；TASK-A 真实 DEM 仅验证采样/坐标/网格/可视化管线，不代表测绘/工程精度；不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
 ## 1. 阶段定位
@@ -98,6 +99,7 @@ experiments/TerrainFoundation02/
 - 地形领域总索引：[TERRAIN_TOTAL_INDEX.md](./TERRAIN_TOTAL_INDEX.md)
 - 通用模块扩展说明：[GENERIC_MODULES_EXTENSION.md](./GENERIC_MODULES_EXTENSION.md)
 - 阶段报告：[reports/STAGE27_REPORT.md](./reports/STAGE27_REPORT.md)
+- 归档审计：[reports/STAGE27_ARCHIVE_REPORT.md](./reports/STAGE27_ARCHIVE_REPORT.md) · [validation/archive_consistency_report.json](./validation/archive_consistency_report.json)
 - 测试报告：[reports/STAGE27_TEST_REPORT.md](./reports/STAGE27_TEST_REPORT.md)
 - TASK 专题：[TASK_A_REAL_DEM_REPORT.md](./reports/TASK_A_REAL_DEM_REPORT.md) · [DEM_X_Y_SPACING_INVESTIGATION.md](./reports/DEM_X_Y_SPACING_INVESTIGATION.md) · [TASK_B_MESH_ADVANCED_REPORT.md](./reports/TASK_B_MESH_ADVANCED_REPORT.md) · [TASK_C_CROSS_MODULE_REPORT.md](./reports/TASK_C_CROSS_MODULE_REPORT.md)
 - GAP 记录：[GAPS/STAGE27_GAPS.md](./GAPS/STAGE27_GAPS.md)

@@ -7,8 +7,9 @@
 > DEM-XY-01 修正提交 SHA：`5d88328115614d081682db2452724bd7885617aa`（fix(terrain): correct non-uniform DEM X/Y spacing (DEM-XY-01)）  
 > 内容冻结提交：`d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（DEM-XY-01 修正与 SHA 回填完成后的提交；技术内容与资产自此冻结）  
 > 前序文档收尾提交：`056d4e0a064ed7376b63076582626f077a095c90`（docs(terrain): record final Stage 27 HEAD SHA；仅文档 SHA 记录修正，不改技术内容）  
+> 归档前审核基线 HEAD：`c92749bbccf69908a203692b51ff462eae37dca1`（独立技术审核通过的归档前分支 HEAD）  
 > 最终 HEAD：以最后一次提交完成后的 GitHub 分支 `learning/terrain-foundation-02` 实际 SHA 为准，由交付报告记录，不在提交自身文件中自引用  
-> 状态：**开发完成，等待独立审核**（已按 DEM-XY-01 修正并提交，等待再次独立审核；不自行宣布归档，不启动 Stage 28）  
+> 状态：**独立审核通过，正式归档完成**（归档日期 2026-12-17；归档前状态：开发完成，等待独立审核；归档仅同步状态、文档、索引与审计证据，不修改技术内容、不启动 Stage 28）  
 > 真实性等级：**GEOMETRY_VALIDATED**（TASK-A 真实 DEM 仅限采样与可视化管线验证；未提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）
 
 ## 1. 执行摘要
@@ -117,8 +118,8 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 6. 河流/湖泊/海岸/材质为教学形态与参数，不是真实水文/地质/生态/工程模型（GAP-182/184/185/190）。
 7. 水体材质/三平面投影以参数与顶点色演示为主；未实现真实世界坐标三平面 Shader、UV 展开、纹理烘焙与跨浏览器/GPU 验证（GAP-188）。
 8. 跨模块组合仅基础 river grid 单场景；未合并 GEN-TER-01/02 命名空间、未集成 GEN-ASM/KIN（GAP-187）。
-9. 阶段报告已回填实现提交 SHA、DEM-XY-01 修正提交 SHA 与内容冻结提交 SHA；前序文档收尾提交为 `056d4e0a064ed7376b63076582626f077a095c90`（仅文档）；最终 HEAD 以最后一次提交完成后的 GitHub 分支实际 SHA 为准（由交付报告记录）；阶段未归档，等待独立审核。
-10. 真实 DEM 局部米制换算为局部等距圆柱近似（dx/dy 独立、非等距网格），仅适用于当前教学窗口；未做投影变形分级/标准投影正算/基准转换（GAP-183），仍需独立审核确认。
+9. 阶段报告已回填实现提交 SHA、DEM-XY-01 修正提交 SHA 与内容冻结提交 SHA；前序文档收尾提交为 `056d4e0a064ed7376b63076582626f077a095c90`（仅文档）；归档前状态为“开发完成，等待独立审核”，2026-12-17 经独立审核通过后更新为“独立审核通过，正式归档完成”（归档前审核基线 `c92749bbccf69908a203692b51ff462eae37dca1`）；最终 HEAD 以最后一次提交完成后的 GitHub 分支实际 SHA 为准（由交付报告记录）。
+10. 真实 DEM 局部米制换算为局部等距圆柱近似（dx/dy 独立、非等距网格），仅适用于当前教学窗口；未做投影变形分级/标准投影正算/基准转换（GAP-183）；归档不改变该技术边界，GAP-183 继续保持 OPEN。
 
 ## 8. 提交与真实 SHA
 
@@ -128,3 +129,13 @@ Stage 27 在现有仓库的新分支 `learning/terrain-foundation-02` 上，从 
 - 前序文档收尾提交：`056d4e0a064ed7376b63076582626f077a095c90`（docs(terrain): record final Stage 27 HEAD SHA；仅记录 SHA 与文档同步，不改技术源码/模型/参数/资产）
 - 最终 HEAD：以最后一次提交完成后的 GitHub 分支 `learning/terrain-foundation-02` 实际 SHA 为准，由交付报告记录，不在提交自身文件中自引用
 - 说明：提交 SHA 均来自真实 `git commit` / `git rev-parse HEAD`；内容冻结提交、前序文档收尾提交与最终分支 HEAD 的语义分开记录，不将前序提交误标为“最终 HEAD”。
+
+## 9. 正式归档记录（2026-12-17）
+
+- **状态变更**：归档前状态 `开发完成，等待独立审核` → 归档后状态 **`独立审核通过，正式归档完成`**（归档主题：TERRAIN-FOUNDATION-02 峡谷、河流与地表材质基础；课程/任务：TERR-04、TERR-05、TERR-06、TASK-A、TASK-B、TASK-C、DEM-XY-01）。
+- **归档依据**：Stage 27 已通过独立技术审核；归档前审核基线 HEAD `c92749bbccf69908a203692b51ff462eae37dca1`；内容冻结提交 `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`；前序文档收尾提交 `056d4e0a064ed7376b63076582626f077a095c90`。
+- **归档提交与最终 HEAD**：本次正式归档提交 SHA 与 GitHub 分支 `learning/terrain-foundation-02` 当前真实 HEAD 由交付报告记录；按 SHA 语义规则，不在归档提交自身文件中自引用自己的 SHA，也不为追求文件内 HEAD 与新提交一致而无限追加回填提交。
+- **归档范围**：仅同步归档状态、Stage 27 文档、根知识库索引/路线图/CHANGELOG/GAPS 与新增归档审计证据；**不重新开发技术内容，不修改已审核通过的模型、算法、参数、资产、知识文档技术结论与测试证据**；归档相对归档前审核基线零技术文件变更。
+- **保留的技术结果（引用，不重跑、不改写）**：9/9 套件 **92/92 PASS**（TERR-04 10/10、TERR-05 10/10、TERR-06 10/10、DEM 19/19、网格进阶 9/9、GEN-TER 回归 6/6、跨模块 6/6、Three.js 浏览器 QA 11/11、归档前文档检查 11/11）；Blender `TERRAIN02_stage27_library.blend` **18/18 对象通过**（28933 顶点/54976 三角形，`winding_negative_total=0`，重开验证通过，10 材质）；Three.js **11/11 QA 通过** + 12 截图；DEM-XY-01 几何检查 `ok=true`（dx=190.332348 m、dy=276.35 m、X/Y 独立非等距、289 顶点/512 三角形、CCW 512/512、法线 invalid 0、bounds `[0,0,2882]–[3045.3176,4421.6,4399]`，原始数据与修正前证据保留）。
+- **边界与保护**：GAP-182～190 全部保持 OPEN（历史 GAP-163/177/181 保持 OPEN）；真实性等级保持 `GEOMETRY_VALIDATED`，未提升为 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`；真实 DEM 仍仅代表采样、坐标、网格和可视化管线验证，不代表测绘或工程精度；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；Stage 23～26 原成果未修改/未覆盖；不启动 Stage 28。
+- **归档审计证据**：`reports/STAGE27_ARCHIVE_REPORT.md`、`validation/archive_consistency_report.json`（由 `tests/check_stage27_archive.mjs` 执行）。归档后独立审计与归档前 `test_documents.mjs`/`document_check_report.json` 分开记录；`document_check_report.json` 保留为归档前文档检查 11/11 快照，不改写其口径，也不把文档检查 PASS 冒充技术测试。

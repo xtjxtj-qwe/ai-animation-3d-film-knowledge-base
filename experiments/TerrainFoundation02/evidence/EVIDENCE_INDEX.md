@@ -1,6 +1,6 @@
 # Stage 27 证据索引（EVIDENCE_INDEX）
 
-> 分支 `learning/terrain-foundation-02`；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`；内容冻结提交 `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（DEM-XY-01 修正与 SHA 回填完成后的提交，技术内容与资产自此冻结）；前序文档收尾提交 `056d4e0a064ed7376b63076582626f077a095c90`（仅文档）；最终 HEAD 以最后一次提交完成后的 GitHub 分支实际 SHA 为准，由交付报告记录；状态：开发完成，等待独立审核（已按 DEM-XY-01 修正并重跑全量验证，等待再次独立审核，未归档）。所有证据为本轮实际运行的机器输出或截图；测试通过不替代独立审核。
+> 分支 `learning/terrain-foundation-02`；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`；内容冻结提交 `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（DEM-XY-01 修正与 SHA 回填完成后的提交，技术内容与资产自此冻结）；前序文档收尾提交 `056d4e0a064ed7376b63076582626f077a095c90`（仅文档）；归档前审核基线 `c92749bbccf69908a203692b51ff462eae37dca1`；最终 HEAD 以最后一次提交完成后的 GitHub 分支实际 SHA 为准，由交付报告记录；状态：**独立审核通过，正式归档完成**（归档日期 2026-12-17；归档前状态：开发完成，等待独立审核；归档不修改技术内容、测试证据或资产）。所有证据为实际运行的机器输出或截图；文档检查与技术测试分开记录，测试通过不替代独立审核。
 
 ## 1. 自动化测试报告（`validation/`）
 
@@ -15,7 +15,9 @@
 | GEN-TER 回归（原模块只读） | `validation/generic_regression.json` | 6/6 PASS（含 GR-01 原模块 SHA256） |
 | TASK-C 跨模块 | `validation/cross_module_tests.json` | 6/6 PASS |
 | Three.js 浏览器 QA | `validation/browser_qa_report.json` | 11/11 PASS，12 截图，`page_errors=[]` |
-| 文档与索引一致性 | `validation/document_check_report.json` | 11/11 PASS（含 DOC-11 TERR-03 性能同步） |
+| 文档与索引一致性 | `validation/document_check_report.json` | 11/11 PASS（**归档前文档检查快照，保留不覆盖**；含 DOC-11 TERR-03 性能同步） |
+| 归档一致性独立审计 | `validation/archive_consistency_report.json` | 由 `tests/check_stage27_archive.mjs` 生成；检查归档状态、SHA 语义、92/92 与 Blender/Three.js/DEM 证据引用、GAP/真实性、main 与 Stage 23～26 保护；与归档前文档检查及技术测试分开记录 |
+| 归档审计报告 | `reports/STAGE27_ARCHIVE_REPORT.md` | 归档前审核基线、归档前后状态、归档提交/最终 HEAD 记录规则、技术结果引用、保护检查与修改文件清单 |
 
 ## 2. 几何 / 资产 / 跨工具证据
 
@@ -63,5 +65,5 @@
 
 ## 6. 说明
 
-- 本索引只列出实际存在的文件；证据完整性由 `tests/test_documents.mjs` DOC-08 自动检查。
-- 未解决的问题与 GAP 状态见 `GAPS/STAGE27_GAPS.md` 与 `reports/STAGE27_REPORT.md` §6/§7；GAP-182～190 全部保持 OPEN。
+- 本索引只列出实际存在的文件；归档前证据完整性由 `tests/test_documents.mjs` DOC-08 检查（归档后保留原口径与 `validation/document_check_report.json` 11/11 快照，不改写为归档后检查）；归档后一致性由独立归档审计 `tests/check_stage27_archive.mjs` 检查。
+- 归档后状态：**独立审核通过，正式归档完成**（2026-12-17）；GAP-182～190 全部保持 OPEN；真实性等级保持 `GEOMETRY_VALIDATED`；未解决的问题与 GAP 状态见 `GAPS/STAGE27_GAPS.md` 与 `reports/STAGE27_REPORT.md` §6/§7/§9。

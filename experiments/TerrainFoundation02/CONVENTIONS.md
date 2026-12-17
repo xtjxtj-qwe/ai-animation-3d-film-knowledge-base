@@ -36,4 +36,5 @@
 - 仅在 `learning/terrain-foundation-02` 分支提交；不修改 `main`；不新建仓库；不覆盖 Stage 23～25 与 Stage 26 归档成果。
 - 用户原有未跟踪 `.miora` 文件不提交。
 - 最终报告/索引中的提交 SHA 必须来自真实 `git commit` / `git rev-parse HEAD`，不得预先猜测；统一区分“内容冻结提交”（技术内容最后变更的提交）、“文档收尾提交”（仅文档同步）与“最终分支 HEAD”（以最后一次提交后 GitHub 分支实际 SHA 为准，由交付报告记录，不在提交自身文件中自引用）。
-- 阶段状态保持“开发完成，等待独立审核”，不自行宣布正式归档，不启动 Stage 28。
+- 阶段状态：**独立审核通过，正式归档完成**（归档日期 2026-12-17；归档前状态：开发完成，等待独立审核）；归档后不再扩展技术内容，不启动 Stage 28；后续任何技术变更须重新独立审核。
+- 归档后一致性由独立审计 `tests/check_stage27_archive.mjs` → `validation/archive_consistency_report.json` 检查；归档前 `tests/test_documents.mjs` 与 `validation/document_check_report.json`（11/11）保留为归档前文档检查快照，不改写其口径冒充归档后检查。文档检查 PASS 与技术测试 PASS 分开记录，不互相替代。

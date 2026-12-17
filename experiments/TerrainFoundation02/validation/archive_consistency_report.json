@@ -1,0 +1,157 @@
+{
+  "schema": "terrain-stage27-archive-consistency-v1",
+  "generated_by": "tests/check_stage27_archive.mjs",
+  "generated_at": "2026-12-17T05:43:58.137Z",
+  "task": "TERRAIN-FOUNDATION-02-STAGE27-FINAL-ARCHIVE",
+  "stage": 27,
+  "branch": "learning/terrain-foundation-02",
+  "status": "独立审核通过，正式归档完成",
+  "status_before": "开发完成，等待独立审核",
+  "archive_date": "2026-12-17",
+  "audit_baseline_sha": "c92749bbccf69908a203692b51ff462eae37dca1",
+  "content_freeze_sha": "d0dd7aa3d29646ac0813482bc5ff5b709a17f857",
+  "prior_doc_closeout_sha": "056d4e0a064ed7376b63076582626f077a095c90",
+  "stage26_baseline_sha": "bb775ff7ad267064d7d2550829d5de1f02264aad",
+  "archive_commit_sha": null,
+  "final_branch_head": null,
+  "sha_record_note": "本次正式归档提交 SHA 与 GitHub 分支最终 HEAD 由交付报告记录；不在归档提交自身文件中自引用",
+  "checked_head": "c92749bbccf69908a203692b51ff462eae37dca1",
+  "main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+  "totals": {
+    "checks": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "ok": true,
+  "separation_note": "本报告为归档后文档/保护一致性审计，不替代技术测试；92/92、Blender 18/18、Three.js 11/11、DEM-XY-01 几何结果为归档前独立技术审核已通过的既有结果引用，本次归档未重跑或改写。",
+  "checks": [
+    {
+      "id": "A-01",
+      "desc": "归档在现有 learning/terrain-foundation-02 分支；归档前审核基线 c92749b…、Stage 26 基线 bb775ff… 与归档日期 2026-12-17 记录一致",
+      "expected": "branch=learning/terrain-foundation-02; audit=c92749bbccf69908a203692b51ff462eae37dca1; stage26=bb775ff7ad267064d7d2550829d5de1f02264aad; date=2026-12-17",
+      "actual": "branch=learning/terrain-foundation-02 head=c92749bbccf69908a203692b51ff462eae37dca1 auditAncestor=true stage26Ancestor=true auditMissing=none dateMissing=none",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-02",
+      "desc": "归档状态“独立审核通过，正式归档完成”同步至根文档与 Stage 27 文档；报告/GAPS/索引保留归档前状态历史，不删除历史记录",
+      "expected": "独立审核通过，正式归档完成",
+      "actual": "statusMissing=none beforeHistoryKept=true",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-03",
+      "desc": "SHA 语义准确：内容冻结提交 d0dd7aa…、前序文档收尾提交 056d4e0…、归档前审核基线 c92749b… 分开记录；无占位符、不把前序提交标为最终 HEAD、不要求提交自引用归档 SHA",
+      "expected": "content freeze + prior doc + audit baseline recorded; no placeholder; no mislabeled final HEAD; archive SHA by delivery report only",
+      "actual": "freezeMissing=none priorMissing=none placeholder=false mislabeled=none selfRefRule=true",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-04",
+      "desc": "引用原有技术结果：9/9 套件 92/92 PASS/0 FAIL，各分项报告一致且归档不修改测试证据",
+      "expected": "summary 9 suites 92/92 failed=0; all suite reports ok; docs mention 92/92",
+      "actual": "totals={\"suites\":9,\"suites_ok\":9,\"checks\":92,\"passed\":92,\"failed\":0} all_ok=true suiteBad=none missingDocs=none",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-05",
+      "desc": "Blender 18/18 对象验证结果保留：28933 顶点/54976 三角形、winding 0、重开验证通过、10 材质、DEM bounds/间距一致；资产 SHA 与报告一致",
+      "expected": "objects 18/18, reopen=true, winding=0, materials=10, DEM bounds [0,0,2882,3045.3176,4421.6,4399], sha match",
+      "actual": "objects=18/18 reopen=true winding=0 materials=10 demBounds=[0,0,2882,3045.3176,4421.6001,4399] assetSha=eb009ccf7092 blendSha=d5d61353e3bf",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-06",
+      "desc": "Three.js 浏览器 QA 11/11 PASS 与 12 张截图保留（0 页面错误）",
+      "expected": "qa 11/11 ok, checks 11, page_errors empty, 12 screenshots nonempty",
+      "actual": "qa=11/11 checks=11 errors=0 screenshots=12",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-07",
+      "desc": "DEM-XY-01 修正及证据完整：dx=190.332348 m / dy=276.35 m 非等距、289v/512t、CCW 512/512、法线 invalid 0、bounds 正确、原始数据与修正前错误证据保留、DEM 19/19 PASS",
+      "expected": "geometry ok; old snapshot bounds 3732.8 & cell_size 233.3; original data hashes unchanged; dem tests 19/19",
+      "actual": "geo=true dx=190.332348 dy=276.35 verts=289 tris=512 ccw=512 normalsInvalid=0 preBounds=[3732.8,3732.8,4399] preCell=233.3 dataHash=true preReport=true demTests=19/19",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-08",
+      "desc": "Stage 27 全部交付文件（课程文档/导读/模块/资产/Blender/Three.js/测试/报告/证据/审计）存在且非空",
+      "expected": "all deliverables exist non-empty",
+      "actual": "count=61 missing=none",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-09",
+      "desc": "GAP-182～190 全部保持 OPEN，历史 GAP-163/177/181 保持 OPEN，归档不关闭任何 GAP",
+      "expected": "GAP-182..190 OPEN in root & STAGE27_GAPS; GAP-163/177/181 OPEN in root",
+      "actual": "new=GAP-182:OPEN/OPEN GAP-183:OPEN/OPEN GAP-184:OPEN/OPEN GAP-185:OPEN/OPEN GAP-186:OPEN/OPEN GAP-187:OPEN/OPEN GAP-188:OPEN/OPEN GAP-189:OPEN/OPEN GAP-190:OPEN/OPEN hist=GAP-163:OPEN GAP-177:OPEN GAP-181:OPEN",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-10",
+      "desc": "真实性等级保持 GEOMETRY_VALIDATED，未标记为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED；真实 DEM 仅代表采样/坐标/网格/可视化管线验证",
+      "expected": "metrics truthfulness=GEOMETRY_VALIDATED; docs GEOMETRY_VALIDATED; no affirmative upgrade",
+      "actual": "metrics=GEOMETRY_VALIDATED missing=none falseUpgrade=none",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-11",
+      "desc": "归档相对归档前审核基线 c92749b… 未修改技术源码/模型/参数/资产/知识/渲染/测试源码/测试日志与技术验证报告",
+      "expected": "git diff protected technical paths empty",
+      "actual": "empty",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-12",
+      "desc": "Stage 23～26 及既有建筑/桥梁归档目录相对归档前审核基线与 Stage 26 基线零修改",
+      "expected": "git diff prior archive dirs empty",
+      "actual": "vsAudit=empty vsStage26Baseline=empty",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-13",
+      "desc": "仅在现有 learning/terrain-foundation-02 分支操作，main 与 origin/main 保持 2e090561… 未修改，未新建仓库/分支",
+      "expected": "learning/terrain-foundation-02; main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f; origin/main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+      "actual": "branch=learning/terrain-foundation-02 main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f origin/main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-14",
+      "desc": "归档审计报告与审计脚本齐全（一致性 JSON 与日志由脚本本次运行生成）；归档报告含归档前后状态、归档前审核基线、内容冻结/前序提交与交付报告 SHA 规则",
+      "expected": "archive report/script exist; archive report cites required metadata",
+      "actual": "missing=none reportMeta=true",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-15",
+      "desc": "归档前文档检查 11/11 快照保留（document_check_report.json unchanged via A-11），归档后独立审计与之分开；明确文档检查 PASS 不冒充技术测试",
+      "expected": "document_check_report 11/11 intact; separation wording in report/conventions/evidence",
+      "actual": "dcr=11/11 ok=true separation=true",
+      "pass": true,
+      "status": "PASS"
+    },
+    {
+      "id": "A-16",
+      "desc": "归档改动仅限状态/文档/索引/审计证据文件（+ 用户原有 3 个未跟踪 .miora 不在提交内），无其他文件变化",
+      "expected": "tracked diff subset allowed archive docs; untracked subset allowed archive files + 3 user .miora",
+      "actual": "tracked=17 unexpectedTracked=none untracked=6 unexpectedUntracked=none",
+      "pass": true,
+      "status": "PASS"
+    }
+  ]
+}

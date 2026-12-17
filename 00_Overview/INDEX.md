@@ -2749,9 +2749,9 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **归档前后状态**：归档前 `开发完成，等待独立审核` → 归档后 `独立审核通过，正式归档完成`；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`，本次归档提交 SHA `0f21372096b13b66e6d1437b04a1af9ed14de572`，详细归档记录见 `experiments/TerrainFoundation01/reports/STAGE26_REPORT.md` §16。
 - 后续 Stage 27 建议：先做公开真实 DEM 接入对比实验、约束 TIN/法线平滑、跨模块 GEN-TER/ROAD/WAT/CMP 集成回归，再进入地貌演化/侵蚀模板与地表材质。
 
-## 47. 第二十七阶段 · 峡谷、河流与地表材质基础（Stage 27 / TERR-04～06 + TASK-A/B/C，开发完成 / 等待独立审核）
+## 47. 第二十七阶段 · 峡谷、河流与地表材质基础（Stage 27 / TERR-04～06 + TASK-A/B/C，独立审核通过 / 正式归档完成）
 
-> 分支 `learning/terrain-foundation-02`；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`（Stage 26 正式归档 HEAD）；实验目录 `experiments/TerrainFoundation02/`。阶段状态：**开发完成，等待独立审核**（未归档；不自行宣布归档，不启动 Stage 28）。真实性等级上限 **GEOMETRY_VALIDATED**（教学合成/参数化地形、水体、材质；TASK-A 真实 DEM 仅限采样与可视化管线验证；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
+> 分支 `learning/terrain-foundation-02`；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`（Stage 26 正式归档 HEAD）；实验目录 `experiments/TerrainFoundation02/`。阶段状态：**独立审核通过，正式归档完成**（归档日期 2026-12-17；归档前状态：开发完成，等待独立审核；归档前审核基线 HEAD `c92749bbccf69908a203692b51ff462eae37dca1`；归档仅同步文档/索引/审计证据，不修改技术内容，不启动 Stage 28）。真实性等级上限 **GEOMETRY_VALIDATED**（教学合成/参数化地形、水体、材质；TASK-A 真实 DEM 仅限采样与可视化管线验证；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
 
 ### 47.1 课程与文档
 
@@ -2759,7 +2759,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - `TERR-04 峡谷、悬崖与陡坡`：`knowledge/TERR-04_峡谷悬崖与陡坡.md`、`lessons/TERR-04.md`、`TERR_04/README.md`。
 - `TERR-05 河流、湖泊与海岸`：`knowledge/TERR-05_河流湖泊与海岸.md`、`lessons/TERR-05.md`、`TERR_05/README.md`。
 - `TERR-06 岩石、土壤与地表材质`：`knowledge/TERR-06_岩石土壤与地表材质.md`、`lessons/TERR-06.md`、`TERR_06/README.md`。
-- 专项报告：`reports/STAGE27_REPORT.md`、`reports/STAGE27_TEST_REPORT.md`、`reports/TASK_A_REAL_DEM_REPORT.md`、`reports/DEM_X_Y_SPACING_INVESTIGATION.md`、`reports/TASK_B_MESH_ADVANCED_REPORT.md`、`reports/TASK_C_CROSS_MODULE_REPORT.md`；证据 `evidence/EVIDENCE_INDEX.md`。
+- 专项报告：`reports/STAGE27_REPORT.md`、`reports/STAGE27_TEST_REPORT.md`、`reports/STAGE27_ARCHIVE_REPORT.md`、`reports/TASK_A_REAL_DEM_REPORT.md`、`reports/DEM_X_Y_SPACING_INVESTIGATION.md`、`reports/TASK_B_MESH_ADVANCED_REPORT.md`、`reports/TASK_C_CROSS_MODULE_REPORT.md`；证据 `evidence/EVIDENCE_INDEX.md`、`validation/archive_consistency_report.json`。
 
 ### 47.2 模块、资产与验证摘要
 
@@ -2773,9 +2773,10 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **资产/Blender**：`assets/TERRAIN02_stage27_library.blend` 18/18 对象 ok、28933 顶点/54976 三角形、`winding_negative_total=0`、重开验证通过；10 材质全部含 Principled BSDF，5 PBR 材质含 TexCoord→Mapping→Noise/Voronoi→Bump 节点；`validation/stage27_blender_report.json`。
 - **Three.js**：`src/scenes/terrain27.html` + `terrain27_scene.js`（`window.TERRAIN27`）；headless Chrome QA 11/11 PASS + 12 张截图 + 0 页面异常；`validation/browser_qa_report.json`。
 - **测试**：TERR-04 10/10、TERR-05 10/10、TERR-06 10/10、DEM 19/19（含 DEM-XY-01 新增 DEM-10～19）、网格进阶 9/9、GEN-TER 回归 6/6、跨模块 6/6、浏览器 QA 11/11、文档检查 11/11；全量 9/9 套件 **92/92 PASS**；详见 `validation/stage27_test_summary.json`；TERR-03 §7 旧性能数字一致性由 DOC-11（`validation/terr03_perf_sync.json`）核验。
-- **DEM-XY-01 独立审核修正**：非等距 X/Y 网格实现（`gridSpacingMeters`、`buildNonUniformDemMesh`、`nonUniformGeometryReport`）、Blender `dem_spacing_check` bounds `[0, 0, 2882, 3045.3176, 4421.6, 4399]`、Three.js WEB-05 断言 dx/dy/extents/aspect/display scale、原始数据未修改、Stage 26 源码/资产哈希不变（DEM-18/19）；修正前证据保留；不关闭 GAP-183/189，不提升真实性等级；完成后提交并推送，等待再次独立审核。
+- **DEM-XY-01 独立审核修正**：非等距 X/Y 网格实现（`gridSpacingMeters`、`buildNonUniformDemMesh`、`nonUniformGeometryReport`）、Blender `dem_spacing_check` bounds `[0, 0, 2882, 3045.3176, 4421.6, 4399]`、Three.js WEB-05 断言 dx/dy/extents/aspect/display scale、原始数据未修改、Stage 26 源码/资产哈希不变（DEM-18/19）；修正前证据保留；不关闭 GAP-183/189，不提升真实性等级；已纳入独立审核通过与正式归档范围，归档不修改技术内容。
 
 ### 47.3 GAP、真实性与后续
 
 - **GAP-182～190 全部保持 OPEN**（说明更新见 `GAPS/STAGE27_GAPS.md` 与根 `00_Overview/GAPS.md`）；历史 GAP-163/177/181 等保持原状态 OPEN，未关闭、未重编号。
-- **状态**：**开发完成，等待独立审核**；实现提交 `089e093955785af521471d6a1cc8318fd28507c6`，DEM-XY-01 修正提交 `5d88328115614d081682db2452724bd7885617aa`，内容冻结提交 `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（技术内容与资产自此冻结），前序文档收尾提交 `056d4e0a064ed7376b63076582626f077a095c90`（仅文档）；最终 HEAD 以最后一次提交完成后的 GitHub 分支 `learning/terrain-foundation-02` 实际 SHA 为准，由交付报告记录（不在提交自身文件中自引用）；未修改 `main`、未修改/覆盖 Stage 23～26 归档成果、未新建仓库、未启动 Stage 28；3 个用户原有未跟踪 `.miora` 文件未提交；真实性等级保持 `GEOMETRY_VALIDATED`。
+- **状态**：**独立审核通过，正式归档完成**（归档日期 2026-12-17；归档前状态：开发完成，等待独立审核；归档前审核基线 HEAD `c92749bbccf69908a203692b51ff462eae37dca1`）；实现提交 `089e093955785af521471d6a1cc8318fd28507c6`，DEM-XY-01 修正提交 `5d88328115614d081682db2452724bd7885617aa`，内容冻结提交 `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（技术内容与资产自此冻结），前序文档收尾提交 `056d4e0a064ed7376b63076582626f077a095c90`（仅文档）；归档提交 SHA 与最终分支 HEAD 由交付报告记录（不在提交自身文件中自引用）；未修改 `main`、未修改/覆盖 Stage 23～26 归档成果、未新建仓库、未启动 Stage 28；3 个用户原有未跟踪 `.miora` 文件未提交；真实性等级保持 `GEOMETRY_VALIDATED`。
+- **正式归档审计**：仅同步归档状态、文档、索引与审计证据，不重新开发、不修改技术源码/模型/参数/资产/测试证据；新增 `reports/STAGE27_ARCHIVE_REPORT.md` 与 `validation/archive_consistency_report.json`（由 `tests/check_stage27_archive.mjs` 生成，归档后独立一致性检查；归档前 `validation/document_check_report.json` 11/11 保留为历史快照，不冒充归档后检查或技术测试）。
