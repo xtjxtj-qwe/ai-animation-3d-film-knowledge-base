@@ -72,6 +72,7 @@ for (const line of lines) {
 
 const result = {
   audit_type: 'local_agent_trajectory_schema_probe',
+  privacy_redaction: 'REDACTED_FOR_PRIVACY: trace directory components are redacted; only basename and schema counts are emitted.',
   source_trace_basename: path.basename(tracePath),
   source_trace_kind: 'current agent workspace system/trajectory.jsonl (internal path components redacted)',
   note: 'Only key names, value types, and counts are emitted; message text and tool arguments are never copied.',

@@ -1,13 +1,14 @@
 TASK-DOUBAO-WORK-01 validation log
-generated_at_utc: 2026-12-17T19:05:51.226Z
+privacy_redaction: REDACTED_FOR_PRIVACY - paths are repository-relative or <USER_PROFILE>/<REPO_ROOT> placeholders; placeholders are not real execution paths.
+generated_at_utc: 2026-12-17T19:11:59.217Z
 branch: tools/doubao-work-foundation-01
-head_current: 46b66c1e58b73bec920f71b046e33089d86164b9
+head_current: 649c84d5547f2271b9a9b67e6be40ecb8d8d1ef5
 baseline: 46b66c1e58b73bec920f71b046e33089d86164b9
 main: 2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
-task_dir_files: 41
-result: 72/72 PASS, 0 FAIL
+task_dir_files: 42
+result: 78/78 PASS, 0 FAIL
 PASS | current branch is task branch | tools/doubao-work-foundation-01
-PASS | baseline commit is ancestor of HEAD | baseline=46b66c1e58b73bec920f71b046e33089d86164b9 head=46b66c1e58b73bec920f71b046e33089d86164b9
+PASS | baseline commit is ancestor of HEAD | baseline=46b66c1e58b73bec920f71b046e33089d86164b9 head=649c84d5547f2271b9a9b67e6be40ecb8d8d1ef5
 PASS | main branch unchanged | 2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
 PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-01 | bb775ff7ad267064d7d2550829d5de1f02264aad
 PASS | protected ref unchanged: refs/remotes/origin/learning/terrain-foundation-02 | 4de651edad276a6929c2a1520d9ae227efaaef53
@@ -36,6 +37,7 @@ PASS | required file exists: evidence/client/session_trace_audit.json
 PASS | required file exists: evidence/minimal_tests/minimal_tests.json
 PASS | required file exists: evidence/official_docs/sources.json
 PASS | required file exists: logs/foundation01_probes.log
+PASS | required file exists: scripts/redact_local_paths.mjs
 PASS | environment: Windows build 19045 x64 | {"caption":"Microsoft Windows 10 家庭版","version":"10.0.19045","build_number":"19045","architecture":"64 位","dotnet_version_string":"Microsoft Windows NT 10.0.19045.0","powershell_version":"7.6.4","powershell_edition":"Core"}
 PASS | environment: node v22.23.2 exit 0 | v22.23.2
 PASS | environment: Sculta CLI 0.4.7 exit 0 | sculta 0.4.7
@@ -59,6 +61,7 @@ PASS | minimal test: read marker verified | marker
 PASS | minimal test: Sculta probe watertight metrics present | sculta_eval.stdout.txt
 PASS | three.js GLTFLoader parsed probe GLB | {"revision":"160","mesh_count":1}
 PASS | sculta MCP raw stdio probe ok | responses=3 elapsed_ms=245
+PASS | sculta MCP server_path is repository-relative placeholder | tools\ScultaFoundation01\.sculta-env\node_modules\sculta-3d\bin\sculta-mcp.mjs
 PASS | sculta MCP raw stdio tools list | eval,inspect,tx,export
 PASS | sculta MCP probe explicitly not client integration | Raw local stdio JSON-RPC probe only; NOT a registered Doubao client MCP connector.
 PASS | official docs sources >= 10 records | count=14
@@ -77,5 +80,9 @@ PASS | minimal report records failure boundary and NOT_TESTED
 PASS | minimal report records GLB sha256
 PASS | no .local login config directory created in task dir | .local absent
 PASS | no credential/cookie/secret files in task dir | none
+PASS | no unredacted personal Windows user path or project absolute path in task text files | none
+PASS | every placeholder path file is marked REDACTED_FOR_PRIVACY | none
+PASS | probe/test scripts include REDACTED_FOR_PRIVACY safeguards | none
+PASS | evidence index includes privacy redaction note | note
 PASS | no tracked modifications outside task dir (final) | none
 RESULT=PASS

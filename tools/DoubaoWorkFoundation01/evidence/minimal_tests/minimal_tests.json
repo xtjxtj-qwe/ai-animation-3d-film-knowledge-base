@@ -26,13 +26,13 @@
     "local_command": {
       "test": "execute safe non-destructive local commands",
       "node_command": {
-        "command": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe -e console.log(\"LOCAL_CMD_PROBE_OK_7f3a\")",
-        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+        "command": "<USER_PROFILE>\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe -e console.log(\"LOCAL_CMD_PROBE_OK_7f3a\")",
+        "executable": "<USER_PROFILE>\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
         "arguments": [
           "-e",
           "console.log(\"LOCAL_CMD_PROBE_OK_7f3a\")"
         ],
-        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+        "working_directory": "<REPO_ROOT>",
         "started_at_utc": "2026-12-17T19:01:53.6710949+00:00",
         "completed_at_utc": "2026-12-17T19:01:53.8247847+00:00",
         "exit_code": 0,
@@ -40,15 +40,15 @@
         "stderr": ""
       },
       "git_branch_command": {
-        "command": "D:\\Program Files\\Git\\cmd\\git.exe -C G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库 branch --show-current",
+        "command": "D:\\Program Files\\Git\\cmd\\git.exe -C <REPO_ROOT> branch --show-current",
         "executable": "D:\\Program Files\\Git\\cmd\\git.exe",
         "arguments": [
           "-C",
-          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+          "<REPO_ROOT>",
           "branch",
           "--show-current"
         ],
-        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+        "working_directory": "<REPO_ROOT>",
         "started_at_utc": "2026-12-17T19:01:53.8262564+00:00",
         "completed_at_utc": "2026-12-17T19:01:53.9320581+00:00",
         "exit_code": 0,
@@ -56,15 +56,15 @@
         "stderr": ""
       },
       "git_head_command": {
-        "command": "D:\\Program Files\\Git\\cmd\\git.exe -C G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库 rev-parse HEAD",
+        "command": "D:\\Program Files\\Git\\cmd\\git.exe -C <REPO_ROOT> rev-parse HEAD",
         "executable": "D:\\Program Files\\Git\\cmd\\git.exe",
         "arguments": [
           "-C",
-          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+          "<REPO_ROOT>",
           "rev-parse",
           "HEAD"
         ],
-        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+        "working_directory": "<REPO_ROOT>",
         "started_at_utc": "2026-12-17T19:01:53.9322478+00:00",
         "completed_at_utc": "2026-12-17T19:01:54.0384920+00:00",
         "exit_code": 0,
@@ -78,10 +78,10 @@
       "model_source_path": "tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\geometry_probe\\probe_model.sculta",
       "model_source_sha256": "ee367d69d44624a1dbee631cb282d9b053f2f75820d80cd1efd9121a14912a35",
       "command": {
-        "command": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation01\\.sculta-env\\node_modules\\sculta-3d\\bin\\sculta.mjs eval --scene --json --out probe_model.glb probe_model.sculta",
-        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+        "command": "<USER_PROFILE>\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe tools\\ScultaFoundation01\\.sculta-env\\node_modules\\sculta-3d\\bin\\sculta.mjs eval --scene --json --out probe_model.glb probe_model.sculta",
+        "executable": "<USER_PROFILE>\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
         "arguments": [
-          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation01\\.sculta-env\\node_modules\\sculta-3d\\bin\\sculta.mjs",
+          "tools\\ScultaFoundation01\\.sculta-env\\node_modules\\sculta-3d\\bin\\sculta.mjs",
           "eval",
           "--scene",
           "--json",
@@ -89,7 +89,7 @@
           "probe_model.glb",
           "probe_model.sculta"
         ],
-        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\geometry_probe",
+        "working_directory": "tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\geometry_probe",
         "started_at_utc": "2026-12-17T19:01:54.0448417+00:00",
         "completed_at_utc": "2026-12-17T19:01:54.2983358+00:00",
         "exit_code": 0,
@@ -112,5 +112,6 @@
     }
   },
   "all_passed": true,
-  "finished_at_utc": "2026-12-17T19:01:54.3241021+00:00"
+  "finished_at_utc": "2026-12-17T19:01:54.3241021+00:00",
+  "privacy_redaction": "REDACTED_FOR_PRIVACY: local Windows user profile paths replaced with <USER_PROFILE>; project absolute paths replaced with repository-relative paths or <REPO_ROOT>. Placeholders are not real execution paths."
 }

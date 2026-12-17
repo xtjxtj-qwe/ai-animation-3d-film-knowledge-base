@@ -67,6 +67,8 @@ const lines = [
   '',
   `生成时间：2026-12-18（Asia/Shanghai）`,
   '',
+  '隐私脱敏说明：本索引中的路径均为仓库相对路径；本机用户目录与项目绝对路径已脱敏为 `<USER_PROFILE>` / `<REPO_ROOT>` 占位符并标记 **REDACTED_FOR_PRIVACY**，占位符不是实际执行路径。',
+  '',
   '说明：本索引只列出 `tools/DoubaoWorkFoundation01/evidence/` 与 `logs/` 下的非敏感原始证据；不包含凭据、Cookie、Token 或私有配置。文件 SHA256 为本文件生成时快照。',
   '',
   '| 文件 | 字节数 | SHA256 | 用途 |',

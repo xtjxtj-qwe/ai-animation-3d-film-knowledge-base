@@ -7,6 +7,38 @@ $repoRoot = (Resolve-Path (Join-Path $taskDir '..\..')).Path
 $outDir = Join-Path $taskDir 'evidence\client'
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
+$privacyNotice = 'REDACTED_FOR_PRIVACY: local Windows user profile paths replaced with <USER_PROFILE>; project absolute paths replaced with repository-relative paths or <REPO_ROOT>. Placeholders are not real execution paths.'
+
+function Protect-Privacy {
+    param($Value)
+    if ($null -eq $Value) { return $null }
+    if ($Value -is [string]) {
+        $t = $Value
+        $t = $t.Replace($repoRoot + '\', '')
+        $t = $t.Replace($repoRoot + '/', '')
+        $t = $t.Replace($repoRoot, '<REPO_ROOT>')
+        if ($env:USERPROFILE) {
+            $t = $t.Replace($env:USERPROFILE + '\', '<USER_PROFILE>\')
+            $t = $t.Replace($env:USERPROFILE + '/', '<USER_PROFILE>/')
+            $t = $t.Replace($env:USERPROFILE, '<USER_PROFILE>')
+        }
+        $t = [regex]::Replace($t, '(?i)[A-Za-z]:\\Users\\[^\\\s"'']+', '<USER_PROFILE>')
+        $t = [regex]::Replace($t, '(?i)[A-Za-z]:/Users/[^/\s"'']+', '<USER_PROFILE>')
+        return $t
+    }
+    if ($Value -is [System.Collections.IDictionary]) {
+        $out = [ordered]@{}
+        foreach ($k in $Value.Keys) { $out[$k] = Protect-Privacy $Value[$k] }
+        return $out
+    }
+    if ($Value -is [System.Collections.IEnumerable]) {
+        $list = @()
+        foreach ($item in $Value) { $list += ,(Protect-Privacy $item) }
+        return $list
+    }
+    return $Value
+}
+
 function Invoke-Capture {
     param([string]$FilePath, [string[]]$Arguments = @(), [string]$WorkingDirectory = $repoRoot)
     try {
@@ -30,6 +62,7 @@ function Invoke-Capture {
 $startedUtc = [DateTimeOffset]::UtcNow
 $result = [ordered]@{
     probe_id = 'doubao_work_01_client_probe'
+    privacy_redaction = $privacyNotice
     generated_at_utc = $startedUtc.ToString('o')
     generated_at_local = $startedUtc.ToLocalTime().ToString('yyyy-MM-dd HH:mm:ss zzz')
     note = 'Read-only metadata probe. No credentials, cookies, tokens, or private config files were read.'
@@ -116,7 +149,7 @@ $result.standalone_cli.unpacked_npm_package = Invoke-Capture $npmExe @('view', '
 $skillRootList = @(
     [ordered]@{ label = 'user_doubao_skills'; path = (Join-Path $env:USERPROFILE 'Doubao\skills') },
     [ordered]@{ label = 'user_agents_skills'; path = (Join-Path $env:USERPROFILE '.agents\skills') },
-    [ordered]@{ label = 'workspace_builtin_skills'; path = 'C:\Users\lms89\AppData\Local\Doubao\User Data\Profile 2\.doubao\agent_mode\workspace\.skills' }
+    [ordered]@{ label = 'workspace_builtin_skills'; path = (Join-Path $env:USERPROFILE 'AppData\Local\Doubao\User Data\Profile 2\.doubao\agent_mode\workspace\.skills') }
 )
 foreach ($sr in $skillRootList) {
     $names = @()
@@ -130,6 +163,7 @@ foreach ($sr in $skillRootList) {
 $mcpProcs = @(Get-CimInstance Win32_Process -ErrorAction SilentlyContinue | Where-Object { $_.Name -match 'sculta|mcp' -or ($_.CommandLine -and $_.CommandLine -match 'sculta-mcp') } | Select-Object Name, ProcessId)
 $result.standalone_mcp_processes = $mcpProcs
 $result.finished_at_utc = [DateTimeOffset]::UtcNow.ToString('o')
+$result = Protect-Privacy $result
 
 $jsonPath = Join-Path $outDir 'client_probe.json'
 $result | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $jsonPath -Encoding utf8
@@ -158,8 +192,9 @@ foreach ($k in $result.skill_roots.Keys) {
     $log.Add("Skill root ${k}: exists=$($sr.exists) dirs=$($sr.directory_count) path=$($sr.path)")
 }
 $log.Add("Running standalone MCP/sculta processes: $($result.standalone_mcp_processes.Count)")
+$log.Add("privacy_redaction: $privacyNotice")
 $logPath = Join-Path $outDir 'client_probe.log'
-$log | Set-Content -LiteralPath $logPath -Encoding utf8
+($log | ForEach-Object { Protect-Privacy $_ }) | Set-Content -LiteralPath $logPath -Encoding utf8
 Write-Output "WROTE $jsonPath"
 Write-Output "WROTE $logPath"
 Get-Content -LiteralPath $logPath

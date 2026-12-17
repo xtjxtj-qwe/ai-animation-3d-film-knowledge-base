@@ -13,9 +13,10 @@ const pkgPath = path.join(repoRoot, 'tools/ScultaFoundation01/.sculta-env/node_m
 const started = Date.now();
 const result = {
   probe_id: 'sculta_mcp_raw_stdio_probe',
+  privacy_redaction: 'REDACTED_FOR_PRIVACY: server_path is repository-relative; local absolute user/project paths are not written.',
   note: 'Raw local stdio JSON-RPC probe only; NOT a registered Doubao client MCP connector.',
   generated_at_utc: new Date().toISOString(),
-  server_path: serverPath,
+  server_path: 'tools/ScultaFoundation01/.sculta-env/node_modules/sculta-3d/bin/sculta-mcp.mjs',
   server_path_exists: fs.existsSync(serverPath),
   server_package_version: fs.existsSync(pkgPath) ? JSON.parse(fs.readFileSync(pkgPath, 'utf8')).version : null,
   protocol_responses: [],

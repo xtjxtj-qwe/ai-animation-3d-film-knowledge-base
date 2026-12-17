@@ -14,7 +14,7 @@
 | 项目 | 值 |
 |---|---|
 | 仓库 | `xtjxtj-qwe/ai-animation-3d-film-knowledge-base` |
-| 本地路径 | `G:\mywork\AI\Project\AI代码动画与3D影视制作知识库` |
+| 本地路径 | `<REPO_ROOT>` |
 | 任务分支 | `tools/doubao-work-foundation-01` |
 | 创建基线 | `46b66c1e58b73bec920f71b046e33089d86164b9` |
 | 受保护 `main` | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（未修改） |
@@ -78,3 +78,5 @@
 **结论：具备“受控下一步验证”的前置条件，但不具备直接进入正式 12/36 次对照实验的条件。**
 
 建议先由用户确认：是否允许安装官方 `@bytedance/doubao-cli`、是否允许在隔离配置下进行用户扫码登录；授权后先做 1 次最小非交互测试，检查 `--list`/`--export` 是否提供真实 `session_id`、模型标识及 A 类 Token usage，再决定是否进入正式实验。详见 `GAP.md` 与 `INTEGRATION_OPTIONS.md`。
+
+> 隐私脱敏说明：本文中的 `<USER_PROFILE>`、`<REPO_ROOT>` 及仓库相对路径为 **REDACTED_FOR_PRIVACY** 脱敏结果，不是原始绝对执行路径；技术结论、版本号、命令参数、退出码、结果、SHA256、几何尺寸与时间戳保持不变。

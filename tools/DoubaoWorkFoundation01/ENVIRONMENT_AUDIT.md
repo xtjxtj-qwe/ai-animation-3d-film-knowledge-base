@@ -20,7 +20,7 @@
 
 | 工具 | PATH 解析结果 | 实际版本/路径检查 |
 |---|---|---|
-| node | `C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node\node.exe` | 退出码 0，`v22.23.2` |
+| node | `<USER_PROFILE>\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node\node.exe` | 退出码 0，`v22.23.2` |
 | npm / npx | 同目录 `npm.ps1` / `npx.ps1` | 退出码 0，`10.9.8` |
 | git | `D:\Program Files\Git\cmd\git.exe` | 退出码 0，`2.56.0.windows.3` |
 | blender | **NOT_FOUND**（不在 PATH） | 固定路径存在：`C:\Program Files\Blender Foundation\Blender 4.5\blender.exe`；退出码 0，`Blender 4.5.10 LTS` |
@@ -57,7 +57,7 @@
 ## 6. npm 与官方 CLI 查询（未安装）
 
 - `npm ls -g --depth=0`：全局仅有 `corepack@0.34.6`、`npm@10.9.8`；无 `@bytedance/doubao-cli`。
-- `npm prefix -g`：`C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node`；其中 `doubao.cmd` 不存在。
+- `npm prefix -g`：`<USER_PROFILE>\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node`；其中 `doubao.cmd` 不存在。
 - `npm view @bytedance/doubao-cli version bin dist.unpackedSize --json`：退出码 0，返回 `version: 2.41.1`、`bin.doubao: scripts/run.cjs`、`dist.unpackedSize: 44683`。仅查询元数据，**没有执行 npm install 或登录**。
 - 官方安装文档明确官方包为 `@bytedance/doubao-cli`；第三方 `doubao-cli` 未安装、未评估、未接入。
 
@@ -70,3 +70,5 @@
 - `main`：`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（未修改）
 - 工作区已有用户未跟踪文件（`.workbuddy-ai/`、`.workbuddy/`、`experiments/` 等）保持原样，未纳入本任务提交。
 - 本任务新增只落在 `tools/DoubaoWorkFoundation01/`；最终保护校验见 `logs/foundation01_validation.log`。
+
+> 隐私脱敏说明：本文中的 `<USER_PROFILE>`、`<REPO_ROOT>` 及仓库相对路径为 **REDACTED_FOR_PRIVACY** 脱敏结果，不是原始绝对执行路径；技术结论、版本号、命令参数、退出码、结果、SHA256、几何尺寸与时间戳保持不变。

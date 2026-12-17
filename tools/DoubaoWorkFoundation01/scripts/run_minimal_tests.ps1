@@ -10,6 +10,38 @@ $outputDir = Join-Path $testDir 'output'
 $geoDir = Join-Path $testDir 'geometry_probe'
 New-Item -ItemType Directory -Force -Path $outputDir | Out-Null
 
+$privacyNotice = 'REDACTED_FOR_PRIVACY: local Windows user profile paths replaced with <USER_PROFILE>; project absolute paths replaced with repository-relative paths or <REPO_ROOT>. Placeholders are not real execution paths.'
+
+function Protect-Privacy {
+    param($Value)
+    if ($null -eq $Value) { return $null }
+    if ($Value -is [string]) {
+        $t = $Value
+        $t = $t.Replace($repoRoot + '\', '')
+        $t = $t.Replace($repoRoot + '/', '')
+        $t = $t.Replace($repoRoot, '<REPO_ROOT>')
+        if ($env:USERPROFILE) {
+            $t = $t.Replace($env:USERPROFILE + '\', '<USER_PROFILE>\')
+            $t = $t.Replace($env:USERPROFILE + '/', '<USER_PROFILE>/')
+            $t = $t.Replace($env:USERPROFILE, '<USER_PROFILE>')
+        }
+        $t = [regex]::Replace($t, '(?i)[A-Za-z]:\\Users\\[^\\\s"'']+', '<USER_PROFILE>')
+        $t = [regex]::Replace($t, '(?i)[A-Za-z]:/Users/[^/\s"'']+', '<USER_PROFILE>')
+        return $t
+    }
+    if ($Value -is [System.Collections.IDictionary]) {
+        $out = [ordered]@{}
+        foreach ($k in $Value.Keys) { $out[$k] = Protect-Privacy $Value[$k] }
+        return $out
+    }
+    if ($Value -is [System.Collections.IEnumerable]) {
+        $list = @()
+        foreach ($item in $Value) { $list += ,(Protect-Privacy $item) }
+        return $list
+    }
+    return $Value
+}
+
 function Get-Sha256([string]$Path) {
     return (Get-FileHash -LiteralPath $Path -Algorithm SHA256).Hash.ToLowerInvariant()
 }
@@ -47,6 +79,7 @@ $scultaCli = Join-Path $repoRoot 'tools\ScultaFoundation01\.sculta-env\node_modu
 
 $result = [ordered]@{
     test_suite = 'doubao_work_01_minimal_tool_calls'
+    privacy_redaction = $privacyNotice
     generated_at_utc = [DateTimeOffset]::UtcNow.ToString('o')
     note = 'Minimal capability smoke tests only; NOT formal modeling experiments and NOT token experiment samples.'
     executor = 'Doubao desktop current Agent session -> local PowerShell 7.6.4 process'
@@ -129,6 +162,7 @@ $result.tests.local_cli_sculta_geometry_export = [ordered]@{
 
 $result.all_passed = ($result.tests.local_file_read.pass -and $result.tests.local_file_create.pass -and $result.tests.local_command.pass -and $result.tests.local_cli_sculta_geometry_export.pass)
 $result.finished_at_utc = [DateTimeOffset]::UtcNow.ToString('o')
+$result = Protect-Privacy $result
 
 $jsonPath = Join-Path $testDir 'minimal_tests.json'
 $result | ConvertTo-Json -Depth 16 | Set-Content -LiteralPath $jsonPath -Encoding utf8
@@ -152,8 +186,9 @@ foreach ($name in $result.tests.Keys) {
     }
 }
 $log.Add("ALL_PASSED=$($result.all_passed)")
+$log.Add("privacy_redaction: $privacyNotice")
 $logPath = Join-Path $testDir 'minimal_tests.log'
-$log | Set-Content -LiteralPath $logPath -Encoding utf8
+($log | ForEach-Object { Protect-Privacy $_ }) | Set-Content -LiteralPath $logPath -Encoding utf8
 Write-Output "WROTE $jsonPath"
 Write-Output "WROTE $logPath"
 Get-Content -LiteralPath $logPath

@@ -21,6 +21,7 @@ const meshes = [];
 gltf.scene.traverse((o) => { if (o.isMesh) meshes.push(o.name || '(unnamed)'); });
 const result = {
   probe_id: 'three_gltf_loader_probe',
+  privacy_redaction: 'REDACTED_FOR_PRIVACY: glb_path is repository-relative; local absolute paths are not written.',
   generated_at_utc: new Date().toISOString(),
   glb_path: 'tools/DoubaoWorkFoundation01/evidence/minimal_tests/geometry_probe/probe_model.glb',
   three_revision: THREE.REVISION,

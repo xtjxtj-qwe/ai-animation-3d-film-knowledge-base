@@ -23,6 +23,7 @@ const protectedRefs = {
 };
 
 const results = [];
+const noWrite = process.argv.includes('--no-write');
 function git(args) {
   return execFileSync('git', ['-C', repoRoot, ...args], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim();
 }
@@ -64,6 +65,7 @@ const required = [
   'evidence/environment/three_probe_glb_check.json', 'evidence/client/client_probe.json',
   'evidence/client/session_trace_audit.json', 'evidence/minimal_tests/minimal_tests.json',
   'evidence/official_docs/sources.json', 'logs/foundation01_probes.log',
+  'scripts/redact_local_paths.mjs',
 ];
 for (const rel of required) check(`required file exists: ${rel}`, exists(rel));
 
@@ -102,6 +104,7 @@ check('three.js GLTFLoader parsed probe GLB', threeCheck.ok === true && threeChe
 const mcp = readJson('evidence/environment/sculta_mcp_stdio_probe.json');
 const mcpTools = mcp.protocol_responses?.find((r) => r.method === 'tools/list')?.tool_names || [];
 check('sculta MCP raw stdio probe ok', mcp.ok === true && mcp.response_count === 3, `responses=${mcp.response_count} elapsed_ms=${mcp.elapsed_ms}`);
+check('sculta MCP server_path is repository-relative placeholder', /^tools[\\/]/.test(mcp.server_path || '') && !/^[A-Za-z]:/.test(mcp.server_path || ''), String(mcp.server_path));
 check('sculta MCP raw stdio tools list', ['eval', 'inspect', 'tx', 'export'].every((n) => mcpTools.includes(n)), mcpTools.join(','));
 check('sculta MCP probe explicitly not client integration', /NOT a registered Doubao client MCP connector/.test(mcp.note || ''), mcp.note);
 
@@ -141,6 +144,31 @@ const allTaskFiles = [];
 })(taskRoot);
 const suspicious = allTaskFiles.filter((f) => /(^|\/)(id_rsa|credentials?|cookies?|password|secret|\.env)(\.|$)/i.test(f));
 check('no credential/cookie/secret files in task dir', suspicious.length === 0, suspicious.join(', ') || 'none');
+
+// Privacy redaction checks: no unredacted user profile or project absolute paths remain.
+const privacyScanFiles = allTaskFiles.filter((f) => f !== 'scripts/validate_doubao_work_foundation_01.mjs' && /\.(md|json|jsonl|txt|log|sculta|ps1|mjs)$/i.test(f));
+const privacyViolations = [];
+const placeholderFilesWithoutMarker = [];
+for (const f of privacyScanFiles) {
+  const txt = readText(f);
+  if (/C:\\Users\\|C:\/Users\//i.test(txt)) privacyViolations.push(`${f}:user-profile-path`);
+  if (/\.(md|json|jsonl|txt|log|sculta)$/i.test(f)) {
+    for (const m of txt.matchAll(/\b[A-Za-z]:\\[^\r\n"'`]+/g)) {
+      const p = m[0].replace(/\\\\/g, '\\');
+      if (!/^(C|D):\\Program Files\\/.test(p)) privacyViolations.push(`${f}:absolute-path:${p.slice(0, 60)}`);
+    }
+    if ((txt.includes('<USER_PROFILE>') || txt.includes('<REPO_ROOT>')) && !txt.includes('REDACTED_FOR_PRIVACY')) {
+      placeholderFilesWithoutMarker.push(f);
+    }
+  }
+}
+check('no unredacted personal Windows user path or project absolute path in task text files', privacyViolations.length === 0, privacyViolations.slice(0, 6).join(' ; ') || 'none');
+check('every placeholder path file is marked REDACTED_FOR_PRIVACY', placeholderFilesWithoutMarker.length === 0, placeholderFilesWithoutMarker.join(', ') || 'none');
+const redactingScripts = ['scripts/run_environment_probe.ps1', 'scripts/run_client_probe.ps1', 'scripts/run_minimal_tests.ps1', 'scripts/probe_sculta_mcp_stdio.mjs', 'scripts/audit_session_trace.mjs', 'scripts/verify_probe_glb_three.mjs'];
+const scriptsMissingPrivacy = redactingScripts.filter((f) => !readText(f).includes('REDACTED_FOR_PRIVACY'));
+check('probe/test scripts include REDACTED_FOR_PRIVACY safeguards', scriptsMissingPrivacy.length === 0, scriptsMissingPrivacy.join(', ') || 'none');
+const indexText = readText('evidence/EVIDENCE_INDEX.md');
+check('evidence index includes privacy redaction note', indexText.includes('REDACTED_FOR_PRIVACY'), 'note');
 const nonTaskTracked = git(['diff', '--name-only', baseline]).split(/\r?\n/).filter(Boolean).filter((p) => !p.startsWith(taskRel + '/'));
 check('no tracked modifications outside task dir (final)', nonTaskTracked.length === 0, nonTaskTracked.join(', ') || 'none');
 
@@ -148,6 +176,7 @@ const passCount = results.filter((r) => r.passed).length;
 const failCount = results.length - passCount;
 const summaryLines = [
   'TASK-DOUBAO-WORK-01 validation log',
+  'privacy_redaction: REDACTED_FOR_PRIVACY - paths are repository-relative or <USER_PROFILE>/<REPO_ROOT> placeholders; placeholders are not real execution paths.',
   `generated_at_utc: ${new Date().toISOString()}`,
   `branch: ${git(['branch', '--show-current'])}`,
   `head_current: ${head}`,
@@ -160,6 +189,8 @@ const summaryLines = [
 ];
 const logDir = path.join(taskRoot, 'logs');
 fs.mkdirSync(logDir, { recursive: true });
-fs.writeFileSync(path.join(logDir, 'foundation01_validation.log'), summaryLines.join('\n') + '\n');
-console.log(`SUMMARY ${passCount}/${results.length} PASS, ${failCount} FAIL`);
+if (!noWrite) {
+  fs.writeFileSync(path.join(logDir, 'foundation01_validation.log'), summaryLines.join('\n') + '\n');
+}
+console.log(`SUMMARY ${passCount}/${results.length} PASS, ${failCount} FAIL${noWrite ? ' (no-write)' : ''}`);
 process.exit(failCount === 0 ? 0 : 1);

@@ -8,6 +8,38 @@ $repoRoot = (Resolve-Path (Join-Path $taskDir '..\..')).Path
 $outDir = Join-Path $taskDir 'evidence\environment'
 New-Item -ItemType Directory -Force -Path $outDir | Out-Null
 
+$privacyNotice = 'REDACTED_FOR_PRIVACY: local Windows user profile paths replaced with <USER_PROFILE>; project absolute paths replaced with repository-relative paths or <REPO_ROOT>. Placeholders are not real execution paths.'
+
+function Protect-Privacy {
+    param($Value)
+    if ($null -eq $Value) { return $null }
+    if ($Value -is [string]) {
+        $t = $Value
+        $t = $t.Replace($repoRoot + '\', '')
+        $t = $t.Replace($repoRoot + '/', '')
+        $t = $t.Replace($repoRoot, '<REPO_ROOT>')
+        if ($env:USERPROFILE) {
+            $t = $t.Replace($env:USERPROFILE + '\', '<USER_PROFILE>\')
+            $t = $t.Replace($env:USERPROFILE + '/', '<USER_PROFILE>/')
+            $t = $t.Replace($env:USERPROFILE, '<USER_PROFILE>')
+        }
+        $t = [regex]::Replace($t, '(?i)[A-Za-z]:\\Users\\[^\\\s"'']+', '<USER_PROFILE>')
+        $t = [regex]::Replace($t, '(?i)[A-Za-z]:/Users/[^/\s"'']+', '<USER_PROFILE>')
+        return $t
+    }
+    if ($Value -is [System.Collections.IDictionary]) {
+        $out = [ordered]@{}
+        foreach ($k in $Value.Keys) { $out[$k] = Protect-Privacy $Value[$k] }
+        return $out
+    }
+    if ($Value -is [System.Collections.IEnumerable]) {
+        $list = @()
+        foreach ($item in $Value) { $list += ,(Protect-Privacy $item) }
+        return $list
+    }
+    return $Value
+}
+
 function Invoke-Capture {
     param(
         [Parameter(Mandatory)][string]$FilePath,
@@ -54,6 +86,7 @@ $startedUtc = [DateTimeOffset]::UtcNow
 $os = Get-CimInstance Win32_OperatingSystem | Select-Object Caption, Version, BuildNumber, OSArchitecture
 $result = [ordered]@{
     probe_id = 'doubao_work_01_environment_probe'
+    privacy_redaction = $privacyNotice
     generated_at_utc = $startedUtc.ToString('o')
     generated_at_local = $startedUtc.ToLocalTime().ToString('yyyy-MM-dd HH:mm:ss zzz')
     repository_root = $repoRoot
@@ -136,6 +169,7 @@ $result.three.import_check = Invoke-Capture $nodeExe @('-e', "import('file:///' 
 $result.three.gltfloader_path_exists = Test-Path -LiteralPath $gltfLoader
 
 $result.finished_at_utc = [DateTimeOffset]::UtcNow.ToString('o')
+$result = Protect-Privacy $result
 $jsonPath = Join-Path $outDir 'environment_probe.json'
 $result | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath $jsonPath -Encoding utf8
 
@@ -159,8 +193,9 @@ foreach ($k in $result.paths.Keys) { $lines.Add("  exists=$($result.paths[$k].ex
 $lines.Add("Three.js: package=$($result.three.package_name) $($result.three.package_version) | import_exit=$($result.three.import_check.exit_code) | $($result.three.import_check.stdout) | GLTFLoader_exists=$($result.three.gltfloader_path_exists)")
 $lines.Add("npm global top-level: exit=$($result.npm_global.exit_code)")
 $lines.Add("npm view @bytedance/doubao-cli: exit=$($result.npm_official_cli_view.exit_code) : $($result.npm_official_cli_view.stdout -replace '\r?\n', ' ')")
+$lines.Add("privacy_redaction: $privacyNotice")
 $logPath = Join-Path $outDir 'environment_probe.log'
-$lines | Set-Content -LiteralPath $logPath -Encoding utf8
+($lines | ForEach-Object { Protect-Privacy $_ }) | Set-Content -LiteralPath $logPath -Encoding utf8
 
 Write-Output "WROTE $jsonPath"
 Write-Output "WROTE $logPath"
