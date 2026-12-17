@@ -40,7 +40,7 @@
 | MECH | 机械 | （已完成 15 阶段） | 见第 2 节回顾 | 基础体系完成，进入统一进阶待定 | Three.js 为主 |
 | ARCH | 建筑 | ≥ 12 | 16（ARCH-01~16） | 3 个模块 + 1 组综合验证（A01–A04） | Blender 建模 / Three.js 表达 |
 | BRDG | 桥梁 | ≥ 12 | 14（BRDG-01~14） | 未开始 | Blender / Three.js |
-| TERR | 地形与自然地貌 | ≥ 12 | 13（TERR-01~13） | 未开始 | Blender / Three.js |
+| TERR | 地形与自然地貌 | ≥ 12 | 13（当前口径：TERR-01~06 + ERO-01~07；原 TERR-07~13 为历史提议） | 7 个已完成资产模块 / 6 个未开始（见第 11 节） | Blender / Three.js |
 | CITY | 城市与大型环境 | ≥ 10 | 11（CITY-01~11） | 未开始 | Blender / Three.js |
 | ACT | 人物、车辆、动态环境 | ≥ 8 | 10（ACT-01~10） | 未开始 | Blender / Three.js |
 | CORE | 跨领域技术底座 | — | 10 项能力 | 部分可执行 | 见 `CROSS_DOMAIN_3D_FOUNDATION.md` |
@@ -209,7 +209,7 @@
 
 ---
 
-## 5. D. 地形与自然地貌基础体系（13 模块，TERR-01~13）
+## 5. D. 地形与自然地貌基础体系（13 模块；当前口径 TERR-01~06 + ERO-01~07）
 
 | ID | 模块 | 核心学习内容 | 产出 | 前置 |
 |----|------|--------------|------|------|
@@ -228,6 +228,8 @@
 | TERR-13 | 自然环境动画与镜头表达 | 云雾、雨雪、光照时段；航拍与穿谷镜头；天气对可见度的影响；大尺度镜头的地平线处理 | 环境镜头包 + 天气预设 | TERR-08/12 |
 
 阶段拆分建议：Stage 23（TERR-01~04 数据与地貌形态）、Stage 24（TERR-05~08 水系、材质、植被）、Stage 25（TERR-09~13 工程适配、组合、LOD 与镜头）。
+
+> **当前统计口径修正（TASK-09）**：上表 TERR-07~13 是早期“视觉近似模块”提议；Stage 28 将地形侵蚀与沉积能力重新定义为 ERO-01~07 七门课程，Stage 29 已实现并正式归档 ERO-01。进度看板按当前真实 13 模块口径统计为 TERR-01~06 + ERO-01~07；原 TERR-07~13 不再作为额外七模块重复计数，其早期内容由 ERO 课程体系继承。详见第 11 节地形域口径说明。
 
 > **编号冲突待重排（GAP-163，2026-12-16）**：上述 Stage 23～25 编号已被桥梁基础主线 Stage 23（BRDG-01～04，本轮开发完成/待独立审核）及规划 Stage 24/25 使用；本行原文保留以便追溯，地形课程启动前必须重排阶段编号（不得与桥梁阶段号复用），不得在未重排前直接使用 Stage 23～25 启动地形。
 
@@ -315,9 +317,11 @@
 | MECH | 15 阶段 | 15 | — | 补课 5 项（见 2.3） |
 | ARCH | 19（16 原定 + 3 追加） | 19 已归档（ARCH-01~16 全部正式通过/已归档；ARCH-17 Stage 20、ARCH-18 Stage 21 与 ARCH-19 Stage 22 于 2026-12-16 正式审核通过并归档；ARCH-18 归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`；ARCH-19 技术审核基线 `a92d8893b7ba2d1ecc5dbd768df8201934851aab`、正式归档提交 `f89887dd3e7973a8674c49ab800c38f3645eaab0`、SHA 回填提交为分支最终 HEAD） | — | 0 独立未开始（建筑基础体系 19 门全部正式通过/已归档；归档前历史口径：已正式归档 18 门、待独立审核 1 门，仅作历史记录） |
 | BRDG | 14 | 8（Stage 23 BRDG-01～04 正式归档 / 已通过独立审核 + Stage 24 BRDG-05～08 开发完成 / 待独立审核，有资产+真实证据；Stage 23 分支 `learning/bridge-foundation-01`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`，审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`，归档提交 SHA `ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`，模型检查 266 PASS / 0 FAIL / 214 NA，Node 66/66、负向 27/27、哈希 39/39、变体 73/73、SVG 78/78、归档状态一致性 24/24、Blender 262 对象、浏览器 28/28、视频 10/10；Stage 24 分支 `learning/bridge-foundation-02`，基线 `5429362daebf063a882e64a8dc5763cfd698e835`，五场景 CS/CSH/SB/SUB/LIB + standard/wide，模型检查 PASS 260 / FAIL 0 / NOT_APPLICABLE 220（480 总项）、Node 58/58、负向 48/48、变体 29/29、哈希 8/8、SVG 17 文件/22 检查、Blender 5 collection/537 对象、浏览器 52/52+16 截图、短验证预览 28.77 s（截图蒙太奇）；真实性 STRUCTURE_VALIDATED；Stage 24 新增 GAP-166～173 全部 OPEN，历史 GAP-157～165、GAP-123～156 与 GAP-114 OPEN） | 0 | 6（Stage 25 BRDG-09～14 待开展） |
-| TERR | 13 | 0 | 0 | 13 |
+| TERR | 13（TERR-01~06 + ERO-01~07） | 7（TERR-01~03 Stage 26；TERR-04~06 Stage 27；ERO-01 Stage 29；均有资产+证据并已归档，ERO-01 只计一次） | 0（Stage 28 ERO-01~07 是 R0_RESEARCH 课程设计，不作为已完成课程） | 6（ERO-02~07 对应 Stage 30~35，未启动） |
 | CITY | 11 | 0 | 0 | 11 |
 | ACT | 10 | 0 | 0 | 10 |
+
+> **TERR 地形域统计口径修正（TASK-09）**：原看板为 `13 / 0 / 0 / 13`（总数/有资产+证据/仅文档/未开始），未反映 Stage 26/27 的六个已归档模块和 Stage 29 的 ERO-01 正式归档。修正后为 **`13 / 7 / 0 / 6`**。按当前 13 模块定义逐项依据：TERR-01（Stage 26 TERR-01 课程数据与 18/18 验证，有资产+证据）；TERR-02（Stage 26 九种参数化地貌模型，10/10）；TERR-03（Stage 26 网格/TIN/LOD/2×2 分块与 Blender/Three.js 场景，14/14）；TERR-04（Stage 27 峡谷/悬崖/陡坡，10/10）；TERR-05（Stage 27 河流/湖泊/海岸，10/10）；TERR-06（Stage 27 岩石/土壤/地表材质，10/10）；ERO-01（Stage 29 ERO-01 已正式归档，DEM 契约/坡度坡向/D8/Priority-Flood/汇流/账本，全量 100/100、文档 21/21、Blender 4/4、Three.js 10/10，有资产+证据，只计一次）；ERO-02～07（Stage 30～35，仅 Stage 28 R0_RESEARCH 课程设计，无技术实现资产，全部未开始）。"仅文档"为 0，因为 Stage 28 的课程设计不作为"已完成（仅文档）"课程计数；原 TERR-07~13 视觉近似提议由 ERO 课程体系继承，不重复计数。
 
 桥梁域证据索引（Stage 23 历史段落保留，Stage 23 已正式归档，详见 `STAGE23_REPORT.md` §12 与 `validation/archive_consistency_report.json`）：`experiments/BridgeFoundation01/`（Stage 23 BRDG-01～04 开发完成 / 待独立审核，`learning/bridge-foundation-01`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`；四课 BRDG-01～04 + 术语表 + 8 份知识文档；唯一参数源 `config/bridge_params.js`；五独立场景 S 简支 T 梁 33/30/0/`e89a586d`、C 连续箱梁 35/35/0/`48530166`、H 空心板 40/52/6/`306aaa89`、A 实腹式拱 57/64/0/`b69145e7`、P 空腹式拱 97/116/0/`cefc40a3`（wide 哈希 `a4705e52`/`2e804027`/`4abcccbf`/`2a91f500`/`405b7092`）；模型检查 PASS 266 / FAIL 0 / NOT_APPLICABLE 214（480 总项），Node 39/39、负向 22/22、哈希 21/21、参数变体 64/64、SVG 参数对应 78/78（21 张 SVG），Blender 5 场景 262 对象，浏览器 QA 28/28 + 6 张截图，12 s / 360 帧 / 30 fps / 1280×720 视频视频检查 10/10（freezedetect 0 命中；固定相机 S/C/P 各 119/119 帧对对象几何变化，`camera_motion_used=false`），文档一致性与渲染清单见 `validation/document_consistency_report.json`、`validation/render_manifest.json`；真实性等级 STRUCTURE_VALIDATED；GAP-123～156 保持 OPEN + 新增 GAP-157～164 全部 OPEN；未正式审核/归档，未启动 Stage 24/25 或其他领域）；详细证据见该目录 `README.md`、`STAGE23_REPORT.md`、`CONVENTIONS.md`、`tests/README.md`、`validation/*.json`、`logs/*.log`、`drawings/`、`renders/`、`assets/`。
 
@@ -394,5 +398,6 @@
 - GAP 与保护：新增 **GAP-201～207 全部 OPEN**（D∞/MFD 未实现、破洼/平坦策略、真实 DEM 代表性/局部投影、工具对照/许可、质量参数、三维表达/时间轴、河网/边界策略）；GAP-182～190、GAP-191～200 及历史 GAP 全部保持 OPEN；未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28 目录；Stage 29 已正式归档，Stage 30 仍未启动；归档仅同步状态与索引，不新增未经审核算法。
 - 证据入口：`experiments/TerrainFoundation04/README.md`、`STAGE29_REPORT.md`、`evidence/EVIDENCE_INDEX.md`、`STAGE29_GAP.md`、`00_Overview/INDEX.md` §49。
 
+| 2026-12-17 | V3.0 | **TASK-09 TERR 地形域进度统计修正**：按当前 13 模块口径（TERR-01~06 + ERO-01~07）将进度看板由 `13 / 0 / 0 / 13` 修正为 `13 / 7 / 0 / 6`；Stage 26 TERR-01~03、Stage 27 TERR-04~06、Stage 29 ERO-01 计为有资产+证据；Stage 28 ERO-01~07 仍为 R0_RESEARCH 课程设计，不作为七门已完成课程；Stage 30~35 未启动；不改任何技术成果、GAP、main 或真实性等级 | TERR 跨领域路线图统计 |
 | 2026-12-17 | V2.9 | **TERRAIN-FOUNDATION-04-ARCHIVE-01 Stage 29 / ERO-01 已通过独立审核，正式归档**（最终审核提交 `890cd583d6dbf4b588059095983915e24bcc10f2`；归档前历史状态：开发完成，等待独立审核（未正式归档））：仅同步阶段状态、报告/README、索引、路线图、GAP 记录与变更日志；TASK-06/07/08 修正已纳入；全量 100/100 PASS、文档 21/21 PASS、D-19 PASS；真实性 **P1_KINEMATIC_MASS_TRANSFER** 不变；GAP-201～207 与 GAP-182～200 全部 OPEN；`main`/Stage 26/27/28 未修改；Stage 30 未启动 | Stage 29 TERRAIN-FOUNDATION-04 |
 | 2026-12-17 | V2.8 | **TERRAIN-FOUNDATION-04 Stage 29 / ERO-01 开发完成，等待独立审核**（`learning/terrain-foundation-04`，基线 `2339c06f8b8953967c77b45e996d132cfea07b8c`，实验目录 `experiments/TerrainFoundation04/`）：DEM 契约与非等距真实 DEM 只读接入、坡度坡向、D8、Priority-Flood、汇流累积、体积/质量账本、Landlab/WhiteboxTools 实际对照、Blender/Three.js 同源验证；真实性 **P1_KINEMATIC_MASS_TRANSFER**，新增 GAP-201～207 全部 OPEN，历史 GAP 保持 OPEN；`main`/Stage 26/27/28 未修改；未正式归档、未启动 Stage 30 | Stage 29 TERRAIN-FOUNDATION-04 |
