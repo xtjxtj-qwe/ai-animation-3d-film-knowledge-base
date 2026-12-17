@@ -169,7 +169,7 @@ add('C-17', 'STAGE28_REFERENCES.md 覆盖必需主题/条目字段（名称、�
 const allDocs = [T.readme, T.research, T.tools, T.algo, T.refs, T.curr, T.gap, T.roadmap, T.total, T.conv, T.evidence, T.rootReadme, T.index, T.changelog, T.roadmapRoot, T.gapsRoot].join('\n');
 const wrongArea = /52[,{]*589|52589/.test(allDocs);
 const areaOk = T.research.includes('52{,}598.3443698') && T.research.includes('13{,}465{,}176.1586688') && T.algo.includes('52{,}598.3443698') && T.algo.includes('190.332348\\times276.35=52{,}598.3443698');
-const formulaTerms = ['水连续', '悬移质泥沙质量', '床面 Exner', 'E_s', 'D_s', 'E_v', 'D_v', '无量纲', '有量纲', 'M_{\\mathrm{cap},p}', '\\rho_{\\text{bulk}}'];
+const formulaTerms = ['水连续', '悬移质泥沙质量', '床面 Exner', 'E_s', 'D_s', 'E_v', 'D_v', '固体颗粒体积通量', '无量纲', '有量纲', 'M_{\\mathrm{cap},p}', '\\rho_{\\text{bulk}}'];
 const missFormula = formulaTerms.filter(t => !T.algo.includes(t));
 const ellipsisInCapacity = /M_\{\\mathrm\{cap\},p\}[^\n]*\\text\{\\?\.\.\./.test(T.algo);
 const termOk = T.algo.includes('坡面重力再分配与休止角松弛') && T.algo.includes('地貌学热侵蚀') && T.algo.includes('冻土') && T.algo.includes('Thermal Erosion / Thermal Relaxation');
