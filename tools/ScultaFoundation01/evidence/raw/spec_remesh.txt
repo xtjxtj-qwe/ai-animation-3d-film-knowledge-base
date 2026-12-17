@@ -1,0 +1,5 @@
+Sculta-Pipe // Remesh, Bisect & Import:
+- `remesh(voxel_size=0.0)` — Surface Nets voxel remesh (0 = auto diag/28; heals dirty/multi-shell meshes to watertight)
+- `bisect(normal=(0,0,1), offset=0.0, clear_inner=false)` — plane cut with a planar cap unless an existing opening survives
+- `load("path.glb|obj|stl")` — import external 3D asset (or uploaded key in sculta-server)
+- `features(part)` — compile & cache compact CAD facts (planes, bores/bosses, symmetry, wall thickness)

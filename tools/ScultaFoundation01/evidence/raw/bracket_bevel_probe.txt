@@ -1,0 +1,4 @@
+probe: parametric L-bracket, units mm, base 60x40x6 with 4 holes, wall 6x40x30 overlapping base top by 0.001
+clean (no bevel): exit=0 ok=true V=402 F=402 WT=ok g=1 size=[60,40,36] vol=21473.781 warnings=[]
+bevel(all, 0.8, segs=2): exit=0 ok=true (with warnings): "bevel: multi-segment fillet pinched on tight junction; fell back to 1-segment chamfer; bevel: width=0.8 clamped to 0.0000 to fit edge geometry"
+bevel(vertical, 0.8, segs=2): exit=1 ok=false error="line 8: | bevel(): bevel: width=0.8 folds faces through each other near (23.529, -10.527, 5.020) (there is almost no room between these edges); use a smaller width, select fewer edges, or bevel before adding fine detail"

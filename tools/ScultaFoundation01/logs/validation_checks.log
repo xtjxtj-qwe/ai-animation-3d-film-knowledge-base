@@ -1,0 +1,80 @@
+TASK-SCULTA-01 validation checks: 79/79 PASS
+PASS DOC-EXISTS README.md :: 9556 bytes
+PASS DOC-EXISTS SCULTA_OVERVIEW.md :: 12939 bytes
+PASS DOC-EXISTS INSTALLATION_AND_ENVIRONMENT.md :: 18841 bytes
+PASS DOC-EXISTS CAPABILITY_MATRIX.md :: 8868 bytes
+PASS DOC-EXISTS TOKEN_BENCHMARK_PLAN.md :: 19639 bytes
+PASS DOC-EXISTS WORKFLOW_DESIGN.md :: 16612 bytes
+PASS DOC-EXISTS LICENSE_AND_RISK.md :: 8992 bytes
+PASS DOC-EXISTS GAP.md :: 9921 bytes
+PASS DOC-EXISTS evidence/EVIDENCE_INDEX.md :: 9870 bytes
+PASS DOC-EXISTS knowledge/SCULTA_AGENT_SKILL_DRAFT.md :: 14374 bytes
+PASS EVIDENCE-EXISTS models/cube.sculta :: 62 bytes
+PASS EVIDENCE-EXISTS models/holed_plate.sculta :: 241 bytes
+PASS EVIDENCE-EXISTS models/flanged_bush.sculta :: 481 bytes
+PASS EVIDENCE-EXISTS models/negative_empty_cut.sculta :: 212 bytes
+PASS EVIDENCE-EXISTS models/cube.glb :: 1448 bytes
+PASS EVIDENCE-EXISTS models/cube.stl :: 684 bytes
+PASS EVIDENCE-EXISTS models/cube.step :: 6726 bytes
+PASS EVIDENCE-EXISTS models/cube.png :: 14300 bytes
+PASS EVIDENCE-EXISTS models/cube.svg :: 6535 bytes
+PASS EVIDENCE-EXISTS models/cube.blend :: 377720 bytes
+PASS EVIDENCE-EXISTS models/holed_plate.glb :: 20804 bytes
+PASS EVIDENCE-EXISTS models/holed_plate.stl :: 33684 bytes
+PASS EVIDENCE-EXISTS models/holed_plate.step :: 14146 bytes
+PASS EVIDENCE-EXISTS models/holed_plate.obj :: 19258 bytes
+PASS EVIDENCE-EXISTS models/holed_plate.3mf :: 42801 bytes
+PASS EVIDENCE-EXISTS models/holed_plate.png :: 22129 bytes
+PASS EVIDENCE-EXISTS models/holed_plate.svg :: 78925 bytes
+PASS EVIDENCE-EXISTS models/flanged_bush.glb :: 21992 bytes
+PASS EVIDENCE-EXISTS models/flanged_bush.stl :: 38284 bytes
+PASS EVIDENCE-EXISTS models/flanged_bush.step :: 119767 bytes
+PASS EVIDENCE-EXISTS models/flanged_bush.png :: 38363 bytes
+PASS EVIDENCE-EXISTS models/flanged_bush.svg :: 90116 bytes
+PASS EVIDENCE-EXISTS models/flanged_bush_v1_warn.glb :: 21764 bytes
+PASS EVIDENCE-EXISTS evidence/raw/eval_cube.json :: 735 bytes
+PASS EVIDENCE-EXISTS evidence/raw/eval_holed_plate.json :: 1087 bytes
+PASS EVIDENCE-EXISTS evidence/raw/eval_flanged_bush.json :: 956 bytes
+PASS EVIDENCE-EXISTS evidence/raw/eval_flanged_bush_v1_warn.json :: 2544 bytes
+PASS EVIDENCE-EXISTS evidence/raw/negative_empty_cut.txt :: 226 bytes
+PASS EVIDENCE-EXISTS evidence/raw/spec_core.txt :: 1886 bytes
+PASS EVIDENCE-EXISTS evidence/raw/export_container_verification.json :: 6319 bytes
+PASS EVIDENCE-EXISTS evidence/raw/blender_glb_import.json :: 3632 bytes
+PASS EVIDENCE-EXISTS evidence/raw/three_glb_import.json :: 1957 bytes
+PASS EVIDENCE-EXISTS evidence/raw/mcp_tools_list.json :: 5300 bytes
+PASS EVIDENCE-EXISTS evidence/raw/mcp_session.jsonl :: 78288 bytes
+PASS EVIDENCE-EXISTS evidence/raw/mcp_probe_summary.json :: 79998 bytes
+PASS EVIDENCE-EXISTS evidence/raw/mcp_export_verification.json :: 3559 bytes
+PASS EVIDENCE-EXISTS evidence/raw/blender_mcp_import.json :: 2511 bytes
+PASS EVIDENCE-EXISTS validation/capability_smoke.json :: 16252 bytes
+PASS EVIDENCE-EXISTS validation/bracket_template_probe.json :: 893 bytes
+PASS EVIDENCE-EXISTS logs/capability_smoke.log :: 1589 bytes
+PASS EVIDENCE-EXISTS logs/blender_glb_import.log :: 712 bytes
+PASS EVIDENCE-EXISTS logs/blender_capability_probe.log :: 243 bytes
+PASS EVIDENCE-EXISTS logs/blender_mcp_import.log :: 553 bytes
+PASS DOC-LINKS relative markdown links resolve :: 13 links checked
+PASS DOC-NO-PLACEHOLDER no TODO/TBD/FIXME :: clean
+PASS DOC-ANCHOR SCULTA_OVERVIEW.md :: version 0.4.7 :: 0.4.7
+PASS DOC-ANCHOR SCULTA_OVERVIEW.md :: verification date :: 2026-12-17
+PASS DOC-ANCHOR SCULTA_OVERVIEW.md :: tag commit :: 72f85d57e766fcaab7cf7d23e638c77cd653566a
+PASS DOC-ANCHOR INSTALLATION_AND_ENVIRONMENT.md :: Blender version :: Blender 4.5.10 LTS
+PASS DOC-ANCHOR INSTALLATION_AND_ENVIRONMENT.md :: MCP root restriction :: --root
+PASS DOC-ANCHOR CAPABILITY_MATRIX.md :: explicit non-replacement statement :: 不能因为能生成几何体就被认定为 Blender 的全面替代品
+PASS DOC-ANCHOR TOKEN_BENCHMARK_PLAN.md :: only experiment design, no fabricated result :: 仅实验设计
+PASS DOC-ANCHOR TOKEN_BENCHMARK_PLAN.md :: separate reporting :: 冷启动（A-Cold）与 Skill 预装（B-Skill）
+PASS DOC-ANCHOR LICENSE_AND_RISK.md :: license :: GPL-3.0-or-later
+PASS DOC-ANCHOR GAP.md :: gap numbering :: SCULTA-GAP-022
+PASS NO-BENCHMARK-DATA validation/benchmark_results.json absent :: expected absent in TASK-SCULTA-01
+PASS BENCHMARK-PLAN keeps result table blank :: contains 待实测 / 仅实验设计
+PASS GAP-IDS unique sequential SCULTA-GAP-001.. :: count=22, ids=SCULTA-GAP-001..SCULTA-GAP-022
+PASS GAP-STATUS all rows OPEN :: 22 rows
+PASS GAP-ISOLATION no TERR/ARCH/BRIDGE gap ids in GAP.md :: no foreign gap ids
+PASS GIT-BRANCH tools/sculta-foundation-01 :: tools/sculta-foundation-01
+PASS GIT-MAIN unchanged 2e09056... :: 2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f
+PASS GIT-SCOPE all main..HEAD changes under tools/ScultaFoundation01/ :: 76 files; outside=0
+PASS PROTECT-ARCHIVES no Stage/TERR/ARCH/BRIDGE paths touched :: none
+PASS PROTECT-NO-STAGE33 no Stage33 path created :: none
+PASS GIT-NO-ENV tracked .sculta-env/node_modules absent :: none
+PASS GIT-LOGS logs tracked as evidence :: 5 log files tracked
+PASS MCP-OUTPUTS all mcp_workspace artifacts exist :: mcp_export.glb, mcp_export.step, mcp_plate.glb, mcp_plate.png, mcp_view.png
+PASS SKILL-NOT-INSTALLED no .agents/skills/sculta in repo :: not installed

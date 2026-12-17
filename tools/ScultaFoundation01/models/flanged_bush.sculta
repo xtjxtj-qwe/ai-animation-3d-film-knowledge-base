@@ -1,0 +1,11 @@
+# Minimal validation: parametric flanged bush (mm)
+# Helpers prefixed with _ stay out of scene.parts / --scene exports.
+units("mm")
+od = 40
+bore_d = 16
+flange_t = 6
+body_h = 24
+_flange = cyl(od / 2, flange_t, segs=48, z0=0)
+_body = cyl(od / 2 - 6, body_h, segs=48, z0=flange_t - 0.001)
+bush = _flange | add(_body) | cut(cyl(bore_d / 2, body_h + flange_t + 4, segs=48)) | bevel(top_rim, 0.8, segs=2)
+bush = bush | mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)

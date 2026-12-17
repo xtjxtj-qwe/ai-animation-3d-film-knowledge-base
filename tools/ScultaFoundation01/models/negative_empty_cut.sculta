@@ -1,0 +1,3 @@
+# Negative test: cutting a box with an identical box removes all geometry.
+# Expected: strict mode rejects the result with invariant violation, exit code 3, no output written.
+a = box(1, 1, 1) | cut(box(1, 1, 1))

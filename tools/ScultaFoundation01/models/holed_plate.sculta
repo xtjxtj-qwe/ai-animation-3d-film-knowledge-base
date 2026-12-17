@@ -1,0 +1,6 @@
+# Minimal validation: 40 mm square plate, 10 mm thick, 5 through holes
+units("mm")
+plate = box(40, 40, 10)
+  | cut(cyl(5, 20), at=(0, 0, 0))
+  | cut(cyl(3, 20), at=[(-13, -13, 0), (13, -13, 0), (-13, 13, 0), (13, 13, 0)])
+section(plate, 0.0)
