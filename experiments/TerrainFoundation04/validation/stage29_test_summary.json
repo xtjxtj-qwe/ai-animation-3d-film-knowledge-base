@@ -1,7 +1,7 @@
 {
   "stage": "Stage 29 / ERO-01",
-  "generated_at_utc": "2026-12-17T07:49:22.881Z",
-  "checked_head": "24eeffcd183949e04f57a105c1c0388127b959d3",
+  "generated_at_utc": "2026-12-17T07:51:01.772Z",
+  "checked_head": "c75a9f030a2dc624e524bf9b94e9ce12ad9800ce",
   "checked_branch": "learning/terrain-foundation-04",
   "scope": "node-tests-plus-existing-validation-json-summary-not-physics-validation",
   "scope_note": "汇总仅统计测试结构与运行结果；不代表物理验证，不证明水文/侵蚀/泥沙模型已实现或校准时。外部工具对照与 Blender 报告来自其独立脚本生成的 validation JSON，本脚本未重新运行它们。",
@@ -9,7 +9,7 @@
     {
       "name": "algorithms",
       "command": "node tests/test_terrain_algorithms.mjs",
-      "started_at_utc": "2026-12-17T07:49:06.193Z",
+      "started_at_utc": "2026-12-17T07:50:52.768Z",
       "exit_code": 0,
       "stdout_tail": "PASS T-21 ESRI ASCII 正确翻转 north_to_south→south_to_north，-9999→null；缺数据行被拒绝\nPASS T-22 Stage27 17×17 真实 DEM 只读接入：dx/dy 与 52,598.3443698 m² 保持，哈希一致，坡度/填洼/汇流全链路可运行，源文件 SHA 不变\nStage 29 terrain algorithms: 22/22 PASS (failed=0) -> validation/stage29_algorithm_tests.json",
       "stderr_tail": ""
@@ -17,7 +17,7 @@
     {
       "name": "real_dem",
       "command": "node tests/test_real_dem.mjs",
-      "started_at_utc": "2026-12-17T07:49:06.948Z",
+      "started_at_utc": "2026-12-17T07:50:53.143Z",
       "exit_code": 0,
       "stdout_tail": "PASS RDEM-05 汇流累积（raw/filled 相同）：面积使用 cellArea、最大上游 32、面积分区守恒\nPASS RDEM-06 输入保护：运行前后源文件 SHA-256 与契约数据哈希不变\nStage 29 real DEM check: 6/6 PASS (failed=0)",
       "stderr_tail": ""
@@ -25,7 +25,7 @@
     {
       "name": "browser_threejs",
       "command": "node tests/test_browser_qa.mjs",
-      "started_at_utc": "2026-12-17T07:49:07.635Z",
+      "started_at_utc": "2026-12-17T07:50:53.515Z",
       "exit_code": 0,
       "stdout_tail": "{\"summary\":{\"total\":10,\"passed\":10,\"failed\":0},\"ok\":true}",
       "stderr_tail": ""
@@ -33,9 +33,9 @@
     {
       "name": "documents_references_protection",
       "command": "node tests/test_documents.mjs",
-      "started_at_utc": "2026-12-17T07:49:20.140Z",
+      "started_at_utc": "2026-12-17T07:51:00.274Z",
       "exit_code": 0,
-      "stdout_tail": "{\"total\":20,\"passed\":20,\"failed\":0,\"ok\":true,\"checked_head\":\"24eeffcd183949e04f57a105c1c0388127b959d3\",\"checked_branch\":\"learning/terrain-foundation-04\"}",
+      "stdout_tail": "{\"total\":20,\"passed\":20,\"failed\":0,\"ok\":true,\"checked_head\":\"c75a9f030a2dc624e524bf9b94e9ce12ad9800ce\",\"checked_branch\":\"learning/terrain-foundation-04\"}",
       "stderr_tail": ""
     }
   ],
@@ -60,33 +60,33 @@
     "landlab": {
       "file": "landlab_comparison.json",
       "available": true,
-      "total": null,
-      "passed": null,
-      "failed": null,
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
       "ok": true
     },
     "whitebox": {
       "file": "whitebox_comparison.json",
       "available": true,
-      "total": null,
-      "passed": null,
-      "failed": null,
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
       "ok": true
     },
     "blender": {
       "file": "blender_report.json",
       "available": true,
-      "total": null,
-      "passed": null,
-      "failed": null,
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
       "ok": true
     },
     "threejs": {
       "file": "threejs_report.json",
       "available": true,
-      "total": null,
-      "passed": null,
-      "failed": null,
+      "total": 10,
+      "passed": 10,
+      "failed": 0,
       "ok": true
     },
     "documents": {
@@ -100,8 +100,8 @@
   },
   "totals": {
     "suites": 7,
-    "total_checks": 48,
-    "passed": 48,
+    "total_checks": 68,
+    "passed": 68,
     "failed": 0,
     "all_ok": true
   }
