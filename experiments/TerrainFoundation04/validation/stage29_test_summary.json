@@ -1,7 +1,7 @@
 {
   "stage": "Stage 29 / ERO-01",
-  "generated_at_utc": "2026-12-17T08:46:17.186Z",
-  "checked_head": "f08be082b68967249ad79e3829e6cf47b27eb8a3",
+  "generated_at_utc": "2026-12-17T08:54:57.371Z",
+  "checked_head": "efe504e6b9a86681ef1fd7fdf9962468368eda11",
   "checked_branch": "learning/terrain-foundation-04",
   "scope": "node-tests-plus-existing-validation-json-summary-not-physics-validation",
   "scope_note": "汇总仅统计测试结构与运行结果；不代表物理验证，不证明水文/侵蚀/泥沙模型已实现或校准时。Three.js 浏览器测试由 browser_threejs 实际启动 headless Chrome 并生成 threejs_report.json；Landlab / WhiteboxTools 对照、Blender 报告及节点体积账本仅读取已有 validation JSON，本脚本未重新运行这些项目。",
@@ -9,7 +9,7 @@
     {
       "name": "algorithms",
       "command": "node tests/test_terrain_algorithms.mjs",
-      "started_at_utc": "2026-12-17T08:46:10.187Z",
+      "started_at_utc": "2026-12-17T08:54:48.473Z",
       "exit_code": 0,
       "stdout_tail": "PASS T-21 ESRI ASCII 正确翻转 north_to_south→south_to_north，-9999→null；缺数据行被拒绝\nPASS T-22 Stage27 17×17 真实 DEM 只读接入：dx/dy 与 52,598.3443698 m² 保持，哈希一致，坡度/填洼/汇流全链路可运行，源文件 SHA 不变\nStage 29 terrain algorithms: 22/22 PASS (failed=0) -> validation/stage29_algorithm_tests.json",
       "stderr_tail": ""
@@ -17,7 +17,7 @@
     {
       "name": "real_dem",
       "command": "node tests/test_real_dem.mjs",
-      "started_at_utc": "2026-12-17T08:46:10.523Z",
+      "started_at_utc": "2026-12-17T08:54:48.868Z",
       "exit_code": 0,
       "stdout_tail": "PASS RDEM-05 汇流累积（raw/filled 相同）：grid_nodes 按节点控制面积，最大上游 32 节点，终端面积=16×16 物理足迹且分区守恒\nPASS RDEM-06 输入保护：运行前后源文件 SHA-256 与契约数据哈希不变\nStage 29 real DEM check: 6/6 PASS (failed=0)",
       "stderr_tail": ""
@@ -25,7 +25,7 @@
     {
       "name": "node_area_weights",
       "command": "node tests/test_node_area_weights.mjs",
-      "started_at_utc": "2026-12-17T08:46:10.786Z",
+      "started_at_utc": "2026-12-17T08:54:49.159Z",
       "exit_code": 0,
       "stdout_tail": "PASS NAV-07 cell_centered 400 m³ 保持：干容重 1590 kg/m³、固体质量 636,000 kg、代数一致\nStage 29 TASK-06 node volume ledger: 7/7 PASS (failed=0) -> validation/stage29_node_volume_ledger.json\n{\"weights\":{\"total\":8,\"passed\":8,\"failed\":0},\"volume\":{\"total\":7,\"passed\":7,\"failed\":0}}",
       "stderr_tail": ""
@@ -33,7 +33,7 @@
     {
       "name": "geometry_mismatch",
       "command": "node tests/test_geometry_mismatch.mjs",
-      "started_at_utc": "2026-12-17T08:46:11.044Z",
+      "started_at_utc": "2026-12-17T08:54:49.454Z",
       "exit_code": 0,
       "stdout_tail": "PASS GM-14 掩膜不一致：ledgerConsistent=false 且错配面积被显式报告，不能被当作守恒；面积不重复计入\nPASS GM-15 几何/基准/掩膜完全一致且 expectedDelta=200 m³ 时账本正常守恒\nStage 29 TASK-06 geometry mismatch: 15/15 PASS (failed=0) -> validation/stage29_geometry_mismatch_tests.json",
       "stderr_tail": ""
@@ -41,7 +41,7 @@
     {
       "name": "browser_threejs",
       "command": "node tests/test_browser_qa.mjs",
-      "started_at_utc": "2026-12-17T08:46:11.304Z",
+      "started_at_utc": "2026-12-17T08:54:49.803Z",
       "exit_code": 0,
       "stdout_tail": "{\"summary\":{\"total\":10,\"passed\":10,\"failed\":0},\"ok\":true}",
       "stderr_tail": ""
@@ -49,9 +49,9 @@
     {
       "name": "documents_references_protection",
       "command": "node tests/test_documents.mjs",
-      "started_at_utc": "2026-12-17T08:46:16.302Z",
+      "started_at_utc": "2026-12-17T08:54:56.495Z",
       "exit_code": 0,
-      "stdout_tail": "{\"total\":21,\"passed\":21,\"failed\":0,\"ok\":true,\"checked_head\":\"f08be082b68967249ad79e3829e6cf47b27eb8a3\",\"checked_branch\":\"learning/terrain-foundation-04\"}",
+      "stdout_tail": "{\"total\":21,\"passed\":21,\"failed\":0,\"ok\":true,\"checked_head\":\"efe504e6b9a86681ef1fd7fdf9962468368eda11\",\"checked_branch\":\"learning/terrain-foundation-04\"}",
       "stderr_tail": ""
     }
   ],
