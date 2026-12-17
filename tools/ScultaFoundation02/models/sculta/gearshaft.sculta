@@ -1,0 +1,23 @@
+# TASK-SCULTA-02 Object B: gear shaft assembly (mm, shaft axis = X)
+# Parts: shaft (journals D15 x 15 both ends, main D20 x 90, locating collar D24 x 12),
+#        spur gear (m=2, z=30, pressure_angle=20 deg, width=12, bore D20),
+#        retaining ring (OD30, ID15, thickness=4).
+units("mm")
+# Shaft x in [-60, 60]
+_j1 = cyl(7.5, 15, axis=x, at=(-52.5, 0, 0), segs=64)
+_main = cyl(10, 90, axis=x, at=(0, 0, 0), segs=96)
+_j2 = cyl(7.5, 15, axis=x, at=(52.5, 0, 0), segs=64)
+_collar = cyl(12, 12, axis=x, at=(0, 0, 0), segs=96)
+shaft = _j1 | add(_main) | add(_j2) | add(_collar)
+  | mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+
+# Gear: created along Z, bore D20, rotated to X axis, placed x in [6, 18]
+_gear0 = gear(30, module=2, h=12, pressure_angle=20, bore=0)
+  | cut(cyl(10, 24, segs=96))
+gear = _gear0 | rot(0, 90, 0) | move(12, 0, 0)
+  | mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+
+# Retaining ring: OD30, ID15, thickness 4, at shaft right end x in [56, 60]
+_ring0 = cyl(15, 4, segs=64) | cut(cyl(7.5, 12, segs=64))
+ring = _ring0 | rot(0, 90, 0) | move(58, 0, 0)
+  | mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)

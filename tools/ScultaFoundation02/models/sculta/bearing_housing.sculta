@@ -1,0 +1,16 @@
+# TASK-SCULTA-02 Object C: pillow-block style bearing housing (mm, shaft/bore axis = X)
+# Base 100 x 60 x 12, overall height 65, bore D42 horizontal, 4 x D10 base holes.
+units("mm")
+_base = box(100, 60, 12, z0=0) | bevel(vertical, 1.0, segs=1)
+_ped = box(40, 44, 38, at=(0, 0, 29))
+_boss = cyl(27, 40, axis=x, at=(0, 0, 38), segs=96)
+_rib1 = box(26, 6, 34, at=(31, 26, 27))
+_rib2 = box(26, 6, 34, at=(31, -26, 27))
+_body = _base | add(_ped) | add(_boss) | add(_rib1) | add(_rib2)
+
+_bolts = [(-38, -18, 6), (38, -18, 6), (38, 18, 6), (-38, 18, 6)]
+housing = _body
+  | cut(cyl(21, 90, axis=x, at=(0, 0, 38), segs=96))
+  | cut(cyl(5, 30, axis=z, at=_bolts, segs=48))
+  | mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+section(housing, 0.0)

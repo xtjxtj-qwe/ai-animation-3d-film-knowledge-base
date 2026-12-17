@@ -1,0 +1,1574 @@
+{
+  "task": "TASK-SCULTA-02",
+  "schema_version": "sculta02-quality-v1",
+  "generated_date": "2026-12-18",
+  "basis": "Engine-level reference models produced by frozen reference scripts (not Agent-run outputs; 36 Agent runs are BLOCKED).",
+  "reference_only": true,
+  "summary": {
+    "models_checked": 6,
+    "models_passed": 6,
+    "checks_passed": 116,
+    "checks_total": 116,
+    "downstream_blender_passed": 6,
+    "downstream_threejs_parsed": 6,
+    "webgl_render_tested": false
+  },
+  "tolerance_mm": {
+    "main_dimensions": 0.1,
+    "hole_positions": 0.1,
+    "angles_deg": 0.1
+  },
+  "flange_volume_reference": {
+    "formula": "V = pi*(R^2 - r_bore^2 - 6*r_bolt^2)*t - 2*[2*pi*(R - leg/3)*(0.5*leg^2)]",
+    "assumptions": "Continuous circles; outer top+bottom rim chamfer legs 1mm x 1mm; excludes polygonal chord error and fillet detail.",
+    "analytic_mm3": 79798.548,
+    "sculta_measured_mm3": 79782.927,
+    "blender_measured_mm3": 79749.432,
+    "sculta_deviation_pct": -0.0196,
+    "blender_deviation_pct": -0.0615
+  },
+  "models": {
+    "blender:bearing_housing": {
+      "engine": "blender",
+      "model": "bearing_housing",
+      "glb": "..\\..\\models\\blender\\bearing_housing.glb",
+      "passed": true,
+      "checks_passed": 18,
+      "checks_total": 18,
+      "failed_checks": [],
+      "object_count": 1,
+      "objects": [
+        {
+          "name": "housing",
+          "vertices": 805,
+          "faces": 1634,
+          "size_mm": [
+            100,
+            60,
+            65
+          ],
+          "center_mm": [
+            0,
+            0,
+            32.5
+          ],
+          "volume_mm3": 118356.526,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        }
+      ],
+      "probe_detail": {
+        "bearing_bore_radius_mm": 21,
+        "bore_axis_clear_along_X": true,
+        "base_hole_through": {
+          "(-38,-18)": true,
+          "(38,-18)": true,
+          "(38,18)": true,
+          "(-38,18)": true
+        },
+        "base_hole_diameters_mm": {
+          "(-38,-18)": 10,
+          "(38,-18)": 10,
+          "(38,18)": 10,
+          "(-38,18)": 10
+        },
+        "base_thickness_mm": 12,
+        "base_bottom_z_mm": 0,
+        "rib_probe_y+": [
+          31,
+          23,
+          30
+        ],
+        "rib_probe_y-": [
+          31,
+          -23,
+          30
+        ],
+        "base_corner_distance_to_surface_mm": [
+          0.7071,
+          0.7071,
+          0.7071,
+          0.7071
+        ]
+      },
+      "geometry_checks": [
+        {
+          "name": "single_part_count",
+          "measured": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "bbox_x",
+          "measured": 100,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_y",
+          "measured": 60,
+          "expected": 60,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_z_total_height",
+          "measured": 65,
+          "expected": 65,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_z_min",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_x",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_y",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bearing_bore_diameter",
+          "measured": 42,
+          "expected": 42,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bearing_bore_through_clear",
+          "measured": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "base_hole_through_count",
+          "measured": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "name": "base_hole_diameter_(-38,-18)",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_hole_diameter_(38,-18)",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_hole_diameter_(38,18)",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_hole_diameter_(-38,18)",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_thickness",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_bottom_z",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ribs_present_at_x31_z30",
+          "measured": [
+            23,
+            -23
+          ],
+          "expected": [
+            23,
+            -23
+          ],
+          "tolerance": 0.5,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_outer_vertical_chamfer_1mm",
+          "measured": [
+            0.7071,
+            0.7071,
+            0.7071,
+            0.7071
+          ],
+          "expected": 0.707,
+          "tolerance": 0.15,
+          "unit": "mm",
+          "pass": true
+        }
+      ]
+    },
+    "blender:flange": {
+      "engine": "blender",
+      "model": "flange",
+      "glb": "..\\..\\models\\blender\\flange.glb",
+      "passed": true,
+      "checks_passed": 17,
+      "checks_total": 17,
+      "failed_checks": [],
+      "object_count": 1,
+      "objects": [
+        {
+          "name": "flange",
+          "vertices": 1543,
+          "faces": 3110,
+          "size_mm": [
+            99.9509,
+            99.9509,
+            12
+          ],
+          "center_mm": [
+            0,
+            0,
+            0
+          ],
+          "volume_mm3": 79749.432,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        }
+      ],
+      "probe_detail": {
+        "outer_radius_samples_mm": {
+          "min": 49.9755,
+          "max": 49.9851,
+          "ideal": 50
+        },
+        "thickness_probe_mm": 12,
+        "center_bore_diameter_mm": 30,
+        "center_bore_through": true,
+        "bolthole_intervals": [
+          {
+            "center_deg": 0,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 60,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 120,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 180,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 240,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 300,
+            "width_deg": 15.8943
+          }
+        ],
+        "bolt_hole_center_angle_errors_deg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bolt_hole_diameters_mm": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "chamfer_probe_top": [
+          {
+            "z_mm": 5.5,
+            "outer_r_mm": 49.4876
+          },
+          {
+            "z_mm": 5,
+            "outer_r_mm": 49.9755
+          },
+          {
+            "z_mm": 4.5,
+            "outer_r_mm": 49.9755
+          }
+        ]
+      },
+      "geometry_checks": [
+        {
+          "name": "single_part_count",
+          "measured": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "bbox_x",
+          "measured": 99.9509,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_y",
+          "measured": 99.9509,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_z",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_x",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_y",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_z",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "outer_diameter_min_sample",
+          "measured": 99.951,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "outer_diameter_max_sample",
+          "measured": 99.9702,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "flange_thickness",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_bore_diameter",
+          "measured": 30,
+          "expected": 30,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_bore_through",
+          "measured": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "bolt_hole_count",
+          "measured": 6,
+          "expected": 6,
+          "pass": true
+        },
+        {
+          "name": "bolt_hole_angles_max_error_deg",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "deg",
+          "pass": true
+        },
+        {
+          "name": "bolt_hole_diameter_min",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bolt_hole_diameter_max",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "outer_rim_chamfer_1mm_present",
+          "measured": 49.4876,
+          "expected": 49.5,
+          "tolerance": 0.3,
+          "unit": "mm",
+          "pass": true
+        }
+      ]
+    },
+    "blender:gearshaft": {
+      "engine": "blender",
+      "model": "gearshaft",
+      "glb": "..\\..\\models\\blender\\gearshaft.glb",
+      "passed": true,
+      "checks_passed": 23,
+      "checks_total": 23,
+      "failed_checks": [],
+      "object_count": 3,
+      "objects": [
+        {
+          "name": "shaft",
+          "vertices": 642,
+          "faces": 1280,
+          "size_mm": [
+            120,
+            24,
+            24
+          ],
+          "center_mm": [
+            0,
+            0,
+            0
+          ],
+          "volume_mm3": 35177.96,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        },
+        {
+          "name": "gear",
+          "vertices": 1680,
+          "faces": 3360,
+          "size_mm": [
+            12,
+            64,
+            63.7866
+          ],
+          "center_mm": [
+            12,
+            0,
+            0
+          ],
+          "volume_mm3": 29806.892,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        },
+        {
+          "name": "ring",
+          "vertices": 256,
+          "faces": 512,
+          "size_mm": [
+            4,
+            30,
+            30
+          ],
+          "center_mm": [
+            58,
+            0,
+            0
+          ],
+          "volume_mm3": 2117.17,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        }
+      ],
+      "probe_detail": {
+        "shaft_radii": {
+          "-52.5": {
+            "measured_r": 7.5,
+            "expected_r": 7.5
+          },
+          "-30.0": {
+            "measured_r": 10,
+            "expected_r": 10
+          },
+          "0.0": {
+            "measured_r": 12,
+            "expected_r": 12
+          },
+          "30.0": {
+            "measured_r": 10,
+            "expected_r": 10
+          },
+          "52.5": {
+            "measured_r": 7.5,
+            "expected_r": 7.5
+          }
+        },
+        "gear_profile": {
+          "sample_step_deg": 0.25,
+          "r_min_mm": 27.4989,
+          "r_max_mm": 32.0001,
+          "teeth_detected": 30
+        },
+        "gear_inferred_module_mm": 2.0005,
+        "gear_pitch_diameter_formula_mm": 59.9978,
+        "gear_bore_radius_mm": 10,
+        "ring_inner_radius_mm": 7.5
+      },
+      "geometry_checks": [
+        {
+          "name": "part_count",
+          "measured": 3,
+          "expected": 3,
+          "pass": true
+        },
+        {
+          "name": "part_names",
+          "measured": [
+            "gear",
+            "ring",
+            "shaft"
+          ],
+          "expected": [
+            "gear",
+            "ring",
+            "shaft"
+          ],
+          "pass": true
+        },
+        {
+          "name": "shaft_length_x",
+          "measured": 120,
+          "expected": 120,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_center_x",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_width_x",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_center_x",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_center_y",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_center_z",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_width_x",
+          "measured": 4,
+          "expected": 4,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_center_x",
+          "measured": 58,
+          "expected": 58,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_outer_y",
+          "measured": 30,
+          "expected": 30,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_outer_z",
+          "measured": 30,
+          "expected": 30,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=-52.5",
+          "measured": 7.5,
+          "expected": 7.5,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=-30.0",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=0.0",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=30.0",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=52.5",
+          "measured": 7.5,
+          "expected": 7.5,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_teeth",
+          "measured": 30,
+          "expected": 30,
+          "tolerance": 0.001,
+          "unit": "count",
+          "pass": true
+        },
+        {
+          "name": "gear_tip_radius",
+          "measured": 32.0001,
+          "expected": 32,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_root_radius",
+          "measured": 27.4989,
+          "expected": 27.5,
+          "tolerance": 0.15,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_inferred_module",
+          "measured": 2.0005,
+          "expected": 2,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_bore_diameter",
+          "measured": 20,
+          "expected": 20,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_inner_diameter",
+          "measured": 15,
+          "expected": 15,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        }
+      ]
+    },
+    "sculta:bearing_housing": {
+      "engine": "sculta",
+      "model": "bearing_housing",
+      "glb": "..\\..\\models\\sculta\\bearing_housing.glb",
+      "passed": true,
+      "checks_passed": 18,
+      "checks_total": 18,
+      "failed_checks": [],
+      "object_count": 1,
+      "objects": [
+        {
+          "name": "housing",
+          "vertices": 853,
+          "faces": 1730,
+          "size_mm": [
+            100,
+            60,
+            65
+          ],
+          "center_mm": [
+            0,
+            0,
+            32.5
+          ],
+          "volume_mm3": 118356.523,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        }
+      ],
+      "probe_detail": {
+        "bearing_bore_radius_mm": 21,
+        "bore_axis_clear_along_X": true,
+        "base_hole_through": {
+          "(-38,-18)": true,
+          "(38,-18)": true,
+          "(38,18)": true,
+          "(-38,18)": true
+        },
+        "base_hole_diameters_mm": {
+          "(-38,-18)": 10,
+          "(38,-18)": 10,
+          "(38,18)": 10,
+          "(-38,18)": 10
+        },
+        "base_thickness_mm": 12,
+        "base_bottom_z_mm": 0,
+        "rib_probe_y+": [
+          31,
+          23,
+          30
+        ],
+        "rib_probe_y-": [
+          31,
+          -23,
+          30
+        ],
+        "base_corner_distance_to_surface_mm": [
+          0.7071,
+          0.7071,
+          0.7071,
+          0.7071
+        ]
+      },
+      "geometry_checks": [
+        {
+          "name": "single_part_count",
+          "measured": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "bbox_x",
+          "measured": 100,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_y",
+          "measured": 60,
+          "expected": 60,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_z_total_height",
+          "measured": 65,
+          "expected": 65,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_z_min",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_x",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_y",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bearing_bore_diameter",
+          "measured": 42,
+          "expected": 42,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bearing_bore_through_clear",
+          "measured": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "base_hole_through_count",
+          "measured": 4,
+          "expected": 4,
+          "pass": true
+        },
+        {
+          "name": "base_hole_diameter_(-38,-18)",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_hole_diameter_(38,-18)",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_hole_diameter_(38,18)",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_hole_diameter_(-38,18)",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_thickness",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_bottom_z",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ribs_present_at_x31_z30",
+          "measured": [
+            23,
+            -23
+          ],
+          "expected": [
+            23,
+            -23
+          ],
+          "tolerance": 0.5,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "base_outer_vertical_chamfer_1mm",
+          "measured": [
+            0.7071,
+            0.7071,
+            0.7071,
+            0.7071
+          ],
+          "expected": 0.707,
+          "tolerance": 0.15,
+          "unit": "mm",
+          "pass": true
+        }
+      ]
+    },
+    "sculta:flange": {
+      "engine": "sculta",
+      "model": "flange",
+      "glb": "..\\..\\models\\sculta\\flange.glb",
+      "passed": true,
+      "checks_passed": 17,
+      "checks_total": 17,
+      "failed_checks": [],
+      "object_count": 1,
+      "objects": [
+        {
+          "name": "flange",
+          "vertices": 1280,
+          "faces": 2584,
+          "size_mm": [
+            100,
+            100,
+            12
+          ],
+          "center_mm": [
+            0,
+            0,
+            0
+          ],
+          "volume_mm3": 79782.927,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        }
+      ],
+      "probe_detail": {
+        "outer_radius_samples_mm": {
+          "min": 49.9851,
+          "max": 50,
+          "ideal": 50
+        },
+        "thickness_probe_mm": 12,
+        "center_bore_diameter_mm": 30,
+        "center_bore_through": true,
+        "bolthole_intervals": [
+          {
+            "center_deg": 0,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 60,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 120,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 180,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 240,
+            "width_deg": 15.8943
+          },
+          {
+            "center_deg": 300,
+            "width_deg": 15.8943
+          }
+        ],
+        "bolt_hole_center_angle_errors_deg": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "bolt_hole_diameters_mm": [
+          10,
+          10,
+          10,
+          10,
+          10,
+          10
+        ],
+        "chamfer_probe_top": [
+          {
+            "z_mm": 5.5,
+            "outer_r_mm": 49.4998
+          },
+          {
+            "z_mm": 5,
+            "outer_r_mm": 50
+          },
+          {
+            "z_mm": 4.5,
+            "outer_r_mm": 50
+          }
+        ]
+      },
+      "geometry_checks": [
+        {
+          "name": "single_part_count",
+          "measured": 1,
+          "expected": 1,
+          "pass": true
+        },
+        {
+          "name": "bbox_x",
+          "measured": 100,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_y",
+          "measured": 100,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bbox_z",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_x",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_y",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_z",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "outer_diameter_min_sample",
+          "measured": 99.9702,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "outer_diameter_max_sample",
+          "measured": 100,
+          "expected": 100,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "flange_thickness",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_bore_diameter",
+          "measured": 30,
+          "expected": 30,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "center_bore_through",
+          "measured": true,
+          "expected": true,
+          "pass": true
+        },
+        {
+          "name": "bolt_hole_count",
+          "measured": 6,
+          "expected": 6,
+          "pass": true
+        },
+        {
+          "name": "bolt_hole_angles_max_error_deg",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "deg",
+          "pass": true
+        },
+        {
+          "name": "bolt_hole_diameter_min",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "bolt_hole_diameter_max",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "outer_rim_chamfer_1mm_present",
+          "measured": 49.4998,
+          "expected": 49.5,
+          "tolerance": 0.3,
+          "unit": "mm",
+          "pass": true
+        }
+      ]
+    },
+    "sculta:gearshaft": {
+      "engine": "sculta",
+      "model": "gearshaft",
+      "glb": "..\\..\\models\\sculta\\gearshaft.glb",
+      "passed": true,
+      "checks_passed": 23,
+      "checks_total": 23,
+      "failed_checks": [],
+      "object_count": 3,
+      "objects": [
+        {
+          "name": "gear",
+          "vertices": 912,
+          "faces": 1824,
+          "size_mm": [
+            12,
+            63.7796,
+            64
+          ],
+          "center_mm": [
+            12,
+            0,
+            0
+          ],
+          "volume_mm3": 29520.274,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        },
+        {
+          "name": "ring",
+          "vertices": 256,
+          "faces": 512,
+          "size_mm": [
+            4,
+            30,
+            30
+          ],
+          "center_mm": [
+            58,
+            0,
+            0
+          ],
+          "volume_mm3": 2117.169,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        },
+        {
+          "name": "shaft",
+          "vertices": 832,
+          "faces": 1660,
+          "size_mm": [
+            120,
+            24,
+            24
+          ],
+          "center_mm": [
+            0,
+            0,
+            0
+          ],
+          "volume_mm3": 35204.655,
+          "boundary_edges_welded": 0,
+          "non_manifold_edges_welded": 0,
+          "degenerate_faces": 0,
+          "connected_components": 1,
+          "self_intersections_nonadjacent": 0,
+          "watertight_manifold": true,
+          "materials": [
+            "steel"
+          ]
+        }
+      ],
+      "probe_detail": {
+        "shaft_radii": {
+          "-52.5": {
+            "measured_r": 7.5,
+            "expected_r": 7.5
+          },
+          "-30.0": {
+            "measured_r": 10,
+            "expected_r": 10
+          },
+          "0.0": {
+            "measured_r": 12,
+            "expected_r": 12
+          },
+          "30.0": {
+            "measured_r": 10,
+            "expected_r": 10
+          },
+          "52.5": {
+            "measured_r": 7.5,
+            "expected_r": 7.5
+          }
+        },
+        "gear_profile": {
+          "sample_step_deg": 0.25,
+          "r_min_mm": 27.4948,
+          "r_max_mm": 32.0001,
+          "teeth_detected": 30
+        },
+        "gear_inferred_module_mm": 2.0023,
+        "gear_pitch_diameter_formula_mm": 59.9897,
+        "gear_bore_radius_mm": 10,
+        "ring_inner_radius_mm": 7.5
+      },
+      "geometry_checks": [
+        {
+          "name": "part_count",
+          "measured": 3,
+          "expected": 3,
+          "pass": true
+        },
+        {
+          "name": "part_names",
+          "measured": [
+            "gear",
+            "ring",
+            "shaft"
+          ],
+          "expected": [
+            "gear",
+            "ring",
+            "shaft"
+          ],
+          "pass": true
+        },
+        {
+          "name": "shaft_length_x",
+          "measured": 120,
+          "expected": 120,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_center_x",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_width_x",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_center_x",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_center_y",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_center_z",
+          "measured": 0,
+          "expected": 0,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_width_x",
+          "measured": 4,
+          "expected": 4,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_center_x",
+          "measured": 58,
+          "expected": 58,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_outer_y",
+          "measured": 30,
+          "expected": 30,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_outer_z",
+          "measured": 30,
+          "expected": 30,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=-52.5",
+          "measured": 7.5,
+          "expected": 7.5,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=-30.0",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=0.0",
+          "measured": 12,
+          "expected": 12,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=30.0",
+          "measured": 10,
+          "expected": 10,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "shaft_radius_at_x=52.5",
+          "measured": 7.5,
+          "expected": 7.5,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_teeth",
+          "measured": 30,
+          "expected": 30,
+          "tolerance": 0.001,
+          "unit": "count",
+          "pass": true
+        },
+        {
+          "name": "gear_tip_radius",
+          "measured": 32.0001,
+          "expected": 32,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_root_radius",
+          "measured": 27.4948,
+          "expected": 27.5,
+          "tolerance": 0.15,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_inferred_module",
+          "measured": 2.0023,
+          "expected": 2,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "gear_bore_diameter",
+          "measured": 20,
+          "expected": 20,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        },
+        {
+          "name": "ring_inner_diameter",
+          "measured": 15,
+          "expected": 15,
+          "tolerance": 0.1,
+          "unit": "mm",
+          "pass": true
+        }
+      ]
+    }
+  },
+  "downstream_summary_file": "validation/downstream_summary.json",
+  "notes": [
+    "所有数值来自真实 GLB 的 Blender 重导入与 bmesh 统计；不是理论估计。",
+    "三维尺寸/位置在 Blender 中以米导入后换算为 mm 输出；three.js 解析结果在 validation/downstream_summary.json。",
+    "three.js 仅完成 GLTFLoader.parse 与场景检查，未执行浏览器 WebGL 渲染。"
+  ]
+}

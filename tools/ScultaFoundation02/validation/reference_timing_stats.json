@@ -1,0 +1,111 @@
+{
+  "task": "TASK-SCULTA-02",
+  "kind": "ENGINE_LEVEL_REFERENCE_RUNS_ONLY",
+  "warning": "进程墙钟时间（含 Node/Blender 启动与导出），不是 Agent 思考/生成/修复时间，也不是 Token 基准结果，不可替代 36 次 Agent 实验指标。",
+  "generated_date": "2026-12-18",
+  "runs": 18,
+  "groups": [
+    {
+      "engine": "sculta",
+      "model": "flange",
+      "repeats": 3,
+      "wall_ms": {
+        "values": [
+          634.35,
+          664.45,
+          730.18
+        ],
+        "mean": 676.33,
+        "median": 664.45,
+        "min": 634.35,
+        "max": 730.18,
+        "stdev": 49.01
+      }
+    },
+    {
+      "engine": "sculta",
+      "model": "gearshaft",
+      "repeats": 3,
+      "wall_ms": {
+        "values": [
+          621.77,
+          673.55,
+          618.31
+        ],
+        "mean": 637.88,
+        "median": 621.77,
+        "min": 618.31,
+        "max": 673.55,
+        "stdev": 30.94
+      }
+    },
+    {
+      "engine": "sculta",
+      "model": "bearing_housing",
+      "repeats": 3,
+      "wall_ms": {
+        "values": [
+          524.98,
+          511.9,
+          529.84
+        ],
+        "mean": 522.24,
+        "median": 524.98,
+        "min": 511.9,
+        "max": 529.84,
+        "stdev": 9.28
+      }
+    },
+    {
+      "engine": "blender",
+      "model": "flange",
+      "repeats": 3,
+      "wall_ms": {
+        "values": [
+          4040.71,
+          3875.08,
+          3974.72
+        ],
+        "mean": 3963.5,
+        "median": 3974.72,
+        "min": 3875.08,
+        "max": 4040.71,
+        "stdev": 83.38
+      }
+    },
+    {
+      "engine": "blender",
+      "model": "gearshaft",
+      "repeats": 3,
+      "wall_ms": {
+        "values": [
+          3030.27,
+          3091.57,
+          2992.46
+        ],
+        "mean": 3038.1,
+        "median": 3030.27,
+        "min": 2992.46,
+        "max": 3091.57,
+        "stdev": 50.02
+      }
+    },
+    {
+      "engine": "blender",
+      "model": "bearing_housing",
+      "repeats": 3,
+      "wall_ms": {
+        "values": [
+          3734.88,
+          3997.61,
+          3737.14
+        ],
+        "mean": 3823.21,
+        "median": 3737.14,
+        "min": 3734.88,
+        "max": 3997.61,
+        "stdev": 151.04
+      }
+    }
+  ]
+}

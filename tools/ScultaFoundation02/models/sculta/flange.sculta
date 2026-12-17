@@ -1,0 +1,16 @@
+# TASK-SCULTA-02 Object A: flange (mm, axis Z, centered at origin)
+units("mm")
+od = 100
+thickness = 12
+bore_d = 30
+bolt_d = 10
+pcd = 72
+bolt_n = 6
+_holes = [(pcd / 2 * cos(2 * pi * i / bolt_n), pcd / 2 * sin(2 * pi * i / bolt_n), 0) for i in range(bolt_n)]
+_disk = cyl(od / 2, thickness, segs=128)
+flange = _disk
+  | cut(cyl(bore_d / 2, thickness + 8, segs=96))
+  | cut(cyl(bolt_d / 2, thickness + 8, segs=48), at=_holes)
+  | bevel(outer_rim, 1.0, segs=1)
+  | mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+section(flange, 0.0)

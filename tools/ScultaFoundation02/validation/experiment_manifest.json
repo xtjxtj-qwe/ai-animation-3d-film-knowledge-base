@@ -1,0 +1,1852 @@
+{
+  "task": "TASK-SCULTA-02",
+  "schema_version": "sculta02-manifest-v1",
+  "generated_date": "2026-12-18",
+  "frozen": {
+    "frozen_date": "2026-12-18",
+    "base_branch": "tools/sculta-foundation-01",
+    "base_commit": "6f0cfdf88e8432bd561bb62571f0415e736bce58",
+    "versions": {
+      "sculta_3d_npm": "0.4.7",
+      "blender": "4.5.10 LTS",
+      "three_js": "0.160.0 (r160)",
+      "node": "22.23.2"
+    },
+    "skills": {
+      "sculta": {
+        "path": "tools/ScultaFoundation01/knowledge/SCULTA_AGENT_SKILL_DRAFT.md",
+        "version": "phase1-SCULTA_AGENT_SKILL_DRAFT",
+        "sha256": "303c23f561be453737b184746cd66cc1600f0aa51deeb715277999bf00be135f",
+        "read_only_reference": true
+      },
+      "blender": {
+        "path": "tools/ScultaFoundation02/skills/BLENDER_AGENT_SKILL_DRAFT.md",
+        "version": "sculta02-blender-skill-draft-v1",
+        "sha256": "5c19720d3be478e8ef3f283b89ca04f3f6f7230384f73907f0de947755da032a",
+        "read_only_reference": false
+      }
+    },
+    "model_spec_file": {
+      "path": "tools/ScultaFoundation02/MODEL_SPECIFICATIONS.md",
+      "sha256": "c8138b01eeb717a13c3a1c366a000f21333c28f797e6e813f939755bc1444bb9"
+    },
+    "protocol_file": {
+      "path": "tools/ScultaFoundation02/EXPERIMENT_PROTOCOL.md",
+      "sha256": "610e79eca3dde0321b82d1d78859af0361bdfc2c21b714c1732585ca9cbb6738"
+    }
+  },
+  "naming_rule": "ENGINE-MODE-OBJECT-REPEAT, e.g. SCULTA-COLD-FLANGE-01",
+  "experiment_matrix": {
+    "engines": 2,
+    "modes": 2,
+    "objects": 3,
+    "repeats": 3,
+    "planned_agent_runs": 36
+  },
+  "summary": {
+    "planned_agent_runs": 36,
+    "completed_agent_runs": 0,
+    "failed_agent_runs": 0,
+    "blocked_agent_runs": 36
+  },
+  "agent_runs": [
+    {
+      "run_id": "SCULTA-COLD-FLANGE-01",
+      "order": 1,
+      "engine": "sculta",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "flange",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-COLD-FLANGE-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-COLD-GEARSHAFT-01",
+      "order": 2,
+      "engine": "sculta",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "gearshaft",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-COLD-GEARSHAFT-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-COLD-HOUSING-01",
+      "order": 3,
+      "engine": "sculta",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "bearing_housing",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-COLD-HOUSING-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-COLD-FLANGE-01",
+      "order": 4,
+      "engine": "blender",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "flange",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-COLD-FLANGE-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-COLD-GEARSHAFT-01",
+      "order": 5,
+      "engine": "blender",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "gearshaft",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-COLD-GEARSHAFT-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-COLD-HOUSING-01",
+      "order": 6,
+      "engine": "blender",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "bearing_housing",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-COLD-HOUSING-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-SKILL-FLANGE-01",
+      "order": 7,
+      "engine": "sculta",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "flange",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-SKILL-FLANGE-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-SKILL-GEARSHAFT-01",
+      "order": 8,
+      "engine": "sculta",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "gearshaft",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-SKILL-GEARSHAFT-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-SKILL-HOUSING-01",
+      "order": 9,
+      "engine": "sculta",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "bearing_housing",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-SKILL-HOUSING-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-SKILL-FLANGE-01",
+      "order": 10,
+      "engine": "blender",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "flange",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-SKILL-FLANGE-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-SKILL-GEARSHAFT-01",
+      "order": 11,
+      "engine": "blender",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "gearshaft",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-SKILL-GEARSHAFT-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-SKILL-HOUSING-01",
+      "order": 12,
+      "engine": "blender",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "bearing_housing",
+      "repeat": 1,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-SKILL-HOUSING-01/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-COLD-FLANGE-02",
+      "order": 13,
+      "engine": "blender",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "flange",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-COLD-FLANGE-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-COLD-GEARSHAFT-02",
+      "order": 14,
+      "engine": "blender",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "gearshaft",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-COLD-GEARSHAFT-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-COLD-HOUSING-02",
+      "order": 15,
+      "engine": "blender",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "bearing_housing",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-COLD-HOUSING-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-COLD-FLANGE-02",
+      "order": 16,
+      "engine": "sculta",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "flange",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-COLD-FLANGE-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-COLD-GEARSHAFT-02",
+      "order": 17,
+      "engine": "sculta",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "gearshaft",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-COLD-GEARSHAFT-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-COLD-HOUSING-02",
+      "order": 18,
+      "engine": "sculta",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "bearing_housing",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-COLD-HOUSING-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-SKILL-FLANGE-02",
+      "order": 19,
+      "engine": "blender",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "flange",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-SKILL-FLANGE-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-SKILL-GEARSHAFT-02",
+      "order": 20,
+      "engine": "blender",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "gearshaft",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-SKILL-GEARSHAFT-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-SKILL-HOUSING-02",
+      "order": 21,
+      "engine": "blender",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "bearing_housing",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-SKILL-HOUSING-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-SKILL-FLANGE-02",
+      "order": 22,
+      "engine": "sculta",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "flange",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-SKILL-FLANGE-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-SKILL-GEARSHAFT-02",
+      "order": 23,
+      "engine": "sculta",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "gearshaft",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-SKILL-GEARSHAFT-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-SKILL-HOUSING-02",
+      "order": 24,
+      "engine": "sculta",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "bearing_housing",
+      "repeat": 2,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-SKILL-HOUSING-02/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-COLD-FLANGE-03",
+      "order": 25,
+      "engine": "sculta",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "flange",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-COLD-FLANGE-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-COLD-GEARSHAFT-03",
+      "order": 26,
+      "engine": "sculta",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "gearshaft",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-COLD-GEARSHAFT-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-COLD-HOUSING-03",
+      "order": 27,
+      "engine": "sculta",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "bearing_housing",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-COLD-HOUSING-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-COLD-FLANGE-03",
+      "order": 28,
+      "engine": "blender",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "flange",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-COLD-FLANGE-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-COLD-GEARSHAFT-03",
+      "order": 29,
+      "engine": "blender",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "gearshaft",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-COLD-GEARSHAFT-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-COLD-HOUSING-03",
+      "order": 30,
+      "engine": "blender",
+      "mode": "A-Cold",
+      "mode_code": "COLD",
+      "object": "bearing_housing",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-COLD-HOUSING-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-SKILL-FLANGE-03",
+      "order": 31,
+      "engine": "sculta",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "flange",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-SKILL-FLANGE-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-SKILL-GEARSHAFT-03",
+      "order": 32,
+      "engine": "sculta",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "gearshaft",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-SKILL-GEARSHAFT-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "SCULTA-SKILL-HOUSING-03",
+      "order": 33,
+      "engine": "sculta",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "bearing_housing",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/SCULTA-SKILL-HOUSING-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-SKILL-FLANGE-03",
+      "order": 34,
+      "engine": "blender",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "flange",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-SKILL-FLANGE-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-SKILL-GEARSHAFT-03",
+      "order": 35,
+      "engine": "blender",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "gearshaft",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-SKILL-GEARSHAFT-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    },
+    {
+      "run_id": "BLENDER-SKILL-HOUSING-03",
+      "order": 36,
+      "engine": "blender",
+      "mode": "B-Skill",
+      "mode_code": "SKILL",
+      "object": "bearing_housing",
+      "repeat": 3,
+      "status": "BLOCKED",
+      "blocker_code": "AGENT_SESSION_AND_TOKEN_USAGE_UNAVAILABLE",
+      "blocker_reason": "本执行环境为单一 MainAgent 会话，无法为每次运行创建相互隔离的独立 Agent 会话并获取模型提供商/Agent 平台真实 usage Token 数据；按任务要求不得估算或编造 Token，也不得用预写脚本冒充 Agent 冷启动/预装 Skill 结果。因此 36 次 Agent 实验全部标记为 BLOCKED，仅完成可复现的引擎级参考模型与验证。",
+      "expected_artifacts_dir": "evidence/agent_runs/BLENDER-SKILL-HOUSING-03/",
+      "tokens": {
+        "input_tokens": "UNAVAILABLE",
+        "output_tokens": "UNAVAILABLE",
+        "total_tokens": "UNAVAILABLE",
+        "cache_tokens": "UNAVAILABLE",
+        "tool_call_tokens": "UNAVAILABLE"
+      },
+      "timing": {
+        "first_script_ms": "UNAVAILABLE",
+        "first_run_ms": "UNAVAILABLE",
+        "geometry_check_ms": "UNAVAILABLE",
+        "repair_ms": "UNAVAILABLE",
+        "export_ms": "UNAVAILABLE",
+        "blender_import_ms": "UNAVAILABLE",
+        "threejs_parse_ms": "UNAVAILABLE",
+        "full_task_ms": "UNAVAILABLE"
+      },
+      "repair": {
+        "rounds": null,
+        "first_model_ok": null,
+        "first_geometry_check_pass": null,
+        "final_pass": null
+      },
+      "model_quality": null
+    }
+  ],
+  "reference_engine_runs": [
+    {
+      "run_id": "REF-SCULTA-FLANGE-01",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "sculta",
+      "model": "flange",
+      "repeat": 1,
+      "exit_code": 0,
+      "wall_ms": 634.35,
+      "outputs": [
+        {
+          "file": "flange.glb",
+          "bytes": 78220,
+          "sha256": "464b8bb6f4eb653163e61cd2dbc7a674a81e79cc9cde6ef20746b58f0e1d6432"
+        },
+        {
+          "file": "flange.step",
+          "bytes": 1468267,
+          "sha256": "2a1eb271def0b81161ebe5ee6098c1fee37d5c96629a21390816ef16990aa111"
+        },
+        {
+          "file": "flange.stl",
+          "bytes": 129284,
+          "sha256": "c2a0955bc400f1a78b0cd337bf96170bb3f41a9eb7986ac94e82f0df018ed102"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-SCULTA-FLANGE-02",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "sculta",
+      "model": "flange",
+      "repeat": 2,
+      "exit_code": 0,
+      "wall_ms": 664.45,
+      "outputs": [
+        {
+          "file": "flange.glb",
+          "bytes": 78220,
+          "sha256": "464b8bb6f4eb653163e61cd2dbc7a674a81e79cc9cde6ef20746b58f0e1d6432"
+        },
+        {
+          "file": "flange.step",
+          "bytes": 1468267,
+          "sha256": "2a1eb271def0b81161ebe5ee6098c1fee37d5c96629a21390816ef16990aa111"
+        },
+        {
+          "file": "flange.stl",
+          "bytes": 129284,
+          "sha256": "c2a0955bc400f1a78b0cd337bf96170bb3f41a9eb7986ac94e82f0df018ed102"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-SCULTA-FLANGE-03",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "sculta",
+      "model": "flange",
+      "repeat": 3,
+      "exit_code": 0,
+      "wall_ms": 730.18,
+      "outputs": [
+        {
+          "file": "flange.glb",
+          "bytes": 78220,
+          "sha256": "464b8bb6f4eb653163e61cd2dbc7a674a81e79cc9cde6ef20746b58f0e1d6432"
+        },
+        {
+          "file": "flange.step",
+          "bytes": 1468267,
+          "sha256": "2a1eb271def0b81161ebe5ee6098c1fee37d5c96629a21390816ef16990aa111"
+        },
+        {
+          "file": "flange.stl",
+          "bytes": 129284,
+          "sha256": "c2a0955bc400f1a78b0cd337bf96170bb3f41a9eb7986ac94e82f0df018ed102"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-SCULTA-GEARSHAFT-01",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "sculta",
+      "model": "gearshaft",
+      "repeat": 1,
+      "exit_code": 0,
+      "wall_ms": 621.77,
+      "outputs": [
+        {
+          "file": "gearshaft.glb",
+          "bytes": 128632,
+          "sha256": "7abeaf28d9201c63b6fabe5883300597c715b0814e6fc44a6644f12826e77051"
+        },
+        {
+          "file": "gearshaft.step",
+          "bytes": 482150,
+          "sha256": "948292364f6f2329f388cf9c19f11f19a8d2830afae23ef297efc982dddab438"
+        },
+        {
+          "file": "gearshaft.stl",
+          "bytes": 199884,
+          "sha256": "2a92a5b955e01ac76f19bcbec530c89fe7a0ef98d3f14435c943d940a2b474d7"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-SCULTA-GEARSHAFT-02",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "sculta",
+      "model": "gearshaft",
+      "repeat": 2,
+      "exit_code": 0,
+      "wall_ms": 673.55,
+      "outputs": [
+        {
+          "file": "gearshaft.glb",
+          "bytes": 128632,
+          "sha256": "7abeaf28d9201c63b6fabe5883300597c715b0814e6fc44a6644f12826e77051"
+        },
+        {
+          "file": "gearshaft.step",
+          "bytes": 482150,
+          "sha256": "948292364f6f2329f388cf9c19f11f19a8d2830afae23ef297efc982dddab438"
+        },
+        {
+          "file": "gearshaft.stl",
+          "bytes": 199884,
+          "sha256": "2a92a5b955e01ac76f19bcbec530c89fe7a0ef98d3f14435c943d940a2b474d7"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-SCULTA-GEARSHAFT-03",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "sculta",
+      "model": "gearshaft",
+      "repeat": 3,
+      "exit_code": 0,
+      "wall_ms": 618.31,
+      "outputs": [
+        {
+          "file": "gearshaft.glb",
+          "bytes": 128632,
+          "sha256": "7abeaf28d9201c63b6fabe5883300597c715b0814e6fc44a6644f12826e77051"
+        },
+        {
+          "file": "gearshaft.step",
+          "bytes": 482150,
+          "sha256": "948292364f6f2329f388cf9c19f11f19a8d2830afae23ef297efc982dddab438"
+        },
+        {
+          "file": "gearshaft.stl",
+          "bytes": 199884,
+          "sha256": "2a92a5b955e01ac76f19bcbec530c89fe7a0ef98d3f14435c943d940a2b474d7"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-SCULTA-BEARING_HOUSING-01",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "sculta",
+      "model": "bearing_housing",
+      "repeat": 1,
+      "exit_code": 0,
+      "wall_ms": 524.98,
+      "outputs": [
+        {
+          "file": "bearing_housing.glb",
+          "bytes": 51664,
+          "sha256": "8407bbf40855a8839289803014b4d2c6966cf737a198ac393dc30134fb8ded91"
+        },
+        {
+          "file": "bearing_housing.step",
+          "bytes": 39259,
+          "sha256": "ffdae7510af0d8a2276f8e7fd90147e0f21c082ce4b09c57cd815f2e3e5159e4"
+        },
+        {
+          "file": "bearing_housing.stl",
+          "bytes": 86584,
+          "sha256": "c7c8037c2dcaa0e93bac984cf0795d6f7e628ac1a6a4b978102126bdde12bfe0"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-SCULTA-BEARING_HOUSING-02",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "sculta",
+      "model": "bearing_housing",
+      "repeat": 2,
+      "exit_code": 0,
+      "wall_ms": 511.9,
+      "outputs": [
+        {
+          "file": "bearing_housing.glb",
+          "bytes": 51664,
+          "sha256": "8407bbf40855a8839289803014b4d2c6966cf737a198ac393dc30134fb8ded91"
+        },
+        {
+          "file": "bearing_housing.step",
+          "bytes": 39259,
+          "sha256": "ffdae7510af0d8a2276f8e7fd90147e0f21c082ce4b09c57cd815f2e3e5159e4"
+        },
+        {
+          "file": "bearing_housing.stl",
+          "bytes": 86584,
+          "sha256": "c7c8037c2dcaa0e93bac984cf0795d6f7e628ac1a6a4b978102126bdde12bfe0"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-SCULTA-BEARING_HOUSING-03",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "sculta",
+      "model": "bearing_housing",
+      "repeat": 3,
+      "exit_code": 0,
+      "wall_ms": 529.84,
+      "outputs": [
+        {
+          "file": "bearing_housing.glb",
+          "bytes": 51664,
+          "sha256": "8407bbf40855a8839289803014b4d2c6966cf737a198ac393dc30134fb8ded91"
+        },
+        {
+          "file": "bearing_housing.step",
+          "bytes": 39259,
+          "sha256": "ffdae7510af0d8a2276f8e7fd90147e0f21c082ce4b09c57cd815f2e3e5159e4"
+        },
+        {
+          "file": "bearing_housing.stl",
+          "bytes": 86584,
+          "sha256": "c7c8037c2dcaa0e93bac984cf0795d6f7e628ac1a6a4b978102126bdde12bfe0"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-BLENDER-FLANGE-01",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "blender",
+      "model": "flange",
+      "repeat": 1,
+      "exit_code": 0,
+      "wall_ms": 4040.71,
+      "outputs": [
+        {
+          "file": "flange.glb",
+          "bytes": 192552,
+          "sha256": "091156829e9cdc369c7c1c3c8eb62b8f1910aa39bb94f4a60919a7999928c6f6"
+        },
+        {
+          "file": "flange.stl",
+          "bytes": 155784,
+          "sha256": "4ce5d6fd137b2e4481f87f39068377751d84d3081ea688e7d1a5c2c6dcb475c5"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-BLENDER-FLANGE-02",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "blender",
+      "model": "flange",
+      "repeat": 2,
+      "exit_code": 0,
+      "wall_ms": 3875.08,
+      "outputs": [
+        {
+          "file": "flange.glb",
+          "bytes": 192552,
+          "sha256": "744cf590e9c949aebac3ac988298d3187fe465e59fb3624be275a0f2c8765599"
+        },
+        {
+          "file": "flange.stl",
+          "bytes": 155784,
+          "sha256": "4ce5d6fd137b2e4481f87f39068377751d84d3081ea688e7d1a5c2c6dcb475c5"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-BLENDER-FLANGE-03",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "blender",
+      "model": "flange",
+      "repeat": 3,
+      "exit_code": 0,
+      "wall_ms": 3974.72,
+      "outputs": [
+        {
+          "file": "flange.glb",
+          "bytes": 192552,
+          "sha256": "2ce93a8c7b92a576462ac8cc4bfad3066ce216c08a583d8a1b2ad093919b5fda"
+        },
+        {
+          "file": "flange.stl",
+          "bytes": 155784,
+          "sha256": "4ce5d6fd137b2e4481f87f39068377751d84d3081ea688e7d1a5c2c6dcb475c5"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-BLENDER-GEARSHAFT-01",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "blender",
+      "model": "gearshaft",
+      "repeat": 1,
+      "exit_code": 0,
+      "wall_ms": 3030.27,
+      "outputs": [
+        {
+          "file": "gearshaft.glb",
+          "bytes": 225252,
+          "sha256": "ac248d545cf12d5a9682958e64a692cb3425c8dede3878269f7e4b0302ff50c3"
+        },
+        {
+          "file": "gearshaft.stl",
+          "bytes": 257684,
+          "sha256": "7d5a1d0e2e8eda28991e0a0f039ea58f90ef5680c1294e96540cde39d938bc52"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-BLENDER-GEARSHAFT-02",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "blender",
+      "model": "gearshaft",
+      "repeat": 2,
+      "exit_code": 0,
+      "wall_ms": 3091.57,
+      "outputs": [
+        {
+          "file": "gearshaft.glb",
+          "bytes": 225252,
+          "sha256": "ac248d545cf12d5a9682958e64a692cb3425c8dede3878269f7e4b0302ff50c3"
+        },
+        {
+          "file": "gearshaft.stl",
+          "bytes": 257684,
+          "sha256": "7d5a1d0e2e8eda28991e0a0f039ea58f90ef5680c1294e96540cde39d938bc52"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-BLENDER-GEARSHAFT-03",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "blender",
+      "model": "gearshaft",
+      "repeat": 3,
+      "exit_code": 0,
+      "wall_ms": 2992.46,
+      "outputs": [
+        {
+          "file": "gearshaft.glb",
+          "bytes": 225252,
+          "sha256": "ac248d545cf12d5a9682958e64a692cb3425c8dede3878269f7e4b0302ff50c3"
+        },
+        {
+          "file": "gearshaft.stl",
+          "bytes": 257684,
+          "sha256": "7d5a1d0e2e8eda28991e0a0f039ea58f90ef5680c1294e96540cde39d938bc52"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-BLENDER-BEARING_HOUSING-01",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "blender",
+      "model": "bearing_housing",
+      "repeat": 1,
+      "exit_code": 0,
+      "wall_ms": 3734.88,
+      "outputs": [
+        {
+          "file": "bearing_housing.glb",
+          "bytes": 88816,
+          "sha256": "86d9168a3aa733a6684b30b2e60edb3305985ffa5396deb924190e3abb3ba35c"
+        },
+        {
+          "file": "bearing_housing.stl",
+          "bytes": 83284,
+          "sha256": "81fc0b67d6a57f56a24f8c19b13c5f7433e71081a7b9b614eccc98578fd0b013"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-BLENDER-BEARING_HOUSING-02",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "blender",
+      "model": "bearing_housing",
+      "repeat": 2,
+      "exit_code": 0,
+      "wall_ms": 3997.61,
+      "outputs": [
+        {
+          "file": "bearing_housing.glb",
+          "bytes": 88816,
+          "sha256": "86d9168a3aa733a6684b30b2e60edb3305985ffa5396deb924190e3abb3ba35c"
+        },
+        {
+          "file": "bearing_housing.stl",
+          "bytes": 83284,
+          "sha256": "81fc0b67d6a57f56a24f8c19b13c5f7433e71081a7b9b614eccc98578fd0b013"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    },
+    {
+      "run_id": "REF-BLENDER-BEARING_HOUSING-03",
+      "kind": "REFERENCE_ENGINE_ONLY",
+      "engine": "blender",
+      "model": "bearing_housing",
+      "repeat": 3,
+      "exit_code": 0,
+      "wall_ms": 3737.14,
+      "outputs": [
+        {
+          "file": "bearing_housing.glb",
+          "bytes": 88816,
+          "sha256": "86d9168a3aa733a6684b30b2e60edb3305985ffa5396deb924190e3abb3ba35c"
+        },
+        {
+          "file": "bearing_housing.stl",
+          "bytes": 83284,
+          "sha256": "81fc0b67d6a57f56a24f8c19b13c5f7433e71081a7b9b614eccc98578fd0b013"
+        }
+      ],
+      "counted_in_36_agent_runs": false,
+      "note": "Engine-only scripted reference run; mode A/B not applicable; not an Agent Token benchmark."
+    }
+  ],
+  "reference_engine_summary": {
+    "total": 18,
+    "sculta": 9,
+    "blender": 9
+  }
+}

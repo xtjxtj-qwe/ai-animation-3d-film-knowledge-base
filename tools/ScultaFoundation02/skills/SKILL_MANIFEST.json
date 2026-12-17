@@ -1,0 +1,41 @@
+{
+  "task": "TASK-SCULTA-02",
+  "schema_version": "sculta02-skill-manifest-v1",
+  "frozen_date": "2026-12-18",
+  "status": "FROZEN_FOR_EXPERIMENT_NOT_INSTALLED",
+  "installation": {
+    "installed_to_production_agent": false,
+    "modified_agent_mcp_or_default_config": false,
+    "scope": "仅作为 tools/ScultaFoundation02 研究目录内 Skill Prepared 对照材料；未安装到任何生产 Agent。"
+  },
+  "skills": {
+    "sculta": {
+      "role": "B-Skill Prepared（Sculta）",
+      "path": "tools/ScultaFoundation01/knowledge/SCULTA_AGENT_SKILL_DRAFT.md",
+      "version": "phase1-SCULTA_AGENT_SKILL_DRAFT",
+      "sha256": "303c23f561be453737b184746cd66cc1600f0aa51deeb715277999bf00be135f",
+      "bytes": 14374,
+      "read_only_reference": true,
+      "origin": "TASK-SCULTA-01 研究成果，本阶段只读引用，未修改。"
+    },
+    "blender": {
+      "role": "B-Skill Prepared（Blender Python）",
+      "path": "tools/ScultaFoundation02/skills/BLENDER_AGENT_SKILL_DRAFT.md",
+      "version": "sculta02-blender-skill-draft-v1",
+      "sha256": "5c19720d3be478e8ef3f283b89ca04f3f6f7230384f73907f0de947755da032a",
+      "bytes": 11905,
+      "read_only_reference": false,
+      "origin": "TASK-SCULTA-02 新建通用 Blender Python 工作流草稿；不含三个测试对象的专用完整建模脚本。"
+    }
+  },
+  "reusable_knowledge": {
+    "engine_comparison_and_task_selection": "tools/ScultaFoundation02/ENGINE_COMPARISON.md",
+    "prompt_templates": {
+      "sculta": "tools/ScultaFoundation02/ENGINE_COMPARISON.md §7.1",
+      "blender": "tools/ScultaFoundation02/ENGINE_COMPARISON.md §7.2"
+    },
+    "model_specifications": "tools/ScultaFoundation02/MODEL_SPECIFICATIONS.md",
+    "protocol": "tools/ScultaFoundation02/EXPERIMENT_PROTOCOL.md"
+  },
+  "verification_rule": "冻结后任何 Skill 文件内容变化都必须重新计算 SHA256、更新此清单、重跑 build_validation_data.mjs 并重新冻结（旧批次结果不可与新版本混合统计）。"
+}

@@ -1,0 +1,121 @@
+{
+  "task": "TASK-SCULTA-02",
+  "schema_version": "sculta02-validation-report-v1",
+  "generated_at": "2026-12-17T17:06:56.260Z",
+  "status": "PASS",
+  "summary": {
+    "checks_total": 18,
+    "checks_passed": 18,
+    "checks_failed": 0
+  },
+  "git": {
+    "branch": "tools/sculta-foundation-02",
+    "head_at_run": "6f0cfdf88e8432bd561bb62571f0415e736bce58",
+    "base_commit": "6f0cfdf88e8432bd561bb62571f0415e736bce58",
+    "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f"
+  },
+  "environment_summary": {
+    "sculta": "0.4.7 (WASM CLI, read-only reuse of tools/ScultaFoundation01/.sculta-env)",
+    "blender": "4.5.10 LTS",
+    "three_js": "0.160.0 (r160)",
+    "node": "v22.23.2",
+    "webgl_render_tested": false
+  },
+  "checks": [
+    {
+      "id": "DOCS_REQUIRED_EXIST_NONEMPTY",
+      "ok": true,
+      "detail": "14 docs present"
+    },
+    {
+      "id": "DIRS_REQUIRED_EXIST",
+      "ok": true,
+      "detail": "13 dirs present"
+    },
+    {
+      "id": "DOCS_REQUIRED_HEADINGS",
+      "ok": true,
+      "detail": "all expected headings/keywords present"
+    },
+    {
+      "id": "SCRIPTS_REQUIRED_EXIST",
+      "ok": true,
+      "detail": "7 scripts present"
+    },
+    {
+      "id": "JSON_ALL_PARSE",
+      "ok": true,
+      "detail": "11 JSON files parsed"
+    },
+    {
+      "id": "MANIFEST_36_BLOCKED_AND_MATRIX",
+      "ok": true,
+      "detail": "36 unique runs (2 engines x 2 modes x 3 objects x 3 repeats), all BLOCKED; 18 reference runs not counted"
+    },
+    {
+      "id": "FROZEN_HASHES_MATCH_ACTUAL",
+      "ok": true,
+      "detail": "all frozen SHA256 values match actual files"
+    },
+    {
+      "id": "TOKEN_BOUNDARY_NO_FABRICATION",
+      "ok": true,
+      "detail": "36 BLOCKED runs, all token fields UNAVAILABLE, all savings UNAVAILABLE; no numeric fabrication"
+    },
+    {
+      "id": "QUALITY_SUMMARY_CONSISTENT",
+      "ok": true,
+      "detail": "6/6 models passed, 116/116 checks, Blender 6/6, three parse 6/6, reference_only=true, webgl=false"
+    },
+    {
+      "id": "DOWNSTREAM_ALL_OK_AND_FLAGS",
+      "ok": true,
+      "detail": "three 6/6 parsed (webgl false); blender 6/6 ok"
+    },
+    {
+      "id": "REFERENCE_RUNS_18_OUTPUTS_VERIFIED",
+      "ok": true,
+      "detail": "18 runs exit 0; 45 output files exist with matching bytes+SHA256"
+    },
+    {
+      "id": "MODELS_6_OBJECTS_PRESENT_NONEMPTY",
+      "ok": true,
+      "detail": "6 model sets (sculta .sculta/.glb/.step/.stl; blender .py/.glb/.stl) present and non-empty"
+    },
+    {
+      "id": "GAP_NEW_023_TO_035_PRESENT",
+      "ok": true,
+      "detail": "SCULTA-GAP-023..035 sections present with all six required fields"
+    },
+    {
+      "id": "PHASE1_GAP_UNCHANGED_BY_GIT_DIFF",
+      "ok": true,
+      "detail": "phase1 changed commits=0 working=0"
+    },
+    {
+      "id": "GIT_BRANCH_AND_BASE",
+      "ok": true,
+      "detail": "branch=tools/sculta-foundation-02; base 6f0cfdf is ancestor of HEAD=true"
+    },
+    {
+      "id": "GIT_MAIN_UNCHANGED",
+      "ok": true,
+      "detail": "main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f expected=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f"
+    },
+    {
+      "id": "GIT_NO_TRACKED_CHANGES_OUTSIDE_PHASE2",
+      "ok": true,
+      "detail": "no tracked changes outside tools/ScultaFoundation02 (untracked pre-existing user files ignored)"
+    },
+    {
+      "id": "PHASE1_READ_ONLY_FILES_NOT_MODIFIED",
+      "ok": true,
+      "detail": "phase1 skill exists; no fabricated agent run directory"
+    }
+  ],
+  "notes": [
+    "文档/路径/保护/冻结哈希/JSON 一致性自动校验；不替代独立审核。",
+    "36 次 Agent 实验全部 BLOCKED；Token 指标全部 UNAVAILABLE；本脚本显式断言无编造 Token 数值。",
+    "head_at_run 为运行本次校验时的 HEAD；若随后存在仅更新本报告/日志的文档收尾提交，最终分支 HEAD 以 git rev-parse HEAD 与远端核验为准，内容冻结提交在最终交付报告单独列出，避免自引用。"
+  ]
+}
