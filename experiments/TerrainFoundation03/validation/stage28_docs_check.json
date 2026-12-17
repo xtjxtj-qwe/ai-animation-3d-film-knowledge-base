@@ -1,0 +1,132 @@
+{
+  "schema": "terrain-stage28-docs-check-v1",
+  "stage": 28,
+  "branch": "learning/terrain-foundation-03",
+  "base_sha": "4de651edad276a6929c2a1520d9ae227efaaef53",
+  "checked_head": "4de651edad276a6929c2a1520d9ae227efaaef53",
+  "status": "研究/课程设计完成（第一阶段），未编写核心代码，未正式归档，等待独立审核",
+  "truthfulness": "R0_RESEARCH",
+  "checked_at": "2026-12-17T06:03:52.720Z",
+  "check_type": "DOCUMENT_AND_SCOPE_CONSISTENCY_ONLY_NOT_TECHNICAL_SIMULATION_TEST",
+  "note": "本检查仅验证文档/字段/索引/GAP/范围/保护一致性，不等同于核心代码、Blender/Three.js 技术测试或物理验证。",
+  "totals": {
+    "checks": 16,
+    "passed": 16,
+    "failed": 0
+  },
+  "ok": true,
+  "checks": [
+    {
+      "id": "C-01",
+      "desc": "Stage 28 必需研究/课程/索引/GAP/检查文件齐全",
+      "pass": true,
+      "status": "PASS",
+      "detail": "required=12 missing=none"
+    },
+    {
+      "id": "C-02",
+      "desc": "阶段状态为研究/课程设计完成（未写核心代码、未正式归档、等待独立审核），分支/基线/R0_RESEARCH 明确",
+      "pass": true,
+      "status": "PASS",
+      "detail": "status=true branch=true base=true r0=true"
+    },
+    {
+      "id": "C-03",
+      "desc": "研究总报告覆盖六大知识模块 A～F 及要求的关键概念/算法/三维表现要素",
+      "pass": true,
+      "status": "PASS",
+      "detail": "terms=39 missing=none"
+    },
+    {
+      "id": "C-04",
+      "desc": "工具调研覆盖 8 个必查方向 + 6 个补充项目，并包含官方/GitHub、许可证、维护、算法、DEM、动态、导出、Blender/Three/Remotion 集成、价值与建议字段",
+      "pass": true,
+      "status": "PASS",
+      "detail": "tools=14 missingTools=none missingFields=none"
+    },
+    {
+      "id": "C-05",
+      "desc": "工具许可证/官方链接/GitHub 链接与 2026-12-17 核验记录存在",
+      "pass": true,
+      "status": "PASS",
+      "detail": "missing=none"
+    },
+    {
+      "id": "C-06",
+      "desc": "算法研究覆盖 7 种必需算法 + 2 个补充，逐项含物理原理/数学模型/输入/输出/适用范围/成本/缺陷/动画能力/组合，并区分物理/经验/艺术近似",
+      "pass": true,
+      "status": "PASS",
+      "detail": "missingAlgo=none fieldCounts={\"物理原理\":9,\"数学模型\":9,\"输入参数\":9,\"输出结果\":9,\"适用范围\":10,\"计算成本\":9,\"主要缺陷\":9,\"动画表现能力\":9,\"与其他算法组合\":9} missingClass=none"
+    },
+    {
+      "id": "C-07",
+      "desc": "课程体系包含 ERO-01～07 七门课程，每门具备 10 项必需要素，覆盖五层能力与 Stage 28-R 子阶段/后续 Stage 29～35 映射",
+      "pass": true,
+      "status": "PASS",
+      "detail": "courses={\"ERO-01\":\"ok\",\"ERO-02\":\"ok\",\"ERO-03\":\"ok\",\"ERO-04\":\"ok\",\"ERO-05\":\"ok\",\"ERO-06\":\"ok\",\"ERO-07\":\"ok\"} layers=true"
+    },
+    {
+      "id": "C-08",
+      "desc": "新增 GAP-191～200 在 STAGE28_GAP.md（根/镜像一致）与根 GAPS.md 均记录且全部 OPEN",
+      "pass": true,
+      "status": "PASS",
+      "detail": "gaps=10 bad=none mirrorEqual=true"
+    },
+    {
+      "id": "C-09",
+      "desc": "历史 GAP-163/177/181 与 Stage 26/27 GAP-182～190 保持 OPEN，未因 Stage 28 关闭",
+      "pass": true,
+      "status": "PASS",
+      "detail": "checked=12 bad=none"
+    },
+    {
+      "id": "C-10",
+      "desc": "根 README/INDEX §48/CHANGELOG/ROADMAP/GAPS 与地形总索引均建立 Stage 28 关联并保留 Stage 26/27/机械/桥梁关系",
+      "pass": true,
+      "status": "PASS",
+      "detail": "checked=6 missing=none"
+    },
+    {
+      "id": "C-11",
+      "desc": "阶段文档明确禁止写引擎/Demo、禁止混入植被/道路/隧道工程、不修改 main/前置归档、不启动后续阶段，且保留真实性与质量守恒边界",
+      "pass": true,
+      "status": "PASS",
+      "detail": "missing=none"
+    },
+    {
+      "id": "C-12",
+      "desc": "Stage 28 仅文档/索引/检查证据，无核心代码/模型/资产目录（不写引擎、不做 Demo）",
+      "pass": true,
+      "status": "PASS",
+      "detail": "topDirs=GAPS,evidence,logs,tests,validation forbidden=none unexpected=none"
+    },
+    {
+      "id": "C-13",
+      "desc": "分支为 learning/terrain-foundation-03，main/origin-main 未修改，Stage 23～27 归档目录相对基线零修改",
+      "pass": true,
+      "status": "PASS",
+      "detail": "branch=learning/terrain-foundation-03 main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f originMain=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f baseAncestor=true dirtyPrior=empty"
+    },
+    {
+      "id": "C-14",
+      "desc": "真实性边界明确：Stage 28 仅 R0_RESEARCH，不把研究/文档检查冒充技术验证；既有 Stage 26/27 仍 GEOMETRY_VALIDATED",
+      "pass": true,
+      "status": "PASS",
+      "detail": "truthDoc=true noFalseClaim=true"
+    },
+    {
+      "id": "C-15",
+      "desc": "证据索引记录文档、外部链接核验日期、检查脚本/JSON/日志与“不冒充技术测试”边界",
+      "pass": true,
+      "status": "PASS",
+      "detail": "evidenceOk=true"
+    },
+    {
+      "id": "C-16",
+      "desc": "记录工作目录使用 TerrainFoundation03 的原因（任务书表格 TerrainFoundation01 为 Stage 26 归档目录，避免覆盖保护），Stage 26/27 只读",
+      "pass": true,
+      "status": "PASS",
+      "detail": "dirNote=true"
+    }
+  ]
+}

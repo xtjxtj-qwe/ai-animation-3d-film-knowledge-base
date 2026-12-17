@@ -2780,3 +2780,25 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 - **GAP-182～190 全部保持 OPEN**（说明更新见 `GAPS/STAGE27_GAPS.md` 与根 `00_Overview/GAPS.md`）；历史 GAP-163/177/181 等保持原状态 OPEN，未关闭、未重编号。
 - **状态**：**独立审核通过，正式归档完成**（归档日期 2026-12-17；归档前状态：开发完成，等待独立审核；归档前审核基线 HEAD `c92749bbccf69908a203692b51ff462eae37dca1`）；实现提交 `089e093955785af521471d6a1cc8318fd28507c6`，DEM-XY-01 修正提交 `5d88328115614d081682db2452724bd7885617aa`，内容冻结提交 `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（技术内容与资产自此冻结），前序文档收尾提交 `056d4e0a064ed7376b63076582626f077a095c90`（仅文档）；归档提交 SHA 与最终分支 HEAD 由交付报告记录（不在提交自身文件中自引用）；未修改 `main`、未修改/覆盖 Stage 23～26 归档成果、未新建仓库、未启动 Stage 28；3 个用户原有未跟踪 `.miora` 文件未提交；真实性等级保持 `GEOMETRY_VALIDATED`。
 - **正式归档审计**：仅同步归档状态、文档、索引与审计证据，不重新开发、不修改技术源码/模型/参数/资产/测试证据；新增 `reports/STAGE27_ARCHIVE_REPORT.md` 与 `validation/archive_consistency_report.json`（由 `tests/check_stage27_archive.mjs` 生成，归档后独立一致性检查；归档前 `validation/document_check_report.json` 11/11 保留为历史快照，不冒充归档后检查或技术测试）。
+
+## 48. 第二十八阶段 · 地貌侵蚀与沉积（Stage 28 / TERR-04～06 后续自然过程，研究/课程设计第一阶段）
+
+> 分支 `learning/terrain-foundation-03`；基线 `4de651edad276a6929c2a1520d9ae227efaaef53`（Stage 27 正式归档 HEAD）；实验目录 `experiments/TerrainFoundation03/`（任务书表格曾写 TerrainFoundation01，为避免覆盖 Stage 26 归档成果改新建 TerrainFoundation03）。阶段状态：**研究/课程设计完成（第一阶段），未写核心代码，未正式归档，等待独立审核**。真实性等级 **R0_RESEARCH**（仅文献/工具/算法/课程设计文档与文档一致性检查；无新增模拟代码/技术资产/物理验证；既有 Stage 26/27 仍 GEOMETRY_VALIDATED，不提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
+
+### 48.1 研究范围与交付
+
+- 六大知识模块：A 地貌侵蚀基本原理（风化 vs 侵蚀、物理/化学风化、侵蚀—搬运—沉积、坡度/岩性/土壤、高度场表达、物质守恒）；B 水力侵蚀与河流地貌（降雨径流、汇流、沟谷、下切/侧蚀、河道弯曲、泥沙搬运、冲积扇/河漫滩/三角洲、Hydraulic Erosion 局限）；C 重力侵蚀与坡面运动（崩塌/滑坡/滑塌/倾倒/泥石流、堆积体、坡脚侵蚀与失稳；禁止贴图冒充）；D 风力侵蚀与沉积（风蚀、颗粒起动/搬运、风沙沉积、沙丘形成/迁移、长期演化）；E 冰川与海岸侵蚀（冰流/刨蚀/磨蚀/冰碛；海浪侵蚀、岸线变化、海岸沉积）；F 侵蚀沉积三维表现（高度场动态更新、网格变形、泥沙颗粒、水流路径/流速、侵蚀沟、堆积体、剖面、相机）。
+- 交付入口：`experiments/TerrainFoundation03/README.md`、`CONVENTIONS.md`、`TERRAIN_TOTAL_INDEX.md`。
+- 核心研究：`STAGE28_RESEARCH.md`（全面资料研究）、`STAGE28_TOOLS.md`（成熟工具及 GitHub 项目对比）、`STAGE28_ALGORITHMS.md`（算法研究）、`STAGE28_CURRICULUM.md`（五层 7 门课程 ERO-01～07 × 10 项要素与子阶段）、`GAPS/STAGE28_GAP.md`（GAP-191～200）、`STAGE28_ROADMAP.md`（建议 Stage 29～35 后续路线）。
+- 证据：`evidence/EVIDENCE_INDEX.md`、`tests/check_stage28_docs.mjs`、`validation/stage28_docs_check.json`（文档/字段/GAP/保护一致性检查，不冒充技术测试）。
+
+### 48.2 工具调研与算法结论
+
+- 工具：Blender（GPL，离线资产/渲染验证，非求解器）、Houdini HeightField（商业闭源，影视高度场工作流参考）、Gaea（商业闭源/EULA 限制无头服务，视觉参考）、World Machine（商业闭源，高度图/侵蚀视觉参考）、Landlab（MIT，Python 地貌组件/流路由/SPL/扩散/沉积，优先学习）、Fastscape（顶层 BSD-3-Clause，Fastscapelib 组件 GPL-3.0，优选学习需注意许可）、Badlands（LGPL/GPL 混合，长期流域/沉积演化参考，依赖重）、Three.js（MIT，实时/QA/交互，无侵蚀求解器）；补充 BlenderGIS、WhiteboxTools/Next Gen、RichDEM、AeoLiS（GPL-3.0 风沙过程）、iSOSIA（研究代码，许可未核实）、GOSPL。
+- 算法：Hydraulic Erosion（粒子/虚拟管道，物理近似与艺术混合）、Thermal Erosion（休止角/扩散经验近似）、Stream Power Law \(E=KA^mS^n\)（经验降阶长期模型）、Sediment Transport（Shields/MPM + Exner 守恒）、Aeolian Erosion（Bagnold/饱和通量/Exner，CA 对照）、Slope Failure（无限斜坡 FS + 滑移/泥石流近似）、Glacial Erosion（SIA/滑动/磨蚀拔蚀参数化）；补充 Flow Routing/Depression Handling 与 Coastal Shoreline（一线模型）；明确区分物理过程模型、经验模型、艺术近似，动画表现不得冒充物理真实。
+
+### 48.3 课程体系、GAP 与边界
+
+- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；建议后续 Stage 29～35 对应 ERO-01～07，**当前未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3/Stage 29 不启动。
+- **新增 GAP-191～200 全部 OPEN**（侵蚀核心求解器/数据契约与质量账本、非等距 dx/dy 算法、水力基准、重力失稳、风蚀、冰川/海岸、三维表达、参数台账、工具许可/环境、真实性自动治理）；**GAP-182～190 及历史 GAP 均保持 OPEN**，不关闭/不合并/不重编号。
+- 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、未修改/覆盖 Stage 23～27 归档成果、未新建仓库、未写核心代码/侵蚀引擎/Demo、未把植被/道路/隧道/建筑/桥梁工程耦合混入；与 Stage 26/27 关联为只读初始条件与数据契约，与机械/桥梁通用模块仅保留未来接口关联，不迁移其工程/运动学等级。
