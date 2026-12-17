@@ -1,0 +1,22 @@
+{
+  "name": "terrain-foundation-04",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Stage 29 / ERO-01 地貌侵蚀基本原理与高度场守恒：DEM 契约、坡度坡向、D8、Priority-Flood、汇流累积、体积账本、Blender/Three.js 同源验证（开发完成，待独立审核）",
+  "scripts": {
+    "test": "node tests/run_all.mjs",
+    "test:algorithms": "node tests/test_terrain_algorithms.mjs",
+    "test:real-dem": "node tests/test_real_dem.mjs",
+    "test:data": "node tests/test_documents.mjs",
+    "test:docs": "node tests/test_documents.mjs",
+    "test:browser": "node tests/test_browser_qa.mjs",
+    "export": "node scripts/export_stage29_assets.mjs",
+    "compare:landlab": "python scripts/compare_landlab.py",
+    "compare:whitebox": "python scripts/compare_whitebox.py",
+    "test:browser": "node tests/test_browser_qa.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

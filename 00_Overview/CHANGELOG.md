@@ -17,6 +17,18 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-04 · Stage 29 ERO-01 开发完成，等待独立审核｜未正式归档）
+
+- 变更类型：新增 + 开发阶段记录（**开发完成 / 等待独立审核**；不修改 `main`、不修改/覆盖 Stage 26/27/28 目录、不正式归档、不启动 Stage 30、不关闭任何 GAP）
+- 阶段范围：Stage 29 / ERO-01 地貌侵蚀基本原理与高度场守恒；仓库 `xtjxtj-qwe/ai-animation-3d-film-knowledge-base`；分支 `learning/terrain-foundation-04`（从 Stage 28 最终 HEAD `2339c06f8b8953967c77b45e996d132cfea07b8c` 创建）；实验目录 `experiments/TerrainFoundation04/`
+- 新增内容：统一 DEM 契约 `src/grid_contract.js`（`terrain-erosion-grid-v1`，独立 dx/dy、cellArea=dx*dy、south_to_north、nodata=null、cell_centered/grid_nodes、来源/许可/精度/真实性/哈希）；Stage 27 真实 DEM 只读适配（17×17、dx=190.332348 m、dy=276.35 m、cellArea=52,598.3443698 m²、物理网格面积 13,465,176.1586688 m²、采样计费包络 15,200,921.5228722 m²、源 SHA 前后不变）；算法 `src/terrain_algorithms.js`（非等距坡度/坡向、D8 物理坡降、流向图/环流检测、Priority-Flood 填洼、Kahn 拓扑汇流、体积/填洼/质量代数账本）；测试 `tests/test_terrain_algorithms.mjs`（T-01～22，22/22 PASS）、`tests/test_real_dem.mjs`（6/6）、`tests/test_browser_qa.mjs`（10/10）、`tests/test_documents.mjs`、`tests/run_all.mjs`；工具对照 Landlab 2.12.0（3/3 PASS）与 WhiteboxTools v2.4.0 CLI（3/3 PASS，含 `BreachDepressions` 非物理异常检测拒绝、D8 边界策略差异记录、wrapper/ASCII 头异常记录）；Blender 4.5.10 LTS（4/4 PASS）与 Three.js r160（10/10 PASS，7 张截图）同源读取 `data/stage29_visualization_payload.json` 与 `data/compare_square_5x5.json`；文档 `README.md`、`CONVENTIONS.md`、`STAGE29_RESEARCH.md`、`STAGE29_ALGORITHMS.md`、`STAGE29_REFERENCES.md`（R29-01～06 + O-01～08）、`STAGE29_TOOLS.md`、`STAGE29_DATA_CONTRACT.md`、`STAGE29_MASS_LEDGER.md`、`STAGE29_EXPERIMENTS.md`、`STAGE29_GAP.md`、`STAGE29_REPORT.md`、`evidence/EVIDENCE_INDEX.md`；根 README/INDEX §49/ROADMAP/GAPS 同步
+- 知识来源：O'Callaghan & Mark (1984) D8、Tarboton (1997) D∞、Quinn et al. (1991) MFD、Barnes et al. (2014) Priority-Flood、Hutchinson (1989)、Horn (1981) 及 GDAL/Landlab/WhiteboxTools/RichDEM/TauDEM/GRASS 官方文档；DOI 经 Crossref 核验；详见 `STAGE29_REFERENCES.md`
+- 验证方式：算法 T-01～T-22 22/22 PASS（含 10 类非法契约、环流拒算、孤立无下游、平坦区 BFS、1e6 异常峰、NoData 隔离、输入不变、确定性、ASCII 翻转、真实 DEM 只读）；真实 DEM 6/6（非等距、填洼 0 体积、汇流分区守恒）；Landlab 3/3（含 dx=100/dy=200 非等距内部汇流）；Whitebox 3/3（含异常检测）；Blender 4/4（289v/256f、bounds 0–3045.317568×0–4421.6、z 2882–4399、源哈希一致、5×5 填洼 0→4 m/400 m³）；Three.js 10/10（4 模式 + 3 填洼截图、负向 API、跨引擎一致、0 页面异常）；文档/引用/保护检查见 `validation/stage29_docs_check.json`（仅结构检查，不代表物理验证）；全量 `validation/stage29_test_summary.json`
+- 真实性与 GAP 状态：**P1_KINEMATIC_MASS_TRANSFER**（仅 DEM 几何/拓扑/账本；不是真实水文/侵蚀/泥沙模拟；未达 PHYSICS_VALIDATED/ENGINEERING_VALIDATED）；新增 **GAP-201～207 全部 OPEN**（D∞/MFD、破洼/平坦策略、真实 DEM 代表性/局部投影、工具对照/许可、质量参数、三维表达/时间轴、河网/边界策略）；**GAP-182～190、GAP-191～200 及历史 GAP 全部保持 OPEN**，未关闭/合并/重编号
+- 保护与后续：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、未修改/覆盖 Stage 26/27/28 目录、未新建仓库、未写侵蚀引擎/Demo、未耦合植被/道路/桥梁/建筑/隧道、3 个 `.miora` 未提交；不正式归档 Stage 29、不启动 Stage 30；文档检查绑定内容冻结提交（`checked_head` 记录实际 HEAD），证据提交后最终分支 HEAD SHA 见交付消息；完成后等待独立审核
+
+---
+
 ## 2026-12-17（TERRAIN-FOUNDATION-01 · Stage 26 地形基础与空间表达正式归档）
 
 - 变更类型：状态升级（**独立审核通过，正式归档完成**）；仅同步归档状态、归档报告/README/总索引/路线图/GAP 记录并新增独立归档一致性审计；**不修改已通过审核的模型、参数、知识/课程技术内容、测试源码、技术验证结果、Blender/Three.js 资产或截图**

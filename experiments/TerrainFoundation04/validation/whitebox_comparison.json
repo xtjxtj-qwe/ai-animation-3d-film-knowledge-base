@@ -1,0 +1,250 @@
+{
+  "schema": "terrain-stage29-tool-comparison-v1",
+  "tool": "WhiteboxTools (open core) + whitebox Python frontend",
+  "license": "whitebox-tools repository MIT; whitebox Python frontend MIT (PyPI metadata); open-core binary v2.4.0",
+  "official_url": "https://www.whiteboxgeo.com/",
+  "github_url": "https://github.com/jblindsay/whitebox-tools",
+  "python_frontend": "whitebox 2.3.6 (pip)",
+  "binary_version": "WhiteboxTools v2.4.0",
+  "runtime": {
+    "python": "3.13.16",
+    "platform": "Windows-10-10.0.19045-SP0"
+  },
+  "method": "实际调用 whitebox_tools.exe --run=FillDepressions / D8Pointer / D8FlowAccumulation / BreachDepressions；由于 whitebox Python wrapper 2.3.6 对 FillDepressions 输出异常大数（4.5e12 量级），改用同一安装内二进制 CLI 并清洗 ASCII 头。仅支持单一 cellsize 方网格，不做非等距对照。",
+  "checks": [
+    {
+      "id": "WB-01",
+      "title": "5x5 内部洼地 FillDepressions 后高程与填高体积",
+      "expected": {
+        "filled": [
+          8,
+          5,
+          3,
+          5,
+          8,
+          9,
+          4,
+          4,
+          4,
+          9,
+          9,
+          4,
+          4,
+          4,
+          9,
+          9,
+          4,
+          4,
+          4,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "fill_volume_m3": 400.0,
+        "changed_cells": 1
+      },
+      "actual": {
+        "filled": [
+          8.0,
+          5.0,
+          3.0,
+          5.0,
+          8.0,
+          9.0,
+          4.0,
+          4.0,
+          4.0,
+          9.0,
+          9.0,
+          4.0,
+          4.0,
+          4.0,
+          9.0,
+          9.0,
+          4.0,
+          4.0,
+          4.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ],
+        "fill_volume_m3": 400.0,
+        "changed_cells": 1,
+        "equal_to_our": true,
+        "run": {
+          "cmd": [
+            "E:\\Temp\\tf04-tools-venv\\Lib\\site-packages\\whitebox\\whitebox_tools.exe",
+            "--run=FillDepressions",
+            "--input=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation04\\data\\compare_square_5x5.asc",
+            "--output=E:\\Temp\\stage29_wbt_i1jprah6\\pit_filled_raw.asc"
+          ],
+          "returncode": 0,
+          "stdout_tail": [
+            "Finding pit cells: 87%",
+            "Finding pit cells: 100%",
+            "Saving data...",
+            "Output file written",
+            "Elapsed Time (excluding I/O): 0.0s"
+          ],
+          "stderr_tail": []
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "WB-02",
+      "title": "5x5 方网格 D8Pointer/D8FlowAccumulation 实际运行与边界策略差异记录",
+      "expected": {
+        "expected_behavior": "WBT 可运行并输出有限计数；边界/平坦区策略与本阶段 open_edge 不同，记录差异而非伪造相等",
+        "our_interior_north_to_south": [
+          [
+            1,
+            1,
+            1
+          ],
+          [
+            2,
+            2,
+            1
+          ],
+          [
+            3,
+            2,
+            1
+          ]
+        ],
+        "wbt_accum_total_sum": 25.0
+      },
+      "actual": {
+        "wbt_interior_north_to_south": [
+          [
+            4.0,
+            3.0,
+            2.0
+          ],
+          [
+            3.0,
+            3.0,
+            2.0
+          ],
+          [
+            2.0,
+            2.0,
+            2.0
+          ]
+        ],
+        "wbt_southwest_corner": 25.0,
+        "our_interior_equals_wbt": false,
+        "boundary_policy_note": "WhiteboxTools 不把全部边界单元强制为 outlet，内部累积包含来自边界单元的汇流；本阶段 open_edge 强制边界 outlet，因此不做数值相等断言。",
+        "runs": [
+          {
+            "cmd": [
+              "E:\\Temp\\tf04-tools-venv\\Lib\\site-packages\\whitebox\\whitebox_tools.exe",
+              "--run=D8Pointer",
+              "--input=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation04\\data\\compare_slope_5x5.asc",
+              "--output=E:\\Temp\\stage29_wbt_i1jprah6\\slope_ptr.asc"
+            ],
+            "returncode": 0,
+            "stdout_tail": [
+              "Progress: 75%",
+              "Progress: 100%",
+              "Saving data...",
+              "Output file written",
+              "Elapsed Time (excluding I/O): 0.0s"
+            ],
+            "stderr_tail": []
+          },
+          {
+            "cmd": [
+              "E:\\Temp\\tf04-tools-venv\\Lib\\site-packages\\whitebox\\whitebox_tools.exe",
+              "--run=D8FlowAccumulation",
+              "--input=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation04\\data\\compare_slope_5x5.asc",
+              "--output=E:\\Temp\\stage29_wbt_i1jprah6\\slope_acc.asc",
+              "--out_type=cells"
+            ],
+            "returncode": 0,
+            "stdout_tail": [
+              "Correcting values: 75%",
+              "Correcting values: 100%",
+              "Saving data...",
+              "Output file written",
+              "Elapsed Time (excluding I/O): 0.2s"
+            ],
+            "stderr_tail": []
+          }
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "WB-03",
+      "title": "BreachDepressions 实际运行异常检测（不采纳异常输出）",
+      "expected": {
+        "requirement": "工具输出不应出现非物理异常量级；出现则明确拒绝并记录"
+      },
+      "actual": {
+        "max_abs_output": 4499999999999996.0,
+        "plausible": false,
+        "sample_values": [
+          8.0,
+          5.0,
+          -4499999999999996.0,
+          5.0,
+          8.0,
+          9.0,
+          4.0,
+          4.0
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "executable": "E:\\Temp\\tf04-tools-venv\\Lib\\site-packages\\whitebox\\whitebox_tools.exe",
+  "observed_anomalies": [
+    {
+      "tool": "BreachDepressions",
+      "observation": "v2.4.0 直接 CLI 在本次 5x5 ASCII 输入上输出值达 1.5e15 量级（如 -1499999999999996），判定为非物理异常，不采纳为结果；破洼仅保留文献/原理对照，不进入数值比较。",
+      "max_abs_output": 4499999999999996.0,
+      "sample_values": [
+        8.0,
+        5.0,
+        -4499999999999996.0,
+        5.0,
+        8.0,
+        9.0,
+        4.0,
+        4.0
+      ],
+      "run": {
+        "cmd": [
+          "E:\\Temp\\tf04-tools-venv\\Lib\\site-packages\\whitebox\\whitebox_tools.exe",
+          "--run=BreachDepressions",
+          "--input=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation04\\data\\compare_square_5x5.asc",
+          "--output=E:\\Temp\\stage29_wbt_i1jprah6\\breach.asc"
+        ],
+        "returncode": 0,
+        "stdout_tail": [
+          "Progress: 166%",
+          "Progress: 170%",
+          "Saving data...",
+          "Output file written",
+          "Elapsed Time (excluding I/O): 0.0s"
+        ],
+        "stderr_tail": []
+      }
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "ok": true,
+  "cannot_prove": "仅方网格 5x5 对照；不支持非等距 dx/dy；边界/平坦区策略与开边界实现不同；不证明真实流域水文精度。"
+}

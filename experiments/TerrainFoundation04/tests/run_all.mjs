@@ -1,0 +1,87 @@
+#!/usr/bin/env node
+/**
+ * Stage 29 全量测试入口（Node 侧）。
+ * 顺序：算法 22 → 真实 DEM 6 → Three.js/跨引擎 10（覆盖 threejs_report.json）→ 文档/引用/保护 20。
+ * 外部对照（Landlab / WhiteboxTools）与 Blender 报告由各自脚本生成；run_all 只读取其 validation JSON 计数并汇总，
+ * 不会伪称重新运行了外部工具。文档检查绑定运行时的实际 HEAD（checked_head）。
+ */
+import fs from 'node:fs';
+import path from 'node:path';
+import { spawnSync } from 'node:child_process';
+import { fileURLToPath } from 'node:url';
+
+const __dirname = path.dirname(fileURLToPath(import.meta.url));
+const ROOT = path.resolve(__dirname, '..');
+const REPO = path.resolve(ROOT, '..', '..');
+const VALIDATION = path.join(ROOT, 'validation');
+
+function run(name, args) {
+  const started = new Date().toISOString();
+  const res = spawnSync(process.execPath, args, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] });
+  const record = {
+    name,
+    command: `node ${args.join(' ')}`,
+    started_at_utc: started,
+    exit_code: res.status,
+    stdout_tail: (res.stdout || '').trim().split('\n').slice(-3).join('\n'),
+    stderr_tail: (res.stderr || '').trim().split('\n').slice(-3).join('\n'),
+  };
+  console.log(`[${res.status === 0 ? 'PASS' : 'FAIL'}] ${name}: ${record.stdout_tail.split('\n').slice(-1)[0]}`);
+  if (res.status !== 0 && record.stderr_tail) console.log(record.stderr_tail);
+  return record;
+}
+
+function readJson(rel) {
+  const full = path.join(VALIDATION, rel);
+  if (!fs.existsSync(full)) return null;
+  try { return JSON.parse(fs.readFileSync(full, 'utf8')); } catch { return null; }
+}
+function loadSummary(rel) {
+  const j = readJson(rel);
+  if (!j) return { file: rel, available: false, total: null, passed: null, failed: null, ok: false };
+  return { file: rel, available: true, total: j.total ?? null, passed: j.passed ?? null, failed: j.failed ?? null, ok: j.ok ?? null };
+}
+
+const runs = [];
+runs.push(run('algorithms', ['tests/test_terrain_algorithms.mjs']));
+runs.push(run('real_dem', ['tests/test_real_dem.mjs']));
+runs.push(run('browser_threejs', ['tests/test_browser_qa.mjs']));
+runs.push(run('documents_references_protection', ['tests/test_documents.mjs']));
+
+function git(args) {
+  try {
+    return spawnSync('git', args, { cwd: REPO, encoding: 'utf8' }).stdout.trim();
+  } catch { return ''; }
+}
+
+const summary = {
+  stage: 'Stage 29 / ERO-01',
+  generated_at_utc: new Date().toISOString(),
+  checked_head: git(['rev-parse', 'HEAD']),
+  checked_branch: git(['rev-parse', '--abbrev-ref', 'HEAD']),
+  scope: 'node-tests-plus-existing-validation-json-summary-not-physics-validation',
+  scope_note: '汇总仅统计测试结构与运行结果；不代表物理验证，不证明水文/侵蚀/泥沙模型已实现或校准时。外部工具对照与 Blender 报告来自其独立脚本生成的 validation JSON，本脚本未重新运行它们。',
+  runs,
+  node_tests_all_passed: runs.every((r) => r.exit_code === 0),
+  suites: {
+    algorithms: loadSummary('stage29_algorithm_tests.json'),
+    real_dem: loadSummary('stage29_real_dem_check.json'),
+    landlab: loadSummary('landlab_comparison.json'),
+    whitebox: loadSummary('whitebox_comparison.json'),
+    blender: loadSummary('blender_report.json'),
+    threejs: loadSummary('threejs_report.json'),
+    documents: loadSummary('stage29_docs_check.json'),
+  },
+};
+const labels = Object.keys(summary.suites);
+summary.totals = {
+  suites: labels.length,
+  total_checks: labels.reduce((n, k) => n + (summary.suites[k].total || 0), 0),
+  passed: labels.reduce((n, k) => n + (summary.suites[k].passed || 0), 0),
+  failed: labels.reduce((n, k) => n + (summary.suites[k].failed || 0), 0),
+  all_ok: labels.every((k) => summary.suites[k].ok === true),
+};
+fs.mkdirSync(VALIDATION, { recursive: true });
+fs.writeFileSync(path.join(VALIDATION, 'stage29_test_summary.json'), JSON.stringify(summary, null, 2) + '\n', 'utf8');
+console.log(JSON.stringify({ totals: summary.totals, checked_head: summary.checked_head, node_tests_all_passed: summary.node_tests_all_passed }));
+process.exit(summary.node_tests_all_passed && summary.totals.all_ok ? 0 : 1);

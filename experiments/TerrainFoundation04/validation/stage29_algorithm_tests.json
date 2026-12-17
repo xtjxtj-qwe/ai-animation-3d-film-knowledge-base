@@ -1,0 +1,541 @@
+{
+  "schema": "terrain-stage29-test-report-v1",
+  "suite": "Stage 29 terrain algorithms",
+  "started_at": "2026-12-17T07:33:39.157Z",
+  "finished_at": "2026-12-17T07:33:39.190Z",
+  "total": 22,
+  "passed": 22,
+  "failed": 0,
+  "ok": true,
+  "checks": [
+    {
+      "id": "T-01",
+      "area": "数据契约",
+      "title": "正方形网格 dx=dy=10、cellArea=100，非法 cellArea 被拒绝",
+      "method": "createGrid + validateGridContract",
+      "expected": "valid ok；cellArea=99 返回 cellArea_m2_must_equal_dx_times_dy",
+      "actual": {
+        "valid": true,
+        "cellArea": 100,
+        "badErrors": [
+          "cellArea_m2_must_equal_dx_times_dy"
+        ]
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-02",
+      "area": "数据契约",
+      "title": "非等距网格保留 dx=190.332348、dy=276.35，不以平均 cellSize 合并",
+      "method": "createGrid(dx,dy) + cellArea + gridBounds",
+      "expected": "cellArea=52598.3443698 m²，extentX=dx，extentY=dy",
+      "actual": {
+        "dx": 190.332348,
+        "dy": 276.35,
+        "cellArea": 52598.344369800005,
+        "bounds": {
+          "xMin_m": -95.166174,
+          "xMax_m": 285.498522,
+          "yMin_m": -138.175,
+          "yMax_m": 414.52500000000003,
+          "extentX_m": 190.332348,
+          "extentY_m": 276.35,
+          "footprintX_m": 380.664696,
+          "footprintY_m": 552.7,
+          "samplingLayout": "cell_centered",
+          "cellCountX": 2,
+          "cellCountY": 2,
+          "planarArea_m2": 210393.37747920002,
+          "cellAccountingEnvelopeArea_m2": 210393.37747920002,
+          "note": "单元中心栅格：物理足迹与样本单元数均为 W*H。"
+        }
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-03",
+      "area": "坡度坡向",
+      "title": "dx=100/dy=200 平面解析解：dzdx=0.01、dzdy=0.02、坡度/坡向分别正确",
+      "method": "slopeAspect 中心差分",
+      "expected": {
+        "dzdx": 0.01,
+        "dzdy": 0.02,
+        "slope": 1.2809591134236533,
+        "aspect": 206.56505117707798
+      },
+      "actual": {
+        "dzdx": 0.01,
+        "dzdy": 0.02,
+        "slope": 1.2809591134236533,
+        "aspect": 206.56505117707798
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-04",
+      "area": "坡度坡向",
+      "title": "dx/dy 交换后坡度与坡向发生变化（记录差异，不强行相等）",
+      "method": "同一 elevation 数组分别配 dx=100,dy=200 与 dx=200,dy=100",
+      "expected": "slope1 != slope2 且 aspect1 != aspect2",
+      "actual": {
+        "slope1": 1.2809591134236533,
+        "slope2": 2.30841686053066,
+        "aspect1": 206.56505117707798,
+        "aspect2": 187.1250163489018
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-05",
+      "area": "D8",
+      "title": "dx=100/dy=200 时选择坡降最大方向 E，而非高程差更大的 N",
+      "method": "routeD8(center) 计算 (z-zn)/物理距离",
+      "expected": "center direction=1 (E)，drop=1 m，slope=0.01",
+      "actual": {
+        "code": 1,
+        "name": "E",
+        "drop": 1,
+        "slope": 0.01
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-06",
+      "area": "D8",
+      "title": "对角坡降使用 hypot(dx,dy)，避免把对角距离误当 dx/dy",
+      "method": "routeD8(center) NE vs E",
+      "expected": "direction=1 E；diagSlope=0.009973 < eastSlope=0.01",
+      "actual": {
+        "code": 1,
+        "eastSlope": 0.01,
+        "diagSlope": 0.009972863179649061
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-07",
+      "area": "D8/汇流",
+      "title": "平面坡面：边界全为出口，中心流向 E，出口累积 2 单元且面积=2*cellArea",
+      "method": "routeD8 + flowAccumulation",
+      "expected": {
+        "centerDir": 1,
+        "outletCells": 2,
+        "outletArea": 40000
+      },
+      "actual": {
+        "centerDir": 1,
+        "outletCount": 8,
+        "countAtOutlet": 2,
+        "areaAtOutlet": 40000,
+        "boundaryOk": true,
+        "partition": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-08",
+      "area": "D8/汇流",
+      "title": "多支流汇流：左右内侧向中心列汇入，南边界中心出口累积 10 单元",
+      "method": "routeD8 + flowAccumulation(5x5 V 形谷)",
+      "expected": {
+        "outletCells": 10,
+        "outletArea": 200000
+      },
+      "actual": {
+        "outletCount": 10,
+        "outletArea": 200000,
+        "maxCells": 10,
+        "partition": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-09",
+      "area": "填洼",
+      "title": "内部洼地中心 0 被填到溢出高程 4；仅改中心 1 格；体积=4*100=400 m³；原网格不被修改",
+      "method": "Priority-Flood + fillLedger",
+      "expected": {
+        "centerFilled": 4,
+        "changed": 1,
+        "volume": 400,
+        "conserved": true
+      },
+      "actual": {
+        "centerFilled": 4,
+        "depth": 4,
+        "changed": 1,
+        "volume": 400,
+        "conserved": true,
+        "originalCenter": 0
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-10",
+      "area": "填洼/边界",
+      "title": "边界低点 z=0 作为开放出口保持不变；中心 z=5 不被填高",
+      "method": "Priority-Flood + routeD8",
+      "expected": "boundary z=0 unchanged，fill volume=0，boundary direction=0",
+      "actual": {
+        "boundaryZ": 0,
+        "centerZ": 5,
+        "fillVolume": 0,
+        "boundaryDir": 0
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-11",
+      "area": "NoData",
+      "title": "NoData 列隔离：5 个 NoData 保持 -1，无有效单元指向 NoData，累积有效单元=20",
+      "method": "routeD8 + flowAccumulation(5x5, nodata 列)",
+      "expected": {
+        "nodataAll": true,
+        "noPointToNodata": true,
+        "validCells": 20,
+        "partition": true,
+        "volumeValid": 20
+      },
+      "actual": {
+        "nodataAll": true,
+        "noPointToNodata": true,
+        "validCells": 20,
+        "partition": true,
+        "volumeValid": 20,
+        "nodataCells": 5
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-12",
+      "area": "NoData/负向",
+      "title": "孤立有效单元无有效下游：标记 UNRESOLVED_SINK(-2)，无环流，汇流=1 且面积账本守恒；填洼记录未处理 1 格",
+      "method": "routeD8 + flowAccumulation + fill",
+      "expected": {
+        "dir": -2,
+        "sinkCount": 1,
+        "count": 1,
+        "fillUnprocessed": 1,
+        "partition": true
+      },
+      "actual": {
+        "dir": -2,
+        "sinkCount": 1,
+        "count": 1,
+        "unprocessed": 1,
+        "partition": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-13",
+      "area": "平坦区/确定性",
+      "title": "全平坦 4x4：平坦区 BFS 到边界出口，无未解析/环流，面积分区守恒，重复运行完全一致",
+      "method": "routeD8(flatPolicy=bfs_to_outlet) x2 + analyzeFlowGraph + flowAccumulation",
+      "expected": {
+        "flatResolved": 4,
+        "sinkCount": 0,
+        "acyclic": true,
+        "partition": true,
+        "deterministic": true
+      },
+      "actual": {
+        "unresolvedBeforeFlat": 4,
+        "flatResolved": 4,
+        "sinkCount": 0,
+        "acyclic": true,
+        "boundaryAllOutlet": true,
+        "partition": true,
+        "maxCells": 2,
+        "deterministic": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-14",
+      "area": "异常值/负向",
+      "title": "1e6 高程尖峰：无崩溃/无环，尖峰向低处流出且无邻居流向尖峰，体积账本如实纳入",
+      "method": "routeD8 + analyzeFlowGraph + flowAccumulation + computeVolume",
+      "expected": "acyclic=true, noInward=true, spikeDir!=sink, volume>normal",
+      "actual": {
+        "spikeDir": 5,
+        "acyclic": true,
+        "noInward": true,
+        "partition": true,
+        "volume": 100009600
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-15",
+      "area": "环流/负向",
+      "title": "互指 2 单元被检测为环流；汇流累积拒绝循环图而不是静默产出",
+      "method": "analyzeFlowGraph + flowAccumulation",
+      "expected": "acyclic=false, cycle contains [a,b], flowAccumulation throws",
+      "actual": {
+        "acyclic": false,
+        "cycles": [
+          [
+            5,
+            6
+          ]
+        ],
+        "threw": true,
+        "msg": "flowAccumulation: flow graph invalid/cyclic ({\"cycles\":[[5,6]],\"invalid\":[]})"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-16",
+      "area": "汇流面积",
+      "title": "dx=100/dy=300：出口 2 单元上游面积=60000 m²=2*cellArea",
+      "method": "flowAccumulation",
+      "expected": {
+        "cellArea": 30000,
+        "count": 2,
+        "area": 60000
+      },
+      "actual": {
+        "cellArea": 30000,
+        "count": 2,
+        "area": 60000
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-17",
+      "area": "确定性",
+      "title": "同一非等距输入重复运行：坡度、D8、填洼、填洼后汇流结果完全一致",
+      "method": "JSON.stringify 全结果对比",
+      "expected": "r1 === r2",
+      "actual": {
+        "equal": true,
+        "bytes": 6178
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-18",
+      "area": "输入保护",
+      "title": "运行全部算法后原始 grid（elevation/元数据/hash）逐字节不变",
+      "method": "JSON.stringify 快照对比",
+      "expected": "snapshot 完全相同且 hash 不变",
+      "actual": {
+        "equal": true,
+        "hashBefore": "3cbcc0a9ee654d81dc47370d734d76321a163b0426388735534ab1f028ea425e",
+        "hashAfter": "3cbcc0a9ee654d81dc47370d734d76321a163b0426388735534ab1f028ea425e"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-19",
+      "area": "体积/质量账本",
+      "title": "含 1 个 NoData 的 5x5：填洼体积=400 m³，NoData 排除且 mask 一致；ρs=2650、λ=0.4 → 干容重 1590 kg/m³、固体质量 636000 kg",
+      "method": "fillLedger + massLedger",
+      "expected": {
+        "changed": 1,
+        "volume": 400,
+        "excluded": 1,
+        "conserved": true,
+        "rhoBulk": 1590,
+        "mass": 636000
+      },
+      "actual": {
+        "center": 4,
+        "changed": 1,
+        "volume": 400,
+        "ledgerDelta": 400,
+        "included": 24,
+        "excludedOnlyBefore": 0,
+        "conserved": true,
+        "rhoBulk": 1590,
+        "mass": 636000,
+        "algebraic": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-20",
+      "area": "负向契约",
+      "title": "10 类非法网格均被 validateGridContract 拒绝（不依赖异常）",
+      "method": "validateGridContract 逐项构造坏对象",
+      "expected": "10/10 ok=false",
+      "actual": {
+        "width1": {
+          "ok": false,
+          "errors": [
+            "width_invalid",
+            "cell_centered_cellCount_must_equal_width_height",
+            "elevation_length_mismatch"
+          ]
+        },
+        "dx0": {
+          "ok": false,
+          "errors": [
+            "dx_m_invalid",
+            "cellArea_m2_must_equal_dx_times_dy"
+          ]
+        },
+        "dyNeg": {
+          "ok": false,
+          "errors": [
+            "dy_m_invalid",
+            "cellArea_m2_must_equal_dx_times_dy"
+          ]
+        },
+        "areaBad": {
+          "ok": false,
+          "errors": [
+            "cellArea_m2_must_equal_dx_times_dy"
+          ]
+        },
+        "rowOrderBad": {
+          "ok": false,
+          "errors": [
+            "rowOrder_must_be_south_to_north"
+          ]
+        },
+        "nodataBad": {
+          "ok": false,
+          "errors": [
+            "nodata_must_be_null_sentinel"
+          ]
+        },
+        "lenBad": {
+          "ok": false,
+          "errors": [
+            "elevation_length_mismatch",
+            "dataHash_mismatch"
+          ]
+        },
+        "nonFinite": {
+          "ok": false,
+          "errors": [
+            "elevation_non_finite_at:2",
+            "dataHash_mismatch"
+          ]
+        },
+        "hashBad": {
+          "ok": false,
+          "errors": [
+            "dataHash_mismatch"
+          ]
+        },
+        "boundaryBad": {
+          "ok": false,
+          "errors": [
+            "boundaryPolicy_invalid"
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-21",
+      "area": "ASCII 适配",
+      "title": "ESRI ASCII 正确翻转 north_to_south→south_to_north，-9999→null；缺数据行被拒绝",
+      "method": "parseEsriAsciiGrid + esriAsciiToGrid",
+      "expected": "row0(south)=[3,4,null]，row1(north)=[9,8,7]",
+      "actual": {
+        "row0": [
+          3,
+          4,
+          null
+        ],
+        "row1": [
+          9,
+          8,
+          7
+        ],
+        "parsedLength": 6,
+        "threw": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "T-22",
+      "area": "真实 DEM / 保护",
+      "title": "Stage27 17×17 真实 DEM 只读接入：dx/dy 与 52,598.3443698 m² 保持，哈希一致，坡度/填洼/汇流全链路可运行，源文件 SHA 不变",
+      "method": "loadStage27RealDem + 全部算法",
+      "expected": "289 单元、精确面积、source hash match、acyclic、partition conserved、fill ledger conserved、源文件 SHA 不变",
+      "actual": {
+        "width": 17,
+        "height": 17,
+        "dx": 190.332348,
+        "dy": 276.35,
+        "cellArea": 52598.344369800005,
+        "planarArea": 13465176.158668801,
+        "hashMatch": true,
+        "slopes": {
+          "validCellCount": 289,
+          "computedCellCount": 289,
+          "flatCellCount": 0,
+          "minSlope_deg": 3.6208963875711593,
+          "maxSlope_deg": 50.75191800798209,
+          "meanSlope_deg": 32.52838461918285
+        },
+        "rawAcyclic": true,
+        "rawAcc": {
+          "validCells": 289,
+          "processedCells": 289,
+          "cellArea_m2": 52598.344369800005,
+          "maxUpstreamCells": 32,
+          "maxContributingArea_m2": 1683147.0198336004,
+          "outletCount": 64,
+          "outletTerminalArea_m2": 15200921.522872208,
+          "unresolvedSinkTerminalArea_m2": 0,
+          "totalValidArea_m2": 15200921.522872202,
+          "partitionResidual_m2": -5.587935447692871e-9,
+          "partitionConserved": true
+        },
+        "filledAcc": {
+          "validCells": 289,
+          "processedCells": 289,
+          "cellArea_m2": 52598.344369800005,
+          "maxUpstreamCells": 32,
+          "maxContributingArea_m2": 1683147.0198336004,
+          "outletCount": 64,
+          "outletTerminalArea_m2": 15200921.522872208,
+          "unresolvedSinkTerminalArea_m2": 0,
+          "totalValidArea_m2": 15200921.522872202,
+          "partitionResidual_m2": -5.587935447692871e-9,
+          "partitionConserved": true
+        },
+        "fillVolume": 0,
+        "fillChanged": 0,
+        "fillConserved": true,
+        "sourceFileUnchanged": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    }
+  ],
+  "runtime": {
+    "node": "v22.23.2",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "truthfulness_level": "P1_KINEMATIC_MASS_TRANSFER",
+  "cannot_prove": "仅验证 DEM 几何契约、D8/土壤填洼/汇流拓扑与体积账本；不是完整水文模型、侵蚀模拟或工程测绘验证；D∞/MFD 未数值实现。"
+}

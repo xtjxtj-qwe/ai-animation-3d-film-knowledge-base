@@ -1,0 +1,198 @@
+{
+  "schema": "terrain-stage29-tool-comparison-v1",
+  "tool": "Landlab",
+  "license": "MIT",
+  "official_url": "https://landlab.readthedocs.io/",
+  "github_url": "https://github.com/landlab/landlab",
+  "version": "2.12.0",
+  "runtime": {
+    "python": "3.13.16",
+    "platform": "Windows-10-10.0.19045-SP0",
+    "numpy": "2.5.5"
+  },
+  "method": "实际调用 RasterModelGrid(xy_spacing=(dx,dy)) + PriorityFloodFlowRouter(depression_handler='fill', epsilon=False) / FlowAccumulator(flow_director='D8')；非仅文档引用。",
+  "checks": [
+    {
+      "id": "LL-01",
+      "title": "5x5 内部洼地 Priority-Flood 后高程与填高体积",
+      "expected": {
+        "filled": [
+          8,
+          5,
+          3,
+          5,
+          8,
+          9,
+          4,
+          4,
+          4,
+          9,
+          9,
+          4,
+          4,
+          4,
+          9,
+          9,
+          4,
+          4,
+          4,
+          9,
+          9,
+          9,
+          9,
+          9,
+          9
+        ],
+        "changed_cells": 1,
+        "fill_volume_m3": 400.0
+      },
+      "actual": {
+        "filled": [
+          8.0,
+          5.0,
+          3.0,
+          5.0,
+          8.0,
+          9.0,
+          4.0,
+          4.0,
+          4.0,
+          9.0,
+          9.0,
+          4.0,
+          4.0,
+          4.0,
+          9.0,
+          9.0,
+          4.0,
+          4.0,
+          4.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0,
+          9.0
+        ],
+        "changed_cells": 1,
+        "fill_volume_m3": 400.0,
+        "equal_to_our": true
+      },
+      "pass": true
+    },
+    {
+      "id": "LL-02",
+      "title": "5x5 方网格 D8 汇流累积（内部 3x3 单元，单位=cell count）",
+      "expected": {
+        "interior_cells": [
+          [
+            3.0,
+            2.0,
+            1.0
+          ],
+          [
+            2.0,
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "cellArea_m2": 100
+      },
+      "actual": {
+        "interior_cells": [
+          [
+            3.0,
+            2.0,
+            1.0
+          ],
+          [
+            2.0,
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0,
+            1.0
+          ]
+        ],
+        "drainage_area_interior_m2": [
+          [
+            300.0,
+            200.0,
+            100.0
+          ],
+          [
+            200.0,
+            200.0,
+            100.0
+          ],
+          [
+            100.0,
+            100.0,
+            100.0
+          ]
+        ],
+        "equal_to_our": true
+      },
+      "pass": true
+    },
+    {
+      "id": "LL-03",
+      "title": "4x4 非等距 dx=100 m / dy=200 m D8 汇流累积（内部 2x2 单元）",
+      "expected": {
+        "interior_cells": [
+          [
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "dx_m": 100.0,
+        "dy_m": 200.0,
+        "cellArea_m2": 20000.0
+      },
+      "actual": {
+        "dx_m": 100.0,
+        "dy_m": 200.0,
+        "interior_cells": [
+          [
+            2.0,
+            1.0
+          ],
+          [
+            1.0,
+            1.0
+          ]
+        ],
+        "drainage_area_interior_m2": [
+          [
+            40000.0,
+            20000.0
+          ],
+          [
+            20000.0,
+            20000.0
+          ]
+        ],
+        "equal_to_our": true
+      },
+      "pass": true
+    }
+  ],
+  "summary": {
+    "total": 3,
+    "passed": 3,
+    "failed": 0
+  },
+  "ok": true,
+  "cannot_prove": "仅对照这 3 个小算例的填洼/内部 D8 汇流；边界/平坦区策略和 Landlab 默认边界处理不同，不外推到真实流域水文精度。"
+}

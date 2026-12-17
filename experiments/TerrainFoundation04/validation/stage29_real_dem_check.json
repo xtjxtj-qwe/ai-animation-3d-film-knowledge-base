@@ -1,0 +1,190 @@
+{
+  "schema": "terrain-stage29-real-dem-check-v1",
+  "generated_at": "2026-12-17T07:45:36.868Z",
+  "truthfulness_level": "P1_KINEMATIC_MASS_TRANSFER",
+  "checks": [
+    {
+      "id": "RDEM-01",
+      "title": "只读接入 Stage 27 真实 DEM：rows/layout/hash 与源文件保护",
+      "expected": {
+        "width": 17,
+        "height": 17,
+        "samplingLayout": "grid_nodes",
+        "sourceChecksum": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+        "sourceFileUnchanged": true
+      },
+      "actual": {
+        "width": 17,
+        "height": 17,
+        "samplingLayout": "grid_nodes",
+        "cellCountX": 16,
+        "cellCountY": 16,
+        "dataHash": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+        "sourceChecksum": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+        "sourceShaBefore": "3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194",
+        "sourceShaAfter": "3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194"
+      },
+      "pass": true
+    },
+    {
+      "id": "RDEM-02",
+      "title": "非等距 dx/dy 与两种面积口径（物理网格足迹 vs 采样计费包络）",
+      "expected": {
+        "dx_m": 190.332348,
+        "dy_m": 276.35,
+        "cellArea_m2": 52598.3443698,
+        "planarArea_m2": 13465176.1586688,
+        "envelope_m2": 15200921.5228722,
+        "bounds": [
+          0,
+          3045.317568,
+          0,
+          4421.6
+        ]
+      },
+      "actual": {
+        "dx_m": 190.332348,
+        "dy_m": 276.35,
+        "cellArea_m2": 52598.344369800005,
+        "planarArea_m2": 13465176.158668801,
+        "envelope_m2": 15200921.5228722,
+        "xMin": 0,
+        "xMax": 3045.317568,
+        "yMin": 0,
+        "yMax": 4421.6,
+        "extentX": 3045.317568,
+        "extentY": 4421.6
+      },
+      "pass": true
+    },
+    {
+      "id": "RDEM-03",
+      "title": "坡度/坡向统计（289 有效、无平地）与主要数值范围",
+      "expected": {
+        "valid": 289,
+        "computed": 289,
+        "flat": 0,
+        "min": 3.6208963875711593,
+        "max": 50.75191800798209,
+        "mean": 32.52838461918285
+      },
+      "actual": {
+        "validCellCount": 289,
+        "computedCellCount": 289,
+        "flatCellCount": 0,
+        "minSlope_deg": 3.6208963875711593,
+        "maxSlope_deg": 50.75191800798209,
+        "meanSlope_deg": 32.52838461918285
+      },
+      "pass": true
+    },
+    {
+      "id": "RDEM-04",
+      "title": "D8 + Priority-Flood(open_edge) + 填洼账本：无环、64 边界出口、该小窗口无内部洼地",
+      "expected": {
+        "rawAcyclic": true,
+        "filledAcyclic": true,
+        "outlets": 64,
+        "changedCells": 0,
+        "filledVolume_m3": 0,
+        "conserved": true,
+        "processed": 289
+      },
+      "actual": {
+        "rawStats": {
+          "totalCells": 289,
+          "validCells": 289,
+          "nodataCount": 0,
+          "outletCount": 64,
+          "downhillCount": 225,
+          "flatResolvedCount": 0,
+          "sinkCount": 0,
+          "unresolvedBeforeFlat": 0,
+          "flatPolicy": "bfs_to_outlet"
+        },
+        "rawAcyclic": true,
+        "filledAcyclic": true,
+        "fill": {
+          "validCells": 289,
+          "processedCells": 289,
+          "unprocessedCells": 0,
+          "unprocessedIndices": [],
+          "boundarySeedCount": 64,
+          "changedCells": 0,
+          "maxDepth_m": 0,
+          "cellArea_m2": 52598.344369800005,
+          "filledVolume_m3": 0,
+          "boundaryPolicy": "open_edge",
+          "algorithm": "Priority-Flood (open-edge min-heap, no epsilon)",
+          "note": "填洼是 DEM conditioning；填高体积是几何体积账本，不是侵蚀或水文模拟"
+        },
+        "ledger": {
+          "fillVolume_m3": 0,
+          "residual_m3": 0,
+          "tolerance_m3": 0.056065785025690325,
+          "conserved": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "RDEM-05",
+      "title": "汇流累积（raw/filled 相同）：面积使用 cellArea、最大上游 32、面积分区守恒",
+      "expected": {
+        "maxUpstreamCells": 32,
+        "maxContributingArea_m2": 1683147.0198336004,
+        "outletTerminalArea_m2": 15200921.522872208,
+        "partitionConserved": true
+      },
+      "actual": {
+        "raw": {
+          "validCells": 289,
+          "processedCells": 289,
+          "cellArea_m2": 52598.344369800005,
+          "maxUpstreamCells": 32,
+          "maxContributingArea_m2": 1683147.0198336004,
+          "outletCount": 64,
+          "outletTerminalArea_m2": 15200921.522872208,
+          "unresolvedSinkTerminalArea_m2": 0,
+          "totalValidArea_m2": 15200921.522872202,
+          "partitionResidual_m2": -5.587935447692871e-9,
+          "partitionConserved": true
+        },
+        "filled": {
+          "validCells": 289,
+          "processedCells": 289,
+          "cellArea_m2": 52598.344369800005,
+          "maxUpstreamCells": 32,
+          "maxContributingArea_m2": 1683147.0198336004,
+          "outletCount": 64,
+          "outletTerminalArea_m2": 15200921.522872208,
+          "unresolvedSinkTerminalArea_m2": 0,
+          "totalValidArea_m2": 15200921.522872202,
+          "partitionResidual_m2": -5.587935447692871e-9,
+          "partitionConserved": true
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "RDEM-06",
+      "title": "输入保护：运行前后源文件 SHA-256 与契约数据哈希不变",
+      "expected": {
+        "sourceShaBefore": "3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194",
+        "sourceShaAfter": "3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194"
+      },
+      "actual": {
+        "sourceShaBefore": "3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194",
+        "sourceShaAfter": "3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194",
+        "gridHash": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+        "sourceChecksum": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3"
+      },
+      "pass": true
+    }
+  ],
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "ok": true,
+  "cannot_prove": "只验证 Stage27 17×17 采样窗口在 open_edge 下的 DEM 契约/D8/填洼/汇流/体积账本几何一致性；不是完整流域水文模型、真实侵蚀或测绘/工程验证。"
+}

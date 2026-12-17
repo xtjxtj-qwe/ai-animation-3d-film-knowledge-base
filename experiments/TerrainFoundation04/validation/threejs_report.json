@@ -1,0 +1,512 @@
+{
+  "schema": "terrain-stage29-threejs-report-v1",
+  "method": "headless Chrome CDP 加载 experiments/TerrainFoundation04/three/stage29_scene.html；页面 fetch 读取 data/stage29_visualization_payload.json 与 data/compare_square_5x5.json，THREE r 加载 experiments/Mechanical3DRenderingHyperFrames01/src/three.min.js。",
+  "browser": "Chrome headless + SwiftShader WebGL",
+  "input_files": [
+    "data/stage29_visualization_payload.json",
+    "data/compare_square_5x5.json"
+  ],
+  "views": [
+    {
+      "file": "renders/views/stage29_01_elevation.png",
+      "mode": "elevation",
+      "bytes": 86390,
+      "probe": {
+        "ready": true,
+        "nonBackgroundRatio": 0.14003115264797508,
+        "glError": 0,
+        "dataset": "real",
+        "mode": "elevation"
+      },
+      "extent": [
+        3045.317568,
+        4421.6
+      ],
+      "scalarRanges": {
+        "slope_deg": [
+          3.6208963875711593,
+          50.75191800798209
+        ],
+        "contributing_area_m2": [
+          52598.344369800005,
+          1683147.0198336004
+        ],
+        "fill_depth_max_m": 0
+      },
+      "flowLineObject": null
+    },
+    {
+      "file": "renders/views/stage29_02_slope.png",
+      "mode": "slope",
+      "bytes": 113283,
+      "probe": {
+        "ready": true,
+        "nonBackgroundRatio": 0.14003115264797508,
+        "glError": 0,
+        "dataset": "real",
+        "mode": "slope"
+      },
+      "extent": [
+        3045.317568,
+        4421.6
+      ],
+      "scalarRanges": {
+        "slope_deg": [
+          3.6208963875711593,
+          50.75191800798209
+        ],
+        "contributing_area_m2": [
+          52598.344369800005,
+          1683147.0198336004
+        ],
+        "fill_depth_max_m": 0
+      },
+      "flowLineObject": null
+    },
+    {
+      "file": "renders/views/stage29_03_flow_d8.png",
+      "mode": "flow",
+      "bytes": 135360,
+      "probe": {
+        "ready": true,
+        "nonBackgroundRatio": 0.1395638629283489,
+        "glError": 0,
+        "dataset": "real",
+        "mode": "flow"
+      },
+      "extent": [
+        3045.317568,
+        4421.6
+      ],
+      "scalarRanges": {
+        "slope_deg": [
+          3.6208963875711593,
+          50.75191800798209
+        ],
+        "contributing_area_m2": [
+          52598.344369800005,
+          1683147.0198336004
+        ],
+        "fill_depth_max_m": 0
+      },
+      "flowLineObject": {
+        "name": "Stage29_D8_FlowLines",
+        "vertexCount": 450
+      }
+    },
+    {
+      "file": "renders/views/stage29_04_accumulation.png",
+      "mode": "accumulation",
+      "bytes": 131897,
+      "probe": {
+        "ready": true,
+        "nonBackgroundRatio": 0.13987538940809968,
+        "glError": 0,
+        "dataset": "real",
+        "mode": "accumulation"
+      },
+      "extent": [
+        3045.317568,
+        4421.6
+      ],
+      "scalarRanges": {
+        "slope_deg": [
+          3.6208963875711593,
+          50.75191800798209
+        ],
+        "contributing_area_m2": [
+          52598.344369800005,
+          1683147.0198336004
+        ],
+        "fill_depth_max_m": 0
+      },
+      "flowLineObject": null
+    },
+    {
+      "file": "renders/views/stage29_05_fill_before.png",
+      "mode": "fill-before",
+      "bytes": 91472,
+      "probe": {
+        "ready": true,
+        "nonBackgroundRatio": 0.19174454828660437,
+        "glError": 0,
+        "dataset": "pit",
+        "mode": "fill-before"
+      }
+    },
+    {
+      "file": "renders/views/stage29_06_fill_after.png",
+      "mode": "fill-after",
+      "bytes": 79401,
+      "probe": {
+        "ready": true,
+        "nonBackgroundRatio": 0.19174454828660437,
+        "glError": 0,
+        "dataset": "pit",
+        "mode": "fill-after"
+      }
+    },
+    {
+      "file": "renders/views/stage29_07_fill_diff.png",
+      "mode": "fill-diff",
+      "bytes": 58596,
+      "probe": {
+        "ready": true,
+        "nonBackgroundRatio": 0.1923676012461059,
+        "glError": 0,
+        "dataset": "pit",
+        "mode": "fill-diff"
+      }
+    }
+  ],
+  "checks": [
+    {
+      "id": "TH-01",
+      "title": "Three.js 场景加载同源真实 DEM，Scientific 网格 289 顶点 / 512 三角形，科学尺度 1:1，无 GL 错误",
+      "expected": {
+        "vertices": 289,
+        "triangles": 512,
+        "dx": 190.332348,
+        "dy": 276.35,
+        "verticalScale": 1
+      },
+      "actual": {
+        "dataset": "real",
+        "mode": "elevation",
+        "threeRevision": "160",
+        "width": 17,
+        "height": 17,
+        "dx_m": 190.332348,
+        "dy_m": 276.35,
+        "vertices": 289,
+        "triangles": 512,
+        "extent_x_m": 3045.317568,
+        "extent_y_m": 4421.6,
+        "z_min_m": 2882,
+        "z_max_m": 4399,
+        "source_hash": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+        "scientific_data_modified": false,
+        "display_vertical_scale": 1,
+        "scientific_vertical_scale": 1,
+        "horizontal_scale": 1,
+        "scientific_bounds": {
+          "x": [
+            0,
+            3045.317568
+          ],
+          "y": [
+            2882,
+            4399
+          ],
+          "z": [
+            0,
+            4421.6
+          ]
+        },
+        "scalar_ranges": {
+          "slope_deg": [
+            3.6208963875711593,
+            50.75191800798209
+          ],
+          "contributing_area_m2": [
+            52598.344369800005,
+            1683147.0198336004
+          ],
+          "fill_depth_max_m": 0
+        },
+        "flow_line_object": null,
+        "has_pit_mesh": false,
+        "fill_demo": {
+          "before_center_z": 0,
+          "after_center_z": 4,
+          "center_depth_m": 4
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "TH-02",
+      "title": "真实 DEM 模式 elevation 渲染成功、非背景像素比例足够、无 GL 错误",
+      "expected": {
+        "mode": "elevation",
+        "nonBackgroundRatio": ">0.02",
+        "glError": 0
+      },
+      "actual": {
+        "nonBackgroundRatio": 0.14003115264797508,
+        "glError": 0,
+        "vertices": 289,
+        "triangles": 512
+      },
+      "pass": true
+    },
+    {
+      "id": "TH-03",
+      "title": "真实 DEM 模式 slope 渲染成功、非背景像素比例足够、无 GL 错误",
+      "expected": {
+        "mode": "slope",
+        "nonBackgroundRatio": ">0.02",
+        "glError": 0
+      },
+      "actual": {
+        "nonBackgroundRatio": 0.14003115264797508,
+        "glError": 0,
+        "vertices": 289,
+        "triangles": 512
+      },
+      "pass": true
+    },
+    {
+      "id": "TH-04",
+      "title": "真实 DEM 模式 flow 渲染成功、非背景像素比例足够、无 GL 错误",
+      "expected": {
+        "mode": "flow",
+        "nonBackgroundRatio": ">0.02",
+        "glError": 0
+      },
+      "actual": {
+        "nonBackgroundRatio": 0.1395638629283489,
+        "glError": 0,
+        "vertices": 289,
+        "triangles": 512,
+        "extras": {
+          "name": "Stage29_D8_FlowLines",
+          "vertexCount": 450
+        }
+      },
+      "pass": true
+    },
+    {
+      "id": "TH-05",
+      "title": "真实 DEM 模式 accumulation 渲染成功、非背景像素比例足够、无 GL 错误",
+      "expected": {
+        "mode": "accumulation",
+        "nonBackgroundRatio": ">0.02",
+        "glError": 0
+      },
+      "actual": {
+        "nonBackgroundRatio": 0.13987538940809968,
+        "glError": 0,
+        "vertices": 289,
+        "triangles": 512
+      },
+      "pass": true
+    },
+    {
+      "id": "TH-06",
+      "title": "5×5 填洼前后差异：中心 z 0→4 m、深度 4 m、填高体积 400 m³，diff 模式显示原始 wireframe，无 GL 错误",
+      "expected": {
+        "before": 0,
+        "after": 4,
+        "depth": 4,
+        "volume": 400,
+        "wireframe": true
+      },
+      "actual": {
+        "pitBeforeFill": {
+          "before_center_z": 0,
+          "after_center_z": 4,
+          "fixture_center_depth_m": 4,
+          "filled_volume_m3": 400,
+          "displayed_center_z": 0,
+          "displayed_fill_depth_m": 0
+        },
+        "pitAfterFill": {
+          "before_center_z": 0,
+          "after_center_z": 4,
+          "fixture_center_depth_m": 4,
+          "filled_volume_m3": 400,
+          "displayed_center_z": 4,
+          "displayed_fill_depth_m": 4
+        },
+        "pitDiffFill": {
+          "before_center_z": 0,
+          "after_center_z": 4,
+          "fixture_center_depth_m": 4,
+          "filled_volume_m3": 400,
+          "displayed_center_z": 4,
+          "displayed_fill_depth_m": 4
+        },
+        "wireframePresent": true,
+        "probe": {
+          "ready": true,
+          "nonBackgroundRatio": 0.1923676012461059,
+          "glError": 0,
+          "dataset": "pit",
+          "mode": "fill-diff"
+        },
+        "bytes": [
+          91472,
+          79401,
+          58596
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "TH-07",
+      "title": "负向：未知 dataset / 错误 mode 被拒绝并抛错，不静默渲染",
+      "expected": {
+        "rejectedDataset": true,
+        "rejectedMode": true
+      },
+      "actual": {
+        "rejectedDataset": true,
+        "rejectedMode": true
+      },
+      "pass": true
+    },
+    {
+      "id": "TH-08",
+      "title": "页面运行期间无 JS 异常或 console.error",
+      "expected": [],
+      "actual": [],
+      "pass": true
+    },
+    {
+      "id": "INT-01",
+      "title": "Blender 与 Three.js 使用同一 payload，真实 DEM 水平/垂直尺寸、顶点/面数、源哈希一致",
+      "expected": {
+        "blender": {
+          "extent": {
+            "x_min": 0,
+            "x_max": 3045.317568,
+            "y_min": 0,
+            "y_max": 4421.6,
+            "z_min": 2882,
+            "z_max": 4399,
+            "extent_x": 3045.317568,
+            "extent_y": 4421.6
+          },
+          "vertices": 289,
+          "faces": 256,
+          "hash": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3"
+        },
+        "three": {
+          "extentX": 3045.317568,
+          "extentY": 4421.6,
+          "z": [
+            2882,
+            4399
+          ],
+          "vertices": 289,
+          "triangles": 512,
+          "hash": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3"
+        }
+      },
+      "actual": {
+        "realInfo": {
+          "dataset": "real",
+          "mode": "elevation",
+          "threeRevision": "160",
+          "width": 17,
+          "height": 17,
+          "dx_m": 190.332348,
+          "dy_m": 276.35,
+          "vertices": 289,
+          "triangles": 512,
+          "extent_x_m": 3045.317568,
+          "extent_y_m": 4421.6,
+          "z_min_m": 2882,
+          "z_max_m": 4399,
+          "source_hash": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+          "scientific_data_modified": false,
+          "display_vertical_scale": 1,
+          "scientific_vertical_scale": 1,
+          "horizontal_scale": 1,
+          "scientific_bounds": {
+            "x": [
+              0,
+              3045.317568
+            ],
+            "y": [
+              2882,
+              4399
+            ],
+            "z": [
+              0,
+              4421.6
+            ]
+          },
+          "scalar_ranges": {
+            "slope_deg": [
+              3.6208963875711593,
+              50.75191800798209
+            ],
+            "contributing_area_m2": [
+              52598.344369800005,
+              1683147.0198336004
+            ],
+            "fill_depth_max_m": 0
+          },
+          "flow_line_object": null,
+          "has_pit_mesh": false,
+          "fill_demo": {
+            "before_center_z": 0,
+            "after_center_z": 4,
+            "center_depth_m": 4
+          }
+        },
+        "blenderOk": true
+      },
+      "pass": true
+    },
+    {
+      "id": "INT-02",
+      "title": "Blender 与 Three.js 的填洼前后中心值/填高体积一致（同一 5×5 fixture）",
+      "expected": {
+        "blender": {
+          "center_before": 0,
+          "center_after": 4,
+          "center_depth": 4,
+          "fill_volume_m3": 400,
+          "pit_before_bounds": [
+            0,
+            40,
+            0,
+            40
+          ]
+        },
+        "three": {
+          "before_center_z": 0,
+          "after_center_z": 4,
+          "fixture_center_depth_m": 4,
+          "filled_volume_m3": 400,
+          "displayed_center_z": 4,
+          "displayed_fill_depth_m": 4
+        }
+      },
+      "actual": {
+        "blenderPit": {
+          "center_before": 0,
+          "center_after": 4,
+          "center_depth": 4,
+          "fill_volume_m3": 400,
+          "pit_before_bounds": [
+            0,
+            40,
+            0,
+            40
+          ]
+        },
+        "threePit": {
+          "before_center_z": 0,
+          "after_center_z": 4,
+          "fixture_center_depth_m": 4,
+          "filled_volume_m3": 400,
+          "displayed_center_z": 4,
+          "displayed_fill_depth_m": 4
+        }
+      },
+      "pass": true
+    }
+  ],
+  "summary": {
+    "total": 10,
+    "passed": 10,
+    "failed": 0
+  },
+  "cannot_prove": "截图仅证明同源高度场/标量场被 Three.js 读取与显示；不证明 GIS 投影正确性、水文物理真实性或成片质量。",
+  "scientific_data_not_modified_by_display": true,
+  "ok": true
+}

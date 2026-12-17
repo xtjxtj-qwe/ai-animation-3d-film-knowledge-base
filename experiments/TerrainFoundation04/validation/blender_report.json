@@ -1,0 +1,124 @@
+{
+  "schema": "terrain-stage29-blender-report-v1",
+  "blender_version": "4.5.10 LTS",
+  "method": "Blender background 模式读取 data/stage29_visualization_payload.json 与 data/compare_square_5x5.json；构建科学坐标网格、写入标量顶点属性并重读顶点值核对。",
+  "input_files": [
+    "data/stage29_visualization_payload.json",
+    "data/compare_square_5x5.json"
+  ],
+  "blend_file": "renders/stage29_terrain_verified.blend",
+  "checks": [
+    {
+      "id": "BL-01",
+      "title": "读取同源高度场并构建 17×17 顶点 / 16×16 四边形科学网格",
+      "expected": {
+        "vertices": 289,
+        "faces": 256,
+        "dx_m": 190.332348,
+        "dy_m": 276.35,
+        "extent_x_m": 3045.317568,
+        "extent_y_m": 4421.6
+      },
+      "actual": {
+        "vertices": 289,
+        "faces": 256,
+        "bounds": {
+          "x_min": 0.0,
+          "x_max": 3045.317568,
+          "y_min": 0.0,
+          "y_max": 4421.6,
+          "z_min": 2882.0,
+          "z_max": 4399.0,
+          "extent_x": 3045.317568,
+          "extent_y": 4421.6
+        },
+        "max_z_diff": 0.0,
+        "max_x_diff": 0.0,
+        "max_y_diff": 0.0
+      },
+      "pass": true
+    },
+    {
+      "id": "BL-02",
+      "title": "Blender 顶点属性写入坡度/坡向/D8/汇流/填洼深度，数值与 payload 一致（float32 标量属性容差）",
+      "expected": {
+        "slope_deg_4": 26.892088308343514,
+        "contributing_area_m2_4": 1051966.8873960003,
+        "tolerance": "float32 属性相对 1e-6"
+      },
+      "actual": {
+        "slope_deg_4": 26.892087936401367,
+        "contributing_area_m2_4": 1051966.875,
+        "slope_abs_diff": 3.719421464154493e-07,
+        "area_abs_diff": 0.012396000325679779,
+        "attributes": [
+          "slope_deg",
+          "aspect_deg",
+          "d8_direction_code",
+          "upstream_cell_count",
+          "contributing_area_m2",
+          "fill_depth_m",
+          "position",
+          ".select_vert",
+          ".edge_verts",
+          ".select_edge",
+          ".select_poly",
+          "sharp_face",
+          ".corner_vert",
+          ".corner_edge"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "BL-03",
+      "title": "源数据哈希与水平/垂直尺寸核对：Blender 未修改科学数据",
+      "expected": {
+        "payload_hash": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+        "elevation_hash_reconstructed": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3"
+      },
+      "actual": {
+        "payload_source_hash": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+        "blender_reconstructed_hash": "75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3",
+        "extent_x_m": 3045.317568,
+        "extent_y_m": 4421.6,
+        "z_range_m": [
+          2882.0,
+          4399.0
+        ],
+        "scientific_data_modified_by_display": false
+      },
+      "pass": true
+    },
+    {
+      "id": "BL-04",
+      "title": "5×5 填洼前后差异：中心 z 0→4 m、depth 属性=4 m、填高体积=400 m³（同一 fixture 供 Three.js 对照）",
+      "expected": {
+        "center_before": 0.0,
+        "center_after": 4.0,
+        "center_depth": 4.0,
+        "fill_volume_m3": 400
+      },
+      "actual": {
+        "center_before": 0.0,
+        "center_after": 4.0,
+        "center_depth": 4.0,
+        "fill_volume_m3": 400,
+        "pit_before_bounds": [
+          0,
+          40,
+          0,
+          40
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "summary": {
+    "total": 4,
+    "passed": 4,
+    "failed": 0
+  },
+  "cannot_prove": "仅证明 Blender 4.5 可读取同源高度场/标量字段并按科学坐标构建网格；不证明材质、UV、动画或成片质量。",
+  "ok": true
+}
