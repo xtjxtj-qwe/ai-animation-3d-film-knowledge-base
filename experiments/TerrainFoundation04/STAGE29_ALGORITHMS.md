@@ -12,6 +12,7 @@
 - 网格尺寸 `W × H`，数组长度 `W*H`；`rowOrder = south_to_north`，`j=0` 为最南行，`j` 增大向北；索引 \(k=j\,W+i\)；X 向东、Y 向北。
 - 间距 `dx_m`、`dy_m` 为独立正有限数，**单格面积 \(A=dx\cdot dy\)**；禁止平均成单一 `cellSize`。水平/高程单位 `m`。
 - `nodata = null`；高程必须是有限数或 `null`。边界策略目前唯一允许 `open_edge`；采样布局为 `cell_centered` 或 `grid_nodes`。
+- **TASK-06**：每个样本的贡献面积由 `getSampleAreaWeights(grid)[k]=w_k` 给出。`cell_centered`：\(w_k=A\)；`grid_nodes`：角 \(A/4\)、边 \(A/2\)、内 \(A\)，无 NoData 时 \(\sum w_k=(W-1)(H-1)A\)。原始 `cellArea_m2=A` 字段保留为单格面积，不再直接作为每个节点的贡献面积。
 - 每个输出都是**新对象/新数组**，不修改输入 `grid.elevation`、元数据或哈希；测试 T-18/T-22 用逐字节快照与源文件 SHA-256 验证。
 
 算法实现边界：本文件只覆盖坡度/坡向、D8、流向图检查、Priority-Flood 填洼、汇流累积、体积/质量账本；不包含 D∞/MFD 数值实现、侵蚀、泥沙输运、水文动力学或破洼求解器。
@@ -128,7 +129,7 @@ s_{k\to n}=\frac{z_k-z_n}{L_{k\to n}},
    - 填高深度 \(d_n=z'_n-z_n\ge0\)；若 \(d_n>0\) 计 `changedCells` 并更新 `maxDepth`；
    - 以 \(z'_n\) 入堆。
 3. 弹出直至堆空；此时每个可从边界到达的有效单元都被访问，洼地被抬到最低溢出高程。
-4. 计算 \(V_{\text{fill}}=\sum_{k\in\text{valid}} \max(0,z'_k-z_k)\,A\)，其中 \(A=dx\cdot dy\)。
+4. 计算 \(V_{\text{fill}}=\sum_{k\in\text{valid}} \max(0,z'_k-z_k)\,w_k\)，其中 \(w_k= \) `getSampleAreaWeights(grid)[k]`（TASK-06：`grid_nodes` 用节点控制面积，`cell_centered` 用 \(A=dx\cdot dy\)）。`stats` 同时记录 `areaBasis` 与 `sampleControlArea_m2`。
 5. 生成**新 grid**（`id::priority-flood-filled`，新 `dataHash`，记录 `parentDataHash`）；原 grid 不变。NoData 保持 `null`，边界单元不变。
 6. 与边界不连通的有效单元（例如被 NoData 完全隔离）不会被堆访问：保留原高程，不计入填高体积，`stats.unprocessedCells`/`unprocessedIndices` 明确报告（T-12 验证 1 个未处理）。
 
@@ -154,17 +155,23 @@ s_{k\to n}=\frac{z_k-z_n}{L_{k\to n}},
 
 输入为合法 grid + 合法无环 D8 `directions`；`flowAccumulation` 先调用 `analyzeFlowGraph`，若非法/有环则**抛出错误**（T-15），不静默纠正。
 
-对每个有效单元初始化
+对每个有效单元初始化（TASK-06 修正）
 
 \[
-C_k=1,\qquad A_k=A_{\text{cell}}=dx\cdot dy.
+C_k=1,\qquad A_k=w_k=\texttt{getSampleAreaWeights(grid)}[k].
 \]
 
-建立出边 `k -> down[k]`（仅 1～8 方向）与入度 `indeg`；用 Kahn 拓扑排序：所有有效入度 0 单元先入队，弹出时将 \(C_k,A_k\) 累加到下游并递减下游入度；全部有效单元必须被处理（`processed===validCells`），否则抛错。输出：
+建立出边 `k -> down[k]`（仅 1～8 方向）与入度 `indeg`；用 Kahn 拓扑排序：所有有效入度 0 单元先入队，弹出时将 \(C_k,A_k\) 累加到下游并递减下游入度；全部有效单元必须被处理（`processed===validCells`），否则抛错。每个节点只把自己的 \(w_k\) 计入一次：
 
-- `upstreamCellCount[k]`：包含自身在内的上游单元数（NoData 为 `null`）；
-- `contributingArea_m2[k] = upstreamCellCount[k] * cellArea_m2`（使用实际 \(dx\cdot dy\)，**不是把单元数量当面积**）；
-- `stats`：最大上游单元/面积、出口数、出口终端面积和、未解析 sink 终端面积和、有效总面积、分区残差与 `partitionConserved`。
+\[
+A_k^{\text{terminal}} = w_k + \sum_{u\to^* k} A_u^{\text{terminal}}.
+\]
+
+输出：
+
+- `upstreamCellCount[k]`：包含自身在内的上游**节点数量**（NoData 为 `null`）；
+- `contributingArea_m2[k]`：按节点控制面积累加的贡献面积（`cell_centered` 退化为 `upstreamCellCount[k]*dx*dy`；`grid_nodes` 不再等于节点数乘 `cellArea_m2`）；
+- `stats`：`areaBasis`、`nodeControlAreaTotal_m2`、最大上游节点/面积、出口数、出口终端面积和、未解析 sink 终端面积和、有效总面积、分区残差与 `partitionConserved`。
 
 分区守恒检查：
 
@@ -176,8 +183,9 @@ C_k=1,\qquad A_k=A_{\text{cell}}=dx\cdot dy.
 
 ### 5.2 验证与限制
 
-- T-07 平面坡面：边界全 outlet，中心指向 E，出口累积 2 单元、面积 \(2A\)；T-08 多支流：南边界中心出口累积 10 单元；T-16 \(dx=100,dy=300\) 两单元出口面积 60,000 m²；T-11 NoData 隔离后 20 有效单元面积分区守恒；T-12 孤立 sink 面积 1 单元且守恒。
-- 真实 DEM：289 有效单元、64 边界出口、最大上游 32 单元、最大贡献面积 1,683,147.0198336004 m²；`outletTerminalArea_m2=15,200,921.522872208 m²`、`totalValidArea_m2=15,200,921.522872202 m²`（采样计费包络，289×52,598.3443698；不是 16×16 物理足迹 13,465,176.1586688 m²）。
+- T-07 平面坡面（cell_centered）：边界全 outlet，中心指向 E，出口累积 2 单元、面积 \(2A\)；T-08 多支流：南边界中心出口累积 10 单元；T-16 \(dx=100,dy=300\) 两单元出口面积 60,000 m²；T-11 NoData 隔离后 20 有效单元面积分区守恒；T-12 孤立 sink 面积 1 单元且守恒。这些合成算例均为 `cell_centered`，口径保持不变。
+- **NAF-01～04（TASK-06 新增节点汇流解析算例）**：3×3 节点平面中心权重 200 → E 出口 300 m²、终端和 800 m² = 4 单元物理足迹；\(dx=10,dy=30\) 时按 \(A=300\) 缩放为 450/1200 m²；4×4 上游内部节点置 NoData 后其 100 m² 不再计入下游出口；真实 17×17 节点终端面积 = 13,465,176.1586688 m² 物理足迹。
+- 真实 DEM（修正后）：289 有效节点、64 边界 outlet、最大上游 32 节点、最大贡献面积 **1,656,847.8476487002 m²**；`outletTerminalArea_m2=13,465,176.158668797 m²`、`totalValidArea_m2=13,465,176.158668835 m²`（节点控制面积 = 16×16 物理足迹）。修正前等权值分别为 1,683,147.0198336004 / 15,200,921.522872208 / 15,200,921.522872202 m²（17×17 采样包络），仅作历史对照，不再作为物理贡献面积。
 - **尚未做**：D∞/MFD 分数累积、完整河网矢量/Strahler 分级、实际流域面/分水岭分割、汇流单位转换（流量 m³/s 需要降水/径流参数，本阶段没有）、边界闭合/无限外部汇策略对照（GAP-201/GAP-207）。
 - 与 WhiteboxTools 的差异：WBT `D8FlowAccumulation` 不把全部边界单元强制为 outlet，内部累积包含边界来水；本阶段 `open_edge` 策略不同，WB-02 明确记录为策略差异而不伪造相等。
 
@@ -188,20 +196,29 @@ C_k=1,\qquad A_k=A_{\text{cell}}=dx\cdot dy.
 单期“高于基准面”体积（仅作账本接口）：
 
 \[
-V_{\text{above datum}}=\sum_{k\in\text{valid}} z_k\,A,\qquad A=dx\,dy\ \text{(m}^2\text{)},\quad z\ \text{(m)},\quad V\ \text{(m}^3\text{)}.
+V_{\text{above datum}}=\sum_{k\in\text{valid}} z_k\,w_k,\qquad w_k=\texttt{getSampleAreaWeights(grid)}[k]\ \text{(m}^2\text{)},\quad z\ \text{(m)},\quad V\ \text{(m}^3\text{)}.
 \]
 
 两期差分体积：
 
 \[
-\Delta V=\sum_{k\in\text{valid before}\cap\text{valid after}} (z_{\text{after},k}-z_{\text{before},k})\,A.
+\Delta V=\sum_{k\in\text{valid before}\cap\text{valid after}} (z_{\text{after},k}-z_{\text{before},k})\,w_k.
 \]
 
-`volumeLedger` 检查前后网格几何（width/height/dx/dy/rowOrder）一致；NoData 排除；若前后有效掩膜不同，记录 `nodataMaskMismatchCells` 并令 `ledgerConsistent=false`。默认容差 \(\max(10^{-9},10^{-12}|V_{\text{before}}|)\)（m³），可传入 `expectedDeltaVolume_m3` 与 `tolerance_m3` 计算 `residual_m3`。绝对体积依赖高程基准；不得把不同基准/不同范围/不同网格的面积直接相减。
+TASK-06 修正：`cell_centered` 的 \(w_k=dx\,dy\) 保持原口径；`grid_nodes` 用节点控制面积，使完整 17×17 节点网格的积分等效于 16×16 个物理单元，而不是 289 个完整单元。
+
+`volumeLedger` 先调用 `assertSameGridGeometry(before, after)`，逐项强制检查以下 15 个字段，任一不一致即**抛错拒绝**，不静默计算：
+
+```text
+width, height, dx_m, dy_m, rowOrder, samplingLayout, cellCountX, cellCountY,
+xOrigin_m, yOrigin_m, horizontalCrs, horizontalUnit, verticalUnit, verticalDatum, boundaryPolicy
+```
+
+NoData 排除；若前后有效掩膜不同，记录 `nodataMaskMismatchCells` 与 `nodataMaskMismatchArea_m2` 并令 `ledgerConsistent=false`，绝不把缺失节点面积重复计入或漏计后仍声称守恒。默认容差 \(\max(10^{-9},10^{-12}|V_{\text{before}}|)\)（m³），可传入 `expectedDeltaVolume_m3` 与 `tolerance_m3` 计算 `residual_m3`。绝对体积依赖高程基准；不得把不同基准/不同范围/不同网格的面积直接相减。
 
 ### 6.2 填洼与质量账本
 
-- `fillLedger(originalGrid, fillResult)`：令 expected = `filledVolume_m3`，核对通用差分账本、边界不变、NoData 不变、深度非负；`conserved` 为所有条件合取。真实 DEM 填高体积 0、账本残差 0、容差约 0.05607 m³；5×5 含 NoData 夹具体积 400 m³、守恒。
+- `fillLedger(originalGrid, fillResult)`：令 expected = `filledVolume_m3`，核对通用差分账本、边界不变、NoData 不变、深度非负；`conserved` 为所有条件合取。真实 DEM（节点控制面积）填高体积 0、账本 before=after=50,332,052,655.52453 m³、残差 0、容差约 0.05033 m³；5×5 cell_centered 含 NoData 夹具体积 400 m³、守恒。修正前等权基准体积 56,065,785,025.69032 m³ 仅作历史对照。
 - `massLedger(volumeDelta_m3, {rho_s_kg_m3, porosity})`：
   \[
   \rho_b=\rho_s(1-\lambda),\qquad V_s=(1-\lambda)\Delta V,\qquad m_b=\rho_b\Delta V=\rho_s V_s.
@@ -223,8 +240,17 @@ V_{\text{above datum}}=\sum_{k\in\text{valid}} z_k\,A,\qquad A=dx\,dy\ \text{(m}
 | 坡度/坡向 | \(O(WH)\) | 非等距、dx/dy 交换、解析平面、边界/NoData 单侧差分（T-03/04） |
 | D8 | \(O(WH)\) + 平坦 BFS \(O(WH)\) | NoData 隔离、孤立 sink、全平坦、1e6 异常峰、非法/环流图（T-05～08/11～15） |
 | Priority-Flood | \(O(WH\log(WH))\) | 边界低点、内部洼地、NoData 隔离、未处理孤立单元、输入不变（T-09/10/12/17/18/19） |
-| Flow Accumulation | \(O(WH)\) 拓扑 | 循环图拒算、NoData 面积守恒、非等距 cellArea（T-11/15/16） |
-| 体积/质量账本 | \(O(WH)\) | 掩膜不一致、NoData 排除、残差/容差、质量代数一致（T-19） |
+| Flow Accumulation | \(O(WH)\) 拓扑 | 循环图拒算、NoData 面积守恒、非等距 cellArea（T-11/15/16）、节点控制面积解析（NAF-01～04） |
+| 体积/质量账本 | \(O(WH)\) | 掩膜不一致、NoData 排除、残差/容差、质量代数一致（T-19）、节点控制面积积分（NAV-01～07） |
+| 几何一致性 | \(O(1)\) × 15 字段 | 原点/CRS/基准/布局/cellCount/dx/dy/单位/边界策略不一致均拒绝（GM-01～15） |
 | 数据适配 | \(O(WH)\) | 10 类非法契约、ASCII 翻转/缺行、Stage27 源哈希（T-20/21/22） |
+
+## 9. TASK-06 修正小结（独立审核定点修正，不启动新阶段）
+
+1. 面积权重统一为 `getSampleAreaWeights(grid)`，节点网格用角 \(A/4\)、边 \(A/2\)、内 \(A\) 的节点控制面积；`flowAccumulation` 改为 \(A_k=w_k+\sum A_{\text{up}}\)，每个节点只计入自身一次，保留 `upstreamCellCount`。
+2. `computeVolume`、`volumeLedger`、`fillLedger`、`fillDepressionsPriorityFlood` 的填高体积统一使用 \(w_k\)；`cell_centered` 的 400 m³ 合成算例保持不变。
+3. `volumeLedger` 前置 `assertSameGridGeometry()` 检查 15 个几何/基准字段；不同原点、坐标参考、高程基准、采样布局、cellCount、dx/dy 等明确抛错。
+4. NoData 掩膜不一致显式记录 `nodataMaskMismatchCells`/`nodataMaskMismatchArea_m2` 并判不守恒，不重复计入也不漏计后错误守恒。
+5. 独立解析算例：NAW-01～04、NAF-01～04、NAV-01～07、GM-01～15；Landlab LL-04 核对 `cell_area_at_node` 语义差异（Landlab 仅 core 节点得完整单元面积，边界为 0；本阶段为含边界的节点控制分区），不冒充定义一致。
 
 **真实性边界**：以上全部为 **P1_KINEMATIC_MASS_TRANSFER** 的规则化几何/拓扑/代数实现；D8 与 Priority-Flood 是 DEM conditioning 与地形分析算法，不是完整水文模型；不得声称“已实现真实水文模拟”“真实河流侵蚀”“真实泥沙输运”或 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。D∞、MFD、破洼与真实侵蚀仍为未实现/未验证研究项（GAP-201～207）。

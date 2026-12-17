@@ -105,13 +105,62 @@ def main():
          "drainage_area_interior_m2": (inner3_ll * nu["cellArea_m2"]).tolist(), "equal_to_our": eq3},
         eq3 and float(g3.dx) == 100.0 and float(g3.dy) == 200.0)
 
+    # 4) TASK-06: grid_nodes 控制面积权重的手工解析算例 + Landlab 节点/面积语义核对。
+    #    注意：Landlab RasterModelGrid 的 cell_area_at_node 只把完整单元面积给 core 节点，
+    #    边界节点为 0；本阶段 grid_nodes 采用角 1/4、边 1/2、内 1 的 Voronoi 控制面积。
+    #    二者不是同一定义，不得因“内部节点都是 dx*dy”就宣布整体一致。
+    dx4, dy4 = 10.0, 20.0
+    W4, H4 = 3, 3
+    A4 = dx4 * dy4
+    manual_weights = []
+    for j in range(H4):
+        for i in range(W4):
+            x_edge = i in (0, W4 - 1)
+            y_edge = j in (0, H4 - 1)
+            manual_weights.append(A4 / 4 if (x_edge and y_edge) else (A4 / 2 if (x_edge or y_edge) else A4))
+    g4 = RasterModelGrid((H4, W4), xy_spacing=(dx4, dy4))
+    ll_area_at_node = np.asarray(g4.cell_area_at_node, dtype=float)
+    ll_core_area = float(ll_area_at_node[H4 // 2 * W4 + W4 // 2])
+    ll_boundary_area = float(ll_area_at_node[0])
+    ll_total = float(ll_area_at_node.sum())
+    manual_total = float(sum(manual_weights))
+    analytic_ok = (
+        manual_weights[0] == A4 / 4 and manual_weights[1] == A4 / 2 and manual_weights[4] == A4
+        and abs(manual_total - (W4 - 1) * (H4 - 1) * A4) < 1e-12
+        and abs(manual_total - W4 * H4 * A4) > 1e-6
+    )
+    # Landlab 语义核对：core 节点与本阶段内部节点权重同为完整 A；边界为 0（与本阶段 1/4、1/2 不同）。
+    semantics_recorded = (
+        abs(ll_core_area - A4) < 1e-12 and ll_boundary_area == 0.0
+        and abs(ll_total - (W4 - 2) * (H4 - 2) * A4) < 1e-12
+        and abs(ll_total - manual_total) > 1e-6
+    )
+    add("LL-04", "grid_nodes 控制面积手工解析算例 + Landlab cell_area_at_node 语义核对（差异显式记录）",
+        {
+            "manual_node_weights_m2": manual_weights,
+            "manual_total_m2": manual_total,
+            "physical_footprint_m2": (W4 - 1) * (H4 - 1) * A4,
+            "equal_weight_envelope_m2": W4 * H4 * A4,
+            "definition": "corner=A/4, edge=A/2, interior=A (node-control/Voronoi partition)"
+        },
+        {
+            "landlab_cell_area_at_node_m2": ll_area_at_node.reshape(H4, W4).tolist(),
+            "landlab_core_area_m2": ll_core_area,
+            "landlab_boundary_area_m2": ll_boundary_area,
+            "landlab_total_m2": ll_total,
+            "landlab_number_of_cells": int(g4.number_of_cells),
+            "difference": "Landlab RasterModelGrid 仅 core 节点获得完整单元面积，边界节点为 0；本阶段为含边界的节点控制面积分区，总和控制物理足迹 (W-1)*(H-1)*A，而 Landlab 为 (W-2)*(H-2)*A。两者内部节点相同但整体定义不同，不宣布一致。",
+            "analytic_ok": analytic_ok
+        },
+        analytic_ok and semantics_recorded)
+
     result["summary"] = {
         "total": len(result["checks"]),
         "passed": sum(1 for c in result["checks"] if c["pass"]),
         "failed": sum(1 for c in result["checks"] if not c["pass"]),
     }
     result["ok"] = result["summary"]["failed"] == 0
-    result["cannot_prove"] = "仅对照这 3 个小算例的填洼/内部 D8 汇流；边界/平坦区策略和 Landlab 默认边界处理不同，不外推到真实流域水文精度。"
+    result["cannot_prove"] = "仅对照这些小算例的填洼/内部 D8 汇流与节点面积定义；边界/平坦区策略和 Landlab 默认边界处理不同，Landlab cell_area_at_node 与本阶段 grid_nodes 控制面积为不同定义，不外推到真实流域水文精度。"
     OUT.parent.mkdir(parents=True, exist_ok=True)
     OUT.write_text(json.dumps(result, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(json.dumps({"tool": "Landlab", "version": result["version"], "summary": result["summary"], "ok": result["ok"]}, ensure_ascii=False))

@@ -1,7 +1,8 @@
 #!/usr/bin/env node
 /**
  * Stage 29 全量测试入口（Node 侧）。
- * 顺序：算法 22 → 真实 DEM 6 → Three.js/跨引擎 10（覆盖 threejs_report.json）→ 文档/引用/保护 20。
+ * 顺序：算法 22 → 真实 DEM 6 → TASK-06 节点权重/汇流 8 → TASK-06 节点体积 7 → TASK-06 几何负向 15
+ *       → Three.js/跨引擎 10（覆盖 threejs_report.json）→ 文档/引用/保护 20。
  * 外部对照（Landlab / WhiteboxTools）与 Blender 报告由各自脚本生成；run_all 只读取其 validation JSON 计数并汇总，
  * 不会伪称重新运行了外部工具。文档检查绑定运行时的实际 HEAD（checked_head）。
  */
@@ -46,6 +47,8 @@ function loadSummary(rel) {
 const runs = [];
 runs.push(run('algorithms', ['tests/test_terrain_algorithms.mjs']));
 runs.push(run('real_dem', ['tests/test_real_dem.mjs']));
+runs.push(run('node_area_weights', ['tests/test_node_area_weights.mjs']));
+runs.push(run('geometry_mismatch', ['tests/test_geometry_mismatch.mjs']));
 runs.push(run('browser_threejs', ['tests/test_browser_qa.mjs']));
 runs.push(run('documents_references_protection', ['tests/test_documents.mjs']));
 
@@ -67,6 +70,9 @@ const summary = {
   suites: {
     algorithms: loadSummary('stage29_algorithm_tests.json'),
     real_dem: loadSummary('stage29_real_dem_check.json'),
+    node_area_weights: loadSummary('stage29_node_area_weights.json'),
+    node_volume_ledger: loadSummary('stage29_node_volume_ledger.json'),
+    geometry_mismatch: loadSummary('stage29_geometry_mismatch_tests.json'),
     landlab: loadSummary('landlab_comparison.json'),
     whitebox: loadSummary('whitebox_comparison.json'),
     blender: loadSummary('blender_report.json'),

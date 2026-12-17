@@ -1,8 +1,8 @@
 {
   "schema": "terrain-stage29-test-report-v1",
   "suite": "Stage 29 terrain algorithms",
-  "started_at": "2026-12-17T07:50:53.041Z",
-  "finished_at": "2026-12-17T07:50:53.109Z",
+  "started_at": "2026-12-17T08:29:50.154Z",
+  "finished_at": "2026-12-17T08:29:50.181Z",
   "total": 22,
   "passed": 22,
   "failed": 0,
@@ -47,6 +47,7 @@
           "cellCountX": 2,
           "cellCountY": 2,
           "planarArea_m2": 210393.37747920002,
+          "sampleControlArea_m2": 210393.37747920002,
           "cellAccountingEnvelopeArea_m2": 210393.37747920002,
           "note": "单元中心栅格：物理足迹与样本单元数均为 W*H。"
         }
@@ -326,7 +327,7 @@
       "expected": "r1 === r2",
       "actual": {
         "equal": true,
-        "bytes": 6178
+        "bytes": 6475
       },
       "pass": true,
       "cannot_prove": ""
@@ -500,26 +501,32 @@
           "validCells": 289,
           "processedCells": 289,
           "cellArea_m2": 52598.344369800005,
+          "samplingLayout": "grid_nodes",
+          "areaBasis": "node_control_area_corner_quarter_edge_half_interior_full",
+          "nodeControlAreaTotal_m2": 13465176.158668835,
           "maxUpstreamCells": 32,
-          "maxContributingArea_m2": 1683147.0198336004,
+          "maxContributingArea_m2": 1656847.8476487002,
           "outletCount": 64,
-          "outletTerminalArea_m2": 15200921.522872208,
+          "outletTerminalArea_m2": 13465176.158668797,
           "unresolvedSinkTerminalArea_m2": 0,
-          "totalValidArea_m2": 15200921.522872202,
-          "partitionResidual_m2": -5.587935447692871e-9,
+          "totalValidArea_m2": 13465176.158668835,
+          "partitionResidual_m2": 3.725290298461914e-8,
           "partitionConserved": true
         },
         "filledAcc": {
           "validCells": 289,
           "processedCells": 289,
           "cellArea_m2": 52598.344369800005,
+          "samplingLayout": "grid_nodes",
+          "areaBasis": "node_control_area_corner_quarter_edge_half_interior_full",
+          "nodeControlAreaTotal_m2": 13465176.158668835,
           "maxUpstreamCells": 32,
-          "maxContributingArea_m2": 1683147.0198336004,
+          "maxContributingArea_m2": 1656847.8476487002,
           "outletCount": 64,
-          "outletTerminalArea_m2": 15200921.522872208,
+          "outletTerminalArea_m2": 13465176.158668797,
           "unresolvedSinkTerminalArea_m2": 0,
-          "totalValidArea_m2": 15200921.522872202,
-          "partitionResidual_m2": -5.587935447692871e-9,
+          "totalValidArea_m2": 13465176.158668835,
+          "partitionResidual_m2": 3.725290298461914e-8,
           "partitionConserved": true
         },
         "fillVolume": 0,
@@ -532,7 +539,7 @@
     }
   ],
   "runtime": {
-    "node": "v22.23.2",
+    "node": "v22.23.4",
     "platform": "win32",
     "arch": "x64"
   },

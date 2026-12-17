@@ -1,0 +1,901 @@
+{
+  "schema": "terrain-stage29-task06-summary-v1",
+  "task": "TASK-06 独立审核修正：节点网格面积权重与体积账本几何一致性",
+  "generated_at_utc": "2026-12-17T08:29:49.612Z",
+  "runtime": {
+    "node": "v22.23.4",
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "git": {
+    "pre_fix_head": "50646b17908585657ef0667b09e53fdcbef0a81a",
+    "baseline_stage28": "2339c06f8b8953967c77b45e996d132cfea07b8c",
+    "head_at_generation": "50646b17908585657ef0667b09e53fdcbef0a81a",
+    "branch": "learning/terrain-foundation-04",
+    "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+    "note": "内容冻结提交之后再生成最终证据提交；本 JSON 的 head_at_generation 与报告中的内容冻结/最终 HEAD 分别记录，避免自引用。"
+  },
+  "tools": {
+    "landlab_version": "2.12.0",
+    "whitebox_tool": "WhiteboxTools (open core) + whitebox Python frontend",
+    "blender_version": "4.5.10 LTS"
+  },
+  "suites": [
+    {
+      "file": "stage29_node_area_weights.json",
+      "available": true,
+      "total": 8,
+      "passed": 8,
+      "failed": 0,
+      "ok": true,
+      "started_at": "2026-12-17T08:28:41.830Z",
+      "finished_at": "2026-12-17T08:28:41.845Z"
+    },
+    {
+      "file": "stage29_node_volume_ledger.json",
+      "available": true,
+      "total": 7,
+      "passed": 7,
+      "failed": 0,
+      "ok": true,
+      "started_at": "2026-12-17T08:28:41.832Z",
+      "finished_at": "2026-12-17T08:28:41.853Z"
+    },
+    {
+      "file": "stage29_geometry_mismatch_tests.json",
+      "available": true,
+      "total": 15,
+      "passed": 15,
+      "failed": 0,
+      "ok": true,
+      "started_at": "2026-12-17T08:28:41.994Z",
+      "finished_at": "2026-12-17T08:28:42.004Z"
+    }
+  ],
+  "total": 30,
+  "passed": 30,
+  "failed": 0,
+  "ok": true,
+  "totals": {
+    "suites": 3,
+    "total": 30,
+    "passed": 30,
+    "failed": 0,
+    "all_ok": true
+  },
+  "math_definition": {
+    "cell_centered": "w_k = dx*dy",
+    "grid_nodes": "w_k = dx*dy/4 (corner), dx*dy/2 (edge), dx*dy (interior); sum = (W-1)*(H-1)*dx*dy when no NoData",
+    "accumulation": "C_k_terminal = w_k + sum(C_upstream_terminal)",
+    "volume_delta": "sum((z_after - z_before) * w_k)",
+    "geometry_assertion_fields": 15,
+    "nodata": "NoData weight = 0; mask mismatch reported, never silently conserved"
+  },
+  "before_after_real_dem": {
+    "source_head": "50646b17908585657ef0667b09e53fdcbef0a81a",
+    "node_control_area_m2": {
+      "before_equal_weight": 15200921.522872208,
+      "after": 13465176.158668797,
+      "physical_footprint": 13465176.158668801
+    },
+    "max_contributing_area_m2": {
+      "before": 1683147.0198336004,
+      "after": 1656847.8476487002
+    },
+    "outlet_terminal_area_m2": {
+      "before": 15200921.522872208,
+      "after": 13465176.158668797
+    },
+    "accumulation_residual_m2": {
+      "before": -5.587935447692871e-9,
+      "after": 3.725290298461914e-8
+    },
+    "volume_above_datum_m3": {
+      "before_equal_weight": 56065785025.69032,
+      "after": 50332052655.52453
+    },
+    "fill_volume_m3": {
+      "before": 0,
+      "after": 0
+    },
+    "volume_tolerance_m3": {
+      "before": 0.056065785025690325,
+      "after": 0.050332052655524526
+    },
+    "ledger_geometry_fields": {
+      "before": 5,
+      "after": 15
+    }
+  },
+  "analytic_cases": [
+    {
+      "id": "NAW-01",
+      "area": "节点面积权重",
+      "title": "3×3 grid_nodes：角 50、边 100、中心 200 m²，总和 800 m² = 4 个完整单元",
+      "method": "getSampleAreaWeights + sampleAreaLedger",
+      "expected": {
+        "weights": [
+          [
+            50,
+            100,
+            50
+          ],
+          [
+            100,
+            200,
+            100
+          ],
+          [
+            50,
+            100,
+            50
+          ]
+        ],
+        "total_m2": 800,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full"
+      },
+      "actual": {
+        "weights": [
+          [
+            50,
+            100,
+            50
+          ],
+          [
+            100,
+            200,
+            100
+          ],
+          [
+            50,
+            100,
+            50
+          ]
+        ],
+        "total_m2": 800,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full",
+        "footprint_m2": 800,
+        "fullMatch": true
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAW-02",
+      "area": "节点面积权重",
+      "title": "17×17 grid_nodes：有效控制面积 = 16×16 物理足迹，而不是 17×17 采样计费包络",
+      "method": "getSampleAreaWeights(17×17) 解析求和",
+      "expected": {
+        "physical_m2": 13465176.158668801,
+        "envelope_m2": 15200921.522872202,
+        "sampleCount": 289
+      },
+      "actual": {
+        "total_m2": 13465176.158668835,
+        "physical_m2": 13465176.158668801,
+        "envelope_m2": 15200921.522872202,
+        "sampleCount": 289,
+        "fullMatch": true
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAW-03",
+      "area": "cell_centered 口径",
+      "title": "cell_centered：每样本权重 = dx*dy=100 m²；5×5 中心 0→4 填洼体积仍为 400 m³",
+      "method": "getSampleAreaWeights + fillDepressionsPriorityFlood + fillLedger",
+      "expected": {
+        "weightEach_m2": 100,
+        "total_m2": 2500,
+        "fillVolume_m3": 400,
+        "conserved": true
+      },
+      "actual": {
+        "weightEach_m2": 100,
+        "total_m2": 2500,
+        "fillVolume_m3": 400,
+        "ledgerDelta_m3": 400,
+        "conserved": true,
+        "areaBasis": "full_cell_dx_times_dy"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAW-04",
+      "area": "NoData 面积权重",
+      "title": "5×5 节点网格角/边/内各 1 个 NoData：有效控制面积 = 1600-25-50-100 = 1425 m²，缺失权重为 0 且不被重计",
+      "method": "getSampleAreaWeights + sampleAreaLedger",
+      "expected": {
+        "full_m2": 1600,
+        "expected_m2": 1425,
+        "nodata": 3,
+        "zeroWeightsAt": [
+          0,
+          2,
+          12
+        ]
+      },
+      "actual": {
+        "actual_m2": 1425,
+        "controlArea_m2": 1425,
+        "nodataCount": 3,
+        "weightsAtNodata": [
+          0,
+          0,
+          0
+        ],
+        "controlLessThanFootprint": true
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAF-01",
+      "area": "节点汇流面积",
+      "title": "3×3 节点平面：中心权重 200 → E 出口贡献 300 m²；出口终端和 = 800 m² = 2×2 物理足迹",
+      "method": "routeD8 + flowAccumulation（手工推导 C_k=w_k+ΣC_up）",
+      "expected": {
+        "centerWeight_m2": 200,
+        "centerDirCode": 1,
+        "outletArea_m2": 300,
+        "terminalSum_m2": 800,
+        "conserved": true
+      },
+      "actual": {
+        "centerDir": 1,
+        "centerArea": 200,
+        "outletArea": 300,
+        "terminalSum": 800,
+        "totalValid": 800,
+        "conserved": true,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAF-02",
+      "area": "节点汇流面积",
+      "title": "不同 dx/dy（10×20 与 10×30）：出口贡献 = 1.5A、终端和 = 4A，随 A=dx*dy 正确缩放",
+      "method": "两组解析平面分别 routeD8 + flowAccumulation",
+      "expected": {
+        "case1": {
+          "A": 200,
+          "outlet": 300,
+          "terminal": 800
+        },
+        "case2": {
+          "A": 300,
+          "outlet": 450,
+          "terminal": 1200
+        }
+      },
+      "actual": [
+        {
+          "dx": 10,
+          "dy": 20,
+          "A": 200,
+          "outletArea": 300,
+          "terminal": 800,
+          "conserved": true
+        },
+        {
+          "dx": 10,
+          "dy": 30,
+          "A": 300,
+          "outletArea": 450,
+          "terminal": 1200,
+          "conserved": true
+        }
+      ],
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAF-03",
+      "area": "NoData 汇流面积",
+      "title": "4×4 节点平面：上游内部节点 (1,1) 置 NoData 后，其 100 m² 控制面积不再计入下游出口 (3,1)",
+      "method": "routeD8 + flowAccumulation（full vs upstream NoData）",
+      "expected": {
+        "fullOutlet_m2": 250,
+        "nodataOutlet_m2": 150,
+        "difference_m2": 100,
+        "fullTerminal_m2": 900,
+        "nodataTerminal_m2": 800,
+        "bothConserved": true
+      },
+      "actual": {
+        "fullOutlet_m2": 250,
+        "nodataOutlet_m2": 150,
+        "difference_m2": 100,
+        "fullTerminal_m2": 900,
+        "nodataTerminal_m2": 800,
+        "fullConserved": true,
+        "nodataConserved": true,
+        "nodataDir": -1,
+        "nodataArea": null
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAF-04",
+      "area": "真实 DEM 节点汇流",
+      "title": "Stage 27 17×17 节点：出口终端面积 = 16×16 物理足迹 13,465,176.1586688 m²，非 17×17 等权包络",
+      "method": "loadStage27RealDem + routeD8 + flowAccumulation",
+      "expected": {
+        "terminal_m2": 13465176.158668801,
+        "notEnvelope_m2": 15200921.522872202,
+        "conserved": true
+      },
+      "actual": {
+        "terminal_m2": 13465176.158668797,
+        "totalValid_m2": 13465176.158668835,
+        "envelope_m2": 15200921.522872202,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full",
+        "conserved": true
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-01",
+      "area": "节点体积",
+      "title": "3×3 常数高程 z=10：体积 = 10×800 = 8000 m³（物理足迹 4 单元，不是 9 单元 18000）",
+      "method": "computeVolume（节点控制面积加权）",
+      "expected": {
+        "volume_m3": 8000,
+        "area_m2": 800
+      },
+      "actual": {
+        "volume_m3": 8000,
+        "area_m2": 800,
+        "cellArea_m2": 200,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-02",
+      "area": "节点体积",
+      "title": "线性平面解析积分：V = 物理足迹 × 四角平均高程 = 800 × 2.5 = 2000 m³",
+      "method": "computeVolume vs 双线性解析积分",
+      "expected": {
+        "analytic_m3": 2000,
+        "cornerZ": [
+          0,
+          1,
+          4,
+          5
+        ]
+      },
+      "actual": {
+        "computed_m3": 2000,
+        "residual_m3": 0
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-03",
+      "area": "节点体积账本",
+      "title": "填高角/边/内节点的 ΔV 分别为 200/400/800 m³（Δz=4 × 权重 50/100/200）",
+      "method": "volumeLedger(before, after) 三类节点",
+      "expected": {
+        "cases": [
+          {
+            "name": "corner",
+            "expected_m3": 200
+          },
+          {
+            "name": "edge",
+            "expected_m3": 400
+          },
+          {
+            "name": "interior",
+            "expected_m3": 800
+          }
+        ]
+      },
+      "actual": [
+        {
+          "name": "corner",
+          "expected_m3": 200,
+          "delta_m3": 200,
+          "residual_m3": 0,
+          "includedArea_m2": 800,
+          "conserved": true
+        },
+        {
+          "name": "edge",
+          "expected_m3": 400,
+          "delta_m3": 400,
+          "residual_m3": 0,
+          "includedArea_m2": 800,
+          "conserved": true
+        },
+        {
+          "name": "interior",
+          "expected_m3": 800,
+          "delta_m3": 800,
+          "residual_m3": 0,
+          "includedArea_m2": 800,
+          "conserved": true
+        }
+      ],
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-04",
+      "area": "节点填洼账本",
+      "title": "5×5 节点洼地：算法 filledVolume、手工逐节点加权体积与 fillLedger 三者一致",
+      "method": "fillDepressionsPriorityFlood + Σ(depth*weight) + fillLedger",
+      "expected": {
+        "manual_m3": 1300,
+        "conserved": true
+      },
+      "actual": {
+        "algorithm_m3": 1300,
+        "manual_m3": 1300,
+        "ledger_m3": 1300,
+        "residual_m3": 0,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full",
+        "conserved": true
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-05",
+      "area": "真实 DEM 体积",
+      "title": "17×17 节点：修正后基准体积 = 50,332,052,655.52453 m³（修正前等权 56,065,785,025.69032 m³）；填洼 0 守恒",
+      "method": "computeVolume(grid_nodes) vs 旧等权 stub + fillLedger",
+      "expected": {
+        "corrected_m3": 50332052655.52453,
+        "old_equal_weight_m3": 56065785025.69032,
+        "physicalFootprint_m2": 13465176.158668801,
+        "fillVolume_m3": 0,
+        "conserved": true
+      },
+      "actual": {
+        "corrected_m3": 50332052655.52453,
+        "old_equal_weight_m3": 56065785025.69032,
+        "controlArea_m2": 13465176.158668835,
+        "footprint_m2": 13465176.158668801,
+        "fillVolume_m3": 0,
+        "ledgerBefore_m3": 50332052655.52453,
+        "residual_m3": 0,
+        "conserved": true
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-06",
+      "area": "掩膜不一致",
+      "title": "中心节点在 after 变 NoData：maskMismatch=1、ledgerConsistent=false，有效控制面积+错配面积=完整足迹且不重计",
+      "method": "volumeLedger(before, afterNoData)",
+      "expected": {
+        "maskMismatchCells": 1,
+        "ledgerConsistent": false,
+        "included_m2": 300,
+        "mismatch_m2": 100,
+        "sum_m2": 400
+      },
+      "actual": {
+        "maskMismatchCells": 1,
+        "maskMismatchArea_m2": 100,
+        "includedArea_m2": 300,
+        "sum_m2": 400,
+        "fullFootprint_m2": 400,
+        "ledgerConsistent": false,
+        "delta_m3": 0
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-07",
+      "area": "质量账本回归",
+      "title": "cell_centered 400 m³ 保持：干容重 1590 kg/m³、固体质量 636,000 kg、代数一致",
+      "method": "massLedger(400, ρs=2650, λ=0.4)",
+      "expected": {
+        "rhoBulk": 1590,
+        "solidMass_kg": 636000,
+        "algebraic": true
+      },
+      "actual": {
+        "rhoBulk": 1590,
+        "solidMass_kg": 636000,
+        "algebraic": true
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-01",
+      "area": "网格一致性负向",
+      "title": "xOrigin_m 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "xOrigin_m"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on xOrigin_m (0 != 1)"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-02",
+      "area": "网格一致性负向",
+      "title": "yOrigin_m 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "yOrigin_m"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on yOrigin_m (0 != 1)"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-03",
+      "area": "网格一致性负向",
+      "title": "horizontalCrs 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "horizontalCrs"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on horizontalCrs (\"local_cartesian_meters\" != \"EPSG:4326\")"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-04",
+      "area": "网格一致性负向",
+      "title": "verticalDatum 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "verticalDatum"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on verticalDatum (\"local_reference_zero\" != \"EGM2008\")"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-05",
+      "area": "网格一致性负向",
+      "title": "samplingLayout 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "samplingLayout"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on samplingLayout (\"cell_centered\" != \"grid_nodes\"); cellCountX (3 != 2); cellCountY (3 != 2)"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-06",
+      "area": "网格一致性负向",
+      "title": "dx_m 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "dx_m"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on dx_m (10 != 20)"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-07",
+      "area": "网格一致性负向",
+      "title": "dy_m 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "dy_m"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on dy_m (10 != 20)"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-08",
+      "area": "网格一致性负向",
+      "title": "horizontalUnit 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "horizontalUnit"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "volumeLedger: invalid after grid (horizontalUnit_must_be_m)"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-09",
+      "area": "网格一致性负向",
+      "title": "verticalUnit 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "verticalUnit"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "volumeLedger: invalid after grid (verticalUnit_must_be_m)"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-10",
+      "area": "网格一致性负向",
+      "title": "boundaryPolicy 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "boundaryPolicy"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "volumeLedger: invalid after grid (boundaryPolicy_invalid)"
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-11",
+      "area": "cellCount 负向",
+      "title": "cellCountX/cellCountY 不一致必须拒绝：端到端 volumeLedger 与独立字段断言均抛错",
+      "method": "volumeLedger(grid_nodes 3×3, cell_centered 3×3) + assertSameGridGeometry 单字段",
+      "expected": {
+        "throws": true,
+        "isolatedFields": [
+          "cellCountX",
+          "cellCountY"
+        ]
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on samplingLayout (\"grid_nodes\" != \"cell_centered\"); cellCountX (2 != 3); cellCountY (2 != 3)",
+        "cellCountXThrew": true,
+        "cellCountYThrew": true,
+        "counts": {
+          "nodes": [
+            2,
+            2
+          ],
+          "centered": [
+            3,
+            3
+          ]
+        }
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-12",
+      "area": "字段完备性",
+      "title": "assertSameGridGeometry 对 15 个几何/基准字段逐项拒绝；volumeLedger 返回全部 checkedGeometryFields",
+      "method": "逐字段 assertSameGridGeometry + volumeLedger(base, base)",
+      "expected": {
+        "fields": 15,
+        "allRejected": true
+      },
+      "actual": {
+        "fields": [
+          "width",
+          "height",
+          "dx_m",
+          "dy_m",
+          "rowOrder",
+          "samplingLayout",
+          "cellCountX",
+          "cellCountY",
+          "xOrigin_m",
+          "yOrigin_m",
+          "horizontalCrs",
+          "horizontalUnit",
+          "verticalUnit",
+          "verticalDatum",
+          "boundaryPolicy"
+        ],
+        "results": [
+          {
+            "field": "width",
+            "rejected": true
+          },
+          {
+            "field": "height",
+            "rejected": true
+          },
+          {
+            "field": "dx_m",
+            "rejected": true
+          },
+          {
+            "field": "dy_m",
+            "rejected": true
+          },
+          {
+            "field": "rowOrder",
+            "rejected": true
+          },
+          {
+            "field": "samplingLayout",
+            "rejected": true
+          },
+          {
+            "field": "cellCountX",
+            "rejected": true
+          },
+          {
+            "field": "cellCountY",
+            "rejected": true
+          },
+          {
+            "field": "xOrigin_m",
+            "rejected": true
+          },
+          {
+            "field": "yOrigin_m",
+            "rejected": true
+          },
+          {
+            "field": "horizontalCrs",
+            "rejected": true
+          },
+          {
+            "field": "horizontalUnit",
+            "rejected": true
+          },
+          {
+            "field": "verticalUnit",
+            "rejected": true
+          },
+          {
+            "field": "verticalDatum",
+            "rejected": true
+          },
+          {
+            "field": "boundaryPolicy",
+            "rejected": true
+          }
+        ],
+        "allRejected": true,
+        "checkedByLedger": 15,
+        "ledgerOk": true
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-13",
+      "area": "高程基准负向",
+      "title": "不同 verticalDatum 时 volumeLedger 不返回账本对象（拒绝而非静默计算）",
+      "method": "volumeLedger(base, afterEGM2008) 返回值检查",
+      "expected": "不返回正常账本对象",
+      "actual": {
+        "returnedNormally": false
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-14",
+      "area": "NoData 掩膜负向",
+      "title": "掩膜不一致：ledgerConsistent=false 且错配面积被显式报告，不能被当作守恒；面积不重复计入",
+      "method": "volumeLedger + fillLedger 对不一致掩膜的判定",
+      "expected": {
+        "ledgerConsistent": false,
+        "maskMismatchCells": 1,
+        "mismatchArea_m2": 100,
+        "includedPlusMismatch_m2": 900
+      },
+      "actual": {
+        "ledgerConsistent": false,
+        "maskMismatchCells": 1,
+        "maskMismatchArea_m2": 100,
+        "includedArea_m2": 800,
+        "sum_m2": 900,
+        "fullEqualWeight_m2": 900,
+        "fillConserved": true
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-15",
+      "area": "正向对照",
+      "title": "几何/基准/掩膜完全一致且 expectedDelta=200 m³ 时账本正常守恒",
+      "method": "volumeLedger(base, afterValid)",
+      "expected": {
+        "ledgerConsistent": true,
+        "residual_m3": 0
+      },
+      "actual": {
+        "ledgerConsistent": true,
+        "delta_m3": 200,
+        "residual_m3": 0,
+        "maskMismatchCells": 0
+      },
+      "pass": true,
+      "tolerance": null,
+      "cannot_prove": ""
+    }
+  ],
+  "cannot_prove": "本汇总只证明 TASK-06 修正的几何/拓扑/代数一致性与测试执行结构；不证明 GIS 投影或高程基准正确性、不证明水文/侵蚀/泥沙物理过程、不把教学参数当现场标定。Landlab 与本阶段节点面积定义不同，LL-04 已显式记录差异而非宣布一致。"
+}

@@ -1,0 +1,191 @@
+{
+  "schema": "terrain-stage29-test-report-v1",
+  "suite": "Stage 29 TASK-06 node volume ledger",
+  "started_at": "2026-12-17T08:29:50.496Z",
+  "finished_at": "2026-12-17T08:29:50.519Z",
+  "total": 7,
+  "passed": 7,
+  "failed": 0,
+  "ok": true,
+  "checks": [
+    {
+      "id": "NAV-01",
+      "area": "节点体积",
+      "title": "3×3 常数高程 z=10：体积 = 10×800 = 8000 m³（物理足迹 4 单元，不是 9 单元 18000）",
+      "method": "computeVolume（节点控制面积加权）",
+      "expected": {
+        "volume_m3": 8000,
+        "area_m2": 800
+      },
+      "actual": {
+        "volume_m3": 8000,
+        "area_m2": 800,
+        "cellArea_m2": 200,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-02",
+      "area": "节点体积",
+      "title": "线性平面解析积分：V = 物理足迹 × 四角平均高程 = 800 × 2.5 = 2000 m³",
+      "method": "computeVolume vs 双线性解析积分",
+      "expected": {
+        "analytic_m3": 2000,
+        "cornerZ": [
+          0,
+          1,
+          4,
+          5
+        ]
+      },
+      "actual": {
+        "computed_m3": 2000,
+        "residual_m3": 0
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-03",
+      "area": "节点体积账本",
+      "title": "填高角/边/内节点的 ΔV 分别为 200/400/800 m³（Δz=4 × 权重 50/100/200）",
+      "method": "volumeLedger(before, after) 三类节点",
+      "expected": {
+        "cases": [
+          {
+            "name": "corner",
+            "expected_m3": 200
+          },
+          {
+            "name": "edge",
+            "expected_m3": 400
+          },
+          {
+            "name": "interior",
+            "expected_m3": 800
+          }
+        ]
+      },
+      "actual": [
+        {
+          "name": "corner",
+          "expected_m3": 200,
+          "delta_m3": 200,
+          "residual_m3": 0,
+          "includedArea_m2": 800,
+          "conserved": true
+        },
+        {
+          "name": "edge",
+          "expected_m3": 400,
+          "delta_m3": 400,
+          "residual_m3": 0,
+          "includedArea_m2": 800,
+          "conserved": true
+        },
+        {
+          "name": "interior",
+          "expected_m3": 800,
+          "delta_m3": 800,
+          "residual_m3": 0,
+          "includedArea_m2": 800,
+          "conserved": true
+        }
+      ],
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-04",
+      "area": "节点填洼账本",
+      "title": "5×5 节点洼地：算法 filledVolume、手工逐节点加权体积与 fillLedger 三者一致",
+      "method": "fillDepressionsPriorityFlood + Σ(depth*weight) + fillLedger",
+      "expected": {
+        "manual_m3": 1300,
+        "conserved": true
+      },
+      "actual": {
+        "algorithm_m3": 1300,
+        "manual_m3": 1300,
+        "ledger_m3": 1300,
+        "residual_m3": 0,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full",
+        "conserved": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-05",
+      "area": "真实 DEM 体积",
+      "title": "17×17 节点：修正后基准体积 = 50,332,052,655.52453 m³（修正前等权 56,065,785,025.69032 m³）；填洼 0 守恒",
+      "method": "computeVolume(grid_nodes) vs 旧等权 stub + fillLedger",
+      "expected": {
+        "corrected_m3": 50332052655.52453,
+        "old_equal_weight_m3": 56065785025.69032,
+        "physicalFootprint_m2": 13465176.158668801,
+        "fillVolume_m3": 0,
+        "conserved": true
+      },
+      "actual": {
+        "corrected_m3": 50332052655.52453,
+        "old_equal_weight_m3": 56065785025.69032,
+        "controlArea_m2": 13465176.158668835,
+        "footprint_m2": 13465176.158668801,
+        "fillVolume_m3": 0,
+        "ledgerBefore_m3": 50332052655.52453,
+        "residual_m3": 0,
+        "conserved": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-06",
+      "area": "掩膜不一致",
+      "title": "中心节点在 after 变 NoData：maskMismatch=1、ledgerConsistent=false，有效控制面积+错配面积=完整足迹且不重计",
+      "method": "volumeLedger(before, afterNoData)",
+      "expected": {
+        "maskMismatchCells": 1,
+        "ledgerConsistent": false,
+        "included_m2": 300,
+        "mismatch_m2": 100,
+        "sum_m2": 400
+      },
+      "actual": {
+        "maskMismatchCells": 1,
+        "maskMismatchArea_m2": 100,
+        "includedArea_m2": 300,
+        "sum_m2": 400,
+        "fullFootprint_m2": 400,
+        "ledgerConsistent": false,
+        "delta_m3": 0
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAV-07",
+      "area": "质量账本回归",
+      "title": "cell_centered 400 m³ 保持：干容重 1590 kg/m³、固体质量 636,000 kg、代数一致",
+      "method": "massLedger(400, ρs=2650, λ=0.4)",
+      "expected": {
+        "rhoBulk": 1590,
+        "solidMass_kg": 636000,
+        "algebraic": true
+      },
+      "actual": {
+        "rhoBulk": 1590,
+        "solidMass_kg": 636000,
+        "algebraic": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    }
+  ],
+  "task": "TASK-06 C：节点高度场体积与填洼账本的独立解析算例",
+  "scope": "analytic-node-volume-ledger-not-physics-validation",
+  "cannot_prove": "体积为相对高程基准的几何积分；不证明绝对大地测量土方量、水文库容或侵蚀/沉积过程。"
+}

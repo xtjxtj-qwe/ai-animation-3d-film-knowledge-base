@@ -78,6 +78,7 @@ const requiredFiles = [
   'three/stage29_scene.html', 'three/stage29_scene.js',
   'tests/test_utils.mjs', 'tests/test_terrain_algorithms.mjs',
   'tests/test_real_dem.mjs', 'tests/test_browser_qa.mjs', 'tests/test_documents.mjs',
+  'tests/test_node_area_weights.mjs', 'tests/test_geometry_mismatch.mjs',
   'data/stage29_real_dem_analysis.json', 'data/stage29_visualization_payload.json',
   'data/compare_square_5x5.json', 'data/compare_square_5x5.asc',
   'data/compare_slope_5x5.json', 'data/compare_nonuniform_4x4.json',
@@ -86,6 +87,8 @@ const requiredFiles = [
   'validation/stage29_real_dem_check.json', 'validation/landlab_comparison.json',
   'validation/whitebox_comparison.json', 'validation/blender_report.json',
   'validation/threejs_report.json',
+  'validation/stage29_node_area_weights.json', 'validation/stage29_node_volume_ledger.json',
+  'validation/stage29_geometry_mismatch_tests.json', 'validation/stage29_task06_summary.json',
 ];
 const referenceDocs = [
   'README.md', 'CONVENTIONS.md', 'STAGE29_RESEARCH.md', 'STAGE29_ALGORITHMS.md',
@@ -250,6 +253,8 @@ check('D-14', 'EVIDENCE_INDEX 覆盖验证 JSON、数据哈希、截图、保护
     'stage29_algorithm_tests.json', 'stage29_real_dem_run.json', 'stage29_real_dem_check.json',
     'landlab_comparison.json', 'whitebox_comparison.json', 'blender_report.json',
     'threejs_report.json', 'stage29_docs_check.json', 'stage29_test_summary.json',
+    'stage29_node_area_weights.json', 'stage29_node_volume_ledger.json',
+    'stage29_geometry_mismatch_tests.json', 'stage29_task06_summary.json',
     'stage29_real_dem_analysis.json', 'stage29_visualization_payload.json',
     'stage29_terrain_verified.blend', 'stage29_01_elevation.png', 'stage29_07_fill_diff.png',
     '不代表物理验证', '保护', '3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194',
@@ -277,9 +282,12 @@ check('D-15', '根 README/INDEX/CHANGELOG/ROADMAP/GAPS 均登记 Stage 29 且状
   return miss.length ? `missing: ${miss.join(', ')}` : true;
 });
 
-check('D-16', '验证 JSON 全部通过且数量一致（算法22/真实DEM6/Landlab3/Whitebox3/Blender4/Three.js10）', () => {
+check('D-16', '验证 JSON 全部通过且数量一致（算法22/真实DEM6/节点权重8/节点体积7/几何负向15/Landlab4/Whitebox3/Blender4/Three.js10）', () => {
   const alg = readJson('validation/stage29_algorithm_tests.json');
   const real = readJson('validation/stage29_real_dem_check.json');
+  const nodeW = readJson('validation/stage29_node_area_weights.json');
+  const nodeV = readJson('validation/stage29_node_volume_ledger.json');
+  const geom = readJson('validation/stage29_geometry_mismatch_tests.json');
   const landlab = readJson('validation/landlab_comparison.json');
   const whitebox = readJson('validation/whitebox_comparison.json');
   const blender = readJson('validation/blender_report.json');
@@ -294,7 +302,10 @@ check('D-16', '验证 JSON 全部通过且数量一致（算法22/真实DEM6/Lan
   };
   expect('algorithms', alg, 22, 22);
   expect('real_dem_check', real, 6, 6);
-  expect('landlab', landlab, 3, 3);
+  expect('node_area_weights', nodeW, 8, 8);
+  expect('node_volume_ledger', nodeV, 7, 7);
+  expect('geometry_mismatch', geom, 15, 15);
+  expect('landlab', landlab, 4, 4);
   expect('whitebox', whitebox, 3, 3);
   expect('blender', blender, 4, 4);
   expect('threejs', three, 10, 10);
@@ -369,6 +380,30 @@ check('D-19', 'Git 保护：分支正确、main 未改、Stage 26/27/28 相对�
 check('D-20', '报告记录基线/内容冻结/最终 HEAD 区分与 checked_head 口径，检查范围仅结构', () => {
   const t = read('STAGE29_REPORT.md');
   const miss = hasAll(t, [BASELINE, '内容冻结', '最终分支 HEAD', 'checked_head', '构造性自引用', '不代表物理验证']);
+  return miss.length ? `missing: ${miss.join(', ')}` : true;
+});
+
+check('D-21', 'TASK-06 修正文档/解析算例/四份验证 JSON 齐备且自洽', () => {
+  const tokens = {
+    'STAGE29_DATA_CONTRACT.md': ['getSampleAreaWeights', '节点控制面积', 'cellAccountingEnvelopeArea_m2'],
+    'STAGE29_ALGORITHMS.md': ['getSampleAreaWeights', 'assertSameGridGeometry', '节点控制面积'],
+    'STAGE29_MASS_LEDGER.md': ['50,332,052,655.52453', '56,065,785,025.69032', '节点控制面积'],
+    'STAGE29_EXPERIMENTS.md': ['NAW-01', 'NAF-04', 'NAV-05', 'GM-14', 'LL-04'],
+    'STAGE29_REPORT.md': ['TASK-06', '修正前 HEAD', '内容冻结', '50,332,052,655.52453'],
+    'evidence/EVIDENCE_INDEX.md': ['stage29_node_area_weights.json', 'stage29_node_volume_ledger.json', 'stage29_geometry_mismatch_tests.json', 'stage29_task06_summary.json'],
+  };
+  const miss = [];
+  for (const [file, list] of Object.entries(tokens)) {
+    const t = read(file);
+    for (const token of list) if (!t.includes(token)) miss.push(`${file}:${token}`);
+  }
+  const files = ['stage29_node_area_weights.json', 'stage29_node_volume_ledger.json', 'stage29_geometry_mismatch_tests.json', 'stage29_task06_summary.json'];
+  for (const f of files) {
+    const j = readJson('validation/' + f);
+    if (j.ok !== true) miss.push(`${f}:ok=${j.ok}`);
+  }
+  const docTest = read('tests/test_documents.mjs');
+  if (!docTest.includes('D-21')) miss.push('test_documents:缺 D-21');
   return miss.length ? `missing: ${miss.join(', ')}` : true;
 });
 

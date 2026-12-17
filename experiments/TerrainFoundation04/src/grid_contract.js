@@ -184,6 +184,116 @@ export function cellAreaM2(grid) {
   return grid.dx_m * grid.dy_m;
 }
 
+/**
+ * TASK-06: 统一采样面积权重接口。
+ *
+ * cell_centered : 每个有效样本代表一个完整单元，weight = dx*dy。
+ * grid_nodes    : 节点控制面积（node-control area，二维矩形网格的 Voronoi/分区面积）
+ *                 - 四角节点          : dx*dy/4
+ *                 - 边缘非角节点      : dx*dy/2
+ *                 - 内部节点          : dx*dy
+ *                 无 NoData 时总权重 = (W-1)*(H-1)*dx*dy = 物理网格足迹。
+ * NoData（null/undefined/NaN）权重恒为 0，永不参与有效面积累加。
+ *
+ * 注意：cellArea_m2=dx*dy 仍保留为“单个完整网格单元面积”字段，
+ * 但不得再把它直接当作 grid_nodes 每个节点的实际贡献面积。
+ */
+export const SAMPLE_AREA_BASIS = Object.freeze({
+  cell_centered: 'full_cell_dx_times_dy',
+  grid_nodes: 'node_control_area_corner_quarter_edge_half_interior_full'
+});
+
+function elevationIsValidForArea(v) {
+  return typeof v === 'number' && Number.isFinite(v);
+}
+
+export function getSampleAreaWeights(grid) {
+  if (!grid || typeof grid !== 'object') throw new Error('getSampleAreaWeights: grid required');
+  const W = grid.width, H = grid.height;
+  if (!Number.isInteger(W) || W < 2 || !Number.isInteger(H) || H < 2) throw new Error('getSampleAreaWeights: invalid width/height');
+  if (!isFiniteNumber(grid.dx_m) || !(grid.dx_m > 0) || !isFiniteNumber(grid.dy_m) || !(grid.dy_m > 0)) throw new Error('getSampleAreaWeights: dx_m/dy_m must be positive finite');
+  if (!Array.isArray(grid.elevation) || grid.elevation.length !== W * H) throw new Error('getSampleAreaWeights: elevation length mismatch');
+  if (!['cell_centered', 'grid_nodes'].includes(grid.samplingLayout)) throw new Error('getSampleAreaWeights: samplingLayout invalid');
+  const A = grid.dx_m * grid.dy_m;
+  const weights = new Array(W * H).fill(0);
+  if (grid.samplingLayout === 'cell_centered') {
+    for (let k = 0; k < weights.length; k++) if (elevationIsValidForArea(grid.elevation[k])) weights[k] = A;
+    return weights;
+  }
+  for (let j = 0; j < H; j++) {
+    for (let i = 0; i < W; i++) {
+      const k = j * W + i;
+      if (!elevationIsValidForArea(grid.elevation[k])) continue;
+      const atXEdge = (i === 0 || i === W - 1);
+      const atYEdge = (j === 0 || j === H - 1);
+      if (atXEdge && atYEdge) weights[k] = A / 4;
+      else if (atXEdge || atYEdge) weights[k] = A / 2;
+      else weights[k] = A;
+    }
+  }
+  return weights;
+}
+
+/** 节点控制面积账本：明确区分样本数、有效控制面积、完整等权包络与物理足迹。 */
+export function sampleAreaLedger(grid) {
+  const weights = getSampleAreaWeights(grid);
+  const W = grid.width, H = grid.height;
+  const A = grid.dx_m * grid.dy_m;
+  let valid = 0, nodata = 0, controlArea = 0;
+  for (const w of weights) {
+    if (w > 0) { valid++; controlArea += w; }
+    else nodata++;
+  }
+  const cellCountX = grid.samplingLayout === 'grid_nodes' ? W - 1 : W;
+  const cellCountY = grid.samplingLayout === 'grid_nodes' ? H - 1 : H;
+  const footprint = cellCountX * cellCountY * A;
+  const fullGridEqualWeightArea = W * H * A;
+  const tol = Math.max(1e-9, Math.abs(footprint) * 1e-12);
+  return {
+    samplingLayout: grid.samplingLayout,
+    areaBasis: SAMPLE_AREA_BASIS[grid.samplingLayout],
+    cellArea_m2: A,
+    sampleCount: W * H,
+    validSampleCount: valid,
+    nodataSampleCount: nodata,
+    cellCountX, cellCountY,
+    sampleControlArea_m2: controlArea,
+    fullGridEqualWeightArea_m2: fullGridEqualWeightArea,
+    physicalFootprintArea_m2: footprint,
+    tolerance_m2: tol,
+    fullGridWeightsEqualFootprint: nodata === 0 && Math.abs(controlArea - footprint) <= tol,
+    controlAreaIsNotFullGridWhenNodata: nodata > 0 && controlArea < footprint,
+    weights,
+    note: nodata > 0
+      ? '含 NoData：有效节点控制面积小于完整物理网格足迹；缺失节点的控制面积不被任何有效节点重复计入，不得冒充完整物理面积。'
+      : '无 NoData：有效节点控制面积等于物理网格足迹；完整等权采样包络不得冒充物理面积。'
+  };
+}
+
+/** TASK-02: 网格几何一致性断言，供 volumeLedger 及其他算法复用。 */
+export const GRID_GEOMETRY_FIELDS = Object.freeze([
+  'width', 'height', 'dx_m', 'dy_m', 'rowOrder', 'samplingLayout',
+  'cellCountX', 'cellCountY', 'xOrigin_m', 'yOrigin_m',
+  'horizontalCrs', 'horizontalUnit', 'verticalUnit', 'verticalDatum', 'boundaryPolicy'
+]);
+
+export function assertSameGridGeometry(a, b, opts = {}) {
+  if (!a || !b || typeof a !== 'object' || typeof b !== 'object') {
+    throw new Error('assertSameGridGeometry: two grid objects required');
+  }
+  const fields = Array.isArray(opts.fields) ? opts.fields : GRID_GEOMETRY_FIELDS;
+  const mismatches = [];
+  for (const key of fields) {
+    const va = a[key], vb = b[key];
+    if (va !== vb) mismatches.push({ field: key, a: va === undefined ? null : va, b: vb === undefined ? null : vb });
+  }
+  if (mismatches.length) {
+    const detail = mismatches.map(m => `${m.field} (${JSON.stringify(m.a)} != ${JSON.stringify(m.b)})`).join('; ');
+    throw new Error('assertSameGridGeometry: grid geometry mismatch on ' + detail);
+  }
+  return { ok: true, checkedFields: fields.slice(), mismatchCount: 0 };
+}
+
 export function gridBounds(grid) {
   const cellCountX = grid.cellCountX != null ? grid.cellCountX : (grid.samplingLayout === 'grid_nodes' ? grid.width - 1 : grid.width);
   const cellCountY = grid.cellCountY != null ? grid.cellCountY : (grid.samplingLayout === 'grid_nodes' ? grid.height - 1 : grid.height);
@@ -204,6 +314,7 @@ export function gridBounds(grid) {
     samplingLayout: grid.samplingLayout,
     cellCountX, cellCountY,
     planarArea_m2: cellCountX * cellCountY * grid.dx_m * grid.dy_m,
+    sampleControlArea_m2: cellCountX * cellCountY * grid.dx_m * grid.dy_m,
     cellAccountingEnvelopeArea_m2: grid.width * grid.height * grid.dx_m * grid.dy_m,
     note: grid.samplingLayout === 'grid_nodes'
       ? '节点网格：物理网格足迹=(W-1)*(H-1) 单元；D8/填洼逐样本节点计算时计费包络为 W*H 个样本单元，两者必须分开报告。'

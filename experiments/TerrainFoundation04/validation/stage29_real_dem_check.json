@@ -1,6 +1,6 @@
 {
   "schema": "terrain-stage29-real-dem-check-v1",
-  "generated_at": "2026-12-17T07:50:53.471Z",
+  "generated_at": "2026-12-17T08:29:50.354Z",
   "truthfulness_level": "P1_KINEMATIC_MASS_TRANSFER",
   "checks": [
     {
@@ -28,11 +28,12 @@
     },
     {
       "id": "RDEM-02",
-      "title": "非等距 dx/dy 与两种面积口径（物理网格足迹 vs 采样计费包络）",
+      "title": "非等距 dx/dy 与面积口径（单格/节点控制面积/物理足迹/等权包络）",
       "expected": {
         "dx_m": 190.332348,
         "dy_m": 276.35,
         "cellArea_m2": 52598.3443698,
+        "nodeControlArea_m2": 13465176.1586688,
         "planarArea_m2": 13465176.1586688,
         "envelope_m2": 15200921.5228722,
         "bounds": [
@@ -46,6 +47,7 @@
         "dx_m": 190.332348,
         "dy_m": 276.35,
         "cellArea_m2": 52598.344369800005,
+        "nodeControlArea_m2": 13465176.158668801,
         "planarArea_m2": 13465176.158668801,
         "envelope_m2": 15200921.5228722,
         "xMin": 0,
@@ -113,15 +115,18 @@
           "changedCells": 0,
           "maxDepth_m": 0,
           "cellArea_m2": 52598.344369800005,
+          "samplingLayout": "grid_nodes",
+          "areaBasis": "node_control_area_corner_quarter_edge_half_interior_full",
+          "sampleControlArea_m2": 13465176.158668835,
           "filledVolume_m3": 0,
           "boundaryPolicy": "open_edge",
           "algorithm": "Priority-Flood (open-edge min-heap, no epsilon)",
-          "note": "填洼是 DEM conditioning；填高体积是几何体积账本，不是侵蚀或水文模拟"
+          "note": "填洼是 DEM conditioning；填高体积按节点控制面积（grid_nodes）或完整单元面积（cell_centered）积分，是几何体积账本，不是侵蚀或水文模拟"
         },
         "ledger": {
           "fillVolume_m3": 0,
           "residual_m3": 0,
-          "tolerance_m3": 0.056065785025690325,
+          "tolerance_m3": 0.050332052655524526,
           "conserved": true
         }
       },
@@ -129,11 +134,13 @@
     },
     {
       "id": "RDEM-05",
-      "title": "汇流累积（raw/filled 相同）：面积使用 cellArea、最大上游 32、面积分区守恒",
+      "title": "汇流累积（raw/filled 相同）：grid_nodes 按节点控制面积，最大上游 32 节点，终端面积=16×16 物理足迹且分区守恒",
       "expected": {
         "maxUpstreamCells": 32,
-        "maxContributingArea_m2": 1683147.0198336004,
-        "outletTerminalArea_m2": 15200921.522872208,
+        "maxContributingArea_m2": 1656847.8476487002,
+        "outletTerminalArea_m2": 13465176.1586688,
+        "totalValidArea_m2": 13465176.1586688,
+        "areaBasis": "node_control_area_corner_quarter_edge_half_interior_full",
         "partitionConserved": true
       },
       "actual": {
@@ -141,26 +148,32 @@
           "validCells": 289,
           "processedCells": 289,
           "cellArea_m2": 52598.344369800005,
+          "samplingLayout": "grid_nodes",
+          "areaBasis": "node_control_area_corner_quarter_edge_half_interior_full",
+          "nodeControlAreaTotal_m2": 13465176.158668835,
           "maxUpstreamCells": 32,
-          "maxContributingArea_m2": 1683147.0198336004,
+          "maxContributingArea_m2": 1656847.8476487002,
           "outletCount": 64,
-          "outletTerminalArea_m2": 15200921.522872208,
+          "outletTerminalArea_m2": 13465176.158668797,
           "unresolvedSinkTerminalArea_m2": 0,
-          "totalValidArea_m2": 15200921.522872202,
-          "partitionResidual_m2": -5.587935447692871e-9,
+          "totalValidArea_m2": 13465176.158668835,
+          "partitionResidual_m2": 3.725290298461914e-8,
           "partitionConserved": true
         },
         "filled": {
           "validCells": 289,
           "processedCells": 289,
           "cellArea_m2": 52598.344369800005,
+          "samplingLayout": "grid_nodes",
+          "areaBasis": "node_control_area_corner_quarter_edge_half_interior_full",
+          "nodeControlAreaTotal_m2": 13465176.158668835,
           "maxUpstreamCells": 32,
-          "maxContributingArea_m2": 1683147.0198336004,
+          "maxContributingArea_m2": 1656847.8476487002,
           "outletCount": 64,
-          "outletTerminalArea_m2": 15200921.522872208,
+          "outletTerminalArea_m2": 13465176.158668797,
           "unresolvedSinkTerminalArea_m2": 0,
-          "totalValidArea_m2": 15200921.522872202,
-          "partitionResidual_m2": -5.587935447692871e-9,
+          "totalValidArea_m2": 13465176.158668835,
+          "partitionResidual_m2": 3.725290298461914e-8,
           "partitionConserved": true
         }
       },

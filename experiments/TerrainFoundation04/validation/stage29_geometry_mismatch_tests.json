@@ -1,0 +1,365 @@
+{
+  "schema": "terrain-stage29-test-report-v1",
+  "suite": "Stage 29 TASK-06 geometry mismatch",
+  "started_at": "2026-12-17T08:29:50.661Z",
+  "finished_at": "2026-12-17T08:29:50.672Z",
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "ok": true,
+  "checks": [
+    {
+      "id": "GM-01",
+      "area": "网格一致性负向",
+      "title": "xOrigin_m 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "xOrigin_m"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on xOrigin_m (0 != 1)"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-02",
+      "area": "网格一致性负向",
+      "title": "yOrigin_m 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "yOrigin_m"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on yOrigin_m (0 != 1)"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-03",
+      "area": "网格一致性负向",
+      "title": "horizontalCrs 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "horizontalCrs"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on horizontalCrs (\"local_cartesian_meters\" != \"EPSG:4326\")"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-04",
+      "area": "网格一致性负向",
+      "title": "verticalDatum 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "verticalDatum"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on verticalDatum (\"local_reference_zero\" != \"EGM2008\")"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-05",
+      "area": "网格一致性负向",
+      "title": "samplingLayout 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "samplingLayout"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on samplingLayout (\"cell_centered\" != \"grid_nodes\"); cellCountX (3 != 2); cellCountY (3 != 2)"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-06",
+      "area": "网格一致性负向",
+      "title": "dx_m 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "dx_m"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on dx_m (10 != 20)"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-07",
+      "area": "网格一致性负向",
+      "title": "dy_m 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "dy_m"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on dy_m (10 != 20)"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-08",
+      "area": "网格一致性负向",
+      "title": "horizontalUnit 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "horizontalUnit"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "volumeLedger: invalid after grid (horizontalUnit_must_be_m)"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-09",
+      "area": "网格一致性负向",
+      "title": "verticalUnit 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "verticalUnit"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "volumeLedger: invalid after grid (verticalUnit_must_be_m)"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-10",
+      "area": "网格一致性负向",
+      "title": "boundaryPolicy 不一致：volumeLedger 与 assertSameGridGeometry 都必须拒绝输入",
+      "method": "volumeLedger(base, modified) + assertSameGridGeometry(base, modified)",
+      "expected": {
+        "throws": true,
+        "field": "boundaryPolicy"
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "geometryAssertThrew": true,
+        "message": "volumeLedger: invalid after grid (boundaryPolicy_invalid)"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-11",
+      "area": "cellCount 负向",
+      "title": "cellCountX/cellCountY 不一致必须拒绝：端到端 volumeLedger 与独立字段断言均抛错",
+      "method": "volumeLedger(grid_nodes 3×3, cell_centered 3×3) + assertSameGridGeometry 单字段",
+      "expected": {
+        "throws": true,
+        "isolatedFields": [
+          "cellCountX",
+          "cellCountY"
+        ]
+      },
+      "actual": {
+        "volumeLedgerThrew": true,
+        "message": "assertSameGridGeometry: grid geometry mismatch on samplingLayout (\"grid_nodes\" != \"cell_centered\"); cellCountX (2 != 3); cellCountY (2 != 3)",
+        "cellCountXThrew": true,
+        "cellCountYThrew": true,
+        "counts": {
+          "nodes": [
+            2,
+            2
+          ],
+          "centered": [
+            3,
+            3
+          ]
+        }
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-12",
+      "area": "字段完备性",
+      "title": "assertSameGridGeometry 对 15 个几何/基准字段逐项拒绝；volumeLedger 返回全部 checkedGeometryFields",
+      "method": "逐字段 assertSameGridGeometry + volumeLedger(base, base)",
+      "expected": {
+        "fields": 15,
+        "allRejected": true
+      },
+      "actual": {
+        "fields": [
+          "width",
+          "height",
+          "dx_m",
+          "dy_m",
+          "rowOrder",
+          "samplingLayout",
+          "cellCountX",
+          "cellCountY",
+          "xOrigin_m",
+          "yOrigin_m",
+          "horizontalCrs",
+          "horizontalUnit",
+          "verticalUnit",
+          "verticalDatum",
+          "boundaryPolicy"
+        ],
+        "results": [
+          {
+            "field": "width",
+            "rejected": true
+          },
+          {
+            "field": "height",
+            "rejected": true
+          },
+          {
+            "field": "dx_m",
+            "rejected": true
+          },
+          {
+            "field": "dy_m",
+            "rejected": true
+          },
+          {
+            "field": "rowOrder",
+            "rejected": true
+          },
+          {
+            "field": "samplingLayout",
+            "rejected": true
+          },
+          {
+            "field": "cellCountX",
+            "rejected": true
+          },
+          {
+            "field": "cellCountY",
+            "rejected": true
+          },
+          {
+            "field": "xOrigin_m",
+            "rejected": true
+          },
+          {
+            "field": "yOrigin_m",
+            "rejected": true
+          },
+          {
+            "field": "horizontalCrs",
+            "rejected": true
+          },
+          {
+            "field": "horizontalUnit",
+            "rejected": true
+          },
+          {
+            "field": "verticalUnit",
+            "rejected": true
+          },
+          {
+            "field": "verticalDatum",
+            "rejected": true
+          },
+          {
+            "field": "boundaryPolicy",
+            "rejected": true
+          }
+        ],
+        "allRejected": true,
+        "checkedByLedger": 15,
+        "ledgerOk": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-13",
+      "area": "高程基准负向",
+      "title": "不同 verticalDatum 时 volumeLedger 不返回账本对象（拒绝而非静默计算）",
+      "method": "volumeLedger(base, afterEGM2008) 返回值检查",
+      "expected": "不返回正常账本对象",
+      "actual": {
+        "returnedNormally": false
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-14",
+      "area": "NoData 掩膜负向",
+      "title": "掩膜不一致：ledgerConsistent=false 且错配面积被显式报告，不能被当作守恒；面积不重复计入",
+      "method": "volumeLedger + fillLedger 对不一致掩膜的判定",
+      "expected": {
+        "ledgerConsistent": false,
+        "maskMismatchCells": 1,
+        "mismatchArea_m2": 100,
+        "includedPlusMismatch_m2": 900
+      },
+      "actual": {
+        "ledgerConsistent": false,
+        "maskMismatchCells": 1,
+        "maskMismatchArea_m2": 100,
+        "includedArea_m2": 800,
+        "sum_m2": 900,
+        "fullEqualWeight_m2": 900,
+        "fillConserved": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "GM-15",
+      "area": "正向对照",
+      "title": "几何/基准/掩膜完全一致且 expectedDelta=200 m³ 时账本正常守恒",
+      "method": "volumeLedger(base, afterValid)",
+      "expected": {
+        "ledgerConsistent": true,
+        "residual_m3": 0
+      },
+      "actual": {
+        "ledgerConsistent": true,
+        "delta_m3": 200,
+        "residual_m3": 0,
+        "maskMismatchCells": 0
+      },
+      "pass": true,
+      "cannot_prove": ""
+    }
+  ],
+  "task": "TASK-02：网格空间位置/采样布局/高程基准一致性负向测试",
+  "scope": "grid-geometry-consistency-negative-tests-not-physics-validation",
+  "cannot_prove": "只证明不一致输入被拒绝及掩膜不一致不声称守恒；不证明跨基准转换正确性或真实 GIS/测绘一致性。"
+}

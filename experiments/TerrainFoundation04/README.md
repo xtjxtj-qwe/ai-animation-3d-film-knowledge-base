@@ -6,15 +6,16 @@
 > 阶段状态：**开发完成，等待独立审核**（未正式归档）
 > 真实性等级：**P1_KINEMATIC_MASS_TRANSFER**（仅 DEM 几何契约、D8 拓扑、Priority-Flood、汇流与体积/质量代数账本）
 > 日期：2026-12-17（Asia/Shanghai）
+> TASK-06 独立审核修正：修正前 HEAD `50646b17908585657ef0667b09e53fdcbef0a81a`；节点网格改用节点控制面积，`volumeLedger` 检查 15 字段；GAP-201～207 保持 OPEN，不归档/不启动 Stage 30。
 
 ## 1. 目标与完成范围
 
 ERO-01 为后续侵蚀、河流冲刷、滑坡、泥石流与沉积模拟建立共同的地形计算基础。本阶段实际完成：
 
-- **统一 DEM 数据契约**（`terrain-erosion-grid-v1`）：独立 `dx/dy`、`cellArea=dx*dy`、行列顺序 `south_to_north`、NoData=null、来源/许可/精度/真实性/哈希；区分 `cell_centered` 与 `grid_nodes`。
-- **Stage 27 真实 DEM 只读接入**：17×17 Mount Rainier 节点采样（`dx=190.332348 m`、`dy=276.35 m`、单格面积 52,598.3443698 m²；物理网格足迹 13,465,176.1586688 m²；采样计费包络 15,200,921.5228722 m²），源文件与数据哈希运行前后不变。
-- **地形算法**：非等距坡度/坡向（中心/单侧差分）、D8 物理坡降流向、流向图合法性/环流检测、Priority-Flood 填洼、Kahn 拓扑汇流累积、高度差体积账本与填洼/质量代数账本。
-- **成熟工具实际对照**：Landlab 2.12.0（3/3）、WhiteboxTools v2.4.0 直接 CLI（3/3，含异常检测并拒绝 BreachDepressions 非物理输出）；其余工具（Whitebox Next Gen、RichDEM、TauDEM、GRASS GIS、GDAL）实际安装/运行情况及限制见 `STAGE29_TOOLS.md`。
+- **统一 DEM 数据契约**（`terrain-erosion-grid-v1`）：独立 `dx/dy`、`cellArea=dx*dy`、行列顺序 `south_to_north`、NoData=null、来源/许可/精度/真实性/哈希；区分 `cell_centered` 与 `grid_nodes`；TASK-06 起 `getSampleAreaWeights` 明确每个样本的贡献面积。
+- **Stage 27 真实 DEM 只读接入**：17×17 Mount Rainier 节点采样（`dx=190.332348 m`、`dy=276.35 m`、单格面积 52,598.3443698 m²；节点控制面积 = 物理网格足迹 13,465,176.1586688 m²；17×17 等权包络 15,200,921.5228722 m² 仅作历史对照），源文件与数据哈希运行前后不变。
+- **地形算法**：非等距坡度/坡向（中心/单侧差分）、D8 物理坡降流向、流向图合法性/环流检测、Priority-Flood 填洼、Kahn 拓扑汇流累积、高度差体积账本与填洼/质量代数账本；TASK-06 修正后汇流/体积/填洼统一使用节点控制面积，`volumeLedger` 前置 15 字段几何一致性断言。
+- **成熟工具实际对照**：Landlab 2.12.0（4/4，含 LL-04 节点面积语义差异核对）、WhiteboxTools v2.4.0 直接 CLI（3/3，含异常检测并拒绝 BreachDepressions 非物理输出）；其余工具（Whitebox Next Gen、RichDEM、TauDEM、GRASS GIS、GDAL）实际安装/运行情况及限制见 `STAGE29_TOOLS.md`。
 - **Blender/Three.js 同源验证**：Blender 4.5.10 LTS 4/4、Three.js r160 headless Chrome 10/10；同一 `data/stage29_visualization_payload.json` 构建 289 顶点/512 三角形科学网格，源哈希一致，显示缩放 1:1 不修改科学数据；5×5 填洼前后差异 fixture 用于展示 0→4 m（真实 17×17 窗口填洼深度为 0，不伪造差异）。
 - **文档/证据/测试**：研究、算法、工具、数据契约、质量账本、实验、GAP、报告、证据索引与自动化测试。
 
@@ -40,8 +41,10 @@ ERO-01 为后续侵蚀、河流冲刷、滑坡、泥石流与沉积模拟建立�
 | `src/terrain_algorithms.js` | 坡度/坡向、D8、流向图检查、Priority-Flood、汇流、体积/质量账本 |
 | `tests/test_terrain_algorithms.mjs` | T-01～T-22 自动化与负向测试（22/22 PASS） |
 | `tests/test_real_dem.mjs` | 真实 DEM 6 项专用检查（6/6 PASS） |
+| `tests/test_node_area_weights.mjs` | TASK-06 节点面积权重/汇流（NAW-01～04、NAF-01～04，8/8）与节点体积账本（NAV-01～07，7/7）独立解析算例 |
+| `tests/test_geometry_mismatch.mjs` | TASK-06 几何/基准/掩膜一致性负向测试（GM-01～15，15/15） |
 | `tests/test_browser_qa.mjs` | Three.js 截图/探针与 Blender 跨引擎一致性（10/10 PASS） |
-| `tests/test_documents.mjs` | 文档/引用/索引/GAP/保护/证据一致性检查（仅结构检查） |
+| `tests/test_documents.mjs` | 文档/引用/索引/GAP/保护/证据一致性检查（D-01～D-21，仅结构检查） |
 | `tests/run_all.mjs` | 全量测试编排与 `validation/stage29_test_summary.json` |
 | `scripts/export_stage29_assets.mjs` | 生成真实 DEM 分析、可视化 payload 与工具夹具 |
 | `scripts/compare_landlab.py` / `compare_whitebox.py` | 成熟工具实际对照脚本 |
@@ -63,23 +66,27 @@ node tests/test_terrain_algorithms.mjs
 # 2) 真实 DEM 专用检查（validation/stage29_real_dem_check.json）
 node tests/test_real_dem.mjs
 
-# 3) 重新生成真实 DEM 分析/可视化 payload/工具夹具
+# 3) TASK-06 独立解析算例：节点权重/汇流 + 节点体积账本 + 几何负向
+node tests/test_node_area_weights.mjs
+node tests/test_geometry_mismatch.mjs
+
+# 4) 重新生成真实 DEM 分析/可视化 payload/工具夹具
 node scripts/export_stage29_assets.mjs
 
-# 4) Landlab/WhiteboxTools 实际对照（需仓库外 venv）
+# 5) Landlab/WhiteboxTools 实际对照（需仓库外 venv）
 & 'E:\Temp\tf04-tools-venv\Scripts\python.exe' scripts/compare_landlab.py
 & 'E:\Temp\tf04-tools-venv\Scripts\python.exe' scripts/compare_whitebox.py
 
-# 5) Blender 同源读取验证（需 Blender 4.5；保存 renders/stage29_terrain_verified.blend）
+# 6) Blender 同源读取验证（需 Blender 4.5；保存 renders/stage29_terrain_verified.blend）
 & 'C:\Program Files\Blender Foundation\Blender 4.5\blender.exe' --background --python scripts/verify_blender.py
 
-# 6) Three.js headless Chrome QA + 跨引擎检查（需 Chrome 与 blender_report.json）
+# 7) Three.js headless Chrome QA + 跨引擎检查（需 Chrome 与 blender_report.json）
 node tests/test_browser_qa.mjs
 
-# 7) 文档/引用/保护检查（只检查文档与引用结构，不代表物理验证）
+# 8) 文档/引用/保护检查（只检查文档与引用结构，不代表物理验证）
 node tests/test_documents.mjs
 
-# 8) 全量编排（写入 validation/stage29_test_summary.json）
+# 9) 全量编排（写入 validation/stage29_test_summary.json）
 node tests/run_all.mjs
 ```
 
@@ -87,11 +94,12 @@ node tests/run_all.mjs
 
 ## 4. 关键数值（全部来自 `validation/` 实测 JSON）
 
-- 真实 DEM：17×17 节点、289 有效；坡度 3.620896°–50.751918°（均值 32.528385°）；D8 边界 outlet 64；raw/filled 均无环；最大上游 32 单元、最大贡献面积 1,683,147.0198336004 m²；填洼 `changed=0`、`filledVolume=0`、账本守恒（容差≈0.05607 m³）。
-- 合成 5×5 内部洼地：中心 0→4 m、深度 4 m、填高体积 400 m³；Landlab/WhiteboxTools 填洼逐格一致。
+- 真实 DEM：17×17 节点、289 有效；坡度 3.620896°–50.751918°（均值 32.528385°）；D8 边界 outlet 64；raw/filled 均无环；最大上游 32 节点、最大贡献面积 **1,656,847.8476487002 m²**（修正前等权 1,683,147.0198336004 m²）、出口终端面积 **13,465,176.158668797 m²**（修正前 15,200,921.522872208 m²）；填洼 `changed=0`、`filledVolume=0`、账本基准体积 **50,332,052,655.52453 m³**（修正前 56,065,785,025.69032 m³）、容差≈0.05033 m³、守恒。
+- 节点面积权重：3×3 角/边/内 = 50/100/200 m²，总和 800；17×17 总和 = 13,465,176.1586688 m²（16×16 物理足迹），≠15,200,921.5228722 m²（等权包络）；NoData 节点权重 0。
+- 合成 5×5 内部洼地（cell_centered）：中心 0→4 m、深度 4 m、填高体积 400 m³；Landlab/WhiteboxTools 填洼逐格一致；节点填高角/边/内分别 ΔV=200/400/800 m³。
 - 非等距 4×4（dx=100/dy=200）：Landlab tuple spacing 对照内部汇流/面积逐格一致；`dx=100/dy=300` 汇流面积 60,000 m²。
 - Blender/Three.js：源哈希 `75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3`；水平 X 3045.317568 m、Y 4421.6 m；高程 2882–4399 m；289 顶点/512 三角形。
-- 测试：算法 22/22、真实 DEM 6/6、Landlab 3/3、WhiteboxTools 3/3、Blender 4/4、Three.js/跨引擎 10/10、文档/引用/保护结构检查结果见 `validation/stage29_docs_check.json`；汇总见 `validation/stage29_test_summary.json`。
+- 测试：算法 22/22、真实 DEM 6/6、节点权重/汇流 8/8、节点体积 7/7、几何负向 15/15、Landlab 4/4、WhiteboxTools 3/3、Blender 4/4、Three.js/跨引擎 10/10、文档/引用/保护结构检查 21/21；汇总见 `validation/stage29_test_summary.json`。TASK-06 四份验证 JSON 见 `validation/stage29_{node_area_weights,node_volume_ledger,geometry_mismatch_tests,task06_summary}.json`。
 
 ## 5. 保护约束与 GAP
 

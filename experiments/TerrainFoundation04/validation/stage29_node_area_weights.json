@@ -1,0 +1,247 @@
+{
+  "schema": "terrain-stage29-test-report-v1",
+  "suite": "Stage 29 TASK-06 node area weights",
+  "started_at": "2026-12-17T08:29:50.494Z",
+  "finished_at": "2026-12-17T08:29:50.511Z",
+  "total": 8,
+  "passed": 8,
+  "failed": 0,
+  "ok": true,
+  "checks": [
+    {
+      "id": "NAW-01",
+      "area": "节点面积权重",
+      "title": "3×3 grid_nodes：角 50、边 100、中心 200 m²，总和 800 m² = 4 个完整单元",
+      "method": "getSampleAreaWeights + sampleAreaLedger",
+      "expected": {
+        "weights": [
+          [
+            50,
+            100,
+            50
+          ],
+          [
+            100,
+            200,
+            100
+          ],
+          [
+            50,
+            100,
+            50
+          ]
+        ],
+        "total_m2": 800,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full"
+      },
+      "actual": {
+        "weights": [
+          [
+            50,
+            100,
+            50
+          ],
+          [
+            100,
+            200,
+            100
+          ],
+          [
+            50,
+            100,
+            50
+          ]
+        ],
+        "total_m2": 800,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full",
+        "footprint_m2": 800,
+        "fullMatch": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAW-02",
+      "area": "节点面积权重",
+      "title": "17×17 grid_nodes：有效控制面积 = 16×16 物理足迹，而不是 17×17 采样计费包络",
+      "method": "getSampleAreaWeights(17×17) 解析求和",
+      "expected": {
+        "physical_m2": 13465176.158668801,
+        "envelope_m2": 15200921.522872202,
+        "sampleCount": 289
+      },
+      "actual": {
+        "total_m2": 13465176.158668835,
+        "physical_m2": 13465176.158668801,
+        "envelope_m2": 15200921.522872202,
+        "sampleCount": 289,
+        "fullMatch": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAW-03",
+      "area": "cell_centered 口径",
+      "title": "cell_centered：每样本权重 = dx*dy=100 m²；5×5 中心 0→4 填洼体积仍为 400 m³",
+      "method": "getSampleAreaWeights + fillDepressionsPriorityFlood + fillLedger",
+      "expected": {
+        "weightEach_m2": 100,
+        "total_m2": 2500,
+        "fillVolume_m3": 400,
+        "conserved": true
+      },
+      "actual": {
+        "weightEach_m2": 100,
+        "total_m2": 2500,
+        "fillVolume_m3": 400,
+        "ledgerDelta_m3": 400,
+        "conserved": true,
+        "areaBasis": "full_cell_dx_times_dy"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAW-04",
+      "area": "NoData 面积权重",
+      "title": "5×5 节点网格角/边/内各 1 个 NoData：有效控制面积 = 1600-25-50-100 = 1425 m²，缺失权重为 0 且不被重计",
+      "method": "getSampleAreaWeights + sampleAreaLedger",
+      "expected": {
+        "full_m2": 1600,
+        "expected_m2": 1425,
+        "nodata": 3,
+        "zeroWeightsAt": [
+          0,
+          2,
+          12
+        ]
+      },
+      "actual": {
+        "actual_m2": 1425,
+        "controlArea_m2": 1425,
+        "nodataCount": 3,
+        "weightsAtNodata": [
+          0,
+          0,
+          0
+        ],
+        "controlLessThanFootprint": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAF-01",
+      "area": "节点汇流面积",
+      "title": "3×3 节点平面：中心权重 200 → E 出口贡献 300 m²；出口终端和 = 800 m² = 2×2 物理足迹",
+      "method": "routeD8 + flowAccumulation（手工推导 C_k=w_k+ΣC_up）",
+      "expected": {
+        "centerWeight_m2": 200,
+        "centerDirCode": 1,
+        "outletArea_m2": 300,
+        "terminalSum_m2": 800,
+        "conserved": true
+      },
+      "actual": {
+        "centerDir": 1,
+        "centerArea": 200,
+        "outletArea": 300,
+        "terminalSum": 800,
+        "totalValid": 800,
+        "conserved": true,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full"
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAF-02",
+      "area": "节点汇流面积",
+      "title": "不同 dx/dy（10×20 与 10×30）：出口贡献 = 1.5A、终端和 = 4A，随 A=dx*dy 正确缩放",
+      "method": "两组解析平面分别 routeD8 + flowAccumulation",
+      "expected": {
+        "case1": {
+          "A": 200,
+          "outlet": 300,
+          "terminal": 800
+        },
+        "case2": {
+          "A": 300,
+          "outlet": 450,
+          "terminal": 1200
+        }
+      },
+      "actual": [
+        {
+          "dx": 10,
+          "dy": 20,
+          "A": 200,
+          "outletArea": 300,
+          "terminal": 800,
+          "conserved": true
+        },
+        {
+          "dx": 10,
+          "dy": 30,
+          "A": 300,
+          "outletArea": 450,
+          "terminal": 1200,
+          "conserved": true
+        }
+      ],
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAF-03",
+      "area": "NoData 汇流面积",
+      "title": "4×4 节点平面：上游内部节点 (1,1) 置 NoData 后，其 100 m² 控制面积不再计入下游出口 (3,1)",
+      "method": "routeD8 + flowAccumulation（full vs upstream NoData）",
+      "expected": {
+        "fullOutlet_m2": 250,
+        "nodataOutlet_m2": 150,
+        "difference_m2": 100,
+        "fullTerminal_m2": 900,
+        "nodataTerminal_m2": 800,
+        "bothConserved": true
+      },
+      "actual": {
+        "fullOutlet_m2": 250,
+        "nodataOutlet_m2": 150,
+        "difference_m2": 100,
+        "fullTerminal_m2": 900,
+        "nodataTerminal_m2": 800,
+        "fullConserved": true,
+        "nodataConserved": true,
+        "nodataDir": -1,
+        "nodataArea": null
+      },
+      "pass": true,
+      "cannot_prove": ""
+    },
+    {
+      "id": "NAF-04",
+      "area": "真实 DEM 节点汇流",
+      "title": "Stage 27 17×17 节点：出口终端面积 = 16×16 物理足迹 13,465,176.1586688 m²，非 17×17 等权包络",
+      "method": "loadStage27RealDem + routeD8 + flowAccumulation",
+      "expected": {
+        "terminal_m2": 13465176.158668801,
+        "notEnvelope_m2": 15200921.522872202,
+        "conserved": true
+      },
+      "actual": {
+        "terminal_m2": 13465176.158668797,
+        "totalValid_m2": 13465176.158668835,
+        "envelope_m2": 15200921.522872202,
+        "basis": "node_control_area_corner_quarter_edge_half_interior_full",
+        "conserved": true
+      },
+      "pass": true,
+      "cannot_prove": ""
+    }
+  ],
+  "task": "TASK-06 A/B：节点控制面积权重与节点汇流面积的独立解析算例",
+  "scope": "analytic-node-control-area-not-physics-validation",
+  "cannot_prove": "仅证明节点控制面积权重/汇流面积的代数与拓扑一致性；不证明 GIS 投影正确、水文过程真实或侵蚀/泥沙模拟已实现。"
+}

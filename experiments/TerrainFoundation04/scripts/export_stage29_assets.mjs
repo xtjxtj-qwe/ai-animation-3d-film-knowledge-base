@@ -8,7 +8,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { EXP_DIR, REPO_ROOT } from '../tests/test_utils.mjs';
-import { createGrid, loadStage27RealDem, gridBounds, cellAreaM2 } from '../src/grid_contract.js';
+import { createGrid, loadStage27RealDem, gridBounds, cellAreaM2, sampleAreaLedger } from '../src/grid_contract.js';
 import {
   slopeAspect, routeD8, flowAccumulation, fillDepressionsPriorityFlood, fillLedger, computeVolume, massLedger,
   OUTLET, NODATA, UNRESOLVED_SINK
@@ -29,6 +29,7 @@ const filledAcc = flowAccumulation(fill.grid, filledRoute.directions);
 const ledger = fillLedger(g, fill);
 const volume = computeVolume(g);
 const bounds = gridBounds(g);
+const areaLedger = sampleAreaLedger(g);
 const massExample = massLedger(ledger.fillVolume_m3, { rho_s_kg_m3: 2650, porosity: 0.4 });
 
 const realAnalysis = {
@@ -54,7 +55,16 @@ const realAnalysis = {
     horizontalCrs: g.horizontalCrs, verticalDatum: g.verticalDatum, nodata: g.nodata, boundaryPolicy: g.boundaryPolicy,
     dataHash: g.dataHash,
     bounds,
-    note: 'Stage27 17x17 sample points -> samplingLayout=grid_nodes; physical mesh footprint is 16x16 cells = 13,465,176.1586688 m²; D8/fill operate on 289 sample nodes and report 289-cell accounting envelope separately.'
+    nodeAreaWeights: {
+      areaBasis: areaLedger.areaBasis,
+      validSampleCount: areaLedger.validSampleCount,
+      nodataSampleCount: areaLedger.nodataSampleCount,
+      sampleControlArea_m2: areaLedger.sampleControlArea_m2,
+      physicalFootprintArea_m2: areaLedger.physicalFootprintArea_m2,
+      fullGridEqualWeightArea_m2: areaLedger.fullGridEqualWeightArea_m2,
+      fullGridWeightsEqualFootprint: areaLedger.fullGridWeightsEqualFootprint
+    },
+    note: 'Stage27 17x17 sample points -> samplingLayout=grid_nodes; 节点控制面积 = 16x16 物理网格足迹 = 13,465,176.1586688 m²；D8/fill 在 289 节点上按节点控制面积（角 1/4、边 1/2、内 1）累加，17x17 等权采样包络仅作对照，不再作为贡献面积。'
   },
   elevation: g.elevation,
   slope: {
@@ -86,7 +96,7 @@ const realAnalysis = {
   mass_example: massExample,
   limitations: [
     '填洼体积 0 只表示该 17×17 采样窗口在 open_edge 规则下无内部洼地，不代表整个 Mount Rainier 无洼地',
-    '17×17 是 API 采样点阵（非原始 GeoTIFF 栅格），网格足迹与样本费解包络口径不同，均已显式报告',
+    '17×17 是 API 采样点阵（非原始 GeoTIFF 栅格），汇流面积按节点控制面积累加至 16×16 物理足迹；17×17 等权包络仅作对照，均已显式报告',
     'D8/填洼是教学级 DEM conditioning，不是完整水文/侵蚀模型；真实流量、参数与边界未标定'
   ]
 };
@@ -101,7 +111,10 @@ const vizPayload = {
     name: 'Stage27 Mount Rainier 17x17 Copernicus GLO-90 sample (read-only)',
     data_hash_sha256: g.dataHash.value,
     stage27_mesh_footprint_m2: bounds.planarArea_m2,
-    stage29_sample_accounting_area_m2: bounds.cellAccountingEnvelopeArea_m2
+    stage29_node_control_area_m2: areaLedger.sampleControlArea_m2,
+    stage29_sample_equal_weight_envelope_m2: bounds.cellAccountingEnvelopeArea_m2,
+    area_basis: areaLedger.areaBasis,
+    note: 'contributing_area_m2 标量场按节点控制面积计算（物理足迹口径）；等权包络仅作历史对照，不是物理面积。'
   },
   grid: {
     width: g.width, height: g.height, dx_m: g.dx_m, dy_m: g.dy_m,

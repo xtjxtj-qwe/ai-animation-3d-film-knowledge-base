@@ -1,15 +1,15 @@
 {
   "stage": "Stage 29 / ERO-01",
   "task": "TASK-05 文档、引用结构、索引、GAP 与保护自动检查",
-  "checked_at_utc": "2026-12-17T07:51:01.748Z",
-  "checked_head": "c75a9f030a2dc624e524bf9b94e9ce12ad9800ce",
+  "checked_at_utc": "2026-12-17T08:29:54.141Z",
+  "checked_head": "50646b17908585657ef0667b09e53fdcbef0a81a",
   "checked_head_is_actual_head": true,
   "checked_branch": "learning/terrain-foundation-04",
   "baseline": "2339c06f8b8953967c77b45e996d132cfea07b8c",
   "scope": "docs-reference-index-gap-protection-structure-only-not-physics-validation",
   "scope_note": "本检查仅验证文档/引用/索引/GAP/保护结构与 validation JSON 计数一致性；不代表物理验证，不证明算法数值正确、水文模型可信或侵蚀/泥沙模拟已实现。",
-  "total": 20,
-  "passed": 20,
+  "total": 21,
+  "passed": 21,
   "failed": 0,
   "ok": true,
   "checks": [
@@ -105,7 +105,7 @@
     },
     {
       "id": "D-16",
-      "description": "验证 JSON 全部通过且数量一致（算法22/真实DEM6/Landlab3/Whitebox3/Blender4/Three.js10）",
+      "description": "验证 JSON 全部通过且数量一致（算法22/真实DEM6/节点权重8/节点体积7/几何负向15/Landlab4/Whitebox3/Blender4/Three.js10）",
       "passed": true,
       "detail": "ok"
     },
@@ -130,6 +130,12 @@
     {
       "id": "D-20",
       "description": "报告记录基线/内容冻结/最终 HEAD 区分与 checked_head 口径，检查范围仅结构",
+      "passed": true,
+      "detail": "ok"
+    },
+    {
+      "id": "D-21",
+      "description": "TASK-06 修正文档/解析算例/四份验证 JSON 齐备且自洽",
       "passed": true,
       "detail": "ok"
     }

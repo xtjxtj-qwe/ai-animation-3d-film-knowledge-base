@@ -1,7 +1,8 @@
 # STAGE 29 实验设计与结果
 
 > 阶段：Stage 29 / ERO-01；分支：`learning/terrain-foundation-04`
-> 环境：Windows 10（19045）、Node `v22.23.2`、Python `3.13.16`（临时 venv）、Blender `4.5.10 LTS`、headless Chrome + SwiftShader WebGL、Three.js r160（本地 bundle）
+> 环境：Windows 10（19045）、Node `v22.23.4`、Python `3.13.16`（临时 venv）、Blender `4.5.10 LTS`、headless Chrome + SwiftShader WebGL、Three.js r160（本地 bundle）
+> TASK-06 独立审核修正：修正前 HEAD `50646b17908585657ef0667b09e53fdcbef0a81a`；本任务不启动新阶段，GAP-201～207 全部保持 OPEN。
 > 真实性等级：**P1_KINEMATIC_MASS_TRANSFER**；以下均为规则化 DEM/流向/体积账本与可视化读取实验，不是水文/侵蚀物理实验。
 
 ## 1. 实验矩阵
@@ -9,8 +10,11 @@
 | 组 | 实验文件/脚本 | 覆盖内容 | 结果文件 |
 |---|---|---|---|
 | 算法与负向测试 | `tests/test_terrain_algorithms.mjs` | T-01～T-22：契约、非等距、坡度/坡向、D8、填洼、汇流、NoData、平坦区、异常值、环流、确定性、输入不变、账本、ASCII、真实 DEM | `validation/stage29_algorithm_tests.json`（22/22 PASS） |
-| 真实 DEM 运行 | 同上 T-22 + `scripts/export_stage29_assets.mjs` | Stage 27 只读接入、精确面积、坡度/填洼/汇流、哈希保护、导出分析/可视化 payload | `validation/stage29_real_dem_run.json`、`data/stage29_real_dem_analysis.json` |
-| Landlab 实际对照 | `scripts/compare_landlab.py` | 填洼（5×5 pit）、方网格 D8（5×5）、非等距 D8（4×4 dx=100/dy=200） | `validation/landlab_comparison.json`（3/3 PASS） |
+| 真实 DEM 运行 | 同上 T-22 + `scripts/export_stage29_assets.mjs` | Stage 27 只读接入、精确面积、坡度/填洼/汇流、哈希保护、导出分析/可视化 payload（节点控制面积口径） | `validation/stage29_real_dem_run.json`、`data/stage29_real_dem_analysis.json` |
+| **TASK-06 节点权重/汇流** | `tests/test_node_area_weights.mjs` | NAW-01～04：3×3/17×17 节点控制面积、cell_centered 400 m³、NoData 角/边/内；NAF-01～04：节点汇流解析、dx/dy 缩放、NoData 上游、真实 DEM | `validation/stage29_node_area_weights.json`（8/8 PASS） |
+| **TASK-06 节点体积账本** | 同上 | NAV-01～07：常数/线性平面解析积分、填高角/边/内、填洼算法与账本一致、真实 DEM 修正前后、掩膜不一致、质量回归 | `validation/stage29_node_volume_ledger.json`（7/7 PASS） |
+| **TASK-06 几何负向** | `tests/test_geometry_mismatch.mjs` | GM-01～15：原点/CRS/基准/布局/cellCount/dx/dy/单位/边界策略不一致拒绝、15 字段完备、掩膜不一致拒绝守恒 | `validation/stage29_geometry_mismatch_tests.json`（15/15 PASS） |
+| Landlab 实际对照 | `scripts/compare_landlab.py` | 填洼（5×5 pit）、方网格 D8（5×5）、非等距 D8（4×4 dx=100/dy=200）、**LL-04 节点控制面积解析 + `cell_area_at_node` 语义核对** | `validation/landlab_comparison.json`（4/4 PASS） |
 | WhiteboxTools 实际对照 | `scripts/compare_whitebox.py` | `FillDepressions`、`D8Pointer`/`D8FlowAccumulation`、`BreachDepressions` 异常检测；方网格 | `validation/whitebox_comparison.json`（3/3 PASS，含 1 项异常拒绝） |
 | Blender 同源读取 | `scripts/verify_blender.py`（Blender background） | 读取同一 payload，构建科学坐标 17×17 网格、写入标量属性、5×5 填洼前后 fixture、源哈希核对 | `validation/blender_report.json`（4/4 PASS）、`renders/stage29_terrain_verified.blend` |
 | Three.js 同源读取 + 跨引擎 | `three/stage29_scene.html`/`.js` + `tests/test_browser_qa.mjs` | 真实 DEM 4 模式截图、5×5 填洼 before/after/diff 截图、负向 API、Blender/Three 一致性 | `validation/threejs_report.json`（10/10 PASS）、`renders/views/stage29_01～07*.png` |
@@ -61,6 +65,27 @@
 
 **负向测试结论**：本阶段不只测成功场景；非法契约（T-20）、越界/指向 NoData/环流（T-15 + analyzeFlowGraph）、无下游孤立单元（T-12）、极端高程尖峰（T-14）、ASCII 缺行（T-21）、浏览器非法 dataset/mode（TH-07）均有负向断言，失败不通过修改预期/跳过用例制造 PASS。
 
+### 3.1 TASK-06 新增独立解析算例（不修改 T-01～T-22 期望值）
+
+| ID | 解析算例 | 手工期望 | 实测 | 结果 |
+|---|---|---|---|---|
+| NAW-01 | 3×3 grid_nodes，dx=10/dy=20 | 角 50、边 100、中心 200 m²，总和 800 = 4A | 一致 | PASS |
+| NAW-02 | 17×17 grid_nodes，Stage27 dx/dy | 总和 16×16×A=13,465,176.1586688 m²，≠17×17×A | 一致 | PASS |
+| NAW-03 | 5×5 cell_centered 洼地 | 每样本 A=100 m²，填洼 400 m³ | 一致 | PASS |
+| NAW-04 | 5×5 节点网格角/边/内各 1 NoData | 有效控制面积 1600−25−50−100=1425 m² | 一致 | PASS |
+| NAF-01 | 3×3 节点平面，中心→E 出口 | 中心 200、出口 300、终端和 800 m² | 一致 | PASS |
+| NAF-02 | dx/dy=10×20 与 10×30 | 出口 1.5A、终端 4A，随 A 缩放 | 300/800 与 450/1200 | PASS |
+| NAF-03 | 4×4 上游内部节点 NoData | 下游出口 250→150 m²，差 100；终端 900→800 | 一致 | PASS |
+| NAF-04 | 真实 17×17 节点 | 终端面积 = 13,465,176.1586688 m²（物理足迹） | 一致 | PASS |
+| NAV-01 | 3×3 常数高程 z=10 | V=10×800=8000 m³（非 9 单元 18000） | 一致 | PASS |
+| NAV-02 | 线性平面 z=0.05x+0.1y | 解析积分 V=800×2.5=2000 m³ | 一致 | PASS |
+| NAV-03 | 填高角/边/内节点 Δz=4 | ΔV=200/400/800 m³ | 一致 | PASS |
+| NAV-04 | 5×5 节点洼地填洼 | 算法/手工加权/fillLedger 三者体积一致 | 一致 | PASS |
+| NAV-05 | 真实 17×17 体积 | 修正后 50,332,052,655.52453 m³；修正前 56,065,785,025.69032 m³ | 一致 | PASS |
+| NAV-06 | 中心节点 NoData 掩膜不一致 | mismatch=1、不守恒、有效 300+错配 100=400 m² | 一致 | PASS |
+| NAV-07 | massLedger 400 m³ 回归 | 1590 kg/m³、636,000 kg、代数一致 | 一致 | PASS |
+| GM-01～15 | 15 类几何/基准/掩膜负向（含 GM-14 掩膜不一致拒绝守恒） | 不一致必须拒绝输入或拒绝守恒声明 | 全部拒绝 | PASS |
+
 ## 4. 真实 DEM 实验结果（Stage 27 只读接入）
 
 | 指标 | 数值 |
@@ -70,26 +95,27 @@
 | elevation hash | `75db08811f2b4005bc058d3eecfc04dbad01f530bd300200dfce2245dd2903b3` |
 | 尺寸/采样布局 | 17×17 nodes；`grid_nodes`；16×16 物理单元；`dx=190.332348 m`, `dy=276.35 m` |
 | 单格面积 | 52,598.3443698 m² |
-| 物理网格面积 / 采样计费包络 | 13,465,176.1586688 m² / 15,200,921.5228722 m² |
+| 节点控制面积 = 物理网格足迹 / 等权包络（仅对照） | 13,465,176.1586688 m² / 15,200,921.5228722 m² |
 | 水平范围 | X 0–3045.317568 m；Y 0–4421.6 m |
 | 高程范围 | 2882–4399 m（relief 1517 m） |
 | 坡度（289 有效） | min 3.620896° / max 50.751918° / mean 32.528385°；无平地 |
 | D8 原始/填洼后 | 289 有效、64 outlet、225 downhill、0 flatResolved、0 sink；无环 |
 | Priority-Flood（open_edge） | processed 289、changed 0、maxDepth 0、filledVolume 0 m³；账本残差 0、守恒 |
-| 汇流累积（raw/filled 相同） | maxUpstreamCells 32；maxContributingArea 1,683,147.0198336004 m²；outletTerminalArea 15,200,921.522872208 m²；totalValidArea 15,200,921.522872202 m²；残差 −5.587935447692871e-9 m²、分区守恒 |
-| 填洼账本 | before=after=56,065,785,025.69032 m³；tolerance≈0.0560657850 m³；residual=0；conserved |
+| 汇流累积（raw/filled 相同，节点控制面积） | maxUpstreamCells 32；maxContributingArea **1,656,847.8476487002 m²**；outletTerminalArea **13,465,176.158668797 m²**；totalValidArea **13,465,176.158668835 m²**；残差 3.725290298461914e-8 m²、分区守恒。修正前等权 1,683,147.0198336004 / 15,200,921.522872208 / 15,200,921.522872202 m² 仅作对照 |
+| 填洼账本（节点控制面积） | before=after=**50,332,052,655.52453 m³**；tolerance≈0.0503320527 m³；residual=0；conserved。修正前等权 56,065,785,025.69032 m³ 仅作对照 |
 
 **解释边界**：真实窗口的 0 填洼体积只说明该 17×17 开放边界小窗口没有内部闭合洼地；不说明整个 Mount Rainier/真实流域无洼地。采样计费包络与物理网格足迹必须分开报告，不能混用面积；所有结果未做绝对高程精度/水文校准验证。
 
 ## 5. 成熟工具对照实验
 
-### 5.1 Landlab（3/3 PASS）
+### 5.1 Landlab（4/4 PASS）
 
 | 检查 | 夹具 | 结果 |
 |---|---|---|
 | LL-01 | 5×5 pit（dx=dy=10） | `PriorityFloodFlowRouter(depression_handler='fill', epsilon=False)` 填后高程逐格一致；仅中心 1 格变化；体积 400 m³ |
 | LL-02 | 5×5 方网格坡面 | `FlowAccumulator(flow_director='D8')` 内部 3×3 上游单元数与 drainage area 逐格一致 |
 | LL-03 | 4×4 `dx=100,dy=200` | `RasterModelGrid(xy_spacing=(100,200))` 内部 2×2 汇流累积与面积一致（如 40000/20000 m²） |
+| LL-04（TASK-06） | 3×3 节点控制面积手工解析 | 本阶段角 50/边 100/内 200 m²、总和 800=4A；Landlab `cell_area_at_node` 仅 core 节点得 200 m²、边界为 0、总和 200=(3−2)²A。**内部节点定义相同但整体不同**，显式记录差异，不宣布一致 |
 
 ### 5.2 WhiteboxTools（3/3 PASS，含异常检测）
 
@@ -112,7 +138,7 @@
 | 检查 | 结果 |
 |---|---|
 | BL-01 | 读取 `data/stage29_visualization_payload.json`；17×17=289 顶点、16×16=256 四边形（512 三角面）；bounds `x 0–3045.317568, y 0–4421.6, z 2882–4399`；`max_z_diff=0`、`max_x_diff=0`、`max_y_diff=0` |
-| BL-02 | 顶点属性写入 `slope_deg`、`aspect_deg`、`d8_direction_code`、`upstream_cell_count`、`contributing_area_m2`、`fill_depth_m`；样例 slope 26.8920879°（差 3.7e-7）、area 1,051,966.875 m²（差 0.0124 m²），符合 Blender FLOAT float32 属性容差 |
+| BL-02 | 顶点属性写入 `slope_deg`、`aspect_deg`、`d8_direction_code`、`upstream_cell_count`、`contributing_area_m2`、`fill_depth_m`；样例 slope 26.8920879°（差 3.7e-7）、area 1,025,667.6875 m²（差 0.0277 m²，节点控制面积口径），符合 Blender FLOAT float32 属性容差 |
 | BL-03 | 由 Blender 顶点重建 elevation 的 SHA-256 与源哈希 `75db0881…` 相同；`scientific_data_modified_by_display=false` |
 | BL-04 | 5×5 pit before/after：中心 z 0→4 m、depth=4 m、填高体积 400 m³；bounds x/y 0–40 m |
 
@@ -144,4 +170,5 @@
 - **Blender 属性精度**：最初以绝对 1e-6 比较 float32 顶点属性失败；改为按 float32 相对容差（1e-6）比较并记录实际差值，不修改科学数据/不降低标准到造假。
 - **Three.js probe**：最初 `fill-before` 仍报告底层的 fixture depth=4 导致测试断言混淆；已把显示态字段拆为 `displayed_center_z`/`displayed_fill_depth_m` 与 `fixture_center_depth_m`，区分“显示前/后”与“fixture 完整结果”，不修改实际数值。
 - **Whitebox 异常**：wrapper 异常、ASCII 头空格、BreachDepressions 非物理输出均被记录并隔离，未通过修改期望值制造 PASS。
-- 其余未解决问题记录于 `STAGE29_GAP.md` GAP-201～207。
+- **TASK-06 独立审核修正（本次）**：修正前等权节点面积把 17×17 节点当作 289 个完整单元，导致汇流终端面积 15,200,921.522872208 m²（等权包络）被当作物理贡献面积、体积基准 56,065,785,025.69032 m³ 偏大；改为节点控制面积后终端面积 13,465,176.158668797 m²（16×16 物理足迹）、体积 50,332,052,655.52453 m³。`volumeLedger` 由 5 字段检查扩展到 15 字段并新增 NoData 错配面积；新增 30 项独立解析/负向算例（NAW/NAF/NAV/GM）。修正前证据保留在 Git 历史 HEAD `50646b17908585657ef0667b09e53fdcbef0a81a` 与各 JSON 的“修正前/历史对照”字段，不通过降低标准制造 PASS。
+- 其余未解决问题记录于 `STAGE29_GAP.md` GAP-201～207（全部保持 OPEN）。

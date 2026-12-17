@@ -5,7 +5,9 @@
  * 网格约定见 grid_contract.js：rowOrder=south_to_north，j 增大向北；x 向东；dx/dy 独立。
  */
 import {
-  createGrid, validateGridContract, hashElevationArray, isFiniteNumber, isNoData, STAGE29_TRUTHFULNESS
+  createGrid, validateGridContract, hashElevationArray, isFiniteNumber, isNoData,
+  getSampleAreaWeights, sampleAreaLedger, assertSameGridGeometry, GRID_GEOMETRY_FIELDS,
+  SAMPLE_AREA_BASIS, STAGE29_TRUTHFULNESS
 } from './grid_contract.js';
 
 export const OUTLET = 0;
@@ -279,7 +281,11 @@ export function analyzeFlowGraph(grid, directions) {
   return { acyclic: cycles.length === 0 && invalid.length === 0, cycles, cycleCellCount: cycleSet.size, invalidDirections: invalid };
 }
 
-/** D8 汇流累积：上游单元数与上游贡献面积；面积使用实际 cellArea（dx*dy），不是 count。 */
+/**
+ * D8 汇流累积：上游节点数 + 按节点控制面积加权的贡献面积。
+ * TASK-06: grid_nodes 不再把 289 个节点当成 289 个完整 dx*dy 单元；
+ * C_k = w_k + Σ C_upstream，其中 w_k=getSampleAreaWeights(grid)[k]。
+ */
 export function flowAccumulation(grid, directions) {
   const v = validateGridContract(grid);
   if (!v.ok) throw new Error('flowAccumulation: invalid grid (' + v.errors.join(', ') + ')');
@@ -287,6 +293,7 @@ export function flowAccumulation(grid, directions) {
   const graph = analyzeFlowGraph(grid, directions);
   if (!graph.acyclic) throw new Error('flowAccumulation: flow graph invalid/cyclic (' + JSON.stringify({ cycles: graph.cycles, invalid: graph.invalidDirections.slice(0, 3) }) + ')');
   const cellArea = grid.dx_m * grid.dy_m;
+  const weights = getSampleAreaWeights(grid);
   const indeg = new Int32Array(n);
   const down = new Array(n).fill(-1);
   const valid = new Uint8Array(n);
@@ -306,7 +313,7 @@ export function flowAccumulation(grid, directions) {
   for (let k = 0; k < n; k++) if (valid[k] && indeg[k] === 0) queue.push(k);
   const upstreamCellCount = new Float64Array(n);
   const contributingArea_m2 = new Float64Array(n);
-  for (let k = 0; k < n; k++) if (valid[k]) { upstreamCellCount[k] = 1; contributingArea_m2[k] = cellArea; }
+  for (let k = 0; k < n; k++) if (valid[k]) { upstreamCellCount[k] = 1; contributingArea_m2[k] = weights[k]; }
   let qhead = 0, processed = 0;
   while (qhead < queue.length) {
     const k = queue[qhead++]; processed++;
@@ -327,7 +334,8 @@ export function flowAccumulation(grid, directions) {
     if (directions[k] === OUTLET) { outletCells += upstreamCellCount[k]; outletArea += contributingArea_m2[k]; }
     if (directions[k] === UNRESOLVED_SINK) { sinkCells += upstreamCellCount[k]; sinkArea += contributingArea_m2[k]; }
   }
-  const totalValidArea = validCount * cellArea;
+  let totalValidArea = 0;
+  for (let k = 0; k < n; k++) if (valid[k]) totalValidArea += weights[k];
   const residual = totalValidArea - (outletArea + sinkArea);
   const maxResidualTol = Math.max(1e-7, totalValidArea * 1e-12);
   return {
@@ -337,6 +345,9 @@ export function flowAccumulation(grid, directions) {
       validCells: validCount,
       processedCells: processed,
       cellArea_m2: cellArea,
+      samplingLayout: grid.samplingLayout,
+      areaBasis: SAMPLE_AREA_BASIS[grid.samplingLayout],
+      nodeControlAreaTotal_m2: totalValidArea,
       maxUpstreamCells: maxCells,
       maxContributingArea_m2: maxArea,
       outletCount: Array.from({ length: n }, (_, k) => valid[k] && directions[k] === OUTLET).filter(Boolean).length,
@@ -345,7 +356,10 @@ export function flowAccumulation(grid, directions) {
       totalValidArea_m2: totalValidArea,
       partitionResidual_m2: residual,
       partitionConserved: Math.abs(residual) <= maxResidualTol
-    }
+    },
+    note: grid.samplingLayout === 'grid_nodes'
+      ? 'grid_nodes：贡献面积按节点控制面积累加（角 1/4、边 1/2、内 1）；终端总和对应 (W-1)*(H-1) 物理网格足迹，不是 W*H 等权采样包络。upstreamCellCount 仍为节点数。'
+      : 'cell_centered：贡献面积按完整 dx*dy 累加，与历史口径一致。'
   };
 }
 
@@ -428,6 +442,8 @@ export function fillDepressionsPriorityFlood(grid) {
   let unprocessedCount = 0, processedCount = 0;
   const unprocessedIndices = [];
   const cellArea = grid.dx_m * grid.dy_m;
+  const weights = getSampleAreaWeights(grid);
+  let sampleControlArea = 0;
   let filledVolume = 0;
   for (let k = 0; k < n; k++) {
     if (!isValidElevation(orig[k])) continue;
@@ -436,7 +452,8 @@ export function fillDepressionsPriorityFlood(grid) {
     const dpt = Math.max(0, filled[k] - orig[k]);
     filled[k] = orig[k] + dpt;
     depth[k] = dpt;
-    filledVolume += dpt * cellArea;
+    sampleControlArea += weights[k];
+    filledVolume += dpt * weights[k];
   }
   const outGrid = cloneFilledGrid(grid, filled, 'priority-flood-filled');
   return {
@@ -454,63 +471,95 @@ export function fillDepressionsPriorityFlood(grid) {
       changedCells,
       maxDepth_m: maxDepth,
       cellArea_m2: cellArea,
+      samplingLayout: grid.samplingLayout,
+      areaBasis: SAMPLE_AREA_BASIS[grid.samplingLayout],
+      sampleControlArea_m2: sampleControlArea,
       filledVolume_m3: filledVolume,
       boundaryPolicy: grid.boundaryPolicy,
       algorithm: 'Priority-Flood (open-edge min-heap, no epsilon)',
-      note: '填洼是 DEM conditioning；填高体积是几何体积账本，不是侵蚀或水文模拟'
+      note: '填洼是 DEM conditioning；填高体积按节点控制面积（grid_nodes）或完整单元面积（cell_centered）积分，是几何体积账本，不是侵蚀或水文模拟'
     }
   };
 }
 
-/** 单网格高程体积：仅对有效单元求和 z*cellArea。 */
+/**
+ * 单网格高程体积：Σ(z_k * w_k)，w_k 为节点控制面积或完整单元面积。
+ * cell_centered 保持历史 dx*dy 口径；grid_nodes 使用角 1/4/边 1/2/内 1 的节点控制面积。
+ */
 export function computeVolume(grid) {
   const v = validateGridContract(grid);
   if (!v.ok) throw new Error('computeVolume: invalid grid (' + v.errors.join(', ') + ')');
   const A = grid.dx_m * grid.dy_m;
-  let valid = 0, nodata = 0, volume = 0, minZ = Infinity, maxZ = -Infinity;
-  for (const z of grid.elevation) {
+  const weights = getSampleAreaWeights(grid);
+  let valid = 0, nodata = 0, volume = 0, controlArea = 0, minZ = Infinity, maxZ = -Infinity;
+  for (let k = 0; k < grid.elevation.length; k++) {
+    const z = grid.elevation[k];
     if (!isValidElevation(z)) { nodata++; continue; }
-    valid++; volume += z * A; minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
+    valid++; controlArea += weights[k]; volume += z * weights[k];
+    minZ = Math.min(minZ, z); maxZ = Math.max(maxZ, z);
   }
   return {
     cellArea_m2: A, validCells: valid, nodataCells: nodata,
-    validPlanarArea_m2: valid * A,
+    validPlanarArea_m2: controlArea,
+    sampleControlArea_m2: controlArea,
+    samplingLayout: grid.samplingLayout,
+    areaBasis: SAMPLE_AREA_BASIS[grid.samplingLayout],
     volumeAboveDatum_m3: volume,
     minElevation_m: valid ? minZ : null, maxElevation_m: valid ? maxZ : null,
-    datumNote: 'Volume depends on vertical datum/reference; not an absolute geodetic volume.'
+    datumNote: 'Volume depends on vertical datum/reference; not an absolute geodetic volume.',
+    areaNote: grid.samplingLayout === 'grid_nodes'
+      ? 'grid_nodes 积分使用节点控制面积；无 NoData 时有效控制面积等于物理网格足迹 (W-1)*(H-1)*dx*dy，不是 W*H 等权包络。'
+      : 'cell_centered 积分使用完整 dx*dy。'
   };
 }
 
-/** 两期高度场差分体积账本：Σ(z_after-z_before)*cellArea；口径不同/掩膜不一致明确报告。 */
+/**
+ * 两期高度场差分体积账本：Σ((z_after-z_before) * w_k)。
+ * TASK-02: 先以 assertSameGridGeometry 强制检查全部几何/基准/布局字段，不一致直接抛错。
+ * TASK-06: w_k 为节点控制面积（grid_nodes）或完整 dx*dy（cell_centered）；NoData 不参与。
+ * 掩膜不一致时记录 nodataMaskMismatchCells/nodataMaskMismatchArea_m2 并判 ledgerConsistent=false，
+ * 绝不把缺失节点面积重复计入或漏计后仍声称守恒。
+ */
 export function volumeLedger(beforeGrid, afterGrid, opts = {}) {
   const vb = validateGridContract(beforeGrid), va = validateGridContract(afterGrid);
   if (!vb.ok) throw new Error('volumeLedger: invalid before grid (' + vb.errors.join(', ') + ')');
   if (!va.ok) throw new Error('volumeLedger: invalid after grid (' + va.errors.join(', ') + ')');
-  for (const key of ['width', 'height', 'dx_m', 'dy_m', 'rowOrder']) {
-    if (beforeGrid[key] !== afterGrid[key]) throw new Error('volumeLedger: grid geometry mismatch on ' + key + ' (' + beforeGrid[key] + ' != ' + afterGrid[key] + ')');
-  }
+  const geometryCheck = assertSameGridGeometry(beforeGrid, afterGrid);
   const A = beforeGrid.dx_m * beforeGrid.dy_m;
+  const weightsBefore = getSampleAreaWeights(beforeGrid);
+  const weightsAfter = getSampleAreaWeights(afterGrid);
+  const areaBefore = sampleAreaLedger(beforeGrid);
   const n = beforeGrid.width * beforeGrid.height;
-  let included = 0, excludedBefore = 0, excludedAfter = 0, maskMismatch = 0;
+  let included = 0, excludedBefore = 0, excludedAfter = 0, maskMismatch = 0, maskMismatchArea = 0;
+  let includedControlArea = 0;
   let beforeVol = 0, afterVol = 0, delta = 0, raised = 0, lowered = 0, maxAbs = 0;
   for (let k = 0; k < n; k++) {
     const a = beforeGrid.elevation[k], b = afterGrid.elevation[k];
     const valA = isValidElevation(a), valB = isValidElevation(b);
     if (valA && valB) {
       included++;
+      const w = weightsBefore[k];
+      includedControlArea += w;
       const d = b - a;
-      beforeVol += a * A; afterVol += b * A; delta += d * A;
+      beforeVol += a * w; afterVol += b * w; delta += d * w;
       if (d > 0) raised++; else if (d < 0) lowered++;
       maxAbs = Math.max(maxAbs, Math.abs(d));
-    } else if (!valA && !valB) { /* excluded nodata */ }
-    else if (valA && !valB) { excludedBefore++; maskMismatch++; }
-    else { excludedAfter++; maskMismatch++; }
+    } else if (!valA && !valB) { /* excluded nodata on both sides */ }
+    else if (valA && !valB) { excludedBefore++; maskMismatch++; maskMismatchArea += weightsBefore[k]; }
+    else { excludedAfter++; maskMismatch++; maskMismatchArea += weightsAfter[k]; }
   }
   const tol = opts.tolerance_m3 != null ? opts.tolerance_m3 : Math.max(1e-9, Math.abs(beforeVol) * 1e-12);
   const expected = opts.expectedDeltaVolume_m3 != null ? opts.expectedDeltaVolume_m3 : null;
   const residual = expected != null ? delta - expected : null;
   return {
     cellArea_m2: A,
+    samplingLayout: beforeGrid.samplingLayout,
+    areaBasis: SAMPLE_AREA_BASIS[beforeGrid.samplingLayout],
+    checkedGeometryFields: geometryCheck.checkedFields,
+    physicalFootprintArea_m2: areaBefore.physicalFootprintArea_m2,
+    fullGridEqualWeightArea_m2: areaBefore.fullGridEqualWeightArea_m2,
+    includedControlArea_m2: includedControlArea,
+    nodataMaskMismatchArea_m2: maskMismatchArea,
     includedCells: included,
     excludedOnlyBefore: excludedBefore,
     excludedOnlyAfter: excludedAfter,
@@ -525,7 +574,7 @@ export function volumeLedger(beforeGrid, afterGrid, opts = {}) {
     expectedDeltaVolume_m3: expected,
     residual_m3: residual,
     ledgerConsistent: maskMismatch === 0 && (residual == null || Math.abs(residual) <= tol),
-    note: 'Volume integral is valid only for common elevation datum, grid geometry and common valid mask; NoData excluded.'
+    note: 'Volume integral uses node-control area for grid_nodes and full dx*dy for cell_centered. Valid only for identical grid geometry/datum/layout and common valid mask; NoData excluded and reported, never silently conserved.'
   };
 }
 
@@ -552,6 +601,10 @@ export function fillLedger(originalGrid, fillResult, opts = {}) {
     ledgerDeltaVolume_m3: ledger.deltaVolume_m3,
     residual_m3: ledger.residual_m3,
     tolerance_m3: ledger.tolerance_m3,
+    samplingLayout: originalGrid.samplingLayout,
+    areaBasis: SAMPLE_AREA_BASIS[originalGrid.samplingLayout],
+    includedControlArea_m2: ledger.includedControlArea_m2,
+    nodataMaskMismatchArea_m2: ledger.nodataMaskMismatchArea_m2,
     changedCells: fillResult.stats.changedCells,
     maxDepth_m: fillResult.stats.maxDepth_m,
     boundaryUnchanged, nodataUnchanged, nonNegativeDepth,
