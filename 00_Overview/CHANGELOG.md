@@ -17,6 +17,16 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-05-TASK-10 · Stage 30 地下水边界通量术语与方向校准）
+
+- 变更类型：修改（边界通量术语与方向校准）；阶段状态保持 **研究完成，等待独立审核（未正式归档）**；真实性 **R0_RESEARCH** 不变。
+- 涉及条目：Stage 30 / ERO-02；分支 `learning/terrain-foundation-05`；起点 HEAD `5f2d01381030638efcab6354c6a46ab790aa2f58`。
+- 知识来源：控制体质量守恒方向约定与 R-30-01/R-30-02/S-30-01；详见 `STAGE30_REFERENCES.md` §5 TASK-10 说明。
+- 变更内容：\(G_{\mathrm{in}}\) 明确限定为**外部地下水进入土壤控制体的输入**（侧向地下水流入、毛管上升、其他从控制体外进入土壤控制体的地下水通量）；\(D\) 明确限定为**离开土壤控制体的输出**（深层渗漏、**土壤水向地下水补给**、侧向地下水排出）；强调土壤水向地下水补给计入 \(D\) 而非 \(G_{\mathrm{in}}\)，毛管上升计入 \(G_{\mathrm{in}}\) 而非 \(D\)；停用方向不明确的"地下水补给"作为 \(G_{\mathrm{in}}\) 独立解释；同步 `STAGE30_RUNOFF_RESEARCH.md` §1.1.1–§1.1.4、§2.1、§4，`STAGE30_TECHNICAL_ASSESSMENT.md` §5 审核口径，`STAGE30_REPORT.md` §2.1/§8B，`README.md` 边界 6，`STAGE30_REFERENCES.md` §5，`evidence/EVIDENCE_INDEX.md` §5/§5A；三套控制体公式与数值例子不变；`tests/check_stage30_docs.mjs` 扩为 20 项（新增 D-20）。
+- 验证方式：`node tests/check_stage30_docs.mjs` → 20/20 PASS（结构/引用/GAP/保护 + 关键公式表述；**不代表物理验证，不能替代人工公式审核**）。
+- 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28/29；GAP-208～214 全部保持 OPEN；未启动 Stage 31；未归档 Stage 30。
+- 实际项目验证：否（研究阶段）。
+
 ## 2026-12-17（TERRAIN-FOUNDATION-05-REVIEW-02 · Stage 30 第二轮独立审核定点修正 TASK-07～09）
 
 - 变更类型：修改（科学公式与控制体边界最终修正）；阶段状态保持 **研究完成，等待独立审核（未正式归档）**；真实性 **R0_RESEARCH** 不变。

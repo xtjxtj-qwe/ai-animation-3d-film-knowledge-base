@@ -2847,8 +2847,8 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - 引用与证据：`STAGE30_REFERENCES.md`（R-30-01～20、O-30-01～15、S-30-01～02）；`evidence/EVIDENCE_INDEX.md`；所有来源标注访问日期与支撑结论。
 - 与 Stage 29 衔接：继承 `terrain-erosion-grid-v1`、独立 dx/dy、节点控制面积、D8/Priority-Flood、`massLedger`；**未修改 Stage 29 任何文件**；接口不足（降雨/入渗/糙率/河道中心线）记录为兼容性 GAP-208/GAP-210；Landlab 非等距网格（dx=190.332348 m，dy=276.35 m）适配未验证，仅提出 A1～A7 适配实验设计。
 - 工具核对要点：Landlab（MIT，`StreamPowerEroder` 源码 \(E=KA^mS^n-sp_{crit}\)，无 sediment flux 表述；`OverlandFlow`/`OverlandFlowBates`/`KinwaveImplicitOverlandFlow` 静态源码核对，未运行）；CAESAR-Lisflood（CSDMS 条目确认，论文 DOI `10.1002/esp.3478`，Earth Surface Processes and Landforms 38(15), 1897–1906, 2013；原 GitHub URL 404，未安装运行）；CHILD（CSDMS，TIN，许可待核）；Badlands（LGPL-3.0+，长期演化）；FastScape（**顶层 BSD-3-Clause；核心依赖 fastscapelib-fortran 与 fastscapelib 为 GPL-3.0**，运行时依赖 xarray-simlab BSD-3/numba BSD/numpy BSD-3，不得由顶层 BSD 推断整个依赖栈为 BSD，法务待确认）；GRASS GIS `r.sim.water`（Saint Venant 坡面流，输出水深/流量；`rain` = rainfall excess 源项）；WhiteboxTools（已标记 legacy 迁移 Next Gen）；Whitebox Next Gen（open-core，700+ 工具，非 LEM）。
-- 文档一致性检查：`tests/check_stage30_docs.mjs` → `validation/stage30_docs_check.json`（19 项：结构/引用/GAP/保护 + 控制体与入渗抵消、Stream Power 三定义、Manning 经典/阻力闭合区分等关键公式表述；不代表物理验证，不能替代人工公式审核）。
-- 审核修正记录：第一轮 TASK-01～06（水量平衡量纲、Manning n 单位、OverlandFlow 研究、FastScape 许可分层、CAESAR DOI、公式单位表）；第二轮 TASK-07～09（控制体拆分与入渗抵消、Stream Power 三定义与量纲、Manning 经典关系与阻力闭合区分）；仍属 R0_RESEARCH，等待独立审核（未归档）。
+- 文档一致性检查：`tests/check_stage30_docs.mjs` → `validation/stage30_docs_check.json`（20 项：结构/引用/GAP/保护 + 控制体与入渗抵消、\(G_{\mathrm{in}}\)/\(D\) 方向、Stream Power 三定义、Manning 经典/阻力闭合区分等关键公式表述；不代表物理验证，不能替代人工公式审核）。
+- 审核修正记录：第一轮 TASK-01～06（水量平衡量纲、Manning n 单位、OverlandFlow 研究、FastScape 许可分层、CAESAR DOI、公式单位表）；第二轮 TASK-07～09（控制体拆分与入渗抵消、Stream Power 三定义与量纲、Manning 经典关系与阻力闭合区分）；TASK-10（\(G_{\mathrm{in}}\) = 外部地下水进入土壤控制体的输入、\(D\) = 离开土壤控制体的输出，土壤水向地下水补给计入 \(D\)、毛管上升计入 \(G_{\mathrm{in}}\)）；仍属 R0_RESEARCH，等待独立审核（未归档）。
 
 ### 50.2 GAP、保护与边界
 

@@ -142,7 +142,7 @@
 |---|---|---|---|
 | 水量平衡 A 地表控制体（速率形式） \(P = I + ET_{\mathrm{surface}} + R_s + \frac{dS_{\mathrm{surface}}}{dt}\) | 各项 L·T⁻¹（如 mm/h）；\(S_{\mathrm{surface}}\) 为地表水层+洼蓄储量 | 单位水平面积；\(I\) 是地表控制体下边界出流；无侧向地表入流（一般式补 \(R_{\mathrm{in,surface}}\)）；不可与累计量相加 | `STAGE30_RUNOFF_RESEARCH.md` §1.1.1 |
 | A 地表控制体（累计形式） \(P_{\mathrm{cum}} = I_{\mathrm{cum}} + ET_{\mathrm{surface,cum}} + R_{s,\mathrm{cum}} + \Delta S_{\mathrm{surface}}\) | 各项 L（如 mm） | 同一时段 \([t_0,t_1]\) 积分；\(\Delta S_{\mathrm{surface}}=S_{\mathrm{surface}}(t_1)-S_{\mathrm{surface}}(t_0)\) | `STAGE30_RUNOFF_RESEARCH.md` §1.1.1 |
-| 水量平衡 B 土壤控制体（速率形式） \(I = ET_{\mathrm{soil}} + D + \frac{dS_{\mathrm{soil}}}{dt}\) | 各项 L·T⁻¹；\(D\) 为深层渗漏/侧向地下水排出 | 简化式；有侧向地下水输入/补给/毛管上升时须加 \(G_{\mathrm{in}}\)；土壤层内部转移不得重复计入 | `STAGE30_RUNOFF_RESEARCH.md` §1.1.2 |
+| 水量平衡 B 土壤控制体（速率形式） \(I = ET_{\mathrm{soil}} + D + \frac{dS_{\mathrm{soil}}}{dt}\) | 各项 L·T⁻¹；\(D\) 为离开土壤控制体的输出（深层渗漏、土壤水向地下水补给、侧向地下水排出） | 简化式（\(G_{\mathrm{in}}=0\)）；有外部地下水进入土壤控制体（侧向地下水流入、毛管上升等）时须加 \(G_{\mathrm{in}}\)（输入项）；**土壤水向地下水补给计入 \(D\)，不是 \(G_{\mathrm{in}}\)**；土壤层内部转移不得重复计入 | `STAGE30_RUNOFF_RESEARCH.md` §1.1.2 |
 | B 土壤控制体（累计形式） \(I_{\mathrm{cum}} = ET_{\mathrm{soil,cum}} + D_{\mathrm{cum}} + \Delta S_{\mathrm{soil}}\) | 各项 L | 同一时段积分；简化式 | `STAGE30_RUNOFF_RESEARCH.md` §1.1.2 |
 | 水量平衡 C 合并控制体（速率形式） \(P = ET_{\mathrm{total}} + R_s + D + \frac{d(S_{\mathrm{surface}} + S_{\mathrm{soil}})}{dt}\) | 各项 L·T⁻¹；\(ET_{\mathrm{total}}=ET_{\mathrm{surface}}+ET_{\mathrm{soil}}\) | **入渗 \(I\) 为内部通量抵消**；\(D\) 必须是穿过合并控制体边界的地下水排出/深层渗漏，不能把 \(I\) 或土壤内部转移再次计入 | `STAGE30_RUNOFF_RESEARCH.md` §1.1.3 |
 | C 合并控制体（累计形式） \(P_{\mathrm{cum}} = ET_{\mathrm{total,cum}} + R_{s,\mathrm{cum}} + D_{\mathrm{cum}} + \Delta(S_{\mathrm{surface}} + S_{\mathrm{soil}})\) | 各项 L | 同一时段积分；数值例子（20 = 5+5+2+8 mm/h）证明 \(I\) 抵消，误把 \(I\) 当损失会多算 8 mm/h | `STAGE30_RUNOFF_RESEARCH.md` §1.1.3、§1.1.6 |
@@ -165,11 +165,12 @@
 2. **Stream Power**：必须区分整段总河流功率 \(\Omega_{\mathrm{total}}=\rho_w gQS L\)（W，需乘河段长度）、单位河长功率 \(\Omega=\rho_w gQS\)（W/m，总流量）、单位河宽功率 \(\Omega/B=\rho_w gqS\)（W/m²，单位河宽）、单位床面面积功率 \(\omega=\tau_b V\)（W/m²，单位床面面积）；三者仅在棱柱形宽浅矩形断面、恒定均匀流、流速断面均匀等假设下满足 \(\omega=\Omega/B\)、\(\Omega=(\Omega/B)B\)、\(\Omega_{\mathrm{total}}=\Omega L\)；Stream Power 是功率指标，不是侵蚀速率。
 3. **Manning**：经典恒定均匀流代数式与浅水模型阻力闭合必须区分；作为阻力闭合可嵌入非恒定浅水/惯性/运动波模型，但不能单独当非恒定求解器。
 4. **Exner**：床面高程变化与泥沙通量散度、孔隙率 \((1-\lambda)\)、床面宽度有关；不同维度的输沙率定义（体积单宽 m²/s、体积流量 m³/s、质量通量 kg/(m·s)）不得混用。详见 `STAGE30_EROSION_MODELS.md` §5–§6。
+5. **\(G_{\mathrm{in}}\) 与 \(D\) 的方向（TASK-10 校准）**：\(G_{\mathrm{in}}\) 仅指**外部地下水进入土壤控制体**的输入（侧向地下水流入、毛管上升等）；\(D\) 仅指**离开土壤控制体**的输出（深层渗漏、**土壤水向地下水补给**、侧向地下水排出）。土壤水向地下水补给计入 \(D\)，不得计入 \(G_{\mathrm{in}}\)；毛管上升计入 \(G_{\mathrm{in}}\)，不得计入 \(D\)；不得用方向不明确的"地下水补给"作为 \(G_{\mathrm{in}}\) 的独立解释。三套控制体公式与数值例子不因本项而改变。
 
 ---
 
 ## 6. 自动检查覆盖范围与局限（TASK-06～09）
 
 - 自动检查脚本：`experiments/TerrainFoundation05/tests/check_stage30_docs.mjs`；结果记录：`validation/stage30_docs_check.json`。
-- **覆盖范围**（共 19 项 D-01～D-19）：文件存在性；R0_RESEARCH 声明与禁止正向能力声称（否定词窗口 200 字符）；六份核心文档关键章节存在；引用编号完整且正文有引用；GAP-208～214 存在且为 OPEN、历史 GAP-182～207 状态未改；Git 保护（main 未改、Stage 26–29 无差异、无 Stage 31 目录）；ERO-02/ERO-03 边界；阶段状态一致；**Manning n 单位表述（s·m⁻¹ᐟ³，不得标无量纲）；水量平衡速率/累计形式；OverlandFlow 研究章节；FastScape 许可分层；CAESAR-Lisflood DOI `10.1002/esp.3478`；公式与变量单位表；地表控制体/土壤控制体/合并控制体定义与入渗通量抵消（含数值例子）；Stream Power 三种功率定义及其单位（W / W/m / W/m²，含整段总功率须乘河段长度 \(L\) 的量纲核对）；Manning 经典关系与非恒定浅水阻力闭合的区分；关键文档之间的公式一致性**。
+- **覆盖范围**（共 20 项 D-01～D-20）：文件存在性；R0_RESEARCH 声明与禁止正向能力声称（否定词窗口 200 字符）；六份核心文档关键章节存在；引用编号完整且正文有引用；GAP-208～214 存在且为 OPEN、历史 GAP-182～207 状态未改；Git 保护（main 未改、Stage 26–29 无差异、无 Stage 31 目录）；ERO-02/ERO-03 边界；阶段状态一致；**Manning n 单位表述（s·m⁻¹ᐟ³，不得标无量纲）；水量平衡速率/累计形式；OverlandFlow 研究章节；FastScape 许可分层；CAESAR-Lisflood DOI `10.1002/esp.3478`；公式与变量单位表；地表控制体/土壤控制体/合并控制体定义与入渗通量抵消（含数值例子）；Stream Power 三种功率定义及其单位（W / W/m / W/m²，含整段总功率须乘河段长度 \(L\) 的量纲核对）；Manning 经典关系与非恒定浅水阻力闭合的区分；\(G_{\mathrm{in}}\)（外部输入）/\(D\)（输出）方向术语与"土壤水向地下水补给计入 \(D\)、毛管上升计入 \(G_{\mathrm{in}}\)"；关键文档之间的公式一致性**。
 - **局限**：自动检查仅验证文档结构、关键表述与一致性，**不能替代人工科学审核**，不验证公式推导正确性、数值实现正确性、参数合理性或物理验证结论；不得仅因字符串检查通过就声称科学正确。

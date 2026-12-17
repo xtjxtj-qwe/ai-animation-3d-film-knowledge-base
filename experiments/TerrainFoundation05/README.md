@@ -31,7 +31,7 @@
 3. **几何形态变化不是真实侵蚀过程模拟**：修改高度贴图/位移贴图不等于真实水力侵蚀。
 4. **河床下切 ≠ 河岸侧蚀**；**河道中心线变化 ≠ 河床高程变化**。
 5. **GIS 水文分析工具 ≠ 地貌演化模型（LEM）**。
-6. **水量平衡控制体边界（TASK-07）**：必须拆为 **A 地表控制体**（\(P=I+ET_{\mathrm{surface}}+R_s+dS_{\mathrm{surface}}/dt\)）、**B 土壤控制体**（\(I=ET_{\mathrm{soil}}+D+dS_{\mathrm{soil}}/dt\)，有侧向地下水输入/补给时补 \(G_{\mathrm{in}}\)）、**C 合并控制体**（\(P=ET_{\mathrm{total}}+R_s+D+d(S_{\mathrm{surface}}+S_{\mathrm{soil}})/dt\)）；**入渗 \(I\) 是内部通量，在合并控制体中抵消，不得重复计入**；速率形式（L·T⁻¹）与累计形式（L）不得相加；\(R_e=P-I\) 是地表控制体源项，仅在 \(ET_{\mathrm{surface}}=0\)、\(\Delta S_{\mathrm{surface}}=0\)、无侧向地表入流时才等于 \(R_s\)，**不得把降雨盈余直接等同实际地表出流**。
+6. **水量平衡控制体边界（TASK-07/10）**：必须拆为 **A 地表控制体**（\(P=I+ET_{\mathrm{surface}}+R_s+dS_{\mathrm{surface}}/dt\)）、**B 土壤控制体**（\(I=ET_{\mathrm{soil}}+D+dS_{\mathrm{soil}}/dt\)，有外部地下水进入土壤控制体时补 \(G_{\mathrm{in}}\)）、**C 合并控制体**（\(P=ET_{\mathrm{total}}+R_s+D+d(S_{\mathrm{surface}}+S_{\mathrm{soil}})/dt\)）；**入渗 \(I\) 是内部通量，在合并控制体中抵消，不得重复计入**；**方向约定（TASK-10）**：\(G_{\mathrm{in}}\) 只表示**外部地下水进入土壤控制体**的输入（侧向地下水流入、毛管上升等），\(D\) 只表示**离开土壤控制体**的输出（深层渗漏、**土壤水向地下水补给**、侧向地下水排出）；**土壤水向地下水补给计入 \(D\)、不是 \(G_{\mathrm{in}}\)**，**毛管上升计入 \(G_{\mathrm{in}}\)、不是 \(D\)**；速率形式（L·T⁻¹）与累计形式（L）不得相加；\(R_e=P-I\) 是地表控制体源项，仅在 \(ET_{\mathrm{surface}}=0\)、\(\Delta S_{\mathrm{surface}}=0\)、无侧向地表入流时才等于 \(R_s\)，**不得把降雨盈余直接等同实际地表出流**。
 7. **Manning 关系（TASK-02/09）**：SI 制下 \(n\) 量纲为 **s·m⁻¹ᐟ³**（不是无量纲）；\(V=\frac{1}{n}R^{2/3}S_f^{1/2}\) 中 \(R\) 为水力半径、\(S_f\) 为能量坡降。**经典代数式**适用于恒定均匀明渠流；作为**阻力闭合**可嵌入非恒定浅水/惯性/运动波模型（须与连续方程、动量方程及初边值条件联用），但不能单独当非恒定求解器；不得写"只能用于恒定均匀流"或"可直接求解所有非恒定水流"。
 8. **Stream Power 三种功率指标（TASK-08，含量纲核对）**：整段总河流功率 \(\Omega_{\mathrm{total}}=\rho_w gQS L\)（**W**，须乘河段长度 \(L\) 或用水头差 \(\Delta h=SL\)，\(Q\) 总流量 m³/s）；单位河长功率 \(\Omega=\rho_w gQS\)（**W/m**，文献常称 total stream power）；单位河宽功率 \(\Omega/B=\rho_w gqS\)（**W/m²**，\(q=Q/B\) m²/s）；单位床面面积功率 \(\omega=\tau_b V\)（**W/m²**，\(\tau_b\) Pa，\(V\) 代表性流速 m/s）。**SI 量纲核算**：\(\rho_w gQS\) = kg·m/s³ = **W/m**（不是 W），\(\rho_w gqS\) = kg/s³ = **W/m²**（不是 W/m）；任务书把 \(\rho_w gQS\) 标为 W、\(\Omega/B\) 标为 W/m，本文按正确 SI 量纲给出并同时列出整段总功率（W）。**Stream Power 是功率指标，不是侵蚀速率**；不得混用 \(\Omega\)、\(\Omega/B\) 与 \(\omega\)。
 9. **FastScape 许可须分层看**：顶层 BSD-3-Clause，但核心依赖 `fastscapelib-fortran` 为 GPL-3.0；不得由顶层 BSD 推断整个依赖栈为 BSD；集成/二次分发待法务确认。
@@ -59,7 +59,7 @@ node tests/check_stage30_docs.mjs
 
 输出 `validation/stage30_docs_check.json`。
 
-**重要**：该检查（19 项 D-01～D-19）**仅**验证文件存在、章节/引用/GAP/保护结构、关键单位与公式表述（Manning n 单位、水量平衡控制体/速率/累计形式、入渗通量抵消、Stream Power 三定义及单位、Manning 经典与阻力闭合区分、OverlandFlow 研究章节、FastScape 许可分层、CAESAR DOI、公式与变量单位表）与声明完整性，**不代表物理验证**，不证明任何水文/侵蚀/泥沙模型正确或已校准；**自动检查不能替代人工科学审核**，不得仅因字符串检查通过就声称科学正确。
+**重要**：该检查（20 项 D-01～D-20）**仅**验证文件存在、章节/引用/GAP/保护结构、关键单位与公式表述（Manning n 单位、水量平衡控制体/速率/累计形式、入渗通量抵消、\(G_{\mathrm{in}}\)/\(D\) 方向、Stream Power 三定义及单位、Manning 经典与阻力闭合区分、OverlandFlow 研究章节、FastScape 许可分层、CAESAR DOI、公式与变量单位表）与声明完整性，**不代表物理验证**，不证明任何水文/侵蚀/泥沙模型正确或已校准；**自动检查不能替代人工科学审核**，不得仅因字符串检查通过就声称科学正确。
 
 ## 6. 当前状态
 

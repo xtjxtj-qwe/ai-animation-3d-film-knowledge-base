@@ -562,6 +562,59 @@ check('D-19', 'TASK-09 Manning：经典恒定均匀流关系与非恒定浅水�
   return issues.length ? issues.join('; ') : true;
 });
 
+check('D-20', 'TASK-10 边界通量方向：G_in 仅外部地下水进入土壤控制体的输入（含毛管上升）、D 仅离开土壤控制体的输出（含土壤水向地下水补给），公式与数值例子不变', () => {
+  const issues = [];
+  const run = read('STAGE30_RUNOFF_RESEARCH.md');
+  for (const tok of [
+    '外部地下水进入土壤控制体的输入通量',
+    '离开土壤控制体的输出通量',
+    '方向约定（TASK-10 校准，禁止歧义）',
+    '土壤水向地下水补给是土壤水离开土壤控制体的输出，计入 \\(D\\)，不是 \\(G_{\\mathrm{in}}\\)',
+    '毛管上升是从控制体外进入土壤控制体的输入，计入 \\(G_{\\mathrm{in}}\\)，不是 \\(D\\)',
+    '土壤水向地下水补给',
+    '毛管上升',
+    '不再使用方向不明确的"地下水补给"作为 \\(G_{\\mathrm{in}}\\) 的独立解释',
+  ]) {
+    if (!run.includes(tok)) issues.push(`RUNOFF 缺 ${tok}`);
+  }
+  // 原有三套控制体公式不变
+  for (const tok of [
+    'P = I + ET_{\\mathrm{surface}} + R_s + \\frac{dS_{\\mathrm{surface}}}{dt}',
+    'I = ET_{\\mathrm{soil}} + D + \\frac{dS_{\\mathrm{soil}}}{dt}',
+    'I + G_{\\mathrm{in}} = ET_{\\mathrm{soil}} + D + \\frac{dS_{\\mathrm{soil}}}{dt}',
+    'P = ET_{\\mathrm{total}} + R_s + D + \\frac{d(S_{\\mathrm{surface}} + S_{\\mathrm{soil}})}{dt}',
+    'P + R_{\\mathrm{in,surface}} + G_{\\mathrm{in}} = ET_{\\mathrm{total}} + R_s + D + \\frac{d(S_{\\mathrm{surface}} + S_{\\mathrm{soil}})}{dt}',
+  ]) {
+    if (!run.includes(tok)) issues.push(`RUNOFF 控制体公式被改动或缺失 ${tok}`);
+  }
+  // 原有数值例子不变
+  for (const tok of ['8 + 2 + 5 + 5 = 20', '3 + 2 + 3 = 8', '5 + 5 + 2 + 8 = 20', '\\neq P = 20']) {
+    if (!run.includes(tok)) issues.push(`RUNOFF 数值例子被改动或缺失 ${tok}`);
+  }
+  // 跨文档方向术语一致
+  const cross = {
+    'STAGE30_REPORT.md': ['外部地下水进入土壤控制体', '土壤水向地下水补给', '计入 \\(D\\)，不是 \\(G_{\\mathrm{in}}\\)'],
+    'STAGE30_TECHNICAL_ASSESSMENT.md': ['外部地下水进入土壤控制体', '土壤水向地下水补给', '计入 \\(D\\)，不是 \\(G_{\\mathrm{in}}\\)'],
+    'README.md': ['外部地下水进入土壤控制体', '土壤水向地下水补给', '土壤水向地下水补给计入 \\(D\\)、不是 \\(G_{\\mathrm{in}}\\)'],
+    'STAGE30_REFERENCES.md': ['外部地下水进入土壤控制体的输入', '土壤水向地下水补给计入 \\(D\\)'],
+    'evidence/EVIDENCE_INDEX.md': ['TASK-10', '外部地下水进入土壤控制体的输入'],
+  };
+  for (const [rel, toks] of Object.entries(cross)) {
+    const t = read(rel);
+    for (const tok of toks) if (!t.includes(tok)) issues.push(`${rel} 缺 ${tok}`);
+  }
+  // 禁止方向歧义：G_in 不得被写成"地下水补给"式输入（除非在明确否定语境）
+  for (const rel of ['STAGE30_RUNOFF_RESEARCH.md', 'STAGE30_REPORT.md', 'STAGE30_TECHNICAL_ASSESSMENT.md', 'README.md', 'STAGE30_REFERENCES.md', 'evidence/EVIDENCE_INDEX.md']) {
+    const t = read(rel);
+    for (const line of t.split('\n')) {
+      if (!/G_\{\\mathrm\{in\}\}/.test(line) && !/G_in/.test(line)) continue;
+      if (/地下水补给/.test(line) && !/不是|不得|不再使用|计入 \\(D\\)|计入 D|输出|独立解释/.test(line)) {
+        issues.push(`${rel}: 在 G_in 语境下仍用方向不明确的"地下水补给": ${line.slice(0, 80)}`);
+      }
+    }
+  }
+  return issues.length ? issues.join('; ') : true;
+});
 const passed = checks.filter((c) => c.passed).length;
 const result = {
   stage: 'Stage 30 / ERO-02',
@@ -573,7 +626,7 @@ const result = {
   baseline: BASELINE,
   scope: 'docs-reference-gap-protection-structure-and-key-scientific-expressions-only-not-physics-validation',
   truthfulness_level: 'R0_RESEARCH',
-  scope_note: '本检查仅验证文档/引用/索引/GAP/保护结构与声明完整性，以及关键科学表述一致性（Manning n 量纲 s·m⁻¹ᐟ³、水量平衡控制体拆分与入渗抵消/速率与累计形式、Stream Power 三定义及单位、Manning 经典关系与阻力闭合区分、OverlandFlow 研究章节、FastScape 许可分层、CAESAR-Lisflood DOI、公式与变量单位表）；不代表物理验证，不证明算法数值正确、水文/侵蚀/泥沙模型已实现或已校准，不能替代人工公式审核/科学审核。Stage 30 为研究阶段，无算法代码、无侵蚀求解器、无三维资产。',
+  scope_note: '本检查仅验证文档/引用/索引/GAP/保护结构与声明完整性，以及关键科学表述一致性（Manning n 量纲 s·m⁻¹ᐟ³、水量平衡控制体拆分与入渗抵消/速率与累计形式、G_in（外部地下水进入土壤控制体的输入）/D（离开土壤控制体的输出）方向术语、Stream Power 三定义及单位、Manning 经典关系与阻力闭合区分、OverlandFlow 研究章节、FastScape 许可分层、CAESAR-Lisflood DOI、公式与变量单位表）；不代表物理验证，不证明算法数值正确、水文/侵蚀/泥沙模型已实现或已校准，不能替代人工公式审核/科学审核。Stage 30 为研究阶段，无算法代码、无侵蚀求解器、无三维资产。',
   total: checks.length,
   passed,
   failed: checks.length - passed,
