@@ -1,14 +1,14 @@
 {
   "stage": "Stage31 / ERO-03",
-  "generated_at_utc": "2026-12-17T13:43:15.619Z",
+  "generated_at_utc": "2026-12-17T13:59:45.150Z",
   "environment": {
     "node": "v22.23.4",
     "third_party_packages": 0,
     "blender": "unavailable",
     "threejs": "not executed (static payload check only)"
   },
-  "total": 73,
-  "passed": 73,
+  "total": 86,
+  "passed": 86,
   "failed": 0,
   "groups": [
     {
@@ -33,8 +33,8 @@
     },
     {
       "name": "G_review_fix",
-      "total": 23,
-      "passed": 23
+      "total": 36,
+      "passed": 36
     },
     {
       "name": "E_cross_engine_static",
@@ -924,6 +924,372 @@
         "tolerance": 1e-9,
         "unit": "-",
         "note": "负累计输运量必须被拒绝",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-SEQ-01 一来源同时向内部邻居与开放边界转移",
+      "passed": true,
+      "detail": {
+        "input": {
+          "mode": "sequential",
+          "source_cell": 0,
+          "z_m": 10,
+          "floor_m": 8,
+          "dx_m": 10,
+          "dy_m": 10
+        },
+        "expected": {
+          "min_source_z_m": 8,
+          "outflow_gt0": true,
+          "transfer_gt0": true,
+          "conservationError_m3": 0
+        },
+        "actual": {
+          "source_z_m": 8,
+          "outflow_m3": 200,
+          "transfer_m3": 200,
+          "conservationError_m3": 0
+        },
+        "tolerance": 1e-8,
+        "unit": "m / m3",
+        "note": "内部与边界共用 (z-floor)*A 上限，逐笔重算",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-SEQ-02 一来源同时面对两个开放边界",
+      "passed": true,
+      "detail": {
+        "input": {
+          "mode": "sequential",
+          "layout": "cell_centered corner",
+          "dx_m": 10,
+          "dy_m": 10,
+          "floor_m": 8
+        },
+        "expected": {
+          "west_gt0": true,
+          "south_gt0": true,
+          "min_z_m": 8,
+          "conservationError_m3": 0
+        },
+        "actual": {
+          "west_m3": 600,
+          "south_m3": 200,
+          "min_z_m": 8,
+          "conservationError_m3": 0
+        },
+        "tolerance": 1e-8,
+        "unit": "m / m3",
+        "note": "角点两独立外露面按面长分摊，逐笔重算来源剩余",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-SEQ-03 非等距角点两开放方向（顺序模式）",
+      "passed": true,
+      "detail": {
+        "input": {
+          "mode": "sequential",
+          "dx_m": 10,
+          "dy_m": 30,
+          "z_m": 20
+        },
+        "expected": {
+          "west_m3": 12834.936490538905,
+          "south_m3": 3401.9237886466844,
+          "conservationError_m3": 0
+        },
+        "actual": {
+          "west_m3": 12834.936490538905,
+          "east_m3": 12834.936490538905,
+          "south_m3": 3401.9237886466844,
+          "north_m3": 3401.9237886466844,
+          "conservationError_m3": 0
+        },
+        "tolerance": 1e-8,
+        "unit": "m3",
+        "note": "顺序与非等距法向距离一致性",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-SEQ-04 多轮顺序更新来源不低于材料基底",
+      "passed": true,
+      "detail": {
+        "input": {
+          "mode": "sequential",
+          "iterations": 25,
+          "floor_m": 6,
+          "center_z0_m": 30
+        },
+        "expected": {
+          "center_min_z_m": 6,
+          "conservationError_m3": 0
+        },
+        "actual": {
+          "center_z_m": 7.218947526149895,
+          "conservationError_m3": -4.547473508864641e-13
+        },
+        "tolerance": 1e-8,
+        "unit": "m / m3",
+        "note": "每轮每次转移后重新核对 (z-floor)*A；z<floor 单元不可搬运",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-SEQ-05 同步模式行为不变（对照保护）",
+      "passed": true,
+      "detail": {
+        "input": {
+          "mode": "synchronous (unchanged)",
+          "source_cell": 0,
+          "z_m": 10,
+          "floor_m": 8
+        },
+        "expected": {
+          "transfer_m3": 200
+        },
+        "actual": {
+          "transfer_m3": 200,
+          "outflow_m3": 100
+        },
+        "tolerance": 1e-9,
+        "unit": "m3",
+        "note": "修复仅作用于 sequential 分支，同步公式未改",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-SRC-01 两源区正厚度、均参与输运、逐源去向闭合",
+      "passed": true,
+      "detail": {
+        "input": {
+          "sources": [
+            0,
+            5
+          ],
+          "thickness_m": [
+            3,
+            2
+          ],
+          "path": [
+            0,
+            1,
+            5,
+            6
+          ],
+          "deposit": [
+            11,
+            12
+          ]
+        },
+        "expected": {
+          "both_moved": true,
+          "each_balanceError_m3": 0,
+          "sum_initial": 500
+        },
+        "actual": {
+          "src0": {
+            "moved_m3": 1437.275390625,
+            "deposit_m3": 270,
+            "remain_m3": 30.000000000000004,
+            "error_m3": 0
+          },
+          "src1": {
+            "moved_m3": 702.7734375,
+            "deposit_m3": 180,
+            "remain_m3": 20,
+            "error_m3": 0
+          }
+        },
+        "tolerance": 1e-9,
+        "unit": "m3",
+        "note": "逐源剩余/输运/去向分别核对，非仅总账本闭合",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-SRC-02 源区进入 NoData 邻接被拒绝",
+      "passed": true,
+      "detail": {
+        "input": {
+          "nodata_index": 7,
+          "cases": [
+            "source_in_nodata",
+            "path_through_nodata"
+          ]
+        },
+        "expected": {
+          "all_rejected": true
+        },
+        "actual": {
+          "all_rejected": true
+        },
+        "tolerance": 1e-9,
+        "unit": "-",
+        "note": "源/路径指向 NoData 一律拒绝，不虚构物质",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-GEO-01 cell_centered 水平/垂直共享面长",
+      "passed": true,
+      "detail": {
+        "input": {
+          "layout": "cell_centered",
+          "dx_m": 10,
+          "dy_m": 30
+        },
+        "expected": {
+          "horizontal_face_m": 30,
+          "vertical_face_m": 10
+        },
+        "actual": {
+          "horizontal_face_m": 30,
+          "vertical_face_m": 10
+        },
+        "tolerance": 1e-9,
+        "unit": "m",
+        "note": "共享面长取控制域切向跨度交集，非面积反推",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-GEO-02 grid_nodes 角点/边缘/内部共享面长",
+      "passed": true,
+      "detail": {
+        "input": {
+          "layout": "grid_nodes",
+          "dx_m": 10,
+          "dy_m": 30
+        },
+        "expected": {
+          "cornerH_m": 15,
+          "cornerV_m": 5,
+          "edgeH_m": 15,
+          "interiorH_m": 30,
+          "interiorV_m": 10
+        },
+        "actual": {
+          "cornerH": 15,
+          "cornerV": 5,
+          "edgeH": 15,
+          "interiorH": 30,
+          "interiorV": 10
+        },
+        "tolerance": 1e-9,
+        "unit": "m",
+        "note": "角点控制跨度 dx/2、dy/2；内部取全跨度",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-GEO-03 dx/dy 交换后共享面长对称性",
+      "passed": true,
+      "detail": {
+        "input": {
+          "gridA": "dx10 dy30 horizontal",
+          "gridB": "dx30 dy10 vertical"
+        },
+        "expected": {
+          "face_m": 30
+        },
+        "actual": {
+          "faceA_m": 30,
+          "faceB_m": 30
+        },
+        "tolerance": 1e-9,
+        "unit": "m",
+        "note": "交换 dx/dy 后水平↔垂直面对称",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-GEO-04 NoData 邻接不改变面长几何",
+      "passed": true,
+      "detail": {
+        "input": {
+          "layout": "cell_centered",
+          "nodata_neighbor": 7,
+          "dx_m": 10,
+          "dy_m": 30
+        },
+        "expected": {
+          "vertical_face_m": 10
+        },
+        "actual": {
+          "vertical_face_m": 10
+        },
+        "tolerance": 1e-9,
+        "unit": "m",
+        "note": "几何辅助只看采样布局/位置，NoData 由调用方过滤",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-GEO-05 角点两个外露面分别计算",
+      "passed": true,
+      "detail": {
+        "input": {
+          "corner_index": 0,
+          "dx_m": 10,
+          "dy_m": 30
+        },
+        "expected": {
+          "cell_west_m": 30,
+          "cell_south_m": 10,
+          "node_west_m": 15,
+          "node_south_m": 5
+        },
+        "actual": {
+          "cell_west_m": 30,
+          "cell_south_m": 10,
+          "node_west_m": 15,
+          "node_south_m": 5
+        },
+        "tolerance": 1e-9,
+        "unit": "m",
+        "note": "角点两个外露面独立给出，不重复扣减来源",
+        "fail_reason": null
+      }
+    },
+    {
+      "group": "G_review_fix",
+      "name": "RF6-GEO-06 两布局开放边界通量解析对照",
+      "passed": true,
+      "detail": {
+        "input": {
+          "dx_m": 10,
+          "dy_m": 30,
+          "z_m": 10,
+          "D_m2_s": 1,
+          "dt_s": 0.1
+        },
+        "expected": {
+          "cell_centered_m3": 39.99999999999999,
+          "grid_nodes_m3": 26.666666666666664
+        },
+        "actual": {
+          "cell_centered_m3": 39.99999999999999,
+          "grid_nodes_m3": 26.666666666666664
+        },
+        "tolerance": 1e-9,
+        "unit": "m3",
+        "note": "解析=Σ dt·D·(z-ref)/法向距离·面长；两种布局各自独立",
         "fail_reason": null
       }
     },

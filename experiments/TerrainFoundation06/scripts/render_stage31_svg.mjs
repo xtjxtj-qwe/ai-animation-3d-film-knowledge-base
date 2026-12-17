@@ -215,7 +215,7 @@ ${profileSvg(payload.profiles[1], 'y_m', '纵剖面 i=2')}
 <h2>参数与质量账本（来自同源 payload，未经显示修改）</h2>
 <div class="card"><table>
 <tr><th>项</th><th>值</th></tr>
-<tr><td>场景 / 来源哈希</td><td><code>${payload.scenario}</code> / <code>${payload.sourceDataHash_sha256.slice(0, 16)}…</code></td></tr>
+<tr><td>场景 / 来源哈希</td><td><code>${payload.scenario}</code> / <code>${payload.sourceDataHash_sha256}</code></td></tr>
 <tr><td>网格</td><td>${W}×${H}，dx=${DX} m，dy=${DY} m，${payload.grid.samplingLayout}</td></tr>
 <tr><td>松弛守恒误差</td><td>${payload.ledgers.relaxation.conservationError_m3} m³（累计转移 ${payload.ledgers.relaxation.transferredVolume_m3.toFixed(3)} m³）</td></tr>
 <tr><td>滑移账本闭合误差</td><td>${payload.ledgers.slide.balanceError_m3} m³（初始 ${payload.ledgers.slide.initialVolume_m3} m³）</td></tr>

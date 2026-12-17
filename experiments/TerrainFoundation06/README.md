@@ -28,17 +28,19 @@
 | `validation/` | 测试汇总、分账本、跨引擎静态检查 |
 | `data/stage31_visualization_payload.json` | Blender/Three.js 唯一同源数据 |
 | `evidence/EVIDENCE_INDEX.md` | 证据索引与工具运行边界 |
-| `logs/stage31_tests.log` | 真实运行日志 |
-| `renders/` | 无渲染；原因见目录 README |
+| `logs/stage31_tests.log` | 全量测试真实运行日志 |
+| `logs/stage31_render.log` | 三维几何投影真实运行日志（Three.js r160、8/8 检查） |
+| `renders/` | Three.js 几何投影页；WebGL/Blender 未完成，原因见目录 README |
 
 ## 2. 可执行复现
 
 ```bash
 cd experiments/TerrainFoundation06
 node tests/run_all.mjs > logs/stage31_tests.log 2>&1
+node scripts/render_stage31_svg.mjs
 ```
 
-环境：Node v22.23.4，零第三方包。结果：`validation/stage31_test_summary.json` → **73/73 PASS**（原 50 + 审核修正新增 23）。三维几何投影：`node scripts/render_stage31_svg.mjs` → `renders/stage31_terrain_3d.html`（Three.js r160，非 WebGL）。
+环境：Node v22.23.4，零第三方包。结果：`validation/stage31_test_summary.json` → **86/86 PASS**（原 50 + FIX-01～05 新增 23 + FIX-06 新增 13）。三维几何投影：`renders/stage31_terrain_3d.html`（Three.js r160，非 WebGL）；日志 `logs/stage31_render.log`，8/8 一致性检查 PASS，HTML/日志/payload 同源哈希一致（`412465db…`）。数值测试 ≠ 几何投影 ≠ WebGL 光栅渲染 ≠ 物理验证。
 
 ## 3. 关键边界
 

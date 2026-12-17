@@ -164,7 +164,19 @@ export function relaxRepose(grid, options = {}) {
           z[p.to] += v / areas[p.to];
           transferred += v;
         } else {
-          const v = p.volume_m3;
+          // sequential 开放边界：每次转移都用当前 z 重算超限量与来源剩余可用体积，
+          // 与内部转移受同一 (z-floor)*area 上限约束，避免顺序扣减后突破 floor 或超量流出。
+          const faces = openBoundaryFaces(grid, p.from);
+          const face = faces.find((f) => f.direction === p.direction);
+          if (!face) continue;
+          const E = boundaryExceedance(z, p.from, face, params.boundaryReferenceElevation_m, tanTheta);
+          if (!(E > 0)) continue;
+          const totalLen = faces.reduce((s, f) => s + f.faceLength_m, 0);
+          const share = totalLen > 0 ? face.faceLength_m / totalLen : 1 / faces.length;
+          const live = params.alpha * areas[p.from] * E * share;
+          const available = Math.max(0, (z[p.from] - floorAt(params.floorElevation_m, p.from)) * areas[p.from]);
+          const v = Math.min(live, available);
+          if (!(v > 0)) continue;
           z[p.from] -= v / areas[p.from];
           outflow += v;
           if (p.direction) outflowByDirection[p.direction] += v;

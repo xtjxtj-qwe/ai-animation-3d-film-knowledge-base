@@ -1,23 +1,23 @@
-# Stage31 独立审核修正 · 修正前后对比（TASK-REVIEW-FIX-01～05）
+# Stage31 独立审核修正 · 修正前后对比（TASK-REVIEW-FIX-01～06）
 
-> 分支 `learning/terrain-foundation-06`；修正基线 HEAD `d43ebdd2462c93a4391f939667473175ae9621e6`。
-> 本次是审核修正，不是重新开发。修正前原始账本/汇总已冻结副本于 `evidence/pre_fix_baseline/`，未删除、未覆盖。
+> 分支 `learning/terrain-foundation-06`；FIX-01～05 基线 HEAD `d43ebdd2462c93a4391f939667473175ae9621e6`，FIX-06 基线 HEAD `8032e97efb58e8a75b0f5120ebe9e3f3bc69c3b3`。
+> 本次是审核修正，不是重新开发。修正前原始账本/汇总已冻结副本于 `evidence/pre_fix_baseline/`，FIX-06 修正前副本见 `evidence/pre_fix_baseline/round2/`；未删除、未覆盖。
 
 ## 1. 测试汇总对比
 
-| 项 | 修正前 | 修正后 |
-|---|---|---|
-| 总用例 | 50 | **73** |
-| PASS / FAIL | 50 / 0 | **73 / 0** |
-| A 松弛 | 12 | 12 |
-| B 扩散 | 7 | 7 |
-| C FS | 8 | 8 |
-| D 滑移 | 7 | 7 |
-| G 审核修正新增 | — | **23**（几何3 / 扩散6 / 松弛4 / FS5 / 滑移5） |
-| E 静态同源 | 12 | 12 |
-| F 场景账本 | 4 | 4 |
+| 项 | 原始开发 | FIX-01～05 后 | FIX-06 后（当前） |
+|---|---|---|---|
+| 总用例 | 50 | 73 | **86** |
+| PASS / FAIL | 50 / 0 | 73 / 0 | **86 / 0** |
+| A 松弛 | 12 | 12 | 12 |
+| B 扩散 | 7 | 7 | 7 |
+| C FS | 8 | 8 | 8 |
+| D 滑移 | 7 | 7 | 7 |
+| G 审核修正新增 | — | 23（几何3 / 扩散6 / 松弛4 / FS5 / 滑移5） | **36**（原 23 + FIX-06 13：顺序5 / 多源2 / 几何6） |
+| E 静态同源 | 12 | 12 | 12 |
+| F 场景账本 | 4 | 4 | 4 |
 
-新增 23 条均为独立数值/负向验证，非为通过而放宽标准。日志：`logs/stage31_tests.log`。
+新增 36 条均为独立数值/几何/负向验证，非为通过而放宽标准。最终日志：`logs/stage31_tests.log`（86/86 PASS，0 FAIL）。
 
 ## 2. 修正项逐条对照
 
@@ -59,6 +59,13 @@
 - 修正后：新增 `scripts/render_stage31_svg.mjs` 复用仓库内 Three.js r160 做真实几何投影，输出 `renders/stage31_terrain_3d.html`（原始/松弛坡面、FS 色带、源/路径/堆积、两条剖面、固定视角、账本），一致性检查 8/8 PASS，日志 `logs/stage31_render.log`。
 - 环境阻碍如实标注：Blender 未安装、无浏览器 CLI/headless WebGL → **Blender/WebGL 光栅渲染未完成**，不伪造；本次为 Three.js 几何投影（非 WebGL/物理验证）。见 `renders/README.md`。
 
+### FIX-06 最终数值边界、验证覆盖与证据一致性
+- **顺序模式开放边界**（`RF6-SEQ-01～05`）：修正前外流直接用轮初 proposal 体积，顺序扣减后可突破 `floorElevation_m`；修正后内部转移与外流均用**实时 z** 重算超限 E 与来源剩余 `max(0,(z-floor)*A)`，取 `v=min(live,available)`，共用同一来源上限。`RF6-SEQ-05` 对照证明同步模式公式未改。
+- **多源区**（`RF6-SRC-01～02`）：`src/slide_deposit.js` 返回值新增 `sourceDetails[]`，每个源区分列 `initialVolume_m3`、`sourceRemainVolume_m3`、`movedVolume_m3`、`depositVolume_m3`、`outflowVolume_m3`、`terminalDepositVolume_m3`、`balanceError_m3`；合计账本字段与算法未变（与 `evidence/pre_fix_baseline/round2/` 逐字段比对一致）。测试要求两个源区均有正厚度且都进入路径输运，另含源区指向 NoData 的负向拒绝。
+- **控制面几何独立验证**（`RF6-GEO-01～06`）：直接断言 cell_centered 水平/垂直共享面长、grid_nodes 角点/边缘/内部面长、dx=10/dy=30、dx/dy 交换对称、NoData 邻接不改变几何、角点两个外露面分别计算、两布局开放边界通量解析对照。每条记录 input / 预期面长 / 实际面长 / 单位 / 容差，**不依赖质量账本闭合**。
+- **文档统一**：六份文档去除 50/50 与「Three.js 未运行」过期口径；明确区分数值测试、控制面几何独立验证、Three.js 几何投影、WebGL/Blender 光栅渲染、物理验证五层；P1/P2 保持，不升级。
+- **实跑与哈希**：`node tests/run_all.mjs > logs/stage31_tests.log 2>&1` → 86/86 PASS；`node scripts/render_stage31_svg.mjs` 退出码 0，`three_revision=160`，8/8 CHECK PASS；HTML 内嵌完整 `sourceDataHash_sha256`，与 `data/stage31_visualization_payload.json`、`logs/stage31_render.log` 一致（`412465db…`）。
+
 ## 3. 质量守恒与账本对比结论
 
 | 账本 | 修正前 | 修正后 | 说明 |
@@ -69,7 +76,7 @@
 | 扩散 conservationError_m3 | -3.64e-12 | -3.64e-12 | 未变 |
 | 滑移 balanceError_m3 | 0 | 0 | 账本仍闭合，验证更严 |
 
-修正未改变任何科学公式、步长、场景参数或原始验证 JSON；仅修正量纲/几何错误、补输入验证与数值验证、补三维证据。
+修正未改变任何科学公式、步长、场景参数或原始验证 JSON；仅修正量纲/几何错误、补输入验证与数值验证、补三维证据。FIX-06 进一步修正顺序模式开放边界的来源上限并新增逐源账本/几何独立验证；合计账本与同步模式场景结果保持与 `evidence/pre_fix_baseline/round2/` 一致，未通过降低标准换取 PASS。
 
 ## 4. 保护
 

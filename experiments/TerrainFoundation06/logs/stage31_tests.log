@@ -1,0 +1,87 @@
+PASS [A_repose] A-01 超限坡度触发物质转移
+PASS [A_repose] A-02 未超限坡度不转移
+PASS [A_repose] A-03 多邻居来源不重复扣减
+PASS [A_repose] A-04 封闭边界质量守恒
+PASS [A_repose] A-05 非等距面积加权（dx≠dy）
+PASS [A_repose] A-06 NoData 隔离
+PASS [A_repose] A-07 开放边界流出量入账
+PASS [A_repose] A-08 重复运行确定性
+PASS [A_repose] A-09 同步/顺序更新顺序敏感性报告
+PASS [A_repose] A-10 迭代超限逐步下降
+PASS [A_repose] A-11 可供物质量下限约束
+PASS [A_repose] A-12 八邻域可用且账本守恒
+PASS [B_diffusion] B-01 线性扩散产生通量且封闭守恒
+PASS [B_diffusion] B-02 对称一维剖面保持对称
+PASS [B_diffusion] B-03 超稳定时间步被拒绝
+PASS [B_diffusion] B-04 非线性临界坡度正则化有限值
+PASS [B_diffusion] B-05 近临界坡度非线性通量大于线性
+PASS [B_diffusion] B-06 dx/dy 方向一致性
+PASS [B_diffusion] B-07 开放边界通量入账
+PASS [C_infinite_slope] C-01 干燥无限斜坡解析式
+PASS [C_infinite_slope] C-02 FS=1 临界边界
+PASS [C_infinite_slope] C-03 孔隙水压力降低 FS
+PASS [C_infinite_slope] C-04 有效黏聚力提高 FS（单调）
+PASS [C_infinite_slope] C-05 c=0 时深度不影响 FS
+PASS [C_infinite_slope] C-06 非法参数负向测试
+PASS [C_infinite_slope] C-07 栅格 FS 与 NoData 处理
+PASS [C_infinite_slope] C-08 FS 仅判据声明
+PASS [D_slide_deposit] D-01 体积账本闭合
+PASS [D_slide_deposit] D-02 源区保留体积为正
+PASS [D_slide_deposit] D-03 堆积体积为正
+PASS [D_slide_deposit] D-04 未实现卷吸则 V_entrain=0
+PASS [D_slide_deposit] D-05 负向：只凹不堆被拒绝
+PASS [D_slide_deposit] D-06 重复运行确定性
+PASS [D_slide_deposit] D-07 末端开放边界流出
+PASS [G_review_fix] RF-GEO-01 cell_centered 边界法向距离 dx/2 与 dy/2
+PASS [G_review_fix] RF-GEO-02 grid_nodes 控制面积与角点/边缘/内部面长
+PASS [G_review_fix] RF-GEO-03 dx/dy 交换后边界对称性
+PASS [G_review_fix] RF-DIFF-01 开放边界流出体积解析对照（正向）
+PASS [G_review_fix] RF-DIFF-02 反向边界输入（ref>z）记作外部输入而非负流出
+PASS [G_review_fix] RF-DIFF-03 水平/垂直边界面长区分（dx≠dy）
+PASS [G_review_fix] RF-DIFF-04 cell_centered 与 grid_nodes 开放边界各守恒
+PASS [G_review_fix] RF-DIFF-05 不同时间步收敛性
+PASS [G_review_fix] RF-DIFF-06 非线性正则化参数敏感性
+PASS [G_review_fix] RF-REL-01 非等距网格单步定量解析
+PASS [G_review_fix] RF-REL-02 每轮最大超限单调下降
+PASS [G_review_fix] RF-REL-03 开放边界四方向分工（dx≠dy）
+PASS [G_review_fix] RF-REL-04 floor 下限物理含义（基底以上可搬运）
+PASS [G_review_fix] RF-FS-01 含黏聚力完整公式独立算例
+PASS [G_review_fix] RF-FS-02 含孔隙水压力完整公式独立算例
+PASS [G_review_fix] RF-FS-03 单位换算独立验证（同物理态两种写法）
+PASS [G_review_fix] RF-FS-04 坡角/摩擦角/黏聚力/孔压趋势
+PASS [G_review_fix] RF-FS-05 NoData 邻接坡度处理
+PASS [G_review_fix] RF-SLIDE-01 源/路径/堆积索引有效唯一且非 NoData
+PASS [G_review_fix] RF-SLIDE-02 比例/厚度/卷吸/冲突负向
+PASS [G_review_fix] RF-SLIDE-03 多源区多路径节点账本与确定性
+PASS [G_review_fix] RF-SLIDE-04 路径终点开放流出与堆积对照
+PASS [G_review_fix] RF-SLIDE-05 账本公式本身不能伪造守恒
+PASS [G_review_fix] RF6-SEQ-01 一来源同时向内部邻居与开放边界转移
+PASS [G_review_fix] RF6-SEQ-02 一来源同时面对两个开放边界
+PASS [G_review_fix] RF6-SEQ-03 非等距角点两开放方向（顺序模式）
+PASS [G_review_fix] RF6-SEQ-04 多轮顺序更新来源不低于材料基底
+PASS [G_review_fix] RF6-SEQ-05 同步模式行为不变（对照保护）
+PASS [G_review_fix] RF6-SRC-01 两源区正厚度、均参与输运、逐源去向闭合
+PASS [G_review_fix] RF6-SRC-02 源区进入 NoData 邻接被拒绝
+PASS [G_review_fix] RF6-GEO-01 cell_centered 水平/垂直共享面长
+PASS [G_review_fix] RF6-GEO-02 grid_nodes 角点/边缘/内部共享面长
+PASS [G_review_fix] RF6-GEO-03 dx/dy 交换后共享面长对称性
+PASS [G_review_fix] RF6-GEO-04 NoData 邻接不改变面长几何
+PASS [G_review_fix] RF6-GEO-05 角点两个外露面分别计算
+PASS [G_review_fix] RF6-GEO-06 两布局开放边界通量解析对照
+PASS [E_cross_engine_static] E-01
+PASS [E_cross_engine_static] E-02
+PASS [E_cross_engine_static] E-03
+PASS [E_cross_engine_static] E-04
+PASS [E_cross_engine_static] E-05
+PASS [E_cross_engine_static] E-06
+PASS [E_cross_engine_static] E-07
+PASS [E_cross_engine_static] E-08
+PASS [E_cross_engine_static] E-09
+PASS [E_cross_engine_static] E-10
+PASS [E_cross_engine_static] E-11
+PASS [E_cross_engine_static] E-12
+PASS [F_scenario_ledgers] F-01 relaxation conservation
+PASS [F_scenario_ledgers] F-02 diffusion conservation
+PASS [F_scenario_ledgers] F-03 slide ledger
+PASS [F_scenario_ledgers] F-04 payload static check
+SUMMARY 86/86 PASS, 0 FAIL

@@ -66,48 +66,81 @@ export function kinematicSlide(grid, options) {
   const initialVolume = sourceIndices.reduce((s, k) => s + thickness[k] * areas[k], 0);
   if (!(initialVolume >= 0)) throw new RangeError('initialVolume must be non-negative');
 
-  const mobile = new Array(n).fill(0);
-  for (const k of sourceIndices) {
-    const v0 = thickness[k] * areas[k];
-    mobile[k] = v0 * (1 - sourceRetentionFraction);
-    thickness[k] *= sourceRetentionFraction;
-  }
-  const deposit = new Array(n).fill(0);
-  let outflow = 0;
-  let moved = 0;
-
   const route = [...new Set([...pathIndices, ...depositIndices])];
-  for (let step = 0; step < steps; step++) {
-    const next = new Array(n).fill(0);
-    for (const k of route) {
-      const v = mobile[k] * transferFraction;
-      if (v <= 0) continue;
-      const pos = route.indexOf(k);
-      const dest = pos >= 0 && pos + 1 < route.length ? route[pos + 1] : null;
-      mobile[k] -= v;
-      moved += v;
-      if (dest !== null) next[dest] += v;
-      else if (outflowAtLastPathNode) outflow += v;
-      else deposit[k] += v;
+  const initialThickness = thickness.slice();
+
+  // 输运核心：给定初始可动体积分布，沿 route 逐步转移。输运对来源完全线性，
+  // 因此可按源区独立重跑得到逐源去向，而不改变合计账本（只做线性叠加）。
+  function transport(mobile0) {
+    const mobile = mobile0.slice();
+    const dep = new Array(n).fill(0);
+    let out = 0;
+    let movedVol = 0;
+    let terminalVol = 0;
+    for (let step = 0; step < steps; step++) {
+      const next = new Array(n).fill(0);
+      for (const k of route) {
+        const v = mobile[k] * transferFraction;
+        if (v <= 0) continue;
+        const pos = route.indexOf(k);
+        const dest = pos >= 0 && pos + 1 < route.length ? route[pos + 1] : null;
+        mobile[k] -= v;
+        movedVol += v;
+        if (dest !== null) next[dest] += v;
+        else if (outflowAtLastPathNode) out += v;
+        else dep[k] += v;
+      }
+      for (const k of route) mobile[k] += next[k];
     }
-    for (const k of route) mobile[k] += next[k];
+    for (const k of route) {
+      const v = mobile[k];
+      if (v > 0) {
+        if (outflowAtLastPathNode && k === route[route.length - 1]) out += v;
+        else dep[k] += v;
+        terminalVol += v;
+      }
+      mobile[k] = 0;
+    }
+    return { dep, out, movedVol, terminalVol, mobileVol: mobile.reduce((s, v) => s + v, 0) };
   }
 
-  // Terminal mobile volume: deposit on last cell, or outflow when terminal is open.
-  let terminal = 0;
-  for (const k of route) {
-    const v = mobile[k];
-    if (v > 0) {
-      if (outflowAtLastPathNode && k === route[route.length - 1]) outflow += v;
-      else deposit[k] += v;
-      terminal += v;
-    }
-    mobile[k] = 0;
+  // 合计账本：与修正前完全相同的算法（所有源区可动体积叠加后一次输运）。
+  const mobile0 = new Array(n).fill(0);
+  for (const k of sourceIndices) {
+    const v0 = initialThickness[k] * areas[k];
+    mobile0[k] = v0 * (1 - sourceRetentionFraction);
+    thickness[k] = initialThickness[k] * sourceRetentionFraction;
   }
+  const agg = transport(mobile0);
+  const deposit = agg.dep;
+  const outflow = agg.out;
+  const moved = agg.movedVol;
+  const terminal = agg.terminalVol;
+
+  // 逐源明细（TASK-06-02）：每个源区独立输运，分别给出剩余/输运/堆积/流出/最终去向。
+  const sourceDetails = sourceIndices.map((k) => {
+    const v0 = initialThickness[k] * areas[k];
+    const remain = initialThickness[k] * sourceRetentionFraction * areas[k];
+    const one = new Array(n).fill(0);
+    one[k] = v0 * (1 - sourceRetentionFraction);
+    const t = transport(one);
+    const depVol = t.dep.reduce((s, v) => s + v, 0);
+    return {
+      sourceIndex: k,
+      initialVolume_m3: v0,
+      sourceRemainVolume_m3: remain,
+      movedVolume_m3: t.movedVol,
+      depositVolume_m3: depVol,
+      outflowVolume_m3: t.out,
+      terminalDepositVolume_m3: t.terminalVol,
+      mobileVolume_m3: t.mobileVol,
+      balanceError_m3: v0 - (remain + depVol + t.out + t.mobileVol)
+    };
+  });
 
   const remainVolume = sourceIndices.reduce((s, k) => s + thickness[k] * areas[k], 0);
   const depositVolume = deposit.reduce((s, v) => s + v, 0); // deposit[] stores volume [m3]
-  const mobileVolume = mobile.reduce((s, v) => s + v, 0);
+  const mobileVolume = agg.mobileVol;
   const ledger = {
     // 守恒：V0 + Ventrain = Vsource_remain + Vdeposit + Voutflow + Vmobile
     initialVolume_m3: initialVolume,
@@ -128,6 +161,8 @@ export function kinematicSlide(grid, options) {
     sourceSet: [...sourceSet],
     route,
     ledger,
+    // REVIEW-FIX-06 逐源账本：用于分别核对每个源区的剩余量/输运量/最终去向。
+    sourceDetails,
     truthfulness: 'P2_KINEMATIC_MASS_TRANSFER'
   };
 }

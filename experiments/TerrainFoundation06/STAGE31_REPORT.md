@@ -1,8 +1,8 @@
 # STAGE 31 阶段报告：ERO-03 坡面重力再分配与休止角松弛
 
-> 阶段状态：**开发完成 / 独立审核修正已完成 / 等待再次独立审核（未归档）**；分支 `learning/terrain-foundation-06`；基线 Stage30 归档 HEAD `e8a46fa46f863d105dab94d8ee3ae86402794953`。
+> 阶段状态：**开发完成 / 最终审核修正已完成 / 等待再次独立审核（未归档）**；分支 `learning/terrain-foundation-06`；基线 Stage30 归档 HEAD `e8a46fa46f863d105dab94d8ee3ae86402794953`。
 > 真实性：P1/P2 逐项分级；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。阶段性质：数值技术实验。
-> 审核修正：TASK-REVIEW-FIX-01～05 已完成，修正前后对比见 `evidence/REVIEW_FIX_DIFF.md`；修正基线 HEAD `d43ebdd2…`。
+> 审核修正：TASK-REVIEW-FIX-01～06 已完成；FIX-01～05 基线 HEAD `d43ebdd2…`，FIX-06 基线 HEAD `8032e97…`；修正前后对比见 `evidence/REVIEW_FIX_DIFF.md`，round2 冻结副本见 `evidence/pre_fix_baseline/round2/`。
 
 ## 1. 完成情况
 
@@ -13,29 +13,32 @@
 | TASK-03 扩散对照 | `src/diffusion.js`；B-01～B-07 测试 | 完成 |
 | TASK-04 无限斜坡 FS | `src/infinite_slope.js`；C-01～C-08 测试 | 完成 |
 | TASK-05 滑移—堆积 | `src/slide_deposit.js`；D-01～D-07 测试 | 完成 |
-| TASK-06 同源数据 | `src/visualization_export.js`、`data/stage31_visualization_payload.json`、E-01～E-12 静态检查 | 完成（未运行引擎） |
+| TASK-06 同源数据 | `src/visualization_export.js`、`data/stage31_visualization_payload.json`、E-01～E-12 静态检查 | 完成（Three.js 几何投影已执行；WebGL/Blender 未运行） |
 | TASK-07 文档收口 | 参数台账、GAP、证据索引、报告、自动化检查汇总 | 完成 |
 | REVIEW-FIX-01 扩散量纲 | 通量×面长×dt；入流/出流分账 | 完成 |
 | REVIEW-FIX-02 边界几何 | grid31 统一几何层；左右 dx/2、上下 dy/2；cell_centered/grid_nodes | 完成 |
 | REVIEW-FIX-03 滑移输入验证 | 索引/比例/体积/卷吸负向验证；moved 累计量声明 | 完成 |
 | REVIEW-FIX-04 数值验证 | +23 条独立解析/敏感性/负向用例 | 完成 |
 | REVIEW-FIX-05 三维证据 | Three.js r160 几何投影页；环境阻碍如实标注 | 完成（非 WebGL） |
+| REVIEW-FIX-06 最终修正 | 顺序边界上限、逐源账本、几何独立验证、实跑日志与哈希一致性 | 完成 |
 
 ## 2. 核心结果
 
-- 测试：`node tests/run_all.mjs` → `validation/stage31_test_summary.json` **73/73 PASS**，0 FAIL（原 50 + 审核修正新增 23）；日志 `logs/stage31_tests.log`。修正前后账本对比见 `evidence/REVIEW_FIX_DIFF.md`。
+- 测试：`node tests/run_all.mjs` → `validation/stage31_test_summary.json` **86/86 PASS**，0 FAIL（原 50 + FIX-01～05 新增 23 + FIX-06 新增 13）；日志 `logs/stage31_tests.log`。修正前后账本对比见 `evidence/REVIEW_FIX_DIFF.md`。
 - 休止角松弛：封闭边界账本误差 `<1e-6 m³`；多邻居按来源上限缩放；开放边界 outflow 入账；NoData 隔离；同步/顺序差异记录。
 - 扩散：线性/非线性均守恒；`dt>0.25·min(dx,dy)²/D` 被拒绝；近 Sc 截断计数写入账本。
 - FS：干燥解析 `FS=tanφ/tanβ`；`β=φ,c=u=0 → FS=1`；孔压升高 FS 降低；非法输入全部拒绝；栅格零坡/NoData 返回 null。
 - 滑移—堆积：`V0+Vin=remain+deposit+outflow+mobile` 闭合；负向 ledger 被拒绝；未实现卷吸时 `V_entrain=0`。
 - 同源数据：payload 通过 E-01～E-12；`scientific_data_modified_by_display=false`。
 - 审核修正要点：扩散开放边界从「面积乘子 m⁴」改为「通量×面长×dt=m³」并区分入流/出流；边界法向距离左右 dx/2、上下 dy/2，角点双独立面不重复扣减；滑移输入全面负向验证；新增 Three.js 几何投影三维页（8/8 一致性检查）。
+- FIX-06 结果：顺序模式每笔转移用实时高程重算超限量与来源剩余，内部转移与开放边界流出共用 floor 与来源体积上限，同步公式未改（`RF6-SEQ-05` 对照）；滑移返回值新增 `sourceDetails[]`，多源区逐源剩余/输运/去向可分别核对；`RF6-GEO-01～06` 直接断言共享/外露面长（含输入、预期、实际、单位、容差），不依赖账本闭合。最终实跑 86/86 PASS；Three.js r160 渲染脚本退出码 0、8/8 检查 PASS，HTML/日志/payload 同源哈希一致（`412465db…`）。
 
 ## 3. 工具实际运行
 
 | 工具 | 实际运行 | 证据 |
 |---|---|---|
 | Node v22.23.4 | 是 | `logs/stage31_tests.log`、validation JSON |
+| 控制面几何独立验证 | 是（RF6-GEO-01～06） | `tests/test_review_fix.mjs`、`logs/stage31_tests.log` |
 | Blender | 否（未安装） | `validation/stage31_cross_engine_report.json` |
 | Three.js r160 | **几何投影已执行**（复用仓库内既有库） | `renders/stage31_terrain_3d.html`、`logs/stage31_render.log`、`scripts/render_stage31_svg.mjs` |
 | Three.js WebGL / 浏览器 CLI | 否（无 headless WebGL） | `renders/README.md`（环境阻碍如实标注） |

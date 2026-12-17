@@ -1,0 +1,18 @@
+# Stage31 FIX-05 render log
+node=v22.23.4
+three_revision=160
+generated_at_utc=2026-12-17T13:59:45.410Z
+source=data/stage31_visualization_payload.json sha256(from payload)=412465dbf0857d0eea1eddfc151a6d1e4e05c84738f42016834a4dc53f25b19d
+[render] payload schema=stage31-visualization-payload-v1 scenario=stage31-synthetic
+[render] Three.js REVISION=160
+[render] wrote renders/stage31_terrain_3d.html (16958 chars)
+[render] surface faces per view=40
+[render] consistency checks=8/8
+CHECK PASS P-01 schema "stage31-visualization-payload-v1"
+CHECK PASS P-02 字段长度=网格样本数 "6x5=30"
+CHECK PASS P-03 显示不改科学数据 "false"
+CHECK PASS P-04 源数据哈希一致 "412465dbf0857d0eea1eddfc151a6d1e4e05c84738f42016834a4dc53f25b19d"
+CHECK PASS P-05 松弛前后存在差异 "changed cells=3"
+CHECK PASS P-06 剖面数=2 "profiles=2"
+CHECK PASS V-原始坡面 / FS 色带-finite "30/30"
+CHECK PASS V-松弛后坡面 / FS 色带-finite "30/30"
