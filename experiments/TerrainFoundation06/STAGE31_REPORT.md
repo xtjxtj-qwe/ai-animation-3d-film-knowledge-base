@@ -1,0 +1,65 @@
+# STAGE 31 阶段报告：ERO-03 坡面重力再分配与休止角松弛
+
+> 阶段状态：**开发完成 / 等待独立审核（未归档）**；分支 `learning/terrain-foundation-06`；基线 Stage30 归档 HEAD `e8a46fa46f863d105dab94d8ee3ae86402794953`。
+> 真实性：P1/P2 逐项分级；未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED。阶段性质：数值技术实验。
+
+## 1. 完成情况
+
+| 任务 | 交付 | 状态 |
+|---|---|---|
+| TASK-01 基线/知识/契约 | Stage30 归档分支创建；Stage28 §2/§6 与 Stage29 契约复核；工具状态核验 | 完成 |
+| TASK-02 休止角松弛 | `src/relaxation.js`；A-01～A-12 测试 | 完成 |
+| TASK-03 扩散对照 | `src/diffusion.js`；B-01～B-07 测试 | 完成 |
+| TASK-04 无限斜坡 FS | `src/infinite_slope.js`；C-01～C-08 测试 | 完成 |
+| TASK-05 滑移—堆积 | `src/slide_deposit.js`；D-01～D-07 测试 | 完成 |
+| TASK-06 同源数据 | `src/visualization_export.js`、`data/stage31_visualization_payload.json`、E-01～E-12 静态检查 | 完成（未运行引擎） |
+| TASK-07 文档收口 | 参数台账、GAP、证据索引、报告、自动化检查汇总 | 完成 |
+
+## 2. 核心结果
+
+- 测试：`node tests/run_all.mjs` → `validation/stage31_test_summary.json` **50/50 PASS**，0 FAIL；日志 `logs/stage31_tests.log`。
+- 休止角松弛：封闭边界账本误差 `<1e-6 m³`；多邻居按来源上限缩放；开放边界 outflow 入账；NoData 隔离；同步/顺序差异记录。
+- 扩散：线性/非线性均守恒；`dt>0.25·min(dx,dy)²/D` 被拒绝；近 Sc 截断计数写入账本。
+- FS：干燥解析 `FS=tanφ/tanβ`；`β=φ,c=u=0 → FS=1`；孔压升高 FS 降低；非法输入全部拒绝；栅格零坡/NoData 返回 null。
+- 滑移—堆积：`V0+Vin=remain+deposit+outflow+mobile` 闭合；负向 ledger 被拒绝；未实现卷吸时 `V_entrain=0`。
+- 同源数据：payload 通过 E-01～E-12；`scientific_data_modified_by_display=false`。
+
+## 3. 工具实际运行
+
+| 工具 | 实际运行 | 证据 |
+|---|---|---|
+| Node v22.23.4 | 是 | `logs/stage31_tests.log`、validation JSON |
+| Blender | 否（未安装） | `validation/stage31_cross_engine_report.json` |
+| Three.js | 否（静态数据检查） | 同上 |
+| Landlab/Badlands/TRIGRS | 否 | `STAGE31_REFERENCES.md` |
+
+未安装任何第三方包；不把未运行工具写成对照完成。
+
+## 4. 真实性分级（逐项）
+
+| 项目 | 等级 | 边界 |
+|---|---|---|
+| 休止角松弛 | P1_KINEMATIC_MASS_TRANSFER | 非热侵蚀、非真实滑坡 |
+| 线性扩散 | P2_EMPIRICAL_PROCESS | 长期平均近似 |
+| 非线性扩散 | P2_SEMI_EMPIRICAL | 近 Sc 正则化，非物理求解器 |
+| 无限斜坡 FS | P2_LIMIT_EQUILIBRIUM_CRITERION | 判据，不生成运动 |
+| 滑移—堆积 | P2_KINEMATIC_MASS_TRANSFER | 非完整动力学 |
+| 泥石流动力学 | NOT_IMPLEMENTED | 未实现 |
+
+## 5. GAP 与保护
+
+- GAP-194/197/198/199/200/214 全部保持 **OPEN**；GAP-208～214 与历史 GAP 未改。
+- `main` 未修改；Stage26～30 未修改；Stage30 归档状态与验证证据未改。
+- 未创建 Stage32；未新增科学内容到已归档阶段。
+- 3 个用户 `.miora` 文件保持未跟踪（未提交）。
+
+## 6. 未解决问题 / 下一步（不自动启动）
+
+1. GAP-194：真实失稳/滑移模型的物理验证与现场对照。
+2. GAP-197：Blender/Three.js 实渲染、相机/剖面/时间序列一致性。
+3. GAP-198：参数标定与敏感性；当前均为合成参数。
+4. GAP-199：Landlab/Badlands/TRIGRS 实际安装运行对照（需批准）。
+5. GAP-200：自动验收嵌入真实性治理与外部审阅。
+6. GAP-214：多过程耦合稳定性与边界通量入账。
+
+完成后停止，等待独立审核；**不自行归档，不启动 Stage32**。

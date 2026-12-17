@@ -1,0 +1,71 @@
+{
+  "schema": "stage31-defaults-v1",
+  "stage": "Stage31 / ERO-03",
+  "synthetic_only": true,
+  "relaxation": {
+    "reposeAngleDeg": 34,
+    "alpha": 0.5,
+    "maxIterations": 200,
+    "tolerance_m": 0.000001,
+    "boundary": "closed",
+    "updateMode": "synchronous",
+    "diagonal": false,
+    "boundaryReferenceElevation_m": 0,
+    "floorElevation_m": null,
+    "floorDefault_m": 0
+  },
+  "diffusion": {
+    "model": "linear",
+    "D_m2_s": 1,
+    "dt_s": 1,
+    "steps": 1,
+    "Sc": 1,
+    "clampRatio": 0.9,
+    "boundary": "closed",
+    "boundaryReferenceElevation_m": 0,
+    "stabilityFactor": 0.25
+  },
+  "infiniteSlopeFS": {
+    "c_kPa": 0,
+    "phi_deg": 35,
+    "gamma_kN_m3": 20,
+    "depth_m": 2,
+    "beta_deg": 20,
+    "u_kPa": 0
+  },
+  "slideDeposit": {
+    "transferFraction": 0.5,
+    "steps": 8,
+    "sourceRetentionFraction": 0,
+    "entrainmentVolume_m3": 0,
+    "outflowAtLastPathNode": true
+  },
+  "scenario": {
+    "D_m2_s": 2,
+    "dt_s": 0.25,
+    "diffusionSteps": 5,
+    "Sc": 1.2,
+    "relaxationReposeAngleDeg": 34,
+    "relaxationAlpha": 0.5,
+    "relaxationMaxIterations": 40,
+    "fs_c_kPa": 4,
+    "fs_phi_deg": 33,
+    "fs_gamma_kN_m3": 19,
+    "fs_depth_m": 2,
+    "fs_u_kPa": 2,
+    "slideSourceIndex": 14,
+    "slideInitialThickness_m": 3,
+    "slidePathIndices": [14, 20, 21],
+    "slideDepositIndices": [22],
+    "slideRetentionFraction": 0.2,
+    "slideSteps": 12
+  },
+  "truthfulness": {
+    "relaxation": "P1_KINEMATIC_MASS_TRANSFER",
+    "linearDiffusion": "P2_EMPIRICAL_PROCESS",
+    "nonlinearDiffusion": "P2_SEMI_EMPIRICAL",
+    "infiniteSlopeFS": "P2_LIMIT_EQUILIBRIUM_CRITERION",
+    "slideDeposit": "P2_KINEMATIC_MASS_TRANSFER",
+    "debrisFlowDynamics": "NOT_IMPLEMENTED"
+  }
+}
