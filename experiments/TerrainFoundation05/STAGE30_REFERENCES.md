@@ -39,8 +39,11 @@
 | R-30-13 | Shields 综述/修正 | `STAGE30_EROSION_MODELS.md` §3 |
 | R-30-14 | Exner 方程 | `STAGE30_EROSION_MODELS.md` §6 |
 | R-30-15 | 广义 Exner / 泥沙质量守恒 | `STAGE30_EROSION_MODELS.md` §6 |
-| R-30-16 | CAESAR-Lisflood 论文 | `STAGE30_TOOLS_RESEARCH.md` §3 |
+| R-30-16 | CAESAR-Lisflood 论文（DOI 已核对） | `STAGE30_TOOLS_RESEARCH.md` §3 |
 | R-30-17 | CHILD 模型论文 | `STAGE30_TOOLS_RESEARCH.md` §4 |
+| R-30-18 | Landlab 平台论文（Adams et al. 2017） | `STAGE30_TOOLS_RESEARCH.md` §2A；`STAGE30_RUNOFF_RESEARCH.md` §5 |
+| R-30-19 | 坡面流浅水近似（de Almeida et al. 2012） | `STAGE30_TOOLS_RESEARCH.md` §2A.1；`STAGE30_RUNOFF_RESEARCH.md` §5.1 |
+| R-30-20 | 二维洪水/坡面流惯性近似（Bates et al. 2010） | `STAGE30_TOOLS_RESEARCH.md` §2A.2；`STAGE30_RUNOFF_RESEARCH.md` §5.2 |
 
 ### R-30-01 · Horton (1933/1940) 入渗能力与超渗产流
 
@@ -71,8 +74,8 @@
 - **年份**：1891
 - **出处**：Transactions of the Institution of Civil Engineers of Ireland, 20, 161–207
 - **DOI / 链接**：无 DOI（1891 年期刊文献）；题录经水力学教材交叉核对
-- **支撑结论**：Manning 关系 \(v=\frac{1}{n}R_h^{2/3}S^{1/2}\)；GRASS `r.sim.water` 的方程闭合亦用 Manning 关系——`STAGE30_RUNOFF_RESEARCH.md` §3；`STAGE30_EROSION_MODELS.md` §7。
-- **适用范围与限制**：经验公式，糙率 \(n\) 依赖河道/坡面材料与植被，需标定。
+- **支撑结论**：Manning 关系 \(V=\frac{1}{n}R^{2/3}S_f^{1/2}\)（SI 制下 \(n\) 的量纲为 **s·m⁻¹ᐟ³**，非无量纲；\(R\) 为水力半径，\(S_f\) 为能量坡降）；GRASS `r.sim.water` 的方程闭合亦用 Manning 关系——`STAGE30_RUNOFF_RESEARCH.md` §3；`STAGE30_EROSION_MODELS.md` §7。
+- **适用范围与限制**：经验公式，糙率 \(n\) 依赖河道/坡面材料与植被，需标定；仅适用于恒定均匀明渠流的断面平均近似，不适用于急变流、回水/壅水与惯性主导洪水波。
 - **核验状态**：题录级核对；未逐页核对原文。
 
 ### R-30-04 · Mei, Decaudin & Hu (2007) GPU 水力侵蚀
@@ -210,13 +213,13 @@
 ### R-30-16 · Coulthard et al. (2013) CAESAR-Lisflood
 
 - **名称**：Integrating the LISFLOOD-FP 2D Hydrodynamic Model with the CAESAR Model: Implications for Modelling Landscape Evolution
-- **作者**：T. J. Coulthard, J. Neal, P. Bates, J. Ramirez, G. M. D. Almeida, G. Hancock
+- **作者**：Tom J. Coulthard, Jeff C. Neal, Paul D. Bates, Jorge Ramirez, Gustavo A. M. de Almeida, Greg R. Hancock
 - **年份**：2013
-- **出处**：Geomorphology（语义学者/期刊检索线索；卷期页码待核验）
-- **DOI / 链接**：待核验（本阶段经检索线索与 CSDMS 条目确认模型定位，未获取正式 DOI 页面）
-- **支撑结论**：CAESAR-Lisflood 将 LISFLOOD-FP 2D 水动力与 CAESAR 地貌演化模型结合——`STAGE30_TOOLS_RESEARCH.md` §3。
-- **适用范围与限制**：流域/河段尺度、小时—数千年侵蚀沉积；具体参数与边界待实测阶段核实。
-- **核验状态**：检索线索级；DOI/卷期未核验，标为待补。
+- **出处**：Earth Surface Processes and Landforms, 38(15), 1897–1906
+- **DOI / 链接**：https://doi.org/10.1002/esp.3478 （Crossref 题录核对，2026-12-17）
+- **支撑结论**：CAESAR-Lisflood 将 LISFLOOD-FP 2D 水动力模型与 CAESAR 地貌演化模型耦合，讨论其对地貌演化模拟的影响——`STAGE30_TOOLS_RESEARCH.md` §3。
+- **适用范围与限制**：论文描述的是该耦合方案在论文发表时的能力与算例；**不得把论文中的能力自动视为当前任意 CAESAR-Lisflood 版本都完整支持的功能**。实际版本能力需以当前官方文档/源码核实（本阶段未能访问官方代码仓库，见 O-30-03 与 §5）。
+- **核验状态**：题录经 Crossref 核对（标题、作者、期刊、卷期页码、年份、DOI）；未逐页精读全文，未安装运行软件。
 
 ### R-30-17 · Tucker, Lancaster, Gasparini, Bras & Rybarczyk (2001) CHILD
 
@@ -229,6 +232,39 @@
 - **适用范围与限制**：长期流域地貌演化；TIN 离散，参数需标定。
 - **核验状态**：题录经 CSDMS 条目（O-30-04）与 DOI 记录核对。
 
+### R-30-18 · Adams, Gasparini, Hobley, Tucker, Hutton, Nudurupati, Istanbulluoglu & Barnhart (2017) Landlab
+
+- **名称**：Landlab v1.0: A Python library for modeling Earth surface dynamics
+- **作者**：Jordan M. Adams, Nicole M. Gasparini, Daniel E. J. Hobley, Gregory E. Tucker, Eric W. H. Hutton, Sai Siddhartha Nudurupati, Erkan Istanbulluoglu, Catherine M. Barnhart
+- **年份**：2017
+- **出处**：Geoscientific Model Development, 10(4), 1645–1664
+- **DOI / 链接**：https://doi.org/10.5194/gmd-10-1645-2017
+- **支撑结论**：Landlab 平台定位、规则/不规则网格与组件化架构；Landlab 官方 `OverlandFlow` 组件 docstring 引用该文献——`STAGE30_TOOLS_RESEARCH.md` §2A；`STAGE30_RUNOFF_RESEARCH.md` §5。
+- **适用范围与限制**：平台/框架论文，不规定单一物理过程；具体组件能力以对应版本源码/文档为准。
+- **核验状态**：题录经 Landlab 源码 docstring 引用与 Crossref DOI 记录核对；未逐页精读全文。
+
+### R-30-19 · de Almeida, Bates, Freer & Souvignet (2012) 坡面流浅水近似
+
+- **名称**：Improving the stability of a simple formulation of the shallow water equations for 2-D flood modeling
+- **作者**：Gustavo A. M. de Almeida, Paul D. Bates, Jim E. Freer, Maxime Souvignet
+- **年份**：2012
+- **出处**：Water Resources Research, 48(5), W05528
+- **DOI / 链接**：https://doi.org/10.1029/2011WR011570
+- **支撑结论**：Landlab `OverlandFlow`（`generate_overland_flow_deAlmeida.py`）所实现的浅水近似与稳定时间步思路——`STAGE30_TOOLS_RESEARCH.md` §2A.1；`STAGE30_RUNOFF_RESEARCH.md` §5.1。
+- **适用范围与限制**：二维洪水/坡面流浅水近似，采用存储单元（storage-cell）淹没方案与自适应时间步；不等同于完整 Navier–Stokes 或任意地形通用水流求解器。
+- **核验状态**：题录经 Landlab 源码 docstring 引用与 Crossref DOI 记录核对；未逐页精读全文。
+
+### R-30-20 · Bates, Horritt & Fewtrell (2010) 二维水动力惯性近似
+
+- **名称**：A simple inertial formulation of the shallow water equations for efficient two-dimensional flood inundation modelling
+- **作者**：Paul D. Bates, Matthew S. Horritt, Timothy J. Fewtrell
+- **年份**：2010
+- **出处**：Journal of Hydrology, 387(1–2), 33–45
+- **DOI / 链接**：https://doi.org/10.1016/j.jhydrol.2010.03.027
+- **支撑结论**：Landlab `OverlandFlowBates`（`generate_overland_flow_Bates.py`）所实现的惯性近似浅水方程与显式稳定时间步思路——`STAGE30_TOOLS_RESEARCH.md` §2A.2；`STAGE30_RUNOFF_RESEARCH.md` §5.2。
+- **适用范围与限制**：二维洪水淹没/坡面流惯性近似，适用于扩散波/惯性波主导的缓变流；不适用于急变流、强回水或需要完整对流项的近场流动。
+- **核验状态**：题录经 Landlab 源码 docstring 引用与 Crossref DOI 记录核对；未逐页精读全文。
+
 ---
 
 ## 3. 官方文档、工具与数据来源（O-30-xx）
@@ -237,13 +273,19 @@
 |---|---|---|---|---|---|
 | O-30-01 | GRASS GIS `r.sim.water` 官方手册 | https://grass.osgeo.org/grass-stable/manuals/r.sim.water.html | 坡面流 SIMWE、Saint Venant 方程、Manning 闭合、输入输出（depth m、discharge m³/s）、降雨盈余定义 | GPL（GRASS GIS） | 2026-12-17 |
 | O-30-02 | Landlab 官方仓库 + `StreamPowerEroder` 源码 | https://github.com/landlab/landlab ；https://raw.githubusercontent.com/landlab/landlab/master/src/landlab/components/stream_power/stream_power.py | 项目定位、MIT 许可、网格类型；SPL 方程 \(E=KA^mS^n-sp_{crit}\)、参数与 sp_type 推导、无 sediment flux 表述 | MIT | 2026-12-17 |
-| O-30-03 | CSDMS Model download portal / CAESAR-Lisflood 条目 | https://csdms.colorado.edu/wiki/Model_download_portal | CAESAR-Lisflood 定位：morphodynamic / LEM，模拟流域与河段侵蚀沉积，小时—数千年 | 待核对 | 2026-12-17 |
+| O-30-03 | CSDMS Model download portal / CAESAR-Lisflood 条目 | https://csdms.colorado.edu/wiki/Model_download_portal | CAESAR-Lisflood 定位：morphodynamic / LEM，模拟流域与河段侵蚀沉积，小时—数千年；官方代码仓库 URL 2026-12-17 访问 404，待核实 | 待核对 | 2026-12-17 |
 | O-30-04 | CSDMS Model:CHILD | https://csdms.colorado.edu/wiki/Model:CHILD | CHILD 定义、1997 年 MIT 开发、TIN、v2010.07.06 源码、child2vtk | 待核对 | 2026-12-17 |
 | O-30-05 | Badlands 官方仓库 | https://github.com/badlands-model/badlands | 长期地表演化、坡面扩散、SPL/输运容量、泥沙输运沉积、构造、海平面；Python；LGPL-3.0+；v2.3.1 | LGPL-3.0+ | 2026-12-17 |
-| O-30-06 | FastScape 官方仓库 | https://github.com/fastscape-lem/fastscape | xarray-simlab 组件化 LEM、fastscapelib、Python、BSD-3-Clause、v0.1.0 | BSD-3-Clause（顶层） | 2026-12-17 |
+| O-30-06 | FastScape 官方仓库（顶层） | https://github.com/fastscape-lem/fastscape | xarray-simlab 组件化 LEM、Python、v0.1.0；**许可分层见 O-30-11～O-30-15**：顶层 BSD-3-Clause，但核心依赖 fastscapelib-fortran 为 GPLv3 | **BSD-3-Clause（仅顶层）**；核心依赖 GPLv3（见 O-30-12） | 2026-12-17 |
 | O-30-07 | WhiteboxTools 官方仓库 | https://github.com/jblindsay/whitebox-tools | GIS 水文/地形分析后端、Rust、MIT（旧仓库）、**已标记 legacy 迁移 Next Gen** | MIT（旧仓库） | 2026-12-17 |
 | O-30-08 | Whitebox Next Gen 官方仓库 | https://github.com/jblindsay/whitebox_next_gen | 下一代 Rust GIS 平台、open-core（MIT/Apache + 商业扩展）、700+ 工具、含 D8/D∞/FD8/Rho8/MD∞ 流向、Python/R/QGIS 前端 | open-core（MIT/Apache） | 2026-12-17 |
 | O-30-09 | ScienceDirect Topics: Revised Universal Soil Loss Equation (overview) | https://www.sciencedirect.com/topics/earth-and-planetary-sciences/revised-universal-soil-loss-equation | RUSLE 预测 "annual soil loss by sheet and rill water erosion"、因子乘积形式与引用 Renard et al. 1997 | 仅作检索概览，引用以 R-30-11 为主 | 2026-12-17 |
+| O-30-10 | Landlab `overland_flow` 组件源码（静态阅读，master 分支） | https://github.com/landlab/landlab/tree/master/src/landlab/components/overland_flow | 核对 `generate_overland_flow_deAlmeida.py`（`OverlandFlow`）、`generate_overland_flow_Bates.py`（`OverlandFlowBates`）、`generate_overland_flow_implicit_kinwave.py`（`KinwaveImplicitOverlandFlow`）的输入/输出字段、参数、方程、时间步与网格要求 | MIT | 2026-12-17 |
+| O-30-11 | FastScape 顶层 `LICENSE` / `pyproject.toml` | https://github.com/fastscape-lem/fastscape/blob/master/LICENSE ；`pyproject.toml` | 顶层许可 **BSD-3-Clause**（LICENSE Copyright 2018 fastscape-lem；pyproject `license = {text = "BSD-3-Clause"}`）；`pyproject.toml` 依赖仅列 `xarray-simlab>=0.5.0` 与 `numba`，未显式列 `fastscapelib-fortran`，但源码直接 `import fastscapelib_fortran`（依赖声明与代码依赖不一致的注意点） | BSD-3-Clause（顶层） | 2026-12-17 |
+| O-30-12 | `fastscapelib-fortran` 官方仓库 `LICENSE` | https://github.com/fastscape-lem/fastscapelib-fortran | FastScape 核心依赖（`fastscape/processes/flow.py`、`hillslope.py` 中 `import fastscapelib_fortran`）；`LICENSE` 为 **GNU GPL v3**，README 明确 GPLv3 并标注 maintenance-only（迁移至新仓库） | **GPL-3.0** | 2026-12-17 |
+| O-30-13 | `fastscapelib` 官方仓库 `LICENSE` | https://github.com/fastscape-lem/fastscapelib | 新一代 fastscapelib（C++/Python）核心库；`LICENSE` 为 **GNU GPL v3** | **GPL-3.0** | 2026-12-17 |
+| O-30-14 | `xarray-simlab` 官方仓库 `LICENSE` | https://github.com/xarray-contrib/xarray-simlab | FastScape 运行时依赖（`pyproject.toml` 列出 `xarray-simlab>=0.5.0`） | BSD-3-Clause | 2026-12-17 |
+| O-30-15 | `numba` / `numpy` 官方仓库 `LICENSE` | https://github.com/numba/numba ；https://github.com/numpy/numpy | FastScape 运行时依赖（`pyproject.toml` 列出 `numba`；numpy 为传递依赖）；`numba` 为 BSD（Anaconda 二条款），`numpy` 为 BSD-3-Clause | BSD（numba，二条款）；BSD-3-Clause（numpy） | 2026-12-17 |
 
 ---
 
@@ -252,7 +294,7 @@
 | 编号 | 名称 | 作者/机构 | 年份 | 用途 | 核验状态 |
 |---|---|---|---|---|---|
 | S-30-01 | 水文学教材级综合（超渗/饱和产流、入渗、坡面流基础） | 水文学通用教材（如 Chow/Maidment/Mays 或同类） | — | `STAGE30_RUNOFF_RESEARCH.md` §1.1 定性机制分类 | 教材级综合，不指定单一页码；不编造引用 |
-| S-30-02 | 明渠流/水力学教材级综合（Manning、糙率） | 水力学通用教材（如 Chow 1959 Open-Channel Hydraulics） | — | `STAGE30_EROSION_MODELS.md` §7 | 教材级综合，不指定单一页码 |
+| S-30-02 | 明渠流/水力学教材级综合（Manning、糙率） | 水力学通用教材（如 Chow 1959 Open-Channel Hydraulics） | — | `STAGE30_EROSION_MODELS.md` §7（含 SI 制 \(n\) 量纲 s·m⁻¹ᐟ³、水力半径 \(R\) 与能量坡降 \(S_f\) 的区分） | 教材级综合，不指定单一页码 |
 
 > 说明：S-30-xx 仅作定性机制与经典公式的教材级归属；精确公式来源以 R-30-xx 为准。
 
@@ -260,9 +302,28 @@
 
 ## 5. 核验记录与未决边界
 
-- **已核验（官方资料，2026-12-17 访问）**：O-30-01（GRASS 手册）、O-30-02（Landlab 仓库 + 源码 docstring）、O-30-03（CSDMS 门户）、O-30-04（CSDMS CHILD）、O-30-05（Badlands）、O-30-06（FastScape）、O-30-07（WhiteboxTools）、O-30-08（Whitebox Next Gen）、O-30-09（ScienceDirect RUSLE 概览）。
+- **已核验（官方资料/静态源码，2026-12-17 访问）**：
+  - O-30-01（GRASS `r.sim.water` 手册，含 `rain` = rainfall excess mm/hr 定义）；
+  - O-30-02（Landlab 仓库 + `StreamPowerEroder` 源码 docstring）；
+  - O-30-03（CSDMS 门户 CAESAR-Lisflood 条目）；
+  - O-30-04（CSDMS CHILD）；
+  - O-30-05（Badlands）；
+  - O-30-06、O-30-11（FastScape 顶层仓库与 LICENSE/pyproject，BSD-3-Clause）；
+  - O-30-07（WhiteboxTools）；
+  - O-30-08（Whitebox Next Gen）；
+  - O-30-09（ScienceDirect RUSLE 概览）；
+  - O-30-10（Landlab `overland_flow` 三组件源码静态阅读：字段、参数、方程、时间步、网格要求）；
+  - O-30-12、O-30-13（fastscapelib-fortran 与 fastscapelib LICENSE，GPLv3）；
+  - O-30-14、O-30-15（xarray-simlab、numba、numpy LICENSE）。
 - **沿用 Stage 28 已核验**：R-30-04、R-30-05、R-30-07、R-30-09、R-30-15（DOI 经 Crossref 核对）；R-30-08、R-30-14（无 DOI，题录交叉核对）。
-- **题录级核对（未逐页核对原文）**：R-30-01、R-30-02、R-30-03、R-30-10、R-30-11、R-30-12、R-30-13。
-- **待核验**：R-30-16 的 DOI/卷期页码；CAESAR-Lisflood 官方仓库地址（当前 404）；CHILD/CAESAR 许可；FastScape 底层 fastscapelib 组件许可；工具许可法务合规性。
-- **未做**：未安装/运行任何工具（除阅读 Landlab 源码 docstring）；未做参数标定；未做物理验证。
-- **自动化检查**：后续文档一致性检查仅验证引用条目存在与结构完整，不代表科学正确性。
+- **题录级核对（未逐页核对原文）**：R-30-01、R-30-02、R-30-03、R-30-10、R-30-11、R-30-12、R-30-13、R-30-18、R-30-19、R-30-20。
+- **Crossref 题录已核对（2026-12-17）**：R-30-16（CAESAR-Lisflood 论文：Earth Surface Processes and Landforms, 38(15), 1897–1906, 2013, DOI `10.1002/esp.3478`）。
+- **许可事实已核对（2026-12-17）**：FastScape 顶层 BSD-3-Clause；核心依赖 `fastscapelib-fortran` 为 **GPL-3.0**（不得因顶层 BSD 推断整个依赖栈为 BSD）；新一代 `fastscapelib` 为 GPL-3.0；运行时依赖 `xarray-simlab` BSD-3-Clause、`numba` BSD、`numpy` BSD-3-Clause。**许可兼容性/法律判断标为"待确认"，本阶段不作法律保证**。
+- **仍待核验**：
+  - CAESAR-Lisflood 官方代码仓库地址（2026-12-17 访问原 GitHub URL 返回 404）；
+  - CAESAR-Lisflood 当前版本的实际功能与论文描述能力的差异；
+  - CHILD、CAESAR-Lisflood 的具体许可（CSDMS 条目未给出明确许可文件）；
+  - Landlab 非等距网格（Stage 29：dx=190.332348 m，dy=276.35 m）适配性（未验证，仅提出适配实验设计）；
+  - 工具许可在"集成依赖/二次分发"场景下的法务合规性（待确认）。
+- **未做**：未安装/运行任何工具（除静态阅读 Landlab 源码 docstring）；未做参数标定；未做物理验证；未修改 Stage 29 数据契约。
+- **自动化检查**：后续文档一致性检查仅验证引用条目存在与结构完整、关键单位与公式表述一致，不代表科学正确性，不能替代人工科学审核。

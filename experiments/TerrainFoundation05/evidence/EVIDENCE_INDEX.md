@@ -9,10 +9,13 @@
 
 | 类型 | 含义 | 是否物理验证 |
 |---|---|---|
-| 官方仓库/文档核对 | 访问官方 GitHub README、官方手册、CSDMS 条目 | 否 |
-| 源码 docstring 核对 | 阅读 Landlab `StreamPowerEroder` 源码 docstring | 否（仅公式/参数口径） |
-| 学术文献题录/DOI 核对 | 沿用 Stage 28 Crossref 核验或题录级核对 | 否 |
-| 文档一致性检查 | 文件存在、引用/GAP/保护结构 | 否（仅结构） |
+| 官方仓库/文档核对 | 访问官方 GitHub README、官方手册、CSDMS 条目、LICENSE 文件 | 否 |
+| 静态源码检查 | 静态阅读 Landlab `StreamPowerEroder`、`overland_flow` 组件源码（字段/参数/方程/时间步/网格要求）；**未安装、未运行** | 否（仅代码口径） |
+| 学术论文支持（题录/DOI 核对） | 沿用 Stage 28 Crossref 核验、Crossref API 核对或题录级核对；未逐页精读全文 | 否 |
+| 实际安装运行 | 安装并运行工具得到输出 | 本阶段**无** |
+| 本地数值验证 | 本地求解器/数值实验/守恒测试 | 本阶段**无** |
+| 尚未验证 | 仅有设计或推测、未做实验核对（如 Stage 29 非等距网格适配、CAESAR 当前版本能力、CHILD/CAESAR 许可） | 否 |
+| 文档一致性检查 | 文件存在、引用/GAP/保护结构、关键单位与公式表述 | 否（仅结构/表述） |
 
 ## 2. 文档交付证据
 
@@ -38,28 +41,36 @@
 | O-30-03 | CSDMS Model download portal（CAESAR-Lisflood） | 2026-12-17 | morphodynamic / LEM，流域与河段侵蚀沉积，小时—数千年，作者 T. Coulthard | https://csdms.colorado.edu/wiki/Model_download_portal |
 | O-30-04 | CSDMS Model:CHILD | 2026-12-17 | LEM、TIN、1997 MIT 开发、v2010.07.06 源码、child2vtk | https://csdms.colorado.edu/wiki/Model:CHILD |
 | O-30-05 | Badlands 官方仓库 | 2026-12-17 | 长期演化、坡面扩散、SPL/输运容量、泥沙输运沉积、构造、海平面；Python；LGPL-3.0+；v2.3.1 | https://github.com/badlands-model/badlands |
-| O-30-06 | FastScape 官方仓库 | 2026-12-17 | xarray-simlab 组件化 LEM、fastscapelib、Python、BSD-3-Clause（顶层）、v0.1.0 | https://github.com/fastscape-lem/fastscape |
+| O-30-06 | FastScape 官方仓库（顶层） | 2026-12-17 | xarray-simlab 组件化 LEM、Python、**顶层 BSD-3-Clause**、v0.1.0；核心依赖 fastscapelib-fortran 为 GPLv3（见 O-30-12） | https://github.com/fastscape-lem/fastscape |
 | O-30-07 | WhiteboxTools 官方仓库 | 2026-12-17 | GIS 水文/地形分析后端、Rust、MIT（旧仓库）、**已标记 legacy 迁移 Next Gen** | https://github.com/jblindsay/whitebox-tools |
 | O-30-08 | Whitebox Next Gen 官方仓库 | 2026-12-17 | 下一代 Rust GIS、open-core（MIT/Apache + 商业扩展）、700+ 工具、D8/D∞/FD8/Rho8/MD∞、Python/R/QGIS 前端 | https://github.com/jblindsay/whitebox_next_gen |
 | O-30-09 | ScienceDirect Topics: RUSLE overview | 2026-12-17 | RUSLE 预测年均坡面面蚀、因子乘积形式 | https://www.sciencedirect.com/topics/earth-and-planetary-sciences/revised-universal-soil-loss-equation |
+| O-30-10 | Landlab `overland_flow` 组件源码（静态阅读，master） | 2026-12-17 | `OverlandFlow`（de Almeida 2012 浅水近似：输入 `topographic__elevation`、`surface_water__depth`；输出 `surface_water__discharge`、`water_surface__gradient`；参数 `h_init/alpha/mannings_n/g/theta/rainfall_intensity/steep_slopes`；自适应时间步 `calc_time_step()`）；`OverlandFlowBates`（Bates 2010 惯性近似：参数 `h_init/alpha/mannings_n/g/rainfall_intensity/input_file`）；`KinwaveImplicitOverlandFlow`（隐式运动波：`(H^{t+1}-H^t)/Δt = Q_in/A - Q_out/A + R`，`q=(1/C_r)H^α S^{1/2}`，`α=5/3` Manning 或 `3/2` Chezy，`runoff_rate` mm/hr 源项，内部 `FlowAccumulator`） | https://github.com/landlab/landlab/tree/master/src/landlab/components/overland_flow |
+| O-30-11 | FastScape 顶层 `LICENSE` / `pyproject.toml` | 2026-12-17 | 顶层许可 **BSD-3-Clause**（LICENSE Copyright 2018 fastscape-lem；pyproject `license = {text = "BSD-3-Clause"}`）；依赖声明仅列 `xarray-simlab>=0.5.0` 与 `numba`，未显式列 `fastscapelib-fortran`，但源码直接 `import fastscapelib_fortran`（依赖声明与代码依赖不一致的注意点） | https://github.com/fastscape-lem/fastscape/blob/master/LICENSE |
+| O-30-12 | `fastscapelib-fortran` `LICENSE` | 2026-12-17 | FastScape 核心依赖（`fastscape/processes/flow.py`、`hillslope.py` 中 `import fastscapelib_fortran`）；**GNU GPL v3**；README 标 maintenance-only（迁移至新仓库） | https://github.com/fastscape-lem/fastscapelib-fortran |
+| O-30-13 | `fastscapelib` `LICENSE` | 2026-12-17 | 新一代 fastscapelib（C++/Python）核心库；**GNU GPL v3** | https://github.com/fastscape-lem/fastscapelib |
+| O-30-14 | `xarray-simlab` `LICENSE` | 2026-12-17 | FastScape 运行时依赖（`xarray-simlab>=0.5.0`）；**BSD-3-Clause** | https://github.com/xarray-contrib/xarray-simlab |
+| O-30-15 | `numba` / `numpy` `LICENSE` | 2026-12-17 | FastScape 运行时依赖（`numba` 列于 pyproject；`numpy` 传递依赖）；`numba` BSD（Anaconda 二条款）、`numpy` BSD-3-Clause | https://github.com/numba/numba ；https://github.com/numpy/numpy |
 
 ## 4. 学术参考证据（R-30-xx）
 
 详见 `STAGE30_REFERENCES.md`。核验分级：
 
 - **沿用 Stage 28 Crossref 已核验**：R-30-04、R-30-05、R-30-07、R-30-09、R-30-15。
+- **Crossref 题录已核对（2026-12-17）**：R-30-16（CAESAR-Lisflood 论文：Earth Surface Processes and Landforms, 38(15), 1897–1906, 2013，DOI `10.1002/esp.3478`，六位作者全名）。
 - **无 DOI、题录交叉核对**：R-30-08、R-30-14。
-- **题录级核对（未逐页核对原文）**：R-30-01、R-30-02、R-30-03、R-30-06、R-30-10、R-30-11、R-30-12、R-30-13、R-30-17。
-- **检索线索级/待核验**：R-30-16（CAESAR-Lisflood 论文 DOI/卷期待核）。
+- **题录级核对（未逐页核对原文）**：R-30-01、R-30-02、R-30-03、R-30-06、R-30-10、R-30-11、R-30-12、R-30-13、R-30-17、R-30-18、R-30-19、R-30-20。
+- **许可事实已核对（2026-12-17）**：FastScape 顶层 BSD-3-Clause（O-30-11）；核心依赖 `fastscapelib-fortran` GPL-3.0（O-30-12）；`fastscapelib` GPL-3.0（O-30-13）；运行时依赖 `xarray-simlab` BSD-3-Clause（O-30-14）、`numba`/`numpy` BSD（O-30-15）。**许可兼容性法律判断待确认**。
+- **尚未验证**：CAESAR-Lisflood 官方仓库（2026-12-17 访问 404）与当前版本实际功能；CHILD/CAESAR 许可；Landlab 对 Stage 29 非等距网格的适配性；所有工具的安装运行与数值结果。
 
 ## 5. 文档一致性检查证据
 
 | 文件 | 说明 |
 |---|---|
 | `tests/check_stage30_docs.mjs` | 文档一致性检查脚本 |
-| `validation/stage30_docs_check.json` | 检查结果（结构检查，非物理验证） |
+| `validation/stage30_docs_check.json` | 检查结果（结构/表述检查，非物理验证） |
 
-检查范围：文件存在、关键章节/引用/GAP 编号/保护声明/真实性声明完整性。
+检查范围：文件存在、关键章节/引用/GAP 编号/保护声明/真实性声明完整性；**Manning n 单位（s·m⁻¹ᐟ³，不得标无量纲）、水量平衡速率/累计形式一致、OverlandFlow 相关研究章节、FastScape 许可分层、CAESAR-Lisflood DOI `10.1002/esp.3478`、公式与变量单位表、阶段状态与 GAP**。**自动检查不能替代人工科学审核。**
 
 ## 6. 保护证据
 
@@ -72,7 +83,9 @@
 ## 7. 未做/不能证明
 
 1. 未实现任何侵蚀/输沙/床面演化求解器，未做参数标定与物理验证。
-2. 未安装/运行任何工具（除阅读 Landlab 源码 docstring）；工具资料为官方资料核对。
+2. 未安装/运行任何工具（仅静态阅读 Landlab `StreamPowerEroder` 与 `overland_flow` 源码）；工具资料为官方资料核对。
 3. 未产出任何三维资产或样片；未运行 Blender/Three.js/Remotion 的 Stage 30 版本。
-4. 未做许可证法务合规审查。
-5. 文档一致性检查不代表科学正确性。
+4. 未做许可证法务合规审查（FastScape 依赖 GPLv3 等兼容性判断标"待确认"）。
+5. 未验证 Landlab 组件对 Stage 29 非等距网格（dx=190.332348 m，dy=276.35 m）的适配；仅提出 A1～A7 适配实验设计，未执行。
+6. 未验证 CAESAR-Lisflood 当前版本功能与论文描述的差异。
+7. 文档一致性检查不代表科学正确性，不能替代人工科学审核。

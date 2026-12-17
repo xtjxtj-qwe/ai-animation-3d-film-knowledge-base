@@ -41,12 +41,14 @@
 
 ## 2. 核心研究结论摘要
 
-### 2.1 径流形成（TASK-01）
+### 2.1 径流形成（TASK-01，审核修正后）
 
-- 坡面径流的直接来源是**降雨盈余** \(R_e=P-I-E_t\)，而非总降雨 \(P\)。
-- 区分**超渗产流（Horton）**（\(P>f_p\)，干旱/暴雨/低入渗）与**饱和产流（Dunne）**（土壤饱和，湿润/凹坡/河岸带）。
+- **水量平衡必须区分速率形式与累计量形式**：速率形式 \(P = I + ET + R_s + dS/dt\)（各项 L·T⁻¹，如 mm/h）；时间区间累计形式 \(P_{\mathrm{cum}} = I_{\mathrm{cum}} + ET_{\mathrm{cum}} + R_{s,\mathrm{cum}} + \Delta S\)（各项 L，如 mm）。**不得把速率（mm/h）与累计深度（mm）直接相加**。
+- 明确区分六个概念：**总降雨强度 \(P\)**、**入渗速率 \(I\)**、**降雨盈余 \(R_e\)**（源项，\(R_e=P-I\)，忽略 ET/洼蓄时）、**地表洼蓄 \(S_d\)**、**实际地表出流 \(R_s\)**（经路由/调蓄后实际离开控制体的水量）、**土壤储水变化 \(\Delta S_{\mathrm{soil}}\)**。
+- **Horton 超渗产流**：当降雨强度超过入渗能力时，**超出入渗能力的部分成为潜在地表径流源项**（不等于立即成为实际出流）；与**饱和产流（Dunne）**（土壤饱和，湿润/凹坡/河岸带）区分。
 - **Stage 29 的 D8 汇流累积不是水流流量**；`contributingArea_m2` 是几何汇水面积（m²），必须乘降雨盈余并经汇流/损失修正才是流量（m³/s）。
-- GRASS GIS `r.sim.water` 基于 Saint Venant 方程 + Manning 闭合 + Monte Carlo 路径采样，输出水深（m）与流量（m³/s），是"带物理过程的坡面流"可核验范例。
+- **GRASS GIS `r.sim.water` 的 `rain` 输入**按官方定义为 **rainfall excess（rainfall intensity − infiltration rate，mm/hr）**，是源项，**不得解释成已路由后的实际出流**；实际出流是求解后输出的 `depth`（m）与 `discharge`（m³/s）。该模块基于 Saint Venant 方程 + Manning 闭合 + Monte Carlo 路径采样。
+- **Manning 糙率单位（审核修正）**：SI 制下 \(n\) 的量纲为 **s·m⁻¹ᐟ³**（不是无量纲）；\(V=\frac{1}{n}R^{2/3}S_f^{1/2}\) 中 \(R\) 为水力半径（≠地形坡度/河床坡度），\(S_f\) 为能量坡降；仅适用于恒定均匀明渠流近似，不是任意地形通用求解器。
 
 ### 2.2 河流地貌（TASK-02）
 
@@ -62,27 +64,30 @@
 - **守恒口径**：Exner 左边为固体体积变化率，\(\mathbf q_b,D_v,E_v\) 必须按固体体积计；高度变化量 \(\Delta V\) 不能直接当泥沙输运量，需 Stage 29 `massLedger` 的 \((1-\lambda)\) 换算。
 - 模型对照表已明确经验/过程/几何近似三类。
 
-### 2.4 工具调研（TASK-04）
+### 2.4 工具调研（TASK-04，审核修正后）
 
 | 工具 | 类型 | 许可 | 关键结论 |
 |---|---|---|---|
-| Landlab | 地表动力学框架 | MIT | 首选基准；`StreamPowerEroder` 源码核对 \(E=KA^mS^n-sp_{crit}\)，无 sediment flux 表述 |
-| CAESAR-Lisflood | LEM | 待核 | CSDMS 条目确认定位；原 GitHub URL 404，待核实 |
+| Landlab | 地表动力学框架 | MIT | 首选基准；`StreamPowerEroder` 源码核对 \(E=KA^mS^n-sp_{crit}\)，无 sediment flux 表述；坡面流组件 `OverlandFlow`/`OverlandFlowBates`/`KinwaveImplicitOverlandFlow` 已静态源码核对（未运行） |
+| CAESAR-Lisflood | LEM | 待核（官方仓库 404） | CSDMS 条目确认定位；论文已核对：Coulthard et al. (2013) Earth Surface Processes and Landforms 38(15), 1897–1906, DOI `10.1002/esp.3478`；未安装运行 |
 | CHILD | LEM | 待核 | CSDMS 确认，TIN，1997 MIT 开发，可转 VTK |
 | Badlands | LEM | LGPL-3.0+ | 长期演化+沉积盆地，活跃，功能全面 |
-| FastScape | LEM 框架 | BSD-3（顶层） | xarray-simlab 组件化，底层 fastscapelib 许可待核 |
-| GRASS GIS | GIS/水文 | GPL | `r.sim.water` 浅水坡面流（水深/流量） |
+| FastScape | LEM 框架 | **顶层 BSD-3-Clause；核心依赖 fastscapelib-fortran 为 GPLv3** | xarray-simlab 组件化；不得由顶层 BSD 推断整个依赖栈为 BSD；集成/二次分发待法务确认 |
+| GRASS GIS | GIS/水文 + 2D 坡面流 | GPL | `r.sim.water` 浅水坡面流（水深/流量）；`rain` = rainfall excess 源项 |
 | WhiteboxTools | GIS 分析 | MIT（旧） | **已标记 legacy，迁移 Next Gen**；非 LEM |
 | Whitebox Next Gen | GIS 平台 | open-core | 700+ 工具，含 D8/D∞/FD8/Rho8/MD∞，非 LEM |
 
-**关键区分**：GIS 水文分析工具 ≠ 地貌演化模型（LEM）。
+**关键区分**：GIS 水文分析工具 ≠ 地貌演化模型（LEM）；工具类型区分覆盖 GIS 地形分析 / 水文汇流分析 / 二维地表水流计算 / 河流侵蚀计算 / 泥沙输运 / 长期地貌演化 6 类（详见 `STAGE30_TOOLS_RESEARCH.md` §9、`STAGE30_TECHNICAL_ASSESSMENT.md` §1.1）。
+
+**Landlab OverlandFlow 结论（有条件）**：对需要水深/流速/流量/时间演化的真实径流研究，OverlandFlow 类组件在物理机制上比单独 D8 汇流更接近真实水流过程；但须先完成 Stage 29 非等距网格（dx=190.332348 m，dy=276.35 m）适配验证（重采样、面积、高程、水量误差、边界、与原始 DEM 对照），且需参数标定与独立对照，未验证前不得声称可直接使用。
 
 ### 2.5 技术选型（TECHNICAL_ASSESSMENT）
 
-- 最值得学习：Landlab（首选）、FastScape（次选）、GRASS `r.sim.water`（水流参照）、Badlands（长期参考）。
-- 最值得深入研究：SPL + Exner 耦合、水量连续+浅水+Manning、MPM 输沙、浅水/虚拟管道。
-- 最小实验建议（未实现）：SPL 稳态对照、Exner 1D 守恒、MPM 单位换算、浅水水量守恒、Stage 29 契约对接、Blender/Three.js 同源展示。
-- 不能解决：真实求解器、河岸侧蚀/曲流、泥沙供应限制、非等距多过程耦合、许可法务。
+- 最值得学习：Landlab（首选）、FastScape（次选，许可分层：顶层 BSD-3 / 核心依赖 GPLv3）、GRASS `r.sim.water`（水流参照）、Badlands（长期参考）、CAESAR-Lisflood（论文已核对 DOI，仓库 404、未运行）。
+- 最值得深入研究：SPL + Exner 耦合、水量连续+浅水+Manning（注意 \(n\) 量纲 s·m⁻¹ᐟ³）、浅水近似 vs 运动波、MPM 输沙、浅水/虚拟管道。
+- 最小实验建议（未实现）：SPL 稳态对照、Exner 1D 守恒、MPM 单位换算、浅水水量守恒、Stage 29 契约对接、Landlab 非等距网格适配实验（A1～A7）、Blender/Three.js 同源展示。
+- 不能解决：真实求解器、河岸侧蚀/曲流、泥沙供应限制、非等距多过程耦合、许可法务（FastScape 依赖 GPLv3 等，待确认）。
+- **OverlandFlow vs D8 有条件结论**：见 `STAGE30_TECHNICAL_ASSESSMENT.md` §2.1.1。
 
 ### 2.6 三维动画路线（TASK-05）
 
@@ -133,8 +138,22 @@
 ## 8. 验证边界（重要）
 
 - 本阶段为研究阶段，**无核心算法代码、无侵蚀求解器、无三维资产**。
-- 文档一致性检查 `tests/check_stage30_docs.mjs` **仅验证**文件存在、章节/引用/GAP/保护结构与声明完整性，**不代表物理验证**，不证明任何水文/侵蚀/泥沙模型正确或已校准。
-- 未安装/运行任何工具（除阅读 Landlab `StreamPowerEroder` 源码 docstring）；所有工具资料为官方仓库/文档/CSDMS 条目核对。
+- 文档一致性检查 `tests/check_stage30_docs.mjs` **仅验证**文件存在、章节/引用/GAP/保护结构、关键单位与公式表述（Manning n 单位、水量平衡速率/累计形式、OverlandFlow 章节、FastScape 许可区分、CAESAR DOI、公式与变量单位表）与声明完整性，**不代表物理验证**，不证明任何水文/侵蚀/泥沙模型正确或已校准；**自动检查不能替代人工科学审核**。
+- 未安装/运行任何工具（除静态阅读 Landlab `StreamPowerEroder` 与 `overland_flow` 源码 docstring）；所有工具资料为官方仓库/文档/CSDMS 条目/Crossref 题录核对。
+- 证据等级区分：官方文档核实 / 学术论文支持（题录级，未逐页精读）/ 静态源码检查 / 实际安装运行（本阶段**无**）/ 本地数值验证（本阶段**无**）/ 尚未验证（Stage 29 非等距网格适配、CAESAR 当前版本能力、CHILD/CAESAR 许可、许可法务合规）。
+
+## 8A. 独立审核定点修正说明（TASK-01～06）
+
+| 任务 | 修正内容 | 涉及文件 |
+|---|---|---|
+| TASK-01 | 水量平衡区分速率形式 \(P=I+ET+R_s+dS/dt\) 与累计形式 \(P_{\mathrm{cum}}=I_{\mathrm{cum}}+ET_{\mathrm{cum}}+R_{s,\mathrm{cum}}+\Delta S\)；区分六概念；Horton 改为"成为潜在地表径流源项"；GRASS `rain` 按 rainfall excess 源项解释；显式声明简化假设 | `STAGE30_RUNOFF_RESEARCH.md`、本报告 |
+| TASK-02 | Manning \(n\) 量纲改为 **s·m⁻¹ᐟ³**（非无量纲）；给出公式变量/单位/适用条件；区分水力半径 \(R\) 与地形/河床坡度；声明局限；统一 `manningN`/`manning_n` 契约单位 | `STAGE30_RUNOFF_RESEARCH.md`、`STAGE30_EROSION_MODELS.md`、`STAGE30_TOOLS_RESEARCH.md`、`STAGE30_3D_VISUALIZATION_DESIGN.md`、`STAGE30_TECHNICAL_ASSESSMENT.md`、本报告、`README.md` |
+| TASK-03 | 补充 Landlab `OverlandFlow`/`OverlandFlowBates`/`KinwaveImplicitOverlandFlow` 静态源码研究、与 `StreamPowerEroder` 职责区分、组合工作流假设、Stage 29 非等距网格适配未验证声明、A1～A7 适配实验设计、OverlandFlow vs D8 有条件结论 | `STAGE30_RUNOFF_RESEARCH.md` §5、`STAGE30_TOOLS_RESEARCH.md` §2A、`STAGE30_TECHNICAL_ASSESSMENT.md` §1.1/§2.1.1、`STAGE30_REFERENCES.md` |
+| TASK-04 | FastScape 许可分层核对（顶层 BSD-3-Clause；核心依赖 fastscapelib-fortran 与 fastscapelib 为 GPL-3.0；运行时依赖 xarray-simlab BSD-3、numba BSD、numpy BSD-3）；使用建议与"待确认"标注 | `STAGE30_TOOLS_RESEARCH.md` §6、`STAGE30_TECHNICAL_ASSESSMENT.md`、`STAGE30_REFERENCES.md` O-30-11～O-30-15 |
+| TASK-05 | CAESAR-Lisflood 论文经 Crossref 核对（DOI `10.1002/esp.3478`，Earth Surface Processes and Landforms 38(15), 1897–1906, 2013，六位作者全名）；区分来源类型；仓库 404 如实记录；论文能力≠当前版本功能；未安装运行声明 | `STAGE30_TOOLS_RESEARCH.md` §3、`STAGE30_REFERENCES.md` R-30-16、`STAGE30_TECHNICAL_ASSESSMENT.md` |
+| TASK-06 | 全局公式与单位表（技术评估 §5）；工具覆盖 9 项与 6 类区分（§1.1）；证据等级区分；更新检查脚本与 JSON、证据索引、阶段报告、README | `STAGE30_TECHNICAL_ASSESSMENT.md`、`tests/check_stage30_docs.mjs`、`validation/stage30_docs_check.json`、`evidence/EVIDENCE_INDEX.md`、本报告、`README.md` |
+
+> 本次修正仍属 **R0_RESEARCH**，不提高真实性等级；不关闭任何 GAP；不修改 Stage 29 数据契约。
 
 ## 9. 下一步（仅建议，不自动启动）
 

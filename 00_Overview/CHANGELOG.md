@@ -17,6 +17,18 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-05-REVIEW-01 · Stage 30 独立审核定点修正 TASK-01～06）
+
+- 变更类型：修改（科学公式/单位/工具覆盖/引用/自动检查修正）；阶段状态保持 **研究完成，等待独立审核（未正式归档）**。
+- 涉及条目：Stage 30 / ERO-02；分支 `learning/terrain-foundation-05`；审核 HEAD `7080a0c58640adbb46047bbd988b41c055613dee`；基线 `d93430a4e1ce7442d3448a551a1121145c8e88aa`。
+- 知识来源：Crossref（CAESAR-Lisflood 论文 DOI `10.1002/esp.3478`）、Landlab `overland_flow` 源码（静态阅读，master，2026-12-17）、FastScape / fastscapelib-fortran / fastscapelib / xarray-simlab / numba / numpy 官方 LICENSE 文件（2026-12-17）、GRASS `r.sim.water` 官方手册；详见 `STAGE30_REFERENCES.md`（R-30-01～20、O-30-01～15）与 `evidence/EVIDENCE_INDEX.md`。
+- 变更内容：TASK-01 水量平衡区分速率形式 \(P=I+ET+R_s+dS/dt\) 与累计形式 \(P_{\mathrm{cum}}=I_{\mathrm{cum}}+ET_{\mathrm{cum}}+R_{s,\mathrm{cum}}+\Delta S\)，区分六概念、Horton 改为"潜在地表径流源项"、GRASS `rain` 按 rainfall excess 源项解释、显式声明简化假设；TASK-02 Manning \(n\) 量纲改为 s·m⁻¹ᐟ³、补变量/单位/适用条件与局限、区分水力半径与地形/河床坡度、统一 `manningN`/`manning_n` 契约单位；TASK-03 补充 Landlab `OverlandFlow`/`OverlandFlowBates`/`KinwaveImplicitOverlandFlow` 静态源码研究、与 `StreamPowerEroder` 职责区分、组合假设、Stage 29 非等距网格适配未验证与 A1～A7 实验设计、OverlandFlow vs D8 有条件结论；TASK-04 FastScape 许可分层（顶层 BSD-3-Clause、核心依赖 GPL-3.0、运行时依赖 BSD）与使用建议（法务待确认）；TASK-05 CAESAR-Lisflood 论文完整题录与 DOI、来源类型区分、仓库 404 如实记录、未安装运行声明；TASK-06 公式与变量单位表、工具覆盖 9 项与 6 类区分、证据等级区分、更新 `tests/check_stage30_docs.mjs`（16 项，含 Manning n 单位/水量平衡/OverlandFlow/FastScape 许可/CAESAR DOI/公式单位表/阶段状态与 GAP）与 `validation/stage30_docs_check.json`、`evidence/EVIDENCE_INDEX.md`、`STAGE30_REPORT.md`、`README.md`；同步 `STAGE30_GAP.md`/`00_Overview/GAPS.md` 的 GAP-211/GAP-214 进展说明（均保持 OPEN，未关闭任何 GAP）。
+- 验证方式：文档一致性检查 `tests/check_stage30_docs.mjs` → 16/16 PASS（结构/引用/GAP/保护 + 关键单位与公式表述；**不代表物理验证，不能替代人工科学审核**）；未安装/运行任何工具（仅静态源码阅读与官方资料/Crossref 核对）。
+- 真实性等级：**R0_RESEARCH**（不提高等级；未实现真实水力侵蚀/河流地貌演化/泥沙输运，未通过物理验证）。
+- 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28/29；未修改 Stage 29 数据契约/算法/DEM/资产；未启动 Stage 31；未归档 Stage 30。
+- 适用技术版本：研究阶段，无运行时算法依赖。
+- 实际项目验证：否（研究阶段）。
+
 ## 2026-12-17（TERRAIN-FOUNDATION-05 · Stage 30 / ERO-02 研究完成，等待独立审核）
 
 - 变更类型：新增（研究/知识整理/技术路线评估）；阶段状态：**研究完成，等待独立审核（未正式归档）**。

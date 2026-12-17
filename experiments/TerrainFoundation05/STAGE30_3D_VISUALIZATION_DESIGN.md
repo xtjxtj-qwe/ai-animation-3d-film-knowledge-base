@@ -80,7 +80,7 @@ schema: "terrain-erosion-grid-v1"          // 继承
 + stage30 扩展（仅建议，未实现）:
   rainfallExcess_m_s   // 降雨盈余
   infiltration_m_s     // 入渗
-  manningN             // 糙率
+  manningN             // Manning 糙率，SI 单位 s·m^(-1/3)（不是无量纲）
   waterDepth_m         // 水深
   discharge_m3_s       // 流量
   erosionRate_m_s      // 侵蚀速率
