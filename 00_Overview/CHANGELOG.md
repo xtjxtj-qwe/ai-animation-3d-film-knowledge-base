@@ -17,6 +17,18 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-05 · Stage 30 / ERO-02 研究完成，等待独立审核）
+
+- 变更类型：新增（研究/知识整理/技术路线评估）；阶段状态：**研究完成，等待独立审核（未正式归档）**。
+- 涉及条目：Stage 30 / ERO-02 水力侵蚀与河流地貌；分支 `learning/terrain-foundation-05`；基线 `d93430a4e1ce7442d3448a551a1121145c8e88aa`；实验目录 `experiments/TerrainFoundation05/`。
+- 知识来源：官方仓库/文档（GRASS GIS `r.sim.water`、Landlab 及 `StreamPowerEroder` 源码、CSDMS CAESAR-Lisflood/CHILD、Badlands、FastScape、WhiteboxTools、Whitebox Next Gen、ScienceDirect RUSLE 概览）与学术文献（R-30-01～17，沿用 Stage 28 已核验条目 + 题录级核对），访问日期 2026-12-17；详见 `experiments/TerrainFoundation05/STAGE30_REFERENCES.md` 与 `evidence/EVIDENCE_INDEX.md`。
+- 变更内容：完成 `STAGE30_RUNOFF_RESEARCH.md`、`STAGE30_RIVER_GEOMORPHOLOGY.md`、`STAGE30_EROSION_MODELS.md`、`STAGE30_TOOLS_RESEARCH.md`、`STAGE30_3D_VISUALIZATION_DESIGN.md`、`STAGE30_TECHNICAL_ASSESSMENT.md`、`STAGE30_REFERENCES.md`、`STAGE30_REPORT.md`、`README.md`、`STAGE30_GAP.md`、`evidence/EVIDENCE_INDEX.md`；同步 `00_Overview/GAPS.md`（新增 GAP-208～214 全部 OPEN）、`00_Overview/INDEX.md` §50、`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`（V3.1 注记，TERR 计数口径不变）。
+- 验证方式：文档一致性检查 `tests/check_stage30_docs.mjs` → `validation/stage30_docs_check.json`（仅结构/引用/GAP/保护检查，**不代表物理验证**）；未安装/运行任何工具（除阅读 Landlab 源码 docstring）。
+- 真实性等级：**R0_RESEARCH**（未实现真实水力侵蚀/河流地貌演化/泥沙输运，未通过物理验证，未达工程验证等级）。
+- 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；未启动 Stage 31；未归档 Stage 30；未开发完整侵蚀引擎；未制作正式样片。
+- 适用技术版本：研究阶段，无运行时算法依赖；工具资料仅作调研（Landlab 2.12.0、GRASS GIS、Badlands v2.3.1、FastScape v0.1.0、WhiteboxTools/Next Gen 等按官方页面记录）。
+- 实际项目验证：否（研究阶段；无算法求解器与三维资产）。
+
 ## 2026-12-17（TERRAIN-FOUNDATION-04-ARCHIVE-01 · Stage 29 ERO-01 正式归档）
 
 - 变更类型：状态升级（**已通过独立审核，正式归档**）；仅同步归档状态、阶段报告/README、总索引、路线图、GAP 记录、根 README 与本变更日志；**不修改已验收算法、DEM 数据、Blender/Three.js 资产、Three.js 场景、validation JSON 或真实性等级**。

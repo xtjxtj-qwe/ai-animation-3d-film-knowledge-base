@@ -2836,3 +2836,22 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - Blender/Three.js 同源验证：`STAGE29_EXPERIMENTS.md`、`evidence/EVIDENCE_INDEX.md`、`validation/blender_report.json`、`validation/threejs_report.json`；同一 payload、哈希一致、显示不改科学数据。
 - 真实性边界与未解决 GAP：真实性 `P1_KINEMATIC_MASS_TRANSFER`，仅为 DEM 几何/拓扑/代数账本，不是水文/侵蚀/泥沙物理模拟；GAP-201～207 与 GAP-182～200 全部 OPEN，见 `00_Overview/GAPS.md` 与 `experiments/TerrainFoundation04/STAGE29_GAP.md`。
 - Stage 28 依赖：Stage 29 以 Stage 28 最终 HEAD `2339c06f8b8953967c77b45e996d132cfea07b8c` 为基线，继承 ERO-01～07 课程设计与工具调研，Stage 27 真实 DEM 只读接入；不启动 Stage 30、不新增未经审核算法。
+
+## 50. 第三十阶段 · 水力侵蚀与河流地貌基础研究（Stage 30 / ERO-02）
+
+> 分支 `learning/terrain-foundation-05`；基线 `d93430a4e1ce7442d3448a551a1121145c8e88aa`；实验目录 `experiments/TerrainFoundation05/`。阶段状态：**研究完成，等待独立审核（未正式归档）**；性质：研究、知识整理、技术路线评估；**不开发完整侵蚀算法、不制作正式样片、不做物理验证**。真实性等级 **R0_RESEARCH**（未达 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）。
+
+### 50.1 交付与研究结论
+
+- 六份研究/评估报告：`STAGE30_RUNOFF_RESEARCH.md`（径流形成：超渗/饱和产流、降雨盈余、变量单位；明确 **Stage 29 D8 汇流不是水流流量**）、`STAGE30_RIVER_GEOMORPHOLOGY.md`（河床下切≠河岸侧蚀、中心线变化≠高程变化、几何变化≠过程模拟）、`STAGE30_EROSION_MODELS.md`（USLE/RUSLE、SPL、Shields/MPM/Wong-Parker、Exner、浅水；经验/过程/几何三类对照）、`STAGE30_TOOLS_RESEARCH.md`（8 个工具官方资料核对；区分 GIS 水文分析工具与 LEM）、`STAGE30_3D_VISUALIZATION_DESIGN.md`（科学/视觉数据分离、场组织、时间序列、Blender/Three.js/Remotion 路线）、`STAGE30_TECHNICAL_ASSESSMENT.md`（模型/工具对比矩阵与选型建议）。
+- 引用与证据：`STAGE30_REFERENCES.md`（R-30-01～17、O-30-01～09、S-30-01～02）；`evidence/EVIDENCE_INDEX.md`；所有来源标注访问日期与支撑结论。
+- 与 Stage 29 衔接：继承 `terrain-erosion-grid-v1`、独立 dx/dy、节点控制面积、D8/Priority-Flood、`massLedger`；**未修改 Stage 29 任何文件**；接口不足（降雨/入渗/糙率/河道中心线）记录为兼容性 GAP-208/GAP-210。
+- 工具核对要点：Landlab（MIT，`StreamPowerEroder` 源码 \(E=KA^mS^n-sp_{crit}\)，无 sediment flux 表述）；CAESAR-Lisflood（CSDMS 条目确认，原 GitHub URL 404 待核）；CHILD（CSDMS，TIN）；Badlands（LGPL-3.0+，长期演化）；FastScape（BSD-3 顶层，底层许可待核）；GRASS GIS `r.sim.water`（Saint Venant 坡面流，输出水深/流量）；WhiteboxTools（已标记 legacy 迁移 Next Gen）；Whitebox Next Gen（open-core，700+ 工具，非 LEM）。
+- 文档一致性检查：`tests/check_stage30_docs.mjs` → `validation/stage30_docs_check.json`（仅结构检查，不代表物理验证）。
+
+### 50.2 GAP、保护与边界
+
+- 新增 **GAP-208～214 全部 OPEN**（产流/契约字段、侵蚀/输沙求解器与参数、河岸侧蚀/曲流、工具运行与许可、三维动画契约、泥沙供应/参数场、非等距多过程耦合）；**GAP-182～207 及历史 GAP 全部保持 OPEN**。
+- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；未启动 Stage 31、未归档 Stage 30。
+- 边界：严禁声称已实现真实水力侵蚀/河流地貌演化/泥沙输运/通过物理验证；高度变化≠泥沙输运量（需 Stage 29 `massLedger` 的 \((1-\lambda)\) 换算）；不能通过修改高度贴图声称完成真实水力侵蚀。
+- 证据入口：`experiments/TerrainFoundation05/README.md`、`STAGE30_REPORT.md`、`STAGE30_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`validation/stage30_docs_check.json`。
