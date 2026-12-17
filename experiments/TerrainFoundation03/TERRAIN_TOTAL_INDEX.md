@@ -18,7 +18,8 @@
 - 入口与规范：`experiments/TerrainFoundation03/README.md`、`CONVENTIONS.md`
 - 全面研究：`STAGE28_RESEARCH.md`（六大模块 A～F；质量守恒/高度场/尺度/真实性边界）
 - 工具调研：`STAGE28_TOOLS.md`（Blender、Houdini HeightField、Gaea、World Machine、Landlab、Fastscape、Badlands、Three.js + BlenderGIS/WhiteboxTools/RichDEM/AeoLiS/iSOSIA/GOSPL）
-- 算法研究：`STAGE28_ALGORITHMS.md`（Hydraulic、Thermal、Stream Power、Sediment Transport、Aeolian、Slope Failure、Glacial + Flow Routing/Coastal）
+- 算法研究：`STAGE28_ALGORITHMS.md`（Hydraulic、Thermal Relaxation（图形学休止角松弛，非地貌学热侵蚀）、Stream Power、Sediment Transport、Aeolian、Slope Failure、Glacial + Flow Routing/Coastal；公式/变量/单位/真实性与 `R-xx` 引用）
+- 学术参考资料：`STAGE28_REFERENCES.md`（R-01～R-18：论文/作者/年份/DOI 或链接/支持公式/适用范围，关联算法章节）
 - 课程体系：`STAGE28_CURRICULUM.md`（五层能力；ERO-01～07 七门课程 × 10 项要素；Stage 28-R1/R2/R3）
 - 技术 GAP：`GAPS/STAGE28_GAP.md`（GAP-191～200 全部 OPEN）
 - 后续路线：`STAGE28_ROADMAP.md`（建议 Stage 29～35、门槛、风险与禁止事项）
@@ -30,7 +31,7 @@
 ### 3.1 已归档（Stage 26/27）
 
 - **Stage 26（TERR-01～03）**：坐标/高程/数据清洗/坡度坡向/等高线/垂直夸张；9 种参数化地貌与形态规则；规则网格/TIN/LOD/2×2 分块；详见 `experiments/TerrainFoundation01/README.md`、`reports/STAGE26_REPORT.md`、原 `TERRAIN_TOTAL_INDEX.md`。
-- **Stage 27（TERR-04～06）**：峡谷/悬崖/陡坡；河流/湖泊/海岸；岩石/土壤/地表材质；TASK-A 真实 DEM（Copernicus GLO-90 / Open-Meteo，17×17 Mount Rainier）与 DEM-XY-01 非等距修正（dx=190.332348 m、dy=276.35 m、范围 3045.3176×4421.6 m、289v/512t、`cell_size_m=null`）；TASK-B 网格进阶；TASK-C 跨模块组合；详见 `experiments/TerrainFoundation02/README.md`、`reports/STAGE27_REPORT.md`、原 `TERRAIN_TOTAL_INDEX.md`。
+- **Stage 27（TERR-04～06）**：峡谷/悬崖/陡坡；河流/湖泊/海岸；岩石/土壤/地表材质；TASK-A 真实 DEM（Copernicus GLO-90 / Open-Meteo，17×17 Mount Rainier）与 DEM-XY-01 非等距修正（dx=190.332348 m、dy=276.35 m、单格面积 \(52{,}598.3443698\ \text{m}^2\)、范围 \(3045.317568\times4421.6\ \text{m}\)、256 单元总面积 \(13{,}465{,}176.1586688\ \text{m}^2\)、289v/512t、`cell_size_m=null`）；TASK-B 网格进阶；TASK-C 跨模块组合；详见 `experiments/TerrainFoundation02/README.md`、`reports/STAGE27_REPORT.md`、原 `TERRAIN_TOTAL_INDEX.md`。
 
 ### 3.2 研究/课程设计（Stage 28，待独立审核）
 
@@ -38,7 +39,7 @@
 |---|---|---|---|
 | ERO-01 | L1 | 地貌侵蚀基本原理与高度场守恒 | Stage 29 |
 | ERO-02 | L2+L3 | 水力侵蚀、河流地貌与泥沙输运 | Stage 30 |
-| ERO-03 | L2+L4 | 重力侵蚀、热侵蚀、滑坡与泥石流 | Stage 31 |
+| ERO-03 | L2+L4 | 坡面重力再分配与休止角松弛（含滑坡与泥石流稳定性入门） | Stage 31 |
 | ERO-04 | L2+L3 | 风力侵蚀、沙丘形成与迁移 | Stage 32 |
 | ERO-05 | L2+L4 | 冰川运动与冰川侵蚀 | Stage 33 |
 | ERO-06 | L2+L4 | 海岸侵蚀、岸线变化与沉积 | Stage 34 |

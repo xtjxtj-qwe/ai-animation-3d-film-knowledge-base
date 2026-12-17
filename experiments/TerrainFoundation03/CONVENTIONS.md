@@ -14,7 +14,7 @@
 - 未来实验另加过程标签，不能与几何等级混淆：
   - **P0_ARTISTIC_APPROX**：颜色/法线/噪声/贴图/纯镜头表达，不是过程模拟；
   - **P1_KINEMATIC_MASS_TRANSFER**：明确规则/质量会计但非标定物理过程（例如教学休止角/预计算滑移）；
-  - **P2_EMPIRICAL_PROCESS**：经验/半经验过程模型（SPL、Exner/输沙、热侵蚀、风沙经验式、一线岸线等），注明标定/尺度/边界；
+  - **P2_EMPIRICAL_PROCESS**：经验/半经验过程模型（SPL、Exner/输沙、坡面休止角松弛/重力再分配（图形学 Thermal Relaxation，非地貌学热侵蚀）、风沙经验式、一线岸线等），注明标定/尺度/边界；
   - **P3_PROCESS_BASED_RESEARCH**：耦合物理近似/研究级模型，需基准对比与专家审核；本项目当前未达到。
 - **禁止事项**：只改颜色/贴图不算侵蚀；粒子贴图不算泥沙输运；凹坑/裂纹贴图不算滑坡；漂亮河道不算水文；垂直夸张/镜头透视不得掩盖水平尺度错误；不得标记 `PHYSICS_VALIDATED`/`ENGINEERING_VALIDATED`。
 
@@ -27,7 +27,7 @@
 
 ## 4. 文档与命名约定
 
-- 核心交付固定为：`STAGE28_RESEARCH.md`、`STAGE28_TOOLS.md`、`STAGE28_ALGORITHMS.md`、`STAGE28_CURRICULUM.md`、`STAGE28_ROADMAP.md`、`GAPS/STAGE28_GAP.md`。
+- 核心交付固定为：`STAGE28_RESEARCH.md`、`STAGE28_TOOLS.md`、`STAGE28_ALGORITHMS.md`、`STAGE28_REFERENCES.md`、`STAGE28_CURRICULUM.md`、`STAGE28_ROADMAP.md`、`GAPS/STAGE28_GAP.md`。
 - 标题/字段应可机器检查：六模块名、工具名、七种算法名、课程单元 ERO-01～07 的 10 项要素、GAP-191～200。
 - 工具调研必须包含官方/GitHub 链接、许可证、维护/版本、算法路线、真实 DEM、动态、导出、Blender/Three.js/Remotion 集成、学习库价值与建议；许可证未核实者明确标注。
 - 课程单元必须包含：学习目标、基础理论、核心算法、成熟工具及参考项目、实践内容、Blender 实现方向、Three.js 实现方向、真实性要求、自动化测试方向、常见错误与 GAP。

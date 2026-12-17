@@ -3,7 +3,7 @@
 > 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base`  
 > 分支：`learning/terrain-foundation-03`  
 > 基线：`4de651edad276a6929c2a1520d9ae227efaaef53`（Stage 27 正式归档 HEAD）  
-> 阶段状态：**研究/课程设计完成（第一阶段），未编写核心代码，未正式归档，等待独立审核**  
+> 阶段状态：**研究/课程设计完成（第一阶段），未编写核心代码，未正式归档，等待独立审核**（2026-12-17 已完成独立审核 TASK-01～05 定点修正：公式/术语/学术参考/非等距面积/引用检查；仍待独立复审）  
 > 真实性等级：**R0_RESEARCH**（仅文献/工具/算法/课程设计文档与文档一致性检查；无新增模拟引擎、Blender/Three.js 技术资产或物理验证）  
 > 研究日期：2026-12-17  
 > 工作目录说明：任务书表格曾写 `experiments/TerrainFoundation01/`；该目录是 Stage 26 已归档成果，按“不覆盖 Stage 26/27”保护约束，本阶段新建 `experiments/TerrainFoundation03/`，不修改 Stage 26/27 目录。
@@ -22,8 +22,9 @@ Stage 28 是 **TERRAIN-FOUNDATION-03 的第一阶段：地貌侵蚀与沉积资�
 |---|---|---|
 | `STAGE28_RESEARCH.md` | 六大知识模块全面资料研究、数据/真实性边界、与 Stage 26/27/通用模块关联 | 完成（研究） |
 | `STAGE28_TOOLS.md` | Blender、Houdini HeightField、Gaea、World Machine、Landlab、Fastscape、Badlands、Three.js 及补充项目对比；官方/GitHub/许可证/维护/集成判断 | 完成（调研） |
-| `STAGE28_ALGORITHMS.md` | Hydraulic/ Thermal/ Stream Power/ Sediment Transport/ Aeolian/ Slope Failure/ Glacial 算法及 Flow Routing/Coastal 补充；物理/经验/艺术分类 | 完成（调研） |
-| `STAGE28_CURRICULUM.md` | 五层能力 + ERO-01～07 七门课程单元（每门 10 项要素）、先修关系、Stage 28 子阶段与后续映射 | 完成（设计） |
+| `STAGE28_ALGORITHMS.md` | Hydraulic/ Thermal（明确为图形学休止角松弛）/ Stream Power/ Sediment Transport/ Aeolian/ Slope Failure/ Glacial 算法及 Flow Routing/Coastal 补充；公式/变量/单位/源汇、物理/经验/艺术分类、`R-xx` 引用 | 完成（修正版） |
+| `STAGE28_REFERENCES.md` | 18 条学术参考资料（R-01～R-18）：题目/作者/年份/DOI 或核验链接/支持公式/适用范围，并关联算法章节 | 完成（TASK-03 新增） |
+| `STAGE28_CURRICULUM.md` | 五层能力 + ERO-01～07 七门课程单元（每门 10 项要素）、先修关系、Stage 28 子阶段与后续映射；ERO-03 明确为坡面重力再分配与休止角松弛 | 完成（设计） |
 | `STAGE28_GAP.md`（镜像 `GAPS/STAGE28_GAP.md`） | 新增 GAP-191～200（全部 OPEN）、与 GAP-182～190 关系、真实性/边界 | 完成（GAP 记录） |
 | `STAGE28_ROADMAP.md` | Stage 29～35 后续学习与实践路线、验收门槛、工具采用、风险与禁止事项 | 完成（规划） |
 | `TERRAIN_TOTAL_INDEX.md` | 地形知识体系总索引（Stage 26/27 归档 + Stage 28 研究 + 后续路线 + 跨模块关联） | 完成 |
@@ -56,17 +57,17 @@ Stage 28 是 **TERRAIN-FOUNDATION-03 的第一阶段：地貌侵蚀与沉积资�
 ## 6. 与 Stage 26 / Stage 27 / 机械 / 桥梁通用模块的关联
 
 - **Stage 26（TerrainFoundation01，已归档）**：提供坐标/单位/网格/地形分类基础与 `GEN-TER-02` 接口；本阶段只读引用，不改其源码/资产/测试。
-- **Stage 27（TerrainFoundation02，已归档）**：提供 TERR-04～06 静态地形、水体、材质、真实 DEM 与 DEM-XY-01 非等距网格（dx=190.332348 m、dy=276.35 m）；本阶段以其为初始条件/验证边界研究，但未修改其目录；GAP-183/189 等保持 OPEN。
+- **Stage 27（TerrainFoundation02，已归档）**：提供 TERR-04～06 静态地形、水体、材质、真实 DEM 与 DEM-XY-01 非等距网格（dx=190.332348 m、dy=276.35 m、单格面积 \(190.332348\times276.35=52{,}598.3443698\ \text{m}^2\)、全网格 256 单元平面面积 \(13{,}465{,}176.1586688\ \text{m}^2\)）；本阶段以其为初始条件/验证边界研究，但未修改其目录；GAP-183/189 等保持 OPEN。
 - **机械/桥梁通用能力**：借鉴其参数溯源、确定性、几何验证、证据报告、负向测试方法；未来通过 `GEN-TER/GEN-ROAD/GEN-WAT/GEN-CMP` 只读接口衔接，**本阶段不展开道路/桥梁/隧道/植被工程耦合**，也不把机械运动学/工程验证等级借用到地貌模拟。
 - **地形知识体系索引**：当前总入口 `TERRAIN_TOTAL_INDEX.md`（Stage 26/27 原索引保留在各自目录，不修改）。
 
 ## 7. 验证与使用
 
-本阶段自动化检查只验证研究与课程设计文档的完整性、模块/工具/算法/课程字段、GAP 状态、索引关联、范围边界与保护约束，不等同于技术模拟测试：
+本阶段自动化检查只验证研究与课程设计文档的完整性、模块/工具/算法/课程字段、GAP 状态、索引关联、范围边界、保护约束与**学术引用结构**（不验证科学正确性），不等同于技术模拟测试：
 
 ```bash
 cd experiments/TerrainFoundation03
 node tests/check_stage28_docs.mjs
 ```
 
-结果写入 `validation/stage28_docs_check.json`（本次执行结果：**16/16 PASS，failed=0**；仅文档/字段/GAP/范围/保护一致性检查）。待独立审核通过后，再按新任务书决定是否启动 Stage 29（ERO-01）；当前不写核心代码、不启动后续阶段。
+结果写入 `validation/stage28_docs_check.json`（本次执行结果：**18/18 PASS，failed=0**；仅文档/字段/引用结构/GAP/范围/保护一致性检查，不代表物理验证）。`checked_head` 记录运行检查时的实际 HEAD；检查在内容冻结提交上执行，结果随后单独提交作为证据，因此最终分支 HEAD 是证据提交，不在 JSON 中自引用。待独立审核通过后，再按新任务书决定是否启动 Stage 29（ERO-01）；当前不写核心代码、不启动后续阶段。

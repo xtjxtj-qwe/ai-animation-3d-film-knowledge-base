@@ -2789,8 +2789,9 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 - 六大知识模块：A 地貌侵蚀基本原理（风化 vs 侵蚀、物理/化学风化、侵蚀—搬运—沉积、坡度/岩性/土壤、高度场表达、物质守恒）；B 水力侵蚀与河流地貌（降雨径流、汇流、沟谷、下切/侧蚀、河道弯曲、泥沙搬运、冲积扇/河漫滩/三角洲、Hydraulic Erosion 局限）；C 重力侵蚀与坡面运动（崩塌/滑坡/滑塌/倾倒/泥石流、堆积体、坡脚侵蚀与失稳；禁止贴图冒充）；D 风力侵蚀与沉积（风蚀、颗粒起动/搬运、风沙沉积、沙丘形成/迁移、长期演化）；E 冰川与海岸侵蚀（冰流/刨蚀/磨蚀/冰碛；海浪侵蚀、岸线变化、海岸沉积）；F 侵蚀沉积三维表现（高度场动态更新、网格变形、泥沙颗粒、水流路径/流速、侵蚀沟、堆积体、剖面、相机）。
 - 交付入口：`experiments/TerrainFoundation03/README.md`、`CONVENTIONS.md`、`TERRAIN_TOTAL_INDEX.md`。
-- 核心研究：`STAGE28_RESEARCH.md`（全面资料研究）、`STAGE28_TOOLS.md`（成熟工具及 GitHub 项目对比）、`STAGE28_ALGORITHMS.md`（算法研究）、`STAGE28_CURRICULUM.md`（五层 7 门课程 ERO-01～07 × 10 项要素与子阶段）、`GAPS/STAGE28_GAP.md`（GAP-191～200）、`STAGE28_ROADMAP.md`（建议 Stage 29～35 后续路线）。
-- 证据：`evidence/EVIDENCE_INDEX.md`、`tests/check_stage28_docs.mjs`、`validation/stage28_docs_check.json`（文档/字段/GAP/保护一致性检查，不冒充技术测试）。
+- 核心研究：`STAGE28_RESEARCH.md`（全面资料研究；非等距单格面积修正为 \(190.332348\times276.35=52{,}598.3443698\ \text{m}^2\)）、`STAGE28_TOOLS.md`（成熟工具及 GitHub 项目对比）、`STAGE28_ALGORITHMS.md`（算法研究；公式/变量/单位/源汇与真实性分类修正）、`STAGE28_REFERENCES.md`（R-01～R-18 学术参考资料与 DOI/链接/适用范围）、`STAGE28_CURRICULUM.md`（五层 7 门课程 ERO-01～07 × 10 项要素与子阶段；ERO-03 更名“坡面重力再分配与休止角松弛”）、`GAPS/STAGE28_GAP.md`（GAP-191～200）、`STAGE28_ROADMAP.md`（建议 Stage 29～35 后续路线）。
+- 证据：`evidence/EVIDENCE_INDEX.md`、`tests/check_stage28_docs.mjs`、`validation/stage28_docs_check.json`（文档/引用结构/GAP/保护一致性检查 18/18 PASS，不冒充技术测试）。
+- 独立审核定点修正（TASK-01～05，2026-12-17）：修正水力连续/泥沙质量/Exner 公式与全部变量单位源汇；补全粒子容量公式与 MPM 无量纲—有量纲转换；明确区分图形学 Thermal Relaxation、地貌学热侵蚀（冻土过程）与坡面重力再分配；新增 `STAGE28_REFERENCES.md` 18 条并关联算法章节；核对 Stage 27 非等距网格面积（52,598.3443698 m²）与体积/质量口径；新增引用完整性检查，仍待独立复审，不关闭任何 GAP、不启动 Stage 29。
 
 ### 48.2 工具调研与算法结论
 

@@ -12,7 +12,7 @@ Stage 28 先完成研究与课程设计；后续建议按 **Stage 29～35** 逐�
 |---|---|---|---|---|---|
 | Stage 29 | ERO-01 | 地貌侵蚀基本原理与高度场守恒：非等距网格、流路由、填洼、质量账本 | Landlab、Whitebox/Next Gen、RichDEM；Stage 27 DEM | 知识文档、数据契约、解析小算例、纯几何/账本验证 | 非等距 dx/dy/面积/流向/填洼测试；质量守恒；Stage26/27 哈希不变 |
 | Stage 30 | ERO-02 | 水力侵蚀、河流地貌与泥沙输运 | Landlab、Fastscape（GPL 组件注意）；Exner/SPL；Blender/Three.js | 对照实验：SPL/Exner/虚拟管道小网格 + 剖面/流线表达 | 解析/参考库对比、质量账本、尺度标注；不得把粒子当物理 |
-| Stage 31 | ERO-03 | 热侵蚀、坡面失稳、滑坡与泥石流简化 | Thermal/无限斜坡/深度积分参考；Blender/Three.js | 休止角/FS/滑移—堆积小实验 + 负向测试 | 体积守恒、解析 FS、禁止凹坑冒充；参数台账 |
+| Stage 31 | ERO-03 | 坡面重力再分配与休止角松弛（含滑坡与泥石流稳定性入门） | Thermal Relaxation（图形学休止角松弛，非地貌学热侵蚀）/无限斜坡/深度积分参考；Blender/Three.js | 休止角/FS/滑移—堆积小实验 + 负向测试 | 面积加权体积守恒、解析 FS、禁止凹坑冒充；参数台账 |
 | Stage 32 | ERO-04 | 风力侵蚀、沙丘形成与迁移 | AeoLiS 参考、Bagnold/饱和通量/Exner | 1D/2D 沙丘迁移/风向实验 + 粒子/剖面表达 | 质量账本、阈值/方向/敏感性；沙源受限 |
 | Stage 33 | ERO-05 | 冰川运动与冰川侵蚀 | 文献/iSOSIA 参考、SIA 概念、简化功率律 | 简化冰流/冰蚀/冰碛教学基准 + 冰面序列 | 冰体积/侵蚀账本、解析/文献对比；不称高阶模型 |
 | Stage 34 | ERO-06 | 海岸侵蚀、岸线变化与沉积 | CERC/一线模型、Badlands/Landlab 参考 | 1D 岸线模型/沙滩剖面实验 + Three.js 海岸表达 | 泥沙收支、参数敏感性、非工程声明 |
@@ -37,7 +37,7 @@ Stage 28 先完成研究与课程设计；后续建议按 **Stage 29～35** 逐�
 
 ### 再做（Stage 31～32）
 
-- **ERO-03**：重力侵蚀最容易出现“凹坑冒充滑坡”的错误，必须用热侵蚀休止角/质量守恒和无限斜坡解析式先建立严格负向测试，再谈泥石流。
+- **ERO-03**：坡面重力再分配最容易出现“凹坑冒充滑坡”和术语错误（把图形学 Thermal Relaxation 写成冻土热侵蚀）；必须用面积加权休止角松弛/质量守恒和无限斜坡解析式先建立严格负向测试，再谈泥石流；地貌学热侵蚀/热融过程不在本阶段范围。
 - **ERO-04**：AeoLiS 等风沙过程模型可参考；需要风向/沙源/饱和长度边界，且与 Stage 27 沙地材质区分。
 
 ### 后做（Stage 33～34）
@@ -82,8 +82,8 @@ Stage 28 先完成研究与课程设计；后续建议按 **Stage 29～35** 逐�
 
 ## 8. 关联
 
-- `STAGE28_RESEARCH.md`、`STAGE28_TOOLS.md`、`STAGE28_ALGORITHMS.md`、`STAGE28_CURRICULUM.md`
-- `GAP/STAGE28_GAP.md`
+- `STAGE28_RESEARCH.md`、`STAGE28_TOOLS.md`、`STAGE28_ALGORITHMS.md`、`STAGE28_REFERENCES.md`、`STAGE28_CURRICULUM.md`
+- `GAPS/STAGE28_GAP.md`
 - `TERRAIN_TOTAL_INDEX.md`、`evidence/EVIDENCE_INDEX.md`
 - 根路线图：`../../00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`
 - 根索引：`../../00_Overview/INDEX.md`

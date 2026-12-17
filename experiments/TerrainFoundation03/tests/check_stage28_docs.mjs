@@ -22,6 +22,7 @@ const T = {
   research: read(R('STAGE28_RESEARCH.md')),
   tools: read(R('STAGE28_TOOLS.md')),
   algo: read(R('STAGE28_ALGORITHMS.md')),
+  refs: read(R('STAGE28_REFERENCES.md')),
   curr: read(R('STAGE28_CURRICULUM.md')),
   gap: read(R('GAPS/STAGE28_GAP.md')),
   gapRootDoc: read(R('STAGE28_GAP.md')),
@@ -37,7 +38,7 @@ const T = {
 };
 
 // C-01 必需交付文件齐全
-const required = ['README.md', 'CONVENTIONS.md', 'TERRAIN_TOTAL_INDEX.md', 'STAGE28_RESEARCH.md', 'STAGE28_TOOLS.md', 'STAGE28_ALGORITHMS.md', 'STAGE28_CURRICULUM.md', 'STAGE28_GAP.md', 'STAGE28_ROADMAP.md', 'GAPS/STAGE28_GAP.md', 'evidence/EVIDENCE_INDEX.md', 'tests/check_stage28_docs.mjs'];
+const required = ['README.md', 'CONVENTIONS.md', 'TERRAIN_TOTAL_INDEX.md', 'STAGE28_RESEARCH.md', 'STAGE28_TOOLS.md', 'STAGE28_ALGORITHMS.md', 'STAGE28_REFERENCES.md', 'STAGE28_CURRICULUM.md', 'STAGE28_GAP.md', 'STAGE28_ROADMAP.md', 'GAPS/STAGE28_GAP.md', 'evidence/EVIDENCE_INDEX.md', 'tests/check_stage28_docs.mjs'];
 const missing = required.filter(f => !exists(R(f)));
 add('C-01', 'Stage 28 必需研究/课程/索引/GAP/检查文件齐全', missing.length === 0, `required=${required.length} missing=${missing.join(',') || 'none'}`);
 
@@ -147,19 +148,49 @@ add('C-15', '证据索引记录文档、外部链接核验日期、检查脚本/
 const dirNote = T.readme.includes('TerrainFoundation01') && T.readme.includes('不修改 Stage 26/27') && T.total.includes('Stage 26/27 原有目录') && T.readme.includes('不修改 Stage 26/27');
 add('C-16', '记录工作目录使用 TerrainFoundation03 的原因（任务书表格 TerrainFoundation01 为 Stage 26 归档目录，避免覆盖保护），Stage 26/27 只读', dirNote, `dirNote=${dirNote}`);
 
+// C-17 学术参考资料完整性与算法章节引用结构（TASK-03/TASK-05；不验证科学正确性）
+const refTopics = ['Hydraulic Erosion', 'Stream Power Law', 'Meyer-Peter–Müller', 'Exner Equation', 'Bagnold Aeolian Transport', 'Infinite Slope Stability', "Glen's Flow Law / Shallow Ice Approximation", 'Coastal One-Line Model / CERC'];
+const missRefTopics = refTopics.filter(t => !T.refs.includes(t));
+const refBlocks = T.refs.split(/(?=^#### R-\d+ · )/m).filter(s => /^#### R-\d+ · /.test(s));
+const refFields = ['名称', '作者', '年份', 'DOI / 链接', '支持的公式/方法', '适用范围与限制', '对应算法章节'];
+const refProblems = [];
+for (const b of refBlocks) {
+  const id = (b.match(/^#### (R-\d+)/) || [])[1] || 'unknown';
+  const miss = refFields.filter(f => !b.includes(f));
+  if (miss.length) refProblems.push(`${id}:missing:${miss.join('|')}`);
+  if (!b.includes('https://') && !b.includes('无 DOI')) refProblems.push(`${id}:no-doi-or-url`);
+  if (!b.includes('STAGE28_ALGORITHMS.md')) refProblems.push(`${id}:no-algo-section-link`);
+}
+const refLinkOk = T.algo.includes('STAGE28_REFERENCES.md') && T.refs.includes('STAGE28_ALGORITHMS.md') && T.curr.includes('STAGE28_REFERENCES.md') && T.research.includes('STAGE28_REFERENCES.md');
+const refOk = missRefTopics.length === 0 && refBlocks.length >= 16 && refProblems.length === 0 && refLinkOk;
+add('C-17', 'STAGE28_REFERENCES.md 覆盖必需主题/条目字段（名称、作者、年份、DOI 或链接、支持公式、适用范围、算法章节）并与算法/课程/研究文档互链（仅引用结构，不验证科学正确性）', refOk, `topicsMissing=${missRefTopics.join(',') || 'none'} entries=${refBlocks.length} problems=${refProblems.join(',') || 'none'} linkOk=${refLinkOk}`);
+
+// C-18 公式/术语/非等距面积修正结构（TASK-01/02/04；仍为文档结构检查而非物理验证）
+const allDocs = [T.readme, T.research, T.tools, T.algo, T.refs, T.curr, T.gap, T.roadmap, T.total, T.conv, T.evidence, T.rootReadme, T.index, T.changelog, T.roadmapRoot, T.gapsRoot].join('\n');
+const wrongArea = /52[,{]*589|52589/.test(allDocs);
+const areaOk = T.research.includes('52{,}598.3443698') && T.research.includes('13{,}465{,}176.1586688') && T.algo.includes('52{,}598.3443698') && T.algo.includes('190.332348\\times276.35=52{,}598.3443698');
+const formulaTerms = ['水连续', '悬移质泥沙质量', '床面 Exner', 'E_s', 'D_s', 'E_v', 'D_v', '无量纲', '有量纲', 'M_{\\mathrm{cap},p}', '\\rho_{\\text{bulk}}'];
+const missFormula = formulaTerms.filter(t => !T.algo.includes(t));
+const ellipsisInCapacity = /M_\{\\mathrm\{cap\},p\}[^\n]*\\text\{\\?\.\.\./.test(T.algo);
+const termOk = T.algo.includes('坡面重力再分配与休止角松弛') && T.algo.includes('地貌学热侵蚀') && T.algo.includes('冻土') && T.algo.includes('Thermal Erosion / Thermal Relaxation');
+const currOk = T.curr.includes('ERO-03 坡面重力再分配与休止角松弛') && T.research.includes('地貌学热侵蚀（thermal erosion）') && T.research.includes('图形学 Thermal Erosion / Thermal Relaxation');
+const noOldCourseTitle = !T.curr.includes('ERO-03 重力侵蚀、热侵蚀') && !T.total.includes('重力侵蚀、热侵蚀、滑坡与泥石流');
+const correctionOk = !wrongArea && areaOk && missFormula.length === 0 && !ellipsisInCapacity && termOk && currOk && noOldCourseTitle;
+add('C-18', '完成 TASK-01/02/04 结构修正：水连续/泥沙质量分离、粒子容量无省略号、MPM 转换、Thermal Relaxation 术语区分、ERO-03 命名、非等距面积 52,598.3443698 m² 且无 52,589', correctionOk, `wrongArea=${wrongArea} areaOk=${areaOk} missingFormula=${missFormula.join(',') || 'none'} ellipsis=${ellipsisInCapacity} termOk=${termOk} currOk=${currOk} noOldTitle=${noOldCourseTitle}`);
+
 const passed = checks.filter(c => c.pass).length, failed = checks.length - passed;
 const report = {
-  schema: 'terrain-stage28-docs-check-v1',
+  schema: 'terrain-stage28-docs-check-v2',
   stage: 28, branch: BRANCH, base_sha: BASE, checked_head: git(['rev-parse', 'HEAD']),
   status: STATUS, truthfulness: 'R0_RESEARCH', checked_at: new Date().toISOString(),
   check_type: 'DOCUMENT_AND_SCOPE_CONSISTENCY_ONLY_NOT_TECHNICAL_SIMULATION_TEST',
-  note: '本检查仅验证文档/字段/索引/GAP/范围/保护一致性，不等同于核心代码、Blender/Three.js 技术测试或物理验证。',
+  note: '本检查仅验证文档/字段/引用结构/索引/GAP/范围/保护一致性，不等同于核心代码、Blender/Three.js 技术测试或物理验证；论文/DOI/章节引用检查不验证公式科学正确性。',
   totals: { checks: checks.length, passed, failed }, ok: failed === 0, checks
 };
 fs.writeFileSync(path.join(EXP, 'validation', 'stage28_docs_check.json'), JSON.stringify(report, null, 2) + '\n');
-const log = [`[${report.checked_at}] Stage 28 docs/scope consistency: ${passed}/${checks.length} PASS (failed=${failed}) branch=${BRANCH} base=${BASE}`];
+const log = [`[${report.checked_at}] Stage 28 docs/citation/scope consistency: ${passed}/${checks.length} PASS (failed=${failed}) branch=${BRANCH} base=${BASE} checked_head=${report.checked_head}`];
 for (const c of checks) log.push(`[${c.status}] ${c.id} ${c.desc} | ${c.detail}`);
 fs.writeFileSync(path.join(EXP, 'logs', 'stage28_docs_check.log'), log.join('\n') + '\n');
-console.log(`Stage 28 docs/scope consistency: ${passed}/${checks.length} PASS (failed=${failed})`);
+console.log(`Stage 28 docs/citation/scope consistency: ${passed}/${checks.length} PASS (failed=${failed}) checked_head=${report.checked_head}`);
 for (const c of checks.filter(c => !c.pass)) console.log(`FAIL ${c.id} ${c.desc} :: ${c.detail}`);
 process.exit(report.ok ? 0 : 1);
