@@ -1,0 +1,101 @@
+{
+  "probe_id": "doubao_work_01_official_docs_review",
+  "checked_at_local": "2026-12-18",
+  "access_method": "web_fetch against official open.doubao.com / doubao.com/work docs; no login or credential used",
+  "documents": [
+    {
+      "id": "official-doc-entry",
+      "title": "豆包开放平台文档入口",
+      "url": "https://open.doubao.com/document",
+      "use": "区分「插件与技能」和「OpenAPI」两类接入能力。"
+    },
+    {
+      "id": "plugin-overview",
+      "title": "什么是插件",
+      "url": "https://open.doubao.com/document/plugin-docs-center/getting-started/what-is-plugin",
+      "use": "说明插件可承载 Skill、MCP 与可选的 CLI 扩展，并发布到豆包/豆包工作插件市场。"
+    },
+    {
+      "id": "plugin-package-structure",
+      "title": "插件包构成与 plugin.json 清单",
+      "url": "https://open.doubao.com/document/plugin-docs-center/getting-started/core-concepts/plugin-package-structure-plugin-json",
+      "use": "插件包根清单 plugin.json；skills/<名称>/SKILL.md；mcp.json；按需 com.doubao/cli.json 与 com.doubao/app/。"
+    },
+    {
+      "id": "skill-development",
+      "title": "Skill 开发规范",
+      "url": "https://open.doubao.com/document/plugin-docs-center/build/mcp-server-development/plugin-development-spec/skill-development",
+      "use": "SKILL.md 使用 YAML 元数据（name/description）描述能力与操作规范。"
+    },
+    {
+      "id": "mcp-server-development",
+      "title": "MCP Server 开发规范",
+      "url": "https://open.doubao.com/document/plugin-docs-center/build/mcp-server-development/plugin-development-spec/mcp-server-development",
+      "use": "官方插件方案中 MCP Server 面向独立部署的远程 HTTPS 服务；未见桌面端直接配置本地 stdio MCP 的官方步骤说明。"
+    },
+    {
+      "id": "cli-extension",
+      "title": "CLI 开发环境 / 插件包 CLI 扩展说明",
+      "url": "https://open.doubao.com/document/plugin-docs-center/build/prepare-dev-env-dbx-cli",
+      "use": "插件可通过 com.doubao/cli.json 声明在用户电脑安装/授权/调用的 CLI 扩展；目前仅豆包电脑版支持，且需配套 Skill。"
+    },
+    {
+      "id": "ai-coworker-plugins-skills",
+      "title": "管理 AI 同事的插件和技能（豆包工作帮助中心）",
+      "url": "https://www.doubao.com/work/docs/zh-cn/articles/516785454723-ai-coworker-plugins-skills",
+      "use": "豆包工作 V2.39.7 及以上 AI 同事可添加插件/技能；连接器含 MCP 连接器与 CLI 连接器（执行 Shell 命令调用本地程序和脚本）；技能包根目录须含带 YAML name/description 的 SKILL.md，支持 .zip/.skill。"
+    },
+    {
+      "id": "ai-coworker-credits",
+      "title": "AI 同事用量与额度说明",
+      "url": "https://www.doubao.com/work/docs/zh-cn/articles/205315927051-ai-coworker-credits",
+      "use": "仅说明 AI 额度消耗、企业管理员用量详情/用量日志查询；页面未给出 input_tokens / output_tokens / total_tokens / session_id 的导出字段或接口。"
+    },
+    {
+      "id": "cli-install-guide",
+      "title": "豆包 CLI 安装指南（面向 AI Agent）",
+      "url": "https://www.doubao.com/work/docs/zh-cn/articles/247733152152-install-cli-agent",
+      "use": "官方 npm 包名为 @bytedance/doubao-cli，默认 latest；Node.js 18+，支持 Windows x64 / macOS ARM64 / Linux x64；安装后需用户扫码登录 `doubao login --qr=png`，`doubao auth status --verify` 验证；可独立运行无需桌面端。本次未安装、未登录。"
+    },
+    {
+      "id": "cli-terminal",
+      "title": "在终端中使用豆包 CLI",
+      "url": "https://www.doubao.com/work/docs/zh-cn/articles/870164132353-cli-terminal",
+      "use": "交互与非交互模式（doubao -p）；本地工具含文件读写、Bash、Grep、Glob；读取当前目录 AGENTS.md 与本地 Skill 目录（~/Doubao/skills、~/.agents/skills 等及工作区 /.doubao/skills 等）。"
+    },
+    {
+      "id": "cli-command-reference",
+      "title": "豆包 CLI 命令参考",
+      "url": "https://www.doubao.com/work/docs/zh-cn/articles/376493082444",
+      "use": "非交互参数含 -p、-C、--model、--effort、--permission-mode、--list、--resume <session-id>、--service-start；文档未列出标准输出为 JSON 或 Token usage 字段。"
+    },
+    {
+      "id": "cli-changelog",
+      "title": "豆包 CLI 功能更新日志",
+      "url": "https://www.doubao.com/work/docs/zh-cn/articles/571688244493",
+      "use": "2026.11 记录：会话记录支持 `doubao --export <会话ID>` 导出 JSON（会话 ID 用 `doubao --list` 查询）；未说明导出 JSON 含 Token usage 字段。"
+    },
+    {
+      "id": "task-mode-notice",
+      "title": "豆包工作任务功能须知",
+      "url": "https://www.doubao.com/legal/DoubaoAgentModeNotice",
+      "use": "本地电脑模式使用本地安全沙箱，支持始终询问/按需确认/全部允许，并可能调用本机 CLI 或 GUI 操作。属文档依据，非本会话实测。"
+    },
+    {
+      "id": "third-party-candidate",
+      "title": "第三方 npm 包 doubao-cli（仅候选调查）",
+      "url": "https://www.npmjs.com/package/doubao-cli",
+      "use": "第三方项目 Fullstop000/doubao-cli；非官方包名 @bytedance/doubao-cli；未安装、未评估、未接入。"
+    }
+  ],
+  "local_npm_registry_observation": {
+    "command": "npm view @bytedance/doubao-cli version bin dist.unpackedSize --json",
+    "exit_code": 0,
+    "observed": {
+      "version": "2.41.1",
+      "bin": { "doubao": "scripts/run.cjs" },
+      "dist.unpackedSize": 44683
+    },
+    "note": "仅查询 npm 元数据；未安装、未执行、未登录。"
+  }
+}

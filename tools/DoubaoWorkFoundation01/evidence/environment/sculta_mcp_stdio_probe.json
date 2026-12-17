@@ -1,0 +1,202 @@
+{
+  "probe_id": "sculta_mcp_raw_stdio_probe",
+  "note": "Raw local stdio JSON-RPC probe only; NOT a registered Doubao client MCP connector.",
+  "generated_at_utc": "2026-12-17T19:01:22.019Z",
+  "server_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation01\\.sculta-env\\node_modules\\sculta-3d\\bin\\sculta-mcp.mjs",
+  "server_path_exists": true,
+  "server_package_version": "0.4.7",
+  "protocol_responses": [
+    {
+      "id": 1,
+      "method": "initialize",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 1,
+        "result": {
+          "protocolVersion": "2024-11-05",
+          "capabilities": {
+            "tools": {}
+          },
+          "serverInfo": {
+            "name": "sculta-mcp",
+            "version": "0.4.7"
+          }
+        }
+      }
+    },
+    {
+      "id": 2,
+      "method": "tools/list",
+      "tool_names": [
+        "eval",
+        "inspect",
+        "tx",
+        "export"
+      ],
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 2,
+        "result": {
+          "tools": [
+            {
+              "name": "eval",
+              "description": "Run Sculta-Pipe (strict=true default auto-rolls back; auto-lints; out[] exports + inline PNG).\nSculta-Pipe (Z-up, watertight, default m; scalars persist):\n# starts a comment. // is floor division.\nname = expr | op (multi-line |; _tmp local; del(\"name\"); def f(a=1)=expr; [e for i in range(n)], [e for i in xs], [e for (x,z) in pairs] (a mesh list pipes as its union; [..]+[..]; add/cut/union([..])); len(list or string), sum(numbers); math +-*/ // % sqrt sin cos tan asin acos atan atan2 abs pi; + joins strings and numbers (\"tile_\"+i); last exports; pass --scene (CLI) or scene=true (MCP) to export/render ALL parts).\nPrims (at=(x,y,z)|[...], z0=Z, rot=(rx,ry,rz)):\nbox(sx,sy,sz) cyl(r,h,segs=32,axis=z) [6:k*60deg] cone(r0,r1,h,segs=32) sphere(r,segs=32,rings=) icosphere(r,subdiv=1) torus(R,r,segs=32,rings=) pipe(ro,ri,h)\nrevolve([(r,z),...],segs=32) extrude2d([(x,y),...],z0,z1,holes=) loft([(z,[(x,y),...]),...],t=0) sheet([[(x,y,z),...],...],t=0.02,closed=false) gear(z,m=,h=,bore=)\narc_tube(center=,rx=,rz=,start=-90,end=90,r=) tube([(x,y,z),...],r=) thread(r0,r1,pitch,turns) text3d(\"T\",height=,depth=)\nOps (| or op(m,...); add/cut take at=):\nadd(b,at=) cut(b,at=) intersect(b) mirror(x|y|z) array(n,step) radial(n,r=,axis=z) shell(t,open_top=true) subsurf(levels=1,crease=false)\nbevel(edges,w,segs=1) [vertical|top_rim|bottom_rim|outer_rim|sharp|seam|between(a,b)|all] extrude(faces,d) inset(faces,amt,depth=0) [top|bottom|sides|all]\nmove(x,y,z) rot(rx,ry,rz) scale(sx,sy,sz) align(x|y|z,min|center|max,val) on(base) align_z0(z)\nmat(name,color=(r,g,b[,a]),metallic=0,roughness=0.5,alpha=1,emissive=(r,g,b),transmission=0,double_sided=false) color(r,g,b[,a]) smooth(angle=35) flat() group(path) inst(p,at=,rot=,group=) units(\"mm\") [m|cm|mm|um|in|ft] clearance(a,b) section(part,z) features(part)\nTopics (inspect): deform(solidify,deform) curves(bezier,nurbs,sweep) uv(unwrap,tangents,decimate,vcolor) remesh(remesh,bisect,load) scene(group,inst,decal_anchor)",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "code": {
+                    "type": "string"
+                  },
+                  "strict": {
+                    "type": "boolean"
+                  },
+                  "out": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    },
+                    "description": "Export/render paths (.png returns inline)."
+                  },
+                  "part": {
+                    "type": "string"
+                  },
+                  "scene": {
+                    "type": "boolean",
+                    "description": "All parts."
+                  },
+                  "size": {
+                    "type": "integer"
+                  },
+                  "view": {
+                    "type": "string",
+                    "enum": [
+                      "quad",
+                      "front",
+                      "back",
+                      "right",
+                      "left",
+                      "top",
+                      "iso"
+                    ]
+                  }
+                },
+                "required": [
+                  "code"
+                ]
+              }
+            },
+            {
+              "name": "inspect",
+              "description": "Scene invariants, single-part features, full lint/contacts, or topic spec.",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "topic": {
+                    "type": "string",
+                    "enum": [
+                      "deform",
+                      "curves",
+                      "uv",
+                      "normals",
+                      "remesh",
+                      "scene"
+                    ],
+                    "description": "Spec topic."
+                  },
+                  "part": {
+                    "type": "string"
+                  },
+                  "lint": {
+                    "type": "boolean"
+                  }
+                }
+              }
+            },
+            {
+              "name": "tx",
+              "description": "CoW snapshot (eval strict=true already auto-rolls back errors).",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "action": {
+                    "type": "string",
+                    "enum": [
+                      "checkpoint",
+                      "rollback",
+                      "undo",
+                      "reset"
+                    ]
+                  },
+                  "tag": {
+                    "type": "string"
+                  }
+                },
+                "required": [
+                  "action"
+                ]
+              }
+            },
+            {
+              "name": "export",
+              "description": "Export .glb/.step/.3mf/.stl/.obj/.svg/.blend/.png (PNGs return inline).",
+              "inputSchema": {
+                "type": "object",
+                "properties": {
+                  "path": {
+                    "type": "string"
+                  },
+                  "paths": {
+                    "type": "array",
+                    "items": {
+                      "type": "string"
+                    }
+                  },
+                  "part": {
+                    "type": "string"
+                  },
+                  "scene": {
+                    "type": "boolean",
+                    "description": "All parts."
+                  },
+                  "size": {
+                    "type": "integer",
+                    "description": "PNG px."
+                  },
+                  "view": {
+                    "type": "string",
+                    "description": "quad|front|back|right|left|top|iso"
+                  }
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "id": 3,
+      "method": "tools/call:inspect",
+      "response": {
+        "jsonrpc": "2.0",
+        "id": 3,
+        "result": {
+          "content": [
+            {
+              "type": "text",
+              "text": "OK [0.00ms] parts=0\nsync: rev=r0 render=none export=none"
+            }
+          ],
+          "isError": false
+        }
+      }
+    }
+  ],
+  "errors": [],
+  "exit_expected": true,
+  "elapsed_ms": 245,
+  "stderr_bytes": 0,
+  "stderr_preview": "",
+  "stdout_bytes": 3795,
+  "response_count": 3,
+  "ok": true
+}

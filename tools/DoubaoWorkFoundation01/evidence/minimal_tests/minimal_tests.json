@@ -1,0 +1,116 @@
+{
+  "test_suite": "doubao_work_01_minimal_tool_calls",
+  "generated_at_utc": "2026-12-17T19:01:53.5884783+00:00",
+  "note": "Minimal capability smoke tests only; NOT formal modeling experiments and NOT token experiment samples.",
+  "executor": "Doubao desktop current Agent session -> local PowerShell 7.6.4 process",
+  "tests": {
+    "local_file_read": {
+      "test": "read specified non-sensitive local fixture",
+      "file_path": "tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\input\\specimen_read.txt",
+      "exists": true,
+      "bytes": 126,
+      "sha256": "78ae771360e6d7331ccbd48400ce137787046a5079554452141d8200bf00c996",
+      "contains_expected_marker": true,
+      "pass": true,
+      "boundary": "Read tool invocation was also performed against the same fixture in the agent session before this script."
+    },
+    "local_file_create": {
+      "test": "create non-sensitive local file",
+      "file_path": "tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\output\\created_by_doubao_work.txt",
+      "bytes": 100,
+      "sha256": "08fd7793e0f351afc1048bcffa1f2f2d6eb76522296606fc1ae77eff933375bb",
+      "content_roundtrip_match": true,
+      "pass": true,
+      "boundary": "Written only inside tools/DoubaoWorkFoundation01/evidence/minimal_tests/output/."
+    },
+    "local_command": {
+      "test": "execute safe non-destructive local commands",
+      "node_command": {
+        "command": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe -e console.log(\"LOCAL_CMD_PROBE_OK_7f3a\")",
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+        "arguments": [
+          "-e",
+          "console.log(\"LOCAL_CMD_PROBE_OK_7f3a\")"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+        "started_at_utc": "2026-12-17T19:01:53.6710949+00:00",
+        "completed_at_utc": "2026-12-17T19:01:53.8247847+00:00",
+        "exit_code": 0,
+        "stdout": "LOCAL_CMD_PROBE_OK_7f3a",
+        "stderr": ""
+      },
+      "git_branch_command": {
+        "command": "D:\\Program Files\\Git\\cmd\\git.exe -C G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库 branch --show-current",
+        "executable": "D:\\Program Files\\Git\\cmd\\git.exe",
+        "arguments": [
+          "-C",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+          "branch",
+          "--show-current"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+        "started_at_utc": "2026-12-17T19:01:53.8262564+00:00",
+        "completed_at_utc": "2026-12-17T19:01:53.9320581+00:00",
+        "exit_code": 0,
+        "stdout": "tools/doubao-work-foundation-01",
+        "stderr": ""
+      },
+      "git_head_command": {
+        "command": "D:\\Program Files\\Git\\cmd\\git.exe -C G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库 rev-parse HEAD",
+        "executable": "D:\\Program Files\\Git\\cmd\\git.exe",
+        "arguments": [
+          "-C",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+          "rev-parse",
+          "HEAD"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+        "started_at_utc": "2026-12-17T19:01:53.9322478+00:00",
+        "completed_at_utc": "2026-12-17T19:01:54.0384920+00:00",
+        "exit_code": 0,
+        "stdout": "46b66c1e58b73bec920f71b046e33089d86164b9",
+        "stderr": ""
+      },
+      "pass": true
+    },
+    "local_cli_sculta_geometry_export": {
+      "test": "local CLI create simple geometry and export GLB",
+      "model_source_path": "tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\geometry_probe\\probe_model.sculta",
+      "model_source_sha256": "ee367d69d44624a1dbee631cb282d9b053f2f75820d80cd1efd9121a14912a35",
+      "command": {
+        "command": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation01\\.sculta-env\\node_modules\\sculta-3d\\bin\\sculta.mjs eval --scene --json --out probe_model.glb probe_model.sculta",
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+        "arguments": [
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation01\\.sculta-env\\node_modules\\sculta-3d\\bin\\sculta.mjs",
+          "eval",
+          "--scene",
+          "--json",
+          "--out",
+          "probe_model.glb",
+          "probe_model.sculta"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\geometry_probe",
+        "started_at_utc": "2026-12-17T19:01:54.0448417+00:00",
+        "completed_at_utc": "2026-12-17T19:01:54.2983358+00:00",
+        "exit_code": 0,
+        "stdout": "{\"ok\":true,\"boolean_approximate\":false,\"elapsed_ms\":40.88,\"parts\":{\"probe_block\":{\"verts\":72,\"edges\":216,\"faces\":144,\"tris\":144,\"euler\":0,\"genus\":1,\"watertight\":true,\"consistent_winding\":true,\"non_manifold_edges\":0,\"non_manifold_verts\":0,\"boundary_edges\":0,\"degenerate_faces\":0,\"nan_verts\":0,\"components\":1,\"signed_volume\":2750.284387819355,\"volume\":2750.284387819355,\"surface_area\":1725.5756947495747,\"bbox_min\":[-15,-10,-2.5],\"bbox_max\":[15,10,2.5000000000000004],\"size\":[30,20,5],\"tags\":{\"back\":2,\"bottom\":36,\"front\":2,\"left\":2,\"right\":2,\"side\":64,\"top\":36}}},\"diff\":\"+probe_block (vol=2750.284)\",\"warnings\":[],\"text\":\"OK [40.88ms] parts=1 unit=mm\\n- probe_block: V=72 F=144 WT=ok NM=0 B=0 g=1 vol=2750.284 bbox=[-15.00,-10.00,-2.50]..[15.00,10.00,2.50] size=[30.00,20.00,5.00]\\n  tags: back(2) bottom(36) front(2) left(2) right(2) side(64) top(36)\\ndiff: +probe_block (vol=2750.284)\"}",
+        "stderr": ""
+      },
+      "stdout_file": "tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\geometry_probe\\sculta_eval.stdout.txt",
+      "stderr_file": "tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\geometry_probe\\sculta_eval.stderr.txt",
+      "output_before": {
+        "exists_before_run": false
+      },
+      "output_glb_path": "tools\\DoubaoWorkFoundation01\\evidence\\minimal_tests\\geometry_probe\\probe_model.glb",
+      "output_glb_exists": true,
+      "output_glb_bytes": 5580,
+      "output_glb_sha256": "94c4af971a576030e1bdfc22cdebc395d00d4e81cae370416263f1cf62231264",
+      "output_glb_magic": "glTF",
+      "output_glb_last_write_utc": "2026-12-17T19:01:54.2468372Z",
+      "pass": true,
+      "boundary": "Local CLI invocation only. Not a modeling trial and not an MCP client call."
+    }
+  },
+  "all_passed": true,
+  "finished_at_utc": "2026-12-17T19:01:54.3241021+00:00"
+}
