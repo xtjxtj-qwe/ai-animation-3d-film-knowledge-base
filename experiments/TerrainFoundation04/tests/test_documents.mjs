@@ -21,7 +21,17 @@ const BASELINE = '2339c06f8b8953967c77b45e996d132cfea07b8c';
 const EXPECTED_MAIN = '2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f';
 const STAGE27_SOURCE = path.join(REPO, 'experiments', 'TerrainFoundation02', 'data', 'real_dem_mount_rainier.json');
 const STAGE27_SOURCE_SHA = '3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194';
-const PROTECTED_DIRS = ['experiments/TerrainFoundation00', 'experiments/TerrainFoundation02', 'experiments/TerrainFoundation03'];
+const PROTECTED_DIRS = [
+  'experiments/TerrainFoundation00',
+  'experiments/TerrainFoundation01',
+  'experiments/TerrainFoundation02',
+  'experiments/TerrainFoundation03',
+];
+const REQUIRED_PROTECTED_DIRS = [
+  'experiments/TerrainFoundation01',
+  'experiments/TerrainFoundation02',
+  'experiments/TerrainFoundation03',
+];
 
 function git(args) {
   try {
@@ -361,9 +371,11 @@ check('D-18', '状态与真实性声明：等待审核/未归档/P1，不出现�
   return issues.length ? issues.join('; ') : true;
 });
 
-check('D-19', 'Git 保护：分支正确、main 未改、Stage 26/27/28 相对基线无差异且工作区无改动、未创建 Stage 30 目录', () => {
+check('D-19', 'Git 保护：分支正确、Stage 26/27/28 保护路径齐备、main 未改、三个目录相对基线无差异且工作区无改动、未创建 Stage 30 目录', () => {
   const issues = [];
   if (actualBranch !== 'learning/terrain-foundation-04') issues.push(`branch=${actualBranch}`);
+  const missingProtected = REQUIRED_PROTECTED_DIRS.filter((p) => !PROTECTED_DIRS.includes(p));
+  if (missingProtected.length) issues.push(`protected dirs missing: ${missingProtected.join(', ')}`);
   const main = git(['rev-parse', 'main']);
   const originMain = git(['rev-parse', 'origin/main']);
   if (main !== EXPECTED_MAIN) issues.push(`main=${main}`);
