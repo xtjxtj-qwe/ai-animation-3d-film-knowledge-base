@@ -1203,7 +1203,7 @@
   - 更新根 `README.md`、`00_Overview/INDEX.md` 第 47 节、本 CHANGELOG、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md`、`GAPS.md`、`ALIASES.md`、`aliases.json`。
 - 验证方式：Node 测试 TERR-04 10/10、TERR-05 10/10、TERR-06 10/10、DEM 19/19、网格进阶 9/9、GEN-TER 回归 6/6、跨模块 6/6、浏览器 QA 11/11、文档 11/11 → 9/9 套件 92/92 PASS；Blender 4.5.10 LTS 18/18 对象 ok（28933 顶点/54976 三角形，winding_negative_total=0，10 材质含 Principled BSDF，重开验证 true）；TERR-03 §7 性能与 `validation/terr03_perf_sync.json` 一致（DOC-11）。
 - **DEM-XY-01 独立审核修正（2026-12-17）**：真实 DEM 局部米制网格由统一平均 `cell_size_m=233.3 m` 改为 X/Y 独立 `dx=190.332348 m`、`dy=276.35 m` 非等距网格（`x(i)=i*dx, y(j)=j*dy, z=原始高程`；物理范围 3045.3176×4421.6 m，Y/X≈1.451934；`cell_size_m=null`、`non_uniform_grid=true`），新增 `gridSpacingMeters`/`buildNonUniformDemMesh`/`nonUniformGeometryReport` 与 DEM-10～19 测试（X/Y 间距、非平均、首末范围、拓扑、法线、高程不变、几何报告、非法输入、原始数据/Stage 26 哈希不变），更新 Blender `dem_spacing_check`、Three.js WEB-05、`validation/dem_nonuniform_geometry_report.json` 与 `reports/DEM_X_Y_SPACING_INVESTIGATION.md`；保留修正前快照与旧报告副本；GAP-183/189 保持 OPEN；真实性仍 GEOMETRY_VALIDATED；未归档，等待再次独立审核。
-- 状态与边界：**开发完成，等待独立审核**，未自行宣布归档；真实性等级保持 `GEOMETRY_VALIDATED`（真实 DEM 仅采样/可视化管线验证，不代表测绘/工程精度；河流/湖泊/海岸/材质为教学表达）；GAP-182～190 全部保持 OPEN，GAP-163/177/181 等历史 GAP 保持 OPEN；提交 SHA 与最终 HEAD 提交后回填，不预先猜测。
+- 状态与边界：**开发完成，等待独立审核**，未自行宣布归档；真实性等级保持 `GEOMETRY_VALIDATED`（真实 DEM 仅采样/可视化管线验证，不代表测绘/工程精度；河流/湖泊/海岸/材质为教学表达）；GAP-182～190 全部保持 OPEN，GAP-163/177/181 等历史 GAP 保持 OPEN；实现提交 `089e093955785af521471d6a1cc8318fd28507c6`，DEM-XY-01 修正提交 `5d88328115614d081682db2452724bd7885617aa`，最终 HEAD `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（已写入 `reports/STAGE27_REPORT.md`、`evidence/EVIDENCE_INDEX.md` 与相关索引，不再以交付消息代替）。
 
 ---
 

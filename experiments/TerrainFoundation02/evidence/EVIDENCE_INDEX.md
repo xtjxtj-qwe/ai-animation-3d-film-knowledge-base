@@ -1,6 +1,6 @@
 # Stage 27 证据索引（EVIDENCE_INDEX）
 
-> 分支 `learning/terrain-foundation-02`；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`；状态：开发完成，等待独立审核（已按 DEM-XY-01 修正并重跑全量验证，等待再次独立审核，未归档）。所有证据为本轮实际运行的机器输出或截图；测试通过不替代独立审核。
+> 分支 `learning/terrain-foundation-02`；基线 `bb775ff7ad267064d7d2550829d5de1f02264aad`；最终 HEAD `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`（DEM-XY-01 修正与 SHA 回填完成后的提交）；状态：开发完成，等待独立审核（已按 DEM-XY-01 修正并重跑全量验证，等待再次独立审核，未归档）。所有证据为本轮实际运行的机器输出或截图；测试通过不替代独立审核。
 
 ## 1. 自动化测试报告（`validation/`）
 

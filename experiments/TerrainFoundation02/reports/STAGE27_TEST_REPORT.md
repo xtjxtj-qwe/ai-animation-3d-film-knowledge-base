@@ -161,4 +161,4 @@
 - 测试通过只证明教学级峡谷/悬崖/坡面、河流/湖泊/海岸形态、材质混合、真实 DEM 采样读取管线、网格进阶实验、跨模块组合、Blender/Three.js 单机表达链与文档/索引一致性；不关闭任何 GAP（GAP-182～190 全部 OPEN）。
 - 浏览器 QA 为 Windows Chrome headless + SwiftShader 单机验证；Blender 检查为 4.5.10 LTS 后台构建并重开验证；均不代表跨 GPU/移动端兼容或成片质量。
 - 真实性等级上限：`GEOMETRY_VALIDATED`；TASK-A 真实 DEM 仅验证采样/坐标/网格/可视化管线，不代表测绘或工程精度；河流/湖泊/海岸/材质为教学形态/参数表达；不得声称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
-- 阶段状态：开发完成，等待独立审核；未归档；未启动 Stage 28。提交 SHA 与最终 HEAD 由提交后回填，不预先猜测。
+- 阶段状态：开发完成，等待独立审核；未归档；未启动 Stage 28。提交 SHA 与最终 HEAD 已回填（最终 HEAD `d0dd7aa3d29646ac0813482bc5ff5b709a17f857`）。
