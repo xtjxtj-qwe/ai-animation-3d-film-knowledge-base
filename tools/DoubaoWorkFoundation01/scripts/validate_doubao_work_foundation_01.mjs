@@ -2,7 +2,7 @@
 // TASK-DOUBAO-WORK-01 validation: deliverables, evidence consistency, and repo protection.
 import fs from 'node:fs';
 import path from 'node:path';
-import { execFileSync } from 'node:child_process';
+import { execFileSync, spawnSync } from 'node:child_process';
 import { fileURLToPath } from 'node:url';
 
 const scriptDir = path.dirname(fileURLToPath(import.meta.url));
@@ -10,6 +10,7 @@ const taskRoot = path.resolve(scriptDir, '..');
 const repoRoot = path.resolve(taskRoot, '../..');
 const taskRel = 'tools/DoubaoWorkFoundation01';
 const baseline = '46b66c1e58b73bec920f71b046e33089d86164b9';
+const fix02Baseline = '327d8febd98ba65d5ff0c0144cdd562ae0c35d91';
 const expectedMain = '2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f';
 const expectedBranch = 'tools/doubao-work-foundation-01';
 const protectedRefs = {
@@ -40,6 +41,7 @@ function readJson(rel) { return JSON.parse(readText(rel)); }
 check('current branch is task branch', git(['branch', '--show-current']) === expectedBranch, git(['branch', '--show-current']));
 const head = git(['rev-parse', 'HEAD']);
 check('baseline commit is ancestor of HEAD', (() => { try { git(['merge-base', '--is-ancestor', baseline, 'HEAD']); return true; } catch { return false; } })(), `baseline=${baseline} head=${head}`);
+check('FIX-01 final commit is ancestor of HEAD (FIX-02 baseline)', (() => { try { git(['merge-base', '--is-ancestor', fix02Baseline, 'HEAD']); return true; } catch { return false; } })(), `fix02_baseline=${fix02Baseline} head=${head}`);
 check('main branch unchanged', git(['rev-parse', 'main']) === expectedMain, git(['rev-parse', 'main']));
 for (const [ref, sha] of Object.entries(protectedRefs)) {
   let actual = '';
@@ -49,6 +51,9 @@ for (const [ref, sha] of Object.entries(protectedRefs)) {
 const changedSinceBaseline = git(['diff', '--name-only', baseline]).split(/\r?\n/).filter(Boolean);
 const outsideTask = changedSinceBaseline.filter((p) => !p.startsWith(taskRel + '/'));
 check('tracked changes since baseline only inside task directory', outsideTask.length === 0, outsideTask.join(', ') || 'none');
+const changedSinceFix02 = git(['diff', '--name-only', fix02Baseline]).split(/\r?\n/).filter(Boolean);
+const outsideTaskFix02 = changedSinceFix02.filter((p) => !p.startsWith(taskRel + '/'));
+check('tracked changes since FIX-02 baseline only inside task directory', outsideTaskFix02.length === 0, outsideTaskFix02.join(', ') || 'none');
 const protectedDiff = git(['diff', '--name-only', baseline, '--', 'tools/ScultaFoundation01', 'tools/ScultaFoundation02']).split(/\r?\n/).filter(Boolean);
 check('ScultaFoundation01/02 unchanged since baseline', protectedDiff.length === 0, protectedDiff.join(', ') || 'none');
 if (fs.existsSync(path.join(repoRoot, '.gitmodules'))) {
@@ -65,7 +70,7 @@ const required = [
   'evidence/environment/three_probe_glb_check.json', 'evidence/client/client_probe.json',
   'evidence/client/session_trace_audit.json', 'evidence/minimal_tests/minimal_tests.json',
   'evidence/official_docs/sources.json', 'logs/foundation01_probes.log',
-  'scripts/redact_local_paths.mjs',
+  'scripts/redact_local_paths.mjs', 'scripts/verify_evidence_index.mjs', '.gitattributes',
 ];
 for (const rel of required) check(`required file exists: ${rel}`, exists(rel));
 
@@ -127,7 +132,8 @@ check('token audit has A/B/C/D and 0 A-class rows', /0 条/.test(audit) && /UNAV
 const matrix = readText('DOUBAO_CAPABILITY_MATRIX.md');
 check('capability matrix has all four status labels', ['VERIFIED', 'DOCUMENTED', 'UNAVAILABLE', 'NOT_TESTED'].every((s) => matrix.includes(s)), '');
 const gap = readText('GAP.md');
-check('GAP file lists 6 open gaps (DWF01-GAP-01..06)', ['01', '02', '03', '04', '05', '06'].every((n) => gap.includes(`DWF01-GAP-${n}`)), '');
+const gapHeadings = [...gap.matchAll(/^## (DWF01-GAP-0[1-6])[：:]/gm)].map((m) => m[1]);
+check('GAP file lists exactly 6 open gaps (DWF01-GAP-01..06)', gapHeadings.length === 6 && new Set(gapHeadings).size === 6 && [...gap.matchAll(/\*\*当前状态\*\*/g)].length >= 6, gapHeadings.join(','));
 const minimalReport = readText('MINIMAL_TEST_REPORT.md');
 check('minimal report records failure boundary and NOT_TESTED', /NOT_TESTED/.test(minimalReport) && /exit code 1/.test(minimalReport), '');
 check('minimal report records GLB sha256', minimalReport.includes('94c4af971a576030e1bdfc22cdebc395d00d4e81cae370416263f1cf62231264'), '');
@@ -146,7 +152,7 @@ const suspicious = allTaskFiles.filter((f) => /(^|\/)(id_rsa|credentials?|cookie
 check('no credential/cookie/secret files in task dir', suspicious.length === 0, suspicious.join(', ') || 'none');
 
 // Privacy redaction checks: no unredacted user profile or project absolute paths remain.
-const privacyScanFiles = allTaskFiles.filter((f) => f !== 'scripts/validate_doubao_work_foundation_01.mjs' && /\.(md|json|jsonl|txt|log|sculta|ps1|mjs)$/i.test(f));
+const privacyScanFiles = allTaskFiles.filter((f) => f !== 'scripts/validate_doubao_work_foundation_01.mjs' && /(^|\/)\.gitattributes$|\.(md|json|jsonl|txt|log|sculta|ps1|mjs)$/i.test(f));
 const privacyViolations = [];
 const placeholderFilesWithoutMarker = [];
 for (const f of privacyScanFiles) {
@@ -169,6 +175,15 @@ const scriptsMissingPrivacy = redactingScripts.filter((f) => !readText(f).includ
 check('probe/test scripts include REDACTED_FOR_PRIVACY safeguards', scriptsMissingPrivacy.length === 0, scriptsMissingPrivacy.join(', ') || 'none');
 const indexText = readText('evidence/EVIDENCE_INDEX.md');
 check('evidence index includes privacy redaction note', indexText.includes('REDACTED_FOR_PRIVACY'), 'note');
+
+// Independent evidence index consistency check (size + recomputed SHA256, 23/23 coverage).
+const verifyRun = spawnSync(process.execPath, [path.join(scriptDir, 'verify_evidence_index.mjs')], { encoding: 'utf8' });
+const verifyOut = `${verifyRun.stdout || ''}${verifyRun.stderr || ''}`;
+const verifyField = (name) => (verifyOut.match(new RegExp(`^${name}=(.*)$`, 'm')) || [])[1] || 'missing';
+check('evidence index independent verification 23/23 size+SHA256 PASS',
+  verifyRun.status === 0 && verifyField('TOTAL') === '23' && verifyField('PASS') === '23' && verifyField('FAIL') === '0',
+  `exit=${verifyRun.status} TOTAL=${verifyField('TOTAL')} PASS=${verifyField('PASS')} FAIL=${verifyField('FAIL')} FAILED_FILES=${verifyField('FAILED_FILES')}`);
+check('evidence index excludes itself and keeps relative paths', !indexText.includes('| `evidence/EVIDENCE_INDEX.md` |') && !/(?:^|\|\s*)`[A-Za-z]:\\/.test(indexText), 'no self-row, no absolute path');
 const nonTaskTracked = git(['diff', '--name-only', baseline]).split(/\r?\n/).filter(Boolean).filter((p) => !p.startsWith(taskRel + '/'));
 check('no tracked modifications outside task dir (final)', nonTaskTracked.length === 0, nonTaskTracked.join(', ') || 'none');
 
@@ -178,9 +193,11 @@ const summaryLines = [
   'TASK-DOUBAO-WORK-01 validation log',
   'privacy_redaction: REDACTED_FOR_PRIVACY - paths are repository-relative or <USER_PROFILE>/<REPO_ROOT> placeholders; placeholders are not real execution paths.',
   `generated_at_utc: ${new Date().toISOString()}`,
+  `validation_mode: ${noWrite ? '--no-write post-commit verification (no files written)' : 'write mode (pre-commit validation log; head_current is the HEAD before the pending commit)'}`,
   `branch: ${git(['branch', '--show-current'])}`,
   `head_current: ${head}`,
   `baseline: ${baseline}`,
+  `fix02_baseline: ${fix02Baseline}`,
   `main: ${git(['rev-parse', 'main'])}`,
   `task_dir_files: ${allTaskFiles.length}`,
   `result: ${passCount}/${results.length} PASS, ${failCount} FAIL`,
