@@ -382,16 +382,17 @@
 
 ---
 
-## Stage 29 地形计算基础（ERO-01）开发完成记录（2026-12-17，未正式归档 / 等待独立审核）
+## Stage 29 地形计算基础（ERO-01）正式归档记录（2026-12-17，独立审核通过 / 正式归档完成）
 
-> 分支 `learning/terrain-foundation-04`，基线 `2339c06f8b8953967c77b45e996d132cfea07b8c`（Stage 28 最终 HEAD），实验目录 `experiments/TerrainFoundation04/`。真实性等级 **P1_KINEMATIC_MASS_TRANSFER**（仅 DEM 几何契约、D8 拓扑、Priority-Flood、汇流与体积/质量代数账本；不是真实水文/侵蚀/泥沙模拟；未达 PHYSICS_VALIDATED/ENGINEERING_VALIDATED）。
+> 分支 `learning/terrain-foundation-04`，基线 `2339c06f8b8953967c77b45e996d132cfea07b8c`（Stage 28 最终 HEAD），实验目录 `experiments/TerrainFoundation04/`。归档前历史状态：开发完成，等待独立审核（未正式归档）；最终审核提交 SHA `890cd583d6dbf4b588059095983915e24bcc10f2`。真实性等级 **P1_KINEMATIC_MASS_TRANSFER**（仅 DEM 几何契约、D8 拓扑、Priority-Flood、汇流与体积/质量代数账本；不是真实水文/侵蚀/泥沙模拟；未达 PHYSICS_VALIDATED/ENGINEERING_VALIDATED）。
 
 - 阶段范围：Stage 29 / ERO-01，为后续水力侵蚀、河流冲刷、滑坡、泥石流与沉积模拟建立共同地形计算基础；不启动 Stage 30、不写侵蚀引擎/Demo、不耦合植被/道路/桥梁/建筑/隧道。
 - 数据契约：`terrain-erosion-grid-v1`（独立 `dx_m`/`dy_m`、`cellArea_m2=dx*dy`、`rowOrder=south_to_north`、`nodata=null`、`samplingLayout=cell_centered|grid_nodes`、来源/许可/精度/真实性/哈希）；Stage 27 真实 DEM 只读接入保留 `dx=190.332348 m`、`dy=276.35 m`、单格面积 52,598.3443698 m²、物理网格足迹 13,465,176.1586688 m²、采样计费包络 15,200,921.5228722 m²、水平范围 3045.317568×4421.6 m。
-- 算法与工具：坡度/坡向（dx/dy 独立）、D8 物理坡降、流向图/环流检测、Priority-Flood 填洼、Kahn 拓扑汇流累积、体积/填洼/质量账本；Landlab 2.12.0（3/3 PASS，含非等距 tuple spacing）与 WhiteboxTools v2.4.0 CLI（3/3 PASS，含 BreachDepressions 非物理异常检测并拒绝、D8 边界策略差异记录）；GDAL/GRASS/TauDEM/RichDEM 等未实际运行原因与许可如实记录。
+- 算法与工具：坡度/坡向（dx/dy 独立）、D8 物理坡降、流向图/环流检测、Priority-Flood 填洼、Kahn 拓扑汇流累积、体积/填洼/质量账本；Landlab 2.12.0（4/4 PASS：LL-01～03 数值对照 + LL-04 `cell_area_at_node` 语义差异核对）与 WhiteboxTools v2.4.0 CLI（3/3 PASS，含 BreachDepressions 非物理异常检测并拒绝、D8 边界策略差异记录）；GDAL/GRASS/TauDEM/RichDEM 等未实际运行原因与许可如实记录。
 - 三维衔接：Blender 4.5.10 LTS（4/4 PASS）与 Three.js r160 headless Chrome（10/10 PASS，7 张截图）读取同一 `data/stage29_visualization_payload.json` 与 `data/compare_square_5x5.json`，科学尺度 1:1、哈希一致、显示不改科学数据；真实 17×17 窗口填洼深度全 0，差异展示使用 5×5 合成夹具并明确标注。
-- 测试：算法 22/22 PASS（含负向/非等距/确定性/输入保护/真实 DEM）、真实 DEM 6/6、Landlab 3/3、Whitebox 3/3、Blender 4/4、Three.js/跨引擎 10/10；文档/引用/索引/GAP/保护检查见 `experiments/TerrainFoundation04/validation/stage29_docs_check.json`（仅结构检查，不代表物理验证）；全量汇总 `validation/stage29_test_summary.json`。
-- GAP 与保护：新增 **GAP-201～207 全部 OPEN**（D∞/MFD 未实现、破洼/平坦策略、真实 DEM 代表性/局部投影、工具对照/许可、质量参数、三维表达/时间轴、河网/边界策略）；GAP-182～190、GAP-191～200 及历史 GAP 全部保持 OPEN；未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28 目录；未正式归档 Stage 29，未启动 Stage 30；完成后等待独立审核。
+- 测试：算法 22/22 PASS（含负向/非等距/确定性/输入保护/真实 DEM）、真实 DEM 6/6、节点权重/汇流 8/8、节点体积账本 7/7、几何负向 15/15、Landlab 4/4、Whitebox 3/3、Blender 4/4、Three.js/跨引擎 10/10、文档 21/21；全量汇总 **100/100 PASS**（`experiments/TerrainFoundation04/validation/stage29_test_summary.json`）；文档/引用/索引/GAP/保护检查见 `validation/stage29_docs_check.json`（仅结构检查，不代表物理验证）；D-19 已覆盖 Stage26/27/28。
+- GAP 与保护：新增 **GAP-201～207 全部 OPEN**（D∞/MFD 未实现、破洼/平坦策略、真实 DEM 代表性/局部投影、工具对照/许可、质量参数、三维表达/时间轴、河网/边界策略）；GAP-182～190、GAP-191～200 及历史 GAP 全部保持 OPEN；未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）与 Stage 26/27/28 目录；Stage 29 已正式归档，Stage 30 仍未启动；归档仅同步状态与索引，不新增未经审核算法。
 - 证据入口：`experiments/TerrainFoundation04/README.md`、`STAGE29_REPORT.md`、`evidence/EVIDENCE_INDEX.md`、`STAGE29_GAP.md`、`00_Overview/INDEX.md` §49。
 
+| 2026-12-17 | V2.9 | **TERRAIN-FOUNDATION-04-ARCHIVE-01 Stage 29 / ERO-01 已通过独立审核，正式归档**（最终审核提交 `890cd583d6dbf4b588059095983915e24bcc10f2`；归档前历史状态：开发完成，等待独立审核（未正式归档））：仅同步阶段状态、报告/README、索引、路线图、GAP 记录与变更日志；TASK-06/07/08 修正已纳入；全量 100/100 PASS、文档 21/21 PASS、D-19 PASS；真实性 **P1_KINEMATIC_MASS_TRANSFER** 不变；GAP-201～207 与 GAP-182～200 全部 OPEN；`main`/Stage 26/27/28 未修改；Stage 30 未启动 | Stage 29 TERRAIN-FOUNDATION-04 |
 | 2026-12-17 | V2.8 | **TERRAIN-FOUNDATION-04 Stage 29 / ERO-01 开发完成，等待独立审核**（`learning/terrain-foundation-04`，基线 `2339c06f8b8953967c77b45e996d132cfea07b8c`，实验目录 `experiments/TerrainFoundation04/`）：DEM 契约与非等距真实 DEM 只读接入、坡度坡向、D8、Priority-Flood、汇流累积、体积/质量账本、Landlab/WhiteboxTools 实际对照、Blender/Three.js 同源验证；真实性 **P1_KINEMATIC_MASS_TRANSFER**，新增 GAP-201～207 全部 OPEN，历史 GAP 保持 OPEN；`main`/Stage 26/27/28 未修改；未正式归档、未启动 Stage 30 | Stage 29 TERRAIN-FOUNDATION-04 |

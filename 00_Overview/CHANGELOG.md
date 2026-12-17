@@ -17,6 +17,22 @@
 
 ---
 
+## 2026-12-17（TERRAIN-FOUNDATION-04-ARCHIVE-01 · Stage 29 ERO-01 正式归档）
+
+- 变更类型：状态升级（**已通过独立审核，正式归档**）；仅同步归档状态、阶段报告/README、总索引、路线图、GAP 记录、根 README 与本变更日志；**不修改已验收算法、DEM 数据、Blender/Three.js 资产、Three.js 场景、validation JSON 或真实性等级**。
+- 涉及条目：Stage 29 / ERO-01；关联 Stage 26/27/28（保护对象）、Stage 28 基线 `2339c06f8b8953967c77b45e996d132cfea07b8c`。
+- 阶段名称：Stage 29 / ERO-01 地貌侵蚀基本原理与高度场守恒；归档目录 `experiments/TerrainFoundation04/`；分支 `learning/terrain-foundation-04`。
+- 审核结论：已通过独立审核；归档日期 2026-12-17；归档前历史状态“开发完成，等待独立审核（未正式归档）”；**最终审核提交 SHA `890cd583d6dbf4b588059095983915e24bcc10f2`**。
+- 修正记录：TASK-06 节点面积权重与体积账本几何一致性；TASK-07 交付配置、测试口径与报告一致性；TASK-08 补齐 Stage26 保护路径与 D-19 自检。归档不重跑或改写外部工具验证。
+- 验证摘要：全量测试 **100/100 PASS**（10 套件）、文档检查 **21/21 PASS**、D-19 保护检查 PASS；证据见 `experiments/TerrainFoundation04/validation/stage29_test_summary.json` 与 `stage29_docs_check.json`，二者绑定代码冻结 HEAD `efe504e6b9a86681ef1fd7fdf9962468368eda11`。
+- 知识来源：Stage 29 阶段报告、README、证据索引、`00_Overview/INDEX.md` §49 与既有验证 JSON。
+- 适用技术版本：Node 22 / Python 3.13 / Landlab 2.12.0 / WhiteboxTools v2.4.0 / Blender 4.5.10 LTS / Three.js r160；仅引用已审核结果，不新增运行。
+- 实际项目验证：是（`experiments/TerrainFoundation04/`；仅归档状态同步，不重新技术验证）。
+- 真实性与 GAP：`P1_KINEMATIC_MASS_TRANSFER` 不变；GAP-201～207 和 GAP-182～200 全部保持 OPEN，未关闭/合并/重编号；Stage 30 未启动。
+- 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）及 Stage 26/27/28 目录；未修改已验收技术成果；3 个用户 `.miora` 未提交。
+
+---
+
 ## 2026-12-17（TERRAIN-FOUNDATION-04 · Stage 29 ERO-01 开发完成，等待独立审核｜未正式归档）
 
 - 变更类型：新增 + 开发阶段记录（**开发完成 / 等待独立审核**；不修改 `main`、不修改/覆盖 Stage 26/27/28 目录、不正式归档、不启动 Stage 30、不关闭任何 GAP）

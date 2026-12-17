@@ -3,10 +3,20 @@
 > 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base`
 > 分支：`learning/terrain-foundation-04`（基线 `2339c06f8b8953967c77b45e996d132cfea07b8c`，Stage 28 最终 HEAD）
 > 实验目录：`experiments/TerrainFoundation04/`
-> 阶段状态：**开发完成，等待独立审核**（未正式归档）
+> 阶段状态：**已通过独立审核，正式归档**（归档日期 2026-12-17；归档前历史状态：开发完成，等待独立审核（未正式归档）；最终审核提交 SHA `890cd583d6dbf4b588059095983915e24bcc10f2`；不启动 Stage 30）
 > 真实性等级：**P1_KINEMATIC_MASS_TRANSFER**（仅 DEM 几何契约、D8 拓扑、Priority-Flood、汇流与体积/质量代数账本）
 > 日期：2026-12-17（Asia/Shanghai）
-> TASK-06 独立审核修正：修正前 HEAD `50646b17908585657ef0667b09e53fdcbef0a81a`；节点网格改用节点控制面积，`volumeLedger` 检查 15 字段；GAP-201～207 保持 OPEN，不归档/不启动 Stage 30。
+> TASK-06 独立审核修正（历史记录）：修正前 HEAD `50646b17908585657ef0667b09e53fdcbef0a81a`；节点网格改用节点控制面积，`volumeLedger` 检查 15 字段；GAP-201～207 保持 OPEN；TASK-06 当时不归档/不启动 Stage 30，正式归档见下节。
+
+## 0. 正式归档记录（ERO-01-ARCHIVE-01）
+
+- **阶段名称**：Stage 29 / ERO-01。
+- **状态**：已通过独立审核，正式归档；归档日期 2026-12-17（Asia/Shanghai）。
+- **最终审核提交 SHA**：`890cd583d6dbf4b588059095983915e24bcc10f2`。
+- **修正记录**：TASK-06 节点权重与账本几何一致性；TASK-07 交付配置、测试口径与 Landlab 报告一致性；TASK-08 Stage26 保护路径与 D-19 自检。归档不重跑或改写已验收技术验证。
+- **验证**：全量 `100/100 PASS`，文档检查 `21/21 PASS`，D-19 保护检查 PASS；详见 `validation/stage29_test_summary.json` 与 `validation/stage29_docs_check.json`。
+- **真实性等级**：`P1_KINEMATIC_MASS_TRANSFER`；不是完整水文/侵蚀物理模型，未达 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+- **未解决 GAP**：GAP-201～207 与 GAP-182～200 全部 OPEN，详见 `00_Overview/GAPS.md` 与 `STAGE29_GAP.md`。
 
 ## 1. 目标与完成范围
 
@@ -19,7 +29,7 @@ ERO-01 为后续侵蚀、河流冲刷、滑坡、泥石流与沉积模拟建立�
 - **Blender/Three.js 同源验证**：Blender 4.5.10 LTS 4/4、Three.js r160 headless Chrome 10/10；同一 `data/stage29_visualization_payload.json` 构建 289 顶点/512 三角形科学网格，源哈希一致，显示缩放 1:1 不修改科学数据；5×5 填洼前后差异 fixture 用于展示 0→4 m（真实 17×17 窗口填洼深度为 0，不伪造差异）。
 - **文档/证据/测试**：研究、算法、工具、数据契约、质量账本、实验、GAP、报告、证据索引与自动化测试。
 
-**明确未做**：D∞/MFD 数值实现、Depression Breaching 数值实现、真实水文/河流侵蚀/泥沙输运模拟、完整 GIS 投影转换、完整河网分级/流域面提取、植被/道路/桥梁/建筑/隧道耦合、Stage 30 侵蚀引擎、展示性长样片、Stage 29 正式归档。
+**明确未做**：D∞/MFD 数值实现、Depression Breaching 数值实现、真实水文/河流侵蚀/泥沙输运模拟、完整 GIS 投影转换、完整河网分级/流域面提取、植被/道路/桥梁/建筑/隧道耦合、Stage 30 侵蚀引擎、展示性长样片。Stage 29 已于 2026-12-17 通过独立审核并正式归档，见 §0。
 
 ## 2. 交付文件
 
@@ -106,7 +116,7 @@ node tests/run_all.mjs
 
 - 继续使用 `learning/terrain-foundation-04`；不修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；不修改 Stage 26/27/28 已归档/已审核目录；不新建仓库；3 个用户原有未跟踪 `.miora` 文件不提交。
 - 新增 **GAP-201～207 全部 OPEN**；**GAP-182～190、GAP-191～200 及历史 GAP 保持 OPEN**，未关闭/合并/重编号。
-- 不启动 Stage 30、不编写侵蚀引擎/Demo、不把植被/道路/桥梁/建筑/隧道耦合进本阶段、不正式归档 Stage 29。
+- 不启动 Stage 30、不编写侵蚀引擎/Demo、不把植被/道路/桥梁/建筑/隧道耦合进本阶段；归档前不正式归档 Stage 29 的历史约束已由 §0 正式归档记录取代。
 - 真实性：**P1_KINEMATIC_MASS_TRANSFER**；**严禁**声称“已实现真实水文模拟/真实河流侵蚀/真实泥沙输运/已达到 PHYSICS_VALIDATED/ENGINEERING_VALIDATED”。填洼/D8/汇流只是 DEM conditioning 与几何流向拓扑实验，不是完整水文模型。
 
 ## 6. 与历史阶段关系

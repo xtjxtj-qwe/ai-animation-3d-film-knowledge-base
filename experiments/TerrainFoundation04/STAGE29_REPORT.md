@@ -4,10 +4,21 @@
 > 分支：`learning/terrain-foundation-04`（从 `learning/terrain-foundation-03` 最终 HEAD 创建）
 > 基线 SHA：`2339c06f8b8953967c77b45e996d132cfea07b8c`（Stage 28 最终 HEAD）
 > 实验目录：`experiments/TerrainFoundation04/`
-> 阶段状态：**开发完成，等待独立审核**（未正式归档，不启动 Stage 30）
+> 阶段状态：**已通过独立审核，正式归档**（归档日期 2026-12-17；归档前历史状态：开发完成，等待独立审核（未正式归档）；最终审核提交 SHA `890cd583d6dbf4b588059095983915e24bcc10f2`；不启动 Stage 30）
 > 真实性等级：**P1_KINEMATIC_MASS_TRANSFER**
 > 执行/记录日期：2026-12-17（Asia/Shanghai）
-> **TASK-06 独立审核修正**：修正前 HEAD `50646b17908585657ef0667b09e53fdcbef0a81a`；修正内容冻结 HEAD 与最终 HEAD 见交付消息及 `validation/stage29_task06_summary.json`。本任务为 Stage 29 定点修正，不归档、不启动 Stage 30。
+> **TASK-06 独立审核修正（历史记录）**：修正前 HEAD `50646b17908585657ef0667b09e53fdcbef0a81a`；修正内容冻结 HEAD 与最终 HEAD 见交付消息及 `validation/stage29_task06_summary.json`。该任务当时为 Stage 29 定点修正，不归档、不启动 Stage 30；正式归档状态见下节。
+
+## 0. 正式归档记录（ERO-01-ARCHIVE-01）
+
+- **阶段名称**：Stage 29 / ERO-01 地貌侵蚀基本原理与高度场守恒。
+- **状态**：已通过独立审核，正式归档；归档日期 2026-12-17（Asia/Shanghai）。
+- **最终审核提交 SHA**：`890cd583d6dbf4b588059095983915e24bcc10f2`。
+- **归档前状态（历史）**：开发完成，等待独立审核（未正式归档）。
+- **修正记录**：TASK-06 补齐节点控制面积权重与体积账本几何一致性；TASK-07 清理 `package.json` 重复键、测试入口说明与 Landlab 口径；TASK-08 补齐 Stage26 目录保护路径并增加保护列表自检。三项修正均已通过审核，归档不重跑、不改写已验收算法、数据或验证结果。
+- **验证结果**：全量测试 `100/100 PASS`（10 套件，0 FAIL）；文档/引用/索引/GAP/保护检查 `21/21 PASS`；D-19 保护检查 PASS。验证 JSON 绑定代码冻结提交 `efe504e6b9a86681ef1fd7fdf9962468368eda11`，避免自引用。
+- **真实性等级**：`P1_KINEMATIC_MASS_TRANSFER`；仅 DEM 几何契约、D8 拓扑、Priority-Flood、汇流与体积/质量代数账本，不是完整水文/侵蚀/泥沙物理模拟，未达 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+- **保护**：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、Stage 26/27/28 技术成果、已验收算法、真实 DEM、Blender 资产、Three.js 场景与验证结果；GAP-182～207 全部保持 OPEN；未启动 Stage 30。
 
 ## 1. 执行摘要
 
@@ -25,7 +36,7 @@ Stage 29 / ERO-01 已按任务书 TASK-01～08 的顺序完成地形计算基础
 
 - **工作前检查**：确认本地/远端 `learning/terrain-foundation-03` 实际最新 HEAD 为 `2339c06f8b8953967c77b45e996d132cfea07b8c`；工作区仅有用户原有未跟踪 `.miora` 文件（不提交）；从该 SHA 创建/切换到 `learning/terrain-foundation-04`。
 - **`main` 保护**：本地 `main` 与 `origin/main` 均保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；`git diff --name-only 2339c06...HEAD -- experiments/TerrainFoundation01 experiments/TerrainFoundation02 experiments/TerrainFoundation03` 为空（见 `validation/stage29_docs_check.json` 保护检查）。
-- **Stage 26/27/28 保护**：未修改/覆盖已归档 Stage 26/27 目录与已审核 Stage 28 目录；Stage 27 源文件 SHA-256 运行前后均为 `3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194`；未关闭 GAP-182～200；未启动 Stage 30；未正式归档 Stage 29；3 个 `.miora` 文件未提交。
+- **Stage 26/27/28 保护**：未修改/覆盖已归档 Stage 26/27 目录与已审核 Stage 28 目录；Stage 27 源文件 SHA-256 运行前后均为 `3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194`；未关闭 GAP-182～200；未启动 Stage 30；TASK-06 当时未正式归档 Stage 29（已于本次归档任务中更新，见 §0）；3 个 `.miora` 文件未提交。
 - **提交与检查绑定**：内容冻结提交包含全部代码/文档/数据/测试与技术验证证据；`tests/test_documents.mjs` 在内容冻结提交上运行，生成 `validation/stage29_docs_check.json`（`checked_head` 为检查时实际 `git rev-parse HEAD`，即内容冻结提交 SHA），该 JSON 随后单独作为证据提交；最终分支 HEAD 为证据提交 SHA。**交付消息记录修正前 HEAD、内容冻结提交 SHA、最终分支 HEAD SHA 与远端 HEAD SHA**；本报告不把自身提交之后的证据提交 SHA 写成固定常量，以避免**构造性自引用**（检查结果 JSON 的 `checked_head` 指向被检查的内容冻结提交，而非包含该 JSON 的后续提交）。
 - **TASK-06 修正前证据保留**：修正前 HEAD `50646b17908585657ef0667b09e53fdcbef0a81a` 保留全部旧代码/旧账本/旧 JSON；本任务不改 `main`（仍 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`），不改 Stage 26/27/28 目录，Stage 27 源文件 SHA 仍 `3a7199f57f3c48b73048310f46c713a1e0a91c1483ef24c29040a849dd62c194`。历史数值只在修正对照字段中出现，不冒充现行口径。
 
@@ -156,7 +167,7 @@ Stage 29 / ERO-01 已按任务书 TASK-01～08 的顺序完成地形计算基础
 - 未实现：D∞/MFD、破洼、真实侵蚀/泥沙/水文求解、完整河网分级/流域面、标准 GIS 投影/基准转换、GDAL/GRASS/TauDEM 本地运行、RichDEM 数值对照、完整 Blender 材质/视频/Remotion 接口、质量参数标定。
 - 工具异常已记录但未解决为“通用工具可靠性”结论：Whitebox wrapper/BreachDepressions/ASCII 头问题均为本环境/本输入实际观察，后续使用需重新核验版本与输出。
 - 真实窗口填洼深度为 0 是当前 `open_edge` 小窗口结果，不可推广；真实填洼差异显示使用 5×5 合成夹具并明确标注。
-- 本阶段完成状态：**开发完成，等待独立审核**；**真实性等级 P1_KINEMATIC_MASS_TRANSFER**，**不是**真实水文/侵蚀模拟，**未达到** `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`；不关闭历史 GAP、不正式归档、不启动 Stage 30。完成后停止，等待独立复审。
+- 本阶段审核前历史状态：**开发完成，等待独立审核**（未正式归档）；**真实性等级 P1_KINEMATIC_MASS_TRANSFER**，**不是**真实水文/侵蚀模拟，**未达到** `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`；不关闭历史 GAP、不启动 Stage 30。独立审核通过后已正式归档，见 §0。
 
 ## 11. 复现命令
 

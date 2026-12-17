@@ -2800,27 +2800,39 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ### 48.3 课程体系、GAP 与边界
 
-- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；建议后续 Stage 29～35 对应 ERO-01～07，**当前未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3/Stage 29 不启动。
+- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
 - **新增 GAP-191～200 全部 OPEN**（侵蚀核心求解器/数据契约与质量账本、非等距 dx/dy 算法、水力基准、重力失稳、风蚀、冰川/海岸、三维表达、参数台账、工具许可/环境、真实性自动治理）；**GAP-182～190 及历史 GAP 均保持 OPEN**，不关闭/不合并/不重编号。
 - 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、未修改/覆盖 Stage 23～27 归档成果、未新建仓库、未写核心代码/侵蚀引擎/Demo、未把植被/道路/隧道/建筑/桥梁工程耦合混入；与 Stage 26/27 关联为只读初始条件与数据契约，与机械/桥梁通用模块仅保留未来接口关联，不迁移其工程/运动学等级。
 
 ## 49. 第二十九阶段 · 地貌侵蚀基本原理与高度场守恒（Stage 29 / ERO-01）
 
-> 分支 `learning/terrain-foundation-04`；基线 `2339c06f8b8953967c77b45e996d132cfea07b8c`（Stage 28 最终 HEAD）；实验目录 `experiments/TerrainFoundation04/`。阶段状态：**开发完成，等待独立审核**（未正式归档，不启动 Stage 30）。真实性等级 **P1_KINEMATIC_MASS_TRANSFER**（仅 DEM 几何契约、D8 拓扑、Priority-Flood、汇流与体积/质量代数账本；不是真实水文/侵蚀/泥沙模拟；未达 PHYSICS_VALIDATED/ENGINEERING_VALIDATED）。
+> 分支 `learning/terrain-foundation-04`；基线 `2339c06f8b8953967c77b45e996d132cfea07b8c`（Stage 28 最终 HEAD）；实验目录 `experiments/TerrainFoundation04/`。阶段状态：**已通过独立审核，正式归档**（归档日期 2026-12-17；归档前历史状态：开发完成，等待独立审核（未正式归档）；最终审核提交 SHA `890cd583d6dbf4b588059095983915e24bcc10f2`；不启动 Stage 30）。真实性等级 **P1_KINEMATIC_MASS_TRANSFER**（仅 DEM 几何契约、D8 拓扑、Priority-Flood、汇流与体积/质量代数账本；不是真实水文/侵蚀/泥沙模拟；未达 PHYSICS_VALIDATED/ENGINEERING_VALIDATED）。
 
 ### 49.1 交付与实现
 
 - 统一数据契约：`STAGE29_DATA_CONTRACT.md`、`src/grid_contract.js`（`terrain-erosion-grid-v1`；独立 `dx_m`/`dy_m`、`cellArea_m2=dx*dy`、`rowOrder=south_to_north`、`nodata=null`、`samplingLayout=cell_centered|grid_nodes`、来源/许可/精度/真实性/哈希；Stage 27 只读适配）。
 - Stage 27 真实 DEM 只读接入：17×17 节点，`dx=190.332348 m`、`dy=276.35 m`、单格面积 52,598.3443698 m²；物理网格足迹 13,465,176.1586688 m²（16×16），采样计费包络 15,200,921.5228722 m²（17×17）；X 范围 3045.317568 m、Y 4421.6 m；源文件/高程哈希运行前后不变。
 - 算法：`STAGE29_ALGORITHMS.md`、`src/terrain_algorithms.js`：非等距中心/单侧差分坡度坡向、D8 物理坡降与平坦区 BFS/环流检测、Priority-Flood 填洼、Kahn 拓扑汇流累积、体积/填洼/质量代数账本；未实现 D∞/MFD/破洼/侵蚀引擎。
-- 工具调研/对照：`STAGE29_TOOLS.md`；Landlab 2.12.0（3/3 PASS，含非等距 tuple spacing）、WhiteboxTools 二进制 v2.4.0（3/3 PASS，含 BreachDepressions 非物理异常检测并拒绝）；RichDEM/TauDEM/GRASS GIS/GDAL 等未实际运行原因与许可（GPL/MIT）记录清晰。
+- 工具调研/对照：`STAGE29_TOOLS.md`；Landlab 2.12.0（4/4 PASS：LL-01～03 为数值逐格对照，LL-04 为 `cell_area_at_node` 语义差异核对，不宣称面积总和一致）、WhiteboxTools 二进制 v2.4.0（3/3 PASS，含 BreachDepressions 非物理异常检测并拒绝）；RichDEM/TauDEM/GRASS GIS/GDAL 等未实际运行原因与许可（GPL/MIT）记录清晰。
 - 学术参考：`STAGE29_REFERENCES.md` R29-01～R29-06（D8、D∞、MFD、Priority-Flood、伪洼地/内插、有限差分，DOI 经 Crossref 核验）+ O-01～O-08 官方文档/数据；关联研究/算法章节。
 - 真实 DEM/账本：`STAGE29_MASS_LEDGER.md`、`STAGE29_EXPERIMENTS.md`；真实窗口 open_edge 填洼 changed=0/filledVolume=0（仅该小窗口，不推广），账本守恒；5×5 合成洼地中心 0→4 m、体积 400 m³；质量教学算例 ρb=1590 kg/m³、636,000 kg。
 - Blender 4.5.10 LTS（4/4 PASS）与 Three.js r160 headless Chrome（10/10 PASS，7 张截图）读取同一 `data/stage29_visualization_payload.json` 与 `data/compare_square_5x5.json`，科学尺度 1:1、哈希一致、显示不修改科学数据；真实 DEM 填洼差异为 0，差异展示仅用合成夹具，不伪造。
-- 自动化检查：算法 22/22、真实 DEM 6/6、Landlab 3/3、Whitebox 3/3、Blender 4/4、Three.js/跨引擎 10/10；文档/引用/索引/GAP/保护检查结果见 `experiments/TerrainFoundation04/validation/stage29_docs_check.json`（仅结构检查，不代表物理验证）；全量汇总 `validation/stage29_test_summary.json`。
+- 自动化检查：算法 22/22、真实 DEM 6/6、节点权重/汇流 8/8、节点体积账本 7/7、几何负向 15/15、Landlab 4/4、Whitebox 3/3、Blender 4/4、Three.js/跨引擎 10/10、文档 21/21；全量汇总 **100/100 PASS**（`experiments/TerrainFoundation04/validation/stage29_test_summary.json`）；文档/引用/索引/GAP/保护检查见 `validation/stage29_docs_check.json`（仅结构检查，不代表物理验证）。TASK-06/07/08 修正均已纳入最终审核提交 `890cd583d6dbf4b588059095983915e24bcc10f2`。
 
 ### 49.2 GAP、保护与边界
 
 - 新增 **GAP-201～207 全部 OPEN**（D∞/MFD 未实现、破洼/平坦策略、真实 DEM 代表性/局部投影、工具对照/许可、质量参数、三维表达/时间轴、河网/边界策略）；**GAP-182～190、GAP-191～200 及历史 GAP 全部保持 OPEN**，未关闭/合并/重编号。
-- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改/覆盖 Stage 26/27/28 目录；Stage 27 源文件 SHA 不变；3 个用户 `.miora` 未提交；不正式归档 Stage 29、不启动 Stage 30。
-- 证据入口：`experiments/TerrainFoundation04/evidence/EVIDENCE_INDEX.md`、`README.md`、`CONVENTIONS.md`、`STAGE29_GAP.md`、`STAGE29_REPORT.md`。
+- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改/覆盖 Stage 26/27/28 目录；Stage 27 源文件 SHA 不变；3 个用户 `.miora` 未提交；Stage 29 已正式归档，Stage 30 仍未启动。
+- 证据入口：`experiments/TerrainFoundation04/evidence/EVIDENCE_INDEX.md`、`README.md`、`CONVENTIONS.md`、`STAGE29_GAP.md`、`STAGE29_REPORT.md` §0、`validation/stage29_test_summary.json`、`validation/stage29_docs_check.json`。
+
+### 49.3 知识复用入口（后续河流/山体侵蚀、泥石流、地貌沉积）
+
+Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接检索，但不得当作已验证的完整物理模型：
+
+- DEM 数据契约与网格面积权重：`STAGE29_DATA_CONTRACT.md`、`src/grid_contract.js`、`validation/stage29_node_area_weights.json`；明确 `cell_centered` 与 `grid_nodes`，节点控制面积角 A/4、边 A/2、内 A。
+- 坡度与坡向、D8 流向、Priority-Flood、汇流累积：`STAGE29_ALGORITHMS.md`、`src/terrain_algorithms.js`、`validation/stage29_algorithm_tests.json`、`validation/stage29_real_dem_check.json`。
+- 体积与质量账本：`STAGE29_MASS_LEDGER.md`、`validation/stage29_node_volume_ledger.json`、`validation/stage29_task06_summary.json`；`ΔV=Σ((z_after−z_before)*w_k)`，`volumeLedger` 15 字段几何一致性检查。
+- 成熟工具对照：`STAGE29_TOOLS.md`、`validation/landlab_comparison.json`、`validation/whitebox_comparison.json`；Landlab 3 项数值对照 + 1 项语义核对，WhiteboxTools 3/3 含非物理输出拒绝。
+- Blender/Three.js 同源验证：`STAGE29_EXPERIMENTS.md`、`evidence/EVIDENCE_INDEX.md`、`validation/blender_report.json`、`validation/threejs_report.json`；同一 payload、哈希一致、显示不改科学数据。
+- 真实性边界与未解决 GAP：真实性 `P1_KINEMATIC_MASS_TRANSFER`，仅为 DEM 几何/拓扑/代数账本，不是水文/侵蚀/泥沙物理模拟；GAP-201～207 与 GAP-182～200 全部 OPEN，见 `00_Overview/GAPS.md` 与 `experiments/TerrainFoundation04/STAGE29_GAP.md`。
+- Stage 28 依赖：Stage 29 以 Stage 28 最终 HEAD `2339c06f8b8953967c77b45e996d132cfea07b8c` 为基线，继承 ERO-01～07 课程设计与工具调研，Stage 27 真实 DEM 只读接入；不启动 Stage 30、不新增未经审核算法。
