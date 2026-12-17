@@ -2,8 +2,8 @@
 
 ## 文件
 
-- 页面：`stage32_dune_3d.html`（自包含单文件，439484 字节；sha256 `201f3ba6cd6066fdcbc575afe84e8c529e84099aa59d036e3af915fe1173b20e`）。
-- 唯一数据源：`../data/stage32_visualization_payload.json`（schema `stage32-aeolian-visualization-v1`，载荷内哈希 `8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4`，文件 sha256 `fbc9cc1a2895915fb33537e1613215b1a5401aadf24aefbb95bab56f27a2117d`）。
+- 页面：`stage32_dune_3d.html`（自包含单文件，439942 字节；sha256 `8646667899ae29d1ba4418d17bce51e70575c04095930b2e00b8d5863637da6e`）。
+- 唯一数据源：`../data/stage32_visualization_payload.json`（schema `stage32-aeolian-visualization-v1`，载荷内哈希 `c21f93db00931a600d8c9a729576ded9e0bc30fd7c30f9fe5702c805423b74c3`，文件 sha256 `ffbe9d31b2ea2c861434525f12c38e1d0c8825e133aad972743100d66b7f1831`）。
 - 生成脚本：`../scripts/render_stage32_3d.mjs`；日志 `../logs/stage32_render.log`；跨引擎记录 `../validation/stage32_cross_engine_report.json`。
 
 ## 场景与数据

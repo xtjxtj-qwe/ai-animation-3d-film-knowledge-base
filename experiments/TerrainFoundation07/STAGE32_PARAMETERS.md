@@ -20,8 +20,8 @@
 | 坡度因子截断 | f_min/f_max | — | 0.1 / 3.0 | 固定 | 数值保护 | 坡度反馈 | 未单独 | 否 | 否 | 教学 | 防止极端坡面导致非物理暴增 |
 | 时间步长（1D 基准） | dt | s | 500 | 测试 250/500/1000；超限拒绝 | 教学 | 显式 Euler | 测试收敛 | 否 | 数值测试 | 教学 | 受 dtMax 约束 |
 | 时间步长（2D 基准） | dt | s | 300 | 测试 100/200/300；超限拒绝 | 教学 | 显式方向更新 | 稳定性测试 | 否 | 数值测试 | 教学 | 同上 |
-| CFL 系数（1D） | cfl | — | 0.25 | 固定 | 教学体积周转限制 | 1D `dtMax` | 未做 | 否 | 保守测试 | 教学 | 非严格 PDE CFL 定理 |
-| CFL 系数（2D） | cfl | — | 0.25 | 固定 | 教学体积周转限制（基于有效输运距离 `ds=A/W_eff`） | 2D `dtMax` | 45°/非 45°/反向/dx≠dy/grid_nodes/多风向/上限附近接受拒绝（D2-14～D2-20） | 否 | 专项数值测试 | 教学 | 非严格 PDE CFL 定理；`dtMax = min_w cfl·ds_min(w)·h_ref/(q_sat,bound(w)/ρ_bulk)`，坡度因子上界 3 |
+| CFL 系数（1D） | cfl | — | 0.25 | 固定 | 教学参考步长系数（全局最大厚度启发式） | 1D `dtMax` | 未做 | 否 | 保守测试 | 教学 | **非严格 PDE CFL 定理，不保证逐单元周转 ≤ cfl**（薄层/零厚度必然超限，见 D1-16） |
+| CFL 系数（2D） | cfl | — | 0.25 | 固定 | 教学参考步长系数（基于有效输运距离 `ds=A/W_eff` 与全局 `h_ref=max(h_k)`） | 2D `dtMax` | 45°/非 45°/反向/dx≠dy/grid_nodes/多风向/上限附近接受拒绝（D2-14～D2-20）；厚/薄/零混合（D2-22～D2-24） | 否 | 专项数值测试 | 教学 | 非严格 PDE CFL 定理；`dtMax = min_w cfl·ds_min(w)·h_ref/(q_sat,bound(w)/ρ_bulk)`，坡度因子上界 3；`dtMaxGuarantee=none_reference_heuristic_only`，局部周转不保证，负厚度由沙源截断保护 |
 | 上游入流（1D） | q_in,0 | kg m⁻¹ s⁻¹ | 0（基准）/ 0.01（测试） | 仅 1D 边界输入测试 | 合成 | 1D 边界条件 | 未做敏感性 | 否 | 账本测试 | 教学 | 2D 边界入流固定为 0 |
 | 网格（1D） | dx | m | 2 | N=60，单宽 1 m | 合成 | Exner 1D | 未做 dx 收敛 | 否 | 账本/趋势 | 教学 | 未做 1D 网格敏感性 |
 | 网格（2D） | dx, dy | m | 10 / 30 | 20×20；测试 8×7、10×8、12×10、24×20、方形 20×20 等；斜向风按 `ds=A/(|cx|Ly+|cy|Lx)` 使用各单元实际控制面积/跨度 | Stage29 非等距约定 | Exner 2D | 粗/细网格方向与守恒对照；斜向风稳定性对照 | 否 | 部分网格敏感性 | 教学 | 物理尺度非真实场地；`ds` 随网格宽高比与风向变化 |
@@ -42,7 +42,7 @@
 - 有限/充足沙源：`finite_supply` (0.05 m 薄层，斜率反馈 0)、`limited_supply` vs `abundant_supply`（基线 0.02 vs 5 m）。
 - 风向：1D `reverse_wind`；2D `rotated_north`、`alternating_east_then_north`、`oblique_ne_225`（45°）、`oblique_sequence_225_300`（多斜向风序列）。
 - 网格/布局：`D2-06` grid_nodes 权重；`D2-10` 不同分辨率；`D2-05` NoData；`D2-17` dx≠dy 45° 斜向；`D2-18` grid_nodes 45° 斜向（角点最小 `ds` 控制）。
-- 稳定性：`D1-10`、`D2-09` 超限拒绝与时间步收敛；`D2-14`～`D2-20` 斜向风 `dtMax` 独立复算与上限附近接受/拒绝。
+- 稳定性：`D1-10`、`D2-09` 超限拒绝与时间步收敛；`D2-14`～`D2-20` 斜向风 `dtMax` 独立复算与上限附近接受/拒绝；**稳定性口径（TASK-STAGE32-FIX-02）**：`D1-16/17`、`D2-22`～`D2-24` 与 `mixed_thickness` / `mixed_thickness_oblique_225` 导出实验验证厚/薄/零混合下名义周转比超 `cfl`、沙源截断保非负、账本闭合；`h_ref=max(h_k)` 定位为教学参考步长启发式（`dtMaxGuarantee=none_reference_heuristic_only`），并输出 `hRef_m`、`minPositiveThickness_m`、`zeroThicknessCellCount`、`maxNominalTurnoverRatio_initial`、`cellsExceedingCflTurnover_initial` 诊断。
 - 夹零语义：`D1-14` 纯函数强制超量、`D1-15`/`D2-21` 实跑触发；`clampedVolume_m3 >= 0` 且不进入账本。
 - 元胞自动机对照：`validation/stage32_ca_comparison.json`；CA 参数全部为合成未标定，仅做结构/方向对照与整数质量守恒验证（`CA-01`～`CA-09`）；`CA-08`/`CA-09` 验证离散初始状态与量化误差分离。
 

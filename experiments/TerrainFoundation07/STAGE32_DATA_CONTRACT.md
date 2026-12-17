@@ -56,7 +56,8 @@
 ### 2.2 1D 输入/输出（`simulateDune1D`）
 
 - 输入：`sandThickness_m[]`（m，非负有限）、`dx_m`、`width_m`、`xOrigin_m`、`substrate_m[]?`（默认 `0`，即 `z=h` 或给定固定基底）、`windDirection`（`+1`：向 `+x` 即西风向东；`-1`：向 `-x`）、`windSpeed_m_s`/`referenceHeight_m`/`roughnessLength_m` 或直接 `frictionVelocity_m_s`、`grainDiameter_m`、`grainDensity_kg_m3`、`airDensity_kg_m3`、`thresholdA`、`C_B`、`bulkDensity_kg_m3`、`saturationLength_m`、`dt_s`、`steps`、`upstreamInflow_kg_m_s`（上游边界输入，kg/s，默认 0）、`slopeWindFeedbackBeta`、`sampleEvery`、`enforceStability`、`cfl`。
-- 输出：`x_m[]`、`dx_m`、`windDirection`、`initialThickness_m[]`、`sandThickness_m[]`、`substrate_m[]`、`bedElevation_m[]`（=基底+沙层厚度）、`snapshots[]`、`transport{...}`、`migration{...}`、`ledger{...}`、`stepLedgers[]`、`numerical{dt_s,steps,totalTime_s,dtMax_s,cfl,enforceStability,timeIntegration}`、`params{...}`、`truthfulness`、`processScope`。
+- 输出：`x_m[]`、`dx_m`、`windDirection`、`initialThickness_m[]`、`sandThickness_m[]`、`substrate_m[]`、`bedElevation_m[]`（=基底+沙层厚度）、`snapshots[]`、`transport{...}`、`migration{...}`、`ledger{...}`、`stepLedgers[]`、`numerical{dt_s,steps,totalTime_s,dtMax_s,cfl,enforceStability,dtMaxBasis,dtMaxGuarantee,providesLocalTurnoverGuarantee,sourceSupplyTruncationPreventsNegativeThickness,hRef_m,minPositiveThickness_m,zeroThicknessCellCount,maxNominalTurnoverRatio_initial,cellsExceedingCflTurnover_initial,maxNominalTurnoverRatio,cellsEverExceedingCflTurnover,timeIntegration}`、`params{...}`、`truthfulness`、`processScope`。
+- `numerical.dtMaxBasis='teaching_reference_step_heuristic_global_max_thickness'`；`dtMaxGuarantee='none_reference_heuristic_only'`；`providesLocalTurnoverGuarantee=false`。`hRef_m` 为全局最大沙层厚度（参考启发式用），诊断字段（`maxNominalTurnoverRatio_initial` 等）如实记录名义单步周转比可超过 `cfl` 的单元数（TASK-STAGE32-FIX-02）。
 - `ledger` 字段（FIX-01）：`initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3, boundaryOutflowVolume_m3, erosionVolume_m3, depositionVolume_m3, clampedVolume_m3（非负夹零诊断量）, clampedEvents, residual_m3, balanceError_m3, sourceExhaustedEvents`。
 
 ### 2.3 2D 输入/输出（`simulateDune2D`）
@@ -69,9 +70,9 @@
   - `wind{base, uniqueWinds[]}`。
   - `transport{qSat_kg_m_s, qSatLocalMeanLast_kg_m_s, frictionVelocity_m_s, thresholdFrictionVelocity_m_s, saturationLength_m, slopeWindFeedbackBeta, qSatBound_kg_m_s, thresholdExceededAny}`。
   - `migration{initialCentroid, finalCentroid, centroidDisplacementX_m, centroidDisplacementY_m, centroidVelocityX_m_s, centroidVelocityY_m_s}`。
-  - `ledger{...}`、`stepLedgers[]`、`numerical{dt_s,steps,totalTime_s,dtMax_s,cfl,enforceStability,dtMaxBasis,minEffectiveTransportDistance_m,minSpan_m,dtMaxByWind[],scheme}`、`params{...}`、`truthfulness`、`processScope`。
+  - `ledger{...}`、`stepLedgers[]`、`numerical{dt_s,steps,totalTime_s,dtMax_s,cfl,enforceStability,dtMaxBasis,dtMaxGuarantee,providesLocalTurnoverGuarantee,sourceSupplyTruncationPreventsNegativeThickness,hRef_m,minPositiveThickness_m,zeroThicknessCellCount,maxNominalTurnoverRatio_initial,cellsExceedingCflTurnover_initial,maxNominalTurnoverRatio,cellsEverExceedingCflTurnover,minEffectiveTransportDistance_m,minSpan_m,dtMaxByWind[],scheme}`、`params{...}`、`truthfulness`、`processScope`。
   - `ledger` 字段（FIX-01）：同 1D，含 `clampedVolume_m3`（非负）、`clampedEvents`、`externalSourceInputVolume_m3`、`residual_m3`、`balanceError_m3`、`sourceExhaustedEvents`。
-  - `numerical.dtMaxBasis='volume_turnover_effective_transport_distance'`；`minEffectiveTransportDistance_m` 为所有风向/有效控制体最小 `ds=A_k/(|cx|Ly+|cy|Lx)`；`dtMaxByWind[]` 每项 `{fromDeg, towardDeg, frictionVelocity_m_s, minEffectiveTransportDistance_m, limitingCellIndex, qSatBound_kg_m_s, dtMax_s}`（FIX-02）。`minSpan_m` 仅作参考，不用于上限。
+  - `numerical.dtMaxBasis='teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness'`、`dtMaxGuarantee='none_reference_heuristic_only'`、`providesLocalTurnoverGuarantee=false`；`minEffectiveTransportDistance_m` 为所有风向/有效控制体最小 `ds=A_k/(|cx|Ly+|cy|Lx)`；`dtMaxByWind[]` 每项 `{fromDeg, towardDeg, frictionVelocity_m_s, minEffectiveTransportDistance_m, limitingCellIndex, qSatBound_kg_m_s, dtMax_s}`（FIX-02）。`minSpan_m` 仅作参考，不用于上限。**该上限不保证所有控制体单步周转 ≤ cfl**（薄层/零厚度单元名义周转比必然超限，见诊断字段）；负厚度由有限沙源截断防止（`sourceSupplyTruncationPreventsNegativeThickness=true`）。
 - 面通量内部量：`Qx[H*(W-1)]`（x 面，带符号 kg/s）、`Qy[(H-1)*W]`（y 面，带符号 kg/s），仅用于单步计算；对外暴露 `fluxMagnitude_kg_m_s[k]=Q_out/W_eff`。
 
 ### 2.4 CA 对照字段（`simulateSlabCA`）

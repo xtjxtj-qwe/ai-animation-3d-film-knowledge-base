@@ -174,18 +174,27 @@ Q_i=q_i\,w,\qquad A_i=\Delta x\,w
 
 风向 `windDirection=-1` 时数组按风向上游重排计算后逆序还原；`x_m` 保持原坐标系，位移符号按风向记录。
 
-### 2.3 稳定性条件
+### 2.3 参考步长启发式与真实保证范围（TASK-STAGE32-FIX-02 复核）
 
-显式更新以沙层体积周转分数为 CFL 约束：
+1D 使用的步长上限为
 
 \[
-\Delta t \le \mathrm{cfl}\cdot\frac{\Delta x\,h_{\mathrm{ref}}}{q_{\mathrm{sat,bound}}/\rho_{\mathrm{bulk}}}
+\Delta t_{\max} = \mathrm{cfl}\cdot\frac{\Delta x\,h_{\mathrm{ref}}}{q_{\mathrm{sat,bound}}/\rho_{\mathrm{bulk}}},\qquad h_{\mathrm{ref}}=\max_i h_i
 \]
 
-`h_ref=max(h_i)`，`cfl` 默认 0.25；因坡度反馈因子上界 3，`q_sat,bound` 用 `3u*` 的 Bagnold 通量保守估计（`beta=0` 时用基础 `q_sat`）。超过 `dtMax_s` 直接抛 `RangeError`，不降标准。该约束为教学模型体积周转限制，不是完整 PDE CFL 定理。
+`cfl` 默认 0.25；因坡度反馈因子上界 3，`q_sat,bound` 用 `3u*` 的 Bagnold 通量保守估计（`beta=0` 时用基础 `q_sat`）。超过 `dtMax_s` 直接抛 `RangeError`，不降标准（阈值与旧版一致，未借修正放宽）。
+
+**科学口径（必须遵守）**：
+
+- `h_ref = max(h_i)` 是**全局最大沙层厚度**。对任意有效单元 `i`（控制体体积 `A·h_i`、输运距离 `dx`），名义单步周转比 `ratio_i = Δt·q_bound/(ρ_bulk·dx·h_i)`。当 `h_i < h_ref` 时 `ratio_i > cfl`（严格推导：`ratio_i = cfl·(h_ref/h_i) > cfl`）。因此**该公式不能支持“所有控制体的单步沙量周转比例不超过 cfl 倍”的结论**，禁止再作此宣称。
+- 该公式保留为**教学参考步长启发式**，定位为对最厚单元的名义周转参考，不是局部稳定性证明，也不是严格 PDE CFL 定理。`numerical.dtMaxGuarantee='none_reference_heuristic_only'`、`providesLocalTurnoverGuarantee=false`。
+- 薄层与零厚度单元由**有限沙源截断**防止负厚度（`sourceSupplyTruncationPreventsNegativeThickness=true`，`sourceExhaustedEvents`），这是质量守恒保护而非稳定性证明。
+- 诊断字段如实暴露：`hRef_m`、`minPositiveThickness_m`、`zeroThicknessCellCount`、`maxNominalTurnoverRatio_initial`、`cellsExceedingCflTurnover_initial`、`maxNominalTurnoverRatio`（逐步最大值，含坡度反馈后的局地通量）、`cellsEverExceedingCflTurnover`。
+- 未实现方案 A（逐单元局部步长约束 `dt_k = cfl·dx·h_k/(q_bound/ρ)` 取全局最小），已追加记录于 `STAGE32_GAP.md` 第 11 条（仅追加，不改历史 GAP）。
 
 ### 2.4 输出与账本
 
+- `numerical`：`dt_s, steps, totalTime_s, dtMax_s, cfl, enforceStability, dtMaxBasis='teaching_reference_step_heuristic_global_max_thickness', dtMaxGuarantee='none_reference_heuristic_only', providesLocalTurnoverGuarantee=false, sourceSupplyTruncationPreventsNegativeThickness=true, hRef_m, minPositiveThickness_m, zeroThicknessCellCount, maxNominalTurnoverRatio_initial, cellsExceedingCflTurnover_initial, maxNominalTurnoverRatio, cellsEverExceedingCflTurnover, timeIntegration`。
 - `ledger`: `initialVolume_m3`, `finalVolume_m3`, `boundaryInflowVolume_m3`, `boundaryOutflowVolume_m3`, `erosionVolume_m3`, `depositionVolume_m3`, `clampedVolume_m3`（非负夹零量，诊断用）, `clampedEvents`, `residual_m3`, `sourceExhaustedEvents`。
 - `stepLedgers`: 每一步一条记录，字段 `step, time_s, initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3, boundaryOutflowVolume_m3, erosionVolume_m3, depositionVolume_m3, clampedVolume_m3, residual_m3`；逐步残差 `residual = initial + inflow - outflow - final`。注意：`erosion/deposition` 是过程量（可能大于净变化），且与 `residual` 无直接恒等关系；`clampedVolume_m3` 是非负夹零诊断量（基准实验中量级 ~1e−18 m³，不是质量源，也不计入输入/输出/侵蚀）。
 - 闭合关系：`residual = initial + inflow - outflow - final`；另由更新式：`final = initial + inflow - outflow + deposition - erosion`。
@@ -218,18 +227,19 @@ Q_i=q_i\,w,\qquad A_i=\Delta x\,w
 
 `windSequence=[{fromDeg, steps, frictionVelocity_m_s|windSpeed_m_s?}, ...]` 按每步展开；总步数不足时重复最后一项，超出截断；每步重新计算方向、`u*`、`q_sat` 与坡度反馈。用于风向旋转/交替实验。
 
-### 3.4 稳定性与账本（FIX-02 修正）
+### 3.4 参考步长启发式与真实保证范围（TASK-STAGE32-FIX-02 复核）
 
 实际输运距离由有效过流宽度决定：`W_eff = |cx|·Ly + |cy|·Lx`，`ds_k = A_k / W_eff`（并非固定 `minSpan`）。对风序列中**每一个**不同风状态 `w`（`fromDeg/towardDeg/u*/q_sat` 去重）与**每一个有效控制体** `k` 计算 `ds_k(w)`，取最小值 `ds_min(w)`；结合坡度反馈因子上界 3 的保守通量上界 `q_sat,bound(w) = Bagnold(3u*_w)`（`beta=0` 时用 `q_sat(w)`）：
 
 \[
 \Delta t_{\max} = \min_{w \in \text{schedule}} \frac{\mathrm{cfl}\cdot ds_{\min}(w)\cdot h_{\mathrm{ref}}}{q_{\mathrm{sat,bound}}(w)/\rho_{\mathrm{bulk}}},\qquad
-ds_k(w)=\frac{A_k}{|c_x|L_y+|c_y|L_x}
+ds_k(w)=\frac{A_k}{|c_x|L_y+|c_y|L_x},\qquad h_{\mathrm{ref}}=\max_k h_k
 \]
 
 - `cell_centered`、`grid_nodes`（边界角/边单元用各自 `controlSpans32` 的面积与跨度）、非等距 `dx/dy`、NoData（仅有效单元参与）统一通过控制体面积/跨度处理，无 45° 硬编码系数。
 - 对轴对齐风：`cx=±1` 时 `ds=dx`，`cy=±1` 时 `ds=dy`，与旧 `minSpan` 一致；斜向风时 `ds` 由实际方向决定（如方形网格 45° 为 `dx/√2`，而 `dx≠dy` 的 45° 可能大于 `min(dx,dy)`）。
-- 该限制是**教学模型显式体积周转稳定性条件**（限制单步通量交换不超过控制体沙量的 cfl 倍），**不是严格 PDE CFL 定理**；超限抛 `RangeError`，不降标准。`numerical` 输出 `dtMax_s`、`dtMaxBasis='volume_turnover_effective_transport_distance'`、`minEffectiveTransportDistance_m`、`minSpan_m`（仅参考）与 `dtMaxByWind`（每风状态的 `minDs`、限制单元 `limitingCellIndex`、`qSatBound`、`dtMax_s`）。
+- **科学口径（必须遵守）**：`ds` 修正解决的是“输运距离取错”，**不解决** `h_ref = max(h_k)` 的全局厚度问题。对任意 `h_k < h_ref` 的有效单元，名义单步周转比 `ratio_k = Δt·q_bound/(ρ_bulk·ds_k·h_k) = cfl·(ds_min/ds_k)·(h_ref/h_k) ≥ cfl·(h_ref/h_k) > cfl`。因此该式**不能**宣称“所有控制体单步沙量周转 ≤ cfl”，仅为**教学参考步长启发式**；`numerical.dtMaxGuarantee='none_reference_heuristic_only'`、`providesLocalTurnoverGuarantee=false`。负厚度由有限沙源截断防止（`sourceSupplyTruncationPreventsNegativeThickness=true`），属质量守恒保护而非稳定性证明。超限仍抛 `RangeError`，不降标准。
+- `numerical` 输出：`dtMax_s`、`dtMaxBasis='teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness'`、`dtMaxGuarantee`、`providesLocalTurnoverGuarantee`、`sourceSupplyTruncationPreventsNegativeThickness`、`hRef_m`、`minPositiveThickness_m`、`zeroThicknessCellCount`、`maxNominalTurnoverRatio_initial`、`cellsExceedingCflTurnover_initial`、`maxNominalTurnoverRatio`、`cellsEverExceedingCflTurnover`、`minEffectiveTransportDistance_m`、`minSpan_m`（仅参考）与 `dtMaxByWind`（每风状态的 `minEffectiveTransportDistance_m`、限制单元 `limitingCellIndex`、`qSatBound_kg_m_s`、`dtMax_s`）。
 - 账本：`residual = initial - boundaryOutflow - final`（`boundaryInflow=0`, `externalSourceInput=0`；有限沙源为初始厚度）。同时记录 `erosionVolume_m3`、`depositionVolume_m3`、`clampedVolume_m3`（非负诊断量，不进入账本）、`clampedEvents`、`sourceExhaustedEvents`。测试同时检查 `initial - outflow - final` 闭合与最终厚度非负。
 
 `stepLedgers` 每步记录 `step, time_s, windFromDeg, initialVolume_m3, finalVolume_m3, boundaryInflowVolume_m3(=0), boundaryOutflowVolume_m3, externalSourceInputVolume_m3(=0), erosionVolume_m3, depositionVolume_m3, clampedVolume_m3, residual_m3`；`residual_m3 = stepVolBefore - stepOutflowVol - stepVolAfter`（双精度量级 ~1e−11 m³ 或更小）。测试 `D2-13` 核对步数完整、逐步残差闭合、逐步汇总等于总账。

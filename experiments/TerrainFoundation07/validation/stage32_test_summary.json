@@ -1,6 +1,6 @@
 {
   "stage": "Stage32",
-  "generated_at_utc": "2026-12-17T15:03:16.393Z",
+  "generated_at_utc": "2026-12-17T15:15:57.350Z",
   "node_version": "v22.23.4",
   "groups": [
     {
@@ -240,8 +240,8 @@
     },
     {
       "name": "D1_exner_1d_dune",
-      "total": 15,
-      "passed": 15,
+      "total": 17,
+      "passed": 17,
       "failed": 0,
       "results": [
         {
@@ -550,13 +550,66 @@
             "unit": "m3",
             "tolerance": 1e-18
           }
+        },
+        {
+          "name": "D1-16 稳定性口径（厚/薄/零沙混合）：全局 h_ref 仅为参考步长启发式，薄层周转超 cfl 由沙源截断保证非负",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "n": 50,
+              "thickCell_m": 2,
+              "thin_m": 0.0001,
+              "zeroCells": 1,
+              "dt_s": 100,
+              "steps": 40
+            },
+            "expected": {
+              "hRef_m": 2,
+              "dtMax_s": 68336.32653061225,
+              "thinRatio": 7.316752675840979,
+              "guarantees": false
+            },
+            "actual": {
+              "dtMax_s": 68336.32653061225,
+              "maxNominalTurnoverRatio_initial": 7.316752675840979,
+              "cellsExceedingCflTurnover_initial": 48,
+              "sourceExhaustedEvents": 1754,
+              "residual": 7.993605777301127e-15,
+              "maxStepResidual": 1.7763568394002505e-14
+            },
+            "unit": "s / - / m3",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D1-17 稳定性口径：零厚度单元不侵蚀，参考上限附近 dt 接受/拒绝且逐步账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "zeroCells": 10,
+              "baseThickness_m": 0.5
+            },
+            "expected": {
+              "dtMax": 17084.081632653062,
+              "aboveRejected": true,
+              "zeroCellsUnchanged": true
+            },
+            "actual": {
+              "dtMax_s": 17084.081632653062,
+              "rejected": true,
+              "maxStepResidual": 7.105427357601002e-15,
+              "residual": -3.552713678800501e-15
+            },
+            "unit": "s / m3",
+            "tolerance": 1e-8
+          }
         }
       ]
     },
     {
       "name": "D2_exner_2d_dune",
-      "total": 21,
-      "passed": 21,
+      "total": 24,
+      "passed": 24,
       "failed": 0,
       "results": [
         {
@@ -1021,6 +1074,120 @@
             "unit": "m3",
             "tolerance": 1e-18
           }
+        },
+        {
+          "name": "D2-22 稳定性口径：非等距网格厚/薄/零混合，参考启发式口径、薄层周转超 cfl、截断保非负与逐步账本",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "W": 12,
+              "H": 10,
+              "dx": 10,
+              "dy": 30,
+              "thick_m": 3,
+              "thin_m": 0.0001,
+              "zeroCells": 16,
+              "dt_s": 100,
+              "steps": 48
+            },
+            "expected": {
+              "dtMax_s": 18982.312925170067,
+              "thinRatio": 39.51046444954129,
+              "guarantees": false
+            },
+            "actual": {
+              "dtMax_s": 18982.312925170067,
+              "maxNominalTurnoverRatio_initial": 39.51046444954129,
+              "cellsExceedingCflTurnover_initial": 103,
+              "sourceExhaustedEvents": 5277,
+              "maxStepResidual": 1.4779288903810084e-12,
+              "residual": -1.5916157281026244e-12,
+              "rejected": true
+            },
+            "unit": "s / - / m3",
+            "tolerance": 1e-7
+          }
+        },
+        {
+          "name": "D2-23 稳定性口径：grid_nodes 边界控制体 + 斜向风 + 混合厚度，角点 ds 控制上限、附近接受/拒绝、逐步账本闭合",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "layout": "grid_nodes",
+              "dx": 10,
+              "dy": 30,
+              "fromDeg": 225,
+              "thick_m": 2,
+              "thin_m": 0.0001,
+              "zeroCells": 2
+            },
+            "expected": {
+              "cornerDs": 5.303300858899107,
+              "dtMax_s": 9206.119473246092
+            },
+            "actual": {
+              "dtMax_s": 9206.119473246092,
+              "limitingCellIndex": 0,
+              "maxNominalTurnoverRatio_initial": 108.62340021831136,
+              "cellsExceedingCflTurnover_initial": 2,
+              "maxStepResidual": 1.0913936421275139e-11,
+              "rejected": true,
+              "residual": 7.275957614183426e-12
+            },
+            "unit": "m / s / m3",
+            "tolerance": 1e-9
+          }
+        },
+        {
+          "name": "D2-24 稳定性口径：多风向斜向风序列（225°/300°）+ 非等距 + 混合厚度，上限覆盖全部风向、逐风诊断与账本",
+          "status": "PASS",
+          "detail": {
+            "input": {
+              "W": 10,
+              "H": 8,
+              "dx": 10,
+              "dy": 30,
+              "sequence": [
+                [
+                  225,
+                  0.45
+                ],
+                [
+                  300,
+                  0.5
+                ]
+              ],
+              "thick_m": 2.5,
+              "thin_m": 0.0001,
+              "zeroCells": 2,
+              "dt_s": 200
+            },
+            "expected": {
+              "dtMax_s": 15317.822763370727
+            },
+            "actual": {
+              "dtMax_s": 15317.822763370727,
+              "byWind": [
+                {
+                  "fromDeg": 225,
+                  "dtMax_s": 23015.29868311523,
+                  "minDs": 10.606601717798213
+                },
+                {
+                  "fromDeg": 300,
+                  "dtMax_s": 15317.822763370727,
+                  "minDs": 9.683428667784534
+                }
+              ],
+              "maxNominalTurnoverRatio_initial": 81.60428667376317,
+              "cellsExceedingCflTurnover_initial": 77,
+              "maxStepResidual": 6.821210263296962e-13,
+              "rejected": true,
+              "residual": -3.410605131648481e-13
+            },
+            "unit": "s / - / m3",
+            "tolerance": 1e-7
+          }
         }
       ]
     },
@@ -1242,8 +1409,8 @@
           "status": "PASS",
           "detail": {
             "input": "data/stage32_visualization_payload.json",
-            "expected": "8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4",
-            "actual": "8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4",
+            "expected": "c21f93db00931a600d8c9a729576ded9e0bc30fd7c30f9fe5702c805423b74c3",
+            "actual": "c21f93db00931a600d8c9a729576ded9e0bc30fd7c30f9fe5702c805423b74c3",
             "unit": "sha256",
             "tolerance": "exact"
           }
@@ -1331,7 +1498,7 @@
       ]
     }
   ],
-  "total": 62,
-  "passed": 62,
+  "total": 67,
+  "passed": 67,
   "failed": 0
 }

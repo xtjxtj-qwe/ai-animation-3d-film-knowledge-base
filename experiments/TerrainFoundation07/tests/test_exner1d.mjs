@@ -1,6 +1,6 @@
 import { makeRunner, assert, assertClose, assertThrows } from './helpers.mjs';
 import { simulateDune1D, makeDuneProfile, sandCentroid1D } from '../src/exner1d.js';
-import { thresholdFrictionVelocity } from '../src/wind.js';
+import { thresholdFrictionVelocity, bagnoldMassFlux } from '../src/wind.js';
 import { applyThicknessDelta } from '../src/thickness_update.js';
 
 const BASE = {
@@ -251,6 +251,77 @@ export function runDune1DTests() {
     assert(res.stepLedgers.every((x) => x.clampedVolume_m3 >= 0), 'step clamped non-negative');
     assertClose(sumStepClamped, L.clampedVolume_m3, 1e-24, 'step clamped sums to total');
     return { input: { thickness_m: 0.0162, dt_s: 175, steps: 200 }, expected: 'clampedEvents>0, clampedVolume>=0, residual=identity', actual: { clampedEvents: L.clampedEvents, clampedVolume: L.clampedVolume_m3, residual: L.residual_m3 }, unit: 'm3', tolerance: 1e-18 };
+  });
+
+  r.check('D1-16 稳定性口径（厚/薄/零沙混合）：全局 h_ref 仅为参考步长启发式，薄层周转超 cfl 由沙源截断保证非负', () => {
+    const n = 50;
+    const thickness = new Array(n).fill(1e-4);
+    thickness[10] = 2; // thick cell controls h_ref
+    thickness[25] = 0; // zero-thickness cell
+    const res = simulateDune1D({
+      sandThickness_m: thickness, dx_m: 2, saturationLength_m: 5,
+      frictionVelocity_m_s: 0.5, dt_s: 100, steps: 40, slopeWindFeedbackBeta: 0, sampleEvery: 20
+    });
+    const num = res.numerical;
+    assert(num.dtMaxBasis === 'teaching_reference_step_heuristic_global_max_thickness', 'basis label');
+    assert(num.dtMaxGuarantee === 'none_reference_heuristic_only', 'no guarantee label');
+    assert(num.providesLocalTurnoverGuarantee === false, 'does not claim local turnover guarantee');
+    assert(num.sourceSupplyTruncationPreventsNegativeThickness === true, 'truncation safeguard flag');
+    assertClose(num.hRef_m, 2, 1e-15, 'hRef = global max thickness');
+    assertClose(num.minPositiveThickness_m, 1e-4, 1e-18, 'min positive thickness');
+    assert(num.zeroThicknessCellCount === 1, 'zero thickness cells counted');
+    // Independent check of the reference heuristic and the thin-cell nominal turnover ratio.
+    const ut = thresholdFrictionVelocity({ grainDiameter_m: 0.00025, grainDensity_kg_m3: 2650, airDensity_kg_m3: 1.225, A: 0.1 });
+    const qBound = bagnoldMassFlux({ frictionVelocity_m_s: 0.5, thresholdFrictionVelocity_m_s: ut, C_B: 1.5, airDensity_kg_m3: 1.225 });
+    const qv = qBound / 1600;
+    const expectedDtMax = (0.25 * 2 * 2) / qv;
+    assertClose(num.dtMax_s, expectedDtMax, 1e-9, 'dtMax uses global hRef=2');
+    const thinRatio = (100 * qv) / (2 * 1e-4);
+    assert(thinRatio > 0.25, 'thin cell nominal turnover far exceeds cfl');
+    assertClose(num.maxNominalTurnoverRatio_initial, thinRatio, 1e-9, 'reported max nominal turnover ratio');
+    assert(num.cellsExceedingCflTurnover_initial > 0, 'reported count of cells exceeding cfl');
+    // Actual behavior: finite-supply truncation keeps thickness non-negative and ledger closed.
+    assert(res.ledger.sourceExhaustedEvents > 0, 'supply truncation activated');
+    assert(res.sandThickness_m.every((h) => h >= 0), 'thickness non-negative after run');
+    assertClose(res.ledger.residual_m3, 0, 1e-9, 'ledger closed');
+    assert(res.stepLedgers.length === 40, 'one step ledger per step');
+    let maxStepResidual = 0;
+    for (const s of res.stepLedgers) {
+      maxStepResidual = Math.max(maxStepResidual, Math.abs(s.residual_m3));
+      assert(s.initialVolume_m3 >= 0 && s.finalVolume_m3 >= 0, 'step volumes non-negative');
+    }
+    assert(maxStepResidual < 1e-9, 'per-step residuals closed');
+    assert(res.ledger.erosionVolume_m3 <= res.ledger.initialVolume_m3 + 1e-9, 'erosion bounded by initial sand');
+    return { input: { n, thickCell_m: 2, thin_m: 1e-4, zeroCells: 1, dt_s: 100, steps: 40 }, expected: { hRef_m: 2, dtMax_s: expectedDtMax, thinRatio, guarantees: false }, actual: { dtMax_s: num.dtMax_s, maxNominalTurnoverRatio_initial: num.maxNominalTurnoverRatio_initial, cellsExceedingCflTurnover_initial: num.cellsExceedingCflTurnover_initial, sourceExhaustedEvents: res.ledger.sourceExhaustedEvents, residual: res.ledger.residual_m3, maxStepResidual }, unit: 's / - / m3', tolerance: 1e-9 };
+  });
+
+  r.check('D1-17 稳定性口径：零厚度单元不侵蚀，参考上限附近 dt 接受/拒绝且逐步账本闭合', () => {
+    const n = 40;
+    const thickness = new Array(n).fill(0.5);
+    for (let i = 0; i < 10; i++) thickness[i] = 0; // leading zero-thickness cells
+    const base = {
+      sandThickness_m: thickness, dx_m: 2, saturationLength_m: 5,
+      frictionVelocity_m_s: 0.5, steps: 5, sampleEvery: 5, slopeWindFeedbackBeta: 0
+    };
+    const probe = simulateDune1D({ ...base, dt_s: 1, steps: 1 });
+    assert(probe.numerical.zeroThicknessCellCount === 10, 'ten zero-thickness cells');
+    const dtMax = probe.numerical.dtMax_s;
+    let rejected = false;
+    try {
+      simulateDune1D({ ...base, dt_s: dtMax * (1 + 1e-6) });
+    } catch (e) {
+      rejected = /dtMax_s/.test(e.message);
+    }
+    assert(rejected, 'dt just above heuristic rejected');
+    const acc = simulateDune1D({ ...base, dt_s: dtMax * (1 - 1e-6) });
+    assert(acc.stepLedgers.length === 5, 'accepted near-limit run completed');
+    assert(acc.sandThickness_m.every((h) => h >= 0), 'thickness non-negative');
+    assert(acc.sandThickness_m.slice(0, 10).every((h) => h === 0), 'zero cells neither erode nor gain sand in uniform wind');
+    assert(acc.ledger.residual_m3 === 0 || Math.abs(acc.ledger.residual_m3) < 1e-8, 'ledger closed');
+    let maxStepResidual = 0;
+    for (const s of acc.stepLedgers) maxStepResidual = Math.max(maxStepResidual, Math.abs(s.residual_m3));
+    assert(maxStepResidual < 1e-8, 'per-step residuals closed');
+    return { input: { zeroCells: 10, baseThickness_m: 0.5 }, expected: { dtMax, aboveRejected: true, zeroCellsUnchanged: true }, actual: { dtMax_s: dtMax, rejected, maxStepResidual, residual: acc.ledger.residual_m3 }, unit: 's / m3', tolerance: 1e-8 };
   });
 
   return r.results;

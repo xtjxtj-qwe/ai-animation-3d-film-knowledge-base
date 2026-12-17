@@ -1,7 +1,7 @@
 {
   "schema": "stage32-aeolian-visualization-v1",
   "scenario": "stage32-synthetic-dune-single-east-wind",
-  "generated_at_utc": "2026-12-17T15:03:06.255Z",
+  "generated_at_utc": "2026-12-17T15:15:51.823Z",
   "data_source": "data/stage32_visualization_payload.json",
   "scientific_data_modified_by_display": false,
   "truthfulness": "P2_EMPIRICAL_PROCESS",
@@ -10586,7 +10586,17 @@
     "dtMax_s": 24728.002386687433,
     "cfl": 0.25,
     "enforceStability": true,
-    "dtMaxBasis": "volume_turnover_effective_transport_distance",
+    "dtMaxBasis": "teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness",
+    "dtMaxGuarantee": "none_reference_heuristic_only",
+    "providesLocalTurnoverGuarantee": false,
+    "sourceSupplyTruncationPreventsNegativeThickness": true,
+    "hRef_m": 2.848975329448738,
+    "minPositiveThickness_m": 2.393122067215204e-8,
+    "zeroThicknessCellCount": 0,
+    "maxNominalTurnoverRatio_initial": 361073.8747300865,
+    "cellsExceedingCflTurnover_initial": 260,
+    "maxNominalTurnoverRatio": 2.611563437290046e+21,
+    "cellsEverExceedingCflTurnover": 266,
     "minEffectiveTransportDistance_m": 10,
     "minSpan_m": 10,
     "dtMaxByWind": [
@@ -10612,5 +10622,5 @@
     "saturationLength_m": 10,
     "slopeWindFeedbackBeta": 0.5
   },
-  "sourceDataHash_sha256": "8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4"
+  "sourceDataHash_sha256": "c21f93db00931a600d8c9a729576ded9e0bc30fd7c30f9fe5702c805423b74c3"
 }

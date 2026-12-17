@@ -203,28 +203,35 @@ export function simulateDune2D({
   const initialCentroid = centroid2D({ grid, thickness_m: initialThickness, mask });
   const hRef = Math.max(...validIndices.map((k) => thickness[k]));
 
-  // FIX-02: stability upper limit based on the ACTUAL effective transport distance
+  // FIX-02: step reference heuristic uses the ACTUAL effective transport distance
   // ds = A / W_eff, with W_eff = |cx| * Ly + |cy| * Lx, for every wind state in the
   // schedule and the minimum over all valid control volumes (cell_centered, grid_nodes,
   // nonuniform dx/dy and NoData all handled through the control-volume spans/areas).
   // The flux upper bound keeps the slope-feedback factor clamp of 3.
-  // This is an explicit volume-turnover stability condition for the teaching scheme,
-  // not a strict PDE CFL theorem.
+  //
+  // TASK-STAGE32-FIX-02: h_ref is the GLOBAL maximum sand thickness. This expression is
+  // a teaching reference step heuristic, NOT a stability proof and NOT a guarantee that
+  // every control volume's single-step sand turnover stays below cfl: any cell with
+  // h_k < h_ref has nominal ratio dt*q_bound/(rho*ds*h_k) > cfl. Negative thickness is
+  // prevented by the finite-supply truncation (sourceExhaustedEvents), which is a mass
+  // safeguard rather than a stability guarantee.
   let minSpan = Infinity;
   for (const k of validIndices) {
     const sp = spans[k];
     minSpan = Math.min(minSpan, sp.xSpan_m, sp.ySpan_m);
   }
+  const windKeyOf = (w) => `${w.fromDeg}|${w.towardDeg}|${w.x}|${w.y}|${w.frictionVelocity_m_s}|${w.qSat_kg_m_s}`;
   const uniqueWindStates = [];
   {
     const seen = new Set();
     for (const w of schedule) {
-      const key = `${w.fromDeg}|${w.towardDeg}|${w.x}|${w.y}|${w.frictionVelocity_m_s}|${w.qSat_kg_m_s}`;
+      const key = windKeyOf(w);
       if (seen.has(key)) continue;
       seen.add(key);
       uniqueWindStates.push(w);
     }
   }
+  const qvBoundByWind = new Map();
   const stabilityByWind = uniqueWindStates.map((w) => {
     const acx = Math.abs(w.x);
     const acy = Math.abs(w.y);
@@ -249,6 +256,7 @@ export function simulateDune2D({
         })
       : w.qSat_kg_m_s;
     const qvBoundWind = qSatBoundWind / bulkDensity_kg_m3;
+    qvBoundByWind.set(windKeyOf(w), qvBoundWind);
     const dtMaxWind = qvBoundWind > 0 && hRef > 0 && Number.isFinite(minDs)
       ? (cfl * minDs * hRef) / qvBoundWind
       : Infinity;
@@ -279,8 +287,36 @@ export function simulateDune2D({
     Infinity
   );
   if (enforceStability && Number.isFinite(dtMax_s) && dt_s > dtMax_s + 1e-12) {
-    throw new RangeError(`dt_s=${dt_s} exceeds stability limit dtMax_s=${dtMax_s.toFixed(6)} (cfl=${cfl}); reduce dt_s`);
+    throw new RangeError(`dt_s=${dt_s} exceeds teaching reference step heuristic dtMax_s=${dtMax_s.toFixed(6)} (cfl=${cfl}; global-max-thickness heuristic, not a local turnover guarantee); reduce dt_s`);
   }
+
+  // TASK-STAGE32-FIX-02 diagnostics: nominal single-step sand turnover ratio per valid
+  // control volume, using the conservative flux bound and the actual ds_k(w). Cells
+  // thinner than h_ref (or zero-thickness cells) are expected to exceed cfl; they are
+  // protected by finite-supply truncation, not by the reference step heuristic.
+  const zeroThicknessCellCount = validIndices.reduce((c, k) => c + (thickness[k] === 0 ? 1 : 0), 0);
+  const positiveThickness = validIndices.map((k) => thickness[k]).filter((h) => h > 0);
+  const minPositiveThickness_m = positiveThickness.length > 0 ? Math.min(...positiveThickness) : null;
+  let maxNominalTurnoverRatio_initial = 0;
+  let cellsExceedingCflTurnover_initial = 0;
+  const cellsEverExceedingCflTurnover = new Set();
+  for (const w of uniqueWindStates) {
+    const qvBoundWind = qvBoundByWind.get(windKeyOf(w)) ?? 0;
+    if (!(qvBoundWind > 0)) continue;
+    const acx = Math.abs(w.x);
+    const acy = Math.abs(w.y);
+    for (const k of validIndices) {
+      const h = thickness[k];
+      if (!(h > 0)) continue;
+      const sp = spans[k];
+      const ds = sp.controlArea_m2 / (acx * sp.ySpan_m + acy * sp.xSpan_m);
+      const ratio = (dt_s * qvBoundWind) / (ds * h);
+      if (ratio > maxNominalTurnoverRatio_initial) maxNominalTurnoverRatio_initial = ratio;
+      if (ratio > cfl) cellsEverExceedingCflTurnover.add(k);
+    }
+  }
+  cellsExceedingCflTurnover_initial = cellsEverExceedingCflTurnover.size;
+  let maxNominalTurnoverRatio = maxNominalTurnoverRatio_initial;
 
   const outputThickness = () => {
     const out = new Array(n).fill(null);
@@ -332,6 +368,21 @@ export function simulateDune2D({
     const cy = wind.y;
     const acx = Math.abs(cx);
     const acy = Math.abs(cy);
+    // Diagnostic: nominal turnover ratio for this step's wind against the step-start thickness.
+    {
+      const qvBoundStep = qvBoundByWind.get(windKeyOf(wind)) ?? 0;
+      if (qvBoundStep > 0) {
+        for (const k of validIndices) {
+          const h = thickness[k];
+          if (!(h > 0)) continue;
+          const sp = spans[k];
+          const ds = sp.controlArea_m2 / (acx * sp.ySpan_m + acy * sp.xSpan_m);
+          const ratio = (dt_s * qvBoundStep) / (ds * h);
+          if (ratio > maxNominalTurnoverRatio) maxNominalTurnoverRatio = ratio;
+          if (ratio > cfl) cellsEverExceedingCflTurnover.add(k);
+        }
+      }
+    }
 
     // Local wind-topography feedback along wind: speed-up on windward slope, slowdown on lee slope.
     const zNow = new Array(n).fill(null);
@@ -580,7 +631,17 @@ export function simulateDune2D({
       dtMax_s: Number.isFinite(dtMax_s) ? dtMax_s : null,
       cfl,
       enforceStability,
-      dtMaxBasis: 'volume_turnover_effective_transport_distance',
+      dtMaxBasis: 'teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness',
+      dtMaxGuarantee: 'none_reference_heuristic_only',
+      providesLocalTurnoverGuarantee: false,
+      sourceSupplyTruncationPreventsNegativeThickness: true,
+      hRef_m: hRef,
+      minPositiveThickness_m,
+      zeroThicknessCellCount,
+      maxNominalTurnoverRatio_initial,
+      cellsExceedingCflTurnover_initial,
+      maxNominalTurnoverRatio,
+      cellsEverExceedingCflTurnover: cellsEverExceedingCflTurnover.size,
       minEffectiveTransportDistance_m: Number.isFinite(minEffectiveTransportDistance_m) ? minEffectiveTransportDistance_m : null,
       minSpan_m: minSpan,
       dtMaxByWind: stabilityByWind,

@@ -1,6 +1,6 @@
 {
   "schema": "stage32-aeolian-2d-experiments-v1",
-  "generated_at_utc": "2026-12-17T15:03:06.130Z",
+  "generated_at_utc": "2026-12-17T15:15:51.671Z",
   "main_single_east": {
     "grid": {
       "schema": "terrain-erosion-grid-v1",
@@ -98,7 +98,17 @@
       "dtMax_s": 24728.002386687433,
       "cfl": 0.25,
       "enforceStability": true,
-      "dtMaxBasis": "volume_turnover_effective_transport_distance",
+      "dtMaxBasis": "teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness",
+      "dtMaxGuarantee": "none_reference_heuristic_only",
+      "providesLocalTurnoverGuarantee": false,
+      "sourceSupplyTruncationPreventsNegativeThickness": true,
+      "hRef_m": 2.848975329448738,
+      "minPositiveThickness_m": 2.393122067215204e-8,
+      "zeroThicknessCellCount": 0,
+      "maxNominalTurnoverRatio_initial": 361073.8747300865,
+      "cellsExceedingCflTurnover_initial": 260,
+      "maxNominalTurnoverRatio": 2.611563437290046e+21,
+      "cellsEverExceedingCflTurnover": 266,
       "minEffectiveTransportDistance_m": 10,
       "minSpan_m": 10,
       "dtMaxByWind": [
@@ -224,7 +234,17 @@
       "dtMax_s": 74184.00716006226,
       "cfl": 0.25,
       "enforceStability": true,
-      "dtMaxBasis": "volume_turnover_effective_transport_distance",
+      "dtMaxBasis": "teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness",
+      "dtMaxGuarantee": "none_reference_heuristic_only",
+      "providesLocalTurnoverGuarantee": false,
+      "sourceSupplyTruncationPreventsNegativeThickness": true,
+      "hRef_m": 2.848975329448738,
+      "minPositiveThickness_m": 2.393122067215204e-8,
+      "zeroThicknessCellCount": 0,
+      "maxNominalTurnoverRatio_initial": 120357.95824336221,
+      "cellsExceedingCflTurnover_initial": 236,
+      "maxNominalTurnoverRatio": 3.828592487966753e+33,
+      "cellsEverExceedingCflTurnover": 236,
       "minEffectiveTransportDistance_m": 29.99999999999999,
       "minSpan_m": 10,
       "dtMaxByWind": [
@@ -361,7 +381,17 @@
       "dtMax_s": 24728.002386687433,
       "cfl": 0.25,
       "enforceStability": true,
-      "dtMaxBasis": "volume_turnover_effective_transport_distance",
+      "dtMaxBasis": "teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness",
+      "dtMaxGuarantee": "none_reference_heuristic_only",
+      "providesLocalTurnoverGuarantee": false,
+      "sourceSupplyTruncationPreventsNegativeThickness": true,
+      "hRef_m": 2.848975329448738,
+      "minPositiveThickness_m": 2.393122067215204e-8,
+      "zeroThicknessCellCount": 0,
+      "maxNominalTurnoverRatio_initial": 240715.9164867243,
+      "cellsExceedingCflTurnover_initial": 252,
+      "maxNominalTurnoverRatio": 5.517583264691373e+50,
+      "cellsEverExceedingCflTurnover": 252,
       "minEffectiveTransportDistance_m": 10,
       "minSpan_m": 10,
       "dtMaxByWind": [
@@ -9017,7 +9047,17 @@
       "dtMax_s": 26228.007259235725,
       "cfl": 0.25,
       "enforceStability": true,
-      "dtMaxBasis": "volume_turnover_effective_transport_distance",
+      "dtMaxBasis": "teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness",
+      "dtMaxGuarantee": "none_reference_heuristic_only",
+      "providesLocalTurnoverGuarantee": false,
+      "sourceSupplyTruncationPreventsNegativeThickness": true,
+      "hRef_m": 2.848975329448738,
+      "minPositiveThickness_m": 2.393122067215204e-8,
+      "zeroThicknessCellCount": 0,
+      "maxNominalTurnoverRatio_initial": 340423.7137745949,
+      "cellsExceedingCflTurnover_initial": 260,
+      "maxNominalTurnoverRatio": 2.462205621342187e+21,
+      "cellsEverExceedingCflTurnover": 260,
       "minEffectiveTransportDistance_m": 10.606601717798213,
       "minSpan_m": 10,
       "dtMaxByWind": [
@@ -9154,7 +9194,17 @@
       "dtMax_s": 23945.184720829347,
       "cfl": 0.25,
       "enforceStability": true,
-      "dtMaxBasis": "volume_turnover_effective_transport_distance",
+      "dtMaxBasis": "teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness",
+      "dtMaxGuarantee": "none_reference_heuristic_only",
+      "providesLocalTurnoverGuarantee": false,
+      "sourceSupplyTruncationPreventsNegativeThickness": true,
+      "hRef_m": 2.848975329448738,
+      "minPositiveThickness_m": 2.393122067215204e-8,
+      "zeroThicknessCellCount": 0,
+      "maxNominalTurnoverRatio_initial": 248585.41818721071,
+      "cellsExceedingCflTurnover_initial": 252,
+      "maxNominalTurnoverRatio": 1.478505109171495e+36,
+      "cellsEverExceedingCflTurnover": 252,
       "minEffectiveTransportDistance_m": 9.683428667784534,
       "minSpan_m": 10,
       "dtMaxByWind": [
@@ -9175,6 +9225,142 @@
           "limitingCellIndex": 0,
           "qSatBound_kg_m_s": 0.4608500573394496,
           "dtMax_s": 23945.184720829347
+        }
+      ],
+      "scheme": "directional_upwind_finite_volume_Exner_steady_relaxation"
+    },
+    "params": {
+      "grainDiameter_m": 0.00025,
+      "grainDensity_kg_m3": 2650,
+      "airDensity_kg_m3": 1.225,
+      "thresholdA": 0.1,
+      "C_B": 1.5,
+      "bulkDensity_kg_m3": 1600,
+      "saturationLength_m": 10,
+      "slopeWindFeedbackBeta": 0.5
+    },
+    "snapshotCount": 3,
+    "truthfulness": "P2_EMPIRICAL_PROCESS"
+  },
+  "mixed_thickness_oblique_225": {
+    "grid": {
+      "schema": "terrain-erosion-grid-v1",
+      "id": "stage32-mixed-thickness-12x10",
+      "width": 12,
+      "height": 10,
+      "dx_m": 10,
+      "dy_m": 30,
+      "rowOrder": "south_to_north",
+      "samplingLayout": "cell_centered",
+      "xOrigin_m": 0,
+      "yOrigin_m": 0,
+      "horizontalCrs": "local_cartesian_meters",
+      "verticalDatum": "local_reference_zero"
+    },
+    "wind": {
+      "base": {
+        "fromDeg": 225,
+        "towardDeg": 45,
+        "x": 0.7071067811865475,
+        "y": 0.7071067811865476,
+        "windSpeed_m_s": 10,
+        "frictionVelocity_m_s": 0.45,
+        "thresholdFrictionVelocity_m_s": 0.23028147262134022,
+        "qSat_kg_m_s": 0.017068520642201837,
+        "thresholdExceeded": true
+      },
+      "uniqueWinds": [
+        {
+          "fromDeg": 225,
+          "towardDeg": 45,
+          "x": 0.7071067811865475,
+          "y": 0.7071067811865476,
+          "windSpeed_m_s": 10,
+          "frictionVelocity_m_s": 0.45,
+          "thresholdFrictionVelocity_m_s": 0.23028147262134022,
+          "qSat_kg_m_s": 0.017068520642201837,
+          "thresholdExceeded": true
+        }
+      ]
+    },
+    "transport": {
+      "qSat_kg_m_s": 0.017068520642201837,
+      "qSatLocalMeanLast_kg_m_s": 0.017069082973075966,
+      "frictionVelocity_m_s": 0.45,
+      "thresholdFrictionVelocity_m_s": 0.23028147262134022,
+      "saturationLength_m": 10,
+      "slopeWindFeedbackBeta": 0.5,
+      "qSatBound_kg_m_s": 0.4608500573394496,
+      "thresholdExceededAny": true
+    },
+    "migration": {
+      "initialCentroid": {
+        "centroidX_m": 25.00191105165619,
+        "centroidY_m": 135.00000000000003,
+        "volume_m3": 54001.679999999964
+      },
+      "finalCentroid": {
+        "centroidX_m": 25.00526674587599,
+        "centroidY_m": 135.00571258824064,
+        "volume_m3": 53988.26911754479
+      },
+      "centroidDisplacementX_m": 0.003355694219798977,
+      "centroidDisplacementY_m": 0.005712588240612604,
+      "centroidVelocityX_m_s": 6.991029624581202e-7,
+      "centroidVelocityY_m_s": 0.0000011901225501276257
+    },
+    "ledger": {
+      "initialVolume_m3": 54001.679999999964,
+      "finalVolume_m3": 53988.26911754479,
+      "boundaryInflowVolume_m3": 0,
+      "boundaryOutflowVolume_m3": 13.4108824551959,
+      "externalSourceInputVolume_m3": 0,
+      "erosionVolume_m3": 13.410882455195894,
+      "depositionVolume_m3": 0,
+      "clampedVolume_m3": 9.822194056360867e-18,
+      "clampedEvents": 10,
+      "residual_m3": -2.1827872842550278e-11,
+      "balanceError_m3": -2.1827872842550278e-11,
+      "sourceExhaustedEvents": 815
+    },
+    "stepLedgerSummary": {
+      "stepCount": 48,
+      "maxAbsResidual_m3": 5.820766091346741e-11,
+      "sumBoundaryOutflowVolume_m3": 13.4108824551959,
+      "sumBoundaryInflowVolume_m3": 0,
+      "sumErosionVolume_m3": 13.410882455195889,
+      "sumDepositionVolume_m3": 0,
+      "sumClampedVolume_m3": 9.822194056360867e-18
+    },
+    "numerical": {
+      "dt_s": 100,
+      "steps": 48,
+      "totalTime_s": 4800,
+      "dtMax_s": 27618.358419738273,
+      "cfl": 0.25,
+      "enforceStability": true,
+      "dtMaxBasis": "teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness",
+      "dtMaxGuarantee": "none_reference_heuristic_only",
+      "providesLocalTurnoverGuarantee": false,
+      "sourceSupplyTruncationPreventsNegativeThickness": true,
+      "hRef_m": 3,
+      "minPositiveThickness_m": 0.0001,
+      "zeroThicknessCellCount": 4,
+      "maxNominalTurnoverRatio_initial": 27.15585005457784,
+      "cellsExceedingCflTurnover_initial": 56,
+      "maxNominalTurnoverRatio": 3205996902789306000,
+      "cellsEverExceedingCflTurnover": 56,
+      "minEffectiveTransportDistance_m": 10.606601717798213,
+      "minSpan_m": 10,
+      "dtMaxByWind": [
+        {
+          "fromDeg": 225,
+          "towardDeg": 45,
+          "frictionVelocity_m_s": 0.45,
+          "minEffectiveTransportDistance_m": 10.606601717798213,
+          "limitingCellIndex": 0,
+          "qSatBound_kg_m_s": 0.4608500573394496,
+          "dtMax_s": 27618.358419738273
         }
       ],
       "scheme": "directional_upwind_finite_volume_Exner_steady_relaxation"

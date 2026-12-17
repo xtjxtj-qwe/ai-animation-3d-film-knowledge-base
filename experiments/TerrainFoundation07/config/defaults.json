@@ -76,7 +76,9 @@
     "slab_ca_comparison": "P0/P1 teaching approximation, uncalibrated, comparison only",
     "particle_visualization": "not used for mass conservation proof",
     "clamp_diagnostic": "clampedVolume_m3 is a non-negative non-conservation diagnostic; not boundary inflow/outflow, external source or extra erosion",
-    "stability_limit_2d": "volume turnover stability condition using effective transport distance ds=A/W_eff over all winds; not a strict PDE CFL theorem",
+    "stability_limit_1d": "teaching reference step heuristic using global h_ref=max(h_i); NOT a local turnover guarantee; negative thickness prevented by finite-supply truncation, not a stability proof",
+    "stability_limit_2d": "teaching reference step heuristic using global h_ref=max(h_k) and effective transport distance ds=A/W_eff over all winds; NOT a local turnover guarantee and NOT a strict PDE CFL theorem; negative thickness prevented by finite-supply truncation",
+    "dtMaxGuarantee": "none_reference_heuristic_only",
     "ca_initial_state": "integer slab initial state; quantization difference reported separately and excluded from the transport ledger",
     "physics_engineering_validation": false
   }

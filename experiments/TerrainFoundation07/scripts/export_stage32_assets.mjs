@@ -93,7 +93,17 @@ const runs1D = {
     frictionVelocity_m_s: 0.5, dt_s: 500, steps: 120, slopeWindFeedbackBeta: 0, sampleEvery: 60
   }),
   abundant_supply: simulateDune1D({ ...base1D, steps: 200, sandThickness_m: makeDuneProfile({ n: 60, dx_m: 2, height_m: 4, halfWidth_m: 10, baselineThickness_m: 5 }).thickness_m }),
-  limited_supply: simulateDune1D({ ...base1D, steps: 200, sandThickness_m: makeDuneProfile({ n: 60, dx_m: 2, height_m: 4, halfWidth_m: 10, baselineThickness_m: 0.02 }).thickness_m })
+  limited_supply: simulateDune1D({ ...base1D, steps: 200, sandThickness_m: makeDuneProfile({ n: 60, dx_m: 2, height_m: 4, halfWidth_m: 10, baselineThickness_m: 0.02 }).thickness_m }),
+  // TASK-STAGE32-FIX-02: thick / ultra-thin / zero-thickness contrast under the reference step heuristic.
+  mixed_thickness: simulateDune1D({
+    sandThickness_m: Array.from({ length: 50 }, (_, i) => (i < 25 ? 2.0 : i === 25 ? 0 : 0.0001)),
+    dx_m: 2,
+    saturationLength_m: 8,
+    frictionVelocity_m_s: 0.45,
+    dt_s: 100,
+    steps: 40,
+    sampleEvery: 20
+  })
 };
 const exp1D = {
   schema: 'stage32-aeolian-1d-experiments-v1',
@@ -179,6 +189,44 @@ const obliqueMixed2D = simulateDune2D({
 });
 experiments2D.oblique_ne_225 = slim2D(obliqueNe2D);
 experiments2D.oblique_sequence_225_300 = slim2D(obliqueMixed2D);
+// TASK-STAGE32-FIX-02: nonuniform grid with thick / ultra-thin / zero-thickness cells and oblique wind.
+const mixedW = 12;
+const mixedH = 10;
+const mixedElev = new Array(mixedW * mixedH).fill(20);
+const mixedThick = new Array(mixedW * mixedH).fill(0);
+for (let j = 0; j < mixedH; j++) {
+  for (let i = 0; i < mixedW; i++) {
+    const k = j * mixedW + i;
+    if (i < 6) mixedThick[k] = 3.0;
+    else if ((i === 6 || i === 7) && (j === 4 || j === 5)) mixedThick[k] = 0;
+    else mixedThick[k] = 0.0001;
+  }
+}
+const mixedGrid2D = createGrid({
+  id: 'stage32-mixed-thickness-12x10',
+  name: 'Stage32 mixed thick/thin/zero thickness 12x10 (dx=10 m, dy=30 m)',
+  width: mixedW,
+  height: mixedH,
+  dx_m: 10,
+  dy_m: 30,
+  elevation: mixedElev,
+  samplingLayout: 'cell_centered',
+  truthfulness_level: 'P2_EMPIRICAL_PROCESS',
+  processScope: 'Stage32 thick/thin/zero thickness contrast for the reference step heuristic; not a dune-field prediction',
+  source: { kind: 'synthetic', name: 'Stage32 mixed-thickness synthetic grid', license: 'CC0-1.0 generated in repository' },
+  accuracyScope: 'synthetic/teaching geometry only'
+});
+const mixed2D = simulateDune2D({
+  grid: mixedGrid2D,
+  sandThickness_m: mixedThick,
+  windFromDeg: 225,
+  saturationLength_m: 10,
+  frictionVelocity_m_s: 0.45,
+  dt_s: 100,
+  steps: 48,
+  sampleEvery: 24
+});
+experiments2D.mixed_thickness_oblique_225 = slim2D(mixed2D);
 fs.writeFileSync(path.join(ROOT, 'validation', 'stage32_experiments_2d.json'), JSON.stringify(experiments2D, null, 2) + '\n');
 
 // ---------- visualization payload (single source) ----------
@@ -284,7 +332,8 @@ const ledgers = {
     rotated_north: { ledger: rotated2D.ledger, stepLedgerSummary: summarizeStepLedgers(rotated2D.stepLedgers), migration: rotated2D.migration, transport: rotated2D.transport, numerical: rotated2D.numerical, wind: rotated2D.wind },
     alternating: { ledger: alternating2D.ledger, stepLedgerSummary: summarizeStepLedgers(alternating2D.stepLedgers), migration: alternating2D.migration, transport: alternating2D.transport, numerical: alternating2D.numerical, wind: alternating2D.wind },
     oblique_ne_225: { ledger: obliqueNe2D.ledger, stepLedgerSummary: summarizeStepLedgers(obliqueNe2D.stepLedgers), migration: obliqueNe2D.migration, transport: obliqueNe2D.transport, numerical: obliqueNe2D.numerical, wind: obliqueNe2D.wind },
-    oblique_sequence_225_300: { ledger: obliqueMixed2D.ledger, stepLedgerSummary: summarizeStepLedgers(obliqueMixed2D.stepLedgers), migration: obliqueMixed2D.migration, transport: obliqueMixed2D.transport, numerical: obliqueMixed2D.numerical, wind: obliqueMixed2D.wind }
+    oblique_sequence_225_300: { ledger: obliqueMixed2D.ledger, stepLedgerSummary: summarizeStepLedgers(obliqueMixed2D.stepLedgers), migration: obliqueMixed2D.migration, transport: obliqueMixed2D.transport, numerical: obliqueMixed2D.numerical, wind: obliqueMixed2D.wind },
+    mixed_thickness_oblique_225: { ledger: mixed2D.ledger, stepLedgerSummary: summarizeStepLedgers(mixed2D.stepLedgers), migration: mixed2D.migration, transport: mixed2D.transport, numerical: mixed2D.numerical, wind: mixed2D.wind }
   }
 };
 fs.writeFileSync(path.join(ROOT, 'validation', 'stage32_ledgers.json'), JSON.stringify(ledgers, null, 2) + '\n');
@@ -296,14 +345,16 @@ const stepLedgers = {
   note: 'Per-step sand mass budgets. 1D: residual = initial + inflow - outflow - final. 2D: residual = initial - outflow - final (no boundary inflow or external sand source in 2D experiments).',
   one_d: {
     baseline: runs1D.baseline.stepLedgers,
-    finite_supply: runs1D.finite_supply.stepLedgers
+    finite_supply: runs1D.finite_supply.stepLedgers,
+    mixed_thickness: runs1D.mixed_thickness.stepLedgers
   },
   two_d: {
     single_east: main2D.stepLedgers,
     rotated_north: rotated2D.stepLedgers,
     alternating_east_then_north: alternating2D.stepLedgers,
     oblique_ne_225: obliqueNe2D.stepLedgers,
-    oblique_sequence_225_300: obliqueMixed2D.stepLedgers
+    oblique_sequence_225_300: obliqueMixed2D.stepLedgers,
+    mixed_thickness_oblique_225: mixed2D.stepLedgers
   }
 };
 fs.writeFileSync(path.join(ROOT, 'validation', 'stage32_step_ledgers.json'), JSON.stringify(stepLedgers, null, 2) + '\n');

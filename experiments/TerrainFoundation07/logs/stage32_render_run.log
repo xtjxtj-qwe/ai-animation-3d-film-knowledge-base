@@ -2,22 +2,22 @@ Stage32 render script
 threejs_path=artifacts/TC-001/node_modules/three/build/three.module.js
 three_revision=160
 payload_path=data/stage32_visualization_payload.json
-payload_sha256=8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4
+payload_sha256=c21f93db00931a600d8c9a729576ded9e0bc30fd7c30f9fe5702c805423b74c3
 scenario=stage32-synthetic-dune-single-east-wind
 grid=20x20 dx=10 dy=30 layout=cell_centered
 render_mode=threejs_geometry_projection_to_canvas2d (NOT WebGL raster, NOT Blender)
 CHECK PASS P-01 :: THREE.REVISION=160 read from local module
 CHECK PASS P-02 :: schema=stage32-aeolian-visualization-v1, snapshots=7
-CHECK PASS P-03 :: recomputed=8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4 equals payload hash
+CHECK PASS P-03 :: recomputed=c21f93db00931a600d8c9a729576ded9e0bc30fd7c30f9fe5702c805423b74c3 equals payload hash
 CHECK PASS P-04 :: time steps monotonic; final snapshot matches payload.final
 CHECK PASS P-05 :: initial-outflow-final=2.9103830456733704e-11, residual=2.9103830456733704e-11
 CHECK PASS P-06 :: profiles match final grid values (20/20 points)
 CHECK PASS P-07 :: recomputed centroid=(95.317607, 285.000000) mass=27178.485021
 CHECK PASS P-08 :: wind unit length=1, verticalExaggeration=1, extent=190x570 m
 CHECK PASS V-01 :: projected frames=7, quads/frame=361, all finite
-CHECK PASS V-02 :: HTML embeds full payload hash and 429.2 KiB of interactive scene data
+CHECK PASS V-02 :: HTML embeds full payload hash and 429.6 KiB of interactive scene data
 html_path=renders/stage32_dune_3d.html
-html_bytes=439484
+html_bytes=439942
 html_contains_full_hash=true
 checks_passed=10/10
 consistency checks: 10/10 PASS

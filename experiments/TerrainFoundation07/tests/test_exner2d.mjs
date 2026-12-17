@@ -122,6 +122,24 @@ function squareScenario({ W = 13, H = 13, dx_m = 20, dy_m = 20, uniformThickness
   return makeScenario({ W, H, dx_m, dy_m, uniformThickness, samplingLayout, height, sigma });
 }
 
+function scenarioFromThickness({ W, H, dx_m = 10, dy_m = 30, samplingLayout = 'cell_centered', thickness }) {
+  const elev = thickness.map((h) => (h === null ? null : 20 + h));
+  const grid = createGrid({
+    id: `stage32-custom-${W}x${H}`,
+    name: 'Stage32 custom thickness teaching grid',
+    width: W,
+    height: H,
+    dx_m,
+    dy_m,
+    elevation: elev,
+    samplingLayout,
+    truthfulness_level: 'P2_EMPIRICAL_PROCESS',
+    processScope: 'Stage32 stability-scope teaching test; not erosion or engineering prediction',
+    source: { kind: 'synthetic', name: 'Stage32 generated', license: 'CC0-1.0 generated in repository' }
+  });
+  return { grid, thickness, elev, W, H };
+}
+
 export function runDune2DTests() {
   const r = makeRunner();
 
@@ -484,6 +502,169 @@ export function runDune2DTests() {
     assert(res.stepLedgers.every((x) => x.clampedVolume_m3 >= 0), 'step clamped non-negative');
     assertClose(sumStepClamped, L.clampedVolume_m3, 1e-24, 'step clamped sums to total');
     return { input: { uniformThickness_m: 0.001 + 0.056 * 0.08, dt_s: 93, steps: 150 }, expected: 'clampedEvents>0, clampedVolume>=0, residual=identity', actual: { clampedEvents: L.clampedEvents, clampedVolume: L.clampedVolume_m3, residual: L.residual_m3 }, unit: 'm3', tolerance: 1e-18 };
+  });
+
+  r.check('D2-22 稳定性口径：非等距网格厚/薄/零混合，参考启发式口径、薄层周转超 cfl、截断保非负与逐步账本', () => {
+    const W = 12;
+    const H = 10;
+    const thickness = new Array(W * H);
+    for (let j = 0; j < H; j++) {
+      for (let i = 0; i < W; i++) {
+        const k = j * W + i;
+        let h;
+        if (i === 2 && j === 5) h = 3; // thick cell controls h_ref
+        else if (i >= 4 && i <= 7 && j >= 3 && j <= 6) h = 0; // 16 zero-thickness cells
+        else h = 1e-4; // very thin layer
+        thickness[k] = h;
+      }
+    }
+    const s = scenarioFromThickness({ W, H, dx_m: 10, dy_m: 30, thickness });
+    const res = simulateDune2D({
+      grid: s.grid, sandThickness_m: thickness, windFromDeg: 270,
+      frictionVelocity_m_s: 0.5, saturationLength_m: 5, dt_s: 100, steps: 48, sampleEvery: 24
+    });
+    const num = res.numerical;
+    assert(num.dtMaxBasis === 'teaching_reference_step_heuristic_effective_transport_distance_global_max_thickness', 'basis label');
+    assert(num.dtMaxGuarantee === 'none_reference_heuristic_only', 'no guarantee label');
+    assert(num.providesLocalTurnoverGuarantee === false, 'no local turnover guarantee claim');
+    assert(num.sourceSupplyTruncationPreventsNegativeThickness === true, 'truncation safeguard flag');
+    assertClose(num.hRef_m, 3, 1e-15, 'hRef = global max thickness');
+    assert(num.zeroThicknessCellCount === 16, 'zero thickness cell count');
+    assertClose(num.minPositiveThickness_m, 1e-4, 1e-18, 'min positive thickness');
+    const ind = independentStability({ grid: s.grid, thickness_m: thickness, windFromDeg: 270, frictionVelocity_m_s: 0.5 });
+    relativeClose(num.dtMax_s, ind.dtMax_s, 1e-9, 'dtMax uses global hRef=3 and ds=dx=10');
+    const qv = ind.qSatBound / 1600;
+    const thinRatio = (100 * qv) / (10 * 1e-4);
+    assert(thinRatio > 0.25, 'thin cell nominal turnover far exceeds cfl');
+    relativeClose(num.maxNominalTurnoverRatio_initial, thinRatio, 1e-9, 'reported max nominal turnover ratio');
+    assert(num.cellsExceedingCflTurnover_initial > 0, 'cells exceeding cfl counted');
+    // Actual run behavior
+    assert(res.ledger.sourceExhaustedEvents > 0, 'supply truncation activated');
+    assert(res.sandThickness_m.every((v) => v === null || v >= 0), 'thickness non-negative');
+    assertLedgerClosed(res, 1e-7, 'mixed thick/thin/zero');
+    assert(res.stepLedgers.length === 48, 'one step ledger per step');
+    let maxStepResidual = 0;
+    let sumOut = 0;
+    for (const st of res.stepLedgers) {
+      maxStepResidual = Math.max(maxStepResidual, Math.abs(st.residual_m3));
+      sumOut += st.boundaryOutflowVolume_m3;
+      assert(st.initialVolume_m3 >= 0 && st.finalVolume_m3 >= 0, 'step volumes non-negative');
+      assert(st.initialVolume_m3 - st.boundaryOutflowVolume_m3 - st.finalVolume_m3 === st.residual_m3, 'step ledger identity');
+    }
+    assert(maxStepResidual < 1e-7, 'per-step residuals closed');
+    assertClose(sumOut, res.ledger.boundaryOutflowVolume_m3, 1e-7, 'sum step outflow = total outflow');
+    let rejected = false;
+    try {
+      simulateDune2D({ grid: s.grid, sandThickness_m: thickness, windFromDeg: 270, frictionVelocity_m_s: 0.5, saturationLength_m: 5, dt_s: num.dtMax_s * 1.01, steps: 2 });
+    } catch (e) {
+      rejected = /dtMax_s/.test(e.message);
+    }
+    assert(rejected, 'dt above heuristic rejected');
+    return { input: { W, H, dx: 10, dy: 30, thick_m: 3, thin_m: 1e-4, zeroCells: 16, dt_s: 100, steps: 48 }, expected: { dtMax_s: ind.dtMax_s, thinRatio, guarantees: false }, actual: { dtMax_s: num.dtMax_s, maxNominalTurnoverRatio_initial: num.maxNominalTurnoverRatio_initial, cellsExceedingCflTurnover_initial: num.cellsExceedingCflTurnover_initial, sourceExhaustedEvents: res.ledger.sourceExhaustedEvents, maxStepResidual, residual: res.ledger.residual_m3, rejected }, unit: 's / - / m3', tolerance: 1e-7 };
+  });
+
+  r.check('D2-23 稳定性口径：grid_nodes 边界控制体 + 斜向风 + 混合厚度，角点 ds 控制上限、附近接受/拒绝、逐步账本闭合', () => {
+    const W = 8;
+    const H = 7;
+    const thickness = new Array(W * H).fill(2);
+    thickness[0] = 1e-4; // boundary corner control volume, tiny thickness
+    thickness[1] = 0; // adjacent zero-thickness boundary cell
+    thickness[W * H - 1] = 1e-4; // opposite corner
+    thickness[3 * W + 3] = 0; // interior zero cell
+    const s = scenarioFromThickness({ W, H, dx_m: 10, dy_m: 30, samplingLayout: 'grid_nodes', thickness });
+    const res = simulateDune2D({
+      grid: s.grid, sandThickness_m: thickness, windFromDeg: 225,
+      frictionVelocity_m_s: 0.45, saturationLength_m: 10, dt_s: 200, steps: 30, sampleEvery: 15
+    });
+    const ind = independentStability({ grid: s.grid, thickness_m: thickness, windFromDeg: 225, frictionVelocity_m_s: 0.45 });
+    const cornerDs = 75 / (Math.SQRT1_2 * (5 + 15));
+    assertClose(ind.minDs, cornerDs, 1e-9, 'grid_nodes corner ds controls');
+    relativeClose(res.numerical.dtMax_s, ind.dtMax_s, 1e-9, 'dtMax matches global hRef and corner ds');
+    assert(res.numerical.dtMaxByWind[0].limitingCellIndex === 0, 'limiting control volume is corner 0');
+    assert(res.numerical.zeroThicknessCellCount === 2, 'two zero-thickness cells');
+    assertClose(res.numerical.minPositiveThickness_m, 1e-4, 1e-18, 'min positive thickness');
+    assert(res.numerical.maxNominalTurnoverRatio_initial > 0.25, 'thin corner nominal turnover exceeds cfl');
+    assert(res.numerical.cellsExceedingCflTurnover_initial >= 2, 'thin corner cells exceed cfl');
+    assert(res.ledger.sourceExhaustedEvents > 0, 'supply truncation activated');
+    assert(res.sandThickness_m.every((v) => v >= 0), 'thickness non-negative');
+    assertLedgerClosed(res, 1e-7, 'grid_nodes mixed oblique');
+    const d = { x: res.migration.centroidDisplacementX_m, y: res.migration.centroidDisplacementY_m };
+    assert(d.x > 0 && d.y > 0, 'migrates north-east');
+    assertDirectionAligned(d, ind.vec, 'grid_nodes mixed 45deg', 0.05);
+    assert(res.stepLedgers.length === 30, 'one step ledger per step');
+    let maxStepResidual = 0;
+    for (const st of res.stepLedgers) maxStepResidual = Math.max(maxStepResidual, Math.abs(st.residual_m3));
+    assert(maxStepResidual < 1e-7, 'per-step residuals closed');
+    const dtAcc = res.numerical.dtMax_s * 0.99;
+    const acc = simulateDune2D({ grid: s.grid, sandThickness_m: thickness, windFromDeg: 225, frictionVelocity_m_s: 0.45, saturationLength_m: 10, dt_s: dtAcc, steps: 2, sampleEvery: 1 });
+    assert(acc.stepLedgers.length === 2 && acc.sandThickness_m.every((v) => v >= 0), 'accepted near-limit run valid');
+    let rejected = false;
+    try {
+      simulateDune2D({ grid: s.grid, sandThickness_m: thickness, windFromDeg: 225, frictionVelocity_m_s: 0.45, saturationLength_m: 10, dt_s: res.numerical.dtMax_s * 1.01, steps: 2 });
+    } catch (e) {
+      rejected = /dtMax_s/.test(e.message);
+    }
+    assert(rejected, 'dt above heuristic rejected on grid_nodes oblique');
+    return { input: { layout: 'grid_nodes', dx: 10, dy: 30, fromDeg: 225, thick_m: 2, thin_m: 1e-4, zeroCells: 2 }, expected: { cornerDs, dtMax_s: ind.dtMax_s }, actual: { dtMax_s: res.numerical.dtMax_s, limitingCellIndex: res.numerical.dtMaxByWind[0].limitingCellIndex, maxNominalTurnoverRatio_initial: res.numerical.maxNominalTurnoverRatio_initial, cellsExceedingCflTurnover_initial: res.numerical.cellsExceedingCflTurnover_initial, maxStepResidual, rejected, residual: res.ledger.residual_m3 }, unit: 'm / s / m3', tolerance: 1e-9 };
+  });
+
+  r.check('D2-24 稳定性口径：多风向斜向风序列（225°/300°）+ 非等距 + 混合厚度，上限覆盖全部风向、逐风诊断与账本', () => {
+    const W = 10;
+    const H = 8;
+    const thickness = new Array(W * H).fill(1e-4);
+    thickness[4 * W + 4] = 2.5; // thick cell
+    thickness[6 * W + 2] = 0; // zero cell
+    thickness[6 * W + 3] = 0; // zero cell
+    const s = scenarioFromThickness({ W, H, dx_m: 10, dy_m: 30, thickness });
+    const ind225 = independentStability({ grid: s.grid, thickness_m: thickness, windFromDeg: 225, frictionVelocity_m_s: 0.45 });
+    const ind300 = independentStability({ grid: s.grid, thickness_m: thickness, windFromDeg: 300, frictionVelocity_m_s: 0.5 });
+    const seq = [
+      { fromDeg: 225, steps: 10, frictionVelocity_m_s: 0.45 },
+      { fromDeg: 300, steps: 10, frictionVelocity_m_s: 0.5 }
+    ];
+    const runSeq = (dt_s, steps = 20, sequence = seq) => simulateDune2D({
+      grid: s.grid, sandThickness_m: thickness, windSequence: sequence, windFromDeg: 225,
+      frictionVelocity_m_s: 0.45, saturationLength_m: 10, dt_s, steps, sampleEvery: 10
+    });
+    const res = runSeq(200);
+    assert(res.numerical.dtMaxByWind.length === 2, 'both wind states in table');
+    relativeClose(res.numerical.dtMaxByWind[0].dtMax_s, ind225.dtMax_s, 1e-9, '225deg dtMax');
+    relativeClose(res.numerical.dtMaxByWind[1].dtMax_s, ind300.dtMax_s, 1e-9, '300deg dtMax');
+    relativeClose(res.numerical.dtMax_s, Math.min(ind225.dtMax_s, ind300.dtMax_s), 1e-9, 'overall dtMax = min over wind states');
+    assert(res.numerical.providesLocalTurnoverGuarantee === false && res.numerical.dtMaxGuarantee === 'none_reference_heuristic_only', 'scope labels');
+    assert(res.numerical.zeroThicknessCellCount === 2, 'zero thickness cells');
+    assertClose(res.numerical.minPositiveThickness_m, 1e-4, 1e-18, 'min positive thickness');
+    const worstQv = Math.max(ind225.qSatBound, ind300.qSatBound) / 1600;
+    const thinRatioWorst = (200 * worstQv) / (9.6834 * 1e-4); // smallest ds at 300deg on 10x30 grid
+    assert(thinRatioWorst > 0.25, 'thin cells exceed cfl under oblique winds');
+    assert(res.numerical.maxNominalTurnoverRatio_initial > 0.25, 'max nominal ratio across wind states exceeds cfl');
+    assert(res.numerical.cellsExceedingCflTurnover_initial > 0, 'cells exceeding cfl counted');
+    assert(res.sandThickness_m.every((v) => v >= 0), 'thickness non-negative');
+    assertLedgerClosed(res, 1e-7, 'multi-wind mixed');
+    assert(res.stepLedgers.length === 20, 'step ledgers complete');
+    let maxStepResidual = 0;
+    for (let st = 0; st < res.stepLedgers.length; st++) {
+      const sl = res.stepLedgers[st];
+      maxStepResidual = Math.max(maxStepResidual, Math.abs(sl.residual_m3));
+      assert(sl.windFromDeg === (st < 10 ? 225 : 300), 'step ledger records active wind');
+      assert(sl.initialVolume_m3 >= 0 && sl.finalVolume_m3 >= 0, 'step volumes non-negative');
+    }
+    assert(maxStepResidual < 1e-7, 'per-step residuals closed');
+    const dtMin = Math.min(ind225.dtMax_s, ind300.dtMax_s);
+    const shortSeq = [
+      { fromDeg: 225, steps: 1, frictionVelocity_m_s: 0.45 },
+      { fromDeg: 300, steps: 1, frictionVelocity_m_s: 0.5 }
+    ];
+    let rejected = false;
+    try {
+      runSeq(dtMin * 1.01, 2, shortSeq);
+    } catch (e) {
+      rejected = /dtMax_s/.test(e.message);
+    }
+    assert(rejected, 'dt above min limit rejected for sequence');
+    const acc = runSeq(dtMin * 0.99, 2, shortSeq);
+    assert(acc.stepLedgers.length === 2 && acc.sandThickness_m.every((v) => v >= 0), 'accepted near-limit sequence valid');
+    return { input: { W, H, dx: 10, dy: 30, sequence: [[225, 0.45], [300, 0.5]], thick_m: 2.5, thin_m: 1e-4, zeroCells: 2, dt_s: 200 }, expected: { dtMax_s: Math.min(ind225.dtMax_s, ind300.dtMax_s) }, actual: { dtMax_s: res.numerical.dtMax_s, byWind: res.numerical.dtMaxByWind.map((w) => ({ fromDeg: w.fromDeg, dtMax_s: w.dtMax_s, minDs: w.minEffectiveTransportDistance_m })), maxNominalTurnoverRatio_initial: res.numerical.maxNominalTurnoverRatio_initial, cellsExceedingCflTurnover_initial: res.numerical.cellsExceedingCflTurnover_initial, maxStepResidual, rejected, residual: res.ledger.residual_m3 }, unit: 's / - / m3', tolerance: 1e-7 };
   });
 
   return r.results;

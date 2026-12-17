@@ -180,9 +180,36 @@ export function simulateDune1D({
         airDensity_kg_m3
       })
     : qSat;
+  // TASK-STAGE32-FIX-02: scientific scope of the reference step heuristic.
+  // h_ref is the GLOBAL maximum sand thickness. It does support a uniform reference
+  // step bound relative to the thickest cell, but it does NOT bound the single-step
+  // turnover of thinner control volumes: for any cell with h_i < h_ref the nominal
+  // ratio dt*q_bound/(rho*dx*h_i) exceeds cfl. The finite sand supply truncation
+  // (sourceExhaustedEvents) is what prevents negative thickness and clamp events;
+  // that is a mass-conservation safeguard, not a local stability proof.
+  const qvBound = qSatBound / bulkDensity_kg_m3;
+  const zeroThicknessCellCount = thick.reduce((c, h) => c + (h === 0 ? 1 : 0), 0);
+  const positiveThickness = thick.filter((h) => h > 0);
+  const minPositiveThickness_m = positiveThickness.length > 0 ? Math.min(...positiveThickness) : null;
+  let maxNominalTurnoverRatio_initial = 0;
+  let cellsExceedingCflTurnover_initial = 0;
+  const cellsEverExceedingCflTurnover = new Set();
+  if (qvBound > 0) {
+    for (let i = 0; i < n; i++) {
+      const h = thick[i];
+      if (!(h > 0)) continue;
+      const ratio = (dt_s * qvBound) / (dx * h);
+      if (ratio > maxNominalTurnoverRatio_initial) maxNominalTurnoverRatio_initial = ratio;
+      if (ratio > cfl) {
+        cellsExceedingCflTurnover_initial++;
+        cellsEverExceedingCflTurnover.add(i);
+      }
+    }
+  }
+  let maxNominalTurnoverRatio = maxNominalTurnoverRatio_initial;
   const dtMax_s = qSatBound > 0 && hRef > 0 ? (cfl * dx * hRef) / (qSatBound / bulkDensity_kg_m3) : Infinity;
   if (enforceStability && Number.isFinite(dtMax_s) && dt_s > dtMax_s + 1e-12) {
-    throw new RangeError(`dt_s=${dt_s} exceeds stability limit dtMax_s=${dtMax_s.toFixed(6)} (cfl=${cfl}); reduce dt_s`);
+    throw new RangeError(`dt_s=${dt_s} exceeds teaching reference step heuristic dtMax_s=${dtMax_s.toFixed(6)} (cfl=${cfl}; global-max-thickness heuristic, not a local turnover guarantee); reduce dt_s`);
   }
 
   const xWork = Array.from(
@@ -240,6 +267,17 @@ export function simulateDune1D({
       sumQ += qLocal;
     }
     localQSatMeanLast = sumQ / n;
+    // Diagnostic: nominal single-step turnover ratio of every positive-thickness cell
+    // against the conservative flux bound. This is expected to exceed cfl for cells
+    // thinner than h_ref; the run relies on finite-supply truncation, not on this heuristic.
+    if (qvBound > 0) {
+      for (let i = 0; i < n; i++) {
+        if (!(thick[i] > 0)) continue;
+        const ratio = (dt_s * qvBound) / (dx * thick[i]);
+        if (ratio > maxNominalTurnoverRatio) maxNominalTurnoverRatio = ratio;
+        if (ratio > cfl) cellsEverExceedingCflTurnover.add(i);
+      }
+    }
     const stepVolBefore = thick.reduce((s, h) => s + h * area, 0);
     let stepErosion = 0;
     let stepDeposition = 0;
@@ -373,6 +411,17 @@ export function simulateDune1D({
       dtMax_s: Number.isFinite(dtMax_s) ? dtMax_s : null,
       cfl,
       enforceStability,
+      dtMaxBasis: 'teaching_reference_step_heuristic_global_max_thickness',
+      dtMaxGuarantee: 'none_reference_heuristic_only',
+      providesLocalTurnoverGuarantee: false,
+      sourceSupplyTruncationPreventsNegativeThickness: true,
+      hRef_m: hRef,
+      minPositiveThickness_m,
+      zeroThicknessCellCount,
+      maxNominalTurnoverRatio_initial,
+      cellsExceedingCflTurnover_initial,
+      maxNominalTurnoverRatio,
+      cellsEverExceedingCflTurnover: cellsEverExceedingCflTurnover.size,
       timeIntegration: 'explicit_euler_steady_saturation_relaxation_per_step'
     },
     params: {

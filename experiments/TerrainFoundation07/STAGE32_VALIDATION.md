@@ -10,13 +10,13 @@
 
 ## 2. 自动化测试（`logs/stage32_tests.log`，`validation/stage32_test_summary.json`）
 
-**总计 62 / 62 PASS，0 FAIL。**
+**总计 67 / 67 PASS，0 FAIL。**（TASK-STAGE32-FIX-02 新增 5 项：`D1-16`、`D1-17`、`D2-22`、`D2-23`、`D2-24`）
 
 | 组 | 数量 | 覆盖 |
 |---|---:|---|
 | `W_wind_threshold_flux`（W-01～W-11） | 11/11 | 对数风廓线与摩阻速度互换、阈值公式及 `sqrt(d)` 单调、阈值下/阈值处零通量、Bagnold 公式与随风速单调、体积通量/平衡浓度换算、饱和松弛解析解与 `L_s` 响应、风向转换（西风→东、北风→南等）、迁移速度量级公式、7 类非法输入 |
-| `D1_exner_1d_dune`（D1-01～D1-15） | 15/15 | 低于阈值不变；超阈值侵蚀/沉积/流出/迁移/账本；风向反转对称；风力增大响应；`L_s` 响应；有限沙源耗尽与厚度非负；充足 vs 有限沙源；不同初始形态（高斯/非对称）；上游边界入流；`dt` 超限拒绝与步长收敛；8 类非法输入；质心函数；**每步沙量账本（D1-13）**；**FIX-01 夹零语义纯函数（D1-14）与 1D 实跑触发（D1-15）** |
-| `D2_exner_2d_dune`（D2-01～D2-21） | 21/21 | 非等距单一西风迁移与闭合；风向旋转；风向交替；有限沙源供给上限；NoData 隔断（右侧零厚度、账本闭合）；`grid_nodes` 权重；低于阈值无输运；180° 反转；`dt` 超限拒绝；网格敏感性（粗/细保持方向与守恒）；11 类非法输入；质心与体积权重一致；**每步沙量账本（D2-13）**；**FIX-02 斜向风 45°/非 45°/反向/dx≠dy/grid_nodes/多风向序列/上限附近接受拒绝（D2-14～D2-20）**；**FIX-01 2D 夹零语义与实跑触发（D2-21）** |
+| `D1_exner_1d_dune`（D1-01～D1-17） | 17/17 | 低于阈值不变；超阈值侵蚀/沉积/流出/迁移/账本；风向反转对称；风力增大响应；`L_s` 响应；有限沙源耗尽与厚度非负；充足 vs 有限沙源；不同初始形态（高斯/非对称）；上游边界入流；`dt` 超限拒绝与步长收敛；8 类非法输入；质心函数；**每步沙量账本（D1-13）**；**FIX-01 夹零语义纯函数（D1-14）与 1D 实跑触发（D1-15）**；**FIX-02 稳定性口径：厚/薄/零混合（D1-16）、零厚度与上限附近接受/拒绝（D1-17）** |
+| `D2_exner_2d_dune`（D2-01～D2-24） | 24/24 | 非等距单一西风迁移与闭合；风向旋转；风向交替；有限沙源供给上限；NoData 隔断（右侧零厚度、账本闭合）；`grid_nodes` 权重；低于阈值无输运；180° 反转；`dt` 超限拒绝；网格敏感性（粗/细保持方向与守恒）；11 类非法输入；质心与体积权重一致；**每步沙量账本（D2-13）**；**FIX-02 斜向风 45°/非 45°/反向/dx≠dy/grid_nodes/多风向序列/上限附近接受拒绝（D2-14～D2-20）**；**FIX-01 2D 夹零语义与实跑触发（D2-21）**；**FIX-02 稳定性口径：非等距厚/薄/零混合（D2-22）、grid_nodes 角点 + 斜向风混合厚度（D2-23）、多斜向风序列 + 非等距 + 混合厚度（D2-24）** |
 | `CA_slab_cellular_automaton`（CA-01～CA-09） | 9/9 | 整数沙板守恒（`residualSlabs=0`）；风向反转镜像对称；同种子确定/异种子方向稳定；阴影区判定（背风阴影/平坦无阴影）；无沙不输运；与连续模型仅对照方向与真实性标签；8 类非法输入 + PRNG 范围；**FIX-03 初始状态一致性、原始剖面独立字段、量化误差与账本分离（CA-08）；整数守恒与同种子复现（CA-09）** |
 | `V_visualization_consistency`（V-01～V-06） | 6/6 | payload 哈希自洽；HTML 嵌入完整哈希与 10/10 日志及引擎等级；两条剖面与最终网格逐点一致；时间序列末帧与 `final` 一致且账本闭合；重跑同参数模拟确定一致；HTML 含交互控件与“非 WebGL/非 Blender”标注且无 `WebGLRenderer` |
 
@@ -36,6 +36,20 @@
 | D2-21 | 2D 5×5 均厚 0.00548 m，270°，`u*=0.5`，`dt=93 s`，150 步，`β=0` | 纯函数强制超量 `clampedVolume=0.03×300=9 m³ >= 0`；实跑 `clampedEvents=5`、`clampedVolume=2.03e−17 m³ >= 0`、厚度非负、账本恒等式不变（残差 1.05e−13 m³） |
 | CA-08 | 80 格高斯剖面，`slabThickness=0.2 m` | `initialThickness=initialSlabs×0.2` 逐格精确；初始体积 250×0.4=100.000 m³；请求体积 100.26514 m³；量化误差 +0.26513 m³；最大厚度误差 0.0986 m ≤ 0.1 m；`ledger.residual=0` |
 | CA-09 | seed=42，500 轮 | 最终板=sum(finalSlabs)，最终厚度=`finalSlabs×0.2`，最终体积+流出=初始体积；同种子 finalSlabs/snapshots/quantization 逐字段一致 |
+
+### 2.2 稳定性科学口径专项测试（TASK-STAGE32-FIX-02 新增）
+
+口径：`dtMax_s` 使用全局 `h_ref=max(h_k)`，仅为教学参考步长启发式；以下测试验证**实际算法行为**（不是只查字段），并证明薄层/零厚度单元名义周转比确实超过 `cfl`，由有限沙源截断保非负、账本闭合。
+
+| 测试 | 输入 | 实际结果 |
+|---|---|---|
+| D1-16 | 1D 50 格：25 格 2 m 厚沙 + 1 格零 + 24 格 0.0001 m；dx=2 m，u*=0.45，`L_s=8`，β=0.5，dt=100 s，40 步 | `dtMax=68336.33 s`（`hRef=2 m`）；初始名义周转比最大 **7.3168**、48 格超 `cfl`；截断 1754 次；`clampedVolume_m3>=0`；厚度非负；残差 7.99e−15 m³；逐步最大残差 1.78e−14 m³；`dtMaxGuarantee='none_reference_heuristic_only'` |
+| D1-17 | 1D 10 个零厚度单元 + 0.5 m 沙层组合；`dtMax` 附近 | `dtMax=17084.08 s`；零厚度单元全程不变（不侵蚀）；`dtMax×1.01` 拒绝、`dtMax×0.99` 接受；逐步账本闭合（7.11e−15 m³）；总残差 −3.55e−15 m³ |
+| D2-22 | 2D 12×10 非等距 dx=10/dy=30，`cell_centered`：3 m 厚沙 + 16 个零单元 + 极薄 0.0001 m，270° 风，dt=100 s，48 步 | `dtMax=18982.31 s`；名义周转比最大 **39.5105**、103 格超 `cfl`；截断 5277 次；上限附近 `1.01×` 拒绝、`0.99×` 接受；厚度非负；残差 −1.59e−12 m³；逐步最大残差 1.48e−12 m³ |
+| D2-23 | 2D 8×7 `grid_nodes`，dx=10/dy=30，225° 斜向风，2 m 厚沙 + 2 个零单元 + 极薄层 | 限制单元为角点 `limitingCellIndex=0`，`ds=5.3033 m`，`dtMax=9206.12 s`；名义周转比最大 **108.62**、2 格超 `cfl`；上限附近接受/拒绝；逐步最大残差 1.09e−11 m³；残差 7.28e−12 m³ |
+| D2-24 | 2D 10×8 非等距 225°(u*=0.45) 10 步 + 300°(u*=0.5) 10 步序列，2.5 m 厚沙 + 2 个零单元 + 极薄层 | `dtMaxByWind`：225°→`minDs=10.6066 m, dtMax=23015.30 s`；300°→`minDs=9.6834 m, dtMax=15317.82 s`；整体取最小 **15317.82 s**，覆盖全部风向；名义周转比最大 **81.60**、77 格超 `cfl`；1.01× 拒绝、0.99× 接受；逐步最大残差 6.82e−13 m³；残差 −3.41e−13 m³ |
+
+结论：上述混合厚度网格的 `dt` 均远小于 `dtMax`，但名义周转比仍显著大于 `cfl`（7.3～108.6），客观证明 `h_ref=max(h_k)` 不提供全控制体局部周转保证；测试只验证“参考启发式 + 沙源截断保非负 + 账本闭合”，不将模型升级为物理验证模型。
 
 运行命令：
 
@@ -60,8 +74,11 @@ node tests/run_all.mjs > logs/stage32_tests.log 2>&1
 | finite_supply (0.05 m 薄层, β=0) | 10.000 | 9.122 | 0.8780 | 0.8780 | 0 | −2.13e−14 | +8.7104 | 269 | 1.24e−14 |
 | abundant_supply (基底 5 m) | 700.265 | 699.201 | 1.0640 | 1.6114 | 0.5474 | 1.14e−13 | +0.0813 | 0 | 6.82e−13 |
 | limited_supply (基底 0.02 m) | 102.665 | 101.601 | 1.0640 | 1.5980 | 0.5340 | 2.84e−14 | +0.3930 | 1587 | 9.95e−14 |
+| **mixed_thickness（厚/薄/零混合，dt=100 s，40 步）** | 100.005 | 99.967 | 0.03770 | 0.04737 | 0.009668 | 1.71e−13 | +0.00723 | 658 | 1.42e−13 |
 
-要点：风向反转严格对称（`+0.5081 / −0.5081`）；短 `L_s` 输运更强；阈值以下全零；有限沙源下侵蚀不超过可用沙量；`abundant` 与 `limited` 边界流出相同（1.0640）但侵蚀、质心位移与截断次数不同，说明“流量相同 ≠ 沉积/迁移相同”。
+`mixed_thickness` 由 25 格 2 m 厚沙、1 格零厚度、24 格 0.0001 m 极薄层组成（n=50，dx=2 m，u*=0.45，`L_s=8`，β=0.5）：`dtMax=3471.85 s`、`hRef=2 m`、`minPositiveThickness=1e−4 m`、零厚度单元 1 个；**初始名义周转比最大 144.02、24 格超 `cfl`**（全程 25 个单元曾超 `cfl`）；`clampedVolume=0`、`clampedEvents=0`；厚度全程非负，残差 1.71e−13 m³。厚沙侧正常侵蚀/沉积/迁移，薄沙侧靠截断保非负，验证参考步长启发式的真实保证边界（不提供局部周转保证）。
+
+要点：风向反转严格对称（`+0.5081 / −0.5081`）；短 `L_s` 输运更强；阈值以下全零；有限沙源下侵蚀不超过可用沙量；`abundant` 与 `limited` 边界流出相同（1.0640）但侵蚀、质心位移与截断次数不同，说明“流量相同 ≠ 沉积/迁移不同”。1D 导出共 11 组（`validation/stage32_experiments_1d.json`）。
 
 ## 4. 2D 实验（`validation/stage32_experiments_2d.json`；`STAGE32_ALGORITHMS.md §3`）
 
@@ -74,12 +91,15 @@ node tests/run_all.mjs > logs/stage32_tests.log 2>&1
 | alternating（东风 20 步 + 北风 20 步） | 27369.305 | 27337.708 | 31.5973 | 33.1414 | 1.5441 | 1.09e−11 | (+0.0464, −0.0518) | 4518 | 4.73e−11 |
 | oblique_ne_225（225° 吹向东北，60×300 s） | 27369.305 | 27288.300 | 81.0055 | 84.6324 | 3.6269 | 3.64e−11 | (+0.1345, +0.1400) | 7892 | 5.46e−11 |
 | oblique_sequence_225_300（225° 20 步 + 300° 20 步，dt=200 s） | 27369.305 | 27328.603 | 40.7026 | 42.6108 | 1.9082 | 2.18e−11 | (+0.0727, +0.0073) | 4703 | 4.73e−11 |
+| **mixed_thickness_oblique_225（12×10，dx=10/dy=30，左半 3 m + 4 零格 + 极薄 0.0001 m，225°，dt=100 s，48 步）** | 54001.680 | 53988.269 | 13.4109 | 13.4109 | 0 | −2.18e−11 | (+0.00336, +0.00571) | 815 | 5.82e−11 |
 
-- **稳定性上限计算示例（FIX-02）**：`q_sat,bound = Bagnold(3u*) = 0.460850 kg m⁻¹ s⁻¹`，`q_v = q_sat,bound/1600 = 2.88031e−4 m²/s`，`h_ref=3 m`，`cfl=0.25`，`dtMax = cfl·ds_min·h_ref/q_v`。西风 270°：`W_eff=1×30+0×10=30`，`ds=300/30=10 m` → `dtMax=24728.00 s`；45°（225°）：`W_eff=0.7071×30+0.7071×10=28.284`，`ds=10.6066 m` → `dtMax=26228.01 s`；300°（吹向 120°）：`W_eff=0.8660×30+0.5×10=30.981`，`ds=9.6834 m` → `dtMax=23945.18 s`；北风 0°：`W_eff=1×10=10`，`ds=30 m` → `dtMax=74184.01 s`。`grid_nodes` 边界角点（dx=10, dy=30 的 8×7 网格）：`A=75`，`Lx=5, Ly=15`，45° `W_eff=0.7071×20=14.142`，`ds=5.3033 m` 为最小。全部 5 组 2D 导出实验 `clampedVolume_m3` 在 2.0e−17～1.43e−16 m³（`clampedEvents` 22～77），账本闭合。
+`mixed_thickness_oblique_225` 补充数值：`dtMax=27618.36 s`（风 225°，`minDs=10.6066 m`）、`hRef=3 m`、零厚度单元 4 个、`minPositiveThickness=1e−4 m`；**初始名义周转比最大 27.16、56 个单元超 `cfl`**（全程 56 个）；`clampedEvents=10`、`clampedVolume=9.82e−18 m³ >= 0`；厚度非负；质心位移方向与 225° 去向（东北）一致（Δx、Δy 均正）。2D 导出共 6 组（`validation/stage32_experiments_2d.json`）。
+
+- **稳定性上限计算示例（FIX-02）**：`q_sat,bound = Bagnold(3u*) = 0.460850 kg m⁻¹ s⁻¹`，`q_v = q_sat,bound/1600 = 2.88031e−4 m²/s`，`h_ref=3 m`（基准 20×20 峰值），`cfl=0.25`，`dtMax = cfl·ds_min·h_ref/q_v`。西风 270°：`W_eff=1×30+0×10=30`，`ds=300/30=10 m` → `dtMax=24728.00 s`；45°（225°）：`W_eff=0.7071×30+0.7071×10=28.284`，`ds=10.6066 m` → `dtMax=26228.01 s`；300°（吹向 120°）：`W_eff=0.8660×30+0.5×10=30.981`，`ds=9.6834 m` → `dtMax=23945.18 s`；北风 0°：`W_eff=1×10=10`，`ds=30 m` → `dtMax=74184.01 s`。`grid_nodes` 边界角点（dx=10, dy=30 的 8×7 网格）：`A=75`，`Lx=5, Ly=15`，45° `W_eff=0.7071×20=14.142`，`ds=5.3033 m` 为最小。**该示例为 `h_ref=max(h_k)` 参考启发式（仅最厚单元参考），不代表所有控制体单步周转 ≤ cfl；导出实验的诊断值：`main_single_east` 初始名义周转比最大 361073.9（260 格超 `cfl`）、`oblique_ne_225` 340423.7（260 格）、`oblique_sequence` 248585.4（252 格）、`rotated_north` 120358.0（236 格）、`mixed_thickness_oblique_225` 27.16（56 格）。** 全部 6 组 2D 导出实验 `clampedVolume_m3` 在 9.82e−18～1.43e−16 m³ 之间，账本闭合。
 - 单一西风质心速度 `8.82e−6 m/s`（总时长 36000 s，由位移/总时长定义；开边界质量流出时不等同真实波速）。
 - `tests` 中另覆盖（未全部导出到 experiments JSON）：NoData 隔断、`grid_nodes` 面积加权与斜向风控制、180° 反转、网格敏感性（粗/细）、风向序列非法输入、`dt` 拒绝等（`D2-05`、`D2-06`、`D2-08`～`D2-11`、`D2-17`、`D2-18`）。
-- 每步账本完整数组：`validation/stage32_step_ledgers.json`（1D `baseline`、`finite_supply`；2D `single_east`、`rotated_north`、`alternating_east_then_north`、`oblique_ne_225`、`oblique_sequence_225_300`）；全部导出实验的逐步汇总见 `validation/stage32_ledgers.json` 与 `experiments_*.json` 的 `stepLedgerSummary`。
-- **FIX-01 夹零语义**：所有导出实验 `clampedVolume_m3 >= 0`（1D 0～1.99e−18 m³、2D 2.04e−17～1.43e−16 m³，机器精度），`clampedEvents` 为非负整数；账本公式未改变，`residual_m3` 保持 ~1e−14（1D）/ ~1e−11（2D）量级。专项测试 D1-14/D1-15/D2-21 见 §2.1。
+- 每步账本完整数组：`validation/stage32_step_ledgers.json`（1D `baseline`、`finite_supply`、`mixed_thickness`；2D `single_east`、`rotated_north`、`alternating_east_then_north`、`oblique_ne_225`、`oblique_sequence_225_300`、`mixed_thickness_oblique_225`）；全部导出实验的逐步汇总见 `validation/stage32_ledgers.json` 与 `experiments_*.json` 的 `stepLedgerSummary`。
+- **FIX-01 夹零语义**：所有导出实验 `clampedVolume_m3 >= 0`（1D 0～1.99e−18 m³、2D 9.82e−18～1.43e−16 m³，机器精度），`clampedEvents` 为非负整数；账本公式未改变，`residual_m3` 保持 ~1e−14（1D）/ ~1e−11（2D）量级。专项测试 D1-14/D1-15/D2-21 见 §2.1。
 
 ## 5. CA 对照（`validation/stage32_ca_comparison.json`）
 
@@ -98,9 +118,9 @@ node tests/run_all.mjs > logs/stage32_tests.log 2>&1
 
 ## 6. 三维同源验证（`logs/stage32_render.log`、`validation/stage32_cross_engine_report.json`）
 
-- 载荷 `data/stage32_visualization_payload.json`：20×20、dx=10 m、dy=30 m、`cell_centered`，7 帧（step 0/20/…/120），最终床面高程 20.000～22.851 m，最大沙层厚度 2.851 m；`sourceDataHash_sha256=8e9fa5d6d48b3751f3c21612dfc953a8d4f9cad8c98f34f62fb2f50789e5baf4`（文件本身 sha256 `fbc9cc1a2895915fb33537e1613215b1a5401aadf24aefbb95bab56f27a2117d`）。
-- `scripts/render_stage32_3d.mjs` 在 Node 侧导入本地 Three.js r160（`REVISION=160`），用 `PerspectiveCamera(38)` 与 `Vector3.project` 做真实几何投影，输出 `renders/stage32_dune_3d.html`（439484 字节；sha256 `201f3ba6cd6066fdcbc575afe84e8c529e84099aa59d036e3af915fe1173b20e`），页面用 Canvas 2D 绘制。
-- 一致性检查 **10/10 PASS**：`P-01` Three.js 修订号；`P-02` schema 与帧数；`P-03` 重算哈希一致；`P-04` 时间步单调且末帧等于 `final`；`P-05` 账本闭合（`initial−outflow−final=2.9103830456733704e−11`）；`P-06` 两条剖面逐点一致；`P-07` 重算质心与沙量一致；`P-08` 风向量单位长度、垂直夸张=1、范围 190×570 m；`V-01` 7 帧 × 361 四边形投影有限；`V-02` HTML 内嵌完整哈希与 429.2 KiB 场景数据。
+- 载荷 `data/stage32_visualization_payload.json`：20×20、dx=10 m、dy=30 m、`cell_centered`，7 帧（step 0/20/…/120），最终床面高程 20.000～22.851 m，最大沙层厚度 2.851 m；`sourceDataHash_sha256=c21f93db00931a600d8c9a729576ded9e0bc30fd7c30f9fe5702c805423b74c3`（文件本身 sha256 `ffbe9d31b2ea2c861434525f12c38e1d0c8825e133aad972743100d66b7f1831`）。
+- `scripts/render_stage32_3d.mjs` 在 Node 侧导入本地 Three.js r160（`REVISION=160`），用 `PerspectiveCamera(38)` 与 `Vector3.project` 做真实几何投影，输出 `renders/stage32_dune_3d.html`（439942 字节；sha256 `8646667899ae29d1ba4418d17bce51e70575c04095930b2e00b8d5863637da6e`），页面用 Canvas 2D 绘制。
+- 一致性检查 **10/10 PASS**：`P-01` Three.js 修订号；`P-02` schema 与帧数；`P-03` 重算哈希一致；`P-04` 时间步单调且末帧等于 `final`；`P-05` 账本闭合（`initial−outflow−final=2.9103830456733704e−11`）；`P-06` 两条剖面逐点一致；`P-07` 重算质心与沙量一致；`P-08` 风向量单位长度、垂直夸张=1、范围 190×570 m；`V-01` 7 帧 × 361 四边形投影有限；`V-02` HTML 内嵌完整哈希与 429.6 KiB 场景数据。
 - 浏览器端仅做静态语法检查（提取 `<script>` 后 `node --check` 通过，临时文件已删除）；未运行无头浏览器截图/像素比对，**未执行 WebGL 光栅渲染**。
 - Blender：`executed=false`，`obstacle="blender executable not found in PATH; Blender is not installed in this environment"`；无 Blender 截图/对照；GAP-197 保持 OPEN。
 
@@ -108,12 +128,13 @@ node tests/run_all.mjs > logs/stage32_tests.log 2>&1
 
 1. 未做真实风洞/野外观测对照；参数全部合成教学值（`STAGE32_PARAMETERS.md`），GAP-198 保持 OPEN。
 2. 坡度—风速反馈 `beta=0.5` 为合成启发式；无它则均匀风场下只侵蚀不沉积、沙丘不迁移（开发中实际观测）；该依赖已在文档与参数台账声明，不代表真实物理闭合。
-3. `q_sat` 在 `u*=u*t` 处硬阈值跳变；`L_s` 常数；2D 方向通量按网格轴分解与平均弦长近似，非严格二维矢量平流；无隐式求解/TVD。2D `dtMax_s` 是按 `ds=A/W_eff` 推导的教学体积周转稳定性条件（非严格 PDE CFL 定理）。
+3. `q_sat` 在 `u*=u*t` 处硬阈值跳变；`L_s` 常数；2D 方向通量按网格轴分解与平均弦长近似，非严格二维矢量平流；无隐式求解/TVD。**`dtMax_s` 以全局 `h_ref=max(h_k)` 与有效输运距离 `ds=A/W_eff` 构造，仅为教学参考步长启发式，不保证所有控制体单步沙量周转 ≤ cfl（薄层/零厚度单元实测超限），负厚度由有限沙源截断保护；非严格 PDE CFL 定理，亦未实现逐单元局部步长约束。**
 4. **FIX-01 夹零仅机器精度触发**：正常算例中供给截断后浮点舍入偶尔触零，`clampedVolume_m3` 仅 ~1e−18–1e−16 m³；`applyThicknessDelta` 的超量夹零语义由 D1-14 纯函数强制输入验证，并非物理过程模型。
 5. 2D 无边界入流、无外部持续沙源；1D 仅上游入流标量；未建活性层厚度演化、多粒径组分、湿度/黏结/植被/结皮、悬移与粉尘。
 6. CA 仅 1D 简化子集，无休止角/横向耦合/物理时间；随机结果只作结构对照；CA 初始状态为离散整数沙板，与连续模型请求剖面存在量化误差（+0.26513 m³），不可忽略该差异做逐值对比。
 7. 无 Blender 运行、无 WebGL 渲染、无跨引擎像素对照；Three.js 用于几何投影而非光照/材质渲染。
 8. 沙丘类型（横向/纵向/抛物线/新月形）仅理论整理，未逐一复现。
+9. **稳定性未解决项**：逐单元（逐控制体）局部步长约束（方案 A）未实现；无局部时间步/子循环；极薄层在 `dt` 远小于 `dtMax` 时仍依赖截断（见 D1-16、D2-22～D2-24 与 `mixed_thickness*` 导出实验），已追加记录于 `STAGE32_GAP.md` 第 10 条，历史 GAP 未改动。
 
 ## 8. 保护与未变更核对
 
