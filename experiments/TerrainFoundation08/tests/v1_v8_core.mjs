@@ -173,11 +173,13 @@ export function registerV1toV8(suite) {
   // 事前声明判据（执行前固定，不事后放宽）：
   //  C1 三组冰账本相对残差 < 1e-6（守恒是必要非充分条件，不单独判收敛）。
   //  C2 相邻分辨率 L2 剖面误差单调下降（e12 > e23）。
-  //  C3 收敛阶 log2(e12/e23) > 0。
+  //  C3 经验自收敛指标 log2(e12/e23) > 0（仅三组网格的经验比值，非已证明的理论收敛阶）。
   //  C4 冰缘位置相邻差 < 2*dx_fine（=100 m）。
   //  C5 峰值冰厚相邻相对差 < 1%。
   // 方法：同一物理初值（细网格 dome 解析插值到各粗网格，消除初始离散系统偏差）；
   //       非静止 SIA 扩散演化至 t=1000s；剖面插值回细网格比较 L2 与冰缘。
+  // FIX-03-D 解释约束：最细网格 n=81 既作为比较参考又自身含离散/时间误差，
+  //   因此 e23 是"相对参考"而非"相对真解"；4.22 只表示三组经验自收敛，不得称理论阶。
   suite.run('V8', 'V8 动态收敛：统一初值三组网格/时间步细化', ({ check, metric }) => {
     const L = 4000;
     const dome = (x) => { const r = Math.abs(x); return r >= 1500 ? 0 : 100 * (1 - (r / 1500) ** 2); };
@@ -213,7 +215,7 @@ export function registerV1toV8(suite) {
     const e23 = relL2(interp1D(g2.x, g2.H, xFine), g3.H);
     const order = Math.log2(e12 / e23);
     check('C2 L2 剖面误差随细化单调下降', e12 > e23, { e12, e23 });
-    check('C3 收敛阶 log2(e12/e23) > 0', order > 0, { order, e12, e23 });
+    check('C3 经验自收敛指标 log2(e12/e23) > 0（非理论阶）', order > 0, { order, e12, e23 });
     check('C4 冰缘相邻差 < 2*dx_fine(100m)',
       Math.abs(g1.margin_m - g2.margin_m) < 100 && Math.abs(g2.margin_m - g3.margin_m) < 100,
       { m1: g1.margin_m, m2: g2.margin_m, m3: g3.margin_m });
@@ -223,7 +225,8 @@ export function registerV1toV8(suite) {
     metric('runs', runs.map(r => ({ n: r.n, dt: r.dt, Hmax: r.Hmax, V: r.V, margin_m: r.margin_m, residual: r.residual, substeps: r.substeps })));
     metric('L2_e12', e12);
     metric('L2_e23', e23);
-    metric('convergence_order', order);
+    metric('empirical_self_convergence_order', order);
+    metric('convergence_interpretation', '三组网格经验自收敛比值；最细网格 n=81 自身含离散/时间误差，作参考非真解；不宣称理论收敛阶');
     metric('method', '同一 dome 初值线性插值到各网格；非静止 SIA 扩散 t=1000s；剖面插值回细网格比较 L2');
   });
 

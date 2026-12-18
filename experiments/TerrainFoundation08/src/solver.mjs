@@ -13,6 +13,7 @@
 import { makeGrid1D, surfaceFromBedH, slopeCenter1D, slopeFace1D } from './grid.mjs';
 import { qDefFace, maxStableDt, glenCoefficient, faceThickness } from './physics/glen.mjs';
 import { slidingAtCenter, qSlideFaceFromCenters } from './physics/sliding.mjs';
+import { jacobianStability, tangentDiffusivity } from './physics/stability.mjs';
 import { erosionRate, splitByMechanism } from './physics/erosion.mjs';
 import { computeSMB } from './physics/smb.mjs';
 import { createIceLedger, accumulateIce, finalizeIce, volumeOf } from './ledger/ice_ledger.mjs';
@@ -87,6 +88,9 @@ export class Glacier1D {
       maxSubstepsPerStep: 0,       // 单主步最大子步数
       substepEvents: 0,            // 触发子步的主步数
       maxDtToLimitRatio: 0,        // 全程 max(实际子步长 / 当时稳定性上限)，须 <=1
+      Rmax: null,                  // FIX-03: 初始 Jacobian 行和上界 (1/s)
+      tangentRatioMax: null,       // FIX-03: 初始 max(T_total / D_sec)（切线/割线比）
+      basis: 'FIX-03 empirical conservative Jacobian row-sum (tangent, not secant)',
       exceeded: false,             // 初始 dt 是否超过初始上限（信息性，不再抛错）
       failed: false,               // 是否出现无法满足的稳定性条件
       failureReason: null
@@ -98,43 +102,29 @@ export class Glacier1D {
   checkStabilityInitial() {
     const s = surfaceFromBedH(this.bed, this.H);
     const gf = slopeFace1D(s, this.grid.dx);
-    const limGlen = maxStableDt(this.H, gf, this.c.params, this.grid.dx, this.c.stability_safety);
+    // 旧割线口径（仅参考，禁止作为步长依据）：FIX-03 已被 Jacobian 行和取代。
+    const limGlenSecant = maxStableDt(this.H, gf, this.c.params, this.grid.dx, this.c.stability_safety);
     const lim = this.computeDtLimit();
     this.stability.dtLimitInitial = lim;
-    this.stability.dtLimitGlenOnlyInitial = limGlen;
+    this.stability.dtLimitGlenSecantOnlyInitial = limGlenSecant;
+    const J = jacobianStability(this.H, this.bed, this.grid.dx, this.c.params, this.c, this.c.stability_safety);
+    this.stability.Rmax = J.Rmax;
+    const tangents = tangentDiffusivity(this.H, this.bed, this.grid.dx, this.c.params, this.c);
+    this.stability.tangentRatioMax = tangents.length
+      ? Math.max(...tangents.map(t => t.D_sec > 0 ? t.T_total / t.D_sec : 1)) : 1;
     this.stability.exceeded = Number.isFinite(lim) && this.c.time.dt_s > lim;
   }
 
-  // A2: 当前状态综合稳定性上限（Glen 变形 + 底部滑动的有效扩散系数）。
-  // 变形 D_def = C_glen H^(n+2)|∇s|^(n-1)，C_glen=(2A/(n+2))(ρg)^n。
-  // 滑动 D_slide = H·C_s·(ρgH)^p_s·|∇s|^(p_s-1)/N^q_s（由 q_slide=H·u_b 写成 q=-D·∇s 形式）。
-  // dt <= safety·dx²/(2·D_max)。D=0（静止/A=0且滑动关）时返回 Infinity。
+  // FIX-03: 当前状态稳定性上限 = 离散通量 Jacobian 行和（切线口径）+ 安全系数。
+  // 不用割线扩散系数：Glen 指数 n、滑动指数 p_s 时切线为割线的 n/p_s 倍，
+  // 割线口径会系统性高估允许步长。行和含冰厚依赖，比纯解析切线更保守。
+  // 经验性保守界限，非无条件稳定证明。无法满足时由 step() 明确报错。
   computeDtLimit() {
-    const c = this.c, p = c.params, n = this.grid.n, dx = this.grid.dx;
-    const s = surfaceFromBedH(this.bed, this.H);
-    const gf = slopeFace1D(s, dx);
-    const Hf = faceThickness(this.H);
-    const Cdef = glenCoefficient(p);
-    const useSlide = c.modules.sliding && p.sliding_C > 0;
-    const rhoG = p.rho_ice_kg_m3 * p.gravity_m_s2;
-    let Dmax = 0;
-    for (let j = 1; j < n; j++) {
-      const h = Hf[j];
-      if (!(h > 0)) continue;
-      const g = Math.abs(gf[j]);
-      let D = Cdef * Math.pow(h, p.glen_n + 2) * Math.pow(g, p.glen_n - 1);
-      if (useSlide && g > 0) {
-        let N = rhoG * h - p.basal_water_pressure_Pa;
-        if (!(N > 0)) N = p.effective_pressure_min_Pa; // 有限估计；实际 N<=0 策略在 slidingAtCenter 执行
-        if (!(N > 0) || !Number.isFinite(N)) throw new Error('稳定性估计：有效压力非法');
-        D += h * p.sliding_C * Math.pow(rhoG * h, p.sliding_p_s)
-          / Math.pow(N, p.sliding_q_s) * Math.pow(g, p.sliding_p_s - 1);
-      }
-      if (!Number.isFinite(D) || D < 0) throw new Error('稳定性估计：扩散系数非法（参数组合不可用）');
-      if (D > Dmax) Dmax = D;
-    }
-    if (!(Dmax > 0)) return Infinity;
-    return c.stability_safety * dx * dx / (2 * Dmax);
+    const { dtLimit, Rmax } = jacobianStability(
+      this.H, this.bed, this.grid.dx, this.c.params, this.c, this.c.stability_safety
+    );
+    this.stability.Rmax = Rmax;
+    return dtLimit;
   }
 
   _ledgerSnapshot() {

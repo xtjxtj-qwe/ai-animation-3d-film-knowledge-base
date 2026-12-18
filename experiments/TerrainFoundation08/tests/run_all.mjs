@@ -8,6 +8,7 @@ import { registerV1toV8 } from './v1_v8_core.mjs';
 import { registerM2toM5 } from './m2_m5_processes.mjs';
 import { registerFix02A } from './fix02_stability_timestep.mjs';
 import { registerFix02BE } from './fix02_ledger_series.mjs';
+import { registerFix03 } from './fix03_stability.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -29,6 +30,7 @@ registerV1toV8(suite);
 registerM2toM5(suite);
 registerFix02A(suite);
 registerFix02BE(suite);
+registerFix03(suite);
 
 const result = suite.summary();
 const logPath = path.join(outDir, 'test_log.json');

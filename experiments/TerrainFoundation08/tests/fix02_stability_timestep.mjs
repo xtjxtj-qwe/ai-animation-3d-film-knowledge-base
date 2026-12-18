@@ -99,10 +99,10 @@ export function registerFix02A(suite) {
 
     // (5) 非法有效压力 + reject 策略：滑动计算必须抛错，不得产生 Inf/NaN。
     const cBad = cfg({ ...base, params: { sliding_C: 1e-9, basal_water_pressure_Pa: 1e9 }, pressure_policy: 'reject' });
-    const sBad = new Glacier1D(cBad);
+    // FIX-03: 稳定性估计用与实际通量同口径的滑动函数；N<=0+reject 在构造期即抛错（更早、更严格）。
     let badRejected = false;
-    try { sBad.run(); } catch (e) { badRejected = /N<=0|有效压力/.test(e.message); }
-    check('N<=0 + reject 策略明确抛错', badRejected);
+    try { new Glacier1D(cBad).run(); } catch (e) { badRejected = /N<=0|有效压力/.test(e.message); }
+    check('N<=0 + reject 策略明确抛错（构造或运行期）', badRejected);
 
     metric('A0_limit_s', s0.stability.dtLimitInitial);
     metric('A0_dtActualMax_s', s0.stability.dtActualMax_s);

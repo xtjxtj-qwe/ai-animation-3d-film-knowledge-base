@@ -30,18 +30,18 @@
 | `gravity_m_s2` | 9.81 | m s⁻² | 常数 | 局地重力 | 否 | 可忽略 | 常数 |
 | `glen_A` | 依温度（如 −10℃ 量级 10⁻²⁴） | Pa⁻ⁿ s⁻¹（n=3 时 Pa⁻³ s⁻¹） | Glen 1955 / Rutt 2009 | 天然冰需 `A(T)` 标定 | 否 | 高（温度/结构/杂质敏感） | P2 |
 | `glen_A_temp_K` | 教学设定 | K | 输入 | 与 `glen_A` 配对 | 否 | 中 | P2 |
-| `glen_n` | 3 | — | Glen 1955（实验≈3.2） | 模型常用 3 | 否 | 中 | P2 |
+| `glen_n` | 3 | — | Glen 1955（实验≈3.2） | 模型常用 3；**FIX-03 支持 [1,4]**，超出配置拒绝 | 否 | 中 | P2 |
 | `surface_mass_balance_m_s` | 场/参数 `β(z-z_ELA)` | m ice-eq. s⁻¹ | 教学示例 | 正=积累，负=消融 | 否 | 高（气候简化） | P0/P2 |
 | `smb_gradient_beta_s_inv` | 教学取值 | s⁻¹ | 教学示例 | `ḃ=β(z-z_ELA)` 的斜率 | 否 | 高 | P2 |
 | `ela_elevation_m` | 教学取值 | m | 教学示例 | 平衡线高度 | 否 | 高 | P2 |
 | `basal_melt_m_s` | 0（默认） | m s⁻¹ | 简化 | 底部融化，≥0 | 否 | 高 | P2 |
 | `sliding_C` | 教学取值 | 随 `p_s,q_s` 定 | Weertman 型经验 | 置 0 可关闭滑动 | 否 | 高 | P2 |
-| `sliding_p` | 3（示例） | — | 经验 | 底部剪应力指数 | 否 | 高 | P2 |
-| `sliding_q` | 1（示例） | — | 经验 | 有效压力指数 | 否 | 高 | P2 |
+| `sliding_p_s` | 3（示例） | — | 经验 | 底部剪应力指数；**FIX-03 支持 [1,4]**；`p_s<1` 时坡度趋零导数奇异，配置拒绝 | 否 | 高 | P2 |
+| `sliding_q_s` | 1（示例） | — | 经验 | 有效压力指数；**FIX-03 支持 [0,2]** | 否 | 高 | P2 |
 | `effective_pressure_min_Pa` | 小正数 | Pa | 数值下限 | 防 `N≤0` 除零；真实水文未解 | 否 | 高 | P2 |
 | `basal_water_pressure_Pa` | 0 或给定场 | Pa | 教学简化 | `N=ρ_i g H - P_w` | 否 | 高 | P2 |
 | `erosion_K` | 教学取值 | `(m s⁻¹)^(1-p_e)` 等，随 `p_e` | Hallet 1996 综述量级（S-03）；非两篇 2015 研究共同值 | 无普适值；跨尺度不可套；文献个例非本项目已标定参数 | 否 | 极高（跨 3–4 数量级） | P2 |
-| `erosion_p` | 2（示例） | — | Herman et al. 2015（S-04，阿尔卑斯快速流个例）支持的经验示例 | 非普适；拔蚀/quarrying 指数不同（S-05） | 否 | 高 | P2 |
+| `erosion_p_e` | 2（示例） | — | Herman et al. 2015（S-04，阿尔卑斯快速流个例）支持的经验示例 | 非普适；拔蚀/quarrying 指数不同（S-05） | 否 | 高 | P2 |
 | `debris_fraction` | 教学取值 | — | 概念 | 岩屑保留比例 | 否 | 极高 | P2 |
 | `deposition_params` | 概念参数 | 依规则 | 概念账本 | 不宣称定量粒径关系 | 否 | 极高 | P2 |
 
@@ -52,7 +52,7 @@
 | 字段 | 含义 | 单位 | 约束 |
 |---|---|---|---|
 | `t_start_s`, `t_end_s` | 起止物理时间 | s | 总模拟时长；动画加速比另记 |
-| `dt_ice_s` | 冰流/冰厚名义时间步 | s | 受动态稳定性上限约束；不足时自动切子步 |
+| `dt_ice_s` | 冰流/冰厚名义时间步 | s | 受动态稳定性上限约束；不足时自动切子步。**FIX-03 上限口径：离散通量 Jacobian 行和 `R_max` → `dt ≤ safety·2/R_max`（切线口径、经验性保守界限），不是割线扩散 `dx²/(2D)`；非无条件稳定保证** |
 | `dt_ero_s` | 侵蚀步（实现保留字段） | s | 当前实现每个实际子步均计算侵蚀，本字段不作为跳过依据 |
 | `ero_stride` | 基底刷新 stride | 整数 | 必须为正整数；`>1` 时**侵蚀/碎屑仍每子步累计**，仅把基底更新延迟到 stride 边界（用累计区间侵蚀深度）；末步强制 flush |
 | `max_substeps_per_step` | 单主步最大子步数 | 整数 | 必须为正整数；超过则明确报错（`stability.failed=true`），不静默继续 |
@@ -115,10 +115,9 @@
 | 派生场（通量，有符号向量分量） | `flux_def_x_m2_s`、`flux_def_y_m2_s`、`flux_slide_x_m2_s`、`flux_slide_y_m2_s`；1D 时 `y` 分量缺省，`x` 为**有符号**唯一通量 `q_x` |
 | 派生场（其他） | `effective_pressure_Pa`、`slope_x`、`slope_y`（`∇s` 分量，供 V3 方向校验） |
 | 过程场 | `smb_m_s`、`erosion_rate_m_s`、`deposition_thickness_m` |
-
 | 账本 | §4 全部字段（逐步/总账） |
 | 时间序列快照 | 每帧含 `time_s`、状态场、`volume_m3`、`ice_residual_now_m3`、`ledgers.{ice,erosion,sediment}`（**当前时刻**累计快照，非最终账本复制）、`diagnostics.*`（过程场）、末帧 `final=true` 且账本=总账 |
-| 稳定性诊断 | `stability.{dtLimitInitial,dtLimitMin_s,dtActualMax_s,nSubstepsTotal,maxSubstepsPerStep,substepEvents,maxDtToLimitRatio,failed,failureReason}`；`maxDtToLimitRatio ≤ 1` |
+| 稳定性诊断 | `stability.{dtLimitInitial,dtLimitMin_s,dtActualMax_s,dtLimitGlenSecantOnlyInitial(仅参考,禁作步长依据),nSubstepsTotal,maxSubstepsPerStep,substepEvents,maxDtToLimitRatio,Rmax,tangentRatioMax,basis,failed,failureReason}`；`maxDtToLimitRatio ≤ 1`；`basis='FIX-03 empirical conservative Jacobian row-sum (tangent, not secant)'` |
 | 元数据 | `version`、`schema_version`、`params`、`source_refs`、`truth_label`（P0/P1/P2）、`status`（PLANNED/…）、`time_acceleration_ratio`、`seed`、`hash` |
 
 > 速度/通量口径（强制）：`ub_magnitude_m_s` 是标量大小；`ux/uy_velocity_m_s` 是向量分量，方向由底部驱动剪应力向量 `τ_b_vector`（沿冰面下坡 `ê_↓ = -∇s/|∇s|`）确定。约束 `q_slide = H·u_b_vector`、`q_i = q_def + q_slide` 为**向量关系**；禁止把二维标量速度直接当作向量参与通量计算。1D 必须保留有符号 `q_x`（与 `-∂s/∂x` 同号），不得用 `|q_x|` 覆盖方向。

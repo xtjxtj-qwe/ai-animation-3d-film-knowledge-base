@@ -64,11 +64,11 @@ export const PARAM_DEFS = Object.freeze({
   rho_ice_kg_m3: { unit: 'kg m^-3', source: '教材常数', calibrated: false, scope: '纯冰，不含碎屑修正', uncertainty: '低(系统假设误差)', truth: 'P2' },
   gravity_m_s2: { unit: 'm s^-2', source: '常数', calibrated: false, scope: '局地重力', uncertainty: '可忽略', truth: 'CONST' },
   glen_A: { unit: 'Pa^-n s^-1', source: 'Glen 1955 / Rutt 2009 (R-14/R-15)', calibrated: false, scope: '必须统一 SI 时间单位 s 与应力单位 Pa；A(T) 未求解', uncertainty: '高', truth: 'P2' },
-  glen_n: { unit: '-', source: 'Glen 1955 (实验≈3.2)', calibrated: false, scope: '模型常用 3', uncertainty: '中', truth: 'P2' },
+  glen_n: { unit: '-', source: 'Glen 1955 (实验≈3.2)', calibrated: false, scope: '模型常用 3；FIX-03 支持范围 [1,4]（切线稳定性口径）', uncertainty: '中', truth: 'P2' },
   basal_melt_m_s: { unit: 'm s^-1', source: '教学简化', calibrated: false, scope: '>=0；底部融化，单独记账', uncertainty: '高', truth: 'P2' },
   sliding_C: { unit: '随 sliding_p_s/q_s 定', source: 'Weertman 型经验', calibrated: false, scope: '置 0 关闭滑动并退化到 M1', uncertainty: '高', truth: 'P2' },
-  sliding_p_s: { unit: '-', source: 'Weertman 型经验', calibrated: false, scope: '底部剪应力指数', uncertainty: '高', truth: 'P2' },
-  sliding_q_s: { unit: '-', source: 'Weertman 型经验', calibrated: false, scope: '有效压力指数', uncertainty: '高', truth: 'P2' },
+  sliding_p_s: { unit: '-', source: 'Weertman 型经验', calibrated: false, scope: '底部剪应力指数；FIX-03 支持 [1,4]；p_s<1 因坡度趋零导数奇异被拒绝', uncertainty: '高', truth: 'P2' },
+  sliding_q_s: { unit: '-', source: 'Weertman 型经验', calibrated: false, scope: '有效压力指数；FIX-03 支持 [0,2]', uncertainty: '高', truth: 'P2' },
   effective_pressure_min_Pa: { unit: 'Pa', source: '数值下限', calibrated: false, scope: '防 N<=0 除零；策略 reject/floor', uncertainty: '高', truth: 'P2' },
   basal_water_pressure_Pa: { unit: 'Pa', source: '教学简化', calibrated: false, scope: 'N = rho*g*H - P_w；水文未求解', uncertainty: '高', truth: 'P2' },
   erosion_K: PARAM_DEFS_EROSION_K(),
@@ -154,13 +154,17 @@ export function validateConfig(c) {
   const errs = [];
   const p = c.params;
   // glen_A 允许为 0（关闭变形通量，用于 A2 "A=0 + 滑动开启" 稳定性检查）；负值拒绝。
-  const needPositive = ['rho_ice_kg_m3', 'gravity_m_s2', 'glen_n', 'dt_s'];
+  const needPositive = ['rho_ice_kg_m3', 'gravity_m_s2', 'dt_s'];
   for (const k of needPositive) {
     const v = k === 'dt_s' ? c.time.dt_s : p[k];
     if (!(typeof v === 'number' && Number.isFinite(v) && v > 0)) errs.push(`${k} 必须为有限正数，实际=${v}`);
   }
   if (!(typeof p.glen_A === 'number' && Number.isFinite(p.glen_A) && p.glen_A >= 0)) errs.push(`glen_A 必须为有限非负数（0=关闭变形），实际=${p.glen_A}`);
-  if (!(p.glen_n >= 1)) errs.push(`glen_n 必须 >= 1，实际=${p.glen_n}`);
+  // FIX-03 B: 指数范围。p_s<1 时 |g|^(p_s-1) 在 g->0 发散，离散切线无界，明确拒绝。
+  if (!(Number.isFinite(p.glen_n) && p.glen_n >= 1 && p.glen_n <= 4)) errs.push(`glen_n 支持范围 [1,4]，实际=${p.glen_n}`);
+  if (!(Number.isFinite(p.sliding_p_s) && p.sliding_p_s >= 1 && p.sliding_p_s <= 4)) errs.push(`sliding_p_s 支持范围 [1,4]（<1 时坡度趋零导数奇异），实际=${p.sliding_p_s}`);
+  if (!(Number.isFinite(p.sliding_q_s) && p.sliding_q_s >= 0 && p.sliding_q_s <= 2)) errs.push(`sliding_q_s 支持范围 [0,2]，实际=${p.sliding_q_s}`);
+  if (!(Number.isFinite(c.stability_safety) && c.stability_safety > 0 && c.stability_safety < 1)) errs.push(`stability_safety 须在 (0,1)，实际=${c.stability_safety}`);
   // B: stride 仅延迟基底更新，必须为正整数；非正数或小数拒绝（避免行为不明的选项）。
   if (!(Number.isInteger(c.time.ero_stride) && c.time.ero_stride >= 1)) errs.push(`ero_stride 必须为正整数，实际=${c.time.ero_stride}`);
   if (!(Number.isInteger(c.max_substeps_per_step) && c.max_substeps_per_step >= 1)) errs.push(`max_substeps_per_step 必须为正整数，实际=${c.max_substeps_per_step}`);

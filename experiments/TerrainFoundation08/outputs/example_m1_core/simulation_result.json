@@ -789,17 +789,20 @@
     }
   },
   "stability": {
-    "dtLimitInitial": 35155400.11662346,
-    "dtLimitMin_s": 35155400.11662346,
+    "dtLimitInitial": 12537572.964179043,
+    "dtLimitMin_s": 12537572.964179043,
     "dtActualMax_s": 50,
     "nSubstepsTotal": 20,
     "maxSubstepsPerStep": 1,
     "substepEvents": 0,
-    "maxDtToLimitRatio": 0.000001422256604508312,
+    "maxDtToLimitRatio": 0.000003988012683384131,
+    "Rmax": 3.190407758622387e-8,
+    "tangentRatioMax": 41.793103448275886,
+    "basis": "FIX-03 empirical conservative Jacobian row-sum (tangent, not secant)",
     "exceeded": false,
     "failed": false,
     "failureReason": null,
-    "dtLimitGlenOnlyInitial": 35155400.11662346
+    "dtLimitGlenSecantOnlyInitial": 35155400.11662346
   },
   "param_metadata": [
     {
@@ -834,7 +837,7 @@
       "unit": "-",
       "source": "Glen 1955 (实验≈3.2)",
       "calibrated": false,
-      "scope": "模型常用 3",
+      "scope": "模型常用 3；FIX-03 支持范围 [1,4]（切线稳定性口径）",
       "uncertainty": "中",
       "truth": "P2"
     },
@@ -861,7 +864,7 @@
       "unit": "-",
       "source": "Weertman 型经验",
       "calibrated": false,
-      "scope": "底部剪应力指数",
+      "scope": "底部剪应力指数；FIX-03 支持 [1,4]；p_s<1 因坡度趋零导数奇异被拒绝",
       "uncertainty": "高",
       "truth": "P2"
     },
@@ -870,7 +873,7 @@
       "unit": "-",
       "source": "Weertman 型经验",
       "calibrated": false,
-      "scope": "有效压力指数",
+      "scope": "有效压力指数；FIX-03 支持 [0,2]",
       "uncertainty": "高",
       "truth": "P2"
     },
