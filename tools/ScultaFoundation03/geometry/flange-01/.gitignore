@@ -1,0 +1,7 @@
+# Only genuinely transient redirection files are ignored here.
+# All stage-B raw evidence (GLB, stdout/stderr, exit code, logs) lands under
+# evidence/raw/ and is COMMITTED after the user executes - never left ignored.
+evidence/geometry_check_run.txt
+evidence/threejs/run.log.tmp
+__pycache__/
+*.pyc

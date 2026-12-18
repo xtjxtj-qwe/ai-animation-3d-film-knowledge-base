@@ -1,0 +1,35 @@
+# TASK-SCULTA-03-GEOMETRY-01 / standard flange model (mm)
+# Spec (all dimensions in mm):
+#   body      : OD 100, thickness 12
+#   center    : through bore D30
+#   bolt holes: 6 x D10 through, PCD 72, equal 60 deg spacing (0/60/120/180/240/300)
+#   result    : one continuous watertight solid
+# All holes are real boolean cuts. No textures / transparency tricks.
+# Grammar basis: Sculta-Pipe 0.4.7 (PKG/grammar/sculta_pipe.gbnf,
+# docs/reference/language-and-formats.md). segs chosen so faceting error is small.
+
+units("mm")
+
+od = 100
+thk = 12
+bore_d = 30
+pcd = 72
+hole_d = 10
+nh = 6
+
+# ring of n points at radius r and constant z (list comprehension, 0.4.7 supported)
+def ring(n, r, z=0) = [(r * cos(2 * pi * i / n), r * sin(2 * pi * i / n), z) for i in range(n)]
+
+# Cutters are taller than the 12 mm plate so boolean cuts fully pierce it.
+# _bore / _hole are temporary tools and are not exported as named parts.
+_bore = cyl(bore_d / 2, thk + 4, segs=96)
+_hole = cyl(hole_d / 2, thk + 4, segs=48)
+
+flange = cyl(od / 2, thk, segs=96, z0=0)
+  | cut(_bore, at=(0, 0, thk / 2))
+  | cut(_hole, at=ring(nh, pcd / 2, thk / 2))
+  | mat("steel", color=(0.55, 0.68, 0.85), metallic=0.9, roughness=0.25)
+
+# Mid-thickness section: theoretical loops = 1 outer + 1 center bore + 6 bolt holes = 8.
+# This is a predicted observation used to cross-check, not an input value asserted as result.
+section(flange, thk / 2)
