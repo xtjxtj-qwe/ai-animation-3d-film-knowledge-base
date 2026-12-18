@@ -13,6 +13,7 @@ import { registerFix04 } from './fix04_jacobian.mjs';
 import { registerFix04Scan } from './fix04_timestep_scan.mjs';
 import { registerFix05Boundary } from './fix05_boundary.mjs';
 import { registerFix05SmbSource } from './fix05_smb_source.mjs';
+import { registerFix06SmbContract } from './fix06_smb_contract.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -39,6 +40,7 @@ registerFix04(suite);
 registerFix04Scan(suite);
 registerFix05Boundary(suite);
 registerFix05SmbSource(suite);
+registerFix06SmbContract(suite);
 
 const result = suite.summary();
 const logPath = path.join(outDir, 'test_log.json');

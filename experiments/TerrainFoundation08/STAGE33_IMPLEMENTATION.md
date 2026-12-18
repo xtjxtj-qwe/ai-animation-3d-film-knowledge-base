@@ -1,10 +1,11 @@
 # STAGE33 实现说明：冰川运动与侵蚀教学模型（核心求解器）
 
 > 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**（教学近似，未标定，未做物理验证）
-> 分支：`learning/terrain-foundation-08-fix05`（基线 `7fd2609`，FIX-05 专用分支）｜代码基线提交：见 Git HEAD｜日期：2026-12-19
-> 本版对应 `TASK-STAGE33-02-FIX-05`：稳定性文档一致性、边界行为直接断言、SMB 显式源项适用范围核验与最终全量回归。保留 FIX-04 完整 Jacobian/共享边界、FIX-03 切线框架、FIX-02 M1–M5 实现与全部历史测试。
+> 分支：`learning/terrain-foundation-08-fix06`（基线 `ad88979`，FIX-06 专用分支）｜代码基线提交：见 Git HEAD｜日期：2026-12-19
+> 本版对应 `TASK-STAGE33-02-FIX-06`：SMB 梯度符号契约、显式源项数学口径与 source_dt_cap 冗余性核验。保留 FIX-05 文档一致性/边界断言、FIX-04 完整 Jacobian/共享边界、FIX-03 切线框架、FIX-02 M1–M5 实现与全部历史测试。
 > FIX-04 关键修正（保留）：FIX-03 的 `jacobianStability` 只扰动 `i±1`（三对角假设），**漏掉滑动通量链的 `i±2` 依赖**（`slopeCenter1D→slidingAtCenter→qSlideFaceFromCenters→fluxDivergence`）；FIX-04 改为完整扰动所有状态变量并统一 `applyBoundaryFlux`。
-> FIX-05 关键修正：稳定性数值与文档统一；直接测试边界函数行为；SMB=`beta*(bed+H−ELA)` 以旧 H 计算，显式对角导数 `beta` 纳入 `R_max`，并补充源项单调步长上限 `dt≤1/|beta|`。仍非严格稳定性证明。
+> FIX-05 关键修正（保留）：稳定性数值与文档统一；直接测试边界函数行为；SMB=`beta*(bed+H−ELA)` 以旧 H 计算，显式对角导数 `beta` 纳入 `R_max`。
+> FIX-06 关键修正：`beta` 契约改为有限非负（0 合法，负数/非有限拒绝）；更正显式反馈放大因子 `g=1+beta*dt`（正 beta 为正反馈增长，不是防反号/防振荡）；保留 `source_dt_cap=1/beta` 作为保守时间分辨率上限，默认 safety 下冗余、高 safety 下生效；仍非严格稳定性证明。
 > 依据：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`（研究/设计阶段文档，均经 FIX-01 修订）
 > 性质：**可运行的教学数据模型**，不是高阶冰川预测模型，不宣称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
 
@@ -21,8 +22,9 @@
 | 时间序列 | 每快照携带当前时刻账本/诊断，末帧与总账一致 | 已实现（FIX-02-E 修正） | E-SNAPSHOT PASS |
 | 稳定性（FIX-03） | 割线→切线、离散 Jacobian 行和上界、指数范围拒绝、6 项独立验证 | 已实现（FIX-04 将独立估计升级为完整扰动） | FIX03-GLEN/SLIDE/COUPLED/STRESS/NEARZERO/REJECT 全 PASS |
 | 稳定性（FIX-04） | 完整 Jacobian（滑动五点 i±2）、共享边界通量、独立完整结构核对、时间步扫描+参考解 | 已实现 | FIX04-STRUCT/ROWSUM/DXSTRUCT/BOUNDARY/EDGE/REJECT/SCAN/SCAN-REJECT 全 PASS |
-| 稳定性（FIX-05） | 边界函数直接断言、SMB 显式源项对角导数与源项步长限制、文档数字统一 | 已实现 | FIX05-BOUNDARY/SMB-DEPENDENCY/SMB-SWEEP/SMB-CONFIG 全 PASS |
-| 全量 | 39 项自动验证（含 V12 NOT_RUN）、负向测试、日志与残差报告 | 已执行 | **38 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN**（V12 按原始定义未运行，不计入 PASS；见 `STAGE33_TEST_REPORT.md`） |
+| 稳定性（FIX-05） | 边界函数直接断言、SMB 显式源项对角导数、文档数字统一 | 已实现 | FIX05-BOUNDARY/SMB-DEPENDENCY/SMB-SWEEP/SMB-CONFIG 全 PASS |
+| 稳定性（FIX-06） | beta 有限非负契约、正反馈放大因子口径、source_dt_cap 冗余性/生效性对照 | 已实现 | FIX06-SMB-CONTRACT/CAP-REDUNDANCY/GRADIENT 全 PASS |
+| 全量 | 42 项自动验证（含 V12 NOT_RUN）、负向测试、日志与残差报告 | 已执行 | **41 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN**（V12 按原始定义未运行，不计入 PASS；见 `STAGE33_TEST_REPORT.md`） |
 | V12 原始定义 | Bueler 2005 相似解 / Glimmer-CISM 独立对照 | **NOT_RUN / PLANNED**（FIX-02-D 恢复定义，静止解独立为 ANALYTIC-STEADY） | 未运行，见测试报告 §6 协议 |
 | 完整 2D SIA 求解器 | 二维冰厚演化 PDE | **本轮未实现**（任务要求仅 1D 求解器 + 独立 2D 方向函数） | 未测试 |
 | 真实沉积动力学/粒径分选 | — | 未实现（概念账本替代） | 未测试 |
@@ -59,7 +61,8 @@ experiments/TerrainFoundation08/
 │   ├── fix04_jacobian.mjs        # FIX-04：独立完整 Jacobian 结构/行和/边界验证（6 组）
 │   ├── fix04_timestep_scan.mjs   # FIX-04：时间步扫描 + 小步长参考解 + 失稳负向对照（2 组）
 │   ├── fix05_boundary.mjs        # FIX-05：applyBoundaryFlux 直接行为断言（1 组）
-│   ├── fix05_smb_source.mjs      # FIX-05：SMB beta 依赖/源项步长/三梯度/账本（3 组）
+│   ├── fix05_smb_source.mjs      # FIX-05：SMB beta 依赖/源项时间分辨率/三梯度/账本（3 组）
+│   ├── fix06_smb_contract.mjs    # FIX-06：beta 符号契约/放大因子/safety 对照/正反馈（3 组）
 │   └── run_all.mjs               # 全量入口，输出 test_log.json / test_summary.md
 ├── configs/
 │   ├── example_m1_core.json      # M1 可复现示例配置
@@ -84,9 +87,9 @@ experiments/TerrainFoundation08/
 - **动态稳定性（FIX-03 口径；FIX-02-A2 为割线旧式）**：见 §3.7。核心为「离散通量 Jacobian 行和 → 保守步长 `dt ≤ safety·2/R_max`」，按当前状态逐步重算；超限或上限非法明确报错。`A=0` 合法。诊断字段见 `src/physics/stability.mjs`；旧割线值仅留作 `dtLimitGlenSecantOnlyInitial` 参考，**禁止作为步长依据**。
 
 ### 3.2 M2 · SMB 与冰量账
-- `SMB = β(s - z_ELA) = β(z_b + H - z_ELA)`（`β>0` 高处积累）或常数；底融单独项 `basal_melt_m_s≥0`。
-- FIX-05 源项口径：`computeSMB(sOld, …)` 使用**旧冰面**，子步内 `z_b` 固定，故 `∂SMB_i/∂H_j = β·δ_ij`；常数 SMB 与模块关闭时导数为 0。β 必须是有限数，非法配置在 `config.mjs` 拒绝。
-- 显式更新 `H^{k+1}=H^k+dt(F_flux+βH+β(z_b-z_ELA)-melt)` 的源项单调条件为 `|β|dt<1`，避免单步反号；实现叠加 `dt ≤ 1/|β|` 上限，并已进入统一行和 `R_max`。这是源项适用范围保护，不是全局稳定性证明。
+- `SMB = β(s - z_ELA) = β(z_b + H - z_ELA)`（**β∈[0,+∞) 且有限**；β=0 无高程反馈，β>0 高处积累/低处消融）或常数；底融单独项 `basal_melt_m_s≥0`。β<0/非有限 β 由 `config.mjs` 拒绝，模块关闭时也拒绝负 β。
+- FIX-06 源项口径：`computeSMB(sOld, …)` 使用**旧冰面**，子步内 `z_b` 固定，故 `∂SMB_i/∂H_j = β·δ_ij`；常数 SMB 与模块关闭时导数为 0。
+- 显式更新：`H^{k+1}=H^k+dt(F_flux+β(z_b+H^k-z_ELA)-melt)`。源项扰动放大因子 `g=1+β·dt`；β>0 时 `g>1`，是**正反馈增长**，不是衰减或反号振荡。保留 `source_dt_cap=1/β` 仅作保守时间分辨率限制（`g≤2`），不证明耦合系统稳定，也不替代通量 Jacobian 的经验步长策略。
 - 账本：`V_end = V_init + 积累 + 消融(负) - 底融 + 流入 - 流出 + 夹零诊断`；残差单列。
 
 ### 3.3 M3 · 底部滑动（标量/向量严格分离）
@@ -148,7 +151,7 @@ experiments/TerrainFoundation08/
 
 **3.7.5 结论边界**
 
-该界限是**经验性保守稳定性界限**，不是严格全局稳定性证明：非线性通量、面冰厚 `min` 分支、边界通量、底融与多过程耦合未做全局谱分析；未宣称无条件稳定。独立测试自行用前向差分 Jacobian 估计界限，不读取求解器返回的界限。FIX-05 起 SMB 的 `βI` 对角源项显式计入行和，并叠加 `1/|β|` 单调上限；适用范围见 §3.9，仍不构成严格稳定性定理。
+该界限是**经验性保守稳定性界限**，不是严格全局稳定性证明：非线性通量、面冰厚 `min` 分支、边界通量、底融与多过程耦合未做全局谱分析；未宣称无条件稳定。独立测试自行用前向差分 Jacobian 估计界限，不读取求解器返回的界限。FIX-05 起 SMB 的 `βI` 对角源项显式计入行和；FIX-06 将 `1/β` 更正为保守时间分辨率上限（非防振荡上限）；适用范围见 §3.9/§3.10，仍不构成严格稳定性定理。
 
 ### 3.8 FIX-04 完整离散依赖、判据审查与时间步扫描
 
@@ -190,13 +193,20 @@ FIX-03 的三对角假设对纯 Glen 正确，但对滑动**漏掉 `i±2`**。�
 - 左右边界分别测试；混合 `closed+open` 独立生效；未知类型、缺失 `left`/`right`、flux 缺失 `value_m2_s` 均明确拒绝。
 - 内部面 `q[1..n-1]` 在处理前后逐项相同；生产边界函数**未做无意义改动**，本轮只增加直接测试。
 
-**3.9.2 SMB 显式源项（`FIX05-SMB-DEPENDENCY/SWEEP/CONFIG`，36 项检查）**
+**3.9.2 SMB 显式源项（`FIX05-SMB-DEPENDENCY/SWEEP/CONFIG`，36 项检查；FIX-06 更正数学解释）**
 
 - 依赖：`SMB_i=β(bed_i+H_i−z_ELA)` 用旧冰面计算 ⇒ `∂SMB_i/∂H_j=βδ_ij`；数值导数与 β 相对差 <1e-6（实测 β=1e-3 时 derivative≈0.000999999999994）。
 - 总行和：`R_max=max_i(Σ_j|J_flux,ij|+|β|)`；通量关闭时旧口径上限为 `Infinity`，新口径有限。β=1e-3 时 `R_max=0.001`、`dt_limit=400s`。
-- 额外源项上限：`dt≤1/|β|` 保证显式更新不反号；统一实际步长 `dt_sub=min(remaining, safety·2/R_max, 1/|β|)`。`safety=0.2` 时源项单独作用下 `dt≤0.4/|β|`，比单调上限更严。
-- 三梯度实测（`beta=1e-6/1e-4/1e-2 s⁻¹`）：上限 `400000.0/4000.0/40.0 s`；粗步长 20s 的 L2 误差 `9.999867652775054e-10 / 0.000009986636768011531 / 0.08459822894427647`，细步长 5s 的误差 `2.499990003523528e-10 / 0.0000024991638564028594 / 0.023906322970000123`；冰厚全程有限非负、β>0 时单调增长、冰账本残差 ≤9.1e-13 m³、逐子步 `maxDtToLimitRatio≤1`。
-- 适用条件：`β` 有限（配置校验）、`z_b` 在子步内固定、`basal_melt` 与 H 无关、非负夹零仅作诊断；不覆盖真实气候反馈、水文耦合或高阶冰流。超出 `|β|dt<1` 或任意全局谱稳定性不能由此推出。
+- 实际步长统一为 `dt_sub=min(remaining, safety·2/R_max, source_dt_cap)`，`source_dt_cap=1/β`（β=0 为 `Infinity`）。**不再描述为"防反号/防振荡"**：β>0 时放大因子 `g=1+β·dt>1`，是正反馈增长；上限只保证源项单独作用时 `g≤2`。
+- 三梯度实测（`beta=1e-6/1e-4/1e-2 s⁻¹`）：上限 `400000.0/4000.0/40.0 s`；粗步长 20s 的 L2 误差 `9.999867652775054e-10 / 0.000009986636768011531 / 0.08459822894427647`，细步长 5s 的误差 `2.499990003523528e-10 / 0.0000024991638564028594 / 0.023906322970000123`；冰厚全程有限非负、β>0 时单调增长（正反馈）、冰账本残差 ≤9.1e-13 m³、逐子步 `maxDtToLimitRatio≤1`。
+- 适用条件：`β` 有限非负（配置校验，0 合法，负数拒绝）、`z_b` 在子步内固定、`basal_melt` 与 H 无关、非负夹零仅作诊断；不覆盖真实气候反馈、水文耦合或高阶冰流。该限制不证明全局/耦合系统稳定。
+
+**3.10 FIX-06 符号契约与 source_dt_cap 冗余性**
+
+- 配置契约：`smb.type∈{constant,ela_linear}`；`ela_linear` 的 `beta_s_inv` 必须有限且 `≥0`（β=0 合法，无高程反馈；β<0/NaN/Inf 拒绝，模块关闭时也拒绝负 β）。`ela_elevation_m`/`constant_m_s` 必须有限。
+- 默认 `safety=0.2`（通量关闭、β=1e-3）：行和上限 `0.4/β=400s`，`source_dt_cap=1/β=1000s`，实际 `dtLimit=400s`；实测最大子步长 `400s`、10 子步 ⇒ 源项上限冗余。
+- 高 `safety=0.9`（合法 <1，通量关闭、β=1e-3）：行和上限 `1.8/β=1800s`，`source_dt_cap=1000s`，实际 `dtLimit=1000s`；实测最大子步长 `1000s`、4 子步 ⇒ 源项上限实际生效。两组均满足 `maxDtToLimitRatio≤1`。
+- 正向反馈核验：三档 β 的首步放大比分别为 `1.00002 / 1.002 / 1.2`，等于 `1+β·dt`；H 单调增长，作为正反馈，不作为振荡误报。
 
 ## 4. 适用范围与红线
 
@@ -205,7 +215,7 @@ FIX-03 的三对角假设对纯 Glen 正确，但对滑动**漏掉 `i±2`**。�
 - 冰面下降 ≠ 基岩侵蚀：`∂s/∂t=∂z_b/∂t+∂H/∂t`，三贡献（SMB/通量/侵蚀）分账显示。
 - 高度场单值面：不表达冰体倒悬、冰崖崩解、洞穴。
 - 不做影视渲染；导出的场/账本供后续 Blender/Three.js 表现层消费；显示缩放与真实米制分离，禁止垂直夸张/贴图凹陷伪造侵蚀（见数据契约 §6、`STAGE33_MODEL_DESIGN.md` §7）。
-- 稳定性结论为经验性保守界限（§3.7、§3.8、§3.9），**不是无条件稳定证明**，也不宣称已完成严格全局谱分析；完整 Jacobian 依赖含滑动五点 `i±2`，SMB 以 `βI` 加入行和并叠加源项单调上限（§3.8.1、§3.9.2）。
+- 稳定性结论为经验性保守界限（§3.7、§3.8、§3.9、§3.10），**不是无条件稳定证明**，也不宣称已完成严格全局谱分析；完整 Jacobian 依赖含滑动五点 `i±2`，SMB 以 `βI` 加入行和并叠加保守时间分辨率上限 `source_dt_cap`（非防振荡上限）（§3.8.1、§3.9.2、§3.10）。
 - 指数支持范围见 §3.7.4；`sliding_p_s<1` 等奇异参数被明确拒绝，不进入计算。
 
 ## 5. 参数与真实性
@@ -214,7 +224,7 @@ FIX-03 的三对角假设对纯 Glen 正确，但对滑动**漏掉 `i±2`**。�
 - `glen_A` 时间单位 s、应力单位 Pa（SI），禁止与年/bar 混用；`erosion_K` 单位随 `p_e` 变化。
 - 参数来源：R-14/R-15（Glen/SIA）、S-02（Bueler）、S-03（Hallet）、S-04（Herman）；均为归属说明，非本项目标定。
 - FIX-03 指数支持范围：`glen_n∈[1,4]`、`sliding_p_s∈[1,4]`、`sliding_q_s∈[0,2]`。其中 `p_s<1` 因坡度趋零时导数奇异被拒绝，非"通过校验却在计算中产生 NaN/Inf"；范围写入 `param_metadata.scope` 与数据契约。
-- FIX-05 SMB 配置：`smb.type∈{constant,ela_linear}`，`beta_s_inv`/`ela_elevation_m`/`constant_m_s` 必须有限（模块开启时）；非法值明确拒绝，不进入显式源项步长计算。
+- FIX-06 SMB 配置：`smb.type∈{constant,ela_linear}`；`beta_s_inv` 必须有限且 `≥0`（负数/NaN/Inf 拒绝，模块关闭时也拒绝负 β），`ela_elevation_m`/`constant_m_s` 必须有限；非法值明确拒绝，不进入显式源项时间分辨率上限计算。constant SMB 与模块关闭时源项导数为 0。
 
 ## 6. 复现
 

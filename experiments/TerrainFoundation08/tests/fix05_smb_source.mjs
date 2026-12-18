@@ -77,7 +77,7 @@ export function registerFix05SmbSource(suite) {
 
     check('源项对角导数函数返回 beta', smbSourceDerivative(c) === beta,
       { actual: smbSourceDerivative(c), beta });
-    check('源项单调上限 = 1/|beta|', Math.abs(smbSourceDtLimit(c) - 1 / beta) < 1e-12,
+    check('源项保守时间分辨率上限 source_dt_cap = 1/beta', Math.abs(smbSourceDtLimit(c) - 1 / beta) < 1e-12,
       { actual: smbSourceDtLimit(c), expected: 1 / beta });
 
     // 通量关闭时，旧口径上限为 Infinity；新口径必须有限并受源项约束。
@@ -86,7 +86,7 @@ export function registerFix05SmbSource(suite) {
     const fluxOnly = jacobianStability(H, bed, c.grid.dx, c.params, c, c.stability_safety, 0).dtLimit;
     const withSource = jacobianStability(H, bed, c.grid.dx, c.params, c, c.stability_safety, beta);
     check('旧通量口径忽略 SMB 源项（上限 Infinity）', !Number.isFinite(fluxOnly), { fluxOnly });
-    check('新口径计入源项：上限有限且 <= 1/|beta|',
+    check('新口径计入源项：上限有限且 <= source_dt_cap',
       Number.isFinite(withSource.dtLimit) && withSource.dtLimit <= 1 / beta + 1e-12,
       { limit: withSource.dtLimit, sourceLimit: 1 / beta, Rmax: withSource.Rmax });
     check('总行和 = 通量行和 + |beta|',
@@ -112,7 +112,7 @@ export function registerFix05SmbSource(suite) {
         { limit: coarse.limit, empirical: 0.4 / beta });
       check(`beta=${beta}：H 全程有限且非负`, coarse.finiteNonNeg && fine.finiteNonNeg,
         { coarseFiniteNonNeg: coarse.finiteNonNeg, fineFiniteNonNeg: fine.finiteNonNeg });
-      check(`beta=${beta}：beta>0 时 H 单调增长（无源项反号振荡）`, coarse.monotonic && fine.monotonic,
+      check(`beta=${beta}：beta>0 时 H 单调增长（正反馈，非振荡）`, coarse.monotonic && fine.monotonic,
         { coarseMonotonic: coarse.monotonic, fineMonotonic: fine.monotonic });
       check(`beta=${beta}：冰量账本残差在浮点容差内`,
         Math.abs(coarse.residual) <= 1e-9 * Math.max(1, coarse.volumeInitial),
@@ -148,7 +148,7 @@ export function registerFix05SmbSource(suite) {
     metric('cases', rows);
   });
 
-  suite.run('FIX05-SMB-CONFIG', 'SMB 配置字段校验：非法 beta/类型/ELA 明确拒绝', ({ check, metric }) => {
+  suite.run('FIX05-SMB-CONFIG', 'SMB 配置字段校验：beta 有限非负、类型/ELA 合法', ({ check, metric }) => {
     const invalidBeta = cfg(1e-3, 20);
     invalidBeta.smb.beta_s_inv = Number.NaN;
     let betaRejected = false;
@@ -171,7 +171,7 @@ export function registerFix05SmbSource(suite) {
     constant.smb.type = 'constant';
     constant.smb.constant_m_s = 1e-6;
     check('constant SMB 源导数为 0', smbSourceDerivative(constant) === 0);
-    check('constant SMB 无源项步长限制', smbSourceDtLimit(constant) === Infinity);
+    check('constant SMB 源项上限为 Infinity', smbSourceDtLimit(constant) === Infinity);
 
     metric('rejected', ['non_finite_beta', 'unknown_smb_type', 'non_finite_ela']);
   });

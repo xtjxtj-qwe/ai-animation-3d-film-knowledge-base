@@ -111,8 +111,8 @@ FIX-04 当时的全量回归为 35 项：**34 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_
 完成 A–E 最终核验，在 FIX-04 基线上收尾，**不推倒 M1–M5**、专用分支 `learning/terrain-foundation-08-fix05`（基线 `7fd2609`）：
 - **A/B 文档与契约一致性**：统一滑动 i±2 贡献为 **约 43.6%**（日志 `0.43556058535458014`）、三场景扫描上限与 L2 数字直取 `outputs/test_log.json`、明确"步长增大 L2 增大/步长减小 L2 下降"、统一 FIX-04 完整 Jacobian/支撑半径/经验性步长策略命名；经验性策略不写成严格稳定性证明。数据契约区分设计/已实现/未验证字段，V8 仍为经验自收敛指标 4.22、V12 保持 NOT_RUN、P2 不变。
 - **C 边界行为直接测试**：新增 `tests/fix05_boundary.mjs`，直接断言 closed/flux/open 面通量、左右边界分别测试、非法/缺失配置拒绝、内部面不变；现有 `applyBoundaryFlux` 已满足，未做无意义生产改动。
-- **D SMB 显式源项**：`SMB=β(bed+H−ELA)` 以旧 H 计算 ⇒ 对角导数 β；稳定性行和改为 `R_max=max(Σ|J_flux|+βI)`，新增源项单调上限 `dt≤1/|β|`；配置校验 β/ELA/类型有限合法；三档 beta（1e-6/1e-4/1e-2）实测非负有限、账本闭合、细步长误差更小。无需把 SMB 当"普通源项"排除，适用条件限定为 β 有限、子步内 bed 固定、basal_melt 与 H 无关、夹零仅诊断。
-- **E 最终回归**：39 项 = **38 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN**（V12 保持 NOT_RUN）；两个示例确定性双跑一致（m1 SHA 不变，full SHA 因 β 源项进入稳定性变化）；真实日志已写入 `outputs/test_log.json` / `outputs/test_summary.md`。
+- **D SMB 显式源项（FIX-06 已更正数学解释）**：`SMB=β(bed+H−ELA)` 以旧 H 计算 ⇒ 对角导数 β；稳定性行和改为 `R_max=max(Σ|J_flux|+|β|)`，新增 `1/β` 上限（FIX-06 更正为保守时间分辨率上限 `source_dt_cap`，非防反号/防振荡）；配置校验 β/ELA/类型有限合法；三档 beta（1e-6/1e-4/1e-2）实测非负有限、账本闭合、细步长误差更小。无需把 SMB 当"普通源项"排除，适用条件限定为 β 有限非负、子步内 bed 固定、basal_melt 与 H 无关、夹零仅诊断。
+- **E 当时最终回归**：39 项 = **38 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN**（V12 保持 NOT_RUN）；两个示例确定性双跑一致（m1 SHA 不变，full SHA 因 β 源项进入稳定性变化）；真实日志已写入 `outputs/test_log.json` / `outputs/test_summary.md`。FIX-06 最终状态见 §9。
 
 | GAP | FIX-05 进展 | 仍未满足（保持 OPEN） |
 |---|---|---|
@@ -123,13 +123,34 @@ FIX-04 当时的全量回归为 35 项：**34 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_
 | GAP-192 | 1D 显式 dx 口径保持 | 非等距 dx≠dy 通量/账本实测对照未做 |
 
 FIX-05 新观察（候选，不分配编号）：
-- SMB 是显式对角反馈源；仅用通量 Jacobian 会在 A=0 且滑动关闭时给出 `Infinity` 上限，必须把 β 纳入 `R_max` 并叠加 `1/|β|`。
-- `stability_safety=0.2` 下源项单独作用实际步长 `≤0.4/|β|`，但这是经验保守策略，不是无条件稳定保证。
+- SMB 是显式对角反馈源；仅用通量 Jacobian 会在 A=0 且滑动关闭时给出 `Infinity` 上限，必须把 β 纳入 `R_max` 并叠加 `source_dt_cap=1/β`。
+- `stability_safety=0.2` 下源项单独作用实际步长 `≤0.4/β`，但这是经验保守策略，不是无条件稳定保证；β>0 时放大因子 `1+βdt>1` 是正反馈增长，FIX-06 已删除"防反号/防振荡"表述。
 - full 示例 SHA 改变源于稳定性字段/浮点累计路径变化，不代表物理公式或账本新增误差。
 
 所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
 
-## 9. 关联
+## 9. FIX-06 修正进展追加（TASK-STAGE33-02-FIX-06）
+
+专用分支 `learning/terrain-foundation-08-fix06`，基线 `ad88979`；不重做 M1–M5，仅收尾 SMB 契约与数学口径：
+
+- **A 符号契约**：β 有限非负（0 合法、负数/NaN/Inf 拒绝），constant SMB 与模块关闭时导数为 0；配置校验不再因模块关闭跳过负 β 检查。代码/契约/实现说明/GAP/测试报告同步。
+- **B 数学口径更正**：显式更新扰动放大因子 `g=1+β·dt`；β>0 时为正反馈增长，删除"防反号/防振荡"错误解释。`R_max=max_i(Σ_j|J_flux,ij|+|β|)`，`dt_sub=min(remaining, safety·2/R_max, source_dt_cap)`，`source_dt_cap=1/β`（β=0 为 Infinity）。
+- **C 冗余性对照**：默认 `safety=0.2` 时行和上限 `0.4/β=400s` < 源项上限 `1/β=1000s`，实测最大子步 400s / 10 子步；`safety=0.9` 时行和上限 1800s > 源项上限 1000s，实测最大子步 1000s / 4 子步。保留源项上限，理由是高 safety 配置下确实生效。
+- **D 独立测试**：新增 `tests/fix06_smb_contract.mjs`（3 组：契约 16 项、冗余性 9 项、梯度 18 项），β=0/负/非有限、数值导数、constant/关闭模块、|β| 行和、safety 对照、三档梯度有限非负/账本闭合/细步误差更小/首步放大因子 `1+βdt` 全 PASS。
+- **E/F 最终回归**：42 项 = **41 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN**（V12 保持 NOT_RUN）；示例双跑 SHA 一致（M1 `8b4a22ac…`、full `60d0b00f…`）；冰/侵蚀/碎屑账本残差分别 `-1.75e-10` / `4.44e-15` / `0` m³。
+
+| GAP | FIX-06 进展 | 仍未满足（保持 OPEN） |
+|---|---|---|
+| GAP-196 | 经验性步长策略数字与文档再次统一；数学解释更正为正反馈口径 | 严格全局谱分析、V12 Bueler/Glimmer 对照 NOT_RUN |
+| GAP-198 | β 有限非负契约与 constant/关闭模块导数写入配置/契约/测试 | 参数标定、真实冰川数据同化仍缺失 |
+| GAP-200 | 新增 3 组 FIX-06 真实断言，NOT_RUN 不计 PASS | 自动 schema 验收、外部专家审阅仍缺失 |
+| GAP-214 | 边界/源项 stepsize 依赖均已实测；源项上限冗余性高 safety 对照完成 | 非等距 dx≠dy、严格全局稳定证明未完成 |
+
+FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗余但在高 safety 下生效；正反馈增长不能被误报为数值振荡；放大因子 `1+βdt` 的离散解析解可用于时间分辨率核验，但不构成稳定性定理。
+
+所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
+
+## 10. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`
 - 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`

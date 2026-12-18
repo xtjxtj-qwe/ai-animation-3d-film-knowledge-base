@@ -1,9 +1,9 @@
 # Stage33 测试执行摘要（自动生成）
 
 - 环境: Node v22.23.4 / win32 / x64
-- 时间: 2026-12-18T17:27:33.489Z
-- 总计: 39 项
-- PASS: 38
+- 时间: 2026-12-18T17:43:44.134Z
+- 总计: 42 项
+- PASS: 41
 - NOT_RUN: 1
 
 | 编号 | 名称 | 状态 | 检查数 | 失败数 |
@@ -46,4 +46,7 @@
 | FIX05-BOUNDARY | 边界函数直接断言：closed/flux/open、左右边界、非法配置、内部面不变 | PASS | 15 | 0 |
 | FIX05-SMB-DEPENDENCY | SMB 依赖旧冰面高度，beta 为显式对角导数 | PASS | 7 | 0 |
 | FIX05-SMB-SWEEP | 低/中/高 SMB 梯度：非负有限、账本闭合、时间步敏感 | PASS | 24 | 0 |
-| FIX05-SMB-CONFIG | SMB 配置字段校验：非法 beta/类型/ELA 明确拒绝 | PASS | 5 | 0 |
+| FIX05-SMB-CONFIG | SMB 配置字段校验：beta 有限非负、类型/ELA 合法 | PASS | 5 | 0 |
+| FIX06-SMB-CONTRACT | SMB beta 符号契约与显式源项导数/行和口径 | PASS | 16 | 0 |
+| FIX06-SMB-CAP-REDUNDANCY | 默认 safety 下源项上限冗余；高 safety 下源项上限生效 | PASS | 9 | 0 |
+| FIX06-SMB-GRADIENT | 三个正 beta 梯度：正反馈增长、账本闭合、粗细步长误差 | PASS | 18 | 0 |

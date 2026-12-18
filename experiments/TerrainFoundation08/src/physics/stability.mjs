@@ -30,11 +30,12 @@
 // 其适用范围由 fix04_timestep_scan.mjs 的时间步扫描实证界定，
 // 不宣称无条件稳定或严格数学保证。
 //
-// FIX-05 显式源项补充：SMB=beta*(bed+H-ELA) 在子步内以旧 H 计算，
-// 对状态的 Jacobian 为对角 beta（bed 固定，basal_melt 与 H 无关）。
+// FIX-06 显式源项补充：SMB=beta*(bed+H-ELA) 在子步内以旧 H 计算，
+// 对状态的 Jacobian 为对角 beta（bed 固定，basal_melt 与 H 无关；契约 beta>=0）。
 // 因此总 Jacobian = J_flux + beta*I；统一行和 R_max=max_i(Σ_j|J_flux,ij|+|beta|)。
-// 另加源项单调上限 dt<=1/|beta|，避免 beta*dt>=1 时显式更新反号。
-// 仍为经验性保守策略，非严格/无条件稳定证明。
+// 源项单独作用的放大因子 g=1+beta*dt>1（正反馈增长，非衰减/振荡）；
+// 保留 source_dt_cap=1/beta 仅作保守时间分辨率控制（g<=2），
+// 默认 safety=0.2 下行和策略更严；不证明耦合系统稳定，非严格/无条件证明。
 //
 // 割线/切线口径（诊断用，不用于定步长）：
 //   D_sec=-q/g；切线 d(-q)/dg=exponent*D_sec（Glen=n，滑动=p_s）。
@@ -107,7 +108,7 @@ export function fullJacobian(H, bed, dx, p, c, eps = 1e-7) {
 
 // 生产稳定性入口：完整通量 Jacobian 行和 + SMB 显式源项对角 + 安全系数。
 // 同时给出结构诊断（依赖列、支撑半径），供独立测试核对。
-// sourceDiagonal: 源项对 H 的对角导数 beta（由调用方从配置计算；默认 0）。
+// sourceDiagonal: 源项对 H 的对角导数 beta（配置契约 beta>=0；默认 0）。行和仍取 |beta|。
 export function jacobianStability(H, bed, dx, p, c, safety = 0.2, sourceDiagonal = 0) {
   const n = H.length;
   const eps = 1e-7;
@@ -138,11 +139,15 @@ export function jacobianStability(H, bed, dx, p, c, safety = 0.2, sourceDiagonal
   }
   if (!Number.isFinite(Rmax)) throw new Error('Jacobian 行和为非有限值');
   const empiricalDtLimit = Rmax > 0 ? safety * 2 / Rmax : Infinity;
-  const sourceDtLimit = sourceRow > 0 ? 1 / sourceRow : Infinity;
-  const dtLimit = Math.min(empiricalDtLimit, sourceDtLimit);
+  // source_dt_cap：显式源项的保守时间分辨率上限；不声称防反号/防振荡。
+  const sourceDtCap = sourceRow > 0 ? 1 / sourceRow : Infinity;
+  const dtLimit = Math.min(empiricalDtLimit, sourceDtCap);
   return {
     J, rowSums, fluxRowSums, fluxRmax, Rmax, dtLimit,
-    empiricalDtLimit, sourceDtLimit, sourceDiagonal, sourceRowSum: sourceRow,
+    empiricalDtLimit, sourceDtCap,
+    // 兼容 FIX-05 字段名；语义已改为保守时间分辨率上限。
+    sourceDtLimit: sourceDtCap,
+    sourceDiagonal, sourceRowSum: sourceRow,
     structure, supportRadius, safety
   };
 }

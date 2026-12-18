@@ -1,11 +1,11 @@
-# STAGE33 测试报告：V1–V12 真实执行记录（FIX-05 最终收尾后）
+# STAGE33 测试报告：V1–V12 真实执行记录（FIX-06 最终收尾后）
 
 > 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**
-> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；最终回归时间 `2026-12-18T17:27:33.489Z`
+> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；最终回归时间 `2026-12-18T17:43:44.134Z`
 > 数据来源：本报告数值全部从 `outputs/test_log.json`（真实执行日志）提取，未手工编造 PASS。
 > 声明：**测试通过 ≠ 真实自然过程验证**；本模型为 P2 教学近似，不等于 `PHYSICS_VALIDATED`。
-> 本版对应 `TASK-STAGE33-02-FIX-05`：统一稳定性文档数字、边界函数直接断言、SMB 显式源项适用范围核验。保留 FIX-04 完整 Jacobian/共享边界/时间步扫描、FIX-03 切线稳定性框架、FIX-02 M1–M5 实现与全部历史测试。
-> 分支：`learning/terrain-foundation-08-fix05`（基线 `7fd2609270b4f1b3a0f31b409ea2f15c407f51a3`）。
+> 本版对应 `TASK-STAGE33-02-FIX-06`：SMB 梯度符号契约、显式源项放大因子数学口径与 source_dt_cap 冗余性核验。保留 FIX-05 边界直接断言/文档一致性、FIX-04 完整 Jacobian/共享边界/时间步扫描、FIX-03 切线稳定性框架、FIX-02 M1–M5 实现与全部历史测试。
+> 分支：`learning/terrain-foundation-08-fix06`（基线 `ad88979a8826b9605504a74df11fa63af85d6f2e`）。
 
 ## 1. 运行环境
 
@@ -21,13 +21,13 @@
 
 | 状态 | 数量 |
 |---|---|
-| 总验证项 | 39 |
-| **PASS** | **38** |
+| 总验证项 | 42 |
+| **PASS** | **41** |
 | FAIL | 0 |
 | PARTIAL | 0 |
 | **NOT_RUN / SKIPPED** | **1**（V12，原始定义未运行） |
 
-> FIX-02 为 21 项（20 PASS / 1 NOT_RUN）；FIX-03 新增 6 项（FIX03-*）；FIX-04 新增 8 项（FIX04-*）；FIX-05 新增 4 项（FIX05-BOUNDARY / FIX05-SMB-DEPENDENCY / FIX05-SMB-SWEEP / FIX05-SMB-CONFIG）。新增项全部 PASS。V12 保持 NOT_RUN，未以静止解冒充。
+> FIX-02 为 21 项（20 PASS / 1 NOT_RUN）；FIX-03 新增 6 项（FIX03-*）；FIX-04 新增 8 项（FIX04-*）；FIX-05 新增 4 项（FIX05-*）；FIX-06 新增 3 项（FIX06-SMB-CONTRACT/CAP-REDUNDANCY/GRADIENT，共 43 项检查）。新增项全部 PASS。V12 保持 NOT_RUN，未以静止解冒充。
 
 ## 3. 逐项结果（含真实误差/残差）
 
@@ -69,24 +69,30 @@
 | **FIX04-SCAN** | **时间步扫描 + 小步长参考解** | PASS | 36 | 三场景×5 比例；`dt_limit_s`=Glen `6.268784567524497` / 滑动 `3.8941607366229585` / 耦合 `2.850047453637622`；L2(0.25×→2×) 随步长增大单调增：Glen `0.000009004440293194946`→`0.00008993473668818994`，滑动 `0.00006669976287148914`→`0.0006645665757528834`，耦合 `0.000054177634569683516`→`0.0005336882370802859`；步长减小则 L2 下降；五档完整 L2 见实现说明 §3.8.3（逐字取自日志）；峰值误差(2×)<1.6e-4；无 NaN/负厚 |
 | **FIX04-SCAN-REJECT** | **失稳负向对照 vs 生产避免** | PASS | 3 | 高滑动+陡坡固定 dt=0.5（远超上限 ~6e-5 s）⇒ NaN；生产自适应子步干净完成、逐子步 maxDtToLimitRatio≤1 |
 | **FIX05-BOUNDARY** | **applyBoundaryFlux 直接行为断言** | PASS | 15 | closed 左右=0；flux 左右=各自 `value_m2_s`；open 左右=相邻内部面且左右不同；混合边界生效；未知类型/缺失配置/缺失 flux 值拒绝；内部面逐项不变；生产代码未改 |
-| **FIX05-SMB-DEPENDENCY** | **SMB beta 对角源项与步长依据** | PASS | 7 | SMB=β(bed+H−ELA)；数值导数≈β（β=1e-3 时 0.000999999999994）；源上限=1/β；通量关闭旧口径 Infinity→新口径 `R_max=0.001`、`dt_limit=400s`；总行和=通量行和+β |
+| **FIX05-SMB-DEPENDENCY** | **SMB beta 对角源项与时间分辨率上限** | PASS | 7 | SMB=β(bed+H−ELA)；数值导数≈β（β=1e-3 时 0.000999999999994）；`source_dt_cap=1/β`；通量关闭旧口径 Infinity→新口径 `R_max=0.001`、`dt_limit=400s`；总行和=通量行和+β |
 | **FIX05-SMB-SWEEP** | **低/中/高 SMB 梯度** | PASS | 24 | β=1e-6/1e-4/1e-2：上限 `400000/4000/40s`；粗步长(20s) L2 `9.999867652775054e-10`/`0.000009986636768011531`/`0.08459822894427647`，细步长(5s) L2 `2.499990003523528e-10`/`0.0000024991638564028594`/`0.023906322970000123`；H 有限非负、单调增长、残差≤9.1e-13 m³、maxDtToLimitRatio≤1 |
-| **FIX05-SMB-CONFIG** | **SMB 配置校验** | PASS | 5 | 非有限 beta/未知类型/非有限 ELA 明确拒绝；constant SMB 源导数=0、无源项上限 |
+| **FIX05-SMB-CONFIG** | **SMB 配置校验** | PASS | 5 | 非有限 beta/未知类型/非有限 ELA 明确拒绝；constant SMB 源导数=0、源项上限为 Infinity |
+| **FIX06-SMB-CONTRACT** | **beta 符号契约与显式源项口径** | PASS | 16 | β=0 合法且导数/上限为 0/Infinity；β<0、NaN、Inf 及模块关闭时负 β 均拒绝；正 β 数值导数 0.000999999999994；constant/关闭模块导数=0；`R_max` 使用 `|β|`；兼容字段 `sourceDtLimit`=新字段 `sourceDtCap` |
+| **FIX06-SMB-CAP-REDUNDANCY** | **source_dt_cap 冗余性与高 safety 生效** | PASS | 9 | 默认 safety=0.2：行和 400s < 上限 1000s，实测最大子步 400s/10 子步；高 safety=0.9：行和 1800s > 上限 1000s，实测最大子步 1000s/4 子步；两组 `maxDtToLimitRatio≤1` |
+| **FIX06-SMB-GRADIENT** | **三档正 beta：正反馈、账本、时间敏感性** | PASS | 18 | β=1e-6/1e-4/1e-2：首步放大比 1.00002/1.002/1.2 精确等于 `1+βdt`；H 有限非负且单调增长（正反馈，非振荡）；粗/细步长 L2 `9.9999e-10→2.5000e-10`、`9.9866e-6→2.4992e-6`、`0.08460→0.02391`；残差 ≤9.1e-13 m³ |
 
 ## 4. 账本残差（示例全流程，`outputs/example_full/`）
 
 | 账本 | 残差 |
 |---|---|
-| 冰体积 | -1.7462298274040222e-10 m³（FIX-05 计入 SMB 源项后重跑） |
+| 冰体积 | -1.7462298274040222e-10 m³（FIX-06 重跑） |
+| 侵蚀 | `erosion_volume_m3 - bed_elevation_change_m × n × cell_area = 4.44e-15 m³`（浮点容差内） |
 | 碎屑/沉积 | 0 m³ |
 | 夹零量 | 单列诊断（不充当物理源） |
-| 示例双跑 SHA-256 | M1 `8b4a22acfe307c126bccd80c18fa930ace49cbe0f04d85012e98fa9411cf846f`、full `60d0b00f86a6c619f7dc032abc4f29ff455cd9fe5d8476066ae31df62304fb55`（确定性一致） |
+| 示例双跑 SHA-256 | M1 `8b4a22acfe307c126bccd80c18fa930ace49cbe0f04d85012e98fa9411cf846f`、full `60d0b00f86a6c619f7dc032abc4f29ff455cd9fe5d8476066ae31df62304fb55`（确定性一致；哈希不含 stability 字段，故数学口径更正未改变场/账本/历史哈希） |
 
 ## 5. 失败用例记录（开发与最终）
 
 | 阶段 | 失败/问题 | 根因 | 处理 | 性质 |
 |---|---|---|---|---|
-| FIX-05 | 无最终失败 | 边界函数已满足直接断言，无需改生产边界代码；SMB 源项确被旧口径遗漏 | 只新增直接测试和源项对角/单调上限实现；未放宽判据、未删除用例 | 无掩盖缺陷 |
+| FIX-06 | 开发中 FIX06-SMB-CAP-REDUNDANCY 3 项失败 | 测试读取 `stability.dtActualMax` 漏写 `_s` 后缀，detail 为空 | 改为 `dtActualMax_s`；判据/阈值未改，最终 9/9 PASS | 测试字段名笔误，非物理缺陷 |
+| FIX-06 | 数学解释错误（源项上限被描述为防反号/防振荡） | 对 `H_new=H_old+dt(F+β(s_old−ELA)−melt)` 的放大因子理解错误；β>0 实为正反馈增长 | 更正文档/注释/测试描述；保留 `1/β` 但改称 `source_dt_cap`；未降低阈值 | 数学口径修正，保留历史记录 |
+| FIX-05 | 无最终失败 | 边界函数已满足直接断言，无需改生产边界代码；SMB 源项确被旧口径遗漏 | 只新增直接测试和源项对角上限实现；未放宽判据、未删除用例 | 无掩盖缺陷 |
 | FIX-04 | FIX03-STRESS 独立估计与生产不一致（~16%） | FIX03 的 `selfLimit` 仍用三点假设，漏滑动 i±2；生产改完整五点后暴露 | 将 FIX03 独立估计升级为扰动所有变量（测试项/断言不变），二者恢复一致 | 测试局部假设缺陷（正是 FIX-04 修正对象） |
 | FIX-04 | ROWSUM 上限断言三目括号笔误 | `Math.abs(cond?x:Infinity-y)` 括号错致误判 | 修正括号；实测独立/生产上限相对差 <1e-5 | 测试代码笔误 |
 | FIX-04 | stability_safety=1 未拒绝 | 该字段为顶层配置，测试误置入 params | 改为顶层字段传入，配置校验正确拒绝 | 测试字段位置错误 |
@@ -121,7 +127,7 @@
 ## 7. 未测试 / 未完成
 
 - **V12 原始定义**（Bueler 相似解、Glimmer/CISM 独立对照）：NOT_RUN，见 §6。
-- **严格全局稳定性证明**：本轮给的是经验性保守步长控制策略（完整离散通量 Jacobian 行和 + SMB `|β|` 对角 + safety=0.2 + `1/|β|` 源项单调上限），经独立完整 Jacobian（含滑动五点 i±2）、边界直接断言、三档 SMB beta 与时间步扫描实证；`dt≤2/R` 因非对称 Jacobian/复特征值可能、min 分支与边界耦合**不是严格充分条件**，非无条件稳定定理，未做全局谱分析（见实现说明 §3.8.2、§3.9）。
+- **严格全局稳定性证明**：本轮给的是经验性保守步长控制策略（完整离散通量 Jacobian 行和 + SMB `|β|` 对角 + `source_dt_cap=1/β`），经独立完整 Jacobian（含滑动五点 i±2）、边界直接断言、三档 SMB beta、safety 对照与时间步扫描实证；β>0 时源项是正反馈增长，`source_dt_cap` 仅为保守时间分辨率限制，不防振荡。`dt≤2/R` 因非对称 Jacobian/复特征值可能、min 分支与边界耦合**不是严格充分条件**，非无条件稳定定理，未做全局谱分析（见实现说明 §3.8.2、§3.9、§3.10）。
 - 完整二维 SIA 求解器（本轮仅 1D 求解器 + 独立 2D 向量方向函数，符合任务范围）。
 - 真实沉积动力学、粒径分选、冰碛几何演化（仅概念质量账本）。
 - 高阶冰流、参数标定、真实冰川数据对照同化（GAP-198/199/200/211 OPEN）。
@@ -131,7 +137,7 @@
 
 - `node tests/run_all.mjs` → `outputs/test_log.json` + `outputs/test_summary.md`（真实执行，含时间戳）。
 - `node scripts/run_example.mjs [config] [outdir]` → `simulation_result.json`；同配置双跑场/账本/历史 SHA-256 一致。
-- 实测（FIX-05）：m1_core SHA `8b4a22ac…`（ice_residual=2.91e-11）；full SHA `60d0b00f…`（ice_residual=-1.75e-10, sediment_residual=0）。full SHA 相对 FIX-04 变化源于 SMB β 源项进入稳定性行和/步长，导致浮点累计路径变化；m1_core（SMB 关闭）SHA 不变。同配置双跑仍逐字节一致。
+- 实测（FIX-06 复跑）：m1_core SHA `8b4a22ac…`（ice_residual=2.91e-11）；full SHA `60d0b00f…`（ice_residual=-1.75e-10, erosion_residual≈4.44e-15, sediment_residual=0）。稳定性 `basis` 已更新为 FIX-06，但哈希仅覆盖场/账本/历史，不含 stability，故 SHA 与 FIX-05 相同；同配置双跑仍逐字节一致。
 - 结果文件不含执行日期时间戳，保证同配置确定性复现；测试日志含时间戳属正常记录。
 
 ## 9. 关联
