@@ -79,3 +79,41 @@ GLB：70520 字节，SHA256 `8b681a2dc840b502fa47b94170d381a83815c76b511286e4511
 ## 八、禁止事项复核
 
 未重跑 Agent、未消耗新 Token、未重新生成 `.sculta`、未用其他引擎、未用历史 GLB、未修改 EXEC-01～04 原始证据、未改 ScultaFoundation01 / DoubaoWorkFoundation01-02 / Stage26～32 / main、未归档 TASK-SCULTA-02、未启动 Stage33 或 12/36 次实验。
+
+---
+
+## 九、FIX-01：原始执行证据补交（本提交）
+
+目标：让独立审核能直接检查 GLB 二进制、执行日志与运行元数据。仅补交已有证据，未重新执行任何建模或验证流程。
+
+### 9.1 补交的原始证据（`evidence/raw/`，逐字节复制，未改动内容）
+
+| 文件 | 字节数 | SHA256 | 来源 |
+|---|---:|---|---|
+| `evidence/raw/sculta/flange_model.glb` | 70520 | `8b681a2d…49262837` | `output/flange_model.glb`（用户本机执行产物，二进制原件）|
+| `evidence/raw/sculta/stdout.txt` | 2114 | `6eda23c5…c253452d` | `run/stdout.txt`（UTF-16LE 原始 stdout）|
+| `evidence/raw/sculta/stderr.txt` | 0 | `e3b0c442…7852b855` | `run/stderr.txt`（空，合法）|
+| `evidence/raw/sculta/exit_code.txt` | 2 | `9a271f2a…e3ab86aa` | `run/exit_code.txt`（内容 `0`）|
+| `evidence/raw/sculta/run_meta.json` | 1056 | `ebe6bd01…791b5776` | `run/run_meta.json`（真实执行元数据）|
+| `evidence/raw/blender/run.log` | 1035 | `c1fed1dc…412110fe` | `evidence/blender/run.log`（阶段 D 原始运行日志，存在）|
+| `evidence/raw/threejs/run.log` | 616 | `1e278feb…749411fe` | `evidence/threejs/run.log`（阶段 D 原始运行日志，存在）|
+
+`evidence/raw/` 下无 `UNAVAILABLE` 项；7 项原始证据全部真实存在，复制前后 `cmp` 逐字节一致。
+
+### 9.2 校验与脚本修正
+
+- 新增 `scripts/validate_raw_evidence.mjs`：存在性 / 字节数 / SHA256 / GLB 魔数 `glTF`+版本 2+头长度 / `run_meta.input_sha256` 与原始 `.sculta` 一致 / exit 0 / stdout+stderr 存在（stderr 可空）/ 缺失明确 `UNAVAILABLE`；输出 `evidence/raw/raw_evidence_validation.json`（确定性，无时间戳，纳入索引）。
+- 修正 `scripts/import_blender.py`：GLB 缺失 exit 2、导入异常/未 FINISH exit 1 并保留 traceback、无网格 exit 3、成功 exit 0。**仅静态修正，未重跑 Blender，未覆盖历史日志。**
+- 同步更新 `scripts/gen_evidence_index.mjs`（索引新增「证据类型 / 来源说明」列）与 `scripts/validate_local_exec_01.mjs` 第 5 项（允许 2 个已知 GLB 副本，仍锁定同一 SHA，防伪造）。
+
+### 9.3 自动验收结果
+
+`validate_raw_evidence.mjs`：exit 0，`overall=PASS`，8 项检查全 PASS，missing=[]，problems=[]，glb_header/input_hash/exit_code 全部一致。
+
+### 9.4 状态口径（未改变）
+
+Raw 证据通过仅表示原始执行产物真实、完整、可审核；不改变建模结论：Sculta 用户本机执行 exit 0、GLB 真实生成、几何/Blender/Three.js 阶段 D PASS、**WebGL 渲染 NOT_TESTED**。本任务链首次取得真实 GLB，但不等于 WebGL 渲染通过。
+
+### 9.5 FIX-01 禁止事项复核
+
+在原分支 `tools/sculta-foundation-02-agent-exec-04-local-exec-01` 上新增提交，未 squash / rebase / force push；未重跑 Agent、未调用其他模型、未消耗 Token、未再次执行 Sculta/Blender/Three.js、未修改 `.sculta` 输入、未改 EXEC-01～04 历史证据、未改 ScultaFoundation01 / DoubaoWorkFoundation01-02 / Stage26～32 / main、未归档 TASK-SCULTA-02、未启动 Stage33 或 12/36 次实验。

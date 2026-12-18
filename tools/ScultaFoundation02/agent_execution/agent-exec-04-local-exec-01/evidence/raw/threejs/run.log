@@ -1,0 +1,25 @@
+{
+  "task": "TASK-SCULTA-02-AGENT-EXEC-04-LOCAL-EXEC-01",
+  "stage": "D - Three.js GLTFLoader parse (NOT render)",
+  "three_version": "0.160.0",
+  "glb_path": "output/flange_model.glb",
+  "parse": "GLTFLoader.parse(arrayBuffer)",
+  "parse_success": true,
+  "mesh_count": 1,
+  "vertex_count": 2304,
+  "triangle_count": 2328,
+  "meshes": [
+    {
+      "name": "flange",
+      "vertices": 2304,
+      "material": "steel"
+    }
+  ],
+  "animations": 0,
+  "warnings": [],
+  "bbox": {
+    "note": "glTF Y-up; sizes in meters",
+    "gltf_yup": true
+  },
+  "webgl_render": "NOT_TESTED (parse only; no browser/canvas used)"
+}

@@ -53,3 +53,39 @@
 - **WebGL 渲染 NOT_TESTED**（未启动浏览器）。
 - 汇总：`evidence/stage_d_summary.json`。
 - 说明：阶段 D 验证脚本修复了 3 处自身 bug（stdout UTF-16LE 解码、glTF 米单位换算、Three.js 路径层级）与 run 脚本 `Out-File` 管道 bug；均为验证侧脚本，不改变用户生成的 GLB 或原始日志。
+
+---
+
+## FIX-01 原始证据补交自动验收（本提交）
+
+未重新执行任何建模或验证流程；仅对已落盘的原始产物做只读校验并补交入库。
+
+### 原始证据校验 `scripts/validate_raw_evidence.mjs`
+
+exit 0，`overall=PASS`，8/8 检查 PASS，`missing=[]`，`problems=[]`。
+
+| 检查 | 状态 | 依据 |
+|---|---|---|
+| 1 必需原始文件齐全 | PASS | 5 项必需 + 2 项可选日志全部存在 |
+| 2 字节数与 SHA256 重算 | PASS | 7 项哈希由真实字节重算 |
+| 3 GLB 魔数 `glTF` / 版本 2 | PASS | magic=glTF, version=2 |
+| 4 GLB 头长度 = 实际字节数 | PASS | declared=70520, actual=70520 |
+| 5 `run_meta.input_sha256` = 原始 `.sculta` | PASS | 三方均 `f3264343…3b9dd31edd3` |
+| 6 执行退出码为 0 | PASS | `exit_code.txt` = 0 |
+| 7 stdout/stderr 存在（stderr 可空）| PASS | stdout 2114B、stderr 0B |
+| 8 缺失证据明确状态 | PASS | 无缺失；可选日志按实际文件记录 |
+
+结果 JSON：`evidence/raw/raw_evidence_validation.json`（确定性输出，无时间戳，纳入索引）。7 项原始证据复制前后 `cmp` 逐字节一致。
+
+### Blender 脚本静态修正
+
+`scripts/import_blender.py`：GLB 缺失 exit 2、导入异常/未 FINISH exit 1 并保留 traceback、无网格 exit 3、成功 exit 0。`py_compile` 静态通过；**未重跑 Blender，未覆盖 `evidence/blender/run.log` 或 `import_result.json`**。
+
+### 索引与脚本同步
+
+- `gen_evidence_index.mjs`：索引新增「证据类型 / 来源说明」列，区分原始执行证据 / 自动生成校验结果 / 人工说明报告 / 原始输入。
+- `validate_local_exec_01.mjs` 第 5 项：允许 `output/` 与 `evidence/raw/sculta/` 两个已知 GLB 副本，均需 SHA=`8b681a2d…49262837`，防伪造新增副本。
+
+### 口径
+
+原始证据校验 PASS 仅表示原始产物真实、完整、可审核；建模结论不变——Sculta 本机 exit 0、GLB 真实生成、几何/Blender/Three.js 阶段 D PASS、**WebGL 渲染 NOT_TESTED**。

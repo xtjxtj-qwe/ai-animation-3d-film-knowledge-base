@@ -1,0 +1,135 @@
+{
+  "task": "TASK-SCULTA-02-AGENT-EXEC-04-LOCAL-EXEC-01-FIX-01 (raw evidence, read-only)",
+  "mode": "raw-evidence-integrity",
+  "note": "只读校验已有原始证据；未重新执行 Sculta/Blender/Three.js。自动生成的校验结果，非原始执行日志。",
+  "files": [
+    {
+      "rel": "evidence/raw/sculta/flange_model.glb",
+      "type": "original-binary",
+      "required": true,
+      "status": "PASS",
+      "size": 70520,
+      "sha256": "8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837"
+    },
+    {
+      "rel": "evidence/raw/sculta/stdout.txt",
+      "type": "original-log",
+      "required": true,
+      "status": "PASS",
+      "size": 2114,
+      "sha256": "6eda23c59a5765fb15017da15fdb346beb8a2938f21c92c9aa6935f2c253452d"
+    },
+    {
+      "rel": "evidence/raw/sculta/stderr.txt",
+      "type": "original-log",
+      "required": true,
+      "status": "PASS",
+      "size": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "rel": "evidence/raw/sculta/exit_code.txt",
+      "type": "original-log",
+      "required": true,
+      "status": "PASS",
+      "size": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "rel": "evidence/raw/sculta/run_meta.json",
+      "type": "original-metadata",
+      "required": true,
+      "status": "PASS",
+      "size": 1056,
+      "sha256": "ebe6bd01016c9700b972e28a39780951b6f83bfd5b4fbe81a736cad8791b5776"
+    },
+    {
+      "rel": "evidence/raw/blender/run.log",
+      "type": "original-log",
+      "required": false,
+      "status": "PASS",
+      "size": 1035,
+      "sha256": "c1fed1dc77edfef98a609f2ff11409d8a39a479427cde48f2061b3a2412110fe"
+    },
+    {
+      "rel": "evidence/raw/threejs/run.log",
+      "type": "original-log",
+      "required": false,
+      "status": "PASS",
+      "size": 616,
+      "sha256": "1e278feb79d945eae774bb9fbac7b875a00ee0a2f7cbafafcce2ead0749411fe"
+    }
+  ],
+  "counts": {
+    "PASS": 7,
+    "FAIL": 0,
+    "UNAVAILABLE": 0
+  },
+  "glb_header": {
+    "present": true,
+    "magic": "glTF",
+    "version": 2,
+    "declared_length": 70520,
+    "actual_length": 70520,
+    "ok": true
+  },
+  "input_hash": {
+    "run_meta_input_sha256": "f32643432943da2d29066cab8c6ec68774e34c29c7e2bf5e8ea0d3b9dd31edd3",
+    "task_copy_sha256": "f32643432943da2d29066cab8c6ec68774e34c29c7e2bf5e8ea0d3b9dd31edd3",
+    "exec04_source_sha256": "f32643432943da2d29066cab8c6ec68774e34c29c7e2bf5e8ea0d3b9dd31edd3",
+    "ok": true
+  },
+  "exit_code": {
+    "raw": "0",
+    "parsed": 0,
+    "ok": true
+  },
+  "stdout_exists": true,
+  "stderr_exists": true,
+  "missing_evidence": [],
+  "problems": [],
+  "checks": [
+    {
+      "id": "1",
+      "name": "必需原始文件齐全",
+      "status": "PASS"
+    },
+    {
+      "id": "2",
+      "name": "文件字节数与 SHA256 重算",
+      "status": "PASS"
+    },
+    {
+      "id": "3",
+      "name": "GLB 魔数 glTF / 版本 2",
+      "status": "PASS"
+    },
+    {
+      "id": "4",
+      "name": "GLB 头声明长度 = 实际字节数",
+      "status": "PASS"
+    },
+    {
+      "id": "5",
+      "name": "run_meta 输入 SHA256 = 原始 .sculta",
+      "status": "PASS"
+    },
+    {
+      "id": "6",
+      "name": "执行退出码为 0",
+      "status": "PASS"
+    },
+    {
+      "id": "7",
+      "name": "stdout/stderr 真实存在（stderr 可空）",
+      "status": "PASS"
+    },
+    {
+      "id": "8",
+      "name": "缺失证据明确状态",
+      "status": "PASS",
+      "detail": "无缺失；可选日志均以实际文件记录"
+    }
+  ],
+  "overall": "PASS"
+}

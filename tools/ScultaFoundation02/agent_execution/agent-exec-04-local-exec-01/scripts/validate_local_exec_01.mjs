@@ -65,10 +65,12 @@ const glbs = [];
   }
 })(TASK);
 const GLB_SHA_EXPECTED = '8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837';
-const glbOk = glbs.length === 0 || (glbs.length === 1 && glbs[0] === 'output/flange_model.glb' && sha(path.join(TASK, glbs[0])) === GLB_SHA_EXPECTED);
+const ALLOWED_GLBS = new Set(['output/flange_model.glb', 'evidence/raw/sculta/flange_model.glb']);
+const glbAllShaOk = glbs.every((g) => ALLOWED_GLBS.has(g) && sha(path.join(TASK, g)) === GLB_SHA_EXPECTED);
+const glbOk = glbs.length === 0 || (glbs.length <= 2 && glbAllShaOk);
 add('5', 'GLB 来源合规（无 GLB 或用户回传 SHA 一致）', glbOk ? 'PASS' : 'FAIL',
   glbs.length === 0 ? '无 GLB；Agent 未执行建模命令（阶段 A～C 状态）' :
-    `GLB: ${glbs.join(', ')} sha=${glbs[0] === 'output/flange_model.glb' && fs.existsSync(path.join(TASK, glbs[0])) ? sha(path.join(TASK, glbs[0])).slice(0, 12) : 'n/a'} expected=${GLB_SHA_EXPECTED.slice(0, 12)}`);
+    `GLB: ${glbs.join(', ')} 全部SHA一致=${glbAllShaOk} expected=${GLB_SHA_EXPECTED.slice(0, 12)}`);
 
 // 6. four-set index integrity (index file / local package / git index / HEAD tree)
 const problems = [];
