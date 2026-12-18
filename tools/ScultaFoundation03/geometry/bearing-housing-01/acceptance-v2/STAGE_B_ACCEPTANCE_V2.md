@@ -1,0 +1,227 @@
+# STAGE_B_ACCEPTANCE_V2 — 轴承座 Stage B 验收契约 V2（候选稿）
+
+> 状态：`DRAFT`（候选标准）。版本：`V2.0.0-DRAFT-1`。
+> 本文件是**验收标准设计与机器可读契约定义**，不是模型修复，也不是最终验收执行。
+> 机器可读权威：`stage_b_acceptance_v2.json`（结构由 `stage_b_acceptance_v2.schema.json` 校验）。
+> V1/V2 权威边界与迁移规则见 `V2_MIGRATION_AND_AUTHORITY.md`。
+
+---
+
+## 0. 本轮边界与不可越界声明
+
+- 本轮**只**新增 `acceptance-v2/` 下四份契约文件（本文 + JSON + Schema + 迁移文档）。
+- 未修改 `.sculta`、正式 GLB、`geometry_check.json`、`evidence_manifest.json`、任何冻结脚本、FIX-01～07 历史证据、Stage A 归档。
+- 未重跑 Sculta / Blender / Three.js / WebGL；未新增几何测量程序或拓扑检查器；未重新建模或导出。
+- 未将 V2 标记为正式生效；未宣称 Stage B 通过验收；未启动 Stage C；未归档 Stage B。
+- V2 `status=DRAFT` 的语义：契约候选稿已成形，**须用户明确审核批准后方可生效为验收权威**。
+
+---
+
+## 1. V1 与 V2 的权威关系（摘要）
+
+| 项 | V1（历史冻结验收链） | V2（本契约） |
+|---|---|---|
+| 范围 | Stage A 冻结规格、原始 `.sculta`/GLB、`geometry_check.json`、`evidence_manifest.json`、冻结检查器、FIX-01～07 补充证据 | Stage B 独立验收标准：拓扑、贯通、连接、独立几何、下游、渲染 |
+| 结果 | 几何 `NOT_TESTED`；manifest `FAIL`；Stage B `PARTIAL` | 全部强制项 `NOT_TESTED`（契约未执行），总体 `NOT_TESTED` |
+| 权威 | 历史结果永久保留，不得修改 | 独立版本号 / 项目 ID / 输入清单 / 证据引用 / 状态 / 总体规则 |
+| PASS 语义 | V1 的 `geometry_check=PASS` 只由 V1 冻结链产生 | V2 PASS 仅表示「满足 V2 契约」，不改写任何 V1 结果 |
+
+**硬规则**：不得把 V2 的 PASS 回填为 V1 的 PASS。V2 契约完成后先作 `DRAFT` 提交；未经用户批准不得标为正式生效。
+
+---
+
+## 2. 验收项目总览
+
+共 **40 项**：**强制 37 项** + **诊断 3 项**（`GEO-008`、`TOPO-008`、`TOPO-009`）。
+
+- 状态枚举：`PASS` / `FAIL` / `NOT_TESTED` / `PARTIAL` / `NOT_APPLICABLE`。
+- 当前全部强制项 `NOT_TESTED`，诊断项 `NOT_APPLICABLE`，总体 `NOT_TESTED`。
+- 每一项的完整字段（target / tolerance / tolerance_source / evidence_refs / status_rationale）以 `stage_b_acceptance_v2.json` 为准；本文表格为可读镜像，两者 ID 与口径一致。
+
+### 2.1 A 组 · 外形与关键尺寸（GEO）
+
+| ID | 项目 | 目标 | 容差 | 容差来源 | 强制 |
+|---|---|---|---|---|---|
+| GEO-001 | 底座长度 X | 120 mm | ±0.5 | VALIDATION_PLAN.md:21 | 是 |
+| GEO-002 | 底座宽度 Y | 50 mm | ±0.5 | VALIDATION_PLAN.md:22 | 是 |
+| GEO-003 | 底座厚度 | 12 mm | ±0.5 | VALIDATION_PLAN.md:23 | 是 |
+| GEO-004 | 主体外径 | 70 mm | ±0.5 | VALIDATION_PLAN.md:24 | 是 |
+| GEO-005 | 主体宽度 | 50 mm | ±0.5 | VALIDATION_PLAN.md:27 | 是 |
+| GEO-006 | 主体中心高度 | 48 mm | ±0.5 | VALIDATION_PLAN.md:25 | 是 |
+| GEO-007 | 主体中心 X 位置 | 0 mm | ±0.5（PROPOSED） | 无 Stage A 独立项，类比 G6/G15 | 是 |
+| GEO-008 | 整体高度（信息） | 83 mm | 无 | VALIDATION_PLAN.md:35 G3 信息项 | 否（诊断） |
+| GEO-009 | 底座角部倒角切距（**原生 chamfer，非 fillet**） | 2 mm | ±0.5 | VALIDATION_PLAN.md:32 | 是 |
+
+**G5/G6/G8 独立测量要求（GEO-004/005/006）**：必须采用不依赖旧 `wall-extent` 法线极值算法的独立方法——三角面-截平面相交的圆拟合（FIX-06 参考）或目标无关径向法线 LS（FIX-05 参考）。JSON 中这三项设 `must_not_use_v1_wall_extent_method=true`。FIX-05（70.017/47.962/50.000）与 FIX-06（69.98518/48.00083/50.00000）**共用同一 GLB**，属算法交叉验证，非独立模型来源；仅作 `HISTORICAL` 参考，不得标为 V2 `FRESH`。
+
+### 2.2 B 组 · 轴承孔（HOLE）
+
+| ID | 项目 | 目标 | 容差/判据 | 来源 | 强制 |
+|---|---|---|---|---|---|
+| HOLE-001 | 轴承孔直径 | Ø30 mm | ±0.5 | VALIDATION_PLAN.md:26 | 是 |
+| HOLE-002 | 沿主体轴向贯穿连续性 | 全长贯通连续 | 任一截面无封堵（PROPOSED） | V2 新增，补 V1 缺口 | 是 |
+| HOLE-003 | 无局部封堵 | 无端盖/部分塞 | 通道内 0 封堵三角面（PROPOSED） | V2 新增 | 是 |
+| HOLE-004 | 孔中心位置 (X=0, 高=48) | (0, 48) mm | ±0.5（PROPOSED） | 类比 G6/G11/G12 | 是 |
+| HOLE-005 | 孔轴线方向（沿主体轴向/glTF Z） | 平行 glTF Z | ≤1.0°（PROPOSED） | V2 新增 | 是 |
+
+**禁止**：仅凭某一截面测得圆形即宣称贯穿通过。HOLE-002/003 要求独立轴向扫掠/射线检测（E4），覆盖全宽而非单截面。
+
+### 2.3 C 组 · 底座安装孔（MOUNT）
+
+| ID | 项目 | 目标 | 容差/判据 | 来源 | 强制 |
+|---|---|---|---|---|---|
+| MOUNT-001 | 数量 | 4 | 精确 | VALIDATION_PLAN.md:28 | 是 |
+| MOUNT-002 | 直径 | Ø10 mm | ±0.5 | VALIDATION_PLAN.md:29 | 是 |
+| MOUNT-003 | X 坐标 | ±45 mm | ±0.5 | VALIDATION_PLAN.md:30 | 是 |
+| MOUNT-004 | Y 坐标 | ±15 mm | ±0.5 | VALIDATION_PLAN.md:31 | 是 |
+| MOUNT-005 | 沿高度轴贯穿底座 | 4 孔全长贯通 | 12 mm 全程无封堵（PROPOSED） | V2 新增 | 是 |
+| MOUNT-006 | 轴线方向（高度轴/glTF Y） | 平行 glTF Y | ≤1.0°（PROPOSED） | V2 新增 | 是 |
+| MOUNT-007 | 四孔无局部封堵 | 无端盖/部分塞 | 每通道 0 封堵三角面（PROPOSED） | V2 新增 | 是 |
+
+### 2.4 D 组 · 主体 / 底座 / 加强筋（CONN）
+
+| ID | 项目 | 目标 | 判据 | 来源 | 强制 |
+|---|---|---|---|---|---|
+| CONN-001 | 主体↔底座连续连接 | 单一连通体 | 共面/共体，无独立壳（PROPOSED） | V2 新增，补 MODEL_SPEC.md:40-49 | 是 |
+| CONN-002 | 左右两条加强筋 | 2 | 精确=2 | VALIDATION_PLAN.md:35 / MODEL_SPEC.md:35 | 是 |
+| CONN-003 | 关于 X=0 平面对称 | 0 mm | ±0.5 | VALIDATION_PLAN.md:33 | 是 |
+| CONN-004 | 加强筋↔主体连接 | 连通 | 无独立壳（PROPOSED） | V2 新增 | 是 |
+| CONN-005 | 加强筋↔底座连接 | 连通 | 无独立壳（PROPOSED） | V2 新增 | 是 |
+| CONN-006 | 无独立壳体/浮动几何 | 全部三角面同分量 | 单连通分量（PROPOSED） | V2 新增 | 是 |
+
+V1 `components=1` 是 Sculta 引擎观测；CONN-001/004/005/006 要求**独立**连通分量/面邻接复算（E4），不能只是复述引擎 observation。
+
+### 2.5 E 组 · 实体拓扑（TOPO）
+
+| ID | 项目 | 目标 | 来源 | 强制 |
+|---|---|---|---|---|
+| TOPO-001 | 连通组件数量 | 1 | VALIDATION_PLAN.md:45 | 是 |
+| TOPO-002 | watertight | true | VALIDATION_PLAN.md:41 | 是 |
+| TOPO-003 | boundary edges | 0 | VALIDATION_PLAN.md:43 | 是 |
+| TOPO-004 | non-manifold edges | 0 | VALIDATION_PLAN.md:42 | 是 |
+| TOPO-005 | degenerate faces | 0 | VALIDATION_PLAN.md:44 | 是 |
+| TOPO-006 | 自交/几何异常 | 0 | VALIDATION_PLAN.md:49 | 是 |
+| TOPO-007 | consistent winding | true | VALIDATION_PLAN.md:50 | 是 |
+| TOPO-008 | genus（**诊断**） | 理论预期 5 | VALIDATION_PLAN.md:46 | 否 |
+| TOPO-009 | 截面 loops（**诊断**） | z=6→5 / z=48→2 | VALIDATION_PLAN.md:47-48 | 否 |
+
+**约束**：Sculta `watertight` observation 不能替代独立拓扑检查（TOPO-002 要求 E4）。自交 `T9` 在 0.4.7 仅有原生 lint，无独立面级 API；若独立检测不可实现，TOPO-006 必须保持 `NOT_TESTED` 并阻断总体 PASS，**不得写 PASS**。genus=5（`TOPO-008`）为设计预期/辅助诊断，**不得作为独立实测 PASS 依据**。多段 `bevel` 仅可称「原生 chamfer / 几何近似」，**不得称原生 fillet**（GEO-009）。
+
+### 2.6 F 组 · 导出 / 下游 / 渲染
+
+| ID | 项目 | 判据 | 来源 | 强制 |
+|---|---|---|---|---|
+| EXPORT-001 | GLB 完整性及 SHA256 | glTF v2 头有效 + SHA256=`e5087d3f…` 锁定 | VALIDATION_PLAN.md:68,95 | 是 |
+| BLENDER-001 | Blender 导入 | 真实 bpy 导入 PASS，版本 triplet=4.5.10 | VALIDATION_PLAN.md:69,84-91 | 是 |
+| GLTF-001 | GLTFLoader 解析 | 真实 parse PASS，版本 triplet=0.160.0，≥1 mesh；parse≠render | VALIDATION_PLAN.md:70,84-91 | 是 |
+| WEBGL-001 | WebGL 实际渲染 | 见 §6 | V2 新增 | 是 |
+
+---
+
+## 3. 证据等级（E1–E6）
+
+| 等级 | 类型 | 能证明 | 不能证明 |
+|---|---|---|---|
+| E1 | 原始设计输入 | `.sculta`、设计参数、规格、输入文件身份 | 实测几何；参数禁止冒充测量值 |
+| E2 | 引擎输出 | Sculta 的 bbox / watertight / NM / boundary / degenerate / components / genus / section / lint observation | 独立面级复算；watertight observation 不能替代独立拓扑检查 |
+| E3 | 独立几何测量 | 从最终 GLB 独立提取的尺寸/形状数据 | 独立模型来源（多算法读同一 GLB 仍同源）；制造公差 |
+| E4 | 独立拓扑验证 | 独立连通性、贯通、流形、边界、异常检查 | 物理零件或制造公差；仍读同一 GLB |
+| E5 | 下游导入验证 | Blender / GLTFLoader 真实解析兼容性 | 实际渲染（parse 成功≠渲染成功）；几何规格合格 |
+| E6 | 实际渲染验证 | WebGL 上下文、render() 调用、非空画面、gl 错误状态 | 几何规格 PASS；GPU 硬件路径；截图存在≠渲染过程已验证 |
+
+**隔离规则**：历史证据一律标 `HISTORICAL`；只有经授权的 V2 执行、对锁定 GLB 产生的结果才可标 `FRESH`；同一 GLB 的多个算法结果只能称算法交叉验证，不能称多个独立模型来源。
+
+---
+
+## 4. 容差规则与来源核对
+
+1. **完整读取** Stage A 的 `MODEL_SPEC.md`（参数表 §3）与 `VALIDATION_PLAN.md`（§2 尺寸容差、§3 拓扑目标、§4 判定、§5 下游）。
+2. **原有尺寸容差全部原样继承**：G1/G2/G4/G5/G6/G7/G8/G10/G11/G12/G13/G15 均为 ±0.5 mm；G9 数量精确；拓扑 T1–T5/T7/T10 精确目标。逐项来源写入 JSON `tolerances.inherited_stage_a`。
+3. **FIX-05/06 测量值只作历史证据**，不反向修改任何容差。G5/G6/G8 因 V1 壁面极值法失败而改用独立方法，但**容差仍为 ±0.5，未放宽**。
+4. **新增指标**（GEO-007、HOLE-002/003/004/005、MOUNT-005/006/007、CONN-001/004/005/006、WEBGL-001）在 Stage A 无对应独立项，其判据/容差标记 `PROPOSED` 并列于 JSON `tolerances.proposed_pending_approval`，**须用户批准后方可生效**。
+5. **`PROPOSED` 不得直接写成正式生效标准**：本契约 `status=DRAFT`，所有 `PROPOSED` 项未生效。
+6. **涉及修改原始设计要求的建议**：本轮**没有任何**修改原始设计要求的建议。若将来提出，须单独标记「需用户批准」。
+7. **无法确认容差依据者标 `UNVERIFIED`**：`TOPO-006` 目标=0 继承自 Stage A，但独立面级检测能力在 0.4.7 为 `UNVERIFIED`；未猜测。
+
+---
+
+## 5. 机器可读状态规则
+
+JSON 契约字段：`schema_version` / `acceptance_version` / `status` / `source_contract` / `input_artifacts` / `acceptance_items` / `evidence` / `tolerances` / `summary` / `limitations`（另含 `explicit_non_claims`）。
+
+状态枚举：`PASS` / `FAIL` / `NOT_TESTED` / `PARTIAL` / `NOT_APPLICABLE`。
+
+**总体判定顺序（fail-closed，JSON `summary.overall_logic.order`）**：
+
+1. 任一强制项 `FAIL` → 总体 `FAIL`。
+2. 否则，证据引用不完整或任一输入 SHA256 不匹配 → 总体 `FAIL`（证据完整性失败）。
+3. 否则，任一强制项处于 `NOT_TESTED` 或 `PARTIAL` → 总体 `NOT_TESTED`（**不得 PASS**）。
+4. 否则，所有强制项 `PASS` → 总体 `PASS`。
+5. 诊断项（`NOT_APPLICABLE`）不影响总体状态，**也不得掩盖强制项失败**。
+
+**PASS 前提**：所有强制项 PASS + 证据引用完整 + 输入哈希匹配。PASS 仅表示满足 V2 契约，**不改变 V1 的 `geometry_check` / `evidence_manifest` / Stage B 状态**。
+
+当前总体状态：`NOT_TESTED`（全部强制项未执行）。无 NOT_TESTED/PARTIAL 通过漏洞。
+
+---
+
+## 6. WebGL 渲染验收要求（WEBGL-001）
+
+WebGL 为**独立验收项**，不是几何尺寸项的替代品。最低要求：
+
+1. GLB 由 GLTFLoader 加载成功。
+2. WebGL 上下文建立成功（记录 WebGL 版本、GLSL 版本、vendor/renderer）。
+3. 实际调用 `render()` 函数（记录 render calls 与三角面数）。
+4. 渲染结果非空（canvas 非背景像素 > 0）。
+5. 无 WebGL API 错误（`gl.getError()==0`）。
+6. 必要资源加载无失败（HTTP 4xx/5xx 失败数为 0；浏览器自动 favicon 请求须按非必要资源分级处理）。
+7. 记录浏览器 / Three.js / WebGL 版本（历史锚点：Chrome 159 / Three 0.160.0 / WebGL 2.0）。
+8. 记录软件渲染或硬件渲染类型。
+
+**软件渲染（SwiftShader/ANGLE）可以满足功能性渲染验证**，但必须明确标注 `software_rendering=true`，**不得冒充 GPU 硬件加速**。截图存在不等于渲染过程已验证；WebGL PASS 不等于几何规格 PASS。V1 冻结字段 `threejs_parse.json.webgl_render` 保持 `NOT_TESTED`，FIX-06/07 的 WebGL PASS 位于独立 `evidence/webgl/render_result.json`，两者隔离；不得把独立 PASS 写回冻结字段。
+
+---
+
+## 7. 验收权威与证据隔离规则
+
+1. V1 冻结文件永远不由 V2 修改。
+2. V2 有独立的 JSON 结果（`stage_b_acceptance_v2.json`）和证据清单（`evidence.records`）。
+3. V2 输入 GLB 通过 SHA256 锁定：`e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89`（51396 B）；`.sculta` 锁定 `287a3794…`。
+4. 每项测量结果须关联到具体输入文件与测量方法版本（`method_version`）。
+5. 不得把历史补充测量结果伪装成新执行验证（全部 `HISTORICAL`）。
+6. 历史证据作参考，标记 `HISTORICAL`。
+7. 新执行证据标记 `FRESH`（本轮无）。
+8. 任何输入文件变化（哈希不符）→ 对应验证结果失效，必须重新生成；总体判定在证据完整性步骤 FAIL。
+
+**生效条件**：V2 正式生效须用户审核通过后另行确认。本轮 `status=DRAFT`，不生效。
+
+---
+
+## 8. Stage A 原始规格覆盖率
+
+Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓扑项 T1–T11 全部有对应 V2 项目：
+
+- 尺寸：G1→GEO-001、G2→GEO-002、G3→GEO-008、G4→GEO-003、G5→GEO-004、G6→GEO-006、G7→HOLE-001、G8→GEO-005、G9→MOUNT-001、G10→MOUNT-002、G11→MOUNT-003、G12→MOUNT-004、G13→GEO-009、G14→CONN-002、G15→CONN-003。**15/15 覆盖**。
+- 拓扑：T1→TOPO-002、T2→TOPO-004、T3→TOPO-003、T4→TOPO-005、T5→TOPO-001/CONN、T6→TOPO-008（诊断）、T7→TOPO-009/MOUNT-005、T8→TOPO-009/HOLE-002、T9→TOPO-006、T10→TOPO-007、T11→信息项（不设强制项）。**11/11 覆盖**（T11 为 signed_volume 信息项，仅参考）。
+- 下游 §5：GLB→EXPORT-001、Blender→BLENDER-001、Three.js→GLTF-001、WebGL→WEBGL-001（V1 为 NOT_TESTED，V2 升为独立项）。**4/4 覆盖**。
+
+覆盖率：Stage A 可验收规格 **30/30 项全覆盖**（15 尺寸 + 11 拓扑 + 4 下游；T11 信息项保留不设 PASS 门槛）。
+
+---
+
+## 9. 尚未确定的验收要求 / UNVERIFIED
+
+- `TOPO-006` 独立面级自交检测能力：Sculta 0.4.7 无独立 API → `UNVERIFIED`；不可实现则保持 `NOT_TESTED`。
+- 所有 `PROPOSED` 判据（角度 1.0°、G5/G6/G8 的 PROPOSED 容差类比基准等）须用户批准；未批准前不生效。
+- `GEO-007` 主体中心 X 在 Stage A 无独立验收项，目标 0 mm / 容差 ±0.5 为 PROPOSED。
+- 所有强制项的实际测量值尚未产生（V2 未执行）：几何尺寸、拓扑独立复算、贯通/连接、下游、渲染均无 `FRESH` 结果。
+
+## 10. 是否存在未获批准的拟议容差
+
+**有，且全部明确标记 `PROPOSED`、未生效、须用户批准**：GEO-007、HOLE-004、HOLE-005、MOUNT-006、WEBGL-001，以及 HOLE-002/003、MOUNT-005/007、CONN-001/004/005/006 的判据。清单见 JSON `tolerances.proposed_pending_approval` 与各项目 `tolerance_source.status="PROPOSED"`。**没有任何 PROPOSED 容差被写成正式生效标准**；没有任何原始尺寸容差被降低或放宽。
+
+---
+
+## 11. 结论
+
+本轮完成 V2 验收契约候选稿（40 项、37 强制、3 诊断），含机器可读 JSON、结构 Schema、迁移与权威文档。V2 `status=DRAFT`，总体 `NOT_TESTED`，**未生效，须用户审核批准**。本轮完成不代表 V2 已生效、不代表 Stage B 通过验收、不代表允许启动 V2 验证实施任务、不代表可归档或进入 Stage C。

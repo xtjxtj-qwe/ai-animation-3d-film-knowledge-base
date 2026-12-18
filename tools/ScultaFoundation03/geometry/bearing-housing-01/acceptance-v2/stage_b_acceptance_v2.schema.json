@@ -1,0 +1,237 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://example.invalid/sculta/stage_b_acceptance_v2.schema.json",
+  "title": "Stage B Acceptance Contract V2",
+  "description": "Structural schema for stage_b_acceptance_v2.json. Validates types, required fields, status enum and necessary structure. Does not validate measurement truth.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version",
+    "acceptance_version",
+    "status",
+    "source_contract",
+    "input_artifacts",
+    "acceptance_items",
+    "evidence",
+    "tolerances",
+    "summary",
+    "limitations"
+  ],
+  "properties": {
+    "schema_version": { "type": "string", "minLength": 1 },
+    "acceptance_version": { "type": "string", "minLength": 1 },
+    "status": { "$ref": "#/$defs/contractStatus" },
+    "title": { "type": "string" },
+    "generated_by_task": { "type": "string" },
+    "source_contract": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["v1_owner", "v1_files", "v1_archive_baseline", "v1_current_results", "authority_rule", "design_principle"],
+      "properties": {
+        "v1_owner": { "type": "string", "minLength": 1 },
+        "v1_files": { "type": "array", "items": { "type": "string", "minLength": 1 }, "minItems": 1 },
+        "v1_archive_baseline": { "type": "string", "pattern": "^[0-9a-f]{40}$" },
+        "v1_current_results": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["geometry_check", "evidence_manifest", "stage_b"],
+          "properties": {
+            "geometry_check": { "type": "string", "enum": ["PASS", "FAIL", "NOT_TESTED", "PARTIAL"] },
+            "evidence_manifest": { "type": "string", "enum": ["PASS", "FAIL", "NOT_TESTED", "PARTIAL"] },
+            "stage_b": { "type": "string", "enum": ["PASS", "FAIL", "NOT_TESTED", "PARTIAL"] }
+          }
+        },
+        "authority_rule": { "type": "string", "minLength": 1 },
+        "design_principle": { "type": "string", "minLength": 1 }
+      }
+    },
+    "input_artifacts": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["formal_glb", "sculta_model", "runtime_baseline"],
+      "properties": {
+        "formal_glb": { "$ref": "#/$defs/lockedArtifact" },
+        "sculta_model": { "$ref": "#/$defs/lockedArtifact" },
+        "runtime_baseline": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["sculta", "blender_required", "three_required", "three_declared", "coordinate_mapping"],
+          "properties": {
+            "sculta": { "type": "string" },
+            "blender_required": { "type": "string" },
+            "three_required": { "type": "string" },
+            "three_declared": { "type": "string" },
+            "coordinate_mapping": { "type": "string" }
+          }
+        }
+      }
+    },
+    "acceptance_items": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": false,
+      "items": { "$ref": "#/$defs/acceptanceItem" }
+    },
+    "evidence": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["levels", "records", "isolation_rules"],
+      "properties": {
+        "levels": {
+          "type": "array",
+          "minItems": 6,
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["id", "name", "proves", "cannot_prove"],
+            "properties": {
+              "id": { "type": "string", "enum": ["E1", "E2", "E3", "E4", "E5", "E6"] },
+              "name": { "type": "string", "minLength": 1 },
+              "proves": { "type": "string", "minLength": 1 },
+              "cannot_prove": { "type": "string", "minLength": 1 }
+            }
+          }
+        },
+        "records": {
+          "type": "array",
+          "minItems": 1,
+          "items": {
+            "type": "object",
+            "additionalProperties": true,
+            "required": ["id", "level", "freshness", "path"],
+            "properties": {
+              "id": { "type": "string", "minLength": 1 },
+              "level": { "type": "string", "enum": ["E1", "E2", "E3", "E4", "E5", "E6"] },
+              "freshness": { "type": "string", "enum": ["HISTORICAL", "FRESH"] },
+              "path": { "type": "string", "minLength": 1 },
+              "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+              "bytes": { "type": "integer", "minimum": 0 }
+            }
+          }
+        },
+        "isolation_rules": { "type": "array", "items": { "type": "string" }, "minItems": 1 }
+      }
+    },
+    "tolerances": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["policy", "inherited_stage_a", "proposed_pending_approval", "unverified"],
+      "properties": {
+        "policy": { "type": "string", "minLength": 1 },
+        "inherited_stage_a": { "type": "array", "items": { "type": "object", "additionalProperties": true, "required": ["item", "ref"] } },
+        "proposed_pending_approval": { "type": "array", "items": { "type": "object", "additionalProperties": true, "required": ["item", "basis"] } },
+        "unverified": { "type": "array", "items": { "type": "object", "additionalProperties": true, "required": ["item", "note"] } }
+      }
+    },
+    "summary": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["total_items", "mandatory_items", "diagnostic_items", "status_counts", "overall_status", "overall_logic"],
+      "properties": {
+        "total_items": { "type": "integer", "minimum": 1 },
+        "mandatory_items": { "type": "integer", "minimum": 0 },
+        "diagnostic_items": { "type": "integer", "minimum": 0 },
+        "status_counts": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["PASS", "FAIL", "NOT_TESTED", "PARTIAL", "NOT_APPLICABLE"],
+          "properties": {
+            "PASS": { "type": "integer", "minimum": 0 },
+            "FAIL": { "type": "integer", "minimum": 0 },
+            "NOT_TESTED": { "type": "integer", "minimum": 0 },
+            "PARTIAL": { "type": "integer", "minimum": 0 },
+            "NOT_APPLICABLE": { "type": "integer", "minimum": 0 }
+          }
+        },
+        "overall_status": { "$ref": "#/$defs/itemStatus" },
+        "overall_logic": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["order", "pass_requires", "pass_scope", "current_reason"],
+          "properties": {
+            "order": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+            "pass_requires": { "type": "string", "minLength": 1 },
+            "pass_scope": { "type": "string", "minLength": 1 },
+            "current_reason": { "type": "string", "minLength": 1 }
+          }
+        }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" }, "minItems": 1 },
+    "explicit_non_claims": { "type": "array", "items": { "type": "string" } }
+  },
+  "$defs": {
+    "itemStatus": {
+      "type": "string",
+      "enum": ["PASS", "FAIL", "NOT_TESTED", "PARTIAL", "NOT_APPLICABLE"]
+    },
+    "contractStatus": {
+      "type": "string",
+      "enum": ["DRAFT", "ACTIVE", "DEPRECATED"]
+    },
+    "lockedArtifact": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["path", "sha256", "locked"],
+      "properties": {
+        "path": { "type": "string", "minLength": 1 },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "bytes": { "type": "integer", "minimum": 0 },
+        "locked": { "type": "boolean" },
+        "note": { "type": "string" }
+      }
+    },
+    "acceptanceItem": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "title",
+        "category",
+        "mandatory",
+        "requirement_origin",
+        "target",
+        "tolerance",
+        "tolerance_source",
+        "v1_check_ids",
+        "required_evidence_levels",
+        "measurement_method",
+        "method_version",
+        "evidence_refs",
+        "status",
+        "status_rationale"
+      ],
+      "properties": {
+        "id": { "type": "string", "pattern": "^(GEO|HOLE|MOUNT|CONN|TOPO|EXPORT|BLENDER|GLTF|WEBGL)-[0-9]{3}$" },
+        "title": { "type": "string", "minLength": 1 },
+        "category": { "type": "string", "enum": ["geometry", "informational", "bore", "mount", "connection", "topology", "diagnostic", "export", "downstream", "render"] },
+        "mandatory": { "type": "boolean" },
+        "requirement_origin": { "type": "string", "enum": ["STAGE_A_ORIGINAL", "V2_ADDED"] },
+        "target": { "type": "object", "additionalProperties": true, "required": ["kind"] },
+        "tolerance": { "type": "object", "additionalProperties": true, "required": ["kind"] },
+        "tolerance_source": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["status", "ref", "note"],
+          "properties": {
+            "status": { "type": "string", "enum": ["STAGE_A_ORIGINAL", "PROPOSED", "UNVERIFIED"] },
+            "ref": { "type": "string" },
+            "note": { "type": "string" }
+          }
+        },
+        "v1_check_ids": { "type": "array", "items": { "type": "string" } },
+        "required_evidence_levels": {
+          "type": "array",
+          "minItems": 1,
+          "items": { "type": "string", "enum": ["E1", "E2", "E3", "E4", "E5", "E6"] }
+        },
+        "measurement_method": { "type": "string", "minLength": 1 },
+        "method_version": { "type": "string", "minLength": 1 },
+        "must_not_use_v1_wall_extent_method": { "type": "boolean" },
+        "evidence_refs": { "type": "array", "items": { "type": "string" } },
+        "status": { "$ref": "#/$defs/itemStatus" },
+        "status_rationale": { "type": "string" }
+      }
+    }
+  }
+}
