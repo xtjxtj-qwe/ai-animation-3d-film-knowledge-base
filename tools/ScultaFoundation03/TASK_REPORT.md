@@ -132,3 +132,11 @@
 ### 10.7 声明
 
 本次未执行 Sculta 建模、未运行 Blender/Three.js 几何验证、未重跑 CodeBuddy Agent、未运行豆包 Agent、未启动 Token 对照实验、未消耗新的 Agent Token、未申请额外系统权限；未修改 Foundation01/02/Stage26～32/main 或其他任务目录；未归档 TASK-SCULTA-02、未启动 Stage33。仅对 npm registry 与 GitHub API 做只读元数据查询以补全来源证明，未下载 tarball、未安装或升级软件包。
+
+### 10.8 提交记录
+
+| 项 | 值 |
+|---|---|
+| 内容提交 SHA | `28dadf537fcf98cb59454b33cdc0c59fdab5972e`（7 文件：能力矩阵 / 限制 / 测试计划 / 证据索引 / API 参考 / 本报告 / 检查脚本）|
+| 元数据提交 | 本文件回填 `10.8` 的提交（紧随内容提交，仅修改 `TASK_REPORT.md`）|
+| 最终远程 HEAD | 以完成报告中的实际 `origin/tools/sculta-foundation-03-fix-01` HEAD 为准（避免自引用哈希在文件内循环）|
