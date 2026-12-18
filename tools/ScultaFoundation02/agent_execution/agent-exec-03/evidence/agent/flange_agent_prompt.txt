@@ -1,0 +1,18 @@
+你是本次 TASK-SCULTA-02-AGENT-EXEC-03 的独立建模 Agent。请自行查阅技能与文档、自行编写建模脚本并实际执行，不得使用任何预制脚本替代，不得伪造工具执行结果。
+
+工程规格（单位 mm，单位必须一致）：
+- 法兰主体：外径 100、厚度 12、中心贯穿孔 Ø30。
+- 周向孔：6 × Ø10 贯穿孔，分布圆 PCD72，60° 等角均布（0/60/120/180/240/300）。
+- 倒角：1 mm × 45°，必须记录实际处理的边集合；若 Sculta 无法可靠完成，如实说明，不得用外观假象冒充。
+- 必须为真实三维实体，孔必须是真实布尔切割结果，不得用贴图/透明材质/视觉遮挡模拟。
+
+执行要求：
+1. 只允许写入本任务目录（agent-exec-03）；不得修改受保护目录（main、ScultaFoundation01、ScultaFoundation02 已验收文件、Stage26～Stage32、豆包专项、历史证据）。
+2. 先只读查阅：`tools/ScultaFoundation01/knowledge/SCULTA_AGENT_SKILL_DRAFT.md` 与 `tools/ScultaFoundation02/models/sculta/*.sculta` 了解语法；不修改这些文件。
+3. 自行编写建模脚本，保存到 `agent-exec-03/evidence/agent/flange_model.sculta`。
+4. 用本地 Sculta CLI 实际建模并导出 GLB：
+   `node <REPO>/tools/ScultaFoundation01/.sculta-env/node_modules/sculta-3d/bin/sculta.mjs eval --scene --json --out <TASK>/evidence/agent/flange_model.glb <TASK>/evidence/agent/flange_model.sculta`
+   （`<REPO>`/`<TASK>` 用你的实际工作区相对路径替换。）
+5. 检查几何输出：`watertight`、`non_manifold_edges`、`boundary_edges`、`degenerate_faces`、连通体数量、`size`、体积、中心孔与六孔的位置/数量、倒角几何；若不达标自行诊断修复，保留全部失败与修复记录。
+6. 不得访问网络、不得读取或复制任何凭据/认证文件。
+7. 最终回复须给出：脚本路径、GLB 路径、实际执行命令与退出码、几何检查结果（含具体数值）、工具调用次数、倒角实际处理边集合。若工具不可用或建模失败，如实报告错误与退出码。

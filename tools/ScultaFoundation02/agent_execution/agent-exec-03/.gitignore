@@ -1,0 +1,11 @@
+# Never commit credentials / local runtime state
+.local/
+node_modules/
+*.pem
+*.key
+auth.json
+*.cookie
+__pycache__/
+*.pyc
+# Dynamic verification output (timestamped, rewritten every run)
+evidence/validation_run.json

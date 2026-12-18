@@ -1,0 +1,34 @@
+{
+  "task": "TASK-SCULTA-02-AGENT-EXEC-03",
+  "record_type": "headless_agent_session_probe",
+  "status": "BLOCKED",
+  "attempt": 1,
+  "command": "node <EXEC02>/.local/runner/node_modules/@tencent-ai/codebuddy-code/bin/codebuddy -p \"只输出 READY，不要调用任何工具。\" --output-format json --max-turns 1 --permission-mode acceptEdits",
+  "cwd": "tools/ScultaFoundation02/agent_execution/agent-exec-03",
+  "env": {
+    "CODEBUDDY_CONFIG_DIR": "<EXEC02>/.local/profile (authorized, reused; path redacted)",
+    "note": "Reused already-authorized isolated profile. No login, no credential copy/export."
+  },
+  "stdout_file": "evidence/session/isolation_probe.stdout.json",
+  "stdout_bytes": 0,
+  "stderr_file": "evidence/session/isolation_probe.stderr.txt",
+  "stderr_content": "Authentication required. Please use /login command to sign in to your account",
+  "process_exit_code": 0,
+  "session_id": "UNAVAILABLE",
+  "model_id": "UNAVAILABLE",
+  "usage": "UNAVAILABLE",
+  "sandbox_intercepts": [
+    {
+      "type": "credential_path_read_denied",
+      "path": "C:/Users/<REDACTED>/AppData/Local/CodeBuddyExtension/Data/Public/auth/Tencent-Cloud.coding-copilot.info",
+      "user_decision": "denied twice",
+      "instruction": "Do NOT retry or attempt equivalent alternatives"
+    },
+    {
+      "type": "program_blacklist",
+      "programs": ["reg.exe", "wmic.exe"],
+      "note": "Security center program blacklist; cannot be approved or bypassed from current command."
+    }
+  ],
+  "conclusion": "Real headless Agent session cannot start from within the WorkBuddy tool sandbox. Per user decision, delivered as BLOCKED. No session/usage/GLB fabricated."
+}

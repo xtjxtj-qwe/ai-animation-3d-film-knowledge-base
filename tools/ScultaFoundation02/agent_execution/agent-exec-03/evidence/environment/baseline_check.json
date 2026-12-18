@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-18T00:20:15.986Z",
+  "note": "Read-only audit of branch baseline and protected paths. Redacted: no absolute user paths.",
+  "git": {
+    "head_sha": "46b66c1e58b73bec920f71b046e33089d86164b9",
+    "branch": "tools/sculta-foundation-02-agent-exec-03",
+    "main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+    "origin_main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+    "exec02_local_sha": "46b66c1e58b73bec920f71b046e33089d86164b9",
+    "exec02_remote_sha": "46b66c1e58b73bec920f71b046e33089d86164b9"
+  },
+  "baseline_decision": {
+    "base_sha": "46b66c1e58b73bec920f71b046e33089d86164b9",
+    "reason": "EXEC-02 remote HEAD == local HEAD == 46b66c1; contains FIX-01/FIX-02 accepted commits. Branch created from this SHA per task book section 2."
+  },
+  "toolchain": {
+    "codebuddy_cli": {
+      "version": "2.191.3",
+      "source": "tools/ScultaFoundation02/agent_execution/agent-exec-02/.local/runner (gitignored, reuse authorized install)",
+      "bin_sha256": "ea76849c89330ebeecd598d049e1792ae4f7498ffec1a822814c349cf290caff"
+    },
+    "sculta_cli": {
+      "version": "0.4.7",
+      "source": "tools/ScultaFoundation01/.sculta-env (gitignored)",
+      "bin_sha256": "3e81e9713c6b24975678a91a17109dc3752e17c792ae3933fd199452f8088db9"
+    },
+    "node": "v22.23.4",
+    "platform": "win32/x64"
+  },
+  "protected_paths": {
+    "tracked_modifications": [],
+    "clean": true
+  },
+  "output": "evidence/environment/baseline_check.json"
+}
