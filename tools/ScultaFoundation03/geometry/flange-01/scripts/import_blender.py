@@ -60,9 +60,11 @@ try:
             ys = [c[1] for c in all_coords]
             zs = [c[2] for c in all_coords]
             # glTF import into Blender is Z-up; thickness is along Z.
-            result['bbox_min'] = [min(xs), min(ys), min(zs)]
-            result['bbox_max'] = [max(xs), max(ys), max(zs)]
-            result['size_mm'] = [max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)]
+            # Blender units here are meters (glTF). Report both meters and mm.
+            result['bbox_min_m'] = [min(xs), min(ys), min(zs)]
+            result['bbox_max_m'] = [max(xs), max(ys), max(zs)]
+            result['size_m'] = [max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)]
+            result['size_mm'] = [v * 1000.0 for v in result['size_m']]
         if not meshes:
             result['status'] = 'FAIL'
             result['error'] = 'no mesh after import'

@@ -1,0 +1,19 @@
+来源：用户回传的本机阶段 B 终端输出（人工粘贴，非机器原始日志）。
+时间：2026-12-18 15:56 GMT+8。
+用途：证明 run_local.ps1 五个步骤的真实退出码与校验摘要；不可替代 evidence/raw/ 下的机器原始产物。
+
+=== STEP 0: preflight ===
+input_sha256=1e5966c5bcc777d4fa9d3563ab768dc0a4c645513ad65a2bbba851da615a2373
+sculta_version=sculta 0.4.7
+=== STEP 1: Sculta eval -> GLB ===
+sculta_exit=0
+=== STEP 2: independent geometry check ===
+geometry_check_exit=0
+=== STEP 3: Blender import check ===
+blender_exit=0
+=== STEP 4: Three.js GLTFLoader parse ===
+threejs_exit=0
+=== STEP 5: evidence validation + SHA256 manifest ===
+{"overall":"PASS","counts":{"required":11,"present":11,"missing":0,"problems":0},"missing":[],"problems":[],"glb":{"magic":"glTF","version":2,"declared":59180,"actual":59180,"ok":true},"exit":{"raw":"0","parsed":0,"ok":true},"input":{"authored":"1e5966c5bcc777d4fa9d3563ab768dc0a4c645513ad65a2bbba851da615a2373","meta":"1e5966c5bcc777d4fa9d3563ab768dc0a4c645513ad65a2bbba851da615a2373","ok":true}}
+validate_exit=0
+=== DONE. Keep evidence/ raw files in place for review. ===

@@ -1,0 +1,107 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-01",
+  "tool": "validate_evidence.mjs",
+  "generated_at": "2026-12-18T07:58:58.375Z",
+  "files": [
+    {
+      "rel": "flange_model.sculta",
+      "status": "PRESENT",
+      "bytes": 1402,
+      "sha256": "1e5966c5bcc777d4fa9d3563ab768dc0a4c645513ad65a2bbba851da615a2373"
+    },
+    {
+      "rel": "evidence/raw/sculta/stdout.txt",
+      "status": "PRESENT",
+      "bytes": 2066,
+      "sha256": "611e2f2d28c599e02f74dac34ae72bf670336cefbabb25d4a02e6ecac3dc74a5"
+    },
+    {
+      "rel": "evidence/raw/sculta/stderr.txt",
+      "status": "PRESENT",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "rel": "evidence/raw/sculta/exit_code.txt",
+      "status": "PRESENT",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9"
+    },
+    {
+      "rel": "evidence/raw/sculta/flange_model.glb",
+      "status": "PRESENT",
+      "bytes": 59180,
+      "sha256": "4b603c7921b499c20c65ac05d8ff55dfcb1f55e25d42d6fdbbac79f74d192963"
+    },
+    {
+      "rel": "evidence/raw/sculta/run_meta.json",
+      "status": "PRESENT",
+      "bytes": 787,
+      "sha256": "23d3a9ee83901fc07cc5b7adf80d56682f82be6f895ac3be1f563b6ddbdc73d5"
+    },
+    {
+      "rel": "evidence/geometry_check.json",
+      "status": "PRESENT",
+      "bytes": 4759,
+      "sha256": "4140677846c87984806cf05bd077e9c02817639c808cc781f24bc6b1844d08df"
+    },
+    {
+      "rel": "evidence/blender_import.json",
+      "status": "PRESENT",
+      "bytes": 674,
+      "sha256": "77bdf9479914c21713ff3419042b4655e288f00644f53a18c9407ecee7d6f47c"
+    },
+    {
+      "rel": "evidence/blender/run.log",
+      "status": "PRESENT",
+      "bytes": 514,
+      "sha256": "edd2b995a3bab1c1fa662931f13de26aa49b100b753b4b37d6a7a3aa61ffd75d"
+    },
+    {
+      "rel": "evidence/threejs_parse.json",
+      "status": "PRESENT",
+      "bytes": 666,
+      "sha256": "2461305fa41b991bbd458439b96a3b2fca7ca58abea7741d62dccdc6902f19fa"
+    },
+    {
+      "rel": "evidence/threejs/run.log",
+      "status": "PRESENT",
+      "bytes": 140,
+      "sha256": "7dd6a874c401e3337d10a8c5951241fbe3b172b206504ffaf226bcaa5b6dae31"
+    }
+  ],
+  "missing_evidence": [],
+  "glb_header": {
+    "magic": "glTF",
+    "version": 2,
+    "declared": 59180,
+    "actual": 59180,
+    "ok": true
+  },
+  "exit_code": {
+    "raw": "0",
+    "parsed": 0,
+    "ok": true
+  },
+  "input_hash": {
+    "authored": "1e5966c5bcc777d4fa9d3563ab768dc0a4c645513ad65a2bbba851da615a2373",
+    "meta": "1e5966c5bcc777d4fa9d3563ab768dc0a4c645513ad65a2bbba851da615a2373",
+    "ok": true
+  },
+  "stdout_observation_ok": true,
+  "downstream": {
+    "geometry": "PASS",
+    "blender": "PASS",
+    "threejs": "PASS",
+    "webgl_render": "NOT_TESTED"
+  },
+  "counts": {
+    "required": 11,
+    "present": 11,
+    "missing": 0,
+    "problems": 0
+  },
+  "overall": "PASS",
+  "problems": [],
+  "note": "PASS means evidence package is complete and self-consistent; it does NOT itself prove modeling quality - see geometry_check.json."
+}

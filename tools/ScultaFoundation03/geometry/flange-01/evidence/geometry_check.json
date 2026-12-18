@@ -1,0 +1,188 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-01",
+  "tool": "check_geometry.mjs",
+  "sources": {
+    "stdout": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation03\\geometry\\flange-01\\evidence\\raw\\sculta\\stdout.txt",
+    "glb": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation03\\geometry\\flange-01\\evidence\\raw\\sculta\\flange_model.glb"
+  },
+  "spec_targets": {
+    "outer_diameter": 100,
+    "thickness": 12,
+    "center_bore_diameter": 30,
+    "bolt_hole_diameter": 10,
+    "pcd": 72,
+    "hole_count": 6,
+    "angle_step": 60,
+    "genus_expected": 7
+  },
+  "tolerances": {
+    "outer_diameter": 0.5,
+    "thickness": 0.5,
+    "center_bore_diameter": 0.5,
+    "bolt_hole_diameter": 0.5,
+    "pcd": 1,
+    "angle_step": 2
+  },
+  "checks": [
+    {
+      "id": "S1",
+      "name": "Outer diameter (Sculta bbox)",
+      "status": "OBSERVED",
+      "observed": 100,
+      "expected": 100,
+      "error": 0,
+      "note": "size[0] from observation JSON"
+    },
+    {
+      "id": "S2",
+      "name": "Thickness (Sculta bbox)",
+      "status": "OBSERVED",
+      "observed": 12,
+      "expected": 12,
+      "error": 0,
+      "note": "size[2] from observation JSON (Z=thickness in mm)"
+    },
+    {
+      "id": "T1",
+      "name": "watertight",
+      "status": "OBSERVED",
+      "observed": true,
+      "expected": true,
+      "error": null,
+      "note": "engine observation"
+    },
+    {
+      "id": "T2",
+      "name": "non_manifold_edges",
+      "status": "OBSERVED",
+      "observed": 0,
+      "expected": 0,
+      "error": 0,
+      "note": "engine observation"
+    },
+    {
+      "id": "T3",
+      "name": "boundary_edges",
+      "status": "OBSERVED",
+      "observed": 0,
+      "expected": 0,
+      "error": 0,
+      "note": "engine observation"
+    },
+    {
+      "id": "T4",
+      "name": "degenerate_faces",
+      "status": "OBSERVED",
+      "observed": 0,
+      "expected": 0,
+      "error": 0,
+      "note": "engine observation"
+    },
+    {
+      "id": "T5",
+      "name": "components",
+      "status": "OBSERVED",
+      "observed": 1,
+      "expected": 1,
+      "error": 0,
+      "note": "engine observation"
+    },
+    {
+      "id": "T6",
+      "name": "genus",
+      "status": "OBSERVED",
+      "observed": 7,
+      "expected": 7,
+      "error": 0,
+      "note": "theory: 1 center + 6 bolt through-holes; actual value recorded, never overwritten"
+    },
+    {
+      "id": "T7",
+      "name": "Mid-thickness section loops",
+      "status": "OBSERVED",
+      "observed": 8,
+      "expected": 8,
+      "error": 0,
+      "note": "1 outer + 1 center bore + 6 bolt holes = 8 (indirect count check)"
+    },
+    {
+      "id": "T8",
+      "name": "Consistent winding",
+      "status": "OBSERVED",
+      "observed": true,
+      "expected": true,
+      "error": null,
+      "note": "engine observation"
+    },
+    {
+      "id": "T9",
+      "name": "Signed volume (mm^3)",
+      "status": "OBSERVED",
+      "observed": 80065.52903927265,
+      "expected": null,
+      "error": null,
+      "note": "informational; positive => outward normals"
+    },
+    {
+      "id": "G0",
+      "name": "GLB readable",
+      "status": "OBSERVED",
+      "observed": "59180 bytes",
+      "expected": "glTF v2",
+      "error": null,
+      "note": "magic=glTF version=2 declared=59180"
+    },
+    {
+      "id": "G2",
+      "name": "Center bore diameter (GLB reconstruction)",
+      "status": "OBSERVED",
+      "observed": 30,
+      "expected": 30,
+      "error": 0,
+      "note": "from 192 cylindrical wall vertices near origin"
+    },
+    {
+      "id": "G3",
+      "name": "Bolt hole diameter (GLB reconstruction)",
+      "status": "OBSERVED",
+      "observed": 10,
+      "expected": 10,
+      "error": 0,
+      "note": "mean of per-hole diameters from wall vertex radius"
+    },
+    {
+      "id": "G4",
+      "name": "PCD (GLB reconstruction)",
+      "status": "OBSERVED",
+      "observed": 72,
+      "expected": 72,
+      "error": 0,
+      "note": "2 x mean hole-center distance from origin"
+    },
+    {
+      "id": "G5",
+      "name": "Hole count (GLB reconstruction)",
+      "status": "OBSERVED",
+      "observed": 6,
+      "expected": 6,
+      "error": 0,
+      "note": "60-degree angular buckets of bolt wall vertices"
+    },
+    {
+      "id": "G6",
+      "name": "Angular step (GLB reconstruction)",
+      "status": "OBSERVED",
+      "observed": 60,
+      "expected": 60,
+      "error": 0,
+      "note": "steps=[60,60,60,60,60,60]"
+    }
+  ],
+  "counts": {
+    "OBSERVED": 17,
+    "FAIL": 0,
+    "NOT_TESTED": 0
+  },
+  "overall": "PASS",
+  "note": "Dimensions are independent observations from engine bbox and GLB vertex geometry; input .sculta parameters are NOT used as measurement."
+}
