@@ -1,0 +1,37 @@
+{
+  "overall": "OBSERVED",
+  "counts": {
+    "OBSERVED": 3,
+    "FAIL": 0,
+    "NOT_TESTED": 0
+  },
+  "fit": {
+    "cx_mm": 0,
+    "cy_mm": 48,
+    "fitted_radius_mm": 35,
+    "axial_z_min_mm": -25,
+    "axial_z_max_mm": 25,
+    "wall_point_count": 158,
+    "radius_rms_mm": 0,
+    "radius_min_mm": 35,
+    "radius_max_mm": 35,
+    "centre_vote": {
+      "cell": [
+        0,
+        48
+      ],
+      "count": 58048,
+      "second": 1152,
+      "step": 1
+    },
+    "radial_candidates": 826,
+    "radius_peak_mm": 35,
+    "perp_tolerance_mm": 0.6,
+    "method": "radial-normal centre vote -> outward normals through centre (perp<0.6) -> dense radius peak -> mean radius + axial Z span"
+  },
+  "checks": [
+    "G5:OBSERVED:70",
+    "G6:OBSERVED:48",
+    "G8:OBSERVED:50"
+  ]
+}

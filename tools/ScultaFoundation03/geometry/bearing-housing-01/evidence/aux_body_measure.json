@@ -1,78 +1,139 @@
 {
-  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01",
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-01",
   "tool": "aux_body_measure.mjs",
-  "role": "auxiliary: fills frozen-checker G5/G6/G8; does not replace evidence/geometry_check.json",
+  "revision": "FIX-01",
+  "role": "auxiliary: independently measures frozen-checker G5/G6/G8 from the final GLB only; does NOT replace evidence/geometry_check.json",
   "sources": {
     "glb": "evidence/raw/sculta/bearing_housing.glb",
-    "stdout": "evidence/raw/sculta/stdout.txt"
+    "fit_module": "scripts/aux_cylinder_fit.mjs",
+    "algorithm_tests": "scripts/test_aux_cylinder_fit.mjs"
   },
   "spec_targets": {
     "body_od": 70,
-    "body_width": 50,
-    "body_center_z": 48
+    "body_center_y": 48,
+    "body_width": 50
   },
   "tolerances": {
     "body_od": 0.5,
-    "body_width": 0.5,
-    "body_center_z": 0.5
+    "body_center_y": 0.5,
+    "body_width": 0.5
+  },
+  "fit_evidence": {
+    "cx_mm": 0,
+    "cy_mm": 48,
+    "fitted_radius_mm": 35,
+    "axial_z_min_mm": -25,
+    "axial_z_max_mm": 25,
+    "wall_point_count": 158,
+    "radius_rms_mm": 0,
+    "radius_min_mm": 35,
+    "radius_max_mm": 35,
+    "centre_vote": {
+      "cell": [
+        0,
+        48
+      ],
+      "count": 58048,
+      "second": 1152,
+      "step": 1
+    },
+    "radial_candidates": 826,
+    "radius_peak_mm": 35,
+    "perp_tolerance_mm": 0.6,
+    "method": "radial-normal centre vote -> outward normals through centre (perp<0.6) -> dense radius peak -> mean radius + axial Z span"
   },
   "checks": [
     {
-      "id": "G5a",
-      "name": "body outer diameter (formal GLB radial band)",
+      "id": "G5",
+      "name": "body outer diameter (formal GLB, target-independent fit)",
       "observed": 70,
       "expected": 70,
       "tolerance": 0.5,
       "error": 0,
       "status": "OBSERVED",
-      "method": "vertices r in (34.7,35.3) around (X=0,Y=48); |N.z|<0.25; n=182"
+      "method": "2 x mean radius of GLB exterior-wall points selected by normal-through-centre criterion",
+      "fitted_radius_mm": 35,
+      "wall_point_count": 158,
+      "radius_rms_mm": 0
     },
     {
-      "id": "G8a",
-      "name": "body axis width (formal GLB radial band)",
-      "observed": 50,
-      "expected": 50,
-      "tolerance": 0.5,
-      "error": 0,
-      "status": "OBSERVED",
-      "method": "glTF Z span of the same radial-band vertices"
-    },
-    {
-      "id": "G5b",
-      "name": "body outer diameter (Sculta observation parts.body)",
-      "observed": 70,
-      "expected": 70,
-      "tolerance": 0.5,
-      "error": 0,
-      "status": "OBSERVED",
-      "method": "bbox_max[0]-bbox_min[0] from stdout observation (engine observation, not authored parameters)"
-    },
-    {
-      "id": "G8b",
-      "name": "body width (Sculta observation parts.body)",
-      "observed": 50,
-      "expected": 50,
-      "tolerance": 0.5,
-      "error": 0,
-      "status": "OBSERVED",
-      "method": "bbox_max[1]-bbox_min[1]"
-    },
-    {
-      "id": "G6b",
-      "name": "body centre height (Sculta observation parts.body)",
+      "id": "G6",
+      "name": "body centre height (formal GLB, target-independent fit)",
       "observed": 48,
       "expected": 48,
       "tolerance": 0.5,
       "error": 0,
       "status": "OBSERVED",
-      "method": "(bbox_max[2]+bbox_min[2])/2"
+      "method": "Y of dominant radial-normal intersection (cylinder axis) in formal GLB",
+      "axis_x_mm": 0,
+      "centre_vote_count": 58048,
+      "centre_second_vote": 1152
+    },
+    {
+      "id": "G8",
+      "name": "body axial width (formal GLB, target-independent fit)",
+      "observed": 50,
+      "expected": 50,
+      "tolerance": 0.5,
+      "error": 0,
+      "status": "OBSERVED",
+      "method": "glTF Z span of the same exterior-wall points",
+      "z_min_mm": -25,
+      "z_max_mm": 25,
+      "wall_point_count": 158
     }
   ],
   "counts": {
-    "OBSERVED": 5,
+    "OBSERVED": 3,
     "FAIL": 0,
     "NOT_TESTED": 0
   },
   "overall": "OBSERVED",
-  "note": "Independent of .sculta parameters. G5/G8 have two independent sources (GLB vertices + Sculta part observation); G6 uses Sculta part observation because the body lower wall is fused into the support and has no exposed downward normal in the final GLB."
+  "frozen_status_unchanged": {
+    "geometry_check_json": "NOT_TESTED (evidence/geometry_check.json untouched)",
+    "validate_evidence": "FAIL (evidence/evidence_manifest.json untouched)",
+    "note": "Aux results are NOT injected into the frozen manifest; no threshold lowered."
+  },
+  "legacy_pre_fix01": {
+    "reason": "Pre-FIX-01 results retained for audit. G5a/G8a used expected centre (0,48) and radius 35 as selection criteria (circular). G6b used stdout intermediate part parts.body bbox, not the final GLB.",
+    "file": "evidence/aux_body_measure.json @ pre-FIX-01 (Stage B baseline 1e30d007)",
+    "checks": [
+      {
+        "id": "G5a",
+        "observed": 70,
+        "expected": 70,
+        "status": "OBSERVED",
+        "method": "vertices r in (34.7,35.3) around (X=0,Y=48); |N.z|<0.25; n=182 — SELECTION USED TARGET (deprecated)"
+      },
+      {
+        "id": "G8a",
+        "observed": 50,
+        "expected": 50,
+        "status": "OBSERVED",
+        "method": "glTF Z span of same radial-band vertices — SELECTION USED TARGET (deprecated)"
+      },
+      {
+        "id": "G5b",
+        "observed": 70,
+        "expected": 70,
+        "status": "OBSERVED",
+        "method": "parts.body bbox X span from stdout observation (intermediate part, reference only)"
+      },
+      {
+        "id": "G8b",
+        "observed": 50,
+        "expected": 50,
+        "status": "OBSERVED",
+        "method": "parts.body bbox Y span (intermediate part, reference only)"
+      },
+      {
+        "id": "G6b",
+        "observed": 48,
+        "expected": 48,
+        "status": "OBSERVED",
+        "method": "parts.body bbox Z midpoint (intermediate part, NOT final GLB — deprecated as G6)"
+      }
+    ]
+  },
+  "note": "G5/G6/G8 derived only from final GLB, independent of .sculta parameters and of expected centre/radius. Algorithm validated by 11 synthetic tests (shift centre / change radius / change width / add non-cylinder noise / degenerate -> NOT_TESTED)."
 }

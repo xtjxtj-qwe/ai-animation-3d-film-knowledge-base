@@ -26,7 +26,8 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | 文件 | 生成器 | bytes | SHA256 | 结果 |
 |---|---|---:|---|---|
 | `evidence/geometry_check.json` | `scripts/check_geometry.mjs`（冻结）| 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11` | overall=NOT_TESTED，24 OBS / 0 FAIL / 3 NOT_TESTED |
-| `evidence/aux_body_measure.json` | `scripts/aux_body_measure.mjs`（Stage B 新增辅助）| 2261 | `c6c6f81e5bd349f449a2e8880260b27d1160ad1acfb848047a329e6d5811625f` | overall=OBSERVED，5/5（补 G5/G6/G8）|
+| `evidence/aux_body_measure.json` | `scripts/aux_body_measure.mjs`（FIX-01 修正辅助）| 4482 | `1f45c8ce0d1b63971d33a7ee2da67027f46b3a09b7febaf0a1b25558c9cf4d1c` | overall=OBSERVED，3/3 OBSERVED（G5/G6/G8 均从最终 GLB 目标无关拟合；含 legacy_pre_fix01 历史段）|
+| `evidence/aux_body_measure_run.txt` | 修正后 aux 测量控制台输出（raw_machine）| 777 | `407ab851f9f59e5dafd59ae91f919620985b400b4aa0ebf5eb62e4e0eb568a20` | overall=OBSERVED，G5=70/G6=48/G8=50，fit RMS=0 |
 | `evidence/blender_import.json` | `scripts/import_blender.py`（冻结）| 915 | `c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd` | status=PASS，4.5.10 LTS，1 mesh |
 | `evidence/threejs_parse.json` | `scripts/parse_threejs.mjs`（冻结）| 736 | `84fb21f451b69930cb4b86ffd2e230f87b09f8fcf890acf806182abbbfc547b4` | status=PASS，0.160.0，webgl=NOT_TESTED |
 | `evidence/evidence_manifest.json` | `scripts/validate_evidence.mjs`（冻结）| 4298 | `72661e39fdbff599fb4b8c7603857e39d57f265e7bfaeb224f7156a8b78c5c83` | overall=FAIL（唯一原因：geometry!=PASS）|
@@ -55,14 +56,31 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 
 ## F. 报告与辅助脚本
 
-| 文件 | 说明 |
-|---|---|
-| `reports/STAGE_B_REPORT.md` | Stage B 完整报告，最终状态 `PARTIAL` |
-| `reports/STAGE_B_EVIDENCE_INDEX.md` | 本文件 |
-| `scripts/aux_body_measure.mjs` | G5/G6/G8 辅助测量；不改冻结脚本与阈值 |
+| 文件 | bytes | SHA256 | 说明 |
+|---|---:|---|---|
+| `reports/STAGE_B_REPORT.md` | — | — | Stage B 完整报告，最终状态 `PARTIAL`（含 FIX-01 §5.2/§5.3）|
+| `reports/STAGE_B_EVIDENCE_INDEX.md` | — | — | 本文件 |
+| `scripts/aux_body_measure.mjs` | 7295 | `d20c4f17f77bc390d3db6b79c0025942390c185c2c0f161fed5be135c9656579` | G5/G6/G8 辅助测量（FIX-01：仅最终 GLB，目标无关拟合）|
+| `scripts/aux_cylinder_fit.mjs` | 6518 | `e7e5e73b4cef2e8397a4a5c1252ba52671dbbf66ddab9f20e5c4a9c9140ca2b2` | FIX-01 新增：纯圆柱壁拟合函数，不含目标尺寸 |
+| `scripts/test_aux_cylinder_fit.mjs` | 3562 | `5d142b4b1de947f0b2846c3c9bafa077f1b1cf30fd08d70a9aee4b64da14e207` | FIX-01 新增：11 项算法可靠性测试（11/11 PASS）|
 
 ## G. 状态边界
 
 - 最终结论：`PARTIAL`（模型真实生成；冻结 validate_evidence=FAIL；WebGL NOT_TESTED）。
 - 未修改 Stage A 任何冻结脚本、模型规格、阈值或归档文档。
 - 未启动 Stage C、未归档、未修改 main、未做管道弯头/机械壳体。
+
+## H. FIX-01 修正说明（G5/G6/G8 测量独立性）
+
+| 项 | 值 |
+|---|---|
+| 分支 | `tools/sculta-foundation-03-bearing-housing-01-stage-b-01-fix-01` |
+| 基线 | `1e30d0074f56906876b1e26fe5db31283831920c`（Stage B HEAD，未重写历史）|
+| 修复缺陷 1 | 旧 G5a/G8a 用预期中心 (0,48) 与半径 35 筛选顶点（循环论证）→ 新拟合中心由径向法线交点投票得出 (0,48)，58048 vs 1152 票 |
+| 修复缺陷 2 | 旧 G6b 用中间部件 `parts.body` bbox → 新 G6 从最终 GLB 圆柱轴拟合得 48 |
+| 新测量来源 | 仅 `evidence/raw/sculta/bearing_housing.glb`（正式 GLB），未改模型/未重导出 |
+| 实测 | G5=70.000 / G6=48.000 / G8=50.000；158 外壁点，半径 RMS=0 |
+| 算法测试 | `scripts/test_aux_cylinder_fit.mjs` 11/11 PASS（中心偏移/半径变化/宽度变化/非圆柱干扰/退化→NOT_TESTED）|
+| 冻结状态保持 | `geometry_check.json`=NOT_TESTED、`validate_evidence`=FAIL 均**未改动**；未把辅助结果注入冻结 manifest，未降阈值 |
+| 历史保留 | 旧 5 项结果写入 `aux_body_measure.json:legacy_pre_fix01`，未静默删除 |
+| 未执行 | 未重新建模/导出 GLB，未跑 Sculta/Blender/Three.js/WebGL，未改任何冻结脚本与规格 |

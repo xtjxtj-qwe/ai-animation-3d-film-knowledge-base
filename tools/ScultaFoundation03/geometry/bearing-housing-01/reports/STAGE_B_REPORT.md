@@ -93,19 +93,40 @@
 | section z=48 loops | 2 | 理论 2 | OBSERVED | stdout text：loops=2 area=2000.0000 |
 | SELF_INTERSECTION findings | 0 | 0 | OBSERVED（仅 Sculta 原生 lint，非独立面级检测）| stdout lint.findings=[] / clean=true |
 
-### 5.2 G5/G6/G8 辅助测量（`scripts/aux_body_measure.mjs`，新增，不改冻结工具）
+### 5.2 G5/G6/G8 辅助测量（FIX-01 修正后；`scripts/aux_body_measure.mjs`，不改冻结工具）
 
-冻结检查器要求 `|X|<8` 且法线朝下的主体外壁底部点；本模型主体下半部与支撑台融合，无裸露向下外壁法线，故 G5/G6/G8 被标 NOT_TESTED。辅助工具用两条**独立于 `.sculta` 参数**的路径测量，结果写入 `evidence/aux_body_measure.json`（5/5 OBSERVED，0 FAIL）：
+> **FIX-01 修正**：本任务原辅助测量存在两个口径缺陷，现已修复。原结果完整保留在 `evidence/aux_body_measure.json` 的 `legacy_pre_fix01` 段与下文 §5.3，不静默删除。
 
-| ID | 指标 | 实测 | 预期 | 状态 | 方法 |
-|---|---|---:|---:|---|---|
-| G5a | 主体外径（正式 GLB）| 70 | 70 | OBSERVED | housing 网格半径 (34.7,35.3) 环带顶点 X 跨度，\|N.z\|<0.25，n=182 |
-| G8a | 主体轴向宽度（正式 GLB）| 50 | 50 | OBSERVED | 同环带顶点 glTF Z 跨度 |
-| G5b | 主体外径（Sculta observation）| 70 | 70 | OBSERVED | parts.body bbox X 跨度（引擎观测，非输入参数）|
-| G8b | 主体宽度（Sculta observation）| 50 | 50 | OBSERVED | parts.body bbox Y 跨度 |
-| G6b | 主体中心高（Sculta observation）| 48 | 48 | OBSERVED | parts.body bbox Z 中点 |
+冻结检查器要求 `|X|<8` 且法线朝下的主体外壁底部点；本模型主体下半部与支撑台融合，无裸露向下外壁法线，故 G5/G6/G8 被标 NOT_TESTED。FIX-01 后，三项**只从最终 GLB**（`evidence/raw/sculta/bearing_housing.glb`）经目标无关圆柱拟合测得，写入 `evidence/aux_body_measure.json`（3/3 OBSERVED，0 FAIL, 0 NOT_TESTED）：
+
+| ID | 指标 | 实测 | 预期 | 偏差 | 状态 | 方法 |
+|---|---|---:|---:|---:|---|---|
+| G5 | 主体外径（最终 GLB 拟合）| 70.000 | 70 | 0 | OBSERVED | 2 × 外壁点平均半径（拟合半径 35.000 mm）|
+| G6 | 主体中心高 Y（最终 GLB 拟合）| 48.000 | 48 | 0 | OBSERVED | 径向法线交点主簇的 Y（圆柱轴）|
+| G8 | 主体轴向宽度（最终 GLB 拟合）| 50.000 | 50 | 0 | OBSERVED | 同一批外壁点的 glTF Z 跨度 [-25, 25] |
+
+**拟合算法（`scripts/aux_cylinder_fit.mjs`，纯函数，不含任何目标尺寸）**：
+1. 取 |N.z|<0.10 的径向法线点（圆柱轴 = glTF Z）。
+2. 两两求径向法线交点并按 1 mm 网格投票 → 圆柱轴心 (cx,cy)；主票 (0,48) 得 58048 票，次票 1152（主导性 50×），**中心不来自目标参数**。
+3. 外壁点判据：外向（dot>0.6）且法线到投票中心的垂距 <0.6 mm；得 158 个纯外壁点，半径直方图唯一峰 35.0 mm（r≈65 的加强筋/支撑点因法线不通过中心被全部排除）。
+4. 半径 = 外壁点到轴心平均距离；宽度 = 这些点的 Z 跨度；RMS = 0（半径极差 0）。
+5. 融合实体不可靠识别时函数返回 null，测量器标 `NOT_TESTED`，不强行 OBSERVED。
+
+**算法可靠性测试（`scripts/test_aux_cylinder_fit.mjs`，11/11 PASS）**：正常圆柱→正确；中心偏移 48→53→检出 53；半径 35→40→检出 40；宽度 50→62→检出 62；加入台座/加强筋型非圆柱干扰点→仍得真实值；退化输入→返回 null。合成几何，未改动正式 GLB。证明拟合源自几何而非预设答案。
 
 辅助结果不作为冻结 `geometry_check.json` 的替代；两者并列提交，供独立审核裁定。
+
+### 5.3 旧辅助测量结果（FIX-01 前，仅历史留档，不作为指标结论）
+
+| ID | 指标 | 实测 | 方法 | 弃用原因 |
+|---|---|---:|---|---|
+| G5a | 主体外径（旧 GLB）| 70 | 半径 (34.7,35.3) 环带顶点 X 跨度，n=182 | **筛选用了预期中心 (0,48) 与预期半径 35**，循环论证 |
+| G8a | 主体轴向宽度（旧 GLB）| 50 | 同环带顶点 Z 跨度 | 同上，依赖目标筛选 |
+| G5b | 主体外径（observation）| 70 | parts.body bbox X 跨度 | 中间部件，非最终 GLB |
+| G8b | 主体宽度（observation）| 50 | parts.body bbox Y 跨度 | 中间部件，非最终 GLB |
+| G6b | 主体中心高（observation）| 48 | parts.body bbox Z 中点 | **中间部件 bbox**，非最终 GLB 融合实体 |
+
+旧值在数值上恰与冻结目标一致，但来源不独立，已由 §5.2 的最终 GLB 实测取代。
 
 ## 6. 下游兼容性验证
 
@@ -167,8 +188,12 @@
 | evidence/raw/sculta/exit_code.txt | 1 | `5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9` |
 | evidence/raw/sculta/run_meta.json | 690 | `fd2b5a26a0375b003168d19c4070058f25c8fa3ffbc99ca3cecb42d5fd02d6b7` |
 | evidence/raw/sculta/bearing_housing.glb | 51396 | `e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89` |
-| evidence/geometry_check.json | 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11` |
-| evidence/aux_body_measure.json | 2261 | `c6c6f81e5bd349f449a2e8880260b27d1160ad1acfb848047a329e6d5811625f` |
+| evidence/geometry_check.json | 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11`（冻结，FIX-01 未改）|
+| evidence/aux_body_measure.json | 4482 | `1f45c8ce0d1b63971d33a7ee2da67027f46b3a09b7febaf0a1b25558c9cf4d1c`（FIX-01 修正后）|
+| scripts/aux_cylinder_fit.mjs | 6518 | `e7e5e73b4cef2e8397a4a5c1252ba52671dbbf66ddab9f20e5c4a9c9140ca2b2`（FIX-01 新增拟合函数）|
+| scripts/test_aux_cylinder_fit.mjs | 3562 | `5d142b4b1de947f0b2846c3c9bafa077f1b1cf30fd08d70a9aee4b64da14e207`（FIX-01 新增 11 项算法测试）|
+| scripts/aux_body_measure.mjs | 7295 | `d20c4f17f77bc390d3db6b79c0025942390c185c2c0f161fed5be135c9656579`（FIX-01 修正）|
+| evidence/aux_body_measure_run.txt | 777 | `407ab851f9f59e5dafd59ae91f919620985b400b4aa0ebf5eb62e4e0eb568a20`（FIX-01 测量运行输出）|
 | evidence/blender/run.log | 256 | `fdc956549c5aaf44cf37b20591b82db0c721507faa1bd1f01042f302b6438027` |
 | evidence/blender_import.json | 915 | `c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd` |
 | evidence/threejs/run.log | 68 | `ccbe87f1bbc8fe93b1af039e44fd5969ffcd621cd2c6bcff79218898432725d1` |
