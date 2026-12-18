@@ -1,0 +1,15 @@
+# 动态验证输出（每次运行重写，含时间戳；被证据索引排除）
+evidence/validation_run.json
+
+# 用户本机手动执行后才产生的产物（阶段 D 核验后再决定是否纳入证据）
+output/
+run/
+
+# 本地隔离配置 / 依赖 / 凭据（绝不提交）
+.local/
+node_modules/
+**/auth*.json
+**/*.token
+**/*.cookie
+**/*.pem
+**/*.key
