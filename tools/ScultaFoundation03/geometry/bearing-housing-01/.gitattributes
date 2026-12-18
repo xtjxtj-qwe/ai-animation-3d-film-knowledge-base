@@ -1,0 +1,6 @@
+# Stage B raw evidence and generated JSON must be byte-identical to the local files.
+# core.autocrlf=true would otherwise normalize Blender-written CRLF to LF and
+# invalidate the SHA256 values recorded in reports/STAGE_B_EVIDENCE_INDEX.md.
+evidence/** -text
+reports/** -text
+scripts/aux_body_measure.mjs -text
