@@ -1,6 +1,10 @@
 # 动态验证输出（每次运行重写，含时间戳；被证据索引排除）
 evidence/validation_run.json
 
+# FIX-01：未提交的本地原始阻塞日志（无凭据，但作为未跟踪原件保留；
+# 可提交等价证据为同目录 permission_blocker.txt，已纳入索引）
+evidence/agent/permission_blocker.log
+
 # 本地隔离配置 / 依赖 / 凭据（绝不提交）
 .local/
 node_modules/

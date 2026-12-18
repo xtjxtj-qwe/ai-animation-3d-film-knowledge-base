@@ -46,4 +46,6 @@
 
 ## 注意
 
-`run_meta.json` 中 `usage_capture_exit_code=NOT_RUN` 属实：EXEC-02 的 `capture_usage.mjs` 无法直接解析 UTF-16LE+乱码的 result 行，故本次用 `extract_agent_evidence.mjs` 提取（同一 A 类口径，数值来自平台 result）。这是对采集脚本的补充，不是重复开发统计逻辑——归一化字段命名与口径完全对齐 capture_usage.mjs。
+`run_meta.json` 中 `usage_capture_exit_code=NOT_RUN` / `usage_capture_status=NOT_RUN` 属实：EXEC-02 的 `capture_usage.mjs` 无法直接解析 UTF-16LE+乱码的 result 行，故本次用 `extract_agent_evidence.mjs` 提取（同一 A 类口径，数值来自平台 result）。这是对采集脚本的补充，不是重复开发统计逻辑——归一化字段命名与口径完全对齐 capture_usage.mjs。
+
+FIX-01 补充：`run_meta.json` 新增 `extraction_script=scripts/extract_agent_evidence.mjs`、`extraction_exit_code=UNAVAILABLE`（环节B 原始运行未记录该退出码，当时启动脚本存在重定向变量 bug，见 GAP-053，不补造）、`session_id`、`actual_model_id`。工具调用统计为下限（≥25，32 行乱码未解析，见 GAP-051 残余风险），不把下限当精确值。

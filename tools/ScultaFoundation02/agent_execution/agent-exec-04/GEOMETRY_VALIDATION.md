@@ -2,7 +2,7 @@
 
 ## 当前状态：NOT_TESTED（阶段C 确认，无 GLB）
 
-真实 Agent 会话（01a286a2）独立写出 `flange_model.sculta`（规格描述正确），但 Sculta CLI 被 Agent 工具权限层拒绝，未导出 GLB（`find` 确认任务目录无任何 .glb）。因此无任何几何实测数值——未用参考脚本、旧模型或估算替代。阻塞详情见 `evidence/agent/permission_blocker.log` 与 `GAP_REGISTER.md`（SCULTA-GAP-050）。待允许 Agent 调用 Sculta 后补验。
+真实 Agent 会话（01a286a2）独立写出 `flange_model.sculta`（规格描述正确），但 Sculta CLI 被 Agent 工具权限层拒绝，未导出 GLB（`find` 确认任务目录无任何 .glb）。因此无任何几何实测数值——未用参考脚本、旧模型或估算替代。阻塞详情见 `evidence/agent/permission_blocker.txt`（可提交证据，逐字复制自未跟踪原件 permission_blocker.log）与 `GAP_REGISTER.md`（SCULTA-GAP-050）。待允许 Agent 调用 Sculta 后补验。
 
 ## 目标规格（mm）
 
@@ -40,4 +40,4 @@ watertight, non_manifold_edges, boundary_edges, degenerate_faces,
 connected_components, volume_mm3, chamfer_edges
 ```
 
-验证脚本按上表容差逐项判定 PASS/FAIL；任一项不符规格即 FAIL，不得放宽阈值过检。倒角若 Sculta 无法可靠完成，如实记录，不得用外观假象冒充。
+验证脚本（FIX-03 item 10）按上表逐项判定 PASS/FAIL，并强制检查全部 15 个必需字段（含 `self_intersections` 与 `chamfer_edges`）；任一必需字段缺失或不符规格即 FAIL，不得放宽阈值过检。倒角若 Sculta 无法可靠完成，`chamfer_edges` 须如实记录实际处理的边集合证据（或明确标记无法完成），不得用外观假象冒充。GLB 结构本身由 item 9 按文件头/版本/声明长度/JSON+BIN Chunk 边界校验，不是只看魔数。

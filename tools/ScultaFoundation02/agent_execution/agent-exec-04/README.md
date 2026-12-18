@@ -1,8 +1,12 @@
 # TASK-SCULTA-02-AGENT-EXEC-04 — 本机终端真实 Agent 法兰建模端到端干跑
 
-## 当前状态：阶段C 完成（FAILED — 会话真实，建模未产出 GLB）
+## 当前状态：阶段C 已完成 + FIX-01 修正（端到端 FAILED，证据层 CONSISTENT）
 
-真实 Agent 会话已完成（`01a286a2`，hy4-flash，198.6s，exit 0），独立写出建模脚本并取得 A 类真实 usage；但 Sculta CLI 被 Agent 工具权限层拒绝，未生成 GLB，几何/Blender/Three.js 全部 `NOT_TESTED`。不伪造、不用参考脚本或旧模型替代。详见 `TASK_REPORT.md`、`GAP_REGISTER.md`。
+真实 Agent 会话已完成（`01a286a2`，hy4-flash 请求 / hy4-flash 实际，198.6s，exit 0），独立写出建模脚本并取得 A 类真实 usage；但 Sculta CLI 被 Agent 工具权限层拒绝，未生成 GLB，几何/Blender/Three.js 全部 `NOT_TESTED`。不伪造、不用参考脚本或旧模型替代。
+
+**两种状态严格区分**：`evidence_validation_status=CONSISTENT`（证据包内部自洽，FIX-01 修正后）；`end_to_end_status=FAILED`（无 GLB，建模未验证）。自动验证全绿**不代表**端到端 PASS。详见 `TASK_REPORT.md`、`VALIDATION_REPORT.md`、`GAP_REGISTER.md`。
+
+FIX-01 修正：权限阻塞证据改为可提交的 `evidence/agent/permission_blocker.txt`（逐字复制自未跟踪原件 `permission_blocker.log`，附脱敏审计）；索引生成器改以 Git 跟踪集合为权威；验证脚本增加四集合双向比对与更严的结构检查器；启动脚本修复未定义变量 bug。本次未重跑 Agent、未重复消耗 Token。
 
 ## 三阶段流程
 
@@ -39,10 +43,10 @@ powershell -ExecutionPolicy Bypass -File .\scripts\run_agent.ps1
 - `AGENT_TASK_PROMPT.md` — 交给 CodeBuddy Agent 的建模提示词
 - `EXECUTION_GUIDE.md` — 环节B 执行与证据回传步骤
 - `scripts/run_agent.ps1` — 真实 Agent 启动与原始证据采集
-- `scripts/validate_agent_exec_04.mjs` — 14 项自动验证（区分 PASS/FAIL/NOT_TESTED/BLOCKED）
+- `scripts/validate_agent_exec_04.mjs` — 16 项自动验证（区分 PASS/FAIL/NOT_TESTED；证据层与端到端状态分离）
 - `scripts/gen_evidence_index.mjs` — 证据索引（真实字节数 + SHA256）
 - `TOKEN_USAGE.md` / `GEOMETRY_VALIDATION.md` / `BLENDER_VALIDATION.md` / `THREEJS_VALIDATION.md` — 各环节验证口径（阶段C 填真实值）
-- `GAP_REGISTER.md` — GAP 登记（沿用编号，下一号 `SCULTA-GAP-047`）
+- `GAP_REGISTER.md` — GAP 登记（沿用编号；本目录已用至 `SCULTA-GAP-053`，下一号 `SCULTA-GAP-054`）
 - `EVIDENCE_INDEX.md` — 证据清单与哈希
 - `VALIDATION_REPORT.md` — 验证结果
 

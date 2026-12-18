@@ -2,7 +2,7 @@
 
 ## 当前状态：NOT_TESTED（阶段C 确认，无 GLB 可解析）
 
-真实 Agent 未生成 GLB（Sculta CLI 被工具权限拒绝，见 `permission_blocker.log` 与 SCULTA-GAP-050），因此未运行 Three.js GLTFLoader 解析。不虚报解析成功，更不宣称 WebGL 渲染通过。待 GLB 产出后按下方方式执行。
+真实 Agent 未生成 GLB（Sculta CLI 被工具权限拒绝，见 `permission_blocker.txt` 与 SCULTA-GAP-050），因此未运行 Three.js GLTFLoader 解析。不虚报解析成功，更不宣称 WebGL 渲染通过。待 GLB 产出后按下方方式执行。
 
 ## 阶段C 执行方式（Three.js 0.160.0）
 
@@ -28,7 +28,7 @@ glb_path: "evidence/agent/flange_model.glb"
 three_version: "0.160.0"
 ```
 
-验证脚本 item 10 要求 `parse_success === true`、`mesh_count` 为数字、`bbox` 存在才判 PASS。
+验证脚本（FIX-03 item 12）要求 `three_version === '0.160.0'`、`glb_path` 指向本次 GLB、`parse_success === true`、`mesh_count` 为数字、`bbox` 存在、`warnings` 为数组，才判 PASS。不得仅凭手工填写的布尔值判定通过。
 
 ## 明确边界
 

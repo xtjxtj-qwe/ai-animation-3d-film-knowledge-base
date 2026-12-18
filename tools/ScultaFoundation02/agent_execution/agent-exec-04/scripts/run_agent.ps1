@@ -94,9 +94,13 @@ if (Test-Path $STDOUT) { Copy-Item -LiteralPath $STDOUT -Destination $JSONL -For
 # attempt_01 evidence extraction). Delegate decoding + usage extraction to the
 # dedicated script, which reads UTF-16LE and extracts numeric fields by regex.
 $EXTRACT = Join-Path $SCRIPT_DIR 'extract_agent_evidence.mjs'
+$EXTRACT_STDOUT = Join-Path $EVIDENCE 'extract_stdout.txt'
+$EXTRACT_STDERR = Join-Path $EVIDENCE 'extract_stderr.txt'
+# FIX-04: original code used an undefined variable (typo of $EVIDENCE); the
+# redirect targets never existed and extraction exit code was mislabeled as usage capture.
 $EXTRACT_EXIT = 'NOT_RUN'
 if (Test-Path $EXTRACT) {
-  & node $EXTRACT 1> (Join-Path $AGENT 'extract_stdout.txt') 2> (Join-Path $AGENT 'extract_stderr.txt')
+  & node $EXTRACT 1> $EXTRACT_STDOUT 2> $EXTRACT_STDERR
   $EXTRACT_EXIT = $LASTEXITCODE
 }
 
@@ -124,9 +128,17 @@ if (Test-Path $SUMMARY) {
   stderr_exists = (Test-Path $STDERR)
   cli_path_relative = 'tools/ScultaFoundation02/agent_execution/agent-exec-02/.local/runner/node_modules/@tencent-ai/codebuddy-code/bin/codebuddy'
   config_dir_relative = 'tools/ScultaFoundation02/agent_execution/agent-exec-02/.local/profile'
-  usage_capture_script_relative = 'tools/ScultaFoundation02/agent_execution/agent-exec-02/scripts/capture_usage.mjs'
-  usage_capture_exit_code = $EXTRACT_EXIT
   extraction_script = 'scripts/extract_agent_evidence.mjs'
+  extraction_exit_code = $EXTRACT_EXIT
+  extract_stdout_relative = 'evidence/agent/extract_stdout.txt'
+  extract_stderr_relative = 'evidence/agent/extract_stderr.txt'
+  session_id = $SID_OUT
+  actual_model_id = $MODEL_OUT
+  # EXEC-02 capture_usage.mjs was NOT run: it cannot parse the UTF-16LE/GBK result line.
+  # Usage was normalized by extract_agent_evidence.mjs (same A-class platform fields).
+  usage_capture_script_relative = 'tools/ScultaFoundation02/agent_execution/agent-exec-02/scripts/capture_usage.mjs'
+  usage_capture_status = 'NOT_RUN'
+  usage_capture_exit_code = 'NOT_RUN'
   command = "node <cli> -p <prompt> --model $Model --output-format stream-json --max-turns $MaxTurns --permission-mode $PermissionMode"
 } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $META -Encoding UTF8
 

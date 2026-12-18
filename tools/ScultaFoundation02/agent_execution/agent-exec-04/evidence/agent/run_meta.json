@@ -1,5 +1,5 @@
 ﻿{
-    "command":  "node \u003ccli\u003e -p \u003cprompt\u003e --model hy4-flash --output-format stream-json --max-turns 40 --permission-mode acceptEdits",
+    "command":  "node <cli> -p <prompt> --model hy4-flash --output-format stream-json --max-turns 40 --permission-mode acceptEdits",
     "config_dir_relative":  "tools/ScultaFoundation02/agent_execution/agent-exec-02/.local/profile",
     "task":  "TASK-SCULTA-02-AGENT-EXEC-04",
     "cli_path_relative":  "tools/ScultaFoundation02/agent_execution/agent-exec-02/.local/runner/node_modules/@tencent-ai/codebuddy-code/bin/codebuddy",
@@ -14,5 +14,13 @@
     "stdout_exists":  true,
     "usage_capture_script_relative":  "tools/ScultaFoundation02/agent_execution/agent-exec-02/scripts/capture_usage.mjs",
     "started_at_utc":  "2026-12-18T00:51:30.7984021Z",
-    "max_turns":  40
+    "max_turns":  40,
+    "session_id":  "01a286a2-0773-7567-94d8-cd70b1e4c8f4",
+    "actual_model_id":  "hy4-flash",
+    "extraction_script":  "scripts/extract_agent_evidence.mjs",
+    "extraction_exit_code":  "UNAVAILABLE",
+    "extract_stdout_relative":  "evidence/agent/extract_stdout.txt",
+    "extract_stderr_relative":  "evidence/agent/extract_stderr.txt",
+    "usage_capture_status":  "NOT_RUN",
+    "fix01_audit_note":  "FIX-01 补充字段：session_id/actual_model_id 来自原始 result 与 message.model（见 session_summary.json、raw_result.json）；extraction_exit_code 在环节B 原始运行时未被记录（当时启动脚本存在 $AGENT 变量 bug，见 FIX-04），故标 UNAVAILABLE，不补造。真实 usage 由 extract_agent_evidence.mjs 在阶段C 提取，字段见 evidence/usage/。EXEC-02 capture_usage.mjs 未执行，usage_capture_status=NOT_RUN。原有字段（时间/退出码/耗时）为真实运行原值，未改写。"
 }
