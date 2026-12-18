@@ -9,7 +9,8 @@
 | 分支 | `tools/sculta-foundation-03` |
 | 基线 HEAD | `eb53339c6754cc0b56ff3ebb08c846e8b1dda90e`（创建分支时，远程核对一致）|
 | main HEAD | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（未修改）|
-| 最终 HEAD | 见提交后记录（本文件提交后回填）|
+| 内容提交 SHA | `2d74a80297dcf5e49fac5abcb3801b8723186281`（研究文档首次提交）|
+| 最终 HEAD | 以交付报告与仓库实际 HEAD 为准（本文件不自引用其所在提交哈希，避免自指循环）|
 | 研究日期 | 2026-12-18 |
 | 研究环境 | Windows 10 x64；Node v22.23.4；Sculta CLI 以 `node <PKG>/bin/sculta.mjs` 调用 |
 
