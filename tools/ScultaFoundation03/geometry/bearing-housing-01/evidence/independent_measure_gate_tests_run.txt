@@ -1,0 +1,13 @@
+FIX-07 INDEPENDENT MEASURE GATE TESTS (function + real process exit)
+G01.complete_pass | result=PASS | gate_pass=true gate_exit=0 PROCESS_EXIT=0 exit_status=PASS | all three checks OBSERVED, finite, in tolerance
+G02.out_of_tolerance | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=FAIL | G5 observed outside +/-0.5 mm
+G03.insufficient_slices | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=NOT_TESTED | only 2 accepted slices, status NOT_TESTED
+G04.no_finite_triangles | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=NOT_TESTED | input stage failure: no finite triangles
+G05.measurements_missing | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=PASS | measurements object absent
+G06a.non_finite_value | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=NOT_TESTED | G6 measurement is NaN
+G06b.infinity_error | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=PASS | G8 error is Infinity
+G07.missing_g8_check | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=PASS | required G8 check removed
+G08.status_count_conflict | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=PASS | G6 NOT_TESTED but counts inconsistent
+G09.null_result | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=NOT_TESTED | measurement result object is null
+G10.not_tested_preserved | result=PASS | gate_pass=false gate_exit=1 PROCESS_EXIT=1 exit_status=NOT_TESTED | true NOT_TESTED status preserved verbatim
+RESULT pass=11 fail=0 total=11

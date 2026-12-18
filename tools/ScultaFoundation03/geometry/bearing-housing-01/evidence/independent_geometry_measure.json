@@ -1,6 +1,7 @@
 {
-  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-06",
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-07",
   "tool": "independent_section_measure.mjs",
+  "revision": "FIX-07 (production fail-closed gate; measurement algorithm unchanged from FIX-06)",
   "role": "independent section-contour cross-check; NOT a frozen validator and NOT a replacement for geometry_check.json",
   "sources": {
     "glb": "evidence/raw/sculta/bearing_housing.glb",
@@ -13701,5 +13702,9 @@
       "delta_mm": 0
     }
   ],
-  "note": "Targets are applied only after measurement. No slice, seed, inlier or candidate is selected from target dimensions."
+  "production_gate_pass": true,
+  "production_gate_reasons": [],
+  "exit_status": "PASS",
+  "exit_code": 0,
+  "note": "FIX-07: targets applied only after measurement; no slice/seed/inlier/candidate selected from target dimensions. Exit 0 requires the production gate to pass (all three checks OBSERVED, finite and in tolerance)."
 }

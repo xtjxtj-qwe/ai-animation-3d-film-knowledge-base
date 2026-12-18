@@ -1,0 +1,600 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-07",
+  "purpose": "fail-closed production-gate tests (function + real process exit) for independent_section_measure.mjs",
+  "gate_source": "scripts/independent_measure_gate.mjs",
+  "source_note": "all inputs are in-memory objects; formal GLB and FIX-06 evidence are not read or modified",
+  "exit_code_method": "spawnSync(self, --emit-exit=<case>) re-runs the SAME gate and process.exit(gate.exit_code); parent asserts the real OS exit status",
+  "summary": {
+    "total": 11,
+    "pass": 11,
+    "fail": 0,
+    "function_layer": 11,
+    "process_layer": 11
+  },
+  "cases": [
+    {
+      "id": "G01.complete_pass",
+      "description": "all three checks OBSERVED, finite, in tolerance",
+      "input_summary": {
+        "status": "PASS",
+        "reasons": [],
+        "check_statuses": [
+          [
+            "G5",
+            "OBSERVED",
+            69.98518
+          ],
+          [
+            "G6",
+            "OBSERVED",
+            48.00083
+          ],
+          [
+            "G8",
+            "OBSERVED",
+            50
+          ]
+        ],
+        "counts": {
+          "OBSERVED": 3,
+          "FAIL": 0,
+          "NOT_TESTED": 0
+        }
+      },
+      "gate": {
+        "production_gate_pass": true,
+        "production_gate_reasons": [],
+        "exit_status": "PASS",
+        "exit_code": 0,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 0,
+        "stdout": "{\"production_gate_pass\":true,\"production_gate_reasons\":[],\"exit_status\":\"PASS\",\"exit_code\":0,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": true,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": true,
+        "exit_code_nonzero": false,
+        "exit_status": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G02.out_of_tolerance",
+      "description": "G5 observed outside +/-0.5 mm",
+      "input_summary": {
+        "status": "FAIL",
+        "reasons": [],
+        "check_statuses": [
+          [
+            "G5",
+            "FAIL",
+            71.2
+          ],
+          [
+            "G6",
+            "OBSERVED",
+            48.00083
+          ],
+          [
+            "G8",
+            "OBSERVED",
+            50
+          ]
+        ],
+        "counts": {
+          "OBSERVED": 2,
+          "FAIL": 1,
+          "NOT_TESTED": 0
+        }
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [
+          "check_not_observed:G5:FAIL",
+          "check_out_of_tolerance:G5",
+          "counts_observed_not_3:2",
+          "counts_fail_not_0:1"
+        ],
+        "exit_status": "FAIL",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[\"check_not_observed:G5:FAIL\",\"check_out_of_tolerance:G5\",\"counts_observed_not_3:2\",\"counts_fail_not_0:1\"],\"exit_status\":\"FAIL\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "FAIL"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G03.insufficient_slices",
+      "description": "only 2 accepted slices, status NOT_TESTED",
+      "input_summary": {
+        "status": "NOT_TESTED",
+        "reasons": [
+          "insufficient_accepted_slices"
+        ],
+        "check_statuses": [],
+        "counts": {
+          "OBSERVED": 0,
+          "FAIL": 0,
+          "NOT_TESTED": 3
+        }
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [
+          "measure_reason:insufficient_accepted_slices",
+          "check_count_mismatch:0",
+          "missing_check:G5",
+          "missing_check:G6",
+          "missing_check:G8",
+          "counts_observed_not_3:0",
+          "counts_not_tested_not_0:3",
+          "measurements_object_missing"
+        ],
+        "exit_status": "NOT_TESTED",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[\"measure_reason:insufficient_accepted_slices\",\"check_count_mismatch:0\",\"missing_check:G5\",\"missing_check:G6\",\"missing_check:G8\",\"counts_observed_not_3:0\",\"counts_not_tested_not_0:3\",\"measurements_object_missing\"],\"exit_status\":\"NOT_TESTED\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "NOT_TESTED"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G04.no_finite_triangles",
+      "description": "input stage failure: no finite triangles",
+      "input_summary": {
+        "status": "NOT_TESTED",
+        "reasons": [
+          "no_finite_triangles"
+        ],
+        "check_statuses": [],
+        "counts": {
+          "OBSERVED": 0,
+          "FAIL": 0,
+          "NOT_TESTED": 3
+        }
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [
+          "measure_reason:no_finite_triangles",
+          "check_count_mismatch:0",
+          "missing_check:G5",
+          "missing_check:G6",
+          "missing_check:G8",
+          "counts_observed_not_3:0",
+          "counts_not_tested_not_0:3",
+          "measurements_object_missing",
+          "no_accepted_slices"
+        ],
+        "exit_status": "NOT_TESTED",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[\"measure_reason:no_finite_triangles\",\"check_count_mismatch:0\",\"missing_check:G5\",\"missing_check:G6\",\"missing_check:G8\",\"counts_observed_not_3:0\",\"counts_not_tested_not_0:3\",\"measurements_object_missing\",\"no_accepted_slices\"],\"exit_status\":\"NOT_TESTED\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "NOT_TESTED"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G05.measurements_missing",
+      "description": "measurements object absent",
+      "input_summary": {
+        "status": "PASS",
+        "reasons": [],
+        "check_statuses": [
+          [
+            "G5",
+            "OBSERVED",
+            69.98518
+          ],
+          [
+            "G6",
+            "OBSERVED",
+            48.00083
+          ],
+          [
+            "G8",
+            "OBSERVED",
+            50
+          ]
+        ],
+        "counts": {
+          "OBSERVED": 3,
+          "FAIL": 0,
+          "NOT_TESTED": 0
+        }
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [
+          "measurements_object_missing"
+        ],
+        "exit_status": "PASS",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[\"measurements_object_missing\"],\"exit_status\":\"PASS\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G06a.non_finite_value",
+      "description": "G6 measurement is NaN",
+      "input_summary": {
+        "status": "NOT_TESTED",
+        "reasons": [],
+        "check_statuses": [
+          [
+            "G5",
+            "OBSERVED",
+            69.98518
+          ],
+          [
+            "G6",
+            "NOT_TESTED",
+            null
+          ],
+          [
+            "G8",
+            "OBSERVED",
+            50
+          ]
+        ],
+        "counts": {
+          "OBSERVED": 2,
+          "FAIL": 0,
+          "NOT_TESTED": 1
+        }
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [
+          "check_not_observed:G6:NOT_TESTED",
+          "check_observed_non_finite:G6",
+          "check_error_non_finite:G6",
+          "counts_observed_not_3:2",
+          "counts_not_tested_not_0:1",
+          "measurement_non_finite:G6"
+        ],
+        "exit_status": "NOT_TESTED",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[\"check_not_observed:G6:NOT_TESTED\",\"check_observed_non_finite:G6\",\"check_error_non_finite:G6\",\"counts_observed_not_3:2\",\"counts_not_tested_not_0:1\",\"measurement_non_finite:G6\"],\"exit_status\":\"NOT_TESTED\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "NOT_TESTED"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G06b.infinity_error",
+      "description": "G8 error is Infinity",
+      "input_summary": {
+        "status": "PASS",
+        "reasons": [],
+        "check_statuses": [
+          [
+            "G5",
+            "OBSERVED",
+            69.98518
+          ],
+          [
+            "G6",
+            "OBSERVED",
+            48.00083
+          ],
+          [
+            "G8",
+            "OBSERVED",
+            50
+          ]
+        ],
+        "counts": {
+          "OBSERVED": 3,
+          "FAIL": 0,
+          "NOT_TESTED": 0
+        }
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [
+          "check_error_non_finite:G8"
+        ],
+        "exit_status": "PASS",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[\"check_error_non_finite:G8\"],\"exit_status\":\"PASS\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G07.missing_g8_check",
+      "description": "required G8 check removed",
+      "input_summary": {
+        "status": "PASS",
+        "reasons": [],
+        "check_statuses": [
+          [
+            "G5",
+            "OBSERVED",
+            69.98518
+          ],
+          [
+            "G6",
+            "OBSERVED",
+            48.00083
+          ]
+        ],
+        "counts": {
+          "OBSERVED": 2,
+          "FAIL": 0,
+          "NOT_TESTED": 0
+        }
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [
+          "check_count_mismatch:2",
+          "missing_check:G8",
+          "counts_observed_not_3:2"
+        ],
+        "exit_status": "PASS",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[\"check_count_mismatch:2\",\"missing_check:G8\",\"counts_observed_not_3:2\"],\"exit_status\":\"PASS\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G08.status_count_conflict",
+      "description": "G6 NOT_TESTED but counts inconsistent",
+      "input_summary": {
+        "status": "PASS",
+        "reasons": [],
+        "check_statuses": [
+          [
+            "G5",
+            "OBSERVED",
+            69.98518
+          ],
+          [
+            "G6",
+            "NOT_TESTED",
+            48.00083
+          ],
+          [
+            "G8",
+            "OBSERVED",
+            50
+          ]
+        ],
+        "counts": {
+          "OBSERVED": 3,
+          "FAIL": 0,
+          "NOT_TESTED": 0
+        }
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [
+          "check_not_observed:G6:NOT_TESTED"
+        ],
+        "exit_status": "PASS",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[\"check_not_observed:G6:NOT_TESTED\"],\"exit_status\":\"PASS\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "PASS"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G09.null_result",
+      "description": "measurement result object is null",
+      "input_summary": {
+        "status": null,
+        "reasons": null,
+        "check_statuses": null,
+        "counts": null
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [
+          "result_object_missing"
+        ],
+        "exit_status": "NOT_TESTED",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[\"result_object_missing\"],\"exit_status\":\"NOT_TESTED\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "NOT_TESTED"
+      },
+      "status": "PASS"
+    },
+    {
+      "id": "G10.not_tested_preserved",
+      "description": "true NOT_TESTED status preserved verbatim",
+      "input_summary": {
+        "status": "NOT_TESTED",
+        "reasons": [],
+        "check_statuses": [
+          [
+            "G5",
+            "OBSERVED",
+            69.98518
+          ],
+          [
+            "G6",
+            "OBSERVED",
+            48.00083
+          ],
+          [
+            "G8",
+            "OBSERVED",
+            50
+          ]
+        ],
+        "counts": {
+          "OBSERVED": 3,
+          "FAIL": 0,
+          "NOT_TESTED": 0
+        }
+      },
+      "gate": {
+        "production_gate_pass": false,
+        "production_gate_reasons": [],
+        "exit_status": "NOT_TESTED",
+        "exit_code": 1,
+        "checked_ids": [
+          "G5",
+          "G6",
+          "G8"
+        ]
+      },
+      "real_process": {
+        "exit_code": 1,
+        "stdout": "{\"production_gate_pass\":false,\"production_gate_reasons\":[],\"exit_status\":\"NOT_TESTED\",\"exit_code\":1,\"checked_ids\":[\"G5\",\"G6\",\"G8\"]}",
+        "stderr": null,
+        "zero": false,
+        "agrees_with_gate": true
+      },
+      "expected": {
+        "production_gate_pass": false,
+        "exit_code_nonzero": true,
+        "exit_status": "NOT_TESTED"
+      },
+      "status": "PASS"
+    }
+  ]
+}

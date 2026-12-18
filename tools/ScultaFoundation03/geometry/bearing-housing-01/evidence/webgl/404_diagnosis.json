@@ -1,0 +1,28 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-07",
+  "purpose": "trace the exact URL behind the FIX-06 console 404 (run WITHOUT favicon fix)",
+  "favicon_fix_applied": false,
+  "console_errors": [
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)",
+      "source_url": "http://127.0.0.1:58577/favicon.ico",
+      "line_number": null,
+      "column_number": null
+    }
+  ],
+  "http_failures": [
+    {
+      "url": "http://127.0.0.1:58577/favicon.ico",
+      "status": 404,
+      "resource_type": "other",
+      "direction": "response",
+      "error_text": null
+    }
+  ],
+  "failed_urls": [
+    "http://127.0.0.1:58577/favicon.ico"
+  ],
+  "conclusion": "The FIX-06 console error \"Failed to load resource: ... 404\" is the browser automatic /favicon.ico request. The page has no favicon <link>, and the FIX-06 server had no /favicon.ico route, so the implicit request 404ed. It is a non-essential browser resource, not Three.js, GLB, or WebGL.",
+  "fix": "FIX-07 adds <link rel=\"icon\" href=\"data:,\"> and a /favicon.ico -> 204 server route; future normal runs must show console_error_count=0 and necessary_http_failure_count=0."
+}

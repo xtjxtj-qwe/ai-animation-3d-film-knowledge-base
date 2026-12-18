@@ -194,6 +194,19 @@ FIX-06 新增 `scripts/independent_section_measure.mjs`，建立与 FIX-05 径�
 
 冻结 `geometry_check.json` 仍 NOT_TESTED，`validate_evidence` 仍 FAIL；FIX-06 未注入冻结 manifest，未改 Stage A ±0.5 mm 容差。
 
+### 5.4.1 FIX-07 独立测量失败关闭与退出码（窄范围）
+
+FIX-07 **只修复验证工具的失败路径**，不改截面拟合算法、RANSAC 参数、截面选择规则、统计方法，也不改任何测量数值。
+
+- 原 `independent_section_measure.mjs` 仅在 `status==='FAIL'` 时 exit 1，`NOT_TESTED` 会错误返回 exit 0。
+- 新增纯函数 `scripts/independent_measure_gate.mjs`（`evaluateIndependentMeasureGate`），作为唯一的生产退出判定。仅当 `status==='PASS'` 且 G5/G6/G8 三项均 `OBSERVED`、观测值与误差有限且在容差内、`counts` 一致、三项测量值有限且无累积失败原因时，`production_gate_pass=true`、`exit_code=0`。
+- `NOT_TESTED` **保留原状态**，不被改写为 FAIL 或 PASS，但一律非零退出。输入文件缺失、GLB magic/version 异常、JSON 无法解析、非三角形 primitive、无有效截面、有效截面不足、结果不完整均通过 `failureResult()` 落入 `NOT_TESTED` 并 exit 1。
+- 结果 JSON 与控制台新增 `production_gate_pass`、`production_gate_reasons`、`exit_status`、`exit_code` 字段。
+
+**正常正式 GLB 运行**：`node scripts/independent_section_measure.mjs` → `exit_code=0`，`status=PASS`，G5/G6/G8=69.98518/48.00083/50.00000 mm，与 FIX-06 **逐字节一致**（对比 `status/measurements/checks/slices/accepted_slices/rejected_slices/candidate_summary_by_slice/axial_bbox_mm/counts` 全部相同；仅新增门禁元数据字段与 `task/revision` 标注）。
+
+**失败路径测试**：新增 `scripts/test_independent_measure_gate.mjs`，11/11 PASS。每层用例同时跑两套判定：(A) 纯函数门禁断言；(B) **真实进程退出码**——脚本以 `--emit-exit=<case>` 重新执行自身，用同一门禁函数 `process.exit(gate.exit_code)`，父进程 `spawnSync` 断言实际 OS 退出码。11 项覆盖：完整 PASS(exit 0)、超差(exit 1)、有效截面不足(NOT_TESTED, exit 1)、无有效三角面(NOT_TESTED, exit 1)、测量对象缺失、NaN/Infinity 非有限值、缺失 G8、状态与 counts 冲突、null 结果、NOT_TESTED 状态保留。所有 NOT_TESTED/FAIL 模拟实测 `PROCESS_EXIT=1`。测试仅用内存对象，未读/改正式 GLB，也未改 FIX-06 的 `independent_geometry_tests.json`（SHA 仍 `dcd9c54b…`，原 10 项合成测试 10/10 PASS 回归通过）。
+
 ## 6. 下游兼容性验证
 
 ### 6.1 Blender（真实导入）
@@ -236,6 +249,27 @@ FIX-06 新增 `scripts/independent_section_measure.mjs`，建立与 FIX-05 径�
 
 WebGL PASS 只说明真实 WebGL 上下文完成了绘制与有效截图，不代表模型几何全部合格，也不改变冻结 `geometry_check.json` 的 NOT_TESTED 状态。
 
+### 6.3.1 FIX-07 控制台错误溯源与分类（窄范围）
+
+FIX-06 的 `run.log` 记录了一条无 URL 的 `Failed to load resource: ... 404 (Not Found)`。FIX-07 **只增强错误采集与资源路由**，渲染流程、GLB、场景、相机、WebGL 绘制均未改。
+
+**404 溯源**：新增 `--diagnose-404` 模式——不应用 favicon 修复、用显式 `<link rel="icon" href="/favicon.ico">` 强制浏览器发起与隐式行为等价的请求。捕获结果：
+
+| 字段 | 值 |
+|---|---|
+| 失败 URL | `http://127.0.0.1:<port>/favicon.ico` |
+| console 文本 | `Failed to load resource: the server responded with a status of 404 (Not Found)` |
+| console source_url | `http://127.0.0.1:<port>/favicon.ico` |
+| 类型 | 浏览器自动 favicon 请求，**非必要资源**；非 Three.js/GLB/WebGL |
+
+证据：`evidence/webgl/404_diagnosis.json`、`evidence/webgl/diagnose_404_run.log`。
+
+**处理方式**：正常模式页面加 `<link rel="icon" href="data:,">` 阻止隐式请求，服务器对 `/favicon.ico` 返回 204。复跑后 `console_error_count=0`、`http_failures=[]`、`necessary_http_failure_count=0`。
+
+**四类错误分别记录**（`render_result.json.error_classification`）：WebGL API 错误（`gl.getError()` 逐视角）、页面 JavaScript 异常（`pageerror`）、浏览器 console 错误（含 type/text/source_url/line/column）、HTTP 资源失败（4xx/5xx 与 requestfailed，含 url/status/resource_type，区分必要/非必要）。仅必要资源失败、页面异常或 WebGL 绘制/API 失败阻塞整体 PASS；普通浏览器资源错误不再被误称为 WebGL 错误。
+
+**复跑结果**：`node scripts/render_webgl_validation.mjs` → exit 0，`status=PASS`，八阶段全 PASS；三视角 `render.calls=1`、`triangles=1720`、`gl_error=0`、非背景像素 94046/68051/59482；`software_rendering=true`（SwiftShader，非 GPU 硬件加速）。4 条 console `warn` 为 `ReadPixels` GPU stall 性能提示，非错误。`render_result.json` 含完整 `error_classification`。三张截图 SHA256 与 FIX-06 **逐字节相同**（`9a5acba9…`/`c98a9cc0…`/`86aeb003…`），证明渲染输出未变。
+
 ## 7. 证据校验器结果（如实披露）
 
 `scripts/validate_evidence.mjs`：`overall=FAIL`，exit 1。
@@ -276,13 +310,17 @@ WebGL PASS 只说明真实 WebGL 上下文完成了绘制与有效截图，不�
 | evidence/aux_fit_gate_tests_run.txt | 2893 | `9fca8083715da5b3a5b7941f2521344a144aa861966f6bb7052455ba762c2b54`（FIX-04 门禁测试原始日志）|
 | evidence/aux_production_gate_tests.json | 3911 | `f5949c80a8125f06bf303daae9b2db81e7ce602c3398565fc709d548adefe466`（FIX-05 失败路径测试结果）|
 | evidence/aux_production_gate_tests_run.txt | 2019 | `e94be557fe1ff4a3817e93142a0e32a5aad7a652f79c4fe045b6976397dbcda0`（FIX-05 失败路径测试原始日志）|
-| evidence/independent_geometry_measure.json | 255815 | `f01d819f48761d606b4ac0ad0f22fd7ebda3c087946782335e7b79ac12447f97`（FIX-06 正式 GLB 独立截面测量）|
-| evidence/independent_geometry_measure_run.txt | 1330 | `c6d846cf8dbc3e0b6b0bf8cadac47f64320077f21a37bd4d04bb1f6bf6651816`（FIX-06 独立截面测量运行输出）|
-| evidence/independent_geometry_tests.json | 120061 | `dcd9c54b27601cb72084b0bae94b57c894f2d54c52901ec3c4e8613f178f750a`（FIX-06 合成测试结果）|
-| evidence/independent_geometry_tests_run.txt | 2005 | `3bcc7077ad2f6ef2945348b75319bb259d7de26d04bf27e556371e6c2c703ad8`（FIX-06 合成测试日志）|
-| evidence/webgl/environment.json | 1094 | `31539a0788be78fa874b5fdfec826be990836febf999496fe05976e5f715cb8c`（FIX-06 WebGL 环境）|
-| evidence/webgl/render_result.json | 8783 | `0575ccfb02a6af6429fa9722c963a59bf496e72a4929098d08939346a03f283b`（FIX-06 WebGL 渲染结果）|
-| evidence/webgl/run.log | 1168 | `16b864b0a187e7ea1c62999aca57fbd3c152f140c58d5b722db6d0749ce99722`（FIX-06 WebGL 运行日志）|
+| evidence/independent_geometry_measure.json | 256116 | `55f715085bf7f9a58e73de01073dc71ee3f102d14c8a2b9a29b29b987489ce15`（FIX-07 门禁字段；测量内容与 FIX-06 逐字节一致）|
+| evidence/independent_geometry_measure_run.txt | 1438 | `920be70a8b33f35e9c6ac00439eff782e6d5b1f8445462ce6ca92fae7060e090`（FIX-07 独立截面测量运行输出，exit 0）|
+| evidence/independent_geometry_tests.json | 120061 | `dcd9c54b27601cb72084b0bae94b57c894f2d54c52901ec3c4e8613f178f750a`（FIX-06 合成测试结果；FIX-07 未改）|
+| evidence/independent_geometry_tests_run.txt | 2005 | `3bcc7077ad2f6ef2945348b75319bb259d7de26d04bf27e556371e6c2c703ad8`（FIX-06 合成测试日志；FIX-07 回归 10/10）|
+| evidence/independent_measure_gate_tests.json | 16339 | `9156c6fa126498b44686416965d62f0d58c8cbca86f5e532c87c276ddd3da2a2`（FIX-07 11 项失败路径门禁测试：函数 + 真实进程退出码）|
+| evidence/independent_measure_gate_tests_run.txt | 1600 | `73d2360a8fe216adf57b3c8a267dcbf7a37a0aaf5ec242da1604748313a5699a`（FIX-07 门禁测试日志，11/11 PASS）|
+| evidence/webgl/environment.json | 1094 | `31539a0788be78fa874b5fdfec826be990836febf999496fe05976e5f715cb8c`（FIX-06 WebGL 环境；FIX-07 复跑未变）|
+| evidence/webgl/render_result.json | 11679 | `41f93df63290a11585acb7be7bee922f6534f5983a3e09013bf049fbb99df8aa`（FIX-07 完整错误分类 + 404 修复）|
+| evidence/webgl/run.log | 3166 | `035840933e59d3cc9a9f61c81f137428577607ee2668167f0c6233c45d607e8d`（FIX-07 WebGL 运行日志，exit 0，console_error=0）|
+| evidence/webgl/404_diagnosis.json | 1214 | `1457749fd497b13f512d0f8f2315842376d95854f8ad06d84f4b84df554b32d1`（FIX-07 404 溯源：/favicon.ico）|
+| evidence/webgl/diagnose_404_run.log | 4351 | `c7b92e502ca39561083dc4f89c64c6d8a953034abc32ba4107d2f5f6da3ce34d`（FIX-07 诊断模式运行日志）|
 | evidence/webgl/screenshots/front.png | 40342 | `9a5acba9f25c7c4eab95d61e69f594dff6dc246b731d7abb54e1aa6503724c35` |
 | evidence/webgl/screenshots/side.png | 46904 | `c98a9cc0e54cbdf3eddf2340da23e86940fa87d1373128c9936c34d1806131d8` |
 | evidence/webgl/screenshots/three_quarter.png | 53406 | `86aeb0031606074731b34e48317f817c87097a07fe675e1173aed524dec36f05` |
@@ -295,9 +333,11 @@ WebGL PASS 只说明真实 WebGL 上下文完成了绘制与有效截图，不�
 | scripts/aux_body_measure.mjs | 17717 | `1596c4c6dd6f03c4d59f3bbfed2406e00034f4b0b90154849a2d5194548c6bdd`（FIX-05 fail-closed 退出码 + G6/偏差状态同步）|
 | scripts/aux_production_gate.mjs | 4287 | `cae918916d9f2c2061d178227c765d4da248409a917c26c78e2920b668774cc5`（FIX-05 生产判定纯函数）|
 | scripts/test_aux_production_gate.mjs | 8841 | `6c777d931ec7d68ae3f05ad2cac6dde4b2850e3e6ab0a5f626e8ce4a19bae8fb`（FIX-05 13 项失败路径测试）|
-| scripts/independent_section_measure.mjs | 21834 | `1f538d5cf4803bec65080095d228e12f6cdf79577584e0b366d0e8ba1b79d56e`（FIX-06 独立截面测量，不读 NORMAL）|
-| scripts/test_independent_section_measure.mjs | 8983 | `22e0cfe1b73f0a6d20509cdf2b966d8fa5fc71207d8f01fa514b0f0498fbc55c`（FIX-06 10 项合成测试）|
-| scripts/render_webgl_validation.mjs | 14632 | `dcd3bff2d5cd23af3b4b80413f8e74e84906987f7a4f53eab21777fd2d5bce87`（FIX-06 真实 WebGL 渲染验证）|
+| scripts/independent_section_measure.mjs | 23448 | `896fb82939004c77c62c267cfe1e136676ffe32e511d42e7be6b546a592839b8`（FIX-07 失败关闭 + 门禁；拟合算法同 FIX-06）|
+| scripts/independent_measure_gate.mjs | 4798 | `193c2f3179906890dc2c6733812e464660756aa2a00e63c84e355fb44f10684c`（FIX-07 新增独立测量纯函数生产门禁）|
+| scripts/test_independent_measure_gate.mjs | 7512 | `1cd28b2f6353f17273ab19f40359422de4838fa27bede4b35b31e0182f0e8fbb`（FIX-07 11 项失败路径测试，含真实进程退出码）|
+| scripts/test_independent_section_measure.mjs | 8983 | `22e0cfe1b73f0a6d20509cdf2b966d8fa5fc71207d8f01fa514b0f0498fbc55c`（FIX-06 10 项合成测试；FIX-07 未改）|
+| scripts/render_webgl_validation.mjs | 21419 | `84c65902d4f0212b73ea0c41b81b4a367138dbd72e0f688c6eecb0ac8e22b07c`（FIX-07 错误分类 + 404 修复/溯源；渲染流程同 FIX-06）|
 | evidence/aux_body_measure_run.txt | 496 | `44f7b8f9d04733945d8678626bb8de6e47cd443ca39a6469ac0cd1bc51d0404b`（FIX-05 测量运行输出，exit 0）|
 | evidence/aux_fit_tests_run.txt | 3989 | `dc87dd8262181d261e2cef4d16eab4b8f553a1ef3867e56189074839d1088f85`（FIX-04 47 项测试原始日志，含逐行真值/实测/误差/几何来源/状态）|
 | evidence/blender/run.log | 256 | `fdc956549c5aaf44cf37b20591b82db0c721507faa1bd1f01042f302b6438027` |

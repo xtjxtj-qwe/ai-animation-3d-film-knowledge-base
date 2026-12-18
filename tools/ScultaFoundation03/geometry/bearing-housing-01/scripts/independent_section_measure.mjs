@@ -14,6 +14,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
+import { evaluateIndependentMeasureGate } from './independent_measure_gate.mjs';
 
 const TASK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GLB = path.join(TASK, 'evidence/raw/sculta/bearing_housing.glb');
@@ -473,24 +474,58 @@ function compareWithFix05(measureResult) {
   }
 }
 
+function failureResult(stage, err) {
+  // Input-level failure (missing/unreadable GLB, bad magic/version, malformed
+  // JSON, non-triangle primitive, ...) must never be reported as success.
+  // Preserve the true status as NOT_TESTED; do not rename it to FAIL or PASS.
+  return {
+    status: 'NOT_TESTED',
+    reasons: ['input_stage_failure:' + stage],
+    input_error: String(err && err.message ? err.message : err),
+    slices: [],
+    accepted_slices: [],
+    rejected_slices: [],
+    measurements: null,
+    checks: [],
+    counts: { OBSERVED: 0, FAIL: 0, NOT_TESTED: 0 },
+  };
+}
+
 function main() {
-  const parsed = readFormalTriangles();
-  const measured = measureSections(parsed.triangles);
+  let parsed = null;
+  let measured = null;
+  let inputStage = 'read_formal_triangles';
+  try {
+    parsed = readFormalTriangles();
+    inputStage = 'measure_sections';
+    measured = measureSections(parsed.triangles);
+  } catch (e) {
+    measured = failureResult(inputStage, e);
+  }
+
+  // FIX-07: fail-closed production gate. Only a complete, consistent,
+  // three-OBSERVED PASS may return exit 0. NOT_TESTED stays NOT_TESTED.
+  const gate = evaluateIndependentMeasureGate(measured);
   const result = {
-    task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-06',
+    task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-07',
     tool: 'independent_section_measure.mjs',
+    revision: 'FIX-07 (production fail-closed gate; measurement algorithm unchanged from FIX-06)',
     role: 'independent section-contour cross-check; NOT a frozen validator and NOT a replacement for geometry_check.json',
     sources: {
       glb: 'evidence/raw/sculta/bearing_housing.glb',
       data_used: 'POSITION + triangle indices only; no NORMAL, no aux_cylinder_fit, no FIX-05 fit result as input',
       common_source_caveat: 'Both this method and FIX-05 read the same formal GLB. This is cross-validation between algorithms, not an independent model or instrument.',
     },
-    glb_meta: parsed.meta,
+    glb_meta: parsed ? parsed.meta : null,
     spec_targets: SPEC,
     tolerances: TOL,
     ...measured,
     comparison_with_fix05: compareWithFix05(measured),
-    note: 'Targets are applied only after measurement. No slice, seed, inlier or candidate is selected from target dimensions.',
+    production_gate_pass: gate.production_gate_pass,
+    production_gate_reasons: gate.production_gate_reasons,
+    exit_status: gate.exit_status,
+    exit_code: gate.exit_code,
+    note: 'FIX-07: targets applied only after measurement; no slice/seed/inlier/candidate selected from target dimensions. Exit 0 requires the production gate to pass (all three checks OBSERVED, finite and in tolerance).',
   };
   fs.mkdirSync(path.dirname(OUT), { recursive: true });
   fs.writeFileSync(OUT, JSON.stringify(result, null, 2));
@@ -501,8 +536,12 @@ function main() {
     accepted_slices: result.accepted_slices?.length ?? 0,
     rejected_slices: result.rejected_slices?.length ?? 0,
     comparison_with_fix05: result.comparison_with_fix05,
+    production_gate_pass: result.production_gate_pass,
+    production_gate_reasons: result.production_gate_reasons,
+    exit_status: result.exit_status,
+    exit_code: result.exit_code,
   }, null, 2));
-  process.exit(result.status === 'FAIL' ? 1 : 0);
+  process.exit(gate.exit_code);
 }
 
 if (import.meta.url === pathToFileURL(process.argv[1]).href) main();
