@@ -71,3 +71,64 @@
 ## 九、停止条件复核
 
 未归档 TASK-SCULTA-02；未修改 Foundation01/02 历史证据；未启动 Stage33；未修改 main 或其他阶段；未重跑 Agent、未消耗 Token、未执行任何建模命令；未申请新权限。遇到只能靠新建模确认的能力，全部标 UNVERIFIED，未为填满矩阵编造结论。
+
+---
+
+## 十、FIX-01 修正记录（TASK-SCULTA-03-FOUNDATION-01-FIX-01）
+
+### 10.1 基线与分支
+
+| 项 | 值 |
+|---|---|
+| 修正基线 | `8ab98ddeb2770550737768430f660442cca34413`（核对时原研究分支 `tools/sculta-foundation-03` HEAD 一致）|
+| 原研究分支 | `tools/sculta-foundation-03`（未修改）|
+| 修正分支 | `tools/sculta-foundation-03-fix-01`（从基线创建；创建时远程不存在同名分支）|
+| main | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（未修改）|
+| 修正日期 | 2026-12-18 |
+
+### 10.2 修改文件清单（7 项，全部在 `tools/ScultaFoundation03/`）
+
+1. `SCULTA_047_CAPABILITY_MATRIX.md`
+2. `SCULTA_047_LIMITATIONS.md`
+3. `NEXT_GEOMETRY_TEST_PLAN.md`
+4. `EVIDENCE_INDEX.md`
+5. `SCULTA_047_API_REFERENCE.md`
+6. `TASK_REPORT.md`
+7. `scripts/check_foundation03.mjs`
+
+### 10.3 每个问题的修正说明
+
+| 编号 | 问题 | 修正 |
+|---|---|---|
+| FIX-01-01 | 曲线偏移状态分类矛盾 | 统一为 `UNVERIFIED`：矩阵行保留 UNVERIFIED 并补“未发现 API 不足以证明功能绝对不存在”；从矩阵 `UNSUPPORTED` 汇总删除曲线偏移；从限制文档 PARTIAL 表移除；放入限制文档 UNVERIFIED 清单第 1 项；同步 API 参考与证据索引措辞（“未发现曲线 offset API，不等同不支持”）。未为填补证据执行新实验。 |
+| FIX-01-02 | 状态列不符合四态定义 | 矩阵状态列全部严格四态：`PARTIAL（以 bevel 实现）`→`PARTIAL`、`SUPPORTED（Native+WASM）`→`SUPPORTED`、`PARTIAL（仅 Native）`→`PARTIAL`、`UNSUPPORTED（场景对象）`→`UNSUPPORTED`（解释移入限制列）；“外部 GLB 检查（外部工具）”移出能力表，单列为“外部工具检查（非 Sculta 能力，不计入能力状态）”表；“Agent 工具权限阻止执行（环境限制）”移出能力表，单列为“环境说明（非 Sculta 能力，不计入能力状态）”；汇总计数按实际行数校正（拓扑质量 11 + 外部 1、CLI/WASM/MCP 10 + 环境 1、实体建模 17 实际）。未改变原有技术结论。 |
+| FIX-01-03 | 法兰 `genus=孔数` 歧义 | 明确为：1 个中心通孔 Ø30 + 6 个 Ø10 螺栓通孔 = 7 个独立贯穿孔 → `genus` 理论预期值 = 7；明确标注为测试设计的理论预期、不是实测结果；若存在其他连通结构/盲孔/非贯穿孔须重算；实际验收以真实模型拓扑与观测值为准。 |
+| FIX-01-04 | 弯头 `SELF_INTERSECTION=0` 检测归属不明 | 核实 0.4.7 证据：`SELF_INTERSECTION` 为原生 lint 诊断码（warn，`sculta lint` / `eval --critique` / MCP `inspect({lint:true})`；`docs/reference/cli.md §Lint codes`），`--strict` 门禁拒绝自交结果（exit 3；`cli.md §Exit codes`、`docs/how-to/units-and-mesh-processing.md`；wasm 内含该码字符串）。计划因此标注归属为 Sculta 原生 lint 码 + strict 门禁；同时注明 `lib/index.d.ts` invariants 无自交数值字段（无精确面级计数/位置 API），外部独立复检候选工具/方法留待后续测试阶段确定；本次仅补充计划，不执行检测。证据索引同步新增该结论来源行。 |
+| FIX-01-05 | 0.4.7 软件包来源远程不可复核 | 证据索引新增 §0、API 参考新增 §1.1：npm 包 `sculta-3d@0.4.7`；官方 tarball `https://registry.npmjs.org/sculta-3d/-/sculta-3d-0.4.7.tgz`；`dist.integrity=sha512-oeWFnEh7Hopje/6h5GTnkAQCjExSiFHFs/9YKz3mlsMg93T00QEtr/w9lucLIJvlmY+zWeDGt5iK+vtElJ0lOg==`（与本地 `.sculta-env/package-lock.json` 逐字符一致）；`dist.shasum`（SHA-1）`fef76050691acdfe3a6f47f339324ac0bef665c5`；原始 tarball SHA256 标 **UNVERIFIED**（本地无 tarball，不重新下载/安装）；GitHub tag `v0.4.7` = commit `72f85d57e766fcaab7cf7d23e638c77cd653566a`（GitHub API 只读查询 2026-12-18，与 Foundation01 `SCULTA_OVERVIEW.md §2` 一致）；官方仓库/tag URL；本地 `package.json` 的 name/version/license/bin/exports/repository 字段。npm registry 与 GitHub API 仅做只读元数据查询，未安装、未升级、未替换环境、未下载 tarball。 |
+
+### 10.4 自动检查结果（`node scripts/check_foundation03.mjs`）
+
+- 脚本版本 2.0：保留原 8 项，新增 6 项（9 状态列逐行四态+计数校验、10 曲线偏移一致性、11 外部工具/Agent 权限分离、12 法兰拓扑口径、13 SELF_INTERSECTION 归属、14 来源字段可复核）。
+- 结果：**14/14 PASS**（`counts={"PASS":14}`，exit 0，`overall=PASS`）；矩阵 8 张含状态列表格共 93 行状态全部为合法四态，汇总计数与表格一致；`integrityMatchesLock=true`、`tagMatchesFoundation01=true`。
+- 输出中另列 `manual_review`（4 项）与 `unverified`（3 项），不计入 PASS。
+
+### 10.5 人工复核项（自动脚本不作为 PASS）
+
+| 编号 | 项 | 原因 |
+|---|---|---|
+| MR-1 | 能力状态语义判断（四态归类是否符合 0.4.7 源码与实测）| 自动脚本仅校验形式/一致性/引用真实性，不能证明技术判断本身正确 |
+| MR-2 | 外部工具检查与 Agent 权限环境说明移出矩阵后的归属表述是否恰当 | 静态检查只能确认已单列与措辞，语义需人工判断 |
+| MR-3 | SELF_INTERSECTION 原生归属及“无独立数值 API”表述与 0.4.7 文档一致性 | 静态检查确认措辞与证据存在，未重新运行 lint |
+| MR-4 | npm registry / GitHub tag 来源信息与官方页面长期一致性 | 在线元数据会变化，本次仅记录 2026-12-18 只读查询结果 |
+
+### 10.6 UNVERIFIED 项（保留，不编造）
+
+| 编号 | 项 | 说明 |
+|---|---|---|
+| UV-1 | `sculta-3d-0.4.7.tgz` 原始 tarball SHA256 | 本地无原始 tarball；本任务不重新下载/安装 |
+| UV-2 | 曲线偏移（curve offset）是否绝对不存在 | 0.4.7 未发现对应 API，按 UNVERIFIED 记录 |
+| UV-3 | `SELF_INTERSECTION` 精确面级相交计数/位置数值 API | `lib/index.d.ts` invariants 无该字段，仅 lint 码与 strict 门禁 |
+
+### 10.7 声明
+
+本次未执行 Sculta 建模、未运行 Blender/Three.js 几何验证、未重跑 CodeBuddy Agent、未运行豆包 Agent、未启动 Token 对照实验、未消耗新的 Agent Token、未申请额外系统权限；未修改 Foundation01/02/Stage26～32/main 或其他任务目录；未归档 TASK-SCULTA-02、未启动 Stage33。仅对 npm registry 与 GitHub API 做只读元数据查询以补全来源证明，未下载 tarball、未安装或升级软件包。

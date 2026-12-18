@@ -21,7 +21,6 @@
 | 曲面裁剪 | 仅 `bisect` 平面切割，非任意曲面裁剪 |
 | 曲面与实体互转 | 仅 shell/solidify/extrude2d/remesh 特定算子，无通用转换 |
 | 模型修复 | `remesh` + strict 回滚为有限修复，非通用 CAD healing |
-| 曲线偏移 | 无 offset API，UNVERIFIED |
 | 非平面自由曲面 | loft/sweep/deform 为多面体近似，高曲率质量 UNVERIFIED |
 | 实体分割 | `bisect` 仅平面分割 |
 | 零件间关联 | `on(base,gap)`/`clearance` 为定位与测量，非参数化关联约束 |
@@ -41,7 +40,7 @@
 
 ## 4. 无法确认能力（UNVERIFIED，不得推断为支持或不支持）
 
-1. 曲线 `offset` 偏移是否有隐藏 API。
+1. **曲线偏移（curve offset）**：未在 0.4.7 源码 / API / GBNF / 文档中发现对应 API；但“未发现对应 API”不足以证明该功能绝对不存在，故归类 `UNVERIFIED`（不列入 PARTIAL，也不列入 UNSUPPORTED），需后续实测确认。
 2. 高曲率 loft/sweep/deform 结果的工程精度与拓扑鲁棒性（FOUND GAP-007/009 未覆盖）。
 3. 独立 `fillet` 近似的圆角曲率精度。
 4. Native 二进制行为/性能（本环境无 `rustc`/`cargo`，FOUND GAP-001）。

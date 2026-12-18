@@ -41,7 +41,7 @@
 | Bézier 曲线 | SUPPORTED | `bezier(points,segs=24)` | DOC curves topic（LIVE 确认）；FOUND 冒烟 bezier 路径 | 0.4.7 | 同上，作路径非实体 |
 | 平面曲面 | SUPPORTED | `extrude2d(outer,z0,z1,holes=)` | DOC primitives/curves | 0.4.7 | 2D 多边形+孔，水密挤出 |
 | 非平面自由曲面 | PARTIAL | `loft([...])`、`sweep(profile2d,path3d,...)`、`deform("curve"/"lattice")` | DOC primitives/topics；LIVE spec deform/curves；FOUND 冒烟通过 | 0.4.7 | 多面体近似，无 NURBS 实体曲面（SCULTA-GAP-007）；高曲率质量 UNVERIFIED |
-| 曲线偏移 | UNVERIFIED | 未见 offset 曲线 API | SRC GBNF pipe-op 全集；DOC 无对应条目 | 0.4.7 | 不得假设支持；需后续实测 |
+| 曲线偏移 | UNVERIFIED | 未见 offset 曲线 API | SRC GBNF pipe-op 全集；DOC 无对应条目 | 0.4.7 | 未发现对应 API 不足以证明功能绝对不存在；不得假设支持，需后续实测 |
 | 曲线连接 | PARTIAL | 多条路径列表拼接（`[..] + [..]`）；列表作为 union 输入 | DOC expression maths/GBNF list-concat | 0.4.7 | 仅列表级组合，非曲线桥接 API |
 | 曲线闭合 | PARTIAL | `sweep(..., closed=true)`；`revolve` 开口轮廓自动闭到 r=0 | DOC primitives/sweep/revolve | 0.4.7 | 特定算子支持，非通用曲线闭合 |
 | 曲面生成 | PARTIAL | `loft`、`subsurf`、`remesh` 生成网格曲面 | DOC primitives/topics；FOUND 冒烟 | 0.4.7 | 多面体网格，非解析曲面 |
@@ -60,7 +60,7 @@
 | 布尔差集 Difference | SUPPORTED | `cut(b,at=)` / `sub` / `diff` | DOC operators；FOUND 冒烟 `cut` | 0.4.7 | 空结果 strict 拒绝 exit 3；边界鲁棒性见 GAP-009 |
 | 布尔交集 Intersection | SUPPORTED | `intersect(b)` | DOC operators；FOUND 冒烟 | 0.4.7 | 同上 |
 | 倒角 Chamfer | SUPPORTED | `bevel(edges,w,segs=1)` + 语义选择器 | DOC operators §semantic selectors；FOUND 冒烟 `bevel(all/vertical/top_rim)` | 0.4.7 | 用语义选择器，不猜整数边索引；L 支架 `bevel(vertical)` 曾折叠（FOUND CONCLUSIONS §1）|
-| 圆角 Fillet | PARTIAL（以 bevel 实现） | `bevel(edges,w,segs>1)` 多段近似圆角 | DOC bevel segs；SKILL Recipe | 0.4.7 | 无独立 `fillet` 关键字；圆角由多段倒角近似，曲率精度 UNVERIFIED |
+| 圆角 Fillet | PARTIAL | `bevel(edges,w,segs>1)` 多段近似圆角（以 bevel 实现，无独立 fillet 关键字） | DOC bevel segs；SKILL Recipe | 0.4.7 | 无独立 `fillet` 关键字；圆角由多段倒角近似，曲率精度 UNVERIFIED |
 | 壳体 Shell | SUPPORTED | `shell(t,open_top=true)`；`solidify(t,offset,open_top)` | DOC operators/deform topic；FOUND 冒烟 | 0.4.7 | 文档建议先 bevel 后 shell |
 | 薄壁建模 | SUPPORTED | `shell`/`solidify` + `THIN_WALL` lint | DOC lint codes；FOUND 冒烟 | 0.4.7 | 壁厚阈值由 lint profile 判定 |
 | 孔与孔阵列 | SUPPORTED | `cut(cyl(...), at=[...])`；`extrude2d(holes=)`；`clearance()` | DOC operators/expression at；FOUND 法兰实测（FOUND QUALITY_RESULTS）| 0.4.7 | 阵列批量上限 512 |
@@ -105,9 +105,14 @@
 | 几何精度/容差 | SUPPORTED | 退化阈值 1e-12、紧凑度 1e-9、导入预算 | Sculta 原生（DOC invariants/import budgets）| 0.4.7 | 固定阈值，未暴露自定义容差 API |
 | 模型修复 | PARTIAL | `remesh(voxel)` 愈合脏网格；strict 自动回滚；`--no-strict` 放行 | Sculta 原生（DOC remesh/strict）| 0.4.7 | 有限修复，非通用 CAD healing |
 | 几何错误诊断 | SUPPORTED | lint 14 码（INVALID_SOLID 等）；`--critique` | Sculta 原生（DOC lint codes）| 0.4.7 | 阈值随 profile 变化 |
-| 外部 GLB 检查 | 外部工具 | Blender bmesh / three.js GLTFLoader 检查 | Blender/three.js（FOUND GAP-002/006）| Blender4.5.10/three0.160 | WASM CLI **无** `inspect <mesh>`（native-only）；外部检查不得写成 Sculta 原生 |
 
 > 明确区分：watertight/NM/B/退化/体积/genus 等是 **Sculta 原生**不变量；Blender 的重导入焊接后拓扑检查是**外部工具**结论（FOUND CAPABILITY_MATRIX §1）。
+
+> **外部工具检查（非 Sculta 能力，不计入能力状态）**：
+
+| 外部检查项 | 工具 | 证据 | 工具版本 | 说明 |
+|---|---|---|---|---|
+| 外部 GLB 导入与拓扑复检 | Blender bmesh / three.js GLTFLoader | FOUND GAP-002/006 | Blender 4.5.10 / three.js 0.160 | 归属 Blender/three.js 的外部检查能力，不得写成 Sculta 原生；WASM CLI **无** `inspect <mesh>`（native-only）|
 
 ## 4.6 装配与多零件能力
 
@@ -147,8 +152,8 @@
 
 | 项 | 状态 | 证据 | 版本 | 限制 |
 |---|---|---|---|---|
-| CLI 子命令 eval/lint/render/draw/spec/version/help | SUPPORTED（Native+WASM） | LIVE `--help`；DOC cli 表 | 0.4.7 | — |
-| CLI `inspect <mesh>` | PARTIAL（仅 Native） | DOC cli 表；FOUND SCULTA-GAP-002（WASM 退出码 2） | 0.4.7 | npm/WASM CLI 缺此子命令，代理：MCP inspect 会话态/Blender |
+| CLI 子命令 eval/lint/render/draw/spec/version/help | SUPPORTED | LIVE `--help`；DOC cli 表 | 0.4.7 | Native 与 WASM 均提供 |
+| CLI `inspect <mesh>` | PARTIAL | DOC cli 表；FOUND SCULTA-GAP-002（WASM 退出码 2） | 0.4.7 | 仅 Native 提供；npm/WASM CLI 缺此子命令，代理：MCP inspect 会话态/Blender |
 | 脚本执行方式 | SUPPORTED | `eval [file\|-]`；stdin/文件 | DOC cli | 0.4.7 | 两种方言 pipe/compact |
 | 检查命令 | SUPPORTED | `lint`、`--critique`、`session.inspect()` | DOC cli/apis.md | 0.4.7 | WASM 无独立 mesh inspect |
 | 错误输出与退出码 | SUPPORTED | exit 0/1/2/3 | LIVE help EXIT CODES；DOC cli | 0.4.7 | 3=strict 不变量失败 |
@@ -157,7 +162,8 @@
 | MCP 工具列表 | SUPPORTED | `eval`/`inspect`/`tx`/`export` 四工具 | DOC apis.md；FOUND 实测 | 0.4.7 | token 预算文档不一致（GAP-004）|
 | MCP 输入输出结构 | SUPPORTED | newline-delimited JSON-RPC 2.0，协议 2024-11-05 | DOC apis.md；FOUND 实测 | 0.4.7 | 未知参数/错误类型先拒绝 |
 | MCP 权限与执行限制 | SUPPORTED | `--root DIR`/`SCULTA_MCP_ROOT` 目录限制，符号链接解析 | DOC apis.md；FOUND GAP-012 越界拒绝 | 0.4.7 | 无 root 默认无限制；生产须固定白名单 |
-| Agent 工具权限阻止执行 | 环境限制（非能力） | FOUND EXEC-04：用户本机执行成功但 CodeBuddy Agent 工具权限拒绝 Sculta CLI | FOUND agent-exec-04 evidence | 0.4.7 | 区分“引擎不支持”与“运行环境/Agent 权限阻止” |
+
+> **环境说明（非 Sculta 能力，不计入能力状态）**：FOUND EXEC-04 —— CodeBuddy Agent 工具权限层拒绝调用 Sculta CLI（用户本机 PowerShell 手动执行成功，exit 0）。这属于 Agent 运行环境 / 工具权限限制，不是 Sculta 引擎能力缺失；不得作为能力状态，也不得据此判定 Sculta 不支持 CLI。
 
 ## 4.9 材质、灯光、动画与渲染
 
@@ -167,7 +173,7 @@
 | 颜色 | SUPPORTED | `color(r,g,b[,a])`；sRGB→线性转换 | DOC operators | 0.4.7 | GLB 导出转线性 RGB |
 | 贴图 | PARTIAL | `unwrap()` 生成 UV；GLB round-trip 保 baseColor/emissive 图像；无贴图绘制/烘焙编辑 | DOC round-trip；FOUND GAP-006 贴图未测 | 0.4.7 | 法线/金属粗糙度/遮蔽贴图被丢弃；贴图绘制在 Blender |
 | 灯光 | UNSUPPORTED | 无灯光对象 | DOC CAPABILITY_MATRIX §1（FOUND）；DOC round-trip（lights dropped）| 0.4.7 | Blender 负责 |
-| 摄像机 | UNSUPPORTED（场景对象）| 无场景相机；只有 PNG 预览固定视角；native 另有 `--camera frame.json` 仅渲染视角 | FOUND CAPABILITY_MATRIX；DOC cli render | 0.4.7 | `--camera` 不是动画相机 |
+| 摄像机 | UNSUPPORTED | 无场景相机对象；只有 PNG 预览固定视角；native 另有 `--camera frame.json` 仅渲染视角 | FOUND CAPABILITY_MATRIX；DOC cli render | 0.4.7 | 无场景相机对象；`--camera` 不是动画相机 |
 | 动画 | UNSUPPORTED | 无关键帧/轨道；GLB animations=0 | DOC round-trip；FOUND 实测 | 0.4.7 | Blender/下游负责 |
 | 关键帧 | UNSUPPORTED | 无 | SRC GBNF/DOC | 0.4.7 | — |
 | 骨骼 | UNSUPPORTED | 规格无 armature/bone/weights/skinning | DOC round-trip；FOUND CAPABILITY_MATRIX | 0.4.7 | BoneDry（另一个项目）非 Sculta |
@@ -180,9 +186,10 @@
 
 ## 状态汇总计数（本矩阵逐项）
 
-- 基础几何 10 项、曲线曲面 13 项、实体建模 19 项、参数化 11 项、拓扑质量 12 项、装配 11 项、导入导出 9 行、CLI/WASM/MCP 12 项、材质动画渲染 10 项。
-- `UNSUPPORTED` 明确项：曲线偏移（UNVERIFIED 见下）、几何约束/草图约束/约束求解/特征依赖树（参数化）、装配约束/装配运动关系（装配）、FBX（格式）、灯光/摄像机场景对象/动画/关键帧/骨骼/视频输出（渲染动画）。
-- `UNVERIFIED` 明确项：曲线偏移（无 offset API）、独立非平面曲面质量、独立 fillet 精度、原生二进制行为（本环境无 Rust）。
+- 基础几何 10 项、曲线曲面 13 项、实体建模 17 项、参数化 11 项、拓扑质量 11 项（另：外部工具检查 1 项，单列，不计入 Sculta 能力状态）、装配 11 项、导入导出 9 行、CLI/WASM/MCP 10 项（另：环境说明 1 项，单列，不计入能力状态）、材质动画渲染 10 项。
+- 状态列严格使用四态：`SUPPORTED` / `PARTIAL` / `UNSUPPORTED` / `UNVERIFIED`；状态解释（如“以 bevel 实现”“仅 Native”）写在限制列，不写入状态列。
+- `UNSUPPORTED` 明确项：几何约束/草图约束/约束求解/特征依赖树（参数化）、装配约束/装配运动关系（装配）、FBX（格式）、灯光/摄像机场景对象/动画/关键帧/骨骼/视频输出（渲染动画）。
+- `UNVERIFIED` 明确项：曲线偏移（0.4.7 未发现 offset API，但未发现 API 不足以证明功能绝对不存在，故既非 PARTIAL 亦非 UNSUPPORTED）、独立非平面曲面质量、独立 fillet 精度、原生二进制行为（本环境无 Rust）。
 - 冲突记录：MCP token 预算（README 900 / connect 721 / agent-setup <800）与 WASM 体积（官方 ~0.8MB / 实测 raw 1.70MB）为文档口径差异，分别记录，不掩盖（FOUND GAP-003/004）。
 
 > 本矩阵为能力研究结论，不替代实际复杂模型建模验收；下一阶段测试计划见 `NEXT_GEOMETRY_TEST_PLAN.md`。

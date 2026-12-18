@@ -16,6 +16,20 @@
 | npm latest | `0.4.7`（versions: 0.0.0-stage, 0.4.6, 0.4.7） | FOUND 同上 |
 | 许可证 | GPL-3.0-or-later | `PKG/package.json`、`PKG/LICENSE` |
 
+### 1.1 软件包来源与远程可复核（FIX-01 补充）
+
+| 项 | 值 | 来源 |
+|---|---|---|
+| npm 包名及版本 | `sculta-3d@0.4.7` | npm registry 元数据 `https://registry.npmjs.org/sculta-3d/0.4.7`（2026-12-18 只读查询）|
+| npm 官方 tarball URL | `https://registry.npmjs.org/sculta-3d/-/sculta-3d-0.4.7.tgz` | npm `dist.tarball` |
+| `dist.integrity` | `sha512-oeWFnEh7Hopje/6h5GTnkAQCjExSiFHFs/9YKz3mlsMg93T00QEtr/w9lucLIJvlmY+zWeDGt5iK+vtElJ0lOg==` | npm `dist.integrity`；与本地 `.sculta-env/package-lock.json` 逐字符一致 |
+| 原始 tarball SHA256 | **UNVERIFIED**（本地无 tarball，本任务不重新下载/安装）| — |
+| GitHub tag `v0.4.7` commit | `72f85d57e766fcaab7cf7d23e638c77cd653566a` | GitHub API `repos/wrong-nebula/sculta/git/ref/tags/v0.4.7`（`object.type=commit`，2026-12-18 只读查询）；与 Foundation01 §2 记录一致 |
+| 官方仓库 / tag URL | `https://github.com/wrong-nebula/sculta`；`https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7` | `PKG/package.json` `repository`；GitHub Release |
+| 本地 package.json 关键字段 | `version=0.4.7`、`license=GPL-3.0-or-later`、`bin`（sculta/sculta-3d → `bin/sculta.mjs`；sculta-mcp/sculta-3d-mcp → `bin/sculta-mcp.mjs`）、`exports` 多入口、`repository=git+https://github.com/wrong-nebula/sculta.git` | SRC `PKG/package.json` |
+
+> 本地 `PKG` 位于 `tools/ScultaFoundation01/.sculta-env/node_modules/sculta-3d/`，不入 Git 跟踪；第三方可用 npm 官方 tarball + `dist.integrity` 或 GitHub tag `v0.4.7` commit 独立复核 0.4.7 源码。
+
 ## 2. CLI（`PKG/bin/sculta.mjs`，Native 与 WASM 共用同一语言/内核）
 
 来源：`PKG/docs/reference/cli.md` + LIVE `sculta --help`
@@ -172,7 +186,8 @@
 
 ## 7. 不支持 / 无证据项（不编造）
 
-- 无独立 `fillet`、曲线 `offset`、草图/几何约束求解、装配约束/运动、关键帧/骨骼/灯光/场景相机/视频导出 API。
+- 无独立 `fillet`、草图/几何约束求解、装配约束/运动、关键帧/骨骼/灯光/场景相机/视频导出 API。
+- 未发现曲线 `offset` API（属 `UNVERIFIED`，未发现 API 不等同于明确不支持）。
 - WASM CLI 无 `inspect <mesh>`（native-only）。
 - STEP 导入非核心功能（需 opt-in `sculta-cad` crate，本环境不可用）。
 - `.blend` 仅导出（经 Blender 桥接），不可读取。

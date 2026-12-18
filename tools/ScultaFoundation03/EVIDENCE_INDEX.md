@@ -5,6 +5,23 @@
 - 证据等级：`SRC`（包内源码/类型/GBNF）/ `DOC`（0.4.7 官方参考文档）/ `LIVE`（本地 CLI 只读命令）/ `FOUND`（Foundation01/02 既有实测）
 - 说明：本索引把关键结论映射到一手来源；所有 PKG 路径均已在研究时确认真实存在。
 
+## 0. 软件包来源与远程可复核信息（FIX-01 补充）
+
+`PKG` 为本地安装目录，GitHub 仓库无法直接读取 `node_modules` 内文件；第三方可凭以下公开来源独立复核 `sculta-3d@0.4.7` 源码（不提交 node_modules / 大二进制）。npm registry 与 GitHub tag 元数据于 2026-12-18 只读查询。
+
+| 项 | 值 | 来源 / 状态 |
+|---|---|---|
+| npm 包名及版本 | `sculta-3d@0.4.7` | npm registry 元数据 `https://registry.npmjs.org/sculta-3d/0.4.7`；本地 `PKG/package.json` 一致 |
+| npm 官方 tarball URL | `https://registry.npmjs.org/sculta-3d/-/sculta-3d-0.4.7.tgz` | npm registry `dist.tarball`（2026-12-18 只读查询）|
+| npm `dist.integrity` | `sha512-oeWFnEh7Hopje/6h5GTnkAQCjExSiFHFs/9YKz3mlsMg93T00QEtr/w9lucLIJvlmY+zWeDGt5iK+vtElJ0lOg==` | npm registry `dist.integrity`；与本地 `.sculta-env/package-lock.json` 的 `integrity` 逐字符一致 |
+| npm `dist.shasum`（SHA-1） | `fef76050691acdfe3a6f47f339324ac0bef665c5` | npm registry `dist.shasum`（非 SHA256）|
+| 原始 tarball SHA256 | **UNVERIFIED** | 本地无已保存的 `sculta-3d-0.4.7.tgz`；本任务不重新下载/安装，故无法计算 SHA256 |
+| 本地安装来源（mirror） | `https://registry.npmmirror.com/sculta-3d/-/sculta-3d-0.4.7.tgz` | 本地 `.sculta-env/package-lock.json` `resolved`；其 `integrity` 与 npm 官方一致，可交叉印证镜像 tarball 与官方同内容 |
+| GitHub 官方 tag `v0.4.7` commit SHA | `72f85d57e766fcaab7cf7d23e638c77cd653566a` | GitHub API `https://api.github.com/repos/wrong-nebula/sculta/git/ref/tags/v0.4.7`（2026-12-18 只读查询，`object.type=commit`）；与 Foundation01 `SCULTA_OVERVIEW.md §2` 记录一致 |
+| 官方仓库 / tag URL | `https://github.com/wrong-nebula/sculta`；`https://github.com/wrong-nebula/sculta/releases/tag/v0.4.7`；`https://github.com/wrong-nebula/sculta/tree/v0.4.7` | `PKG/package.json` `repository` / `homepage`；GitHub Release 页 |
+| 本地 package.json 关键字段 | `name=sculta-3d`、`version=0.4.7`、`license=GPL-3.0-or-later`、`bin={sculta,sculta-3d→bin/sculta.mjs; sculta-mcp,sculta-3d-mcp→bin/sculta-mcp.mjs}`、`exports` 多入口（node/edge/workerd/browser + wasm）、`repository=git+https://github.com/wrong-nebula/sculta.git` | SRC `PKG/package.json`（本地安装包）|
+| 离线复核方式 | 用 npm 官方 tarball URL 下载后校验 `dist.integrity`（SHA-512），或取 GitHub tag `v0.4.7` commit `72f85d57…` 源码 | 远程可复核；本任务不执行下载/安装 |
+
 ## 1. 版本来源
 
 | 结论 | 等级 | 来源 | 位置 |
@@ -25,7 +42,7 @@
 | 曲线/曲面/deform/remesh/scene 算子清单 | LIVE | `node PKG/bin/sculta.mjs spec --topic <name>` | deform/curves/uv/normals/remesh/scene 六个 topic |
 | GBNF 完整语法（pipe-op 全集、def、列表推导）| SRC | `PKG/grammar/sculta_pipe.gbnf` | 全文 47 行 |
 | JS API 函数与 TypeScript 类型 | SRC | `PKG/lib/index.d.ts`、`PKG/docs/reference/apis.md` | §Top-level functions / §Exported types |
-| 无独立 fillet/曲线 offset/约束求解/装配运动 API | SRC | `PKG/grammar/sculta_pipe.gbnf` + `PKG/docs/reference/apis.md` | pipe-op 全集与 API 清单中无对应条目 |
+| 无独立 fillet/约束求解/装配运动 API；未发现曲线 offset API（属 UNVERIFIED，不等同不支持）| SRC | `PKG/grammar/sculta_pipe.gbnf` + `PKG/docs/reference/apis.md` | pipe-op 全集与 API 清单中无对应条目；曲线 offset 结论按 UNVERIFIED 口径记录 |
 
 ## 3. 参数化 / 拓扑质量
 
@@ -36,6 +53,7 @@
 | 不变量字段（watertight/NM/B/winding/degenerate/volume/genus…）| SRC | `PKG/lib/index.d.ts`（ScultaInvariants）| 类型定义 |
 | 不变量严格阈值（WT/NM=0、紧凑度 1e-9、退化 1e-12）| DOC | `PKG/docs/reference/language-and-formats.md` | §Invariant metrics |
 | watertight/NM/边界检查为 Sculta 原生；Blender 焊接后检查为外部 | FOUND | `tools/ScultaFoundation01/CAPABILITY_MATRIX.md` | §1 拓扑检查行 |
+| 自交检测为 0.4.7 原生能力：lint 码 `SELF_INTERSECTION`（warn）+ `--strict` 门禁拒绝自交（exit 3）| DOC + SRC | `PKG/docs/reference/cli.md`、`PKG/docs/how-to/units-and-mesh-processing.md`、`PKG/wasm/sculta.wasm` | §Lint codes（`SELF_INTERSECTION`）/ §Exit codes；strict 说明段；wasm 内含该码字符串；精确面级相交计数/位置无独立数值字段（d.ts invariants 无该项）|
 
 ## 4. 装配 / 导入导出 / CLI-MCP
 

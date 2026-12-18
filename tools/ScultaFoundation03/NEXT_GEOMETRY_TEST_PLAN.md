@@ -19,7 +19,8 @@
 - **所需几何能力**：`cyl`/`pipe` 原语、`cut(b,at=[...])` 批量孔、`radial`/列表推导、`bevel`、`units("mm")`、`--scene`。
 - **已知 API 支持**：全部 SUPPORTED（0.4.7 DOC + FOUND 实测：基础 16 图元、孔阵列、法兰套筒）。
 - **主要风险**：孔径/PCD 精度依赖 segs；多部件原点语义（GAP-018）；边缘倒角顺序。
-- **验收指标**：外径/厚/中心孔/6×孔/PCD/60° 均在公差内；watertight=true、NM=0、B=0、degenerate=0、components=1、genus=孔数；GLB 被 Blender/Three.js 解析尺寸一致。
+- **验收指标**：外径/厚/中心孔/6×孔/PCD/60° 均在公差内；watertight=true、NM=0、B=0、degenerate=0、components=1；GLB 被 Blender/Three.js 解析尺寸一致。
+- **拓扑理论预期（非实测结果）**：按设计规格（1 个中心通孔 Ø30 + 6 个 Ø10 螺栓通孔，PCD 72 mm、均布 60°），7 个独立贯穿孔对应 `genus` 的理论预期值 = 7（`genus` 为 Sculta 原生不变量）。该数值仅为测试设计的理论预期，不是实测结果；若模型存在其他连通结构、盲孔/非贯穿孔或附加通道，必须重新计算预期；实际验收以真实模型拓扑与观测值为准，并在测试报告中如实记录。
 - **为何先测**：已有可对照的真实证据（EXEC-04 用户本机 GLB），可立即校验测试脚本本身是否正确，排除环境误差。
 
 ## 2. 轴承座（Bearing Housing）
@@ -37,7 +38,8 @@
 - **所需几何能力**：`bezier`/`nurbs`/`arc_tube`、`sweep(profile2d,path3d,scale_end,twist,closed)`、`tube`、`cut`（内腔）。
 - **已知 API 支持**：`sweep` SUPPORTED（DOC+FOUND 冒烟）；曲线路径 SUPPORTED；**高曲率扫掠精度 UNVERIFIED**（SCULTA-GAP-007/009）。
 - **主要风险**：平行传输扫掠在急弯处的自交/退化；内腔与外壁布尔；多面体离散导致壁厚不均。
-- **验收指标**：弯曲半径/管径/壁厚符合设计；扫掠段 watertight、NM=0；截面沿路径连续；无自交（SELF_INTERSECTION=0）；端点可与直管 `add` 连接。
+- **验收指标**：弯曲半径/管径/壁厚符合设计；扫掠段 watertight、NM=0；截面沿路径连续；无自交（`SELF_INTERSECTION=0`）；端点可与直管 `add` 连接。
+- **自交检测归属与方法**：`SELF_INTERSECTION` 为 Sculta 0.4.7 **原生** lint 诊断码（warn，`sculta lint` / `eval --critique` / MCP `inspect({ lint: true })` 报告；证据 `docs/reference/cli.md §Lint codes`），并由 `--strict` 门禁拒绝自交结果（exit 3，证据 `cli.md §Exit codes`、`docs/how-to/units-and-mesh-processing.md`）。0.4.7 未暴露精确面级相交计数/位置的独立数值 API（`lib/index.d.ts` invariants 无自交字段）；若测试阶段需要独立外部复检，候选工具/方法（如 Blender 4.5.10 bmesh 自交检测）留待后续测试阶段确定，本次不执行。测试报告必须区分 Sculta 原生检查结果与外部检查结果。
 - **为何此时测**：曲线/扫掠是本矩阵中“明确 API 存在但精度边界未验证”的代表，适合单独隔离测试，避免与法兰/轴承座的实体布尔风险混淆。
 
 ## 4. 机械壳体（Mechanical Enclosure）
