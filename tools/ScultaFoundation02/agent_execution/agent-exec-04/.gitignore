@@ -1,0 +1,15 @@
+# 动态验证输出（每次运行重写，含时间戳；被证据索引排除）
+evidence/validation_run.json
+
+# 本地隔离配置 / 依赖 / 凭据（绝不提交）
+.local/
+node_modules/
+**/auth*.json
+**/*.token
+**/*.cookie
+**/*.pem
+**/*.key
+
+# Python / 缓存
+__pycache__/
+*.pyc
