@@ -1,4 +1,6 @@
-# TASK_REPORT — TASK-SCULTA-03-GEOMETRY-02（阶段 A）
+# TASK_REPORT — TASK-SCULTA-03-GEOMETRY-02-FIX-01（阶段 A 验证工具修正）
+
+> 本文件在原阶段 A 报告基础上同步 FIX-01 修正。修正仅涉及验证工具、静态检查与文档；模型几何设计、正式 GLB 与真实建模状态均未改变。
 
 ## 结论
 
@@ -10,9 +12,9 @@
 
 | 项 | 值 |
 |---|---|
-| 已验收基线分支 | `tools/sculta-foundation-03-flange-01-archive-01` |
-| 归档提交 / 创建基线 | `956d576a820500477f19bf43def219a7c52ad81d`（远程 HEAD 已核对一致）|
-| 新任务分支 | `tools/sculta-foundation-03-bearing-housing-01` |
+| 原任务最终 HEAD / FIX 创建基线 | `360abf86214e300e8bd144c4d18044ca48b44354`（远程 HEAD 已核对一致）|
+| 原任务分支（未改动）| `tools/sculta-foundation-03-bearing-housing-01` |
+| FIX 分支 | `tools/sculta-foundation-03-bearing-housing-01-fix-01` |
 | 任务目录 | `tools/ScultaFoundation03/geometry/bearing-housing-01/` |
 | main | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（未改动）|
 | 工作区 | 创建分支前 tracked 干净；历史未跟踪文件未触碰 |
@@ -40,14 +42,15 @@
 | `scripts/import_blender.py` | 真实 bpy GLB 导入；输出米制与正确毫米尺寸 |
 | `scripts/parse_threejs.mjs` | 真实 GLTFLoader.parse；WebGL 固定 NOT_TESTED |
 | `scripts/validate_evidence.mjs` | 11 项证据存在/字节/SHA256/GLB 头/输入哈希/下游状态 |
-| `scripts/static_check.mjs` | 阶段 A 只读静态检查，不执行建模 |
+| `scripts/static_check.mjs` | 阶段 A 只读静态检查，不执行建模（FIX-01 扩至 20 项）|
+| `scripts/synthetic_test.mjs` | FIX-01 纯合成边界测试，只驱动 `validate_evidence.mjs`，不跑建模 |
 | `run_local.ps1` | 纯 ASCII 本机执行入口，逐步严格传播退出码 |
 | `EVIDENCE_INDEX.md` | 阶段 B 证据登记表（状态均为待生成）|
 | `.gitignore` | 仅排除临时重定向与 Python 缓存，确保 GLB 入库 |
 
 ## 静态检查结果
 
-`node scripts/static_check.mjs`：exit 0，`overall=PASS`，`PASS=14 / FAIL=0`。脚本只做文本与语法检查，不执行 Sculta/Blender/Three.js，不生成 GLB，不消耗 Token。
+`node scripts/static_check.mjs`：exit 0，`overall=PASS`，`PASS=20 / FAIL=0`（FIX-01 由 14 项扩至 20 项）。脚本只做文本与语法检查，不执行 Sculta/Blender/Three.js，不生成 GLB，不消耗 Token。
 
 | ID | 检查 | 结果 |
 |---|---|---|
@@ -65,15 +68,40 @@
 | A12 | 4 份 `.mjs` `node --check` + Python `py_compile` | PASS |
 | A13 | PowerShell Parser 解析 0 错误 | PASS |
 | A14 | 阶段 A 目录内无正式 GLB | PASS |
+| A15 | 校验器强制必需证据非空 | PASS（FIX-01-A）|
+| A16 | stderr 为唯一可空文件并记录 PRESENT/bytes=0 | PASS（FIX-01-A）|
+| A17 | Blender 4.5.10 门禁 FAIL+非零退出 | PASS（FIX-01-B）|
+| A18 | Three.js 0.160.0 门禁 FAIL+非零退出 | PASS（FIX-01-B）|
+| A19 | 校验器复核下游实际版本 | PASS（FIX-01-B）|
+| A20 | 原有 SHA/GLB/输入/下游校验未削弱 | PASS（FIX-01-C）|
 
 > 静态 PASS 仅说明准备包结构与语法自洽；建模、几何观测、Blender/Three.js 全部仍为 NOT_TESTED。
+
+## FIX-01 合成测试结果
+
+`node scripts/synthetic_test.mjs`：exit 0，`overall=PASS`，**10/10 场景通过**。纯合成数据，不运行 Sculta/Blender/Three.js，不生成正式 GLB，临时目录测试后清理。
+
+| 场景 | 预期 exit | 实际 exit | 结果 |
+|---|---:|---:|---|
+| 全必需文件非空 + stderr 空允许 | 0 | 0 | PASS |
+| stderr 空 | 0 | 0 | PASS |
+| Blender 日志空 | 1 | 1 | PASS |
+| Three.js 日志空 | 1 | 1 | PASS |
+| 必需文件缺失（geometry_check.json）| 1 | 1 | PASS |
+| Blender 版本错误（4.5.11）| 1 | 1 | PASS |
+| Three.js 版本错误（0.161.0）| 1 | 1 | PASS |
+| 输入 SHA 不一致 | 1 | 1 | PASS |
+| GLB 头错误 | 1 | 1 | PASS |
+| WebGL 状态非 NOT_TESTED | 1 | 1 | PASS |
+
+覆盖范围说明：`import_blender.py` / `parse_threejs.mjs` 内部版本门禁需真实 bpy/three 运行时，本合成测试通过 `validate_evidence.mjs` 的下游实际版本复核验证 FAIL 判定，脚本内部门禁由静态检查 A17/A18 覆盖。合成产物 `.synthetic_test_output.json` 与临时目录均 gitignored，不混入阶段 B 证据。
 
 ## 关键脚本审查说明
 
 - `check_geometry.mjs` 不读取 `.sculta`；规格值只用于误差与判定。缺失测量写 `NOT_TESTED`，`overall` 不会因缺项升级为 PASS。
-- `import_blender.py` 使用真实 `bpy.ops.import_scene.gltf`；修正 flange-01 的 `size_mm` 标注问题，同时输出 `size_m` 与换算后的 `size_mm`。
-- `parse_threejs.mjs` 只调用 `GLTFLoader.parse`；`webgl_render` 恒为 `NOT_TESTED`。
-- `validate_evidence.mjs` 要求 geometry/blender/threejs 三项均 PASS 且 WebGL 保持 NOT_TESTED 才输出 PASS。
+- `import_blender.py` 使用真实 `bpy.ops.import_scene.gltf`；修正 flange-01 的 `size_mm` 标注问题，同时输出 `size_m` 与换算后的 `size_mm`。FIX-01：实际版本 triplet 非 4.5.10 时 status=FAIL、exit 4，导入前中止。
+- `parse_threejs.mjs` 只调用 `GLTFLoader.parse`；`webgl_render` 恒为 `NOT_TESTED`。FIX-01：实际版本 triplet 非 0.160.0 时 status=FAIL、exit 2，解析前中止。
+- `validate_evidence.mjs` 要求 geometry/blender/threejs 三项均 PASS、WebGL 保持 NOT_TESTED、必需证据非空（stderr 除外）、下游实际版本匹配才输出 PASS。
 - `run_local.ps1` 纯 ASCII；STEP 0 校验输入 SHA 与 CLI 版本，STEP 1–5 每步非零立即退出。
 
 ## 状态口径（阶段 A 结束）
@@ -91,6 +119,16 @@
 ## 禁止事项复核
 
 未修改 main、法兰归档任务或其证据；未启动弯头/机械壳体；未执行 Token 对照；未把准备阶段冒充建模结果；未宣称原生 fillet；未把设计意图冒充拓扑实测；未做力学/载荷/应力分析；未安装软件或申请额外权限；未修改历史任务结果。
+
+## FIX-01 修正摘要
+
+| 修正 | 内容 |
+|---|---|
+| FIX-01-A | `validate_evidence.mjs` 对 11 项必需文件做非空检查；stderr 为唯一允许空文件并登记 `bytes=0`；空/缺失/错误头/SHA 不匹配/退出码非 0/下游状态不符均 FAIL |
+| FIX-01-B | `import_blender.py` 门禁 4.5.10（exit 4）、`parse_threejs.mjs` 门禁 0.160.0（exit 2）；`validate_evidence.mjs` 复核下游实际版本；版本判定基于实际值非静态注释 |
+| FIX-01-C | `static_check.mjs` 增 A15-A20（20/20 PASS）；`synthetic_test.mjs` 10 场景纯合成测试 10/10 PASS |
+
+未修改 `bearing_housing.sculta` 几何设计；未生成正式 GLB；未执行 Sculta/Blender/Three.js；未重跑 Agent；未消耗模型 Token；未启动阶段 B。
 
 ## 提交
 

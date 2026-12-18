@@ -1,12 +1,15 @@
-# TASK-SCULTA-03-GEOMETRY-02 - real Blender 4.5.x GLB import check.
+# TASK-SCULTA-03-GEOMETRY-02 - real Blender 4.5.10 GLB import check.
 # Run: blender --background --python scripts/import_blender.py -- <output_json_path>
 # REAL bpy import only; never reconstructs geometry.
+# FIX-01-B: Blender version must be exactly 4.5.10; mismatch => status=FAIL,
+#           non-zero exit, with required_version and actual version recorded.
 # Exit codes: 0 = import succeeded with >=1 mesh; 1 = exception;
-#             2 = GLB missing; 3 = no mesh after import.
+#             2 = GLB missing; 3 = no mesh after import; 4 = version mismatch.
 
 import bpy
 import sys
 import os
+import re
 import json
 import traceback
 
@@ -18,13 +21,72 @@ TASK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GLB = os.path.join(TASK, 'evidence', 'raw', 'sculta', 'bearing_housing.glb')
 OUT = os.path.join(TASK, out_rel)
 
+REQUIRED_VERSION = '4.5.10'
+
 result = {
     'task': 'TASK-SCULTA-03-GEOMETRY-02',
     'tool': 'import_blender.py',
+    'fix': 'FIX-01',
     'glb_path': 'evidence/raw/sculta/bearing_housing.glb',
+    'required_version': REQUIRED_VERSION,
+    'blender_version': None,
+    'version_ok': False,
     'status': 'RUNNING',
 }
 exit_code = 0
+
+
+def version_matches(actual):
+    # Numeric dotted-triplet match. Blender reports "4.5.10 LTS"; the LTS tag
+    # is a channel label, not a version change. The triplet must be exactly
+    # 4.5.10, so "4.5.11" / "4.6.0" still FAIL.
+    if not isinstance(actual, str):
+        return False
+    m = re.match(r'^(\d+\.\d+\.\d+)', actual.strip())
+    return bool(m) and m.group(1) == REQUIRED_VERSION
+
+
+def do_import():
+    global result
+    bpy.ops.object.select_all(action='SELECT')
+    bpy.ops.object.delete(use_global=False)
+    for m in list(bpy.data.meshes):
+        bpy.data.meshes.remove(m)
+    # REAL GLB import
+    bpy.ops.import_scene.gltf(filepath=GLB)
+    meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
+    result['object_count'] = len(meshes)
+    mesh_stats = []
+    all_coords = []
+    for o in meshes:
+        me = o.data
+        vs = [o.matrix_world @ v.co for v in me.vertices]
+        all_coords.extend([(v.x, v.y, v.z) for v in vs])
+        mesh_stats.append({
+            'name': o.name,
+            'vertices': len(me.vertices),
+            'edges': len(me.edges),
+            'polygons': len(me.polygons),
+        })
+    result['mesh_stats'] = mesh_stats
+    if all_coords:
+        xs = [c[0] for c in all_coords]
+        ys = [c[1] for c in all_coords]
+        zs = [c[2] for c in all_coords]
+        # glTF import into Blender: units are meters, Z-up.
+        result['bbox_min_m'] = [min(xs), min(ys), min(zs)]
+        result['bbox_max_m'] = [max(xs), max(ys), max(zs)]
+        result['size_m'] = [max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)]
+        # Correct mm conversion (flange-01 had a mislabelled size_mm field).
+        result['size_mm'] = [v * 1000.0 for v in result['size_m']]
+    if not meshes:
+        result['status'] = 'FAIL'
+        result['error'] = 'no mesh after import'
+        return 3
+    result['status'] = 'PASS'
+    result['FINISH'] = True
+    return 0
+
 
 try:
     if not os.path.isfile(GLB):
@@ -33,45 +95,16 @@ try:
         exit_code = 2
     else:
         result['blender_version'] = bpy.app.version_string
+        result['version_ok'] = version_matches(bpy.app.version_string)
         result['glb_bytes'] = os.path.getsize(GLB)
-        bpy.ops.object.select_all(action='SELECT')
-        bpy.ops.object.delete(use_global=False)
-        for m in list(bpy.data.meshes):
-            bpy.data.meshes.remove(m)
-        # REAL GLB import
-        bpy.ops.import_scene.gltf(filepath=GLB)
-        meshes = [o for o in bpy.context.scene.objects if o.type == 'MESH']
-        result['object_count'] = len(meshes)
-        mesh_stats = []
-        all_coords = []
-        for o in meshes:
-            me = o.data
-            vs = [o.matrix_world @ v.co for v in me.vertices]
-            all_coords.extend([(v.x, v.y, v.z) for v in vs])
-            mesh_stats.append({
-                'name': o.name,
-                'vertices': len(me.vertices),
-                'edges': len(me.edges),
-                'polygons': len(me.polygons),
-            })
-        result['mesh_stats'] = mesh_stats
-        if all_coords:
-            xs = [c[0] for c in all_coords]
-            ys = [c[1] for c in all_coords]
-            zs = [c[2] for c in all_coords]
-            # glTF import into Blender: units are meters, Z-up.
-            result['bbox_min_m'] = [min(xs), min(ys), min(zs)]
-            result['bbox_max_m'] = [max(xs), max(ys), max(zs)]
-            result['size_m'] = [max(xs) - min(xs), max(ys) - min(ys), max(zs) - min(zs)]
-            # Correct mm conversion (flange-01 had a mislabelled size_mm field).
-            result['size_mm'] = [v * 1000.0 for v in result['size_m']]
-        if not meshes:
+        if not result['version_ok']:
+            # FIX-01-B: stop before import; never overwrite FAIL with PASS.
             result['status'] = 'FAIL'
-            result['error'] = 'no mesh after import'
-            exit_code = 3
+            result['error'] = ('Blender version mismatch: required %s, got %s'
+                               % (REQUIRED_VERSION, bpy.app.version_string))
+            exit_code = 4
         else:
-            result['status'] = 'PASS'
-            result['FINISH'] = True
+            exit_code = do_import()
 except Exception as e:
     result['status'] = 'FAIL'
     result['exception'] = str(e)

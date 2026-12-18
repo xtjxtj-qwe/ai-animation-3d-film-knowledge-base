@@ -38,10 +38,15 @@
 
 ## D. 校验要求（阶段 B 后执行）
 
-- 11 项必需文件存在、字节数 >0（stderr 可为空）、SHA256 真实计算。
+- 11 项必需文件存在、SHA256 真实计算；**唯一允许为空的是 `stderr.txt`**（登记 `bytes=0`、`empty_allowed=true`），其余 10 项必须 `bytes>0`，否则 FAIL（FIX-01-A）。
 - GLB 头：`magic=glTF`、`version=2`、`declared=actual`。
 - Sculta `exit_code=0`；`run_meta.input_sha256` 必须等于 authored SHA。
 - stdout 必须含 `"ok":true` 与 `"parts"` observation。
 - `geometry_check.overall=PASS`、`blender_import.status=PASS`、`threejs_parse.status=PASS`、`threejs_parse.webgl_render=NOT_TESTED`。
+- **版本门禁（FIX-01-B）**：`blender_import.json` 的实际 `blender_version` triplet 必须为 `4.5.10`；`threejs_parse.json` 的实际 `three_version` triplet 必须为 `0.160.0`；`validate_evidence.mjs` 复核两者，任一不符即 FAIL。`import_blender.py` / `parse_threejs.mjs` 自身在版本不符时写 `status=FAIL` 并返回非零退出码（4 / 2），记录实际版本与要求版本。
 - GLB 必须进入 Git 证据目录；根 `.gitignore` 的 `*.log` 规则由本目录 `.gitignore` 白名单覆盖。
 - 任何缺失项保持 `NOT_TESTED` / `FAIL`，不写入虚构值。
+
+## E. FIX-01 合成测试产物（不入库）
+
+`scripts/synthetic_test.mjs` 输出 `.synthetic_test_output.json`（gitignored），临时目录 `.synthetic-test/` 测试后清理。10 场景纯合成测试 10/10 PASS，不混入本表任何阶段 B 正式证据。

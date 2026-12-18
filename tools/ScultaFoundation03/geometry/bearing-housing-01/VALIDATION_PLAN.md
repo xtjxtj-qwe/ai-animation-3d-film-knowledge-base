@@ -64,13 +64,32 @@ G3 整体高度为信息项；G14 加强筋数量以 `|N.z|>0.7` 的端盖面聚
 | 项目 | 环境 | 判定 |
 |---|---|---|
 | GLB 导出 | Sculta 0.4.7 `--strict --json --critique --scene --out` | exit 0 + 头 `glTF`/v2/长度一致 |
-| Blender 导入 | 4.5.10 LTS | 真实 `bpy.ops.import_scene.gltf`，`status=PASS`，exit 0 |
-| Three.js 解析 | 0.160.0 | `GLTFLoader.parse` 成功 ≥1 mesh，`status=PASS`，exit 0 |
+| Blender 导入 | 4.5.10 LTS | 真实 `bpy.ops.import_scene.gltf`，`status=PASS`，exit 0，**实际版本 triplet 必须为 4.5.10** |
+| Three.js 解析 | 0.160.0 | `GLTFLoader.parse` 成功 ≥1 mesh，`status=PASS`，exit 0，**实际版本 triplet 必须为 0.160.0** |
 | WebGL 渲染 | 不执行 | `NOT_TESTED` |
+
+### 5.1 版本门禁（FIX-01-B）
+
+- 版本判定基于**实际报告值**，不依赖脚本注释或静态常量声明。
+- Blender：`bpy.app.version_string` 的数字 triplet 必须精确为 `4.5.10`；`4.5.10 LTS` 的 LTS 为发行渠道标签、可接受，但 `4.5.11` / `4.6.0` 必须 FAIL。不匹配时 `import_blender.py` 写 `status=FAIL`、记录 `required_version` 与实际 `blender_version`、exit 4，且不执行导入。
+- Three.js：`package.json` 实际版本 triplet 必须精确为 `0.160.0`；不匹配时 `parse_threejs.mjs` 写 `status=FAIL`、记录实际 `three_version`、exit 2，且不执行解析。
+- `validate_evidence.mjs` 再次从 `blender_import.json` / `threejs_parse.json` 读取**实际版本**复核，任一不符即 FAIL，防止报告被错误标 PASS。
 
 ## 6. 证据完整性
 
-`validate_evidence.mjs` 检查 11 项必需文件：存在、字节数、SHA256、GLB 头、Sculta exit 0、输入脚本 SHA 与 `run_meta.input_sha256` 一致、stdout observation、三份下游报告状态。
+`validate_evidence.mjs` 检查 11 项必需文件：存在、**字节数非空**、SHA256、GLB 头、Sculta exit 0、输入脚本 SHA 与 `run_meta.input_sha256` 一致、stdout observation、三份下游报告状态、下游实际版本。
+
+### 6.1 非空规则（FIX-01-A）
+
+- 唯一允许为空的必需文件：`evidence/raw/sculta/stderr.txt`。
+- 其余 10 项必需文件必须存在且 `bytes > 0`；任一为空即 FAIL。
+- 空文件在 manifest 中登记为 `status=PRESENT`、`bytes=0`、`empty_allowed=true`（stderr），不因空值单独导致失败。
+- 缺失文件登记 `status=MISSING` 并 FAIL。
+
 证据类型分为 `raw_machine`（用户本机原始输出）、`generated_check`（脚本输出）、`authored_input`（模型源）。人工回传摘要必须单独标注，不混入原始机器证据。
 
-`PASS` 只表示证据完整且三项下游检查通过；不替代几何质量判定，也不代表 WebGL 渲染。
+`PASS` 只表示证据完整、非空、版本匹配且三项下游检查通过；不替代几何质量判定，也不代表 WebGL 渲染。
+
+## 7. FIX-01 合成测试口径
+
+`scripts/synthetic_test.mjs` 用**纯合成数据**通过 `EVIDENCE_ROOT` 覆盖验证 `validate_evidence.mjs`，覆盖 10 个边界场景：全非空、stderr 空允许、Blender 日志空、Three.js 日志空、必需文件缺失、Blender 版本错误、Three.js 版本错误、输入 SHA 不一致、GLB 头错误、WebGL 非 NOT_TESTED。合成数据是字节桩，不运行 Sculta/Blender/Three.js、不生成正式 GLB，测试后临时目录自动清理。`import_blender.py` / `parse_threejs.mjs` 内部版本门禁因需真实运行时，由 `static_check.mjs` A17/A18 做结构回归。

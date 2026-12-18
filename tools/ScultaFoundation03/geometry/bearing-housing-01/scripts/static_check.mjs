@@ -28,6 +28,8 @@ const model = read('bearing_housing.sculta') || '';
 const check = read('scripts/check_geometry.mjs') || '';
 const ps1 = read('run_local.ps1') || '';
 const ev = read('scripts/validate_evidence.mjs') || '';
+const blenderPy = read('scripts/import_blender.py') || '';
+const threeJs = read('scripts/parse_threejs.mjs') || '';
 
 // 2. model parameters
 const specPairs = [
@@ -135,12 +137,66 @@ const glbs = [];
 (function walk(d, rel = '') {
   for (const e of fs.readdirSync(d, { withFileTypes: true })) {
     const r = rel ? rel + '/' + e.name : e.name;
+    // Synthetic test sandbox holds a GLB byte stub only; exclude it so a
+    // concurrent synthetic run cannot produce a false A14 failure.
+    if (e.isDirectory() && r === '.synthetic-test') continue;
     const p = path.join(d, e.name);
     if (e.isDirectory()) walk(p, r);
     else if (e.name.toLowerCase().endsWith('.glb')) glbs.push(r);
   }
 })(TASK);
-add('A14', 'no formal GLB produced in Stage A', glbs.length === 0 ? 'PASS' : 'FAIL', glbs.length ? glbs.join(', ') : 'none');
+add('A14', 'no formal GLB produced in Stage A (excludes synthetic sandbox)', glbs.length === 0 ? 'PASS' : 'FAIL', glbs.length ? glbs.join(', ') : 'none');
+
+// FIX-01-C: regression checks for the two audit findings.
+// A15: non-empty required-evidence check present in the validator.
+const emptyCheck = /b\s*===\s*0\s*&&\s*!EMPTY_OK\.has\(rel\)/.test(ev)
+  && /empty required evidence/.test(ev)
+  && /const EMPTY_OK\s*=\s*new Set\(\['evidence\/raw\/sculta\/stderr\.txt'\]\)/.test(ev);
+add('A15', 'validator enforces non-empty required evidence', emptyCheck ? 'PASS' : 'FAIL',
+  'empty_guard for bytes===0 outside stderr allowlist');
+
+// A16: stderr is the sole allowed-empty file and is still recorded PRESENT/bytes.
+const stderrOnly = (ev.match(/EMPTY_OK\s*=\s*new Set\(\[([^\]]*)\]\)/) || [])[1] || '';
+const stderrEmptyOk = /stderr\.txt/.test(stderrOnly) && (stderrOnly.match(/'/g) || []).length === 2
+  && /empty_allowed:\s*EMPTY_OK\.has\(rel\)/.test(ev) && /empty:\s*files\.filter/.test(ev);
+add('A16', 'stderr sole allowed-empty file, recorded PRESENT bytes=0', stderrEmptyOk ? 'PASS' : 'FAIL',
+  `allowlist=[${stderrOnly.trim()}]`);
+
+// A17: Blender version gate = 4.5.10 with FAIL status + non-zero exit.
+const blVer = /REQUIRED_VERSION\s*=\s*'4\.5\.10'/.test(blenderPy)
+  && /version_matches\(bpy\.app\.version_string\)/.test(blenderPy)
+  && /result\['status'\]\s*=\s*'FAIL'/.test(blenderPy)
+  && /exit_code\s*=\s*4/.test(blenderPy)
+  && /if not result\['version_ok'\]/.test(blenderPy)
+  && /do_import\(\)/.test(blenderPy) && /else:\s*\n\s*exit_code\s*=\s*do_import\(\)/.test(blenderPy);
+add('A17', 'Blender 4.5.10 gate: FAIL + non-zero exit on mismatch', blVer ? 'PASS' : 'FAIL',
+  `required=4.5.10 fail_exit=4 import_guarded=${/do_import\(\)/.test(blenderPy)}`);
+
+// A18: Three.js version gate = 0.160.0 with FAIL status + non-zero exit.
+const thVer = /REQUIRED_VERSION\s*=\s*'0\.160\.0'/.test(threeJs)
+  && /versionMatches\(threePkg\.version\)/.test(threeJs)
+  && /result\.status\s*=\s*'FAIL'/.test(threeJs)
+  && /exitCode\s*=\s*2/.test(threeJs)
+  && /if \(!result\.version_ok\)/.test(threeJs)
+  && /THREE_VERSION_MISMATCH/.test(threeJs);
+add('A18', 'Three.js 0.160.0 gate: FAIL + non-zero exit on mismatch', thVer ? 'PASS' : 'FAIL',
+  `required=0.160.0 fail_exit=2 parse_guarded=${/THREE_VERSION_MISMATCH/.test(threeJs)}`);
+
+// A19: validator re-checks actual versions from downstream JSON (not comments).
+const verRecheck = /REQ_BLENDER\s*=\s*'4\.5\.10'/.test(ev) && /REQ_THREE\s*=\s*'0\.160\.0'/.test(ev)
+  && /normVer\(bl\?\.blender_version\)/.test(ev) && /normVer\(three\?\.three_version\)/.test(ev)
+  && /blenderVerOk/.test(ev) && /threeVerOk/.test(ev)
+  && /versions/.test(ev) && /blenderVerOk\s*&&\s*threeVerOk/.test(ev);
+add('A19', 'validator re-checks downstream actual versions', verRecheck ? 'PASS' : 'FAIL',
+  `blender=4.5.10 threejs=0.160.0 rechecked=${/normVer\(bl/.test(ev)}`);
+
+// A20: original SHA256 / GLB header / input SHA / downstream checks intact.
+const origIntact = /createHash\('sha256'\)/.test(ev) && /magic === 'glTF' && version === 2/.test(ev)
+  && /inputHash\.ok/.test(ev) && /geometry !== 'PASS'/.test(ev)
+  && /blender !== 'PASS'/.test(ev) && /threejs !== 'PASS'/.test(ev)
+  && /webgl !== 'NOT_TESTED'/.test(ev);
+add('A20', 'original SHA/GLB/input/downstream checks not weakened', origIntact ? 'PASS' : 'FAIL',
+  `sha=${/createHash\('sha256'\)/.test(ev)} glb=${/magic === 'glTF'/.test(ev)} input=${/inputHash\.ok/.test(ev)}`);
 
 const counts = results.reduce((a, r) => { a[r.status] = (a[r.status] || 0) + 1; return a; }, {});
 const overall = counts.FAIL ? 'FAIL' : 'PASS';

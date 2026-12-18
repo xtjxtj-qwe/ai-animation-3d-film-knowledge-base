@@ -1,16 +1,23 @@
 #!/usr/bin/env node
-// TASK-SCULTA-03-GEOMETRY-02 - evidence completeness + SHA256 manifest.
-// Runs AFTER stage B. Checks presence, bytes, SHA256, GLB header, exit code,
-// input hash, stdout observation, and downstream report statuses.
-// PASS requires geometry=PASS, blender=PASS, threejs=PASS, webgl=NOT_TESTED.
-// Missing or NOT_TESTED evidence never becomes PASS.
+// TASK-SCULTA-03-GEOMETRY-02-FIX-01 - evidence completeness + SHA256 manifest.
+// Runs AFTER stage B. Checks presence, bytes (non-empty), SHA256, GLB header,
+// exit code, input hash, stdout observation, downstream report statuses, and
+// version policy (Blender 4.5.10 / Three.js 0.160.0).
+// FIX-01-A: every REQUIRED file except stderr.txt must have bytes > 0.
+// FIX-01-B: downstream JSON reports must carry a matching ACTUAL version, not
+//           merely a static comment; mismatches become FAIL.
+// PASS requires geometry=PASS, blender=PASS, threejs=PASS, webgl=NOT_TESTED,
+// both versions matching, no empty required file, no missing evidence.
+// EVIDENCE_ROOT env override exists ONLY for synthetic boundary tests; it never
+// changes the default formal evidence directory.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
 
-const TASK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const TASK = process.env.EVIDENCE_ROOT ? path.resolve(process.env.EVIDENCE_ROOT) : DEFAULT_ROOT;
 const OUT = path.join(TASK, 'evidence/evidence_manifest.json');
 const exists = (rel) => fs.existsSync(path.join(TASK, rel));
 const sha = (rel) => createHash('sha256').update(fs.readFileSync(path.join(TASK, rel))).digest('hex');
@@ -29,6 +36,8 @@ const REQUIRED = [
   'evidence/threejs_parse.json',
   'evidence/geometry_check.json',
 ];
+// FIX-01-A: stderr is the ONLY evidence file allowed to be empty.
+const EMPTY_OK = new Set(['evidence/raw/sculta/stderr.txt']);
 const TYPES = {
   'bearing_housing.sculta': 'authored_input',
   'evidence/raw/sculta/stdout.txt': 'raw_machine',
@@ -47,9 +56,11 @@ const problems = [];
 const files = REQUIRED.map((rel) => {
   if (!exists(rel)) {
     problems.push('missing evidence: ' + rel);
-    return { rel, type: TYPES[rel], status: 'MISSING', bytes: null, sha256: null };
+    return { rel, type: TYPES[rel], status: 'MISSING', bytes: null, sha256: null, empty_allowed: EMPTY_OK.has(rel) };
   }
-  return { rel, type: TYPES[rel], status: 'PRESENT', bytes: bytes(rel), sha256: sha(rel) };
+  const b = bytes(rel);
+  if (b === 0 && !EMPTY_OK.has(rel)) problems.push('empty required evidence: ' + rel);
+  return { rel, type: TYPES[rel], status: 'PRESENT', bytes: b, sha256: sha(rel), empty_allowed: EMPTY_OK.has(rel) };
 });
 
 // GLB header
@@ -97,7 +108,7 @@ if (!stdoutOk) problems.push('stdout lacks ok:true observation JSON');
 
 // downstream statuses
 const readJson = (rel) => {
-  try { return JSON.parse(fs.readFileSync(path.join(TASK, rel), 'utf8')); } catch { return null; }
+  try { return JSON.parse(fs.readFileSync(path.join(TASK, rel), 'utf8').replace(/^\uFEFF/, '')); } catch { return null; }
 };
 const geo = readJson('evidence/geometry_check.json');
 const bl = readJson('evidence/blender_import.json');
@@ -111,16 +122,40 @@ if (blender !== 'PASS') problems.push('blender_import status != PASS');
 if (threejs !== 'PASS') problems.push('threejs_parse status != PASS');
 if (webgl !== 'NOT_TESTED') problems.push('webgl_render must stay NOT_TESTED');
 
+// FIX-01-B: version policy - verify ACTUAL versions carried in downstream JSON.
+const REQ_BLENDER = '4.5.10';
+const REQ_THREE = '0.160.0';
+const normVer = (v) => {
+  const m = typeof v === 'string' ? v.match(/^(\d+\.\d+\.\d+)/) : null;
+  return m ? m[1] : null;
+};
+const blenderActual = normVer(bl?.blender_version);
+const threeActual = normVer(three?.three_version);
+const blenderVerOk = blenderActual === REQ_BLENDER;
+const threeVerOk = threeActual === REQ_THREE;
+if (!blenderVerOk) problems.push('blender version mismatch: required ' + REQ_BLENDER + ', got ' + String(bl?.blender_version ?? 'MISSING'));
+if (!threeVerOk) problems.push('threejs version mismatch: required ' + REQ_THREE + ', got ' + String(three?.three_version ?? 'MISSING'));
+
+const versions = {
+  blender: { required: REQ_BLENDER, actual: bl?.blender_version ?? null, normalized: blenderActual, ok: blenderVerOk },
+  threejs: { required: REQ_THREE, actual: three?.three_version ?? null, normalized: threeActual, ok: threeVerOk },
+};
+
 const counts = {
   required: REQUIRED.length,
   present: files.filter((f) => f.status === 'PRESENT').length,
   missing: files.filter((f) => f.status === 'MISSING').length,
+  empty: files.filter((f) => f.status === 'PRESENT' && f.bytes === 0).map((f) => f.rel),
+  empty_allowed: [...EMPTY_OK],
   problems: problems.length,
 };
-const overall = counts.missing === 0 && problems.length === 0 && glbHeader.ok && exit.ok && inputHash.ok && stdoutOk ? 'PASS' : 'FAIL';
+const overall = counts.missing === 0 && problems.length === 0 && glbHeader.ok && exit.ok
+  && inputHash.ok && stdoutOk && blenderVerOk && threeVerOk ? 'PASS' : 'FAIL';
 const result = {
   task: 'TASK-SCULTA-03-GEOMETRY-02',
   tool: 'validate_evidence.mjs',
+  fix: 'FIX-01',
+  evidence_root: TASK === DEFAULT_ROOT ? 'default' : TASK,
   files,
   missing_evidence: files.filter((f) => f.status === 'MISSING').map((f) => f.rel),
   glb_header: glbHeader,
@@ -128,12 +163,13 @@ const result = {
   input_hash: inputHash,
   stdout_observation_ok: stdoutOk,
   downstream: { geometry, blender, threejs, webgl_render: webgl },
+  versions,
   counts,
   overall,
   problems,
-  note: 'PASS requires complete evidence and geometry/blender/threejs PASS. WebGL remains NOT_TESTED; parse is not render.',
+  note: 'PASS requires complete non-empty evidence, matching versions, and geometry/blender/threejs PASS. WebGL remains NOT_TESTED; parse is not render.',
 };
 fs.mkdirSync(path.dirname(OUT), { recursive: true });
 fs.writeFileSync(OUT, JSON.stringify(result, null, 2));
-console.log(JSON.stringify({ overall, counts, missing: result.missing_evidence, problems, glb: glbHeader, exit, input: inputHash }));
+console.log(JSON.stringify({ overall, counts, missing: result.missing_evidence, problems, glb: glbHeader, exit, input: inputHash, versions }));
 process.exit(overall === 'PASS' ? 0 : 1);
