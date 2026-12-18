@@ -1,0 +1,16 @@
+FIX-05 PRODUCTION GATE TESTS (in-memory only)
+--- CASES ---
+P01.full_valid | result=PASS | pass=true exit=0 overall=OBSERVED primary=OBSERVED | complete measurement + all gates pass -> exit 0
+P02.benchmark_missing | result=PASS | exit=1 reasons=overall_not_observed,benchmark_gate_failed,algorithm_precision_failed,required_checks_not_all_observed,g6_not_observed | benchmark file missing simulated as gate failure -> non-zero
+P03.benchmark_unparsable | result=PASS | exit=1 G6=NOT_TESTED | benchmark JSON unparsable simulated as gate failure -> non-zero
+P04.benchmark_gate_failed | result=PASS | exit=1 reasons=overall_not_observed,benchmark_gate_failed,required_checks_not_all_observed,g6_not_observed | benchmark gate failed -> non-zero
+P05.fit_stability_failed | result=PASS | exit=1 reasons=overall_not_observed,fit_stability_failed,required_checks_not_all_observed,g6_not_observed | fit stability failed -> non-zero
+P06.g6_deviation_sync_downgrade | result=PASS | G6=NOT_TESTED primary=NOT_TESTED role=diagnostic_only | G6 downgraded -> deviation primary NOT_TESTED
+P07.g6_deviation_sync_observed | result=PASS | G6=OBSERVED primary=OBSERVED role=validated_measurement | G6 observed -> deviation primary OBSERVED
+P08.g5_g8_preserved | result=PASS | G5=OBSERVED/70.017 G8=OBSERVED/50 | G6 downgraded while G5/G8 stay unchanged
+P09.overall_not_tested | result=PASS | exit=1 reasons=overall_not_observed | overall=NOT_TESTED -> non-zero even with gates true
+P10.overall_fail | result=PASS | exit=1 reasons=overall_not_observed | overall=FAIL -> non-zero even with gates true
+P11.algorithm_precision_failed | result=PASS | exit=1 reasons=overall_not_observed,algorithm_precision_failed,required_checks_not_all_observed,g6_not_observed | algorithm precision failed -> non-zero
+P12.g6_fail_status | result=PASS | exit=1 overall=FAIL | G6 status FAIL with gates true -> non-zero
+P13.missing_g8 | result=PASS | exit=1 reasons=required_checks_not_all_observed | missing G8 check -> non-zero
+RESULT pass=13 fail=0 total=13

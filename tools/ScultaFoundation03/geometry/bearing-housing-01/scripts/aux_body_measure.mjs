@@ -18,6 +18,9 @@
 //     the normal-line LS centre without reusing its result.
 // FIX-04: added an independent completeness gate over aux_fit_tests.json.
 // Every mesh row is re-evaluated; b.pass=true alone cannot unlock G6.
+// FIX-05: fail-closed production gate. Any gate failure or incomplete result
+// writes NOT_TESTED/failure evidence and exits non-zero. G6 status and
+// modelGeometricDeviation.primary are finalized from the same decision.
 // No frozen file is modified. Output: evidence/aux_body_measure.json.
 
 import fs from 'node:fs';
@@ -25,6 +28,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fitBodyCylinder, independentCircleFit } from './aux_cylinder_fit.mjs';
 import { evaluateFitBenchmark, ALGORITHM_PRECISION_LIMIT_MM } from './aux_fit_gate.mjs';
+import { finalizeProductionResult } from './aux_production_gate.mjs';
 
 const TASK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GLB = path.join(TASK, 'evidence/raw/sculta/bearing_housing.glb');
@@ -183,8 +187,10 @@ const algorithmPrecision = {
 };
 
 // ---- (B) MODEL GEOMETRIC DEVIATION vs design target (Stage A tolerance) ----
+// Initial values are raw fit diagnostics. FIX-05 finalizes G6 status and this
+// report together only after the production gate is evaluated.
 const g6 = checks.find((c) => c.id === 'G6');
-const modelGeometricDeviation = {
+const modelGeometricDeviationInput = {
   concept: 'B. formal model geometry vs frozen design target (Stage A acceptance, +-0.5 mm)',
   primary: {
     source: 'normal-line LS on formal GLB',
@@ -199,19 +205,21 @@ const modelGeometricDeviation = {
     agreement_with_primary_mm: crossEvidence.delta_euclidean_mm,
     agreement_pass: crossEvidence.agreement_pass,
   } : { status: 'NOT_TESTED', note: 'one or both estimators returned null' },
-  note: 'G6=47.962 mm is a real measurement within +/-0.5 mm; its 0.038 mm offset from target is model deviation, NOT algorithm error.',
+  note: 'G6 value comes from normal-line LS on the formal GLB; validity is decided by the production gate below. If the gate fails, retained values are diagnostic only.',
 };
 
-// If algorithm precision is NOT verified, G6 cannot be claimed as a reliable
-// measurement -> mark NOT_TESTED with explicit reason. Do NOT lower any limit.
-if (g6 && !algorithmPrecision.overall_pass) {
-  g6.status = 'NOT_TESTED';
-  g6.precision_note = 'algorithm precision not verified: benchmark_pass=' + benchmark.pass +
-    ' fit_stability_pass=' + fitStability.pass;
-}
-
-const counts = { OBSERVED: 0, FAIL: 0, NOT_TESTED: 0 };
-for (const c of checks) counts[c.status]++;
+const finalized = finalizeProductionResult({
+  checks,
+  modelGeometricDeviation: modelGeometricDeviationInput,
+  benchmarkGatePass: benchmark.pass === true,
+  algorithmPrecisionPass: algorithmPrecision.overall_pass === true,
+  fitStabilityPass: fitStability.pass === true,
+});
+const finalChecks = finalized.checks;
+const modelGeometricDeviation = finalized.modelGeometricDeviation;
+const counts = finalized.counts;
+const overall = finalized.overall;
+const productionGate = finalized.productionGate;
 
 // ---- Legacy sections: preserved verbatim, NOT used as G5/G6/G8 results ----
 const legacy = {
@@ -250,9 +258,9 @@ const legacy_fix03 = {
 };
 
 const result = {
-  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-04',
+  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-05',
   tool: 'aux_body_measure.mjs',
-  revision: 'FIX-04',
+  revision: 'FIX-05',
   role: 'auxiliary: independently measures frozen-checker G5/G6/G8 from the final GLB only; does NOT replace evidence/geometry_check.json',
   sources: {
     glb: 'evidence/raw/sculta/bearing_housing.glb',
@@ -264,15 +272,19 @@ const result = {
   precision_and_deviation: { algorithm: algorithmPrecision, model_geometric_deviation: modelGeometricDeviation },
   fit_evidence: fitEvidence,
   independent_cross_validation: crossEvidence,
-  checks, counts,
-  overall: counts.FAIL ? 'FAIL' : (counts.NOT_TESTED ? 'NOT_TESTED' : 'OBSERVED'),
+  checks: finalChecks, counts,
+  overall,
+  production_gate_pass: productionGate.pass,
+  production_gate_reasons: productionGate.reasons,
+  exit_status: productionGate.exit_status,
+  exit_code: productionGate.exit_code,
   frozen_status_unchanged: {
     geometry_check_json: 'NOT_TESTED (evidence/geometry_check.json untouched)',
     validate_evidence: 'FAIL (evidence/evidence_manifest.json untouched)',
     note: 'Aux results are NOT injected into the frozen manifest; no threshold lowered.',
   },
   legacy_fix03, legacy_fix02, legacy_fix01, legacy_pre_fix01: legacy,
-  note: 'FIX-04: benchmark completeness is re-derived from every mesh row by scripts/aux_fit_gate.mjs; b.pass=true alone is rejected. A^T A covariance, known-centre mesh precision, +/-0.5 mm model tolerance, independent Kasa cross-check and G5/G6/G8 values are unchanged from FIX-03.',
+  note: 'FIX-05: production fails closed. Only overall=OBSERVED with benchmark gate, algorithm precision and fit stability all passing may exit 0. G6 status and modelGeometricDeviation.primary are finalized together; failed-gate fit values remain diagnostic only. FIX-04 benchmark gate, A^T A covariance, tolerance and G5/G6/G8 values are unchanged.',
 };
 fs.writeFileSync(OUT, JSON.stringify(result, null, 2));
 console.log(JSON.stringify({
@@ -281,8 +293,12 @@ console.log(JSON.stringify({
   benchmark_max_error_mm: benchmark.max_center_error_mm,
   benchmark_gate_pass: benchmark.pass,
   benchmark_gate_reasons: benchmark.gate_reasons ?? [],
+  production_gate_pass: productionGate.pass,
+  production_gate_reasons: productionGate.reasons,
+  exit_status: productionGate.exit_status,
+  exit_code: productionGate.exit_code,
   cross_delta_mm: crossEvidence?.delta_euclidean_mm ?? null,
   cross_agreement_pass: crossEvidence?.agreement_pass ?? null,
-  checks: checks.map((c) => `${c.id}:${c.status}:${c.observed}`),
+  checks: finalChecks.map((c) => `${c.id}:${c.status}:${c.observed}`),
 }, null, 2));
-process.exit(result.overall === 'FAIL' ? 1 : 0);
+process.exit(productionGate.exit_code);

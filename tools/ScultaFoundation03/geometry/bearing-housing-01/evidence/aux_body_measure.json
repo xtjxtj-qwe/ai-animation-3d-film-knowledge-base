@@ -1,7 +1,7 @@
 {
-  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-04",
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-05",
   "tool": "aux_body_measure.mjs",
-  "revision": "FIX-04",
+  "revision": "FIX-05",
   "role": "auxiliary: independently measures frozen-checker G5/G6/G8 from the final GLB only; does NOT replace evidence/geometry_check.json",
   "sources": {
     "glb": "evidence/raw/sculta/bearing_housing.glb",
@@ -77,7 +77,9 @@
         "design_target_y_mm": 48,
         "deviation_mm": -0.038,
         "stage_a_tolerance_mm": 0.5,
-        "status": "OBSERVED"
+        "status": "OBSERVED",
+        "measurement_role": "validated_measurement",
+        "validation_note": "G6 passed the production gate; value is a validated geometry measurement within the Stage A +/-0.5 mm tolerance."
       },
       "cross_check": {
         "source": "independent coordinate-only Kasa circle fit",
@@ -87,7 +89,7 @@
         "agreement_with_primary_mm": 0.0377,
         "agreement_pass": true
       },
-      "note": "G6=47.962 mm is a real measurement within +/-0.5 mm; its 0.038 mm offset from target is model deviation, NOT algorithm error."
+      "note": "G6 value comes from normal-line LS on the formal GLB; validity is decided by the production gate below. If the gate fails, retained values are diagnostic only."
     }
   },
   "fit_evidence": {
@@ -231,6 +233,10 @@
     "NOT_TESTED": 0
   },
   "overall": "OBSERVED",
+  "production_gate_pass": true,
+  "production_gate_reasons": [],
+  "exit_status": "PASS",
+  "exit_code": 0,
   "frozen_status_unchanged": {
     "geometry_check_json": "NOT_TESTED (evidence/geometry_check.json untouched)",
     "validate_evidence": "FAIL (evidence/evidence_manifest.json untouched)",
@@ -333,5 +339,5 @@
       }
     ]
   },
-  "note": "FIX-04: benchmark completeness is re-derived from every mesh row by scripts/aux_fit_gate.mjs; b.pass=true alone is rejected. A^T A covariance, known-centre mesh precision, +/-0.5 mm model tolerance, independent Kasa cross-check and G5/G6/G8 values are unchanged from FIX-03."
+  "note": "FIX-05: production fails closed. Only overall=OBSERVED with benchmark gate, algorithm precision and fit stability all passing may exit 0. G6 status and modelGeometricDeviation.primary are finalized together; failed-gate fit values remain diagnostic only. FIX-04 benchmark gate, A^T A covariance, tolerance and G5/G6/G8 values are unchanged."
 }

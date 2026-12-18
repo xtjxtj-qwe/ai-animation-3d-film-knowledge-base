@@ -1,0 +1,104 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-05",
+  "purpose": "production fail-closed gate tests; in-memory simulated inputs only",
+  "source": "scripts/aux_production_gate.mjs",
+  "summary": {
+    "total": 13,
+    "pass": 13,
+    "fail": 0
+  },
+  "results": [
+    {
+      "id": "P01.full_valid",
+      "description": "complete measurement + all gates pass -> exit 0",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "pass=true exit=0 overall=OBSERVED primary=OBSERVED"
+    },
+    {
+      "id": "P02.benchmark_missing",
+      "description": "benchmark file missing simulated as gate failure -> non-zero",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "exit=1 reasons=overall_not_observed,benchmark_gate_failed,algorithm_precision_failed,required_checks_not_all_observed,g6_not_observed"
+    },
+    {
+      "id": "P03.benchmark_unparsable",
+      "description": "benchmark JSON unparsable simulated as gate failure -> non-zero",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "exit=1 G6=NOT_TESTED"
+    },
+    {
+      "id": "P04.benchmark_gate_failed",
+      "description": "benchmark gate failed -> non-zero",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "exit=1 reasons=overall_not_observed,benchmark_gate_failed,required_checks_not_all_observed,g6_not_observed"
+    },
+    {
+      "id": "P05.fit_stability_failed",
+      "description": "fit stability failed -> non-zero",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "exit=1 reasons=overall_not_observed,fit_stability_failed,required_checks_not_all_observed,g6_not_observed"
+    },
+    {
+      "id": "P06.g6_deviation_sync_downgrade",
+      "description": "G6 downgraded -> deviation primary NOT_TESTED",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "G6=NOT_TESTED primary=NOT_TESTED role=diagnostic_only"
+    },
+    {
+      "id": "P07.g6_deviation_sync_observed",
+      "description": "G6 observed -> deviation primary OBSERVED",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "G6=OBSERVED primary=OBSERVED role=validated_measurement"
+    },
+    {
+      "id": "P08.g5_g8_preserved",
+      "description": "G6 downgraded while G5/G8 stay unchanged",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "G5=OBSERVED/70.017 G8=OBSERVED/50"
+    },
+    {
+      "id": "P09.overall_not_tested",
+      "description": "overall=NOT_TESTED -> non-zero even with gates true",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "exit=1 reasons=overall_not_observed"
+    },
+    {
+      "id": "P10.overall_fail",
+      "description": "overall=FAIL -> non-zero even with gates true",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "exit=1 reasons=overall_not_observed"
+    },
+    {
+      "id": "P11.algorithm_precision_failed",
+      "description": "algorithm precision failed -> non-zero",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "exit=1 reasons=overall_not_observed,algorithm_precision_failed,required_checks_not_all_observed,g6_not_observed"
+    },
+    {
+      "id": "P12.g6_fail_status",
+      "description": "G6 status FAIL with gates true -> non-zero",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "exit=1 overall=FAIL"
+    },
+    {
+      "id": "P13.missing_g8",
+      "description": "missing G8 check -> non-zero",
+      "expected": "non-zero unless stated otherwise",
+      "ok": true,
+      "actual": "exit=1 reasons=required_checks_not_all_observed"
+    }
+  ],
+  "note": "No formal GLB, benchmark JSON or evidence file was read or modified by this test."
+}

@@ -26,12 +26,14 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | 文件 | 生成器 | bytes | SHA256 | 结果 |
 |---|---|---:|---|---|
 | `evidence/geometry_check.json` | `scripts/check_geometry.mjs`（冻结）| 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11` | overall=NOT_TESTED，24 OBS / 0 FAIL / 3 NOT_TESTED |
-| `evidence/aux_body_measure.json` | `scripts/aux_body_measure.mjs`（FIX-04 独立二次门禁）| 11717 | `75daede1abc12ba3d0d45e48cf55d2b55a22851d19b2073fa2ee5f007cb7d7be` | overall=OBSERVED，3/3 OBSERVED；benchmark_gate_pass=true；含 AᵀA 协方差、algorithm_precision（max_err=0.0323）、model_geometric_deviation、independent_cross_validation（Δ=0.0377）、legacy_fix03/fix02/fix01/pre_fix01 |
-| `evidence/aux_body_measure_run.txt` | FIX-04 aux 测量控制台输出（raw_machine）| 388 | `938d6e7311e29b6d60ae1985b677e6311332cd89701c178aa59170b8f403474c` | overall=OBSERVED，G5=70.017/G6=47.962/G8=50；benchmark_gate_pass=true；gate_reasons=[]；cross_delta=0.0377 |
+| `evidence/aux_body_measure.json` | `scripts/aux_body_measure.mjs`（FIX-05 fail-closed）| 12121 | `a22e8c6e6d493afee37cd863d21d03bc5de69bec8c2f148b8d301ad804b6eca4` | overall=OBSERVED，3/3 OBSERVED；benchmark_gate_pass=true；production_gate_pass=true；exit_status=PASS；G6/primary 均为 OBSERVED 且 role=validated_measurement；含 Δ=0.0377、legacy_fix03/fix02/fix01/pre_fix01 |
+| `evidence/aux_body_measure_run.txt` | FIX-05 aux 测量控制台输出（raw_machine）| 496 | `44f7b8f9d04733945d8678626bb8de6e47cd443ca39a6469ac0cd1bc51d0404b` | exit_code=0；overall=OBSERVED，G5=70.017/G6=47.962/G8=50；benchmark_gate_pass=true；production_gate_pass=true；gate_reasons=[]；cross_delta=0.0377 |
 | `evidence/aux_fit_tests.json` | FIX-04 网格基准 + 门禁结构化证据 | 10850 | `e6c953edbbcc8dd9e3c9a45253ca53b61571564747539040b96ffe2c37c261c3` | max_center_error_mm=0.0323 ≤0.10；mesh_case_count=18；mesh_pass=18/fail=0；pass=47 fail=0；含逐行真值/实测/误差/几何来源/状态、gate 与 legacy_fix03 |
 | `evidence/aux_fit_tests_run.txt` | FIX-04 算法测试原始运行日志（raw_machine）| 3989 | `dc87dd8262181d261e2cef4d16eab4b8f553a1ef3867e56189074839d1088f85` | 47/47 PASS（FIX-02 原 28 + 真实网格 19）；18/18 网格用例 PASS；gate_pass=true |
 | `evidence/aux_fit_gate_tests.json` | FIX-04 门禁正负向测试结构化结果 | 5072 | `3713803a1205514da72ae71f54d28af8127780dc881794438aa9501a1b635602` | 15 项：1 正向 + 14 负向；15/15 PASS；正式证据只读，内存克隆改写 |
 | `evidence/aux_fit_gate_tests_run.txt` | FIX-04 门禁测试原始日志（raw_machine）| 2893 | `9fca8083715da5b3a5b7941f2521344a144aa861966f6bb7052455ba762c2b54` | 15/15 PASS；覆盖 null/NaN/Infinity 误差、单项 FAIL、fail_count、缺失用例/中心、pass 矛盾、超差、几何来源、量化重复、最大值/limit 不一致 |
+| `evidence/aux_production_gate_tests.json` | FIX-05 生产失败路径测试结构化结果 | 3911 | `f5949c80a8125f06bf303daae9b2db81e7ce602c3398565fc709d548adefe466` | 13/13 PASS；纯内存模拟，不读/改正式 GLB 或基准 JSON |
+| `evidence/aux_production_gate_tests_run.txt` | FIX-05 生产失败路径测试原始日志（raw_machine）| 2019 | `e94be557fe1ff4a3817e93142a0e32a5aad7a652f79c4fe045b6976397dbcda0` | 13/13 PASS；覆盖基准缺失/不可解析、门禁失败、overall FAIL/NOT_TESTED、G6 同步、G5/G8 保持、G8 缺失 |
 | `evidence/blender_import.json` | `scripts/import_blender.py`（冻结）| 915 | `c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd` | status=PASS，4.5.10 LTS，1 mesh |
 | `evidence/threejs_parse.json` | `scripts/parse_threejs.mjs`（冻结）| 736 | `84fb21f451b69930cb4b86ffd2e230f87b09f8fcf890acf806182abbbfc547b4` | status=PASS，0.160.0，webgl=NOT_TESTED |
 | `evidence/evidence_manifest.json` | `scripts/validate_evidence.mjs`（冻结）| 4298 | `72661e39fdbff599fb4b8c7603857e39d57f265e7bfaeb224f7156a8b78c5c83` | overall=FAIL（唯一原因：geometry!=PASS）|
@@ -62,14 +64,16 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 
 | 文件 | bytes | SHA256 | 说明 |
 |---|---:|---|---|
-| `reports/STAGE_B_REPORT.md` | — | — | Stage B 完整报告，最终状态 `PARTIAL`（含 FIX-03 §5.2/§5.3）|
+| `reports/STAGE_B_REPORT.md` | — | — | Stage B 完整报告，最终状态 `PARTIAL`（含 FIX-03 §5.2、FIX-04 §5.2.1、FIX-05 §5.2.2）|
 | `reports/STAGE_B_EVIDENCE_INDEX.md` | — | — | 本文件 |
-| `scripts/aux_body_measure.mjs` | 16859 | `82af1cd36c1f79f0f518657fdbc3bed810304b4b36f6cb015694c3f98b62d99b` | FIX-04：生产二次门禁；`b.pass=true` 不再单独解锁 G6；FIX-03 算法/结果不变 |
-| `scripts/aux_cylinder_fit.mjs` | 16463 | `98dcf6f5148cf309385e379ac9cb5607f2e045222b4c684a8688e2e5434e296e` | FIX-03：AᵀA 协方差/SE/条件数/方向覆盖门禁 + independentCircleFit（Kàsa）；FIX-04 未改 |
-| `scripts/test_aux_cylinder_fit.mjs` | 13752 | `6c0860f87f4dd6049360bf088a1a64eb84cbfd1440f3f0d575c27578942f0da8` | FIX-04：保留 47 项；逐项 status 与整体基准统一门禁；无失败样本过滤 |
-| `scripts/mesh_cylinder_bench.mjs` | 7577 | `a621c12fb381e5f60a2ee4f150c7074e047de596c50dcbdc0c8a607fb2402d62` | FIX-03 新增：多边形圆柱三角网格生成器；FIX-04 未改 |
-| `scripts/aux_fit_gate.mjs` | 8402 | `bc57a1264e554ce517bc144b1fcd3ae8a3e82ff99c13536257983a756fda7f88` | FIX-04 新增：纯函数门禁，逐行重算状态与基准完整性 |
-| `scripts/test_aux_fit_gate.mjs` | 4474 | `b27f32d90cc02613d80c4a0b71a17df81d73510f56ac8d5330cc900f52f6f55b` | FIX-04 新增：15 项门禁正负向测试，正式证据只读 |
+| `scripts/aux_body_measure.mjs` | 17717 | `1596c4c6dd6f03c4d59f3bbfed2406e00034f4b0b90154849a2d5194548c6bdd` | FIX-05：fail-closed 退出码；G6/几何偏差状态同步；`production_gate_pass/reasons/exit_status/exit_code` |
+| `scripts/aux_cylinder_fit.mjs` | 16463 | `98dcf6f5148cf309385e379ac9cb5607f2e045222b4c684a8688e2e5434e296e` | FIX-03：AᵀA 协方差/SE/条件数/方向覆盖门禁 + independentCircleFit（Kàsa）；FIX-04/05 未改 |
+| `scripts/test_aux_cylinder_fit.mjs` | 13752 | `6c0860f87f4dd6049360bf088a1a64eb84cbfd1440f3f0d575c27578942f0da8` | FIX-04：保留 47 项；逐项 status 与整体基准统一门禁；无失败样本过滤；FIX-05 未改 |
+| `scripts/mesh_cylinder_bench.mjs` | 7577 | `a621c12fb381e5f60a2ee4f150c7074e047de596c50dcbdc0c8a607fb2402d62` | FIX-03 新增：多边形圆柱三角网格生成器；FIX-04/05 未改 |
+| `scripts/aux_fit_gate.mjs` | 8402 | `bc57a1264e554ce517bc144b1fcd3ae8a3e82ff99c13536257983a756fda7f88` | FIX-04 新增：纯函数门禁，逐行重算状态与基准完整性；FIX-05 未改 |
+| `scripts/test_aux_fit_gate.mjs` | 4474 | `b27f32d90cc02613d80c4a0b71a17df81d73510f56ac8d5330cc900f52f6f55b` | FIX-04 新增：15 项门禁正负向测试，正式证据只读；FIX-05 未改 |
+| `scripts/aux_production_gate.mjs` | 4287 | `cae918916d9f2c2061d178227c765d4da248409a917c26c78e2920b668774cc5` | FIX-05 新增：生产失败关闭纯函数；G6 与几何偏差状态同源同步 |
+| `scripts/test_aux_production_gate.mjs` | 8841 | `6c777d931ec7d68ae3f05ad2cac6dde4b2850e3e6ab0a5f626e8ce4a19bae8fb` | FIX-05 新增：13 项失败路径测试，纯内存模拟 |
 
 ## G. 状态边界
 
@@ -142,3 +146,17 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | 历史保留 | `legacy_fix03` 写入 `aux_fit_tests.json` 与 `aux_body_measure.json`，记录 FIX-03 原 SHA256/数值/缺陷；FIX-02/01/pre 段未删 |
 | 冻结证明 | GLB SHA256 仍 `e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89`；`.sculta`、Sculta 原始输出、`geometry_check.json`、`evidence_manifest.json`、`check_geometry.mjs`、`validate_evidence.mjs`、`aux_cylinder_fit.mjs`、`mesh_cylinder_bench.mjs` 哈希均与 FIX-03 相同 |
 | 未执行 | 未重新建模/导出 GLB；未跑 Sculta/Blender/Three.js/WebGL；未改 Stage A 规格/归档/±0.5 mm 容差；未注入冻结 manifest；未启动 Stage C；未归档 Stage B；未改 main |
+
+## L. FIX-05 修正说明（生产失败关闭，窄范围）
+
+| 项 | 值 |
+|---|---|
+| 分支 / 基线 | `tools/sculta-foundation-03-bearing-housing-01-stage-b-01-fix-05` / `e6cfb684233396b9eae0a95da1f14dc4e56dce08`（FIX-04 HEAD）|
+| 新增纯函数 | `scripts/aux_production_gate.mjs`：`evaluateProductionGate()` 判定 exit 0/非零；`syncG6DeviationStatus()` 同步 G6 与偏差报告；`finalizeProductionResult()` 先定 G6 最终状态再汇总 counts/overall |
+| 退出码 | 仅 `overall=OBSERVED` 且 benchmark gate、algorithm precision、fit stability 全通过 → exit 0；FAIL / NOT_TESTED / 基准缺失 / 不可解析 / 门禁失败 / 拟合不可靠 → exit 1 |
+| 新增字段 | JSON 与控制台均含 `production_gate_pass`、`production_gate_reasons`、`exit_status`、`exit_code` |
+| G6 一致性 | 门禁失败：`checks.G6.status=NOT_TESTED` 且 `modelGeometricDeviation.primary.status=NOT_TESTED`、`measurement_role=diagnostic_only`；门禁通过：两处均 OBSERVED，`role=validated_measurement` |
+| 失败路径测试 | `scripts/test_aux_production_gate.mjs` 13/13 PASS；纯内存模拟，未读/改正式 GLB、基准 JSON 或证据；覆盖基准缺失/不可解析、三类门禁失败、overall FAIL/NOT_TESTED、G6 降级/观察同步、G5/G8 保持、G8 缺失 |
+| 正常运行 | `node scripts/aux_body_measure.mjs` exit 0；overall=OBSERVED；G5=70.017 / G6=47.962 / G8=50.000；max error=0.0323；cross Δ=0.0377；gate reasons=[] |
+| 冻结证明 | GLB SHA 仍 `e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89`；`.sculta`、`evidence/aux_fit_tests.json`、`aux_cylinder_fit.mjs`、`mesh_cylinder_bench.mjs`、`test_aux_cylinder_fit.mjs`、冻结检查器与检查结果均未改 |
+| 未执行 | 未重新建模/导出 GLB；未跑 Sculta/Blender/Three.js/WebGL；未改 Stage A 规格/容差；未改 FIX-01~04 分支；未启动 Stage C；未归档 Stage B；未改 main |
