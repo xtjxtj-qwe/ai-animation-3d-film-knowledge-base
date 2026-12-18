@@ -1,7 +1,7 @@
 # Stage 33 · ERO-05 冰川运动与冰川侵蚀
 
-> 分支：`learning/terrain-foundation-08-fix06`（FIX-06 专用分支，基线 `ad88979`；主研究分支 `learning/terrain-foundation-08` 源于 Stage32 归档 `b4a9de7`）
-> 阶段状态：**核心求解器 + M1–M5 教学模块已实现并通过自动化验证；FIX-02 数值/账本真实性、FIX-03 切线稳定性、FIX-04 完整 Jacobian 依赖范围、FIX-05 文档一致性/边界直接断言、FIX-06 SMB 梯度符号契约/显式源项数学口径/source_dt_cap 对照均已完成；等待独立审核；不归档、不启动 Stage34**
+> 分支：`learning/terrain-foundation-08-fix07`（FIX-07 收尾分支，基线 `3f52dc8`；主研究分支 `learning/terrain-foundation-08` 源于 Stage32 归档 `b4a9de7`）
+> 阶段状态：**核心求解器 + M1–M5 教学模块已实现并通过自动化验证；FIX-02 数值/账本真实性、FIX-03 切线稳定性、FIX-04 完整 Jacobian 依赖范围、FIX-05 文档一致性/边界直接断言、FIX-06 SMB 梯度符号契约/显式源项数学口径、FIX-07 目录树修正/项目空间盘点与安全清理均已完成；等待独立审核；不归档、不启动 Stage34**
 > 真实性等级：**P2_TEACHING_APPROXIMATION**（教学近似，未标定，未做物理验证，不宣称 `PHYSICS_VALIDATED`）。研究/设计文档保留 R0_RESEARCH 归属说明。
 > 本阶段性质：可运行教学数据模型（1D SIA/Glen + SMB + 滑动 + 侵蚀 + 概念沉积账）；**不是**冰川外观 Demo、**不是**高阶冰流模型、**不是**工程/海平面预测。
 
@@ -19,6 +19,7 @@
 | FIX-04 修正（A 完整 Jacobian/B 判据审查/C 独立完整测试/D 时间步扫描/E 回归/F 文档） | 已完成：修正 FIX-03 漏掉的滑动链 i±2 五点依赖（共享 `applyBoundaryFlux` 统一边界）、完整扰动所有状态变量、判据明确定位为经验性保守策略（非严格充分）、独立完整 Jacobian 结构核对（i±2 非零/i±3 零、开边界边界行全零）、三场景×5 比例时间步扫描+小步长参考解（L2 单调、2×上限仍稳）、失稳负向对照；8 组新测试全 PASS |
 | FIX-05 修正（A/B 文档与契约、C 边界直接断言、D SMB 显式源项、E 最终回归） | 已完成：43.6% 与扫描数字统一、边界函数 15 项直接断言、SMB β 对角源项纳入 `R_max`、当时 39 项回归 38 PASS / 1 NOT_RUN（FIX-06 最终状态见下行）；细节见 `STAGE33_GAP.md` §8 |
 | FIX-06 最终交付摘要（A 符号契约、B 数学口径、C 上限冗余性、D 独立测试、E/F 回归） | 已完成：β 有限非负（0 合法，负数/NaN/Inf 拒绝），显式放大因子 `1+βdt` 更正为正反馈口径，`source_dt_cap=1/β` 保留为保守时间分辨率上限（默认 safety 冗余、高 safety 生效）；新增 3 组 FIX-06 测试共 43 项检查；42 项回归 41 PASS / 1 NOT_RUN；交接见 `STAGE33_FIX06_REVIEW_HANDOFF.md` |
+| FIX-07 收尾（A 目录树修正/B 空间盘点/C 完整性回归/D 清理报告） | 已完成：README 目录树与实际逐项一致；工作区清理前 9.79 GB，安全删除 11 项可再生成缓存（10 浏览器临时 profile + 1 webpack 构建缓存），释放 1.10 GB（11.27%），清理后 8.69 GB；Git 完整性通过、误删跟踪文件 0；42 项回归 41 PASS / 1 NOT_RUN 与 FIX-06 一致；详见 `00_Overview/PROJECT_CLEANUP_REPORT.md` |
 | 视觉方案（含"真实输出 vs 纯视觉表达"分离） | 设计完成，见 `STAGE33_MODEL_DESIGN.md` §7；本轮不制作正式动画 |
 | 核心求解器（M1–M5） | **已实现**：`src/`（零依赖 Node ESM）；1D 求解器 + 独立 2D 方向函数；见 `STAGE33_IMPLEMENTATION.md` |
 | 自动化测试 / 参数配置 / 示例输出 | **已实现**：`tests/`、`configs/`、`outputs/`；确定性双跑哈希一致 |
@@ -57,17 +58,20 @@
 
 ```text
 experiments/TerrainFoundation08/
+├─ 00_Overview/     (PROJECT_CLEANUP_REPORT.md + _cleanup_*.tsv 证据)
 ├─ README.md / STAGE33_THEORY.md / STAGE33_ALGORITHMS.md
 ├─ STAGE33_TOOLS.md / STAGE33_REFERENCES.md / STAGE33_MODEL_DESIGN.md
 ├─ STAGE33_DATA_CONTRACT.md / STAGE33_VALIDATION_PLAN.md
 ├─ STAGE33_GAP.md
 ├─ STAGE33_IMPLEMENTATION.md / STAGE33_TEST_REPORT.md   ← 本阶段新增
+├─ STAGE33_FIX06_REVIEW_HANDOFF.md                      ← FIX-06 交接（数学口径修正）
 ├─ package.json                                        ← 零依赖 ESM
-├─ src/           (config.mjs, grid.mjs, solver.mjs, physics/{glen,sliding,stability,erosion,smb}.mjs, ledger/)
+├─ src/           (config.mjs, grid.mjs, solver.mjs, physics/{glen,sliding,stability,erosion,smb}.mjs, ledger/{ice,sediment}_ledger.mjs)
 ├─ tests/         (helpers.mjs, v1_v8_core.mjs, m2_m5_processes.mjs,
 │                 fix02_stability_timestep.mjs, fix02_ledger_series.mjs,
 │                 fix03_stability.mjs, fix04_jacobian.mjs,
-│                 fix04_timestep_scan.mjs, run_all.mjs)
+│                 fix04_timestep_scan.mjs, fix05_boundary.mjs,
+│                 fix05_smb_source.mjs, fix06_smb_contract.mjs, run_all.mjs)
 ├─ configs/       (example_m1_core.json, example_full.json)
 ├─ scripts/       (run_example.mjs)
 └─ outputs/       (test_log.json, test_summary.md, example_m1_core/, example_full/)

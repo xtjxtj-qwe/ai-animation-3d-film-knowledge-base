@@ -8,7 +8,7 @@
       "platform": "win32",
       "arch": "x64",
       "cpus": 8,
-      "date": "2026-12-18T17:43:44.134Z",
+      "date": "2026-12-18T18:07:10.622Z",
       "solver_sha_note": "由提交 SHA 绑定，见 STAGE33_TEST_REPORT.md",
       "external_deps": "none (Node.js built-ins only)"
     }
@@ -23,7 +23,7 @@
       "id": "V1",
       "name": "Glen 流律量纲与极限检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.138Z",
+      "executed_at": "2026-12-18T18:07:10.625Z",
       "checks": [
         {
           "desc": "基准 H>0 且 |gradS|>0 产生非零通量",
@@ -73,7 +73,7 @@
       "id": "V2a",
       "name": "平坦基底+常量 H0 静止基准：H 不变",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.139Z",
+      "executed_at": "2026-12-18T18:07:10.627Z",
       "checks": [
         {
           "desc": "∇s=0（平坦冰面）",
@@ -109,7 +109,7 @@
       "id": "V2b",
       "name": "对称穹顶冰体演化：允许流动、保持对称、账本一致",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.160Z",
+      "executed_at": "2026-12-18T18:07:10.649Z",
       "checks": [
         {
           "desc": "冰体发生真实扩散（不要求冰厚不变）",
@@ -152,7 +152,7 @@
       "id": "V3-1D",
       "name": "1D 冰通量沿冰面下坡（有符号）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.212Z",
+      "executed_at": "2026-12-18T18:07:10.701Z",
       "checks": [
         {
           "desc": "正坡 gradS>0 => q_def<0",
@@ -205,7 +205,7 @@
       "id": "V4",
       "name": "冰体积守恒解析账本",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.213Z",
+      "executed_at": "2026-12-18T18:07:10.701Z",
       "checks": [
         {
           "desc": "封闭边界零SMB: V_end≈V_init",
@@ -231,7 +231,7 @@
       "id": "V6",
       "name": "无冰区与边界通量检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.225Z",
+      "executed_at": "2026-12-18T18:07:10.712Z",
       "checks": [
         {
           "desc": "存在无冰区",
@@ -278,7 +278,7 @@
       "id": "V7",
       "name": "强消融下 H>=0 且夹零事件被记录",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.230Z",
+      "executed_at": "2026-12-18T18:07:10.716Z",
       "checks": [
         {
           "desc": "全程 H>=0",
@@ -313,7 +313,7 @@
       "id": "V8",
       "name": "V8 动态收敛：统一初值三组网格/时间步细化",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.234Z",
+      "executed_at": "2026-12-18T18:07:10.719Z",
       "checks": [
         {
           "desc": "C1 n=21 冰账本相对残差<1e-6",
@@ -419,7 +419,7 @@
       "id": "ANALYTIC-STEADY",
       "name": "静止平坦冰面解析解对照（独立于 V12）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.301Z",
+      "executed_at": "2026-12-18T18:07:10.785Z",
       "checks": [
         {
           "desc": "数值解与解析静止解相对 L2 误差 < 1e-12",
@@ -439,7 +439,7 @@
       "id": "V12",
       "name": "文献算例/独立参考模型对照（Bueler 2005 等温 SIA 相似解 / Glimmer-CISM 独立模型）",
       "status": "NOT_RUN",
-      "executed_at": "2026-12-18T17:43:44.308Z",
+      "executed_at": "2026-12-18T18:07:10.791Z",
       "checks": [],
       "error": null,
       "metrics": {},
@@ -449,7 +449,7 @@
       "id": "V5",
       "name": "积累/消融符号检查（ELA 上下）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.308Z",
+      "executed_at": "2026-12-18T18:07:10.791Z",
       "checks": [
         {
           "desc": "高处(z>z_ELA) SMB>0",
@@ -494,7 +494,7 @@
       "id": "M2-LEDGER",
       "name": "SMB 驱动积累/消融并分项记账",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.308Z",
+      "executed_at": "2026-12-18T18:07:10.791Z",
       "checks": [
         {
           "desc": "冰体积账本闭合",
@@ -538,7 +538,7 @@
       "id": "M3-SLIDE",
       "name": "底部滑动：标量/向量分离、方向、退化、负向",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.316Z",
+      "executed_at": "2026-12-18T18:07:10.799Z",
       "checks": [
         {
           "desc": "1D 正坡: ux<0, uy=0",
@@ -659,7 +659,7 @@
       "id": "V9",
       "name": "侵蚀量纲与非负检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.389Z",
+      "executed_at": "2026-12-18T18:07:10.857Z",
       "checks": [
         {
           "desc": "E>=0 且有限",
@@ -698,7 +698,7 @@
       "id": "M4-DISTINCT",
       "name": "表面消融≠基岩侵蚀；侵蚀独立改变基底",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.390Z",
+      "executed_at": "2026-12-18T18:07:10.857Z",
       "checks": [
         {
           "desc": "仅消融：基底不变",
@@ -743,7 +743,7 @@
       "id": "V10",
       "name": "冰碛沉积来源与体积账本检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.429Z",
+      "executed_at": "2026-12-18T18:07:10.890Z",
       "checks": [
         {
           "desc": "碎屑账闭合(produced=transit+deposited+export)",
@@ -780,7 +780,7 @@
       "id": "V11",
       "name": "非法参数与非法边界负向测试",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.467Z",
+      "executed_at": "2026-12-18T18:07:10.922Z",
       "checks": [
         {
           "desc": "A<0 拒绝（A=0 合法：关闭变形，供稳定性测试）",
@@ -855,7 +855,7 @@
       "id": "A-TIMESTEP",
       "name": "非整除终止时间：精确 t_end 与部分步账本",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.468Z",
+      "executed_at": "2026-12-18T18:07:10.923Z",
       "checks": [
         {
           "desc": "终止时间精确等于 t_end_s（无 Math.round 越界）",
@@ -908,7 +908,7 @@
       "id": "A-STABILITY",
       "name": "动态稳定性：含滑动上限、子步、不可行组合拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:44.476Z",
+      "executed_at": "2026-12-18T18:07:10.930Z",
       "checks": [
         {
           "desc": "A=0+滑动：稳定性上限有限且小于 dt",
@@ -1000,7 +1000,7 @@
       "id": "B-STRIDE",
       "name": "侵蚀 stride=1/2/4：每步入账、基底用累计量、碎屑一致",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:45.275Z",
+      "executed_at": "2026-12-18T18:07:11.497Z",
       "checks": [
         {
           "desc": "stride=1 侵蚀体积>0",
@@ -1184,7 +1184,7 @@
       "id": "E-SNAPSHOT",
       "name": "时间序列账本：快照一致、最终帧=总账、禁止复制",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:45.318Z",
+      "executed_at": "2026-12-18T18:07:11.534Z",
       "checks": [
         {
           "desc": "快照数 >= 3",
@@ -1278,7 +1278,7 @@
       "id": "FIX03-GLEN",
       "name": "稳定性：仅 Glen 变形通量（不同 n）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:45.333Z",
+      "executed_at": "2026-12-18T18:07:11.549Z",
       "checks": [
         {
           "desc": "n=1：独立界限有限且求解器上限与其一致",
@@ -1599,7 +1599,7 @@
       "id": "FIX03-SLIDE",
       "name": "稳定性：仅滑动通量 A=0（不同 p_s、q_s）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:45.414Z",
+      "executed_at": "2026-12-18T18:07:11.621Z",
       "checks": [
         {
           "desc": "p_s=1,q_s=0：A=0 时独立界限仍有限（非 Infinity）",
@@ -1924,7 +1924,7 @@
       "id": "FIX03-COUPLED",
       "name": "稳定性：Glen + 滑动叠加（行和保守性）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:45.509Z",
+      "executed_at": "2026-12-18T18:07:11.725Z",
       "checks": [
         {
           "desc": "叠加后独立行和 >= 单一机制行和",
@@ -1992,7 +1992,7 @@
       "id": "FIX03-STRESS",
       "name": "稳定性：高坡度、高冰厚、不同网格间距",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:45.604Z",
+      "executed_at": "2026-12-18T18:07:11.836Z",
       "checks": [
         {
           "desc": "dx=50m：独立估计与求解器上限一致",
@@ -2220,7 +2220,7 @@
       "id": "FIX03-NEARZERO",
       "name": "稳定性：接近零坡度（n=1/3、p_s=1）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.444Z",
+      "executed_at": "2026-12-18T18:07:19.538Z",
       "checks": [
         {
           "desc": "n=1 近零坡度：无 NaN/Inf/负厚/振荡",
@@ -2373,7 +2373,7 @@
       "id": "FIX03-REJECT",
       "name": "稳定性：不支持指数与子步上限明确拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.496Z",
+      "executed_at": "2026-12-18T18:07:19.586Z",
       "checks": [
         {
           "desc": "glen_n=0.5：配置校验明确拒绝",
@@ -2459,7 +2459,7 @@
       "id": "FIX04-STRUCT",
       "name": "完整 Jacobian 结构：Glen 三点 / 滑动五点 i±2 / i±3 为零",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.506Z",
+      "executed_at": "2026-12-18T18:07:19.595Z",
       "checks": [
         {
           "desc": "Glen-only：i±1 非零",
@@ -2564,7 +2564,7 @@
       "id": "FIX04-ROWSUM",
       "name": "独立完整行和与生产行和一致（Glen/滑动/叠加）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.508Z",
+      "executed_at": "2026-12-18T18:07:19.597Z",
       "checks": [
         {
           "desc": "glen：独立 Rmax 与生产一致(<1%)",
@@ -2643,7 +2643,7 @@
       "id": "FIX04-DXSTRUCT",
       "name": "不同网格间距下依赖结构稳定（i±2）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.512Z",
+      "executed_at": "2026-12-18T18:07:19.601Z",
       "checks": [
         {
           "desc": "dx=50：生产与独立支撑半径均为 2",
@@ -2722,7 +2722,7 @@
       "id": "FIX04-BOUNDARY",
       "name": "边界处理：closed/flux/open 与 solver 同口径且结构正确",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.518Z",
+      "executed_at": "2026-12-18T18:07:19.606Z",
       "checks": [
         {
           "desc": "closed：独立 Rmax 与生产一致(<1%)",
@@ -2785,7 +2785,7 @@
       "id": "FIX04-EDGE",
       "name": "冰缘无冰 / 近零坡度 / 有效压力近下限：Jacobian 有限性",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.523Z",
+      "executed_at": "2026-12-18T18:07:19.611Z",
       "checks": [
         {
           "desc": "冰缘无冰：J 全有限",
@@ -2827,7 +2827,7 @@
       "id": "FIX04-REJECT",
       "name": "非法指数/边界/子步上限明确拒绝（不放宽）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.527Z",
+      "executed_at": "2026-12-18T18:07:19.614Z",
       "checks": [
         {
           "desc": "glen_n=0.5：配置拒绝",
@@ -2892,7 +2892,7 @@
       "id": "FIX04-SCAN",
       "name": "时间步扫描：Glen/滑动/叠加 × 0.25~2.0×上限 + 小步长参考解",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.530Z",
+      "executed_at": "2026-12-18T18:07:19.617Z",
       "checks": [
         {
           "desc": "glen：参考解小步长且有限",
@@ -3455,7 +3455,7 @@
       "id": "FIX04-SCAN-REJECT",
       "name": "负向对照：超大固定步长失稳 vs 生产自适应子步避免",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:53.585Z",
+      "executed_at": "2026-12-18T18:07:19.682Z",
       "checks": [
         {
           "desc": "超大固定步长（远超上限）产生 NaN/拒绝",
@@ -3502,7 +3502,7 @@
       "id": "FIX05-BOUNDARY",
       "name": "边界函数直接断言：closed/flux/open、左右边界、非法配置、内部面不变",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:55.085Z",
+      "executed_at": "2026-12-18T18:07:21.363Z",
       "checks": [
         {
           "desc": "closed 左边界：面 0 通量=0",
@@ -3663,7 +3663,7 @@
       "id": "FIX05-SMB-DEPENDENCY",
       "name": "SMB 依赖旧冰面高度，beta 为显式对角导数",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:55.086Z",
+      "executed_at": "2026-12-18T18:07:21.364Z",
       "checks": [
         {
           "desc": "SMB = beta*(bed+H-ELA)",
@@ -3742,7 +3742,7 @@
       "id": "FIX05-SMB-SWEEP",
       "name": "低/中/高 SMB 梯度：非负有限、账本闭合、时间步敏感",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:55.087Z",
+      "executed_at": "2026-12-18T18:07:21.364Z",
       "checks": [
         {
           "desc": "beta=0.000001：步长上限有限且满足源项限制",
@@ -3998,7 +3998,7 @@
       "id": "FIX05-SMB-CONFIG",
       "name": "SMB 配置字段校验：beta 有限非负、类型/ELA 合法",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:55.092Z",
+      "executed_at": "2026-12-18T18:07:21.370Z",
       "checks": [
         {
           "desc": "非有限 beta 拒绝",
@@ -4039,7 +4039,7 @@
       "id": "FIX06-SMB-CONTRACT",
       "name": "SMB beta 符号契约与显式源项导数/行和口径",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:55.093Z",
+      "executed_at": "2026-12-18T18:07:21.371Z",
       "checks": [
         {
           "desc": "beta=0 合法（无高程反馈）",
@@ -4164,7 +4164,7 @@
       "id": "FIX06-SMB-CAP-REDUNDANCY",
       "name": "默认 safety 下源项上限冗余；高 safety 下源项上限生效",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:55.094Z",
+      "executed_at": "2026-12-18T18:07:21.372Z",
       "checks": [
         {
           "desc": "默认 safety：行和上限 = 0.4/beta",
@@ -4261,7 +4261,7 @@
       "id": "FIX06-SMB-GRADIENT",
       "name": "三个正 beta 梯度：正反馈增长、账本闭合、粗细步长误差",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:43:55.096Z",
+      "executed_at": "2026-12-18T18:07:21.374Z",
       "checks": [
         {
           "desc": "beta=0.000001：H 全程有限且非负",

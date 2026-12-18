@@ -1,11 +1,12 @@
-# STAGE33 测试报告：V1–V12 真实执行记录（FIX-06 最终收尾后）
+# STAGE33 测试报告：V1–V12 真实执行记录（FIX-07 清理后回归）
 
 > 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**
-> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；最终回归时间 `2026-12-18T17:43:44.134Z`
+> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；本次（FIX-07 清理后）回归时间 `2026-12-18T18:07:10.622Z`
 > 数据来源：本报告数值全部从 `outputs/test_log.json`（真实执行日志）提取，未手工编造 PASS。
 > 声明：**测试通过 ≠ 真实自然过程验证**；本模型为 P2 教学近似，不等于 `PHYSICS_VALIDATED`。
-> 本版对应 `TASK-STAGE33-02-FIX-06`：SMB 梯度符号契约、显式源项放大因子数学口径与 source_dt_cap 冗余性核验。保留 FIX-05 边界直接断言/文档一致性、FIX-04 完整 Jacobian/共享边界/时间步扫描、FIX-03 切线稳定性框架、FIX-02 M1–M5 实现与全部历史测试。
-> 分支：`learning/terrain-foundation-08-fix06`（基线 `ad88979a8826b9605504a74df11fa63af85d6f2e`）。
+> 本版对应 `TASK-STAGE33-02-FIX-07`：项目空间盘点/安全清理后真实回归。保留 FIX-06 SMB 符号契约与 source_dt_cap 口径、FIX-05 边界断言/文档一致性、FIX-04 完整 Jacobian/共享边界/时间步扫描、FIX-03 切线稳定性框架、FIX-02 M1–M5 实现与全部历史测试。
+> 分支：`learning/terrain-foundation-08-fix07`（基线 `3f52dc8c3fb916b7ce7cc8d7dd4317f1fef972ef`）。
+> FIX-07 清理未删除任何 Git 跟踪文件；42 项回归结果与 FIX-06 完全一致（41 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN，V12 保持 NOT_RUN）。清理详情见 `00_Overview/PROJECT_CLEANUP_REPORT.md`。
 
 ## 1. 运行环境
 
