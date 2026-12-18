@@ -1,6 +1,6 @@
 # STAGE_B_ACCEPTANCE_V2 — 轴承座 Stage B 验收契约 V2（候选稿）
 
-> 状态：`DRAFT`（候选标准）。版本：`V2.0.0-DRAFT-1`。
+> 状态：`DRAFT`（候选标准）。版本：`V2.0.0-DRAFT-2`（FIX-03 定点修订；未升级为 ACTIVE，未生效）。
 > 本文件是**验收标准设计与机器可读契约定义**，不是模型修复，也不是最终验收执行。
 > 机器可读权威：`stage_b_acceptance_v2.json`（结构由 `stage_b_acceptance_v2.schema.json` 校验）。
 > V1/V2 权威边界与迁移规则见 `V2_MIGRATION_AND_AUTHORITY.md`。
@@ -230,10 +230,15 @@ WebGL 为**独立验收项**，不是几何尺寸项的替代品。最低要求�
 Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓扑项 T1–T11 全部有对应 V2 项目：
 
 - 尺寸：G1→GEO-001、G2→GEO-002、G3→GEO-008、G4→GEO-003、G5→GEO-004、G6→GEO-006、G7→HOLE-001、G8→GEO-005、G9→MOUNT-001、G10→MOUNT-002、G11→MOUNT-003、G12→MOUNT-004、G13→GEO-009、G14→CONN-002、G15→CONN-003。**15/15 覆盖**。
-- 拓扑：T1→TOPO-002、T2→TOPO-004、T3→TOPO-003、T4→TOPO-005、T5→TOPO-001/CONN、T6→TOPO-008（诊断）、T7→TOPO-009/MOUNT-005、T8→TOPO-009/HOLE-002、T9→TOPO-006、T10→TOPO-007、**T11→TOPO-010（signed_volume 信息项，`v1_check_ids=["T11"]`，非强制）**。**11/11 覆盖**（T11 由具体项目 TOPO-010 承载，不再是"不设项目"的隐含覆盖）。
-- 下游 §5：GLB→EXPORT-001、Blender→BLENDER-001、Three.js→GLTF-001、WebGL→WEBGL-001（V1 为 NOT_TESTED，V2 升为独立项）。**4/4 覆盖**。
+- 拓扑：T1→TOPO-002、T2→TOPO-004、T3→TOPO-003、T4→TOPO-005、T5→TOPO-001/CONN-001/CONN-004/CONN-005/CONN-006、T6→TOPO-008（诊断）、T7→TOPO-009/MOUNT-005、T8→TOPO-009/HOLE-002、T9→TOPO-006、T10→TOPO-007、**T11→TOPO-010（signed_volume 信息项，`v1_check_ids=["T11"]`，非强制）**。**11/11 覆盖**（T11 由具体项目 TOPO-010 承载，不再是"不设项目"的隐含覆盖）。
+- 下游 §5：G0→EXPORT-001（下游 GLB 导出）、Blender→BLENDER-001、Three.js→GLTF-001、WebGL→WEBGL-001（V1 为 NOT_TESTED，V2 升为独立项）。**4/4 覆盖**。
 
 覆盖率：Stage A 可验收规格 **30/30 项全覆盖**（15 尺寸 + 11 拓扑 + 4 下游；T11 信息项保留不设 PASS 门槛）。
+
+**映射唯一性与合并映射说明（FIX-03 修订）**：
+- `G6` 在 JSON `v1_check_ids` 中**只映射 `GEO-006`**（唯一映射）。`HOLE-004` 是 V2 新增的轴承孔中心位置检查，其高度目标 48 mm 与 G6 设计坐标存在关联、容差依据「类比 G6/G11/G12」仅为 PROPOSED 来源说明，**不构成 G6 的第二次映射**；JSON 中 `HOLE-004.v1_check_ids=[]`，其 PROPOSED 状态、目标 (X=0, 高=48) 及其他判据全部保留。G6 的 Stage A 原始定义与 GEO-006 原始映射未改动。
+- Stage A 原有多项目映射保留并明确说明：`T5`→`TOPO-001` / `CONN-001` / `CONN-004` / `CONN-005` / `CONN-006`（连通性独立复算分项）；`T7`→`TOPO-009` / `MOUNT-005`（截面 loops 诊断 + 安装孔贯通）；`T8`→`TOPO-009` / `HOLE-002`（截面 loops 诊断 + 轴承孔贯通）。这些是明确的合并/分项映射，非未说明的重复引用。
+- 其余 ID（G1–G5、G7–G15、T1–T4、T6、T9–T11、G0）均为单一映射。JSON 实际 `v1_check_ids` 映射与本节表逐项一致，由语义规则 S10 机器化校验，不依赖本节覆盖率的文字声明。
 
 ---
 
@@ -252,7 +257,7 @@ Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓
 
 ## 11. 结论
 
-本轮完成 V2 验收契约候选稿 FIX-02（**41 项、37 强制、4 诊断**；新增 `TOPO-010` 覆盖 Stage A T11 signed_volume 信息项；分离 `required_evidence_levels`(E1–E6) 与 `required_input_artifacts`），含机器可读 JSON、结构 Schema、迁移与权威文档。V2 `status=DRAFT`，总体 `NOT_TESTED`，**未生效，须用户审核批准**。本轮完成不代表 V2 已生效、不代表 Stage B 通过验收、不代表允许启动 V2 验证实施任务、不代表可归档或进入 Stage C。
+本轮完成 V2 验收契约候选稿 FIX-03 定点修订（基于 FIX-02：修正 Stage A G6 重复映射、同步版本标识为 `V2.0.0-DRAFT-2`；**41 项、37 强制、4 诊断**；`TOPO-010` 覆盖 Stage A T11 signed_volume 信息项；`required_evidence_levels`(E1–E6) 与 `required_input_artifacts` 分离），含机器可读 JSON、结构 Schema、迁移与权威文档。V2 `status=DRAFT`，`acceptance_version=V2.0.0-DRAFT-2`，总体 `NOT_TESTED`，**未生效，须用户审核批准**。FIX-03 仅为契约定点修订，不是新版本生效。本轮完成不代表 V2 已生效、不代表 Stage B 通过验收、不代表允许启动 V2 验证实施任务、不代表可归档或进入 Stage C。
 
 ---
 
@@ -278,7 +283,7 @@ Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓
 | S7 | 总体状态不得允许强制项处于 `NOT_TESTED` 或 `PARTIAL` 时 PASS；诊断项不得掩盖强制项失败。 |
 | S8 | 输入哈希不匹配（`formal_glb.sha256` / `sculta_model.sha256`）必须阻断 PASS。 |
 | **S9** | **输入工件与证据等级隔离**：`required_evidence_levels` 只能含 E1–E6；`required_input_artifacts` 只能引用 `input_artifacts` 中存在且 `locked=true` 的工件 ID；`INPUT_ARTIFACT`/`DERIVED_RESULT` 不能满足任何 E1–E6；每个项目至少有一个明确判定依据（`required_evidence_levels` 或 `required_input_artifacts` 非空）；输入哈希不匹配阻断总体 PASS；工件存在/被列出不等于对应几何或拓扑项 PASS。 |
-| **S10** | **Stage A 项目覆盖完整性**：对全部 `acceptance_items[].v1_check_ids` 做机器化比对，覆盖 `G1`–`G15`（15 项）、`T1`–`T11`（11 项）、`G0`（下游导出）；每项恰好映射一次或有明确合并映射说明；`T11` 必须由 `TOPO-010` 覆盖。不得仅凭文档声称 100% 覆盖。 |
+| **S10** | **Stage A 项目覆盖完整性与映射唯一性**：对全部 `acceptance_items[].v1_check_ids` 做机器化比对，覆盖 `G1`–`G15`（15 项）、`T1`–`T11`（11 项）、`G0`（下游导出）；每个 ID 至少映射一次；**唯一映射 ID（如 `G6`）只能出现在一个验收项，重复引用必须失败**（不得只检查 `T11` 是否存在）；多重映射 ID（`T5`/`T7`/`T8`）须有明确合并/分项映射说明；JSON 实际映射必须与本文 §8 映射表逐项一致；`T11` 必须由 `TOPO-010` 覆盖。不得仅凭文档声称 100% 覆盖。 |
 
 ### 12.1 负向测试设计（用临时内存数据执行，不改任何正式文件）
 
@@ -296,5 +301,8 @@ Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓
 | N10 | 删除 `EXPORT-001.required_input_artifacts` 中的 `formal_glb`（置空） | S9 FAIL：`EXPORT-001` 两项判定依据皆空；Schema 只校验数组结构。 |
 | N11 | 修改 `input_artifacts.formal_glb.sha256` 为不匹配值 | S8 FAIL：输入哈希不匹配阻断 PASS；Schema 只校验哈希格式 `^[0-9a-f]{64}$`。 |
 | N12 | 制造一个 `required_evidence_levels=[]` 且 `required_input_artifacts=[]` 的普通项目 | S9 FAIL：无任何明确判定依据；Schema 允许两数组皆空，不校验联合条件。 |
+| **N13** | 将 `HOLE-004.v1_check_ids` 人为改回 `["G6"]`，使 G6 同时映射 `GEO-006` 与 `HOLE-004` | S10 FAIL：检出 G6 重复映射（唯一映射 ID 被多项引用）；不能只检查 `T11` 是否存在；Schema 仅校验数组结构，无法检出。 |
+| **N14** | 将本文 §8 的 G6 映射人为改为 `HOLE-004`，JSON 仍保持 `GEO-006` | 映射一致性检查 FAIL：文档 §8 映射表与 JSON `v1_check_ids` 逐项比对不一致；Schema 不读取 Markdown，无法检出。 |
+| **N15** | 将 `V2_MIGRATION_AND_AUTHORITY.md` §1 版本号人为恢复为 FIX-02 及更早草稿所用的旧版本标识 | 版本一致性检查 FAIL：四份文件版本号与 JSON `acceptance_version=V2.0.0-DRAFT-2` 不一致；Schema 仅校验字符串非空，无法检出。 |
 
-本轮已实际执行 N1–N12（内存数据），结果记录于提交说明与交付报告；不新增正式可执行验收器文件。
+本轮已实际执行 N1–N15（内存数据），结果记录于提交说明与交付报告；不新增正式可执行验收器文件。

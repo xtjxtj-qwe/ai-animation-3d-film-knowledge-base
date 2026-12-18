@@ -9,7 +9,7 @@
 
 | 维度 | V1（历史冻结验收链） | V2（本契约，候选） |
 |---|---|---|
-| 版本标识 | 无显式版本号；Stage A 归档基线 `a068e886…` | `acceptance_version=V2.0.0-DRAFT-1` |
+| 版本标识 | 无显式版本号；Stage A 归档基线 `a068e886…` | `acceptance_version=V2.0.0-DRAFT-2`（FIX-03 修订，仍为 DRAFT，未生效） |
 | 项目 ID | G1–G15、T1–T11、G0 | `GEO-*` / `HOLE-*` / `MOUNT-*` / `CONN-*` / `TOPO-*` / `EXPORT-*` / `BLENDER-*` / `GLTF-*` / `WEBGL-*`（稳定 ID，见 JSON） |
 | 输入清单 | `evidence_manifest.json` 11 项必需文件 | `input_artifacts`：GLB `e5087d3f…`、`.sculta` `287a3794…`、运行时基线 |
 | 证据引用 | `evidence/*` 冻结文件 | `evidence.levels` + `evidence.records`（独立清单，含 `record_type` / 溯源字段）；验收项分 `historical_context_refs` 与 `evidence_refs` |
@@ -96,13 +96,13 @@ FIX-05、FIX-06、FIX-07 以及 V1 冻结检查器都读**同一份正式 GLB**�
 ## 5.1 Schema 与语义检查的职责分离
 
 - `stage_b_acceptance_v2.schema.json`（结构层）：字段类型、必填、状态枚举、SHA256 格式、验收项目字段结构、`required_evidence_levels` 的 E1–E6 枚举、`required_input_artifacts` 的工件 ID 枚举、非证据分类 level 枚举。它**不判定**测量真伪、ID 唯一性、41/37/4 计数、Stage A G1–G15/T1–T11/G0 覆盖（S10）、PROPOSED 项集一致、证据等级满足关系、输入工件引用目标是否存在/已锁定（S9）或总体状态逻辑。
-- 语义不变量 S1–S10 与负向测试 N1–N12 见 `STAGE_B_ACCEPTANCE_V2.md` §12，由独立语义检查负责；本轮只定义规约，**未新增正式可执行验收器**。不得声称 JSON Schema 单独完成了语义校验。新增 **S9（输入工件与证据等级隔离）** 与 **S10（Stage A 项目覆盖完整性，T11 由 TOPO-010 覆盖）**。
+- 语义不变量 S1–S10 与负向测试 N1–N15 见 `STAGE_B_ACCEPTANCE_V2.md` §12，由独立语义检查负责；本轮只定义规约，**未新增正式可执行验收器**。不得声称 JSON Schema 单独完成了语义校验。**S9（输入工件与证据等级隔离）** 与 **S10（Stage A 项目覆盖完整性、映射唯一性、JSON 与契约文档 §8 映射表一致；T11 由 TOPO-010 覆盖）**。
 
 ---
 
 ## 6. 生效与实施顺序（本轮不执行）
 
-1. **独立审核 V2 契约候选稿**（本轮交付物）：核对 41 项与 Stage A 规格一致性（G1–G15/T1–T11/G0 全覆盖，T11 由 TOPO-010 承载）、JSON/Schema 一致性、容差未放宽、证据等级与输入工件分离（S9/S10）。
+1. **独立审核 V2 契约候选稿**（本轮交付物）：核对 41 项与 Stage A 规格一致性（G1–G15/T1–T11/G0 全覆盖，T11 由 TOPO-010 承载）、`G6` 唯一映射且 JSON 与契约文档 §8 映射表逐项一致、四份文件版本标识一致（`V2.0.0-DRAFT-2`）、JSON/Schema 一致性、容差未放宽、证据等级与输入工件分离（S9/S10）。
 2. **用户裁决**：是否批准 V2 生效；逐一确认或驳回 `PROPOSED` 容差/判据。
 3. 批准后，将 `acceptance_version` 从 `DRAFT` 升为正式版本、`status` 改为 `ACTIVE`（**另行任务，本轮不做**）。
 4. 授权 V2 验证实施任务：新建独立执行器 + 合成测试 + 失败关闭门禁，对锁定 GLB 执行 E3/E4/E6 测量。
