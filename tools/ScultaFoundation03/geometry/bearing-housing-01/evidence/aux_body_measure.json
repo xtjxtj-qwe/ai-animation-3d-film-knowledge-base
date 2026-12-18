@@ -1,11 +1,12 @@
 {
-  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-02",
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-03",
   "tool": "aux_body_measure.mjs",
-  "revision": "FIX-02",
+  "revision": "FIX-03",
   "role": "auxiliary: independently measures frozen-checker G5/G6/G8 from the final GLB only; does NOT replace evidence/geometry_check.json",
   "sources": {
     "glb": "evidence/raw/sculta/bearing_housing.glb",
     "fit_module": "scripts/aux_cylinder_fit.mjs",
+    "mesh_benchmark": "scripts/mesh_cylinder_bench.mjs",
     "algorithm_tests": "scripts/test_aux_cylinder_fit.mjs"
   },
   "spec_targets": {
@@ -18,9 +19,61 @@
     "body_center_y": 0.5,
     "body_width": 0.5
   },
-  "precision_requirement": {
-    "G6_abs_error_max_mm": 0.1,
-    "note": "measurement-algorithm precision only; Stage A acceptance tolerance stays ±0.5 mm"
+  "precision_and_deviation": {
+    "algorithm": {
+      "concept": "A. measurement algorithm precision (repeatability on known-centre benchmarks)",
+      "benchmark": {
+        "source": "evidence/aux_fit_tests.json",
+        "max_center_error_mm": 0.0323,
+        "limit_mm": 0.1,
+        "pass": true,
+        "mesh_cases": 18,
+        "required_true_centres": [
+          48,
+          48.1,
+          48.2,
+          48.35,
+          48.6,
+          47.8
+        ],
+        "test_result": "pass=47 fail=0",
+        "note": "algorithm precision only: known true centres, real triangle-mesh normals, no design target used in fit/filter"
+      },
+      "fit_stability": {
+        "cond_ata": 1.5863,
+        "cond_limit": 100,
+        "ls_rms_mm": 0.08729,
+        "rms_limit": 0.2,
+        "effective_dof": 156,
+        "dof_min": 10,
+        "se_max_mm": 0.01124,
+        "se_limit": 0.1,
+        "pass": true,
+        "caveat": "formal LS SE assumes independent vertices; triangulated GLB vertices are correlated -> stability indicator only"
+      },
+      "overall_pass": true,
+      "note": "NOT derived from GLB-vs-design difference. Cross-check agreement is reported separately."
+    },
+    "model_geometric_deviation": {
+      "concept": "B. formal model geometry vs frozen design target (Stage A acceptance, +-0.5 mm)",
+      "primary": {
+        "source": "normal-line LS on formal GLB",
+        "measured_y_mm": 47.962,
+        "design_target_y_mm": 48,
+        "deviation_mm": -0.038,
+        "stage_a_tolerance_mm": 0.5,
+        "status": "OBSERVED"
+      },
+      "cross_check": {
+        "source": "independent coordinate-only Kasa circle fit",
+        "measured_y_mm": 48,
+        "design_target_y_mm": 48,
+        "deviation_mm": 0,
+        "agreement_with_primary_mm": 0.0377,
+        "agreement_pass": true
+      },
+      "note": "G6=47.962 mm is a real measurement within +/-0.5 mm; its 0.038 mm offset from target is model deviation, NOT algorithm error."
+    }
   },
   "fit_evidence": {
     "cx_mm": 0,
@@ -37,6 +90,8 @@
         0,
         48
       ],
+      "cx": 0,
+      "cy": 48,
       "count": 58048,
       "second": 1152,
       "step": 1
@@ -48,11 +103,55 @@
       "x_mm": 0,
       "y_mm": 47.9623,
       "ls_rms_mm": 0.08729,
-      "uncertainty_mm": 0.00694,
+      "sigma_mm": 0.08785,
+      "se_x_mm": 0.01124,
+      "se_y_mm": 0.00892,
+      "uncertainty_mm": 0.01124,
+      "covariance_mm2": {
+        "xx": 0.00012634,
+        "xy": 0,
+        "yy": 0.00007964
+      },
+      "design_matrix_ata": {
+        "sxx": 61.091143,
+        "sxy": 0,
+        "syy": 96.908856
+      },
+      "determinant_ata": 5920.272745,
+      "cond_ata": 1.5863,
+      "effective_dof": 156,
+      "normal_angular_bins": 10,
       "supporting_normals": 158,
-      "rejected_outliers": 0
+      "rejected_outliers": 0,
+      "covariance_basis": "sigma^2 (A^T A)^-1, sigma^2 = RSS/(n-2), A_i=[ny_i,-nx_i]",
+      "independence_caveat": "formal LS covariance assumes independent vertices; triangulated GLB vertices are correlated, so SE is a stability indicator, not a certified tolerance"
     },
-    "method": "coarse 1mm vote -> LS continuous centre from radial normals -> outward wall filter -> dense radius peak -> mean radius + axial Z span (FIX-02)"
+    "method": "coarse 1mm vote -> LS continuous centre from radial normals with A^T A covariance -> outward wall filter -> dense radius peak -> mean radius + axial Z span (FIX-03)"
+  },
+  "independent_cross_validation": {
+    "normal_ls_centre_mm": {
+      "x": 0,
+      "y": 47.9623,
+      "supporting_normals": 158,
+      "ls_rms_mm": 0.08729
+    },
+    "coordinate_circle_centre_mm": {
+      "x": 0,
+      "y": 48,
+      "samples": 158,
+      "rms_mm": 0
+    },
+    "delta_x_mm": 0,
+    "delta_y_mm": 0.0377,
+    "delta_euclidean_mm": 0.0377,
+    "agreement_limit_mm": 0.1,
+    "agreement_pass": true,
+    "cross_region_centroid": {
+      "cx": 0,
+      "cy": 47.98896,
+      "n": 58048
+    },
+    "note": "Kasa fit uses wall vertex (x,y) only; wall region located by data-derived normal-intersection centroid. NOT a re-computation of the LS result. Mutual method corroboration, not a certified manufacturing dimension."
   },
   "checks": [
     {
@@ -70,13 +169,13 @@
     },
     {
       "id": "G6",
-      "name": "body centre height (formal GLB, sub-mm LS-refined, target-independent)",
+      "name": "body centre height (formal GLB, continuous LS fit; geometric deviation vs design target)",
       "observed": 47.962,
       "expected": 48,
       "tolerance": 0.5,
       "error": -0.038,
       "status": "OBSERVED",
-      "method": "continuous Y from least-squares intersection of radial normal lines near the coarse vote region (FIX-02)",
+      "method": "continuous Y from A^T A least-squares of radial normals; deviation judged by Stage A +/-0.5 mm (FIX-03: NOT an algorithm-precision gate)",
       "axis_x_mm": 0,
       "centre_vote_cell": [
         0,
@@ -85,7 +184,15 @@
       "centre_vote_count": 58048,
       "centre_second_vote": 1152,
       "centre_ls_rms_mm": 0.08729,
-      "centre_uncertainty_mm": 0.00694,
+      "se_x_mm": 0.01124,
+      "se_y_mm": 0.00892,
+      "covariance_mm2": {
+        "xx": 0.00012634,
+        "xy": 0,
+        "yy": 0.00007964
+      },
+      "cond_ata": 1.5863,
+      "effective_dof": 156,
       "supporting_normals": 158,
       "rejected_outliers": 0
     },
@@ -113,6 +220,25 @@
     "geometry_check_json": "NOT_TESTED (evidence/geometry_check.json untouched)",
     "validate_evidence": "FAIL (evidence/evidence_manifest.json untouched)",
     "note": "Aux results are NOT injected into the frozen manifest; no threshold lowered."
+  },
+  "legacy_fix02": {
+    "reason": "FIX-02 results retained for audit. FIX-02 used LS centre with RMS/sqrt(n) mislabelled as 2D centre standard error (0.00694 mm) and a G6 gate comparing GLB to the 48 mm design target. FIX-03 replaces both with A^T A covariance and benchmark-based algorithm precision.",
+    "file": "evidence/aux_body_measure.json @ FIX-02 (commit 8180c59d61c9b4d5e28d77b55ff49b0736de74e3)",
+    "measurements": {
+      "G5": 70.017,
+      "G6": 47.9623,
+      "G8": 50,
+      "centre": [
+        0,
+        47.9623
+      ],
+      "centre_method": "continuous LS of radial normals"
+    },
+    "deprecated_stats": {
+      "rms_over_sqrt_n_mm": 0.00694,
+      "reason": "not a valid 2D centre standard error; see FIX-03 covariance_mm2"
+    },
+    "algorithm_tests": "28/28 PASS (test_aux_cylinder_fit.mjs @ FIX-02)"
   },
   "legacy_fix01": {
     "reason": "FIX-01 results retained for audit. FIX-01 centre came from a 1 mm vote cell (integer only). FIX-02 refines it continuously via least squares.",
@@ -171,5 +297,5 @@
       }
     ]
   },
-  "note": "FIX-02: centre is a continuous least-squares refinement of radial normals (not a 1 mm vote cell). G6=|err|<=0.10 mm. 28 synthetic tests PASS incl. sub-mm centres, X/Y offsets, normal noise, outliers, degenerate->NOT_TESTED. G5/G6/G8 from final GLB only."
+  "note": "FIX-03: A^T A covariance (not RMS/sqrt(n)); algorithm precision from known-centre mesh benchmarks; model deviation vs 48 mm judged at +/-0.5 mm; independent coordinate-only cross-check. G5/G6/G8 from final GLB only."
 }

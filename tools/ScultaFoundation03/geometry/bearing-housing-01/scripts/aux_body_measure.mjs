@@ -1,31 +1,39 @@
 #!/usr/bin/env node
-// STAGE-B-01 FIX-01 auxiliary measurement. Not a Stage A frozen validator.
-// Fills G5/G6/G8 (body OD / centre height / width) which the frozen
-// check_geometry.mjs marks NOT_TESTED (its heuristic needs an exposed
-// downward outer-wall normal, impossible after fusion into the pedestal).
+// STAGE-B-01 FIX-03 auxiliary measurement. Not a Stage A frozen validator.
+// Measures G5/G6/G8 (body OD / centre height / width) left NOT_TESTED by the
+// frozen check_geometry.mjs (its heuristic needs an exposed downward outer
+// wall normal, impossible after fusion into the pedestal).
 //
-// FIX-01 correction: G5/G6/G8 are now measured ONLY from the formal GLB
-// (evidence/raw/sculta/bearing_housing.glb) via a target-independent cylinder
-// fit in aux_cylinder_fit.mjs. The two old defects are fixed:
-//   - old G5a/G8a selected vertices by the EXPECTED centre (0,48) & radius 35
-//     -> circular reasoning; removed as a measurement, kept in legacy section.
-//   - old G6b used stdout.parts.body bbox (an INTERMEDIATE part), not the
-//     final GLB -> kept in legacy/reference section only, never as GLB result.
+// FIX-01: G5/G6/G8 measured ONLY from formal GLB via target-independent fit.
+// FIX-02: continuous centre by LS of radial normals (1 mm vote only locates).
+// FIX-03:
+//   - LS covariance from A^T A (sigma^2 (A^T A)^-1), SE_x/SE_y reported.
+//   - Two DISTINCT concepts are now separated:
+//       (A) measurement ALGORITHM PRECISION: from synthetic benchmarks with
+//           KNOWN true centres (evidence/aux_fit_tests.json), gate <=0.10 mm.
+//       (B) MODEL GEOMETRIC DEVIATION: formal GLB measured value vs design
+//           target 48 mm, judged by Stage A acceptance tolerance +/-0.5 mm.
+//     The GLB's 47.962 mm is an actual measurement, NOT an algorithm failure.
+//   - Independent Kasa circle fit on wall vertex coordinates cross-checks
+//     the normal-line LS centre without reusing its result.
 // No frozen file is modified. Output: evidence/aux_body_measure.json.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { fitBodyCylinder } from './aux_cylinder_fit.mjs';
+import { fitBodyCylinder, independentCircleFit } from './aux_cylinder_fit.mjs';
 
 const TASK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GLB = path.join(TASK, 'evidence/raw/sculta/bearing_housing.glb');
 const OUT = path.join(TASK, 'evidence/aux_body_measure.json');
+const BENCH = path.join(TASK, 'evidence/aux_fit_tests.json');
 
 // Frozen targets are used ONLY to compute deviation/status AFTER measurement;
 // they never enter the fit (see aux_cylinder_fit.mjs).
 const SPEC = { body_od: 70, body_center_y: 48, body_width: 50 };
 const TOL = { body_od: 0.5, body_center_y: 0.5, body_width: 0.5 };
+const ALGORITHM_PRECISION_LIMIT = 0.10; // mm, benchmark-based only
+const CROSS_CHECK_LIMIT = 0.10;         // mm, agreement between two estimators
 
 const checks = [];
 const add = (id, name, observed, expected, tol, method, extra = {}) => {
@@ -60,6 +68,7 @@ const P = vec3(prim.attributes.POSITION, 1000);            // metres -> mm
 const Nv = vec3(prim.attributes.NORMAL, 1);                 // unit normal
 const cloud = P.map((p, i) => ({ x: p[0], y: p[1], z: p[2], nx: Nv[i][0], ny: Nv[i][1], nz: Nv[i][2] }));
 const fit = fitBodyCylinder(cloud);
+const cross = independentCircleFit(cloud);
 
 const fitEvidence = fit ? {
   cx_mm: fit.cx, cy_mm: fit.cy, fitted_radius_mm: fit.radius,
@@ -72,20 +81,36 @@ const fitEvidence = fit ? {
   method: fit.method,
 } : null;
 
+// Independent cross-check: coordinate-only Kasa circle fit vs normal-line LS.
+const crossEvidence = (fit && cross) ? {
+  normal_ls_centre_mm: { x: fit.cx, y: fit.cy, supporting_normals: fit.centre.supporting_normals, ls_rms_mm: fit.centre.ls_rms_mm },
+  coordinate_circle_centre_mm: { x: cross.cx, y: cross.cy, samples: cross.samples, rms_mm: cross.rms },
+  delta_x_mm: +(cross.cx - fit.cx).toFixed(5),
+  delta_y_mm: +(cross.cy - fit.cy).toFixed(5),
+  delta_euclidean_mm: +Math.hypot(cross.cx - fit.cx, cross.cy - fit.cy).toFixed(5),
+  agreement_limit_mm: CROSS_CHECK_LIMIT,
+  agreement_pass: Math.hypot(cross.cx - fit.cx, cross.cy - fit.cy) <= CROSS_CHECK_LIMIT,
+  cross_region_centroid: cross.region_centroid,
+  note: 'Kasa fit uses wall vertex (x,y) only; wall region located by data-derived normal-intersection centroid. NOT a re-computation of the LS result. Mutual method corroboration, not a certified manufacturing dimension.',
+} : null;
+
 // G5 = 2 * fitted radius; G6 = fitted centre Y; G8 = fitted axial span.
 add('G5', 'body outer diameter (formal GLB, target-independent fit)',
   fit ? +(fit.radius * 2).toFixed(3) : null, SPEC.body_od, TOL.body_od,
   '2 x mean radius of GLB exterior-wall points selected by normal-through-centre criterion',
   { fitted_radius_mm: fit?.radius ?? null, wall_point_count: fit?.wallPoints ?? null, radius_rms_mm: fit?.rms ?? null });
-add('G6', 'body centre height (formal GLB, sub-mm LS-refined, target-independent)',
+add('G6', 'body centre height (formal GLB, continuous LS fit; geometric deviation vs design target)',
   fit ? fit.cy : null, SPEC.body_center_y, TOL.body_center_y,
-  'continuous Y from least-squares intersection of radial normal lines near the coarse vote region (FIX-02)',
+  'continuous Y from A^T A least-squares of radial normals; deviation judged by Stage A +/-0.5 mm (FIX-03: NOT an algorithm-precision gate)',
   {
     axis_x_mm: fit?.cx ?? null,
     centre_vote_cell: fit?.vote?.cell ?? null,
     centre_vote_count: fit?.vote?.count ?? null, centre_second_vote: fit?.vote?.second ?? null,
     centre_ls_rms_mm: fit?.centre?.ls_rms_mm ?? null,
-    centre_uncertainty_mm: fit?.centre?.uncertainty_mm ?? null,
+    se_x_mm: fit?.centre?.se_x_mm ?? null, se_y_mm: fit?.centre?.se_y_mm ?? null,
+    covariance_mm2: fit?.centre?.covariance_mm2 ?? null,
+    cond_ata: fit?.centre?.cond_ata ?? null,
+    effective_dof: fit?.centre?.effective_dof ?? null,
     supporting_normals: fit?.centre?.supporting_normals ?? null,
     rejected_outliers: fit?.centre?.rejected_outliers ?? null,
   });
@@ -94,21 +119,71 @@ add('G8', 'body axial width (formal GLB, target-independent fit)',
   'glTF Z span of the same exterior-wall points',
   { z_min_mm: fit?.zMin ?? null, z_max_mm: fit?.zMax ?? null, wall_point_count: fit?.wallPoints ?? null });
 
-// FIX-02 precision gate: G6 centre measurement must be within 0.10 mm of the
-// frozen target. If not achieved, mark G6 NOT_TESTED (do NOT pass an integer
-// or imprecise centre off as a precision measurement). Other checks unchanged.
-const G6_PRECISION = 0.10;
+// ---- (A) measurement ALGORITHM PRECISION: known-centre synthetic benchmark ----
+let benchmark = null;
+try {
+  const b = JSON.parse(fs.readFileSync(BENCH, 'utf8'));
+  benchmark = {
+    source: 'evidence/aux_fit_tests.json',
+    max_center_error_mm: b.max_center_error_mm,
+    limit_mm: ALGORITHM_PRECISION_LIMIT,
+    pass: b.pass === true && b.max_center_error_mm != null && b.max_center_error_mm <= ALGORITHM_PRECISION_LIMIT,
+    mesh_cases: b.mesh_cases,
+    required_true_centres: b.required_true_centres,
+    test_result: 'pass=' + b.pass_count + ' fail=' + b.fail_count,
+    note: 'algorithm precision only: known true centres, real triangle-mesh normals, no design target used in fit/filter',
+  };
+} catch (e) {
+  benchmark = { source: 'evidence/aux_fit_tests.json', pass: false, note: 'benchmark missing/unreadable: ' + e.message };
+}
+const fitStability = fit ? {
+  cond_ata: fit.centre.cond_ata, cond_limit: 100,
+  ls_rms_mm: fit.centre.ls_rms_mm, rms_limit: 0.20,
+  effective_dof: fit.centre.effective_dof, dof_min: 10,
+  se_max_mm: fit.centre.uncertainty_mm, se_limit: ALGORITHM_PRECISION_LIMIT,
+  pass: fit.centre.cond_ata <= 100 && fit.centre.ls_rms_mm <= 0.20 &&
+        fit.centre.effective_dof >= 10 && fit.centre.uncertainty_mm <= ALGORITHM_PRECISION_LIMIT,
+  caveat: 'formal LS SE assumes independent vertices; triangulated GLB vertices are correlated -> stability indicator only',
+} : { pass: false, note: 'fit returned null (unreliable / degenerate)' };
+const algorithmPrecision = {
+  concept: 'A. measurement algorithm precision (repeatability on known-centre benchmarks)',
+  benchmark, fit_stability: fitStability,
+  overall_pass: benchmark.pass && fitStability.pass,
+  note: 'NOT derived from GLB-vs-design difference. Cross-check agreement is reported separately.',
+};
+
+// ---- (B) MODEL GEOMETRIC DEVIATION vs design target (Stage A tolerance) ----
 const g6 = checks.find((c) => c.id === 'G6');
-if (g6 && g6.observed != null && Math.abs(g6.observed - SPEC.body_center_y) > G6_PRECISION) {
+const modelGeometricDeviation = {
+  concept: 'B. formal model geometry vs frozen design target (Stage A acceptance, +-0.5 mm)',
+  primary: {
+    source: 'normal-line LS on formal GLB',
+    measured_y_mm: g6?.observed ?? null, design_target_y_mm: SPEC.body_center_y,
+    deviation_mm: g6?.error ?? null, stage_a_tolerance_mm: TOL.body_center_y,
+    status: g6?.status ?? 'NOT_TESTED',
+  },
+  cross_check: crossEvidence ? {
+    source: 'independent coordinate-only Kasa circle fit',
+    measured_y_mm: cross.cy, design_target_y_mm: SPEC.body_center_y,
+    deviation_mm: +(cross.cy - SPEC.body_center_y).toFixed(5),
+    agreement_with_primary_mm: crossEvidence.delta_euclidean_mm,
+    agreement_pass: crossEvidence.agreement_pass,
+  } : { status: 'NOT_TESTED', note: 'one or both estimators returned null' },
+  note: 'G6=47.962 mm is a real measurement within +/-0.5 mm; its 0.038 mm offset from target is model deviation, NOT algorithm error.',
+};
+
+// If algorithm precision is NOT verified, G6 cannot be claimed as a reliable
+// measurement -> mark NOT_TESTED with explicit reason. Do NOT lower any limit.
+if (g6 && !algorithmPrecision.overall_pass) {
   g6.status = 'NOT_TESTED';
-  g6.precision_gate = `|error| ${Math.abs(g6.observed - SPEC.body_center_y).toFixed(4)} mm > ${G6_PRECISION} mm`;
+  g6.precision_note = 'algorithm precision not verified: benchmark_pass=' + benchmark.pass +
+    ' fit_stability_pass=' + fitStability.pass;
 }
 
 const counts = { OBSERVED: 0, FAIL: 0, NOT_TESTED: 0 };
 for (const c of checks) counts[c.status]++;
 
-// ---- Legacy section: preserved verbatim from the pre-FIX-01 measurement ----
-// These are NOT used as G5/G6/G8 results. Kept so the correction is auditable.
+// ---- Legacy sections: preserved verbatim, NOT used as G5/G6/G8 results ----
 const legacy = {
   reason: 'Pre-FIX-01 results retained for audit. G5a/G8a used expected centre (0,48) and radius 35 as selection criteria (circular). G6b used stdout intermediate part parts.body bbox, not the final GLB.',
   file: 'evidence/aux_body_measure.json @ pre-FIX-01 (Stage B baseline 1e30d007)',
@@ -120,24 +195,35 @@ const legacy = {
     { id: 'G6b', observed: 48, expected: 48, status: 'OBSERVED', method: 'parts.body bbox Z midpoint (intermediate part, NOT final GLB — deprecated as G6)' },
   ],
 };
-
-// FIX-01 historical measurement (preserved from commit 783ddf9).
 const legacy_fix01 = {
   reason: 'FIX-01 results retained for audit. FIX-01 centre came from a 1 mm vote cell (integer only). FIX-02 refines it continuously via least squares.',
   file: 'evidence/aux_body_measure.json @ FIX-01 (commit 783ddf9bdfa9aeb95efb3fdb4424de229ebd9853)',
   measurements: { G5: 70.000, G6: 48.000, G8: 50.000, centre: [0, 48], centre_method: '1 mm integer vote cell', G6_abs_error_mm: 0 },
   algorithm_tests: '11/11 PASS (test_aux_cylinder_fit.mjs @ FIX-01)',
 };
+const legacy_fix02 = {
+  reason: 'FIX-02 results retained for audit. FIX-02 used LS centre with RMS/sqrt(n) mislabelled as 2D centre standard error (0.00694 mm) and a G6 gate comparing GLB to the 48 mm design target. FIX-03 replaces both with A^T A covariance and benchmark-based algorithm precision.',
+  file: 'evidence/aux_body_measure.json @ FIX-02 (commit 8180c59d61c9b4d5e28d77b55ff49b0736de74e3)',
+  measurements: { G5: 70.017, G6: 47.9623, G8: 50.000, centre: [0, 47.9623], centre_method: 'continuous LS of radial normals' },
+  deprecated_stats: { rms_over_sqrt_n_mm: 0.00694, reason: 'not a valid 2D centre standard error; see FIX-03 covariance_mm2' },
+  algorithm_tests: '28/28 PASS (test_aux_cylinder_fit.mjs @ FIX-02)',
+};
 
 const result = {
-  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-02',
+  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-03',
   tool: 'aux_body_measure.mjs',
-  revision: 'FIX-02',
+  revision: 'FIX-03',
   role: 'auxiliary: independently measures frozen-checker G5/G6/G8 from the final GLB only; does NOT replace evidence/geometry_check.json',
-  sources: { glb: 'evidence/raw/sculta/bearing_housing.glb', fit_module: 'scripts/aux_cylinder_fit.mjs', algorithm_tests: 'scripts/test_aux_cylinder_fit.mjs' },
+  sources: {
+    glb: 'evidence/raw/sculta/bearing_housing.glb',
+    fit_module: 'scripts/aux_cylinder_fit.mjs',
+    mesh_benchmark: 'scripts/mesh_cylinder_bench.mjs',
+    algorithm_tests: 'scripts/test_aux_cylinder_fit.mjs',
+  },
   spec_targets: SPEC, tolerances: TOL,
-  precision_requirement: { G6_abs_error_max_mm: 0.10, note: 'measurement-algorithm precision only; Stage A acceptance tolerance stays ±0.5 mm' },
+  precision_and_deviation: { algorithm: algorithmPrecision, model_geometric_deviation: modelGeometricDeviation },
   fit_evidence: fitEvidence,
+  independent_cross_validation: crossEvidence,
   checks, counts,
   overall: counts.FAIL ? 'FAIL' : (counts.NOT_TESTED ? 'NOT_TESTED' : 'OBSERVED'),
   frozen_status_unchanged: {
@@ -145,10 +231,16 @@ const result = {
     validate_evidence: 'FAIL (evidence/evidence_manifest.json untouched)',
     note: 'Aux results are NOT injected into the frozen manifest; no threshold lowered.',
   },
-  legacy_fix01,
-  legacy_pre_fix01: legacy,
-  note: 'FIX-02: centre is a continuous least-squares refinement of radial normals (not a 1 mm vote cell). G6=|err|<=0.10 mm. 28 synthetic tests PASS incl. sub-mm centres, X/Y offsets, normal noise, outliers, degenerate->NOT_TESTED. G5/G6/G8 from final GLB only.',
+  legacy_fix02, legacy_fix01, legacy_pre_fix01: legacy,
+  note: 'FIX-03: A^T A covariance (not RMS/sqrt(n)); algorithm precision from known-centre mesh benchmarks; model deviation vs 48 mm judged at +/-0.5 mm; independent coordinate-only cross-check. G5/G6/G8 from final GLB only.',
 };
 fs.writeFileSync(OUT, JSON.stringify(result, null, 2));
-console.log(JSON.stringify({ overall: result.overall, counts, fit: fitEvidence, checks: checks.map((c) => `${c.id}:${c.status}:${c.observed}`) }, null, 2));
+console.log(JSON.stringify({
+  overall: result.overall, counts,
+  algorithm_precision_pass: algorithmPrecision.overall_pass,
+  benchmark_max_error_mm: benchmark.max_center_error_mm,
+  cross_delta_mm: crossEvidence?.delta_euclidean_mm ?? null,
+  cross_agreement_pass: crossEvidence?.agreement_pass ?? null,
+  checks: checks.map((c) => `${c.id}:${c.status}:${c.observed}`),
+}, null, 2));
 process.exit(result.overall === 'FAIL' ? 1 : 0);

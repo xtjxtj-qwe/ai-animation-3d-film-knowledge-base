@@ -5,38 +5,10 @@
     "FAIL": 0,
     "NOT_TESTED": 0
   },
-  "fit": {
-    "cx_mm": 0,
-    "cy_mm": 47.9623,
-    "fitted_radius_mm": 35.0084,
-    "axial_z_min_mm": -25,
-    "axial_z_max_mm": 25,
-    "wall_point_count": 158,
-    "radius_rms_mm": 0.0219,
-    "radius_min_mm": 34.9752,
-    "radius_max_mm": 35.0377,
-    "centre_vote": {
-      "cell": [
-        0,
-        48
-      ],
-      "count": 58048,
-      "second": 1152,
-      "step": 1
-    },
-    "radial_candidates": 826,
-    "radius_peak_mm": 35,
-    "refine_perp_mm": 0.6,
-    "centre_refinement": {
-      "x_mm": 0,
-      "y_mm": 47.9623,
-      "ls_rms_mm": 0.08729,
-      "uncertainty_mm": 0.00694,
-      "supporting_normals": 158,
-      "rejected_outliers": 0
-    },
-    "method": "coarse 1mm vote -> LS continuous centre from radial normals -> outward wall filter -> dense radius peak -> mean radius + axial Z span (FIX-02)"
-  },
+  "algorithm_precision_pass": true,
+  "benchmark_max_error_mm": 0.0323,
+  "cross_delta_mm": 0.0377,
+  "cross_agreement_pass": true,
   "checks": [
     "G5:OBSERVED:70.017",
     "G6:OBSERVED:47.962",
