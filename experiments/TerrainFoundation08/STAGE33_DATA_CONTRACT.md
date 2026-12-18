@@ -40,8 +40,8 @@
 | `sliding_q` | 1（示例） | — | 经验 | 有效压力指数 | 否 | 高 | P2 |
 | `effective_pressure_min_Pa` | 小正数 | Pa | 数值下限 | 防 `N≤0` 除零；真实水文未解 | 否 | 高 | P2 |
 | `basal_water_pressure_Pa` | 0 或给定场 | Pa | 教学简化 | `N=ρ_i g H - P_w` | 否 | 高 | P2 |
-| `erosion_K` | 教学取值 | `(m s⁻¹)^(1-p_e)` 等，随 `p_e` | Hallet/Herman 量级 | 无普适值；跨尺度不可套 | 否 | 极高（跨 3–4 数量级） | P2 |
-| `erosion_p` | 2（示例） | — | 磨蚀理论/Herman 2015 | 经验指数 | 否 | 高 | P2 |
+| `erosion_K` | 教学取值 | `(m s⁻¹)^(1-p_e)` 等，随 `p_e` | Hallet 1996 综述量级（S-03）；非两篇 2015 研究共同值 | 无普适值；跨尺度不可套；文献个例非本项目已标定参数 | 否 | 极高（跨 3–4 数量级） | P2 |
+| `erosion_p` | 2（示例） | — | Herman et al. 2015（S-04，阿尔卑斯快速流个例）支持的经验示例 | 非普适；拔蚀/quarrying 指数不同（S-05） | 否 | 高 | P2 |
 | `debris_fraction` | 教学取值 | — | 概念 | 岩屑保留比例 | 否 | 极高 | P2 |
 | `deposition_params` | 概念参数 | 依规则 | 概念账本 | 不宣称定量粒径关系 | 否 | 极高 | P2 |
 
@@ -107,8 +107,12 @@
 | 类别 | 字段 |
 |---|---|
 | 状态场（时间序列） | `bed_elevation_m`、`ice_thickness_m`、`surface_elevation_m` |
-| 派生场 | `flux_def_m2_s`、`flux_slide_m2_s`、`ux_velocity_m_s`、`effective_pressure_Pa` |
+| 派生场（速度） | `ub_magnitude_m_s`（滑动速度标量大小，≥0）、`ux_velocity_m_s`、`uy_velocity_m_s`（二维速度向量分量，沿冰面下坡） |
+| 派生场（通量，有符号向量分量） | `flux_def_x_m2_s`、`flux_def_y_m2_s`、`flux_slide_x_m2_s`、`flux_slide_y_m2_s`；1D 时 `y` 分量缺省，`x` 为**有符号**唯一通量 `q_x` |
+| 派生场（其他） | `effective_pressure_Pa`、`slope_x`、`slope_y`（`∇s` 分量，供 V3 方向校验） |
 | 过程场 | `smb_m_s`、`erosion_rate_m_s`、`deposition_thickness_m` |
+
+> 速度/通量口径（强制）：`ub_magnitude_m_s` 是标量大小；`ux/uy_velocity_m_s` 是向量分量，方向由底部驱动剪应力向量 `τ_b_vector`（沿冰面下坡 `ê_↓ = -∇s/|∇s|`）确定。约束 `q_slide = H·u_b_vector`、`q_i = q_def + q_slide` 为**向量关系**；禁止把二维标量速度直接当作向量参与通量计算。1D 必须保留有符号 `q_x`（与 `-∂s/∂x` 同号），不得用 `|q_x|` 覆盖方向。
 | 账本 | §4 全部字段（逐步/总账） |
 | 元数据 | `version`、`schema_version`、`params`、`source_refs`、`truth_label`（P0/P1/P2）、`status`（PLANNED/…）、`time_acceleration_ratio`、`seed`、`hash` |
 

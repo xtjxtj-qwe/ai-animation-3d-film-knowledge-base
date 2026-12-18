@@ -13,7 +13,7 @@
 | 模型路线 A/B/C 对比与推荐 | 完成，见 `STAGE33_ALGORITHMS.md`、`STAGE33_MODEL_DESIGN.md` |
 | 工具与许可证核查（iSOSIA/GOSPL/Glimmer/Blender/Three.js 等） | 文档级核查完成；未安装、未运行、未集成，见 `STAGE33_TOOLS.md` |
 | 数据契约（字段/单位/来源/边界/质量账本） | 设计完成，见 `STAGE33_DATA_CONTRACT.md` |
-| 验证方案（12 项） | 设计完成，**全部 PLANNED**，无 PASS 数据，见 `STAGE33_VALIDATION_PLAN.md` |
+| 验证方案（13 项：V1、V2a、V2b、V3–V12） | 设计完成，**全部 PLANNED**，无 PASS 数据，见 `STAGE33_VALIDATION_PLAN.md` |
 | 视觉方案（含"真实输出 vs 纯视觉表达"分离） | 设计完成，见 `STAGE33_MODEL_DESIGN.md` §7 |
 | 核心求解器 / 渲染器 / 技术资产 | **本轮不创建**；无 `src/`、无 `tests/`、无 `renders/`、无 `validation/` 报告 |
 

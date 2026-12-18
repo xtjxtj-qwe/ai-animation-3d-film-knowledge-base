@@ -14,7 +14,7 @@
 | S-01 | iSOSIA 模型（2nd-order SIA + 冰蚀） | `STAGE33_TOOLS.md` §2.1、`STAGE33_ALGORITHMS.md` |
 | S-02 | SIA 精确解与验证（Bueler et al. 2005） | `STAGE33_VALIDATION_PLAN.md` V12 |
 | S-03 | 冰川侵蚀速率观测综述（Hallet et al. 1996） | `STAGE33_THEORY.md` §5、§8 |
-| S-04 | 侵蚀—滑动速度指数约 2（Herman et al. 2015；Koppes et al. 2015） | `STAGE33_THEORY.md` §5.2 |
+| S-04 | Herman 2015：快速流冰川侵蚀∝滑动²；Koppes 2015：纬度差异与动力学影响（结论分开归属） | `STAGE33_THEORY.md` §5.2、`STAGE33_ALGORITHMS.md` §3.4 |
 | S-05 | 拔蚀/quarrying 功率律与有效压力（Iverson 2012；Herman et al. 2011） | `STAGE33_THEORY.md` §5 |
 | S-06 | goSPL/GOSPL（长期地貌演化） | `STAGE33_TOOLS.md` §2.2 |
 | S-07 | CISM / Glimmer 官方说明 | `STAGE33_TOOLS.md` §2.3 |
@@ -64,18 +64,18 @@
 - 本阶段用途：`STAGE33_THEORY.md` §5/§8 速率量级来源；强调系数不可跨尺度套用。
 - 限制：观测综述，非单一参数化公式；不提供通用 `K_g`。
 
-### S-04 · Herman et al. (2015) / Koppes et al. (2015)
+### S-04 · Herman et al. (2015) 与 Koppes et al. (2015)（结论分开归属）
 
-- Herman et al. (2015)：Erosion by an Alpine glacier, Science, 350(6257), 193–195（题录核对，未读全文）。
-- Koppes et al. (2015)：Observed latitudinal variations in erosion as a function of glacier dynamics, Nature, 526, 100–103（题录核对，未读全文）。
-- 支持：观测显示侵蚀对滑动速度呈非线性依赖，指数约 2，与磨蚀理论预测接近；两研究得到相近 `K_g`。
-- 本阶段用途：经验指数 `p_e≈2` 的量级参考（非标定值）。
-- 限制：野外观测个例；不同冰种/岩性/尺度差异大；不宣称普适。
+- **Herman et al. (2015) — 单独结论**：*Erosion by an Alpine glacier*, Science, 350(6257), 193–195｜DOI `10.1126/science.aab2386`（题录核对，未读全文）。该研究报告：在**快速流动的阿尔卑斯冰川**中，**侵蚀率与冰底滑动速度的平方成正比**（侵蚀—滑动速度指数约 2）。
+- **Koppes et al. (2015) — 单独结论**：*Observed latitudinal variations in erosion as a function of glacier dynamics*, Nature, 526, 100–103｜DOI `10.1038/nature15385`（题录核对，未读全文）。该研究讨论**冰川动力学与侵蚀率的纬度差异及其影响因素**，不是同一 `K_g` 的独立验证。
+- **禁止混同**：不得在缺乏直接依据时宣称两篇论文得到相近的同一个 `K_g`；本文件不作此声称。两篇研究对象、区域与影响因素不同，系数不可互推。
+- 本阶段用途：`p_e≈2` 仅作为 **Herman et al. (2015)** 支持的**经验示例**（阿尔卑斯快速流、特定岩性/尺度）；**非普适值、非本项目标定值**。
+- 限制：均为野外观测个例；不同冰种/岩性/尺度差异大；不宣称普适；不把个例参数当作已标定参数。
 
 ### S-05 · Iverson (2012) / Herman et al. (2011)
 
 - Herman, Cox, Hart & Martinez (2011)：Glacial erosion by subglacial quarrying: a multiscale computational approach（题录核对）；AGU 2016 论文 `10.1002/2016JF003960` 复述并扩展 Iverson  quarrying 模型。
-- 支持：quarrying 侵蚀律 `Ė ∝ u^p N^r s_b^q` 形式，主控变量为滑动速度、有效压力 `N`、床面坡度；幂律系数对基岩强度非均质与有效压力敏感。
+- 支持：quarrying 侵蚀律 `Ė ∝ u^p_e N^r s_b^q` 形式，主控变量为滑动速度（标量大小）、有效压力 `N`、床面坡度；幂律系数对基岩强度非均质与有效压力敏感。
 - 本阶段用途：`STAGE33_THEORY.md` §5.1 磨蚀/拔蚀机制区分与"无普适公式"依据。
 - 限制：多尺度计算/实验研究，未读全部原文；本阶段不实现该精细律。
 
