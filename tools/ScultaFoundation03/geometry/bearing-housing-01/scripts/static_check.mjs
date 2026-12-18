@@ -265,16 +265,80 @@ const jsAscii = /\[0-9\]/.test(jsCode) && !/\\d/.test(jsCode);
 add('A25', 'both policies use ASCII [0-9] only (no \\d)', pyAscii && jsAscii ? 'PASS' : 'FAIL',
   `py=${pyAscii} js=${jsAscii}`);
 
-// A26: both unit tests carry 28 cases incl. FIX-03 boundary inputs.
-const pyCaseCount = (testPy.match(/\('P\d+'/g) || []).length;
-const jsCaseCount = (testJs.match(/\['J\d+'/g) || []).length;
-const boundaryTokensPy = /4\.5\.10\\n/.test(testPy) && /0\.160\.0\\r\\n/.test(testPy)
-  && /４\.５\.１０/.test(testPy) && /٤\.٥\.١٠/.test(testPy);
-const boundaryTokensJs = /4\.5\.10\\n/.test(testJs) && /0\.160\.0\\r\\n/.test(testJs)
-  && /４\.５\.１０/.test(testJs) && /٤\.٥\.١٠/.test(testJs);
-const testsExpanded = pyCaseCount >= 28 && jsCaseCount >= 28 && boundaryTokensPy && boundaryTokensJs;
-add('A26', 'unit tests include 28 cases with FIX-03 boundary inputs', testsExpanded ? 'PASS' : 'FAIL',
-  `py_cases=${pyCaseCount} js_cases=${jsCaseCount} py_tokens=${boundaryTokensPy} js_tokens=${boundaryTokensJs}`);
+// FIX-04-A/B/C: A26 locks the unit-test inventory EXACTLY.
+// Asserts the TEST INVENTORY only (count, id uniqueness/continuity, per-case
+// input + expected). It never re-implements version behaviour - that is proven
+// by running the tests themselves. Any missing/duplicate/extra ID, or any
+// boundary case with expected != false, makes this check FAIL.
+function parseCases(src, isPy) {
+  const out = [];
+  const re = isPy
+    ? /^\s*\('(P\d+)',\s*'([^']*)',\s*(.+?),\s*(True|False)\),?\s*(?:#.*)?$/
+    : /^\s*\['(J\d+)',\s*'([^']*)',\s*(.+?),\s*(true|false)\],?\s*(?:\/\/.*)?$/;
+  for (const line of src.split('\n')) {
+    const m = line.match(re);
+    if (m) out.push({ id: m[1], tool: m[2], raw: m[3].trim(), expected: isPy ? m[4] === 'True' : m[4] === 'true' });
+  }
+  return out;
+}
+// Original FIX-02 16: [n, tool, pythonRawToken, jsRawToken, expected].
+const origSpec = [
+  [1, 'blender', "'4.5.10'", "'4.5.10'", true],
+  [2, 'blender', "'4.5.10 LTS'", "'4.5.10 LTS'", true],
+  [3, 'blender', "'4.5.11'", "'4.5.11'", false],
+  [4, 'blender', "'4.6.0'", "'4.6.0'", false],
+  [5, 'blender', "'4.5.10.1'", "'4.5.10.1'", false],
+  [6, 'blender', "'4.5.10unexpected'", "'4.5.10unexpected'", false],
+  [7, 'blender', "''", "''", false],
+  [8, 'blender', 'None', 'null', false],
+  [9, 'blender', '4510', '4510', false],
+  [10, 'three', "'0.160.0'", "'0.160.0'", true],
+  [11, 'three', "'0.161.0'", "'0.161.0'", false],
+  [12, 'three', "'0.160.0.1'", "'0.160.0.1'", false],
+  [13, 'three', "'0.160.0unexpected'", "'0.160.0unexpected'", false],
+  [14, 'three', "''", "''", false],
+  [15, 'three', 'None', 'null', false],
+  [16, 'three', '1600', '1600', false],
+];
+// FIX-03 added 14 boundary cases: every input must carry expected=false.
+const boundarySpec = [
+  [17, 'blender', "'4.5.10\\n'"],
+  [18, 'blender', "'4.5.10\\r\\n'"],
+  [19, 'blender', "'4.5.10 LTS\\n'"],
+  [20, 'blender', "'4.5.10 '"],
+  [21, 'blender', "' 4.5.10'"],
+  [22, 'blender', "'4.5.10\\tLTS'"],
+  [23, 'three', "'0.160.0\\n'"],
+  [24, 'three', "'0.160.0\\r\\n'"],
+  [25, 'three', "'0.160.0 '"],
+  [26, 'three', "' 0.160.0'"],
+  [27, 'blender', "'４.５.１０'"],
+  [28, 'blender', "'٤.٥.١٠'"],
+  [29, 'three', "'０.１６０.０'"],
+  [30, 'three', "'٠.١٦٠.٠'"],
+];
+function inventoryCheck(cases, prefix, isPy) {
+  const byId = new Map(cases.map((c) => [c.id, c]));
+  const ids = cases.map((c) => c.id);
+  const exactly30 = cases.length === 30;
+  const unique = new Set(ids).size === ids.length;
+  const continuous = Array.from({ length: 30 }, (_, i) => prefix + (i + 1)).every((id) => byId.has(id));
+  const origOk = origSpec.every(([n, tool, pyTok, jsTok, exp]) => {
+    const c = byId.get(prefix + n);
+    return !!c && c.tool === tool && c.expected === exp && c.raw === (isPy ? pyTok : jsTok);
+  });
+  const boundOk = boundarySpec.every(([n, tool, tok]) => {
+    const c = byId.get(prefix + n);
+    return !!c && c.tool === tool && c.expected === false && c.raw === tok;
+  });
+  return { exactly30, unique, continuous, origOk, boundOk,
+    ok: exactly30 && unique && continuous && origOk && boundOk };
+}
+const pyInv = inventoryCheck(parseCases(testPy, true), 'P', true);
+const jsInv = inventoryCheck(parseCases(testJs, false), 'J', false);
+const testsLocked = pyInv.ok && jsInv.ok;
+add('A26', 'unit tests exactly 30 unique continuous P1-P30/J1-J30, orig16 + 14 boundary expected=false', testsLocked ? 'PASS' : 'FAIL',
+  `py(exact=${pyInv.exactly30},uniq=${pyInv.unique},seq=${pyInv.continuous},orig=${pyInv.origOk},bound=${pyInv.boundOk}) js(exact=${jsInv.exactly30},uniq=${jsInv.unique},seq=${jsInv.continuous},orig=${jsInv.origOk},bound=${jsInv.boundOk})`);
 
 // A27: both unit tests still import production policy and define no local copy.
 const pyNoLocalTest = !/def blender_version_matches/.test(testPy) && !/def three_version_matches/.test(testPy);

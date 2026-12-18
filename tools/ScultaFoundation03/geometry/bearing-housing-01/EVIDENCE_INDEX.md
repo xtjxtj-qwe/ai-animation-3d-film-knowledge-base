@@ -52,8 +52,11 @@
 | 文件 | 类型 | 状态 |
 |---|---|---|
 | `scripts/version_policy.py` / `.mjs` | 生产版本策略模块（纯函数）| FIX-03 整串匹配 + ASCII 数字，版本门禁唯一实现，生产脚本与单测共同导入 |
-| `scripts/test_version_policy.py` / `.mjs` | 版本策略单元测试 | 直导生产模块，各 30/30 PASS（原 16 + FIX-03 边界 14）|
+| `scripts/test_version_policy.py` / `.mjs` | 版本策略单元测试 | 直导生产模块，各 30/30 PASS（原 16 + FIX-03 边界 14）；FIX-04 由 A26 精确锁定为恰好 30 项、ID 唯一连续、逐项 expected 校验 |
 | `scripts/synthetic_test.mjs` | FIX-01 十场景合成测试 | 10/10 PASS；输出 `.synthetic_test_output.json`（gitignored）|
 | `.synthetic-test/` | 合成临时目录 | 测试后清理，gitignored |
+| `.fix04-neg/` | FIX-04 A26 负向测试临时副本 | 验证缺失/重复 ID、篡改 expected 均触发 A26 FAIL；测试后删除，不提交 |
+
+**FIX-04 A26 完整性锁定**：静态检查 A26 解析两侧 `CASES`，断言数量恰好 30、ID 唯一且 P1–P30/J1–J30 连续完整、FIX-02 原 16 项与 FIX-03 新增 14 边界逐项存在且 expected 值正确。三项负向测试（临时副本，正式文件未改）均触发 A26 FAIL，证明检查可识别任意测试项缺失、重复、数量错误或 expected 篡改。历史 FIX-02 16/16 记录保留，未篡改为 30/30。
 
 以上均为验证工具与测试结果，不是阶段 B 原始证据，不登记 A/B 类证据表。阶段 B 正式证据仍为 `NOT_TESTED`。

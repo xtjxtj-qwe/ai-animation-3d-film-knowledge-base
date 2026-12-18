@@ -47,7 +47,7 @@
 | `scripts/static_check.mjs` | 阶段 A 只读静态检查，不执行建模（FIX-03 扩至 30 项）|
 | `scripts/synthetic_test.mjs` | FIX-01 纯合成边界测试，只驱动 `validate_evidence.mjs`，不跑建模 |
 | `scripts/version_policy.py` / `.mjs` | FIX-02 建立、FIX-03 严格化的版本策略纯函数模块（生产与单测共同导入）|
-| `scripts/test_version_policy.py` / `.mjs` | 版本策略单元测试，直导生产模块；FIX-03 扩至各 28 项 |
+| `scripts/test_version_policy.py` / `.mjs` | 版本策略单元测试，直导生产模块；各 30 项（原 16 + FIX-03 新增 14），FIX-04 精确锁定 |
 | `run_local.ps1` | 纯 ASCII 本机执行入口，逐步严格传播退出码 |
 | `EVIDENCE_INDEX.md` | 阶段 B 证据登记表（状态均为待生成）|
 | `.gitignore` | 仅排除临时重定向与 Python 缓存，确保 GLB 入库 |
@@ -83,7 +83,7 @@
 | A23 | Python `re.fullmatch()` 整串匹配（无 `re.match`/`$`/`re.compile`）| PASS（FIX-03-D）|
 | A24 | JS `fullConsume` 整串消费校验（无 `$` 锚点）| PASS（FIX-03-D）|
 | A25 | 两侧仅 ASCII `[0-9]`、代码无 `\d` | PASS（FIX-03-D）|
-| A26 | 两套单测各 ≥28 项且含 FIX-03 边界输入 | PASS（FIX-03-D）|
+| A26 | 两套单测精确 30 项、ID 唯一连续 P1–P30/J1–J30、原16+新增14 逐项 expected 校验 | PASS（FIX-04 精确锁定）|
 | A27 | 单测仍直导生产模块、无本地重复实现 | PASS（FIX-03-D）|
 | A28 | 生产脚本仍调用共享策略函数 | PASS（FIX-03-D）|
 | A29 | 版本不符仍在导入/解析前中止 | PASS（FIX-03-D）|
@@ -173,7 +173,7 @@
 
 **Python 单元测试**（`python scripts/test_version_policy.py`，exit 0）：**30/30 PASS**。原 16 项 P1–P16 全保留且通过；新增 14 项边界 P17 `4.5.10\n` False、P18 `4.5.10\r\n` False、P19 `4.5.10 LTS\n` False、P20 `4.5.10 ` False、P21 ` 4.5.10` False、P22 `4.5.10\tLTS` False、P23 `0.160.0\n` False、P24 `0.160.0\r\n` False、P25 `0.160.0 ` False、P26 ` 0.160.0` False、P27 全角 `４.５.１０` False、P28 阿拉伯-印度 `٤.٥.١٠` False；另 Three.js 全角/阿拉伯数字 P29/P30 False。expected 与 actual 全一致。
 
-> 计数说明：任务书表格列 12 行边界，每行按 Blender / Three.js 适用工具展开为 30 项测试（部分行仅适用单一工具，全角/阿拉伯两行两侧都需要）。实际 PY/JS 各 30 项（原 16 + 新增 14），A26 断言 ≥28 通过。
+> 计数说明：任务书表格列 12 行边界，每行按 Blender / Three.js 适用工具展开为 30 项测试（部分行仅适用单一工具，全角/阿拉伯两行两侧都需要）。实际 PY/JS 各 30 项（原 16 + 新增 14）。FIX-04 将 A26 由 `≥28` 的宽松计数改为精确锁定：数量恰好 30、ID 唯一且 P1–P30/J1–J30 连续完整、原 16 项与新增 14 边界逐项存在且 expected 值正确；任一测试项缺失/重复/多余或边界 expected 被篡改均判 FAIL（三项负向测试已验证）。
 
 **JS 单元测试**（`node scripts/test_version_policy.mjs`，exit 0）：**30/30 PASS**，J1–J30 与 P1–P30 同构、同一口径，逐项 expected/actual 一致（J27=全角 Blender、J28=阿拉伯-印度 Blender、J29=全角 Three、J30=阿拉伯-印度 Three）。
 
@@ -182,6 +182,26 @@
 **FIX-03 完整回归**（真实退出码）：Python 单测 30/30 exit 0；JS 单测 30/30 exit 0；FIX-01 十场景合成 10/10 exit 0；静态检查 30/30 exit 0；Python 语法检查 exit 0；JS 语法检查 exit 0；Git diff 仅任务目录；无正式 GLB。
 
 未修改 `bearing_housing.sculta` 或任何模型参数/几何设计；未生成正式 GLB；未执行 Sculta / Blender / Three.js 真实解析；未重跑 Agent；未消耗模型 Token；未启动阶段 B；未修改 main / FIX-01 / FIX-02 / 法兰任务及归档分支。
+
+## FIX-04：测试数量与边界用例完整性锁定
+
+**修正原因**：FIX-03 的 A26 使用宽松计数 `pyCaseCount >= 28 && jsCaseCount >= 28`，仅检查 4 个代表字符串，无法发现测试项缺失、重复、ID 不连续、数量错误或单个边界用例 expected 被篡改。本任务仅修正静态检查与文档口径，不重新实现版本策略、不改变任何生产版本判断函数。
+
+**A26 精确锁定**（`scripts/static_check.mjs`）：解析两侧 `CASES` 列表为 `(id, tool, raw, expected)`，逐项断言：
+- Python / JavaScript 用例数量**恰好 30**（不再是 `>= 28`）；
+- 每侧 ID 唯一，且 P1–P30 / J1–J30 连续完整，无缺项/重复/多余；
+- FIX-02 原始 16 项（P1–P16 / J1–J16）逐项存在，tool/输入/expected 与任务书一致（正确版本、Blender LTS、错误主/次/修订版本、多余版本段、非法后缀、空串、null、非字符串数字）；
+- FIX-03 新增 14 项边界（Blender 6 项 + Three.js 4 项 + 两侧 Unicode 各 2 项）逐项存在且 `expected=false`。
+
+**三项负向测试**（临时副本，正式文件未改、临时产物已删除，A26 均判 FAIL、静态检查 exit 1）：
+- 移除 P30 → `exact=false, seq=false, bound=false`，A26 FAIL；
+- 把 P29 复制成 P30（ID 重复）→ `uniq=false, seq=false, bound=false`，A26 FAIL；
+- 将 P17 expected 由 False 改为 True → `bound=false`，A26 FAIL。
+- 干净副本基线 A26 PASS（exit 0），证明负向结果由篡改触发而非环境噪声。
+
+**FIX-04 回归**（真实退出码）：Python 单测 30/30 exit 0；JS 单测 30/30 exit 0；静态检查 30/30 exit 0；FIX-01 十场景合成 10/10 exit 0；Python 语法检查 exit 0；JS 语法检查 exit 0；Git diff 仅任务目录；无正式 GLB。
+
+保留历史记录：FIX-02 的 16/16 单元测试为当时的真实结果，未被篡改为 30/30。阶段 B 全部证据保持 `NOT_TESTED`。
 
 ## 提交
 
