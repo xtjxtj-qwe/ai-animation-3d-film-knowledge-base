@@ -2,7 +2,13 @@
 
 任务：TASK-SCULTA-02-AGENT-EXEC-03
 
-说明：本任务为 BLOCKED 交付，仅含环境核查与阻塞证据；无 Agent 会话、无 usage、无 GLB。下表覆盖本任务目录全部交付文件。不含本索引自身，也不含 `evidence/validation_run.json`（该文件为验证脚本每次运行动态重写、含时间戳，为保证索引哈希稳定而排除；其结果见 `VALIDATION_REPORT.md`）。
+本任务为 BLOCKED 交付（原始 BLOCKED 语义未因 FIX-01 改变）：仅含环境核查与阻塞证据；无 Agent 会话、无 usage、无 GLB。
+
+排除规则（仅此两项，均已明确）：
+- `EVIDENCE_INDEX.md`：索引文件自身（自引用会导致哈希不稳定）。
+- `evidence/validation_run.json`：验证脚本每次运行动态重写、含时间戳的输出文件，为保证索引哈希稳定而排除；其验证结果见 `VALIDATION_REPORT.md` 与 `POST_COMMIT_VALIDATION.md`。
+
+除以上两项外，本任务目录内所有需跟踪的交付文件（含 `POST_COMMIT_VALIDATION.md` 及本 FIX-01 新增证据）均已纳入。所有字节数与 SHA256 均由脚本从真实文件字节计算，未手工编造。
 
 | 路径（相对任务目录） | 字节数 | SHA256 |
 | --- | ---: | --- |
@@ -14,15 +20,17 @@
 | `evidence/environment/headless_probe.json` | 1669 | 5b73cba261184792703850689a78e754d20822aac1f7726c0a44f06ab6fc2a26 |
 | `evidence/session/isolation_probe.stderr.txt` | 78 | 75c3c29150e59fbd8fe70ab04dd0709cc0fccef20507bdbc385a5c8a5d711019 |
 | `evidence/session/isolation_probe.stdout.json` | 0 | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
+| `FIX01_REPORT.md` | 2854 | aef482adbeb365e3fdaf3deb9cda5349f1637618dcaadb7e4a9a9f211d1af0ef |
 | `GAP.md` | 3482 | 92a83667b0816d45c3b8963a90adf3a85d009285620f5aad965861eb480328a9 |
 | `GEOMETRY_VALIDATION.md` | 1792 | a6add9502ba415475dd7bb043addf4eb15af94c4e6fd52598b73b9ea6ee6dd4a |
+| `POST_COMMIT_VALIDATION.md` | 2062 | 90c520a530a74711303b07e8304811cff36c03aeb6cec63b49842e59b32ebaa5 |
 | `README.md` | 4334 | 78e1c3680a8f362666151185a331c74d65701ec8f9f60c6aa59b7e67801e7f11 |
 | `scripts/check_baseline.mjs` | 3045 | 245ed80f47826d5a41e7d7a17ac51604e5c97a52a55a87b6fc2f50fe60d12d06 |
-| `scripts/gen_evidence_index.mjs` | 2284 | fa87170b1eb3f693905d4b5582404a8b51f842e77a73d88c7f6a9c6759177bfa |
-| `scripts/validate_agent_exec_03.mjs` | 6494 | d5e4c09e60f9c4756becfb2b2d41a106aa2326d9a41cd39498428dc5b24f4cee |
+| `scripts/gen_evidence_index.mjs` | 3200 | 5129cfb0c547f05d7ef012785b4f381f4ee9a514983cbd5e24f2d152729de71b |
+| `scripts/validate_agent_exec_03.mjs` | 8600 | 38415481c7addfa0dbebf92bca0ecf9a82618f685b958c4136564909e932202c |
 | `TASK_REPORT.md` | 2945 | e4227867ab2ea5e4405307e3c6529a51984545750ff75a2b2b1b1165bc5f3aa7 |
 | `THREEJS_VALIDATION.md` | 895 | 528bc3764a718b3bcb8f9b30ec58e3bdeccc2ce0f44ab410610924e053a77783 |
 | `TOKEN_USAGE.md` | 2209 | 007c27592dc103dc7f9fc9e516d7fc7e4a6fc3146f1909fab63fc4032f508ce2 |
-| `VALIDATION_REPORT.md` | 2309 | fb99d0e68100a3cf4f1d66ab479a1d39d59f71bee06dee95800244e03c35aca3 |
+| `VALIDATION_REPORT.md` | 4042 | 308d550569860058dca6acd5a25df4570cf40476ba68785ec56c58d22a0c485d |
 
-合计：18 个文件，39191 字节。
+合计：20 个文件，48862 字节。
