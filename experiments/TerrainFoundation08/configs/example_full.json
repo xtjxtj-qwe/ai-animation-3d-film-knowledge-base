@@ -1,0 +1,46 @@
+{
+  "schema_version": "stage33-data-contract-v1",
+  "name": "example_full_M1_M5",
+  "truth_label": "P2_TEACHING_APPROXIMATION",
+  "note": "所有教学默认参数未标定；仅用于可复现示例，不代表真实冰川预测。",
+  "dimension": 1,
+  "grid": { "n": 61, "x0": -3075, "dx": 100, "unit_width_m": 1 },
+  "time": { "dt_s": 20, "t_end_s": 800, "dt_ero_s": 20, "ero_stride": 1 },
+  "boundary": { "left": { "type": "closed" }, "right": { "type": "closed" } },
+  "params": {
+    "rho_ice_kg_m3": 910,
+    "gravity_m_s2": 9.81,
+    "glen_A": 1e-23,
+    "glen_n": 3,
+    "basal_melt_m_s": 0,
+    "sliding_C": 1e-9,
+    "sliding_p_s": 3,
+    "sliding_q_s": 1,
+    "effective_pressure_min_Pa": 1000,
+    "basal_water_pressure_Pa": 0,
+    "erosion_K": 1e-4,
+    "erosion_p_e": 2,
+    "debris_fraction": 0.8,
+    "abrasion_fraction": 0.5
+  },
+  "pressure_policy": "reject",
+  "stability_safety": 0.2,
+  "modules": { "smb": true, "sliding": true, "erosion": true, "sediment": true },
+  "smb": { "type": "ela_linear", "beta_s_inv": 1e-9, "ela_elevation_m": 40, "constant_m_s": 0 },
+  "initial": {
+    "bed_type": "slope",
+    "bed_value_m": 100,
+    "bed_slope": -0.03,
+    "H_type": "dome",
+    "H_max_m": 120,
+    "H_radius_m": 2200,
+    "H_center_m": 0
+  },
+  "sediment": {
+    "transit_transfer_fraction": 0.25,
+    "export_fraction": 0.05,
+    "weights": { "ground": 0.5, "lateral": 0.2, "terminal": 0.2, "outwash": 0.1 }
+  },
+  "display": { "time_acceleration_ratio": 1000, "vertical_exaggeration": 1 },
+  "source_refs": ["R-14 Glen1955", "R-15 Rutt2009", "S-02 Bueler2005", "S-03 Hallet1996", "S-04 Herman2015"]
+}

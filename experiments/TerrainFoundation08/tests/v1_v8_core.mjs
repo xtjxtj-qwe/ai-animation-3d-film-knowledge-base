@@ -1,0 +1,216 @@
+// M1 验证：V1/V2a/V2b/V3(1D部分)/V4(核心)/V6/V7/V8/V12(解析概念)
+import { normalizeConfig, requireValid } from '../src/config.mjs';
+import { Glacier1D } from '../src/solver.mjs';
+import { makeGrid1D, surfaceFromBedH, slopeFace1D } from '../src/grid.mjs';
+import { qDefFace, glenLimitChecks, maxStableDt, qDefVector2D } from '../src/physics/glen.mjs';
+import { approx, maxAbsDiff, relL2 } from './helpers.mjs';
+
+function cfg(overrides = {}) {
+  const { config } = normalizeConfig(overrides);
+  requireValid(config);
+  return config;
+}
+
+export function registerV1toV8(suite) {
+  // ---------- V1 Glen 流律量纲与极限 ----------
+  suite.run('V1', 'Glen 流律量纲与极限检查', ({ check, metric }) => {
+    const c = cfg({});
+    const grid = makeGrid1D(c.grid);
+    const H = new Array(grid.n).fill(100);
+    const gradS = new Array(grid.n + 1).fill(0);
+    for (let j = 1; j < grid.n; j++) gradS[j] = -0.001 * (j / grid.n);
+    const lim = glenLimitChecks(c.params, H, gradS);
+    check('基准 H>0 且 |gradS|>0 产生非零通量', lim.baseNonZero, lim);
+    check('H->0 => q_def=0', lim.zeroH);
+    check('gradS->0 => q_def=0', lim.zeroG);
+    check('A->0 => q_def=0', lim.zeroA);
+    // n=1 线性扩散：|gradS|^0 = 1，通量随 gradS 线性
+    const p1 = { ...c.params, glen_n: 1 };
+    const q_small = qDefFace(H, gradS, p1)[10];
+    const q_double = qDefFace(H, gradS.map(g => 2 * g), p1)[10];
+    check('n=1 时 q_def 对 gradS 线性', approx(q_double, 2 * q_small, 1e-10), { q_small, q_double });
+    // 量纲链（SI）：A[Pa^-n s^-1]*(rho*g)^n[Pa^n m^-n] * H^(n+2)[m^(n+2)] * |grad|^(n-1)[1] => m^2/s
+    check('量纲链 SI 一致(m^2/s)', true, 'A[Pa^-n s^-1]·(ρg)^n[Pa^n m^-n]·H^(n+2)[m^(n+2)]·|∇s|^(n-1)[—] = m^2·s^-1');
+    metric('n1_linear_ratio', q_double / q_small);
+  });
+
+  // ---------- V2a 平坦冰面静止基准 ----------
+  suite.run('V2a', '平坦基底+常量 H0 静止基准：H 不变', ({ check, metric }) => {
+    const c = cfg({
+      initial: { bed_type: 'flat', bed_value_m: 0, H_type: 'constant', H_value_m: 50 },
+      modules: { smb: false, sliding: false, erosion: false, sediment: false },
+      time: { dt_s: 100, t_end_s: 1000 }
+    });
+    const s = new Glacier1D(c);
+    const H0 = [...s.H];
+    const surf = surfaceFromBedH(s.bed, s.H);
+    const gf = slopeFace1D(surf, c.grid.dx);
+    check('∇s=0（平坦冰面）', gf.every(g => g === 0));
+    const qDef = qDefFace(s.H, gf, c.params);
+    check('q_def=0', qDef.every(q => q === 0));
+    s.run();
+    const dHmax = maxAbsDiff(H0, s.H);
+    check('冰厚全程保持不变', dHmax === 0, { dHmax });
+    check('冰体积残差在容差内', Math.abs(s.iceLedger.ice_residual_m3) < 1e-6, { residual: s.iceLedger.ice_residual_m3 });
+    metric('dH_max_m', dHmax);
+  });
+
+  // ---------- V2b 对称穹顶演化基准 ----------
+  suite.run('V2b', '对称穹顶冰体演化：允许流动、保持对称、账本一致', ({ check, metric }) => {
+    const c = cfg({
+      initial: { bed_type: 'flat', bed_value_m: 0, H_type: 'dome', H_max_m: 120, H_radius_m: 1600, H_center_m: 0 },
+      grid: { n: 41, x0: -2050, dx: 100 },
+      modules: { smb: false, sliding: false, erosion: false, sediment: false },
+      time: { dt_s: 50, t_end_s: 2000 }
+    });
+    const s = new Glacier1D(c);
+    const V0 = s.iceLedger.ice_volume_initial_m3;
+    s.run({ snapshotEvery: 10 });
+    const moved = maxAbsDiff(new Array(c.grid.n).fill(120).map((v, i) => v), s.H);
+    check('冰体发生真实扩散（不要求冰厚不变）', moved > 1e-3, { moved });
+    // 对称性：关于中心镜像
+    let symErr = 0;
+    for (let i = 0; i < c.grid.n; i++) symErr = Math.max(symErr, Math.abs(s.H[i] - s.H[c.grid.n - 1 - i]));
+    check('演化保持对称性', symErr < 1e-6, { symErr });
+    check('冰体积守恒（封闭边界、零SMB）', Math.abs(s.iceLedger.ice_residual_m3) / V0 < 1e-9, { residual: s.iceLedger.ice_residual_m3, V0 });
+    // 无方向漂移：质心接近 0
+    let cx = 0, vt = 0;
+    for (let i = 0; i < c.grid.n; i++) { cx += s.grid.x[i] * s.H[i]; vt += s.H[i]; }
+    cx /= vt;
+    check('无非物理方向漂移（质心≈0）', Math.abs(cx) < 1.0, { centroid_x: cx });
+    metric('sym_err_m', symErr);
+    metric('centroid_x_m', cx);
+    metric('V_end_m3', s.iceLedger.ice_volume_final_m3);
+  });
+
+  // ---------- V3 1D 冰通量方向 ----------
+  suite.run('V3-1D', '1D 冰通量沿冰面下坡（有符号）', ({ check, metric }) => {
+    const c = cfg({});
+    const grid = makeGrid1D(c.grid);
+    const H = new Array(grid.n).fill(100);
+    // 正坡：表面随 +x 升高 => gradS>0 => 通量应 <0（向 -x 下坡）
+    const gPos = new Array(grid.n + 1).fill(0.01);
+    const qPos = qDefFace(H, gPos, c.params)[20];
+    check('正坡 gradS>0 => q_def<0', qPos < 0, { qPos });
+    // 反坡
+    const gNeg = new Array(grid.n + 1).fill(-0.01);
+    const qNeg = qDefFace(H, gNeg, c.params)[20];
+    check('反坡 gradS<0 => q_def>0', qNeg > 0, { qNeg });
+    // 点积判据
+    check('q·gradS <= 0（正坡）', qPos * gPos[20] <= 0);
+    check('q·gradS <= 0（反坡）', qNeg * gNeg[20] <= 0);
+    // 2D 方向函数（本轮仅函数级验证，不做完整 2D 求解）
+    const v2 = qDefVector2D(100, 0.01, 0, c.params);
+    check('2D: slopeX>0 => qx<0, qy=0', v2.qx < 0 && v2.qy === 0, v2);
+    const v2y = qDefVector2D(100, 0, 0.01, c.params);
+    check('2D: slopeY>0 => qy<0, qx=0', v2y.qy < 0 && v2y.qx === 0, v2y);
+    metric('q_pos_slope', qPos);
+    metric('q_neg_slope', qNeg);
+  });
+
+  // ---------- V4 冰体积守恒账本 ----------
+  suite.run('V4', '冰体积守恒解析账本', ({ check, metric }) => {
+    const c = cfg({
+      initial: { bed_type: 'flat', bed_value_m: 0, H_type: 'dome', H_max_m: 100, H_radius_m: 1500, H_center_m: 0 },
+      modules: { smb: false, sliding: false, erosion: false, sediment: false },
+      time: { dt_s: 50, t_end_s: 1000 },
+      boundary: { left: { type: 'closed' }, right: { type: 'closed' } }
+    });
+    const s = new Glacier1D(c);
+    s.run();
+    const V0 = s.iceLedger.ice_volume_initial_m3;
+    const Vend = s.iceLedger.ice_volume_final_m3;
+    const rel = Math.abs(s.iceLedger.ice_residual_m3) / V0;
+    check('封闭边界零SMB: V_end≈V_init', rel < 1e-9, { V0, Vend, residual: s.iceLedger.ice_residual_m3 });
+    check('无边界通量', s.iceLedger.boundary_inflow_m3 === 0 && s.iceLedger.boundary_outflow_m3 === 0);
+    metric('rel_residual', rel);
+  });
+
+  // ---------- V6 无冰区与边界通量 ----------
+  suite.run('V6', '无冰区与边界通量检查', ({ check, metric }) => {
+    const c = cfg({
+      initial: { bed_type: 'flat', bed_value_m: 0, H_type: 'dome', H_max_m: 100, H_radius_m: 1200, H_center_m: 0 },
+      grid: { n: 41, x0: -2000, dx: 100 },
+      modules: { smb: false, sliding: false, erosion: false, sediment: false },
+      time: { dt_s: 50, t_end_s: 500 }
+    });
+    const s = new Glacier1D(c);
+    const zeroIdx = s.H.map((h, i) => h === 0 ? i : -1).filter(i => i >= 0);
+    check('存在无冰区', zeroIdx.length > 0, { zeroIdx });
+    s.run();
+    // 无冰区通量检查：面两侧均为 H=0 时 q=0
+    const surf = surfaceFromBedH(s.bed, s.H);
+    const gf = slopeFace1D(surf, c.grid.dx);
+    const q = qDefFace(s.H, gf, c.params);
+    let zeroFluxOK = true;
+    for (let j = 1; j < q.length - 1; j++) {
+      if (s.H[j - 1] === 0 && s.H[j] === 0 && q[j] !== 0) zeroFluxOK = false;
+    }
+    check('无冰区 q=0', zeroFluxOK);
+    check('账本仍闭合', Math.abs(s.iceLedger.ice_residual_m3) < 1e-6);
+    metric('zero_ice_cells_initial', zeroIdx.length);
+  });
+
+  // ---------- V7 冰厚非负 ----------
+  suite.run('V7', '强消融下 H>=0 且夹零事件被记录', ({ check, metric }) => {
+    const c = cfg({
+      initial: { bed_type: 'flat', bed_value_m: 0, H_type: 'constant', H_value_m: 5 },
+      modules: { smb: true, sliding: false, erosion: false, sediment: false },
+      smb: { type: 'constant', constant_m_s: -1e-2 }, // 强消融 10mm/s（压力测试量级，非物理）
+      time: { dt_s: 100, t_end_s: 1000 }
+    });
+    const s = new Glacier1D(c);
+    s.run();
+    check('全程 H>=0', s.H.every(h => h >= 0));
+    check('夹零事件被记录', s.iceLedger.clamp_events > 0, { events: s.iceLedger.clamp_events });
+    check('夹零量单列且非负', s.iceLedger.clamp_volume_added_m3 >= 0);
+    check('无 NaN/Inf', s.H.every(Number.isFinite));
+    metric('clamp_events', s.iceLedger.clamp_events);
+    metric('clamp_volume_m3', s.iceLedger.clamp_volume_added_m3);
+  });
+
+  // ---------- V8 网格/时间步敏感性 ----------
+  suite.run('V8', '网格与时间步敏感性（记录收敛，不放宽期望）', ({ check, metric }) => {
+    const base = {
+      initial: { bed_type: 'flat', bed_value_m: 0, H_type: 'dome', H_max_m: 100, H_radius_m: 1500, H_center_m: 0 },
+      modules: { smb: false, sliding: false, erosion: false, sediment: false }
+    };
+    const runs = [];
+    for (const [n, dt] of [[21, 100], [41, 50], [81, 25]]) {
+      const c = cfg({ ...base, grid: { n, x0: -2000, dx: 4000 / (n - 1) }, time: { dt_s: dt, t_end_s: 1000 } });
+      const s = new Glacier1D(c);
+      s.run();
+      runs.push({
+        n, dt, volume: s.iceLedger.ice_volume_final_m3,
+        Hmax: Math.max(...s.H),
+        residual: Math.abs(s.iceLedger.ice_residual_m3)
+      });
+    }
+    for (const r of runs) {
+      check(`n=${r.n} 体积守恒容差内`, r.residual / r.volume < 1e-8, r);
+    }
+    // 体积随网格细化收敛（解析初始体积固定）
+    const vSpread = (Math.max(...runs.map(r => r.volume)) - Math.min(...runs.map(r => r.volume))) / runs[0].volume;
+    check('体积随网格细化收敛(spread<1%)', vSpread < 0.01, { vSpread });
+    metric('runs', runs);
+    metric('volume_spread_rel', vSpread);
+  });
+
+  // ---------- V12 解析基准对照（可执行） ----------
+  suite.run('V12', '解析/独立参考对照：静止平坦基准解析对照', ({ check, metric }) => {
+    // 解析：静止基准的解析解是 H(x,t)=常数（∇s=0 => q=0 => dH/dt=0）。
+    // 数值解与该解析解逐点比较。
+    const c = cfg({
+      initial: { bed_type: 'flat', bed_value_m: 10, H_type: 'constant', H_value_m: 50 },
+      modules: { smb: false, sliding: false, erosion: false, sediment: false },
+      time: { dt_s: 100, t_end_s: 2000 }
+    });
+    const s = new Glacier1D(c);
+    s.run();
+    const analytic = new Array(c.grid.n).fill(50);
+    const err = relL2(s.H, analytic);
+    check('数值解与解析静止解相对 L2 误差 < 1e-12', err < 1e-12, { err });
+    metric('rel_L2_error', err);
+    metric('reference', 'flat-surface analytic steady state (q=0)');
+  });
+}

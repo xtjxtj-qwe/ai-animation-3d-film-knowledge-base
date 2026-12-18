@@ -1,0 +1,41 @@
+{
+  "state_fields": [
+    "bed_elevation_m",
+    "ice_thickness_m",
+    "surface_elevation_m"
+  ],
+  "velocity_fields": [
+    "ub_magnitude_m_s",
+    "ux_velocity_m_s",
+    "uy_velocity_m_s"
+  ],
+  "flux_fields": [
+    "flux_def_x_m2_s",
+    "flux_def_y_m2_s",
+    "flux_slide_x_m2_s",
+    "flux_slide_y_m2_s",
+    "flux_total_x_m2_s"
+  ],
+  "process_fields": [
+    "smb_m_s",
+    "erosion_rate_m_s",
+    "effective_pressure_Pa"
+  ],
+  "ledgers": [
+    "ice",
+    "erosion",
+    "sediment"
+  ],
+  "time": [
+    "t_s",
+    "dt_s",
+    "time_acceleration_ratio"
+  ],
+  "truth": [
+    "truth_label",
+    "status",
+    "param_metadata",
+    "source_refs"
+  ],
+  "note": "显示缩放字段(display_vertical_exaggeration/real_scale_m)由可视化层管理，不参与物理解算，见数据契约 §6。"
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "stage33-data-contract-v1",
+  "name": "example_m1_core",
+  "truth_label": "P2_TEACHING_APPROXIMATION",
+  "note": "M1 纯 SIA/Glen 核心示例；未标定。用于先验证核心再叠加后续模块。",
+  "dimension": 1,
+  "grid": { "n": 41, "x0": -2050, "dx": 100, "unit_width_m": 1 },
+  "time": { "dt_s": 50, "t_end_s": 1000 },
+  "boundary": { "left": { "type": "closed" }, "right": { "type": "closed" } },
+  "params": {
+    "rho_ice_kg_m3": 910,
+    "gravity_m_s2": 9.81,
+    "glen_A": 1e-23,
+    "glen_n": 3
+  },
+  "modules": { "smb": false, "sliding": false, "erosion": false, "sediment": false },
+  "initial": {
+    "bed_type": "flat",
+    "bed_value_m": 0,
+    "H_type": "dome",
+    "H_max_m": 100,
+    "H_radius_m": 1500,
+    "H_center_m": 0
+  }
+}

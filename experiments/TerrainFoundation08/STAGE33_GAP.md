@@ -1,7 +1,7 @@
 # STAGE33 缺口登记与进展（冰川运动与冰川侵蚀）
 
-> 阶段：Stage 33 · ERO-05｜真实性：**R0_RESEARCH**（缺口跟踪，未实现、未验证）
-> 分支：`learning/terrain-foundation-08`｜日期：2026-12-18
+> 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**（§1–§3 为研究/设计阶段 R0_RESEARCH 记录；§4 为实现阶段进展）
+> 分支：`learning/terrain-foundation-08`｜日期：2026-12-18（§4 追加：2026-12-19）
 > 状态规则：**不关闭、不合并、不重编号任何历史 GAP**；本阶段只记录进展与关联。
 > 红线：GAP-196/197/198/199 等相关缺口继续保持 OPEN；本轮不新增已编号的 GAP（如需新增，须独立审核后由统一编号流程处理，本文件仅列出"待登记候选"）。
 
@@ -38,8 +38,28 @@
 - 未修改 Stage26～32 归档文件与 `main`。
 - 本轮新增 GAP 进展仅在本文件（`STAGE33_GAP.md`）记录。
 
-## 4. 关联
+## 4. 实现阶段进展追加（TASK-STAGE33-02）
+
+本轮完成核心求解器与 M1–M5 教学模块（`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`），16/16 验证 PASS，但仍为 **P2 教学近似、未标定、未做物理验证**。以下为相关 GAP 的实现阶段进展（均保持 OPEN，不关闭/合并/重编号）：
+
+| GAP | 实现阶段进展 | 仍未满足（保持 OPEN） |
+|---|---|---|
+| GAP-196 | 实现 1D SIA/Glen + SMB + 滑动 + 侵蚀 + 概念沉积账，四账本闭合实测；V1–V12 通过 | 未做真实冰川数据对照；Bueler/EISMINT 完整相似解未运行；独立科学审核未过 |
+| GAP-197 | 数据契约字段在导出中实现（场/速度/通量/账本/元数据）；显示缩放与真实米制分离字段保留 | 未实现 Blender/Three.js 同源对照、剖面/账本/截图、Remotion 时间轴 |
+| GAP-198 | 参数台账元数据（数值/单位/来源/标定=false/范围/不确定性/P2）写入导出 `param_metadata` | 未标定区间、无系统敏感性数据库；全部教学值未标定 |
+| GAP-199/211 | 本轮零外部依赖（仅 Node 内置），未安装 iSOSIA/GOSPL/Glimmer，未复制其代码 | 工具未安装/运行/版本锁定；许可合规审查未做 |
+| GAP-200 | 测试状态 REAL 执行记录（PASS/FAIL 真实值）；truth_label=P2 贯穿代码/导出/报告 | 无自动 schema 嵌入验收、无外部专家审阅 |
+| GAP-214 | 1D 等距守恒验证 V4/V6/V8 实测通过；2D 仅方向函数 | 非等距 dx≠dy、多过程实际耦合守恒/稳定性未实测 |
+| GAP-192 | 1D 求解器显式 dx（不回退 cell_size） | 非等距 dx≠dy 通量/账本实测对照未做 |
+
+实现阶段新观察（候选，不分配编号）：
+- 完整 2D SIA 求解器未实现（本轮仅 1D + 独立 2D 方向函数）——属任务范围界定，非缺陷。
+- `V12` 仅用平坦冰面静止解析解；Bueler 相似解对照仍为设计协议（无独立求解器运行）。
+- 概念沉积账无定量搬运/粒径规则（沿用 §2 候选）。
+
+## 5. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`
 - 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`
 - 工具/文献：`STAGE33_TOOLS.md`、`STAGE33_REFERENCES.md`
+- 实现/测试：`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`

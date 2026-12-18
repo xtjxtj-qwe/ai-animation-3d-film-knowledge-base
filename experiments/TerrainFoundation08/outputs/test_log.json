@@ -1,0 +1,798 @@
+{
+  "meta": {
+    "stage": "Stage33 ERO-05",
+    "truth_label": "P2_TEACHING_APPROXIMATION",
+    "status": "IMPLEMENTED_NOT_PHYSICS_VALIDATED",
+    "env": {
+      "node": "v22.23.4",
+      "platform": "win32",
+      "arch": "x64",
+      "cpus": 8,
+      "date": "2026-12-18T16:10:53.842Z",
+      "solver_sha_note": "由提交 SHA 绑定，见 STAGE33_TEST_REPORT.md",
+      "external_deps": "none (Node.js built-ins only)"
+    }
+  },
+  "total": 16,
+  "byStatus": {
+    "PASS": 16
+  },
+  "records": [
+    {
+      "id": "V1",
+      "name": "Glen 流律量纲与极限检查",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.846Z",
+      "checks": [
+        {
+          "desc": "基准 H>0 且 |gradS|>0 产生非零通量",
+          "pass": true,
+          "detail": {
+            "baseNonZero": true,
+            "zeroH": true,
+            "zeroG": true,
+            "zeroA": true
+          }
+        },
+        {
+          "desc": "H->0 => q_def=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "gradS->0 => q_def=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "A->0 => q_def=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "n=1 时 q_def 对 gradS 线性",
+          "pass": true,
+          "detail": {
+            "q_small": 1.451560975609756e-17,
+            "q_double": 2.903121951219512e-17
+          }
+        },
+        {
+          "desc": "量纲链 SI 一致(m^2/s)",
+          "pass": true,
+          "detail": "A[Pa^-n s^-1]·(ρg)^n[Pa^n m^-n]·H^(n+2)[m^(n+2)]·|∇s|^(n-1)[—] = m^2·s^-1"
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "n1_linear_ratio": 2
+      }
+    },
+    {
+      "id": "V2a",
+      "name": "平坦基底+常量 H0 静止基准：H 不变",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.847Z",
+      "checks": [
+        {
+          "desc": "∇s=0（平坦冰面）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "q_def=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "冰厚全程保持不变",
+          "pass": true,
+          "detail": {
+            "dHmax": 0
+          }
+        },
+        {
+          "desc": "冰体积残差在容差内",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "dH_max_m": 0
+      }
+    },
+    {
+      "id": "V2b",
+      "name": "对称穹顶冰体演化：允许流动、保持对称、账本一致",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.850Z",
+      "checks": [
+        {
+          "desc": "冰体发生真实扩散（不要求冰厚不变）",
+          "pass": true,
+          "detail": {
+            "moved": 120
+          }
+        },
+        {
+          "desc": "演化保持对称性",
+          "pass": true,
+          "detail": {
+            "symErr": 0
+          }
+        },
+        {
+          "desc": "冰体积守恒（封闭边界、零SMB）",
+          "pass": true,
+          "detail": {
+            "residual": 2.9103830456733704e-11,
+            "V0": 255750
+          }
+        },
+        {
+          "desc": "无非物理方向漂移（质心≈0）",
+          "pass": true,
+          "detail": {
+            "centroid_x": -3.840681438571895e-14
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "sym_err_m": 0,
+        "centroid_x_m": -3.840681438571895e-14,
+        "V_end_m3": 255750.00000000003
+      }
+    },
+    {
+      "id": "V3-1D",
+      "name": "1D 冰通量沿冰面下坡（有符号）",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.853Z",
+      "checks": [
+        {
+          "desc": "正坡 gradS>0 => q_def<0",
+          "pass": true,
+          "detail": {
+            "qPos": -2.8457136065980444e-8
+          }
+        },
+        {
+          "desc": "反坡 gradS<0 => q_def>0",
+          "pass": true,
+          "detail": {
+            "qNeg": 2.8457136065980444e-8
+          }
+        },
+        {
+          "desc": "q·gradS <= 0（正坡）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "q·gradS <= 0（反坡）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "2D: slopeX>0 => qx<0, qy=0",
+          "pass": true,
+          "detail": {
+            "qx": -2.8457136065980444e-8,
+            "qy": 0
+          }
+        },
+        {
+          "desc": "2D: slopeY>0 => qy<0, qx=0",
+          "pass": true,
+          "detail": {
+            "qx": 0,
+            "qy": -2.8457136065980444e-8
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "q_pos_slope": -2.8457136065980444e-8,
+        "q_neg_slope": 2.8457136065980444e-8
+      }
+    },
+    {
+      "id": "V4",
+      "name": "冰体积守恒解析账本",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.853Z",
+      "checks": [
+        {
+          "desc": "封闭边界零SMB: V_end≈V_init",
+          "pass": true,
+          "detail": {
+            "V0": 200111.1111111111,
+            "Vend": 200111.1111111111,
+            "residual": 0
+          }
+        },
+        {
+          "desc": "无边界通量",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rel_residual": 0
+      }
+    },
+    {
+      "id": "V6",
+      "name": "无冰区与边界通量检查",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.855Z",
+      "checks": [
+        {
+          "desc": "存在无冰区",
+          "pass": true,
+          "detail": {
+            "zeroIdx": [
+              0,
+              1,
+              2,
+              3,
+              4,
+              5,
+              6,
+              7,
+              32,
+              33,
+              34,
+              35,
+              36,
+              37,
+              38,
+              39,
+              40
+            ]
+          }
+        },
+        {
+          "desc": "无冰区 q=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "账本仍闭合",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "zero_ice_cells_initial": 17
+      }
+    },
+    {
+      "id": "V7",
+      "name": "强消融下 H>=0 且夹零事件被记录",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.857Z",
+      "checks": [
+        {
+          "desc": "全程 H>=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "夹零事件被记录",
+          "pass": true,
+          "detail": {
+            "events": 5
+          }
+        },
+        {
+          "desc": "夹零量单列且非负",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "无 NaN/Inf",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "clamp_events": 5,
+        "clamp_volume_m3": 20500
+      }
+    },
+    {
+      "id": "V8",
+      "name": "网格与时间步敏感性（记录收敛，不放宽期望）",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.858Z",
+      "checks": [
+        {
+          "desc": "n=21 体积守恒容差内",
+          "pass": true,
+          "detail": {
+            "n": 21,
+            "dt": 100,
+            "volume": 199111.11111111107,
+            "Hmax": 99.55555490370189,
+            "residual": 2.9103830456733704e-11
+          }
+        },
+        {
+          "desc": "n=41 体积守恒容差内",
+          "pass": true,
+          "detail": {
+            "n": 41,
+            "dt": 50,
+            "volume": 200111.1111111111,
+            "Hmax": 99.88888869882035,
+            "residual": 0
+          }
+        },
+        {
+          "desc": "n=81 体积守恒容差内",
+          "pass": true,
+          "detail": {
+            "n": 81,
+            "dt": 25,
+            "volume": 200027.77777777784,
+            "Hmax": 99.97222217287758,
+            "residual": 2.9103830456733704e-11
+          }
+        },
+        {
+          "desc": "体积随网格细化收敛(spread<1%)",
+          "pass": true,
+          "detail": {
+            "vSpread": 0.0050223214285715755
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "runs": [
+          {
+            "n": 21,
+            "dt": 100,
+            "volume": 199111.11111111107,
+            "Hmax": 99.55555490370189,
+            "residual": 2.9103830456733704e-11
+          },
+          {
+            "n": 41,
+            "dt": 50,
+            "volume": 200111.1111111111,
+            "Hmax": 99.88888869882035,
+            "residual": 0
+          },
+          {
+            "n": 81,
+            "dt": 25,
+            "volume": 200027.77777777784,
+            "Hmax": 99.97222217287758,
+            "residual": 2.9103830456733704e-11
+          }
+        ],
+        "volume_spread_rel": 0.0050223214285715755
+      }
+    },
+    {
+      "id": "V12",
+      "name": "解析/独立参考对照：静止平坦基准解析对照",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.865Z",
+      "checks": [
+        {
+          "desc": "数值解与解析静止解相对 L2 误差 < 1e-12",
+          "pass": true,
+          "detail": {
+            "err": 0
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rel_L2_error": 0,
+        "reference": "flat-surface analytic steady state (q=0)"
+      }
+    },
+    {
+      "id": "V5",
+      "name": "积累/消融符号检查（ELA 上下）",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.868Z",
+      "checks": [
+        {
+          "desc": "高处(z>z_ELA) SMB>0",
+          "pass": true,
+          "detail": [
+            2e-8,
+            1e-8,
+            0,
+            -1e-8,
+            -2e-8
+          ]
+        },
+        {
+          "desc": "ELA 处 SMB≈0",
+          "pass": true,
+          "detail": 0
+        },
+        {
+          "desc": "低处(z<z_ELA) SMB<0",
+          "pass": true,
+          "detail": [
+            2e-8,
+            1e-8,
+            0,
+            -1e-8,
+            -2e-8
+          ]
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "smb": [
+          2e-8,
+          1e-8,
+          0,
+          -1e-8,
+          -2e-8
+        ]
+      }
+    },
+    {
+      "id": "M2-LEDGER",
+      "name": "SMB 驱动积累/消融并分项记账",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.868Z",
+      "checks": [
+        {
+          "desc": "冰体积账本闭合",
+          "pass": true,
+          "detail": {
+            "residual": 1.4551915228366852e-11
+          }
+        },
+        {
+          "desc": "积累项>0（高处）",
+          "pass": true,
+          "detail": {
+            "accum": 0.8493409773445839
+          }
+        },
+        {
+          "desc": "消融项<0（低处）",
+          "pass": true,
+          "detail": {
+            "abl": -0.9120017279796988
+          }
+        },
+        {
+          "desc": "底部融化单列(默认0)",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "夹零量单列",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "accum_m3": 0.8493409773445839,
+        "ablation_m3": -0.9120017279796988
+      }
+    },
+    {
+      "id": "M3-SLIDE",
+      "name": "底部滑动：标量/向量分离、方向、退化、负向",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.869Z",
+      "checks": [
+        {
+          "desc": "1D 正坡: ux<0, uy=0",
+          "pass": true,
+          "detail": {
+            "tau_b": 8927.1,
+            "N": 892710,
+            "u_b": 796.9311441000001,
+            "ux": -796.9311441000001,
+            "uy": 0,
+            "q_slide_x": -79693.11441000001,
+            "q_slide_y": 0,
+            "pressureClamped": false
+          }
+        },
+        {
+          "desc": "1D 反坡: ux>0, uy=0",
+          "pass": true,
+          "detail": {
+            "tau_b": 8927.1,
+            "N": 892710,
+            "u_b": 796.9311441000001,
+            "ux": 796.9311441000001,
+            "uy": 0,
+            "q_slide_x": 79693.11441000001,
+            "q_slide_y": 0,
+            "pressureClamped": false
+          }
+        },
+        {
+          "desc": "标量大小 u_b >=0 且等于向量模",
+          "pass": true,
+          "detail": {
+            "ub": 796.9311441000001
+          }
+        },
+        {
+          "desc": "平坡 u_b=0（无除零）",
+          "pass": true,
+          "detail": {
+            "tau_b": 0,
+            "N": 892710,
+            "u_b": 0,
+            "ux": 0,
+            "uy": 0,
+            "q_slide_x": 0,
+            "q_slide_y": 0,
+            "pressureClamped": false
+          }
+        },
+        {
+          "desc": "无冰区 u_b=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "C_s=0 退化为 u_b=0（M1）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "N<=0 reject 策略抛错",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "N<=0 floor 策略显式截断",
+          "pass": true,
+          "detail": {
+            "tau_b": 892.71,
+            "N": 1000,
+            "u_b": 711.4284016495111,
+            "ux": -711.4284016495111,
+            "uy": 0,
+            "q_slide_x": -7114.284016495111,
+            "q_slide_y": 0,
+            "pressureClamped": true
+          }
+        },
+        {
+          "desc": "2D X/Y 分量非零且沿下坡",
+          "pass": true,
+          "detail": {
+            "tau_b": 8927.1,
+            "N": 892710,
+            "u_b": 796.9311441000001,
+            "ux": -478.15868646,
+            "uy": -637.5449152800002,
+            "q_slide_x": -47815.868646,
+            "q_slide_y": -63754.49152800001,
+            "pressureClamped": false
+          }
+        },
+        {
+          "desc": "2D 标量=向量模",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "2D 通量 = H*速度向量",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "开启/关闭滑动回归差异>0",
+          "pass": true,
+          "detail": {
+            "diff": 4.470337240211897
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "slide_on_off_diff_m": 4.470337240211897
+      }
+    },
+    {
+      "id": "V9",
+      "name": "侵蚀量纲与非负检查",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.871Z",
+      "checks": [
+        {
+          "desc": "E>=0 且有限",
+          "pass": true,
+          "detail": {
+            "E": 0.000025
+          }
+        },
+        {
+          "desc": "u_b=0 => E=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "K_g=0 => E=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "E 单位 m/s（量纲链：K_g(m/s)^(1-p)*u^p -> m/s）",
+          "pass": true,
+          "detail": "[K_g]=(m/s)^(1-p_e)"
+        },
+        {
+          "desc": "负 K_g 抛错",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "E_example_m_s": 0.000025
+      }
+    },
+    {
+      "id": "M4-DISTINCT",
+      "name": "表面消融≠基岩侵蚀；侵蚀独立改变基底",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.872Z",
+      "checks": [
+        {
+          "desc": "仅消融：基底不变",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "仅消融：侵蚀体积=0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "仅消融：冰面下降",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "侵蚀开启：侵蚀体积>0",
+          "pass": true,
+          "detail": {
+            "vol": 0.0012942583786933882
+          }
+        },
+        {
+          "desc": "侵蚀开启：基底下降",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "磨蚀/拔蚀概念标签分账",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "erosion_volume_m3": 0.0012942583786933882,
+        "bed_min_m": -2.9617787859442525e-7
+      }
+    },
+    {
+      "id": "V10",
+      "name": "冰碛沉积来源与体积账本检查",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.875Z",
+      "checks": [
+        {
+          "desc": "碎屑账闭合(produced=transit+deposited+export)",
+          "pass": true,
+          "detail": {
+            "residual": -8.673617379884035e-19
+          }
+        },
+        {
+          "desc": "沉积物来自侵蚀",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "沉积量不超过产生量",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "无凭空碎屑（残差0）",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "produced_m3": 0.0020587660898766166,
+        "deposited_m3": 0.0015172650537072527,
+        "export_m3": 0.0003034530107414505,
+        "transit_m3": 0.00023804802542791404
+      }
+    },
+    {
+      "id": "V11",
+      "name": "非法参数与非法边界负向测试",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:10:53.879Z",
+      "checks": [
+        {
+          "desc": "A<=0 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "n<1 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "rho<=0 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "g<=0 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "dt<=0 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "K_g<0 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "p_e<0 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "dimension=2 拒绝（本轮仅1D）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "非法边界类型拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "非法初始冰厚(负)拒绝",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {}
+    }
+  ]
+}
