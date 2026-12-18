@@ -42,8 +42,8 @@
 - `FRESH`：仅当 V2 经用户授权、对**锁定 GLB** 实际执行测量/检查后产生的结果，才可标 `FRESH`。本轮没有 `FRESH` 记录。
 - 禁止把历史补充测量结果（FIX-05 拟合法线、FIX-06 截面圆、FIX-07 WebGL）伪装成新执行结果。
 - 验收项设**两个严格分离的引用字段**：
-  - `historical_context_refs`：只放历史 V1/FIX 证据，仅供历史对照、背景说明与审计；**不得用于满足当前 V2 的必需证据等级，不得因存在历史参考就把项目标为 PASS**。本轮 40 项中 29 项含此字段。
-  - `evidence_refs`：只放实际用于当前 V2 判定的证据；本轮 V2 未执行，40 项全部为空数组。后续只有 `FRESH` 结果写入此处。
+  - `historical_context_refs`：只放历史 V1/FIX 证据，仅供历史对照、背景说明与审计；**不得用于满足当前 V2 的必需证据等级，不得因存在历史参考就把项目标为 PASS**。本轮 41 项中 30 项含此字段（含 `TOPO-010` 引用 `EV-V1-SCULTA-OBS`）。
+  - `evidence_refs`：只放实际用于当前 V2 判定的证据；本轮 V2 未执行，41 项全部为空数组。后续只有 `FRESH` 结果写入此处。
 
 ### 3.2 同源 GLB 事实
 
@@ -52,7 +52,8 @@ FIX-05、FIX-06、FIX-07 以及 V1 冻结检查器都读**同一份正式 GLB**�
 - 多条算法结果 = 同一模型上的算法交叉验证，**不是多个独立模型来源**。
 - 证据分类上（见 JSON `evidence.records[].level` / `record_type`）：FIX-05/06 为 E3 `independent_measurement`，FIX-07 WebGL 为 E6 `render_result`，Sculta stdout 为 E2 `engine_output`。
 - 三条历史记录**已校正分类**，不得误标：`bearing_housing.glb` 为 `INPUT_ARTIFACT` / `tested_artifact`（被测工件，身份与 SHA256 锁定在 `input_artifacts.formal_glb`，**不是 E1 原始设计输入**）；`geometry_check.json` 为 `DERIVED_RESULT` / `generated_check_result`、`evidence_manifest.json` 为 `DERIVED_RESULT` / `generated_validation_result`（**均为生成的检查结果，不是 Sculta 原始引擎输出 E2**）。原始引擎输出仅 `evidence/raw/sculta/stdout.txt`（E2）。
-- 非证据分类（`INPUT_ARTIFACT` / `DERIVED_RESULT`）**不得用于满足任何 E1–E6 的 `required_evidence_levels`**。对应 `EXPORT-001` 要求 `INPUT_ARTIFACT`，而非 E1。
+- 非证据分类（`INPUT_ARTIFACT` / `DERIVED_RESULT`）**不得用于满足任何 E1–E6 的 `required_evidence_levels`**；Schema 枚举已将 `required_evidence_levels` 限定为 E1–E6，拒绝 `INPUT_ARTIFACT`/`DERIVED_RESULT`。
+- **证据等级与输入工件分离**：`required_evidence_levels` 只放 E1–E6；`required_input_artifacts` 只引用 `input_artifacts` 中 `locked=true` 的工件 ID（被测对象，非证据）。`EXPORT-001` 修正为 `required_evidence_levels=[]` + `required_input_artifacts=["formal_glb"]`（导出完整性依赖被测 GLB 工件本身）；其余 40 项 `required_input_artifacts=[]`。每项至少有一个明确判定依据（S9）。工件存在/被列出不等于对应几何或拓扑项 PASS。
 - 每条证据记录均含 `source` / `purpose` / `proves` / `cannot_prove`，说明来源、用途、能证明与不能证明。
 - V2 新增的 E4（独立拓扑/贯通/连接）虽仍是同一 GLB，但方法是独立的面级复算，能补「单一引擎来源」缺口；仍不能验证物理零件或制造公差。
 
@@ -94,14 +95,14 @@ FIX-05、FIX-06、FIX-07 以及 V1 冻结检查器都读**同一份正式 GLB**�
 
 ## 5.1 Schema 与语义检查的职责分离
 
-- `stage_b_acceptance_v2.schema.json`（结构层）：字段类型、必填、状态枚举、SHA256 格式、验收项目字段结构、非证据分类 level 枚举。它**不判定**测量真伪、ID 唯一性、40/37/3 计数、PROPOSED 项集一致、证据等级满足关系或总体状态逻辑。
-- 语义不变量 S1–S8 与负向测试 N1–N5 见 `STAGE_B_ACCEPTANCE_V2.md` §12，由独立语义检查负责；本轮只定义规约，**未新增正式可执行验收器**。不得声称 JSON Schema 单独完成了语义校验。
+- `stage_b_acceptance_v2.schema.json`（结构层）：字段类型、必填、状态枚举、SHA256 格式、验收项目字段结构、`required_evidence_levels` 的 E1–E6 枚举、`required_input_artifacts` 的工件 ID 枚举、非证据分类 level 枚举。它**不判定**测量真伪、ID 唯一性、41/37/4 计数、Stage A G1–G15/T1–T11/G0 覆盖（S10）、PROPOSED 项集一致、证据等级满足关系、输入工件引用目标是否存在/已锁定（S9）或总体状态逻辑。
+- 语义不变量 S1–S10 与负向测试 N1–N12 见 `STAGE_B_ACCEPTANCE_V2.md` §12，由独立语义检查负责；本轮只定义规约，**未新增正式可执行验收器**。不得声称 JSON Schema 单独完成了语义校验。新增 **S9（输入工件与证据等级隔离）** 与 **S10（Stage A 项目覆盖完整性，T11 由 TOPO-010 覆盖）**。
 
 ---
 
 ## 6. 生效与实施顺序（本轮不执行）
 
-1. **独立审核 V2 契约候选稿**（本轮交付物）：核对 40 项与 Stage A 规格一致性、JSON/Schema 一致性、容差未放宽。
+1. **独立审核 V2 契约候选稿**（本轮交付物）：核对 41 项与 Stage A 规格一致性（G1–G15/T1–T11/G0 全覆盖，T11 由 TOPO-010 承载）、JSON/Schema 一致性、容差未放宽、证据等级与输入工件分离（S9/S10）。
 2. **用户裁决**：是否批准 V2 生效；逐一确认或驳回 `PROPOSED` 容差/判据。
 3. 批准后，将 `acceptance_version` 从 `DRAFT` 升为正式版本、`status` 改为 `ACTIVE`（**另行任务，本轮不做**）。
 4. 授权 V2 验证实施任务：新建独立执行器 + 合成测试 + 失败关闭门禁，对锁定 GLB 执行 E3/E4/E6 测量。

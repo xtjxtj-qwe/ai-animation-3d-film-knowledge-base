@@ -32,12 +32,13 @@
 
 ## 2. 验收项目总览
 
-共 **40 项**：**强制 37 项** + **诊断 3 项**（`GEO-008`、`TOPO-008`、`TOPO-009`）。
+共 **41 项**：**强制 37 项** + **诊断 4 项**（`GEO-008`、`TOPO-008`、`TOPO-009`、`TOPO-010`）。
 
 - 状态枚举：`PASS` / `FAIL` / `NOT_TESTED` / `PARTIAL` / `NOT_APPLICABLE`。
-- 当前全部强制项 `NOT_TESTED`，诊断项 `NOT_APPLICABLE`，总体 `NOT_TESTED`。
-- 每一项的完整字段（target / tolerance / tolerance_source / `historical_context_refs` / `evidence_refs` / status_rationale）以 `stage_b_acceptance_v2.json` 为准；本文表格为可读镜像，两者 ID 与口径一致。
-- `historical_context_refs` 只放历史 V1/FIX 证据（本轮 29 项有值），`evidence_refs` 只放用于当前 V2 判定的 FRESH 证据（本轮全部为空）。两者严格分离，详见 §3.3。
+- 当前 37 个强制项全部 `NOT_TESTED`；3 个原诊断项（`GEO-008`/`TOPO-008`/`TOPO-009`）`NOT_APPLICABLE`；新增信息项 `TOPO-010` `NOT_TESTED`。状态计数：`NOT_TESTED=38`、`NOT_APPLICABLE=3`，总体 `NOT_TESTED`。
+- 每一项的完整字段（target / tolerance / tolerance_source / `required_evidence_levels` / `required_input_artifacts` / `historical_context_refs` / `evidence_refs` / status_rationale）以 `stage_b_acceptance_v2.json` 为准；本文表格为可读镜像，两者 ID 与口径一致。
+- `required_evidence_levels` **只允许 E1–E6 证据等级**；`required_input_artifacts` **只引用 `input_artifacts` 中的已锁定工件**（被测对象，非证据等级）。两者严格分离，详见 §3.2/§3.4。
+- `historical_context_refs` 只放历史 V1/FIX 证据（本轮 30 项有值，含 `TOPO-010`），`evidence_refs` 只放用于当前 V2 判定的 FRESH 证据（本轮 41 项全部为空）。两者严格分离，详见 §3.3。
 
 ### 2.1 A 组 · 外形与关键尺寸（GEO）
 
@@ -105,6 +106,9 @@ V1 `components=1` 是 Sculta 引擎观测；CONN-001/004/005/006 要求**独立*
 | TOPO-007 | consistent winding | true | VALIDATION_PLAN.md:50 | 是 |
 | TOPO-008 | genus（**诊断**） | 理论预期 5 | VALIDATION_PLAN.md:46 | 否 |
 | TOPO-009 | 截面 loops（**诊断**） | z=6→5 / z=48→2 | VALIDATION_PLAN.md:47-48 | 否 |
+| TOPO-010 | signed_volume（**信息项**） | 仅记录实测值 + 单位 | VALIDATION_PLAN.md:51 T11 | 否 |
+
+**T11 signed_volume（TOPO-010）**：Stage A `VALIDATION_PLAN.md §3 T11` 定义为**信息项**，来源为 Sculta 原始 observation（E2）。**不设目标值、容差或合格阈值**；执行时只从 Sculta stdout 原样提取实际观测值与单位，禁止用设计输入/理论值冒充观测。本轮未运行 Sculta、未生成新结果，故 `NOT_TESTED`。
 
 **约束**：Sculta `watertight` observation 不能替代独立拓扑检查（TOPO-002 要求 E4）。自交 `T9` 在 0.4.7 仅有原生 lint，无独立面级 API；若独立检测不可实现，TOPO-006 必须保持 `NOT_TESTED` 并阻断总体 PASS，**不得写 PASS**。genus=5（`TOPO-008`）为设计预期/辅助诊断，**不得作为独立实测 PASS 依据**。多段 `bevel` 仅可称「原生 chamfer / 几何近似」，**不得称原生 fillet**（GEO-009）。
 
@@ -136,14 +140,24 @@ V1 `components=1` 是 Sculta 引擎观测；CONN-001/004/005/006 要求**独立*
 
 | level | `record_type` | 说明 |
 |---|---|---|
-| `INPUT_ARTIFACT` | `tested_artifact` | **被测工件**正式 GLB；身份/字节/SHA256 锁定于 `input_artifacts.formal_glb`。GLB 不是原始设计输入（E1）。`EXPORT-001` 要求 `INPUT_ARTIFACT`。 |
+| `INPUT_ARTIFACT` | `tested_artifact` | **被测工件**正式 GLB；身份/字节/SHA256 锁定于 `input_artifacts.formal_glb`。GLB 不是原始设计输入（E1），也不是证据等级。`EXPORT-001` 通过 `required_input_artifacts=["formal_glb"]` 引用它，而**不是**把它写进 `required_evidence_levels`。 |
 | `DERIVED_RESULT` | `generated_check_result` / `generated_validation_result` | **生成的检查结果**：`geometry_check.json`、`evidence_manifest.json`。它们是后处理产物，**不是 Sculta 原始引擎输出（E2）**，不得标 E2。原始引擎输出仅为 `evidence/raw/sculta/stdout.txt`（E2 / `engine_output`）。 |
+
+`INPUT_ARTIFACT` 与 `DERIVED_RESULT` 仅为 `evidence.records[].level` 的**记录分类值**，**不得**出现在任何验收项的 `required_evidence_levels` 中（Schema 枚举已限定为 E1–E6）。
 
 ### 3.3 逐条证据的溯源字段
 
 `evidence.records` 每条均含：`level`、`record_type`、`freshness`、`path`、`source`（来源）、`purpose`（用途）、`proves`（能证明）、`cannot_prove`（不能证明）。完整值以 JSON 为准。
 
-**隔离规则**：历史证据一律标 `HISTORICAL`，且只出现在验收项的 `historical_context_refs`（仅供历史对照/背景/审计），**不得用于满足当前 V2 判定、不得据此把项目标记为 PASS**；只有经授权的 V2 执行、对锁定 GLB 产生的结果才可标 `FRESH` 并写入 `evidence_refs`；同一 GLB 的多个算法结果只能称算法交叉验证。本轮 40 项 `evidence_refs` 全部为空、29 项含 `historical_context_refs`。
+**隔离规则**：历史证据一律标 `HISTORICAL`，且只出现在验收项的 `historical_context_refs`（仅供历史对照/背景/审计），**不得用于满足当前 V2 判定、不得据此把项目标记为 PASS**；只有经授权的 V2 执行、对锁定 GLB 产生的结果才可标 `FRESH` 并写入 `evidence_refs`；同一 GLB 的多个算法结果只能称算法交叉验证。本轮 41 项 `evidence_refs` 全部为空、30 项含 `historical_context_refs`。
+
+### 3.4 输入工件要求（`required_input_artifacts`）与证据等级分离
+
+- `required_evidence_levels`：**只允许 E1–E6 证据等级**，表示判定该项所需的证据类型；本轮全部 `evidence_refs` 为空，故无项被证据满足。
+- `required_input_artifacts`：引用 `input_artifacts` 中的**已锁定工件 ID**（本轮仅 `formal_glb` / `sculta_model` / `runtime_baseline` 三类），表示该项判定所依赖的被测/输入工件。输入工件完整性由 SHA256 锁定与比较保证（§7），**工件存在或被列出不等于对应几何/拓扑项 PASS**。
+- 输入工件**不能满足任何 E1–E6 证据等级**；`required_evidence_levels` 与 `required_input_artifacts` 是**两个正交字段**，不得互相填充。
+- `EXPORT-001`：`required_evidence_levels=[]`、`required_input_artifacts=["formal_glb"]`——导出完整性依赖被测 GLB 工件本身，不是任何 E1–E6 证据；本轮未执行实际 SHA256 校验，故仍 `NOT_TESTED`。
+- 其余 40 项：`required_input_artifacts=[]`（无额外工件要求）；每项至少有一个明确的判定依据（证据等级或输入工件），详见 §12 S9。
 
 ---
 
@@ -175,7 +189,7 @@ JSON 契约字段：`schema_version` / `acceptance_version` / `status` / `source
 
 **PASS 前提**：所有强制项 PASS + 证据引用完整 + 输入哈希匹配。PASS 仅表示满足 V2 契约，**不改变 V1 的 `geometry_check` / `evidence_manifest` / Stage B 状态**。
 
-当前总体状态：`NOT_TESTED`（全部强制项未执行）。无 NOT_TESTED/PARTIAL 通过漏洞。
+当前总体状态：`NOT_TESTED`（37 强制项 + 新信息项 TOPO-010 均未执行；3 原诊断项 `NOT_APPLICABLE`）。无 NOT_TESTED/PARTIAL 通过漏洞。
 
 ---
 
@@ -216,7 +230,7 @@ WebGL 为**独立验收项**，不是几何尺寸项的替代品。最低要求�
 Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓扑项 T1–T11 全部有对应 V2 项目：
 
 - 尺寸：G1→GEO-001、G2→GEO-002、G3→GEO-008、G4→GEO-003、G5→GEO-004、G6→GEO-006、G7→HOLE-001、G8→GEO-005、G9→MOUNT-001、G10→MOUNT-002、G11→MOUNT-003、G12→MOUNT-004、G13→GEO-009、G14→CONN-002、G15→CONN-003。**15/15 覆盖**。
-- 拓扑：T1→TOPO-002、T2→TOPO-004、T3→TOPO-003、T4→TOPO-005、T5→TOPO-001/CONN、T6→TOPO-008（诊断）、T7→TOPO-009/MOUNT-005、T8→TOPO-009/HOLE-002、T9→TOPO-006、T10→TOPO-007、T11→信息项（不设强制项）。**11/11 覆盖**（T11 为 signed_volume 信息项，仅参考）。
+- 拓扑：T1→TOPO-002、T2→TOPO-004、T3→TOPO-003、T4→TOPO-005、T5→TOPO-001/CONN、T6→TOPO-008（诊断）、T7→TOPO-009/MOUNT-005、T8→TOPO-009/HOLE-002、T9→TOPO-006、T10→TOPO-007、**T11→TOPO-010（signed_volume 信息项，`v1_check_ids=["T11"]`，非强制）**。**11/11 覆盖**（T11 由具体项目 TOPO-010 承载，不再是"不设项目"的隐含覆盖）。
 - 下游 §5：GLB→EXPORT-001、Blender→BLENDER-001、Three.js→GLTF-001、WebGL→WEBGL-001（V1 为 NOT_TESTED，V2 升为独立项）。**4/4 覆盖**。
 
 覆盖率：Stage A 可验收规格 **30/30 项全覆盖**（15 尺寸 + 11 拓扑 + 4 下游；T11 信息项保留不设 PASS 门槛）。
@@ -238,7 +252,7 @@ Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓
 
 ## 11. 结论
 
-本轮完成 V2 验收契约候选稿（40 项、37 强制、3 诊断），含机器可读 JSON、结构 Schema、迁移与权威文档。V2 `status=DRAFT`，总体 `NOT_TESTED`，**未生效，须用户审核批准**。本轮完成不代表 V2 已生效、不代表 Stage B 通过验收、不代表允许启动 V2 验证实施任务、不代表可归档或进入 Stage C。
+本轮完成 V2 验收契约候选稿 FIX-02（**41 项、37 强制、4 诊断**；新增 `TOPO-010` 覆盖 Stage A T11 signed_volume 信息项；分离 `required_evidence_levels`(E1–E6) 与 `required_input_artifacts`），含机器可读 JSON、结构 Schema、迁移与权威文档。V2 `status=DRAFT`，总体 `NOT_TESTED`，**未生效，须用户审核批准**。本轮完成不代表 V2 已生效、不代表 Stage B 通过验收、不代表允许启动 V2 验证实施任务、不代表可归档或进入 Stage C。
 
 ---
 
@@ -248,20 +262,23 @@ Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓
 
 - JSON 字段类型、必填字段、状态枚举（`itemStatus` / `contractStatus`）。
 - 验收项目字段结构、ID 格式正则、SHA256 格式（`^[0-9a-f]{64}$`）。
-- 必要的数组/对象约束（如 `required_evidence_levels` 非空、`evidence.records` 必填溯源字段、非证据分类 level 枚举）。
+- 必要的数组/对象约束：`required_evidence_levels` **枚举限定 E1–E6**（拒绝 `INPUT_ARTIFACT`/`DERIVED_RESULT`）、`required_input_artifacts` 的工件 ID 枚举（`formal_glb`/`sculta_model`/`runtime_baseline`）、`evidence.records` 必填溯源字段、非证据分类 level 枚举。
+- 说明：Schema 的 `required_evidence_levels` 允许空数组（供 `EXPORT-001` 使用），"每个项目至少有一种判定依据"由语义规则 S9 检查；Schema **不验证** `required_input_artifacts` 的引用目标是否真实存在或已锁定（S9 语义检查负责）。
 
 **语义不变量由独立的语义检查负责**（本轮仅定义规约，不新增正式可执行验收器；Schema 单独无法完成以下校验）：
 
 | # | 语义不变量 |
 |---|---|
-| S1 | 40 个验收项目 ID 唯一。 |
-| S2 | 项目总数 = 40；强制 = 37；诊断 = 3。 |
-| S3 | `status_counts` 与实际项目状态一致；全部强制项 `NOT_TESTED`；诊断项 `NOT_APPLICABLE`。 |
+| S1 | 41 个验收项目 ID 唯一。 |
+| S2 | 项目总数 = 41；强制 = 37；诊断 = 4（含 `TOPO-010`）。 |
+| S3 | `status_counts` 与实际项目状态一致：37 强制项 `NOT_TESTED`；3 原诊断项 `NOT_APPLICABLE`；`TOPO-010` `NOT_TESTED`；即 `NOT_TESTED=38`、`NOT_APPLICABLE=3`。 |
 | S4 | `acceptance_items[].tolerance_source.status=PROPOSED` 的项集与 `tolerances.proposed_pending_approval` 项集完全一致（13↔13，无漏登/重复/额外），且全部 `PROPOSED_NOT_EFFECTIVE`。 |
 | S5 | 历史证据只出现在 `historical_context_refs`，且 `freshness=HISTORICAL`；**不得计入当前证据满足度**，不得据此使项目 PASS。 |
 | S6 | `evidence_refs` 必须满足项目的 `required_evidence_levels`；本轮全部为空，故无任何项目被证据满足。E2 引擎输出不得用于满足 E3/E4 要求；`INPUT_ARTIFACT` / `DERIVED_RESULT` 非证据分类不得满足任何 E1–E6 要求。 |
 | S7 | 总体状态不得允许强制项处于 `NOT_TESTED` 或 `PARTIAL` 时 PASS；诊断项不得掩盖强制项失败。 |
 | S8 | 输入哈希不匹配（`formal_glb.sha256` / `sculta_model.sha256`）必须阻断 PASS。 |
+| **S9** | **输入工件与证据等级隔离**：`required_evidence_levels` 只能含 E1–E6；`required_input_artifacts` 只能引用 `input_artifacts` 中存在且 `locked=true` 的工件 ID；`INPUT_ARTIFACT`/`DERIVED_RESULT` 不能满足任何 E1–E6；每个项目至少有一个明确判定依据（`required_evidence_levels` 或 `required_input_artifacts` 非空）；输入哈希不匹配阻断总体 PASS；工件存在/被列出不等于对应几何或拓扑项 PASS。 |
+| **S10** | **Stage A 项目覆盖完整性**：对全部 `acceptance_items[].v1_check_ids` 做机器化比对，覆盖 `G1`–`G15`（15 项）、`T1`–`T11`（11 项）、`G0`（下游导出）；每项恰好映射一次或有明确合并映射说明；`T11` 必须由 `TOPO-010` 覆盖。不得仅凭文档声称 100% 覆盖。 |
 
 ### 12.1 负向测试设计（用临时内存数据执行，不改任何正式文件）
 
@@ -272,5 +289,12 @@ Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓
 | N3 | 把某 `HISTORICAL` 记录改为 `FRESH` | S5 FAIL：历史证据伪装为 FRESH；Schema 仅校验 `freshness` 枚举值合法，不校验语义真伪。 |
 | N4 | 让某 E3 项目的 `evidence_refs` 引用一条 E2 记录 | S6 FAIL：E2 不能满足 E3；Schema 只校验引用为字符串数组，不校验等级匹配。 |
 | N5 | 强制项仍为 `NOT_TESTED`，却把 `summary.overall_status` 改为 `PASS` | S7 FAIL：NOT_TESTED 不得 PASS；Schema 只校验 `overall_status` 枚举合法。 |
+| N6 | 删除 `TOPO-010` 项目 | S10 FAIL：`T11` 无项目覆盖；Schema 只校验项目数 ≥1，不校验 Stage A 覆盖。 |
+| N7 | 把 `TOPO-010.v1_check_ids` 改为不存在的 ID（如 `T11`→`T99`） | S10 FAIL：`T11` 未映射；Schema 只校验 `v1_check_ids` 为字符串数组。 |
+| N8 | 把 `INPUT_ARTIFACT` 混入某项的 `required_evidence_levels` | Schema FAIL：枚举仅 E1–E6，拒绝 `INPUT_ARTIFACT`（本例为 Schema 拦截，非语义）。 |
+| N9 | 把 `DERIVED_RESULT` 记录用于满足某 E3 项的 `evidence_refs` | S6 FAIL：非证据分类不能满足 E3；Schema 只校验引用为字符串。 |
+| N10 | 删除 `EXPORT-001.required_input_artifacts` 中的 `formal_glb`（置空） | S9 FAIL：`EXPORT-001` 两项判定依据皆空；Schema 只校验数组结构。 |
+| N11 | 修改 `input_artifacts.formal_glb.sha256` 为不匹配值 | S8 FAIL：输入哈希不匹配阻断 PASS；Schema 只校验哈希格式 `^[0-9a-f]{64}$`。 |
+| N12 | 制造一个 `required_evidence_levels=[]` 且 `required_input_artifacts=[]` 的普通项目 | S9 FAIL：无任何明确判定依据；Schema 允许两数组皆空，不校验联合条件。 |
 
-本轮已实际执行 N1–N5（内存数据），结果记录于提交说明与交付报告；不新增正式可执行验收器文件。
+本轮已实际执行 N1–N12（内存数据），结果记录于提交说明与交付报告；不新增正式可执行验收器文件。

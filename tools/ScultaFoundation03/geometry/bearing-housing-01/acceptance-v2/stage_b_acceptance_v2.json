@@ -1,9 +1,9 @@
 {
   "schema_version": "1.0.0",
-  "acceptance_version": "V2.0.0-DRAFT-1",
+  "acceptance_version": "V2.0.0-DRAFT-2",
   "status": "DRAFT",
   "title": "Stage B Bearing Housing Acceptance Contract V2 (candidate)",
-  "generated_by_task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-ACCEPTANCE-V2-CONTRACT-01",
+  "generated_by_task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-ACCEPTANCE-V2-CONTRACT-01-FIX-02",
   "source_contract": {
     "v1_owner": "Stage A archived contract + V1 frozen chain",
     "v1_files": [
@@ -76,6 +76,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent full GLB POSITION bbox along glTF X; metres x1000 to mm.",
       "method_version": "V2-SPEC-1.0 / bbox-X",
       "historical_context_refs": [
@@ -112,6 +113,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent full GLB POSITION bbox along glTF Z; metres x1000 to mm.",
       "method_version": "V2-SPEC-1.0 / bbox-Z",
       "historical_context_refs": [
@@ -148,6 +150,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Plane spacing of horizontal-normal vertices outside |X|>40 in the final GLB.",
       "method_version": "V2-SPEC-1.0 / plane-spacing",
       "historical_context_refs": [
@@ -184,6 +187,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "MUST use an independent method that does not rely on the V1 wall-extent normal-extremum rule: triangle-plane section circles (FIX-06 reference) or target-independent radial-normal least squares (FIX-05 reference). Both share the same GLB and are algorithm cross-checks, not independent models.",
       "method_version": "V2-SPEC-1.0 / section-circle-or-radial-LS",
       "must_not_use_v1_wall_extent_method": true,
@@ -222,6 +226,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent glTF Z extent of body-wall triangles selected by an axis/method independent of the V1 wall-extent extremum rule.",
       "method_version": "V2-SPEC-1.0 / body-z-extent",
       "must_not_use_v1_wall_extent_method": true,
@@ -260,6 +265,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent section-circle centre or radial-normal LS centre in the final GLB; must not use the V1 wall-extent midpoint rule.",
       "method_version": "V2-SPEC-1.0 / section-circle-centre-or-radial-LS",
       "must_not_use_v1_wall_extent_method": true,
@@ -296,6 +302,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "X coordinate of independently fitted body axis/section-circle centre.",
       "method_version": "V2-SPEC-1.0 / axis-x",
       "historical_context_refs": [
@@ -332,6 +339,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Body top minus base bottom; recorded for reference.",
       "method_version": "V2-SPEC-1.0 / bbox-Y",
       "historical_context_refs": [
@@ -368,6 +376,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Inward offset of corner horizontal-plane vertices from the rectangular corner in the final GLB.",
       "method_version": "V2-SPEC-1.0 / corner-offset",
       "historical_context_refs": [
@@ -404,6 +413,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent bore-wall circle fit at multiple stations from final GLB triangles.",
       "method_version": "V2-SPEC-1.0 / bore-circle-fit",
       "historical_context_refs": [
@@ -438,6 +448,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent mesh-based axial sweep / ray test across the full body width, checking every station for an unobstructed channel; not a single-section circle.",
       "method_version": "V2-SPEC-1.0 / axial-sweep",
       "historical_context_refs": [],
@@ -468,6 +479,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Interior-surface/triangulation inspection of the channel for caps or partial plugs.",
       "method_version": "V2-SPEC-1.0 / channel-inner-surface",
       "historical_context_refs": [],
@@ -503,6 +515,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Centre of independently fitted bore circles at multiple stations in the final GLB.",
       "method_version": "V2-SPEC-1.0 / bore-centre",
       "historical_context_refs": [],
@@ -535,6 +548,7 @@
         "E3",
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Fit bore axis vector from circle centres across stations; compare to glTF Z direction.",
       "method_version": "V2-SPEC-1.0 / bore-axis-vector",
       "historical_context_refs": [],
@@ -566,6 +580,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Count independent cylindrical wall clusters in the final GLB.",
       "method_version": "V2-SPEC-1.0 / hole-cluster-count",
       "historical_context_refs": [
@@ -602,6 +617,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Mean of four independently fitted hole diameters in the final GLB.",
       "method_version": "V2-SPEC-1.0 / mount-diameter",
       "historical_context_refs": [
@@ -638,6 +654,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Mean |X| of four independently fitted hole centres.",
       "method_version": "V2-SPEC-1.0 / mount-x",
       "historical_context_refs": [
@@ -674,6 +691,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Mean |Z| (glTF) of four independently fitted hole centres.",
       "method_version": "V2-SPEC-1.0 / mount-y",
       "historical_context_refs": [
@@ -708,6 +726,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent axial sweep/ray test for each of four holes through the base along the height axis.",
       "method_version": "V2-SPEC-1.0 / mount-axial-sweep",
       "historical_context_refs": [],
@@ -740,6 +759,7 @@
         "E3",
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Fit each hole axis vector from circle centres; compare to glTF Y direction.",
       "method_version": "V2-SPEC-1.0 / mount-axis-vector",
       "historical_context_refs": [],
@@ -770,6 +790,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Interior-surface inspection of each hole channel for caps/plugs.",
       "method_version": "V2-SPEC-1.0 / mount-channel-inner-surface",
       "historical_context_refs": [],
@@ -802,6 +823,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent connected-component / face-adjacency analysis on GLB triangles; not Sculta observation.",
       "method_version": "V2-SPEC-1.0 / independent-connectivity",
       "historical_context_refs": [],
@@ -833,6 +855,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Cluster rib side-cap faces in the final GLB.",
       "method_version": "V2-SPEC-1.0 / rib-cap-cluster",
       "historical_context_refs": [
@@ -869,6 +892,7 @@
       "required_evidence_levels": [
         "E3"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "max(+X) + min(-X) on rib vertices in the final GLB.",
       "method_version": "V2-SPEC-1.0 / rib-symmetry",
       "historical_context_refs": [
@@ -903,6 +927,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent component analysis + face adjacency at rib-body interface.",
       "method_version": "V2-SPEC-1.0 / independent-connectivity",
       "historical_context_refs": [],
@@ -935,6 +960,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent component analysis + face adjacency at rib-base interface.",
       "method_version": "V2-SPEC-1.0 / independent-connectivity",
       "historical_context_refs": [],
@@ -967,6 +993,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent connected-component count on GLB triangle adjacency.",
       "method_version": "V2-SPEC-1.0 / independent-connectivity",
       "historical_context_refs": [],
@@ -999,6 +1026,7 @@
         "E2",
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent triangle-adjacency component count; compare to Sculta observation.",
       "method_version": "V2-SPEC-1.0 / independent-components",
       "historical_context_refs": [
@@ -1033,6 +1061,7 @@
         "E2",
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent edge-manifold/boundary-edge analysis on GLB triangles.",
       "method_version": "V2-SPEC-1.0 / independent-watertight",
       "historical_context_refs": [
@@ -1067,6 +1096,7 @@
         "E2",
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent edge-use-count on GLB triangles.",
       "method_version": "V2-SPEC-1.0 / independent-boundary-edges",
       "historical_context_refs": [
@@ -1101,6 +1131,7 @@
         "E2",
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent edge-use-count >2 detection on GLB triangles.",
       "method_version": "V2-SPEC-1.0 / independent-nonmanifold",
       "historical_context_refs": [
@@ -1135,6 +1166,7 @@
         "E2",
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent triangle-area threshold check on GLB faces.",
       "method_version": "V2-SPEC-1.0 / independent-degenerate",
       "historical_context_refs": [
@@ -1169,6 +1201,7 @@
         "E2",
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent triangle-triangle intersection check; if not implementable, report NOT_TESTED, never PASS.",
       "method_version": "V2-SPEC-1.0 / independent-self-intersection",
       "historical_context_refs": [
@@ -1203,6 +1236,7 @@
         "E2",
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent oriented-edge consistency check on GLB triangles.",
       "method_version": "V2-SPEC-1.0 / independent-winding",
       "historical_context_refs": [
@@ -1237,6 +1271,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent Euler-characteristic computation from GLB triangles; recorded as diagnostic.",
       "method_version": "V2-SPEC-1.0 / independent-euler",
       "historical_context_refs": [
@@ -1273,6 +1308,7 @@
       "required_evidence_levels": [
         "E4"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Independent section-loop count; recorded as diagnostic, not a standalone PASS basis.",
       "method_version": "V2-SPEC-1.0 / independent-section-loops",
       "historical_context_refs": [
@@ -1281,6 +1317,41 @@
       "evidence_refs": [],
       "status": "NOT_APPLICABLE",
       "status_rationale": "Diagnostic item excluded from mandatory count and overall PASS gate."
+    },
+    {
+      "id": "TOPO-010",
+      "title": "signed_volume（有符号体积，信息项 / Stage A T11）",
+      "category": "diagnostic",
+      "mandatory": false,
+      "requirement_origin": "STAGE_A_ORIGINAL",
+      "target": {
+        "kind": "informational_observation",
+        "role": "observation_only",
+        "note": "Stage A T11 signed_volume is information-only. No target value, tolerance or pass threshold exists. When executed, record the actual observed value and its native unit verbatim from Sculta stdout (E2); never substitute a design/theoretical value."
+      },
+      "tolerance": {
+        "kind": "none"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T11 (line 51)",
+        "note": "Information item; no tolerance/threshold defined by Stage A. Value must come from Sculta raw engine output (E2), not from design input or theory."
+      },
+      "v1_check_ids": [
+        "T11"
+      ],
+      "required_evidence_levels": [
+        "E2"
+      ],
+      "required_input_artifacts": [],
+      "measurement_method": "Extract signed_volume from the actual Sculta 0.4.7 stdout observation (E2) and retain the raw stdout reference. This contract task did not run Sculta and produced no new signed_volume result.",
+      "method_version": "V2-SPEC-1.0 / sculta-stdout-signed_volume-info",
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
+      "status": "NOT_TESTED",
+      "status_rationale": "Information-only diagnostic item from Stage A T11; initial status NOT_TESTED. Value must be extracted from Sculta stdout (E2). This task does not run Sculta, so no observed value is recorded and no target/tolerance/threshold is fabricated."
     },
     {
       "id": "EXPORT-001",
@@ -1304,8 +1375,9 @@
       "v1_check_ids": [
         "G0"
       ],
-      "required_evidence_levels": [
-        "INPUT_ARTIFACT"
+      "required_evidence_levels": [],
+      "required_input_artifacts": [
+        "formal_glb"
       ],
       "measurement_method": "GLB header validation + SHA256 compare against input_artifacts.formal_glb.sha256.",
       "method_version": "V2-SPEC-1.0 / glb-header-hash",
@@ -1314,7 +1386,7 @@
       ],
       "evidence_refs": [],
       "status": "NOT_TESTED",
-      "status_rationale": "V2 not executed; locked GLB identity (INPUT_ARTIFACT) is the evidence category for export integrity. Historical EV-V1-GLB is HISTORICAL context only."
+      "status_rationale": "V2 not executed. Export integrity is determined by the locked input artifact formal_glb (SHA256 e5087d3f..., 51396 B), not by an E1-E6 evidence grade; hence required_evidence_levels=[] and required_input_artifacts=[formal_glb]. Historical EV-V1-GLB is HISTORICAL context only. The SHA256 was not re-verified in this contract task, so status stays NOT_TESTED."
     },
     {
       "id": "BLENDER-001",
@@ -1339,6 +1411,7 @@
       "required_evidence_levels": [
         "E5"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Real bpy.ops.import_scene.gltf on the locked GLB; verify actual version triplet.",
       "method_version": "V2-SPEC-1.0 / bpy-import",
       "historical_context_refs": [
@@ -1371,6 +1444,7 @@
       "required_evidence_levels": [
         "E5"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Real GLTFLoader.parse on the locked GLB; verify actual version triplet and mesh count.",
       "method_version": "V2-SPEC-1.0 / gltf-parse",
       "historical_context_refs": [
@@ -1412,6 +1486,7 @@
       "required_evidence_levels": [
         "E6"
       ],
+      "required_input_artifacts": [],
       "measurement_method": "Real Chrome WebGL context + WebGLRenderer.render(); record versions, render calls, gl errors, canvas pixels, screenshots and logs. Screenshot existence alone is insufficient.",
       "method_version": "V2-SPEC-1.0 / webgl-render",
       "historical_context_refs": [
@@ -1773,13 +1848,13 @@
     ]
   },
   "summary": {
-    "total_items": 40,
+    "total_items": 41,
     "mandatory_items": 37,
-    "diagnostic_items": 3,
+    "diagnostic_items": 4,
     "status_counts": {
       "PASS": 0,
       "FAIL": 0,
-      "NOT_TESTED": 37,
+      "NOT_TESTED": 38,
       "PARTIAL": 0,
       "NOT_APPLICABLE": 3
     },
@@ -1794,7 +1869,7 @@
       ],
       "pass_requires": "all mandatory PASS + complete evidence refs + matching input hashes",
       "pass_scope": "PASS means conformance to V2 contract only; it does not alter V1 geometry_check/evidence_manifest/stage_b status.",
-      "current_reason": "All mandatory items are NOT_TESTED because V2 execution has not been authorized or performed."
+      "current_reason": "V2 execution has not been authorized or performed: 37 mandatory items NOT_TESTED + 1 new informational diagnostic item (TOPO-010) NOT_TESTED; 3 original diagnostic items NOT_APPLICABLE. Overall NOT_TESTED."
     }
   },
   "limitations": [
