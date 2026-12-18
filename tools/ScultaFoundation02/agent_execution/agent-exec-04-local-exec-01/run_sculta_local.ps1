@@ -59,7 +59,7 @@ $meta = [ordered]@{
   glb_path = $GLB
   glb_exists = (Test-Path $GLB)
 }
-$meta | ConvertTo-Json -Depth 4 | Out-File -FilePath $META -Encoding utf8
+($meta | ConvertTo-Json -Depth 4) | Out-File -FilePath $META -Encoding utf8
 
 if (Test-Path $GLB) {
   $glbSha = (Get-FileHash -Algorithm SHA256 -Path $GLB).Hash.ToLowerInvariant()

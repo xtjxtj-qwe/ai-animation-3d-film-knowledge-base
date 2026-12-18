@@ -1,0 +1,99 @@
+{
+  "task": "TASK-SCULTA-02-AGENT-EXEC-04-LOCAL-EXEC-01",
+  "stage": "D - GLB structure + geometry (Sculta real stdout cross-check)",
+  "glb_path": "output/flange_model.glb",
+  "glb_sha256": "8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837",
+  "glb_bytes": 70520,
+  "stdout_source": "run/stdout.txt (user manual Sculta eval, real)",
+  "counts": {
+    "PASS": 13,
+    "NOT_TESTED": 1
+  },
+  "checks": [
+    {
+      "id": "1",
+      "name": "GLB 头/版本/长度",
+      "status": "PASS",
+      "detail": "magic=glTF v2 declared=70520 actual=70520"
+    },
+    {
+      "id": "2",
+      "name": "GLB chunk 边界与 JSON 解析",
+      "status": "PASS",
+      "detail": "chunks=[{\"offset\":12,\"length\":1228,\"type\":\"JSON\",\"aligned\":true,\"inBounds\":true},{\"offset\":1248,\"length\":69264,\"type\":\"BIN\",\"aligned\":true,\"inBounds\":true}] finalOffset=70520"
+    },
+    {
+      "id": "3",
+      "name": "GLB SHA256 与用户回传一致",
+      "status": "PASS",
+      "detail": "actual=8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837 expected=8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837"
+    },
+    {
+      "id": "4",
+      "name": "glTF asset 元数据",
+      "status": "PASS",
+      "detail": "{\"extras\":{\"sculta_unit\":\"mm\",\"sculta_version\":\"0.4.7\",\"sculta_yup\":true},\"generator\":\"sculta-core 0.4.7\",\"version\":\"2.0\"}"
+    },
+    {
+      "id": "5",
+      "name": "GLB accessor bbox = 100×100×12 mm",
+      "status": "PASS",
+      "detail": "size_m=[0.1,0.012,0.1] size_mm_equiv=[100,12,100] min=[-0.05000000074505806,0,-0.05000000074505806] max=[0.05000000074505806,0.012000000104308128,0.05000000074505806]"
+    },
+    {
+      "id": "6",
+      "name": "Sculta 本次执行 stdout 有真实几何观察",
+      "status": "PASS",
+      "detail": "ok=true parts=flange unit=mm(text)"
+    },
+    {
+      "id": "7",
+      "name": "水密 / 一致绕向 / 非流形 / 边界 / 退化 / NaN",
+      "status": "PASS",
+      "detail": "watertight=true winding=true NM=0/0 B=0 deg=0 nan=0"
+    },
+    {
+      "id": "8",
+      "name": "单一连通组件",
+      "status": "PASS",
+      "detail": "components=1"
+    },
+    {
+      "id": "9",
+      "name": "体积 > 0 且为正",
+      "status": "PASS",
+      "detail": "volume=79753.52098725027 signed=79753.52098725027"
+    },
+    {
+      "id": "10",
+      "name": "外径 100 / 厚度 12 mm",
+      "status": "PASS",
+      "detail": "size(Z-up)=[100,100,12] bbox=[-50,-50,0]..[50,50,12]"
+    },
+    {
+      "id": "11",
+      "name": "中心孔 Ø30 / 6×Ø10 / PCD72 / 60°",
+      "status": "PASS",
+      "detail": "euler=-12 genus=7 section_loops=8 (1外环+1中心孔+6螺栓孔)；由 section() 与 7 个穿孔拓扑间接证明"
+    },
+    {
+      "id": "12",
+      "name": "倒角边存在",
+      "status": "PASS",
+      "detail": "bevel_edges=192"
+    },
+    {
+      "id": "13",
+      "name": "Sculta lint 0 findings",
+      "status": "PASS",
+      "detail": "{\"clean\":true,\"contacts\":[],\"critique\":null,\"findings\":[],\"text\":\"OK lint: 0 findings\"}"
+    },
+    {
+      "id": "14",
+      "name": "WebGL 实际渲染",
+      "status": "NOT_TESTED",
+      "detail": "本阶段仅做 GLB 结构/几何/Blender导入/Three解析；未启动浏览器或 WebGL 渲染"
+    }
+  ],
+  "note": "Structure and geometry are checked on the REAL user-generated GLB and its REAL stdout. This does NOT constitute WebGL rendering. Item 11 uses topology + section loops as indirect evidence; direct diameter/PCD numeric fields are not present in stdout and are NOT invented."
+}

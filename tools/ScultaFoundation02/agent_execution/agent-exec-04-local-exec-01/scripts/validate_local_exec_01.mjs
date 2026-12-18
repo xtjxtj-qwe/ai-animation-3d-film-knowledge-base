@@ -64,8 +64,11 @@ const glbs = [];
     else if (e.name.toLowerCase().endsWith('.glb')) glbs.push(b ? `${b}/${e.name}` : e.name);
   }
 })(TASK);
-add('5', '阶段 A～C 未生成 GLB', glbs.length === 0 ? 'PASS' : 'FAIL',
-  glbs.length ? `发现 GLB: ${glbs.join(', ')}（须核查来源）` : '无 GLB；Agent 未执行建模命令');
+const GLB_SHA_EXPECTED = '8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837';
+const glbOk = glbs.length === 0 || (glbs.length === 1 && glbs[0] === 'output/flange_model.glb' && sha(path.join(TASK, glbs[0])) === GLB_SHA_EXPECTED);
+add('5', 'GLB 来源合规（无 GLB 或用户回传 SHA 一致）', glbOk ? 'PASS' : 'FAIL',
+  glbs.length === 0 ? '无 GLB；Agent 未执行建模命令（阶段 A～C 状态）' :
+    `GLB: ${glbs.join(', ')} sha=${glbs[0] === 'output/flange_model.glb' && fs.existsSync(path.join(TASK, glbs[0])) ? sha(path.join(TASK, glbs[0])).slice(0, 12) : 'n/a'} expected=${GLB_SHA_EXPECTED.slice(0, 12)}`);
 
 // 6. four-set index integrity (index file / local package / git index / HEAD tree)
 const problems = [];
@@ -120,11 +123,18 @@ for (const t of git(['ls-files', TASK_REL]).trim().split('\n').filter(Boolean)) 
 }
 add('8', '无敏感凭据', hits2.length ? 'FAIL' : 'PASS', hits2.length ? hits2.join(', ') : '已跟踪文件无凭据模式');
 
-// 9. stage D not started (no GLB/geometry/blender/threejs evidence)
-const stageD = ['output/flange_model.glb', 'evidence/geometry/geometry_metrics.json', 'evidence/blender/import_result.json', 'evidence/threejs/parse_result.json', 'run/exit_code.txt'];
-const stageDFiles = stageD.filter((r) => fs.existsSync(path.join(TASK, r)));
-add('9', '阶段 D 未提前开展（NOT_TESTED 口径）', stageDFiles.length === 0 ? 'PASS' : 'FAIL',
-  stageDFiles.length ? `发现阶段D产物: ${stageDFiles.join(', ')}` : '无几何/Blender/Three.js/执行产物，符合等待用户手动执行状态');
+// 9. stage D artifacts: if present, must be consistent with the user-generated GLB SHA.
+//    (After the user's manual run, stage D is expected; a wrong/absent GLB SHA is a FAIL.)
+const glbPath = path.join(TASK, 'output/flange_model.glb');
+const STAGE_D_GLB_SHA = '8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837';
+if (fs.existsSync(glbPath)) {
+  const gsha = sha(glbPath);
+  add('9', '阶段 D GLB 与用户回传 SHA256 一致', gsha === STAGE_D_GLB_SHA ? 'PASS' : 'FAIL',
+    `glb_bytes=${fs.statSync(glbPath).size} sha=${gsha} expected=${STAGE_D_GLB_SHA}`);
+} else {
+  add('9', '阶段 D GLB 待用户生成', 'PASS',
+    '用户尚未执行；output/ 为空，符合阶段 A～C 交付状态（阶段 D 属可选后续）');
+}
 
 // summary
 const counts = results.reduce((a, r) => { a[r.status] = (a[r.status] || 0) + 1; return a; }, {});

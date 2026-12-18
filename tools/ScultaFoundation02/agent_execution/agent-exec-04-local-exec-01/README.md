@@ -30,9 +30,12 @@
 |---|---|
 | A 基线与输入检查 | 完成（基线 `7ec7d8e`，源文件 SHA256 一致）|
 | B Sculta 只读环境检查 | 完成（CLI 0.4.7，`--help`/`lint` 已核实；未安装、未改 PATH、未读凭据）|
-| C 用户手动执行包 | 完成（本目录 8 项文件，`run_sculta_local.ps1` 可审查）|
-| D 用户执行后验证（GLB/几何/Blender/Three.js） | **NOT_TESTED — 等待用户生成 GLB 后开展** |
+| C 用户手动执行包 | 完成（`run_sculta_local.ps1` 可审查）|
+| D 用户执行后验证 | 用户手动执行 Sculta eval 成功（exit 0，GLB 70520B）；文件结构/几何/Blender 4.5.10/Three.js 0.160 **PASS**；**WebGL 渲染 NOT_TESTED** |
 
-**本任务的目的不是宣称建模成功，而是把 Agent 权限层之外的 Sculta 执行链路建立起来，并取得真实、可审计的结果。**
+GLB SHA256：`8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837`。
+阶段 D 详情见 `GEOMETRY_VALIDATION.md`、`BLENDER_VALIDATION.md`、`THREEJS_VALIDATION.md`、`evidence/stage_d_summary.json`。
+
+**本任务的目的不是宣称建模成功，而是把 Agent 权限层之外的 Sculta 执行链路建立起来，并取得真实、可审计的结果。** 本次已取得真实 GLB 并通过几何/导入/解析验收，但 WebGL 渲染仍未测试，端到端不等于全部通过。
 
 详见 `EXECUTION_COMMAND.md`（准确命令）、`ENVIRONMENT.md`（环境证据）、`VALIDATION_REPORT.md`（只读验收）、`TASK_REPORT.md`（交付清单）。

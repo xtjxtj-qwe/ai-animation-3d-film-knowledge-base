@@ -1,0 +1,57 @@
+{
+  "task": "TASK-SCULTA-02-AGENT-EXEC-04-LOCAL-EXEC-01",
+  "stage": "D - post user manual execution verification",
+  "generated_at_utc": "2026-12-18T05:22:00Z",
+  "glb": {
+    "path": "output/flange_model.glb",
+    "bytes": 70520,
+    "sha256": "8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837",
+    "reported_by_user": true,
+    "locally_verified": true
+  },
+  "user_run": {
+    "exit_code": 0,
+    "stderr_bytes": 0,
+    "stdout_bytes": 2114,
+    "executed_by": "user (local PowerShell)",
+    "executed_at_utc": "2026-12-18T05:04:16.0552636Z",
+    "run_meta": "run/run_meta.json (recovered from mis-named OrderedDictionary file produced by script bug; content is real)"
+  },
+  "verification_layers": {
+    "file_structure": {
+      "status": "PASS",
+      "evidence": "evidence/geometry/glb_validation.json checks 1-4",
+      "detail": "glTF v2, magic=glTF, declared=70520=actual, JSON chunk 1228B + BIN chunk 69264B, boundaries aligned, sculta_version=0.4.7, sculta_unit=mm"
+    },
+    "geometry": {
+      "status": "PASS",
+      "evidence": "evidence/geometry/glb_validation.json checks 5-13",
+      "detail": "bbox 100x100x12mm; watertight=true; winding consistent; non-manifold edges/verts=0; boundary=0; degenerate=0; NaN=0; components=1; volume=79753.52 mm3; euler=-12 genus=7; section loops=8; bevel edges=192; Sculta lint 0 findings"
+    },
+    "blender_import": {
+      "status": "PASS",
+      "evidence": "evidence/blender/import_result.json",
+      "detail": "Blender 4.5.10 LTS real bpy.ops.import_scene.gltf, exit=0, 1 mesh 'flange' 2304 verts / 4644 edges / 2328 polys, material steel, bbox_mm=[100,100,12]"
+    },
+    "threejs_parse": {
+      "status": "PASS",
+      "evidence": "evidence/threejs/parse_result.json",
+      "detail": "three@0.160.0 GLTFLoader.parse(arrayBuffer) success, 1 mesh, 2304 vertices, 2328 triangles, 0 warnings, animations=0"
+    },
+    "webgl_render": {
+      "status": "NOT_TESTED",
+      "detail": "no browser/canvas render performed; parse != render"
+    }
+  },
+  "spec_cross_check": {
+    "outer_diameter_mm": { "expected": 100, "actual": 100, "pass": true },
+    "thickness_mm": { "expected": 12, "actual": 12, "pass": true },
+    "center_bore_mm": { "expected": 30, "pass": "indirect", "detail": "section loops=8 = 1 outer + 1 center + 6 bolt; no direct numeric diameter field in stdout" },
+    "bolt_hole_count": { "expected": 6, "pass": "indirect", "detail": "section loops=8 implies 6 bolt holes" },
+    "bolt_hole_diameter_mm": { "expected": 10, "pass": "indirect", "detail": "derives from .sculta hole_d=10 + section topology; no independent numeric field" },
+    "pcd_mm": { "expected": 72, "pass": "indirect", "detail": "derives from .sculta pcd=72 + section topology; no independent numeric field" },
+    "angular_spacing_deg": { "expected": 60, "pass": "indirect", "detail": "derives from .sculta ring(nh=6) + section topology" },
+    "chamfer": { "expected": "1x45deg", "actual": "bevel edges=192", "pass": true }
+  },
+  "note": "WebGL rendering remains NOT_TESTED. Center/bolt diameters and PCD are not present as independent numeric fields in Sculta stdout; they are supported by the source .sculta parameters plus section-loop topology and are labeled indirect, not fabricated."
+}
