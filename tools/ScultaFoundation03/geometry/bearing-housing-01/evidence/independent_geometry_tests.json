@@ -1,0 +1,4320 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-06",
+  "purpose": "synthetic known-truth tests for independent_section_measure.mjs",
+  "source": "scripts/independent_section_measure.mjs",
+  "source_note": "All triangles generated in memory; formal GLB and FIX-05 results are not read.",
+  "options": {
+    "sliceCount": 11,
+    "ransacIterations": 1200,
+    "minAcceptedSlices": 2
+  },
+  "summary": {
+    "total": 10,
+    "pass": 10,
+    "fail": 0
+  },
+  "results": [
+    {
+      "id": "S01.standard_cylinder",
+      "description": "standard polygonal cylinder with known truth",
+      "truth": {
+        "cx": 3.7,
+        "cy": 21.6,
+        "r": 17.3,
+        "zMin": -15.7,
+        "zMax": 15.7
+      },
+      "expected_status": "PASS",
+      "actual_status": "PASS",
+      "measurements": {
+        "G5": 34.54666,
+        "G6": 21.6,
+        "G8": 31.4,
+        "aggregate": "median of per-slice accepted circles; G8 = Z extent of all triangles with vertices on the aggregate circle (slice support 480 triangles)",
+        "radius_median_mm": 17.27333,
+        "radius_min_mm": 17.27333,
+        "radius_max_mm": 17.3,
+        "radius_std_mm": 0.01328,
+        "centre_y_min_mm": 21.6,
+        "centre_y_max_mm": 21.6,
+        "centre_y_std_mm": 0,
+        "centre_x_median_mm": 3.7,
+        "fit_rms_median_mm": 0.02667,
+        "fit_rms_max_mm": 0.02667,
+        "supporting_triangles": 480,
+        "slice_supporting_triangles": 480,
+        "aggregate_circle": {
+          "cx_mm": 3.7,
+          "cy_mm": 21.6,
+          "radius_mm": 17.27333
+        },
+        "support_z_min_mm": -15.7,
+        "support_z_max_mm": 15.7,
+        "accepted_slice_count": 11
+      },
+      "errors_mm": {
+        "diameter_mm": -0.0533,
+        "centre_y_mm": 0,
+        "width_mm": 0
+      },
+      "accepted_slices": 11,
+      "rejected_slices": 0,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -13.083333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.27333,
+              "inliers": 160,
+              "coverage_deg": 355.5,
+              "rms_mm": 0.02667
+            }
+          ],
+          "selection": {
+            "max_inliers": 160,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          }
+        },
+        {
+          "index": 2,
+          "z_mm": -10.466667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 240,
+              "coverage_deg": 351,
+              "rms_mm": 0
+            }
+          ],
+          "selection": {
+            "max_inliers": 240,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 3,
+          "z_mm": -7.85,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.27333,
+              "inliers": 160,
+              "coverage_deg": 355.5,
+              "rms_mm": 0.02667
+            }
+          ],
+          "selection": {
+            "max_inliers": 160,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          }
+        },
+        {
+          "index": 4,
+          "z_mm": -5.233333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 240,
+              "coverage_deg": 351,
+              "rms_mm": 0
+            }
+          ],
+          "selection": {
+            "max_inliers": 240,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 5,
+          "z_mm": -2.616667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.27333,
+              "inliers": 160,
+              "coverage_deg": 355.5,
+              "rms_mm": 0.02667
+            }
+          ],
+          "selection": {
+            "max_inliers": 160,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          }
+        },
+        {
+          "index": 6,
+          "z_mm": 0,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 240,
+              "coverage_deg": 351,
+              "rms_mm": 0
+            }
+          ],
+          "selection": {
+            "max_inliers": 240,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 7,
+          "z_mm": 2.616667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.27333,
+              "inliers": 160,
+              "coverage_deg": 355.5,
+              "rms_mm": 0.02667
+            }
+          ],
+          "selection": {
+            "max_inliers": 160,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          }
+        },
+        {
+          "index": 8,
+          "z_mm": 5.233333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 240,
+              "coverage_deg": 351,
+              "rms_mm": 0
+            }
+          ],
+          "selection": {
+            "max_inliers": 240,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 9,
+          "z_mm": 7.85,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.27333,
+              "inliers": 160,
+              "coverage_deg": 355.5,
+              "rms_mm": 0.02667
+            }
+          ],
+          "selection": {
+            "max_inliers": 160,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          }
+        },
+        {
+          "index": 10,
+          "z_mm": 10.466667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 240,
+              "coverage_deg": 351,
+              "rms_mm": 0
+            }
+          ],
+          "selection": {
+            "max_inliers": 240,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 240,
+            "coverage_deg": 351,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 11,
+          "z_mm": 13.083333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          },
+          "strong": [
+            {
+              "cx_mm": 3.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.27333,
+              "inliers": 160,
+              "coverage_deg": 355.5,
+              "rms_mm": 0.02667
+            }
+          ],
+          "selection": {
+            "max_inliers": 160,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.27333,
+            "inliers": 160,
+            "coverage_deg": 355.5,
+            "rms_mm": 0.02667
+          }
+        }
+      ],
+      "reasons": [],
+      "status": "PASS"
+    },
+    {
+      "id": "S02.non_integer_centre",
+      "description": "non-integer centre and radius",
+      "truth": {
+        "cx": -4.31,
+        "cy": 22.73,
+        "r": 13.9,
+        "zMin": -11.3,
+        "zMax": 11.3
+      },
+      "expected_status": "PASS",
+      "actual_status": "PASS",
+      "measurements": {
+        "G5": 27.77344,
+        "G6": 22.73,
+        "G8": 22.6,
+        "aggregate": "median of per-slice accepted circles; G8 = Z extent of all triangles with vertices on the aggregate circle (slice support 440 triangles)",
+        "radius_median_mm": 13.88672,
+        "radius_min_mm": 13.88229,
+        "radius_max_mm": 13.89459,
+        "radius_std_mm": 0.00435,
+        "centre_y_min_mm": 22.73,
+        "centre_y_max_mm": 22.73,
+        "centre_y_std_mm": 0,
+        "centre_x_median_mm": -4.31,
+        "fit_rms_median_mm": 0.01328,
+        "fit_rms_max_mm": 0.01771,
+        "supporting_triangles": 440,
+        "slice_supporting_triangles": 440,
+        "aggregate_circle": {
+          "cx_mm": -4.31,
+          "cy_mm": 22.73,
+          "radius_mm": 13.88672
+        },
+        "support_z_min_mm": -11.3,
+        "support_z_max_mm": 11.3,
+        "accepted_slice_count": 11
+      },
+      "errors_mm": {
+        "diameter_mm": -0.0266,
+        "centre_y_mm": 0,
+        "width_mm": 0
+      },
+      "accepted_slices": 11,
+      "rejected_slices": 0,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -9.416667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88278,
+            "inliers": 176,
+            "coverage_deg": 355.23,
+            "rms_mm": 0.01722
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.88278,
+              "inliers": 176,
+              "coverage_deg": 355.23,
+              "rms_mm": 0.01722
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88278,
+            "inliers": 176,
+            "coverage_deg": 355.23,
+            "rms_mm": 0.01722
+          }
+        },
+        {
+          "index": 2,
+          "z_mm": -7.533333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.89017,
+            "inliers": 176,
+            "coverage_deg": 353.18,
+            "rms_mm": 0.00983
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.89017,
+              "inliers": 176,
+              "coverage_deg": 353.18,
+              "rms_mm": 0.00983
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.89017,
+            "inliers": 176,
+            "coverage_deg": 353.18,
+            "rms_mm": 0.00983
+          }
+        },
+        {
+          "index": 3,
+          "z_mm": -5.65,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88672,
+            "inliers": 176,
+            "coverage_deg": 353.86,
+            "rms_mm": 0.01328
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.88672,
+              "inliers": 176,
+              "coverage_deg": 353.86,
+              "rms_mm": 0.01328
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88672,
+            "inliers": 176,
+            "coverage_deg": 353.86,
+            "rms_mm": 0.01328
+          }
+        },
+        {
+          "index": 4,
+          "z_mm": -3.766667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88426,
+            "inliers": 176,
+            "coverage_deg": 354.54,
+            "rms_mm": 0.01574
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.88426,
+              "inliers": 176,
+              "coverage_deg": 354.54,
+              "rms_mm": 0.01574
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88426,
+            "inliers": 176,
+            "coverage_deg": 354.54,
+            "rms_mm": 0.01574
+          }
+        },
+        {
+          "index": 5,
+          "z_mm": -1.883333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.89459,
+            "inliers": 176,
+            "coverage_deg": 352.5,
+            "rms_mm": 0.00541
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.89459,
+              "inliers": 176,
+              "coverage_deg": 352.5,
+              "rms_mm": 0.00541
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.89459,
+            "inliers": 176,
+            "coverage_deg": 352.5,
+            "rms_mm": 0.00541
+          }
+        },
+        {
+          "index": 6,
+          "z_mm": 0,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88229,
+            "inliers": 176,
+            "coverage_deg": 355.91,
+            "rms_mm": 0.01771
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.88229,
+              "inliers": 176,
+              "coverage_deg": 355.91,
+              "rms_mm": 0.01771
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88229,
+            "inliers": 176,
+            "coverage_deg": 355.91,
+            "rms_mm": 0.01771
+          }
+        },
+        {
+          "index": 7,
+          "z_mm": 1.883333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.89459,
+            "inliers": 176,
+            "coverage_deg": 352.5,
+            "rms_mm": 0.00541
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.89459,
+              "inliers": 176,
+              "coverage_deg": 352.5,
+              "rms_mm": 0.00541
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.89459,
+            "inliers": 176,
+            "coverage_deg": 352.5,
+            "rms_mm": 0.00541
+          }
+        },
+        {
+          "index": 8,
+          "z_mm": 3.766667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88426,
+            "inliers": 176,
+            "coverage_deg": 354.54,
+            "rms_mm": 0.01574
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.88426,
+              "inliers": 176,
+              "coverage_deg": 354.54,
+              "rms_mm": 0.01574
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88426,
+            "inliers": 176,
+            "coverage_deg": 354.54,
+            "rms_mm": 0.01574
+          }
+        },
+        {
+          "index": 9,
+          "z_mm": 5.65,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88672,
+            "inliers": 176,
+            "coverage_deg": 353.86,
+            "rms_mm": 0.01328
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.88672,
+              "inliers": 176,
+              "coverage_deg": 353.86,
+              "rms_mm": 0.01328
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88672,
+            "inliers": 176,
+            "coverage_deg": 353.86,
+            "rms_mm": 0.01328
+          }
+        },
+        {
+          "index": 10,
+          "z_mm": 7.533333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.89017,
+            "inliers": 176,
+            "coverage_deg": 353.18,
+            "rms_mm": 0.00983
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.89017,
+              "inliers": 176,
+              "coverage_deg": 353.18,
+              "rms_mm": 0.00983
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.89017,
+            "inliers": 176,
+            "coverage_deg": 353.18,
+            "rms_mm": 0.00983
+          }
+        },
+        {
+          "index": 11,
+          "z_mm": 9.416667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88278,
+            "inliers": 176,
+            "coverage_deg": 355.23,
+            "rms_mm": 0.01722
+          },
+          "strong": [
+            {
+              "cx_mm": -4.31,
+              "cy_mm": 22.73,
+              "radius_mm": 13.88278,
+              "inliers": 176,
+              "coverage_deg": 355.23,
+              "rms_mm": 0.01722
+            }
+          ],
+          "selection": {
+            "max_inliers": 176,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -4.31,
+            "cy_mm": 22.73,
+            "radius_mm": 13.88278,
+            "inliers": 176,
+            "coverage_deg": 355.23,
+            "rms_mm": 0.01722
+          }
+        }
+      ],
+      "reasons": [],
+      "status": "PASS"
+    },
+    {
+      "id": "S03.axial_subdivision",
+      "description": "sparse axial subdivision (3 rings)",
+      "truth": {
+        "cx": 6.2,
+        "cy": 19.4,
+        "r": 12.6,
+        "zMin": -9.1,
+        "zMax": 9.1
+      },
+      "expected_status": "PASS",
+      "actual_status": "PASS",
+      "measurements": {
+        "G5": 25.17602,
+        "G6": 19.4,
+        "G8": 18.2,
+        "aggregate": "median of per-slice accepted circles; G8 = Z extent of all triangles with vertices on the aggregate circle (slice support 192 triangles)",
+        "radius_median_mm": 12.58801,
+        "radius_min_mm": 12.58651,
+        "radius_max_mm": 12.6,
+        "radius_std_mm": 0.00385,
+        "centre_y_min_mm": 19.4,
+        "centre_y_max_mm": 19.4,
+        "centre_y_std_mm": 0,
+        "centre_x_median_mm": 6.2,
+        "fit_rms_median_mm": 0.01199,
+        "fit_rms_max_mm": 0.01349,
+        "supporting_triangles": 192,
+        "slice_supporting_triangles": 192,
+        "aggregate_circle": {
+          "cx_mm": 6.2,
+          "cy_mm": 19.4,
+          "radius_mm": 12.58801
+        },
+        "support_z_min_mm": -9.1,
+        "support_z_max_mm": 9.1,
+        "accepted_slice_count": 11
+      },
+      "errors_mm": {
+        "diameter_mm": -0.024,
+        "centre_y_mm": 0,
+        "width_mm": 0
+      },
+      "accepted_slices": 11,
+      "rejected_slices": 0,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -7.583333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.59251,
+            "inliers": 192,
+            "coverage_deg": 353.75,
+            "rms_mm": 0.00749
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.59251,
+              "inliers": 192,
+              "coverage_deg": 353.75,
+              "rms_mm": 0.00749
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.59251,
+            "inliers": 192,
+            "coverage_deg": 353.75,
+            "rms_mm": 0.00749
+          }
+        },
+        {
+          "index": 2,
+          "z_mm": -6.066667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58801,
+            "inliers": 192,
+            "coverage_deg": 355,
+            "rms_mm": 0.01199
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.58801,
+              "inliers": 192,
+              "coverage_deg": 355,
+              "rms_mm": 0.01199
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58801,
+            "inliers": 192,
+            "coverage_deg": 355,
+            "rms_mm": 0.01199
+          }
+        },
+        {
+          "index": 3,
+          "z_mm": -4.55,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58651,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01349
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.58651,
+              "inliers": 192,
+              "coverage_deg": 356.25,
+              "rms_mm": 0.01349
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58651,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01349
+          }
+        },
+        {
+          "index": 4,
+          "z_mm": -3.033333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58801,
+            "inliers": 192,
+            "coverage_deg": 355,
+            "rms_mm": 0.01199
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.58801,
+              "inliers": 192,
+              "coverage_deg": 355,
+              "rms_mm": 0.01199
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58801,
+            "inliers": 192,
+            "coverage_deg": 355,
+            "rms_mm": 0.01199
+          }
+        },
+        {
+          "index": 5,
+          "z_mm": -1.516667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.59251,
+            "inliers": 192,
+            "coverage_deg": 353.75,
+            "rms_mm": 0.00749
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.59251,
+              "inliers": 192,
+              "coverage_deg": 353.75,
+              "rms_mm": 0.00749
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.59251,
+            "inliers": 192,
+            "coverage_deg": 353.75,
+            "rms_mm": 0.00749
+          }
+        },
+        {
+          "index": 6,
+          "z_mm": 0,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.6,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.6,
+              "inliers": 288,
+              "coverage_deg": 352.5,
+              "rms_mm": 0
+            }
+          ],
+          "selection": {
+            "max_inliers": 288,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.6,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 7,
+          "z_mm": 1.516667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.59251,
+            "inliers": 192,
+            "coverage_deg": 353.75,
+            "rms_mm": 0.00749
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.59251,
+              "inliers": 192,
+              "coverage_deg": 353.75,
+              "rms_mm": 0.00749
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.59251,
+            "inliers": 192,
+            "coverage_deg": 353.75,
+            "rms_mm": 0.00749
+          }
+        },
+        {
+          "index": 8,
+          "z_mm": 3.033333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58801,
+            "inliers": 192,
+            "coverage_deg": 355,
+            "rms_mm": 0.01199
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.58801,
+              "inliers": 192,
+              "coverage_deg": 355,
+              "rms_mm": 0.01199
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58801,
+            "inliers": 192,
+            "coverage_deg": 355,
+            "rms_mm": 0.01199
+          }
+        },
+        {
+          "index": 9,
+          "z_mm": 4.55,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58651,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01349
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.58651,
+              "inliers": 192,
+              "coverage_deg": 356.25,
+              "rms_mm": 0.01349
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58651,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01349
+          }
+        },
+        {
+          "index": 10,
+          "z_mm": 6.066667,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58801,
+            "inliers": 192,
+            "coverage_deg": 355,
+            "rms_mm": 0.01199
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.58801,
+              "inliers": 192,
+              "coverage_deg": 355,
+              "rms_mm": 0.01199
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.58801,
+            "inliers": 192,
+            "coverage_deg": 355,
+            "rms_mm": 0.01199
+          }
+        },
+        {
+          "index": 11,
+          "z_mm": 7.583333,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.59251,
+            "inliers": 192,
+            "coverage_deg": 353.75,
+            "rms_mm": 0.00749
+          },
+          "strong": [
+            {
+              "cx_mm": 6.2,
+              "cy_mm": 19.4,
+              "radius_mm": 12.59251,
+              "inliers": 192,
+              "coverage_deg": 353.75,
+              "rms_mm": 0.00749
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.2,
+            "cy_mm": 19.4,
+            "radius_mm": 12.59251,
+            "inliers": 192,
+            "coverage_deg": 353.75,
+            "rms_mm": 0.00749
+          }
+        }
+      ],
+      "reasons": [],
+      "status": "PASS"
+    },
+    {
+      "id": "S04.rotation_phase",
+      "description": "rotated angular phase",
+      "truth": {
+        "cx": -7.8,
+        "cy": 26.2,
+        "r": 15.4,
+        "zMin": -13.2,
+        "zMax": 13.2
+      },
+      "expected_status": "PASS",
+      "actual_status": "PASS",
+      "measurements": {
+        "G5": 30.77894,
+        "G6": 26.2,
+        "G8": 26.4,
+        "aggregate": "median of per-slice accepted circles; G8 = Z extent of all triangles with vertices on the aggregate circle (slice support 728 triangles)",
+        "radius_median_mm": 15.38947,
+        "radius_min_mm": 15.38595,
+        "radius_max_mm": 15.39571,
+        "radius_std_mm": 0.00345,
+        "centre_y_min_mm": 26.2,
+        "centre_y_max_mm": 26.2,
+        "centre_y_std_mm": 0,
+        "centre_x_median_mm": -7.8,
+        "fit_rms_median_mm": 0.01053,
+        "fit_rms_max_mm": 0.01405,
+        "supporting_triangles": 728,
+        "slice_supporting_triangles": 728,
+        "aggregate_circle": {
+          "cx_mm": -7.8,
+          "cy_mm": 26.2,
+          "radius_mm": 15.38947
+        },
+        "support_z_min_mm": -13.2,
+        "support_z_max_mm": 13.2,
+        "accepted_slice_count": 11
+      },
+      "errors_mm": {
+        "diameter_mm": -0.0211,
+        "centre_y_mm": 0,
+        "width_mm": 0
+      },
+      "accepted_slices": 11,
+      "rejected_slices": 0,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -11,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38634,
+            "inliers": 208,
+            "coverage_deg": 355.96,
+            "rms_mm": 0.01366
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.38634,
+              "inliers": 208,
+              "coverage_deg": 355.96,
+              "rms_mm": 0.01366
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38634,
+            "inliers": 208,
+            "coverage_deg": 355.96,
+            "rms_mm": 0.01366
+          }
+        },
+        {
+          "index": 2,
+          "z_mm": -8.8,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.3922,
+            "inliers": 208,
+            "coverage_deg": 354.23,
+            "rms_mm": 0.0078
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.3922,
+              "inliers": 208,
+              "coverage_deg": 354.23,
+              "rms_mm": 0.0078
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.3922,
+            "inliers": 208,
+            "coverage_deg": 354.23,
+            "rms_mm": 0.0078
+          }
+        },
+        {
+          "index": 3,
+          "z_mm": -6.6,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38947,
+            "inliers": 208,
+            "coverage_deg": 354.81,
+            "rms_mm": 0.01053
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.38947,
+              "inliers": 208,
+              "coverage_deg": 354.81,
+              "rms_mm": 0.01053
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38947,
+            "inliers": 208,
+            "coverage_deg": 354.81,
+            "rms_mm": 0.01053
+          }
+        },
+        {
+          "index": 4,
+          "z_mm": -4.4,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38751,
+            "inliers": 208,
+            "coverage_deg": 355.38,
+            "rms_mm": 0.01249
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.38751,
+              "inliers": 208,
+              "coverage_deg": 355.38,
+              "rms_mm": 0.01249
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38751,
+            "inliers": 208,
+            "coverage_deg": 355.38,
+            "rms_mm": 0.01249
+          }
+        },
+        {
+          "index": 5,
+          "z_mm": -2.2,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.39571,
+            "inliers": 208,
+            "coverage_deg": 353.65,
+            "rms_mm": 0.00429
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.39571,
+              "inliers": 208,
+              "coverage_deg": 353.65,
+              "rms_mm": 0.00429
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.39571,
+            "inliers": 208,
+            "coverage_deg": 353.65,
+            "rms_mm": 0.00429
+          }
+        },
+        {
+          "index": 6,
+          "z_mm": 0,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38595,
+            "inliers": 208,
+            "coverage_deg": 356.54,
+            "rms_mm": 0.01405
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.38595,
+              "inliers": 208,
+              "coverage_deg": 356.54,
+              "rms_mm": 0.01405
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38595,
+            "inliers": 208,
+            "coverage_deg": 356.54,
+            "rms_mm": 0.01405
+          }
+        },
+        {
+          "index": 7,
+          "z_mm": 2.2,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.39571,
+            "inliers": 208,
+            "coverage_deg": 353.65,
+            "rms_mm": 0.00429
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.39571,
+              "inliers": 208,
+              "coverage_deg": 353.65,
+              "rms_mm": 0.00429
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.39571,
+            "inliers": 208,
+            "coverage_deg": 353.65,
+            "rms_mm": 0.00429
+          }
+        },
+        {
+          "index": 8,
+          "z_mm": 4.4,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38751,
+            "inliers": 208,
+            "coverage_deg": 355.38,
+            "rms_mm": 0.01249
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.38751,
+              "inliers": 208,
+              "coverage_deg": 355.38,
+              "rms_mm": 0.01249
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38751,
+            "inliers": 208,
+            "coverage_deg": 355.38,
+            "rms_mm": 0.01249
+          }
+        },
+        {
+          "index": 9,
+          "z_mm": 6.6,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38947,
+            "inliers": 208,
+            "coverage_deg": 354.81,
+            "rms_mm": 0.01053
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.38947,
+              "inliers": 208,
+              "coverage_deg": 354.81,
+              "rms_mm": 0.01053
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38947,
+            "inliers": 208,
+            "coverage_deg": 354.81,
+            "rms_mm": 0.01053
+          }
+        },
+        {
+          "index": 10,
+          "z_mm": 8.8,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.3922,
+            "inliers": 208,
+            "coverage_deg": 354.23,
+            "rms_mm": 0.0078
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.3922,
+              "inliers": 208,
+              "coverage_deg": 354.23,
+              "rms_mm": 0.0078
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.3922,
+            "inliers": 208,
+            "coverage_deg": 354.23,
+            "rms_mm": 0.0078
+          }
+        },
+        {
+          "index": 11,
+          "z_mm": 11,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38634,
+            "inliers": 208,
+            "coverage_deg": 355.96,
+            "rms_mm": 0.01366
+          },
+          "strong": [
+            {
+              "cx_mm": -7.8,
+              "cy_mm": 26.2,
+              "radius_mm": 15.38634,
+              "inliers": 208,
+              "coverage_deg": 355.96,
+              "rms_mm": 0.01366
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -7.8,
+            "cy_mm": 26.2,
+            "radius_mm": 15.38634,
+            "inliers": 208,
+            "coverage_deg": 355.96,
+            "rms_mm": 0.01366
+          }
+        }
+      ],
+      "reasons": [],
+      "status": "PASS"
+    },
+    {
+      "id": "S05.nonuniform_sampling",
+      "description": "non-uniform angular and axial sampling",
+      "truth": {
+        "cx": 2.15,
+        "cy": 18.85,
+        "r": 19.7,
+        "zMin": -17.4,
+        "zMax": 17.4
+      },
+      "expected_status": "PASS",
+      "actual_status": "PASS",
+      "measurements": {
+        "G5": 39.37312,
+        "G6": 18.8484,
+        "G8": 34.8,
+        "aggregate": "median of per-slice accepted circles; G8 = Z extent of all triangles with vertices on the aggregate circle (slice support 784 triangles)",
+        "radius_median_mm": 19.68656,
+        "radius_min_mm": 19.683,
+        "radius_max_mm": 19.69356,
+        "radius_std_mm": 0.00299,
+        "centre_y_min_mm": 18.84814,
+        "centre_y_max_mm": 18.84947,
+        "centre_y_std_mm": 0.00042,
+        "centre_x_median_mm": 2.1434,
+        "fit_rms_median_mm": 0.01339,
+        "fit_rms_max_mm": 0.01693,
+        "supporting_triangles": 896,
+        "slice_supporting_triangles": 784,
+        "aggregate_circle": {
+          "cx_mm": 2.1434,
+          "cy_mm": 18.8484,
+          "radius_mm": 19.68656
+        },
+        "support_z_min_mm": -17.4,
+        "support_z_max_mm": 17.4,
+        "accepted_slice_count": 11
+      },
+      "errors_mm": {
+        "diameter_mm": -0.0269,
+        "centre_y_mm": -0.0016,
+        "width_mm": 0
+      },
+      "accepted_slices": 11,
+      "rejected_slices": 0,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -14.5,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.1434,
+            "cy_mm": 18.8484,
+            "radius_mm": 19.68656,
+            "inliers": 224,
+            "coverage_deg": 353.93,
+            "rms_mm": 0.01339
+          },
+          "strong": [
+            {
+              "cx_mm": 2.1434,
+              "cy_mm": 18.8484,
+              "radius_mm": 19.68656,
+              "inliers": 224,
+              "coverage_deg": 353.93,
+              "rms_mm": 0.01339
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.1434,
+            "cy_mm": 18.8484,
+            "radius_mm": 19.68656,
+            "inliers": 224,
+            "coverage_deg": 353.93,
+            "rms_mm": 0.01339
+          }
+        },
+        {
+          "index": 2,
+          "z_mm": -11.6,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.1425,
+            "cy_mm": 18.84824,
+            "radius_mm": 19.68476,
+            "inliers": 224,
+            "coverage_deg": 354.45,
+            "rms_mm": 0.01519
+          },
+          "strong": [
+            {
+              "cx_mm": 2.1425,
+              "cy_mm": 18.84824,
+              "radius_mm": 19.68476,
+              "inliers": 224,
+              "coverage_deg": 354.45,
+              "rms_mm": 0.01519
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.1425,
+            "cy_mm": 18.84824,
+            "radius_mm": 19.68476,
+            "inliers": 224,
+            "coverage_deg": 354.45,
+            "rms_mm": 0.01519
+          }
+        },
+        {
+          "index": 3,
+          "z_mm": -8.7,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.14159,
+            "cy_mm": 18.84828,
+            "radius_mm": 19.683,
+            "inliers": 224,
+            "coverage_deg": 355.3,
+            "rms_mm": 0.01693
+          },
+          "strong": [
+            {
+              "cx_mm": 2.14159,
+              "cy_mm": 18.84828,
+              "radius_mm": 19.683,
+              "inliers": 224,
+              "coverage_deg": 355.3,
+              "rms_mm": 0.01693
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.14159,
+            "cy_mm": 18.84828,
+            "radius_mm": 19.683,
+            "inliers": 224,
+            "coverage_deg": 355.3,
+            "rms_mm": 0.01693
+          }
+        },
+        {
+          "index": 4,
+          "z_mm": -5.8,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.14679,
+            "cy_mm": 18.84947,
+            "radius_mm": 19.69356,
+            "inliers": 224,
+            "coverage_deg": 352.61,
+            "rms_mm": 0.00641
+          },
+          "strong": [
+            {
+              "cx_mm": 2.14679,
+              "cy_mm": 18.84947,
+              "radius_mm": 19.69356,
+              "inliers": 224,
+              "coverage_deg": 352.61,
+              "rms_mm": 0.00641
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.14679,
+            "cy_mm": 18.84947,
+            "radius_mm": 19.69356,
+            "inliers": 224,
+            "coverage_deg": 352.61,
+            "rms_mm": 0.00641
+          }
+        },
+        {
+          "index": 5,
+          "z_mm": -2.9,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.14272,
+            "cy_mm": 18.84828,
+            "radius_mm": 19.6852,
+            "inliers": 224,
+            "coverage_deg": 354.3,
+            "rms_mm": 0.01475
+          },
+          "strong": [
+            {
+              "cx_mm": 2.14272,
+              "cy_mm": 18.84828,
+              "radius_mm": 19.6852,
+              "inliers": 224,
+              "coverage_deg": 354.3,
+              "rms_mm": 0.01475
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.14272,
+            "cy_mm": 18.84828,
+            "radius_mm": 19.6852,
+            "inliers": 224,
+            "coverage_deg": 354.3,
+            "rms_mm": 0.01475
+          }
+        },
+        {
+          "index": 6,
+          "z_mm": 0,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.14363,
+            "cy_mm": 18.84884,
+            "radius_mm": 19.68719,
+            "inliers": 224,
+            "coverage_deg": 353.77,
+            "rms_mm": 0.01276
+          },
+          "strong": [
+            {
+              "cx_mm": 2.14363,
+              "cy_mm": 18.84884,
+              "radius_mm": 19.68719,
+              "inliers": 224,
+              "coverage_deg": 353.77,
+              "rms_mm": 0.01276
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.14363,
+            "cy_mm": 18.84884,
+            "radius_mm": 19.68719,
+            "inliers": 224,
+            "coverage_deg": 353.77,
+            "rms_mm": 0.01276
+          }
+        },
+        {
+          "index": 7,
+          "z_mm": 2.9,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.1438,
+            "cy_mm": 18.84848,
+            "radius_mm": 19.68736,
+            "inliers": 224,
+            "coverage_deg": 353.73,
+            "rms_mm": 0.01259
+          },
+          "strong": [
+            {
+              "cx_mm": 2.1438,
+              "cy_mm": 18.84848,
+              "radius_mm": 19.68736,
+              "inliers": 224,
+              "coverage_deg": 353.73,
+              "rms_mm": 0.01259
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.1438,
+            "cy_mm": 18.84848,
+            "radius_mm": 19.68736,
+            "inliers": 224,
+            "coverage_deg": 353.73,
+            "rms_mm": 0.01259
+          }
+        },
+        {
+          "index": 8,
+          "z_mm": 5.8,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.14358,
+            "cy_mm": 18.84883,
+            "radius_mm": 19.68709,
+            "inliers": 224,
+            "coverage_deg": 353.8,
+            "rms_mm": 0.01286
+          },
+          "strong": [
+            {
+              "cx_mm": 2.14358,
+              "cy_mm": 18.84883,
+              "radius_mm": 19.68709,
+              "inliers": 224,
+              "coverage_deg": 353.8,
+              "rms_mm": 0.01286
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.14358,
+            "cy_mm": 18.84883,
+            "radius_mm": 19.68709,
+            "inliers": 224,
+            "coverage_deg": 353.8,
+            "rms_mm": 0.01286
+          }
+        },
+        {
+          "index": 9,
+          "z_mm": 8.7,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.14298,
+            "cy_mm": 18.84833,
+            "radius_mm": 19.68572,
+            "inliers": 224,
+            "coverage_deg": 354.15,
+            "rms_mm": 0.01422
+          },
+          "strong": [
+            {
+              "cx_mm": 2.14298,
+              "cy_mm": 18.84833,
+              "radius_mm": 19.68572,
+              "inliers": 224,
+              "coverage_deg": 354.15,
+              "rms_mm": 0.01422
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.14298,
+            "cy_mm": 18.84833,
+            "radius_mm": 19.68572,
+            "inliers": 224,
+            "coverage_deg": 354.15,
+            "rms_mm": 0.01422
+          }
+        },
+        {
+          "index": 10,
+          "z_mm": 11.6,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.14543,
+            "cy_mm": 18.84921,
+            "radius_mm": 19.69082,
+            "inliers": 224,
+            "coverage_deg": 353.05,
+            "rms_mm": 0.00915
+          },
+          "strong": [
+            {
+              "cx_mm": 2.14543,
+              "cy_mm": 18.84921,
+              "radius_mm": 19.69082,
+              "inliers": 224,
+              "coverage_deg": 353.05,
+              "rms_mm": 0.00915
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.14543,
+            "cy_mm": 18.84921,
+            "radius_mm": 19.69082,
+            "inliers": 224,
+            "coverage_deg": 353.05,
+            "rms_mm": 0.00915
+          }
+        },
+        {
+          "index": 11,
+          "z_mm": 14.5,
+          "candidates": 1,
+          "best": {
+            "cx_mm": 2.14166,
+            "cy_mm": 18.84814,
+            "radius_mm": 19.68309,
+            "inliers": 224,
+            "coverage_deg": 355.23,
+            "rms_mm": 0.01685
+          },
+          "strong": [
+            {
+              "cx_mm": 2.14166,
+              "cy_mm": 18.84814,
+              "radius_mm": 19.68309,
+              "inliers": 224,
+              "coverage_deg": 355.23,
+              "rms_mm": 0.01685
+            }
+          ],
+          "selection": {
+            "max_inliers": 224,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 2.14166,
+            "cy_mm": 18.84814,
+            "radius_mm": 19.68309,
+            "inliers": 224,
+            "coverage_deg": 355.23,
+            "rms_mm": 0.01685
+          }
+        }
+      ],
+      "reasons": [],
+      "status": "PASS"
+    },
+    {
+      "id": "S06.position_jitter",
+      "description": "position perturbation on every vertex",
+      "truth": {
+        "cx": -3.25,
+        "cy": 24.15,
+        "r": 16.8,
+        "zMin": -12.6,
+        "zMax": 12.6
+      },
+      "expected_status": "PASS",
+      "actual_status": "PASS",
+      "measurements": {
+        "G5": 33.58108,
+        "G6": 24.14808,
+        "G8": 25.43401,
+        "aggregate": "median of per-slice accepted circles; G8 = Z extent of all triangles with vertices on the aggregate circle (slice support 576 triangles)",
+        "radius_median_mm": 16.79054,
+        "radius_min_mm": 16.77972,
+        "radius_max_mm": 16.81135,
+        "radius_std_mm": 0.01099,
+        "centre_y_min_mm": 24.12519,
+        "centre_y_max_mm": 24.15481,
+        "centre_y_std_mm": 0.00979,
+        "centre_x_median_mm": -3.25648,
+        "fit_rms_median_mm": 0.0523,
+        "fit_rms_max_mm": 0.07259,
+        "supporting_triangles": 576,
+        "slice_supporting_triangles": 576,
+        "aggregate_circle": {
+          "cx_mm": -3.25648,
+          "cy_mm": 24.14808,
+          "radius_mm": 16.79054
+        },
+        "support_z_min_mm": -12.717333,
+        "support_z_max_mm": 12.716679,
+        "accepted_slice_count": 11
+      },
+      "errors_mm": {
+        "diameter_mm": -0.0189,
+        "centre_y_mm": -0.0019,
+        "width_mm": 0.234
+      },
+      "accepted_slices": 11,
+      "rejected_slices": 0,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -10.597832,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.25752,
+            "cy_mm": 24.15245,
+            "radius_mm": 16.78361,
+            "inliers": 192,
+            "coverage_deg": 355.63,
+            "rms_mm": 0.04954
+          },
+          "strong": [
+            {
+              "cx_mm": -3.25752,
+              "cy_mm": 24.15245,
+              "radius_mm": 16.78361,
+              "inliers": 192,
+              "coverage_deg": 355.63,
+              "rms_mm": 0.04954
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.25752,
+            "cy_mm": 24.15245,
+            "radius_mm": 16.78361,
+            "inliers": 192,
+            "coverage_deg": 355.63,
+            "rms_mm": 0.04954
+          }
+        },
+        {
+          "index": 2,
+          "z_mm": -8.478331,
+          "candidates": 2,
+          "best": {
+            "cx_mm": -3.26909,
+            "cy_mm": 24.15367,
+            "radius_mm": 16.80615,
+            "inliers": 216,
+            "coverage_deg": 352.15,
+            "rms_mm": 0.06498
+          },
+          "strong": [
+            {
+              "cx_mm": -3.26909,
+              "cy_mm": 24.15367,
+              "radius_mm": 16.80615,
+              "inliers": 216,
+              "coverage_deg": 352.15,
+              "rms_mm": 0.06498
+            }
+          ],
+          "selection": {
+            "max_inliers": 216,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.26909,
+            "cy_mm": 24.15367,
+            "radius_mm": 16.80615,
+            "inliers": 216,
+            "coverage_deg": 352.15,
+            "rms_mm": 0.06498
+          }
+        },
+        {
+          "index": 3,
+          "z_mm": -6.35883,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.27158,
+            "cy_mm": 24.15299,
+            "radius_mm": 16.79054,
+            "inliers": 192,
+            "coverage_deg": 355.83,
+            "rms_mm": 0.04899
+          },
+          "strong": [
+            {
+              "cx_mm": -3.27158,
+              "cy_mm": 24.15299,
+              "radius_mm": 16.79054,
+              "inliers": 192,
+              "coverage_deg": 355.83,
+              "rms_mm": 0.04899
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.27158,
+            "cy_mm": 24.15299,
+            "radius_mm": 16.79054,
+            "inliers": 192,
+            "coverage_deg": 355.83,
+            "rms_mm": 0.04899
+          }
+        },
+        {
+          "index": 4,
+          "z_mm": -4.239329,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.27615,
+            "cy_mm": 24.15481,
+            "radius_mm": 16.8016,
+            "inliers": 228,
+            "coverage_deg": 351.89,
+            "rms_mm": 0.06897
+          },
+          "strong": [
+            {
+              "cx_mm": -3.27615,
+              "cy_mm": 24.15481,
+              "radius_mm": 16.8016,
+              "inliers": 228,
+              "coverage_deg": 351.89,
+              "rms_mm": 0.06897
+            }
+          ],
+          "selection": {
+            "max_inliers": 228,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.27615,
+            "cy_mm": 24.15481,
+            "radius_mm": 16.8016,
+            "inliers": 228,
+            "coverage_deg": 351.89,
+            "rms_mm": 0.06897
+          }
+        },
+        {
+          "index": 5,
+          "z_mm": -2.119828,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.25648,
+            "cy_mm": 24.15115,
+            "radius_mm": 16.77972,
+            "inliers": 192,
+            "coverage_deg": 355.76,
+            "rms_mm": 0.05038
+          },
+          "strong": [
+            {
+              "cx_mm": -3.25648,
+              "cy_mm": 24.15115,
+              "radius_mm": 16.77972,
+              "inliers": 192,
+              "coverage_deg": 355.76,
+              "rms_mm": 0.05038
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.25648,
+            "cy_mm": 24.15115,
+            "radius_mm": 16.77972,
+            "inliers": 192,
+            "coverage_deg": 355.76,
+            "rms_mm": 0.05038
+          }
+        },
+        {
+          "index": 6,
+          "z_mm": -0.000327,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.23716,
+            "cy_mm": 24.14808,
+            "radius_mm": 16.78196,
+            "inliers": 248,
+            "coverage_deg": 352.02,
+            "rms_mm": 0.06342
+          },
+          "strong": [
+            {
+              "cx_mm": -3.23716,
+              "cy_mm": 24.14808,
+              "radius_mm": 16.78196,
+              "inliers": 248,
+              "coverage_deg": 352.02,
+              "rms_mm": 0.06342
+            }
+          ],
+          "selection": {
+            "max_inliers": 248,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.23716,
+            "cy_mm": 24.14808,
+            "radius_mm": 16.78196,
+            "inliers": 248,
+            "coverage_deg": 352.02,
+            "rms_mm": 0.06342
+          }
+        },
+        {
+          "index": 7,
+          "z_mm": 2.119174,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.24203,
+            "cy_mm": 24.13786,
+            "radius_mm": 16.78109,
+            "inliers": 192,
+            "coverage_deg": 355.77,
+            "rms_mm": 0.04483
+          },
+          "strong": [
+            {
+              "cx_mm": -3.24203,
+              "cy_mm": 24.13786,
+              "radius_mm": 16.78109,
+              "inliers": 192,
+              "coverage_deg": 355.77,
+              "rms_mm": 0.04483
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.24203,
+            "cy_mm": 24.13786,
+            "radius_mm": 16.78109,
+            "inliers": 192,
+            "coverage_deg": 355.77,
+            "rms_mm": 0.04483
+          }
+        },
+        {
+          "index": 8,
+          "z_mm": 4.238675,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.24466,
+            "cy_mm": 24.12519,
+            "radius_mm": 16.80534,
+            "inliers": 232,
+            "coverage_deg": 352.07,
+            "rms_mm": 0.05175
+          },
+          "strong": [
+            {
+              "cx_mm": -3.24466,
+              "cy_mm": 24.12519,
+              "radius_mm": 16.80534,
+              "inliers": 232,
+              "coverage_deg": 352.07,
+              "rms_mm": 0.05175
+            }
+          ],
+          "selection": {
+            "max_inliers": 232,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.24466,
+            "cy_mm": 24.12519,
+            "radius_mm": 16.80534,
+            "inliers": 232,
+            "coverage_deg": 352.07,
+            "rms_mm": 0.05175
+          }
+        },
+        {
+          "index": 9,
+          "z_mm": 6.358176,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.24988,
+            "cy_mm": 24.13281,
+            "radius_mm": 16.79352,
+            "inliers": 192,
+            "coverage_deg": 355.85,
+            "rms_mm": 0.0523
+          },
+          "strong": [
+            {
+              "cx_mm": -3.24988,
+              "cy_mm": 24.13281,
+              "radius_mm": 16.79352,
+              "inliers": 192,
+              "coverage_deg": 355.85,
+              "rms_mm": 0.0523
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.24988,
+            "cy_mm": 24.13281,
+            "radius_mm": 16.79352,
+            "inliers": 192,
+            "coverage_deg": 355.85,
+            "rms_mm": 0.0523
+          }
+        },
+        {
+          "index": 10,
+          "z_mm": 8.477677,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.25545,
+            "cy_mm": 24.13474,
+            "radius_mm": 16.81135,
+            "inliers": 220,
+            "coverage_deg": 352.15,
+            "rms_mm": 0.07259
+          },
+          "strong": [
+            {
+              "cx_mm": -3.25545,
+              "cy_mm": 24.13474,
+              "radius_mm": 16.81135,
+              "inliers": 220,
+              "coverage_deg": 352.15,
+              "rms_mm": 0.07259
+            }
+          ],
+          "selection": {
+            "max_inliers": 220,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.25545,
+            "cy_mm": 24.13474,
+            "radius_mm": 16.81135,
+            "inliers": 220,
+            "coverage_deg": 352.15,
+            "rms_mm": 0.07259
+          }
+        },
+        {
+          "index": 11,
+          "z_mm": 10.597178,
+          "candidates": 1,
+          "best": {
+            "cx_mm": -3.25738,
+            "cy_mm": 24.13945,
+            "radius_mm": 16.78538,
+            "inliers": 192,
+            "coverage_deg": 355.75,
+            "rms_mm": 0.05273
+          },
+          "strong": [
+            {
+              "cx_mm": -3.25738,
+              "cy_mm": 24.13945,
+              "radius_mm": 16.78538,
+              "inliers": 192,
+              "coverage_deg": 355.75,
+              "rms_mm": 0.05273
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -3.25738,
+            "cy_mm": 24.13945,
+            "radius_mm": 16.78538,
+            "inliers": 192,
+            "coverage_deg": 355.75,
+            "rms_mm": 0.05273
+          }
+        }
+      ],
+      "reasons": [],
+      "status": "PASS"
+    },
+    {
+      "id": "S07.incomplete_section",
+      "description": "only a short arc is present; coverage gate must reject",
+      "truth": {
+        "cx": 1.9,
+        "cy": 20.3,
+        "r": 14.5,
+        "zMin": -10.5,
+        "zMax": 10.5
+      },
+      "expected_status": "NOT_TESTED",
+      "actual_status": "NOT_TESTED",
+      "measurements": null,
+      "errors_mm": null,
+      "accepted_slices": 0,
+      "rejected_slices": 11,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -8.75,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 2,
+          "z_mm": -7,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 3,
+          "z_mm": -5.25,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 4,
+          "z_mm": -3.5,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 5,
+          "z_mm": -1.75,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 6,
+          "z_mm": 0,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 7,
+          "z_mm": 1.75,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 8,
+          "z_mm": 3.5,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 9,
+          "z_mm": 5.25,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 10,
+          "z_mm": 7,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 11,
+          "z_mm": 8.75,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        }
+      ],
+      "reasons": [
+        "insufficient_accepted_slices"
+      ],
+      "status": "PASS"
+    },
+    {
+      "id": "S08.extra_connection_geometry",
+      "description": "extra rectangular connection geometry intersects slices",
+      "truth": {
+        "cx": 4.7,
+        "cy": 21.6,
+        "r": 17.3,
+        "zMin": -14.8,
+        "zMax": 14.8
+      },
+      "expected_status": "PASS",
+      "actual_status": "PASS",
+      "measurements": {
+        "G5": 34.6,
+        "G6": 21.6,
+        "G8": 29.6,
+        "aggregate": "median of per-slice accepted circles; G8 = Z extent of all triangles with vertices on the aggregate circle (slice support 578 triangles)",
+        "radius_median_mm": 17.3,
+        "radius_min_mm": 17.28148,
+        "radius_max_mm": 18.64473,
+        "radius_std_mm": 0.50885,
+        "centre_y_min_mm": 21.3083,
+        "centre_y_max_mm": 21.85754,
+        "centre_y_std_mm": 0.11728,
+        "centre_x_median_mm": 4.7,
+        "fit_rms_median_mm": 0.01852,
+        "fit_rms_max_mm": 0.11235,
+        "supporting_triangles": 576,
+        "slice_supporting_triangles": 578,
+        "aggregate_circle": {
+          "cx_mm": 4.7,
+          "cy_mm": 21.6,
+          "radius_mm": 17.3
+        },
+        "support_z_min_mm": -14.8,
+        "support_z_max_mm": 14.8,
+        "accepted_slice_count": 11
+      },
+      "errors_mm": {
+        "diameter_mm": 0,
+        "centre_y_mm": 0,
+        "width_mm": 0
+      },
+      "accepted_slices": 11,
+      "rejected_slices": 0,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -12.333333,
+          "candidates": 47,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          },
+          "strong": [
+            {
+              "cx_mm": 6.16069,
+              "cy_mm": 21.85754,
+              "radius_mm": 18.64473,
+              "inliers": 48,
+              "coverage_deg": 157.14,
+              "rms_mm": 0.11235
+            },
+            {
+              "cx_mm": 4.44617,
+              "cy_mm": 20.16915,
+              "radius_mm": 18.61687,
+              "inliers": 48,
+              "coverage_deg": 159.64,
+              "rms_mm": 0.11007
+            },
+            {
+              "cx_mm": 5.87422,
+              "cy_mm": 21.26866,
+              "radius_mm": 18.38388,
+              "inliers": 52,
+              "coverage_deg": 189.27,
+              "rms_mm": 0.11
+            },
+            {
+              "cx_mm": 5.39619,
+              "cy_mm": 20.69762,
+              "radius_mm": 18.3106,
+              "inliers": 52,
+              "coverage_deg": 215.71,
+              "rms_mm": 0.10267
+            },
+            {
+              "cx_mm": 5.43913,
+              "cy_mm": 20.75936,
+              "radius_mm": 18.2753,
+              "inliers": 56,
+              "coverage_deg": 223.32,
+              "rms_mm": 0.11842
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 6,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 6.16069,
+            "cy_mm": 21.85754,
+            "radius_mm": 18.64473,
+            "inliers": 48,
+            "coverage_deg": 157.14,
+            "rms_mm": 0.11235
+          }
+        },
+        {
+          "index": 2,
+          "z_mm": -9.866667,
+          "candidates": 69,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 288,
+              "coverage_deg": 352.5,
+              "rms_mm": 0
+            }
+          ],
+          "selection": {
+            "max_inliers": 288,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 3,
+          "z_mm": -7.4,
+          "candidates": 26,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          },
+          "strong": [
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.28148,
+              "inliers": 192,
+              "coverage_deg": 356.25,
+              "rms_mm": 0.01852
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          }
+        },
+        {
+          "index": 4,
+          "z_mm": -4.933333,
+          "candidates": 88,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 288,
+              "coverage_deg": 352.5,
+              "rms_mm": 0
+            },
+            {
+              "cx_mm": 4.35162,
+              "cy_mm": 22.62393,
+              "radius_mm": 16.32692,
+              "inliers": 74,
+              "coverage_deg": 222,
+              "rms_mm": 0.1023
+            }
+          ],
+          "selection": {
+            "max_inliers": 288,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 2,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 5,
+          "z_mm": -2.466667,
+          "candidates": 44,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          },
+          "strong": [
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.28148,
+              "inliers": 192,
+              "coverage_deg": 356.25,
+              "rms_mm": 0.01852
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          }
+        },
+        {
+          "index": 6,
+          "z_mm": 0,
+          "candidates": 75,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 288,
+              "coverage_deg": 352.5,
+              "rms_mm": 0
+            }
+          ],
+          "selection": {
+            "max_inliers": 288,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 7,
+          "z_mm": 2.466667,
+          "candidates": 51,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          },
+          "strong": [
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.28148,
+              "inliers": 192,
+              "coverage_deg": 356.25,
+              "rms_mm": 0.01852
+            },
+            {
+              "cx_mm": 4.70602,
+              "cy_mm": 23.04811,
+              "radius_mm": 15.96999,
+              "inliers": 48,
+              "coverage_deg": 213.85,
+              "rms_mm": 0.12671
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 2,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          }
+        },
+        {
+          "index": 8,
+          "z_mm": 4.933333,
+          "candidates": 81,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 288,
+              "coverage_deg": 352.5,
+              "rms_mm": 0
+            },
+            {
+              "cx_mm": 5.48643,
+              "cy_mm": 22.30435,
+              "radius_mm": 16.34982,
+              "inliers": 74,
+              "coverage_deg": 198.55,
+              "rms_mm": 0.10027
+            }
+          ],
+          "selection": {
+            "max_inliers": 288,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 2,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 9,
+          "z_mm": 7.4,
+          "candidates": 46,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          },
+          "strong": [
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.28148,
+              "inliers": 192,
+              "coverage_deg": 356.25,
+              "rms_mm": 0.01852
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          }
+        },
+        {
+          "index": 10,
+          "z_mm": 9.866667,
+          "candidates": 85,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          },
+          "strong": [
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.3,
+              "inliers": 288,
+              "coverage_deg": 352.5,
+              "rms_mm": 0
+            }
+          ],
+          "selection": {
+            "max_inliers": 288,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 1,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.3,
+            "inliers": 288,
+            "coverage_deg": 352.5,
+            "rms_mm": 0
+          }
+        },
+        {
+          "index": 11,
+          "z_mm": 12.333333,
+          "candidates": 37,
+          "best": {
+            "cx_mm": 4.7,
+            "cy_mm": 21.6,
+            "radius_mm": 17.28148,
+            "inliers": 192,
+            "coverage_deg": 356.25,
+            "rms_mm": 0.01852
+          },
+          "strong": [
+            {
+              "cx_mm": 3.32089,
+              "cy_mm": 21.3083,
+              "radius_mm": 18.57596,
+              "inliers": 48,
+              "coverage_deg": 181.96,
+              "rms_mm": 0.10585
+            },
+            {
+              "cx_mm": 3.57919,
+              "cy_mm": 20.94337,
+              "radius_mm": 18.45531,
+              "inliers": 52,
+              "coverage_deg": 205.79,
+              "rms_mm": 0.11599
+            },
+            {
+              "cx_mm": 4.7,
+              "cy_mm": 21.6,
+              "radius_mm": 17.28148,
+              "inliers": 192,
+              "coverage_deg": 356.25,
+              "rms_mm": 0.01852
+            }
+          ],
+          "selection": {
+            "max_inliers": 192,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 3,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": 3.32089,
+            "cy_mm": 21.3083,
+            "radius_mm": 18.57596,
+            "inliers": 48,
+            "coverage_deg": 181.96,
+            "rms_mm": 0.10585
+          }
+        }
+      ],
+      "reasons": [],
+      "status": "PASS"
+    },
+    {
+      "id": "S09.noncircular_interference",
+      "description": "additional smaller circular contour must not replace the outer circle",
+      "truth": {
+        "cx": -2.4,
+        "cy": 23.7,
+        "r": 18.9,
+        "zMin": -16.1,
+        "zMax": 16.1
+      },
+      "expected_status": "PASS",
+      "actual_status": "PASS",
+      "measurements": {
+        "G5": 37.77414,
+        "G6": 23.7,
+        "G8": 32.2,
+        "aggregate": "median of per-slice accepted circles; G8 = Z extent of all triangles with vertices on the aggregate circle (slice support 728 triangles)",
+        "radius_median_mm": 18.88707,
+        "radius_min_mm": 18.88276,
+        "radius_max_mm": 18.89474,
+        "radius_std_mm": 0.00423,
+        "centre_y_min_mm": 23.7,
+        "centre_y_max_mm": 23.7,
+        "centre_y_std_mm": 0,
+        "centre_x_median_mm": -2.4,
+        "fit_rms_median_mm": 0.01293,
+        "fit_rms_max_mm": 0.01724,
+        "supporting_triangles": 728,
+        "slice_supporting_triangles": 728,
+        "aggregate_circle": {
+          "cx_mm": -2.4,
+          "cy_mm": 23.7,
+          "radius_mm": 18.88707
+        },
+        "support_z_min_mm": -16.1,
+        "support_z_max_mm": 16.1,
+        "accepted_slice_count": 11
+      },
+      "errors_mm": {
+        "diameter_mm": -0.0259,
+        "centre_y_mm": 0,
+        "width_mm": 0
+      },
+      "accepted_slices": 11,
+      "rejected_slices": 0,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -13.416667,
+          "candidates": 249,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88324,
+            "inliers": 208,
+            "coverage_deg": 355.96,
+            "rms_mm": 0.01676
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.88324,
+              "inliers": 208,
+              "coverage_deg": 355.96,
+              "rms_mm": 0.01676
+            },
+            {
+              "cx_mm": -4.84604,
+              "cy_mm": 22.92833,
+              "radius_mm": 16.44183,
+              "inliers": 52,
+              "coverage_deg": 206.14,
+              "rms_mm": 0.11209
+            },
+            {
+              "cx_mm": -4.55643,
+              "cy_mm": 21.99685,
+              "radius_mm": 16.26915,
+              "inliers": 52,
+              "coverage_deg": 191.92,
+              "rms_mm": 0.11651
+            },
+            {
+              "cx_mm": -4.58471,
+              "cy_mm": 25.37331,
+              "radius_mm": 16.2651,
+              "inliers": 54,
+              "coverage_deg": 192.99,
+              "rms_mm": 0.12388
+            },
+            {
+              "cx_mm": -4.25111,
+              "cy_mm": 25.98507,
+              "radius_mm": 16.08662,
+              "inliers": 52,
+              "coverage_deg": 181.91,
+              "rms_mm": 0.12349
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 6,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88324,
+            "inliers": 208,
+            "coverage_deg": 355.96,
+            "rms_mm": 0.01676
+          }
+        },
+        {
+          "index": 2,
+          "z_mm": -10.733333,
+          "candidates": 289,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.89043,
+            "inliers": 208,
+            "coverage_deg": 354.23,
+            "rms_mm": 0.00957
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.89043,
+              "inliers": 208,
+              "coverage_deg": 354.23,
+              "rms_mm": 0.00957
+            },
+            {
+              "cx_mm": -4.91515,
+              "cy_mm": 23.3806,
+              "radius_mm": 16.49106,
+              "inliers": 54,
+              "coverage_deg": 214.19,
+              "rms_mm": 0.11786
+            },
+            {
+              "cx_mm": -4.86458,
+              "cy_mm": 23.07181,
+              "radius_mm": 16.4836,
+              "inliers": 52,
+              "coverage_deg": 208.39,
+              "rms_mm": 0.11127
+            },
+            {
+              "cx_mm": -4.79752,
+              "cy_mm": 22.68548,
+              "radius_mm": 16.41372,
+              "inliers": 52,
+              "coverage_deg": 204.59,
+              "rms_mm": 0.11503
+            },
+            {
+              "cx_mm": 5.6,
+              "cy_mm": 23.7,
+              "radius_mm": 6.08695,
+              "inliers": 128,
+              "coverage_deg": 352.49,
+              "rms_mm": 0.01305
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 5,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.89043,
+            "inliers": 208,
+            "coverage_deg": 354.23,
+            "rms_mm": 0.00957
+          }
+        },
+        {
+          "index": 3,
+          "z_mm": -8.05,
+          "candidates": 407,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88707,
+            "inliers": 208,
+            "coverage_deg": 354.81,
+            "rms_mm": 0.01293
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.88707,
+              "inliers": 208,
+              "coverage_deg": 354.81,
+              "rms_mm": 0.01293
+            },
+            {
+              "cx_mm": -4.92315,
+              "cy_mm": 23.51937,
+              "radius_mm": 16.47932,
+              "inliers": 64,
+              "coverage_deg": 215.24,
+              "rms_mm": 0.11777
+            },
+            {
+              "cx_mm": -4.91067,
+              "cy_mm": 24.07874,
+              "radius_mm": 16.47047,
+              "inliers": 64,
+              "coverage_deg": 212.63,
+              "rms_mm": 0.12044
+            },
+            {
+              "cx_mm": -4.82708,
+              "cy_mm": 22.97034,
+              "radius_mm": 16.46121,
+              "inliers": 56,
+              "coverage_deg": 203.2,
+              "rms_mm": 0.08947
+            },
+            {
+              "cx_mm": -4.81401,
+              "cy_mm": 24.49691,
+              "radius_mm": 16.45378,
+              "inliers": 56,
+              "coverage_deg": 201.69,
+              "rms_mm": 0.0891
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 15,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88707,
+            "inliers": 208,
+            "coverage_deg": 354.81,
+            "rms_mm": 0.01293
+          }
+        },
+        {
+          "index": 4,
+          "z_mm": -5.366667,
+          "candidates": 247,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88468,
+            "inliers": 208,
+            "coverage_deg": 355.38,
+            "rms_mm": 0.01532
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.88468,
+              "inliers": 208,
+              "coverage_deg": 355.38,
+              "rms_mm": 0.01532
+            },
+            {
+              "cx_mm": -4.82105,
+              "cy_mm": 24.55243,
+              "radius_mm": 16.4562,
+              "inliers": 52,
+              "coverage_deg": 204.69,
+              "rms_mm": 0.11376
+            },
+            {
+              "cx_mm": -4.77153,
+              "cy_mm": 24.79971,
+              "radius_mm": 16.39705,
+              "inliers": 52,
+              "coverage_deg": 201.26,
+              "rms_mm": 0.11418
+            },
+            {
+              "cx_mm": -4.57603,
+              "cy_mm": 22.03972,
+              "radius_mm": 16.28103,
+              "inliers": 52,
+              "coverage_deg": 193.57,
+              "rms_mm": 0.11659
+            },
+            {
+              "cx_mm": -4.40059,
+              "cy_mm": 25.72669,
+              "radius_mm": 16.17632,
+              "inliers": 52,
+              "coverage_deg": 185.81,
+              "rms_mm": 0.11965
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 6,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88468,
+            "inliers": 208,
+            "coverage_deg": 355.38,
+            "rms_mm": 0.01532
+          }
+        },
+        {
+          "index": 5,
+          "z_mm": -2.683333,
+          "candidates": 260,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.89474,
+            "inliers": 208,
+            "coverage_deg": 353.65,
+            "rms_mm": 0.00526
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.89474,
+              "inliers": 208,
+              "coverage_deg": 353.65,
+              "rms_mm": 0.00526
+            },
+            {
+              "cx_mm": -4.92972,
+              "cy_mm": 23.7081,
+              "radius_mm": 16.50059,
+              "inliers": 54,
+              "coverage_deg": 220,
+              "rms_mm": 0.11688
+            },
+            {
+              "cx_mm": -4.81852,
+              "cy_mm": 22.81112,
+              "radius_mm": 16.45643,
+              "inliers": 52,
+              "coverage_deg": 202.97,
+              "rms_mm": 0.11279
+            },
+            {
+              "cx_mm": 5.6,
+              "cy_mm": 23.7,
+              "radius_mm": 6.08695,
+              "inliers": 128,
+              "coverage_deg": 352.49,
+              "rms_mm": 0.01305
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 4,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.89474,
+            "inliers": 208,
+            "coverage_deg": 353.65,
+            "rms_mm": 0.00526
+          }
+        },
+        {
+          "index": 6,
+          "z_mm": 0,
+          "candidates": 440,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88276,
+            "inliers": 208,
+            "coverage_deg": 356.54,
+            "rms_mm": 0.01724
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.88276,
+              "inliers": 208,
+              "coverage_deg": 356.54,
+              "rms_mm": 0.01724
+            },
+            {
+              "cx_mm": -4.92219,
+              "cy_mm": 23.56042,
+              "radius_mm": 16.47788,
+              "inliers": 64,
+              "coverage_deg": 216.94,
+              "rms_mm": 0.11705
+            },
+            {
+              "cx_mm": -4.82523,
+              "cy_mm": 22.93839,
+              "radius_mm": 16.46309,
+              "inliers": 58,
+              "coverage_deg": 205.38,
+              "rms_mm": 0.09803
+            },
+            {
+              "cx_mm": -4.75931,
+              "cy_mm": 22.64887,
+              "radius_mm": 16.4243,
+              "inliers": 58,
+              "coverage_deg": 199.52,
+              "rms_mm": 0.09844
+            },
+            {
+              "cx_mm": -4.64496,
+              "cy_mm": 25.19674,
+              "radius_mm": 16.30306,
+              "inliers": 62,
+              "coverage_deg": 194.98,
+              "rms_mm": 0.12166
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 14,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88276,
+            "inliers": 208,
+            "coverage_deg": 356.54,
+            "rms_mm": 0.01724
+          }
+        },
+        {
+          "index": 7,
+          "z_mm": 2.683333,
+          "candidates": 283,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.89474,
+            "inliers": 208,
+            "coverage_deg": 353.65,
+            "rms_mm": 0.00526
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.89474,
+              "inliers": 208,
+              "coverage_deg": 353.65,
+              "rms_mm": 0.00526
+            },
+            {
+              "cx_mm": -4.92972,
+              "cy_mm": 23.6919,
+              "radius_mm": 16.50059,
+              "inliers": 54,
+              "coverage_deg": 220,
+              "rms_mm": 0.11688
+            },
+            {
+              "cx_mm": -4.87211,
+              "cy_mm": 24.293,
+              "radius_mm": 16.4889,
+              "inliers": 52,
+              "coverage_deg": 208.81,
+              "rms_mm": 0.11087
+            },
+            {
+              "cx_mm": -4.89951,
+              "cy_mm": 23.08921,
+              "radius_mm": 16.45974,
+              "inliers": 56,
+              "coverage_deg": 209.63,
+              "rms_mm": 0.12675
+            },
+            {
+              "cx_mm": 5.6,
+              "cy_mm": 23.7,
+              "radius_mm": 6.08695,
+              "inliers": 128,
+              "coverage_deg": 352.49,
+              "rms_mm": 0.01305
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 5,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.89474,
+            "inliers": 208,
+            "coverage_deg": 353.65,
+            "rms_mm": 0.00526
+          }
+        },
+        {
+          "index": 8,
+          "z_mm": 5.366667,
+          "candidates": 248,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88468,
+            "inliers": 208,
+            "coverage_deg": 355.38,
+            "rms_mm": 0.01532
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.88468,
+              "inliers": 208,
+              "coverage_deg": 355.38,
+              "rms_mm": 0.01532
+            },
+            {
+              "cx_mm": -4.77153,
+              "cy_mm": 22.60029,
+              "radius_mm": 16.39705,
+              "inliers": 52,
+              "coverage_deg": 201.26,
+              "rms_mm": 0.11418
+            },
+            {
+              "cx_mm": -4.70344,
+              "cy_mm": 22.34993,
+              "radius_mm": 16.33032,
+              "inliers": 52,
+              "coverage_deg": 196.54,
+              "rms_mm": 0.11614
+            },
+            {
+              "cx_mm": 5.6,
+              "cy_mm": 23.7,
+              "radius_mm": 6.08695,
+              "inliers": 128,
+              "coverage_deg": 352.49,
+              "rms_mm": 0.01305
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 4,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88468,
+            "inliers": 208,
+            "coverage_deg": 355.38,
+            "rms_mm": 0.01532
+          }
+        },
+        {
+          "index": 9,
+          "z_mm": 8.05,
+          "candidates": 423,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88707,
+            "inliers": 208,
+            "coverage_deg": 354.81,
+            "rms_mm": 0.01293
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.88707,
+              "inliers": 208,
+              "coverage_deg": 354.81,
+              "rms_mm": 0.01293
+            },
+            {
+              "cx_mm": -4.93338,
+              "cy_mm": 23.6663,
+              "radius_mm": 16.48942,
+              "inliers": 66,
+              "coverage_deg": 220.17,
+              "rms_mm": 0.12336
+            },
+            {
+              "cx_mm": -4.92315,
+              "cy_mm": 23.88063,
+              "radius_mm": 16.47932,
+              "inliers": 64,
+              "coverage_deg": 215.24,
+              "rms_mm": 0.11777
+            },
+            {
+              "cx_mm": -4.81401,
+              "cy_mm": 22.90309,
+              "radius_mm": 16.45378,
+              "inliers": 56,
+              "coverage_deg": 201.69,
+              "rms_mm": 0.0891
+            },
+            {
+              "cx_mm": -4.859,
+              "cy_mm": 24.83387,
+              "radius_mm": 16.31074,
+              "inliers": 58,
+              "coverage_deg": 202.16,
+              "rms_mm": 0.13238
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 19,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88707,
+            "inliers": 208,
+            "coverage_deg": 354.81,
+            "rms_mm": 0.01293
+          }
+        },
+        {
+          "index": 10,
+          "z_mm": 10.733333,
+          "candidates": 296,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.89043,
+            "inliers": 208,
+            "coverage_deg": 354.23,
+            "rms_mm": 0.00957
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.89043,
+              "inliers": 208,
+              "coverage_deg": 354.23,
+              "rms_mm": 0.00957
+            },
+            {
+              "cx_mm": -4.56482,
+              "cy_mm": 25.41085,
+              "radius_mm": 16.25019,
+              "inliers": 52,
+              "coverage_deg": 188.65,
+              "rms_mm": 0.11537
+            },
+            {
+              "cx_mm": -4.25706,
+              "cy_mm": 21.40263,
+              "radius_mm": 16.06515,
+              "inliers": 52,
+              "coverage_deg": 180.01,
+              "rms_mm": 0.12005
+            },
+            {
+              "cx_mm": -3.428,
+              "cy_mm": 27.02267,
+              "radius_mm": 15.5685,
+              "inliers": 52,
+              "coverage_deg": 166.53,
+              "rms_mm": 0.13442
+            },
+            {
+              "cx_mm": 5.6,
+              "cy_mm": 23.7,
+              "radius_mm": 6.08695,
+              "inliers": 128,
+              "coverage_deg": 352.49,
+              "rms_mm": 0.01305
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 5,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.89043,
+            "inliers": 208,
+            "coverage_deg": 354.23,
+            "rms_mm": 0.00957
+          }
+        },
+        {
+          "index": 11,
+          "z_mm": 13.416667,
+          "candidates": 215,
+          "best": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88324,
+            "inliers": 208,
+            "coverage_deg": 355.96,
+            "rms_mm": 0.01676
+          },
+          "strong": [
+            {
+              "cx_mm": -2.4,
+              "cy_mm": 23.7,
+              "radius_mm": 18.88324,
+              "inliers": 208,
+              "coverage_deg": 355.96,
+              "rms_mm": 0.01676
+            },
+            {
+              "cx_mm": -4.92346,
+              "cy_mm": 23.63913,
+              "radius_mm": 16.49502,
+              "inliers": 54,
+              "coverage_deg": 220.33,
+              "rms_mm": 0.11852
+            },
+            {
+              "cx_mm": -4.93094,
+              "cy_mm": 23.94992,
+              "radius_mm": 16.4771,
+              "inliers": 56,
+              "coverage_deg": 218.34,
+              "rms_mm": 0.1267
+            },
+            {
+              "cx_mm": -4.84604,
+              "cy_mm": 24.47167,
+              "radius_mm": 16.44183,
+              "inliers": 52,
+              "coverage_deg": 206.14,
+              "rms_mm": 0.11209
+            },
+            {
+              "cx_mm": -4.69358,
+              "cy_mm": 22.34871,
+              "radius_mm": 16.34995,
+              "inliers": 52,
+              "coverage_deg": 197.15,
+              "rms_mm": 0.11531
+            }
+          ],
+          "selection": {
+            "max_inliers": 208,
+            "dominance_fraction": 0.25,
+            "strong_candidate_count": 7,
+            "rule": "strong inlier support (count >= dominance*max), then largest radius"
+          },
+          "chosen": {
+            "cx_mm": -2.4,
+            "cy_mm": 23.7,
+            "radius_mm": 18.88324,
+            "inliers": 208,
+            "coverage_deg": 355.96,
+            "rms_mm": 0.01676
+          }
+        }
+      ],
+      "reasons": [],
+      "status": "PASS"
+    },
+    {
+      "id": "S10.invalid_degenerate_faces",
+      "description": "all faces degenerate or non-finite; must return explicit failure",
+      "truth": null,
+      "expected_status": "NOT_TESTED",
+      "actual_status": "NOT_TESTED",
+      "measurements": null,
+      "errors_mm": null,
+      "accepted_slices": 0,
+      "rejected_slices": 11,
+      "candidate_summary_by_slice": [
+        {
+          "index": 1,
+          "z_mm": -4.166667,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 2,
+          "z_mm": -3.333333,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 3,
+          "z_mm": -2.5,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 4,
+          "z_mm": -1.666667,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 5,
+          "z_mm": -0.833333,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 6,
+          "z_mm": 0,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 7,
+          "z_mm": 0.833333,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 8,
+          "z_mm": 1.666667,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 9,
+          "z_mm": 2.5,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 10,
+          "z_mm": 3.333333,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        },
+        {
+          "index": 11,
+          "z_mm": 4.166667,
+          "candidates": 0,
+          "best": null,
+          "strong": null,
+          "selection": null,
+          "chosen": null
+        }
+      ],
+      "reasons": [
+        "insufficient_accepted_slices"
+      ],
+      "status": "PASS"
+    }
+  ]
+}

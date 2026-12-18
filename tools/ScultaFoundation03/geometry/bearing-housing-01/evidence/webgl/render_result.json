@@ -1,0 +1,288 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-06",
+  "tool": "render_webgl_validation.mjs",
+  "status": "PASS",
+  "source_glb": "evidence/raw/sculta/bearing_housing.glb",
+  "renderer_source": "Three.js WebGLRenderer in real Chrome WebGL context; canvas.toDataURL screenshots only",
+  "stages": {
+    "gltf_loader": {
+      "status": "PASS",
+      "detail": "formal GLB loaded by GLTFLoader.loadAsync; housing mesh found"
+    },
+    "webgl_context": {
+      "status": "PASS",
+      "detail": {
+        "context_created": true,
+        "is_webgl2": true,
+        "three_revision": "160",
+        "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+        "shading_language_version": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+        "vendor": "WebKit",
+        "renderer": "WebKit WebGL",
+        "unmasked_vendor": "Google Inc. (Google)",
+        "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+      }
+    },
+    "scene_object": {
+      "status": "PASS",
+      "detail": {
+        "scene_object_created": true,
+        "mesh_count": 1,
+        "housing_mesh_name": "housing",
+        "vertices": 1667,
+        "triangles": 1720,
+        "bbox_min": [
+          -0.06,
+          0,
+          -0.025
+        ],
+        "bbox_max": [
+          0.06,
+          0.083,
+          0.025
+        ]
+      }
+    },
+    "render_call": {
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "front",
+          "calls": 1,
+          "triangles": 1720,
+          "gl_error": 0
+        },
+        {
+          "name": "side",
+          "calls": 1,
+          "triangles": 1720,
+          "gl_error": 0
+        },
+        {
+          "name": "three_quarter",
+          "calls": 1,
+          "triangles": 1720,
+          "gl_error": 0
+        }
+      ]
+    },
+    "canvas_content": {
+      "status": "PASS",
+      "detail": [
+        {
+          "name": "front",
+          "non_background_pixels": 94046,
+          "distinct_sampled_colours": 407,
+          "bytes": 40342
+        },
+        {
+          "name": "side",
+          "non_background_pixels": 68051,
+          "distinct_sampled_colours": 374,
+          "bytes": 46904
+        },
+        {
+          "name": "three_quarter",
+          "non_background_pixels": 59482,
+          "distinct_sampled_colours": 955,
+          "bytes": 53406
+        }
+      ]
+    },
+    "webgl_errors": {
+      "status": "PASS",
+      "gl_errors": [
+        0,
+        0,
+        0
+      ],
+      "page_errors": []
+    },
+    "canvas_screenshots": {
+      "status": "PASS",
+      "views": [
+        {
+          "name": "front",
+          "camera_position": [
+            0,
+            0.0415,
+            0.252
+          ],
+          "render_calls": 1,
+          "rendered_triangles": 1720,
+          "gl_error": 0,
+          "width": 1280,
+          "height": 720,
+          "non_background_pixels": 94046,
+          "distinct_sampled_colours": 407,
+          "screenshot": "evidence/webgl/screenshots/front.png",
+          "bytes": 40342,
+          "sha256": "9a5acba9f25c7c4eab95d61e69f594dff6dc246b731d7abb54e1aa6503724c35"
+        },
+        {
+          "name": "side",
+          "camera_position": [
+            0.252,
+            0.0415,
+            0
+          ],
+          "render_calls": 1,
+          "rendered_triangles": 1720,
+          "gl_error": 0,
+          "width": 1280,
+          "height": 720,
+          "non_background_pixels": 68051,
+          "distinct_sampled_colours": 374,
+          "screenshot": "evidence/webgl/screenshots/side.png",
+          "bytes": 46904,
+          "sha256": "c98a9cc0e54cbdf3eddf2340da23e86940fa87d1373128c9936c34d1806131d8"
+        },
+        {
+          "name": "three_quarter",
+          "camera_position": [
+            0.2268,
+            0.1549,
+            0.2268
+          ],
+          "render_calls": 1,
+          "rendered_triangles": 1720,
+          "gl_error": 0,
+          "width": 1280,
+          "height": 720,
+          "non_background_pixels": 59482,
+          "distinct_sampled_colours": 955,
+          "screenshot": "evidence/webgl/screenshots/three_quarter.png",
+          "bytes": 53406,
+          "sha256": "86aeb0031606074731b34e48317f817c87097a07fe675e1173aed524dec36f05"
+        }
+      ]
+    }
+  },
+  "browser_console": [
+    {
+      "type": "warn",
+      "text": "[.WebGL-0x7be400645400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "error",
+      "text": "Failed to load resource: the server responded with a status of 404 (Not Found)"
+    },
+    {
+      "type": "warn",
+      "text": "[.WebGL-0x7be400645400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warn",
+      "text": "[.WebGL-0x7be400645400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels"
+    },
+    {
+      "type": "warn",
+      "text": "[.WebGL-0x7be400645400]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)"
+    }
+  ],
+  "page_errors": [],
+  "environment": {
+    "node": "v22.23.4",
+    "chrome_executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "chrome_version": "Chrome/159.0.8154.107",
+    "three_version": "0.160.0",
+    "three_source": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation01\\.sculta-env\\node_modules\\three",
+    "puppeteer_core_version": "23.10.4",
+    "headless": "new",
+    "launch_flags": [
+      "--use-gl=angle",
+      "--use-angle=swiftshader",
+      "--enable-unsafe-swiftshader"
+    ],
+    "webgl": {
+      "context_created": true,
+      "is_webgl2": true,
+      "three_revision": "160",
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shading_language_version": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "unmasked_vendor": "Google Inc. (Google)",
+      "unmasked_renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)"
+    },
+    "software_rendering": true,
+    "gpu_hardware_accelerated": false,
+    "classification": "software WebGL backend (SwiftShader/ANGLE)"
+  },
+  "views": [
+    {
+      "name": "front",
+      "camera_position": [
+        0,
+        0.0415,
+        0.252
+      ],
+      "render_calls": 1,
+      "rendered_triangles": 1720,
+      "gl_error": 0,
+      "width": 1280,
+      "height": 720,
+      "non_background_pixels": 94046,
+      "distinct_sampled_colours": 407,
+      "screenshot": "evidence/webgl/screenshots/front.png",
+      "bytes": 40342,
+      "sha256": "9a5acba9f25c7c4eab95d61e69f594dff6dc246b731d7abb54e1aa6503724c35"
+    },
+    {
+      "name": "side",
+      "camera_position": [
+        0.252,
+        0.0415,
+        0
+      ],
+      "render_calls": 1,
+      "rendered_triangles": 1720,
+      "gl_error": 0,
+      "width": 1280,
+      "height": 720,
+      "non_background_pixels": 68051,
+      "distinct_sampled_colours": 374,
+      "screenshot": "evidence/webgl/screenshots/side.png",
+      "bytes": 46904,
+      "sha256": "c98a9cc0e54cbdf3eddf2340da23e86940fa87d1373128c9936c34d1806131d8"
+    },
+    {
+      "name": "three_quarter",
+      "camera_position": [
+        0.2268,
+        0.1549,
+        0.2268
+      ],
+      "render_calls": 1,
+      "rendered_triangles": 1720,
+      "gl_error": 0,
+      "width": 1280,
+      "height": 720,
+      "non_background_pixels": 59482,
+      "distinct_sampled_colours": 955,
+      "screenshot": "evidence/webgl/screenshots/three_quarter.png",
+      "bytes": 53406,
+      "sha256": "86aeb0031606074731b34e48317f817c87097a07fe675e1173aed524dec36f05"
+    }
+  ],
+  "summary": {
+    "webgl_context": "PASS",
+    "gltf_parse": "PASS",
+    "scene_object": "PASS",
+    "render_call": "PASS",
+    "canvas_content": "PASS",
+    "webgl_errors": "PASS",
+    "screenshots": "PASS",
+    "software_rendering": true,
+    "view_count": 3
+  },
+  "visual_inspection": {
+    "status": "PASS",
+    "method": "agent viewed the three saved WebGL canvas PNG files",
+    "front": "bearing bore, circular body and base relationship are clearly identifiable",
+    "side": "axial body width, support rib and base holes are clearly identifiable",
+    "three_quarter": "single fused bearing-housing body with rib and four-hole base is clearly identifiable",
+    "note": "Visual review confirms recognizable model content; it does not upgrade frozen geometry validation."
+  },
+  "note": "PASS means a real WebGL context executed renderer.render() three times and the canvas contained non-background pixels. It does NOT mean geometry is fully accepted."
+}

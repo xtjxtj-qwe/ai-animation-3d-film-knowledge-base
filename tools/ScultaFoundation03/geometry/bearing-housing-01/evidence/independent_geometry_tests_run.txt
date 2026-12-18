@@ -1,0 +1,12 @@
+FIX-06 INDEPENDENT SECTION SYNTHETIC TESTS
+S01.standard_cylinder | result=PASS | expected=PASS actual=PASS | G5/G6/G8=34.54666/21.6/31.4 | err={"diameter_mm":-0.0533,"centre_y_mm":0,"width_mm":0} | standard polygonal cylinder with known truth
+S02.non_integer_centre | result=PASS | expected=PASS actual=PASS | G5/G6/G8=27.77344/22.73/22.6 | err={"diameter_mm":-0.0266,"centre_y_mm":0,"width_mm":0} | non-integer centre and radius
+S03.axial_subdivision | result=PASS | expected=PASS actual=PASS | G5/G6/G8=25.17602/19.4/18.2 | err={"diameter_mm":-0.024,"centre_y_mm":0,"width_mm":0} | sparse axial subdivision (3 rings)
+S04.rotation_phase | result=PASS | expected=PASS actual=PASS | G5/G6/G8=30.77894/26.2/26.4 | err={"diameter_mm":-0.0211,"centre_y_mm":0,"width_mm":0} | rotated angular phase
+S05.nonuniform_sampling | result=PASS | expected=PASS actual=PASS | G5/G6/G8=39.37312/18.8484/34.8 | err={"diameter_mm":-0.0269,"centre_y_mm":-0.0016,"width_mm":0} | non-uniform angular and axial sampling
+S06.position_jitter | result=PASS | expected=PASS actual=PASS | G5/G6/G8=33.58108/24.14808/25.43401 | err={"diameter_mm":-0.0189,"centre_y_mm":-0.0019,"width_mm":0.234} | position perturbation on every vertex
+S07.incomplete_section | result=PASS | expected=NOT_TESTED actual=NOT_TESTED | G5/G6/G8=- | err=- | only a short arc is present; coverage gate must reject
+S08.extra_connection_geometry | result=PASS | expected=PASS actual=PASS | G5/G6/G8=34.6/21.6/29.6 | err={"diameter_mm":0,"centre_y_mm":0,"width_mm":0} | extra rectangular connection geometry intersects slices
+S09.noncircular_interference | result=PASS | expected=PASS actual=PASS | G5/G6/G8=37.77414/23.7/32.2 | err={"diameter_mm":-0.0259,"centre_y_mm":0,"width_mm":0} | additional smaller circular contour must not replace the outer circle
+S10.invalid_degenerate_faces | result=PASS | expected=NOT_TESTED actual=NOT_TESTED | G5/G6/G8=- | err=- | all faces degenerate or non-finite; must return explicit failure
+RESULT pass=10 fail=0 total=10

@@ -34,6 +34,11 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | `evidence/aux_fit_gate_tests_run.txt` | FIX-04 门禁测试原始日志（raw_machine）| 2893 | `9fca8083715da5b3a5b7941f2521344a144aa861966f6bb7052455ba762c2b54` | 15/15 PASS；覆盖 null/NaN/Infinity 误差、单项 FAIL、fail_count、缺失用例/中心、pass 矛盾、超差、几何来源、量化重复、最大值/limit 不一致 |
 | `evidence/aux_production_gate_tests.json` | FIX-05 生产失败路径测试结构化结果 | 3911 | `f5949c80a8125f06bf303daae9b2db81e7ce602c3398565fc709d548adefe466` | 13/13 PASS；纯内存模拟，不读/改正式 GLB 或基准 JSON |
 | `evidence/aux_production_gate_tests_run.txt` | FIX-05 生产失败路径测试原始日志（raw_machine）| 2019 | `e94be557fe1ff4a3817e93142a0e32a5aad7a652f79c4fe045b6976397dbcda0` | 13/13 PASS；覆盖基准缺失/不可解析、门禁失败、overall FAIL/NOT_TESTED、G6 同步、G5/G8 保持、G8 缺失 |
+| `evidence/independent_geometry_measure.json` | `scripts/independent_section_measure.mjs`（FIX-06 独立截面）| 255815 | `f01d819f48761d606b4ac0ad0f22fd7ebda3c087946782335e7b79ac12447f97` | status=PASS；G5=69.98518/G6=48.00083/G8=50；49/49 截面接受；与 FIX-05 Δ=−0.0318/+0.0388/0 |
+| `evidence/independent_geometry_measure_run.txt` | FIX-06 独立截面测量控制台输出（raw_machine）| 1330 | `c6d846cf8dbc3e0b6b0bf8cadac47f64320077f21a37bd4d04bb1f6bf6651816` | status=PASS，3/3 OBSERVED；accepted=49 rejected=0 |
+| `evidence/independent_geometry_tests.json` | FIX-06 独立截面合成测试结果 | 120061 | `dcd9c54b27601cb72084b0bae94b57c894f2d54c52901ec3c4e8613f178f750a` | 10/10 PASS；真值避开 70/48/50；含逐项错误与候选圆摘要 |
+| `evidence/independent_geometry_tests_run.txt` | FIX-06 独立截面合成测试日志（raw_machine）| 2005 | `3bcc7077ad2f6ef2945348b75319bb259d7de26d04bf27e556371e6c2c703ad8` | 10/10 PASS；覆盖短弧 NOT_TESTED 与退化面 NOT_TESTED |
+| `evidence/frozen_validator_fix06_run.txt` | FIX-06 冻结证据校验器复跑（raw_machine）| 795 | `1cc1fc8ca49a31a1dfa9fd5a01c925c0be70cbf81bf6e69230c092683fa78a85` | overall=FAIL，problems=1（geometry!=PASS）；manifest 复跑前后 SHA 不变 |
 | `evidence/blender_import.json` | `scripts/import_blender.py`（冻结）| 915 | `c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd` | status=PASS，4.5.10 LTS，1 mesh |
 | `evidence/threejs_parse.json` | `scripts/parse_threejs.mjs`（冻结）| 736 | `84fb21f451b69930cb4b86ffd2e230f87b09f8fcf890acf806182abbbfc547b4` | status=PASS，0.160.0，webgl=NOT_TESTED |
 | `evidence/evidence_manifest.json` | `scripts/validate_evidence.mjs`（冻结）| 4298 | `72661e39fdbff599fb4b8c7603857e39d57f265e7bfaeb224f7156a8b78c5c83` | overall=FAIL（唯一原因：geometry!=PASS）|
@@ -46,6 +51,12 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 |---|---|---:|---|---|
 | `evidence/blender/run.log` | raw_machine | 256 | `fdc956549c5aaf44cf37b20591b82db0c721507faa1bd1f01042f302b6438027` | Blender 4.5.10 LTS，BLENDER_IMPORT_STATUS=PASS |
 | `evidence/threejs/run.log` | raw_machine | 68 | `ccbe87f1bbc8fe93b1af039e44fd5969ffcd621cd2c6bcff79218898432725d1` | `{"status":"PASS","three":"0.160.0","meshes":1,"webgl":"NOT_TESTED"}` |
+| `evidence/webgl/environment.json` | FIX-06 WebGL 环境（structured）| 1094 | `31539a0788be78fa874b5fdfec826be990836febf999496fe05976e5f715cb8c` | Chrome 159.0.8154.107 / Three 0.160.0 / WebGL 2.0；SwiftShader，`software_rendering=true` |
+| `evidence/webgl/render_result.json` | FIX-06 WebGL 渲染结果（structured）| 8783 | `0575ccfb02a6af6429fa9722c963a59bf496e72a4929098d08939346a03f283b` | status=PASS；5 阶段全 PASS；三视角 render.calls=1、gl_error=0；人工目视 PASS |
+| `evidence/webgl/run.log` | FIX-06 WebGL 运行日志（raw_machine）| 1168 | `16b864b0a187e7ea1c62999aca57fbd3c152f140c58d5b722db6d0749ce99722` | status=PASS；software_rendering=true；view_count=3 |
+| `evidence/webgl/screenshots/front.png` | WebGL Canvas 截图 | 40342 | `9a5acba9f25c7c4eab95d61e69f594dff6dc246b731d7abb54e1aa6503724c35` | 正面轴承孔/主体/底座关系可辨 |
+| `evidence/webgl/screenshots/side.png` | WebGL Canvas 截图 | 46904 | `c98a9cc0e54cbdf3eddf2340da23e86940fa87d1373128c9936c34d1806131d8` | 侧面轴向宽度、支撑筋、底座孔可辨 |
+| `evidence/webgl/screenshots/three_quarter.png` | WebGL Canvas 截图 | 53406 | `86aeb0031606074731b34e48317f817c87097a07fe675e1173aed524dec36f05` | 斜视整体融合实体可辨 |
 
 ## E. `--scene` 导出变体（保留原始，非正式交付）
 
@@ -74,10 +85,13 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | `scripts/test_aux_fit_gate.mjs` | 4474 | `b27f32d90cc02613d80c4a0b71a17df81d73510f56ac8d5330cc900f52f6f55b` | FIX-04 新增：15 项门禁正负向测试，正式证据只读；FIX-05 未改 |
 | `scripts/aux_production_gate.mjs` | 4287 | `cae918916d9f2c2061d178227c765d4da248409a917c26c78e2920b668774cc5` | FIX-05 新增：生产失败关闭纯函数；G6 与几何偏差状态同源同步 |
 | `scripts/test_aux_production_gate.mjs` | 8841 | `6c777d931ec7d68ae3f05ad2cac6dde4b2850e3e6ab0a5f626e8ce4a19bae8fb` | FIX-05 新增：13 项失败路径测试，纯内存模拟 |
+| `scripts/independent_section_measure.mjs` | 21834 | `1f538d5cf4803bec65080095d228e12f6cdf79577584e0b366d0e8ba1b79d56e` | FIX-06 新增：三角面-截平面相交 + RANSAC 圆拟合；不读 NORMAL/Kàsa/LS 结果 |
+| `scripts/test_independent_section_measure.mjs` | 8983 | `22e0cfe1b73f0a6d20509cdf2b966d8fa5fc71207d8f01fa514b0f0498fbc55c` | FIX-06 新增：10 项已知真值合成测试，纯内存 |
+| `scripts/render_webgl_validation.mjs` | 14632 | `dcd3bff2d5cd23af3b4b80413f8e74e84906987f7a4f53eab21777fd2d5bce87` | FIX-06 新增：真实 Chrome WebGL 渲染与 Canvas 截图证据 |
 
 ## G. 状态边界
 
-- 最终结论：`PARTIAL`（模型真实生成；冻结 validate_evidence=FAIL；WebGL NOT_TESTED）。
+- 最终结论：`PARTIAL`（模型真实生成；冻结 validate_evidence=FAIL；FIX-06 WebGL 软件渲染 PASS，但冻结几何检查仍 NOT_TESTED）。
 - 未修改 Stage A 任何冻结脚本、模型规格、阈值或归档文档。
 - 未启动 Stage C、未归档、未修改 main、未做管道弯头/机械壳体。
 
@@ -160,3 +174,31 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | 正常运行 | `node scripts/aux_body_measure.mjs` exit 0；overall=OBSERVED；G5=70.017 / G6=47.962 / G8=50.000；max error=0.0323；cross Δ=0.0377；gate reasons=[] |
 | 冻结证明 | GLB SHA 仍 `e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89`；`.sculta`、`evidence/aux_fit_tests.json`、`aux_cylinder_fit.mjs`、`mesh_cylinder_bench.mjs`、`test_aux_cylinder_fit.mjs`、冻结检查器与检查结果均未改 |
 | 未执行 | 未重新建模/导出 GLB；未跑 Sculta/Blender/Three.js/WebGL；未改 Stage A 规格/容差；未改 FIX-01~04 分支；未启动 Stage C；未归档 Stage B；未改 main |
+
+## M. FIX-06 独立几何验证说明（不同算法交叉验证）
+
+| 项 | 值 |
+|---|---|
+| 分支 / 基线 | `tools/sculta-foundation-03-bearing-housing-01-stage-b-01-fix-06` / `e5849837d25a7b225cc7ba07b5e9058515af739c`（FIX-05 HEAD）|
+| 新算法 | `scripts/independent_section_measure.mjs`：三角面与固定 Z 截平面相交 → 端点 RANSAC 圆拟合 → 几何精化 → 强候选中取较大半径 → 49 截面 median |
+| 与 FIX-05 差异 | 不读 `NORMAL`；不导入 `aux_cylinder_fit.mjs`；不用径向法线投票/LS、不用 Kàsa 结果、不用 70/48/50 作筛选或初值；G8 由聚合圆上的三角面 Z 跨度给出 |
+| 共同来源限制 | 两种算法都读同一正式 GLB；属于算法间交叉验证，不是独立模型或仪器验证 |
+| 固定规则 | 49 个等距内部截面；RANSAC 4000 次/seed 20261218；inlier 0.25 mm；≥14 inliers；角覆盖≥150°；dominance=0.25；≥5 接受截面 |
+| 正式结果 | status=PASS；G5=69.98518、G6=48.00083、G8=50.00000；49/49 截面接受；半径 std=0.00213 mm；中心 Y std=0.00133 mm；RMS median=0.00736 mm |
+| 与 FIX-05 差值 | G5 −0.0318 mm、G6 +0.0388 mm、G8 0 mm；G6 由新方法自身截面圆中心导出，未复制 47.962 |
+| 合成测试 | 10/10 PASS；覆盖标准圆柱、非整数中心、轴向细分、旋转相位、非均匀采样、位置扰动、不完整截面、连接几何、小圆干扰、退化/无效面；失败用例明确 NOT_TESTED |
+| 冻结边界 | `geometry_check.json`、`evidence_manifest.json`、冻结脚本、FIX-05 辅助测量与 Stage A 规格均未改；未注入冻结 manifest，未改 ±0.5 mm 容差 |
+
+## N. FIX-06 WebGL 实际渲染说明
+
+| 项 | 值 |
+|---|---|
+| 真实上下文 | Chrome 159.0.8154.107 headless=new；WebGL 2.0；Three.js 0.160.0 WebGLRenderer |
+| 阶段分离 | GLTFLoader 加载、场景对象、WebGL 上下文、render() 调用、画布内容、WebGL 错误分别记录 |
+| 场景 | 1 mesh `housing`，1667 vertices / 1720 triangles，加入实际 `THREE.Scene` |
+| 渲染 | front / side / three_quarter 各 `render.calls=1`、`rendered_triangles=1720`、`gl.getError()=0` |
+| 画布内容 | 非背景像素 94046 / 68051 / 59482；截图来自 `canvas.toDataURL('image/png')` |
+| 软件渲染 | `software_rendering=true`（ANGLE / Vulkan 1.3.0 / SwiftShader Device），明确不是 GPU 硬件加速 PASS |
+| 目视 | 三张截图均可打开并能辨认轴承孔、主体、支撑筋和底座孔 |
+| 冻结校验器复跑 | `evidence/frozen_validator_fix06_run.txt`：overall=FAIL、exit 1、problems=1；manifest SHA 未变 |
+| 边界 | 未用 Blender/SVG/CSS 替代；未改模型/GLB/冻结脚本；WebGL PASS 不代表几何全部合格 |
