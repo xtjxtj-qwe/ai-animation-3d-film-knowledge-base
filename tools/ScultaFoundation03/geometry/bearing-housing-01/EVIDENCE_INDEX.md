@@ -47,6 +47,13 @@
 - GLB 必须进入 Git 证据目录；根 `.gitignore` 的 `*.log` 规则由本目录 `.gitignore` 白名单覆盖。
 - 任何缺失项保持 `NOT_TESTED` / `FAIL`，不写入虚构值。
 
-## E. FIX-01 合成测试产物（不入库）
+## E. 测试产物与工具文件（不混入阶段 B 证据）
 
-`scripts/synthetic_test.mjs` 输出 `.synthetic_test_output.json`（gitignored），临时目录 `.synthetic-test/` 测试后清理。10 场景纯合成测试 10/10 PASS，不混入本表任何阶段 B 正式证据。
+| 文件 | 类型 | 状态 |
+|---|---|---|
+| `scripts/version_policy.py` / `.mjs` | 生产版本策略模块（纯函数）| 版本门禁唯一实现，生产脚本与单测共同导入 |
+| `scripts/test_version_policy.py` / `.mjs` | 版本策略单元测试 | 直接导入生产模块，各 16/16 PASS |
+| `scripts/synthetic_test.mjs` | FIX-01 十场景合成测试 | 10/10 PASS；输出 `.synthetic_test_output.json`（gitignored）|
+| `.synthetic-test/` | 合成临时目录 | 测试后清理，gitignored |
+
+以上均为验证工具与测试结果，不是阶段 B 原始证据，不登记 A/B 类证据表。阶段 B 正式证据仍为 `NOT_TESTED`。

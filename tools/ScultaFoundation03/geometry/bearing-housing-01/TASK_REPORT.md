@@ -1,6 +1,6 @@
-# TASK_REPORT — TASK-SCULTA-03-GEOMETRY-02-FIX-01（阶段 A 验证工具修正）
+# TASK_REPORT — TASK-SCULTA-03-GEOMETRY-02-FIX-02（版本门禁可执行单元测试）
 
-> 本文件在原阶段 A 报告基础上同步 FIX-01 修正。修正仅涉及验证工具、静态检查与文档；模型几何设计、正式 GLB 与真实建模状态均未改变。
+> 本文件在原阶段 A 报告基础上同步 FIX-01、FIX-02 修正。修正仅涉及验证工具、静态检查与文档；模型几何设计、正式 GLB 与真实建模状态均未改变。
 
 ## 结论
 
@@ -12,9 +12,9 @@
 
 | 项 | 值 |
 |---|---|
-| 原任务最终 HEAD / FIX 创建基线 | `360abf86214e300e8bd144c4d18044ca48b44354`（远程 HEAD 已核对一致）|
-| 原任务分支（未改动）| `tools/sculta-foundation-03-bearing-housing-01` |
-| FIX 分支 | `tools/sculta-foundation-03-bearing-housing-01-fix-01` |
+| FIX-01 最终 HEAD / FIX-02 创建基线 | `1131043a11913a80599745b444b8028c62ecb421`（远程 HEAD 已核对一致）|
+| FIX-01 分支（未改动）| `tools/sculta-foundation-03-bearing-housing-01-fix-01` |
+| FIX-02 分支 | `tools/sculta-foundation-03-bearing-housing-01-fix-02` |
 | 任务目录 | `tools/ScultaFoundation03/geometry/bearing-housing-01/` |
 | main | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（未改动）|
 | 工作区 | 创建分支前 tracked 干净；历史未跟踪文件未触碰 |
@@ -44,13 +44,15 @@
 | `scripts/validate_evidence.mjs` | 11 项证据存在/字节/SHA256/GLB 头/输入哈希/下游状态 |
 | `scripts/static_check.mjs` | 阶段 A 只读静态检查，不执行建模（FIX-01 扩至 20 项）|
 | `scripts/synthetic_test.mjs` | FIX-01 纯合成边界测试，只驱动 `validate_evidence.mjs`，不跑建模 |
+| `scripts/version_policy.py` / `.mjs` | FIX-02 版本策略纯函数模块（生产与单测共同导入）|
+| `scripts/test_version_policy.py` / `.mjs` | FIX-02 版本策略单元测试，直接导入生产模块 |
 | `run_local.ps1` | 纯 ASCII 本机执行入口，逐步严格传播退出码 |
 | `EVIDENCE_INDEX.md` | 阶段 B 证据登记表（状态均为待生成）|
 | `.gitignore` | 仅排除临时重定向与 Python 缓存，确保 GLB 入库 |
 
 ## 静态检查结果
 
-`node scripts/static_check.mjs`：exit 0，`overall=PASS`，`PASS=20 / FAIL=0`（FIX-01 由 14 项扩至 20 项）。脚本只做文本与语法检查，不执行 Sculta/Blender/Three.js，不生成 GLB，不消耗 Token。
+`node scripts/static_check.mjs`：exit 0，`overall=PASS`，`PASS=22 / FAIL=0`（FIX-01 由 14→20，FIX-02 加 A21/A22 至 22）。脚本只做文本与语法检查，不执行 Sculta/Blender/Three.js，不生成 GLB，不消耗 Token。
 
 | ID | 检查 | 结果 |
 |---|---|---|
@@ -74,6 +76,8 @@
 | A18 | Three.js 0.160.0 门禁 FAIL+非零退出 | PASS（FIX-01-B）|
 | A19 | 校验器复核下游实际版本 | PASS（FIX-01-B）|
 | A20 | 原有 SHA/GLB/输入/下游校验未削弱 | PASS（FIX-01-C）|
+| A21 | 两个单测直接导入生产版本策略模块 | PASS（FIX-02-C）|
+| A22 | 策略模块强制严格 triplet + LTS 标签边界 | PASS（FIX-02-C）|
 
 > 静态 PASS 仅说明准备包结构与语法自洽；建模、几何观测、Blender/Three.js 全部仍为 NOT_TESTED。
 
@@ -126,7 +130,24 @@
 |---|---|
 | FIX-01-A | `validate_evidence.mjs` 对 11 项必需文件做非空检查；stderr 为唯一允许空文件并登记 `bytes=0`；空/缺失/错误头/SHA 不匹配/退出码非 0/下游状态不符均 FAIL |
 | FIX-01-B | `import_blender.py` 门禁 4.5.10（exit 4）、`parse_threejs.mjs` 门禁 0.160.0（exit 2）；`validate_evidence.mjs` 复核下游实际版本；版本判定基于实际值非静态注释 |
-| FIX-01-C | `static_check.mjs` 增 A15-A20（20/20 PASS）；`synthetic_test.mjs` 10 场景纯合成测试 10/10 PASS |
+| FIX-01-C | `static_check.mjs` 增 A15-A20；`synthetic_test.mjs` 10 场景纯合成测试 10/10 PASS |
+
+## FIX-02 修正摘要
+
+直接测试生产脚本使用的版本判断函数，而非仅查源码结构或下游校验器。
+
+**版本策略模块（生产与单测共同导入，无内联副本）**
+
+| 模块 | 函数 | 生产调用方 | 单测 |
+|---|---|---|---|
+| `scripts/version_policy.py` | `blender_version_matches()` / `three_version_matches()` | `import_blender.py` | `test_version_policy.py` |
+| `scripts/version_policy.mjs` | `blenderVersionMatches()` / `threeVersionMatches()` | `parse_threejs.mjs`、`validate_evidence.mjs` | `test_version_policy.mjs` |
+
+**Python 单元测试**（`python scripts/test_version_policy.py`，exit 0）：16/16 PASS。逐项：P1 `4.5.10` PASS、P2 `4.5.10 LTS` PASS、P3 `4.5.11` FAIL、P4 `4.6.0` FAIL、P5 `4.5.10.1` FAIL、P6 `4.5.10unexpected` FAIL、P7 空串 FAIL、P8 null FAIL、P9 数字 FAIL；P10 `0.160.0` PASS、P11 `0.161.0` FAIL、P12 `0.160.0.1` FAIL、P13 `0.160.0unexpected` FAIL、P14 空串 FAIL、P15 null FAIL、P16 数字 FAIL（expected 与 actual 全一致）。
+
+**JS 单元测试**（`node scripts/test_version_policy.mjs`，exit 0）：16/16 PASS，J1-J16 与 P1-P16 同构、同一口径。
+
+**FIX-02-D 回归**（全部真实退出码）：FIX-01 十场景合成 10/10 exit 0；Python 单测 16/16 exit 0；JS 单测 16/16 exit 0；静态检查 22/22 exit 0；JS/Python 语法检查 exit 0；Git diff 范围仅任务目录、无正式 GLB。
 
 未修改 `bearing_housing.sculta` 几何设计；未生成正式 GLB；未执行 Sculta/Blender/Three.js；未重跑 Agent；未消耗模型 Token；未启动阶段 B。
 

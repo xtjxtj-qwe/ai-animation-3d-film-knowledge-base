@@ -2,10 +2,11 @@
 // TASK-SCULTA-03-GEOMETRY-02 - real Three.js 0.160 GLTFLoader parse.
 // Uses the same isolated env validated in EXEC-04 / local-exec-01 / flange-01.
 // PARSE ONLY, not WebGL rendering. webgl_render is always NOT_TESTED.
-// FIX-01-B: Three.js must be exactly 0.160.0; mismatch => status=FAIL,
-//           non-zero exit, with required_version and actual version recorded.
+// FIX-02: version gate delegates to version_policy.mjs (same function unit-tested
+//         by test_version_policy.mjs). Mismatch => status=FAIL, non-zero exit.
 // Exit 0 = parse succeeded with >=1 mesh; 1 = failure; 2 = version mismatch.
 
+import { REQUIRED_THREE, threeVersionMatches } from './version_policy.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -19,19 +20,14 @@ const THREE = path.join(ENV, 'node_modules/three');
 const GLTF_LOADER = pathToFileURL(path.join(THREE, 'examples/jsm/loaders/GLTFLoader.js')).href;
 const THREE_CORE = pathToFileURL(path.join(THREE, 'build/three.module.js')).href;
 
-const REQUIRED_VERSION = '0.160.0';
-const versionMatches = (v) => {
-  if (typeof v !== 'string') return false;
-  const m = v.trim().match(/^(\d+\.\d+\.\d+)/);
-  return !!m && m[1] === REQUIRED_VERSION;
-};
-
+const REQUIRED_VERSION = REQUIRED_THREE;
 const result = {
   task: 'TASK-SCULTA-03-GEOMETRY-02',
   tool: 'parse_threejs.mjs',
-  fix: 'FIX-01',
+  fix: 'FIX-02',
   glb_path: 'evidence/raw/sculta/bearing_housing.glb',
   required_version: REQUIRED_VERSION,
+  version_policy: 'version_policy.mjs:threeVersionMatches',
   status: 'RUNNING',
   three_version: null,
   version_ok: false,
@@ -43,7 +39,8 @@ let exitCode = 0;
 try {
   const threePkg = JSON.parse(fs.readFileSync(path.join(THREE, 'package.json'), 'utf8'));
   result.three_version = threePkg.version;
-  result.version_ok = versionMatches(threePkg.version);
+  // FIX-02: production call to the exact function under unit test.
+  result.version_ok = threeVersionMatches(threePkg.version);
   if (!result.version_ok) {
     // FIX-01-B: stop before parse; never overwrite FAIL with PASS.
     result.status = 'FAIL';

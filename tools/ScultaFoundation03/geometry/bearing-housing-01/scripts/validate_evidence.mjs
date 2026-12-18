@@ -10,11 +10,14 @@
 // both versions matching, no empty required file, no missing evidence.
 // EVIDENCE_ROOT env override exists ONLY for synthetic boundary tests; it never
 // changes the default formal evidence directory.
+// FIX-02: version checks delegate to version_policy.mjs - the exact functions
+//         covered by test_version_policy.mjs, not a local re-implementation.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createHash } from 'node:crypto';
+import { REQUIRED_BLENDER, REQUIRED_THREE, normalizeVersion, blenderVersionMatches, threeVersionMatches } from './version_policy.mjs';
 
 const DEFAULT_ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TASK = process.env.EVIDENCE_ROOT ? path.resolve(process.env.EVIDENCE_ROOT) : DEFAULT_ROOT;
@@ -122,23 +125,17 @@ if (blender !== 'PASS') problems.push('blender_import status != PASS');
 if (threejs !== 'PASS') problems.push('threejs_parse status != PASS');
 if (webgl !== 'NOT_TESTED') problems.push('webgl_render must stay NOT_TESTED');
 
-// FIX-01-B: version policy - verify ACTUAL versions carried in downstream JSON.
-const REQ_BLENDER = '4.5.10';
-const REQ_THREE = '0.160.0';
-const normVer = (v) => {
-  const m = typeof v === 'string' ? v.match(/^(\d+\.\d+\.\d+)/) : null;
-  return m ? m[1] : null;
-};
-const blenderActual = normVer(bl?.blender_version);
-const threeActual = normVer(three?.three_version);
-const blenderVerOk = blenderActual === REQ_BLENDER;
-const threeVerOk = threeActual === REQ_THREE;
-if (!blenderVerOk) problems.push('blender version mismatch: required ' + REQ_BLENDER + ', got ' + String(bl?.blender_version ?? 'MISSING'));
-if (!threeVerOk) problems.push('threejs version mismatch: required ' + REQ_THREE + ', got ' + String(three?.three_version ?? 'MISSING'));
+// FIX-02: version policy - call the SAME unit-tested functions used in production.
+const blenderActual = normalizeVersion(bl?.blender_version, true);
+const threeActual = normalizeVersion(three?.three_version, false);
+const blenderVerOk = blenderVersionMatches(bl?.blender_version);
+const threeVerOk = threeVersionMatches(three?.three_version);
+if (!blenderVerOk) problems.push('blender version mismatch: required ' + REQUIRED_BLENDER + ', got ' + String(bl?.blender_version ?? 'MISSING'));
+if (!threeVerOk) problems.push('threejs version mismatch: required ' + REQUIRED_THREE + ', got ' + String(three?.three_version ?? 'MISSING'));
 
 const versions = {
-  blender: { required: REQ_BLENDER, actual: bl?.blender_version ?? null, normalized: blenderActual, ok: blenderVerOk },
-  threejs: { required: REQ_THREE, actual: three?.three_version ?? null, normalized: threeActual, ok: threeVerOk },
+  blender: { required: REQUIRED_BLENDER, actual: bl?.blender_version ?? null, normalized: blenderActual, ok: blenderVerOk, policy: 'version_policy.mjs:blenderVersionMatches' },
+  threejs: { required: REQUIRED_THREE, actual: three?.three_version ?? null, normalized: threeActual, ok: threeVerOk, policy: 'version_policy.mjs:threeVersionMatches' },
 };
 
 const counts = {

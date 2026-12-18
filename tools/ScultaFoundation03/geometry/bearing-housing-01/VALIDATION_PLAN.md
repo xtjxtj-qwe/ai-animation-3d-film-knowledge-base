@@ -68,12 +68,24 @@ G3 整体高度为信息项；G14 加强筋数量以 `|N.z|>0.7` 的端盖面聚
 | Three.js 解析 | 0.160.0 | `GLTFLoader.parse` 成功 ≥1 mesh，`status=PASS`，exit 0，**实际版本 triplet 必须为 0.160.0** |
 | WebGL 渲染 | 不执行 | `NOT_TESTED` |
 
-### 5.1 版本门禁（FIX-01-B）
+### 5.1 版本门禁（FIX-01-B 定义 / FIX-02-A 重构为可测试策略函数）
 
-- 版本判定基于**实际报告值**，不依赖脚本注释或静态常量声明。
-- Blender：`bpy.app.version_string` 的数字 triplet 必须精确为 `4.5.10`；`4.5.10 LTS` 的 LTS 为发行渠道标签、可接受，但 `4.5.11` / `4.6.0` 必须 FAIL。不匹配时 `import_blender.py` 写 `status=FAIL`、记录 `required_version` 与实际 `blender_version`、exit 4，且不执行导入。
-- Three.js：`package.json` 实际版本 triplet 必须精确为 `0.160.0`；不匹配时 `parse_threejs.mjs` 写 `status=FAIL`、记录实际 `three_version`、exit 2，且不执行解析。
-- `validate_evidence.mjs` 再次从 `blender_import.json` / `threejs_parse.json` 读取**实际版本**复核，任一不符即 FAIL，防止报告被错误标 PASS。
+版本判定统一委托给独立纯函数模块，**生产代码与单元测试导入同一函数**，不存在内联副本：
+
+| 模块 | 文件 | 生产调用方 | 单元测试 |
+|---|---|---|---|
+| Python 策略 | `scripts/version_policy.py` — `blender_version_matches()` / `three_version_matches()` | `import_blender.py` | `scripts/test_version_policy.py` |
+| JS 策略 | `scripts/version_policy.mjs` — `blenderVersionMatches()` / `threeVersionMatches()` | `parse_threejs.mjs`、`validate_evidence.mjs` | `scripts/test_version_policy.mjs` |
+
+规则（两侧口径一致，由单测直接验证生产函数）：
+
+- 基础版本必须是精确数字 triplet `d.d.d`。
+- Blender 额外允许一个空格 + 发行标签（如 `4.5.10 LTS`，标签须以字母开头、仅含字母数字）；`4.5.10unexpected`（无空格）、`4.5.10.1`（多余数字段）均 FAIL。
+- Three.js 仅接受精确 `0.160.0`，任何后缀 FAIL。
+- 空字符串 / null / 非字符串一律 FAIL；前后空格视为非法格式。
+- 判定基于**实际报告值**（`bpy.app.version_string` / `package.json.version` / 下游 JSON 实际版本），不依赖脚本注释。
+
+失败行为：Blender 版本不符 → `status=FAIL`、记录 `required_version` 与实际 `blender_version`、exit 4、导入前中止；Three.js → `status=FAIL`、记录实际 `three_version`、exit 2、解析前中止；`validate_evidence.mjs` 用同一策略函数复核下游实际版本，任一不符 FAIL。
 
 ## 6. 证据完整性
 
@@ -90,6 +102,18 @@ G3 整体高度为信息项；G14 加强筋数量以 `|N.z|>0.7` 的端盖面聚
 
 `PASS` 只表示证据完整、非空、版本匹配且三项下游检查通过；不替代几何质量判定，也不代表 WebGL 渲染。
 
-## 7. FIX-01 合成测试口径
+## 7. 测试口径与覆盖范围
 
-`scripts/synthetic_test.mjs` 用**纯合成数据**通过 `EVIDENCE_ROOT` 覆盖验证 `validate_evidence.mjs`，覆盖 10 个边界场景：全非空、stderr 空允许、Blender 日志空、Three.js 日志空、必需文件缺失、Blender 版本错误、Three.js 版本错误、输入 SHA 不一致、GLB 头错误、WebGL 非 NOT_TESTED。合成数据是字节桩，不运行 Sculta/Blender/Three.js、不生成正式 GLB，测试后临时目录自动清理。`import_blender.py` / `parse_threejs.mjs` 内部版本门禁因需真实运行时，由 `static_check.mjs` A17/A18 做结构回归。
+### 7.1 FIX-01 十场景合成测试（保留）
+
+`scripts/synthetic_test.mjs` 用**纯合成数据**通过 `EVIDENCE_ROOT` 覆盖验证 `validate_evidence.mjs`，覆盖 10 个边界场景：全非空、stderr 空允许、Blender 日志空、Three.js 日志空、必需文件缺失、Blender 版本错误、Three.js 版本错误、输入 SHA 不一致、GLB 头错误、WebGL 非 NOT_TESTED。合成数据为字节桩，不运行 Sculta/Blender/Three.js、不生成正式 GLB，测试后临时目录自动清理。
+
+### 7.2 FIX-02 版本策略单元测试（新增）
+
+`scripts/test_version_policy.py` / `scripts/test_version_policy.mjs` **直接导入生产策略模块**，各自 16 项：正确版本、LTS 后缀、错误主/次/修订版本、多余版本段、非法后缀、空值与非字符串。不需真实 Blender / Three.js 运行时。任一项 FAIL → 非零退出码。
+
+### 7.3 静态检查
+
+`static_check.mjs` 共 22 项：A17/A18 检查两个生产脚本**真实 import + 调用**策略函数、无内联重复实现、版本错误在导入/解析前中止；A19 检查 `validate_evidence.mjs` 使用同一策略模块；A21 检查两个单测直接导入生产模块；A22 检查策略模块严格边界；A15/A16/A20 保留 FIX-01 证据校验回归。
+
+> 以上全部为准备/验证工具测试，不构成真实几何验证。阶段 B 尚未执行；Sculta 建模、GLB、几何观测、Blender 导入、Three.js 解析、WebGL 渲染均为 `NOT_TESTED`。

@@ -19,6 +19,8 @@ const REQUIRED = [
   'EVIDENCE_INDEX.md', 'run_local.ps1', '.gitignore',
   'scripts/check_geometry.mjs', 'scripts/import_blender.py',
   'scripts/parse_threejs.mjs', 'scripts/validate_evidence.mjs',
+  'scripts/version_policy.py', 'scripts/version_policy.mjs',
+  'scripts/test_version_policy.py', 'scripts/test_version_policy.mjs',
 ];
 const missing = REQUIRED.filter((f) => !fs.existsSync(path.join(TASK, f)));
 add('A1', 'Stage A required files present', missing.length ? 'FAIL' : 'PASS',
@@ -30,6 +32,10 @@ const ps1 = read('run_local.ps1') || '';
 const ev = read('scripts/validate_evidence.mjs') || '';
 const blenderPy = read('scripts/import_blender.py') || '';
 const threeJs = read('scripts/parse_threejs.mjs') || '';
+const vPolicyPy = read('scripts/version_policy.py') || '';
+const vPolicyJs = read('scripts/version_policy.mjs') || '';
+const testPy = read('scripts/test_version_policy.py') || '';
+const testJs = read('scripts/test_version_policy.mjs') || '';
 
 // 2. model parameters
 const specPairs = [
@@ -111,14 +117,14 @@ add('A11', 'evidence validator covers SHA/GLB header/input/downstream', evOk ? '
 
 // 12. syntax checks (no modeling execution)
 const syntax = [];
-for (const f of ['scripts/check_geometry.mjs', 'scripts/parse_threejs.mjs', 'scripts/validate_evidence.mjs', 'scripts/static_check.mjs']) {
+for (const f of ['scripts/check_geometry.mjs', 'scripts/parse_threejs.mjs', 'scripts/validate_evidence.mjs', 'scripts/static_check.mjs', 'scripts/version_policy.mjs', 'scripts/test_version_policy.mjs', 'scripts/synthetic_test.mjs']) {
   try { execFileSync(process.execPath, ['--check', path.join(TASK, f)], { stdio: 'pipe' }); syntax.push(`${f}:OK`); }
   catch { syntax.push(`${f}:FAIL`); }
 }
-try {
-  execFileSync('python', ['-m', 'py_compile', path.join(TASK, 'scripts/import_blender.py')], { stdio: 'pipe' });
-  syntax.push('scripts/import_blender.py:OK');
-} catch { syntax.push('scripts/import_blender.py:FAIL'); }
+for (const f of ['scripts/import_blender.py', 'scripts/version_policy.py', 'scripts/test_version_policy.py']) {
+  try { execFileSync('python', ['-m', 'py_compile', path.join(TASK, f)], { stdio: 'pipe' }); syntax.push(`${f}:OK`); }
+  catch { syntax.push(`${f}:FAIL`); }
+}
 const syntaxOk = syntax.every((s) => s.endsWith(':OK'));
 add('A12', 'JS/Python syntax checks', syntaxOk ? 'PASS' : 'FAIL', syntax.join(' '));
 
@@ -162,33 +168,65 @@ const stderrEmptyOk = /stderr\.txt/.test(stderrOnly) && (stderrOnly.match(/'/g) 
 add('A16', 'stderr sole allowed-empty file, recorded PRESENT bytes=0', stderrEmptyOk ? 'PASS' : 'FAIL',
   `allowlist=[${stderrOnly.trim()}]`);
 
-// A17: Blender version gate = 4.5.10 with FAIL status + non-zero exit.
-const blVer = /REQUIRED_VERSION\s*=\s*'4\.5\.10'/.test(blenderPy)
-  && /version_matches\(bpy\.app\.version_string\)/.test(blenderPy)
+// FIX-02-C: real import + call relationship, not mere string presence.
+// A17: Blender script imports version_policy.py AND calls its function; mismatch
+//      aborts BEFORE import with FAIL + non-zero exit.
+const blImport = /from version_policy import[^\n]*blender_version_matches/.test(blenderPy);
+const blCall = /result\['version_ok'\]\s*=\s*blender_version_matches\(bpy\.app\.version_string\)/.test(blenderPy);
+const blGuard = /if not result\['version_ok'\]/.test(blenderPy)
   && /result\['status'\]\s*=\s*'FAIL'/.test(blenderPy)
   && /exit_code\s*=\s*4/.test(blenderPy)
-  && /if not result\['version_ok'\]/.test(blenderPy)
-  && /do_import\(\)/.test(blenderPy) && /else:\s*\n\s*exit_code\s*=\s*do_import\(\)/.test(blenderPy);
-add('A17', 'Blender 4.5.10 gate: FAIL + non-zero exit on mismatch', blVer ? 'PASS' : 'FAIL',
-  `required=4.5.10 fail_exit=4 import_guarded=${/do_import\(\)/.test(blenderPy)}`);
+  && /if not result\['version_ok'\][\s\S]*?else:\s*\n\s*exit_code\s*=\s*do_import\(\)/.test(blenderPy);
+const blNoLocal = !/def version_matches/.test(blenderPy); // no inline re-implementation
+const blVer = blImport && blCall && blGuard && blNoLocal;
+add('A17', 'Blender imports+calls policy; mismatch aborts before import', blVer ? 'PASS' : 'FAIL',
+  `import=${blImport} call=${blCall} guard=${blGuard} no_local=${blNoLocal}`);
 
-// A18: Three.js version gate = 0.160.0 with FAIL status + non-zero exit.
-const thVer = /REQUIRED_VERSION\s*=\s*'0\.160\.0'/.test(threeJs)
-  && /versionMatches\(threePkg\.version\)/.test(threeJs)
+// A18: Three.js script imports version_policy.mjs AND calls its function; mismatch
+//      aborts BEFORE parse with FAIL + non-zero exit.
+const thImport = /import\s*\{[^}]*threeVersionMatches[^}]*\}\s*from\s*'\.\/version_policy\.mjs'/.test(threeJs);
+const thCall = /result\.version_ok\s*=\s*threeVersionMatches\(threePkg\.version\)/.test(threeJs);
+const thGuard = /if \(!result\.version_ok\)/.test(threeJs)
   && /result\.status\s*=\s*'FAIL'/.test(threeJs)
   && /exitCode\s*=\s*2/.test(threeJs)
-  && /if \(!result\.version_ok\)/.test(threeJs)
   && /THREE_VERSION_MISMATCH/.test(threeJs);
-add('A18', 'Three.js 0.160.0 gate: FAIL + non-zero exit on mismatch', thVer ? 'PASS' : 'FAIL',
-  `required=0.160.0 fail_exit=2 parse_guarded=${/THREE_VERSION_MISMATCH/.test(threeJs)}`);
+const thNoLocal = !/const versionMatches\s*=/.test(threeJs); // no inline re-implementation
+const thVer = thImport && thCall && thGuard && thNoLocal;
+add('A18', 'Three.js imports+calls policy; mismatch aborts before parse', thVer ? 'PASS' : 'FAIL',
+  `import=${thImport} call=${thCall} guard=${thGuard} no_local=${thNoLocal}`);
 
-// A19: validator re-checks actual versions from downstream JSON (not comments).
-const verRecheck = /REQ_BLENDER\s*=\s*'4\.5\.10'/.test(ev) && /REQ_THREE\s*=\s*'0\.160\.0'/.test(ev)
-  && /normVer\(bl\?\.blender_version\)/.test(ev) && /normVer\(three\?\.three_version\)/.test(ev)
-  && /blenderVerOk/.test(ev) && /threeVerOk/.test(ev)
-  && /versions/.test(ev) && /blenderVerOk\s*&&\s*threeVerOk/.test(ev);
-add('A19', 'validator re-checks downstream actual versions', verRecheck ? 'PASS' : 'FAIL',
-  `blender=4.5.10 threejs=0.160.0 rechecked=${/normVer\(bl/.test(ev)}`);
+// A19: validator imports the SAME policy module; no local version re-implementation.
+const evImport = /import\s*\{[^}]*normalizeVersion[^}]*blenderVersionMatches[^}]*threeVersionMatches[^}]*\}\s*from\s*'\.\/version_policy\.mjs'/.test(ev);
+const evCall = /blenderVersionMatches\(bl\?\.blender_version\)/.test(ev)
+  && /threeVersionMatches\(three\?\.three_version\)/.test(ev)
+  && /blenderVerOk\s*&&\s*threeVerOk/.test(ev);
+const evNoLocal = !/const normVer\s*=/.test(ev) && !/const REQ_BLENDER\s*=/.test(ev);
+const verRecheck = evImport && evCall && evNoLocal;
+add('A19', 'validator uses same policy module (no local re-implementation)', verRecheck ? 'PASS' : 'FAIL',
+  `import=${evImport} call=${evCall} no_local=${evNoLocal}`);
+
+// A21: both unit tests import the production policy module (direct, no copy).
+const testPyImports = /from version_policy import/.test(testPy)
+  && /blender_version_matches/.test(testPy) && /three_version_matches/.test(testPy);
+const testJsImports = /import\s*\{[^}]*blenderVersionMatches[^}]*threeVersionMatches[^}]*\}\s*from\s*'\.\/version_policy\.mjs'/.test(testJs);
+const unitDirect = testPyImports && testJsImports;
+add('A21', 'unit tests directly import production version policy', unitDirect ? 'PASS' : 'FAIL',
+  `py=${testPyImports} js=${testJsImports}`);
+
+// A22: policy modules define strict boundary rules matching the task table.
+// Checked by distinctive tokens; exact behaviour is proven by the unit tests.
+const pyStrict = /_STRICT_RE/.test(vPolicyPy) && /_BLENDER_RE/.test(vPolicyPy)
+  && /REQUIRED_BLENDER\s*=\s*'4\.5\.10'/.test(vPolicyPy)
+  && /REQUIRED_THREE\s*=\s*'0\.160\.0'/.test(vPolicyPy)
+  && /not isinstance\(value, str\)/.test(vPolicyPy)
+  && /allow_release_label/.test(vPolicyPy);
+const jsStrict = /STRICT_RE/.test(vPolicyJs) && /BLENDER_RE/.test(vPolicyJs)
+  && /REQUIRED_BLENDER\s*=\s*'4\.5\.10'/.test(vPolicyJs)
+  && /REQUIRED_THREE\s*=\s*'0\.160\.0'/.test(vPolicyJs)
+  && /typeof value !== 'string'/.test(vPolicyJs)
+  && /allowReleaseLabel/.test(vPolicyJs);
+add('A22', 'policy modules enforce strict triplet + LTS-label boundary', pyStrict && jsStrict ? 'PASS' : 'FAIL',
+  `py_strict=${pyStrict} js_strict=${jsStrict}`);
 
 // A20: original SHA256 / GLB header / input SHA / downstream checks intact.
 const origIntact = /createHash\('sha256'\)/.test(ev) && /magic === 'glTF' && version === 2/.test(ev)

@@ -1,15 +1,15 @@
 # TASK-SCULTA-03-GEOMETRY-02 - real Blender 4.5.10 GLB import check.
 # Run: blender --background --python scripts/import_blender.py -- <output_json_path>
 # REAL bpy import only; never reconstructs geometry.
-# FIX-01-B: Blender version must be exactly 4.5.10; mismatch => status=FAIL,
-#           non-zero exit, with required_version and actual version recorded.
+# FIX-02: version gate delegates to version_policy.py (same function unit-tested
+#         by test_version_policy.py). Mismatch => status=FAIL, non-zero exit,
+#         with required_version and actual version recorded.
 # Exit codes: 0 = import succeeded with >=1 mesh; 1 = exception;
 #             2 = GLB missing; 3 = no mesh after import; 4 = version mismatch.
 
 import bpy
 import sys
 import os
-import re
 import json
 import traceback
 
@@ -18,32 +18,27 @@ sep = argv.index('--') if '--' in argv else -1
 out_rel = argv[sep + 1] if sep >= 0 and sep + 1 < len(argv) else 'evidence/blender_import.json'
 
 TASK = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SCRIPTS = os.path.dirname(os.path.abspath(__file__))
 GLB = os.path.join(TASK, 'evidence', 'raw', 'sculta', 'bearing_housing.glb')
 OUT = os.path.join(TASK, out_rel)
 
-REQUIRED_VERSION = '4.5.10'
+# FIX-02-A: import the shared, unit-tested policy (not an inline copy).
+if SCRIPTS not in sys.path:
+    sys.path.insert(0, SCRIPTS)
+from version_policy import REQUIRED_BLENDER, blender_version_matches  # noqa: E402
 
 result = {
     'task': 'TASK-SCULTA-03-GEOMETRY-02',
     'tool': 'import_blender.py',
-    'fix': 'FIX-01',
+    'fix': 'FIX-02',
     'glb_path': 'evidence/raw/sculta/bearing_housing.glb',
-    'required_version': REQUIRED_VERSION,
+    'required_version': REQUIRED_BLENDER,
+    'version_policy': 'version_policy.py:blender_version_matches',
     'blender_version': None,
     'version_ok': False,
     'status': 'RUNNING',
 }
 exit_code = 0
-
-
-def version_matches(actual):
-    # Numeric dotted-triplet match. Blender reports "4.5.10 LTS"; the LTS tag
-    # is a channel label, not a version change. The triplet must be exactly
-    # 4.5.10, so "4.5.11" / "4.6.0" still FAIL.
-    if not isinstance(actual, str):
-        return False
-    m = re.match(r'^(\d+\.\d+\.\d+)', actual.strip())
-    return bool(m) and m.group(1) == REQUIRED_VERSION
 
 
 def do_import():
@@ -95,13 +90,14 @@ try:
         exit_code = 2
     else:
         result['blender_version'] = bpy.app.version_string
-        result['version_ok'] = version_matches(bpy.app.version_string)
+        # FIX-02: production call to the exact function under unit test.
+        result['version_ok'] = blender_version_matches(bpy.app.version_string)
         result['glb_bytes'] = os.path.getsize(GLB)
         if not result['version_ok']:
-            # FIX-01-B: stop before import; never overwrite FAIL with PASS.
+            # Version error aborts BEFORE import; never overwrite FAIL with PASS.
             result['status'] = 'FAIL'
             result['error'] = ('Blender version mismatch: required %s, got %s'
-                               % (REQUIRED_VERSION, bpy.app.version_string))
+                               % (REQUIRED_BLENDER, bpy.app.version_string))
             exit_code = 4
         else:
             exit_code = do_import()
