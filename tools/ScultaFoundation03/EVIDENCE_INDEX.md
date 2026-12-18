@@ -90,3 +90,16 @@
 | `SCULTA_047_LIMITATIONS.md` | PKG 文档 + Foundation01 GAP + Foundation02 CONCLUSIONS + 环境约束 |
 | `NEXT_GEOMETRY_TEST_PLAN.md` | 基于能力矩阵与 GAP-007/009/018 设计 |
 | `TASK_REPORT.md` | 基线/HEAD/过程/检查 |
+
+## 7. 几何验证归档登记（ARCHIVE-01，仅元数据）
+
+| 项 | 登记内容 | 证据位置 |
+|---|---|---|
+| 任务编号 / 名称 | `TASK-SCULTA-03-GEOMETRY-01` / 法兰基础几何复现 | `geometry/flange-01/TASK_REPORT.md` |
+| 状态 | ARCHIVED（技术验收完成后的元数据归档）| `README.md` §阶段任务归档状态 |
+| 最终任务 HEAD | `7fd971db6d7afff08d367627bd2f7e37da8db5ac` | 原分支 `tools/sculta-foundation-03-flange-01` |
+| 几何验证 | 17/17 OBSERVED；尺寸由 Sculta observation 与 GLB 独立几何观测支撑 | `geometry/flange-01/evidence/geometry_check.json`、`geometry/flange-01/VALIDATION_REPORT.md` |
+| 导出与下游 | GLB 59180 B / glTF v2；Blender 4.5.10 导入；Three.js 0.160.0 解析；WebGL NOT_TESTED | `geometry/flange-01/EVIDENCE_INDEX.md`、`geometry/flange-01/evidence/evidence_manifest.json` |
+| 已知口径 | Blender 历史 `size_mm` 字段为米制数值，已在报告中披露，不作尺寸测量证据；结论不扩大为 Sculta 全部几何能力通过 | `geometry/flange-01/VALIDATION_REPORT.md` |
+
+- 本登记只引用既有验收材料，未修改模型 `.sculta`、GLB、原始证据或已验收技术数据；未重新运行 Sculta / Blender / Three.js / Agent。

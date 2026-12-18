@@ -45,3 +45,26 @@
 ## 停止条件遵守
 
 未归档 TASK-SCULTA-02；未修改 Foundation01/02 历史证据；未启动 Stage33；未修改 main/其他阶段；未重跑 Agent、未消耗 Token、未执行任何建模命令；未申请新权限。遇到只能靠新建模才能确认的能力，一律标 UNVERIFIED。
+
+## 阶段任务归档状态（ARCHIVE-01 登记）
+
+沿用本目录既有 README 阶段索引格式；本表只登记归档元数据，不改写已验收报告中的技术数据。
+
+| 字段 | 内容 |
+|---|---|
+| 任务编号 | TASK-SCULTA-03-GEOMETRY-01 |
+| 任务名称 | 法兰基础几何复现 |
+| 状态 | ARCHIVED |
+| 阶段 A | 独立验收通过 |
+| 阶段 B | 独立验收通过 |
+| 最终任务 HEAD | `7fd971db6d7afff08d367627bd2f7e37da8db5ac`（原任务分支 `tools/sculta-foundation-03-flange-01`）|
+| 建模引擎 | Sculta 0.4.7 |
+| 几何验证 | 17/17 OBSERVED |
+| Blender | 4.5.10 导入通过 |
+| Three.js | 0.160.0 解析通过 |
+| WebGL | NOT_TESTED（未实际渲染）|
+| 归档性质 | 技术验收完成后的元数据归档 |
+
+- 技术边界：尺寸结论以 Sculta observation 与 GLB 独立几何观测为依据；Blender 历史 `size_mm` 字段错误已在 `geometry/flange-01/VALIDATION_REPORT.md` 披露，不作为尺寸测量证据；本任务不代表 Sculta 全部几何能力通过。
+- 归档依据：`geometry/flange-01/VALIDATION_REPORT.md`、`geometry/flange-01/TASK_REPORT.md`、`geometry/flange-01/EVIDENCE_INDEX.md`。
+- 归档提交 SHA 与推送状态见交付报告；本表不写入归档分支提交哈希，避免自指失配。
