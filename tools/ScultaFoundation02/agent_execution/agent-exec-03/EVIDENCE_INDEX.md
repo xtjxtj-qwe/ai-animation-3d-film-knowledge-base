@@ -18,12 +18,13 @@
 | `evidence/agent/flange_agent_prompt.txt` | 2104 | 1719811afdf2dab2794737eacfb64a674711639f4e7ba52c327cab5476d80373 |
 | `evidence/environment/baseline_check.json` | 1486 | cd30b7c6ad3fe0a03b9bd3ef79c912c1fd8b4bba87fc2be478916a7a23275357 |
 | `evidence/environment/headless_probe.json` | 1669 | 5b73cba261184792703850689a78e754d20822aac1f7726c0a44f06ab6fc2a26 |
+| `evidence/final_validation.json` | 3177 | 472101ba4f6016c699c92b4ec79289559e0fead15e552c66e80603f222d2313c |
 | `evidence/session/isolation_probe.stderr.txt` | 78 | 75c3c29150e59fbd8fe70ab04dd0709cc0fccef20507bdbc385a5c8a5d711019 |
 | `evidence/session/isolation_probe.stdout.json` | 0 | e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855 |
 | `FIX01_REPORT.md` | 2854 | aef482adbeb365e3fdaf3deb9cda5349f1637618dcaadb7e4a9a9f211d1af0ef |
 | `GAP.md` | 3482 | 92a83667b0816d45c3b8963a90adf3a85d009285620f5aad965861eb480328a9 |
 | `GEOMETRY_VALIDATION.md` | 1792 | a6add9502ba415475dd7bb043addf4eb15af94c4e6fd52598b73b9ea6ee6dd4a |
-| `POST_COMMIT_VALIDATION.md` | 2062 | 90c520a530a74711303b07e8304811cff36c03aeb6cec63b49842e59b32ebaa5 |
+| `POST_COMMIT_VALIDATION.md` | 3023 | eff1866b077702bc41e2695ee8fa5d7eb468a0d36f5d01ae62bb9af47181522d |
 | `README.md` | 4334 | 78e1c3680a8f362666151185a331c74d65701ec8f9f60c6aa59b7e67801e7f11 |
 | `scripts/check_baseline.mjs` | 3045 | 245ed80f47826d5a41e7d7a17ac51604e5c97a52a55a87b6fc2f50fe60d12d06 |
 | `scripts/gen_evidence_index.mjs` | 3200 | 5129cfb0c547f05d7ef012785b4f381f4ee9a514983cbd5e24f2d152729de71b |
@@ -31,6 +32,6 @@
 | `TASK_REPORT.md` | 2945 | e4227867ab2ea5e4405307e3c6529a51984545750ff75a2b2b1b1165bc5f3aa7 |
 | `THREEJS_VALIDATION.md` | 895 | 528bc3764a718b3bcb8f9b30ec58e3bdeccc2ce0f44ab410610924e053a77783 |
 | `TOKEN_USAGE.md` | 2209 | 007c27592dc103dc7f9fc9e516d7fc7e4a6fc3146f1909fab63fc4032f508ce2 |
-| `VALIDATION_REPORT.md` | 4042 | 308d550569860058dca6acd5a25df4570cf40476ba68785ec56c58d22a0c485d |
+| `VALIDATION_REPORT.md` | 4399 | 05f4b901fc0f79c74d6e5d545ca8b8e7c5a5e6477a6f5dcf01ab79b3fdacd4cc |
 
-合计：20 个文件，48862 字节。
+合计：21 个文件，53357 字节。

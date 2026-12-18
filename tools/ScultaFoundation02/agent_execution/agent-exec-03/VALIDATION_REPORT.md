@@ -60,4 +60,5 @@ node scripts/validate_agent_exec_03.mjs
 
 ## 最终只读复核（最终 HEAD）
 
-> 提交后在 `POST_COMMIT_VALIDATION.md` 回填：被验证 HEAD SHA、实际命令、开始/结束时间、退出码、PASS/FAIL 计数、索引校验结果。复核为只读；验证脚本唯一写入的是被排除的动态文件 `evidence/validation_run.json`，不改动任何被索引文件。
+- 对 FIX 修正提交 `fc4a641b205717843843e1a72466e75eb25a5cf7` 的只读复核：命令 `node scripts/validate_agent_exec_03.mjs`，UTC 2026-12-18T00:34:56Z，退出码 0，PASS=4/NOT_TESTED=9/FAIL=0，`overall=BLOCKED_CONSISTENT`；索引 20 项双向完整，保护目录 0 变更。机器可读原始记录：`evidence/final_validation.json`。
+- 纳入本报告回填与 `evidence/final_validation.json` 的最终追加提交后，将再次执行只读复核；该复核仅写入被排除的动态文件 `evidence/validation_run.json`，不改动任何被索引文件。最终 HEAD SHA 与结论见 `POST_COMMIT_VALIDATION.md` 与任务完成报告。
