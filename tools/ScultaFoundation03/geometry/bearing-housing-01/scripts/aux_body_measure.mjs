@@ -16,12 +16,15 @@
 //     The GLB's 47.962 mm is an actual measurement, NOT an algorithm failure.
 //   - Independent Kasa circle fit on wall vertex coordinates cross-checks
 //     the normal-line LS centre without reusing its result.
+// FIX-04: added an independent completeness gate over aux_fit_tests.json.
+// Every mesh row is re-evaluated; b.pass=true alone cannot unlock G6.
 // No frozen file is modified. Output: evidence/aux_body_measure.json.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fitBodyCylinder, independentCircleFit } from './aux_cylinder_fit.mjs';
+import { evaluateFitBenchmark, ALGORITHM_PRECISION_LIMIT_MM } from './aux_fit_gate.mjs';
 
 const TASK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const GLB = path.join(TASK, 'evidence/raw/sculta/bearing_housing.glb');
@@ -32,7 +35,7 @@ const BENCH = path.join(TASK, 'evidence/aux_fit_tests.json');
 // they never enter the fit (see aux_cylinder_fit.mjs).
 const SPEC = { body_od: 70, body_center_y: 48, body_width: 50 };
 const TOL = { body_od: 0.5, body_center_y: 0.5, body_width: 0.5 };
-const ALGORITHM_PRECISION_LIMIT = 0.10; // mm, benchmark-based only
+const ALGORITHM_PRECISION_LIMIT = ALGORITHM_PRECISION_LIMIT_MM; // mm, benchmark-based only
 const CROSS_CHECK_LIMIT = 0.10;         // mm, agreement between two estimators
 
 const checks = [];
@@ -120,21 +123,48 @@ add('G8', 'body axial width (formal GLB, target-independent fit)',
   { z_min_mm: fit?.zMin ?? null, z_max_mm: fit?.zMax ?? null, wall_point_count: fit?.wallPoints ?? null });
 
 // ---- (A) measurement ALGORITHM PRECISION: known-centre synthetic benchmark ----
+// FIX-04 second gate: re-derive completeness from mesh rows. b.pass === true is
+// necessary but never sufficient; no frozen file or measurement value is used
+// to force a pass.
 let benchmark = null;
+let benchmarkGate = null;
 try {
   const b = JSON.parse(fs.readFileSync(BENCH, 'utf8'));
+  benchmarkGate = evaluateFitBenchmark(b, { limit_mm: ALGORITHM_PRECISION_LIMIT });
   benchmark = {
     source: 'evidence/aux_fit_tests.json',
-    max_center_error_mm: b.max_center_error_mm,
+    revision: 'FIX-04 independent completeness gate',
+    declared_pass: b.pass ?? null,
+    pass: benchmarkGate.pass,
     limit_mm: ALGORITHM_PRECISION_LIMIT,
-    pass: b.pass === true && b.max_center_error_mm != null && b.max_center_error_mm <= ALGORITHM_PRECISION_LIMIT,
-    mesh_cases: b.mesh_cases,
-    required_true_centres: b.required_true_centres,
+    max_center_error_mm: benchmarkGate.max_center_error_mm,
+    declared_max_error_mm: benchmarkGate.declared_max_error_mm,
+    fail_count: benchmarkGate.fail_count,
+    mesh_cases: benchmarkGate.mesh_case_count,
+    mesh_case_count: benchmarkGate.mesh_case_count,
+    mesh_pass_count: benchmarkGate.mesh_pass_count,
+    mesh_fail_count: benchmarkGate.mesh_fail_count,
+    all_mesh_cases_valid: benchmarkGate.all_mesh_cases_valid,
+    all_rows_status_consistent: benchmarkGate.all_rows_status_consistent,
+    all_errors_finite: benchmarkGate.all_errors_finite,
+    all_errors_within_limit: benchmarkGate.all_errors_within_limit,
+    required_centres_covered: benchmarkGate.required_centres_covered,
+    required_centres_distinct: benchmarkGate.required_centres_distinct,
+    required_centres_not_quantised: benchmarkGate.required_centres_not_quantised,
+    gate_reasons: benchmarkGate.reasons,
+    required_true_centres: b.required_true_centres ?? null,
     test_result: 'pass=' + b.pass_count + ' fail=' + b.fail_count,
-    note: 'algorithm precision only: known true centres, real triangle-mesh normals, no design target used in fit/filter',
+    note: 'algorithm precision only: known true centres, real triangle-mesh normals, no design target used in fit/filter; FIX-04 recomputes every gate condition from rows',
   };
 } catch (e) {
-  benchmark = { source: 'evidence/aux_fit_tests.json', pass: false, note: 'benchmark missing/unreadable: ' + e.message };
+  benchmarkGate = null;
+  benchmark = {
+    source: 'evidence/aux_fit_tests.json',
+    revision: 'FIX-04 independent completeness gate',
+    pass: false,
+    gate_reasons: ['benchmark_missing_or_unreadable: ' + e.message],
+    note: 'benchmark missing/unreadable; G6 must not be claimed as measured',
+  };
 }
 const fitStability = fit ? {
   cond_ata: fit.centre.cond_ata, cond_limit: 100,
@@ -208,11 +238,21 @@ const legacy_fix02 = {
   deprecated_stats: { rms_over_sqrt_n_mm: 0.00694, reason: 'not a valid 2D centre standard error; see FIX-03 covariance_mm2' },
   algorithm_tests: '28/28 PASS (test_aux_cylinder_fit.mjs @ FIX-02)',
 };
+const legacy_fix03 = {
+  reason: 'FIX-03 measurement values retained for audit. FIX-04 only repairs the automatic benchmark gate; it does not remeasure the GLB or change the fit algorithm.',
+  file: 'evidence/aux_body_measure.json @ FIX-03 (commit bb28dfadffe0996a80053e089e7b196aaad70537)',
+  bytes: 10112,
+  sha256: 'f268beb2cb07564d63fcfaab0a8ffca84efe01fcc1640222d0d39cb9fb83fef6',
+  measurements: { G5: 70.017, G6: 47.962, G8: 50.000 },
+  algorithm_precision: { max_center_error_mm: 0.0323, limit_mm: 0.10, declared_pass: true, mesh_cases: 18, pass_count: 47, fail_count: 0 },
+  independent_cross_validation_delta_mm: 0.0377,
+  defect: 'production script trusted b.pass and max error only; benchmark row status did not include geometry-source assertion and null errors were filtered out of precision aggregation.',
+};
 
 const result = {
-  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-03',
+  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-04',
   tool: 'aux_body_measure.mjs',
-  revision: 'FIX-03',
+  revision: 'FIX-04',
   role: 'auxiliary: independently measures frozen-checker G5/G6/G8 from the final GLB only; does NOT replace evidence/geometry_check.json',
   sources: {
     glb: 'evidence/raw/sculta/bearing_housing.glb',
@@ -231,14 +271,16 @@ const result = {
     validate_evidence: 'FAIL (evidence/evidence_manifest.json untouched)',
     note: 'Aux results are NOT injected into the frozen manifest; no threshold lowered.',
   },
-  legacy_fix02, legacy_fix01, legacy_pre_fix01: legacy,
-  note: 'FIX-03: A^T A covariance (not RMS/sqrt(n)); algorithm precision from known-centre mesh benchmarks; model deviation vs 48 mm judged at +/-0.5 mm; independent coordinate-only cross-check. G5/G6/G8 from final GLB only.',
+  legacy_fix03, legacy_fix02, legacy_fix01, legacy_pre_fix01: legacy,
+  note: 'FIX-04: benchmark completeness is re-derived from every mesh row by scripts/aux_fit_gate.mjs; b.pass=true alone is rejected. A^T A covariance, known-centre mesh precision, +/-0.5 mm model tolerance, independent Kasa cross-check and G5/G6/G8 values are unchanged from FIX-03.',
 };
 fs.writeFileSync(OUT, JSON.stringify(result, null, 2));
 console.log(JSON.stringify({
   overall: result.overall, counts,
   algorithm_precision_pass: algorithmPrecision.overall_pass,
   benchmark_max_error_mm: benchmark.max_center_error_mm,
+  benchmark_gate_pass: benchmark.pass,
+  benchmark_gate_reasons: benchmark.gate_reasons ?? [],
   cross_delta_mm: crossEvidence?.delta_euclidean_mm ?? null,
   cross_agreement_pass: crossEvidence?.agreement_pass ?? null,
   checks: checks.map((c) => `${c.id}:${c.status}:${c.observed}`),

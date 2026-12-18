@@ -26,10 +26,12 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | 文件 | 生成器 | bytes | SHA256 | 结果 |
 |---|---|---:|---|---|
 | `evidence/geometry_check.json` | `scripts/check_geometry.mjs`（冻结）| 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11` | overall=NOT_TESTED，24 OBS / 0 FAIL / 3 NOT_TESTED |
-| `evidence/aux_body_measure.json` | `scripts/aux_body_measure.mjs`（FIX-03 协方差/精度分离辅助）| 10112 | `f268beb2cb07564d63fcfaab0a8ffca84efe01fcc1640222d0d39cb9fb83fef6` | overall=OBSERVED，3/3 OBSERVED；含 AᵀA 协方差、algorithm_precision（基准 max_err=0.0323）、model_geometric_deviation、independent_cross_validation（Δ=0.0377）、legacy_fix02/fix01/pre_fix01 |
-| `evidence/aux_body_measure_run.txt` | FIX-03 aux 测量控制台输出（raw_machine）| 325 | `206bdda57a3ab9dc4ff2ada8fdfb49f15965c61d0cbcaf2d9d3fd70bc1df8d82` | overall=OBSERVED，G5=70.017/G6=47.962/G8=50；algorithm_precision_pass=true；cross_delta=0.0377 |
-| `evidence/aux_fit_tests.json` | FIX-03 网格基准结构化证据 | 8240 | `e84db147fef2d95e6b0fc512c387877858b7d3c1d3991b0b81cda4e2c14fd38f` | max_center_error_mm=0.0323 ≤0.10；mesh_cases=18；pass=47 fail=0；含逐行真值/实测/误差/样本 |
-| `evidence/aux_fit_tests_run.txt` | FIX-03 算法测试原始运行日志（raw_machine）| 3619 | `c1dfc64041469ea2462f1eba4f483bf9bb6e700432bed1308538497599aae772` | 47/47 PASS（FIX-02 原 28 + 真实三角网格 19；48.00/48.10/48.20/48.35/48.60/47.80 全覆盖）|
+| `evidence/aux_body_measure.json` | `scripts/aux_body_measure.mjs`（FIX-04 独立二次门禁）| 11717 | `75daede1abc12ba3d0d45e48cf55d2b55a22851d19b2073fa2ee5f007cb7d7be` | overall=OBSERVED，3/3 OBSERVED；benchmark_gate_pass=true；含 AᵀA 协方差、algorithm_precision（max_err=0.0323）、model_geometric_deviation、independent_cross_validation（Δ=0.0377）、legacy_fix03/fix02/fix01/pre_fix01 |
+| `evidence/aux_body_measure_run.txt` | FIX-04 aux 测量控制台输出（raw_machine）| 388 | `938d6e7311e29b6d60ae1985b677e6311332cd89701c178aa59170b8f403474c` | overall=OBSERVED，G5=70.017/G6=47.962/G8=50；benchmark_gate_pass=true；gate_reasons=[]；cross_delta=0.0377 |
+| `evidence/aux_fit_tests.json` | FIX-04 网格基准 + 门禁结构化证据 | 10850 | `e6c953edbbcc8dd9e3c9a45253ca53b61571564747539040b96ffe2c37c261c3` | max_center_error_mm=0.0323 ≤0.10；mesh_case_count=18；mesh_pass=18/fail=0；pass=47 fail=0；含逐行真值/实测/误差/几何来源/状态、gate 与 legacy_fix03 |
+| `evidence/aux_fit_tests_run.txt` | FIX-04 算法测试原始运行日志（raw_machine）| 3989 | `dc87dd8262181d261e2cef4d16eab4b8f553a1ef3867e56189074839d1088f85` | 47/47 PASS（FIX-02 原 28 + 真实网格 19）；18/18 网格用例 PASS；gate_pass=true |
+| `evidence/aux_fit_gate_tests.json` | FIX-04 门禁正负向测试结构化结果 | 5072 | `3713803a1205514da72ae71f54d28af8127780dc881794438aa9501a1b635602` | 15 项：1 正向 + 14 负向；15/15 PASS；正式证据只读，内存克隆改写 |
+| `evidence/aux_fit_gate_tests_run.txt` | FIX-04 门禁测试原始日志（raw_machine）| 2893 | `9fca8083715da5b3a5b7941f2521344a144aa861966f6bb7052455ba762c2b54` | 15/15 PASS；覆盖 null/NaN/Infinity 误差、单项 FAIL、fail_count、缺失用例/中心、pass 矛盾、超差、几何来源、量化重复、最大值/limit 不一致 |
 | `evidence/blender_import.json` | `scripts/import_blender.py`（冻结）| 915 | `c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd` | status=PASS，4.5.10 LTS，1 mesh |
 | `evidence/threejs_parse.json` | `scripts/parse_threejs.mjs`（冻结）| 736 | `84fb21f451b69930cb4b86ffd2e230f87b09f8fcf890acf806182abbbfc547b4` | status=PASS，0.160.0，webgl=NOT_TESTED |
 | `evidence/evidence_manifest.json` | `scripts/validate_evidence.mjs`（冻结）| 4298 | `72661e39fdbff599fb4b8c7603857e39d57f265e7bfaeb224f7156a8b78c5c83` | overall=FAIL（唯一原因：geometry!=PASS）|
@@ -62,10 +64,12 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 |---|---:|---|---|
 | `reports/STAGE_B_REPORT.md` | — | — | Stage B 完整报告，最终状态 `PARTIAL`（含 FIX-03 §5.2/§5.3）|
 | `reports/STAGE_B_EVIDENCE_INDEX.md` | — | — | 本文件 |
-| `scripts/aux_body_measure.mjs` | 14256 | `a2a4787e7e156b30652b09bead17a8e9354f6a48ca15e0b25e50372591091d5d` | FIX-03：AᵀA 协方差 + 算法精度/模型偏差分离 + 独立交叉验证，仅最终 GLB |
-| `scripts/aux_cylinder_fit.mjs` | 16463 | `98dcf6f5148cf309385e379ac9cb5607f2e045222b4c684a8688e2e5434e296e` | FIX-03：AᵀA 协方差/SE/条件数/方向覆盖门禁 + independentCircleFit（Kàsa）|
-| `scripts/test_aux_cylinder_fit.mjs` | 11144 | `00ca95a8f17b42526137e226ac8b2cefcdcb7523eb83f2fc81306d867e83f421` | FIX-03：47 项（原 28 + 真实网格 19），47/47 PASS |
-| `scripts/mesh_cylinder_bench.mjs` | 7577 | `a621c12fb381e5f60a2ee4f150c7074e047de596c50dcbdc0c8a607fb2402d62` | FIX-03 新增：多边形圆柱三角网格生成器（面叉积/平均法线、噪声、干扰）|
+| `scripts/aux_body_measure.mjs` | 16859 | `82af1cd36c1f79f0f518657fdbc3bed810304b4b36f6cb015694c3f98b62d99b` | FIX-04：生产二次门禁；`b.pass=true` 不再单独解锁 G6；FIX-03 算法/结果不变 |
+| `scripts/aux_cylinder_fit.mjs` | 16463 | `98dcf6f5148cf309385e379ac9cb5607f2e045222b4c684a8688e2e5434e296e` | FIX-03：AᵀA 协方差/SE/条件数/方向覆盖门禁 + independentCircleFit（Kàsa）；FIX-04 未改 |
+| `scripts/test_aux_cylinder_fit.mjs` | 13752 | `6c0860f87f4dd6049360bf088a1a64eb84cbfd1440f3f0d575c27578942f0da8` | FIX-04：保留 47 项；逐项 status 与整体基准统一门禁；无失败样本过滤 |
+| `scripts/mesh_cylinder_bench.mjs` | 7577 | `a621c12fb381e5f60a2ee4f150c7074e047de596c50dcbdc0c8a607fb2402d62` | FIX-03 新增：多边形圆柱三角网格生成器；FIX-04 未改 |
+| `scripts/aux_fit_gate.mjs` | 8402 | `bc57a1264e554ce517bc144b1fcd3ae8a3e82ff99c13536257983a756fda7f88` | FIX-04 新增：纯函数门禁，逐行重算状态与基准完整性 |
+| `scripts/test_aux_fit_gate.mjs` | 4474 | `b27f32d90cc02613d80c4a0b71a17df81d73510f56ac8d5330cc900f52f6f55b` | FIX-04 新增：15 项门禁正负向测试，正式证据只读 |
 
 ## G. 状态边界
 
@@ -122,3 +126,19 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | 统计限制 | 三角网格顶点法线几何相关，`σ²(AᵀA)⁻¹` 假设独立观测 → SE 是稳定性指标，不是认证公差；已写入报告与 JSON caveat |
 | 冻结状态保持 | `geometry_check.json`=NOT_TESTED、`validate_evidence`=FAIL 均未改；未注入 manifest、未降 Stage A ±0.5 mm 阈值 |
 | 未执行 | 未重新建模/导出 GLB（SHA256 仍 `e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89`），未跑 Sculta/Blender/Three.js/WebGL，未改任何冻结脚本/规格；输出确定性（重跑哈希一致）|
+
+## K. FIX-04 修正说明（自动门禁完整性，窄范围）
+
+| 项 | 值 |
+|---|---|
+| 分支 / 基线 | `tools/sculta-foundation-03-bearing-housing-01-stage-b-01-fix-04` / `bb28dfadffe0996a80053e089e7b196aaad70537`（FIX-03 HEAD）|
+| 修复 1 — 单项状态统一 | `meshCase()` 的控制台断言与 JSON `status` 均由 `evaluateMeshRow()` 计算；新增 `geometry_source_pass`，几何来源断言失败时单项必 FAIL |
+| 修复 2 — 禁止过滤失败样本 | 精度汇总不再 `.filter(error != null)`；null/NaN/Infinity/缺失结果均使网格基准失败 |
+| 修复 3 — 整体基准 | `fail_count===0`、18 个预期 ID 齐全且唯一、18/18 PASS、误差全有限且 ≤0.10 mm、六中心覆盖/可区分/未量化、声明最大值与逐行重算一致、`pass` 与逐项一致；`benchmark.pass` 由以上共同决定 |
+| 修复 4 — 生产二次门禁 | `aux_body_measure.mjs` 用 `evaluateFitBenchmark()` 独立重算完整性；`b.pass=true` 不再单独解锁 G6；任一失败 → `overall_pass=false` → G6 `NOT_TESTED`，G5/G8 状态保留 |
+| 修复 5 — 负向测试 | `test_aux_fit_gate.mjs` 15/15 PASS（1 正向 + 14 负向）；使用 `structuredClone` 内存克隆，未篡改正式 `aux_fit_tests.json`，源 SHA256 在日志中登记 |
+| 正向回归 | 47/47 原算法测试 PASS；18/18 网格用例 PASS；max error 0.0323 mm；gate reasons=none |
+| 生产结果 | `benchmark_gate_pass=true`；G5=70.017 / G6=47.962 / G8=50.000；cross Δ=0.0377 mm（独立报告，未混入合成误差）|
+| 历史保留 | `legacy_fix03` 写入 `aux_fit_tests.json` 与 `aux_body_measure.json`，记录 FIX-03 原 SHA256/数值/缺陷；FIX-02/01/pre 段未删 |
+| 冻结证明 | GLB SHA256 仍 `e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89`；`.sculta`、Sculta 原始输出、`geometry_check.json`、`evidence_manifest.json`、`check_geometry.mjs`、`validate_evidence.mjs`、`aux_cylinder_fit.mjs`、`mesh_cylinder_bench.mjs` 哈希均与 FIX-03 相同 |
+| 未执行 | 未重新建模/导出 GLB；未跑 Sculta/Blender/Three.js/WebGL；未改 Stage A 规格/归档/±0.5 mm 容差；未注入冻结 manifest；未启动 Stage C；未归档 Stage B；未改 main |

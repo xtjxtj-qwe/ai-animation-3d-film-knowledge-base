@@ -1,5 +1,5 @@
 {
-  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-03",
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-04",
   "purpose": "independent benchmark with KNOWN true centres -> algorithm precision (NOT model geometric deviation)",
   "max_center_error_mm": 0.0323,
   "limit_mm": 0.1,
@@ -30,6 +30,7 @@
       "triangles": 240,
       "radialDotMin": 1,
       "analytic_deviation": 0.06544985,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -48,6 +49,7 @@
       "triangles": 240,
       "radialDotMin": 1,
       "analytic_deviation": 0.06544985,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -66,6 +68,7 @@
       "triangles": 240,
       "radialDotMin": 1,
       "analytic_deviation": 0.06544985,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -84,6 +87,7 @@
       "triangles": 180,
       "radialDotMin": 1,
       "analytic_deviation": 0.08726646,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -102,6 +106,7 @@
       "triangles": 320,
       "radialDotMin": 1,
       "analytic_deviation": 0.04908739,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -120,6 +125,7 @@
       "triangles": 200,
       "radialDotMin": 1,
       "analytic_deviation": 0.07853982,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -138,6 +144,7 @@
       "triangles": 120,
       "radialDotMin": 1,
       "analytic_deviation": 0.29942985,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -156,6 +163,7 @@
       "triangles": 240,
       "radialDotMin": 1,
       "analytic_deviation": 0.07493769,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -174,6 +182,7 @@
       "triangles": 480,
       "radialDotMin": 1,
       "analytic_deviation": 0.01873944,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -192,6 +201,7 @@
       "triangles": 320,
       "radialDotMin": 1,
       "analytic_deviation": 0.04215903,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -210,6 +220,7 @@
       "triangles": 180,
       "radialDotMin": 1,
       "analytic_deviation": 0.08726646,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -228,6 +239,7 @@
       "triangles": 320,
       "radialDotMin": 1,
       "analytic_deviation": 0.03061159,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -246,6 +258,7 @@
       "triangles": 280,
       "radialDotMin": 0.999997,
       "analytic_deviation": 0.05609987,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -264,6 +277,7 @@
       "triangles": 320,
       "radialDotMin": 0.999997,
       "analytic_deviation": 0.0427164,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -282,6 +296,7 @@
       "triangles": 240,
       "radialDotMin": 1,
       "analytic_deviation": 0.06544985,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -300,6 +315,7 @@
       "triangles": 320,
       "radialDotMin": 1,
       "analytic_deviation": 0.04908739,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -318,6 +334,7 @@
       "triangles": 320,
       "radialDotMin": 1,
       "analytic_deviation": 0.04908739,
+      "geometry_source_pass": true,
       "status": "PASS"
     },
     {
@@ -336,10 +353,78 @@
       "triangles": 320,
       "radialDotMin": 1,
       "analytic_deviation": 0.04908739,
+      "geometry_source_pass": true,
       "status": "PASS"
     }
   ],
   "pass_count": 47,
   "fail_count": 0,
-  "note": "normals derived from real triangle-mesh geometry; synthetic data only, formal GLB untouched"
+  "note": "normals derived from real triangle-mesh geometry; synthetic data only, formal GLB untouched",
+  "mesh_case_count": 18,
+  "mesh_pass_count": 18,
+  "mesh_fail_count": 0,
+  "all_mesh_cases_valid": true,
+  "required_centres_covered": true,
+  "required_centres_distinct": true,
+  "required_centres_not_quantised": true,
+  "all_errors_finite": true,
+  "all_errors_within_limit": true,
+  "row_status_consistent": true,
+  "gate": {
+    "pass": true,
+    "reasons": [],
+    "expected_mesh_case_count": 18,
+    "required_centre_map": [
+      {
+        "expected_y_mm": 48,
+        "row_id": "M1.smooth.48.00",
+        "measured_y_mm": 48,
+        "error_mm": 0
+      },
+      {
+        "expected_y_mm": 48.1,
+        "row_id": "M2.smooth.48.10",
+        "measured_y_mm": 48.1,
+        "error_mm": 0
+      },
+      {
+        "expected_y_mm": 48.2,
+        "row_id": "M3.smooth.48.20",
+        "measured_y_mm": 48.2,
+        "error_mm": 0
+      },
+      {
+        "expected_y_mm": 48.35,
+        "row_id": "M4.smooth.48.35",
+        "measured_y_mm": 48.35,
+        "error_mm": 0
+      },
+      {
+        "expected_y_mm": 48.6,
+        "row_id": "M5.smooth.48.60",
+        "measured_y_mm": 48.6,
+        "error_mm": 0
+      },
+      {
+        "expected_y_mm": 47.8,
+        "row_id": "M6.smooth.47.80",
+        "measured_y_mm": 47.8,
+        "error_mm": 0
+      }
+    ]
+  },
+  "legacy_fix03": {
+    "reason": "FIX-03 benchmark result retained for audit; FIX-04 repairs gate completeness only, not the measurement algorithm.",
+    "file": "evidence/aux_fit_tests.json @ FIX-03 (commit bb28dfadffe0996a80053e089e7b196aaad70537)",
+    "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-03",
+    "bytes": 8240,
+    "sha256": "e84db147fef2d95e6b0fc512c387877858b7d3c1d3991b0b81cda4e2c14fd38f",
+    "max_center_error_mm": 0.0323,
+    "limit_mm": 0.1,
+    "pass": true,
+    "mesh_cases": 18,
+    "pass_count": 47,
+    "fail_count": 0,
+    "defect": "JSON row status used error only; precision aggregation filtered null errors; overall pass did not require fail_count=0."
+  }
 }

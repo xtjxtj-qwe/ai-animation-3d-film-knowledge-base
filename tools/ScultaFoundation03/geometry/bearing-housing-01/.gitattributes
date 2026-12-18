@@ -1,3 +1,6 @@
+# Keep this attribute file byte-identical too (core.autocrlf=true would flip LF).
+.gitattributes -text
+
 # Stage B raw evidence and generated JSON must be byte-identical to the local files.
 # core.autocrlf=true would otherwise normalize Blender-written CRLF to LF and
 # invalidate the SHA256 values recorded in reports/STAGE_B_EVIDENCE_INDEX.md.
@@ -7,3 +10,5 @@ scripts/aux_body_measure.mjs -text
 scripts/aux_cylinder_fit.mjs -text
 scripts/test_aux_cylinder_fit.mjs -text
 scripts/mesh_cylinder_bench.mjs -text
+scripts/aux_fit_gate.mjs -text
+scripts/test_aux_fit_gate.mjs -text

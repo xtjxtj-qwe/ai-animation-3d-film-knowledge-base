@@ -1,7 +1,7 @@
 {
-  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-03",
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-04",
   "tool": "aux_body_measure.mjs",
-  "revision": "FIX-03",
+  "revision": "FIX-04",
   "role": "auxiliary: independently measures frozen-checker G5/G6/G8 from the final GLB only; does NOT replace evidence/geometry_check.json",
   "sources": {
     "glb": "evidence/raw/sculta/bearing_housing.glb",
@@ -24,10 +24,25 @@
       "concept": "A. measurement algorithm precision (repeatability on known-centre benchmarks)",
       "benchmark": {
         "source": "evidence/aux_fit_tests.json",
-        "max_center_error_mm": 0.0323,
-        "limit_mm": 0.1,
+        "revision": "FIX-04 independent completeness gate",
+        "declared_pass": true,
         "pass": true,
+        "limit_mm": 0.1,
+        "max_center_error_mm": 0.0323,
+        "declared_max_error_mm": 0.0323,
+        "fail_count": 0,
         "mesh_cases": 18,
+        "mesh_case_count": 18,
+        "mesh_pass_count": 18,
+        "mesh_fail_count": 0,
+        "all_mesh_cases_valid": true,
+        "all_rows_status_consistent": true,
+        "all_errors_finite": true,
+        "all_errors_within_limit": true,
+        "required_centres_covered": true,
+        "required_centres_distinct": true,
+        "required_centres_not_quantised": true,
+        "gate_reasons": [],
         "required_true_centres": [
           48,
           48.1,
@@ -37,7 +52,7 @@
           47.8
         ],
         "test_result": "pass=47 fail=0",
-        "note": "algorithm precision only: known true centres, real triangle-mesh normals, no design target used in fit/filter"
+        "note": "algorithm precision only: known true centres, real triangle-mesh normals, no design target used in fit/filter; FIX-04 recomputes every gate condition from rows"
       },
       "fit_stability": {
         "cond_ata": 1.5863,
@@ -221,6 +236,27 @@
     "validate_evidence": "FAIL (evidence/evidence_manifest.json untouched)",
     "note": "Aux results are NOT injected into the frozen manifest; no threshold lowered."
   },
+  "legacy_fix03": {
+    "reason": "FIX-03 measurement values retained for audit. FIX-04 only repairs the automatic benchmark gate; it does not remeasure the GLB or change the fit algorithm.",
+    "file": "evidence/aux_body_measure.json @ FIX-03 (commit bb28dfadffe0996a80053e089e7b196aaad70537)",
+    "bytes": 10112,
+    "sha256": "f268beb2cb07564d63fcfaab0a8ffca84efe01fcc1640222d0d39cb9fb83fef6",
+    "measurements": {
+      "G5": 70.017,
+      "G6": 47.962,
+      "G8": 50
+    },
+    "algorithm_precision": {
+      "max_center_error_mm": 0.0323,
+      "limit_mm": 0.1,
+      "declared_pass": true,
+      "mesh_cases": 18,
+      "pass_count": 47,
+      "fail_count": 0
+    },
+    "independent_cross_validation_delta_mm": 0.0377,
+    "defect": "production script trusted b.pass and max error only; benchmark row status did not include geometry-source assertion and null errors were filtered out of precision aggregation."
+  },
   "legacy_fix02": {
     "reason": "FIX-02 results retained for audit. FIX-02 used LS centre with RMS/sqrt(n) mislabelled as 2D centre standard error (0.00694 mm) and a G6 gate comparing GLB to the 48 mm design target. FIX-03 replaces both with A^T A covariance and benchmark-based algorithm precision.",
     "file": "evidence/aux_body_measure.json @ FIX-02 (commit 8180c59d61c9b4d5e28d77b55ff49b0736de74e3)",
@@ -297,5 +333,5 @@
       }
     ]
   },
-  "note": "FIX-03: A^T A covariance (not RMS/sqrt(n)); algorithm precision from known-centre mesh benchmarks; model deviation vs 48 mm judged at +/-0.5 mm; independent coordinate-only cross-check. G5/G6/G8 from final GLB only."
+  "note": "FIX-04: benchmark completeness is re-derived from every mesh row by scripts/aux_fit_gate.mjs; b.pass=true alone is rejected. A^T A covariance, known-centre mesh precision, +/-0.5 mm model tolerance, independent Kasa cross-check and G5/G6/G8 values are unchanged from FIX-03."
 }

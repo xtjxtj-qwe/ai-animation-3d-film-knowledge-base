@@ -8,12 +8,19 @@
 // sampling, normal noise + position jitter, wrong normals + interference, and
 // X/Y sub-millimetre centre offsets. All six true centres 48.00/48.10/48.20/
 // 48.35/48.60/47.80 are covered. Synthetic geometry only; formal GLB untouched.
+// FIX-04: narrow gate repair only. Row status, precision aggregation and the
+// overall benchmark PASS are now derived by aux_fit_gate.mjs from every row;
+// failed/unmeasured cases are never filtered out. Algorithms unchanged.
 
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { fitBodyCylinder } from './aux_cylinder_fit.mjs';
 import { meshCylinder, pedestalNoise, wrongNormals, rng } from './mesh_cylinder_bench.mjs';
+import {
+  evaluateMeshRow, evaluateFitBenchmark, ALGORITHM_PRECISION_LIMIT_MM,
+  EXPECTED_MESH_CASE_COUNT, EXPECTED_TOTAL_PASS_COUNT, REQUIRED_TRUE_CENTRES_MM,
+} from './aux_fit_gate.mjs';
 
 const TASK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const TEST_JSON = path.join(TASK, 'evidence/aux_fit_tests.json');
@@ -139,25 +146,38 @@ function meshCase(id, cxT, cyT, opts, extra = []) {
   const mc = meshCylinder(cxT, cyT, 35, -25, 25, opts);
   const pts = mc.points.concat(extra);
   const f = fitBodyCylinder(pts);
-  const err = f ? Math.hypot(f.cx - cxT, f.cy - cyT) : null;
+  const measuredFinite = !!f && Number.isFinite(f.cx) && Number.isFinite(f.cy);
+  const err = measuredFinite ? Math.hypot(f.cx - cxT, f.cy - cyT) : null;
   // Prove normals/positions come from real mesh geometry:
   //  - flat: quad centroid radius = R*cos(pi/segs) < R (polygon inradius).
   //  - smooth: averaged face normals have radialDot < 1 somewhere.
   const geomDerived = opts.shading === 'flat'
     ? mc.meta.analyticDeviation > 0.001
     : mc.meta.analyticDeviation > 0.0001;
-  check(id, geomDerived && near(err, 0, 0.10),
-    'true=(' + cxT + ',' + cyT + ') fit=' + (f ? '(' + f.cx + ',' + f.cy + ')' : 'null') +
+  const row = {
+    id, true_x_mm: cxT, true_y_mm: cyT,
+    measured_x_mm: measuredFinite ? f.cx : null,
+    measured_y_mm: measuredFinite ? f.cy : null,
+    error_mm: err,
+    supporting_normals: f?.centre?.supporting_normals ?? null,
+    ls_rms_mm: f?.centre?.ls_rms_mm ?? null,
+    uncertainty_mm: f?.centre?.uncertainty_mm ?? null,
+    shading: opts.shading, segs: opts.segs ?? 48, phase: opts.phase ?? 0,
+    triangles: mc.meta.triangles, radialDotMin: mc.meta.radialDotMin,
+    analytic_deviation: mc.meta.analyticDeviation,
+    geometry_source_pass: geomDerived,
+    status: 'FAIL',
+  };
+  // FIX-04: console assertion and JSON row status come from the same gate.
+  const evaluated = evaluateMeshRow(row, ALGORITHM_PRECISION_LIMIT_MM);
+  row.status = evaluated.status;
+  check(id, evaluated.status === 'PASS',
+    'true=(' + cxT + ',' + cyT + ') fit=' + (measuredFinite ? '(' + f.cx + ',' + f.cy + ')' : 'null') +
     ' err=' + (err !== null ? err.toFixed(4) : '-') +
     ' n=' + (f ? f.centre.supporting_normals : '-') +
-    ' shading=' + opts.shading + ' segs=' + (opts.segs || 48),
-    { id, true_x_mm: cxT, true_y_mm: cyT, measured_x_mm: f?.cx ?? null, measured_y_mm: f?.cy ?? null,
-      error_mm: err, supporting_normals: f?.centre?.supporting_normals ?? null,
-      ls_rms_mm: f?.centre?.ls_rms_mm ?? null, uncertainty_mm: f?.centre?.uncertainty_mm ?? null,
-      shading: opts.shading, segs: opts.segs ?? 48, phase: opts.phase ?? 0,
-      triangles: mc.meta.triangles, radialDotMin: mc.meta.radialDotMin,
-      analytic_deviation: mc.meta.analyticDeviation,
-      status: near(err, 0, 0.10) ? 'PASS' : 'FAIL' });
+    ' shading=' + opts.shading + ' segs=' + (opts.segs || 48) +
+    ' gate=' + evaluated.status,
+    row);
 }
 
 // M1-M6: all six required true centres, smooth mesh normals (averaged face normals)
@@ -204,29 +224,72 @@ check('M15.sparse-mesh-null',
   fitBodyCylinder(meshCylinder(0, 48, 35, -25, 25, { shading: 'smooth', segs: 5, rings: 2, seed: 25 }).points) === null,
   'segs=5 rings=2 -> null');
 
-console.log('--- MESH TEST ROWS (true / measured / error mm / samples / status) ---');
+console.log('--- MESH TEST ROWS (true / measured / error mm / samples / geometry / status) ---');
 for (const r of rows) {
   console.log([r.id, '(' + r.true_x_mm + ',' + r.true_y_mm + ')',
     (r.measured_x_mm ?? 'null') + ',' + (r.measured_y_mm ?? 'null'),
-    r.error_mm === null ? 'null' : r.error_mm.toFixed(4),
-    r.supporting_normals ?? '-', r.status].join(' | '));
+    (Number.isFinite(r.error_mm) ? r.error_mm.toFixed(4) : String(r.error_mm)),
+    r.supporting_normals ?? '-', r.geometry_source_pass, r.status].join(' | '));
 }
-const meshRows = rows.filter((r) => r.id && r.true_y_mm != null);
-const precisionErrors = meshRows.filter((r) => r.error_mm != null).map((r) => r.error_mm);
-const benchmark = {
-  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-03',
+// FIX-04: no .filter(error != null). Every mesh row participates in the gate.
+const rawErrors = rows.map((r) => r.error_mm);
+const rawMax = rawErrors.length > 0 && rawErrors.every(Number.isFinite)
+  ? +Math.max(...rawErrors).toFixed(6)
+  : null;
+const gateInput = {
+  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-04',
   purpose: 'independent benchmark with KNOWN true centres -> algorithm precision (NOT model geometric deviation)',
-  max_center_error_mm: precisionErrors.length ? +Math.max(...precisionErrors).toFixed(6) : null,
-  limit_mm: 0.10,
-  pass: precisionErrors.length > 0 && precisionErrors.every((e) => e <= 0.10),
-  mesh_cases: meshRows.length,
-  required_true_centres: [48.00, 48.10, 48.20, 48.35, 48.60, 47.80],
+  max_center_error_mm: rawMax,
+  limit_mm: ALGORITHM_PRECISION_LIMIT_MM,
+  pass: fail === 0,
+  mesh_cases: rows.length,
+  required_true_centres: REQUIRED_TRUE_CENTRES_MM,
   rows,
   pass_count: pass, fail_count: fail,
   note: 'normals derived from real triangle-mesh geometry; synthetic data only, formal GLB untouched',
 };
+const gate = evaluateFitBenchmark(gateInput, {
+  expected_mesh_case_count: EXPECTED_MESH_CASE_COUNT,
+  expected_total_pass_count: EXPECTED_TOTAL_PASS_COUNT,
+});
+gateInput.pass = gate.pass;
+const benchmark = {
+  ...gateInput,
+  mesh_case_count: gate.mesh_case_count,
+  mesh_pass_count: gate.mesh_pass_count,
+  mesh_fail_count: gate.mesh_fail_count,
+  all_mesh_cases_valid: gate.all_mesh_cases_valid,
+  required_centres_covered: gate.required_centres_covered,
+  required_centres_distinct: gate.required_centres_distinct,
+  required_centres_not_quantised: gate.required_centres_not_quantised,
+  all_errors_finite: gate.all_errors_finite,
+  all_errors_within_limit: gate.all_errors_within_limit,
+  row_status_consistent: gate.all_rows_status_consistent,
+  gate: {
+    pass: gate.pass,
+    reasons: gate.reasons,
+    expected_mesh_case_count: EXPECTED_MESH_CASE_COUNT,
+    required_centre_map: gate.required_centre_map,
+  },
+  legacy_fix03: {
+    reason: 'FIX-03 benchmark result retained for audit; FIX-04 repairs gate completeness only, not the measurement algorithm.',
+    file: 'evidence/aux_fit_tests.json @ FIX-03 (commit bb28dfadffe0996a80053e089e7b196aaad70537)',
+    task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-03',
+    bytes: 8240,
+    sha256: 'e84db147fef2d95e6b0fc512c387877858b7d3c1d3991b0b81cda4e2c14fd38f',
+    max_center_error_mm: 0.0323,
+    limit_mm: 0.10,
+    pass: true,
+    mesh_cases: 18,
+    pass_count: 47,
+    fail_count: 0,
+    defect: 'JSON row status used error only; precision aggregation filtered null errors; overall pass did not require fail_count=0.',
+  },
+};
 fs.writeFileSync(TEST_JSON, JSON.stringify(benchmark, null, 2));
-console.log('BENCHMARK max_error_mm=' + benchmark.max_center_error_mm +
-  ' pass=' + benchmark.pass + ' cases=' + benchmark.mesh_cases);
-console.log('RESULT pass=' + pass + ' fail=' + fail);
-process.exit(fail ? 1 : 0);
+console.log('BENCHMARK max_error_mm=' + gate.max_center_error_mm +
+  ' pass=' + gate.pass + ' cases=' + gate.mesh_case_count +
+  ' mesh_pass=' + gate.mesh_pass_count + ' mesh_fail=' + gate.mesh_fail_count +
+  ' reasons=' + (gate.reasons.length ? gate.reasons.join(',') : 'none'));
+console.log('RESULT pass=' + pass + ' fail=' + fail + ' gate_pass=' + gate.pass);
+process.exit((fail || !gate.pass) ? 1 : 0);

@@ -26,43 +26,43 @@ PASS D.too-few low-count
 PASS D.parallel parallel-normals
 PASS D.no-radial axial-only
 PASS D.coincident coincident
-PASS M1.smooth.48.00 true=(0,48) fit=(0,48) err=0.0000 n=288 shading=smooth segs=48
-PASS M2.smooth.48.10 true=(0,48.1) fit=(0,48.1) err=0.0000 n=288 shading=smooth segs=48
-PASS M3.smooth.48.20 true=(0,48.2) fit=(0,48.2) err=0.0000 n=288 shading=smooth segs=48
-PASS M4.smooth.48.35 true=(0,48.35) fit=(0,48.35) err=0.0000 n=216 shading=smooth segs=36
-PASS M5.smooth.48.60 true=(0,48.6) fit=(0,48.6) err=0.0000 n=384 shading=smooth segs=64
-PASS M6.smooth.47.80 true=(0,47.8) fit=(0,47.8) err=0.0000 n=240 shading=smooth segs=40
-PASS M7.flat.24 true=(0,48.2) fit=(0,48.2) err=0.0000 n=120 shading=flat segs=24
-PASS M8.flat.48 true=(0,48.2) fit=(0,48.2) err=0.0000 n=240 shading=flat segs=48
-PASS M9.flat.96 true=(0,48.2) fit=(0,48.2) err=0.0000 n=480 shading=flat segs=96
-PASS M10.flat.phase true=(0,48.6) fit=(0,48.6) err=0.0000 n=320 shading=flat segs=64
-PASS M10b.smooth.phase true=(0,48.35) fit=(0,48.35) err=0.0000 n=216 shading=smooth segs=36
-PASS M11.nonuniform true=(0,47.8) fit=(-0.0323,47.8) err=0.0323 n=384 shading=smooth segs=64
-PASS M12.noise.jitter.xy true=(0.25,48.35) fit=(0.2459,48.354) err=0.0057 n=336 shading=smooth segs=56
-PASS M12b.noise.flat true=(-0.35,48.2) fit=(-0.3485,48.202) err=0.0025 n=320 shading=flat segs=64
-PASS M13.interference true=(0,48) fit=(0,48) err=0.0000 n=288 shading=smooth segs=48
-PASS M14a.xy true=(0.25,48) fit=(0.25,48) err=0.0000 n=384 shading=smooth segs=64
-PASS M14b.xy true=(-0.35,48) fit=(-0.35,48) err=0.0000 n=384 shading=smooth segs=64
-PASS M14c.xy true=(0.1,48.25) fit=(0.1,48.25) err=0.0000 n=384 shading=smooth segs=64
+PASS M1.smooth.48.00 true=(0,48) fit=(0,48) err=0.0000 n=288 shading=smooth segs=48 gate=PASS
+PASS M2.smooth.48.10 true=(0,48.1) fit=(0,48.1) err=0.0000 n=288 shading=smooth segs=48 gate=PASS
+PASS M3.smooth.48.20 true=(0,48.2) fit=(0,48.2) err=0.0000 n=288 shading=smooth segs=48 gate=PASS
+PASS M4.smooth.48.35 true=(0,48.35) fit=(0,48.35) err=0.0000 n=216 shading=smooth segs=36 gate=PASS
+PASS M5.smooth.48.60 true=(0,48.6) fit=(0,48.6) err=0.0000 n=384 shading=smooth segs=64 gate=PASS
+PASS M6.smooth.47.80 true=(0,47.8) fit=(0,47.8) err=0.0000 n=240 shading=smooth segs=40 gate=PASS
+PASS M7.flat.24 true=(0,48.2) fit=(0,48.2) err=0.0000 n=120 shading=flat segs=24 gate=PASS
+PASS M8.flat.48 true=(0,48.2) fit=(0,48.2) err=0.0000 n=240 shading=flat segs=48 gate=PASS
+PASS M9.flat.96 true=(0,48.2) fit=(0,48.2) err=0.0000 n=480 shading=flat segs=96 gate=PASS
+PASS M10.flat.phase true=(0,48.6) fit=(0,48.6) err=0.0000 n=320 shading=flat segs=64 gate=PASS
+PASS M10b.smooth.phase true=(0,48.35) fit=(0,48.35) err=0.0000 n=216 shading=smooth segs=36 gate=PASS
+PASS M11.nonuniform true=(0,47.8) fit=(-0.0323,47.8) err=0.0323 n=384 shading=smooth segs=64 gate=PASS
+PASS M12.noise.jitter.xy true=(0.25,48.35) fit=(0.2459,48.354) err=0.0057 n=336 shading=smooth segs=56 gate=PASS
+PASS M12b.noise.flat true=(-0.35,48.2) fit=(-0.3485,48.202) err=0.0025 n=320 shading=flat segs=64 gate=PASS
+PASS M13.interference true=(0,48) fit=(0,48) err=0.0000 n=288 shading=smooth segs=48 gate=PASS
+PASS M14a.xy true=(0.25,48) fit=(0.25,48) err=0.0000 n=384 shading=smooth segs=64 gate=PASS
+PASS M14b.xy true=(-0.35,48) fit=(-0.35,48) err=0.0000 n=384 shading=smooth segs=64 gate=PASS
+PASS M14c.xy true=(0.1,48.25) fit=(0.1,48.25) err=0.0000 n=384 shading=smooth segs=64 gate=PASS
 PASS M15.sparse-mesh-null segs=5 rings=2 -> null
---- MESH TEST ROWS (true / measured / error mm / samples / status) ---
-M1.smooth.48.00 | (0,48) | 0,48 | 0.0000 | 288 | PASS
-M2.smooth.48.10 | (0,48.1) | 0,48.1 | 0.0000 | 288 | PASS
-M3.smooth.48.20 | (0,48.2) | 0,48.2 | 0.0000 | 288 | PASS
-M4.smooth.48.35 | (0,48.35) | 0,48.35 | 0.0000 | 216 | PASS
-M5.smooth.48.60 | (0,48.6) | 0,48.6 | 0.0000 | 384 | PASS
-M6.smooth.47.80 | (0,47.8) | 0,47.8 | 0.0000 | 240 | PASS
-M7.flat.24 | (0,48.2) | 0,48.2 | 0.0000 | 120 | PASS
-M8.flat.48 | (0,48.2) | 0,48.2 | 0.0000 | 240 | PASS
-M9.flat.96 | (0,48.2) | 0,48.2 | 0.0000 | 480 | PASS
-M10.flat.phase | (0,48.6) | 0,48.6 | 0.0000 | 320 | PASS
-M10b.smooth.phase | (0,48.35) | 0,48.35 | 0.0000 | 216 | PASS
-M11.nonuniform | (0,47.8) | -0.0323,47.8 | 0.0323 | 384 | PASS
-M12.noise.jitter.xy | (0.25,48.35) | 0.2459,48.354 | 0.0057 | 336 | PASS
-M12b.noise.flat | (-0.35,48.2) | -0.3485,48.202 | 0.0025 | 320 | PASS
-M13.interference | (0,48) | 0,48 | 0.0000 | 288 | PASS
-M14a.xy | (0.25,48) | 0.25,48 | 0.0000 | 384 | PASS
-M14b.xy | (-0.35,48) | -0.35,48 | 0.0000 | 384 | PASS
-M14c.xy | (0.1,48.25) | 0.1,48.25 | 0.0000 | 384 | PASS
-BENCHMARK max_error_mm=0.0323 pass=true cases=18
-RESULT pass=47 fail=0
+--- MESH TEST ROWS (true / measured / error mm / samples / geometry / status) ---
+M1.smooth.48.00 | (0,48) | 0,48 | 0.0000 | 288 | true | PASS
+M2.smooth.48.10 | (0,48.1) | 0,48.1 | 0.0000 | 288 | true | PASS
+M3.smooth.48.20 | (0,48.2) | 0,48.2 | 0.0000 | 288 | true | PASS
+M4.smooth.48.35 | (0,48.35) | 0,48.35 | 0.0000 | 216 | true | PASS
+M5.smooth.48.60 | (0,48.6) | 0,48.6 | 0.0000 | 384 | true | PASS
+M6.smooth.47.80 | (0,47.8) | 0,47.8 | 0.0000 | 240 | true | PASS
+M7.flat.24 | (0,48.2) | 0,48.2 | 0.0000 | 120 | true | PASS
+M8.flat.48 | (0,48.2) | 0,48.2 | 0.0000 | 240 | true | PASS
+M9.flat.96 | (0,48.2) | 0,48.2 | 0.0000 | 480 | true | PASS
+M10.flat.phase | (0,48.6) | 0,48.6 | 0.0000 | 320 | true | PASS
+M10b.smooth.phase | (0,48.35) | 0,48.35 | 0.0000 | 216 | true | PASS
+M11.nonuniform | (0,47.8) | -0.0323,47.8 | 0.0323 | 384 | true | PASS
+M12.noise.jitter.xy | (0.25,48.35) | 0.2459,48.354 | 0.0057 | 336 | true | PASS
+M12b.noise.flat | (-0.35,48.2) | -0.3485,48.202 | 0.0025 | 320 | true | PASS
+M13.interference | (0,48) | 0,48 | 0.0000 | 288 | true | PASS
+M14a.xy | (0.25,48) | 0.25,48 | 0.0000 | 384 | true | PASS
+M14b.xy | (-0.35,48) | -0.35,48 | 0.0000 | 384 | true | PASS
+M14c.xy | (0.1,48.25) | 0.1,48.25 | 0.0000 | 384 | true | PASS
+BENCHMARK max_error_mm=0.0323 pass=true cases=18 mesh_pass=18 mesh_fail=0 reasons=none
+RESULT pass=47 fail=0 gate_pass=true

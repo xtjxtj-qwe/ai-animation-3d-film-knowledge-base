@@ -129,6 +129,25 @@
 
 辅助结果不作为冻结 `geometry_check.json` 的替代；两者并列提交，供独立审核裁定。
 
+### 5.2.1 FIX-04 门禁完整性修复（窄范围）
+
+FIX-04 **只修正自动门禁的 PASS 判定**，不重新建模、不重新导出 GLB、不重新运行 Sculta/Blender/Three.js/WebGL，也不改测量算法。FIX-03 的 47 项测试与 G5/G6/G8 数值保持不变；修复的是“测试 FAIL 却写 JSON PASS”和“生产脚本只信 `pass=true`”的门禁漏洞。
+
+| 项 | FIX-04 结果 |
+|---|---|
+| 分支 / 基线 | `tools/sculta-foundation-03-bearing-housing-01-stage-b-01-fix-04` / `bb28dfadffe0996a80053e089e7b196aaad70537` |
+| 新增门禁模块 | `scripts/aux_fit_gate.mjs`：`evaluateMeshRow()` + `evaluateFitBenchmark()`，从每一行重算 PASS |
+| 测试脚本修复 | `scripts/test_aux_cylinder_fit.mjs`：JSON 单项 status 与控制台断言共用同一判定；新增 `geometry_source_pass`；精度汇总不再 `.filter(error != null)` |
+| 生产脚本修复 | `scripts/aux_body_measure.mjs`：读取 `aux_fit_tests.json` 后独立重算 18 行完整性、六中心覆盖/可区分/未量化、逐项与整体一致性；`b.pass=true` 不再单独解锁 G6 |
+| 正向测试 | 47/47 原算法测试 PASS；18/18 网格用例 PASS；`max_center_error_mm=0.0323 ≤0.10`；gate reasons=none |
+| 负向测试 | `scripts/test_aux_fit_gate.mjs`：15/15 PASS（null / NaN / Infinity 误差、单项 FAIL、`fail_count=1`、用例缺失、中心缺失、`pass=true` 与逐项矛盾、`pass=false` 数据全过、超差、几何来源断言失败、中心量化重复、最大值不一致、limit 不一致）|
+| 生产二次门禁 | `benchmark_gate_pass=true`、`gate_reasons=[]`；G6 保持 OBSERVED；若任一门禁失败，G6 写 NOT_TESTED，G5/G8 各自状态保留 |
+| 历史保留 | `evidence/aux_fit_tests.json:legacy_fix03` 与 `evidence/aux_body_measure.json:legacy_fix03` 固化 FIX-03 结果及原始 SHA256 |
+
+**门禁判定口径**：`fail_count===0`、18 个预期网格 ID 齐全且唯一、18/18 逐项 PASS、所有 `true/measured/error` 有限、误差均 `≤0.10 mm`、六个要求中心 48.00/48.10/48.20/48.35/48.60/47.80 均有有效记录且测量中心两两可区分、非整数中心未被量化为整数、声明的最大误差与逐行重算一致、`pass` 字段与逐项状态一致。任一条件不满足 → `algorithmPrecision.overall_pass=false` → G6 `NOT_TESTED`。
+
+交叉验证差值 `0.0377 mm` 仍独立报告，未混入合成基准最大误差。`geometry_check.json` 仍 `NOT_TESTED`、`validate_evidence` 仍 `FAIL`，FIX-04 未注入冻结 manifest，未修改 Stage A ±0.5 mm 验收容差。
+
 ### 5.3 旧辅助测量结果（FIX-01 前，仅历史留档，不作为指标结论）
 
 | ID | 指标 | 实测 | 方法 | 弃用原因 |
@@ -201,15 +220,19 @@
 | evidence/raw/sculta/exit_code.txt | 1 | `5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9` |
 | evidence/raw/sculta/run_meta.json | 690 | `fd2b5a26a0375b003168d19c4070058f25c8fa3ffbc99ca3cecb42d5fd02d6b7` |
 | evidence/raw/sculta/bearing_housing.glb | 51396 | `e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89` |
-| evidence/geometry_check.json | 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11`（冻结，FIX-03 未改）|
-| evidence/aux_body_measure.json | 10112 | `f268beb2cb07564d63fcfaab0a8ffca84efe01fcc1640222d0d39cb9fb83fef6`（FIX-03 协方差/精度分离/交叉验证后）|
-| evidence/aux_fit_tests.json | 8240 | `e84db147fef2d95e6b0fc512c387877858b7d3c1d3991b0b81cda4e2c14fd38f`（FIX-03 网格基准结构化证据）|
-| scripts/aux_cylinder_fit.mjs | 16463 | `98dcf6f5148cf309385e379ac9cb5607f2e045222b4c684a8688e2e5434e296e`（FIX-03 AᵀA 协方差 + 独立 Kàsa 拟合）|
-| scripts/test_aux_cylinder_fit.mjs | 11144 | `00ca95a8f17b42526137e226ac8b2cefcdcb7523eb83f2fc81306d867e83f421`（FIX-03 47 项算法测试，含 19 项真实网格）|
-| scripts/mesh_cylinder_bench.mjs | 7577 | `a621c12fb381e5f60a2ee4f150c7074e047de596c50dcbdc0c8a607fb2402d62`（FIX-03 新增：真实三角网格生成器）|
-| scripts/aux_body_measure.mjs | 14256 | `a2a4787e7e156b30652b09bead17a8e9354f6a48ca15e0b25e50372591091d5d`（FIX-03 精度/偏差分离）|
-| evidence/aux_body_measure_run.txt | 325 | `206bdda57a3ab9dc4ff2ada8fdfb49f15965c61d0cbcaf2d9d3fd70bc1df8d82`（FIX-03 测量运行输出）|
-| evidence/aux_fit_tests_run.txt | 3619 | `c1dfc64041469ea2462f1eba4f483bf9bb6e700432bed1308538497599aae772`（FIX-03 47 项测试原始日志，含逐行真值/实测/误差/样本）|
+| evidence/geometry_check.json | 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11`（冻结，FIX-04 未改）|
+| evidence/aux_body_measure.json | 11717 | `75daede1abc12ba3d0d45e48cf55d2b55a22851d19b2073fa2ee5f007cb7d7be`（FIX-04 二次门禁 + `legacy_fix03`）|
+| evidence/aux_fit_tests.json | 10850 | `e6c953edbbcc8dd9e3c9a45253ca53b61571564747539040b96ffe2c37c261c3`（FIX-04 门禁字段 + `legacy_fix03`）|
+| evidence/aux_fit_gate_tests.json | 5072 | `3713803a1205514da72ae71f54d28af8127780dc881794438aa9501a1b635602`（FIX-04 门禁正负向测试结果）|
+| evidence/aux_fit_gate_tests_run.txt | 2893 | `9fca8083715da5b3a5b7941f2521344a144aa861966f6bb7052455ba762c2b54`（FIX-04 门禁测试原始日志）|
+| scripts/aux_cylinder_fit.mjs | 16463 | `98dcf6f5148cf309385e379ac9cb5607f2e045222b4c684a8688e2e5434e296e`（FIX-03 AᵀA 协方差 + 独立 Kàsa 拟合；FIX-04 未改）|
+| scripts/test_aux_cylinder_fit.mjs | 13752 | `6c0860f87f4dd6049360bf088a1a64eb84cbfd1440f3f0d575c27578942f0da8`（FIX-04 47 项测试 + 统一逐项/整体门禁）|
+| scripts/mesh_cylinder_bench.mjs | 7577 | `a621c12fb381e5f60a2ee4f150c7074e047de596c50dcbdc0c8a607fb2402d62`（FIX-03 真实三角网格生成器；FIX-04 未改）|
+| scripts/aux_fit_gate.mjs | 8402 | `bc57a1264e554ce517bc144b1fcd3ae8a3e82ff99c13536257983a756fda7f88`（FIX-04 纯函数门禁）|
+| scripts/test_aux_fit_gate.mjs | 4474 | `b27f32d90cc02613d80c4a0b71a17df81d73510f56ac8d5330cc900f52f6f55b`（FIX-04 15 项门禁正负向测试）|
+| scripts/aux_body_measure.mjs | 16859 | `82af1cd36c1f79f0f518657fdbc3bed810304b4b36f6cb015694c3f98b62d99b`（FIX-04 生产二次门禁）|
+| evidence/aux_body_measure_run.txt | 388 | `938d6e7311e29b6d60ae1985b677e6311332cd89701c178aa59170b8f403474c`（FIX-04 测量运行输出）|
+| evidence/aux_fit_tests_run.txt | 3989 | `dc87dd8262181d261e2cef4d16eab4b8f553a1ef3867e56189074839d1088f85`（FIX-04 47 项测试原始日志，含逐行真值/实测/误差/几何来源/状态）|
 | evidence/blender/run.log | 256 | `fdc956549c5aaf44cf37b20591b82db0c721507faa1bd1f01042f302b6438027` |
 | evidence/blender_import.json | 915 | `c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd` |
 | evidence/threejs/run.log | 68 | `ccbe87f1bbc8fe93b1af039e44fd5969ffcd621cd2c6bcff79218898432725d1` |

@@ -1,0 +1,21 @@
+FIX-04 GATE TESTS (official benchmark read-only)
+SOURCE=evidence/aux_fit_tests.json
+SOURCE_BYTES=10850
+SOURCE_SHA256=e6c953edbbcc8dd9e3c9a45253ca53b61571564747539040b96ffe2c37c261c3
+--- CASES ---
+G01.all_valid | expected=true | actual=true | result=PASS | reasons=none | all rows valid and declared pass=true
+G02.null_error | expected=false | actual=false | result=PASS | reasons=mesh_cases_not_all_valid,row_status_inconsistent,errors_not_all_finite,errors_not_all_within_limit,declared_max_error_mismatch | one mesh error_mm=null
+G03.nan_error | expected=false | actual=false | result=PASS | reasons=mesh_cases_not_all_valid,row_status_inconsistent,errors_not_all_finite,errors_not_all_within_limit,declared_max_error_mismatch | one mesh error_mm=NaN
+G04.row_status_fail | expected=false | actual=false | result=PASS | reasons=mesh_cases_not_all_valid,row_status_inconsistent | one mesh row status=FAIL
+G05.fail_count_one | expected=false | actual=false | result=PASS | reasons=fail_count_not_zero,total_test_count_mismatch | fail_count=1 while errors stay valid
+G06.case_count_short | expected=false | actual=false | result=PASS | reasons=mesh_case_count_mismatch,expected_mesh_ids_missing,mesh_cases_not_all_valid | one mesh case missing
+G07.required_centre_missing | expected=false | actual=false | result=PASS | reasons=required_centres_not_covered,required_centres_not_distinct,required_centres_quantised_to_integer | required centre 48.60 absent
+G08.declared_true_row_fail | expected=false | actual=false | result=PASS | reasons=mesh_cases_not_all_valid,row_status_inconsistent | declared pass=true but a row status is FAIL
+G09.declared_false_data_pass | expected=false | actual=false | result=PASS | reasons=declared_pass_not_true | declared pass=false while all rows are valid
+G10.error_over_limit | expected=false | actual=false | result=PASS | reasons=mesh_cases_not_all_valid,row_status_inconsistent,errors_not_all_within_limit | one mesh error_mm=0.11 mm
+G11.geometry_source_false | expected=false | actual=false | result=PASS | reasons=mesh_cases_not_all_valid,row_status_inconsistent | geometry-source assertion fails but row status stays PASS
+G12.infinity_error | expected=false | actual=false | result=PASS | reasons=mesh_cases_not_all_valid,row_status_inconsistent,errors_not_all_finite,errors_not_all_within_limit,declared_max_error_mismatch | one mesh error_mm=Infinity
+G13.centre_quantised_duplicate | expected=false | actual=false | result=PASS | reasons=required_centres_not_distinct,required_centres_quantised_to_integer | 48.10 centre quantised to 48.00
+G14.declared_max_mismatch | expected=false | actual=false | result=PASS | reasons=declared_max_error_mismatch | declared max error disagrees with rows
+G15.limit_mismatch | expected=false | actual=false | result=PASS | reasons=limit_mismatch | declared limit differs from gate limit
+RESULT pass=15 fail=0 total=15
