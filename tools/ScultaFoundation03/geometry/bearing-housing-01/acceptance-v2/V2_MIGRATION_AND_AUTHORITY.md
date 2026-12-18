@@ -12,7 +12,7 @@
 | 版本标识 | 无显式版本号；Stage A 归档基线 `a068e886…` | `acceptance_version=V2.0.0-DRAFT-1` |
 | 项目 ID | G1–G15、T1–T11、G0 | `GEO-*` / `HOLE-*` / `MOUNT-*` / `CONN-*` / `TOPO-*` / `EXPORT-*` / `BLENDER-*` / `GLTF-*` / `WEBGL-*`（稳定 ID，见 JSON） |
 | 输入清单 | `evidence_manifest.json` 11 项必需文件 | `input_artifacts`：GLB `e5087d3f…`、`.sculta` `287a3794…`、运行时基线 |
-| 证据引用 | `evidence/*` 冻结文件 | `evidence.levels` + `evidence.records`（独立清单） |
+| 证据引用 | `evidence/*` 冻结文件 | `evidence.levels` + `evidence.records`（独立清单，含 `record_type` / 溯源字段）；验收项分 `historical_context_refs` 与 `evidence_refs` |
 | 测量结果 | `geometry_check.json`（NOT_TESTED） | V2 结果项（本轮全部 NOT_TESTED，无 FRESH） |
 | 状态 | 几何 `NOT_TESTED` / manifest `FAIL` / Stage B `PARTIAL` | 全部强制项 `NOT_TESTED` / 总体 `NOT_TESTED` |
 | 总体规则 | `overall=FAIL→NOT_TESTED→PASS`（Stage A §4） | `summary.overall_logic.order`（fail-closed，见契约 §5） |
@@ -36,18 +36,24 @@
 
 ## 3. 证据迁移规则
 
-### 3.1 新鲜度标签
+### 3.1 新鲜度标签与两类引用字段
 
 - `HISTORICAL`：本轮登记的全部 11 条证据记录均为历史证据（V1 冻结 + FIX-01～07 补充）。它们只能作为参考/交叉验证，**不得**在 V2 执行中被标为 `FRESH`。
 - `FRESH`：仅当 V2 经用户授权、对**锁定 GLB** 实际执行测量/检查后产生的结果，才可标 `FRESH`。本轮没有 `FRESH` 记录。
 - 禁止把历史补充测量结果（FIX-05 拟合法线、FIX-06 截面圆、FIX-07 WebGL）伪装成新执行结果。
+- 验收项设**两个严格分离的引用字段**：
+  - `historical_context_refs`：只放历史 V1/FIX 证据，仅供历史对照、背景说明与审计；**不得用于满足当前 V2 的必需证据等级，不得因存在历史参考就把项目标为 PASS**。本轮 40 项中 29 项含此字段。
+  - `evidence_refs`：只放实际用于当前 V2 判定的证据；本轮 V2 未执行，40 项全部为空数组。后续只有 `FRESH` 结果写入此处。
 
 ### 3.2 同源 GLB 事实
 
 FIX-05、FIX-06、FIX-07 以及 V1 冻结检查器都读**同一份正式 GLB**（SHA256 `e5087d3f…`）。因此：
 
 - 多条算法结果 = 同一模型上的算法交叉验证，**不是多个独立模型来源**。
-- 证据等级上：FIX-05/06 为 E3（独立几何测量，但同源），FIX-07 WebGL 为 E6；Scuta observation 为 E2。
+- 证据分类上（见 JSON `evidence.records[].level` / `record_type`）：FIX-05/06 为 E3 `independent_measurement`，FIX-07 WebGL 为 E6 `render_result`，Sculta stdout 为 E2 `engine_output`。
+- 三条历史记录**已校正分类**，不得误标：`bearing_housing.glb` 为 `INPUT_ARTIFACT` / `tested_artifact`（被测工件，身份与 SHA256 锁定在 `input_artifacts.formal_glb`，**不是 E1 原始设计输入**）；`geometry_check.json` 为 `DERIVED_RESULT` / `generated_check_result`、`evidence_manifest.json` 为 `DERIVED_RESULT` / `generated_validation_result`（**均为生成的检查结果，不是 Sculta 原始引擎输出 E2**）。原始引擎输出仅 `evidence/raw/sculta/stdout.txt`（E2）。
+- 非证据分类（`INPUT_ARTIFACT` / `DERIVED_RESULT`）**不得用于满足任何 E1–E6 的 `required_evidence_levels`**。对应 `EXPORT-001` 要求 `INPUT_ARTIFACT`，而非 E1。
+- 每条证据记录均含 `source` / `purpose` / `proves` / `cannot_prove`，说明来源、用途、能证明与不能证明。
 - V2 新增的 E4（独立拓扑/贯通/连接）虽仍是同一 GLB，但方法是独立的面级复算，能补「单一引擎来源」缺口；仍不能验证物理零件或制造公差。
 
 ### 3.3 各证据等级能证明/不能证明
@@ -82,6 +88,14 @@ FIX-05、FIX-06、FIX-07 以及 V1 冻结检查器都读**同一份正式 GLB**�
 - FIX-05/06 的实测值（70.017 / 47.962 / 50.000 与 69.98518 / 48.00083 / 50.00000）**仅作历史证据**，不反向修改容差。
 - 新增指标的判据/容差标 `PROPOSED`，列于 `tolerances.proposed_pending_approval`，用户批准前不生效。
 - 独立面级自交检测能力标 `UNVERIFIED`（`tolerances.unverified`），不猜测。
+- 全部 13 项 PROPOSED 已登记于 `tolerances.proposed_pending_approval`（含判据/建议容差/依据/`PROPOSED_NOT_EFFECTIVE`），与验收项 `tolerance_source.status=PROPOSED` 项集完全一致（13↔13）；未批准前均不生效。
+
+---
+
+## 5.1 Schema 与语义检查的职责分离
+
+- `stage_b_acceptance_v2.schema.json`（结构层）：字段类型、必填、状态枚举、SHA256 格式、验收项目字段结构、非证据分类 level 枚举。它**不判定**测量真伪、ID 唯一性、40/37/3 计数、PROPOSED 项集一致、证据等级满足关系或总体状态逻辑。
+- 语义不变量 S1–S8 与负向测试 N1–N5 见 `STAGE_B_ACCEPTANCE_V2.md` §12，由独立语义检查负责；本轮只定义规约，**未新增正式可执行验收器**。不得声称 JSON Schema 单独完成了语义校验。
 
 ---
 

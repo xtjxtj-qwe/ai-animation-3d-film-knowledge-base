@@ -55,14 +55,33 @@
       "category": "geometry",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 120, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G1 (line 21)", "note": "Inherited unchanged; not widened." },
-      "v1_check_ids": ["G1"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 120,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G1 (line 21)",
+        "note": "Inherited unchanged; not widened."
+      },
+      "v1_check_ids": [
+        "G1"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Independent full GLB POSITION bbox along glTF X; metres x1000 to mm.",
       "method_version": "V2-SPEC-1.0 / bbox-X",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical V1 observed=120 (G1) is referenced but is not a V2 result."
     },
@@ -72,14 +91,33 @@
       "category": "geometry",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 50, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G2 (line 22)", "note": "Inherited unchanged." },
-      "v1_check_ids": ["G2"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 50,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G2 (line 22)",
+        "note": "Inherited unchanged."
+      },
+      "v1_check_ids": [
+        "G2"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Independent full GLB POSITION bbox along glTF Z; metres x1000 to mm.",
       "method_version": "V2-SPEC-1.0 / bbox-Z",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical V1 observed=50 (G2)."
     },
@@ -89,14 +127,33 @@
       "category": "geometry",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 12, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G4 (line 23)", "note": "Inherited unchanged." },
-      "v1_check_ids": ["G4"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 12,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G4 (line 23)",
+        "note": "Inherited unchanged."
+      },
+      "v1_check_ids": [
+        "G4"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Plane spacing of horizontal-normal vertices outside |X|>40 in the final GLB.",
       "method_version": "V2-SPEC-1.0 / plane-spacing",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical V1 observed=12 (G4)."
     },
@@ -106,15 +163,35 @@
       "category": "geometry",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 70, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G5 (line 24)", "note": "Inherited unchanged; MUST NOT be widened because of V1 wall-extent failure." },
-      "v1_check_ids": ["G5"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 70,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G5 (line 24)",
+        "note": "Inherited unchanged; MUST NOT be widened because of V1 wall-extent failure."
+      },
+      "v1_check_ids": [
+        "G5"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "MUST use an independent method that does not rely on the V1 wall-extent normal-extremum rule: triangle-plane section circles (FIX-06 reference) or target-independent radial-normal least squares (FIX-05 reference). Both share the same GLB and are algorithm cross-checks, not independent models.",
       "method_version": "V2-SPEC-1.0 / section-circle-or-radial-LS",
       "must_not_use_v1_wall_extent_method": true,
-      "evidence_refs": ["EV-FIX05-AUX", "EV-FIX06-IND"],
+      "historical_context_refs": [
+        "EV-FIX05-AUX",
+        "EV-FIX06-IND"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical values FIX-05=70.017 / FIX-06=69.98518 are within +/-0.5 but are HISTORICAL, not V2 results."
     },
@@ -124,15 +201,35 @@
       "category": "geometry",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 50, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G8 (line 27)", "note": "Inherited unchanged." },
-      "v1_check_ids": ["G8"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 50,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G8 (line 27)",
+        "note": "Inherited unchanged."
+      },
+      "v1_check_ids": [
+        "G8"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Independent glTF Z extent of body-wall triangles selected by an axis/method independent of the V1 wall-extent extremum rule.",
       "method_version": "V2-SPEC-1.0 / body-z-extent",
       "must_not_use_v1_wall_extent_method": true,
-      "evidence_refs": ["EV-FIX05-AUX", "EV-FIX06-IND"],
+      "historical_context_refs": [
+        "EV-FIX05-AUX",
+        "EV-FIX06-IND"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical FIX-05/06 both=50.000."
     },
@@ -142,15 +239,35 @@
       "category": "geometry",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 48, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G6 (line 25)", "note": "Inherited unchanged." },
-      "v1_check_ids": ["G6"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 48,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G6 (line 25)",
+        "note": "Inherited unchanged."
+      },
+      "v1_check_ids": [
+        "G6"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Independent section-circle centre or radial-normal LS centre in the final GLB; must not use the V1 wall-extent midpoint rule.",
       "method_version": "V2-SPEC-1.0 / section-circle-centre-or-radial-LS",
       "must_not_use_v1_wall_extent_method": true,
-      "evidence_refs": ["EV-FIX05-AUX", "EV-FIX06-IND"],
+      "historical_context_refs": [
+        "EV-FIX05-AUX",
+        "EV-FIX06-IND"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical FIX-05=47.962 / FIX-06=48.00083 within +/-0.5."
     },
@@ -160,14 +277,32 @@
       "category": "geometry",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "number", "value": 0, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: V2 added; no standalone Stage A item", "note": "Proposed tolerance 0.5 mm by analogy with G6/G15; requires user approval. Do not treat as effective until approved." },
+      "target": {
+        "kind": "number",
+        "value": 0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: V2 added; no standalone Stage A item",
+        "note": "Proposed tolerance 0.5 mm by analogy with G6/G15; requires user approval. Do not treat as effective until approved."
+      },
       "v1_check_ids": [],
-      "required_evidence_levels": ["E3"],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "X coordinate of independently fitted body axis/section-circle centre.",
       "method_version": "V2-SPEC-1.0 / axis-x",
-      "evidence_refs": ["EV-FIX05-AUX", "EV-FIX06-IND"],
+      "historical_context_refs": [
+        "EV-FIX05-AUX",
+        "EV-FIX06-IND"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added and not executed. Historical centre_x_median=0 is reference only."
     },
@@ -177,14 +312,32 @@
       "category": "informational",
       "mandatory": false,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 83, "unit": "mm" },
-      "tolerance": { "kind": "none", "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 note (line 35): G3 informational", "note": "Informational only; no pass/fail tolerance." },
-      "v1_check_ids": ["G3"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 83,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "none",
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 note (line 35): G3 informational",
+        "note": "Informational only; no pass/fail tolerance."
+      },
+      "v1_check_ids": [
+        "G3"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Body top minus base bottom; recorded for reference.",
       "method_version": "V2-SPEC-1.0 / bbox-Y",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_APPLICABLE",
       "status_rationale": "Diagnostic/informational item; excluded from mandatory count and from overall PASS gate by design."
     },
@@ -194,14 +347,33 @@
       "category": "geometry",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 2, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G13 (line 32); MODEL_SPEC.md §5 (lines 51-56)", "note": "Must be reported as native chamfer/geometric approximation; never as fillet." },
-      "v1_check_ids": ["G13"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 2,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G13 (line 32); MODEL_SPEC.md §5 (lines 51-56)",
+        "note": "Must be reported as native chamfer/geometric approximation; never as fillet."
+      },
+      "v1_check_ids": [
+        "G13"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Inward offset of corner horizontal-plane vertices from the rectangular corner in the final GLB.",
       "method_version": "V2-SPEC-1.0 / corner-offset",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical G13=2."
     },
@@ -211,14 +383,33 @@
       "category": "bore",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 30, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G7 (line 26)", "note": "Inherited unchanged." },
-      "v1_check_ids": ["G7"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 30,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G7 (line 26)",
+        "note": "Inherited unchanged."
+      },
+      "v1_check_ids": [
+        "G7"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Independent bore-wall circle fit at multiple stations from final GLB triangles.",
       "method_version": "V2-SPEC-1.0 / bore-circle-fit",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical G7=30."
     },
@@ -228,13 +419,28 @@
       "category": "bore",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "continuous_open_channel_along_full_body_axis" },
-      "tolerance": { "kind": "criterion", "value": "no_blocking_surface_at_any_station" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: V2 replaces the V1 gap where through-continuity was only implied by components=1 + section loops", "note": "Criterion proposed; acceptance standard requires user approval. A single circular section is NOT sufficient." },
-      "v1_check_ids": ["T8"],
-      "required_evidence_levels": ["E4"],
+      "target": {
+        "kind": "criterion",
+        "value": "continuous_open_channel_along_full_body_axis"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "no_blocking_surface_at_any_station"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: V2 replaces the V1 gap where through-continuity was only implied by components=1 + section loops",
+        "note": "Criterion proposed; acceptance standard requires user approval. A single circular section is NOT sufficient."
+      },
+      "v1_check_ids": [
+        "T8"
+      ],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Independent mesh-based axial sweep / ray test across the full body width, checking every station for an unobstructed channel; not a single-section circle.",
       "method_version": "V2-SPEC-1.0 / axial-sweep",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; no independent V2 execution. V1 T8 observed=2 loops is historical and insufficient for continuity."
@@ -245,13 +451,26 @@
       "category": "bore",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "no_local_cap_or_partial_plug" },
-      "tolerance": { "kind": "criterion", "value": "zero_blocking_triangles_inside_channel" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: V2 added", "note": "Requires user approval." },
+      "target": {
+        "kind": "criterion",
+        "value": "no_local_cap_or_partial_plug"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "zero_blocking_triangles_inside_channel"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: V2 added",
+        "note": "Requires user approval."
+      },
       "v1_check_ids": [],
-      "required_evidence_levels": ["E4"],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Interior-surface/triangulation inspection of the channel for caps or partial plugs.",
       "method_version": "V2-SPEC-1.0 / channel-inner-surface",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed."
@@ -262,13 +481,31 @@
       "category": "bore",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "pair", "x_mm": 0, "height_mm": 48, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: by analogy with G6/G11/G12", "note": "Requires user approval." },
-      "v1_check_ids": ["G6"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "pair",
+        "x_mm": 0,
+        "height_mm": 48,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: by analogy with G6/G11/G12",
+        "note": "Requires user approval."
+      },
+      "v1_check_ids": [
+        "G6"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Centre of independently fitted bore circles at multiple stations in the final GLB.",
       "method_version": "V2-SPEC-1.0 / bore-centre",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed."
@@ -279,13 +516,28 @@
       "category": "bore",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "axis_parallel_to_body_axis_gltf_Z" },
-      "tolerance": { "kind": "PROPOSED_ANGLE", "value_deg": 1.0, "note": "Proposed angular deviation <=1.0 deg; requires user approval." },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: V2 added", "note": "Requires user approval." },
+      "target": {
+        "kind": "criterion",
+        "value": "axis_parallel_to_body_axis_gltf_Z"
+      },
+      "tolerance": {
+        "kind": "PROPOSED_ANGLE",
+        "value_deg": 1,
+        "note": "Proposed angular deviation <=1.0 deg; requires user approval."
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: V2 added",
+        "note": "Requires user approval."
+      },
       "v1_check_ids": [],
-      "required_evidence_levels": ["E3", "E4"],
+      "required_evidence_levels": [
+        "E3",
+        "E4"
+      ],
       "measurement_method": "Fit bore axis vector from circle centres across stations; compare to glTF Z direction.",
       "method_version": "V2-SPEC-1.0 / bore-axis-vector",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed."
@@ -296,14 +548,30 @@
       "category": "mount",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "integer", "value": 4 },
-      "tolerance": { "kind": "exact" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G9 (line 28): exact", "note": "Exact integer count; no tolerance." },
-      "v1_check_ids": ["G9"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "integer",
+        "value": 4
+      },
+      "tolerance": {
+        "kind": "exact"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G9 (line 28): exact",
+        "note": "Exact integer count; no tolerance."
+      },
+      "v1_check_ids": [
+        "G9"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Count independent cylindrical wall clusters in the final GLB.",
       "method_version": "V2-SPEC-1.0 / hole-cluster-count",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical G9=4."
     },
@@ -313,14 +581,33 @@
       "category": "mount",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 10, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G10 (line 29)", "note": "Inherited unchanged." },
-      "v1_check_ids": ["G10"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 10,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G10 (line 29)",
+        "note": "Inherited unchanged."
+      },
+      "v1_check_ids": [
+        "G10"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Mean of four independently fitted hole diameters in the final GLB.",
       "method_version": "V2-SPEC-1.0 / mount-diameter",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical G10=10."
     },
@@ -330,14 +617,33 @@
       "category": "mount",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "signed_pair", "abs_value": 45, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G11 (line 30)", "note": "Inherited unchanged." },
-      "v1_check_ids": ["G11"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "signed_pair",
+        "abs_value": 45,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G11 (line 30)",
+        "note": "Inherited unchanged."
+      },
+      "v1_check_ids": [
+        "G11"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Mean |X| of four independently fitted hole centres.",
       "method_version": "V2-SPEC-1.0 / mount-x",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical G11=45."
     },
@@ -347,14 +653,33 @@
       "category": "mount",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "signed_pair", "abs_value": 15, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G12 (line 31)", "note": "Inherited unchanged. Sculta Y = glTF Z." },
-      "v1_check_ids": ["G12"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "signed_pair",
+        "abs_value": 15,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G12 (line 31)",
+        "note": "Inherited unchanged. Sculta Y = glTF Z."
+      },
+      "v1_check_ids": [
+        "G12"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Mean |Z| (glTF) of four independently fitted hole centres.",
       "method_version": "V2-SPEC-1.0 / mount-y",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical G12=15."
     },
@@ -364,13 +689,28 @@
       "category": "mount",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "each_of_4_holes_open_through_base_thickness" },
-      "tolerance": { "kind": "criterion", "value": "no_blocking_surface_over_full_12_mm_thickness" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: V2 makes VALIDATION_PLAN.md §2 note (line 53) independently checkable", "note": "Requires user approval." },
-      "v1_check_ids": ["T7"],
-      "required_evidence_levels": ["E4"],
+      "target": {
+        "kind": "criterion",
+        "value": "each_of_4_holes_open_through_base_thickness"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "no_blocking_surface_over_full_12_mm_thickness"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: V2 makes VALIDATION_PLAN.md §2 note (line 53) independently checkable",
+        "note": "Requires user approval."
+      },
+      "v1_check_ids": [
+        "T7"
+      ],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Independent axial sweep/ray test for each of four holes through the base along the height axis.",
       "method_version": "V2-SPEC-1.0 / mount-axial-sweep",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed. V1 T7 observed=5 loops is historical and insufficient."
@@ -381,13 +721,28 @@
       "category": "mount",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "axis_parallel_to_height_axis_gltf_Y" },
-      "tolerance": { "kind": "PROPOSED_ANGLE", "value_deg": 1.0, "note": "Proposed <=1.0 deg; requires user approval." },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: V2 added", "note": "Requires user approval." },
+      "target": {
+        "kind": "criterion",
+        "value": "axis_parallel_to_height_axis_gltf_Y"
+      },
+      "tolerance": {
+        "kind": "PROPOSED_ANGLE",
+        "value_deg": 1,
+        "note": "Proposed <=1.0 deg; requires user approval."
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: V2 added",
+        "note": "Requires user approval."
+      },
       "v1_check_ids": [],
-      "required_evidence_levels": ["E3", "E4"],
+      "required_evidence_levels": [
+        "E3",
+        "E4"
+      ],
       "measurement_method": "Fit each hole axis vector from circle centres; compare to glTF Y direction.",
       "method_version": "V2-SPEC-1.0 / mount-axis-vector",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed."
@@ -398,13 +753,26 @@
       "category": "mount",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "no_local_cap_or_partial_plug_in_any_of_4_holes" },
-      "tolerance": { "kind": "criterion", "value": "zero_blocking_triangles_inside_each_channel" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: V2 added", "note": "Requires user approval." },
+      "target": {
+        "kind": "criterion",
+        "value": "no_local_cap_or_partial_plug_in_any_of_4_holes"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "zero_blocking_triangles_inside_each_channel"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: V2 added",
+        "note": "Requires user approval."
+      },
       "v1_check_ids": [],
-      "required_evidence_levels": ["E4"],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Interior-surface inspection of each hole channel for caps/plugs.",
       "method_version": "V2-SPEC-1.0 / mount-channel-inner-surface",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed."
@@ -415,13 +783,28 @@
       "category": "connection",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "body_and_base_in_single_connected_component" },
-      "tolerance": { "kind": "criterion", "value": "shared_surface_or_volume_no_separate_shell" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: makes MODEL_SPEC.md §4 design intent (lines 40-49) independently checkable", "note": "Requires user approval. V1 components=1 is engine observation only." },
-      "v1_check_ids": ["T5"],
-      "required_evidence_levels": ["E4"],
+      "target": {
+        "kind": "criterion",
+        "value": "body_and_base_in_single_connected_component"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "shared_surface_or_volume_no_separate_shell"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: makes MODEL_SPEC.md §4 design intent (lines 40-49) independently checkable",
+        "note": "Requires user approval. V1 components=1 is engine observation only."
+      },
+      "v1_check_ids": [
+        "T5"
+      ],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Independent connected-component / face-adjacency analysis on GLB triangles; not Sculta observation.",
       "method_version": "V2-SPEC-1.0 / independent-connectivity",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed."
@@ -432,14 +815,30 @@
       "category": "connection",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "integer", "value": 2 },
-      "tolerance": { "kind": "exact" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 note (line 35): G14 rib count; MODEL_SPEC.md §3 (line 35)", "note": "Count = 2." },
-      "v1_check_ids": ["G14"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "integer",
+        "value": 2
+      },
+      "tolerance": {
+        "kind": "exact"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 note (line 35): G14 rib count; MODEL_SPEC.md §3 (line 35)",
+        "note": "Count = 2."
+      },
+      "v1_check_ids": [
+        "G14"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "Cluster rib side-cap faces in the final GLB.",
       "method_version": "V2-SPEC-1.0 / rib-cap-cluster",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical G14=2."
     },
@@ -449,14 +848,33 @@
       "category": "connection",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "number", "value": 0, "unit": "mm" },
-      "tolerance": { "kind": "symmetric", "value": 0.5, "unit": "mm" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §2 G15 (line 33)", "note": "Inherited unchanged; geometric symmetry only." },
-      "v1_check_ids": ["G15"],
-      "required_evidence_levels": ["E3"],
+      "target": {
+        "kind": "number",
+        "value": 0,
+        "unit": "mm"
+      },
+      "tolerance": {
+        "kind": "symmetric",
+        "value": 0.5,
+        "unit": "mm"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §2 G15 (line 33)",
+        "note": "Inherited unchanged; geometric symmetry only."
+      },
+      "v1_check_ids": [
+        "G15"
+      ],
+      "required_evidence_levels": [
+        "E3"
+      ],
       "measurement_method": "max(+X) + min(-X) on rib vertices in the final GLB.",
       "method_version": "V2-SPEC-1.0 / rib-symmetry",
-      "evidence_refs": ["EV-V1-GEO-CHECK"],
+      "historical_context_refs": [
+        "EV-V1-GEO-CHECK"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical G15=0."
     },
@@ -466,13 +884,28 @@
       "category": "connection",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "ribs_connected_to_body" },
-      "tolerance": { "kind": "criterion", "value": "no_separate_shell" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: MODEL_SPEC.md §4 (line 46) design intent", "note": "Requires user approval." },
-      "v1_check_ids": ["T5"],
-      "required_evidence_levels": ["E4"],
+      "target": {
+        "kind": "criterion",
+        "value": "ribs_connected_to_body"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "no_separate_shell"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: MODEL_SPEC.md §4 (line 46) design intent",
+        "note": "Requires user approval."
+      },
+      "v1_check_ids": [
+        "T5"
+      ],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Independent component analysis + face adjacency at rib-body interface.",
       "method_version": "V2-SPEC-1.0 / independent-connectivity",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed."
@@ -483,13 +916,28 @@
       "category": "connection",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "ribs_connected_to_base" },
-      "tolerance": { "kind": "criterion", "value": "no_separate_shell" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: MODEL_SPEC.md §4 (line 47) design intent", "note": "Requires user approval." },
-      "v1_check_ids": ["T5"],
-      "required_evidence_levels": ["E4"],
+      "target": {
+        "kind": "criterion",
+        "value": "ribs_connected_to_base"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "no_separate_shell"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: MODEL_SPEC.md §4 (line 47) design intent",
+        "note": "Requires user approval."
+      },
+      "v1_check_ids": [
+        "T5"
+      ],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Independent component analysis + face adjacency at rib-base interface.",
       "method_version": "V2-SPEC-1.0 / independent-connectivity",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed."
@@ -500,13 +948,28 @@
       "category": "connection",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "no_floating_or_unconnected_shell" },
-      "tolerance": { "kind": "criterion", "value": "all_triangles_in_one_component" },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: independent counterpart to V1 T5", "note": "Requires user approval." },
-      "v1_check_ids": ["T5"],
-      "required_evidence_levels": ["E4"],
+      "target": {
+        "kind": "criterion",
+        "value": "no_floating_or_unconnected_shell"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "all_triangles_in_one_component"
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: independent counterpart to V1 T5",
+        "note": "Requires user approval."
+      },
+      "v1_check_ids": [
+        "T5"
+      ],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Independent connected-component count on GLB triangle adjacency.",
       "method_version": "V2-SPEC-1.0 / independent-connectivity",
+      "historical_context_refs": [],
       "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 added; not executed."
@@ -517,14 +980,31 @@
       "category": "topology",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "integer", "value": 1 },
-      "tolerance": { "kind": "exact" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §3 T5 (line 45)", "note": "Target from Stage A; V2 requires independent recomputation as additional evidence." },
-      "v1_check_ids": ["T5"],
-      "required_evidence_levels": ["E2", "E4"],
+      "target": {
+        "kind": "integer",
+        "value": 1
+      },
+      "tolerance": {
+        "kind": "exact"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T5 (line 45)",
+        "note": "Target from Stage A; V2 requires independent recomputation as additional evidence."
+      },
+      "v1_check_ids": [
+        "T5"
+      ],
+      "required_evidence_levels": [
+        "E2",
+        "E4"
+      ],
       "measurement_method": "Independent triangle-adjacency component count; compare to Sculta observation.",
       "method_version": "V2-SPEC-1.0 / independent-components",
-      "evidence_refs": ["EV-V1-SCULTA-OBS"],
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed; E4 independent result not available. Historical T5=1 is engine observation."
     },
@@ -534,14 +1014,31 @@
       "category": "topology",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "boolean", "value": true },
-      "tolerance": { "kind": "exact" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §3 T1 (line 41)", "note": "Target from Stage A; V2 requires independent recomputation." },
-      "v1_check_ids": ["T1"],
-      "required_evidence_levels": ["E2", "E4"],
+      "target": {
+        "kind": "boolean",
+        "value": true
+      },
+      "tolerance": {
+        "kind": "exact"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T1 (line 41)",
+        "note": "Target from Stage A; V2 requires independent recomputation."
+      },
+      "v1_check_ids": [
+        "T1"
+      ],
+      "required_evidence_levels": [
+        "E2",
+        "E4"
+      ],
       "measurement_method": "Independent edge-manifold/boundary-edge analysis on GLB triangles.",
       "method_version": "V2-SPEC-1.0 / independent-watertight",
-      "evidence_refs": ["EV-V1-SCULTA-OBS"],
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed; Sculta watertight observation cannot replace independent topology check."
     },
@@ -551,14 +1048,31 @@
       "category": "topology",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "integer", "value": 0 },
-      "tolerance": { "kind": "exact" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §3 T3 (line 43)", "note": "Target from Stage A; independent recomputation required." },
-      "v1_check_ids": ["T3"],
-      "required_evidence_levels": ["E2", "E4"],
+      "target": {
+        "kind": "integer",
+        "value": 0
+      },
+      "tolerance": {
+        "kind": "exact"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T3 (line 43)",
+        "note": "Target from Stage A; independent recomputation required."
+      },
+      "v1_check_ids": [
+        "T3"
+      ],
+      "required_evidence_levels": [
+        "E2",
+        "E4"
+      ],
       "measurement_method": "Independent edge-use-count on GLB triangles.",
       "method_version": "V2-SPEC-1.0 / independent-boundary-edges",
-      "evidence_refs": ["EV-V1-SCULTA-OBS"],
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed; independent result not available."
     },
@@ -568,14 +1082,31 @@
       "category": "topology",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "integer", "value": 0 },
-      "tolerance": { "kind": "exact" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §3 T2 (line 42)", "note": "Target from Stage A; independent recomputation required." },
-      "v1_check_ids": ["T2"],
-      "required_evidence_levels": ["E2", "E4"],
+      "target": {
+        "kind": "integer",
+        "value": 0
+      },
+      "tolerance": {
+        "kind": "exact"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T2 (line 42)",
+        "note": "Target from Stage A; independent recomputation required."
+      },
+      "v1_check_ids": [
+        "T2"
+      ],
+      "required_evidence_levels": [
+        "E2",
+        "E4"
+      ],
       "measurement_method": "Independent edge-use-count >2 detection on GLB triangles.",
       "method_version": "V2-SPEC-1.0 / independent-nonmanifold",
-      "evidence_refs": ["EV-V1-SCULTA-OBS"],
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed; independent result not available."
     },
@@ -585,14 +1116,31 @@
       "category": "topology",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "integer", "value": 0 },
-      "tolerance": { "kind": "exact" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §3 T4 (line 44)", "note": "Target from Stage A; independent recomputation required." },
-      "v1_check_ids": ["T4"],
-      "required_evidence_levels": ["E2", "E4"],
+      "target": {
+        "kind": "integer",
+        "value": 0
+      },
+      "tolerance": {
+        "kind": "exact"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T4 (line 44)",
+        "note": "Target from Stage A; independent recomputation required."
+      },
+      "v1_check_ids": [
+        "T4"
+      ],
+      "required_evidence_levels": [
+        "E2",
+        "E4"
+      ],
       "measurement_method": "Independent triangle-area threshold check on GLB faces.",
       "method_version": "V2-SPEC-1.0 / independent-degenerate",
-      "evidence_refs": ["EV-V1-SCULTA-OBS"],
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed; independent result not available."
     },
@@ -602,14 +1150,31 @@
       "category": "topology",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "integer", "value": 0 },
-      "tolerance": { "kind": "exact" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §3 T9 (line 49)", "note": "Target=0 from Stage A; V1 source is Sculta native lint only (no independent face-level API in 0.4.7). Independent method is V2-added." },
-      "v1_check_ids": ["T9"],
-      "required_evidence_levels": ["E2", "E4"],
+      "target": {
+        "kind": "integer",
+        "value": 0
+      },
+      "tolerance": {
+        "kind": "exact"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T9 (line 49)",
+        "note": "Target=0 from Stage A; V1 source is Sculta native lint only (no independent face-level API in 0.4.7). Independent method is V2-added."
+      },
+      "v1_check_ids": [
+        "T9"
+      ],
+      "required_evidence_levels": [
+        "E2",
+        "E4"
+      ],
       "measurement_method": "Independent triangle-triangle intersection check; if not implementable, report NOT_TESTED, never PASS.",
       "method_version": "V2-SPEC-1.0 / independent-self-intersection",
-      "evidence_refs": ["EV-V1-SCULTA-OBS"],
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. If independent face-level check remains unavailable, result must be NOT_TESTED and the mandatory item blocks overall PASS."
     },
@@ -619,14 +1184,31 @@
       "category": "topology",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "boolean", "value": true },
-      "tolerance": { "kind": "exact" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §3 T10 (line 50)", "note": "Target from Stage A; independent recomputation required." },
-      "v1_check_ids": ["T10"],
-      "required_evidence_levels": ["E2", "E4"],
+      "target": {
+        "kind": "boolean",
+        "value": true
+      },
+      "tolerance": {
+        "kind": "exact"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T10 (line 50)",
+        "note": "Target from Stage A; independent recomputation required."
+      },
+      "v1_check_ids": [
+        "T10"
+      ],
+      "required_evidence_levels": [
+        "E2",
+        "E4"
+      ],
       "measurement_method": "Independent oriented-edge consistency check on GLB triangles.",
       "method_version": "V2-SPEC-1.0 / independent-winding",
-      "evidence_refs": ["EV-V1-SCULTA-OBS"],
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed; historical T10=true is engine observation."
     },
@@ -636,14 +1218,31 @@
       "category": "diagnostic",
       "mandatory": false,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "integer", "value": 5, "role": "design_expectation_only" },
-      "tolerance": { "kind": "none" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §3 T6 (line 46); MODEL_SPEC.md §6 (line 64)", "note": "genus=5 is a theoretical expectation and diagnostic only; MUST NOT be used as an independent measurement PASS basis." },
-      "v1_check_ids": ["T6"],
-      "required_evidence_levels": ["E4"],
+      "target": {
+        "kind": "integer",
+        "value": 5,
+        "role": "design_expectation_only"
+      },
+      "tolerance": {
+        "kind": "none"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T6 (line 46); MODEL_SPEC.md §6 (line 64)",
+        "note": "genus=5 is a theoretical expectation and diagnostic only; MUST NOT be used as an independent measurement PASS basis."
+      },
+      "v1_check_ids": [
+        "T6"
+      ],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Independent Euler-characteristic computation from GLB triangles; recorded as diagnostic.",
       "method_version": "V2-SPEC-1.0 / independent-euler",
-      "evidence_refs": ["EV-V1-SCULTA-OBS"],
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_APPLICABLE",
       "status_rationale": "Diagnostic item excluded from mandatory count and from overall PASS gate by design."
     },
@@ -653,14 +1252,33 @@
       "category": "diagnostic",
       "mandatory": false,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "pair", "z6_loops": 5, "z48_loops": 2, "role": "theory_expectation_only" },
-      "tolerance": { "kind": "none" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §3 T7/T8 (lines 47-48)", "note": "Theoretical expectations; diagnostic only." },
-      "v1_check_ids": ["T7", "T8"],
-      "required_evidence_levels": ["E4"],
+      "target": {
+        "kind": "pair",
+        "z6_loops": 5,
+        "z48_loops": 2,
+        "role": "theory_expectation_only"
+      },
+      "tolerance": {
+        "kind": "none"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §3 T7/T8 (lines 47-48)",
+        "note": "Theoretical expectations; diagnostic only."
+      },
+      "v1_check_ids": [
+        "T7",
+        "T8"
+      ],
+      "required_evidence_levels": [
+        "E4"
+      ],
       "measurement_method": "Independent section-loop count; recorded as diagnostic, not a standalone PASS basis.",
       "method_version": "V2-SPEC-1.0 / independent-section-loops",
-      "evidence_refs": ["EV-V1-SCULTA-OBS"],
+      "historical_context_refs": [
+        "EV-V1-SCULTA-OBS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_APPLICABLE",
       "status_rationale": "Diagnostic item excluded from mandatory count and overall PASS gate."
     },
@@ -670,16 +1288,33 @@
       "category": "export",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "criterion", "value": "glTF_v2_header_valid_and_sha256_locked" },
-      "tolerance": { "kind": "criterion", "value": "magic=glTF, version=2, declared_length=actual_length, sha256=locked_value" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §5 (line 68) and §6 (line 95)", "note": "Locked SHA256 e5087d3f...; any input change requires regeneration." },
-      "v1_check_ids": ["G0"],
-      "required_evidence_levels": ["E1"],
+      "target": {
+        "kind": "criterion",
+        "value": "glTF_v2_header_valid_and_sha256_locked"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "magic=glTF, version=2, declared_length=actual_length, sha256=locked_value"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §5 (line 68) and §6 (line 95)",
+        "note": "Locked SHA256 e5087d3f...; any input change requires regeneration."
+      },
+      "v1_check_ids": [
+        "G0"
+      ],
+      "required_evidence_levels": [
+        "INPUT_ARTIFACT"
+      ],
       "measurement_method": "GLB header validation + SHA256 compare against input_artifacts.formal_glb.sha256.",
       "method_version": "V2-SPEC-1.0 / glb-header-hash",
-      "evidence_refs": ["EV-V1-GLB"],
+      "historical_context_refs": [
+        "EV-V1-GLB"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
-      "status_rationale": "V2 not executed; locked hash and 51396-byte header check recorded as evidence reference only until V2 run."
+      "status_rationale": "V2 not executed; locked GLB identity (INPUT_ARTIFACT) is the evidence category for export integrity. Historical EV-V1-GLB is HISTORICAL context only."
     },
     {
       "id": "BLENDER-001",
@@ -687,14 +1322,29 @@
       "category": "downstream",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "criterion", "value": "real_bpy_import_status_PASS" },
-      "tolerance": { "kind": "criterion", "value": "actual_version_triplet=4.5.10, exit=0" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §5 (line 69) and §5.1 (lines 84-91)", "note": "Version must be exact triplet 4.5.10." },
+      "target": {
+        "kind": "criterion",
+        "value": "real_bpy_import_status_PASS"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "actual_version_triplet=4.5.10, exit=0"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §5 (line 69) and §5.1 (lines 84-91)",
+        "note": "Version must be exact triplet 4.5.10."
+      },
       "v1_check_ids": [],
-      "required_evidence_levels": ["E5"],
+      "required_evidence_levels": [
+        "E5"
+      ],
       "measurement_method": "Real bpy.ops.import_scene.gltf on the locked GLB; verify actual version triplet.",
       "method_version": "V2-SPEC-1.0 / bpy-import",
-      "evidence_refs": ["EV-V1-BLENDER"],
+      "historical_context_refs": [
+        "EV-V1-BLENDER"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical blender_import status=PASS version=4.5.10 LTS."
     },
@@ -704,14 +1354,29 @@
       "category": "downstream",
       "mandatory": true,
       "requirement_origin": "STAGE_A_ORIGINAL",
-      "target": { "kind": "criterion", "value": "real_GLTFLoader_parse_status_PASS" },
-      "tolerance": { "kind": "criterion", "value": "actual_version_triplet=0.160.0, >=1 mesh, exit=0; parse != render" },
-      "tolerance_source": { "status": "STAGE_A_ORIGINAL", "ref": "VALIDATION_PLAN.md §5 (line 70) and §5.1 (lines 84-91)", "note": "Parse success does not imply WebGL render." },
+      "target": {
+        "kind": "criterion",
+        "value": "real_GLTFLoader_parse_status_PASS"
+      },
+      "tolerance": {
+        "kind": "criterion",
+        "value": "actual_version_triplet=0.160.0, >=1 mesh, exit=0; parse != render"
+      },
+      "tolerance_source": {
+        "status": "STAGE_A_ORIGINAL",
+        "ref": "VALIDATION_PLAN.md §5 (line 70) and §5.1 (lines 84-91)",
+        "note": "Parse success does not imply WebGL render."
+      },
       "v1_check_ids": [],
-      "required_evidence_levels": ["E5"],
+      "required_evidence_levels": [
+        "E5"
+      ],
       "measurement_method": "Real GLTFLoader.parse on the locked GLB; verify actual version triplet and mesh count.",
       "method_version": "V2-SPEC-1.0 / gltf-parse",
-      "evidence_refs": ["EV-V1-THREEJS"],
+      "historical_context_refs": [
+        "EV-V1-THREEJS"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical parse status=PASS; threejs_parse.webgl_render remains NOT_TESTED."
     },
@@ -721,83 +1386,390 @@
       "category": "render",
       "mandatory": true,
       "requirement_origin": "V2_ADDED",
-      "target": { "kind": "criterion", "value": "real_webgl_render_with_nonempty_canvas_and_no_api_error" },
-      "tolerance": { "kind": "webgl_criteria", "items": [
-        "GLB loaded by GLTFLoader",
-        "WebGL context created",
-        "render() actually called",
-        "canvas content nonempty (non-background pixels > 0)",
-        "gl.getError() == 0",
-        "no required-resource HTTP 4xx/5xx failure",
-        "browser/Three.js/WebGL versions recorded",
-        "software vs hardware rendering recorded"
-      ] },
-      "tolerance_source": { "status": "PROPOSED", "ref": "PROPOSED: V2 promotes WebGL to an independent item (V1 fixed it to NOT_TESTED per VALIDATION_PLAN.md lines 62,71)", "note": "Software rendering (SwiftShader) satisfies functional rendering but MUST be labelled, never presented as GPU hardware acceleration. Requires user approval of the new item." },
+      "target": {
+        "kind": "criterion",
+        "value": "real_webgl_render_with_nonempty_canvas_and_no_api_error"
+      },
+      "tolerance": {
+        "kind": "webgl_criteria",
+        "items": [
+          "GLB loaded by GLTFLoader",
+          "WebGL context created",
+          "render() actually called",
+          "canvas content nonempty (non-background pixels > 0)",
+          "gl.getError() == 0",
+          "no required-resource HTTP 4xx/5xx failure",
+          "browser/Three.js/WebGL versions recorded",
+          "software vs hardware rendering recorded"
+        ]
+      },
+      "tolerance_source": {
+        "status": "PROPOSED",
+        "ref": "PROPOSED: V2 promotes WebGL to an independent item (V1 fixed it to NOT_TESTED per VALIDATION_PLAN.md lines 62,71)",
+        "note": "Software rendering (SwiftShader) satisfies functional rendering but MUST be labelled, never presented as GPU hardware acceleration. Requires user approval of the new item."
+      },
       "v1_check_ids": [],
-      "required_evidence_levels": ["E6"],
+      "required_evidence_levels": [
+        "E6"
+      ],
       "measurement_method": "Real Chrome WebGL context + WebGLRenderer.render(); record versions, render calls, gl errors, canvas pixels, screenshots and logs. Screenshot existence alone is insufficient.",
       "method_version": "V2-SPEC-1.0 / webgl-render",
-      "evidence_refs": ["EV-FIX67-WEBGL"],
+      "historical_context_refs": [
+        "EV-FIX67-WEBGL"
+      ],
+      "evidence_refs": [],
       "status": "NOT_TESTED",
       "status_rationale": "V2 not executed. Historical FIX-06/07 render PASS (software SwiftShader) is independent of V1 frozen field and is HISTORICAL only."
     }
   ],
   "evidence": {
     "levels": [
-      { "id": "E1", "name": "原始设计输入", "proves": "设计目标、参数、规格与输入文件身份", "cannot_prove": "实测几何；参数禁止冒充测量值" },
-      { "id": "E2", "name": "引擎输出", "proves": "Sculta 拓扑与几何 observation（bbox/watertight/NM/boundary/degenerate/components/genus/section/lint）", "cannot_prove": "独立面级复算；Sculta watertight 不能替代独立拓扑检查" },
-      { "id": "E3", "name": "独立几何测量", "proves": "从最终 GLB 独立提取的尺寸/形状数据", "cannot_prove": "独立模型来源（多个算法读同一 GLB 仍是同源）；制造公差" },
-      { "id": "E4", "name": "独立拓扑验证", "proves": "独立连通性、贯通、流形、边界与异常检查", "cannot_prove": "物理零件或制造公差；仍读同一 GLB" },
-      { "id": "E5", "name": "下游导入验证", "proves": "Blender / GLTFLoader 真实解析兼容性", "cannot_prove": "实际渲染（GLTFLoader 成功不等于 WebGL 渲染成功）；几何规格合格" },
-      { "id": "E6", "name": "实际渲染验证", "proves": "WebGL 上下文建立、render() 调用、非空画面与 gl 错误状态", "cannot_prove": "几何规格 PASS；GPU 硬件路径（软件渲染须标注）；截图存在不等于渲染过程已验证" }
+      {
+        "id": "E1",
+        "name": "原始设计输入",
+        "proves": "设计目标、参数、规格与输入文件身份",
+        "cannot_prove": "实测几何；参数禁止冒充测量值"
+      },
+      {
+        "id": "E2",
+        "name": "引擎输出",
+        "proves": "Sculta 拓扑与几何 observation（bbox/watertight/NM/boundary/degenerate/components/genus/section/lint）",
+        "cannot_prove": "独立面级复算；Sculta watertight 不能替代独立拓扑检查"
+      },
+      {
+        "id": "E3",
+        "name": "独立几何测量",
+        "proves": "从最终 GLB 独立提取的尺寸/形状数据",
+        "cannot_prove": "独立模型来源（多个算法读同一 GLB 仍是同源）；制造公差"
+      },
+      {
+        "id": "E4",
+        "name": "独立拓扑验证",
+        "proves": "独立连通性、贯通、流形、边界与异常检查",
+        "cannot_prove": "物理零件或制造公差；仍读同一 GLB"
+      },
+      {
+        "id": "E5",
+        "name": "下游导入验证",
+        "proves": "Blender / GLTFLoader 真实解析兼容性",
+        "cannot_prove": "实际渲染（GLTFLoader 成功不等于 WebGL 渲染成功）；几何规格合格"
+      },
+      {
+        "id": "E6",
+        "name": "实际渲染验证",
+        "proves": "WebGL 上下文建立、render() 调用、非空画面与 gl 错误状态",
+        "cannot_prove": "几何规格 PASS；GPU 硬件路径（软件渲染须标注）；截图存在不等于渲染过程已验证"
+      }
     ],
     "records": [
-      { "id": "EV-V1-SPEC", "level": "E1", "freshness": "HISTORICAL", "path": "MODEL_SPEC.md + VALIDATION_PLAN.md", "note": "Stage A archived design spec and tolerances." },
-      { "id": "EV-V1-SCULTA", "level": "E1", "freshness": "HISTORICAL", "path": "bearing_housing.sculta", "sha256": "287a37942be4e17f2b7fb832e2c1add75b4f9607bd843675db330cb5864510f8" },
-      { "id": "EV-V1-GLB", "level": "E1", "freshness": "HISTORICAL", "path": "evidence/raw/sculta/bearing_housing.glb", "sha256": "e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89", "bytes": 51396 },
-      { "id": "EV-V1-SCULTA-OBS", "level": "E2", "freshness": "HISTORICAL", "path": "evidence/raw/sculta/stdout.txt", "note": "T1-T11 engine observation only." },
-      { "id": "EV-V1-GEO-CHECK", "level": "E2", "freshness": "HISTORICAL", "path": "evidence/geometry_check.json", "overall": "NOT_TESTED", "note": "Frozen V1 result; G5/G6/G8 NOT_TESTED." },
-      { "id": "EV-V1-MANIFEST", "level": "E2", "freshness": "HISTORICAL", "path": "evidence/evidence_manifest.json", "overall": "FAIL", "note": "Frozen V1 validator result." },
-      { "id": "EV-FIX05-AUX", "level": "E3", "freshness": "HISTORICAL", "path": "evidence/aux_body_measure.json", "note": "Radial-normal LS; G5=70.017/G6=47.962/G8=50.000; same GLB." },
-      { "id": "EV-FIX06-IND", "level": "E3", "freshness": "HISTORICAL", "path": "evidence/independent_geometry_measure.json", "note": "Section-circle; G5=69.98518/G6=48.00083/G8=50.00000; same GLB." },
-      { "id": "EV-V1-BLENDER", "level": "E5", "freshness": "HISTORICAL", "path": "evidence/blender_import.json", "status": "PASS", "version": "4.5.10 LTS" },
-      { "id": "EV-V1-THREEJS", "level": "E5", "freshness": "HISTORICAL", "path": "evidence/threejs_parse.json", "status": "PASS", "webgl_render": "NOT_TESTED", "version": "0.160.0" },
-      { "id": "EV-FIX67-WEBGL", "level": "E6", "freshness": "HISTORICAL", "path": "evidence/webgl/render_result.json", "status": "PASS", "software_rendering": true, "note": "Independent of V1 frozen field; SwiftShader software rendering." }
+      {
+        "id": "EV-V1-SPEC",
+        "level": "E1",
+        "record_type": "design_spec",
+        "freshness": "HISTORICAL",
+        "path": "MODEL_SPEC.md + VALIDATION_PLAN.md",
+        "source": "Stage A archived MODEL_SPEC.md + VALIDATION_PLAN.md",
+        "purpose": "历史设计输入对照",
+        "proves": "原始尺寸/拓扑/容差目标与来源",
+        "cannot_prove": "实测几何；设计参数不得冒充测量值",
+        "note": "Stage A archived design spec and tolerances."
+      },
+      {
+        "id": "EV-V1-SCULTA",
+        "level": "E1",
+        "record_type": "design_model",
+        "freshness": "HISTORICAL",
+        "path": "bearing_housing.sculta",
+        "sha256": "287a37942be4e17f2b7fb832e2c1add75b4f9607bd843675db330cb5864510f8",
+        "source": "Sculta 0.4.7 .sculta 模型文件",
+        "purpose": "设计输入身份锁定",
+        "proves": "设计模型身份与 SHA256",
+        "cannot_prove": "实测几何；参数不得作为测量值"
+      },
+      {
+        "id": "EV-V1-GLB",
+        "level": "INPUT_ARTIFACT",
+        "record_type": "tested_artifact",
+        "freshness": "HISTORICAL",
+        "path": "evidence/raw/sculta/bearing_housing.glb",
+        "sha256": "e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89",
+        "bytes": 51396,
+        "source": "Sculta 0.4.7 eval 导出的正式 GLB",
+        "purpose": "被测工件身份锁定（权威在 input_artifacts.formal_glb）",
+        "proves": "被测工件身份/字节数/SHA256",
+        "cannot_prove": "几何是否合格；不是原始设计输入；不可用于满足任何 E1-E6 证据要求"
+      },
+      {
+        "id": "EV-V1-SCULTA-OBS",
+        "level": "E2",
+        "record_type": "engine_output",
+        "freshness": "HISTORICAL",
+        "path": "evidence/raw/sculta/stdout.txt",
+        "source": "Sculta 0.4.7 eval --strict --json --critique stdout",
+        "purpose": "历史引擎 observation 对照",
+        "proves": "引擎报告的 topology/observation 值",
+        "cannot_prove": "独立面级复算；watertight observation 不能替代独立拓扑检查",
+        "note": "T1-T11 engine observation only."
+      },
+      {
+        "id": "EV-V1-GEO-CHECK",
+        "level": "DERIVED_RESULT",
+        "record_type": "generated_check_result",
+        "freshness": "HISTORICAL",
+        "path": "evidence/geometry_check.json",
+        "overall": "NOT_TESTED",
+        "source": "V1 check_geometry.mjs 对正式 GLB 生成的检查结果",
+        "purpose": "历史几何检查对照",
+        "proves": "V1 冻结检查器的逐项检查状态",
+        "cannot_prove": "不是 Sculta 原始引擎输出；不是 V2 几何 PASS（overall=NOT_TESTED）",
+        "note": "Frozen V1 result; G5/G6/G8 NOT_TESTED."
+      },
+      {
+        "id": "EV-V1-MANIFEST",
+        "level": "DERIVED_RESULT",
+        "record_type": "generated_validation_result",
+        "freshness": "HISTORICAL",
+        "path": "evidence/evidence_manifest.json",
+        "overall": "FAIL",
+        "source": "V1 validate_evidence.mjs 生成的证据完整性验证结果",
+        "purpose": "历史证据完整性验证对照",
+        "proves": "V1 证据清单完整性判定状态",
+        "cannot_prove": "不是 Sculta 原始引擎输出；不证明几何合格（overall=FAIL）",
+        "note": "Frozen V1 validator result."
+      },
+      {
+        "id": "EV-FIX05-AUX",
+        "level": "E3",
+        "record_type": "independent_measurement",
+        "freshness": "HISTORICAL",
+        "path": "evidence/aux_body_measure.json",
+        "source": "FIX-05 aux_body_measure（径向法线最小二乘）",
+        "purpose": "同源 GLB 的算法交叉验证",
+        "proves": "从正式 GLB 拟合的尺寸/中心值",
+        "cannot_prove": "独立模型来源；不是 V2 FRESH 结果",
+        "note": "Radial-normal LS; G5=70.017/G6=47.962/G8=50.000; same GLB."
+      },
+      {
+        "id": "EV-FIX06-IND",
+        "level": "E3",
+        "record_type": "independent_measurement",
+        "freshness": "HISTORICAL",
+        "path": "evidence/independent_geometry_measure.json",
+        "source": "FIX-06 independent_section_measure（三角面截面圆）",
+        "purpose": "同源 GLB 的算法交叉验证",
+        "proves": "从正式 GLB 截面圆拟合的尺寸/中心值",
+        "cannot_prove": "独立模型来源；不是 V2 FRESH 结果",
+        "note": "Section-circle; G5=69.98518/G6=48.00083/G8=50.00000; same GLB."
+      },
+      {
+        "id": "EV-V1-BLENDER",
+        "level": "E5",
+        "record_type": "downstream_import",
+        "freshness": "HISTORICAL",
+        "path": "evidence/blender_import.json",
+        "status": "PASS",
+        "version": "4.5.10 LTS",
+        "source": "Blender 4.5.10 headless bpy glTF 导入",
+        "purpose": "历史下游导入对照",
+        "proves": "正式 GLB 可被 Blender 真实导入",
+        "cannot_prove": "不是 V2 FRESH；不证明几何规格合格"
+      },
+      {
+        "id": "EV-V1-THREEJS",
+        "level": "E5",
+        "record_type": "downstream_import",
+        "freshness": "HISTORICAL",
+        "path": "evidence/threejs_parse.json",
+        "status": "PASS",
+        "version": "0.160.0",
+        "webgl_render": "NOT_TESTED",
+        "source": "Three.js 0.160.0 GLTFLoader.parse",
+        "purpose": "历史下游解析对照",
+        "proves": "正式 GLB 可被 GLTFLoader 解析",
+        "cannot_prove": "WebGL 实际渲染（webgl_render=NOT_TESTED）；不是 V2 FRESH"
+      },
+      {
+        "id": "EV-FIX67-WEBGL",
+        "level": "E6",
+        "record_type": "render_result",
+        "freshness": "HISTORICAL",
+        "path": "evidence/webgl/render_result.json",
+        "status": "PASS",
+        "software_rendering": true,
+        "source": "FIX-06/07 Chrome headless WebGLRenderer（SwiftShader 软件渲染）",
+        "purpose": "历史渲染证据对照",
+        "proves": "软件渲染下真实 render() 调用与非空画面",
+        "cannot_prove": "GPU 硬件加速路径；几何规格 PASS；不是 V2 FRESH",
+        "note": "Independent of V1 frozen field; SwiftShader software rendering."
+      }
     ],
     "isolation_rules": [
       "V1 frozen files are never modified by V2.",
       "Historical evidence is always tagged HISTORICAL; no historical measurement is relabelled FRESH.",
       "A V2 result may only be tagged FRESH when produced by an authorized V2 execution against the locked GLB.",
       "Multiple algorithms on the same GLB are algorithm cross-checks, not independent model sources."
-    ]
+    ],
+    "level_category_policy": "E1-E6 are evidence grades usable in required_evidence_levels. INPUT_ARTIFACT (tested GLB) and DERIVED_RESULT (generated check/validation results) are non-evidence record categories: they are HISTORICAL reference only and MUST NOT satisfy any required_evidence_levels."
   },
   "tolerances": {
     "policy": "No Stage A target or tolerance is lowered, deleted, or widened. Stage A tolerances are inherited verbatim. Newly added indicators carry PROPOSED tolerances and are not effective until user approval.",
     "inherited_stage_a": [
-      { "item": "GEO-001", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:21" },
-      { "item": "GEO-002", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:22" },
-      { "item": "GEO-003", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:23" },
-      { "item": "GEO-004", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:24" },
-      { "item": "GEO-005", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:27" },
-      { "item": "GEO-006", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:25" },
-      { "item": "GEO-009", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:32" },
-      { "item": "HOLE-001", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:26" },
-      { "item": "MOUNT-002", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:29" },
-      { "item": "MOUNT-003", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:30" },
-      { "item": "MOUNT-004", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:31" },
-      { "item": "CONN-003", "value_mm": 0.5, "ref": "VALIDATION_PLAN.md:33" },
-      { "item": "MOUNT-001", "value": "exact", "ref": "VALIDATION_PLAN.md:28" },
-      { "item": "CONN-002", "value": "exact=2", "ref": "VALIDATION_PLAN.md:35" }
+      {
+        "item": "GEO-001",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:21"
+      },
+      {
+        "item": "GEO-002",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:22"
+      },
+      {
+        "item": "GEO-003",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:23"
+      },
+      {
+        "item": "GEO-004",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:24"
+      },
+      {
+        "item": "GEO-005",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:27"
+      },
+      {
+        "item": "GEO-006",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:25"
+      },
+      {
+        "item": "GEO-009",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:32"
+      },
+      {
+        "item": "HOLE-001",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:26"
+      },
+      {
+        "item": "MOUNT-002",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:29"
+      },
+      {
+        "item": "MOUNT-003",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:30"
+      },
+      {
+        "item": "MOUNT-004",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:31"
+      },
+      {
+        "item": "CONN-003",
+        "value_mm": 0.5,
+        "ref": "VALIDATION_PLAN.md:33"
+      },
+      {
+        "item": "MOUNT-001",
+        "value": "exact",
+        "ref": "VALIDATION_PLAN.md:28"
+      },
+      {
+        "item": "CONN-002",
+        "value": "exact=2",
+        "ref": "VALIDATION_PLAN.md:35"
+      }
     ],
     "proposed_pending_approval": [
-      { "item": "GEO-007", "value_mm": 0.5, "basis": "analogy with G6/G15" },
-      { "item": "HOLE-004", "value_mm": 0.5, "basis": "analogy with G6/G11/G12" },
-      { "item": "HOLE-005", "value_deg": 1.0, "basis": "proposed angular criterion" },
-      { "item": "MOUNT-006", "value_deg": 1.0, "basis": "proposed angular criterion" },
-      { "item": "WEBGL-001", "value": "functional render criteria", "basis": "promote WebGL to independent item" }
+      {
+        "item": "GEO-007",
+        "value_mm": 0.5,
+        "basis": "PROPOSED: no Stage A standalone item; by analogy with G6/G15",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "HOLE-002",
+        "criterion": "continuous_open_channel_along_full_body_axis; no_blocking_surface_at_any_station",
+        "basis": "PROPOSED: makes V1 implied-only through-continuity independently checkable",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "HOLE-003",
+        "criterion": "no_local_cap_or_partial_plug; zero_blocking_triangles_inside_channel",
+        "basis": "PROPOSED: V2 added",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "HOLE-004",
+        "value_mm": 0.5,
+        "basis": "PROPOSED: bore centre (X=0,height=48) by analogy with G6/G11/G12",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "HOLE-005",
+        "value_deg": 1,
+        "basis": "PROPOSED: angular deviation <=1.0 deg vs glTF Z",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "MOUNT-005",
+        "criterion": "each_of_4_holes_open_through_full_12_mm_base_thickness; no_blocking_surface",
+        "basis": "PROPOSED: makes VALIDATION_PLAN.md line 53 independently checkable",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "MOUNT-006",
+        "value_deg": 1,
+        "basis": "PROPOSED: angular deviation <=1.0 deg vs glTF Y",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "MOUNT-007",
+        "criterion": "no_local_cap_or_partial_plug_in_any_of_4_holes; zero_blocking_triangles_each",
+        "basis": "PROPOSED: V2 added",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "CONN-001",
+        "criterion": "body_and_base_in_single_connected_component; shared_surface_or_volume_no_separate_shell",
+        "basis": "PROPOSED: makes MODEL_SPEC.md lines 40-49 independently checkable",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "CONN-004",
+        "criterion": "ribs_connected_to_body; no_separate_shell",
+        "basis": "PROPOSED: MODEL_SPEC.md line 46 design intent",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "CONN-005",
+        "criterion": "ribs_connected_to_base; no_separate_shell",
+        "basis": "PROPOSED: MODEL_SPEC.md line 47 design intent",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "CONN-006",
+        "criterion": "all_triangles_in_one_component; no_floating_or_unconnected_shell",
+        "basis": "PROPOSED: independent counterpart to V1 T5",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      },
+      {
+        "item": "WEBGL-001",
+        "criterion": "real_webgl_render; nonempty_canvas; gl.getError()==0; no_required_resource_4xx_5xx; versions_recorded; rendering_type_recorded",
+        "basis": "PROPOSED: V2 promotes WebGL to independent item",
+        "status": "PROPOSED_NOT_EFFECTIVE"
+      }
     ],
     "unverified": [
-      { "item": "TOPO-006", "note": "Target=0 inherited; independent face-level method availability UNVERIFIED in Sculta 0.4.7." }
+      {
+        "item": "TOPO-006",
+        "note": "Target=0 inherited; independent face-level method availability UNVERIFIED in Sculta 0.4.7."
+      }
     ]
   },
   "summary": {

@@ -36,7 +36,8 @@
 
 - 状态枚举：`PASS` / `FAIL` / `NOT_TESTED` / `PARTIAL` / `NOT_APPLICABLE`。
 - 当前全部强制项 `NOT_TESTED`，诊断项 `NOT_APPLICABLE`，总体 `NOT_TESTED`。
-- 每一项的完整字段（target / tolerance / tolerance_source / evidence_refs / status_rationale）以 `stage_b_acceptance_v2.json` 为准；本文表格为可读镜像，两者 ID 与口径一致。
+- 每一项的完整字段（target / tolerance / tolerance_source / `historical_context_refs` / `evidence_refs` / status_rationale）以 `stage_b_acceptance_v2.json` 为准；本文表格为可读镜像，两者 ID 与口径一致。
+- `historical_context_refs` 只放历史 V1/FIX 证据（本轮 29 项有值），`evidence_refs` 只放用于当前 V2 判定的 FRESH 证据（本轮全部为空）。两者严格分离，详见 §3.3。
 
 ### 2.1 A 组 · 外形与关键尺寸（GEO）
 
@@ -118,18 +119,31 @@ V1 `components=1` 是 Sculta 引擎观测；CONN-001/004/005/006 要求**独立*
 
 ---
 
-## 3. 证据等级（E1–E6）
+## 3. 证据等级（E1–E6）与记录分类
+
+### 3.1 证据等级 E1–E6（可用于 `required_evidence_levels`）
 
 | 等级 | 类型 | 能证明 | 不能证明 |
 |---|---|---|---|
-| E1 | 原始设计输入 | `.sculta`、设计参数、规格、输入文件身份 | 实测几何；参数禁止冒充测量值 |
-| E2 | 引擎输出 | Sculta 的 bbox / watertight / NM / boundary / degenerate / components / genus / section / lint observation | 独立面级复算；watertight observation 不能替代独立拓扑检查 |
+| E1 | 原始设计输入 | `.sculta` 模型与设计规格/参数（身份与 SHA256 另在 `input_artifacts` 锁定） | 实测几何；参数禁止冒充测量值 |
+| E2 | Sculta **原始引擎输出** | 仅 Sculta stdout 的 bbox / watertight / NM / boundary / degenerate / components / genus / section / lint observation | 独立面级复算；watertight observation 不能替代独立拓扑检查；**生成的检查结果文件不是 E2** |
 | E3 | 独立几何测量 | 从最终 GLB 独立提取的尺寸/形状数据 | 独立模型来源（多算法读同一 GLB 仍同源）；制造公差 |
 | E4 | 独立拓扑验证 | 独立连通性、贯通、流形、边界、异常检查 | 物理零件或制造公差；仍读同一 GLB |
 | E5 | 下游导入验证 | Blender / GLTFLoader 真实解析兼容性 | 实际渲染（parse 成功≠渲染成功）；几何规格合格 |
 | E6 | 实际渲染验证 | WebGL 上下文、render() 调用、非空画面、gl 错误状态 | 几何规格 PASS；GPU 硬件路径；截图存在≠渲染过程已验证 |
 
-**隔离规则**：历史证据一律标 `HISTORICAL`；只有经授权的 V2 执行、对锁定 GLB 产生的结果才可标 `FRESH`；同一 GLB 的多个算法结果只能称算法交叉验证，不能称多个独立模型来源。
+### 3.2 非证据记录分类（不得用于满足任何 `required_evidence_levels`）
+
+| level | `record_type` | 说明 |
+|---|---|---|
+| `INPUT_ARTIFACT` | `tested_artifact` | **被测工件**正式 GLB；身份/字节/SHA256 锁定于 `input_artifacts.formal_glb`。GLB 不是原始设计输入（E1）。`EXPORT-001` 要求 `INPUT_ARTIFACT`。 |
+| `DERIVED_RESULT` | `generated_check_result` / `generated_validation_result` | **生成的检查结果**：`geometry_check.json`、`evidence_manifest.json`。它们是后处理产物，**不是 Sculta 原始引擎输出（E2）**，不得标 E2。原始引擎输出仅为 `evidence/raw/sculta/stdout.txt`（E2 / `engine_output`）。 |
+
+### 3.3 逐条证据的溯源字段
+
+`evidence.records` 每条均含：`level`、`record_type`、`freshness`、`path`、`source`（来源）、`purpose`（用途）、`proves`（能证明）、`cannot_prove`（不能证明）。完整值以 JSON 为准。
+
+**隔离规则**：历史证据一律标 `HISTORICAL`，且只出现在验收项的 `historical_context_refs`（仅供历史对照/背景/审计），**不得用于满足当前 V2 判定、不得据此把项目标记为 PASS**；只有经授权的 V2 执行、对锁定 GLB 产生的结果才可标 `FRESH` 并写入 `evidence_refs`；同一 GLB 的多个算法结果只能称算法交叉验证。本轮 40 项 `evidence_refs` 全部为空、29 项含 `historical_context_refs`。
 
 ---
 
@@ -138,8 +152,8 @@ V1 `components=1` 是 Sculta 引擎观测；CONN-001/004/005/006 要求**独立*
 1. **完整读取** Stage A 的 `MODEL_SPEC.md`（参数表 §3）与 `VALIDATION_PLAN.md`（§2 尺寸容差、§3 拓扑目标、§4 判定、§5 下游）。
 2. **原有尺寸容差全部原样继承**：G1/G2/G4/G5/G6/G7/G8/G10/G11/G12/G13/G15 均为 ±0.5 mm；G9 数量精确；拓扑 T1–T5/T7/T10 精确目标。逐项来源写入 JSON `tolerances.inherited_stage_a`。
 3. **FIX-05/06 测量值只作历史证据**，不反向修改任何容差。G5/G6/G8 因 V1 壁面极值法失败而改用独立方法，但**容差仍为 ±0.5，未放宽**。
-4. **新增指标**（GEO-007、HOLE-002/003/004/005、MOUNT-005/006/007、CONN-001/004/005/006、WEBGL-001）在 Stage A 无对应独立项，其判据/容差标记 `PROPOSED` 并列于 JSON `tolerances.proposed_pending_approval`，**须用户批准后方可生效**。
-5. **`PROPOSED` 不得直接写成正式生效标准**：本契约 `status=DRAFT`，所有 `PROPOSED` 项未生效。
+4. **新增指标共 13 项**（GEO-007、HOLE-002/003/004/005、MOUNT-005/006/007、CONN-001/004/005/006、WEBGL-001）在 Stage A 无对应独立项，其判据/容差标记 `PROPOSED`。全部 13 项**逐一登记**于 JSON `tolerances.proposed_pending_approval`，每项含 `criterion` 或建议 `value_mm`/`value_deg`、`basis` 与 `status=PROPOSED_NOT_EFFECTIVE`，**须用户批准后方可生效**。
+5. **`PROPOSED` 不得直接写成正式生效标准**：本契约 `status=DRAFT`，全部 13 项 `PROPOSED` 未生效；`acceptance_items[].tolerance_source.status=PROPOSED` 的项集与 `proposed_pending_approval` 的项集必须完全一致（13↔13，无漏登、无重复、无额外）。
 6. **涉及修改原始设计要求的建议**：本轮**没有任何**修改原始设计要求的建议。若将来提出，须单独标记「需用户批准」。
 7. **无法确认容差依据者标 `UNVERIFIED`**：`TOPO-006` 目标=0 继承自 Stage A，但独立面级检测能力在 0.4.7 为 `UNVERIFIED`；未猜测。
 
@@ -218,10 +232,45 @@ Stage A `VALIDATION_PLAN.md` §2 尺寸项 G1–G15（G3 信息项）与 §3 拓
 
 ## 10. 是否存在未获批准的拟议容差
 
-**有，且全部明确标记 `PROPOSED`、未生效、须用户批准**：GEO-007、HOLE-004、HOLE-005、MOUNT-006、WEBGL-001，以及 HOLE-002/003、MOUNT-005/007、CONN-001/004/005/006 的判据。清单见 JSON `tolerances.proposed_pending_approval` 与各项目 `tolerance_source.status="PROPOSED"`。**没有任何 PROPOSED 容差被写成正式生效标准**；没有任何原始尺寸容差被降低或放宽。
+**有，共 13 项，全部明确标记 `PROPOSED`、未生效、须用户批准**：GEO-007、HOLE-002、HOLE-003、HOLE-004、HOLE-005、MOUNT-005、MOUNT-006、MOUNT-007、CONN-001、CONN-004、CONN-005、CONN-006、WEBGL-001。完整清单（每项含判据/建议容差/依据/`PROPOSED_NOT_EFFECTIVE`）见 JSON `tolerances.proposed_pending_approval`，与各项目 `tolerance_source.status="PROPOSED"` 完全一致（13↔13）。**没有任何 PROPOSED 容差被写成正式生效标准**；没有任何原始尺寸容差被降低或放宽。
 
 ---
 
 ## 11. 结论
 
 本轮完成 V2 验收契约候选稿（40 项、37 强制、3 诊断），含机器可读 JSON、结构 Schema、迁移与权威文档。V2 `status=DRAFT`，总体 `NOT_TESTED`，**未生效，须用户审核批准**。本轮完成不代表 V2 已生效、不代表 Stage B 通过验收、不代表允许启动 V2 验证实施任务、不代表可归档或进入 Stage C。
+
+---
+
+## 12. Schema 与语义检查的职责边界
+
+**JSON Schema（`stage_b_acceptance_v2.schema.json`）只负责结构层**，不判定测量真伪与验收逻辑：
+
+- JSON 字段类型、必填字段、状态枚举（`itemStatus` / `contractStatus`）。
+- 验收项目字段结构、ID 格式正则、SHA256 格式（`^[0-9a-f]{64}$`）。
+- 必要的数组/对象约束（如 `required_evidence_levels` 非空、`evidence.records` 必填溯源字段、非证据分类 level 枚举）。
+
+**语义不变量由独立的语义检查负责**（本轮仅定义规约，不新增正式可执行验收器；Schema 单独无法完成以下校验）：
+
+| # | 语义不变量 |
+|---|---|
+| S1 | 40 个验收项目 ID 唯一。 |
+| S2 | 项目总数 = 40；强制 = 37；诊断 = 3。 |
+| S3 | `status_counts` 与实际项目状态一致；全部强制项 `NOT_TESTED`；诊断项 `NOT_APPLICABLE`。 |
+| S4 | `acceptance_items[].tolerance_source.status=PROPOSED` 的项集与 `tolerances.proposed_pending_approval` 项集完全一致（13↔13，无漏登/重复/额外），且全部 `PROPOSED_NOT_EFFECTIVE`。 |
+| S5 | 历史证据只出现在 `historical_context_refs`，且 `freshness=HISTORICAL`；**不得计入当前证据满足度**，不得据此使项目 PASS。 |
+| S6 | `evidence_refs` 必须满足项目的 `required_evidence_levels`；本轮全部为空，故无任何项目被证据满足。E2 引擎输出不得用于满足 E3/E4 要求；`INPUT_ARTIFACT` / `DERIVED_RESULT` 非证据分类不得满足任何 E1–E6 要求。 |
+| S7 | 总体状态不得允许强制项处于 `NOT_TESTED` 或 `PARTIAL` 时 PASS；诊断项不得掩盖强制项失败。 |
+| S8 | 输入哈希不匹配（`formal_glb.sha256` / `sculta_model.sha256`）必须阻断 PASS。 |
+
+### 12.1 负向测试设计（用临时内存数据执行，不改任何正式文件）
+
+| 用例 | 注入的缺陷 | 期望（语义检查检出 / Schema 无法检出的部分） |
+|---|---|---|
+| N1 | 从 `proposed_pending_approval` 删除一项（如 HOLE-002） | S4 FAIL：项集 12↔13 不一致；Schema 仍 PASS（结构合法）——证明该不变量须语义检查。 |
+| N2 | 复制一个验收项并保留其 ID | S1 FAIL：ID 重复；Schema 的 `uniqueItems:false` 不会检出。 |
+| N3 | 把某 `HISTORICAL` 记录改为 `FRESH` | S5 FAIL：历史证据伪装为 FRESH；Schema 仅校验 `freshness` 枚举值合法，不校验语义真伪。 |
+| N4 | 让某 E3 项目的 `evidence_refs` 引用一条 E2 记录 | S6 FAIL：E2 不能满足 E3；Schema 只校验引用为字符串数组，不校验等级匹配。 |
+| N5 | 强制项仍为 `NOT_TESTED`，却把 `summary.overall_status` 改为 `PASS` | S7 FAIL：NOT_TESTED 不得 PASS；Schema 只校验 `overall_status` 枚举合法。 |
+
+本轮已实际执行 N1–N5（内存数据），结果记录于提交说明与交付报告；不新增正式可执行验收器文件。
