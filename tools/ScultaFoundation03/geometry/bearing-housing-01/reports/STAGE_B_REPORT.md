@@ -93,26 +93,28 @@
 | section z=48 loops | 2 | 理论 2 | OBSERVED | stdout text：loops=2 area=2000.0000 |
 | SELF_INTERSECTION findings | 0 | 0 | OBSERVED（仅 Sculta 原生 lint，非独立面级检测）| stdout lint.findings=[] / clean=true |
 
-### 5.2 G5/G6/G8 辅助测量（FIX-01 修正后；`scripts/aux_body_measure.mjs`，不改冻结工具）
+### 5.2 G5/G6/G8 辅助测量（FIX-02 精度修正后；`scripts/aux_body_measure.mjs`，不改冻结工具）
 
-> **FIX-01 修正**：本任务原辅助测量存在两个口径缺陷，现已修复。原结果完整保留在 `evidence/aux_body_measure.json` 的 `legacy_pre_fix01` 段与下文 §5.3，不静默删除。
+> **FIX-01 → FIX-02 演进**：FIX-01 消除两处口径缺陷（目标参与样本筛选、中间部件冒充最终 GLB），但中心来自 1 mm 投票格，只能报告整数毫米。FIX-02 保留投票仅用于定位主峰区域，改用径向法线最小二乘求**连续中心**，G6 达亚毫米精度（|误差|≤0.10 mm）。两代历史结果均保留在 `evidence/aux_body_measure.json` 的 `legacy_fix01` / `legacy_pre_fix01` 段与 §5.3，未静默删除。
 
-冻结检查器要求 `|X|<8` 且法线朝下的主体外壁底部点；本模型主体下半部与支撑台融合，无裸露向下外壁法线，故 G5/G6/G8 被标 NOT_TESTED。FIX-01 后，三项**只从最终 GLB**（`evidence/raw/sculta/bearing_housing.glb`）经目标无关圆柱拟合测得，写入 `evidence/aux_body_measure.json`（3/3 OBSERVED，0 FAIL, 0 NOT_TESTED）：
+冻结检查器要求 `|X|<8` 且法线朝下的主体外壁底部点；本模型主体下半部与支撑台融合，无裸露向下外壁法线，故 G5/G6/G8 被标 NOT_TESTED。三项**只从最终 GLB**（`evidence/raw/sculta/bearing_housing.glb`）经目标无关圆柱拟合测得，写入 `evidence/aux_body_measure.json`（3/3 OBSERVED）：
 
-| ID | 指标 | 实测 | 预期 | 偏差 | 状态 | 方法 |
+| ID | 指标 | FIX-02 实测 | 预期 | 偏差 | 状态 | 方法 |
 |---|---|---:|---:|---:|---|---|
-| G5 | 主体外径（最终 GLB 拟合）| 70.000 | 70 | 0 | OBSERVED | 2 × 外壁点平均半径（拟合半径 35.000 mm）|
-| G6 | 主体中心高 Y（最终 GLB 拟合）| 48.000 | 48 | 0 | OBSERVED | 径向法线交点主簇的 Y（圆柱轴）|
+| G5 | 主体外径（最终 GLB 拟合）| 70.017 | 70 | +0.017 | OBSERVED | 2 × 外壁点平均半径（拟合半径 35.0084 mm）|
+| G6 | 主体中心高 Y（连续 LS 精化）| 47.962 | 48 | −0.038 | OBSERVED | 径向法线最小二乘交点（非整数投票格），\|误差\|≤0.10 mm |
 | G8 | 主体轴向宽度（最终 GLB 拟合）| 50.000 | 50 | 0 | OBSERVED | 同一批外壁点的 glTF Z 跨度 [-25, 25] |
 
 **拟合算法（`scripts/aux_cylinder_fit.mjs`，纯函数，不含任何目标尺寸）**：
 1. 取 |N.z|<0.10 的径向法线点（圆柱轴 = glTF Z）。
-2. 两两求径向法线交点并按 1 mm 网格投票 → 圆柱轴心 (cx,cy)；主票 (0,48) 得 58048 票，次票 1152（主导性 50×），**中心不来自目标参数**。
-3. 外壁点判据：外向（dot>0.6）且法线到投票中心的垂距 <0.6 mm；得 158 个纯外壁点，半径直方图唯一峰 35.0 mm（r≈65 的加强筋/支撑点因法线不通过中心被全部排除）。
-4. 半径 = 外壁点到轴心平均距离；宽度 = 这些点的 Z 跨度；RMS = 0（半径极差 0）。
-5. 融合实体不可靠识别时函数返回 null，测量器标 `NOT_TESTED`，不强行 OBSERVED。
+2. 两两求径向法线交点并按 1 mm 网格投票，仅用于**定位主峰区域**：主票 (0,48) 58048 票、次票 1152（主导性 50×）。FIX-01 到此为止并把格中心当结果；FIX-02 继续精化。
+3. **FIX-02 连续中心精化**：在主峰邻域内，对每条径向法线建立残差 `r=cx·ny−cy·nx+(py·nx−px·ny)`，最小二乘求解连续 (cx,cy)；按残差中位数尺度剔离群后重解一次。真实 GLB：158 条支持法线、0 离群、LS RMS=0.087 mm、中心不确定性 0.00694 mm。
+4. 外壁点判据：外向（dot>0.6）且法线到**精化中心**垂距 <0.6 mm；半径直方图唯一峰 35.0 mm（r≈65 加强筋点因法线不过中心被排除）。半径=外壁点到精化中心平均距离，宽度=Z 跨度，半径 RMS=0.022 mm。
+5. 中心 RMS>0.20 mm 或不确定性>0.10 mm 或支持法线不足时返回 null → `NOT_TESTED`，不强行 OBSERVED。G6 误差>0.10 mm 时测量脚本也标 `NOT_TESTED`（精度门）。
 
-**算法可靠性测试（`scripts/test_aux_cylinder_fit.mjs`，11/11 PASS）**：正常圆柱→正确；中心偏移 48→53→检出 53；半径 35→40→检出 40；宽度 50→62→检出 62；加入台座/加强筋型非圆柱干扰点→仍得真实值；退化输入→返回 null。合成几何，未改动正式 GLB。证明拟合源自几何而非预设答案。
+**算法可靠性测试（`scripts/test_aux_cylinder_fit.mjs`，28/28 PASS；原始日志 `evidence/aux_fit_tests_run.txt`）**：FIX-01 回归 6 项 + 亚毫米中心 6 项（48.00/48.10/48.20/48.35/48.60/47.80 全部区分，误差 0）+ X/Y 双向偏移 3 项（X=±及 Y 偏移均检出）+ 法线方向噪声 2 项 + 离群/冲突 3 项 + 退化 4 项（法线不足/全平行/无径向法线/重合，均返回 null）。合成几何，未改动正式 GLB。
+
+**FIX-01 → FIX-02 差异**：G5 70.000→70.017、G6 48.000→47.962（由整数格变为连续实测）、G8 50.000→50.000；G6 由"恰为目标整数值"变为独立实测的连续值（更可信）。FIX-01 结果见 `legacy_fix01` 段。
 
 辅助结果不作为冻结 `geometry_check.json` 的替代；两者并列提交，供独立审核裁定。
 
@@ -188,12 +190,13 @@
 | evidence/raw/sculta/exit_code.txt | 1 | `5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9` |
 | evidence/raw/sculta/run_meta.json | 690 | `fd2b5a26a0375b003168d19c4070058f25c8fa3ffbc99ca3cecb42d5fd02d6b7` |
 | evidence/raw/sculta/bearing_housing.glb | 51396 | `e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89` |
-| evidence/geometry_check.json | 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11`（冻结，FIX-01 未改）|
-| evidence/aux_body_measure.json | 4482 | `1f45c8ce0d1b63971d33a7ee2da67027f46b3a09b7febaf0a1b25558c9cf4d1c`（FIX-01 修正后）|
-| scripts/aux_cylinder_fit.mjs | 6518 | `e7e5e73b4cef2e8397a4a5c1252ba52671dbbf66ddab9f20e5c4a9c9140ca2b2`（FIX-01 新增拟合函数）|
-| scripts/test_aux_cylinder_fit.mjs | 3562 | `5d142b4b1de947f0b2846c3c9bafa077f1b1cf30fd08d70a9aee4b64da14e207`（FIX-01 新增 11 项算法测试）|
-| scripts/aux_body_measure.mjs | 7295 | `d20c4f17f77bc390d3db6b79c0025942390c185c2c0f161fed5be135c9656579`（FIX-01 修正）|
-| evidence/aux_body_measure_run.txt | 777 | `407ab851f9f59e5dafd59ae91f919620985b400b4aa0ebf5eb62e4e0eb568a20`（FIX-01 测量运行输出）|
+| evidence/geometry_check.json | 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11`（冻结，FIX-02 未改）|
+| evidence/aux_body_measure.json | 5731 | `269c2319d1ce89dd04915ec8eb200cf1b9df1edac685ba4132c82d3e8ce7c0a4`（FIX-02 精度修正后）|
+| scripts/aux_cylinder_fit.mjs | 9612 | `54e34079b4e6eb671d83aacc67451b3a5bde5f50604d69f527275c6ac6b2b121`（FIX-02 连续中心精化）|
+| scripts/test_aux_cylinder_fit.mjs | 5906 | `9a4d9b4fbbe7d491dcdf1f3c059f3e41f230448e0ebfa715a828f9de4918dd98`（FIX-02 28 项算法测试）|
+| scripts/aux_body_measure.mjs | 8955 | `368cd16ed85a39b863e41502ccdfcf05e692217fbcd709f41e0f5b6a0f952371`（FIX-02 修正）|
+| evidence/aux_body_measure_run.txt | 1025 | `a2bc7a251cc658add789fc2426d0efd571dac5ddf10b6e3d2fa786a5fc03d046`（FIX-02 测量运行输出）|
+| evidence/aux_fit_tests_run.txt | 826 | `7ac089c8f731583b7c535d2644deef6d4b5c6b81abe7a92b4c051c690243f2f8`（FIX-02 28 项测试原始日志）|
 | evidence/blender/run.log | 256 | `fdc956549c5aaf44cf37b20591b82db0c721507faa1bd1f01042f302b6438027` |
 | evidence/blender_import.json | 915 | `c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd` |
 | evidence/threejs/run.log | 68 | `ccbe87f1bbc8fe93b1af039e44fd5969ffcd621cd2c6bcff79218898432725d1` |

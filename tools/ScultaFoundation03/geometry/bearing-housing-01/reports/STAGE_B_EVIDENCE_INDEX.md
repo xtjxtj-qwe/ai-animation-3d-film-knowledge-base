@@ -26,8 +26,9 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | 文件 | 生成器 | bytes | SHA256 | 结果 |
 |---|---|---:|---|---|
 | `evidence/geometry_check.json` | `scripts/check_geometry.mjs`（冻结）| 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11` | overall=NOT_TESTED，24 OBS / 0 FAIL / 3 NOT_TESTED |
-| `evidence/aux_body_measure.json` | `scripts/aux_body_measure.mjs`（FIX-01 修正辅助）| 4482 | `1f45c8ce0d1b63971d33a7ee2da67027f46b3a09b7febaf0a1b25558c9cf4d1c` | overall=OBSERVED，3/3 OBSERVED（G5/G6/G8 均从最终 GLB 目标无关拟合；含 legacy_pre_fix01 历史段）|
-| `evidence/aux_body_measure_run.txt` | 修正后 aux 测量控制台输出（raw_machine）| 777 | `407ab851f9f59e5dafd59ae91f919620985b400b4aa0ebf5eb62e4e0eb568a20` | overall=OBSERVED，G5=70/G6=48/G8=50，fit RMS=0 |
+| `evidence/aux_body_measure.json` | `scripts/aux_body_measure.mjs`（FIX-02 精度修正辅助）| 5731 | `269c2319d1ce89dd04915ec8eb200cf1b9df1edac685ba4132c82d3e8ce7c0a4` | overall=OBSERVED，3/3 OBSERVED（G5/G6/G8 从最终 GLB 目标无关拟合；G6 连续 LS 精化含精度字段；含 legacy_fix01 / legacy_pre_fix01 历史段）|
+| `evidence/aux_body_measure_run.txt` | FIX-02 aux 测量控制台输出（raw_machine）| 1025 | `a2bc7a251cc658add789fc2426d0efd571dac5ddf10b6e3d2fa786a5fc03d046` | overall=OBSERVED，G5=70.017/G6=47.962/G8=50，中心 LS RMS=0.087、不确定性=0.00694 mm |
+| `evidence/aux_fit_tests_run.txt` | FIX-02 算法测试原始运行日志（raw_machine）| 826 | `7ac089c8f731583b7c535d2644deef6d4b5c6b81abe7a92b4c051c690243f2f8` | 28/28 PASS（亚毫米中心/X-Y 偏移/法线噪声/离群/退化）|
 | `evidence/blender_import.json` | `scripts/import_blender.py`（冻结）| 915 | `c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd` | status=PASS，4.5.10 LTS，1 mesh |
 | `evidence/threejs_parse.json` | `scripts/parse_threejs.mjs`（冻结）| 736 | `84fb21f451b69930cb4b86ffd2e230f87b09f8fcf890acf806182abbbfc547b4` | status=PASS，0.160.0，webgl=NOT_TESTED |
 | `evidence/evidence_manifest.json` | `scripts/validate_evidence.mjs`（冻结）| 4298 | `72661e39fdbff599fb4b8c7603857e39d57f265e7bfaeb224f7156a8b78c5c83` | overall=FAIL（唯一原因：geometry!=PASS）|
@@ -58,11 +59,11 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 
 | 文件 | bytes | SHA256 | 说明 |
 |---|---:|---|---|
-| `reports/STAGE_B_REPORT.md` | — | — | Stage B 完整报告，最终状态 `PARTIAL`（含 FIX-01 §5.2/§5.3）|
+| `reports/STAGE_B_REPORT.md` | — | — | Stage B 完整报告，最终状态 `PARTIAL`（含 FIX-02 §5.2/§5.3）|
 | `reports/STAGE_B_EVIDENCE_INDEX.md` | — | — | 本文件 |
-| `scripts/aux_body_measure.mjs` | 7295 | `d20c4f17f77bc390d3db6b79c0025942390c185c2c0f161fed5be135c9656579` | G5/G6/G8 辅助测量（FIX-01：仅最终 GLB，目标无关拟合）|
-| `scripts/aux_cylinder_fit.mjs` | 6518 | `e7e5e73b4cef2e8397a4a5c1252ba52671dbbf66ddab9f20e5c4a9c9140ca2b2` | FIX-01 新增：纯圆柱壁拟合函数，不含目标尺寸 |
-| `scripts/test_aux_cylinder_fit.mjs` | 3562 | `5d142b4b1de947f0b2846c3c9bafa077f1b1cf30fd08d70a9aee4b64da14e207` | FIX-01 新增：11 项算法可靠性测试（11/11 PASS）|
+| `scripts/aux_body_measure.mjs` | 8955 | `368cd16ed85a39b863e41502ccdfcf05e692217fbcd709f41e0f5b6a0f952371` | G5/G6/G8 辅助测量（FIX-02：G6 连续 LS 精化 + 精度门，仅最终 GLB）|
+| `scripts/aux_cylinder_fit.mjs` | 9612 | `54e34079b4e6eb671d83aacc67451b3a5bde5f50604d69f527275c6ac6b2b121` | FIX-02：连续中心精化 + 离群剔除 + 不确定性，纯函数不含目标尺寸 |
+| `scripts/test_aux_cylinder_fit.mjs` | 5906 | `9a4d9b4fbbe7d491dcdf1f3c059f3e41f230448e0ebfa715a828f9de4918dd98` | FIX-02：28 项算法测试（28/28 PASS）|
 
 ## G. 状态边界
 
@@ -80,7 +81,24 @@ GLB 头：magic=`glTF`，version=2，declared=51396=actual；mesh 数 1，名 `h
 | 修复缺陷 2 | 旧 G6b 用中间部件 `parts.body` bbox → 新 G6 从最终 GLB 圆柱轴拟合得 48 |
 | 新测量来源 | 仅 `evidence/raw/sculta/bearing_housing.glb`（正式 GLB），未改模型/未重导出 |
 | 实测 | G5=70.000 / G6=48.000 / G8=50.000；158 外壁点，半径 RMS=0 |
-| 算法测试 | `scripts/test_aux_cylinder_fit.mjs` 11/11 PASS（中心偏移/半径变化/宽度变化/非圆柱干扰/退化→NOT_TESTED）|
+| 算法测试 | FIX-01 时 `scripts/test_aux_cylinder_fit.mjs` 11/11 PASS（中心偏移/半径变化/宽度变化/非圆柱干扰/退化→NOT_TESTED）|
 | 冻结状态保持 | `geometry_check.json`=NOT_TESTED、`validate_evidence`=FAIL 均**未改动**；未把辅助结果注入冻结 manifest，未降阈值 |
 | 历史保留 | 旧 5 项结果写入 `aux_body_measure.json:legacy_pre_fix01`，未静默删除 |
 | 未执行 | 未重新建模/导出 GLB，未跑 Sculta/Blender/Three.js/WebGL，未改任何冻结脚本与规格 |
+
+## I. FIX-02 修正说明（中心亚毫米精度）
+
+| 项 | 值 |
+|---|---|
+| 分支 | `tools/sculta-foundation-03-bearing-housing-01-stage-b-01-fix-02` |
+| 基线 | `783ddf9bdfa9aeb95efb3fdb4424de229ebd9853`（FIX-01 HEAD，未重写历史）|
+| 修复问题 | FIX-01 中心为 1 mm 投票格（整数），只能报告整数毫米 → FIX-02 用径向法线最小二乘求连续中心 |
+| 方法 | 粗投票定位主峰 → 法线残差 LS 解连续 (cx,cy) → 残差中位数剔离群重解 → 精化中心参与外壁筛选 |
+| 精度要求 | G6 \|误差\|≤0.10 mm（测量算法精度，Stage A 验收容差仍 ±0.5 mm）；不满足则 G6 标 NOT_TESTED，保留 G5/G8 |
+| 正式 GLB 复测 | 连续中心 (0, 47.9623)；G6=47.962（误差 0.038）、G5=70.017、G8=50.000；中心 LS RMS=0.087、不确定性=0.00694 mm、158 支持法线、0 离群 |
+| 精度估计 | 中心标准误 = LS 残差 RMS / √n = 0.087/√158 = 0.00694 mm |
+| 算法测试 | 28/28 PASS；新增亚毫米中心 6 点（48.00/48.10/48.20/48.35/48.60/47.80）、X/Y 双向 3 点、法线噪声 2、离群/冲突 3、退化 4；原始日志 `evidence/aux_fit_tests_run.txt` |
+| FIX-01→FIX-02 差异 | G5 70.000→70.017、G6 48.000→47.962（整数格→连续实测）、G8 50.000→50.000 |
+| 历史保留 | FIX-01 结果写入 `aux_body_measure.json:legacy_fix01`；FIX-01 前结果仍在 `legacy_pre_fix01`；提交历史未改 |
+| 冻结状态保持 | `geometry_check.json`=NOT_TESTED、`validate_evidence`=FAIL 均未改；未注入 manifest、未降阈值 |
+| 未执行 | 未重新建模/导出 GLB（SHA256 仍 `e5087d3f…`），未跑 Sculta/Blender/Three.js/WebGL，未改任何冻结脚本与规格 |

@@ -1,0 +1,29 @@
+PASS T1.cx cx=0
+PASS T1.cy cy=48
+PASS T1.radius R=35
+PASS T1.width w=50
+PASS T2.cy-shift cy=53
+PASS T3.radius-change R=40
+PASS T4.width-change w=62
+PASS T5.cy cy=48
+PASS T5.radius R=35
+PASS T6.degenerate-null f=null
+PASS S.cy=48.00 refined=48 err=0.0000
+PASS S.cy=48.10 refined=48.1 err=0.0000
+PASS S.cy=48.20 refined=48.2 err=0.0000
+PASS S.cy=48.35 refined=48.35 err=0.0000
+PASS S.cy=48.60 refined=48.6 err=0.0000
+PASS S.cy=47.80 refined=47.8 err=0.0000
+PASS XY(0.25,48) refined=(0.25,48)
+PASS XY(-0.35,48) refined=(-0.35,48)
+PASS XY(0,48.25) refined=(0,48.25)
+PASS N.noise-cy cy=48.1518
+PASS N.noise-radius R=35
+PASS O.cy cy=48
+PASS O.radius R=35
+PASS O.conflict-null-or-unstable f=null
+PASS D.too-few low-count
+PASS D.parallel parallel-normals
+PASS D.no-radial axial-only
+PASS D.coincident coincident
+RESULT pass=28 fail=0

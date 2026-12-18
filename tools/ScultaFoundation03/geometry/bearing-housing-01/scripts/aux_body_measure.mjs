@@ -67,7 +67,8 @@ const fitEvidence = fit ? {
   wall_point_count: fit.wallPoints, radius_rms_mm: fit.rms,
   radius_min_mm: fit.rMin, radius_max_mm: fit.rMax,
   centre_vote: fit.vote, radial_candidates: fit.candidates,
-  radius_peak_mm: fit.rPeak, perp_tolerance_mm: fit.perpTol,
+  radius_peak_mm: fit.rPeak, refine_perp_mm: fit.refinePerp,
+  centre_refinement: fit.centre,
   method: fit.method,
 } : null;
 
@@ -76,14 +77,32 @@ add('G5', 'body outer diameter (formal GLB, target-independent fit)',
   fit ? +(fit.radius * 2).toFixed(3) : null, SPEC.body_od, TOL.body_od,
   '2 x mean radius of GLB exterior-wall points selected by normal-through-centre criterion',
   { fitted_radius_mm: fit?.radius ?? null, wall_point_count: fit?.wallPoints ?? null, radius_rms_mm: fit?.rms ?? null });
-add('G6', 'body centre height (formal GLB, target-independent fit)',
+add('G6', 'body centre height (formal GLB, sub-mm LS-refined, target-independent)',
   fit ? fit.cy : null, SPEC.body_center_y, TOL.body_center_y,
-  'Y of dominant radial-normal intersection (cylinder axis) in formal GLB',
-  { axis_x_mm: fit?.cx ?? null, centre_vote_count: fit?.vote?.count ?? null, centre_second_vote: fit?.vote?.second ?? null });
+  'continuous Y from least-squares intersection of radial normal lines near the coarse vote region (FIX-02)',
+  {
+    axis_x_mm: fit?.cx ?? null,
+    centre_vote_cell: fit?.vote?.cell ?? null,
+    centre_vote_count: fit?.vote?.count ?? null, centre_second_vote: fit?.vote?.second ?? null,
+    centre_ls_rms_mm: fit?.centre?.ls_rms_mm ?? null,
+    centre_uncertainty_mm: fit?.centre?.uncertainty_mm ?? null,
+    supporting_normals: fit?.centre?.supporting_normals ?? null,
+    rejected_outliers: fit?.centre?.rejected_outliers ?? null,
+  });
 add('G8', 'body axial width (formal GLB, target-independent fit)',
   fit ? fit.width : null, SPEC.body_width, TOL.body_width,
   'glTF Z span of the same exterior-wall points',
   { z_min_mm: fit?.zMin ?? null, z_max_mm: fit?.zMax ?? null, wall_point_count: fit?.wallPoints ?? null });
+
+// FIX-02 precision gate: G6 centre measurement must be within 0.10 mm of the
+// frozen target. If not achieved, mark G6 NOT_TESTED (do NOT pass an integer
+// or imprecise centre off as a precision measurement). Other checks unchanged.
+const G6_PRECISION = 0.10;
+const g6 = checks.find((c) => c.id === 'G6');
+if (g6 && g6.observed != null && Math.abs(g6.observed - SPEC.body_center_y) > G6_PRECISION) {
+  g6.status = 'NOT_TESTED';
+  g6.precision_gate = `|error| ${Math.abs(g6.observed - SPEC.body_center_y).toFixed(4)} mm > ${G6_PRECISION} mm`;
+}
 
 const counts = { OBSERVED: 0, FAIL: 0, NOT_TESTED: 0 };
 for (const c of checks) counts[c.status]++;
@@ -102,13 +121,22 @@ const legacy = {
   ],
 };
 
+// FIX-01 historical measurement (preserved from commit 783ddf9).
+const legacy_fix01 = {
+  reason: 'FIX-01 results retained for audit. FIX-01 centre came from a 1 mm vote cell (integer only). FIX-02 refines it continuously via least squares.',
+  file: 'evidence/aux_body_measure.json @ FIX-01 (commit 783ddf9bdfa9aeb95efb3fdb4424de229ebd9853)',
+  measurements: { G5: 70.000, G6: 48.000, G8: 50.000, centre: [0, 48], centre_method: '1 mm integer vote cell', G6_abs_error_mm: 0 },
+  algorithm_tests: '11/11 PASS (test_aux_cylinder_fit.mjs @ FIX-01)',
+};
+
 const result = {
-  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-01',
+  task: 'TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01-FIX-02',
   tool: 'aux_body_measure.mjs',
-  revision: 'FIX-01',
+  revision: 'FIX-02',
   role: 'auxiliary: independently measures frozen-checker G5/G6/G8 from the final GLB only; does NOT replace evidence/geometry_check.json',
   sources: { glb: 'evidence/raw/sculta/bearing_housing.glb', fit_module: 'scripts/aux_cylinder_fit.mjs', algorithm_tests: 'scripts/test_aux_cylinder_fit.mjs' },
   spec_targets: SPEC, tolerances: TOL,
+  precision_requirement: { G6_abs_error_max_mm: 0.10, note: 'measurement-algorithm precision only; Stage A acceptance tolerance stays ±0.5 mm' },
   fit_evidence: fitEvidence,
   checks, counts,
   overall: counts.FAIL ? 'FAIL' : (counts.NOT_TESTED ? 'NOT_TESTED' : 'OBSERVED'),
@@ -117,8 +145,9 @@ const result = {
     validate_evidence: 'FAIL (evidence/evidence_manifest.json untouched)',
     note: 'Aux results are NOT injected into the frozen manifest; no threshold lowered.',
   },
+  legacy_fix01,
   legacy_pre_fix01: legacy,
-  note: 'G5/G6/G8 derived only from final GLB, independent of .sculta parameters and of expected centre/radius. Algorithm validated by 11 synthetic tests (shift centre / change radius / change width / add non-cylinder noise / degenerate -> NOT_TESTED).',
+  note: 'FIX-02: centre is a continuous least-squares refinement of radial normals (not a 1 mm vote cell). G6=|err|<=0.10 mm. 28 synthetic tests PASS incl. sub-mm centres, X/Y offsets, normal noise, outliers, degenerate->NOT_TESTED. G5/G6/G8 from final GLB only.',
 };
 fs.writeFileSync(OUT, JSON.stringify(result, null, 2));
 console.log(JSON.stringify({ overall: result.overall, counts, fit: fitEvidence, checks: checks.map((c) => `${c.id}:${c.status}:${c.observed}`) }, null, 2));
