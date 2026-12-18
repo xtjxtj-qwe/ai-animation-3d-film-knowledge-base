@@ -30,6 +30,12 @@
 // 其适用范围由 fix04_timestep_scan.mjs 的时间步扫描实证界定，
 // 不宣称无条件稳定或严格数学保证。
 //
+// FIX-05 显式源项补充：SMB=beta*(bed+H-ELA) 在子步内以旧 H 计算，
+// 对状态的 Jacobian 为对角 beta（bed 固定，basal_melt 与 H 无关）。
+// 因此总 Jacobian = J_flux + beta*I；统一行和 R_max=max_i(Σ_j|J_flux,ij|+|beta|)。
+// 另加源项单调上限 dt<=1/|beta|，避免 beta*dt>=1 时显式更新反号。
+// 仍为经验性保守策略，非严格/无条件稳定证明。
+//
 // 割线/切线口径（诊断用，不用于定步长）：
 //   D_sec=-q/g；切线 d(-q)/dg=exponent*D_sec（Glen=n，滑动=p_s）。
 //   n=3 时割线低估约束约 3 倍，故定步长只用 Jacobian 行和，不用割线。
@@ -99,34 +105,46 @@ export function fullJacobian(H, bed, dx, p, c, eps = 1e-7) {
   return J;
 }
 
-// 生产稳定性入口：完整 Jacobian 行和 + 安全系数。
+// 生产稳定性入口：完整通量 Jacobian 行和 + SMB 显式源项对角 + 安全系数。
 // 同时给出结构诊断（依赖列、支撑半径），供独立测试核对。
-export function jacobianStability(H, bed, dx, p, c, safety = 0.2) {
+// sourceDiagonal: 源项对 H 的对角导数 beta（由调用方从配置计算；默认 0）。
+export function jacobianStability(H, bed, dx, p, c, safety = 0.2, sourceDiagonal = 0) {
   const n = H.length;
   const eps = 1e-7;
   const J = fullJacobian(H, bed, dx, p, c, eps);
+  const fluxRowSums = new Array(n).fill(0);
   const rowSums = new Array(n).fill(0);
   const structure = new Array(n);
-  let Rmax = 0, supportRadius = 0;
+  const sourceRow = Math.abs(sourceDiagonal);
+  let fluxRmax = 0, Rmax = 0, supportRadius = 0;
   const zeroTol = 1e-11 * Math.max(1, Math.max(...J.flat().map(Math.abs)));
   for (let i = 0; i < n; i++) {
-    let row = 0;
+    let fluxRow = 0;
     const deps = [];
     for (let j = 0; j < n; j++) {
       const v = J[i][j];
-      row += Math.abs(v);
+      fluxRow += Math.abs(v);
       if (Math.abs(v) > zeroTol) {
         deps.push(j);
         supportRadius = Math.max(supportRadius, Math.abs(j - i));
       }
     }
+    const row = fluxRow + sourceRow;
+    fluxRowSums[i] = fluxRow;
     rowSums[i] = row;
     structure[i] = { deps, maxOffset: deps.length ? Math.max(...deps.map(j => Math.abs(j - i))) : 0 };
+    fluxRmax = Math.max(fluxRmax, fluxRow);
     Rmax = Math.max(Rmax, row);
   }
   if (!Number.isFinite(Rmax)) throw new Error('Jacobian 行和为非有限值');
-  const dtLimit = Rmax > 0 ? safety * 2 / Rmax : Infinity;
-  return { J, rowSums, Rmax, dtLimit, structure, supportRadius, safety };
+  const empiricalDtLimit = Rmax > 0 ? safety * 2 / Rmax : Infinity;
+  const sourceDtLimit = sourceRow > 0 ? 1 / sourceRow : Infinity;
+  const dtLimit = Math.min(empiricalDtLimit, sourceDtLimit);
+  return {
+    J, rowSums, fluxRowSums, fluxRmax, Rmax, dtLimit,
+    empiricalDtLimit, sourceDtLimit, sourceDiagonal, sourceRowSum: sourceRow,
+    structure, supportRadius, safety
+  };
 }
 
 // 解析切线扩散系数（诊断/对照：不用于确定 dt，仅用于报告与独立核对）。

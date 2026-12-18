@@ -182,6 +182,16 @@ export function validateConfig(c) {
   const wsum = Object.values(w).reduce((a, b) => a + b, 0);
   if (!(wsum > 0 && wsum <= 1.0000001)) errs.push(`沉积权重和须在 (0,1]，实际=${wsum}`);
   if (c.sediment.export_fraction < 0 || c.sediment.export_fraction > 1) errs.push('export_fraction 越界');
+  // FIX-05: SMB 是显式源项；beta 进入 Jacobian 对角与源项步长上限，必须先保证有限。
+  if (c.modules.smb) {
+    if (!['constant', 'ela_linear'].includes(c.smb.type)) errs.push(`smb.type 仅 constant/ela_linear，实际=${c.smb.type}`);
+    if (c.smb.type === 'ela_linear') {
+      if (!Number.isFinite(c.smb.beta_s_inv)) errs.push(`smb.beta_s_inv 必须为有限数，实际=${c.smb.beta_s_inv}`);
+      if (!Number.isFinite(c.smb.ela_elevation_m)) errs.push(`smb.ela_elevation_m 必须为有限数，实际=${c.smb.ela_elevation_m}`);
+    } else if (!Number.isFinite(c.smb.constant_m_s)) {
+      errs.push(`smb.constant_m_s 必须为有限数，实际=${c.smb.constant_m_s}`);
+    }
+  }
   return errs;
 }
 

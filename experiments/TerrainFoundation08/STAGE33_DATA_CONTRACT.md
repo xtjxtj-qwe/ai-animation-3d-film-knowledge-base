@@ -1,9 +1,19 @@
 # STAGE33 数据契约（设计）
 
-> 阶段：Stage 33 · ERO-05｜真实性：**R0_RESEARCH**（契约设计，未实现、未验证）
-> 分支：`learning/terrain-foundation-08`｜日期：2026-12-18
+> 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**（研究/设计阶段原归属 R0_RESEARCH；实现阶段未标定、未做物理验证）
+> 分支：`learning/terrain-foundation-08-fix05`（基线 `7fd2609270b4f1b3a0f31b409ea2f15c407f51a3`）｜日期：2026-12-19
 > 原则：单位显式、来源可追溯、适配/标定状态标注、四账本分离、显示缩放与真实几何分离。
-> 本文件是后续模型实现任务必须遵守的字段口径；本轮不创建配置文件/数据资产。
+> 本文件既是字段口径，也记录当前实现状态；未实现/未验证字段不得被当作已完成。
+
+## 0. 状态总览（FIX-05 同步）
+
+| 类别 | 字段/能力 | 当前状态 | 依据 |
+|---|---|---|---|
+| 已实现并实测 | 1D 网格、H/bed/surface、`dx`、`cell_area`、closed/flux/open 边界、四账本、SMB/滑动/侵蚀/沉积、逐帧快照、稳定性诊断 | 已实现；39 项回归 38 PASS / 1 NOT_RUN | `outputs/test_log.json`、`STAGE33_IMPLEMENTATION.md` |
+| 已实现并实测（FIX-05） | SMB β 对角源项、`R_max` 含 `|β|`、`dt≤1/|β|`、β/ELA/类型校验、边界函数直接断言 | 已实现；FIX05-* 全 PASS | `src/physics/smb.mjs`、`src/physics/stability.mjs`、`tests/fix05_*.mjs` |
+| 设计字段，尚未验证 | `ny`、2D `x/y`、`dy`、`grid_nodes`、`no_data_mask`、`slope_y`、2D 守恒与支撑半径 | **未实现/未验证**；1D 求解器 + 独立 2D 方向函数不等于 2D 求解器 | §1、GAP-214/GAP-192 OPEN |
+| 设计字段，尚未验证 | `source_refs`、真实性自动 schema 验收、外部专家审阅、真实冰川数据同化 | **未实现/未验证**；不得声称真实数据验证或 `PHYSICS_VALIDATED` | GAP-198/199/200/211 OPEN |
+| 明确 NOT_RUN | Bueler 2005 相似解 / Glimmer-CISM 独立对照（V12） | **NOT_RUN**，不计入 PASS | `STAGE33_TEST_REPORT.md` §6 |
 
 ## 1. 空间与网格
 
@@ -32,7 +42,7 @@
 | `glen_A_temp_K` | 教学设定 | K | 输入 | 与 `glen_A` 配对 | 否 | 中 | P2 |
 | `glen_n` | 3 | — | Glen 1955（实验≈3.2） | 模型常用 3；**FIX-03 支持 [1,4]**，超出配置拒绝 | 否 | 中 | P2 |
 | `surface_mass_balance_m_s` | 场/参数 `β(z-z_ELA)` | m ice-eq. s⁻¹ | 教学示例 | 正=积累，负=消融 | 否 | 高（气候简化） | P0/P2 |
-| `smb_gradient_beta_s_inv` | 教学取值 | s⁻¹ | 教学示例 | `ḃ=β(z-z_ELA)` 的斜率 | 否 | 高 | P2 |
+| `smb.beta_s_inv`（设计别名 `smb_gradient_beta_s_inv`） | 教学取值 | s⁻¹ | 教学示例 | `SMB=β(z_b+H-z_ELA)` 的斜率；**已实现**为显式对角源项导数，必须有限 | 否 | 高 | P2 |
 | `ela_elevation_m` | 教学取值 | m | 教学示例 | 平衡线高度 | 否 | 高 | P2 |
 | `basal_melt_m_s` | 0（默认） | m s⁻¹ | 简化 | 底部融化，≥0 | 否 | 高 | P2 |
 | `sliding_C` | 教学取值 | 随 `p_s,q_s` 定 | Weertman 型经验 | 置 0 可关闭滑动 | 否 | 高 | P2 |
@@ -52,7 +62,7 @@
 | 字段 | 含义 | 单位 | 约束 |
 |---|---|---|---|
 | `t_start_s`, `t_end_s` | 起止物理时间 | s | 总模拟时长；动画加速比另记 |
-| `dt_ice_s` | 冰流/冰厚名义时间步 | s | 受动态稳定性上限约束；不足时自动切子步。**FIX-04 上限口径：完整离散通量 Jacobian（扰动所有状态，含滑动链 i±2 五点依赖）行和 `R_max` → `dt ≤ safety·2/R_max`（`safety=0.2`）。定位为经验性保守步长控制策略，非割线扩散、非严格/无条件稳定保证（见实现说明 §3.8）** |
+| `dt_ice_s` | 冰流/冰厚名义时间步 | s | 受动态稳定性上限约束；不足时自动切子步。**FIX-05 上限口径：`R_max = max_i(Σ_j|J_flux,ij| + |β|)`，其中 `J_flux` 为完整离散通量 Jacobian（扰动所有状态，含滑动链 i±2 五点依赖），`β` 为 SMB 显式对角源项导数；实际子步 `dt_sub ≤ min(remaining, safety·2/R_max, 1/|β|)`，`safety=0.2`。定位为经验性保守步长控制策略 + 源项单调保护，非割线扩散、非严格/无条件稳定保证（见实现说明 §3.8/§3.9）** |
 | `dt_ero_s` | 侵蚀步（实现保留字段） | s | 当前实现每个实际子步均计算侵蚀，本字段不作为跳过依据 |
 | `ero_stride` | 基底刷新 stride | 整数 | 必须为正整数；`>1` 时**侵蚀/碎屑仍每子步累计**，仅把基底更新延迟到 stride 边界（用累计区间侵蚀深度）；末步强制 flush |
 | `max_substeps_per_step` | 单主步最大子步数 | 整数 | 必须为正整数；超过则明确报错（`stability.failed=true`），不静默继续 |
@@ -63,10 +73,21 @@
 | `ablation_zone` | 消融区定义 | 表达式/掩膜 | `ḃ<0` |
 | `boundary_flux_in_m2_s` | 上游/侧边界流入通量 | m² s⁻¹ | 进冰量账本；无流入则 0 |
 | `boundary_flux_out_m2_s` | 下游/出口流出通量 | m² s⁻¹ | 由 `q_i·n` 计算并出账 |
-| `boundary.{left,right}.type` | 边界类型 | 枚举 | `closed`（面通量=0）/ `flux`（固定 `value_m2_s`）/ `open`（复制相邻内部面通量）。**FIX-04：由 `grid.applyBoundaryFlux` 统一实现，求解器推进与稳定性估计共用，禁止稳定性估计单方面固定置零边界面** |
+| `boundary.{left,right}.type` | 边界类型 | 枚举 | `closed`（面通量=0）/ `flux`（固定 `value_m2_s`）/ `open`（复制相邻内部面通量）。**FIX-04：由 `grid.applyBoundaryFlux` 统一实现，求解器推进与稳定性估计共用，禁止稳定性估计单方面固定置零边界面；FIX-05：`FIX05-BOUNDARY` 直接断言左右边界、非法/缺失配置与内部面不变，生产函数未改** |
 | `no_ice_rule` | 无冰区处理 | 字符串 | `H=0 ⇒ q_i=0,u_b=0,Ė_g=0` |
 | `random_seed` | 随机种子 | 整数/null | 仅概念/扰动过程使用；默认 null（确定性） |
 | `clamp_records` | 夹零事件记录 | 数组 | 冰厚/侵蚀/沉积夹零的体积诊断，不进守恒 |
+
+### 3.1 稳定性字段定义（FIX-05 唯一口径）
+
+| 字段 | 含义 | 单位/取值 | 口径 |
+|---|---|---|---|
+| `J_flux` / `J` | 完整离散通量 Jacobian，`J_ij=∂F_i/∂H_j`，`F_i=-(q_{i+1}-q_i)/dx` | 矩阵 (1/s) | 由 `fullJacobian()` 扰动**所有状态变量**得到，不预设三点/五点模板；滑动开启时实测支撑半径 2，仅 Glen 时为 1。不含 SMB/底融。 |
+| `supportRadius` | `jacobianStability()` 观测到的最大非零 `|j-i|` | 整数 | 仅描述 `J_flux` 稀疏结构（Glen=1、滑动=2）；`i±2` 贡献实测约 43.6%，`i±3` 为零；不代表稳定性证明。 |
+| `fluxRmax` | `max_i Σ_j|J_flux,ij|` | 1/s | 仅通量散度的 Gershgorin 行和。 |
+| `sourceRowSum` | SMB 源项对角绝对值 `|β|` | 1/s | `β=∂SMB/∂H`；constant SMB/模块关闭时为 0。`β` 必须有限。 |
+| `Rmax` | `max_i (Σ_j|J_flux,ij|+|β|)` | 1/s | 通量 + 显式 SMB 源项的总行和上界；用于经验步长策略，不是严格谱半径。 |
+| 实际步长 | `dt_sub = min(remaining, safety·2/Rmax, 1/|β|)` | s | 每个子步按当前状态重算；`maxDtToLimitRatio≤1`；源项项 `1/|β|` 保证 `|β|dt≤1` 不反号，叠加 `safety·2/Rmax` 后源项单独作用时实际 `|β|dt≤2·safety<1`。 |
 
 ## 4. 质量账本（四类分离，字段口径）
 
@@ -118,7 +139,7 @@
 | 过程场 | `smb_m_s`、`erosion_rate_m_s`、`deposition_thickness_m` |
 | 账本 | §4 全部字段（逐步/总账） |
 | 时间序列快照 | 每帧含 `time_s`、状态场、`volume_m3`、`ice_residual_now_m3`、`ledgers.{ice,erosion,sediment}`（**当前时刻**累计快照，非最终账本复制）、`diagnostics.*`（过程场）、末帧 `final=true` 且账本=总账 |
-| 稳定性诊断 | `stability.{dtLimitInitial,dtLimitMin_s,dtActualMax_s,dtLimitGlenSecantOnlyInitial(仅参考,禁作步长依据),nSubstepsTotal,maxSubstepsPerStep,substepEvents,maxDtToLimitRatio,Rmax,tangentRatioMax,basis,failed,failureReason}`；`maxDtToLimitRatio ≤ 1`；`basis='FIX-03 empirical conservative Jacobian row-sum (tangent, not secant)'`。**FIX-04 补充：`jacobianStability()` 返回 `supportRadius`（实测依赖半径：Glen=1、滑动=2）、`structure[i].deps`（每行非零依赖列）、`J`（完整 Jacobian），用于独立核对完整性；`grid.applyBoundaryFlux` 为共享边界实现。** |
+| 稳定性诊断 | `stability.{dtLimitInitial,dtLimitMin_s,dtActualMax_s,dtLimitGlenSecantOnlyInitial(仅参考,禁作步长依据),nSubstepsTotal,maxSubstepsPerStep,substepEvents,maxDtToLimitRatio,Rmax,fluxRmax,sourceRowSum,sourceDtLimit_s,tangentRatioMax,basis,failed,failureReason}`；`maxDtToLimitRatio ≤ 1`；`basis='FIX-05 empirical conservative Jacobian row-sum (full flux + explicit SMB beta; not a proof)'`。**FIX-04/05：`jacobianStability()` 返回 `supportRadius`（Glen=1、滑动=2）、`structure[i].deps`、`J`（完整通量 Jacobian）、`fluxRowSums`/`rowSums`、`empiricalDtLimit`/`sourceDtLimit`/`dtLimit`；`grid.applyBoundaryFlux` 为共享边界实现。字段含义见 §3.1。** |
 | 元数据 | `version`、`schema_version`、`params`、`source_refs`、`truth_label`（P0/P1/P2）、`status`（PLANNED/…）、`time_acceleration_ratio`、`seed`、`hash` |
 
 > 速度/通量口径（强制）：`ub_magnitude_m_s` 是标量大小；`ux/uy_velocity_m_s` 是向量分量，方向由底部驱动剪应力向量 `τ_b_vector`（沿冰面下坡 `ê_↓ = -∇s/|∇s|`）确定。约束 `q_slide = H·u_b_vector`、`q_i = q_def + q_slide` 为**向量关系**；禁止把二维标量速度直接当作向量参与通量计算。1D 必须保留有符号 `q_x`（与 `-∂s/∂x` 同号），不得用 `|q_x|` 覆盖方向。
@@ -137,7 +158,8 @@
 
 - 沿用 `terrain-erosion-grid-v1` 的 `dx/dy`/控制面积/账本口径；1D 为 2D 的 `ny=1` 特例。
 - **不修改** Stage27 DEM 与 Stage29/30/31/32 数据契约；本契约为 Stage33 独立契约。
-- 非等距/多过程耦合守恒仍属 GAP-214（OPEN）；本契约仅设计字段，未验证。
+- 非等距/多过程耦合守恒仍属 GAP-214（OPEN）；1D 等距字段已实现并实测，2D/非等距字段仍为设计且未验证（见 §0）。
+- V12（Bueler/Glimmer 独立对照）NOT_RUN；真实数据验证、参数标定、`PHYSICS_VALIDATED` 均未完成/不允许声称。
 
 ## 8. 关联
 

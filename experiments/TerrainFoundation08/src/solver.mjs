@@ -15,7 +15,7 @@ import { qDefFace, maxStableDt, glenCoefficient, faceThickness } from './physics
 import { slidingAtCenter, qSlideFaceFromCenters } from './physics/sliding.mjs';
 import { jacobianStability, tangentDiffusivity } from './physics/stability.mjs';
 import { erosionRate, splitByMechanism } from './physics/erosion.mjs';
-import { computeSMB } from './physics/smb.mjs';
+import { computeSMB, smbSourceDerivative, smbSourceDtLimit } from './physics/smb.mjs';
 import { createIceLedger, accumulateIce, finalizeIce, volumeOf } from './ledger/ice_ledger.mjs';
 import { createSedimentLedger, transferSediment, finalizeSediment, createErosionLedger } from './ledger/sediment_ledger.mjs';
 import { paramMetadataTable } from './config.mjs';
@@ -88,9 +88,12 @@ export class Glacier1D {
       maxSubstepsPerStep: 0,       // 单主步最大子步数
       substepEvents: 0,            // 触发子步的主步数
       maxDtToLimitRatio: 0,        // 全程 max(实际子步长 / 当时稳定性上限)，须 <=1
-      Rmax: null,                  // FIX-03: 初始 Jacobian 行和上界 (1/s)
+      Rmax: null,                  // FIX-05: 初始总行和上界 = 通量行和 + |SMB beta| (1/s)
+      fluxRmax: null,              // 初始仅通量 Jacobian 行和 (1/s)
+      sourceRowSum: null,          // 初始 SMB 显式源项对角绝对值 |beta| (1/s)
+      sourceDtLimit_s: Infinity,   // SMB 单调性上限 1/|beta|
       tangentRatioMax: null,       // FIX-03: 初始 max(T_total / D_sec)（切线/割线比）
-      basis: 'FIX-03 empirical conservative Jacobian row-sum (tangent, not secant)',
+      basis: 'FIX-05 empirical conservative Jacobian row-sum (full flux + explicit SMB beta; not a proof)',
       exceeded: false,             // 初始 dt 是否超过初始上限（信息性，不再抛错）
       failed: false,               // 是否出现无法满足的稳定性条件
       failureReason: null
@@ -107,24 +110,32 @@ export class Glacier1D {
     const lim = this.computeDtLimit();
     this.stability.dtLimitInitial = lim;
     this.stability.dtLimitGlenSecantOnlyInitial = limGlenSecant;
-    const J = jacobianStability(this.H, this.bed, this.grid.dx, this.c.params, this.c, this.c.stability_safety);
+    const beta = smbSourceDerivative(this.c);
+    const J = jacobianStability(this.H, this.bed, this.grid.dx, this.c.params, this.c, this.c.stability_safety, beta);
     this.stability.Rmax = J.Rmax;
+    this.stability.fluxRmax = J.fluxRmax;
+    this.stability.sourceRowSum = J.sourceRowSum;
+    this.stability.sourceDtLimit_s = smbSourceDtLimit(this.c);
     const tangents = tangentDiffusivity(this.H, this.bed, this.grid.dx, this.c.params, this.c);
     this.stability.tangentRatioMax = tangents.length
       ? Math.max(...tangents.map(t => t.D_sec > 0 ? t.T_total / t.D_sec : 1)) : 1;
     this.stability.exceeded = Number.isFinite(lim) && this.c.time.dt_s > lim;
   }
 
-  // FIX-03: 当前状态稳定性上限 = 离散通量 Jacobian 行和（切线口径）+ 安全系数。
-  // 不用割线扩散系数：Glen 指数 n、滑动指数 p_s 时切线为割线的 n/p_s 倍，
-  // 割线口径会系统性高估允许步长。行和含冰厚依赖，比纯解析切线更保守。
+  // FIX-05: 当前状态稳定性上限 = 离散通量 Jacobian 行和 + SMB 显式源项对角 |beta|，
+  // 并叠加源项单调性上限 1/|beta|。不用割线扩散系数：Glen 指数 n、滑动指数 p_s
+  // 时切线为割线的 n/p_s 倍，割线口径会系统性高估允许步长。
   // 经验性保守界限，非无条件稳定证明。无法满足时由 step() 明确报错。
   computeDtLimit() {
-    const { dtLimit, Rmax } = jacobianStability(
-      this.H, this.bed, this.grid.dx, this.c.params, this.c, this.c.stability_safety
+    const beta = smbSourceDerivative(this.c);
+    const j = jacobianStability(
+      this.H, this.bed, this.grid.dx, this.c.params, this.c, this.c.stability_safety, beta
     );
-    this.stability.Rmax = Rmax;
-    return dtLimit;
+    this.stability.Rmax = j.Rmax;
+    this.stability.fluxRmax = j.fluxRmax;
+    this.stability.sourceRowSum = j.sourceRowSum;
+    this.stability.sourceDtLimit_s = smbSourceDtLimit(this.c);
+    return j.dtLimit;
   }
 
   _ledgerSnapshot() {

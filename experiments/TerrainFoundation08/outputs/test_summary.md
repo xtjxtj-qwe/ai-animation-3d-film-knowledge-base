@@ -1,9 +1,9 @@
 # Stage33 测试执行摘要（自动生成）
 
 - 环境: Node v22.23.4 / win32 / x64
-- 时间: 2026-12-18T17:11:15.412Z
-- 总计: 35 项
-- PASS: 34
+- 时间: 2026-12-18T17:27:33.489Z
+- 总计: 39 项
+- PASS: 38
 - NOT_RUN: 1
 
 | 编号 | 名称 | 状态 | 检查数 | 失败数 |
@@ -43,3 +43,7 @@
 | FIX04-REJECT | 非法指数/边界/子步上限明确拒绝（不放宽） | PASS | 8 | 0 |
 | FIX04-SCAN | 时间步扫描：Glen/滑动/叠加 × 0.25~2.0×上限 + 小步长参考解 | PASS | 36 | 0 |
 | FIX04-SCAN-REJECT | 负向对照：超大固定步长失稳 vs 生产自适应子步避免 | PASS | 3 | 0 |
+| FIX05-BOUNDARY | 边界函数直接断言：closed/flux/open、左右边界、非法配置、内部面不变 | PASS | 15 | 0 |
+| FIX05-SMB-DEPENDENCY | SMB 依赖旧冰面高度，beta 为显式对角导数 | PASS | 7 | 0 |
+| FIX05-SMB-SWEEP | 低/中/高 SMB 梯度：非负有限、账本闭合、时间步敏感 | PASS | 24 | 0 |
+| FIX05-SMB-CONFIG | SMB 配置字段校验：非法 beta/类型/ELA 明确拒绝 | PASS | 5 | 0 |

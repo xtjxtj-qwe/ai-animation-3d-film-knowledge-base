@@ -8,14 +8,14 @@
       "platform": "win32",
       "arch": "x64",
       "cpus": 8,
-      "date": "2026-12-18T17:11:15.412Z",
+      "date": "2026-12-18T17:27:33.489Z",
       "solver_sha_note": "由提交 SHA 绑定，见 STAGE33_TEST_REPORT.md",
       "external_deps": "none (Node.js built-ins only)"
     }
   },
-  "total": 35,
+  "total": 39,
   "byStatus": {
-    "PASS": 34,
+    "PASS": 38,
     "NOT_RUN": 1
   },
   "records": [
@@ -23,7 +23,7 @@
       "id": "V1",
       "name": "Glen 流律量纲与极限检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.416Z",
+      "executed_at": "2026-12-18T17:27:33.493Z",
       "checks": [
         {
           "desc": "基准 H>0 且 |gradS|>0 产生非零通量",
@@ -73,7 +73,7 @@
       "id": "V2a",
       "name": "平坦基底+常量 H0 静止基准：H 不变",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.418Z",
+      "executed_at": "2026-12-18T17:27:33.495Z",
       "checks": [
         {
           "desc": "∇s=0（平坦冰面）",
@@ -109,7 +109,7 @@
       "id": "V2b",
       "name": "对称穹顶冰体演化：允许流动、保持对称、账本一致",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.446Z",
+      "executed_at": "2026-12-18T17:27:33.522Z",
       "checks": [
         {
           "desc": "冰体发生真实扩散（不要求冰厚不变）",
@@ -152,7 +152,7 @@
       "id": "V3-1D",
       "name": "1D 冰通量沿冰面下坡（有符号）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.555Z",
+      "executed_at": "2026-12-18T17:27:33.605Z",
       "checks": [
         {
           "desc": "正坡 gradS>0 => q_def<0",
@@ -205,7 +205,7 @@
       "id": "V4",
       "name": "冰体积守恒解析账本",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.556Z",
+      "executed_at": "2026-12-18T17:27:33.605Z",
       "checks": [
         {
           "desc": "封闭边界零SMB: V_end≈V_init",
@@ -231,7 +231,7 @@
       "id": "V6",
       "name": "无冰区与边界通量检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.573Z",
+      "executed_at": "2026-12-18T17:27:33.623Z",
       "checks": [
         {
           "desc": "存在无冰区",
@@ -278,7 +278,7 @@
       "id": "V7",
       "name": "强消融下 H>=0 且夹零事件被记录",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.596Z",
+      "executed_at": "2026-12-18T17:27:33.630Z",
       "checks": [
         {
           "desc": "全程 H>=0",
@@ -313,7 +313,7 @@
       "id": "V8",
       "name": "V8 动态收敛：统一初值三组网格/时间步细化",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.604Z",
+      "executed_at": "2026-12-18T17:27:33.636Z",
       "checks": [
         {
           "desc": "C1 n=21 冰账本相对残差<1e-6",
@@ -419,7 +419,7 @@
       "id": "ANALYTIC-STEADY",
       "name": "静止平坦冰面解析解对照（独立于 V12）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.741Z",
+      "executed_at": "2026-12-18T17:27:33.734Z",
       "checks": [
         {
           "desc": "数值解与解析静止解相对 L2 误差 < 1e-12",
@@ -439,7 +439,7 @@
       "id": "V12",
       "name": "文献算例/独立参考模型对照（Bueler 2005 等温 SIA 相似解 / Glimmer-CISM 独立模型）",
       "status": "NOT_RUN",
-      "executed_at": "2026-12-18T17:11:15.751Z",
+      "executed_at": "2026-12-18T17:27:33.743Z",
       "checks": [],
       "error": null,
       "metrics": {},
@@ -449,7 +449,7 @@
       "id": "V5",
       "name": "积累/消融符号检查（ELA 上下）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.754Z",
+      "executed_at": "2026-12-18T17:27:33.744Z",
       "checks": [
         {
           "desc": "高处(z>z_ELA) SMB>0",
@@ -494,7 +494,7 @@
       "id": "M2-LEDGER",
       "name": "SMB 驱动积累/消融并分项记账",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.754Z",
+      "executed_at": "2026-12-18T17:27:33.744Z",
       "checks": [
         {
           "desc": "冰体积账本闭合",
@@ -538,7 +538,7 @@
       "id": "M3-SLIDE",
       "name": "底部滑动：标量/向量分离、方向、退化、负向",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.761Z",
+      "executed_at": "2026-12-18T17:27:33.753Z",
       "checks": [
         {
           "desc": "1D 正坡: ux<0, uy=0",
@@ -659,7 +659,7 @@
       "id": "V9",
       "name": "侵蚀量纲与非负检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.903Z",
+      "executed_at": "2026-12-18T17:27:33.836Z",
       "checks": [
         {
           "desc": "E>=0 且有限",
@@ -698,7 +698,7 @@
       "id": "M4-DISTINCT",
       "name": "表面消融≠基岩侵蚀；侵蚀独立改变基底",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:15.903Z",
+      "executed_at": "2026-12-18T17:27:33.837Z",
       "checks": [
         {
           "desc": "仅消融：基底不变",
@@ -743,7 +743,7 @@
       "id": "V10",
       "name": "冰碛沉积来源与体积账本检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:16.044Z",
+      "executed_at": "2026-12-18T17:27:33.882Z",
       "checks": [
         {
           "desc": "碎屑账闭合(produced=transit+deposited+export)",
@@ -780,7 +780,7 @@
       "id": "V11",
       "name": "非法参数与非法边界负向测试",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:16.098Z",
+      "executed_at": "2026-12-18T17:27:33.926Z",
       "checks": [
         {
           "desc": "A<0 拒绝（A=0 合法：关闭变形，供稳定性测试）",
@@ -855,7 +855,7 @@
       "id": "A-TIMESTEP",
       "name": "非整除终止时间：精确 t_end 与部分步账本",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:16.100Z",
+      "executed_at": "2026-12-18T17:27:33.928Z",
       "checks": [
         {
           "desc": "终止时间精确等于 t_end_s（无 Math.round 越界）",
@@ -908,7 +908,7 @@
       "id": "A-STABILITY",
       "name": "动态稳定性：含滑动上限、子步、不可行组合拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:16.108Z",
+      "executed_at": "2026-12-18T17:27:33.938Z",
       "checks": [
         {
           "desc": "A=0+滑动：稳定性上限有限且小于 dt",
@@ -1000,7 +1000,7 @@
       "id": "B-STRIDE",
       "name": "侵蚀 stride=1/2/4：每步入账、基底用累计量、碎屑一致",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:17.355Z",
+      "executed_at": "2026-12-18T17:27:34.701Z",
       "checks": [
         {
           "desc": "stride=1 侵蚀体积>0",
@@ -1184,7 +1184,7 @@
       "id": "E-SNAPSHOT",
       "name": "时间序列账本：快照一致、最终帧=总账、禁止复制",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:17.412Z",
+      "executed_at": "2026-12-18T17:27:34.740Z",
       "checks": [
         {
           "desc": "快照数 >= 3",
@@ -1278,7 +1278,7 @@
       "id": "FIX03-GLEN",
       "name": "稳定性：仅 Glen 变形通量（不同 n）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:17.438Z",
+      "executed_at": "2026-12-18T17:27:34.755Z",
       "checks": [
         {
           "desc": "n=1：独立界限有限且求解器上限与其一致",
@@ -1599,7 +1599,7 @@
       "id": "FIX03-SLIDE",
       "name": "稳定性：仅滑动通量 A=0（不同 p_s、q_s）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:17.682Z",
+      "executed_at": "2026-12-18T17:27:34.849Z",
       "checks": [
         {
           "desc": "p_s=1,q_s=0：A=0 时独立界限仍有限（非 Infinity）",
@@ -1924,7 +1924,7 @@
       "id": "FIX03-COUPLED",
       "name": "稳定性：Glen + 滑动叠加（行和保守性）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:17.927Z",
+      "executed_at": "2026-12-18T17:27:34.961Z",
       "checks": [
         {
           "desc": "叠加后独立行和 >= 单一机制行和",
@@ -1992,7 +1992,7 @@
       "id": "FIX03-STRESS",
       "name": "稳定性：高坡度、高冰厚、不同网格间距",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:18.299Z",
+      "executed_at": "2026-12-18T17:27:35.072Z",
       "checks": [
         {
           "desc": "dx=50m：独立估计与求解器上限一致",
@@ -2220,7 +2220,7 @@
       "id": "FIX03-NEARZERO",
       "name": "稳定性：接近零坡度（n=1/3、p_s=1）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.727Z",
+      "executed_at": "2026-12-18T17:27:43.554Z",
       "checks": [
         {
           "desc": "n=1 近零坡度：无 NaN/Inf/负厚/振荡",
@@ -2373,7 +2373,7 @@
       "id": "FIX03-REJECT",
       "name": "稳定性：不支持指数与子步上限明确拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.797Z",
+      "executed_at": "2026-12-18T17:27:43.625Z",
       "checks": [
         {
           "desc": "glen_n=0.5：配置校验明确拒绝",
@@ -2459,7 +2459,7 @@
       "id": "FIX04-STRUCT",
       "name": "完整 Jacobian 结构：Glen 三点 / 滑动五点 i±2 / i±3 为零",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.813Z",
+      "executed_at": "2026-12-18T17:27:43.636Z",
       "checks": [
         {
           "desc": "Glen-only：i±1 非零",
@@ -2564,7 +2564,7 @@
       "id": "FIX04-ROWSUM",
       "name": "独立完整行和与生产行和一致（Glen/滑动/叠加）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.818Z",
+      "executed_at": "2026-12-18T17:27:43.640Z",
       "checks": [
         {
           "desc": "glen：独立 Rmax 与生产一致(<1%)",
@@ -2643,7 +2643,7 @@
       "id": "FIX04-DXSTRUCT",
       "name": "不同网格间距下依赖结构稳定（i±2）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.822Z",
+      "executed_at": "2026-12-18T17:27:43.649Z",
       "checks": [
         {
           "desc": "dx=50：生产与独立支撑半径均为 2",
@@ -2722,7 +2722,7 @@
       "id": "FIX04-BOUNDARY",
       "name": "边界处理：closed/flux/open 与 solver 同口径且结构正确",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.828Z",
+      "executed_at": "2026-12-18T17:27:43.659Z",
       "checks": [
         {
           "desc": "closed：独立 Rmax 与生产一致(<1%)",
@@ -2785,7 +2785,7 @@
       "id": "FIX04-EDGE",
       "name": "冰缘无冰 / 近零坡度 / 有效压力近下限：Jacobian 有限性",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.835Z",
+      "executed_at": "2026-12-18T17:27:43.666Z",
       "checks": [
         {
           "desc": "冰缘无冰：J 全有限",
@@ -2827,7 +2827,7 @@
       "id": "FIX04-REJECT",
       "name": "非法指数/边界/子步上限明确拒绝（不放宽）",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.839Z",
+      "executed_at": "2026-12-18T17:27:43.670Z",
       "checks": [
         {
           "desc": "glen_n=0.5：配置拒绝",
@@ -2892,7 +2892,7 @@
       "id": "FIX04-SCAN",
       "name": "时间步扫描：Glen/滑动/叠加 × 0.25~2.0×上限 + 小步长参考解",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.842Z",
+      "executed_at": "2026-12-18T17:27:43.678Z",
       "checks": [
         {
           "desc": "glen：参考解小步长且有限",
@@ -3455,7 +3455,7 @@
       "id": "FIX04-SCAN-REJECT",
       "name": "负向对照：超大固定步长失稳 vs 生产自适应子步避免",
       "status": "PASS",
-      "executed_at": "2026-12-18T17:11:34.921Z",
+      "executed_at": "2026-12-18T17:27:43.750Z",
       "checks": [
         {
           "desc": "超大固定步长（远超上限）产生 NaN/拒绝",
@@ -3496,6 +3496,543 @@
         "bad_reason": "u_b 非有限值",
         "prod_substeps": 4008,
         "prod_dt_actual_max": 0.17261863566012256
+      }
+    },
+    {
+      "id": "FIX05-BOUNDARY",
+      "name": "边界函数直接断言：closed/flux/open、左右边界、非法配置、内部面不变",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:27:45.406Z",
+      "checks": [
+        {
+          "desc": "closed 左边界：面 0 通量=0",
+          "pass": true,
+          "detail": {
+            "left": 0
+          }
+        },
+        {
+          "desc": "closed 右边界：面 n 通量=0",
+          "pass": true,
+          "detail": {
+            "right": 0
+          }
+        },
+        {
+          "desc": "closed：内部面通量不变",
+          "pass": true,
+          "detail": {
+            "before": [
+              -62.5,
+              -25,
+              12.5,
+              50,
+              87.5
+            ],
+            "after": [
+              -62.5,
+              -25,
+              12.5,
+              50,
+              87.5
+            ]
+          }
+        },
+        {
+          "desc": "flux 左边界：面 0 通量=value_m2_s",
+          "pass": true,
+          "detail": {
+            "actual": 0.125,
+            "expected": 0.125
+          }
+        },
+        {
+          "desc": "flux 右边界：面 n 通量=value_m2_s",
+          "pass": true,
+          "detail": {
+            "actual": -0.375,
+            "expected": -0.375
+          }
+        },
+        {
+          "desc": "flux：内部面通量不变",
+          "pass": true,
+          "detail": {
+            "before": [
+              -62.5,
+              -25,
+              12.5,
+              50,
+              87.5
+            ],
+            "after": [
+              -62.5,
+              -25,
+              12.5,
+              50,
+              87.5
+            ]
+          }
+        },
+        {
+          "desc": "open 左边界：面 0 = 面 1",
+          "pass": true,
+          "detail": {
+            "actual": -62.5,
+            "expected": -62.5
+          }
+        },
+        {
+          "desc": "open 右边界：面 n = 面 n-1",
+          "pass": true,
+          "detail": {
+            "actual": 87.5,
+            "expected": 87.5
+          }
+        },
+        {
+          "desc": "open：左复制值不等于右复制值（证明分别取相邻内部面）",
+          "pass": true,
+          "detail": {
+            "left": -62.5,
+            "right": 87.5
+          }
+        },
+        {
+          "desc": "open：内部面通量不变",
+          "pass": true,
+          "detail": {
+            "before": [
+              -62.5,
+              -25,
+              12.5,
+              50,
+              87.5
+            ],
+            "after": [
+              -62.5,
+              -25,
+              12.5,
+              50,
+              87.5
+            ]
+          }
+        },
+        {
+          "desc": "混合边界：closed 左与 open 右分别生效",
+          "pass": true,
+          "detail": {
+            "left": 0,
+            "right": 87.5,
+            "innerRight": 87.5
+          }
+        },
+        {
+          "desc": "非法边界类型拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "缺失左边界配置拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "缺失右边界配置拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "flux 边界缺失 value_m2_s 拒绝",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "boundary_types": [
+          "closed",
+          "flux",
+          "open"
+        ],
+        "internal_faces_unchanged": true,
+        "production_code_changed": false
+      }
+    },
+    {
+      "id": "FIX05-SMB-DEPENDENCY",
+      "name": "SMB 依赖旧冰面高度，beta 为显式对角导数",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:27:45.407Z",
+      "checks": [
+        {
+          "desc": "SMB = beta*(bed+H-ELA)",
+          "pass": true,
+          "detail": {
+            "smb": [
+              0.01,
+              0.02,
+              0.03
+            ],
+            "expected": [
+              0.01,
+              0.02,
+              0.03
+            ]
+          }
+        },
+        {
+          "desc": "数值导数 d(SMB)/dH = beta",
+          "pass": true,
+          "detail": {
+            "derivative": 0.0009999999999940612,
+            "beta": 0.001
+          }
+        },
+        {
+          "desc": "源项对角导数函数返回 beta",
+          "pass": true,
+          "detail": {
+            "actual": 0.001,
+            "beta": 0.001
+          }
+        },
+        {
+          "desc": "源项单调上限 = 1/|beta|",
+          "pass": true,
+          "detail": {
+            "actual": 1000,
+            "expected": 1000
+          }
+        },
+        {
+          "desc": "旧通量口径忽略 SMB 源项（上限 Infinity）",
+          "pass": true,
+          "detail": {
+            "fluxOnly": null
+          }
+        },
+        {
+          "desc": "新口径计入源项：上限有限且 <= 1/|beta|",
+          "pass": true,
+          "detail": {
+            "limit": 400,
+            "sourceLimit": 1000,
+            "Rmax": 0.001
+          }
+        },
+        {
+          "desc": "总行和 = 通量行和 + |beta|",
+          "pass": true,
+          "detail": {
+            "Rmax": 0.001,
+            "fluxRmax": 0,
+            "beta": 0.001
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "beta": 0.001,
+        "derivative": 0.0009999999999940612,
+        "dt_limit_with_source_s": 400
+      }
+    },
+    {
+      "id": "FIX05-SMB-SWEEP",
+      "name": "低/中/高 SMB 梯度：非负有限、账本闭合、时间步敏感",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:27:45.409Z",
+      "checks": [
+        {
+          "desc": "beta=0.000001：步长上限有限且满足源项限制",
+          "pass": true,
+          "detail": {
+            "limit": 400000.00000000006,
+            "sourceLimit": 1000000
+          }
+        },
+        {
+          "desc": "beta=0.000001：上限等于经验行和上限（safety 0.2）",
+          "pass": true,
+          "detail": {
+            "limit": 400000.00000000006,
+            "empirical": 400000.00000000006
+          }
+        },
+        {
+          "desc": "beta=0.000001：H 全程有限且非负",
+          "pass": true,
+          "detail": {
+            "coarseFiniteNonNeg": true,
+            "fineFiniteNonNeg": true
+          }
+        },
+        {
+          "desc": "beta=0.000001：beta>0 时 H 单调增长（无源项反号振荡）",
+          "pass": true,
+          "detail": {
+            "coarseMonotonic": true,
+            "fineMonotonic": true
+          }
+        },
+        {
+          "desc": "beta=0.000001：冰量账本残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 9.094947017729282e-13,
+            "V0": 5000
+          }
+        },
+        {
+          "desc": "beta=0.000001：逐子步长 <= 当时上限",
+          "pass": true,
+          "detail": {
+            "ratio": 0.000049999999999999996
+          }
+        },
+        {
+          "desc": "beta=0.000001：细步长误差更小（时间步敏感）",
+          "pass": true,
+          "detail": {
+            "coarseErr": 9.999867652775054e-10,
+            "fineErr": 2.499990003523528e-10
+          }
+        },
+        {
+          "desc": "beta=0.000001：粗步长误差符合显式源项量级",
+          "pass": true,
+          "detail": {
+            "err": 9.999867652775054e-10,
+            "bound": 0.000039999999999999996
+          }
+        },
+        {
+          "desc": "beta=0.0001：步长上限有限且满足源项限制",
+          "pass": true,
+          "detail": {
+            "limit": 4000,
+            "sourceLimit": 10000
+          }
+        },
+        {
+          "desc": "beta=0.0001：上限等于经验行和上限（safety 0.2）",
+          "pass": true,
+          "detail": {
+            "limit": 4000,
+            "empirical": 4000
+          }
+        },
+        {
+          "desc": "beta=0.0001：H 全程有限且非负",
+          "pass": true,
+          "detail": {
+            "coarseFiniteNonNeg": true,
+            "fineFiniteNonNeg": true
+          }
+        },
+        {
+          "desc": "beta=0.0001：beta>0 时 H 单调增长（无源项反号振荡）",
+          "pass": true,
+          "detail": {
+            "coarseMonotonic": true,
+            "fineMonotonic": true
+          }
+        },
+        {
+          "desc": "beta=0.0001：冰量账本残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": -9.094947017729282e-13,
+            "V0": 5000
+          }
+        },
+        {
+          "desc": "beta=0.0001：逐子步长 <= 当时上限",
+          "pass": true,
+          "detail": {
+            "ratio": 0.005
+          }
+        },
+        {
+          "desc": "beta=0.0001：细步长误差更小（时间步敏感）",
+          "pass": true,
+          "detail": {
+            "coarseErr": 0.000009986636768011531,
+            "fineErr": 0.0000024991638564028594
+          }
+        },
+        {
+          "desc": "beta=0.0001：粗步长误差符合显式源项量级",
+          "pass": true,
+          "detail": {
+            "err": 0.000009986636768011531,
+            "bound": 0.004
+          }
+        },
+        {
+          "desc": "beta=0.01：步长上限有限且满足源项限制",
+          "pass": true,
+          "detail": {
+            "limit": 40,
+            "sourceLimit": 100
+          }
+        },
+        {
+          "desc": "beta=0.01：上限等于经验行和上限（safety 0.2）",
+          "pass": true,
+          "detail": {
+            "limit": 40,
+            "empirical": 40
+          }
+        },
+        {
+          "desc": "beta=0.01：H 全程有限且非负",
+          "pass": true,
+          "detail": {
+            "coarseFiniteNonNeg": true,
+            "fineFiniteNonNeg": true
+          }
+        },
+        {
+          "desc": "beta=0.01：beta>0 时 H 单调增长（无源项反号振荡）",
+          "pass": true,
+          "detail": {
+            "coarseMonotonic": true,
+            "fineMonotonic": true
+          }
+        },
+        {
+          "desc": "beta=0.01：冰量账本残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 0,
+            "V0": 5000
+          }
+        },
+        {
+          "desc": "beta=0.01：逐子步长 <= 当时上限",
+          "pass": true,
+          "detail": {
+            "ratio": 0.5
+          }
+        },
+        {
+          "desc": "beta=0.01：细步长误差更小（时间步敏感）",
+          "pass": true,
+          "detail": {
+            "coarseErr": 0.08459822894427647,
+            "fineErr": 0.023906322970000123
+          }
+        },
+        {
+          "desc": "beta=0.01：粗步长误差符合显式源项量级",
+          "pass": true,
+          "detail": {
+            "err": 0.08459822894427647,
+            "bound": 0.4
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "cases": [
+          {
+            "beta": 0.000001,
+            "dt_limit_s": 400000.00000000006,
+            "Rmax": 0.000001,
+            "fluxRmax": 0,
+            "sourceRowSum": 0.000001,
+            "coarse_dt_s": 20,
+            "coarse_error": 9.999867652775054e-10,
+            "fine_dt_s": 5,
+            "fine_error": 2.499990003523528e-10,
+            "H_final_m": 10.0010000400008,
+            "analytic_H_final_m": 10.001000050001668,
+            "residual_m3": 9.094947017729282e-13,
+            "finite_non_negative": true,
+            "monotonic": true,
+            "snapshots": 5,
+            "basis": "FIX-05 empirical conservative Jacobian row-sum (full flux + explicit SMB beta; not a proof)"
+          },
+          {
+            "beta": 0.0001,
+            "dt_limit_s": 4000,
+            "Rmax": 0.0001,
+            "fluxRmax": 0,
+            "sourceRowSum": 0.0001,
+            "coarse_dt_s": 20,
+            "coarse_error": 0.000009986636768011531,
+            "fine_dt_s": 5,
+            "fine_error": 0.0000024991638564028594,
+            "H_final_m": 10.100400800800319,
+            "analytic_H_final_m": 10.10050167084168,
+            "residual_m3": -9.094947017729282e-13,
+            "finite_non_negative": true,
+            "monotonic": true,
+            "snapshots": 5,
+            "basis": "FIX-05 empirical conservative Jacobian row-sum (full flux + explicit SMB beta; not a proof)"
+          },
+          {
+            "beta": 0.01,
+            "dt_limit_s": 40,
+            "Rmax": 0.01,
+            "fluxRmax": 0,
+            "sourceRowSum": 0.01,
+            "coarse_dt_s": 20,
+            "coarse_error": 0.08459822894427647,
+            "fine_dt_s": 5,
+            "fine_error": 0.023906322970000123,
+            "H_final_m": 24.883200000000002,
+            "analytic_H_final_m": 27.18281828459045,
+            "residual_m3": 0,
+            "finite_non_negative": true,
+            "monotonic": true,
+            "snapshots": 5,
+            "basis": "FIX-05 empirical conservative Jacobian row-sum (full flux + explicit SMB beta; not a proof)"
+          }
+        ]
+      }
+    },
+    {
+      "id": "FIX05-SMB-CONFIG",
+      "name": "SMB 配置字段校验：非法 beta/类型/ELA 明确拒绝",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:27:45.414Z",
+      "checks": [
+        {
+          "desc": "非有限 beta 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "未知 SMB 类型拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "非有限 ELA 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "constant SMB 源导数为 0",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "constant SMB 无源项步长限制",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rejected": [
+          "non_finite_beta",
+          "unknown_smb_type",
+          "non_finite_ela"
+        ]
       }
     }
   ]

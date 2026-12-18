@@ -19,3 +19,20 @@ export function smbSign(smb) {
   const abl = smb.filter(v => v < 0).length;
   return { accumCells: acc, ablateCells: abl, max: Math.max(...smb), min: Math.min(...smb) };
 }
+
+// FIX-05: 显式源项对 H 的对角导数。
+// ela_linear: smb = beta*(bed + H - ELA)，bed 在子步内固定 ⇒ d(smb)/dH = beta。
+// constant: 与 H 无关 ⇒ 0；模块关闭 ⇒ 0。
+export function smbSourceDerivative(c) {
+  if (!c || !c.modules || !c.modules.smb) return 0;
+  if (c.smb.type === 'ela_linear') return c.smb.beta_s_inv;
+  if (c.smb.type === 'constant') return 0;
+  throw new Error(`未知 SMB 类型: ${c.smb.type}`);
+}
+
+// 显式源项的单调性步长上限：|beta|*dt < 1 避免源项单步反号/振荡。
+// R_max 行和已包含 |beta|，且 safety<1，通常更严；此上限为补充保护。
+export function smbSourceDtLimit(c) {
+  const beta = Math.abs(smbSourceDerivative(c));
+  return beta > 0 ? 1 / beta : Infinity;
+}

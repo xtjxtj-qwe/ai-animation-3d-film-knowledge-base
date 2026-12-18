@@ -11,6 +11,8 @@ import { registerFix02BE } from './fix02_ledger_series.mjs';
 import { registerFix03 } from './fix03_stability.mjs';
 import { registerFix04 } from './fix04_jacobian.mjs';
 import { registerFix04Scan } from './fix04_timestep_scan.mjs';
+import { registerFix05Boundary } from './fix05_boundary.mjs';
+import { registerFix05SmbSource } from './fix05_smb_source.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -35,6 +37,8 @@ registerFix02BE(suite);
 registerFix03(suite);
 registerFix04(suite);
 registerFix04Scan(suite);
+registerFix05Boundary(suite);
+registerFix05SmbSource(suite);
 
 const result = suite.summary();
 const logPath = path.join(outDir, 'test_log.json');

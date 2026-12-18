@@ -1,7 +1,7 @@
 # Stage 33 · ERO-05 冰川运动与冰川侵蚀
 
-> 分支：`learning/terrain-foundation-08-fix04`（FIX-04 专用分支，基线 `65acd955`；主研究分支 `learning/terrain-foundation-08` 源于 Stage32 归档 `b4a9de7`）
-> 阶段状态：**核心求解器 + M1–M5 教学模块已实现并通过自动化验证；FIX-02 数值/账本真实性、FIX-03 切线稳定性、FIX-04 完整 Jacobian 依赖范围与稳定性判据审查均已完成；等待独立审核；不归档、不启动 Stage34**
+> 分支：`learning/terrain-foundation-08-fix05`（FIX-05 专用分支，基线 `7fd2609`；主研究分支 `learning/terrain-foundation-08` 源于 Stage32 归档 `b4a9de7`）
+> 阶段状态：**核心求解器 + M1–M5 教学模块已实现并通过自动化验证；FIX-02 数值/账本真实性、FIX-03 切线稳定性、FIX-04 完整 Jacobian 依赖范围、FIX-05 文档一致性/边界直接断言/SMB 显式源项范围均已完成；等待独立审核；不归档、不启动 Stage34**
 > 真实性等级：**P2_TEACHING_APPROXIMATION**（教学近似，未标定，未做物理验证，不宣称 `PHYSICS_VALIDATED`）。研究/设计文档保留 R0_RESEARCH 归属说明。
 > 本阶段性质：可运行教学数据模型（1D SIA/Glen + SMB + 滑动 + 侵蚀 + 概念沉积账）；**不是**冰川外观 Demo、**不是**高阶冰流模型、**不是**工程/海平面预测。
 
@@ -13,7 +13,7 @@
 | 模型路线 A/B/C 对比与推荐 | 完成，见 `STAGE33_ALGORITHMS.md`、`STAGE33_MODEL_DESIGN.md` |
 | 工具与许可证核查（iSOSIA/GOSPL/Glimmer/Blender/Three.js 等） | 文档级核查完成；未安装、未运行、未集成，见 `STAGE33_TOOLS.md` |
 | 数据契约（字段/单位/来源/边界/质量账本） | 设计完成，见 `STAGE33_DATA_CONTRACT.md` |
-| 验证方案（13 项：V1、V2a、V2b、V3–V12） | 设计见 `STAGE33_VALIDATION_PLAN.md`；实现阶段共 35 项：**34 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN**（V12 恢复原始定义=Bueler 相似解/Glimmer 对照，本轮未运行、不计入 PASS）；静止解析解独立为 ANALYTIC-STEADY。真实记录见 `STAGE33_TEST_REPORT.md`、`outputs/test_log.json` |
+| 验证方案（13 项：V1、V2a、V2b、V3–V12） | 设计见 `STAGE33_VALIDATION_PLAN.md`；实现阶段共 39 项：**38 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN**（V12 恢复原始定义=Bueler 相似解/Glimmer 对照，本轮未运行、不计入 PASS）；静止解析解独立为 ANALYTIC-STEADY。真实记录见 `STAGE33_TEST_REPORT.md`、`outputs/test_log.json` |
 | FIX-02 修正（A 时间步/动态稳定性、B 侵蚀 stride 账本、C V8 动态收敛、D V12 真实性、E 快照账本） | 已完成：非整除终止精确、逐子步稳定性重算/自适应、stride=1/2/4 四账本互核、V8 三组经验自收敛指标 4.22（非理论阶）、V12 NOT_RUN、逐帧账本一致 |
 | FIX-03 修正（A 切线稳定性、B 指数范围、C 独立稳定性验证、D V8 解释、E 回归） | 已完成：割线→切线+离散 Jacobian 行和、经验性保守界限（非无条件稳定）、指数范围拒绝、6 组独立稳定性测试全 PASS、V8 4.22 标为经验自收敛指标 |
 | FIX-04 修正（A 完整 Jacobian/B 判据审查/C 独立完整测试/D 时间步扫描/E 回归/F 文档） | 已完成：修正 FIX-03 漏掉的滑动链 i±2 五点依赖（共享 `applyBoundaryFlux` 统一边界）、完整扰动所有状态变量、判据明确定位为经验性保守策略（非严格充分）、独立完整 Jacobian 结构核对（i±2 非零/i±3 零、开边界边界行全零）、三场景×5 比例时间步扫描+小步长参考解（L2 单调、2×上限仍稳）、失稳负向对照；8 组新测试全 PASS |
@@ -73,7 +73,7 @@ experiments/TerrainFoundation08/
 
 ## 6. 完成与停止条件
 
-- 1D SIA/Glen 核心、SMB、滑动、侵蚀、概念沉积账本全部实现；四账本闭合可查；1D/2D 通量方向正确；非整除终止精确、完整离散 Jacobian（滑动五点 i±2）稳定性 + 共享边界 + 自适应子步、stride 四账本互核、V8 三组经验自收敛指标 4.22（非理论阶）、时间序列账本逐帧一致；共 35 项中 34 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN（V12 按原始定义未运行）；示例确定性可复现。
+- 1D SIA/Glen 核心、SMB、滑动、侵蚀、概念沉积账本全部实现；四账本闭合可查；1D/2D 通量方向正确；非整除终止精确、完整离散 Jacobian（滑动五点 i±2）稳定性 + 共享边界 + 自适应子步、stride 四账本互核、V8 三组经验自收敛指标 4.22（非理论阶）、时间序列账本逐帧一致；最终共 39 项中 38 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN（V12 按原始定义未运行）；示例确定性可复现。
 - 稳定性判据明确定位为**经验性保守步长控制策略**：`dt≤safety·2/R_max` 因非对称 Jacobian/复特征值可能、min 分支与边界耦合非严格充分，经独立完整 Jacobian 与时间步扫描实证适用范围，不称无条件稳定。
 - 未实现/未运行：V12 原始定义（Bueler 相似解/Glimmer 独立对照，NOT_RUN）、严格全局稳定性证明、完整二维 SIA 求解器（仅方向函数）、真实沉积动力学、参数标定、高阶冰流、真实数据对照。
 - 提交并推送后**立即停止，等待独立审核**。本轮完成 ≠ Stage33 技术验收通过、≠冰川物理被验证、≠获得启动 Stage34 或归档 Stage33 的授权。所有历史 GAP 保持 OPEN。
