@@ -1,8 +1,8 @@
 # GEOMETRY_VALIDATION — 几何检查口径（环节A：模板，待阶段B GLB 后填真实值）
 
-## 当前状态：NOT_TESTED
+## 当前状态：NOT_TESTED（阶段C 确认，无 GLB）
 
-环节A 无 GLB（未用旧模型或参考脚本替代）。所有几何指标待阶段B Agent 导出真实 GLB 后填写。
+真实 Agent 会话（01a286a2）独立写出 `flange_model.sculta`（规格描述正确），但 Sculta CLI 被 Agent 工具权限层拒绝，未导出 GLB（`find` 确认任务目录无任何 .glb）。因此无任何几何实测数值——未用参考脚本、旧模型或估算替代。阻塞详情见 `evidence/agent/permission_blocker.log` 与 `GAP_REGISTER.md`（SCULTA-GAP-050）。待允许 Agent 调用 Sculta 后补验。
 
 ## 目标规格（mm）
 

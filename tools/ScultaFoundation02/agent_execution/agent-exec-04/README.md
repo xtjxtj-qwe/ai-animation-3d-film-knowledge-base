@@ -1,18 +1,16 @@
 # TASK-SCULTA-02-AGENT-EXEC-04 — 本机终端真实 Agent 法兰建模端到端干跑
 
-## 当前状态：环节A 准备完成（PREPARED）— 等待用户本机执行
+## 当前状态：阶段C 完成（FAILED — 会话真实，建模未产出 GLB）
 
-本目录当前只含**环节A（WorkBuddy 准备）**产物：环境核对、任务提示词、PowerShell 启动脚本、证据采集方案、执行后验证脚本、全部交付文档。
-
-**真实 Agent 会话尚未执行。** 会话/usage/GLB/几何/Blender/Three.js 全部 `NOT_TESTED`，未伪造任何数据。
+真实 Agent 会话已完成（`01a286a2`，hy4-flash，198.6s，exit 0），独立写出建模脚本并取得 A 类真实 usage；但 Sculta CLI 被 Agent 工具权限层拒绝，未生成 GLB，几何/Blender/Three.js 全部 `NOT_TESTED`。不伪造、不用参考脚本或旧模型替代。详见 `TASK_REPORT.md`、`GAP_REGISTER.md`。
 
 ## 三阶段流程
 
 | 阶段 | 执行者 | 内容 | 状态 |
 |---|---|---|---|
-| A 准备 | WorkBuddy Agent | 环境核对、执行包、提示词、脚本、文档；提交推送后停止 | **本次已完成** |
-| B 本机执行 | 用户（本机 PowerShell 终端） | 运行 `scripts/run_agent.ps1`，产生真实 Agent 会话与原始证据 | 待用户执行 |
-| C 最终交付 | WorkBuddy Agent | 写入真实证据、完成几何/Blender/Three.js 验证、提交推送 | 待阶段B |
+| A 准备 | WorkBuddy Agent | 环境核对、执行包、提示词、脚本、文档 | 已完成 |
+| B 本机执行 | 用户（本机 PowerShell 终端） | 运行 `scripts/run_agent.ps1`，产生真实 Agent 会话与原始证据 | 已完成（会话成功，建模阻塞）|
+| C 最终交付 | WorkBuddy Agent | 写入真实证据、验证、提交推送 | 已完成（证据自洽，端到端 FAILED）|
 
 ## 环节B 最小操作
 

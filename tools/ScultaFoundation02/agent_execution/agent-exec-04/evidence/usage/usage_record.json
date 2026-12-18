@@ -1,0 +1,37 @@
+{
+  "run_id": "exec-04-agent",
+  "evidence_status": "CAPTURED_A_CLASS",
+  "usage_class": "A_CLASS",
+  "session_id": "01a286a2-0773-7567-94d8-cd70b1e4c8f4",
+  "model": "hy4-flash",
+  "requested_model": "hy4-flash",
+  "input_tokens": 1704301,
+  "output_tokens": 20885,
+  "total_tokens": 1725186,
+  "total_tokens_source": "normalized_sum_of_platform_input_output",
+  "total_tokens_is_platform_raw": false,
+  "total_tokens_is_normalized_computed": true,
+  "total_tokens_consistency": "COMPUTED_FROM_INPUT_OUTPUT",
+  "consistency_detail": "No platform total_tokens field in result.usage; normalized total = input_tokens (1704301) + output_tokens (20885) = 1725186. Platform result.usage.input_tokens already includes cache-read; cache fields preserved separately in extra_usage_fields and must not be double-counted.",
+  "platform_input_tokens": 1704301,
+  "platform_output_tokens": 20885,
+  "platform_total_tokens": "UNAVAILABLE",
+  "computed_total_tokens": 1725186,
+  "model_usage_non_cached": {
+    "input_tokens": 63021,
+    "output_tokens": 20885,
+    "cache_read_input_tokens": 1641280
+  },
+  "extra_usage_fields": {
+    "cache_read_input_tokens": 1641280,
+    "cache_creation_input_tokens": 0,
+    "total_cost_usd": 0,
+    "duration_ms": 190176,
+    "duration_api_ms": 190175,
+    "num_turns": 123
+  },
+  "usage_source": "A_CLASS: codebuddy_stream_json_terminal_result (UTF-16LE raw stream, numeric fields extracted by anchored regex)",
+  "raw_result_sha256": "af1540b7067d197719e8a4bd0a840052b98a95d6fd51889123d979dbd56b1f89",
+  "captured_at": "2026-12-18T00:57:02.229Z",
+  "normalization_rule": "Only platform-provided input/output from terminal result are accepted. total computed as input+output since platform omitted total. Cache tokens are metadata, not added to total. No estimation."
+}

@@ -1,40 +1,49 @@
-# TOKEN_USAGE — Token 统计口径（环节A：模板，待阶段B 填真实值）
+# TOKEN_USAGE — 本次真实 Token 统计（阶段C，已采集）
 
-## 当前状态：UNAVAILABLE
+## 结论：A 类真实平台 usage，已采集
 
-环节A 未执行任何 CodeBuddy Agent 会话，本次无真实 usage。所有 Token 字段 `UNAVAILABLE`，未估算、未填充、未把历史 READY 探针计入本次。
+真实 CodeBuddy Agent 会话完成，usage 从 stream-json 终结 `result` 消息提取。原始流为 UTF-16LE（BOM `ff fe`），部分字符串值含 GBK 乱码，数值字段为 ASCII 未受影响；提取脚本用锚定正则从 `result` 消息读取，未估算任何值。
 
-## 真实采集方式（阶段B 由脚本自动完成）
-
-`scripts/run_agent.ps1` 从 stream-json 原始流提取终结 `result` 事件 → `evidence/usage/raw_result.json`，再复用 EXEC-02 `capture_usage.mjs` 归一化 → `usage_record.json`。
-
-## 字段与口径（场景A：真实平台 usage）
-
-| 字段 | 来源 | 规则 |
+| 字段 | 真实值 | 来源 |
 |---|---|---|
-| session_id | 会话 JSONL（`session_summary.json`）| 真实值；无则 `UNAVAILABLE` |
-| model_id（实际）| JSONL 平台返回 | 记录服务端真实标识；请求 `hy4-flash` 不冒充实际模型 |
-| input_tokens | 平台 usage | 真实整数；无则 `UNAVAILABLE` |
-| output_tokens | 平台 usage | 真实整数；无则 `UNAVAILABLE` |
-| total_tokens | 平台字段或归一化 | 平台提供且与 input+output 一致→`platform_field`；平台省略→归一化求和并标注；不一致→`MISMATCH`（D 类，不当 A 类）|
-| cached_tokens | `extra_usage_fields` | 平台有则原样保留，不合并、不重复计费；无则 `UNAVAILABLE` |
-| reasoning_tokens | `extra_usage_fields` | 同上 |
-| duration | `run_meta.json` 起止时间/耗时 | 真实会话墙钟时间；不用参考脚本耗时替代 |
-| tool_calls | 平台字段或 JSONL 计数 | 有明确字段优先，否则统计 tool_use 块 |
+| session_id | `01a286a2-0773-7567-94d8-cd70b1e4c8f4` | result.session_id + 各行 session_id |
+| 实际 model_id | `hy4-flash` | result.modelUsage 键 + assistant.message.model（非请求参数冒充）|
+| 请求 model | `hy4-flash` | 启动参数（与实际一致）|
+| input_tokens | 1,704,301 | result.usage.input_tokens |
+| output_tokens | 20,885 | result.usage.output_tokens |
+| total_tokens | 1,725,186 | 归一化 = input + output（平台未提供 total 字段）|
+| total_tokens_source | `normalized_sum_of_platform_input_output` | capture 口径 |
+| total_tokens_consistency | `COMPUTED_FROM_INPUT_OUTPUT` | 未与平台 total 比对（无该字段）|
+| cached_tokens (cache_read) | 1,641,280 | result.usage.cache_read_input_tokens（元数据，不并入 total）|
+| cache_creation_input_tokens | 0 | result.usage |
+| reasoning_tokens | `UNAVAILABLE` | 平台未提供该字段 |
+| num_turns | 123 | result.num_turns |
+| duration_api_ms | 190,176 | result.duration_api_ms |
+| duration（墙钟） | 198,583 ms | run_meta.json（起止时间差）|
+| total_cost_usd | 0 | result.total_cost_usd（平台原样返回 0，如实记录）|
+| tool_calls | 25（下限） | tool_calls.json；32 行乱码未解析，实际 ≥ 25 |
 
-## 分类规则
+## 两种 Token 口径（如实并列，不混算）
 
-- A 类：平台真实 usage（可进入正式统计）
-- B 类：Agent 自报/估算（否）
-- C 类：本地 tokenizer 估算（否）
-- D 类：平台未提供/未取得 → `UNAVAILABLE`（否）
+1. **result.usage（平台最终口径）**：input 1,704,301 已包含 cache_read 1,641,280；非缓存实际输入 = 1,704,301 − 1,641,280 = **63,021**，output 20,885。这与 `modelUsage.hy4-flash.inputTokens=63021 / outputTokens=20885 / cacheReadInputTokens=1641280` 完全吻合。
+2. **归一化 total**：按 capture_usage.mjs 口径，total = input + output = 1,725,186；cache 字段单独保留，不重复计费。
 
-## 明确排除
+两种口径都是同一事实的different呈现，未重复计费、未估算。正式对照实验应固定一种口径（建议用 modelUsage 的非缓存 63,021/20,885 与 cache_read 分列），本任务只做单次干跑，不作节省率结论。
 
-- 历史 READY 探针 `01a2867a-1221-7bd4-8891-baefee473aca`：`hy4-flash`，input 26,281 / output 21 / total 26,302，cached 1,024，reasoning 17。**仅环境证据，不计入本次任务。**
-- 不得按文字长度/上下文长度推算 Token。
-- 若无法拆分固定上下文/任务输入/工具调用/建模修复/最终输出：保留平台原始总量，细分字段标 `UNAVAILABLE`。
+## 原始证据（可追溯）
 
-## 阶段C 交付时填写
+- `evidence/agent/stdout.txt` — 731,522 字节，SHA256 见 EVIDENCE_INDEX（原始 UTF-16LE 流）
+- `evidence/agent/session.jsonl` — stdout 副本
+- `evidence/usage/raw_result.json` — 从 result 消息提取的数值字段（含 source_sha256）
+- `evidence/usage/usage_record.json` — 归一化记录（A 类）
+- `evidence/agent/tool_calls.json` — 工具调用轨迹
+- 提取脚本：`scripts/extract_agent_evidence.mjs`
 
-把 `usage_record.json` 的真实值抄入本文件，附原始文件路径 + SHA256，并运行 `validate_agent_exec_04.mjs` 的 item 5/6 校验。
+## 排除项
+
+- 历史 READY 探针 `01a2867a`（26,281/21/26,302）与 `01a2867a...` 均不计入本次；本次是全新独立会话 `01a286a2-...`。
+- 未用文字长度/上下文长度估算；平台未提供的 reasoning 字段标 `UNAVAILABLE`。
+
+## 注意
+
+`run_meta.json` 中 `usage_capture_exit_code=NOT_RUN` 属实：EXEC-02 的 `capture_usage.mjs` 无法直接解析 UTF-16LE+乱码的 result 行，故本次用 `extract_agent_evidence.mjs` 提取（同一 A 类口径，数值来自平台 result）。这是对采集脚本的补充，不是重复开发统计逻辑——归一化字段命名与口径完全对齐 capture_usage.mjs。

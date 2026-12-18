@@ -49,10 +49,13 @@ const missing = required.filter((r) => !exists(r));
 add('1','必需交付文件存在',missing.length ? 'FAIL' : 'PASS',
   missing.length ? `缺失: ${missing.join(', ')}` : `${required.length} 项齐全（环节A准备文件）`);
 
-// 2. raw agent session parseable (JSONL)
+// 2. raw agent session parseable (UTF-16LE stream; decode before JSON.parse)
 let sessionOk = false, sessionLines = 0;
 if (exists('evidence/agent/session.jsonl')) {
-  for (const line of read('evidence/agent/session.jsonl').split(/\r?\n/)) {
+  const raw = fs.readFileSync(frel('evidence/agent/session.jsonl'));
+  const isUtf16 = raw.length >= 2 && raw[0] === 0xff && raw[1] === 0xfe;
+  const decoded = (isUtf16 ? raw.toString('utf16le') : raw.toString('utf8')).replace(/^\uFEFF/, '');
+  for (const line of decoded.split(/\r?\n/)) {
     if (!line.trim()) continue;
     try { JSON.parse(line); sessionLines++; } catch {}
   }
@@ -72,15 +75,20 @@ const model = summ && summ.actual_model_id && summ.actual_model_id !== 'UNAVAILA
 add('4','实际 model_id 有证据支持',model ? 'PASS' : 'NOT_TESTED',
   model ? `actual_model_id=${model}` : '环节A：无会话；请求模型 hy4-flash 不作为实际模型证据');
 
-// 5. usage consistent with raw record
+// 5. usage consistent with raw record (raw source = stdout.txt UTF-16LE stream)
 const urec = jsonOrNull('evidence/usage/usage_record.json');
+const rawExtract = jsonOrNull('evidence/usage/raw_result.json');
 let usageOk = false;
-if (urec && exists('evidence/usage/raw_result.json')) {
-  const rawSha = sha256(frel('evidence/usage/raw_result.json'));
-  usageOk = urec.raw_result_sha256 === rawSha && urec.evidence_status === 'CAPTURED_A_CLASS';
+if (urec && rawExtract && exists('evidence/agent/stdout.txt')) {
+  const stdoutSha = sha256(frel('evidence/agent/stdout.txt'));
+  const shaMatch = urec.raw_result_sha256 === stdoutSha && rawExtract.source_sha256 === stdoutSha;
+  const numbersMatch = urec.input_tokens === rawExtract.usage.input_tokens &&
+    urec.output_tokens === rawExtract.usage.output_tokens &&
+    urec.total_tokens === urec.input_tokens + urec.output_tokens;
+  usageOk = shaMatch && numbersMatch && urec.evidence_status === 'CAPTURED_A_CLASS';
 }
 add('5','usage 与原始记录一致',usageOk ? 'PASS' : 'NOT_TESTED',
-  usageOk ? 'usage_record 原始 SHA256 匹配且为 A 类平台 usage' : '环节A：无真实 usage（未估算/未伪造）');
+  usageOk ? 'usage_record 与 raw_result 均引用原始 stdout SHA256，input/output 一致且为 A 类平台 usage' : 'usage 证据不完整或不一致');
 
 // 6. input + output vs total
 let totalOk = false, totalBad = false;

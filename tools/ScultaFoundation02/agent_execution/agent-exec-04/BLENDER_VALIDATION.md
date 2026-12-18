@@ -1,8 +1,8 @@
 # BLENDER_VALIDATION — Blender 导入验证（环节A：模板，待阶段B GLB 后执行）
 
-## 当前状态：NOT_TESTED
+## 当前状态：NOT_TESTED（阶段C 确认，无 GLB 可导入）
 
-环节A 未运行 Blender，无导入证据。
+真实 Agent 未生成 GLB（Sculta CLI 被工具权限拒绝，见 `permission_blocker.log` 与 SCULTA-GAP-050），因此未运行 Blender 4.5.10 导入。无导入证据，不伪造日志。待 GLB 产出后按下方方式执行。
 
 ## 阶段C 执行方式（Blender 4.5.10 LTS）
 

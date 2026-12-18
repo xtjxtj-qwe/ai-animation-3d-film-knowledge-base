@@ -1,8 +1,8 @@
 # THREEJS_VALIDATION — Three.js GLTFLoader 解析（环节A：模板，待阶段B GLB 后执行）
 
-## 当前状态：NOT_TESTED
+## 当前状态：NOT_TESTED（阶段C 确认，无 GLB 可解析）
 
-环节A 未运行 Three.js，无解析证据。
+真实 Agent 未生成 GLB（Sculta CLI 被工具权限拒绝，见 `permission_blocker.log` 与 SCULTA-GAP-050），因此未运行 Three.js GLTFLoader 解析。不虚报解析成功，更不宣称 WebGL 渲染通过。待 GLB 产出后按下方方式执行。
 
 ## 阶段C 执行方式（Three.js 0.160.0）
 

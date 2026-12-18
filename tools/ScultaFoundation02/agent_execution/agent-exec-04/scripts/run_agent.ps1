@@ -89,39 +89,25 @@ $END_UTC = (Get-Date).ToUniversalTime().ToString('o')
 
 if (Test-Path $STDOUT) { Copy-Item -LiteralPath $STDOUT -Destination $JSONL -Force }
 
-# Extract real session_id / actual model / terminal result usage from raw stream.
-$SID = $null
-$ACTUAL_MODEL = $null
-$LAST_RESULT = $null
-if (Test-Path $STDOUT) {
-  foreach ($line in (Get-Content -LiteralPath $STDOUT -Encoding UTF8)) {
-    if ([string]::IsNullOrWhiteSpace($line)) { continue }
-    try { $obj = $line | ConvertFrom-Json } catch { continue }
-    if (-not $SID -and $obj.session_id) { $SID = $obj.session_id }
-    if (-not $ACTUAL_MODEL -and $obj.model) { $ACTUAL_MODEL = $obj.model }
-    if ($obj.type -eq 'result' -or $null -ne $obj.usage) { $LAST_RESULT = $obj }
-  }
-}
-$SID_OUT   = if ($SID) { $SID } else { 'UNAVAILABLE' }
-$MODEL_OUT = if ($ACTUAL_MODEL) { $ACTUAL_MODEL } else { 'UNAVAILABLE' }
-
-@{
-  task = 'TASK-SCULTA-02-AGENT-EXEC-04'
-  session_id = $SID_OUT
-  actual_model_id = $MODEL_OUT
-  requested_model = $Model
-  note = 'actual_model_id extracted from platform stream-json; UNAVAILABLE means absent in raw stream'
-} | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $SUMMARY -Encoding UTF8
-
-if ($null -ne $LAST_RESULT) {
-  $LAST_RESULT | ConvertTo-Json -Depth 50 | Set-Content -LiteralPath $RAW -Encoding UTF8
+# NOTE: stdout.txt is UTF-16LE (PowerShell 5.1 '1>' default) with some GBK-mojibake
+# string values. Do NOT parse it with UTF-8 / ConvertFrom-Json here (that broke
+# attempt_01 evidence extraction). Delegate decoding + usage extraction to the
+# dedicated script, which reads UTF-16LE and extracts numeric fields by regex.
+$EXTRACT = Join-Path $SCRIPT_DIR 'extract_agent_evidence.mjs'
+$EXTRACT_EXIT = 'NOT_RUN'
+if (Test-Path $EXTRACT) {
+  & node $EXTRACT 1> (Join-Path $AGENT 'extract_stdout.txt') 2> (Join-Path $AGENT 'extract_stderr.txt')
+  $EXTRACT_EXIT = $LASTEXITCODE
 }
 
-# Reuse EXEC-02 normalization script (do not duplicate implementation).
-$CAPTURE_EXIT = 'NOT_RUN'
-if (Test-Path $RAW) {
-  & node $CAPTURE $RAW 'exec-04-agent' $URECORD 1> (Join-Path $USAGE 'capture_stdout.txt') 2> (Join-Path $USAGE 'capture_stderr.txt')
-  $CAPTURE_EXIT = $LASTEXITCODE
+$SID_OUT   = 'UNAVAILABLE'
+$MODEL_OUT = 'UNAVAILABLE'
+if (Test-Path $SUMMARY) {
+  try {
+    $sj = Get-Content -LiteralPath $SUMMARY -Raw -Encoding UTF8 | ConvertFrom-Json
+    if ($sj.session_id) { $SID_OUT = $sj.session_id }
+    if ($sj.actual_model_id) { $MODEL_OUT = $sj.actual_model_id }
+  } catch {}
 }
 
 @{
@@ -139,7 +125,8 @@ if (Test-Path $RAW) {
   cli_path_relative = 'tools/ScultaFoundation02/agent_execution/agent-exec-02/.local/runner/node_modules/@tencent-ai/codebuddy-code/bin/codebuddy'
   config_dir_relative = 'tools/ScultaFoundation02/agent_execution/agent-exec-02/.local/profile'
   usage_capture_script_relative = 'tools/ScultaFoundation02/agent_execution/agent-exec-02/scripts/capture_usage.mjs'
-  usage_capture_exit_code = $CAPTURE_EXIT
+  usage_capture_exit_code = $EXTRACT_EXIT
+  extraction_script = 'scripts/extract_agent_evidence.mjs'
   command = "node <cli> -p <prompt> --model $Model --output-format stream-json --max-turns $MaxTurns --permission-mode $PermissionMode"
 } | ConvertTo-Json -Depth 10 | Set-Content -LiteralPath $META -Encoding UTF8
 

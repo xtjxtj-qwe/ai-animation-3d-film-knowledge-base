@@ -14,11 +14,24 @@
 - 状态：OPEN（环节A 为 NOT_TESTED）
 - 说明：环节A 未执行 Agent，无真实 session_id、model_id、usage、GLB、几何指标、Blender/Three.js 记录。全部待阶段B/C 用真实数据填写；平台未提供的字段标 `UNAVAILABLE`，不得估算。
 
-### SCULTA-GAP-049 — PowerShell 5.1 无 BOM UTF-8 中文脚本导致启动脚本失效（已修复待验证）
-- 状态：OPEN（修复已应用，待用户重跑环节B 验证）
-- 证据：`evidence/agent/attempt_01_failed/`（run_meta.json duration=1ms、agent_exit_code=null，无 stdout/stderr）。
-- 根因：`run_agent.ps1` 首版含中文且无 BOM，PS5.1 按 ANSI 解析损坏字符串字面量，node 调用行失效；隔离测试复现。
-- 处置：脚本改为纯 ASCII（non_ascii=0，ParseFile 通过）。与 CLI/授权无关。下一号 GAP：050。
+### SCULTA-GAP-049 — PowerShell 5.1 无 BOM UTF-8 中文脚本导致启动脚本失效（已验证修复）
+- 状态：RESOLVED（本次任务内验证；不改动历史 GAP）
+- 证据：`evidence/agent/attempt_01_failed/`（duration=1ms、exit=null）；修复后重跑 `run_meta.json`（duration=198583ms、exit=0、stdout/stderr 生成）。
+- 根因：首版脚本含中文且无 BOM，PS5.1 按 ANSI 解析损坏字面量；隔离测试复现。
+- 处置：脚本改为纯 ASCII。重跑成功，根因确认。
+
+### SCULTA-GAP-050 — CodeBuddy Agent 工具权限层拒绝 Sculta CLI 执行（建模未成功）
+- 状态：OPEN
+- 现象：真实 Agent（会话 `01a286a2`，hy4-flash）独立写出合法 `flange_model.sculta`（1037 字节），但 Sculta CLI 的所有执行尝试被工具权限层拒绝（non-interactive 模式无法批准），node 进程未启动；仅 `node --version` 被批准。未生成 GLB。
+- 证据：`evidence/agent/permission_blocker.log`（7 次被拒命令与原始拒绝文本）、`flange_model.sculta`、原始 JSONL 中工具调用轨迹。
+- 影响：本次端到端**未取得 GLB**；几何/Blender/Three.js 全部 NOT_TESTED。Agent 建模能力本身（脚本正确性）未获几何实证。
+- 待办：在允许 Agent 调用本地 node/Sculta 的工具策略下重跑环节B；或由用户本机终端按 Agent 生成的脚本单独执行 Sculta 后回传 GLB。不得用参考脚本或旧模型替代。
+- 注意：不可把此一次性阻塞夸大为「CodeBuddy 无法建模」的通用能力结论。
+
+### SCULTA-GAP-051 — CodeBuddy stream-json stdout 为 UTF-16LE 且含 GBK 乱码，result 行无法直接 JSON.parse
+- 状态：OPEN（本次已用专用提取脚本解决，平台侧未修）
+- 现象：`stdout.txt` 为 UTF-16LE BOM，部分字符串值 GBK 乱码；32/168 行 JSON.parse 失败，含权威 usage 的 result 行因此不可直接解析。
+- 处置：`scripts/extract_agent_evidence.mjs` 用 UTF-16LE 解码 + 锚定正则从 result 行提取数值字段，未估算。今后同类任务应复用该脚本。
 
 ## 保留规则
 
