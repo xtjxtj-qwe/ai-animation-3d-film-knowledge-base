@@ -236,6 +236,67 @@ const origIntact = /createHash\('sha256'\)/.test(ev) && /magic === 'glTF' && ver
 add('A20', 'original SHA/GLB/input/downstream checks not weakened', origIntact ? 'PASS' : 'FAIL',
   `sha=${/createHash\('sha256'\)/.test(ev)} glb=${/magic === 'glTF'/.test(ev)} input=${/inputHash\.ok/.test(ev)}`);
 
+// FIX-03-D: strict whole-input match + ASCII digits + expanded tests.
+// Work on comment-stripped code so descriptive comments cannot trigger checks.
+const pyCode = vPolicyPy.split('\n').filter((l) => !l.trim().startsWith('#')).join('\n');
+const jsCode = vPolicyJs.split('\n').filter((l) => !l.trim().startsWith('//')).join('\n');
+
+// A23: Python policy uses re.fullmatch() (whole string), never re.match()+'$'.
+const pyFull = /re\.fullmatch\(pattern, value\)/.test(pyCode)
+  && !/re\.match\(/.test(pyCode)
+  && !/re\.compile\(/.test(pyCode)
+  && /_TRIPLET = r'\(\[0-9\]/.test(pyCode);
+add('A23', 'Python policy uses re.fullmatch whole-string (no re.match/$)', pyFull ? 'PASS' : 'FAIL',
+  `fullmatch=${/re\.fullmatch\(pattern, value\)/.test(pyCode)} no_match=${!/re\.match\(/.test(pyCode)}`);
+
+// A24: JS policy guarantees whole-input consumption (m[0] === value) rather
+// than relying on '$' anchors; patterns are unanchored bodies.
+const jsFull = /fullConsume\(value, re\)/.test(jsCode)
+  && /m\[0\] === value/.test(jsCode)
+  && /m\.index === 0/.test(jsCode)
+  && /const STRICT_RE = \/\(\[0-9\]/.test(jsCode)
+  && !/\$\//.test(jsCode);
+add('A24', 'JS policy enforces full-input consume (no $ anchor)', jsFull ? 'PASS' : 'FAIL',
+  `consume=${/m\[0\] === value/.test(jsCode)} no_dollar=${!/\$\//.test(jsCode)}`);
+
+// A25: both policies restrict digits to ASCII [0-9], no '\\d' anywhere in code.
+const pyAscii = /\[0-9\]/.test(pyCode) && !/\\d/.test(pyCode);
+const jsAscii = /\[0-9\]/.test(jsCode) && !/\\d/.test(jsCode);
+add('A25', 'both policies use ASCII [0-9] only (no \\d)', pyAscii && jsAscii ? 'PASS' : 'FAIL',
+  `py=${pyAscii} js=${jsAscii}`);
+
+// A26: both unit tests carry 28 cases incl. FIX-03 boundary inputs.
+const pyCaseCount = (testPy.match(/\('P\d+'/g) || []).length;
+const jsCaseCount = (testJs.match(/\['J\d+'/g) || []).length;
+const boundaryTokensPy = /4\.5\.10\\n/.test(testPy) && /0\.160\.0\\r\\n/.test(testPy)
+  && /４\.５\.１０/.test(testPy) && /٤\.٥\.١٠/.test(testPy);
+const boundaryTokensJs = /4\.5\.10\\n/.test(testJs) && /0\.160\.0\\r\\n/.test(testJs)
+  && /４\.５\.１０/.test(testJs) && /٤\.٥\.١٠/.test(testJs);
+const testsExpanded = pyCaseCount >= 28 && jsCaseCount >= 28 && boundaryTokensPy && boundaryTokensJs;
+add('A26', 'unit tests include 28 cases with FIX-03 boundary inputs', testsExpanded ? 'PASS' : 'FAIL',
+  `py_cases=${pyCaseCount} js_cases=${jsCaseCount} py_tokens=${boundaryTokensPy} js_tokens=${boundaryTokensJs}`);
+
+// A27: both unit tests still import production policy and define no local copy.
+const pyNoLocalTest = !/def blender_version_matches/.test(testPy) && !/def three_version_matches/.test(testPy);
+const jsNoLocalTest = !/function blenderVersionMatches/.test(testJs) && !/function threeVersionMatches/.test(testJs);
+add('A27', 'unit tests import production policy; no local version logic', (testPyImports && testJsImports && pyNoLocalTest && jsNoLocalTest) ? 'PASS' : 'FAIL',
+  `py_import=${testPyImports} js_import=${testJsImports} py_no_local=${pyNoLocalTest} js_no_local=${jsNoLocalTest}`);
+
+// A28: production scripts still call the shared policy functions.
+add('A28', 'production scripts still call shared policy functions', (blCall && thCall && evCall) ? 'PASS' : 'FAIL',
+  `blender=${blCall} three=${thCall} validator=${evCall}`);
+
+// A29: version mismatch still aborts before Blender import / Three.js parse.
+add('A29', 'version mismatch aborts before import/parse', (blGuard && thGuard) ? 'PASS' : 'FAIL',
+  `blender_guard=${blGuard} three_guard=${thGuard}`);
+
+// A30: no inline version logic reintroduced; validator fix marker updated.
+const noInline = blNoLocal && thNoLocal && evNoLocal
+  && !/\bREQUIRED_VERSION\s*=\s*'4/.test(blenderPy)
+  && /fix: 'FIX-03'/.test(ev) && !/fix: 'FIX-01'/.test(ev);
+add('A30', 'no reverted inline version logic; validator fix=FIX-03', noInline ? 'PASS' : 'FAIL',
+  `bl=${blNoLocal} th=${thNoLocal} ev=${evNoLocal} fix03=${/fix: 'FIX-03'/.test(ev)}`);
+
 const counts = results.reduce((a, r) => { a[r.status] = (a[r.status] || 0) + 1; return a; }, {});
 const overall = counts.FAIL ? 'FAIL' : 'PASS';
 console.log(JSON.stringify({ task: 'TASK-SCULTA-03-GEOMETRY-02', mode: 'stage-a-static-only', counts, checks: results, overall }, null, 2));

@@ -151,7 +151,7 @@ const overall = counts.missing === 0 && problems.length === 0 && glbHeader.ok &&
 const result = {
   task: 'TASK-SCULTA-03-GEOMETRY-02',
   tool: 'validate_evidence.mjs',
-  fix: 'FIX-01',
+  fix: 'FIX-03',
   evidence_root: TASK === DEFAULT_ROOT ? 'default' : TASK,
   files,
   missing_evidence: files.filter((f) => f.status === 'MISSING').map((f) => f.rel),

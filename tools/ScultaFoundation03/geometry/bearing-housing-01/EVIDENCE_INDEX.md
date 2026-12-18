@@ -43,7 +43,7 @@
 - Sculta `exit_code=0`；`run_meta.input_sha256` 必须等于 authored SHA。
 - stdout 必须含 `"ok":true` 与 `"parts"` observation。
 - `geometry_check.overall=PASS`、`blender_import.status=PASS`、`threejs_parse.status=PASS`、`threejs_parse.webgl_render=NOT_TESTED`。
-- **版本门禁（FIX-01-B）**：`blender_import.json` 的实际 `blender_version` triplet 必须为 `4.5.10`；`threejs_parse.json` 的实际 `three_version` triplet 必须为 `0.160.0`；`validate_evidence.mjs` 复核两者，任一不符即 FAIL。`import_blender.py` / `parse_threejs.mjs` 自身在版本不符时写 `status=FAIL` 并返回非零退出码（4 / 2），记录实际版本与要求版本。
+- **版本门禁（FIX-01-B 建立 / FIX-03 严格边界）**：`blender_import.json` 的实际 `blender_version` triplet 必须为 `4.5.10`；`threejs_parse.json` 的实际 `three_version` triplet 必须为 `0.160.0`。两侧策略模块均要求**整串完整匹配 + ASCII `[0-9]` 数字**：Python `re.fullmatch()`、JS `fullConsume()`（`m.index===0 && m[0]===value`），拒绝末尾换行、前后空白、全角/阿拉伯-印度数字。`validate_evidence.mjs` 用同一策略复核两者，任一不符即 FAIL。`import_blender.py` / `parse_threejs.mjs` 自身在版本不符时写 `status=FAIL` 并返回非零退出码（4 / 2），记录实际版本与要求版本。
 - GLB 必须进入 Git 证据目录；根 `.gitignore` 的 `*.log` 规则由本目录 `.gitignore` 白名单覆盖。
 - 任何缺失项保持 `NOT_TESTED` / `FAIL`，不写入虚构值。
 
@@ -51,8 +51,8 @@
 
 | 文件 | 类型 | 状态 |
 |---|---|---|
-| `scripts/version_policy.py` / `.mjs` | 生产版本策略模块（纯函数）| 版本门禁唯一实现，生产脚本与单测共同导入 |
-| `scripts/test_version_policy.py` / `.mjs` | 版本策略单元测试 | 直接导入生产模块，各 16/16 PASS |
+| `scripts/version_policy.py` / `.mjs` | 生产版本策略模块（纯函数）| FIX-03 整串匹配 + ASCII 数字，版本门禁唯一实现，生产脚本与单测共同导入 |
+| `scripts/test_version_policy.py` / `.mjs` | 版本策略单元测试 | 直导生产模块，各 30/30 PASS（原 16 + FIX-03 边界 14）|
 | `scripts/synthetic_test.mjs` | FIX-01 十场景合成测试 | 10/10 PASS；输出 `.synthetic_test_output.json`（gitignored）|
 | `.synthetic-test/` | 合成临时目录 | 测试后清理，gitignored |
 

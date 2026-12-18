@@ -1,6 +1,8 @@
-# TASK_REPORT — TASK-SCULTA-03-GEOMETRY-02-FIX-02（版本门禁可执行单元测试）
+# TASK_REPORT — TASK-SCULTA-03-GEOMETRY-02-FIX-03（版本策略严格边界一致性修正）
 
-> 本文件在原阶段 A 报告基础上同步 FIX-01、FIX-02 修正。修正仅涉及验证工具、静态检查与文档；模型几何设计、正式 GLB 与真实建模状态均未改变。
+> 本文件在原阶段 A 报告基础上同步 FIX-01、FIX-02、FIX-03 修正。修正仅涉及验证工具、静态检查与文档；模型几何设计、正式 GLB 与真实建模状态均未改变。
+>
+> FIX-03 修正原因：FIX-02 的 Python 策略用 `re.match()` + `$`，而 Python 的 `$` 允许末尾换行，导致 `4.5.10\n` / `0.160.0\n` 被 Python 接受、被 JS 拒绝，两侧判定不一致。FIX-03 统一为"整串完整匹配 + ASCII `[0-9]` 数字"，消除两侧边界差异。
 
 ## 结论
 
@@ -12,9 +14,9 @@
 
 | 项 | 值 |
 |---|---|
-| FIX-01 最终 HEAD / FIX-02 创建基线 | `1131043a11913a80599745b444b8028c62ecb421`（远程 HEAD 已核对一致）|
-| FIX-01 分支（未改动）| `tools/sculta-foundation-03-bearing-housing-01-fix-01` |
-| FIX-02 分支 | `tools/sculta-foundation-03-bearing-housing-01-fix-02` |
+| FIX-02 最终 HEAD / FIX-03 创建基线 | `ac10accb2227b7c2ff14b3678ffd8b74a9dd0741`（远程 HEAD 已核对一致）|
+| FIX-01 / FIX-02 分支（未改动）| `tools/sculta-foundation-03-bearing-housing-01-fix-01` / `...-fix-02` |
+| FIX-03 分支 | `tools/sculta-foundation-03-bearing-housing-01-fix-03` |
 | 任务目录 | `tools/ScultaFoundation03/geometry/bearing-housing-01/` |
 | main | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`（未改动）|
 | 工作区 | 创建分支前 tracked 干净；历史未跟踪文件未触碰 |
@@ -42,21 +44,21 @@
 | `scripts/import_blender.py` | 真实 bpy GLB 导入；输出米制与正确毫米尺寸 |
 | `scripts/parse_threejs.mjs` | 真实 GLTFLoader.parse；WebGL 固定 NOT_TESTED |
 | `scripts/validate_evidence.mjs` | 11 项证据存在/字节/SHA256/GLB 头/输入哈希/下游状态 |
-| `scripts/static_check.mjs` | 阶段 A 只读静态检查，不执行建模（FIX-01 扩至 20 项）|
+| `scripts/static_check.mjs` | 阶段 A 只读静态检查，不执行建模（FIX-03 扩至 30 项）|
 | `scripts/synthetic_test.mjs` | FIX-01 纯合成边界测试，只驱动 `validate_evidence.mjs`，不跑建模 |
-| `scripts/version_policy.py` / `.mjs` | FIX-02 版本策略纯函数模块（生产与单测共同导入）|
-| `scripts/test_version_policy.py` / `.mjs` | FIX-02 版本策略单元测试，直接导入生产模块 |
+| `scripts/version_policy.py` / `.mjs` | FIX-02 建立、FIX-03 严格化的版本策略纯函数模块（生产与单测共同导入）|
+| `scripts/test_version_policy.py` / `.mjs` | 版本策略单元测试，直导生产模块；FIX-03 扩至各 28 项 |
 | `run_local.ps1` | 纯 ASCII 本机执行入口，逐步严格传播退出码 |
 | `EVIDENCE_INDEX.md` | 阶段 B 证据登记表（状态均为待生成）|
 | `.gitignore` | 仅排除临时重定向与 Python 缓存，确保 GLB 入库 |
 
 ## 静态检查结果
 
-`node scripts/static_check.mjs`：exit 0，`overall=PASS`，`PASS=22 / FAIL=0`（FIX-01 由 14→20，FIX-02 加 A21/A22 至 22）。脚本只做文本与语法检查，不执行 Sculta/Blender/Three.js，不生成 GLB，不消耗 Token。
+`node scripts/static_check.mjs`：exit 0，`overall=PASS`，`PASS=30 / FAIL=0`（FIX-01 由 14→20，FIX-02 加 A21/A22 至 22，FIX-03 加 A23–A30 至 30）。脚本只做文本与语法检查，不执行 Sculta/Blender/Three.js，不生成 GLB，不消耗 Token。
 
 | ID | 检查 | 结果 |
 |---|---|---|
-| A1 | 10 项阶段 A 必需文件齐全 | PASS |
+| A1 | 15 项阶段 A 必需文件齐全 | PASS |
 | A2 | 模型参数与任务规格一致（含 `units("mm")`）| PASS |
 | A3 | 4 安装孔位于 `(±45,±15)` | PASS |
 | A4 | 轴承孔为 Y 轴真实贯穿 cut | PASS |
@@ -78,6 +80,14 @@
 | A20 | 原有 SHA/GLB/输入/下游校验未削弱 | PASS（FIX-01-C）|
 | A21 | 两个单测直接导入生产版本策略模块 | PASS（FIX-02-C）|
 | A22 | 策略模块强制严格 triplet + LTS 标签边界 | PASS（FIX-02-C）|
+| A23 | Python `re.fullmatch()` 整串匹配（无 `re.match`/`$`/`re.compile`）| PASS（FIX-03-D）|
+| A24 | JS `fullConsume` 整串消费校验（无 `$` 锚点）| PASS（FIX-03-D）|
+| A25 | 两侧仅 ASCII `[0-9]`、代码无 `\d` | PASS（FIX-03-D）|
+| A26 | 两套单测各 ≥28 项且含 FIX-03 边界输入 | PASS（FIX-03-D）|
+| A27 | 单测仍直导生产模块、无本地重复实现 | PASS（FIX-03-D）|
+| A28 | 生产脚本仍调用共享策略函数 | PASS（FIX-03-D）|
+| A29 | 版本不符仍在导入/解析前中止 | PASS（FIX-03-D）|
+| A30 | 无旧内联逻辑回退；校验器 `fix=FIX-03` | PASS（FIX-03-D）|
 
 > 静态 PASS 仅说明准备包结构与语法自洽；建模、几何观测、Blender/Three.js 全部仍为 NOT_TESTED。
 
@@ -150,6 +160,28 @@
 **FIX-02-D 回归**（全部真实退出码）：FIX-01 十场景合成 10/10 exit 0；Python 单测 16/16 exit 0；JS 单测 16/16 exit 0；静态检查 22/22 exit 0；JS/Python 语法检查 exit 0；Git diff 范围仅任务目录、无正式 GLB。
 
 未修改 `bearing_housing.sculta` 几何设计；未生成正式 GLB；未执行 Sculta/Blender/Three.js；未重跑 Agent；未消耗模型 Token；未启动阶段 B。
+
+## FIX-03 修正摘要（Python / JS 版本策略严格边界一致性）
+
+**修正原因**：FIX-02 中 Python 策略用 `^...$` + `re.match()`，Python 的 `$` 会匹配末尾换行符，导致 `4.5.10\n` / `0.160.0\n` 被误判 PASS；JS 用 `$` 则拒绝。两侧判定不一致。FIX-03 统一为「整串完整匹配 + ASCII 数字」。
+
+**策略实现**
+- Python `version_policy.py`：`re.fullmatch()` 替代 `re.match()` + `$`；`[0-9]` 替代 `\d`；保留 `normalize_version()` / `version_matches()` / `blender_version_matches()` / `three_version_matches()` 接口及版本要求（Blender `4.5.10` + 可选 ASCII 空格发行标签；Three.js 严格 `0.160.0`）。
+- JS `version_policy.mjs`：`fullConsume()` 显式校验 `m.index===0 && m[0]===value`（不依赖 `$` 行为）；`[0-9]` 数字；保留四个导出函数及同一版本要求。
+- 两侧对同一输入逐项判定一致（见下方逐项结果）。
+- `validate_evidence.mjs` 的 `fix` 标识由错误的 `FIX-01` 更正为 `FIX-03`。
+
+**Python 单元测试**（`python scripts/test_version_policy.py`，exit 0）：**30/30 PASS**。原 16 项 P1–P16 全保留且通过；新增 14 项边界 P17 `4.5.10\n` False、P18 `4.5.10\r\n` False、P19 `4.5.10 LTS\n` False、P20 `4.5.10 ` False、P21 ` 4.5.10` False、P22 `4.5.10\tLTS` False、P23 `0.160.0\n` False、P24 `0.160.0\r\n` False、P25 `0.160.0 ` False、P26 ` 0.160.0` False、P27 全角 `４.５.１０` False、P28 阿拉伯-印度 `٤.٥.١٠` False；另 Three.js 全角/阿拉伯数字 P29/P30 False。expected 与 actual 全一致。
+
+> 计数说明：任务书表格列 12 行边界，每行按 Blender / Three.js 适用工具展开为 30 项测试（部分行仅适用单一工具，全角/阿拉伯两行两侧都需要）。实际 PY/JS 各 30 项（原 16 + 新增 14），A26 断言 ≥28 通过。
+
+**JS 单元测试**（`node scripts/test_version_policy.mjs`，exit 0）：**30/30 PASS**，J1–J30 与 P1–P30 同构、同一口径，逐项 expected/actual 一致（J27=全角 Blender、J28=阿拉伯-印度 Blender、J29=全角 Three、J30=阿拉伯-印度 Three）。
+
+**FIX-03-D 静态检查**：30/30 PASS（原 22 + A23–A30 共 8 项）：A23 Python fullmatch；A24 JS fullConsume；A25 ASCII 数字；A26 单测边界用例；A27 单测直导；A28 生产脚本调用；A29 导入/解析前中止；A30 无内联回退 + fix 标识。
+
+**FIX-03 完整回归**（真实退出码）：Python 单测 30/30 exit 0；JS 单测 30/30 exit 0；FIX-01 十场景合成 10/10 exit 0；静态检查 30/30 exit 0；Python 语法检查 exit 0；JS 语法检查 exit 0；Git diff 仅任务目录；无正式 GLB。
+
+未修改 `bearing_housing.sculta` 或任何模型参数/几何设计；未生成正式 GLB；未执行 Sculta / Blender / Three.js 真实解析；未重跑 Agent；未消耗模型 Token；未启动阶段 B；未修改 main / FIX-01 / FIX-02 / 法兰任务及归档分支。
 
 ## 提交
 

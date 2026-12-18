@@ -79,10 +79,11 @@ G3 整体高度为信息项；G14 加强筋数量以 `|N.z|>0.7` 的端盖面聚
 
 规则（两侧口径一致，由单测直接验证生产函数）：
 
-- 基础版本必须是精确数字 triplet `d.d.d`。
-- Blender 额外允许一个空格 + 发行标签（如 `4.5.10 LTS`，标签须以字母开头、仅含字母数字）；`4.5.10unexpected`（无空格）、`4.5.10.1`（多余数字段）均 FAIL。
+- 基础版本必须是精确数字 triplet，数字限定 **ASCII `[0-9]`**，禁止 `\d`（`\d` 会接受 Unicode 数字）。
+- **整个输入字符串必须完整匹配**（FIX-03）：Python 用 `re.fullmatch()`（不能用 `$`，Python 的 `$` 允许末尾换行）；JS 用 `fullConsume()` 显式校验 `m.index===0 && m[0]===value`（不能依赖 `$` 对末尾换行的行为）。两侧判定必须逐项一致。
+- Blender 额外允许一个 ASCII 空格 + 发行标签（如 `4.5.10 LTS`，标签以 ASCII 字母开头、仅含 ASCII 字母数字）；`4.5.10unexpected`（无空格）、`4.5.10.1`（多余数字段）均 FAIL。
 - Three.js 仅接受精确 `0.160.0`，任何后缀 FAIL。
-- 空字符串 / null / 非字符串一律 FAIL；前后空格视为非法格式。
+- 空字符串 / null / 非字符串、任意前后空白（空格 / `\n` / `\r\n` / `\t`）、全角或阿拉伯-印度数字一律 FAIL。
 - 判定基于**实际报告值**（`bpy.app.version_string` / `package.json.version` / 下游 JSON 实际版本），不依赖脚本注释。
 
 失败行为：Blender 版本不符 → `status=FAIL`、记录 `required_version` 与实际 `blender_version`、exit 4、导入前中止；Three.js → `status=FAIL`、记录实际 `three_version`、exit 2、解析前中止；`validate_evidence.mjs` 用同一策略函数复核下游实际版本，任一不符 FAIL。
@@ -108,12 +109,14 @@ G3 整体高度为信息项；G14 加强筋数量以 `|N.z|>0.7` 的端盖面聚
 
 `scripts/synthetic_test.mjs` 用**纯合成数据**通过 `EVIDENCE_ROOT` 覆盖验证 `validate_evidence.mjs`，覆盖 10 个边界场景：全非空、stderr 空允许、Blender 日志空、Three.js 日志空、必需文件缺失、Blender 版本错误、Three.js 版本错误、输入 SHA 不一致、GLB 头错误、WebGL 非 NOT_TESTED。合成数据为字节桩，不运行 Sculta/Blender/Three.js、不生成正式 GLB，测试后临时目录自动清理。
 
-### 7.2 FIX-02 版本策略单元测试（新增）
+### 7.2 版本策略单元测试（FIX-02 建立 / FIX-03 扩充至 30 项）
 
-`scripts/test_version_policy.py` / `scripts/test_version_policy.mjs` **直接导入生产策略模块**，各自 16 项：正确版本、LTS 后缀、错误主/次/修订版本、多余版本段、非法后缀、空值与非字符串。不需真实 Blender / Three.js 运行时。任一项 FAIL → 非零退出码。
+`scripts/test_version_policy.py` / `scripts/test_version_policy.mjs` **直接导入生产策略模块**，各 30 项：原 16 项（正确版本、LTS 后缀、错误主/次/修订版本、多余版本段、非法后缀、空值与非字符串）+ FIX-03 新增 14 项边界（`4.5.10\n`、`4.5.10\r\n`、`4.5.10 LTS\n`、`4.5.10 `、` 4.5.10`、`4.5.10\tLTS`、`0.160.0\n`、`0.160.0\r\n`、`0.160.0 `、` 0.160.0`、全角数字×2、阿拉伯-印度数字×2）。两侧一一对应、语义一致。不需真实 Blender / Three.js 运行时。任一项 FAIL → 非零退出码。
 
-### 7.3 静态检查
+> 任务书边界表 12 行按适用工具展开为 14 个测试用例：换行/CRLF/LTS+换行/前后空格/tab 共 10 行仅单侧适用，全角与阿拉伯-印度两行两侧均适用（各 2 项）。
 
-`static_check.mjs` 共 22 项：A17/A18 检查两个生产脚本**真实 import + 调用**策略函数、无内联重复实现、版本错误在导入/解析前中止；A19 检查 `validate_evidence.mjs` 使用同一策略模块；A21 检查两个单测直接导入生产模块；A22 检查策略模块严格边界；A15/A16/A20 保留 FIX-01 证据校验回归。
+### 7.3 静态检查（FIX-03 扩至 30 项）
+
+`static_check.mjs` 共 30 项：A17/A18 检查两个生产脚本**真实 import + 调用**策略函数、无内联重复实现、版本错误在导入/解析前中止；A19 检查 `validate_evidence.mjs` 使用同一策略模块；A21 检查两个单测直接导入生产模块；A22 检查策略模块严格边界；A15/A16/A20 保留 FIX-01 证据校验回归。**FIX-03 新增 A23–A30**：A23 Python `re.fullmatch()` 全串匹配（拒绝 `re.match`/`$`/`re.compile`）；A24 JS `fullConsume` 整串消费校验（无 `$` 锚点、模式体不加锚）；A25 两侧仅 ASCII `[0-9]` 且代码无 `\d`；A26 两套单测各 ≥28 项且含 FIX-03 边界输入；A27 单测仍直导生产模块、无本地重复实现；A28 生产脚本仍调用共享策略；A29 版本不符仍在导入/解析前中止；A30 无旧内联逻辑回退且校验器 `fix=FIX-03`。
 
 > 以上全部为准备/验证工具测试，不构成真实几何验证。阶段 B 尚未执行；Sculta 建模、GLB、几何观测、Blender 导入、Three.js 解析、WebGL 渲染均为 `NOT_TESTED`。
