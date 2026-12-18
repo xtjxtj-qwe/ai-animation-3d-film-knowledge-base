@@ -70,6 +70,16 @@ input 1,704,301 / output 20,885 / total 1,725,186（归一化）；cache_read 1,
 | FIX-04 | `run_agent.ps1` 修复未定义变量 bug（重定向到不存在的路径），`run_meta.json` 补 `extraction_script`/`extraction_exit_code=UNAVAILABLE`（不补造）/`session_id`/`actual_model_id`/`usage_capture_status=NOT_RUN` | 完成 |
 | FIX-05 | README 过期 GAP 号、GAP_REGISTER「环节A」标题、GAP-048 冲突描述、GAP-051 残余风险口径同步；新增 GAP-052/053（最新的 051 之后递增） | 完成 |
 
-## 七、下一步
+## 七、本轮 EXEC-04-FIX-02 修正（验证逻辑 + 只读验收）
+
+**与上一节 FIX-01 任务内部编号无关**：本轮是新的独立修复分支 `tools/sculta-foundation-02-agent-exec-04-fix-02`（实际分支名以 Git 记录为准），基线 `685e807f53012e575be5db1df2ed96346efb3bf8`。
+
+- 修复 `validate_agent_exec_04.mjs`：将 `pendingCommit` / `staleHead` 纳入 `indexProblems` 与退出码；默认严格最终 HEAD 模式；`--pre-commit` 为显式豁免模式；新增工作区干净检查（17 项）；排除项仅两项。
+- 重新生成 `EVIDENCE_INDEX.md`：30 项，字节数与 SHA256 来自真实文件字节。
+- 最终 HEAD 上执行严格只读验证，静态证据 `evidence/post_commit_validation.json` + `POST_COMMIT_VALIDATION.md`。
+- **未重跑 Agent、未重复消耗 Token、未执行 Sculta、未伪造 GLB、未运行 Blender/Three.js**。
+- `end_to_end_status=FAILED`、`evidence_validation_status=CONSISTENT` 保持不变。
+
+## 八、下一步
 
 在允许 Agent 调用本地 node/Sculta 的工具策略下重跑环节B，或由用户本机终端按 `flange_model.sculta` 单独执行 Sculta 导出 GLB 后回传，再补几何/Blender/Three.js 验证。不启动 12/36 次实验、Stage33、归档、main 修改。

@@ -40,10 +40,10 @@
 | `scripts/extract_agent_evidence.mjs` | 8215 | 2e4ed10ab99ed01c9f23b10815b2663f36b1dfe4fa9541e3c9fe32274f0ef7f6 |
 | `scripts/gen_evidence_index.mjs` | 3532 | fbe9bc187d8075ec8936b51ed596597ee096e3d5a57638b97928c5a9736aba6f |
 | `scripts/run_agent.ps1` | 6926 | caeb0262e747267ef5567c486886b1018178e68af00b4313f9740b718c7575fd |
-| `scripts/validate_agent_exec_04.mjs` | 22451 | f3d66a294f36aa051df7d29b79f606cc4d486e4113aacd3bed1f45b0f174dbd2 |
-| `TASK_REPORT.md` | 6238 | 5185fc7f7327621cd13cb16faa345d7627ae50682cbe4e7fef88e9e51691fd76 |
+| `scripts/validate_agent_exec_04.mjs` | 23675 | 9b5884ae566d09da4ab4165e72b3934f7d90c032172aebf6696174b98383ec5f |
+| `TASK_REPORT.md` | 7214 | 992ea79e24957d5609fbd4d5ff5437ce69247812e891e711e182202b2833aec9 |
 | `THREEJS_VALIDATION.md` | 1609 | 8fe6a7de0775dc380c41c734bed331828b426bd147c2999a31590721e7d6256f |
 | `TOKEN_USAGE.md` | 3982 | a38b26d5450c8e3798f3e68be4749da4080d44a9bb26472d330fa47b19eda138 |
-| `VALIDATION_REPORT.md` | 4164 | db92fc06f2a4333c3eb5cebfa95c9041bfd7bbb763189e50a6b5bf8f05b7cceb |
+| `VALIDATION_REPORT.md` | 4871 | 930c5ce2fa877cfa1dd57e4a38dff53dc726ef7b328cb2f0b9cddaa7d3c0faee |
 
-合计：30 个文件，1558364 字节。
+合计：30 个文件，1561271 字节。
