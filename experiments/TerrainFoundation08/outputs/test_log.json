@@ -8,21 +8,22 @@
       "platform": "win32",
       "arch": "x64",
       "cpus": 8,
-      "date": "2026-12-18T16:10:53.842Z",
+      "date": "2026-12-18T16:37:54.340Z",
       "solver_sha_note": "由提交 SHA 绑定，见 STAGE33_TEST_REPORT.md",
       "external_deps": "none (Node.js built-ins only)"
     }
   },
-  "total": 16,
+  "total": 21,
   "byStatus": {
-    "PASS": 16
+    "PASS": 20,
+    "NOT_RUN": 1
   },
   "records": [
     {
       "id": "V1",
       "name": "Glen 流律量纲与极限检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.846Z",
+      "executed_at": "2026-12-18T16:37:54.343Z",
       "checks": [
         {
           "desc": "基准 H>0 且 |gradS|>0 产生非零通量",
@@ -72,7 +73,7 @@
       "id": "V2a",
       "name": "平坦基底+常量 H0 静止基准：H 不变",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.847Z",
+      "executed_at": "2026-12-18T16:37:54.345Z",
       "checks": [
         {
           "desc": "∇s=0（平坦冰面）",
@@ -108,7 +109,7 @@
       "id": "V2b",
       "name": "对称穹顶冰体演化：允许流动、保持对称、账本一致",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.850Z",
+      "executed_at": "2026-12-18T16:37:54.349Z",
       "checks": [
         {
           "desc": "冰体发生真实扩散（不要求冰厚不变）",
@@ -151,7 +152,7 @@
       "id": "V3-1D",
       "name": "1D 冰通量沿冰面下坡（有符号）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.853Z",
+      "executed_at": "2026-12-18T16:37:54.353Z",
       "checks": [
         {
           "desc": "正坡 gradS>0 => q_def<0",
@@ -204,7 +205,7 @@
       "id": "V4",
       "name": "冰体积守恒解析账本",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.853Z",
+      "executed_at": "2026-12-18T16:37:54.353Z",
       "checks": [
         {
           "desc": "封闭边界零SMB: V_end≈V_init",
@@ -230,7 +231,7 @@
       "id": "V6",
       "name": "无冰区与边界通量检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.855Z",
+      "executed_at": "2026-12-18T16:37:54.356Z",
       "checks": [
         {
           "desc": "存在无冰区",
@@ -277,7 +278,7 @@
       "id": "V7",
       "name": "强消融下 H>=0 且夹零事件被记录",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.857Z",
+      "executed_at": "2026-12-18T16:37:54.357Z",
       "checks": [
         {
           "desc": "全程 H>=0",
@@ -310,48 +311,69 @@
     },
     {
       "id": "V8",
-      "name": "网格与时间步敏感性（记录收敛，不放宽期望）",
+      "name": "V8 动态收敛：统一初值三组网格/时间步细化",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.858Z",
+      "executed_at": "2026-12-18T16:37:54.359Z",
       "checks": [
         {
-          "desc": "n=21 体积守恒容差内",
+          "desc": "C1 n=21 冰账本相对残差<1e-6",
           "pass": true,
           "detail": {
             "n": 21,
-            "dt": 100,
-            "volume": 199111.11111111107,
-            "Hmax": 99.55555490370189,
-            "residual": 2.9103830456733704e-11
+            "residual": -5.820766091346741e-11,
+            "V": 200444.4444444444
           }
         },
         {
-          "desc": "n=41 体积守恒容差内",
+          "desc": "C1 n=41 冰账本相对残差<1e-6",
           "pass": true,
           "detail": {
             "n": 41,
-            "dt": 50,
-            "volume": 200111.1111111111,
-            "Hmax": 99.88888869882035,
-            "residual": 0
+            "residual": 2.9103830456733704e-11,
+            "V": 199777.77777777778
           }
         },
         {
-          "desc": "n=81 体积守恒容差内",
+          "desc": "C1 n=81 冰账本相对残差<1e-6",
           "pass": true,
           "detail": {
             "n": 81,
-            "dt": 25,
-            "volume": 200027.77777777784,
-            "Hmax": 99.97222217287758,
-            "residual": 2.9103830456733704e-11
+            "residual": -2.9103830456733704e-11,
+            "V": 199944.44444444444
           }
         },
         {
-          "desc": "体积随网格细化收敛(spread<1%)",
+          "desc": "C2 L2 剖面误差随细化单调下降",
           "pass": true,
           "detail": {
-            "vSpread": 0.0050223214285715755
+            "e12": 0.02007172748180557,
+            "e23": 0.0010758287579813947
+          }
+        },
+        {
+          "desc": "C3 收敛阶 log2(e12/e23) > 0",
+          "pass": true,
+          "detail": {
+            "order": 4.2216444238562865,
+            "e12": 0.02007172748180557,
+            "e23": 0.0010758287579813947
+          }
+        },
+        {
+          "desc": "C4 冰缘相邻差 < 2*dx_fine(100m)",
+          "pass": true,
+          "detail": {
+            "m1": 1400,
+            "m2": 1400,
+            "m3": 1450
+          }
+        },
+        {
+          "desc": "C5 峰值冰厚相邻相对差 < 1%",
+          "pass": true,
+          "detail": {
+            "h12": 1.338532059179823e-9,
+            "h23": 3.6443438493713525e-10
           }
         }
       ],
@@ -361,33 +383,42 @@
           {
             "n": 21,
             "dt": 100,
-            "volume": 199111.11111111107,
-            "Hmax": 99.55555490370189,
-            "residual": 2.9103830456733704e-11
+            "Hmax": 99.99999981728135,
+            "V": 200444.4444444444,
+            "margin_m": 1400,
+            "residual": -5.820766091346741e-11,
+            "substeps": 10
           },
           {
             "n": 41,
             "dt": 50,
-            "volume": 200111.1111111111,
-            "Hmax": 99.88888869882035,
-            "residual": 0
+            "Hmax": 99.99999995113455,
+            "V": 199777.77777777778,
+            "margin_m": 1400,
+            "residual": 2.9103830456733704e-11,
+            "substeps": 20
           },
           {
             "n": 81,
             "dt": 25,
-            "volume": 200027.77777777784,
-            "Hmax": 99.97222217287758,
-            "residual": 2.9103830456733704e-11
+            "Hmax": 99.999999987578,
+            "V": 199944.44444444444,
+            "margin_m": 1450,
+            "residual": -2.9103830456733704e-11,
+            "substeps": 40
           }
         ],
-        "volume_spread_rel": 0.0050223214285715755
+        "L2_e12": 0.02007172748180557,
+        "L2_e23": 0.0010758287579813947,
+        "convergence_order": 4.2216444238562865,
+        "method": "同一 dome 初值线性插值到各网格；非静止 SIA 扩散 t=1000s；剖面插值回细网格比较 L2"
       }
     },
     {
-      "id": "V12",
-      "name": "解析/独立参考对照：静止平坦基准解析对照",
+      "id": "ANALYTIC-STEADY",
+      "name": "静止平坦冰面解析解对照（独立于 V12）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.865Z",
+      "executed_at": "2026-12-18T16:37:54.369Z",
       "checks": [
         {
           "desc": "数值解与解析静止解相对 L2 误差 < 1e-12",
@@ -400,14 +431,24 @@
       "error": null,
       "metrics": {
         "rel_L2_error": 0,
-        "reference": "flat-surface analytic steady state (q=0)"
+        "reference": "flat-surface analytic steady state (q=0) — 非 Bueler 相似解"
       }
+    },
+    {
+      "id": "V12",
+      "name": "文献算例/独立参考模型对照（Bueler 2005 等温 SIA 相似解 / Glimmer-CISM 独立模型）",
+      "status": "NOT_RUN",
+      "executed_at": "2026-12-18T16:37:54.371Z",
+      "checks": [],
+      "error": null,
+      "metrics": {},
+      "skip_reason": "原定义要求 Bueler 2005 相似解或 Glimmer/CISM 独立对照。本轮未实现该解析解、未安装独立求解器，状态 NOT_RUN/PLANNED，不计入 PASS；静止解析解已独立为 ANALYTIC-STEADY。"
     },
     {
       "id": "V5",
       "name": "积累/消融符号检查（ELA 上下）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.868Z",
+      "executed_at": "2026-12-18T16:37:54.371Z",
       "checks": [
         {
           "desc": "高处(z>z_ELA) SMB>0",
@@ -452,7 +493,7 @@
       "id": "M2-LEDGER",
       "name": "SMB 驱动积累/消融并分项记账",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.868Z",
+      "executed_at": "2026-12-18T16:37:54.371Z",
       "checks": [
         {
           "desc": "冰体积账本闭合",
@@ -496,7 +537,7 @@
       "id": "M3-SLIDE",
       "name": "底部滑动：标量/向量分离、方向、退化、负向",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.869Z",
+      "executed_at": "2026-12-18T16:37:54.372Z",
       "checks": [
         {
           "desc": "1D 正坡: ux<0, uy=0",
@@ -604,20 +645,20 @@
           "desc": "开启/关闭滑动回归差异>0",
           "pass": true,
           "detail": {
-            "diff": 4.470337240211897
+            "diff": 4.426759390946948
           }
         }
       ],
       "error": null,
       "metrics": {
-        "slide_on_off_diff_m": 4.470337240211897
+        "slide_on_off_diff_m": 4.426759390946948
       }
     },
     {
       "id": "V9",
       "name": "侵蚀量纲与非负检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.871Z",
+      "executed_at": "2026-12-18T16:37:54.377Z",
       "checks": [
         {
           "desc": "E>=0 且有限",
@@ -656,7 +697,7 @@
       "id": "M4-DISTINCT",
       "name": "表面消融≠基岩侵蚀；侵蚀独立改变基底",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.872Z",
+      "executed_at": "2026-12-18T16:37:54.377Z",
       "checks": [
         {
           "desc": "仅消融：基底不变",
@@ -677,7 +718,7 @@
           "desc": "侵蚀开启：侵蚀体积>0",
           "pass": true,
           "detail": {
-            "vol": 0.0012942583786933882
+            "vol": 0.0012942583786933878
           }
         },
         {
@@ -693,7 +734,7 @@
       ],
       "error": null,
       "metrics": {
-        "erosion_volume_m3": 0.0012942583786933882,
+        "erosion_volume_m3": 0.0012942583786933878,
         "bed_min_m": -2.9617787859442525e-7
       }
     },
@@ -701,7 +742,7 @@
       "id": "V10",
       "name": "冰碛沉积来源与体积账本检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.875Z",
+      "executed_at": "2026-12-18T16:37:54.380Z",
       "checks": [
         {
           "desc": "碎屑账闭合(produced=transit+deposited+export)",
@@ -738,10 +779,25 @@
       "id": "V11",
       "name": "非法参数与非法边界负向测试",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:10:53.879Z",
+      "executed_at": "2026-12-18T16:37:54.384Z",
       "checks": [
         {
-          "desc": "A<=0 拒绝",
+          "desc": "A<0 拒绝（A=0 合法：关闭变形，供稳定性测试）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "A=0 合法（关闭变形通量）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "ero_stride=0 拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "ero_stride=2.5 拒绝（须正整数）",
           "pass": true,
           "detail": null
         },
@@ -793,6 +849,429 @@
       ],
       "error": null,
       "metrics": {}
+    },
+    {
+      "id": "A-TIMESTEP",
+      "name": "非整除终止时间：精确 t_end 与部分步账本",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:37:54.386Z",
+      "checks": [
+        {
+          "desc": "终止时间精确等于 t_end_s（无 Math.round 越界）",
+          "pass": true,
+          "detail": {
+            "t": 500,
+            "tEnd": 500
+          }
+        },
+        {
+          "desc": "步数=2（1 整步 + 1 部分步）",
+          "pass": true,
+          "detail": {
+            "steps": 2
+          }
+        },
+        {
+          "desc": "账本用实际步长：积累量=smb·n·dA·t_end",
+          "pass": true,
+          "detail": {
+            "accum": 550,
+            "expectedAcc": 549.9999999999999
+          }
+        },
+        {
+          "desc": "部分步后冰账本闭合",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        },
+        {
+          "desc": "样例2 t_end=550 精确且步数=6",
+          "pass": true,
+          "detail": {
+            "t": 550,
+            "steps": 6
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "t_final_s": 500,
+        "steps": 2,
+        "expected_accum_m3": 549.9999999999999,
+        "actual_accum_m3": 550
+      }
+    },
+    {
+      "id": "A-STABILITY",
+      "name": "动态稳定性：含滑动上限、子步、不可行组合拒绝",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:37:54.387Z",
+      "checks": [
+        {
+          "desc": "A=0+滑动：稳定性上限有限且小于 dt",
+          "pass": true,
+          "detail": {
+            "limit": 7.70604684837073,
+            "dt": 50
+          }
+        },
+        {
+          "desc": "A=0+滑动：触发自适应子步",
+          "pass": true,
+          "detail": {
+            "substepEvents": 2,
+            "nSubstepsTotal": 13
+          }
+        },
+        {
+          "desc": "A=0+滑动：每子步长不超过当时的稳定性上限",
+          "pass": true,
+          "detail": {
+            "maxDtToLimitRatio": 1,
+            "dtLimitMin_s": 7.70604684837073
+          }
+        },
+        {
+          "desc": "A=0+滑动：无夹零掩盖不稳定",
+          "pass": true,
+          "detail": {
+            "clamp_events": 0
+          }
+        },
+        {
+          "desc": "A=0+滑动：完成且账本闭合",
+          "pass": true,
+          "detail": {
+            "t": 100,
+            "residual": 0
+          }
+        },
+        {
+          "desc": "高滑动系数超出子步上限被明确拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": true,
+            "failed": true,
+            "reason": "稳定性无法满足：需 >10 子步（dt=50s, 当前 limit=0.009187657742868324s, sliding=true）"
+          }
+        },
+        {
+          "desc": "高滑动+足够子步：完成且每子步长受控",
+          "pass": true,
+          "detail": {
+            "t": 100,
+            "maxDtToLimitRatio": 1,
+            "dtLimitMin_s": 0.007706046846961803
+          }
+        },
+        {
+          "desc": "SMB 增厚后稳定性上限变小（动态重算）",
+          "pass": true,
+          "detail": {
+            "lim0": 35155400.11662346,
+            "lim1": 30360432.657556955
+          }
+        },
+        {
+          "desc": "N<=0 + reject 策略明确抛错",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "A0_limit_s": 7.70604684837073,
+        "A0_dtActualMax_s": 9.204219776706191,
+        "A0_dtLimitMin_s": 7.70604684837073,
+        "A0_substeps": 13,
+        "A0_maxSubstepsPerStep": 7,
+        "A0_maxDtToLimitRatio": 1,
+        "hi_slide_ok_maxDtToLimitRatio": 1,
+        "hi_slide_reject_reason": "稳定性无法满足：需 >10 子步（dt=50s, 当前 limit=0.009187657742868324s, sliding=true）",
+        "hi_slide_ok_substeps": 1064,
+        "SMB_growth_limit_before_s": 35155400.11662346,
+        "SMB_growth_limit_after_s": 30360432.657556955
+      }
+    },
+    {
+      "id": "B-STRIDE",
+      "name": "侵蚀 stride=1/2/4：每步入账、基底用累计量、碎屑一致",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:37:54.457Z",
+      "checks": [
+        {
+          "desc": "stride=1 侵蚀体积>0",
+          "pass": true,
+          "detail": {
+            "vol": 12.942594355722198
+          }
+        },
+        {
+          "desc": "stride=1 侵蚀体积=基底平均下切×总面积",
+          "pass": true,
+          "detail": {
+            "bedChange": 0.0031567303306639528,
+            "expectedBedChange": 0.0031567303306639506
+          }
+        },
+        {
+          "desc": "stride=1 碎屑产生=侵蚀体积×debris_fraction",
+          "pass": true,
+          "detail": {
+            "debris": 10.354075484577757,
+            "expected": 10.35407548457776
+          }
+        },
+        {
+          "desc": "stride=1 沉积量不超过产生量",
+          "pass": true,
+          "detail": {
+            "deposited": 6.678078337001775,
+            "produced": 10.354075484577757
+          }
+        },
+        {
+          "desc": "stride=1 沉积账闭合",
+          "pass": true,
+          "detail": {
+            "residual": -1.7763568394002505e-15
+          }
+        },
+        {
+          "desc": "stride=1 磨蚀+拔蚀=侵蚀总量",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "stride=2 侵蚀体积>0",
+          "pass": true,
+          "detail": {
+            "vol": 12.942592667775674
+          }
+        },
+        {
+          "desc": "stride=2 侵蚀体积=基底平均下切×总面积",
+          "pass": true,
+          "detail": {
+            "bedChange": 0.003156729918969677,
+            "expectedBedChange": 0.0031567299189696764
+          }
+        },
+        {
+          "desc": "stride=2 碎屑产生=侵蚀体积×debris_fraction",
+          "pass": true,
+          "detail": {
+            "debris": 10.35407413422054,
+            "expected": 10.35407413422054
+          }
+        },
+        {
+          "desc": "stride=2 沉积量不超过产生量",
+          "pass": true,
+          "detail": {
+            "deposited": 6.67807766345801,
+            "produced": 10.35407413422054
+          }
+        },
+        {
+          "desc": "stride=2 沉积账闭合",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        },
+        {
+          "desc": "stride=2 磨蚀+拔蚀=侵蚀总量",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "stride=4 侵蚀体积>0",
+          "pass": true,
+          "detail": {
+            "vol": 12.942590872253671
+          }
+        },
+        {
+          "desc": "stride=4 侵蚀体积=基底平均下切×总面积",
+          "pass": true,
+          "detail": {
+            "bedChange": 0.0031567294810374816,
+            "expectedBedChange": 0.0031567294810374807
+          }
+        },
+        {
+          "desc": "stride=4 碎屑产生=侵蚀体积×debris_fraction",
+          "pass": true,
+          "detail": {
+            "debris": 10.354072697802938,
+            "expected": 10.354072697802938
+          }
+        },
+        {
+          "desc": "stride=4 沉积量不超过产生量",
+          "pass": true,
+          "detail": {
+            "deposited": 6.678076777716762,
+            "produced": 10.354072697802938
+          }
+        },
+        {
+          "desc": "stride=4 沉积账闭合",
+          "pass": true,
+          "detail": {
+            "residual": -1.7763568394002505e-15
+          }
+        },
+        {
+          "desc": "stride=4 磨蚀+拔蚀=侵蚀总量",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "stride 间累计侵蚀体积相对差 < 1e-3",
+          "pass": true,
+          "detail": {
+            "maxErosionDiff": 1.3872970039063367e-7
+          }
+        },
+        {
+          "desc": "stride 间基底平均下切相对差 < 1e-3",
+          "pass": true,
+          "detail": {
+            "maxBedDiff": 1.3872970020339074e-7
+          }
+        },
+        {
+          "desc": "stride 间碎屑产生量相对差 < 1e-3",
+          "pass": true,
+          "detail": {
+            "maxDebrisDiff": 1.387297003220092e-7
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "strides": [
+          {
+            "stride": 1,
+            "erosion_m3": 12.942594355722198,
+            "bed_change_m": 0.0031567303306639528,
+            "debris_m3": 10.354075484577757
+          },
+          {
+            "stride": 2,
+            "erosion_m3": 12.942592667775674,
+            "bed_change_m": 0.003156729918969677,
+            "debris_m3": 10.35407413422054
+          },
+          {
+            "stride": 4,
+            "erosion_m3": 12.942590872253671,
+            "bed_change_m": 0.0031567294810374816,
+            "debris_m3": 10.354072697802938
+          }
+        ],
+        "max_erosion_rel_diff": 1.3872970039063367e-7,
+        "max_bed_rel_diff": 1.3872970020339074e-7,
+        "max_debris_rel_diff": 1.387297003220092e-7
+      }
+    },
+    {
+      "id": "E-SNAPSHOT",
+      "name": "时间序列账本：快照一致、最终帧=总账、禁止复制",
+      "status": "PASS",
+      "executed_at": "2026-12-18T16:37:54.461Z",
+      "checks": [
+        {
+          "desc": "快照数 >= 3",
+          "pass": true,
+          "detail": {
+            "count": 5
+          }
+        },
+        {
+          "desc": "时间严格单调递增",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "每帧体积=该帧冰账本 final_volume",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "积累量逐帧非减",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "侵蚀量逐帧非减",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "碎屑产生量逐帧非减",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "每帧含过程诊断字段",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "末帧标记 final=true",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "末帧时间=总模拟时间",
+          "pass": true,
+          "detail": {
+            "frame": 200,
+            "total": 200
+          }
+        },
+        {
+          "desc": "末帧冰账本=最终总账",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "末帧侵蚀账本=最终总账",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "末帧沉积账本=最终总账",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "禁止把最终账本复制到所有历史帧",
+          "pass": true,
+          "detail": {
+            "first": 2.602117941353238,
+            "final": 12.943519961849935
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "frame_count": 5,
+        "frame_times_s": [
+          40,
+          80,
+          120,
+          160,
+          200
+        ],
+        "erosion_first_m3": 2.602117941353238,
+        "erosion_final_m3": 12.943519961849935
+      }
     }
   ]
 }

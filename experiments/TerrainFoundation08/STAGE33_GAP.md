@@ -1,7 +1,7 @@
 # STAGE33 缺口登记与进展（冰川运动与冰川侵蚀）
 
 > 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**（§1–§3 为研究/设计阶段 R0_RESEARCH 记录；§4 为实现阶段进展）
-> 分支：`learning/terrain-foundation-08`｜日期：2026-12-18（§4 追加：2026-12-19）
+> 分支：`learning/terrain-foundation-08`｜日期：2026-12-18（§4 追加：2026-12-19；§6 FIX-02 追加：2026-12-19）
 > 状态规则：**不关闭、不合并、不重编号任何历史 GAP**；本阶段只记录进展与关联。
 > 红线：GAP-196/197/198/199 等相关缺口继续保持 OPEN；本轮不新增已编号的 GAP（如需新增，须独立审核后由统一编号流程处理，本文件仅列出"待登记候选"）。
 
@@ -40,7 +40,7 @@
 
 ## 4. 实现阶段进展追加（TASK-STAGE33-02）
 
-本轮完成核心求解器与 M1–M5 教学模块（`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`），16/16 验证 PASS，但仍为 **P2 教学近似、未标定、未做物理验证**。以下为相关 GAP 的实现阶段进展（均保持 OPEN，不关闭/合并/重编号）：
+本轮完成核心求解器与 M1–M5 教学模块（`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`），当时的 16/16 验证 PASS（**FIX-02 前状态**；FIX-02 后为 20 PASS / 1 NOT_RUN，见 §5），但仍为 **P2 教学近似、未标定、未做物理验证**。以下为相关 GAP 的实现阶段进展（均保持 OPEN，不关闭/合并/重编号）：
 
 | GAP | 实现阶段进展 | 仍未满足（保持 OPEN） |
 |---|---|---|
@@ -54,10 +54,29 @@
 
 实现阶段新观察（候选，不分配编号）：
 - 完整 2D SIA 求解器未实现（本轮仅 1D + 独立 2D 方向函数）——属任务范围界定，非缺陷。
-- `V12` 仅用平坦冰面静止解析解；Bueler 相似解对照仍为设计协议（无独立求解器运行）。
+- `V12` 在 FIX-01 阶段曾用平坦冰面静止解析解；FIX-02 已恢复原始定义并标记 NOT_RUN，静止解独立为 ANALYTIC-STEADY（见 §5）。
 - 概念沉积账无定量搬运/粒径规则（沿用 §2 候选）。
 
-## 5. 关联
+## 5. FIX-02 修正进展追加（TASK-STAGE33-02-FIX-02）
+
+完成修正 A–E：A1 非整除终止时间精确；A2 动态稳定性（Glen+滑动有效扩散上限、逐子步重算、自适应子步、不可行组合明确拒绝）；B 侵蚀 stride 四账本互核（stride=1/2/4 相对差 1.39e-7）；C V8 动态收敛（统一初值三组细化，L2 误差单调下降、收敛阶 4.22）；D V12 恢复原始定义（Bueler 2005/Glimmer-CISM）并标 **NOT_RUN**，静止解析解独立为 ANALYTIC-STEADY；E 时间序列逐帧账本一致、末帧=总账、禁止复制最终账本。全量 21 项：**20 PASS / 0 FAIL / 1 NOT_RUN**。仍为 **P2 教学近似、未标定、未做物理验证**。
+
+| GAP | FIX-02 进展 | 仍未满足（保持 OPEN） |
+|---|---|---|
+| GAP-196 | 动态收敛实测（V8 阶 4.22）、Bueler/Glimmer 对照协议已写入测试报告 §6；V12 明确 NOT_RUN，不再以静止解冒充 | Bueler 相似解/独立模型未运行；真实冰川数据对照与独立科学审核未完成 |
+| GAP-197 | 时间序列快照新增逐帧账本/诊断字段（`ledgers.*`/`diagnostics.*`），便于 Blender/Three.js 按时间读取；显示缩放仍与真实米制分离 | Blender/Three.js 同源对照、剖面/账本/截图、Remotion 时间轴未做 |
+| GAP-198 | 全部教学参数仍标 `calibrated=false`；新增 `max_substeps_per_step`/`ero_stride` 数值策略字段（非物理标定） | 无标定区间、无敏感性数据库；物理参数全部未标定 |
+| GAP-199/211 | 仍零外部依赖，未安装 iSOSIA/GOSPL/Glimmer；V12 独立模型路线明确 NOT_RUN | 工具未安装/运行/版本锁定；许可合规审查未做 |
+| GAP-200 | 测试状态引入 `NOT_RUN` 且不计入 PASS，真实性声明贯穿代码/导出/报告 | 无自动 schema 验收、无外部专家审阅 |
+| GAP-214 | 稳定性上限纳入滑动通量并逐子步重算；B-STRIDE/E-SNAPSHOT 验证耦合账本一致 | 非等距 dx≠dy、多过程逐单元局部稳定性实测未做 |
+| GAP-192 | 1D 显式 dx 口径保持 | 非等距 dx≠dy 通量/账本实测对照未做 |
+
+FIX-02 新观察（候选，不分配编号）：
+- 逐子步稳定性上限对滑动系数敏感：高 `sliding_C` 可致子步数上千，已设 `max_substeps_per_step` 上限并明确拒绝；教学使用时需记录该策略。
+- `A=0`（关闭变形）+ 滑动开启时稳定性上限由滑动贡献；此前仅算 Glen 会误判为无限稳定。
+- 静止解析解（ANALYTIC-STEADY）与 V12 原始定义已分离，避免"以简单基准冒充文献对照"。
+
+## 6. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`
 - 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`

@@ -28,9 +28,32 @@
     "erosion",
     "sediment"
   ],
+  "history_snapshot": [
+    "time_s",
+    "bed_elevation_m",
+    "ice_thickness_m",
+    "surface_elevation_m",
+    "volume_m3",
+    "ice_residual_now_m3",
+    "ledgers",
+    "diagnostics",
+    "final"
+  ],
+  "stability": [
+    "dtLimitInitial",
+    "dtLimitMin_s",
+    "dtActualMax_s",
+    "nSubstepsTotal",
+    "maxSubstepsPerStep",
+    "substepEvents",
+    "maxDtToLimitRatio",
+    "failed",
+    "failureReason"
+  ],
   "time": [
     "t_s",
     "dt_s",
+    "t_end_s",
     "time_acceleration_ratio"
   ],
   "truth": [
@@ -39,5 +62,5 @@
     "param_metadata",
     "source_refs"
   ],
-  "note": "显示缩放字段(display_vertical_exaggeration/real_scale_m)由可视化层管理，不参与物理解算，见数据契约 §6。"
+  "note": "显示缩放字段(display_vertical_exaggeration/real_scale_m)由可视化层管理，不参与物理解算，见数据契约 §6。快照账本为当前时刻累计值，末帧账本=总账。"
 }

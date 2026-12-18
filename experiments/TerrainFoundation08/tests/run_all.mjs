@@ -6,6 +6,8 @@ import { fileURLToPath } from 'node:url';
 import { TestSuite } from './helpers.mjs';
 import { registerV1toV8 } from './v1_v8_core.mjs';
 import { registerM2toM5 } from './m2_m5_processes.mjs';
+import { registerFix02A } from './fix02_stability_timestep.mjs';
+import { registerFix02BE } from './fix02_ledger_series.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -25,6 +27,8 @@ const env = {
 const suite = new TestSuite({ stage: 'Stage33 ERO-05', truth_label: 'P2_TEACHING_APPROXIMATION', status: 'IMPLEMENTED_NOT_PHYSICS_VALIDATED', env });
 registerV1toV8(suite);
 registerM2toM5(suite);
+registerFix02A(suite);
+registerFix02BE(suite);
 
 const result = suite.summary();
 const logPath = path.join(outDir, 'test_log.json');

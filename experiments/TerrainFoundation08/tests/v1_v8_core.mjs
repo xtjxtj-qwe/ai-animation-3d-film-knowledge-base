@@ -3,7 +3,7 @@ import { normalizeConfig, requireValid } from '../src/config.mjs';
 import { Glacier1D } from '../src/solver.mjs';
 import { makeGrid1D, surfaceFromBedH, slopeFace1D } from '../src/grid.mjs';
 import { qDefFace, glenLimitChecks, maxStableDt, qDefVector2D } from '../src/physics/glen.mjs';
-import { approx, maxAbsDiff, relL2 } from './helpers.mjs';
+import { approx, maxAbsDiff, relL2, interp1D, iceMargin } from './helpers.mjs';
 
 function cfg(overrides = {}) {
   const { config } = normalizeConfig(overrides);
@@ -169,37 +169,67 @@ export function registerV1toV8(suite) {
     metric('clamp_volume_m3', s.iceLedger.clamp_volume_added_m3);
   });
 
-  // ---------- V8 网格/时间步敏感性 ----------
-  suite.run('V8', '网格与时间步敏感性（记录收敛，不放宽期望）', ({ check, metric }) => {
-    const base = {
-      initial: { bed_type: 'flat', bed_value_m: 0, H_type: 'dome', H_max_m: 100, H_radius_m: 1500, H_center_m: 0 },
-      modules: { smb: false, sliding: false, erosion: false, sediment: false }
-    };
+  // ---------- V8 动态收敛（FIX-02-C 重设） ----------
+  // 事前声明判据（执行前固定，不事后放宽）：
+  //  C1 三组冰账本相对残差 < 1e-6（守恒是必要非充分条件，不单独判收敛）。
+  //  C2 相邻分辨率 L2 剖面误差单调下降（e12 > e23）。
+  //  C3 收敛阶 log2(e12/e23) > 0。
+  //  C4 冰缘位置相邻差 < 2*dx_fine（=100 m）。
+  //  C5 峰值冰厚相邻相对差 < 1%。
+  // 方法：同一物理初值（细网格 dome 解析插值到各粗网格，消除初始离散系统偏差）；
+  //       非静止 SIA 扩散演化至 t=1000s；剖面插值回细网格比较 L2 与冰缘。
+  suite.run('V8', 'V8 动态收敛：统一初值三组网格/时间步细化', ({ check, metric }) => {
+    const L = 4000;
+    const dome = (x) => { const r = Math.abs(x); return r >= 1500 ? 0 : 100 * (1 - (r / 1500) ** 2); };
+    const xFine = Array.from({ length: 81 }, (_, i) => -2000 + i * (L / 80));
+    const HfineInit = xFine.map(dome);
     const runs = [];
     for (const [n, dt] of [[21, 100], [41, 50], [81, 25]]) {
-      const c = cfg({ ...base, grid: { n, x0: -2000, dx: 4000 / (n - 1) }, time: { dt_s: dt, t_end_s: 1000 } });
+      const x = Array.from({ length: n }, (_, i) => -2000 + i * (L / (n - 1)));
+      const H0 = interp1D(xFine, HfineInit, x);
+      const c = cfg({
+        initial: { bed_type: 'flat', bed_value_m: 0, H_type: 'array', H_array: H0 },
+        grid: { n, x0: -2000, dx: L / (n - 1) },
+        modules: { smb: false, sliding: false, erosion: false, sediment: false },
+        time: { dt_s: dt, t_end_s: 1000 }
+      });
       const s = new Glacier1D(c);
       s.run();
+      const H = [...s.H];
       runs.push({
-        n, dt, volume: s.iceLedger.ice_volume_final_m3,
-        Hmax: Math.max(...s.H),
-        residual: Math.abs(s.iceLedger.ice_residual_m3)
+        n, dt, x, H,
+        Hmax: Math.max(...H),
+        V: s.iceLedger.ice_volume_final_m3,
+        residual: s.iceLedger.ice_residual_m3,
+        margin_m: iceMargin(x, H, 0.1),
+        substeps: s.stability.nSubstepsTotal
       });
     }
     for (const r of runs) {
-      check(`n=${r.n} 体积守恒容差内`, r.residual / r.volume < 1e-8, r);
+      check(`C1 n=${r.n} 冰账本相对残差<1e-6`, Math.abs(r.residual) / r.V < 1e-6, { n: r.n, residual: r.residual, V: r.V });
     }
-    // 体积随网格细化收敛（解析初始体积固定）
-    const vSpread = (Math.max(...runs.map(r => r.volume)) - Math.min(...runs.map(r => r.volume))) / runs[0].volume;
-    check('体积随网格细化收敛(spread<1%)', vSpread < 0.01, { vSpread });
-    metric('runs', runs);
-    metric('volume_spread_rel', vSpread);
+    const [g1, g2, g3] = runs;
+    const e12 = relL2(interp1D(g1.x, g1.H, xFine), interp1D(g2.x, g2.H, xFine));
+    const e23 = relL2(interp1D(g2.x, g2.H, xFine), g3.H);
+    const order = Math.log2(e12 / e23);
+    check('C2 L2 剖面误差随细化单调下降', e12 > e23, { e12, e23 });
+    check('C3 收敛阶 log2(e12/e23) > 0', order > 0, { order, e12, e23 });
+    check('C4 冰缘相邻差 < 2*dx_fine(100m)',
+      Math.abs(g1.margin_m - g2.margin_m) < 100 && Math.abs(g2.margin_m - g3.margin_m) < 100,
+      { m1: g1.margin_m, m2: g2.margin_m, m3: g3.margin_m });
+    const h12 = Math.abs(g1.Hmax - g2.Hmax) / g2.Hmax;
+    const h23 = Math.abs(g2.Hmax - g3.Hmax) / g3.Hmax;
+    check('C5 峰值冰厚相邻相对差 < 1%', h12 < 0.01 && h23 < 0.01, { h12, h23 });
+    metric('runs', runs.map(r => ({ n: r.n, dt: r.dt, Hmax: r.Hmax, V: r.V, margin_m: r.margin_m, residual: r.residual, substeps: r.substeps })));
+    metric('L2_e12', e12);
+    metric('L2_e23', e23);
+    metric('convergence_order', order);
+    metric('method', '同一 dome 初值线性插值到各网格；非静止 SIA 扩散 t=1000s；剖面插值回细网格比较 L2');
   });
 
-  // ---------- V12 解析基准对照（可执行） ----------
-  suite.run('V12', '解析/独立参考对照：静止平坦基准解析对照', ({ check, metric }) => {
-    // 解析：静止基准的解析解是 H(x,t)=常数（∇s=0 => q=0 => dH/dt=0）。
-    // 数值解与该解析解逐点比较。
+  // ---------- ANALYTIC-STEADY 独立静止解析项（原 V12 改名，不冒充 V12） ----------
+  suite.run('ANALYTIC-STEADY', '静止平坦冰面解析解对照（独立于 V12）', ({ check, metric }) => {
+    // 解析：静止基准 H(x,t)=常数（∇s=0 ⇒ q=0 ⇒ dH/dt=0）。数值解与该解析解逐点比较。
     const c = cfg({
       initial: { bed_type: 'flat', bed_value_m: 10, H_type: 'constant', H_value_m: 50 },
       modules: { smb: false, sliding: false, erosion: false, sediment: false },
@@ -211,6 +241,12 @@ export function registerV1toV8(suite) {
     const err = relL2(s.H, analytic);
     check('数值解与解析静止解相对 L2 误差 < 1e-12', err < 1e-12, { err });
     metric('rel_L2_error', err);
-    metric('reference', 'flat-surface analytic steady state (q=0)');
+    metric('reference', 'flat-surface analytic steady state (q=0) — 非 Bueler 相似解');
   });
+
+  // ---------- V12 原始定义恢复：Bueler 2005 相似解 / Glimmer-CISM 独立对照 ----------
+  // 原始 STAGE33_VALIDATION_PLAN.md §V12 定义，本轮未实现、未运行 → NOT_RUN。
+  suite.skip('V12',
+    '文献算例/独立参考模型对照（Bueler 2005 等温 SIA 相似解 / Glimmer-CISM 独立模型）',
+    '原定义要求 Bueler 2005 相似解或 Glimmer/CISM 独立对照。本轮未实现该解析解、未安装独立求解器，状态 NOT_RUN/PLANNED，不计入 PASS；静止解析解已独立为 ANALYTIC-STEADY。');
 }

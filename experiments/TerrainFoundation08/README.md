@@ -1,7 +1,7 @@
 # Stage 33 · ERO-05 冰川运动与冰川侵蚀
 
 > 分支：`learning/terrain-foundation-08`（基线：Stage32 归档分支 `learning/terrain-foundation-07` HEAD `b4a9de7d637454105a6c7318a226e4d0f45a3625`）
-> 阶段状态：**核心求解器 + M1–M5 教学模块已实现并通过自动化验证（第二阶段）；等待独立审核；不归档、不启动 Stage34**
+> 阶段状态：**核心求解器 + M1–M5 教学模块已实现并通过自动化验证；FIX-02 数值/账本/验证真实性修正已完成；等待独立审核；不归档、不启动 Stage34**
 > 真实性等级：**P2_TEACHING_APPROXIMATION**（教学近似，未标定，未做物理验证，不宣称 `PHYSICS_VALIDATED`）。研究/设计文档保留 R0_RESEARCH 归属说明。
 > 本阶段性质：可运行教学数据模型（1D SIA/Glen + SMB + 滑动 + 侵蚀 + 概念沉积账）；**不是**冰川外观 Demo、**不是**高阶冰流模型、**不是**工程/海平面预测。
 
@@ -13,7 +13,8 @@
 | 模型路线 A/B/C 对比与推荐 | 完成，见 `STAGE33_ALGORITHMS.md`、`STAGE33_MODEL_DESIGN.md` |
 | 工具与许可证核查（iSOSIA/GOSPL/Glimmer/Blender/Three.js 等） | 文档级核查完成；未安装、未运行、未集成，见 `STAGE33_TOOLS.md` |
 | 数据契约（字段/单位/来源/边界/质量账本） | 设计完成，见 `STAGE33_DATA_CONTRACT.md` |
-| 验证方案（13 项：V1、V2a、V2b、V3–V12） | 设计见 `STAGE33_VALIDATION_PLAN.md`；实现阶段 16 项测试**全部 PASS**（含 13 项验证 + M2/M3/M4 专项），真实记录见 `STAGE33_TEST_REPORT.md`、`outputs/test_log.json` |
+| 验证方案（13 项：V1、V2a、V2b、V3–V12） | 设计见 `STAGE33_VALIDATION_PLAN.md`；实现阶段共 21 项：**20 PASS / 0 FAIL / 1 NOT_RUN**（V12 恢复原始定义=Bueler 相似解/Glimmer 对照，本轮未运行、不计入 PASS）；静止解析解独立为 ANALYTIC-STEADY。真实记录见 `STAGE33_TEST_REPORT.md`、`outputs/test_log.json` |
+| FIX-02 修正（A 时间步/动态稳定性、B 侵蚀 stride 账本、C V8 动态收敛、D V12 真实性、E 快照账本） | 已完成：非整除终止精确、逐子步稳定性重算/自适应、stride=1/2/4 四账本互核、V8 收敛阶 4.22、V12 NOT_RUN、逐帧账本一致 |
 | 视觉方案（含"真实输出 vs 纯视觉表达"分离） | 设计完成，见 `STAGE33_MODEL_DESIGN.md` §7；本轮不制作正式动画 |
 | 核心求解器（M1–M5） | **已实现**：`src/`（零依赖 Node ESM）；1D 求解器 + 独立 2D 方向函数；见 `STAGE33_IMPLEMENTATION.md` |
 | 自动化测试 / 参数配置 / 示例输出 | **已实现**：`tests/`、`configs/`、`outputs/`；确定性双跑哈希一致 |
@@ -59,7 +60,8 @@ experiments/TerrainFoundation08/
 ├─ STAGE33_IMPLEMENTATION.md / STAGE33_TEST_REPORT.md   ← 本阶段新增
 ├─ package.json                                        ← 零依赖 ESM
 ├─ src/           (config.mjs, grid.mjs, solver.mjs, physics/, ledger/)
-├─ tests/         (helpers.mjs, v1_v8_core.mjs, m2_m5_processes.mjs, run_all.mjs)
+├─ tests/         (helpers.mjs, v1_v8_core.mjs, m2_m5_processes.mjs,
+│                 fix02_stability_timestep.mjs, fix02_ledger_series.mjs, run_all.mjs)
 ├─ configs/       (example_m1_core.json, example_full.json)
 ├─ scripts/       (run_example.mjs)
 └─ outputs/       (test_log.json, test_summary.md, example_m1_core/, example_full/)
@@ -67,6 +69,6 @@ experiments/TerrainFoundation08/
 
 ## 6. 完成与停止条件
 
-- 1D SIA/Glen 核心、SMB、滑动、侵蚀、概念沉积账本全部实现；冰体积/侵蚀/碎屑/沉积四账本闭合可查；1D/2D 通量方向正确；V1–V12 及专项共 16 项真实测试 PASS；示例确定性可复现。
-- 未实现：完整二维 SIA 求解器（仅方向函数）、真实沉积动力学、参数标定、高阶冰流、真实数据对照。
+- 1D SIA/Glen 核心、SMB、滑动、侵蚀、概念沉积账本全部实现；冰体积/侵蚀/碎屑/沉积四账本闭合可查；1D/2D 通量方向正确；非整除终止时间精确、动态稳定性逐子步重算、stride 四账本互核、V8 动态收敛（阶 4.22）、时间序列账本逐帧一致；共 21 项中 20 PASS / 0 FAIL / 1 NOT_RUN（V12 按原始定义未运行）；示例确定性可复现。
+- 未实现/未运行：V12 原始定义（Bueler 相似解/Glimmer 独立对照，NOT_RUN）、完整二维 SIA 求解器（仅方向函数）、真实沉积动力学、参数标定、高阶冰流、真实数据对照。
 - 提交并推送后**立即停止，等待独立审核**。本轮完成 ≠ Stage33 技术验收通过、≠冰川物理被验证、≠获得启动 Stage34 或归档 Stage33 的授权。所有历史 GAP 保持 OPEN。

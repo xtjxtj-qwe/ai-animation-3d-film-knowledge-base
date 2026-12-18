@@ -155,7 +155,10 @@ export function registerM2toM5(suite) {
   // ---------- V11 非法参数与边界负向 ----------
   suite.run('V11', '非法参数与非法边界负向测试', ({ check }) => {
     const mk = (ov) => cfg(ov);
-    check('A<=0 拒绝', expectThrow(() => requireValid(mk({ params: { glen_A: -1 } }))));
+    check('A<0 拒绝（A=0 合法：关闭变形，供稳定性测试）', expectThrow(() => requireValid(mk({ params: { glen_A: -1 } }))));
+    check('A=0 合法（关闭变形通量）', !expectThrow(() => requireValid(mk({ params: { glen_A: 0 } }))));
+    check('ero_stride=0 拒绝', expectThrow(() => requireValid(mk({ time: { ero_stride: 0 } }))));
+    check('ero_stride=2.5 拒绝（须正整数）', expectThrow(() => requireValid(mk({ time: { ero_stride: 2.5 } }))));
     check('n<1 拒绝', expectThrow(() => requireValid(mk({ params: { glen_n: 0.5 } }))));
     check('rho<=0 拒绝', expectThrow(() => requireValid(mk({ params: { rho_ice_kg_m3: -1 } }))));
     check('g<=0 拒绝', expectThrow(() => requireValid(mk({ params: { gravity_m_s2: 0 } }))));

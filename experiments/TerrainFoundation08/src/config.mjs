@@ -86,7 +86,10 @@ export function defaultConfig() {
     schema_version: SCHEMA_VERSION,
     dimension: 1,
     grid: { n: 41, x0: -2000, dx: 100, unit_width_m: 1 },
+    // ero_stride: 仅控制基底更新频率（侵蚀/碎屑账每个子步都累计），必须为正整数。
     time: { dt_s: 200, t_end_s: 2000, dt_ero_s: null, ero_stride: 1 },
+    // A2: 单主步允许的最大自适应子步数；超过则明确报错，不静默继续。
+    max_substeps_per_step: 100000,
     boundary: { left: { type: 'closed' }, right: { type: 'closed' } },
     params: {
       rho_ice_kg_m3: 910,
@@ -150,12 +153,17 @@ export function normalizeConfig(input = {}) {
 export function validateConfig(c) {
   const errs = [];
   const p = c.params;
-  const needPositive = ['rho_ice_kg_m3', 'gravity_m_s2', 'glen_A', 'glen_n', 'dt_s'];
+  // glen_A 允许为 0（关闭变形通量，用于 A2 "A=0 + 滑动开启" 稳定性检查）；负值拒绝。
+  const needPositive = ['rho_ice_kg_m3', 'gravity_m_s2', 'glen_n', 'dt_s'];
   for (const k of needPositive) {
     const v = k === 'dt_s' ? c.time.dt_s : p[k];
     if (!(typeof v === 'number' && Number.isFinite(v) && v > 0)) errs.push(`${k} 必须为有限正数，实际=${v}`);
   }
+  if (!(typeof p.glen_A === 'number' && Number.isFinite(p.glen_A) && p.glen_A >= 0)) errs.push(`glen_A 必须为有限非负数（0=关闭变形），实际=${p.glen_A}`);
   if (!(p.glen_n >= 1)) errs.push(`glen_n 必须 >= 1，实际=${p.glen_n}`);
+  // B: stride 仅延迟基底更新，必须为正整数；非正数或小数拒绝（避免行为不明的选项）。
+  if (!(Number.isInteger(c.time.ero_stride) && c.time.ero_stride >= 1)) errs.push(`ero_stride 必须为正整数，实际=${c.time.ero_stride}`);
+  if (!(Number.isInteger(c.max_substeps_per_step) && c.max_substeps_per_step >= 1)) errs.push(`max_substeps_per_step 必须为正整数，实际=${c.max_substeps_per_step}`);
   if (!(c.grid.n >= 3 && Number.isInteger(c.grid.n))) errs.push('grid.n 必须为 >=3 的整数');
   if (!(c.grid.dx > 0)) errs.push('grid.dx 必须 > 0');
   if (!(c.time.t_end_s >= c.time.dt_s)) errs.push('t_end_s 必须 >= dt_s');

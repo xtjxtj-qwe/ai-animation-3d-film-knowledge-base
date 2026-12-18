@@ -52,8 +52,11 @@
 | 字段 | 含义 | 单位 | 约束 |
 |---|---|---|---|
 | `t_start_s`, `t_end_s` | 起止物理时间 | s | 总模拟时长；动画加速比另记 |
-| `dt_ice_s` | 冰流/冰厚时间步 | s | 受非线性扩散稳定性限制（启发式） |
-| `dt_ero_s` | 侵蚀步 | s | 可 `=k·dt_ice`，`k` 记录 |
+| `dt_ice_s` | 冰流/冰厚名义时间步 | s | 受动态稳定性上限约束；不足时自动切子步 |
+| `dt_ero_s` | 侵蚀步（实现保留字段） | s | 当前实现每个实际子步均计算侵蚀，本字段不作为跳过依据 |
+| `ero_stride` | 基底刷新 stride | 整数 | 必须为正整数；`>1` 时**侵蚀/碎屑仍每子步累计**，仅把基底更新延迟到 stride 边界（用累计区间侵蚀深度）；末步强制 flush |
+| `max_substeps_per_step` | 单主步最大子步数 | 整数 | 必须为正整数；超过则明确报错（`stability.failed=true`），不静默继续 |
+| 实际子步长 | 每子步 `dt_sub = min(remaining, dt_limit_current)` | s | 每子步按当前状态重算上限；`dt_sub ≤ 当时上限`；终止时间精确等于 `t_end_s`（末段部分步，禁止 `Math.round` 越界） |
 | `time_acceleration_ratio` | 动画加速比 | — | 每帧物理年数；必须标注 |
 | `initial_condition` | 初始场集合 | 对象 | `{H0, zb0, s0, T0(若用), seed}` |
 | `accumulation_zone` | 积累区定义 | 表达式/掩膜 | `ḃ>0`（通常 `z>z_ELA`） |
@@ -82,9 +85,10 @@
 
 | 字段 | 含义 |
 |---|---|
-| `erosion_volume_m3` | `∫Ė_g dA dt`，`Ė_g ≥ 0` |
-| `erosion_by_abrasion_m3`, `erosion_by_plucking_m3` | 若分机制记账（概念分离） |
-| `bed_elevation_change_m` | `Δz_b = -Ė_g·dt + Ḋ_b·dt` |
+| `erosion_volume_m3` | `∫Ė_g dA dt`，`Ė_g ≥ 0`；**每个实际子步**累计，`ero_stride>1` 不丢弃中间步 |
+| `erosion_by_abrasion_m3`, `erosion_by_plucking_m3` | 若分机制记账（概念分离）；和 = `erosion_volume_m3` |
+| `bed_elevation_change_m` | `Δz_b = -∫Ė_g dt + Ḋ_b·dt`；`ero_stride>1` 时用累计区间侵蚀深度在 stride 边界一次性刷新 |
+| 互核约束 | `erosion_volume_m3 = bed_elevation_change_m × (n·dA)`；`debris_produced_m3 = erosion_volume_m3 × debris_fraction`（stride=1/2/4 均须成立） |
 
 ### 4.3 碎屑/沉积账本 `[m³]`
 
@@ -112,9 +116,14 @@
 | 派生场（其他） | `effective_pressure_Pa`、`slope_x`、`slope_y`（`∇s` 分量，供 V3 方向校验） |
 | 过程场 | `smb_m_s`、`erosion_rate_m_s`、`deposition_thickness_m` |
 
-> 速度/通量口径（强制）：`ub_magnitude_m_s` 是标量大小；`ux/uy_velocity_m_s` 是向量分量，方向由底部驱动剪应力向量 `τ_b_vector`（沿冰面下坡 `ê_↓ = -∇s/|∇s|`）确定。约束 `q_slide = H·u_b_vector`、`q_i = q_def + q_slide` 为**向量关系**；禁止把二维标量速度直接当作向量参与通量计算。1D 必须保留有符号 `q_x`（与 `-∂s/∂x` 同号），不得用 `|q_x|` 覆盖方向。
 | 账本 | §4 全部字段（逐步/总账） |
+| 时间序列快照 | 每帧含 `time_s`、状态场、`volume_m3`、`ice_residual_now_m3`、`ledgers.{ice,erosion,sediment}`（**当前时刻**累计快照，非最终账本复制）、`diagnostics.*`（过程场）、末帧 `final=true` 且账本=总账 |
+| 稳定性诊断 | `stability.{dtLimitInitial,dtLimitMin_s,dtActualMax_s,nSubstepsTotal,maxSubstepsPerStep,substepEvents,maxDtToLimitRatio,failed,failureReason}`；`maxDtToLimitRatio ≤ 1` |
 | 元数据 | `version`、`schema_version`、`params`、`source_refs`、`truth_label`（P0/P1/P2）、`status`（PLANNED/…）、`time_acceleration_ratio`、`seed`、`hash` |
+
+> 速度/通量口径（强制）：`ub_magnitude_m_s` 是标量大小；`ux/uy_velocity_m_s` 是向量分量，方向由底部驱动剪应力向量 `τ_b_vector`（沿冰面下坡 `ê_↓ = -∇s/|∇s|`）确定。约束 `q_slide = H·u_b_vector`、`q_i = q_def + q_slide` 为**向量关系**；禁止把二维标量速度直接当作向量参与通量计算。1D 必须保留有符号 `q_x`（与 `-∂s/∂x` 同号），不得用 `|q_x|` 覆盖方向。
+
+> 时间序列口径（FIX-02-E）：快照账本为该时刻累计值，逐帧可核对；末帧账本与最终总账一致；真实物理单位与显示缩放分离。
 
 ## 6. 显示缩放分离
 
