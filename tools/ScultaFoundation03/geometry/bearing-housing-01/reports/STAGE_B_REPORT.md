@@ -1,0 +1,178 @@
+# STAGE_B_REPORT — TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01
+
+轴承座（Bearing Housing）Stage B：Sculta 0.4.7 真实建模 + 独立几何验证 + 下游兼容性验证。
+
+## 最终结论
+
+**`PARTIAL`**
+
+- 模型由 Sculta 0.4.7 真实生成，单一连续实体 `housing` GLB 已导出，所有冻结规格的实测值均在容差内。
+- Blender 4.5.10 LTS 实际导入 PASS；Three.js 0.160.0 GLTFLoader 实际解析 PASS；WebGL 渲染 `NOT_TESTED`。
+- 冻结证据校验器 `validate_evidence.mjs` 返回 **FAIL**，唯一原因：`geometry_check.overall = NOT_TESTED`（G5/G6/G8 三项被冻结检查器标 NOT_TESTED），未达其 `geometry=PASS` 门槛。
+- 本任务**未修改任何冻结脚本、阈值或模型规格**，未把 NOT_TESTED 改写为 PASS，未用辅助测量覆盖冻结结果。三项缺口由独立辅助工具另行实测并全部通过（见 §5）；是否接受辅助证据由独立审核决定。
+- 不把 PARTIAL 改成 PASS；不进入 Stage C；不归档。
+
+## 1. 任务基本信息
+
+| 项 | 值 |
+|---|---|
+| 任务编号 | TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01 |
+| 项目 / 模型 | Sculta Foundation03 / GEOMETRY-02 Bearing Housing |
+| 阶段 | Stage B（Stage A 归档后首次实际建模验证）|
+| 执行者 | WorkBuddy agent（本机 shell，真实命令、真实产物）|
+| 工作目录 | `tools/ScultaFoundation03/geometry/bearing-housing-01/` |
+| 任务分支 | `tools/sculta-foundation-03-bearing-housing-01-stage-b-01` |
+| Stage A 归档分支 / 提交 | `tools/sculta-foundation-03-bearing-housing-01-archive-01` / `cc24cde91af66bec45ea1731482c5f3f2bcaa670` |
+| 直接基线 | `cc24cde91af66bec45ea1731482c5f3f2bcaa670`（分支创建点，merge-base 一致）|
+| 最终提交 SHA | 见交付报告 / Git HEAD（本文件不写自指哈希）|
+
+## 2. 环境与建模命令
+
+| 项 | 值 |
+|---|---|
+| Sculta | 0.4.7（`tools/ScultaFoundation01/.sculta-env/node_modules/sculta-3d/bin/sculta.mjs`）|
+| Node | v22.23.4 |
+| Blender | 4.5.10 LTS（`C:/Program Files/Blender Foundation/Blender 4.5/blender.exe`）|
+| Three.js | 0.160.0（隔离环境 `tools/ScultaFoundation01/.sculta-env`）|
+| 输入 SHA256 | `287a37942be4e17f2b7fb832e2c1add75b4f9607bd843675db330cb5864510f8`（与 Stage A 冻结 authored SHA 一致）|
+| 正式建模命令 | `node <sculta.mjs> eval --strict --json --critique --out evidence/raw/sculta/bearing_housing.glb bearing_housing.sculta` |
+| stdout / stderr / exit | 4741 B / 151 B / `0` |
+| observation | `ok=true`、`boolean_approximate=false`、`elapsed_ms=209.47`、lint 0 findings |
+
+**导出方式决策（如实记录）**：Stage A 的 `run_local.ps1` 模板含 `--scene`。本次先按该命令真实执行一次，Sculta stderr 明确提示 `--scene` 会导出 5 个已消耗 helper 部件（base/body/rib_l/rib_r/support），GLB 变为 6 个 mesh；冻结 `check_geometry.mjs` 读取 `meshes[0]`=base，无法观测装配后的主体/轴承孔/加强筋。该次原始输出**完整保留**于 `evidence/scene_export_variant/`，未删改。正式导出去掉 `--scene`，使最终 `housing` 单一实体成为唯一 mesh（符合"最终模型为一个连续实体"的冻结设计意图）；`run_meta.json` 记录 `scene_flag=false` 及原因。两种导出均由同一 `.sculta`、同一 Sculta 0.4.7 生成，未改模型参数。
+
+## 3. 建模结构与策略
+
+- 底座 `box(120,50,12,z0=0)` + 四竖边原生 `bevel(vertical,2,segs=1)`（**chamfer 近似，非 fillet**）。
+- 4×Ø10 安装孔 `(±45,±15)` Z 向 `cut` 真实贯穿。
+- 支撑台 `box(50,50,22,z0=10)` 与底座体积重叠 2 mm。
+- 主体 `cyl(35,50,axis=y,at=(0,0,48))`；轴承孔 `cyl(15,60,axis=y,at=(0,0,48))` 真实贯穿。
+- 两条 `extrude2d`+`rot(90,0,0)` 三角加强筋，左右点集显式镜像，X=0 平面对称。
+- 布尔并集后 cut 轴承孔，`mat("steel",...)`。理论 genus=5 为设计预期；实测 topology 见 §4。
+
+## 4. 冻结规格实测结果
+
+来源：`evidence/geometry_check.json`（冻结 `check_geometry.mjs`，读取 Sculta stdout observation + 正式 GLB 顶点/法线）。口径：OBSERVED=实测在容差内；NOT_TESTED=缺必要测量；FAIL=超差。
+
+| 项 | 指标 | 实测 | 预期 | 容差 | 状态 | 原始证据 |
+|---|---|---:|---:|---:|---|---|
+| G0 | GLB 可读 / 头 | 51396 B, magic=glTF v2, 1667 verts | glTF v2 POSITION+NORMAL | — | OBSERVED | geometry_check.json |
+| G1 | 底座长度 X | 120 | 120 | ±0.5 | OBSERVED | 同上 |
+| G2 | 底座宽度 Y | 50 | 50 | ±0.5 | OBSERVED | 同上 |
+| G3 | 整体高度（信息项）| 83 | — | — | OBSERVED | 同上 |
+| G4 | 底座厚度 | 12 | 12 | ±0.5 | OBSERVED | 同上 |
+| G5 | 主体外径 | — | 70 | ±0.5 | **NOT_TESTED** | 见 §5 G5a/G5b |
+| G6 | 主体中心高 | — | 48 | ±0.5 | **NOT_TESTED** | 见 §5 G6b |
+| G7 | 轴承孔直径 | 30 | 30 | ±0.5 | OBSERVED | geometry_check.json |
+| G8 | 主体宽度 | — | 50 | ±0.5 | **NOT_TESTED** | 见 §5 G8a/G8b |
+| G9 | 安装孔数量 | 4 | 4 | 精确 | OBSERVED | 同上 |
+| G10 | 安装孔直径 | 10 | 10 | ±0.5 | OBSERVED | 同上 |
+| G11 | 安装孔 \|X\| | 45 | 45 | ±0.5 | OBSERVED | 同上 |
+| G12 | 安装孔 \|Y\| | 15 | 15 | ±0.5 | OBSERVED | 同上 |
+| G13 | 角部倒角切距 | 2 | 2 | ±0.5 | OBSERVED | 同上（原生 bevel，非 fillet）|
+| G14 | 加强筋 2 条对称 | 2 | 2 | 精确 | OBSERVED | 同上 |
+| G15 | 加强筋 X 对称误差 | 0 | 0 | ±0.5 | OBSERVED | 同上 |
+
+冻结 `check_geometry.json` 汇总：**24 OBSERVED / 0 FAIL / 3 NOT_TESTED**；`overall=NOT_TESTED`（脚本规则：有未测项则不升级为 PASS）。`check_geometry.mjs` 只做观测，不读 `.sculta` 参数作为测量。
+
+## 5. 几何质量验证（拓扑 + 三项缺口辅助测量）
+
+### 5.1 拓扑（来自 Sculta stdout observation，实测值）
+
+| 检查项 | 实测 | 预期 | 状态 | 证据 |
+|---|---:|---:|---|---|
+| watertight | true | true | OBSERVED | stdout parts.housing |
+| non_manifold_edges | 0 | 0 | OBSERVED | 同上 |
+| boundary_edges | 0 | 0 | OBSERVED | 同上 |
+| degenerate_faces | 0 | 0 | OBSERVED | 同上 |
+| components | 1 | 1 | OBSERVED | 同上（单一连续实体）|
+| consistent_winding | true | true | OBSERVED | 同上 |
+| genus | 5 | 理论 5 | OBSERVED（引擎实测值，恰等于理论预期）| 同上；理论预期已由实测印证，非以参数冒充 |
+| signed_volume | 239820.112 mm³ | 信息项 | OBSERVED | 同上 |
+| section z=6 loops | 5 | 理论 5 | OBSERVED | stdout text：loops=5 area=5678.7371 |
+| section z=48 loops | 2 | 理论 2 | OBSERVED | stdout text：loops=2 area=2000.0000 |
+| SELF_INTERSECTION findings | 0 | 0 | OBSERVED（仅 Sculta 原生 lint，非独立面级检测）| stdout lint.findings=[] / clean=true |
+
+### 5.2 G5/G6/G8 辅助测量（`scripts/aux_body_measure.mjs`，新增，不改冻结工具）
+
+冻结检查器要求 `|X|<8` 且法线朝下的主体外壁底部点；本模型主体下半部与支撑台融合，无裸露向下外壁法线，故 G5/G6/G8 被标 NOT_TESTED。辅助工具用两条**独立于 `.sculta` 参数**的路径测量，结果写入 `evidence/aux_body_measure.json`（5/5 OBSERVED，0 FAIL）：
+
+| ID | 指标 | 实测 | 预期 | 状态 | 方法 |
+|---|---|---:|---:|---|---|
+| G5a | 主体外径（正式 GLB）| 70 | 70 | OBSERVED | housing 网格半径 (34.7,35.3) 环带顶点 X 跨度，\|N.z\|<0.25，n=182 |
+| G8a | 主体轴向宽度（正式 GLB）| 50 | 50 | OBSERVED | 同环带顶点 glTF Z 跨度 |
+| G5b | 主体外径（Sculta observation）| 70 | 70 | OBSERVED | parts.body bbox X 跨度（引擎观测，非输入参数）|
+| G8b | 主体宽度（Sculta observation）| 50 | 50 | OBSERVED | parts.body bbox Y 跨度 |
+| G6b | 主体中心高（Sculta observation）| 48 | 48 | OBSERVED | parts.body bbox Z 中点 |
+
+辅助结果不作为冻结 `geometry_check.json` 的替代；两者并列提交，供独立审核裁定。
+
+## 6. 下游兼容性验证
+
+### 6.1 Blender（真实导入）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 4.5.10 LTS（`version_policy.py:blender_version_matches` 校验 ok）|
+| 方式 | `blender --background --python scripts/import_blender.py -- evidence/blender_import.json` |
+| 状态 | PASS，exit 0；`bpy.ops.import_scene.gltf` 真实导入 |
+| 对象 / 网格 | 1 mesh `housing`：1667 verts / 3375 edges / 1720 polys |
+| 尺寸（真实换算）| size_m=[0.1200,0.0500,0.0830]；size_mm=[119.999997,50.000001,82.999997] |
+| 日志 | `evidence/blender/run.log`（256 B）；`evidence/blender_import.json` |
+
+### 6.2 Three.js（真实解析）
+
+| 项 | 值 |
+|---|---|
+| 版本 | 0.160.0（GLTFLoader 对应发行版，策略校验 ok）|
+| 方式 | `GLTFLoader.parse`（隔离环境 three 0.160.0），非 JSON 结构检查 |
+| 状态 | PASS，exit 0；`parse_success=true` |
+| 网格 | 1 mesh `housing`，1667 vertices / 1720 triangles，warnings=[] |
+| scene bbox | min=[-0.06,0,-0.025] max=[0.06,0.083,0.025] |
+| 日志 | `evidence/threejs/run.log`；`evidence/threejs_parse.json` |
+
+### 6.3 WebGL
+
+`NOT_TESTED`。仅完成 GLTFLoader 解析，未执行任何 WebGL 渲染；解析成功不等于渲染成功。无截图，无渲染环境记录。
+
+## 7. 证据校验器结果（如实披露）
+
+`scripts/validate_evidence.mjs`：`overall=FAIL`，exit 1。
+
+- 11/11 必需文件存在且非空（stderr.txt 为唯一允许空文件，本次 151 B 非空）；GLB 头 ok；exit_code=0；输入 SHA 三方一致；stdout ok:true。
+- 版本门禁：Blender 4.5.10 LTS ✓、Three.js 0.160.0 ✓。
+- 下游：geometry=`NOT_TESTED`、blender=`PASS`、threejs=`PASS`、webgl=`NOT_TESTED`。
+- **唯一问题**：`geometry_check overall != PASS (got NOT_TESTED)`。
+- 未降低阈值、未修改校验器、未把 §5.2 辅助结果注入冻结 manifest。
+
+## 8. 失败项 / 未测试项 / 已知限制
+
+- 失败项：冻结证据校验器 1 项（见 §7），源于冻结几何检查器启发式与融合实体的不匹配，不是几何超差。
+- 未测试：WebGL 渲染（按任务书允许 NOT_TESTED）。
+- 限制：genus/loops/watertight 等拓扑来自 Sculta 引擎 observation；0.4.7 无独立面级自交数值 API，SELF_INTERSECTION 仅原生 lint。
+- 限制：`--scene` 变体的 6-mesh GLB 与正式单一 housing GLB 并列保留，审核时可对照；均来自同一冻结 `.sculta`。
+- 未做：载荷/应力/疲劳/配合/工业完整设计；未改模型规格；未启动管道弯头/机械壳体；未进入 Stage C；未归档。
+
+## 9. 原始证据索引
+
+见 Stage B 证据索引 [`STAGE_B_EVIDENCE_INDEX.md`](./STAGE_B_EVIDENCE_INDEX.md)。Stage A 的 `../EVIDENCE_INDEX.md` 为冻结归档文档，本任务未修改。所有 SHA256 在 Stage B 索引中逐文件登记。
+
+## 10. 原始证据 SHA256 速查
+
+| 文件 | bytes | SHA256 |
+|---|---:|---|
+| bearing_housing.sculta | 2539 | `287a37942be4e17f2b7fb832e2c1add75b4f9607bd843675db330cb5864510f8` |
+| evidence/raw/sculta/stdout.txt | 4741 | `7ba5bbb0264c43c2d865a761fc2797e75a3181f1933f56a257ce813f1be4fa03` |
+| evidence/raw/sculta/stderr.txt | 151 | `50b33890c637ebabefa27d5d47e5f3b816287d02771614787577d1466adcf0dc` |
+| evidence/raw/sculta/exit_code.txt | 1 | `5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9` |
+| evidence/raw/sculta/run_meta.json | 690 | `fd2b5a26a0375b003168d19c4070058f25c8fa3ffbc99ca3cecb42d5fd02d6b7` |
+| evidence/raw/sculta/bearing_housing.glb | 51396 | `e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89` |
+| evidence/geometry_check.json | 7191 | `8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11` |
+| evidence/aux_body_measure.json | 2261 | `c6c6f81e5bd349f449a2e8880260b27d1160ad1acfb848047a329e6d5811625f` |
+| evidence/blender/run.log | 256 | `fdc956549c5aaf44cf37b20591b82db0c721507faa1bd1f01042f302b6438027` |
+| evidence/blender_import.json | 915 | `c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd` |
+| evidence/threejs/run.log | 68 | `ccbe87f1bbc8fe93b1af039e44fd5969ffcd621cd2c6bcff79218898432725d1` |
+| evidence/threejs_parse.json | 736 | `84fb21f451b69930cb4b86ffd2e230f87b09f8fcf890acf806182abbbfc547b4` |
+| evidence/evidence_manifest.json | 4298 | `72661e39fdbff599fb4b8c7603857e39d57f265e7bfaeb224f7156a8b78c5c83` |
+
+完整逐文件哈希以 [`STAGE_B_EVIDENCE_INDEX.md`](./STAGE_B_EVIDENCE_INDEX.md) 为准；表内 "见 EVIDENCE_INDEX.md" 项已在 Stage B 索引给出完整值。

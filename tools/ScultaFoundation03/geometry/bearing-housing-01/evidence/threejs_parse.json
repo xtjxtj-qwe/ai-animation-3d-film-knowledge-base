@@ -1,0 +1,35 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02",
+  "tool": "parse_threejs.mjs",
+  "fix": "FIX-02",
+  "glb_path": "evidence/raw/sculta/bearing_housing.glb",
+  "required_version": "0.160.0",
+  "version_policy": "version_policy.mjs:threeVersionMatches",
+  "status": "PASS",
+  "three_version": "0.160.0",
+  "version_ok": true,
+  "parse_success": true,
+  "webgl_render": "NOT_TESTED",
+  "meshes": [
+    {
+      "name": "housing",
+      "vertices": 1667,
+      "triangles": 1720
+    }
+  ],
+  "mesh_count": 1,
+  "scene_bbox": {
+    "min": [
+      -0.06,
+      0,
+      -0.025
+    ],
+    "max": [
+      0.06,
+      0.083,
+      0.025
+    ]
+  },
+  "warnings": [],
+  "note": "GLTFLoader.parse succeeded. WebGL rendering NOT executed; parse != render."
+}

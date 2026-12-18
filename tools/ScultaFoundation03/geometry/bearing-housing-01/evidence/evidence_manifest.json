@@ -1,0 +1,152 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02",
+  "tool": "validate_evidence.mjs",
+  "fix": "FIX-03",
+  "evidence_root": "default",
+  "files": [
+    {
+      "rel": "bearing_housing.sculta",
+      "type": "authored_input",
+      "status": "PRESENT",
+      "bytes": 2539,
+      "sha256": "287a37942be4e17f2b7fb832e2c1add75b4f9607bd843675db330cb5864510f8",
+      "empty_allowed": false
+    },
+    {
+      "rel": "evidence/raw/sculta/stdout.txt",
+      "type": "raw_machine",
+      "status": "PRESENT",
+      "bytes": 4741,
+      "sha256": "7ba5bbb0264c43c2d865a761fc2797e75a3181f1933f56a257ce813f1be4fa03",
+      "empty_allowed": false
+    },
+    {
+      "rel": "evidence/raw/sculta/stderr.txt",
+      "type": "raw_machine",
+      "status": "PRESENT",
+      "bytes": 151,
+      "sha256": "50b33890c637ebabefa27d5d47e5f3b816287d02771614787577d1466adcf0dc",
+      "empty_allowed": true
+    },
+    {
+      "rel": "evidence/raw/sculta/exit_code.txt",
+      "type": "raw_machine",
+      "status": "PRESENT",
+      "bytes": 1,
+      "sha256": "5feceb66ffc86f38d952786c6d696c79c2dbc239dd4e91b46729d73a27fb57e9",
+      "empty_allowed": false
+    },
+    {
+      "rel": "evidence/raw/sculta/run_meta.json",
+      "type": "raw_machine",
+      "status": "PRESENT",
+      "bytes": 690,
+      "sha256": "fd2b5a26a0375b003168d19c4070058f25c8fa3ffbc99ca3cecb42d5fd02d6b7",
+      "empty_allowed": false
+    },
+    {
+      "rel": "evidence/raw/sculta/bearing_housing.glb",
+      "type": "raw_machine",
+      "status": "PRESENT",
+      "bytes": 51396,
+      "sha256": "e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89",
+      "empty_allowed": false
+    },
+    {
+      "rel": "evidence/blender/run.log",
+      "type": "raw_machine",
+      "status": "PRESENT",
+      "bytes": 256,
+      "sha256": "fdc956549c5aaf44cf37b20591b82db0c721507faa1bd1f01042f302b6438027",
+      "empty_allowed": false
+    },
+    {
+      "rel": "evidence/blender_import.json",
+      "type": "generated_check",
+      "status": "PRESENT",
+      "bytes": 915,
+      "sha256": "c852ee4d5c631d6956d2532acf3ed1778af43419df34b9b06a95bf5172d64ddd",
+      "empty_allowed": false
+    },
+    {
+      "rel": "evidence/threejs/run.log",
+      "type": "raw_machine",
+      "status": "PRESENT",
+      "bytes": 68,
+      "sha256": "ccbe87f1bbc8fe93b1af039e44fd5969ffcd621cd2c6bcff79218898432725d1",
+      "empty_allowed": false
+    },
+    {
+      "rel": "evidence/threejs_parse.json",
+      "type": "generated_check",
+      "status": "PRESENT",
+      "bytes": 736,
+      "sha256": "84fb21f451b69930cb4b86ffd2e230f87b09f8fcf890acf806182abbbfc547b4",
+      "empty_allowed": false
+    },
+    {
+      "rel": "evidence/geometry_check.json",
+      "type": "generated_check",
+      "status": "PRESENT",
+      "bytes": 7191,
+      "sha256": "8549188fcbea508dfd44e484ed4c11d88917542324eb830fcd1141acdfe38c11",
+      "empty_allowed": false
+    }
+  ],
+  "missing_evidence": [],
+  "glb_header": {
+    "magic": "glTF",
+    "version": 2,
+    "declared": 51396,
+    "actual": 51396,
+    "ok": true
+  },
+  "exit_code": {
+    "raw": "0",
+    "parsed": 0,
+    "ok": true
+  },
+  "input_hash": {
+    "authored": "287a37942be4e17f2b7fb832e2c1add75b4f9607bd843675db330cb5864510f8",
+    "meta": "287a37942be4e17f2b7fb832e2c1add75b4f9607bd843675db330cb5864510f8",
+    "ok": true
+  },
+  "stdout_observation_ok": true,
+  "downstream": {
+    "geometry": "NOT_TESTED",
+    "blender": "PASS",
+    "threejs": "PASS",
+    "webgl_render": "NOT_TESTED"
+  },
+  "versions": {
+    "blender": {
+      "required": "4.5.10",
+      "actual": "4.5.10 LTS",
+      "normalized": "4.5.10",
+      "ok": true,
+      "policy": "version_policy.mjs:blenderVersionMatches"
+    },
+    "threejs": {
+      "required": "0.160.0",
+      "actual": "0.160.0",
+      "normalized": "0.160.0",
+      "ok": true,
+      "policy": "version_policy.mjs:threeVersionMatches"
+    }
+  },
+  "counts": {
+    "required": 11,
+    "present": 11,
+    "missing": 0,
+    "empty": [],
+    "empty_allowed": [
+      "evidence/raw/sculta/stderr.txt"
+    ],
+    "problems": 1
+  },
+  "overall": "FAIL",
+  "problems": [
+    "geometry_check overall != PASS (got NOT_TESTED)"
+  ],
+  "note": "PASS requires complete non-empty evidence, matching versions, and geometry/blender/threejs PASS. WebGL remains NOT_TESTED; parse is not render."
+}

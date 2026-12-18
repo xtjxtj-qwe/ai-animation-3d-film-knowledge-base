@@ -1,0 +1,78 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02-STAGE-B-01",
+  "tool": "aux_body_measure.mjs",
+  "role": "auxiliary: fills frozen-checker G5/G6/G8; does not replace evidence/geometry_check.json",
+  "sources": {
+    "glb": "evidence/raw/sculta/bearing_housing.glb",
+    "stdout": "evidence/raw/sculta/stdout.txt"
+  },
+  "spec_targets": {
+    "body_od": 70,
+    "body_width": 50,
+    "body_center_z": 48
+  },
+  "tolerances": {
+    "body_od": 0.5,
+    "body_width": 0.5,
+    "body_center_z": 0.5
+  },
+  "checks": [
+    {
+      "id": "G5a",
+      "name": "body outer diameter (formal GLB radial band)",
+      "observed": 70,
+      "expected": 70,
+      "tolerance": 0.5,
+      "error": 0,
+      "status": "OBSERVED",
+      "method": "vertices r in (34.7,35.3) around (X=0,Y=48); |N.z|<0.25; n=182"
+    },
+    {
+      "id": "G8a",
+      "name": "body axis width (formal GLB radial band)",
+      "observed": 50,
+      "expected": 50,
+      "tolerance": 0.5,
+      "error": 0,
+      "status": "OBSERVED",
+      "method": "glTF Z span of the same radial-band vertices"
+    },
+    {
+      "id": "G5b",
+      "name": "body outer diameter (Sculta observation parts.body)",
+      "observed": 70,
+      "expected": 70,
+      "tolerance": 0.5,
+      "error": 0,
+      "status": "OBSERVED",
+      "method": "bbox_max[0]-bbox_min[0] from stdout observation (engine observation, not authored parameters)"
+    },
+    {
+      "id": "G8b",
+      "name": "body width (Sculta observation parts.body)",
+      "observed": 50,
+      "expected": 50,
+      "tolerance": 0.5,
+      "error": 0,
+      "status": "OBSERVED",
+      "method": "bbox_max[1]-bbox_min[1]"
+    },
+    {
+      "id": "G6b",
+      "name": "body centre height (Sculta observation parts.body)",
+      "observed": 48,
+      "expected": 48,
+      "tolerance": 0.5,
+      "error": 0,
+      "status": "OBSERVED",
+      "method": "(bbox_max[2]+bbox_min[2])/2"
+    }
+  ],
+  "counts": {
+    "OBSERVED": 5,
+    "FAIL": 0,
+    "NOT_TESTED": 0
+  },
+  "overall": "OBSERVED",
+  "note": "Independent of .sculta parameters. G5/G8 have two independent sources (GLB vertices + Sculta part observation); G6 uses Sculta part observation because the body lower wall is fused into the support and has no exposed downward normal in the final GLB."
+}

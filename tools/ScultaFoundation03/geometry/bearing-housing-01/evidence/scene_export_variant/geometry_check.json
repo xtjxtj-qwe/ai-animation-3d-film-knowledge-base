@@ -1,0 +1,290 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02",
+  "tool": "check_geometry.mjs",
+  "sources": {
+    "stdout": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation03\\geometry\\bearing-housing-01\\evidence\\raw\\sculta\\stdout.txt",
+    "glb": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\tools\\ScultaFoundation03\\geometry\\bearing-housing-01\\evidence\\raw\\sculta\\bearing_housing.glb"
+  },
+  "spec_targets": {
+    "base_length": 120,
+    "base_width": 50,
+    "base_thickness": 12,
+    "body_od": 70,
+    "body_width": 50,
+    "body_center_z": 48,
+    "bore_d": 30,
+    "foot_d": 10,
+    "foot_x": 45,
+    "foot_y": 15,
+    "chamfer": 2,
+    "foot_count": 4,
+    "rib_count": 2,
+    "genus_expected": 5
+  },
+  "tolerances": {
+    "base_length": 0.5,
+    "base_width": 0.5,
+    "base_thickness": 0.5,
+    "body_od": 0.5,
+    "body_width": 0.5,
+    "body_center_z": 0.5,
+    "bore_d": 0.5,
+    "foot_d": 0.5,
+    "foot_x": 0.5,
+    "foot_y": 0.5,
+    "chamfer": 0.5,
+    "rib_symmetry": 0.5
+  },
+  "checks": [
+    {
+      "id": "T1",
+      "name": "watertight",
+      "status": "OBSERVED",
+      "observed": true,
+      "expected": true,
+      "error": null,
+      "note": "engine observation"
+    },
+    {
+      "id": "T2",
+      "name": "non_manifold_edges",
+      "status": "OBSERVED",
+      "observed": 0,
+      "expected": 0,
+      "error": 0,
+      "note": "engine observation"
+    },
+    {
+      "id": "T3",
+      "name": "boundary_edges",
+      "status": "OBSERVED",
+      "observed": 0,
+      "expected": 0,
+      "error": 0,
+      "note": "engine observation"
+    },
+    {
+      "id": "T4",
+      "name": "degenerate_faces",
+      "status": "OBSERVED",
+      "observed": 0,
+      "expected": 0,
+      "error": 0,
+      "note": "engine observation"
+    },
+    {
+      "id": "T5",
+      "name": "components",
+      "status": "OBSERVED",
+      "observed": 1,
+      "expected": 1,
+      "error": 0,
+      "note": "engine observation"
+    },
+    {
+      "id": "T6",
+      "name": "genus (theory=5: 4 foot holes + 1 bore)",
+      "status": "OBSERVED",
+      "observed": 5,
+      "expected": 5,
+      "error": 0,
+      "note": "theoretical expectation only; actual Sculta observation recorded"
+    },
+    {
+      "id": "T10",
+      "name": "consistent_winding",
+      "status": "OBSERVED",
+      "observed": true,
+      "expected": true,
+      "error": null,
+      "note": "engine observation"
+    },
+    {
+      "id": "T11",
+      "name": "signed_volume (mm^3, informational)",
+      "status": "OBSERVED",
+      "observed": 239820.1121829167,
+      "expected": null,
+      "error": null,
+      "note": "positive => outward normals"
+    },
+    {
+      "id": "T7",
+      "name": "mid-base section loops (z=6)",
+      "status": "OBSERVED",
+      "observed": 5,
+      "expected": 5,
+      "error": 0,
+      "note": "theory: 1 outline + 4 foot holes"
+    },
+    {
+      "id": "T8",
+      "name": "body section loops (z=48)",
+      "status": "OBSERVED",
+      "observed": 2,
+      "expected": 2,
+      "error": 0,
+      "note": "theory: 1 outer circle + 1 bore"
+    },
+    {
+      "id": "T9",
+      "name": "SELF_INTERSECTION findings (Sculta lint only)",
+      "status": "OBSERVED",
+      "observed": 0,
+      "expected": 0,
+      "error": 0,
+      "note": "native lint report; no independent face-level numeric test in 0.4.7"
+    },
+    {
+      "id": "G0",
+      "name": "GLB readable",
+      "status": "OBSERVED",
+      "observed": "93168 bytes",
+      "expected": "glTF v2 POSITION+NORMAL",
+      "error": null,
+      "note": "magic=glTF version=2.0 vertices=818"
+    },
+    {
+      "id": "G1",
+      "name": "base length X (GLB bbox)",
+      "status": "OBSERVED",
+      "observed": 120,
+      "expected": 120,
+      "error": 0,
+      "note": "independent vertex bbox"
+    },
+    {
+      "id": "G2",
+      "name": "base width Y (GLB bbox Z)",
+      "status": "OBSERVED",
+      "observed": 50,
+      "expected": 50,
+      "error": 0,
+      "note": "independent vertex bbox"
+    },
+    {
+      "id": "G3",
+      "name": "overall height (informational)",
+      "status": "OBSERVED",
+      "observed": 12,
+      "expected": null,
+      "error": null,
+      "note": "body top minus base bottom"
+    },
+    {
+      "id": "G4",
+      "name": "base thickness (horizontal face planes)",
+      "status": "OBSERVED",
+      "observed": 12,
+      "expected": 12,
+      "error": 0,
+      "note": "bottom=0 top=12; outside |X|>40"
+    },
+    {
+      "id": "G5",
+      "name": "body outer diameter (GLB wall extents)",
+      "status": "NOT_TESTED",
+      "observed": null,
+      "expected": 70,
+      "error": null,
+      "note": "outer wall n.y +/- at |X|<8"
+    },
+    {
+      "id": "G6",
+      "name": "body centre height (GLB wall extents)",
+      "status": "NOT_TESTED",
+      "observed": null,
+      "expected": 48,
+      "error": null,
+      "note": "midpoint of outer top/bottom"
+    },
+    {
+      "id": "G7",
+      "name": "bearing bore diameter (GLB wall extents)",
+      "status": "NOT_TESTED",
+      "observed": null,
+      "expected": 30,
+      "error": null,
+      "note": "bore wall inward normals at |X|<8"
+    },
+    {
+      "id": "G8",
+      "name": "body width along Y / glTF Z",
+      "status": "NOT_TESTED",
+      "observed": null,
+      "expected": 50,
+      "error": null,
+      "note": "outer wall Z span"
+    },
+    {
+      "id": "G9",
+      "name": "mounting hole count (four quadrant buckets)",
+      "status": "OBSERVED",
+      "observed": 4,
+      "expected": 4,
+      "error": 0,
+      "note": "bucket sizes=[96,96,96,96]"
+    },
+    {
+      "id": "G10",
+      "name": "mounting hole diameter",
+      "status": "OBSERVED",
+      "observed": 10,
+      "expected": 10,
+      "error": 0,
+      "note": "mean of four reconstructed diameters"
+    },
+    {
+      "id": "G11",
+      "name": "mounting hole |X| coordinate",
+      "status": "OBSERVED",
+      "observed": 45,
+      "expected": 45,
+      "error": 0,
+      "note": "mean of four reconstructed centres"
+    },
+    {
+      "id": "G12",
+      "name": "mounting hole |Y| coordinate (glTF Z)",
+      "status": "OBSERVED",
+      "observed": 15,
+      "expected": 15,
+      "error": 0,
+      "note": "mean of four reconstructed centres"
+    },
+    {
+      "id": "G13",
+      "name": "base corner chamfer offset (native bevel, not fillet)",
+      "status": "OBSERVED",
+      "observed": 2,
+      "expected": 2,
+      "error": 0,
+      "note": "cutX=2 cutZ=2"
+    },
+    {
+      "id": "G14",
+      "name": "rib cap clusters (two symmetric ribs)",
+      "status": "NOT_TESTED",
+      "observed": 0,
+      "expected": 2,
+      "error": null,
+      "note": "cap vertices +X=0 -X=0"
+    },
+    {
+      "id": "G15",
+      "name": "rib X symmetry error",
+      "status": "NOT_TESTED",
+      "observed": null,
+      "expected": 0,
+      "error": null,
+      "note": "max(+X) + min(-X); geometric symmetry only"
+    }
+  ],
+  "counts": {
+    "OBSERVED": 21,
+    "FAIL": 0,
+    "NOT_TESTED": 6
+  },
+  "overall": "NOT_TESTED",
+  "note": "Measurements come from Sculta observation and GLB vertices only. Input .sculta parameters are never used as measurement. NOT_TESTED is never upgraded to PASS."
+}
