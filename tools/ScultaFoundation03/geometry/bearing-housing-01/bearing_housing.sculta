@@ -1,0 +1,69 @@
+# TASK-SCULTA-03-GEOMETRY-02 / pillow block bearing housing (mm)
+# Stage A authored model. NOT executed in Stage A; no GLB is produced here.
+# Design intent: one continuous solid = chamfered base + 4 through mounting
+# holes + support pedestal + Y-axis cylindrical body with Y-axis through bore
+# + two symmetric triangular ribs. All holes are real boolean cuts.
+# Chamfer strategy: native `bevel(vertical, 2, segs=1)` on the base's four
+# vertical edges. It is a CHAMFER / geometry approximation, NOT a fillet.
+# Theory only: 4 base through holes + 1 body through bore => genus 5;
+# this is NOT a measured result. Actual values must come from stage B observation.
+
+units("mm")
+
+base_l = 120
+base_w = 50
+base_t = 12
+body_od = 70
+body_w = 50
+body_z = 48
+bore_d = 30
+foot_d = 10
+foot_x = 45
+foot_y = 15
+chamfer = 2
+
+# ---- base: chamfered footprint, then four real through holes ----
+base = box(base_l, base_w, base_t, z0=0)
+  | bevel(vertical, chamfer, segs=1)
+
+# Cutter is taller than the 12 mm plate so all four cuts fully pierce it.
+_foot = cyl(foot_d / 2, base_t + 4, segs=48, z0=-2)
+base = base | cut(_foot, at=[
+  (foot_x, foot_y, 0),
+  (foot_x, -foot_y, 0),
+  (-foot_x, foot_y, 0),
+  (-foot_x, -foot_y, 0)
+])
+
+# ---- support pedestal: overlaps base by 2 mm and body by 19 mm ----
+# Needed because the OD70 cylinder bottom is Z=13 while base top is Z=12.
+support = box(50, body_w, 22, z0=10)
+
+# ---- main body: cylinder along Y, centred at Z=48 ----
+body = cyl(body_od / 2, body_w, segs=96, axis=y, at=(0, 0, body_z))
+
+# ---- two symmetric triangular ribs ----
+# Profile is authored in (X, Z); extrude2d uses (X, Y) and extrudes along Z.
+# rot(90,0,0) maps (u, v, w) -> (u, -w, v): final Y thickness = 8, final Z = v.
+# Both profiles are CCW to avoid opposite winding after mirroring.
+rib_r_pts = [(18, 10), (48, 10), (18, 50)]
+rib_l_pts = [(-48, 10), (-18, 10), (-18, 50)]
+rib_r = extrude2d(rib_r_pts, -4, 4) | rot(90, 0, 0)
+rib_l = extrude2d(rib_l_pts, -4, 4) | rot(90, 0, 0)
+
+# ---- bearing bore: real through cut along Y, longer than the 50 mm body ----
+_bore = cyl(bore_d / 2, body_w + 10, segs=96, axis=y, at=(0, 0, body_z))
+
+housing = base
+  | add(support)
+  | add(body)
+  | add(rib_r)
+  | add(rib_l)
+  | cut(_bore)
+  | mat("steel", color=(0.58, 0.66, 0.78), metallic=0.85, roughness=0.3)
+
+# Predicted observations only, used as cross-checks in stage B:
+#   z=6 section -> base outline + 4 mounting holes = 5 loops
+#   z=48 section -> body outline + bearing bore = 2 loops
+section(housing, base_t / 2)
+section(housing, body_z)

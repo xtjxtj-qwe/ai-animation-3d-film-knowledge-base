@@ -1,0 +1,47 @@
+# EVIDENCE_INDEX — TASK-SCULTA-03-GEOMETRY-02（阶段 A 登记）
+
+阶段 A 不产生正式证据。下表登记阶段 B 必须生成的文件、类型与校验方式；状态均为 `NOT_TESTED`。
+人工回传摘要必须单独标记，不得冒充机器原始输出。
+
+## A. 原始机器证据（阶段 B 用户本机执行）
+
+| 相对路径 | 证据类型 | 生成方式 | 是否原始机器输出 | 当前状态 |
+|---|---|---|---|---|
+| `evidence/raw/sculta/stdout.txt` | raw_machine | `sculta eval --strict --json --critique --scene --out` | 是 | NOT_TESTED |
+| `evidence/raw/sculta/stderr.txt` | raw_machine | 同上 | 是（可为空）| NOT_TESTED |
+| `evidence/raw/sculta/exit_code.txt` | raw_machine | `run_local.ps1` 捕获 `$LASTEXITCODE` | 是 | NOT_TESTED |
+| `evidence/raw/sculta/run_meta.json` | raw_machine | `run_local.ps1` 写入命令/版本/输入 SHA | 是 | NOT_TESTED |
+| `evidence/raw/sculta/bearing_housing.glb` | raw_machine | Sculta `--out` 实际导出 | 是 | NOT_TESTED |
+| `evidence/blender/run.log` | raw_machine | Blender 4.5.10 导入重定向日志 | 是 | NOT_TESTED |
+| `evidence/threejs/run.log` | raw_machine | Three.js 0.160 解析重定向日志 | 是 | NOT_TESTED |
+
+## B. 自动校验结果（阶段 B 脚本输出）
+
+| 相对路径 | 证据类型 | 生成方式 | 是否原始机器输出 | 当前状态 |
+|---|---|---|---|---|
+| `evidence/geometry_check.json` | generated_check | `scripts/check_geometry.mjs` | 否 | NOT_TESTED |
+| `evidence/blender_import.json` | generated_check | `scripts/import_blender.py` | 否 | NOT_TESTED |
+| `evidence/threejs_parse.json` | generated_check | `scripts/parse_threejs.mjs` | 否 | NOT_TESTED |
+| `evidence/evidence_manifest.json` | generated_check | `scripts/validate_evidence.mjs` | 否 | NOT_TESTED |
+
+## C. 人工报告 / 输入
+
+| 相对路径 | 类型 | 说明 |
+|---|---|---|
+| `bearing_housing.sculta` | authored_input | authored SHA256 `287a37942be4e17f2b7fb832e2c1add75b4f9607bd843675db330cb5864510f8`；阶段 A 编写，未执行 |
+| `MODEL_SPEC.md` | 人工报告 | 参数、结构、倒角归属、理论拓扑 |
+| `VALIDATION_PLAN.md` | 人工报告 | 指标、容差、判定规则 |
+| `VALIDATION_REPORT.md` | 人工报告 | 阶段 B 后填写实测结果（当前不存在）|
+| `TASK_REPORT.md` | 人工报告 | 阶段 A 准备记录 |
+| `EVIDENCE_INDEX.md` | 人工报告 | 本登记表 |
+| `evidence/stage_b_console_feedback.txt` | 人工回传 | 如用户粘贴终端摘要，必须标为人工回传，不可替代 A 类原始证据 |
+
+## D. 校验要求（阶段 B 后执行）
+
+- 11 项必需文件存在、字节数 >0（stderr 可为空）、SHA256 真实计算。
+- GLB 头：`magic=glTF`、`version=2`、`declared=actual`。
+- Sculta `exit_code=0`；`run_meta.input_sha256` 必须等于 authored SHA。
+- stdout 必须含 `"ok":true` 与 `"parts"` observation。
+- `geometry_check.overall=PASS`、`blender_import.status=PASS`、`threejs_parse.status=PASS`、`threejs_parse.webgl_render=NOT_TESTED`。
+- GLB 必须进入 Git 证据目录；根 `.gitignore` 的 `*.log` 规则由本目录 `.gitignore` 白名单覆盖。
+- 任何缺失项保持 `NOT_TESTED` / `FAIL`，不写入虚构值。

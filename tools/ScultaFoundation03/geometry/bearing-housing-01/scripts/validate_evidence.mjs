@@ -1,0 +1,139 @@
+#!/usr/bin/env node
+// TASK-SCULTA-03-GEOMETRY-02 - evidence completeness + SHA256 manifest.
+// Runs AFTER stage B. Checks presence, bytes, SHA256, GLB header, exit code,
+// input hash, stdout observation, and downstream report statuses.
+// PASS requires geometry=PASS, blender=PASS, threejs=PASS, webgl=NOT_TESTED.
+// Missing or NOT_TESTED evidence never becomes PASS.
+
+import fs from 'node:fs';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
+
+const TASK = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
+const OUT = path.join(TASK, 'evidence/evidence_manifest.json');
+const exists = (rel) => fs.existsSync(path.join(TASK, rel));
+const sha = (rel) => createHash('sha256').update(fs.readFileSync(path.join(TASK, rel))).digest('hex');
+const bytes = (rel) => fs.statSync(path.join(TASK, rel)).size;
+
+const REQUIRED = [
+  'bearing_housing.sculta',
+  'evidence/raw/sculta/stdout.txt',
+  'evidence/raw/sculta/stderr.txt',
+  'evidence/raw/sculta/exit_code.txt',
+  'evidence/raw/sculta/run_meta.json',
+  'evidence/raw/sculta/bearing_housing.glb',
+  'evidence/blender/run.log',
+  'evidence/blender_import.json',
+  'evidence/threejs/run.log',
+  'evidence/threejs_parse.json',
+  'evidence/geometry_check.json',
+];
+const TYPES = {
+  'bearing_housing.sculta': 'authored_input',
+  'evidence/raw/sculta/stdout.txt': 'raw_machine',
+  'evidence/raw/sculta/stderr.txt': 'raw_machine',
+  'evidence/raw/sculta/exit_code.txt': 'raw_machine',
+  'evidence/raw/sculta/run_meta.json': 'raw_machine',
+  'evidence/raw/sculta/bearing_housing.glb': 'raw_machine',
+  'evidence/blender/run.log': 'raw_machine',
+  'evidence/threejs/run.log': 'raw_machine',
+  'evidence/blender_import.json': 'generated_check',
+  'evidence/threejs_parse.json': 'generated_check',
+  'evidence/geometry_check.json': 'generated_check',
+};
+
+const problems = [];
+const files = REQUIRED.map((rel) => {
+  if (!exists(rel)) {
+    problems.push('missing evidence: ' + rel);
+    return { rel, type: TYPES[rel], status: 'MISSING', bytes: null, sha256: null };
+  }
+  return { rel, type: TYPES[rel], status: 'PRESENT', bytes: bytes(rel), sha256: sha(rel) };
+});
+
+// GLB header
+const glbRel = 'evidence/raw/sculta/bearing_housing.glb';
+let glbHeader = { magic: null, version: null, declared: null, actual: null, ok: false };
+if (exists(glbRel)) {
+  const b = fs.readFileSync(path.join(TASK, glbRel));
+  const magic = b.length >= 4 ? b.toString('ascii', 0, 4) : '';
+  const version = b.length >= 8 ? b.readUInt32LE(4) : null;
+  const declared = b.length >= 12 ? b.readUInt32LE(8) : null;
+  glbHeader = { magic, version, declared, actual: b.length, ok: magic === 'glTF' && version === 2 && declared === b.length };
+}
+if (!glbHeader.ok) problems.push('GLB header invalid');
+
+// exit code
+const exitRel = 'evidence/raw/sculta/exit_code.txt';
+let exit = { raw: null, parsed: null, ok: false };
+if (exists(exitRel)) {
+  const raw = fs.readFileSync(path.join(TASK, exitRel), 'utf8').trim();
+  const parsed = Number(raw.match(/-?\d+/)?.[0]);
+  exit = { raw, parsed, ok: parsed === 0 };
+}
+if (!exit.ok) problems.push('Sculta exit code != 0');
+
+// input hash: authored .sculta vs run_meta.input_sha256
+let inputHash = { authored: null, meta: null, ok: false };
+if (exists('bearing_housing.sculta')) inputHash.authored = sha('bearing_housing.sculta');
+if (exists('evidence/raw/sculta/run_meta.json')) {
+  try {
+    const m = JSON.parse(fs.readFileSync(path.join(TASK, 'evidence/raw/sculta/run_meta.json'), 'utf8').replace(/^\uFEFF/, ''));
+    inputHash.meta = m.input_sha256 || m.inputSha256 || null;
+  } catch {}
+}
+inputHash.ok = !!(inputHash.authored && inputHash.meta && inputHash.authored === inputHash.meta);
+if (!inputHash.ok) problems.push('input SHA mismatch: authored vs run_meta');
+
+// stdout observation
+let stdoutOk = false;
+if (exists('evidence/raw/sculta/stdout.txt')) {
+  const buf = fs.readFileSync(path.join(TASK, 'evidence/raw/sculta/stdout.txt'));
+  const txt = (buf[0] === 0xFF && buf[1] === 0xFE) ? buf.toString('utf16le') : buf.toString('utf8');
+  stdoutOk = /"ok"\s*:\s*true/.test(txt) && /"parts"/.test(txt);
+}
+if (!stdoutOk) problems.push('stdout lacks ok:true observation JSON');
+
+// downstream statuses
+const readJson = (rel) => {
+  try { return JSON.parse(fs.readFileSync(path.join(TASK, rel), 'utf8')); } catch { return null; }
+};
+const geo = readJson('evidence/geometry_check.json');
+const bl = readJson('evidence/blender_import.json');
+const three = readJson('evidence/threejs_parse.json');
+const geometry = geo?.overall ?? null;
+const blender = bl?.status ?? null;
+const threejs = three?.status ?? null;
+const webgl = three?.webgl_render ?? 'NOT_TESTED';
+if (geometry !== 'PASS') problems.push('geometry_check overall != PASS (got ' + geometry + ')');
+if (blender !== 'PASS') problems.push('blender_import status != PASS');
+if (threejs !== 'PASS') problems.push('threejs_parse status != PASS');
+if (webgl !== 'NOT_TESTED') problems.push('webgl_render must stay NOT_TESTED');
+
+const counts = {
+  required: REQUIRED.length,
+  present: files.filter((f) => f.status === 'PRESENT').length,
+  missing: files.filter((f) => f.status === 'MISSING').length,
+  problems: problems.length,
+};
+const overall = counts.missing === 0 && problems.length === 0 && glbHeader.ok && exit.ok && inputHash.ok && stdoutOk ? 'PASS' : 'FAIL';
+const result = {
+  task: 'TASK-SCULTA-03-GEOMETRY-02',
+  tool: 'validate_evidence.mjs',
+  files,
+  missing_evidence: files.filter((f) => f.status === 'MISSING').map((f) => f.rel),
+  glb_header: glbHeader,
+  exit_code: exit,
+  input_hash: inputHash,
+  stdout_observation_ok: stdoutOk,
+  downstream: { geometry, blender, threejs, webgl_render: webgl },
+  counts,
+  overall,
+  problems,
+  note: 'PASS requires complete evidence and geometry/blender/threejs PASS. WebGL remains NOT_TESTED; parse is not render.',
+};
+fs.mkdirSync(path.dirname(OUT), { recursive: true });
+fs.writeFileSync(OUT, JSON.stringify(result, null, 2));
+console.log(JSON.stringify({ overall, counts, missing: result.missing_evidence, problems, glb: glbHeader, exit, input: inputHash }));
+process.exit(overall === 'PASS' ? 0 : 1);

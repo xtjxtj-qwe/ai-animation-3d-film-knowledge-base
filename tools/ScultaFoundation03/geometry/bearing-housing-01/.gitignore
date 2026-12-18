@@ -1,0 +1,11 @@
+# Only transient redirection / cache files are ignored.
+# Stage B raw evidence (GLB, stdout/stderr, exit code, run_meta, Blender/Three.js logs)
+# must be COMMITTED after the user executes - never left ignored.
+evidence/geometry_check_run.txt
+evidence/threejs/run.log.tmp
+static_check_output.json
+__pycache__/
+*.pyc
+# Root .gitignore ignores *.log; whitelist the two stage-B raw logs.
+!evidence/blender/run.log
+!evidence/threejs/run.log
