@@ -1,5 +1,7 @@
 # EVIDENCE_INDEX — TASK-SCULTA-03-GEOMETRY-02（阶段 A 登记）
 
+> **归档状态（ARCHIVE-01）**：阶段 A 为 `ACCEPTED / ARCHIVED`，最终归档基线 `a068e886bad6c0c1a49e3d9a1681def07b7f579f`；FIX-01～FIX-04 全部通过。下表 A/B 类阶段 B 证据全部保持 `NOT_TESTED`（C 类 authored_input 文档已存在但不构成实测证据），阶段 B 未启动、无正式 GLB、无新增模型产物。以下登记内容原样保留。
+
 阶段 A 不产生正式证据。下表登记阶段 B 必须生成的文件、类型与校验方式；状态均为 `NOT_TESTED`。
 人工回传摘要必须单独标记，不得冒充机器原始输出。
 

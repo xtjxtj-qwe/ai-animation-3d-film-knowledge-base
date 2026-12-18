@@ -1,4 +1,60 @@
-# TASK_REPORT — TASK-SCULTA-03-GEOMETRY-02-FIX-03（版本策略严格边界一致性修正）
+# TASK_REPORT — TASK-SCULTA-03-GEOMETRY-02（GEOMETRY-02 Bearing Housing · Stage A 正式归档）
+
+## 归档状态（TASK-SCULTA-03-GEOMETRY-02-ARCHIVE-01）
+
+| 项 | 值 |
+|---|---|
+| 任务名称 | GEOMETRY-02 Bearing Housing（轴承座）|
+| 阶段 | Stage A |
+| 状态 | `ACCEPTED / ARCHIVED` |
+| 技术验收 | 通过（准备包结构、语法、版本策略一致性、测试完整性）|
+| 独立审核 | 通过 |
+| FIX-01 / FIX-02 / FIX-03 / FIX-04 | 全部通过 |
+| 最终归档基线 | `a068e886bad6c0c1a49e3d9a1681def07b7f579f` |
+| 归档分支 | `tools/sculta-foundation-03-bearing-housing-01-archive-01` |
+| 归档范围 | 仅阶段 A 研究与技术准备成果；不含建模、GLB、几何实测 |
+
+> 阶段 A 的"通过"仅指准备包与验证工具的技术验收，**不等于模型建模成功，也不等于几何验证成功**。
+
+### 归档修正链（完整保留，未删除 / 重写 / 压缩）
+
+| 版本 | 分支 | 最终提交 |
+|---|---|---|
+| 原始阶段 A | `tools/sculta-foundation-03-bearing-housing-01` | `360abf86214e300e8bd144c4d18044ca48b44354` |
+| FIX-01 | `tools/sculta-foundation-03-bearing-housing-01-fix-01` | `1131043a11913a80599745b444b8028c62ecb421` |
+| FIX-02 | `tools/sculta-foundation-03-bearing-housing-01-fix-02` | `ac10accb2227b7c2ff14b3678ffd8b74a9dd0741` |
+| FIX-03 | `tools/sculta-foundation-03-bearing-housing-01-fix-03` | `57d43ab90406ea62ec0107c500679f4d636b36de` |
+| FIX-04 | `tools/sculta-foundation-03-bearing-housing-01-fix-04` | `a068e886bad6c0c1a49e3d9a1681def07b7f579f` |
+
+### 归档最终技术结论
+
+1. Python 与 JavaScript 版本策略使用**共享规则模块**（`version_policy.py` / `.mjs`），生产与单测导入同一函数，无内联副本。
+2. Python 采用 `re.fullmatch()` 完整字符串匹配，拒绝末尾换行等额外字符。
+3. JavaScript 采用 `fullConsume()` 完整输入消费校验（`m.index===0 && m[0]===value`），不依赖 `$` 行为。
+4. 两侧只允许 ASCII `[0-9]` 数字，禁止 `\d`（不接受 Unicode 数字）。
+5. 两侧单元测试各 **30 项**；FIX-02 原 16 项与 FIX-03 新增 14 项边界均保留。
+6. A26 **精确锁定**用例数量、ID 唯一性、P1–P30 / J1–J30 连续性及逐项测试内容（不再是宽松 `>=28`）。
+7. A26 三项负向测试有记录：缺失 ID、重复 ID、expected 篡改，均触发 FAIL；干净副本基线 PASS。
+8. 静态检查共 **30 项**（A1–A30），`overall=PASS`。
+9. FIX-01 十场景纯合成验证保留 **10/10 PASS**。
+
+> 以上静态检查与单元测试结果仅为准备/工具层验收，**不得扩大解释为真实几何验证结果**。
+
+### 归档未测试边界（保持 NOT_TESTED）
+
+- Sculta 正式建模执行：NOT_TESTED
+- GLB 正式生成：NOT_TESTED
+- 轴承座几何质量验证：NOT_TESTED
+- 水密性及非流形检查：NOT_TESTED
+- Blender 实际导入：NOT_TESTED
+- Three.js 实际解析：NOT_TESTED
+- WebGL 实际渲染：NOT_TESTED
+
+阶段 B 未启动、未完成；不得标记为已启动或已完成。
+
+---
+
+## 历史记录（以下为 FIX-03 时点留存的原始报告，未删改）
 
 > 本文件在原阶段 A 报告基础上同步 FIX-01、FIX-02、FIX-03 修正。修正仅涉及验证工具、静态检查与文档；模型几何设计、正式 GLB 与真实建模状态均未改变。
 >

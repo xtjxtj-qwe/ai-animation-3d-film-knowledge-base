@@ -1,5 +1,7 @@
 # VALIDATION_PLAN — TASK-SCULTA-03-GEOMETRY-02
 
+> **归档状态（ARCHIVE-01）**：GEOMETRY-02 Bearing Housing 阶段 A 为 `ACCEPTED / ARCHIVED`，最终归档基线 `a068e886bad6c0c1a49e3d9a1681def07b7f579f`；FIX-01～FIX-04 全部通过，独立审核通过。归档仅固化判定规则与验证工具准备，**阶段 B 未启动、未完成**。Sculta 建模、GLB 生成、几何质量验证、水密性/非流形检查、Blender 导入、Three.js 解析、WebGL 渲染全部保持 `NOT_TESTED`。
+
 阶段 A 只定义判定规则；**本文件不包含任何实测结果**。阶段 B 后才允许填写观测值。
 
 ## 1. 数据来源与独立性

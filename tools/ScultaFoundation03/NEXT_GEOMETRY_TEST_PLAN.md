@@ -64,10 +64,11 @@
 | 序 | 模型 | 任务编号 | 状态 | 验收摘要 | 最终任务 HEAD |
 |---:|---|---|---|---|---|
 | 1 | 法兰 | TASK-SCULTA-03-GEOMETRY-01 | ARCHIVED（技术验收完成并归档）| 阶段 A/B 独立验收通过；几何 17/17 OBSERVED；Blender 4.5.10 导入通过；Three.js 0.160.0 解析通过；WebGL NOT_TESTED | `7fd971db6d7afff08d367627bd2f7e37da8db5ac` |
-| 2 | 轴承座 | — | 未开始 | 未创建任务，未执行验证 | — |
+| 2 | 轴承座 | TASK-SCULTA-03-GEOMETRY-02 | ARCHIVED（阶段 A 技术准备完成并归档）| Stage A `ACCEPTED / ARCHIVED`；FIX-01～FIX-04 全通过、独立审核通过；静态检查 30/30、版本策略单测两侧各 30/30、FIX-01 合成 10/10；阶段 B 未启动，建模/GLB/几何/Blender/Three.js/WebGL 全 `NOT_TESTED` | `a068e886bad6c0c1a49e3d9a1681def07b7f579f` |
 | 3 | 管道弯头 | — | 未开始 | 未创建任务，未执行验证 | — |
 | 4 | 机械壳体 | — | 未开始 | 未创建任务，未执行验证 | — |
 
 - 状态口径：法兰结论只覆盖本任务的尺寸、拓扑、GLB 导出、Blender 导入与 Three.js 解析；不得扩大为 Sculta 全部几何能力通过。
+- 轴承座状态口径：序号 2 的 `ARCHIVED` 仅指阶段 A 技术准备与验证工具通过；不等于模型建模成功或几何验证成功，阶段 B 全部 `NOT_TESTED`。
 - 尺寸依据：Sculta observation 与 GLB 独立几何观测。Blender 历史 `size_mm` 字段错误已在 `geometry/flange-01/VALIDATION_REPORT.md` 披露，不作为尺寸测量证据。
 - 归档提交 SHA 见交付报告；本表不写入归档分支提交哈希。
