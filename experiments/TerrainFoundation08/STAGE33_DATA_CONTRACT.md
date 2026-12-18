@@ -52,7 +52,7 @@
 | 字段 | 含义 | 单位 | 约束 |
 |---|---|---|---|
 | `t_start_s`, `t_end_s` | 起止物理时间 | s | 总模拟时长；动画加速比另记 |
-| `dt_ice_s` | 冰流/冰厚名义时间步 | s | 受动态稳定性上限约束；不足时自动切子步。**FIX-03 上限口径：离散通量 Jacobian 行和 `R_max` → `dt ≤ safety·2/R_max`（切线口径、经验性保守界限），不是割线扩散 `dx²/(2D)`；非无条件稳定保证** |
+| `dt_ice_s` | 冰流/冰厚名义时间步 | s | 受动态稳定性上限约束；不足时自动切子步。**FIX-04 上限口径：完整离散通量 Jacobian（扰动所有状态，含滑动链 i±2 五点依赖）行和 `R_max` → `dt ≤ safety·2/R_max`（`safety=0.2`）。定位为经验性保守步长控制策略，非割线扩散、非严格/无条件稳定保证（见实现说明 §3.8）** |
 | `dt_ero_s` | 侵蚀步（实现保留字段） | s | 当前实现每个实际子步均计算侵蚀，本字段不作为跳过依据 |
 | `ero_stride` | 基底刷新 stride | 整数 | 必须为正整数；`>1` 时**侵蚀/碎屑仍每子步累计**，仅把基底更新延迟到 stride 边界（用累计区间侵蚀深度）；末步强制 flush |
 | `max_substeps_per_step` | 单主步最大子步数 | 整数 | 必须为正整数；超过则明确报错（`stability.failed=true`），不静默继续 |
@@ -63,6 +63,7 @@
 | `ablation_zone` | 消融区定义 | 表达式/掩膜 | `ḃ<0` |
 | `boundary_flux_in_m2_s` | 上游/侧边界流入通量 | m² s⁻¹ | 进冰量账本；无流入则 0 |
 | `boundary_flux_out_m2_s` | 下游/出口流出通量 | m² s⁻¹ | 由 `q_i·n` 计算并出账 |
+| `boundary.{left,right}.type` | 边界类型 | 枚举 | `closed`（面通量=0）/ `flux`（固定 `value_m2_s`）/ `open`（复制相邻内部面通量）。**FIX-04：由 `grid.applyBoundaryFlux` 统一实现，求解器推进与稳定性估计共用，禁止稳定性估计单方面固定置零边界面** |
 | `no_ice_rule` | 无冰区处理 | 字符串 | `H=0 ⇒ q_i=0,u_b=0,Ė_g=0` |
 | `random_seed` | 随机种子 | 整数/null | 仅概念/扰动过程使用；默认 null（确定性） |
 | `clamp_records` | 夹零事件记录 | 数组 | 冰厚/侵蚀/沉积夹零的体积诊断，不进守恒 |
@@ -117,7 +118,7 @@
 | 过程场 | `smb_m_s`、`erosion_rate_m_s`、`deposition_thickness_m` |
 | 账本 | §4 全部字段（逐步/总账） |
 | 时间序列快照 | 每帧含 `time_s`、状态场、`volume_m3`、`ice_residual_now_m3`、`ledgers.{ice,erosion,sediment}`（**当前时刻**累计快照，非最终账本复制）、`diagnostics.*`（过程场）、末帧 `final=true` 且账本=总账 |
-| 稳定性诊断 | `stability.{dtLimitInitial,dtLimitMin_s,dtActualMax_s,dtLimitGlenSecantOnlyInitial(仅参考,禁作步长依据),nSubstepsTotal,maxSubstepsPerStep,substepEvents,maxDtToLimitRatio,Rmax,tangentRatioMax,basis,failed,failureReason}`；`maxDtToLimitRatio ≤ 1`；`basis='FIX-03 empirical conservative Jacobian row-sum (tangent, not secant)'` |
+| 稳定性诊断 | `stability.{dtLimitInitial,dtLimitMin_s,dtActualMax_s,dtLimitGlenSecantOnlyInitial(仅参考,禁作步长依据),nSubstepsTotal,maxSubstepsPerStep,substepEvents,maxDtToLimitRatio,Rmax,tangentRatioMax,basis,failed,failureReason}`；`maxDtToLimitRatio ≤ 1`；`basis='FIX-03 empirical conservative Jacobian row-sum (tangent, not secant)'`。**FIX-04 补充：`jacobianStability()` 返回 `supportRadius`（实测依赖半径：Glen=1、滑动=2）、`structure[i].deps`（每行非零依赖列）、`J`（完整 Jacobian），用于独立核对完整性；`grid.applyBoundaryFlux` 为共享边界实现。** |
 | 元数据 | `version`、`schema_version`、`params`、`source_refs`、`truth_label`（P0/P1/P2）、`status`（PLANNED/…）、`time_acceleration_ratio`、`seed`、`hash` |
 
 > 速度/通量口径（强制）：`ub_magnitude_m_s` 是标量大小；`ux/uy_velocity_m_s` 是向量分量，方向由底部驱动剪应力向量 `τ_b_vector`（沿冰面下坡 `ê_↓ = -∇s/|∇s|`）确定。约束 `q_slide = H·u_b_vector`、`q_i = q_def + q_slide` 为**向量关系**；禁止把二维标量速度直接当作向量参与通量计算。1D 必须保留有符号 `q_x`（与 `-∂s/∂x` 同号），不得用 `|q_x|` 覆盖方向。

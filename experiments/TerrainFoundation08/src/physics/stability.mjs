@@ -1,30 +1,45 @@
-// Stage33 FIX-03：非线性冰流通量的显式稳定性界限（切线口径 + 离散 Jacobian 行和）。
+// Stage33 FIX-04：非线性冰流通量的显式稳定性界限（完整离散 Jacobian 口径）。
 //
-// 背景与推导（详见 STAGE33_IMPLEMENTATION.md §3.1）：
-//   q_def(face)  = -C_g H_f^(n+2) |g|^(n-1) g,      C_g = 2A/(n+2)(rho g)^n
-//   q_slide(face)= -D_s(g) g,  D_s = H C_s (rho g H)^p_s |g|^(p_s-1) / N^q_s
-//   割线扩散系数：D_sec = -q/g = C H^k |g|^(k-1)（halo 平均值）
-//   切线扩散系数：T = d(-q)/dg = exponent * D_sec   ← 显式格式真正需要的是切线
-//     T_def_g = n * D_def_sec
-//     T_slide_g = p_s * D_slide_sec
-//   另需计入冰厚依赖（面冰厚 min、滑动前因子 H^(p+1)/N^q）：
-//     T_H = |∂(-q)/∂H| * dx （量纲 m²/s，与 T_g 同阶）→ 保守并入。
+// ============ 离散通量依赖范围（A 阶段重新推导） ============
+// 网格：单元中心 H[0..n-1]，面 q[0..n]。F_i = -(q[i+1]-q[i])/dx。
 //
-//   离散更新 F_i(H) = -(q_{i+1}-q_i)/dx，Jacobian J_ij = ∂F_i/∂H_j。
-//   对显式 Euler，谱半径上界用 Gershgorin 行和 R = max_i Σ_j |J_ij|；
-//   稳定条件 dt <= 2/R（特征值实部 <=0），再乘安全系数 safety < 1。
-//   这是【经验性保守稳定性界限】，不是无条件稳定证明：非线性项、面冰厚 min、
-//   边界通量、SMB/底融均未进入严格全局谱分析。
+// [Glen 变形通量] q_def(面 j) = -C H_f^(n+2)|g_f|^(n-1) g_f
+//   H_f[j] = min(H[j-1],H[j])（faceThickness）
+//   g_f[j] = (s[j]-s[j-1])/dx，s = bed + H（slopeFace1D）
+//   => q_def[j] 依赖 H[j-1], H[j]
+//   => F_i 依赖 q[i],q[i+1] => H[i-1],H[i],H[i+1]  （三对角，i±1）
 //
-// 数值依据：n=3 时切线是割线的 3 倍；FIX-02 用割线口径会低估 3 倍，
-//   本模块改为数值 Jacobian 行和（含切线+冰厚依赖），比割线更保守且不依赖解析简化。
+// [底部滑动通量] 计算链：
+//   (1) g_c[i] = slopeCenter1D(s)[i] = (s[i+1]-s[i-1])/(2dx)  => 依赖 H[i-1],H[i+1]
+//   (2) q_sc[i] = slidingAtCenter(H[i], g_c[i]) 的 q_slide_x => 依赖 H[i],H[i-1],H[i+1]
+//   (3) q_slide(面 j) = 0.5*(q_sc[j-1]+q_sc[j])（qSlideFaceFromCenters）
+//       => 依赖中心 j-1,j => H[j-2],H[j-1],H[j],H[j+1]
+//   (4) F_i 依赖面 i,i+1 => H[i-2],H[i-1],H[i],H[i+1],H[i+2]  （五点，i±2）
+//   注意：滑动链【不是】三对角。FIX-03 仅扰动 i±1，漏掉 i±2，系统性低估行和。
+//
+// 因此完整依赖模板：有滑动时半径 R=2（五点），仅 Glen 时 R=1（三点）。
+// 本模块用【完整扰动所有状态变量 j=0..n-1】构造 J_ij=∂F_i/∂H_j，
+// 不预设任何稀疏模板；结构由数值结果自行显现（i±2 非零、i±3 为零）。
+//
+// ============ 稳定性判据的数学依据（B 阶段审查，见实现文档 §3.7） ============
+// 显式 Euler：H^{k+1}=H^k+dt F(H^k)，线性化 δ^{k+1}=(I+dt J)δ^k。
+// 稳定需 ρ(I+dt J)≤1。Gershgorin 行和 R_max=max_i Σ_j|J_ij| 给出 |λ|≤R_max 的【模上界】，
+// 但 J 因 min 分支、有效压力、边界处理【不保证实谱】，可能存在复特征值；
+// 对复特征值，|1+dt λ|≤1 的充分条件并非 dt≤2/R_max。
+// 故 dt<=safety*2/R_max（safety=0.2）是【经验性保守步长控制策略】，
+// 其适用范围由 fix04_timestep_scan.mjs 的时间步扫描实证界定，
+// 不宣称无条件稳定或严格数学保证。
+//
+// 割线/切线口径（诊断用，不用于定步长）：
+//   D_sec=-q/g；切线 d(-q)/dg=exponent*D_sec（Glen=n，滑动=p_s）。
+//   n=3 时割线低估约束约 3 倍，故定步长只用 Jacobian 行和，不用割线。
 
 import { qDefFace, glenCoefficient, faceThickness } from './glen.mjs';
 import { slidingAtCenter, qSlideFaceFromCenters } from './sliding.mjs';
-import { surfaceFromBedH, slopeCenter1D, slopeFace1D } from '../grid.mjs';
+import { surfaceFromBedH, slopeCenter1D, slopeFace1D, applyBoundaryFlux } from '../grid.mjs';
 
-// 与 solver._substep 完全同口径的离散面通量（内部面；边界面置 0）。
-// 仅通量部分：SMB/basal_melt 不依赖 H 的散度耦合，稳定性只看通量 Jacobian。
+// 与 solver._substep 完全同口径的面通量（含边界处理）。
+// 仅通量部分：SMB/basal_melt 不进入通量散度 Jacobian。
 export function faceFlux(H, bed, dx, p, c) {
   const n = H.length;
   const s = surfaceFromBedH(bed, H);
@@ -38,6 +53,8 @@ export function faceFlux(H, bed, dx, p, c) {
   }
   const q = new Array(n + 1).fill(0);
   for (let j = 1; j < n; j++) q[j] = qDef[j] + qSlide[j];
+  // FIX-04 B2：与 solver 共用边界函数（closed/flux/open 一致），不再固定置 0。
+  applyBoundaryFlux(q, c.boundary, n);
   return q;
 }
 
@@ -50,40 +67,69 @@ export function fluxDivergence(H, bed, dx, p, c) {
   return F;
 }
 
-// 数值 Jacobian 的 Gershgorin 行和（中心差分；只取三对角耦合 i-1,i,i+1）。
-// 返回 { rowSums, Rmax, dtLimit, nFinite }。
-// dtLimit = safety * 2 / Rmax；Rmax=0 时返回 Infinity（无扩散耦合）。
+// 依赖半径（A 阶段推导）：仅 Glen => 1（三对角）；有滑动 => 2（五点）。
+// 供测试交叉核对"结构随过程开关改变"用；生产 Jacobian 仍完整扰动所有变量。
+export function dependencyRadius(p, c) {
+  return (c.modules.sliding && p.sliding_C > 0) ? 2 : 1;
+}
+
+// 完整数值 Jacobian（FIX-04 A3）：扰动 j=0..n-1 全部状态，得到 J_ij = ∂F_i/∂H_j。
+// 返回：
+//   J             完整矩阵 J[i][j]
+//   rowSums       Gershgorin 行和 Σ_j |J_ij|
+//   Rmax          max 行和
+//   dtLimit       safety * 2 / Rmax（Rmax=0 => Infinity）
+//   structure[i]  { deps:[列], maxOffset:|最远依赖列-i| }
+//   supportRadius 实际观测到的最大 |j-i|（非零项），应 <= 理论 R（1 或 2）
+// 说明：dt=safety*2/R 是经验性保守界限，不是无条件稳定证明（见实现文档 §3.8）。
+export function fullJacobian(H, bed, dx, p, c, eps = 1e-7) {
+  const n = H.length;
+  const base = fluxDivergence(H, bed, dx, p, c);
+  const J = Array.from({ length: n }, () => new Array(n).fill(0));
+  for (let k = 0; k < n; k++) {
+    const d = eps * Math.max(1, Math.abs(H[k]));
+    const Hp = H.slice(); Hp[k] += d;
+    const Fp = fluxDivergence(Hp, bed, dx, p, c);
+    for (let i = 0; i < n; i++) {
+      const v = (Fp[i] - base[i]) / d;
+      if (!Number.isFinite(v)) throw new Error(`Jacobian 非有限项 (i=${i},k=${k})`);
+      J[i][k] = v;
+    }
+  }
+  return J;
+}
+
+// 生产稳定性入口：完整 Jacobian 行和 + 安全系数。
+// 同时给出结构诊断（依赖列、支撑半径），供独立测试核对。
 export function jacobianStability(H, bed, dx, p, c, safety = 0.2) {
   const n = H.length;
   const eps = 1e-7;
-  const base = fluxDivergence(H, bed, dx, p, c);
+  const J = fullJacobian(H, bed, dx, p, c, eps);
   const rowSums = new Array(n).fill(0);
-  let Rmax = 0;
+  const structure = new Array(n);
+  let Rmax = 0, supportRadius = 0;
+  const zeroTol = 1e-11 * Math.max(1, Math.max(...J.flat().map(Math.abs)));
   for (let i = 0; i < n; i++) {
     let row = 0;
-    for (const k of [i - 1, i, i + 1]) {
-      if (k < 0 || k >= n) continue;
-      const d = eps * Math.max(1, Math.abs(H[k]));
-      const Hp = H.slice(); Hp[k] += d;
-      const Hm = H.slice(); Hm[k] = Math.max(0, Hm[k] - d);
-      const span = Hp[k] - Hm[k];
-      if (!(span > 0)) continue;
-      const Fp = fluxDivergence(Hp, bed, dx, p, c)[i];
-      const Fm = fluxDivergence(Hm, bed, dx, p, c)[i];
-      if (!Number.isFinite(Fp)) throw new Error(`Jacobian 正扰动产生非有限值 (i=${i},k=${k})`);
-      if (!Number.isFinite(Fm)) throw new Error(`Jacobian 负扰动产生非有限值 (i=${i},k=${k})`);
-      row += Math.abs((Fp - Fm) / span);
+    const deps = [];
+    for (let j = 0; j < n; j++) {
+      const v = J[i][j];
+      row += Math.abs(v);
+      if (Math.abs(v) > zeroTol) {
+        deps.push(j);
+        supportRadius = Math.max(supportRadius, Math.abs(j - i));
+      }
     }
     rowSums[i] = row;
+    structure[i] = { deps, maxOffset: deps.length ? Math.max(...deps.map(j => Math.abs(j - i))) : 0 };
     Rmax = Math.max(Rmax, row);
   }
-  if (!(Number.isFinite(Rmax))) throw new Error('Jacobian 行和为非有限值');
+  if (!Number.isFinite(Rmax)) throw new Error('Jacobian 行和为非有限值');
   const dtLimit = Rmax > 0 ? safety * 2 / Rmax : Infinity;
-  return { rowSums, Rmax, dtLimit };
+  return { J, rowSums, Rmax, dtLimit, structure, supportRadius, safety };
 }
 
 // 解析切线扩散系数（诊断/对照：不用于确定 dt，仅用于报告与独立核对）。
-// 返回每个面 j=1..n-1 的分量：D_sec、T_g、T_H(=|∂q/∂H|*dx)、T_total。
 export function tangentDiffusivity(H, bed, dx, p, c) {
   const n = H.length;
   const s = surfaceFromBedH(bed, H);

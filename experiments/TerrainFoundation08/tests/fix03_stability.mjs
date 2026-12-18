@@ -30,15 +30,16 @@ function selfFluxDiv(H, bed, dx, p, c) {
   return F;
 }
 
-// 独立稳定性界限：前向差分 Jacobian 行和 + safety*2/Rmax。
+// 独立稳定性界限：前向差分【完整】Jacobian 行和 + safety*2/Rmax。
+// FIX-04 修正：原三点模板 [i-1,i,i+1] 漏掉滑动链的 i±2 依赖，系统性低估行和；
+// 现扰动所有状态变量 k=0..n-1，覆盖完整五点模板。测试项/断言不变，仅修正局部假设缺陷。
 function selfLimit(H, bed, dx, p, c, safety = 0.2) {
   const n = H.length;
   const base = selfFluxDiv(H, bed, dx, p, c);
   let Rmax = 0;
   for (let i = 0; i < n; i++) {
     let row = 0;
-    for (const k of [i - 1, i, i + 1]) {
-      if (k < 0 || k >= n) continue;
+    for (let k = 0; k < n; k++) {
       const d = 1e-6 * Math.max(1, Math.abs(H[k]));
       const Hp = H.slice(); Hp[k] += d;
       const Fp = selfFluxDiv(Hp, bed, dx, p, c)[i];

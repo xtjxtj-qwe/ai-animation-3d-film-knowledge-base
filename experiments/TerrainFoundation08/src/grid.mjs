@@ -38,6 +38,24 @@ export function slopeFace1D(s, dx) {
   return g;
 }
 
+// FIX-04 B2：边界面通量处理，求解器推进与稳定性估计共用同一实现，
+// 确保稳定性计算使用的离散通量与实际 _substep() 推进通量完全一致。
+//   closed：面通量置 0；flux：固定通量 value_m2_s；open：复制相邻内部面通量。
+// 直接原地修改 q（长度 n+1，面 0 与面 n 为边界面），返回 q。
+export function applyBoundaryFlux(q, boundary, n) {
+  for (const [side, faceIdx] of [['left', 0], ['right', n]]) {
+    const bc = boundary[side];
+    if (!bc) throw new Error(`缺少边界配置: ${side}`);
+    if (bc.type === 'closed') q[faceIdx] = 0;
+    else if (bc.type === 'flux') {
+      if (!Number.isFinite(bc.value_m2_s)) throw new Error(`flux 边界通量必须为有限数: ${side}`);
+      q[faceIdx] = bc.value_m2_s;
+    } else if (bc.type === 'open') q[faceIdx] = q[faceIdx === 0 ? 1 : n - 1];
+    else throw new Error(`未知边界类型: ${bc.type}`);
+  }
+  return q;
+}
+
 // 2D 下坡单位向量：ê_down = -∇s / |∇s|；|∇s|=0 时返回 [0,0]。
 // 该函数独立于 1D 求解器，供单元测试与后续 2D 使用。
 export function downslopeUnitVector2D(slopeX, slopeY) {

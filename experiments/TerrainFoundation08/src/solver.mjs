@@ -10,7 +10,7 @@
 //     碎屑每子步产生并与侵蚀同步；erosion_volume/bed_elevation_change/debris_produced 可互核。
 //  E  snapshot 携带当前时刻账本快照与过程诊断；最终帧与最终总账一致。
 
-import { makeGrid1D, surfaceFromBedH, slopeCenter1D, slopeFace1D } from './grid.mjs';
+import { makeGrid1D, surfaceFromBedH, slopeCenter1D, slopeFace1D, applyBoundaryFlux } from './grid.mjs';
 import { qDefFace, maxStableDt, glenCoefficient, faceThickness } from './physics/glen.mjs';
 import { slidingAtCenter, qSlideFaceFromCenters } from './physics/sliding.mjs';
 import { jacobianStability, tangentDiffusivity } from './physics/stability.mjs';
@@ -177,14 +177,8 @@ export class Glacier1D {
     // 总通量（面）：q_i = q_def + q_slide
     const qTotal = qDef.map((q, j) => q + qSlide[j]);
 
-    // 边界处理
-    for (const [side, faceIdx] of [['left', 0], ['right', n]]) {
-      const bc = c.boundary[side];
-      if (bc.type === 'closed') qTotal[faceIdx] = 0;
-      else if (bc.type === 'flux') qTotal[faceIdx] = bc.value_m2_s;
-      else if (bc.type === 'open') qTotal[faceIdx] = qTotal[faceIdx === 0 ? 1 : n - 1];
-      else throw new Error(`未知边界类型: ${bc.type}`);
-    }
+    // FIX-04 B2：边界处理改用 grid.applyBoundaryFlux，与稳定性估计共用同一实现。
+    applyBoundaryFlux(qTotal, c.boundary, n);
 
     // --- SMB 与底部融化（可选） ---
     let smb = new Array(n).fill(0);

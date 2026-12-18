@@ -1,9 +1,9 @@
 # Stage33 测试执行摘要（自动生成）
 
 - 环境: Node v22.23.4 / win32 / x64
-- 时间: 2026-12-18T16:53:45.360Z
-- 总计: 27 项
-- PASS: 26
+- 时间: 2026-12-18T17:11:15.412Z
+- 总计: 35 项
+- PASS: 34
 - NOT_RUN: 1
 
 | 编号 | 名称 | 状态 | 检查数 | 失败数 |
@@ -35,3 +35,11 @@
 | FIX03-STRESS | 稳定性：高坡度、高冰厚、不同网格间距 | PASS | 16 | 0 |
 | FIX03-NEARZERO | 稳定性：接近零坡度（n=1/3、p_s=1） | PASS | 10 | 0 |
 | FIX03-REJECT | 稳定性：不支持指数与子步上限明确拒绝 | PASS | 9 | 0 |
+| FIX04-STRUCT | 完整 Jacobian 结构：Glen 三点 / 滑动五点 i±2 / i±3 为零 | PASS | 7 | 0 |
+| FIX04-ROWSUM | 独立完整行和与生产行和一致（Glen/滑动/叠加） | PASS | 6 | 0 |
+| FIX04-DXSTRUCT | 不同网格间距下依赖结构稳定（i±2） | PASS | 3 | 0 |
+| FIX04-BOUNDARY | 边界处理：closed/flux/open 与 solver 同口径且结构正确 | PASS | 4 | 0 |
+| FIX04-EDGE | 冰缘无冰 / 近零坡度 / 有效压力近下限：Jacobian 有限性 | PASS | 3 | 0 |
+| FIX04-REJECT | 非法指数/边界/子步上限明确拒绝（不放宽） | PASS | 8 | 0 |
+| FIX04-SCAN | 时间步扫描：Glen/滑动/叠加 × 0.25~2.0×上限 + 小步长参考解 | PASS | 36 | 0 |
+| FIX04-SCAN-REJECT | 负向对照：超大固定步长失稳 vs 生产自适应子步避免 | PASS | 3 | 0 |

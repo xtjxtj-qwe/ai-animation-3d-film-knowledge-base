@@ -8,14 +8,14 @@
       "platform": "win32",
       "arch": "x64",
       "cpus": 8,
-      "date": "2026-12-18T16:53:45.360Z",
+      "date": "2026-12-18T17:11:15.412Z",
       "solver_sha_note": "由提交 SHA 绑定，见 STAGE33_TEST_REPORT.md",
       "external_deps": "none (Node.js built-ins only)"
     }
   },
-  "total": 27,
+  "total": 35,
   "byStatus": {
-    "PASS": 26,
+    "PASS": 34,
     "NOT_RUN": 1
   },
   "records": [
@@ -23,7 +23,7 @@
       "id": "V1",
       "name": "Glen 流律量纲与极限检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.363Z",
+      "executed_at": "2026-12-18T17:11:15.416Z",
       "checks": [
         {
           "desc": "基准 H>0 且 |gradS|>0 产生非零通量",
@@ -73,7 +73,7 @@
       "id": "V2a",
       "name": "平坦基底+常量 H0 静止基准：H 不变",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.365Z",
+      "executed_at": "2026-12-18T17:11:15.418Z",
       "checks": [
         {
           "desc": "∇s=0（平坦冰面）",
@@ -109,7 +109,7 @@
       "id": "V2b",
       "name": "对称穹顶冰体演化：允许流动、保持对称、账本一致",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.418Z",
+      "executed_at": "2026-12-18T17:11:15.446Z",
       "checks": [
         {
           "desc": "冰体发生真实扩散（不要求冰厚不变）",
@@ -152,7 +152,7 @@
       "id": "V3-1D",
       "name": "1D 冰通量沿冰面下坡（有符号）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.498Z",
+      "executed_at": "2026-12-18T17:11:15.555Z",
       "checks": [
         {
           "desc": "正坡 gradS>0 => q_def<0",
@@ -205,7 +205,7 @@
       "id": "V4",
       "name": "冰体积守恒解析账本",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.499Z",
+      "executed_at": "2026-12-18T17:11:15.556Z",
       "checks": [
         {
           "desc": "封闭边界零SMB: V_end≈V_init",
@@ -231,7 +231,7 @@
       "id": "V6",
       "name": "无冰区与边界通量检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.539Z",
+      "executed_at": "2026-12-18T17:11:15.573Z",
       "checks": [
         {
           "desc": "存在无冰区",
@@ -278,7 +278,7 @@
       "id": "V7",
       "name": "强消融下 H>=0 且夹零事件被记录",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.560Z",
+      "executed_at": "2026-12-18T17:11:15.596Z",
       "checks": [
         {
           "desc": "全程 H>=0",
@@ -313,7 +313,7 @@
       "id": "V8",
       "name": "V8 动态收敛：统一初值三组网格/时间步细化",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.571Z",
+      "executed_at": "2026-12-18T17:11:15.604Z",
       "checks": [
         {
           "desc": "C1 n=21 冰账本相对残差<1e-6",
@@ -419,7 +419,7 @@
       "id": "ANALYTIC-STEADY",
       "name": "静止平坦冰面解析解对照（独立于 V12）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.912Z",
+      "executed_at": "2026-12-18T17:11:15.741Z",
       "checks": [
         {
           "desc": "数值解与解析静止解相对 L2 误差 < 1e-12",
@@ -439,7 +439,7 @@
       "id": "V12",
       "name": "文献算例/独立参考模型对照（Bueler 2005 等温 SIA 相似解 / Glimmer-CISM 独立模型）",
       "status": "NOT_RUN",
-      "executed_at": "2026-12-18T16:53:45.934Z",
+      "executed_at": "2026-12-18T17:11:15.751Z",
       "checks": [],
       "error": null,
       "metrics": {},
@@ -449,7 +449,7 @@
       "id": "V5",
       "name": "积累/消融符号检查（ELA 上下）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.934Z",
+      "executed_at": "2026-12-18T17:11:15.754Z",
       "checks": [
         {
           "desc": "高处(z>z_ELA) SMB>0",
@@ -494,7 +494,7 @@
       "id": "M2-LEDGER",
       "name": "SMB 驱动积累/消融并分项记账",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.934Z",
+      "executed_at": "2026-12-18T17:11:15.754Z",
       "checks": [
         {
           "desc": "冰体积账本闭合",
@@ -538,7 +538,7 @@
       "id": "M3-SLIDE",
       "name": "底部滑动：标量/向量分离、方向、退化、负向",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:45.954Z",
+      "executed_at": "2026-12-18T17:11:15.761Z",
       "checks": [
         {
           "desc": "1D 正坡: ux<0, uy=0",
@@ -646,20 +646,20 @@
           "desc": "开启/关闭滑动回归差异>0",
           "pass": true,
           "detail": {
-            "diff": 4.462135389655209
+            "diff": 4.430188119854861
           }
         }
       ],
       "error": null,
       "metrics": {
-        "slide_on_off_diff_m": 4.462135389655209
+        "slide_on_off_diff_m": 4.430188119854861
       }
     },
     {
       "id": "V9",
       "name": "侵蚀量纲与非负检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:46.135Z",
+      "executed_at": "2026-12-18T17:11:15.903Z",
       "checks": [
         {
           "desc": "E>=0 且有限",
@@ -698,7 +698,7 @@
       "id": "M4-DISTINCT",
       "name": "表面消融≠基岩侵蚀；侵蚀独立改变基底",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:46.135Z",
+      "executed_at": "2026-12-18T17:11:15.903Z",
       "checks": [
         {
           "desc": "仅消融：基底不变",
@@ -743,7 +743,7 @@
       "id": "V10",
       "name": "冰碛沉积来源与体积账本检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:46.221Z",
+      "executed_at": "2026-12-18T17:11:16.044Z",
       "checks": [
         {
           "desc": "碎屑账闭合(produced=transit+deposited+export)",
@@ -780,7 +780,7 @@
       "id": "V11",
       "name": "非法参数与非法边界负向测试",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:46.355Z",
+      "executed_at": "2026-12-18T17:11:16.098Z",
       "checks": [
         {
           "desc": "A<0 拒绝（A=0 合法：关闭变形，供稳定性测试）",
@@ -855,7 +855,7 @@
       "id": "A-TIMESTEP",
       "name": "非整除终止时间：精确 t_end 与部分步账本",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:46.362Z",
+      "executed_at": "2026-12-18T17:11:16.100Z",
       "checks": [
         {
           "desc": "终止时间精确等于 t_end_s（无 Math.round 越界）",
@@ -908,13 +908,13 @@
       "id": "A-STABILITY",
       "name": "动态稳定性：含滑动上限、子步、不可行组合拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:46.372Z",
+      "executed_at": "2026-12-18T17:11:16.108Z",
       "checks": [
         {
           "desc": "A=0+滑动：稳定性上限有限且小于 dt",
           "pass": true,
           "detail": {
-            "limit": 15.765310951734381,
+            "limit": 8.606706958891893,
             "dt": 50
           }
         },
@@ -923,7 +923,7 @@
           "pass": true,
           "detail": {
             "substepEvents": 2,
-            "nSubstepsTotal": 7
+            "nSubstepsTotal": 11
           }
         },
         {
@@ -931,7 +931,7 @@
           "pass": true,
           "detail": {
             "maxDtToLimitRatio": 1,
-            "dtLimitMin_s": 15.765310951734381
+            "dtLimitMin_s": 8.606706958891893
           }
         },
         {
@@ -946,7 +946,7 @@
           "pass": true,
           "detail": {
             "t": 100,
-            "residual": 2.9103830456733704e-11
+            "residual": 0
           }
         },
         {
@@ -955,7 +955,7 @@
           "detail": {
             "rejected": true,
             "failed": true,
-            "reason": "稳定性无法满足：需 >10 子步（dt=50s, 当前 limit=0.022317111922692194s, sliding=true）"
+            "reason": "稳定性无法满足：需 >10 子步（dt=50s, 当前 limit=0.010558861698409432s, sliding=true）"
           }
         },
         {
@@ -964,15 +964,15 @@
           "detail": {
             "t": 100,
             "maxDtToLimitRatio": 1,
-            "dtLimitMin_s": 0.0157653109433885
+            "dtLimitMin_s": 0.008606706957228028
           }
         },
         {
           "desc": "SMB 增厚后稳定性上限变小（动态重算）",
           "pass": true,
           "detail": {
-            "lim0": 12537572.964179043,
-            "lim1": 10752037.12497996
+            "lim0": 12537569.134946516,
+            "lim1": 10752033.838694138
           }
         },
         {
@@ -983,24 +983,24 @@
       ],
       "error": null,
       "metrics": {
-        "A0_limit_s": 15.765310951734381,
-        "A0_dtActualMax_s": 18.66852947205741,
-        "A0_dtLimitMin_s": 15.765310951734381,
-        "A0_substeps": 7,
-        "A0_maxSubstepsPerStep": 4,
+        "A0_limit_s": 8.606706958891893,
+        "A0_dtActualMax_s": 10.303099022803398,
+        "A0_dtLimitMin_s": 8.606706958891893,
+        "A0_substeps": 11,
+        "A0_maxSubstepsPerStep": 6,
         "A0_maxDtToLimitRatio": 1,
         "hi_slide_ok_maxDtToLimitRatio": 1,
-        "hi_slide_reject_reason": "稳定性无法满足：需 >10 子步（dt=50s, 当前 limit=0.022317111922692194s, sliding=true）",
-        "hi_slide_ok_substeps": 361,
-        "SMB_growth_limit_before_s": 12537572.964179043,
-        "SMB_growth_limit_after_s": 10752037.12497996
+        "hi_slide_reject_reason": "稳定性无法满足：需 >10 子步（dt=50s, 当前 limit=0.010558861698409432s, sliding=true）",
+        "hi_slide_ok_substeps": 686,
+        "SMB_growth_limit_before_s": 12537569.134946516,
+        "SMB_growth_limit_after_s": 10752033.838694138
       }
     },
     {
       "id": "B-STRIDE",
       "name": "侵蚀 stride=1/2/4：每步入账、基底用累计量、碎屑一致",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:48.945Z",
+      "executed_at": "2026-12-18T17:11:17.355Z",
       "checks": [
         {
           "desc": "stride=1 侵蚀体积>0",
@@ -1184,7 +1184,7 @@
       "id": "E-SNAPSHOT",
       "name": "时间序列账本：快照一致、最终帧=总账、禁止复制",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:49.153Z",
+      "executed_at": "2026-12-18T17:11:17.412Z",
       "checks": [
         {
           "desc": "快照数 >= 3",
@@ -1278,14 +1278,14 @@
       "id": "FIX03-GLEN",
       "name": "稳定性：仅 Glen 变形通量（不同 n）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:49.221Z",
+      "executed_at": "2026-12-18T17:11:17.438Z",
       "checks": [
         {
           "desc": "n=1：独立界限有限且求解器上限与其一致",
           "pass": true,
           "detail": {
             "indep": 992105759068344.1,
-            "solver": 992107250532293.5
+            "solver": 992107101720704
           }
         },
         {
@@ -1327,7 +1327,7 @@
           "desc": "n=1：步长比 <=1",
           "pass": true,
           "detail": {
-            "ratio": 5.0397777027809835e-14
+            "ratio": 5.039778458724903e-14
           }
         },
         {
@@ -1335,7 +1335,7 @@
           "pass": true,
           "detail": {
             "indep": 21563425815.17169,
-            "solver": 21563475211.19989
+            "solver": 21563470273.012768
           }
         },
         {
@@ -1377,7 +1377,7 @@
           "desc": "n=2：步长比 <=1",
           "pass": true,
           "detail": {
-            "ratio": 2.3187357098187225e-9
+            "ratio": 2.318736240847822e-9
           }
         },
         {
@@ -1385,7 +1385,7 @@
           "pass": true,
           "detail": {
             "indep": 349899.5814537852,
-            "solver": 349900.65150529554
+            "solver": 349900.54460468283
           }
         },
         {
@@ -1427,7 +1427,7 @@
           "desc": "n=3：步长比 <=1",
           "pass": true,
           "detail": {
-            "ratio": 0.00014289770477676083
+            "ratio": 0.00014289774843445852
           }
         },
         {
@@ -1435,7 +1435,7 @@
           "pass": true,
           "detail": {
             "indep": 5.651526622299132,
-            "solver": 5.6515481862757815
+            "solver": 5.651546031721836
           }
         },
         {
@@ -1464,12 +1464,12 @@
           "desc": "n=4：无数值爆炸/振荡",
           "pass": true,
           "detail": {
-            "maxStepJump_m": 0.4533105593823308,
+            "maxStepJump_m": 0.45331055874902404,
             "HmaxSeries": [
-              119.9994698667738,
-              119.99884897494883,
-              119.99809361039257,
-              119.99713165741699
+              119.99946986677195,
+              119.99884897494566,
+              119.9980936103819,
+              119.99713165740309
             ]
           }
         },
@@ -1500,10 +1500,10 @@
             "tangent_over_secant": 3.511160714285714,
             "independent_Rmax": 4.031828223390495e-16,
             "independent_dt_limit_s": 992105759068344.1,
-            "solver_dt_limit_initial_s": 992107250532293.5,
+            "solver_dt_limit_initial_s": 992107101720704,
             "dt_actual_max_s": 50,
             "substeps": 4,
-            "stability_ratio": 5.0397777027809835e-14,
+            "stability_ratio": 5.039778458724903e-14,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
@@ -1527,10 +1527,10 @@
             "tangent_over_secant": 5.867914531249988,
             "independent_Rmax": 1.854992817136534e-11,
             "independent_dt_limit_s": 21563425815.17169,
-            "solver_dt_limit_initial_s": 21563475211.19989,
+            "solver_dt_limit_initial_s": 21563470273.012768,
             "dt_actual_max_s": 50,
             "substeps": 4,
-            "stability_ratio": 2.3187357098187225e-9,
+            "stability_ratio": 2.318736240847822e-9,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
@@ -1554,10 +1554,10 @@
             "tangent_over_secant": 8.209718543917434,
             "independent_Rmax": 0.000001143185134254961,
             "independent_dt_limit_s": 349899.5814537852,
-            "solver_dt_limit_initial_s": 349900.65150529554,
+            "solver_dt_limit_initial_s": 349900.54460468283,
             "dt_actual_max_s": 50,
             "substeps": 4,
-            "stability_ratio": 0.00014289770477676083,
+            "stability_ratio": 0.00014289774843445852,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
@@ -1581,8 +1581,8 @@
             "tangent_over_secant": 10.392045454545455,
             "independent_Rmax": 0.07077733623720835,
             "independent_dt_limit_s": 5.651526622299132,
-            "solver_dt_limit_initial_s": 5.6515481862757815,
-            "dt_actual_max_s": 7.3268044972658535,
+            "solver_dt_limit_initial_s": 5.651546031721836,
+            "dt_actual_max_s": 7.326801600985775,
             "substeps": 32,
             "stability_ratio": 1,
             "rejected": false,
@@ -1590,7 +1590,7 @@
             "finite": true,
             "negative_thickness": false,
             "oscillation": false,
-            "max_step_jump_m": 0.4533105593823308
+            "max_step_jump_m": 0.45331055874902404
           }
         ]
       }
@@ -1599,13 +1599,13 @@
       "id": "FIX03-SLIDE",
       "name": "稳定性：仅滑动通量 A=0（不同 p_s、q_s）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:49.356Z",
+      "executed_at": "2026-12-18T17:11:17.682Z",
       "checks": [
         {
           "desc": "p_s=1,q_s=0：A=0 时独立界限仍有限（非 Infinity）",
           "pass": true,
           "detail": {
-            "indep": 945302.7235905421
+            "indep": 794456.643789212
           }
         },
         {
@@ -1648,14 +1648,14 @@
           "desc": "p_s=1,q_s=0：步长比 <=1",
           "pass": true,
           "detail": {
-            "ratio": 0.00002115722695264021
+            "ratio": 0.000025174423598968897
           }
         },
         {
           "desc": "p_s=2,q_s=1：A=0 时独立界限仍有限（非 Infinity）",
           "pass": true,
           "detail": {
-            "indep": 24246365.422770448
+            "indep": 20293185.939365808
           }
         },
         {
@@ -1698,14 +1698,14 @@
           "desc": "p_s=2,q_s=1：步长比 <=1",
           "pass": true,
           "detail": {
-            "ratio": 8.24864038107584e-7
+            "ratio": 9.855519029070532e-7
           }
         },
         {
           "desc": "p_s=3,q_s=1：A=0 时独立界限仍有限（非 Infinity）",
           "pass": true,
           "detail": {
-            "indep": 1508.9085935583719
+            "indep": 1262.8948244104288
           }
         },
         {
@@ -1748,14 +1748,14 @@
           "desc": "p_s=3,q_s=1：步长比 <=1",
           "pass": true,
           "detail": {
-            "ratio": 0.01325455875825875
+            "ratio": 0.015836617240239794
           }
         },
         {
           "desc": "p_s=3,q_s=2：A=0 时独立界限仍有限（非 Infinity）",
           "pass": true,
           "detail": {
-            "indep": 815269588.19052
+            "indep": 681377045.1716442
           }
         },
         {
@@ -1798,7 +1798,7 @@
           "desc": "p_s=3,q_s=2：步长比 <=1",
           "pass": true,
           "detail": {
-            "ratio": 2.45316707431136e-8
+            "ratio": 2.935230667638883e-8
           }
         }
       ],
@@ -1820,12 +1820,12 @@
             "tangent_T_H_max": 0.01071252,
             "secant_D_max": 0.003213756,
             "tangent_over_secant": 4.333333333333333,
-            "independent_Rmax": 4.2314487202647693e-7,
-            "independent_dt_limit_s": 945302.7235905421,
-            "solver_dt_limit_initial_s": 945303.467452014,
+            "independent_Rmax": 5.034887720142591e-7,
+            "independent_dt_limit_s": 794456.643789212,
+            "solver_dt_limit_initial_s": 794457.1172155524,
             "dt_actual_max_s": 20,
             "substeps": 5,
-            "stability_ratio": 0.00002115722695264021,
+            "stability_ratio": 0.000025174423598968897,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
@@ -1848,12 +1848,12 @@
             "tangent_T_H_max": 0.00021425040000000003,
             "secant_D_max": 0.00006427512,
             "tangent_over_secant": 5.333333333333334,
-            "independent_Rmax": 1.649731797015435e-8,
-            "independent_dt_limit_s": 24246365.422770448,
-            "solver_dt_limit_initial_s": 24246420.108075403,
+            "independent_Rmax": 1.9711049866450916e-8,
+            "independent_dt_limit_s": 20293185.939365808,
+            "solver_dt_limit_initial_s": 20293198.09642353,
             "dt_actual_max_s": 20,
             "substeps": 5,
-            "stability_ratio": 8.24864038107584e-7,
+            "stability_ratio": 9.855519029070532e-7,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
@@ -1876,12 +1876,12 @@
             "tangent_T_H_max": 3.4427425425119997,
             "secant_D_max": 0.6885485085024,
             "tangent_over_secant": 7.999999999999999,
-            "independent_Rmax": 0.00026509226715761697,
-            "independent_dt_limit_s": 1508.9085935583719,
-            "solver_dt_limit_initial_s": 1508.9148092189978,
+            "independent_Rmax": 0.00031673263067392526,
+            "independent_dt_limit_s": 1262.8948244104288,
+            "solver_dt_limit_initial_s": 1262.8959642455288,
             "dt_actual_max_s": 20,
             "substeps": 5,
-            "stability_ratio": 0.01325455875825875,
+            "stability_ratio": 0.015836617240239794,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
@@ -1904,12 +1904,12 @@
             "tangent_T_H_max": 0.000004285008,
             "secant_D_max": 0.0000012855024,
             "tangent_over_secant": 6.333333333333334,
-            "independent_Rmax": 4.906352521842433e-10,
-            "independent_dt_limit_s": 815269588.19052,
-            "solver_dt_limit_initial_s": 815272641.208683,
+            "independent_Rmax": 5.870464859866785e-10,
+            "independent_dt_limit_s": 681377045.1716442,
+            "solver_dt_limit_initial_s": 681377454.2662474,
             "dt_actual_max_s": 20,
             "substeps": 5,
-            "stability_ratio": 2.45316707431136e-8,
+            "stability_ratio": 2.935230667638883e-8,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
@@ -1924,24 +1924,24 @@
       "id": "FIX03-COUPLED",
       "name": "稳定性：Glen + 滑动叠加（行和保守性）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:49.478Z",
+      "executed_at": "2026-12-18T17:11:17.927Z",
       "checks": [
         {
           "desc": "叠加后独立行和 >= 单一机制行和",
           "pass": true,
           "detail": {
-            "coupled": 0.058197519661370045,
+            "coupled": 0.10518656627513553,
             "glen": 8.505968688454864e-7,
-            "slide": 0.05819713672435568
+            "slide": 0.10518618333809406
           }
         },
         {
           "desc": "叠加后独立上限 <= 单一机制最严上限",
           "pass": true,
           "detail": {
-            "coupled": 6.873145149955752,
+            "coupled": 3.802766970771949,
             "glen": 470258.0207506751,
-            "slide": 6.87319037523368
+            "slide": 3.802780814988813
           }
         },
         {
@@ -1962,13 +1962,13 @@
           "desc": "coupled：无数值爆炸/振荡",
           "pass": true,
           "detail": {
-            "maxStepJump_m": 1.242798306809128,
+            "maxStepJump_m": 1.2310056057808936,
             "HmaxSeries": [
-              99.59445426267477,
-              99.14859622164046,
-              98.7979159452166,
-              98.48004462138641,
-              98.14270944934854
+              99.59162580028321,
+              99.14574150502229,
+              98.79215843029026,
+              98.47457676440224,
+              98.13858223857989
             ]
           }
         },
@@ -1983,23 +1983,23 @@
       "error": null,
       "metrics": {
         "glen_Rmax": 8.505968688454864e-7,
-        "slide_Rmax": 0.05819713672435568,
-        "coupled_Rmax": 0.058197519661370045,
-        "coupled_limit_s": 6.873145149955752
+        "slide_Rmax": 0.10518618333809406,
+        "coupled_Rmax": 0.10518656627513553,
+        "coupled_limit_s": 3.802766970771949
       }
     },
     {
       "id": "FIX03-STRESS",
       "name": "稳定性：高坡度、高冰厚、不同网格间距",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:53:49.631Z",
+      "executed_at": "2026-12-18T17:11:18.299Z",
       "checks": [
         {
           "desc": "dx=50m：独立估计与求解器上限一致",
           "pass": true,
           "detail": {
-            "indep": 0.019188480019173077,
-            "solver": 0.019188514389683945
+            "indep": 0.016077004788937723,
+            "solver": 0.01607701931090185
           }
         },
         {
@@ -2020,11 +2020,11 @@
           "desc": "dx=50：无数值爆炸/振荡",
           "pass": true,
           "detail": {
-            "maxStepJump_m": 37.94139088609006,
+            "maxStepJump_m": 37.947887000035166,
             "HmaxSeries": [
-              518.1587326239261,
-              556.1001235100161,
-              574.4536844272715
+              518.1301855793645,
+              556.0780725793996,
+              574.4352666288044
             ]
           }
         },
@@ -2039,8 +2039,8 @@
           "desc": "dx=100m：独立估计与求解器上限一致",
           "pass": true,
           "detail": {
-            "indep": 0.0743555652420217,
-            "solver": 0.07435548843678834
+            "indep": 0.06261577159826037,
+            "solver": 0.06261582811852093
           }
         },
         {
@@ -2061,11 +2061,11 @@
           "desc": "dx=100：无数值爆炸/振荡",
           "pass": true,
           "detail": {
-            "maxStepJump_m": 38.571929996270114,
+            "maxStepJump_m": 38.593414404272494,
             "HmaxSeries": [
-              514.5771198087671,
-              553.1490498050372,
-              571.8482924389849
+              514.4733559515702,
+              553.0667703558427,
+              571.7788532795862
             ]
           }
         },
@@ -2080,8 +2080,8 @@
           "desc": "dx=200m：独立估计与求解器上限一致",
           "pass": true,
           "detail": {
-            "indep": 0.2799277974838537,
-            "solver": 0.27992651158772536
+            "indep": 0.23794041507554473,
+            "solver": 0.237940629738962
           }
         },
         {
@@ -2102,11 +2102,11 @@
           "desc": "dx=200：无数值爆炸/振荡",
           "pass": true,
           "detail": {
-            "maxStepJump_m": 39.68165065228209,
+            "maxStepJump_m": 39.7450900392509,
             "HmaxSeries": [
-              507.9695483359817,
-              547.6511989882638,
-              566.9778290407934
+              507.65503360757697,
+              547.4001236468279,
+              566.7649687607001
             ]
           }
         },
@@ -2122,9 +2122,9 @@
           "pass": true,
           "detail": {
             "limits": [
-              0.019188480019173077,
-              0.0743555652420217,
-              0.2799277974838537
+              0.016077004788937723,
+              0.06261577159826037,
+              0.23794041507554473
             ]
           }
         }
@@ -2146,18 +2146,18 @@
             "tangent_T_H_max": 6724.466688972085,
             "secant_D_max": 13448.6452494415,
             "tangent_over_secant": 3.5000107121757367,
-            "independent_Rmax": 20.845840817006927,
-            "independent_dt_limit_s": 0.019188480019173077,
-            "solver_dt_limit_initial_s": 0.019188514389683945,
-            "dt_actual_max_s": 0.3819055511133762,
-            "substeps": 1957,
+            "independent_Rmax": 24.88025631958711,
+            "independent_dt_limit_s": 0.016077004788937723,
+            "solver_dt_limit_initial_s": 0.01607701931090185,
+            "dt_actual_max_s": 0.19267243274349352,
+            "substeps": 3827,
             "stability_ratio": 1,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
             "negative_thickness": false,
             "oscillation": false,
-            "max_step_jump_m": 37.94139088609006
+            "max_step_jump_m": 37.947887000035166
           },
           {
             "dx": 100,
@@ -2173,18 +2173,18 @@
             "tangent_T_H_max": 13448.93337794417,
             "secant_D_max": 13448.6452494415,
             "tangent_over_secant": 4.000021424351474,
-            "independent_Rmax": 5.379556980005874,
-            "independent_dt_limit_s": 0.0743555652420217,
-            "solver_dt_limit_initial_s": 0.07435548843678834,
-            "dt_actual_max_s": 1.4555826805507361,
-            "substeps": 523,
+            "independent_Rmax": 6.388166907314979,
+            "independent_dt_limit_s": 0.06261577159826037,
+            "solver_dt_limit_initial_s": 0.06261582811852093,
+            "dt_actual_max_s": 0.7412980167383469,
+            "substeps": 998,
             "stability_ratio": 1,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
             "negative_thickness": false,
             "oscillation": false,
-            "max_step_jump_m": 38.571929996270114
+            "max_step_jump_m": 38.593414404272494
           },
           {
             "dx": 200,
@@ -2200,18 +2200,18 @@
             "tangent_T_H_max": 26897.86675588834,
             "secant_D_max": 13448.6452494415,
             "tangent_over_secant": 5.000042848702948,
-            "independent_Rmax": 1.4289399037731225,
-            "independent_dt_limit_s": 0.2799277974838537,
-            "solver_dt_limit_initial_s": 0.27992651158772536,
-            "dt_actual_max_s": 4.95534866372788,
-            "substeps": 156,
+            "independent_Rmax": 1.6810931420498796,
+            "independent_dt_limit_s": 0.23794041507554473,
+            "solver_dt_limit_initial_s": 0.237940629738962,
+            "dt_actual_max_s": 2.7864618590647203,
+            "substeps": 270,
             "stability_ratio": 1,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
             "negative_thickness": false,
             "oscillation": false,
-            "max_step_jump_m": 39.68165065228209
+            "max_step_jump_m": 39.7450900392509
           }
         ]
       }
@@ -2220,7 +2220,7 @@
       "id": "FIX03-NEARZERO",
       "name": "稳定性：接近零坡度（n=1/3、p_s=1）",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:54:11.695Z",
+      "executed_at": "2026-12-18T17:11:34.727Z",
       "checks": [
         {
           "desc": "n=1 近零坡度：无 NaN/Inf/负厚/振荡",
@@ -2262,7 +2262,7 @@
           "desc": "nearzero n=1：步长比 <=1",
           "pass": true,
           "detail": {
-            "ratio": 3.1250059513991075e-10
+            "ratio": 3.750006077590304e-10
           }
         },
         {
@@ -2305,7 +2305,7 @@
           "desc": "nearzero n=3：步长比 <=1",
           "pass": true,
           "detail": {
-            "ratio": 3.125000039655423e-10
+            "ratio": 3.750000170114297e-10
           }
         }
       ],
@@ -2326,12 +2326,12 @@
             "tangent_T_H_max": 1.00000178542e-7,
             "secant_D_max": 1.0000005951400001e-7,
             "tangent_over_secant": 2.0000011902792916,
-            "independent_Rmax": 1.250002880601496e-11,
-            "independent_dt_limit_s": 31999926256.771645,
-            "solver_dt_limit_initial_s": 31999939057.7892,
+            "independent_Rmax": 1.500002880609795e-11,
+            "independent_dt_limit_s": 26666615455.924213,
+            "solver_dt_limit_initial_s": 26666623448.316772,
             "dt_actual_max_s": 10,
             "substeps": 4,
-            "stability_ratio": 3.1250059513991075e-10,
+            "stability_ratio": 3.750006077590304e-10,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
@@ -2353,12 +2353,12 @@
             "tangent_T_H_max": 1.0000000001422857e-7,
             "secant_D_max": 1.0000000000284572e-7,
             "tangent_over_secant": 2.000000000170743,
-            "independent_Rmax": 1.2500016386684242e-11,
-            "independent_dt_limit_s": 31999958050.143333,
-            "solver_dt_limit_initial_s": 31999999593.928474,
+            "independent_Rmax": 1.5000016386767233e-11,
+            "independent_dt_limit_s": 26666637534.66786,
+            "solver_dt_limit_initial_s": 26666665456.965054,
             "dt_actual_max_s": 10,
             "substeps": 4,
-            "stability_ratio": 3.125000039655423e-10,
+            "stability_ratio": 3.750000170114297e-10,
             "rejected": false,
             "rejection_reason": "",
             "finite": true,
@@ -2373,7 +2373,7 @@
       "id": "FIX03-REJECT",
       "name": "稳定性：不支持指数与子步上限明确拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-18T16:54:11.738Z",
+      "executed_at": "2026-12-18T17:11:34.797Z",
       "checks": [
         {
           "desc": "glen_n=0.5：配置校验明确拒绝",
@@ -2438,7 +2438,7 @@
           "desc": "子步上限不足被明确拒绝（非静默继续）",
           "pass": true,
           "detail": {
-            "reason": "稳定性无法满足：需 >5 子步（dt=50s, 当前 limit=0.0093570453462487s, sliding=true）"
+            "reason": "稳定性无法满足：需 >5 子步（dt=50s, 当前 limit=0.006373656063557636s, sliding=true）"
           }
         }
       ],
@@ -2452,7 +2452,1050 @@
           "sliding_q_s<0",
           "sliding_q_s>2"
         ],
-        "substep_reject_reason": "稳定性无法满足：需 >5 子步（dt=50s, 当前 limit=0.0093570453462487s, sliding=true）"
+        "substep_reject_reason": "稳定性无法满足：需 >5 子步（dt=50s, 当前 limit=0.006373656063557636s, sliding=true）"
+      }
+    },
+    {
+      "id": "FIX04-STRUCT",
+      "name": "完整 Jacobian 结构：Glen 三点 / 滑动五点 i±2 / i±3 为零",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:11:34.813Z",
+      "checks": [
+        {
+          "desc": "Glen-only：i±1 非零",
+          "pass": true,
+          "detail": {
+            "m2": 0,
+            "m1": 6.754248203697986e-8,
+            "zero": 2.4824744877000496e-7,
+            "p1": 1.4277912044717206e-7,
+            "p2": 0,
+            "m3": 0,
+            "p3": 0
+          }
+        },
+        {
+          "desc": "Glen-only：i±2 为零（无滑动链）",
+          "pass": true,
+          "detail": {
+            "m2": 0,
+            "m1": 6.754248203697986e-8,
+            "zero": 2.4824744877000496e-7,
+            "p1": 1.4277912044717206e-7,
+            "p2": 0,
+            "m3": 0,
+            "p3": 0
+          }
+        },
+        {
+          "desc": "Glen-only：生产支撑半径=1",
+          "pass": true,
+          "detail": {
+            "support": 1,
+            "theory": 1
+          }
+        },
+        {
+          "desc": "滑动：i±2 非零（FIX-03 三点假设漏项）",
+          "pass": true,
+          "detail": {
+            "m2": 0.00023124562302060764,
+            "m1": 0.00001617082049559055,
+            "zero": 0.003663346919738178,
+            "p1": 0.0010677642804657328,
+            "p2": 0.0034320863168264605,
+            "m3": 0,
+            "p3": 0
+          }
+        },
+        {
+          "desc": "滑动：i±3 为零（依赖止于五点）",
+          "pass": true,
+          "detail": {
+            "m2": 0.00023124562302060764,
+            "m1": 0.00001617082049559055,
+            "zero": 0.003663346919738178,
+            "p1": 0.0010677642804657328,
+            "p2": 0.0034320863168264605,
+            "m3": 0,
+            "p3": 0
+          }
+        },
+        {
+          "desc": "滑动：生产支撑半径=2",
+          "pass": true,
+          "detail": {
+            "support": 2,
+            "theory": 2
+          }
+        },
+        {
+          "desc": "滑动：i±2 贡献占该行 >1%（不可忽略）",
+          "pass": true,
+          "detail": {
+            "contrib": 0.43556058535458014
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "glen_interior": {
+          "m2": 0,
+          "m1": 6.754248203697986e-8,
+          "zero": 2.4824744877000496e-7,
+          "p1": 1.4277912044717206e-7,
+          "p2": 0,
+          "m3": 0,
+          "p3": 0
+        },
+        "slide_interior": {
+          "m2": 0.00023124562302060764,
+          "m1": 0.00001617082049559055,
+          "zero": 0.003663346919738178,
+          "p1": 0.0010677642804657328,
+          "p2": 0.0034320863168264605,
+          "m3": 0,
+          "p3": 0
+        },
+        "slide_i2_fraction": 0.43556058535458014
+      }
+    },
+    {
+      "id": "FIX04-ROWSUM",
+      "name": "独立完整行和与生产行和一致（Glen/滑动/叠加）",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:11:34.818Z",
+      "checks": [
+        {
+          "desc": "glen：独立 Rmax 与生产一致(<1%)",
+          "pass": true,
+          "detail": {
+            "independent": 0.0000010168419091921679,
+            "production": 0.0000010168391728210383
+          }
+        },
+        {
+          "desc": "glen：独立上限与生产一致(<1%)",
+          "pass": true,
+          "detail": {
+            "indep": 393374.8170527126,
+            "prod": 393375.87564636365
+          }
+        },
+        {
+          "desc": "slide：独立 Rmax 与生产一致(<1%)",
+          "pass": true,
+          "detail": {
+            "independent": 1.5572289644839573e-7,
+            "production": 1.5572286159337953e-7
+          }
+        },
+        {
+          "desc": "slide：独立上限与生产一致(<1%)",
+          "pass": true,
+          "detail": {
+            "indep": 2568665.296644762,
+            "prod": 2568665.871581991
+          }
+        },
+        {
+          "desc": "coupled：独立 Rmax 与生产一致(<1%)",
+          "pass": true,
+          "detail": {
+            "independent": 0.0000010408816302186136,
+            "production": 0.000001040878886591022
+          }
+        },
+        {
+          "desc": "coupled：独立上限与生产一致(<1%)",
+          "pass": true,
+          "detail": {
+            "indep": 384289.61409952934,
+            "prod": 384290.627039269
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "cases": [
+          {
+            "name": "glen",
+            "Rmax": 0.0000010168419091921679,
+            "dtLimit": 393375.87564636365,
+            "support": 1
+          },
+          {
+            "name": "slide",
+            "Rmax": 1.5572289644839573e-7,
+            "dtLimit": 2568665.871581991,
+            "support": 2
+          },
+          {
+            "name": "coupled",
+            "Rmax": 0.0000010408816302186136,
+            "dtLimit": 384290.627039269,
+            "support": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "FIX04-DXSTRUCT",
+      "name": "不同网格间距下依赖结构稳定（i±2）",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:11:34.822Z",
+      "checks": [
+        {
+          "desc": "dx=50：生产与独立支撑半径均为 2",
+          "pass": true,
+          "detail": {
+            "support": 2,
+            "st": {
+              "m2": 0.000464779538631351,
+              "m1": 0.000023238535399224457,
+              "zero": 0.0009295404864532546,
+              "p1": 0.000023238535401537422,
+              "p2": 0.00046476094782421656,
+              "m3": 0,
+              "p3": 0
+            }
+          }
+        },
+        {
+          "desc": "dx=100：生产与独立支撑半径均为 2",
+          "pass": true,
+          "detail": {
+            "support": 2,
+            "st": {
+              "m2": 0.0001161937227198151,
+              "m1": 0.000011619267700768711,
+              "zero": 0.000232385121590184,
+              "p1": 0.000011619267700768711,
+              "p2": 0.00011619139887036889,
+              "m3": 0,
+              "p3": 0
+            }
+          }
+        },
+        {
+          "desc": "dx=200：生产与独立支撑半径均为 2",
+          "pass": true,
+          "detail": {
+            "support": 2,
+            "st": {
+              "m2": 0.000029048285439074267,
+              "m1": 0.000005809633850384356,
+              "zero": 0.000058096280396967764,
+              "p1": 0.000005809633849806114,
+              "p2": 0.00002904799495731525,
+              "m3": 0,
+              "p3": 0
+            }
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "cases": [
+          {
+            "dx": 50,
+            "n": 41,
+            "support": 2,
+            "Rmax": 0.0028350987602473086
+          },
+          {
+            "dx": 100,
+            "n": 21,
+            "support": 2,
+            "Rmax": 0.0007203939473195604
+          },
+          {
+            "dx": 200,
+            "n": 11,
+            "support": 2,
+            "Rmax": 0.00018590811544719202
+          }
+        ]
+      }
+    },
+    {
+      "id": "FIX04-BOUNDARY",
+      "name": "边界处理：closed/flux/open 与 solver 同口径且结构正确",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:11:34.828Z",
+      "checks": [
+        {
+          "desc": "closed：独立 Rmax 与生产一致(<1%)",
+          "pass": true,
+          "detail": {
+            "independent": 0.0007204065468937223,
+            "production": 0.0007204058966037152
+          }
+        },
+        {
+          "desc": "flux：独立 Rmax 与生产一致(<1%)",
+          "pass": true,
+          "detail": {
+            "independent": 0.0007204065468937223,
+            "production": 0.0007204058966037152
+          }
+        },
+        {
+          "desc": "open：独立 Rmax 与生产一致(<1%)",
+          "pass": true,
+          "detail": {
+            "independent": 0.0007204065468937223,
+            "production": 0.0007204058966037152
+          }
+        },
+        {
+          "desc": "open 边界：第 0 行与 n-1 行 Jacobian 全零（通量复制）",
+          "pass": true,
+          "detail": {
+            "row0": 0,
+            "rowN": 0
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "cases": [
+          {
+            "type": "closed",
+            "Rmax": 0.0007204065468937223,
+            "row0": 0.000697168011253299,
+            "support": 2
+          },
+          {
+            "type": "flux",
+            "Rmax": 0.0007204065468937223,
+            "row0": 0.000697168011253299,
+            "support": 2
+          },
+          {
+            "type": "open",
+            "Rmax": 0.0007204065468937223,
+            "row0": 0,
+            "support": 2
+          }
+        ]
+      }
+    },
+    {
+      "id": "FIX04-EDGE",
+      "name": "冰缘无冰 / 近零坡度 / 有效压力近下限：Jacobian 有限性",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:11:34.835Z",
+      "checks": [
+        {
+          "desc": "冰缘无冰：J 全有限",
+          "pass": true,
+          "detail": {
+            "zeroCells": 13
+          }
+        },
+        {
+          "desc": "近零坡度：J 全有限",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "有效压力近下限(floor)：J 全有限",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "cases": [
+          {
+            "case": "edge",
+            "Rmax": 0.0020713000106690072
+          },
+          {
+            "case": "nearzero",
+            "Rmax": 1.5000016386767236e-11
+          },
+          {
+            "case": "pressure_floor",
+            "Rmax": 0.0001786841650908838
+          }
+        ]
+      }
+    },
+    {
+      "id": "FIX04-REJECT",
+      "name": "非法指数/边界/子步上限明确拒绝（不放宽）",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:11:34.839Z",
+      "checks": [
+        {
+          "desc": "glen_n=0.5：配置拒绝",
+          "pass": true,
+          "detail": {
+            "label": "glen_n=0.5"
+          }
+        },
+        {
+          "desc": "glen_n=4.5：配置拒绝",
+          "pass": true,
+          "detail": {
+            "label": "glen_n=4.5"
+          }
+        },
+        {
+          "desc": "sliding_p_s=0.5：配置拒绝",
+          "pass": true,
+          "detail": {
+            "label": "sliding_p_s=0.5"
+          }
+        },
+        {
+          "desc": "sliding_q_s=2.5：配置拒绝",
+          "pass": true,
+          "detail": {
+            "label": "sliding_q_s=2.5"
+          }
+        },
+        {
+          "desc": "stability_safety=1：配置拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "未知边界类型：拒绝",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "子步上限不足明确拒绝",
+          "pass": true,
+          "detail": {
+            "reason": "稳定性无法满足：需 >3 子步（dt=20s, 当前 limit=0.005854106387573176s, sliding=true）"
+          }
+        },
+        {
+          "desc": "exponentSupport 接受合法边界值",
+          "pass": true,
+          "detail": {
+            "supported": true,
+            "reasons": []
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "substep_reason": "稳定性无法满足：需 >3 子步（dt=20s, 当前 limit=0.005854106387573176s, sliding=true）"
+      }
+    },
+    {
+      "id": "FIX04-SCAN",
+      "name": "时间步扫描：Glen/滑动/叠加 × 0.25~2.0×上限 + 小步长参考解",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:11:34.842Z",
+      "checks": [
+        {
+          "desc": "glen：参考解小步长且有限",
+          "pass": true,
+          "detail": {
+            "refSteps": 320,
+            "dt": 0.31343922837622484
+          }
+        },
+        {
+          "desc": "glen ratio=0.25：上限内无 NaN/负厚/发散",
+          "pass": true,
+          "detail": {
+            "non_finite": false,
+            "negative": false,
+            "jump": 0.00033907263151888856
+          }
+        },
+        {
+          "desc": "glen ratio=0.5：上限内无 NaN/负厚/发散",
+          "pass": true,
+          "detail": {
+            "non_finite": false,
+            "negative": false,
+            "jump": 0.0006582538620989453
+          }
+        },
+        {
+          "desc": "glen ratio=1：上限内无 NaN/负厚/发散",
+          "pass": true,
+          "detail": {
+            "non_finite": false,
+            "negative": false,
+            "jump": 0.0012478508905502395
+          }
+        },
+        {
+          "desc": "glen：L2 随 dt 单调不减（一阶收敛特征）",
+          "pass": true,
+          "detail": {
+            "l2s": [
+              0.000009004440293194946,
+              0.00002032838592617397,
+              0.00004320879683697849,
+              0.00006512603737408968,
+              0.00008993473668818994
+            ]
+          }
+        },
+        {
+          "desc": "glen ratio=1.5：超上限若稳定也受控（峰值±5%、无 NaN/负厚）",
+          "pass": true,
+          "detail": {
+            "Hmax_rel_err": 0.000006555433181542417,
+            "non_finite": false
+          }
+        },
+        {
+          "desc": "glen ratio=2：超上限若稳定也受控（峰值±5%、无 NaN/负厚）",
+          "pass": true,
+          "detail": {
+            "Hmax_rel_err": 0.00000894444920109517,
+            "non_finite": false
+          }
+        },
+        {
+          "desc": "glen ratio=0.25：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 2.2737367544323206e-13
+          }
+        },
+        {
+          "desc": "glen ratio=0.5：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        },
+        {
+          "desc": "glen ratio=1：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": -2.2737367544323206e-13
+          }
+        },
+        {
+          "desc": "glen ratio=1.5：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": -2.2737367544323206e-13
+          }
+        },
+        {
+          "desc": "glen ratio=2：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        },
+        {
+          "desc": "slide：参考解小步长且有限",
+          "pass": true,
+          "detail": {
+            "refSteps": 514,
+            "dt": 0.19470803683114793
+          }
+        },
+        {
+          "desc": "slide ratio=0.25：上限内无 NaN/负厚/发散",
+          "pass": true,
+          "detail": {
+            "non_finite": false,
+            "negative": false,
+            "jump": 0.005677283264788002
+          }
+        },
+        {
+          "desc": "slide ratio=0.5：上限内无 NaN/负厚/发散",
+          "pass": true,
+          "detail": {
+            "non_finite": false,
+            "negative": false,
+            "jump": 0.01127482606879937
+          }
+        },
+        {
+          "desc": "slide ratio=1：上限内无 NaN/负厚/发散",
+          "pass": true,
+          "detail": {
+            "non_finite": false,
+            "negative": false,
+            "jump": 0.021734033770698602
+          }
+        },
+        {
+          "desc": "slide：L2 随 dt 单调不减（一阶收敛特征）",
+          "pass": true,
+          "detail": {
+            "l2s": [
+              0.00006669976287148914,
+              0.00015034787144109144,
+              0.00031889441641417177,
+              0.0004919168478661505,
+              0.0006645665757528834
+            ]
+          }
+        },
+        {
+          "desc": "slide ratio=1.5：超上限若稳定也受控（峰值±5%、无 NaN/负厚）",
+          "pass": true,
+          "detail": {
+            "Hmax_rel_err": 0.0001127722910337461,
+            "non_finite": false
+          }
+        },
+        {
+          "desc": "slide ratio=2：超上限若稳定也受控（峰值±5%、无 NaN/负厚）",
+          "pass": true,
+          "detail": {
+            "Hmax_rel_err": 0.00015203662327698057,
+            "non_finite": false
+          }
+        },
+        {
+          "desc": "slide ratio=0.25：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        },
+        {
+          "desc": "slide ratio=0.5：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        },
+        {
+          "desc": "slide ratio=1：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": -6.821210263296962e-13
+          }
+        },
+        {
+          "desc": "slide ratio=1.5：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": -4.547473508864641e-13
+          }
+        },
+        {
+          "desc": "slide ratio=2：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        },
+        {
+          "desc": "coupled：参考解小步长且有限",
+          "pass": true,
+          "detail": {
+            "refSteps": 702,
+            "dt": 0.14250237268188112
+          }
+        },
+        {
+          "desc": "coupled ratio=0.25：上限内无 NaN/负厚/发散",
+          "pass": true,
+          "detail": {
+            "non_finite": false,
+            "negative": false,
+            "jump": 0.006365597232260711
+          }
+        },
+        {
+          "desc": "coupled ratio=0.5：上限内无 NaN/负厚/发散",
+          "pass": true,
+          "detail": {
+            "non_finite": false,
+            "negative": false,
+            "jump": 0.012686610418455757
+          }
+        },
+        {
+          "desc": "coupled ratio=1：上限内无 NaN/负厚/发散",
+          "pass": true,
+          "detail": {
+            "non_finite": false,
+            "negative": false,
+            "jump": 0.025188667231702766
+          }
+        },
+        {
+          "desc": "coupled：L2 随 dt 单调不减（一阶收敛特征）",
+          "pass": true,
+          "detail": {
+            "l2s": [
+              0.000054177634569683516,
+              0.00012222565973276237,
+              0.0002595322460648765,
+              0.0003957793934686017,
+              0.0005336882370802859
+            ]
+          }
+        },
+        {
+          "desc": "coupled ratio=1.5：超上限若稳定也受控（峰值±5%、无 NaN/负厚）",
+          "pass": true,
+          "detail": {
+            "Hmax_rel_err": 0.00010868892981418474,
+            "non_finite": false
+          }
+        },
+        {
+          "desc": "coupled ratio=2：超上限若稳定也受控（峰值±5%、无 NaN/负厚）",
+          "pass": true,
+          "detail": {
+            "Hmax_rel_err": 0.00014646630725429044,
+            "non_finite": false
+          }
+        },
+        {
+          "desc": "coupled ratio=0.25：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        },
+        {
+          "desc": "coupled ratio=0.5：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": 0
+          }
+        },
+        {
+          "desc": "coupled ratio=1：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": -2.2737367544323206e-13
+          }
+        },
+        {
+          "desc": "coupled ratio=1.5：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": -2.2737367544323206e-13
+          }
+        },
+        {
+          "desc": "coupled ratio=2：体积残差在浮点容差内",
+          "pass": true,
+          "detail": {
+            "residual": -2.2737367544323206e-13
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "scenarios": [
+          {
+            "name": "glen",
+            "dt_limit_s": 6.268784567524497,
+            "ref_steps": 320,
+            "ref_Hmax": 99.98506006845693,
+            "ref_margin_m": 1000,
+            "rows": [
+              {
+                "ratio": 0.25,
+                "dt_s": 1.5671961418811242,
+                "steps": 64,
+                "l2_vs_ref": 0.000009004440293194946,
+                "Hmax": 99.98515498862879,
+                "Hmax_rel_err": 9.493435498883647e-7,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": 2.2737367544323206e-13,
+                "max_jump_m": 0.00033907263151888856,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 0.5,
+                "dt_s": 3.1343922837622484,
+                "steps": 32,
+                "l2_vs_ref": 0.00002032838592617397,
+                "Hmax": 99.98527263569235,
+                "Hmax_rel_err": 0.0000021259899756720946,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": 0,
+                "max_jump_m": 0.0006582538620989453,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 1,
+                "dt_s": 6.268784567524497,
+                "steps": 16,
+                "l2_vs_ref": 0.00004320879683697849,
+                "Hmax": 99.98550453485224,
+                "Hmax_rel_err": 0.000004445328082052731,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": -2.2737367544323206e-13,
+                "max_jump_m": 0.0012478508905502395,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 1.5,
+                "dt_s": 9.403176851286744,
+                "steps": 11,
+                "l2_vs_ref": 0.00006512603737408968,
+                "Hmax": 99.98571551383736,
+                "Hmax_rel_err": 0.000006555433181542417,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": -2.2737367544323206e-13,
+                "max_jump_m": 0.0018031419701003415,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 2,
+                "dt_s": 12.537569135048994,
+                "steps": 8,
+                "l2_vs_ref": 0.00008993473668818994,
+                "Hmax": 99.98595437974758,
+                "Hmax_rel_err": 0.00000894444920109517,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": 0,
+                "max_jump_m": 0.0024004650021112184,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              }
+            ]
+          },
+          {
+            "name": "slide",
+            "dt_limit_s": 3.8941607366229585,
+            "ref_steps": 514,
+            "ref_Hmax": 99.6865809921455,
+            "ref_margin_m": 1000,
+            "rows": [
+              {
+                "ratio": 0.25,
+                "dt_s": 0.9735401841557396,
+                "steps": 103,
+                "l2_vs_ref": 0.00006669976287148914,
+                "Hmax": 99.68810471448617,
+                "Hmax_rel_err": 0.00001528512990929645,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": 0,
+                "max_jump_m": 0.005677283264788002,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 0.5,
+                "dt_s": 1.9470803683114792,
+                "steps": 52,
+                "l2_vs_ref": 0.00015034787144109144,
+                "Hmax": 99.69001141328711,
+                "Hmax_rel_err": 0.00003441206537002121,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": 0,
+                "max_jump_m": 0.01127482606879937,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 1,
+                "dt_s": 3.8941607366229585,
+                "steps": 26,
+                "l2_vs_ref": 0.00031889441641417177,
+                "Hmax": 99.69384512467524,
+                "Hmax_rel_err": 0.00007286971282838434,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": -6.821210263296962e-13,
+                "max_jump_m": 0.021734033770698602,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 1.5,
+                "dt_s": 5.841241104934438,
+                "steps": 18,
+                "l2_vs_ref": 0.0004919168478661505,
+                "Hmax": 99.6978228762693,
+                "Hmax_rel_err": 0.0001127722910337461,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": -4.547473508864641e-13,
+                "max_jump_m": 0.032819652390671195,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 2,
+                "dt_s": 7.788321473245917,
+                "steps": 13,
+                "l2_vs_ref": 0.0006645665757528834,
+                "Hmax": 99.70173700330557,
+                "Hmax_rel_err": 0.00015203662327698057,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": 0,
+                "max_jump_m": 0.040023412982307605,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              }
+            ]
+          },
+          {
+            "name": "coupled",
+            "dt_limit_s": 2.850047453637622,
+            "ref_steps": 702,
+            "ref_Hmax": 99.54754238006058,
+            "ref_margin_m": 1000,
+            "rows": [
+              {
+                "ratio": 0.25,
+                "dt_s": 0.7125118634094055,
+                "steps": 141,
+                "l2_vs_ref": 0.000054177634569683516,
+                "Hmax": 99.54902299193331,
+                "Hmax_rel_err": 0.000014873414625180853,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": 0,
+                "max_jump_m": 0.006365597232260711,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 0.5,
+                "dt_s": 1.425023726818811,
+                "steps": 71,
+                "l2_vs_ref": 0.00012222565973276237,
+                "Hmax": 99.55088739048556,
+                "Hmax_rel_err": 0.00003360213969129071,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": 0,
+                "max_jump_m": 0.012686610418455757,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 1,
+                "dt_s": 2.850047453637622,
+                "steps": 36,
+                "l2_vs_ref": 0.0002595322460648765,
+                "Hmax": 99.55466838348462,
+                "Hmax_rel_err": 0.00007158392114635935,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": -2.2737367544323206e-13,
+                "max_jump_m": 0.025188667231702766,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 1.5,
+                "dt_s": 4.275071180456433,
+                "steps": 24,
+                "l2_vs_ref": 0.0003957793934686017,
+                "Hmax": 99.5583620959075,
+                "Hmax_rel_err": 0.00010868892981418474,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": -2.2737367544323206e-13,
+                "max_jump_m": 0.03690370110250285,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              },
+              {
+                "ratio": 2,
+                "dt_s": 5.700094907275244,
+                "steps": 18,
+                "l2_vs_ref": 0.0005336882370802859,
+                "Hmax": 99.56212274098922,
+                "Hmax_rel_err": 0.00014646630725429044,
+                "margin_m": 1000,
+                "margin_err_m": 0,
+                "volume_residual": -2.2737367544323206e-13,
+                "max_jump_m": 0.047973000084155615,
+                "negative": false,
+                "non_finite": false,
+                "reject": null
+              }
+            ]
+          }
+        ],
+        "conclusion": "经验性保守步长控制策略；本扫描比例 0.25~2.0 内上限内稳定、超上限未发散；非严格/无条件稳定证明"
+      }
+    },
+    {
+      "id": "FIX04-SCAN-REJECT",
+      "name": "负向对照：超大固定步长失稳 vs 生产自适应子步避免",
+      "status": "PASS",
+      "executed_at": "2026-12-18T17:11:34.921Z",
+      "checks": [
+        {
+          "desc": "超大固定步长（远超上限）产生 NaN/拒绝",
+          "pass": true,
+          "detail": {
+            "limit": 0.00006261836999770797,
+            "dt": 0.5,
+            "nonFinite": true,
+            "negative": false,
+            "reason": "u_b 非有限值"
+          }
+        },
+        {
+          "desc": "生产自适应子步避免失稳（干净完成）",
+          "pass": true,
+          "detail": {
+            "prodOK": true,
+            "reason": "",
+            "substeps": 4008,
+            "maxDtToLimitRatio": 1
+          }
+        },
+        {
+          "desc": "生产逐子步长 <= 当时上限（maxDtToLimitRatio<=1）",
+          "pass": true,
+          "detail": {
+            "maxDtToLimitRatio": 1,
+            "dtActualMax": 0.17261863566012256,
+            "dtLimitMin": 0.00006261836999770797
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "limit_s": 0.00006261836999770797,
+        "bad_dt_s": 0.5,
+        "bad_non_finite": true,
+        "bad_reason": "u_b 非有限值",
+        "prod_substeps": 4008,
+        "prod_dt_actual_max": 0.17261863566012256
       }
     }
   ]
