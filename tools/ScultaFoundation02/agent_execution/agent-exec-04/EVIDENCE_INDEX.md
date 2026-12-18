@@ -17,18 +17,22 @@
 | `AGENT_TASK_PROMPT.md` | 3117 | e8c1af864fe477e2fcc40c4184de4e7409419a24a300c6d86e1339294a406875 |
 | `BLENDER_VALIDATION.md` | 1190 | b40e6c443507a0f3ebd11c2fe62be366b6a75deaf559b74fab41840f8e7f49d3 |
 | `ENVIRONMENT.md` | 2332 | b4f5f92f57e7227ff39d29007a0d69f5a9acc68721a8c20bb0162b608c904377 |
+| `evidence/agent/attempt_01_failed/run_meta.json` | 931 | 405a13e82da71241c63198b40d87a16fcc377a4044ab6bc4b14ac04fd57778cf |
+| `evidence/agent/attempt_01_failed/session_summary.json` | 276 | 77c8a0d580089abdd9f081ad74bd9d3603ad9116f2f019bceac2e600130b8f2e |
+| `evidence/agent/run_meta.json` | 931 | 405a13e82da71241c63198b40d87a16fcc377a4044ab6bc4b14ac04fd57778cf |
+| `evidence/agent/session_summary.json` | 276 | 77c8a0d580089abdd9f081ad74bd9d3603ad9116f2f019bceac2e600130b8f2e |
 | `evidence/environment/environment_snapshot.json` | 3026 | 34e991749bafc7a13710c53bdcd36c25c5f3f48c88e7ee11d24abc524c2d41ea |
 | `evidence/usage/README.md` | 687 | b9e8753bb1ef6470f077616340aebf344814fc8cb5654c9c30e7057891977f81 |
-| `EXECUTION_GUIDE.md` | 3160 | 83dc0ea45b1db1b4b41355d0399a5967c1a6e54f26baa8269e3d6209327f1b10 |
-| `GAP_REGISTER.md` | 1546 | e60ca73979a04dc9dec5d3e2bc5071d8bae343635d6b274659598c677ee599f4 |
+| `EXECUTION_GUIDE.md` | 4001 | ee231f56cfbf714d069b2ff20da3a284f89be82e38b5cd91673e18754d057f2f |
+| `GAP_REGISTER.md` | 2119 | c5dc12d2772f50d1c1bce94fe048bdb3fb3c8da333b9c4a9f49cd375d5ca07a2 |
 | `GEOMETRY_VALIDATION.md` | 1567 | 9ac89dd5bf2fc2a0e6257029ab2ee61aed0044542ffb88d9e9c56f64ed044d68 |
 | `README.md` | 2659 | 1805f3d5c2b0328957536e526760797aed80cd6ac47828c85ad68dccd72b26a6 |
 | `scripts/gen_evidence_index.mjs` | 3065 | 28d1b5fdfafbc45a32e17bb74a1687239f8c3ae32e12bcfffc406ef0d8b03047 |
-| `scripts/run_agent.ps1` | 6117 | 39bd92d8e73c9abe019f5ebe5931c12902bfee285844692bae72e329104777a4 |
+| `scripts/run_agent.ps1` | 6754 | d70759cff4fb1877405c97eec74e099a187aa363ad4b7743f3f338e8042a7c8e |
 | `scripts/validate_agent_exec_04.mjs` | 12559 | 4cd5d26f8be13921a4943498c8952865264c8441d2f5d959a5a03aeefd6cc7e1 |
 | `TASK_REPORT.md` | 2268 | 08c46c685a3c9611a590c0c4afadc7c02bf9d4c6630c49a9a76830b1dd58990d |
 | `THREEJS_VALIDATION.md` | 1205 | e29d9bca79dbc0fec61d3decb3a67a4fb3c0784da764f66a235e4a88d1294654 |
 | `TOKEN_USAGE.md` | 2383 | e2a912181ee32c99b26bc1fca37c47a8a93e88287d58bb3f2a8e110ab1b36a6d |
 | `VALIDATION_REPORT.md` | 2085 | 9cc13e28447a1292c6a3a8042b835ce7df238d4a9743e488538df93f59c20d5e |
 
-合计：17 个文件，49252 字节。
+合计：21 个文件，53717 字节。

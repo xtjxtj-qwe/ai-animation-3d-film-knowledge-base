@@ -5,6 +5,14 @@
 - 用户已在本机 PowerShell 终端，且有已授权的隔离 profile：`agent-exec-02/.local/profile`。
 - 若该 profile 不可用：**立即停止**，把真实错误记录到 `evidence/agent/blocked.json`，状态记 BLOCKED；不得切换到全局凭据。
 
+## 重要：attempt_01 失败与修复（2026-12-18）
+
+首次执行输出 `session_id=UNAVAILABLE`、`exit code` 为空、`duration=1ms`，未生成 stdout/stderr。原始证据已归档到 `evidence/agent/attempt_01_failed/`（run_meta.json、session_summary.json），不覆盖、不删除。
+
+根因：`run_agent.ps1` 首版为无 BOM UTF-8 且含中文字符，PowerShell 5.1 按 ANSI 解析导致字符串字面量损坏，`node` 调用行失效（隔离测试复现：`Join-Path` 参数变空）。**与 CodeBuddy 授权、profile、CLI 无关。**
+
+修复：脚本重写为**纯 ASCII**（`non_ascii=0`，PowerShell `ParseFile` 通过），提示词仍以 UTF8 从 `AGENT_TASK_PROMPT.md` 读取。请重新执行下方命令（会覆盖 `run_meta.json`/`session_summary.json`/stdout/stderr，首次失败证据已另存归档）。
+
 ## 步骤 1：在本机终端启动真实 Agent
 
 ```powershell

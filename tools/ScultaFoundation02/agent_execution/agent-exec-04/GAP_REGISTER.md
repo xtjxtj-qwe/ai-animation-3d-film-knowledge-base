@@ -14,6 +14,12 @@
 - 状态：OPEN（环节A 为 NOT_TESTED）
 - 说明：环节A 未执行 Agent，无真实 session_id、model_id、usage、GLB、几何指标、Blender/Three.js 记录。全部待阶段B/C 用真实数据填写；平台未提供的字段标 `UNAVAILABLE`，不得估算。
 
+### SCULTA-GAP-049 — PowerShell 5.1 无 BOM UTF-8 中文脚本导致启动脚本失效（已修复待验证）
+- 状态：OPEN（修复已应用，待用户重跑环节B 验证）
+- 证据：`evidence/agent/attempt_01_failed/`（run_meta.json duration=1ms、agent_exit_code=null，无 stdout/stderr）。
+- 根因：`run_agent.ps1` 首版含中文且无 BOM，PS5.1 按 ANSI 解析损坏字符串字面量，node 调用行失效；隔离测试复现。
+- 处置：脚本改为纯 ASCII（non_ascii=0，ParseFile 通过）。与 CLI/授权无关。下一号 GAP：050。
+
 ## 保留规则
 
 - 历史 GAP 001–046 定义与状态不变。
