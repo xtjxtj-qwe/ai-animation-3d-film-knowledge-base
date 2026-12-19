@@ -113,12 +113,35 @@ async () => {
   check('QA-37', q30.mesh_info.kind === 'research_only_no_geometry' && q30.mesh_info.mesh_count === 0 && q30.mesh_info.gaps === 7, JSON.stringify(q30.mesh_info));
   check('QA-38', document.getElementById('catalogSec').style.display === 'block' && document.getElementById('catalog').textContent.includes('GAP-208'), 'catalog visible with GAP-208');
 
-  // 12. return to stage32 for final state
+  // 12. return to stage32 for final state (profile line enabled so final_state carries profile key points)
+  V.setToggle('showProfile', true);
   await V.load('stage32_payload.json', 6);
   const qf = Q();
   check('QA-39', qf.process_id === 'stage32' && qf.errors.length === 0, `final errors=${qf.errors.length}`);
 
+  // 13. capture every stage32 frame state for cross-engine comparison with Blender (WP-05)
+  const frameStates = [];
+  for (let k = 0; k < 7; k++) {
+    V.setFrame(k);
+    const qk = Q();
+    frameStates.push({
+      frame_index: qk.frame_index, source_step: qk.source_step,
+      physical_time_s: qk.physical_time_s, animation_time_s: qk.animation_time_s,
+      interpolated: qk.interpolated,
+      bed_vertex_count: qk.mesh_info.bed_vertex_count, sand_vertex_count: qk.mesh_info.sand_vertex_count,
+      x_range: qk.mesh_info.x_range, y_range: qk.mesh_info.y_range, height_range: qk.mesh_info.height_range,
+      erosion_cells: qk.mesh_info.erosion_cells, deposition_cells: qk.mesh_info.deposition_cells,
+      centroid: qk.mesh_info.centroid, wind: qk.mesh_info.wind,
+      profile: qk.mesh_info.profile,
+      frame_ledger: qk.frame_ledger, payload_hash: qk.payload_hash, source_hash: qk.source_hash,
+      truth_label: qk.truth_label, display_scale: qk.display_scale, vertical_exaggeration: qk.vertical_exaggeration,
+      errors: qk.errors.length,
+    });
+  }
+  out.stage32_frame_states = frameStates;
+  V.setFrame(6);
+  const qf2 = Q();
   out.summary = { total: out.checks.length, passed: out.checks.filter((c) => c.status === 'PASS').length, failed: out.checks.filter((c) => c.status === 'FAIL').length };
-  out.final_state = qf;
+  out.final_state = qf2;
   return JSON.stringify(out);
 }

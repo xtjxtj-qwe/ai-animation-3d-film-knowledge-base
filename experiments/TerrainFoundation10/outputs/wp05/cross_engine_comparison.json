@@ -1,0 +1,1059 @@
+{
+  "schema": "stage35-wp05-cross-engine-comparison-v1",
+  "generated_at": "2026-12-19T13:17:40.595Z",
+  "engines": {
+    "threejs": {
+      "runtime": "Chromium / WebGL2 (real browser, playwright-cli)",
+      "evidence": "experiments/TerrainFoundation10/outputs/wp04/wp04_qa.json",
+      "qa_summary": {
+        "total": 39,
+        "passed": 39,
+        "failed": 0
+      },
+      "display_scale": 1,
+      "vertical_exaggeration": 1,
+      "renderer_type": "WebGL2"
+    },
+    "blender": {
+      "version": "4.5.10 LTS",
+      "evidence": "experiments/TerrainFoundation10/outputs/wp05/blender_validate_report.json",
+      "validation_summary": {
+        "total": 104,
+        "passed": 104,
+        "failed": 0
+      },
+      "blend_path": "experiments/TerrainFoundation10/outputs/wp05/stage35_stage32.blend",
+      "blend_sha256": "7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19",
+      "coordinate_mapping": "Blender (X,Y,Z) = Three.js (x, z, y): X=x_m, Y=y_m, Z=elevation_m",
+      "vertex_precision": "float32 (tolerance 1e-5 m)"
+    },
+    "cycles": {
+      "engine": "CYCLES",
+      "device_mode_requested": "GPU",
+      "device_used": "GPU",
+      "device_names": [
+        "NVIDIA GeForce GTX 1060 6GB"
+      ],
+      "compute_device_type": "CUDA",
+      "samples": 48,
+      "denoising": true,
+      "denoiser": "OPENIMAGEDENOISE",
+      "resolution": [
+        1280,
+        720
+      ],
+      "view_transform": "AgX",
+      "look": "AgX - Medium High Contrast",
+      "exposure": 0,
+      "gamma": 1,
+      "cycles_addon_version": null
+    }
+  },
+  "shared_input": {
+    "payload_path": "experiments/TerrainFoundation10/outputs/payloads/stage32_payload.json",
+    "payload_file_sha256": "03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc",
+    "payload_hash": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+    "source_data_hash": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+    "process_id": "stage32",
+    "truth_label": "P2_EMPIRICAL_PROCESS",
+    "frames": 7,
+    "real_snapshots_only": true,
+    "interpolation_used": false,
+    "grid": {
+      "width": 20,
+      "height": 20,
+      "dx_m": 10,
+      "dy_m": 30,
+      "layout": "cell_centered"
+    }
+  },
+  "tolerance": {
+    "threejs_vs_payload": 1e-9,
+    "blender_vs_payload": 0.00001,
+    "ledger_vs_payload": 1e-9
+  },
+  "observed_max_diff": {
+    "time_s": 0,
+    "ledger_m3": 0,
+    "blender_mesh_vertex_m": 9.534317157999794e-7
+  },
+  "frame_table": [
+    {
+      "frame_index": 0,
+      "source_step": 0,
+      "physical_time_s": 0,
+      "animation_time_s": 0,
+      "interpolated": false,
+      "bed_vertex_count": 400,
+      "sand_vertex_count": 400,
+      "surface_height_range_m": [
+        20.000000047862443,
+        25.697950658897476
+      ],
+      "erosion_cells": 0,
+      "deposition_cells": 0,
+      "ledger_final_m3": 27369.305364829048,
+      "ledger_erosion_m3": 0,
+      "ledger_deposition_m3": 0,
+      "ledger_residual_m3": 0,
+      "centroid_xy_m": [
+        94.99999999999983,
+        284.99999999999966
+      ],
+      "profile_first_xyz": [
+        0,
+        20.450522223926296,
+        300
+      ],
+      "profile_last_xyz": [
+        190,
+        20.450522223926296,
+        300
+      ],
+      "threejs_blender_max_diff": {
+        "time_s": 0,
+        "ledger": 0
+      }
+    },
+    {
+      "frame_index": 1,
+      "source_step": 20,
+      "physical_time_s": 6000,
+      "animation_time_s": 0.5,
+      "interpolated": false,
+      "bed_vertex_count": 400,
+      "sand_vertex_count": 400,
+      "surface_height_range_m": [
+        20,
+        25.698775405486536
+      ],
+      "erosion_cells": 352,
+      "deposition_cells": 48,
+      "ledger_final_m3": 27333.871487244844,
+      "ledger_erosion_m3": 1.8287875906877216,
+      "ledger_deposition_m3": 0.10142722544646725,
+      "ledger_residual_m3": 1.0913936421275139e-11,
+      "centroid_xy_m": [
+        95.06976602851391,
+        285.0000000000001
+      ],
+      "profile_first_xyz": [
+        0,
+        20.45,
+        300
+      ],
+      "profile_last_xyz": [
+        190,
+        20.45049378778931,
+        300
+      ],
+      "threejs_blender_max_diff": {
+        "time_s": 0,
+        "ledger": 0
+      }
+    },
+    {
+      "frame_index": 2,
+      "source_step": 40,
+      "physical_time_s": 12000,
+      "animation_time_s": 1,
+      "interpolated": false,
+      "bed_vertex_count": 400,
+      "sand_vertex_count": 400,
+      "surface_height_range_m": [
+        20,
+        25.699599510961264
+      ],
+      "erosion_cells": 238,
+      "deposition_cells": 46,
+      "ledger_final_m3": 27301.312709179227,
+      "ledger_erosion_m3": 1.6351995764592282,
+      "ledger_deposition_m3": 0.09985015433224548,
+      "ledger_residual_m3": 0,
+      "centroid_xy_m": [
+        95.12641121221314,
+        285.00000000000006
+      ],
+      "profile_first_xyz": [
+        0,
+        20.45,
+        300
+      ],
+      "profile_last_xyz": [
+        190,
+        20.450465364462257,
+        300
+      ],
+      "threejs_blender_max_diff": {
+        "time_s": 0,
+        "ledger": 0
+      }
+    },
+    {
+      "frame_index": 3,
+      "source_step": 60,
+      "physical_time_s": 18000,
+      "animation_time_s": 1.5,
+      "interpolated": false,
+      "bed_vertex_count": 400,
+      "sand_vertex_count": 400,
+      "surface_height_range_m": [
+        20,
+        25.700421276747043
+      ],
+      "erosion_cells": 210,
+      "deposition_cells": 44,
+      "ledger_final_m3": 27270.605700302127,
+      "ledger_erosion_m3": 1.634651361336258,
+      "ledger_deposition_m3": 0.09929998827558423,
+      "ledger_residual_m3": -1.0913936421275139e-11,
+      "centroid_xy_m": [
+        95.17851008751842,
+        284.9999999999999
+      ],
+      "profile_first_xyz": [
+        0,
+        20.45,
+        300
+      ],
+      "profile_last_xyz": [
+        190,
+        20.450436953750565,
+        300
+      ],
+      "threejs_blender_max_diff": {
+        "time_s": 0,
+        "ledger": 0
+      }
+    },
+    {
+      "frame_index": 4,
+      "source_step": 80,
+      "physical_time_s": 24000,
+      "animation_time_s": 2,
+      "interpolated": false,
+      "bed_vertex_count": 400,
+      "sand_vertex_count": 400,
+      "surface_height_range_m": [
+        20,
+        25.701241098901015
+      ],
+      "erosion_cells": 206,
+      "deposition_cells": 44,
+      "ledger_final_m3": 27239.898688234207,
+      "ledger_erosion_m3": 1.6338915881827416,
+      "ledger_deposition_m3": 0.09854054983973416,
+      "ledger_residual_m3": -1.4551915228366852e-11,
+      "centroid_xy_m": [
+        95.22730276611279,
+        285
+      ],
+      "profile_first_xyz": [
+        0,
+        20.45,
+        300
+      ],
+      "profile_last_xyz": [
+        190,
+        20.450408555721605,
+        300
+      ],
+      "threejs_blender_max_diff": {
+        "time_s": 0,
+        "ledger": 0
+      }
+    },
+    {
+      "frame_index": 5,
+      "source_step": 100,
+      "physical_time_s": 30000,
+      "animation_time_s": 2.5,
+      "interpolated": false,
+      "bed_vertex_count": 400,
+      "sand_vertex_count": 400,
+      "surface_height_range_m": [
+        20,
+        25.702061131489096
+      ],
+      "erosion_cells": 200,
+      "deposition_cells": 44,
+      "ledger_final_m3": 27209.191683548914,
+      "ledger_erosion_m3": 1.6331152741399284,
+      "ledger_deposition_m3": 0.09776777641928797,
+      "ledger_residual_m3": 7.275957614183426e-12,
+      "centroid_xy_m": [
+        95.27420681755346,
+        285.00000000000017
+      ],
+      "profile_first_xyz": [
+        0,
+        20.45,
+        300
+      ],
+      "profile_last_xyz": [
+        190,
+        20.450380170655894,
+        300
+      ],
+      "threejs_blender_max_diff": {
+        "time_s": 0,
+        "ledger": 0
+      }
+    },
+    {
+      "frame_index": 6,
+      "source_step": 120,
+      "physical_time_s": 36000,
+      "animation_time_s": 3,
+      "interpolated": false,
+      "bed_vertex_count": 400,
+      "sand_vertex_count": 400,
+      "surface_height_range_m": [
+        20,
+        25.70288137446245
+      ],
+      "erosion_cells": 200,
+      "deposition_cells": 40,
+      "ledger_final_m3": 27178.48502117246,
+      "ledger_erosion_m3": 1.6318968199676533,
+      "ledger_deposition_m3": 0.0965634050128542,
+      "ledger_residual_m3": -7.275957614183426e-12,
+      "centroid_xy_m": [
+        95.31760677800423,
+        284.99999999999994
+      ],
+      "profile_first_xyz": [
+        0,
+        20.45,
+        300
+      ],
+      "profile_last_xyz": [
+        190,
+        20.450351798567414,
+        300
+      ],
+      "threejs_blender_max_diff": {
+        "time_s": 0,
+        "ledger": 0
+      }
+    }
+  ],
+  "summary": {
+    "total": 83,
+    "passed": 83,
+    "failed": 0
+  },
+  "checks": [
+    {
+      "id": "CE-01",
+      "status": "PASS",
+      "detail": "payload_hash=b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+      "values": {
+        "payload": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+        "threejs": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+        "blender": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+        "manifest": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b"
+      }
+    },
+    {
+      "id": "CE-02",
+      "status": "PASS",
+      "detail": "source_hash=4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+      "values": {
+        "payload": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+        "threejs": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+        "blender": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+        "manifest": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b"
+      }
+    },
+    {
+      "id": "CE-03",
+      "status": "PASS",
+      "detail": "source_data_hash == provenance.parent_hash"
+    },
+    {
+      "id": "CE-04",
+      "status": "PASS",
+      "detail": "payload file sha256=03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc",
+      "values": {
+        "actual": "03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc",
+        "blender_import": "03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc",
+        "blender_validate": "03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc",
+        "manifest": "03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc"
+      }
+    },
+    {
+      "id": "CE-05",
+      "status": "PASS",
+      "detail": "blend sha256=7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19",
+      "values": {
+        "actual": "7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19",
+        "import_report": "7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19",
+        "validate_report": "7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19"
+      }
+    },
+    {
+      "id": "CE-06",
+      "status": "PASS",
+      "detail": "truth=P2_EMPIRICAL_PROCESS"
+    },
+    {
+      "id": "CE-07",
+      "status": "PASS",
+      "detail": "process=stage32 status=available"
+    },
+    {
+      "id": "CE-08",
+      "status": "PASS",
+      "detail": "display_scale=1 vertical_exaggeration=1"
+    },
+    {
+      "id": "CE-09",
+      "status": "PASS",
+      "detail": "all 7 frames are real snapshots (interpolated=false) in payload, Three.js and Blender"
+    },
+    {
+      "id": "CE-10",
+      "status": "PASS",
+      "detail": "frames payload=7 threejs=7 blender=7"
+    },
+    {
+      "id": "CE-F0-time",
+      "status": "PASS",
+      "detail": "step=0 phys=0 anim=0 (T step=0 phys=0 anim=0 | B step=0 phys=0 anim=0)"
+    },
+    {
+      "id": "CE-F0-vertices",
+      "status": "PASS",
+      "detail": "bed/sand vertices T=400/400 B=400/400 expected=400"
+    },
+    {
+      "id": "CE-F0-ranges",
+      "status": "PASS",
+      "detail": "x T=0,190 B=0,190 | y T=0,570 B=0,570",
+      "values": {
+        "x_range": [
+          0,
+          190
+        ],
+        "y_range": [
+          0,
+          570
+        ]
+      }
+    },
+    {
+      "id": "CE-F0-height",
+      "status": "PASS",
+      "detail": "surface z T=20.000000047862443,25.697950658897476 B=20,25.69795036315918 payload=20.000000047862443,25.697950658897476",
+      "values": {
+        "height_range": [
+          20.000000047862443,
+          25.697950658897476
+        ]
+      }
+    },
+    {
+      "id": "CE-F0-cells",
+      "status": "PASS",
+      "detail": "erosion T=0 B=0 P=0 | deposition T=0 B=0 P=0",
+      "values": {
+        "erosion_cells": 0,
+        "deposition_cells": 0
+      }
+    },
+    {
+      "id": "CE-F0-ledger",
+      "status": "PASS",
+      "detail": "ledger step=0 final=27369.305364829048 erosion=0 deposition=0 residual=0 max_diff=0",
+      "values": {
+        "max_diff_by_key": {
+          "step": 0,
+          "time_s": 0,
+          "initial": 0,
+          "input": 0,
+          "output": 0,
+          "erosion": 0,
+          "deposition": 0,
+          "final": 0,
+          "residual": 0
+        }
+      }
+    },
+    {
+      "id": "CE-F0-centroid",
+      "status": "PASS",
+      "detail": "T=[94.99999999999983,284.99999999999966] B=[94.99999999999983,284.99999999999966] P=[94.99999999999983,284.99999999999966]",
+      "values": {
+        "centroid": [
+          94.99999999999983,
+          284.99999999999966
+        ]
+      }
+    },
+    {
+      "id": "CE-F0-wind",
+      "status": "PASS",
+      "detail": "from=270 toward=90 dir T=1,0,6.123233995736766e-17 B=1,6.123233995736766e-17,0"
+    },
+    {
+      "id": "CE-F0-profile",
+      "status": "PASS",
+      "detail": "points T=20 B=20 first T=0,20.450522223926296,300 B=0,20.45052146911621,300 last T=190,20.450522223926296,300 B=190,20.45052146911621,300"
+    },
+    {
+      "id": "CE-F0-blender-vertices",
+      "status": "PASS",
+      "detail": "Blender mesh vertex max coord diff vs payload: bed=9.208201738886146e-7 sand=9.302844006242594e-7 profile=9.158377416440544e-7 curve=9.158377416440544e-7 (float32 tolerance 1e-5)"
+    },
+    {
+      "id": "CE-F1-time",
+      "status": "PASS",
+      "detail": "step=20 phys=6000 anim=0.5 (T step=20 phys=6000 anim=0.5 | B step=20 phys=6000 anim=0.5)"
+    },
+    {
+      "id": "CE-F1-vertices",
+      "status": "PASS",
+      "detail": "bed/sand vertices T=400/400 B=400/400 expected=400"
+    },
+    {
+      "id": "CE-F1-ranges",
+      "status": "PASS",
+      "detail": "x T=0,190 B=0,190 | y T=0,570 B=0,570",
+      "values": {
+        "x_range": [
+          0,
+          190
+        ],
+        "y_range": [
+          0,
+          570
+        ]
+      }
+    },
+    {
+      "id": "CE-F1-height",
+      "status": "PASS",
+      "detail": "surface z T=20,25.698775405486536 B=20,25.698776245117188 payload=20,25.698775405486536",
+      "values": {
+        "height_range": [
+          20,
+          25.698775405486536
+        ]
+      }
+    },
+    {
+      "id": "CE-F1-cells",
+      "status": "PASS",
+      "detail": "erosion T=352 B=352 P=352 | deposition T=48 B=48 P=48",
+      "values": {
+        "erosion_cells": 352,
+        "deposition_cells": 48
+      }
+    },
+    {
+      "id": "CE-F1-ledger",
+      "status": "PASS",
+      "detail": "ledger step=20 final=27333.871487244844 erosion=1.8287875906877216 deposition=0.10142722544646725 residual=1.0913936421275139e-11 max_diff=0",
+      "values": {
+        "max_diff_by_key": {
+          "step": 0,
+          "time_s": 0,
+          "initial": 0,
+          "input": 0,
+          "output": 0,
+          "erosion": 0,
+          "deposition": 0,
+          "final": 0,
+          "residual": 0
+        }
+      }
+    },
+    {
+      "id": "CE-F1-centroid",
+      "status": "PASS",
+      "detail": "T=[95.06976602851391,285.0000000000001] B=[95.06976602851391,285.0000000000001] P=[95.06976602851391,285.0000000000001]",
+      "values": {
+        "centroid": [
+          95.06976602851391,
+          285.0000000000001
+        ]
+      }
+    },
+    {
+      "id": "CE-F1-wind",
+      "status": "PASS",
+      "detail": "from=270 toward=90 dir T=1,0,6.123233995736766e-17 B=1,6.123233995736766e-17,0"
+    },
+    {
+      "id": "CE-F1-profile",
+      "status": "PASS",
+      "detail": "points T=20 B=20 first T=0,20.45,300 B=0,20.450000762939453,300 last T=190,20.45049378778931,300 B=190,20.45049285888672,300"
+    },
+    {
+      "id": "CE-F1-blender-vertices",
+      "status": "PASS",
+      "detail": "Blender mesh vertex max coord diff vs payload: bed=9.47794035255356e-7 sand=9.534317157999794e-7 profile=9.289025904024584e-7 curve=9.289025904024584e-7 (float32 tolerance 1e-5)"
+    },
+    {
+      "id": "CE-F2-time",
+      "status": "PASS",
+      "detail": "step=40 phys=12000 anim=1 (T step=40 phys=12000 anim=1 | B step=40 phys=12000 anim=1)"
+    },
+    {
+      "id": "CE-F2-vertices",
+      "status": "PASS",
+      "detail": "bed/sand vertices T=400/400 B=400/400 expected=400"
+    },
+    {
+      "id": "CE-F2-ranges",
+      "status": "PASS",
+      "detail": "x T=0,190 B=0,190 | y T=0,570 B=0,570",
+      "values": {
+        "x_range": [
+          0,
+          190
+        ],
+        "y_range": [
+          0,
+          570
+        ]
+      }
+    },
+    {
+      "id": "CE-F2-height",
+      "status": "PASS",
+      "detail": "surface z T=20,25.699599510961264 B=20,25.699600219726562 payload=20,25.699599510961264",
+      "values": {
+        "height_range": [
+          20,
+          25.699599510961264
+        ]
+      }
+    },
+    {
+      "id": "CE-F2-cells",
+      "status": "PASS",
+      "detail": "erosion T=238 B=238 P=238 | deposition T=46 B=46 P=46",
+      "values": {
+        "erosion_cells": 238,
+        "deposition_cells": 46
+      }
+    },
+    {
+      "id": "CE-F2-ledger",
+      "status": "PASS",
+      "detail": "ledger step=40 final=27301.312709179227 erosion=1.6351995764592282 deposition=0.09985015433224548 residual=0 max_diff=0",
+      "values": {
+        "max_diff_by_key": {
+          "step": 0,
+          "time_s": 0,
+          "initial": 0,
+          "input": 0,
+          "output": 0,
+          "erosion": 0,
+          "deposition": 0,
+          "final": 0,
+          "residual": 0
+        }
+      }
+    },
+    {
+      "id": "CE-F2-centroid",
+      "status": "PASS",
+      "detail": "T=[95.12641121221314,285.00000000000006] B=[95.12641121221314,285.00000000000006] P=[95.12641121221314,285.00000000000006]",
+      "values": {
+        "centroid": [
+          95.12641121221314,
+          285.00000000000006
+        ]
+      }
+    },
+    {
+      "id": "CE-F2-wind",
+      "status": "PASS",
+      "detail": "from=270 toward=90 dir T=1,0,6.123233995736766e-17 B=1,6.123233995736766e-17,0"
+    },
+    {
+      "id": "CE-F2-profile",
+      "status": "PASS",
+      "detail": "points T=20 B=20 first T=0,20.45,300 B=0,20.450000762939453,300 last T=190,20.450465364462257,300 B=190,20.45046615600586,300"
+    },
+    {
+      "id": "CE-F2-blender-vertices",
+      "status": "PASS",
+      "detail": "Blender mesh vertex max coord diff vs payload: bed=9.491454164844981e-7 sand=9.526245676738654e-7 profile=8.897122931728063e-7 curve=8.897122931728063e-7 (float32 tolerance 1e-5)"
+    },
+    {
+      "id": "CE-F3-time",
+      "status": "PASS",
+      "detail": "step=60 phys=18000 anim=1.5 (T step=60 phys=18000 anim=1.5 | B step=60 phys=18000 anim=1.5)"
+    },
+    {
+      "id": "CE-F3-vertices",
+      "status": "PASS",
+      "detail": "bed/sand vertices T=400/400 B=400/400 expected=400"
+    },
+    {
+      "id": "CE-F3-ranges",
+      "status": "PASS",
+      "detail": "x T=0,190 B=0,190 | y T=0,570 B=0,570",
+      "values": {
+        "x_range": [
+          0,
+          190
+        ],
+        "y_range": [
+          0,
+          570
+        ]
+      }
+    },
+    {
+      "id": "CE-F3-height",
+      "status": "PASS",
+      "detail": "surface z T=20,25.700421276747043 B=20,25.700420379638672 payload=20,25.700421276747043",
+      "values": {
+        "height_range": [
+          20,
+          25.700421276747043
+        ]
+      }
+    },
+    {
+      "id": "CE-F3-cells",
+      "status": "PASS",
+      "detail": "erosion T=210 B=210 P=210 | deposition T=44 B=44 P=44",
+      "values": {
+        "erosion_cells": 210,
+        "deposition_cells": 44
+      }
+    },
+    {
+      "id": "CE-F3-ledger",
+      "status": "PASS",
+      "detail": "ledger step=60 final=27270.605700302127 erosion=1.634651361336258 deposition=0.09929998827558423 residual=-1.0913936421275139e-11 max_diff=0",
+      "values": {
+        "max_diff_by_key": {
+          "step": 0,
+          "time_s": 0,
+          "initial": 0,
+          "input": 0,
+          "output": 0,
+          "erosion": 0,
+          "deposition": 0,
+          "final": 0,
+          "residual": 0
+        }
+      }
+    },
+    {
+      "id": "CE-F3-centroid",
+      "status": "PASS",
+      "detail": "T=[95.17851008751842,284.9999999999999] B=[95.17851008751842,284.9999999999999] P=[95.17851008751842,284.9999999999999]",
+      "values": {
+        "centroid": [
+          95.17851008751842,
+          284.9999999999999
+        ]
+      }
+    },
+    {
+      "id": "CE-F3-wind",
+      "status": "PASS",
+      "detail": "from=270 toward=90 dir T=1,0,6.123233995736766e-17 B=1,6.123233995736766e-17,0"
+    },
+    {
+      "id": "CE-F3-profile",
+      "status": "PASS",
+      "detail": "points T=20 B=20 first T=0,20.45,300 B=0,20.450000762939453,300 last T=190,20.450436953750565,300 B=190,20.450437545776367,300"
+    },
+    {
+      "id": "CE-F3-blender-vertices",
+      "status": "PASS",
+      "detail": "Blender mesh vertex max coord diff vs payload: bed=9.525509057084491e-7 sand=9.506035709705429e-7 profile=7.629394538355427e-7 curve=7.629394538355427e-7 (float32 tolerance 1e-5)"
+    },
+    {
+      "id": "CE-F4-time",
+      "status": "PASS",
+      "detail": "step=80 phys=24000 anim=2 (T step=80 phys=24000 anim=2 | B step=80 phys=24000 anim=2)"
+    },
+    {
+      "id": "CE-F4-vertices",
+      "status": "PASS",
+      "detail": "bed/sand vertices T=400/400 B=400/400 expected=400"
+    },
+    {
+      "id": "CE-F4-ranges",
+      "status": "PASS",
+      "detail": "x T=0,190 B=0,190 | y T=0,570 B=0,570",
+      "values": {
+        "x_range": [
+          0,
+          190
+        ],
+        "y_range": [
+          0,
+          570
+        ]
+      }
+    },
+    {
+      "id": "CE-F4-height",
+      "status": "PASS",
+      "detail": "surface z T=20,25.701241098901015 B=20,25.70124053955078 payload=20,25.701241098901015",
+      "values": {
+        "height_range": [
+          20,
+          25.701241098901015
+        ]
+      }
+    },
+    {
+      "id": "CE-F4-cells",
+      "status": "PASS",
+      "detail": "erosion T=206 B=206 P=206 | deposition T=44 B=44 P=44",
+      "values": {
+        "erosion_cells": 206,
+        "deposition_cells": 44
+      }
+    },
+    {
+      "id": "CE-F4-ledger",
+      "status": "PASS",
+      "detail": "ledger step=80 final=27239.898688234207 erosion=1.6338915881827416 deposition=0.09854054983973416 residual=-1.4551915228366852e-11 max_diff=0",
+      "values": {
+        "max_diff_by_key": {
+          "step": 0,
+          "time_s": 0,
+          "initial": 0,
+          "input": 0,
+          "output": 0,
+          "erosion": 0,
+          "deposition": 0,
+          "final": 0,
+          "residual": 0
+        }
+      }
+    },
+    {
+      "id": "CE-F4-centroid",
+      "status": "PASS",
+      "detail": "T=[95.22730276611279,285] B=[95.22730276611279,285] P=[95.22730276611279,285]",
+      "values": {
+        "centroid": [
+          95.22730276611279,
+          285
+        ]
+      }
+    },
+    {
+      "id": "CE-F4-wind",
+      "status": "PASS",
+      "detail": "from=270 toward=90 dir T=1,0,6.123233995736766e-17 B=1,6.123233995736766e-17,0"
+    },
+    {
+      "id": "CE-F4-profile",
+      "status": "PASS",
+      "detail": "points T=20 B=20 first T=0,20.45,300 B=0,20.450000762939453,300 last T=190,20.450408555721605,300 B=190,20.450408935546875,300"
+    },
+    {
+      "id": "CE-F4-blender-vertices",
+      "status": "PASS",
+      "detail": "Blender mesh vertex max coord diff vs payload: bed=9.299043064459056e-7 sand=9.511760623581722e-7 profile=9.0393204388306e-7 curve=9.0393204388306e-7 (float32 tolerance 1e-5)"
+    },
+    {
+      "id": "CE-F5-time",
+      "status": "PASS",
+      "detail": "step=100 phys=30000 anim=2.5 (T step=100 phys=30000 anim=2.5 | B step=100 phys=30000 anim=2.5)"
+    },
+    {
+      "id": "CE-F5-vertices",
+      "status": "PASS",
+      "detail": "bed/sand vertices T=400/400 B=400/400 expected=400"
+    },
+    {
+      "id": "CE-F5-ranges",
+      "status": "PASS",
+      "detail": "x T=0,190 B=0,190 | y T=0,570 B=0,570",
+      "values": {
+        "x_range": [
+          0,
+          190
+        ],
+        "y_range": [
+          0,
+          570
+        ]
+      }
+    },
+    {
+      "id": "CE-F5-height",
+      "status": "PASS",
+      "detail": "surface z T=20,25.702061131489096 B=20,25.70206069946289 payload=20,25.702061131489096",
+      "values": {
+        "height_range": [
+          20,
+          25.702061131489096
+        ]
+      }
+    },
+    {
+      "id": "CE-F5-cells",
+      "status": "PASS",
+      "detail": "erosion T=200 B=200 P=200 | deposition T=44 B=44 P=44",
+      "values": {
+        "erosion_cells": 200,
+        "deposition_cells": 44
+      }
+    },
+    {
+      "id": "CE-F5-ledger",
+      "status": "PASS",
+      "detail": "ledger step=100 final=27209.191683548914 erosion=1.6331152741399284 deposition=0.09776777641928797 residual=7.275957614183426e-12 max_diff=0",
+      "values": {
+        "max_diff_by_key": {
+          "step": 0,
+          "time_s": 0,
+          "initial": 0,
+          "input": 0,
+          "output": 0,
+          "erosion": 0,
+          "deposition": 0,
+          "final": 0,
+          "residual": 0
+        }
+      }
+    },
+    {
+      "id": "CE-F5-centroid",
+      "status": "PASS",
+      "detail": "T=[95.27420681755346,285.00000000000017] B=[95.27420681755346,285.00000000000017] P=[95.27420681755346,285.00000000000017]",
+      "values": {
+        "centroid": [
+          95.27420681755346,
+          285.00000000000017
+        ]
+      }
+    },
+    {
+      "id": "CE-F5-wind",
+      "status": "PASS",
+      "detail": "from=270 toward=90 dir T=1,0,6.123233995736766e-17 B=1,6.123233995736766e-17,0"
+    },
+    {
+      "id": "CE-F5-profile",
+      "status": "PASS",
+      "detail": "points T=20 B=20 first T=0,20.45,300 B=0,20.450000762939453,300 last T=190,20.450380170655894,300 B=190,20.450380325317383,300"
+    },
+    {
+      "id": "CE-F5-blender-vertices",
+      "status": "PASS",
+      "detail": "Blender mesh vertex max coord diff vs payload: bed=9.43959399535288e-7 sand=9.516466974446303e-7 profile=9.447694715447597e-7 curve=9.447694715447597e-7 (float32 tolerance 1e-5)"
+    },
+    {
+      "id": "CE-F6-time",
+      "status": "PASS",
+      "detail": "step=120 phys=36000 anim=3 (T step=120 phys=36000 anim=3 | B step=120 phys=36000 anim=3)"
+    },
+    {
+      "id": "CE-F6-vertices",
+      "status": "PASS",
+      "detail": "bed/sand vertices T=400/400 B=400/400 expected=400"
+    },
+    {
+      "id": "CE-F6-ranges",
+      "status": "PASS",
+      "detail": "x T=0,190 B=0,190 | y T=0,570 B=0,570",
+      "values": {
+        "x_range": [
+          0,
+          190
+        ],
+        "y_range": [
+          0,
+          570
+        ]
+      }
+    },
+    {
+      "id": "CE-F6-height",
+      "status": "PASS",
+      "detail": "surface z T=20,25.70288137446245 B=20,25.702880859375 payload=20,25.70288137446245",
+      "values": {
+        "height_range": [
+          20,
+          25.70288137446245
+        ]
+      }
+    },
+    {
+      "id": "CE-F6-cells",
+      "status": "PASS",
+      "detail": "erosion T=200 B=200 P=200 | deposition T=40 B=40 P=40",
+      "values": {
+        "erosion_cells": 200,
+        "deposition_cells": 40
+      }
+    },
+    {
+      "id": "CE-F6-ledger",
+      "status": "PASS",
+      "detail": "ledger step=120 final=27178.48502117246 erosion=1.6318968199676533 deposition=0.0965634050128542 residual=-7.275957614183426e-12 max_diff=0",
+      "values": {
+        "max_diff_by_key": {
+          "step": 0,
+          "time_s": 0,
+          "initial": 0,
+          "input": 0,
+          "output": 0,
+          "erosion": 0,
+          "deposition": 0,
+          "final": 0,
+          "residual": 0
+        }
+      }
+    },
+    {
+      "id": "CE-F6-centroid",
+      "status": "PASS",
+      "detail": "T=[95.31760677800423,284.99999999999994] B=[95.31760677800423,284.99999999999994] P=[95.31760677800423,284.99999999999994]",
+      "values": {
+        "centroid": [
+          95.31760677800423,
+          284.99999999999994
+        ]
+      }
+    },
+    {
+      "id": "CE-F6-wind",
+      "status": "PASS",
+      "detail": "from=270 toward=90 dir T=1,0,6.123233995736766e-17 B=1,6.123233995736766e-17,0"
+    },
+    {
+      "id": "CE-F6-profile",
+      "status": "PASS",
+      "detail": "points T=20 B=20 first T=0,20.45,300 B=0,20.450000762939453,300 last T=190,20.450351798567414,300 B=190,20.45035171508789,300"
+    },
+    {
+      "id": "CE-F6-blender-vertices",
+      "status": "PASS",
+      "detail": "Blender mesh vertex max coord diff vs payload: bed=9.450771685237669e-7 sand=9.233610285264149e-7 profile=8.994976390397369e-7 curve=8.994976390397369e-7 (float32 tolerance 1e-5)"
+    },
+    {
+      "id": "CE-R6",
+      "status": "PASS",
+      "detail": "Cycles render frame 6: outputs/wp05/cycles_stage32_frame06.png bytes=812089 sha256=6cc16fcdc4da309049fc5dc3ac9c95454956eaa6cb5a66b2225922c55e57d4ae render_seconds=7.029"
+    },
+    {
+      "id": "CE-R0",
+      "status": "PASS",
+      "detail": "Cycles render frame 0: outputs/wp05/cycles_stage32_frame00.png bytes=745097 sha256=2841f6157b52dc85c86a9150ce8708280ba96feddbd3a998cc735c6b7489bc4b render_seconds=6.877"
+    },
+    {
+      "id": "CE-RCONF",
+      "status": "PASS",
+      "detail": "Cycles engine=CYCLES device=GPU (NVIDIA GeForce GTX 1060 6GB) compute=CUDA samples=48 denoiser=OPENIMAGEDENOISE res=1280x720 view=AgX/AgX - Medium High Contrast"
+    }
+  ]
+}

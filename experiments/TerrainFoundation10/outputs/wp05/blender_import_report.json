@@ -1,0 +1,762 @@
+{
+  "schema": "stage35-blender-import-report-v1",
+  "generated_at": "2026-12-19T13:12:41Z",
+  "blender_version": "4.5.10 LTS",
+  "blender_build": "1779110909",
+  "payload_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation10\\outputs\\payloads\\stage32_payload.json",
+  "payload_file_sha256": "03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc",
+  "payload_hash": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+  "source_hash": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+  "process_id": "stage32",
+  "status": "available",
+  "truth_label": "P2_EMPIRICAL_PROCESS",
+  "coordinate_mapping": "Blender (X,Y,Z) = Three.js (x, z, y): X=x_m, Y=y_m, Z=elevation_m; Z-up in Blender",
+  "display_scale": 1.0,
+  "vertical_exaggeration": 1,
+  "scene": {
+    "name": "Stage35_Scene",
+    "frame_start": 0,
+    "frame_end": 6,
+    "active_frame": 6,
+    "timeline_markers": [
+      {
+        "name": "f0",
+        "frame": 0
+      },
+      {
+        "name": "f1",
+        "frame": 1
+      },
+      {
+        "name": "f2",
+        "frame": 2
+      },
+      {
+        "name": "f3",
+        "frame": 3
+      },
+      {
+        "name": "f4",
+        "frame": 4
+      },
+      {
+        "name": "f5",
+        "frame": 5
+      },
+      {
+        "name": "f6",
+        "frame": 6
+      }
+    ],
+    "unit_system": "METRIC",
+    "scale_length": 1.0,
+    "camera": {
+      "name": "Stage35_Camera",
+      "lens_mm": 35.0,
+      "location": [
+        395.0,
+        -190.0,
+        275.702880859375
+      ],
+      "dof_use": true,
+      "focus_distance": 614.7637939453125,
+      "aperture_fstop": 5.599999904632568
+    },
+    "materials": [
+      "Dots Stroke",
+      "Mat_Bed",
+      "Mat_Centroid",
+      "Mat_Deposition",
+      "Mat_Erosion",
+      "Mat_Profile",
+      "Mat_Sand",
+      "Mat_Wind",
+      "Material"
+    ]
+  },
+  "cycles": {
+    "engine": "CYCLES",
+    "device_mode_requested": "GPU",
+    "device_used": "GPU",
+    "device_names": [
+      "NVIDIA GeForce GTX 1060 6GB"
+    ],
+    "compute_device_type": "CUDA",
+    "samples": 48,
+    "denoising": true,
+    "denoiser": "OPENIMAGEDENOISE",
+    "resolution": [
+      1280,
+      720
+    ],
+    "view_transform": "AgX",
+    "look": "AgX - Medium High Contrast",
+    "exposure": 0.0,
+    "gamma": 1.0,
+    "cycles_addon_version": null
+  },
+  "renders": [
+    {
+      "frame": 6,
+      "png": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation10\\outputs\\wp05\\cycles_stage32_frame06.png",
+      "png_sha256": "6cc16fcdc4da309049fc5dc3ac9c95454956eaa6cb5a66b2225922c55e57d4ae",
+      "png_bytes": 812089,
+      "render_seconds": 7.029
+    },
+    {
+      "frame": 0,
+      "png": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation10\\outputs\\wp05\\cycles_stage32_frame00.png",
+      "png_sha256": "2841f6157b52dc85c86a9150ce8708280ba96feddbd3a998cc735c6b7489bc4b",
+      "png_bytes": 745097,
+      "render_seconds": 6.877
+    }
+  ],
+  "geometry": {
+    "layout": "cell_centered_stage32",
+    "width": 20,
+    "height": 20,
+    "dx_m": 10,
+    "dy_m": 30,
+    "x_range": [
+      0,
+      190
+    ],
+    "y_range": [
+      0,
+      570
+    ],
+    "height_range": [
+      20,
+      25.70288137446245
+    ],
+    "frames": [
+      {
+        "frame_index": 0,
+        "source_step": 0,
+        "physical_time_s": 0,
+        "animation_time_s": 0,
+        "interpolated": false,
+        "collection": "Frame_00_step_0",
+        "objects": [
+          "Bed_00",
+          "Centroid_00",
+          "Deposition_00",
+          "Erosion_00",
+          "Ledger_00",
+          "ProfileCurve_00",
+          "Profile_00",
+          "Sand_00",
+          "Wind_00"
+        ],
+        "bed_vertices": 400,
+        "sand_vertices": 400,
+        "bed_faces": 361,
+        "sand_faces": 361,
+        "sand_face_count": 361,
+        "erosion_cells": 0,
+        "erosion_vertices": 0,
+        "erosion_max_m": 0,
+        "erosion_sum_m": 0,
+        "deposition_cells": 0,
+        "deposition_vertices": 0,
+        "deposition_max_m": 0,
+        "deposition_sum_m": 0,
+        "profile_points": 20,
+        "profile_first": [
+          0,
+          300,
+          20.450522223926296
+        ],
+        "profile_last": [
+          190,
+          300,
+          20.450522223926296
+        ],
+        "wind_from_deg": 270.0,
+        "wind_toward_deg": 90.0,
+        "wind_dir": [
+          1.0,
+          6.123233995736766e-17,
+          0.0
+        ],
+        "centroid": [
+          94.99999999999983,
+          284.99999999999966
+        ],
+        "max_sand_thickness_m": 2.848975329448738,
+        "max_surface_m": 25.697950658897476,
+        "min_surface_m": 20.000000047862443,
+        "ledger_snapshot": {
+          "step": 0,
+          "time_s": 0,
+          "initial": 27369.305364829048,
+          "input": 0,
+          "output": 0,
+          "erosion": 0,
+          "deposition": 0,
+          "final": 27369.305364829048,
+          "residual": 0,
+          "derived_zero_step": true,
+          "note": "initial snapshot before the first solver step: zero flux/erosion/deposition by definition"
+        }
+      },
+      {
+        "frame_index": 1,
+        "source_step": 20,
+        "physical_time_s": 6000,
+        "animation_time_s": 0.5,
+        "interpolated": false,
+        "collection": "Frame_01_step_20",
+        "objects": [
+          "Bed_01",
+          "Centroid_01",
+          "Deposition_01",
+          "Erosion_01",
+          "Ledger_01",
+          "ProfileCurve_01",
+          "Profile_01",
+          "Sand_01",
+          "Wind_01"
+        ],
+        "bed_vertices": 400,
+        "sand_vertices": 400,
+        "bed_faces": 361,
+        "sand_faces": 249,
+        "sand_face_count": 249,
+        "erosion_cells": 352,
+        "erosion_vertices": 1408,
+        "erosion_max_m": 0.003392908015493818,
+        "erosion_sum_m": 0.12491407084981512,
+        "deposition_cells": 48,
+        "deposition_vertices": 192,
+        "deposition_max_m": 0.00041237329452981086,
+        "deposition_sum_m": 0.00680114556930244,
+        "profile_points": 20,
+        "profile_first": [
+          0,
+          300,
+          20.45
+        ],
+        "profile_last": [
+          190,
+          300,
+          20.45049378778931
+        ],
+        "wind_from_deg": 270.0,
+        "wind_toward_deg": 90.0,
+        "wind_dir": [
+          1.0,
+          6.123233995736766e-17,
+          0.0
+        ],
+        "centroid": [
+          95.06976602851391,
+          285.0000000000001
+        ],
+        "max_sand_thickness_m": 2.8493877027432677,
+        "max_surface_m": 25.698775405486536,
+        "min_surface_m": 20,
+        "ledger_snapshot": {
+          "step": 20,
+          "time_s": 6000,
+          "initial": 27335.598847610097,
+          "input": 0,
+          "output": 1.7273603652412546,
+          "erosion": 1.8287875906877216,
+          "deposition": 0.10142722544646725,
+          "final": 27333.871487244844,
+          "residual": 1.0913936421275139e-11,
+          "clamped_volume_m3": 0,
+          "windFromDeg": 270
+        }
+      },
+      {
+        "frame_index": 2,
+        "source_step": 40,
+        "physical_time_s": 12000,
+        "animation_time_s": 1,
+        "interpolated": false,
+        "collection": "Frame_02_step_40",
+        "objects": [
+          "Bed_02",
+          "Centroid_02",
+          "Deposition_02",
+          "Erosion_02",
+          "Ledger_02",
+          "ProfileCurve_02",
+          "Profile_02",
+          "Sand_02",
+          "Wind_02"
+        ],
+        "bed_vertices": 400,
+        "sand_vertices": 400,
+        "bed_faces": 361,
+        "sand_faces": 221,
+        "sand_face_count": 221,
+        "erosion_cells": 238,
+        "erosion_vertices": 952,
+        "erosion_max_m": 0.004056846502389917,
+        "erosion_sum_m": 0.1152334321972294,
+        "deposition_cells": 46,
+        "deposition_vertices": 184,
+        "deposition_max_m": 0.0004120527373649985,
+        "deposition_sum_m": 0.006704171978464096,
+        "profile_points": 20,
+        "profile_first": [
+          0,
+          300,
+          20.45
+        ],
+        "profile_last": [
+          190,
+          300,
+          20.450465364462257
+        ],
+        "wind_from_deg": 270.0,
+        "wind_toward_deg": 90.0,
+        "wind_dir": [
+          1.0,
+          6.123233995736766e-17,
+          0.0
+        ],
+        "centroid": [
+          95.12641121221314,
+          285.00000000000006
+        ],
+        "max_sand_thickness_m": 2.8497997554806327,
+        "max_surface_m": 25.699599510961264,
+        "min_surface_m": 20,
+        "ledger_snapshot": {
+          "step": 40,
+          "time_s": 12000,
+          "initial": 27302.848058601354,
+          "input": 0,
+          "output": 1.5353494221269808,
+          "erosion": 1.6351995764592282,
+          "deposition": 0.09985015433224548,
+          "final": 27301.312709179227,
+          "residual": 0,
+          "clamped_volume_m3": 0,
+          "windFromDeg": 270
+        }
+      },
+      {
+        "frame_index": 3,
+        "source_step": 60,
+        "physical_time_s": 18000,
+        "animation_time_s": 1.5,
+        "interpolated": false,
+        "collection": "Frame_03_step_60",
+        "objects": [
+          "Bed_03",
+          "Centroid_03",
+          "Deposition_03",
+          "Erosion_03",
+          "Ledger_03",
+          "ProfileCurve_03",
+          "Profile_03",
+          "Sand_03",
+          "Wind_03"
+        ],
+        "bed_vertices": 400,
+        "sand_vertices": 400,
+        "bed_faces": 361,
+        "sand_faces": 218,
+        "sand_face_count": 218,
+        "erosion_cells": 210,
+        "erosion_vertices": 840,
+        "erosion_max_m": 0.004072769846896383,
+        "erosion_sum_m": 0.10898446594188722,
+        "deposition_cells": 44,
+        "deposition_vertices": 176,
+        "deposition_max_m": 0.0004108828928885977,
+        "deposition_sum_m": 0.006627769684830309,
+        "profile_points": 20,
+        "profile_first": [
+          0,
+          300,
+          20.45
+        ],
+        "profile_last": [
+          190,
+          300,
+          20.450436953750565
+        ],
+        "wind_from_deg": 270.0,
+        "wind_toward_deg": 90.0,
+        "wind_dir": [
+          1.0,
+          6.123233995736766e-17,
+          0.0
+        ],
+        "centroid": [
+          95.17851008751842,
+          284.9999999999999
+        ],
+        "max_sand_thickness_m": 2.8502106383735213,
+        "max_surface_m": 25.700421276747043,
+        "min_surface_m": 20,
+        "ledger_snapshot": {
+          "step": 60,
+          "time_s": 18000,
+          "initial": 27272.14105167518,
+          "input": 0,
+          "output": 1.5353513730606718,
+          "erosion": 1.634651361336258,
+          "deposition": 0.09929998827558423,
+          "final": 27270.605700302127,
+          "residual": -1.0913936421275139e-11,
+          "clamped_volume_m3": 0,
+          "windFromDeg": 270
+        }
+      },
+      {
+        "frame_index": 4,
+        "source_step": 80,
+        "physical_time_s": 24000,
+        "animation_time_s": 2,
+        "interpolated": false,
+        "collection": "Frame_04_step_80",
+        "objects": [
+          "Bed_04",
+          "Centroid_04",
+          "Deposition_04",
+          "Erosion_04",
+          "Ledger_04",
+          "ProfileCurve_04",
+          "Profile_04",
+          "Sand_04",
+          "Wind_04"
+        ],
+        "bed_vertices": 400,
+        "sand_vertices": 400,
+        "bed_faces": 361,
+        "sand_faces": 212,
+        "sand_face_count": 212,
+        "erosion_cells": 206,
+        "erosion_vertices": 824,
+        "erosion_max_m": 0.004084213993810593,
+        "erosion_sum_m": 0.10893190259963598,
+        "deposition_cells": 44,
+        "deposition_vertices": 176,
+        "deposition_max_m": 0.00040991107698529206,
+        "deposition_sum_m": 0.006575195706581494,
+        "profile_points": 20,
+        "profile_first": [
+          0,
+          300,
+          20.45
+        ],
+        "profile_last": [
+          190,
+          300,
+          20.450408555721605
+        ],
+        "wind_from_deg": 270.0,
+        "wind_toward_deg": 90.0,
+        "wind_dir": [
+          1.0,
+          6.123233995736766e-17,
+          0.0
+        ],
+        "centroid": [
+          95.22730276611279,
+          285.0
+        ],
+        "max_sand_thickness_m": 2.8506205494505066,
+        "max_surface_m": 25.701241098901015,
+        "min_surface_m": 20,
+        "ledger_snapshot": {
+          "step": 80,
+          "time_s": 24000,
+          "initial": 27241.434039272535,
+          "input": 0,
+          "output": 1.53535103834301,
+          "erosion": 1.6338915881827416,
+          "deposition": 0.09854054983973416,
+          "final": 27239.898688234207,
+          "residual": -1.4551915228366852e-11,
+          "clamped_volume_m3": 0,
+          "windFromDeg": 270
+        }
+      },
+      {
+        "frame_index": 5,
+        "source_step": 100,
+        "physical_time_s": 30000,
+        "animation_time_s": 2.5,
+        "interpolated": false,
+        "collection": "Frame_05_step_100",
+        "objects": [
+          "Bed_05",
+          "Centroid_05",
+          "Deposition_05",
+          "Erosion_05",
+          "Ledger_05",
+          "ProfileCurve_05",
+          "Profile_05",
+          "Sand_05",
+          "Wind_05"
+        ],
+        "bed_vertices": 400,
+        "sand_vertices": 400,
+        "bed_faces": 361,
+        "sand_faces": 208,
+        "sand_face_count": 208,
+        "erosion_cells": 200,
+        "erosion_vertices": 800,
+        "erosion_max_m": 0.004083735883270469,
+        "erosion_sum_m": 0.10892086046626828,
+        "deposition_cells": 44,
+        "deposition_vertices": 176,
+        "deposition_max_m": 0.00041001629404124884,
+        "deposition_sum_m": 0.006564178182011632,
+        "profile_points": 20,
+        "profile_first": [
+          0,
+          300,
+          20.45
+        ],
+        "profile_last": [
+          190,
+          300,
+          20.450380170655894
+        ],
+        "wind_from_deg": 270.0,
+        "wind_toward_deg": 90.0,
+        "wind_dir": [
+          1.0,
+          6.123233995736766e-17,
+          0.0
+        ],
+        "centroid": [
+          95.27420681755346,
+          285.00000000000017
+        ],
+        "max_sand_thickness_m": 2.851030565744548,
+        "max_surface_m": 25.702061131489096,
+        "min_surface_m": 20,
+        "ledger_snapshot": {
+          "step": 100,
+          "time_s": 30000,
+          "initial": 27210.72703104664,
+          "input": 0,
+          "output": 1.5353474977206405,
+          "erosion": 1.6331152741399284,
+          "deposition": 0.09776777641928797,
+          "final": 27209.191683548914,
+          "residual": 7.275957614183426e-12,
+          "clamped_volume_m3": 0,
+          "windFromDeg": 270
+        }
+      },
+      {
+        "frame_index": 6,
+        "source_step": 120,
+        "physical_time_s": 36000,
+        "animation_time_s": 3,
+        "interpolated": false,
+        "collection": "Frame_06_step_120",
+        "objects": [
+          "Bed_06",
+          "Centroid_06",
+          "Deposition_06",
+          "Erosion_06",
+          "Ledger_06",
+          "ProfileCurve_06",
+          "Profile_06",
+          "Sand_06",
+          "Wind_06"
+        ],
+        "bed_vertices": 400,
+        "sand_vertices": 400,
+        "bed_faces": 361,
+        "sand_faces": 202,
+        "sand_face_count": 202,
+        "erosion_cells": 200,
+        "erosion_vertices": 800,
+        "erosion_max_m": 0.004083257398091712,
+        "erosion_sum_m": 0.10883657435752792,
+        "deposition_cells": 40,
+        "deposition_vertices": 160,
+        "deposition_max_m": 0.0004101214866789604,
+        "deposition_sum_m": 0.006481033102633732,
+        "profile_points": 20,
+        "profile_first": [
+          0,
+          300,
+          20.45
+        ],
+        "profile_last": [
+          190,
+          300,
+          20.450351798567414
+        ],
+        "wind_from_deg": 270.0,
+        "wind_toward_deg": 90.0,
+        "wind_dir": [
+          1.0,
+          6.123233995736766e-17,
+          0.0
+        ],
+        "centroid": [
+          95.31760677800423,
+          284.99999999999994
+        ],
+        "max_sand_thickness_m": 2.851440687231227,
+        "max_surface_m": 25.70288137446245,
+        "min_surface_m": 20,
+        "ledger_snapshot": {
+          "step": 120,
+          "time_s": 36000,
+          "initial": 27180.020354587406,
+          "input": 0,
+          "output": 1.5353334149547984,
+          "erosion": 1.6318968199676533,
+          "deposition": 0.0965634050128542,
+          "final": 27178.48502117246,
+          "residual": -7.275957614183426e-12,
+          "clamped_volume_m3": 0,
+          "windFromDeg": 270
+        }
+      }
+    ],
+    "frame_collections": [
+      "Frame_00_step_0",
+      "Frame_01_step_20",
+      "Frame_02_step_40",
+      "Frame_03_step_60",
+      "Frame_04_step_80",
+      "Frame_05_step_100",
+      "Frame_06_step_120"
+    ],
+    "profile_j": 10,
+    "profile_y_m": 300,
+    "stage_bounds": {
+      "x": [
+        0,
+        190
+      ],
+      "y": [
+        0,
+        570
+      ],
+      "z": [
+        20,
+        25.70288137446245
+      ]
+    }
+  },
+  "visibility": [
+    {
+      "frame": 0,
+      "visible_objects": [
+        "Bed_00",
+        "Centroid_00",
+        "Deposition_00",
+        "Erosion_00",
+        "Ledger_00",
+        "ProfileCurve_00",
+        "Profile_00",
+        "Sand_00",
+        "Wind_00"
+      ],
+      "visible_count": 9
+    },
+    {
+      "frame": 1,
+      "visible_objects": [
+        "Bed_01",
+        "Centroid_01",
+        "Deposition_01",
+        "Erosion_01",
+        "Ledger_01",
+        "ProfileCurve_01",
+        "Profile_01",
+        "Sand_01",
+        "Wind_01"
+      ],
+      "visible_count": 9
+    },
+    {
+      "frame": 2,
+      "visible_objects": [
+        "Bed_02",
+        "Centroid_02",
+        "Deposition_02",
+        "Erosion_02",
+        "Ledger_02",
+        "ProfileCurve_02",
+        "Profile_02",
+        "Sand_02",
+        "Wind_02"
+      ],
+      "visible_count": 9
+    },
+    {
+      "frame": 3,
+      "visible_objects": [
+        "Bed_03",
+        "Centroid_03",
+        "Deposition_03",
+        "Erosion_03",
+        "Ledger_03",
+        "ProfileCurve_03",
+        "Profile_03",
+        "Sand_03",
+        "Wind_03"
+      ],
+      "visible_count": 9
+    },
+    {
+      "frame": 4,
+      "visible_objects": [
+        "Bed_04",
+        "Centroid_04",
+        "Deposition_04",
+        "Erosion_04",
+        "Ledger_04",
+        "ProfileCurve_04",
+        "Profile_04",
+        "Sand_04",
+        "Wind_04"
+      ],
+      "visible_count": 9
+    },
+    {
+      "frame": 5,
+      "visible_objects": [
+        "Bed_05",
+        "Centroid_05",
+        "Deposition_05",
+        "Erosion_05",
+        "Ledger_05",
+        "ProfileCurve_05",
+        "Profile_05",
+        "Sand_05",
+        "Wind_05"
+      ],
+      "visible_count": 9
+    },
+    {
+      "frame": 6,
+      "visible_objects": [
+        "Bed_06",
+        "Centroid_06",
+        "Deposition_06",
+        "Erosion_06",
+        "Ledger_06",
+        "ProfileCurve_06",
+        "Profile_06",
+        "Sand_06",
+        "Wind_06"
+      ],
+      "visible_count": 9
+    }
+  ],
+  "blend_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation10\\outputs\\wp05\\stage35_stage32.blend",
+  "blend_sha256": "7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19",
+  "blend_bytes": 1683430,
+  "elapsed_seconds": 14.187,
+  "note": "Read-only import from stage35-visualization-v1 payload. No solver run. Geometry at true SI scale (vertical_exaggeration from payload, 1 for stage32)."
+}
