@@ -157,13 +157,13 @@ FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗
 - **V12 拆分执行**：原始 V12 占位保持 NOT_RUN；`V12-BUELER-1D` 32/32 PASS（Bueler 2005 Result 2、SI 单位、三网格误差、冰缘钉扎误差主导、体积闭合）；`V12-CISM` NOT_RUN（官方仓库 CISM/cism，2.0.x/论文 v2.1，Fortran/CMake/netCDF，未安装未运行；2D 径向解析测试非本 1D 直接对照）。报告见 `STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`。
 - **M6 数据层**：新增 `stage33-visualization-v1` 契约、导出器、60 帧真实演示数据、Blender 导入脚本；5 组数据测试共 29 项 PASS。消融区随冰面演化消失是真实结果，不用末帧 SMB<0 作为伪造判据。
 - **M6 场景层**：Three.js r160.1 本地 vendored；真实数据驱动播放/时间轴/倍速/通道/相机；20/20 浏览器烟测 PASS；生成 3 张帧截图、画布非空证据与 30 帧帧步进 MP4。MP4 明确为真实帧合成，非实时录屏、非成片。
-- **全量回归**：49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN。两项 NOT_RUN 为原始 V12 占位与 V12-CISM，均不计入 PASS。
+- **全量回归（该轮历史值）**：49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN。两项 NOT_RUN 为原始 V12 占位与 V12-CISM，均不计入 PASS；FIX-01 后最新值见 §12。
 
 | GAP | 本轮进展 | 仍未满足（保持 OPEN） |
 |---|---|---|
 | GAP-196 | Bueler 解析相似解独立实现并 PASS，误差/单位/三网格/冰缘局限全部量化 | CISM 独立模型未运行；真实冰川数据未对照；冰缘钉扎格式限制仍未消除 |
 | GAP-198 | M6 保留真实物理单位与 P2 标签；显示夸张/归一化与物理值分离并写入契约 | 参数标定、真实冰川同化仍缺失 |
-| GAP-200 | M6 五组 29 项 + 浏览器 20 项断言；NOT_RUN 不计 PASS | 自动 schema 验收、外部专家审阅、Blender 实渲染仍缺失 |
+| GAP-200 | M6 五组 29 项 + 浏览器 20 项断言；NOT_RUN 不计 PASS；FIX-01 补齐本地 Schema 真实验证器与负向测试 | 外部专家审阅、Blender 实渲染仍缺失 |
 | GAP-214 | 未改动边界/稳定性口径；Bueler 对照暴露冰缘一阶格式误差 | 非等距 dx≠dy、严格全局稳定证明未完成 |
 | GAP-208 | 新增 M6 可视化字段契约与 Blender 数据接口，明确插值帧不得作物理证据 | 影视级镜头/材质/灯光/成片 QC 未做；跨引擎像素对照未做 |
 
@@ -176,11 +176,31 @@ FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗
 
 所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
 
-## 12. 关联
+## 12. TASK-STAGE33-03-FIX-01 进展（M6 接口定点修复）
+
+分支 `learning/terrain-foundation-08-v12-m6-fix01`；审核基线 `9591f06`；不改 M1–M5 求解器、V12 数值结果与历史 GAP 编号。
+
+| 审核问题 | 修复结果 | 仍未满足（保持 OPEN） |
+|---|---|---|
+| Schema `layout` 缺 scalar/categories、truth 不全、只查版本字符串 | `layout` 四值、`truth` 三值；新增 `stage33-jsonschema-lite-v1` 按 schema 解释执行；正负向测试覆盖 | 未接入外部 Ajv 等第三方验证器；本方案为锁定本地子集 |
+| 缺失诊断静默补零 | 模块开启时缺字段/错长度/NaN/Inf 全拒绝；模块关闭才允许 `contract-zero:*`，逐帧 `channel_sources` 可查 | 无真实求解器模块关闭样例，测试用合法合成夹具验证契约 |
+| M6 覆盖不足 | 新增 Schema/Missing/Time 三组负向测试 + Blender 静态/数据两组；全量 55 项 = 52 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN | 外部独立审核未完成 |
+| Blender 只更新基底单排、元数据只留末帧 | 基底两排/冰体四排逐帧更新、拓扑检查、逐帧元数据、显式 FPS 映射 | Blender 本体未安装，实际导入 NOT_RUN；实渲染/跨引擎对照未做 |
+| INDEX 状态冲突 | 消除“Stage33 尚未启动”与 §53“开发中”冲突；统一为开发完成等待独立审核 | Stage33 未归档，等待独立审核 |
+
+新增候选观察（不分配编号）：
+
+- `delta_z_b` 定义必须以 `grid.initial_bed_elevation_m` 为基准；旧文档写 `z_b[0]` 易被误读为当前帧首格，FIX-01 已更正。
+- Blender 1 BU=1 m 与 `fps_base=30×frame_duration_s` 必须显式写入场景；默认 FPS 会隐式改变展示时间关系。
+- 可视化载荷 SHA 变化来自新增来源/初始基底字段，不是物理场变化；不得据此声称模型结果改变。
+
+所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
+
+## 13. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`
 - 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`
 - 工具/文献：`STAGE33_TOOLS.md`、`STAGE33_REFERENCES.md`
 - V12：`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`
-- M6：`STAGE33_M6_VISUALIZATION.md`
-- 实现/测试：`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`
+- M6：`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`
+- 实现/测试：`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`、`outputs/m6_test_log.json`、`outputs/blender_static_log.json`

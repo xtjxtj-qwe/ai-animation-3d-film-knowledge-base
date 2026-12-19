@@ -1,10 +1,10 @@
 # Stage33 测试执行摘要（自动生成）
 
 - 环境: Node v22.23.4 / win32 / x64
-- 时间: 2026-12-19T04:15:17.279Z
-- 总计: 49 项
-- PASS: 47
-- NOT_RUN: 2
+- 时间: 2026-12-19T04:50:04.397Z
+- 总计: 55 项
+- PASS: 52
+- NOT_RUN: 3
 
 | 编号 | 名称 | 状态 | 检查数 | 失败数 |
 |---|---|---|---|---|
@@ -57,3 +57,9 @@
 | M6-INTERP | M6 时间轴插值边界与显示标记 | PASS | 5 | 0 |
 | M6-REJECT | M6 无效数据拒绝 | PASS | 1 | 0 |
 | M6-BLENDER-DATA | M6 Blender 导入数据完整性：文件存在/帧数/几何通道 | PASS | 5 | 0 |
+| M6-SCHEMA-VALIDATOR | FIX-01 JSON Schema 真正验证：schema 驱动正向/负向 | PASS | 5 | 0 |
+| M6-EXPORT-STRICT | FIX-01 缺失数据拒绝与合法零值契约 | PASS | 3 | 0 |
+| M6-TIME-STRICT | FIX-01 时间序列与标记严格校验 | PASS | 2 | 0 |
+| BLENDER-STATIC | FIX-01 Blender 脚本静态检查：逐帧顶点、拓扑、时间元数据、单位 | PASS | 8 | 0 |
+| BLENDER-DATA-CHECK | FIX-01 Blender 纯 Python 数据校验（无需 bpy） | PASS | 4 | 0 |
+| BLENDER-IMPORT | Blender 实际导入（生成 .blend 与关键帧） | NOT_RUN | 0 | 0 |

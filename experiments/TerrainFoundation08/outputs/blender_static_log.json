@@ -1,0 +1,119 @@
+{
+  "meta": {
+    "stage": "Stage33 M6 FIX-01 Blender",
+    "truth_label": "P2_TEACHING_APPROXIMATION",
+    "status": "STATIC_CHECK_ONLY_IF_BLENDER_MISSING"
+  },
+  "total": 3,
+  "byStatus": {
+    "PASS": 2,
+    "NOT_RUN": 1
+  },
+  "records": [
+    {
+      "id": "BLENDER-STATIC",
+      "name": "FIX-01 Blender 脚本静态检查：逐帧顶点、拓扑、时间元数据、单位",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:49:41.037Z",
+      "checks": [
+        {
+          "desc": "基底前后两排顶点逐帧写入并插关键帧",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "冰体四排顶点逐帧写入并插关键帧",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "每帧顶点/面数量与拓扑一致性检查",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "1 Blender unit = 1 m 显式设置",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "物理/动画时间分离与 acceleration_ratio 保留",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "逐帧元数据存储（非仅末帧场景属性）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "FPS 与动画时长显式映射",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "概念沉积账本不解释为真实地形",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "script_bytes": 11690
+      }
+    },
+    {
+      "id": "BLENDER-DATA-CHECK",
+      "name": "FIX-01 Blender 纯 Python 数据校验（无需 bpy）",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:49:41.040Z",
+      "checks": [
+        {
+          "desc": "Python 脚本可编译",
+          "pass": true,
+          "detail": {
+            "status": 0,
+            "stderr": ""
+          }
+        },
+        {
+          "desc": "合法数据通过 Python 数据校验",
+          "pass": true,
+          "detail": {
+            "status": 0,
+            "stdout": "{\r\n  \"ok\": true,\r\n  \"errors\": [],\r\n  \"frames\": 60,\r\n  \"grid_n\": 61,\r\n  \"unit_width_m\": 1.0,\r\n  \"truth_label\": \"P2_TEACHING_APPROXIMATION\",\r\n  \"physical_time_s\": [\r\n    200,\r\n    12000\r\n  ],\r\n  \"acceleration_ratio\": 2400\r\n}\r\n",
+            "stderr": ""
+          }
+        },
+        {
+          "desc": "几何通道长度为 n / n+1 且帧数保留",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "多末帧标记被 Python 校验拒绝",
+          "pass": true,
+          "detail": {
+            "errors": [
+              "必须且只有末帧 is_final=true"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "frames": 60
+      }
+    },
+    {
+      "id": "BLENDER-IMPORT",
+      "name": "Blender 实际导入（生成 .blend 与关键帧）",
+      "status": "NOT_RUN",
+      "executed_at": "2026-12-19T04:49:42.203Z",
+      "checks": [],
+      "error": null,
+      "metrics": {},
+      "skip_reason": "Blender 未安装/不可执行；按任务要求如实标记 NOT_RUN，不宣称导入通过"
+    }
+  ]
+}

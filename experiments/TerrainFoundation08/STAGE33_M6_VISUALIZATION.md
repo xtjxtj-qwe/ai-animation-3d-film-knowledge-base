@@ -1,6 +1,6 @@
 # Stage33 · M6 冰川动态可视化（真实数据驱动）
 
-> 状态：**原型完成 / 浏览器烟测通过 / 等待独立审核**。真实性等级保持 **P2_TEACHING_APPROXIMATION**；不是正式宣传片，不是 `PHYSICS_VALIDATED`，不升级 Stage33 物理真实性等级，不启动 Stage34，不归档 Stage33。
+> 状态：**原型完成 / FIX-01 定点修复完成 / 浏览器烟测回归通过 / 等待独立审核**。真实性等级保持 **P2_TEACHING_APPROXIMATION**；不是正式宣传片，不是 `PHYSICS_VALIDATED`，不升级 Stage33 物理真实性等级，不启动 Stage34，不归档 Stage33。
 
 ## 1. 目标与边界
 
@@ -27,12 +27,12 @@ M6 只回答一个问题：**能否把 M1–M5 的真实求解器结果转换为
 | 生成脚本 | `scripts/run_m6_demo.mjs` |
 | 真实模拟输出 | `outputs/visualization/m6_demo_simulation.json` |
 | 可视化载荷 | `outputs/visualization/m6_demo_visualization.json`（约 1.1 MB，60 帧） |
-| schema | `stage33-visualization-v1`，见 `visualization/schema/VISUALIZATION_SCHEMA.json` |
+| schema | `stage33-visualization-v1`，见 `visualization/schema/VISUALIZATION_SCHEMA.json`；由 `schema_validator.mjs`（`stage33-jsonschema-lite-v1`）按 schema 解释执行验证 |
 | 物理时间 | t=200 s → 12000 s |
 | 动画时间 | 60 帧 × 0.2 s = 12 s；加速比 2400:1 |
 | 中心冰厚 | 116.294 m → 81.719 m |
 | 末期账本残差 | 冰 `-2.328e-10 m³`，碎屑 `-1.066e-14 m³` |
-| 可视化载荷 SHA-256 | `7ce9270cc88ede7c6ff5097f1360bf45b95bfd38a4df950d8624267eda4e8ef0`（两次生成一致） |
+| 可视化载荷 SHA-256 | `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`（FIX-01 后两次生成一致；新增 `initial_bed_elevation_m`、`source_step`、`channel_sources`） |
 | 确定性 | M1/full 双跑 `deterministic=true`；M6 载荷两次生成 SHA 一致 |
 
 复现：
@@ -41,6 +41,8 @@ M6 只回答一个问题：**能否把 M1–M5 的真实求解器结果转换为
 cd experiments/TerrainFoundation08
 node scripts/run_m6_demo.mjs
 node tests/run_all.mjs
+node tests/m6_visualization.mjs
+node tests/blender_static.mjs
 node tests/m6_viewer_smoke.mjs
 ```
 
@@ -121,21 +123,29 @@ blender -b --python visualization/blender/import_glacier.py -- \
 
 ## 6. 全量回归口径
 
-`node tests/run_all.mjs` 最新结果：**49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN**。
+`node tests/run_all.mjs` 最新结果（FIX-01 后）：**55 项 = 52 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。
 
 - `V12-BUELER-1D`：PASS，32 项检查，见 `STAGE33_V12_BUELER_VALIDATION.md`。
 - `V12-CISM`：NOT_RUN，见 `STAGE33_V12_CISM_RESEARCH.md`。
 - 原始占位 `V12`（Bueler/Glimmer 对照）：保持 NOT_RUN；**不得**因 Bueler 子项 PASS 而把原始 V12 整体改写为 PASS。
-- M6 五组已并入全量回归。
+- M6 八组数据测试与 Blender 两组静态/数据测试已并入全量回归；`BLENDER-IMPORT` 因 Blender 未安装为 NOT_RUN。
+
+### 6.1 FIX-01 状态
+
+- Schema 枚举/必需字段修正，并由本地锁定版验证器真正解释执行；负向 Schema 用例会被拒绝。
+- 导出器不再静默补零；模块开启时缺字段/错长度/非有限值拒绝；模块关闭时仅按显式契约输出零值并写 `channel_sources`。
+- 每帧新增 `source_step`、`channel_sources`、`grid.initial_bed_elevation_m`；载荷 SHA 随之更新。
+- Blender 脚本修复基底前后排与冰体四排逐帧更新、拓扑检查、逐帧元数据和显式 FPS 映射；实际 Blender 导入 NOT_RUN。
+- 修复报告：`STAGE33_FIX01_REPORT.md`。
 
 ## 7. 剩余工作 / 不作为
 
 - 未做真实冰川数据标定与同化。
-- 未做 Blender 实渲染或跨引擎像素对照。
+- Blender 本体未安装：实际导入 NOT_RUN，未做实渲染或跨引擎像素对照；已完成的是脚本静态检查与纯 Python 数据校验。
 - 未做真实影视镜头、灯光、材质、成片 QC。
 - 未关闭任何历史 GAP；未标记 `PHYSICS_VALIDATED`。
 - 审核后仍需独立复核：Bueler 冰缘钉扎误差是否可接受、M6 显示归一化是否被误读为物理量。
 
 ## 8. 关联
 
-`STAGE33_VISUALIZATION_DATA_CONTRACT.md`（M6 字段口径）｜`STAGE33_DATA_CONTRACT.md`（求解器数据契约）｜`STAGE33_V12_BUELER_VALIDATION.md`｜`STAGE33_V12_CISM_RESEARCH.md`｜`STAGE33_TEST_REPORT.md`｜`STAGE33_GAP.md`
+`STAGE33_VISUALIZATION_DATA_CONTRACT.md`（M6 字段口径）｜`STAGE33_DATA_CONTRACT.md`（求解器数据契约）｜`STAGE33_V12_BUELER_VALIDATION.md`｜`STAGE33_V12_CISM_RESEARCH.md`｜`STAGE33_FIX01_REPORT.md`｜`STAGE33_TEST_REPORT.md`｜`STAGE33_GAP.md`

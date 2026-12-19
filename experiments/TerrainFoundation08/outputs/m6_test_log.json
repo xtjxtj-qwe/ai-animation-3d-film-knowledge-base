@@ -1,0 +1,378 @@
+{
+  "meta": {
+    "stage": "Stage33 M6 FIX-01",
+    "truth_label": "P2_TEACHING_APPROXIMATION",
+    "status": "DATA_CONTRACT_ONLY_NOT_PHYSICS_VALIDATION",
+    "validator": "stage33-jsonschema-lite-v1"
+  },
+  "total": 8,
+  "byStatus": {
+    "PASS": 8
+  },
+  "records": [
+    {
+      "id": "M6-SCHEMA",
+      "name": "M6 数据契约：13 通道、单位/布局/真实性标签、schema_version",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:48:36.439Z",
+      "checks": [
+        {
+          "desc": "13 个必需通道齐全",
+          "pass": true,
+          "detail": {
+            "names": [
+              "z_b",
+              "s",
+              "H",
+              "q_def",
+              "q_slide",
+              "u_b",
+              "SMB",
+              "z_ELA",
+              "erosion_rate",
+              "delta_z_b",
+              "V_transit",
+              "V_deposit",
+              "V_export"
+            ]
+          }
+        },
+        {
+          "desc": "通道单位显式",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "面/单元布局明确",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "真实性标签区分物理与概念账",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "schema_version 与契约一致",
+          "pass": true,
+          "detail": {
+            "schema_version": "stage33-visualization-v1"
+          }
+        },
+        {
+          "desc": "schema 要求 truth_label=P2",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "channel_names": [
+          "z_b",
+          "s",
+          "H",
+          "q_def",
+          "q_slide",
+          "u_b",
+          "SMB",
+          "z_ELA",
+          "erosion_rate",
+          "delta_z_b",
+          "V_transit",
+          "V_deposit",
+          "V_export"
+        ]
+      }
+    },
+    {
+      "id": "M6-EXPORT",
+      "name": "M6 导出：真实求解器数据一致性、冰面/基底分离、侵蚀/消融分离、账本",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:48:36.443Z",
+      "checks": [
+        {
+          "desc": "导出通过内部完整性校验",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "帧数=求解器快照数",
+          "pass": true,
+          "detail": {
+            "frames": 60,
+            "history": 60
+          }
+        },
+        {
+          "desc": "网格与求解器一致",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "物理时间单调且终止=t_end",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "每帧逐字段与求解器快照一致（max差<1e-9）",
+          "pass": true,
+          "detail": {
+            "maxFieldDiff": 0
+          }
+        },
+        {
+          "desc": "冰面与基底分离（s=z_b+H 且二者非同值）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "侵蚀与消融独立通道均存在且非混淆",
+          "pass": true,
+          "detail": {
+            "minDeltaZb": -0.012078265939422295,
+            "framesWithAblation": 44,
+            "framesWithAccumulation": 60
+          }
+        },
+        {
+          "desc": "消融随冰面演化可消失（末帧无消融但序列有，非伪造）",
+          "pass": true,
+          "detail": {
+            "framesWithAblation": 44,
+            "total": 60,
+            "note": "末段冰面抬升使 ELA 以下无冰，属真实演化；不要求末帧必有消融"
+          }
+        },
+        {
+          "desc": "碎屑账本：产生=存量+沉积+输出（残差<1e-9）",
+          "pass": true,
+          "detail": {
+            "produced": 16.330667665177728,
+            "residual": -1.0658141036401503e-14
+          }
+        },
+        {
+          "desc": "四类沉积通道独立非零",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "物理时间与动画时间分离",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "truth_label 保持 P2",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "frames": 60,
+        "max_field_diff": 0,
+        "last_delta_z_b_min_m": -0.012078265939422295,
+        "last_V_deposit": {
+          "ground": 6.800531143654862,
+          "lateral": 2.7202124574619417,
+          "terminal": 2.7202124574619417,
+          "outwash": 1.3601062287309709
+        }
+      }
+    },
+    {
+      "id": "M6-INTERP",
+      "name": "M6 时间轴插值边界与显示标记",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:48:38.932Z",
+      "checks": [
+        {
+          "desc": "插值边界 alpha∉(0,1) 与非有限值拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": 5
+          }
+        },
+        {
+          "desc": "插值帧显式标记 interpolated=true",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "插值帧物理时间落在两帧之间",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "插值帧冰厚非负有限",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "插值帧不冒充物理证据（原帧仍 available）",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "mid_physical_time_s": 300
+      }
+    },
+    {
+      "id": "M6-REJECT",
+      "name": "M6 无效数据拒绝",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:48:40.961Z",
+      "checks": [
+        {
+          "desc": "负冰厚/时间倒退/冰面失配/面布局错/非有限账本均拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": 5
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rejected_cases": 5
+      }
+    },
+    {
+      "id": "M6-BLENDER-DATA",
+      "name": "M6 Blender 导入数据完整性：文件存在/帧数/几何通道",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:48:43.177Z",
+      "checks": [
+        {
+          "desc": "可视化数据文件存在且 schema 正确",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "Blender 导入脚本存在",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "帧数>=20（可用于动态演示）",
+          "pass": true,
+          "detail": {
+            "frames": 60
+          }
+        },
+        {
+          "desc": "每帧含 z_b/s/H 几何通道",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "保留真实物理单位与映射",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "frames": 60,
+        "acceleration_ratio": 2400
+      }
+    },
+    {
+      "id": "M6-SCHEMA-VALIDATOR",
+      "name": "FIX-01 JSON Schema 真正验证：schema 驱动正向/负向",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:48:43.202Z",
+      "checks": [
+        {
+          "desc": "验证器版本与导出器一致",
+          "pass": true,
+          "detail": {
+            "validator": "stage33-jsonschema-lite-v1"
+          }
+        },
+        {
+          "desc": "合法 13 通道实际导出数据通过 Schema",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "非法布局/缺字段/非法 truth/坏帧/负沉积全部拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": 5
+          }
+        },
+        {
+          "desc": "scalar/categories 布局通过 Schema",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "未支持 Schema 关键字不被静默忽略",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "validator": "stage33-jsonschema-lite-v1",
+        "rejected_cases": 5
+      }
+    },
+    {
+      "id": "M6-EXPORT-STRICT",
+      "name": "FIX-01 缺失数据拒绝与合法零值契约",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:48:43.487Z",
+      "checks": [
+        {
+          "desc": "缺失 q_def/q_slide/SMB、长度错误、NaN 全部拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": 5
+          }
+        },
+        {
+          "desc": "模块关闭且契约允许时输出合法零值并标记来源",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "真实求解器结果未被导出器改写",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rejected_cases": 5,
+        "contract_zero_policy": "contract-zero:smb_disabled"
+      }
+    },
+    {
+      "id": "M6-TIME-STRICT",
+      "name": "FIX-01 时间序列与标记严格校验",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:48:45.674Z",
+      "checks": [
+        {
+          "desc": "重复/倒退时间、错映射、多末帧、缺末帧、插值标记、冰面失配、负沉积全部拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": 8
+          }
+        },
+        {
+          "desc": "插值帧标记与 display-only 来源一致时不误拒绝",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rejected_cases": 8
+      }
+    }
+  ]
+}

@@ -2800,7 +2800,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ### 48.3 课程体系、GAP 与边界
 
-- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30（ERO-02）已于 2026-12-17 通过审核并正式归档（见 §50），Stage 31（ERO-03）已于 2026-12-17 通过技术验收并正式归档（见 §51），Stage 32（ERO-04）已于 2026-12-17 通过技术验收并正式归档（见 §52），Stage 33 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
+- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30（ERO-02）已于 2026-12-17 通过审核并正式归档（见 §50），Stage 31（ERO-03）已于 2026-12-17 通过技术验收并正式归档（见 §51），Stage 32（ERO-04）已于 2026-12-17 通过技术验收并正式归档（见 §52），Stage 33 当前为开发完成、等待独立审核（见 §53），Stage 34 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
 - **新增 GAP-191～200 全部 OPEN**（侵蚀核心求解器/数据契约与质量账本、非等距 dx/dy 算法、水力基准、重力失稳、风蚀、冰川/海岸、三维表达、参数台账、工具许可/环境、真实性自动治理）；**GAP-182～190 及历史 GAP 均保持 OPEN**，不关闭/不合并/不重编号。
 - 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、未修改/覆盖 Stage 23～27 归档成果、未新建仓库、未写核心代码/侵蚀引擎/Demo、未把植被/道路/隧道/建筑/桥梁工程耦合混入；与 Stage 26/27 关联为只读初始条件与数据契约，与机械/桥梁通用模块仅保留未来接口关联，不迁移其工程/运动学等级。
 
@@ -2853,7 +2853,7 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 ### 50.2 GAP、保护与边界
 
 - 新增 **GAP-208～214 全部 OPEN**（产流/契约字段、侵蚀/输沙求解器与参数、河岸侧蚀/曲流、工具运行与许可、三维动画契约、泥沙供应/参数场、非等距多过程耦合）；**GAP-182～207 及历史 GAP 全部保持 OPEN**。
-- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；Stage 30 已通过审核并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 31 已通过技术验收并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 32 已通过技术验收并正式归档（2026-12-17，见 §52，仅同步状态与索引，不改统计口径）；未启动 Stage 33。
+- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；Stage 30 已通过审核并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 31 已通过技术验收并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 32 已通过技术验收并正式归档（2026-12-17，见 §52，仅同步状态与索引，不改统计口径）；Stage 33 当前状态见 §53，未启动 Stage 34。
 - 边界：严禁声称已实现真实水力侵蚀/河流地貌演化/泥沙输运/通过物理验证；高度变化≠泥沙输运量（需 Stage 29 `massLedger` 的 \((1-\lambda)\) 换算）；不能通过修改高度贴图声称完成真实水力侵蚀。
 - 证据入口：`experiments/TerrainFoundation05/README.md`、`STAGE30_REPORT.md`、`STAGE30_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`validation/stage30_docs_check.json`。
 
@@ -2898,24 +2898,25 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - 能力边界：已实现风场 → 起动 → 输沙通量 → 侵蚀/沉积 → 沙丘形态变化与迁移的教学链路与质量账本；**稳定性口径** `dtMax_s` 基于全局 `h_ref=max(h_k)` 与实际有效输运距离 `ds=A/W_eff`，仅为参考步长启发式（`dtMaxGuarantee=none_reference_heuristic_only`），**不构成逐控制体局部 CFL 周转保证**，未实现逐单元局部步长约束（方案 A），负厚度由有限沙源截断保护。
 - 尚未完成：AeoLiS/Landlab 实际运行与数值对照、参数标定（`A`/`C_B`/`L_s`/`beta` 等均为合成教学值）、活性层厚度演化、多过程物理耦合、Blender/WebGL/Remotion 完整对照、真实风洞/野外观测验证。不得描述为已完成真实物理验证或工程预测。
 - GAP：GAP-195/197/198/199/214 与全部历史 GAP 保持 **OPEN**，未关闭、未合并、未重编号；归档不改变任何 GAP 状态。
-- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage26～31 及 Stage31 归档状态与证据未改；未修改已验收算法、参数、源代码、数据契约、测试与运行日志；未创建或启动 Stage33。
+- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage26～31 及 Stage31 归档状态与证据未改；未修改已验收算法、参数、源代码、数据契约、测试与运行日志；Stage33 当前状态见 §53，未启动 Stage34。
 - TERR 统计口径不变：Stage32 归档**不改变** `13 / 7 / 0 / 6`，ERO-04 不计为已完成课程。
 - 证据入口：`experiments/TerrainFoundation07/README.md`、`STAGE32_REPORT.md`、`STAGE32_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`logs/stage32_tests.log`、`logs/stage32_render.log`。归档完成后停止，等待独立审核。
 
 ## 53. 第三十三阶段 · 冰川运动与冰川侵蚀（Stage 33 / ERO-05，V12 + M6，开发中 / 等待独立审核）
 
-> 分支 `learning/terrain-foundation-08-v12-m6-01`；基线 `477705e24b87fd6eef09f21bd747b78296cb7493`；实现提交 `ec1a04d`（索引同步提交见本分支 HEAD）；实验目录 `experiments/TerrainFoundation08/`。阶段状态：**M1–M5 教学求解器与 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、M6 真实数据动态可视化原型完成；等待独立审核；不归档、不启动 Stage34**。真实性保持 **P2_TEACHING_APPROXIMATION**，不是 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+> 前序分支 `learning/terrain-foundation-08-v12-m6-01`，审核基线 HEAD `9591f0604ea81089883387b13ad6b96d80e731b0`；本轮定点修复分支 `learning/terrain-foundation-08-v12-m6-fix01`；实验目录 `experiments/TerrainFoundation08/`。阶段状态：**M1–M5 教学求解器与 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、原始 V12 NOT_RUN；M6 真实数据动态可视化原型完成，并完成 FIX-01 数据契约/导出校验/Blender 接口修复；等待独立审核；不归档、不启动 Stage34**。真实性保持 **P2_TEACHING_APPROXIMATION**，不是 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
 
 ### 53.1 交付与验证证据
 
 - 求解器：1D SIA/Glen + SMB + Weertman 型滑动 + 独立侵蚀/概念沉积账本；四账本分离，表面下降≠基岩侵蚀。稳定性为经验性保守步长控制，不是严格全局稳定证明。
 - V12 拆分：`V12-BUELER-1D` 32/32 PASS（Bueler 2005 Result 2 一维等温 SIA 相似解；γ=1/11、`h1` SI 单位 `m·s^γ`、三组网格、冰缘钉扎误差主导、体积闭合）；`V12-CISM` NOT_RUN（官方 `CISM/cism`、2.0.x/论文 v2.1、Fortran/CMake/netCDF，未安装未运行；2D 径向测试非本 1D 直接对照）。**原始 V12 占位保持 NOT_RUN，不因 Bueler 子项 PASS 改写为整体 PASS。**
-- M6 数据层：`stage33-visualization-v1` 契约、13 通道、60 帧真实 `solver.history`、Three.js 本地 vendored viewer、Blender 导入脚本。数据层 5 组 29 项 PASS；浏览器烟测 20/20 PASS；3 张帧截图、3 张画布截图与 30 帧帧步进 MP4（`m6_demo_frame_step.mp4`，明确非实时录屏、非成片）。
-- 全量回归：`node tests/run_all.mjs` → `outputs/test_log.json` / `test_summary.md`，**49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN**（两项 NOT_RUN 为原始 V12 占位与 V12-CISM）。示例双跑确定性：M1 `8b4a22ac…`、full `60d0b00f…`；M6 载荷两次生成 SHA `7ce9270c…` 一致。
+- M6 数据层：`stage33-visualization-v1` 契约、13 通道、60 帧真实 `solver.history`、Three.js 本地 vendored viewer、Blender 导入脚本。FIX-01 后 Schema 由本地锁定版验证器 `stage33-jsonschema-lite-v1` 真正解释执行；缺失诊断不再静默补零，零值须有显式模块关闭契约与逐帧来源标记；Blender 基底前后排/冰体四排逐帧更新，逐帧时间元数据独立可读，FPS 映射显式。**Blender 本体未安装，实际导入 NOT_RUN。**
+- M6 浏览器烟测 20/20 PASS；3 张帧截图、3 张画布截图与 30 帧帧步进 MP4（`m6_demo_frame_step.mp4`，由真实 JSON 帧逐步渲染合成，明确非实时录屏、非成片）。
+- 全量回归：`node tests/run_all.mjs` → `outputs/test_log.json` / `test_summary.md`，FIX-01 后 **55 项 = 52 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**（NOT_RUN：原始 V12 占位、V12-CISM、Blender 实际导入）。M6 载荷两次生成 SHA 同为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`，60 帧，冰残差 `-2.328e-10 m³`、碎屑残差 `-1.066e-14 m³`。
 
 ### 53.2 边界、GAP 与保护
 
 - 能力边界：P2 教学近似；未标定、未做真实冰川数据同化、未运行 CISM/Glimmer、未做 Blender 实渲染或影视级成片 QC。冰碛/沉积为概念账本，非真实沉积动力学；显示垂直夸张与侵蚀/沉积柱归一化只用于可见性，不改物理值。
-- GAP：所有历史 GAP 保持 **OPEN**，未关闭/合并/重编号；本轮仅把 V12、M6 进展写入 `STAGE33_GAP.md` §11。
-- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；Stage26～32 归档与 Stage28 原始文档未修改；未启动 Stage34，未归档 Stage33。
-- 证据入口：`experiments/TerrainFoundation08/README.md`、`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_TEST_REPORT.md`、`STAGE33_GAP.md`、`outputs/visualization/viewer_evidence/`。提交后停止，等待独立审核。
+- GAP：所有历史 GAP 保持 **OPEN**，未关闭/合并/重编号；V12、M6 与 FIX-01 进展写入 `STAGE33_GAP.md` §11/§12。
+- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；Stage26～32 归档与 Stage28 原始文档未修改；M1–M5 求解器核心方程/算法与 V12 数值结果未改；未启动 Stage34，未归档 Stage33。
+- 证据入口：`experiments/TerrainFoundation08/README.md`、`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_TEST_REPORT.md`、`STAGE33_GAP.md`、`outputs/visualization/viewer_evidence/`。提交后停止，等待独立审核。

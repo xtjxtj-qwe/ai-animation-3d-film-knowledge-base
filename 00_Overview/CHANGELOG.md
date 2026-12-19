@@ -1355,3 +1355,18 @@
 - 适用技术版本：Node 22.23.4；Three.js 0.160.1（本地 vendored）；Chrome/Edge + ffmpeg 9.1（烟测/合成）；Bueler 2005 解析相似解。
 - 实际项目验证：否（解析相似解对照 + 教学数据可视化；未做真实冰川数据标定、CISM 独立模型运行、Blender 实渲染或正式成片 QC）。
 - 状态与边界：真实性保持 **P2_TEACHING_APPROXIMATION**；未标记 `PHYSICS_VALIDATED`；所有历史 GAP 保持 OPEN，无关闭/合并/重编号；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；未启动 Stage34，未归档 Stage33；提交后停止等待独立审核。
+
+---
+
+## 2026-12-19（Stage 33 · ERO-05 · V12 + M6 独立审核后定点修复 FIX-01）
+
+- 变更类型：定点修复（M6 数据契约、严格导出校验、Blender 网格/元数据、文档状态一致性；不改 M1–M5 求解器核心与 V12 数值结果）
+- 分支：`learning/terrain-foundation-08-v12-m6-fix01`；审核基线 `9591f0604ea81089883387b13ad6b96d80e731b0`；实验目录 `experiments/TerrainFoundation08/`
+- 变更内容：
+  - Schema `layout` 补全 `cell/face/scalar/categories`、`truth` 补全三种标签；新增本地锁定验证器 `stage33-jsonschema-lite-v1`，按 schema 解释执行正/负向验证，不再把“解析 JSON 成功”当验证通过。
+  - 导出器移除 `diag()` 静默补零；物理模块开启时缺失/长度错/NaN/Inf 一律拒绝；模块关闭时只允许显式 `contract-zero:*` 零值，并逐帧记录 `channel_sources` 与 `source_step`。
+  - 新增逐帧严格校验：`s=z_b+H`、`delta_z_b=z_b-initial_bed`、面布局 n+1、账本非负、物理时间严格递增、动画时间映射、frame_index 连续、唯一末帧、插值帧标记。
+  - Blender 接口修复基底前后两排与冰体四排逐帧同步、拓扑一致检查、1 BU=1 m、显式 FPS/fps_base 映射、逐帧 JSON 元数据与文本块；Blender 本体未安装，实际导入 NOT_RUN。
+  - 新增 `STAGE33_FIX01_REPORT.md`；更新 README、测试报告、GAP、M6/数据契约文档、全局 INDEX/AGENT_USAGE/CHANGELOG。
+- 验证方式：全量 `node tests/run_all.mjs` **55 项 = 52 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**（NOT_RUN：原始 V12 占位、V12-CISM、Blender 实际导入）；M6 专项 8 组 PASS；Blender 静态/数据 2 组 PASS；浏览器烟测 20/20 PASS；M6 载荷两次生成 SHA 同为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
+- 状态与边界：V12-BUELER-1D 仍 32/32 PASS，V12-CISM 与原始 V12 仍 NOT_RUN；真实性保持 **P2_TEACHING_APPROXIMATION**；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；提交后停止等待独立审核。

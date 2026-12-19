@@ -2,7 +2,9 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "title": "Stage33 M6 visualization data contract",
   "schema_version": "stage33-visualization-v1",
-  "description": "JSON data contract between the Stage33 1D solver and the M6 dynamic visualization. Every frame must be traceable to a real physical simulation time; no hand-drawn or random data is admitted.",
+  "description": "JSON data contract between the Stage33 1D solver and the M6 dynamic visualization. Every frame must be traceable to a real physical simulation time; no hand-drawn or random data is admitted. Interpolated frames are display-only and MUST carry interpolated=true.",
+  "type": "object",
+  "additionalProperties": false,
   "required": [
     "schema_version", "model_version", "solver_commit", "parameter_set",
     "grid_definition", "physical_time", "animation_time", "time_scale",
@@ -11,22 +13,25 @@
   ],
   "properties": {
     "schema_version": { "type": "string", "const": "stage33-visualization-v1" },
-    "model_version": { "type": "string" },
-    "solver_commit": { "type": "string", "description": "Git SHA of the solver that produced the data; 'WORKTREE' allowed for non-committed runs but must be flagged." },
+    "model_version": { "type": "string", "minLength": 1 },
+    "solver_commit": { "type": "string", "minLength": 1, "description": "Git SHA of the solver that produced the data; WORKTREE allowed for non-committed runs." },
     "parameter_set": { "type": "object" },
     "grid_definition": {
       "type": "object",
-      "required": ["dimension", "n", "x", "dx", "unit_width_m"],
+      "additionalProperties": false,
+      "required": ["dimension", "n", "x", "dx", "unit_width_m", "initial_bed_elevation_m"],
       "properties": {
         "dimension": { "type": "integer", "const": 1 },
         "n": { "type": "integer", "minimum": 3 },
-        "x": { "type": "array", "items": { "type": "number" } },
+        "x": { "type": "array", "minItems": 3, "items": { "type": "number" } },
         "dx": { "type": "number", "exclusiveMinimum": 0 },
-        "unit_width_m": { "type": "number", "exclusiveMinimum": 0 }
+        "unit_width_m": { "type": "number", "exclusiveMinimum": 0 },
+        "initial_bed_elevation_m": { "type": "array", "minItems": 3, "items": { "type": "number" }, "description": "bed elevation of the first solver snapshot; delta_z_b = z_b - this array" }
       }
     },
     "physical_time": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["t_start_s", "t_end_s", "dt_ice_s", "dt_ero_s"],
       "properties": {
         "t_start_s": { "type": "number", "minimum": 0 },
@@ -37,6 +42,7 @@
     },
     "animation_time": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["frame_count", "frame_duration_s", "total_duration_s"],
       "properties": {
         "frame_count": { "type": "integer", "minimum": 1 },
@@ -46,10 +52,11 @@
     },
     "time_scale": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["acceleration_ratio", "interpretation"],
       "properties": {
         "acceleration_ratio": { "type": "number", "exclusiveMinimum": 0, "description": "physical seconds per animation second" },
-        "interpretation": { "type": "string" },
+        "interpretation": { "type": "string", "minLength": 1 },
         "vertical_exaggeration": { "type": "number", "minimum": 1, "default": 1 }
       }
     },
@@ -59,21 +66,24 @@
     "data_channels": {
       "type": "array",
       "minItems": 13,
+      "maxItems": 13,
       "items": {
         "type": "object",
-        "required": ["name", "source_field", "units", "layout", "meaning"],
+        "additionalProperties": false,
+        "required": ["name", "source_field", "units", "layout", "meaning", "truth"],
         "properties": {
-          "name": { "type": "string" },
-          "source_field": { "type": "string", "description": "field path in solver simulation_result.json; must exist" },
-          "units": { "type": "string" },
-          "layout": { "type": "string", "enum": ["cell", "face"] },
-          "meaning": { "type": "string" },
-          "truth": { "type": "string", "enum": ["PHYSICS", "CONCEPTUAL_LEDGER", "DERIVED"] }
+          "name": { "type": "string", "enum": ["z_b", "s", "H", "q_def", "q_slide", "u_b", "SMB", "z_ELA", "erosion_rate", "delta_z_b", "V_transit", "V_deposit", "V_export"] },
+          "source_field": { "type": "string", "minLength": 1, "description": "field path in solver simulation_result.json; must exist" },
+          "units": { "type": "string", "minLength": 1 },
+          "layout": { "type": "string", "enum": ["cell", "face", "scalar", "categories"] },
+          "meaning": { "type": "string", "minLength": 1 },
+          "truth": { "type": "string", "enum": ["PHYSICS", "DERIVED", "CONCEPTUAL_LEDGER"] }
         }
       }
     },
     "validation_status": {
       "type": "object",
+      "additionalProperties": false,
       "required": ["data_integrity", "solver_consistency", "truth_label"],
       "properties": {
         "data_integrity": { "type": "string", "enum": ["PASS", "FAIL"] },
@@ -88,43 +98,82 @@
     }
   },
   "definitions": {
+    "numeric_array": { "type": "array", "minItems": 1, "items": { "type": "number" } },
+    "source_policy": {
+      "type": "string",
+      "enum": [
+        "solver-field", "derived-from-solver-fields",
+        "contract-zero:sliding_disabled", "contract-zero:smb_disabled",
+        "contract-zero:erosion_disabled", "contract-zero:sediment_disabled",
+        "interpolated:display-only"
+      ]
+    },
     "frame": {
       "type": "object",
-      "required": ["frame_index", "physical_time_s", "animation_time_s", "channels"],
+      "additionalProperties": false,
+      "required": ["frame_index", "source_step", "physical_time_s", "animation_time_s", "is_final", "interpolated", "channel_sources", "channels"],
       "properties": {
         "frame_index": { "type": "integer", "minimum": 0 },
+        "source_step": { "type": "integer", "minimum": 0, "description": "step number of the solver snapshot this frame came from" },
         "physical_time_s": { "type": "number", "minimum": 0 },
         "animation_time_s": { "type": "number", "minimum": 0 },
         "is_final": { "type": "boolean" },
+        "interpolated": { "type": "boolean" },
+        "channel_sources": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["z_b", "s", "H", "q_def", "q_slide", "u_b", "SMB", "z_ELA", "erosion_rate", "delta_z_b", "V_transit", "V_deposit", "V_export"],
+          "properties": {
+            "z_b": { "$ref": "#/definitions/source_policy" },
+            "s": { "$ref": "#/definitions/source_policy" },
+            "H": { "$ref": "#/definitions/source_policy" },
+            "q_def": { "$ref": "#/definitions/source_policy" },
+            "q_slide": { "$ref": "#/definitions/source_policy" },
+            "u_b": { "$ref": "#/definitions/source_policy" },
+            "SMB": { "$ref": "#/definitions/source_policy" },
+            "z_ELA": { "$ref": "#/definitions/source_policy" },
+            "erosion_rate": { "$ref": "#/definitions/source_policy" },
+            "delta_z_b": { "$ref": "#/definitions/source_policy" },
+            "V_transit": { "$ref": "#/definitions/source_policy" },
+            "V_deposit": { "$ref": "#/definitions/source_policy" },
+            "V_export": { "$ref": "#/definitions/source_policy" }
+          }
+        },
         "channels": {
           "type": "object",
+          "additionalProperties": false,
           "required": [
             "z_b", "s", "H", "q_def", "q_slide", "u_b", "SMB", "z_ELA",
-            "erosion_rate", "delta_z_b", "V_transit", "V_deposit", "V_export"
+            "erosion_rate", "delta_z_b", "V_transit", "V_deposit", "V_export", "V_ice"
           ],
           "properties": {
-            "z_b": { "type": "array", "items": { "type": "number" }, "description": "bed elevation [m], cell layout" },
-            "s": { "type": "array", "items": { "type": "number" }, "description": "surface elevation [m] = z_b + H" },
-            "H": { "type": "array", "items": { "type": "number" }, "description": "ice thickness [m], >=0" },
-            "q_def": { "type": "array", "items": { "type": "number" }, "description": "Glen deformation flux [m^2/s], face layout (n+1)" },
-            "q_slide": { "type": "array", "items": { "type": "number" }, "description": "basal sliding flux [m^2/s], face layout (n+1)" },
-            "u_b": { "type": "array", "items": { "type": "number" }, "description": "basal sliding speed magnitude [m/s], cell layout" },
-            "SMB": { "type": "array", "items": { "type": "number" }, "description": "surface mass balance [m/s], cell layout" },
-            "z_ELA": { "type": "number", "description": "equilibrium-line altitude [m]" },
-            "erosion_rate": { "type": "array", "items": { "type": "number" }, "description": "bedrock erosion rate [m/s], cell layout" },
-            "delta_z_b": { "type": "array", "items": { "type": "number" }, "description": "bed elevation change from initial [m], cell layout; NEGATIVE = erosion" },
-            "V_transit": { "type": "number", "description": "debris in transit [m^3], conceptual ledger" },
-            "V_deposit": { "type": "object", "description": "deposit volumes [m^3] by category", "required": ["ground", "lateral", "terminal", "outwash"], "properties": { "ground": { "type": "number" }, "lateral": { "type": "number" }, "terminal": { "type": "number" }, "outwash": { "type": "number" } } },
-            "V_export": { "type": "number", "description": "exported debris [m^3], conceptual ledger" },
-            "V_ice": { "type": "number", "description": "ice volume [m^3]" }
+            "z_b": { "$ref": "#/definitions/numeric_array" },
+            "s": { "$ref": "#/definitions/numeric_array" },
+            "H": { "type": "array", "minItems": 1, "items": { "type": "number", "minimum": 0 }, "description": "ice thickness [m], >=0" },
+            "q_def": { "$ref": "#/definitions/numeric_array" },
+            "q_slide": { "$ref": "#/definitions/numeric_array" },
+            "u_b": { "$ref": "#/definitions/numeric_array" },
+            "SMB": { "$ref": "#/definitions/numeric_array" },
+            "z_ELA": { "type": "number" },
+            "erosion_rate": { "$ref": "#/definitions/numeric_array" },
+            "delta_z_b": { "$ref": "#/definitions/numeric_array" },
+            "V_transit": { "type": "number", "minimum": 0, "description": "conceptual debris ledger, >=0" },
+            "V_deposit": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["ground", "lateral", "terminal", "outwash"],
+              "properties": {
+                "ground": { "type": "number", "minimum": 0 },
+                "lateral": { "type": "number", "minimum": 0 },
+                "terminal": { "type": "number", "minimum": 0 },
+                "outwash": { "type": "number", "minimum": 0 }
+              }
+            },
+            "V_export": { "type": "number", "minimum": 0 },
+            "V_ice": { "type": "number", "minimum": 0, "description": "ice volume [m^3]" }
           }
         }
       }
     }
-  },
-  "interpolation_rule": {
-    "enabled": false,
-    "method": "linear-in-physical-time for display only",
-    "restriction": "Interpolated frames are display-only and MUST be flagged with interpolated=true; they cannot be used as evidence of simulated physical states."
   }
 }

@@ -10,7 +10,7 @@
 | `model_version` | string | 模型版本 |
 | `solver_commit` | string | 生成时求解器提交 SHA，可追溯 |
 | `parameter_set` | object | 实际归一化配置 |
-| `grid_definition` | `{x: number[], dx_m: number, n: number}` | 1D 单元中心坐标；`x.length=n` |
+| `grid_definition` | `{dimension,n,x,dx,unit_width_m,initial_bed_elevation_m}` | 1D 单元中心坐标；`x.length=n`，`initial_bed_elevation_m.length=n` |
 | `physical_time` | `{t_start_s,t_end_s,dt_ice_s,dt_ero_s}` | 真实物理时间，单位 s |
 | `animation_time` | `{frame_count,frame_duration_s,total_duration_s}` | 动画时间，与物理时间分离 |
 | `time_scale` | `{acceleration_ratio,interpretation,vertical_exaggeration}` | `animation_time_s = physical_time_s / acceleration_ratio` |
@@ -26,15 +26,18 @@
 ```json
 {
   "frame_index": 29,
+  "source_step": 30,
   "physical_time_s": 6000,
   "animation_time_s": 2.5,
   "is_final": false,
   "interpolated": false,
+  "channel_sources": { "z_b": "solver-field", "...": "..." },
   "channels": { "...": "..." }
 }
 ```
 
-- `frame_index` 从 0 开始；`physical_time_s` 单调递增。
+- `frame_index` 从 0 开始；`source_step` 为求解器快照 step，严格递增。
+- `channel_sources` 逐帧记录 13 通道来源；`physical_time_s` 单调递增。
 - `interpolated=false`：来自真实 `solver.history` 快照。
 - `interpolated=true`：仅用于 UI 补间，必须显式标记，**不得作为物理证据**。
 - `is_final=true` 且仅末帧；账本等于模拟总账。
@@ -52,7 +55,7 @@
 | `SMB` | cell (n) | m/s | PHYSICS | 表面质量平衡；负值是消融，不等于侵蚀 |
 | `z_ELA` | scalar | m | PHYSICS | 平衡线高度 |
 | `erosion_rate` | cell (n) | m/s | PHYSICS | 基岩侵蚀速率（教学参数化） |
-| `delta_z_b` | cell (n) | m | PHYSICS | `z_b - z_b(0)`；负=下切 |
+| `delta_z_b` | cell (n) | m | DERIVED | `z_b - grid.initial_bed_elevation_m`；负=下切 |
 | `V_transit` | scalar | m³ | CONCEPTUAL_LEDGER | 在途碎屑概念账 |
 | `V_deposit` | categories | m³ | CONCEPTUAL_LEDGER | `ground/lateral/terminal/outwash` 四类 |
 | `V_export` | scalar | m³ | CONCEPTUAL_LEDGER | 出口输出概念账 |
@@ -67,7 +70,7 @@
 1. `z_b.length = s.length = H.length = n`；`q_def.length = q_slide.length = n+1`。
 2. `all(H >= 0)` 且所有数值有限。
 3. `|s - (z_b + H)| <= 1e-9 m`（逐格）。
-4. `delta_z_b[i] = z_b[i] - z_b[0]`（逐格，除四舍五入误差）。
+4. `delta_z_b[i] = z_b[i] - grid.initial_bed_elevation_m[i]`（逐格，除四舍五入误差）。
 5. `physical_time_s` 严格递增，`animation_time_s = physical_time_s / acceleration_ratio`。
 6. `SMB`、`erosion_rate`、`delta_z_b` 独立存在；不得用其中一个替代另一个。
 7. `V_deposit` 四类均存在且非负有限。
@@ -75,6 +78,14 @@
 9. 任何插值帧必须 `interpolated=true`。
 
 负向测试覆盖：负冰厚、时间倒退、冰面失配、面布局错误、非有限账本。
+
+## 4.1 FIX-01 来源与零值契约
+
+- `channel_sources` 允许值：`solver-field`、`derived-from-solver-fields`、`contract-zero:*`、`interpolated:display-only`。
+- 真实零值仍标 `solver-field`；由模块关闭产生的零值必须标 `contract-zero:sliding_disabled` / `contract-zero:smb_disabled` / `contract-zero:erosion_disabled` / `contract-zero:sediment_disabled`，且对应 `parameter_set.modules.<name>` 必须显式为 `false`。
+- 物理模块开启时必需诊断字段缺失、长度错误或出现 NaN/Infinity，导出直接拒绝；不得回退零数组。
+- Schema 由 `visualization/schema/schema_validator.mjs`（版本 `stage33-jsonschema-lite-v1`）按 JSON Schema 文件解释执行；“JSON.parse 成功”不算 Schema 验证通过。
+- `layout` 枚举为 `cell/face/scalar/categories`；`truth` 枚举为 `PHYSICS/DERIVED/CONCEPTUAL_LEDGER`。
 
 ## 5. 显示映射规则
 
@@ -104,20 +115,22 @@
 
 `visualization/blender/import_glacier.py`：
 
-1. 读取顶层 JSON，校验 `schema_version` 与 `truth_label`。
-2. 以 `grid_definition.x` 建立静态顶点 x 坐标。
-3. 每帧按 `z_b`、`s` 更新网格顶点并 `keyframe_insert`。
-4. 保留 `acceleration_ratio`、物理/动画时间、四类沉积账本与 `interpolated` 标记。
-5. 不自动创建材质、灯光、镜头或成片；表现创作由后续阶段负责。
+1. 读取顶层 JSON，校验 `schema_version`、`truth_label` 与几何不变量。
+2. 以 `grid_definition.x` 建立静态顶点 x 坐标；1 Blender unit = 1 m。
+3. 每帧同步更新基底**前后两排**与冰体**顶部/底部两侧共四排**顶点并 `keyframe_insert`；逐帧检查顶点数/面数一致。
+4. 保留 `acceleration_ratio`、物理/动画时间、四类沉积账本、`interpolated` 与 `source_step`；逐帧元数据写入 `stage33_frame_0000...` 场景属性和 `stage33_frame_metadata` 文本块，不止保留末帧。
+5. 显式设置 `scene.render.fps=30`、`fps_base=30×frame_duration_s`，避免默认 FPS 隐式改变时间关系；物理→动画映射仍只由 `acceleration_ratio` 决定。
+6. 不自动创建材质、灯光、镜头或成片；概念沉积账本不生成真实沉积地形。
 
-当前环境未运行 Blender；本契约只保证数据结构可读、脚本存在、字段完整。
+当前环境未安装 Blender，实际导入状态 **NOT_RUN**；已完成的是 Python 静态编译、纯数据校验与可独立测试数据转换逻辑。
 
 ## 8. 与其他契约的关系
 
 - 求解器字段、单位、账本：`STAGE33_DATA_CONTRACT.md`。
 - 验证状态与残差：`outputs/visualization/m6_demo_visualization.json` → `validation_status`。
 - 场景实现与证据：`STAGE33_M6_VISUALIZATION.md`。
-- .Schema 原文：`visualization/schema/VISUALIZATION_SCHEMA.json`。
+- Schema 原文：`visualization/schema/VISUALIZATION_SCHEMA.json`；验证器：`visualization/schema/schema_validator.mjs`。
+- FIX-01 修复报告：`STAGE33_FIX01_REPORT.md`。
 
 ## 9. 禁止表述
 

@@ -7,7 +7,9 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeConfig, requireValid } from '../src/config.mjs';
 import { Glacier1D } from '../src/solver.mjs';
-import { exportFromResult, validatePayload, interpolateFrame, CHANNELS } from '../visualization/exporters/export_visualization.mjs';
+import { exportFromResult, validatePayload, interpolateFrame, CHANNELS, VALIDATOR } from '../visualization/exporters/export_visualization.mjs';
+import { validateSchema, VALIDATOR_VERSION, SUPPORTED_KEYWORDS } from '../visualization/schema/schema_validator.mjs';
+import { TestSuite } from './helpers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..');
@@ -141,4 +143,140 @@ export function registerM6(suite) {
     metric('frames', viz.frames.length);
     metric('acceleration_ratio', viz.time_scale.acceleration_ratio);
   });
+
+  suite.run('M6-SCHEMA-VALIDATOR', 'FIX-01 JSON Schema 真正验证：schema 驱动正向/负向', ({ check, metric }) => {
+    const schemaPath = path.resolve(ROOT, 'visualization/schema/VISUALIZATION_SCHEMA.json');
+    const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
+    const dataPath = path.resolve(ROOT, 'outputs/visualization/m6_demo_visualization.json');
+    const payload = JSON.parse(fs.readFileSync(dataPath, 'utf8'));
+
+    check('验证器版本与导出器一致', VALIDATOR === VALIDATOR_VERSION, { validator: VALIDATOR });
+    check('合法 13 通道实际导出数据通过 Schema', validateSchema(payload, schema) === true);
+    let rejected = 0;
+    const invalidLayout = structuredClone(payload);
+    invalidLayout.data_channels[0].layout = 'vertex';
+    try { validateSchema(invalidLayout, schema); } catch { rejected++; }
+    const missingRequired = structuredClone(payload);
+    delete missingRequired.frames[0].channel_sources;
+    try { validateSchema(missingRequired, schema); } catch { rejected++; }
+    const badTruth = structuredClone(payload);
+    badTruth.truth_label = 'PHYSICS_VALIDATED';
+    try { validateSchema(badTruth, schema); } catch { rejected++; }
+    const badFrame = structuredClone(payload);
+    delete badFrame.frames[0].channels.H;
+    try { validateSchema(badFrame, schema); } catch { rejected++; }
+    const badDeposit = structuredClone(payload);
+    badDeposit.frames[0].channels.V_deposit.ground = -1;
+    try { validateSchema(badDeposit, schema); } catch { rejected++; }
+    check('非法布局/缺字段/非法 truth/坏帧/负沉积全部拒绝', rejected === 5, { rejected });
+
+    const layouts = structuredClone(payload);
+    const byName = Object.fromEntries(layouts.data_channels.map(c => [c.name, c]));
+    byName.z_ELA.layout = 'scalar';
+    byName.V_deposit.layout = 'categories';
+    check('scalar/categories 布局通过 Schema', validateSchema(layouts, schema) === true);
+
+    let unsupportedRejected = 0;
+    const badSchema = { type: 'object', properties: { a: { type: 'number', patternProperties: {} } } };
+    try { validateSchema({ a: 1 }, badSchema); } catch { unsupportedRejected++; }
+    check('未支持 Schema 关键字不被静默忽略', unsupportedRejected === 1 && SUPPORTED_KEYWORDS.includes('definitions'));
+    metric('validator', VALIDATOR);
+    metric('rejected_cases', rejected);
+  });
+
+  suite.run('M6-EXPORT-STRICT', 'FIX-01 缺失数据拒绝与合法零值契约', ({ check, metric }) => {
+    const { result } = demoResult();
+    let rejected = 0;
+
+    const noQdef = structuredClone(result);
+    delete noQdef.history[0].diagnostics.flux_def_x_m2_s;
+    try { exportFromResult(noQdef); } catch { rejected++; }
+    const noQslide = structuredClone(result);
+    delete noQslide.history[0].diagnostics.flux_slide_x_m2_s;
+    try { exportFromResult(noQslide); } catch { rejected++; }
+    const noSmbOn = structuredClone(result);
+    noSmbOn.modules.smb = true;
+    delete noSmbOn.history[0].diagnostics.smb_m_s;
+    try { exportFromResult(noSmbOn); } catch { rejected++; }
+    const wrongLen = structuredClone(result);
+    wrongLen.history[0].diagnostics.smb_m_s.pop();
+    try { exportFromResult(wrongLen); } catch { rejected++; }
+    const nonFinite = structuredClone(result);
+    nonFinite.history[0].diagnostics.ub_magnitude_m_s[0] = NaN;
+    try { exportFromResult(nonFinite); } catch { rejected++; }
+    check('缺失 q_def/q_slide/SMB、长度错误、NaN 全部拒绝', rejected === 5, { rejected });
+
+    const smbOff = structuredClone(result);
+    smbOff.modules.smb = false;
+    for (const snap of smbOff.history) delete snap.diagnostics.smb_m_s;
+    const vizOff = exportFromResult(smbOff, { solverCommit: 'TEST' });
+    const smbZero = vizOff.frames.every(f => f.channels.SMB.every(v => v === 0));
+    const smbSource = vizOff.frames.every(f => f.channel_sources.SMB === 'contract-zero:smb_disabled');
+    check('模块关闭且契约允许时输出合法零值并标记来源', smbZero && smbSource && validatePayload(vizOff) === true);
+    check('真实求解器结果未被导出器改写', result.history.every(s => Array.isArray(s.diagnostics.smb_m_s)));
+    metric('rejected_cases', rejected);
+    metric('contract_zero_policy', 'contract-zero:smb_disabled');
+  });
+
+  suite.run('M6-TIME-STRICT', 'FIX-01 时间序列与标记严格校验', ({ check, metric }) => {
+    const { result } = demoResult();
+    const viz = exportFromResult(result, { solverCommit: 'TEST' });
+    let rejected = 0;
+
+    const dupTime = structuredClone(viz);
+    dupTime.frames[1].physical_time_s = dupTime.frames[0].physical_time_s;
+    try { validatePayload(dupTime); } catch { rejected++; }
+    const backTime = structuredClone(viz);
+    backTime.frames[2].physical_time_s = backTime.frames[1].physical_time_s - 1;
+    try { validatePayload(backTime); } catch { rejected++; }
+    const badAnim = structuredClone(viz);
+    badAnim.frames[5].animation_time_s *= 2;
+    try { validatePayload(badAnim); } catch { rejected++; }
+    const multiFinal = structuredClone(viz);
+    multiFinal.frames[3].is_final = true;
+    try { validatePayload(multiFinal); } catch { rejected++; }
+    const noFinal = structuredClone(viz);
+    noFinal.frames[noFinal.frames.length - 1].is_final = false;
+    try { validatePayload(noFinal); } catch { rejected++; }
+    const badInterp = structuredClone(viz);
+    badInterp.frames[2].interpolated = true;
+    badInterp.frames[2].channel_sources.q_def = 'interpolated:display-only';
+    badInterp.frames[2].is_final = false;
+    try { validatePayload(badInterp); } catch { rejected++; }
+    const badSurface = structuredClone(viz);
+    badSurface.frames[2].channels.s[0] += 1;
+    try { validatePayload(badSurface); } catch { rejected++; }
+    const negDeposit = structuredClone(viz);
+    negDeposit.frames[1].channels.V_deposit.terminal = -1;
+    try { validatePayload(negDeposit); } catch { rejected++; }
+    check('重复/倒退时间、错映射、多末帧、缺末帧、插值标记、冰面失配、负沉积全部拒绝', rejected === 8, { rejected });
+
+    const marked = structuredClone(viz);
+    marked.frames[2].interpolated = true;
+    for (const key of Object.keys(marked.frames[2].channel_sources)) marked.frames[2].channel_sources[key] = 'interpolated:display-only';
+    marked.frames[2].is_final = false;
+    check('插值帧标记与 display-only 来源一致时不误拒绝', validatePayload(marked) === true);
+    metric('rejected_cases', rejected);
+  });
+}
+
+// 单独运行：node tests/m6_visualization.mjs
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  const suite = new TestSuite({
+    stage: 'Stage33 M6 FIX-01', truth_label: 'P2_TEACHING_APPROXIMATION',
+    status: 'DATA_CONTRACT_ONLY_NOT_PHYSICS_VALIDATION', validator: VALIDATOR
+  });
+  registerM6(suite);
+  const result = suite.summary();
+  const logPath = path.resolve(ROOT, 'outputs/m6_test_log.json');
+  fs.mkdirSync(path.dirname(logPath), { recursive: true });
+  fs.writeFileSync(logPath, JSON.stringify(result, null, 2), 'utf8');
+  console.log(JSON.stringify(result.byStatus));
+  for (const rec of result.records) {
+    console.log(`${rec.id}\t${rec.status}\t${rec.checks.length} checks`);
+    for (const c of rec.checks.filter(x => !x.pass)) console.log('  FAIL:', c.desc, JSON.stringify(c.detail));
+    if (rec.error) console.log('  ERROR:', rec.error);
+  }
+  console.log('日志:', logPath);
+  process.exitCode = result.byStatus.FAIL ? 1 : 0;
 }
