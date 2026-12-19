@@ -1,6 +1,6 @@
 # Stage34 最终开放项（ERO-06）
 
-> 任务：`TASK-STAGE34-01` / `TASK-STAGE34-01-FIX-01`｜日期：2026-12-19｜真实性：P2_EMPIRICAL_PROCESS
+> 任务：`TASK-STAGE34-01` / `TASK-STAGE34-01-FIX-01` / `TASK-STAGE34-01-FIX-02`｜日期：2026-12-19｜真实性：P2_EMPIRICAL_PROCESS
 
 ## FIX-01 已关闭的审核问题（原报告/代码不一致项）
 
@@ -13,11 +13,20 @@
 | Blender 未真正消费剖面/侵蚀沉积、显隐叠加 | CLOSED | blender_qa.json 10/10；重开逐帧唯一显隐 |
 | Three.js 波向不来自 theta、剖面未应用位移 | CLOSED | viz_qa.json 13/13；剖面显示缩放记录 |
 | V14 仅校验 Stage27 SHA | CLOSED | V14 实际执行几何接口 + 特征点映射 |
+| V14 恒真断言 `... || true` | CLOSED | FIX-02-A：删除；统一 `verifyStage27Stage34Mapping()`；V14-N1…N6 证明可失败 |
 | 前滨水平平台/海平面语义含糊 | CLOSED | FH1–FH3；ALGORITHMS M4 |
 | Schema 为静态文件、无可执行验证 | CLOSED | `src/validation/contract.js`；DC1–DC3 |
 
+## FIX-02 后仍开放且不可混入 PASS 的项
+
+| 项 | 状态 | 说明 | 证据 |
+|---|---|---|---|
+| Stage27 → Stage34 一一单元对应 | **OPEN_GAP**（V14 PARTIAL） | Stage27 10 m 网格 / 470 m 岸段、Stage34 dy=100 m / 4000 m 岸段；仅完成可失败的特征点映射，不宣称一一对应 | `evidence/v14_geometry_mapping_fix02.json` |
+| 第三类海岸地貌特征点 | **OPEN_GAP** | Stage27 shoreline 实际只有 beach / rock_cliff，未伪造第三类 | 同上，`stage27.coordinate_system.third_type_note` |
+| 三层验证状态不得继承 | 已声明 | A Stage27 几何自身 PASS；B 映射一致性 PARTIAL；C Stage34 过程 P2_EMPIRICAL_PROCESS；互不继承 | 同上，`authenticity_boundary` |
+
 ## BLOCKER（阻断最终通过的未解决问题）
-无。核心模型、验证、可视化、导入接口及 FIX-01 修复均完成并有真实证据；开放项均为明确的科学边界，不构成实现阻断。
+无。核心模型、验证、可视化、导入接口及 FIX-01/FIX-02 修复均完成并有真实证据；开放项均为明确的科学边界或已声明的 PARTIAL，不构成实现阻断。
 
 ## NON_BLOCKING（已披露的技术/范围限制）
 

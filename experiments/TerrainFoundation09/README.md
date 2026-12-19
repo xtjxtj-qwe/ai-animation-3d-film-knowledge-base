@@ -1,8 +1,8 @@
 # TerrainFoundation09 · Stage34 / ERO-06 海岸侵蚀、岸线变化与沉积
 
 > 真实性：**P2_EMPIRICAL_PROCESS**（CERC 经验模型 + 一线岸线降阶模型；未标定；非工程岸线预测）
-> 工作分支：`learning/terrain-foundation-09`（初版基线 `7ff90d1`；FIX-01 基线 `9a3b6927eaa5e4ed4ef54d2ebd476852c452fbd6`）
-> 状态：**FIX-01 修复完成，等待独立审核**（未归档；不启动 Stage35）
+> 工作分支：`learning/terrain-foundation-09`（初版基线 `7ff90d1`；FIX-01 基线 `9a3b6927eaa5e4ed4ef54d2ebd476852c452fbd6`；FIX-02 基线 `d8263ccb74f11f11e709160ec8c93a6528365425`）
+> 状态：**FIX-02 修复完成，等待独立审核**（未归档；不启动 Stage35）
 
 ## 1. 目录结构
 
@@ -10,12 +10,12 @@
 00_Overview/         （概览入口）
 src/                 wave / transport / shoreline / beach / ledger / validation 核心模块
                     （validation/contract.js 为逐帧可执行输出契约验证器）
-tests/               run_all.mjs（V1–V14 + FA/FB/FC/FD/FH/DC，共 44 项）
+tests/               run_all.mjs（V1–V14 + FA/FB/FC/FD/FH/DC + V14-N1…N6，共 50 项）+ v14_mapping.mjs（共用可失败验证器）
 configs/             default / wave_shift / wave_height JSON 配置
 scripts/             run_example / run_visualization_example（含波向 155/205 与 flux 位移数据集）
 outputs/             example_*.json、test_log.json、contract_validation.json、stage34_fix01.blend
 visualization/       viewer（Three.js）/ blender（导入接口）/ schema（JSON Schema）
-evidence/            viz_qa.json、blender_qa.json、截图（viewer_*.png、cycles_fix01.png）
+evidence/            viz_qa.json、blender_qa.json、v14_geometry_mapping_fix02.json、EVIDENCE_INDEX.md、截图（viewer_*.png、cycles_fix01.png）
 reports/ logs/ validation/ data/
 ```
 
@@ -23,7 +23,7 @@ reports/ logs/ validation/ data/
 
 ```bash
 cd experiments/TerrainFoundation09
-node tests/run_all.mjs                     # 44 项，输出 outputs/test_log.json
+node tests/run_all.mjs                     # 50 项，输出 outputs/test_log.json 与 V14 映射证据
 node scripts/run_example.mjs               # 生成示例数据帧
 node scripts/run_visualization_example.mjs # 生成短岸段/波向/边界流入可视化数据
 python visualization/blender/import_stage34.py --static-check outputs/example_viz_short.json
@@ -43,7 +43,8 @@ blender -b --python visualization/blender/import_stage34.py -- \
 ## 3. 核心结论
 
 - CERC 沿岸输沙 + 一线岸线模型 + 简化海滩剖面（几何表达层）+ 泥沙账本，确定性、SI 单位、守恒。
-- FIX-01 后自动化验证 **44/44 PASS**；浏览器烟测 **13/13 PASS**；Blender/Cycles **10/10 PASS**。
+- FIX-02 后自动化验证 **50 项 = 49 PASS + 1 PARTIAL（V14 跨模块一致性）**；V14-N1…N6 全部拒绝错误映射；浏览器烟测 **13/13 PASS**；Blender/Cycles **10/10 PASS**。
+- V14 映射：`y34 = x27 − min(x27)`，`xs34 = mean(y27) − y27`（m→m）；特征点 beach (140,155.062)→(130,−2.099)、rock_cliff (390,163.673)→(380,−10.710)；Stage27 无第三类 coast_type、无一一单元对应，保留 PARTIAL/OPEN_GAP。
 - 解析解 L2=1.27e-4（阈值 5e-4）；V11 三组 L1/L2/L∞ 严格单调；封闭/开放边界误差 ≤1e-11；账本逐帧独立冻结。
 - Three.js 波向箭头来自 `theta_wave_deg`、Q 箭头来自 `Q_bulk`；剖面应用 `shoreline_shift_m`，显示缩放仅记录。
 - Blender 真正消费剖面/侵蚀沉积，逐帧显隐不叠加，保存重开后逐帧验证通过。

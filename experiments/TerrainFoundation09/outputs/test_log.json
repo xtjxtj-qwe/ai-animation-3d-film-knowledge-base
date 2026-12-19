@@ -1,13 +1,13 @@
 {
-  "generated_at": "2026-12-19T10:47:43.829Z",
-  "generator": "stage34-tests/run_all.mjs (FIX-01)",
+  "generated_at": "2026-12-19T12:31:22.660Z",
+  "generator": "stage34-tests/run_all.mjs (FIX-02)",
   "runtime": {
     "node": "v22.23.4"
   },
-  "total": 44,
-  "PASS": 44,
+  "total": 50,
+  "PASS": 49,
   "FAIL": 0,
-  "PARTIAL": 0,
+  "PARTIAL": 1,
   "NOT_RUN": 0,
   "results": [
     {
@@ -15,7 +15,7 @@
       "name": "零输沙静止基准",
       "status": "PASS",
       "detail": "max|dxs|=0, Q_bulk=0, V_error=0",
-      "ms": 8,
+      "ms": 12,
       "evidence": null
     },
     {
@@ -23,7 +23,7 @@
       "name": "恒定输沙均匀基准",
       "status": "PASS",
       "detail": "uniform Q=0.05, max|dxs|=0.00e+0",
-      "ms": 0,
+      "ms": 1,
       "evidence": null
     },
     {
@@ -39,7 +39,7 @@
       "name": "一线模型解析解（高斯扩散）",
       "status": "PASS",
       "detail": "eps=0.033640 m^2/s, T=216000 s, L1=6.319e-5, L2=1.274e-4, Linf=4.677e-4；阈值 L2<5e-4（假设：小角度线性化、常数eps/Dc、无限域近似、单一波向）",
-      "ms": 14,
+      "ms": 18,
       "evidence": null
     },
     {
@@ -47,7 +47,7 @@
       "name": "封闭边界质量守恒",
       "status": "PASS",
       "detail": "V_initial=8021.208, V_final=8021.208, V_error=1.455e-11",
-      "ms": 3,
+      "ms": 4,
       "evidence": null
     },
     {
@@ -63,7 +63,7 @@
       "name": "波浪方向变化与输沙反转",
       "status": "PASS",
       "detail": "theta 155° -> Q=0.10308 (+y); 205° -> Q=-0.10308 (-y); alpha 25.0° / -25.0°",
-      "ms": 2,
+      "ms": 1,
       "evidence": null
     },
     {
@@ -79,7 +79,7 @@
       "name": "沙源供给受限与账本",
       "status": "PASS",
       "detail": "V_source_in=2050.0000, V_error=-9.095e-13, 供给上限截断通过",
-      "ms": 2,
+      "ms": 4,
       "evidence": null
     },
     {
@@ -87,7 +87,7 @@
       "name": "海平面敏感性与非 Bruun 声明",
       "status": "PASS",
       "detail": "z(SL=0)[0]=-6 -> z(SL=1)[0]=-5; conditional Bruun retreat=125.00 m，标 is_real_slr_prediction=false",
-      "ms": 2,
+      "ms": 1,
       "evidence": null
     },
     {
@@ -95,7 +95,7 @@
       "name": "网格与时间步收敛趋势",
       "status": "PASS",
       "detail": "dy=100/50/25, L1=2.15e-5/5.06e-6/8.22e-7, L2=3.84e-5/8.97e-6/1.46e-6, Linf=1.24e-4/2.88e-5/4.67e-6；t∈[0,72000] s，空间 y∈[0,4000] m；严格单调且末项≤首项35%（经验自收敛，非理论收敛阶）",
-      "ms": 17,
+      "ms": 24,
       "evidence": null
     },
     {
@@ -103,7 +103,7 @@
       "name": "非法输入拒绝",
       "status": "PASS",
       "detail": "拒绝 10 类非法输入：NaN wave, negative Hs, negative T, illegal grid n, illegal lambda, rho_s<=rho_w, missing wave_series, illegal convention, illegal boundary, Infinity Dc",
-      "ms": 5,
+      "ms": 9,
       "evidence": null
     },
     {
@@ -111,15 +111,15 @@
       "name": "确定性同输入同哈希",
       "status": "PASS",
       "detail": "SHA256=12f777b9d72810cfa3dd953c3fd0a15bcc82c7937bc5bd7067f181961a43fab7",
-      "ms": 20,
+      "ms": 28,
       "evidence": null
     },
     {
       "id": "V14",
-      "name": "Stage27 只读与跨模块几何映射",
-      "status": "PASS",
-      "detail": "Stage27 SHA256 未变；实际执行 generateCoastScene（49×49, cell=10 m, 岸线段=45）；Stage34 y[0..4000] m；dy 比=10；映射基点 y27_ref=152.963 m；特征点=[{\"stage27_x_m\":180,\"stage27_y_m\":139.65,\"coast_type\":\"beach\",\"y34_m\":180,\"xs34_m\":13.312733},{\"stage27_x_m\":420,\"stage27_y_m\":160.077,\"coast_type\":\"rock_cliff\",\"y34_m\":420,\"xs34_m\":-7.114267}]；GEOMETRY_VALIDATED 未传递给过程模型",
-      "ms": 15,
+      "name": "Stage27 只读与跨模块几何映射（FIX-02）",
+      "status": "PARTIAL",
+      "detail": "Stage27 SHA256=272970165367fc00c4e5becd317075a32cfafba1b8ba0ac23fc55093b835e6ed；实际执行 generateCoastScene（49×49, cell=10 m, 岸线段=45）；26 项映射断言全部可失败且通过；Stage27 仅 beach/rock_cliff 两类，无第三类；dy/cell=10，470 m 合成岸段与 Stage34 4000 m 岸段不存在一一单元对应，跨模块一致性保留 PARTIAL；GEOMETRY_VALIDATED 未传递",
+      "ms": 50,
       "evidence": {
         "stage27_sha256": "272970165367fc00c4e5becd317075a32cfafba1b8ba0ac23fc55093b835e6ed",
         "validation": {
@@ -145,31 +145,196 @@
             "water_mesh_ok": true
           }
         },
-        "mapped": [
-          {
-            "stage27_x_m": 180,
-            "stage27_y_m": 139.65,
-            "coast_type": "beach",
-            "y34_m": 180,
-            "xs34_m": 13.312733
+        "verification": {
+          "ok": true,
+          "checks": [
+            "stage27_sha256_protected",
+            "stage27_scene_validation",
+            "stage27_grid_scale",
+            "stage34_grid_si",
+            "required_types_nonempty",
+            "feature_type_present:beach",
+            "feature_type_present:rock_cliff",
+            "no_fabricated_type",
+            "feature_source_exists:beach@140.0m",
+            "feature_source_coords:beach@140.0m",
+            "feature_type_matches_source:beach@140.0m",
+            "feature_along_mapping:beach@140.0m",
+            "feature_cross_mapping:beach@140.0m",
+            "feature_finite:beach@140.0m",
+            "feature_in_stage34_domain:beach@140.0m",
+            "feature_matches_target_baseline:beach@140.0m",
+            "feature_source_exists:rock_cliff@390.0m",
+            "feature_source_coords:rock_cliff@390.0m",
+            "feature_type_matches_source:rock_cliff@390.0m",
+            "feature_along_mapping:rock_cliff@390.0m",
+            "feature_cross_mapping:rock_cliff@390.0m",
+            "feature_finite:rock_cliff@390.0m",
+            "feature_in_stage34_domain:rock_cliff@390.0m",
+            "feature_matches_target_baseline:rock_cliff@390.0m",
+            "grid_resolution_ratio",
+            "stage34_initial_baseline_defined"
+          ],
+          "metrics": {
+            "feature_points": 2,
+            "required_types": [
+              "beach",
+              "rock_cliff"
+            ],
+            "third_type_available": false,
+            "origin_x27_ref_m": 10,
+            "origin_y27_ref_m": 152.962733,
+            "stage27_cell_size_m": 10,
+            "stage34_dy_m": 100,
+            "grid_ratio": 10,
+            "stage27_one_to_one_cell_correspondence": false,
+            "stage34_initial_xs_max_abs_m": 0,
+            "max_baseline_deviation_m": 0
           },
-          {
-            "stage27_x_m": 420,
-            "stage27_y_m": 160.077,
-            "coast_type": "rock_cliff",
-            "y34_m": 420,
-            "xs34_m": -7.114267
-          }
-        ],
-        "cell_ratio": 10
+          "deviations": [
+            {
+              "id": "beach@140.0m",
+              "y34_m": 130,
+              "mapped_xs_m": -2.099267,
+              "baseline_xs_m": -2.099267,
+              "abs_deviation_m": 0
+            },
+            {
+              "id": "rock_cliff@390.0m",
+              "y34_m": 380,
+              "mapped_xs_m": -10.710267,
+              "baseline_xs_m": -10.710267,
+              "abs_deviation_m": 0
+            }
+          ],
+          "target_cell_centers": [
+            {
+              "cell_i": 0,
+              "y34_m": 50,
+              "xs34_m": -15.132267
+            },
+            {
+              "cell_i": 1,
+              "y34_m": 150,
+              "xs34_m": 5.548733
+            },
+            {
+              "cell_i": 2,
+              "y34_m": 250,
+              "xs34_m": 15.251733
+            },
+            {
+              "cell_i": 3,
+              "y34_m": 350,
+              "xs34_m": -10.710267
+            },
+            {
+              "cell_i": 4,
+              "y34_m": 450,
+              "xs34_m": 10.534733
+            }
+          ]
+        },
+        "mapping": {
+          "formula_along": "y34_m = (x27_m - x27_ref_m) * along_scale",
+          "formula_cross": "xs34_m = y27_ref_m - y27_m (cross_scale applied only in negative tests)",
+          "origin": {
+            "x27_ref_m": 10,
+            "y27_ref_m": 152.96273333333338,
+            "rule": "x27_ref = min(observed shoreline x); y27_ref = arithmetic mean of observed shoreline y",
+            "effective_x27_ref_m": 10,
+            "effective_y27_ref_m": 152.962733
+          },
+          "unit_conversion": "m -> m (factor 1)",
+          "options": {
+            "along_scale": 1,
+            "cross_scale": 1,
+            "reverse_along": false,
+            "swap_axes": false,
+            "origin_shift_m": 0,
+            "drop_types": [],
+            "mislabel_types": {}
+          },
+          "features": [
+            {
+              "id": "beach@140.0m",
+              "coast_type": "beach",
+              "source_index_sorted": 13,
+              "stage27_x_m": 140,
+              "stage27_y_m": 155.062,
+              "stage27_coast_type": "beach",
+              "stage34_y_m": 130,
+              "stage34_xs_m": -2.099267
+            },
+            {
+              "id": "rock_cliff@390.0m",
+              "coast_type": "rock_cliff",
+              "source_index_sorted": 36,
+              "stage27_x_m": 390,
+              "stage27_y_m": 163.673,
+              "stage27_coast_type": "rock_cliff",
+              "stage34_y_m": 380,
+              "stage34_xs_m": -10.710267
+            }
+          ]
+        },
+        "status": "PARTIAL"
       }
+    },
+    {
+      "id": "V14-N1",
+      "name": "地貌特征点缺失必须失败",
+      "status": "PASS",
+      "detail": "缺失 rock_cliff 类别：同一验证器已拒绝",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "V14-N2",
+      "name": "坐标轴交换必须失败",
+      "status": "PASS",
+      "detail": "沿岸/横岸轴交换：同一验证器已拒绝",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "V14-N3",
+      "name": "坐标方向反转必须失败",
+      "status": "PASS",
+      "detail": "沿岸方向反转：同一验证器已拒绝",
+      "ms": 1,
+      "evidence": null
+    },
+    {
+      "id": "V14-N4",
+      "name": "尺度错误必须失败",
+      "status": "PASS",
+      "detail": "错误单位/网格比例：同一验证器已拒绝",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "V14-N5",
+      "name": "映射基准错误必须失败",
+      "status": "PASS",
+      "detail": "映射原点偏移：同一验证器已拒绝",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "V14-N6",
+      "name": "地貌类别断言必须失败",
+      "status": "PASS",
+      "detail": "beach 错标为 rock_cliff：同一验证器已拒绝",
+      "ms": 0,
+      "evidence": null
     },
     {
       "id": "FA1",
       "name": "多帧开放边界输入账本",
       "status": "PASS",
       "detail": "V_in 逐帧=36.00 → 72.00 → 108.00 → 144.00 → 180.00 m³",
-      "ms": 2,
+      "ms": 4,
       "evidence": null
     },
     {
@@ -177,7 +342,7 @@
       "name": "多帧开放边界输出账本",
       "status": "PASS",
       "detail": "V_out 逐帧=36.00 → 72.00 → 108.00 → 144.00 → 180.00 m³",
-      "ms": 3,
+      "ms": 4,
       "evidence": null
     },
     {
@@ -193,7 +358,7 @@
       "name": "多帧沙源流失账本",
       "status": "PASS",
       "detail": "V_sink_out 逐帧=369.000 → 738.000 → 1107.000 → 1476.000 → 1845.000 m³",
-      "ms": 3,
+      "ms": 4,
       "evidence": null
     },
     {
@@ -201,7 +366,7 @@
       "name": "中间帧 V_final 与当帧 shoreline 一致",
       "status": "PASS",
       "detail": "逐帧 V_final=54.000 / 108.000 / 162.000 / 216.000 / 270.000 / 324.000 m³，均由当帧 xs 重算",
-      "ms": 3,
+      "ms": 5,
       "evidence": null
     },
     {
@@ -209,7 +374,7 @@
       "name": "逐帧 V_error 独立计算且守恒",
       "status": "PASS",
       "detail": "V_error=-1.71e-13 / -3.41e-13 / 2.84e-13 / -6.82e-13 / 0.00e+0，快照 Object.freeze 通过",
-      "ms": 3,
+      "ms": 4,
       "evidence": null
     },
     {
@@ -225,7 +390,7 @@
       "name": "后续步不得修改前帧账本快照",
       "status": "PASS",
       "detail": "frame0 V_final=36.000 保持不变；solids/mass 亦冻结",
-      "ms": 2,
+      "ms": 3,
       "evidence": null
     },
     {
@@ -241,7 +406,7 @@
       "name": "V11/V4 负向：非法误差必须失败",
       "status": "PASS",
       "detail": "NaN L1 与 L2=0.02>5e-4 均按预期 FAIL",
-      "ms": 1,
+      "ms": 0,
       "evidence": null
     },
     {
@@ -249,7 +414,7 @@
       "name": "wave_series 重复时间拒绝",
       "status": "PASS",
       "detail": "t=0,0 被拒绝",
-      "ms": 0,
+      "ms": 1,
       "evidence": null
     },
     {
@@ -273,7 +438,7 @@
       "name": "初始岸线 NaN/Infinity 拒绝",
       "status": "PASS",
       "detail": "4 个初始岸线参数的 NaN/Infinity 全部拒绝",
-      "ms": 3,
+      "ms": 5,
       "evidence": null
     },
     {
@@ -281,7 +446,7 @@
       "name": "350°→10° 最短角路径经过 0°",
       "status": "PASS",
       "detail": "t=50 s 插值 theta_wave_deg=0.000°（经 0°，非 180°）",
-      "ms": 1,
+      "ms": 0,
       "evidence": null
     },
     {
@@ -289,7 +454,7 @@
       "name": "10°→350° 最短角路径经过 0°",
       "status": "PASS",
       "detail": "t=50 s 插值 theta_wave_deg=0.000°（经 0°，非 180°）",
-      "ms": 0,
+      "ms": 1,
       "evidence": null
     },
     {
@@ -297,7 +462,7 @@
       "name": "正常单调时间序列与波向变化仍通过",
       "status": "PASS",
       "detail": "严格递增 wave/source 序列通过，155°/205° 输沙方向仍反转",
-      "ms": 0,
+      "ms": 1,
       "evidence": null
     },
     {
@@ -329,7 +494,7 @@
       "name": "open 左边界正负流入/流出账本符号",
       "status": "PASS",
       "detail": "theta=155° Q=0.1031 in=371.08 out=0.00；theta=205° Q=-0.1031 in=0.00 out=371.08",
-      "ms": 2,
+      "ms": 4,
       "evidence": null
     },
     {
@@ -337,7 +502,7 @@
       "name": "open 右边界正负流入/流出账本符号",
       "status": "PASS",
       "detail": "theta=155° Q=0.1031 in=0.00 out=371.08；theta=205° Q=-0.1031 in=371.08 out=0.00",
-      "ms": 4,
+      "ms": 5,
       "evidence": null
     },
     {
@@ -345,7 +510,7 @@
       "name": "三种边界下账本守恒",
       "status": "PASS",
       "detail": "closed: err=0.00e+0；flux: err=2.84e-14；open: err=0.00e+0",
-      "ms": 10,
+      "ms": 12,
       "evidence": null
     },
     {
@@ -353,7 +518,7 @@
       "name": "非法边界输入拒绝",
       "status": "PASS",
       "detail": "flux 缺 q、open/flux 非有限 q 均拒绝；open 无 q 合法",
-      "ms": 1,
+      "ms": 2,
       "evidence": null
     },
     {
@@ -361,7 +526,7 @@
       "name": "水下/前滨/后滨连续与前滨坡度",
       "status": "PASS",
       "detail": "xc[-120..38.0]，水线 z=0，前滨坡度=0.1111=B/Wf，分区连续",
-      "ms": 1,
+      "ms": 0,
       "evidence": null
     },
     {
@@ -369,7 +534,7 @@
       "name": "海平面只改变高程，不改变横向几何",
       "status": "PASS",
       "detail": "SL+1 m 仅使所有 z 抬升 1 m；xc 与横移量不变，非 Bruun 预测",
-      "ms": 0,
+      "ms": 1,
       "evidence": null
     },
     {
@@ -385,7 +550,7 @@
       "name": "输出数据契约逐帧验证",
       "status": "PASS",
       "detail": "5 帧通过：required_fields, units_SI, array_lengths, finite_numbers, time_strictly_increasing, ledger_recomputed_from_xs, solid_mass_lambda, profile_shift_and_scales, frame_sha256, authenticity_label",
-      "ms": 14,
+      "ms": 15,
       "evidence": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation09\\outputs\\contract_validation.json"
     },
     {
@@ -393,7 +558,7 @@
       "name": "契约验证器负向：篡改账本/哈希必须失败",
       "status": "PASS",
       "detail": "篡改 V_final 与 provenance.sha256 均被独立验证器拒绝",
-      "ms": 6,
+      "ms": 8,
       "evidence": null
     },
     {

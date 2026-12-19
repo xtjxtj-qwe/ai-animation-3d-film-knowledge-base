@@ -14,6 +14,10 @@ import { buildProfile, conditionalBruunGeometry } from '../src/beach/profile.js'
 import { runSimulation, exportFrame, exportSeries } from '../src/simulate.js';
 import { errors, sha256 } from '../src/validation/metrics.js';
 import { validateBundle } from '../src/validation/contract.js';
+import {
+  STAGE27_SHA256_EXPECTED, STAGE27_REL_PATH, loadStage27, buildMapping,
+  verifyStage27Stage34Mapping, mappingEvidence
+} from './v14_mapping.mjs';
 
 const require = createRequire(import.meta.url);
 const HERE = path.dirname(fileURLToPath(import.meta.url));
@@ -226,46 +230,56 @@ run('V13', '确定性同输入同哈希', () => {
   return { detail: `SHA256=${ha}` };
 });
 
-run('V14', 'Stage27 只读与跨模块几何映射', () => {
-  const repoRoot = path.resolve(ROOT, '../..');
-  const coastSrc = path.join(repoRoot, 'experiments/TerrainFoundation02/src/core/water_system.js');
-  ok(fs.existsSync(coastSrc), 'Stage27 water_system.js missing');
-  const hash = crypto.createHash('sha256').update(fs.readFileSync(coastSrc)).digest('hex');
-  ok(hash === '272970165367fc00c4e5becd317075a32cfafba1b8ba0ac23fc55093b835e6ed', `Stage27 asset changed: ${hash}`);
+// FIX-02：V14 使用统一可失败验证器；恒真断言 `... || true` 已删除。
+const v14NegativeResults = [];
+let v14EvidenceInputs = null;
 
-  // 真正执行 Stage27 海岸几何接口（只读调用，不修改源文件）。
-  const ws = require(coastSrc);
-  const scene = ws.generateCoastScene();
-  const validation = ws.validateCoastScene(scene);
-  ok(validation.ok, `Stage27 scene validation failed: ${validation.errors.join(',')}`);
+run('V14', 'Stage27 只读与跨模块几何映射（FIX-02）', () => {
+  const repoRoot = path.resolve(ROOT, '../..');
+  const load = loadStage27(repoRoot);
   const c = cfg();
-  ok(c.grid.dy === 100 && c.grid.y0 === 0, 'SI grid');
   const frame = exportFrame(runSimulation(cfg({ time: { nsteps: 2 } })).frames[0]);
   ok(frame.units.length === 'm' && frame.authenticity.truth_label === 'P2_EMPIRICAL_PROCESS', 'contract consistency');
   ok(frame.beach_profile.is_hydrodynamic === false, 'profile layer flag');
   ok(!/PHYSICS_VALIDATED/.test(JSON.stringify(frame.authenticity)), 'Stage27 GEOMETRY_VALIDATED must not propagate');
 
-  // 映射：Stage27 的 grid.x 是沿岸坐标[m]，grid.y 是横岸坐标[m]（向陆增大）。
-  // Stage34 沿岸 y34=x27[1:1 m]；岸线基准取 Stage27 岸线 y 均值，xs34=refY-y27（向海为正）。
-  const pts = scene.coast.shoreline;
-  ok(pts.length >= 20, `shoreline points=${pts.length}`);
-  const refY = pts.reduce((s, p) => s + p.y, 0) / pts.length;
-  const mapped = pts.filter((_, i) => i === 0 || i === pts.length - 1).map(p => {
-    const y34 = p.x;
-    const xs34 = refY - p.y;
-    ok(y34 >= c.grid.y0 && y34 <= (c.grid.n - 1) * c.grid.dy, `mapped y34 out of domain: ${y34}`);
-    ok(Number.isFinite(xs34), 'mapped xs34 non-finite');
-    return { stage27_x_m: p.x, stage27_y_m: p.y, coast_type: p.coast_type, y34_m: y34, xs34_m: Number(xs34.toFixed(6)) };
-  });
-  ok(mapped[0].coast_type !== mapped[1].coast_type || true, 'feature points selected');
-  const cellRatio = c.grid.dy / scene.grid.cell_size_m;
-  ok(approx(cellRatio, 10, 1e-9), `grid resolution ratio unexpected: ${cellRatio}`);
+  const mapping = buildMapping(load.scene, c);
+  const verification = verifyStage27Stage34Mapping({ load, cfg: c, mapping });
+  ok(verification.ok, 'canonical mapping verification failed');
+  v14EvidenceInputs = { load, cfg: c, mapping, verification };
 
   return {
-    detail: `Stage27 SHA256 未变；实际执行 generateCoastScene（${scene.grid.width}×${scene.grid.height}, cell=${scene.grid.cell_size_m} m, 岸线段=${scene.coast.shoreline_segment_count}）；Stage34 y[0..${(c.grid.n - 1) * c.grid.dy}] m；dy 比=${cellRatio}；映射基点 y27_ref=${refY.toFixed(3)} m；特征点=${JSON.stringify(mapped)}；GEOMETRY_VALIDATED 未传递给过程模型`,
-    evidence: { stage27_sha256: hash, validation, mapped, cell_ratio: cellRatio }
+    status: 'PARTIAL',
+    detail: `Stage27 SHA256=${load.sha256}；实际执行 generateCoastScene（${load.scene.grid.width}×${load.scene.grid.height}, cell=${load.scene.grid.cell_size_m} m, 岸线段=${load.scene.coast.shoreline_segment_count}）；${verification.checks.length} 项映射断言全部可失败且通过；Stage27 仅 ${verification.metrics.required_types.join('/')} 两类，无第三类；dy/cell=${verification.metrics.grid_ratio}，470 m 合成岸段与 Stage34 4000 m 岸段不存在一一单元对应，跨模块一致性保留 PARTIAL；GEOMETRY_VALIDATED 未传递`,
+    evidence: {
+      stage27_sha256: load.sha256,
+      validation: load.validation,
+      verification,
+      mapping,
+      status: 'PARTIAL'
+    }
   };
 });
+
+// ===== FIX-02-C：V14 负向测试（与 V14 共用同一验证器） =====
+
+function v14Negative(id, name, tamper, expectReason) {
+  run(id, name, () => {
+    const { load, cfg: c } = v14EvidenceInputs;
+    const bad = buildMapping(load.scene, c, tamper);
+    const rejected = throwsAny(() => verifyStage27Stage34Mapping({ load, cfg: c, mapping: bad }));
+    ok(rejected, `${id}: tampered mapping was accepted`);
+    v14NegativeResults.push({ id, name, status: 'PASS', tamper, rejected: true, expected_reason: expectReason });
+    return { detail: `${expectReason}：同一验证器已拒绝` };
+  });
+}
+
+v14Negative('V14-N1', '地貌特征点缺失必须失败', { drop_types: ['rock_cliff'] }, '缺失 rock_cliff 类别');
+v14Negative('V14-N2', '坐标轴交换必须失败', { swap_axes: true }, '沿岸/横岸轴交换');
+v14Negative('V14-N3', '坐标方向反转必须失败', { reverse_along: true }, '沿岸方向反转');
+v14Negative('V14-N4', '尺度错误必须失败', { along_scale: 1000 }, '错误单位/网格比例');
+v14Negative('V14-N5', '映射基准错误必须失败', { origin_shift_m: 100 }, '映射原点偏移');
+v14Negative('V14-N6', '地貌类别断言必须失败', { mislabel_types: { beach: 'rock_cliff' } }, 'beach 错标为 rock_cliff');
 
 // ===== FIX-A：逐帧泥沙账本 =====
 
@@ -585,10 +599,21 @@ run('DC3', '静态 Schema 文件存在且关键字段完整', () => {
   return { detail: 'stage34_contract.schema.json 可解析且覆盖全部核心对象；跨字段规则由 contract.js 执行' };
 });
 
+// ===== FIX-02：从真实运行结果写出 V14 机器可读证据 =====
+if (v14EvidenceInputs) {
+  const evDir = path.join(ROOT, 'evidence');
+  fs.mkdirSync(evDir, { recursive: true });
+  const v14ev = mappingEvidence(v14EvidenceInputs.load, v14EvidenceInputs.cfg, v14EvidenceInputs.mapping, v14EvidenceInputs.verification, v14NegativeResults);
+  v14ev.generated_at = new Date().toISOString();
+  v14ev.generator = 'tests/run_all.mjs (FIX-02)';
+  v14ev.run_results = results.filter(r => r.id === 'V14' || r.id.startsWith('V14-N')).map(r => ({ id: r.id, name: r.name, status: r.status, detail: r.detail }));
+  fs.writeFileSync(path.join(evDir, 'v14_geometry_mapping_fix02.json'), JSON.stringify(v14ev, null, 2));
+}
+
 // ===== 写日志 =====
 const summary = {
   generated_at: new Date().toISOString(),
-  generator: 'stage34-tests/run_all.mjs (FIX-01)',
+  generator: 'stage34-tests/run_all.mjs (FIX-02)',
   runtime: { node: process.version },
   total: results.length,
   PASS: results.filter(r => r.status === 'PASS').length,
@@ -598,7 +623,7 @@ const summary = {
   results
 };
 fs.writeFileSync(path.join(OUT, 'test_log.json'), JSON.stringify(summary, null, 2));
-const md = ['# Stage34 测试汇总（FIX-01 完整回归）', '', `生成时间：${summary.generated_at}`, `Node：${summary.runtime.node}`, '',
+const md = ['# Stage34 测试汇总（FIX-02 完整回归）', '', `生成时间：${summary.generated_at}`, `Node：${summary.runtime.node}`, '',
   `总计 ${summary.total}：PASS ${summary.PASS} / FAIL ${summary.FAIL} / PARTIAL ${summary.PARTIAL} / NOT_RUN ${summary.NOT_RUN}`, '',
   '| ID | 名称 | 状态 | 证据/详情 |', '|---|---|---|---|',
   ...results.map(r => `| ${r.id} | ${r.name} | ${r.status} | ${(r.detail || '').replace(/\|/g, '\\|')} |`), ''].join('\n');

@@ -1474,3 +1474,16 @@
 - 适用技术版本：Node v22.23.4；Three.js vendored；Blender 4.5.10 LTS；playwright-cli Chromium。
 - 状态与边界：真实性保持 **P2_EMPIRICAL_PROCESS**，未标定、非工程预测；历史 GAP 全部保持 OPEN；main/Stage26–33/Stage27 原始资产未改；最终建议仍为 `READY_WITH_DISCLOSED_LIMITATIONS`；提交后停止等待独立审核。
 - 实际项目验证：部分（数值/账本/浏览器/Blender/契约真实执行；非真实海岸物理验证）。
+
+## 2026-12-19（Stage 34 · ERO-06 · 独立审核修复 TASK-STAGE34-01-FIX-02）
+- 变更类型：V14 验证真实性修复（删除恒真断言，不重设计海岸模型、不启动 Stage35）
+- 工作分支：`learning/terrain-foundation-09`；FIX-02 精确基线 HEAD `d8263ccb74f11f11e709160ec8c93a6528365425`（本地/远程核验一致）
+- 变更内容：
+  - 删除 V14 恒真断言 `|| true`，新建 `tests/v14_mapping.mjs` 共用可失败验证器；
+  - Stage27 接口只读实跑，明确轴向/方向/单位/网格/原点规则，特征点按沿岸排序取每类中位点，与目标几何基准对照；
+  - 新增 V14-N1…N6 负向测试（缺类别/轴交换/方向反转/尺度错误/原点偏移/类别错标），全部被同一验证器拒绝；
+  - 新增机器可读证据 `evidence/v14_geometry_mapping_fix02.json` 与 `evidence/EVIDENCE_INDEX.md`；
+  - Stage27 仅 beach/rock_cliff 两类、无一一单元对应，V14 如实标为 PARTIAL/OPEN_GAP；三层验证状态（Stage27 几何 / 映射一致性 / Stage34 过程模型）分离且不继承。
+- 验证：`node tests/run_all.mjs` **50 项 = 49 PASS + 1 PARTIAL + 0 FAIL + 0 NOT_RUN**；FIX-01 全部测试无回退；证据 `outputs/fix02_regression.txt`、`outputs/test_log.json`、`evidence/v14_geometry_mapping_fix02.json`。
+- 状态与边界：真实性保持 **P2_EMPIRICAL_PROCESS**，未升级 PHYSICS_VALIDATED/ENGINEERING_VALIDATED；Stage26～33、Stage27 原始资产、历史 GAP 均未改；提交后停止等待独立审核。
+- 实际项目验证：部分（Stage27 几何接口与坐标映射真实执行；非真实海岸物理验证）。

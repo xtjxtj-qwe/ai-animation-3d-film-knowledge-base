@@ -1,0 +1,329 @@
+{
+  "schema": "stage34-v14-geometry-mapping-fix02",
+  "stage27": {
+    "source_path": "experiments/TerrainFoundation02/src/core/water_system.js",
+    "sha256": "272970165367fc00c4e5becd317075a32cfafba1b8ba0ac23fc55093b835e6ed",
+    "sha256_expected": "272970165367fc00c4e5becd317075a32cfafba1b8ba0ac23fc55093b835e6ed",
+    "interface_executed": "require(water_system.js).generateCoastScene() + validateCoastScene()",
+    "validation": {
+      "ok": true,
+      "errors": [],
+      "metrics": {
+        "shoreline_segment_count": 45,
+        "zone_counts": {
+          "beach_intertidal": 240,
+          "tidal": 53,
+          "coastal_cliff": 20,
+          "rocky_sea": 0,
+          "sea": 432,
+          "sea_rock": 291,
+          "cliff_top": 38,
+          "land": 1327
+        },
+        "max_beach_slope_deg": 8.03,
+        "mean_beach_slope_deg": 5.095,
+        "max_cliff_slope_deg": 74.691,
+        "water_vertices": 170,
+        "water_triangles": 288,
+        "water_mesh_ok": true
+      }
+    },
+    "grid": {
+      "width": 49,
+      "height": 49,
+      "cell_size_m": 10,
+      "crs": "LOCAL_TEACHING",
+      "horizontal_unit": "m (local)",
+      "vertical_unit": "m",
+      "extent_x_m": 480,
+      "extent_y_m": 480
+    },
+    "coordinate_system": {
+      "x27": "沿岸方向（局部 teaching grid index × 10 m，向 +x 增大）",
+      "y27": "横岸方向（局部 teaching grid index × 10 m，向陆增大）",
+      "z27": "高程，m，teaching_water_datum",
+      "shoreline_segment_count": 45,
+      "observed_coast_types": [
+        "beach",
+        "rock_cliff"
+      ],
+      "third_type_note": "实际数据仅 beach 与 rock_cliff 两类，第三类不存在，未伪造"
+    }
+  },
+  "stage34": {
+    "config_id": "stage34_default_constant_wave",
+    "grid": {
+      "n": 41,
+      "y0_m": 0,
+      "dy_m": 100,
+      "extent_m": 4000
+    },
+    "coordinate_system": {
+      "y34": "沿岸坐标 [m]，向 +y 增大",
+      "xs34": "岸线横岸位置 [m]，向海为正",
+      "truth_label": "P2_EMPIRICAL_PROCESS"
+    }
+  },
+  "coordinate_mapping": {
+    "alongshore": "y34_m = (x27_m - x27_ref_m) * along_scale",
+    "crossshore": "xs34_m = y27_ref_m - y27_m (cross_scale applied only in negative tests)",
+    "origin_selection": "x27_ref = min(observed shoreline x); y27_ref = arithmetic mean of observed shoreline y",
+    "origin": {
+      "x27_ref_m": 10,
+      "y27_ref_m": 152.96273333333338,
+      "rule": "x27_ref = min(observed shoreline x); y27_ref = arithmetic mean of observed shoreline y",
+      "effective_x27_ref_m": 10,
+      "effective_y27_ref_m": 152.962733
+    },
+    "unit_conversion": "m -> m (factor 1)",
+    "axis_mapping": "x27(沿岸) -> y34(沿岸)；y27(横岸向陆) -> -xs34(向海为正)",
+    "direction_conversion": "y27 增大(向陆) 对应 xs34 减小；y27 减小(向海) 对应 xs34 增大",
+    "grid_scale": {
+      "stage27_cell_m": 10,
+      "stage34_dy_m": 100,
+      "ratio": 10,
+      "one_to_one_cells": false
+    }
+  },
+  "feature_points": [
+    {
+      "id": "beach@140.0m",
+      "coast_type": "beach",
+      "source_index_sorted": 13,
+      "stage27_x_m": 140,
+      "stage27_y_m": 155.062,
+      "stage27_coast_type": "beach",
+      "stage34_y_m": 130,
+      "stage34_xs_m": -2.099267
+    },
+    {
+      "id": "rock_cliff@390.0m",
+      "coast_type": "rock_cliff",
+      "source_index_sorted": 36,
+      "stage27_x_m": 390,
+      "stage27_y_m": 163.673,
+      "stage27_coast_type": "rock_cliff",
+      "stage34_y_m": 380,
+      "stage34_xs_m": -10.710267
+    }
+  ],
+  "feature_selection_rule": "按沿岸 x 升序后，每个 coast_type 取中位点；原点取全量岸线最小 x 与 y 均值，不按测试结果挑选",
+  "target_baseline": {
+    "description": "Stage27 岸线折线按规范映射后，在 Stage34 单元中心的分段线性插值（几何基准，不是过程模型状态）",
+    "stage34_cell_centers": [
+      {
+        "cell_i": 0,
+        "y34_m": 50,
+        "xs34_m": -15.132267
+      },
+      {
+        "cell_i": 1,
+        "y34_m": 150,
+        "xs34_m": 5.548733
+      },
+      {
+        "cell_i": 2,
+        "y34_m": 250,
+        "xs34_m": 15.251733
+      },
+      {
+        "cell_i": 3,
+        "y34_m": 350,
+        "xs34_m": -10.710267
+      },
+      {
+        "cell_i": 4,
+        "y34_m": 450,
+        "xs34_m": 10.534733
+      }
+    ],
+    "note": "这是 Stage27 岸线折线映射后的几何基准，不是 Stage34 过程模型状态；Stage34 默认初始 xs=0 与之不重合"
+  },
+  "feature_deviations": [
+    {
+      "id": "beach@140.0m",
+      "y34_m": 130,
+      "mapped_xs_m": -2.099267,
+      "baseline_xs_m": -2.099267,
+      "abs_deviation_m": 0
+    },
+    {
+      "id": "rock_cliff@390.0m",
+      "y34_m": 380,
+      "mapped_xs_m": -10.710267,
+      "baseline_xs_m": -10.710267,
+      "abs_deviation_m": 0
+    }
+  ],
+  "positive_verification": {
+    "status": "PASS",
+    "checks": [
+      "stage27_sha256_protected",
+      "stage27_scene_validation",
+      "stage27_grid_scale",
+      "stage34_grid_si",
+      "required_types_nonempty",
+      "feature_type_present:beach",
+      "feature_type_present:rock_cliff",
+      "no_fabricated_type",
+      "feature_source_exists:beach@140.0m",
+      "feature_source_coords:beach@140.0m",
+      "feature_type_matches_source:beach@140.0m",
+      "feature_along_mapping:beach@140.0m",
+      "feature_cross_mapping:beach@140.0m",
+      "feature_finite:beach@140.0m",
+      "feature_in_stage34_domain:beach@140.0m",
+      "feature_matches_target_baseline:beach@140.0m",
+      "feature_source_exists:rock_cliff@390.0m",
+      "feature_source_coords:rock_cliff@390.0m",
+      "feature_type_matches_source:rock_cliff@390.0m",
+      "feature_along_mapping:rock_cliff@390.0m",
+      "feature_cross_mapping:rock_cliff@390.0m",
+      "feature_finite:rock_cliff@390.0m",
+      "feature_in_stage34_domain:rock_cliff@390.0m",
+      "feature_matches_target_baseline:rock_cliff@390.0m",
+      "grid_resolution_ratio",
+      "stage34_initial_baseline_defined"
+    ],
+    "metrics": {
+      "feature_points": 2,
+      "required_types": [
+        "beach",
+        "rock_cliff"
+      ],
+      "third_type_available": false,
+      "origin_x27_ref_m": 10,
+      "origin_y27_ref_m": 152.962733,
+      "stage27_cell_size_m": 10,
+      "stage34_dy_m": 100,
+      "grid_ratio": 10,
+      "stage27_one_to_one_cell_correspondence": false,
+      "stage34_initial_xs_max_abs_m": 0,
+      "max_baseline_deviation_m": 0
+    }
+  },
+  "negative_verification": [
+    {
+      "id": "V14-N1",
+      "name": "地貌特征点缺失必须失败",
+      "status": "PASS",
+      "tamper": {
+        "drop_types": [
+          "rock_cliff"
+        ]
+      },
+      "rejected": true,
+      "expected_reason": "缺失 rock_cliff 类别"
+    },
+    {
+      "id": "V14-N2",
+      "name": "坐标轴交换必须失败",
+      "status": "PASS",
+      "tamper": {
+        "swap_axes": true
+      },
+      "rejected": true,
+      "expected_reason": "沿岸/横岸轴交换"
+    },
+    {
+      "id": "V14-N3",
+      "name": "坐标方向反转必须失败",
+      "status": "PASS",
+      "tamper": {
+        "reverse_along": true
+      },
+      "rejected": true,
+      "expected_reason": "沿岸方向反转"
+    },
+    {
+      "id": "V14-N4",
+      "name": "尺度错误必须失败",
+      "status": "PASS",
+      "tamper": {
+        "along_scale": 1000
+      },
+      "rejected": true,
+      "expected_reason": "错误单位/网格比例"
+    },
+    {
+      "id": "V14-N5",
+      "name": "映射基准错误必须失败",
+      "status": "PASS",
+      "tamper": {
+        "origin_shift_m": 100
+      },
+      "rejected": true,
+      "expected_reason": "映射原点偏移"
+    },
+    {
+      "id": "V14-N6",
+      "name": "地貌类别断言必须失败",
+      "status": "PASS",
+      "tamper": {
+        "mislabel_types": {
+          "beach": "rock_cliff"
+        }
+      },
+      "rejected": true,
+      "expected_reason": "beach 错标为 rock_cliff"
+    }
+  ],
+  "v14_final_status": "PARTIAL",
+  "authenticity_boundary": {
+    "stage27_geometry_validation": "PASS（Stage27 自身 validateCoastScene，仅几何）",
+    "stage27_to_stage34_mapping": "PASS（特征点与几何基准一致；非 1:1 单元对应）",
+    "stage34_process_model": "P2_EMPIRICAL_PROCESS（未标定，非 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）",
+    "inheritance": "Stage27 GEOMETRY_VALIDATED 不传递到 Stage34 过程模型"
+  },
+  "open_gaps": [
+    "Stage27 岸线仅 beach 与 rock_cliff 两类，无第三类 coast_type；未伪造第三类",
+    "Stage27 网格 10 m / 470 m 沿岸范围与 Stage34 dy=100 m / 4000 m 岸段不存在科学上合理的一一单元对应，V14 跨模块一致性保留 PARTIAL",
+    "Stage27 合成教学几何未经真实岸线数据标定，不用于 Stage34 过程模型真实性背书"
+  ],
+  "generated_at": "2026-12-19T12:31:22.657Z",
+  "generator": "tests/run_all.mjs (FIX-02)",
+  "run_results": [
+    {
+      "id": "V14",
+      "name": "Stage27 只读与跨模块几何映射（FIX-02）",
+      "status": "PARTIAL",
+      "detail": "Stage27 SHA256=272970165367fc00c4e5becd317075a32cfafba1b8ba0ac23fc55093b835e6ed；实际执行 generateCoastScene（49×49, cell=10 m, 岸线段=45）；26 项映射断言全部可失败且通过；Stage27 仅 beach/rock_cliff 两类，无第三类；dy/cell=10，470 m 合成岸段与 Stage34 4000 m 岸段不存在一一单元对应，跨模块一致性保留 PARTIAL；GEOMETRY_VALIDATED 未传递"
+    },
+    {
+      "id": "V14-N1",
+      "name": "地貌特征点缺失必须失败",
+      "status": "PASS",
+      "detail": "缺失 rock_cliff 类别：同一验证器已拒绝"
+    },
+    {
+      "id": "V14-N2",
+      "name": "坐标轴交换必须失败",
+      "status": "PASS",
+      "detail": "沿岸/横岸轴交换：同一验证器已拒绝"
+    },
+    {
+      "id": "V14-N3",
+      "name": "坐标方向反转必须失败",
+      "status": "PASS",
+      "detail": "沿岸方向反转：同一验证器已拒绝"
+    },
+    {
+      "id": "V14-N4",
+      "name": "尺度错误必须失败",
+      "status": "PASS",
+      "detail": "错误单位/网格比例：同一验证器已拒绝"
+    },
+    {
+      "id": "V14-N5",
+      "name": "映射基准错误必须失败",
+      "status": "PASS",
+      "detail": "映射原点偏移：同一验证器已拒绝"
+    },
+    {
+      "id": "V14-N6",
+      "name": "地貌类别断言必须失败",
+      "status": "PASS",
+      "detail": "beach 错标为 rock_cliff：同一验证器已拒绝"
+    }
+  ]
+}

@@ -18,6 +18,7 @@
 | V11 | 网格/时间步收敛 | 3 组 `dy`、`dt` | 报告 L2 误差变化，不虚构理论阶 | 经验趋势记录 |
 | V12 | 非法输入/边界 | NaN/Inf/负波高/负周期/非法角度/非法网格/缺字段/错单位 | 配置层 `REJECTED`，运行非有限 `FAIL` | 全部按预期拒绝 |
 | V13 | 确定性 | 同输入双跑 | 输出 JSON 与 SHA256 一致 | 哈希相同 |
-| V14 | 跨模块一致性 | Stage27 海岸几何只读输入 vs Stage34 输出 | 尺度/坐标/显示关系核对，Stage27 哈希未变 | 映射说明 + 哈希一致 |
+| V14 | 跨模块一致性 | Stage27 海岸几何只读输入 vs Stage34 基准 | SHA256、接口实跑、坐标/尺度/原点/类别、几何基准对照；不允许恒真断言 | 特征点映射 PASS；整体 PARTIAL（仅两类地貌、无一一单元对应） |
+| V14-N1…N6 | 映射负向 | 缺类别/轴交换/方向反转/尺度错误/原点偏移/类别错标 | 与 V14 共用 `verifyStage27Stage34Mapping()`，错误映射必须失败 | 6/6 按预期拒绝 |
 
-测试执行：`node tests/run_all.mjs`（核心 V1–V13）+ `node tests/run_viz.mjs`（V14/可视化烟测辅助）。日志：`outputs/test_log.json`、`outputs/test_summary.md`。汇总状态：PASS / PARTIAL / NOT_RUN / NOT_APPLICABLE / OPEN_GAP，NOT_RUN 不计入 PASS。
+测试执行：`node tests/run_all.mjs`（V1–V14 + FA/FB/FC/FD/FH/DC + V14-N1…N6）；浏览器与 Blender 专项证据见 `evidence/`。日志：`outputs/test_log.json`、`outputs/test_summary.md`、`outputs/fix02_regression.txt`、`evidence/v14_geometry_mapping_fix02.json`。汇总状态：PASS / PARTIAL / NOT_RUN / NOT_APPLICABLE / OPEN_GAP，NOT_RUN 不计入 PASS。

@@ -2936,11 +2936,11 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 
 ### 54.1 交付与验证证据
 - 核心：CERC 沿岸输沙 + 一线岸线模型 + 简化海滩剖面（几何表达层）+ 泥沙收支账本；零外部依赖、SI 单位、确定性；数据契约 `stage34-coastal-v1` + JSON Schema。
-- 验证：`node tests/run_all.mjs` V1–V14 **14/14 PASS**；解析解（Pelnard-Considère 高斯扩散）L1=6.32e-5/L2=1.27e-4/L∞=4.68e-4；封闭/开放边界 V_error≈0；波向/波高/沙源/海平面敏感性与 10 类非法输入拒绝通过；确定性 SHA256 一致。
+- 验证（FIX-02 后）：`node tests/run_all.mjs` **50 项 = 49 PASS + 1 PARTIAL（V14）+ 0 FAIL**；FIX-01 全部测试无回退；V14-N1…N6 负向测试全部拒绝错误映射；解析解 L1=6.32e-5/L2=1.27e-4/L∞=4.68e-4；确定性 SHA256 一致。
 - 可视化：Three.js 数据驱动动态海岸（岸线进退/剖面/波向/输沙/侵蚀沉积/账本/时间轴），浏览器烟测 7/7 PASS；Blender 同源导入 + Cycles 视觉渲染 8/8 PASS（`evidence/cycles_test.png`），Blender 实跑非 NOT_RUN。
-- 证据入口：`experiments/TerrainFoundation09/README.md`、`STAGE34_FINAL_REPORT.md`、`STAGE34_FINAL_ACCEPTANCE_MATRIX.md`、`STAGE34_TEST_REPORT.md`、`outputs/test_log.json`、`evidence/viz_qa.json`、`evidence/blender_qa.json`。
+- 证据入口：`experiments/TerrainFoundation09/README.md`、`STAGE34_FINAL_REPORT.md`、`STAGE34_FINAL_ACCEPTANCE_MATRIX.md`、`STAGE34_TEST_REPORT.md`、`outputs/test_log.json`、`evidence/EVIDENCE_INDEX.md`、`evidence/v14_geometry_mapping_fix02.json`、`evidence/viz_qa.json`、`evidence/blender_qa.json`。
 
 ### 54.2 边界、GAP 与保护
-- 边界：未标定、无真实波浪数据、无波浪传播/折射、无跨岸输沙与沙坝/沙嘴三维演化；Bruun 类海平面关系仅条件性几何表达；不适用岩岸/风暴/工程岸线设计。Stage27 海岸几何只读且 `GEOMETRY_VALIDATED` 不传递。
+- 边界：未标定、无真实波浪数据、无波浪传播/折射、无跨岸输沙与沙坝/沙嘴三维演化；Bruun 类海平面关系仅条件性几何表达；不适用岩岸/风暴/工程岸线设计。Stage27 海岸几何只读且 `GEOMETRY_VALIDATED` 不传递。FIX-02 后 V14 为 PARTIAL：Stage27 仅 beach/rock_cliff 两类、与 Stage34 无一一单元对应；特征点映射可失败验证通过，第三类缺失登记为 OPEN_GAP。
 - GAP：所有历史 GAP 保持 OPEN，未关闭/合并/重编号；Stage34 进展仅写入 `STAGE34_GAP.md`。开放项分类见 `STAGE34_FINAL_OPEN_ITEMS.md`（无 BLOCKER）。
 - 保护：`main` 保持 `2e090561…` 未改；Stage26～33 归档与 Stage28 原始文档未改；Stage27 海岸资产 SHA256 未变；未安装大型求解器；未归档 Stage34、未启动 Stage35。最终建议 `READY_WITH_DISCLOSED_LIMITATIONS`，等待独立审核。

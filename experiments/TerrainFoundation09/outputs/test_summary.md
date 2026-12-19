@@ -1,9 +1,9 @@
-# Stage34 测试汇总（FIX-01 完整回归）
+# Stage34 测试汇总（FIX-02 完整回归）
 
-生成时间：2026-12-19T10:47:43.829Z
+生成时间：2026-12-19T12:31:22.660Z
 Node：v22.23.4
 
-总计 44：PASS 44 / FAIL 0 / PARTIAL 0 / NOT_RUN 0
+总计 50：PASS 49 / FAIL 0 / PARTIAL 1 / NOT_RUN 0
 
 | ID | 名称 | 状态 | 证据/详情 |
 |---|---|---|---|
@@ -20,7 +20,13 @@ Node：v22.23.4
 | V11 | 网格与时间步收敛趋势 | PASS | dy=100/50/25, L1=2.15e-5/5.06e-6/8.22e-7, L2=3.84e-5/8.97e-6/1.46e-6, Linf=1.24e-4/2.88e-5/4.67e-6；t∈[0,72000] s，空间 y∈[0,4000] m；严格单调且末项≤首项35%（经验自收敛，非理论收敛阶） |
 | V12 | 非法输入拒绝 | PASS | 拒绝 10 类非法输入：NaN wave, negative Hs, negative T, illegal grid n, illegal lambda, rho_s<=rho_w, missing wave_series, illegal convention, illegal boundary, Infinity Dc |
 | V13 | 确定性同输入同哈希 | PASS | SHA256=12f777b9d72810cfa3dd953c3fd0a15bcc82c7937bc5bd7067f181961a43fab7 |
-| V14 | Stage27 只读与跨模块几何映射 | PASS | Stage27 SHA256 未变；实际执行 generateCoastScene（49×49, cell=10 m, 岸线段=45）；Stage34 y[0..4000] m；dy 比=10；映射基点 y27_ref=152.963 m；特征点=[{"stage27_x_m":180,"stage27_y_m":139.65,"coast_type":"beach","y34_m":180,"xs34_m":13.312733},{"stage27_x_m":420,"stage27_y_m":160.077,"coast_type":"rock_cliff","y34_m":420,"xs34_m":-7.114267}]；GEOMETRY_VALIDATED 未传递给过程模型 |
+| V14 | Stage27 只读与跨模块几何映射（FIX-02） | PARTIAL | Stage27 SHA256=272970165367fc00c4e5becd317075a32cfafba1b8ba0ac23fc55093b835e6ed；实际执行 generateCoastScene（49×49, cell=10 m, 岸线段=45）；26 项映射断言全部可失败且通过；Stage27 仅 beach/rock_cliff 两类，无第三类；dy/cell=10，470 m 合成岸段与 Stage34 4000 m 岸段不存在一一单元对应，跨模块一致性保留 PARTIAL；GEOMETRY_VALIDATED 未传递 |
+| V14-N1 | 地貌特征点缺失必须失败 | PASS | 缺失 rock_cliff 类别：同一验证器已拒绝 |
+| V14-N2 | 坐标轴交换必须失败 | PASS | 沿岸/横岸轴交换：同一验证器已拒绝 |
+| V14-N3 | 坐标方向反转必须失败 | PASS | 沿岸方向反转：同一验证器已拒绝 |
+| V14-N4 | 尺度错误必须失败 | PASS | 错误单位/网格比例：同一验证器已拒绝 |
+| V14-N5 | 映射基准错误必须失败 | PASS | 映射原点偏移：同一验证器已拒绝 |
+| V14-N6 | 地貌类别断言必须失败 | PASS | beach 错标为 rock_cliff：同一验证器已拒绝 |
 | FA1 | 多帧开放边界输入账本 | PASS | V_in 逐帧=36.00 → 72.00 → 108.00 → 144.00 → 180.00 m³ |
 | FA2 | 多帧开放边界输出账本 | PASS | V_out 逐帧=36.00 → 72.00 → 108.00 → 144.00 → 180.00 m³ |
 | FA3 | 多帧沙源输入账本 | PASS | V_source_in 逐帧=369.000 → 738.000 → 1107.000 → 1476.000 → 1845.000 m³ |

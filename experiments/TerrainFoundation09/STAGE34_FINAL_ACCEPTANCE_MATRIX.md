@@ -1,8 +1,8 @@
-# Stage34 · ERO-06 最终验收矩阵（FIX-01 后）
+# Stage34 · ERO-06 最终验收矩阵（FIX-02 后）
 
-> 任务：`TASK-STAGE34-01-FIX-01`｜阶段：Stage 34 / ERO-06｜日期：2026-12-19
+> 任务：`TASK-STAGE34-01-FIX-01` / `TASK-STAGE34-01-FIX-02`｜阶段：Stage 34 / ERO-06｜日期：2026-12-19
 > 真实性：**P2_EMPIRICAL_PROCESS**（未标定；非工程岸线预测）
-> 分支：`learning/terrain-foundation-09`；Stage34 初版基线 `7ff90d1`，FIX-01 基线 `9a3b6927eaa5e4ed4ef54d2ebd476852c452fbd6`
+> 分支：`learning/terrain-foundation-09`；Stage34 初版基线 `7ff90d1`，FIX-01 基线 `9a3b6927eaa5e4ed4ef54d2ebd476852c452fbd6`，FIX-02 基线 `d8263ccb74f11f11e709160ec8c93a6528365425`
 > 状态取值：PASS / PARTIAL / NOT_RUN / NOT_APPLICABLE / OPEN_GAP（NOT_RUN 不计 PASS）
 
 ## 证据层级（低层不得替代高层）
@@ -27,14 +27,21 @@ L1 代码存在 → L2 静态检查 → L3 自动化测试 → L4 独立数值�
 | V11 | 网格/时间步收敛 | PASS | L1/L2/L∞ 三组均记录；严格单调且末项≤首项35%；FB1/FB2 负向验证 |
 | V12 | 非法输入 | PASS | 10 类 REJECTED；FC1–FC4/ FD6 扩展 |
 | V13 | 确定性 | PASS | SHA256=12f777b9… 双跑一致 |
-| V14 | Stage27 只读 + 真实几何映射 | PASS | water_system.js SHA256 未变；实际执行 generateCoastScene；特征点映射与 dy 比=10；GEOMETRY_VALIDATED 未传递 |
+| V14 | Stage27 只读 + 跨模块几何映射 | **PARTIAL** | `evidence/v14_geometry_mapping_fix02.json`：恒真断言已删；26 项可失败断言通过；仅 beach/rock_cliff 两类、无一一单元对应 → 保留 PARTIAL；SHA256 与 GEOMETRY_VALIDATED 边界成立 |
 | FIX-A | 逐帧账本/三口径/不可变快照 | PASS | FA1–FA8；src/ledger/ledger.js；src/simulate.js |
 | FIX-B | V11 真断言/V4 阈值/负向测试 | PASS | FB1/FB2；tests/run_all.mjs |
 | FIX-C | 严格递增/有限性/最短角路径 | PASS | FC1–FC8；src/config.js / wave.js / one_line.js |
 | FIX-D | closed/flux/open 语义与账本符号 | PASS | FD1–FD6；boundary_method 入导出 |
 | FIX-E | Blender 真实消费/逐帧显隐/重开 | PASS | evidence/blender_qa.json（10/10）；blender_verify_fix01.json；cycles_fix01.png |
 | FIX-F | Three.js 波向/Q 分离/剖面位移 | PASS | evidence/viz_qa.json（13/13）；viz_qa_fix01.json |
-| FIX-G | V14 真实跨模块映射 | PASS | V14 evidence（mapped feature points） |
+| FIX-G | V14 真实跨模块映射 | PARTIAL | 实际执行 Stage27 接口并完成特征点映射；无一一单元对应，保留 PARTIAL |
+| FIX-02-A | 删除 V14 恒真断言 | PASS | tests/v14_mapping.mjs + tests/run_all.mjs；`|| true` 已移除 |
+| FIX-02-B | 真实特征点映射与几何基准对照 | PASS | evidence/v14_geometry_mapping_fix02.json（2 类真实 coast_type、26 项断言、偏差 0） |
+| FIX-02-C | V14-N1…N6 负向测试 | PASS | outputs/fix02_regression.txt；6/6 被同一验证器拒绝 |
+| FIX-02-D | 机器可读 V14 证据 | PASS | evidence/v14_geometry_mapping_fix02.json |
+| 边界 A | Stage27 原始几何自身验证 | PASS | validateCoastScene().ok=true；源文件 SHA256 未变 |
+| 边界 B | Stage27→Stage34 映射一致性 | PARTIAL | 特征点映射 PASS；一一单元对应不存在；第三类 coast_type 缺失 |
+| 边界 C | Stage34 过程模型真实性 | PASS（口径声明） | P2_EMPIRICAL_PROCESS、calibrated=false；不继承 Stage27 GEOMETRY_VALIDATED |
 | FIX-H | 剖面坡度/连续性/位移/SL 语义 | PASS | FH1–FH3；STAGE34_ALGORITHMS.md |
 | FIX-11 | 可执行输出数据契约验证 | PASS | src/validation/contract.js；DC1–DC3；outputs/contract_validation.json |
 | Gate5 | Three.js 动态可视化 + 烟测 | PASS | STAGE34_VISUALIZATION.md；evidence/viz_qa.json（13/13） |
@@ -42,9 +49,11 @@ L1 代码存在 → L2 静态检查 → L3 自动化测试 → L4 独立数值�
 | Gate6 | Cycles 视觉渲染 | PASS | evidence/cycles_fix01.png（真实渲染，仅视觉） |
 | 工具 | 大型求解器实际运行 | NOT_APPLICABLE | 任务书仅文档调研，不安装；GAP-211/199 OPEN |
 | 科学 | 真实波浪数据标定/真实岸线对照 | OPEN_GAP | STAGE34_GAP.md；GAP-196/198 OPEN |
+| 科学 | Stage27 第三类海岸特征点 | OPEN_GAP | 实际 shoreline 仅 beach/rock_cliff；未伪造第三类；v14_geometry_mapping_fix02.json |
+| 科学 | Stage27→Stage34 一一单元对应 | OPEN_GAP | 10 m/470 m 合成岸段 vs 100 m/4000 m 岸段，尺度与范围不匹配 |
 | 科学 | 波浪折射/绕射/跨岸/风暴/SLR 真实预测 | OPEN_GAP | STAGE34_THEORY.md §6；GAP-196 |
 | 文档 | 全部 Stage34 文档与最终报告 | PASS | 本目录 STAGE34_*.md |
 | 索引 | 实验索引/总索引/CHANGELOG/路线图/Agent 说明 | PASS | 见 Git 提交记录（仅追加 Stage34 相关，不改 Stage33 历史） |
 
 ## 汇总
-自动化核心+修复验证 **44/44 PASS**；浏览器烟测 **13/13 PASS**；Blender/Cycles **10/10 PASS**。无 FAIL、无 NOT_RUN（核心集与专项）。开放项仅为科学边界（真实数据标定、波浪传播、跨岸过程等），如实登记为 OPEN_GAP，不以视觉或经验趋势替代。真实性保持 `P2_EMPIRICAL_PROCESS`，未标定，非工程预测。
+FIX-02 后自动化 **50 项 = 49 PASS + 1 PARTIAL（V14）**，FAIL=0、NOT_RUN=0；浏览器烟测 **13/13 PASS**；Blender/Cycles **10/10 PASS**。FIX-01 全部测试保持 PASS，无回退。V14 的 26 项特征点映射断言与 V14-N1…N6 负向测试均真实可失败；整体一致性因缺第三类地貌与一一单元对应如实标为 PARTIAL/OPEN_GAP。真实性保持 `P2_EMPIRICAL_PROCESS`，未标定，非工程预测；Stage27 `GEOMETRY_VALIDATED` 不传递。
