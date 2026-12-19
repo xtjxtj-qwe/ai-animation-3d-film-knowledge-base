@@ -115,7 +115,7 @@
 
 - 基线 SHA：`905cfc2ca30657ccadf21e08e713b97f02127d93`
 - 工作分支：`learning/terrain-foundation-08-final-acceptance-prep`
-- 最终 HEAD：`500ed5e2174d969591f45d1c34206fa9ba4dc710`（提交 `TASK-STAGE33-04: Stage33 final acceptance prep and evidence audit`；推送后本地=远程）
+- 最终 HEAD：`f01f4d6568c0af83204f7f88cfd2ada0b09e2c32`（提交 `TASK-STAGE33-04: Stage33 final acceptance prep and evidence audit`；已推送，本地=远程）
 
 ## 10. 停止条件
 
