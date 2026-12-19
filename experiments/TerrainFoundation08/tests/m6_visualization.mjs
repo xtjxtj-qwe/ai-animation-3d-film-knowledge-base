@@ -9,6 +9,7 @@ import { normalizeConfig, requireValid } from '../src/config.mjs';
 import { Glacier1D } from '../src/solver.mjs';
 import { exportFromResult, validatePayload, interpolateFrame, CHANNELS, VALIDATOR } from '../visualization/exporters/export_visualization.mjs';
 import { validateSchema, VALIDATOR_VERSION, SUPPORTED_KEYWORDS } from '../visualization/schema/schema_validator.mjs';
+import { CHANNEL_IDENTITY, CHANNEL_IDENTITY_VERSION, CHANNEL_NAMES } from '../visualization/schema/channel_identity.mjs';
 import { TestSuite } from './helpers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -34,7 +35,14 @@ export function registerM6(suite) {
     const schema = JSON.parse(fs.readFileSync(schemaPath, 'utf8'));
     check('schema_version 与契约一致', schema.schema_version === 'stage33-visualization-v1', { schema_version: schema.schema_version });
     check('schema 要求 truth_label=P2', schema.properties.truth_label.const === 'P2_TEACHING_APPROXIMATION' && schema.properties.validation_status.properties.truth_label.const === 'P2_TEACHING_APPROXIMATION');
+    check('FIX-02 通道唯一源与导出器 CHANNELS 完全一致', JSON.stringify(CHANNELS) === JSON.stringify(CHANNEL_IDENTITY.channels) && CHANNEL_NAMES.length === 13);
+    check('FIX-02 Schema 语义版本/唯一性约束与身份源一致',
+      schema.properties.data_channels['x-semantic'] === CHANNEL_IDENTITY_VERSION
+      && schema.properties.data_channels.uniqueItemProperties[0] === 'name');
+    check('FIX-02 Schema name enum 与身份源一致',
+      JSON.stringify(schema.properties.data_channels.items.properties.name.enum) === JSON.stringify(CHANNEL_NAMES));
     metric('channel_names', names);
+    metric('identity_version', CHANNEL_IDENTITY_VERSION);
   });
 
   suite.run('M6-EXPORT', 'M6 导出：真实求解器数据一致性、冰面/基底分离、侵蚀/消融分离、账本', ({ check, metric }) => {

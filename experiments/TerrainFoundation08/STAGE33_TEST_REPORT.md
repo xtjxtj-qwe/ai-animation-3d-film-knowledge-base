@@ -1,11 +1,11 @@
-# STAGE33 测试报告：V1–V12 真实执行记录（V12 拆分 + M6 + FIX-01 回归）
+# STAGE33 测试报告：V1–V12 真实执行记录（V12 拆分 + M6 + FIX-01/FIX-02 回归）
 
 > 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**
-> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；本次（FIX-01 全量）回归时间 `2026-12-19T04:50:04.397Z`
+> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；本次（FIX-02 全量）回归时间 `2026-12-19T05:33:04.545Z`
 > 数据来源：本报告数值全部从 `outputs/test_log.json`（真实执行日志）提取，未手工编造 PASS。
 > 声明：**测试通过 ≠ 真实自然过程验证**；本模型为 P2 教学近似，不等于 `PHYSICS_VALIDATED`。
-> 本版对应 `TASK-STAGE33-03-FIX-01`：在 V12 拆分与 M6 原型基础上修复 Schema、导出来源/零值契约、M6 负向覆盖、Blender 网格与逐帧元数据、全局状态一致性。保留 FIX-02～FIX-07 与 V12+M6 全部历史测试和结论。
-> 分支：`learning/terrain-foundation-08-v12-m6-fix01`（审核基线 `9591f0604ea81089883387b13ad6b96d80e731b0`）。
+> 本版对应 `TASK-STAGE33-03-FIX-02`：在 FIX-01 基础上锁定 JS/Python 双端通道身份与来源契约，新增共享 fixture、双端一致性与 21 类负向测试。保留 FIX-02～FIX-07、V12+M6 与 FIX-01 全部历史测试和结论。
+> 分支：`learning/terrain-foundation-08-v12-m6-fix02`（审核基线 `c57909f9afbdaeff5ed60100037b257bd7f6dd14`）。
 > 原始 V12 占位仍为 NOT_RUN；不得因 Bueler 子项 PASS 将原始 V12 整体改写为 PASS。CISM/Glimmer 未安装未运行。
 
 ## 1. 运行环境
@@ -22,13 +22,13 @@
 
 | 状态 | 数量 |
 |---|---|
-| 总验证项 | 55 |
-| **PASS** | **52** |
+| 总验证项 | 58 |
+| **PASS** | **55** |
 | FAIL | 0 |
 | PARTIAL | 0 |
 | **NOT_RUN / SKIPPED** | **3**（原始 V12 占位、V12-CISM、Blender 实际导入） |
 
-> FIX-01 后新增：`M6-SCHEMA-VALIDATOR`、`M6-EXPORT-STRICT`、`M6-TIME-STRICT`、`BLENDER-STATIC`、`BLENDER-DATA-CHECK`，共 22 项检查 PASS；`BLENDER-IMPORT` 因 Blender 未安装为 NOT_RUN。原始 V12 占位保持 NOT_RUN，未以静止解或 Bueler 子项冒充整体 PASS。
+> FIX-02 后新增：JS/Python 双端一致性、共享 fixture、21 类双端负向校验与 3 组正向校验。原 FIX-01 五项新增测试与全部历史测试保留；`BLENDER-IMPORT` 因 Blender 未安装为 NOT_RUN。原始 V12 占位保持 NOT_RUN，未以静止解或 Bueler 子项冒充整体 PASS。
 
 ## 3. 逐项结果（含真实误差/残差）
 
@@ -78,7 +78,7 @@
 | **FIX06-SMB-GRADIENT** | **三档正 beta：正反馈、账本、时间敏感性** | PASS | 18 | β=1e-6/1e-4/1e-2：首步放大比 1.00002/1.002/1.2 精确等于 `1+βdt`；H 有限非负且单调增长（正反馈，非振荡）；粗/细步长 L2 `9.9999e-10→2.5000e-10`、`9.9866e-6→2.4992e-6`、`0.08460→0.02391`；残差 ≤9.1e-13 m³ |
 | **V12-BUELER-1D** | **Bueler 2005 一维等温 SIA 相似解** | **PASS** | 32 | γ=1/11；`Gamma/(n+2)=glenCoefficient`；三组网格 dx=80/40/20 m：relL1 0.085009/0.052608/0.041898，inner relL1 0.018111/0.010203/0.006213；冰缘误差 106.816/66.816/46.816 m（解析 L=586.816 m）；体积相对残差 <1e-6；误差由冰缘钉扎主导。详见 `STAGE33_V12_BUELER_VALIDATION.md` |
 | **V12-CISM** | **CISM/Glimmer 独立参考模型** | **NOT_RUN** | 0 | 官方仓库 `CISM/cism`，发布 2.0.x（论文 v2.1）；Fortran/CMake/netCDF(+MPI)，LGPL/GPL 表述需分开；未安装未运行。Bueler/Halfar 测试为 2D 径向，非本 1D 直接对照。详见 `STAGE33_V12_CISM_RESEARCH.md` |
-| M6-SCHEMA | M6 数据契约 | PASS | 6 | 13 通道、单位、cell/face/scalar/categories 布局、PHYSICS/DERIVED/CONCEPTUAL_LEDGER 标签 |
+| M6-SCHEMA | M6 数据契约 | PASS | 9 | 13 通道、单位、cell/face/scalar/categories 布局、PHYSICS/DERIVED/CONCEPTUAL_LEDGER 标签；FIX-02 新增唯一身份源一致性 3 项 |
 | M6-EXPORT | M6 真实数据导出 | PASS | 12 | 冰面/基底分离、侵蚀/消融分离、账本闭合；60 帧来自真实 history |
 | M6-INTERP | M6 插值边界 | PASS | 5 | 补间帧必须 `interpolated=true`，不冒充物理证据 |
 | M6-REJECT | M6 非法数据拒绝 | PASS | 1 | 负冰厚/时间倒退/冰面失配/面布局错/非有限账本共 5 类全拒绝 |
@@ -89,6 +89,9 @@
 | **BLENDER-STATIC** | **FIX-01 Blender 脚本静态检查** | PASS | 8 | 基底两排/冰体四排逐帧更新、拓扑检查、1 BU=1 m、逐帧元数据、FPS 映射、概念账本声明 |
 | **BLENDER-DATA-CHECK** | **FIX-01 Blender 纯数据校验** | PASS | 4 | `python -m py_compile` 通过；合法载荷 ok=true；多末帧拒绝；不依赖 bpy |
 | **BLENDER-IMPORT** | **Blender 实际导入** | **NOT_RUN** | 0 | Blender 未安装/不可执行；按任务要求如实标记，不宣称导入通过 |
+| **FIX02-DUAL-FIXTURE** | **FIX-02 共享样本双端一致性** | PASS | 6 | 6 组从真实载荷复制的 fixture 分别交给 JS `validatePayloadDetailed()` 与 Python `validate_payload()`；合法通过、非法拒绝且错误类别可对应 |
+| **FIX02-DUAL-NEGATIVE** | **FIX-02 21 类非法输入双端拒绝** | PASS | 21 | NaN/Infinity、来源缺项/未知项/非法标签、几何通道冒用契约零值、通道重复/遗漏/单位/布局错误、时间映射与 source_step 倒退、插值/非插值来源误标，两端均拒绝 |
+| **FIX02-DUAL-POSITIVE** | **FIX-02 合法样例双端通过** | PASS | 3 | 真实 60 帧载荷、模块关闭时合法零值、插值显示帧结构副本双端均通过；插值副本不作为物理证据 |
 
 ## 4. 账本残差（示例全流程，`outputs/example_full/`）
 
@@ -171,15 +174,15 @@
 | 画布 | 第 1/30/60 帧非空像素比例约 12% |
 | 视频证据 | `m6_demo_frame_step.mp4` 201026 B，30 帧 / 15 fps；**帧步进合成，非实时录屏** |
 
-完整记录：`outputs/visualization/viewer_evidence/m6_viewer_smoke.json` / `.md`。截图：`frame_000.png`、`frame_029.png`、`frame_059.png`。M6 专项与 Blender 静态/数据日志：`outputs/m6_test_log.json`、`outputs/blender_static_log.json`。
+完整记录：`outputs/visualization/viewer_evidence/m6_viewer_smoke.json` / `.md`。截图：`frame_000.png`、`frame_029.png`、`frame_059.png`。M6 专项、Blender 静态/数据与双端一致性日志：`outputs/m6_test_log.json`、`outputs/blender_static_log.json`、`outputs/m6_dual_validation_log.json`。
 
 > 浏览器烟测不是 QC-001 五遍审片，也不是正式成片验收；只证明 M6 原型由真实数据驱动且交互可用。
 
 ## 10. 本轮最终回归与保护
 
-- 全量：`55 项 = 52 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN`。
+- 全量：`58 项 = 55 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN`。
 - 原始 V12 占位、V12-CISM 与 Blender 实际导入保持 NOT_RUN；均不计入 PASS。
-- M6 八组数据测试与 Blender 两组静态/数据测试已注册进 `tests/run_all.mjs`；浏览器烟测因依赖本机 Chrome/ffmpeg，独立执行并记录（FIX-01 后 20/20 PASS）。
+- M6 八组数据测试、Blender 两组静态/数据测试与 FIX-02 三组双端测试已注册进 `tests/run_all.mjs`；浏览器烟测因依赖本机 Chrome/ffmpeg，独立执行并记录（FIX-02 后 20/20 PASS）。
 - M6 数据、截图、MP4 均为验证证据；不制作正式宣传片，不修改物理结果迎合画面。
 - 未标记 `PHYSICS_VALIDATED`，未关闭/合并/重编号任何历史 GAP，未启动 Stage34，未归档 Stage33；M1–M5 求解器核心与 V12 数值结果未改。
 

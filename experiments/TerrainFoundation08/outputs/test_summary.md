@@ -1,9 +1,9 @@
 # Stage33 测试执行摘要（自动生成）
 
 - 环境: Node v22.23.4 / win32 / x64
-- 时间: 2026-12-19T04:50:04.397Z
-- 总计: 55 项
-- PASS: 52
+- 时间: 2026-12-19T05:33:04.545Z
+- 总计: 58 项
+- PASS: 55
 - NOT_RUN: 3
 
 | 编号 | 名称 | 状态 | 检查数 | 失败数 |
@@ -52,7 +52,7 @@
 | FIX06-SMB-GRADIENT | 三个正 beta 梯度：正反馈增长、账本闭合、粗细步长误差 | PASS | 18 | 0 |
 | V12-BUELER-1D | Bueler 2005 一维等温 SIA 相似解：单位/初值/误差/冰缘/账本/三网格 | PASS | 32 | 0 |
 | V12-CISM | CISM/Glimmer 独立参考模型对照（未安装、未运行） | NOT_RUN | 0 | 0 |
-| M6-SCHEMA | M6 数据契约：13 通道、单位/布局/真实性标签、schema_version | PASS | 6 | 0 |
+| M6-SCHEMA | M6 数据契约：13 通道、单位/布局/真实性标签、schema_version | PASS | 9 | 0 |
 | M6-EXPORT | M6 导出：真实求解器数据一致性、冰面/基底分离、侵蚀/消融分离、账本 | PASS | 12 | 0 |
 | M6-INTERP | M6 时间轴插值边界与显示标记 | PASS | 5 | 0 |
 | M6-REJECT | M6 无效数据拒绝 | PASS | 1 | 0 |
@@ -63,3 +63,6 @@
 | BLENDER-STATIC | FIX-01 Blender 脚本静态检查：逐帧顶点、拓扑、时间元数据、单位 | PASS | 8 | 0 |
 | BLENDER-DATA-CHECK | FIX-01 Blender 纯 Python 数据校验（无需 bpy） | PASS | 4 | 0 |
 | BLENDER-IMPORT | Blender 实际导入（生成 .blend 与关键帧） | NOT_RUN | 0 | 0 |
+| M6-DUAL-FIXTURES | FIX-02 共享样本：合法/非法 JSON 双端判断一致 | PASS | 6 | 0 |
+| M6-DUAL-NEGATIVE | FIX-02 21 类非法输入双端一致拒绝 | PASS | 21 | 0 |
+| M6-DUAL-POSITIVE | FIX-02 合法样例：13 通道/模块关闭零值/插值显示帧双端通过 | PASS | 3 | 0 |

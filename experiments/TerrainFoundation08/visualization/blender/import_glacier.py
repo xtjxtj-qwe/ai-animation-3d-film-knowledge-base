@@ -1,5 +1,5 @@
 """
-Blender 数据导入接口（Stage33 M6-C / FIX-01）：把真实可视化 JSON 转为 Blender 网格与形变时间序列。
+Blender 数据导入接口（Stage33 M6-C / FIX-02）：把真实可视化 JSON 转为 Blender 网格与形变时间序列。
 不制作最终渲染；仅提供后续材质/灯光/相机/渲染可继续使用的数据通道。
 
 Blender 后台导入：
@@ -9,6 +9,7 @@ Blender 后台导入：
   python import_glacier.py --validate <visualization.json>
 
 数据契约：stage33-visualization-v1（见 ../schema/VISUALIZATION_SCHEMA.json）
+通道身份唯一事实源：../schema/CHANNEL_IDENTITY.json（与 JS 导出器/schema 验证器共用）。
 保留 SI 单位：1 Blender unit = 1 m；物理时间→动画时间映射由 time_scale.acceleration_ratio 给出。
 概念冰碛（V_deposit 四类）仅作教学标签，不代表真实沉积预测。
 """
@@ -26,14 +27,33 @@ SCHEMA_VERSION = "stage33-visualization-v1"
 TRUTH_LABEL = "P2_TEACHING_APPROXIMATION"
 BLENDER_FPS = 30
 UNIT_WIDTH_M = 1.0
+IDENTITY_PATH = Path(__file__).resolve().parent.parent / "schema" / "CHANNEL_IDENTITY.json"
+
+with open(IDENTITY_PATH, "r", encoding="utf-8") as _fh:
+    IDENTITY = json.load(_fh)
+
+IDENTITY_VERSION = IDENTITY["identity_version"]
+CHANNELS = IDENTITY["channels"]
+CHANNEL_NAMES = [c["name"] for c in CHANNELS]
+CHANNEL_BY_NAME = {c["name"]: c for c in CHANNELS}
+ZERO_CONTRACT = IDENTITY["module_zero_contract"]
+SOURCE_POLICIES = IDENTITY["source_policies"]
+SOLVER_ONLY = set(IDENTITY["solver_only_channels"])
+DERIVED_ONLY = set(IDENTITY["derived_only_channels"])
+IDENTITY_FIELDS = ("name", "source_field", "units", "layout", "meaning", "truth")
 CELL_CHANNELS = ("z_b", "s", "H", "u_b", "SMB", "erosion_rate", "delta_z_b")
 FACE_CHANNELS = ("q_def", "q_slide")
+SCALAR_CHANNELS = ("z_ELA", "V_transit", "V_export", "V_ice")
+LEDGER_CHANNELS = ("V_transit", "V_export", "V_ice")
 DEPOSIT_KEYS = ("ground", "lateral", "terminal", "outwash")
+TOL = 1e-9
 
 
 def read_payload(path):
     with open(path, "r", encoding="utf-8") as fh:
         data = json.load(fh)
+    if not isinstance(data, dict):
+        raise ValueError("可视化数据顶层必须为对象")
     if data.get("schema_version") != SCHEMA_VERSION:
         raise ValueError("可视化数据 schema_version 不匹配")
     if data.get("truth_label") != TRUTH_LABEL:
@@ -41,65 +61,273 @@ def read_payload(path):
     return data
 
 
+def _finite(v):
+    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+
+
+def _is_int(v):
+    return isinstance(v, int) and not isinstance(v, bool)
+
+
+def _err(errors, category, message):
+    errors.append("{}: {}".format(category, message))
+
+
+def _check_number(value, label, errors, minimum=None, category="NONFINITE"):
+    if not _finite(value):
+        _err(errors, category, label + " 非有限数值或类型非法")
+        return False
+    if minimum is not None and value < minimum:
+        _err(errors, "LEDGER", label + " 小于允许下限 {}".format(minimum))
+        return False
+    return True
+
+
+def _check_array(value, label, errors, expected_len, minimum=None):
+    if not isinstance(value, list):
+        _err(errors, "LAYOUT", label + " 非数组")
+        return False
+    if len(value) != expected_len:
+        _err(errors, "LAYOUT", "{} 长度 {} != {}".format(label, len(value), expected_len))
+        return False
+    ok = True
+    for i, v in enumerate(value):
+        if not _finite(v):
+            _err(errors, "NONFINITE", "{}[{}] 非有限数值或类型非法".format(label, i))
+            ok = False
+        elif minimum is not None and v < minimum:
+            _err(errors, "LEDGER", "{}[{}] 小于 {}".format(label, i, minimum))
+            ok = False
+    return ok
+
+
+def _all_zero(value):
+    if isinstance(value, list):
+        return all(isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0 for v in value)
+    if isinstance(value, dict):
+        return all(isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0 for v in value.values())
+    return isinstance(value, (int, float)) and not isinstance(value, bool) and value == 0
+
+
+def _check_channel_identity(channels, errors):
+    if not isinstance(channels, list):
+        _err(errors, "CHANNEL_IDENTITY", "data_channels 非数组")
+        return
+    if len(channels) != len(CHANNELS):
+        _err(errors, "CHANNEL_IDENTITY", "通道数 {} != {}".format(len(channels), len(CHANNELS)))
+    seen = set()
+    for i, c in enumerate(channels):
+        if not isinstance(c, dict):
+            _err(errors, "CHANNEL_IDENTITY", "data_channels[{}] 非对象".format(i))
+            continue
+        name = c.get("name")
+        if name in seen:
+            _err(errors, "CHANNEL_IDENTITY", "通道名称重复 {}".format(name))
+        seen.add(name)
+        expected = CHANNEL_BY_NAME.get(name)
+        if expected is None:
+            _err(errors, "CHANNEL_IDENTITY", "未知通道 {}".format(name))
+            continue
+        for key in IDENTITY_FIELDS:
+            if key not in c:
+                _err(errors, "CHANNEL_IDENTITY", "{} 缺少 {}".format(name, key))
+            elif c[key] != expected[key]:
+                _err(errors, "CHANNEL_IDENTITY", "{}.{} 与身份定义不一致".format(name, key))
+        extra = [k for k in c if k not in IDENTITY_FIELDS]
+        if extra:
+            _err(errors, "CHANNEL_IDENTITY", "{} 含额外字段 {}".format(name, ",".join(extra)))
+    for name in CHANNEL_NAMES:
+        if name not in seen:
+            _err(errors, "CHANNEL_IDENTITY", "缺少通道 {}".format(name))
+
+
+def _check_sources(sources, interpolated, modules, channels, label, errors):
+    if not isinstance(sources, dict):
+        _err(errors, "SOURCE_POLICY", label + ": channel_sources 非对象")
+        return
+    keys = set(sources.keys())
+    expected = set(CHANNEL_NAMES)
+    for name in expected - keys:
+        _err(errors, "SOURCE_POLICY", label + ": 缺少来源 " + name)
+    for name in keys - expected:
+        _err(errors, "SOURCE_POLICY", label + ": 未知来源通道 " + name)
+
+    for name, policy in sources.items():
+        if not isinstance(policy, str) or policy not in SOURCE_POLICIES:
+            _err(errors, "SOURCE_POLICY", "{}: {} 非法来源标签 {}".format(label, name, policy))
+            continue
+        if interpolated:
+            if policy != "interpolated:display-only":
+                _err(errors, "INTERPOLATION", "{}: 插值帧 {} 未标 display-only".format(label, name))
+            continue
+        if policy == "interpolated:display-only":
+            _err(errors, "INTERPOLATION", "{}: 非插值帧 {} 误标 display-only".format(label, name))
+            continue
+        if name in SOLVER_ONLY and policy != "solver-field":
+            _err(errors, "SOURCE_POLICY", "{}: {} 必须为 solver-field".format(label, name))
+        if name in DERIVED_ONLY and policy != "derived-from-solver-fields":
+            _err(errors, "SOURCE_POLICY", "{}: {} 必须为 derived-from-solver-fields".format(label, name))
+        if policy.startswith("contract-zero:"):
+            contract = ZERO_CONTRACT.get(name)
+            if contract is None:
+                _err(errors, "SOURCE_POLICY", "{}: {} 不允许零值契约".format(label, name))
+                continue
+            if contract["policy"] != policy:
+                _err(errors, "SOURCE_POLICY", "{}: {} 零值契约标签错误".format(label, name))
+            module_state = modules.get(contract["module"], True) if isinstance(modules, dict) else True
+            if module_state is not False:
+                _err(errors, "SOURCE_POLICY", "{}: 模块 {} 未关闭，零值契约无效".format(label, contract["module"]))
+            if not _all_zero(channels.get(name)):
+                _err(errors, "ZERO_CONTRACT", "{}: {} 标为零值契约但数值非零".format(label, name))
+
+
 def validate_payload(data):
-    """纯 Python 数据校验；不依赖 bpy。返回可审计摘要。"""
+    """纯 Python 双端等价数据校验；不依赖 bpy。返回可审计摘要与结构化错误。"""
     errors = []
-    frames = data.get("frames") or []
-    grid = data.get("grid_definition") or {}
+    if not isinstance(data, dict):
+        return {"ok": False, "errors": ["STRUCTURE: 顶层非对象"], "categories": ["STRUCTURE"]}
+
+    if data.get("schema_version") != SCHEMA_VERSION:
+        _err(errors, "SCHEMA", "schema_version 不匹配")
+    if data.get("truth_label") != TRUTH_LABEL:
+        _err(errors, "SCHEMA", "truth_label 非 P2 教学近似")
+    status = data.get("validation_status")
+    if not isinstance(status, dict) or status.get("truth_label") != TRUTH_LABEL:
+        _err(errors, "SCHEMA", "validation_status.truth_label 非 P2")
+    if data.get("spatial_units") != "m" or data.get("vertical_units") != "m":
+        _err(errors, "SCHEMA", "空间/垂直单位必须为 m")
+    _check_channel_identity(data.get("data_channels"), errors)
+
+    grid = data.get("grid_definition")
+    if not isinstance(grid, dict):
+        _err(errors, "STRUCTURE", "grid_definition 非对象")
+        grid = {}
     n = grid.get("n")
-    xs = grid.get("x") or []
-    if not isinstance(n, int) or n < 3:
-        errors.append("grid.n 非法")
-        return {"ok": False, "errors": errors}
-    if len(xs) != n:
-        errors.append("grid.x 长度 != n")
-    initial_bed = grid.get("initial_bed_elevation_m") or []
-    if len(initial_bed) != n:
-        errors.append("grid.initial_bed_elevation_m 长度 != n")
-    if not frames:
-        errors.append("无帧数据")
+    if not _is_int(n) or n < 3:
+        _err(errors, "STRUCTURE", "grid.n 非法")
+        n = 0
+    if not _check_array(grid.get("x"), "grid.x", errors, n if n else 3):
+        pass
+    initial_bed = grid.get("initial_bed_elevation_m")
+    bed_ok = _check_array(initial_bed, "grid.initial_bed_elevation_m", errors, n if n else 3)
+    if _finite(grid.get("dx")) is False or grid["dx"] <= 0:
+        _err(errors, "STRUCTURE", "grid.dx 非法")
+    if _finite(grid.get("unit_width_m")) is False or grid["unit_width_m"] <= 0:
+        _err(errors, "STRUCTURE", "grid.unit_width_m 非法")
 
+    scale = data.get("time_scale")
+    scale = scale if isinstance(scale, dict) else {}
+    accel = scale.get("acceleration_ratio")
+    accel_ok = _check_number(accel, "acceleration_ratio", errors)
+    if accel_ok and accel <= 0:
+        _err(errors, "TIME_MAPPING", "acceleration_ratio 必须 >0")
+
+    frames = data.get("frames")
+    if not isinstance(frames, list) or not frames:
+        _err(errors, "STRUCTURE", "无帧数据")
+        frames = []
+    anim = data.get("animation_time")
+    anim = anim if isinstance(anim, dict) else {}
+    if _is_int(anim.get("frame_count")) and anim["frame_count"] != len(frames):
+        _err(errors, "TIME_MAPPING", "animation_time.frame_count 与帧数不一致")
+    if _finite(anim.get("frame_duration_s")) and _finite(anim.get("total_duration_s")):
+        if not math.isclose(anim["total_duration_s"], len(frames) * anim["frame_duration_s"], rel_tol=0, abs_tol=TOL):
+            _err(errors, "TIME_MAPPING", "animation_time.total_duration_s 映射错误")
+
+    modules = data.get("parameter_set")
+    modules = modules.get("modules") if isinstance(modules, dict) else None
+    if not isinstance(modules, dict):
+        modules = {}
+
+    final_count = 0
+    prior_time = None
+    prior_step = None
     for idx, frame in enumerate(frames):
-        ch = frame.get("channels") or {}
-        sources = frame.get("channel_sources") or {}
         label = "frame {}".format(idx)
+        if not isinstance(frame, dict):
+            _err(errors, "STRUCTURE", label + " 非对象")
+            continue
+        ch = frame.get("channels")
+        if not isinstance(ch, dict):
+            _err(errors, "STRUCTURE", label + ": channels 非对象")
+            ch = {}
         if frame.get("frame_index") != idx:
-            errors.append(label + ": frame_index 不连续")
-        if not isinstance(frame.get("source_step"), int):
-            errors.append(label + ": source_step 缺失")
-        for key in CELL_CHANNELS:
-            if len(ch.get(key) or []) != n:
-                errors.append(label + ": " + key + " 长度 != n")
-        for key in FACE_CHANNELS:
-            if len(ch.get(key) or []) != n + 1:
-                errors.append(label + ": " + key + " 长度 != n+1")
-        z_b, s, thick = ch.get("z_b") or [], ch.get("s") or [], ch.get("H") or []
-        for i in range(n):
-            if i < len(z_b) and i < len(s) and i < len(thick):
-                if not math.isclose(s[i], z_b[i] + thick[i], rel_tol=0, abs_tol=1e-9):
-                    errors.append(label + ": s != z_b+H @{}".format(i))
-                if thick[i] < 0:
-                    errors.append(label + ": 负冰厚 @{}".format(i))
-        dep = ch.get("V_deposit") or {}
-        for key in DEPOSIT_KEYS:
-            if key not in dep or dep[key] < 0:
-                errors.append(label + ": V_deposit." + key + " 缺失或为负")
-        if len(sources) < 13:
-            errors.append(label + ": channel_sources 不完整")
-        if idx > 0 and frame.get("physical_time_s", 0) <= frames[idx - 1].get("physical_time_s", 0):
-            errors.append(label + ": 物理时间重复/倒退")
+            _err(errors, "STRUCTURE", label + ": frame_index 不连续")
+        step = frame.get("source_step")
+        if not _is_int(step) or step < 0:
+            _err(errors, "TIME_MAPPING", label + ": source_step 非法")
+            step = None
+        elif prior_step is not None and step <= prior_step:
+            _err(errors, "TIME_MAPPING", label + ": source_step 未递增")
+        prior_step = step
 
-    finals = [i for i, f in enumerate(frames) if f.get("is_final") is True]
-    if len(finals) != 1 or (frames and finals[0] != len(frames) - 1):
-        errors.append("必须且只有末帧 is_final=true")
-    accel = (data.get("time_scale") or {}).get("acceleration_ratio")
-    if not isinstance(accel, (int, float)) or not math.isfinite(accel) or accel <= 0:
-        errors.append("acceleration_ratio 非法")
+        t = frame.get("physical_time_s")
+        a = frame.get("animation_time_s")
+        time_ok = _check_number(t, label + ": physical_time_s", errors) and _check_number(a, label + ": animation_time_s", errors)
+        if time_ok:
+            if prior_time is not None and t <= prior_time:
+                _err(errors, "TIME_MAPPING", label + ": 物理时间重复/倒退")
+            prior_time = t
+            if accel_ok and accel > 0 and not math.isclose(a, t / accel, rel_tol=0, abs_tol=TOL):
+                _err(errors, "TIME_MAPPING", label + ": 动画时间映射错误")
+
+        if frame.get("is_final") is True:
+            final_count += 1
+            if idx != len(frames) - 1:
+                _err(errors, "STRUCTURE", label + ": 非末帧标记 is_final")
+        interpolated = frame.get("interpolated") is True
+        if interpolated and frame.get("is_final") is True:
+            _err(errors, "INTERPOLATION", label + ": 插值帧不可标 is_final")
+        _check_sources(frame.get("channel_sources"), interpolated, modules, ch, label, errors)
+
+        array_ok = {}
+        for key in CELL_CHANNELS:
+            array_ok[key] = _check_array(ch.get(key), label + ":" + key, errors, n, 0 if key == "H" else None)
+        for key in FACE_CHANNELS:
+            array_ok[key] = _check_array(ch.get(key), label + ":" + key, errors, n + 1)
+        for key in SCALAR_CHANNELS:
+            _check_number(ch.get(key), label + ":" + key, errors, 0 if key in LEDGER_CHANNELS else None)
+        dep = ch.get("V_deposit")
+        if isinstance(dep, dict):
+            for key in DEPOSIT_KEYS:
+                _check_number(dep.get(key), label + ":V_deposit." + key, errors, 0)
+            for key in dep:
+                if key not in DEPOSIT_KEYS:
+                    _err(errors, "STRUCTURE", label + ":V_deposit 额外类别 " + key)
+        else:
+            _err(errors, "STRUCTURE", label + ": V_deposit 非对象")
+
+        if n and all(array_ok.get(k, False) for k in ("z_b", "s", "H", "delta_z_b")) and bed_ok:
+            z_b, s, thick, dz = ch["z_b"], ch["s"], ch["H"], ch["delta_z_b"]
+            for i in range(n):
+                if not math.isclose(s[i], z_b[i] + thick[i], rel_tol=0, abs_tol=TOL):
+                    _err(errors, "GEOMETRY", "{}: s != z_b+H @{}".format(label, i))
+                if not math.isclose(dz[i], z_b[i] - initial_bed[i], rel_tol=0, abs_tol=TOL):
+                    _err(errors, "GEOMETRY", "{}: delta_z_b 与初始基底差值不一致 @{}".format(label, i))
+
+    if frames and (final_count != 1 or frames[-1].get("is_final") is not True):
+        _err(errors, "STRUCTURE", "必须且只有末帧 is_final=true")
+
+    physical = data.get("physical_time")
+    physical = physical if isinstance(physical, dict) else {}
+    if frames:
+        first, last = frames[0], frames[-1]
+        if isinstance(first, dict) and _finite(physical.get("t_start_s")) and _finite(first.get("physical_time_s")):
+            if not math.isclose(physical["t_start_s"], first["physical_time_s"], rel_tol=0, abs_tol=TOL):
+                _err(errors, "TIME_MAPPING", "physical_time.t_start_s 与首帧不一致")
+        if isinstance(last, dict) and _finite(physical.get("t_end_s")) and _finite(last.get("physical_time_s")):
+            if not math.isclose(physical["t_end_s"], last["physical_time_s"], rel_tol=0, abs_tol=TOL):
+                _err(errors, "TIME_MAPPING", "physical_time.t_end_s 与末帧不一致")
+
+    categories = sorted({e.split(":", 1)[0] for e in errors})
     return {
         "ok": not errors,
-        "errors": errors[:20],
+        "errors": errors[:50],
+        "error_count": len(errors),
+        "categories": categories,
         "frames": len(frames),
         "grid_n": n,
+        "identity_version": IDENTITY_VERSION,
         "unit_width_m": UNIT_WIDTH_M,
         "truth_label": data.get("truth_label"),
         "physical_time_s": [f.get("physical_time_s") for f in frames[:1] + frames[-1:]],
@@ -116,6 +344,7 @@ def frame_metadata(data, frame, idx):
         "animation_time_s": frame["animation_time_s"],
         "is_final": frame["is_final"],
         "interpolated": frame["interpolated"],
+        "channel_sources": dict(frame["channel_sources"]),
         "V_ice_m3": ch["V_ice"],
         "V_transit_m3": ch["V_transit"],
         "V_deposit_m3": dict(ch["V_deposit"]),
@@ -147,7 +376,7 @@ def geometry_for_frame(xs, frame):
         ice_verts.append((x, -half, z))
         ice_verts.append((x, half, z))
     for i in range(n):
-        if not math.isclose(s[i] - h[i], z_b[i], rel_tol=0, abs_tol=1e-9):
+        if not math.isclose(s[i] - h[i], z_b[i], rel_tol=0, abs_tol=TOL):
             raise ValueError("frame {}: 冰体底部 s-H 与 z_b 不一致".format(frame["frame_index"]))
     ice_faces = []
     for i in range(n - 1):
@@ -186,6 +415,7 @@ def configure_scene(data, frames):
     scene.frame_start = 1
     scene.frame_end = len(frames)
     scene["stage33_schema"] = data["schema_version"]
+    scene["stage33_channel_identity"] = IDENTITY_VERSION
     scene["stage33_acceleration_ratio"] = data["time_scale"]["acceleration_ratio"]
     scene["stage33_truth_label"] = data["truth_label"]
     scene["stage33_blender_fps"] = BLENDER_FPS
@@ -254,6 +484,7 @@ def import_visualization(payload_path, out_blend=None):
         "blender_fps_base": fps_base,
         "topology_consistent": True,
         "schema": data["schema_version"],
+        "channel_identity": IDENTITY_VERSION,
         "blender_import": "RUN",
     }
 

@@ -32,7 +32,7 @@ M6 只回答一个问题：**能否把 M1–M5 的真实求解器结果转换为
 | 动画时间 | 60 帧 × 0.2 s = 12 s；加速比 2400:1 |
 | 中心冰厚 | 116.294 m → 81.719 m |
 | 末期账本残差 | 冰 `-2.328e-10 m³`，碎屑 `-1.066e-14 m³` |
-| 可视化载荷 SHA-256 | `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`（FIX-01 后两次生成一致；新增 `initial_bed_elevation_m`、`source_step`、`channel_sources`） |
+| 可视化载荷 SHA-256 | `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`（FIX-01 后两次生成一致；FIX-02 未改变物理场与载荷 SHA） |
 | 确定性 | M1/full 双跑 `deterministic=true`；M6 载荷两次生成 SHA 一致 |
 
 复现：
@@ -123,12 +123,12 @@ blender -b --python visualization/blender/import_glacier.py -- \
 
 ## 6. 全量回归口径
 
-`node tests/run_all.mjs` 最新结果（FIX-01 后）：**55 项 = 52 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。
+`node tests/run_all.mjs` 最新结果（FIX-02 后）：**58 项 = 55 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。
 
 - `V12-BUELER-1D`：PASS，32 项检查，见 `STAGE33_V12_BUELER_VALIDATION.md`。
 - `V12-CISM`：NOT_RUN，见 `STAGE33_V12_CISM_RESEARCH.md`。
 - 原始占位 `V12`（Bueler/Glimmer 对照）：保持 NOT_RUN；**不得**因 Bueler 子项 PASS 而把原始 V12 整体改写为 PASS。
-- M6 八组数据测试与 Blender 两组静态/数据测试已并入全量回归；`BLENDER-IMPORT` 因 Blender 未安装为 NOT_RUN。
+- M6 八组数据测试、Blender 两组静态/数据测试与 FIX-02 三组双端测试已并入全量回归；`BLENDER-IMPORT` 因 Blender 未安装为 NOT_RUN。
 
 ### 6.1 FIX-01 状态
 
@@ -137,6 +137,13 @@ blender -b --python visualization/blender/import_glacier.py -- \
 - 每帧新增 `source_step`、`channel_sources`、`grid.initial_bed_elevation_m`；载荷 SHA 随之更新。
 - Blender 脚本修复基底前后排与冰体四排逐帧更新、拓扑检查、逐帧元数据和显式 FPS 映射；实际 Blender 导入 NOT_RUN。
 - 修复报告：`STAGE33_FIX01_REPORT.md`。
+
+### 6.2 FIX-02 状态
+
+- 通道身份以 `visualization/schema/CHANNEL_IDENTITY.json` 为唯一事实源；Schema/导出器/Blender Python 不再持有互相矛盾的通道定义。
+- JS 与 Python 双端独立执行同一严格校验；6 类共享 fixture、21 类非法输入与 3 组正向输入判断一致。
+- Blender 本体仍未安装，实际导入 `NOT_RUN`；静态检查不能写成 Blender 导入通过。
+- 修复报告：`STAGE33_FIX02_REPORT.md`。
 
 ## 7. 剩余工作 / 不作为
 

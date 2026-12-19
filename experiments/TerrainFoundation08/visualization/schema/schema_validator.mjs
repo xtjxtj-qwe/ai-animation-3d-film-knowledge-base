@@ -5,10 +5,14 @@
 
 export const VALIDATOR_VERSION = 'stage33-jsonschema-lite-v1';
 
+import { getSemanticValidator } from './channel_identity.mjs';
+
 export const SUPPORTED_KEYWORDS = Object.freeze([
   '$ref', 'type', 'const', 'enum', 'required', 'properties', 'additionalProperties',
   'items', 'minItems', 'maxItems', 'minimum', 'exclusiveMinimum', 'maximum',
-  'exclusiveMaximum', 'minLength', 'uniqueItems', 'definitions'
+  'exclusiveMaximum', 'minLength', 'uniqueItems', 'definitions',
+  // FIX-02：对象数组内部字段唯一性 + 通道身份语义校验。普通 enum 不能保证对象内部字段唯一。
+  'uniqueItemProperties', 'x-semantic'
 ]);
 
 const ANNOTATION_KEYWORDS = new Set(['$schema', 'title', 'description', 'default', 'schema_version']);
@@ -74,6 +78,11 @@ export function validateSchema(instance, schema, options = {}) {
     }
     assertSchemaObject(sch, path);
     if (sch.definitions !== undefined && !isPlainObject(sch.definitions)) throw new Error(`${path}: definitions 必须为对象`);
+    if (sch['x-semantic'] !== undefined) {
+      if (typeof sch['x-semantic'] !== 'string') throw new Error(`${path}: x-semantic 必须为版本字符串`);
+      const semantic = getSemanticValidator(sch['x-semantic']);
+      for (const message of semantic(value)) errors.push(`${path}: ${message}`);
+    }
 
     if (sch.type !== undefined) {
       const types = Array.isArray(sch.type) ? sch.type : [sch.type];
@@ -107,6 +116,22 @@ export function validateSchema(instance, schema, options = {}) {
       if (sch.uniqueItems === true) {
         const seen = new Set(value.map(v => JSON.stringify(v)));
         if (seen.size !== value.length) errors.push(`${path}: 存在重复项`);
+      }
+      if (sch.uniqueItemProperties !== undefined) {
+        const props = sch.uniqueItemProperties;
+        if (!Array.isArray(props) || props.length === 0 || !props.every(k => typeof k === 'string')) {
+          throw new Error(`${path}: uniqueItemProperties 必须为非空字符串数组`);
+        }
+        const seen = new Set();
+        value.forEach((item, i) => {
+          if (!isPlainObject(item)) {
+            errors.push(`${path}[${i}]: uniqueItemProperties 要求对象元素`);
+            return;
+          }
+          const key = JSON.stringify(props.map(k => item[k]));
+          if (seen.has(key)) errors.push(`${path}[${i}]: uniqueItemProperties 重复 ${key}`);
+          seen.add(key);
+        });
       }
       if (sch.items !== undefined) value.forEach((item, i) => walk(item, sch.items, `${path}[${i}]`, depth + 1));
     }

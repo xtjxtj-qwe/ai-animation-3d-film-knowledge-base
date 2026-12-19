@@ -1,0 +1,448 @@
+{
+  "meta": {
+    "stage": "Stage33 M6 FIX-02 dual validation",
+    "truth_label": "P2_TEACHING_APPROXIMATION",
+    "status": "DUAL_END_CONSISTENCY_ONLY"
+  },
+  "total": 3,
+  "byStatus": {
+    "PASS": 3
+  },
+  "records": [
+    {
+      "id": "M6-DUAL-FIXTURES",
+      "name": "FIX-02 共享样本：合法/非法 JSON 双端判断一致",
+      "status": "PASS",
+      "executed_at": "2026-12-19T05:31:03.352Z",
+      "checks": [
+        {
+          "desc": "valid_payload.json: 双端均通过",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": true,
+              "categories": []
+            },
+            "py": {
+              "ok": true,
+              "categories": []
+            }
+          }
+        },
+        {
+          "desc": "invalid_nonfinite.json: 双端均拒绝且类别=NONFINITE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "NONFINITE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "NONFINITE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_source_policy.json: 双端均拒绝且类别=SOURCE_POLICY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "SOURCE_POLICY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "SOURCE_POLICY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_channel_identity.json: 双端均拒绝且类别=CHANNEL_IDENTITY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "CHANNEL_IDENTITY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "CHANNEL_IDENTITY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_time_mapping.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_interpolation.json: 双端均拒绝且类别=INTERPOLATION",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "INTERPOLATION"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "INTERPOLATION"
+              ]
+            }
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "consistent_fixtures": 6,
+        "total_fixtures": 6
+      }
+    },
+    {
+      "id": "M6-DUAL-NEGATIVE",
+      "name": "FIX-02 21 类非法输入双端一致拒绝",
+      "status": "PASS",
+      "executed_at": "2026-12-19T05:31:05.524Z",
+      "checks": [
+        {
+          "desc": "q_def 含 NaN",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "q_slide 含 Infinity",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "SMB 含 NaN",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "erosion_rate 含 Infinity",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "delta_z_b 含 NaN",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE",
+              "GEOMETRY"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "V_transit 含 NaN",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "V_export 含 Infinity",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "V_ice 为 NaN",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "V_deposit 类别为 NaN",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "channel_sources 缺少必需通道",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "SOURCE_POLICY"
+            ],
+            "py": [
+              "SOURCE_POLICY"
+            ]
+          }
+        },
+        {
+          "desc": "channel_sources 添加未知通道",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "SOURCE_POLICY"
+            ],
+            "py": [
+              "SOURCE_POLICY"
+            ]
+          }
+        },
+        {
+          "desc": "非法来源标签",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "SOURCE_POLICY"
+            ],
+            "py": [
+              "SOURCE_POLICY"
+            ]
+          }
+        },
+        {
+          "desc": "几何通道冒用 contract-zero",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SOURCE_POLICY"
+            ],
+            "py": [
+              "SOURCE_POLICY"
+            ]
+          }
+        },
+        {
+          "desc": "通道名称重复",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "通道遗漏",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "通道单位错误",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "通道布局错误",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "animation_time_s 错误",
+          "pass": true,
+          "detail": {
+            "js": [
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "source_step 倒退",
+          "pass": true,
+          "detail": {
+            "js": [
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "插值帧来源不完整",
+          "pass": true,
+          "detail": {
+            "js": [
+              "INTERPOLATION"
+            ],
+            "py": [
+              "INTERPOLATION"
+            ]
+          }
+        },
+        {
+          "desc": "非插值帧误标 display-only",
+          "pass": true,
+          "detail": {
+            "js": [
+              "INTERPOLATION"
+            ],
+            "py": [
+              "INTERPOLATION"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rejected_both_ends": 21,
+        "total_cases": 21
+      }
+    },
+    {
+      "id": "M6-DUAL-POSITIVE",
+      "name": "FIX-02 合法样例：13 通道/模块关闭零值/插值显示帧双端通过",
+      "status": "PASS",
+      "executed_at": "2026-12-19T05:31:14.097Z",
+      "checks": [
+        {
+          "desc": "模块关闭时按契约输出零值双端通过",
+          "pass": true,
+          "detail": {
+            "js": [],
+            "py": []
+          }
+        },
+        {
+          "desc": "插值显示帧标记完整时双端通过（结构测试副本，非物理证据）",
+          "pass": true,
+          "detail": {
+            "js": [],
+            "py": []
+          }
+        },
+        {
+          "desc": "真实 60 帧原始载荷双端合规",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "temp_dir": "E:\\Temp\\stage33-dual-vMXeoQ"
+      }
+    }
+  ]
+}

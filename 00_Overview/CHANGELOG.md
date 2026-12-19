@@ -1370,3 +1370,15 @@
   - 新增 `STAGE33_FIX01_REPORT.md`；更新 README、测试报告、GAP、M6/数据契约文档、全局 INDEX/AGENT_USAGE/CHANGELOG。
 - 验证方式：全量 `node tests/run_all.mjs` **55 项 = 52 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**（NOT_RUN：原始 V12 占位、V12-CISM、Blender 实际导入）；M6 专项 8 组 PASS；Blender 静态/数据 2 组 PASS；浏览器烟测 20/20 PASS；M6 载荷两次生成 SHA 同为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
 - 状态与边界：V12-BUELER-1D 仍 32/32 PASS，V12-CISM 与原始 V12 仍 NOT_RUN；真实性保持 **P2_TEACHING_APPROXIMATION**；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；提交后停止等待独立审核。
+
+## 2026-12-19（Stage 33 · ERO-05 · M6 双端数据校验闭环 FIX-02）
+
+- 变更类型：定点修复（JS/Python 双端校验一致性、通道身份唯一源、共享 fixture 与负向测试；不改 M1–M5 求解器核心与 V12 数值结果）
+- 分支：`learning/terrain-foundation-08-v12-m6-fix02`；审核基线 `c57909f9afbdaeff5ed60100037b257bd7f6dd14`；实验目录 `experiments/TerrainFoundation08/`
+- 变更内容：
+  - 新增唯一通道身份源 `visualization/schema/CHANNEL_IDENTITY.json` 与 `channel_identity.mjs`；Schema 增加 `uniqueItemProperties:["name"]` 与 `x-semantic:"stage33-m6-channels-v1"`，验证器实际解释执行；exporter 不再重复定义通道身份。
+  - Blender Python `validate_payload()` 重写：全通道有限数值/类型拒绝、非负账本、`delta_z_b`/`s` 不变量、n 与 n+1 布局、时间映射、来源枚举、零值契约与插值显示标记，错误结构化且不崩溃。
+  - 新增 `tests/fixtures/m6_validation/`（6 类共享样本）、`tests/m6_dual_validation.mjs`（21 类双端负向 + 3 组正向 + 6 组 fixture 一致性）并注册到 `run_all.mjs`。
+  - 同步 `STAGE33_FIX02_REPORT.md`、测试报告、GAP §13、可视化数据契约 §4.2、README、全局 INDEX/AGENT_USAGE。
+- 验证方式：全量 `node tests/run_all.mjs` **58 项 = 55 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**（NOT_RUN：原始 V12 占位、V12-CISM、Blender 实际导入）；M6 专项 8 组 PASS；Blender 静态/数据 2 组 PASS + 1 组 NOT_RUN；双端校验 3 组 PASS；浏览器烟测 20/20 PASS。M6 载荷 SHA 仍为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
+- 状态与边界：V12-BUELER-1D 仍 32/32 PASS，V12-CISM 与原始 V12 仍 NOT_RUN；Blender 本体未安装，实际导入 NOT_RUN；真实性保持 **P2_TEACHING_APPROXIMATION**；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；提交后停止等待独立审核。

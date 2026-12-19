@@ -1,0 +1,39 @@
+{
+  "identity_version": "stage33-m6-channels-v1",
+  "description": "Stage33 M6 13 通道唯一身份定义。JS 导出器、JS schema 验证器与 Blender Python 导入器均从此文件读取，禁止各自维护第二份定义。",
+  "channels": [
+    { "name": "z_b", "source_field": "bed_elevation_m", "units": "m", "layout": "cell", "meaning": "基岩床面高程", "truth": "PHYSICS" },
+    { "name": "s", "source_field": "surface_elevation_m", "units": "m", "layout": "cell", "meaning": "冰面高程 z_b+H", "truth": "PHYSICS" },
+    { "name": "H", "source_field": "ice_thickness_m", "units": "m", "layout": "cell", "meaning": "冰厚（非负）", "truth": "PHYSICS" },
+    { "name": "q_def", "source_field": "diagnostics.flux_def_x_m2_s", "units": "m^2/s", "layout": "face", "meaning": "Glen 变形通量（面，n+1）", "truth": "PHYSICS" },
+    { "name": "q_slide", "source_field": "diagnostics.flux_slide_x_m2_s", "units": "m^2/s", "layout": "face", "meaning": "底部滑动通量（面，n+1）", "truth": "PHYSICS" },
+    { "name": "u_b", "source_field": "diagnostics.ub_magnitude_m_s", "units": "m/s", "layout": "cell", "meaning": "底部滑动速率大小", "truth": "PHYSICS" },
+    { "name": "SMB", "source_field": "diagnostics.smb_m_s", "units": "m/s", "layout": "cell", "meaning": "表面质量平衡", "truth": "PHYSICS" },
+    { "name": "z_ELA", "source_field": "config_used.smb.ela_elevation_m", "units": "m", "layout": "scalar", "meaning": "平衡线高度", "truth": "PHYSICS" },
+    { "name": "erosion_rate", "source_field": "diagnostics.erosion_rate_m_s", "units": "m/s", "layout": "cell", "meaning": "基岩侵蚀速率", "truth": "PHYSICS" },
+    { "name": "delta_z_b", "source_field": "derived:bed_elevation_m - initial_bed_elevation_m", "units": "m", "layout": "cell", "meaning": "床面相对初始变化（负=侵蚀下切）", "truth": "DERIVED" },
+    { "name": "V_transit", "source_field": "ledgers.sediment.debris_in_transit_m3", "units": "m^3", "layout": "scalar", "meaning": "碎屑搬运存量（概念账）", "truth": "CONCEPTUAL_LEDGER" },
+    { "name": "V_deposit", "source_field": "ledgers.sediment.deposit_*_m3", "units": "m^3", "layout": "categories", "meaning": "底碛/侧碛/终碛/冰水沉积（概念账）", "truth": "CONCEPTUAL_LEDGER" },
+    { "name": "V_export", "source_field": "ledgers.sediment.deposit_export_m3", "units": "m^3", "layout": "scalar", "meaning": "碎屑输出（概念账）", "truth": "CONCEPTUAL_LEDGER" }
+  ],
+  "module_zero_contract": {
+    "q_slide": { "module": "sliding", "policy": "contract-zero:sliding_disabled" },
+    "u_b": { "module": "sliding", "policy": "contract-zero:sliding_disabled" },
+    "SMB": { "module": "smb", "policy": "contract-zero:smb_disabled" },
+    "erosion_rate": { "module": "erosion", "policy": "contract-zero:erosion_disabled" },
+    "V_transit": { "module": "sediment", "policy": "contract-zero:sediment_disabled" },
+    "V_deposit": { "module": "sediment", "policy": "contract-zero:sediment_disabled" },
+    "V_export": { "module": "sediment", "policy": "contract-zero:sediment_disabled" }
+  },
+  "source_policies": [
+    "solver-field",
+    "derived-from-solver-fields",
+    "contract-zero:sliding_disabled",
+    "contract-zero:smb_disabled",
+    "contract-zero:erosion_disabled",
+    "contract-zero:sediment_disabled",
+    "interpolated:display-only"
+  ],
+  "solver_only_channels": ["z_b", "s", "H", "q_def", "z_ELA"],
+  "derived_only_channels": ["delta_z_b"]
+}

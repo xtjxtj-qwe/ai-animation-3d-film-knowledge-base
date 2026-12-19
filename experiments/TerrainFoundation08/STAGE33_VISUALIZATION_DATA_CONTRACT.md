@@ -87,6 +87,14 @@
 - Schema 由 `visualization/schema/schema_validator.mjs`（版本 `stage33-jsonschema-lite-v1`）按 JSON Schema 文件解释执行；“JSON.parse 成功”不算 Schema 验证通过。
 - `layout` 枚举为 `cell/face/scalar/categories`；`truth` 枚举为 `PHYSICS/DERIVED/CONCEPTUAL_LEDGER`。
 
+## 4.2 FIX-02 通道身份与双端校验闭环
+
+- **唯一身份源**：`visualization/schema/CHANNEL_IDENTITY.json` 定义 13 个通道的 `name/layout/units/truth/source_field`、合法来源枚举、零值契约白名单、solver-only 与 derived-only 列表。`channel_identity.mjs` 为 JS 端读取入口；导出器 `CHANNELS` / `MODULE_ZERO_CONTRACT` 不再在 exporter 内重复定义。
+- **Schema 语义约束**：`data_channels` 增加 `uniqueItemProperties:["name"]` 与 `x-semantic:"stage33-m6-channels-v1"`；验证器实际解释执行语义，不允许通道重名、遗漏、单位/布局/真实性标签漂移或 `source_field` 与通道身份错配。
+- **来源契约**：`q_def` 必须来自 `solver-field`；`delta_z_b` 必须来自 `derived-from-solver-fields`；`z_b/s/H` 等几何通道不得使用沉积/滑动模块关闭的 `contract-zero:*`；插值帧全部标 `interpolated:display-only`，非插值帧禁止该标签。
+- **双端一致性**：JS `validatePayloadDetailed()` 与 Blender Python `validate_payload()` 对同一份 JSON 执行同口径检查，错误均带类别；共享样本目录 `tests/fixtures/m6_validation/` 包含 1 合法 + 5 非法 fixture，另有 21 类逐项非法输入与 3 组正向输入，两端判断必须一致。
+- 非有限值样本：标准 JSON 无 `NaN`/`Infinity` 字面量，fixture 用 `null` 或字符串哨兵表示被禁止值；JS 内存测试另用真实 `NaN`/`Infinity`。两端均拒绝，不伪造物理模拟结果。
+
 ## 5. 显示映射规则
 
 | 映射 | 规则 | 是否改物理值 |
@@ -129,8 +137,8 @@
 - 求解器字段、单位、账本：`STAGE33_DATA_CONTRACT.md`。
 - 验证状态与残差：`outputs/visualization/m6_demo_visualization.json` → `validation_status`。
 - 场景实现与证据：`STAGE33_M6_VISUALIZATION.md`。
-- Schema 原文：`visualization/schema/VISUALIZATION_SCHEMA.json`；验证器：`visualization/schema/schema_validator.mjs`。
-- FIX-01 修复报告：`STAGE33_FIX01_REPORT.md`。
+- Schema 原文：`visualization/schema/VISUALIZATION_SCHEMA.json`；验证器：`visualization/schema/schema_validator.mjs`；唯一通道身份源：`visualization/schema/CHANNEL_IDENTITY.json`。
+- FIX-01 修复报告：`STAGE33_FIX01_REPORT.md`；FIX-02 修复报告：`STAGE33_FIX02_REPORT.md`。双端测试：`tests/m6_dual_validation.mjs`、`tests/fixtures/m6_validation/`。
 
 ## 9. 禁止表述
 

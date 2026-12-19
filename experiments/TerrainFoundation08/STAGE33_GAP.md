@@ -157,7 +157,7 @@ FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗
 - **V12 拆分执行**：原始 V12 占位保持 NOT_RUN；`V12-BUELER-1D` 32/32 PASS（Bueler 2005 Result 2、SI 单位、三网格误差、冰缘钉扎误差主导、体积闭合）；`V12-CISM` NOT_RUN（官方仓库 CISM/cism，2.0.x/论文 v2.1，Fortran/CMake/netCDF，未安装未运行；2D 径向解析测试非本 1D 直接对照）。报告见 `STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`。
 - **M6 数据层**：新增 `stage33-visualization-v1` 契约、导出器、60 帧真实演示数据、Blender 导入脚本；5 组数据测试共 29 项 PASS。消融区随冰面演化消失是真实结果，不用末帧 SMB<0 作为伪造判据。
 - **M6 场景层**：Three.js r160.1 本地 vendored；真实数据驱动播放/时间轴/倍速/通道/相机；20/20 浏览器烟测 PASS；生成 3 张帧截图、画布非空证据与 30 帧帧步进 MP4。MP4 明确为真实帧合成，非实时录屏、非成片。
-- **全量回归（该轮历史值）**：49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN。两项 NOT_RUN 为原始 V12 占位与 V12-CISM，均不计入 PASS；FIX-01 后最新值见 §12。
+- **全量回归（该轮历史值）**：49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN。两项 NOT_RUN 为原始 V12 占位与 V12-CISM，均不计入 PASS；FIX-01/02 后最新值见 §12/§13。
 
 | GAP | 本轮进展 | 仍未满足（保持 OPEN） |
 |---|---|---|
@@ -196,11 +196,30 @@ FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗
 
 所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
 
-## 13. 关联
+## 13. TASK-STAGE33-03-FIX-02 进展（双端校验闭环）
+
+分支 `learning/terrain-foundation-08-v12-m6-fix02`；审核基线 `c57909f`；不改 M1–M5 求解器、V12 数值结果与历史 GAP 编号。
+
+| 审核问题 | 修复结果 | 仍未满足（保持 OPEN） |
+|---|---|---|
+| Blender Python 端可能漏过 NaN/Infinity/字符串/布尔值 | 全通道有限数值与类型检查；负冰厚/负账本/布局/几何不变量拒绝；错误结构化且不崩溃 | 外部专家审阅与独立实现交叉验证未完成 |
+| Python 端未独立执行时间/来源/插值/零值契约 | 逐帧时间映射、source_step、frame_index、唯一末帧、来源枚举、零值契约、插值显示标记全部独立校验 | Blender 本体未安装，实际导入 NOT_RUN |
+| JS 端通道身份两处定义可能漂移 | 新增唯一身份源 `CHANNEL_IDENTITY.json`；Schema 语义关键字真实执行；通道唯一/身份/来源锁定 | 仍为本地锁定验证器，不接入外部第三方 validator |
+| 双端无同一组样本交叉验证 | 6 类共享 fixture + 21 类逐项非法 + 3 组正向，两端判断一致、错误类别可对应 | 共享样本不替代真实冰川数据与独立科学审核 |
+
+全量回归：**58 项 = 55 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。三项 NOT_RUN 为原始 V12 占位、V12-CISM、Blender 实际导入，均不计入 PASS。新增候选观察（不分配编号）：
+
+- 任何新增通道必须同步更新 `CHANNEL_IDENTITY.json`、Schema 语义约束与两端校验；不得只在 exporter 内新增。
+- 非有限 JSON 样本用哨兵表达，双端必须拒绝；不能用 `JSON.parse` 成功冒充有限数值通过。
+- 模块关闭的合法零值必须同时满足来源标签、模块开关与数值全零三项条件。
+
+所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
+
+## 14. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`
 - 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`
 - 工具/文献：`STAGE33_TOOLS.md`、`STAGE33_REFERENCES.md`
 - V12：`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`
-- M6：`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`
-- 实现/测试：`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`、`outputs/m6_test_log.json`、`outputs/blender_static_log.json`
+- M6：`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_FIX02_REPORT.md`
+- 实现/测试：`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`、`outputs/m6_test_log.json`、`outputs/blender_static_log.json`、`outputs/m6_dual_validation_log.json`

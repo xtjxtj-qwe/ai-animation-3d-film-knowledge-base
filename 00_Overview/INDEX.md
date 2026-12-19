@@ -2904,19 +2904,19 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 
 ## 53. 第三十三阶段 · 冰川运动与冰川侵蚀（Stage 33 / ERO-05，V12 + M6，开发中 / 等待独立审核）
 
-> 前序分支 `learning/terrain-foundation-08-v12-m6-01`，审核基线 HEAD `9591f0604ea81089883387b13ad6b96d80e731b0`；本轮定点修复分支 `learning/terrain-foundation-08-v12-m6-fix01`；实验目录 `experiments/TerrainFoundation08/`。阶段状态：**M1–M5 教学求解器与 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、原始 V12 NOT_RUN；M6 真实数据动态可视化原型完成，并完成 FIX-01 数据契约/导出校验/Blender 接口修复；等待独立审核；不归档、不启动 Stage34**。真实性保持 **P2_TEACHING_APPROXIMATION**，不是 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+> 前序分支 `learning/terrain-foundation-08-v12-m6-01`，审核基线 HEAD `9591f0604ea81089883387b13ad6b96d80e731b0`；M6 FIX-01 分支 `learning/terrain-foundation-08-v12-m6-fix01`，审核基线 `c57909f9afbdaeff5ed60100037b257bd7f6dd14`；本轮定点修复分支 `learning/terrain-foundation-08-v12-m6-fix02`；实验目录 `experiments/TerrainFoundation08/`。阶段状态：**M1–M5 教学求解器与 M1–M5 的 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、原始 V12 NOT_RUN；M6 真实数据动态可视化原型完成，并完成 FIX-01 数据契约修复与 FIX-02 JS/Python 双端校验闭环；等待独立审核；不归档、不启动 Stage34**。真实性保持 **P2_TEACHING_APPROXIMATION**，不是 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
 
 ### 53.1 交付与验证证据
 
 - 求解器：1D SIA/Glen + SMB + Weertman 型滑动 + 独立侵蚀/概念沉积账本；四账本分离，表面下降≠基岩侵蚀。稳定性为经验性保守步长控制，不是严格全局稳定证明。
 - V12 拆分：`V12-BUELER-1D` 32/32 PASS（Bueler 2005 Result 2 一维等温 SIA 相似解；γ=1/11、`h1` SI 单位 `m·s^γ`、三组网格、冰缘钉扎误差主导、体积闭合）；`V12-CISM` NOT_RUN（官方 `CISM/cism`、2.0.x/论文 v2.1、Fortran/CMake/netCDF，未安装未运行；2D 径向测试非本 1D 直接对照）。**原始 V12 占位保持 NOT_RUN，不因 Bueler 子项 PASS 改写为整体 PASS。**
-- M6 数据层：`stage33-visualization-v1` 契约、13 通道、60 帧真实 `solver.history`、Three.js 本地 vendored viewer、Blender 导入脚本。FIX-01 后 Schema 由本地锁定版验证器 `stage33-jsonschema-lite-v1` 真正解释执行；缺失诊断不再静默补零，零值须有显式模块关闭契约与逐帧来源标记；Blender 基底前后排/冰体四排逐帧更新，逐帧时间元数据独立可读，FPS 映射显式。**Blender 本体未安装，实际导入 NOT_RUN。**
+- M6 数据层：`stage33-visualization-v1` 契约、13 通道、60 帧真实 `solver.history`、Three.js 本地 vendored viewer、Blender 导入脚本。FIX-01 后 Schema 由本地锁定版验证器 `stage33-jsonschema-lite-v1` 真正解释执行；缺失诊断不再静默补零，零值须有显式模块关闭契约与逐帧来源标记；Blender 基底前后排/冰体四排逐帧更新，逐帧时间元数据独立可读，FPS 映射显式。FIX-02 抽出唯一通道身份源 `CHANNEL_IDENTITY.json`，JS/Python 双端对 6 类共享 fixture、21 类非法输入与 3 组正向输入判断一致。**Blender 本体未安装，实际导入 NOT_RUN。**
 - M6 浏览器烟测 20/20 PASS；3 张帧截图、3 张画布截图与 30 帧帧步进 MP4（`m6_demo_frame_step.mp4`，由真实 JSON 帧逐步渲染合成，明确非实时录屏、非成片）。
-- 全量回归：`node tests/run_all.mjs` → `outputs/test_log.json` / `test_summary.md`，FIX-01 后 **55 项 = 52 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**（NOT_RUN：原始 V12 占位、V12-CISM、Blender 实际导入）。M6 载荷两次生成 SHA 同为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`，60 帧，冰残差 `-2.328e-10 m³`、碎屑残差 `-1.066e-14 m³`。
+- 全量回归：`node tests/run_all.mjs` → `outputs/test_log.json` / `test_summary.md`，FIX-02 后 **58 项 = 55 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**（NOT_RUN：原始 V12 占位、V12-CISM、Blender 实际导入）。专项：M6 8 组 PASS、Blender 静态/数据 2 组 PASS + 1 组 NOT_RUN、双端校验 3 组 PASS、浏览器烟测 20/20 PASS。M6 载荷两次生成 SHA 同为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`，60 帧，冰残差 `-2.328e-10 m³`、碎屑残差 `-1.066e-14 m³`。
 
 ### 53.2 边界、GAP 与保护
 
 - 能力边界：P2 教学近似；未标定、未做真实冰川数据同化、未运行 CISM/Glimmer、未做 Blender 实渲染或影视级成片 QC。冰碛/沉积为概念账本，非真实沉积动力学；显示垂直夸张与侵蚀/沉积柱归一化只用于可见性，不改物理值。
-- GAP：所有历史 GAP 保持 **OPEN**，未关闭/合并/重编号；V12、M6 与 FIX-01 进展写入 `STAGE33_GAP.md` §11/§12。
+- GAP：所有历史 GAP 保持 **OPEN**，未关闭/合并/重编号；V12、M6、FIX-01 与 FIX-02 进展写入 `STAGE33_GAP.md` §11/§12/§13。
 - 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；Stage26～32 归档与 Stage28 原始文档未修改；M1–M5 求解器核心方程/算法与 V12 数值结果未改；未启动 Stage34，未归档 Stage33。
-- 证据入口：`experiments/TerrainFoundation08/README.md`、`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_TEST_REPORT.md`、`STAGE33_GAP.md`、`outputs/visualization/viewer_evidence/`。提交后停止，等待独立审核。
+- 证据入口：`experiments/TerrainFoundation08/README.md`、`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_FIX02_REPORT.md`、`STAGE33_TEST_REPORT.md`、`STAGE33_GAP.md`、`outputs/m6_dual_validation_log.json`、`outputs/visualization/viewer_evidence/`。提交后停止，等待独立审核。

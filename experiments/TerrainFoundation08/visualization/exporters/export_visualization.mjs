@@ -8,6 +8,7 @@ import path from 'node:path';
 import crypto from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import { validateSchema, VALIDATOR_VERSION } from '../schema/schema_validator.mjs';
+import { CHANNELS, MODULE_ZERO_CONTRACT, validateChannelIdentity, validateChannelSources } from '../schema/channel_identity.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(__dirname, '..', '..');
@@ -16,32 +17,8 @@ const SCHEMA_PATH = path.resolve(__dirname, '..', 'schema', 'VISUALIZATION_SCHEM
 export const SCHEMA_VERSION = 'stage33-visualization-v1';
 export const VALIDATOR = VALIDATOR_VERSION;
 
-export const CHANNELS = Object.freeze([
-  { name: 'z_b', source_field: 'bed_elevation_m', units: 'm', layout: 'cell', meaning: '基岩床面高程', truth: 'PHYSICS' },
-  { name: 's', source_field: 'surface_elevation_m', units: 'm', layout: 'cell', meaning: '冰面高程 z_b+H', truth: 'PHYSICS' },
-  { name: 'H', source_field: 'ice_thickness_m', units: 'm', layout: 'cell', meaning: '冰厚（非负）', truth: 'PHYSICS' },
-  { name: 'q_def', source_field: 'diagnostics.flux_def_x_m2_s', units: 'm^2/s', layout: 'face', meaning: 'Glen 变形通量（面，n+1）', truth: 'PHYSICS' },
-  { name: 'q_slide', source_field: 'diagnostics.flux_slide_x_m2_s', units: 'm^2/s', layout: 'face', meaning: '底部滑动通量（面，n+1）', truth: 'PHYSICS' },
-  { name: 'u_b', source_field: 'diagnostics.ub_magnitude_m_s', units: 'm/s', layout: 'cell', meaning: '底部滑动速率大小', truth: 'PHYSICS' },
-  { name: 'SMB', source_field: 'diagnostics.smb_m_s', units: 'm/s', layout: 'cell', meaning: '表面质量平衡', truth: 'PHYSICS' },
-  { name: 'z_ELA', source_field: 'config_used.smb.ela_elevation_m', units: 'm', layout: 'scalar', meaning: '平衡线高度', truth: 'PHYSICS' },
-  { name: 'erosion_rate', source_field: 'diagnostics.erosion_rate_m_s', units: 'm/s', layout: 'cell', meaning: '基岩侵蚀速率', truth: 'PHYSICS' },
-  { name: 'delta_z_b', source_field: 'derived:bed_elevation_m - initial_bed_elevation_m', units: 'm', layout: 'cell', meaning: '床面相对初始变化（负=侵蚀下切）', truth: 'DERIVED' },
-  { name: 'V_transit', source_field: 'ledgers.sediment.debris_in_transit_m3', units: 'm^3', layout: 'scalar', meaning: '碎屑搬运存量（概念账）', truth: 'CONCEPTUAL_LEDGER' },
-  { name: 'V_deposit', source_field: 'ledgers.sediment.deposit_*_m3', units: 'm^3', layout: 'categories', meaning: '底碛/侧碛/终碛/冰水沉积（概念账）', truth: 'CONCEPTUAL_LEDGER' },
-  { name: 'V_export', source_field: 'ledgers.sediment.deposit_export_m3', units: 'm^3', layout: 'scalar', meaning: '碎屑输出（概念账）', truth: 'CONCEPTUAL_LEDGER' }
-]);
-
-// 显式零值契约：只有对应模块在配置中关闭时，才允许在诊断缺失时输出零值。
-export const MODULE_ZERO_CONTRACT = Object.freeze({
-  q_slide: { module: 'sliding', policy: 'contract-zero:sliding_disabled' },
-  u_b: { module: 'sliding', policy: 'contract-zero:sliding_disabled' },
-  SMB: { module: 'smb', policy: 'contract-zero:smb_disabled' },
-  erosion_rate: { module: 'erosion', policy: 'contract-zero:erosion_disabled' },
-  V_transit: { module: 'sediment', policy: 'contract-zero:sediment_disabled' },
-  V_deposit: { module: 'sediment', policy: 'contract-zero:sediment_disabled' },
-  V_export: { module: 'sediment', policy: 'contract-zero:sediment_disabled' }
-});
+// FIX-02：通道身份与零值契约统一来自 CHANNEL_IDENTITY.json，导出器不再另设定义。
+export { CHANNELS, MODULE_ZERO_CONTRACT };
 
 const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 const arrFinite = (a) => Array.isArray(a) && a.every(finite);
@@ -258,94 +235,116 @@ export function exportFromResult(result, opts = {}) {
   return payload;
 }
 
-const CONTRACT_MODULE_BY_POLICY = new Map(
-  Object.entries(MODULE_ZERO_CONTRACT).map(([, v]) => [v.policy, v.module])
-);
-
-// 真实 JSON Schema 验证 + 跨字段语义校验。
-export function validatePayload(p) {
-  const schema = JSON.parse(fs.readFileSync(SCHEMA_PATH, 'utf8'));
-  validateSchema(p, schema);
-
+// 真实 JSON Schema 验证 + 跨字段语义校验（FIX-02：错误带类别，便于双端对照）。
+export function validatePayloadDetailed(p) {
   const errs = [];
-  const n = p.grid_definition.n;
-  const initialBed = p.grid_definition.initial_bed_elevation_m;
-  if (!arrFinite(initialBed) || initialBed.length !== n) errs.push('grid.initial_bed_elevation_m 非法');
-  const modules = p.parameter_set && p.parameter_set.modules ? p.parameter_set.modules : {};
-  const accel = p.time_scale.acceleration_ratio;
-  const frameCount = p.frames.length;
+  const schema = JSON.parse(fs.readFileSync(SCHEMA_PATH, 'utf8'));
+  try {
+    validateSchema(p, schema);
+  } catch (e) {
+    errs.push('SCHEMA: ' + e.message);
+  }
 
-  if (p.animation_time.frame_count !== frameCount) errs.push('animation_time.frame_count 与帧数不一致');
-  if (!approx(p.animation_time.total_duration_s, frameCount * p.animation_time.frame_duration_s)) errs.push('animation_time.total_duration_s 映射错误');
-  if (!approx(p.physical_time.t_start_s, p.frames[0].physical_time_s)) errs.push('physical_time.t_start_s 与首帧不一致');
-  if (!approx(p.physical_time.t_end_s, p.frames[frameCount - 1].physical_time_s)) errs.push('physical_time.t_end_s 与末帧不一致');
+  if (!isPlainObject(p)) return { ok: false, errors: ['STRUCTURE: 顶层非对象'], categories: ['STRUCTURE'] };
+  // 语义类别必须显式出现在详细结果中，不能只藏在 schema 聚合异常里。
+  for (const e of validateChannelIdentity(p.data_channels)) errs.push(e);
+  const grid = isPlainObject(p.grid_definition) ? p.grid_definition : {};
+  const n = grid.n;
+  const initialBed = grid.initial_bed_elevation_m;
+  if (!Number.isInteger(n) || n < 3) errs.push('STRUCTURE: grid_definition.n 非法');
+  if (!arrFinite(initialBed) || initialBed.length !== n) errs.push('NONFINITE: grid.initial_bed_elevation_m 非法');
+  const modules = isPlainObject(p.parameter_set) && isPlainObject(p.parameter_set.modules) ? p.parameter_set.modules : {};
+  const accel = isPlainObject(p.time_scale) ? p.time_scale.acceleration_ratio : undefined;
+  if (!finite(accel) || accel <= 0) errs.push('TIME_MAPPING: acceleration_ratio 非法');
+
+  const frames = Array.isArray(p.frames) ? p.frames : [];
+  if (frames.length === 0) errs.push('STRUCTURE: frames 为空');
+  const frameCount = frames.length;
+  if (isPlainObject(p.animation_time)) {
+    if (p.animation_time.frame_count !== frameCount) errs.push('TIME_MAPPING: animation_time.frame_count 与帧数不一致');
+    if (finite(p.animation_time.total_duration_s) && finite(p.animation_time.frame_duration_s)
+      && !approx(p.animation_time.total_duration_s, frameCount * p.animation_time.frame_duration_s)) {
+      errs.push('TIME_MAPPING: animation_time.total_duration_s 映射错误');
+    }
+  }
+  if (isPlainObject(p.physical_time) && frameCount > 0) {
+    if (finite(p.physical_time.t_start_s) && finite(frames[0] && frames[0].physical_time_s)
+      && !approx(p.physical_time.t_start_s, frames[0].physical_time_s)) errs.push('TIME_MAPPING: t_start_s 与首帧不一致');
+    if (finite(p.physical_time.t_end_s) && finite(frames[frameCount - 1] && frames[frameCount - 1].physical_time_s)
+      && !approx(p.physical_time.t_end_s, frames[frameCount - 1].physical_time_s)) errs.push('TIME_MAPPING: t_end_s 与末帧不一致');
+  }
 
   let finalCount = 0;
   for (let fi = 0; fi < frameCount; fi++) {
-    const f = p.frames[fi];
-    const c = f.channels;
+    const f = frames[fi];
+    const label = `frame ${fi}`;
+    if (!isPlainObject(f)) { errs.push(`STRUCTURE: ${label} 非对象`); continue; }
+    const c = isPlainObject(f.channels) ? f.channels : {};
     const src = f.channel_sources;
-    if (f.frame_index !== fi) errs.push(`frame ${fi}: frame_index 不连续`);
+    if (f.frame_index !== fi) errs.push(`STRUCTURE: ${label}: frame_index 不连续`);
+    if (!Number.isInteger(f.source_step) || f.source_step < 0) errs.push(`TIME_MAPPING: ${label}: source_step 非法`);
     if (!finite(f.physical_time_s) || !finite(f.animation_time_s)) {
-      errs.push(`frame ${fi}: 时间非有限`);
+      errs.push(`NONFINITE: ${label}: 时间非有限`);
       continue;
     }
-    if (fi > 0 && f.physical_time_s <= p.frames[fi - 1].physical_time_s) errs.push(`frame ${fi}: 物理时间重复/倒退`);
-    if (fi > 0 && f.source_step <= p.frames[fi - 1].source_step) errs.push(`frame ${fi}: source_step 未递增`);
-    if (!approx(f.animation_time_s, f.physical_time_s / accel)) errs.push(`frame ${fi}: 动画时间映射错误`);
-    if (f.is_final) {
+    if (fi > 0 && isPlainObject(frames[fi - 1])) {
+      if (f.physical_time_s <= frames[fi - 1].physical_time_s) errs.push(`TIME_MAPPING: ${label}: 物理时间重复/倒退`);
+      if (f.source_step <= frames[fi - 1].source_step) errs.push(`TIME_MAPPING: ${label}: source_step 未递增`);
+    }
+    if (finite(accel) && accel > 0 && !approx(f.animation_time_s, f.physical_time_s / accel)) {
+      errs.push(`TIME_MAPPING: ${label}: 动画时间映射错误`);
+    }
+    if (f.is_final === true) {
       finalCount++;
-      if (fi !== frameCount - 1) errs.push(`frame ${fi}: 非末帧标记 is_final`);
+      if (fi !== frameCount - 1) errs.push(`STRUCTURE: ${label}: 非末帧标记 is_final`);
     }
-    if (f.interpolated && f.is_final) errs.push(`frame ${fi}: 插值帧不可标 is_final`);
-    const sourcePolicies = Object.values(src);
-    if (f.interpolated && !sourcePolicies.every(p => p === 'interpolated:display-only')) {
-      errs.push(`frame ${fi}: 插值帧来源未标为 display-only`);
-    }
-    if (!f.interpolated && sourcePolicies.some(p => p === 'interpolated:display-only')) {
-      errs.push(`frame ${fi}: 非插值帧误标 display-only 来源`);
-    }
+    if (f.interpolated === true && f.is_final === true) errs.push(`INTERPOLATION: ${label}: 插值帧不可标 is_final`);
+    for (const e of validateChannelSources(src, { interpolated: f.interpolated === true, modules, channels: c, frameIndex: fi })) errs.push(e);
 
     for (const k of ['z_b', 's', 'H', 'u_b', 'SMB', 'erosion_rate', 'delta_z_b']) {
-      if (!arrFinite(c[k]) || c[k].length !== n) errs.push(`frame ${fi}: ${k} 长度/数值非法`);
+      if (!Array.isArray(c[k]) || c[k].length !== n) errs.push(`LAYOUT: ${label}: ${k} 长度 ${Array.isArray(c[k]) ? c[k].length : 'n/a'} ≠ ${n}`);
+      else if (!arrFinite(c[k])) errs.push(`NONFINITE: ${label}: ${k} 含非法数值`);
     }
     for (const k of ['q_def', 'q_slide']) {
-      if (!arrFinite(c[k]) || c[k].length !== n + 1) errs.push(`frame ${fi}: ${k} 非 n+1 面布局`);
+      if (!Array.isArray(c[k]) || c[k].length !== n + 1) errs.push(`LAYOUT: ${label}: ${k} 非 n+1 面布局`);
+      else if (!arrFinite(c[k])) errs.push(`NONFINITE: ${label}: ${k} 含非法数值`);
     }
-    if (arrFinite(c.H) && !c.H.every(v => v >= 0)) errs.push(`frame ${fi}: 冰厚为负`);
+    if (Array.isArray(c.H) && !c.H.every(v => finite(v) && v >= 0)) errs.push(`LEDGER: ${label}: 冰厚为负或非有限`);
     if (arrFinite(c.z_b) && arrFinite(c.s) && arrFinite(c.H)) {
       for (let i = 0; i < n; i++) {
-        if (!approx(c.s[i], c.z_b[i] + c.H[i])) errs.push(`frame ${fi}: 冰面≠基底+冰厚 @${i}`);
-        if (arrFinite(initialBed) && !approx(c.delta_z_b[i], c.z_b[i] - initialBed[i])) errs.push(`frame ${fi}: delta_z_b 与初始基底差值不一致 @${i}`);
+        if (!approx(c.s[i], c.z_b[i] + c.H[i])) errs.push(`GEOMETRY: ${label}: 冰面≠基底+冰厚 @${i}`);
+        if (arrFinite(initialBed) && !approx(c.delta_z_b[i], c.z_b[i] - initialBed[i])) errs.push(`GEOMETRY: ${label}: delta_z_b 与初始基底差值不一致 @${i}`);
       }
     }
-    for (const k of ['z_ELA', 'V_transit', 'V_export', 'V_ice']) if (!finite(c[k])) errs.push(`frame ${fi}: ${k} 非有限`);
-    for (const k of ['ground', 'lateral', 'terminal', 'outwash']) {
-      if (!finite(c.V_deposit[k]) || c.V_deposit[k] < 0) errs.push(`frame ${fi}: V_deposit.${k} 非法`);
+    for (const k of ['z_ELA', 'V_transit', 'V_export', 'V_ice']) {
+      if (!finite(c[k])) errs.push(`NONFINITE: ${label}: ${k} 非有限`);
+      else if (['V_transit', 'V_export', 'V_ice'].includes(k) && c[k] < 0) errs.push(`LEDGER: ${label}: ${k} 为负`);
     }
-
-    for (const [name, policy] of Object.entries(src)) {
-      const module = CONTRACT_MODULE_BY_POLICY.get(policy);
-      if (module && modules[module] !== false) errs.push(`frame ${fi}: ${name} 使用零值契约但模块 ${module} 未关闭`);
-      if (policy === 'contract-zero:sliding_disabled' && !(modules.sliding === false)) errs.push(`frame ${fi}: ${name} sliding 零值契约无效`);
-      if (policy.startsWith('contract-zero:') && !policyMatchesValue(name, c[name], policy)) {
-        errs.push(`frame ${fi}: ${name} 标为零值契约但数值非零`);
+    if (isPlainObject(c.V_deposit)) {
+      for (const k of ['ground', 'lateral', 'terminal', 'outwash']) {
+        if (!finite(c.V_deposit[k])) errs.push(`NONFINITE: ${label}: V_deposit.${k} 非有限`);
+        else if (c.V_deposit[k] < 0) errs.push(`LEDGER: ${label}: V_deposit.${k} 为负`);
       }
-    }
-    if (src.q_def !== 'solver-field' && !f.interpolated) errs.push(`frame ${fi}: q_def 必须来自求解器`);
-    if (src.delta_z_b !== 'derived-from-solver-fields' && !f.interpolated) errs.push(`frame ${fi}: delta_z_b 必须为派生来源`);
+    } else errs.push(`STRUCTURE: ${label}: V_deposit 非对象`);
   }
-  if (finalCount !== 1 || p.frames[frameCount - 1].is_final !== true) errs.push('必须且只有末帧 is_final=true');
+  if (frameCount > 0 && (finalCount !== 1 || frames[frameCount - 1].is_final !== true)) {
+    errs.push('STRUCTURE: 必须且只有末帧 is_final=true');
+  }
 
-  if (errs.length) throw new Error('可视化数据校验失败: ' + errs.slice(0, 20).join('; ') + (errs.length > 20 ? ` …共 ${errs.length} 项` : ''));
-  return true;
+  return { ok: errs.length === 0, errors: errs, categories: [...new Set(errs.map(e => e.split(':')[0]))] };
 }
 
-function policyMatchesValue(channel, value, policy) {
-  if (!policy.startsWith('contract-zero:')) return true;
-  if (Array.isArray(value)) return value.every(v => v === 0);
-  if (isPlainObject(value)) return Object.values(value).every(v => v === 0);
-  return value === 0;
+export function validatePayload(p) {
+  const result = validatePayloadDetailed(p);
+  if (!result.ok) {
+    const error = new Error('可视化数据校验失败: '
+      + result.errors.slice(0, 20).join('; ')
+      + (result.errors.length > 20 ? ` …共 ${result.errors.length} 项` : ''));
+    error.errors = result.errors;
+    error.categories = result.categories;
+    throw error;
+  }
+  return true;
 }
 
 // CLI：node export_visualization.mjs <simulation_result.json> <out.json>
