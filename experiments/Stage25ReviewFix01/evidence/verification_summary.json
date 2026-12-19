@@ -1,0 +1,202 @@
+{
+  "generated_at": "2026-12-19T18:46:04.7122915Z",
+  "base_sha": "37ba6467b851981ea9fb8cd61ce06ce1b90c3ea6",
+  "code_sha": "6c6fb1d0a8be3bed0b990dc6a732c408c5157aa4",
+  "environment": {
+    "node": "v22.23.2",
+    "chrome": "159.0.8154.108",
+    "blender": "4.5.10 LTS",
+    "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers"
+  },
+  "git": {
+    "changed_paths": [
+      "M\texperiments/BridgeFoundation01/BRDG_01_14_TOTAL_INDEX.md",
+      "M\texperiments/BridgeFoundation01/README.md",
+      "M\texperiments/BridgeFoundation01/STAGE25_REPORT.md",
+      "M\texperiments/BridgeFoundation01/src/validation/stage25_checks.js",
+      "M\texperiments/BridgeFoundation01/tests/stage25_browser_qa.mjs",
+      "M\texperiments/BridgeFoundation01/tests/stage25_extra_tests.mjs",
+      "A\texperiments/BridgeFoundation01/tests/stage25_fix01_tests.mjs",
+      "A\texperiments/BridgeFoundation01/tests/stage25_review_fix_helpers.mjs"
+    ],
+    "protected_blob_equal": {
+      "00_Overview/GAPS.md": {
+        "base_blob": "addbc94b1c3c7063ea0fc293f5721f3c38238815",
+        "code_blob": "addbc94b1c3c7063ea0fc293f5721f3c38238815",
+        "equal": true
+      },
+      "experiments/BridgeFoundation01/STAGE25_GAPS.md": {
+        "base_blob": "21c5b1901bb40eb0f1c41034c27f03ced8623ec7",
+        "code_blob": "21c5b1901bb40eb0f1c41034c27f03ced8623ec7",
+        "equal": true
+      },
+      "experiments/BridgeFoundation01/STAGE24_GAPS.md": {
+        "base_blob": "52098e7cc502239ba23836a91a219d098dee70d0",
+        "code_blob": "52098e7cc502239ba23836a91a219d098dee70d0",
+        "equal": true
+      },
+      "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend": {
+        "base_blob": "1f3500aba4f48f44b9d718c18db9a0a8dd78eb04",
+        "code_blob": "1f3500aba4f48f44b9d718c18db9a0a8dd78eb04",
+        "equal": true
+      },
+      "experiments/BridgeFoundation01/assets/stage25_model_dump.json": {
+        "base_blob": "bba4dc43f5be4dff23a650670a14670db87827b6",
+        "code_blob": "bba4dc43f5be4dff23a650670a14670db87827b6",
+        "equal": true
+      },
+      "experiments/BridgeFoundation01/renders/stage25/stage25_anim_showcase.mp4": {
+        "base_blob": "ecdd35feb1e37f169f46662e1b010ac293561504",
+        "code_blob": "ecdd35feb1e37f169f46662e1b010ac293561504",
+        "equal": true
+      },
+      "experiments/BridgeFoundation01/renders/stage25/stage25_construction_beam_demo.mp4": {
+        "base_blob": "06208ab14797a25f5720e21785ee884ec5de3826",
+        "code_blob": "06208ab14797a25f5720e21785ee884ec5de3826",
+        "equal": true
+      },
+      "experiments/BridgeFoundation01/renders/stage25/stage25_assembly_demo.mp4": {
+        "base_blob": "b4fcbadde62f5df5502b27649e64245e648131f9",
+        "code_blob": "b4fcbadde62f5df5502b27649e64245e648131f9",
+        "equal": true
+      },
+      "experiments/BridgeFoundation01/renders/stage25/views/CMP_animation_t6.5.png": {
+        "base_blob": "47f938ce4d1830631aadb4ed837ed0b5b769e75b",
+        "code_blob": "47f938ce4d1830631aadb4ed837ed0b5b769e75b",
+        "equal": true
+      },
+      "experiments/BridgeFoundation01/renders/stage25/views/ENVU_standard_overview.png": {
+        "base_blob": "f7df26b932cec0fdfb0a6aaa4441c5552d4d4783",
+        "code_blob": "f7df26b932cec0fdfb0a6aaa4441c5552d4d4783",
+        "equal": true
+      }
+    }
+  },
+  "tests": {
+    "stage25_run_model_checks.mjs": {
+      "exit_code": 0,
+      "runs": 18,
+      "total": 1080,
+      "applicable": 444,
+      "passed": 444,
+      "failed": 0,
+      "not_applicable": 636,
+      "allOk": true
+    },
+    "stage25_extra_tests.mjs": {
+      "exit_code": 0,
+      "total": 81,
+      "passed": 81,
+      "failed": 0,
+      "ok": true,
+      "categories": {
+        "boundary": 29,
+        "hash_determinism": 19,
+        "cross_scene_reuse": 15,
+        "api_contract": 6,
+        "truth_labels": 12
+      }
+    },
+    "stage25_browser_qa.mjs": {
+      "exit_code": 0,
+      "total": 46,
+      "passed": 46,
+      "failed": 0,
+      "ok": true
+    },
+    "stage25_blender_check.py": {
+      "exit_code": 0,
+      "checks": 29,
+      "ok": true,
+      "objects": 1594,
+      "geometry_failures": 0
+    },
+    "stage25_check_documents.mjs": {
+      "exit_code": 0,
+      "total": 45,
+      "passed": 45,
+      "failed": 0,
+      "ok": true
+    },
+    "stage25_capture_animations.mjs": {
+      "exit_code": 0,
+      "videos": 3,
+      "ok": true
+    },
+    "stage25_fix01_tests.mjs": {
+      "exit_code": 0,
+      "total": 29,
+      "passed": 29,
+      "failed": 0,
+      "ok": true
+    },
+    "stage25_export_model_dump.mjs": {
+      "exit_code": 0,
+      "scenes": 9,
+      "total_components": 1594,
+      "git_blob_lf_bytes": 4880395,
+      "git_blob_lf_sha256": "46671bcab20bf30eccc5354aa9e0d2d540de0e65edcf787147264c05ff42dec0",
+      "worktree_rerun_bytes": 4880395,
+      "worktree_rerun_sha256": "54fbbd933e8e54cc25392988c257bbb8817b711991ae10c8ed7a7942168270c1"
+    }
+  },
+  "assets": {
+    "blend_committed": {
+      "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+      "bytes": 12645437,
+      "sha256": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d"
+    },
+    "blend_rerun": {
+      "path": "detached test worktree assets/BRIDGE01_stage25_library.blend",
+      "bytes": 12645437,
+      "sha256": "d974f5449215e0340e0aeee1e1cf4959fea58d63366d0084a70c0a156fd0c916",
+      "note": "Blender 重建文件字节不同（元数据/顺序非确定性），几何检查 29/29 PASS、geometry_failures=0；提交资产未改"
+    },
+    "dump_committed_worktree": {
+      "bytes": 5085064,
+      "sha256": "3c0f504f3c84d5c77aa1d01e69f0bcb36d2366e6ea76745f98925feb10e20f62"
+    }
+  },
+  "videos": [
+    {
+      "id": "ANIM_showcase",
+      "frames": 151,
+      "bytes": 995037,
+      "sha256": "1950e1192b4bbb3207d3ca0dc32b2bb6c78f48e54710d884f56edf309aefa01c",
+      "committed_sha256": "1950e1192b4bbb3207d3ca0dc32b2bb6c78f48e54710d884f56edf309aefa01c",
+      "sha_match": true,
+      "ok": true
+    },
+    {
+      "id": "CONB_construction",
+      "frames": 85,
+      "bytes": 283322,
+      "sha256": "932cec8fe7788f3c3e99f7f474c1976ed40add09779edae1694202b0b0cacf0b",
+      "committed_sha256": "932cec8fe7788f3c3e99f7f474c1976ed40add09779edae1694202b0b0cacf0b",
+      "sha_match": true,
+      "ok": true
+    },
+    {
+      "id": "ASM_assembly",
+      "frames": 30,
+      "bytes": 151597,
+      "sha256": "7fbb2da949919f6c3c0bf9b8ca090d8b37847c0ab860f382e75a8f42b241f722",
+      "committed_sha256": "7fbb2da949919f6c3c0bf9b8ca090d8b37847c0ab860f382e75a8f42b241f722",
+      "sha_match": true,
+      "ok": true
+    }
+  ],
+  "screenshots": {
+    "total": 11,
+    "byte_identical": 10,
+    "different": [
+      "experiments/BridgeFoundation01/renders/stage25/views/CMP_animation_t6.5.png"
+    ],
+    "note": "浏览器/GPU 像素级非确定性；原始截图保留未改"
+  },
+  "frames": {
+    "count": 266,
+    "bytes": 35988260.0,
+    "note": "detached test worktree 临时捕获，未提交"
+  }
+}
