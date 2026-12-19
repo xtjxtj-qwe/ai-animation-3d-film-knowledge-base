@@ -1,6 +1,6 @@
 # Stage 25 总结报告 · Bridge Foundation 03（BRDG-09～14）
 
-> 状态：**开发完成 / 待独立审核** ｜ 日期：2026-12-16 ｜ 分支：`learning/bridge-foundation-03` ｜ 基线：`7af74da443627712e10b94d992b08f886a38a01f`（Stage 24 最终提交）｜ 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base` ｜ 目录：`experiments/BridgeFoundation01/`（未另建项目）
+> 状态：**开发完成 / 独立审核修复/复审待完成**（原开发完成于 2026-12-16；2026-12-20 按 `TASK-STAGE25-REVIEW-FIX-01` 更新状态与口径）｜ 分支：开发分支 `learning/bridge-foundation-03`（`03b745f1b84bd53221c5451332bc27abe4ed5219`），修复分支 `audit/stage25-review-fix-01` ｜ 基线：`7af74da443627712e10b94d992b08f886a38a01f`（Stage 24 最终提交；Stage 24 审核状态仍为 `REVIEW_STATUS_UNVERIFIED`）｜ 独立审核：`experiments/Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`（结论 `INDEPENDENT_REVIEW_FAILED`，技术交付核验通过；尚未通过最终独立复审，未正式归档）｜ 修复报告：`experiments/Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md` ｜ 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base` ｜ 目录：`experiments/BridgeFoundation01/`（未另建项目）
 > 真实性等级：模型/资产/场景 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED）；程序化施工与展示动画运动学上限 **KINEMATICS_VALIDATED**；**未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED**。全部尺寸、时间、轨迹为教学假设（`teaching_assumption=true`）。
 
 ## 1. 本阶段目标与完成情况
@@ -13,7 +13,7 @@
 | 至少两种桥梁施工阶段演示 | `CONB`（梁桥 6 阶段 14 s）、`CONC`（斜拉桥 6 阶段 16 s）；`renders/stage25/stage25_construction_beam_demo.mp4` | 完成 |
 | 三种桥梁环境组合场景 | `ENVP` 平原河流、`ENVV` 山谷跨越、`ENVU` 城市道路衔接 | 完成 |
 | 一段真实物体运动的桥梁展示动画（16:9） | `ANIM` 15 s / 30 fps / 26 轨道；`renders/stage25/stage25_anim_showcase.mp4`（15.1 s、1280×720） | 完成 |
-| Blender 资产文件 | `assets/BRIDGE01_stage25_library.blend`（9 collection / 1594 对象，0 几何失败） | 完成 |
+| Blender 资产文件 | `assets/BRIDGE01_stage25_library.blend`（9 collection / 1594 网格构件 + 2 根 Empty 根节点，对象总数 1596，0 几何失败） | 完成 |
 | Three.js 场景及源码 | `src/scenes/stage25.html` + `stage25_scene.js`（`window.BRIDGE25`） | 完成 |
 | 自动化测试脚本 | `tests/stage25_run_model_checks.mjs`、`stage25_extra_tests.mjs`、`stage25_browser_qa.mjs`、`stage25_capture_animations.mjs`、`stage25_export_model_dump.mjs`、`stage25_blender_check.py`、`stage25_check_documents.mjs` | 完成 |
 | 测试结果报告 | `validation/stage25_model_structure_checks.json`、`stage25_extra_tests.json`、`stage25_browser_qa_report.json`、`stage25_blender_geometry_report.json`、`stage25_video_report.json`、`stage25_document_check_report.json` | 完成 |
@@ -32,7 +32,7 @@
 - **两层模块**：
   - 通用（7 个）：`generic/assembly_system.js`、`construction_sequence.js`、`road_generator.js`、`water_river.js`、`terrain.js`、`kinematics.js`、`scene_composer.js`；
   - 桥梁专用（6 个 + 库 + 入口）：`bridge_deck.js`、`bridge_assembly.js`、`bridge_construction.js`、`bridge_environment.js`、`bridge_showcase.js`、`bridge_comprehensive.js`。
-- **复用 Stage 23/24**：`experiments/ArchitectureFoundation01/src/core/units.js`（`ARCHKB.units`：`TOL_MM=0.5`、FNV-1a 哈希、向量工具）、`classifier.js`、`CONVENTIONS.md` 坐标系/单位协议、Stage 24 参数约定与证据链/检查器结构（`CHECKS + ctx + run(model)` 返回 `{total, applicable, passed, failed, not_applicable, ok}`）、`tests/browser_harness.mjs`（CDP 无头 Chrome）、`experiments/Mechanical3DRenderingHyperFrames01/src/three.min.js`；`node_modules` 继续指向 `experiments/ArchitectureFoundation05/node_modules`。
+- **复用基础与运行环境（FIX-01 修正口径）**：`experiments/ArchitectureFoundation01/src/core/units.js`（`ARCHKB.units`：`TOL_MM=0.5`、FNV-1a 哈希、向量工具）、`classifier.js`、`CONVENTIONS.md` 坐标系/单位协议、Stage 24 参数约定与证据链/检查器结构（`CHECKS + ctx + run(model)` 返回 `{total, applicable, passed, failed, not_applicable, ok}`）、`tests/browser_harness.mjs`（CDP 无头 Chrome）、`experiments/Mechanical3DRenderingHyperFrames01/src/three.min.js`。**Stage 25 实际测试不依赖 npm 包或 `node_modules`**：干净 worktree 中没有 `experiments/ArchitectureFoundation05/node_modules` 目录或链接，也不需要该路径；实际运行依赖为 Node.js 内置模块与相对路径源码、Chrome 无头浏览器（浏览器 QA 与逐帧捕获）、Blender 4.5.10 LTS（资产构建/检查），以及捕获脚本视频编码所需的 ffmpeg（如执行视频捕获）。
 - **未另建项目/体系**：所有 Stage 25 文件位于 `experiments/BridgeFoundation01/` 既有子目录（config/src/tests/assets/validation/logs/renders/knowledge/lessons）。
 
 ## 3. 真实性问题修复记录（开发过程中发现并解决）
@@ -79,8 +79,8 @@
 |--------|------|------|------|
 | 模型结构检查（9 场景 × standard/wide × 60 项） | `tests/stage25_run_model_checks.mjs` | 18 次运行，total=1080，applicable=444，**PASS=444 / FAIL=0**，NOT_APPLICABLE=636，`allOk=true` | `validation/stage25_model_structure_checks.json` |
 | 扩展/边界/哈希/复用/API/真实性测试 | `tests/stage25_extra_tests.mjs` | **81/81 PASS**（boundary 29、hash_determinism 19、cross_scene_reuse 15、api_contract 6、truth_labels 12） | `validation/stage25_extra_tests.json` |
-| 模型导出 | `tests/stage25_export_model_dump.mjs` | 9 场景 1594 构件，dump 4,880,395 bytes | `assets/stage25_model_dump.json`、`logs/stage25_export_model_dump.log` |
-| Blender 资产构建与几何/装配层级验证 | `tests/stage25_blender_check.py`（Blender 4.5.10 LTS 后台） | 9 collection / **1594 对象** / 几何失败 0 / 29 项检查 PASS；blend 12,645,437 bytes，SHA256 `1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d` | `validation/stage25_blender_geometry_report.json`、`assets/BRIDGE01_stage25_library.blend` |
+| 模型导出 | `tests/stage25_export_model_dump.mjs` | 9 场景 1594 构件，dump 4,880,395 bytes（Git blob / 规范 LF；Windows CRLF 工作树为 5,085,064 bytes，见 §12.4） | `assets/stage25_model_dump.json`、`logs/stage25_export_model_dump.log` |
+| Blender 资产构建与几何/装配层级验证 | `tests/stage25_blender_check.py`（Blender 4.5.10 LTS 后台） | 9 collection / **1594 网格构件 + 2 根 Empty 根节点（对象总数 1596）** / 几何失败 0 / 29 项检查 PASS；blend 12,645,437 bytes，SHA256 `1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d` | `validation/stage25_blender_geometry_report.json`、`assets/BRIDGE01_stage25_library.blend` |
 | 无头 Chrome 浏览器 QA | `tests/stage25_browser_qa.mjs` | **46/46 PASS**；9 场景加载 0 页面异常；分层显隐/拆解/装配/时间轴/镜头与物体分开控制/变体全部通过；11 张截图 | `validation/stage25_browser_qa_report.json`、`renders/stage25/views/` |
 | 动态验证样片（真实逐帧构件位移） | `tests/stage25_capture_animations.mjs` | 3 段视频 `ok=true`：ANIM 15.1 s（151 帧、111 帧有位移、单构件 31 个位姿、确定性 diff 0）；CONB 14.2 s（85 帧、84 帧有位移）；ASM 6 s（p=0 时 147 离位 → p=1 时 0） | `validation/stage25_video_report.json`、`renders/stage25/*.mp4` |
 | 文档/资产/证据一致性 | `tests/stage25_check_documents.mjs` | 见报告（15 项章节、文件存在、报告状态、哈希一致、GAP、总索引、无越级声称） | `validation/stage25_document_check_report.json` |
@@ -99,7 +99,7 @@
 | 施工阶段顺序 | 阶段连续可校验、前置条件只引用更早阶段、构件唯一归属、完成状态单调 | `C01–C05`、`validateSequence` | ok=true、无重叠/逆向 | CONB/CONC/CMP 全部通过 | PASS | 模型检查 + `stage25_extra_tests.json` |
 | 构件运动起终点 | p=0 为施工初位、p=1 为静止位、轨迹连续无跳变 | `C06`（Δt=0.05 s 采样 + 解析上限） | 无超限跳变 | CONB/CONC/CMP 通过 | PASS | 模型检查 |
 | 多对象协同运动 | 协同组同步且位移向量一致 | `T04`（同组逐构件逐关键帧比较） | 同步 | ANIM 4 组协同组、CMP 协同组通过 | PASS | 模型检查 |
-| Blender 资产读取 | blend 可读、对象数/几何/层级正确 | Blender 后台脚本读取 dump 构建并保存，重新统计对象/网格/装配层级 | 0 几何失败、对象数一致 | 9 collection / 1594 对象 / 0 失败 / 29 检查 PASS | PASS | `stage25_blender_geometry_report.json` |
+| Blender 资产读取 | blend 可读、对象数/几何/层级正确 | Blender 后台脚本读取 dump 构建并保存，重新统计对象/网格/装配层级 | 0 几何失败、对象数一致 | 9 collection / 1594 网格构件 + 2 Empty 根节点 / 0 失败 / 29 检查 PASS | PASS | `stage25_blender_geometry_report.json` |
 | Three.js 场景加载 | 9 场景在浏览器加载并渲染 | 无头 Chrome `probe()`（网格数、非背景像素比、glError） | meshCount=components、nonBg>0.01、glError=0 | 9/9 通过，pageErrors=0 | PASS | `stage25_browser_qa_report.json` |
 | 浏览器交互 | 场景/变体/图层/拆解/装配/时间轴/镜头与物体开关 | 46 项交互检查 + 11 截图 | 全部通过 | 46/46 PASS | PASS | 同上 + `renders/stage25/views/` |
 | 综合场景回归 | 组合无冲突、构成覆盖、施工+动画共存、确定性重建、复用、真实性一致 | `M01–M06`、`REUSE-*`、`REGR-*`、`HASH-DET-*`、`TRUTH-*` | 全项 PASS | CMP 104 项适用检查（standard/wide 同源结构）+ 扩展测试全部通过 | PASS | 模型检查 + `stage25_extra_tests.json` |
@@ -109,12 +109,12 @@
 
 | 类别 | 路径 |
 |------|------|
-| 统一模型 dump | `assets/stage25_model_dump.json`（4,880,395 bytes；9 场景，含各场景系统对象与 generic/bridge 模块索引） |
+| 统一模型 dump | `assets/stage25_model_dump.json`（Git blob / 规范 LF 4,880,395 bytes；Windows CRLF 工作树 5,085,064 bytes，见 §12.4；9 场景，含各场景系统对象与 generic/bridge 模块索引） |
 | Blender 资产 | `assets/BRIDGE01_stage25_library.blend`（12,645,437 bytes；SHA256 `1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d`） |
 | Three.js 场景 | `src/scenes/stage25.html`、`src/scenes/stage25_scene.js` |
 | 浏览器截图（11） | `renders/stage25/views/{DECK,ASM,CONB,CONC,ENVP,ENVV,ENVU,ANIM,CMP}_standard_overview.png`、`ANIM_animation_t6.5.png`、`CMP_animation_t6.5.png` |
 | 动态样片（3） | `renders/stage25/stage25_anim_showcase.mp4`（15.1 s / 1280×720 / 30 fps / H.264）、`stage25_construction_beam_demo.mp4`（14.17 s）、`stage25_assembly_demo.mp4`（6 s） |
-| 逐帧序列（3 套） | `renders/stage25/frames/{ANIM,CONB,ASM}/f_*.png`（151 + 85 + 30 帧） |
+| 逐帧序列（3 套，.gitignore 忽略、未入库） | `renders/stage25/frames/{ANIM,CONB,ASM}/f_*.png`：151 + 85 + 30 = **266 张 PNG**；独立审核临时捕获实测 **35,988,260 bytes（约 34.3 MiB）**。该统计是独立审核临时捕获的逐帧序列统计，**不是已提交资产数量** |
 | 验证报告 | `validation/stage25_model_structure_checks.json`（398 KB）、`stage25_extra_tests.json`、`stage25_browser_qa_report.json`、`stage25_blender_geometry_report.json`、`stage25_video_report.json`、`stage25_document_check_report.json` |
 | 执行日志 | `logs/stage25_model_checks.log`、`stage25_extra_tests.log`、`stage25_export_model_dump.log`、`stage25_blender_check.log`、`stage25_browser_qa.log`、`stage25_video.log`、`stage25_document_check.log` |
 | 知识文档 | `knowledge/stage25/BRDG-09～14_*.md`、`knowledge/stage25/README.md`、`lessons/BRDG-09～14_*.md` |
@@ -123,7 +123,7 @@
 ## 7. 工具研究结论
 
 - **Blender 4.5.10 LTS**：用于资产构建（9 collection / 1594 对象）、拓扑/体积/包围盒验证与装配父子层级表达；适合后续高保真成片渲染。本阶段未做 Blender 动画导出/渲染（GAP-179）。
-- **Three.js**：统一场景阅读器（`stage25.html`），完成 9 场景加载、分层显隐、拆解/装配、施工/动画时间轴播放（暂停/继续/回放、镜头/物体分别开关）与逐帧捕获；性能足以支撑 321 构件场景的交互与 151 帧捕获。
+- **Three.js**：统一场景阅读器（`stage25.html`），完成 9 场景加载、分层显隐、拆解/装配、施工/动画时间轴播放（暂停/继续/回放、镜头/物体分别开关）与逐帧捕获；性能足以支撑最大 **320 构件**场景（ENVV wide；9 个标准场景中最大为 ENVV standard 301 构件；CMP standard 221 / wide 239 构件）的交互与 151 帧捕获。
 - **Remotion**：评估为适合影片级编排（字幕、转场、多片段、音画对位）；本阶段未引入新依赖，以 timeline 数据结构预留接口（GAP-179）。
 - **SVG/Canvas**：本阶段未新增 SVG 图纸（Stage 24 GAP-173 保持 OPEN）；BRDG-09/10 的结构分层与装配顺序示意以 Three.js 图层/装配演示与文档图表表达。
 - **自动化测试体系**：沿用 Stage 24 的 `CHECKS + ctx + run(model)` 检查器范式与 CDP 浏览器 QA 框架，新增通用模块级测试（`stage25_extra_tests.mjs`）与视频逐帧位移统计。
@@ -165,9 +165,10 @@
 | 5 | `ab731a6454f66045ce5048c506c3542f88d48df0` | feat(bridge): add BRDG-13 showcase animation and motion samples |
 | 6 | `074370bd47e867c4a2f7caa963aad0ce2966de11` | feat(bridge): add BRDG-14 comprehensive scene and stage 25 assets |
 | 7 | `b9b477bc02b21520a1dbab87f06c9aa7c77c6a3d` | docs(bridge): archive stage 25 lessons gaps indexes and verification |
-| 8 | 本节所在提交（`docs(bridge): record stage 25 commit evidence and final verification`） | 回填提交 SHA、补充 `.gitignore` 忽略逐帧中间帧目录 |
+| 8 | `e47142c781db8b21eabcbe5770c337db534e3fcc` | `docs(bridge): record stage 25 commit evidence and final verification`（回填提交证据、补充 `.gitignore` 忽略逐帧中间帧目录） |
+| 9 | `03b745f1b84bd53221c5451332bc27abe4ed5219` | `docs(bridge): fix stage 24 review status in BRDG total index`（该提交对 Stage 24 状态的无证据表述已被独立审核判定与事实不符；FIX-01-A 已恢复为 `REVIEW_STATUS_UNVERIFIED`） |
 
-- 说明：逐帧序列 `renders/stage25/frames/` 为捕获脚本生成的中间产物（280 文件 / 37.3 MB），按 Stage 24 惯例不入库并由 `.gitignore` 忽略，交付视频 MP4 与 11 张截图已入库；`.miora` 文件未提交；`logs/stage25_*.log` 以 `git add -f` 强制入库（`.gitignore` 默认忽略 `*.log`，与 Stage 24 一致）。
+- 说明：逐帧序列 `renders/stage25/frames/` 为捕获脚本生成的中间产物（`.gitignore` 忽略、未入库）。独立审核在干净 worktree 中临时重新捕获统计为 151 + 85 + 30 = **266 张 PNG、35,988,260 bytes（约 34.3 MiB）**；该数字是**独立审核临时捕获的逐帧序列统计，不是已提交资产数量**（早先报告中逐帧文件数/体积口径已按本说明更正）。交付视频 MP4 与 11 张截图已入库；`.miora` 文件未提交；`logs/stage25_*.log` 以 `git add -f` 强制入库（`.gitignore` 默认忽略 `*.log`，与 Stage 24 一致）。
 
 ## 10. 复现命令（在 `experiments/BridgeFoundation01/` 下执行）
 
@@ -183,6 +184,60 @@ node tests/stage25_check_documents.mjs
 
 ## 11. 结论与停止声明
 
-Stage 25（BRDG-09～14）六门课程、模型/场景、装配与拆解演示、两种施工阶段演示、三种环境组合、16:9 真实构件运动展示动画、Blender 资产、Three.js 场景、自动化测试、报告、索引与 GAP 均已交付并通过上述验证（真实性等级 STRUCTURE_VALIDATED，运动学上限 KINEMATICS_VALIDATED；未做任何工程验算）。
+Stage 25（BRDG-09～14）六门课程、模型/场景、装配与拆解演示、两种施工阶段演示、三种环境组合、16:9 真实构件运动展示动画、Blender 资产、Three.js 场景、自动化测试、报告、索引与 GAP 均已交付；独立审核（2026-12-20，审核对象 `03b745f1b84bd53221c5451332bc27abe4ed5219`）确认技术交付核验通过，但最终结论为 `INDEPENDENT_REVIEW_FAILED`（仅因总索引中 Stage 24 历史状态声明冲突）。本修复任务（`TASK-STAGE25-REVIEW-FIX-01`）已纠正相关文档、补强测试并保留全部限制披露；**当前状态为“开发完成，独立审核修复/复审待完成”，不代表已通过独立复审或正式归档**（真实性等级 STRUCTURE_VALIDATED，运动学上限 KINEMATICS_VALIDATED；未做任何工程验算）。
 
-**本阶段完成后停止，等待人工审核；不自动开始其他领域或下一阶段。**
+**当前停止，等待独立复审；不得自行正式归档 Stage 25，不得自行启动 Stage 36 或其他下一阶段。**
+
+## 12. 独立审核意见修复与复现口径（TASK-STAGE25-REVIEW-FIX-01）
+
+> 本节用于闭合独立审核报告（`experiments/Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`）中的非阻塞文档/测试问题；独立审核报告本身保持原样，作为对原始 Stage 25 HEAD `03b745f1...` 的历史审核记录。本次修复报告、验证日志与保护审计见 `experiments/Stage25ReviewFix01/`（入口 `README.md`）。
+
+### 12.1 状态纠正（F-01 / F-02）
+
+- `BRDG_01_14_TOTAL_INDEX.md`：已删除 Stage 24 “独立审核通过/待正式归档”等无证据表述，统一恢复为“开发完成，独立审核状态尚未核实 `REVIEW_STATUS_UNVERIFIED`，等待正式独立审核，尚未正式归档”，并注明依据 `experiments/Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md`（`audit/stage24-status-verification-01` @ `91135816a9c46475521b7c9d4c33eec468550478`）；Stage 25 统一为“开发完成，独立审核修复/复审待完成，尚未通过最终独立复审、未正式归档”。
+- `README.md`：已更新当前阶段入口，Stage 24 保持 `REVIEW_STATUS_UNVERIFIED`，Stage 25 处于独立审核修复阶段，并指向独立审核报告与本次修复报告；旧“Stage 25 保持待开展”等状态文字已改为明确的历史记录或移除。
+
+### 12.2 报告数字与环境（F-03 / F-04 / F-05）
+
+- **F-03 逐帧序列**：改为 151 + 85 + 30 = **266 张 PNG、35,988,260 bytes（约 34.3 MiB）**，并明确该统计是**独立审核临时捕获的逐帧序列统计，不是已提交资产数量**（见 §6、§9.1）。
+- **F-04 构件规模**：改为最大 **320 构件**（ENVV wide）；9 个标准场景中最大为 ENVV standard **301 构件**；CMP standard 221 / wide **239 构件**（见 §7）。Blender 对象口径区分“1594 网格构件 + 2 根 Empty 根节点，对象总数 1596”。
+- **F-05 Node 环境**：不再把不存在的路径作为依赖；明确 Stage 25 测试不依赖 npm 包或 `node_modules`，实际依赖 Node.js 内置模块与相对路径源码、Chrome 无头浏览器、Blender 4.5.10 LTS（以及视频捕获时的 ffmpeg），见 §2。
+
+### 12.3 测试质量补强（F-06）
+
+| 项 | 处理决定 | 说明 |
+|---|---|---|
+| C06 每阶段仅首构件端点 | **已补强** | 改为逐阶段遍历全部参与构件校验轨迹 p=0/p=1 与静止位；连续采样与解析步长上限保留。新增负向变异测试（篡改非首构件目标位应使 C06 判 FAIL）。 |
+| T06 仅窗口起点连续 | **已补强** | 增加窗口终点边界 `win[1]` 前后 follower 位移跳变校验（`discontinuity_at_window_end`）；新增负向变异测试（在窗口终点后制造跳变应使 T06 判 FAIL）。 |
+| 浏览器 `timeline_motion` 只查 `movedMid>0` | **已补强** | 统一断言：`d>0 && movedMid>0 && movedEnd===0 && (animation ? moved0===0 : moved0>0)`（动画初末均静止；施工初态安装位离位、末态归位）；负向输入由断言辅助函数测试覆盖。 |
+| `OVR-*` 的 `actual.ok` 硬编码 | **已修复** | 改为读取 `Model.validateParams` 真实返回值（`validateParamsOk`/`errors`）并纳入判定；负向测试验证非法覆盖返回 `ok=false` 且判定拒绝、参数未变化时判定拒绝。 |
+| `API-ASM-STATE` 断言过弱 | **已补强** | 要求 `state_label==='assembling'` 且 `0 < assembled_count < total`；负向测试验证 progress=0（0/total）与 progress=1（total/total）均判定拒绝。 |
+| A03 派生字段一致性 | **保留实现并更名披露** | A03 本身是 `world = parent.world + local` 派生字段自洽检查，不引入新几何测量、不放宽判定；标题/说明改为“派生字段自洽；非独立几何验证”，并注明连接端点/关键节点几何对位由 A04/A06 负责。新增负向变异测试证明派生字段被篡改时 A03 判 FAIL。 |
+
+上述补强测试入口为 `experiments/BridgeFoundation01/tests/stage25_fix01_tests.mjs`（详细结果与原始日志见 `experiments/Stage25ReviewFix01/`）。
+
+### 12.4 模型导出字节与换行符（F-08）
+
+- `assets/stage25_model_dump.json` Git blob / 规范 LF 导出为 **4,880,395 bytes**（SHA256 `46671bcab20bf30eccc5354aa9e0d2d540de0e65edcf787147264c05ff42dec0`）；Windows `core.autocrlf` 检出的 CRLF 工作树为 **5,085,064 bytes**，差异来自换行符转换。
+- 独立审核以规范 LF 重新导出并与提交 blob 比较：排除 `generated_at` 时间戳后内容语义完全一致（`equal_excluding_generated_at=true`）。
+- 字节数一致不是模型语义正确的证明；语义一致性由模型检查（444/444）、扩展测试（81/81）及排除时间戳后的逐字段比较共同支撑。原始模型文件未为匹配字节数而修改。
+
+### 12.5 截图复现性（F-07）
+
+- 独立审核在相同环境重新捕获 11 张视图截图：**9/11 字节级一致**；2/11 存在哈希差异（`CMP_animation_t6.5.png`、`ENVU_standard_overview.png`，文件字节数相同），3 段 MP4 哈希完全一致。差异归因于浏览器/GPU 像素级渲染非确定性。
+- 截图是视觉辅助证据，不是几何/装配/运动验证的唯一依据；几何与行为结论由模型检查、dump、Blender 实测、浏览器状态探针与逐帧统计支撑。原始提交截图全部保留，未用重新生成的截图覆盖原始资产；本次修复未改动 `renders/stage25/views/`、未新增软件渲染替代实验。
+
+### 12.6 CMP 装配演示零位移构件（F-09）
+
+- CMP 场景包含 12 个零拆解向量环境占位节点：**8 棵树 + 4 栋建筑**；在装配演示 `p=0` 时它们留在原位，因此 `assembled_count = 12 / 221`、`moved = 209`（ASM 为 147/147 离位）。
+- 这些环境构件不参与拆解位移；**零位移不等于构件缺失，也不代表装配失败**。桥梁主体装配构件与静态环境占位在组成与统计上区分；浏览器 `assembly_demo` 判定仍为 PASS，真实统计未作修饰。
+
+### 12.7 E05 日志字段（F-10）
+
+- `src/validation/stage25_checks.js` 的 E05 判定逻辑保持 `rd.cross_slope > 0` 不变；detail 文本字段由不存在的 `left.cross_section.cross_slope` 修正为真实的 `left.cross_slope` / `right.cross_slope`，日志输出真实横坡数值（`0.02`），不再显示 `undefined`。新增测试验证正常日志包含真实横坡且篡改横坡为 0 时 E05 判 FAIL。
+
+### 12.8 修复验证与边界
+
+- 原有 7 类测试与新增修复测试在干净 worktree 中实际执行，命令、退出码、原始日志、历史保护对比与最终远程 HEAD 记录于 `experiments/Stage25ReviewFix01/` 的验证报告、保护审计与证据台账。
+- 本修复**不**改变任何 GAP 状态（GAP-174～181 仍全部 OPEN，历史 GAP 零改动）、Stage 24 原始课程/源码/资产、Stage 25 原始课程/模型/Blender/视频/截图、Stage 35 归档或 `main`；**不**创建 Stage 25 归档分支，**不**启动 Stage 36。
+- 本次修复完成仅表示修复交付完成并等待独立复审，**不代表 Stage 25 已通过独立复审或可自动归档**。
