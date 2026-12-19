@@ -9,8 +9,8 @@
 | 验证快照 HEAD（原始 Stage35） | `3662f14f965c71dbf03ab6c8f93a76bf3545c94d` | 分支 `learning/terrain-foundation-10` 当前 HEAD；全部自动化基线与原始证据在此提交冻结 |
 | 修订基线 HEAD | `3662f14f965c71dbf03ab6c8f93a76bf3545c94d` | FIX-01 分支从该提交创建，未改原始分支 |
 | 修订分支 | `learning/terrain-foundation-10-fix-01` | 所有 FIX 改动仅在此分支 |
-| 最终证据提交 | 待提交后回填 | 本轮全部修订、证据、报告的提交 |
-| 最终分支 HEAD | 待推送后回填 | 与远程同名分支一致 |
+| 最终证据提交 | `7a790a7fbefac21e69b12974d786ee2d70935cdd` | 本轮全部修订、证据、报告的主提交（363 文件） |
+| 最终分支 HEAD | `7a790a7fbefac21e69b12974d786ee2d70935cdd`（待 HEAD 回填提交确认） | 与远程同名分支一致；HEAD 回填提交仅更新本报告与 5 个自刷新报告 |
 
 `outputs/wp07/verification_report.json` 内 `git.head` 记录的是**执行验证时的 HEAD**；`git.fix01` 记录修订分支与基线。最终证据提交与最终分支 HEAD 只在本报告记录，不写回验证报告自身，避免自引用。
 
@@ -38,7 +38,7 @@
 | B 跨引擎一致性 | PASS | 7 帧逐元素、三向可对照、位置篡改检出失败、最大误差有实际数据 |
 | C 三维镜头 | PASS | 真实三维场景、相机连续运动、真实快照、无虚构物理帧、已接入 Remotion CH9 |
 | D 正式成片 | PASS | 正式版 1920×1080 / 30 fps / 1350 帧 / 45 s，h264 High；随机访问 8/8；CH9 开始/中间/结束目视检查通过 |
-| E 保护与文档 | PASS（提交后复跑） | main/归档未改；GAP 未关闭；文档哈希同步；WP07 E1/E6 将在提交后复跑为全 PASS |
+| E 保护与文档 | PASS | main/归档未改；GAP 未关闭；文档哈希同步；WP07 提交后复跑 E 8/8 |
 
 ## 5. 正式视频与证据路径
 
@@ -51,7 +51,7 @@
 | 逐帧有效性 | `outputs/wp06/cinematic_validation.json` | 300/300 valid，verdict=PASS |
 | 相机轨迹 | `outputs/wp06/cinematic_frames/camera_manifest.json` | 5 段 / 5 相机关键帧 |
 | WP06 渲染报告 | `outputs/wp06/wp06_render_report.json` | proxy/full 均 RENDERED；11 张抽帧（含 CH9 开始/中间/结束）；随机访问 8/8 一致；cinematic_3d PASS |
-| WP07 验证报告 | `outputs/wp07/verification_report.json` | A/B/C/D 全 PASS；E 7/8（E6 因提交前工作区脏，提交后复跑应为 8/8） |
+| WP07 验证报告 | `outputs/wp07/verification_report.json` | 提交后复跑 **38/38 PASS**（A 10/10、B 8/8、C 5/5、D 7/7、E 8/8） |
 
 ## 6. GAP 状态
 
@@ -62,5 +62,5 @@
 
 ## 7. 未完成事项与停止条件
 
-- 全部 FIX-A～D 与 Gate A～E 技术项已完成；仅剩提交推送与提交后 WP07 复跑（E6 工作区清洁检查）。
+- 全部 FIX-A～D 与 Gate A～E（38/38）技术项已完成；仅剩 HEAD 回填提交与推送。
 - 推送后立即停止，等待独立审核。不归档 Stage35，不启动 Stage36。FIX-01 完成不代表 Stage35 通过验收或可归档。

@@ -1,6 +1,6 @@
 {
   "schema": "stage35-wp07-verification-v1",
-  "generated_at": "2026-12-19T15:57:30.842Z",
+  "generated_at": "2026-12-19T16:00:18.058Z",
   "versions": {
     "node": "v22.23.4",
     "blender": "4.5.10 LTS",
@@ -11,10 +11,10 @@
   },
   "git": {
     "branch": "learning/terrain-foundation-10-fix-01",
-    "head": "3662f14f965c71dbf03ab6c8f93a76bf3545c94d",
+    "head": "7a790a7fbefac21e69b12974d786ee2d70935cdd",
     "baseline": "e7b162db3f4c109bdf2e70613b036bd52eaf1685",
     "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
-    "committed_files_vs_baseline": 111,
+    "committed_files_vs_baseline": 432,
     "outside_stage35": [],
     "fix01": {
       "branch": "learning/terrain-foundation-10-fix-01",
@@ -275,7 +275,7 @@
       {
         "id": "E4-scope-confined",
         "status": "PASS",
-        "detail": "committed changes vs baseline: 111 files; under experiments/TerrainFoundation10/ = 107; global index append-only files = 00_Overview/CHANGELOG.md, 00_Overview/GAPS.md, 00_Overview/INDEX.md, 00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md; other paths = none"
+        "detail": "committed changes vs baseline: 432 files; under experiments/TerrainFoundation10/ = 428; global index append-only files = 00_Overview/CHANGELOG.md, 00_Overview/GAPS.md, 00_Overview/INDEX.md, 00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md; other paths = none"
       },
       {
         "id": "E5-upstream-protected",
@@ -284,8 +284,8 @@
       },
       {
         "id": "E6-worktree-tracked-clean",
-        "status": "FAIL",
-        "detail": "tracked modifications pending commit excluding self-report/log: 37; self-refresh entries: 5"
+        "status": "PASS",
+        "detail": "tracked modifications pending commit excluding self-report/log: 0; self-refresh entries: 4"
       },
       {
         "id": "E7-stage35-not-archived",
@@ -322,56 +322,18 @@
     },
     "E": {
       "total": 8,
-      "passed": 7,
-      "failed": 1
+      "passed": 8,
+      "failed": 0
     }
   },
   "total": {
     "checks": 38,
-    "failed": 1
+    "failed": 0
   },
   "pending_changes": [
-    " M experiments/TerrainFoundation10/README.md",
-    " M experiments/TerrainFoundation10/STAGE35_DATA_CONTRACT.md",
-    " M experiments/TerrainFoundation10/STAGE35_FINAL_ACCEPTANCE_MATRIX.md",
-    " M experiments/TerrainFoundation10/STAGE35_GAP.md",
-    " M experiments/TerrainFoundation10/STAGE35_TEST_REPORT.md",
-    " M experiments/TerrainFoundation10/STAGE35_VISUAL_REVIEW.md",
     " M experiments/TerrainFoundation10/outputs/wp01_contract_tests.json",
     " M experiments/TerrainFoundation10/outputs/wp02_adapter_tests.json",
-    " M experiments/TerrainFoundation10/outputs/wp03/stage32_case_manifest.json",
-    " M experiments/TerrainFoundation10/outputs/wp03/stage32_checks.json",
-    " M experiments/TerrainFoundation10/outputs/wp03/wp03_run.txt",
     " M experiments/TerrainFoundation10/outputs/wp05/blender_validate_report.json",
-    " M experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json",
-    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_015_title.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_050_initial_terrain.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_090_conditions.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_135_erosion_transport.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_185_redistribution_deposition.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_235_profile_ledger.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_295_cross_engine.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_345_provenance.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0030_passA.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0150_passA.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0270_passA.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0400_passA.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0550_passA.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0700_passA.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0880_passA.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_1020_passA.png",
-    " M experiments/TerrainFoundation10/outputs/wp06/stills_check.json",
-    " M experiments/TerrainFoundation10/outputs/wp06/wp06_render_report.json",
-    " M experiments/TerrainFoundation10/outputs/wp07/verification_report.json",
-    " M experiments/TerrainFoundation10/scripts/wp05_cross_engine.mjs",
-    " M experiments/TerrainFoundation10/scripts/wp06_verify.mjs",
-    " M experiments/TerrainFoundation10/scripts/wp07_verify_all.mjs",
-    " M experiments/TerrainFoundation10/tests/test_wp01_contract.mjs",
-    " M experiments/TerrainFoundation10/visualization/blender/validate_stage35.py",
-    " M experiments/TerrainFoundation10/visualization/remotion/package.json",
-    " M experiments/TerrainFoundation10/visualization/remotion/src/Lesson.tsx",
-    " M experiments/TerrainFoundation10/visualization/remotion/src/index.tsx",
-    " M experiments/TerrainFoundation10/visualization/schema/validate_payload.mjs",
-    " M experiments/TerrainFoundation10/visualization/threejs/app.js"
+    " M experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json"
   ]
 }
