@@ -1,0 +1,66 @@
+Stage25 require/load scan (paths relative to experiments/BridgeFoundation01)
+--- core/config/scenes requires ---
+src/core/stage25/generic/assembly_system.js:8: const U = isNode ? require('../../../../../ArchitectureFoundation01/src/core/units.js') : global.ARCHKB.units;
+src/core/stage25/generic/construction_sequence.js:10: const U = isNode ? require('../../../../../ArchitectureFoundation01/src/core/units.js') : global.ARCHKB.units;
+src/core/stage25/generic/road_generator.js:9: const U = isNode ? require('../../../../../ArchitectureFoundation01/src/core/units.js') : global.ARCHKB.units;
+src/core/stage25/bridge_assembly.js:10: const Lib = isNode ? require('./component_library25.js') : B25.library;
+src/core/stage25/bridge_assembly.js:11: const Deck = isNode ? require('./bridge_deck.js') : B25.bridge.bridge_deck;
+src/core/stage25/bridge_assembly.js:12: const Asm = isNode ? require('./generic/assembly_system.js') : B25.generic.assembly_system;
+src/core/stage25/bridge_comprehensive.js:10: const Lib = isNode ? require('./component_library25.js') : B25.library;
+src/core/stage25/bridge_comprehensive.js:11: const Deck = isNode ? require('./bridge_deck.js') : B25.bridge.bridge_deck;
+src/core/stage25/bridge_comprehensive.js:12: const Asm = isNode ? require('./bridge_assembly.js') : B25.bridge.bridge_assembly;
+src/core/stage25/bridge_comprehensive.js:13: const Env = isNode ? require('./bridge_environment.js') : B25.bridge.bridge_environment;
+src/core/stage25/bridge_comprehensive.js:14: const Seq = isNode ? require('./generic/construction_sequence.js') : B25.generic.construction_sequence;
+src/core/stage25/bridge_comprehensive.js:15: const Kin = isNode ? require('./generic/kinematics.js') : B25.generic.kinematics;
+src/core/stage25/bridge_comprehensive.js:16: const Cmp = isNode ? require('./generic/scene_composer.js') : B25.generic.scene_composer;
+src/core/stage25/bridge_construction.js:11: const Lib = isNode ? require('./component_library25.js') : B25.library;
+src/core/stage25/bridge_construction.js:12: const Asm = isNode ? require('./bridge_assembly.js') : B25.bridge.bridge_assembly;
+src/core/stage25/bridge_construction.js:13: const Seq = isNode ? require('./generic/construction_sequence.js') : B25.generic.construction_sequence;
+src/core/stage25/bridge_construction.js:14: const Deck = isNode ? require('./bridge_deck.js') : B25.bridge.bridge_deck;
+src/core/stage25/bridge_deck.js:11: const Lib = isNode ? require('./component_library25.js') : B25.library;
+src/core/stage25/bridge_environment.js:10: const Lib = isNode ? require('./component_library25.js') : B25.library;
+src/core/stage25/bridge_environment.js:11: const Deck = isNode ? require('./bridge_deck.js') : B25.bridge.bridge_deck;
+src/core/stage25/bridge_environment.js:12: const Asm = isNode ? require('./bridge_assembly.js') : B25.bridge.bridge_assembly;
+src/core/stage25/bridge_environment.js:13: const Road = isNode ? require('./generic/road_generator.js') : B25.generic.road_generator;
+src/core/stage25/bridge_environment.js:14: const River = isNode ? require('./generic/water_river.js') : B25.generic.water_river;
+src/core/stage25/bridge_environment.js:15: const Terrain = isNode ? require('./generic/terrain.js') : B25.generic.terrain;
+src/core/stage25/bridge_showcase.js:10: const Lib = isNode ? require('./component_library25.js') : B25.library;
+src/core/stage25/bridge_showcase.js:11: const Env = isNode ? require('./bridge_environment.js') : B25.bridge.bridge_environment;
+src/core/stage25/bridge_showcase.js:12: const Kin = isNode ? require('./generic/kinematics.js') : B25.generic.kinematics;
+src/core/stage25/component_library25.js:9: if (isNode && !global.BRIDGEPARAMS25) require('../../../config/stage25_params.js');
+src/core/stage25/component_library25.js:11: const U = isNode ? require('../../../../ArchitectureFoundation01/src/core/units.js') : global.ARCHKB.units;
+src/core/stage25/model25.js:10: if (isNode && !global.BRIDGEPARAMS25) require('../../../config/stage25_params.js');
+src/core/stage25/model25.js:12: const U = isNode ? require('../../../../ArchitectureFoundation01/src/core/units.js') : global.ARCHKB.units;
+src/core/stage25/model25.js:13: const Lib = isNode ? require('./component_library25.js') : B25.library;
+src/core/stage25/model25.js:17: deck: require('./bridge_deck.js'),
+src/core/stage25/model25.js:18: assembly: require('./bridge_assembly.js'),
+src/core/stage25/model25.js:19: construction: require('./bridge_construction.js'),
+src/core/stage25/model25.js:20: environment: require('./bridge_environment.js'),
+src/core/stage25/model25.js:21: showcase: require('./bridge_showcase.js'),
+src/core/stage25/model25.js:22: comprehensive: require('./bridge_comprehensive.js'),
+src/core/stage25/model25.js:23: seq: require('./generic/construction_sequence.js'),
+src/core/stage25/model25.js:24: kin: require('./generic/kinematics.js'),
+src/core/stage25/model25.js:25: asm: require('./generic/assembly_system.js')
+--- stage25.html script tags ---
+src/scenes/stage25.html:82: <script src="../../../Mechanical3DRenderingHyperFrames01/src/three.min.js"></script>
+src/scenes/stage25.html:83: <script src="../../../ArchitectureFoundation01/src/core/units.js"></script>
+src/scenes/stage25.html:84: <script src="../../config/bridge_params.js"></script>
+src/scenes/stage25.html:85: <script src="../core/classifier.js"></script>
+src/scenes/stage25.html:86: <script src="../../config/stage25_params.js"></script>
+src/scenes/stage25.html:87: <script src="../core/stage25/component_library25.js"></script>
+src/scenes/stage25.html:88: <script src="../core/stage25/generic/assembly_system.js"></script>
+src/scenes/stage25.html:89: <script src="../core/stage25/generic/construction_sequence.js"></script>
+src/scenes/stage25.html:90: <script src="../core/stage25/generic/road_generator.js"></script>
+src/scenes/stage25.html:91: <script src="../core/stage25/generic/water_river.js"></script>
+src/scenes/stage25.html:92: <script src="../core/stage25/generic/terrain.js"></script>
+src/scenes/stage25.html:93: <script src="../core/stage25/generic/kinematics.js"></script>
+src/scenes/stage25.html:94: <script src="../core/stage25/generic/scene_composer.js"></script>
+src/scenes/stage25.html:95: <script src="../core/stage25/bridge_deck.js"></script>
+src/scenes/stage25.html:96: <script src="../core/stage25/bridge_assembly.js"></script>
+src/scenes/stage25.html:97: <script src="../core/stage25/bridge_construction.js"></script>
+src/scenes/stage25.html:98: <script src="../core/stage25/bridge_environment.js"></script>
+src/scenes/stage25.html:99: <script src="../core/stage25/bridge_showcase.js"></script>
+src/scenes/stage25.html:100: <script src="../core/stage25/bridge_comprehensive.js"></script>
+src/scenes/stage25.html:101: <script src="../core/stage25/model25.js"></script>
+src/scenes/stage25.html:102: <script src="./stage25_scene.js"></script>
+--- Stage24 references in Stage25 src/config/tests ---
