@@ -42,7 +42,7 @@
     <span class="tag">未标定 / 合成波浪</span>
     <span class="tag red">非工程预测</span>
     <div class="sec"><h2>数据源</h2>
-      <select id="dataset"><option value="example_viz_short.json">短岸段（推荐视图）</option><option value="example_full.json">恒定波浪（全岸段）</option><option value="example_wave_shift.json">波向变化</option></select>
+      <select id="dataset"><option value="example_viz_short.json">短岸段（推荐视图）</option><option value="example_viz_flux.json">边界流入（剖面位移）</option><option value="example_viz_wave155.json">波向 155°（Q→+y）</option><option value="example_viz_wave205.json">波向 205°（Q→−y）</option><option value="example_full.json">恒定波浪（全岸段）</option><option value="example_wave_shift.json">波向变化</option></select>
       <div class="row"><span>帧</span><b id="frameN">-</b></div>
       <div class="row"><span>时间 t</span><b id="timeV">-</b></div>
     </div>
@@ -60,11 +60,15 @@
         <span><i class="sw" style="background:var(--sand)"></i>沙滩</span>
         <span><i class="sw" style="background:var(--ero)"></i>侵蚀</span>
         <span><i class="sw" style="background:var(--dep)"></i>沉积</span>
+        <span><i class="sw" style="background:#8fd3ff"></i>波向箭头（theta_wave）</span>
+        <span><i class="sw" style="background:#ffc857"></i>Q 箭头（Q_bulk）</span>
       </div>
+      <div style="color:var(--mut);margin-top:6px">剖面显示缩放：水平 ×2 / 垂直 ×3，仅用于观察；模型数据保持 SI 原值。</div>
     </div>
     <div class="sec"><h2>波浪 / 输沙</h2>
       <div class="row"><span>Hs / T</span><b id="waveV">-</b></div>
       <div class="row"><span>入射角 αb</span><b id="alphaV">-</b></div>
+      <div class="row"><span>波传播方向</span><b id="waveDirV">-</b></div>
       <div class="row"><span>沿岸输沙 Q</span><b id="qv">-</b></div>
       <div class="row"><span>累计体积</span><b id="cumV">-</b></div>
     </div>

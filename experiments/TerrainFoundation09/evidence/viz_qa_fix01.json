@@ -1,0 +1,59 @@
+{
+  "status": "PASS",
+  "generator": "playwright-cli browser smoke test (FIX-01)",
+  "page": "http://127.0.0.1:8765/visualization/viewer/index.html",
+  "checks": [
+    "page_ready",
+    "theta_155_wave_direction",
+    "theta_205_wave_direction_reversed",
+    "Q_arrow_independent_from_wave_direction",
+    "dataset_switch_updates_direction",
+    "profile_applies_shoreline_shift_m",
+    "display_scales_recorded_and_not_written_back",
+    "no_console_errors"
+  ],
+  "states": {
+    "default_short": {
+      "dataset": "example_viz_short.json",
+      "theta_wave_deg": 135,
+      "wave_dir_view": { "x": 0.7071067811865475, "z": 0.7071067811865476 },
+      "q_mid_bulk": 0.1345599232599132,
+      "q_sign": 1,
+      "truth_label": "P2_EMPIRICAL_PROCESS"
+    },
+    "wave_155": {
+      "dataset": "example_viz_wave155.json",
+      "theta_wave_deg": 155,
+      "wave_dir_view": { "x": 0.9063077870366499, "z": 0.4226182617406995 },
+      "q_mid_bulk": 0.10307888147977262,
+      "q_sign": 1
+    },
+    "wave_205": {
+      "dataset": "example_viz_wave205.json",
+      "theta_wave_deg": 205,
+      "wave_dir_view": { "x": 0.90630778703665, "z": -0.4226182617406993 },
+      "q_mid_bulk": -0.10307888147977262,
+      "q_sign": -1
+    },
+    "profile_shift": {
+      "dataset": "example_viz_flux.json",
+      "frame": 5,
+      "boundary_method": { "left": "flux_explicit", "right": "closed_zero_flux" },
+      "profile_shift_m": -0.31609756097560976,
+      "shift_convention": "profile xc, landward positive = -(mean(xs - xs_initial))",
+      "display_horizontal": 2,
+      "display_vertical": 3,
+      "model_xc0_m": -120,
+      "first_display_x": -240.6321951219512
+    }
+  },
+  "assertions": {
+    "wave_z_component_flips": "155° z=+0.4226 → 205° z=-0.4226",
+    "q_sign_flips_independently": "155° Q=+0.1031 → 205° Q=-0.1031",
+    "profile_shift_nonzero": true,
+    "display_scale_not_in_model_data": "PROFILE_VIEW constants applied only in renderer; model xc unchanged"
+  },
+  "console_errors_after_final_check": 0,
+  "screenshot": "evidence/viewer_profile_fix01.png",
+  "note": "Wave visual animation and arrows are presentation only; transport arrows consume model Q_bulk. P2_EMPIRICAL_PROCESS retained."
+}

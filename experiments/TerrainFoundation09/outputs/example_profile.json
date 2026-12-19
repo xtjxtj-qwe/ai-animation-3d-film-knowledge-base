@@ -2,22 +2,22 @@
   "profile": {
     "xc": [
       -120,
-      -107.25,
-      -94.5,
-      -81.75,
-      -69,
-      -56.25,
-      -43.5,
-      -30.75,
-      -18,
-      -13.5,
-      -9,
-      -4.5,
+      -105,
+      -90,
+      -75,
+      -60,
+      -45,
+      -30,
+      -15,
       0,
-      5,
-      10,
-      15,
-      20
+      4.5,
+      9,
+      13.5,
+      18,
+      23,
+      28,
+      33,
+      38
     ],
     "z": [
       -6,
@@ -29,13 +29,13 @@
       -0.75,
       -0.2651650429449553,
       0,
-      0,
-      0,
-      0,
-      0,
       0.5,
       1,
       1.5,
+      2,
+      2,
+      2,
+      2,
       2
     ],
     "zones": [
@@ -46,82 +46,82 @@
       },
       {
         "name": "subwater",
-        "xc": -107.25,
+        "xc": -105,
         "z": -4.910925320140798
       },
       {
         "name": "subwater",
-        "xc": -94.5,
+        "xc": -90,
         "z": -3.897114317029974
       },
       {
         "name": "subwater",
-        "xc": -81.75,
+        "xc": -75,
         "z": -2.9646353064078554
       },
       {
         "name": "subwater",
-        "xc": -69,
+        "xc": -60,
         "z": -2.1213203435596424
       },
       {
         "name": "subwater",
-        "xc": -56.25,
+        "xc": -45,
         "z": -1.3778379803155376
       },
       {
         "name": "subwater",
-        "xc": -43.5,
+        "xc": -30,
         "z": -0.75
       },
       {
         "name": "subwater",
-        "xc": -30.75,
+        "xc": -15,
         "z": -0.2651650429449553
       },
       {
         "name": "subwater",
-        "xc": -18,
-        "z": 0
-      },
-      {
-        "name": "foreshore",
-        "xc": -13.5,
-        "z": 0
-      },
-      {
-        "name": "foreshore",
-        "xc": -9,
-        "z": 0
-      },
-      {
-        "name": "foreshore",
-        "xc": -4.5,
-        "z": 0
-      },
-      {
-        "name": "foreshore",
         "xc": 0,
         "z": 0
       },
       {
-        "name": "backshore",
-        "xc": 5,
+        "name": "foreshore",
+        "xc": 4.5,
         "z": 0.5
       },
       {
-        "name": "backshore",
-        "xc": 10,
+        "name": "foreshore",
+        "xc": 9,
         "z": 1
       },
       {
-        "name": "backshore",
-        "xc": 15,
+        "name": "foreshore",
+        "xc": 13.5,
         "z": 1.5
       },
       {
+        "name": "foreshore",
+        "xc": 18,
+        "z": 2
+      },
+      {
         "name": "backshore",
-        "xc": 20,
+        "xc": 23,
+        "z": 2
+      },
+      {
+        "name": "backshore",
+        "xc": 28,
+        "z": 2
+      },
+      {
+        "name": "backshore",
+        "xc": 33,
+        "z": 2
+      },
+      {
+        "name": "backshore",
+        "xc": 38,
         "z": 2
       }
     ],
@@ -129,9 +129,15 @@
     "Dc": 8,
     "hc": 6,
     "B": 2,
-    "shoreline_shift_m": [
+    "shoreline_shift_m": 0,
+    "shift_convention": "profile xc, landward positive = -(mean(xs - xs_initial))",
+    "xs_shift_seaward_m": 0,
+    "shoreline_shift_by_cell_m": [
       0
     ],
+    "shift_reference": "mean over alongshore cells, geometry only",
+    "display_scale_x": 1,
+    "display_scale_z": 1,
     "driven_by": "one_line_geometry",
     "is_hydrodynamic": false
   },

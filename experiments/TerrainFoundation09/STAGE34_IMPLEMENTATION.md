@@ -12,9 +12,10 @@ src/shoreline/one_line.js  M3 1D 网格初始化、沙源受限、面通量散�
 src/beach/profile.js       M4 剖面几何表达层 + 条件性 Bruun 几何
 src/ledger/ledger.js       M5 逐步泥沙账本、守恒核对、固/质量换算
 src/validation/metrics.js  L1/L2/L∞、SHA256、高斯解析解
+src/validation/contract.js 逐帧可执行输出数据契约验证（FIX-11）
 src/simulate.js            统一驱动 + stage34-coastal-v1 导出器
 scripts/                   run_example / run_visualization_example
-tests/run_all.mjs          V1–V14 自动化验证
+tests/run_all.mjs          V1–V14 + FIX-A~H/契约/负向测试（44 项）
 visualization/viewer/       Three.js 只读数据可视化
 visualization/blender/      Blender 导入接口
 ```
@@ -27,6 +28,13 @@ visualization/blender/      Blender 导入接口
 4. **数据契约一致**：`source_series` 从 parameters 移到顶层，避免被嵌套默认覆盖。
 5. **可视化相机**：初始相机注视原点导致千米级岸段不可见；改为注视数据域中心；生成 1000 m 短岸段数据获得可读纵横比（真实 SI 尺度，无垂直夸张）。
 6. **Blender 水面**：`primitive_plane_add` 默认 XY 平面与 X-Z 地形正交穿插导致 Cycles 空白；改为 X-Z 平面网格位于海平面高程；相机改为正俯视正交。
+7. **FIX-A 逐帧账本**：`ledgerSnapshot()` 按当帧 `xs` 重算 `V_final/V_profile_change/V_error/solid/mass`，`Object.freeze()`；`simulate.js` 每帧调用 `ledgerView(ledger,xs)` 并删除末帧覆盖；`lambda` 不再硬编码。测试 FA1–FA8 覆盖多帧边界/源汇、中间帧、不可变性与三口径。
+8. **FIX-B 验证有效性**：V11 现在严格断言 L2/L∞ 单调下降且末项≤首项 35%，V4 阈值收紧到 `L2<5e-4`；FB1/FB2 证明不收敛或非法误差会 FAIL。
+9. **FIX-C 时间序列**：`wave_series/source_series` 严格递增，角度最短路径插值，初始岸线全部参数有限性检查；FC1–FC8 覆盖重复/倒序/NaN/Infinity/350°↔10°/clamp。
+10. **FIX-D 边界**：`closed/flux/open` 三语义分离，`open` 使用相邻内部面一侧外推并记录 `boundary_method`；FD1–FD6 验证 closed/open/flux 差异、左右符号与守恒、非法拒绝。
+11. **FIX-E Blender**：真正消费剖面 `xc/z`、侵蚀/沉积、时间、单位、来源、真实性；逐帧显隐用 `hide_render+hide_viewport` CONSTANT 关键帧；导入后关闭重开逐帧验证；Cycles 仅视觉测试。
+12. **FIX-F Three.js**：波向箭头与波纹相位来自 `theta_wave_deg`，Q 箭头仍来自 `Q_bulk`；剖面叠加应用 `shoreline_shift_m`，显示缩放 ×2/×3 仅记录于 UI/QA，不写回模型。
+13. **FIX-G/H**：V14 实际执行 Stage27 `generateCoastScene()` 并映射特征点；剖面前滨改为 `B/Wf` 坡度且分区连续，海平面只改高程。
 
 ## 3. 单位与口径
 
@@ -37,7 +45,7 @@ visualization/blender/      Blender 导入接口
 
 ## 4. 确定性
 
-固定 dt 序列、无随机源；`canonicalStringify`（排序键）+ SHA256；V13 双跑哈希一致 `122e1a2a…`。
+固定 dt 序列、无随机源；`canonicalStringify`（排序键）+ SHA256；FIX-01 后 V13 双跑哈希一致 `12f777b9d72810cfa3dd953c3fd0a15bcc82c7937bc5bd7067f181961a43fab7`。
 
 ## 5. 与前后阶段边界
 

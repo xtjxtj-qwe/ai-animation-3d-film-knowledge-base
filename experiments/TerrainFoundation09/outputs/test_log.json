@@ -1,11 +1,11 @@
 {
-  "generated_at": "2026-12-19T09:59:43.047Z",
-  "generator": "stage34-tests/run_all.mjs",
+  "generated_at": "2026-12-19T10:47:43.829Z",
+  "generator": "stage34-tests/run_all.mjs (FIX-01)",
   "runtime": {
     "node": "v22.23.4"
   },
-  "total": 14,
-  "PASS": 14,
+  "total": 44,
+  "PASS": 44,
   "FAIL": 0,
   "PARTIAL": 0,
   "NOT_RUN": 0,
@@ -15,7 +15,7 @@
       "name": "零输沙静止基准",
       "status": "PASS",
       "detail": "max|dxs|=0, Q_bulk=0, V_error=0",
-      "ms": 9,
+      "ms": 8,
       "evidence": null
     },
     {
@@ -23,7 +23,7 @@
       "name": "恒定输沙均匀基准",
       "status": "PASS",
       "detail": "uniform Q=0.05, max|dxs|=0.00e+0",
-      "ms": 1,
+      "ms": 0,
       "evidence": null
     },
     {
@@ -38,16 +38,16 @@
       "id": "V4",
       "name": "一线模型解析解（高斯扩散）",
       "status": "PASS",
-      "detail": "eps=0.033640 m^2/s, T=216000 s, L1=6.319e-5, L2=1.274e-4, Linf=4.677e-4（假设：小角度线性化、常数eps/Dc、无限域近似、单一波向）",
-      "ms": 18,
+      "detail": "eps=0.033640 m^2/s, T=216000 s, L1=6.319e-5, L2=1.274e-4, Linf=4.677e-4；阈值 L2<5e-4（假设：小角度线性化、常数eps/Dc、无限域近似、单一波向）",
+      "ms": 14,
       "evidence": null
     },
     {
       "id": "V5",
       "name": "封闭边界质量守恒",
       "status": "PASS",
-      "detail": "V_initial=0.000, V_final=0.000, V_error=0.000e+0",
-      "ms": 4,
+      "detail": "V_initial=8021.208, V_final=8021.208, V_error=1.455e-11",
+      "ms": 3,
       "evidence": null
     },
     {
@@ -55,7 +55,7 @@
       "name": "开放(flux)边界质量守恒",
       "status": "PASS",
       "detail": "V_in=360.000, V_out=270.000, V_error=-5.684e-14",
-      "ms": 1,
+      "ms": 2,
       "evidence": null
     },
     {
@@ -63,15 +63,15 @@
       "name": "波浪方向变化与输沙反转",
       "status": "PASS",
       "detail": "theta 155° -> Q=0.10308 (+y); 205° -> Q=-0.10308 (-y); alpha 25.0° / -25.0°",
-      "ms": 1,
+      "ms": 2,
       "evidence": null
     },
     {
       "id": "V8",
-      "name": "波高敏感性（Q 随波高增大）",
+      "name": "波高敏感性",
       "status": "PASS",
       "detail": "Q(Hs=0.5/1.5/2.5)=0.00850 / 0.13252 / 0.47521，倍率=55.90（含 cgb~sqrt(Hs) 贡献，符合 CERC Q~Hb^2*cgb）",
-      "ms": 2,
+      "ms": 1,
       "evidence": null
     },
     {
@@ -94,15 +94,15 @@
       "id": "V11",
       "name": "网格与时间步收敛趋势",
       "status": "PASS",
-      "detail": "dy=100/50/25, L2=3.836e-5 / 8.968e-6 / 1.459e-6, 单调下降=true（经验自收敛，非理论收敛阶）",
-      "ms": 18,
+      "detail": "dy=100/50/25, L1=2.15e-5/5.06e-6/8.22e-7, L2=3.84e-5/8.97e-6/1.46e-6, Linf=1.24e-4/2.88e-5/4.67e-6；t∈[0,72000] s，空间 y∈[0,4000] m；严格单调且末项≤首项35%（经验自收敛，非理论收敛阶）",
+      "ms": 17,
       "evidence": null
     },
     {
       "id": "V12",
       "name": "非法输入拒绝",
       "status": "PASS",
-      "detail": "拒绝 10 类非法输入：NaN wave, negative Hs, negative T, illegal grid n, illegal lambda, rho_s<=rho_w, missing wave_series, illegal convention, illegal boundary, Infinity",
+      "detail": "拒绝 10 类非法输入：NaN wave, negative Hs, negative T, illegal grid n, illegal lambda, rho_s<=rho_w, missing wave_series, illegal convention, illegal boundary, Infinity Dc",
       "ms": 5,
       "evidence": null
     },
@@ -110,16 +110,298 @@
       "id": "V13",
       "name": "确定性同输入同哈希",
       "status": "PASS",
-      "detail": "SHA256=122e1a2a1887f6614dbcea307b7746fb03b67945d8bbbe4ec1a9f304a653411d",
-      "ms": 25,
+      "detail": "SHA256=12f777b9d72810cfa3dd953c3fd0a15bcc82c7937bc5bd7067f181961a43fab7",
+      "ms": 20,
       "evidence": null
     },
     {
       "id": "V14",
-      "name": "Stage27 只读与跨模块一致性",
+      "name": "Stage27 只读与跨模块几何映射",
       "status": "PASS",
-      "detail": "Stage27 water_system.js SHA256 未变；Stage34 y[0..4000] m，xs 向海为正；剖面为几何表达层",
+      "detail": "Stage27 SHA256 未变；实际执行 generateCoastScene（49×49, cell=10 m, 岸线段=45）；Stage34 y[0..4000] m；dy 比=10；映射基点 y27_ref=152.963 m；特征点=[{\"stage27_x_m\":180,\"stage27_y_m\":139.65,\"coast_type\":\"beach\",\"y34_m\":180,\"xs34_m\":13.312733},{\"stage27_x_m\":420,\"stage27_y_m\":160.077,\"coast_type\":\"rock_cliff\",\"y34_m\":420,\"xs34_m\":-7.114267}]；GEOMETRY_VALIDATED 未传递给过程模型",
+      "ms": 15,
+      "evidence": {
+        "stage27_sha256": "272970165367fc00c4e5becd317075a32cfafba1b8ba0ac23fc55093b835e6ed",
+        "validation": {
+          "ok": true,
+          "errors": [],
+          "metrics": {
+            "shoreline_segment_count": 45,
+            "zone_counts": {
+              "beach_intertidal": 240,
+              "tidal": 53,
+              "coastal_cliff": 20,
+              "rocky_sea": 0,
+              "sea": 432,
+              "sea_rock": 291,
+              "cliff_top": 38,
+              "land": 1327
+            },
+            "max_beach_slope_deg": 8.03,
+            "mean_beach_slope_deg": 5.095,
+            "max_cliff_slope_deg": 74.691,
+            "water_vertices": 170,
+            "water_triangles": 288,
+            "water_mesh_ok": true
+          }
+        },
+        "mapped": [
+          {
+            "stage27_x_m": 180,
+            "stage27_y_m": 139.65,
+            "coast_type": "beach",
+            "y34_m": 180,
+            "xs34_m": 13.312733
+          },
+          {
+            "stage27_x_m": 420,
+            "stage27_y_m": 160.077,
+            "coast_type": "rock_cliff",
+            "y34_m": 420,
+            "xs34_m": -7.114267
+          }
+        ],
+        "cell_ratio": 10
+      }
+    },
+    {
+      "id": "FA1",
+      "name": "多帧开放边界输入账本",
+      "status": "PASS",
+      "detail": "V_in 逐帧=36.00 → 72.00 → 108.00 → 144.00 → 180.00 m³",
+      "ms": 2,
+      "evidence": null
+    },
+    {
+      "id": "FA2",
+      "name": "多帧开放边界输出账本",
+      "status": "PASS",
+      "detail": "V_out 逐帧=36.00 → 72.00 → 108.00 → 144.00 → 180.00 m³",
       "ms": 3,
+      "evidence": null
+    },
+    {
+      "id": "FA3",
+      "name": "多帧沙源输入账本",
+      "status": "PASS",
+      "detail": "V_source_in 逐帧=369.000 → 738.000 → 1107.000 → 1476.000 → 1845.000 m³",
+      "ms": 3,
+      "evidence": null
+    },
+    {
+      "id": "FA4",
+      "name": "多帧沙源流失账本",
+      "status": "PASS",
+      "detail": "V_sink_out 逐帧=369.000 → 738.000 → 1107.000 → 1476.000 → 1845.000 m³",
+      "ms": 3,
+      "evidence": null
+    },
+    {
+      "id": "FA5",
+      "name": "中间帧 V_final 与当帧 shoreline 一致",
+      "status": "PASS",
+      "detail": "逐帧 V_final=54.000 / 108.000 / 162.000 / 216.000 / 270.000 / 324.000 m³，均由当帧 xs 重算",
+      "ms": 3,
+      "evidence": null
+    },
+    {
+      "id": "FA6",
+      "name": "逐帧 V_error 独立计算且守恒",
+      "status": "PASS",
+      "detail": "V_error=-1.71e-13 / -3.41e-13 / 2.84e-13 / -6.82e-13 / 0.00e+0，快照 Object.freeze 通过",
+      "ms": 3,
+      "evidence": null
+    },
+    {
+      "id": "FA7",
+      "name": "lambda 改变后固体体积因子正确",
+      "status": "PASS",
+      "detail": "lambda=0.3→solid_final=50.400；lambda=0.5→solid_final=36.000 m³",
+      "ms": 3,
+      "evidence": null
+    },
+    {
+      "id": "FA8",
+      "name": "后续步不得修改前帧账本快照",
+      "status": "PASS",
+      "detail": "frame0 V_final=36.000 保持不变；solids/mass 亦冻结",
+      "ms": 2,
+      "evidence": null
+    },
+    {
+      "id": "FB1",
+      "name": "V11 负向：不收敛数据必须失败",
+      "status": "PASS",
+      "detail": "人为构造 L2=0.1→0.05→0.08，断言按预期 FAIL",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "FB2",
+      "name": "V11/V4 负向：非法误差必须失败",
+      "status": "PASS",
+      "detail": "NaN L1 与 L2=0.02>5e-4 均按预期 FAIL",
+      "ms": 1,
+      "evidence": null
+    },
+    {
+      "id": "FC1",
+      "name": "wave_series 重复时间拒绝",
+      "status": "PASS",
+      "detail": "t=0,0 被拒绝",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "FC2",
+      "name": "wave_series 倒序时间拒绝",
+      "status": "PASS",
+      "detail": "t=10→5 被拒绝",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "FC3",
+      "name": "source_series 重复/倒序时间拒绝",
+      "status": "PASS",
+      "detail": "source_series 重复与倒序均被拒绝",
+      "ms": 1,
+      "evidence": null
+    },
+    {
+      "id": "FC4",
+      "name": "初始岸线 NaN/Infinity 拒绝",
+      "status": "PASS",
+      "detail": "4 个初始岸线参数的 NaN/Infinity 全部拒绝",
+      "ms": 3,
+      "evidence": null
+    },
+    {
+      "id": "FC5",
+      "name": "350°→10° 最短角路径经过 0°",
+      "status": "PASS",
+      "detail": "t=50 s 插值 theta_wave_deg=0.000°（经 0°，非 180°）",
+      "ms": 1,
+      "evidence": null
+    },
+    {
+      "id": "FC6",
+      "name": "10°→350° 最短角路径经过 0°",
+      "status": "PASS",
+      "detail": "t=50 s 插值 theta_wave_deg=0.000°（经 0°，非 180°）",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "FC7",
+      "name": "正常单调时间序列与波向变化仍通过",
+      "status": "PASS",
+      "detail": "严格递增 wave/source 序列通过，155°/205° 输沙方向仍反转",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "FC8",
+      "name": "时间序列 clamp 行为保持",
+      "status": "PASS",
+      "detail": "左端 clamp=1m/350°，右端 clamp=2m/10°；非有限值拒绝",
+      "ms": 1,
+      "evidence": null
+    },
+    {
+      "id": "FD1",
+      "name": "closed 与 open 行为不同",
+      "status": "PASS",
+      "detail": "closed Q_left=0；open Q_left=0.01，dxs[0] 差异 2.25e-2 m",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "FD2",
+      "name": "flux 与 open 行为不同",
+      "status": "PASS",
+      "detail": "flux Q_left=0.02（显式），open Q_left=0.01（外推）；方法=flux_explicit / open_one_sided_extrapolation_from_face_1",
+      "ms": 1,
+      "evidence": null
+    },
+    {
+      "id": "FD3",
+      "name": "open 左边界正负流入/流出账本符号",
+      "status": "PASS",
+      "detail": "theta=155° Q=0.1031 in=371.08 out=0.00；theta=205° Q=-0.1031 in=0.00 out=371.08",
+      "ms": 2,
+      "evidence": null
+    },
+    {
+      "id": "FD4",
+      "name": "open 右边界正负流入/流出账本符号",
+      "status": "PASS",
+      "detail": "theta=155° Q=0.1031 in=0.00 out=371.08；theta=205° Q=-0.1031 in=371.08 out=0.00",
+      "ms": 4,
+      "evidence": null
+    },
+    {
+      "id": "FD5",
+      "name": "三种边界下账本守恒",
+      "status": "PASS",
+      "detail": "closed: err=0.00e+0；flux: err=2.84e-14；open: err=0.00e+0",
+      "ms": 10,
+      "evidence": null
+    },
+    {
+      "id": "FD6",
+      "name": "非法边界输入拒绝",
+      "status": "PASS",
+      "detail": "flux 缺 q、open/flux 非有限 q 均拒绝；open 无 q 合法",
+      "ms": 1,
+      "evidence": null
+    },
+    {
+      "id": "FH1",
+      "name": "水下/前滨/后滨连续与前滨坡度",
+      "status": "PASS",
+      "detail": "xc[-120..38.0]，水线 z=0，前滨坡度=0.1111=B/Wf，分区连续",
+      "ms": 1,
+      "evidence": null
+    },
+    {
+      "id": "FH2",
+      "name": "海平面只改变高程，不改变横向几何",
+      "status": "PASS",
+      "detail": "SL+1 m 仅使所有 z 抬升 1 m；xc 与横移量不变，非 Bruun 预测",
+      "ms": 0,
+      "evidence": null
+    },
+    {
+      "id": "FH3",
+      "name": "剖面位移与岸线 xs 位移一致",
+      "status": "PASS",
+      "detail": "xs 向海 +2 m → 剖面 xc 向陆 -2 m；逐单元位移与均值一致",
+      "ms": 1,
+      "evidence": null
+    },
+    {
+      "id": "DC1",
+      "name": "输出数据契约逐帧验证",
+      "status": "PASS",
+      "detail": "5 帧通过：required_fields, units_SI, array_lengths, finite_numbers, time_strictly_increasing, ledger_recomputed_from_xs, solid_mass_lambda, profile_shift_and_scales, frame_sha256, authenticity_label",
+      "ms": 14,
+      "evidence": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\TerrainFoundation09\\outputs\\contract_validation.json"
+    },
+    {
+      "id": "DC2",
+      "name": "契约验证器负向：篡改账本/哈希必须失败",
+      "status": "PASS",
+      "detail": "篡改 V_final 与 provenance.sha256 均被独立验证器拒绝",
+      "ms": 6,
+      "evidence": null
+    },
+    {
+      "id": "DC3",
+      "name": "静态 Schema 文件存在且关键字段完整",
+      "status": "PASS",
+      "detail": "stage34_contract.schema.json 可解析且覆盖全部核心对象；跨字段规则由 contract.js 执行",
+      "ms": 1,
       "evidence": null
     }
   ]

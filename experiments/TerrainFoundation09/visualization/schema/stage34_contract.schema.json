@@ -40,8 +40,16 @@
         "dy": { "type": "number", "exclusiveMinimum": 0 },
         "boundary_left": { "enum": ["closed", "flux", "open"] },
         "boundary_right": { "enum": ["closed", "flux", "open"] },
-        "q_left": { "type": "number" },
-        "q_right": { "type": "number" }
+        "q_left": { "type": ["number", "null"] },
+        "q_right": { "type": ["number", "null"] },
+        "boundary_method": {
+          "type": ["object", "null"],
+          "properties": {
+            "left": { "type": "string" },
+            "right": { "type": "string" }
+          }
+        },
+        "source_q_m3s": { "type": "number" }
       }
     },
     "shoreline": {
@@ -102,12 +110,18 @@
     },
     "beach_profile": {
       "type": "object",
-      "required": ["xc", "z", "sea_level_m", "Dc", "hc", "B", "driven_by", "is_hydrodynamic"],
+      "required": ["xc", "z", "sea_level_m", "Dc", "hc", "B", "shoreline_shift_m", "xs_shift_seaward_m", "shoreline_shift_by_cell_m", "driven_by", "is_hydrodynamic"],
       "properties": {
         "xc": { "type": "array", "items": { "type": "number" } },
         "z": { "type": "array", "items": { "type": "number" } },
         "zones": { "type": "array", "items": { "type": "object" } },
         "sea_level_m": { "type": "number" },
+        "shoreline_shift_m": { "type": "number" },
+        "xs_shift_seaward_m": { "type": "number" },
+        "shoreline_shift_by_cell_m": { "type": "array", "items": { "type": "number" } },
+        "shift_convention": { "type": "string" },
+        "display_scale_x": { "type": "number", "const": 1 },
+        "display_scale_z": { "type": "number", "const": 1 },
         "Dc": { "type": "number", "exclusiveMinimum": 0 },
         "hc": { "type": "number", "exclusiveMinimum": 0 },
         "B": { "type": "number", "minimum": 0 },

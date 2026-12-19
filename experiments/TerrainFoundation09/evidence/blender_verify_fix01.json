@@ -1,0 +1,17 @@
+{
+  "status": "PASS",
+  "blend": "outputs/stage34_fix01.blend",
+  "blender_version": "4.5.10 LTS",
+  "command": "blender -b --python visualization/blender/import_stage34.py -- --verify outputs/stage34_fix01.blend --expected-frames 6",
+  "frames_checked": 6,
+  "rows": [
+    { "frame": 1, "coast": "Stage34Coast_f000", "profile_count": 1, "t_s": 21600 },
+    { "frame": 2, "coast": "Stage34Coast_f001", "profile_count": 1, "t_s": 43200 },
+    { "frame": 3, "coast": "Stage34Coast_f002", "profile_count": 1, "t_s": 64800 },
+    { "frame": 4, "coast": "Stage34Coast_f003", "profile_count": 1, "t_s": 86400 },
+    { "frame": 5, "coast": "Stage34Coast_f004", "profile_count": 1, "t_s": 108000 },
+    { "frame": 6, "coast": "Stage34Coast_f005", "profile_count": 1, "t_s": 129600 }
+  ],
+  "errors": [],
+  "checks": ["reopened_blend", "first_frame", "middle_frame", "last_frame", "viewport_and_render_visibility", "no_cumulative_overlap"]
+}

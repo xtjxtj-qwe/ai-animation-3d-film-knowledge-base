@@ -11,6 +11,8 @@ let sceneObjs = {};
 // 相机注视点：随数据域中心更新（沿岸 y 可达数千米，不能固定注视原点）。
 let camTarget = new THREE.Vector3(0, 0, 0);
 let camRadius = 150;
+// 仅用于显示的剖面缩放；绝不写回模型物理数据，UI 与 QA 日志中单独记录。
+const PROFILE_VIEW = { horizontal: 2, vertical: 3, y_offset: 8 };
 
 async function init() {
   try {
@@ -147,9 +149,21 @@ function renderFrame() {
     sceneObjs.ero = mk(f.shoreline.erosion, 0xe05a4d, 0.5);
     sceneObjs.dep = mk(f.shoreline.deposition, 0x46b98a, 0.9);
 
-    // 波向箭头（表达入射方向，不驱动计算）+ 沿岸输沙箭头（来自 Q_bulk）
+    // FIX-F：波向箭头来自当前帧 theta_wave_deg；Q 箭头仍来自真实 Q_bulk，两者独立编码。
+    const thetaDeg = Number(f.wave_conditions.theta_wave_deg);
+    const thetaRad = thetaDeg * Math.PI / 180;
+    // 物理 x 向海为正，视图 X=-x；沿岸物理 y 对应视图 Z。
+    const waveDir = new THREE.Vector3(-Math.cos(thetaRad), 0, Math.sin(thetaRad)).normalize();
+    const waveGroup = new THREE.Group();
+    for (let k = 1; k <= 3; k++) {
+      const origin = new THREE.Vector3(-band * 0.72, 2.4, y0 + (n - 1) * dy * k / 4);
+      const arrow = new THREE.ArrowHelper(waveDir, origin, 14, 0x8fd3ff, 4, 2.4);
+      waveGroup.add(arrow);
+    }
+    scene.add(waveGroup); sceneObjs.waveArrow = waveGroup;
+
     const Q = f.transport.Q_bulk;
-    const arrowMat = new THREE.MeshBasicMaterial({ color: 0x5cc9e8 });
+    const arrowMat = new THREE.MeshBasicMaterial({ color: 0xffc857 });
     const qGroup = new THREE.Group();
     for (let k=2;k<Q.length-1;k+=4) {
       const q = Q[k];
@@ -167,10 +181,12 @@ function renderFrame() {
     // 时间轴水面波动（仅视觉表达波浪，非输沙证据）
     const waveGeo = new THREE.PlaneGeometry(band*2, (n-1)*dy, 20, Math.max(2,n));
     const wv = waveGeo.attributes.position;
-    const tt = frameIdx*0.5;
-    for (let i=0;i<wv.count;i++) {
+    const tt = frameIdx * 0.5;
+    // 波纹相位沿 waveDir 推进；方向改变时视觉相位随之改变，但仅表达波浪，不作为输沙证据。
+    for (let i = 0; i < wv.count; i++) {
       const xx = wv.getX(i), yy = wv.getY(i);
-      wv.setZ(i, 0.6*Math.sin(xx*0.2 + tt) + 0.3*Math.sin(yy*0.1 - tt*1.3));
+      const phase = (xx * waveDir.x + yy * waveDir.z) * 0.28 - tt * 1.1;
+      wv.setZ(i, 0.6 * Math.sin(phase) + 0.25 * Math.sin(phase * 0.53 + yy * 0.02));
     }
     waveGeo.computeVertexNormals();
     const waveMesh = new THREE.Mesh(waveGeo, new THREE.MeshStandardMaterial({ color:0x2f8fb0, transparent:true, opacity:0.25, side:THREE.DoubleSide, roughness:0.4 }));
@@ -187,13 +203,31 @@ function renderProfileOverlay(f) {
   const p = f.beach_profile;
   const g = new THREE.Group();
   const mat = new THREE.LineBasicMaterial({ color: 0xffd27f });
+  const shift = Number(p.shoreline_shift_m || 0); // 剖面 xc 坐标位移（向陆为正）
   const pts = [];
-  for (let i=0;i<p.xc.length;i++) pts.push(new THREE.Vector3(p.xc[i]*2, p.z[i]*3 + 8, 10));
-  const geo = new THREE.BufferGeometry().setFromPoints(pts);
-  g.add(new THREE.Line(geo, mat));
-  const slPts = [new THREE.Vector3(p.xc[0]*2, p.sea_level_m*3+8, 10), new THREE.Vector3(p.xc[p.xc.length-1]*2, p.sea_level_m*3+8, 10)];
-  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(slPts), new THREE.LineBasicMaterial({ color:0x5cc9e8 })));
+  for (let i = 0; i < p.xc.length; i++) {
+    pts.push(new THREE.Vector3(
+      (p.xc[i] + shift) * PROFILE_VIEW.horizontal,
+      p.z[i] * PROFILE_VIEW.vertical + PROFILE_VIEW.y_offset,
+      10
+    ));
+  }
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(pts), mat));
+  const slPts = [
+    new THREE.Vector3((p.xc[0] + shift) * PROFILE_VIEW.horizontal, p.sea_level_m * PROFILE_VIEW.vertical + PROFILE_VIEW.y_offset, 10),
+    new THREE.Vector3((p.xc[p.xc.length - 1] + shift) * PROFILE_VIEW.horizontal, p.sea_level_m * PROFILE_VIEW.vertical + PROFILE_VIEW.y_offset, 10)
+  ];
+  g.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(slPts), new THREE.LineBasicMaterial({ color: 0x5cc9e8 })));
   scene.add(g); sceneObjs.profile = g;
+  // 供浏览器烟测读取：确认剖面确实应用了位移，且显示缩放不被写回物理数据。
+  window.__STAGE34_PROFILE_VIEW__ = {
+    shift_m: shift,
+    shift_convention: p.shift_convention,
+    display_horizontal: PROFILE_VIEW.horizontal,
+    display_vertical: PROFILE_VIEW.vertical,
+    first_display_x: pts[0].x,
+    model_xc0_m: p.xc[0]
+  };
 }
 
 function updatePanel(f) {
@@ -202,8 +236,22 @@ function updatePanel(f) {
   document.getElementById('timeV').textContent = fmt(f.time.t,0)+' s';
   document.getElementById('waveV').textContent = `${fmt(f.wave_conditions.Hs,2)} m / ${fmt(f.wave_conditions.T,1)} s`;
   document.getElementById('alphaV').textContent = fmt(f.wave_conditions.alpha_b_deg,1)+'°';
+  const theta = Number(f.wave_conditions.theta_wave_deg);
+  document.getElementById('waveDirV').textContent = `${fmt(theta,1)}° → 传播方向`;
   const Q = f.transport.Q_bulk; const qmid = Q[Math.floor(Q.length/2)];
   document.getElementById('qv').textContent = fmt(qmid,5)+' m³/s';
+  window.__STAGE34_VIZ_STATE__ = {
+    dataset: document.getElementById('dataset').value,
+    frame: frameIdx,
+    t_s: f.time.t,
+    theta_wave_deg: theta,
+    wave_dir_view: { x: -Math.cos(theta * Math.PI / 180), z: Math.sin(theta * Math.PI / 180) },
+    q_mid_bulk: qmid,
+    q_sign: Math.sign(qmid),
+    boundary_method: f.grid.boundary_method,
+    profile_shift_m: Number(f.beach_profile.shoreline_shift_m || 0),
+    truth_label: f.authenticity.truth_label
+  };
   document.getElementById('cumV').textContent = fmt(f.transport.cumulative_volume_m3,2)+' m³';
   const L = f.sediment_ledger;
   document.getElementById('l0').textContent = fmt(L.V_initial,2);

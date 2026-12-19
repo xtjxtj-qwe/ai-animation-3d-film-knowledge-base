@@ -1456,3 +1456,21 @@
 - 适用技术版本：Node v22.23.4；Three.js（Stage33 vendored，MIT）；Blender 4.5.10 LTS；无大型求解器依赖。
 - 状态与边界：真实性 **P2_EMPIRICAL_PROCESS**，未标定、合成波浪边界、非工程岸线预测；Badlands/Landlab/AeoLiS 仅文档调研（GAP-199/211 OPEN）；历史 GAP 全部保持 OPEN，不关闭/合并/重编号；`main`/Stage26～33 与 Stage27 海岸资产未改（SHA256 一致）。最终建议 `READY_WITH_DISCLOSED_LIMITATIONS`；提交后停止等待独立审核。
 - 实际项目验证：部分（数值/守恒/一致性/浏览器/Blender 真实执行；非真实海岸物理验证）。
+
+## 2026-12-19（Stage 34 · ERO-06 · 独立审核修复 TASK-STAGE34-01-FIX-01）
+- 变更类型：一致性修复（不改模型路线、不新增功能；修复审核发现的账本/验证/契约/边界/可视化/Blender/剖面/V14 不一致，完成后等待独立审核；**不归档 Stage34、不启动 Stage35**）
+- 工作分支：`learning/terrain-foundation-09`；FIX-01 精确基线 HEAD `9a3b6927eaa5e4ed4ef54d2ebd476852c452fbd6`（本地/远程核验一致）
+- 变更内容：
+  - FIX-A：每帧独立冻结账本快照，按当帧 `xs` 重算 bulk/solid/mass 与误差，删除末帧覆盖，`lambda` 来自配置；
+  - FIX-B：V11 严格单调断言 + L1/L2/L∞ 三组记录，V4 阈值 L2<5e-4，新增不收敛/非法误差负向测试；
+  - FIX-C：`wave_series/source_series` 严格递增、初始岸线参数有限性、波向最短角路径（350°↔10° 经 0°）、clamp 保持；
+  - FIX-D：`closed/flux/open` 语义分离，`open` 用相邻内部面外推并记录 `boundary_method`，不复退零通量；
+  - FIX-E：Blender 真正消费剖面 `xc/z`、侵蚀/沉积、时间/单位/来源/真实性；逐帧 `hide_render+hide_viewport` 显隐，保存重开逐帧验证；Cycles 实跑；
+  - FIX-F：Three.js 波向箭头/波纹相位来自 `theta_wave_deg`，与 `Q_bulk` 箭头分离；剖面应用 `shoreline_shift_m`，显示缩放仅记录；
+  - FIX-G：V14 实际执行 Stage27 `generateCoastScene()` 并映射特征点，保护原始 SHA，不传递 `GEOMETRY_VALIDATED`；
+  - FIX-H：前滨改为 `B/Wf` 坡度，水下/前滨/后滨连续，海平面只改高程；
+  - FIX-11：新增 `src/validation/contract.js` 可执行逐帧输出契约验证器（DC1–DC3）。
+- 验证方式：`node tests/run_all.mjs` **44/44 PASS**（V1–V14 + FA/FB/FC/FD/FH/DC + 负向测试）；浏览器烟测 **13/13 PASS**；Blender 静态/实跑/重开/Cycles **10/10 PASS**。日志 `outputs/test_log.json`、`outputs/contract_validation.json`、`evidence/viz_qa.json`、`evidence/blender_qa.json`。
+- 适用技术版本：Node v22.23.4；Three.js vendored；Blender 4.5.10 LTS；playwright-cli Chromium。
+- 状态与边界：真实性保持 **P2_EMPIRICAL_PROCESS**，未标定、非工程预测；历史 GAP 全部保持 OPEN；main/Stage26–33/Stage27 原始资产未改；最终建议仍为 `READY_WITH_DISCLOSED_LIMITATIONS`；提交后停止等待独立审核。
+- 实际项目验证：部分（数值/账本/浏览器/Blender/契约真实执行；非真实海岸物理验证）。

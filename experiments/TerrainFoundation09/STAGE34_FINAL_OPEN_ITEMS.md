@@ -1,9 +1,23 @@
 # Stage34 最终开放项（ERO-06）
 
-> 任务：`TASK-STAGE34-01`｜日期：2026-12-19｜真实性：P2_EMPIRICAL_PROCESS
+> 任务：`TASK-STAGE34-01` / `TASK-STAGE34-01-FIX-01`｜日期：2026-12-19｜真实性：P2_EMPIRICAL_PROCESS
+
+## FIX-01 已关闭的审核问题（原报告/代码不一致项）
+
+| 审核问题 | 当前状态 | 证据 |
+|---|---|---|
+| 中间帧账本引用终值、硬编码 `1−0.4` | CLOSED | FA1–FA8；`ledgerSnapshot()` + `ledgerView(ledger,xs)` |
+| V11 只记录不断言、V4 阈值过宽 | CLOSED | FB1/FB2；V11 严格单调断言，V4 `L2<5e-4` |
+| 时间序列重复/倒序、角度线性跨越 180° | CLOSED | FC1–FC8；最短角路径 |
+| `open` 边界静默回退零通量 | CLOSED | FD1–FD6；一侧外推 + `boundary_method` |
+| Blender 未真正消费剖面/侵蚀沉积、显隐叠加 | CLOSED | blender_qa.json 10/10；重开逐帧唯一显隐 |
+| Three.js 波向不来自 theta、剖面未应用位移 | CLOSED | viz_qa.json 13/13；剖面显示缩放记录 |
+| V14 仅校验 Stage27 SHA | CLOSED | V14 实际执行几何接口 + 特征点映射 |
+| 前滨水平平台/海平面语义含糊 | CLOSED | FH1–FH3；ALGORITHMS M4 |
+| Schema 为静态文件、无可执行验证 | CLOSED | `src/validation/contract.js`；DC1–DC3 |
 
 ## BLOCKER（阻断最终通过的未解决问题）
-无。核心模型、验证、可视化、导入接口均完成并有真实证据；开放项均为明确的科学边界，不构成实现阻断。
+无。核心模型、验证、可视化、导入接口及 FIX-01 修复均完成并有真实证据；开放项均为明确的科学边界，不构成实现阻断。
 
 ## NON_BLOCKING（已披露的技术/范围限制）
 

@@ -75,9 +75,12 @@ export function validateConfig(cfg) {
   need('grid.dy', isFiniteNum(c.grid.dy) && c.grid.dy > 0, 'dy must be > 0');
   for (const b of ['boundary_left', 'boundary_right']) {
     need(`grid.${b}`, ['closed', 'flux', 'open'].includes(c.grid[b]), 'invalid boundary type');
-    if (c.grid[b] === 'flux') need(`grid.${b}_q`, isFiniteNum(c.grid[b === 'boundary_left' ? 'q_left' : 'q_right']), 'flux boundary needs finite q');
+    const qKey = b === 'boundary_left' ? 'q_left' : 'q_right';
+    // FIX-D：flux 必须显式提供有限 q；open 不依赖 q（若提供也必须有限，但会被忽略）。
+    if (c.grid[qKey] !== undefined && c.grid[qKey] !== null) need(`grid.${qKey}`, isFiniteNum(c.grid[qKey]), 'boundary q must be finite when present');
+    if (c.grid[b] === 'flux') need(`grid.${qKey}`, isFiniteNum(c.grid[qKey]), 'flux boundary needs finite q');
   }
-  // wave series
+  // wave series：FIX-C 严格递增，拒绝重复/倒序/非有限时间。
   need('wave_series', Array.isArray(c.wave_series) && c.wave_series.length >= 1, 'wave_series required');
   c.wave_series.forEach((w, i) => {
     need(`wave_series[${i}].t`, isFiniteNum(w.t), 't finite');
@@ -85,6 +88,7 @@ export function validateConfig(cfg) {
     need(`wave_series[${i}].Hs`, w.Hs >= 0, 'Hs >= 0');
     need(`wave_series[${i}].T`, w.T > 0, 'T > 0');
     need(`wave_series[${i}].theta`, Math.abs(w.theta_wave_deg) <= 360 && Math.abs(w.theta_shore_deg) <= 360, 'angle range');
+    if (i > 0) need(`wave_series[${i}].t`, w.t > c.wave_series[i - 1].t, 'wave_series t must be strictly increasing');
   });
   need('wave_height_convention', ['Hs', 'Hrms'].includes(c.wave_height_convention), 'invalid wave height convention');
   need('K:convention', c.wave_height_convention === 'Hs' ? Math.abs(c.K - 0.39) < 0.2 : Math.abs(c.K - 0.78) < 0.3, 'K inconsistent with wave height convention');
@@ -101,15 +105,19 @@ export function validateConfig(cfg) {
   need('time.dt', isFiniteNum(c.dt) && c.dt > 0, 'dt > 0');
   need('time.nsteps', Number.isInteger(c.nsteps) && c.nsteps >= 0, 'nsteps integer >= 0');
   need('time.cfl', isFiniteNum(c.cfl) && c.cfl > 0 && c.cfl <= 1, 'cfl in (0,1]');
-  // source series
+  // source series：FIX-C 严格递增；所有 t/q 必须有限且受供给上限约束。
   c.source_series = Array.isArray(c.source_series) ? c.source_series : [];
   c.source_series.forEach((s, i) => {
     need(`source_series[${i}].t`, isFiniteNum(s.t), 't finite');
     need(`source_series[${i}].q`, isFiniteNum(s.q), 'q finite');
     need(`source_series[${i}].q`, Math.abs(s.q) <= c.q_source_max + 1e-12, 'q exceeds q_source_max');
+    if (i > 0) need(`source_series[${i}].t`, s.t > c.source_series[i - 1].t, 'source_series t must be strictly increasing');
   });
-  // initial bump
-  need('initial.xs_bump_sigma_m', isFiniteNum(c.xs_bump_sigma_m) && c.xs_bump_sigma_m > 0, 'sigma > 0');
+  // FIX-C：初始岸线全部参数必须有限，sigma 额外要求 > 0。
+  for (const k of ['xs_constant_m', 'xs_bump_amplitude_m', 'xs_bump_center_y_m', 'xs_bump_sigma_m']) {
+    need(`initial.${k}`, isFiniteNum(c[k]), 'initial shoreline parameter must be finite');
+  }
+  need('initial.xs_bump_sigma_m', c.xs_bump_sigma_m > 0, 'sigma > 0');
   // model identity
   need('simulation', c.transport_law === 'CERC' && c.shoreline_model === 'one_line', 'unsupported model combination');
   need('authenticity', c.authenticity && c.authenticity.truth_label === 'P2_EMPIRICAL_PROCESS' && c.authenticity.calibrated === false, 'authenticity must be P2 uncalibrated');

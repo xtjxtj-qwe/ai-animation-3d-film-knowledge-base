@@ -29,21 +29,14 @@ export function runSimulation(cfg, opts = {}) {
     t += dt;
 
     if (opts.snapshots !== false || k === dts.length - 1 || (opts.every && (k + 1) % opts.every === 0)) {
+      // FIX-A：每个输出帧在生成时即固化该时刻的账本快照，随后不再被覆盖。
       frames.push(makeFrame(cfg, { xs, xs0, xsDelta: sr.dxs, sr, t, dt, k, cumVol, cumMass, ledger, dts }));
     }
   }
 
-  finalizeLedger(ledger, cfg, xs);
-  // 更新最后一帧的账本为终值（非复制中间账本）。
-  if (frames.length) {
-    frames[frames.length - 1] = makeFrame(cfg, {
-      xs, xs0, xsDelta: frames[frames.length - 1].shoreline.dxs,
-      sr: { fluxes: frames[frames.length - 1]._fluxes, boundaryFlux: { in_left: frames[frames.length - 1]._bf.in_left, out_right: frames[frames.length - 1]._bf.out_right }, qSource: frames[frames.length - 1]._qSource, dV: frames[frames.length - 1]._dV },
-      t, dt: dts[dts.length - 1], k: dts.length - 1, cumVol, cumMass, ledger, dts, final: true
-    });
-  }
+  finalizeLedger(ledger, cfg, xs); // 仅同步运行账本的终值字段，不回写任何已生成帧。
 
-  return { schema: 'stage34-coastal-v1', config_id: cfg.config_id || 'stage34', frames, xs_initial: xs0, xs_final: xs, ledger: ledgerView(ledger), dts };
+  return { schema: 'stage34-coastal-v1', config_id: cfg.config_id || 'stage34', frames, xs_initial: xs0, xs_final: xs, ledger: ledgerView(ledger, xs), dts };
 }
 
 function makeFrame(cfg, ctx) {
@@ -54,12 +47,13 @@ function makeFrame(cfg, ctx) {
   const mdot = qbulk.map(q => cfg.rho_s * (1 - cfg.lambda) * q);
   const erosion = xsDelta.map(d => Math.max(-d, 0));
   const deposition = xsDelta.map(d => Math.max(d, 0));
-  const profile = buildProfile(cfg, xs, t);
+  // FIX-H：剖面为几何表达层，使用当前 xs 与初始 xs 的均值位移；不参与物理反馈。
+  const profile = buildProfile(cfg, xs, t, { xs0 });
   const frame = {
     schema: 'stage34-coastal-v1',
     units: { length: 'm', time: 's', volume: 'm^3', mass: 'kg', angle: 'deg+rad', transport_bulk: 'm^3/s', transport_solid: 'm^3/s', mass_rate: 'kg/s', density: 'kg/m^3' },
     time: { t0: cfg.t0, dt, t, frame: k },
-    grid: { n: cfg.grid.n, y0: cfg.grid.y0, dy: cfg.grid.dy, boundary_left: cfg.grid.boundary_left, boundary_right: cfg.grid.boundary_right, q_left: cfg.grid.q_left, q_right: cfg.grid.q_right },
+    grid: { n: cfg.grid.n, y0: cfg.grid.y0, dy: cfg.grid.dy, boundary_left: cfg.grid.boundary_left, boundary_right: cfg.grid.boundary_right, q_left: cfg.grid.q_left ?? null, q_right: cfg.grid.q_right ?? null, boundary_method: sr.diagnostics.boundary_method || null, source_q_m3s: sr.qSource },
     shoreline: { xs: xs.slice(), xs_initial: xs0.slice(), erosion, deposition, dxs: xsDelta.slice() },
     wave_conditions: {
       Hs: ws.Hs, T: ws.T, theta_wave_deg: ws.theta_wave_deg, theta_wave_rad: ws.theta_wave_rad,
@@ -75,28 +69,20 @@ function makeFrame(cfg, ctx) {
       provenance: 'USACE/CERC SPM 1984 (R-16); Pelnard-Considere 1956 (R-17); Larson et al. 1997 (R-18)'
     },
     beach_profile: profile,
-    sediment_ledger: ledgerView(ledger),
+    // FIX-A：按本帧 xs 实算，后续时间步无法修改该快照。
+    sediment_ledger: ledgerView(ledger, xs),
     sources: cfg.sources,
     provenance: { generator: 'stage34-core', version: GEN_VERSION, generated_at: new Date(0).toISOString(), sha256: '' },
     authenticity: { truth_label: 'P2_EMPIRICAL_PROCESS', calibrated: false, wave_source: cfg.authenticity.wave_source, stage27_geometry_label: 'GEOMETRY_VALIDATED (static geometry reference only, not propagated)' },
     limitations: cfg.limitations
   };
-  // 内部字段供末帧账本刷新（导出前剔除）。
-  frame._fluxes = sr.fluxes; frame._bf = sr.boundaryFlux; frame._qSource = sr.qSource; frame._dV = sr.dV;
-  const clean = stripInternal(frame);
-  clean.provenance.sha256 = sha256(clean);
-  // 内部数据从返回帧保留（供刷新用），但导出时使用 clean。
-  frame.__clean = clean;
+  // FIX-A：帧生成后即终态；不再保留内部字段或执行末帧覆盖。
+  frame.provenance.sha256 = sha256(frame);
   return frame;
 }
 
-export function exportFrame(frame) { return frame.__clean || stripInternal(frame); }
-function stripInternal(f) {
-  const o = {};
-  for (const [k, v] of Object.entries(f)) if (!k.startsWith('_') && k !== '__clean') o[k] = v;
-  return o;
-}
+export function exportFrame(frame) { return frame; }
 
 export function exportSeries(result) {
-  return result.frames.map(f => exportFrame(f));
+  return result.frames.slice();
 }

@@ -1,7 +1,7 @@
 # Stage34 · ERO-06 最终报告
 
-> 任务：`TASK-STAGE34-01`｜阶段：Stage 34 / ERO-06（海岸侵蚀、岸线变化与沉积）
-> 日期：2026-12-19｜工作分支：`learning/terrain-foundation-09`｜基线 HEAD：`7ff90d107b3819971a33a65f6aa85fe64b6769c7`
+> 任务：`TASK-STAGE34-01` / `TASK-STAGE34-01-FIX-01`｜阶段：Stage 34 / ERO-06（海岸侵蚀、岸线变化与沉积）
+> 日期：2026-12-19｜工作分支：`learning/terrain-foundation-09`｜初版基线 HEAD：`7ff90d107b3819971a33a65f6aa85fe64b6769c7`｜FIX-01 基线 HEAD：`9a3b6927eaa5e4ed4ef54d2ebd476852c452fbd6`
 > **最终建议：`READY_WITH_DISCLOSED_LIMITATIONS`**
 
 ## 1. 完成了什么
@@ -10,10 +10,11 @@
 - Gate 1：完成波浪/CERC/一线模型/海滩剖面/海平面系统研究，工具调研（官方文档核验），参考与 GAP 登记。
 - Gate 2：确定 CERC + 一线模型 + 简化剖面路线；建立 `stage34-coastal-v1` 数据契约、JSON Schema、参数配置与验证计划。
 - Gate 3：实现零外部依赖的 M1–M5 核心模块与统一导出器，确定性输出。
-- Gate 4：V1–V14 全部真实执行并 PASS（14/14）。
-- Gate 5：Three.js 数据驱动动态海岸可视化，浏览器烟测 7/7 PASS，截图证据。
-- Gate 6：Blender 导入接口（静态 + 实跑 + 重开验证 + Cycles 视觉渲染）8/8 PASS。
+- Gate 4：V1–V14 全部真实执行并 PASS；FIX-01 后自动化验证扩展为 **44/44 PASS**（含 FA/FB/FC/FD/FH/DC 与负向测试）。
+- Gate 5：Three.js 数据驱动动态海岸可视化；FIX-01 后浏览器烟测 **13/13 PASS**。
+- Gate 6：Blender 导入接口（静态 + 实跑 + 重开验证 + Cycles 视觉渲染）；FIX-01 后 **10/10 PASS**。
 - Gate 7：完整文档、验收矩阵、开放项、索引同步；提交推送。
+- FIX-01：针对独立审核发现的账本、验证有效性、输入契约、边界语义、Blender/Three.js/剖面/V14/契约执行一致性问题逐项修复并完整回归。
 
 ## 2. 哪些模型真实运行
 
@@ -23,17 +24,18 @@
 | M2 CERC 输沙（Node） | 是 | V7/V8、Q 数值 |
 | M3 一线岸线（Node） | 是 | V3/V4/V5/V6 |
 | M4 剖面（Node） | 是（几何表达层） | V10 |
-| M5 账本（Node） | 是 | V5/V6/V9，V_error≈0 |
-| Three.js viewer | 是（浏览器） | viz_qa.json、截图 |
-| Blender 4.5.10 LTS 导入 | 是（后台实跑 + 重开） | blender_qa.json、stage34_coast.blend |
-| Cycles 渲染 | 是（视觉） | cycles_test.png |
+| M5 账本（Node） | 是 | FA1–FA8，逐帧冻结快照，V_error≈0 |
+| 输出契约验证器（Node） | 是 | DC1–DC3，outputs/contract_validation.json |
+| Three.js viewer | 是（浏览器） | viz_qa.json 13/13、viewer_profile_fix01.png |
+| Blender 4.5.10 LTS 导入 | 是（后台实跑 + 重开） | blender_qa.json 10/10、stage34_fix01.blend |
+| Cycles 渲染 | 是（视觉） | cycles_fix01.png |
 | Badlands/Landlab/AeoLiS | **否（仅文档调研）** | STAGE34_TOOLS.md；GAP-199/211 OPEN |
 
 ## 3. 哪些测试通过 / 未运行
 
-- 通过：`node tests/run_all.mjs` 14/14 PASS；浏览器烟测 7/7；Blender/Cycles 8/8。
+- 通过：`node tests/run_all.mjs` **44/44 PASS**；浏览器烟测 **13/13 PASS**；Blender/Cycles **10/10 PASS**。
 - 未运行（核心测试集）：无 NOT_RUN。大型求解器对照按任务书不在本阶段范围（GAP-211 OPEN）。
-- 无删除失败测试、无降低断言、无把 NOT_RUN 改 PASS；实现中发现的假通过（V4/V11/V9）已修正并重跑。
+- 无删除失败测试、无降低断言、无把 NOT_RUN 改 PASS；实现中发现的假通过（V4/V11/V9）与 FIX-01 审核问题均已修正，并由 FB1/FB2/DC2 等负向测试证明断言有效。
 
 ## 4. 真实性等级与标定
 
@@ -53,5 +55,7 @@
 ## 7. Git 证据与停止条件
 
 - 提交链（本地）：`ecff66a`（Gate0/1）→ `42b33ff`（Gate2）→ `4be4f5b`（Gate3/4）→ `72a6e61`（Gate5）→ `2183210`（Gate6）→ Gate7 提交。
-- 最终本地与远程 HEAD：以 `git rev-parse origin/learning/terrain-foundation-09` 为唯一判定依据（本文件自身所在提交 SHA 不预写，沿用 Stage33 归档惯例）；推送后本地与远程一致。基线 `7ff90d107b3819971a33a65f6aa85fe64b6769c7` → `ecff66a` → `42b33ff` → `4be4f5b` → `72a6e61` → `2183210` → `888ad9a` → `2778855`（测试日志刷新）→ 本文件提交。
+- 最终本地与远程 HEAD：以 `git rev-parse origin/learning/terrain-foundation-09` 为唯一判定依据（本文件自身所在提交 SHA 不预写，沿用 Stage33 归档惯例）；推送后本地与远程一致。
+- 初版提交链：`7ff90d1` → `ecff66a` → `42b33ff` → `4be4f5b` → `72a6e61` → `2183210` → `888ad9a` → `2778855`（测试日志刷新）→ `9a3b692`（初版最终 HEAD）。
+- FIX-01 提交链：`9a3b692` → 本次修复提交（账本/验证/输入/边界/可视化/Blender/剖面/契约/文档）→ 推送后远程 HEAD。不在本报告中预写本次提交 SHA。
 - **立即停止，等待 ChatGPT 独立审核**；不自行归档 Stage34、不启动 Stage35、不派发新任务、不执行项目垃圾清理。

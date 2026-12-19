@@ -26,17 +26,17 @@ wave (M1) ──wave state(Hs,T,alpha_b,Hb,cgb)──> transport (M2) ──Q(y)
 - `src/shoreline/`：1D 网格、面通量、边界、显式推进、稳定性上限（核心状态机）。
 - `src/beach/`：横剖面几何表达（消费 `xs`/`SL`，不产生物理反馈）。
 - `src/ledger/`：逐步泥沙收支账本与守恒核对（独立模块）。
-- `src/validation/`：解析解、误差度量、哈希、测试辅助（不修改物理输出）。
+- `src/validation/`：`metrics.js` 提供解析解/误差/哈希；FIX-11 新增 `contract.js` 逐帧执行输出数据契约的跨字段规则（不修改物理输出）。
 - `visualization/`、`visualization/blender/`：只读消费导出 JSON。
 
 ## 2. 数据流（每时间步）
 
-1. `wave.at(t)` → `{Hs,T,theta_wave,alpha_b,Hb,cgb,source,authenticity}`。
-2. 对每个面 `i+1/2`：`transport.cerc(waveState, params)` → `Qbulk_i`（含方向）。
-3. `shoreline.step({xs,Qs,q_source,dt,params,boundary})` → 新 `xs`、每单元 `dV_i`、边界通量。
-4. `ledger.record(...)` → 该步账本（输入/输出/侵蚀/淤积/误差/累计）。
-5. `beach.profile(xs_i, SL, params)` → 剖面快照（几何表达）。
-6. 导出快照 + 元数据（单位/来源/真实性/限制）。
+1. `waveAt(cfg,t)` → `{Hs,T,theta_wave_deg,alpha_b,Hb,cgb,source,authenticity}`；`wave_series.t` 严格递增，角度最短路径插值。
+2. 对每个面 `i+1/2`：`faceFluxes()` → `Qbulk_i`（含方向）；`cerc()` 负责单位与参数检查。
+3. `shoreline.step()` 应用 `closed/flux/open` 三类边界；`open` 用相邻内部面通量一侧外推，不静默置零。返回新 `xs`、`dV_i`、边界通量与 `boundary_method`。
+4. `ledger.recordStep()` 累积输入/输出/源汇/侵蚀/沉积；**导出帧时**再调用 `ledgerSnapshot(ledger, xs)` 固化该时刻快照，快照不可变。
+5. `buildProfile(cfg, xs, t, {xs0})` → 剖面几何 + `shoreline_shift_m`（向陆为正的整体位移）；海平面只改高程。
+6. 导出帧 + 元数据（单位/来源/真实性/限制），并由 `contract.js` 验证逐帧跨字段规则。
 
 ## 3. 数据契约要点（详见 `STAGE34_DATA_CONTRACT.md`）
 
@@ -45,7 +45,9 @@ wave (M1) ──wave state(Hs,T,alpha_b,Hb,cgb)──> transport (M2) ──Q(y)
 - **方向约定**：`theta_wave`＝波浪传播方向方位角（自 +x 轴逆时针，度）；`theta_shore`＝岸线切线方位角（自 +x 轴逆时针，度，指向 +y）；陆向法线方位角 `= theta_shore + 90`；`alpha_b = wrapTo90(theta_normal_landward − theta_wave)`；`Q>0` 表示向 +y 输沙。所有角度在输出中以度与弧度双记。
 - **体积口径**：`Qbulk` 含孔隙（bulk volume），`Qsolid=(1−λ)Qbulk`；账本分别记录 bulk/solid/mass，禁止混用。
 - **真实性等级**：`P2_EMPIRICAL_PROCESS`；波浪边界 `SYNTHETIC_TEACHING`；全部参数 `calibrated=false`。
-- **缺省/拒绝**：可选字段有默认值；NaN/Inf/负波高/负周期/非法角度/非法网格/缺失必填/非法单位 → 配置层拒绝并记 `REJECTED`；输出中 `limitations` 必填。
+- **边界**：`closed` 零通量；`flux` 显式 q；`open` 相邻面外推，逐帧记录 `boundary_method` 并进入账本。
+- **账本**：每帧独立冻结快照，bulk/solid/mass 三口径按配置 `lambda/rho_s` 实算。
+- **缺省/拒绝**：可选字段有默认值；NaN/Inf/负波高/负周期/非法角度/非法网格/重复或倒序时间序列/非有限初始岸线/非法单位 → 配置层拒绝并记 `REJECTED`；输出中 `limitations` 必填。
 
 ## 4. 参数配置样例
 
@@ -63,7 +65,8 @@ flowchart LR
   S --> B["M4 beach<br/>剖面几何表达 + SL"]
   B --> E["Exporter<br/>JSON + SHA256"]
   L --> E
-  E --> V["Three.js / Blender<br/>同源只读消费"]
+  E --> C["contract.js<br/>逐帧可执行校验"]
+  C --> V["Three.js / Blender<br/>同源只读消费"]
 ```
 
 ## 6. 调整记录（Gate 1 → Gate 2）

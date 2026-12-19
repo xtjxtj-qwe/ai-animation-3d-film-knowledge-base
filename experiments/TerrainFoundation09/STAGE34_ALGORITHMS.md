@@ -8,7 +8,7 @@
 
 输入（至少）：`Hs`[m]、`T`[s]、`theta_wave`[deg，波来向]、`theta_shore`[deg]、`wave_series`（`[{t,Hs,T,theta_wave}]`）、`source`、`authenticity`（`SYNTHETIC_TEACHING` / `REAL_UNCALIBRATED`）。
 
-支持：恒定波浪、方向变化、波高变化、多时段（在 `wave_series` 相邻关键点间线性插值；区间外取端点值；时间倒退/NaN 拒绝）。
+支持：恒定波浪、方向变化、波高变化、多时段。FIX-C 后 `wave_series.t` / `source_series.t` 必须**严格递增**，重复、倒序、非有限时间一律 `REJECTED`；区间外保持 clamp 到端点。`Hs/T/theta` 线性插值，`theta_wave_deg` 使用最短角路径：`a + wrapTo180(b−a)·w` 后折叠到 `[0,360)`，因此 `350°→10°` 与 `10°→350°` 均经过 `0°`，不经过 `180°`。
 
 计算量（教学级一阶近似，全部标来源与约定）：
 - `L0 = g·T²/(2π)`（深水波长）
@@ -37,11 +37,11 @@ dV_i = (Q_{i-1/2} - Q_{i+1/2} + q_source_i · dy) · dt      [m^3]
 dxs_i = dV_i / (Dc · dy)                                   [m]
 xs_i^{new} = xs_i + dxs_i
 ```
-边界：
-- `closed`：左右端面 `Q=0`，系统总量守恒（无源汇时）。
-- `flux`：端面由外部给定 `Q_left/Q_right`，计入边界输入/输出账本。
-- `open`：透射/自由端面，同样入账。
-- 沙源 `q_source_i` 需 ≤ `q_source_max`（供给受限），非负上限避免凭空生成。
+边界（FIX-D 明确区分，禁止静默回退）：
+- `closed`：端面 `Q=0`，记 `closed_zero_flux`。
+- `flux`：端面使用用户显式 `q_left/q_right`（必须有限），记 `flux_explicit`；缺失即拒绝。
+- `open`：采用相邻内部面通量的一侧零梯度外推——左端取面 `1`，右端取面 `N−1`；记 `open_one_sided_extrapolation_from_face_*`。若无法取得有限相邻通量则拒绝该配置，**不回退为零通量**。端面正负号仍按 `Q>0` 沿 `+y` 解释，账本据此区分流入/流出。
+- 沙源 `q_source_i` 需 ≤ `q_source_max`（供给受限），`q_source_max≥0`；沙源序列同样严格递增。
 
 稳定性：显式方案 `dt ≤ CFL·dy²/(2·ε_eff)`，`ε_eff` 由 `∂Q/∂alpha` 与 `Dc` 估计（教学级保守界限，非理论证明）；配置可禁用自适应并显式给定 `dt`，超限时拒绝并记录。
 
@@ -49,13 +49,14 @@ xs_i^{new} = xs_i + dxs_i
 
 ## M4 简化海滩剖面（几何表达层）
 
-剖面沿横岸坐标轴 `xc`（`xc=0` 为岸线，向海为负或按契约定义），由参数定义分区：
-- 后滨：从 `xc = B_width` 到 `0`，高程 `z = B`（滩肩高）；
-- 前滨/滩面：`0` 到 `−Wf`，高程由 `B` 线性降到 0（水线）；
-- 水下剖面：到闭合水深 `hc`，高程继续降到 `−hc`（`xc=−Wc`）；
-- 海平面 `SL`[m] 为边界参数；`SL` 变化使水线沿剖面平移（几何响应）。
+剖面沿横岸坐标轴 `xc`（`xc=0` 为水线，向海为负、向陆为正）。FIX-H 后的分区首尾连续：
+- 水下剖面：`xc=−Wc → 0`，`z = SL − hc·(1−s)^1.5`，由 `SL−hc` 升至 `SL`；
+- 前滨/滩面：`xc=0 → +Wf`，`z = SL + B·s`，线性升到滩肩 `SL+B`，坡度 `B/Wf`（**不再是水平平台**）；
+- 后滨：`xc=+Wf → +Wf+Bw`，`z = SL+B` 滩肩平台。
 
-`xs` 变化 → 剖面整体横移 `Δxs`；活动剖面高度 `Dc = hc + B` 与体积关系 `dV = Dc · dy · dxs` 保持一致。海平面响应为条件性几何表达，**不冒充 Bruun Rule 预测**。若无法建立可信横向动力学，剖面层明确标注"受一线模型驱动的几何表达层"。
+其中 `Wf=max(1,3hc)`、`Wc=max(Wf+1,20hc)`、`Bw=max(1,10B)`。`SL`[m] 只作为高程基准，所有点整体平移 `SL`，不产生水平位移，也不冒充 Bruun Rule 预测。
+
+`xs`（向海为正）变化映射为剖面坐标的负向位移：`shoreline_shift_m = −mean(xs − xs_initial)`（剖面向陆为正），并同时导出 `xs_shift_seaward_m` 与 `shoreline_shift_by_cell_m`。活动剖面高度 `Dc = hc + B` 与体积关系 `dV = Dc·dy·dxs` 保持一致。剖面层 `is_hydrodynamic=false`，明确为受一线模型驱动的几何表达层。
 
 ## M5 沉积物收支账本
 
@@ -66,12 +67,17 @@ V_erosion, V_deposition, V_profile_change, V_error, V_final
 ```
 守恒恒等式（封闭边界、无源汇）：`V_final − V_initial = 0`（容差 `1e-9` 相对）。
 开放边界：`V_final = V_initial + V_in − V_out + V_source_in − V_sink_out`。
-`V_erosion = Σ max(−dV_i, 0)`、`V_deposition = Σ max(dV_i, 0)`；`V_profile_change = V_deposition − V_erosion`。
-累计误差 `V_error = V_final − (V_initial + 各项净输入)`，逐步记录；**不允许修改结果数据掩盖误差**，误差超限测试 FAIL。
+`V_erosion = Σ max(−dV_i, 0)`、`V_deposition = Σ max(dV_i, 0)`；`V_profile_change = V_final − V_initial`（按当帧 `xs` 实算，不再用 `V_deposition − V_erosion` 的局部量代替）。
+
+FIX-A：每个输出帧生成时调用 `ledgerSnapshot(ledger, xs)` 固化独立快照，`Object.freeze()` 后不再被后续步修改；`V_final`、`V_profile_change`、`V_error`、`solids.final`、`mass.final` 全部按**当帧** `xs` 重算。三口径明确区分：
+- bulk：`V_*`，含孔隙，单位 `m³`；
+- solid：`(1−lambda)·V_*`，不含孔隙，单位 `m³`；
+- mass：`rho_s·(1−lambda)·V_*`，单位 `kg`。
+`lambda` 来自配置，`ledgerView()` 不再硬编码 `1−0.4`。累计误差 `V_error = V_final − (V_initial + 各项净输入)`，逐帧独立计算；**不允许修改结果数据掩盖误差**，误差超限测试 FAIL。
 
 ## 统一数据导出器
 
-输出 JSON：`{schema, units, time, grid, shoreline, wave_conditions, transport, beach_profile, sediment_ledger, sources, provenance, authenticity, limitations}`。每个时间步一条快照，含逐帧账本（非复制最终账本）。SHA256 由规范化 JSON（排序键、固定小数位）计算，用于确定性 V13。
+输出 JSON：`{schema, units, time, grid, shoreline, wave_conditions, transport, beach_profile, sediment_ledger, sources, provenance, authenticity, limitations}`。每个时间步一条快照，含逐帧账本（非复制最终账本）。SHA256 由 `canonicalStringify`（键排序、无额外格式假设）计算，并由独立验证器 `src/validation/contract.js` 逐帧复核，用于确定性 V13 与契约 DC1。
 
 ## 解析解对照（V4）
 
