@@ -1,0 +1,84 @@
+{
+  "schema": "stage35-wp06-lesson-data-manifest-v1",
+  "generated_at": "2026-12-19T13:19:22.212Z",
+  "lesson_data_path": "visualization/remotion/src/lesson_data.json",
+  "lesson_data_sha256": "4fca9088f7282239fc7fc51181d03b0ec220040b83038910a2c09bbcf3db140a",
+  "lesson_data_bytes": 220945,
+  "source_payload_path": "outputs/payloads/stage32_payload.json",
+  "source_payload_file_sha256": "03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc",
+  "source_payload_hash": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+  "source_data_hash": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+  "truth_label": "P2_EMPIRICAL_PROCESS",
+  "frames": 7,
+  "real_snapshots_only": true,
+  "interpolated_frames": 0,
+  "channels": [
+    "sand_thickness_m",
+    "bed_elevation_m",
+    "surface_elevation_m",
+    "wind_from_deg",
+    "wind_toward_deg",
+    "flux_magnitude_kg_m_s",
+    "erosion_m",
+    "deposition_m",
+    "centroid_x_m",
+    "centroid_y_m"
+  ],
+  "visual_assets": [
+    {
+      "id": "cycles_frame06",
+      "file": "cycles_stage32_frame06.png",
+      "source_path": "outputs/wp05/cycles_stage32_frame06.png",
+      "sha256": "6cc16fcdc4da309049fc5dc3ac9c95454956eaa6cb5a66b2225922c55e57d4ae",
+      "bytes": 812089,
+      "origin": "Blender 4.5.10 LTS Cycles GPU render, frame 6 (WP-05)"
+    },
+    {
+      "id": "threejs_frame06",
+      "file": "threejs_stage32_frame06.png",
+      "source_path": "outputs/wp04/screenshots/stage32_frame06_profile.png",
+      "sha256": "eb870ead04cf2e8cfd65ada426ecee2943c1fd21858b8c4e1fca9613c954eab2",
+      "bytes": 150486,
+      "origin": "Three.js WebGL2 viewer screenshot, frame 6 with profile (WP-04)"
+    }
+  ],
+  "catalog": [
+    {
+      "process_id": "stage29",
+      "truth_label": "P1_KINEMATIC_MASS_TRANSFER",
+      "status": "available",
+      "frames": 1
+    },
+    {
+      "process_id": "stage30",
+      "truth_label": "R0_RESEARCH",
+      "status": "research_only",
+      "frames": 0
+    },
+    {
+      "process_id": "stage31",
+      "truth_label": "P2_KINEMATIC_MASS_TRANSFER",
+      "status": "available",
+      "frames": 1
+    },
+    {
+      "process_id": "stage32",
+      "truth_label": "P2_EMPIRICAL_PROCESS",
+      "status": "available",
+      "frames": 7
+    },
+    {
+      "process_id": "stage33",
+      "truth_label": "P2_TEACHING_APPROXIMATION",
+      "status": "available",
+      "frames": 60
+    },
+    {
+      "process_id": "stage34",
+      "truth_label": "P2_EMPIRICAL_PROCESS",
+      "status": "available",
+      "frames": 20
+    }
+  ],
+  "note": "All animation values are read from this JSON, which is extracted from the validated stage32 payload. No value is synthesized, interpolated or smoothed for display."
+}

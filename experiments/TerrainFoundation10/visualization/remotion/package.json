@@ -1,0 +1,18 @@
+{
+  "name": "stage35-remotion-lesson",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Stage35 data-driven technical lesson (Remotion 4.0.550). Reads src/lesson_data.json generated from the validated stage35-visualization-v1 payload.",
+  "scripts": {
+    "prepare": "node ../../scripts/wp06_prepare.mjs",
+    "render:proxy": "remotion render src/index.tsx Stage35Lesson ../../outputs/wp06/stage35_lesson_proxy.mp4 --public-dir=public --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --codec=h264 --crf=28 --concurrency=1 --scale=0.5",
+    "render:full": "remotion render src/index.tsx Stage35Lesson ../../outputs/wp06/stage35_lesson_full.mp4 --public-dir=public --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --codec=h264 --crf=18 --concurrency=2"
+  },
+  "dependencies": {
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.550",
+    "@remotion/cli": "^4.0.550"
+  },
+  "license": "UNLICENSED"
+}

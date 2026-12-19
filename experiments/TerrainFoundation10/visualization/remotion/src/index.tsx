@@ -1,0 +1,11 @@
+import React from 'react';
+import { registerRoot, Composition } from 'remotion';
+import Lesson from './Lesson';
+
+const Root: React.FC = () => (
+  <>
+    <Composition id="Stage35Lesson" component={Lesson} durationInFrames={1080} fps={30} width={1920} height={1080} />
+  </>
+);
+
+registerRoot(Root);
