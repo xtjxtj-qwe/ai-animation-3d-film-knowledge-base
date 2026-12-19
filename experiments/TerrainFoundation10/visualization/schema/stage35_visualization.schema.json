@@ -1,0 +1,167 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stage35-visualization-v1",
+  "title": "Stage35 unified visualization payload",
+  "description": "Presentation-layer contract for Stage29-34 process data. Does not replace upstream process schemas and must not modify scientific fields.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema_version", "scene_id", "process_id", "process_name", "status",
+    "source", "geometry", "physical_time", "animation_time", "channels", "frames",
+    "ledger", "authenticity", "provenance"
+  ],
+  "properties": {
+    "schema_version": { "const": "stage35-visualization-v1" },
+    "scene_id": { "type": "string", "minLength": 1 },
+    "process_id": { "type": "string", "minLength": 1 },
+    "process_name": { "type": "string", "minLength": 1 },
+    "status": { "type": "string", "enum": ["available", "research_only"] },
+    "source": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["stage", "branch", "commit_sha", "source_path", "source_schema", "source_data_hash", "truth_label"],
+      "properties": {
+        "stage": { "type": "integer", "minimum": 29, "maximum": 34 },
+        "branch": { "type": "string", "minLength": 1 },
+        "commit_sha": { "type": "string", "pattern": "^[0-9a-f]{7,40}$" },
+        "source_path": { "type": "string", "minLength": 1 },
+        "source_schema": { "type": "string", "minLength": 1 },
+        "source_data_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "truth_label": { "type": "string", "minLength": 1 }
+      }
+    },
+    "geometry": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["grid_layout", "width", "height", "dx_m", "dy_m", "origin", "horizontal_extent_m", "vertical_extent_m", "coordinate_system", "vertical_exaggeration"],
+      "properties": {
+        "grid_layout": { "type": "string", "enum": ["cell_centered", "grid_nodes", "1d_profile", "1d_shoreline", "none"] },
+        "width": { "type": "integer", "minimum": 0 },
+        "height": { "type": "integer", "minimum": 0 },
+        "dx_m": { "type": "number", "minimum": 0 },
+        "dy_m": { "type": "number", "minimum": 0 },
+        "origin": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x_m", "y_m"],
+          "properties": { "x_m": { "type": "number" }, "y_m": { "type": "number" } }
+        },
+        "horizontal_extent_m": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["x", "y"],
+          "properties": { "x": { "type": "number", "minimum": 0 }, "y": { "type": "number", "minimum": 0 } }
+        },
+        "vertical_extent_m": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["min", "max"],
+          "properties": { "min": { "type": "number" }, "max": { "type": "number" } }
+        },
+        "coordinate_system": { "type": "string", "minLength": 1 },
+        "vertical_exaggeration": { "type": "number", "minimum": 0 },
+        "x_coordinates_m": { "type": "array", "items": { "type": "number" } },
+        "y_coordinates_m": { "type": "array", "items": { "type": "number" } }
+      }
+    },
+    "physical_time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["start_s", "end_s", "dt_s", "time_scale", "frame_count"],
+      "properties": {
+        "start_s": { "type": "number" },
+        "end_s": { "type": "number" },
+        "dt_s": { "type": "number", "minimum": 0 },
+        "time_scale": { "type": "number", "minimum": 0 },
+        "frame_count": { "type": "integer", "minimum": 0 },
+        "time_basis": { "type": "string" }
+      }
+    },
+    "animation_time": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["fps", "frame_count", "duration_s"],
+      "properties": {
+        "fps": { "type": "number", "minimum": 0 },
+        "frame_count": { "type": "integer", "minimum": 0 },
+        "duration_s": { "type": "number", "minimum": 0 }
+      }
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["name", "units", "layout", "truth", "source_field", "display_transform"],
+        "properties": {
+          "name": { "type": "string", "minLength": 1 },
+          "units": { "type": "string", "minLength": 1 },
+          "layout": { "type": "string", "enum": ["cell", "node", "face", "scalar", "categories", "profile_points", "unavailable"] },
+          "truth": { "type": "string", "enum": ["PHYSICS", "DERIVED", "CONCEPTUAL_LEDGER", "VISUAL_AUX", "RESEARCH_METADATA", "UNAVAILABLE"] },
+          "source_field": { "type": "string", "minLength": 1 },
+          "display_transform": { "type": "string", "minLength": 1 },
+          "expected_length": { "type": "integer", "minimum": 0 },
+          "description": { "type": "string" }
+        }
+      }
+    },
+    "frames": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": ["frame_index", "physical_time_s", "animation_time_s", "channels", "ledger_snapshot", "source_step", "interpolated"],
+        "properties": {
+          "frame_index": { "type": "integer", "minimum": 0 },
+          "physical_time_s": { "type": "number" },
+          "animation_time_s": { "type": "number", "minimum": 0 },
+          "channels": { "type": "object" },
+          "ledger_snapshot": { "type": ["object", "null"] },
+          "source_step": { "type": ["integer", "string", "null"] },
+          "interpolated": { "type": "boolean" }
+        }
+      }
+    },
+    "ledger": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["status", "unit", "initial", "input", "output", "erosion", "deposition", "final", "residual", "closure_equation", "note"],
+      "properties": {
+        "status": { "type": "string", "enum": ["available", "unavailable", "conceptual"] },
+        "unit": { "type": ["string", "null"] },
+        "initial": { "type": ["number", "null"] },
+        "input": { "type": ["number", "null"] },
+        "output": { "type": ["number", "null"] },
+        "erosion": { "type": ["number", "null"] },
+        "deposition": { "type": ["number", "null"] },
+        "final": { "type": ["number", "null"] },
+        "residual": { "type": ["number", "null"] },
+        "closure_equation": { "type": ["string", "null"] },
+        "note": { "type": "string" }
+      }
+    },
+    "authenticity": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["truth_label", "calibration_status", "limitations"],
+      "properties": {
+        "truth_label": { "type": "string", "minLength": 1 },
+        "calibration_status": { "type": "string", "minLength": 1 },
+        "limitations": { "type": "array", "minItems": 1, "items": { "type": "string", "minLength": 1 } }
+      }
+    },
+    "provenance": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["parent_hash", "payload_hash", "exporter_version", "generated_at"],
+      "properties": {
+        "parent_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "payload_hash": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "exporter_version": { "type": "string", "minLength": 1 },
+        "generated_at": { "type": "string", "minLength": 1 },
+        "upstream_file_sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" }
+      }
+    },
+    "process_metadata": { "type": "object" }
+  }
+}

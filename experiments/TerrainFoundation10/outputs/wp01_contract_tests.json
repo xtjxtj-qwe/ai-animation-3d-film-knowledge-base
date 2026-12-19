@@ -1,0 +1,155 @@
+{
+  "generated_at": "2026-12-19T12:52:46.698Z",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "id": "CT-P1",
+      "name": "合法 Stage35 payload 通过",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "errors": [],
+      "checks": 51
+    },
+    {
+      "id": "CT-N1",
+      "name": "非法 schema_version 拒绝",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "schema $.schema_version: expected const \"stage35-visualization-v1\""
+      ],
+      "checks": 0
+    },
+    {
+      "id": "CT-N2",
+      "name": "字段缺失 scene_id 拒绝",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "schema $: missing required field scene_id"
+      ],
+      "checks": 0
+    },
+    {
+      "id": "CT-N3",
+      "name": "单位错误 cm 拒绝（身份表）",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "channel_units:sand_thickness_m: units cm != registry m",
+        "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed 8c9ab73dd011a1e65c095bd9f7707ca9935ab6b36e108b59e9bcd7f46237d083"
+      ],
+      "checks": 49
+    },
+    {
+      "id": "CT-N4",
+      "name": "布局错配 node 拒绝（身份表）",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "channel_layout:sand_thickness_m: layout node != registry cell",
+        "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed 8450e08eb4a81f348c370c5e58d0bcebf3d2356b8862999ad8ddf1d452011360"
+      ],
+      "checks": 49
+    },
+    {
+      "id": "CT-N5",
+      "name": "时间倒退拒绝",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "physical_time_strictly_increasing: physical_time_s must be strictly increasing",
+        "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed cfc4efd17a96d2644611e3ff2a0d687e1f8d5878d0f795bc61ac847224b319cd"
+      ],
+      "checks": 49
+    },
+    {
+      "id": "CT-N6",
+      "name": "payload 哈希错误拒绝",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "payload_hash_matches: payload_hash 0000000000000000000000000000000000000000000000000000000000000000 != computed 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0"
+      ],
+      "checks": 50
+    },
+    {
+      "id": "CT-N7",
+      "name": "账本篡改 final 拒绝（与末帧快照不一致）",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "ledger_final_matches_snapshot: ledger.final 12 != last snapshot 9.5"
+      ],
+      "checks": 50
+    },
+    {
+      "id": "CT-N8",
+      "name": "真实性标签漂移拒绝",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "truth_matches_source: authenticity PHYSICS_VALIDATED != source P2_EMPIRICAL_PROCESS",
+        "truth_no_forbidden_validation_label: must not claim physics/engineering validated"
+      ],
+      "checks": 49
+    },
+    {
+      "id": "CT-N9",
+      "name": "parent_hash 与 source hash 不一致拒绝",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "parent_hash_matches_source: parent_hash must equal source_data_hash"
+      ],
+      "checks": 50
+    },
+    {
+      "id": "CT-N10",
+      "name": "插值帧携带账本拒绝",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "interpolated_no_ledger:1: interpolated frame must not carry ledger_snapshot",
+        "ledger_final_matches_snapshot: ledger.final 9.5 != last snapshot 10"
+      ],
+      "checks": 50
+    },
+    {
+      "id": "CT-N11",
+      "name": "数组长度错配拒绝",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "channel_length:sand_thickness_m:0: length 3 != expected 4",
+        "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed 42e44f35412a4e98f2418010c67e3fb799d84cb9660613881b4a9753d6487c52"
+      ],
+      "checks": 49
+    },
+    {
+      "id": "CT-N12",
+      "name": "通道非有限/null 数值拒绝",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "errors": [
+        "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed 4ab4b0d5196d5ea485bb485e7eecb8fad82a2fa0bcecb3a123f6d92db8e55223"
+      ],
+      "checks": 50
+    }
+  ]
+}

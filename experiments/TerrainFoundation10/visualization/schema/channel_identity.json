@@ -1,0 +1,61 @@
+{
+  "schema": "stage35-channel-identity-v1",
+  "note": "Canonical channel identity per upstream process. Adapters must keep units/layout/truth/source_field/display_transform consistent with this registry; validator rejects drift.",
+  "channels": {
+    "stage29": {
+      "elevation_m": { "units": "m", "layout": "node", "truth": "PHYSICS", "source_field": "elevation_m", "display_transform": "identity" },
+      "slope_deg": { "units": "deg", "layout": "node", "truth": "DERIVED", "source_field": "scalar_fields.slope_deg", "display_transform": "identity" },
+      "aspect_deg": { "units": "deg", "layout": "node", "truth": "DERIVED", "source_field": "scalar_fields.aspect_deg", "display_transform": "identity" },
+      "d8_direction_code": { "units": "1", "layout": "node", "truth": "DERIVED", "source_field": "scalar_fields.d8_direction_code", "display_transform": "identity" },
+      "upstream_cell_count": { "units": "1", "layout": "node", "truth": "DERIVED", "source_field": "scalar_fields.upstream_cell_count", "display_transform": "identity" },
+      "contributing_area_m2": { "units": "m^2", "layout": "node", "truth": "DERIVED", "source_field": "scalar_fields.contributing_area_m2", "display_transform": "identity" },
+      "filled_elevation_m": { "units": "m", "layout": "node", "truth": "DERIVED", "source_field": "scalar_fields.filled_elevation_m", "display_transform": "identity" },
+      "fill_depth_m": { "units": "m", "layout": "node", "truth": "DERIVED", "source_field": "scalar_fields.fill_depth_m", "display_transform": "identity" }
+    },
+    "stage31": {
+      "elevation_before_m": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "fields.elevation_before_m", "display_transform": "identity" },
+      "elevation_after_m": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "fields.elevation_after_m", "display_transform": "identity" },
+      "fs": { "units": "1", "layout": "cell", "truth": "PHYSICS", "source_field": "fields.fs", "display_transform": "identity" },
+      "deposit_volume_m3": { "units": "m^3", "layout": "cell", "truth": "PHYSICS", "source_field": "fields.depositVolume_m3", "display_transform": "identity" }
+    },
+    "stage32": {
+      "sand_thickness_m": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "snapshots[].sandThickness_m", "display_transform": "identity" },
+      "bed_elevation_m": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "snapshots[].bedElevation_m", "display_transform": "identity" },
+      "surface_elevation_m": { "units": "m", "layout": "cell", "truth": "DERIVED", "source_field": "snapshots[].bedElevation_m + snapshots[].sandThickness_m", "display_transform": "identity (bed + sand; derived in adapter)" },
+      "wind_from_deg": { "units": "deg", "layout": "scalar", "truth": "PHYSICS", "source_field": "snapshots[].windFromDeg", "display_transform": "identity" },
+      "wind_toward_deg": { "units": "deg", "layout": "scalar", "truth": "PHYSICS", "source_field": "snapshots[].windTowardDeg", "display_transform": "identity" },
+      "flux_magnitude_kg_m_s": { "units": "kg/(m*s)", "layout": "cell", "truth": "PHYSICS", "source_field": "snapshots[].fluxMagnitude_kg_m_s", "display_transform": "identity" },
+      "erosion_m": { "units": "m", "layout": "cell", "truth": "DERIVED", "source_field": "max(previous.sandThickness_m - current.sandThickness_m, 0)", "display_transform": "identity (per-step thickness loss; derived in adapter)" },
+      "deposition_m": { "units": "m", "layout": "cell", "truth": "DERIVED", "source_field": "max(current.sandThickness_m - previous.sandThickness_m, 0)", "display_transform": "identity (per-step thickness gain; derived in adapter)" },
+      "centroid_x_m": { "units": "m", "layout": "scalar", "truth": "DERIVED", "source_field": "snapshots[].centroid.centroidX_m", "display_transform": "identity" },
+      "centroid_y_m": { "units": "m", "layout": "scalar", "truth": "DERIVED", "source_field": "snapshots[].centroid.centroidY_m", "display_transform": "identity" }
+    },
+    "stage33": {
+      "z_b": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "frames[].channels.z_b", "display_transform": "identity" },
+      "s": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "frames[].channels.s", "display_transform": "identity" },
+      "H": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "frames[].channels.H", "display_transform": "identity" },
+      "q_def": { "units": "m^2/s", "layout": "face", "truth": "PHYSICS", "source_field": "frames[].channels.q_def", "display_transform": "identity" },
+      "q_slide": { "units": "m^2/s", "layout": "face", "truth": "PHYSICS", "source_field": "frames[].channels.q_slide", "display_transform": "identity" },
+      "u_b": { "units": "m/s", "layout": "cell", "truth": "PHYSICS", "source_field": "frames[].channels.u_b", "display_transform": "identity" },
+      "SMB": { "units": "m/s", "layout": "cell", "truth": "PHYSICS", "source_field": "frames[].channels.SMB", "display_transform": "identity" },
+      "z_ELA": { "units": "m", "layout": "scalar", "truth": "PHYSICS", "source_field": "frames[].channels.z_ELA", "display_transform": "identity" },
+      "erosion_rate": { "units": "m/s", "layout": "cell", "truth": "PHYSICS", "source_field": "frames[].channels.erosion_rate", "display_transform": "identity" },
+      "delta_z_b": { "units": "m", "layout": "cell", "truth": "DERIVED", "source_field": "frames[].channels.delta_z_b", "display_transform": "identity" },
+      "V_transit": { "units": "m^3", "layout": "scalar", "truth": "CONCEPTUAL_LEDGER", "source_field": "frames[].channels.V_transit", "display_transform": "identity" },
+      "V_deposit": { "units": "m^3", "layout": "categories", "truth": "CONCEPTUAL_LEDGER", "source_field": "frames[].channels.V_deposit", "display_transform": "identity" },
+      "V_export": { "units": "m^3", "layout": "scalar", "truth": "CONCEPTUAL_LEDGER", "source_field": "frames[].channels.V_export", "display_transform": "identity" }
+    },
+    "stage34": {
+      "shoreline_xs_m": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "shoreline.xs", "display_transform": "identity" },
+      "shoreline_erosion_m": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "shoreline.erosion", "display_transform": "identity" },
+      "shoreline_deposition_m": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "shoreline.deposition", "display_transform": "identity" },
+      "shoreline_dxs_m": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "shoreline.dxs", "display_transform": "identity" },
+      "beach_profile_xc_m": { "units": "m", "layout": "profile_points", "truth": "PHYSICS", "source_field": "beach_profile.xc", "display_transform": "identity" },
+      "beach_profile_z_m": { "units": "m", "layout": "profile_points", "truth": "PHYSICS", "source_field": "beach_profile.z", "display_transform": "identity" },
+      "wave_hs_m": { "units": "m", "layout": "scalar", "truth": "PHYSICS", "source_field": "wave_conditions.Hs", "display_transform": "identity" },
+      "wave_theta_wave_deg": { "units": "deg", "layout": "scalar", "truth": "PHYSICS", "source_field": "wave_conditions.theta_wave_deg", "display_transform": "identity" },
+      "wave_alpha_b_deg": { "units": "deg", "layout": "scalar", "truth": "PHYSICS", "source_field": "wave_conditions.alpha_b_deg", "display_transform": "identity" },
+      "transport_q_bulk_m3_s": { "units": "m^3/s", "layout": "face", "truth": "PHYSICS", "source_field": "transport.Q_bulk", "display_transform": "identity" }
+    }
+  }
+}
