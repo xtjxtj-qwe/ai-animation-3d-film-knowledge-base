@@ -3,6 +3,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { startSession, EXP_DIR, sleep } from './browser_harness.mjs';
+import { timelineMotionPass } from './stage25_review_fix_helpers.mjs';
 
 const outDir = path.join(EXP_DIR, 'renders', 'stage25', 'views');
 fs.mkdirSync(outDir, { recursive: true });
@@ -66,7 +67,7 @@ try {
         window.BRIDGE25.setScene('${sid}');
         return { a0: a0.assembly.state, a5: a5.assembly.state, a1: a1.assembly.state, d: d.assembly.state, moved0: pr0, moved5: pr5, moved1: pr1, diff_dis25_vs_as50: diff };
       })()`);
-      addCheck('assembly_demo', sid, '装配/拆解演示（构件真实位移）', 'setAssemblyState 0/0.5/1 与 disassemble 0.25 比较 meshPositions', 'p=0 全部离位(moved>0)，p=1 全部归位(moved=0)，0.5 中间态，disassemble(0.25) 与 assemble(0.5) 有节点不同', asmTest, asmTest.moved0 > 0 && asmTest.moved1 === 0 && asmTest.a0.state_label === 'separated' && asmTest.a1.state_label === 'assembled' && asmTest.diff_dis25_vs_as50 > 0, 'meshPositions() 与 assembly_state');
+      addCheck('assembly_demo', sid, '装配/拆解演示（构件真实位移）', 'setAssemblyState 0/0.5/1 与 disassemble 0.25 比较 meshPositions', 'p=0 存在离位(moved>0；桥梁主体构件应离位，静态环境占位可保持原位)，p=1 全部归位(moved=0)，0.5 中间态，disassemble(0.25) 与 assemble(0.5) 有节点不同', asmTest, asmTest.moved0 > 0 && asmTest.moved1 === 0 && asmTest.a0.state_label === 'separated' && asmTest.a1.state_label === 'assembled' && asmTest.diff_dis25_vs_as50 > 0, 'meshPositions() 与 assembly_state');
       await session.evaluate(`window.BRIDGE25.setExplode(0)`);
     }
 
@@ -83,7 +84,7 @@ try {
           const i3 = window.BRIDGE25.setTime(d); const p3 = window.BRIDGE25.probe();
           return { d, tm, moved0: p0.movedMeshes, movedMid: p2.movedMeshes, movedEnd: p3.movedMeshes, timeline: i2.timeline };
         })()`);
-        addCheck('timeline_motion', sid, `时间轴对象运动（${src}）`, 'setTime(0/中点/末)', '中点存在 movedMeshes>0 且末态与初态不同（末态多数构件回落至静止位）', tl, tl.movedMid > 0, 'probe().movedMeshes');
+        addCheck('timeline_motion', sid, `时间轴对象运动（${src}）`, 'setTime(0/中点/末)', '动画：初态 movedMeshes=0、中点>0、末态=0；施工：初态 movedMeshes>0（初始安装位）、中点>0、末态=0（全部归位）', tl, timelineMotionPass(tl, src), 'probe().movedMeshes');
         if (sid === 'ANIM' && src === 'animation' || sid === 'CMP' && src === 'animation') {
           const ctl = await session.evaluate(`(() => {
             window.BRIDGE25.setTimelineSource('animation');

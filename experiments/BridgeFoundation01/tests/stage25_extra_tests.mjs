@@ -11,6 +11,7 @@ const B25 = global.BRIDGEPARAMS25;
 const Seq = require('../src/core/stage25/generic/construction_sequence.js');
 const Asm = require('../src/core/stage25/generic/assembly_system.js');
 const Kin = require('../src/core/stage25/generic/kinematics.js');
+import { asmStatePass, overridePass } from './stage25_review_fix_helpers.mjs';
 
 const lines = [];
 const log = (...a) => { const s = a.join(' '); lines.push(s); console.log(s); };
@@ -33,12 +34,13 @@ for (const [key, val, sid] of invalidCases) {
   const r = Model.validateParams(sid, { variant: 'standard', overrides: { [key]: val } });
   add('boundary', `BND-${sid}-${key}-${val}`, `${sid} 参数 ${key} 非法值应被拒绝`, `validateParams(${sid}, {overrides:{${key}:${val}}})`, 'ok=false 且 errors 非空', { ok: r.ok, errors: (r.errors || r.errors_list || []).slice ? (r.errors || []).slice(0, 2) : r.errors }, r.ok === false, 'config/stage25_params.js validate + model25.validateParams');
 }
-/* 合法覆盖应被接受并改变参数与哈希 */
+/* 合法覆盖应被接受并改变参数与哈希（读取 validateParams 真实返回值，不再硬编码 ok=true） */
 for (const sid of Model.SCENE_IDS) {
   const base = Model.build(sid, { variant: 'standard' });
   const ov = { pavement_thickness_mm: (base.params.pavement_thickness_mm || 100) + 10 };
+  const vr = Model.validateParams(sid, { variant: 'standard', overrides: ov });
   const mod = Model.build(sid, { variant: 'standard', overrides: ov });
-  add('boundary', `OVR-${sid}`, `${sid} 合法参数覆盖生效`, `build(${sid}, {overrides:${JSON.stringify(ov)}})`, 'validateParams ok=true 且 hash 与基线不同、构件数一致', { ok: true, baseHash: base.hash, overrideHash: mod.hash, sameComponents: mod.components.length === base.components.length }, mod.hash !== base.hash && mod.components.length === base.components.length, 'model25.build');
+  add('boundary', `OVR-${sid}`, `${sid} 合法参数覆盖生效`, `validateParams + build(${sid}, {overrides:${JSON.stringify(ov)}})`, 'validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致', { validateParamsOk: vr.ok, errors: (vr.errors || []).slice(0, 2), baseHash: base.hash, overrideHash: mod.hash, sameComponents: mod.components.length === base.components.length }, overridePass(vr, base, mod), 'model25.validateParams/build');
 }
 
 /* 2. 哈希与确定性 */
@@ -121,7 +123,7 @@ for (const [sid, et] of envChecks) {
   const rel = Model.relationsFor(M.ASM, 'ASM-P1-CAP', 'support').length;
   add('api_contract', 'API-QUERY-REL', 'query/relationsFor 查询接口正常', 'query(DECK,{layer:waterproof}) 与 relationsFor(ASM-P1-CAP,support)', '均 >0', { q, rel }, q > 0 && rel > 0, 'model25.query/relationsFor');
   const st = Model.applyAssemblyState(M.ASM, { mode: 'sequence', direction: 'assemble', progress: 0.5 });
-  add('api_contract', 'API-ASM-STATE', 'applyAssemblyState 返回装配状态元数据', 'applyAssemblyState(ASM, progress 0.5)', 'state_label 存在且 0<assembled_count<total', st.assembly_state, ['assembling', 'assembled', 'separating', 'separated'].includes(st.assembly_state.state_label) && st.assembly_state.assembled_count >= 0, 'model25.applyAssemblyState');
+  add('api_contract', 'API-ASM-STATE', 'applyAssemblyState 返回装配状态元数据', 'applyAssemblyState(ASM, progress 0.5)', 'state_label=assembling 且 0<assembled_count<total', st.assembly_state, asmStatePass(st.assembly_state), 'model25.applyAssemblyState');
 }
 
 /* 5. 真实性标签约束 */

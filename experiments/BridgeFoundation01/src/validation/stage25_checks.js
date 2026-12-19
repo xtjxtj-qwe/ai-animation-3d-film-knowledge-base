@@ -359,14 +359,14 @@
       if (!(pch.includes('pier_column') && pch.includes('pile_cap'))) errs.push('pier_chain:' + pch.join('>'));
       return errs.length ? F(errs.slice(0, 6).join(';')) : P(`父子层级无环，最大深度 ${maxD}；桥面板链 ${ch.slice(0, 4).join(' ← ')}；盖梁链 ${pch.slice(0, 4).join(' ← ')}`);
     } },
-    { id: 'A03', title: '局部坐标/世界坐标/局部坐标系一致（world = parent.world + local）', scope: 'assembly', run: c => {
+    { id: 'A03', title: '局部坐标/世界坐标一致性（派生字段自洽：world = parent.world + local；非独立几何验证）', scope: 'assembly', run: c => {
       const asm = c.model.assembly_system, byId = new Map(asm.nodes.map(n => [n.node_id, n])), errs = [];
       for (const n of asm.nodes) {
         const exp = n.parent_id ? [byId.get(n.parent_id).world_position_mm[0] + n.local_position_mm[0], byId.get(n.parent_id).world_position_mm[1] + n.local_position_mm[1], byId.get(n.parent_id).world_position_mm[2] + n.local_position_mm[2]] : n.local_position_mm;
         if (!vclose(exp, n.world_position_mm)) errs.push('local_world:' + n.node_id);
         if (!n.local_frame || !Array.isArray(n.local_frame.axes.x) || !n.world_frame || !Array.isArray(n.world_frame.axes.z)) errs.push('frame:' + n.node_id);
       }
-      return errs.length ? F(errs.slice(0, 6).join(';')) : P('全部节点 world = parent.world + local（±0.5 mm），local_frame / world_frame 轴系字段完备');
+      return errs.length ? F(errs.slice(0, 6).join(';')) : P('全部节点派生字段 world = parent.world + local（±0.5 mm），local_frame / world_frame 轴系字段完备；本项为派生字段一致性检查，不构成独立几何测量（连接端点/关键节点几何对位见 A04/A06）');
     } },
     { id: 'A04', title: '连接端点与约束满足（装配态 coincident / parent_child 偏差 ≤ TOL）', scope: 'assembly', run: c => {
       const asm = c.model.assembly_system, res = Asm.checkConstraints(asm, {});
@@ -542,14 +542,14 @@
     { id: 'C06', title: '构件运动起终点正确（初始位=阶段初始位置，终点=静止位）且轨迹连续无跳变', scope: 'construction', run: c => {
       const seq = c.model.construction, errs = [];
       for (const s of seq.stages) {
-        if (!s.components.length) continue;
-        const cid = s.components[0];
-        const comp = c.byId[cid];
-        const win = (s.component_windows || {})[cid] || [0, 1];
-        const pEnd = Seq.trajectoryPosition(s, cid, 1), pStart = Seq.trajectoryPosition(s, cid, 0);
-        if (!vclose(pStart, s.initial_positions_mm[cid], 1)) errs.push('traj_start:' + s.stage_id);
-        if (!vclose(pEnd, s.target_positions_mm[cid], 1)) errs.push('traj_end:' + s.stage_id);
-        if (!vclose(pEnd, comp.center, 1)) errs.push('traj_rest:' + s.stage_id);
+        for (const cid of s.components) {
+          const comp = c.byId[cid];
+          if (!comp) { errs.push('missing_comp:' + s.stage_id + ':' + cid); continue; }
+          const pEnd = Seq.trajectoryPosition(s, cid, 1), pStart = Seq.trajectoryPosition(s, cid, 0);
+          if (!vclose(pStart, s.initial_positions_mm[cid], 1)) errs.push('traj_start:' + s.stage_id + ':' + cid);
+          if (!vclose(pEnd, s.target_positions_mm[cid], 1)) errs.push('traj_end:' + s.stage_id + ':' + cid);
+          if (!vclose(pEnd, comp.center, 1)) errs.push('traj_rest:' + s.stage_id + ':' + cid);
+        }
       }
       const dt = 0.05; let maxStep = 0, maxId = '', prev = null;
       const over = [];
@@ -584,7 +584,7 @@
         prev = r;
       }
       if (over.length) errs.push('jump:' + over.slice(0, 3).join(','));
-      return errs.length ? F(errs.slice(0, 6).join(';')) : P(`各阶段轨迹 p=0 等于初始位置、p=1 等于目标位置=构件静止位；Δt=0.05 s 采样最大单步位移 ${maxStep.toFixed(1)} mm（${maxId}），每构件单步位移不超过按其轨迹总行程/窗口时长推导的解析上限（×1.7 平滑系数 + 5 mm）`);
+      return errs.length ? F(errs.slice(0, 6).join(';')) : P(`各阶段全部参与构件轨迹 p=0 等于初始位置、p=1 等于目标位置=构件静止位；Δt=0.05 s 采样最大单步位移 ${maxStep.toFixed(1)} mm（${maxId}），每构件单步位移不超过按其轨迹总行程/窗口时长推导的解析上限（×1.7 平滑系数 + 5 mm）`);
     } },
     { id: 'C07', title: '施工阶段运动为真实构件位移（非镜头/非静态）：逐阶段采样验证位移发生', scope: 'construction', run: c => {
       const seq = c.model.construction, errs = [], movedStages = [];
@@ -730,9 +730,13 @@
       const edge = Kin.evaluateTimeline(tl, win[0]);
       const edgeDiff = vlen(vsub(edge.object_offsets[con.follower_id], beforeOff));
       if (edgeDiff > TOL) errs.push('discontinuity_at_window_start:' + edgeDiff.toFixed(1));
-      const after = Kin.evaluateTimeline(tl, Math.min(tl.duration_s, win[1] + 0.05));
-      if (Math.abs(win[1] + 0.05 - tl.duration_s) > 1e-6 && after.active_constraints.includes(con.constraint_id)) errs.push('active_after_window');
-      return errs.length ? F(errs.slice(0, 6).join(';')) : P(`约束 ${con.constraint_id}：leader=${con.leader_id} follower=${con.follower_id}，窗口 [${win[0]},${win[1]}] s 内偏移差 ≤ ${TOL} mm；窗口前后未激活；窗口起点边界位移跳变 ${edgeDiff.toFixed(3)} mm`);
+      const afterT = Math.min(tl.duration_s, win[1] + 0.05);
+      const after = Kin.evaluateTimeline(tl, afterT);
+      if (afterT > win[1] + 1e-9 && after.active_constraints.includes(con.constraint_id)) errs.push('active_after_window');
+      const edgeEnd = Kin.evaluateTimeline(tl, win[1]);
+      const edgeEndDiff = vlen(vsub(edgeEnd.object_offsets[con.follower_id], after.object_offsets[con.follower_id]));
+      if (afterT > win[1] + 1e-9 && edgeEndDiff > TOL) errs.push('discontinuity_at_window_end:' + edgeEndDiff.toFixed(1));
+      return errs.length ? F(errs.slice(0, 6).join(';')) : P(`约束 ${con.constraint_id}：leader=${con.leader_id} follower=${con.follower_id}，窗口 [${win[0]},${win[1]}] s 内偏移差 ≤ ${TOL} mm；窗口前后未激活；窗口起点边界位移跳变 ${edgeDiff.toFixed(3)} mm，窗口终点边界位移跳变 ${edgeEndDiff.toFixed(3)} mm`);
     } },
     { id: 'T07', title: '事件触发与阶段切换（phase / stage_switch / explode / camera_motion）', scope: 'animation', run: c => {
       const tl = c.model.animation, errs = [];
@@ -865,7 +869,7 @@
       if (env.roads.ids.left.length < 8 || env.roads.ids.right.length < 8) errs.push('road_ids_few');
       const rel = c.model.relations.filter(r => r.contact === 'approach_interface');
       if (rel.length < 2) errs.push('approach_rel_few:' + rel.length);
-      return errs.length ? F(errs.slice(0, 6).join(';')) : P(`左引道 x∈[${left.x_from_mm},${left.x_to_mm}] 纵坡 ${(left.grade * 100).toFixed(2)}%，右引道 x∈[${right.x_from_mm},${right.x_to_mm}] 纵坡 ${(right.grade * 100).toFixed(2)}%；桥端中心高程=0（桥面基准，误差 ≤ 0.5 mm）；路幅 ${left.cross_section.total_width_mm} mm = 桥面行车道宽；横坡 ${left.cross_section.cross_slope}；引道-桥台接口关系 ${rel.length} 条`);
+      return errs.length ? F(errs.slice(0, 6).join(';')) : P(`左引道 x∈[${left.x_from_mm},${left.x_to_mm}] 纵坡 ${(left.grade * 100).toFixed(2)}%，右引道 x∈[${right.x_from_mm},${right.x_to_mm}] 纵坡 ${(right.grade * 100).toFixed(2)}%；桥端中心高程=0（桥面基准，误差 ≤ 0.5 mm）；路幅 ${left.cross_section.total_width_mm} mm = 桥面行车道宽；横坡 left=${left.cross_slope} / right=${right.cross_slope}；引道-桥台接口关系 ${rel.length} 条`);
     } },
     { id: 'E06', title: '引道与地形关系：引道外端落在地形上、沿程不埋入地形', scope: 'env', run: c => {
       const env = c.model.environment, terr = env.terrain, errs = [];
