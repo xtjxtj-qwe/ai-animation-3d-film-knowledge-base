@@ -1,9 +1,9 @@
 # Stage33 测试执行摘要（自动生成）
 
 - 环境: Node v22.23.4 / win32 / x64
-- 时间: 2026-12-19T05:33:04.545Z
-- 总计: 58 项
-- PASS: 55
+- 时间: 2026-12-19T05:50:19.513Z
+- 总计: 61 项
+- PASS: 58
 - NOT_RUN: 3
 
 | 编号 | 名称 | 状态 | 检查数 | 失败数 |
@@ -60,9 +60,12 @@
 | M6-SCHEMA-VALIDATOR | FIX-01 JSON Schema 真正验证：schema 驱动正向/负向 | PASS | 5 | 0 |
 | M6-EXPORT-STRICT | FIX-01 缺失数据拒绝与合法零值契约 | PASS | 3 | 0 |
 | M6-TIME-STRICT | FIX-01 时间序列与标记严格校验 | PASS | 2 | 0 |
+| M6-FIX03-STRICT | FIX-03 Gate B/C：逐通道来源策略与六项时间元数据严格校验 | PASS | 4 | 0 |
 | BLENDER-STATIC | FIX-01 Blender 脚本静态检查：逐帧顶点、拓扑、时间元数据、单位 | PASS | 8 | 0 |
 | BLENDER-DATA-CHECK | FIX-01 Blender 纯 Python 数据校验（无需 bpy） | PASS | 4 | 0 |
 | BLENDER-IMPORT | Blender 实际导入（生成 .blend 与关键帧） | NOT_RUN | 0 | 0 |
-| M6-DUAL-FIXTURES | FIX-02 共享样本：合法/非法 JSON 双端判断一致 | PASS | 6 | 0 |
+| M6-DUAL-FIXTURES | FIX-02 共享样本：合法/非法 JSON 双端判断一致 | PASS | 19 | 0 |
 | M6-DUAL-NEGATIVE | FIX-02 21 类非法输入双端一致拒绝 | PASS | 21 | 0 |
 | M6-DUAL-POSITIVE | FIX-02 合法样例：13 通道/模块关闭零值/插值显示帧双端通过 | PASS | 3 | 0 |
+| M6-DUAL-FIX03-ROBUSTNESS | FIX-03 畸形结构/类型边界：Python 不崩溃且双端一致拒绝 | PASS | 32 | 0 |
+| M6-PY-INPUT-ERROR | FIX-03 文件/JSON 解码错误返回清晰输入错误，不冒充校验通过 | PASS | 2 | 0 |

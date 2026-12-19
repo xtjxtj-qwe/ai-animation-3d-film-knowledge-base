@@ -215,11 +215,30 @@ FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗
 
 所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
 
-## 14. 关联
+## 14. TASK-STAGE33-03-FIX-03-FINAL 进展（双端验证器最终加固）
+
+分支 `learning/terrain-foundation-08-v12-m6-fix03-final`；基线 `c12f065d`；不改 M1–M5 求解器、V12 数值结果、main 与 Stage26–32 归档成果，不关闭/合并/重编号历史 GAP。
+
+| 审核问题 | 修复结果 | 仍未满足（保持 OPEN） |
+|---|---|---|
+| Python 畸形结构输入可能抛未处理异常 | 通道名非空字符串/唯一身份防御；帧、channels、channel_sources、grid、modules、time_scale、末帧全路径 guard；输入错误结构化；32 类畸形/类型边界双端拒绝且 Python 无崩溃 | 第三方 JSON Schema validator 与外部专家审阅未完成；Blender 本体未安装 |
+| 来源策略未逐通道绑定 | `CHANNEL_IDENTITY.json` 为 13 通道逐一定义 `allowed_source_policies`；JS/Python/Schema 均从唯一身份文件读取；`z_ELA` 等通道冒用他通道契约被双端拒绝 | 新增通道仍需同步更新唯一身份源；不替代真实来源审计 |
+| 时间元数据完整性不足 | 六项元数据强制存在/类型/有限；映射关系与逐帧索引/布尔类型统一容差校验；新增缺失 t_start/t_end、非法 duration/acceleration 负向 fixture | 真实物理时间来源仍为求解器快照，不做外部观测对照 |
+| 新增边界样本缺少共享证据 | 真实载荷复制生成 13 类新负向 fixture（原 6 类保留）；19 类 fixture + 21 类原负向 + 32 类畸形边界 + 3 组正向双端一致 | 共享样本不替代真实冰川数据与独立科学审核 |
+
+全量回归：**61 项 = 58 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。三项 NOT_RUN 为原始 V12 占位、V12-CISM、Blender 实际导入，均不计入 PASS。V12-BUELER-1D 仍单独 PASS（32 项），不代表原始 V12 整体 PASS。新增候选观察（不分配编号）：
+
+- 逐通道来源策略必须在唯一身份文件维护；Schema `x-semantic` 只接受该文件登记的版本。
+- `bool` 在 Python/JS 中均不得充当整数、浮点或物理量；JSON 中 `true/false` 必须显式拒绝。
+- 文件读取/JSON 解码错误返回 `INPUT_ERROR`，不能与物理校验 `ok=true` 混淆。
+
+所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
+
+## 15. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`
 - 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`
 - 工具/文献：`STAGE33_TOOLS.md`、`STAGE33_REFERENCES.md`
 - V12：`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`
-- M6：`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_FIX02_REPORT.md`
+- M6：`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_FIX02_REPORT.md`、`STAGE33_FIX03_REPORT.md`
 - 实现/测试：`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`、`outputs/m6_test_log.json`、`outputs/blender_static_log.json`、`outputs/m6_dual_validation_log.json`

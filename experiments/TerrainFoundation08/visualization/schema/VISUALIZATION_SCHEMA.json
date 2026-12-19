@@ -124,6 +124,7 @@
         "channel_sources": {
           "type": "object",
           "additionalProperties": false,
+          "x-semantic": "stage33-m6-source-policies-v1",
           "required": ["z_b", "s", "H", "q_def", "q_slide", "u_b", "SMB", "z_ELA", "erosion_rate", "delta_z_b", "V_transit", "V_deposit", "V_export"],
           "properties": {
             "z_b": { "$ref": "#/definitions/source_policy" },

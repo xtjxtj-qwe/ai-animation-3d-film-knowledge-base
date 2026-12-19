@@ -4,16 +4,16 @@
     "truth_label": "P2_TEACHING_APPROXIMATION",
     "status": "DUAL_END_CONSISTENCY_ONLY"
   },
-  "total": 3,
+  "total": 5,
   "byStatus": {
-    "PASS": 3
+    "PASS": 5
   },
   "records": [
     {
       "id": "M6-DUAL-FIXTURES",
       "name": "FIX-02 共享样本：合法/非法 JSON 双端判断一致",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:31:03.352Z",
+      "executed_at": "2026-12-19T05:48:26.073Z",
       "checks": [
         {
           "desc": "valid_payload.json: 双端均通过",
@@ -121,19 +121,267 @@
               ]
             }
           }
+        },
+        {
+          "desc": "channel_name_array.json: 双端均拒绝且类别=CHANNEL_IDENTITY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "CHANNEL_IDENTITY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "CHANNEL_IDENTITY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "channel_name_object.json: 双端均拒绝且类别=CHANNEL_IDENTITY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "CHANNEL_IDENTITY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "CHANNEL_IDENTITY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "channel_name_boolean.json: 双端均拒绝且类别=CHANNEL_IDENTITY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "CHANNEL_IDENTITY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "CHANNEL_IDENTITY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "numeric_string.json: 双端均拒绝且类别=NONFINITE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "NONFINITE",
+                "LEDGER"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "NONFINITE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "numeric_boolean.json: 双端均拒绝且类别=NONFINITE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "NONFINITE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "NONFINITE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "frame_index_boolean.json: 双端均拒绝且类别=STRUCTURE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "STRUCTURE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "malformed_last_frame.json: 双端均拒绝且类别=STRUCTURE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING",
+                "STRUCTURE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "missing_physical_time_start.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "missing_physical_time_end.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_animation_duration.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_acceleration_ratio.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "wrong_but_allowed_source_policy.json: 双端均拒绝且类别=SOURCE_POLICY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "SOURCE_POLICY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "SOURCE_POLICY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "malformed_channel_sources.json: 双端均拒绝且类别=SOURCE_POLICY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "SOURCE_POLICY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "SOURCE_POLICY"
+              ]
+            }
+          }
         }
       ],
       "error": null,
       "metrics": {
-        "consistent_fixtures": 6,
-        "total_fixtures": 6
+        "consistent_fixtures": 19,
+        "total_fixtures": 19
       }
     },
     {
       "id": "M6-DUAL-NEGATIVE",
       "name": "FIX-02 21 类非法输入双端一致拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:31:05.524Z",
+      "executed_at": "2026-12-19T05:48:32.205Z",
       "checks": [
         {
           "desc": "q_def 含 NaN",
@@ -297,6 +545,7 @@
           "pass": true,
           "detail": {
             "js": [
+              "SCHEMA",
               "SOURCE_POLICY"
             ],
             "py": [
@@ -415,7 +664,7 @@
       "id": "M6-DUAL-POSITIVE",
       "name": "FIX-02 合法样例：13 通道/模块关闭零值/插值显示帧双端通过",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:31:14.097Z",
+      "executed_at": "2026-12-19T05:48:40.802Z",
       "checks": [
         {
           "desc": "模块关闭时按契约输出零值双端通过",
@@ -441,7 +690,493 @@
       ],
       "error": null,
       "metrics": {
-        "temp_dir": "E:\\Temp\\stage33-dual-vMXeoQ"
+        "temp_dir": "E:\\Temp\\stage33-dual-eY47fA"
+      }
+    },
+    {
+      "id": "M6-DUAL-FIX03-ROBUSTNESS",
+      "name": "FIX-03 畸形结构/类型边界：Python 不崩溃且双端一致拒绝",
+      "status": "PASS",
+      "executed_at": "2026-12-19T05:48:41.981Z",
+      "checks": [
+        {
+          "desc": "frame=null",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "frame=number",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "frame=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "frame=array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "channels=array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "LAYOUT",
+              "NONFINITE"
+            ],
+            "py": [
+              "LAYOUT",
+              "NONFINITE",
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "channel_sources=array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "SOURCE_POLICY"
+            ],
+            "py": [
+              "SOURCE_POLICY"
+            ]
+          }
+        },
+        {
+          "desc": "last_frame=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "earlier_final_with_malformed_last",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "grid missing",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "NONFINITE",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT",
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "grid=array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "NONFINITE",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT",
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "grid=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "NONFINITE",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT",
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "parameter_set=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "modules=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "time_scale=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "STRUCTURE",
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "acceleration_ratio=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "channel element null",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel element number",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel element bool",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel element array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel name empty",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel name unknown",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel name duplicate",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "frame_index=True",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "source_step=False",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "bool in H array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE",
+              "LEDGER"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "bool in q_def array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "V_ice=True",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "V_deposit=False",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "acceleration_ratio=True",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "is_final=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "interpolated=number",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "V_deposit partial zero contract",
+          "pass": true,
+          "detail": {
+            "js": [
+              "ZERO_CONTRACT"
+            ],
+            "py": [
+              "ZERO_CONTRACT"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rejected_both_ends": 32,
+        "python_structured": 32,
+        "total_cases": 32
+      }
+    },
+    {
+      "id": "M6-PY-INPUT-ERROR",
+      "name": "FIX-03 文件/JSON 解码错误返回清晰输入错误，不冒充校验通过",
+      "status": "PASS",
+      "executed_at": "2026-12-19T05:48:52.647Z",
+      "checks": [
+        {
+          "desc": "不存在文件返回结构化输入错误",
+          "pass": true,
+          "detail": {
+            "categories": [
+              "INPUT_ERROR"
+            ],
+            "errors": [
+              "INPUT_ERROR: 可视化数据文件读取或 JSON 解码失败: [Errno 2] No such file or directory: 'E:\\\\Temp\\\\stage33-dual-eY47fA\\\\does_not_exist.json'"
+            ]
+          }
+        },
+        {
+          "desc": "JSON 解码失败返回结构化输入错误",
+          "pass": true,
+          "detail": {
+            "categories": [
+              "INPUT_ERROR"
+            ],
+            "errors": [
+              "INPUT_ERROR: 可视化数据文件读取或 JSON 解码失败: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "input_error_cases": 2
       }
     }
   ]

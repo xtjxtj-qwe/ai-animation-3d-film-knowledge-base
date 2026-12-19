@@ -92,8 +92,17 @@
 - **唯一身份源**：`visualization/schema/CHANNEL_IDENTITY.json` 定义 13 个通道的 `name/layout/units/truth/source_field`、合法来源枚举、零值契约白名单、solver-only 与 derived-only 列表。`channel_identity.mjs` 为 JS 端读取入口；导出器 `CHANNELS` / `MODULE_ZERO_CONTRACT` 不再在 exporter 内重复定义。
 - **Schema 语义约束**：`data_channels` 增加 `uniqueItemProperties:["name"]` 与 `x-semantic:"stage33-m6-channels-v1"`；验证器实际解释执行语义，不允许通道重名、遗漏、单位/布局/真实性标签漂移或 `source_field` 与通道身份错配。
 - **来源契约**：`q_def` 必须来自 `solver-field`；`delta_z_b` 必须来自 `derived-from-solver-fields`；`z_b/s/H` 等几何通道不得使用沉积/滑动模块关闭的 `contract-zero:*`；插值帧全部标 `interpolated:display-only`，非插值帧禁止该标签。
-- **双端一致性**：JS `validatePayloadDetailed()` 与 Blender Python `validate_payload()` 对同一份 JSON 执行同口径检查，错误均带类别；共享样本目录 `tests/fixtures/m6_validation/` 包含 1 合法 + 5 非法 fixture，另有 21 类逐项非法输入与 3 组正向输入，两端判断必须一致。
+- **双端一致性**：JS `validatePayloadDetailed()` 与 Blender Python `validate_payload()` 对同一份 JSON 执行同口径检查，错误均带类别；共享样本目录 `tests/fixtures/m6_validation/` 在 FIX-02 的 1 合法 + 5 非法 fixture 基础上，FIX-03 新增 13 类负向 fixture，共 1 合法 + 18 非法；另有 21 类逐项非法输入、3 组正向输入与 32 类畸形结构/类型边界，两端判断必须一致。
 - 非有限值样本：标准 JSON 无 `NaN`/`Infinity` 字面量，fixture 用 `null` 或字符串哨兵表示被禁止值；JS 内存测试另用真实 `NaN`/`Infinity`。两端均拒绝，不伪造物理模拟结果。
+
+## 4.3 FIX-03 逐通道来源策略与时间元数据
+
+- **逐通道来源策略**：`CHANNEL_IDENTITY.json` 为每个通道定义 `allowed_source_policies`，不再只依赖全局 `source_policies`、`solver_only_channels`、`derived_only_channels` 的叠加推断。`z_b/s/H/q_def/z_ELA` 只允许 `solver-field`；`delta_z_b` 只允许 `derived-from-solver-fields`；`q_slide/u_b/SMB/erosion_rate/V_transit/V_deposit/V_export` 才可按身份使用对应 `contract-zero:*`；所有通道在插值帧只允许 `interpolated:display-only`。
+- **载荷投影**：`data_channels` 只携带六项身份字段（`name/source_field/units/layout/meaning/truth`），来源策略保留在唯一身份文件中，不重复写入载荷；导出器 `DATA_CHANNELS` 与 Schema 均按此口径。
+- **Schema 语义分发**：`channel_sources` 增加 `x-semantic:"stage33-m6-source-policies-v1"`；语义版本只能来自唯一身份文件，验证器不维护第二套规则。
+- **时间元数据**：`physical_time.t_start_s/t_end_s`、`animation_time.frame_count/frame_duration_s/total_duration_s`、`time_scale.acceleration_ratio` 六项必须存在、类型正确且有限；`t_start_s == frames[0].physical_time_s`、`t_end_s == frames[-1].physical_time_s`、`frame_count == len(frames)`、`total_duration_s == frame_count × frame_duration_s`、每帧 `animation_time_s == physical_time_s / acceleration_ratio`，统一 `abs_tol=1e-9`。
+- **类型边界**：`bool` 不得作为整数/浮点或物理量；`frame_index`、`source_step` 必须为非布尔整数；`is_final`/`interpolated` 必须为布尔；`V_deposit` 必须且仅含 `ground/lateral/terminal/outwash` 四类。
+- **Python 异常安全**：畸形通道名、帧结构、网格/时间配置、末帧非对象均返回结构化 `ok=false`；文件读取与 JSON 解码错误以 `INPUT_ERROR` 返回，不冒充物理校验通过。
 
 ## 5. 显示映射规则
 
@@ -138,7 +147,7 @@
 - 验证状态与残差：`outputs/visualization/m6_demo_visualization.json` → `validation_status`。
 - 场景实现与证据：`STAGE33_M6_VISUALIZATION.md`。
 - Schema 原文：`visualization/schema/VISUALIZATION_SCHEMA.json`；验证器：`visualization/schema/schema_validator.mjs`；唯一通道身份源：`visualization/schema/CHANNEL_IDENTITY.json`。
-- FIX-01 修复报告：`STAGE33_FIX01_REPORT.md`；FIX-02 修复报告：`STAGE33_FIX02_REPORT.md`。双端测试：`tests/m6_dual_validation.mjs`、`tests/fixtures/m6_validation/`。
+- FIX-01 修复报告：`STAGE33_FIX01_REPORT.md`；FIX-02 修复报告：`STAGE33_FIX02_REPORT.md`；FIX-03 修复报告：`STAGE33_FIX03_REPORT.md`。双端测试：`tests/m6_dual_validation.mjs`、`tests/fixtures/m6_validation/`。
 
 ## 9. 禁止表述
 

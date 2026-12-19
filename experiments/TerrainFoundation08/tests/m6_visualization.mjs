@@ -7,9 +7,12 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { normalizeConfig, requireValid } from '../src/config.mjs';
 import { Glacier1D } from '../src/solver.mjs';
-import { exportFromResult, validatePayload, interpolateFrame, CHANNELS, VALIDATOR } from '../visualization/exporters/export_visualization.mjs';
+import { exportFromResult, validatePayload, validatePayloadDetailed, interpolateFrame, CHANNELS, DATA_CHANNELS, VALIDATOR } from '../visualization/exporters/export_visualization.mjs';
 import { validateSchema, VALIDATOR_VERSION, SUPPORTED_KEYWORDS } from '../visualization/schema/schema_validator.mjs';
-import { CHANNEL_IDENTITY, CHANNEL_IDENTITY_VERSION, CHANNEL_NAMES } from '../visualization/schema/channel_identity.mjs';
+import {
+  CHANNEL_IDENTITY, CHANNEL_IDENTITY_VERSION, CHANNEL_NAMES,
+  ALLOWED_SOURCE_POLICIES, SOURCE_POLICY_VERSION
+} from '../visualization/schema/channel_identity.mjs';
 import { TestSuite } from './helpers.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -265,6 +268,45 @@ export function registerM6(suite) {
     marked.frames[2].is_final = false;
     check('插值帧标记与 display-only 来源一致时不误拒绝', validatePayload(marked) === true);
     metric('rejected_cases', rejected);
+  });
+
+  suite.run('M6-FIX03-STRICT', 'FIX-03 Gate B/C：逐通道来源策略与六项时间元数据严格校验', ({ check, metric }) => {
+    const { result } = demoResult();
+    const viz = exportFromResult(result, { solverCommit: 'TEST' });
+    check('13 通道均有逐通道合法来源策略（唯一身份文件）',
+      SOURCE_POLICY_VERSION === CHANNEL_IDENTITY.source_policy_version
+      && CHANNEL_NAMES.every(name => Array.isArray(ALLOWED_SOURCE_POLICIES[name]) && ALLOWED_SOURCE_POLICIES[name].length > 0)
+      && CHANNEL_IDENTITY.channels.every(c => Array.isArray(c.allowed_source_policies)));
+    check('载荷 data_channels 仅携带身份字段，不重复写入策略',
+      JSON.stringify(viz.data_channels) === JSON.stringify(DATA_CHANNELS));
+
+    const wrong = structuredClone(viz);
+    wrong.frames[0].channel_sources.z_ELA = 'contract-zero:smb_disabled';
+    const wr = validatePayloadDetailed(wrong);
+    check('全局合法但通道不允许的来源被拒绝', !wr.ok && wr.categories.includes('SOURCE_POLICY'), { categories: wr.categories });
+
+    const cases = [
+      o => { delete o.physical_time.t_start_s; },
+      o => { delete o.physical_time.t_end_s; },
+      o => { delete o.animation_time.frame_count; },
+      o => { delete o.animation_time.frame_duration_s; },
+      o => { delete o.animation_time.total_duration_s; },
+      o => { delete o.time_scale.acceleration_ratio; },
+      o => { o.animation_time.total_duration_s += 0.01; },
+      o => { o.time_scale.acceleration_ratio = 0; },
+      o => { o.frames[1].frame_index = true; },
+      o => { o.frames[1].source_step = false; },
+      o => { o.frames[0].channels.V_deposit.extra = 0; }
+    ];
+    let rejected = 0;
+    for (const mutate of cases) {
+      const o = structuredClone(viz);
+      mutate(o);
+      if (!validatePayloadDetailed(o).ok) rejected++;
+    }
+    check('缺失/非法时间元数据、布尔索引、额外沉积类别全部拒绝', rejected === cases.length, { rejected, total: cases.length });
+    metric('rejected_cases', rejected);
+    metric('source_policy_version', SOURCE_POLICY_VERSION);
   });
 }
 

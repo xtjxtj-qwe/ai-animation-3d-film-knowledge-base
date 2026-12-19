@@ -1382,3 +1382,16 @@
   - 同步 `STAGE33_FIX02_REPORT.md`、测试报告、GAP §13、可视化数据契约 §4.2、README、全局 INDEX/AGENT_USAGE。
 - 验证方式：全量 `node tests/run_all.mjs` **58 项 = 55 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**（NOT_RUN：原始 V12 占位、V12-CISM、Blender 实际导入）；M6 专项 8 组 PASS；Blender 静态/数据 2 组 PASS + 1 组 NOT_RUN；双端校验 3 组 PASS；浏览器烟测 20/20 PASS。M6 载荷 SHA 仍为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
 - 状态与边界：V12-BUELER-1D 仍 32/32 PASS，V12-CISM 与原始 V12 仍 NOT_RUN；Blender 本体未安装，实际导入 NOT_RUN；真实性保持 **P2_TEACHING_APPROXIMATION**；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；提交后停止等待独立审核。
+
+## 2026-12-19（Stage 33 · ERO-05 · M6 双端验证器最终加固 FIX-03-FINAL）
+
+- 变更类型：最终定点加固（Python 异常安全、逐通道来源策略、载荷级时间元数据；不改 M1–M5 求解器核心与 V12 数值结果）
+- 分支：`learning/terrain-foundation-08-v12-m6-fix03-final`；FIX-02 基线 `c12f065d95d3181ae119a0f3bb7cadff3de89b0f`；实验目录 `experiments/TerrainFoundation08/`
+- 审核问题与根因：Python 对畸形通道名/末帧未做类型防御；FIX-02 来源策略依赖全局白名单叠加，未与通道身份严格绑定；载荷级时间元数据为“存在才比较”；新增边界样本缺少双端共享证据；文件读取/JSON 解码错误以 traceback 暴露。
+- 变更内容：
+  - `CHANNEL_IDENTITY.json` 为 13 通道逐一定义 `allowed_source_policies`；`channel_identity.mjs`、`schema_validator.mjs`、`export_visualization.mjs` 与 Blender Python 均从唯一身份文件读取，禁止第二套策略；`data_channels` 只保留身份字段投影。
+  - `import_glacier.py` 加固通道名/帧/网格/模块/时间/末帧类型防御与 bool 排除；文件入口以结构化 `INPUT_ERROR` 返回，不冒充物理校验通过。
+  - JS/Python 均强制六项时间元数据、统一映射容差与逐帧索引/布尔类型校验；`V_deposit` 四类整体遵守来源与零值契约。
+  - 从真实 M6 载荷复制新增 13 类共享负向 fixture（原 6 类保留）；新增 32 类畸形结构/类型边界与 2 类输入错误测试。同步 `STAGE33_FIX03_REPORT.md`、测试报告、数据契约 §4.3、GAP §14、实验 README、全局 INDEX/AGENT_USAGE/CHANGELOG。
+- 验证方式：`node tests/m6_visualization.mjs` 9 组 PASS；`node tests/blender_static.mjs` 2 组 PASS + `BLENDER-IMPORT` NOT_RUN；`node tests/m6_dual_validation.mjs` 5 组 PASS（19 类共享 fixture、21 类原负向、32 类畸形边界、3 组正向、2 类输入错误）；`node tests/m6_viewer_smoke.mjs` 20/20 PASS；全量 `node tests/run_all.mjs` **61 项 = 58 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。M6 载荷 SHA 仍为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
+- 状态与边界：V12-BUELER-1D 仍 32/32 PASS，V12-CISM 与原始 V12 仍 NOT_RUN；Blender 本体未安装，实际导入/Cycles 未运行；真实性保持 **P2_TEACHING_APPROXIMATION**；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；不声称所有验证器缺口彻底消失；提交后停止等待独立审核。

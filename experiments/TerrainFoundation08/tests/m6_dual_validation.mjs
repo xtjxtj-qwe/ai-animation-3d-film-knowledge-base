@@ -65,7 +65,21 @@ export function registerM6Dual(suite) {
       ['invalid_source_policy.json', false, 'SOURCE_POLICY'],
       ['invalid_channel_identity.json', false, 'CHANNEL_IDENTITY'],
       ['invalid_time_mapping.json', false, 'TIME_MAPPING'],
-      ['invalid_interpolation.json', false, 'INTERPOLATION']
+      ['invalid_interpolation.json', false, 'INTERPOLATION'],
+      // FIX-03 新增 13 类共享负向样本（真实载荷复制 + 定点修改）。
+      ['channel_name_array.json', false, 'CHANNEL_IDENTITY'],
+      ['channel_name_object.json', false, 'CHANNEL_IDENTITY'],
+      ['channel_name_boolean.json', false, 'CHANNEL_IDENTITY'],
+      ['numeric_string.json', false, 'NONFINITE'],
+      ['numeric_boolean.json', false, 'NONFINITE'],
+      ['frame_index_boolean.json', false, 'STRUCTURE'],
+      ['malformed_last_frame.json', false, 'STRUCTURE'],
+      ['missing_physical_time_start.json', false, 'TIME_MAPPING'],
+      ['missing_physical_time_end.json', false, 'TIME_MAPPING'],
+      ['invalid_animation_duration.json', false, 'TIME_MAPPING'],
+      ['invalid_acceleration_ratio.json', false, 'TIME_MAPPING'],
+      ['wrong_but_allowed_source_policy.json', false, 'SOURCE_POLICY'],
+      ['malformed_channel_sources.json', false, 'SOURCE_POLICY']
     ];
     let consistent = 0;
     for (const [name, expectOk, expectedCategory] of specs) {
@@ -156,6 +170,92 @@ export function registerM6Dual(suite) {
     const original = jsValidate(base);
     check('真实 60 帧原始载荷双端合规', original.ok && pythonValidateFile(REAL).ok);
     metric('temp_dir', TMP);
+  });
+
+  suite.run('M6-DUAL-FIX03-ROBUSTNESS', 'FIX-03 畸形结构/类型边界：Python 不崩溃且双端一致拒绝', ({ check, metric }) => {
+    const base = JSON.parse(fs.readFileSync(REAL, 'utf8'));
+    function small() {
+      const o = structuredClone(base);
+      o.frames = o.frames.slice(0, 3);
+      const last = o.frames[o.frames.length - 1];
+      last.is_final = true;
+      o.physical_time.t_end_s = last.physical_time_s;
+      o.animation_time.frame_count = 3;
+      o.animation_time.total_duration_s = 3 * o.animation_time.frame_duration_s;
+      return o;
+    }
+    const cases = [
+      ['frame=null', 'STRUCTURE', o => { o.frames[0] = null; }],
+      ['frame=number', 'STRUCTURE', o => { o.frames[0] = 7; }],
+      ['frame=string', 'STRUCTURE', o => { o.frames[0] = 'bad'; }],
+      ['frame=array', 'STRUCTURE', o => { o.frames[0] = []; }],
+      ['channels=array', 'STRUCTURE', o => { o.frames[1].channels = []; }],
+      ['channel_sources=array', 'SOURCE_POLICY', o => { o.frames[1].channel_sources = []; }],
+      ['last_frame=string', 'STRUCTURE', o => { o.frames[2] = 'bad'; }],
+      ['earlier_final_with_malformed_last', 'STRUCTURE', o => { o.frames[1].is_final = true; o.frames[2] = null; }],
+      ['grid missing', 'STRUCTURE', o => { delete o.grid_definition; }],
+      ['grid=array', 'STRUCTURE', o => { o.grid_definition = []; }],
+      ['grid=string', 'STRUCTURE', o => { o.grid_definition = 'bad'; }],
+      ['parameter_set=string', 'STRUCTURE', o => { o.parameter_set = 'bad'; }],
+      ['modules=string', 'STRUCTURE', o => { o.parameter_set.modules = 'bad'; }],
+      ['time_scale=string', 'STRUCTURE', o => { o.time_scale = 'bad'; }],
+      ['acceleration_ratio=string', 'TIME_MAPPING', o => { o.time_scale.acceleration_ratio = 'fast'; }],
+      ['channel element null', 'CHANNEL_IDENTITY', o => { o.data_channels[0] = null; }],
+      ['channel element number', 'CHANNEL_IDENTITY', o => { o.data_channels[0] = 3; }],
+      ['channel element bool', 'CHANNEL_IDENTITY', o => { o.data_channels[0] = true; }],
+      ['channel element array', 'CHANNEL_IDENTITY', o => { o.data_channels[0] = []; }],
+      ['channel name empty', 'CHANNEL_IDENTITY', o => { o.data_channels[0].name = ''; }],
+      ['channel name unknown', 'CHANNEL_IDENTITY', o => { o.data_channels[0].name = 'bogus'; }],
+      ['channel name duplicate', 'CHANNEL_IDENTITY', o => { o.data_channels[0].name = 's'; }],
+      ['frame_index=True', 'STRUCTURE', o => { o.frames[1].frame_index = true; }],
+      ['source_step=False', 'TIME_MAPPING', o => { o.frames[1].source_step = false; }],
+      ['bool in H array', 'NONFINITE', o => { o.frames[0].channels.H[1] = true; }],
+      ['bool in q_def array', 'NONFINITE', o => { o.frames[0].channels.q_def[1] = true; }],
+      ['V_ice=True', 'NONFINITE', o => { o.frames[0].channels.V_ice = true; }],
+      ['V_deposit=False', 'NONFINITE', o => { o.frames[0].channels.V_deposit.ground = false; }],
+      ['acceleration_ratio=True', 'TIME_MAPPING', o => { o.time_scale.acceleration_ratio = true; }],
+      ['is_final=string', 'STRUCTURE', o => { o.frames[2].is_final = 'true'; }],
+      ['interpolated=number', 'STRUCTURE', o => { o.frames[1].interpolated = 1; }],
+      ['V_deposit partial zero contract', 'ZERO_CONTRACT', o => {
+        o.parameter_set.modules.sediment = false;
+        for (const f of o.frames) {
+          f.channel_sources.V_deposit = 'contract-zero:sediment_disabled';
+          f.channels.V_deposit.ground = 0;
+          f.channels.V_deposit.lateral = 1;
+          f.channels.V_deposit.terminal = 0;
+          f.channels.V_deposit.outwash = 0;
+        }
+      }]
+    ];
+    let rejectedBoth = 0;
+    let structuredPython = 0;
+    for (const [name, expectedCategory, mutate] of cases) {
+      const obj = small();
+      mutate(obj);
+      const js = jsValidate(obj);
+      const py = pythonValidate(obj);
+      const structured = !py.categories.includes('PYTHON_ENTRY');
+      const ok = !js.ok && !py.ok && structured && categoryMatch(js, py, expectedCategory);
+      if (ok) rejectedBoth++;
+      if (structured) structuredPython++;
+      check(name, ok, { js: js.categories, py: py.categories });
+    }
+    metric('rejected_both_ends', rejectedBoth);
+    metric('python_structured', structuredPython);
+    metric('total_cases', cases.length);
+  });
+
+  suite.run('M6-PY-INPUT-ERROR', 'FIX-03 文件/JSON 解码错误返回清晰输入错误，不冒充校验通过', ({ check, metric }) => {
+    const missing = pythonValidateFile(path.join(TMP, 'does_not_exist.json'));
+    check('不存在文件返回结构化输入错误', !missing.ok && missing.categories.includes('INPUT_ERROR')
+      && missing.errors.some(e => e.includes('文件读取')), { categories: missing.categories, errors: missing.errors });
+
+    const malformed = path.join(TMP, 'malformed.json');
+    fs.writeFileSync(malformed, '{not json', 'utf8');
+    const decode = pythonValidateFile(malformed);
+    check('JSON 解码失败返回结构化输入错误', !decode.ok && decode.categories.includes('INPUT_ERROR')
+      && decode.errors.some(e => e.includes('JSON 解码失败')), { categories: decode.categories, errors: decode.errors });
+    metric('input_error_cases', 2);
   });
 }
 

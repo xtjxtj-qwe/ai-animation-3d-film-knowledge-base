@@ -33,6 +33,7 @@ with open(IDENTITY_PATH, "r", encoding="utf-8") as _fh:
     IDENTITY = json.load(_fh)
 
 IDENTITY_VERSION = IDENTITY["identity_version"]
+SOURCE_POLICY_VERSION = IDENTITY["source_policy_version"]
 CHANNELS = IDENTITY["channels"]
 CHANNEL_NAMES = [c["name"] for c in CHANNELS]
 CHANNEL_BY_NAME = {c["name"]: c for c in CHANNELS}
@@ -40,6 +41,9 @@ ZERO_CONTRACT = IDENTITY["module_zero_contract"]
 SOURCE_POLICIES = IDENTITY["source_policies"]
 SOLVER_ONLY = set(IDENTITY["solver_only_channels"])
 DERIVED_ONLY = set(IDENTITY["derived_only_channels"])
+# FIX-03：来源策略逐通道绑定唯一身份定义；禁止在 Python 内复制第二套策略。
+ALLOWED_SOURCE_POLICIES = {c["name"]: set(c.get("allowed_source_policies", [])) for c in CHANNELS}
+# 载荷 data_channels 只携带身份字段；allowed_source_policies 属契约规则不下发到载荷。
 IDENTITY_FIELDS = ("name", "source_field", "units", "layout", "meaning", "truth")
 CELL_CHANNELS = ("z_b", "s", "H", "u_b", "SMB", "erosion_rate", "delta_z_b")
 FACE_CHANNELS = ("q_def", "q_slide")
@@ -50,8 +54,12 @@ TOL = 1e-9
 
 
 def read_payload(path):
-    with open(path, "r", encoding="utf-8") as fh:
-        data = json.load(fh)
+    """文件入口：读取/解码错误给出清晰输入错误，绝不冒充物理校验通过。"""
+    try:
+        with open(path, "r", encoding="utf-8") as fh:
+            data = json.load(fh)
+    except (OSError, ValueError) as exc:
+        raise ValueError("可视化数据文件读取或 JSON 解码失败: {}".format(exc)) from exc
     if not isinstance(data, dict):
         raise ValueError("可视化数据顶层必须为对象")
     if data.get("schema_version") != SCHEMA_VERSION:
@@ -109,6 +117,28 @@ def _all_zero(value):
     return isinstance(value, (int, float)) and not isinstance(value, bool) and value == 0
 
 
+def _check_source_policy_semantic(sources, label, errors):
+    """Schema 层等价检查：13 通道齐全、无额外通道、来源策略符合唯一身份定义。"""
+    if not isinstance(sources, dict):
+        _err(errors, "SOURCE_POLICY", label + ": channel_sources 非对象")
+        return
+    keys = set(k for k in sources if isinstance(k, str))
+    for name in CHANNEL_NAMES:
+        if name not in keys:
+            _err(errors, "SOURCE_POLICY", label + ": 缺少来源 " + name)
+    for name in keys:
+        if name not in CHANNEL_NAMES:
+            _err(errors, "SOURCE_POLICY", label + ": 未知来源通道 " + name)
+    if len(keys) != len(CHANNEL_NAMES):
+        _err(errors, "SOURCE_POLICY", "{}: 来源通道数 {} != {}".format(label, len(keys), len(CHANNEL_NAMES)))
+    for name, policy in sources.items():
+        allowed = ALLOWED_SOURCE_POLICIES.get(name)
+        if allowed is None:
+            _err(errors, "SOURCE_POLICY", "{}: {} 无来源策略定义".format(label, name))
+        elif not isinstance(policy, str) or policy not in allowed:
+            _err(errors, "SOURCE_POLICY", "{}: {} 来源策略 {} 未在身份定义中允许".format(label, name, policy))
+
+
 def _check_channel_identity(channels, errors):
     if not isinstance(channels, list):
         _err(errors, "CHANNEL_IDENTITY", "data_channels 非数组")
@@ -121,6 +151,9 @@ def _check_channel_identity(channels, errors):
             _err(errors, "CHANNEL_IDENTITY", "data_channels[{}] 非对象".format(i))
             continue
         name = c.get("name")
+        if not isinstance(name, str) or not name:
+            _err(errors, "CHANNEL_IDENTITY", "data_channels[{}].name 必须为非空字符串".format(i))
+            continue
         if name in seen:
             _err(errors, "CHANNEL_IDENTITY", "通道名称重复 {}".format(name))
         seen.add(name)
@@ -142,19 +175,16 @@ def _check_channel_identity(channels, errors):
 
 
 def _check_sources(sources, interpolated, modules, channels, label, errors):
+    _check_source_policy_semantic(sources, label, errors)
     if not isinstance(sources, dict):
-        _err(errors, "SOURCE_POLICY", label + ": channel_sources 非对象")
         return
-    keys = set(sources.keys())
-    expected = set(CHANNEL_NAMES)
-    for name in expected - keys:
-        _err(errors, "SOURCE_POLICY", label + ": 缺少来源 " + name)
-    for name in keys - expected:
-        _err(errors, "SOURCE_POLICY", label + ": 未知来源通道 " + name)
-
     for name, policy in sources.items():
+        allowed = ALLOWED_SOURCE_POLICIES.get(name)
         if not isinstance(policy, str) or policy not in SOURCE_POLICIES:
             _err(errors, "SOURCE_POLICY", "{}: {} 非法来源标签 {}".format(label, name, policy))
+            continue
+        if allowed is None or policy not in allowed:
+            _err(errors, "SOURCE_POLICY", "{}: {} 来源策略 {} 未在身份定义中允许".format(label, name, policy))
             continue
         if interpolated:
             if policy != "interpolated:display-only":
@@ -177,12 +207,15 @@ def _check_sources(sources, interpolated, modules, channels, label, errors):
             module_state = modules.get(contract["module"], True) if isinstance(modules, dict) else True
             if module_state is not False:
                 _err(errors, "SOURCE_POLICY", "{}: 模块 {} 未关闭，零值契约无效".format(label, contract["module"]))
-            if not _all_zero(channels.get(name)):
+            if not _all_zero(channels.get(name) if isinstance(channels, dict) else None):
                 _err(errors, "ZERO_CONTRACT", "{}: {} 标为零值契约但数值非零".format(label, name))
 
 
 def validate_payload(data):
-    """纯 Python 双端等价数据校验；不依赖 bpy。返回可审计摘要与结构化错误。"""
+    """纯 Python 双端等价数据校验；不依赖 bpy。
+
+    FIX-03：任意畸形结构均返回结构化 ok=false，不向调用者抛未处理异常。
+    """
     errors = []
     if not isinstance(data, dict):
         return {"ok": False, "errors": ["STRUCTURE: 顶层非对象"], "categories": ["STRUCTURE"]}
@@ -200,44 +233,66 @@ def validate_payload(data):
 
     grid = data.get("grid_definition")
     if not isinstance(grid, dict):
-        _err(errors, "STRUCTURE", "grid_definition 非对象")
+        _err(errors, "STRUCTURE", "grid_definition 必须为对象")
         grid = {}
     n = grid.get("n")
     if not _is_int(n) or n < 3:
         _err(errors, "STRUCTURE", "grid.n 非法")
         n = 0
-    if not _check_array(grid.get("x"), "grid.x", errors, n if n else 3):
-        pass
+    _check_array(grid.get("x"), "grid.x", errors, n if n else 3)
     initial_bed = grid.get("initial_bed_elevation_m")
     bed_ok = _check_array(initial_bed, "grid.initial_bed_elevation_m", errors, n if n else 3)
-    if _finite(grid.get("dx")) is False or grid["dx"] <= 0:
-        _err(errors, "STRUCTURE", "grid.dx 非法")
-    if _finite(grid.get("unit_width_m")) is False or grid["unit_width_m"] <= 0:
-        _err(errors, "STRUCTURE", "grid.unit_width_m 非法")
+    for key in ("dx", "unit_width_m"):
+        value = grid.get(key)
+        if not _finite(value) or value <= 0:
+            _err(errors, "STRUCTURE", "grid.{} 非法".format(key))
 
-    scale = data.get("time_scale")
-    scale = scale if isinstance(scale, dict) else {}
+    parameter_set = data.get("parameter_set")
+    modules = parameter_set.get("modules") if isinstance(parameter_set, dict) else None
+    if not isinstance(modules, dict):
+        _err(errors, "STRUCTURE", "parameter_set.modules 必须为对象")
+        modules = {}
+
+    # FIX-03 Gate C：六项时间元数据严格存在、类型正确、有限。
+    physical_raw = data.get("physical_time")
+    if not isinstance(physical_raw, dict):
+        _err(errors, "STRUCTURE", "physical_time 必须为对象")
+    physical = physical_raw if isinstance(physical_raw, dict) else {}
+    for key in ("t_start_s", "t_end_s"):
+        if not _finite(physical.get(key)):
+            _err(errors, "TIME_MAPPING", "physical_time.{} 缺失或非有限".format(key))
+
+    anim_raw = data.get("animation_time")
+    if not isinstance(anim_raw, dict):
+        _err(errors, "STRUCTURE", "animation_time 必须为对象")
+    anim = anim_raw if isinstance(anim_raw, dict) else {}
+    frame_count_value = anim.get("frame_count")
+    if not _is_int(frame_count_value) or frame_count_value < 1:
+        _err(errors, "TIME_MAPPING", "animation_time.frame_count 非法")
+    for key in ("frame_duration_s", "total_duration_s"):
+        value = anim.get(key)
+        if not _finite(value) or value <= 0:
+            _err(errors, "TIME_MAPPING", "animation_time.{} 非法".format(key))
+
+    scale_raw = data.get("time_scale")
+    if not isinstance(scale_raw, dict):
+        _err(errors, "STRUCTURE", "time_scale 必须为对象")
+    scale = scale_raw if isinstance(scale_raw, dict) else {}
     accel = scale.get("acceleration_ratio")
-    accel_ok = _check_number(accel, "acceleration_ratio", errors)
+    accel_ok = _check_number(accel, "acceleration_ratio", errors, category="TIME_MAPPING")
     if accel_ok and accel <= 0:
         _err(errors, "TIME_MAPPING", "acceleration_ratio 必须 >0")
 
     frames = data.get("frames")
     if not isinstance(frames, list) or not frames:
-        _err(errors, "STRUCTURE", "无帧数据")
+        _err(errors, "STRUCTURE", "frames 必须为非空数组")
         frames = []
-    anim = data.get("animation_time")
-    anim = anim if isinstance(anim, dict) else {}
-    if _is_int(anim.get("frame_count")) and anim["frame_count"] != len(frames):
+    frame_count = len(frames)
+    if _is_int(frame_count_value) and frame_count_value != frame_count:
         _err(errors, "TIME_MAPPING", "animation_time.frame_count 与帧数不一致")
     if _finite(anim.get("frame_duration_s")) and _finite(anim.get("total_duration_s")):
-        if not math.isclose(anim["total_duration_s"], len(frames) * anim["frame_duration_s"], rel_tol=0, abs_tol=TOL):
+        if not math.isclose(anim["total_duration_s"], frame_count * anim["frame_duration_s"], rel_tol=0, abs_tol=TOL):
             _err(errors, "TIME_MAPPING", "animation_time.total_duration_s 映射错误")
-
-    modules = data.get("parameter_set")
-    modules = modules.get("modules") if isinstance(modules, dict) else None
-    if not isinstance(modules, dict):
-        modules = {}
 
     final_count = 0
     prior_time = None
@@ -251,8 +306,9 @@ def validate_payload(data):
         if not isinstance(ch, dict):
             _err(errors, "STRUCTURE", label + ": channels 非对象")
             ch = {}
-        if frame.get("frame_index") != idx:
-            _err(errors, "STRUCTURE", label + ": frame_index 不连续")
+        f_index = frame.get("frame_index")
+        if not _is_int(f_index) or f_index != idx:
+            _err(errors, "STRUCTURE", label + ": frame_index 不连续或类型非法")
         step = frame.get("source_step")
         if not _is_int(step) or step < 0:
             _err(errors, "TIME_MAPPING", label + ": source_step 非法")
@@ -260,6 +316,10 @@ def validate_payload(data):
         elif prior_step is not None and step <= prior_step:
             _err(errors, "TIME_MAPPING", label + ": source_step 未递增")
         prior_step = step
+        if not isinstance(frame.get("is_final"), bool):
+            _err(errors, "STRUCTURE", label + ": is_final 非布尔")
+        if not isinstance(frame.get("interpolated"), bool):
+            _err(errors, "STRUCTURE", label + ": interpolated 非布尔")
 
         t = frame.get("physical_time_s")
         a = frame.get("animation_time_s")
@@ -273,7 +333,7 @@ def validate_payload(data):
 
         if frame.get("is_final") is True:
             final_count += 1
-            if idx != len(frames) - 1:
+            if idx != frame_count - 1:
                 _err(errors, "STRUCTURE", label + ": 非末帧标记 is_final")
         interpolated = frame.get("interpolated") is True
         if interpolated and frame.get("is_final") is True:
@@ -289,11 +349,11 @@ def validate_payload(data):
             _check_number(ch.get(key), label + ":" + key, errors, 0 if key in LEDGER_CHANNELS else None)
         dep = ch.get("V_deposit")
         if isinstance(dep, dict):
+            keys = set(k for k in dep if isinstance(k, str))
+            if keys != set(DEPOSIT_KEYS):
+                _err(errors, "STRUCTURE", label + ": V_deposit 必须且仅含四类")
             for key in DEPOSIT_KEYS:
                 _check_number(dep.get(key), label + ":V_deposit." + key, errors, 0)
-            for key in dep:
-                if key not in DEPOSIT_KEYS:
-                    _err(errors, "STRUCTURE", label + ":V_deposit 额外类别 " + key)
         else:
             _err(errors, "STRUCTURE", label + ": V_deposit 非对象")
 
@@ -305,11 +365,9 @@ def validate_payload(data):
                 if not math.isclose(dz[i], z_b[i] - initial_bed[i], rel_tol=0, abs_tol=TOL):
                     _err(errors, "GEOMETRY", "{}: delta_z_b 与初始基底差值不一致 @{}".format(label, i))
 
-    if frames and (final_count != 1 or frames[-1].get("is_final") is not True):
+    if frames and (final_count != 1 or not isinstance(frames[-1], dict) or frames[-1].get("is_final") is not True):
         _err(errors, "STRUCTURE", "必须且只有末帧 is_final=true")
 
-    physical = data.get("physical_time")
-    physical = physical if isinstance(physical, dict) else {}
     if frames:
         first, last = frames[0], frames[-1]
         if isinstance(first, dict) and _finite(physical.get("t_start_s")) and _finite(first.get("physical_time_s")):
@@ -320,17 +378,20 @@ def validate_payload(data):
                 _err(errors, "TIME_MAPPING", "physical_time.t_end_s 与末帧不一致")
 
     categories = sorted({e.split(":", 1)[0] for e in errors})
+    endpoint_times = [f.get("physical_time_s") if isinstance(f, dict) else None
+                      for f in frames[:1] + frames[-1:]]
     return {
         "ok": not errors,
         "errors": errors[:50],
         "error_count": len(errors),
         "categories": categories,
-        "frames": len(frames),
+        "frames": frame_count,
         "grid_n": n,
         "identity_version": IDENTITY_VERSION,
+        "source_policy_version": SOURCE_POLICY_VERSION,
         "unit_width_m": UNIT_WIDTH_M,
         "truth_label": data.get("truth_label"),
-        "physical_time_s": [f.get("physical_time_s") for f in frames[:1] + frames[-1:]],
+        "physical_time_s": endpoint_times,
         "acceleration_ratio": accel,
     }
 
@@ -495,7 +556,17 @@ def main():
         idx = argv.index("--validate")
         if idx + 1 >= len(argv):
             raise SystemExit("用法: python import_glacier.py --validate <visualization.json>")
-        payload = read_payload(Path(argv[idx + 1]))
+        try:
+            payload = read_payload(Path(argv[idx + 1]))
+        except ValueError as exc:
+            # 文件读取/JSON 解码失败是输入错误，结构化返回；绝不冒充物理校验通过。
+            print(json.dumps({
+                "ok": False,
+                "errors": ["INPUT_ERROR: " + str(exc)],
+                "error_count": 1,
+                "categories": ["INPUT_ERROR"]
+            }, ensure_ascii=False, indent=2))
+            return
         print(json.dumps(validate_payload(payload), ensure_ascii=False, indent=2))
         return
     if "--" in argv:

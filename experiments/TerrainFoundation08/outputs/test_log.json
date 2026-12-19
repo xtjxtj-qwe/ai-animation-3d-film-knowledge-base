@@ -8,14 +8,14 @@
       "platform": "win32",
       "arch": "x64",
       "cpus": 8,
-      "date": "2026-12-19T05:33:04.545Z",
+      "date": "2026-12-19T05:50:19.513Z",
       "solver_sha_note": "由提交 SHA 绑定，见 STAGE33_TEST_REPORT.md",
       "external_deps": "none (Node.js built-ins only)"
     }
   },
-  "total": 58,
+  "total": 61,
   "byStatus": {
-    "PASS": 55,
+    "PASS": 58,
     "NOT_RUN": 3
   },
   "records": [
@@ -23,7 +23,7 @@
       "id": "V1",
       "name": "Glen 流律量纲与极限检查",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.547Z",
+      "executed_at": "2026-12-19T05:50:19.516Z",
       "checks": [
         {
           "desc": "基准 H>0 且 |gradS|>0 产生非零通量",
@@ -73,7 +73,7 @@
       "id": "V2a",
       "name": "平坦基底+常量 H0 静止基准：H 不变",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.548Z",
+      "executed_at": "2026-12-19T05:50:19.517Z",
       "checks": [
         {
           "desc": "∇s=0（平坦冰面）",
@@ -109,7 +109,7 @@
       "id": "V2b",
       "name": "对称穹顶冰体演化：允许流动、保持对称、账本一致",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.568Z",
+      "executed_at": "2026-12-19T05:50:19.537Z",
       "checks": [
         {
           "desc": "冰体发生真实扩散（不要求冰厚不变）",
@@ -152,7 +152,7 @@
       "id": "V3-1D",
       "name": "1D 冰通量沿冰面下坡（有符号）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.612Z",
+      "executed_at": "2026-12-19T05:50:19.589Z",
       "checks": [
         {
           "desc": "正坡 gradS>0 => q_def<0",
@@ -205,7 +205,7 @@
       "id": "V4",
       "name": "冰体积守恒解析账本",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.613Z",
+      "executed_at": "2026-12-19T05:50:19.589Z",
       "checks": [
         {
           "desc": "封闭边界零SMB: V_end≈V_init",
@@ -231,7 +231,7 @@
       "id": "V6",
       "name": "无冰区与边界通量检查",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.624Z",
+      "executed_at": "2026-12-19T05:50:19.602Z",
       "checks": [
         {
           "desc": "存在无冰区",
@@ -278,7 +278,7 @@
       "id": "V7",
       "name": "强消融下 H>=0 且夹零事件被记录",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.629Z",
+      "executed_at": "2026-12-19T05:50:19.607Z",
       "checks": [
         {
           "desc": "全程 H>=0",
@@ -313,7 +313,7 @@
       "id": "V8",
       "name": "V8 动态收敛：统一初值三组网格/时间步细化",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.633Z",
+      "executed_at": "2026-12-19T05:50:19.612Z",
       "checks": [
         {
           "desc": "C1 n=21 冰账本相对残差<1e-6",
@@ -419,7 +419,7 @@
       "id": "ANALYTIC-STEADY",
       "name": "静止平坦冰面解析解对照（独立于 V12）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.704Z",
+      "executed_at": "2026-12-19T05:50:19.687Z",
       "checks": [
         {
           "desc": "数值解与解析静止解相对 L2 误差 < 1e-12",
@@ -439,7 +439,7 @@
       "id": "V12",
       "name": "文献算例/独立参考模型对照（Bueler 2005 等温 SIA 相似解 / Glimmer-CISM 独立模型）",
       "status": "NOT_RUN",
-      "executed_at": "2026-12-19T05:33:04.709Z",
+      "executed_at": "2026-12-19T05:50:19.694Z",
       "checks": [],
       "error": null,
       "metrics": {},
@@ -449,7 +449,7 @@
       "id": "V5",
       "name": "积累/消融符号检查（ELA 上下）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.709Z",
+      "executed_at": "2026-12-19T05:50:19.695Z",
       "checks": [
         {
           "desc": "高处(z>z_ELA) SMB>0",
@@ -494,7 +494,7 @@
       "id": "M2-LEDGER",
       "name": "SMB 驱动积累/消融并分项记账",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.710Z",
+      "executed_at": "2026-12-19T05:50:19.695Z",
       "checks": [
         {
           "desc": "冰体积账本闭合",
@@ -538,7 +538,7 @@
       "id": "M3-SLIDE",
       "name": "底部滑动：标量/向量分离、方向、退化、负向",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.715Z",
+      "executed_at": "2026-12-19T05:50:19.704Z",
       "checks": [
         {
           "desc": "1D 正坡: ux<0, uy=0",
@@ -659,7 +659,7 @@
       "id": "V9",
       "name": "侵蚀量纲与非负检查",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.783Z",
+      "executed_at": "2026-12-19T05:50:19.771Z",
       "checks": [
         {
           "desc": "E>=0 且有限",
@@ -698,7 +698,7 @@
       "id": "M4-DISTINCT",
       "name": "表面消融≠基岩侵蚀；侵蚀独立改变基底",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.783Z",
+      "executed_at": "2026-12-19T05:50:19.771Z",
       "checks": [
         {
           "desc": "仅消融：基底不变",
@@ -743,7 +743,7 @@
       "id": "V10",
       "name": "冰碛沉积来源与体积账本检查",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.824Z",
+      "executed_at": "2026-12-19T05:50:19.807Z",
       "checks": [
         {
           "desc": "碎屑账闭合(produced=transit+deposited+export)",
@@ -780,7 +780,7 @@
       "id": "V11",
       "name": "非法参数与非法边界负向测试",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.857Z",
+      "executed_at": "2026-12-19T05:50:19.842Z",
       "checks": [
         {
           "desc": "A<0 拒绝（A=0 合法：关闭变形，供稳定性测试）",
@@ -855,7 +855,7 @@
       "id": "A-TIMESTEP",
       "name": "非整除终止时间：精确 t_end 与部分步账本",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.861Z",
+      "executed_at": "2026-12-19T05:50:19.843Z",
       "checks": [
         {
           "desc": "终止时间精确等于 t_end_s（无 Math.round 越界）",
@@ -908,7 +908,7 @@
       "id": "A-STABILITY",
       "name": "动态稳定性：含滑动上限、子步、不可行组合拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:04.870Z",
+      "executed_at": "2026-12-19T05:50:19.850Z",
       "checks": [
         {
           "desc": "A=0+滑动：稳定性上限有限且小于 dt",
@@ -1000,7 +1000,7 @@
       "id": "B-STRIDE",
       "name": "侵蚀 stride=1/2/4：每步入账、基底用累计量、碎屑一致",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:05.500Z",
+      "executed_at": "2026-12-19T05:50:20.608Z",
       "checks": [
         {
           "desc": "stride=1 侵蚀体积>0",
@@ -1184,7 +1184,7 @@
       "id": "E-SNAPSHOT",
       "name": "时间序列账本：快照一致、最终帧=总账、禁止复制",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:05.532Z",
+      "executed_at": "2026-12-19T05:50:20.650Z",
       "checks": [
         {
           "desc": "快照数 >= 3",
@@ -1278,7 +1278,7 @@
       "id": "FIX03-GLEN",
       "name": "稳定性：仅 Glen 变形通量（不同 n）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:05.544Z",
+      "executed_at": "2026-12-19T05:50:20.663Z",
       "checks": [
         {
           "desc": "n=1：独立界限有限且求解器上限与其一致",
@@ -1599,7 +1599,7 @@
       "id": "FIX03-SLIDE",
       "name": "稳定性：仅滑动通量 A=0（不同 p_s、q_s）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:05.620Z",
+      "executed_at": "2026-12-19T05:50:20.743Z",
       "checks": [
         {
           "desc": "p_s=1,q_s=0：A=0 时独立界限仍有限（非 Infinity）",
@@ -1924,7 +1924,7 @@
       "id": "FIX03-COUPLED",
       "name": "稳定性：Glen + 滑动叠加（行和保守性）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:05.714Z",
+      "executed_at": "2026-12-19T05:50:20.827Z",
       "checks": [
         {
           "desc": "叠加后独立行和 >= 单一机制行和",
@@ -1992,7 +1992,7 @@
       "id": "FIX03-STRESS",
       "name": "稳定性：高坡度、高冰厚、不同网格间距",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:05.798Z",
+      "executed_at": "2026-12-19T05:50:20.912Z",
       "checks": [
         {
           "desc": "dx=50m：独立估计与求解器上限一致",
@@ -2220,7 +2220,7 @@
       "id": "FIX03-NEARZERO",
       "name": "稳定性：接近零坡度（n=1/3、p_s=1）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.850Z",
+      "executed_at": "2026-12-19T05:50:28.055Z",
       "checks": [
         {
           "desc": "n=1 近零坡度：无 NaN/Inf/负厚/振荡",
@@ -2373,7 +2373,7 @@
       "id": "FIX03-REJECT",
       "name": "稳定性：不支持指数与子步上限明确拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.892Z",
+      "executed_at": "2026-12-19T05:50:28.101Z",
       "checks": [
         {
           "desc": "glen_n=0.5：配置校验明确拒绝",
@@ -2459,7 +2459,7 @@
       "id": "FIX04-STRUCT",
       "name": "完整 Jacobian 结构：Glen 三点 / 滑动五点 i±2 / i±3 为零",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.902Z",
+      "executed_at": "2026-12-19T05:50:28.111Z",
       "checks": [
         {
           "desc": "Glen-only：i±1 非零",
@@ -2564,7 +2564,7 @@
       "id": "FIX04-ROWSUM",
       "name": "独立完整行和与生产行和一致（Glen/滑动/叠加）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.906Z",
+      "executed_at": "2026-12-19T05:50:28.113Z",
       "checks": [
         {
           "desc": "glen：独立 Rmax 与生产一致(<1%)",
@@ -2643,7 +2643,7 @@
       "id": "FIX04-DXSTRUCT",
       "name": "不同网格间距下依赖结构稳定（i±2）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.908Z",
+      "executed_at": "2026-12-19T05:50:28.115Z",
       "checks": [
         {
           "desc": "dx=50：生产与独立支撑半径均为 2",
@@ -2722,7 +2722,7 @@
       "id": "FIX04-BOUNDARY",
       "name": "边界处理：closed/flux/open 与 solver 同口径且结构正确",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.912Z",
+      "executed_at": "2026-12-19T05:50:28.120Z",
       "checks": [
         {
           "desc": "closed：独立 Rmax 与生产一致(<1%)",
@@ -2785,7 +2785,7 @@
       "id": "FIX04-EDGE",
       "name": "冰缘无冰 / 近零坡度 / 有效压力近下限：Jacobian 有限性",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.917Z",
+      "executed_at": "2026-12-19T05:50:28.123Z",
       "checks": [
         {
           "desc": "冰缘无冰：J 全有限",
@@ -2827,7 +2827,7 @@
       "id": "FIX04-REJECT",
       "name": "非法指数/边界/子步上限明确拒绝（不放宽）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.919Z",
+      "executed_at": "2026-12-19T05:50:28.126Z",
       "checks": [
         {
           "desc": "glen_n=0.5：配置拒绝",
@@ -2892,7 +2892,7 @@
       "id": "FIX04-SCAN",
       "name": "时间步扫描：Glen/滑动/叠加 × 0.25~2.0×上限 + 小步长参考解",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.921Z",
+      "executed_at": "2026-12-19T05:50:28.129Z",
       "checks": [
         {
           "desc": "glen：参考解小步长且有限",
@@ -3455,7 +3455,7 @@
       "id": "FIX04-SCAN-REJECT",
       "name": "负向对照：超大固定步长失稳 vs 生产自适应子步避免",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:12.971Z",
+      "executed_at": "2026-12-19T05:50:28.175Z",
       "checks": [
         {
           "desc": "超大固定步长（远超上限）产生 NaN/拒绝",
@@ -3502,7 +3502,7 @@
       "id": "FIX05-BOUNDARY",
       "name": "边界函数直接断言：closed/flux/open、左右边界、非法配置、内部面不变",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:14.393Z",
+      "executed_at": "2026-12-19T05:50:29.454Z",
       "checks": [
         {
           "desc": "closed 左边界：面 0 通量=0",
@@ -3663,7 +3663,7 @@
       "id": "FIX05-SMB-DEPENDENCY",
       "name": "SMB 依赖旧冰面高度，beta 为显式对角导数",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:14.394Z",
+      "executed_at": "2026-12-19T05:50:29.454Z",
       "checks": [
         {
           "desc": "SMB = beta*(bed+H-ELA)",
@@ -3742,7 +3742,7 @@
       "id": "FIX05-SMB-SWEEP",
       "name": "低/中/高 SMB 梯度：非负有限、账本闭合、时间步敏感",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:14.394Z",
+      "executed_at": "2026-12-19T05:50:29.455Z",
       "checks": [
         {
           "desc": "beta=0.000001：步长上限有限且满足源项限制",
@@ -3998,7 +3998,7 @@
       "id": "FIX05-SMB-CONFIG",
       "name": "SMB 配置字段校验：beta 有限非负、类型/ELA 合法",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:14.399Z",
+      "executed_at": "2026-12-19T05:50:29.459Z",
       "checks": [
         {
           "desc": "非有限 beta 拒绝",
@@ -4039,7 +4039,7 @@
       "id": "FIX06-SMB-CONTRACT",
       "name": "SMB beta 符号契约与显式源项导数/行和口径",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:14.400Z",
+      "executed_at": "2026-12-19T05:50:29.459Z",
       "checks": [
         {
           "desc": "beta=0 合法（无高程反馈）",
@@ -4164,7 +4164,7 @@
       "id": "FIX06-SMB-CAP-REDUNDANCY",
       "name": "默认 safety 下源项上限冗余；高 safety 下源项上限生效",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:14.401Z",
+      "executed_at": "2026-12-19T05:50:29.460Z",
       "checks": [
         {
           "desc": "默认 safety：行和上限 = 0.4/beta",
@@ -4261,7 +4261,7 @@
       "id": "FIX06-SMB-GRADIENT",
       "name": "三个正 beta 梯度：正反馈增长、账本闭合、粗细步长误差",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:14.402Z",
+      "executed_at": "2026-12-19T05:50:29.462Z",
       "checks": [
         {
           "desc": "beta=0.000001：H 全程有限且非负",
@@ -4469,7 +4469,7 @@
       "id": "V12-BUELER-1D",
       "name": "Bueler 2005 一维等温 SIA 相似解：单位/初值/误差/冰缘/账本/三网格",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:14.409Z",
+      "executed_at": "2026-12-19T05:50:29.469Z",
       "checks": [
         {
           "desc": "C1a gamma(n=3)=1/11",
@@ -4836,7 +4836,7 @@
       "id": "V12-CISM",
       "name": "CISM/Glimmer 独立参考模型对照（未安装、未运行）",
       "status": "NOT_RUN",
-      "executed_at": "2026-12-19T05:33:15.643Z",
+      "executed_at": "2026-12-19T05:50:30.839Z",
       "checks": [],
       "error": null,
       "metrics": {},
@@ -4846,7 +4846,7 @@
       "id": "M6-SCHEMA",
       "name": "M6 数据契约：13 通道、单位/布局/真实性标签、schema_version",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:15.644Z",
+      "executed_at": "2026-12-19T05:50:30.840Z",
       "checks": [
         {
           "desc": "13 个必需通道齐全",
@@ -4936,7 +4936,7 @@
       "id": "M6-EXPORT",
       "name": "M6 导出：真实求解器数据一致性、冰面/基底分离、侵蚀/消融分离、账本",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:15.645Z",
+      "executed_at": "2026-12-19T05:50:30.841Z",
       "checks": [
         {
           "desc": "导出通过内部完整性校验",
@@ -5032,7 +5032,7 @@
       "id": "M6-INTERP",
       "name": "M6 时间轴插值边界与显示标记",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:17.619Z",
+      "executed_at": "2026-12-19T05:50:32.943Z",
       "checks": [
         {
           "desc": "插值边界 alpha∉(0,1) 与非有限值拒绝",
@@ -5071,7 +5071,7 @@
       "id": "M6-REJECT",
       "name": "M6 无效数据拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:19.417Z",
+      "executed_at": "2026-12-19T05:50:34.671Z",
       "checks": [
         {
           "desc": "负冰厚/时间倒退/冰面失配/面布局错/非有限账本均拒绝",
@@ -5090,7 +5090,7 @@
       "id": "M6-BLENDER-DATA",
       "name": "M6 Blender 导入数据完整性：文件存在/帧数/几何通道",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:21.420Z",
+      "executed_at": "2026-12-19T05:50:36.626Z",
       "checks": [
         {
           "desc": "可视化数据文件存在且 schema 正确",
@@ -5130,7 +5130,7 @@
       "id": "M6-SCHEMA-VALIDATOR",
       "name": "FIX-01 JSON Schema 真正验证：schema 驱动正向/负向",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:21.435Z",
+      "executed_at": "2026-12-19T05:50:36.645Z",
       "checks": [
         {
           "desc": "验证器版本与导出器一致",
@@ -5172,7 +5172,7 @@
       "id": "M6-EXPORT-STRICT",
       "name": "FIX-01 缺失数据拒绝与合法零值契约",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:21.611Z",
+      "executed_at": "2026-12-19T05:50:36.830Z",
       "checks": [
         {
           "desc": "缺失 q_def/q_slide/SMB、长度错误、NaN 全部拒绝",
@@ -5202,7 +5202,7 @@
       "id": "M6-TIME-STRICT",
       "name": "FIX-01 时间序列与标记严格校验",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:23.789Z",
+      "executed_at": "2026-12-19T05:50:38.805Z",
       "checks": [
         {
           "desc": "重复/倒退时间、错映射、多末帧、缺末帧、插值标记、冰面失配、负沉积全部拒绝",
@@ -5223,10 +5223,51 @@
       }
     },
     {
+      "id": "M6-FIX03-STRICT",
+      "name": "FIX-03 Gate B/C：逐通道来源策略与六项时间元数据严格校验",
+      "status": "PASS",
+      "executed_at": "2026-12-19T05:50:40.770Z",
+      "checks": [
+        {
+          "desc": "13 通道均有逐通道合法来源策略（唯一身份文件）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "载荷 data_channels 仅携带身份字段，不重复写入策略",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "全局合法但通道不允许的来源被拒绝",
+          "pass": true,
+          "detail": {
+            "categories": [
+              "SCHEMA",
+              "SOURCE_POLICY"
+            ]
+          }
+        },
+        {
+          "desc": "缺失/非法时间元数据、布尔索引、额外沉积类别全部拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": 11,
+            "total": 11
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rejected_cases": 11,
+        "source_policy_version": "stage33-m6-source-policies-v1"
+      }
+    },
+    {
       "id": "BLENDER-STATIC",
       "name": "FIX-01 Blender 脚本静态检查：逐帧顶点、拓扑、时间元数据、单位",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:25.883Z",
+      "executed_at": "2026-12-19T05:50:42.845Z",
       "checks": [
         {
           "desc": "基底前后两排顶点逐帧写入并插关键帧",
@@ -5271,14 +5312,14 @@
       ],
       "error": null,
       "metrics": {
-        "script_bytes": 22991
+        "script_bytes": 27101
       }
     },
     {
       "id": "BLENDER-DATA-CHECK",
       "name": "FIX-01 Blender 纯 Python 数据校验（无需 bpy）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:25.884Z",
+      "executed_at": "2026-12-19T05:50:42.846Z",
       "checks": [
         {
           "desc": "Python 脚本可编译",
@@ -5293,7 +5334,7 @@
           "pass": true,
           "detail": {
             "status": 0,
-            "stdout": "{\r\n  \"ok\": true,\r\n  \"errors\": [],\r\n  \"error_count\": 0,\r\n  \"categories\": [],\r\n  \"frames\": 60,\r\n  \"grid_n\": 61,\r\n  \"identity_version\": \"stage33-m6-channels-v1\",\r\n  \"unit_width_m\": 1.0,\r\n  \"truth_label\": \"P2_TEACHING_APPROXIMATION\",\r\n  \"physical_time_s\": [\r\n    200,\r\n    12000\r\n  ],\r\n  \"acceleration_ratio\": 2400\r\n}\r\n",
+            "stdout": "{\r\n  \"ok\": true,\r\n  \"errors\": [],\r\n  \"error_count\": 0,\r\n  \"categories\": [],\r\n  \"frames\": 60,\r\n  \"grid_n\": 61,\r\n  \"identity_version\": \"stage33-m6-channels-v1\",\r\n  \"source_policy_version\": \"stage33-m6-source-policies-v1\",\r\n  \"unit_width_m\": 1.0,\r\n  \"truth_label\": \"P2_TEACHING_APPROXIMATION\",\r\n  \"physical_time_s\": [\r\n    200,\r\n    12000\r\n  ],\r\n  \"acceleration_ratio\": 2400\r\n}\r\n",
             "stderr": ""
           }
         },
@@ -5322,7 +5363,7 @@
       "id": "BLENDER-IMPORT",
       "name": "Blender 实际导入（生成 .blend 与关键帧）",
       "status": "NOT_RUN",
-      "executed_at": "2026-12-19T05:33:27.035Z",
+      "executed_at": "2026-12-19T05:50:43.960Z",
       "checks": [],
       "error": null,
       "metrics": {},
@@ -5332,7 +5373,7 @@
       "id": "M6-DUAL-FIXTURES",
       "name": "FIX-02 共享样本：合法/非法 JSON 双端判断一致",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:27.035Z",
+      "executed_at": "2026-12-19T05:50:43.961Z",
       "checks": [
         {
           "desc": "valid_payload.json: 双端均通过",
@@ -5440,19 +5481,267 @@
               ]
             }
           }
+        },
+        {
+          "desc": "channel_name_array.json: 双端均拒绝且类别=CHANNEL_IDENTITY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "CHANNEL_IDENTITY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "CHANNEL_IDENTITY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "channel_name_object.json: 双端均拒绝且类别=CHANNEL_IDENTITY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "CHANNEL_IDENTITY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "CHANNEL_IDENTITY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "channel_name_boolean.json: 双端均拒绝且类别=CHANNEL_IDENTITY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "CHANNEL_IDENTITY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "CHANNEL_IDENTITY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "numeric_string.json: 双端均拒绝且类别=NONFINITE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "NONFINITE",
+                "LEDGER"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "NONFINITE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "numeric_boolean.json: 双端均拒绝且类别=NONFINITE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "NONFINITE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "NONFINITE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "frame_index_boolean.json: 双端均拒绝且类别=STRUCTURE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "STRUCTURE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "malformed_last_frame.json: 双端均拒绝且类别=STRUCTURE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING",
+                "STRUCTURE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "missing_physical_time_start.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "missing_physical_time_end.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_animation_duration.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_acceleration_ratio.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "wrong_but_allowed_source_policy.json: 双端均拒绝且类别=SOURCE_POLICY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "SOURCE_POLICY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "SOURCE_POLICY"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "malformed_channel_sources.json: 双端均拒绝且类别=SOURCE_POLICY",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "SOURCE_POLICY"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "SOURCE_POLICY"
+              ]
+            }
+          }
         }
       ],
       "error": null,
       "metrics": {
-        "consistent_fixtures": 6,
-        "total_fixtures": 6
+        "consistent_fixtures": 19,
+        "total_fixtures": 19
       }
     },
     {
       "id": "M6-DUAL-NEGATIVE",
       "name": "FIX-02 21 类非法输入双端一致拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:29.078Z",
+      "executed_at": "2026-12-19T05:50:49.805Z",
       "checks": [
         {
           "desc": "q_def 含 NaN",
@@ -5616,6 +5905,7 @@
           "pass": true,
           "detail": {
             "js": [
+              "SCHEMA",
               "SOURCE_POLICY"
             ],
             "py": [
@@ -5734,7 +6024,7 @@
       "id": "M6-DUAL-POSITIVE",
       "name": "FIX-02 合法样例：13 通道/模块关闭零值/插值显示帧双端通过",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:33:37.331Z",
+      "executed_at": "2026-12-19T05:50:57.645Z",
       "checks": [
         {
           "desc": "模块关闭时按契约输出零值双端通过",
@@ -5760,7 +6050,493 @@
       ],
       "error": null,
       "metrics": {
-        "temp_dir": "E:\\Temp\\stage33-dual-scd8Cx"
+        "temp_dir": "E:\\Temp\\stage33-dual-dMhI4q"
+      }
+    },
+    {
+      "id": "M6-DUAL-FIX03-ROBUSTNESS",
+      "name": "FIX-03 畸形结构/类型边界：Python 不崩溃且双端一致拒绝",
+      "status": "PASS",
+      "executed_at": "2026-12-19T05:50:58.645Z",
+      "checks": [
+        {
+          "desc": "frame=null",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "frame=number",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "frame=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "frame=array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "channels=array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "LAYOUT",
+              "NONFINITE"
+            ],
+            "py": [
+              "LAYOUT",
+              "NONFINITE",
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "channel_sources=array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "SOURCE_POLICY"
+            ],
+            "py": [
+              "SOURCE_POLICY"
+            ]
+          }
+        },
+        {
+          "desc": "last_frame=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "earlier_final_with_malformed_last",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "grid missing",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "NONFINITE",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT",
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "grid=array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "NONFINITE",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT",
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "grid=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "NONFINITE",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT",
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "parameter_set=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "modules=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "time_scale=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "STRUCTURE",
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "acceleration_ratio=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "channel element null",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel element number",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel element bool",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel element array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel name empty",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel name unknown",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "channel name duplicate",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY"
+            ]
+          }
+        },
+        {
+          "desc": "frame_index=True",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "source_step=False",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "bool in H array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE",
+              "LEDGER"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "bool in q_def array",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "V_ice=True",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "V_deposit=False",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        },
+        {
+          "desc": "acceleration_ratio=True",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "is_final=string",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "interpolated=number",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "STRUCTURE"
+            ],
+            "py": [
+              "STRUCTURE"
+            ]
+          }
+        },
+        {
+          "desc": "V_deposit partial zero contract",
+          "pass": true,
+          "detail": {
+            "js": [
+              "ZERO_CONTRACT"
+            ],
+            "py": [
+              "ZERO_CONTRACT"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rejected_both_ends": 32,
+        "python_structured": 32,
+        "total_cases": 32
+      }
+    },
+    {
+      "id": "M6-PY-INPUT-ERROR",
+      "name": "FIX-03 文件/JSON 解码错误返回清晰输入错误，不冒充校验通过",
+      "status": "PASS",
+      "executed_at": "2026-12-19T05:51:08.879Z",
+      "checks": [
+        {
+          "desc": "不存在文件返回结构化输入错误",
+          "pass": true,
+          "detail": {
+            "categories": [
+              "INPUT_ERROR"
+            ],
+            "errors": [
+              "INPUT_ERROR: 可视化数据文件读取或 JSON 解码失败: [Errno 2] No such file or directory: 'E:\\\\Temp\\\\stage33-dual-dMhI4q\\\\does_not_exist.json'"
+            ]
+          }
+        },
+        {
+          "desc": "JSON 解码失败返回结构化输入错误",
+          "pass": true,
+          "detail": {
+            "categories": [
+              "INPUT_ERROR"
+            ],
+            "errors": [
+              "INPUT_ERROR: 可视化数据文件读取或 JSON 解码失败: Expecting property name enclosed in double quotes: line 1 column 2 (char 1)"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "input_error_cases": 2
       }
     }
   ]

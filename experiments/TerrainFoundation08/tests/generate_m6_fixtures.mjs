@@ -70,4 +70,26 @@ for (const key of Object.keys(ip.frames[1].channel_sources)) {
 }
 write('invalid_interpolation.json', ip);
 
+// FIX-03 新增 13 类共享负向样本：全部来自真实 M6 载荷的复制 + 定点结构/契约修改。
+function writeInvalid(name, mutate) {
+  const p = subset(3);
+  mutate(p);
+  write(name, p);
+}
+writeInvalid('channel_name_array.json', o => { o.data_channels[0].name = ['z_b']; });
+writeInvalid('channel_name_object.json', o => { o.data_channels[0].name = { name: 'z_b' }; });
+writeInvalid('channel_name_boolean.json', o => { o.data_channels[0].name = true; });
+writeInvalid('numeric_string.json', o => { o.frames[0].channels.H[0] = '3.0'; });
+writeInvalid('numeric_boolean.json', o => { o.frames[0].channels.V_ice = true; });
+writeInvalid('frame_index_boolean.json', o => { o.frames[1].frame_index = true; });
+writeInvalid('malformed_last_frame.json', o => { o.frames[2] = null; });
+writeInvalid('missing_physical_time_start.json', o => { delete o.physical_time.t_start_s; });
+writeInvalid('missing_physical_time_end.json', o => { delete o.physical_time.t_end_s; });
+writeInvalid('invalid_animation_duration.json', o => {
+  o.animation_time.total_duration_s = o.animation_time.frame_count * o.animation_time.frame_duration_s + 0.5;
+});
+writeInvalid('invalid_acceleration_ratio.json', o => { o.time_scale.acceleration_ratio = 0; });
+writeInvalid('wrong_but_allowed_source_policy.json', o => { o.frames[0].channel_sources.z_ELA = 'contract-zero:smb_disabled'; });
+writeInvalid('malformed_channel_sources.json', o => { o.frames[1].channel_sources = []; });
+
 console.log(JSON.stringify({ output: OUT, files: fs.readdirSync(OUT), source_frames: payload.frames.length }, null, 2));

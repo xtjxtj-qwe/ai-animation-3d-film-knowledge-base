@@ -65,10 +65,11 @@
 
 ## 7. Stage33 / ERO-05 冰川教学模型的特殊边界
 
-- 实验目录 `experiments/TerrainFoundation08/`；阶段性质为 **P2_TEACHING_APPROXIMATION**。先读 `README.md`、`STAGE33_DATA_CONTRACT.md`，再读 `STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md` 与 `STAGE33_FIX02_REPORT.md`。
+- 实验目录 `experiments/TerrainFoundation08/`；阶段性质为 **P2_TEACHING_APPROXIMATION**。先读 `README.md`、`STAGE33_DATA_CONTRACT.md`，再读 `STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_FIX02_REPORT.md` 与 `STAGE33_FIX03_REPORT.md`。
 - 四账本必须分离：冰体运动、基岩侵蚀、碎屑搬运、冰碛/沉积概念账。**冰面下降 ≠ 基岩侵蚀**；SMB 负值是消融，不等于侵蚀。
 - V12 拆分口径：原始 V12 占位 NOT_RUN；`V12-BUELER-1D` 可 PASS，`V12-CISM` NOT_RUN。禁止把 Bueler 子项 PASS 写成原始 V12 整体 PASS，或写成真实冰川物理验证。
 - M6 动态可视化必须使用真实 `solver.history` 数据；插值帧必须标记 `interpolated=true`；每帧 `channel_sources` 必须保留来源，缺失诊断不得静默补零；模块关闭时零值只能来自显式契约并标记 `contract-zero:*`；垂直夸张与侵蚀/沉积柱归一化只作显示，不得覆盖原始数值。
-- 13 通道身份以 `visualization/schema/CHANNEL_IDENTITY.json` 为唯一事实源；新增/改名通道必须同步 Schema 语义约束与 JS/Python 两端校验，不得只在 exporter 内改。插值帧来源必须为 `interpolated:display-only`。
-- Blender 当前只提供数据导入接口；FIX-01 修复了基底前后排/冰体四排逐帧更新与逐帧时间元数据，FIX-02 补齐 Python 全通道有限数值与来源/时间校验，但 Blender 本体未安装，实际导入状态 NOT_RUN。帧步进 MP4 是真实帧合成，不是实时录屏或正式成片。
+- 13 通道身份与逐通道 `allowed_source_policies` 以 `visualization/schema/CHANNEL_IDENTITY.json` 为唯一事实源；新增/改名通道必须同步 Schema 语义约束与 JS/Python 两端校验，不得维护第二套策略。插值帧来源必须为 `interpolated:display-only`。
+- 载荷级六项时间元数据必须存在、有限并与逐帧时间/索引一致；`bool` 不得充当整数、浮点或物理量。畸形通道名、帧/网格/模块/时间配置与末帧结构必须返回结构化错误，不得抛未处理异常；文件读取/JSON 解码错误标为输入错误，不冒充物理校验通过。
+- Blender 当前只提供数据导入接口；FIX-01 修复基底前后排/冰体四排逐帧更新与逐帧时间元数据，FIX-02 补齐 Python 全通道有限数值与来源/时间校验，FIX-03 加固异常安全、逐通道来源策略与时间元数据，但 Blender 本体未安装，实际导入状态 NOT_RUN。帧步进 MP4 是真实帧合成，不是实时录屏或正式成片。
 - 全量回归 `node tests/run_all.mjs`；M6 专项 `node tests/m6_visualization.mjs`；Blender 静态/数据测试 `node tests/blender_static.mjs`；双端一致性 `node tests/m6_dual_validation.mjs`；浏览器烟测 `node tests/m6_viewer_smoke.mjs`。均为技术一致性证据，不能替代 QC-001 五遍审片或 `PHYSICS_VALIDATED`。

@@ -1,6 +1,6 @@
 # M6 Three.js 动态场景烟测报告（自动生成）
 
-- 时间：2026-12-19T05:32:58.122Z
+- 时间：2026-12-19T05:50:14.725Z
 - 数据：/outputs/visualization/m6_demo_visualization.json（60 帧真实求解器输出）
 - 结果：20 PASS / 0 FAIL
 - 浏览器：C:\Program Files\Google\Chrome\Application\chrome.exe
@@ -13,7 +13,7 @@
 | setFrame(29) 返回原始帧一致 | PASS | `{"physical_time_s":6000,"H_center":89.96685014131705}` |
 | HUD 数值来自当前帧 | PASS | `{"hmax":"90.378 m","vol":"352027.1 m³","frame":"30/60"}` |
 | 播放推进帧 | PASS | `{"playedFrame":4}` |
-| 暂停后帧号稳定 | PASS | `{"pausedA":26,"pausedB":26}` |
+| 暂停后帧号稳定 | PASS | `{"pausedA":27,"pausedB":27}` |
 | 时间轴拖动定位到指定帧 | PASS | — |
 | 倍速控件生效 | PASS | — |
 | 垂直夸张显式显示 | PASS | — |
@@ -25,7 +25,7 @@
 | 第 1 帧画布非空 | PASS | `{"width":1100,"height":900,"nonBackgroundRatio":0.12152323232323232}` |
 | 第 30 帧画布非空 | PASS | `{"width":1100,"height":900,"nonBackgroundRatio":0.12133030303030302}` |
 | 第 60 帧画布非空 | PASS | `{"width":1100,"height":900,"nonBackgroundRatio":0.12083737373737374}` |
-| 帧步进 MP4 生成 | PASS | `{"status":0,"size":201026,"stderrTail":"p: 53% 34% 12%  1%\r\n[libx264 @ 000001d198074e00] Weighted P-Frames: Y:0.0% UV:0.0%\r\n[libx264 @ 000001d198074e00] ref P L0: 66.3%  4.7% 19.3%  9.8%\r\n[libx264 @ 000001d198074e00] ref B L0: 76.4% 18.7%  4.9%\r\n[libx264 @ 000001d198074e00] ref B L1: 90.0% 10.0%\r\n[libx264 @ 000001d198074e00] kb/s:796.46\r\n"}` |
+| 帧步进 MP4 生成 | PASS | `{"status":0,"size":201026,"stderrTail":"p: 53% 34% 12%  1%\r\n[libx264 @ 0000028af95875c0] Weighted P-Frames: Y:0.0% UV:0.0%\r\n[libx264 @ 0000028af95875c0] ref P L0: 66.3%  4.7% 19.3%  9.8%\r\n[libx264 @ 0000028af95875c0] ref B L0: 76.4% 18.7%  4.9%\r\n[libx264 @ 0000028af95875c0] ref B L1: 90.0% 10.0%\r\n[libx264 @ 0000028af95875c0] kb/s:796.46\r\n"}` |
 | 烟测结束仍无运行时错误 | PASS | `{"consoleErrors":[]}` |
 
 ## 证据
