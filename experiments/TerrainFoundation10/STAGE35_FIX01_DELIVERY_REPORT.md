@@ -10,7 +10,7 @@
 | 修订基线 HEAD | `3662f14f965c71dbf03ab6c8f93a76bf3545c94d` | FIX-01 分支从该提交创建，未改原始分支 |
 | 修订分支 | `learning/terrain-foundation-10-fix-01` | 所有 FIX 改动仅在此分支 |
 | 最终证据提交 | `7a790a7fbefac21e69b12974d786ee2d70935cdd` | 本轮全部修订、证据、报告的主提交（363 文件） |
-| 最终分支 HEAD | `7a790a7fbefac21e69b12974d786ee2d70935cdd`（待 HEAD 回填提交确认） | 与远程同名分支一致；HEAD 回填提交仅更新本报告与 5 个自刷新报告 |
+| HEAD 回填提交 | 紧随证据提交之后 | 更新 `verification_report.json` 的 `git.head` 与本报告状态；本表不硬编码该提交 SHA，避免报告自引用。最终分支 HEAD 精确值见交付消息的「最终 HEAD」字段。 |
 
 `outputs/wp07/verification_report.json` 内 `git.head` 记录的是**执行验证时的 HEAD**；`git.fix01` 记录修订分支与基线。最终证据提交与最终分支 HEAD 只在本报告记录，不写回验证报告自身，避免自引用。
 
