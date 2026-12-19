@@ -74,3 +74,12 @@
 - Blender 当前只提供数据导入接口；FIX-01 修复基底前后排/冰体四排逐帧更新与逐帧时间元数据，FIX-02 补齐 Python 全通道有限数值与来源/时间校验，FIX-03 加固异常安全、逐通道来源策略与时间元数据，FIX-04 对齐 Python/Schema 规则、修复超大整数异常并统一通道布局唯一源，FIX-05 对齐 Python `_check_int()` 与 JS 有限 Number 整数语义（拒超大整数，不引入 2^53 限制），但 Blender 本体未安装，实际导入状态 NOT_RUN。帧步进 MP4 是真实帧合成，不是实时录屏或正式成片。
 - 全量回归 `node tests/run_all.mjs`；M6 专项 `node tests/m6_visualization.mjs`；Blender 静态/数据测试 `node tests/blender_static.mjs`；双端一致性 `node tests/m6_dual_validation.mjs`；浏览器烟测 `node tests/m6_viewer_smoke.mjs`。均为技术一致性证据，不能替代 QC-001 五遍审片或 `PHYSICS_VALIDATED`。
 - `TASK-STAGE33-04` 整体最终验收准备：`STAGE33_FINAL_ACCEPTANCE_MATRIX.md`（矩阵按研究设计/M1–M5/V1–V12/M6 契约/双端/viewer/Blender/测试/文档/GAP/真实性/保护 12 部分，严格区分代码存在、静态检查、自动化测试、独立数值验证、实际软件环境验证、真实数据验证六层证据，不得互相替代）；`STAGE33_FINAL_OPEN_ITEMS.md` 按 BLOCKER/NON_BLOCKING/FUTURE_LEARNING 分类，Cycles 深入学习归 FUTURE_LEARNING 不强制安装；`STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md` 给出三选一建议（`READY_WITH_DISCLOSED_LIMITATIONS`），属验收准备而非通过报告。**Stage33 已于 2026-12-19 由 TASK-STAGE33-05 完成正式归档（正式验收结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，归档分支 `learning/terrain-foundation-08`，归档报告 `STAGE33_ARCHIVE_REPORT.md`）；后续学习对归档成果只读引用，不得擅自修改归档文档、代码、测试或证据。** Stage34 未启动，全部历史 GAP 保持 OPEN；真实性仍为 P2_TEACHING_APPROXIMATION，归档不等于物理验证。
+
+## 8. Stage34 / ERO-06 海岸教学模型的特殊边界
+
+- 实验目录 `experiments/TerrainFoundation09/`；真实性 **P2_EMPIRICAL_PROCESS**。先读 `README.md`、`STAGE34_DATA_CONTRACT.md`、`STAGE34_THEORY.md`、`STAGE34_ALGORITHMS.md`，再读 `STAGE34_FINAL_REPORT.md` 与 `STAGE34_FINAL_OPEN_ITEMS.md`。
+- CERC 输沙 `Q_bulk` 含孔隙；`Q_solid=(1−λ)Q_bulk`、`m_dot=ρ_s·Q_solid`；不得与 Stage30 Exner 固体体积口径混用。`Dc=hc+B` 必须校验；`xs` 向海为正；`Q>0` 向 +y；`alpha_b=wrapTo90(theta_shore+90−theta_wave)`。
+- 剖面为受一线模型驱动的**几何表达层**（`is_hydrodynamic=false`）；波浪动画仅表达波浪，不作输沙证据；输沙箭头必须来自 `transport.Q_bulk`；不得用垂直夸张/镜头透视掩盖几何错误。
+- 未标定、无真实波浪/岸线数据、无波浪传播/折射、无跨岸输沙；Bruun 类海平面关系仅条件性参考，不用于真实 SLR 预测；不得宣称工程岸线预测/防护设计/真实风暴或 SLR 预测。
+- 验证入口 `node tests/run_all.mjs`（V1–V14）；浏览器 `visualization/viewer/`；Blender 静态检查与实际导入分开（`visualization/blender/import_stage34.py`）。大型求解器（Badlands/Landlab/AeoLiS）仅文档调研，不安装。
+- Stage34 **开发完成、等待独立审核**（未归档）；全部历史 GAP 保持 OPEN；不得自行归档、不得启动 Stage35。阶段状态见 `00_Overview/INDEX.md` §54。

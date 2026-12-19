@@ -1446,3 +1446,13 @@
 - GAP 状态：所有历史 GAP 保持 OPEN，未关闭/合并/重编号/删除；Cycles 归 FUTURE_LEARNING，不因归档强制安装执行。
 - 保护核验：`main` `2e090561…` 未改；Stage26～32 归档与 Stage28 原始文档未改；M1–M5 核心方程/数值、V12 数值、M6 契约/Schema/双端校验器未改；未删测试/降断言/改统计；未安装 CISM/Blender；未启动 Stage34。
 - 后续入口：Stage33 归档成果只读引用，后续学习不得擅自修改；Stage34 未启动。归档完成后停止，等待独立审核。
+
+## 2026-12-19（Stage 34 · ERO-06 · 海岸侵蚀/岸线变化/沉积 TASK-STAGE34-01 开发完成）
+- 变更类型：新增（研究 + 实现 + 验证 + 可视化 + 交付准备；开发完成、等待独立审核；**不归档 Stage34、不启动 Stage35、不改历史阶段记录**）
+- 工作分支：`learning/terrain-foundation-09`（基线 Stage33 归档 HEAD `7ff90d107b3819971a33a65f6aa85fe64b6769c7`）；实验目录 `experiments/TerrainFoundation09/`
+- 知识来源：`STAGE28_CURRICULUM.md` ERO-06、`STAGE28_ALGORITHMS.md` §9、`STAGE28_REFERENCES.md` R-16～R-18；Stage27 海岸几何、Stage30 Exner/账本、Stage32 沙源受限（只读）；Badlands/Landlab/AeoLiS 官方文档（仅调研）
+- 变更内容：新增 CERC + 一线岸线 + 简化剖面 + 泥沙账本的零外部依赖教学模型；`stage34-coastal-v1` 数据契约/JSON Schema；Three.js 动态可视化；Blender 同源导入 + Cycles 视觉渲染；17 份 Stage34 文档。
+- 验证方式：`node tests/run_all.mjs` 14/14 PASS（解析解 L2=1.27e-4、守恒误差 ~1e-11、10 类非法输入拒绝、确定性 SHA 一致）；浏览器烟测 7/7 PASS；Blender 实跑+Cycles 8/8 PASS。日志 `outputs/test_log.json`、`evidence/viz_qa.json`、`evidence/blender_qa.json`。
+- 适用技术版本：Node v22.23.4；Three.js（Stage33 vendored，MIT）；Blender 4.5.10 LTS；无大型求解器依赖。
+- 状态与边界：真实性 **P2_EMPIRICAL_PROCESS**，未标定、合成波浪边界、非工程岸线预测；Badlands/Landlab/AeoLiS 仅文档调研（GAP-199/211 OPEN）；历史 GAP 全部保持 OPEN，不关闭/合并/重编号；`main`/Stage26～33 与 Stage27 海岸资产未改（SHA256 一致）。最终建议 `READY_WITH_DISCLOSED_LIMITATIONS`；提交后停止等待独立审核。
+- 实际项目验证：部分（数值/守恒/一致性/浏览器/Blender 真实执行；非真实海岸物理验证）。

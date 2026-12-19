@@ -337,6 +337,7 @@
 
 | 日期 | 版本 | 变更 | 阶段 |
 |------|------|------|------|
+| 2026-12-19 | V3.6 | **TERRAIN-FOUNDATION-09 Stage 34 / ERO-06 开发完成，等待独立审核**（`learning/terrain-foundation-09`，基线 Stage33 归档 HEAD `7ff90d107…`；实验目录 `experiments/TerrainFoundation09/`）：CERC 沿岸输沙 + 一线岸线 + 简化剖面（几何表达层）+ 泥沙账本，零外部依赖、SI 单位、确定性；`stage34-coastal-v1` 契约/Schema。全量 `node tests/run_all.mjs` 14/14 PASS（解析解 L2=1.27e-4、守恒 ~1e-11、10 类非法拒绝、确定性 SHA 一致）；Three.js 烟测 7/7、Blender 实跑+Cycles 8/8 PASS。真实性 **P2_EMPIRICAL_PROCESS**，未标定/合成波浪/非工程岸线预测；Badlands/Landlab/AeoLiS 仅文档调研；历史 GAP 全 OPEN；`main`/Stage26～33 与 Stage27 海岸资产未改；未归档 Stage34、未启动 Stage35；最终建议 `READY_WITH_DISCLOSED_LIMITATIONS`，等待独立审核；TERR 进度计数口径不变（仍 `13 / 7 / 0 / 6`），ERO-06 不计为已完成课程 | Stage 34 TERRAIN-FOUNDATION-09 |
 | 2026-12-15 | V1.0 | 首次建立；确定六域划分、模块清单与下限、阶段拆分、进阶门槛 | Stage 16 |
 | 2026-12-15 | V1.1 | Stage 17 状态改为「待补充修正审核」：楼梯几何重建为踏面/踢面/梯段板三件套（652→940 构件、hash `49c3bd29`→`9b9ebbf9`）、渲染清单模型元数据修复（不一致即失败）、核心筒楼面坐标参数化 + 换尺寸变体；Node 35→45 项；新增 GAP-115（屋面楼梯洞口）；GAP-114 保留，地基基础/地下结构/楼盖类型仍列为后续必修 | Stage 17 STAGE17-FIX |
 | 2026-12-15 | V1.2 | Stage 17 仍为「待补充修正审核」：楼梯梯段支承由逐级水平垫块改为**两侧锯齿形梯梁（梁式楼梯）**，连续支承链 + 新增 E7 支承路径检查，940→1084 构件、848→1424 关系、hash `9b9ebbf9`→`77a5b717`；Node 45→51 项、检查 25→26 项；新增 GAP-116（连续斜板/斜梁受 AABB 内核限制未建）；GAP-114、GAP-115 保留，地基基础/地下结构/楼盖类型仍列为后续必修 | Stage 17 STAGE17-FIX2 |

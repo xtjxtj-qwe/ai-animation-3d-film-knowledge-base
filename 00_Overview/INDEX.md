@@ -2929,3 +2929,18 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - GAP：所有历史 GAP 保持 OPEN，未关闭/合并/重编号/删除；开放项分类见 `STAGE33_FINAL_OPEN_ITEMS.md`（当前无 BLOCKER）。归档报告 `STAGE33_ARCHIVE_REPORT.md`。
 - 保护核验：`main` `2e090561…`、Stage26～32 归档与 Stage28 原始文档未改；M1–M5 核心方程/数值、V12 数值、M6 校验器未改；未安装 CISM/Blender；Stage34 未启动。
 - 证据入口：`experiments/TerrainFoundation08/README.md`、`STAGE33_ARCHIVE_REPORT.md`、`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`～`STAGE33_FIX05_REPORT.md`、`STAGE33_TEST_REPORT.md`、`STAGE33_GAP.md`、`STAGE33_FINAL_ACCEPTANCE_MATRIX.md`、`STAGE33_FINAL_OPEN_ITEMS.md`、`STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`、`outputs/m6_dual_validation_log.json`、`outputs/visualization/viewer_evidence/`。归档完成后停止，等待独立审核。
+
+## 54. 第三十四阶段 · 海岸侵蚀、岸线变化与沉积（Stage 34 / ERO-06，开发完成 / 等待独立审核）
+
+> 分支 `learning/terrain-foundation-09`（基线 Stage33 归档 HEAD `7ff90d107b3819971a33a65f6aa85fe64b6769c7`）；实验目录 `experiments/TerrainFoundation09/`。真实性 **P2_EMPIRICAL_PROCESS**（CERC 经验 + 一线降阶模型，未标定，非工程岸线预测）。状态：**开发完成，等待独立审核**（未归档，不启动 Stage35）。
+
+### 54.1 交付与验证证据
+- 核心：CERC 沿岸输沙 + 一线岸线模型 + 简化海滩剖面（几何表达层）+ 泥沙收支账本；零外部依赖、SI 单位、确定性；数据契约 `stage34-coastal-v1` + JSON Schema。
+- 验证：`node tests/run_all.mjs` V1–V14 **14/14 PASS**；解析解（Pelnard-Considère 高斯扩散）L1=6.32e-5/L2=1.27e-4/L∞=4.68e-4；封闭/开放边界 V_error≈0；波向/波高/沙源/海平面敏感性与 10 类非法输入拒绝通过；确定性 SHA256 一致。
+- 可视化：Three.js 数据驱动动态海岸（岸线进退/剖面/波向/输沙/侵蚀沉积/账本/时间轴），浏览器烟测 7/7 PASS；Blender 同源导入 + Cycles 视觉渲染 8/8 PASS（`evidence/cycles_test.png`），Blender 实跑非 NOT_RUN。
+- 证据入口：`experiments/TerrainFoundation09/README.md`、`STAGE34_FINAL_REPORT.md`、`STAGE34_FINAL_ACCEPTANCE_MATRIX.md`、`STAGE34_TEST_REPORT.md`、`outputs/test_log.json`、`evidence/viz_qa.json`、`evidence/blender_qa.json`。
+
+### 54.2 边界、GAP 与保护
+- 边界：未标定、无真实波浪数据、无波浪传播/折射、无跨岸输沙与沙坝/沙嘴三维演化；Bruun 类海平面关系仅条件性几何表达；不适用岩岸/风暴/工程岸线设计。Stage27 海岸几何只读且 `GEOMETRY_VALIDATED` 不传递。
+- GAP：所有历史 GAP 保持 OPEN，未关闭/合并/重编号；Stage34 进展仅写入 `STAGE34_GAP.md`。开放项分类见 `STAGE34_FINAL_OPEN_ITEMS.md`（无 BLOCKER）。
+- 保护：`main` 保持 `2e090561…` 未改；Stage26～33 归档与 Stage28 原始文档未改；Stage27 海岸资产 SHA256 未变；未安装大型求解器；未归档 Stage34、未启动 Stage35。最终建议 `READY_WITH_DISCLOSED_LIMITATIONS`，等待独立审核。
