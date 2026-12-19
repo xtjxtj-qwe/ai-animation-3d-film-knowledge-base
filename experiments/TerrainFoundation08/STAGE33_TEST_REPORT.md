@@ -1,11 +1,11 @@
-# STAGE33 测试报告：V1–V12 真实执行记录（V12 拆分 + M6 + FIX-01/FIX-02/FIX-03/FIX-04 回归）
+# STAGE33 测试报告：V1–V12 真实执行记录（V12 拆分 + M6 + FIX-01/FIX-02/FIX-03/FIX-04/FIX-05 回归）
 
 > 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**
-> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；本次（FIX-04-final 全量）回归时间 `2026-12-19T06:49:25.641Z`
+> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；本次（FIX-05-final 全量）回归时间 `2026-12-19T07:37:56.449Z`
 > 数据来源：本报告数值全部从 `outputs/test_log.json`（真实执行日志）提取，未手工编造 PASS。
 > 声明：**测试通过 ≠ 真实自然过程验证**；本模型为 P2 教学近似，不等于 `PHYSICS_VALIDATED`。
-> 本版对应 `TASK-STAGE33-03-FIX-04-FINAL`：在 FIX-03 基础上对齐 Python 与 JSON Schema 的必需字段/类型/范围/额外字段规则，修复超大整数 OverflowError，并将 cell/face/scalar/categories 通道布局统一到唯一身份文件；新增 12 类双端共享负向样本与 16 类数值/布局边界测试。保留 FIX-01～FIX-03、V12+M6 与全部历史测试结论。
-> 分支：`learning/terrain-foundation-08-v12-m6-fix04-final`（基线 `569e25e420280a3c14376956db069eaedf9acd87`）。
+> 本版对应 `TASK-STAGE33-03-FIX-05-FINAL`：在 FIX-04 基础上修复 Python `_check_int()` 对超大整数的有限 JS Number 边界，新增 4 类整数字段超大值共享负向样本与 15 项整数边界双端测试。保留 FIX-01～FIX-04、V12+M6 与全部历史测试结论。
+> 分支：`learning/terrain-foundation-08-v12-m6-fix05-final`（基线 `2317cf3a061439742110799794c3115ba2158268`）。
 > 原始 V12 占位仍为 NOT_RUN；不得因 Bueler 子项 PASS 将原始 V12 整体改写为 PASS。CISM/Glimmer 未安装未运行。
 
 ## 1. 运行环境
@@ -22,13 +22,13 @@
 
 | 状态 | 数量 |
 |---|---|
-| 总验证项 | 63 |
-| **PASS** | **60** |
+| 总验证项 | 64 |
+| **PASS** | **61** |
 | FAIL | 0 |
 | PARTIAL | 0 |
 | **NOT_RUN / SKIPPED** | **3**（原始 V12 占位、V12-CISM、Blender 实际导入） |
 
-> FIX-04 后新增：Python/Schema 必需字段与范围/额外字段对齐、超大整数 OverflowError 修复、通道布局唯一身份文件驱动；12 类共享负向样本（共享 fixture 共 31 类）、9 类数值边界 + 7 类布局/来源边界双端一致性。原 FIX-01～FIX-03 全部测试保留；`BLENDER-IMPORT` 因 Blender 未安装为 NOT_RUN。原始 V12 占位保持 NOT_RUN，未以静止解或 Bueler 子项冒充整体 PASS。
+> FIX-05 后新增：Python `_check_int()` 有限 JS Number 边界（拒超大整数，对齐 `Number.isInteger(Infinity)=false`），4 类整数字段超大值共享负向样本（共享 fixture 共 35 类）、15 项整数边界双端一致性测试。原 FIX-01～FIX-04 全部测试保留；`BLENDER-IMPORT` 因 Blender 未安装为 NOT_RUN。原始 V12 占位保持 NOT_RUN，未以静止解或 Bueler 子项冒充整体 PASS。
 
 ## 3. 逐项结果（含真实误差/残差）
 
@@ -90,13 +90,14 @@
 | **BLENDER-STATIC** | **FIX-01 Blender 脚本静态检查** | PASS | 8 | 基底两排/冰体四排逐帧更新、拓扑检查、1 BU=1 m、逐帧元数据、FPS 映射、概念账本声明 |
 | **BLENDER-DATA-CHECK** | **FIX-01 Blender 纯数据校验** | PASS | 4 | `python -m py_compile` 通过；合法载荷 ok=true；多末帧拒绝；不依赖 bpy |
 | **BLENDER-IMPORT** | **Blender 实际导入** | **NOT_RUN** | 0 | Blender 未安装/不可执行；按任务要求如实标记，不宣称导入通过 |
-| **FIX02-DUAL-FIXTURE** | **共享样本双端一致性（FIX-02 6 + FIX-03 13 + FIX-04 12 类）** | PASS | 31 | 从真实载荷复制的 31 组 fixture 分别交给 JS `validatePayloadDetailed()` 与 Python `validate_payload()`；合法通过、非法拒绝且错误类别可对应；FIX-04 新增 dt_ice/dt_ero 缺失与非法、interpretation 缺失、vertical_exaggeration 非法、顶层/帧/通道额外字段、超大整数及嵌套、布局契约错配 |
+| **FIX02-DUAL-FIXTURE** | **共享样本双端一致性（FIX-02 6 + FIX-03 13 + FIX-04 12 + FIX-05 4 类）** | PASS | 35 | 从真实载荷复制的 35 组 fixture 分别交给 JS `validatePayloadDetailed()` 与 Python `validate_payload()`；合法通过、非法拒绝且错误类别可对应；FIX-05 新增 source_step/frame_index/grid.n 超大整数四类，双端一致拒绝 |
 | **FIX02-DUAL-NEGATIVE** | **FIX-02 21 类非法输入双端拒绝** | PASS | 21 | NaN/Infinity、来源缺项/未知项/非法标签、几何通道冒用契约零值、通道重复/遗漏/单位/布局错误、时间映射与 source_step 倒退、插值/非插值来源误标，两端均拒绝 |
 | **FIX02-DUAL-POSITIVE** | **FIX-02 合法样例双端通过** | PASS | 3 | 真实 60 帧载荷、模块关闭时合法零值、插值显示帧结构副本双端均通过；插值副本不作为物理证据 |
 | **M6-DUAL-FIX03-ROBUSTNESS** | **FIX-03 畸形结构/类型边界双端一致拒绝** | PASS | 32 | frame 为 null/数字/字符串/数组、channels/channel_sources 非对象、末帧畸形、grid/parameter_set/modules/time_scale 类型错误、通道元素 null/数字/布尔/数组/空名/未知/重复、bool 索引与 bool 物理量、V_deposit 局部零值契约，两端均拒绝；Python 无未处理异常 |
 | **M6-PY-INPUT-ERROR** | **FIX-03 文件/JSON 解码输入错误** | PASS | 2 | 不存在文件与坏 JSON 均以结构化 `INPUT_ERROR` 返回，不冒充物理校验通过 |
 | **M6-DUAL-FIX04-NUMERIC** | **FIX-04 数值/范围边界双端一致** | PASS | 9 | 真实载荷整数/浮点通过；bool、NaN、±Infinity、超大整数（含嵌套数组）、字符串数值双端一致拒绝；Python 无 OverflowError/未处理异常 |
 | **M6-DUAL-FIX04-LAYOUT-SOURCE** | **FIX-04 布局与结构边界双端一致** | PASS | 7 | cell/face/scalar/categories 布局由唯一身份文件驱动；错误布局/长度、V_deposit 缺类/多类/错类型、额外字段、dt/interpretation/vertical_exaggeration 规则双端一致拒绝 |
+| **M6-DUAL-FIX05-INTEGER** | **FIX-05 整数字段 JS/Python 有限 Number 边界** | PASS | 15 | 普通整数/浮点通过；bool、NaN、±Infinity、字符串、负数/低于下限整数、超大整数（number 字段与 source_step/frame_index/grid.n 四类整数字段）双端一致拒绝；Python 无 `PYTHON_ENTRY`/未处理异常 |
 
 ## 4. 账本残差（示例全流程，`outputs/example_full/`）
 
@@ -185,9 +186,9 @@
 
 ## 10. 本轮最终回归与保护
 
-- 全量：`63 项 = 60 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN`。
+- 全量：`64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN`。
 - 原始 V12 占位、V12-CISM 与 Blender 实际导入保持 NOT_RUN；均不计入 PASS。V12-BUELER-1D 单独 PASS（32 项），不改变原始 V12 的 NOT_RUN 状态。
-- M6 九组数据测试、Blender 两组静态/数据测试与双端一致性七组测试已注册进 `tests/run_all.mjs`；浏览器烟测因依赖本机 Chrome/ffmpeg，独立执行并记录（FIX-04 后 20/20 PASS）。
+- M6 九组数据测试、Blender 两组静态/数据测试与双端一致性八组测试已注册进 `tests/run_all.mjs`；浏览器烟测因依赖本机 Chrome/ffmpeg，独立执行并记录（FIX-05 后 20/20 PASS，帧步进 MP4 retries=0）。
 - M6 数据、截图、MP4 均为验证证据；不制作正式宣传片，不修改物理结果迎合画面。
 - 未标记 `PHYSICS_VALIDATED`，未关闭/合并/重编号任何历史 GAP，未启动 Stage34，未归档 Stage33；M1–M5 求解器核心与 V12 数值结果未改。
 

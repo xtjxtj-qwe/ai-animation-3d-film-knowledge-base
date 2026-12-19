@@ -112,6 +112,14 @@
 - **Schema 语义分发**：`x-semantic` 新增 `stage33-m6-channel-layout-v1`，验证器实际解释执行布局校验；语义版本只能来自唯一身份文件。
 - **新增负向样本**：`tests/fixtures/m6_validation/` 在 FIX-03 基础上新增 12 类（dt 缺失/非法、interpretation 缺失、vertical_exaggeration 非法、顶层/帧/通道额外字段、超大整数与嵌套、布局契约错配），共 31 组共享 fixture；双端判断一致、错误类别可对应。
 
+## 4.5 FIX-05 整数字段 JS/Python 数值边界一致性
+
+- **问题**：Python `int` 为任意精度，`_check_int()` 原仅检查类型与下限，会接受 JS 侧 `JSON.parse` 解析为 `Infinity`、`Number.isInteger()` 判定为 false 的超大整数，造成双端判断不一致。
+- **修复**：`_check_int()` 增加 `_finite(value)` 有限 JS Number 约束：拒 bool、拒低于下限、拒无法表示为有限 JS Number 的整数；`float(value)` 溢出由 `_finite()` 既有异常捕获处理，无未处理异常。对齐语义为「有限且为整数」，**不引入 2^53 安全整数限制**；`_finite()` 职责不变，未通过放宽它修复整数问题。
+- **覆盖整数字段**：`grid_definition.n`、`animation_time.frame_count`、`frames[].frame_index`、`frames[].source_step`（`grid_definition.dimension` 按整数 1 精确匹配）。
+- **新增负向样本**：`oversized_source_step`、`oversized_source_step_sequence`、`oversized_frame_index`、`oversized_grid_n` 四类，超大值以真实 JSON 数字字面量写入，共 35 组共享 fixture；双端一致拒绝，错误类别可对应，Python 无 `PYTHON_ENTRY`。
+- **本轮不宣称物理验证能力升级**，仅封闭契约层整数字段边界一致性。
+
 ## 5. 显示映射规则
 
 | 映射 | 规则 | 是否改物理值 |
@@ -155,7 +163,7 @@
 - 验证状态与残差：`outputs/visualization/m6_demo_visualization.json` → `validation_status`。
 - 场景实现与证据：`STAGE33_M6_VISUALIZATION.md`。
 - Schema 原文：`visualization/schema/VISUALIZATION_SCHEMA.json`；验证器：`visualization/schema/schema_validator.mjs`；唯一通道身份源：`visualization/schema/CHANNEL_IDENTITY.json`。
-- FIX-01 修复报告：`STAGE33_FIX01_REPORT.md`；FIX-02 修复报告：`STAGE33_FIX02_REPORT.md`；FIX-03 修复报告：`STAGE33_FIX03_REPORT.md`；FIX-04 修复报告：`STAGE33_FIX04_REPORT.md`。双端测试：`tests/m6_dual_validation.mjs`、`tests/fixtures/m6_validation/`。
+- FIX-01 修复报告：`STAGE33_FIX01_REPORT.md`；FIX-02 修复报告：`STAGE33_FIX02_REPORT.md`；FIX-03 修复报告：`STAGE33_FIX03_REPORT.md`；FIX-04 修复报告：`STAGE33_FIX04_REPORT.md`；FIX-05 修复报告：`STAGE33_FIX05_REPORT.md`。双端测试：`tests/m6_dual_validation.mjs`、`tests/fixtures/m6_validation/`。
 
 ## 9. 禁止表述
 

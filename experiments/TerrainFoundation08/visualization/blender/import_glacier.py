@@ -135,8 +135,20 @@ def _check_number(value, label, errors, minimum=None, exclusive_minimum=None,
 
 
 def _check_int(value, label, errors, minimum=None, category="STRUCTURE"):
-    if not _is_int(value) or (minimum is not None and value < minimum):
+    """整数校验：拒 bool、低于下限；超大整数须能表示为有限 JS Number。
+
+    JS 侧 JSON.parse 将超出 Number 表示范围的整数解析为 Infinity，
+    Number.isInteger(Infinity) 为 false；Python 的任意精度 int 若不加此检查会接受同一载荷，
+    造成双端判断不一致。对齐语义为「有限且为整数」，不引入 2^53 安全整数限制。
+    """
+    if not _is_int(value):
         _err(errors, category, "{} 非法整数".format(label))
+        return False
+    if not _finite(value):
+        _err(errors, category, "{} 整数无法表示为有限 JS Number".format(label))
+        return False
+    if minimum is not None and value < minimum:
+        _err(errors, category, "{} 整数低于下限 {}".format(label, minimum))
         return False
     return True
 

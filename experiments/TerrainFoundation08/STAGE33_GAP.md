@@ -252,11 +252,26 @@ FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗
 
 所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
 
-## 16. 关联
+## 16. TASK-STAGE33-03-FIX-05-FINAL 进展（整数字段 JS/Python 数值边界一致性）
+
+分支 `learning/terrain-foundation-08-v12-m6-fix05-final`；基线 `2317cf3a`；仅修复整数类型边界，不改 M1–M5 核心方程、V12 数值结果、main 与 Stage26–32 归档成果，不关闭/合并/重编号历史 GAP。
+
+| 审核问题 | 修复结果 | 仍未满足（保持 OPEN） |
+|---|---|---|
+| Python `_check_int()` 缺有限数值范围检查，可能接受 JS 无法有限表示的超大整数，造成双端判断不一致 | `_check_int()` 增加 `_finite(value)` 约束：拒 bool/低于下限/无法表示为有限 JS Number 的整数；覆盖 grid.n、frame_count、frame_index、source_step；不引入 2^53 安全整数限制，`_finite()` 职责不变 | 仅封闭契约层整数字段边界，不宣称物理验证能力升级；独立审核未完成 |
+
+新增 4 类共享负向 fixture：`oversized_source_step`、`oversized_source_step_sequence`、`oversized_frame_index`、`oversized_grid_n`，共 35 组；双端一致拒绝、Python 无 `PYTHON_ENTRY`。新增 `M6-DUAL-FIX05-INTEGER` 套件 15 项 PASS。全量回归：**64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。三项 NOT_RUN 为原始 V12 占位、V12-CISM、Blender 实际导入，均不计入 PASS。V12-BUELER-1D 仍单独 PASS（32 项），不代表原始 V12 整体 PASS。防回退核验：`CHANNEL_IDENTITY.json` 仍为 13 通道身份/来源/布局唯一源；两端无 CELL/FACE/SCALAR 硬编码；`V_ice` 仍为 Schema 独立字段。新增候选观察（不分配编号）：
+
+- 任意精度 `int` 与 JS 有限 Number 的整数语义必须显式对齐，JSON.parse 超大整数变为 `Infinity`，Python 若不检查会误接受。
+- 整数边界修复不得通过放宽 number 字段的 `_finite()` 实现；两类职责须分离。
+
+所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
+
+## 17. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`
 - 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`
 - 工具/文献：`STAGE33_TOOLS.md`、`STAGE33_REFERENCES.md`
 - V12：`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`
-- M6：`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_FIX02_REPORT.md`、`STAGE33_FIX03_REPORT.md`、`STAGE33_FIX04_REPORT.md`
+- M6：`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_FIX02_REPORT.md`、`STAGE33_FIX03_REPORT.md`、`STAGE33_FIX04_REPORT.md`、`STAGE33_FIX05_REPORT.md`
 - 实现/测试：`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`、`outputs/m6_test_log.json`、`outputs/blender_static_log.json`、`outputs/m6_dual_validation_log.json`

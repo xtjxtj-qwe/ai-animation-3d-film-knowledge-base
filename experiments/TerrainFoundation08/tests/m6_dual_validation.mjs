@@ -125,7 +125,12 @@ export function registerM6Dual(suite) {
       ['extra_channel_value_field.json', false, 'STRUCTURE'],
       ['oversized_integer.json', false, 'TIME_MAPPING'],
       ['oversized_integer_nested.json', false, 'NONFINITE'],
-      ['layout_contract_mismatch.json', false, 'LAYOUT']
+      ['layout_contract_mismatch.json', false, 'LAYOUT'],
+      // FIX-05 新增 4 类整数字段超大值样本（真实载荷复制 + 定点修改）。
+      ['oversized_source_step.json', false, 'TIME_MAPPING'],
+      ['oversized_source_step_sequence.json', false, 'TIME_MAPPING'],
+      ['oversized_frame_index.json', false, 'STRUCTURE'],
+      ['oversized_grid_n.json', false, 'STRUCTURE']
     ];
     let consistent = 0;
     for (const [name, expectOk, expectedCategory] of specs) {
@@ -408,6 +413,62 @@ export function registerM6Dual(suite) {
     metric('layout_source_consistent', 2);
     metric('structural_rejected', rejected);
     metric('total_cases', structuralCases.length + 2);
+  });
+
+  suite.run('M6-DUAL-FIX05-INTEGER', 'FIX-05 整数字段边界：Python/JS 有限 Number 语义一致，无 PYTHON_ENTRY', ({ check, metric }) => {
+    const base = JSON.parse(fs.readFileSync(REAL, 'utf8'));
+    function small() {
+      const o = structuredClone(base);
+      o.frames = o.frames.slice(0, 3);
+      const last = o.frames[o.frames.length - 1];
+      last.is_final = true;
+      o.physical_time.t_end_s = last.physical_time_s;
+      o.animation_time.frame_count = 3;
+      o.animation_time.total_duration_s = 3 * o.animation_time.frame_duration_s;
+      return o;
+    }
+    const cases = [
+      ['普通整数通过（frame_count）', true, null, o => { o.animation_time.frame_count = 3; }],
+      ['普通浮点数在 number 字段通过（dt_ero_s）', true, null, o => { o.physical_time.dt_ero_s = 100.5; }],
+      ['bool 在整数字段拒绝（frame_index）', false, 'STRUCTURE', o => { o.frames[1].frame_index = true; }],
+      ['bool 在 number 字段拒绝（dt_ice_s）', false, 'TIME_MAPPING', o => { o.physical_time.dt_ice_s = true; }],
+      ['NaN 拒绝', false, 'TIME_MAPPING', o => { o.physical_time.dt_ice_s = NaN; }],
+      ['正 Infinity 拒绝', false, 'TIME_MAPPING', o => { o.physical_time.dt_ice_s = Infinity; }],
+      ['负 Infinity 拒绝', false, 'TIME_MAPPING', o => { o.physical_time.dt_ice_s = -Infinity; }],
+      ['字符串数值拒绝', false, 'TIME_MAPPING', o => { o.physical_time.dt_ice_s = '1.5'; }],
+      ['负数整数拒绝（grid.n）', false, 'STRUCTURE', o => { o.grid_definition.n = -3; }],
+      ['低于下限整数拒绝（grid.n=2）', false, 'STRUCTURE', o => { o.grid_definition.n = 2; }]
+    ];
+    let consistent = 0;
+    for (const [name, expectOk, category, mutate] of cases) {
+      const obj = small();
+      mutate(obj);
+      const js = jsValidate(obj), py = pythonValidate(obj);
+      const structured = !py.categories.includes('PYTHON_ENTRY');
+      const ok = expectOk
+        ? (js.ok && py.ok && structured)
+        : (!js.ok && !py.ok && structured && categoryMatch(js, py, category));
+      if (ok) consistent++;
+      check(name, ok, { js: js.categories, py: py.categories });
+    }
+    const fileCases = [
+      ['超大整数在 number 字段拒绝且不崩溃', 'oversized_integer.json', 'TIME_MAPPING'],
+      ['超大整数在 source_step 拒绝且不崩溃', 'oversized_source_step.json', 'TIME_MAPPING'],
+      ['递增超大整数序列在 source_step 拒绝且不崩溃', 'oversized_source_step_sequence.json', 'TIME_MAPPING'],
+      ['超大整数在 frame_index 拒绝且不崩溃', 'oversized_frame_index.json', 'STRUCTURE'],
+      ['超大整数在 grid.n 拒绝且不崩溃', 'oversized_grid_n.json', 'STRUCTURE']
+    ];
+    for (const [name, file, category] of fileCases) {
+      const f = path.join(FIXTURES, file);
+      const js = jsValidate(JSON.parse(fs.readFileSync(f, 'utf8')));
+      const py = pythonValidateFile(f);
+      const structured = !py.categories.includes('PYTHON_ENTRY');
+      const ok = !js.ok && !py.ok && structured && categoryMatch(js, py, category);
+      if (ok) consistent++;
+      check(name, ok, { js: js.categories, py: py.categories });
+    }
+    metric('consistent_cases', consistent);
+    metric('total_cases', cases.length + fileCases.length);
   });
 }
 

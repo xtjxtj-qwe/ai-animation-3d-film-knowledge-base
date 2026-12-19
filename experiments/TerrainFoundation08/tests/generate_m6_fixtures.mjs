@@ -119,4 +119,45 @@ function writeOversizedInteger(name, place) {
 writeOversizedInteger('oversized_integer.json', (o, marker) => { o.physical_time.dt_ice_s = marker; });
 writeOversizedInteger('oversized_integer_nested.json', (o, marker) => { o.frames[0].channels.H[0] = marker; });
 
+// FIX-05 新增：整数字段的超大值样本。JS JSON.parse 得到 Infinity（Number.isInteger=false），
+// Python 必须以有限 JS Number 语义同步拒绝，否则双端判断不一致。
+function writeOversizedIntegers(name, spec) {
+  const p = subset(3);
+  const set = spec.__set;
+  const entries = Object.entries(spec).filter(([k]) => k !== '__set'); // marker -> 数字字面量
+  set(p, entries.map(([marker]) => marker));
+  let text = JSON.stringify(p, null, 2);
+  for (const [marker, literal] of entries) {
+    const token = '"' + marker + '"';
+    if (!text.includes(token)) throw new Error(`未写入超大整数标记: ${marker} in ${name}`);
+    text = text.replace(token, literal);
+  }
+  fs.writeFileSync(path.join(OUT, name), text + '\n', 'utf8');
+}
+const BIG_A = '9'.repeat(400);
+const BIG_B = '1' + '0'.repeat(400);
+const BIG_C = '2' + '0'.repeat(400);
+writeOversizedIntegers('oversized_source_step.json', {
+  __BIG_STEP_0: BIG_A,
+  __set: (o, [m0]) => { o.frames[0].source_step = m0; }
+});
+writeOversizedIntegers('oversized_source_step_sequence.json', {
+  __BIG_STEP_0: BIG_A,
+  __BIG_STEP_1: BIG_B,
+  __BIG_STEP_2: BIG_C,
+  __set: (o, [m0, m1, m2]) => {
+    o.frames[0].source_step = m0;
+    o.frames[1].source_step = m1;
+    o.frames[2].source_step = m2;
+  }
+});
+writeOversizedIntegers('oversized_frame_index.json', {
+  __BIG_INDEX: BIG_A,
+  __set: (o, [m]) => { o.frames[1].frame_index = m; }
+});
+writeOversizedIntegers('oversized_grid_n.json', {
+  __BIG_N: BIG_A,
+  __set: (o, [m]) => { o.grid_definition.n = m; }
+});
+
 console.log(JSON.stringify({ output: OUT, files: fs.readdirSync(OUT), source_frames: payload.frames.length }, null, 2));
