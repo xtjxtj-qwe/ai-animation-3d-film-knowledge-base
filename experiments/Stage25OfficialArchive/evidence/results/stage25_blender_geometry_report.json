@@ -1,0 +1,886 @@
+{
+  "stage": 25,
+  "generated_at": "2026-12-19T19:28:59.357134+00:00",
+  "blender_version": "4.5.10 LTS",
+  "dump": "assets/stage25_model_dump.json",
+  "blend_file": "assets/BRIDGE01_stage25_library.blend",
+  "bbox_tolerance_mm": 2.0,
+  "units": "Blender 场景使用米 m（由模型 mm / 1000），坐标系保持 X 顺桥向 / Y 横桥向 / Z 向上",
+  "truthfulness_level": "STRUCTURE_VALIDATED",
+  "scenes": {
+    "DECK": {
+      "collection": "STAGE25_DECK",
+      "scene_name": "桥面系与附属设施参数化模型",
+      "course": "BRDG-09",
+      "model_hash": "18774164",
+      "model_hash_full": "6526fba5",
+      "expected_components": 123,
+      "blender_objects": 123,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.000916,
+      "total_volume_m3": 311.648579,
+      "has_construction": false,
+      "has_animation": false,
+      "has_environment": false,
+      "assembly": null
+    },
+    "ASM": {
+      "collection": "STAGE25_ASM",
+      "scene_name": "桥梁构件连接与空间装配模型",
+      "course": "BRDG-10",
+      "model_hash": "b8939fcd",
+      "model_hash_full": "f6253c7a",
+      "expected_components": 147,
+      "blender_objects": 147,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.000916,
+      "total_volume_m3": 443.072895,
+      "has_construction": false,
+      "has_animation": false,
+      "has_environment": false,
+      "assembly": {
+        "nodes": 147,
+        "linked_objects": 147,
+        "missing_or_foreign": 0,
+        "root_children": 9,
+        "assembly_order_count": 147,
+        "disassembly_order_count": 147,
+        "connections": 207,
+        "roots": [
+          {
+            "id": "ASM-P1-PILECAP",
+            "rest": [
+              12000,
+              0,
+              -5100
+            ]
+          },
+          {
+            "id": "ASM-P1-PILE-11",
+            "rest": [
+              11100,
+              -900,
+              -7600
+            ]
+          },
+          {
+            "id": "ASM-P1-PILE-12",
+            "rest": [
+              11100,
+              900,
+              -7600
+            ]
+          },
+          {
+            "id": "ASM-P1-PILE-21",
+            "rest": [
+              12900,
+              -900,
+              -7600
+            ]
+          },
+          {
+            "id": "ASM-P1-PILE-22",
+            "rest": [
+              12900,
+              900,
+              -7600
+            ]
+          },
+          {
+            "id": "ASM-AL-ABUTMENT",
+            "rest": [
+              0,
+              0,
+              -3000
+            ]
+          },
+          {
+            "id": "ASM-AR-ABUTMENT",
+            "rest": [
+              24000,
+              0,
+              -3000
+            ]
+          },
+          {
+            "id": "ASM-APPROACH-L-01",
+            "rest": [
+              -1500,
+              0,
+              -150
+            ]
+          },
+          {
+            "id": "ASM-APPROACH-R-01",
+            "rest": [
+              25500,
+              0,
+              -150
+            ]
+          }
+        ]
+      }
+    },
+    "CONB": {
+      "collection": "STAGE25_CONB",
+      "scene_name": "梁桥施工阶段程序化演示",
+      "course": "BRDG-11",
+      "model_hash": "5192b810",
+      "model_hash_full": "4a3fe367",
+      "expected_components": 62,
+      "blender_objects": 62,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.000916,
+      "total_volume_m3": 355.314315,
+      "has_construction": true,
+      "has_animation": false,
+      "has_environment": false,
+      "assembly": null
+    },
+    "CONC": {
+      "collection": "STAGE25_CONC",
+      "scene_name": "斜拉桥施工阶段程序化演示",
+      "course": "BRDG-11",
+      "model_hash": "602a6e43",
+      "model_hash_full": "852c0462",
+      "expected_components": 58,
+      "blender_objects": 58,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.000882,
+      "total_volume_m3": 533.656968,
+      "has_construction": true,
+      "has_animation": false,
+      "has_environment": false,
+      "assembly": null
+    },
+    "ENVP": {
+      "collection": "STAGE25_ENVP",
+      "scene_name": "平原河流桥梁环境组合场景",
+      "course": "BRDG-12",
+      "model_hash": "a2c21364",
+      "model_hash_full": "3cc6235d",
+      "expected_components": 219,
+      "blender_objects": 219,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.001614,
+      "total_volume_m3": 8446.297242,
+      "has_construction": false,
+      "has_animation": false,
+      "has_environment": true,
+      "assembly": null
+    },
+    "ENVV": {
+      "collection": "STAGE25_ENVV",
+      "scene_name": "山谷跨越桥梁环境组合场景",
+      "course": "BRDG-12",
+      "model_hash": "7efd2cbf",
+      "model_hash_full": "65d94578",
+      "expected_components": 301,
+      "blender_objects": 301,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.001831,
+      "total_volume_m3": 8838.519544,
+      "has_construction": false,
+      "has_animation": false,
+      "has_environment": true,
+      "assembly": null
+    },
+    "ENVU": {
+      "collection": "STAGE25_ENVU",
+      "scene_name": "城市道路与桥梁衔接环境组合场景",
+      "course": "BRDG-12",
+      "model_hash": "f8223d27",
+      "model_hash_full": "23f8d3ba",
+      "expected_components": 248,
+      "blender_objects": 248,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.001831,
+      "total_volume_m3": 9878.045683,
+      "has_construction": false,
+      "has_animation": false,
+      "has_environment": true,
+      "assembly": null
+    },
+    "ANIM": {
+      "collection": "STAGE25_ANIM",
+      "scene_name": "桥梁结构展示动画模型（含时间轴）",
+      "course": "BRDG-13",
+      "model_hash": "339bc016",
+      "model_hash_full": "1d00bb95",
+      "expected_components": 215,
+      "blender_objects": 215,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.001614,
+      "total_volume_m3": 7314.657195,
+      "has_construction": false,
+      "has_animation": true,
+      "has_environment": true,
+      "assembly": null
+    },
+    "CMP": {
+      "collection": "STAGE25_CMP",
+      "scene_name": "桥梁域综合验证场景",
+      "course": "BRDG-14",
+      "model_hash": "1b3e315f",
+      "model_hash_full": "7c485614",
+      "expected_components": 221,
+      "blender_objects": 221,
+      "geometry_failures": 0,
+      "max_bbox_diff_mm": 0.001614,
+      "total_volume_m3": 8749.441336,
+      "has_construction": true,
+      "has_animation": true,
+      "has_environment": true,
+      "assembly": {
+        "nodes": 221,
+        "linked_objects": 221,
+        "missing_or_foreign": 0,
+        "root_children": 83,
+        "assembly_order_count": 221,
+        "disassembly_order_count": 221,
+        "connections": 207,
+        "roots": [
+          {
+            "id": "CMP-P1-PILECAP",
+            "rest": [
+              12000,
+              0,
+              -5100
+            ]
+          },
+          {
+            "id": "CMP-P1-PILE-11",
+            "rest": [
+              11100,
+              -900,
+              -7600
+            ]
+          },
+          {
+            "id": "CMP-P1-PILE-12",
+            "rest": [
+              11100,
+              900,
+              -7600
+            ]
+          },
+          {
+            "id": "CMP-P1-PILE-21",
+            "rest": [
+              12900,
+              -900,
+              -7600
+            ]
+          },
+          {
+            "id": "CMP-P1-PILE-22",
+            "rest": [
+              12900,
+              900,
+              -7600
+            ]
+          },
+          {
+            "id": "CMP-AL-ABUTMENT",
+            "rest": [
+              0,
+              0,
+              -3000
+            ]
+          },
+          {
+            "id": "CMP-AR-ABUTMENT",
+            "rest": [
+              24000,
+              0,
+              -3000
+            ]
+          },
+          {
+            "id": "CMP-APPROACH-L-01",
+            "rest": [
+              -1500,
+              0,
+              -150
+            ]
+          },
+          {
+            "id": "CMP-APPROACH-R-01",
+            "rest": [
+              25500,
+              0,
+              -150
+            ]
+          },
+          {
+            "id": "CMP-TER-01",
+            "rest": [
+              -30350,
+              0,
+              -2250
+            ]
+          },
+          {
+            "id": "CMP-TER-02",
+            "rest": [
+              -19050,
+              0,
+              -2250
+            ]
+          },
+          {
+            "id": "CMP-TER-03",
+            "rest": [
+              -7750,
+              0,
+              -2250
+            ]
+          },
+          {
+            "id": "CMP-TER-04",
+            "rest": [
+              3550,
+              0,
+              -2250
+            ]
+          },
+          {
+            "id": "CMP-TER-05",
+            "rest": [
+              12000,
+              0,
+              -4950
+            ]
+          },
+          {
+            "id": "CMP-TER-06",
+            "rest": [
+              20450,
+              0,
+              -2250
+            ]
+          },
+          {
+            "id": "CMP-TER-07",
+            "rest": [
+              31750,
+              0,
+              -2250
+            ]
+          },
+          {
+            "id": "CMP-TER-08",
+            "rest": [
+              43050,
+              0,
+              -2250
+            ]
+          },
+          {
+            "id": "CMP-TER-09",
+            "rest": [
+              54350,
+              0,
+              -2250
+            ]
+          },
+          {
+            "id": "CMP-RIVER-BED-01",
+            "rest": [
+              12000,
+              0,
+              -3900
+            ]
+          },
+          {
+            "id": "CMP-RIVER-BANK-L",
+            "rest": [
+              9800,
+              0,
+              -2550
+            ]
+          },
+          {
+            "id": "CMP-RIVER-BANK-R",
+            "rest": [
+              14200,
+              0,
+              -2550
+            ]
+          },
+          {
+            "id": "CMP-RIVER-WATER-01",
+            "rest": [
+              12000,
+              0,
+              -2675
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-BASE",
+            "rest": [
+              -15000,
+              0,
+              -1375
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-SHOULDER-01",
+            "rest": [
+              -15000,
+              -6250,
+              -1300
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-LANE-01",
+            "rest": [
+              -15000,
+              -4500,
+              -1265
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-LANE-02",
+            "rest": [
+              -15000,
+              -1500,
+              -1205
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-LANE-03",
+            "rest": [
+              -15000,
+              1500,
+              -1205
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-LANE-04",
+            "rest": [
+              -15000,
+              4500,
+              -1265
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-SHOULDER-02",
+            "rest": [
+              -15000,
+              6250,
+              -1300
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-MARK-01",
+            "rest": [
+              -15000,
+              -3000,
+              -1179
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-MARK-02",
+            "rest": [
+              -15000,
+              0,
+              -1119
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-MARK-03",
+            "rest": [
+              -15000,
+              3000,
+              -1179
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-MARK-04",
+            "rest": [
+              -15000,
+              -5750,
+              -1234
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-01-MARK-05",
+            "rest": [
+              -15000,
+              5750,
+              -1234
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-BASE",
+            "rest": [
+              -5000,
+              0,
+              -625
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-SHOULDER-01",
+            "rest": [
+              -5000,
+              -6250,
+              -550
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-LANE-01",
+            "rest": [
+              -5000,
+              -4500,
+              -515
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-LANE-02",
+            "rest": [
+              -5000,
+              -1500,
+              -455
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-LANE-03",
+            "rest": [
+              -5000,
+              1500,
+              -455
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-LANE-04",
+            "rest": [
+              -5000,
+              4500,
+              -515
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-SHOULDER-02",
+            "rest": [
+              -5000,
+              6250,
+              -550
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-MARK-01",
+            "rest": [
+              -5000,
+              -3000,
+              -429
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-MARK-02",
+            "rest": [
+              -5000,
+              0,
+              -369
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-MARK-03",
+            "rest": [
+              -5000,
+              3000,
+              -429
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-MARK-04",
+            "rest": [
+              -5000,
+              -5750,
+              -484
+            ]
+          },
+          {
+            "id": "CMP-RDL-RD-02-MARK-05",
+            "rest": [
+              -5000,
+              5750,
+              -484
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-BASE",
+            "rest": [
+              29000,
+              0,
+              -625
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-SHOULDER-01",
+            "rest": [
+              29000,
+              -6250,
+              -550
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-LANE-01",
+            "rest": [
+              29000,
+              -4500,
+              -515
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-LANE-02",
+            "rest": [
+              29000,
+              -1500,
+              -455
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-LANE-03",
+            "rest": [
+              29000,
+              1500,
+              -455
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-LANE-04",
+            "rest": [
+              29000,
+              4500,
+              -515
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-SHOULDER-02",
+            "rest": [
+              29000,
+              6250,
+              -550
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-MARK-01",
+            "rest": [
+              29000,
+              -3000,
+              -429
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-MARK-02",
+            "rest": [
+              29000,
+              0,
+              -369
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-MARK-03",
+            "rest": [
+              29000,
+              3000,
+              -429
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-MARK-04",
+            "rest": [
+              29000,
+              -5750,
+              -484
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-01-MARK-05",
+            "rest": [
+              29000,
+              5750,
+              -484
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-02-BASE",
+            "rest": [
+              39000,
+              0,
+              -1375
+            ]
+          },
+          {
+            "id": "CMP-RDR-RD-02-SHOULDER-01",
+            "rest": [
+              39000,
+              -6250,
+              -1300
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "totals": {
+    "collections": 9,
+    "objects": 1594,
+    "expected_objects": 1594,
+    "vertices": 12752,
+    "faces": 9564,
+    "geometry_failures": 0
+  },
+  "checks": [
+    {
+      "name": "SCENE DECK 对象数一致 (123)",
+      "ok": true,
+      "detail": "blender=123 expected=123"
+    },
+    {
+      "name": "SCENE DECK 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.000916"
+    },
+    {
+      "name": "SCENE ASM 装配层级：全部节点对应本场景对象",
+      "ok": true,
+      "detail": "{\"nodes\": 147, \"linked_objects\": 147, \"missing_or_foreign\": 0, \"root_children\": 9, \"assembly_order_count\": 147, \"disassembly_order_count\": 147, \"connections\": 207}"
+    },
+    {
+      "name": "SCENE ASM 装配顺序/拆解顺序覆盖全部节点",
+      "ok": true,
+      "detail": "n=147"
+    },
+    {
+      "name": "SCENE ASM 对象数一致 (147)",
+      "ok": true,
+      "detail": "blender=147 expected=147"
+    },
+    {
+      "name": "SCENE ASM 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.000916"
+    },
+    {
+      "name": "SCENE CONB 对象数一致 (62)",
+      "ok": true,
+      "detail": "blender=62 expected=62"
+    },
+    {
+      "name": "SCENE CONB 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.000916"
+    },
+    {
+      "name": "SCENE CONC 对象数一致 (58)",
+      "ok": true,
+      "detail": "blender=58 expected=58"
+    },
+    {
+      "name": "SCENE CONC 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.000882"
+    },
+    {
+      "name": "SCENE ENVP 对象数一致 (219)",
+      "ok": true,
+      "detail": "blender=219 expected=219"
+    },
+    {
+      "name": "SCENE ENVP 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.001614"
+    },
+    {
+      "name": "SCENE ENVV 对象数一致 (301)",
+      "ok": true,
+      "detail": "blender=301 expected=301"
+    },
+    {
+      "name": "SCENE ENVV 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.001831"
+    },
+    {
+      "name": "SCENE ENVU 对象数一致 (248)",
+      "ok": true,
+      "detail": "blender=248 expected=248"
+    },
+    {
+      "name": "SCENE ENVU 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.001831"
+    },
+    {
+      "name": "SCENE ANIM 对象数一致 (215)",
+      "ok": true,
+      "detail": "blender=215 expected=215"
+    },
+    {
+      "name": "SCENE ANIM 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.001614"
+    },
+    {
+      "name": "SCENE CMP 装配层级：全部节点对应本场景对象",
+      "ok": true,
+      "detail": "{\"nodes\": 221, \"linked_objects\": 221, \"missing_or_foreign\": 0, \"root_children\": 83, \"assembly_order_count\": 221, \"disassembly_order_count\": 221, \"connections\": 207}"
+    },
+    {
+      "name": "SCENE CMP 装配顺序/拆解顺序覆盖全部节点",
+      "ok": true,
+      "detail": "n=221"
+    },
+    {
+      "name": "SCENE CMP 对象数一致 (221)",
+      "ok": true,
+      "detail": "blender=221 expected=221"
+    },
+    {
+      "name": "SCENE CMP 全部构件网格闭合有效",
+      "ok": true,
+      "detail": "failures=0 max_bbox_diff_mm=0.001614"
+    },
+    {
+      "name": "总对象数 = dump 期望构件总数 (1594)",
+      "ok": true,
+      "detail": "objects=1594 expected=1594"
+    },
+    {
+      "name": "全局对象名唯一（构件 ID 无重复）",
+      "ok": true,
+      "detail": "names=1594 unique=1594"
+    },
+    {
+      "name": "collection 数 = 场景数 (9)",
+      "ok": true,
+      "detail": "collections=9"
+    },
+    {
+      "name": "构件对象均带自定义语义属性",
+      "ok": true,
+      "detail": "checked=1594"
+    },
+    {
+      "name": "场景使用公制米单位",
+      "ok": true,
+      "detail": "METRIC scale=1.0"
+    },
+    {
+      "name": "Blender 资产含动画时间轴场景（ANIM/CMP）元数据",
+      "ok": true,
+      "detail": "animation timelines stored as model data; Stage 25 以 programmatic kinematics 验证，Blender 侧仅资产几何/层级"
+    },
+    {
+      "name": "Blender 资产文件已保存",
+      "ok": true,
+      "detail": "E:\\stage25-archive01-test-wt\\experiments\\BridgeFoundation01\\assets\\BRIDGE01_stage25_library.blend"
+    }
+  ],
+  "ok": true,
+  "blend_sha256": "01ccfb515c66094d15f3335cb1030d316959b7d4e2cd95d4abf3686ef6af0da8",
+  "blend_bytes": 12645437
+}

@@ -1,0 +1,158 @@
+{
+  "task": "TASK-STAGE25-OFFICIAL-ARCHIVE-01",
+  "generated_at": "2026-12-19T19:29:02.890Z",
+  "baseline": "e062df6bbb65f604b4815eb2c83dd9c250714d43",
+  "total": 6,
+  "passed": 6,
+  "failed": 0,
+  "ok": true,
+  "results": [
+    {
+      "id": "CAMERA-SRC-DOC-CONSISTENCY",
+      "goal": "BRDG-13 相机关闭行为说明与 stage25_scene.js applyCameraOverride 实际行为一致（不自动复位，需 setView/视图按钮或切换场景）",
+      "passed": true,
+      "detail": {
+        "hasGuard": true,
+        "hasNoResetBranch": true,
+        "docNoStaleUserOrbitWording": true,
+        "lessonClarified": true,
+        "sourceExcerpt": "if (mode === 'timeline' && cameraMotionEnabled && cameraOverride && cameraOverride.defined) { camera.position.set(cameraOverride.position_mm[0] / 1000, cameraOverride.position_mm[1] / 1000, cameraOverride.position_mm[2] / 1000); camera.up.set(0, 0, 1); camera.lookAt(cameraOverride.target_mm[0] / 1000, cameraOverride.target_mm[1] / 1000, cameraOverride.target_mm[2] / 1000); }"
+      }
+    },
+    {
+      "id": "C06-MULTIPLIER-DOC-CODE",
+      "goal": "C06 文案系数改为源码实际 ×1.5，校验逻辑未变，且 Stage25 文档/测试无 ×1.7 残留",
+      "passed": true,
+      "detail": {
+        "c06Line": "return errs.length ? F(errs.slice(0, 6).join(';')) : P(`各阶段全部参与构件轨迹 p=0 等于初始位置、p=1 等于目标位置=构件静止位；Δt=0.05 s 采样最大单步位移 ${maxStep.toFixed(1)} mm（${maxId}），每构件单步位移不超过按其轨迹总行程/窗口时长推导的解析上限（×1.5 平滑系数 + 5 mm）`);",
+        "logic15": true,
+        "stale17Hits": ""
+      }
+    },
+    {
+      "id": "VIDEO-INTEGRITY",
+      "goal": "三段 Stage25 MP4 字节数/SHA256/视频流参数完整且未被覆盖",
+      "passed": true,
+      "detail": {
+        "stage25_anim_showcase.mp4": {
+          "bytes": 995037,
+          "bytesMatch": true,
+          "sha256": "1950e1192b4bbb3207d3ca0dc32b2bb6c78f48e54710d884f56edf309aefa01c",
+          "shaMatch": true,
+          "ffprobeAvailable": true,
+          "streamOk": true,
+          "probeInfo": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "fps": "30/1",
+            "frames": "453",
+            "duration": "15.100000"
+          }
+        },
+        "stage25_construction_beam_demo.mp4": {
+          "bytes": 283322,
+          "bytesMatch": true,
+          "sha256": "932cec8fe7788f3c3e99f7f474c1976ed40add09779edae1694202b0b0cacf0b",
+          "shaMatch": true,
+          "ffprobeAvailable": true,
+          "streamOk": true,
+          "probeInfo": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "fps": "30/1",
+            "frames": "425",
+            "duration": "14.166667"
+          }
+        },
+        "stage25_assembly_demo.mp4": {
+          "bytes": 151597,
+          "bytesMatch": true,
+          "sha256": "7fbb2da949919f6c3c0bf9b8ca090d8b37847c0ab860f382e75a8f42b241f722",
+          "shaMatch": true,
+          "ffprobeAvailable": true,
+          "streamOk": true,
+          "probeInfo": {
+            "codec": "h264",
+            "width": 1280,
+            "height": 720,
+            "fps": "30/1",
+            "frames": "180",
+            "duration": "6.000000"
+          }
+        }
+      }
+    },
+    {
+      "id": "GAP-PROTECTION",
+      "goal": "GAPS.md / STAGE24_GAPS.md / STAGE25_GAPS.md 与审核基线逐字节一致；181 条 174 OPEN / 7 CLOSED；GAP-174～181 全 OPEN",
+      "passed": true,
+      "detail": {
+        "gapUnchanged": true,
+        "gapStats": {
+          "rows": 181,
+          "unique": 181,
+          "open": 174,
+          "closed": 7
+        },
+        "gap174_181": [
+          {
+            "id": "GAP-174",
+            "open": true
+          },
+          {
+            "id": "GAP-175",
+            "open": true
+          },
+          {
+            "id": "GAP-176",
+            "open": true
+          },
+          {
+            "id": "GAP-177",
+            "open": true
+          },
+          {
+            "id": "GAP-178",
+            "open": true
+          },
+          {
+            "id": "GAP-179",
+            "open": true
+          },
+          {
+            "id": "GAP-180",
+            "open": true
+          },
+          {
+            "id": "GAP-181",
+            "open": true
+          }
+        ],
+        "sha256": "991342258d54fa4751a86e9067af81821ae3c52e8e8dbee586957d27fa958c32",
+        "baseSha256": "31d493658d056ef5ac70e2267bfb20d3b4392fd1568f732cd6e649d58c821e22"
+      }
+    },
+    {
+      "id": "STAGE24-STATUS-PROTECTED",
+      "goal": "Stage24 保持 REVIEW_STATUS_UNVERIFIED，无独立审核通过正向声明",
+      "passed": true,
+      "detail": {
+        "totalIndexUnverified": true,
+        "totalIndexWait": true,
+        "readmeUnverified": true
+      }
+    },
+    {
+      "id": "REVIEW-REPORTS-PRESERVED",
+      "goal": "两轮独立审核报告与 FIX-01 目录原样保留，未修改",
+      "passed": true,
+      "detail": {
+        "review1Exists": true,
+        "review2Exists": true,
+        "diffFromBase": ""
+      }
+    }
+  ]
+}

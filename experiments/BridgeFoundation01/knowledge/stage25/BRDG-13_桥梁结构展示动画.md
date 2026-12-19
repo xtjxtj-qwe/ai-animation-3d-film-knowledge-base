@@ -77,7 +77,7 @@
 
 - 坐标系/单位与其他场景一致（mm，X 顺桥向、Y 横桥向、Z 向上；桥面 0）。物体轨道仅叠加 `offset_mm`，不改基础几何。
 - 单构件/协同组的位移方向为 Z 向抬升（护栏/纵梁/铺装/防水），拆解演示后回装归零；`ANIM-HOIST-01` 初始位于纵梁 S1-02 中心上方 2300 mm，随动窗口内与纵梁保持固定相对位置（同偏移）。
-- 相机轨道以 `position_mm / target_mm` 在场景空间（m 换算后）运动；关闭镜头运动后使用用户轨道视角，关闭物体运动后构件回到静止位（`T08`）。
+- 相机轨道以 `position_mm / target_mm` 在场景空间（m 换算后）运动；关闭镜头运动后，时间轴不再覆盖相机位姿（`camera_override_defined=false`），但相机不会自动复位，而是停留在最后一次镜头 override 位姿，需点击视图按钮（`setView`）或切换场景才恢复默认视角；关闭物体运动后构件回到静止位（`T08`）。
 - 场景内环境（地形/河/路/周边）与结构构件空间关系继承 BRDG-12（不穿地、净空为正、引道衔接）。
 
 ## 8. 动画或交互方法
@@ -97,7 +97,7 @@
 
 - `stage25_scene.js` 在 `mode='timeline'` + `timelineSource='animation'` 时调用 `Model.evaluateAt(currentModel, t, {cameraMotion:true})`：
   - `object_offsets` 叠加到各网格 `baseCenter`（`objectMotionEnabled=false` 时强制置零）；
-  - `camera`（`defined=true`）时用 `position_mm/target_mm` 覆盖相机位姿（`cameraMotionEnabled=false` 时忽略，使用用户轨道视角）；
+  - `camera`（`defined=true`）时用 `position_mm/target_mm` 覆盖相机位姿（`cameraMotionEnabled=false` 时忽略该覆盖、不再随轨道更新，但不会自动恢复默认相机位姿，需 `setView`/视图按钮或切换场景复位；并非自动切换到另一套独立的“用户轨道视角”）；
   - 时间由 `requestAnimationFrame` 的 `delta` 驱动 `playback.step(dt)`，`advance(seconds)` 用于自动化步进。
 - `probe()` 返回 `movedMeshes` 作为逐帧“物体是否真实运动”的度量。
 - 浏览器 QA（`validation/stage25_browser_qa_report.json`）：`ANIM` 的 `timeline_motion` 与 `motion_channels` 均 PASS（物体关闭→`movedMeshes=0`；镜头关闭→`camera_override_defined=false`；play→advance 推进 2 s、pause/resume/replay 状态正确）。

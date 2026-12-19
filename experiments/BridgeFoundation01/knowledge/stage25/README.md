@@ -1,6 +1,6 @@
 # Stage 25 知识文档索引（BRDG-09～14 桥梁基础第三阶段）
 
-> 分支 `learning/bridge-foundation-03` ｜ 基线 `7af74da443627712e10b94d992b08f886a38a01f` ｜ 状态：**开发完成 / 待独立审核** ｜ 真实性等级 **STRUCTURE_VALIDATED**；程序化施工/动画运动学上限 **KINEMATICS_VALIDATED** ｜ 全部尺寸/时间/轨迹为教学假设。
+> 状态：开发完成 → 第二轮独立审核完成（结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，审核分支 `audit/stage25-independent-review-02` @ `e062df6bbb65f604b4815eb2c83dd9c250714d43`）→ 正式归档进行中（归档分支 `archive/stage25-bridge-foundation-01`；最终归档提交 SHA 待正式归档提交推送成功后由元数据同步提交回填） ｜ 原开发分支 `learning/bridge-foundation-03` @ `03b745f1b84bd53221c5451332bc27abe4ed5219` ｜ 修复提交 `c6724800350ec4b1cc909396a5e24240e6b4f1e6` ｜ 基线 `7af74da443627712e10b94d992b08f886a38a01f` ｜ 真实性等级 **STRUCTURE_VALIDATED**；程序化施工/动画运动学上限 **KINEMATICS_VALIDATED** ｜ 全部尺寸/时间/轨迹为教学假设。
 
 ## 1. 六门课程知识文档
 

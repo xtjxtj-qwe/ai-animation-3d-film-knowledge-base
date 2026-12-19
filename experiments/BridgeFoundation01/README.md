@@ -1,7 +1,7 @@
-# BridgeFoundation01 · 桥梁基础主线（Stage 23 归档 + Stage 24 开发完成待独立审核 + Stage 25 开发完成待独立复审）
+# BridgeFoundation01 · 桥梁基础主线（Stage 23 归档 + Stage 24 开发完成待独立审核 + Stage 25 两轮独立审核完成正式归档中）
 
-> **当前阶段入口（2026-12-20，FIX-01 更新；历史开发/归档导航保留于下文）**：仓库 `xtjxtj-qwe/ai-animation-3d-film-knowledge-base`。
-> **Stage 25（BRDG-09～14）**：开发完成于分支 `learning/bridge-foundation-03`（`03b745f1b84bd53221c5451332bc27abe4ed5219`）。独立审核已完成，结论为 `INDEPENDENT_REVIEW_FAILED`（技术交付核验通过，仅因 Stage 24 历史状态声明冲突阻塞）；当前处于**独立审核修复阶段**（修复分支 `audit/stage25-review-fix-01`），**尚未通过最终独立复审，未正式归档**。独立审核报告：`experiments/Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`；本次修复报告：`experiments/Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md`。
+> **当前阶段入口（2026-12-20，Stage 25 正式归档任务更新；历史开发/归档导航保留于下文）**：仓库 `xtjxtj-qwe/ai-animation-3d-film-knowledge-base`。
+> **Stage 25（BRDG-09～14）**：原开发分支 `learning/bridge-foundation-03`（`03b745f1b84bd53221c5451332bc27abe4ed5219`），修复提交 `c6724800350ec4b1cc909396a5e24240e6b4f1e6`。第一轮独立审核结论 `INDEPENDENT_REVIEW_FAILED`（仅 Stage 24 历史状态声明冲突）；修复后第二轮独立审核结论 **`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`**（审核分支 `audit/stage25-independent-review-02` @ `e062df6bbb65f604b4815eb2c83dd9c250714d43`）。当前处于**正式归档进行中**（归档分支 `archive/stage25-bridge-foundation-01`；最终归档提交 SHA 待正式归档提交推送成功后回填）。第一轮审核报告：`experiments/Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`；修复报告：`experiments/Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md`；第二轮独立审核报告：`experiments/Stage25IndependentReview02/STAGE25_INDEPENDENT_REVIEW_02_REPORT.md`；正式归档报告：`experiments/Stage25OfficialArchive/STAGE25_OFFICIAL_ARCHIVE_REPORT.md`。
 > **Stage 24（BRDG-05～08）**：开发完成于分支 `learning/bridge-foundation-02`（`7af74da443627712e10b94d992b08f886a38a01f`）；审核状态 **`REVIEW_STATUS_UNVERIFIED`**——独立审核状态尚未核实，等待正式独立审核，**尚未正式归档**。状态核实依据：`experiments/Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md`（分支 `audit/stage24-status-verification-01` @ `91135816a9c46475521b7c9d4c33eec468550478`）。状态核实任务完成不等于 Stage 24 技术审核通过，不得写成“独立审核通过”。
 >
 > **Stage 24 课程与资产入口（历史开发成果，当前审核状态见顶部）**：开发分支 `learning/bridge-foundation-02`（从 Stage 23 最终审核 HEAD `5429362daebf063a882e64a8dc5763cfd698e835` 创建）。真实性等级 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED；未达 PHYSICS/ENGINEERING）。四门课程：`lessons/BRDG-05_CABLE_STAYED_BRIDGE.md`、`BRDG-06_SUSPENSION_BRIDGE.md`、`BRDG-07_SUBSTRUCTURE_BEARINGS_FOUNDATIONS.md`、`BRDG-08_BRIDGE_COMPONENT_MODELING.md`；知识索引 `knowledge/stage24/README.md`；阶段报告 `STAGE24_REPORT.md`；GAP 清单 `STAGE24_GAPS.md`（新增 GAP-166～173 全部 OPEN；历史 GAP-157～165、GAP-123～156、GAP-114 保持 OPEN）。统一 Three.js 入口 `src/scenes/stage24.html`（`window.BRIDGE24`）；模型 dump `assets/stage24_model_dump.json`（5 场景 537 构件）；Blender 资产 `assets/BRIDGE01_stage24_library.blend`（5 collection 537 对象）；图纸 `drawings/stage24/`（17 SVG）；截图 `renders/stage24/views/`（16 张）；短验证预览 `renders/stage24/stage24_validation_preview.mp4`（28.77 s 截图蒙太奇，非施工动画）；验证结果 `validation/stage24_*.json`。
@@ -55,7 +55,7 @@ node tests/stage24_check_documents.mjs
   - 执行日志：`experiments/BridgeFoundation01/logs/node_tests.log`、`experiments/BridgeFoundation01/logs/negative_tests.log`、`experiments/BridgeFoundation01/logs/variant_tests.log`、`experiments/BridgeFoundation01/logs/hash_tests.log`、`experiments/BridgeFoundation01/logs/model_checks.log`、`experiments/BridgeFoundation01/logs/document_path_check.log`、`experiments/BridgeFoundation01/logs/archive_consistency.log`。
   - 渲染与表达资产：`experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4`（12 秒教学动画）；`experiments/BridgeFoundation01/renders/keyframes/`（13 张关键帧）；`experiments/BridgeFoundation01/renders/video_frames/`（18 张采样帧）；`experiments/BridgeFoundation01/renders/views/`（6 张浏览器截图）；`experiments/BridgeFoundation01/drawings/`（21 张 SVG 图纸）。
 - **真实性等级与未验证内容**：当前真实性等级 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED），未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED；未做桥梁承载力/抗震/抗风/疲劳/稳定/预应力/材料本构/施工安全/规范符合性验算。GAP-157～165 与历史 GAP-123～156 全部保持 OPEN，详见 `00_Overview/GAPS.md` 与 `experiments/BridgeFoundation01/STAGE23_REPORT.md` §12.5。
-- **后续阶段（Stage 23 归档时的历史记录）**：当时 Stage 24（BRDG-05～08）、Stage 25（BRDG-09～14）均待开展；当前实际状态见文首（Stage 24 开发完成、`REVIEW_STATUS_UNVERIFIED`；Stage 25 开发完成、独立审核修复/复审待完成）。本归档记录不改变 Stage 23 正式归档结论。
+- **后续阶段（Stage 23 归档时的历史记录）**：当时 Stage 24（BRDG-05～08）、Stage 25（BRDG-09～14）均待开展；当前实际状态见文首（Stage 24 开发完成、`REVIEW_STATUS_UNVERIFIED`；Stage 25 两轮独立审核完成、正式归档进行中）。本归档记录不改变 Stage 23 正式归档结论。
 
 ## 1. 交付内容
 
@@ -130,8 +130,8 @@ node tests/run_archive_verification.mjs
 
 - **Stage 23**：正式归档 / 已通过独立审核（2026-12-16 审核通过并归档；审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`；本次归档提交 SHA：`ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`）；`BRDG-STAGE23-REVIEW-FIX-01` 三项审核修正已随审核通过版本归档。
 - **Stage 24（BRDG-05～08）**：开发完成；独立审核状态尚未核实（`REVIEW_STATUS_UNVERIFIED`），等待正式独立审核，尚未正式归档。
-- **Stage 25（BRDG-09～14）**：开发完成；独立审核已完成但结论为 `INDEPENDENT_REVIEW_FAILED`，当前处于独立审核修复阶段（`audit/stage25-review-fix-01`），**独立审核修复/复审待完成，尚未通过最终独立复审，未正式归档**。
-- 不自动启动 ARCH-20 或后续桥梁阶段、地形、城市、人物车辆课程；Stage 25 正式归档需先完成修复并通过独立复审。
+- **Stage 25（BRDG-09～14）**：两轮独立审核已完成，最终结论为 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`（第二轮审核分支 `audit/stage25-independent-review-02` @ `e062df6bbb65f604b4815eb2c83dd9c250714d43`）；当前正式归档进行中（`archive/stage25-bridge-foundation-01`；最终归档提交 SHA 待推送成功后回填），**未自动启动 Stage 36 或其他下一阶段**。
+- 不自动启动 ARCH-20 或后续桥梁阶段、地形、城市、人物车辆课程；Stage 25 正式归档提交须记录实际归档 SHA，完成后停止并等待独立审核。
 
 
 

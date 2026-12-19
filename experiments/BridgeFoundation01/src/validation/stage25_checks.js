@@ -584,7 +584,7 @@
         prev = r;
       }
       if (over.length) errs.push('jump:' + over.slice(0, 3).join(','));
-      return errs.length ? F(errs.slice(0, 6).join(';')) : P(`各阶段全部参与构件轨迹 p=0 等于初始位置、p=1 等于目标位置=构件静止位；Δt=0.05 s 采样最大单步位移 ${maxStep.toFixed(1)} mm（${maxId}），每构件单步位移不超过按其轨迹总行程/窗口时长推导的解析上限（×1.7 平滑系数 + 5 mm）`);
+      return errs.length ? F(errs.slice(0, 6).join(';')) : P(`各阶段全部参与构件轨迹 p=0 等于初始位置、p=1 等于目标位置=构件静止位；Δt=0.05 s 采样最大单步位移 ${maxStep.toFixed(1)} mm（${maxId}），每构件单步位移不超过按其轨迹总行程/窗口时长推导的解析上限（×1.5 平滑系数 + 5 mm）`);
     } },
     { id: 'C07', title: '施工阶段运动为真实构件位移（非镜头/非静态）：逐阶段采样验证位移发生', scope: 'construction', run: c => {
       const seq = c.model.construction, errs = [], movedStages = [];

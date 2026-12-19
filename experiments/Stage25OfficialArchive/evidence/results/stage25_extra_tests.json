@@ -1,0 +1,1289 @@
+{
+  "stage": 25,
+  "generated_at": "2026-12-19T19:28:24.863Z",
+  "schema": "stage25-extra-tests-v1",
+  "total": 81,
+  "passed": 81,
+  "failed": 0,
+  "ok": true,
+  "hashes": {
+    "DECK": {
+      "hash": "18774164",
+      "hash_full": "6526fba5",
+      "wide_hash": "990aa4c0",
+      "wide_hash_full": "917b1375",
+      "components": 123,
+      "wide_components": 125
+    },
+    "ASM": {
+      "hash": "b8939fcd",
+      "hash_full": "f6253c7a",
+      "wide_hash": "f0d2bcec",
+      "wide_hash_full": "3e0a6939",
+      "components": 147,
+      "wide_components": 149
+    },
+    "CONB": {
+      "hash": "5192b810",
+      "hash_full": "4a3fe367",
+      "wide_hash": "da483877",
+      "wide_hash_full": "a66b2326",
+      "components": 62,
+      "wide_components": 62
+    },
+    "CONC": {
+      "hash": "602a6e43",
+      "hash_full": "852c0462",
+      "wide_hash": "3a6c3d96",
+      "wide_hash_full": "612783b5",
+      "components": 58,
+      "wide_components": 58
+    },
+    "ENVP": {
+      "hash": "a2c21364",
+      "hash_full": "3cc6235d",
+      "wide_hash": "180c4c37",
+      "wide_hash_full": "daf674d0",
+      "components": 219,
+      "wide_components": 237
+    },
+    "ENVV": {
+      "hash": "7efd2cbf",
+      "hash_full": "65d94578",
+      "wide_hash": "e009f81c",
+      "wide_hash_full": "5aacc619",
+      "components": 301,
+      "wide_components": 320
+    },
+    "ENVU": {
+      "hash": "f8223d27",
+      "hash_full": "23f8d3ba",
+      "wide_hash": "3a30db12",
+      "wide_hash_full": "f73b5815",
+      "components": 248,
+      "wide_components": 266
+    },
+    "ANIM": {
+      "hash": "339bc016",
+      "hash_full": "1d00bb95",
+      "wide_hash": "528feb13",
+      "wide_hash_full": "5ff1242a",
+      "components": 215,
+      "wide_components": 233
+    },
+    "CMP": {
+      "hash": "1b3e315f",
+      "hash_full": "7c485614",
+      "wide_hash": "22cb8283",
+      "wide_hash_full": "fbcbd694",
+      "components": 221,
+      "wide_components": 239
+    }
+  },
+  "categories": {
+    "boundary": 29,
+    "hash_determinism": 19,
+    "cross_scene_reuse": 15,
+    "api_contract": 6,
+    "truth_labels": 12
+  },
+  "results": [
+    {
+      "category": "boundary",
+      "id": "BND-DECK-deck_width_mm--16000",
+      "goal": "DECK 参数 deck_width_mm 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{deck_width_mm:-16000}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:deck_width_mm=-16000[10000,32000]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-DECK-deck_width_mm-1000",
+      "goal": "DECK 参数 deck_width_mm 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{deck_width_mm:1000}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:deck_width_mm=1000[10000,32000]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-DECK-lane_count-0",
+      "goal": "DECK 参数 lane_count 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{lane_count:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:lane_count=0[2,8]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-DECK-lane_count--2",
+      "goal": "DECK 参数 lane_count 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{lane_count:-2}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:lane_count=-2[2,8]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-DECK-girder_count-0",
+      "goal": "DECK 参数 girder_count 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{girder_count:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:girder_count=0[2,8]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-ASM-girder_count-1",
+      "goal": "ASM 参数 girder_count 非法值应被拒绝",
+      "method": "validateParams(ASM, {overrides:{girder_count:1}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:girder_count=1[2,8]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-DECK-pavement_thickness_mm--10",
+      "goal": "DECK 参数 pavement_thickness_mm 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{pavement_thickness_mm:-10}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:pavement_thickness_mm=-10[40,200]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-DECK-slab_thickness_mm-0",
+      "goal": "DECK 参数 slab_thickness_mm 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{slab_thickness_mm:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:slab_thickness_mm=0[150,500]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-DECK-expansion_joint_width_mm--5",
+      "goal": "DECK 参数 expansion_joint_width_mm 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{expansion_joint_width_mm:-5}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:expansion_joint_width_mm=-5[40,300]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-DECK-barrier_height_mm-0",
+      "goal": "DECK 参数 barrier_height_mm 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{barrier_height_mm:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:barrier_height_mm=0[600,1500]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-DECK-waterproof_thickness_mm--1",
+      "goal": "DECK 参数 waterproof_thickness_mm 非法值应被拒绝",
+      "method": "validateParams(DECK, {overrides:{waterproof_thickness_mm:-1}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:waterproof_thickness_mm=-1[5,60]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-CONB-duration_s-0",
+      "goal": "CONB 参数 duration_s 非法值应被拒绝",
+      "method": "validateParams(CONB, {overrides:{duration_s:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:duration_s=0[2,120]",
+          "non_positive:duration_s"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-CONB-span_count-0",
+      "goal": "CONB 参数 span_count 非法值应被拒绝",
+      "method": "validateParams(CONB, {overrides:{span_count:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "unknown_param:span_count"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-CONB-drain_spacing_mm--100",
+      "goal": "CONB 参数 drain_spacing_mm 非法值应被拒绝",
+      "method": "validateParams(CONB, {overrides:{drain_spacing_mm:-100}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:drain_spacing_mm=-100[2000,20000]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-ENVP-river_bed_width_mm-0",
+      "goal": "ENVP 参数 river_bed_width_mm 非法值应被拒绝",
+      "method": "validateParams(ENVP, {overrides:{river_bed_width_mm:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:river_bed_width_mm=0[1000,12000]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-ENVP-water_level_mm-999999",
+      "goal": "ENVP 参数 water_level_mm 非法值应被拒绝",
+      "method": "validateParams(ENVP, {overrides:{water_level_mm:999999}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "riverbank_not_above_water"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-CONC-deck_segment_length_mm-0",
+      "goal": "CONC 参数 deck_segment_length_mm 非法值应被拒绝",
+      "method": "validateParams(CONC, {overrides:{deck_segment_length_mm:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "segment_length_grid_mismatch"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-ANIM-duration_s-0",
+      "goal": "ANIM 参数 duration_s 非法值应被拒绝",
+      "method": "validateParams(ANIM, {overrides:{duration_s:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:duration_s=0[2,120]",
+          "non_positive:duration_s"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-ANIM-fps-0",
+      "goal": "ANIM 参数 fps 非法值应被拒绝",
+      "method": "validateParams(ANIM, {overrides:{fps:0}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:fps=0[24,60]",
+          "non_positive:fps"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "BND-CMP-girder_width_mm--900",
+      "goal": "CMP 参数 girder_width_mm 非法值应被拒绝",
+      "method": "validateParams(CMP, {overrides:{girder_width_mm:-900}})",
+      "expected": "ok=false 且 errors 非空",
+      "actual": {
+        "ok": false,
+        "errors": [
+          "out_of_range:girder_width_mm=-900[300,2500]"
+        ]
+      },
+      "passed": true,
+      "evidence": "config/stage25_params.js validate + model25.validateParams"
+    },
+    {
+      "category": "boundary",
+      "id": "OVR-DECK",
+      "goal": "DECK 合法参数覆盖生效",
+      "method": "validateParams + build(DECK, {overrides:{\"pavement_thickness_mm\":110}})",
+      "expected": "validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致",
+      "actual": {
+        "validateParamsOk": true,
+        "errors": [],
+        "baseHash": "18774164",
+        "overrideHash": "b6b7e343",
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "category": "boundary",
+      "id": "OVR-ASM",
+      "goal": "ASM 合法参数覆盖生效",
+      "method": "validateParams + build(ASM, {overrides:{\"pavement_thickness_mm\":110}})",
+      "expected": "validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致",
+      "actual": {
+        "validateParamsOk": true,
+        "errors": [],
+        "baseHash": "b8939fcd",
+        "overrideHash": "7f2b7696",
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "category": "boundary",
+      "id": "OVR-CONB",
+      "goal": "CONB 合法参数覆盖生效",
+      "method": "validateParams + build(CONB, {overrides:{\"pavement_thickness_mm\":110}})",
+      "expected": "validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致",
+      "actual": {
+        "validateParamsOk": true,
+        "errors": [],
+        "baseHash": "5192b810",
+        "overrideHash": "8531a94f",
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "category": "boundary",
+      "id": "OVR-CONC",
+      "goal": "CONC 合法参数覆盖生效",
+      "method": "validateParams + build(CONC, {overrides:{\"pavement_thickness_mm\":110}})",
+      "expected": "validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致",
+      "actual": {
+        "validateParamsOk": true,
+        "errors": [],
+        "baseHash": "602a6e43",
+        "overrideHash": "76357ef6",
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "category": "boundary",
+      "id": "OVR-ENVP",
+      "goal": "ENVP 合法参数覆盖生效",
+      "method": "validateParams + build(ENVP, {overrides:{\"pavement_thickness_mm\":110}})",
+      "expected": "validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致",
+      "actual": {
+        "validateParamsOk": true,
+        "errors": [],
+        "baseHash": "a2c21364",
+        "overrideHash": "e6a2c69b",
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "category": "boundary",
+      "id": "OVR-ENVV",
+      "goal": "ENVV 合法参数覆盖生效",
+      "method": "validateParams + build(ENVV, {overrides:{\"pavement_thickness_mm\":110}})",
+      "expected": "validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致",
+      "actual": {
+        "validateParamsOk": true,
+        "errors": [],
+        "baseHash": "7efd2cbf",
+        "overrideHash": "732707dc",
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "category": "boundary",
+      "id": "OVR-ENVU",
+      "goal": "ENVU 合法参数覆盖生效",
+      "method": "validateParams + build(ENVU, {overrides:{\"pavement_thickness_mm\":110}})",
+      "expected": "validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致",
+      "actual": {
+        "validateParamsOk": true,
+        "errors": [],
+        "baseHash": "f8223d27",
+        "overrideHash": "b3c56e02",
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "category": "boundary",
+      "id": "OVR-ANIM",
+      "goal": "ANIM 合法参数覆盖生效",
+      "method": "validateParams + build(ANIM, {overrides:{\"pavement_thickness_mm\":110}})",
+      "expected": "validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致",
+      "actual": {
+        "validateParamsOk": true,
+        "errors": [],
+        "baseHash": "339bc016",
+        "overrideHash": "729d3b15",
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "category": "boundary",
+      "id": "OVR-CMP",
+      "goal": "CMP 合法参数覆盖生效",
+      "method": "validateParams + build(CMP, {overrides:{\"pavement_thickness_mm\":110}})",
+      "expected": "validateParams 实际返回 ok=true 且 hash 与基线不同、构件数一致",
+      "actual": {
+        "validateParamsOk": true,
+        "errors": [],
+        "baseHash": "1b3e315f",
+        "overrideHash": "89d86204",
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-DET-DECK",
+      "goal": "DECK 重复构建哈希一致",
+      "method": "build 两次比较 hash/hash_full/组件 JSON",
+      "expected": "两次完全一致",
+      "actual": {
+        "h1": "18774164",
+        "h2": "18774164"
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-VAR-DECK",
+      "goal": "DECK wide 变体与 standard 哈希不同且构件数可不同",
+      "method": "build standard/wide",
+      "expected": "hash 不同",
+      "actual": {
+        "standard": "18774164",
+        "wide": "990aa4c0",
+        "wc": 125
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-DET-ASM",
+      "goal": "ASM 重复构建哈希一致",
+      "method": "build 两次比较 hash/hash_full/组件 JSON",
+      "expected": "两次完全一致",
+      "actual": {
+        "h1": "b8939fcd",
+        "h2": "b8939fcd"
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-VAR-ASM",
+      "goal": "ASM wide 变体与 standard 哈希不同且构件数可不同",
+      "method": "build standard/wide",
+      "expected": "hash 不同",
+      "actual": {
+        "standard": "b8939fcd",
+        "wide": "f0d2bcec",
+        "wc": 149
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-DET-CONB",
+      "goal": "CONB 重复构建哈希一致",
+      "method": "build 两次比较 hash/hash_full/组件 JSON",
+      "expected": "两次完全一致",
+      "actual": {
+        "h1": "5192b810",
+        "h2": "5192b810"
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-VAR-CONB",
+      "goal": "CONB wide 变体与 standard 哈希不同且构件数可不同",
+      "method": "build standard/wide",
+      "expected": "hash 不同",
+      "actual": {
+        "standard": "5192b810",
+        "wide": "da483877",
+        "wc": 62
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-DET-CONC",
+      "goal": "CONC 重复构建哈希一致",
+      "method": "build 两次比较 hash/hash_full/组件 JSON",
+      "expected": "两次完全一致",
+      "actual": {
+        "h1": "602a6e43",
+        "h2": "602a6e43"
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-VAR-CONC",
+      "goal": "CONC wide 变体与 standard 哈希不同且构件数可不同",
+      "method": "build standard/wide",
+      "expected": "hash 不同",
+      "actual": {
+        "standard": "602a6e43",
+        "wide": "3a6c3d96",
+        "wc": 58
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-DET-ENVP",
+      "goal": "ENVP 重复构建哈希一致",
+      "method": "build 两次比较 hash/hash_full/组件 JSON",
+      "expected": "两次完全一致",
+      "actual": {
+        "h1": "a2c21364",
+        "h2": "a2c21364"
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-VAR-ENVP",
+      "goal": "ENVP wide 变体与 standard 哈希不同且构件数可不同",
+      "method": "build standard/wide",
+      "expected": "hash 不同",
+      "actual": {
+        "standard": "a2c21364",
+        "wide": "180c4c37",
+        "wc": 237
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-DET-ENVV",
+      "goal": "ENVV 重复构建哈希一致",
+      "method": "build 两次比较 hash/hash_full/组件 JSON",
+      "expected": "两次完全一致",
+      "actual": {
+        "h1": "7efd2cbf",
+        "h2": "7efd2cbf"
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-VAR-ENVV",
+      "goal": "ENVV wide 变体与 standard 哈希不同且构件数可不同",
+      "method": "build standard/wide",
+      "expected": "hash 不同",
+      "actual": {
+        "standard": "7efd2cbf",
+        "wide": "e009f81c",
+        "wc": 320
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-DET-ENVU",
+      "goal": "ENVU 重复构建哈希一致",
+      "method": "build 两次比较 hash/hash_full/组件 JSON",
+      "expected": "两次完全一致",
+      "actual": {
+        "h1": "f8223d27",
+        "h2": "f8223d27"
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-VAR-ENVU",
+      "goal": "ENVU wide 变体与 standard 哈希不同且构件数可不同",
+      "method": "build standard/wide",
+      "expected": "hash 不同",
+      "actual": {
+        "standard": "f8223d27",
+        "wide": "3a30db12",
+        "wc": 266
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-DET-ANIM",
+      "goal": "ANIM 重复构建哈希一致",
+      "method": "build 两次比较 hash/hash_full/组件 JSON",
+      "expected": "两次完全一致",
+      "actual": {
+        "h1": "339bc016",
+        "h2": "339bc016"
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-VAR-ANIM",
+      "goal": "ANIM wide 变体与 standard 哈希不同且构件数可不同",
+      "method": "build standard/wide",
+      "expected": "hash 不同",
+      "actual": {
+        "standard": "339bc016",
+        "wide": "528feb13",
+        "wc": 233
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-DET-CMP",
+      "goal": "CMP 重复构建哈希一致",
+      "method": "build 两次比较 hash/hash_full/组件 JSON",
+      "expected": "两次完全一致",
+      "actual": {
+        "h1": "1b3e315f",
+        "h2": "1b3e315f"
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-VAR-CMP",
+      "goal": "CMP wide 变体与 standard 哈希不同且构件数可不同",
+      "method": "build standard/wide",
+      "expected": "hash 不同",
+      "actual": {
+        "standard": "1b3e315f",
+        "wide": "22cb8283",
+        "wc": 239
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "hash_determinism",
+      "id": "HASH-GLOBAL-UNIQUE",
+      "goal": "9 场景 standard 哈希互不相同",
+      "method": "Set(hashes)",
+      "expected": "size=9",
+      "actual": {
+        "unique": 9
+      },
+      "passed": true,
+      "evidence": "validation/stage25_model_structure_checks.json"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REUSE-DECK-ASM",
+      "goal": "ASM 复用 DECK 桥面系构件（相同 ID 与几何）",
+      "method": "比较 DECK 构件 ID 集合与 bbox",
+      "expected": "全部 DECK 构件存在且几何一致",
+      "actual": {
+        "deck": 123,
+        "missing": 0,
+        "geomDiff": 0
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REUSE-DECK-ENVP",
+      "goal": "ENVP 复用 DECK 桥面系构件（相同 ID 与几何）",
+      "method": "比较 DECK 构件 ID 集合与 bbox",
+      "expected": "全部 DECK 构件存在且几何一致",
+      "actual": {
+        "deck": 123,
+        "missing": 0,
+        "geomDiff": 0
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REUSE-DECK-ENVU",
+      "goal": "ENVU 复用 DECK 桥面系构件（相同 ID 与几何）",
+      "method": "比较 DECK 构件 ID 集合与 bbox",
+      "expected": "全部 DECK 构件存在且几何一致",
+      "actual": {
+        "deck": 123,
+        "missing": 0,
+        "geomDiff": 0
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REUSE-DECK-ANIM",
+      "goal": "ANIM 复用 DECK 桥面系构件（相同 ID 与几何）",
+      "method": "比较 DECK 构件 ID 集合与 bbox",
+      "expected": "全部 DECK 构件存在且几何一致",
+      "actual": {
+        "deck": 123,
+        "missing": 0,
+        "geomDiff": 0
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REUSE-DECK-CMP",
+      "goal": "CMP 复用 DECK 桥面系构件（相同 ID 与几何）",
+      "method": "比较 DECK 构件 ID 集合与 bbox",
+      "expected": "全部 DECK 构件存在且几何一致",
+      "actual": {
+        "deck": 123,
+        "missing": 0,
+        "geomDiff": 0
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REUSE-DECK-ENVV",
+      "goal": "ENVV 三跨场景复用桥面系构件类型（专用多跨变体，非两跨 DECK 逐件同构）",
+      "method": "比较 ENVV 构件 type 集合与 DECK 关键桥面类型",
+      "expected": "桥面板/铺装/防水/护栏/伸缩缝/人行道/路缘石/纵梁 类型均存在",
+      "actual": {
+        "present": [
+          "deck_slab_panel",
+          "pavement_layer",
+          "waterproof_layer",
+          "barrier",
+          "expansion_joint",
+          "sidewalk",
+          "curb",
+          "deck_girder"
+        ],
+        "missing": [],
+        "envv_total": 301
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REUSE-STRUCT-ASM-CMP",
+      "goal": "CMP 复用 ASM 的结构构件（跨课程组合）",
+      "method": "按去前缀 ID 比较 bbox",
+      "expected": "结构构件全部存在于组合场景且几何一致",
+      "actual": {
+        "a": 147,
+        "b": 221,
+        "present": 147,
+        "geomEq": 147,
+        "geomDiff": 0
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REUSE-STRUCT-ENVP-ANIM",
+      "goal": "ANIM 复用 ENVP 的结构构件（跨课程组合）",
+      "method": "按去前缀 ID 比较 bbox",
+      "expected": "结构构件全部存在于组合场景且几何一致",
+      "actual": {
+        "a": 219,
+        "b": 215,
+        "present": 214,
+        "geomEq": 207,
+        "geomDiff": 0
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REGR-CONSTRUCTION-SEQ",
+      "goal": "CONB/CONC 施工程序序列通过通用 validateSequence",
+      "method": "Seq.validateSequence",
+      "expected": "ok=true，阶段连续、前置条件早于当前阶段",
+      "actual": {
+        "conb": true,
+        "conc": true,
+        "conbStages": 6,
+        "concStages": 6
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REGR-KINEMATICS-TIMELINE",
+      "goal": "ANIM/CMP 动画时间轴通过通用 validateTimeline",
+      "method": "Kin.validateTimeline",
+      "expected": "ok=true 且至少 1 个物体运动轨与 1 个约束（ANIM）",
+      "actual": [
+        {
+          "s": "ANIM",
+          "ok": true,
+          "stats": {
+            "tracks": 26,
+            "camera_tracks": 1,
+            "object_tracks": 25,
+            "moving_object_tracks": 24,
+            "events": 9,
+            "constraints": 1
+          }
+        },
+        {
+          "s": "CMP",
+          "ok": true,
+          "stats": {
+            "tracks": 11,
+            "camera_tracks": 1,
+            "object_tracks": 10,
+            "moving_object_tracks": 9,
+            "events": 5,
+            "constraints": 1
+          }
+        }
+      ],
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REGR-ASSEMBLY-ASM",
+      "goal": "ASM 装配系统通过通用 validateAssembly",
+      "method": "Asm.validateAssembly",
+      "expected": "ok=true 且节点数=构件数",
+      "actual": {
+        "ok": true,
+        "nodes": 147,
+        "errors": []
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REGR-ASSEMBLY-CMP",
+      "goal": "CMP 装配系统通过通用 validateAssembly",
+      "method": "Asm.validateAssembly",
+      "expected": "ok=true 且节点数=构件数",
+      "actual": {
+        "ok": true,
+        "nodes": 221,
+        "errors": []
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REGR-ENV-ENVP",
+      "goal": "ENVP 环境组合（地形+河流+道路+周边）完整",
+      "method": "检查 environment 摘要字段",
+      "expected": "env_type 匹配且 terrain_ids/river_ids/roads/surrounding_ids 非空",
+      "actual": {
+        "env_type": "plain_river",
+        "terrain": 9,
+        "river": 4,
+        "roads": 48,
+        "surrounding": 11
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REGR-ENV-ENVV",
+      "goal": "ENVV 环境组合（地形+河流+道路+周边）完整",
+      "method": "检查 environment 摘要字段",
+      "expected": "env_type 匹配且 terrain_ids/river_ids/roads/surrounding_ids 非空",
+      "actual": {
+        "env_type": "valley",
+        "terrain": 17,
+        "river": 4,
+        "roads": 48,
+        "surrounding": 17
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "cross_scene_reuse",
+      "id": "REGR-ENV-ENVU",
+      "goal": "ENVU 环境组合（地形+河流+道路+周边）完整",
+      "method": "检查 environment 摘要字段",
+      "expected": "env_type 匹配且 terrain_ids/river_ids/roads/surrounding_ids 非空",
+      "actual": {
+        "env_type": "urban",
+        "terrain": 9,
+        "river": 4,
+        "roads": 48,
+        "surrounding": 40
+      },
+      "passed": true,
+      "evidence": "model25.build"
+    },
+    {
+      "category": "api_contract",
+      "id": "API-EVAL-THROWS",
+      "goal": "无时间轴场景 evaluateAt 抛错而非静默返回",
+      "method": "Model.evaluateAt(DECK, 1)",
+      "expected": "throw",
+      "actual": {
+        "threw": true
+      },
+      "passed": true,
+      "evidence": "model25.evaluateAt"
+    },
+    {
+      "category": "api_contract",
+      "id": "API-CLONE-DEEP",
+      "goal": "cloneModel 为深拷贝，修改副本不影响原模型",
+      "method": "cloneModel → 修改 center → 比较原模型",
+      "expected": "原模型不变",
+      "actual": {
+        "unchanged": true
+      },
+      "passed": true,
+      "evidence": "model25.cloneModel"
+    },
+    {
+      "category": "api_contract",
+      "id": "API-EXPLODE",
+      "goal": "applyExplode 不改原模型且按层拆解向量移动构件",
+      "method": "applyExplode(DECK, 0.5)",
+      "expected": "moved>0 且原模型未变",
+      "actual": {
+        "moved": 123,
+        "total": 123,
+        "origUnchanged": true
+      },
+      "passed": true,
+      "evidence": "model25.applyExplode"
+    },
+    {
+      "category": "api_contract",
+      "id": "API-VISIBILITY",
+      "goal": "applyVisibility 可按图层隐藏",
+      "method": "applyVisibility(DECK,{layers:{marking:false}})",
+      "expected": "被隐藏构件数 = marking 层构件数",
+      "actual": {
+        "hidden": 10,
+        "marking": 10
+      },
+      "passed": true,
+      "evidence": "model25.applyVisibility"
+    },
+    {
+      "category": "api_contract",
+      "id": "API-QUERY-REL",
+      "goal": "query/relationsFor 查询接口正常",
+      "method": "query(DECK,{layer:waterproof}) 与 relationsFor(ASM-P1-CAP,support)",
+      "expected": "均 >0",
+      "actual": {
+        "q": 8,
+        "rel": 5
+      },
+      "passed": true,
+      "evidence": "model25.query/relationsFor"
+    },
+    {
+      "category": "api_contract",
+      "id": "API-ASM-STATE",
+      "goal": "applyAssemblyState 返回装配状态元数据",
+      "method": "applyAssemblyState(ASM, progress 0.5)",
+      "expected": "state_label=assembling 且 0<assembled_count<total",
+      "actual": {
+        "state_label": "assembling",
+        "assembled_count": 73,
+        "total": 147,
+        "offsets_applied": 74
+      },
+      "passed": true,
+      "evidence": "model25.applyAssemblyState"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-DECK",
+      "goal": "DECK 真实性标签合规：不出现 PHYSICS/ENGINEERING_VALIDATED，等级上限 KINEMATICS_VALIDATED",
+      "method": "JSON 文本扫描 + meta 字段检查",
+      "expected": "bad=[] 且 ceiling/truth 匹配",
+      "actual": {
+        "bad": [],
+        "grading": "KINEMATICS_VALIDATED",
+        "truth": "STRUCTURE_VALIDATED"
+      },
+      "passed": true,
+      "evidence": "model25 meta"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-ASM",
+      "goal": "ASM 真实性标签合规：不出现 PHYSICS/ENGINEERING_VALIDATED，等级上限 KINEMATICS_VALIDATED",
+      "method": "JSON 文本扫描 + meta 字段检查",
+      "expected": "bad=[] 且 ceiling/truth 匹配",
+      "actual": {
+        "bad": [],
+        "grading": "KINEMATICS_VALIDATED",
+        "truth": "STRUCTURE_VALIDATED"
+      },
+      "passed": true,
+      "evidence": "model25 meta"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-CONB",
+      "goal": "CONB 真实性标签合规：不出现 PHYSICS/ENGINEERING_VALIDATED，等级上限 KINEMATICS_VALIDATED",
+      "method": "JSON 文本扫描 + meta 字段检查",
+      "expected": "bad=[] 且 ceiling/truth 匹配",
+      "actual": {
+        "bad": [],
+        "grading": "KINEMATICS_VALIDATED",
+        "truth": "STRUCTURE_VALIDATED"
+      },
+      "passed": true,
+      "evidence": "model25 meta"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-CON-CONB",
+      "goal": "CONB 施工演示明确标记为程序化演示且非真实仿真",
+      "method": "检查 construction 元字段",
+      "expected": "demonstration_kind=procedural_construction_demonstration, not_real_simulation=true",
+      "actual": {
+        "k": "procedural_construction_demonstration",
+        "n": true
+      },
+      "passed": true,
+      "evidence": "construction 元数据"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-CONC",
+      "goal": "CONC 真实性标签合规：不出现 PHYSICS/ENGINEERING_VALIDATED，等级上限 KINEMATICS_VALIDATED",
+      "method": "JSON 文本扫描 + meta 字段检查",
+      "expected": "bad=[] 且 ceiling/truth 匹配",
+      "actual": {
+        "bad": [],
+        "grading": "KINEMATICS_VALIDATED",
+        "truth": "STRUCTURE_VALIDATED"
+      },
+      "passed": true,
+      "evidence": "model25 meta"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-CON-CONC",
+      "goal": "CONC 施工演示明确标记为程序化演示且非真实仿真",
+      "method": "检查 construction 元字段",
+      "expected": "demonstration_kind=procedural_construction_demonstration, not_real_simulation=true",
+      "actual": {
+        "k": "procedural_construction_demonstration",
+        "n": true
+      },
+      "passed": true,
+      "evidence": "construction 元数据"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-ENVP",
+      "goal": "ENVP 真实性标签合规：不出现 PHYSICS/ENGINEERING_VALIDATED，等级上限 KINEMATICS_VALIDATED",
+      "method": "JSON 文本扫描 + meta 字段检查",
+      "expected": "bad=[] 且 ceiling/truth 匹配",
+      "actual": {
+        "bad": [],
+        "grading": "KINEMATICS_VALIDATED",
+        "truth": "STRUCTURE_VALIDATED"
+      },
+      "passed": true,
+      "evidence": "model25 meta"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-ENVV",
+      "goal": "ENVV 真实性标签合规：不出现 PHYSICS/ENGINEERING_VALIDATED，等级上限 KINEMATICS_VALIDATED",
+      "method": "JSON 文本扫描 + meta 字段检查",
+      "expected": "bad=[] 且 ceiling/truth 匹配",
+      "actual": {
+        "bad": [],
+        "grading": "KINEMATICS_VALIDATED",
+        "truth": "STRUCTURE_VALIDATED"
+      },
+      "passed": true,
+      "evidence": "model25 meta"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-ENVU",
+      "goal": "ENVU 真实性标签合规：不出现 PHYSICS/ENGINEERING_VALIDATED，等级上限 KINEMATICS_VALIDATED",
+      "method": "JSON 文本扫描 + meta 字段检查",
+      "expected": "bad=[] 且 ceiling/truth 匹配",
+      "actual": {
+        "bad": [],
+        "grading": "KINEMATICS_VALIDATED",
+        "truth": "STRUCTURE_VALIDATED"
+      },
+      "passed": true,
+      "evidence": "model25 meta"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-ANIM",
+      "goal": "ANIM 真实性标签合规：不出现 PHYSICS/ENGINEERING_VALIDATED，等级上限 KINEMATICS_VALIDATED",
+      "method": "JSON 文本扫描 + meta 字段检查",
+      "expected": "bad=[] 且 ceiling/truth 匹配",
+      "actual": {
+        "bad": [],
+        "grading": "KINEMATICS_VALIDATED",
+        "truth": "STRUCTURE_VALIDATED"
+      },
+      "passed": true,
+      "evidence": "model25 meta"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-CMP",
+      "goal": "CMP 真实性标签合规：不出现 PHYSICS/ENGINEERING_VALIDATED，等级上限 KINEMATICS_VALIDATED",
+      "method": "JSON 文本扫描 + meta 字段检查",
+      "expected": "bad=[] 且 ceiling/truth 匹配",
+      "actual": {
+        "bad": [],
+        "grading": "KINEMATICS_VALIDATED",
+        "truth": "STRUCTURE_VALIDATED"
+      },
+      "passed": true,
+      "evidence": "model25 meta"
+    },
+    {
+      "category": "truth_labels",
+      "id": "TRUTH-CON-CMP",
+      "goal": "CMP 施工演示明确标记为程序化演示且非真实仿真",
+      "method": "检查 construction 元字段",
+      "expected": "demonstration_kind=procedural_construction_demonstration, not_real_simulation=true",
+      "actual": {
+        "k": "procedural_construction_demonstration",
+        "n": true
+      },
+      "passed": true,
+      "evidence": "construction 元数据"
+    }
+  ]
+}

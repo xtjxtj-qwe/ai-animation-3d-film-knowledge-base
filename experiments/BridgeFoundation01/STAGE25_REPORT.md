@@ -1,6 +1,6 @@
 # Stage 25 总结报告 · Bridge Foundation 03（BRDG-09～14）
 
-> 状态：**开发完成 / 独立审核修复/复审待完成**（原开发完成于 2026-12-16；2026-12-20 按 `TASK-STAGE25-REVIEW-FIX-01` 更新状态与口径）｜ 分支：开发分支 `learning/bridge-foundation-03`（`03b745f1b84bd53221c5451332bc27abe4ed5219`），修复分支 `audit/stage25-review-fix-01` ｜ 基线：`7af74da443627712e10b94d992b08f886a38a01f`（Stage 24 最终提交；Stage 24 审核状态仍为 `REVIEW_STATUS_UNVERIFIED`）｜ 独立审核：`experiments/Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`（结论 `INDEPENDENT_REVIEW_FAILED`，技术交付核验通过；尚未通过最终独立复审，未正式归档）｜ 修复报告：`experiments/Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md` ｜ 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base` ｜ 目录：`experiments/BridgeFoundation01/`（未另建项目）
+> 状态：**两轮独立审核完成（`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`），正式归档进行中**（开发完成于 2026-12-16；FIX-01 2026-12-20；第二轮独立审核完成 2026-12-20；正式归档分支 `archive/stage25-bridge-foundation-01`，最终归档提交 SHA 待正式归档提交推送成功后回填）｜ 分支：原开发分支 `learning/bridge-foundation-03`（`03b745f1b84bd53221c5451332bc27abe4ed5219`），修复提交 `c6724800350ec4b1cc909396a5e24240e6b4f1e6`，第二轮独立审核提交 `e062df6bbb65f604b4815eb2c83dd9c250714d43` ｜ 基线：`7af74da443627712e10b94d992b08f886a38a01f`（Stage 24 最终提交；Stage 24 审核状态仍为 `REVIEW_STATUS_UNVERIFIED`）｜ 第一轮独立审核：`experiments/Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`（结论 `INDEPENDENT_REVIEW_FAILED`，技术交付核验通过；仅因 Stage 24 历史状态声明冲突阻塞）｜ 修复报告：`experiments/Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md` ｜ 第二轮独立审核：`experiments/Stage25IndependentReview02/STAGE25_INDEPENDENT_REVIEW_02_REPORT.md`（结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`）｜ 正式归档报告：`experiments/Stage25OfficialArchive/STAGE25_OFFICIAL_ARCHIVE_REPORT.md` ｜ 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base` ｜ 目录：`experiments/BridgeFoundation01/`（未另建项目）
 > 真实性等级：模型/资产/场景 **STRUCTURE_VALIDATED**（含 GEOMETRY_VALIDATED）；程序化施工与展示动画运动学上限 **KINEMATICS_VALIDATED**；**未达到且不得声称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED**。全部尺寸、时间、轨迹为教学假设（`teaching_assumption=true`）。
 
 ## 1. 本阶段目标与完成情况
@@ -184,13 +184,13 @@ node tests/stage25_check_documents.mjs
 
 ## 11. 结论与停止声明
 
-Stage 25（BRDG-09～14）六门课程、模型/场景、装配与拆解演示、两种施工阶段演示、三种环境组合、16:9 真实构件运动展示动画、Blender 资产、Three.js 场景、自动化测试、报告、索引与 GAP 均已交付；独立审核（2026-12-20，审核对象 `03b745f1b84bd53221c5451332bc27abe4ed5219`）确认技术交付核验通过，但最终结论为 `INDEPENDENT_REVIEW_FAILED`（仅因总索引中 Stage 24 历史状态声明冲突）。本修复任务（`TASK-STAGE25-REVIEW-FIX-01`）已纠正相关文档、补强测试并保留全部限制披露；**当前状态为“开发完成，独立审核修复/复审待完成”，不代表已通过独立复审或正式归档**（真实性等级 STRUCTURE_VALIDATED，运动学上限 KINEMATICS_VALIDATED；未做任何工程验算）。
-
-**当前停止，等待独立复审；不得自行正式归档 Stage 25，不得自行启动 Stage 36 或其他下一阶段。**
+Stage 25（BRDG-09～14）六门课程、模型/场景、装配与拆解演示、两种施工阶段演示、三种环境组合、16:9 真实构件运动展示动画、Blender 资产、Three.js 场景、自动化测试、报告、索引与 GAP 均已交付。第一轮独立审核（审核对象 `03b745f1b84bd53221c5451332bc27abe4ed5219`）技术交付核验通过但因 Stage 24 历史状态声明冲突结论为 `INDEPENDENT_REVIEW_FAILED`；`TASK-STAGE25-REVIEW-FIX-01` 已纠正相关文档、补强测试并保留全部限制披露；第二轮独立审核（审核对象 `c6724800350ec4b1cc909396a5e24240e6b4f1e6`，审核分支 `audit/stage25-independent-review-02` @ `e062df6bbb65f604b4815eb2c83dd9c250714d43`）结论为 **`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`**。当前处于**正式归档进行中**（`archive/stage25-bridge-foundation-01`；最终归档提交 SHA 待正式归档提交推送成功后回填），具备归档资格并已获用户明确授权执行正式归档（真实性等级 STRUCTURE_VALIDATED，运动学上限 KINEMATICS_VALIDATED；未做任何工程验算；不授权启动 Stage 36）。
 
 ## 12. 独立审核意见修复与复现口径（TASK-STAGE25-REVIEW-FIX-01）
 
 > 本节用于闭合独立审核报告（`experiments/Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`）中的非阻塞文档/测试问题；独立审核报告本身保持原样，作为对原始 Stage 25 HEAD `03b745f1...` 的历史审核记录。本次修复报告、验证日志与保护审计见 `experiments/Stage25ReviewFix01/`（入口 `README.md`）。
+>
+> **历史记录说明**：§12 保留 FIX-01 完成时的历史表述（含当时“尚未通过复审/未归档”状态）；Stage 25 当前正式归档状态以本文文首与 §13 为准。
 
 ### 12.1 状态纠正（F-01 / F-02）
 
@@ -241,3 +241,10 @@ Stage 25（BRDG-09～14）六门课程、模型/场景、装配与拆解演示�
 - 原有 7 类测试与新增修复测试在干净 worktree 中实际执行，命令、退出码、原始日志、历史保护对比与最终远程 HEAD 记录于 `experiments/Stage25ReviewFix01/` 的验证报告、保护审计与证据台账。
 - 本修复**不**改变任何 GAP 状态（GAP-174～181 仍全部 OPEN，历史 GAP 零改动）、Stage 24 原始课程/源码/资产、Stage 25 原始课程/模型/Blender/视频/截图、Stage 35 归档或 `main`；**不**创建 Stage 25 归档分支，**不**启动 Stage 36。
 - 本次修复完成仅表示修复交付完成并等待独立复审，**不代表 Stage 25 已通过独立复审或可自动归档**。
+
+## 13. Stage 25 正式归档记录（TASK-STAGE25-OFFICIAL-ARCHIVE-01，2026-12-20）
+
+- **第二轮独立审核**：分支 `audit/stage25-independent-review-02` @ `e062df6bbb65f604b4815eb2c83dd9c250714d43`，被审核 SHA `c6724800350ec4b1cc909396a5e24240e6b4f1e6`，结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；报告 `experiments/Stage25IndependentReview02/STAGE25_INDEPENDENT_REVIEW_02_REPORT.md`。
+- **正式归档分支**：`archive/stage25-bridge-foundation-01`（从第二轮独立审核 HEAD `e062df6…` 创建）；正式归档提交 SHA 与最终归档 HEAD 记录于 `experiments/Stage25OfficialArchive/STAGE25_OFFICIAL_ARCHIVE_REPORT.md`、`STAGE25_ARCHIVE_MANIFEST.json` 与远程分支（推送成功后由元数据同步提交回填，避免自引用）。
+- **归档前修正**：F-ARCH-01 Stage25 `knowledge/stage25/README.md` 状态页头与相关状态索引；F-ARCH-02 `BRDG-13` 与导读中镜头关闭行为说明（关闭后不自动复位相机，需 `setView`/视图按钮或切换场景）；F-ARCH-03 C06 文案系数更正为源码实际 `×1.5`（校验逻辑不变；原错误倍数表述已清除）。
+- **真实性与 GAP 边界**：`STRUCTURE_VALIDATED` + 运动学上限 `KINEMATICS_VALIDATED`；`VISUAL_VALIDATED` 仅展示层有限成立；**未达到** `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。`GAP-174～181` 全部保持 OPEN，历史 GAP 未修改；Stage 24 保持 `REVIEW_STATUS_UNVERIFIED`；Stage 35 归档 SHA `0047d59087b8266cf361a6a3bf7d58ee4e126fc0` 未变；`main` 未变；不启动 Stage 36。

@@ -9,7 +9,7 @@
    - 单构件运动：`ANIM-GIRDER-S1-02` 提升 1400 mm；
    - 多构件协同：4 片护栏同步抬升（`deck_accessory_layer`）、3 片纵梁同步提升 1800 mm（`girder_group_lift`）、8 块铺装（`pavement_layer_group`）、8 块防水（`waterproof_layer_group`）分层显现后回装；
    - 约束跟随：`ANIM-HOIST-01` 在 [4, 12.5] s 内随 2 号纵梁刚性随动；
-   - 镜头轨道独立可关；9 个事件。
+   - 镜头轨道独立可关（关闭后停止相机 override 更新，相机**不会自动复位**，停留在最后一次 override 位姿，需点击视图按钮（`setView`）或切换场景才恢复默认视角）；9 个事件。
 3. **验证样片**：`renders/stage25/stage25_anim_showcase.mp4`（15 s、16:9、1280×720、30 fps H.264）；10 fps 捕获 151 帧逐帧真实渲染，其中 111 帧存在位移构件，单构件出现 31 个不同位姿，同 t 重复求值 0 差异。
 4. **工具分工研究**：Three.js（实时交互 + 逐帧捕获，本阶段样片实际使用）；Blender（离线高保真渲染与资产，本阶段未做动画导出）；Remotion（影片级时间轴/字幕/剪辑，本阶段未引入依赖，仅以 timeline 数据格式预留接口）。
 

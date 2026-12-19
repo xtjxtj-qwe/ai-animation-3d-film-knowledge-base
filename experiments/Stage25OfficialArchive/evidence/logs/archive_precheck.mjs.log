@@ -1,0 +1,7 @@
+ARCHIVE_PRECHECK total=6 pass=6 fail=0 ok=true
+PASS CAMERA-SRC-DOC-CONSISTENCY: BRDG-13 相机关闭行为说明与 stage25_scene.js applyCameraOverride 实际行为一致（不自动复位，需 setView/视图按钮或切换场景）
+PASS C06-MULTIPLIER-DOC-CODE: C06 文案系数改为源码实际 ×1.5，校验逻辑未变，且 Stage25 文档/测试无 ×1.7 残留
+PASS VIDEO-INTEGRITY: 三段 Stage25 MP4 字节数/SHA256/视频流参数完整且未被覆盖
+PASS GAP-PROTECTION: GAPS.md / STAGE24_GAPS.md / STAGE25_GAPS.md 与审核基线逐字节一致；181 条 174 OPEN / 7 CLOSED；GAP-174～181 全 OPEN
+PASS STAGE24-STATUS-PROTECTED: Stage24 保持 REVIEW_STATUS_UNVERIFIED，无独立审核通过正向声明
+PASS REVIEW-REPORTS-PRESERVED: 两轮独立审核报告与 FIX-01 目录原样保留，未修改
