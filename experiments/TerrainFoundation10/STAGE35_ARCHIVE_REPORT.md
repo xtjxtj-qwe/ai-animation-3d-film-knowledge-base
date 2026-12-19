@@ -29,7 +29,8 @@
 | 归档分支创建基线 | `74f77af2eca7b81d2d181afb4d8d58d8c0731647` | `archive/stage35-ero-07` 从此提交创建（未从 `main` 创建） |
 | 归档分支 | `archive/stage35-ero-07` | 所有归档文件与索引更新仅提交到此分支 |
 | 最终归档提交 | `db7705d2b52a15cd825e4a313f829c156b3d63fc` | 提交信息 `archive(stage35): preserve ERO-07 accepted deliverables` |
-| 最终归档分支 HEAD | `00c9edb6d15afd0d9f17552e94098a45f26799c1` | SHA 回填提交（`docs(stage35): backfill archive commit SHA`，父提交 `db7705d2…`）；最终归档 HEAD ≠ 归档提交 |
+| 初始归档最终 HEAD（TASK-STAGE35-ARCHIVE-01 完成时） | `00c9edb6d15afd0d9f17552e94098a45f26799c1` | SHA 回填提交（`docs(stage35): backfill archive commit SHA`，父提交 `db7705d2…`）；初始归档最终 HEAD ≠ 归档提交 |
+| 文档修正提交后的当前分支 HEAD | 以最终推送后的远程分支 ref（`origin/archive/stage35-ero-07`）为准 | 归档后文档修正提交（TASK-STAGE35-ARCHIVE-02-FIX `769dd70…`、TASK-STAGE35-ARCHIVE-03-FIX）会推进分支 HEAD；不预写自身 SHA，精确 SHA 见交付报告与远程分支核验 |
 
 **HEAD 语义说明**：`7a790a7` = 主要技术证据提交 = 验证执行时的代码快照；`823f6ea` = 提交后 WP-07 复跑与 `verification_report.json` 的 `git.head` 回填；`74f77af` = 交付报告元数据修订提交 = FIX-01 最终开发 HEAD = 归档分支创建基线。以上 SHA 不得混写为同一个值。
 
@@ -168,7 +169,10 @@
 | 归档提交信息 | `archive(stage35): preserve ERO-07 accepted deliverables` |
 | 最终归档提交（归档提交 SHA） | `db7705d2b52a15cd825e4a313f829c156b3d63fc`（提交信息 `archive(stage35): preserve ERO-07 accepted deliverables`） |
 | SHA 回填提交 | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（`docs(stage35): backfill archive commit SHA`，父提交 `db7705d2…`），仅回填归档提交 SHA 与最终 HEAD 说明 |
-| 最终归档分支 HEAD | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（SHA 回填提交；**最终归档 HEAD ≠ 归档提交** `db7705d2…`，因为归档提交之后还有 SHA 回填提交） |
+| 初始归档最终 HEAD | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（TASK-STAGE35-ARCHIVE-01 完成时的分支 HEAD = SHA 回填提交；**初始归档最终 HEAD ≠ 归档提交** `db7705d2…`，因为归档提交之后还有 SHA 回填提交） |
+| 本次文档修正基线 | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（= 初始归档最终 HEAD） |
+| 归档后文档修正提交 | `769dd700c2e820dda0cf4c2bfc5ee7883a3ed95e`（`docs(stage35): correct historical gap states and archive head`，TASK-STAGE35-ARCHIVE-02-FIX；本次修正前远程 HEAD / 父提交） |
+| 文档修正提交后的当前分支 HEAD | 以最终推送后的远程分支 ref（`origin/archive/stage35-ero-07`）为准（`docs(stage35): reconcile changelog gap history`，TASK-STAGE35-ARCHIVE-03-FIX）；本提交不预写自身 SHA，精确 SHA 见 TASK-STAGE35-ARCHIVE-03-FIX 交付报告与远程分支核验 |
 | 验证快照 HEAD（`verification_report.json` 的 `git.head`） | `7a790a7fbefac21e69b12974d786ee2d70935cdd` |
 | 主要技术证据提交 | `7a790a7fbefac21e69b12974d786ee2d70935cdd` |
 | FIX-01 最终开发 HEAD | `74f77af2eca7b81d2d181afb4d8d58d8c0731647` |

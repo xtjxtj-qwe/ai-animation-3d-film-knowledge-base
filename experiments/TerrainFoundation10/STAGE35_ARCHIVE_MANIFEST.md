@@ -22,7 +22,10 @@
 | WP-07 复跑与 HEAD 回填提交 | `823f6ea4fc8601b8695ebb65ad91b6d413efc4f5` |
 | 归档提交信息 | `archive(stage35): preserve ERO-07 accepted deliverables` |
 | 归档提交（SHA） | `db7705d2b52a15cd825e4a313f829c156b3d63fc` |
-| 最终归档 HEAD | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（SHA 回填提交 `docs(stage35): backfill archive commit SHA`，父提交 `db7705d2…`；**最终归档 HEAD ≠ 归档提交**） |
+| 初始归档最终 HEAD | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（TASK-STAGE35-ARCHIVE-01 完成时；SHA 回填提交 `docs(stage35): backfill archive commit SHA`，父提交 `db7705d2…`；**初始归档最终 HEAD ≠ 归档提交**） |
+| 本次文档修正基线 | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（= 初始归档最终 HEAD） |
+| 归档后文档修正提交 | `769dd700c2e820dda0cf4c2bfc5ee7883a3ed95e`（`docs(stage35): correct historical gap states and archive head`，TASK-STAGE35-ARCHIVE-02-FIX；本次修正前远程 HEAD / 父提交） |
+| 文档修正提交后的当前 HEAD | 以最终推送后的远程分支 ref 为准（`docs(stage35): reconcile changelog gap history`，TASK-STAGE35-ARCHIVE-03-FIX；不预写自身 SHA，精确 SHA 见交付报告与远程分支核验） |
 | GAP 状态 | GAP-215～224 全部 **OPEN**；GAP-001～214 历史状态保持归档前原样、未统一重置或覆盖（原 CLOSED 7 条继续 CLOSED：GAP-001、GAP-002、GAP-003、GAP-004、GAP-005、GAP-017、GAP-063；原 OPEN 207 条继续 OPEN）；本次归档不关闭、不合并、不重编号任何 GAP |
 
 ## 2. 核心产物 SHA256
