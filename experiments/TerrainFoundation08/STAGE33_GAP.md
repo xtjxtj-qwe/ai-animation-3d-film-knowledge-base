@@ -267,6 +267,19 @@ FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗
 
 所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
 
+## 16b. TASK-STAGE33-04 进展（整体最终验收准备与证据审计）
+
+分支 `learning/terrain-foundation-08-final-acceptance-prep`，基线 `905cfc2ca30657ccadf21e08e713b97f02127d93`；本轮为审计/整理轮，不新增物理模块、不扩展 M6 校验器、不关闭/重编号 GAP、不归档。
+
+- 全量盘点：从 `README.md`、`00_Overview/INDEX.md` §53、`00_Overview/AGENT_USAGE.md` §7 进入，核对研究设计、M1–M5 源码入口、V1–V12 验证、M6 数据管线/可视化/Blender 接口的全部实际文件与证据。
+- 统一验收矩阵：`STAGE33_FINAL_ACCEPTANCE_MATRIX.md`（12 部分，区分代码存在/静态检查/自动化测试/独立数值验证/实际软件环境验证/真实数据验证六层证据）。
+- 开放项分类：`STAGE33_FINAL_OPEN_ITEMS.md`（BLOCKER/NON_BLOCKING/FUTURE_LEARNING）；当前无 BLOCKER。
+- 本轮真实复跑：`node tests/run_all.mjs` 等 5 入口，64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN，时间戳 `2026-12-19T08:24:41.015Z`；M6 载荷 SHA `dd1a32a9…` 一致；三项 NOT_RUN 如实保留。
+- 文档一致性修订：`STAGE33_M6_VISUALIZATION.md` §5.1/§6 的 FIX-02 旧回归口径（5组29项/58项55PASS）同步为 FIX-05（9组/64项61PASS）；`STAGE33_TEST_REPORT.md` §11 追加本轮执行记录。
+- 章节号说明：§9 跳至 §11（缺 §10）为章节编号跳过，非 GAP 编号，按不重编号原则披露不修补。
+
+所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33；最终建议见 `STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`（READY_WITH_DISCLOSED_LIMITATIONS，非归档批准）。
+
 ## 17. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`

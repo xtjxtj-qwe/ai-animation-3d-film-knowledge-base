@@ -1419,3 +1419,17 @@
 - 验证方式：`node tests/m6_visualization.mjs` 9 组 PASS；`node tests/blender_static.mjs` 2 组 PASS + `BLENDER-IMPORT` NOT_RUN；`node tests/m6_dual_validation.mjs` 8 组 PASS（35 类共享 fixture、21 类原负向、32 类畸形边界、9 类数值边界、7 类布局/来源边界、15 类整数边界、3 组正向、2 类输入错误）；`node tests/m6_viewer_smoke.mjs` 20/20 PASS（帧步进 MP4 retries=0）；全量 `node tests/run_all.mjs` **64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。M6 载荷 SHA 仍为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
 - 防回退：`CHANNEL_IDENTITY.json` 仍为 13 通道身份/来源/布局唯一源；两端无 CELL/FACE/SCALAR 硬编码；`V_ice` 仍为 Schema 独立字段。
 - 状态与边界：本轮仅修复整数字段 JS/Python 数值边界一致性，不宣称物理验证能力升级。V12-BUELER-1D 仍 32/32 PASS，V12-CISM 与原始 V12 仍 NOT_RUN；Blender 本体未安装，实际导入/Cycles 未运行；真实性保持 **P2_TEACHING_APPROXIMATION**；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；main `2e090561…` 与 Stage32 `b4a9de7d…` 未改；不声称所有验证器缺口彻底消失；提交后停止等待独立审核。
+
+## 2026-12-19（Stage 33 · ERO-05 · 整体最终验收准备与证据审计 TASK-STAGE33-04）
+
+- 变更类型：审计/整理（盘点 + 统一验收矩阵 + 开放项分类 + 真实性表述审计 + 全量真实复跑 + 文档一致性修订；**不开发新物理模块、不扩展 M6 校验器、不归档 Stage33**）
+- 分支：`learning/terrain-foundation-08-final-acceptance-prep`；基线 `905cfc2ca30657ccadf21e08e713b97f02127d93`；实验目录 `experiments/TerrainFoundation08/`
+- 知识来源：`00_Overview/INDEX.md` §53、`AGENT_USAGE.md` §7 与 Stage33 全部实现/验证/修复文档及 `outputs/` 真实日志。
+- 变更内容：
+  - 新增 `STAGE33_FINAL_ACCEPTANCE_MATRIX.md`（12 部分验收矩阵，严格区分代码存在/静态检查/自动化测试/独立数值验证/实际软件环境验证/真实数据验证六层证据）；新增 `STAGE33_FINAL_OPEN_ITEMS.md`（BLOCKER/NON_BLOCKING/FUTURE_LEARNING 分类，当前无 BLOCKER）；新增 `STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`（最终建议 `READY_WITH_DISCLOSED_LIMITATIONS`，非归档批准）。
+  - 文档一致性修订：`STAGE33_M6_VISUALIZATION.md` §5.1/§6 FIX-02 旧回归口径同步为 FIX-05（5组29项/58项55PASS → 9组/64项61PASS）；`STAGE33_TEST_REPORT.md` 头 + §11 追加本轮真实执行记录；`STAGE33_GAP.md` 新增 §16b；实验 README、全局 INDEX §53、AGENT_USAGE §7 同步状态。
+  - 真实性/科学表述审计：全文检查 P2 标签与违规肯定表述，修订 1 处旧口径，无 P2→PHYSICS_VALIDATED 升级；M6 载荷 SHA 复算一致。
+- 验证方式：5 入口本轮真实执行 —— `node tests/run_all.mjs` **64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**（`2026-12-19T08:24:41.015Z`）、`node tests/m6_visualization.mjs` 9 组 PASS、`node tests/blender_static.mjs` 2 PASS + 1 NOT_RUN、`node tests/m6_dual_validation.mjs` 8 组 PASS、`node tests/m6_viewer_smoke.mjs` 20/20 PASS（MP4 retries=0）；NOT_RUN 如实保留，测试数量守恒，未降断言/未改口径。
+- 适用技术版本：Node v22.23.4；Three.js r160.1（本地 vendored）；Blender 未安装、实际导入 NOT_RUN；CISM/Glimmer 未安装。
+- 状态与边界：真实性保持 **P2_TEACHING_APPROXIMATION**；三项 NOT_RUN（原始 V12、V12-CISM、Blender 实际导入）如实披露；未做真实冰川数据标定；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；main `2e090561…` 与 Stage32 `b4a9de7d…` 未改；M1–M5 核心方程、V12 数值结果、M6 校验器实现未改。最终建议仅为验收准备结论，不构成归档批准；提交后停止等待独立审核。
+- 实际项目验证：否（审计/整理轮；自动化一致性证据不代表物理验证）。

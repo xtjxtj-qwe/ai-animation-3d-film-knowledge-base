@@ -88,15 +88,21 @@ blender -b --python visualization/blender/import_glacier.py -- \
 
 ### 5.1 数据层（已通过）
 
-`tests/m6_visualization.mjs`：5 组 / 29 项检查全 PASS。
+`tests/m6_visualization.mjs`：9 组检查全 PASS（FIX-05 后口径，与 `outputs/m6_test_log.json` 一致）。
 
 | 组 | 检查数 | 内容 |
 |---|---:|---|
-| M6-SCHEMA | 6 | 13 通道、单位、cell/face 布局、真实性标签 |
+| M6-SCHEMA | 9 | 13 通道、单位、cell/face 布局、真实性标签、唯一身份源一致性 |
 | M6-EXPORT | 12 | 真实求解器一致性、冰面/基底分离、侵蚀/消融分离、账本 |
 | M6-INTERP | 5 | 插值边界与 `interpolated` 标记 |
 | M6-REJECT | 1 | 5 类非法数据拒绝 |
 | M6-BLENDER-DATA | 5 | Blender 导入所需文件/帧数/几何通道 |
+| M6-SCHEMA-VALIDATOR | 5 | FIX-01 Schema 真正解释执行与负向拒绝 |
+| M6-EXPORT-STRICT | 3 | FIX-01 缺失数据拒绝与合法零值契约 |
+| M6-TIME-STRICT | 2 | FIX-01 时间序列与标记严格校验 |
+| M6-FIX03-STRICT | 4 | FIX-03 逐通道来源策略与六项时间元数据 |
+
+> 历史说明：原 5 组 / 29 项为 FIX-01 前口径；FIX-01/FIX-02/FIX-03 已增至 9 组。FIX-04/FIX-05 的新增边界测试位于 `tests/m6_dual_validation.mjs`（8 组），不在本专项入口内。
 
 ### 5.2 浏览器层（已通过）
 
@@ -123,7 +129,7 @@ blender -b --python visualization/blender/import_glacier.py -- \
 
 ## 6. 全量回归口径
 
-`node tests/run_all.mjs` 最新结果（FIX-02 后）：**58 项 = 55 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。
+`node tests/run_all.mjs` 最新结果（FIX-05 后；`TASK-STAGE33-04` 本轮于 `2026-12-19T08:24:41.015Z` 复跑确认）：**64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。历史口径：FIX-02 后为 58 项 = 55 PASS / 3 NOT_RUN，FIX-03 后 61 项，FIX-04 后 63 项，FIX-05 后 64 项。
 
 - `V12-BUELER-1D`：PASS，32 项检查，见 `STAGE33_V12_BUELER_VALIDATION.md`。
 - `V12-CISM`：NOT_RUN，见 `STAGE33_V12_CISM_RESEARCH.md`。

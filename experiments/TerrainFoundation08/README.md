@@ -1,7 +1,7 @@
 # Stage 33 · ERO-05 冰川运动与冰川侵蚀
 
-> 分支：`learning/terrain-foundation-08-v12-m6-fix05-final`（V12 + M6 审核后第五轮定点修复；基线 `2317cf3a`；前序分支 `learning/terrain-foundation-08-v12-m6-fix04-final`、`…fix03`、`…fix02`、`…fix01`、`…m6-01`；主研究分支 `learning/terrain-foundation-08` 源于 Stage32 归档 `b4a9de7`）
-> 阶段状态：**核心求解器 + M1–M5 教学模块已实现并通过自动化验证；M1–M5 的 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、原始 V12 NOT_RUN；M6 真实数据动态可视化原型完成，M6 FIX-01/FIX-02/FIX-03/FIX-04/FIX-05 校验加固完成；等待独立审核；不归档、不启动 Stage34**
+> 分支：`learning/terrain-foundation-08-final-acceptance-prep`（整体最终验收准备与证据审计；基线 `905cfc2c`；前序分支 `learning/terrain-foundation-08-v12-m6-fix05-final`、`…fix04-final`、`…fix03-final`、`…fix02`、`…fix01`、`…m6-01`；主研究分支 `learning/terrain-foundation-08` 源于 Stage32 归档 `b4a9de7`）
+> 阶段状态：**核心求解器 + M1–M5 教学模块已实现并通过自动化验证；M1–M5 的 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、原始 V12 NOT_RUN；M6 真实数据动态可视化原型完成，M6 FIX-01～FIX-05 校验加固完成；TASK-STAGE33-04 整体最终验收准备完成（验收矩阵 + 开放项 + 建议报告 + 全量证据复跑）；等待独立审核；不归档、不启动 Stage34**
 > 真实性等级：**P2_TEACHING_APPROXIMATION**（教学近似，未标定，未做物理验证，不宣称 `PHYSICS_VALIDATED`）。研究/设计文档保留 R0_RESEARCH 归属说明。
 > 本阶段性质：可运行教学数据模型（1D SIA/Glen + SMB + 滑动 + 侵蚀 + 概念沉积账）；**不是**冰川外观 Demo、**不是**高阶冰流模型、**不是**工程/海平面预测。
 
@@ -28,6 +28,7 @@
 | M6 FIX-03-final 定点修复 | **已完成**：Python 异常安全、13 通道逐通道来源策略、六项时间元数据严格校验、13 类新增共享负向 fixture、32 类畸形/类型边界双端一致；Blender 实际导入与 Cycles 仍 NOT_RUN；详见 `STAGE33_FIX03_REPORT.md` |
 | M6 FIX-04-final 定点修复 | **已完成**：Python 与 Schema 必需字段/类型/范围/额外字段逐项对齐、超大整数 OverflowError 修复、cell/face/scalar/categories 布局由唯一身份文件派生；12 类新增共享 fixture + 16 类数值/布局边界双端一致；Blender 实际导入与 Cycles 仍 NOT_RUN；详见 `STAGE33_FIX04_REPORT.md` |
 | M6 FIX-05-final 定点修复 | **已完成**：Python `_check_int()` 对齐 JS 有限 Number 整数边界（拒超大整数，不引入 2^53 限制）；4 类新增共享 fixture + 15 项整数字段边界双端一致；Blender 实际导入与 Cycles 仍 NOT_RUN；详见 `STAGE33_FIX05_REPORT.md` |
+| TASK-STAGE33-04 最终验收准备 | **已完成**：全量盘点 + 统一验收矩阵 + 开放项分类 + 真实性/科学表述审计 + 5 入口真实复跑 + 文档一致性修订；矩阵 `STAGE33_FINAL_ACCEPTANCE_MATRIX.md`、开放项 `STAGE33_FINAL_OPEN_ITEMS.md`、建议 `STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`；建议 `READY_WITH_DISCLOSED_LIMITATIONS`（非归档批准） |
 | 核心求解器（M1–M5） | **已实现**：`src/`（零依赖 Node ESM）；1D 求解器 + 独立 2D 方向函数；见 `STAGE33_IMPLEMENTATION.md` |
 | 自动化测试 / 参数配置 / 示例输出 | **已实现**：`tests/`、`configs/`、`outputs/`；确定性双跑哈希一致 |
 | 正式渲染器 / 影视成片 / 技术资产 | 本轮不创建（导出真实场/账本供后续 Blender/Three.js 表现层消费） |
@@ -88,6 +89,8 @@ experiments/TerrainFoundation08/
 ├─ STAGE33_FIX01_REPORT.md ～ STAGE33_FIX05_REPORT.md                   ← M6 修复报告
 ├─ STAGE33_V12_BUELER_VALIDATION.md / STAGE33_V12_CISM_RESEARCH.md      ← V12 新增
 ├─ STAGE33_GAP.md
+├─ STAGE33_FINAL_ACCEPTANCE_MATRIX.md / STAGE33_FINAL_OPEN_ITEMS.md      ← 最终验收准备
+├─ STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md                               ← 最终验收建议
 ├─ STAGE33_IMPLEMENTATION.md / STAGE33_TEST_REPORT.md
 ├─ STAGE33_FIX06_REVIEW_HANDOFF.md                      ← FIX-06 交接（数学口径修正）
 ├─ package.json                                        ← 零依赖 ESM

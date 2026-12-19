@@ -1,7 +1,7 @@
 # STAGE33 测试报告：V1–V12 真实执行记录（V12 拆分 + M6 + FIX-01/FIX-02/FIX-03/FIX-04/FIX-05 回归）
 
 > 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**
-> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；本次（FIX-05-final 全量）回归时间 `2026-12-19T07:37:56.449Z`
+> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；最新一次（`TASK-STAGE33-04` 最终验收准备复跑）全量回归时间 `2026-12-19T08:24:41.015Z`（FIX-05-final 首次回归 `2026-12-19T07:37:56.449Z`）
 > 数据来源：本报告数值全部从 `outputs/test_log.json`（真实执行日志）提取，未手工编造 PASS。
 > 声明：**测试通过 ≠ 真实自然过程验证**；本模型为 P2 教学近似，不等于 `PHYSICS_VALIDATED`。
 > 本版对应 `TASK-STAGE33-03-FIX-05-FINAL`：在 FIX-04 基础上修复 Python `_check_int()` 对超大整数的有限 JS Number 边界，新增 4 类整数字段超大值共享负向样本与 15 项整数边界双端测试。保留 FIX-01～FIX-04、V12+M6 与全部历史测试结论。
@@ -192,5 +192,23 @@
 - M6 数据、截图、MP4 均为验证证据；不制作正式宣传片，不修改物理结果迎合画面。
 - 未标记 `PHYSICS_VALIDATED`，未关闭/合并/重编号任何历史 GAP，未启动 Stage34，未归档 Stage33；M1–M5 求解器核心与 V12 数值结果未改。
 
-## 11. 关联
-`STAGE33_IMPLEMENTATION.md`（实现说明与稳定性推导）｜`STAGE33_DATA_CONTRACT.md`（字段口径与指数范围）｜`STAGE33_VISUALIZATION_DATA_CONTRACT.md`（M6 表现层契约）｜`STAGE33_M6_VISUALIZATION.md`（场景与证据）｜`STAGE33_V12_BUELER_VALIDATION.md`｜`STAGE33_V12_CISM_RESEARCH.md`｜`STAGE33_GAP.md`（缺口）｜`outputs/test_log.json`（原始日志）
+## 11. TASK-STAGE33-04 本轮真实执行记录（最终验收准备）
+
+> 本节为 `TASK-STAGE33-04` 审计轮真实复跑，非复制历史结果。分支 `learning/terrain-foundation-08-final-acceptance-prep`，基线 `905cfc2ca30657ccadf21e08e713b97f02127d93`。所有日志时间戳均为本轮当前提交环境。
+
+| 入口 | 命令 | 本轮结果 | 时间戳 / 日志 |
+|---|---|---|---|
+| 全量 | `node tests/run_all.mjs` | 64 项 = **61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN** | `2026-12-19T08:24:41.015Z`；`outputs/test_log.json`、`outputs/test_summary.md` |
+| M6 数据 | `node tests/m6_visualization.mjs` | 9 组全 PASS | `outputs/m6_test_log.json` |
+| Blender 静态/数据 | `node tests/blender_static.mjs` | 2 PASS / 1 NOT_RUN（BLENDER-IMPORT） | `outputs/blender_static_log.json` |
+| 双端一致性 | `node tests/m6_dual_validation.mjs` | 8 组全 PASS | `outputs/m6_dual_validation_log.json` |
+| 浏览器烟测 | `node tests/m6_viewer_smoke.mjs` | **20/20 PASS**，MP4 retries=0，201026 B | `2026-12-19T08:26:44.600Z`；`outputs/visualization/viewer_evidence/m6_viewer_smoke.json` |
+
+- 三项 NOT_RUN（原始 V12 占位、V12-CISM、Blender 实际导入）如实保留，未伪装 PASS。
+- 测试数量 64 项守恒，未删除断言、未降低阈值、未改测试口径。
+- M6 载荷 SHA 本轮复算 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`，与历史一致。
+- V12-BUELER-1D 本轮随 `run_all.mjs` 一并执行（32/32 PASS），数值结果未改；引用报告 `STAGE33_V12_BUELER_VALIDATION.md`。
+- 浏览器为真实本机 Chrome：`C:\Program Files\Google\Chrome\Application\chrome.exe`，零控制台错误。
+
+## 12. 关联
+`STAGE33_IMPLEMENTATION.md`（实现说明与稳定性推导）｜`STAGE33_DATA_CONTRACT.md`（字段口径与指数范围）｜`STAGE33_VISUALIZATION_DATA_CONTRACT.md`（M6 表现层契约）｜`STAGE33_M6_VISUALIZATION.md`（场景与证据）｜`STAGE33_V12_BUELER_VALIDATION.md`｜`STAGE33_V12_CISM_RESEARCH.md`｜`STAGE33_GAP.md`（缺口）｜`STAGE33_FINAL_ACCEPTANCE_MATRIX.md`（验收矩阵）｜`STAGE33_FINAL_OPEN_ITEMS.md`（开放项）｜`STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`（验收建议）｜`outputs/test_log.json`（原始日志）
