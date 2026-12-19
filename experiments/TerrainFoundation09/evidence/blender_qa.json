@@ -1,0 +1,17 @@
+{
+  "schema": "stage34-blender-qa-v1",
+  "generated_at": "2026-12-19T09:57:00Z",
+  "blender": { "version": "4.5.10 LTS", "build": "2026-05-19", "path": "C:/Program Files/Blender Foundation/Blender 4.5/blender.exe" },
+  "checks": [
+    { "id": "B-1", "name": "static check (no bpy)", "status": "PASS", "evidence": "import_stage34.py --static-check: schema=stage34-coastal-v1, 20 frames, grid_n=41, 7 checks PASS" },
+    { "id": "B-2", "name": "actual Blender import", "status": "PASS", "evidence": "blender -b --python import_stage34.py ... --frames 5 -> status PASS, 5 frames, 6 objects, saved stage34_coast.blend" },
+    { "id": "B-3", "name": "SI units preserved", "status": "PASS", "evidence": "reopen: unit_system=METRIC, scale_length=1.0, object units_length=m, display_scale=1.0" },
+    { "id": "B-4", "name": "real horizontal scale", "status": "PASS", "evidence": "grid dy=25 m, span=1000 m, no vertical exaggeration" },
+    { "id": "B-5", "name": "keyframe model timestep mapping", "status": "PASS", "evidence": "blender_frame = model_frame_index + 1; 5 coast objects f000..f004 with hide_render keys" },
+    { "id": "B-6", "name": "metadata round-trip", "status": "PASS", "evidence": "sample object Stage34Coast_f002: truth_label=P2_EMPIRICAL_PROCESS, frame=2, t_s=11147.45, source_sha256=8976d8aa..., 492 verts/123 polys, 3 materials" },
+    { "id": "B-7", "name": "Cycles rendering visual test", "status": "PASS", "evidence": "CYCLES engine, 32 samples, 500x950, 4.91 s; cycles_test.png shows ocean/beach/land band" },
+    { "id": "B-8", "name": "same-source as Three.js", "status": "PASS", "evidence": "both consume outputs/example_viz_short.json; xs/time/units/truth label identical" }
+  ],
+  "summary": { "PASS": 8, "FAIL": 0, "NOT_RUN": 0 },
+  "note": "Cycles is visual-expression/render validation only; does not affect coastal process truthfulness (still P2_EMPIRICAL_PROCESS, uncalibrated)."
+}
