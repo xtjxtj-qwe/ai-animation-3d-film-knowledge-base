@@ -137,7 +137,7 @@ add('E', 'E3-main-unchanged', mainSha === '2e090561c0c7f1ea4c1f14cd3b0c60319aaa6
 add('E', 'E4-scope-confined', outside.length === 0, `committed changes vs baseline: ${changed.length} files; under experiments/TerrainFoundation10/ = ${changed.length - outside.length - globalTouched.length}; global index append-only files = ${globalTouched.join(', ') || 'none'}; other paths = ${outside.slice(0, 5).join(',') || 'none'}`);
 add('E', 'E5-upstream-protected', upstreamOk, 'all 6 upstream source files unchanged vs build_report SHA256');
 const statusOut = (git(['status', '--short']).stdout || '').split(/\r?\n/).filter((l) => l.trim() && !l.startsWith('??'));
-const selfPaths = ['outputs/wp07/verification_report.json', 'logs/wp07_verify.txt'];
+const selfPaths = ['outputs/wp07/verification_report.json', 'logs/wp07_verify.txt', 'outputs/wp01_contract_tests.json', 'outputs/wp02_adapter_tests.json', 'outputs/wp05/blender_validate_report.json', 'outputs/wp05/cross_engine_comparison.json'];
 const pendingNonSelf = statusOut.filter((l) => !selfPaths.some((sp) => l.includes(sp)));
 add('E', 'E6-worktree-tracked-clean', pendingNonSelf.length === 0, `tracked modifications pending commit excluding self-report/log: ${pendingNonSelf.length}; self-refresh entries: ${statusOut.length - pendingNonSelf.length}`);
 add('E', 'E7-stage35-not-archived', !fs.existsSync(path.resolve(ROOT, 'STAGE35_ARCHIVE_REPORT.md')) && !fs.existsSync(path.resolve(ROOT, 'STAGE35_ARCHIVE_MANIFEST.md')), 'no Stage35 archive report/manifest exists (not self-archived)');

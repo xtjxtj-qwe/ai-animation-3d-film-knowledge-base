@@ -1,6 +1,6 @@
 {
   "schema": "stage35-wp07-verification-v1",
-  "generated_at": "2026-12-19T13:41:06.907Z",
+  "generated_at": "2026-12-19T13:41:36.639Z",
   "versions": {
     "node": "v22.23.4",
     "blender": "4.5.10 LTS",
@@ -11,10 +11,10 @@
   },
   "git": {
     "branch": "learning/terrain-foundation-10",
-    "head": "209722ebf69165972ab5722665b8dcdb5c9942b4",
+    "head": "995489d726c912cf75975c43720174f545ae0ed8",
     "baseline": "e7b162db3f4c109bdf2e70613b036bd52eaf1685",
     "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
-    "committed_files_vs_baseline": 97,
+    "committed_files_vs_baseline": 111,
     "outside_stage35": []
   },
   "payloads": [
@@ -269,7 +269,7 @@
       {
         "id": "E4-scope-confined",
         "status": "PASS",
-        "detail": "committed changes vs baseline: 97 files; under experiments/TerrainFoundation10/ = 97; global index append-only files = none; other paths = none"
+        "detail": "committed changes vs baseline: 111 files; under experiments/TerrainFoundation10/ = 107; global index append-only files = 00_Overview/CHANGELOG.md, 00_Overview/GAPS.md, 00_Overview/INDEX.md, 00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md; other paths = none"
       },
       {
         "id": "E5-upstream-protected",
@@ -279,7 +279,7 @@
       {
         "id": "E6-worktree-tracked-clean",
         "status": "FAIL",
-        "detail": "tracked modifications pending commit excluding self-report/log: 10; self-refresh entries: 0"
+        "detail": "tracked modifications pending commit excluding self-report/log: 1; self-refresh entries: 6"
       },
       {
         "id": "E7-stage35-not-archived",
@@ -325,15 +325,12 @@
     "failed": 1
   },
   "pending_changes": [
-    " M 00_Overview/CHANGELOG.md",
-    " M 00_Overview/GAPS.md",
-    " M 00_Overview/INDEX.md",
-    " M 00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
-    " M experiments/TerrainFoundation10/STAGE35_DATA_CONTRACT.md",
-    " M experiments/TerrainFoundation10/STAGE35_SCOPE_AND_GAP.md",
+    " M experiments/TerrainFoundation10/logs/wp07_verify.txt",
     " M experiments/TerrainFoundation10/outputs/wp01_contract_tests.json",
     " M experiments/TerrainFoundation10/outputs/wp02_adapter_tests.json",
     " M experiments/TerrainFoundation10/outputs/wp05/blender_validate_report.json",
-    " M experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json"
+    " M experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json",
+    " M experiments/TerrainFoundation10/outputs/wp07/verification_report.json",
+    " M experiments/TerrainFoundation10/scripts/wp07_verify_all.mjs"
   ]
 }
