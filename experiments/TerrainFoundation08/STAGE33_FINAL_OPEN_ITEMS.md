@@ -1,6 +1,7 @@
 # Stage33 · ERO-05 最终验收开放项清单
 
-> 任务：`TASK-STAGE33-04`｜阶段状态：**开发中 / 最终验收准备**｜真实性：**P2_TEACHING_APPROXIMATION**
+> 任务：`TASK-STAGE33-04`｜真实性：**P2_TEACHING_APPROXIMATION**
+> 文档性质：**历史快照**——本清单记录 `TASK-STAGE33-04` 时点（最终验收准备阶段）的开放项状态标注；Stage33 已于 2026-12-19 完成正式验收与正式归档（结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，归档分支 `learning/terrain-foundation-08`）。归档后所有历史 GAP 仍保持 OPEN、三项 NOT_RUN 与 FUTURE_LEARNING 分类不变，本清单内容与分类继续有效；仅其"开发中 / 最终验收准备"的阶段标注已过时，故在此更正为历史快照说明。
 > 分类定义：
 > - `BLOCKER`：必须解决，否则不能通过 Stage33 最终验收。
 > - `NON_BLOCKING`：不影响当前教学近似模型交付，但必须披露。
