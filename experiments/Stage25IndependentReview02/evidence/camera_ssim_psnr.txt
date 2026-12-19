@@ -1,0 +1,27 @@
+=== on_vs_off_default
+  Stream #0:0 (png) -> ssim
+  Stream #0:0 (png) -> psnr
+  Stream #1:0 (png) -> ssim
+  Stream #1:0 (png) -> psnr
+  ssim:default -> Stream #0:0 (wrapped_avframe)
+  psnr:default -> Stream #0:1 (wrapped_avframe)
+[Parsed_ssim_0 @ 000002bc76320500] SSIM R:0.708042 (5.346789) G:0.743085 (5.902109) B:0.790272 (6.783440) All:0.747133 (5.971078)
+[Parsed_psnr_1 @ 000002bc76320b00] PSNR r:18.527897 g:18.526058 b:18.633165 average:18.562086 min:18.562086 max:18.562086
+=== on_vs_off_reset
+  Stream #0:0 (png) -> ssim
+  Stream #0:0 (png) -> psnr
+  Stream #1:0 (png) -> ssim
+  Stream #1:0 (png) -> psnr
+  ssim:default -> Stream #0:0 (wrapped_avframe)
+  psnr:default -> Stream #0:1 (wrapped_avframe)
+[Parsed_ssim_0 @ 000002b09c60ef00] SSIM R:0.708042 (5.346789) G:0.743085 (5.902109) B:0.790272 (6.783440) All:0.747133 (5.971078)
+[Parsed_psnr_1 @ 000002b09ca52ec0] PSNR r:18.527897 g:18.526058 b:18.633165 average:18.562086 min:18.562086 max:18.562086
+=== off_default_vs_reset
+  Stream #0:0 (png) -> ssim
+  Stream #0:0 (png) -> psnr
+  Stream #1:0 (png) -> ssim
+  Stream #1:0 (png) -> psnr
+  ssim:default -> Stream #0:0 (wrapped_avframe)
+  psnr:default -> Stream #0:1 (wrapped_avframe)
+[Parsed_ssim_0 @ 00000253462aef00] SSIM R:1.000000 (inf) G:1.000000 (inf) B:1.000000 (inf) All:1.000000 (inf)
+[Parsed_psnr_1 @ 000002534803a280] PSNR r:inf g:inf b:inf average:inf min:inf max:inf

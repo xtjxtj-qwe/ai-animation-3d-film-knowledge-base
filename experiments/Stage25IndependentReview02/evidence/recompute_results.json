@@ -1,0 +1,437 @@
+{
+  "task": "TASK-STAGE25-INDEPENDENT-REVIEW-02",
+  "generated_at": "2026-12-19T19:00:07.737Z",
+  "audited_sha": "c6724800350ec4b1cc909396a5e24240e6b4f1e6",
+  "test_worktree": "E:\\stage25-review02-test-wt",
+  "audit_worktree": "E:\\stage25-review02-wt",
+  "model_sizes": {
+    "scenes": {
+      "DECK": {
+        "standard_components": 123,
+        "standard_relations": 85,
+        "standard_hash": "18774164",
+        "wide_components": 125,
+        "wide_hash": "990aa4c0"
+      },
+      "ASM": {
+        "standard_components": 147,
+        "standard_relations": 123,
+        "standard_hash": "b8939fcd",
+        "wide_components": 149,
+        "wide_hash": "f0d2bcec"
+      },
+      "CONB": {
+        "standard_components": 62,
+        "standard_relations": 96,
+        "standard_hash": "5192b810",
+        "wide_components": 62,
+        "wide_hash": "da483877"
+      },
+      "CONC": {
+        "standard_components": 58,
+        "standard_relations": 93,
+        "standard_hash": "602a6e43",
+        "wide_components": 58,
+        "wide_hash": "3a6c3d96"
+      },
+      "ENVP": {
+        "standard_components": 219,
+        "standard_relations": 125,
+        "standard_hash": "a2c21364",
+        "wide_components": 237,
+        "wide_hash": "180c4c37"
+      },
+      "ENVV": {
+        "standard_components": 301,
+        "standard_relations": 190,
+        "standard_hash": "7efd2cbf",
+        "wide_components": 320,
+        "wide_hash": "e009f81c"
+      },
+      "ENVU": {
+        "standard_components": 248,
+        "standard_relations": 125,
+        "standard_hash": "f8223d27",
+        "wide_components": 266,
+        "wide_hash": "3a30db12"
+      },
+      "ANIM": {
+        "standard_components": 215,
+        "standard_relations": 125,
+        "standard_hash": "339bc016",
+        "wide_components": 233,
+        "wide_hash": "528feb13"
+      },
+      "CMP": {
+        "standard_components": 221,
+        "standard_relations": 125,
+        "standard_hash": "1b3e315f",
+        "wide_components": 239,
+        "wide_hash": "22cb8283"
+      }
+    },
+    "standard_total": 1594,
+    "max_standard": {
+      "scene": "ENVV",
+      "count": 301
+    },
+    "max_wide": {
+      "scene": "ENVV",
+      "count": 320
+    }
+  },
+  "F04": {
+    "envv_wide": 320,
+    "envv_standard": 301,
+    "cmp_standard": 221,
+    "cmp_wide": 239,
+    "expected": {
+      "max_wide": 320,
+      "max_standard": 301,
+      "cmp_wide": 239
+    },
+    "pass": true
+  },
+  "F08": {
+    "git_blob_lf_bytes": 4880395,
+    "git_blob_lf_sha256": "46671bcab20bf30eccc5354aa9e0d2d540de0e65edcf787147264c05ff42dec0",
+    "audit_worktree_bytes": 5085064,
+    "audit_worktree_sha256": "3c0f504f3c84d5c77aa1d01e69f0bcb36d2366e6ea76745f98925feb10e20f62",
+    "audit_worktree_has_crlf": true,
+    "rerun_worktree_bytes": 4880395,
+    "rerun_worktree_sha256": "78f9f88b48021aaa8f5ebc9bc83a470a37e764792b5b51fc6b6bdf0eeb8773e3",
+    "rerun_generated_at": "2026-12-19T18:57:13.585Z",
+    "committed_generated_at": "2026-12-16T15:40:45.443Z",
+    "equal_excluding_generated_at": true,
+    "pass": true
+  },
+  "F09": {
+    "cmp_components": 221,
+    "assembly_nodes": 221,
+    "zero_vector_node_count": 12,
+    "zero_vector_node_ids": [
+      "CMP-TREE-L-01",
+      "CMP-TREE-R-01",
+      "CMP-TREE-L-02",
+      "CMP-TREE-R-02",
+      "CMP-TREE-L-03",
+      "CMP-TREE-R-03",
+      "CMP-TREE-L-04",
+      "CMP-TREE-R-04",
+      "CMP-BUILDING-01",
+      "CMP-BUILDING-02",
+      "CMP-BUILDING-03",
+      "CMP-BUILDING-04"
+    ],
+    "zero_vector_types": [
+      "tree_placeholder",
+      "building_block"
+    ],
+    "tree_nodes": 8,
+    "building_nodes": 4,
+    "p0": {
+      "state_label": "separated",
+      "assembled_count": 12,
+      "total": 221,
+      "offsets_applied": 209
+    },
+    "p5": {
+      "state_label": "assembling",
+      "assembled_count": 122,
+      "total": 221,
+      "offsets_applied": 99
+    },
+    "p1": {
+      "state_label": "assembled",
+      "assembled_count": 221,
+      "total": 221,
+      "offsets_applied": 0
+    },
+    "nonzero_explode_vectors": 209,
+    "pass": true
+  },
+  "F10": {
+    "status": "PASS",
+    "detail": "左引道 x∈[-20000,0] 纵坡 7.50%，右引道 x∈[24000,44000] 纵坡 -7.50%；桥端中心高程=0（桥面基准，误差 ≤ 0.5 mm）；路幅 13500 mm = 桥面行车道宽；横坡 left=0.02 / right=0.02；引道-桥台接口关系 2 条",
+    "left_cross_slope": 0.02,
+    "right_cross_slope": 0.02,
+    "contains_left_002": true,
+    "contains_undefined": false
+  },
+  "F06_source_checks": {
+    "C06": {
+      "status": "PASS",
+      "detail": "各阶段全部参与构件轨迹 p=0 等于初始位置、p=1 等于目标位置=构件静止位；Δt=0.05 s 采样最大单步位移 2149.1 mm（CONB-GIRDER-S2-02），每构件单步位移不超过按其轨迹总行程/窗口时长推导的解析上限（×1.7 平滑系数 + 5 mm）"
+    },
+    "T06": {
+      "status": "PASS",
+      "detail": "约束 ANIM-CONSTRAINT-HOIST：leader=ANIM-GIRDER-S1-02 follower=ANIM-HOIST-01，窗口 [4,12.5] s 内偏移差 ≤ 0.5 mm；窗口前后未激活；窗口起点边界位移跳变 0.000 mm，窗口终点边界位移跳变 0.000 mm"
+    },
+    "A03": {
+      "status": "PASS",
+      "title": "局部坐标/世界坐标一致性（派生字段自洽：world = parent.world + local；非独立几何验证）",
+      "detail": "全部节点派生字段 world = parent.world + local（±0.5 mm），local_frame / world_frame 轴系字段完备；本项为派生字段一致性检查，不构成独立几何测量（连接端点/关键节点几何对位见 A04/A06）"
+    }
+  },
+  "F06_independent_negative": {
+    "C06_neg": {
+      "status": "FAIL",
+      "detail": "traj_rest:CONB-S1:CONB-P1-PILE-12",
+      "injected": "CONB-S1:CONB-P1-PILE-12"
+    },
+    "T06_neg": {
+      "status": "FAIL",
+      "detail": "discontinuity_at_window_end:500.0",
+      "window": [
+        4,
+        12.5
+      ]
+    },
+    "E05_neg": {
+      "status": "FAIL",
+      "detail": "cross_slope;cross_slope"
+    },
+    "A03_neg": {
+      "status": "FAIL",
+      "detail": "local_world:ASM-P1-COL-01;local_world:ASM-P1-CAP",
+      "node": "ASM-P1-COL-01"
+    },
+    "OVR_neg": {
+      "validateParams_ok": false,
+      "errors": [
+        "out_of_range:pavement_thickness_mm=-10[40,200]"
+      ],
+      "overridePass_with_bad_validate": false
+    },
+    "ASM_state": {
+      "s0": {
+        "state_label": "separated",
+        "assembled_count": 0,
+        "total": 147,
+        "offsets_applied": 147
+      },
+      "s5": {
+        "state_label": "assembling",
+        "assembled_count": 73,
+        "total": 147,
+        "offsets_applied": 74
+      },
+      "s1": {
+        "state_label": "assembled",
+        "assembled_count": 147,
+        "total": 147,
+        "offsets_applied": 0
+      },
+      "pass0": false,
+      "pass5": true,
+      "pass1": false
+    },
+    "timelineMotion": {
+      "anim_ok": true,
+      "con_ok": true,
+      "anim_bad_start": false,
+      "con_bad_start": false,
+      "bad_end": false
+    }
+  },
+  "F06_pass": true,
+  "F03": {
+    "frames": {
+      "ANIM": {
+        "count": 151,
+        "bytes": 21070863
+      },
+      "CONB": {
+        "count": 85,
+        "bytes": 10448610
+      },
+      "ASM": {
+        "count": 30,
+        "bytes": 4468787
+      }
+    },
+    "total_count": 266,
+    "total_bytes": 35988260,
+    "pass": true
+  },
+  "F07": {
+    "views_total": 11,
+    "byte_identical": 8,
+    "different": [
+      {
+        "file": "CMP_animation_t6.5.png",
+        "committed_bytes": 138459,
+        "rerun_bytes": 138474,
+        "committed_sha256": "9677baeb17429951de79ecdace2713c3793bb92609ef089dcf64f75f51c253c5",
+        "rerun_sha256": "1d2320e711cb26260eb72f5a2d54662067e8688f310aac48c4e16a8ff2ac28e0",
+        "identical": false
+      },
+      {
+        "file": "ENVU_standard_overview.png",
+        "committed_bytes": 180290,
+        "rerun_bytes": 180239,
+        "committed_sha256": "057ea72fc4ab7f9ce33e44b2edfaf278062cb20f2784c7bb27d64647cd75ed37",
+        "rerun_sha256": "63ee9030bd8200eea06c4bcc25e053cb25b6f371a2c01b11f25c6a49f68c9432",
+        "identical": false
+      },
+      {
+        "file": "ENVV_standard_overview.png",
+        "committed_bytes": 174049,
+        "rerun_bytes": 173993,
+        "committed_sha256": "e534894e3daad3c921182fc44d0a0d0574cdd883172f431be39777cbe614458c",
+        "rerun_sha256": "3cb48f5ef94d37550d240f113357aaabf24b39f219a9f929198af4dbfb73cba2",
+        "identical": false
+      }
+    ],
+    "views": [
+      {
+        "file": "ANIM_animation_t6.5.png",
+        "committed_bytes": 154095,
+        "rerun_bytes": 154095,
+        "committed_sha256": "97def9b90900df60b95d308929bc7004102cccd30748a76855bf8a2bb003b194",
+        "rerun_sha256": "97def9b90900df60b95d308929bc7004102cccd30748a76855bf8a2bb003b194",
+        "identical": true
+      },
+      {
+        "file": "ANIM_standard_overview.png",
+        "committed_bytes": 164861,
+        "rerun_bytes": 164861,
+        "committed_sha256": "54096ee5d6ac8411a8998036cf36d69eaeea0233fd86166a24c89314f59f75cc",
+        "rerun_sha256": "54096ee5d6ac8411a8998036cf36d69eaeea0233fd86166a24c89314f59f75cc",
+        "identical": true
+      },
+      {
+        "file": "ASM_standard_overview.png",
+        "committed_bytes": 144836,
+        "rerun_bytes": 144836,
+        "committed_sha256": "570db0542d3dfd748d301e93a8a0daa0f01ed6e49caea233cf78a2097fe72751",
+        "rerun_sha256": "570db0542d3dfd748d301e93a8a0daa0f01ed6e49caea233cf78a2097fe72751",
+        "identical": true
+      },
+      {
+        "file": "CMP_animation_t6.5.png",
+        "committed_bytes": 138459,
+        "rerun_bytes": 138474,
+        "committed_sha256": "9677baeb17429951de79ecdace2713c3793bb92609ef089dcf64f75f51c253c5",
+        "rerun_sha256": "1d2320e711cb26260eb72f5a2d54662067e8688f310aac48c4e16a8ff2ac28e0",
+        "identical": false
+      },
+      {
+        "file": "CMP_standard_overview.png",
+        "committed_bytes": 160156,
+        "rerun_bytes": 160156,
+        "committed_sha256": "528f198e90d53e50412372b21d4b14976fccf4487bc459335b9b8c1022c10dc8",
+        "rerun_sha256": "528f198e90d53e50412372b21d4b14976fccf4487bc459335b9b8c1022c10dc8",
+        "identical": true
+      },
+      {
+        "file": "CONB_standard_overview.png",
+        "committed_bytes": 120545,
+        "rerun_bytes": 120545,
+        "committed_sha256": "731054fdb7ed4e5e5f75737b3310354a9b549e6d87fe24c5e937464c0024d8e1",
+        "rerun_sha256": "731054fdb7ed4e5e5f75737b3310354a9b549e6d87fe24c5e937464c0024d8e1",
+        "identical": true
+      },
+      {
+        "file": "CONC_standard_overview.png",
+        "committed_bytes": 127164,
+        "rerun_bytes": 127164,
+        "committed_sha256": "20d132efcc779d221d1299f6f2b3d80f2a82bee3470eb8da06100a20bad865cf",
+        "rerun_sha256": "20d132efcc779d221d1299f6f2b3d80f2a82bee3470eb8da06100a20bad865cf",
+        "identical": true
+      },
+      {
+        "file": "DECK_standard_overview.png",
+        "committed_bytes": 177291,
+        "rerun_bytes": 177291,
+        "committed_sha256": "5b798e8faea1a1102db5102584ef93eb661e5a0f2a628d3cc4a390267e0d7750",
+        "rerun_sha256": "5b798e8faea1a1102db5102584ef93eb661e5a0f2a628d3cc4a390267e0d7750",
+        "identical": true
+      },
+      {
+        "file": "ENVP_standard_overview.png",
+        "committed_bytes": 163874,
+        "rerun_bytes": 163874,
+        "committed_sha256": "246f37f7f2ccb59e378606c50ffc23c5338c26172f9069458b577028128a54ca",
+        "rerun_sha256": "246f37f7f2ccb59e378606c50ffc23c5338c26172f9069458b577028128a54ca",
+        "identical": true
+      },
+      {
+        "file": "ENVU_standard_overview.png",
+        "committed_bytes": 180290,
+        "rerun_bytes": 180239,
+        "committed_sha256": "057ea72fc4ab7f9ce33e44b2edfaf278062cb20f2784c7bb27d64647cd75ed37",
+        "rerun_sha256": "63ee9030bd8200eea06c4bcc25e053cb25b6f371a2c01b11f25c6a49f68c9432",
+        "identical": false
+      },
+      {
+        "file": "ENVV_standard_overview.png",
+        "committed_bytes": 174049,
+        "rerun_bytes": 173993,
+        "committed_sha256": "e534894e3daad3c921182fc44d0a0d0574cdd883172f431be39777cbe614458c",
+        "rerun_sha256": "3cb48f5ef94d37550d240f113357aaabf24b39f219a9f929198af4dbfb73cba2",
+        "identical": false
+      }
+    ],
+    "videos": [
+      {
+        "file": "stage25_anim_showcase.mp4",
+        "bytes": 995037,
+        "committed_sha256": "1950e1192b4bbb3207d3ca0dc32b2bb6c78f48e54710d884f56edf309aefa01c",
+        "rerun_sha256": "1950e1192b4bbb3207d3ca0dc32b2bb6c78f48e54710d884f56edf309aefa01c",
+        "identical": true
+      },
+      {
+        "file": "stage25_construction_beam_demo.mp4",
+        "bytes": 283322,
+        "committed_sha256": "932cec8fe7788f3c3e99f7f474c1976ed40add09779edae1694202b0b0cacf0b",
+        "rerun_sha256": "932cec8fe7788f3c3e99f7f474c1976ed40add09779edae1694202b0b0cacf0b",
+        "identical": true
+      },
+      {
+        "file": "stage25_assembly_demo.mp4",
+        "bytes": 151597,
+        "committed_sha256": "7fbb2da949919f6c3c0bf9b8ca090d8b37847c0ab860f382e75a8f42b241f722",
+        "rerun_sha256": "7fbb2da949919f6c3c0bf9b8ca090d8b37847c0ab860f382e75a8f42b241f722",
+        "identical": true
+      }
+    ],
+    "videos_all_identical": true
+  },
+  "F05": {
+    "node": "v22.23.2",
+    "node_modules_in_test_exp": false,
+    "architecture05_node_modules_in_test_repo": false,
+    "test_dependencies": "Node.js built-in modules + relative source; Chrome headless (browser QA/capture); Blender 4.5.10 (geometry/assets); ffmpeg 9.1 (capture encode)"
+  },
+  "asset_hashes": {
+    "assets/BRIDGE01_stage25_library.blend": {
+      "bytes": 12645437,
+      "sha256": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d"
+    },
+    "assets/stage25_model_dump.json": {
+      "bytes": 5085064,
+      "sha256": "3c0f504f3c84d5c77aa1d01e69f0bcb36d2366e6ea76745f98925feb10e20f62"
+    },
+    "renders/stage25/views/CMP_animation_t6.5.png": {
+      "bytes": 138459,
+      "sha256": "9677baeb17429951de79ecdace2713c3793bb92609ef089dcf64f75f51c253c5"
+    },
+    "renders/stage25/views/ENVU_standard_overview.png": {
+      "bytes": 180290,
+      "sha256": "057ea72fc4ab7f9ce33e44b2edfaf278062cb20f2784c7bb27d64647cd75ed37"
+    }
+  },
+  "asset_hashes_rerun": {
+    "blend": {
+      "bytes": 12645437,
+      "sha256": "20303fcab9996cfc3ecba4ee3ace480cf78e7eb3aba0d8254ad10f981fa16de2"
+    }
+  },
+  "source_facts": {
+    "c06_iterates_all_components": true,
+    "t06_checks_window_end": true,
+    "e05_uses_left_cross_slope": true,
+    "a03_labeled_non_independent_geometry": true
+  }
+}
