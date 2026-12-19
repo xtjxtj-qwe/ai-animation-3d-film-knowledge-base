@@ -2951,3 +2951,21 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - V14 保持 `PARTIAL`，V14-N1…N6 负向测试与第三类地貌/一一单元对应两项 OPEN_GAP 原样保留；不把 PARTIAL 写成 PASS，不升级真实性。
 - 归档记录：`experiments/TerrainFoundation09/STAGE34_ARCHIVE_REPORT.md`、`STAGE34_ARCHIVE_MANIFEST.md`、`STAGE34_FIX_RECORDS.md`。仓库无顶层 `archive/` 规范，沿用 Stage27/33 实验目录内归档惯例，不另建重复目录。
 - 保护核验：`main`、Stage26～33 归档、Stage27 原始几何、Stage28 原始课程文档、Stage30/32/33 求解器均未改；历史 GAP 全 OPEN；开发分支保留；Stage35 未启动。
+
+## 55. 第三十五阶段 · 侵蚀沉积过程的三维表现与综合动画（Stage 35 / ERO-07，开发完成 / 等待独立审核 / 未归档）
+
+> 任务 `TASK-STAGE35-ERO-07-01`；开发分支 `learning/terrain-foundation-10`（基线 `archive/stage34-ero-06` @ `e7b162db3f4c109bdf2e70613b036bd52eaf1685`）；实验目录 `experiments/TerrainFoundation10/`。状态：**开发完成（WP-00～WP-07 完成），等待独立审核；未归档 Stage35，未启动 Stage36**。建议验收结论 `READY_WITH_DISCLOSED_LIMITATIONS`。定位：**只读表现层**，不新建侵蚀求解器；通过六个独立适配器把 Stage29～34 已有成果接入统一契约 `stage35-visualization-v1`，Three.js / Blender-Cycles / Remotion 消费同一份数据；表现层不修改科学数据、不改变真实性等级。
+
+### 55.1 交付与验证证据
+- 契约（WP-01）：独立 JSON Schema `stage35-visualization-v1`、通道身份表（含 Stage33 第 14 通道 `V_ice`）、可执行验证器 `validate_payload.mjs`（Schema 子集 + 哈希链/通道身份/时间/账本/插值帧规则）、`STAGE35_DATA_CONTRACT.md`；负向测试 **13/13 PASS**。
+- 适配器（WP-02）：`src/adapters/` 六阶段只读适配器 + 公共模块 + 注册表 + `scripts/build_payloads.mjs`；`outputs/payloads/` 六个 payload 全部通过验证器且 `payload_hash` 可复算、上游文件 SHA256 未变；5 类测试 **39/39 PASS**。Stage29 `P1_KINEMATIC_MASS_TRANSFER`（静态 17×17 `grid_nodes`，账本 unavailable）；Stage30 `R0_RESEARCH`（`research_only`，0 帧 0 通道，不制造数据）；Stage31 `P2_KINEMATIC_MASS_TRANSFER`（单步 before/after，不虚构时间轴）；Stage32 `P2_EMPIRICAL_PROCESS`（7 真实快照）；Stage33 `P2_TEACHING_APPROXIMATION`（60 帧，14 通道，conceptual 账本）；Stage34 `P2_EMPIRICAL_PROCESS`（20 帧，bulk 账本闭合，V14 仍 PARTIAL）。
+- 主案例（WP-03）：Stage32 风成输运真实快照（20×20 `cell_centered`，dx=10 m / dy=30 m，step 0/20/…/120，物理 0–36000 s，`interpolated=false`）；独立重算 **52/52 PASS**（`max_volume_diff=3.27e-11 m³`、`max_closure_diff=0`、剖面与上游差 0）。
+- Three.js（WP-04）：独立 viewer（vendored three r160，`display_scale=1`），支持 2D 单元网格/非等距节点网格/单步双场/1D 冰流幕布/1D 岸线条带/Stage30 研究目录；真实 Chromium WebGL2 浏览器 QA **39/39 PASS**、0 控制台错误、URL 随机访问可复现；10 张关键帧截图。
+- Blender / Cycles（WP-05）：Blender 4.5.10 LTS 读取同一 payload，7 帧 × 9 对象（bed 400 / sand 400 顶点、侵蚀/沉积真实通道、剖面 20 点、风向、质心、账本 Empty）逐帧显隐；`.blend` 重开独立校验 **104/104 PASS**（float32 容差 1e-5 m，实测 <1e-6 m）；Cycles 实际渲染 frame 6/0 两张 PNG（GPU CUDA GTX 1060 6GB，48 samples，OIDN，1280×720，AgX）；Three.js ↔ Blender ↔ payload 三向对照 **83/83 PASS**（最大差异：时间 0 s、账本 0 m³、顶点 9.53e-7 m）。
+- Remotion（WP-06）：`Stage35Lesson` 1920×1080 / 30 fps / 1080 帧 / 36.0 s，8 章节数据驱动（标题→初始地形→过程条件→侵蚀输运→物质再分配沉积→剖面与账本→跨引擎一致性→阶段谱系与来源）；代理版（960×540，100 s）与正式版（1920×1080，125 s）均 **RENDERED**；8 帧随机访问 PNG SHA256 8/8 一致；8 张视频关键帧已抽取。
+- 综合验证（WP-07）：Gate A–E **38/38 PASS**（A 10 / B 8 / C 5 / D 7 / E 8），证据入口 `experiments/TerrainFoundation10/outputs/wp07/verification_report.json`、`STAGE35_TEST_REPORT.md`、`STAGE35_FINAL_ACCEPTANCE_MATRIX.md`、`STAGE35_VISUAL_REVIEW.md`、`evidence/EVIDENCE_INDEX.md`、`README.md`。
+
+### 55.2 边界、GAP 与保护
+- 边界：不新建求解器、不做跨过程物理耦合；自动化验证只证明契约/结构/几何投影/跨引擎数值一致，**不是物理验证**；Stage32 为合成教学沙丘、参数未标定；Cycles 仅视觉表达；Remotion 为 2D 数据驱动技术展示；不宣称 P3、`PHYSICS_VALIDATED`、`ENGINEERING_VALIDATED`、工程依据或预测能力。
+- GAP：新增 **GAP-215～224 全部 OPEN**（表达层无跨过程耦合、Stage30 无求解输出、Stage29/31 无时间序列、Stage32 未标定、Stage33 动画时间矛盾与 conceptual 账本、Stage34 V14 PARTIAL、Cycles 仅 2 帧、Remotion 2D 非实时三维、跨引擎全量对照仅 Stage32、标定与外部科学审阅未完成）；历史 GAP（含 GAP-195/197/198/199/200/201～214 等）全部保持 OPEN，未关闭/合并/重编号。
+- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未改；Stage26～34 归档与 Stage28 原始文档未改；上游 Stage29～34 六个输入文件 SHA256 未变；基线以来改动全部位于 `experiments/TerrainFoundation10/`（全局索引仅追加 Stage35 条目）；未归档 Stage35、未启动 Stage36。

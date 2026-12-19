@@ -17,6 +17,17 @@
 
 ---
 
+## 2026-12-19（TASK-STAGE35-ERO-07-01 · Stage 35 ERO-07 开发完成，等待独立审核）
+
+- 变更类型：新增（阶段开发完成，**未归档**；等待独立审核）。
+- 涉及条目：Stage 35 / ERO-07「侵蚀沉积过程的三维表现与综合动画」；分支 `learning/terrain-foundation-10`（基线 `archive/stage34-ero-06` @ `e7b162db3f4c109bdf2e70613b036bd52eaf1685`）；实验目录 `experiments/TerrainFoundation10/`。
+- 知识来源：Stage29～34 已归档/已验收输出（只读复用）；任务书 `TASK-STAGE35-ERO-07-01`；本阶段验证证据与文档。
+- 变更内容：新增只读统一表现层契约 `stage35-visualization-v1`（Schema + 通道身份表 + 可执行验证器 + 契约文档）；六个只读适配器与 6 个 payload；Stage32 真实快照主案例；独立 Three.js viewer；Blender/Cycles 导入与重开校验；Three.js↔Blender↔payload 三向数值对照；Remotion 数据驱动综合动画（1920×1080/30 fps/36.0 s，代理版+正式版）；WP-07 文档、验收矩阵、GAP-215～224、视觉审查、归档准备与证据索引；全局索引 §55、路线图 V3.8、GAPS 追加。
+- 验证方式：WP-01 13/13、WP-02 39/39、WP-03 52/52、WP-04 浏览器 QA 39/39（WebGL2，0 控制台错误）、WP-05 重开校验 104/104 + 跨引擎对照 83/83 + Cycles GPU 实际渲染 2 帧、WP-06 代理版/正式版均 RENDERED + 静帧随机访问 8/8 哈希一致、WP-07 Gate A–E 38/38。自动化检查只证明契约/结构/几何投影/跨引擎数值一致，不代表物理验证。
+- 适用技术版本：Node v22.23.4；Three.js r160；Blender 4.5.10 LTS（Cycles GPU CUDA，GTX 1060 6GB，48 samples，OIDN）；Remotion 4.0.550 / React 18.3.1；FFmpeg 9.1；Chrome 159.0.8154.108。
+- 真实性与边界：Stage29 `P1_KINEMATIC_MASS_TRANSFER`、Stage30 `R0_RESEARCH`、Stage31 `P2_KINEMATIC_MASS_TRANSFER`、Stage32 `P2_EMPIRICAL_PROCESS`、Stage33 `P2_TEACHING_APPROXIMATION`、Stage34 `P2_EMPIRICAL_PROCESS`（V14 仍 PARTIAL），均不升级；不新建求解器、不做跨过程物理耦合；不宣称 P3 / 物理验证 / 工程依据；新增 GAP-215～224 全部 OPEN，历史 GAP 全部保持 OPEN；`main` 未改（`2e090561…`）；未归档 Stage35、未启动 Stage36。
+- 实际项目验证：否（教学表现层与跨引擎一致性验证；归档待独立审核）。
+
 ## 2026-12-17（TERRAIN-FOUNDATION-07-ARCHIVE-01 · Stage 32 ERO-04 正式归档）
 
 - 变更类型：状态升级（**技术验收通过，正式归档**）；归档前历史状态：开发完成 / 已按 TASK-STAGE32-FIX-01 与 FIX-02 完成审核修正 / 等待独立审核（未正式归档）。

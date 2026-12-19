@@ -1,0 +1,339 @@
+{
+  "schema": "stage35-wp07-verification-v1",
+  "generated_at": "2026-12-19T13:41:06.907Z",
+  "versions": {
+    "node": "v22.23.4",
+    "blender": "4.5.10 LTS",
+    "threejs_revision": "160",
+    "remotion": "4.0.550",
+    "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "chrome": "159.0.8154.108"
+  },
+  "git": {
+    "branch": "learning/terrain-foundation-10",
+    "head": "209722ebf69165972ab5722665b8dcdb5c9942b4",
+    "baseline": "e7b162db3f4c109bdf2e70613b036bd52eaf1685",
+    "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+    "committed_files_vs_baseline": 97,
+    "outside_stage35": []
+  },
+  "payloads": [
+    {
+      "process_id": "stage29",
+      "file": "stage29_payload.json",
+      "file_sha256": "eba9deab6502421caacc0a804362ba5ed56f2133a7f95cce0d1da3a70a0e0a62",
+      "payload_hash": "30c28871ea89a33eb9d2ecd4a1d0d65676083a05fa8927fab6f71b71f414902e",
+      "source_data_hash": "7102ed417d5048314112314882fd6b226a7ad5694ddebbff3186a69c550ba451",
+      "status": "available",
+      "truth_label": "P1_KINEMATIC_MASS_TRANSFER",
+      "frames": 1,
+      "channels": 8,
+      "ledger_status": "unavailable"
+    },
+    {
+      "process_id": "stage30",
+      "file": "stage30_research_payload.json",
+      "file_sha256": "bbbdacc1e7fbbf3f4b229d5956f35a19fb8ad9248006ccc959c7cdfe365fc03c",
+      "payload_hash": "c8cf448ce28734e52c7eb69eb7b27902b69793120357488f8484c211c28d1975",
+      "source_data_hash": "d5ccfe7da676e2250b3874fe0ea3e1e62bbbed757ed0a81a3755cc3f3275701c",
+      "status": "research_only",
+      "truth_label": "R0_RESEARCH",
+      "frames": 0,
+      "channels": 0,
+      "ledger_status": "unavailable"
+    },
+    {
+      "process_id": "stage31",
+      "file": "stage31_payload.json",
+      "file_sha256": "d30f1071327398afff2b745721dfc11edc7683b313cb71340abffb745bbadd41",
+      "payload_hash": "0c4beded6b2b048e86ed0beb8d1cbf56c2105115cd622f777a580be724bdb53d",
+      "source_data_hash": "84b6cff6c0f760d2ce01414f1484b4288258a1e3775b57b491488d15eb9402f3",
+      "status": "available",
+      "truth_label": "P2_KINEMATIC_MASS_TRANSFER",
+      "frames": 1,
+      "channels": 4,
+      "ledger_status": "available"
+    },
+    {
+      "process_id": "stage32",
+      "file": "stage32_payload.json",
+      "file_sha256": "03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc",
+      "payload_hash": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+      "source_data_hash": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+      "status": "available",
+      "truth_label": "P2_EMPIRICAL_PROCESS",
+      "frames": 7,
+      "channels": 10,
+      "ledger_status": "available"
+    },
+    {
+      "process_id": "stage33",
+      "file": "stage33_payload.json",
+      "file_sha256": "c5f6be6f61cc56ebfe57a277641e012e07aba3a5b2bc3b8b360fd3325ceb2eb6",
+      "payload_hash": "1df4ee9fde8c15a3ec910e9c9831f280d1c74c68c760bdf9dadbfe6231fd36fd",
+      "source_data_hash": "c08f08d8d2cecd0a67b9a7c37509009c3d5b17c8227a5e5d2a4288013161167f",
+      "status": "available",
+      "truth_label": "P2_TEACHING_APPROXIMATION",
+      "frames": 60,
+      "channels": 14,
+      "ledger_status": "conceptual"
+    },
+    {
+      "process_id": "stage34",
+      "file": "stage34_payload.json",
+      "file_sha256": "ec68397b6fd4ca5302cab3302fc3fe4f686656137aeffa0dc0a546b468434255",
+      "payload_hash": "9bc4efbbb8d296f0b975f70e3c703cad1132e9829916e4b26217cb1173f13680",
+      "source_data_hash": "a9d75666e6c1e70fa7074becb43d4733de9b860630ab99dc9116a43a43c754ed",
+      "status": "available",
+      "truth_label": "P2_EMPIRICAL_PROCESS",
+      "frames": 20,
+      "channels": 10,
+      "ledger_status": "available"
+    }
+  ],
+  "gates": {
+    "A": [
+      {
+        "id": "A1-wp01-tests",
+        "status": "PASS",
+        "detail": "wp01 contract tests 13/13 (exit 0)"
+      },
+      {
+        "id": "A2-wp02-adapters",
+        "status": "PASS",
+        "detail": "wp02 adapter tests 39/39 (exit 0)"
+      },
+      {
+        "id": "A3-payload-stage29",
+        "status": "PASS",
+        "detail": "stage29_payload.json: validate=PASS checks=99 payload_hash=30c28871ea89… recomputed_match=true file_sha_match=true status=available truth=P1_KINEMATIC_MASS_TRANSFER frames=1 channels=8"
+      },
+      {
+        "id": "A3-payload-stage30",
+        "status": "PASS",
+        "detail": "stage30_research_payload.json: validate=PASS checks=17 payload_hash=c8cf448ce287… recomputed_match=true file_sha_match=true status=research_only truth=R0_RESEARCH frames=0 channels=0"
+      },
+      {
+        "id": "A3-payload-stage31",
+        "status": "PASS",
+        "detail": "stage31_payload.json: validate=PASS checks=71 payload_hash=0c4beded6b2b… recomputed_match=true file_sha_match=true status=available truth=P2_KINEMATIC_MASS_TRANSFER frames=1 channels=4"
+      },
+      {
+        "id": "A3-payload-stage32",
+        "status": "PASS",
+        "detail": "stage32_payload.json: validate=PASS checks=242 payload_hash=b7622f507c6c… recomputed_match=true file_sha_match=true status=available truth=P2_EMPIRICAL_PROCESS frames=7 channels=10"
+      },
+      {
+        "id": "A3-payload-stage33",
+        "status": "PASS",
+        "detail": "stage33_payload.json: validate=PASS checks=1740 payload_hash=1df4ee9fde8c… recomputed_match=true file_sha_match=true status=available truth=P2_TEACHING_APPROXIMATION frames=60 channels=14"
+      },
+      {
+        "id": "A3-payload-stage34",
+        "status": "PASS",
+        "detail": "stage34_payload.json: validate=PASS checks=523 payload_hash=9bc4efbbb8d2… recomputed_match=true file_sha_match=true status=available truth=P2_EMPIRICAL_PROCESS frames=20 channels=10"
+      },
+      {
+        "id": "A4-research-no-fake-data",
+        "status": "PASS",
+        "detail": "stage30 research_only: 0 frames, 0 channels, grid_layout=none, animation empty"
+      },
+      {
+        "id": "A5-truth-labels-preserved",
+        "status": "PASS",
+        "detail": "stage29:P1_KINEMATIC_MASS_TRANSFER stage30:R0_RESEARCH stage31:P2_KINEMATIC_MASS_TRANSFER stage32:P2_EMPIRICAL_PROCESS stage33:P2_TEACHING_APPROXIMATION stage34:P2_EMPIRICAL_PROCESS"
+      }
+    ],
+    "B": [
+      {
+        "id": "B1-wp03-primary-case",
+        "status": "PASS",
+        "detail": "wp03 stage32 checks 52/52 failed=0"
+      },
+      {
+        "id": "B2-upstream-files-unchanged",
+        "status": "PASS",
+        "detail": "upstream input SHA256 vs build_report: stage29:OK stage30:OK stage31:OK stage32:OK stage33:OK stage34:OK"
+      },
+      {
+        "id": "B3-stage32-ledger-closure",
+        "status": "PASS",
+        "detail": "recomputed closure residual over 7 frame ledgers: max |initial+input-output-final-residual| = 0"
+      },
+      {
+        "id": "B4-stage31-ledger-closure",
+        "status": "PASS",
+        "detail": "stage31 closure |initial-erosion+deposition-output-final-residual| = 0"
+      },
+      {
+        "id": "B5-stage34-ledger-closure",
+        "status": "PASS",
+        "detail": "stage34 bulk closure = 0 (status=available)"
+      },
+      {
+        "id": "B6-stage33-conceptual-not-forced",
+        "status": "PASS",
+        "detail": "stage33 ledger status=conceptual, 60 frames all interpolated=false, V_ice channel present=true"
+      },
+      {
+        "id": "B7-stage29-unavailable-not-zero",
+        "status": "PASS",
+        "detail": "stage29 ledger status=unavailable (no fabricated erosion ledger), frames=1"
+      },
+      {
+        "id": "B8-no-interpolated-in-primary",
+        "status": "PASS",
+        "detail": "stage32: 7 frames all interpolated=false and animation_time_s = frame_index/fps"
+      }
+    ],
+    "C": [
+      {
+        "id": "C1-threejs-qa",
+        "status": "PASS",
+        "detail": "wp04 browser QA 39/39 (WebGL2=true, errors=0)"
+      },
+      {
+        "id": "C2-threejs-url-random-access",
+        "status": "PASS",
+        "detail": "URL ?payload=stage33_payload.json&frame=37 -> frame 37, phys 7600, console errors 0"
+      },
+      {
+        "id": "C3-blender-reopen-validation",
+        "status": "PASS",
+        "detail": "Blender reopen validation 104/104 (exit 0) on stage35_stage32.blend"
+      },
+      {
+        "id": "C4-cross-engine-comparison",
+        "status": "PASS",
+        "detail": "Three.js vs Blender vs payload comparison 83/83; max time diff=0s, ledger diff=0 m3, Blender float32 vertex diff=9.534317157999794e-7 m"
+      },
+      {
+        "id": "C5-cycles-rendered",
+        "status": "PASS",
+        "detail": "Cycles engine=CYCLES device=GPU (NVIDIA GeForce GTX 1060 6GB, CUDA) samples=48 denoiser=OPENIMAGEDENOISE renders=f6:812089B f0:745097B sha_ok=true"
+      }
+    ],
+    "D": [
+      {
+        "id": "D1-proxy-rendered",
+        "status": "PASS",
+        "detail": "proxy RENDERED: 960x540 30fps 1080f 36s 1015619B sha=517f9a12bf95… render=100s"
+      },
+      {
+        "id": "D2-full-rendered",
+        "status": "PASS",
+        "detail": "full RENDERED: 1920x1080 30fps 1080f 36s 5507250B sha=2a9dfc1f2808… render=125s"
+      },
+      {
+        "id": "D3-video-files-hash",
+        "status": "PASS",
+        "detail": "video files on disk match recorded SHA256"
+      },
+      {
+        "id": "D4-random-access-reproducible",
+        "status": "PASS",
+        "detail": "stills rendered twice in opposite order: 8/8 identical sha256"
+      },
+      {
+        "id": "D5-lesson-data-from-payload",
+        "status": "PASS",
+        "detail": "lesson_data sha=4fca9088f728… matches manifest; source payload_hash=b7622f507c6c…; real snapshots only"
+      },
+      {
+        "id": "D6-key-frames-extracted",
+        "status": "PASS",
+        "detail": "extracted 8 frames from full mp4: title, initial_terrain, conditions, erosion_transport, redistribution_deposition, profile_ledger, cross_engine, provenance"
+      },
+      {
+        "id": "D7-chapter-coverage",
+        "status": "PASS",
+        "detail": "composition chapters: title → initial → conditions → erosion → deposition → ledger → cross_engine → provenance"
+      }
+    ],
+    "E": [
+      {
+        "id": "E1-branch",
+        "status": "PASS",
+        "detail": "branch=learning/terrain-foundation-10"
+      },
+      {
+        "id": "E2-baseline",
+        "status": "PASS",
+        "detail": "archive/stage34-ero-06=e7b162db3f4c109bdf2e70613b036bd52eaf1685"
+      },
+      {
+        "id": "E3-main-unchanged",
+        "status": "PASS",
+        "detail": "main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f"
+      },
+      {
+        "id": "E4-scope-confined",
+        "status": "PASS",
+        "detail": "committed changes vs baseline: 97 files; under experiments/TerrainFoundation10/ = 97; global index append-only files = none; other paths = none"
+      },
+      {
+        "id": "E5-upstream-protected",
+        "status": "PASS",
+        "detail": "all 6 upstream source files unchanged vs build_report SHA256"
+      },
+      {
+        "id": "E6-worktree-tracked-clean",
+        "status": "FAIL",
+        "detail": "tracked modifications pending commit excluding self-report/log: 10; self-refresh entries: 0"
+      },
+      {
+        "id": "E7-stage35-not-archived",
+        "status": "PASS",
+        "detail": "no Stage35 archive report/manifest exists (not self-archived)"
+      },
+      {
+        "id": "E8-stage36-not-started",
+        "status": "PASS",
+        "detail": "experiments/TerrainFoundation11 does not exist"
+      }
+    ]
+  },
+  "summary": {
+    "A": {
+      "total": 10,
+      "passed": 10,
+      "failed": 0
+    },
+    "B": {
+      "total": 8,
+      "passed": 8,
+      "failed": 0
+    },
+    "C": {
+      "total": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "D": {
+      "total": 7,
+      "passed": 7,
+      "failed": 0
+    },
+    "E": {
+      "total": 8,
+      "passed": 7,
+      "failed": 1
+    }
+  },
+  "total": {
+    "checks": 38,
+    "failed": 1
+  },
+  "pending_changes": [
+    " M 00_Overview/CHANGELOG.md",
+    " M 00_Overview/GAPS.md",
+    " M 00_Overview/INDEX.md",
+    " M 00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+    " M experiments/TerrainFoundation10/STAGE35_DATA_CONTRACT.md",
+    " M experiments/TerrainFoundation10/STAGE35_SCOPE_AND_GAP.md",
+    " M experiments/TerrainFoundation10/outputs/wp01_contract_tests.json",
+    " M experiments/TerrainFoundation10/outputs/wp02_adapter_tests.json",
+    " M experiments/TerrainFoundation10/outputs/wp05/blender_validate_report.json",
+    " M experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json"
+  ]
+}

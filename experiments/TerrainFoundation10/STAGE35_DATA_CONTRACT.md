@@ -92,3 +92,27 @@
 ## 6. 与上游 Schema 的关系
 
 Stage35 不替换 `terrain-erosion-grid-v1`、`stage31-visualization-payload-v1`、`stage32-aeolian-visualization-v1`、`stage33-visualization-v1`、`stage34-coastal-v1`；适配器在 `process_metadata` 保留上游关键元数据与原始账本，在 `source` 记录来源分支/提交/文件哈希/Schema。任何显示缩放只写入 `geometry.vertical_exaggeration` 与通道 `display_transform`，不回写上游或通道数值。
+
+## 5.2 WP-03 / WP-04 主验证案例与独立 Viewer（真实执行）
+
+- **WP-03**：`scripts/wp03_stage32_case.mjs` 读取 `outputs/payloads/stage32_payload.json`，独立重算 7 帧沙层体积、账本闭合、侵蚀/沉积互斥、`surface = bed + sand` 与剖面行；输出 `outputs/wp03/stage32_checks.json` **52/52 PASS**、`stage32_scene_spec.json`、`stage32_profiles.json`、`stage32_frame_ledgers.json`、`stage32_case_manifest.json`（`max_volume_diff_m3 = 3.27e-11`、`max_closure_diff_m3 = 0`、`profile_max_abs_diff_vs_upstream = 0`）。
+- **WP-04**：独立 Three.js viewer `visualization/threejs/index.html` + `app.js` + vendored `three.module.js`（r160）。只读消费 6 个 payload，支持 2D 单元网格（stage32）、非等距节点网格（stage29）、单步 before/after（stage31）、1D 冰流幕布（stage33）、1D 岸线条带（stage34）、Stage30 研究目录；`DISPLAY_SCALE = 1`，`vertical_exaggeration` 取自 payload。
+- 浏览器 QA（真实 Chromium / WebGL2，playwright-cli）：`scripts/qa_eval.js` → `scripts/wp04_qa_report.mjs` → `outputs/wp04/wp04_qa.json` **39/39 PASS**，`stage32_frame_states` 记录 7 帧逐帧状态（供 WP-05 跨引擎对照）；URL 随机访问 `?payload=stage33_payload.json&frame=37` → frame 37 / 物理 7600 s / 动画 37/12 s / 控制台 0 错误（`outputs/wp04/wp04_url_access.json`）；关键帧截图 10 张（`outputs/wp04/screenshots/`）。
+
+## 5.3 WP-05 Blender / Cycles 与跨引擎数值对照（真实执行）
+
+- `visualization/blender/import_stage35.py`：真实 Blender 4.5.10 LTS 读取同一 `stage32_payload.json`，按真实 SI 比例建几何（Blender `(X,Y,Z) = Three.js (x,z,y)`）：每帧 `Frame_%02d_step_%s` 集合含 `Bed`（400 顶点 / 361 面）、独立 `Sand` 层（400 顶点，仅正沙厚单元建面避免与 bed 共面 z-fighting）、`Erosion`/`Deposition`（非零单元 quad，真实数值 props）、`Profile` + `ProfileCurve`（20 点）、`Wind` 箭头、`Centroid` 球、`Ledger` Empty（含 `physical_time_s/animation_time_s/source_step/interpolated/payload_hash/source_hash/truth_label/ledger_json`）；逐帧 `hide_render/hide_viewport` 关键帧（常量插值）+ timeline markers；保存 `outputs/wp05/stage35_stage32.blend`（1,683,430 B，SHA256 `7af09174…`）。
+- Cycles 实际渲染（`outputs/wp05/blender_import_report.json`）：引擎 `CYCLES`，设备 `GPU`（NVIDIA GeForce GTX 1060 6GB，CUDA），48 samples，OIDN 降噪，1280×720，AgX / AgX - Medium High Contrast；frame 6 与 frame 0 各 1 张 PNG（`outputs/wp05/cycles_stage32_frame06.png` 812,089 B、`cycles_stage32_frame00.png` 745,097 B），单帧 ~7 s。
+- `visualization/blender/validate_stage35.py`：重开 `.blend`，不引用导入脚本，从 payload 独立重算期望值逐项核对（场景来源属性、时间轴、集合/对象数、bed/sand 全部顶点坐标、侵蚀/沉积单元数与 max/sum、剖面与曲线点、风向、质心、账本、逐帧显隐、Cycles 配置、渲染 PNG 哈希）；**104/104 PASS**（`outputs/wp05/blender_validate_report.json`；Blender 顶点为 float32，容差 1e-5 m，实测最大偏差 < 1e-6 m）。
+- `scripts/wp05_cross_engine.mjs`：Three.js（WP-04 逐帧状态）↔ Blender（重开校验）↔ payload 三向对照，7 帧 × 时间步/物理时间/动画时间/顶点数/水平范围/高程范围/侵蚀沉积单元/账本 9 字段/质心/风向/剖面关键点 + 哈希与渲染产物；**83/83 PASS**（`outputs/wp05/cross_engine_comparison.json`；最大差异：时间 0 s、账本 0 m³、Blender float32 顶点 9.53e-7 m）。
+
+## 5.4 WP-06 Remotion 数据驱动综合动画（真实执行）
+
+- `scripts/wp06_prepare.mjs` 从已校验的 stage32 payload 抽取 `visualization/remotion/src/lesson_data.json`（SHA256 `4fca9088…`，与 `outputs/wp06/lesson_data_manifest.json` 一致；仅复制真实值，不做插值/平滑/合成），并只读复制 Cycles 与 Three.js 真实引擎画面到 `visualization/remotion/public/`（哈希记录）。
+- `visualization/remotion/`（Remotion 4.0.550 + React 18.3.1，`node_modules` 通过目录联接复用 `ArchitectureFoundation05/node_modules`，已被 `.gitignore` 忽略）：Composition `Stage35Lesson`，1920×1080、30 fps、1080 帧 = 36.0 s，8 章节：标题/真实性 → 初始地形 → 过程条件 → 侵蚀与输运 → 物质再分配与沉积 → 前后剖面与账本 → 跨引擎一致性 → 阶段谱系与来源。所有数值来自 `lesson_data.json`；地图/剖面/账本/统计随真实快照索引跳转，不做帧间数值插值；仅 UI 透明度/进度为时间函数。
+- 渲染（`outputs/wp06/wp06_render_report.json`）：
+  - 代理版 `stage35_lesson_proxy.mp4`：960×540、30 fps、1080 帧、36.0 s、h264 High、crf 28、concurrency 1，渲染 100 s，1,015,619 B，SHA256 `517f9a12…`，状态 **RENDERED**；
+  - 正式版 `stage35_lesson_full.mp4`：1920×1080、30 fps、1080 帧、36.0 s、h264 High、crf 18、concurrency 2，渲染 125 s，5,507,250 B，SHA256 `2a9dfc1f…`，状态 **RENDERED**；
+  - 随机访问可复现：8 个帧（30/150/270/400/550/700/880/1020）正序与逆序各渲染一次，PNG SHA256 **8/8 相同**（`outputs/wp06/stills_check.json`）；
+  - 视频关键帧 8 张（`outputs/wp06/frames/`）由 ffmpeg 从正式版抽取。
+- 边界：Remotion 片为 2D 数据驱动技术展示（平面图/剖面/账本/跨引擎证据画面），不是实时三维 WebGL 录制，不提升真实性等级；详见 `STAGE35_GAP.md`。
