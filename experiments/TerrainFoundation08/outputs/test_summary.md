@@ -1,10 +1,10 @@
 # Stage33 测试执行摘要（自动生成）
 
 - 环境: Node v22.23.4 / win32 / x64
-- 时间: 2026-12-18T18:07:10.622Z
-- 总计: 42 项
-- PASS: 41
-- NOT_RUN: 1
+- 时间: 2026-12-19T04:15:17.279Z
+- 总计: 49 项
+- PASS: 47
+- NOT_RUN: 2
 
 | 编号 | 名称 | 状态 | 检查数 | 失败数 |
 |---|---|---|---|---|
@@ -50,3 +50,10 @@
 | FIX06-SMB-CONTRACT | SMB beta 符号契约与显式源项导数/行和口径 | PASS | 16 | 0 |
 | FIX06-SMB-CAP-REDUNDANCY | 默认 safety 下源项上限冗余；高 safety 下源项上限生效 | PASS | 9 | 0 |
 | FIX06-SMB-GRADIENT | 三个正 beta 梯度：正反馈增长、账本闭合、粗细步长误差 | PASS | 18 | 0 |
+| V12-BUELER-1D | Bueler 2005 一维等温 SIA 相似解：单位/初值/误差/冰缘/账本/三网格 | PASS | 32 | 0 |
+| V12-CISM | CISM/Glimmer 独立参考模型对照（未安装、未运行） | NOT_RUN | 0 | 0 |
+| M6-SCHEMA | M6 数据契约：13 通道、单位/布局/真实性标签、schema_version | PASS | 6 | 0 |
+| M6-EXPORT | M6 导出：真实求解器数据一致性、冰面/基底分离、侵蚀/消融分离、账本 | PASS | 12 | 0 |
+| M6-INTERP | M6 时间轴插值边界与显示标记 | PASS | 5 | 0 |
+| M6-REJECT | M6 无效数据拒绝 | PASS | 1 | 0 |
+| M6-BLENDER-DATA | M6 Blender 导入数据完整性：文件存在/帧数/几何通道 | PASS | 5 | 0 |

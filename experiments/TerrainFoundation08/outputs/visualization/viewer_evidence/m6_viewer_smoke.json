@@ -1,0 +1,174 @@
+{
+  "generated_at": "2026-12-19T04:32:05.576Z",
+  "data_url": "/outputs/visualization/m6_demo_visualization.json",
+  "frames": 60,
+  "chrome": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+  "checks": [
+    {
+      "name": "页面加载 60 帧真实数据",
+      "pass": true,
+      "detail": {
+        "status": "已加载 60 帧真实数据 · t=200.0 s → 3.33 h · 物理/动画分离"
+      }
+    },
+    {
+      "name": "truth_label 保持 P2",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "无页面/控制台错误",
+      "pass": true,
+      "detail": {
+        "consoleErrors": []
+      }
+    },
+    {
+      "name": "setFrame(29) 返回原始帧一致",
+      "pass": true,
+      "detail": {
+        "physical_time_s": 6000,
+        "H_center": 89.96685014131705
+      }
+    },
+    {
+      "name": "HUD 数值来自当前帧",
+      "pass": true,
+      "detail": {
+        "hmax": "90.378 m",
+        "vol": "352027.1 m³",
+        "frame": "30/60"
+      }
+    },
+    {
+      "name": "播放推进帧",
+      "pass": true,
+      "detail": {
+        "playedFrame": 4
+      }
+    },
+    {
+      "name": "暂停后帧号稳定",
+      "pass": true,
+      "detail": {
+        "pausedA": 33,
+        "pausedB": 33
+      }
+    },
+    {
+      "name": "时间轴拖动定位到指定帧",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "倍速控件生效",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "垂直夸张显式显示",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "冰流通道可关闭/恢复",
+      "pass": true,
+      "detail": {
+        "before": 26,
+        "off": 0,
+        "on": 26
+      }
+    },
+    {
+      "name": "重建场景无运行时错误",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "左键拖动旋转相机",
+      "pass": true,
+      "detail": {
+        "cam0": [
+          -25,
+          2962.200378521362,
+          7986.739649204961
+        ],
+        "camRot": [
+          -2569.656356856305,
+          4508.13431543082,
+          6971.117030297689
+        ]
+      }
+    },
+    {
+      "name": "滚轮缩放相机",
+      "pass": true,
+      "detail": null
+    },
+    {
+      "name": "重置视角恢复初始相机",
+      "pass": true,
+      "detail": {
+        "camReset": [
+          -25,
+          2962.200378521362,
+          7986.739649204961
+        ]
+      }
+    },
+    {
+      "name": "第 1 帧画布非空",
+      "pass": true,
+      "detail": {
+        "width": 1100,
+        "height": 900,
+        "nonBackgroundRatio": 0.12152323232323232
+      }
+    },
+    {
+      "name": "第 30 帧画布非空",
+      "pass": true,
+      "detail": {
+        "width": 1100,
+        "height": 900,
+        "nonBackgroundRatio": 0.12133030303030302
+      }
+    },
+    {
+      "name": "第 60 帧画布非空",
+      "pass": true,
+      "detail": {
+        "width": 1100,
+        "height": 900,
+        "nonBackgroundRatio": 0.12083737373737374
+      }
+    },
+    {
+      "name": "帧步进 MP4 生成",
+      "pass": true,
+      "detail": {
+        "status": 0,
+        "size": 201026,
+        "stderrTail": "p: 53% 34% 12%  1%\r\n[libx264 @ 0000021bfb716100] Weighted P-Frames: Y:0.0% UV:0.0%\r\n[libx264 @ 0000021bfb716100] ref P L0: 66.3%  4.7% 19.3%  9.8%\r\n[libx264 @ 0000021bfb716100] ref B L0: 76.4% 18.7%  4.9%\r\n[libx264 @ 0000021bfb716100] ref B L1: 90.0% 10.0%\r\n[libx264 @ 0000021bfb716100] kb/s:796.46\r\n"
+      }
+    },
+    {
+      "name": "烟测结束仍无运行时错误",
+      "pass": true,
+      "detail": {
+        "consoleErrors": []
+      }
+    }
+  ],
+  "passed": 20,
+  "failed": 0,
+  "evidence": {
+    "screenshots": [
+      "viewer_evidence/frame_000.png",
+      "viewer_evidence/frame_029.png",
+      "viewer_evidence/frame_059.png"
+    ],
+    "mp4": "viewer_evidence/m6_demo_frame_step.mp4",
+    "mp4_note": "由真实 JSON 帧逐步渲染合成，非实时屏幕录制"
+  }
+}

@@ -150,9 +150,37 @@ FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗
 
 所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
 
-## 10. 关联
+## 11. TASK-STAGE33-03 进展（V12 拆分 + M6 动态可视化）
+
+分支 `learning/terrain-foundation-08-v12-m6-01`，基线 `477705e`；不重开 M1–M5、不改历史 GAP 编号、不把表现层原型升级为物理验证。
+
+- **V12 拆分执行**：原始 V12 占位保持 NOT_RUN；`V12-BUELER-1D` 32/32 PASS（Bueler 2005 Result 2、SI 单位、三网格误差、冰缘钉扎误差主导、体积闭合）；`V12-CISM` NOT_RUN（官方仓库 CISM/cism，2.0.x/论文 v2.1，Fortran/CMake/netCDF，未安装未运行；2D 径向解析测试非本 1D 直接对照）。报告见 `STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`。
+- **M6 数据层**：新增 `stage33-visualization-v1` 契约、导出器、60 帧真实演示数据、Blender 导入脚本；5 组数据测试共 29 项 PASS。消融区随冰面演化消失是真实结果，不用末帧 SMB<0 作为伪造判据。
+- **M6 场景层**：Three.js r160.1 本地 vendored；真实数据驱动播放/时间轴/倍速/通道/相机；20/20 浏览器烟测 PASS；生成 3 张帧截图、画布非空证据与 30 帧帧步进 MP4。MP4 明确为真实帧合成，非实时录屏、非成片。
+- **全量回归**：49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN。两项 NOT_RUN 为原始 V12 占位与 V12-CISM，均不计入 PASS。
+
+| GAP | 本轮进展 | 仍未满足（保持 OPEN） |
+|---|---|---|
+| GAP-196 | Bueler 解析相似解独立实现并 PASS，误差/单位/三网格/冰缘局限全部量化 | CISM 独立模型未运行；真实冰川数据未对照；冰缘钉扎格式限制仍未消除 |
+| GAP-198 | M6 保留真实物理单位与 P2 标签；显示夸张/归一化与物理值分离并写入契约 | 参数标定、真实冰川同化仍缺失 |
+| GAP-200 | M6 五组 29 项 + 浏览器 20 项断言；NOT_RUN 不计 PASS | 自动 schema 验收、外部专家审阅、Blender 实渲染仍缺失 |
+| GAP-214 | 未改动边界/稳定性口径；Bueler 对照暴露冰缘一阶格式误差 | 非等距 dx≠dy、严格全局稳定证明未完成 |
+| GAP-208 | 新增 M6 可视化字段契约与 Blender 数据接口，明确插值帧不得作物理证据 | 影视级镜头/材质/灯光/成片 QC 未做；跨引擎像素对照未做 |
+
+新增候选观察（不分配编号）：
+
+- Bueler 相似解的数值冰缘受 `min(H_left,H_right)` 面通量钉扎，无法越过初始有冰区最外格点；全剖面误差由冰缘主导，内侧误差随 dx 单调下降。不得删除冰缘误差来“美化”结果。
+- `h1` 的单位是 `m·s^γ`，年制 h1 必须显式换算 SI；否则相似解量级错误。
+- 三维场景的相机取景必须按真实网格跨度自动计算；默认小半径相机会让米制冰体离开画面，属于表现层缺陷，不得通过修改物理场修复。
+- 侵蚀柱/沉积柱高度按本帧最大值归一化仅为可见性显示；原始 `delta_z_b`/`V_deposit` 保留在 JSON 与 `userData`，不得据此反推真实深度或厚度。
+
+所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
+
+## 12. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`
-- 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`
+- 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`
 - 工具/文献：`STAGE33_TOOLS.md`、`STAGE33_REFERENCES.md`
+- V12：`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`
+- M6：`STAGE33_M6_VISUALIZATION.md`
 - 实现/测试：`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`

@@ -62,3 +62,12 @@
 - `QC_PROFILES/{project_id}.json`：项目参数与项目专用检查；调用关系见 `QC_THRESHOLDS.json` 的 `architecture` 字段。
 - `VALIDATION_MATRIX.md`：分级验证任务。
 - `TECH_BASELINE.md`：版本与升级触发条件。
+
+## 7. Stage33 / ERO-05 冰川教学模型的特殊边界
+
+- 实验目录 `experiments/TerrainFoundation08/`；阶段性质为 **P2_TEACHING_APPROXIMATION**。先读 `README.md`、`STAGE33_DATA_CONTRACT.md`，再读 `STAGE33_M6_VISUALIZATION.md` / `STAGE33_VISUALIZATION_DATA_CONTRACT.md`。
+- 四账本必须分离：冰体运动、基岩侵蚀、碎屑搬运、冰碛/沉积概念账。**冰面下降 ≠ 基岩侵蚀**；SMB 负值是消融，不等于侵蚀。
+- V12 拆分口径：原始 V12 占位 NOT_RUN；`V12-BUELER-1D` 可 PASS，`V12-CISM` NOT_RUN。禁止把 Bueler 子项 PASS 写成原始 V12 整体 PASS，或写成真实冰川物理验证。
+- M6 动态可视化必须使用真实 `solver.history` 数据；插值帧必须标记 `interpolated=true`；垂直夸张与侵蚀/沉积柱归一化只作显示，不得覆盖原始数值。
+- Blender 当前只提供数据导入接口，未安装未运行；帧步进 MP4 是真实帧合成，不是实时录屏或正式成片。
+- 全量回归 `node tests/run_all.mjs`；浏览器烟测 `node tests/m6_viewer_smoke.mjs`。两项均为技术一致性证据，不能替代 QC-001 五遍审片或 `PHYSICS_VALIDATED`。

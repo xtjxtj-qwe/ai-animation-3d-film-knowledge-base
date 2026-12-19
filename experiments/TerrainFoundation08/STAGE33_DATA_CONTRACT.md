@@ -160,10 +160,11 @@
 - 沿用 `terrain-erosion-grid-v1` 的 `dx/dy`/控制面积/账本口径；1D 为 2D 的 `ny=1` 特例。
 - **不修改** Stage27 DEM 与 Stage29/30/31/32 数据契约；本契约为 Stage33 独立契约。
 - 非等距/多过程耦合守恒仍属 GAP-214（OPEN）；1D 等距字段已实现并实测，2D/非等距字段仍为设计且未验证（见 §0）。
-- V12（Bueler/Glimmer 独立对照）NOT_RUN；真实数据验证、参数标定、`PHYSICS_VALIDATED` 均未完成/不允许声称。
+- 原始 V12 整体占位保持 NOT_RUN；拆分后 `V12-BUELER-1D` 已单独 PASS（32 项，见 `STAGE33_V12_BUELER_VALIDATION.md`），`V12-CISM` NOT_RUN（见 `STAGE33_V12_CISM_RESEARCH.md`）；不得因 Bueler 子项 PASS 把原始整体改写为 PASS。真实数据验证、参数标定、`PHYSICS_VALIDATED` 均未完成/不允许声称。
 - FIX-06 SMB 契约：β 有限非负（0 合法，负数/非有限拒绝），`R_max` 使用 `|β|`，`source_dt_cap=1/β` 仅作保守时间分辨率上限；不宣称防振荡或严格稳定。
 
 ## 8. 关联
 
 - 理论：`STAGE33_THEORY.md`｜算法：`STAGE33_ALGORITHMS.md`｜设计：`STAGE33_MODEL_DESIGN.md`
 - 验证：`STAGE33_VALIDATION_PLAN.md`｜GAP：`STAGE33_GAP.md`
+- M6 表现层接口：`STAGE33_VISUALIZATION_DATA_CONTRACT.md`（`stage33-visualization-v1`，不改变本求解器契约）

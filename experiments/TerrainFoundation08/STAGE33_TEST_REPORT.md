@@ -1,12 +1,12 @@
-# STAGE33 测试报告：V1–V12 真实执行记录（FIX-07 清理后回归）
+# STAGE33 测试报告：V1–V12 真实执行记录（V12 拆分 + M6 回归）
 
 > 阶段：Stage 33 · ERO-05｜真实性：**P2_TEACHING_APPROXIMATION**
-> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；本次（FIX-07 清理后）回归时间 `2026-12-18T18:07:10.622Z`
+> 执行日期：见 `outputs/test_log.json` 的 `meta.env.date`；本次（V12+M6 全量）回归时间 `2026-12-19T04:15:17.279Z`
 > 数据来源：本报告数值全部从 `outputs/test_log.json`（真实执行日志）提取，未手工编造 PASS。
 > 声明：**测试通过 ≠ 真实自然过程验证**；本模型为 P2 教学近似，不等于 `PHYSICS_VALIDATED`。
-> 本版对应 `TASK-STAGE33-02-FIX-07`：项目空间盘点/安全清理后真实回归。保留 FIX-06 SMB 符号契约与 source_dt_cap 口径、FIX-05 边界断言/文档一致性、FIX-04 完整 Jacobian/共享边界/时间步扫描、FIX-03 切线稳定性框架、FIX-02 M1–M5 实现与全部历史测试。
-> 分支：`learning/terrain-foundation-08-fix07`（基线 `3f52dc8c3fb916b7ce7cc8d7dd4317f1fef972ef`）。
-> FIX-07 清理未删除任何 Git 跟踪文件；42 项回归结果与 FIX-06 完全一致（41 PASS / 0 FAIL / 0 PARTIAL / 1 NOT_RUN，V12 保持 NOT_RUN）。清理详情见 `00_Overview/PROJECT_CLEANUP_REPORT.md`。
+> 本版对应 `TASK-STAGE33-03`：V12 拆分为 `V12-BUELER-1D`（PASS）与 `V12-CISM`（NOT_RUN）；M6 数据契约/导出/Blender 数据接口并入全量回归；Three.js 场景另做浏览器烟测。保留 FIX-02～FIX-07 全部历史测试与结论。
+> 分支：`learning/terrain-foundation-08-v12-m6-01`（基线 `477705e24b87fd6eef09f21bd747b78296cb7493`）。
+> 原始 V12 占位仍为 NOT_RUN；不得因 Bueler 子项 PASS 将原始 V12 整体改写为 PASS。CISM/Glimmer 未安装未运行。
 
 ## 1. 运行环境
 
@@ -22,13 +22,13 @@
 
 | 状态 | 数量 |
 |---|---|
-| 总验证项 | 42 |
-| **PASS** | **41** |
+| 总验证项 | 49 |
+| **PASS** | **47** |
 | FAIL | 0 |
 | PARTIAL | 0 |
-| **NOT_RUN / SKIPPED** | **1**（V12，原始定义未运行） |
+| **NOT_RUN / SKIPPED** | **2**（原始 V12 占位、V12-CISM） |
 
-> FIX-02 为 21 项（20 PASS / 1 NOT_RUN）；FIX-03 新增 6 项（FIX03-*）；FIX-04 新增 8 项（FIX04-*）；FIX-05 新增 4 项（FIX05-*）；FIX-06 新增 3 项（FIX06-SMB-CONTRACT/CAP-REDUNDANCY/GRADIENT，共 43 项检查）。新增项全部 PASS。V12 保持 NOT_RUN，未以静止解冒充。
+> 新增：`V12-BUELER-1D` 32 项 PASS；`V12-CISM` NOT_RUN；M6 五组（M6-SCHEMA/EXPORT/INTERP/REJECT/BLENDER-DATA）共 29 项检查全部 PASS。原始 V12 占位保持 NOT_RUN，未以静止解或 Bueler 子项冒充整体 PASS。
 
 ## 3. 逐项结果（含真实误差/残差）
 
@@ -76,6 +76,13 @@
 | **FIX06-SMB-CONTRACT** | **beta 符号契约与显式源项口径** | PASS | 16 | β=0 合法且导数/上限为 0/Infinity；β<0、NaN、Inf 及模块关闭时负 β 均拒绝；正 β 数值导数 0.000999999999994；constant/关闭模块导数=0；`R_max` 使用 `|β|`；兼容字段 `sourceDtLimit`=新字段 `sourceDtCap` |
 | **FIX06-SMB-CAP-REDUNDANCY** | **source_dt_cap 冗余性与高 safety 生效** | PASS | 9 | 默认 safety=0.2：行和 400s < 上限 1000s，实测最大子步 400s/10 子步；高 safety=0.9：行和 1800s > 上限 1000s，实测最大子步 1000s/4 子步；两组 `maxDtToLimitRatio≤1` |
 | **FIX06-SMB-GRADIENT** | **三档正 beta：正反馈、账本、时间敏感性** | PASS | 18 | β=1e-6/1e-4/1e-2：首步放大比 1.00002/1.002/1.2 精确等于 `1+βdt`；H 有限非负且单调增长（正反馈，非振荡）；粗/细步长 L2 `9.9999e-10→2.5000e-10`、`9.9866e-6→2.4992e-6`、`0.08460→0.02391`；残差 ≤9.1e-13 m³ |
+| **V12-BUELER-1D** | **Bueler 2005 一维等温 SIA 相似解** | **PASS** | 32 | γ=1/11；`Gamma/(n+2)=glenCoefficient`；三组网格 dx=80/40/20 m：relL1 0.085009/0.052608/0.041898，inner relL1 0.018111/0.010203/0.006213；冰缘误差 106.816/66.816/46.816 m（解析 L=586.816 m）；体积相对残差 <1e-6；误差由冰缘钉扎主导。详见 `STAGE33_V12_BUELER_VALIDATION.md` |
+| **V12-CISM** | **CISM/Glimmer 独立参考模型** | **NOT_RUN** | 0 | 官方仓库 `CISM/cism`，发布 2.0.x（论文 v2.1）；Fortran/CMake/netCDF(+MPI)，LGPL/GPL 表述需分开；未安装未运行。Bueler/Halfar 测试为 2D 径向，非本 1D 直接对照。详见 `STAGE33_V12_CISM_RESEARCH.md` |
+| M6-SCHEMA | M6 数据契约 | PASS | 6 | 13 通道、单位、cell/face 布局、PHYSICS/CONCEPTUAL_LEDGER 标签 |
+| M6-EXPORT | M6 真实数据导出 | PASS | 12 | 冰面/基底分离、侵蚀/消融分离、账本闭合；60 帧来自真实 history |
+| M6-INTERP | M6 插值边界 | PASS | 5 | 补间帧必须 `interpolated=true`，不冒充物理证据 |
+| M6-REJECT | M6 非法数据拒绝 | PASS | 1 | 负冰厚/时间倒退/冰面失配/面布局错/非有限账本共 5 类全拒绝 |
+| M6-BLENDER-DATA | M6 Blender 数据完整性 | PASS | 5 | 文件/帧数/z_b-s-H 几何通道/单位/加速比保留；Blender 本体未运行 |
 
 ## 4. 账本残差（示例全流程，`outputs/example_full/`）
 
@@ -108,26 +115,28 @@
 
 最终运行 **0 项 FAIL、1 项 NOT_RUN（V12 按原始定义未运行）**。所有失败均为测试断言/口径问题，无物理实现缺陷被掩盖；未删除任何失败记录，未事后放宽测试阈值。
 
-## 6. V12 对照协议（恢复原始定义，NOT_RUN / PLANNED）
+## 6. V12 对照协议（拆分执行：Bueler PASS / CISM NOT_RUN）
 
-原始 `STAGE33_VALIDATION_PLAN.md` §V12 定义，**本轮未运行**，状态 NOT_RUN；不得用静止解析解冒充。
+原始 `STAGE33_VALIDATION_PLAN.md` §V12 占位项保持 **NOT_RUN**；不得用静止解析解或 Bueler 子项冒充原始整体 PASS。本轮将 V12 拆成两个独立子项并分别标记。
 
-### 6.1 解析路线：Bueler 2005 等温 SIA 相似解
-- 文献：Bueler, Brown & Healy (2005), *Exact solutions and verification of numerical models for isothermal ice sheets*, Journal of Glaciology 51(173), 291–306（S-02，题录级引用，未读全文）。
-- 参数：等温、Glen `n=3`、`A` 常数、`ρ_i=910 kg m⁻³`、`g=9.81 m s⁻²`、恒定积累率 `a`（需统一 SI，m ice-eq s⁻¹）。
-- 初始/边界：`H(r,0)=0`（冰盖增长）或给定相似初值；冰缘 `r=R(t)` 处 `H=0`、`q=0`；轴对称/1D 径向。
-- 误差度量：冰厚相对 L2 范数 `||H_num-H_exact||/||H_exact||`；冰缘位置相对误差 `|R_num-R_exact|/R_exact`；峰值厚度与体积相对误差。
-- 容差：**执行前声明**（不得事后放宽）；建议相对 L2 < 1e-2、冰缘相对误差 < 2·dx/R。
-- 未来执行要求：实现 Bueler 相似解解析函数；网格/时间步对齐；导出误差范数与残差；独立审核后方可标 PASS。
+### 6.1 `V12-BUELER-1D`：Bueler 2005 一维等温 SIA 相似解（PASS）
+- 文献：Bueler, Brown & Healy (2005), *Exact solutions and verification of numerical models for isothermal ice sheets*, Journal of Glaciology 51(173), 291–306；Result 2 一维零积累等温 SIA 相似解。
+- 公式：`γ=1/(3n+2)`（n=3 ⇒ 1/11）；`Γ=2(ρg)^n A`；`Λ̃=[(n+2)γ/Γ]^(1/n)·(2n+1)/(n+1)`；`h(t,x)=t^-γ[h1^((2n+1)/n)-Λ̃(t^-γ|x|)^((n+1)/n)]^(n/(2n+1))`；`L(t)=Θ̃ t^γ`。
+- 单位：`h1` 不是纯厚度，SI 单位为 `m·s^γ`；年制 h1 必须显式乘 `(sec/year)^γ`。`Γ/(n+2)` 与求解器 `glenCoefficient()` 一致。
+- 判据：事前固定 C1–C9，见 `tests/v12_bueler_similarity.mjs` 文件头与 `STAGE33_V12_BUELER_VALIDATION.md`；执行后未放宽。
+- 实测：32/32 PASS。最细网格 relL1=0.041898、relL2=0.088068、inner relL1=0.006213；冰缘误差 46.816 m（解析 L=586.816 m，<3dx）；体积相对残差 <1e-6。
+- 局限：一阶显式 + min 面冰厚导致冰缘钉扎，数值冰缘不能越过初始有冰区最外格点；误差由冰缘主导。这是格式限制，不是真实冰川验证。
 
-### 6.2 独立模型路线：Glimmer/CISM
-- 工具：Glimmer/CISM（GPL-2.0，文档级核查，见 `STAGE33_TOOLS.md`；**未安装、未运行**）。
-- 协议：锁定版本；配置等价（同一 A/n/ρ/g/SMB/bed）；输出网格对齐到共同坐标；比较冰厚/冰面/通量场与账本残差；记录版本、配置、误差范数。
-- 禁止：把"工具存在"当作已对照；不得预先填 PASS。
+### 6.2 `V12-CISM`：独立参考模型（NOT_RUN）
+- 正确仓库：`https://github.com/CISM/cism`；官网当前发布 2.0.x，GMD 论文描述 v2.1。
+- 许可：官网称 LGPL；旧 Glimmer/Glimmer-CISM 记录为 GPL-2.0，两者不得混写。
+- 技术栈：Fortran90/95 + CMake + netCDF + Python，可选 MPI/Trilinos；当前 Windows/WorkBuddy 环境未安装、未运行。
+- 可比性：CISM 解析测试多为 Halfar/Bueler 2D 径向解，不是本 1D 条带解的直接对照。
+- 结论：`V12-CISM = NOT_RUN`；不得把 Bueler PASS 冒充 CISM 对照已通过。详见 `STAGE33_V12_CISM_RESEARCH.md`。
 
 ## 7. 未测试 / 未完成
 
-- **V12 原始定义**（Bueler 相似解、Glimmer/CISM 独立对照）：NOT_RUN，见 §6。
+- **V12 原始整体定义**（Bueler 相似解 + Glimmer/CISM 独立对照作为同一项）：NOT_RUN，见 §6；Bueler 子项已单独 PASS，CISM 子项 NOT_RUN。
 - **严格全局稳定性证明**：本轮给的是经验性保守步长控制策略（完整离散通量 Jacobian 行和 + SMB `|β|` 对角 + `source_dt_cap=1/β`），经独立完整 Jacobian（含滑动五点 i±2）、边界直接断言、三档 SMB beta、safety 对照与时间步扫描实证；β>0 时源项是正反馈增长，`source_dt_cap` 仅为保守时间分辨率限制，不防振荡。`dt≤2/R` 因非对称 Jacobian/复特征值可能、min 分支与边界耦合**不是严格充分条件**，非无条件稳定定理，未做全局谱分析（见实现说明 §3.8.2、§3.9、§3.10）。
 - 完整二维 SIA 求解器（本轮仅 1D 求解器 + 独立 2D 向量方向函数，符合任务范围）。
 - 真实沉积动力学、粒径分选、冰碛几何演化（仅概念质量账本）。
@@ -140,6 +149,33 @@
 - `node scripts/run_example.mjs [config] [outdir]` → `simulation_result.json`；同配置双跑场/账本/历史 SHA-256 一致。
 - 实测（FIX-06 复跑）：m1_core SHA `8b4a22ac…`（ice_residual=2.91e-11）；full SHA `60d0b00f…`（ice_residual=-1.75e-10, erosion_residual≈4.44e-15, sediment_residual=0）。稳定性 `basis` 已更新为 FIX-06，但哈希仅覆盖场/账本/历史，不含 stability，故 SHA 与 FIX-05 相同；同配置双跑仍逐字节一致。
 - 结果文件不含执行日期时间戳，保证同配置确定性复现；测试日志含时间戳属正常记录。
+- V12+M6 轮复跑：M1 `8b4a22ac…`、full `60d0b00f…`（均 `deterministic=true`）；M6 演示数据两次生成 SHA 同为 `7ce9270cc88ede7c6ff5097f1360bf45b95bfd38a4df950d8624267eda4e8ef0`，60 帧，冰残差 `-2.328e-10 m³`、碎屑残差 `-1.066e-14 m³`。
 
-## 9. 关联
-`STAGE33_IMPLEMENTATION.md`（实现说明与稳定性推导）｜`STAGE33_DATA_CONTRACT.md`（字段口径与指数范围）｜`STAGE33_GAP.md`（缺口）｜`outputs/test_log.json`（原始日志）
+## 9. M6 浏览器烟测（独立于全量 Node 回归）
+
+`node tests/m6_viewer_smoke.mjs`：**20/20 PASS**。真实启动 Chrome/Edge 加载本地 HTTP + Three.js 场景。
+
+| 类别 | 结果 |
+|---|---|
+| 数据加载与真实性 | 60 帧、P2 标签、零控制台错误 |
+| 帧数值一致性 | `setFrame(29)` 与源 JSON 逐字段一致；HUD 来自当前帧 |
+| 播放控制 | 播放推进、暂停稳定、时间轴定位、倍速、垂直夸张 |
+| 通道与场景 | 冰流通道关闭/恢复、动态对象计数、重建无错误 |
+| 相机 | 左键旋转、滚轮缩放、重置视角 |
+| 画布 | 第 1/30/60 帧非空像素比例约 12% |
+| 视频证据 | `m6_demo_frame_step.mp4` 201026 B，30 帧 / 15 fps；**帧步进合成，非实时录屏** |
+
+完整记录：`outputs/visualization/viewer_evidence/m6_viewer_smoke.json` / `.md`。截图：`frame_000.png`、`frame_029.png`、`frame_059.png`。
+
+> 浏览器烟测不是 QC-001 五遍审片，也不是正式成片验收；只证明 M6 原型由真实数据驱动且交互可用。
+
+## 10. 本轮最终回归与保护
+
+- 全量：`49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN`。
+- 原始 V12 占位与 V12-CISM 保持 NOT_RUN；V12-CISM 不计入 PASS。
+- M6 数据层五组已注册进 `tests/run_all.mjs`；浏览器烟测因依赖本机 Chrome/ffmpeg，独立执行并记录。
+- M6 数据、截图、MP4 均为验证证据；不制作正式宣传片，不修改物理结果迎合画面。
+- 未标记 `PHYSICS_VALIDATED`，未关闭/合并/重编号任何历史 GAP，未启动 Stage34，未归档 Stage33。
+
+## 11. 关联
+`STAGE33_IMPLEMENTATION.md`（实现说明与稳定性推导）｜`STAGE33_DATA_CONTRACT.md`（字段口径与指数范围）｜`STAGE33_VISUALIZATION_DATA_CONTRACT.md`（M6 表现层契约）｜`STAGE33_M6_VISUALIZATION.md`（场景与证据）｜`STAGE33_V12_BUELER_VALIDATION.md`｜`STAGE33_V12_CISM_RESEARCH.md`｜`STAGE33_GAP.md`（缺口）｜`outputs/test_log.json`（原始日志）

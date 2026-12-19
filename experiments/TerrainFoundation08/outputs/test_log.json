@@ -8,22 +8,22 @@
       "platform": "win32",
       "arch": "x64",
       "cpus": 8,
-      "date": "2026-12-18T18:07:10.622Z",
+      "date": "2026-12-19T04:15:17.279Z",
       "solver_sha_note": "由提交 SHA 绑定，见 STAGE33_TEST_REPORT.md",
       "external_deps": "none (Node.js built-ins only)"
     }
   },
-  "total": 42,
+  "total": 49,
   "byStatus": {
-    "PASS": 41,
-    "NOT_RUN": 1
+    "PASS": 47,
+    "NOT_RUN": 2
   },
   "records": [
     {
       "id": "V1",
       "name": "Glen 流律量纲与极限检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.625Z",
+      "executed_at": "2026-12-19T04:15:17.282Z",
       "checks": [
         {
           "desc": "基准 H>0 且 |gradS|>0 产生非零通量",
@@ -73,7 +73,7 @@
       "id": "V2a",
       "name": "平坦基底+常量 H0 静止基准：H 不变",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.627Z",
+      "executed_at": "2026-12-19T04:15:17.284Z",
       "checks": [
         {
           "desc": "∇s=0（平坦冰面）",
@@ -109,7 +109,7 @@
       "id": "V2b",
       "name": "对称穹顶冰体演化：允许流动、保持对称、账本一致",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.649Z",
+      "executed_at": "2026-12-19T04:15:17.305Z",
       "checks": [
         {
           "desc": "冰体发生真实扩散（不要求冰厚不变）",
@@ -152,7 +152,7 @@
       "id": "V3-1D",
       "name": "1D 冰通量沿冰面下坡（有符号）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.701Z",
+      "executed_at": "2026-12-19T04:15:17.356Z",
       "checks": [
         {
           "desc": "正坡 gradS>0 => q_def<0",
@@ -205,7 +205,7 @@
       "id": "V4",
       "name": "冰体积守恒解析账本",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.701Z",
+      "executed_at": "2026-12-19T04:15:17.357Z",
       "checks": [
         {
           "desc": "封闭边界零SMB: V_end≈V_init",
@@ -231,7 +231,7 @@
       "id": "V6",
       "name": "无冰区与边界通量检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.712Z",
+      "executed_at": "2026-12-19T04:15:17.370Z",
       "checks": [
         {
           "desc": "存在无冰区",
@@ -278,7 +278,7 @@
       "id": "V7",
       "name": "强消融下 H>=0 且夹零事件被记录",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.716Z",
+      "executed_at": "2026-12-19T04:15:17.374Z",
       "checks": [
         {
           "desc": "全程 H>=0",
@@ -313,7 +313,7 @@
       "id": "V8",
       "name": "V8 动态收敛：统一初值三组网格/时间步细化",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.719Z",
+      "executed_at": "2026-12-19T04:15:17.377Z",
       "checks": [
         {
           "desc": "C1 n=21 冰账本相对残差<1e-6",
@@ -419,7 +419,7 @@
       "id": "ANALYTIC-STEADY",
       "name": "静止平坦冰面解析解对照（独立于 V12）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.785Z",
+      "executed_at": "2026-12-19T04:15:17.440Z",
       "checks": [
         {
           "desc": "数值解与解析静止解相对 L2 误差 < 1e-12",
@@ -439,7 +439,7 @@
       "id": "V12",
       "name": "文献算例/独立参考模型对照（Bueler 2005 等温 SIA 相似解 / Glimmer-CISM 独立模型）",
       "status": "NOT_RUN",
-      "executed_at": "2026-12-18T18:07:10.791Z",
+      "executed_at": "2026-12-19T04:15:17.445Z",
       "checks": [],
       "error": null,
       "metrics": {},
@@ -449,7 +449,7 @@
       "id": "V5",
       "name": "积累/消融符号检查（ELA 上下）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.791Z",
+      "executed_at": "2026-12-19T04:15:17.445Z",
       "checks": [
         {
           "desc": "高处(z>z_ELA) SMB>0",
@@ -494,7 +494,7 @@
       "id": "M2-LEDGER",
       "name": "SMB 驱动积累/消融并分项记账",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.791Z",
+      "executed_at": "2026-12-19T04:15:17.445Z",
       "checks": [
         {
           "desc": "冰体积账本闭合",
@@ -538,7 +538,7 @@
       "id": "M3-SLIDE",
       "name": "底部滑动：标量/向量分离、方向、退化、负向",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.799Z",
+      "executed_at": "2026-12-19T04:15:17.452Z",
       "checks": [
         {
           "desc": "1D 正坡: ux<0, uy=0",
@@ -659,7 +659,7 @@
       "id": "V9",
       "name": "侵蚀量纲与非负检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.857Z",
+      "executed_at": "2026-12-19T04:15:17.502Z",
       "checks": [
         {
           "desc": "E>=0 且有限",
@@ -698,7 +698,7 @@
       "id": "M4-DISTINCT",
       "name": "表面消融≠基岩侵蚀；侵蚀独立改变基底",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.857Z",
+      "executed_at": "2026-12-19T04:15:17.502Z",
       "checks": [
         {
           "desc": "仅消融：基底不变",
@@ -743,7 +743,7 @@
       "id": "V10",
       "name": "冰碛沉积来源与体积账本检查",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.890Z",
+      "executed_at": "2026-12-19T04:15:17.526Z",
       "checks": [
         {
           "desc": "碎屑账闭合(produced=transit+deposited+export)",
@@ -780,7 +780,7 @@
       "id": "V11",
       "name": "非法参数与非法边界负向测试",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.922Z",
+      "executed_at": "2026-12-19T04:15:17.557Z",
       "checks": [
         {
           "desc": "A<0 拒绝（A=0 合法：关闭变形，供稳定性测试）",
@@ -855,7 +855,7 @@
       "id": "A-TIMESTEP",
       "name": "非整除终止时间：精确 t_end 与部分步账本",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.923Z",
+      "executed_at": "2026-12-19T04:15:17.558Z",
       "checks": [
         {
           "desc": "终止时间精确等于 t_end_s（无 Math.round 越界）",
@@ -908,7 +908,7 @@
       "id": "A-STABILITY",
       "name": "动态稳定性：含滑动上限、子步、不可行组合拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:10.930Z",
+      "executed_at": "2026-12-19T04:15:17.566Z",
       "checks": [
         {
           "desc": "A=0+滑动：稳定性上限有限且小于 dt",
@@ -1000,7 +1000,7 @@
       "id": "B-STRIDE",
       "name": "侵蚀 stride=1/2/4：每步入账、基底用累计量、碎屑一致",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:11.497Z",
+      "executed_at": "2026-12-19T04:15:18.229Z",
       "checks": [
         {
           "desc": "stride=1 侵蚀体积>0",
@@ -1184,7 +1184,7 @@
       "id": "E-SNAPSHOT",
       "name": "时间序列账本：快照一致、最终帧=总账、禁止复制",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:11.534Z",
+      "executed_at": "2026-12-19T04:15:18.265Z",
       "checks": [
         {
           "desc": "快照数 >= 3",
@@ -1278,7 +1278,7 @@
       "id": "FIX03-GLEN",
       "name": "稳定性：仅 Glen 变形通量（不同 n）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:11.549Z",
+      "executed_at": "2026-12-19T04:15:18.276Z",
       "checks": [
         {
           "desc": "n=1：独立界限有限且求解器上限与其一致",
@@ -1599,7 +1599,7 @@
       "id": "FIX03-SLIDE",
       "name": "稳定性：仅滑动通量 A=0（不同 p_s、q_s）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:11.621Z",
+      "executed_at": "2026-12-19T04:15:18.346Z",
       "checks": [
         {
           "desc": "p_s=1,q_s=0：A=0 时独立界限仍有限（非 Infinity）",
@@ -1924,7 +1924,7 @@
       "id": "FIX03-COUPLED",
       "name": "稳定性：Glen + 滑动叠加（行和保守性）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:11.725Z",
+      "executed_at": "2026-12-19T04:15:18.426Z",
       "checks": [
         {
           "desc": "叠加后独立行和 >= 单一机制行和",
@@ -1992,7 +1992,7 @@
       "id": "FIX03-STRESS",
       "name": "稳定性：高坡度、高冰厚、不同网格间距",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:11.836Z",
+      "executed_at": "2026-12-19T04:15:18.515Z",
       "checks": [
         {
           "desc": "dx=50m：独立估计与求解器上限一致",
@@ -2220,7 +2220,7 @@
       "id": "FIX03-NEARZERO",
       "name": "稳定性：接近零坡度（n=1/3、p_s=1）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.538Z",
+      "executed_at": "2026-12-19T04:15:26.283Z",
       "checks": [
         {
           "desc": "n=1 近零坡度：无 NaN/Inf/负厚/振荡",
@@ -2373,7 +2373,7 @@
       "id": "FIX03-REJECT",
       "name": "稳定性：不支持指数与子步上限明确拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.586Z",
+      "executed_at": "2026-12-19T04:15:26.328Z",
       "checks": [
         {
           "desc": "glen_n=0.5：配置校验明确拒绝",
@@ -2459,7 +2459,7 @@
       "id": "FIX04-STRUCT",
       "name": "完整 Jacobian 结构：Glen 三点 / 滑动五点 i±2 / i±3 为零",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.595Z",
+      "executed_at": "2026-12-19T04:15:26.336Z",
       "checks": [
         {
           "desc": "Glen-only：i±1 非零",
@@ -2564,7 +2564,7 @@
       "id": "FIX04-ROWSUM",
       "name": "独立完整行和与生产行和一致（Glen/滑动/叠加）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.597Z",
+      "executed_at": "2026-12-19T04:15:26.339Z",
       "checks": [
         {
           "desc": "glen：独立 Rmax 与生产一致(<1%)",
@@ -2643,7 +2643,7 @@
       "id": "FIX04-DXSTRUCT",
       "name": "不同网格间距下依赖结构稳定（i±2）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.601Z",
+      "executed_at": "2026-12-19T04:15:26.341Z",
       "checks": [
         {
           "desc": "dx=50：生产与独立支撑半径均为 2",
@@ -2722,7 +2722,7 @@
       "id": "FIX04-BOUNDARY",
       "name": "边界处理：closed/flux/open 与 solver 同口径且结构正确",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.606Z",
+      "executed_at": "2026-12-19T04:15:26.345Z",
       "checks": [
         {
           "desc": "closed：独立 Rmax 与生产一致(<1%)",
@@ -2785,7 +2785,7 @@
       "id": "FIX04-EDGE",
       "name": "冰缘无冰 / 近零坡度 / 有效压力近下限：Jacobian 有限性",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.611Z",
+      "executed_at": "2026-12-19T04:15:26.351Z",
       "checks": [
         {
           "desc": "冰缘无冰：J 全有限",
@@ -2827,7 +2827,7 @@
       "id": "FIX04-REJECT",
       "name": "非法指数/边界/子步上限明确拒绝（不放宽）",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.614Z",
+      "executed_at": "2026-12-19T04:15:26.354Z",
       "checks": [
         {
           "desc": "glen_n=0.5：配置拒绝",
@@ -2892,7 +2892,7 @@
       "id": "FIX04-SCAN",
       "name": "时间步扫描：Glen/滑动/叠加 × 0.25~2.0×上限 + 小步长参考解",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.617Z",
+      "executed_at": "2026-12-19T04:15:26.357Z",
       "checks": [
         {
           "desc": "glen：参考解小步长且有限",
@@ -3455,7 +3455,7 @@
       "id": "FIX04-SCAN-REJECT",
       "name": "负向对照：超大固定步长失稳 vs 生产自适应子步避免",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:19.682Z",
+      "executed_at": "2026-12-19T04:15:26.410Z",
       "checks": [
         {
           "desc": "超大固定步长（远超上限）产生 NaN/拒绝",
@@ -3502,7 +3502,7 @@
       "id": "FIX05-BOUNDARY",
       "name": "边界函数直接断言：closed/flux/open、左右边界、非法配置、内部面不变",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:21.363Z",
+      "executed_at": "2026-12-19T04:15:27.986Z",
       "checks": [
         {
           "desc": "closed 左边界：面 0 通量=0",
@@ -3663,7 +3663,7 @@
       "id": "FIX05-SMB-DEPENDENCY",
       "name": "SMB 依赖旧冰面高度，beta 为显式对角导数",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:21.364Z",
+      "executed_at": "2026-12-19T04:15:27.987Z",
       "checks": [
         {
           "desc": "SMB = beta*(bed+H-ELA)",
@@ -3742,7 +3742,7 @@
       "id": "FIX05-SMB-SWEEP",
       "name": "低/中/高 SMB 梯度：非负有限、账本闭合、时间步敏感",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:21.364Z",
+      "executed_at": "2026-12-19T04:15:27.988Z",
       "checks": [
         {
           "desc": "beta=0.000001：步长上限有限且满足源项限制",
@@ -3998,7 +3998,7 @@
       "id": "FIX05-SMB-CONFIG",
       "name": "SMB 配置字段校验：beta 有限非负、类型/ELA 合法",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:21.370Z",
+      "executed_at": "2026-12-19T04:15:27.995Z",
       "checks": [
         {
           "desc": "非有限 beta 拒绝",
@@ -4039,7 +4039,7 @@
       "id": "FIX06-SMB-CONTRACT",
       "name": "SMB beta 符号契约与显式源项导数/行和口径",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:21.371Z",
+      "executed_at": "2026-12-19T04:15:27.996Z",
       "checks": [
         {
           "desc": "beta=0 合法（无高程反馈）",
@@ -4164,7 +4164,7 @@
       "id": "FIX06-SMB-CAP-REDUNDANCY",
       "name": "默认 safety 下源项上限冗余；高 safety 下源项上限生效",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:21.372Z",
+      "executed_at": "2026-12-19T04:15:27.998Z",
       "checks": [
         {
           "desc": "默认 safety：行和上限 = 0.4/beta",
@@ -4261,7 +4261,7 @@
       "id": "FIX06-SMB-GRADIENT",
       "name": "三个正 beta 梯度：正反馈增长、账本闭合、粗细步长误差",
       "status": "PASS",
-      "executed_at": "2026-12-18T18:07:21.374Z",
+      "executed_at": "2026-12-19T04:15:28.000Z",
       "checks": [
         {
           "desc": "beta=0.000001：H 全程有限且非负",
@@ -4463,6 +4463,651 @@
             "sourceRowSum": 0.01
           }
         ]
+      }
+    },
+    {
+      "id": "V12-BUELER-1D",
+      "name": "Bueler 2005 一维等温 SIA 相似解：单位/初值/误差/冰缘/账本/三网格",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:15:28.007Z",
+      "checks": [
+        {
+          "desc": "C1a gamma(n=3)=1/11",
+          "pass": true,
+          "detail": {
+            "gamma": 0.09090909090909091,
+            "expected": 0.09090909090909091
+          }
+        },
+        {
+          "desc": "C1a Gamma=2(rho g)^n A 有限正",
+          "pass": true,
+          "detail": {
+            "Gamma": 1.4228568032990221e-11
+          }
+        },
+        {
+          "desc": "C2a Gamma/(n+2) == glenCoefficient（同 SIA 方程约定）",
+          "pass": true,
+          "detail": {
+            "viaGamma": 2.845713606598044e-12,
+            "solver": 2.845713606598044e-12
+          }
+        },
+        {
+          "desc": "C2b 年制 h1→SI 因子=(sec/year)^gamma",
+          "pass": true,
+          "detail": {
+            "factor": 4.8054794488119486,
+            "expected": 4.8054794488119486
+          }
+        },
+        {
+          "desc": "C2c h1 量纲指数=m*s^gamma（非纯厚度）",
+          "pass": true,
+          "detail": {
+            "exponent": 0.09090909090909091
+          }
+        },
+        {
+          "desc": "C9 非法 t/h1/n 均拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": 5
+          }
+        },
+        {
+          "desc": "C9 年制 h1 误当 SI 会得到错误中心厚度（拒绝静默混用）",
+          "pass": true,
+          "detail": {
+            "wrongCenter": 17.977137825782773,
+            "correctCenter": 100
+          }
+        },
+        {
+          "desc": "C1b h(t0,0)=参考中心厚度 100m",
+          "pass": true,
+          "detail": {
+            "Hc0": 99.99999999999999
+          }
+        },
+        {
+          "desc": "C1c 解析体积三时刻守恒（零积累）",
+          "pass": true,
+          "detail": {
+            "V0a": 82391.60079321175,
+            "V1a": 82391.60079321168,
+            "mVa": 82391.60079321165
+          }
+        },
+        {
+          "desc": "C1d 解析冰缘随 t^gamma 单调扩张",
+          "pass": true,
+          "detail": {
+            "Ls": [
+              550.9801148626959,
+              571.6684461333209,
+              586.8164617931213
+            ]
+          }
+        },
+        {
+          "desc": "C1e 解析中心厚度随时间衰减",
+          "pass": true,
+          "detail": {
+            "Hc0": 99.99999999999999,
+            "Hc1": 93.89309106617064
+          }
+        },
+        {
+          "desc": "A1 解析初值非负有限且中心最大",
+          "pass": true,
+          "detail": {
+            "p0": [
+              0,
+              63.57384710200479,
+              99.99999999999999,
+              63.57384710200479,
+              0
+            ]
+          }
+        },
+        {
+          "desc": "A1 解析初值关于 x=0 对称",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "A2 不同时刻解析剖面存在且中心下降",
+          "pass": true,
+          "detail": {
+            "p0": [
+              0,
+              63.57384710200479,
+              99.99999999999999,
+              63.57384710200479,
+              0
+            ],
+            "p1": [
+              0,
+              63.40677744025215,
+              93.89309106617064,
+              63.40677744025215,
+              0
+            ]
+          }
+        },
+        {
+          "desc": "A2 |x|>=L(t) 冰厚为 0",
+          "pass": true,
+          "detail": {
+            "outside": 0
+          }
+        },
+        {
+          "desc": "C6 n=21 体积相对残差<1e-6（封闭+零SMB）",
+          "pass": true,
+          "detail": {
+            "n": 21,
+            "residual": 2.9103830456733704e-11,
+            "V": 81204.60174948466
+          }
+        },
+        {
+          "desc": "C6 n=21 无 NaN/负厚/夹零",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "C7 n=21 数值中心厚度随时间衰减",
+          "pass": true,
+          "detail": {
+            "centerNum": 94.96482779830492,
+            "Hc0": 99.99999999999999
+          }
+        },
+        {
+          "desc": "C6 n=41 体积相对残差<1e-6（封闭+零SMB）",
+          "pass": true,
+          "detail": {
+            "n": 41,
+            "residual": 2.9103830456733704e-11,
+            "V": 82165.89155862281
+          }
+        },
+        {
+          "desc": "C6 n=41 无 NaN/负厚/夹零",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "C7 n=41 数值中心厚度随时间衰减",
+          "pass": true,
+          "detail": {
+            "centerNum": 94.46670673910012,
+            "Hc0": 99.99999999999999
+          }
+        },
+        {
+          "desc": "C6 n=81 体积相对残差<1e-6（封闭+零SMB）",
+          "pass": true,
+          "detail": {
+            "n": 81,
+            "residual": -1.4551915228366852e-11,
+            "V": 82437.68722746854
+          }
+        },
+        {
+          "desc": "C6 n=81 无 NaN/负厚/夹零",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "C7 n=81 数值中心厚度随时间衰减",
+          "pass": true,
+          "detail": {
+            "centerNum": 94.19405164812187,
+            "Hc0": 99.99999999999999
+          }
+        },
+        {
+          "desc": "A3 最细网格相对 L1 < 10%",
+          "pass": true,
+          "detail": {
+            "relL1": 0.04189846280550273
+          }
+        },
+        {
+          "desc": "A4 最细网格相对 L2 < 15%",
+          "pass": true,
+          "detail": {
+            "relL2": 0.08806840106559832
+          }
+        },
+        {
+          "desc": "A5 最细网格内部相对 L1 < 2%",
+          "pass": true,
+          "detail": {
+            "innerRelL1": 0.0062128907740031415
+          }
+        },
+        {
+          "desc": "C3 内部误差随网格细化单调下降",
+          "pass": true,
+          "detail": {
+            "e1": 0.018110825476793185,
+            "e2": 0.0102030145251905,
+            "e3": 0.0062128907740031415
+          }
+        },
+        {
+          "desc": "C8 全剖面 L1/L2 随网格细化单调下降",
+          "pass": true,
+          "detail": {
+            "L1": [
+              0.08500853534297458,
+              0.052608069514117645,
+              0.04189846280550273
+            ],
+            "L2": [
+              0.14727107359205116,
+              0.10673124897822094,
+              0.08806840106559832
+            ]
+          }
+        },
+        {
+          "desc": "A6 最细网格冰缘误差 < 3*dx",
+          "pass": true,
+          "detail": {
+            "errs": [
+              106.81646179312133,
+              66.81646179312133,
+              46.816461793121334
+            ],
+            "dx": [
+              80,
+              40,
+              20
+            ],
+            "ana": 586.8164617931213
+          }
+        },
+        {
+          "desc": "C5 冰缘绝对误差随网格细化下降",
+          "pass": true,
+          "detail": {
+            "marginErrs": [
+              106.81646179312133,
+              66.81646179312133,
+              46.816461793121334
+            ]
+          }
+        },
+        {
+          "desc": "C8 冰缘误差主导被明确观测（edgeRelL1 > innerRelL1）",
+          "pass": true,
+          "detail": {
+            "edge": 0.1313454025894036,
+            "inner": 0.0062128907740031415
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "unit_checks": {
+          "gamma": 0.09090909090909091,
+          "Gamma": 1.4228568032990221e-11,
+          "lambdaTilde": 5552.775179788133,
+          "C_solver_via_Gamma": 2.845713606598044e-12,
+          "h1_si_unit_exponent_s": 0.09090909090909091,
+          "h1_year_to_si_factor": 4.8054794488119486,
+          "expected_year_factor": 4.8054794488119486
+        },
+        "analytic": {
+          "t0": 157788000,
+          "t1": 315576000,
+          "h1": 556.2620755823555,
+          "Hc0": 99.99999999999999,
+          "Hc1": 93.89309106617064,
+          "V0a": 82391.60079321175,
+          "Ls": [
+            550.9801148626959,
+            571.6684461333209,
+            586.8164617931213
+          ],
+          "gamma": 0.09090909090909091
+        },
+        "grids": [
+          {
+            "n": 21,
+            "dx": 80,
+            "relL1": 0.08500853534297458,
+            "relL2": 0.14727107359205116,
+            "Linf": 28.21058341866807,
+            "innerRelL1": 0.018110825476793185,
+            "edgeRelL1": 0.2628130321929845,
+            "numMargin": 480,
+            "anaMargin": 586.8164617931213,
+            "marginErr": 106.81646179312133,
+            "volRelResidual": 3.5840124610817897e-16,
+            "substeps": 47,
+            "dtActualMax_s": 4359776.782658992,
+            "dtLimitMin_s": 2589181.9716597875
+          },
+          {
+            "n": 41,
+            "dx": 40,
+            "relL1": 0.052608069514117645,
+            "relL2": 0.10673124897822094,
+            "Linf": 28.21058341866807,
+            "innerRelL1": 0.0102030145251905,
+            "edgeRelL1": 0.15118857611643555,
+            "numMargin": 520,
+            "anaMargin": 586.8164617931213,
+            "marginErr": 66.81646179312133,
+            "volRelResidual": 3.5420817451933854e-16,
+            "substeps": 219,
+            "dtActualMax_s": 945500.3274856955,
+            "dtLimitMin_s": 533322.1198145581
+          },
+          {
+            "n": 81,
+            "dx": 20,
+            "relL1": 0.04189846280550273,
+            "relL2": 0.08806840106559832,
+            "Linf": 28.21058341866807,
+            "innerRelL1": 0.0062128907740031415,
+            "edgeRelL1": 0.1313454025894036,
+            "numMargin": 540,
+            "anaMargin": 586.8164617931213,
+            "marginErr": 46.816461793121334,
+            "volRelResidual": 1.7652017806144976e-16,
+            "substeps": 946,
+            "dtActualMax_s": 220256.43838488273,
+            "dtLimitMin_s": 122608.03299463006
+          }
+        ],
+        "empirical_grid_error_order_L1": 0.3283867959667286,
+        "limitation": "ice-margin pinning by min-face-thickness: numerical margin cannot advance beyond outermost initially-iced cell; error dominated by margin; not a physics validation"
+      }
+    },
+    {
+      "id": "V12-CISM",
+      "name": "CISM/Glimmer 独立参考模型对照（未安装、未运行）",
+      "status": "NOT_RUN",
+      "executed_at": "2026-12-19T04:15:29.399Z",
+      "checks": [],
+      "error": null,
+      "metrics": {},
+      "skip_reason": "调研见 STAGE33_V12_CISM_RESEARCH.md：官方仓库 CISM/cism，当前发布 2.0.x（GMD 论文描述 2.1）；LGPL（官网）/开源；Fortran90+CMake+netCDF(+MPI)，需 Linux/Mac 编译环境。Bueler/Halfar 解析测试存在但为 2D 径向，非本 1D 直接可比；本环境未安装，状态 NOT_RUN，不计入 PASS。"
+    },
+    {
+      "id": "M6-SCHEMA",
+      "name": "M6 数据契约：13 通道、单位/布局/真实性标签、schema_version",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:15:29.399Z",
+      "checks": [
+        {
+          "desc": "13 个必需通道齐全",
+          "pass": true,
+          "detail": {
+            "names": [
+              "z_b",
+              "s",
+              "H",
+              "q_def",
+              "q_slide",
+              "u_b",
+              "SMB",
+              "z_ELA",
+              "erosion_rate",
+              "delta_z_b",
+              "V_transit",
+              "V_deposit",
+              "V_export"
+            ]
+          }
+        },
+        {
+          "desc": "通道单位显式",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "面/单元布局明确",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "真实性标签区分物理与概念账",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "schema_version 与契约一致",
+          "pass": true,
+          "detail": {
+            "schema_version": "stage33-visualization-v1"
+          }
+        },
+        {
+          "desc": "schema 要求 truth_label=P2",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "channel_names": [
+          "z_b",
+          "s",
+          "H",
+          "q_def",
+          "q_slide",
+          "u_b",
+          "SMB",
+          "z_ELA",
+          "erosion_rate",
+          "delta_z_b",
+          "V_transit",
+          "V_deposit",
+          "V_export"
+        ]
+      }
+    },
+    {
+      "id": "M6-EXPORT",
+      "name": "M6 导出：真实求解器数据一致性、冰面/基底分离、侵蚀/消融分离、账本",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:15:29.400Z",
+      "checks": [
+        {
+          "desc": "导出通过内部完整性校验",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "帧数=求解器快照数",
+          "pass": true,
+          "detail": {
+            "frames": 60,
+            "history": 60
+          }
+        },
+        {
+          "desc": "网格与求解器一致",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "物理时间单调且终止=t_end",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "每帧逐字段与求解器快照一致（max差<1e-9）",
+          "pass": true,
+          "detail": {
+            "maxFieldDiff": 0
+          }
+        },
+        {
+          "desc": "冰面与基底分离（s=z_b+H 且二者非同值）",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "侵蚀与消融独立通道均存在且非混淆",
+          "pass": true,
+          "detail": {
+            "minDeltaZb": -0.012078265939422295,
+            "framesWithAblation": 44,
+            "framesWithAccumulation": 60
+          }
+        },
+        {
+          "desc": "消融随冰面演化可消失（末帧无消融但序列有，非伪造）",
+          "pass": true,
+          "detail": {
+            "framesWithAblation": 44,
+            "total": 60,
+            "note": "末段冰面抬升使 ELA 以下无冰，属真实演化；不要求末帧必有消融"
+          }
+        },
+        {
+          "desc": "碎屑账本：产生=存量+沉积+输出（残差<1e-9）",
+          "pass": true,
+          "detail": {
+            "produced": 16.330667665177728,
+            "residual": -1.0658141036401503e-14
+          }
+        },
+        {
+          "desc": "四类沉积通道独立非零",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "物理时间与动画时间分离",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "truth_label 保持 P2",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "frames": 60,
+        "max_field_diff": 0,
+        "last_delta_z_b_min_m": -0.012078265939422295,
+        "last_V_deposit": {
+          "ground": 6.800531143654862,
+          "lateral": 2.7202124574619417,
+          "terminal": 2.7202124574619417,
+          "outwash": 1.3601062287309709
+        }
+      }
+    },
+    {
+      "id": "M6-INTERP",
+      "name": "M6 时间轴插值边界与显示标记",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:15:31.262Z",
+      "checks": [
+        {
+          "desc": "插值边界 alpha∉(0,1) 与非有限值拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": 5
+          }
+        },
+        {
+          "desc": "插值帧显式标记 interpolated=true",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "插值帧物理时间落在两帧之间",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "插值帧冰厚非负有限",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "插值帧不冒充物理证据（原帧仍 available）",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "mid_physical_time_s": 300
+      }
+    },
+    {
+      "id": "M6-REJECT",
+      "name": "M6 无效数据拒绝",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:15:33.189Z",
+      "checks": [
+        {
+          "desc": "负冰厚/时间倒退/冰面失配/面布局错/非有限账本均拒绝",
+          "pass": true,
+          "detail": {
+            "rejected": 5
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "rejected_cases": 5
+      }
+    },
+    {
+      "id": "M6-BLENDER-DATA",
+      "name": "M6 Blender 导入数据完整性：文件存在/帧数/几何通道",
+      "status": "PASS",
+      "executed_at": "2026-12-19T04:15:35.031Z",
+      "checks": [
+        {
+          "desc": "可视化数据文件存在且 schema 正确",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "Blender 导入脚本存在",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "帧数>=20（可用于动态演示）",
+          "pass": true,
+          "detail": {
+            "frames": 60
+          }
+        },
+        {
+          "desc": "每帧含 z_b/s/H 几何通道",
+          "pass": true,
+          "detail": null
+        },
+        {
+          "desc": "保留真实物理单位与映射",
+          "pass": true,
+          "detail": null
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "frames": 60,
+        "acceleration_ratio": 2400
       }
     }
   ]

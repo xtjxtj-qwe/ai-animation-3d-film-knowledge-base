@@ -14,6 +14,8 @@ import { registerFix04Scan } from './fix04_timestep_scan.mjs';
 import { registerFix05Boundary } from './fix05_boundary.mjs';
 import { registerFix05SmbSource } from './fix05_smb_source.mjs';
 import { registerFix06SmbContract } from './fix06_smb_contract.mjs';
+import { registerV12 } from './v12_bueler_similarity.mjs';
+import { registerM6 } from './m6_visualization.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const root = path.resolve(__dirname, '..');
@@ -41,6 +43,8 @@ registerFix04Scan(suite);
 registerFix05Boundary(suite);
 registerFix05SmbSource(suite);
 registerFix06SmbContract(suite);
+registerV12(suite);
+registerM6(suite);
 
 const result = suite.summary();
 const logPath = path.join(outDir, 'test_log.json');

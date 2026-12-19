@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<link rel="icon" href="data:,">
+<title>Stage33 · M6 冰川动态可视化（真实数据驱动 / P2 教学近似）</title>
+<style>
+  :root { --bg:#0b1220; --panel:#121c2e; --panel2:#1a2942; --text:#e6edf7; --muted:#8fa6c4; --accent:#4fc3f7; --warn:#ffb74d; --ice:#9fe8ff; --bed:#a1887f; --erode:#ff7043; --dep:#81c784; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--text); font-family:"Segoe UI","Microsoft YaHei",sans-serif; overflow:hidden; }
+  #app { display:flex; height:100vh; }
+  #canvas-wrap { flex:1; position:relative; min-width:0; }
+  canvas { display:block; width:100%; height:100%; }
+  #side { width:340px; background:var(--panel); padding:14px 16px; overflow-y:auto; border-left:1px solid var(--panel2); }
+  h1 { font-size:16px; margin:0 0 4px; color:var(--accent); }
+  .sub { font-size:11px; color:var(--muted); line-height:1.5; }
+  .badge { display:inline-block; background:#5d4037; color:#ffe0b2; font-size:10px; padding:2px 7px; border-radius:10px; margin-top:6px; }
+  .card { background:var(--panel2); border-radius:8px; padding:10px 12px; margin-top:12px; }
+  .card h2 { font-size:12px; margin:0 0 8px; color:var(--accent); text-transform:uppercase; letter-spacing:1px; }
+  .row { display:flex; justify-content:space-between; font-size:12px; margin:4px 0; gap:8px; }
+  .row .k { color:var(--muted); }
+  .row .v { font-variant-numeric:tabular-nums; text-align:right; }
+  button { background:var(--accent); color:#04121f; border:0; border-radius:6px; padding:7px 12px; font-weight:600; cursor:pointer; font-size:12px; }
+  button.secondary { background:#31435f; color:var(--text); }
+  .ctrls { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:8px; }
+  input[type=range] { width:100%; accent-color:var(--accent); }
+  label.chk { display:flex; align-items:center; gap:7px; font-size:12px; margin:5px 0; cursor:pointer; }
+  label.chk input { accent-color:var(--accent); }
+  .legend { display:flex; align-items:center; gap:6px; font-size:11px; margin:4px 0; }
+  .sw { width:12px; height:12px; border-radius:3px; display:inline-block; }
+  #hud { position:absolute; left:14px; top:14px; background:rgba(8,16,30,.82); padding:10px 14px; border-radius:8px; font-size:12px; line-height:1.6; pointer-events:none; border:1px solid var(--panel2); }
+  #hud .big { font-size:18px; color:var(--accent); font-variant-numeric:tabular-nums; }
+  #hud .warn { color:var(--warn); }
+  #status { position:absolute; left:14px; bottom:14px; background:rgba(8,16,30,.82); padding:8px 12px; border-radius:6px; font-size:11px; color:var(--muted); }
+  #error { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:#0b1220; color:#ff8a80; font-size:14px; padding:40px; text-align:center; }
+  .ve { color:var(--warn); font-weight:700; }
+  small { color:var(--muted); font-size:10px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="canvas-wrap">
+    <div id="hud">
+      <div>物理时间 <span class="big" id="hud-phys">—</span></div>
+      <div>动画时间 <span id="hud-anim">—</span> ｜ 帧 <span id="hud-frame">—</span></div>
+      <div class="warn" id="hud-scale">加速比 — ｜ 垂直夸张 ×—</div>
+    </div>
+    <div id="status">加载中…</div>
+    <div id="error"></div>
+  </div>
+  <div id="side">
+    <h1>Stage33 · M6 冰川动态原型</h1>
+    <div class="sub">真实求解器输出驱动 · 1D SIA/Glen + SMB + 滑动 + 侵蚀 + 概念沉积账</div>
+    <div class="badge">P2_TEACHING_APPROXIMATION · 非真实冰川预测</div>
+
+    <div class="card">
+      <h2>播放控制</h2>
+      <div class="ctrls">
+        <button id="btn-play">▶ 播放</button>
+        <button id="btn-pause" class="secondary">⏸ 暂停</button>
+        <button id="btn-reset" class="secondary">重置视角</button>
+      </div>
+      <div class="row"><span class="k">时间轴</span><span class="v" id="tl-label">—</span></div>
+      <input type="range" id="timeline" min="0" max="1" value="0" step="1">
+      <div class="row"><span class="k">倍速</span><span class="v" id="speed-label">1×</span></div>
+      <input type="range" id="speed" min="0.25" max="4" value="1" step="0.25">
+      <div class="row"><span class="k">垂直夸张</span><span class="v ve" id="vexag-label">×8</span></div>
+      <input type="range" id="vexag" min="1" max="20" value="8" step="1">
+    </div>
+
+    <div class="card">
+      <h2>数据通道（可开关）</h2>
+      <label class="chk"><input type="checkbox" id="c-ice" checked> 冰川主体（冰面/基底分离）</label>
+      <label class="chk"><input type="checkbox" id="c-flow" checked> 冰流方向箭头（q_def / q_slide）</label>
+      <label class="chk"><input type="checkbox" id="c-smb" checked> 积累/消融区 + ELA 参考线</label>
+      <label class="chk"><input type="checkbox" id="c-erosion" checked> 基岩侵蚀（delta_z_b，负=下切）</label>
+      <label class="chk"><input type="checkbox" id="c-deposit" checked> 碎屑/沉积概念账本</label>
+    </div>
+
+    <div class="card">
+      <h2>当前帧原始数值</h2>
+      <div class="row"><span class="k">dt_ice</span><span class="v" id="m-dtice">—</span></div>
+      <div class="row"><span class="k">dt_ero</span><span class="v" id="m-dtero">—</span></div>
+      <div class="row"><span class="k">侵蚀放大</span><span class="v" id="m-eroamp">—</span></div>
+      <div class="row"><span class="k">峰值冰厚</span><span class="v" id="m-hmax">—</span></div>
+      <div class="row"><span class="k">冰体积</span><span class="v" id="m-vol">—</span></div>
+      <div class="row"><span class="k">V_transit</span><span class="v" id="m-transit">—</span></div>
+      <div class="row"><span class="k">V_deposit 合计</span><span class="v" id="m-dep">—</span></div>
+      <div class="row"><span class="k">V_export</span><span class="v" id="m-export">—</span></div>
+    </div>
+
+    <div class="card">
+      <h2>图例</h2>
+      <div class="legend"><span class="sw" style="background:var(--ice)"></span>冰体（真实 H）</div>
+      <div class="legend"><span class="sw" style="background:var(--bed)"></span>基岩床面 z_b</div>
+      <div class="legend"><span class="sw" style="background:var(--erode)"></span>侵蚀下切 delta_z_b &lt; 0（柱高按本帧最大值归一化，仅显示）</div>
+      <div class="legend"><span class="sw" style="background:#64b5f6"></span>积累 SMB&gt;0 ／ <span class="sw" style="background:#ff8a65"></span>消融 SMB&lt;0</div>
+      <div class="legend"><span class="sw" style="background:var(--dep)"></span>沉积（四类概念账本，柱高按本帧总量归一化）</div>
+      <div class="legend"><span class="sw" style="background:#fff59d"></span>q_def 箭头 ／ <span class="sw" style="background:#ce93d8"></span>q_slide 箭头</div>
+    </div>
+
+    <div class="card sub">
+      数据来源：<code>outputs/visualization/m6_demo_visualization.json</code>（stage33-visualization-v1）。<br>
+      物理时间与动画时间分离；每帧可追溯到真实模拟时刻。<br>
+      冰碛/沉积为<strong>概念账本</strong>，非真实沉积动力学。<br>
+      相机：左键旋转 / 滚轮缩放 / 右键平移。
+    </div>
+  </div>
+</div>
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>
