@@ -1,8 +1,9 @@
-# Stage35 之后学习路线与工具能力规划提案（GATE E）· FIX-01 修订版
+# Stage35 之后学习路线与工具能力规划提案（GATE E）· FIX-01 / FIX-02 修订版
 
-> FIX-01 修订要点：Stage24 审核状态更正为 `REVIEW_STATUS_UNVERIFIED`；Stage25 保持 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`；Stage36 启动门槛改为硬性依赖（当前未满足、仅候选方案、不得启动）；Cycles 降级/插值规则与帧率-帧数-时长口径统一；登记路线文档版本元数据 V1.9 vs V3.9 不一致（见 §6.1）。详见 `AUDIT_CORRECTION_RECORD.md`。
+> FIX-01 修订要点：Stage24 审核状态更正为 `REVIEW_STATUS_UNVERIFIED`；Stage25 保持 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`；Stage36 启动门槛改为硬性依赖（五项未全部达到要求、仅候选方案、不得启动）；Cycles 降级/插值规则与帧率-帧数-时长口径统一；登记路线文档版本元数据 V1.9 vs V3.9 不一致（见 §6.1）。详见 `AUDIT_CORRECTION_RECORD.md`。
+> FIX-02 修订要点：五项门槛逐项状态为 1–3 `NOT_MET`、4 `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`、5 `PARTIALLY_MET`，五项未全部达到要求，Stage36 当前不得启动；即使全部达到要求仍须用户明确授权与独立任务书确认，不自动启动。
 
-> 任务：`TASK-POST-STAGE35-ROADMAP-AUDIT-FIX-01`（原 `TASK-POST-STAGE35-ROADMAP-AUDIT`）｜ 审计日期：2026-12-20 ｜ 性质：候选路线提案，**不创建开发分支、不启动任何后续阶段、不修改既有路线文件**
+> 任务：`TASK-POST-STAGE35-ROADMAP-AUDIT-FIX-02`（原 `TASK-POST-STAGE35-ROADMAP-AUDIT` / `FIX-01`）｜ 审计日期：2026-12-20 ｜ 性质：候选路线提案，**不创建开发分支、不启动任何后续阶段、不修改既有路线文件**
 > 参考基线：`archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`
 > 依据：`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` §7.1（CITY-01～11、ACT-01～10 定义）、`00_Overview/CROSS_DOMAIN_3D_FOUNDATION.md`（统一验收与对标）、`00_Overview/INDEX.md`、`00_Overview/GAPS.md`、本轮 GATE A/B/C/D 审计
 
@@ -32,7 +33,7 @@
 
 | 阶段 | 候选主题 | 模块范围 | 前置依赖 | 阶段边界（不做什么） | 建议分支 |
 |---|---|---|---|---|---|
-| Stage36（候选，当前不得启动） | 桥梁工程三维表现、Cycles 渲染与 Remotion 成片（BRDG-PROD-01） | 既有 BRDG 资产综合表现，不新增 BRDG 编号 | **硬性门槛（全部满足前仅候选）**：Stage24 审核状态明确（必要时独立审核/归档）；Stage25 完成独立审核；Stage25 正式归档；原始课程与 GAP 受保护；资产/分支/SHA/数据来源明确。技术依赖：Stage35 归档基线、BRDG-01～14 只读资产 | 不做桥梁基础重开发；不做结构计算/受力数值；不改 Stage23～25 文件 | 候选建议 `learning/bridge-production-01`（门槛满足前不得创建） |
+| Stage36（候选，当前不得启动） | 桥梁工程三维表现、Cycles 渲染与 Remotion 成片（BRDG-PROD-01） | 既有 BRDG 资产综合表现，不新增 BRDG 编号 | **五项硬性门槛及状态（详见 GATE D §3.1）**：① Stage24 审核状态明确 — `NOT_MET`；② Stage25 完成独立审核 — `NOT_MET`；③ Stage25 正式归档 — `NOT_MET`；④ Stage24/25 原始课程与 GAP 得到保护 — `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`；⑤ Stage36 资产、分支、SHA及来源明确 — `PARTIALLY_MET`。技术依赖：Stage35 归档基线、BRDG-01～14 只读资产 | 不做桥梁基础重开发；不做结构计算/受力数值；不改 Stage23～25 文件 | 候选建议 `learning/bridge-production-01`（五项门槛未全部达到要求且未获用户授权/独立任务书确认前不得创建） |
 | Stage37 | 城市环境基础 I：交通走廊、城市体量与基础设施 | CITY-01～04 | Stage35/36；ARCH-01～19；TERR-01～06 + 只读 `GEN-ROAD-01`/`GEN-TER-01`/Stage27 地形 | 仅街区/骨干层；不做全城程序化、不做人流仿真；不做建筑内部深化 | `learning/city-foundation-01` |
 | Stage38 | 城市环境基础 II：公共空间、交通流与昼夜天气 | CITY-05～07 | Stage37（CITY-01～04）；ARCH 公共空间/景观基础 | 交通流限统计/规则级，不做微观人车交互（留给 Stage41）；不做全城 LOD/性能基线（Stage39） | `learning/city-foundation-02` |
 | Stage39 | 城市环境基础 III：程序化生成、性能基线与片区综合 | CITY-08～11（08～10 依次，11 综合） | Stage37、Stage38；Stage36 的契约/跨引擎一致性方法 | 不做无限规模城市/云渲染；不把统计交通当真实交通预测；综合仅限片区与既有桥/地形接口 | `learning/city-foundation-03` |
@@ -40,12 +41,14 @@
 | Stage41 | 车辆道路交互与动态场景综合 | ACT-06～10 | Stage40；CITY-01（道路；由 Stage37 提供）；Stage36 管线 | 不做自动驾驶/交通工程仿真；不做全城级人群模拟；综合镜头限定单一场景片段 | `learning/character-foundation-02` |
 | （Stage41 之后） | 跨领域统一进阶 | 待全部基础域完成后另行规划 | 所有核心领域基础课程通过独立审核；统一验收标准满足 | 本提案不编号、不承诺；不因填编号而提前启动 | — |
 
-**对“Stage36 是否应作为第一条主线”的判断**：**方向上有条件成立，但当前硬性启动门槛未满足，Stage36 只能保持候选方案、不得启动**。理由：
+**对“Stage36 是否应作为第一条主线”的判断**：**方向上有条件成立，但当前五项硬性启动门槛未全部达到要求，Stage36 只能保持候选方案、不得启动**。理由：
 1. BRDG-01～14 是除建筑外唯一具备完整 14 模块课程+代码+资产+报告的领域，且 Blender/Three.js 基础扎实、Cycles/Remotion/跨引擎一致性缺口最明确；
 2. Stage35 刚建立的“数据契约→Blender/Three.js 对照→Remotion 成片”方法可以在桥梁案例上直接复用并迁移到城市/人物；
 3. 桥梁案例能同时训练结构空间关系、构件细节、镜头运动、材质灯光与成片编排，比先开完全无基础资产的 CITY/ACT 风险更低；
-4. 硬性依赖（FIX-01 修订）：① Stage24 审核状态明确（当前 `REVIEW_STATUS_UNVERIFIED`，必要时完成独立审核和归档）；② Stage25 完成独立审核；③ Stage25 正式归档；④ Stage24/25 原始课程与 GAP 状态受保护；⑤ Stage36 使用的资产、分支、SHA 和数据来源全部明确。上述条件全部满足前，Stage36 仅为候选方案，不得创建开发分支、不得启动开发，也不得把 Stage24/25 开发期成果写成已审核/已归档成果。
-5. 在上述硬性门槛满足前，应以独立任务先处理 Stage24 状态明确与 Stage25 独立审核/正式归档，而不是把 Stage36 变成返工阶段；Stage36 基线、分支命名仅作为候选建议。
+4. 硬性依赖及逐项状态（FIX-02 状态矩阵，详见 GATE D §3.1）：① Stage24 审核状态明确 — `NOT_MET`（当前 `REVIEW_STATUS_UNVERIFIED`，不得解释为已审核通过）；② Stage25 完成独立审核 — `NOT_MET`（开发期测试 PASS 不等于独立审核通过）；③ Stage25 正式归档 — `NOT_MET`（尚无正式归档分支与归档提交）；④ Stage24/25 原始课程与 GAP 得到保护 — `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`（仅代表当前审计保护核验，不代表未来开发保护结果，启动前及开发结束后仍须复核）；⑤ Stage36 资产、分支、SHA 及来源明确 — `PARTIALLY_MET`（已有候选资产、分支和部分 SHA 信息，尚未形成最终完整资产来源清单；候选资产信息不等同于最终批准的资产清单）。五项未全部达到要求，Stage36 当前不得启动。
+5. **启动授权规则（FIX-02）**：五项门槛全部达到要求后，也不代表 Agent 可以自动启动 Stage36；仍须等待用户明确授权，并由独立任务书确认正式基线 SHA、资产来源与哈希、只读保护范围、开发分支、课程实施范围。此前不得创建开发分支、目录或启动开发，也不得自动派发下一阶段任务。
+6. 在上述硬性门槛达到要求并取得授权前，应以独立任务先处理 Stage24 状态明确与 Stage25 独立审核/正式归档，而不是把 Stage36 变成返工阶段；Stage36 基线、分支命名仅作为候选建议。
+7. 上述条件全部满足前，Stage36 仅为候选方案，不得创建开发分支、不得启动开发，也不得把 Stage24/25 开发期成果写成已审核/已归档成果。
 
 ## 4. Stage37～41 候选阶段设计
 
@@ -105,7 +108,7 @@
 
 | 风险/依赖 | 说明 | 建议处理 |
 |---|---|---|
-| Stage24/25 审核状态未闭合 | Stage36 依赖 BRDG-05～14 资产；Stage24 为 `REVIEW_STATUS_UNVERIFIED`，Stage25 待独立审核（B-01～B-06 文档矛盾/证据缺口仍存在） | **硬性启动门槛**：Stage24 状态明确（必要时独立审核/归档）、Stage25 独立审核并正式归档、原始课程与 GAP 受保护、资产/分支/SHA/来源明确；全部满足前 Stage36 仅候选方案，不得创建开发分支或启动开发 |
+| Stage24/25 审核状态未闭合 | Stage36 依赖 BRDG-05～14 资产；当前门槛 1–3 `NOT_MET`（Stage24 `REVIEW_STATUS_UNVERIFIED`；Stage25 待独立审核、未正式归档），门槛 4 `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`（B-01～B-06 文档矛盾/证据缺口仍存在），门槛 5 `PARTIALLY_MET`（最终完整资产来源清单未完成） | **硬性启动门槛（状态矩阵见 GATE D §3.1）**：五项门槛全部达到要求，并取得用户明确授权与独立任务书确认前，Stage36 仅候选方案，不得创建开发分支或启动开发；不自动启动 |
 | TERR-09 未实现 | CITY-01 原规划依赖 TERR-09；当前只有 Stage27 地形与 Stage25 `GEN-ROAD-01` | Stage37 任务书明确替代路线并登记 GAP；不得写成 TERR-09 已完成 |
 | 城市规模失控 | CITY-11 可能膨胀为全城 | 阶段边界限定“片区”；全城/多片区综合可作为后续独立阶段或研究 |
 | 人物资产许可/质量 | ACT 需人物/动作资产，存在许可与版权风险 | Stage40 任务书要求资产来源与许可台账；优先自建教学级低模 |
@@ -129,7 +132,7 @@
 
 | 阶段 | 建议基线 | 建议分支 | 建议实验目录 |
 |---|---|---|---|
-| Stage36（候选；硬门槛满足后确定） | 候选参考 `archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`（非已批准基线） | 候选建议 `learning/bridge-production-01`（门槛满足前不得创建） | 候选建议 `experiments/BridgeProduction01/` |
+| Stage36（候选；五项门槛全部达到要求并经用户授权/独立任务书确认后确定） | 候选参考 `archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`（非已批准基线） | 候选建议 `learning/bridge-production-01`（五项门槛未全部达到要求且未获用户授权/独立任务书确认前不得创建） | 候选建议 `experiments/BridgeProduction01/` |
 | Stage37 | Stage36 最终归档/审核基线（届时确定） | `learning/city-foundation-01` | `experiments/CityFoundation01/` |
 | Stage38 | Stage37 最终基线 | `learning/city-foundation-02` | `experiments/CityFoundation02/` |
 | Stage39 | Stage38 最终基线 | `learning/city-foundation-03` | `experiments/CityFoundation03/` |
@@ -138,6 +141,6 @@
 
 ## 10. GATE E 结论
 
-- 路线建议：**Stage36（候选，硬性门槛满足前不得启动）= 桥梁表现/渲染/成片综合；Stage37～39 = 城市环境基础（CITY-01～11 三段）；Stage40～41 = 人物与动态环境（ACT-01～10 两段）**；Stage41 后再另立审计决定是否进入跨领域统一进阶。
+- 路线建议：**Stage36（候选，五项门槛未全部达到要求及未获用户明确授权/独立任务书确认前不得启动）= 桥梁表现/渲染/成片综合；Stage37～39 = 城市环境基础（CITY-01～11 三段）；Stage40～41 = 人物与动态环境（ACT-01～10 两段）**；Stage41 后再另立审计决定是否进入跨领域统一进阶。
 - 该顺序满足依赖、避免重复劳动、每阶段有可执行产物与验收标准；CITY/ACT 目前仍是“仅有规划”，本提案不把它们写成已存在课程或已完成资产。
 - 本提案不修改 `00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 或任何既有课程/索引；正式采用需由用户/ChatGPT 独立审核确认后再写入后续任务书。

@@ -1,8 +1,9 @@
 # Stage35 归档后续学习路线审计 · 最终报告（GATE A～E）
 
-> 任务：`TASK-POST-STAGE35-ROADMAP-AUDIT`（原始审计）→ `TASK-POST-STAGE35-ROADMAP-AUDIT-FIX-01`（修订）｜ 审计日期：2026-12-20 ｜ 性质：只读审计 + 独立审计分支新增/修订报告
-> 原始审计分支：`audit/post-stage35-roadmap-01` @ `cc2c7abc06866d3591d30a698f1601aa07874811`；FIX-01 修订分支：`audit/post-stage35-roadmap-fix-01`（自 `cc2c7ab…` 新建）｜ 审计基线：`archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`
-> FIX-01 修订摘要：Stage24 审核状态更正为 `REVIEW_STATUS_UNVERIFIED`；Stage25 保持 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`；Stage36 启动门槛改为硬性依赖（当前未满足、仅候选方案、不得启动）；Cycles 降级/插值规则与帧率-帧数-时长口径统一；登记路线文档版本元数据 V1.9 vs V3.9 不一致。修订证据与前后对照见 `AUDIT_CORRECTION_RECORD.md`。
+> 任务：`TASK-POST-STAGE35-ROADMAP-AUDIT`（原始审计）→ `TASK-POST-STAGE35-ROADMAP-AUDIT-FIX-01` → `TASK-POST-STAGE35-ROADMAP-AUDIT-FIX-02`（修订）｜ 审计日期：2026-12-20 ｜ 性质：只读审计 + 独立审计分支新增/修订报告
+> 原始审计分支：`audit/post-stage35-roadmap-01` @ `cc2c7abc06866d3591d30a698f1601aa07874811`；FIX-01 修订分支：`audit/post-stage35-roadmap-fix-01` @ `7ccb7bd546c8d2875383598587d57d83d0ddbdc2`（自 `cc2c7ab…` 新建）；FIX-02 修订分支：`audit/post-stage35-roadmap-fix-02`（自 `7ccb7bd…` 新建）｜ 审计基线：`archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`
+> FIX-01 修订摘要：Stage24 审核状态更正为 `REVIEW_STATUS_UNVERIFIED`；Stage25 保持 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`；Stage36 启动门槛改为硬性依赖（五项未全部达到要求、仅候选方案、不得启动）；Cycles 降级/插值规则与帧率-帧数-时长口径统一；登记路线文档版本元数据 V1.9 vs V3.9 不一致。修订证据与前后对照见 `AUDIT_CORRECTION_RECORD.md`。
+> FIX-02 修订摘要：建立 Stage36 五项启动门槛逐项状态矩阵（门槛 1–3 `NOT_MET`、门槛 4 `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`、门槛 5 `PARTIALLY_MET`）；修正旧版笼统的门槛状态表述；明确五项全部达到要求后仍须用户明确授权与独立任务书确认，不自动启动 Stage36。
 > 交付范围：`experiments/PostStage35RoadmapAudit/` 下 7 个文件（6 份报告 + `AUDIT_CORRECTION_RECORD.md`）；**未修改任何既有文件、未创建 Stage36 开发分支、未启动 Stage36、未修改 GAP**
 
 ## 1. GATE A～E 报告索引
@@ -12,9 +13,10 @@
 | GATE A | `STAGE35_POST_ARCHIVE_BASELINE_AUDIT.md` | 归档分支/HEAD、文档、哈希、验证汇总完整；GAP-215～224 全 OPEN；发现 6 项文档滞后（A-01～A-06） |
 | GATE B | `BRDG_09_14_EXISTING_ASSET_AND_PROGRESS_AUDIT.md` | BRDG-09～14 有完整课程/代码/9 场景/1594 构件/Blender 静止库/Three.js 样片/6 份验证 JSON；开发完成但未独立审核/未归档（`DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`）；**Stage24 独立审核状态无法核实（`REVIEW_STATUS_UNVERIFIED`）**；无 Cycles、无 Bridge Remotion 成片（仅 Stage23 旧短片）；发现 7 项桥梁状态不一致/证据缺口（B-01～B-07） |
 | GATE C | `STAGE36_LEARNING_GAP_ANALYSIS.md` | 10 个知识域：结构/几何/装配/施工/Three.js 较扎实；Blender 材质灯光与 Cycles、Remotion 成片、跨引擎同源一致性为主缺口；受力可视化须限定定性且禁止编造；Stage24/25 状态列为 Stage36 硬性启动门槛 |
-| GATE D | `STAGE36_PROPOSED_CURRICULUM.md` | 提出 Stage36「桥梁工程三维表现、Cycles 渲染与 Remotion 成片」完整候选课程：统一案例、6 模块、量化验收、人工视觉验收、真实性边界、预计 GAP；§3 为五项硬性启动门槛（当前未满足），§7.1 为 Cycles 降级与插值 6 条硬性规则 |
-| GATE E | `POST_STAGE35_LEARNING_ROADMAP_PROPOSAL.md` | 提出 Stage37～41 候选路线（37～39 城市 CITY-01～11，40～41 人物 ACT-01～10）、工具能力演进与依赖/风险；Stage36 标为硬门槛未满足的候选；§6.1 登记路线文档 V1.9/V3.9 元数据与看板不一致 |
+| GATE D | `STAGE36_PROPOSED_CURRICULUM.md` | 提出 Stage36「桥梁工程三维表现、Cycles 渲染与 Remotion 成片」完整候选课程：统一案例、6 模块、量化验收、人工视觉验收、真实性边界、预计 GAP；§3 为五项硬性启动门槛及逐项状态矩阵（1–3 `NOT_MET`、4 `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`、5 `PARTIALLY_MET`，当前未全部达到要求）与授权规则，§7.1 为 Cycles 降级与插值 6 条硬性规则 |
+| GATE E | `POST_STAGE35_LEARNING_ROADMAP_PROPOSAL.md` | 提出 Stage37～41 候选路线（37～39 城市 CITY-01～11，40～41 人物 ACT-01～10）、工具能力演进与依赖/风险；Stage36 标为五项门槛未全部达到要求的候选；§6.1 登记路线文档 V1.9/V3.9 元数据与看板不一致 |
 | FIX-01 | `AUDIT_CORRECTION_RECORD.md` | 记录 FIX-A～FIX-E 的核查证据、修订前后对照、Git/GitHub 检查结果与保护核验 |
+| FIX-02 | `AUDIT_CORRECTION_RECORD.md` §9 | 记录五项门槛状态矩阵、FIX-02 结论统一、启动授权规则与复核结果 |
 
 ## 2. 实际检查的分支、提交与路径
 
@@ -73,7 +75,7 @@
 
 ## 5. Stage36 建议是否成立
 
-**结论：方向上有条件成立，但当前硬性启动门槛未满足，Stage36 只能保持候选方案，不得启动。** 候选方案为「桥梁工程三维表现、Cycles 渲染与 Remotion 成片」（Stage36 / BRDG-PROD-01），获批后只读复用 BRDG-01～14 资产，围绕“跨平原河流三跨连续梁桥（Stage25 CMP 母体 + DECK/ASM/CONB/ANIM/ENVP 同源资产）”单一案例贯穿 6 个模块：
+**结论：方向上有条件成立，但当前五项硬性启动门槛未全部达到要求，Stage36 只能保持候选方案，不得启动。** 候选方案为「桥梁工程三维表现、Cycles 渲染与 Remotion 成片」（Stage36 / BRDG-PROD-01），获批后只读复用 BRDG-01～14 资产，围绕“跨平原河流三跨连续梁桥（Stage25 CMP 母体 + DECK/ASM/CONB/ANIM/ENVP 同源资产）”单一案例贯穿 6 个模块：
 1. 基线、只读盘点与同源契约（`bridge-visualization-v1`）；
 2. Blender 场景重建、材质与灯光；
 3. Cycles 静帧 ≥3 + 短序列目标 1280×720、12 fps、≥3 s、≥36 个实际渲染帧（时间盒、降级/插值规则见 GATE D §7.1、不阻塞成片）；
@@ -83,19 +85,26 @@
 
 **方向成立理由**：桥梁是当前除建筑外唯一完成 14 模块定义且有 9 场景参数化模型/1594 构件/Blender 静止库/Three.js 场景与验证报告的领域；Stage35 刚建立的“契约→Blender/Three.js 对照→Remotion 成片”方法可迁移；桥梁缺口（Cycles/材质灯光/成片/跨引擎一致性）明确且可在单案例内闭环学习。**边界条件**：不重做桥梁基础、不修改 Stage23～25 文件与 GAP、不把 Stage24/25 写成已审核或已归档、不编造受力结果、Cycles 不作为主流程唯一依赖。
 
-**硬性启动门槛（FIX-01 修订，全部满足前仅候选、不得创建开发分支或启动开发）**：
-1. Stage24 审核状态明确（当前 `REVIEW_STATUS_UNVERIFIED`；必要时完成独立审核和正式归档）；
-2. Stage25 完成独立审核（当前 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`）；
-3. Stage25 正式归档（存在正式归档分支与归档提交/归档 HEAD）；
-4. Stage24/25 原始课程与 GAP 状态得到保护；
-5. Stage36 使用的资产、分支、SHA 和数据来源全部明确。
+**五项硬性启动门槛与状态矩阵（FIX-02；定义沿用 FIX-01 修订）**：
 
-上述条件满足前，Stage36 只能保持候选方案；应优先由独立任务明确 Stage24 状态并完成 Stage25 独立审核/归档，而不是把 Stage36 变成返工阶段；Stage36 基线与分支命名仅为候选建议。
+| 门槛 | 当前状态 | 说明 |
+|---|---|---|
+| 1. Stage24 审核状态明确 | `NOT_MET` | 当前为 `REVIEW_STATUS_UNVERIFIED`，尚未由独立审核明确；不得解释为 Stage24 已审核通过 |
+| 2. Stage25 完成独立审核 | `NOT_MET` | 当前仍待独立审核（`DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`）；开发期测试 PASS 不等于独立审核通过 |
+| 3. Stage25 正式归档 | `NOT_MET` | 尚无正式归档分支与归档提交 |
+| 4. Stage24/25 原始课程与 GAP 得到保护 | `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36` | 本轮审计未修改受保护内容；仅代表当前审计保护核验，不代表未来 Stage36 开发保护结果，Stage36 启动前及开发结束后仍须再次复核 |
+| 5. Stage36 资产、分支、SHA 及来源明确 | `PARTIALLY_MET` | 已有候选资产、分支和部分 SHA 信息，但尚未形成最终完整资产来源清单；候选资产信息不等同于最终批准的资产清单 |
 
-## 6. 建议的开发基线与分支命名（候选建议，门槛满足后确认）
+**判定摘要**：门槛 1–3 为 `NOT_MET`，门槛 4 为 `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`，门槛 5 为 `PARTIALLY_MET`；五项未全部达到要求。**Stage36 当前不得启动**；主要阻塞项为 Stage24 状态未明确、Stage25 尚未独立审核及正式归档、Stage36 最终资产来源清单尚未完成。第四项当前审计保护状态已核实，但未来启动前及开发结束后仍须复核。
 
-- **Stage36 基线（候选）**：参考 `archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`（不使用旧 `main`；正式基线须在硬性门槛满足后由任务书确认）。
-- **Stage36 分支（候选建议）**：`learning/bridge-production-01`（备选：`learning/bridge-foundation-04`）；**门槛满足前不得创建**。
+**启动授权规则（FIX-02）**：五项门槛全部达到要求后，也不代表 Agent 可以自动启动 Stage36。仍须等待用户明确授权，并由独立任务书确认：① 正式基线 SHA；② 资产来源与哈希；③ 只读保护范围；④ 开发分支；⑤ 课程实施范围。未获授权与独立任务书前，不得创建开发分支、目录或启动 Stage36，不得自动派发下一阶段任务。
+
+在五项门槛达到要求并取得授权前，Stage36 只能保持候选方案；应优先由独立任务明确 Stage24 状态并完成 Stage25 独立审核/归档，而不是把 Stage36 变成返工阶段；Stage36 基线与分支命名仅为候选建议。
+
+## 6. 建议的开发基线与分支命名（候选建议，五项门槛全部达到要求并经用户授权/独立任务书确认后确定）
+
+- **Stage36 基线（候选）**：参考 `archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`（不使用旧 `main`；正式基线须在五项硬性门槛全部达到要求、且经用户明确授权与独立任务书确认后确定）。
+- **Stage36 分支（候选建议）**：`learning/bridge-production-01`（备选：`learning/bridge-foundation-04`）；**五项门槛未全部达到要求、未获用户授权与独立任务书确认前不得创建**。
 - **实验目录（候选建议）**：`experiments/BridgeProduction01/`（新增；只读引用 `experiments/BridgeFoundation01/`、`experiments/TerrainFoundation10/` 的资产，不修改原目录）。
 - **Stage37～41 建议分支**（详见 GATE E 报告）：`learning/city-foundation-01/02/03`、`learning/character-foundation-01/02`；对应目录 `experiments/CityFoundation01/02/03/`、`experiments/CharacterFoundation01/02/`；均须其前置阶段正式通过审核/归档后再启动。
 
@@ -103,8 +112,8 @@
 
 ```text
 Stage35 归档（archive/stage35-ero-07 @ 0047d59）
-  └─ [Stage36 硬性启动门槛：Stage24 状态明确 + Stage25 独立审核 + Stage25 正式归档 + 原始课程/GAP 保护 + 资产/分支/SHA/来源明确]
-       └─ Stage36 候选：桥梁表现/Cycles/Remotion（只读 BRDG-01～14 资产 + Stage35 方法；门槛未满足前不启动）
+  └─ [Stage36 五项硬性启动门槛（1–3 NOT_MET；4 MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36；5 PARTIALLY_MET）+ 用户明确授权/独立任务书确认]
+       └─ Stage36 候选：桥梁表现/Cycles/Remotion（只读 BRDG-01～14 资产 + Stage35 方法；五项门槛未全部达到要求前不启动）
             ├─ Stage37 城市 I（CITY-01～04；依赖 ARCH-01～19、TERR-01～06、GEN-ROAD-01/GEN-TER-01；需处理 TERR-09 无实现的事实）
             │    └─ Stage38 城市 II（CITY-05～07；依赖 CITY-01～04）
             │         └─ Stage39 城市 III（CITY-08～11；依赖 CITY-01～10、Stage37/38）
@@ -116,14 +125,14 @@ Stage35 归档（archive/stage35-ero-07 @ 0047d59）
 ## 8. 未解决问题与风险
 
 1. **Stage35 文档滞后**（A-01～A-06）：`experiments/TerrainFoundation10/README.md` 仍写“未归档”；`STAGE35_GAP.md` 首部与路线图 V3.9 行仍写“历史 GAP 全部/全 OPEN”；归档报告/清单/INDEX 只记录到 TASK-03-FIX，未写入 ARCHIVE-04 `0047d59`。建议独立文档修正任务处理，本审计未修改。
-2. **Stage24/25 状态与证据链问题（硬性启动门槛）**（B-01～B-07）：Stage24 为 `REVIEW_STATUS_UNVERIFIED`——仅总索引经提交 `03b745f` 写“独立审核通过”，无审核者/日期/被审核 SHA/结论/PR/Issue/审核报告等证据，且与 `STAGE24_REPORT.md` 等“待独立审核”冲突；Stage25 为 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`，未独立审核、未正式归档；README/INDEX/CHANGELOG/路线板仍写“待开展/待审核”。在 Stage24 状态明确、Stage25 完成独立审核并正式归档前，Stage36 不得启动。
+2. **Stage24/25 状态与证据链问题（硬性启动门槛）**（B-01～B-07）：Stage24 为 `REVIEW_STATUS_UNVERIFIED`——仅总索引经提交 `03b745f` 写“独立审核通过”，无审核者/日期/被审核 SHA/结论/PR/Issue/审核报告等证据，且与 `STAGE24_REPORT.md` 等“待独立审核”冲突；Stage25 为 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`，未独立审核、未正式归档；README/INDEX/CHANGELOG/路线板仍写“待开展/待审核”。当前门槛 1–3 为 `NOT_MET`；在 Stage24 状态明确、Stage25 完成独立审核并正式归档前，Stage36 不得启动。
 3. **TERR-09 无实现**：CITY-01 原依赖 TERR-09；Stage37 需明确替代方案（复用 Stage25 `GEN-ROAD-01`/`GEN-TER-01` + Stage27 地形）并在启动前验证，不得默认其已完成。
 4. **CITY/ACT 无任何实现资产**：均为纯路线定义，Stage37～41 的工作量、工具链（尤其人物绑定/动作资产许可）尚未经过验证；本提案不低估其风险。
 5. **硬件与渲染预算**：GTX 1060 6GB 单机；Cycles 全片/长序列不可行，只能静帧+短序列+时间盒降级；必须记录源时间点/帧率/采样间隔/实际渲染帧数，可降低分辨率/采样数/帧数或选择关键时间点但须披露实际覆盖；不得把插值后的构件状态冒充真实模拟状态，相机运动插值与结构/施工状态插值分开管理，Remotion 补帧仅属视频表现处理；不得把渲染成功当物理/工程正确。
 6. **受力可视化边界**：Stage36 任何“传力/荷载路径”内容必须是定性连通关系示意并明确标注，否则有误导风险。
 7. **历史提交/归档保护**：Stage24/25 的代码与资产若在 Stage36 被直接修改，会破坏未来独立审核基线；建议 Stage36 严格新建目录+只读引用。
 8. **路线文档元数据与看板不一致（FIX-E 登记）**：`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 顶部信息表版本 `V1.9` vs 正文变更记录 `V3.9`（2026-12-20）；进度板 BRDG 行仍写“Stage25 待开展”且未反映 Stage24 `REVIEW_STATUS_UNVERIFIED`。后续文档同步任务须一并修正，本审计不修改。
-9. **Stage36 仍为候选方案**：五项硬性门槛当前均未满足（Stage24 状态未核实、Stage25 未审核/未归档、Stage36 资产基线/SHA 台账尚未建立），不得创建 `learning/bridge-production-01` 或启动 Stage36。
+9. **Stage36 仍为候选方案、当前不得启动**：逐项状态为门槛 1–3 `NOT_MET`、门槛 4 `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`、门槛 5 `PARTIALLY_MET`（仅候选资产、分支和部分 SHA 信息，尚未形成最终完整资产来源清单）。主要阻塞项为 Stage24 状态未明确、Stage25 尚未独立审核及正式归档、Stage36 最终资产来源清单尚未完成；门槛 4 当前审计保护状态已核实，但未来启动前及开发结束后仍须复核。五项门槛全部达到要求后仍须用户明确授权与独立任务书确认，不得创建 `learning/bridge-production-01` 或自动启动 Stage36。
 
 ## 9. 验收标准自检（针对本审计任务）
 
@@ -140,13 +149,16 @@ Stage35 归档（archive/stage35-ero-07 @ 0047d59）
 | 报告不存在虚构的测试、截图、视频或 Git 证据 | 满足 | 所有测试数字引自归档/仓库已有 JSON 或报告；本审计未新增测试/截图/视频，仅读取与 SHA 复算；未把读取当重跑 |
 | FIX-A：Stage24 审核状态明确可追溯 | 满足 | `REVIEW_STATUS_UNVERIFIED`；GATE B §2.3、§5 B-05；本报告 §2.3、§3；`AUDIT_CORRECTION_RECORD.md` |
 | FIX-B：Stage25 状态与原始报告一致 | 满足 | `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`；`STAGE25_REPORT.md`/`STAGE25_GAPS.md` L3；GATE B §2.4、§5 B-06 |
-| FIX-C：Stage36 硬性启动门槛明确且不提前启动 | 满足 | GATE D §3.1 五项硬性门槛；GATE E §3、§6.1/§9；本报告 §5～§8 |
+| FIX-C：Stage36 硬性启动门槛明确且不提前启动 | 满足 | GATE D §3.1 五项硬性门槛、状态矩阵与授权规则；GATE E §3、§6.1/§9；本报告 §5～§8 |
+| FIX-02：五项门槛状态矩阵逐项一致（MET/NOT_MET/PARTIALLY_MET/REVALIDATE_BEFORE_STAGE36） | 满足 | GATE D §3.1、GATE C §3、GATE E §3、本报告 §5 与本记录 §9 均一致：1–3 `NOT_MET`、4 `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`、5 `PARTIALLY_MET` |
+| FIX-02：未把当前审计保护状态当作未来开发保护结果；未把 Stage36 设为自动启动 | 满足 | GATE D §3.1 规则与 §3.3 授权规则；本报告 §5/§8；GATE E §3/§10 |
 | FIX-D：Cycles 帧率/时长/降级/插值边界清楚 | 满足 | GATE D §7.1 六条硬性规则；§4.1/§4.2 D/§5 M2/S36-03、GATE E §5 口径统一为 1280×720、12 fps、≥3 s、≥36 实际帧（降级须披露） |
 | FIX-E：路线版本问题登记 | 满足 | GATE E §6.1；本报告 §3、§8 第 8 项；仅登记未修改 |
-| 仅有 `experiments/PostStage35RoadmapAudit/` 下报告变更 | 满足 | `git diff --name-status cc2c7ab..HEAD` 仅该目录；受保护分支/路径零变化（提交与推送后核验） |
+| 仅有 `experiments/PostStage35RoadmapAudit/` 下报告变更 | 满足 | `git diff --name-status cc2c7ab..HEAD`（FIX-01）与 `git diff --name-status 7ccb7bd..HEAD`（FIX-02）均仅该目录；受保护分支/路径零变化（提交与推送后核验） |
 
 ## 10. 停止声明
 
-- 原始审计仅完成 GATE A～E 分析与 6 份报告，提交在独立审计分支 `audit/post-stage35-roadmap-01`（基于 `archive/stage35-ero-07` @ `0047d59…`）；FIX-01 在本目录修订 5 份报告并新增 `AUDIT_CORRECTION_RECORD.md`，提交在独立修订分支 `audit/post-stage35-roadmap-fix-01`（自 `cc2c7ab…`），不修改既有审计分支、不修改任何既有项目文件、不修改 GAP、不修改 `main` 与任何归档分支。
+- 原始审计仅完成 GATE A～E 分析与 6 份报告，提交在独立审计分支 `audit/post-stage35-roadmap-01`（基于 `archive/stage35-ero-07` @ `0047d59…`）；FIX-01 在本目录修订 5 份报告并新增 `AUDIT_CORRECTION_RECORD.md`，提交在独立修订分支 `audit/post-stage35-roadmap-fix-01`（自 `cc2c7ab…`）；FIX-02 在独立修订分支 `audit/post-stage35-roadmap-fix-02`（自 `7ccb7bd…`）仅修订本目录报告，不修改既有审计分支、不修改任何既有项目文件、不修改 GAP、不修改 `main` 与任何归档分支。
+- FIX-02 仅建立/统一五项门槛状态矩阵并补充启动授权规则；未启动 Stage36、未获自动授权、未创建 Stage36 分支或目录。
 - **未创建 Stage36 开发分支、未开始 Stage36 课程实施、未启动 Stage37～41、未执行项目清理。**
 - 本审计及其修订的提交 SHA 与远程分支 HEAD 在交付消息中报告（避免提交内自引用）；任务完成后停止，等待 ChatGPT 独立审核与用户确认。

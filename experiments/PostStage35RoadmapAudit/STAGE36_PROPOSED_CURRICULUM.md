@@ -1,6 +1,8 @@
-+
+# Stage36 候选课程方案（GATE D）· FIX-01 / FIX-02 修订版
 
-> 任务：`TASK-POST-STAGE35-ROADMAP-AUDIT` ｜ 审计日期：2026-12-20 ｜ 性质：**候选方案，不启动开发、不创建开发分支、不修改任何既有文件/GAP**
+> 任务：`TASK-POST-STAGE35-ROADMAP-AUDIT` → `TASK-POST-STAGE35-ROADMAP-AUDIT-FIX-01` → `TASK-POST-STAGE35-ROADMAP-AUDIT-FIX-02` ｜ 审计日期：2026-12-20 ｜ 性质：**候选方案，不启动开发、不创建开发分支、不修改任何既有文件/GAP**
+> FIX-01 状态：Stage36 为**候选方案，当前不得启动**；硬性启动门槛见 §3，Cycles 降级与插值边界见 §7.1；Stage24 = `REVIEW_STATUS_UNVERIFIED`，Stage25 = `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`。修订记录见 `AUDIT_CORRECTION_RECORD.md`。
+> FIX-02 状态：§3.1 五项门槛逐项状态为 1–3 `NOT_MET`、4 `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`、5 `PARTIALLY_MET`，五项未全部达到要求，**Stage36 当前不得启动**；§3.3 明确即使五项全部达到要求仍须用户明确授权与独立任务书确认，不自动启动。
 > 规划基线：`archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`
 > 建议分支名：`learning/bridge-production-01`（备选 `learning/bridge-foundation-04`）；建议实验目录：`experiments/BridgeProduction01/`（新增目录，只读引用 `experiments/BridgeFoundation01/`）
 
@@ -25,21 +27,52 @@
 5. 能用 Remotion 编排 45–60 s、1920×1080、30 fps 的桥梁工程短片，含分镜、字幕、章节、三维镜头与二维信息图的衔接。
 6. 能建立可复现的自动化验证 + 人工视觉验收体系，并在报告中准确区分已验证/未验证/GAP。
 
-## 3. 前置知识与硬性启动门槛（FIX-01 修订）
+## 3. 前置知识与硬性启动门槛（FIX-01 / FIX-02 修订）
 
-### 3.1 硬性启动门槛（全部满足前，Stage36 只能保持候选方案）
-1. **Stage24 审核状态明确**：当前为 `REVIEW_STATUS_UNVERIFIED`（原审计“索引称审核通过”已撤回）；须由独立审核明确状态，必要时完成独立审核和正式归档。
-2. **Stage25 完成独立审核**：当前 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`；开发期 444/444 等自测 PASS 不等于独立审核通过。
+### 3.1 硬性启动门槛与状态矩阵（FIX-02）
+
+**五项门槛要求（定义沿用 FIX-01）**：
+1. **Stage24 审核状态明确**：须由独立审核明确状态，必要时完成独立审核和正式归档。
+2. **Stage25 完成独立审核**：须有独立审核结论与可追溯证据；开发期自测 PASS 不等于独立审核通过。
 3. **Stage25 正式归档**：须存在正式归档分支与归档提交/归档 HEAD。
 4. **Stage24/25 原始课程与 GAP 状态得到保护**：不修改原始课程、代码、资产、报告与 GAP-001～224；不关闭、合并、重编号任何 GAP。
-5. **Stage36 使用的资产、分支、SHA 和数据来源全部明确**：列明只读资产路径、哈希、来源分支与提交 SHA。
+5. **Stage36 使用的资产、分支、SHA 和数据来源全部明确**：列明只读资产路径、哈希、来源分支与提交 SHA，形成最终完整资产来源清单。
 
-> 以上条件未满足之前：Stage36 只能保持候选方案；**不得创建 Stage36 开发分支、不得启动 Stage36 技术开发**；不得将 Stage24/25 开发期成果表述为已通过独立审核或已归档成果；Stage36 基线和分支命名继续作为候选建议，不得提前创建。
+**五项门槛当前状态矩阵（FIX-02 复核：以实际证据为准）**：
+
+| 门槛 | 当前状态 | 说明 |
+|---|---|---|
+| 1. Stage24 审核状态明确 | `NOT_MET` | 当前为 `REVIEW_STATUS_UNVERIFIED`，尚未由独立审核明确；不得解释为 Stage24 已审核通过 |
+| 2. Stage25 完成独立审核 | `NOT_MET` | 当前仍待独立审核（`DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`）；开发期测试 PASS 不等于独立审核通过 |
+| 3. Stage25 正式归档 | `NOT_MET` | 尚无正式归档分支与归档提交 |
+| 4. Stage24/25 原始课程与 GAP 得到保护 | `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36` | 本轮审计未修改受保护内容；仅代表当前审计保护核验，不代表未来 Stage36 开发保护结果，Stage36 启动前及开发结束后仍须再次复核 |
+| 5. Stage36 资产、分支、SHA 及来源明确 | `PARTIALLY_MET` | 已有候选资产、分支和部分 SHA 信息，但尚未形成最终完整资产来源清单；候选资产信息不等同于最终批准的资产清单 |
+
+**判定摘要**：门槛 1–3 为 `NOT_MET`，门槛 4 为 `MET_FOR_CURRENT_AUDIT / REVALIDATE_BEFORE_STAGE36`，门槛 5 为 `PARTIALLY_MET`；五项未全部达到要求。**Stage36 当前不得启动**；主要阻塞项为 Stage24 状态未明确、Stage25 尚未独立审核及正式归档、Stage36 最终资产来源清单尚未完成。第四项当前审计保护状态已核实，但未来启动前及开发结束后仍须复核。
+
+**规则**：
+1. `REVIEW_STATUS_UNVERIFIED` 不得解释为 Stage24 已经审核通过；Stage25 开发期测试通过不得写成独立审核通过。
+2. 当前审计期间的保护核验结果不得直接当作未来 Stage36 开发完成后的保护结果。
+3. 第 5 项必须区分“候选资产信息”与“最终批准的资产清单”。
+4. 如重新核验发现状态变化，以实际证据为准，不得照抄上述矩阵。
+
+> 五项门槛未全部达到要求之前：Stage36 只能保持候选方案；**不得创建 Stage36 开发分支、不得启动 Stage36 技术开发**；不得将 Stage24/25 开发期成果表述为已通过独立审核或已归档成果；Stage36 基线和分支命名继续作为候选建议，不得提前创建。
 
 ### 3.2 技术前提（在 3.1 获批后适用）
 - Stage35 已归档基线可访问；Stage23（BRDG-01～04）归档文档可读；Stage25 资产只读可读（`config/stage25_params.js`、`assets/stage25_model_dump.json`、`src/core/stage25/*`）；具备 Node.js、Blender 4.5.10 LTS、Chrome/Playwright 或仓库现有 CDP QA 工具、Remotion 4 运行环境。
 - **只读保护**：`experiments/BridgeFoundation01/`、`experiments/TerrainFoundation10/`、`archive/stage35-ero-07`、`main`、Stage26～35 与 Stage28 文档均不得修改；全局 GAP-001～224 不得改动。
 - **不要求**：结构力学/FEM、真实规范验算、IFC、索找形、真实施工仿真。
+
+### 3.3 启动授权规则（FIX-02）
+
+五项门槛全部达到要求后，也不代表 Agent 可以自动启动 Stage36。仍须等待用户明确授权，并由独立任务书确认：
+- 正式基线 SHA；
+- 资产来源与哈希；
+- 只读保护范围；
+- 开发分支；
+- 课程实施范围。
+
+未获用户明确授权与独立任务书确认前，Agent 不得创建开发分支、目录或启动 Stage36，也不得自动派发下一阶段任务。
 
 ## 4. 学习成果与验收标准
 
@@ -93,7 +126,7 @@
   4. `GAP-228`（建议）施工阶段仍为程序化运动学演示，非真实施工仿真/工艺（与 GAP-174 区分：本条针对 Stage36 成片表达）；
   5. `GAP-229`（建议）任何荷载/传力示意仅定性关系图，无结构计算与工程依据（与既有 GAP-168/174 关联但不替代）；
   6. `GAP-230`（建议）Remotion 配音/音乐/音效版权与多语言字幕/ProRes 母版未纳入本阶段；
-  7. `GAP-231`（建议）上游 Stage24/25 审核/归档状态未闭环（当前 Stage24 `REVIEW_STATUS_UNVERIFIED`、Stage25 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`），Stage36 硬性启动门槛未满足前不得启动；若后续在门槛满足后启动，须记录只读引用的正式归档分支/SHA 与资产来源。
+  7. `GAP-231`（建议）上游 Stage24/25 审核/归档状态未闭环（当前 Stage24 `REVIEW_STATUS_UNVERIFIED`、Stage25 `DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW`），Stage36 五项硬性启动门槛未全部达到要求前不得启动；若后续五项门槛全部达到要求并获用户明确授权与独立任务书确认后启动，须记录只读引用的正式归档分支/SHA 与资产来源。
 - 若某验证项实际全部完成且证据充分，也**不得**在本轮关闭任何既有 GAP；新 GAP 的关闭须另行走独立审核与关闭条件。
 
 ### 7.1 Cycles 渲染降级与插值边界规则（FIX-01 新增，硬性）
@@ -119,7 +152,7 @@
 | 风险 | 应对 |
 |---|---|
 | Cycles 在 GTX 1060 6GB 上耗时超预算 | 先 1280×720/32–48 samples/OIDN 静帧测时；目标短序列 12 fps、3 s、36 实际帧；超预算时按 §7.1 降低分辨率、采样数、渲染帧数或选择关键时间点，并如实披露实际覆盖与 GAP，不阻塞成片；不得把插值后的构件状态冒充真实模拟状态，Remotion 补帧只属视频表现处理 |
-| Stage24/25 状态未审核导致资产不可引用 | 硬性门槛未满足前 Stage36 仅保持候选方案，不创建开发分支、不启动开发；先完成 Stage24 状态明确与 Stage25 独立审核/正式归档（不计入 Stage36 开发） |
+| Stage24/25 状态未审核导致资产不可引用 | 五项门槛未全部达到要求、未获用户授权与独立任务书确认前，Stage36 仅保持候选方案，不创建开发分支、不启动开发；先完成 Stage24 状态明确与 Stage25 独立审核/正式归档（不计入 Stage36 开发） |
 | 跨引擎坐标系/单位错误 | 单一换算 Source（mm→m），所有引擎从同一清单读取；加入负向篡改检查与逐元素对照 |
 | 案例范围过大 | 限定 CMP 子集 + 同源引用，不新造桥型、不重做 1594 构件全量场景的逐帧 Cycles |
 | 文档与历史状态混乱 | 禁止改写既有归档文件；新目录自包含；开始与结束都核对保护 diff 与 GAP 行不变 |
@@ -127,7 +160,7 @@
 
 ## 10. 开发基线与分支命名候选建议（硬性门槛满足后确认）
 
-- **基线（候选）**：参考 `archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`（包含 Stage35 归档文档与 Stage24/25 只读资产；不基于旧 `main`）。正式基线须在 §3.1 硬性门槛全部满足后由任务书确认，当前不得据此创建开发分支。
+- **基线（候选）**：参考 `archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`（包含 Stage35 归档文档与 Stage24/25 只读资产；不基于旧 `main`）。正式基线须在 §3.1 五项门槛全部达到要求、且经用户明确授权与独立任务书确认后确定，当前不得据此创建开发分支。
 - **分支（候选建议，门槛满足前不得创建）**：`learning/bridge-production-01`（语义清晰：桥梁表现/成片第一期）；若需延续领域编号，备选 `learning/bridge-foundation-04`。
 - **目录（候选建议，当前不得创建）**：`experiments/BridgeProduction01/`（新增；只读引用 `experiments/BridgeFoundation01/` 与 `experiments/TerrainFoundation10/` 的资产路径与哈希）。
 - **提交与停止**：完成后提交、推送、核验远程 HEAD、输出交付报告并停止，等待 ChatGPT 独立审核；不自动进入 Stage37。
