@@ -17,6 +17,19 @@
 
 ---
 
+## 2026-12-20（TASK-STAGE35-ARCHIVE-01 · Stage 35 ERO-07 正式归档）
+
+- 变更类型：状态升级（正式验收通过，正式归档 `ARCHIVED`）；归档结论 **`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`**（带披露限制验收，不代表 GAP-215～224 已关闭）。
+- 涉及条目：Stage 35 / ERO-07「侵蚀沉积过程的三维表现与综合动画」；归档日期 2026-12-20；归档分支 `archive/stage35-ero-07`（创建自 FIX-01 最终开发 HEAD `74f77af2eca7b81d2d181afb4d8d58d8c0731647`）；开发来源分支 `learning/terrain-foundation-10-fix-01`；原始分支 `learning/terrain-foundation-10` @ `3662f14f965c71dbf03ab6c8f93a76bf3545c94d` 保留；主要技术证据提交 `7a790a7fbefac21e69b12974d786ee2d70935cdd`；`outputs/wp07/verification_report.json` 的 `git.head` = `7a790a7fbefac21e69b12974d786ee2d70935cdd`（验证执行时快照）；实验目录 `experiments/TerrainFoundation10/`。
+- 归档提交：`archive(stage35): preserve ERO-07 accepted deliverables`；归档提交 SHA：待 SHA 回填提交写入；最终归档 HEAD：SHA 回填提交（精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据）。
+- 知识来源：Stage35 已通过技术验收的 FIX-01 最终成果（保留于 `learning/terrain-foundation-10-fix-01` @ `74f77af`）。
+- 变更内容：新增归档报告 `STAGE35_ARCHIVE_REPORT.md`、归档清单 `STAGE35_ARCHIVE_MANIFEST.md`；将 `STAGE35_ARCHIVE_PREPARATION.md`、`evidence/EVIDENCE_INDEX.md` 同步为已归档最终版，修正 `STAGE35_FIX01_DELIVERY_REPORT.md` 的 HEAD 关系；同步 `00_Overview/INDEX.md` 顶部版本与 §55、`MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` TERR 进度与 V3.9、`00_Overview/GAPS.md`。不重做技术成果、不改技术证据与视频、不改 Stage26～34 历史归档。
+- 沿用已核验的最终测试与交付成果（归档任务未重跑技术开发）：WP-01 20/20、WP-02 39/39、WP-03 52/52、WP-04 39/39、Three.js 运行时回读 15/15、Blender 重开 104/104、跨引擎逐元素 127/127（侵蚀/沉积位置篡改负向均检出）、三维源序列 300/300 有效帧、真实三维镜头 10 s / 30 fps（300 帧）、Remotion 正式成片 **45 秒**（1920×1080 / 30 fps / 1350 帧，SHA256 `cb90f6b6ec67d67170eb60cd7b9f4e77bea06cebbd36798ad30e88e3a5e05191`）、三维源视频 SHA256 `8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73`、WP-07 Gate A–E 38/38。
+- FIX-A～D：全部完成（FIX-A 数据语义校验 20/20；FIX-B 跨引擎逐元素 127/127 + 位置篡改负向检出；FIX-C 300 帧真实三维镜头接入 Remotion CH9；FIX-D 报告与证据同步）。
+- 真实性与限制：真实性等级原样保留——Stage29 `P1_KINEMATIC_MASS_TRANSFER`、Stage30 `R0_RESEARCH`、Stage31 `P2_KINEMATIC_MASS_TRANSFER`、Stage32 `P2_EMPIRICAL_PROCESS`、Stage33 `P2_TEACHING_APPROXIMATION`、Stage34 `P2_EMPIRICAL_PROCESS`（V14 仍 PARTIAL）；Stage32 为未标定合成教学沙丘；Stage35 为只读表现层，不是新侵蚀求解器；Three.js 与 Blender 数值一致 ≠ 物理正确；Cycles 仅完成两张静态渲染；CH9 为离线逐帧 WebGL 渲染，非实时三维录制；Stage29/31/33/34 未完成全量逐帧跨引擎比较；不宣称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+- GAP：**GAP-215～224 仍全部 OPEN**，未关闭、未合并、未重编号（FIX-01 仅更新 GAP-222/223 现状说明）；历史 GAP 全部保持 OPEN。
+- 保护核验：`main` `2e090561…` 未改；`archive/stage34-ero-06` `e7b162d…` 未改；Stage26～34 历史归档与 Stage28 原始课程文件未改；原 Stage35 分支与 FIX-01 分支未改；未启动 Stage36；未执行项目清理；归档后停止，等待独立审核。
+- 实际项目验证：部分（沿用已通过技术验收的契约/浏览器/Blender/Cycles/Remotion/跨引擎真实执行证据；归档本身不产生新物理验证）。
 ## 2026-12-19（TASK-STAGE35-ERO-07-01 · Stage 35 ERO-07 开发完成，等待独立审核）
 
 - 变更类型：新增（阶段开发完成，**未归档**；等待独立审核）。
