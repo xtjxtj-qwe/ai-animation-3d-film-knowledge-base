@@ -1,0 +1,10 @@
+{
+  "config_id": "stage34_wave_direction_shift",
+  "description": "V7：波浪方向分段变化，检查沿岸输沙方向反转与岸线响应。",
+  "extends": "default.json",
+  "wave_series": [
+    { "t": 0, "Hs": 1.5, "T": 8, "theta_wave_deg": 125, "theta_shore_deg": 90 },
+    { "t": 86400, "Hs": 1.5, "T": 8, "theta_wave_deg": 155, "theta_shore_deg": 90 }
+  ],
+  "time": { "t0": 0, "dt": 21600, "nsteps": 20, "cfl": 0.4, "adaptive_dt": true }
+}

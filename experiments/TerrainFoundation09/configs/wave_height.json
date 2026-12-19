@@ -1,0 +1,11 @@
+{
+  "config_id": "stage34_wave_height_sensitivity",
+  "description": "V8：在适用范围内分档改变波高，检查输沙能力随波高增大（Q ~ Hb^2*cgb）。",
+  "extends": "default.json",
+  "wave_series": [
+    { "t": 0, "Hs": 0.5, "T": 8, "theta_wave_deg": 130, "theta_shore_deg": 90 },
+    { "t": 86400, "Hs": 1.5, "T": 8, "theta_wave_deg": 130, "theta_shore_deg": 90 },
+    { "t": 172800, "Hs": 2.5, "T": 8, "theta_wave_deg": 130, "theta_shore_deg": 90 }
+  ],
+  "time": { "t0": 0, "dt": 21600, "nsteps": 30, "cfl": 0.4, "adaptive_dt": true }
+}

@@ -1,0 +1,46 @@
+{
+  "config_id": "stage34_default_constant_wave",
+  "description": "Stage34 默认教学配置：恒定波高/波向的沙质岸线演化，封闭边界，合成波浪，未标定。",
+  "grid": {
+    "n": 41,
+    "y0": 0,
+    "dy": 100,
+    "boundary_left": "closed",
+    "boundary_right": "closed"
+  },
+  "initial": { "xs_constant_m": 0, "xs_bump_amplitude_m": 0, "xs_bump_center_y_m": 2000, "xs_bump_sigma_m": 400 },
+  "wave_series": [
+    { "t": 0, "Hs": 1.5, "T": 8, "theta_wave_deg": 135, "theta_shore_deg": 90 }
+  ],
+  "wave_height_convention": "Hs",
+  "parameters": {
+    "K": 0.39,
+    "rho_w": 1025,
+    "rho_s": 2650,
+    "lambda": 0.4,
+    "g": 9.81,
+    "gamma_b": 0.78,
+    "Dc": 8,
+    "hc": 6,
+    "B": 2,
+    "sea_level_m": 0,
+    "q_source_max": 0.0,
+    "source_series": []
+  },
+  "time": { "t0": 0, "dt": 21600, "nsteps": 20, "cfl": 0.4, "adaptive_dt": true },
+  "simulation": { "transport_law": "CERC", "shoreline_model": "one_line", "profile": "one_line_geometry" },
+  "authenticity": { "truth_label": "P2_EMPIRICAL_PROCESS", "calibrated": false, "wave_source": "SYNTHETIC_TEACHING" },
+  "sources": [
+    { "id": "R-16", "label": "USACE/CERC SPM 1984 (CERC coefficient convention)" },
+    { "id": "R-17", "label": "Pelnard-Considere 1956 (one-line model)" },
+    { "id": "R-18", "label": "Larson et al. 1997 (one-line analytical solutions)" }
+  ],
+  "limitations": [
+    "P2 empirical/reduced-order teaching model, NOT engineering-validated",
+    "No real wave data; parameters are uncalibrated (calibrated=false)",
+    "No wave propagation/refraction/diffraction or nearshore hydrodynamics",
+    "Cross-shore sediment transport and 3D bar/spit evolution not represented",
+    "Beach profile is a geometry layer driven by the one-line model, not a hydrodynamic simulation",
+    "Bruun-type sea-level response is conditional only, not a real SLR prediction"
+  ]
+}

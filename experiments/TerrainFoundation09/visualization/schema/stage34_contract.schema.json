@@ -1,0 +1,160 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "stage34-coastal-v1",
+  "title": "Stage34 Coastal Teaching Model Data Contract",
+  "type": "object",
+  "required": ["schema", "units", "time", "grid", "shoreline", "wave_conditions", "transport", "beach_profile", "sediment_ledger", "sources", "provenance", "authenticity", "limitations"],
+  "properties": {
+    "schema": { "const": "stage34-coastal-v1" },
+    "units": {
+      "type": "object",
+      "required": ["length", "time", "volume", "mass", "angle", "transport_bulk"],
+      "properties": {
+        "length": { "const": "m" },
+        "time": { "const": "s" },
+        "volume": { "const": "m^3" },
+        "mass": { "const": "kg" },
+        "angle": { "const": "deg+rad" },
+        "transport_bulk": { "const": "m^3/s" },
+        "transport_solid": { "const": "m^3/s" },
+        "mass_rate": { "const": "kg/s" },
+        "density": { "const": "kg/m^3" }
+      }
+    },
+    "time": {
+      "type": "object",
+      "required": ["t0", "dt", "t", "frame"],
+      "properties": {
+        "t0": { "type": "number" },
+        "dt": { "type": "number", "exclusiveMinimum": 0 },
+        "t": { "type": "number" },
+        "frame": { "type": "integer", "minimum": 0 }
+      }
+    },
+    "grid": {
+      "type": "object",
+      "required": ["n", "y0", "dy", "boundary_left", "boundary_right"],
+      "properties": {
+        "n": { "type": "integer", "minimum": 2 },
+        "y0": { "type": "number" },
+        "dy": { "type": "number", "exclusiveMinimum": 0 },
+        "boundary_left": { "enum": ["closed", "flux", "open"] },
+        "boundary_right": { "enum": ["closed", "flux", "open"] },
+        "q_left": { "type": "number" },
+        "q_right": { "type": "number" }
+      }
+    },
+    "shoreline": {
+      "type": "object",
+      "required": ["xs", "xs_initial", "erosion", "deposition", "dxs"],
+      "properties": {
+        "xs": { "type": "array", "items": { "type": "number" }, "minItems": 2 },
+        "xs_initial": { "type": "array", "items": { "type": "number" }, "minItems": 2 },
+        "erosion": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2 },
+        "deposition": { "type": "array", "items": { "type": "number", "minimum": 0 }, "minItems": 2 },
+        "dxs": { "type": "array", "items": { "type": "number" }, "minItems": 2 }
+      }
+    },
+    "wave_conditions": {
+      "type": "object",
+      "required": ["Hs", "T", "theta_wave_deg", "theta_shore_deg", "alpha_b_deg", "Hb", "cgb", "wave_height_convention", "source", "authenticity"],
+      "properties": {
+        "Hs": { "type": "number", "minimum": 0 },
+        "T": { "type": "number", "exclusiveMinimum": 0 },
+        "theta_wave_deg": { "type": "number", "minimum": -360, "maximum": 360 },
+        "theta_wave_rad": { "type": "number" },
+        "theta_shore_deg": { "type": "number", "minimum": -360, "maximum": 360 },
+        "alpha_b_deg": { "type": "number", "minimum": -90, "maximum": 90 },
+        "alpha_b_rad": { "type": "number" },
+        "Hb": { "type": "number", "minimum": 0 },
+        "cgb": { "type": "number", "minimum": 0 },
+        "wave_height_convention": { "enum": ["Hs", "Hrms"] },
+        "source": { "type": "string" },
+        "authenticity": { "enum": ["SYNTHETIC_TEACHING", "REAL_UNCALIBRATED"] },
+        "interpolated_from": { "type": "string" }
+      }
+    },
+    "transport": {
+      "type": "object",
+      "required": ["Q_bulk", "Q_solid", "m_dot", "sign", "cumulative_volume_m3", "cumulative_mass_kg", "K", "parameters", "applicability", "provenance"],
+      "properties": {
+        "Q_bulk": { "type": "array", "items": { "type": "number" }, "minItems": 3 },
+        "Q_solid": { "type": "array", "items": { "type": "number" }, "minItems": 3 },
+        "m_dot": { "type": "array", "items": { "type": "number" }, "minItems": 3 },
+        "sign": { "type": "array", "items": { "type": "integer" }, "minItems": 3 },
+        "cumulative_volume_m3": { "type": "number" },
+        "cumulative_mass_kg": { "type": "number" },
+        "K": { "type": "number", "exclusiveMinimum": 0 },
+        "parameters": {
+          "type": "object",
+          "required": ["rho_w", "rho_s", "lambda", "g", "gamma_b"],
+          "properties": {
+            "rho_w": { "type": "number", "exclusiveMinimum": 0 },
+            "rho_s": { "type": "number", "exclusiveMinimum": 0 },
+            "lambda": { "type": "number", "exclusiveMinimum": 0, "maximum": 1 },
+            "g": { "type": "number", "exclusiveMinimum": 0 },
+            "gamma_b": { "type": "number", "exclusiveMinimum": 0 }
+          }
+        },
+        "applicability": { "type": "string" },
+        "provenance": { "type": "string" }
+      }
+    },
+    "beach_profile": {
+      "type": "object",
+      "required": ["xc", "z", "sea_level_m", "Dc", "hc", "B", "driven_by", "is_hydrodynamic"],
+      "properties": {
+        "xc": { "type": "array", "items": { "type": "number" } },
+        "z": { "type": "array", "items": { "type": "number" } },
+        "zones": { "type": "array", "items": { "type": "object" } },
+        "sea_level_m": { "type": "number" },
+        "Dc": { "type": "number", "exclusiveMinimum": 0 },
+        "hc": { "type": "number", "exclusiveMinimum": 0 },
+        "B": { "type": "number", "minimum": 0 },
+        "driven_by": { "const": "one_line_geometry" },
+        "is_hydrodynamic": { "const": false }
+      }
+    },
+    "sediment_ledger": {
+      "type": "object",
+      "required": ["V_initial", "V_in_boundary", "V_out_boundary", "V_source_in", "V_sink_out", "V_erosion", "V_deposition", "V_profile_change", "V_error", "V_final"],
+      "properties": {
+        "V_initial": { "type": "number" },
+        "V_in_boundary": { "type": "number" },
+        "V_out_boundary": { "type": "number" },
+        "V_source_in": { "type": "number" },
+        "V_sink_out": { "type": "number" },
+        "V_erosion": { "type": "number", "minimum": 0 },
+        "V_deposition": { "type": "number", "minimum": 0 },
+        "V_profile_change": { "type": "number" },
+        "V_error": { "type": "number" },
+        "V_final": { "type": "number" },
+        "solids": { "type": "object" },
+        "mass": { "type": "object" }
+      }
+    },
+    "sources": { "type": "array", "items": { "type": "object" }, "minItems": 1 },
+    "provenance": {
+      "type": "object",
+      "required": ["generator", "version", "generated_at", "sha256"],
+      "properties": {
+        "generator": { "type": "string" },
+        "version": { "type": "string" },
+        "generated_at": { "type": "string" },
+        "sha256": { "type": "string", "pattern": "^[0-9a-f]{64}$" },
+        "defaults_applied": { "type": "array", "items": { "type": "string" } }
+      }
+    },
+    "authenticity": {
+      "type": "object",
+      "required": ["truth_label", "calibrated", "wave_source"],
+      "properties": {
+        "truth_label": { "const": "P2_EMPIRICAL_PROCESS" },
+        "calibrated": { "const": false },
+        "wave_source": { "enum": ["SYNTHETIC_TEACHING", "REAL_UNCALIBRATED"] },
+        "stage27_geometry_label": { "type": "string" }
+      }
+    },
+    "limitations": { "type": "array", "items": { "type": "string" }, "minItems": 5 }
+  }
+}
