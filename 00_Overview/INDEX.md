@@ -2976,7 +2976,7 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 ### 55.3 正式归档记录（TASK-STAGE35-ARCHIVE-01，2026-12-20）
 
 - 归档分支：`archive/stage35-ero-07`，从 FIX-01 最终开发 HEAD `74f77af2eca7b81d2d181afb4d8d58d8c0731647` 创建（未从 `main` 创建，未合并到 `main`，未改写历史）；主要技术证据提交 `7a790a7fbefac21e69b12974d786ee2d70935cdd`；WP-07 复跑与 HEAD 回填提交 `823f6ea4fc8601b8695ebb65ad91b6d413efc4f5`；交付报告元数据修订提交 `74f77af2eca7b81d2d181afb4d8d58d8c0731647`（仅改交付报告，未改 `verification_report.json`）。
-- 归档提交：`archive(stage35): preserve ERO-07 accepted deliverables`；归档提交 SHA：待 SHA 回填提交写入（精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据）；最终归档 HEAD：SHA 回填提交（精确值同上）。
+- 归档提交：`archive(stage35): preserve ERO-07 accepted deliverables`；归档提交 SHA：`db7705d2b52a15cd825e4a313f829c156b3d63fc`；最终归档 HEAD：SHA 回填提交（精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据）。
 - 结论：`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；阶段状态 `ARCHIVED`；真实性等级原样保留、不升级；GAP-215～224 全部保持 OPEN。
 - 归档记录：`experiments/TerrainFoundation10/STAGE35_ARCHIVE_REPORT.md`、`STAGE35_ARCHIVE_MANIFEST.md`、`STAGE35_ARCHIVE_PREPARATION.md`（最终版）、`evidence/EVIDENCE_INDEX.md`（最终版）；`STAGE35_FIX01_DELIVERY_REPORT.md` 已修正 HEAD 关系（`7a790a7` 主要技术证据提交 / `74f77af` 交付报告元数据修订提交 = FIX-01 最终开发 HEAD；`verification_report.json` 的 `git.head` 仍为 `7a790a7`）。
 - 保护核验：`main` 未改、`archive/stage34-ero-06` 未改、Stage26～34 历史归档与 Stage28 原始课程文件未改、原 Stage35 分支与 FIX-01 分支未改；归档分支变更仅限 Stage35 归档文档、三份同步修复文件与全局索引/状态同步文件；未启动 Stage36。

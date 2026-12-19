@@ -28,8 +28,8 @@
 | FIX-01 最终开发 HEAD | `74f77af2eca7b81d2d181afb4d8d58d8c0731647` | 归档来源分支最终 HEAD |
 | 归档分支创建基线 | `74f77af2eca7b81d2d181afb4d8d58d8c0731647` | `archive/stage35-ero-07` 从此提交创建（未从 `main` 创建） |
 | 归档分支 | `archive/stage35-ero-07` | 所有归档文件与索引更新仅提交到此分支 |
-| 最终归档提交 | 见 §12（SHA 回填提交写入） | 提交信息 `archive(stage35): preserve ERO-07 accepted deliverables` |
-| 最终归档分支 HEAD | 见 §12（以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据） | SHA 回填提交为分支最终 HEAD |
+| 最终归档提交 | `db7705d2b52a15cd825e4a313f829c156b3d63fc` | 提交信息 `archive(stage35): preserve ERO-07 accepted deliverables` |
+| 最终归档分支 HEAD | SHA 回填提交（精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据） | SHA 回填提交为分支最终 HEAD，仅回填归档提交 SHA 与最终 HEAD 说明 |
 
 **HEAD 语义说明**：`7a790a7` = 主要技术证据提交 = 验证执行时的代码快照；`823f6ea` = 提交后 WP-07 复跑与 `verification_report.json` 的 `git.head` 回填；`74f77af` = 交付报告元数据修订提交 = FIX-01 最终开发 HEAD = 归档分支创建基线。以上 SHA 不得混写为同一个值。
 
@@ -164,9 +164,9 @@
 | 归档分支 | `archive/stage35-ero-07` |
 | 归档分支创建基线 | `74f77af2eca7b81d2d181afb4d8d58d8c0731647`（FIX-01 最终开发 HEAD） |
 | 归档提交信息 | `archive(stage35): preserve ERO-07 accepted deliverables` |
-| 最终归档提交（归档提交 SHA） | 待 SHA 回填提交写入（本提交为归档提交；精确值以 `git rev-parse origin/archive/stage35-ero-07` 为准） |
-| SHA 回填提交 | 紧随归档提交之后，仅回填归档提交 SHA 与最终 HEAD 说明 |
-| 最终归档分支 HEAD | SHA 回填提交（精确值以 `git rev-parse origin/archive/stage35-ero-07` 为准） |
+| 最终归档提交（归档提交 SHA） | `db7705d2b52a15cd825e4a313f829c156b3d63fc`（提交信息 `archive(stage35): preserve ERO-07 accepted deliverables`） |
+| SHA 回填提交 | 紧随归档提交之后（父提交 `db7705d2b52a…`），仅回填归档提交 SHA 与最终 HEAD 说明 |
+| 最终归档分支 HEAD | SHA 回填提交（即本报告所在分支最终 HEAD；精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据） |
 | 验证快照 HEAD（`verification_report.json` 的 `git.head`） | `7a790a7fbefac21e69b12974d786ee2d70935cdd` |
 | 主要技术证据提交 | `7a790a7fbefac21e69b12974d786ee2d70935cdd` |
 | FIX-01 最终开发 HEAD | `74f77af2eca7b81d2d181afb4d8d58d8c0731647` |

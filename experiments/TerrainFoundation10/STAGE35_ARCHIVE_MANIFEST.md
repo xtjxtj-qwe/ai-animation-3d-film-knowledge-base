@@ -21,8 +21,8 @@
 | 验证快照 HEAD（`verification_report.json` 的 `git.head`） | `7a790a7fbefac21e69b12974d786ee2d70935cdd` |
 | WP-07 复跑与 HEAD 回填提交 | `823f6ea4fc8601b8695ebb65ad91b6d413efc4f5` |
 | 归档提交信息 | `archive(stage35): preserve ERO-07 accepted deliverables` |
-| 归档提交（SHA） | 待 SHA 回填提交写入（精确值以 `git rev-parse origin/archive/stage35-ero-07` 为准） |
-| 最终归档 HEAD | SHA 回填提交（精确值以 `git rev-parse origin/archive/stage35-ero-07` 为准） |
+| 归档提交（SHA） | `db7705d2b52a15cd825e4a313f829c156b3d63fc` |
+| 最终归档 HEAD | SHA 回填提交（父提交 `db7705d2b52a…`；精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据） |
 | GAP 状态 | GAP-215～224 全部 **OPEN**；历史 GAP 全部 OPEN，未关闭/合并/重编号 |
 
 ## 2. 核心产物 SHA256
