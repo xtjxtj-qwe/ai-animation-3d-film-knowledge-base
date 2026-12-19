@@ -2,7 +2,7 @@
 
 > 任务：`TASK-STAGE25-OFFICIAL-ARCHIVE-01` ｜ 日期：2026-12-20 ｜ 执行者：Doubao MainAgent
 > 归档分支：`archive/stage25-bridge-foundation-01` ｜ 归档版本：`stage25-bridge-foundation-01`
-> 正式归档提交 SHA：`ee65e880a629ec72e1a1c0f09039d6e34302c9f2` ｜ 最终归档 HEAD：元数据同步提交（commit2；精确 SHA 由远程分支 HEAD 与 WP-08 自检/最终交付记录）
+> 正式归档提交 SHA：`ee65e880a629ec72e1a1c0f09039d6e34302c9f2` ｜ 最终归档 HEAD：后续元数据/Manifest 同步提交（最终 HEAD 以远程分支 `refs/heads/archive/stage25-bridge-foundation-01` 为准；精确 SHA 由 WP-08 自检/最终交付记录）
 
 ## 1. 证据目录结构
 
@@ -73,4 +73,4 @@ experiments/Stage25OfficialArchive/
 ## 5. 未执行项目证据说明
 
 - `stage25_export_model_dump.mjs`、`stage25_capture_animations.mjs`：`NOT_RUN`；原因见验证报告 §4；未将其写成 PASS。
-- WP-08 归档后远程自检：将在 commit1 推送、commit2 元数据同步推送后执行 `git ls-remote origin`、从远程归档分支重新读取 Manifest/文件并比对哈希、核对分支/保护状态；结果记录于最终交付回复（不为此追加第三提交，遵守两阶段归档流程）。
+- WP-08 归档后远程自检：在正式归档提交及后续元数据/Manifest 哈希基准同步提交推送后执行 `git ls-remote origin`、从远程归档分支重新读取 Manifest/文件并比对 Git blob 哈希、核对分支/保护状态；结果记录于最终交付回复与自检记录（不追加自引用提交）。

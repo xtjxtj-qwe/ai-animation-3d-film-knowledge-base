@@ -2,7 +2,7 @@
 
 > 任务：`TASK-STAGE25-OFFICIAL-ARCHIVE-01`（WP-03 归档前定点回归） ｜ 日期：2026-12-20 ｜ 执行者：Doubao MainAgent
 > 被审核/归档基线：`audit/stage25-independent-review-02` @ `e062df6bbb65f604b4815eb2c83dd9c250714d43`
-> 归档分支：`archive/stage25-bridge-foundation-01` ｜ 正式归档提交 SHA：`ee65e880a629ec72e1a1c0f09039d6e34302c9f2` ｜ 最终归档 HEAD：元数据同步提交（commit2；精确 SHA 由远程分支 HEAD 与 WP-08 自检/最终交付记录）
+> 归档分支：`archive/stage25-bridge-foundation-01` ｜ 正式归档提交 SHA：`ee65e880a629ec72e1a1c0f09039d6e34302c9f2` ｜ 最终归档 HEAD：后续元数据/Manifest 同步提交（精确 SHA 由远程分支 HEAD 与 WP-08 自检/最终交付记录）
 
 ## 1. 环境与工具版本
 

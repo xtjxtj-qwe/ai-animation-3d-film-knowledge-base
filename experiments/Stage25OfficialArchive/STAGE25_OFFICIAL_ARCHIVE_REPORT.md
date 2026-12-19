@@ -1,7 +1,7 @@
 # Stage 25 正式归档报告（STAGE25_OFFICIAL_ARCHIVE_REPORT）
 
 > 任务：`TASK-STAGE25-OFFICIAL-ARCHIVE-01` ｜ 阶段：Stage 25（BRDG-09～14 桥梁基础第三阶段） ｜ 归档日期：2026-12-20（Asia/Shanghai） ｜ 归档者：Doubao MainAgent（执行归档 Agent）
-> 归档状态：**已正式归档（两阶段：commit1 正式归档提交 `ee65e880a629ec72e1a1c0f09039d6e34302c9f2` + commit2 元数据同步提交）**
+> 归档状态：**已正式归档（正式归档提交 commit1 `ee65e880a629ec72e1a1c0f09039d6e34302c9f2` + 后续元数据/Manifest 同步提交；最终 HEAD 以远程分支为准）**
 > 最终结论（目标）：**`ARCHIVE_COMPLETED_WITH_DISCLOSED_LIMITATIONS`**（与第二轮独立审核 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS` 一致；带已披露的真实性与范围限制归档）
 
 ## 1. 归档基线与 Git 标识
@@ -19,17 +19,17 @@
 | `main` 基线（未修改） | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` |
 | Stage 25 正式归档分支 | `archive/stage25-bridge-foundation-01`（从第二轮独立审核 HEAD `e062df6…` 创建，未 force push） |
 | 正式归档提交 SHA（commit1） | `ee65e880a629ec72e1a1c0f09039d6e34302c9f2` |
-| 最终归档 HEAD（commit2 元数据同步提交） | 元数据同步提交（commit2）；精确 SHA 以远程 `refs/heads/archive/stage25-bridge-foundation-01` HEAD 与 WP-08 远程自检/最终交付报告为准（Git 提交内容不能自引用自身 SHA） |
+| 最终归档 HEAD（后续元数据同步提交） | 后续元数据/Manifest 同步提交；精确 SHA 以远程 `refs/heads/archive/stage25-bridge-foundation-01` HEAD 与 WP-08 远程自检/最终交付报告为准（Git 提交内容不能自引用自身 SHA） |
 | 归档版本标识 | `stage25-bridge-foundation-01` |
 | 归档分支创建前 `git ls-remote origin` 核验 | `archive/stage25-bridge-foundation-01` 不存在；上述固定基线 SHA 与任务书完全一致 |
 
-归档分支策略：归档分支以第二轮独立审核提交 `e062df6bbb65f604b4815eb2c83dd9c250714d43` 为基础；采用两阶段提交——commit1 冻结文档修正、归档报告、Manifest、验证证据；推送并记录 commit1 实际 SHA 后，commit2 仅同步归档状态与 commit1 实际 SHA 元数据并重生成 Manifest，不改变课程原始资产；不修改 `main`、Stage 24、Stage 35、GAP、两轮独立审核报告、FIX-01 报告与原始模型/视频/截图；不启动 Stage 36。
+归档分支策略：归档分支以第二轮独立审核提交 `e062df6bbb65f604b4815eb2c83dd9c250714d43` 为基础；采用分阶段提交——commit1 冻结文档修正、归档报告、Manifest、验证证据；推送并记录 commit1 实际 SHA 后，后续元数据同步提交补齐归档状态与 commit1 实际 SHA，并将 Manifest 哈希基准规范为 Git blob 字节后重新生成 Manifest；所有后续提交均不改变课程原始资产；不修改 `main`、Stage 24、Stage 35、GAP、两轮独立审核报告、FIX-01 报告与原始模型/视频/截图；不启动 Stage 36。
 
 ## 2. 归档前修正（WP-01）
 
 | 编号 | 文件 | 修正内容 | 边界确认 |
 |------|------|----------|----------|
-| F-ARCH-01 | `experiments/BridgeFoundation01/knowledge/stage25/README.md` 及直接相关状态索引（`BRDG_01_14_TOTAL_INDEX.md`、`experiments/BridgeFoundation01/README.md`、`STAGE25_REPORT.md`、根 `README.md`） | 状态明确区分“开发完成 → 第二轮独立审核完成（`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，`audit/stage25-independent-review-02` @ `e062df6…`）→ 正式归档”。归档前阶段写“正式归档进行中/归档分支 `archive/stage25-bridge-foundation-01`/最终提交 SHA 待回填”；commit2 元数据同步后写“已正式归档”并回填 commit1 实际 SHA。 | 不混淆开发、审核、归档三状态；Stage 24 文字保持 `REVIEW_STATUS_UNVERIFIED` 未动；物理/工程等级未升级 |
+| F-ARCH-01 | `experiments/BridgeFoundation01/knowledge/stage25/README.md` 及直接相关状态索引（`BRDG_01_14_TOTAL_INDEX.md`、`experiments/BridgeFoundation01/README.md`、`STAGE25_REPORT.md`、根 `README.md`） | 状态明确区分“开发完成 → 第二轮独立审核完成（`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，`audit/stage25-independent-review-02` @ `e062df6…`）→ 正式归档”。归档前阶段写“正式归档进行中/归档分支 `archive/stage25-bridge-foundation-01`/最终提交 SHA 待回填”；后续元数据同步后写“已正式归档”并回填 commit1 实际 SHA。 | 不混淆开发、审核、归档三状态；Stage 24 文字保持 `REVIEW_STATUS_UNVERIFIED` 未动；物理/工程等级未升级 |
 | F-ARCH-02 | `experiments/BridgeFoundation01/knowledge/stage25/BRDG-13_桥梁结构展示动画.md`、`experiments/BridgeFoundation01/lessons/BRDG-13_桥梁结构展示动画.md` | 修正镜头行为文案：关闭镜头运动后 `camera_override_defined=false`，时间轴不再覆盖相机，但相机**不会自动复位**，停留在最后一次 override 位姿，需点击视图按钮（`setView`）或切换场景复位；删除“自动切到独立用户轨道视角”的不准确表述。 | 仅改文案，不修改 `src/scenes/stage25_scene.js` 行为；未发现与课程目标冲突，不新增/关闭/重编号 GAP |
 | F-ARCH-03 | `experiments/BridgeFoundation01/src/validation/stage25_checks.js` L587（PASS detail 文案）及相关测试断言 | C06 文案系数说明更正为源码实际 `×1.5 平滑系数 + 5 mm`；校验逻辑 `*1.5`、`+5 mm` 保持不变；确认 Stage 25 文档/测试无旧错误倍数残留（历史审核报告中引用的旧错误文案作为历史证据原样保留）。 | 只改文案/注释，不放宽校验逻辑 |
 
