@@ -1433,3 +1433,16 @@
 - 适用技术版本：Node v22.23.4；Three.js r160.1（本地 vendored）；Blender 未安装、实际导入 NOT_RUN；CISM/Glimmer 未安装。
 - 状态与边界：真实性保持 **P2_TEACHING_APPROXIMATION**；三项 NOT_RUN（原始 V12、V12-CISM、Blender 实际导入）如实披露；未做真实冰川数据标定；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；main `2e090561…` 与 Stage32 `b4a9de7d…` 未改；M1–M5 核心方程、V12 数值结果、M6 校验器实现未改。最终建议仅为验收准备结论，不构成归档批准；提交后停止等待独立审核。
 - 实际项目验证：否（审计/整理轮；自动化一致性证据不代表物理验证）。
+
+## 2026-12-19（Stage 33 · ERO-05 · 正式归档 TASK-STAGE33-05）
+
+- 变更类型：正式归档（仅同步阶段状态、实验 README、全局索引 §53、路线图、AGENT_USAGE、验收准备报告与归档报告；**不开发新模型、不改核心方程/数值、不重跑测试、不关闭 GAP、不启动 Stage34**）
+- 归档分支：`learning/terrain-foundation-08`（Stage33 主研究分支，延续 Stage30–32 归档分支命名惯例；该分支原 HEAD `65acd95` 为归档前基线 `0c5c308` 的直系祖先，以 `--ff-only` 快进纳入全部已审核历史，未覆盖/强推/改写提交）；归档前基线（最终验收准备 HEAD）`0c5c3088e338d8363bb68dfd2976f97c917d590b`；实验目录 `experiments/TerrainFoundation08/`
+- 正式验收结论：`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；归档日期 2026-12-19；归档前历史状态：开发完成 / TASK-STAGE33-04 最终验收准备完成 / 等待独立审核（未正式归档）。
+- 归档提交：`docs(stage33): formally archive ERO-05 glacier dynamics`（SHA 在归档提交产生后由后续回填提交写入；回填提交为分支最终 HEAD，以远程分支 ref 的 `git rev-parse` 为唯一判定依据，不在文档中预写自引用 SHA）。
+- 归档依据（沿用已审核证据，**非本归档任务重跑**）：全量 64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN（`2026-12-19T08:24:41.015Z`）；V12-BUELER-1D 32/32 PASS；V12-CISM / 原始 V12 / Blender 实际导入 NOT_RUN；M6 数据层 9 组 PASS、双端一致性 8 组 PASS、Blender 静态/数据 2 PASS + 1 NOT_RUN、Three.js 浏览器烟测 20/20 PASS；M6 载荷 SHA `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。验收矩阵 `STAGE33_FINAL_ACCEPTANCE_MATRIX.md`（六层证据分级）、开放项 `STAGE33_FINAL_OPEN_ITEMS.md`（无 BLOCKER）、验收准备报告 `STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`。
+- 变更内容：实验 `README.md` 状态改为正式归档并新增 §6 归档记录；全局 `INDEX.md` §53 标题/首段/§53.2 更新、新增 §53.3 正式归档、全局两处状态行同步；`AGENT_USAGE.md` §7 明确 Stage33 已归档、后续只读引用；路线图 V3.x 追加 Stage33 归档条；新增 `STAGE33_ARCHIVE_REPORT.md`（归档分支/基线/提交/日期/结论/真实性/文件清单/GAP/NOT_RUN/保护核验/差异摘要）。
+- 真实性等级：保持 **P2_TEACHING_APPROXIMATION**，不升级 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。归档不意味着完成真实冰川预测/标定/同化、CISM/Glimmer 对照、Blender 实际导入、Cycles 渲染、外部科学专家审阅，或所有 GAP 解决。
+- GAP 状态：所有历史 GAP 保持 OPEN，未关闭/合并/重编号/删除；Cycles 归 FUTURE_LEARNING，不因归档强制安装执行。
+- 保护核验：`main` `2e090561…` 未改；Stage26～32 归档与 Stage28 原始文档未改；M1–M5 核心方程/数值、V12 数值、M6 契约/Schema/双端校验器未改；未删测试/降断言/改统计；未安装 CISM/Blender；未启动 Stage34。
+- 后续入口：Stage33 归档成果只读引用，后续学习不得擅自修改；Stage34 未启动。归档完成后停止，等待独立审核。

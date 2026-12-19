@@ -2800,7 +2800,7 @@ python validation/run_scene_tests.py                        # A–E 五组测试
 
 ### 48.3 课程体系、GAP 与边界
 
-- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30（ERO-02）已于 2026-12-17 通过审核并正式归档（见 §50），Stage 31（ERO-03）已于 2026-12-17 通过技术验收并正式归档（见 §51），Stage 32（ERO-04）已于 2026-12-17 通过技术验收并正式归档（见 §52），Stage 33 当前为开发完成、等待独立审核（见 §53），Stage 34 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
+- 五层：L1 基础原理（ERO-01）→ L2/L3 单一过程/搬运沉积（ERO-02～06）→ L4 复杂演化（ERO-03/05/06）→ L5 三维动画（ERO-07）；Stage 29（ERO-01）已于 2026-12-17 通过独立审核并正式归档（见 §49），Stage 30（ERO-02）已于 2026-12-17 通过审核并正式归档（见 §50），Stage 31（ERO-03）已于 2026-12-17 通过技术验收并正式归档（见 §51），Stage 32（ERO-04）已于 2026-12-17 通过技术验收并正式归档（见 §52），Stage 33（ERO-05）已于 2026-12-19 通过技术验收并正式归档（见 §53，结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，真实性 P2_TEACHING_APPROXIMATION），Stage 34 及后续对应阶段**仍未启动**；Stage 28 内部 28-R1 完成，28-R2 等待独立审核，28-R3 不启动。
 - **新增 GAP-191～200 全部 OPEN**（侵蚀核心求解器/数据契约与质量账本、非等距 dx/dy 算法、水力基准、重力失稳、风蚀、冰川/海岸、三维表达、参数台账、工具许可/环境、真实性自动治理）；**GAP-182～190 及历史 GAP 均保持 OPEN**，不关闭/不合并/不重编号。
 - 保护：未修改 `main`（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）、未修改/覆盖 Stage 23～27 归档成果、未新建仓库、未写核心代码/侵蚀引擎/Demo、未把植被/道路/隧道/建筑/桥梁工程耦合混入；与 Stage 26/27 关联为只读初始条件与数据契约，与机械/桥梁通用模块仅保留未来接口关联，不迁移其工程/运动学等级。
 
@@ -2853,7 +2853,7 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 ### 50.2 GAP、保护与边界
 
 - 新增 **GAP-208～214 全部 OPEN**（产流/契约字段、侵蚀/输沙求解器与参数、河岸侧蚀/曲流、工具运行与许可、三维动画契约、泥沙供应/参数场、非等距多过程耦合）；**GAP-182～207 及历史 GAP 全部保持 OPEN**。
-- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；Stage 30 已通过审核并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 31 已通过技术验收并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 32 已通过技术验收并正式归档（2026-12-17，见 §52，仅同步状态与索引，不改统计口径）；Stage 33 当前状态见 §53，未启动 Stage 34。
+- 保护：未修改 `main`（保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`）；未修改 Stage 26/27/28/29；Stage 29 归档提交 `ac61dabbaf710233470267dbb91a32dc57e4b43f` 未改；3 个用户 `.miora` 未提交；Stage 30 已通过审核并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 31 已通过技术验收并正式归档（2026-12-17，仅同步状态与索引，不改统计口径）；Stage 32 已通过技术验收并正式归档（2026-12-17，见 §52，仅同步状态与索引，不改统计口径）；Stage 33 已通过技术验收并正式归档（2026-12-19，见 §53，仅同步状态与索引，不改统计口径）；未启动 Stage 34。
 - 边界：严禁声称已实现真实水力侵蚀/河流地貌演化/泥沙输运/通过物理验证；高度变化≠泥沙输运量（需 Stage 29 `massLedger` 的 \((1-\lambda)\) 换算）；不能通过修改高度贴图声称完成真实水力侵蚀。
 - 证据入口：`experiments/TerrainFoundation05/README.md`、`STAGE30_REPORT.md`、`STAGE30_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`validation/stage30_docs_check.json`。
 
@@ -2902,9 +2902,9 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - TERR 统计口径不变：Stage32 归档**不改变** `13 / 7 / 0 / 6`，ERO-04 不计为已完成课程。
 - 证据入口：`experiments/TerrainFoundation07/README.md`、`STAGE32_REPORT.md`、`STAGE32_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`logs/stage32_tests.log`、`logs/stage32_render.log`。归档完成后停止，等待独立审核。
 
-## 53. 第三十三阶段 · 冰川运动与冰川侵蚀（Stage 33 / ERO-05，V12 + M6，开发中 / 等待独立审核）
+## 53. 第三十三阶段 · 冰川运动与冰川侵蚀（Stage 33 / ERO-05，V12 + M6，已通过技术验收 / 正式归档）
 
-> 前序分支 `learning/terrain-foundation-08-v12-m6-01`，审核基线 HEAD `9591f0604ea81089883387b13ad6b96d80e731b0`；M6 FIX-01 分支 `learning/terrain-foundation-08-v12-m6-fix01`，审核基线 `c57909f9afbdaeff5ed60100037b257bd7f6dd14`；FIX-02 分支 `learning/terrain-foundation-08-v12-m6-fix02`；FIX-03 分支 `learning/terrain-foundation-08-v12-m6-fix03-final`；FIX-04 分支 `learning/terrain-foundation-08-v12-m6-fix04-final`；FIX-05 分支 `learning/terrain-foundation-08-v12-m6-fix05-final`（基线 `2317cf3a061439742110799794c3115ba2158268`）；本轮最终验收准备分支 `learning/terrain-foundation-08-final-acceptance-prep`（基线 `905cfc2ca30657ccadf21e08e713b97f02127d93`）；实验目录 `experiments/TerrainFoundation08/`。阶段状态：**M1–M5 教学求解器与 M1–M5 的 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、原始 V12 NOT_RUN；M6 真实数据动态可视化原型完成，并完成 FIX-01～FIX-05 校验加固；TASK-STAGE33-04 整体最终验收准备完成（验收矩阵 + 开放项 + 建议报告 + 全量证据复跑），建议 `READY_WITH_DISCLOSED_LIMITATIONS`（非归档批准）；等待独立审核；不归档、不启动 Stage34**。真实性保持 **P2_TEACHING_APPROXIMATION**，不是 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+> 分支 `learning/terrain-foundation-08`（Stage33 正式归档分支；源于 Stage32 归档 `b4a9de7d`）；实验目录 `experiments/TerrainFoundation08/`。**正式验收结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；技术验收通过并正式归档（归档日期 2026-12-19；归档前历史状态：开发完成 / 已完成 TASK-STAGE33-04 整体最终验收准备 / 等待独立审核（未正式归档））**；归档前基线（最终验收准备 HEAD）`0c5c3088e338d8363bb68dfd2976f97c917d590b`；归档提交 `docs(stage33): formally archive ERO-05 glacier dynamics`（SHA 在归档提交产生后回填，回填提交为分支最终 HEAD，以远程 ref 的 `git rev-parse` 为唯一判定依据）。前序分支 `learning/terrain-foundation-08-final-acceptance-prep`（基线 `905cfc2ca30657ccadf21e08e713b97f02127d93`）、`…v12-m6-fix05-final`（基线 `2317cf3a061439742110799794c3115ba2158268`）、`…fix04-final`、`…fix03-final`、`…fix02`、`…fix01`、`…m6-01`（审核基线 `9591f0604ea81089883387b13ad6b96d80e731b0`）。阶段状态：**M1–M5 教学求解器与 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、原始 V12 NOT_RUN；M6 真实数据动态可视化原型完成并完成 FIX-01～FIX-05 校验加固；TASK-STAGE33-04 最终验收准备完成；TASK-STAGE33-05 正式归档完成**。归档不代表完成真实冰川预测/标定/CISM 对照/Blender 实际导入/Cycles 渲染/外部科学专家审阅；不启动 Stage34。真实性保持 **P2_TEACHING_APPROXIMATION**，不是 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
 
 ### 53.1 交付与验证证据
 
@@ -2919,5 +2919,13 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - 能力边界：P2 教学近似；未标定、未做真实冰川数据同化、未运行 CISM/Glimmer、未做 Blender 实渲染或影视级成片 QC。冰碛/沉积为概念账本，非真实沉积动力学；显示垂直夸张与侵蚀/沉积柱归一化只用于可见性，不改物理值。
 - GAP：所有历史 GAP 保持 **OPEN**，未关闭/合并/重编号；V12、M6、FIX-01～FIX-05 进展写入 `STAGE33_GAP.md` §11/§12/§13/§14/§15/§16，TASK-STAGE33-04 审计进展写入 §16b。
 - TASK-STAGE33-04 最终验收准备：统一验收矩阵 `STAGE33_FINAL_ACCEPTANCE_MATRIX.md`（12 部分、六层证据分级）、开放项 `STAGE33_FINAL_OPEN_ITEMS.md`（当前无 BLOCKER）、建议 `STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`（`READY_WITH_DISCLOSED_LIMITATIONS`）；本轮 5 测试入口真实复跑，64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN（`2026-12-19T08:24:41.015Z`），M6 载荷 SHA `dd1a32a9…` 一致，NOT_RUN 如实保留。不得复制历史结果冒充本轮。
-- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；Stage26～32 归档与 Stage28 原始文档未修改；M1–M5 求解器核心方程/算法与 V12 数值结果未改；M6 双端校验器实现未改；未降低断言/删测试/改口径；未启动 Stage34，未归档 Stage33。
-- 证据入口：`experiments/TerrainFoundation08/README.md`、`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`～`STAGE33_FIX05_REPORT.md`、`STAGE33_TEST_REPORT.md`、`STAGE33_GAP.md`、`STAGE33_FINAL_ACCEPTANCE_MATRIX.md`、`STAGE33_FINAL_OPEN_ITEMS.md`、`STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`、`outputs/m6_dual_validation_log.json`、`outputs/visualization/viewer_evidence/`。提交后停止，等待独立审核。
+- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；Stage26～32 归档与 Stage28 原始文档未修改；M1–M5 求解器核心方程/算法与 V12 数值结果未改；M6 双端校验器实现未改；未降低断言/删测试/改口径；未启动 Stage34。Stage33 已于 2026-12-19 由 TASK-STAGE33-05 正式归档，详见 §53.3。
+
+### 53.3 正式归档（TASK-STAGE33-05，2026-12-19）
+
+- 正式验收结论：`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；真实性 **P2_TEACHING_APPROXIMATION**（不升级）。归档分支 `learning/terrain-foundation-08`（原 HEAD `65acd95` 为归档前基线 `0c5c308` 的直系祖先，以 `--ff-only` 快进纳入全部已审核历史，未覆盖/强推/改写提交）；归档提交 `docs(stage33): formally archive ERO-05 glacier dynamics`（SHA 在归档提交产生后回填；回填提交为分支最终 HEAD，以远程 ref `git rev-parse` 为唯一判定依据）。
+- 沿用已审核证据（**非归档任务重跑**）：全量 64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN（`2026-12-19T08:24:41.015Z`）；V12-BUELER-1D 32/32 PASS；V12-CISM / 原始 V12 / Blender 实际导入 NOT_RUN；M6 9 组 PASS、双端 8 组 PASS、Blender 静态/数据 2 PASS + 1 NOT_RUN、Three.js 烟测 20/20 PASS；M6 载荷 SHA `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
+- 必须披露限制：真实冰川数据标定/同化/对照未完成；CISM/Glimmer 独立对照未运行；Blender 实际导入未运行；Cycles 深入学习与渲染未完成（FUTURE_LEARNING）；严格全局稳定性证明未完成；完整 2D SIA 求解器未完成；真实沉积动力学未完成；外部科学专家审阅未完成。
+- GAP：所有历史 GAP 保持 OPEN，未关闭/合并/重编号/删除；开放项分类见 `STAGE33_FINAL_OPEN_ITEMS.md`（当前无 BLOCKER）。归档报告 `STAGE33_ARCHIVE_REPORT.md`。
+- 保护核验：`main` `2e090561…`、Stage26～32 归档与 Stage28 原始文档未改；M1–M5 核心方程/数值、V12 数值、M6 校验器未改；未安装 CISM/Blender；Stage34 未启动。
+- 证据入口：`experiments/TerrainFoundation08/README.md`、`STAGE33_ARCHIVE_REPORT.md`、`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`～`STAGE33_FIX05_REPORT.md`、`STAGE33_TEST_REPORT.md`、`STAGE33_GAP.md`、`STAGE33_FINAL_ACCEPTANCE_MATRIX.md`、`STAGE33_FINAL_OPEN_ITEMS.md`、`STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`、`outputs/m6_dual_validation_log.json`、`outputs/visualization/viewer_evidence/`。归档完成后停止，等待独立审核。

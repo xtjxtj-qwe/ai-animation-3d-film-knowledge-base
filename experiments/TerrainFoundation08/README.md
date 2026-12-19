@@ -1,8 +1,8 @@
 # Stage 33 · ERO-05 冰川运动与冰川侵蚀
 
-> 分支：`learning/terrain-foundation-08-final-acceptance-prep`（整体最终验收准备与证据审计；基线 `905cfc2c`；前序分支 `learning/terrain-foundation-08-v12-m6-fix05-final`、`…fix04-final`、`…fix03-final`、`…fix02`、`…fix01`、`…m6-01`；主研究分支 `learning/terrain-foundation-08` 源于 Stage32 归档 `b4a9de7`）
-> 阶段状态：**核心求解器 + M1–M5 教学模块已实现并通过自动化验证；M1–M5 的 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、原始 V12 NOT_RUN；M6 真实数据动态可视化原型完成，M6 FIX-01～FIX-05 校验加固完成；TASK-STAGE33-04 整体最终验收准备完成（验收矩阵 + 开放项 + 建议报告 + 全量证据复跑）；等待独立审核；不归档、不启动 Stage34**
-> 真实性等级：**P2_TEACHING_APPROXIMATION**（教学近似，未标定，未做物理验证，不宣称 `PHYSICS_VALIDATED`）。研究/设计文档保留 R0_RESEARCH 归属说明。
+> 分支：`learning/terrain-foundation-08`（Stage33 正式归档分支；源于 Stage32 归档 `b4a9de7`；归档前基线 `0c5c3088e338d8363bb68dfd2976f97c917d590b`，即已审核的最终验收准备 HEAD；前序分支 `learning/terrain-foundation-08-final-acceptance-prep`、`…v12-m6-fix05-final`、`…fix04-final`、`…fix03-final`、`…fix02`、`…fix01`、`…m6-01`）
+> 阶段状态：**已通过正式验收并正式归档（归档日期 2026-12-19；正式验收结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`）**。核心求解器 + M1–M5 教学模块已实现并通过自动化验证；M1–M5 的 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、原始 V12 NOT_RUN；M6 真实数据动态可视化原型完成，M6 FIX-01～FIX-05 校验加固完成；TASK-STAGE33-04 整体最终验收准备完成。归档不等于完成真实冰川预测/标定/CISM 对照/Blender 实际导入/Cycles 渲染/外部科学专家审阅；所有历史 GAP 保持 OPEN；不启动 Stage34。
+> 真实性等级：**P2_TEACHING_APPROXIMATION**（教学近似，未标定，未做物理验证，不宣称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`）。研究/设计文档保留 R0_RESEARCH 归属说明。
 > 本阶段性质：可运行教学数据模型（1D SIA/Glen + SMB + 滑动 + 侵蚀 + 概念沉积账）；**不是**冰川外观 Demo、**不是**高阶冰流模型、**不是**工程/海平面预测。
 
 ## 1. 本轮交付范围
@@ -118,9 +118,21 @@ experiments/TerrainFoundation08/
                   viewer_evidence/})
 ```
 
-## 6. 完成与停止条件
+## 6. 正式归档记录（TASK-STAGE33-05）
+
+> 本节记录正式归档事件，与 §7「完成与停止条件」的历史交付口径区分；归档日期 2026-12-19。
+
+- 正式验收结论：`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；真实性：**P2_TEACHING_APPROXIMATION**（不升级为 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`）。
+- 归档分支：`learning/terrain-foundation-08`（Stage33 主研究分支，延续 Stage30–32 归档分支命名惯例；该分支原 HEAD `65acd95` 为归档前基线 `0c5c308` 的直系祖先，以 `--ff-only` 快进纳入全部已审核历史，未覆盖/强推/改写提交）。
+- 归档前基线：`0c5c3088e338d8363bb68dfd2976f97c917d590b`（最终验收准备 HEAD，含 FIX-01 Git 交付记录校正）。
+- 归档提交：`docs(stage33): formally archive ERO-05 glacier dynamics`（SHA 在归档提交产生后回填；回填提交为分支最终 HEAD，以远程分支 ref 的 `git rev-parse` 为唯一判定依据，不在文档中预写自引用 SHA）。
+- 沿用已审核证据（**非本归档任务重跑**）：全量 64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN；V12-BUELER-1D 32/32 PASS；V12-CISM / 原始 V12 / Blender 实际导入 NOT_RUN；M6 9 组 PASS、双端 8 组 PASS、Blender 静态/数据 2 PASS + 1 NOT_RUN、Three.js 浏览器烟测 20/20 PASS；M6 载荷 SHA `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
+- 历史 GAP 全部保持 OPEN；未关闭/合并/重编号；开放项见 `STAGE33_FINAL_OPEN_ITEMS.md`（无 BLOCKER、NON_BLOCKING 与 FUTURE_LEARNING 分类；Cycles 归 FUTURE_LEARNING）。
+- 保护核验：`main` `2e090561…`、Stage26–32 归档与 Stage28 原始文档未改；M1–M5 核心方程/数值、V12 数值、M6 契约/Schema/双端校验器未改；未删测试/降断言/改统计；未安装 CISM/Blender；未启动 Stage34。
+
+## 7. 完成与停止条件
 
 - 1D SIA/Glen 核心、SMB、滑动、侵蚀、概念沉积账本全部实现；四账本闭合可查；1D/2D 通量方向正确；非整除终止精确、完整离散 Jacobian（滑动五点 i±2）稳定性 + 共享边界 + 自适应子步、stride 四账本互核、V8 三组经验自收敛指标 4.22（非理论阶）、时间序列账本逐帧一致；FIX-06 完成 β 有限非负契约与正反馈放大因子口径更正；V12-BUELER-1D 32 项 PASS，V12-CISM 与原始 V12 占位 NOT_RUN；M6 可视化与浏览器烟测完成；M6 FIX-01 消除静默补零与契约冲突，FIX-02 锁定 JS/Python 双端通道身份、来源、时间与插值校验，FIX-03-final 加固 Python 异常安全、逐通道来源策略与时间元数据并新增 13 类共享负向样本，FIX-04-final 对齐 Python/Schema 契约、修复超大整数异常并将布局统一到唯一身份源，FIX-05-final 对齐整数字段 JS/Python 有限 Number 边界并新增 4 类超大整数样本，Blender 实际导入仍 NOT_RUN；最终全量 64 项中 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN；示例确定性可复现，M6 载荷 SHA `dd1a32a9…`。
 - 稳定性判据明确定位为**经验性保守步长控制策略**：`dt≤min(safety·2/R_max, source_dt_cap)`；`source_dt_cap=1/β` 仅为显式源项保守时间分辨率上限，β>0 时 `1+βdt>1` 是正反馈增长，不称防振荡或无条件稳定。非对称 Jacobian/复特征值可能、min 分支与边界耦合下非严格充分，适用范围由独立完整 Jacobian 与时间步扫描实证。
 - 未实现/未运行：原始 V12 整体定义（Bueler/Glimmer 完整对照，NOT_RUN；Bueler 子项已单独 PASS）、CISM/Glimmer 独立模型（NOT_RUN）、Blender 实渲染、严格全局稳定性证明、完整二维 SIA 求解器（仅方向函数）、真实沉积动力学、参数标定、高阶冰流、真实冰川数据对照。
-- 提交并推送后**立即停止，等待独立审核**。本轮完成 ≠ Stage33 技术验收通过、≠冰川物理被验证、≠获得启动 Stage34 或归档 Stage33 的授权。所有历史 GAP 保持 OPEN。
+- 提交并推送后**立即停止，等待独立审核**。本条为历史交付口径（TASK-STAGE33-04 及之前）；Stage33 已由 TASK-STAGE33-05 完成正式归档，见 §6。归档 ≠ 冰川物理被验证、≠ 获得启动 Stage34 的授权。所有历史 GAP 保持 OPEN。

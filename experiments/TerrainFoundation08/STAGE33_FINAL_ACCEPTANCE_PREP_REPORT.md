@@ -1,7 +1,7 @@
 # Stage33 · ERO-05 整体最终验收准备报告
 
-> 任务：`TASK-STAGE33-04`（整体最终验收准备与证据审计）｜阶段状态：**开发中 / 最终验收准备**｜真实性：**P2_TEACHING_APPROXIMATION**
-> 本报告是**验收准备**报告，不是正式验收通过报告，不构成归档批准。
+> 任务：`TASK-STAGE33-04`（整体最终验收准备与证据审计）｜阶段状态：**已通过正式验收并正式归档（2026-12-19，见 §11）**｜真实性：**P2_TEACHING_APPROXIMATION**
+> 本报告本体是 `TASK-STAGE33-04` 的**验收准备**报告，不是正式验收通过报告；正式验收与归档事件由 `TASK-STAGE33-05` 在 §11 记录，二者为不同事件，不得混同。正式归档不构成物理验证。
 > Git：仓库 `xtjxtj-qwe/ai-animation-3d-film-knowledge-base`；基线分支 `learning/terrain-foundation-08-v12-m6-fix05-final` @ `905cfc2ca30657ccadf21e08e713b97f02127d93`（本轮开始前已核对远程 HEAD 完全一致）；工作分支 `learning/terrain-foundation-08-final-acceptance-prep`；基线验证 `main=2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`、Stage32=`b4a9de7d637454105a6c7318a226e4d0f45a3625`。
 > 本轮全量回归时间 `2026-12-19T08:24:41.015Z` → **64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。
 
@@ -121,4 +121,12 @@
 
 ## 10. 停止条件
 
-推送分支后**立即停止，等待独立审核**。本轮完成 ≠ Stage33 技术验收通过、≠ 冰川物理被验证、≠ 获得启动 Stage34 或归档 Stage33 的授权。所有历史 GAP 保持 OPEN；三项 NOT_RUN 如实保留；真实性保持 `P2_TEACHING_APPROXIMATION`。
+推送分支后**立即停止，等待独立审核**。本节为 `TASK-STAGE33-04` 的历史停止口径；正式验收与归档事件见 §11。归档 ≠ 冰川物理被验证、≠ 获得启动 Stage34 的授权。所有历史 GAP 保持 OPEN；三项 NOT_RUN 如实保留；真实性保持 `P2_TEACHING_APPROXIMATION`。
+
+## 11. 正式验收与正式归档记录（TASK-STAGE33-05，2026-12-19）
+
+- 两个独立事件：① `TASK-STAGE33-04` 的最终验收准备建议 `READY_WITH_DISCLOSED_LIMITATIONS`（本报告 §1～§10，非通过报告）；② `TASK-STAGE33-05` 依据已完成的独立技术审核与最终验收准备审核，给出正式验收结论 **`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`** 并完成正式归档（归档日期 2026-12-19）。本节记录事件 ②，不改写事件 ① 的历史内容。
+- 归档分支：`learning/terrain-foundation-08`（Stage33 主研究分支，延续 Stage30–32 惯例）；归档前基线 `0c5c3088e338d8363bb68dfd2976f97c917d590b`；归档提交 `docs(stage33): formally archive ERO-05 glacier dynamics`（SHA 在归档提交产生后回填，回填提交为分支最终 HEAD，以远程 ref `git rev-parse` 为唯一判定依据）。
+- 真实性保持 `P2_TEACHING_APPROXIMATION`，不升级 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。归档不意味着完成真实冰川预测/标定/同化、CISM/Glimmer 对照、Blender 实际导入、Cycles 渲染、外部科学专家审阅或所有 GAP 解决。
+- 沿用已审核证据（非归档任务重跑；见本报告 §3）：全量 64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN；V12-BUELER-1D 32/32 PASS；V12-CISM / 原始 V12 / Blender 实际导入 NOT_RUN；M6 载荷 SHA `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
+- 历史 GAP 全部保持 OPEN；开放项分类见 `STAGE33_FINAL_OPEN_ITEMS.md`（无 BLOCKER；Cycles 归 FUTURE_LEARNING）。完整归档清单、限制披露与保护核验见 `STAGE33_ARCHIVE_REPORT.md`。
