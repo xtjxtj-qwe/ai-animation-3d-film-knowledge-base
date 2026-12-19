@@ -1335,3 +1335,23 @@
 |---|---|---|---|
 | 2026-12-17 | V2.6 | **TERRAIN-FOUNDATION-03 Stage 28 地貌侵蚀与沉积第一阶段：研究/课程设计完成，未写核心代码，未正式归档，等待独立审核**（`learning/terrain-foundation-03`，基线 `4de651edad276a6929c2a1520d9ae227efaaef53`，实验目录 `experiments/TerrainFoundation03/`）：六大知识模块（A 基本原理/高度场守恒、B 水力侵蚀与河流地貌、C 重力侵蚀与坡面运动、D 风力侵蚀与沉积、E 冰川与海岸侵蚀、F 三维表现）调研完成；成熟工具/GitHub 调研 14 项（Blender、Houdini HeightField、Gaea、World Machine、Landlab、Fastscape、Badlands、Three.js + BlenderGIS、WhiteboxTools、RichDEM、AeoLiS、iSOSIA、GOSPL；含官方/GitHub、许可证、维护、算法路线、DEM/动态/导出/Blender/Three.js/Remotion 集成与建议结论）；算法研究 7 种必需（Hydraulic、Thermal、Stream Power、Sediment Transport、Aeolian、Slope Failure、Glacial）+ Flow Routing/Coastal 补充，区分物理过程/经验模型/艺术近似；课程体系五层 + 7 门课程 ERO-01～07（每门 10 项要素）与建议后续 Stage 29～35；真实性 **R0_RESEARCH**（无新增模拟代码/Blender/Three.js 技术资产/物理验证；不提升为 PHYSICS_VALIDATED / ENGINEERING_VALIDATED）；**新增 GAP-191～200 全部 OPEN**，GAP-182～190 及历史 GAP 全部保持 OPEN；未修改 `main`、未修改/覆盖 Stage 23～27 归档成果、未写侵蚀引擎/Demo、未混入植被/道路/隧道工程耦合；文档一致性检查 `tests/check_stage28_docs.mjs` → `validation/stage28_docs_check.json`（文档检查不冒充技术测试）；详见 `experiments/TerrainFoundation03/README.md`、`STAGE28_RESEARCH.md`、`STAGE28_TOOLS.md`、`STAGE28_ALGORITHMS.md`、`STAGE28_CURRICULUM.md`、`STAGE28_ROADMAP.md`、`GAPS/STAGE28_GAP.md` 与 `TERRAIN_TOTAL_INDEX.md` | Stage 28 TERRAIN-FOUNDATION-03 |
 | 2026-12-17 | V2.7 | **TERRAIN-FOUNDATION-03 Stage 28 独立审核定点修正（TASK-01～05）：文档/引用/数值修正完成，仍待独立复审，未正式归档**：修正 `STAGE28_ALGORITHMS.md` 水力侵蚀水连续/悬移质质量/Exner 方程与变量/单位/源汇，补全粒子容量公式与 Meyer-Peter–Müller 无量纲—有量纲转换，核对 SPL/Bagnold/无限斜坡/Glen-SIA/CERC/一线模型公式与边界；区分图形学 Thermal Relaxation、地貌学热侵蚀/冻土融化与坡面重力再分配，ERO-03 更名为“坡面重力再分配与休止角松弛”；新增 `STAGE28_REFERENCES.md`（R-01～R-18：名称/作者/年份/DOI 或核验链接/支持公式/适用范围/算法章节关联）；修正 `STAGE28_RESEARCH.md` 非等距网格单格面积为由错误近似值改为 52,598.3443698 m²，并统一全网格面积 13,465,176.1586688 m² 与体积/质量口径；新增 C-17/C-18 引用与公式结构检查，文档/引用检查 18/18 PASS（仅结构一致性，不冒充物理验证）；GAP-191～200 与历史 GAP 全部保持 OPEN，未修改 `main`、Stage 26/27 归档目录，未写引擎/Demo、未启动 Stage 29；详见 `experiments/TerrainFoundation03/README.md`、`STAGE28_REFERENCES.md` 与 `validation/stage28_docs_check.json` | Stage 28 TERRAIN-FOUNDATION-03 |
+
+---
+
+## 2026-12-19（Stage 33 · ERO-05 · V12 独立解析验证与 M6 动态可视化）
+
+- 变更类型：新增（V12 拆分验证 / M6 真实数据可视化原型 / 全量回归 / 索引同步；不改历史 GAP 状态，不升级物理真实性等级）
+- 涉及条目：实验资产 `TerrainFoundation08`、ERO-05；不占 30 条领域条目计数，不改 Stage26～32 归档成果
+- 分支：`learning/terrain-foundation-08-v12-m6-01`；基线 `477705e24b87fd6eef09f21bd747b78296cb7493`；实现提交 `ec1a04d`
+- 变更内容：
+  - 新增 `src/physics/bueler.mjs` 与 `tests/v12_bueler_similarity.mjs`：实现 Bueler et al. 2005 Result 2 一维等温 SIA 相似解，完成 32/32 PASS 的初值、单位、误差范数、冰缘、体积、三网格与非法参数验证。`V12-BUELER-1D=PASS`。
+  - 新增 `STAGE33_V12_BUELER_VALIDATION.md` 与 `STAGE33_V12_CISM_RESEARCH.md`：量化冰缘钉扎误差主导；CISM 官方仓库/版本/许可/技术栈调研完成，明确 `V12-CISM=NOT_RUN`。原始 V12 占位保持 NOT_RUN，不冒充整体 PASS。
+  - 新增 `visualization/schema/VISUALIZATION_SCHEMA.json`、`exporters/export_visualization.mjs`、`blender/import_glacier.py`、`viewer/{index.html,app.js,vendor/three.module.js}` 与 `configs/example_m6_demo.json`：60 帧真实求解器数据驱动 Three.js 动态场景，含播放/时间轴/倍速/通道/相机/HUD；Blender 数据接口交付但未运行 Blender。
+  - 新增 `STAGE33_VISUALIZATION_DATA_CONTRACT.md` 与 `STAGE33_M6_VISUALIZATION.md`：13 通道、PHYSICS/CONCEPTUAL_LEDGER、cell/face 布局、插值标记、显示归一化与禁止表述写入契约。
+  - 更新 `tests/run_all.mjs`：注册 V12 与 M6 五组测试；新增独立浏览器烟测 `tests/m6_viewer_smoke.mjs`。
+  - 更新 `00_Overview/AGENT_USAGE.md`、`00_Overview/INDEX.md`、本 CHANGELOG 与 TerrainFoundation08 的 README/测试报告/GAP/数据契约。
+- 验证方式：全量 `node tests/run_all.mjs` **49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN**（原始 V12 占位与 V12-CISM NOT_RUN）；M6 数据层 29/29 PASS；浏览器烟测 20/20 PASS；M1/full 双跑 `deterministic=true`，M6 载荷两次生成 SHA 同为 `7ce9270cc88ede7c6ff5097f1360bf45b95bfd38a4df950d8624267eda4e8ef0`。
+- 证据：`outputs/visualization/viewer_evidence/` 含 3 张帧截图、3 张画布截图、30 帧源图与 `m6_demo_frame_step.mp4`（帧步进合成，非实时录屏、非成片）、`m6_viewer_smoke.json/.md`。
+- 适用技术版本：Node 22.23.4；Three.js 0.160.1（本地 vendored）；Chrome/Edge + ffmpeg 9.1（烟测/合成）；Bueler 2005 解析相似解。
+- 实际项目验证：否（解析相似解对照 + 教学数据可视化；未做真实冰川数据标定、CISM 独立模型运行、Blender 实渲染或正式成片 QC）。
+- 状态与边界：真实性保持 **P2_TEACHING_APPROXIMATION**；未标记 `PHYSICS_VALIDATED`；所有历史 GAP 保持 OPEN，无关闭/合并/重编号；`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；未启动 Stage34，未归档 Stage33；提交后停止等待独立审核。

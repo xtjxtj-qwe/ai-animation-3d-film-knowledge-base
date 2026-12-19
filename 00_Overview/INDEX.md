@@ -2901,3 +2901,21 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`；Stage26～31 及 Stage31 归档状态与证据未改；未修改已验收算法、参数、源代码、数据契约、测试与运行日志；未创建或启动 Stage33。
 - TERR 统计口径不变：Stage32 归档**不改变** `13 / 7 / 0 / 6`，ERO-04 不计为已完成课程。
 - 证据入口：`experiments/TerrainFoundation07/README.md`、`STAGE32_REPORT.md`、`STAGE32_GAP.md`、`evidence/EVIDENCE_INDEX.md`、`logs/stage32_tests.log`、`logs/stage32_render.log`。归档完成后停止，等待独立审核。
+
+## 53. 第三十三阶段 · 冰川运动与冰川侵蚀（Stage 33 / ERO-05，V12 + M6，开发中 / 等待独立审核）
+
+> 分支 `learning/terrain-foundation-08-v12-m6-01`；基线 `477705e24b87fd6eef09f21bd747b78296cb7493`；实现提交 `ec1a04d`（索引同步提交见本分支 HEAD）；实验目录 `experiments/TerrainFoundation08/`。阶段状态：**M1–M5 教学求解器与 FIX-02～FIX-07 已完成；V12-BUELER-1D PASS、V12-CISM NOT_RUN、M6 真实数据动态可视化原型完成；等待独立审核；不归档、不启动 Stage34**。真实性保持 **P2_TEACHING_APPROXIMATION**，不是 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+
+### 53.1 交付与验证证据
+
+- 求解器：1D SIA/Glen + SMB + Weertman 型滑动 + 独立侵蚀/概念沉积账本；四账本分离，表面下降≠基岩侵蚀。稳定性为经验性保守步长控制，不是严格全局稳定证明。
+- V12 拆分：`V12-BUELER-1D` 32/32 PASS（Bueler 2005 Result 2 一维等温 SIA 相似解；γ=1/11、`h1` SI 单位 `m·s^γ`、三组网格、冰缘钉扎误差主导、体积闭合）；`V12-CISM` NOT_RUN（官方 `CISM/cism`、2.0.x/论文 v2.1、Fortran/CMake/netCDF，未安装未运行；2D 径向测试非本 1D 直接对照）。**原始 V12 占位保持 NOT_RUN，不因 Bueler 子项 PASS 改写为整体 PASS。**
+- M6 数据层：`stage33-visualization-v1` 契约、13 通道、60 帧真实 `solver.history`、Three.js 本地 vendored viewer、Blender 导入脚本。数据层 5 组 29 项 PASS；浏览器烟测 20/20 PASS；3 张帧截图、3 张画布截图与 30 帧帧步进 MP4（`m6_demo_frame_step.mp4`，明确非实时录屏、非成片）。
+- 全量回归：`node tests/run_all.mjs` → `outputs/test_log.json` / `test_summary.md`，**49 项 = 47 PASS / 0 FAIL / 0 PARTIAL / 2 NOT_RUN**（两项 NOT_RUN 为原始 V12 占位与 V12-CISM）。示例双跑确定性：M1 `8b4a22ac…`、full `60d0b00f…`；M6 载荷两次生成 SHA `7ce9270c…` 一致。
+
+### 53.2 边界、GAP 与保护
+
+- 能力边界：P2 教学近似；未标定、未做真实冰川数据同化、未运行 CISM/Glimmer、未做 Blender 实渲染或影视级成片 QC。冰碛/沉积为概念账本，非真实沉积动力学；显示垂直夸张与侵蚀/沉积柱归一化只用于可见性，不改物理值。
+- GAP：所有历史 GAP 保持 **OPEN**，未关闭/合并/重编号；本轮仅把 V12、M6 进展写入 `STAGE33_GAP.md` §11。
+- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未修改；Stage26～32 归档与 Stage28 原始文档未修改；未启动 Stage34，未归档 Stage33。
+- 证据入口：`experiments/TerrainFoundation08/README.md`、`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_TEST_REPORT.md`、`STAGE33_GAP.md`、`outputs/visualization/viewer_evidence/`。提交后停止，等待独立审核。
