@@ -115,7 +115,9 @@
 
 - 基线 SHA：`905cfc2ca30657ccadf21e08e713b97f02127d93`
 - 工作分支：`learning/terrain-foundation-08-final-acceptance-prep`
-- 最终 HEAD：`f01f4d6568c0af83204f7f88cfd2ada0b09e2c32`（提交 `TASK-STAGE33-04: Stage33 final acceptance prep and evidence audit`；已推送，本地=远程）
+- 主体交付提交：`f01f4d6568c0af83204f7f88cfd2ada0b09e2c32`（`TASK-STAGE33-04: Stage33 final acceptance prep and evidence audit`）——本轮验收矩阵、开放项清单、本报告主体与证据日志的交付提交；**不是当前最终 HEAD**。
+- 报告元数据校正提交：`db8025895309ee6da3b5e040f9e4f2b868dec05c`（`docs(stage33): finalize acceptance prep report HEAD reference`）——紧随主体交付产生，仅校正本报告 §9 的 SHA 引用，不含技术、测试或源码变更。
+- 最新 HEAD 判定：以远程分支 ref `origin/learning/terrain-foundation-08-final-acceptance-prep` 的 `git rev-parse` 结果为唯一依据。后续的文档元数据修正提交不在此处预写自身 SHA，避免自引用失真。
 
 ## 10. 停止条件
 
