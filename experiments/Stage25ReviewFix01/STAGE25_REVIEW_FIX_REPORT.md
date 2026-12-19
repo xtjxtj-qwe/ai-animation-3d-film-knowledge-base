@@ -18,8 +18,8 @@
 | 被审核原始 Stage 25 HEAD | `03b745f1b84bd53221c5451332bc27abe4ed5219`（父 `e47142c781db8b21eabcbe5770c337db534e3fcc`） |
 | 文档修复提交 | `64dbf10`（`docs(bridge): correct stage 24/25 status and audit metrics (FIX-01 A-E,F-I)`） |
 | 测试补强提交（测试代码冻结 SHA） | `6c6fb1d0a8be3bed0b990dc6a732c408c5157aa4`（`test(bridge): strengthen stage 25 assertions and add fix01 regression tests`） |
-| 本报告/证据提交与最终 HEAD | 见最终交付消息与远程分支 `audit/stage25-review-fix-01`（报告不自引用自身提交 SHA） |
-| 提交数量 | 3（文档修复、测试补强、报告与证据） |
+| 本报告/证据提交与最终 HEAD | 报告与证据提交 `60fc0a4`；原始日志补提交 `2aab52fc7edd340cd524f38b0fc1633015e6a107`；随后本报告两处文字同步提交为最终 HEAD（最终 HEAD 与远程 `audit/stage25-review-fix-01` 见最终交付消息；报告不自引用最终提交自身 SHA） |
+| 提交数量 | 5（文档修复、测试补强、报告与证据、原始日志 force-add、报告文字同步） |
 
 工作位置：修复分支 worktree `E:\stage25-fix01-wt`；测试在从 `6c6fb1d` 创建的独立 detached worktree `E:\stage25-fix01-test-wt` 中执行，避免覆盖修复分支中受保护的原始 `validation/`、`logs/`、`renders/stage25/views/`、`renders/stage25/*.mp4`、`assets/` 等提交资产。测试 worktree 不在交付范围内。
 

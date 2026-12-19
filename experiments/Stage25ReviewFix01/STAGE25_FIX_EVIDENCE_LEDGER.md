@@ -8,7 +8,7 @@
 | 基线 SHA | `37ba6467b851981ea9fb8cd61ce06ce1b90c3ea6` |
 | 被审核原始 Stage 25 HEAD | `03b745f1b84bd53221c5451332bc27abe4ed5219` |
 | 代码/测试冻结 SHA | `6c6fb1d0a8be3bed0b990dc6a732c408c5157aa4` |
-| 报告/证据提交与最终 HEAD | 见最终交付消息；`git ls-remote origin refs/heads/audit/stage25-review-fix-01` |
+| 报告/证据提交与最终 HEAD | 报告与证据 `60fc0a4`；日志补提交 `2aab52fc7edd340cd524f38b0fc1633015e6a107`（`*.log` 被仓库 `.gitignore` 忽略，按 Stage 25 报告同样惯例以 `git add -f` 强制入库）；其后报告文字同步提交为最终 HEAD，最终 HEAD 与远程 `audit/stage25-review-fix-01` 一致（见最终交付消息） |
 | 执行环境 | Windows；Node v22.23.2；Chrome 159.0.8154.108；Blender 4.5.10 LTS；ffmpeg 9.1-full_build |
 | 测试目录 | `E:\stage25-fix01-test-wt\experiments\BridgeFoundation01`（detached worktree，未提交） |
 
