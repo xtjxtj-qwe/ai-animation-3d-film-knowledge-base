@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Stage34 · ERO-06 海岸岸线演化（P2 教学模型）</title>
+<style>
+  :root { --bg:#0b1620; --panel:#132534; --line:#2b4459; --fg:#e6f0f7; --mut:#9fb6c7; --sea:#1f6f8b; --sand:#d9c08a; --ero:#e05a4d; --dep:#46b98a; --accent:#5cc9e8; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; overflow:hidden; }
+  #app { display:grid; grid-template-columns:1fr 340px; height:100vh; }
+  #stage { position:relative; }
+  canvas { display:block; width:100%; height:100%; }
+  #panel { background:var(--panel); border-left:1px solid var(--line); padding:14px; overflow-y:auto; font-size:13px; }
+  h1 { font-size:15px; margin:0 0 4px; color:var(--accent); }
+  .tag { display:inline-block; background:#3a2f14; color:#f0d98a; border:1px solid #6b5a1f; padding:2px 6px; border-radius:4px; font-size:11px; margin:2px 2px 8px 0; }
+  .tag.red { background:#3a1714; color:#f0a89f; border-color:#7a2c24; }
+  .sec { border-top:1px solid var(--line); margin-top:12px; padding-top:10px; }
+  .sec h2 { font-size:12px; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; margin:0 0 8px; }
+  .row { display:flex; justify-content:space-between; margin:3px 0; }
+  .row b { font-variant-numeric:tabular-nums; }
+  .controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  button { background:var(--line); color:var(--fg); border:1px solid #3c5a72; border-radius:5px; padding:5px 9px; cursor:pointer; font-size:12px; }
+  button:hover { background:#35536b; }
+  input[type=range] { width:100%; }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; font-size:11px; color:var(--mut); }
+  .sw { width:12px; height:12px; display:inline-block; border-radius:2px; vertical-align:-2px; margin-right:3px; }
+  #err { position:absolute; top:10px; left:10px; background:#5a1a16; color:#fff; padding:8px 12px; border-radius:6px; display:none; font-size:12px; max-width:60%; }
+  #hint { position:absolute; bottom:10px; left:10px; color:var(--mut); font-size:11px; background:rgba(11,22,32,.7); padding:6px 8px; border-radius:5px; }
+  select { background:var(--line); color:var(--fg); border:1px solid #3c5a72; border-radius:4px; padding:3px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div id="err"></div>
+    <div id="hint">拖动旋转 · 滚轮缩放 · 右键平移 | 图表数据来自模型导出，非视觉模拟</div>
+  </div>
+  <div id="panel">
+    <h1>Stage34 · ERO-06 海岸岸线演化</h1>
+    <span class="tag">P2_EMPIRICAL_PROCESS</span>
+    <span class="tag">未标定 / 合成波浪</span>
+    <span class="tag red">非工程预测</span>
+    <div class="sec"><h2>数据源</h2>
+      <select id="dataset"><option value="example_viz_short.json">短岸段（推荐视图）</option><option value="example_full.json">恒定波浪（全岸段）</option><option value="example_wave_shift.json">波向变化</option></select>
+      <div class="row"><span>帧</span><b id="frameN">-</b></div>
+      <div class="row"><span>时间 t</span><b id="timeV">-</b></div>
+    </div>
+    <div class="sec"><h2>播放控制</h2>
+      <div class="controls">
+        <button id="play">▶ 播放</button><button id="prev">◀ 上一步</button><button id="next">下一步 ▶</button>
+      </div>
+      <input type="range" id="scrub" min="0" max="1" value="0" />
+      <div class="row"><span>速度</span><select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+    </div>
+    <div class="sec"><h2>显示</h2>
+      <div class="controls"><label><input type="checkbox" id="showProfile" /> 横剖面视图</label></div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--sea)"></i>海洋</span>
+        <span><i class="sw" style="background:var(--sand)"></i>沙滩</span>
+        <span><i class="sw" style="background:var(--ero)"></i>侵蚀</span>
+        <span><i class="sw" style="background:var(--dep)"></i>沉积</span>
+      </div>
+    </div>
+    <div class="sec"><h2>波浪 / 输沙</h2>
+      <div class="row"><span>Hs / T</span><b id="waveV">-</b></div>
+      <div class="row"><span>入射角 αb</span><b id="alphaV">-</b></div>
+      <div class="row"><span>沿岸输沙 Q</span><b id="qv">-</b></div>
+      <div class="row"><span>累计体积</span><b id="cumV">-</b></div>
+    </div>
+    <div class="sec"><h2>质量收支（m³）</h2>
+      <div class="row"><span>初始</span><b id="l0">-</b></div>
+      <div class="row"><span>边界输入/输出</span><b id="lb">-</b></div>
+      <div class="row"><span>侵蚀/沉积</span><b id="le">-</b></div>
+      <div class="row"><span>误差</span><b id="lerr">-</b></div>
+      <div class="row"><span>最终</span><b id="lf">-</b></div>
+    </div>
+    <div class="sec"><h2>模型限制</h2><div id="limits" style="color:var(--mut);line-height:1.5"></div></div>
+  </div>
+</div>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

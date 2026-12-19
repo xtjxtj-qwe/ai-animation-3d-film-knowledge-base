@@ -1,0 +1,17 @@
+{
+  "schema": "stage34-viz-qa-v1",
+  "generated_at": "2026-12-19T09:53:00Z",
+  "browser": { "tool": "agent-browser", "version": "0.45.1", "engine": "Chrome 159.0.8154.112" },
+  "server": "node http static server on 127.0.0.1:8765 (served experiment root)",
+  "checks": [
+    { "id": "QA-1", "name": "page load no error", "status": "PASS", "evidence": "window.__STAGE34_READY__=true; err panel empty; canvas present" },
+    { "id": "QA-2", "name": "data-driven panel values", "status": "PASS", "evidence": "Hs=1.50 m/T=8.0 s, alpha_b=45.0 deg, Q=0.13456 m3/s match outputs/example_viz_short.json frame 1" },
+    { "id": "QA-3", "name": "ledger panel consistency", "status": "PASS", "evidence": "V_erosion=V_deposition, V_error=0.000000 displayed" },
+    { "id": "QA-4", "name": "next-step interaction", "status": "PASS", "evidence": "frame 1/20 -> 2/20 after clicking next" },
+    { "id": "QA-5", "name": "profile toggle", "status": "PASS", "evidence": "showProfile checkbox toggled; screenshot viewer_profile.png captured" },
+    { "id": "QA-6", "name": "dataset switch", "status": "PASS", "evidence": "dataset changed to example_wave_shift.json without error" },
+    { "id": "QA-7", "name": "shoreline band visible (no geometry hiding)", "status": "PASS", "evidence": "screenshot viewer_main.png shows ocean/beach/land band at readable aspect ratio (1000 m x ~80 m), no vertical exaggeration" }
+  ],
+  "screenshots": ["evidence/viewer_main.png", "evidence/viewer_profile.png"],
+  "summary": { "PASS": 7, "FAIL": 0 }
+}
