@@ -1,7 +1,7 @@
 {
-  "generated_at": "2026-12-19T13:41:44.822Z",
-  "total": 13,
-  "passed": 13,
+  "generated_at": "2026-12-19T15:57:28.319Z",
+  "total": 20,
+  "passed": 20,
   "failed": 0,
   "results": [
     {
@@ -10,8 +10,11 @@
       "expected": "PASS",
       "actual": "PASS",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [],
+      "hash_verified": true,
       "errors": [],
-      "checks": 51
+      "checks": 53
     },
     {
       "id": "CT-N1",
@@ -19,6 +22,11 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "schema"
+      ],
+      "hash_verified": false,
       "errors": [
         "schema $.schema_version: expected const \"stage35-visualization-v1\""
       ],
@@ -30,6 +38,11 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "schema"
+      ],
+      "hash_verified": false,
       "errors": [
         "schema $: missing required field scene_id"
       ],
@@ -41,11 +54,17 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "channel_units:sand_thickness_m",
+        "payload_hash_matches"
+      ],
+      "hash_verified": false,
       "errors": [
         "channel_units:sand_thickness_m: units cm != registry m",
         "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed 8c9ab73dd011a1e65c095bd9f7707ca9935ab6b36e108b59e9bcd7f46237d083"
       ],
-      "checks": 49
+      "checks": 51
     },
     {
       "id": "CT-N4",
@@ -53,11 +72,17 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "channel_layout:sand_thickness_m",
+        "payload_hash_matches"
+      ],
+      "hash_verified": false,
       "errors": [
         "channel_layout:sand_thickness_m: layout node != registry cell",
         "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed 8450e08eb4a81f348c370c5e58d0bcebf3d2356b8862999ad8ddf1d452011360"
       ],
-      "checks": 49
+      "checks": 51
     },
     {
       "id": "CT-N5",
@@ -65,11 +90,17 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "physical_time_strictly_increasing",
+        "payload_hash_matches"
+      ],
+      "hash_verified": false,
       "errors": [
         "physical_time_strictly_increasing: physical_time_s must be strictly increasing",
         "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed cfc4efd17a96d2644611e3ff2a0d687e1f8d5878d0f795bc61ac847224b319cd"
       ],
-      "checks": 49
+      "checks": 51
     },
     {
       "id": "CT-N6",
@@ -77,10 +108,15 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "payload_hash_matches"
+      ],
+      "hash_verified": false,
       "errors": [
         "payload_hash_matches: payload_hash 0000000000000000000000000000000000000000000000000000000000000000 != computed 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0"
       ],
-      "checks": 50
+      "checks": 52
     },
     {
       "id": "CT-N7",
@@ -88,10 +124,15 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "ledger_final_matches_snapshot"
+      ],
+      "hash_verified": true,
       "errors": [
         "ledger_final_matches_snapshot: ledger.final 12 != last snapshot 9.5"
       ],
-      "checks": 50
+      "checks": 52
     },
     {
       "id": "CT-N8",
@@ -99,11 +140,17 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "truth_matches_source",
+        "truth_no_forbidden_validation_label"
+      ],
+      "hash_verified": true,
       "errors": [
         "truth_matches_source: authenticity PHYSICS_VALIDATED != source P2_EMPIRICAL_PROCESS",
         "truth_no_forbidden_validation_label: must not claim physics/engineering validated"
       ],
-      "checks": 49
+      "checks": 51
     },
     {
       "id": "CT-N9",
@@ -111,10 +158,15 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "parent_hash_matches_source"
+      ],
+      "hash_verified": true,
       "errors": [
         "parent_hash_matches_source: parent_hash must equal source_data_hash"
       ],
-      "checks": 50
+      "checks": 52
     },
     {
       "id": "CT-N10",
@@ -122,11 +174,17 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "interpolated_no_ledger:1",
+        "ledger_final_matches_snapshot"
+      ],
+      "hash_verified": true,
       "errors": [
         "interpolated_no_ledger:1: interpolated frame must not carry ledger_snapshot",
         "ledger_final_matches_snapshot: ledger.final 9.5 != last snapshot 10"
       ],
-      "checks": 50
+      "checks": 52
     },
     {
       "id": "CT-N11",
@@ -134,22 +192,141 @@
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
+      "expected_error_category": null,
+      "error_categories": [
+        "channel_length:sand_thickness_m:0",
+        "payload_hash_matches"
+      ],
+      "hash_verified": false,
       "errors": [
         "channel_length:sand_thickness_m:0: length 3 != expected 4",
         "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed 42e44f35412a4e98f2418010c67e3fb799d84cb9660613881b4a9753d6487c52"
       ],
-      "checks": 49
+      "checks": 51
     },
     {
       "id": "CT-N12",
-      "name": "通道非有限/null 数值拒绝",
+      "name": "哈希有效但 cell 元素为 null",
       "expected": "FAIL",
       "actual": "FAIL",
       "ok": true,
-      "errors": [
-        "payload_hash_matches: payload_hash 1760c01ce9d3e4450a6e3b182b92bc8c2b6729e4cabbb6a9ba398f7b24a13fa0 != computed 4ab4b0d5196d5ea485bb485e7eecb8fad82a2fa0bcecb3a123f6d92db8e55223"
+      "expected_error_category": "channel_values_numeric:sand_thickness_m:1",
+      "error_categories": [
+        "channel_values_numeric:sand_thickness_m:1"
       ],
-      "checks": 50
+      "hash_verified": true,
+      "errors": [
+        "channel_values_numeric:sand_thickness_m:1: 1 non-numeric/null element(s) in cell channel; first at index 1 value=null"
+      ],
+      "checks": 52
+    },
+    {
+      "id": "CT-N13",
+      "name": "非法 cell 元素 0.9",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "expected_error_category": "channel_values_numeric:sand_thickness_m:1",
+      "error_categories": [
+        "channel_values_numeric:sand_thickness_m:1"
+      ],
+      "hash_verified": true,
+      "errors": [
+        "channel_values_numeric:sand_thickness_m:1: 1 non-numeric/null element(s) in cell channel; first at index 1 value=string(\"0.9\")"
+      ],
+      "checks": 52
+    },
+    {
+      "id": "CT-N14",
+      "name": "非法 cell 元素 false",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "expected_error_category": "channel_values_numeric:sand_thickness_m:1",
+      "error_categories": [
+        "channel_values_numeric:sand_thickness_m:1"
+      ],
+      "hash_verified": true,
+      "errors": [
+        "channel_values_numeric:sand_thickness_m:1: 1 non-numeric/null element(s) in cell channel; first at index 1 value=boolean"
+      ],
+      "checks": 52
+    },
+    {
+      "id": "CT-N15",
+      "name": "非法 cell 元素 NaN",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "expected_error_category": "channel_values_finite:sand_thickness_m:1",
+      "error_categories": [
+        "channel_values_finite:sand_thickness_m:1"
+      ],
+      "hash_verified": true,
+      "errors": [
+        "channel_values_finite:sand_thickness_m:1: 1 non-finite element(s) in cell channel; first at index 1 value=NaN"
+      ],
+      "checks": 52
+    },
+    {
+      "id": "CT-N16",
+      "name": "非法 cell 元素 Infinity",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "expected_error_category": "channel_values_finite:sand_thickness_m:1",
+      "error_categories": [
+        "channel_values_finite:sand_thickness_m:1"
+      ],
+      "hash_verified": true,
+      "errors": [
+        "channel_values_finite:sand_thickness_m:1: 1 non-finite element(s) in cell channel; first at index 1 value=Infinity"
+      ],
+      "checks": 52
+    },
+    {
+      "id": "CT-N17",
+      "name": "可用 scalar 不接受 null",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "expected_error_category": "channel_scalar_numeric:centroid_x_m:1",
+      "error_categories": [
+        "channel_scalar_numeric:centroid_x_m:1"
+      ],
+      "hash_verified": true,
+      "errors": [
+        "channel_scalar_numeric:centroid_x_m:1: scalar channel must be a finite number (null only for unavailable channels); got null"
+      ],
+      "checks": 62
+    },
+    {
+      "id": "CT-P2",
+      "name": "明确标为 UNAVAILABLE 的 scalar 接受 null",
+      "expected": "PASS",
+      "actual": "PASS",
+      "ok": true,
+      "expected_error_category": null,
+      "error_categories": [],
+      "hash_verified": true,
+      "errors": [],
+      "checks": 62
+    },
+    {
+      "id": "CT-N18",
+      "name": "UNAVAILABLE 通道不接受有值数据",
+      "expected": "FAIL",
+      "actual": "FAIL",
+      "ok": true,
+      "expected_error_category": "channel_unavailable_null:centroid_x_m:1",
+      "error_categories": [
+        "channel_unavailable_null:centroid_x_m:1"
+      ],
+      "hash_verified": true,
+      "errors": [
+        "channel_unavailable_null:centroid_x_m:1: unavailable channel must be null; got 1"
+      ],
+      "checks": 61
     }
   ]
 }

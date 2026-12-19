@@ -66,11 +66,65 @@ export function validateAgainstSchema(value, schema, p = '$', errors = []) {
   return errors;
 }
 
-function finiteDeep(v) {
+// A numeric leaf must be a real finite number: null is NOT a valid number.
+export function finiteDeep(v) {
+  if (v === null) return false;
   if (typeof v === 'number') return Number.isFinite(v);
   if (Array.isArray(v)) return v.every(finiteDeep);
-  if (v && typeof v === 'object') return Object.values(v).every(finiteDeep);
+  if (typeof v === 'object') return Object.values(v).every(finiteDeep);
   return true;
+}
+
+function describeValue(v) {
+  if (v === null) return 'null';
+  if (Array.isArray(v)) return 'array';
+  if (typeof v === 'number') return Number.isFinite(v) ? String(v) : String(v);
+  if (typeof v === 'string') return `string(${JSON.stringify(v.length > 24 ? v.slice(0, 24) + '…' : v)})`;
+  if (typeof v === 'object') return 'object';
+  return typeof v;
+}
+
+// Only channels explicitly marked unavailable (layout=unavailable or truth=UNAVAILABLE) may carry null.
+function isUnavailableChannel(ch) {
+  return ch.layout === 'unavailable' || ch.truth === 'UNAVAILABLE';
+}
+
+// Numeric array channels (cell / node / face / profile_points): every element must be a finite number.
+function validateNumericArray(ch, arr, idx, pass) {
+  let nonNumeric = 0, nonFinite = 0;
+  let firstNonNumeric = null, firstNonFinite = null;
+  for (let i = 0; i < arr.length; i++) {
+    const v = arr[i];
+    if (typeof v !== 'number') {
+      nonNumeric++;
+      if (firstNonNumeric === null) firstNonNumeric = { index: i, value: v };
+    } else if (!Number.isFinite(v)) {
+      nonFinite++;
+      if (firstNonFinite === null) firstNonFinite = { index: i, value: v };
+    }
+  }
+  pass(`channel_values_numeric:${ch.name}:${idx}`, nonNumeric === 0,
+    `${nonNumeric} non-numeric/null element(s) in ${ch.layout} channel; first at index ${firstNonNumeric ? firstNonNumeric.index : -1} value=${firstNonNumeric ? describeValue(firstNonNumeric.value) : 'n/a'}`);
+  pass(`channel_values_finite:${ch.name}:${idx}`, nonFinite === 0,
+    `${nonFinite} non-finite element(s) in ${ch.layout} channel; first at index ${firstNonFinite ? firstNonFinite.index : -1} value=${firstNonFinite ? String(firstNonFinite.value) : 'n/a'}`);
+}
+
+// Categories / structured non-numeric channels: arrays or plain objects whose leaves are finite numbers, strings or booleans.
+function validateCategoriesValue(ch, val, idx, pass) {
+  const isStruct = val !== null && (Array.isArray(val) || typeof val === 'object');
+  pass(`channel_categories_structure:${ch.name}:${idx}`, isStruct, `categories channel must be an array/object (or null only when unavailable); got ${describeValue(val)}`);
+  if (!isStruct) return;
+  const bad = [];
+  const walk = (v, p) => {
+    if (v === null) bad.push(`${p}:null`);
+    else if (typeof v === 'number') { if (!Number.isFinite(v)) bad.push(`${p}:non-finite`); }
+    else if (typeof v === 'string' || typeof v === 'boolean') { /* allowed label/value */ }
+    else if (Array.isArray(v)) v.forEach((x, i) => walk(x, `${p}[${i}]`));
+    else if (typeof v === 'object') Object.entries(v).forEach(([k, x]) => walk(x, `${p}.${k}`));
+    else bad.push(`${p}:${typeof v}`);
+  };
+  walk(val, '$');
+  pass(`channel_categories_values:${ch.name}:${idx}`, bad.length === 0, `${bad.length} invalid leaf value(s) in categories channel; first=${bad.slice(0, 3).join(', ')}`);
 }
 
 export function validatePayload(payload, opts = {}) {
@@ -158,16 +212,28 @@ export function validatePayload(payload, opts = {}) {
     if (payload.status === 'available') {
       const keys = Object.keys(f.channels || {});
       pass(`frame_channel_keys:${idx}`, keys.length === declared.size && keys.every(k => declared.has(k)), 'frame channel keys do not match declaration');
-      pass(`frame_channels_finite:${idx}`, finiteDeep(f.channels), 'non-finite channel value');
+      // Per-channel value validation. A global null ban is intentionally NOT used: only channels
+      // explicitly marked unavailable (layout=unavailable or truth=UNAVAILABLE) may carry null.
       for (const ch of payload.channels) {
-        const val = f.channels[ch.name];
         if (!Object.prototype.hasOwnProperty.call(f.channels, ch.name)) continue;
-        if (ch.layout === 'unavailable') { pass(`channel_unavailable_null:${ch.name}:${idx}`, val === null, 'unavailable channel must be null'); continue; }
-        if (ch.layout === 'scalar') { pass(`scalar_channel:${ch.name}:${idx}`, val === null || typeof val === 'number', 'scalar channel must be number or null'); continue; }
-        if (ch.layout === 'categories') { pass(`categories_channel:${ch.name}:${idx}`, val === null || Array.isArray(val) || typeof val === 'object', 'categories channel must be array/object or null'); continue; }
+        const val = f.channels[ch.name];
+        const unavailable = isUnavailableChannel(ch);
+        if (unavailable) {
+          pass(`channel_unavailable_null:${ch.name}:${idx}`, val === null, `unavailable channel must be null; got ${describeValue(val)}`);
+          continue;
+        }
+        if (ch.layout === 'scalar') {
+          pass(`channel_scalar_numeric:${ch.name}:${idx}`, typeof val === 'number', `scalar channel must be a finite number (null only for unavailable channels); got ${describeValue(val)}`);
+          if (typeof val === 'number') pass(`channel_scalar_finite:${ch.name}:${idx}`, Number.isFinite(val), `scalar channel non-finite value ${String(val)}`);
+          continue;
+        }
+        if (ch.layout === 'categories') {
+          validateCategoriesValue(ch, val, idx, pass);
+          continue;
+        }
         if (ch.layout === 'cell' || ch.layout === 'node' || ch.layout === 'face' || ch.layout === 'profile_points') {
           const arr = val;
-          pass(`array_channel:${ch.name}:${idx}`, Array.isArray(arr), 'array channel expected');
+          pass(`array_channel:${ch.name}:${idx}`, Array.isArray(arr), `array channel expected; got ${describeValue(arr)}`);
           if (!Array.isArray(arr)) continue;
           let expLen = ch.expected_length;
           if (expLen === undefined) {
@@ -176,7 +242,10 @@ export function validatePayload(payload, opts = {}) {
             else if (ch.layout === 'cell' && (g.grid_layout === '1d_profile' || g.grid_layout === '1d_shoreline')) expLen = g.width;
           }
           if (expLen !== undefined) pass(`channel_length:${ch.name}:${idx}`, arr.length === expLen, `length ${arr.length} != expected ${expLen}`);
+          validateNumericArray(ch, arr, idx, pass);
+          continue;
         }
+        // layout=unavailable is handled by the unavailable branch above; unknown layouts are rejected by the schema.
       }
     }
   });

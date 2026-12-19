@@ -4,12 +4,14 @@
 // from the validated stage35-visualization-v1 stage32 payload. No physics value is interpolated,
 // smoothed or synthesized for display; only UI opacity/progress animations are time-driven.
 import React from 'react';
-import { AbsoluteFill, Img, staticFile, useCurrentFrame } from 'remotion';
+import { AbsoluteFill, Img, OffthreadVideo, staticFile, useCurrentFrame } from 'remotion';
 import rawData from './lesson_data.json';
+import cinematicData from './cinematic_data.json';
 
 const D: any = rawData;
+const CD: any = cinematicData;
 const FPS = 30;
-const TOTAL_FRAMES = 1080; // 36.0 s
+const TOTAL_FRAMES = 1350; // 45.0 s (FIX-01: 36 s 2D lesson + 10 s real 3D camera segment)
 
 const CHAPTERS = [
   { id: 'CH1', from: 0, to: 90, title: '标题与真实性声明' },
@@ -19,7 +21,8 @@ const CHAPTERS = [
   { id: 'CH5', from: 480, to: 630, title: '物质再分配与沉积' },
   { id: 'CH6', from: 630, to: 810, title: '前后剖面与账本' },
   { id: 'CH7', from: 810, to: 960, title: '跨引擎一致性' },
-  { id: 'CH8', from: 960, to: 1080, title: '阶段谱系与来源' },
+  { id: 'CH8', from: 960, to: 1050, title: '阶段谱系与来源（压缩至 90 帧）' },
+  { id: 'CH9', from: 1050, to: 1350, title: '真实三维镜头 · 相机运动与快照切换' },
 ];
 
 const C = {
@@ -90,7 +93,7 @@ function frameIndexFor(chId, localP) {
   // Real snapshots only: the displayed index jumps between stored snapshots, never blends them.
   if (chId === 'CH4') return 1 + Math.min(2, Math.floor(clamp01(localP) * 3));
   if (chId === 'CH5') return 4 + Math.min(2, Math.floor(clamp01(localP) * 3));
-  if (chId === 'CH6' || chId === 'CH7' || chId === 'CH8') return FRAMES.length - 1;
+  if (chId === 'CH6' || chId === 'CH7' || chId === 'CH8' || chId === 'CH9') return FRAMES.length - 1;
   return 0;
 }
 
@@ -315,7 +318,7 @@ const Lesson: React.FC = () => {
         <div style={{ flex: 1 }} />
         <div style={{ textAlign: 'right', lineHeight: 1.45 }}>
           <div style={{ fontSize: 17, fontWeight: 700, color: '#ffe1a6' }}>{ch.id} · {ch.title}</div>
-          <div style={{ fontSize: 13, color: C.muted }}>frame {String(frame).padStart(4, '0')} / {TOTAL_FRAMES - 1} · {FPS} fps · 36.0 s · 1920×1080</div>
+          <div style={{ fontSize: 13, color: C.muted }}>frame {String(frame).padStart(4, '0')} / {TOTAL_FRAMES - 1} · {FPS} fps · 45.0 s · 1920×1080</div>
         </div>
         <div style={{ marginLeft: 22, border: `1px solid ${C.truth}`, background: 'rgba(242,181,68,0.12)', borderRadius: 8, padding: '7px 12px', fontSize: 14, textAlign: 'right' }}>
           <div style={{ color: C.truth, fontWeight: 800 }}>{D.truth.truth_label}</div>
@@ -743,10 +746,78 @@ const Lesson: React.FC = () => {
         </div>
       ) : null}
 
+      {/* ============ CH9 真实三维镜头 · 相机运动 ============ */}
+      {ch.id === 'CH9' ? (() => {
+        const ci = Math.max(0, Math.min(CD.frames.length - 1, frame - 1050));
+        const cf = CD.frames[ci];
+        const snap = CD.snapshots[cf.physics_frame];
+        const camPos = cf.camera_position.map((v: number) => v.toFixed(0)).join(', ');
+        return (
+          <div style={{ position: 'absolute', left: 0, top: 96, width: 1920, height: 984, overflow: 'hidden' }}>
+            {/* Real WebGL sequence: high-quality H.264 encode of 300 real rendered frames. */}
+            <OffthreadVideo
+              src={staticFile(CD.video.path.split('/').pop()!)}
+              style={{ position: 'absolute', left: 0, top: 0, width: 1920, height: 1080, objectFit: 'cover' }}
+              muted
+            />
+            {/* Left caption rail: camera time axis vs physics time axis, both traceable. */}
+            <div style={{ position: 'absolute', left: 34, top: 40, width: 470, background: 'rgba(7,12,18,0.86)', border: `1px solid ${C.border}`, borderRadius: 12, padding: '18px 22px' }}>
+              <div style={{ fontSize: 22, fontWeight: 800, color: '#ffe1a6' }}>真实三维场景 · 连续相机运动</div>
+              <div style={{ fontSize: 13, color: C.muted, marginTop: 6, lineHeight: 1.6 }}>地形仅来自 Stage32 七个真实快照；相机时间轴与物理时间轴分离。无插值、无新物理帧、无新求解器。</div>
+              <div style={{ marginTop: 14, display: 'grid', gridTemplateColumns: '150px 1fr', rowGap: 7, fontSize: 14, alignItems: 'center' }}>
+                <div style={{ color: C.muted }}>镜头段</div><div style={{ fontWeight: 700 }}>{cf.segment}</div>
+                <div style={{ color: C.muted }}>镜头时间</div><div>{cf.camera_time_s.toFixed(2)} s / {CD.duration_s} s</div>
+                <div style={{ color: C.muted }}>相机位置</div><div style={{ fontFamily: 'Consolas, monospace', fontSize: 12 }}>[{camPos}]</div>
+                <div style={{ color: C.muted }}>FOV</div><div>{cf.fov.toFixed(1)}°</div>
+                <div style={{ color: C.muted }}>真实快照</div><div style={{ color: '#a9d6ff', fontWeight: 700 }}>frame {cf.physics_frame} / 6 · step {snap.source_step}</div>
+                <div style={{ color: C.muted }}>物理时间</div><div style={{ color: '#a9d6ff', fontWeight: 700 }}>{fmtInt(snap.physical_time_s)} s（interpolated={String(snap.interpolated)}）</div>
+                <div style={{ color: C.muted }}>相机帧</div><div>{ci + 1} / {CD.total_frames}</div>
+              </div>
+              <div style={{ marginTop: 14, fontSize: 12, color: C.dim, lineHeight: 1.55 }}>来源：{CD.renderer} · {CD.source_sequence.path} · 序列校验 {CD.source_sequence.verdict} · 真实性 {CD.truth_label} 不因可视化升级。</div>
+            </div>
+            {/* Right rail covers the viewer's own static metadata panel (which shows the last loaded frame),
+                replacing it with the camera trajectory / real-snapshot mapping that actually drives this shot. */}
+            <div style={{ position: 'absolute', right: 0, top: 0, width: 770, height: 984, background: '#0b1118', padding: '32px 34px', boxSizing: 'border-box' }}>
+              <div style={{ fontSize: 21, fontWeight: 800, color: '#d7ecff' }}>相机轨迹 · 真实快照对应</div>
+              <div style={{ fontSize: 13, color: C.muted, marginTop: 6, lineHeight: 1.6 }}>相机连续运动；地形仅在 Stage32 真实快照间切换。两条时间轴分离，无插值、无新物理帧。</div>
+              <div style={{ marginTop: 16, background: C.panel, border: `1px solid ${C.border}`, borderRadius: 10, padding: '12px 16px' }}>
+                <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 8 }}>镜头段（当前：<span style={{ color: '#f2b544' }}>{cf.segment}</span>）</div>
+                {CD.segments.map((s: any, i: number) => {
+                  const sp = CD.snapshots[s.snap];
+                  const active = ci >= s.frames[0] && ci < s.frames[1];
+                  return (
+                    <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 10, fontSize: 13, lineHeight: 1.9, opacity: active ? 1 : 0.55 }}>
+                      <div style={{ width: 10, height: 10, borderRadius: 5, background: active ? '#f2b544' : '#3a7ab5' }} />
+                      <div style={{ width: 210, color: active ? C.text : C.muted }}>{s.label}</div>
+                      <div style={{ fontFamily: 'Consolas, monospace', fontSize: 12, color: C.dim }}>snap {s.snap} · step {sp.source_step} · {fmtInt(sp.physical_time_s)} s</div>
+                    </div>
+                  );
+                })}
+              </div>
+              <div style={{ marginTop: 14, background: C.panel, border: `1px solid ${C.border}`, borderRadius: 10, padding: '12px 16px' }}>
+                <div style={{ fontSize: 14, fontWeight: 700, marginBottom: 6 }}>相机关键帧（位置 / 目标 / FOV）</div>
+                {CD.camera_keys.map((k: any, i: number) => (
+                  <div key={i} style={{ fontSize: 12, color: C.muted, lineHeight: 1.75, fontFamily: 'Consolas, monospace' }}>
+                    t={k.t.toFixed(2)} · [{k.pos.map((v: number) => v.toFixed(0)).join(',')}] → [{k.target.map((v: number) => v.toFixed(0)).join(',')}] · {k.fov}°
+                  </div>
+                ))}
+              </div>
+              <div style={{ marginTop: 14, fontSize: 12.5, color: '#ffe1a6', lineHeight: 1.6 }}>
+                {CD.truth_label} · 地形仅来自 Stage32 七个真实快照（本镜头用 {CD.snapshots.length > 0 ? CD.segments.map((s: any) => s.snap).join('/') : ''}）；相机轨迹不承载物理数据，不升级真实性。
+              </div>
+            </div>
+            {/* Segment progress bar: camera time (bottom), separate from physics time in footer. */}
+            <div style={{ position: 'absolute', left: 34, bottom: 82, width: 470, height: 6, background: 'rgba(120,150,180,0.25)', borderRadius: 3, overflow: 'hidden' }}>
+              <div style={{ width: `${(ci / (CD.total_frames - 1)) * 100}%`, height: '100%', background: 'linear-gradient(90deg,#3a7ab5,#f2b544)' }} />
+            </div>
+          </div>
+        );
+      })() : null}
+
       {/* Footer */}
       <div style={{ position: 'absolute', left: 0, bottom: 0, width: 1920, height: 54, background: 'linear-gradient(0deg, rgba(6,10,15,0.96), rgba(6,10,15,0.6))', borderTop: '1px solid rgba(120,160,200,0.18)', display: 'flex', alignItems: 'center', padding: '0 30px', boxSizing: 'border-box', fontSize: 13, color: C.muted }}>
         <div style={{ width: 520 }}>
-          {ch.id === 'CH1' ? 'Stage35 / ERO-07 · 只读表现层 · 数据驱动' : `真实快照 frame ${frameIdx} / 6 · step ${f.source_step} · 物理时间 ${fmtInt(f.physical_time_s)} s · 动画时间 ${fmt(f.animation_time_s, 1)} s · interpolated=false`}
+          {ch.id === 'CH1' ? 'Stage35 / ERO-07 · 只读表现层 · 数据驱动' : ch.id === 'CH9' ? (() => { const cf = CD.frames[Math.max(0, Math.min(CD.frames.length - 1, frame - 1050))]; const sp = CD.snapshots[cf.physics_frame]; return `三维镜头 · 相机 ${cf.camera_time_s.toFixed(2)} s · 真实快照 frame ${cf.physics_frame} · step ${sp.source_step} · 物理时间 ${fmtInt(sp.physical_time_s)} s · 相机/物理时间轴分离`; })() : `真实快照 frame ${frameIdx} / 6 · step ${f.source_step} · 物理时间 ${fmtInt(f.physical_time_s)} s · 动画时间 ${fmt(f.animation_time_s, 1)} s · interpolated=false`}
         </div>
         <div style={{ flex: 1, height: 5, background: 'rgba(120,150,180,0.22)', borderRadius: 3, margin: '0 22px', overflow: 'hidden' }}>
           <div style={{ width: `${(frame / (TOTAL_FRAMES - 1)) * 100}%`, height: '100%', background: 'linear-gradient(90deg, #3a7ab5, #f2b544)' }} />

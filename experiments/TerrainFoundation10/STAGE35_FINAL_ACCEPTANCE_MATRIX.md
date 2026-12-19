@@ -20,22 +20,22 @@
 | WP | 交付物 | 验收标准 | 结果 | 证据 | 说明 |
 |---|---|---|---|---|---|
 | WP-00 | `STAGE35_BASELINE_AUDIT.md`、`STAGE35_ASSET_INVENTORY.md`、`STAGE35_SCOPE_AND_GAP.md` | 基线/分支/工作区/main/历史保护核验；上游资产盘点（来源阶段/文件/分支/提交/SHA256/Schema/单位/网格/时间/真实性/参数/插值说明） | **PASS** | 文档 + 提交 `d89514a` | 提交 `d89514a` 位于基线之上 |
-| WP-01 | `visualization/schema/stage35-visualization-v1.schema.json`、`channel_identity.json`、`validate_payload.mjs`、`STAGE35_DATA_CONTRACT.md`、`tests/test_wp01_contract.mjs` | 独立 Schema；可执行验证器；契约文档；负向测试拒绝非法输入；Stage33 `V_ice` 登记；research_only 规则 | **PASS** | `outputs/wp01_contract_tests.json` 13/13 | 提交 `fe418ac` |
+| WP-01 | `visualization/schema/stage35-visualization-v1.schema.json`、`channel_identity.json`、`validate_payload.mjs`、`STAGE35_DATA_CONTRACT.md`、`tests/test_wp01_contract.mjs` | 独立 Schema；可执行验证器；契约文档；负向测试拒绝非法输入；Stage33 `V_ice` 登记；research_only 规则 | **PASS** | `outputs/wp01_contract_tests.json` 13/13（FIX-01 扩至 20/20，CT-N12 重哈希后按数值类别失败） | 提交 `fe418ac`；FIX-01 见测试报告 |
 | WP-02 | `src/adapters/*.mjs`（6 适配器 + 公共模块 + 注册表）、`scripts/build_payloads.mjs`、`tests/test_wp02_adapters.mjs`、`outputs/payloads/*.json` | 六阶段只读适配；5 类测试；父子哈希链；单位/布局/时间/真实性保留；Stage30 不制造数据；上游不改 | **PASS** | `outputs/wp02_adapter_tests.json` 39/39；`outputs/payloads/build_report.json`（6 payload 往返验证 PASS） | 提交 `98bb1e6` |
 | WP-03 | `scripts/wp03_stage32_case.mjs`、`outputs/wp03/*` | Stage32 真实快照为主案例；逐帧体积/账本/剖面独立重算；不插值 | **PASS** | `outputs/wp03/stage32_checks.json` 52/52；`stage32_case_manifest.json` | 提交 `b5ae1f5` |
 | WP-04 | `visualization/threejs/`（独立 viewer + vendored three r160）、`scripts/qa_eval.js`、`scripts/wp04_qa_report.mjs`、`outputs/wp04/*` | 真实浏览器 WebGL QA；6 payload 可读；随机访问可复现；关键帧截图目视检查；不篡改科学数据 | **PASS** | `outputs/wp04/wp04_qa.json` 39/39；`wp04_url_access.json`；10 张截图 | 提交 `b5ae1f5`（QA 扩展随 WP-05 提交） |
-| WP-05 | `visualization/blender/import_stage35.py`、`validate_stage35.py`、`scripts/wp05_cross_engine.mjs`、`outputs/wp05/*` | Blender 读取同一 payload；几何/沙层/侵蚀沉积/剖面/时间轴/账本/来源；保存 `.blend` 重开；逐帧显隐；Cycles 实际渲染；Blender↔Three.js 数值对照 | **PASS** | `blender_validate_report.json` 104/104；`cross_engine_comparison.json` 83/83；`blender_import_report.json`（2 张 Cycles PNG） | 提交 `a952217` |
-| WP-06 | `visualization/remotion/`（`Lesson.tsx`、`lesson_data.json`、public 真实引擎图）、`scripts/wp06_prepare.mjs`、`wp06_stills_check.mjs`、`wp06_verify.mjs`、`outputs/wp06/*` | 1920×1080、30 fps、30～45 s；数据驱动；数值来自真实 payload；随机访问可复现；代理版与正式版状态分别记录 | **PASS** | `wp06_render_report.json`（proxy RENDERED 960×540/36 s，full RENDERED 1920×1080/36 s）；`stills_check.json` 8/8；8 张视频关键帧 | 提交 `209722e` |
+| WP-05 | `visualization/blender/import_stage35.py`、`validate_stage35.py`、`scripts/wp05_cross_engine.mjs`、`outputs/wp05/*` | Blender 读取同一 payload；几何/沙层/侵蚀沉积/剖面/时间轴/账本/来源；保存 `.blend` 重开；逐帧显隐；Cycles 实际渲染；Blender↔Three.js 数值对照 | **PASS** | `blender_validate_report.json` 104/104；`cross_engine_comparison.json` FIX-01 83/83→127/127（五通道逐元素 + 位置篡改负向）；`blender_import_report.json`（2 张 Cycles PNG） | 提交 `a952217`；FIX-01 见 `STAGE35_FIX01_FIX_B_ELEMENTWISE.md` |
+| WP-06 | `visualization/remotion/`（`Lesson.tsx`、`lesson_data.json`、`cinematic_data.json`、public 真实引擎图与三维序列）、`scripts/wp06_prepare.mjs`、`wp06_cinematic_validate.mjs`、`wp06_cinematic_prepare.mjs`、`wp06_stills_check.mjs`、`wp06_verify.mjs`、`outputs/wp06/*` | 1920×1080、30 fps、30～45 s；数据驱动；数值来自真实 payload；随机访问可复现；代理版与正式版状态分别记录；CH9 真实三维镜头 | **PASS** | `wp06_render_report.json`（FIX-01 proxy/full 45 s）；`cinematic_validation.json`（300/300 有效）；8 张视频关键帧 + CH9 开始/中间/结束 | 提交 `209722e`；FIX-01 见 `STAGE35_FIX01_FIX_C_CAMERA.md` |
 | WP-07 | 本报告、`STAGE35_TEST_REPORT.md`、`STAGE35_GAP.md`、`STAGE35_VISUAL_REVIEW.md`、`STAGE35_ARCHIVE_PREPARATION.md`、`evidence/EVIDENCE_INDEX.md`、`README.md`、`scripts/wp07_verify_all.mjs`、全局索引更新 | 文档齐全；Gate A–E；保护检查；GAP 登记；不自行归档 | **PASS** | `outputs/wp07/verification_report.json` 38/38 | 见下节 |
 
 ## 3. Gate A–E 汇总
 
 | Gate | 状态 | 关键指标 |
 |---|---|---|
-| A 数据契约 | **PASS** | WP-01 13/13；WP-02 39/39；6 payload 验证器 PASS 且 payload_hash 可复算；Stage30 research_only 0 帧 0 通道 |
+| A 数据契约 | **PASS** | WP-01 FIX-01 20/20；WP-02 39/39；6 payload 验证器 PASS 且 payload_hash 可复算；Stage30 research_only 0 帧 0 通道 |
 | B 科学数据完整性 | **PASS** | WP-03 52/52；上游 6 个输入 SHA256 未变；Stage32 账本闭合最大残差 0；Stage31/34 闭合；Stage29 unavailable / Stage33 conceptual 未补零 |
-| C 跨引擎一致性 | **PASS** | Three.js QA 39/39；Blender 重开 104/104；三向对照 83/83；Cycles 2 帧 PNG 哈希一致 |
-| D 动画 | **PASS** | 代理版/正式版均 RENDERED 且元数据匹配；静帧随机访问 8/8 哈希一致；lesson_data 哈希链一致；8 张关键帧 |
+| C 跨引擎一致性 | **PASS** | Three.js QA 39/39；Blender 重开 104/104；三向对照 FIX-01 127/127（五通道逐元素、位置篡改负向）；Cycles 2 帧 PNG 哈希一致 |
+| D 动画 | **PASS** | 代理版/正式版 FIX-01 45 s 均 RENDERED 且元数据匹配；静帧随机访问哈希一致；lesson_data/cinematic_data 哈希链一致；CH9 三维序列 300/300 有效 |
 | E 保护 | **PASS** | 分支/基线/`main` 正确；改动全部在 `experiments/TerrainFoundation10/`；未归档 Stage35；未启动 Stage36 |
 
 ## 4. 禁止事项逐条核对

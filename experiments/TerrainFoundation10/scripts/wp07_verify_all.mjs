@@ -110,16 +110,17 @@ const wr = readJson('outputs/wp06/wp06_render_report.json');
 const sc = readJson('outputs/wp06/stills_check.json');
 const vp = wr.variants.proxy;
 const vf = wr.variants.full;
-add('D', 'D1-proxy-rendered', vp.status === 'RENDERED' && vp.metadata_ok === true && vp.video.nb_frames === 1080, `proxy ${vp.status}: ${vp.video.width}x${vp.video.height} ${vp.video.fps}fps ${vp.video.nb_frames}f ${vp.video.duration_s}s ${vp.file_bytes}B sha=${vp.file_sha256.slice(0, 12)}… render=${vp.render_seconds}s`);
-add('D', 'D2-full-rendered', vf.status === 'RENDERED' && vf.metadata_ok === true && vf.video.width === 1920 && vf.video.height === 1080 && vf.video.nb_frames === 1080 && Math.abs(vf.video.duration_s - 36) < 0.1, `full ${vf.status}: ${vf.video.width}x${vf.video.height} ${vf.video.fps}fps ${vf.video.nb_frames}f ${vf.video.duration_s}s ${vf.file_bytes}B sha=${vf.file_sha256.slice(0, 12)}… render=${vf.render_seconds}s`);
+add('D', 'D1-proxy-rendered', vp.status === 'RENDERED' && vp.metadata_ok === true && vp.video.nb_frames === 1350 && Math.abs(vp.video.duration_s - 45) < 0.1, `proxy ${vp.status}: ${vp.video.width}x${vp.video.height} ${vp.video.fps}fps ${vp.video.nb_frames}f ${vp.video.duration_s}s ${vp.file_bytes}B sha=${vp.file_sha256.slice(0, 12)}… render=${vp.render_seconds}s`);
+add('D', 'D2-full-rendered', vf.status === 'RENDERED' && vf.metadata_ok === true && vf.video.width === 1920 && vf.video.height === 1080 && vf.video.nb_frames === 1350 && Math.abs(vf.video.duration_s - 45) < 0.1, `full ${vf.status}: ${vf.video.width}x${vf.video.height} ${vf.video.fps}fps ${vf.video.nb_frames}f ${vf.video.duration_s}s ${vf.file_bytes}B sha=${vf.file_sha256.slice(0, 12)}… render=${vf.render_seconds}s`);
 add('D', 'D3-video-files-hash', sha256File(path.resolve(ROOT, vf.file)) === vf.file_sha256 && sha256File(path.resolve(ROOT, vp.file)) === vp.file_sha256, 'video files on disk match recorded SHA256');
 add('D', 'D4-random-access-reproducible', sc.summary.different === 0 && sc.summary.total === 8 && sc.summary.equal === 8, `stills rendered twice in opposite order: ${sc.summary.equal}/${sc.summary.total} identical sha256`);
 const lessonSha = sha256File(path.resolve(ROOT, 'visualization/remotion/src/lesson_data.json'));
 const ldm = readJson('outputs/wp06/lesson_data_manifest.json');
 add('D', 'D5-lesson-data-from-payload', lessonSha === ldm.lesson_data_sha256 && ldm.source_payload_hash === p32.provenance.payload_hash && ldm.real_snapshots_only === true && ldm.interpolated_frames === 0, `lesson_data sha=${lessonSha.slice(0, 12)}… matches manifest; source payload_hash=${ldm.source_payload_hash.slice(0, 12)}…; real snapshots only`);
-add('D', 'D6-key-frames-extracted', wr.extracted_frames.length === 8 && wr.extracted_frames.every((f) => fs.existsSync(path.resolve(ROOT, f.file)) && sha256File(path.resolve(ROOT, f.file)) === f.sha256), `extracted ${wr.extracted_frames.length} frames from full mp4: ${wr.extracted_frames.map((f) => f.name).join(', ')}`);
-const chapterFrames = { title: 45, initial: 150, conditions: 270, erosion: 405, deposition: 555, ledger: 705, cross_engine: 885, provenance: 1020 };
-add('D', 'D7-chapter-coverage', Object.keys(chapterFrames).length === 8, 'composition chapters: ' + Object.keys(chapterFrames).join(' → '));
+const hasCh9Frames = ['ch9_3d_start', 'ch9_3d_middle', 'ch9_3d_end'].every((n) => wr.extracted_frames.some((f) => f.name === n));
+add('D', 'D6-key-frames-extracted', wr.extracted_frames.length >= 8 && hasCh9Frames && wr.extracted_frames.every((f) => fs.existsSync(path.resolve(ROOT, f.file)) && sha256File(path.resolve(ROOT, f.file)) === f.sha256), `extracted ${wr.extracted_frames.length} frames from full mp4 (incl. CH9 start/middle/end=${hasCh9Frames}): ${wr.extracted_frames.map((f) => f.name).join(', ')}`);
+const chapterFrames = { title: 45, initial: 150, conditions: 270, erosion: 405, deposition: 555, ledger: 705, cross_engine: 885, provenance: 1005, ch9_3d: 1200 };
+add('D', 'D7-chapter-coverage', Object.keys(chapterFrames).length === 9 && chapterFrames.ch9_3d >= 1050, 'composition chapters (FIX-01: CH8 compressed to 90f, CH9 3D 1050-1350): ' + Object.keys(chapterFrames).join(' → '));
 
 // ================= Gate E: protection =================
 const git = (args) => run('git', args, { cwd: REPO });
@@ -131,7 +132,11 @@ const changed = (git(['diff', '--name-only', baseSha + '..HEAD']).stdout || '').
 const ALLOWED_GLOBAL = ['00_Overview/INDEX.md', '00_Overview/CHANGELOG.md', '00_Overview/GAPS.md', '00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md'];
 const outside = changed.filter((f) => !f.startsWith('experiments/TerrainFoundation10/') && !ALLOWED_GLOBAL.includes(f));
 const globalTouched = changed.filter((f) => ALLOWED_GLOBAL.includes(f));
-add('E', 'E1-branch', branch === 'learning/terrain-foundation-10', `branch=${branch}`);
+const FIX01_BRANCH = 'learning/terrain-foundation-10-fix-01';
+const FIX01_BASELINE = '3662f14f965c71dbf03ab6c8f93a76bf3545c94d';
+const fixBaselineSha = (git(['rev-parse', FIX01_BASELINE]).stdout || '').trim();
+const validBranch = branch === 'learning/terrain-foundation-10' || branch === FIX01_BRANCH;
+add('E', 'E1-branch', validBranch, `branch=${branch}; original=learning/terrain-foundation-10; fix-01=${FIX01_BRANCH}; fix-01 baseline=${FIX01_BASELINE} resolved=${fixBaselineSha.slice(0, 12)}`);
 add('E', 'E2-baseline', baseSha === 'e7b162db3f4c109bdf2e70613b036bd52eaf1685', `archive/stage34-ero-06=${baseSha}`);
 add('E', 'E3-main-unchanged', mainSha === '2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f', `main=${mainSha}`);
 add('E', 'E4-scope-confined', outside.length === 0, `committed changes vs baseline: ${changed.length} files; under experiments/TerrainFoundation10/ = ${changed.length - outside.length - globalTouched.length}; global index append-only files = ${globalTouched.join(', ') || 'none'}; other paths = ${outside.slice(0, 5).join(',') || 'none'}`);
@@ -156,7 +161,8 @@ const report = {
   schema: 'stage35-wp07-verification-v1',
   generated_at: new Date().toISOString(),
   versions: { node: process.version, blender: bvr.blender_version, threejs_revision: '160', remotion: '4.0.550', ffmpeg: (run('ffmpeg', ['-version']).stdout || '').split(/\r?\n/)[0], chrome: '159.0.8154.108' },
-  git: { branch, head: headSha, baseline: baseSha, main: mainSha, committed_files_vs_baseline: changed.length, outside_stage35: outside },
+  git: { branch, head: headSha, baseline: baseSha, main: mainSha, committed_files_vs_baseline: changed.length, outside_stage35: outside,
+    fix01: { branch: FIX01_BRANCH, baseline_sha: FIX01_BASELINE, baseline_resolved: fixBaselineSha, note: 'verification snapshot HEAD is the original Stage35 branch HEAD at 3662f14; FIX-01 commits are additive on a separate branch. Final evidence commit and final branch HEAD are recorded in the delivery report, not self-referenced here.' } },
   payloads: payloadInfo,
   gates,
   summary,

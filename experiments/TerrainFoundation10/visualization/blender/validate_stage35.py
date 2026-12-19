@@ -186,33 +186,51 @@ def main():
         ck.add('V35-D%02d-02' % k, sand_ok, 'Sand_%02d verts=%s faces=%s (expected faces=%s) max_coord_diff=%s' % (k, len(sand_obj.data.vertices) if sand_obj else None, len(sand_obj.data.polygons) if sand_obj else None, exp_sand_faces if sand_obj else None, sand_max_diff))
         ck.add('V35-D%02d-03' % k, sand_obj is not None and int(sand_obj.get('frame_index', -1)) == k and str(sand_obj.get('channel', '')).startswith('surface_elevation_m'), 'Sand_%02d channel=%s' % (k, sand_obj.get('channel') if sand_obj else None))
 
-        # Erosion / deposition quads
+        # Erosion / deposition quads: per-cell XY position + cell index + height (element-wise).
+        diff_element = {}
         for kind, vals, oname in (('erosion', ero, 'Erosion_%02d' % k), ('deposition', dep, 'Deposition_%02d' % k)):
             obj = get_obj(oname)
             exp_cells = sum(1 for v in vals if v > 0)
             ok = False
             detail = '%s missing' % oname
+            # rebuild expected cell sequence in the exact order import_stage35.py wrote quads
+            exp_seq = []
+            for j in range(H):
+                for i in range(W):
+                    cidx = j * W + i
+                    if vals[cidx] > 0:
+                        exp_seq.append((cidx, xs[i], ys[j], surf[cidx] + 0.16, vals[cidx]))
+            max_z_diff = 0.0
+            max_xy_diff = 0.0
+            cell_mismatch = 0
+            first_bad = None
             if obj is not None and obj.type == 'MESH':
                 vs = obj.data.vertices
                 exp_v = exp_cells * 4
                 ok_v = len(vs) == exp_v and len(obj.data.polygons) == exp_cells
-                max_z_diff = 0.0
                 if ok_v:
-                    idx = 0
-                    for j in range(H):
-                        for i in range(W):
-                            cidx = j * W + i
-                            if vals[cidx] > 0:
-                                cz = surf[cidx] + 0.16
-                                for t in range(4):
-                                    max_z_diff = max(max_z_diff, abs(vs[idx + t].co.z - cz))
-                                idx += 4
-                ok = ok_v and max_z_diff <= COORD_TOL and int(obj.get('cell_count', -1)) == exp_cells \
+                    for q, (cidx, ex, ey, cz, cval) in enumerate(exp_seq):
+                        b = q * 4
+                        cx = sum(vs[b + t].co.x for t in range(4)) / 4.0
+                        cy = sum(vs[b + t].co.y for t in range(4)) / 4.0
+                        dxy = max(abs(cx - ex), abs(cy - ey))
+                        dz = max(abs(vs[b + t].co.z - cz) for t in range(4))
+                        max_xy_diff = max(max_xy_diff, dxy)
+                        max_z_diff = max(max_z_diff, dz)
+                        if dxy > COORD_TOL or dz > COORD_TOL:
+                            cell_mismatch += 1
+                            if first_bad is None:
+                                first_bad = {'quad': q, 'expected_cell': cidx, 'expected_xy': [ex, ey],
+                                             'actual_xy': [cx, cy], 'expected_value_m': cval, 'diff_m': max(dxy, dz)}
+                ok = ok_v and cell_mismatch == 0 and int(obj.get('cell_count', -1)) == exp_cells \
                     and close(obj.get('max_value_m', -1), max(vals), 1e-12) and close(obj.get('sum_value_m', -1), sum(vals), 1e-9)
-                detail = '%s cells=%d/%d verts=%d/%d max_value=%s/%s sum=%s/%s z_diff=%s' % (
+                detail = '%s cells=%d/%d verts=%d/%d max_value=%s/%s sum=%s/%s xy_diff=%s z_diff=%s cell_mismatch=%d first_bad=%s' % (
                     oname, int(obj.get('cell_count', -1)), exp_cells, len(vs), exp_v,
-                    obj.get('max_value_m'), max(vals), obj.get('sum_value_m'), sum(vals), max_z_diff)
+                    obj.get('max_value_m'), max(vals), obj.get('sum_value_m'), sum(vals), max_xy_diff, max_z_diff,
+                    cell_mismatch, json.dumps(first_bad, ensure_ascii=False) if first_bad else 'none')
             ck.add('V35-D%02d-%s' % (k, '04' if kind == 'erosion' else '05'), ok, detail)
+            diff_element[kind] = {'cells': exp_cells, 'max_xy_diff_m': max_xy_diff, 'max_z_diff_m': max_z_diff,
+                                  'cell_mismatch': cell_mismatch, 'first_bad': first_bad}
 
         # Profile mesh + curve
         prof_obj = get_obj('Profile_%02d' % k)
@@ -325,6 +343,7 @@ def main():
             'curve_max_coord_diff': curve_diff,
             'centroid_center_err': cent_err,
             'ledger_snapshot_equal': led_ok,
+            'diff_elementwise': diff_element,
         })
 
     # ---- E. Per-frame visibility keyframes ----

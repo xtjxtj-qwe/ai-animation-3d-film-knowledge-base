@@ -13,9 +13,10 @@
 | 主验证案例 | Stage32 风成输运真实快照（7 帧 step 0/20/…/120，物理 0–36000 s，`interpolated=false`），`P2_EMPIRICAL_PROCESS` |
 | Three.js | 独立 viewer（r160，vendored）+ 真实 Chromium WebGL2 浏览器 QA **39/39 PASS**，0 控制台错误，URL 随机访问可复现 |
 | Blender / Cycles | Blender 4.5.10 LTS 导入同一 payload，7 帧 × 9 对象逐帧显隐，保存 `.blend` 重开校验 **104/104 PASS**；Cycles GPU（CUDA，GTX 1060，48 samples，OIDN，1280×720，AgX）实际渲染 frame 6 与 frame 0 |
-| 跨引擎对照 | Three.js ↔ Blender ↔ payload 三向对照 **83/83 PASS**（7 帧 × 12 类量；最大差异：时间 0 s、账本 0 m³、Blender float32 顶点 9.53e-7 m） |
-| Remotion 动画 | `Stage35Lesson` 1920×1080 / 30 fps / 1080 帧 / 36.0 s，8 章节数据驱动；代理版（960×540）与正式版均 **RENDERED**；8 帧随机访问 PNG 哈希 8/8 一致 |
-| 自动化验证 | WP-01 13/13、WP-02 39/39、WP-03 52/52、WP-04 39/39、WP-05 104/104 + 83/83、WP-07 Gate A–E 38/38 |
+| 跨引擎对照 | Three.js ↔ Blender ↔ payload 三向逐元素对照 **127/127 PASS**（7 帧 × 五通道；最大差异：bed 9.53e-7 m、sand 1.43e-6 m；侵蚀/沉积位置篡改负向测试均检出失败） |
+| Remotion 动画 | `Stage35Lesson` 1920×1080 / 30 fps / 1350 帧 / 45.0 s：原 36 s 八章 + 10 s 真实三维镜头（CH9）；代理版与正式版均 **RENDERED**；随机访问可复现 |
+| 三维镜头 | 300 帧真实 Three.js WebGL2 渲染，30 fps / 10 s；相机连续运动、地形仅切换 Stage32 真实快照；逐帧有效性 300/300；见 `STAGE35_FIX01_FIX_C_CAMERA.md` |
+| 自动化验证 | WP-01 20/20、WP-02 39/39、WP-03 52/52、WP-04 39/39、WP-05 104/104（重开）+ 127/127（跨引擎逐元素）、WP-07 Gate A–E 38/38 |
 | 真实性 | Stage29 `P1_KINEMATIC_MASS_TRANSFER`；Stage30 `R0_RESEARCH`；Stage31 `P2_KINEMATIC_MASS_TRANSFER`；Stage32 `P2_EMPIRICAL_PROCESS`；Stage33 `P2_TEACHING_APPROXIMATION`；Stage34 `P2_EMPIRICAL_PROCESS`（V14 仍 PARTIAL） |
 
 **边界声明**：自动化检查只证明契约、结构、几何投影与跨引擎数值一致，**不是物理验证**；Stage32 为合成教学沙丘、参数未标定；Stage35 不提升任何真实性等级，不可用于预测、工程或决策。
@@ -82,13 +83,14 @@ python -m http.server 8791 --bind 127.0.0.1   # 在 experiments/TerrainFoundatio
   --report outputs/wp05/blender_validate_report.json
 node scripts/wp05_cross_engine.mjs
 
-# WP-06
+# WP-06（FIX-01：45 s，含 CH9 真实三维镜头）
 node scripts/wp06_prepare.mjs
+# FIX-C 三维镜头：CDP 真实 WebGL 渲染 300 帧 → 逐帧有效性 → 高质量编码 → Remotion 数据
+node scripts/wp06_cinematic_validate.mjs
+node scripts/wp06_cinematic_prepare.mjs
 cd visualization/remotion
-node node_modules/@remotion/cli/remotion-cli.js render src/index.tsx Stage35Lesson ../../outputs/wp06/stage35_lesson_proxy.mp4 \
-  --public-dir=public --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe" --codec=h264 --crf=28 --concurrency=1 --scale=0.5
-node node_modules/@remotion/cli/remotion-cli.js render src/index.tsx Stage35Lesson ../../outputs/wp06/stage35_lesson_full.mp4 \
-  --public-dir=public --browser-executable="C:/Program Files/Google/Chrome/Application/chrome.exe" --codec=h264 --crf=18 --concurrency=2
+npm run render:proxy   # stage35_lesson_proxy_45s.mp4
+npm run render:full    # stage35_lesson_full_45s.mp4
 cd ../.. && node scripts/wp06_stills_check.mjs && node scripts/wp06_verify.mjs
 
 # WP-07

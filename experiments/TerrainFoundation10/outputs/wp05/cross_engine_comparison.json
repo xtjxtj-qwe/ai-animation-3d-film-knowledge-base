@@ -1,6 +1,6 @@
 {
   "schema": "stage35-wp05-cross-engine-comparison-v1",
-  "generated_at": "2026-12-19T13:41:47.302Z",
+  "generated_at": "2026-12-19T15:57:30.397Z",
   "engines": {
     "threejs": {
       "runtime": "Chromium / WebGL2 (real browser, playwright-cli)",
@@ -338,9 +338,459 @@
       }
     }
   ],
+  "elementwise_comparison": [
+    {
+      "frame_index": 0,
+      "source_step": 0,
+      "physical_time_s": 0,
+      "channels": {
+        "bed_elevation_m": {
+          "max_abs_diff_m": 9.208201738886146e-7,
+          "max_diff_index": 21,
+          "grid_xy_m": [
+            10,
+            30
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.0300283081045745e-8
+        },
+        "sand_thickness_m": {
+          "max_abs_diff_m": 0.0000014188165172734912,
+          "max_diff_index": 128,
+          "grid_xy_m": [
+            80,
+            180
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.980094080168904e-7
+        },
+        "surface_elevation_m": {
+          "max_abs_diff_m": 9.302844006242594e-7,
+          "max_diff_index": 128,
+          "grid_xy_m": [
+            80,
+            180
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 3.6200723278381907e-8
+        },
+        "erosion_m": {
+          "cells": 0,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 0,
+          "tolerance_m": 0.000002
+        },
+        "deposition_m": {
+          "cells": 0,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 0,
+          "tolerance_m": 0.000002
+        }
+      }
+    },
+    {
+      "frame_index": 1,
+      "source_step": 20,
+      "physical_time_s": 6000,
+      "channels": {
+        "bed_elevation_m": {
+          "max_abs_diff_m": 9.47794035255356e-7,
+          "max_diff_index": 162,
+          "grid_xy_m": [
+            20,
+            240
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.148006273015207e-8
+        },
+        "sand_thickness_m": {
+          "max_abs_diff_m": 0.0000014292491957446085,
+          "max_diff_index": 184,
+          "grid_xy_m": [
+            40,
+            270
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 5.015987099153228e-7
+        },
+        "surface_elevation_m": {
+          "max_abs_diff_m": 9.534317157999794e-7,
+          "max_diff_index": 166,
+          "grid_xy_m": [
+            60,
+            240
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 3.7100278155527495e-8
+        },
+        "erosion_m": {
+          "cells": 352,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.51240703983558e-7,
+          "tolerance_m": 0.000002
+        },
+        "deposition_m": {
+          "cells": 48,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.436113366234622e-7,
+          "tolerance_m": 0.000002
+        }
+      }
+    },
+    {
+      "frame_index": 2,
+      "source_step": 40,
+      "physical_time_s": 12000,
+      "channels": {
+        "bed_elevation_m": {
+          "max_abs_diff_m": 9.491454164844981e-7,
+          "max_diff_index": 173,
+          "grid_xy_m": [
+            130,
+            240
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.15384566447608e-8
+        },
+        "sand_thickness_m": {
+          "max_abs_diff_m": 0.0000014164530814930743,
+          "max_diff_index": 189,
+          "grid_xy_m": [
+            90,
+            270
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.970360035890249e-7
+        },
+        "surface_elevation_m": {
+          "max_abs_diff_m": 9.526245676738654e-7,
+          "max_diff_index": 54,
+          "grid_xy_m": [
+            140,
+            60
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 3.7067681434784876e-8
+        },
+        "erosion_m": {
+          "cells": 238,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.533889446800003e-7,
+          "tolerance_m": 0.000002
+        },
+        "deposition_m": {
+          "cells": 46,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 8.87753412115444e-7,
+          "tolerance_m": 0.000002
+        }
+      }
+    },
+    {
+      "frame_index": 3,
+      "source_step": 60,
+      "physical_time_s": 18000,
+      "channels": {
+        "bed_elevation_m": {
+          "max_abs_diff_m": 9.525509057084491e-7,
+          "max_diff_index": 189,
+          "grid_xy_m": [
+            90,
+            270
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.16867450713466e-8
+        },
+        "sand_thickness_m": {
+          "max_abs_diff_m": 0.0000014289761007812984,
+          "max_diff_index": 150,
+          "grid_xy_m": [
+            100,
+            210
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 5.013580686081316e-7
+        },
+        "surface_elevation_m": {
+          "max_abs_diff_m": 9.506035709705429e-7,
+          "max_diff_index": 150,
+          "grid_xy_m": [
+            100,
+            210
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 3.6987859488148547e-8
+        },
+        "erosion_m": {
+          "cells": 210,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.450132019139801e-7,
+          "tolerance_m": 0.000002
+        },
+        "deposition_m": {
+          "cells": 44,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.05632493441999e-7,
+          "tolerance_m": 0.000002
+        }
+      }
+    },
+    {
+      "frame_index": 4,
+      "source_step": 80,
+      "physical_time_s": 24000,
+      "channels": {
+        "bed_elevation_m": {
+          "max_abs_diff_m": 9.299043064459056e-7,
+          "max_diff_index": 78,
+          "grid_xy_m": [
+            180,
+            90
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.0694925743199004e-8
+        },
+        "sand_thickness_m": {
+          "max_abs_diff_m": 0.000001424890722481753,
+          "max_diff_index": 176,
+          "grid_xy_m": [
+            160,
+            240
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.998528207328116e-7
+        },
+        "surface_elevation_m": {
+          "max_abs_diff_m": 9.511760623581722e-7,
+          "max_diff_index": 195,
+          "grid_xy_m": [
+            150,
+            270
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 3.700895449748707e-8
+        },
+        "erosion_m": {
+          "cells": 206,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.430464054105414e-7,
+          "tolerance_m": 0.000002
+        },
+        "deposition_m": {
+          "cells": 44,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.10662489417291e-7,
+          "tolerance_m": 0.000002
+        }
+      }
+    },
+    {
+      "frame_index": 5,
+      "source_step": 100,
+      "physical_time_s": 30000,
+      "channels": {
+        "bed_elevation_m": {
+          "max_abs_diff_m": 9.43959399535288e-7,
+          "max_diff_index": 106,
+          "grid_xy_m": [
+            60,
+            150
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.130927035520033e-8
+        },
+        "sand_thickness_m": {
+          "max_abs_diff_m": 0.0000014267689141360396,
+          "max_diff_index": 124,
+          "grid_xy_m": [
+            40,
+            180
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 5.004397116182577e-7
+        },
+        "surface_elevation_m": {
+          "max_abs_diff_m": 9.516466974446303e-7,
+          "max_diff_index": 110,
+          "grid_xy_m": [
+            100,
+            150
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 3.702608489553051e-8
+        },
+        "erosion_m": {
+          "cells": 200,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.474367352879653e-7,
+          "tolerance_m": 0.000002
+        },
+        "deposition_m": {
+          "cells": 44,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 8.916826139682144e-7,
+          "tolerance_m": 0.000002
+        }
+      }
+    },
+    {
+      "frame_index": 6,
+      "source_step": 120,
+      "physical_time_s": 36000,
+      "channels": {
+        "bed_elevation_m": {
+          "max_abs_diff_m": 9.450771685237669e-7,
+          "max_diff_index": 159,
+          "grid_xy_m": [
+            190,
+            210
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.1357443561615385e-8
+        },
+        "sand_thickness_m": {
+          "max_abs_diff_m": 0.0000014049329202237004,
+          "max_diff_index": 94,
+          "grid_xy_m": [
+            140,
+            120
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 4.927098524317903e-7
+        },
+        "surface_elevation_m": {
+          "max_abs_diff_m": 9.233610285264149e-7,
+          "max_diff_index": 178,
+          "grid_xy_m": [
+            180,
+            240
+          ],
+          "tolerance_m": 0.000002,
+          "relative_error": 3.5924416997225704e-8
+        },
+        "erosion_m": {
+          "cells": 200,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.52745676130462e-7,
+          "tolerance_m": 0.000002
+        },
+        "deposition_m": {
+          "cells": 40,
+          "max_xy_diff_m": 0,
+          "max_value_diff_m": 0,
+          "threejs_cell_mismatch": 0,
+          "blender_cell_mismatch": 0,
+          "first_bad": null,
+          "blender_max_xy_diff_m": 0,
+          "blender_max_z_diff_m": 9.092412120992321e-7,
+          "tolerance_m": 0.000002
+        }
+      }
+    }
+  ],
+  "channel_max_abs_diff_m": {
+    "bed_elevation_m": 9.525509057084491e-7,
+    "sand_thickness_m": 0.0000014292491957446085,
+    "surface_elevation_m": 9.534317157999794e-7,
+    "erosion_m": 0,
+    "deposition_m": 0
+  },
+  "negative_relocation_tests": [
+    {
+      "kind": "erosion_m",
+      "from_cell": 50,
+      "to_cell": 0,
+      "moved_value_m": 0.004047448775656744,
+      "count_before": 200,
+      "count_after": 200,
+      "total_before": 0.10883657435752792,
+      "total_after": 0.10883657435752792,
+      "detected": true
+    },
+    {
+      "kind": "deposition_m",
+      "from_cell": 92,
+      "to_cell": 0,
+      "moved_value_m": 5.244179515223601e-7,
+      "count_before": 40,
+      "count_after": 40,
+      "total_before": 0.006481033102633732,
+      "total_after": 0.006481033102633732,
+      "detected": true
+    }
+  ],
+  "tolerance_extended": {
+    "threejs_elementwise": 0.000002,
+    "blender_float32": 0.00001
+  },
   "summary": {
-    "total": 83,
-    "passed": 83,
+    "total": 127,
+    "passed": 127,
     "failed": 0
   },
   "checks": [
@@ -1039,6 +1489,226 @@
       "id": "CE-F6-blender-vertices",
       "status": "PASS",
       "detail": "Blender mesh vertex max coord diff vs payload: bed=9.450771685237669e-7 sand=9.233610285264149e-7 profile=8.994976390397369e-7 curve=8.994976390397369e-7 (float32 tolerance 1e-5)"
+    },
+    {
+      "id": "CE-E0-runtime",
+      "status": "PASS",
+      "detail": "Three.js runtime readback frame=0 verts=400 expected=400"
+    },
+    {
+      "id": "CE-E0-bed_elevation_m",
+      "status": "PASS",
+      "detail": "bed_elevation_m max_abs_diff=9.208201738886146e-7 at idx=21 xy=10,30 tol=0.000002"
+    },
+    {
+      "id": "CE-E0-sand_thickness_m",
+      "status": "PASS",
+      "detail": "sand_thickness_m max_abs_diff=0.0000014188165172734912 at idx=128 xy=80,180 tol=0.000002"
+    },
+    {
+      "id": "CE-E0-surface_elevation_m",
+      "status": "PASS",
+      "detail": "surface_elevation_m max_abs_diff=9.302844006242594e-7 at idx=128 xy=80,180 tol=0.000002"
+    },
+    {
+      "id": "CE-E0-erosion_m",
+      "status": "PASS",
+      "detail": "erosion_m cells=0 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E0-deposition_m",
+      "status": "PASS",
+      "detail": "deposition_m cells=0 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E1-runtime",
+      "status": "PASS",
+      "detail": "Three.js runtime readback frame=1 verts=400 expected=400"
+    },
+    {
+      "id": "CE-E1-bed_elevation_m",
+      "status": "PASS",
+      "detail": "bed_elevation_m max_abs_diff=9.47794035255356e-7 at idx=162 xy=20,240 tol=0.000002"
+    },
+    {
+      "id": "CE-E1-sand_thickness_m",
+      "status": "PASS",
+      "detail": "sand_thickness_m max_abs_diff=0.0000014292491957446085 at idx=184 xy=40,270 tol=0.000002"
+    },
+    {
+      "id": "CE-E1-surface_elevation_m",
+      "status": "PASS",
+      "detail": "surface_elevation_m max_abs_diff=9.534317157999794e-7 at idx=166 xy=60,240 tol=0.000002"
+    },
+    {
+      "id": "CE-E1-erosion_m",
+      "status": "PASS",
+      "detail": "erosion_m cells=352 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E1-deposition_m",
+      "status": "PASS",
+      "detail": "deposition_m cells=48 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E2-runtime",
+      "status": "PASS",
+      "detail": "Three.js runtime readback frame=2 verts=400 expected=400"
+    },
+    {
+      "id": "CE-E2-bed_elevation_m",
+      "status": "PASS",
+      "detail": "bed_elevation_m max_abs_diff=9.491454164844981e-7 at idx=173 xy=130,240 tol=0.000002"
+    },
+    {
+      "id": "CE-E2-sand_thickness_m",
+      "status": "PASS",
+      "detail": "sand_thickness_m max_abs_diff=0.0000014164530814930743 at idx=189 xy=90,270 tol=0.000002"
+    },
+    {
+      "id": "CE-E2-surface_elevation_m",
+      "status": "PASS",
+      "detail": "surface_elevation_m max_abs_diff=9.526245676738654e-7 at idx=54 xy=140,60 tol=0.000002"
+    },
+    {
+      "id": "CE-E2-erosion_m",
+      "status": "PASS",
+      "detail": "erosion_m cells=238 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E2-deposition_m",
+      "status": "PASS",
+      "detail": "deposition_m cells=46 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E3-runtime",
+      "status": "PASS",
+      "detail": "Three.js runtime readback frame=3 verts=400 expected=400"
+    },
+    {
+      "id": "CE-E3-bed_elevation_m",
+      "status": "PASS",
+      "detail": "bed_elevation_m max_abs_diff=9.525509057084491e-7 at idx=189 xy=90,270 tol=0.000002"
+    },
+    {
+      "id": "CE-E3-sand_thickness_m",
+      "status": "PASS",
+      "detail": "sand_thickness_m max_abs_diff=0.0000014289761007812984 at idx=150 xy=100,210 tol=0.000002"
+    },
+    {
+      "id": "CE-E3-surface_elevation_m",
+      "status": "PASS",
+      "detail": "surface_elevation_m max_abs_diff=9.506035709705429e-7 at idx=150 xy=100,210 tol=0.000002"
+    },
+    {
+      "id": "CE-E3-erosion_m",
+      "status": "PASS",
+      "detail": "erosion_m cells=210 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E3-deposition_m",
+      "status": "PASS",
+      "detail": "deposition_m cells=44 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E4-runtime",
+      "status": "PASS",
+      "detail": "Three.js runtime readback frame=4 verts=400 expected=400"
+    },
+    {
+      "id": "CE-E4-bed_elevation_m",
+      "status": "PASS",
+      "detail": "bed_elevation_m max_abs_diff=9.299043064459056e-7 at idx=78 xy=180,90 tol=0.000002"
+    },
+    {
+      "id": "CE-E4-sand_thickness_m",
+      "status": "PASS",
+      "detail": "sand_thickness_m max_abs_diff=0.000001424890722481753 at idx=176 xy=160,240 tol=0.000002"
+    },
+    {
+      "id": "CE-E4-surface_elevation_m",
+      "status": "PASS",
+      "detail": "surface_elevation_m max_abs_diff=9.511760623581722e-7 at idx=195 xy=150,270 tol=0.000002"
+    },
+    {
+      "id": "CE-E4-erosion_m",
+      "status": "PASS",
+      "detail": "erosion_m cells=206 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E4-deposition_m",
+      "status": "PASS",
+      "detail": "deposition_m cells=44 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E5-runtime",
+      "status": "PASS",
+      "detail": "Three.js runtime readback frame=5 verts=400 expected=400"
+    },
+    {
+      "id": "CE-E5-bed_elevation_m",
+      "status": "PASS",
+      "detail": "bed_elevation_m max_abs_diff=9.43959399535288e-7 at idx=106 xy=60,150 tol=0.000002"
+    },
+    {
+      "id": "CE-E5-sand_thickness_m",
+      "status": "PASS",
+      "detail": "sand_thickness_m max_abs_diff=0.0000014267689141360396 at idx=124 xy=40,180 tol=0.000002"
+    },
+    {
+      "id": "CE-E5-surface_elevation_m",
+      "status": "PASS",
+      "detail": "surface_elevation_m max_abs_diff=9.516466974446303e-7 at idx=110 xy=100,150 tol=0.000002"
+    },
+    {
+      "id": "CE-E5-erosion_m",
+      "status": "PASS",
+      "detail": "erosion_m cells=200 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E5-deposition_m",
+      "status": "PASS",
+      "detail": "deposition_m cells=44 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E6-runtime",
+      "status": "PASS",
+      "detail": "Three.js runtime readback frame=6 verts=400 expected=400"
+    },
+    {
+      "id": "CE-E6-bed_elevation_m",
+      "status": "PASS",
+      "detail": "bed_elevation_m max_abs_diff=9.450771685237669e-7 at idx=159 xy=190,210 tol=0.000002"
+    },
+    {
+      "id": "CE-E6-sand_thickness_m",
+      "status": "PASS",
+      "detail": "sand_thickness_m max_abs_diff=0.0000014049329202237004 at idx=94 xy=140,120 tol=0.000002"
+    },
+    {
+      "id": "CE-E6-surface_elevation_m",
+      "status": "PASS",
+      "detail": "surface_elevation_m max_abs_diff=9.233610285264149e-7 at idx=178 xy=180,240 tol=0.000002"
+    },
+    {
+      "id": "CE-E6-erosion_m",
+      "status": "PASS",
+      "detail": "erosion_m cells=200 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-E6-deposition_m",
+      "status": "PASS",
+      "detail": "deposition_m cells=40 T_xy=0 T_val=0 T_mismatch=0 B_mismatch=0 first=null"
+    },
+    {
+      "id": "CE-NEG-erosion_m",
+      "status": "PASS",
+      "detail": "erosion_m relocate cell 50->0: count=200/200 total_unchanged=true detected=true"
+    },
+    {
+      "id": "CE-NEG-deposition_m",
+      "status": "PASS",
+      "detail": "deposition_m relocate cell 92->0: count=40/40 total_unchanged=true detected=true"
     },
     {
       "id": "CE-R6",

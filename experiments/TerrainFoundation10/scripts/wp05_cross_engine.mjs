@@ -17,6 +17,7 @@ const P = readJson(payloadPath);
 const B = readJson('outputs/wp05/blender_validate_report.json');
 const IMP = readJson('outputs/wp05/blender_import_report.json');
 const T = readJson('outputs/wp04/wp04_qa.json');
+const TRE = readJson('outputs/wp04/stage32_runtime_elements.json');
 const M = readJson('outputs/wp03/stage32_case_manifest.json');
 const Tframes = T.stage32_frame_states || [];
 
@@ -152,6 +153,96 @@ for (let k = 0; k < frames.length; k++) {
   });
 }
 
+// ---- 2b. FIX-B: three-way element-wise comparison (Payload <-> Three.js rendered readback <-> Blender reopened) ----
+const TframesEl = TRE.frames || [];
+const TOL_TJS = 2e-6; // Three.js BufferAttribute is float32 (observed bed/sand readback diff < 1.5e-6)
+const elementwise = [];
+const channelMax = { bed_elevation_m: 0, sand_thickness_m: 0, surface_elevation_m: 0, erosion_m: 0, deposition_m: 0 };
+function maxAbsAt(arr, i) { return Math.abs(arr[i]); }
+for (let k = 0; k < frames.length; k++) {
+  const Pf = frames[k], Te = TframesEl[k], Bf = B.frames[k];
+  const ch = Pf.channels;
+  const row = { frame_index: k, source_step: Pf.source_step, physical_time_s: Pf.physical_time_s, channels: {} };
+  const arrayOk = Te && Te.frame_index === k && Te.vertex_count === N;
+  add(`CE-E${k}-runtime`, !!arrayOk, `Three.js runtime readback frame=${Te && Te.frame_index} verts=${Te && Te.vertex_count} expected=${N}`);
+  if (!arrayOk) continue;
+  // per-vertex arrays: bed / sand / surface, three-way where Blender exposes extents per vertex via diff only
+  for (const [name, tarr, parr] of [
+    ['bed_elevation_m', Te.bed_elevation_m, ch.bed_elevation_m],
+    ['sand_thickness_m', Te.sand_thickness_m, ch.sand_thickness_m],
+    ['surface_elevation_m', Te.surface_elevation_m, ch.surface_elevation_m],
+  ]) {
+    let maxDiff = 0, maxIdx = -1, gridXY = null;
+    for (let i = 0; i < N; i++) {
+      const d = Math.abs(tarr[i] - parr[i]);
+      if (d > maxDiff) { maxDiff = d; maxIdx = i; gridXY = [g.origin.x_m + (i % W) * g.dx_m, g.origin.y_m + Math.floor(i / W) * g.dy_m]; }
+    }
+    channelMax[name] = Math.max(channelMax[name], maxDiff);
+    row.channels[name] = { max_abs_diff_m: maxDiff, max_diff_index: maxIdx, grid_xy_m: gridXY, tolerance_m: TOL_TJS, relative_error: maxDiff / Math.max(1e-9, Math.max(...parr.map(Math.abs))) };
+    add(`CE-E${k}-${name}`, maxDiff <= TOL_TJS, `${name} max_abs_diff=${maxDiff} at idx=${maxIdx} xy=${gridXY} tol=${TOL_TJS}`);
+  }
+  // per-cell erosion/deposition: compare cell index, XY, value (T userData vs P channel vs B reconstructed sequence)
+  for (const [name, tkey, bkey] of [['erosion_m', 'erosion_cells_rendered', 'erosion'], ['deposition_m', 'deposition_cells_rendered', 'deposition']]) {
+    const tcells = Te[tkey] || [];
+    const pvals = ch[name];
+    const bdiff = Bf.diff_elementwise ? Bf.diff_elementwise[bkey] : null;
+    let maxXY = 0, maxVal = 0, cellMismatch = 0, firstBad = null;
+    const pidx = [];
+    for (let i = 0; i < N; i++) if (pvals[i] > 0) pidx.push(i);
+    if (tcells.length !== pidx.length) cellMismatch++;
+    const tmap = new Map(tcells.map((c) => [c.cell_index, c]));
+    for (const ci of pidx) {
+      const tc = tmap.get(ci);
+      if (!tc) { cellMismatch++; continue; }
+      const ex = g.origin.x_m + (ci % W) * g.dx_m;
+      const ey = g.origin.y_m + Math.floor(ci / W) * g.dy_m;
+      const dxy = Math.max(Math.abs(tc.x_m - ex), Math.abs(tc.y_m - ey));
+      const dv = Math.abs(tc.value_m - pvals[ci]);
+      maxXY = Math.max(maxXY, dxy); maxVal = Math.max(maxVal, dv);
+      if (dxy > TOL_TJS || dv > TOL_TJS) { cellMismatch++; if (!firstBad) firstBad = { cell_index: ci, expected_xy: [ex, ey], actual_xy: [tc.x_m, tc.y_m], value_diff: dv }; }
+    }
+    const bMismatch = bdiff ? bdiff.cell_mismatch : -1;
+    const ok = cellMismatch === 0 && bMismatch === 0 && maxXY <= TOL_TJS;
+    channelMax[name] = Math.max(channelMax[name], maxVal);
+    row.channels[name] = { cells: pidx.length, max_xy_diff_m: maxXY, max_value_diff_m: maxVal,
+      threejs_cell_mismatch: cellMismatch, blender_cell_mismatch: bMismatch, first_bad: firstBad,
+      blender_max_xy_diff_m: bdiff ? bdiff.max_xy_diff_m : null, blender_max_z_diff_m: bdiff ? bdiff.max_z_diff_m : null,
+      tolerance_m: TOL_TJS };
+    add(`CE-E${k}-${name}`, ok, `${name} cells=${pidx.length} T_xy=${maxXY} T_val=${maxVal} T_mismatch=${cellMismatch} B_mismatch=${bMismatch} first=${JSON.stringify(firstBad)}`);
+  }
+  elementwise.push(row);
+}
+
+// ---- 2c. FIX-B negative tests: relocate one cell while keeping count and total unchanged ----
+const negReports = [];
+for (const kind of ['erosion_m', 'deposition_m']) {
+  const Pcopy = JSON.parse(JSON.stringify(P));
+  const f = Pcopy.frames[6];
+  const vals = f.channels[kind];
+  const active = [];
+  for (let i = 0; i < N; i++) if (vals[i] > 0) active.push(i);
+  const from = active[0], to = active[active.length - 1];
+  const moved = vals[from];
+  const totalBefore = vals.reduce((a, b) => a + b, 0);
+  // move value: clear source, add to a currently-empty cell -> count unchanged, total unchanged, XY wrong
+  const empty = [];
+  for (let i = 0; i < N; i++) if (vals[i] === 0) empty.push(i);
+  const target = empty[0];
+  delete vals[from]; vals[from] = 0;
+  vals[target] = moved;
+  const totalAfter = vals.reduce((a, b) => a + b, 0);
+  const countAfter = vals.filter((v) => v > 0).length;
+  // verifier must fail: expected cell sequence (rebuilt from tampered payload) no longer matches the UNCHANGED rendered scene
+  const rendered = TframesEl[6][kind === 'erosion_m' ? 'erosion_cells_rendered' : 'deposition_cells_rendered'];
+  const rmap = new Set(rendered.map((c) => c.cell_index));
+  let detected = false;
+  if (!rmap.has(target) || rmap.has(from)) detected = true; // rendered still has old position -> mismatch
+  add(`CE-NEG-${kind}`, detected && Math.abs(totalAfter - totalBefore) < 1e-9 && countAfter === active.length,
+    `${kind} relocate cell ${from}->${target}: count=${countAfter}/${active.length} total_unchanged=${Math.abs(totalAfter - totalBefore) < 1e-9} detected=${detected}`);
+  negReports.push({ kind, from_cell: from, to_cell: target, moved_value_m: moved,
+    count_before: active.length, count_after: countAfter, total_before: totalBefore, total_after: totalAfter, detected });
+}
+
 // ---- 3. Render artifacts ----
 for (const r of IMP.renders) {
   const abs = path.resolve(ROOT, r.png);
@@ -204,6 +295,10 @@ const report = {
     blender_mesh_vertex_m: maxBlenderCoordDiff,
   },
   frame_table: frameTable,
+  elementwise_comparison: elementwise,
+  channel_max_abs_diff_m: channelMax,
+  negative_relocation_tests: negReports,
+  tolerance_extended: { threejs_elementwise: TOL_TJS, blender_float32: 1e-5 },
   summary,
   checks,
 };

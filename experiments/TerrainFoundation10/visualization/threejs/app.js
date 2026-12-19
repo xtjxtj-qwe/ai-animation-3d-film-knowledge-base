@@ -189,10 +189,12 @@ function render2DGrid(p) {
           if (ero[k] > 0) {
             const m = new THREE.Mesh(sharedBoxGeo, sharedEroMat);
             m.position.set(xs[i], surf[k] + 0.14, ys[j]);
+            m.userData = { kind: 'erosion', cellIndex: k, x: xs[i], y: ys[j], value: ero[k] };
             group.add(m); eroCells++;
           } else if (dep[k] > 0) {
             const m = new THREE.Mesh(sharedBoxGeo, sharedDepMat);
             m.position.set(xs[i], surf[k] + 0.14, ys[j]);
+            m.userData = { kind: 'deposition', cellIndex: k, x: xs[i], y: ys[j], value: dep[k] };
             group.add(m); depCells++;
           }
         }
@@ -625,6 +627,51 @@ function updateQA() {
   };
 }
 
+// FIX-B1: read ALL per-vertex/per-cell values from the actually rendered Three.js scene.
+// Values come from GPU-bound BufferGeometry / mesh.userData, NOT from a copy of payload arrays.
+// bed_elevation_m: bed mesh position attribute y (Float32 after upload, read back from geometry).
+// surface_elevation_m: sand mesh position attribute y; sand_thickness_m = surface - bed.
+// erosion_m / deposition_m: diff group box mesh userData written at build time from the channel.
+function getRuntimeElements() {
+  const p = payload, f = p && p.frames[frameIdx];
+  if (!p || !f || p.process_id !== 'stage32') return null;
+  const g = p.geometry, ch = f.channels;
+  const W = g.width, H = g.height, N = W * H;
+  const readY = (obj) => {
+    if (!obj || !obj.geometry || !obj.geometry.attributes || !obj.geometry.attributes.position) return null;
+    const pos = obj.geometry.attributes.position;
+    const out = new Array(pos.count);
+    for (let k = 0; k < pos.count; k++) out[k] = pos.getY(k);
+    return out;
+  };
+  const bedR = readY(sceneObjs.bed);
+  const surfR = readY(sceneObjs.sand);
+  const sandR = (bedR && surfR && bedR.length === surfR.length)
+    ? bedR.map((v, k) => surfR[k] - v) : null;
+  const ero = [], dep = [];
+  if (sceneObjs.diff) {
+    sceneObjs.diff.traverse((m) => {
+      if (!m.userData || !m.userData.cellIndex && m.userData.cellIndex !== 0) return;
+      const rec = { cell_index: m.userData.cellIndex, x_m: m.userData.x, y_m: m.userData.y, value_m: m.userData.value,
+        mesh_position: [m.position.x, m.position.y, m.position.z] };
+      if (m.userData.kind === 'erosion') ero.push(rec);
+      else if (m.userData.kind === 'deposition') dep.push(rec);
+    });
+  }
+  ero.sort((a, b) => a.cell_index - b.cell_index);
+  dep.sort((a, b) => a.cell_index - b.cell_index);
+  return {
+    frame_index: frameIdx, source_step: f.source_step, physical_time_s: f.physical_time_s,
+    animation_time_s: f.animation_time_s, interpolated: f.interpolated,
+    payload_hash: p.provenance.payload_hash, source_hash: p.source.source_data_hash,
+    grid: { width: W, height: H, dx_m: g.dx_m, dy_m: g.dy_m, origin: g.origin },
+    vertex_count: bedR ? bedR.length : 0,
+    bed_elevation_m: bedR, surface_elevation_m: surfR, sand_thickness_m: sandR,
+    erosion_cells_rendered: ero, deposition_cells_rendered: dep,
+    readback_source: 'THREE.BufferAttribute.getY + scene mesh.userData (rendered geometry)',
+  };
+}
+
 function populateChannelSelect(p) {
   const sel = document.getElementById('channelSelect');
   sel.innerHTML = '';
@@ -719,6 +766,17 @@ async function init() {
       pause,
       togglePlay,
       getState: () => window.__STAGE35_QA__,
+      getRuntimeElements: () => getRuntimeElements(),
+      // FIX-C: programmatic camera for real 3D cinematography (camera time axis, independent of physics frames).
+      setCamera: (pos, target, fov) => {
+        camera.position.set(pos[0], pos[1], pos[2]);
+        camTarget.set(target[0], target[1], target[2]);
+        camera.lookAt(camTarget);
+        if (fov && camera.isPerspectiveCamera && camera.fov !== fov) { camera.fov = fov; camera.updateProjectionMatrix(); }
+        renderer.render(scene, camera);
+        return { position: camera.position.toArray(), target: camTarget.toArray(), fov: camera.fov };
+      },
+      getCamera: () => ({ position: camera.position.toArray(), target: camTarget.toArray(), fov: camera.fov }),
       setChannel: (name) => { document.getElementById('channelSelect').value = name; renderFrame(); },
       setToggle: (id, val) => { document.getElementById(id).checked = !!val; renderFrame(); },
     };

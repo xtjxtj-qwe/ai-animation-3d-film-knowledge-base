@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { validatePayload, computePayloadHash } from '../visualization/schema/validate_payload.mjs';
+import { validatePayload, computePayloadHash, CHANNEL_IDENTITY_PATH } from '../visualization/schema/validate_payload.mjs';
 
 const HERE = path.dirname(fileURLToPath(import.meta.url));
 const ROOT = path.resolve(HERE, '..');
@@ -42,12 +42,13 @@ function validPayload() {
   p.provenance.payload_hash = computePayloadHash(p);
   return p;
 }
-const clone = (o) => JSON.parse(JSON.stringify(o));
 const results = [];
-function check(id, name, payload, expect) {
-  const r = validatePayload(payload);
-  const ok = expect === 'PASS' ? r.status === 'PASS' : r.status === 'FAIL';
-  results.push({ id, name, expected: expect, actual: r.status, ok, errors: r.errors.slice(0, 6), checks: r.checks.length });
+function check(id, name, payload, expect, { error, requireHash = false, identity } = {}) {
+  const r = validatePayload(payload, { identity });
+  const errorCategories = r.errors.map(e => e.startsWith('schema ') ? 'schema' : e.split(': ')[0]);
+  const hashVerified = r.checks.includes('payload_hash_matches');
+  const ok = r.status === expect && (!error || errorCategories.length === 1 && errorCategories[0] === error) && (!requireHash || hashVerified);
+  results.push({ id, name, expected: expect, actual: r.status, ok, expected_error_category: error ?? null, error_categories: errorCategories, hash_verified: hashVerified, errors: r.errors.slice(0, 6), checks: r.checks.length });
 }
 const rehash = (p) => { p.provenance.payload_hash = computePayloadHash(p); return p; };
 
@@ -97,8 +98,31 @@ check('CT-P1', '合法 Stage35 payload 通过', validPayload(), 'PASS');
   check('CT-N11', '数组长度错配拒绝', p, 'FAIL');
 }
 {
-  const p = validPayload(); p.frames[1].channels.sand_thickness_m = [0.9, null, 1.1, 0.95];
-  check('CT-N12', '通道非有限/null 数值拒绝', p, 'FAIL');
+  const p = validPayload(); p.frames[1].channels.sand_thickness_m[1] = null;
+  check('CT-N12', '哈希有效但 cell 元素为 null', rehash(p), 'FAIL', { error: 'channel_values_numeric:sand_thickness_m:1', requireHash: true });
+}
+for (const [id, value, category] of [
+  ['CT-N13', '0.9', 'numeric'], ['CT-N14', false, 'numeric'],
+  ['CT-N15', NaN, 'finite'], ['CT-N16', Infinity, 'finite'],
+]) {
+  const p = validPayload(); p.frames[1].channels.sand_thickness_m[1] = value;
+  check(id, `非法 cell 元素 ${String(value)}`, rehash(p), 'FAIL', { error: `channel_values_${category}:sand_thickness_m:1`, requireHash: true });
+}
+{
+  const identity = JSON.parse(fs.readFileSync(CHANNEL_IDENTITY_PATH, 'utf8'));
+  const p = validPayload();
+  p.channels.push({ name: 'centroid_x_m', ...identity.channels.stage32.centroid_x_m });
+  p.frames[0].channels.centroid_x_m = 0;
+  p.frames[1].channels.centroid_x_m = null;
+  check('CT-N17', '可用 scalar 不接受 null', rehash(p), 'FAIL', { error: 'channel_scalar_numeric:centroid_x_m:1', requireHash: true });
+  // Isolate the unavailable rule without changing the production registry.
+  const unavailable = { ...identity.channels.stage32.centroid_x_m, truth: 'UNAVAILABLE' };
+  identity.channels.stage32.centroid_x_m = unavailable;
+  p.channels[1] = { name: 'centroid_x_m', ...unavailable };
+  p.frames[0].channels.centroid_x_m = null;
+  check('CT-P2', '明确标为 UNAVAILABLE 的 scalar 接受 null', rehash(p), 'PASS', { identity, requireHash: true });
+  p.frames[1].channels.centroid_x_m = 1;
+  check('CT-N18', 'UNAVAILABLE 通道不接受有值数据', rehash(p), 'FAIL', { identity, error: 'channel_unavailable_null:centroid_x_m:1', requireHash: true });
 }
 
 fs.mkdirSync(OUT, { recursive: true });

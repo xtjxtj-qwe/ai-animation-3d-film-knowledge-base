@@ -1,6 +1,6 @@
 {
   "schema": "stage35-wp07-verification-v1",
-  "generated_at": "2026-12-19T13:41:47.807Z",
+  "generated_at": "2026-12-19T15:57:30.842Z",
   "versions": {
     "node": "v22.23.4",
     "blender": "4.5.10 LTS",
@@ -10,12 +10,18 @@
     "chrome": "159.0.8154.108"
   },
   "git": {
-    "branch": "learning/terrain-foundation-10",
-    "head": "fe9e919ce10576d536630e94caf9e8e5ca60ab05",
+    "branch": "learning/terrain-foundation-10-fix-01",
+    "head": "3662f14f965c71dbf03ab6c8f93a76bf3545c94d",
     "baseline": "e7b162db3f4c109bdf2e70613b036bd52eaf1685",
     "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
     "committed_files_vs_baseline": 111,
-    "outside_stage35": []
+    "outside_stage35": [],
+    "fix01": {
+      "branch": "learning/terrain-foundation-10-fix-01",
+      "baseline_sha": "3662f14f965c71dbf03ab6c8f93a76bf3545c94d",
+      "baseline_resolved": "3662f14f965c71dbf03ab6c8f93a76bf3545c94d",
+      "note": "verification snapshot HEAD is the original Stage35 branch HEAD at 3662f14; FIX-01 commits are additive on a separate branch. Final evidence commit and final branch HEAD are recorded in the delivery report, not self-referenced here."
+    }
   },
   "payloads": [
     {
@@ -96,7 +102,7 @@
       {
         "id": "A1-wp01-tests",
         "status": "PASS",
-        "detail": "wp01 contract tests 13/13 (exit 0)"
+        "detail": "wp01 contract tests 20/20 (exit 0)"
       },
       {
         "id": "A2-wp02-adapters",
@@ -106,7 +112,7 @@
       {
         "id": "A3-payload-stage29",
         "status": "PASS",
-        "detail": "stage29_payload.json: validate=PASS checks=99 payload_hash=30c28871ea89… recomputed_match=true file_sha_match=true status=available truth=P1_KINEMATIC_MASS_TRANSFER frames=1 channels=8"
+        "detail": "stage29_payload.json: validate=PASS checks=114 payload_hash=30c28871ea89… recomputed_match=true file_sha_match=true status=available truth=P1_KINEMATIC_MASS_TRANSFER frames=1 channels=8"
       },
       {
         "id": "A3-payload-stage30",
@@ -116,22 +122,22 @@
       {
         "id": "A3-payload-stage31",
         "status": "PASS",
-        "detail": "stage31_payload.json: validate=PASS checks=71 payload_hash=0c4beded6b2b… recomputed_match=true file_sha_match=true status=available truth=P2_KINEMATIC_MASS_TRANSFER frames=1 channels=4"
+        "detail": "stage31_payload.json: validate=PASS checks=78 payload_hash=0c4beded6b2b… recomputed_match=true file_sha_match=true status=available truth=P2_KINEMATIC_MASS_TRANSFER frames=1 channels=4"
       },
       {
         "id": "A3-payload-stage32",
         "status": "PASS",
-        "detail": "stage32_payload.json: validate=PASS checks=242 payload_hash=b7622f507c6c… recomputed_match=true file_sha_match=true status=available truth=P2_EMPIRICAL_PROCESS frames=7 channels=10"
+        "detail": "stage32_payload.json: validate=PASS checks=347 payload_hash=b7622f507c6c… recomputed_match=true file_sha_match=true status=available truth=P2_EMPIRICAL_PROCESS frames=7 channels=10"
       },
       {
         "id": "A3-payload-stage33",
         "status": "PASS",
-        "detail": "stage33_payload.json: validate=PASS checks=1740 payload_hash=1df4ee9fde8c… recomputed_match=true file_sha_match=true status=available truth=P2_TEACHING_APPROXIMATION frames=60 channels=14"
+        "detail": "stage33_payload.json: validate=PASS checks=3060 payload_hash=1df4ee9fde8c… recomputed_match=true file_sha_match=true status=available truth=P2_TEACHING_APPROXIMATION frames=60 channels=14"
       },
       {
         "id": "A3-payload-stage34",
         "status": "PASS",
-        "detail": "stage34_payload.json: validate=PASS checks=523 payload_hash=9bc4efbbb8d2… recomputed_match=true file_sha_match=true status=available truth=P2_EMPIRICAL_PROCESS frames=20 channels=10"
+        "detail": "stage34_payload.json: validate=PASS checks=843 payload_hash=9bc4efbbb8d2… recomputed_match=true file_sha_match=true status=available truth=P2_EMPIRICAL_PROCESS frames=20 channels=10"
       },
       {
         "id": "A4-research-no-fake-data",
@@ -205,7 +211,7 @@
       {
         "id": "C4-cross-engine-comparison",
         "status": "PASS",
-        "detail": "Three.js vs Blender vs payload comparison 83/83; max time diff=0s, ledger diff=0 m3, Blender float32 vertex diff=9.534317157999794e-7 m"
+        "detail": "Three.js vs Blender vs payload comparison 127/127; max time diff=0s, ledger diff=0 m3, Blender float32 vertex diff=9.534317157999794e-7 m"
       },
       {
         "id": "C5-cycles-rendered",
@@ -217,12 +223,12 @@
       {
         "id": "D1-proxy-rendered",
         "status": "PASS",
-        "detail": "proxy RENDERED: 960x540 30fps 1080f 36s 1015619B sha=517f9a12bf95… render=100s"
+        "detail": "proxy RENDERED: 960x540 30fps 1350f 45s 1176854B sha=0eba542ff39f… render=133s"
       },
       {
         "id": "D2-full-rendered",
         "status": "PASS",
-        "detail": "full RENDERED: 1920x1080 30fps 1080f 36s 5507250B sha=2a9dfc1f2808… render=125s"
+        "detail": "full RENDERED: 1920x1080 30fps 1350f 45s 6189090B sha=cb90f6b6ec67… render=139s"
       },
       {
         "id": "D3-video-files-hash",
@@ -242,19 +248,19 @@
       {
         "id": "D6-key-frames-extracted",
         "status": "PASS",
-        "detail": "extracted 8 frames from full mp4: title, initial_terrain, conditions, erosion_transport, redistribution_deposition, profile_ledger, cross_engine, provenance"
+        "detail": "extracted 11 frames from full mp4 (incl. CH9 start/middle/end=true): title, initial_terrain, conditions, erosion_transport, redistribution_deposition, profile_ledger, cross_engine, provenance, ch9_3d_start, ch9_3d_middle, ch9_3d_end"
       },
       {
         "id": "D7-chapter-coverage",
         "status": "PASS",
-        "detail": "composition chapters: title → initial → conditions → erosion → deposition → ledger → cross_engine → provenance"
+        "detail": "composition chapters (FIX-01: CH8 compressed to 90f, CH9 3D 1050-1350): title → initial → conditions → erosion → deposition → ledger → cross_engine → provenance → ch9_3d"
       }
     ],
     "E": [
       {
         "id": "E1-branch",
         "status": "PASS",
-        "detail": "branch=learning/terrain-foundation-10"
+        "detail": "branch=learning/terrain-foundation-10-fix-01; original=learning/terrain-foundation-10; fix-01=learning/terrain-foundation-10-fix-01; fix-01 baseline=3662f14f965c71dbf03ab6c8f93a76bf3545c94d resolved=3662f14f965c"
       },
       {
         "id": "E2-baseline",
@@ -278,8 +284,8 @@
       },
       {
         "id": "E6-worktree-tracked-clean",
-        "status": "PASS",
-        "detail": "tracked modifications pending commit excluding self-report/log: 0; self-refresh entries: 5"
+        "status": "FAIL",
+        "detail": "tracked modifications pending commit excluding self-report/log: 37; self-refresh entries: 5"
       },
       {
         "id": "E7-stage35-not-archived",
@@ -316,19 +322,56 @@
     },
     "E": {
       "total": 8,
-      "passed": 8,
-      "failed": 0
+      "passed": 7,
+      "failed": 1
     }
   },
   "total": {
     "checks": 38,
-    "failed": 0
+    "failed": 1
   },
   "pending_changes": [
-    " M experiments/TerrainFoundation10/logs/wp07_verify.txt",
+    " M experiments/TerrainFoundation10/README.md",
+    " M experiments/TerrainFoundation10/STAGE35_DATA_CONTRACT.md",
+    " M experiments/TerrainFoundation10/STAGE35_FINAL_ACCEPTANCE_MATRIX.md",
+    " M experiments/TerrainFoundation10/STAGE35_GAP.md",
+    " M experiments/TerrainFoundation10/STAGE35_TEST_REPORT.md",
+    " M experiments/TerrainFoundation10/STAGE35_VISUAL_REVIEW.md",
     " M experiments/TerrainFoundation10/outputs/wp01_contract_tests.json",
     " M experiments/TerrainFoundation10/outputs/wp02_adapter_tests.json",
+    " M experiments/TerrainFoundation10/outputs/wp03/stage32_case_manifest.json",
+    " M experiments/TerrainFoundation10/outputs/wp03/stage32_checks.json",
+    " M experiments/TerrainFoundation10/outputs/wp03/wp03_run.txt",
     " M experiments/TerrainFoundation10/outputs/wp05/blender_validate_report.json",
-    " M experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json"
+    " M experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json",
+    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_015_title.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_050_initial_terrain.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_090_conditions.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_135_erosion_transport.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_185_redistribution_deposition.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_235_profile_ledger.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_295_cross_engine.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/frames/frame_345_provenance.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0030_passA.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0150_passA.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0270_passA.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0400_passA.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0550_passA.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0700_passA.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_0880_passA.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/stills/frame_1020_passA.png",
+    " M experiments/TerrainFoundation10/outputs/wp06/stills_check.json",
+    " M experiments/TerrainFoundation10/outputs/wp06/wp06_render_report.json",
+    " M experiments/TerrainFoundation10/outputs/wp07/verification_report.json",
+    " M experiments/TerrainFoundation10/scripts/wp05_cross_engine.mjs",
+    " M experiments/TerrainFoundation10/scripts/wp06_verify.mjs",
+    " M experiments/TerrainFoundation10/scripts/wp07_verify_all.mjs",
+    " M experiments/TerrainFoundation10/tests/test_wp01_contract.mjs",
+    " M experiments/TerrainFoundation10/visualization/blender/validate_stage35.py",
+    " M experiments/TerrainFoundation10/visualization/remotion/package.json",
+    " M experiments/TerrainFoundation10/visualization/remotion/src/Lesson.tsx",
+    " M experiments/TerrainFoundation10/visualization/remotion/src/index.tsx",
+    " M experiments/TerrainFoundation10/visualization/schema/validate_payload.mjs",
+    " M experiments/TerrainFoundation10/visualization/threejs/app.js"
   ]
 }

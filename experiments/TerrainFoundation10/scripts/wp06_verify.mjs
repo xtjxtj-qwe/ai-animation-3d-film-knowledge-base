@@ -27,14 +27,14 @@ function logTail(logPath) {
 }
 
 const variants = [
-  { id: 'proxy', label: '代理版（960×540 预览，用于快速目视检查）', file: 'outputs/wp06/stage35_lesson_proxy.mp4', log: 'outputs/wp06/logs/render_proxy.txt', expect: { width: 960, height: 540, frames: 1080, fps: 30, duration: 36.0 }, crf: 28, concurrency: 1, scale: 0.5 },
-  { id: 'full', label: '正式版（1920×1080 交付，30 fps，36.0 s）', file: 'outputs/wp06/stage35_lesson_full.mp4', log: 'outputs/wp06/logs/render_full.txt', expect: { width: 1920, height: 1080, frames: 1080, fps: 30, duration: 36.0 }, crf: 18, concurrency: 2, scale: 1 },
+  { id: 'proxy', label: '代理版（960×540 预览，用于快速目视检查）', file: 'outputs/wp06/stage35_lesson_proxy_45s.mp4', log: 'outputs/wp06/logs/render_proxy_45s.txt', expect: { width: 960, height: 540, frames: 1350, fps: 30, duration: 45.0 }, crf: 28, concurrency: 1, scale: 0.5 },
+  { id: 'full', label: '正式版（1920×1080 交付，30 fps，45.0 s，含 10 s 真实三维镜头）', file: 'outputs/wp06/stage35_lesson_full_45s.mp4', log: 'outputs/wp06/logs/render_full_45s.txt', expect: { width: 1920, height: 1080, frames: 1350, fps: 30, duration: 45.0 }, crf: 18, concurrency: 2, scale: 1 },
 ];
 
 const out = {
   schema: 'stage35-wp06-render-report-v1',
   generated_at: new Date().toISOString(),
-  composition: { id: 'Stage35Lesson', entry: 'visualization/remotion/src/index.tsx', fps: 30, width: 1920, height: 1080, duration_frames: 1080, duration_s: 36.0 },
+  composition: { id: 'Stage35Lesson', entry: 'visualization/remotion/src/index.tsx', fps: 30, width: 1920, height: 1080, duration_frames: 1350, duration_s: 45.0, chapters: { CH1_CH7: [0, 960], CH8: [960, 1050], CH9_3D: [1050, 1350] } },
   lesson_data: (() => {
     const p = path.join(ROOT, 'visualization/remotion/src/lesson_data.json');
     const m = JSON.parse(fs.readFileSync(path.join(ROOT, 'outputs/wp06/lesson_data_manifest.json'), 'utf8'));
@@ -78,7 +78,7 @@ for (const v of variants) {
 }
 
 // Extract key frames from the full video for visual review (only if full render exists)
-const fullAbs = path.join(ROOT, 'outputs/wp06/stage35_lesson_full.mp4');
+const fullAbs = path.join(ROOT, 'outputs/wp06/stage35_lesson_full_45s.mp4');
 if (fs.existsSync(fullAbs) && out.variants.full.status === 'RENDERED') {
   const frameDir = path.join(ROOT, 'outputs/wp06/frames');
   fs.mkdirSync(frameDir, { recursive: true });
@@ -91,6 +91,9 @@ if (fs.existsSync(fullAbs) && out.variants.full.status === 'RENDERED') {
     [23.5, 'profile_ledger'],
     [29.5, 'cross_engine'],
     [34.5, 'provenance'],
+    [35.5, 'ch9_3d_start'],
+    [40.0, 'ch9_3d_middle'],
+    [44.5, 'ch9_3d_end'],
   ];
   for (const [t, name] of times) {
     const outPng = path.join(frameDir, `frame_${String(Math.round(t * 10)).padStart(3, '0')}_${name}.png`);
@@ -99,11 +102,43 @@ if (fs.existsSync(fullAbs) && out.variants.full.status === 'RENDERED') {
   }
 }
 
+// Cinematic 3D segment evidence: source sequence, validity report, encoded video and data file.
+const cineDataPath = path.join(ROOT, 'visualization/remotion/src/cinematic_data.json');
+const cineVideoPath = path.join(ROOT, 'visualization/remotion/public/stage35_cinematic_3d.mp4');
+if (fs.existsSync(cineDataPath) && fs.existsSync(cineVideoPath)) {
+  const cd = JSON.parse(fs.readFileSync(cineDataPath, 'utf8'));
+  const cineProbe = JSON.parse(execFileSync('ffprobe', [
+    '-v', 'error', '-select_streams', 'v:0',
+    '-show_entries', 'stream=codec_name,width,height,r_frame_rate,nb_frames,duration',
+    '-of', 'json', cineVideoPath,
+  ], { encoding: 'utf8' })).streams[0];
+  const validityPath = path.join(ROOT, cd.source_sequence.validity_report);
+  const validity = JSON.parse(fs.readFileSync(validityPath, 'utf8'));
+  out.cinematic_3d = {
+    data_path: rel(cineDataPath),
+    data_sha256: sha(cineDataPath),
+    video_path: rel(cineVideoPath),
+    video_sha256: sha(cineVideoPath),
+    video_metadata: cineProbe,
+    video_sha_matches_data: sha(cineVideoPath) === cd.video.sha256,
+    source_frames: cd.frames.length,
+    source_validity: validity.verdict,
+    source_valid_frames: validity.totals.valid,
+    source_abnormal_frames: validity.totals.abnormal,
+    physics_frames_used: Array.from(new Set(cd.frames.map((f) => f.physics_frame))).sort((a, b) => a - b),
+    interpolation: 'none (camera time axis independent; terrain switches only between real snapshots)',
+    status: validity.verdict === 'PASS' && sha(cineVideoPath) === cd.video.sha256 && Number(cineProbe.nb_frames) === 300 ? 'PASS' : 'FAIL',
+  };
+} else {
+  out.cinematic_3d = { status: 'MISSING', note: 'cinematic_data.json or encoded video absent' };
+}
+
 out.summary = {
   proxy_status: out.variants.proxy.status,
   full_status: out.variants.full.status,
   extracted_frames: out.extracted_frames.length,
   stills_check: fs.existsSync(path.join(ROOT, 'outputs/wp06/stills_check.json')) ? JSON.parse(fs.readFileSync(path.join(ROOT, 'outputs/wp06/stills_check.json'), 'utf8')).summary : null,
+  cinematic_3d_status: out.cinematic_3d.status,
 };
 fs.writeFileSync(path.join(ROOT, 'outputs/wp06/wp06_render_report.json'), JSON.stringify(out, null, 2) + '\n');
 console.log('WP06_VERIFY', JSON.stringify(out.summary));

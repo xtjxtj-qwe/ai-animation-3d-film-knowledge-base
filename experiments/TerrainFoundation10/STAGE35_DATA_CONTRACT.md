@@ -70,9 +70,11 @@
 - CLI：`node visualization/schema/validate_payload.mjs <payload.json>`；返回 JSON `{status, errors, checks, payload_hash, frames, ledger_validation_frames}`，FAIL 时退出码 1。
 
 ### WP-01 负向测试（真实执行）
-`node tests/test_wp01_contract.mjs` → 13/13 通过（`outputs/wp01_contract_tests.json`）：
-- 合法 payload 通过；
-- 非法 `schema_version`、字段缺失 `scene_id`、单位错误 `cm`、布局错配 `node`、时间倒退、payload 哈希错误、账本 `final` 篡改、真实性标签漂移为 `PHYSICS_VALIDATED`、`parent_hash` 不一致、插值帧携带账本、数组长度错配、通道 null/非有限值，全部被拒绝。
+`node tests/test_wp01_contract.mjs` → **20/20 通过**（FIX-01 修订，`outputs/wp01_contract_tests.json`）：
+- 合法 payload 通过；可用通道 scalar 接受数值；明确 `UNAVAILABLE`/`layout=unavailable` 通道接受合法 null。
+- 非法 `schema_version`、字段缺失 `scene_id`、单位错误 `cm`、布局错配 `node`、时间倒退、payload 哈希错误、账本 `final` 篡改、真实性标签漂移为 `PHYSICS_VALIDATED`、`parent_hash` 不一致、插值帧携带账本、数组长度错配，全部被拒绝。
+- FIX-01 修复 `finiteDeep(null)` 误判：数值通道改为逐元素验证（`channel_values_numeric` / `channel_values_finite`），scalar 用 `channel_scalar_numeric` / `channel_scalar_finite`，categories 用独立规则；合法 unavailable null 不受影响。
+- CT-N12 修复：数值数组元素改为 null 后**重新计算 payload_hash**，验证器因 `channel_values_numeric:sand_thickness_m:1` 失败（哈希校验通过），错误类别可断言；新增 CT-N13~N18（字符串/false/NaN/Infinity cell、scalar null、unavailable 合法性、unavailable 携带数值）。所有负向测试断言错误类别，非仅 `status=FAIL`。
 
 ## 5.1 WP-02 适配器与测试（真实执行）
 

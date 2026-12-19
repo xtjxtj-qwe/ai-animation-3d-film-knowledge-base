@@ -1,14 +1,28 @@
 {
   "schema": "stage35-wp06-render-report-v1",
-  "generated_at": "2026-12-19T13:34:49.716Z",
+  "generated_at": "2026-12-19T15:57:24.760Z",
   "composition": {
     "id": "Stage35Lesson",
     "entry": "visualization/remotion/src/index.tsx",
     "fps": 30,
     "width": 1920,
     "height": 1080,
-    "duration_frames": 1080,
-    "duration_s": 36
+    "duration_frames": 1350,
+    "duration_s": 45,
+    "chapters": {
+      "CH1_CH7": [
+        0,
+        960
+      ],
+      "CH8": [
+        960,
+        1050
+      ],
+      "CH9_3D": [
+        1050,
+        1350
+      ]
+    }
   },
   "lesson_data": {
     "path": "visualization/remotion/src/lesson_data.json",
@@ -22,23 +36,23 @@
   "variants": {
     "proxy": {
       "label": "代理版（960×540 预览，用于快速目视检查）",
-      "file": "outputs/wp06/stage35_lesson_proxy.mp4",
+      "file": "outputs/wp06/stage35_lesson_proxy_45s.mp4",
       "crf": 28,
       "concurrency": 1,
       "scale": 0.5,
-      "render_log": "outputs/wp06/logs/render_proxy.txt",
+      "render_log": "outputs/wp06/logs/render_proxy_45s.txt",
       "log_tail": [
-        "Rendered 1079/1080, time remaining: 0s",
-        "Encoded 815/1080",
-        "Encoded 864/1080",
-        "Encoded 1080/1080",
-        "\u001b[34m+                    ../../outputs/wp06/stage35_lesson_proxy.mp4\u001b[39m \u001b[90m1 MB\u001b[39m",
-        "PROXY_EXIT=0 SECONDS=100"
+        "Rendered 1349/1350, time remaining: 0s",
+        "Encoded 1034/1350",
+        "Encoded 1080/1350",
+        "Encoded 1350/1350",
+        "\u001b[34m+                    ../../outputs/wp06/stage35_lesson_proxy_45s.mp4\u001b[39m \u001b[90m1.2 MB\u001b[39m",
+        "PROXY_EXIT=0 SECONDS=133"
       ],
       "status": "RENDERED",
-      "render_seconds": 100,
-      "file_bytes": 1015619,
-      "file_sha256": "517f9a12bf954620a18ac1e07269b84ab505b411e3ed68f64c77e326a0708b72",
+      "render_seconds": 133,
+      "file_bytes": 1176854,
+      "file_sha256": "0eba542ff39f5ac472b47cd4302e280bff84968d703f192cd844ae544d6c3206",
       "video": {
         "codec": "h264",
         "profile": "High",
@@ -46,38 +60,38 @@
         "width": 960,
         "height": 540,
         "fps": 30,
-        "nb_frames": 1080,
-        "duration_s": 36,
-        "bit_rate": 225693
+        "nb_frames": 1350,
+        "duration_s": 45,
+        "bit_rate": 209218
       },
       "expected": {
         "width": 960,
         "height": 540,
-        "frames": 1080,
+        "frames": 1350,
         "fps": 30,
-        "duration": 36
+        "duration": 45
       },
       "metadata_ok": true
     },
     "full": {
-      "label": "正式版（1920×1080 交付，30 fps，36.0 s）",
-      "file": "outputs/wp06/stage35_lesson_full.mp4",
+      "label": "正式版（1920×1080 交付，30 fps，45.0 s，含 10 s 真实三维镜头）",
+      "file": "outputs/wp06/stage35_lesson_full_45s.mp4",
       "crf": 18,
       "concurrency": 2,
       "scale": 1,
-      "render_log": "outputs/wp06/logs/render_full.txt",
+      "render_log": "outputs/wp06/logs/render_full_45s.txt",
       "log_tail": [
-        "Encoded 814/1080",
-        "Encoded 821/1080",
-        "Encoded 864/1080",
-        "Encoded 1080/1080",
-        "\u001b[34m+                    ../../outputs/wp06/stage35_lesson_full.mp4\u001b[39m \u001b[90m5.5 MB\u001b[39m",
-        "FULL_EXIT=0 SECONDS=125"
+        "Rendered 1349/1350, time remaining: 0s",
+        "Encoded 1034/1350",
+        "Encoded 1080/1350",
+        "Encoded 1350/1350",
+        "\u001b[34m○                    ../../outputs/wp06/stage35_lesson_full_45s.mp4\u001b[39m \u001b[90m6.2 MB\u001b[39m",
+        "FULL_EXIT=0 SECONDS=139"
       ],
       "status": "RENDERED",
-      "render_seconds": 125,
-      "file_bytes": 5507250,
-      "file_sha256": "2a9dfc1f28087833b6ffdff5148cad186ea30c249af2ea1b578e0f5be5dde3ba",
+      "render_seconds": 139,
+      "file_bytes": 6189090,
+      "file_sha256": "cb90f6b6ec67d67170eb60cd7b9f4e77bea06cebbd36798ad30e88e3a5e05191",
       "video": {
         "codec": "h264",
         "profile": "High",
@@ -85,16 +99,16 @@
         "width": 1920,
         "height": 1080,
         "fps": 30,
-        "nb_frames": 1080,
-        "duration_s": 36,
-        "bit_rate": 1223833
+        "nb_frames": 1350,
+        "duration_s": 45,
+        "bit_rate": 1100282
       },
       "expected": {
         "width": 1920,
         "height": 1080,
-        "frames": 1080,
+        "frames": 1350,
         "fps": 30,
-        "duration": 36
+        "duration": 45
       },
       "metadata_ok": true
     }
@@ -104,68 +118,118 @@
       "t_s": 1.5,
       "name": "title",
       "file": "outputs/wp06/frames/frame_015_title.png",
-      "sha256": "cddc225cd7eb806e3b1611b39a4fa3c5d7f24ff6146c28715b18f42eea2640f2",
-      "bytes": 619350
+      "sha256": "8e86864e012c41ac2a25a23a8bea9325c8ff4712ab11beca2e6dcf1fead81cc9",
+      "bytes": 619193
     },
     {
       "t_s": 5,
       "name": "initial_terrain",
       "file": "outputs/wp06/frames/frame_050_initial_terrain.png",
-      "sha256": "b47bd38f18d5fc3449ae6cbc56e1835784b46265bd2fa734ead358acc117d024",
-      "bytes": 753795
+      "sha256": "ace64a5dc1edb50ab391987f98cc99b12d788b9ec2e1f3809c702c5506a0218f",
+      "bytes": 751795
     },
     {
       "t_s": 9,
       "name": "conditions",
       "file": "outputs/wp06/frames/frame_090_conditions.png",
-      "sha256": "978460d0ca8504f672299b24a17dbcee9c668eba2aca18204dfe2b9b44129476",
-      "bytes": 783790
+      "sha256": "cb7a3fa0b526bb6ef76277720579fa188f381db6133f10d98469519573b91ca9",
+      "bytes": 783401
     },
     {
       "t_s": 13.5,
       "name": "erosion_transport",
       "file": "outputs/wp06/frames/frame_135_erosion_transport.png",
-      "sha256": "bf2cbb985a9169f670eb061a630d98bc8fcd513c1ff979b261b45defdc1ef217",
-      "bytes": 876523
+      "sha256": "7f03aa31856f83c957124f804a5329ee82932f06aea9e8ac1c5bf265c46d01da",
+      "bytes": 875136
     },
     {
       "t_s": 18.5,
       "name": "redistribution_deposition",
       "file": "outputs/wp06/frames/frame_185_redistribution_deposition.png",
-      "sha256": "1b4b8f786c75a1ee4a27b3e6c1e1e0d38854bf0b7d40bc710ce95a0e9a0bae56",
-      "bytes": 847470
+      "sha256": "0afc3ff3d5f7e019ecacb69368d625e62cf16f1a6e02eaf73af62530083c92c5",
+      "bytes": 848002
     },
     {
       "t_s": 23.5,
       "name": "profile_ledger",
       "file": "outputs/wp06/frames/frame_235_profile_ledger.png",
-      "sha256": "fdeedeb20de9cf2d1dd6259b2e988a5deb35d553d754371a97fb1d151a472bea",
-      "bytes": 885998
+      "sha256": "7adc5d6bb55cd93df8172ff835a4d9b3056d0eb20032e901bfc724a7f1f64933",
+      "bytes": 885684
     },
     {
       "t_s": 29.5,
       "name": "cross_engine",
       "file": "outputs/wp06/frames/frame_295_cross_engine.png",
-      "sha256": "bffd66ec16ca87d09b7f8ea542e89a08eb4efa0b7568544578d3d2f8a5127c33",
-      "bytes": 966387
+      "sha256": "4a760478fc66a02ae8a4d6b420227360e8b3fbef66607f8d76cabe59cf8dea9b",
+      "bytes": 965686
     },
     {
       "t_s": 34.5,
       "name": "provenance",
       "file": "outputs/wp06/frames/frame_345_provenance.png",
-      "sha256": "367bc61a2feeb4432277a3325a27760f551cfe83c1afcb7451306259a52dc73f",
-      "bytes": 985878
+      "sha256": "5b198988ac055bda1611a0a29171439f0f48835d421b6325f804f93d5fbe61cd",
+      "bytes": 991933
+    },
+    {
+      "t_s": 35.5,
+      "name": "ch9_3d_start",
+      "file": "outputs/wp06/frames/frame_355_ch9_3d_start.png",
+      "sha256": "d9cc2cc9076eb50f2fdb8b2c51b779aada08da08669c23f0e9b7e9eeb54520bf",
+      "bytes": 805502
+    },
+    {
+      "t_s": 40,
+      "name": "ch9_3d_middle",
+      "file": "outputs/wp06/frames/frame_400_ch9_3d_middle.png",
+      "sha256": "2df58d583a2f6160a0ab7c7da4ded83289e2c33d259b9a542b4e4e864ff55bde",
+      "bytes": 809027
+    },
+    {
+      "t_s": 44.5,
+      "name": "ch9_3d_end",
+      "file": "outputs/wp06/frames/frame_445_ch9_3d_end.png",
+      "sha256": "bbfe1b0a570428a142ba8cf11d590de529ca49e14913b96a2d4d4b97755d8a93",
+      "bytes": 810476
     }
   ],
   "note": "Two render variants are recorded separately: proxy (preview) and full (deliverable). Both are real Remotion renders of the same composition; no value is injected at render time.",
+  "cinematic_3d": {
+    "data_path": "visualization/remotion/src/cinematic_data.json",
+    "data_sha256": "7e41dce8601b5455a6e558a4a9617d8d894e0ae646ae7743cb15f53153d0d4c7",
+    "video_path": "visualization/remotion/public/stage35_cinematic_3d.mp4",
+    "video_sha256": "8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73",
+    "video_metadata": {
+      "codec_name": "h264",
+      "width": 960,
+      "height": 540,
+      "r_frame_rate": "30/1",
+      "duration": "10.000000",
+      "nb_frames": "300"
+    },
+    "video_sha_matches_data": true,
+    "source_frames": 300,
+    "source_validity": "PASS",
+    "source_valid_frames": 300,
+    "source_abnormal_frames": 0,
+    "physics_frames_used": [
+      0,
+      1,
+      3,
+      5,
+      6
+    ],
+    "interpolation": "none (camera time axis independent; terrain switches only between real snapshots)",
+    "status": "PASS"
+  },
   "summary": {
     "proxy_status": "RENDERED",
     "full_status": "RENDERED",
-    "extracted_frames": 8,
+    "extracted_frames": 11,
     "stills_check": {
       "total": 8,
       "equal": 8,
       "different": 0
-    }
+    },
+    "cinematic_3d_status": "PASS"
   }
 }
