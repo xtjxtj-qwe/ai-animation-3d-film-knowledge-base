@@ -13,8 +13,8 @@
 | 归档前分支 HEAD | `65acd9552cb86e1bc0d0285da7d1dca9b47a8a73`（M1–M5 / FIX-03 主研究历史） |
 | 归档前基线（最终验收准备 HEAD） | `0c5c3088e338d8363bb68dfd2976f97c917d590b`（已审核的验收准备提交，含 FIX-01 Git 交付记录校正） |
 | 分支快进方式 | `git merge --ff-only 0c5c308…`：归档前 HEAD 是基线的直系祖先，快进纳入全部 14 个已审核提交；未覆盖、未强推、未改写历史、无提交丢失 |
-| 归档提交 | `docs(stage33): formally archive ERO-05 glacier dynamics`（SHA 见回填后的提交历史；以远程分支 ref 的 `git rev-parse` 为最终 HEAD 唯一判定依据，不在本报告预写自引用 SHA） |
-| 推送后远程 HEAD | 以 `git rev-parse origin/learning/terrain-foundation-08` 为准（归档提交后由回填提交固化引用；详见本仓库提交历史） |
+| 归档提交 | `aa18371ac9c8e5e337bd9c74988d6278c521f034` — `docs(stage33): formally archive ERO-05 glacier dynamics`（本归档任务第一次提交；其后的回填提交仅固化本 SHA 引用，不写自身 SHA） |
+| 推送后远程 HEAD | 回填提交推送后，以 `git rev-parse origin/learning/terrain-foundation-08` 为唯一判定依据（最终 HEAD = 回填提交；其 SHA 不在本文档预写，避免自引用失真） |
 
 ## 2. 正式验收结论与真实性边界
 

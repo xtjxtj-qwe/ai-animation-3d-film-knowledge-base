@@ -125,7 +125,7 @@ experiments/TerrainFoundation08/
 - 正式验收结论：`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；真实性：**P2_TEACHING_APPROXIMATION**（不升级为 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`）。
 - 归档分支：`learning/terrain-foundation-08`（Stage33 主研究分支，延续 Stage30–32 归档分支命名惯例；该分支原 HEAD `65acd95` 为归档前基线 `0c5c308` 的直系祖先，以 `--ff-only` 快进纳入全部已审核历史，未覆盖/强推/改写提交）。
 - 归档前基线：`0c5c3088e338d8363bb68dfd2976f97c917d590b`（最终验收准备 HEAD，含 FIX-01 Git 交付记录校正）。
-- 归档提交：`docs(stage33): formally archive ERO-05 glacier dynamics`（SHA 在归档提交产生后回填；回填提交为分支最终 HEAD，以远程分支 ref 的 `git rev-parse` 为唯一判定依据，不在文档中预写自引用 SHA）。
+- 归档提交：`aa18371ac9c8e5e337bd9c74988d6278c521f034` — `docs(stage33): formally archive ERO-05 glacier dynamics`（本归档任务第一次提交；回填提交为分支最终 HEAD，自身 SHA 不预写，以远程分支 ref 的 `git rev-parse` 为唯一判定依据）。
 - 沿用已审核证据（**非本归档任务重跑**）：全量 64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN；V12-BUELER-1D 32/32 PASS；V12-CISM / 原始 V12 / Blender 实际导入 NOT_RUN；M6 9 组 PASS、双端 8 组 PASS、Blender 静态/数据 2 PASS + 1 NOT_RUN、Three.js 浏览器烟测 20/20 PASS；M6 载荷 SHA `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
 - 历史 GAP 全部保持 OPEN；未关闭/合并/重编号；开放项见 `STAGE33_FINAL_OPEN_ITEMS.md`（无 BLOCKER、NON_BLOCKING 与 FUTURE_LEARNING 分类；Cycles 归 FUTURE_LEARNING）。
 - 保护核验：`main` `2e090561…`、Stage26–32 归档与 Stage28 原始文档未改；M1–M5 核心方程/数值、V12 数值、M6 契约/Schema/双端校验器未改；未删测试/降断言/改统计；未安装 CISM/Blender；未启动 Stage34。

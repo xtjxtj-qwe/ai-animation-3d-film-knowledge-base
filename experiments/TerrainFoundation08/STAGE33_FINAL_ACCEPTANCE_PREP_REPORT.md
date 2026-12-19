@@ -126,7 +126,7 @@
 ## 11. 正式验收与正式归档记录（TASK-STAGE33-05，2026-12-19）
 
 - 两个独立事件：① `TASK-STAGE33-04` 的最终验收准备建议 `READY_WITH_DISCLOSED_LIMITATIONS`（本报告 §1～§10，非通过报告）；② `TASK-STAGE33-05` 依据已完成的独立技术审核与最终验收准备审核，给出正式验收结论 **`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`** 并完成正式归档（归档日期 2026-12-19）。本节记录事件 ②，不改写事件 ① 的历史内容。
-- 归档分支：`learning/terrain-foundation-08`（Stage33 主研究分支，延续 Stage30–32 惯例）；归档前基线 `0c5c3088e338d8363bb68dfd2976f97c917d590b`；归档提交 `docs(stage33): formally archive ERO-05 glacier dynamics`（SHA 在归档提交产生后回填，回填提交为分支最终 HEAD，以远程 ref `git rev-parse` 为唯一判定依据）。
+- 归档分支：`learning/terrain-foundation-08`（Stage33 主研究分支，延续 Stage30–32 惯例）；归档前基线 `0c5c3088e338d8363bb68dfd2976f97c917d590b`；归档提交 `aa18371ac9c8e5e337bd9c74988d6278c521f034` — `docs(stage33): formally archive ERO-05 glacier dynamics`（回填提交为分支最终 HEAD，自身 SHA 不预写，以远程 ref `git rev-parse` 为唯一判定依据）。
 - 真实性保持 `P2_TEACHING_APPROXIMATION`，不升级 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。归档不意味着完成真实冰川预测/标定/同化、CISM/Glimmer 对照、Blender 实际导入、Cycles 渲染、外部科学专家审阅或所有 GAP 解决。
 - 沿用已审核证据（非归档任务重跑；见本报告 §3）：全量 64 项 = 61 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN；V12-BUELER-1D 32/32 PASS；V12-CISM / 原始 V12 / Blender 实际导入 NOT_RUN；M6 载荷 SHA `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
 - 历史 GAP 全部保持 OPEN；开放项分类见 `STAGE33_FINAL_OPEN_ITEMS.md`（无 BLOCKER；Cycles 归 FUTURE_LEARNING）。完整归档清单、限制披露与保护核验见 `STAGE33_ARCHIVE_REPORT.md`。
