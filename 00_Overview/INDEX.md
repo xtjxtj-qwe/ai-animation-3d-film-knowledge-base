@@ -3,7 +3,7 @@
 > Agent 首读入口。任务开始 → 读本文件 → 判断领域 → 读条目 → 按状态与规则类别使用 → 验证后交付。
 
 - 版本：V1.14（第二十六阶段：**地形基础与空间表达 Stage 26 / TERR-01～03 独立审核通过，正式归档完成**（`learning/terrain-foundation-01`，基线 `03b745f1b84bd53221c5451332bc27abe4ed5219`，实验目录 `experiments/TerrainFoundation01/`；归档日期 2026-12-17；最终审核 HEAD `17690398420a00721b3f0e62bac685661df5aab6`；本次归档提交 SHA `0f21372096b13b66e6d1437b04a1af9ed14de572`，最终归档 HEAD 为其后 SHA 回填提交）；三门课程 + 教学高程样例 + 9 种参数化地貌模型 + 规则网格/TIN/LOD/2×2 分块 + GEN-TER-02 通用扩展（GEN-TER-01 原文件未改且回归通过）+ Blender 16 对象资产 + Three.js 交互场景 + 4 张 SVG + 9 张截图；最终审核收尾 TASK-01～03 已完成（3 个陡峰异常三角形确认为解析法线不匹配而非绕序错误；TERR-03 性能数字与 `mesh_metrics.json` 逐项同步；全量 6/6 套件 77/77 PASS）；归档保留全部技术证据，GAP-182～190 全部保持 OPEN，历史 GAP 保持 OPEN；真实性等级 **GEOMETRY_VALIDATED**；详见 §46；2026-12-17）
-- 最后更新：2026-12-17
+- 最后更新：2026-12-19
 - 主规范：[../AI%20代码动画与%203D%20影视制作知识库.md](../AI%20代码动画与%203D%20影视制作知识库.md)（V1.0，追加 V1.1 说明）
 - 当前索引维护分支：`learning/bridge-foundation-02`（**桥梁基础主线 Stage 24 / BRDG-05～08 开发完成 / 待独立审核**，实验目录 `experiments/BridgeFoundation01/`，基线 `5429362daebf063a882e64a8dc5763cfd698e835`；四课 BRDG-05～08 + `knowledge/stage24/`（索引 + 6 专题）+ 唯一参数源 `config/stage24_params.js` + 统一构件库 40 类；五场景 CS/CSH/SB/SUB/LIB + standard/wide（537 构件）；模型检查 480 总项 PASS 260 / FAIL 0 / NOT_APPLICABLE 220，Node 58/58、负向 48/48、参数变体 29/29、哈希 8/8、SVG 17 文件/22 检查、Blender 5 collection 537 对象、浏览器 52/52+16 截图、短验证预览 28.77 s；真实性等级 **STRUCTURE_VALIDATED**；新增 GAP-166～173 全部 OPEN；未提前标记正式通过或归档；详见 §45）。Stage 23 归档分支保留：`learning/bridge-foundation-01`（**Stage 23 / BRDG-01～04 正式归档 / 已通过独立审核**，审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`，归档提交 `ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`，最终审核 HEAD `5429362daebf063a882e64a8dc5763cfd698e835`，详见 §44）。ARCH-19 归档分支保留：`learning/architecture-foundation-07`（**ARCH-19 楼盖体系与楼板类型 正式通过 / 已归档**，实验目录 `experiments/ArchitectureFoundation07/`，基线 `73b9ee779260e49f55a93ce3fdb98e60449a28c3`，技术审核基线 `a92d8893b7ba2d1ecc5dbd768df8201934851aab`；正式归档提交 `f89887dd3e7973a8674c49ab800c38f3645eaab0`，SHA 回填提交为分支最终 HEAD，以 `git rev-parse HEAD` 为准；八课 ARCH-19-01～08 + 术语表 + 8 份知识文档；六场景 A～F 参数化模型，standard 63/63 + wide 63/63 模型检查、负向 20/20、Node 22/22、哈希 18/18、参数变体 126/126、进度 7/7、Blender 230 对象、浏览器 29/29、视频 10/10、文档一致性 8/8；真实性等级 **STRUCTURE_VALIDATED**；GAP-123～148 全部保持 OPEN，GAP-149～156 全部保持 OPEN；详见 §43）。此前归档分支保留：`learning/architecture-foundation-06`（**ARCH-18 地下结构、防水与回填 正式通过 / 已归档**（正式审核通过 2026-12-16；技术审核 HEAD `ea393ed10b0dbe970797fbdfd03808f5c65f7442`；归档提交 `fbc2619c9a2cb356ef643d29fa36cbef6c9d2a50`，SHA 回填提交为分支最终 HEAD），实验目录 `experiments/ArchitectureFoundation06/`，详见 §42）；`learning/architecture-foundation-05`（**ARCH-17 地基与基础工程 正式通过 / 已归档**（2026-12-16），详见 §41）；`learning/architecture-foundation-04`（**Stage 19 正式通过 / 已归档**，详见 §40）；`learning/architecture-foundation-03`（**Stage 18 正式通过 / 已归档**，详见 §39）；`learning/architecture-foundation-02`（ARCH-05～09 已完成并审核通过，归档提交 `4360717`）；`learning/architecture-foundation-01`（A01–A04 已归档 `412e078`）；知识库基础分支 `knowledge-base-v1.1`（不修改 main）
 
@@ -2930,17 +2930,24 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 - 保护核验：`main` `2e090561…`、Stage26～32 归档与 Stage28 原始文档未改；M1–M5 核心方程/数值、V12 数值、M6 校验器未改；未安装 CISM/Blender；Stage34 未启动。
 - 证据入口：`experiments/TerrainFoundation08/README.md`、`STAGE33_ARCHIVE_REPORT.md`、`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`、`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`～`STAGE33_FIX05_REPORT.md`、`STAGE33_TEST_REPORT.md`、`STAGE33_GAP.md`、`STAGE33_FINAL_ACCEPTANCE_MATRIX.md`、`STAGE33_FINAL_OPEN_ITEMS.md`、`STAGE33_FINAL_ACCEPTANCE_PREP_REPORT.md`、`outputs/m6_dual_validation_log.json`、`outputs/visualization/viewer_evidence/`。归档完成后停止，等待独立审核。
 
-## 54. 第三十四阶段 · 海岸侵蚀、岸线变化与沉积（Stage 34 / ERO-06，开发完成 / 等待独立审核）
+## 54. 第三十四阶段 · 海岸侵蚀、岸线变化与沉积（Stage 34 / ERO-06，ARCHIVED）
 
-> 分支 `learning/terrain-foundation-09`（基线 Stage33 归档 HEAD `7ff90d107b3819971a33a65f6aa85fe64b6769c7`）；实验目录 `experiments/TerrainFoundation09/`。真实性 **P2_EMPIRICAL_PROCESS**（CERC 经验 + 一线降阶模型，未标定，非工程岸线预测）。状态：**开发完成，等待独立审核**（未归档，不启动 Stage35）。
+> 正式开发分支 `learning/terrain-foundation-09`（基线 Stage33 归档 HEAD `7ff90d107b3819971a33a65f6aa85fe64b6769c7`，归档前 HEAD `057243cecccf66772ae33a98fe6d07948acac8dc`，保留不删除）；归档分支 `archive/stage34-ero-06`；实验目录 `experiments/TerrainFoundation09/`。真实性 **P2_EMPIRICAL_PROCESS**（CERC 经验 + 一线降阶模型，未标定，非工程岸线预测）。状态：**ARCHIVED**（2026-12-19 由 `TASK-STAGE34-ARCHIVE-01` 正式归档，结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；V14 保持 PARTIAL；不启动 Stage35）。
 
 ### 54.1 交付与验证证据
 - 核心：CERC 沿岸输沙 + 一线岸线模型 + 简化海滩剖面（几何表达层）+ 泥沙收支账本；零外部依赖、SI 单位、确定性；数据契约 `stage34-coastal-v1` + JSON Schema。
 - 验证（FIX-02 后）：`node tests/run_all.mjs` **50 项 = 49 PASS + 1 PARTIAL（V14）+ 0 FAIL**；FIX-01 全部测试无回退；V14-N1…N6 负向测试全部拒绝错误映射；解析解 L1=6.32e-5/L2=1.27e-4/L∞=4.68e-4；确定性 SHA256 一致。
-- 可视化：Three.js 数据驱动动态海岸（岸线进退/剖面/波向/输沙/侵蚀沉积/账本/时间轴），浏览器烟测 7/7 PASS；Blender 同源导入 + Cycles 视觉渲染 8/8 PASS（`evidence/cycles_test.png`），Blender 实跑非 NOT_RUN。
+- 可视化：Three.js 数据驱动动态海岸（岸线进退/剖面/波向/输沙/侵蚀沉积/账本/时间轴），FIX-02 后浏览器烟测 13/13 PASS；Blender 同源导入 + 重开 + Cycles 视觉渲染 10/10 PASS（`evidence/cycles_fix01.png`），Blender 实跑非 NOT_RUN。
 - 证据入口：`experiments/TerrainFoundation09/README.md`、`STAGE34_FINAL_REPORT.md`、`STAGE34_FINAL_ACCEPTANCE_MATRIX.md`、`STAGE34_TEST_REPORT.md`、`outputs/test_log.json`、`evidence/EVIDENCE_INDEX.md`、`evidence/v14_geometry_mapping_fix02.json`、`evidence/viz_qa.json`、`evidence/blender_qa.json`。
 
 ### 54.2 边界、GAP 与保护
 - 边界：未标定、无真实波浪数据、无波浪传播/折射、无跨岸输沙与沙坝/沙嘴三维演化；Bruun 类海平面关系仅条件性几何表达；不适用岩岸/风暴/工程岸线设计。Stage27 海岸几何只读且 `GEOMETRY_VALIDATED` 不传递。FIX-02 后 V14 为 PARTIAL：Stage27 仅 beach/rock_cliff 两类、与 Stage34 无一一单元对应；特征点映射可失败验证通过，第三类缺失登记为 OPEN_GAP。
 - GAP：所有历史 GAP 保持 OPEN，未关闭/合并/重编号；Stage34 进展仅写入 `STAGE34_GAP.md`。开放项分类见 `STAGE34_FINAL_OPEN_ITEMS.md`（无 BLOCKER）。
-- 保护：`main` 保持 `2e090561…` 未改；Stage26～33 归档与 Stage28 原始文档未改；Stage27 海岸资产 SHA256 未变；未安装大型求解器；未归档 Stage34、未启动 Stage35。最终建议 `READY_WITH_DISCLOSED_LIMITATIONS`，等待独立审核。
+- 保护：`main` 保持 `2e090561…` 未改；Stage26～33 归档与 Stage28 原始文档未改；Stage27 海岸资产 SHA256 未变；未安装大型求解器；Stage34 已于 2026-12-19 正式归档（见 §54.3），未启动 Stage35。归档结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，归档前最终建议 `READY_WITH_DISCLOSED_LIMITATIONS`。
+
+### 54.3 正式归档记录（TASK-STAGE34-ARCHIVE-01）
+- 归档分支：`archive/stage34-ero-06`，从开发 HEAD `057243cecccf66772ae33a98fe6d07948acac8dc` 创建；归档提交信息 `archive(stage34): preserve ERO-06 accepted deliverables`，自身 SHA 不预写，以 `git rev-parse origin/archive/stage34-ero-06` 判定。
+- 阶段状态：`ARCHIVED`；主题：`ERO-06：海岸侵蚀、岸线变化与沉积`；结论：`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；真实性仍为 `P2_EMPIRICAL_PROCESS`。
+- V14 保持 `PARTIAL`，V14-N1…N6 负向测试与第三类地貌/一一单元对应两项 OPEN_GAP 原样保留；不把 PARTIAL 写成 PASS，不升级真实性。
+- 归档记录：`experiments/TerrainFoundation09/STAGE34_ARCHIVE_REPORT.md`、`STAGE34_ARCHIVE_MANIFEST.md`、`STAGE34_FIX_RECORDS.md`。仓库无顶层 `archive/` 规范，沿用 Stage27/33 实验目录内归档惯例，不另建重复目录。
+- 保护核验：`main`、Stage26～33 归档、Stage27 原始几何、Stage28 原始课程文档、Stage30/32/33 求解器均未改；历史 GAP 全 OPEN；开发分支保留；Stage35 未启动。

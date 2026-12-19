@@ -1487,3 +1487,14 @@
 - 验证：`node tests/run_all.mjs` **50 项 = 49 PASS + 1 PARTIAL + 0 FAIL + 0 NOT_RUN**；FIX-01 全部测试无回退；证据 `outputs/fix02_regression.txt`、`outputs/test_log.json`、`evidence/v14_geometry_mapping_fix02.json`。
 - 状态与边界：真实性保持 **P2_EMPIRICAL_PROCESS**，未升级 PHYSICS_VALIDATED/ENGINEERING_VALIDATED；Stage26～33、Stage27 原始资产、历史 GAP 均未改；提交后停止等待独立审核。
 - 实际项目验证：部分（Stage27 几何接口与坐标映射真实执行；非真实海岸物理验证）。
+
+## 2026-12-19（Stage 34 · ERO-06 · 正式归档 TASK-STAGE34-ARCHIVE-01）
+- 变更类型：正式归档（用户已明确授权；仅固化归档状态、新增归档记录与全局索引同步；**不开发新模型、不重跑测试、不改算法/数据/证据、不关闭 GAP、不启动 Stage35**）
+- 归档分支：`archive/stage34-ero-06`，从正式开发分支 `learning/terrain-foundation-09` 归档前 HEAD `057243cecccf66772ae33a98fe6d07948acac8dc` 创建；提交信息 `archive(stage34): preserve ERO-06 accepted deliverables`；开发分支保留，不删除/不强制重置；提交后以 `git rev-parse origin/archive/stage34-ero-06` 判定远程 HEAD。
+- 归档前核验：已重新读取远程状态，FIX-01 `d8263ccb74f11f11e709160ec8c93a6528365425` 与 FIX-02 `057243cecccf66772ae33a98fe6d07948acac8dc` 均存在且为最新历史；验收矩阵、最终报告、V14 机器可读证据与 OPEN_GAP 清单均已复核，无未经审核的新提交。
+- 阶段状态：`开发完成 / 等待独立审核（FIX-02 后）` → **`ARCHIVED`**；主题 `ERO-06：海岸侵蚀、岸线变化与沉积`；**归档结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`**，真实性保持 **P2_EMPIRICAL_PROCESS**，不升级 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+- V14 与 GAP：V14 保持 **PARTIAL**，不得改为完整 PASS；第三类海岸地貌特征缺失与 Stage27→Stage34 一一单元对应缺失继续保留为 OPEN_GAP；所有历史 GAP 保持 OPEN，未关闭/合并/重编号。
+- 归档内容：新增 `experiments/TerrainFoundation09/STAGE34_ARCHIVE_REPORT.md`、`STAGE34_ARCHIVE_MANIFEST.md`、`STAGE34_FIX_RECORDS.md`；最终报告/验收矩阵/测试报告/开放项/V14 证据/证据索引/GAP/完整回归日志原样保留。仓库无顶层 `archive/` 规范，沿用 Stage27/33 实验目录内归档惯例，不另建重复目录。
+- 全局同步：`00_Overview/INDEX.md` §54 → `ARCHIVED` 并新增 §54.3；`00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md` 新增 V3.7 归档条并同步进度话术；`00_Overview/AGENT_USAGE.md` §8、实验 README 与根 README 状态同步；本 CHANGELOG 追加归档条目。
+- 保护核验：`main` 保持 `2e090561…`；Stage26～33 归档、Stage27 原始海岸几何（SHA256 `2729701653…5e6ed`）、Stage28 原始课程文档、Stage30/32/33 求解器未改；未清理项目、未安装大型求解器、未启动 Stage35。归档完成后停止，等待用户下一步指令。
+- 实际项目验证：部分（沿用真实脚本/浏览器/Blender 证据；归档本身不产生新的物理验证）。

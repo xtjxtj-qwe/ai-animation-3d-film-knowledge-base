@@ -82,4 +82,4 @@
 - 剖面为受一线模型驱动的**几何表达层**（`is_hydrodynamic=false`）；波浪动画仅表达波浪，不作输沙证据；输沙箭头必须来自 `transport.Q_bulk`；不得用垂直夸张/镜头透视掩盖几何错误。
 - 未标定、无真实波浪/岸线数据、无波浪传播/折射、无跨岸输沙；Bruun 类海平面关系仅条件性参考，不用于真实 SLR 预测；不得宣称工程岸线预测/防护设计/真实风暴或 SLR 预测。
 - 验证入口 `node tests/run_all.mjs`（V1–V14）；浏览器 `visualization/viewer/`；Blender 静态检查与实际导入分开（`visualization/blender/import_stage34.py`）。大型求解器（Badlands/Landlab/AeoLiS）仅文档调研，不安装。
-- Stage34 **开发完成、等待独立审核**（未归档）；全部历史 GAP 保持 OPEN；不得自行归档、不得启动 Stage35。阶段状态见 `00_Overview/INDEX.md` §54。
+- Stage34 已于 2026-12-19 由 `TASK-STAGE34-ARCHIVE-01` **正式归档（`ARCHIVED`）**，归档分支 `archive/stage34-ero-06`，结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；归档成果只读引用，后续不得修改归档报告、矩阵、证据与源码。全部历史 GAP 保持 OPEN；V14 保持 PARTIAL，真实性保持 `P2_EMPIRICAL_PROCESS`；不得启动 Stage35。阶段状态见 `00_Overview/INDEX.md` §54.3 与 `experiments/TerrainFoundation09/STAGE34_ARCHIVE_REPORT.md`。
