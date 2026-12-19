@@ -53,5 +53,5 @@
 ## 7. Git 证据与停止条件
 
 - 提交链（本地）：`ecff66a`（Gate0/1）→ `42b33ff`（Gate2）→ `4be4f5b`（Gate3/4）→ `72a6e61`（Gate5）→ `2183210`（Gate6）→ Gate7 提交。
-- 最终本地与远程 HEAD：`2778855335cae93879e18a3a9bf3a32f0617dff8`（远程分支 `learning/terrain-foundation-09` 已推送，`origin/...-09` 与本地一致）。基线 `7ff90d107b3819971a33a65f6aa85fe64b6769c7` → `ecff66a` → `42b33ff` → `4be4f5b` → `72a6e61` → `2183210` → `888ad9a` → `2778855`。
+- 最终本地与远程 HEAD：以 `git rev-parse origin/learning/terrain-foundation-09` 为唯一判定依据（本文件自身所在提交 SHA 不预写，沿用 Stage33 归档惯例）；推送后本地与远程一致。基线 `7ff90d107b3819971a33a65f6aa85fe64b6769c7` → `ecff66a` → `42b33ff` → `4be4f5b` → `72a6e61` → `2183210` → `888ad9a` → `2778855`（测试日志刷新）→ 本文件提交。
 - **立即停止，等待 ChatGPT 独立审核**；不自行归档 Stage34、不启动 Stage35、不派发新任务、不执行项目垃圾清理。
