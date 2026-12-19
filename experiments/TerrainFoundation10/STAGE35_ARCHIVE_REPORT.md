@@ -29,7 +29,7 @@
 | 归档分支创建基线 | `74f77af2eca7b81d2d181afb4d8d58d8c0731647` | `archive/stage35-ero-07` 从此提交创建（未从 `main` 创建） |
 | 归档分支 | `archive/stage35-ero-07` | 所有归档文件与索引更新仅提交到此分支 |
 | 最终归档提交 | `db7705d2b52a15cd825e4a313f829c156b3d63fc` | 提交信息 `archive(stage35): preserve ERO-07 accepted deliverables` |
-| 最终归档分支 HEAD | SHA 回填提交（精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据） | SHA 回填提交为分支最终 HEAD，仅回填归档提交 SHA 与最终 HEAD 说明 |
+| 最终归档分支 HEAD | `00c9edb6d15afd0d9f17552e94098a45f26799c1` | SHA 回填提交（`docs(stage35): backfill archive commit SHA`，父提交 `db7705d2…`）；最终归档 HEAD ≠ 归档提交 |
 
 **HEAD 语义说明**：`7a790a7` = 主要技术证据提交 = 验证执行时的代码快照；`823f6ea` = 提交后 WP-07 复跑与 `verification_report.json` 的 `git.head` 回填；`74f77af` = 交付报告元数据修订提交 = FIX-01 最终开发 HEAD = 归档分支创建基线。以上 SHA 不得混写为同一个值。
 
@@ -151,10 +151,12 @@
 
 - 本次归档任务**未新增、未关闭、未合并、未重编号任何 GAP**；`STAGE35_GAP.md` 原样保留（GAP-222/223 已含 FIX-01 更新说明）；`00_Overview/GAPS.md` 中 GAP-215～224 全部为 `OPEN`，GAP-222/223 的现状说明同步为 FIX-01 事实，并追加 Stage35 归档记录。
 
-## 11. 历史 GAP 保护情况
+## 11. 历史 GAP 状态核验与保护情况
 
-- 所有历史 GAP（GAP-001～214，含 GAP-195/197/198/199/200/201～214 等）保持原状态 **OPEN**，未关闭、未合并、未重编号、未改写原文。
-- `STAGE35_GAP.md` 与全局 `00_Overview/GAPS.md` 编号、状态一致；Stage29～34 的 GAP 文本与归档成果未修改。
+- 已逐行核对全局 `00_Overview/GAPS.md`（共 224 条 GAP 记录）：GAP-001～214 中 7 条为 **CLOSED**（GAP-001、GAP-002、GAP-003、GAP-004、GAP-005、GAP-017、GAP-063），207 条为 **OPEN**；GAP-215～224 共 10 条全部 **OPEN**；全表合计 CLOSED 7 / OPEN 217。
+- GAP-001～214 的历史状态保持归档前原样，未统一重置或覆盖；其中原已 CLOSED 的条目继续 CLOSED，原 OPEN 的条目继续 OPEN。GAP-215～224 全部 OPEN。本次归档不关闭、不合并、不重编号任何 GAP。
+- 本次归档未修改任何历史 GAP 的编号、状态、关闭证据与关闭条件，也未改写其原文；对 GAP-215～224 仅同步 GAP-222/223 的当前进展说明（状态保持 OPEN），其余 8 条原文未改。
+- `STAGE35_GAP.md` 与全局 `00_Overview/GAPS.md` 中 GAP-215～224 的编号与 OPEN 状态一致；Stage29～34 的 GAP 文本与归档成果未修改。
 - 归档只读写 Stage35 归档文档与全局索引/状态同步文件，未触碰任何历史阶段归档目录。
 
 ## 12. 最终归档提交与 HEAD
@@ -165,8 +167,8 @@
 | 归档分支创建基线 | `74f77af2eca7b81d2d181afb4d8d58d8c0731647`（FIX-01 最终开发 HEAD） |
 | 归档提交信息 | `archive(stage35): preserve ERO-07 accepted deliverables` |
 | 最终归档提交（归档提交 SHA） | `db7705d2b52a15cd825e4a313f829c156b3d63fc`（提交信息 `archive(stage35): preserve ERO-07 accepted deliverables`） |
-| SHA 回填提交 | 紧随归档提交之后（父提交 `db7705d2b52a…`），仅回填归档提交 SHA 与最终 HEAD 说明 |
-| 最终归档分支 HEAD | SHA 回填提交（即本报告所在分支最终 HEAD；精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据） |
+| SHA 回填提交 | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（`docs(stage35): backfill archive commit SHA`，父提交 `db7705d2…`），仅回填归档提交 SHA 与最终 HEAD 说明 |
+| 最终归档分支 HEAD | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（SHA 回填提交；**最终归档 HEAD ≠ 归档提交** `db7705d2…`，因为归档提交之后还有 SHA 回填提交） |
 | 验证快照 HEAD（`verification_report.json` 的 `git.head`） | `7a790a7fbefac21e69b12974d786ee2d70935cdd` |
 | 主要技术证据提交 | `7a790a7fbefac21e69b12974d786ee2d70935cdd` |
 | FIX-01 最终开发 HEAD | `74f77af2eca7b81d2d181afb4d8d58d8c0731647` |

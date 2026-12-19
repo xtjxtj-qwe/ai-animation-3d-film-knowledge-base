@@ -22,8 +22,8 @@
 | WP-07 复跑与 HEAD 回填提交 | `823f6ea4fc8601b8695ebb65ad91b6d413efc4f5` |
 | 归档提交信息 | `archive(stage35): preserve ERO-07 accepted deliverables` |
 | 归档提交（SHA） | `db7705d2b52a15cd825e4a313f829c156b3d63fc` |
-| 最终归档 HEAD | SHA 回填提交（父提交 `db7705d2b52a…`；精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据） |
-| GAP 状态 | GAP-215～224 全部 **OPEN**；历史 GAP 全部 OPEN，未关闭/合并/重编号 |
+| 最终归档 HEAD | `00c9edb6d15afd0d9f17552e94098a45f26799c1`（SHA 回填提交 `docs(stage35): backfill archive commit SHA`，父提交 `db7705d2…`；**最终归档 HEAD ≠ 归档提交**） |
+| GAP 状态 | GAP-215～224 全部 **OPEN**；GAP-001～214 历史状态保持归档前原样、未统一重置或覆盖（原 CLOSED 7 条继续 CLOSED：GAP-001、GAP-002、GAP-003、GAP-004、GAP-005、GAP-017、GAP-063；原 OPEN 207 条继续 OPEN）；本次归档不关闭、不合并、不重编号任何 GAP |
 
 ## 2. 核心产物 SHA256
 
@@ -86,7 +86,9 @@
 ## 5. GAP 状态
 
 - GAP-215～224 全部 **OPEN**（详见 `STAGE35_ARCHIVE_REPORT.md` §10、`STAGE35_GAP.md`）；本次归档未关闭、未合并、未重编号、未新增任何 GAP。
-- 历史 GAP（GAP-001～214）全部保持 OPEN，原文未改写。
+- 全局 `00_Overview/GAPS.md` 全表核验（224 条）：GAP-001～214 中 CLOSED 7 条为 GAP-001、GAP-002、GAP-003、GAP-004、GAP-005、GAP-017、GAP-063，其余 207 条 OPEN；GAP-215～224 共 10 条全部 OPEN（全表 CLOSED 7 / OPEN 217）。
+- GAP-001～214 的历史状态保持归档前原样，未统一重置或覆盖；其中原已 CLOSED 的条目继续 CLOSED，原 OPEN 的条目继续 OPEN。GAP-215～224 全部 OPEN。本次归档不关闭、不合并、不重编号任何 GAP。
+- 本次归档未修改历史 GAP 的编号、状态、关闭证据与关闭条件，也未改写其原文；对 GAP-215～224 仅同步 GAP-222/223 的当前进展说明（保持 OPEN），其余 8 条原文未改。
 
 ## 6. 归档后只读原则
 

@@ -2970,13 +2970,14 @@ Stage 29 归档成果可作为后续 ERO-02～07 的**地形计算基础**直接
 ### 55.2 边界、GAP 与保护
 
 - 边界：Stage35 是只读表现层，不新建侵蚀求解器、不做跨过程物理耦合；Stage32 为合成教学沙丘、参数未标定；Three.js 与 Blender 数值一致不等于物理正确；Cycles 仅完成两张静态渲染，不代表全序列渲染；CH9 是离线逐帧 WebGL 渲染，不是实时三维录制；Stage29/31/33/34 尚未完成全量逐帧跨引擎比较；不宣称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`、P3、工程依据或预测能力。
-- GAP：**GAP-215～224 全部保持 OPEN**（表达层无跨过程耦合、Stage30 无求解输出、Stage29/31 无时间序列、Stage32 未标定、Stage33 动画时间矛盾与 conceptual 账本、Stage34 V14 PARTIAL、Cycles 仅 2 帧、Remotion 未实时三维录制、跨引擎全量对照仅 Stage32、标定与外部科学审阅未完成）；历史 GAP 全部保持 OPEN，未关闭/合并/重编号。
+- GAP：**GAP-215～224 全部保持 OPEN**（表达层无跨过程耦合、Stage30 无求解输出、Stage29/31 无时间序列、Stage32 未标定、Stage33 动画时间矛盾与 conceptual 账本、Stage34 V14 PARTIAL、Cycles 仅 2 帧、Remotion 未实时三维录制、跨引擎全量对照仅 Stage32、标定与外部科学审阅未完成）；GAP-001～214 的历史状态保持归档前原样，未统一重置或覆盖；其中原已 CLOSED 的条目继续 CLOSED，原 OPEN 的条目继续 OPEN。GAP-215～224 全部 OPEN。本次归档不关闭、不合并、不重编号任何 GAP。
 - 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未改；Stage26～34 历史归档与 Stage28 原始课程文档未改；上游 Stage29～34 六个输入文件 SHA256 未变；原始 Stage35 分支 `learning/terrain-foundation-10` 与 FIX-01 分支均保留、未被覆盖或删除；未启动 Stage36；未执行项目清理。
 
 ### 55.3 正式归档记录（TASK-STAGE35-ARCHIVE-01，2026-12-20）
 
 - 归档分支：`archive/stage35-ero-07`，从 FIX-01 最终开发 HEAD `74f77af2eca7b81d2d181afb4d8d58d8c0731647` 创建（未从 `main` 创建，未合并到 `main`，未改写历史）；主要技术证据提交 `7a790a7fbefac21e69b12974d786ee2d70935cdd`；WP-07 复跑与 HEAD 回填提交 `823f6ea4fc8601b8695ebb65ad91b6d413efc4f5`；交付报告元数据修订提交 `74f77af2eca7b81d2d181afb4d8d58d8c0731647`（仅改交付报告，未改 `verification_report.json`）。
-- 归档提交：`archive(stage35): preserve ERO-07 accepted deliverables`；归档提交 SHA：`db7705d2b52a15cd825e4a313f829c156b3d63fc`；最终归档 HEAD：SHA 回填提交（精确值以 `git rev-parse origin/archive/stage35-ero-07` 为唯一判定依据）。
+- 归档提交：`archive(stage35): preserve ERO-07 accepted deliverables`；归档提交 SHA：`db7705d2b52a15cd825e4a313f829c156b3d63fc`；最终归档 HEAD：`00c9edb6d15afd0d9f17552e94098a45f26799c1`（SHA 回填提交 `docs(stage35): backfill archive commit SHA`；**最终归档 HEAD ≠ 归档提交**）。
+- HEAD 元数据：FIX-01 最终开发 HEAD `74f77af2eca7b81d2d181afb4d8d58d8c0731647`；主要技术证据提交 `7a790a7fbefac21e69b12974d786ee2d70935cdd`；归档提交 `db7705d2b52a15cd825e4a313f829c156b3d63fc`；最终归档 HEAD `00c9edb6d15afd0d9f17552e94098a45f26799c1`。
 - 结论：`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；阶段状态 `ARCHIVED`；真实性等级原样保留、不升级；GAP-215～224 全部保持 OPEN。
 - 归档记录：`experiments/TerrainFoundation10/STAGE35_ARCHIVE_REPORT.md`、`STAGE35_ARCHIVE_MANIFEST.md`、`STAGE35_ARCHIVE_PREPARATION.md`（最终版）、`evidence/EVIDENCE_INDEX.md`（最终版）；`STAGE35_FIX01_DELIVERY_REPORT.md` 已修正 HEAD 关系（`7a790a7` 主要技术证据提交 / `74f77af` 交付报告元数据修订提交 = FIX-01 最终开发 HEAD；`verification_report.json` 的 `git.head` 仍为 `7a790a7`）。
 - 保护核验：`main` 未改、`archive/stage34-ero-06` 未改、Stage26～34 历史归档与 Stage28 原始课程文件未改、原 Stage35 分支与 FIX-01 分支未改；归档分支变更仅限 Stage35 归档文档、三份同步修复文件与全局索引/状态同步文件；未启动 Stage36。
