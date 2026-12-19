@@ -104,6 +104,14 @@
 - **类型边界**：`bool` 不得作为整数/浮点或物理量；`frame_index`、`source_step` 必须为非布尔整数；`is_final`/`interpolated` 必须为布尔；`V_deposit` 必须且仅含 `ground/lateral/terminal/outwash` 四类。
 - **Python 异常安全**：畸形通道名、帧结构、网格/时间配置、末帧非对象均返回结构化 `ok=false`；文件读取与 JSON 解码错误以 `INPUT_ERROR` 返回，不冒充物理校验通过。
 
+## 4.4 FIX-04 Python/Schema 契约一致性与布局唯一源
+
+- **Schema 规则全对齐**：Python `validate_payload()` 覆盖 `VISUALIZATION_SCHEMA.json` 实际使用的全部必需字段、类型、下限与 `additionalProperties:false`：`physical_time.t_start_s/t_end_s/dt_ice_s/dt_ero_s`、`time_scale.interpretation/vertical_exaggeration`、顶层/`grid_definition`/`parameter_set`/`animation_time`/`validation_status`/`frames`/`frame`/`channel_sources`/`channels`/`V_deposit` 的必需字段与额外字段。不存在 Python 接受而 JS Schema 拒绝的已知结构输入。
+- **数值异常安全**：Python `_finite()` 排除 bool、NaN、±Infinity 与非数字对象；超大整数（如 `10**400`）由 `try/except (OverflowError, TypeError, ValueError)` 收敛为结构化错误，完整载荷路径（含嵌套数组）不抛未处理异常。
+- **布局唯一源**：`CHANNEL_IDENTITY.json` 的 `layout_contract_version=stage33-m6-channel-layout-v1` 与逐通道 `layout`/`minimum` 为布局唯一事实源：cell=n、face=n+1、scalar 单值、categories 为 `ground/lateral/terminal/outwash` 四类非负对象；JS 与 Python 均从身份文件派生布局，不再各自维护 `CELL_CHANNELS`/`FACE_CHANNELS` 等硬编码列表。`V_ice` 为 Schema 独立字段（`extra_channels` 注明），不属于 13 通道身份表。
+- **Schema 语义分发**：`x-semantic` 新增 `stage33-m6-channel-layout-v1`，验证器实际解释执行布局校验；语义版本只能来自唯一身份文件。
+- **新增负向样本**：`tests/fixtures/m6_validation/` 在 FIX-03 基础上新增 12 类（dt 缺失/非法、interpretation 缺失、vertical_exaggeration 非法、顶层/帧/通道额外字段、超大整数与嵌套、布局契约错配），共 31 组共享 fixture；双端判断一致、错误类别可对应。
+
 ## 5. 显示映射规则
 
 | 映射 | 规则 | 是否改物理值 |
@@ -147,7 +155,7 @@
 - 验证状态与残差：`outputs/visualization/m6_demo_visualization.json` → `validation_status`。
 - 场景实现与证据：`STAGE33_M6_VISUALIZATION.md`。
 - Schema 原文：`visualization/schema/VISUALIZATION_SCHEMA.json`；验证器：`visualization/schema/schema_validator.mjs`；唯一通道身份源：`visualization/schema/CHANNEL_IDENTITY.json`。
-- FIX-01 修复报告：`STAGE33_FIX01_REPORT.md`；FIX-02 修复报告：`STAGE33_FIX02_REPORT.md`；FIX-03 修复报告：`STAGE33_FIX03_REPORT.md`。双端测试：`tests/m6_dual_validation.mjs`、`tests/fixtures/m6_validation/`。
+- FIX-01 修复报告：`STAGE33_FIX01_REPORT.md`；FIX-02 修复报告：`STAGE33_FIX02_REPORT.md`；FIX-03 修复报告：`STAGE33_FIX03_REPORT.md`；FIX-04 修复报告：`STAGE33_FIX04_REPORT.md`。双端测试：`tests/m6_dual_validation.mjs`、`tests/fixtures/m6_validation/`。
 
 ## 9. 禁止表述
 

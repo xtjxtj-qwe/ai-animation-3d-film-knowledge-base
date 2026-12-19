@@ -211,13 +211,23 @@ async function main() {
     }
     console.log('开始 ffmpeg 合成 MP4');
     const mp4Path = path.join(EVIDENCE_DIR, 'm6_demo_frame_step.mp4');
-    const ffmpeg = spawnSync('ffmpeg', [
+    const ffmpegArgs = [
       '-y', '-threads', '1', '-framerate', '15', '-i', path.join(FRAME_DIR, 'frame_%03d.png'),
       '-c:v', 'libx264', '-threads', '1', '-pix_fmt', 'yuv420p', '-crf', '20', '-movflags', '+faststart', mp4Path
-    ], { encoding: 'utf8' });
-    check('帧步进 MP4 生成', ffmpeg.status === 0 && fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 10000, {
+    ];
+    const ok = r => r.status === 0 && fs.existsSync(mp4Path) && fs.statSync(mp4Path).size > 10000;
+    // 截图刚落盘时偶发 ffmpeg 读到不完整帧：等待后重试一次，断言阈值不变。
+    let ffmpeg = spawnSync('ffmpeg', ffmpegArgs, { encoding: 'utf8' });
+    let mp4Retries = 0;
+    if (!ok(ffmpeg)) {
+      mp4Retries = 1;
+      await sleep(300);
+      ffmpeg = spawnSync('ffmpeg', ffmpegArgs, { encoding: 'utf8' });
+    }
+    check('帧步进 MP4 生成', ok(ffmpeg), {
       status: ffmpeg.status,
       size: fs.existsSync(mp4Path) ? fs.statSync(mp4Path).size : 0,
+      retries: mp4Retries,
       stderrTail: ffmpeg.stderr.slice(-300)
     });
     check('烟测结束仍无运行时错误', (await page.evaluate(() => window.__viz.getError())) === null && consoleErrors.length === 0, { consoleErrors });
@@ -233,7 +243,8 @@ async function main() {
       evidence: {
         screenshots: [0, 29, 59].map(i => `viewer_evidence/frame_${String(i).padStart(3, '0')}.png`),
         mp4: 'viewer_evidence/m6_demo_frame_step.mp4',
-        mp4_note: '由真实 JSON 帧逐步渲染合成，非实时屏幕录制'
+        mp4_note: '由真实 JSON 帧逐步渲染合成，非实时屏幕录制',
+        mp4_retries: mp4Retries
       }
     };
     fs.writeFileSync(REPORT_JSON, JSON.stringify(report, null, 2), 'utf8');

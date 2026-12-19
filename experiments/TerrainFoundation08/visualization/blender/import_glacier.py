@@ -1,5 +1,5 @@
 """
-Blender 数据导入接口（Stage33 M6-C / FIX-02）：把真实可视化 JSON 转为 Blender 网格与形变时间序列。
+Blender 数据导入接口（Stage33 M6-C / FIX-02～FIX-04）：把真实可视化 JSON 导入为可动画网格。
 不制作最终渲染；仅提供后续材质/灯光/相机/渲染可继续使用的数据通道。
 
 Blender 后台导入：
@@ -9,12 +9,14 @@ Blender 后台导入：
   python import_glacier.py --validate <visualization.json>
 
 数据契约：stage33-visualization-v1（见 ../schema/VISUALIZATION_SCHEMA.json）
-通道身份唯一事实源：../schema/CHANNEL_IDENTITY.json（与 JS 导出器/schema 验证器共用）。
+通道身份、来源策略与布局唯一事实源：../schema/CHANNEL_IDENTITY.json。
+支持环境变量 STAGE33_CHANNEL_IDENTITY_PATH 覆盖身份文件，供双端布局来源测试使用。
 保留 SI 单位：1 Blender unit = 1 m；物理时间→动画时间映射由 time_scale.acceleration_ratio 给出。
 概念冰碛（V_deposit 四类）仅作教学标签，不代表真实沉积预测。
 """
 import json
 import math
+import os
 import sys
 from pathlib import Path
 
@@ -27,29 +29,54 @@ SCHEMA_VERSION = "stage33-visualization-v1"
 TRUTH_LABEL = "P2_TEACHING_APPROXIMATION"
 BLENDER_FPS = 30
 UNIT_WIDTH_M = 1.0
-IDENTITY_PATH = Path(__file__).resolve().parent.parent / "schema" / "CHANNEL_IDENTITY.json"
+DEFAULT_IDENTITY_PATH = Path(__file__).resolve().parent.parent / "schema" / "CHANNEL_IDENTITY.json"
+IDENTITY_PATH = Path(os.environ.get("STAGE33_CHANNEL_IDENTITY_PATH", str(DEFAULT_IDENTITY_PATH))).resolve()
 
 with open(IDENTITY_PATH, "r", encoding="utf-8") as _fh:
     IDENTITY = json.load(_fh)
 
 IDENTITY_VERSION = IDENTITY["identity_version"]
 SOURCE_POLICY_VERSION = IDENTITY["source_policy_version"]
+LAYOUT_VERSION = IDENTITY["layout_contract_version"]
 CHANNELS = IDENTITY["channels"]
 CHANNEL_NAMES = [c["name"] for c in CHANNELS]
 CHANNEL_BY_NAME = {c["name"]: c for c in CHANNELS}
+CHANNEL_LAYOUTS = {c["name"]: c["layout"] for c in CHANNELS}
 ZERO_CONTRACT = IDENTITY["module_zero_contract"]
 SOURCE_POLICIES = IDENTITY["source_policies"]
 SOLVER_ONLY = set(IDENTITY["solver_only_channels"])
 DERIVED_ONLY = set(IDENTITY["derived_only_channels"])
 # FIX-03：来源策略逐通道绑定唯一身份定义；禁止在 Python 内复制第二套策略。
 ALLOWED_SOURCE_POLICIES = {c["name"]: set(c.get("allowed_source_policies", [])) for c in CHANNELS}
-# 载荷 data_channels 只携带身份字段；allowed_source_policies 属契约规则不下发到载荷。
+# FIX-04：布局、类别键与 Schema 独立字段均从身份文件派生，不再维护 CELL/FACE/SCALAR 列表。
+LAYOUT_CONTRACT = IDENTITY["layout_contract"]
+EXTRA_CHANNEL_SPECS = IDENTITY["extra_channels"]
+ALL_VALUE_CHANNELS = {**CHANNEL_LAYOUTS, **{name: spec["layout"] for name, spec in EXTRA_CHANNEL_SPECS.items()}}
+# 载荷 data_channels 只携带身份字段；allowed_source_policies 等契约规则不下发到载荷。
 IDENTITY_FIELDS = ("name", "source_field", "units", "layout", "meaning", "truth")
-CELL_CHANNELS = ("z_b", "s", "H", "u_b", "SMB", "erosion_rate", "delta_z_b")
-FACE_CHANNELS = ("q_def", "q_slide")
-SCALAR_CHANNELS = ("z_ELA", "V_transit", "V_export", "V_ice")
-LEDGER_CHANNELS = ("V_transit", "V_export", "V_ice")
-DEPOSIT_KEYS = ("ground", "lateral", "terminal", "outwash")
+TOP_REQUIRED = (
+    "schema_version", "model_version", "solver_commit", "parameter_set",
+    "grid_definition", "physical_time", "animation_time", "time_scale",
+    "spatial_units", "vertical_units", "data_channels", "validation_status",
+    "truth_label", "frames",
+)
+TOP_ALLOWED = set(TOP_REQUIRED)
+GRID_REQUIRED = ("dimension", "n", "x", "dx", "unit_width_m", "initial_bed_elevation_m")
+GRID_ALLOWED = set(GRID_REQUIRED)
+PHYSICAL_REQUIRED = ("t_start_s", "t_end_s", "dt_ice_s", "dt_ero_s")
+PHYSICAL_ALLOWED = set(PHYSICAL_REQUIRED)
+ANIM_REQUIRED = ("frame_count", "frame_duration_s", "total_duration_s")
+ANIM_ALLOWED = set(ANIM_REQUIRED)
+SCALE_REQUIRED = ("acceleration_ratio", "interpretation")
+SCALE_ALLOWED = {"acceleration_ratio", "interpretation", "vertical_exaggeration"}
+STATUS_REQUIRED = ("data_integrity", "solver_consistency", "truth_label")
+STATUS_ALLOWED = set(STATUS_REQUIRED)
+CHANNEL_IDENTITY_REQUIRED = IDENTITY_FIELDS
+FRAME_REQUIRED = (
+    "frame_index", "source_step", "physical_time_s", "animation_time_s",
+    "is_final", "interpolated", "channel_sources", "channels",
+)
+FRAME_ALLOWED = set(FRAME_REQUIRED)
 TOL = 1e-9
 
 
@@ -70,7 +97,16 @@ def read_payload(path):
 
 
 def _finite(v):
-    return isinstance(v, (int, float)) and not isinstance(v, bool) and math.isfinite(v)
+    """严格有限数值检查：拒绝 bool/字符串/容器；超大整数按 float 转换失败处理，不抛异常。"""
+    if isinstance(v, bool) or not isinstance(v, (int, float)):
+        return False
+    if isinstance(v, int):
+        try:
+            converted = float(v)
+        except (OverflowError, ValueError):
+            return False
+        return math.isfinite(converted)
+    return math.isfinite(v)
 
 
 def _is_int(v):
@@ -81,14 +117,51 @@ def _err(errors, category, message):
     errors.append("{}: {}".format(category, message))
 
 
-def _check_number(value, label, errors, minimum=None, category="NONFINITE"):
+def _check_number(value, label, errors, minimum=None, exclusive_minimum=None,
+                  allow_null=False, category="NONFINITE", minimum_category="LEDGER"):
+    if allow_null and value is None:
+        return True
     if not _finite(value):
         _err(errors, category, label + " 非有限数值或类型非法")
         return False
     if minimum is not None and value < minimum:
-        _err(errors, "LEDGER", label + " 小于允许下限 {}".format(minimum))
+        _err(errors, minimum_category,
+             "{} 小于允许下限 {}".format(label, minimum))
+        return False
+    if exclusive_minimum is not None and value <= exclusive_minimum:
+        _err(errors, category, "{} 必须大于 {}".format(label, exclusive_minimum))
         return False
     return True
+
+
+def _check_int(value, label, errors, minimum=None, category="STRUCTURE"):
+    if not _is_int(value) or (minimum is not None and value < minimum):
+        _err(errors, category, "{} 非法整数".format(label))
+        return False
+    return True
+
+
+def _check_string(value, label, errors, min_length=1, category="SCHEMA"):
+    if not isinstance(value, str) or len(value) < min_length:
+        _err(errors, category, "{} 必须为长度 >= {} 的字符串".format(label, min_length))
+        return False
+    return True
+
+
+def _check_object_shape(value, label, errors, required, allowed):
+    if not isinstance(value, dict):
+        _err(errors, "STRUCTURE", label + " 必须为对象")
+        return False
+    ok = True
+    for key in required:
+        if key not in value:
+            _err(errors, "STRUCTURE", "{} 缺少必需字段 {}".format(label, key))
+            ok = False
+    for key in value:
+        if key not in allowed:
+            _err(errors, "STRUCTURE", "{} 额外字段 {}".format(label, key))
+            ok = False
+    return ok
 
 
 def _check_array(value, label, errors, expected_len, minimum=None):
@@ -109,12 +182,79 @@ def _check_array(value, label, errors, expected_len, minimum=None):
     return ok
 
 
+def _layout_array_length(layout, n):
+    rule = LAYOUT_CONTRACT.get(layout)
+    if not rule or rule.get("kind") != "array":
+        return None
+    marker = rule.get("length")
+    if marker == "n":
+        return n
+    if marker == "n+1":
+        return n + 1 if isinstance(n, int) else None
+    return None
+
+
+def _check_layout_value(value, layout, spec, label, n, errors):
+    rule = LAYOUT_CONTRACT.get(layout)
+    if not rule:
+        _err(errors, "LAYOUT", "{} 布局 {} 未在身份定义中登记".format(label, layout))
+        return False
+    minimum = spec.get("minimum") if isinstance(spec, dict) else None
+    if rule.get("kind") == "array":
+        return _check_array(value, label, errors, _layout_array_length(layout, n), minimum)
+    if rule.get("kind") == "number":
+        return _check_number(value, label, errors, minimum=minimum)
+    if rule.get("kind") == "object":
+        if not isinstance(value, dict):
+            _err(errors, "LAYOUT", label + " 非对象")
+            return False
+        keys = list(rule.get("keys", []))
+        if set(value.keys()) != set(keys) or len(value) != len(keys):
+            _err(errors, "LAYOUT", "{} 必须且仅含 {}".format(label, ",".join(keys)))
+            return False
+        ok = True
+        for key in keys:
+            if not _check_number(value[key], "{}.{}".format(label, key), errors,
+                                 minimum=rule.get("minimum")):
+                ok = False
+        return ok
+    _err(errors, "LAYOUT", "{} 未知布局规则 {}".format(label, rule.get("kind")))
+    return False
+
+
+def _check_channel_values(ch, n, label, errors):
+    """ channels 必需字段/额外字段/布局/数值约束均由 CHANNEL_IDENTITY.json 派生。 """
+    allowed = set(ALL_VALUE_CHANNELS)
+    if not isinstance(ch, dict):
+        _err(errors, "STRUCTURE", label + ": channels 非对象")
+        return {}
+    for name in allowed:
+        if name not in ch:
+            _err(errors, "STRUCTURE", "{}: channels 缺少 {}".format(label, name))
+    for name in ch:
+        if name not in allowed:
+            _err(errors, "STRUCTURE", "{}: channels 额外字段 {}".format(label, name))
+    results = {}
+    for name, layout in CHANNEL_LAYOUTS.items():
+        results[name] = _check_layout_value(
+            ch.get(name), layout, CHANNEL_BY_NAME[name],
+            "{}:{}".format(label, name), n, errors
+        )
+    for name, spec in EXTRA_CHANNEL_SPECS.items():
+        results[name] = _check_layout_value(
+            ch.get(name), spec.get("layout"), spec,
+            "{}:{}".format(label, name), n, errors
+        )
+    return results
+
+
 def _all_zero(value):
+    keys = LAYOUT_CONTRACT.get("categories", {}).get("keys", [])
     if isinstance(value, list):
-        return all(isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0 for v in value)
+        return all(_finite(v) and v == 0 for v in value)
     if isinstance(value, dict):
-        return all(isinstance(v, (int, float)) and not isinstance(v, bool) and v == 0 for v in value.values())
-    return isinstance(value, (int, float)) and not isinstance(value, bool) and value == 0
+        return all(_finite(value.get(k)) and value[k] == 0 for k in keys)
+    return _finite(value) and value == 0
 
 
 def _check_source_policy_semantic(sources, label, errors):
@@ -214,38 +354,50 @@ def _check_sources(sources, interpolated, modules, channels, label, errors):
 def validate_payload(data):
     """纯 Python 双端等价数据校验；不依赖 bpy。
 
-    FIX-03：任意畸形结构均返回结构化 ok=false，不向调用者抛未处理异常。
+    FIX-04：覆盖 VISUALIZATION_SCHEMA.json 当前实际使用的全部规则；
+    任意畸形结构均返回结构化 ok=false，不向调用者抛未处理异常。
     """
     errors = []
     if not isinstance(data, dict):
         return {"ok": False, "errors": ["STRUCTURE: 顶层非对象"], "categories": ["STRUCTURE"]}
 
+    # 顶层结构与 Schema required/additionalProperties/常量字段。
+    _check_object_shape(data, "顶层", errors, TOP_REQUIRED, TOP_ALLOWED)
     if data.get("schema_version") != SCHEMA_VERSION:
         _err(errors, "SCHEMA", "schema_version 不匹配")
-    if data.get("truth_label") != TRUTH_LABEL:
-        _err(errors, "SCHEMA", "truth_label 非 P2 教学近似")
-    status = data.get("validation_status")
-    if not isinstance(status, dict) or status.get("truth_label") != TRUTH_LABEL:
-        _err(errors, "SCHEMA", "validation_status.truth_label 非 P2")
+    for key in ("model_version", "solver_commit"):
+        _check_string(data.get(key), key, errors)
     if data.get("spatial_units") != "m" or data.get("vertical_units") != "m":
         _err(errors, "SCHEMA", "空间/垂直单位必须为 m")
+    if data.get("truth_label") != TRUTH_LABEL:
+        _err(errors, "SCHEMA", "truth_label 非 P2 教学近似")
     _check_channel_identity(data.get("data_channels"), errors)
 
+    status = data.get("validation_status")
+    if _check_object_shape(status, "validation_status", errors, STATUS_REQUIRED, STATUS_ALLOWED):
+        for key in ("data_integrity", "solver_consistency"):
+            if status.get(key) not in ("PASS", "FAIL"):
+                _err(errors, "SCHEMA", "validation_status.{} 非法".format(key))
+        if status.get("truth_label") != TRUTH_LABEL:
+            _err(errors, "SCHEMA", "validation_status.truth_label 非 P2")
+
     grid = data.get("grid_definition")
-    if not isinstance(grid, dict):
-        _err(errors, "STRUCTURE", "grid_definition 必须为对象")
+    grid_ok = _check_object_shape(grid, "grid_definition", errors, GRID_REQUIRED, GRID_ALLOWED)
+    if not grid_ok:
         grid = {}
+    if grid.get("dimension") != 1 or not _is_int(grid.get("dimension")):
+        _err(errors, "STRUCTURE", "grid_definition.dimension 必须为整数 1")
     n = grid.get("n")
-    if not _is_int(n) or n < 3:
-        _err(errors, "STRUCTURE", "grid.n 非法")
+    if not _check_int(n, "grid.n", errors, minimum=3):
         n = 0
-    _check_array(grid.get("x"), "grid.x", errors, n if n else 3)
+    x_ok = _check_array(grid.get("x"), "grid.x", errors, n if n else 3)
     initial_bed = grid.get("initial_bed_elevation_m")
     bed_ok = _check_array(initial_bed, "grid.initial_bed_elevation_m", errors, n if n else 3)
     for key in ("dx", "unit_width_m"):
-        value = grid.get(key)
-        if not _finite(value) or value <= 0:
-            _err(errors, "STRUCTURE", "grid.{} 非法".format(key))
+        _check_number(grid.get(key), "grid.{}".format(key), errors, exclusive_minimum=0,
+                      category="STRUCTURE")
+    if not x_ok:
+        pass
 
     parameter_set = data.get("parameter_set")
     modules = parameter_set.get("modules") if isinstance(parameter_set, dict) else None
@@ -253,35 +405,43 @@ def validate_payload(data):
         _err(errors, "STRUCTURE", "parameter_set.modules 必须为对象")
         modules = {}
 
-    # FIX-03 Gate C：六项时间元数据严格存在、类型正确、有限。
+    # physical_time：补齐 Schema 四项必需字段与范围。
     physical_raw = data.get("physical_time")
-    if not isinstance(physical_raw, dict):
-        _err(errors, "STRUCTURE", "physical_time 必须为对象")
+    _check_object_shape(physical_raw, "physical_time", errors, PHYSICAL_REQUIRED, PHYSICAL_ALLOWED)
     physical = physical_raw if isinstance(physical_raw, dict) else {}
-    for key in ("t_start_s", "t_end_s"):
-        if not _finite(physical.get(key)):
-            _err(errors, "TIME_MAPPING", "physical_time.{} 缺失或非有限".format(key))
+    _check_number(physical.get("t_start_s"), "physical_time.t_start_s", errors,
+                  minimum=0, category="TIME_MAPPING", minimum_category="TIME_MAPPING")
+    _check_number(physical.get("t_end_s"), "physical_time.t_end_s", errors,
+                  exclusive_minimum=0, category="TIME_MAPPING")
+    _check_number(physical.get("dt_ice_s"), "physical_time.dt_ice_s", errors,
+                  exclusive_minimum=0, category="TIME_MAPPING")
+    if "dt_ero_s" not in physical:
+        _err(errors, "TIME_MAPPING", "physical_time.dt_ero_s 缺失")
+    _check_number(physical.get("dt_ero_s"), "physical_time.dt_ero_s", errors,
+                  minimum=0, allow_null=True, category="TIME_MAPPING", minimum_category="TIME_MAPPING")
 
     anim_raw = data.get("animation_time")
-    if not isinstance(anim_raw, dict):
-        _err(errors, "STRUCTURE", "animation_time 必须为对象")
+    _check_object_shape(anim_raw, "animation_time", errors, ANIM_REQUIRED, ANIM_ALLOWED)
     anim = anim_raw if isinstance(anim_raw, dict) else {}
     frame_count_value = anim.get("frame_count")
-    if not _is_int(frame_count_value) or frame_count_value < 1:
-        _err(errors, "TIME_MAPPING", "animation_time.frame_count 非法")
+    if not _check_int(frame_count_value, "animation_time.frame_count", errors,
+                      minimum=1, category="TIME_MAPPING"):
+        frame_count_value = None
     for key in ("frame_duration_s", "total_duration_s"):
-        value = anim.get(key)
-        if not _finite(value) or value <= 0:
-            _err(errors, "TIME_MAPPING", "animation_time.{} 非法".format(key))
+        _check_number(anim.get(key), "animation_time.{}".format(key), errors,
+                      exclusive_minimum=0, category="TIME_MAPPING")
 
     scale_raw = data.get("time_scale")
-    if not isinstance(scale_raw, dict):
-        _err(errors, "STRUCTURE", "time_scale 必须为对象")
+    _check_object_shape(scale_raw, "time_scale", errors, SCALE_REQUIRED, SCALE_ALLOWED)
     scale = scale_raw if isinstance(scale_raw, dict) else {}
     accel = scale.get("acceleration_ratio")
-    accel_ok = _check_number(accel, "acceleration_ratio", errors, category="TIME_MAPPING")
-    if accel_ok and accel <= 0:
-        _err(errors, "TIME_MAPPING", "acceleration_ratio 必须 >0")
+    accel_ok = _check_number(accel, "acceleration_ratio", errors,
+                             exclusive_minimum=0, category="TIME_MAPPING")
+    _check_string(scale.get("interpretation"), "time_scale.interpretation", errors,
+                  category="TIME_MAPPING")
+    if "vertical_exaggeration" in scale:
+        _check_number(scale.get("vertical_exaggeration"), "vertical_exaggeration", errors,
+                      minimum=1, category="TIME_MAPPING", minimum_category="TIME_MAPPING")
 
     frames = data.get("frames")
     if not isinstance(frames, list) or not frames:
@@ -291,7 +451,8 @@ def validate_payload(data):
     if _is_int(frame_count_value) and frame_count_value != frame_count:
         _err(errors, "TIME_MAPPING", "animation_time.frame_count 与帧数不一致")
     if _finite(anim.get("frame_duration_s")) and _finite(anim.get("total_duration_s")):
-        if not math.isclose(anim["total_duration_s"], frame_count * anim["frame_duration_s"], rel_tol=0, abs_tol=TOL):
+        if not math.isclose(anim["total_duration_s"], frame_count * anim["frame_duration_s"],
+                            rel_tol=0, abs_tol=TOL):
             _err(errors, "TIME_MAPPING", "animation_time.total_duration_s 映射错误")
 
     final_count = 0
@@ -302,16 +463,14 @@ def validate_payload(data):
         if not isinstance(frame, dict):
             _err(errors, "STRUCTURE", label + " 非对象")
             continue
-        ch = frame.get("channels")
-        if not isinstance(ch, dict):
-            _err(errors, "STRUCTURE", label + ": channels 非对象")
-            ch = {}
+        _check_object_shape(frame, label, errors, FRAME_REQUIRED, FRAME_ALLOWED)
         f_index = frame.get("frame_index")
-        if not _is_int(f_index) or f_index != idx:
-            _err(errors, "STRUCTURE", label + ": frame_index 不连续或类型非法")
+        if not _check_int(f_index, label + ": frame_index", errors, minimum=0):
+            pass
+        elif f_index != idx:
+            _err(errors, "STRUCTURE", label + ": frame_index 不连续")
         step = frame.get("source_step")
-        if not _is_int(step) or step < 0:
-            _err(errors, "TIME_MAPPING", label + ": source_step 非法")
+        if not _check_int(step, label + ": source_step", errors, minimum=0, category="TIME_MAPPING"):
             step = None
         elif prior_step is not None and step <= prior_step:
             _err(errors, "TIME_MAPPING", label + ": source_step 未递增")
@@ -323,7 +482,10 @@ def validate_payload(data):
 
         t = frame.get("physical_time_s")
         a = frame.get("animation_time_s")
-        time_ok = _check_number(t, label + ": physical_time_s", errors) and _check_number(a, label + ": animation_time_s", errors)
+        time_ok = _check_number(t, label + ": physical_time_s", errors,
+                                minimum=0, minimum_category="STRUCTURE") \
+            and _check_number(a, label + ": animation_time_s", errors,
+                              minimum=0, minimum_category="STRUCTURE")
         if time_ok:
             if prior_time is not None and t <= prior_time:
                 _err(errors, "TIME_MAPPING", label + ": 物理时间重复/倒退")
@@ -338,26 +500,12 @@ def validate_payload(data):
         interpolated = frame.get("interpolated") is True
         if interpolated and frame.get("is_final") is True:
             _err(errors, "INTERPOLATION", label + ": 插值帧不可标 is_final")
+        ch = frame.get("channels")
         _check_sources(frame.get("channel_sources"), interpolated, modules, ch, label, errors)
+        array_ok = _check_channel_values(ch, n, label, errors)
 
-        array_ok = {}
-        for key in CELL_CHANNELS:
-            array_ok[key] = _check_array(ch.get(key), label + ":" + key, errors, n, 0 if key == "H" else None)
-        for key in FACE_CHANNELS:
-            array_ok[key] = _check_array(ch.get(key), label + ":" + key, errors, n + 1)
-        for key in SCALAR_CHANNELS:
-            _check_number(ch.get(key), label + ":" + key, errors, 0 if key in LEDGER_CHANNELS else None)
-        dep = ch.get("V_deposit")
-        if isinstance(dep, dict):
-            keys = set(k for k in dep if isinstance(k, str))
-            if keys != set(DEPOSIT_KEYS):
-                _err(errors, "STRUCTURE", label + ": V_deposit 必须且仅含四类")
-            for key in DEPOSIT_KEYS:
-                _check_number(dep.get(key), label + ":V_deposit." + key, errors, 0)
-        else:
-            _err(errors, "STRUCTURE", label + ": V_deposit 非对象")
-
-        if n and all(array_ok.get(k, False) for k in ("z_b", "s", "H", "delta_z_b")) and bed_ok:
+        if n and all(array_ok.get(k, False) for k in ("z_b", "s", "H", "delta_z_b")) and bed_ok \
+                and isinstance(ch, dict):
             z_b, s, thick, dz = ch["z_b"], ch["s"], ch["H"], ch["delta_z_b"]
             for i in range(n):
                 if not math.isclose(s[i], z_b[i] + thick[i], rel_tol=0, abs_tol=TOL):
@@ -365,7 +513,8 @@ def validate_payload(data):
                 if not math.isclose(dz[i], z_b[i] - initial_bed[i], rel_tol=0, abs_tol=TOL):
                     _err(errors, "GEOMETRY", "{}: delta_z_b 与初始基底差值不一致 @{}".format(label, i))
 
-    if frames and (final_count != 1 or not isinstance(frames[-1], dict) or frames[-1].get("is_final") is not True):
+    if frames and (final_count != 1 or not isinstance(frames[-1], dict)
+                   or frames[-1].get("is_final") is not True):
         _err(errors, "STRUCTURE", "必须且只有末帧 is_final=true")
 
     if frames:
@@ -389,6 +538,7 @@ def validate_payload(data):
         "grid_n": n,
         "identity_version": IDENTITY_VERSION,
         "source_policy_version": SOURCE_POLICY_VERSION,
+        "layout_version": LAYOUT_VERSION,
         "unit_width_m": UNIT_WIDTH_M,
         "truth_label": data.get("truth_label"),
         "physical_time_s": endpoint_times,

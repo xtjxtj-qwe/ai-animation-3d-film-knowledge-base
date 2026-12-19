@@ -4,16 +4,16 @@
     "truth_label": "P2_TEACHING_APPROXIMATION",
     "status": "DUAL_END_CONSISTENCY_ONLY"
   },
-  "total": 5,
+  "total": 7,
   "byStatus": {
-    "PASS": 5
+    "PASS": 7
   },
   "records": [
     {
       "id": "M6-DUAL-FIXTURES",
       "name": "FIX-02 共享样本：合法/非法 JSON 双端判断一致",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:48:26.073Z",
+      "executed_at": "2026-12-19T06:47:56.061Z",
       "checks": [
         {
           "desc": "valid_payload.json: 双端均通过",
@@ -187,8 +187,7 @@
               "ok": false,
               "categories": [
                 "SCHEMA",
-                "NONFINITE",
-                "LEDGER"
+                "NONFINITE"
               ]
             },
             "py": {
@@ -271,6 +270,7 @@
             "py": {
               "ok": false,
               "categories": [
+                "STRUCTURE",
                 "TIME_MAPPING"
               ]
             }
@@ -290,6 +290,7 @@
             "py": {
               "ok": false,
               "categories": [
+                "STRUCTURE",
                 "TIME_MAPPING"
               ]
             }
@@ -369,19 +370,250 @@
               ]
             }
           }
+        },
+        {
+          "desc": "missing_dt_ice.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE",
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "missing_dt_ero.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE",
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_dt_ice.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_dt_ero.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "missing_time_interpretation.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE",
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "invalid_vertical_exaggeration.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "extra_top_level_field.json: 双端均拒绝且类别=STRUCTURE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "STRUCTURE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "extra_frame_field.json: 双端均拒绝且类别=STRUCTURE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "STRUCTURE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "extra_channel_value_field.json: 双端均拒绝且类别=STRUCTURE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "STRUCTURE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "STRUCTURE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "oversized_integer.json: 双端均拒绝且类别=TIME_MAPPING",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "TIME_MAPPING"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "TIME_MAPPING"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "oversized_integer_nested.json: 双端均拒绝且类别=NONFINITE",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "NONFINITE"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "NONFINITE"
+              ]
+            }
+          }
+        },
+        {
+          "desc": "layout_contract_mismatch.json: 双端均拒绝且类别=LAYOUT",
+          "pass": true,
+          "detail": {
+            "js": {
+              "ok": false,
+              "categories": [
+                "SCHEMA",
+                "LAYOUT"
+              ]
+            },
+            "py": {
+              "ok": false,
+              "categories": [
+                "LAYOUT"
+              ]
+            }
+          }
         }
       ],
       "error": null,
       "metrics": {
-        "consistent_fixtures": 19,
-        "total_fixtures": 19
+        "consistent_fixtures": 31,
+        "total_fixtures": 31
       }
     },
     {
       "id": "M6-DUAL-NEGATIVE",
       "name": "FIX-02 21 类非法输入双端一致拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:48:32.205Z",
+      "executed_at": "2026-12-19T06:48:06.323Z",
       "checks": [
         {
           "desc": "q_def 含 NaN",
@@ -664,7 +896,7 @@
       "id": "M6-DUAL-POSITIVE",
       "name": "FIX-02 合法样例：13 通道/模块关闭零值/插值显示帧双端通过",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:48:40.802Z",
+      "executed_at": "2026-12-19T06:48:15.071Z",
       "checks": [
         {
           "desc": "模块关闭时按契约输出零值双端通过",
@@ -690,14 +922,14 @@
       ],
       "error": null,
       "metrics": {
-        "temp_dir": "E:\\Temp\\stage33-dual-eY47fA"
+        "temp_dir": "E:\\Temp\\stage33-dual-PMrnCn"
       }
     },
     {
       "id": "M6-DUAL-FIX03-ROBUSTNESS",
       "name": "FIX-03 畸形结构/类型边界：Python 不崩溃且双端一致拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:48:41.981Z",
+      "executed_at": "2026-12-19T06:48:16.298Z",
       "checks": [
         {
           "desc": "frame=null",
@@ -766,8 +998,6 @@
               "NONFINITE"
             ],
             "py": [
-              "LAYOUT",
-              "NONFINITE",
               "STRUCTURE"
             ]
           }
@@ -1037,8 +1267,7 @@
           "detail": {
             "js": [
               "SCHEMA",
-              "NONFINITE",
-              "LEDGER"
+              "NONFINITE"
             ],
             "py": [
               "NONFINITE"
@@ -1147,7 +1376,7 @@
       "id": "M6-PY-INPUT-ERROR",
       "name": "FIX-03 文件/JSON 解码错误返回清晰输入错误，不冒充校验通过",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:48:52.647Z",
+      "executed_at": "2026-12-19T06:48:26.997Z",
       "checks": [
         {
           "desc": "不存在文件返回结构化输入错误",
@@ -1157,7 +1386,7 @@
               "INPUT_ERROR"
             ],
             "errors": [
-              "INPUT_ERROR: 可视化数据文件读取或 JSON 解码失败: [Errno 2] No such file or directory: 'E:\\\\Temp\\\\stage33-dual-eY47fA\\\\does_not_exist.json'"
+              "INPUT_ERROR: 可视化数据文件读取或 JSON 解码失败: [Errno 2] No such file or directory: 'E:\\\\Temp\\\\stage33-dual-PMrnCn\\\\does_not_exist.json'"
             ]
           }
         },
@@ -1177,6 +1406,228 @@
       "error": null,
       "metrics": {
         "input_error_cases": 2
+      }
+    },
+    {
+      "id": "M6-DUAL-FIX04-NUMERIC",
+      "name": "FIX-04 数值边界：真实载荷整数/浮点/bool/非有限/超大整数双端一致",
+      "status": "PASS",
+      "executed_at": "2026-12-19T06:48:27.631Z",
+      "checks": [
+        {
+          "desc": "普通整数通过",
+          "pass": true,
+          "detail": {
+            "js": [],
+            "py": []
+          }
+        },
+        {
+          "desc": "普通浮点数通过",
+          "pass": true,
+          "detail": {
+            "js": [],
+            "py": []
+          }
+        },
+        {
+          "desc": "bool 拒绝",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "NaN 拒绝",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "正 Infinity 拒绝",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "负 Infinity 拒绝",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "字符串数值拒绝",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "超大整数拒绝且不崩溃",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "TIME_MAPPING"
+            ],
+            "py": [
+              "TIME_MAPPING"
+            ]
+          }
+        },
+        {
+          "desc": "数组内超大整数拒绝且不崩溃",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "consistent_cases": 9,
+        "total_cases": 9
+      }
+    },
+    {
+      "id": "M6-DUAL-FIX04-LAYOUT-SOURCE",
+      "name": "FIX-04 布局来源与结构边界：身份文件驱动、双端一致",
+      "status": "PASS",
+      "executed_at": "2026-12-19T06:48:30.556Z",
+      "checks": [
+        {
+          "desc": "身份文件布局改为 cell 后双端按新布局接受",
+          "pass": true,
+          "detail": {
+            "js": [],
+            "py": []
+          }
+        },
+        {
+          "desc": "默认身份文件下错误布局双端拒绝",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "CHANNEL_IDENTITY",
+              "LAYOUT"
+            ],
+            "py": [
+              "CHANNEL_IDENTITY",
+              "LAYOUT"
+            ]
+          }
+        },
+        {
+          "desc": "V_deposit 缺少类别",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT"
+            ]
+          }
+        },
+        {
+          "desc": "V_deposit 额外类别",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT"
+            ]
+          }
+        },
+        {
+          "desc": "V_deposit 类型错误",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT"
+            ]
+          }
+        },
+        {
+          "desc": "H 长度错误",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "LAYOUT"
+            ],
+            "py": [
+              "LAYOUT"
+            ]
+          }
+        },
+        {
+          "desc": "z_ELA 类型错误",
+          "pass": true,
+          "detail": {
+            "js": [
+              "SCHEMA",
+              "NONFINITE"
+            ],
+            "py": [
+              "NONFINITE"
+            ]
+          }
+        }
+      ],
+      "error": null,
+      "metrics": {
+        "layout_source_consistent": 2,
+        "structural_rejected": 5,
+        "total_cases": 7
       }
     }
   ]

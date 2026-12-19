@@ -92,4 +92,31 @@ writeInvalid('invalid_acceleration_ratio.json', o => { o.time_scale.acceleration
 writeInvalid('wrong_but_allowed_source_policy.json', o => { o.frames[0].channel_sources.z_ELA = 'contract-zero:smb_disabled'; });
 writeInvalid('malformed_channel_sources.json', o => { o.frames[1].channel_sources = []; });
 
+// FIX-04 新增 11 类共享负向样本：仍为真实载荷复制后的定点结构/契约修改。
+writeInvalid('missing_dt_ice.json', o => { delete o.physical_time.dt_ice_s; });
+writeInvalid('missing_dt_ero.json', o => { delete o.physical_time.dt_ero_s; });
+writeInvalid('invalid_dt_ice.json', o => { o.physical_time.dt_ice_s = 0; });
+writeInvalid('invalid_dt_ero.json', o => { o.physical_time.dt_ero_s = -1; });
+writeInvalid('missing_time_interpretation.json', o => { delete o.time_scale.interpretation; });
+writeInvalid('invalid_vertical_exaggeration.json', o => { o.time_scale.vertical_exaggeration = 0.5; });
+writeInvalid('extra_top_level_field.json', o => { o.unexpected_top_field = 'x'; });
+writeInvalid('extra_frame_field.json', o => { o.frames[1].unexpected_frame_field = 1; });
+writeInvalid('extra_channel_value_field.json', o => { o.frames[1].channels.unexpected_value = 1; });
+writeInvalid('layout_contract_mismatch.json', o => {
+  // q_def 身份布局为 face(n+1)；此处按 cell(n) 截断，双端必须拒绝。
+  o.frames[1].channels.q_def = o.frames[1].channels.q_def.slice(0, o.grid_definition.n);
+});
+
+// 超大整数必须作为真实 JSON 数字字面量写入；JSON.stringify 无法直接序列化超大 BigInt。
+const BIG_INTEGER_LITERAL = '9'.repeat(400);
+function writeOversizedInteger(name, place) {
+  const p = subset(3);
+  place(p, '__OVERSIZED_INTEGER__');
+  const text = JSON.stringify(p, null, 2).replace('"__OVERSIZED_INTEGER__"', BIG_INTEGER_LITERAL);
+  if (text.includes('__OVERSIZED_INTEGER__')) throw new Error(`未写入超大整数: ${name}`);
+  fs.writeFileSync(path.join(OUT, name), text + '\n', 'utf8');
+}
+writeOversizedInteger('oversized_integer.json', (o, marker) => { o.physical_time.dt_ice_s = marker; });
+writeOversizedInteger('oversized_integer_nested.json', (o, marker) => { o.frames[0].channels.H[0] = marker; });
+
 console.log(JSON.stringify({ output: OUT, files: fs.readdirSync(OUT), source_frames: payload.frames.length }, null, 2));

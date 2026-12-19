@@ -10,7 +10,7 @@ import { fileURLToPath } from 'node:url';
 import { validateSchema, VALIDATOR_VERSION } from '../schema/schema_validator.mjs';
 import {
   CHANNELS, DATA_CHANNELS, MODULE_ZERO_CONTRACT,
-  validateChannelIdentity, validateChannelSources
+  validateChannelIdentity, validateChannelSources, validateChannelLayouts
 } from '../schema/channel_identity.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
@@ -243,39 +243,89 @@ export function validatePayloadDetailed(p) {
   const errs = [];
   const schema = JSON.parse(fs.readFileSync(SCHEMA_PATH, 'utf8'));
   try {
-    validateSchema(p, schema);
+    validateSchema(p, schema, { instanceRoot: p });
   } catch (e) {
     errs.push('SCHEMA: ' + e.message);
   }
 
   if (!isPlainObject(p)) return { ok: false, errors: ['STRUCTURE: 顶层非对象'], categories: ['STRUCTURE'] };
+  // FIX-04：显式覆盖 Schema 实际使用的必需字段/额外字段规则，保证双端错误类别可对应。
+  const topAllowed = Object.keys(schema.properties || {});
+  for (const key of schema.required || []) if (!(key in p)) errs.push(`STRUCTURE: 顶层缺少必需字段 ${key}`);
+  for (const key of Object.keys(p)) if (!topAllowed.includes(key)) errs.push(`STRUCTURE: 顶层额外字段 ${key}`);
+  for (const key of ['model_version', 'solver_commit']) {
+    if (typeof p[key] !== 'string' || p[key].length < 1) errs.push(`SCHEMA: ${key} 必须为非空字符串`);
+  }
   // 语义类别必须显式出现在详细结果中，不能只藏在 schema 聚合异常里。
   for (const e of validateChannelIdentity(p.data_channels)) errs.push(e);
   const grid = isPlainObject(p.grid_definition) ? p.grid_definition : {};
   const n = grid.n;
   const initialBed = grid.initial_bed_elevation_m;
+  if (grid.dimension !== 1) errs.push('STRUCTURE: grid_definition.dimension 必须为 1');
   if (!Number.isInteger(n) || n < 3) errs.push('STRUCTURE: grid_definition.n 非法');
+  if (!arrFinite(grid.x) || grid.x.length < 3) errs.push('NONFINITE: grid.x 非法');
+  if (!finite(grid.dx) || grid.dx <= 0) errs.push('STRUCTURE: grid.dx 非法');
+  if (!finite(grid.unit_width_m) || grid.unit_width_m <= 0) errs.push('STRUCTURE: grid.unit_width_m 非法');
   if (!arrFinite(initialBed) || initialBed.length !== n) errs.push('NONFINITE: grid.initial_bed_elevation_m 非法');
+  const gridAllowed = ['dimension', 'n', 'x', 'dx', 'unit_width_m', 'initial_bed_elevation_m'];
+  for (const key of Object.keys(grid)) if (!gridAllowed.includes(key)) errs.push(`STRUCTURE: grid_definition 额外字段 ${key}`);
+  if (!isPlainObject(p.parameter_set)) errs.push('STRUCTURE: parameter_set 必须为对象');
   if (!isPlainObject(p.parameter_set) || !isPlainObject(p.parameter_set.modules)) {
     errs.push('STRUCTURE: parameter_set.modules 必须为对象');
   }
   const modules = isPlainObject(p.parameter_set) && isPlainObject(p.parameter_set.modules) ? p.parameter_set.modules : {};
+  const status = isPlainObject(p.validation_status) ? p.validation_status : {};
+  if (!isPlainObject(p.validation_status)) errs.push('STRUCTURE: validation_status 必须为对象');
+  for (const key of ['data_integrity', 'solver_consistency']) {
+    if (!['PASS', 'FAIL'].includes(status[key])) errs.push(`SCHEMA: validation_status.${key} 非法`);
+  }
+  if (status.truth_label !== 'P2_TEACHING_APPROXIMATION') errs.push('SCHEMA: validation_status.truth_label 非法');
+  for (const key of Object.keys(status)) {
+    if (!['data_integrity', 'solver_consistency', 'truth_label'].includes(key)) {
+      errs.push(`STRUCTURE: validation_status 额外字段 ${key}`);
+    }
+  }
 
   // FIX-03 Gate C：六项时间元数据必须存在、类型正确、有限；映射关系独立执行。
   if (!isPlainObject(p.physical_time)) errs.push('STRUCTURE: physical_time 必须为对象');
   const physical = isPlainObject(p.physical_time) ? p.physical_time : {};
-  for (const k of ['t_start_s', 't_end_s']) {
-    if (!finite(physical[k])) errs.push(`TIME_MAPPING: physical_time.${k} 缺失或非有限`);
+  if (!finite(physical.t_start_s) || physical.t_start_s < 0) errs.push('TIME_MAPPING: physical_time.t_start_s 缺失、非有限或为负');
+  if (!finite(physical.t_end_s) || physical.t_end_s <= 0) errs.push('TIME_MAPPING: physical_time.t_end_s 缺失或非正');
+  if (!finite(physical.dt_ice_s) || physical.dt_ice_s <= 0) errs.push('TIME_MAPPING: physical_time.dt_ice_s 缺失或非正');
+  if (physical.dt_ero_s !== null && (!finite(physical.dt_ero_s) || physical.dt_ero_s < 0)) {
+    errs.push('TIME_MAPPING: physical_time.dt_ero_s 非法');
+  }
+  for (const key of Object.keys(physical)) {
+    if (!['t_start_s', 't_end_s', 'dt_ice_s', 'dt_ero_s'].includes(key)) {
+      errs.push(`STRUCTURE: physical_time 额外字段 ${key}`);
+    }
   }
   if (!isPlainObject(p.animation_time)) errs.push('STRUCTURE: animation_time 必须为对象');
   const anim = isPlainObject(p.animation_time) ? p.animation_time : {};
   if (!Number.isInteger(anim.frame_count) || anim.frame_count < 1) errs.push('TIME_MAPPING: animation_time.frame_count 非法');
   if (!finite(anim.frame_duration_s) || anim.frame_duration_s <= 0) errs.push('TIME_MAPPING: animation_time.frame_duration_s 非法');
   if (!finite(anim.total_duration_s) || anim.total_duration_s <= 0) errs.push('TIME_MAPPING: animation_time.total_duration_s 非法');
+  for (const key of Object.keys(anim)) {
+    if (!['frame_count', 'frame_duration_s', 'total_duration_s'].includes(key)) {
+      errs.push(`STRUCTURE: animation_time 额外字段 ${key}`);
+    }
+  }
   if (!isPlainObject(p.time_scale)) errs.push('STRUCTURE: time_scale 必须为对象');
   const scale = isPlainObject(p.time_scale) ? p.time_scale : {};
   const accel = scale.acceleration_ratio;
   if (!finite(accel) || accel <= 0) errs.push('TIME_MAPPING: acceleration_ratio 缺失或非正');
+  if (typeof scale.interpretation !== 'string' || scale.interpretation.length < 1) {
+    errs.push('TIME_MAPPING: time_scale.interpretation 必须为非空字符串');
+  }
+  if (scale.vertical_exaggeration !== undefined
+    && (!finite(scale.vertical_exaggeration) || scale.vertical_exaggeration < 1)) {
+    errs.push('TIME_MAPPING: vertical_exaggeration 必须 >=1 且有限');
+  }
+  for (const key of Object.keys(scale)) {
+    if (!['acceleration_ratio', 'interpretation', 'vertical_exaggeration'].includes(key)) {
+      errs.push(`STRUCTURE: time_scale 额外字段 ${key}`);
+    }
+  }
 
   const frames = Array.isArray(p.frames) ? p.frames : [];
   if (frames.length === 0) errs.push('STRUCTURE: frames 为空');
@@ -301,6 +351,9 @@ export function validatePayloadDetailed(p) {
     if (!isPlainObject(f)) { errs.push(`STRUCTURE: ${label} 非对象`); continue; }
     if (!isPlainObject(f.channels)) errs.push(`STRUCTURE: ${label}: channels 非对象`);
     const c = isPlainObject(f.channels) ? f.channels : {};
+    const frameAllowed = ['frame_index', 'source_step', 'physical_time_s', 'animation_time_s', 'is_final', 'interpolated', 'channel_sources', 'channels'];
+    for (const key of Object.keys(f)) if (!frameAllowed.includes(key)) errs.push(`STRUCTURE: ${label} 额外字段 ${key}`);
+    for (const e of validateChannelLayouts(c, n)) errs.push(e.replace(/^([A-Z_]+):/, `$1: ${label}:`));
     const src = f.channel_sources;
     if (!Number.isInteger(f.frame_index) || f.frame_index !== fi) errs.push(`STRUCTURE: ${label}: frame_index 不连续或类型非法`);
     if (!Number.isInteger(f.source_step) || f.source_step < 0) errs.push(`TIME_MAPPING: ${label}: source_step 非法`);
@@ -309,6 +362,7 @@ export function validatePayloadDetailed(p) {
     if (!finite(f.physical_time_s) || !finite(f.animation_time_s)) {
       errs.push(`NONFINITE: ${label}: 时间非有限`);
     } else {
+      if (f.physical_time_s < 0 || f.animation_time_s < 0) errs.push(`STRUCTURE: ${label}: 时间不得为负`);
       if (fi > 0 && isPlainObject(frames[fi - 1]) && finite(frames[fi - 1].physical_time_s)
         && f.physical_time_s <= frames[fi - 1].physical_time_s) errs.push(`TIME_MAPPING: ${label}: 物理时间重复/倒退`);
       if (finite(accel) && accel > 0 && !approx(f.animation_time_s, f.physical_time_s / accel)) {
@@ -326,36 +380,14 @@ export function validatePayloadDetailed(p) {
     if (f.interpolated === true && f.is_final === true) errs.push(`INTERPOLATION: ${label}: 插值帧不可标 is_final`);
     for (const e of validateChannelSources(src, { interpolated: f.interpolated === true, modules, channels: c, frameIndex: fi })) errs.push(e);
 
-    for (const k of ['z_b', 's', 'H', 'u_b', 'SMB', 'erosion_rate', 'delta_z_b']) {
-      if (!Array.isArray(c[k]) || c[k].length !== n) errs.push(`LAYOUT: ${label}: ${k} 长度 ${Array.isArray(c[k]) ? c[k].length : 'n/a'} ≠ ${n}`);
-      else if (!arrFinite(c[k])) errs.push(`NONFINITE: ${label}: ${k} 含非法数值`);
-    }
-    for (const k of ['q_def', 'q_slide']) {
-      if (!Array.isArray(c[k]) || c[k].length !== n + 1) errs.push(`LAYOUT: ${label}: ${k} 非 n+1 面布局`);
-      else if (!arrFinite(c[k])) errs.push(`NONFINITE: ${label}: ${k} 含非法数值`);
-    }
-    if (Array.isArray(c.H) && !c.H.every(v => finite(v) && v >= 0)) errs.push(`LEDGER: ${label}: 冰厚为负或非有限`);
-    if (arrFinite(c.z_b) && arrFinite(c.s) && arrFinite(c.H)) {
+    // FIX-04：布局/类型/数值下限由 validateChannelLayouts 从 CHANNEL_IDENTITY.json 派生，不再在导出器重复分类。
+    if (arrFinite(c.z_b) && arrFinite(c.s) && arrFinite(c.H)
+      && c.z_b.length === n && c.s.length === n && c.H.length === n) {
       for (let i = 0; i < n; i++) {
         if (!approx(c.s[i], c.z_b[i] + c.H[i])) errs.push(`GEOMETRY: ${label}: 冰面≠基底+冰厚 @${i}`);
         if (arrFinite(initialBed) && !approx(c.delta_z_b[i], c.z_b[i] - initialBed[i])) errs.push(`GEOMETRY: ${label}: delta_z_b 与初始基底差值不一致 @${i}`);
       }
     }
-    for (const k of ['z_ELA', 'V_transit', 'V_export', 'V_ice']) {
-      if (!finite(c[k])) errs.push(`NONFINITE: ${label}: ${k} 非有限`);
-      else if (['V_transit', 'V_export', 'V_ice'].includes(k) && c[k] < 0) errs.push(`LEDGER: ${label}: ${k} 为负`);
-    }
-    if (isPlainObject(c.V_deposit)) {
-      const depKeys = Object.keys(c.V_deposit);
-      const requiredKeys = ['ground', 'lateral', 'terminal', 'outwash'];
-      if (depKeys.length !== 4 || !requiredKeys.every(k => depKeys.includes(k))) {
-        errs.push(`STRUCTURE: ${label}: V_deposit 必须且仅含四类`);
-      }
-      for (const k of requiredKeys) {
-        if (!finite(c.V_deposit[k])) errs.push(`NONFINITE: ${label}: V_deposit.${k} 非有限`);
-        else if (c.V_deposit[k] < 0) errs.push(`LEDGER: ${label}: V_deposit.${k} 为负`);
-      }
-    } else errs.push(`STRUCTURE: ${label}: V_deposit 非对象`);
   }
   if (frameCount > 0 && (finalCount !== 1 || !isPlainObject(frames[frameCount - 1])
     || frames[frameCount - 1].is_final !== true)) {

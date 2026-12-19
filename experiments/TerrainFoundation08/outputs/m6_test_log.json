@@ -14,7 +14,7 @@
       "id": "M6-SCHEMA",
       "name": "M6 数据契约：13 通道、单位/布局/真实性标签、schema_version",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:49:08.972Z",
+      "executed_at": "2026-12-19T06:47:42.760Z",
       "checks": [
         {
           "desc": "13 个必需通道齐全",
@@ -104,7 +104,7 @@
       "id": "M6-EXPORT",
       "name": "M6 导出：真实求解器数据一致性、冰面/基底分离、侵蚀/消融分离、账本",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:49:08.976Z",
+      "executed_at": "2026-12-19T06:47:42.764Z",
       "checks": [
         {
           "desc": "导出通过内部完整性校验",
@@ -200,7 +200,7 @@
       "id": "M6-INTERP",
       "name": "M6 时间轴插值边界与显示标记",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:49:10.883Z",
+      "executed_at": "2026-12-19T06:47:44.774Z",
       "checks": [
         {
           "desc": "插值边界 alpha∉(0,1) 与非有限值拒绝",
@@ -239,7 +239,7 @@
       "id": "M6-REJECT",
       "name": "M6 无效数据拒绝",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:49:12.627Z",
+      "executed_at": "2026-12-19T06:47:46.465Z",
       "checks": [
         {
           "desc": "负冰厚/时间倒退/冰面失配/面布局错/非有限账本均拒绝",
@@ -258,7 +258,7 @@
       "id": "M6-BLENDER-DATA",
       "name": "M6 Blender 导入数据完整性：文件存在/帧数/几何通道",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:49:14.435Z",
+      "executed_at": "2026-12-19T06:47:48.303Z",
       "checks": [
         {
           "desc": "可视化数据文件存在且 schema 正确",
@@ -298,7 +298,7 @@
       "id": "M6-SCHEMA-VALIDATOR",
       "name": "FIX-01 JSON Schema 真正验证：schema 驱动正向/负向",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:49:14.452Z",
+      "executed_at": "2026-12-19T06:47:48.324Z",
       "checks": [
         {
           "desc": "验证器版本与导出器一致",
@@ -340,7 +340,7 @@
       "id": "M6-EXPORT-STRICT",
       "name": "FIX-01 缺失数据拒绝与合法零值契约",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:49:14.665Z",
+      "executed_at": "2026-12-19T06:47:48.404Z",
       "checks": [
         {
           "desc": "缺失 q_def/q_slide/SMB、长度错误、NaN 全部拒绝",
@@ -370,7 +370,7 @@
       "id": "M6-TIME-STRICT",
       "name": "FIX-01 时间序列与标记严格校验",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:49:16.641Z",
+      "executed_at": "2026-12-19T06:47:50.183Z",
       "checks": [
         {
           "desc": "重复/倒退时间、错映射、多末帧、缺末帧、插值标记、冰面失配、负沉积全部拒绝",
@@ -394,7 +394,7 @@
       "id": "M6-FIX03-STRICT",
       "name": "FIX-03 Gate B/C：逐通道来源策略与六项时间元数据严格校验",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:49:18.507Z",
+      "executed_at": "2026-12-19T06:47:52.255Z",
       "checks": [
         {
           "desc": "13 通道均有逐通道合法来源策略（唯一身份文件）",

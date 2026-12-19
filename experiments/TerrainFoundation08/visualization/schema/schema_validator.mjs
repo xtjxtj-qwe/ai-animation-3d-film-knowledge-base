@@ -5,10 +5,10 @@
 
 export const VALIDATOR_VERSION = 'stage33-jsonschema-lite-v1';
 
-import { getSemanticValidator, CHANNEL_IDENTITY_VERSION, SOURCE_POLICY_VERSION } from './channel_identity.mjs';
+import { getSemanticValidator, CHANNEL_IDENTITY_VERSION, SOURCE_POLICY_VERSION, LAYOUT_VERSION } from './channel_identity.mjs';
 
-// FIX-03：Schema 层仅接受唯一身份文件登记的两个语义版本；来源策略不得在验证器内另建定义。
-export const SEMANTIC_VERSIONS = Object.freeze([CHANNEL_IDENTITY_VERSION, SOURCE_POLICY_VERSION]);
+// FIX-03/04：Schema 层仅接受唯一身份文件登记的语义版本；来源策略与布局不得在验证器内另建定义。
+export const SEMANTIC_VERSIONS = Object.freeze([CHANNEL_IDENTITY_VERSION, SOURCE_POLICY_VERSION, LAYOUT_VERSION]);
 
 export const SUPPORTED_KEYWORDS = Object.freeze([
   '$ref', 'type', 'const', 'enum', 'required', 'properties', 'additionalProperties',
@@ -70,6 +70,7 @@ function deepEqual(a, b) {
  */
 export function validateSchema(instance, schema, options = {}) {
   const root = options.root || schema;
+  const instanceRoot = options.instanceRoot || instance;
   const errors = [];
 
   function walk(value, sch, path, depth) {
@@ -85,7 +86,7 @@ export function validateSchema(instance, schema, options = {}) {
       if (typeof sch['x-semantic'] !== 'string') throw new Error(`${path}: x-semantic 必须为版本字符串`);
       if (!SEMANTIC_VERSIONS.includes(sch['x-semantic'])) throw new Error(`${path}: 未登记的语义版本 ${sch['x-semantic']}`);
       const semantic = getSemanticValidator(sch['x-semantic']);
-      for (const message of semantic(value)) errors.push(`${path}: ${message}`);
+      for (const message of semantic(value, { root: instanceRoot, path })) errors.push(`${path}: ${message}`);
     }
 
     if (sch.type !== undefined) {

@@ -1,9 +1,9 @@
 # Stage33 测试执行摘要（自动生成）
 
 - 环境: Node v22.23.4 / win32 / x64
-- 时间: 2026-12-19T05:50:19.513Z
-- 总计: 61 项
-- PASS: 58
+- 时间: 2026-12-19T06:49:25.641Z
+- 总计: 63 项
+- PASS: 60
 - NOT_RUN: 3
 
 | 编号 | 名称 | 状态 | 检查数 | 失败数 |
@@ -64,8 +64,10 @@
 | BLENDER-STATIC | FIX-01 Blender 脚本静态检查：逐帧顶点、拓扑、时间元数据、单位 | PASS | 8 | 0 |
 | BLENDER-DATA-CHECK | FIX-01 Blender 纯 Python 数据校验（无需 bpy） | PASS | 4 | 0 |
 | BLENDER-IMPORT | Blender 实际导入（生成 .blend 与关键帧） | NOT_RUN | 0 | 0 |
-| M6-DUAL-FIXTURES | FIX-02 共享样本：合法/非法 JSON 双端判断一致 | PASS | 19 | 0 |
+| M6-DUAL-FIXTURES | FIX-02 共享样本：合法/非法 JSON 双端判断一致 | PASS | 31 | 0 |
 | M6-DUAL-NEGATIVE | FIX-02 21 类非法输入双端一致拒绝 | PASS | 21 | 0 |
 | M6-DUAL-POSITIVE | FIX-02 合法样例：13 通道/模块关闭零值/插值显示帧双端通过 | PASS | 3 | 0 |
 | M6-DUAL-FIX03-ROBUSTNESS | FIX-03 畸形结构/类型边界：Python 不崩溃且双端一致拒绝 | PASS | 32 | 0 |
 | M6-PY-INPUT-ERROR | FIX-03 文件/JSON 解码错误返回清晰输入错误，不冒充校验通过 | PASS | 2 | 0 |
+| M6-DUAL-FIX04-NUMERIC | FIX-04 数值边界：真实载荷整数/浮点/bool/非有限/超大整数双端一致 | PASS | 9 | 0 |
+| M6-DUAL-FIX04-LAYOUT-SOURCE | FIX-04 布局来源与结构边界：身份文件驱动、双端一致 | PASS | 7 | 0 |

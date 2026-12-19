@@ -1395,3 +1395,15 @@
   - 从真实 M6 载荷复制新增 13 类共享负向 fixture（原 6 类保留）；新增 32 类畸形结构/类型边界与 2 类输入错误测试。同步 `STAGE33_FIX03_REPORT.md`、测试报告、数据契约 §4.3、GAP §14、实验 README、全局 INDEX/AGENT_USAGE/CHANGELOG。
 - 验证方式：`node tests/m6_visualization.mjs` 9 组 PASS；`node tests/blender_static.mjs` 2 组 PASS + `BLENDER-IMPORT` NOT_RUN；`node tests/m6_dual_validation.mjs` 5 组 PASS（19 类共享 fixture、21 类原负向、32 类畸形边界、3 组正向、2 类输入错误）；`node tests/m6_viewer_smoke.mjs` 20/20 PASS；全量 `node tests/run_all.mjs` **61 项 = 58 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。M6 载荷 SHA 仍为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
 - 状态与边界：V12-BUELER-1D 仍 32/32 PASS，V12-CISM 与原始 V12 仍 NOT_RUN；Blender 本体未安装，实际导入/Cycles 未运行；真实性保持 **P2_TEACHING_APPROXIMATION**；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；不声称所有验证器缺口彻底消失；提交后停止等待独立审核。
+
+## 2026-12-19（Stage 33 · ERO-05 · M6 Python/JS Schema 契约一致性收尾 FIX-04-FINAL）
+
+- 变更类型：最终定点修复（Python 与 Schema 规则对齐、超大整数异常安全、通道布局唯一事实源；不改 M1–M5 求解器核心与 V12 数值结果）
+- 分支：`learning/terrain-foundation-08-v12-m6-fix04-final`；FIX-03 基线 `569e25e420280a3c14376956db069eaedf9acd87`；实验目录 `experiments/TerrainFoundation08/`
+- 审核问题与根因：`validate_payload()` 未逐项覆盖 Schema 全部必需字段/类型/范围/额外字段（漏 dt_ice/dt_ero、interpretation、vertical_exaggeration 与 additionalProperties）；`math.isfinite()` 对超大整数抛 OverflowError；Python 与 JS 各自硬编码 cell/face/scalar 通道布局，与身份文件存在漂移风险。
+- 变更内容：
+  - Python `validate_payload()` 逐项对齐 `VISUALIZATION_SCHEMA.json` 实际规则；`_finite()` 排除 bool/NaN/±Infinity/非数字并捕获 OverflowError/TypeError/ValueError，完整载荷不抛未处理异常。
+  - `CHANNEL_IDENTITY.json` 新增 `layout_contract` 与逐通道 `layout`/`minimum`；JS/Python 改从身份文件派生 cell/face/scalar/categories 布局，移除硬编码通道分类；`V_ice` 保持 Schema 独立字段；`x-semantic` 新增布局契约版本并真正解释执行。
+  - 从真实载荷复制新增 12 类共享负向 fixture + 9 类数值边界 + 7 类布局/来源边界测试；同步 `STAGE33_FIX04_REPORT.md`、测试报告、数据契约 §4.4、GAP §15、实验 README、全局 INDEX/AGENT_USAGE/CHANGELOG。
+- 验证方式：`node tests/m6_visualization.mjs` 9 组 PASS；`node tests/blender_static.mjs` 2 组 PASS + `BLENDER-IMPORT` NOT_RUN；`node tests/m6_dual_validation.mjs` 7 组 PASS（31 类共享 fixture、21 类原负向、32 类畸形边界、9 类数值边界、7 类布局/来源边界、3 组正向、2 类输入错误）；`node tests/m6_viewer_smoke.mjs` 20/20 PASS（帧步进 MP4 偶发空输出加一次等待重试后稳定，断言阈值不变）；全量 `node tests/run_all.mjs` **63 项 = 60 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。M6 载荷 SHA 仍为 `dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960`。
+- 状态与边界：V12-BUELER-1D 仍 32/32 PASS，V12-CISM 与原始 V12 仍 NOT_RUN；Blender 本体未安装，实际导入/Cycles 未运行；真实性保持 **P2_TEACHING_APPROXIMATION**；未关闭/合并/重编号任何历史 GAP；未启动 Stage34，未归档 Stage33；main `2e090561…` 与 Stage32 `b4a9de7d…` 未改；不声称所有验证器缺口彻底消失；提交后停止等待独立审核。

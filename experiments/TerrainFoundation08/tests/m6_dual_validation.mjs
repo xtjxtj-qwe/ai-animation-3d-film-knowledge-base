@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import os from 'node:os';
 import path from 'node:path';
 import { spawnSync } from 'node:child_process';
-import { fileURLToPath } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { validatePayloadDetailed, interpolateFrame } from '../visualization/exporters/export_visualization.mjs';
 import { TestSuite } from './helpers.mjs';
 
@@ -48,9 +48,42 @@ function pythonValidateFile(file) {
   }
 }
 
+function pythonValidateFileWithIdentity(file, identityFile) {
+  const env = { ...process.env, STAGE33_CHANNEL_IDENTITY_PATH: identityFile };
+  const run = spawnSync('python', [SCRIPT, '--validate', file], { encoding: 'utf8', timeout: 120000, env });
+  if (run.status !== 0) return { ok: false, categories: ['PYTHON_ENTRY'], errors: [(run.stderr || run.stdout || 'Python 入口失败').slice(0, 400)] };
+  try {
+    const parsed = JSON.parse(run.stdout);
+    return { ok: parsed.ok === true, categories: parsed.categories || [], errors: parsed.errors || [] };
+  } catch (e) {
+    return { ok: false, categories: ['PYTHON_ENTRY'], errors: ['Python 输出不可解析: ' + run.stdout.slice(0, 200)] };
+  }
+}
+
 function jsValidate(obj) {
   const r = validatePayloadDetailed(obj);
   return { ok: r.ok, categories: r.categories, errors: r.errors };
+}
+
+function jsValidateFileWithIdentity(file, identityFile) {
+  const exporterUrl = pathToFileURL(path.resolve(ROOT, 'visualization/exporters/export_visualization.mjs')).href;
+  const code = [
+    "import fs from 'node:fs';",
+    `import { validatePayloadDetailed } from ${JSON.stringify(exporterUrl)};`,
+    "const p=JSON.parse(fs.readFileSync(process.argv[1],'utf8'));",
+    "const r=validatePayloadDetailed(p);",
+    "console.log(JSON.stringify({ok:r.ok,categories:r.categories,errors:r.errors}));"
+  ].join('\n');
+  const env = { ...process.env, STAGE33_CHANNEL_IDENTITY_PATH: identityFile };
+  const run = spawnSync(process.execPath, ['--input-type=module', '-e', code, file],
+    { encoding: 'utf8', timeout: 120000, env });
+  if (run.status !== 0) return { ok: false, categories: ['JS_ENTRY'], errors: [(run.stderr || run.stdout || 'JS 入口失败').slice(0, 400)] };
+  try {
+    const parsed = JSON.parse(run.stdout);
+    return { ok: parsed.ok === true, categories: parsed.categories || [], errors: parsed.errors || [] };
+  } catch (e) {
+    return { ok: false, categories: ['JS_ENTRY'], errors: ['JS 输出不可解析: ' + run.stdout.slice(0, 200)] };
+  }
 }
 
 function categoryMatch(js, py, expected) {
@@ -79,7 +112,20 @@ export function registerM6Dual(suite) {
       ['invalid_animation_duration.json', false, 'TIME_MAPPING'],
       ['invalid_acceleration_ratio.json', false, 'TIME_MAPPING'],
       ['wrong_but_allowed_source_policy.json', false, 'SOURCE_POLICY'],
-      ['malformed_channel_sources.json', false, 'SOURCE_POLICY']
+      ['malformed_channel_sources.json', false, 'SOURCE_POLICY'],
+      // FIX-04 新增共享负向样本（真实载荷复制 + 定点修改）。
+      ['missing_dt_ice.json', false, 'TIME_MAPPING'],
+      ['missing_dt_ero.json', false, 'TIME_MAPPING'],
+      ['invalid_dt_ice.json', false, 'TIME_MAPPING'],
+      ['invalid_dt_ero.json', false, 'TIME_MAPPING'],
+      ['missing_time_interpretation.json', false, 'TIME_MAPPING'],
+      ['invalid_vertical_exaggeration.json', false, 'TIME_MAPPING'],
+      ['extra_top_level_field.json', false, 'STRUCTURE'],
+      ['extra_frame_field.json', false, 'STRUCTURE'],
+      ['extra_channel_value_field.json', false, 'STRUCTURE'],
+      ['oversized_integer.json', false, 'TIME_MAPPING'],
+      ['oversized_integer_nested.json', false, 'NONFINITE'],
+      ['layout_contract_mismatch.json', false, 'LAYOUT']
     ];
     let consistent = 0;
     for (const [name, expectOk, expectedCategory] of specs) {
@@ -256,6 +302,112 @@ export function registerM6Dual(suite) {
     check('JSON 解码失败返回结构化输入错误', !decode.ok && decode.categories.includes('INPUT_ERROR')
       && decode.errors.some(e => e.includes('JSON 解码失败')), { categories: decode.categories, errors: decode.errors });
     metric('input_error_cases', 2);
+  });
+
+  suite.run('M6-DUAL-FIX04-NUMERIC', 'FIX-04 数值边界：真实载荷整数/浮点/bool/非有限/超大整数双端一致', ({ check, metric }) => {
+    const base = JSON.parse(fs.readFileSync(REAL, 'utf8'));
+    function small() {
+      const o = structuredClone(base);
+      o.frames = o.frames.slice(0, 3);
+      const last = o.frames[o.frames.length - 1];
+      last.is_final = true;
+      o.physical_time.t_end_s = last.physical_time_s;
+      o.animation_time.frame_count = 3;
+      o.animation_time.total_duration_s = 3 * o.animation_time.frame_duration_s;
+      return o;
+    }
+    const cases = [
+      ['普通整数通过', true, null, o => { o.physical_time.dt_ero_s = 100; }],
+      ['普通浮点数通过', true, null, o => { o.physical_time.dt_ero_s = 100.5; }],
+      ['bool 拒绝', false, 'TIME_MAPPING', o => { o.physical_time.dt_ero_s = true; }],
+      ['NaN 拒绝', false, 'TIME_MAPPING', o => { o.physical_time.dt_ero_s = NaN; }],
+      ['正 Infinity 拒绝', false, 'TIME_MAPPING', o => { o.physical_time.dt_ero_s = Infinity; }],
+      ['负 Infinity 拒绝', false, 'TIME_MAPPING', o => { o.physical_time.dt_ero_s = -Infinity; }],
+      ['字符串数值拒绝', false, 'TIME_MAPPING', o => { o.physical_time.dt_ero_s = '1.5'; }]
+    ];
+    let consistent = 0;
+    for (const [name, expectOk, category, mutate] of cases) {
+      const obj = small();
+      mutate(obj);
+      const js = jsValidate(obj), py = pythonValidate(obj);
+      const ok = expectOk
+        ? js.ok && py.ok
+        : !js.ok && !py.ok && categoryMatch(js, py, category) && !py.categories.includes('PYTHON_ENTRY');
+      if (ok) consistent++;
+      check(name, ok, { js: js.categories, py: py.categories });
+    }
+    const oversizedScalar = path.join(FIXTURES, 'oversized_integer.json');
+    const oversizedNested = path.join(FIXTURES, 'oversized_integer_nested.json');
+    for (const [name, file, category] of [
+      ['超大整数拒绝且不崩溃', oversizedScalar, 'TIME_MAPPING'],
+      ['数组内超大整数拒绝且不崩溃', oversizedNested, 'NONFINITE']
+    ]) {
+      const js = jsValidate(JSON.parse(fs.readFileSync(file, 'utf8')));
+      const py = pythonValidateFile(file);
+      const ok = !js.ok && !py.ok && categoryMatch(js, py, category) && !py.categories.includes('PYTHON_ENTRY');
+      if (ok) consistent++;
+      check(name, ok, { js: js.categories, py: py.categories });
+    }
+    metric('consistent_cases', consistent);
+    metric('total_cases', cases.length + 2);
+  });
+
+  suite.run('M6-DUAL-FIX04-LAYOUT-SOURCE', 'FIX-04 布局来源与结构边界：身份文件驱动、双端一致', ({ check, metric }) => {
+    const base = JSON.parse(fs.readFileSync(REAL, 'utf8'));
+    function small() {
+      const o = structuredClone(base);
+      o.frames = o.frames.slice(0, 3);
+      const last = o.frames[o.frames.length - 1];
+      last.is_final = true;
+      o.physical_time.t_end_s = last.physical_time_s;
+      o.animation_time.frame_count = 3;
+      o.animation_time.total_duration_s = 3 * o.animation_time.frame_duration_s;
+      return o;
+    }
+    const identityPath = path.resolve(ROOT, 'visualization/schema/CHANNEL_IDENTITY.json');
+    const identity = JSON.parse(fs.readFileSync(identityPath, 'utf8'));
+    const changed = structuredClone(identity);
+    changed.channels.find(c => c.name === 'q_def').layout = 'cell';
+    const changedIdentityFile = path.join(TMP, 'identity_qdef_cell.json');
+    fs.writeFileSync(changedIdentityFile, JSON.stringify(changed, null, 2) + '\n', 'utf8');
+
+    const variant = small();
+    variant.data_channels.find(c => c.name === 'q_def').layout = 'cell';
+    for (const f of variant.frames) f.channels.q_def = f.channels.q_def.slice(0, variant.grid_definition.n);
+    const variantFile = path.join(TMP, 'identity_layout_variant.json');
+    fs.writeFileSync(variantFile, JSON.stringify(variant, null, 2) + '\n', 'utf8');
+
+    const jsChanged = jsValidateFileWithIdentity(variantFile, changedIdentityFile);
+    const pyChanged = pythonValidateFileWithIdentity(variantFile, changedIdentityFile);
+    check('身份文件布局改为 cell 后双端按新布局接受', jsChanged.ok && pyChanged.ok,
+      { js: jsChanged.errors.slice(0, 3), py: pyChanged.errors.slice(0, 3) });
+
+    const jsDefault = jsValidate(variant);
+    const pyDefault = pythonValidate(variant);
+    check('默认身份文件下错误布局双端拒绝', !jsDefault.ok && !pyDefault.ok
+      && categoryMatch(jsDefault, pyDefault, 'LAYOUT'),
+      { js: jsDefault.categories, py: pyDefault.categories });
+
+    const structuralCases = [
+      ['V_deposit 缺少类别', 'LAYOUT', o => { delete o.frames[1].channels.V_deposit.ground; }],
+      ['V_deposit 额外类别', 'LAYOUT', o => { o.frames[1].channels.V_deposit.bogus = 0; }],
+      ['V_deposit 类型错误', 'LAYOUT', o => { o.frames[1].channels.V_deposit = []; }],
+      ['H 长度错误', 'LAYOUT', o => { o.frames[1].channels.H.pop(); }],
+      ['z_ELA 类型错误', 'NONFINITE', o => { o.frames[1].channels.z_ELA = [1]; }]
+    ];
+    let rejected = 0;
+    for (const [name, category, mutate] of structuralCases) {
+      const obj = small();
+      mutate(obj);
+      const js = jsValidate(obj), py = pythonValidate(obj);
+      const ok = !js.ok && !py.ok && categoryMatch(js, py, category)
+        && !py.categories.includes('PYTHON_ENTRY');
+      if (ok) rejected++;
+      check(name, ok, { js: js.categories, py: py.categories });
+    }
+    metric('layout_source_consistent', 2);
+    metric('structural_rejected', rejected);
+    metric('total_cases', structuralCases.length + 2);
   });
 }
 

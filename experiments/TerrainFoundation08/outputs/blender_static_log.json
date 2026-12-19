@@ -14,7 +14,7 @@
       "id": "BLENDER-STATIC",
       "name": "FIX-01 Blender 脚本静态检查：逐帧顶点、拓扑、时间元数据、单位",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:46:38.694Z",
+      "executed_at": "2026-12-19T06:47:54.617Z",
       "checks": [
         {
           "desc": "基底前后两排顶点逐帧写入并插关键帧",
@@ -59,14 +59,14 @@
       ],
       "error": null,
       "metrics": {
-        "script_bytes": 26675
+        "script_bytes": 33916
       }
     },
     {
       "id": "BLENDER-DATA-CHECK",
       "name": "FIX-01 Blender 纯 Python 数据校验（无需 bpy）",
       "status": "PASS",
-      "executed_at": "2026-12-19T05:46:38.698Z",
+      "executed_at": "2026-12-19T06:47:54.621Z",
       "checks": [
         {
           "desc": "Python 脚本可编译",
@@ -81,7 +81,7 @@
           "pass": true,
           "detail": {
             "status": 0,
-            "stdout": "{\r\n  \"ok\": true,\r\n  \"errors\": [],\r\n  \"error_count\": 0,\r\n  \"categories\": [],\r\n  \"frames\": 60,\r\n  \"grid_n\": 61,\r\n  \"identity_version\": \"stage33-m6-channels-v1\",\r\n  \"source_policy_version\": \"stage33-m6-source-policies-v1\",\r\n  \"unit_width_m\": 1.0,\r\n  \"truth_label\": \"P2_TEACHING_APPROXIMATION\",\r\n  \"physical_time_s\": [\r\n    200,\r\n    12000\r\n  ],\r\n  \"acceleration_ratio\": 2400\r\n}\r\n",
+            "stdout": "{\r\n  \"ok\": true,\r\n  \"errors\": [],\r\n  \"error_count\": 0,\r\n  \"categories\": [],\r\n  \"frames\": 60,\r\n  \"grid_n\": 61,\r\n  \"identity_version\": \"stage33-m6-channels-v1\",\r\n  \"source_policy_version\": \"stage33-m6-source-policies-v1\",\r\n  \"layout_version\": \"stage33-m6-channel-layout-v1\",\r\n  \"unit_width_m\": 1.0,\r\n  \"truth_label\": \"P2_TEACHING_APPROXIMATION\",\r\n  \"physical_time_s\": [\r\n    200,\r\n    12000\r\n  ],\r\n  \"acceleration_ratio\": 2400\r\n}\r\n",
             "stderr": ""
           }
         },
@@ -110,7 +110,7 @@
       "id": "BLENDER-IMPORT",
       "name": "Blender 实际导入（生成 .blend 与关键帧）",
       "status": "NOT_RUN",
-      "executed_at": "2026-12-19T05:46:39.949Z",
+      "executed_at": "2026-12-19T06:47:55.850Z",
       "checks": [],
       "error": null,
       "metrics": {},

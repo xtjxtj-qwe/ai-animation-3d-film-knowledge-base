@@ -234,11 +234,29 @@ FIX-06 候选观察（不分配编号）：source_dt_cap 在默认 safety 下冗
 
 所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
 
-## 15. 关联
+## 15. TASK-STAGE33-03-FIX-04-FINAL 进展（Python/Schema 契约一致性与布局唯一源）
+
+分支 `learning/terrain-foundation-08-v12-m6-fix04-final`；基线 `569e25e4`；不改 M1–M5 求解器、V12 数值结果、main 与 Stage26–32 归档成果，不关闭/合并/重编号历史 GAP。
+
+| 审核问题 | 修复结果 | 仍未满足（保持 OPEN） |
+|---|---|---|
+| Python 与 Schema 必需字段/类型/范围/额外字段不一致 | Python `validate_payload()` 逐项对齐 Schema 全部实际规则；补齐 physical_time（含 dt_ice/dt_ero）、time_scale（interpretation/vertical_exaggeration）与各对象必需字段/额外字段；6 类 metadata 负向 fixture 双端一致 | 不实现通用 JSON Schema 引擎；第三方 validator 与外部审阅未完成 |
+| 超大整数致 `math.isfinite()` OverflowError | `_finite()` 排除 bool/NaN/±Infinity/非数字并捕获 OverflowError/TypeError/ValueError；完整载荷（含嵌套数组）超大整数结构化拒绝、Python 无崩溃 | 极端数值仅做契约层拒绝，不做物理可行性判断 |
+| 通道布局重复硬编码 | `CHANNEL_IDENTITY.json` 新增 `layout_contract` 与逐通道 layout/minimum；JS/Python 均从身份文件派生 cell/face/scalar/categories；`V_ice` 为 Schema 独立字段；错误布局/长度/V_deposit 类别双端拒绝 | 新增通道仍需同步唯一身份源；不替代真实来源审计 |
+
+全量回归：**63 项 = 60 PASS / 0 FAIL / 0 PARTIAL / 3 NOT_RUN**。三项 NOT_RUN 为原始 V12 占位、V12-CISM、Blender 实际导入，均不计入 PASS。V12-BUELER-1D 仍单独 PASS（32 项），不代表原始 V12 整体 PASS。共享 fixture 达 31 类，数值边界 9 类 + 布局/来源边界 7 类双端一致。新增候选观察（不分配编号）：
+
+- Python 与 JSON Schema 的必需字段/范围/额外字段规则必须逐项对齐；缺失字段不得因“存在才比较”被 schema 聚合异常掩盖。
+- 超大整数在 int→float 转换时抛 OverflowError，必须在数值入口显式收敛，不能依赖 `math.isfinite()`。
+- cell/face/scalar/categories 布局只由唯一身份文件派生；`V_ice` 等非 13 通道字段按 Schema 独立定义处理。
+
+所有历史 GAP 保持 OPEN，无关闭/合并/重编号；未标记 `PHYSICS_VALIDATED`，未启动 Stage34，未归档 Stage33。
+
+## 16. 关联
 
 - 科学/算法：`STAGE33_THEORY.md`、`STAGE33_ALGORITHMS.md`
 - 设计/数据/验证：`STAGE33_MODEL_DESIGN.md`、`STAGE33_DATA_CONTRACT.md`、`STAGE33_VALIDATION_PLAN.md`、`STAGE33_VISUALIZATION_DATA_CONTRACT.md`
 - 工具/文献：`STAGE33_TOOLS.md`、`STAGE33_REFERENCES.md`
 - V12：`STAGE33_V12_BUELER_VALIDATION.md`、`STAGE33_V12_CISM_RESEARCH.md`
-- M6：`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_FIX02_REPORT.md`、`STAGE33_FIX03_REPORT.md`
+- M6：`STAGE33_M6_VISUALIZATION.md`、`STAGE33_FIX01_REPORT.md`、`STAGE33_FIX02_REPORT.md`、`STAGE33_FIX03_REPORT.md`、`STAGE33_FIX04_REPORT.md`
 - 实现/测试：`STAGE33_IMPLEMENTATION.md`、`STAGE33_TEST_REPORT.md`、`outputs/m6_test_log.json`、`outputs/blender_static_log.json`、`outputs/m6_dual_validation_log.json`

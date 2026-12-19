@@ -144,37 +144,8 @@
         },
         "channels": {
           "type": "object",
-          "additionalProperties": false,
-          "required": [
-            "z_b", "s", "H", "q_def", "q_slide", "u_b", "SMB", "z_ELA",
-            "erosion_rate", "delta_z_b", "V_transit", "V_deposit", "V_export", "V_ice"
-          ],
-          "properties": {
-            "z_b": { "$ref": "#/definitions/numeric_array" },
-            "s": { "$ref": "#/definitions/numeric_array" },
-            "H": { "type": "array", "minItems": 1, "items": { "type": "number", "minimum": 0 }, "description": "ice thickness [m], >=0" },
-            "q_def": { "$ref": "#/definitions/numeric_array" },
-            "q_slide": { "$ref": "#/definitions/numeric_array" },
-            "u_b": { "$ref": "#/definitions/numeric_array" },
-            "SMB": { "$ref": "#/definitions/numeric_array" },
-            "z_ELA": { "type": "number" },
-            "erosion_rate": { "$ref": "#/definitions/numeric_array" },
-            "delta_z_b": { "$ref": "#/definitions/numeric_array" },
-            "V_transit": { "type": "number", "minimum": 0, "description": "conceptual debris ledger, >=0" },
-            "V_deposit": {
-              "type": "object",
-              "additionalProperties": false,
-              "required": ["ground", "lateral", "terminal", "outwash"],
-              "properties": {
-                "ground": { "type": "number", "minimum": 0 },
-                "lateral": { "type": "number", "minimum": 0 },
-                "terminal": { "type": "number", "minimum": 0 },
-                "outwash": { "type": "number", "minimum": 0 }
-              }
-            },
-            "V_export": { "type": "number", "minimum": 0 },
-            "V_ice": { "type": "number", "minimum": 0, "description": "ice volume [m^3]" }
-          }
+          "x-semantic": "stage33-m6-channel-layout-v1",
+          "description": "13 身份通道布局/数值下限由 CHANNEL_IDENTITY.json 派生；V_ice 为 Schema 独立字段，由 same file 的 extra_channels 定义，不属于 13 通道身份表。"
         }
       }
     }
