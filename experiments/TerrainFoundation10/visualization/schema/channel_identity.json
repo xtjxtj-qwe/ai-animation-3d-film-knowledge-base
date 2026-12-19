@@ -43,7 +43,8 @@
       "delta_z_b": { "units": "m", "layout": "cell", "truth": "DERIVED", "source_field": "frames[].channels.delta_z_b", "display_transform": "identity" },
       "V_transit": { "units": "m^3", "layout": "scalar", "truth": "CONCEPTUAL_LEDGER", "source_field": "frames[].channels.V_transit", "display_transform": "identity" },
       "V_deposit": { "units": "m^3", "layout": "categories", "truth": "CONCEPTUAL_LEDGER", "source_field": "frames[].channels.V_deposit", "display_transform": "identity" },
-      "V_export": { "units": "m^3", "layout": "scalar", "truth": "CONCEPTUAL_LEDGER", "source_field": "frames[].channels.V_export", "display_transform": "identity" }
+      "V_export": { "units": "m^3", "layout": "scalar", "truth": "CONCEPTUAL_LEDGER", "source_field": "frames[].channels.V_export", "display_transform": "identity" },
+      "V_ice": { "units": "m^3", "layout": "scalar", "truth": "PHYSICS", "source_field": "frames[].channels.V_ice", "display_transform": "identity", "note": "Upstream Stage33 keeps V_ice as Schema extra channel (not in its 13-channel identity table); Stage35 preserves it as a declared 14th channel so no upstream field is dropped." }
     },
     "stage34": {
       "shoreline_xs_m": { "units": "m", "layout": "cell", "truth": "PHYSICS", "source_field": "shoreline.xs", "display_transform": "identity" },

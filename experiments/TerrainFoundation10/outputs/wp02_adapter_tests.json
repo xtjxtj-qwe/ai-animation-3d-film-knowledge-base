@@ -1,0 +1,418 @@
+{
+  "schema": "stage35-wp02-adapter-tests-v1",
+  "generated_at": "2026-12-19T13:00:12.250Z",
+  "total": 39,
+  "passed": 39,
+  "failed": 0,
+  "results": [
+    {
+      "id": "A29-V",
+      "name": "stage29 valid real input -> unified payload PASS",
+      "status": "PASS",
+      "detail": {
+        "checks": 99,
+        "hash": "029419ccd809a27cba977a9b37665cb4f6453723fbe7b1a34a0f9cfc5fc91228"
+      }
+    },
+    {
+      "id": "A29-N1",
+      "name": "stage29 missing field rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "MISSING_FIELD",
+        "message": "upstream missing field scalar_fields.slope_deg"
+      }
+    },
+    {
+      "id": "A29-N2",
+      "name": "stage29 layout error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "LAYOUT_ERROR",
+        "message": "Stage29 samplingLayout must be grid_nodes, got \"cell_centered\""
+      }
+    },
+    {
+      "id": "A29-N3",
+      "name": "stage29 unit error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "UNIT_ERROR",
+        "message": "grid dx_m/dy_m must be positive meters"
+      }
+    },
+    {
+      "id": "A29-N4",
+      "name": "stage29 hash tamper rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "HASH_MISMATCH",
+        "message": "upstream sha256 7102ed417d5048314112314882fd6b226a7ad5694ddebbff3186a69c550ba451 != expected 0000000000000000000000000000000000000000000000000000000000000000"
+      }
+    },
+    {
+      "id": "A29-N5",
+      "name": "stage29 truth drift rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "TRUTH_DRIFT",
+        "message": "truth label drift: upstream \"P3_PHYSICS_VALIDATED\" != expected \"P1_KINEMATIC_MASS_TRANSFER\""
+      }
+    },
+    {
+      "id": "A30-V",
+      "name": "stage30 valid real research input -> research_only payload PASS",
+      "status": "PASS",
+      "detail": {
+        "checks": 17,
+        "gaps": 7,
+        "tools": 8
+      }
+    },
+    {
+      "id": "A30-N1",
+      "name": "stage30 missing field rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "MISSING_FIELD",
+        "message": "docs_check missing required field truthfulness_level"
+      }
+    },
+    {
+      "id": "A30-N2",
+      "name": "stage30 layout/numeric claim rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "RESEARCH_LAYOUT_MUST_BE_NONE",
+        "message": "R0_RESEARCH payload grid_layout must be none, got \"cell_centered\""
+      }
+    },
+    {
+      "id": "A30-N2b",
+      "name": "stage30 numeric channel claim rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "RESEARCH_NO_NUMERIC_CHANNELS",
+        "message": "R0_RESEARCH payload must not declare numeric channels"
+      }
+    },
+    {
+      "id": "A30-N3",
+      "name": "stage30 document hash tamper rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "DOC_HASH_MISMATCH",
+        "message": "Stage30 document README.md content hash 45ab45ecc673a378d45b1c6a8e2da2e9e7eee9cbe28bbab0212e83f7b1257cdf != recorded acf409a9904ab142b81de7f91d804382bbceb865b45acc61da006a9476d9b59a"
+      }
+    },
+    {
+      "id": "A30-N4",
+      "name": "stage30 file hash tamper rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "HASH_MISMATCH",
+        "message": "upstream sha256 d5ccfe7da676e2250b3874fe0ea3e1e62bbbed757ed0a81a3755cc3f3275701c != expected ffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffffff"
+      }
+    },
+    {
+      "id": "A30-N5",
+      "name": "stage30 truth drift rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "TRUTH_DRIFT",
+        "message": "truth label drift: upstream \"P2_EMPIRICAL_PROCESS\" != expected \"R0_RESEARCH\""
+      }
+    },
+    {
+      "id": "A31-V",
+      "name": "stage31 valid real input -> unified payload PASS",
+      "status": "PASS",
+      "detail": {
+        "checks": 71,
+        "hash": "8da7fe75ecbeae01275543e05897eb7998df428488234db8bb4d4e6b7c15078b"
+      }
+    },
+    {
+      "id": "A31-N1",
+      "name": "stage31 missing field rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "MISSING_FIELD",
+        "message": "fields.fs must be an array"
+      }
+    },
+    {
+      "id": "A31-N2",
+      "name": "stage31 layout error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "LAYOUT_ERROR",
+        "message": "Stage31 samplingLayout must be cell_centered, got \"grid_nodes\""
+      }
+    },
+    {
+      "id": "A31-N3",
+      "name": "stage31 unit error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "UNIT_ERROR",
+        "message": "cellArea_m2 1 != dx_m*dy_m 200"
+      }
+    },
+    {
+      "id": "A31-N4",
+      "name": "stage31 internal elevation hash tamper rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "HASH_MISMATCH",
+        "message": "grid.dataHash.value 412465dbf0857d0eea1eddfc151a6d1e4e05c84738f42016834a4dc53f25b19d != sha256(elevation_before_m) ce610d59289d26da78167b8ebc5a0e192edf472e8d77f7f1cba5a7a73351d181"
+      }
+    },
+    {
+      "id": "A31-N5",
+      "name": "stage31 truth drift rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "TRUTH_DRIFT",
+        "message": "truth label drift: upstream \"P1_KINEMATIC_MASS_TRANSFER\" != expected \"P2_KINEMATIC_MASS_TRANSFER\""
+      }
+    },
+    {
+      "id": "A32-V",
+      "name": "stage32 valid real input -> unified payload PASS (7 real snapshots)",
+      "status": "PASS",
+      "detail": {
+        "checks": 242,
+        "frames": 7,
+        "hash": "f4d0438d985f54e5fd5286fb94e05779b56649ecdf54bd56bf8054cc49e94692"
+      }
+    },
+    {
+      "id": "A32-N1",
+      "name": "stage32 missing field rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "MISSING_FIELD",
+        "message": "Stage32 ledger is missing"
+      }
+    },
+    {
+      "id": "A32-N2",
+      "name": "stage32 layout error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "LAYOUT_ERROR",
+        "message": "Stage32 samplingLayout must be cell_centered, got \"grid_nodes\""
+      }
+    },
+    {
+      "id": "A32-N3",
+      "name": "stage32 unit error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "UNIT_ERROR",
+        "message": "cellArea_m2 300 != dx_m*dy_m 310"
+      }
+    },
+    {
+      "id": "A32-N4",
+      "name": "stage32 internal grid hash tamper rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "HASH_MISMATCH",
+        "message": "grid.dataHash.value a115e89597f79268b976e8757445aec5ce6bf19f5c202a7c944017e220ec2405 != sha256(snapshots[0].bedElevation_m) 50c339587ca5c693d72ba8c539c7a1721fd0aed3b4bf5c4e3d4abeed42fb956f"
+      }
+    },
+    {
+      "id": "A32-N5",
+      "name": "stage32 truth drift rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "TRUTH_DRIFT",
+        "message": "truth label drift: upstream \"P3_PHYSICS_VALIDATED\" != expected \"P2_EMPIRICAL_PROCESS\""
+      }
+    },
+    {
+      "id": "A32-N6",
+      "name": "stage32 step ledger time mismatch rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "LEDGER_INCONSISTENT",
+        "message": "step ledger time_s 6001 != snapshot time_s 6000 at step 20"
+      }
+    },
+    {
+      "id": "A33-V",
+      "name": "stage33 valid real input -> unified payload PASS (60 frames, 14 channels incl. V_ice)",
+      "status": "PASS",
+      "detail": {
+        "checks": 1740,
+        "frames": 60,
+        "channels": 14
+      }
+    },
+    {
+      "id": "A33-N1",
+      "name": "stage33 missing field rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "MISSING_FIELD",
+        "message": "frames[0].channels missing z_b"
+      }
+    },
+    {
+      "id": "A33-N2",
+      "name": "stage33 unit error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "UNIT_ERROR",
+        "message": "Stage33 channel z_b units \"cm\" != expected m"
+      }
+    },
+    {
+      "id": "A33-N2b",
+      "name": "stage33 layout error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "LAYOUT_ERROR",
+        "message": "frames[0].channels.q_def length 61 != expected 62"
+      }
+    },
+    {
+      "id": "A33-N3",
+      "name": "stage33 hash tamper rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "HASH_MISMATCH",
+        "message": "upstream sha256 c08f08d8d2cecd0a67b9a7c37509009c3d5b17c8227a5e5d2a4288013161167f != expected 1111111111111111111111111111111111111111111111111111111111111111"
+      }
+    },
+    {
+      "id": "A33-N4",
+      "name": "stage33 truth drift rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "TRUTH_DRIFT",
+        "message": "truth label drift: upstream \"P1_KINEMATIC_MASS_TRANSFER\" != expected \"P2_TEACHING_APPROXIMATION\""
+      }
+    },
+    {
+      "id": "A34-V",
+      "name": "stage34 valid real input -> unified payload PASS (20 frames)",
+      "status": "PASS",
+      "detail": {
+        "checks": 523,
+        "frames": 20
+      }
+    },
+    {
+      "id": "A34-N1",
+      "name": "stage34 missing field rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "MISSING_FIELD",
+        "message": "frames[0].wave_conditions.Hs missing"
+      }
+    },
+    {
+      "id": "A34-N2",
+      "name": "stage34 unit error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "UNIT_ERROR",
+        "message": "frame.grid.dy must be positive meters"
+      }
+    },
+    {
+      "id": "A34-N2b",
+      "name": "stage34 layout error rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "LAYOUT_ERROR",
+        "message": "frames[0].shoreline.xs length 40 != expected 41"
+      }
+    },
+    {
+      "id": "A34-N3",
+      "name": "stage34 hash tamper rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "HASH_MISMATCH",
+        "message": "upstream sha256 a9d75666e6c1e70fa7074becb43d4733de9b860630ab99dc9116a43a43c754ed != expected 2222222222222222222222222222222222222222222222222222222222222222"
+      }
+    },
+    {
+      "id": "A34-N4",
+      "name": "stage34 truth drift rejected",
+      "status": "PASS",
+      "detail": {
+        "code": "TRUTH_DRIFT",
+        "message": "truth label drift: upstream \"P3_PHYSICS_VALIDATED\" != expected \"P2_EMPIRICAL_PROCESS\""
+      }
+    },
+    {
+      "id": "A-ROUNDTRIP",
+      "name": "all 6 built payload files round-trip validate PASS",
+      "status": "PASS",
+      "detail": {
+        "adapters": 6
+      }
+    }
+  ],
+  "payload_summaries": [
+    {
+      "process_id": "stage29",
+      "status": "available",
+      "truth_label": "P1_KINEMATIC_MASS_TRANSFER",
+      "frames": 1,
+      "channels": 8,
+      "source_data_hash": "7102ed417d5048314112314882fd6b226a7ad5694ddebbff3186a69c550ba451",
+      "payload_hash": "029419ccd809a27cba977a9b37665cb4f6453723fbe7b1a34a0f9cfc5fc91228"
+    },
+    {
+      "process_id": "stage30",
+      "status": "research_only",
+      "truth_label": "R0_RESEARCH",
+      "frames": 0,
+      "channels": 0,
+      "source_data_hash": "d5ccfe7da676e2250b3874fe0ea3e1e62bbbed757ed0a81a3755cc3f3275701c",
+      "payload_hash": "c0a3598598c86e332c45189fa38d81011d53dd4e4518d38295c8173af672b72e"
+    },
+    {
+      "process_id": "stage31",
+      "status": "available",
+      "truth_label": "P2_KINEMATIC_MASS_TRANSFER",
+      "frames": 1,
+      "channels": 4,
+      "source_data_hash": "84b6cff6c0f760d2ce01414f1484b4288258a1e3775b57b491488d15eb9402f3",
+      "payload_hash": "8da7fe75ecbeae01275543e05897eb7998df428488234db8bb4d4e6b7c15078b"
+    },
+    {
+      "process_id": "stage32",
+      "status": "available",
+      "truth_label": "P2_EMPIRICAL_PROCESS",
+      "frames": 7,
+      "channels": 10,
+      "source_data_hash": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+      "payload_hash": "f4d0438d985f54e5fd5286fb94e05779b56649ecdf54bd56bf8054cc49e94692"
+    },
+    {
+      "process_id": "stage33",
+      "status": "available",
+      "truth_label": "P2_TEACHING_APPROXIMATION",
+      "frames": 60,
+      "channels": 14,
+      "source_data_hash": "c08f08d8d2cecd0a67b9a7c37509009c3d5b17c8227a5e5d2a4288013161167f",
+      "payload_hash": "bdc0d40f7bb4f56847137c23026c71fe902b0a8a35c4b911f1d5b1f03ddf79f6"
+    },
+    {
+      "process_id": "stage34",
+      "status": "available",
+      "truth_label": "P2_EMPIRICAL_PROCESS",
+      "frames": 20,
+      "channels": 10,
+      "source_data_hash": "a9d75666e6c1e70fa7074becb43d4733de9b860630ab99dc9116a43a43c754ed",
+      "payload_hash": "7dee0716cdf03cdddf2ec7070aea8f79cb2c35cf1bd9f2b8503dd864fd67a81e"
+    }
+  ]
+}

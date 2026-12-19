@@ -52,12 +52,15 @@
 - 通道 `truth`：`PHYSICS`（上游物理/几何场）、`DERIVED`（由真实场确定性派生，如 bed+sand、厚度差）、`CONCEPTUAL_LEDGER`（Stage33 概念账本）、`RESEARCH_METADATA`（Stage30 研究元数据）、`UNAVAILABLE`。
 - 通道 `source_field` 必须精确指向上游字段或确定性派生公式；`channel_identity.json` 为每个过程登记规范单位/布局/truth/source_field/display_transform，验证器拒绝漂移。
 - 统一 `ledger` 不混用不同过程体积口径：
-  - Stage32：沙层体积 `m^3`，`final = initial + input - output - erosion + deposition`（上游 `ledger` 对照，`residual=balanceError_m3`）。
-  - Stage34：bulk 泥沙体积 `m^3`，`V_final = V_initial + V_in - V_out + V_source - V_sink`，`residual=V_error`；solid/mass 口径保留在 `process_metadata`，不混入 bulk。
-  - Stage33：`status=conceptual`，概念沉积账本，不做闭合等式强断言。
-  - Stage29/31：`status=unavailable`（Stage29 无时间演化账本；Stage31 为独立 relaxation/slide 多账本，原文保存在 `process_metadata`，不强行合并）。
-  - Stage30：`status=unavailable`。
-- 逐帧 `ledger_snapshot`：可用账本必须为对象，至少含 `status/unit/...`；最终非插值帧的 `final`/`residual` 必须与顶层 `ledger` 一致（相对容差 `1e-6`）。
+  - Stage32：沙层体积 `m^3`，闭合式 `initial + input - output = final + residual`（`input=boundaryInflow+externalSourceInput`、`output=boundaryOutflow`）；`erosion/deposition` 是总过程量，不进入闭合式；`clampedVolume_m3` 为非负诊断量，不进入闭合式。
+  - Stage34：bulk 泥沙体积 `m^3`，`initial + input - output = final + residual`（`V_final = V_initial + V_in - V_out + V_source - V_sink`，`residual=V_error`）；`V_erosion/V_deposition` 是总过程量；solid/mass 口径保留在 `process_metadata`，不混入 bulk。
+  - Stage33：`status=conceptual`，概念沉积账本（V_transit/V_deposit/V_export + V_ice），不做闭合等式强断言，不补零。
+  - Stage31：`status=available`，relaxation 高程体积账本（`initial - erosion + deposition - output = final + residual`），其中 `erosion/deposition` 由 `elevation_before_m/elevation_after_m × cellArea` 确定性派生并与上游 `transferredVolume_m3` 核对；slide 账本独立保存在 `process_metadata`，不混入该闭合式。
+  - Stage29：`status=unavailable`（静态 DEM，无侵蚀/沉积账本；`fill_summary` 仅为填洼诊断，保存在 `process_metadata`）。
+  - Stage30：`status=unavailable`（R0 研究阶段，无求解输出）。
+- 逐帧 `ledger_snapshot`：可用账本必须为对象，至少含 `initial/input/output/erosion/deposition/final/residual`；最终非插值帧的 `final`/`residual` 必须与顶层 `ledger` 一致（相对容差 `1e-6`）。
+- Stage33 通道：上游 13 通道 + 帧内额外字段 `V_ice`；Stage35 将 `V_ice` 登记为第 14 个声明通道（`PHYSICS`, `m^3`, scalar），避免丢弃上游字段。
+- `status=research_only`（Stage30）：`animation_time` 必须为空（`fps=0, frame_count=0, duration_s=0`），与 `frames=[]` 一致；验证器对 research_only 单独执行 `research_animation_empty` 检查。
 
 ## 5. 可执行验证器
 
@@ -70,6 +73,21 @@
 `node tests/test_wp01_contract.mjs` → 13/13 通过（`outputs/wp01_contract_tests.json`）：
 - 合法 payload 通过；
 - 非法 `schema_version`、字段缺失 `scene_id`、单位错误 `cm`、布局错配 `node`、时间倒退、payload 哈希错误、账本 `final` 篡改、真实性标签漂移为 `PHYSICS_VALIDATED`、`parent_hash` 不一致、插值帧携带账本、数组长度错配、通道 null/非有限值，全部被拒绝。
+
+## 5.1 WP-02 适配器与测试（真实执行）
+
+适配器位于 `src/adapters/`：`stage29_adapter.mjs`、`stage30_research_adapter.mjs`、`stage31_adapter.mjs`、`stage32_adapter.mjs`、`stage33_adapter.mjs`、`stage34_adapter.mjs`，公共模块 `common.mjs`，注册表 `index.mjs`。构建脚本 `scripts/build_payloads.mjs` 生成 `outputs/payloads/*.json` 与 `build_report.json`。
+
+`node tests/test_wp02_adapters.mjs` → 39/39 通过（`outputs/wp02_adapter_tests.json`）：每个适配器覆盖有效真实输入、字段缺失、单位或布局错误、哈希篡改、真实性等级漂移；另含 6 个 payload 文件往返验证。
+
+| 适配器 | status | truth | 帧 | 通道 | 关键保留 |
+|---|---|---|---|---|---|
+| stage29 | available | `P1_KINEMATIC_MASS_TRANSFER` | 1（静态） | 8 | `grid_nodes` 17×17、非等距 dx/dy、x/y 坐标、节点控制面积口径、3 个额外标量场 |
+| stage30 | research_only | `R0_RESEARCH` | 0 | 0 | 研究文档哈希、算法/工具目录、GAP-208～214、能力边界；拒绝数值通道/网格 |
+| stage31 | available | `P2_KINEMATIC_MASS_TRANSFER` | 1（单步 before/after 双场，不虚构时间轴） | 4 | relaxation 账本闭合、slide 账本与剖面原文、P1/P2 分项 |
+| stage32 | available | `P2_EMPIRICAL_PROCESS` | 7（真实快照 step 0/20/…/120） | 10 | 沙层厚度、基底、派生表面高程、侵蚀/沉积、风向、通量、质心、逐帧账本、剖面/迁移/参数 |
+| stage33 | available | `P2_TEACHING_APPROXIMATION` | 60 | 14（13+`V_ice`） | 物理/动画时间分离、概念账本、上游动画时间不一致披露 |
+| stage34 | available | `P2_EMPIRICAL_PROCESS` | 20 | 10 | 岸线、剖面、波浪、Q_bulk（face）、bulk 账本、solid/mass 原文、V14 PARTIAL 披露 |
 
 ## 6. 与上游 Schema 的关系
 

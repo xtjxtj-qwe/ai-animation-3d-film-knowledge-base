@@ -1,0 +1,319 @@
+{
+  "schema_version": "stage35-visualization-v1",
+  "scene_id": "stage30-research-catalog",
+  "process_id": "stage30",
+  "process_name": "Stage30 / ERO-02 hydraulic erosion and fluvial geomorphology research (R0 research only)",
+  "status": "research_only",
+  "source": {
+    "stage": 30,
+    "branch": "learning/terrain-foundation-05",
+    "commit_sha": "ac61dabbaf710233470267dbb91a32dc57e4b43f",
+    "source_path": "experiments/TerrainFoundation05/validation/stage30_docs_check.json",
+    "source_schema": "stage30-docs-check-json",
+    "source_data_hash": "d5ccfe7da676e2250b3874fe0ea3e1e62bbbed757ed0a81a3755cc3f3275701c",
+    "truth_label": "R0_RESEARCH"
+  },
+  "geometry": {
+    "grid_layout": "none",
+    "width": 0,
+    "height": 0,
+    "dx_m": 0,
+    "dy_m": 0,
+    "origin": {
+      "x_m": 0,
+      "y_m": 0
+    },
+    "horizontal_extent_m": {
+      "x": 0,
+      "y": 0
+    },
+    "vertical_extent_m": {
+      "min": 0,
+      "max": 0
+    },
+    "coordinate_system": "not_applicable_research_only",
+    "vertical_exaggeration": 1
+  },
+  "physical_time": {
+    "start_s": 0,
+    "end_s": 0,
+    "dt_s": 0,
+    "time_scale": 1,
+    "frame_count": 0,
+    "time_basis": "no_numeric_time_series_research_only"
+  },
+  "animation_time": {
+    "fps": 0,
+    "frame_count": 0,
+    "duration_s": 0
+  },
+  "channels": [],
+  "frames": [],
+  "ledger": {
+    "status": "unavailable",
+    "unit": null,
+    "initial": null,
+    "input": null,
+    "output": null,
+    "erosion": null,
+    "deposition": null,
+    "final": null,
+    "residual": null,
+    "closure_equation": null,
+    "note": "Stage30 is R0_RESEARCH: no solver, no mass ledger, no numeric outputs. Only research catalog metadata is exposed."
+  },
+  "authenticity": {
+    "truth_label": "R0_RESEARCH",
+    "calibration_status": "NOT_APPLICABLE_RESEARCH_STAGE",
+    "limitations": [
+      "Stage30 is R0_RESEARCH (research / knowledge organization / tool assessment); no erosion solver was implemented.",
+      "No numeric fields, time series, grids or solver outputs exist in Stage30 and none are fabricated here.",
+      "Tools (Landlab / CAESAR-Lisflood / CHILD / Badlands / FastScape / GRASS / Whitebox) were documented only, not installed or run.",
+      "GAP-208 to GAP-214 remain OPEN; research completion does not close or upgrade any capability.",
+      "No physical validation or engineering validation."
+    ]
+  },
+  "provenance": {
+    "parent_hash": "d5ccfe7da676e2250b3874fe0ea3e1e62bbbed757ed0a81a3755cc3f3275701c",
+    "payload_hash": "c8cf448ce28734e52c7eb69eb7b27902b69793120357488f8484c211c28d1975",
+    "exporter_version": "stage35-adapter-1.0.0",
+    "generated_at": "2026-12-19T13:00:11.264Z",
+    "upstream_file_sha256": "d5ccfe7da676e2250b3874fe0ea3e1e62bbbed757ed0a81a3755cc3f3275701c"
+  },
+  "process_metadata": {
+    "adapter": {
+      "name": "stage30_research_adapter",
+      "version": "stage35-adapter-1.0.0"
+    },
+    "capability_status": {
+      "solver_implemented": false,
+      "numerical_validation": false,
+      "tool_install_or_run": false,
+      "numeric_channels_emitted": false,
+      "stage_status": "archived_research_stage",
+      "note": "Stage30 is a research stage; Stage35 only re-exposes its research catalog. No solver result is manufactured."
+    },
+    "docs_check_summary": {
+      "stage": "Stage 30 / ERO-02",
+      "task": "文档、引用结构、GAP 与保护一致性检查",
+      "checked_at_utc": "2026-12-17T12:13:19.804Z",
+      "checked_content_head": "5807ba899c084c6d168b63b5a3b842c94134cef2",
+      "checked_branch": "learning/terrain-foundation-05",
+      "baseline": "d93430a4e1ce7442d3448a551a1121145c8e88aa",
+      "scope": "docs-reference-gap-protection-structure-and-key-scientific-expressions-only-not-physics-validation",
+      "truthfulness_level": "R0_RESEARCH",
+      "total": 20,
+      "passed": 20,
+      "failed": 0,
+      "ok": true,
+      "scope_note": "本检查仅验证文档/引用/索引/GAP/保护结构与声明完整性，以及关键科学表述一致性（Manning n 量纲 s·m⁻¹ᐟ³、水量平衡控制体拆分与入渗抵消/速率与累计形式、G_in（外部地下水进入土壤控制体的输入）/D（离开土壤控制体的输出）方向术语、Stream Power 三定义及单位、Manning 经典关系与阻力闭合区分、OverlandFlow 研究章节、FastScape 许可分层、CAESAR-Lisflood DOI、公式与变量单位表）；不代表物理验证，不证明算法数值正确、水文/侵蚀/泥沙模型已实现或已校准，不能替代人工公式审核/科学审核。Stage 30 为研究阶段，无算法代码、无侵蚀求解器、无三维资产。"
+    },
+    "research_documents": [
+      {
+        "path": "experiments/TerrainFoundation05/README.md",
+        "bytes": 8853,
+        "sha256": "acf409a9904ab142b81de7f91d804382bbceb865b45acc61da006a9476d9b59a"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/STAGE30_REPORT.md",
+        "bytes": 26406,
+        "sha256": "e010401c6836e672d10c3f6f1647ca77e3d5998d013ac0e72d6a7428cade5f52"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/STAGE30_RUNOFF_RESEARCH.md",
+        "bytes": 53505,
+        "sha256": "e1ae8ae30b61d85a4aa5073b7b7f29ac6d78f95de59a7b4646453e3c63bf796d"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/STAGE30_RIVER_GEOMORPHOLOGY.md",
+        "bytes": 10016,
+        "sha256": "dd5cb6a778196f8ac3ae303fadc04f7287408f615140993f125a6c40713bb6d9"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/STAGE30_EROSION_MODELS.md",
+        "bytes": 22685,
+        "sha256": "5c4d1efe28ccee6188048280ee8355a514ef0c43199e947a4265d15f28c79916"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/STAGE30_TOOLS_RESEARCH.md",
+        "bytes": 36058,
+        "sha256": "55b6e2aba99e6edb2c6a666de9bcfdf8e24ebb546b97a977d40aab899b8de75b"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/STAGE30_3D_VISUALIZATION_DESIGN.md",
+        "bytes": 10936,
+        "sha256": "84ffe117b1173daee86551bbf46a5d884a0c06abc5ef3b948d22956c9bd1b7e5"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/STAGE30_TECHNICAL_ASSESSMENT.md",
+        "bytes": 25921,
+        "sha256": "fd57fb7f8360cfa7b25796918438a0d9835d90adc253866fc9081f9e31306c48"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/STAGE30_REFERENCES.md",
+        "bytes": 31234,
+        "sha256": "a3d94f8f0bdf78907a83de81efba332d007efe4617f2a2078cdf7910e94b2a76"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/STAGE30_GAP.md",
+        "bytes": 7012,
+        "sha256": "fc0a00726ed59674654767cff22cd8b12c481877e38d7712a32ae20e095c22c8"
+      },
+      {
+        "path": "experiments/TerrainFoundation05/evidence/EVIDENCE_INDEX.md",
+        "bytes": 14628,
+        "sha256": "2392a7a004df54615e61da73c0f8b1eefd42aef167408426ceeb333fc8886811"
+      }
+    ],
+    "algorithms": [
+      {
+        "name": "USLE/RUSLE",
+        "documented": true,
+        "implementation_status": "research_documented_not_implemented"
+      },
+      {
+        "name": "Stream Power Law (SPL)",
+        "documented": true,
+        "implementation_status": "research_documented_not_implemented"
+      },
+      {
+        "name": "Shields / Meyer-Peter-Muller",
+        "documented": true,
+        "implementation_status": "research_documented_not_implemented"
+      },
+      {
+        "name": "Exner equation",
+        "documented": true,
+        "implementation_status": "research_documented_not_implemented"
+      },
+      {
+        "name": "Shallow-water / overland flow",
+        "documented": true,
+        "implementation_status": "research_documented_not_implemented"
+      },
+      {
+        "name": "Manning roughness closure",
+        "documented": true,
+        "implementation_status": "research_documented_not_implemented"
+      }
+    ],
+    "tools": [
+      {
+        "name": "Landlab",
+        "documented": true,
+        "runtime_status": "not_installed_not_run_in_stage30"
+      },
+      {
+        "name": "CAESAR-Lisflood",
+        "documented": true,
+        "runtime_status": "not_installed_not_run_in_stage30"
+      },
+      {
+        "name": "CHILD",
+        "documented": true,
+        "runtime_status": "not_installed_not_run_in_stage30"
+      },
+      {
+        "name": "Badlands",
+        "documented": true,
+        "runtime_status": "not_installed_not_run_in_stage30"
+      },
+      {
+        "name": "FastScape",
+        "documented": true,
+        "runtime_status": "not_installed_not_run_in_stage30"
+      },
+      {
+        "name": "GRASS",
+        "documented": true,
+        "runtime_status": "not_installed_not_run_in_stage30"
+      },
+      {
+        "name": "WhiteboxTools",
+        "documented": true,
+        "runtime_status": "not_installed_not_run_in_stage30"
+      },
+      {
+        "name": "Whitebox Next Gen",
+        "documented": true,
+        "runtime_status": "not_installed_not_run_in_stage30"
+      }
+    ],
+    "gaps": [
+      {
+        "id": "GAP-208",
+        "title": "降雨—入渗—产流过程未实现；Stage 29 数据契约缺少降雨/入渗/糙率字段",
+        "domain": "水文/数据契约",
+        "date": "2026-12-17",
+        "priority": "P1",
+        "status": "OPEN",
+        "detail": "现状：仅文献整理超渗/饱和产流机制，未实现任何产流求解器；Stage 29 `terrain-erosion-grid-v1` 无 `rainfallExcess_m_s`/`infiltration_m_s`/`manningN` 等字段（仅记录接口建议，未修改 Stage 29）。关闭条件：在后续阶段定义并实现降雨/入渗/糙率字段与产流测试（水量守恒、解析对照），与 GRASS `r.sim.water` 等实际运行对照；不修改 Stage 29 归档成果。"
+      },
+      {
+        "id": "GAP-209",
+        "title": "水力侵蚀/泥沙输运/床面演化求解器未实现，参数未标定",
+        "domain": "侵蚀/泥沙算法",
+        "date": "2026-12-17",
+        "priority": "P1",
+        "status": "OPEN",
+        "detail": "现状：仅整理 SPL、MPM/Wong-Parker、Exner、浅水/虚拟管道公式与适用边界，未实现任何求解器、未标定 K/m/n、未做量纲/守恒/时间步收敛测试。关闭条件：实现最小可验证实验（SPL 稳态对照、Exner 体积守恒、MPM 单位换算、浅水水量守恒），参数来源与敏感性记录完整，与 Landlab/Fastscape 实际运行对照。"
+      },
+      {
+        "id": "GAP-210",
+        "title": "河岸侧蚀与曲流迁移缺成熟统一公式与高度场表达方案",
+        "domain": "河流地貌/表达",
+        "date": "2026-12-17",
+        "priority": "P1",
+        "status": "OPEN",
+        "detail": "现状：仅机制整理（凹岸蚀/凸岸积、横向环流、岸坡稳定），未实现侧蚀/曲流模型；单一高度场无法表达凹岸倒悬/平面迁移。关闭条件：确定可核验的侧蚀/曲流模型与数据表达（中心线/岸线时间序列），做小算例与守恒核对；明确与 ERO-03 重力过程的边界。"
+      },
+      {
+        "id": "GAP-211",
+        "title": "成熟工具未安装/运行验证；CAESAR-Lisflood 官方仓库地址待核实、部分许可待核对",
+        "domain": "工具/环境/许可",
+        "date": "2026-12-17",
+        "priority": "P1",
+        "status": "OPEN",
+        "detail": "现状：仅官方仓库 README、官方文档、CSDMS 条目与 Landlab 源码（SPL 与 `overland_flow` 组件）静态核对；CAESAR-Lisflood 论文 DOI `10.1002/esp.3478` 已核对，但原 GitHub URL 当前 404、当前版本能力未验证；CHILD/CAESAR 许可未明确；FastScape 许可分层已核对（顶层 BSD-3-Clause、核心依赖 fastscapelib-fortran 与 fastscapelib 为 GPL-3.0、运行时依赖 xarray-simlab BSD-3/numba BSD/numpy BSD-3），**GPL/LGPL/open-core 法务合规仍待确认**；未安装/运行任何工具。关闭条件：建立可复现环境实际运行 Landlab/Fastscape/GRASS 等最小算例，核实 CAESAR-Lisflood 官方仓库与当前版本功能及 CHILD/CAESAR 许可，完成必要法务确认，记录版本/输入输出/差异。"
+      },
+      {
+        "id": "GAP-212",
+        "title": "三维动画数据契约、场组织、时间序列仅设计未实现",
+        "domain": "三维表达/数据契约",
+        "date": "2026-12-17",
+        "priority": "P2",
+        "status": "OPEN",
+        "detail": "现状：仅提出科学场/派生场/视觉参数分层与场字段建议（高程/水深/流量/流速/侵蚀速率/时间轴/真实性标签），未实现导出管线，未运行 Blender/Three.js/Remotion 的 Stage 30 版本，未做性能测试。关闭条件：实现场数据导出契约与至少一个小网格同源验证（Blender/Three.js 一致），性能日志与真实性标签自动传递。"
+      },
+      {
+        "id": "GAP-213",
+        "title": "泥沙供应限制（tools/cover）、河床材料/植被/岩性参数场未建模",
+        "domain": "泥沙/参数台账",
+        "date": "2026-12-17",
+        "priority": "P2",
+        "status": "OPEN",
+        "detail": "现状：仅文献说明供应限制与河床材料/植被/岩性影响（R-30-06 等），未建参数场、未做敏感性/不确定性分析。关闭条件：建立参数来源/敏感性记录，实现供应限制或明确声明模型局限，验证质量守恒与边界通量。"
+      },
+      {
+        "id": "GAP-214",
+        "title": "非等距网格 + 多过程耦合的守恒与数值稳定性未验证",
+        "domain": "数值方法/守恒",
+        "date": "2026-12-17",
+        "priority": "P2",
+        "status": "OPEN",
+        "detail": "现状：继承 Stage 29 非等距网格与节点控制面积口径，但多过程（水流+侵蚀+输沙）耦合的时间步稳定性、CFL、边界通量入账未实现/未测试；Landlab 坡面流组件对 Stage 29 非等距 DEM（dx=190.332348 m，dy=276.35 m）的适配未验证，仅提出重采样/面积/高程/水量误差/边界/原始 DEM 对照的 A1～A7 适配实验设计（未执行），未修改 Stage 29 数据契约。关闭条件：在多过程最小实验中验证时间步收敛、非等距网格面积/坡度正确性、全局质量账本守恒（含边界通量），并完成 A1～A7 网格适配对照。"
+      }
+    ],
+    "boundary_notes": [
+      "D8 contributing area is geometric catchment area, not water discharge.",
+      "Height-field change is not sediment transport without explicit volume-solid mass conversion and conservation boundaries.",
+      "Geometry deformation is not real hydraulic erosion simulation.",
+      "GIS hydrological tools are not landscape evolution models (LEM).",
+      "Stage30 must not be used as numeric input for Stage35 terrain animation."
+    ],
+    "readme_boundary_detected": {
+      "has_R0_RESEARCH": true,
+      "has_no_solver_statement": true
+    }
+  }
+}

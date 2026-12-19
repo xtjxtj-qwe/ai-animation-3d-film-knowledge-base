@@ -124,7 +124,8 @@ export function validatePayload(payload, opts = {}) {
     pass('physical_time_strictly_increasing', payload.frames.every((f, i, a) => i === 0 || f.physical_time_s > a[i - 1].physical_time_s), 'physical_time_s must be strictly increasing');
   }
   if (at.fps > 0) pass('animation_duration_consistent', Math.abs(at.duration_s - at.frame_count / at.fps) <= 1e-6 * Math.max(1, at.duration_s), `animation duration ${at.duration_s} != frame_count/fps`);
-  pass('animation_frame_count_positive', at.frame_count > 0, 'animation_time.frame_count must be > 0');
+  if (payload.status === 'available') pass('animation_frame_count_positive', at.frame_count > 0, 'animation_time.frame_count must be > 0');
+  else pass('research_animation_empty', at.frame_count === 0 && at.duration_s === 0, 'research_only animation_time must be empty (frame_count=0, duration_s=0)');
 
   // 5. channels identity + frames
   const declared = new Map(payload.channels.map(c => [c.name, c]));
