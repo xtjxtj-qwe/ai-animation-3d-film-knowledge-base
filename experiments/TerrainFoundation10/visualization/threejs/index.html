@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<link rel="icon" href="data:," />
+<title>Stage35 · 侵蚀沉积过程三维表现层（统一 payload 只读查看器）</title>
+<style>
+  :root { --bg:#0b1620; --panel:#132534; --line:#2b4459; --fg:#e6f0f7; --mut:#9fb6c7; --accent:#5cc9e8; --ero:#e05a4d; --dep:#46b98a; --sand:#d9c08a; --bed:#6b5b4a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--fg); font-family:system-ui,-apple-system,"Segoe UI",sans-serif; overflow:hidden; }
+  #app { display:grid; grid-template-columns:1fr 380px; height:100vh; }
+  #stage { position:relative; min-width:0; }
+  canvas { display:block; width:100%; height:100%; }
+  #panel { background:var(--panel); border-left:1px solid var(--line); padding:14px; overflow-y:auto; font-size:13px; }
+  h1 { font-size:15px; margin:0 0 6px; color:var(--accent); }
+  .tag { display:inline-block; background:#3a2f14; color:#f0d98a; border:1px solid #6b5a1f; padding:2px 6px; border-radius:4px; font-size:11px; margin:2px 2px 8px 0; }
+  .tag.red { background:#3a1714; color:#f0a89f; border-color:#7a2c24; }
+  .tag.blue { background:#12303d; color:#9ad8ee; border-color:#2b647c; }
+  .sec { border-top:1px solid var(--line); margin-top:12px; padding-top:10px; }
+  .sec h2 { font-size:12px; color:var(--mut); text-transform:uppercase; letter-spacing:.06em; margin:0 0 8px; }
+  .row { display:flex; justify-content:space-between; gap:8px; margin:3px 0; }
+  .row b { font-variant-numeric:tabular-nums; text-align:right; word-break:break-all; }
+  .controls { display:flex; flex-wrap:wrap; gap:6px; align-items:center; }
+  button { background:var(--line); color:var(--fg); border:1px solid #3c5a72; border-radius:5px; padding:5px 9px; cursor:pointer; font-size:12px; }
+  button:hover { background:#35536b; }
+  input[type=range] { width:100%; }
+  select { background:var(--line); color:var(--fg); border:1px solid #3c5a72; border-radius:4px; padding:3px; max-width:100%; }
+  .legend { display:flex; gap:10px; flex-wrap:wrap; font-size:11px; color:var(--mut); }
+  .sw { width:12px; height:12px; display:inline-block; border-radius:2px; vertical-align:-2px; margin-right:3px; }
+  #err { position:absolute; top:10px; left:10px; background:#5a1a16; color:#fff; padding:8px 12px; border-radius:6px; display:none; font-size:12px; max-width:60%; white-space:pre-wrap; }
+  #hint { position:absolute; bottom:10px; left:10px; color:var(--mut); font-size:11px; background:rgba(11,22,32,.75); padding:6px 8px; border-radius:5px; }
+  .mono { font-family:ui-monospace,Consolas,monospace; font-size:10px; color:var(--mut); word-break:break-all; }
+  .note { color:var(--mut); font-size:11px; line-height:1.5; }
+  .catalog-item { border-left:2px solid var(--line); padding:2px 0 2px 8px; margin:4px 0; color:var(--mut); font-size:11px; }
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="stage">
+    <div id="err"></div>
+    <div id="hint">左键拖动旋转 · 滚轮缩放 · 右键平移 | 几何按真实 SI 坐标 1:1 绘制，无垂直夸张；显示缩放不写回物理数据</div>
+  </div>
+  <div id="panel">
+    <h1 id="title">Stage35 · 侵蚀沉积过程三维表现层</h1>
+    <div><span class="tag" id="truthTag">-</span><span class="tag blue" id="statusTag">-</span><span class="tag red">表现层只读 · 非物理验证</span></div>
+
+    <div class="sec"><h2>统一 payload 数据源</h2>
+      <select id="dataset">
+        <option value="stage32_payload.json">Stage32 风成沙丘（主验证案例，7 真实快照）</option>
+        <option value="stage29_payload.json">Stage29 静态 DEM（非等距 grid_nodes）</option>
+        <option value="stage31_payload.json">Stage31 单步边坡（before/after）</option>
+        <option value="stage33_payload.json">Stage33 1D 冰川侵蚀（60 帧）</option>
+        <option value="stage34_payload.json">Stage34 海岸岸线（20 帧）</option>
+        <option value="stage30_research_payload.json">Stage30 研究目录（R0 research_only）</option>
+      </select>
+      <div class="row"><span>process</span><b id="procId">-</b></div>
+      <div class="row"><span>layout</span><b id="layoutV">-</b></div>
+      <div class="row"><span>grid</span><b id="gridV">-</b></div>
+    </div>
+
+    <div class="sec"><h2>帧 / 时间（物理时间与动画时间分离）</h2>
+      <div class="row"><span>帧</span><b id="frameN">-</b></div>
+      <div class="row"><span>source_step</span><b id="stepN">-</b></div>
+      <div class="row"><span>物理时间</span><b id="physTime">-</b></div>
+      <div class="row"><span>动画时间</span><b id="animTime">-</b></div>
+      <div class="row"><span>interpolated</span><b id="interpV">-</b></div>
+    </div>
+
+    <div class="sec"><h2>播放控制 / 随机访问</h2>
+      <div class="controls">
+        <button id="play">▶ 播放</button><button id="prev">◀ 上一帧</button><button id="next">下一帧 ▶</button>
+      </div>
+      <input type="range" id="scrub" min="0" max="0" value="0" />
+      <div class="row"><span>速度</span><select id="speed"><option value="1">1×</option><option value="2">2×</option><option value="4">4×</option></select></div>
+    </div>
+
+    <div class="sec"><h2>显示（仅视图，不改数据）</h2>
+      <div class="row"><span>着色通道</span><select id="channelSelect"></select></div>
+      <div class="controls">
+        <label><input type="checkbox" id="showDiff" checked /> 侵蚀/沉积层</label>
+        <label><input type="checkbox" id="showProfile" /> 剖面线</label>
+        <label><input type="checkbox" id="showWind" checked /> 风/波向箭头</label>
+      </div>
+      <div class="legend">
+        <span><i class="sw" style="background:var(--bed)"></i>基底 bed</span>
+        <span><i class="sw" style="background:var(--sand)"></i>沙层 sand</span>
+        <span><i class="sw" style="background:var(--ero)"></i>侵蚀 erosion</span>
+        <span><i class="sw" style="background:var(--dep)"></i>沉积 deposition</span>
+        <span><i class="sw" style="background:#8fd3ff"></i>风向/波向</span>
+      </div>
+      <div class="note">display_scale = 1（真实比例）；payload geometry.vertical_exaggeration = <b id="vexagV">-</b>。着色仅按通道数值线性映射，不改通道值。</div>
+    </div>
+
+    <div class="sec"><h2>当前帧通道数值</h2>
+      <div id="channelValues" class="note">-</div>
+    </div>
+
+    <div class="sec"><h2>质量账本（逐帧快照 / 顶层账本）</h2>
+      <div class="row"><span>status / unit</span><b id="ledgerStatus">-</b></div>
+      <div class="row"><span>initial</span><b id="l0">-</b></div>
+      <div class="row"><span>input / output</span><b id="lIO">-</b></div>
+      <div class="row"><span>erosion / deposition</span><b id="lED">-</b></div>
+      <div class="row"><span>final</span><b id="lFinal">-</b></div>
+      <div class="row"><span>residual</span><b id="lResid">-</b></div>
+      <div class="note" id="ledgerNote">-</div>
+    </div>
+
+    <div class="sec"><h2>来源 / 哈希 / 真实性</h2>
+      <div class="row"><span>stage / branch</span><b id="srcStage">-</b></div>
+      <div class="row"><span>commit</span><b class="mono" id="srcCommit">-</b></div>
+      <div class="row"><span>source_path</span><b class="mono" id="srcPath">-</b></div>
+      <div class="row"><span>source_schema</span><b class="mono" id="srcSchema">-</b></div>
+      <div class="row"><span>source hash</span><b class="mono" id="srcHash">-</b></div>
+      <div class="row"><span>payload hash</span><b class="mono" id="payloadHash">-</b></div>
+      <div class="row"><span>parent hash</span><b class="mono" id="parentHash">-</b></div>
+      <div class="row"><span>calibration</span><b id="calibV">-</b></div>
+      <div class="note" id="limits">-</div>
+    </div>
+
+    <div class="sec" id="catalogSec" style="display:none"><h2>Stage30 研究目录（无数值求解输出）</h2><div id="catalog"></div></div>
+  </div>
+</div>
+<script type="importmap">{ "imports": { "three": "./vendor/three.module.js" } }</script>
+<script type="module" src="./app.js"></script>
+</body>
+</html>

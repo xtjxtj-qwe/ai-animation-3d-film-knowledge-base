@@ -1,0 +1,139 @@
+{
+  "schema": "stage35-stage32-scene-spec-v1",
+  "scene_id": "stage32-aeolian-dune",
+  "process_id": "stage32",
+  "payload_path": "experiments/TerrainFoundation10/outputs/payloads/stage32_payload.json",
+  "payload_hash": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+  "truth_label": "P2_EMPIRICAL_PROCESS",
+  "coordinate_mapping": {
+    "world_x": "x_m (0..190 m), grid i=0..19, dx=10 m",
+    "world_y": "y_m (0..570 m), grid j=0..19, dy=30 m",
+    "world_z": "elevation_m (bed + sand), vertical exaggeration = 1 (no exaggeration)",
+    "scientific_scale": 1,
+    "display_scale_note": "display transforms/colour ramps must never modify channel values; any visual exaggeration is recorded separately and must stay 1 for this case"
+  },
+  "grid": {
+    "width": 20,
+    "height": 20,
+    "dx_m": 10,
+    "dy_m": 30,
+    "cell_centered": true,
+    "vertex_count_per_layer": 400
+  },
+  "layers": [
+    {
+      "name": "bed_surface",
+      "source_channel": "bed_elevation_m",
+      "layout": "cell",
+      "truth": "PHYSICS",
+      "render": "mesh_surface",
+      "colour_ramp": "bed_elevation"
+    },
+    {
+      "name": "sand_layer",
+      "source_channel": "sand_thickness_m",
+      "layout": "cell",
+      "truth": "PHYSICS",
+      "render": "separate_thickness_mesh_above_bed",
+      "note": "independent geometry, not merged into bed"
+    },
+    {
+      "name": "surface_elevation",
+      "source_channel": "surface_elevation_m",
+      "layout": "cell",
+      "truth": "DERIVED",
+      "render": "mesh_surface",
+      "note": "bed + sand derived in adapter"
+    },
+    {
+      "name": "erosion_layer",
+      "source_channel": "erosion_m",
+      "layout": "cell",
+      "truth": "DERIVED",
+      "render": "difference_surface_red",
+      "note": "per-snapshot thickness loss, frame 0 = 0 by definition"
+    },
+    {
+      "name": "deposition_layer",
+      "source_channel": "deposition_m",
+      "layout": "cell",
+      "truth": "DERIVED",
+      "render": "difference_surface_blue",
+      "note": "per-snapshot thickness gain, frame 0 = 0 by definition"
+    },
+    {
+      "name": "wind_arrow",
+      "source_channel": "wind_from_deg / wind_toward_deg",
+      "layout": "scalar",
+      "truth": "PHYSICS",
+      "render": "3d_arrow",
+      "note": "from 270 deg toward 90 deg (eastward transport)"
+    },
+    {
+      "name": "centroid_marker",
+      "source_channel": "centroid_x_m / centroid_y_m",
+      "layout": "scalar",
+      "truth": "DERIVED",
+      "render": "sphere_marker"
+    },
+    {
+      "name": "profile_line",
+      "source_channel": "process_metadata.profiles.alongWind",
+      "layout": "profile_points",
+      "truth": "PHYSICS",
+      "render": "polyline_at_y=300m"
+    }
+  ],
+  "timeline": {
+    "frame_count": 7,
+    "physical_times_s": [
+      0,
+      6000,
+      12000,
+      18000,
+      24000,
+      30000,
+      36000
+    ],
+    "animation_times_s": [
+      0,
+      0.5,
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "fps": 2,
+    "duration_s": 3.5,
+    "interpolation": "none (7 real snapshots)"
+  },
+  "ledger_hud": {
+    "status": "available",
+    "unit": "m^3",
+    "initial": 27369.305364829048,
+    "final": 27178.48502117246,
+    "residual": 2.9103830456733704e-11,
+    "closure_equation": "initial + input - output = final + residual (erosion/deposition are gross process quantities, not closure terms)"
+  },
+  "authenticity": {
+    "truth_label": "P2_EMPIRICAL_PROCESS",
+    "calibration_status": "UNCALIBRATED_SYNTHETIC_TEACHING",
+    "limitations": [
+      "Teaching-scale empirical model; Three.js geometry projection is not WebGL raster rendering and not physics validation.",
+      "Synthetic teaching dune field; parameters uncalibrated; P2_EMPIRICAL_PROCESS is not upgraded by visualization.",
+      "erosion_m/deposition_m are per-snapshot thickness differences derived in the adapter, not solver internal step totals; frame 0 is zero by definition (no prior snapshot).",
+      "CA comparison channels are P0/P1 teaching approximations and are not mixed into this continuous-model payload.",
+      "No physical validation or engineering validation."
+    ]
+  },
+  "source": {
+    "stage": 32,
+    "branch": "learning/terrain-foundation-07",
+    "commit_sha": "d264a6674a28d0bae95123f46d2e1d4a3e102282",
+    "source_path": "experiments/TerrainFoundation07/data/stage32_visualization_payload.json",
+    "source_schema": "stage32-aeolian-visualization-v1",
+    "source_data_hash": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+    "truth_label": "P2_EMPIRICAL_PROCESS"
+  }
+}

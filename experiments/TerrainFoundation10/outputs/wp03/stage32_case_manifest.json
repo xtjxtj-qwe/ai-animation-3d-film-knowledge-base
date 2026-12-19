@@ -1,0 +1,102 @@
+{
+  "schema": "stage35-wp03-stage32-case-manifest-v1",
+  "generated_at": "2026-12-19T13:01:15.820Z",
+  "primary_case": "Stage32 / ERO-04 aeolian dune real snapshots",
+  "payload_path": "experiments/TerrainFoundation10/outputs/payloads/stage32_payload.json",
+  "payload_file_sha256": "03feb62d480dfd148f8189986ef250b8b35bfc2c7a7553fe144737758c3764cc",
+  "payload_hash": "b7622f507c6c77a8cd8b0cabbe0028921fb112b30ccad22120727a26c8700f5b",
+  "source_data_hash": "4f1378680f91fc3f5c67210f05d9b3755c0aa821ef077642311e5376fe73757b",
+  "truth_label": "P2_EMPIRICAL_PROCESS",
+  "frames": 7,
+  "real_snapshots_only": true,
+  "interpolated_frames": 0,
+  "channels": [
+    {
+      "name": "sand_thickness_m",
+      "units": "m",
+      "layout": "cell",
+      "truth": "PHYSICS"
+    },
+    {
+      "name": "bed_elevation_m",
+      "units": "m",
+      "layout": "cell",
+      "truth": "PHYSICS"
+    },
+    {
+      "name": "surface_elevation_m",
+      "units": "m",
+      "layout": "cell",
+      "truth": "DERIVED"
+    },
+    {
+      "name": "wind_from_deg",
+      "units": "deg",
+      "layout": "scalar",
+      "truth": "PHYSICS"
+    },
+    {
+      "name": "wind_toward_deg",
+      "units": "deg",
+      "layout": "scalar",
+      "truth": "PHYSICS"
+    },
+    {
+      "name": "flux_magnitude_kg_m_s",
+      "units": "kg/(m*s)",
+      "layout": "cell",
+      "truth": "PHYSICS"
+    },
+    {
+      "name": "erosion_m",
+      "units": "m",
+      "layout": "cell",
+      "truth": "DERIVED"
+    },
+    {
+      "name": "deposition_m",
+      "units": "m",
+      "layout": "cell",
+      "truth": "DERIVED"
+    },
+    {
+      "name": "centroid_x_m",
+      "units": "m",
+      "layout": "scalar",
+      "truth": "DERIVED"
+    },
+    {
+      "name": "centroid_y_m",
+      "units": "m",
+      "layout": "scalar",
+      "truth": "DERIVED"
+    }
+  ],
+  "ledger": {
+    "status": "available",
+    "unit": "m^3",
+    "initial": 27369.305364829048,
+    "input": 0,
+    "output": 190.82034365656162,
+    "erosion": 202.75211005989846,
+    "deposition": 11.93176640333862,
+    "final": 27178.48502117246,
+    "residual": 2.9103830456733704e-11,
+    "closure_equation": "initial + input - output = final + residual (erosion/deposition are gross process quantities, not closure terms)",
+    "note": "Bulk sand volume ledger in m^3. boundaryInflow + externalSourceInput -> input; boundaryOutflow -> output; clampedVolume_m3 is a non-negative diagnostic and is excluded from the closure equation (upstream rule)."
+  },
+  "outputs": {
+    "scene_spec": "experiments/TerrainFoundation10/outputs/wp03/stage32_scene_spec.json",
+    "profiles": "experiments/TerrainFoundation10/outputs/wp03/stage32_profiles.json",
+    "frame_ledgers": "experiments/TerrainFoundation10/outputs/wp03/stage32_frame_ledgers.json",
+    "checks": "experiments/TerrainFoundation10/outputs/wp03/stage32_checks.json",
+    "viewer": "experiments/TerrainFoundation10/visualization/threejs/stage35_viewer.html",
+    "screenshots_dir": "experiments/TerrainFoundation10/outputs/wp04/screenshots"
+  },
+  "checks_total": 52,
+  "checks_passed": 52,
+  "checks_failed": 0,
+  "profile_max_abs_diff_vs_upstream": 0,
+  "max_volume_diff_m3": 3.2741809263825417e-11,
+  "max_closure_diff_m3": 0
+}
