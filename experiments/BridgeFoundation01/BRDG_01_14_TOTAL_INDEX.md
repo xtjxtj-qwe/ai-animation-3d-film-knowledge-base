@@ -1,6 +1,6 @@
 # BRDG-01～14 桥梁基础课程总索引
 
-> 主线：BridgeFoundation01（`experiments/BridgeFoundation01/`） ｜ 三个阶段：Stage 23（BRDG-01～04，正式归档）、Stage 24（BRDG-05～08，开发完成，**独立审核状态尚未核实 `REVIEW_STATUS_UNVERIFIED`**，等待正式独立审核，尚未正式归档；依据 `experiments/Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md`，核实分支 `audit/stage24-status-verification-01` @ `91135816a9c46475521b7c9d4c33eec468550478`）、Stage 25（BRDG-09～14，开发完成，两轮独立审核完成，结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；正式归档进行中：归档分支 `archive/stage25-bridge-foundation-01`（基于第二轮独立审核提交 `e062df6bbb65f604b4815eb2c83dd9c250714d43`），最终归档提交 SHA 待归档提交推送成功后回填；第一轮审核记录见 `experiments/Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`，修复记录见 `experiments/Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md`，第二轮独立审核记录见 `experiments/Stage25IndependentReview02/STAGE25_INDEPENDENT_REVIEW_02_REPORT.md`）。 ｜ 全体系真实性等级 **STRUCTURE_VALIDATED**；Stage 25 程序化运动学上限为 **KINEMATICS_VALIDATED**；不得声称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
+> 主线：BridgeFoundation01（`experiments/BridgeFoundation01/`） ｜ 三个阶段：Stage 23（BRDG-01～04，正式归档）、Stage 24（BRDG-05～08，开发完成，**独立审核状态尚未核实 `REVIEW_STATUS_UNVERIFIED`**，等待正式独立审核，尚未正式归档；依据 `experiments/Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md`，核实分支 `audit/stage24-status-verification-01` @ `91135816a9c46475521b7c9d4c33eec468550478`）、Stage 25（BRDG-09～14，开发完成，两轮独立审核完成，结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；已正式归档：归档分支 `archive/stage25-bridge-foundation-01`（基于第二轮独立审核提交 `e062df6bbb65f604b4815eb2c83dd9c250714d43`），正式归档提交 `ee65e880a629ec72e1a1c0f09039d6e34302c9f2`；第一轮审核记录见 `experiments/Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`，修复记录见 `experiments/Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md`，第二轮独立审核记录见 `experiments/Stage25IndependentReview02/STAGE25_INDEPENDENT_REVIEW_02_REPORT.md`）。 ｜ 全体系真实性等级 **STRUCTURE_VALIDATED**；Stage 25 程序化运动学上限为 **KINEMATICS_VALIDATED**；不得声称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`。
 
 ## 1. 课程全景（BRDG-01～14）
 
@@ -14,12 +14,12 @@
 | BRDG-06 | 悬索桥 | Stage 24（开发完成，REVIEW_STATUS_UNVERIFIED，等待正式独立审核，未归档） | `lessons/BRDG-06_SUSPENSION_BRIDGE.md` | `knowledge/stage24/02_suspension_modeling.md` | SB | — |
 | BRDG-07 | 下部结构、支座与基础 | Stage 24（开发完成，REVIEW_STATUS_UNVERIFIED，等待正式独立审核，未归档） | `lessons/BRDG-07_SUBSTRUCTURE_BEARINGS_FOUNDATIONS.md` | `knowledge/stage24/03_substructure_bearings_foundations.md` | SUB | — |
 | BRDG-08 | 桥梁构件建模（统一构件库） | Stage 24（开发完成，REVIEW_STATUS_UNVERIFIED，等待正式独立审核，未归档） | `lessons/BRDG-08_BRIDGE_COMPONENT_MODELING.md` | `knowledge/stage24/04_component_library_and_interfaces.md` | LIB + `component_library.js` | 40 类型 |
-| BRDG-09 | 桥面系与附属设施 | Stage 25 · 原开发分支 `learning/bridge-foundation-03`；正式归档分支 `archive/stage25-bridge-foundation-01`（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，正式归档进行中） | `lessons/BRDG-09_桥面系与附属设施.md` | `knowledge/stage25/BRDG-09_桥面系与附属设施.md` | DECK（`stage25.html`） | 123 构件 / 85 关系 |
-| BRDG-10 | 桥梁构件连接与空间装配 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，正式归档进行中） | `lessons/BRDG-10_桥梁构件连接与空间装配.md` | `knowledge/stage25/BRDG-10_桥梁构件连接与空间装配.md` | ASM（CMP 复用） | 147 构件 / 123 关系 / 207 装配连接 |
-| BRDG-11 | 桥梁施工阶段 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，正式归档进行中） | `lessons/BRDG-11_桥梁施工阶段.md` | `knowledge/stage25/BRDG-11_桥梁施工阶段.md` | CONB / CONC | 62 / 58 构件，各 6 阶段 |
-| BRDG-12 | 桥梁与道路、河流、山地组合 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，正式归档进行中） | `lessons/BRDG-12_桥梁与道路河流山地组合.md` | `knowledge/stage25/BRDG-12_桥梁与道路河流山地组合.md` | ENVP / ENVV / ENVU | 219 / 301 / 248 构件 |
-| BRDG-13 | 桥梁结构展示动画 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，正式归档进行中） | `lessons/BRDG-13_桥梁结构展示动画.md` | `knowledge/stage25/BRDG-13_桥梁结构展示动画.md` | ANIM（`stage25_anim_showcase.mp4`） | 215 构件，26 轨道，15 s / 30 fps |
-| BRDG-14 | 桥梁域综合验证 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，正式归档进行中） | `lessons/BRDG-14_桥梁域综合验证.md` | `knowledge/stage25/BRDG-14_桥梁域综合验证.md` | CMP | 221 构件，3 组合模块，四套系统 |
+| BRDG-09 | 桥面系与附属设施 | Stage 25 · 原开发分支 `learning/bridge-foundation-03`；正式归档分支 `archive/stage25-bridge-foundation-01`（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，已正式归档） | `lessons/BRDG-09_桥面系与附属设施.md` | `knowledge/stage25/BRDG-09_桥面系与附属设施.md` | DECK（`stage25.html`） | 123 构件 / 85 关系 |
+| BRDG-10 | 桥梁构件连接与空间装配 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，已正式归档） | `lessons/BRDG-10_桥梁构件连接与空间装配.md` | `knowledge/stage25/BRDG-10_桥梁构件连接与空间装配.md` | ASM（CMP 复用） | 147 构件 / 123 关系 / 207 装配连接 |
+| BRDG-11 | 桥梁施工阶段 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，已正式归档） | `lessons/BRDG-11_桥梁施工阶段.md` | `knowledge/stage25/BRDG-11_桥梁施工阶段.md` | CONB / CONC | 62 / 58 构件，各 6 阶段 |
+| BRDG-12 | 桥梁与道路、河流、山地组合 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，已正式归档） | `lessons/BRDG-12_桥梁与道路河流山地组合.md` | `knowledge/stage25/BRDG-12_桥梁与道路河流山地组合.md` | ENVP / ENVV / ENVU | 219 / 301 / 248 构件 |
+| BRDG-13 | 桥梁结构展示动画 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，已正式归档） | `lessons/BRDG-13_桥梁结构展示动画.md` | `knowledge/stage25/BRDG-13_桥梁结构展示动画.md` | ANIM（`stage25_anim_showcase.mp4`） | 215 构件，26 轨道，15 s / 30 fps |
+| BRDG-14 | 桥梁域综合验证 | Stage 25（两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，已正式归档） | `lessons/BRDG-14_桥梁域综合验证.md` | `knowledge/stage25/BRDG-14_桥梁域综合验证.md` | CMP | 221 构件，3 组合模块，四套系统 |
 
 ## 2. 技术主线演进
 
@@ -27,7 +27,7 @@
 |------|------|----------|------------|
 | Stage 23 | 已归档（正式归档 / 已通过独立审核） | 桥梁分类、总体布置、梁桥/拱桥五类参数化模型、图纸/场景/教学动画 | `STAGE23_REPORT.md`、`validation/model_structure_checks.json` 等（已归档） |
 | Stage 24 | 开发完成，独立审核状态尚未核实（REVIEW_STATUS_UNVERIFIED），等待正式独立审核；尚未正式归档 | 斜拉桥/悬索桥/下部结构/构件库、统一构件接口与关系语义、统一 dump/Blender/Three.js/SVG | `STAGE24_REPORT.md`、`validation/stage24_*.json`、`../Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md` |
-| Stage 25 | 两轮独立审核完成（`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`）；正式归档进行中（`archive/stage25-bridge-foundation-01`，归档提交 SHA 待回填） | 桥面系与附属设施、空间装配体系、施工阶段数据结构与程序化演示、桥-路-河-地形环境组合、展示动画时间轴、综合验证；提炼 7 个通用模块 | `STAGE25_REPORT.md`、`validation/stage25_*.json`、`renders/stage25/*.mp4`、`../Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`、`../Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md`、`../Stage25IndependentReview02/STAGE25_INDEPENDENT_REVIEW_02_REPORT.md` |
+| Stage 25 | 两轮独立审核完成（`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`）；已正式归档（`archive/stage25-bridge-foundation-01`，正式归档提交 `ee65e880a629ec72e1a1c0f09039d6e34302c9f2`） | 桥面系与附属设施、空间装配体系、施工阶段数据结构与程序化演示、桥-路-河-地形环境组合、展示动画时间轴、综合验证；提炼 7 个通用模块 | `STAGE25_REPORT.md`、`validation/stage25_*.json`、`renders/stage25/*.mp4`、`../Stage25IndependentReview/STAGE25_INDEPENDENT_REVIEW_REPORT.md`、`../Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md`、`../Stage25IndependentReview02/STAGE25_INDEPENDENT_REVIEW_02_REPORT.md` |
 
 ## 3. Stage 25 新增体系
 
@@ -53,7 +53,7 @@
 - 全体系当前等级：`STRUCTURE_VALIDATED`（含 `GEOMETRY_VALIDATED`）；Stage 25 程序化施工/动画在时间顺序、位姿、约束、轨迹范围内为 `KINEMATICS_VALIDATED`。
 - 未达到且禁止声称：`PHYSICS_VALIDATED`、`ENGINEERING_VALIDATED`。
 - GAP 总账：仓库根 `00_Overview/GAPS.md`。Stage 25 新增 **GAP-174～181**（OPEN）；历史 GAP-123～173、GAP-114 全部保持 OPEN，无关闭/合并/重编号。
-- 后续：Stage 25 已完成两轮独立审核（最终结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`），正式归档进行中（`archive/stage25-bridge-foundation-01`；最终归档提交 SHA 待归档提交推送成功后回填）；不自行启动其他领域或下一阶段。
+- 后续：Stage 25 已完成两轮独立审核（最终结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`），已正式归档（`archive/stage25-bridge-foundation-01`，正式归档提交 `ee65e880a629ec72e1a1c0f09039d6e34302c9f2`）；不自行启动其他领域或下一阶段。
 
 ## 7. Stage 25 场景哈希清单（standard / wide，确定性哈希）
 

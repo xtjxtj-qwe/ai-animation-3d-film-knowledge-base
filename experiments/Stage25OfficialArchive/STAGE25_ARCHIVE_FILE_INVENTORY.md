@@ -2,20 +2,20 @@
 
 - 归档版本：`stage25-bridge-foundation-01`
 - 归档分支：`archive/stage25-bridge-foundation-01`
-- 生成时间（UTC）：`2026-12-19T19:31:45.401Z`
+- 生成时间（UTC）：`2026-12-19T19:33:16.311Z`
 - 统计口径：下列清单覆盖 `experiments/BridgeFoundation01`、两轮独立审核目录、FIX-01 目录、`experiments/Stage25OfficialArchive`（不含 Manifest 与清单自身）、根/总览索引与 GAP 文件；`STAGE25_ARCHIVE_MANIFEST.json`（记录本清单及全部文件的 SHA-256）与清单自身作为控制文件，不在清单正文中自引用。
-- 内容文件数：465；内容字节合计：57569442
+- 内容文件数：465；内容字节合计：57570025
 
 ## 目录统计
 
 | 目录 | 文件数 | 字节数 |
 |------|--------|--------|
-| `experiments/BridgeFoundation01` | 309 | 46518344 |
+| `experiments/BridgeFoundation01` | 309 | 46518417 |
 | `experiments/Stage25IndependentReview` | 30 | 648300 |
 | `experiments/Stage25IndependentReview02` | 78 | 8559960 |
-| `experiments/Stage25OfficialArchive` | 21 | 582214 |
+| `experiments/Stage25OfficialArchive` | 21 | 582713 |
 | `experiments/Stage25ReviewFix01` | 22 | 588426 |
-| `repository_indices_and_gaps` | 5 | 672198 |
+| `repository_indices_and_gaps` | 5 | 672209 |
 
 ## 文件清单
 
@@ -31,7 +31,7 @@
 | 8 | `experiments/BridgeFoundation01/assets/model_dump.json` | 366374 | `f2dda982b210afd9c7c7aeea619d71683b5a8e0d3bc3fea951dac6a9b3cc08e3` |
 | 9 | `experiments/BridgeFoundation01/assets/stage24_model_dump.json` | 1932300 | `a9d28d2ab87e4cb1c90497cd0c5e47dd52758e26dda0b97ccd352421bfc55ead` |
 | 10 | `experiments/BridgeFoundation01/assets/stage25_model_dump.json` | 5085064 | `3c0f504f3c84d5c77aa1d01e69f0bcb36d2366e6ea76745f98925feb10e20f62` |
-| 11 | `experiments/BridgeFoundation01/BRDG_01_14_TOTAL_INDEX.md` | 9913 | `9ab10dbeb953c0be95cb29641d5612144bc79ed03a33c99955d529ac93615ae9` |
+| 11 | `experiments/BridgeFoundation01/BRDG_01_14_TOTAL_INDEX.md` | 9898 | `ccfb8e9af3fcdebfaa92bf51c29b635757e0b52d7e1ae3360eafceb42d7ce257` |
 | 12 | `experiments/BridgeFoundation01/config/bridge_params.js` | 6527 | `e67a6011c565ce66f9e88f5e23d5f886b2f857638d2a80b17fba244a5b5acde7` |
 | 13 | `experiments/BridgeFoundation01/config/stage24_params.js` | 11291 | `e3a894884b05f60943a0da1ec2c2acda42d47f4196e5bce526d05a29204f72db` |
 | 14 | `experiments/BridgeFoundation01/config/stage25_params.js` | 18966 | `fa996e7d9f24b3bb9cd2013f87d0e5603eda1d9ae164d7d0d857ef433d195bdf` |
@@ -96,7 +96,7 @@
 | 73 | `experiments/BridgeFoundation01/knowledge/stage25/BRDG-12_桥梁与道路河流山地组合.md` | 15354 | `5c6c919e131068ff4d5128af54739eb9352b4d1d6fdac4f362f89ffb39707ef6` |
 | 74 | `experiments/BridgeFoundation01/knowledge/stage25/BRDG-13_桥梁结构展示动画.md` | 17110 | `0eec620a57b4a46ebd5251d372321ec4f127907b79ae261f6e7ca09d49f31467` |
 | 75 | `experiments/BridgeFoundation01/knowledge/stage25/BRDG-14_桥梁域综合验证.md` | 15798 | `0e47cf988c731bccd606b12120b719c20bc4ee0b0570c1b4acf61ab456374f0a` |
-| 76 | `experiments/BridgeFoundation01/knowledge/stage25/README.md` | 5599 | `e1a92744c78aa628622ac1988d808b090b2b65b319baaddccba03c04fbd75f67` |
+| 76 | `experiments/BridgeFoundation01/knowledge/stage25/README.md` | 5565 | `3fc3003e5374cd71c0d9b8efe6598b20694a74cd44c4d9c060c47036ef9fee01` |
 | 77 | `experiments/BridgeFoundation01/lessons/BRDG-01.md` | 5706 | `1cc73943e5318986b2e3beaf8ee29ca8eaae2f31d6bffa9adc983d1fa48fecfc` |
 | 78 | `experiments/BridgeFoundation01/lessons/BRDG-02.md` | 5835 | `47a8da8cb9c3a6112d9b8faefae418a088e5228a1772df9105cfc0a091a9cc04` |
 | 79 | `experiments/BridgeFoundation01/lessons/BRDG-03.md` | 8236 | `4d311f5c9c963b36277fb602734919d6ffa8a99f614604d2713a665878a77336` |
@@ -148,7 +148,7 @@
 | 125 | `experiments/BridgeFoundation01/logs/variant_tests.log` | 19324 | `9e49f5ffe59ececb2dc41f80b5ba5c4058b79ed22ffcd975488846cb22c4a927` |
 | 126 | `experiments/BridgeFoundation01/logs/video_check.log` | 99 | `e135cfd79556983bb130d3b01bdcac88fc5691f4412e63d39d1362df1e837f21` |
 | 127 | `experiments/BridgeFoundation01/package.json` | 818 | `a4fcb1deb7f03f741a32a9fbf63e90d4a95bdaa2110f8fb8f95085cabbabace0` |
-| 128 | `experiments/BridgeFoundation01/README.md` | 21815 | `18e3da4159cc990ca7c356a480a38d8f3008b25f38c46d156e29639ff590262a` |
+| 128 | `experiments/BridgeFoundation01/README.md` | 21795 | `f9e3165098ade76477b2f79ee3c47377f1f2d8158e7d03cbd70a55b15613a46d` |
 | 129 | `experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4` | 1407560 | `8697365cf83de9ad76dc388d1170d39634dad007feb942ce5cfb6f27be67bc26` |
 | 130 | `experiments/BridgeFoundation01/renders/keyframes/C_frame_0120.png` | 79092 | `a494302f769468fc5e73f7b6d8c9dfdc61c7c49bd98682f0c3c7943c3a829a10` |
 | 131 | `experiments/BridgeFoundation01/renders/keyframes/C_frame_0150.png` | 152512 | `424048f88d172e97fea9442f5c9b47e3edff863df5e090e937b2204e1ee9d455` |
@@ -260,7 +260,7 @@
 | 237 | `experiments/BridgeFoundation01/STAGE24_GAPS.md` | 8057 | `249a04bee5f2f922dabe8a4d1cdc81d3dda710c004d114605368bcbbdf5e39b4` |
 | 238 | `experiments/BridgeFoundation01/STAGE24_REPORT.md` | 19766 | `3146e075211640b86e4156417ab725aaab3edb7f267592c6fb28ffc404111f41` |
 | 239 | `experiments/BridgeFoundation01/STAGE25_GAPS.md` | 9705 | `7d24c554578c061668f900e22a4e7862a450c29ae14decddc740453aa7a1161b` |
-| 240 | `experiments/BridgeFoundation01/STAGE25_REPORT.md` | 36554 | `ffa0af672c535982301cf59566b34c049d8aca4bbe0aedc10d6c2f7ad92da652` |
+| 240 | `experiments/BridgeFoundation01/STAGE25_REPORT.md` | 36696 | `ee919726a81635fb406e439ced0d6849770e5e375fc28f5aa03f760c20d75bf2` |
 | 241 | `experiments/BridgeFoundation01/tests/audit_archive_evidence.mjs` | 14459 | `46ae2b5dbcc8c694df4ab746b3a67ce274f78838b8a3080cb180e776641162bb` |
 | 242 | `experiments/BridgeFoundation01/tests/blender_build_check.py` | 5595 | `c1caa15efdf6a7356794540f374cdd0f306e3e03351ced2b2a2aaf495d1ac1e7` |
 | 243 | `experiments/BridgeFoundation01/tests/browser_harness.mjs` | 5447 | `e014b448c5f5a8f918c92ad71e712d29cda1f457e5200210027c2e5b56d2b508` |
@@ -458,11 +458,11 @@
 | 435 | `experiments/Stage25OfficialArchive/evidence/results/stage25_model_structure_checks.json` | 400369 | `5e84853797831d613ff69b3a232191a2ac23179740418112970c0e024e8da088` |
 | 436 | `experiments/Stage25OfficialArchive/scripts/archive_manifest.mjs` | 8793 | `500da9540950172a119a412bcfd8b24a61929e5b89e188322af687c690f1077e` |
 | 437 | `experiments/Stage25OfficialArchive/scripts/archive_precheck.mjs` | 10611 | `4c19b9db53a3df82f69f78b7182028750a92582a18982ac7cd9fc0728a226173` |
-| 438 | `experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_EVIDENCE_LEDGER.md` | 6388 | `37bd894c08625657351c73ffbe2b36087a15c56cba5b8c722d3c1f4d0b126554` |
-| 439 | `experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_PROTECTION_AUDIT.md` | 7038 | `0a859df41cc759bd3efdacb7038a38feac68bde6ff40050acc3ea0c31e7ea3ba` |
-| 440 | `experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_README.md` | 3305 | `b46ed23b173b216f215dcd9b3449890e3b1b2d12d561fbda2ede2fe5b26f7c5a` |
-| 441 | `experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_VALIDATION_REPORT.md` | 8851 | `26a13346593b0f6fb469eba07deaf8f656914a276396660579c9b624bfda78b4` |
-| 442 | `experiments/Stage25OfficialArchive/STAGE25_OFFICIAL_ARCHIVE_REPORT.md` | 14670 | `b64496413cbdab46002ba1e55a67df50a56563b9c6df5c37e4fbc60fcc9af445` |
+| 438 | `experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_EVIDENCE_LEDGER.md` | 6484 | `7a0e26040650c93b96fbd395f5d8c718ce25748465a7eca42c1912d3e39f7d40` |
+| 439 | `experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_PROTECTION_AUDIT.md` | 7134 | `795836d07e7807f61caf492b1b84b2c41cb8f72bfe3721324951a08ee0f49e88` |
+| 440 | `experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_README.md` | 3446 | `181b4446d14f6e99553d58fc00921d4446f95c0d0b40636756dcca64d59e153f` |
+| 441 | `experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_VALIDATION_REPORT.md` | 8947 | `9dbb117802ec5734292611e2803f29d928ac21830c28ef7e0464e9fa614d6be4` |
+| 442 | `experiments/Stage25OfficialArchive/STAGE25_OFFICIAL_ARCHIVE_REPORT.md` | 14740 | `27b709621dce14f186a43a64066246972381d421611afe67c41b76a093e47118` |
 | 443 | `experiments/Stage25ReviewFix01/evidence/EVIDENCE_MANIFEST.json` | 3695 | `fee6cd92d599e42f41f30a06668e84d0172b2b60b2aaf28a320087a6f393bd6f` |
 | 444 | `experiments/Stage25ReviewFix01/evidence/logs/stage25_blender_check.py.log` | 1112 | `3a18d263e81ab5649be88dd9cb973a4db5f769da235ce7aeaa5ca3f3625d3d49` |
 | 445 | `experiments/Stage25ReviewFix01/evidence/logs/stage25_browser_qa.mjs.log` | 571 | `ac7b9dad20e056b58b50920d6db037c6ac8fed921ba2d9b7ca3192fe333e467e` |
@@ -485,6 +485,6 @@
 | 462 | `experiments/Stage25ReviewFix01/STAGE25_FIX_VALIDATION_REPORT.md` | 11811 | `b4cdbff973d21324c0b01f2083b45e8f9f7b04e09dab8e306fba117d3ebc628d` |
 | 463 | `experiments/Stage25ReviewFix01/STAGE25_PROTECTION_AUDIT.md` | 7576 | `6add6ca3297082f6ae02a8e4eb99fc37ef3c3091c4c8a3a7eb9620231e387798` |
 | 464 | `experiments/Stage25ReviewFix01/STAGE25_REVIEW_FIX_REPORT.md` | 15167 | `f7b731f90e7d48656b8c46083a2185ea5abca85f92ecdf4915d116fa53ea88f8` |
-| 465 | `README.md` | 5300 | `dd4aaf8afe499d6046ddccdca231a28d8db10dd335231136dbd6c472c17e7858` |
+| 465 | `README.md` | 5311 | `333b935013f045575f0c2c76f1c8927d2a611596199f8877e02a819212897e01` |
 
 控制文件说明：`STAGE25_ARCHIVE_MANIFEST.json` 自身不列入其 `files` 数组；清单文件 `STAGE25_ARCHIVE_FILE_INVENTORY.md` 的字节数与 SHA-256 在 Manifest 中记录，归档后由 WP-08 远程自检复核。

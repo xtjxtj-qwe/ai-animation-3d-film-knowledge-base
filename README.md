@@ -28,7 +28,7 @@
 - 30 条知识条目：9 `LIMITED_PRODUCTION` / 2 `VERIFIED` / 19 `REVIEWED`；**当前无 PRODUCTION**。
 - 机械实验资产：`MechanicalCamFollower01`（凸轮—滚子运动学/几何验证，非动力学；不占 30 条计数）。
 - 建筑实验资产：Stage 19 `ArchitectureFoundation04`（ARCH-13~16，506 构件 / 320 关系 / 32 项检查 / 8 s 样片，开发完成/待审核；不占 30 条计数）。
-- 桥梁实验资产：`BridgeFoundation01` Stage 25 `Bridge Foundation 03`（BRDG-09~14：桥面系、空间装配、施工阶段、桥-路-河-地形环境、展示动画、综合验证；9 场景 / 1594 构件 / 444 项模型检查 PASS / 3 段真实构件运动样片；两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，正式归档进行中 `archive/stage25-bridge-foundation-01`，最终归档提交 SHA 待推送成功后回填；不占 30 条计数；详见 `experiments/BridgeFoundation01/STAGE25_REPORT.md` 与 `experiments/Stage25OfficialArchive/STAGE25_OFFICIAL_ARCHIVE_REPORT.md`）。
+- 桥梁实验资产：`BridgeFoundation01` Stage 25 `Bridge Foundation 03`（BRDG-09~14：桥面系、空间装配、施工阶段、桥-路-河-地形环境、展示动画、综合验证；9 场景 / 1594 构件 / 444 项模型检查 PASS / 3 段真实构件运动样片；两轮独立审核完成 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，已正式归档 `archive/stage25-bridge-foundation-01`（正式归档提交 `ee65e880a629ec72e1a1c0f09039d6e34302c9f2`）；不占 30 条计数；详见 `experiments/BridgeFoundation01/STAGE25_REPORT.md` 与 `experiments/Stage25OfficialArchive/STAGE25_OFFICIAL_ARCHIVE_REPORT.md`）。
 - 13 个专业领域：原 10 个 + 角色绑定、视觉特效、后期声音。
 - TC-001：PASSED，但仅验证最小 Web 技术用例；不能证明完整 3D 影视生产能力。
 - GAP-001~005 已关闭；新增 GAP-006~012 记录未验证方向与 LEVEL 3/4 缺口。

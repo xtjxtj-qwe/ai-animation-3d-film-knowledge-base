@@ -1,7 +1,7 @@
 # Stage 25 正式归档报告（STAGE25_OFFICIAL_ARCHIVE_REPORT）
 
 > 任务：`TASK-STAGE25-OFFICIAL-ARCHIVE-01` ｜ 阶段：Stage 25（BRDG-09～14 桥梁基础第三阶段） ｜ 归档日期：2026-12-20（Asia/Shanghai） ｜ 归档者：Doubao MainAgent（执行归档 Agent）
-> 归档状态：**正式归档进行中（commit1 内容冻结阶段，等待归档提交与元数据同步提交）**
+> 归档状态：**已正式归档（两阶段：commit1 正式归档提交 `ee65e880a629ec72e1a1c0f09039d6e34302c9f2` + commit2 元数据同步提交）**
 > 最终结论（目标）：**`ARCHIVE_COMPLETED_WITH_DISCLOSED_LIMITATIONS`**（与第二轮独立审核 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS` 一致；带已披露的真实性与范围限制归档）
 
 ## 1. 归档基线与 Git 标识
@@ -18,8 +18,8 @@
 | Stage 35 正式归档引用 | `archive/stage35-ero-07` @ `0047d59087b8266cf361a6a3bf7d58ee4e126fc0`（只读引用，未修改） |
 | `main` 基线（未修改） | `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` |
 | Stage 25 正式归档分支 | `archive/stage25-bridge-foundation-01`（从第二轮独立审核 HEAD `e062df6…` 创建，未 force push） |
-| 正式归档提交 SHA（commit1） | `ARCHIVE_COMMIT_SHA_PENDING` |
-| 最终归档 HEAD（commit2 元数据同步提交） | `FINAL_ARCHIVE_HEAD_PENDING`（元数据同步提交 SHA 由远程 `refs/heads/archive/stage25-bridge-foundation-01` 与 WP-08 远程自检记录确认，不在提交内容中自引用） |
+| 正式归档提交 SHA（commit1） | `ee65e880a629ec72e1a1c0f09039d6e34302c9f2` |
+| 最终归档 HEAD（commit2 元数据同步提交） | 元数据同步提交（commit2）；精确 SHA 以远程 `refs/heads/archive/stage25-bridge-foundation-01` HEAD 与 WP-08 远程自检/最终交付报告为准（Git 提交内容不能自引用自身 SHA） |
 | 归档版本标识 | `stage25-bridge-foundation-01` |
 | 归档分支创建前 `git ls-remote origin` 核验 | `archive/stage25-bridge-foundation-01` 不存在；上述固定基线 SHA 与任务书完全一致 |
 

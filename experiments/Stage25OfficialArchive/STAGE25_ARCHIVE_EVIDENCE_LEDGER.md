@@ -2,7 +2,7 @@
 
 > 任务：`TASK-STAGE25-OFFICIAL-ARCHIVE-01` ｜ 日期：2026-12-20 ｜ 执行者：Doubao MainAgent
 > 归档分支：`archive/stage25-bridge-foundation-01` ｜ 归档版本：`stage25-bridge-foundation-01`
-> 归档提交 SHA：`ARCHIVE_COMMIT_SHA_PENDING` ｜ 最终归档 HEAD：`FINAL_ARCHIVE_HEAD_PENDING`
+> 正式归档提交 SHA：`ee65e880a629ec72e1a1c0f09039d6e34302c9f2` ｜ 最终归档 HEAD：元数据同步提交（commit2；精确 SHA 由远程分支 HEAD 与 WP-08 自检/最终交付记录）
 
 ## 1. 证据目录结构
 

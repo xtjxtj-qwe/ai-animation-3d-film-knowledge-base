@@ -5,8 +5,8 @@
 ## 当前归档状态
 
 - 归档分支：`archive/stage25-bridge-foundation-01`（基于第二轮独立审核提交 `e062df6bbb65f604b4815eb2c83dd9c250714d43`）
-- 归档提交 SHA：`ARCHIVE_COMMIT_SHA_PENDING`
-- 最终归档 HEAD（元数据同步提交）：`FINAL_ARCHIVE_HEAD_PENDING`
+- 正式归档提交 SHA：`ee65e880a629ec72e1a1c0f09039d6e34302c9f2`
+- 最终归档 HEAD（元数据同步提交）：元数据同步提交（commit2）；精确 SHA 以远程分支 `archive/stage25-bridge-foundation-01` HEAD 与 WP-08 自检/最终交付记录为准
 - 归档日期：2026-12-20
 - 归档结论：**`ARCHIVE_COMPLETED_WITH_DISCLOSED_LIMITATIONS`**（带已披露限制正式归档）
 - 上游审核结论：`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`（`audit/stage25-independent-review-02`）
