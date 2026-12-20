@@ -1,0 +1,591 @@
+{
+  "schema": "project-storage-cleanup-root-actions-v1",
+  "generated_at_utc": "2026-12-20T07:35:48.918Z",
+  "project_root": "G:/mywork/AI/Project/AI代码动画与3D影视制作知识库",
+  "summary": {
+    "actions": 48,
+    "total_files_deleted": 61239,
+    "total_bytes_deleted": 7746533241,
+    "by_category": {
+      "runtime_profile_cache": {
+        "actions": 2,
+        "files": 27660,
+        "bytes": 2012900938
+      },
+      "node_modules_junction_link": {
+        "actions": 4,
+        "files": 0,
+        "bytes": 0
+      },
+      "node_modules_dependency": {
+        "actions": 6,
+        "files": 26562,
+        "bytes": 853468601
+      },
+      "python_bytecode_cache": {
+        "actions": 13,
+        "files": 44,
+        "bytes": 826079
+      },
+      "intermediate_frames": {
+        "actions": 15,
+        "files": 3440,
+        "bytes": 2953461251
+      },
+      "chrome_browser_profile_cache": {
+        "actions": 2,
+        "files": 614,
+        "bytes": 45394888
+      },
+      "production_intermediate_render": {
+        "actions": 1,
+        "files": 2195,
+        "bytes": 1831780549
+      },
+      "intermediate_plates": {
+        "actions": 2,
+        "files": 721,
+        "bytes": 35533941
+      },
+      "blender_backup_duplicate_history": {
+        "actions": 3,
+        "files": 3,
+        "bytes": 13166994
+      }
+    }
+  },
+  "actions": [
+    {
+      "category": "runtime_profile_cache",
+      "path_type": "directory",
+      "path": "tools/DoubaoWorkFoundation02/.local",
+      "files": 7345,
+      "bytes": 1540028050,
+      "reason": "Agent runtime/browser/node dependency state under .local; regenerable cache/runtime profile. Small unique agent-work rescue verified first.",
+      "evidence": "FILE_TRANSFER_HASH_REPORT.json",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "runtime_profile_cache",
+      "path_type": "directory",
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-02/.local",
+      "files": 20315,
+      "bytes": 472872888,
+      "reason": "Agent runtime/browser/node dependency state under .local; regenerable cache/runtime profile. Small unique agent-work rescue verified first.",
+      "evidence": "FILE_TRANSFER_HASH_REPORT.json",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_junction_link",
+      "path_type": "junction",
+      "path": "experiments/ArchitectureFoundation06/node_modules",
+      "files": 0,
+      "bytes": 0,
+      "target": "experiments/ArchitectureFoundation05/node_modules",
+      "reason": "Junction points to ArchitectureFoundation05/node_modules; removed link only without deleting shared target.",
+      "evidence": "pre_cleanup_snapshot.json symlinks count=4; target retained until later step",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_junction_link",
+      "path_type": "junction",
+      "path": "experiments/ArchitectureFoundation07/node_modules",
+      "files": 0,
+      "bytes": 0,
+      "target": "experiments/ArchitectureFoundation05/node_modules",
+      "reason": "Junction points to ArchitectureFoundation05/node_modules; removed link only without deleting shared target.",
+      "evidence": "pre_cleanup_snapshot.json symlinks count=4; target retained until later step",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_junction_link",
+      "path_type": "junction",
+      "path": "experiments/BridgeFoundation01/node_modules",
+      "files": 0,
+      "bytes": 0,
+      "target": "experiments/ArchitectureFoundation05/node_modules",
+      "reason": "Junction points to ArchitectureFoundation05/node_modules; removed link only without deleting shared target.",
+      "evidence": "pre_cleanup_snapshot.json symlinks count=4; target retained until later step",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_junction_link",
+      "path_type": "junction",
+      "path": "experiments/TerrainFoundation10/visualization/remotion/node_modules",
+      "files": 0,
+      "bytes": 0,
+      "target": "experiments/ArchitectureFoundation05/node_modules",
+      "reason": "Junction points to ArchitectureFoundation05/node_modules; removed link only without deleting shared target.",
+      "evidence": "pre_cleanup_snapshot.json symlinks count=4; target retained until later step",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation05/node_modules",
+      "files": 15186,
+      "bytes": 536319841,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "experiments/HyperFramesRuntimeValidation01/node_modules",
+      "files": 5694,
+      "bytes": 114498860,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "artifacts/TC-001/node_modules",
+      "files": 4536,
+      "bytes": 91435173,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "experiments/MechanicalPhysicsInteraction01/node_modules",
+      "files": 88,
+      "bytes": 62575824,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "tools/ScultaFoundation01/.sculta-env/node_modules",
+      "files": 1003,
+      "bytes": 33599857,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "experiments/MechanicalMultiMechanismPhysics01/node_modules",
+      "files": 55,
+      "bytes": 15039046,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSceneAutoAssembly01/reusable/__pycache__",
+      "files": 10,
+      "bytes": 350463,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSceneTransferValidation01/transfer/__pycache__",
+      "files": 5,
+      "bytes": 65016,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSceneAutoAssembly01/scripts/__pycache__",
+      "files": 2,
+      "bytes": 64479,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSpatialAssembly01/reusable/spatial_validation/__pycache__",
+      "files": 3,
+      "bytes": 62873,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation06/tests/__pycache__",
+      "files": 1,
+      "bytes": 61285,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/TerrainFoundation08/visualization/blender/__pycache__",
+      "files": 1,
+      "bytes": 44490,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalCamFollower01/reusable/__pycache__",
+      "files": 4,
+      "bytes": 41028,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalGearPair01/reusable/__pycache__",
+      "files": 4,
+      "bytes": 39406,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalWhitworthQuickReturn01/reusable/__pycache__",
+      "files": 4,
+      "bytes": 29355,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalToggleLinkage01/reusable/__pycache__",
+      "files": 4,
+      "bytes": 27399,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSpatialAssembly01/reusable/assembly_structure/__pycache__",
+      "files": 1,
+      "bytes": 22756,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "tools/ScultaFoundation03/geometry/bearing-housing-01/scripts/__pycache__",
+      "files": 4,
+      "bytes": 12494,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "tools/ScultaFoundation03/geometry/flange-01/scripts/__pycache__",
+      "files": 1,
+      "bytes": 5035,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/CinematicAirlock01/frames",
+      "files": 360,
+      "bytes": 979959718,
+      "reason": "Ignored full PNG sequence, explicitly rebuildable per README; formal MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalMotion01/frames",
+      "files": 240,
+      "bytes": 624973211,
+      "reason": "Ignored full PNG sequence, explicitly rebuildable per README; formal MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalHingePiston01/frames",
+      "files": 192,
+      "bytes": 190739005,
+      "reason": "Ignored PNG sequence; formal MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalFourBar01/frames",
+      "files": 192,
+      "bytes": 156876576,
+      "reason": "Ignored PNG sequence; README states frames/ are local intermediate files; formal MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalScenePlanningLayout01/renders/CASE_A",
+      "files": 144,
+      "bytes": 130495386,
+      "reason": "Full PNG sequence explicitly documented as regenerable intermediate in .gitignore; MP4 deliverables tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalScenePlanningLayout01/renders/CASE_B",
+      "files": 144,
+      "bytes": 133412951,
+      "reason": "Full PNG sequence explicitly documented as regenerable intermediate in .gitignore; MP4 deliverables tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/HyperFramesSeekableAnimation01/renders/frames",
+      "files": 144,
+      "bytes": 31541699,
+      "reason": "Ignored intermediate frames; keyframes + MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalMultiMechanismPhysics01/renders/frames",
+      "files": 144,
+      "bytes": 14506086,
+      "reason": "Ignored intermediate frames; MP4/contact sheet/keyframes tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation01/renders/frames",
+      "files": 120,
+      "bytes": 14423293,
+      "reason": "Ignored intermediate frames; MP4/keyframes tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation02/renders/frames",
+      "files": 180,
+      "bytes": 24916746,
+      "reason": "Ignored intermediate PNG sequence, .gitignore states regenerable; keyframes + MP4 + manifest tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation03/renders/frames",
+      "files": 240,
+      "bytes": 18928798,
+      "reason": "Ignored intermediate PNG sequence, .gitignore states regenerable; keyframes + MP4 + manifest tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation04/renders/frames",
+      "files": 240,
+      "bytes": 18502551,
+      "reason": "Ignored intermediate PNG sequence, .gitignore states regenerable; keyframes + MP4 + manifest tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "chrome_browser_profile_cache",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation03/logs/.chrome-smoke",
+      "files": 425,
+      "bytes": 30083923,
+      "reason": "Ignored temporary Chrome profile cache; ignored by .gitignore line 72.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "chrome_browser_profile_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalPhysicsInteraction01/logs/.chrome-profile",
+      "files": 189,
+      "bytes": 15310965,
+      "reason": "Temporary Chrome profile cache inside logs; ignored by repository rules; actual log files retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/BridgeFoundation01/renders/stage25/frames",
+      "files": 266,
+      "bytes": 35988260,
+      "reason": "Ignored Stage25 intermediate animation frames; archived MP4s tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "production_intermediate_render",
+      "path_type": "ignored_files_only",
+      "path": "production/TheLastSignal/02_Render",
+      "files": 2195,
+      "bytes": 1831780549,
+      "reason": "Ignored frame sequences, low-res drafts and scratch renders; .gitignore states render.mjs reproducible; final MP4 + 51 tracked QC assets retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "ignored_files_only",
+      "path": "experiments/MechanicalSceneTransferValidation01/renders",
+      "files": 450,
+      "bytes": 317809706,
+      "reason": "Ignored detail/main PNG sequences per root .gitignore; tracked MP4 and contact sheet retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "ignored_files_only",
+      "path": "experiments/MechanicalSceneAutoAssembly01/renders",
+      "files": 384,
+      "bytes": 260387265,
+      "reason": "Ignored main/detail PNG sequences explicitly regenerable per .gitignore/README; MP4 + contact sheet retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "intermediate_plates",
+      "path_type": "ignored_files_only",
+      "path": "experiments/ArchitectureFoundation05/renders/plates",
+      "files": 360,
+      "bytes": 28572399,
+      "reason": "Ignored per-frame JPEG plates, root .gitignore states regenerable via render_plates.mjs; tracked deliverables retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "intermediate_plates",
+      "path_type": "ignored_files_only",
+      "path": "experiments/ArchitectureFoundation06/renders/plates",
+      "files": 361,
+      "bytes": 6961542,
+      "reason": "Ignored per-frame JPEG plates, root .gitignore states regenerable; tracked deliverables retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "blender_backup_duplicate_history",
+      "path_type": "file",
+      "path": "experiments/ArchitectureFoundation06/assets/basement_library.blend1",
+      "files": 1,
+      "bytes": 7493059,
+      "reason": "Blender .blend1 automatic backup equals historical Git blob (Matches historical Git blob 64e9277d47); recoverable from Git history.",
+      "evidence": "evidence/root_ignored_scan.json + historical git blob verification",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "blender_backup_duplicate_history",
+      "path_type": "file",
+      "path": "experiments/TerrainFoundation01/assets/TERRAIN01_stage26_library.blend1",
+      "files": 1,
+      "bytes": 2015392,
+      "reason": "Blender .blend1 automatic backup equals historical Git blob (Matches historical Git blob 9186560916); recoverable from Git history.",
+      "evidence": "evidence/root_ignored_scan.json + historical git blob verification",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "blender_backup_duplicate_history",
+      "path_type": "file",
+      "path": "experiments/TerrainFoundation02/assets/TERRAIN02_stage27_library.blend1",
+      "files": 1,
+      "bytes": 3658543,
+      "reason": "Blender .blend1 automatic backup equals historical Git blob (Matches historical Git blob 089e093955); recoverable from Git history.",
+      "evidence": "evidence/root_ignored_scan.json + historical git blob verification",
+      "status": "deleted",
+      "path_after_exists": false
+    }
+  ]
+}

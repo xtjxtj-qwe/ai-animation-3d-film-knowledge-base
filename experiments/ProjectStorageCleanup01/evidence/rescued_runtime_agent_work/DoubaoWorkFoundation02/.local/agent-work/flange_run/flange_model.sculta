@@ -1,0 +1,44 @@
+# Minimal flange (Sculta-Pipe, all dimensions in mm)
+# OD 100 / thickness 12 / centre bore Ø30 / 6 x Ø10 on PCD 72 (60° spacing)
+# 1 mm x 45° chamfer on all exposed edges: outer rim, centre bore and every mounting hole, both faces.
+units("mm")
+
+od = 100.0        # outer diameter
+t = 12.0          # thickness
+bore_d = 30.0     # centre bore diameter
+hole_d = 10.0     # mounting hole diameter
+pcd = 72.0        # mounting hole pitch circle diameter
+n_holes = 6       # 6 holes, 60 degrees apart
+c = 1.0           # chamfer leg length (mm), 45 degrees
+segs = 120        # 3 degrees per facet on the revolved body
+hsegs = 48        # facets on each mounting-hole cutter
+e = 0.5           # tool overshoot above/below the faces (avoids coplanar caps)
+
+ro = od / 2       # 50
+ri = bore_d / 2   # 15
+rh = hole_d / 2   # 5
+rp = pcd / 2      # 36
+
+# 1) Annular blank with chamfers on the outer rim and the centre bore (profile closed by repeating first point)
+_blank = revolve([
+  (ri + c, 0), (ro - c, 0), (ro, c), (ro, t - c),
+  (ro - c, t), (ri + c, t), (ri, t - c), (ri, c), (ri + c, 0)
+], segs=segs)
+
+# 2) One mounting-hole cutter: through cylinder plus 1 mm x 45 degree countersink on each face
+_hole_tool = revolve([
+  (0, -e), (rh + c + e, -e), (rh, c), (rh, t - c),
+  (rh + c + e, t + e), (0, t + e), (0, -e)
+], segs=hsegs)
+
+# 3) Hole centres on PCD 72: angles 0, 60, 120, 180, 240, 300 degrees
+_centers = [(rp * cos(2 * pi * i / n_holes), rp * sin(2 * pi * i / n_holes), 0) for i in range(n_holes)]
+
+flange = _blank
+  | cut(_hole_tool, at=_centers)
+
+# 4) In-script geometric queries for verification
+section(flange, 0.5)      # below the chamfer zone: plain section through all 7 holes
+section(flange, t / 2)    # mid-plane
+section(flange, t - 0.5)  # near the top face, inside chamfer zone
+features(flange)

@@ -1,0 +1,412 @@
+{
+  "stage": 25,
+  "task": "TASK-STAGE25-REVIEW-FIX-01",
+  "generated_at": "2026-12-19T19:33:32.333Z",
+  "schema": "stage25-fix01-tests-v1",
+  "total": 29,
+  "passed": 29,
+  "failed": 0,
+  "ok": true,
+  "results": [
+    {
+      "id": "DOC-INDEX-01",
+      "goal": "总索引 Stage 24 状态统一为 REVIEW_STATUS_UNVERIFIED 且无可追溯依据缺失",
+      "expected": "含 REVIEW_STATUS_UNVERIFIED、等待正式独立审核、Stage24StatusVerification 报告路径与核实分支 SHA；不含“独立审核通过”“待正式归档”",
+      "actual": {
+        "unverified": true,
+        "wait": true,
+        "evidencePath": true,
+        "evidenceSha": true,
+        "forbidden": []
+      },
+      "passed": true,
+      "evidence": "BRDG_01_14_TOTAL_INDEX.md"
+    },
+    {
+      "id": "DOC-INDEX-02",
+      "goal": "总索引 Stage 25 状态为两轮独立审核完成、正式归档已获授权执行",
+      "expected": "含 ACCEPTED_WITH_DISCLOSED_LIMITATIONS、archive/stage25-bridge-foundation-01、第二轮审核 SHA、两轮审核/修复报告路径，且不再以修复/复审待完成为当前状态",
+      "actual": {
+        "accepted": true,
+        "archiveBranch": true,
+        "review2Sha": true,
+        "reviewReport": true,
+        "fixReport": true,
+        "review2Report": true,
+        "oldPending": []
+      },
+      "passed": true,
+      "evidence": "BRDG_01_14_TOTAL_INDEX.md"
+    },
+    {
+      "id": "DOC-README-01",
+      "goal": "入口 README 已更新当前阶段状态且无过期表述",
+      "expected": "含 REVIEW_STATUS_UNVERIFIED、archive/stage25-bridge-foundation-01、ACCEPTED_WITH_DISCLOSED_LIMITATIONS、第二轮审核分支/SHA、第一轮审核/修复/第二轮审核报告路径；不含旧“Stage 25 保持待开展”等",
+      "actual": {
+        "unverified": true,
+        "archiveBranch": true,
+        "accepted": true,
+        "review2Branch": true,
+        "review2Sha": true,
+        "reviewReport": true,
+        "fixReport": true,
+        "review2Report": true,
+        "stale": []
+      },
+      "passed": true,
+      "evidence": "README.md"
+    },
+    {
+      "id": "DOC-REPORT-STATUS",
+      "goal": "STAGE25_REPORT 状态声明一致（两轮独立审核完成、正式归档已获授权执行）",
+      "expected": "含 ACCEPTED_WITH_DISCLOSED_LIMITATIONS、archive/stage25-bridge-foundation-01、第二轮审核 SHA、历史记录说明，且不再以“等待人工审核/已通过上述验证”作为当前状态",
+      "actual": {
+        "accepted": true,
+        "archiveBranch": true,
+        "review2Sha": true,
+        "review2Report": true,
+        "historicalNote": true,
+        "oldWaitingManual": false,
+        "oldPassedAll": false
+      },
+      "passed": true,
+      "evidence": "STAGE25_REPORT.md 文首/§11/§13"
+    },
+    {
+      "id": "DOC-REPORT-F03",
+      "goal": "F-03 逐帧统计口径修正",
+      "expected": "含 266 张 PNG / 35,988,260 / 34.3 MiB / 不是已提交资产数量；不含旧“280 文件”“37.3 MB”",
+      "actual": {
+        "count": true,
+        "bytes": true,
+        "mib": true,
+        "notCommitted": true,
+        "old280": false,
+        "old373": false
+      },
+      "passed": true,
+      "evidence": "STAGE25_REPORT.md"
+    },
+    {
+      "id": "DOC-REPORT-F04",
+      "goal": "F-04 构件数量口径修正",
+      "expected": "含 320 构件 / ENVV wide / 标准最大 301 / CMP wide 239；不含“321 构件”",
+      "actual": {
+        "c320": true,
+        "envvWide": true,
+        "c301": true,
+        "c239": true,
+        "old321": false
+      },
+      "passed": true,
+      "evidence": "STAGE25_REPORT.md"
+    },
+    {
+      "id": "DOC-REPORT-F05",
+      "goal": "F-05 Node 环境说明修正",
+      "expected": "明确不依赖 npm/node_modules，列出 Node 内置模块、Chrome、Blender；不含“node_modules 继续指向”",
+      "actual": {
+        "noNpm": true,
+        "builtin": true,
+        "chrome": true,
+        "blender": true,
+        "oldPath": false
+      },
+      "passed": true,
+      "evidence": "STAGE25_REPORT.md §2"
+    },
+    {
+      "id": "DOC-REPORT-F07",
+      "goal": "F-07 截图复现性问题已披露",
+      "expected": "记录 9/11 一致、2/11 哈希差异及文件、视觉辅助证据定位、原始截图保留",
+      "actual": {
+        "nine": true,
+        "two": true,
+        "cmp": true,
+        "envu": true,
+        "visual": true,
+        "keepOrig": true
+      },
+      "passed": true,
+      "evidence": "STAGE25_REPORT.md §12.5"
+    },
+    {
+      "id": "DOC-REPORT-F08",
+      "goal": "F-08 模型导出 LF/CRLF 字节说明",
+      "expected": "记录 4,880,395 / 5,085,064 / CRLF / generated_at / 语义一致",
+      "actual": {
+        "lf": true,
+        "crlf": true,
+        "crlfWord": true,
+        "gen": true,
+        "semantic": true
+      },
+      "passed": true,
+      "evidence": "STAGE25_REPORT.md §12.4"
+    },
+    {
+      "id": "DOC-REPORT-F09",
+      "goal": "F-09 CMP 零位移构件说明",
+      "expected": "记录 8 棵树 + 4 栋建筑 = 12、12 / 221、moved = 209、不参与拆解位移、零位移不等于构件缺失",
+      "actual": {
+        "trees": true,
+        "buildings": true,
+        "twelve": true,
+        "moved": true,
+        "noExplode": true,
+        "notMissing": true
+      },
+      "passed": true,
+      "evidence": "STAGE25_REPORT.md §12.6"
+    },
+    {
+      "id": "DOC-REPORT-F06",
+      "goal": "F-06 测试补强决定已记录于报告",
+      "expected": "包含 C06/T06/timeline_motion/OVR/API-ASM-STATE/A03 六项处理及负向测试说明",
+      "actual": {
+        "c06": true,
+        "t06": true,
+        "tl": true,
+        "ovr": true,
+        "api": true,
+        "a03": true,
+        "negative": true,
+        "derived": true
+      },
+      "passed": true,
+      "evidence": "STAGE25_REPORT.md §12.3"
+    },
+    {
+      "id": "SRC-INTEGRATION",
+      "goal": "源码与测试已实际接入补强逻辑",
+      "expected": "stage25_checks.js 含全构件遍历/终点跳变/left.cross_slope/非独立几何；extra_tests 使用 overridePass/asmStatePass 且不再硬编码 ok:true；browser_qa 使用 timelineMotionPass",
+      "actual": {
+        "c06All": true,
+        "t06End": true,
+        "e05Field": true,
+        "a03Note": true,
+        "ovrHelper": true,
+        "ovrHardcoded": false,
+        "asmHelper": true,
+        "browserHelper": true,
+        "browserOld": false
+      },
+      "passed": true,
+      "evidence": "源码/测试文件文本检查"
+    },
+    {
+      "id": "C06-POS",
+      "goal": "C06 正常 CONB 全部构件端点正确",
+      "expected": "PASS 且 detail 标明全部参与构件",
+      "actual": {
+        "status": "PASS",
+        "detail": "各阶段全部参与构件轨迹 p=0 等于初始位置、p=1 等于目标位置=构件静止位；Δt=0.05 s 采样最大单步位移 2149.1 mm（CONB-GIRDER-S2-02），每构件单步位移不超过按其轨迹总行程/窗口时长推导的解析上限（×1.5 平滑系数 + 5 mm）"
+      },
+      "passed": true,
+      "evidence": "stage25_checks C06 + CONB standard"
+    },
+    {
+      "id": "C06-NEG",
+      "goal": "C06 负向：篡改非首构件目标位应 FAIL",
+      "expected": "FAIL 且 detail 指向被篡改构件（traj_end 或 traj_rest）",
+      "actual": {
+        "status": "FAIL",
+        "detail": "traj_rest:CONB-S1:CONB-P1-PILE-12",
+        "mutated": "CONB-S1:CONB-P1-PILE-12"
+      },
+      "passed": true,
+      "evidence": "C06 负向变异"
+    },
+    {
+      "id": "T06-POS",
+      "goal": "T06 正常 ANIM 窗口起点/终点连续",
+      "expected": "PASS 且 detail 同时给出起点与终点跳变",
+      "actual": {
+        "status": "PASS",
+        "detail": "约束 ANIM-CONSTRAINT-HOIST：leader=ANIM-GIRDER-S1-02 follower=ANIM-HOIST-01，窗口 [4,12.5] s 内偏移差 ≤ 0.5 mm；窗口前后未激活；窗口起点边界位移跳变 0.000 mm，窗口终点边界位移跳变 0.000 mm"
+      },
+      "passed": true,
+      "evidence": "stage25_checks T06 + ANIM standard"
+    },
+    {
+      "id": "T06-NEG",
+      "goal": "T06 负向：窗口终点后紧邻时刻制造 follower 跳变应 FAIL",
+      "expected": "FAIL 且 detail 含 discontinuity_at_window_end",
+      "actual": {
+        "status": "FAIL",
+        "detail": "discontinuity_at_window_end:500.0"
+      },
+      "passed": true,
+      "evidence": "T06 负向变异（follower 轨道 12.5s→12.55s 0→500 mm）"
+    },
+    {
+      "id": "E05-POS",
+      "goal": "E05 正常 ENVP 日志输出真实横坡数值",
+      "expected": "PASS 且 detail 含 left=0.02 / right=0.02，不含 undefined",
+      "actual": {
+        "status": "PASS",
+        "detail": "左引道 x∈[-20000,0] 纵坡 7.50%，右引道 x∈[24000,44000] 纵坡 -7.50%；桥端中心高程=0（桥面基准，误差 ≤ 0.5 mm）；路幅 13500 mm = 桥面行车道宽；横坡 left=0.02 / right=0.02；引道-桥台接口关系 2 条"
+      },
+      "passed": true,
+      "evidence": "stage25_checks E05 + ENVP standard"
+    },
+    {
+      "id": "E05-NEG",
+      "goal": "E05 负向：横坡置 0 应 FAIL",
+      "expected": "FAIL 且 detail 含 cross_slope",
+      "actual": {
+        "status": "FAIL",
+        "detail": "cross_slope;cross_slope"
+      },
+      "passed": true,
+      "evidence": "E05 负向变异"
+    },
+    {
+      "id": "A03-POS",
+      "goal": "A03 正常 ASM PASS 且明确为派生字段自洽/非独立几何验证",
+      "expected": "PASS，title 含“非独立几何验证”，detail 含“派生字段”",
+      "actual": {
+        "status": "PASS",
+        "title": "局部坐标/世界坐标一致性（派生字段自洽：world = parent.world + local；非独立几何验证）",
+        "detail": "全部节点派生字段 world = parent.world + local（±0.5 mm），local_frame / world_frame 轴系字段完备；本项为派生字段一致性检查，不构成独立几何测量（连接端点/关键节点几何对位见 A04/A06）"
+      },
+      "passed": true,
+      "evidence": "stage25_checks A03 + ASM standard"
+    },
+    {
+      "id": "A03-NEG",
+      "goal": "A03 负向：篡改非根节点派生 world 坐标应 FAIL",
+      "expected": "FAIL 且 detail 含 local_world:<node_id>",
+      "actual": {
+        "status": "FAIL",
+        "detail": "local_world:ASM-P1-COL-01;local_world:ASM-P1-CAP",
+        "node": "ASM-P1-COL-01"
+      },
+      "passed": true,
+      "evidence": "A03 负向变异"
+    },
+    {
+      "id": "OVR-POS",
+      "goal": "OVR 正向：真实 validateParams 返回 ok=true 且 hash 变化/构件数一致",
+      "expected": "overridePass=true",
+      "actual": {
+        "vr": {
+          "ok": true,
+          "errors": []
+        },
+        "hashChanged": true,
+        "sameComponents": true
+      },
+      "passed": true,
+      "evidence": "model25.validateParams/build"
+    },
+    {
+      "id": "OVR-NEG-1",
+      "goal": "OVR 负向：非法参数 validateParams 返回 ok=false，判定拒绝",
+      "expected": "vr.ok=false 且 overridePass=false",
+      "actual": {
+        "vr": {
+          "ok": false,
+          "errors": [
+            "out_of_range:pavement_thickness_mm=-10[40,200]"
+          ]
+        },
+        "pass": false
+      },
+      "passed": true,
+      "evidence": "model25.validateParams 非法覆盖"
+    },
+    {
+      "id": "OVR-NEG-2",
+      "goal": "OVR 负向：覆盖未改变参数（hash 相同）判定拒绝",
+      "expected": "validateParams ok=true 但 mod.hash===base.hash 时 overridePass=false",
+      "actual": {
+        "vrOk": true,
+        "pass": false
+      },
+      "passed": true,
+      "evidence": "OVR 判定辅助函数"
+    },
+    {
+      "id": "ASM-POS",
+      "goal": "API-ASM-STATE 正向：progress=0.5 为 assembling 且 0<assembled_count<total",
+      "expected": "asmStatePass=true",
+      "actual": {
+        "state_label": "assembling",
+        "assembled_count": 73,
+        "total": 147,
+        "offsets_applied": 74
+      },
+      "passed": true,
+      "evidence": "model25.applyAssemblyState"
+    },
+    {
+      "id": "ASM-NEG",
+      "goal": "API-ASM-STATE 负向：progress=0 与 progress=1 边界均判定拒绝",
+      "expected": "s0.assembled_count=0 且 s1.assembled_count=total 时 asmStatePass=false",
+      "actual": {
+        "s0": {
+          "state_label": "separated",
+          "assembled_count": 0,
+          "total": 147,
+          "offsets_applied": 147
+        },
+        "s1": {
+          "state_label": "assembled",
+          "assembled_count": 147,
+          "total": 147,
+          "offsets_applied": 0
+        },
+        "pass0": false,
+        "pass1": false
+      },
+      "passed": true,
+      "evidence": "applyAssemblyState progress 0/1 + 边界合成值"
+    },
+    {
+      "id": "ASM-NEG-SYN",
+      "goal": "API-ASM-STATE 负向：过弱旧断言样例 assembled_count=0 / state_label 非 assembling 均拒绝",
+      "expected": "asmStatePass=false",
+      "actual": {
+        "zero": false,
+        "wrongLabel": false
+      },
+      "passed": true,
+      "evidence": "辅助函数边界"
+    },
+    {
+      "id": "TL-POS",
+      "goal": "timeline_motion 正向：动画初末静止；施工初态离位/末态归位",
+      "expected": "全部 true",
+      "actual": {
+        "anim": true,
+        "con": true
+      },
+      "passed": true,
+      "evidence": "timelineMotionPass"
+    },
+    {
+      "id": "TL-NEG",
+      "goal": "timeline_motion 负向：动画初态移动、施工初态静止、末态未归位、中点静止均拒绝",
+      "expected": "全部 false",
+      "actual": {
+        "animMovedAtStart": false,
+        "conZeroStart": false,
+        "endNotZero": false,
+        "midZero": false
+      },
+      "passed": true,
+      "evidence": "timelineMotionPass 负向输入"
+    },
+    {
+      "id": "GAP-174-181-OPEN",
+      "goal": "GAP-174～181 全部仍为 OPEN，未关闭/合并/重编号",
+      "expected": "每个编号表格行恰有 1 条且状态列为 OPEN、不含 CLOSED",
+      "actual": {
+        "bad": []
+      },
+      "passed": true,
+      "evidence": "00_Overview/GAPS.md 只读扫描"
+    }
+  ]
+}

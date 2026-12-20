@@ -1,0 +1,1384 @@
+{
+  "schema": "project-storage-cleanup-actions-v1",
+  "task_id": "TASK-PROJECT-STORAGE-CLEANUP-01",
+  "generated_at_utc": "2026-12-20T07:43:00.330Z",
+  "project_root": "G:/mywork/AI/Project/AI代码动画与3D影视制作知识库",
+  "branch": "maintenance/project-storage-cleanup-01",
+  "branch_base_main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+  "distinction": "All deletion counts below are actual executed actions recorded by cleanup scripts and post-action filesystem checks. Values in STORAGE_AUDIT.json are from the initial pre-cleanup audit.",
+  "summary": {
+    "worktrees_removed": 12,
+    "worktree_bytes_removed": 5771212414,
+    "worktree_files_removed": 41916,
+    "stage25_worktrees_removed": 9,
+    "stage25_worktree_bytes": 4413159847,
+    "stage24_worktrees_removed": 3,
+    "stage24_worktree_bytes": 1358052567,
+    "dirty_worktrees_processed": 3,
+    "rescued_stage25_unique_files": 38,
+    "rescued_runtime_agent_work_files": 5,
+    "total_stage25_runtime_rescue_transfers": 43,
+    "total_stage25_runtime_rescue_bytes": 32423649,
+    "stage25_runtime_rescue_all_hashes_match": true,
+    "local_rescue_refs_created": [
+      {
+        "ref": "rescue/stage25-archive01-test-wt-147962d6",
+        "sha": "147962d6ec9fe6f97a5e42a59ecae8113a53e1e1",
+        "worktree": "stage25-archive01-test-wt"
+      },
+      {
+        "ref": "rescue/stage25-archive01-test2-wt-d000e845",
+        "sha": "d000e845435e266e7eb1a228f9cfac1be06d90b7",
+        "worktree": "stage25-archive01-test2-wt"
+      }
+    ],
+    "ignored_cache_backup_frames_removed_inside_dirty_worktrees_files": 1056,
+    "ignored_cache_backup_frames_removed_inside_dirty_worktrees_bytes": 147254507,
+    "root_actions_executed": 48,
+    "root_files_deleted": 61239,
+    "root_bytes_deleted": 7746533241,
+    "root_by_category": {
+      "runtime_profile_cache": {
+        "actions": 2,
+        "files": 27660,
+        "bytes": 2012900938
+      },
+      "node_modules_junction_link": {
+        "actions": 4,
+        "files": 0,
+        "bytes": 0
+      },
+      "node_modules_dependency": {
+        "actions": 6,
+        "files": 26562,
+        "bytes": 853468601
+      },
+      "python_bytecode_cache": {
+        "actions": 13,
+        "files": 44,
+        "bytes": 826079
+      },
+      "intermediate_frames": {
+        "actions": 15,
+        "files": 3440,
+        "bytes": 2953461251
+      },
+      "chrome_browser_profile_cache": {
+        "actions": 2,
+        "files": 614,
+        "bytes": 45394888
+      },
+      "production_intermediate_render": {
+        "actions": 1,
+        "files": 2195,
+        "bytes": 1831780549
+      },
+      "intermediate_plates": {
+        "actions": 2,
+        "files": 721,
+        "bytes": 35533941
+      },
+      "blender_backup_duplicate_history": {
+        "actions": 3,
+        "files": 3,
+        "bytes": 13166994
+      }
+    },
+    "total_executed_deletion_actions_files": 103155,
+    "total_executed_deletion_actions_bytes": 13517745655,
+    "external_residual_transfer_files": 22,
+    "external_residual_bytes": 11456755,
+    "external_residual_all_hashes_match": true,
+    "external_residual_paths_removed": 13,
+    "deleted_intermediate_manifest_files": 6973,
+    "deleted_intermediate_manifest_bytes": 4879337623,
+    "retained_unconfirmed_blend1_files": 7,
+    "retained_unconfirmed_blend1_bytes": 16525794,
+    "root_working_tree_protected_entries": 23,
+    "root_working_tree_modified_tracked": 5,
+    "root_working_tree_untracked_preserved": 18
+  },
+  "source_evidence": [
+    "evidence/WORKTREE_CLEANUP_ACTIONS.json",
+    "evidence/ROOT_CLEANUP_ACTIONS.json",
+    "evidence/EXTERNAL_RESIDUAL_ACTIONS.json",
+    "evidence/FILE_TRANSFER_HASH_REPORT.json",
+    "evidence/deleted_intermediate_files_manifest.json",
+    "evidence/pre_cleanup_snapshot.json",
+    "evidence/post_cleanup_snapshot.json",
+    "STORAGE_AUDIT.json",
+    "PRESERVED_ASSETS_MANIFEST.json"
+  ],
+  "worktree_actions": [
+    {
+      "worktree": "stage25-archive01-test-wt",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage25-archive01-test-wt",
+      "branch": "HEAD(detached)",
+      "head_before": "147962d6ec9fe6f97a5e42a59ecae8113a53e1e1",
+      "bytes_before": 507267348,
+      "files_before": 3640,
+      "dirty_entries_before": 15,
+      "rescue_ref": "rescue/stage25-archive01-test-wt-147962d6",
+      "rescued_files": 15,
+      "ignored_removed": [
+        {
+          "kind": "chrome_cdp_profile_cache",
+          "files": 204,
+          "bytes": 17867273
+        },
+        {
+          "kind": "blender_backup_matches_HEAD_blob",
+          "files": 1,
+          "bytes": 12645437
+        }
+      ],
+      "restored_tracked_files": [
+        "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+        "experiments/BridgeFoundation01/logs/stage25_blender_check.log",
+        "experiments/BridgeFoundation01/logs/stage25_browser_qa.log",
+        "experiments/BridgeFoundation01/logs/stage25_document_check.log",
+        "experiments/BridgeFoundation01/logs/stage25_extra_tests.log",
+        "experiments/BridgeFoundation01/logs/stage25_model_checks.log",
+        "experiments/BridgeFoundation01/renders/stage25/views/CMP_animation_t6.5.png",
+        "experiments/BridgeFoundation01/renders/stage25/views/ENVU_standard_overview.png",
+        "experiments/BridgeFoundation01/renders/stage25/views/ENVV_standard_overview.png",
+        "experiments/BridgeFoundation01/validation/stage25_blender_geometry_report.json",
+        "experiments/BridgeFoundation01/validation/stage25_browser_qa_report.json",
+        "experiments/BridgeFoundation01/validation/stage25_document_check_report.json",
+        "experiments/BridgeFoundation01/validation/stage25_extra_tests.json",
+        "experiments/BridgeFoundation01/validation/stage25_model_structure_checks.json",
+        "experiments/Stage25ReviewFix01/evidence/stage25_fix01_tests_report.json"
+      ],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path> (after rescue verification and targeted git restore)",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "147962d6ec9fe6f97a5e42a59ecae8113a53e1e1",
+      "head_reachable_after": "refs/heads/rescue/stage25-archive01-test-wt-147962d6"
+    },
+    {
+      "worktree": "stage25-archive01-test2-wt",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage25-archive01-test2-wt",
+      "branch": "HEAD(detached)",
+      "head_before": "d000e845435e266e7eb1a228f9cfac1be06d90b7",
+      "bytes_before": 477526032,
+      "files_before": 3457,
+      "dirty_entries_before": 4,
+      "rescue_ref": "rescue/stage25-archive01-test2-wt-d000e845",
+      "rescued_files": 4,
+      "ignored_removed": [],
+      "restored_tracked_files": [
+        "experiments/BridgeFoundation01/logs/stage25_document_check.log",
+        "experiments/BridgeFoundation01/validation/stage25_document_check_report.json",
+        "experiments/Stage25ReviewFix01/evidence/stage25_fix01_tests_report.json"
+      ],
+      "removed_untracked_files": [
+        {
+          "path": "stage25_final_precheck.json",
+          "bytes": 5187,
+          "sha256": "d10f25497623b801508d8bd9282d3523de7d4b207e8a84a5738bc5d2950f2945"
+        }
+      ],
+      "removal_command": "git -C <root> worktree remove <path> (after rescue verification and targeted git restore)",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "d000e845435e266e7eb1a228f9cfac1be06d90b7",
+      "head_reachable_after": "refs/heads/rescue/stage25-archive01-test2-wt-d000e845"
+    },
+    {
+      "worktree": "stage25-archive01-verify-wt",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage25-archive01-verify-wt",
+      "branch": "HEAD(detached)",
+      "head_before": "8bf328994d8c024d49f0d32062cf1129d49fd131",
+      "bytes_before": 477521291,
+      "files_before": 3456,
+      "dirty_entries_before": 0,
+      "rescue_ref": null,
+      "rescued_files": 0,
+      "ignored_removed": [],
+      "restored_tracked_files": [],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path>",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "8bf328994d8c024d49f0d32062cf1129d49fd131",
+      "head_reachable_after": "remote branches containing 8bf328994d8c024d49f0d32062cf1129d49fd131: origin/archive/stage25-bridge-foundation-01"
+    },
+    {
+      "worktree": "stage25-archive01-verify-wt2",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage25-archive01-verify-wt2",
+      "branch": "HEAD(detached)",
+      "head_before": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "bytes_before": 476192748,
+      "files_before": 3456,
+      "dirty_entries_before": 0,
+      "rescue_ref": null,
+      "rescued_files": 0,
+      "ignored_removed": [],
+      "restored_tracked_files": [],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path>",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "head_reachable_after": "remote branches containing 0deb0e13a17fe498653f23408901c6418c5f27a3: origin/archive/stage25-bridge-foundation-01"
+    },
+    {
+      "worktree": "stage25-archive01-wt",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage25-archive01-wt",
+      "branch": "archive/stage25-bridge-foundation-01",
+      "head_before": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "bytes_before": 477506940,
+      "files_before": 3456,
+      "dirty_entries_before": 0,
+      "rescue_ref": null,
+      "rescued_files": 0,
+      "ignored_removed": [],
+      "restored_tracked_files": [],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path> (after rescue verification and targeted git restore)",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "head_reachable_after": "refs/heads/archive/stage25-bridge-foundation-01"
+    },
+    {
+      "worktree": "stage25-fix01-wt",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage25-fix01-wt",
+      "branch": "audit/stage25-review-fix-01",
+      "head_before": "c6724800350ec4b1cc909396a5e24240e6b4f1e6",
+      "bytes_before": 468168516,
+      "files_before": 3355,
+      "dirty_entries_before": 0,
+      "rescue_ref": null,
+      "rescued_files": 0,
+      "ignored_removed": [],
+      "restored_tracked_files": [],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path> (after rescue verification and targeted git restore)",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "c6724800350ec4b1cc909396a5e24240e6b4f1e6",
+      "head_reachable_after": "refs/heads/audit/stage25-review-fix-01"
+    },
+    {
+      "worktree": "stage25-review-wt",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage25-review-wt",
+      "branch": "audit/stage25-independent-review-01",
+      "head_before": "37ba6467b851981ea9fb8cd61ce06ce1b90c3ea6",
+      "bytes_before": 467542439,
+      "files_before": 3331,
+      "dirty_entries_before": 0,
+      "rescue_ref": null,
+      "rescued_files": 0,
+      "ignored_removed": [],
+      "restored_tracked_files": [],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path> (after rescue verification and targeted git restore)",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "37ba6467b851981ea9fb8cd61ce06ce1b90c3ea6",
+      "head_reachable_after": "refs/heads/audit/stage25-independent-review-01"
+    },
+    {
+      "worktree": "stage25-review02-test-wt",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage25-review02-test-wt",
+      "branch": "HEAD(detached)",
+      "head_before": "c6724800350ec4b1cc909396a5e24240e6b4f1e6",
+      "bytes_before": 584708763,
+      "files_before": 4206,
+      "dirty_entries_before": 19,
+      "rescue_ref": null,
+      "rescued_files": 19,
+      "ignored_removed": [
+        {
+          "kind": "chrome_cdp_profile_cache",
+          "files": 584,
+          "bytes": 68108100
+        },
+        {
+          "kind": "blender_backup_matches_HEAD_blob",
+          "files": 1,
+          "bytes": 12645437
+        },
+        {
+          "kind": "intermediate_animation_frames_formal_mp4_archived",
+          "files": 266,
+          "bytes": 35988260
+        }
+      ],
+      "restored_tracked_files": [
+        "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+        "experiments/BridgeFoundation01/assets/stage25_model_dump.json",
+        "experiments/BridgeFoundation01/logs/stage25_blender_check.log",
+        "experiments/BridgeFoundation01/logs/stage25_browser_qa.log",
+        "experiments/BridgeFoundation01/logs/stage25_document_check.log",
+        "experiments/BridgeFoundation01/logs/stage25_export_model_dump.log",
+        "experiments/BridgeFoundation01/logs/stage25_extra_tests.log",
+        "experiments/BridgeFoundation01/logs/stage25_model_checks.log",
+        "experiments/BridgeFoundation01/logs/stage25_video.log",
+        "experiments/BridgeFoundation01/renders/stage25/views/CMP_animation_t6.5.png",
+        "experiments/BridgeFoundation01/renders/stage25/views/ENVU_standard_overview.png",
+        "experiments/BridgeFoundation01/renders/stage25/views/ENVV_standard_overview.png",
+        "experiments/BridgeFoundation01/validation/stage25_blender_geometry_report.json",
+        "experiments/BridgeFoundation01/validation/stage25_browser_qa_report.json",
+        "experiments/BridgeFoundation01/validation/stage25_document_check_report.json",
+        "experiments/BridgeFoundation01/validation/stage25_extra_tests.json",
+        "experiments/BridgeFoundation01/validation/stage25_model_structure_checks.json",
+        "experiments/BridgeFoundation01/validation/stage25_video_report.json",
+        "experiments/Stage25ReviewFix01/evidence/stage25_fix01_tests_report.json"
+      ],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path>",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "c6724800350ec4b1cc909396a5e24240e6b4f1e6",
+      "head_reachable_after": "remote branches containing c6724800350ec4b1cc909396a5e24240e6b4f1e6: origin/archive/stage25-bridge-foundation-01,   origin/audit/stage25-independent-review-02,   origin/audit/stage25-review-fix-01"
+    },
+    {
+      "worktree": "stage25-review02-wt",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage25-review02-wt",
+      "branch": "audit/stage25-independent-review-02",
+      "head_before": "e062df6bbb65f604b4815eb2c83dd9c250714d43",
+      "bytes_before": 476725770,
+      "files_before": 3433,
+      "dirty_entries_before": 0,
+      "rescue_ref": null,
+      "rescued_files": 0,
+      "ignored_removed": [],
+      "restored_tracked_files": [],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path> (after rescue verification and targeted git restore)",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "e062df6bbb65f604b4815eb2c83dd9c250714d43",
+      "head_reachable_after": "refs/heads/audit/stage25-independent-review-02"
+    },
+    {
+      "worktree": "archive-stage24-sync-01",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\archive-stage24-sync-01",
+      "branch": "archive/stage24-bridge-foundation-01",
+      "head_before": "7d619ea0531f01777b3410d651f2c0c25429edde",
+      "bytes_before": 447998352,
+      "files_before": 3329,
+      "dirty_entries_before": 0,
+      "rescue_ref": null,
+      "rescued_files": 0,
+      "ignored_removed": [],
+      "restored_tracked_files": [],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path> (after rescue verification and targeted git restore)",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "7d619ea0531f01777b3410d651f2c0c25429edde",
+      "head_reachable_after": "refs/heads/archive/stage24-bridge-foundation-01"
+    },
+    {
+      "worktree": "stage24-archive-fix01",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage24-archive-fix01",
+      "branch": "fix/stage24-archive-fix-01",
+      "head_before": "d301bb870afce1f7a9c872f3e8be38b3d363982e",
+      "bytes_before": 447990539,
+      "files_before": 3329,
+      "dirty_entries_before": 0,
+      "rescue_ref": null,
+      "rescued_files": 0,
+      "ignored_removed": [],
+      "restored_tracked_files": [],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path> (after rescue verification and targeted git restore)",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "d301bb870afce1f7a9c872f3e8be38b3d363982e",
+      "head_reachable_after": "refs/heads/fix/stage24-archive-fix-01"
+    },
+    {
+      "worktree": "stage24-finalize-storage-migration01",
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage24-finalize-storage-migration01",
+      "branch": "fix/stage24-finalize-and-storage-migration-01",
+      "head_before": "fd30ac5097db727e86307c9c4c0514dbdd509aed",
+      "bytes_before": 462063676,
+      "files_before": 3468,
+      "dirty_entries_before": 0,
+      "rescue_ref": null,
+      "rescued_files": 0,
+      "ignored_removed": [],
+      "restored_tracked_files": [],
+      "removed_untracked_files": [],
+      "removal_command": "git -C <root> worktree remove <path> (after rescue verification and targeted git restore)",
+      "removed": true,
+      "path_after_exists": false,
+      "branch_after_head": "fd30ac5097db727e86307c9c4c0514dbdd509aed",
+      "head_reachable_after": "refs/heads/fix/stage24-finalize-and-storage-migration-01"
+    }
+  ],
+  "root_actions": [
+    {
+      "category": "runtime_profile_cache",
+      "path_type": "directory",
+      "path": "tools/DoubaoWorkFoundation02/.local",
+      "files": 7345,
+      "bytes": 1540028050,
+      "reason": "Agent runtime/browser/node dependency state under .local; regenerable cache/runtime profile. Small unique agent-work rescue verified first.",
+      "evidence": "FILE_TRANSFER_HASH_REPORT.json",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "runtime_profile_cache",
+      "path_type": "directory",
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-02/.local",
+      "files": 20315,
+      "bytes": 472872888,
+      "reason": "Agent runtime/browser/node dependency state under .local; regenerable cache/runtime profile. Small unique agent-work rescue verified first.",
+      "evidence": "FILE_TRANSFER_HASH_REPORT.json",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_junction_link",
+      "path_type": "junction",
+      "path": "experiments/ArchitectureFoundation06/node_modules",
+      "files": 0,
+      "bytes": 0,
+      "target": "experiments/ArchitectureFoundation05/node_modules",
+      "reason": "Junction points to ArchitectureFoundation05/node_modules; removed link only without deleting shared target.",
+      "evidence": "pre_cleanup_snapshot.json symlinks count=4; target retained until later step",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_junction_link",
+      "path_type": "junction",
+      "path": "experiments/ArchitectureFoundation07/node_modules",
+      "files": 0,
+      "bytes": 0,
+      "target": "experiments/ArchitectureFoundation05/node_modules",
+      "reason": "Junction points to ArchitectureFoundation05/node_modules; removed link only without deleting shared target.",
+      "evidence": "pre_cleanup_snapshot.json symlinks count=4; target retained until later step",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_junction_link",
+      "path_type": "junction",
+      "path": "experiments/BridgeFoundation01/node_modules",
+      "files": 0,
+      "bytes": 0,
+      "target": "experiments/ArchitectureFoundation05/node_modules",
+      "reason": "Junction points to ArchitectureFoundation05/node_modules; removed link only without deleting shared target.",
+      "evidence": "pre_cleanup_snapshot.json symlinks count=4; target retained until later step",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_junction_link",
+      "path_type": "junction",
+      "path": "experiments/TerrainFoundation10/visualization/remotion/node_modules",
+      "files": 0,
+      "bytes": 0,
+      "target": "experiments/ArchitectureFoundation05/node_modules",
+      "reason": "Junction points to ArchitectureFoundation05/node_modules; removed link only without deleting shared target.",
+      "evidence": "pre_cleanup_snapshot.json symlinks count=4; target retained until later step",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation05/node_modules",
+      "files": 15186,
+      "bytes": 536319841,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "experiments/HyperFramesRuntimeValidation01/node_modules",
+      "files": 5694,
+      "bytes": 114498860,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "artifacts/TC-001/node_modules",
+      "files": 4536,
+      "bytes": 91435173,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "experiments/MechanicalPhysicsInteraction01/node_modules",
+      "files": 88,
+      "bytes": 62575824,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "tools/ScultaFoundation01/.sculta-env/node_modules",
+      "files": 1003,
+      "bytes": 33599857,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "node_modules_dependency",
+      "path_type": "directory",
+      "path": "experiments/MechanicalMultiMechanismPhysics01/node_modules",
+      "files": 55,
+      "bytes": 15039046,
+      "reason": "Regenerable Node dependency/build cache directory excluded from Git; source package manifests retained.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSceneAutoAssembly01/reusable/__pycache__",
+      "files": 10,
+      "bytes": 350463,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSceneTransferValidation01/transfer/__pycache__",
+      "files": 5,
+      "bytes": 65016,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSceneAutoAssembly01/scripts/__pycache__",
+      "files": 2,
+      "bytes": 64479,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSpatialAssembly01/reusable/spatial_validation/__pycache__",
+      "files": 3,
+      "bytes": 62873,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation06/tests/__pycache__",
+      "files": 1,
+      "bytes": 61285,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/TerrainFoundation08/visualization/blender/__pycache__",
+      "files": 1,
+      "bytes": 44490,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalCamFollower01/reusable/__pycache__",
+      "files": 4,
+      "bytes": 41028,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalGearPair01/reusable/__pycache__",
+      "files": 4,
+      "bytes": 39406,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalWhitworthQuickReturn01/reusable/__pycache__",
+      "files": 4,
+      "bytes": 29355,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalToggleLinkage01/reusable/__pycache__",
+      "files": 4,
+      "bytes": 27399,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalSpatialAssembly01/reusable/assembly_structure/__pycache__",
+      "files": 1,
+      "bytes": 22756,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "tools/ScultaFoundation03/geometry/bearing-housing-01/scripts/__pycache__",
+      "files": 4,
+      "bytes": 12494,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "python_bytecode_cache",
+      "path_type": "directory",
+      "path": "tools/ScultaFoundation03/geometry/flange-01/scripts/__pycache__",
+      "files": 1,
+      "bytes": 5035,
+      "reason": "Python __pycache__ bytecode cache; regenerable from source.",
+      "evidence": "STORAGE_AUDIT.json cache_dirs python_cache",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/CinematicAirlock01/frames",
+      "files": 360,
+      "bytes": 979959718,
+      "reason": "Ignored full PNG sequence, explicitly rebuildable per README; formal MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalMotion01/frames",
+      "files": 240,
+      "bytes": 624973211,
+      "reason": "Ignored full PNG sequence, explicitly rebuildable per README; formal MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalHingePiston01/frames",
+      "files": 192,
+      "bytes": 190739005,
+      "reason": "Ignored PNG sequence; formal MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalFourBar01/frames",
+      "files": 192,
+      "bytes": 156876576,
+      "reason": "Ignored PNG sequence; README states frames/ are local intermediate files; formal MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalScenePlanningLayout01/renders/CASE_A",
+      "files": 144,
+      "bytes": 130495386,
+      "reason": "Full PNG sequence explicitly documented as regenerable intermediate in .gitignore; MP4 deliverables tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalScenePlanningLayout01/renders/CASE_B",
+      "files": 144,
+      "bytes": 133412951,
+      "reason": "Full PNG sequence explicitly documented as regenerable intermediate in .gitignore; MP4 deliverables tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/HyperFramesSeekableAnimation01/renders/frames",
+      "files": 144,
+      "bytes": 31541699,
+      "reason": "Ignored intermediate frames; keyframes + MP4 tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/MechanicalMultiMechanismPhysics01/renders/frames",
+      "files": 144,
+      "bytes": 14506086,
+      "reason": "Ignored intermediate frames; MP4/contact sheet/keyframes tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation01/renders/frames",
+      "files": 120,
+      "bytes": 14423293,
+      "reason": "Ignored intermediate frames; MP4/keyframes tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation02/renders/frames",
+      "files": 180,
+      "bytes": 24916746,
+      "reason": "Ignored intermediate PNG sequence, .gitignore states regenerable; keyframes + MP4 + manifest tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation03/renders/frames",
+      "files": 240,
+      "bytes": 18928798,
+      "reason": "Ignored intermediate PNG sequence, .gitignore states regenerable; keyframes + MP4 + manifest tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation04/renders/frames",
+      "files": 240,
+      "bytes": 18502551,
+      "reason": "Ignored intermediate PNG sequence, .gitignore states regenerable; keyframes + MP4 + manifest tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "chrome_browser_profile_cache",
+      "path_type": "directory",
+      "path": "experiments/ArchitectureFoundation03/logs/.chrome-smoke",
+      "files": 425,
+      "bytes": 30083923,
+      "reason": "Ignored temporary Chrome profile cache; ignored by .gitignore line 72.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "chrome_browser_profile_cache",
+      "path_type": "directory",
+      "path": "experiments/MechanicalPhysicsInteraction01/logs/.chrome-profile",
+      "files": 189,
+      "bytes": 15310965,
+      "reason": "Temporary Chrome profile cache inside logs; ignored by repository rules; actual log files retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "directory",
+      "path": "experiments/BridgeFoundation01/renders/stage25/frames",
+      "files": 266,
+      "bytes": 35988260,
+      "reason": "Ignored Stage25 intermediate animation frames; archived MP4s tracked.",
+      "evidence": "deleted_intermediate_files_manifest.json + .gitignore + README",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "production_intermediate_render",
+      "path_type": "ignored_files_only",
+      "path": "production/TheLastSignal/02_Render",
+      "files": 2195,
+      "bytes": 1831780549,
+      "reason": "Ignored frame sequences, low-res drafts and scratch renders; .gitignore states render.mjs reproducible; final MP4 + 51 tracked QC assets retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "ignored_files_only",
+      "path": "experiments/MechanicalSceneTransferValidation01/renders",
+      "files": 450,
+      "bytes": 317809706,
+      "reason": "Ignored detail/main PNG sequences per root .gitignore; tracked MP4 and contact sheet retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "intermediate_frames",
+      "path_type": "ignored_files_only",
+      "path": "experiments/MechanicalSceneAutoAssembly01/renders",
+      "files": 384,
+      "bytes": 260387265,
+      "reason": "Ignored main/detail PNG sequences explicitly regenerable per .gitignore/README; MP4 + contact sheet retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "intermediate_plates",
+      "path_type": "ignored_files_only",
+      "path": "experiments/ArchitectureFoundation05/renders/plates",
+      "files": 360,
+      "bytes": 28572399,
+      "reason": "Ignored per-frame JPEG plates, root .gitignore states regenerable via render_plates.mjs; tracked deliverables retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "intermediate_plates",
+      "path_type": "ignored_files_only",
+      "path": "experiments/ArchitectureFoundation06/renders/plates",
+      "files": 361,
+      "bytes": 6961542,
+      "reason": "Ignored per-frame JPEG plates, root .gitignore states regenerable; tracked deliverables retained.",
+      "evidence": "deleted_intermediate_files_manifest.json + git ignored list",
+      "status": "deleted",
+      "path_after_exists": "partially: ignored files removed; tracked assets and parent directory retained"
+    },
+    {
+      "category": "blender_backup_duplicate_history",
+      "path_type": "file",
+      "path": "experiments/ArchitectureFoundation06/assets/basement_library.blend1",
+      "files": 1,
+      "bytes": 7493059,
+      "reason": "Blender .blend1 automatic backup equals historical Git blob (Matches historical Git blob 64e9277d47); recoverable from Git history.",
+      "evidence": "evidence/root_ignored_scan.json + historical git blob verification",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "blender_backup_duplicate_history",
+      "path_type": "file",
+      "path": "experiments/TerrainFoundation01/assets/TERRAIN01_stage26_library.blend1",
+      "files": 1,
+      "bytes": 2015392,
+      "reason": "Blender .blend1 automatic backup equals historical Git blob (Matches historical Git blob 9186560916); recoverable from Git history.",
+      "evidence": "evidence/root_ignored_scan.json + historical git blob verification",
+      "status": "deleted",
+      "path_after_exists": false
+    },
+    {
+      "category": "blender_backup_duplicate_history",
+      "path_type": "file",
+      "path": "experiments/TerrainFoundation02/assets/TERRAIN02_stage27_library.blend1",
+      "files": 1,
+      "bytes": 3658543,
+      "reason": "Blender .blend1 automatic backup equals historical Git blob (Matches historical Git blob 089e093955); recoverable from Git history.",
+      "evidence": "evidence/root_ignored_scan.json + historical git blob verification",
+      "status": "deleted",
+      "path_after_exists": false
+    }
+  ],
+  "external_residual_actions": {
+    "schema": "project-storage-cleanup-external-residual-actions-v1",
+    "generated_at_utc": "2026-12-20T07:39:03.254Z",
+    "scope_note": "Scan covered C/D/E/F root candidates, E:/Temp (system TEMP/TMP), C: user temp, Desktop/Downloads/Documents top-level plus likely roots, and exact former E:/stage25-* paths. Only confirmed/project-plausible residuals found are listed here; generic system temp files unrelated to the repository were not modified.",
+    "transfers": [
+      {
+        "source_path": "E:/Temp/bridge_scene_8892_autosave.blend",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\bridge_scene_8892_autosave.blend",
+        "bytes": 1885908,
+        "sha256_before": "b3ab0251102a3fa903e21e3d96b8ba42acc0252b108b1745bc10525614e1d287",
+        "sha256_after": "b3ab0251102a3fa903e21e3d96b8ba42acc0252b108b1745bc10525614e1d287",
+        "match": true,
+        "note": "Project-related Blender autosave found in system TEMP on E:; preserved before removing E: copy."
+      },
+      {
+        "source_path": "E:/Temp/quit.blend",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\quit.blend",
+        "bytes": 1886992,
+        "sha256_before": "d7738ba97bd197e6c21b4218c0655609a4b27fe1202055805df5189b8a3c1461",
+        "sha256_after": "d7738ba97bd197e6c21b4218c0655609a4b27fe1202055805df5189b8a3c1461",
+        "match": true,
+        "note": "Project-related Blender quit.blend found in system TEMP on E:; preserved before removing E: copy."
+      },
+      {
+        "source_path": "E:/Temp/remotion-v4.0.550-assets8a9rhska3e/remotion-assets-dir/638791280798614.mp4",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\remotion-assets-dir\\638791280798614.mp4",
+        "bytes": 2966537,
+        "sha256_before": "8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73",
+        "sha256_after": "8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73",
+        "match": true,
+        "note": "Remotion temp asset found in E:/Temp; three identical copies detected; one canonical copy preserved in task evidence."
+      },
+      {
+        "source_path": "E:/Temp/tmp.D1TRVY9zZt/err.txt",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.D1TRVY9zZt\\err.txt",
+        "bytes": 151,
+        "sha256_before": "50b33890c637ebabefa27d5d47e5f3b816287d02771614787577d1466adcf0dc",
+        "sha256_after": "50b33890c637ebabefa27d5d47e5f3b816287d02771614787577d1466adcf0dc",
+        "match": true,
+        "note": "Sculta/project geometry temp output found in E:/Temp; preserved before removing E: copy."
+      },
+      {
+        "source_path": "E:/Temp/tmp.D1TRVY9zZt/out.txt",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.D1TRVY9zZt\\out.txt",
+        "bytes": 4741,
+        "sha256_before": "ac8c0a8305c902d36a96d198581ddbf6204d4e38217836a2a4ade4f7f3ced4e3",
+        "sha256_after": "ac8c0a8305c902d36a96d198581ddbf6204d4e38217836a2a4ade4f7f3ced4e3",
+        "match": true,
+        "note": "Sculta/project geometry temp output found in E:/Temp; preserved before removing E: copy."
+      },
+      {
+        "source_path": "E:/Temp/tmp.D1TRVY9zZt/noscene.glb",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.D1TRVY9zZt\\noscene.glb",
+        "bytes": 51396,
+        "sha256_before": "e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89",
+        "sha256_after": "e5087d3ffc9a6dc0bd0f30c00889ba879b9ba649ca578ac3458b19b21a13af89",
+        "match": true,
+        "note": "Sculta/project geometry temp output found in E:/Temp; preserved before removing E: copy."
+      },
+      {
+        "source_path": "E:/Temp/tmp.hgCuP9yrgc/full_a/field_manifest.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.hgCuP9yrgc\\full_a\\field_manifest.json",
+        "bytes": 1334,
+        "sha256_before": "379c5598402b76a821dbae957b9c9bac08e6066c93b18c7546f145aa16fefcff",
+        "sha256_after": "379c5598402b76a821dbae957b9c9bac08e6066c93b18c7546f145aa16fefcff",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.hgCuP9yrgc/full_a/simulation_result.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.hgCuP9yrgc\\full_a\\simulation_result.json",
+        "bytes": 129530,
+        "sha256_before": "909f4ffbb86ff8ad3b5f7279437587954fbbf4332b049fc945f82c3719eb0f93",
+        "sha256_after": "909f4ffbb86ff8ad3b5f7279437587954fbbf4332b049fc945f82c3719eb0f93",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.hgCuP9yrgc/m1_a/field_manifest.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.hgCuP9yrgc\\m1_a\\field_manifest.json",
+        "bytes": 1334,
+        "sha256_before": "379c5598402b76a821dbae957b9c9bac08e6066c93b18c7546f145aa16fefcff",
+        "sha256_after": "379c5598402b76a821dbae957b9c9bac08e6066c93b18c7546f145aa16fefcff",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.hgCuP9yrgc/m1_a/simulation_result.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.hgCuP9yrgc\\m1_a\\simulation_result.json",
+        "bytes": 41378,
+        "sha256_before": "21c07b7484712ad4f28e6c68d67e1c88c9ba855a2e525de67b8603c1022b9746",
+        "sha256_after": "21c07b7484712ad4f28e6c68d67e1c88c9ba855a2e525de67b8603c1022b9746",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.hgCuP9yrgc/m6_run1.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.hgCuP9yrgc\\m6_run1.json",
+        "bytes": 1135,
+        "sha256_before": "ef56a2d421146dd4412f30fe73afe07421f95c796e235c86221738a5d56eeea5",
+        "sha256_after": "ef56a2d421146dd4412f30fe73afe07421f95c796e235c86221738a5d56eeea5",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.hgCuP9yrgc/m6_run2.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.hgCuP9yrgc\\m6_run2.json",
+        "bytes": 1135,
+        "sha256_before": "ef56a2d421146dd4412f30fe73afe07421f95c796e235c86221738a5d56eeea5",
+        "sha256_after": "ef56a2d421146dd4412f30fe73afe07421f95c796e235c86221738a5d56eeea5",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.hgCuP9yrgc/viz1.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.hgCuP9yrgc\\viz1.json",
+        "bytes": 1061254,
+        "sha256_before": "7ce9270cc88ede7c6ff5097f1360bf45b95bfd38a4df950d8624267eda4e8ef0",
+        "sha256_after": "7ce9270cc88ede7c6ff5097f1360bf45b95bfd38a4df950d8624267eda4e8ef0",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.hgCuP9yrgc/viz2.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.hgCuP9yrgc\\viz2.json",
+        "bytes": 1061254,
+        "sha256_before": "7ce9270cc88ede7c6ff5097f1360bf45b95bfd38a4df950d8624267eda4e8ef0",
+        "sha256_after": "7ce9270cc88ede7c6ff5097f1360bf45b95bfd38a4df950d8624267eda4e8ef0",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.xXYdx1EliR/full_a/field_manifest.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.xXYdx1EliR\\full_a\\field_manifest.json",
+        "bytes": 1334,
+        "sha256_before": "379c5598402b76a821dbae957b9c9bac08e6066c93b18c7546f145aa16fefcff",
+        "sha256_after": "379c5598402b76a821dbae957b9c9bac08e6066c93b18c7546f145aa16fefcff",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.xXYdx1EliR/full_a/simulation_result.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.xXYdx1EliR\\full_a\\simulation_result.json",
+        "bytes": 129530,
+        "sha256_before": "909f4ffbb86ff8ad3b5f7279437587954fbbf4332b049fc945f82c3719eb0f93",
+        "sha256_after": "909f4ffbb86ff8ad3b5f7279437587954fbbf4332b049fc945f82c3719eb0f93",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.xXYdx1EliR/m1_a/field_manifest.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.xXYdx1EliR\\m1_a\\field_manifest.json",
+        "bytes": 1334,
+        "sha256_before": "379c5598402b76a821dbae957b9c9bac08e6066c93b18c7546f145aa16fefcff",
+        "sha256_after": "379c5598402b76a821dbae957b9c9bac08e6066c93b18c7546f145aa16fefcff",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.xXYdx1EliR/m1_a/simulation_result.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.xXYdx1EliR\\m1_a\\simulation_result.json",
+        "bytes": 41378,
+        "sha256_before": "21c07b7484712ad4f28e6c68d67e1c88c9ba855a2e525de67b8603c1022b9746",
+        "sha256_after": "21c07b7484712ad4f28e6c68d67e1c88c9ba855a2e525de67b8603c1022b9746",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.xXYdx1EliR/m6_run1.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.xXYdx1EliR\\m6_run1.json",
+        "bytes": 1135,
+        "sha256_before": "5405c24b98c9a440901d9186cfe726ba42246acf98060bb49974ccff554e4d7b",
+        "sha256_after": "5405c24b98c9a440901d9186cfe726ba42246acf98060bb49974ccff554e4d7b",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.xXYdx1EliR/m6_run2.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.xXYdx1EliR\\m6_run2.json",
+        "bytes": 1135,
+        "sha256_before": "5405c24b98c9a440901d9186cfe726ba42246acf98060bb49974ccff554e4d7b",
+        "sha256_after": "5405c24b98c9a440901d9186cfe726ba42246acf98060bb49974ccff554e4d7b",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.xXYdx1EliR/viz1.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.xXYdx1EliR\\viz1.json",
+        "bytes": 1093415,
+        "sha256_before": "dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960",
+        "sha256_after": "dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      },
+      {
+        "source_path": "E:/Temp/tmp.xXYdx1EliR/viz2.json",
+        "destination_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\project-storage-cleanup-01\\experiments\\ProjectStorageCleanup01\\evidence\\external_residual_rescued\\E_Temp\\tmp.xXYdx1EliR\\viz2.json",
+        "bytes": 1093415,
+        "sha256_before": "dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960",
+        "sha256_after": "dd1a32a933e5923970bfe866cea3e22efa9573077ad67145b624e9706af30960",
+        "match": true,
+        "note": "Project-related TerrainFoundation08 simulation test temp output found in E:/Temp; migrated to G: task evidence before removing original."
+      }
+    ],
+    "remotion_duplicate_sources_verified": [
+      {
+        "path": "E:/Temp/remotion-v4.0.550-assets8a9rhska3e/remotion-assets-dir/638791280798614.mp4",
+        "bytes": 2966537,
+        "sha256": "8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73",
+        "matches_canonical": true
+      },
+      {
+        "path": "E:/Temp/remotion-v4.0.550-assets9r64kg18mj/remotion-assets-dir/638791280798614.mp4",
+        "bytes": 2966537,
+        "sha256": "8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73",
+        "matches_canonical": true
+      },
+      {
+        "path": "E:/Temp/remotion-v4.0.550-assetsvdfg7uqqms/remotion-assets-dir/638791280798614.mp4",
+        "bytes": 2966537,
+        "sha256": "8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73",
+        "matches_canonical": true
+      }
+    ],
+    "removed_from_non_project_disks": [
+      {
+        "path": "E:/Temp/bridge_scene_8892_autosave.blend",
+        "note": "Removed after verified rescue to G: task evidence."
+      },
+      {
+        "path": "E:/Temp/quit.blend",
+        "note": "Removed after verified rescue to G: task evidence."
+      },
+      {
+        "path": "E:/Temp/remotion-v4.0.550-assets8a9rhska3e",
+        "note": "Removed regenerable Remotion temp asset dir after canonical hash preserved on G:."
+      },
+      {
+        "path": "E:/Temp/remotion-v4.0.550-assets9r64kg18mj",
+        "note": "Removed regenerable Remotion temp asset dir after canonical hash preserved on G:."
+      },
+      {
+        "path": "E:/Temp/remotion-v4.0.550-assetsvdfg7uqqms",
+        "note": "Removed regenerable Remotion temp asset dir after canonical hash preserved on G:."
+      },
+      {
+        "path": "E:/Temp/tmp.D1TRVY9zZt",
+        "note": "Removed after verified rescue to G: task evidence."
+      },
+      {
+        "path": "E:/Temp/codebuddy-lms89/g-mywork-AI-Project-AI代码动画与3D影视制作知识库",
+        "note": "Removed empty project-specific CodeBuddy TEMP directory (0 files); parent codebuddy-lms89 runtime root left intact/empty."
+      },
+      {
+        "path": "E:/Temp/tmp.hgCuP9yrgc",
+        "note": "Migrated all project-related simulation outputs to G: task evidence with SHA-256 match; removed original E:/Temp temp directory."
+      },
+      {
+        "path": "E:/Temp/tmp.xXYdx1EliR",
+        "note": "Migrated all project-related simulation outputs to G: task evidence with SHA-256 match; removed original E:/Temp temp directory."
+      },
+      {
+        "path": "E:/Temp/remotion-webpack-bundle-b4uiwj",
+        "note": "Empty regenerable Remotion webpack bundle temp directory; zero files, removed."
+      },
+      {
+        "path": "E:/Temp/remotion-webpack-bundle-iEOo2w",
+        "note": "Empty regenerable Remotion webpack bundle temp directory; zero files, removed."
+      },
+      {
+        "path": "E:/Temp/remotion-webpack-bundle-LvYjoQ",
+        "note": "Empty regenerable Remotion webpack bundle temp directory; zero files, removed."
+      },
+      {
+        "path": "E:/Temp/remotion-webpack-bundle-wC66fx",
+        "note": "Empty regenerable Remotion webpack bundle temp directory; zero files, removed."
+      }
+    ],
+    "project_related_residual_files_after": 0,
+    "additional_migration_round": {
+      "executed_at_utc": "2026-12-20T07:41:18.789Z",
+      "reason": "Final targeted E:/Temp rescan found project-related TerrainFoundation08 simulation outputs in tmp.* and empty remotion-webpack-bundle temp dirs.",
+      "transferred_files": 16,
+      "transferred_bytes": 4661030,
+      "all_hashes_match": true
+    }
+  },
+  "deleted_intermediate_manifest_summary": {
+    "files": 6973,
+    "bytes": 4879337623
+  },
+  "file_transfer_hash_summary": {
+    "transfer_count": 43,
+    "total_bytes": 32423649,
+    "all_hashes_match": true,
+    "stage25_dirty_or_untracked_files": 38,
+    "runtime_agent_work_files": 5
+  },
+  "retained_unconfirmed_items": [
+    {
+      "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage24_library.blend1",
+      "bytes": 4898251,
+      "sha256": "91cfa633bf4502d869e21446df0b2489ba567aa55f637cf0bb3767de528c13ab",
+      "reason": "Unique .blend1 does not match current .blend or any historical Git blob for the same path; retained rather than deleted without confirmation."
+    },
+    {
+      "path": "experiments/MechanicalSceneAutoAssembly01/blend/MechanicalSceneAutoAssembly01.blend1",
+      "bytes": 3971629,
+      "sha256": "727c771170b6554e0b38d7b8385ad8d23ee1643d65734953f5c0e5115df621c2",
+      "reason": "Unique .blend1 does not match current .blend or any historical Git blob for the same path; retained rather than deleted without confirmation."
+    },
+    {
+      "path": "experiments/MechanicalScenePlanningLayout01/blend/CASE_A.blend1",
+      "bytes": 1092382,
+      "sha256": "7471abb613fceaa140a5bc15b6dae605a1a8915fbed02922036113333d321f23",
+      "reason": "Unique .blend1 does not match current .blend or any historical Git blob for the same path; retained rather than deleted without confirmation."
+    },
+    {
+      "path": "experiments/MechanicalScenePlanningLayout01/blend/CASE_B.blend1",
+      "bytes": 1063147,
+      "sha256": "ed3bd75540db045e339f9af4825a1c83b6b38033b62efe6211d372f712dbc9e3",
+      "reason": "Unique .blend1 does not match current .blend or any historical Git blob for the same path; retained rather than deleted without confirmation."
+    },
+    {
+      "path": "experiments/MechanicalSceneTransferValidation01/blend/MechanicalSceneTransferValidation01.blend1",
+      "bytes": 4234854,
+      "sha256": "e2cf13fe47d3b7cc38cd1d9c0dc2235b4f5119b56f0479e09cf41b0da73cfb28",
+      "reason": "Unique .blend1 does not match current .blend or any historical Git blob for the same path; retained rather than deleted without confirmation."
+    },
+    {
+      "path": "experiments/TerrainFoundation09/outputs/blender/stage34_coast.blend1",
+      "bytes": 546715,
+      "sha256": "ecca276b72228a8ec6ef4534a87c3bdff7b167f8197c2d2e920048af9f6e5b31",
+      "reason": "Unique .blend1 does not match current .blend or any historical Git blob for the same path; retained rather than deleted without confirmation."
+    },
+    {
+      "path": "experiments/TerrainFoundation09/outputs/stage34_fix01.blend1",
+      "bytes": 718816,
+      "sha256": "9aa943251e5cf776ea2259866ccd742bb0a606e8eb95579eae4305bb41a10f10",
+      "reason": "Unique .blend1 does not match current .blend or any historical Git blob for the same path; retained rather than deleted without confirmation."
+    }
+  ],
+  "root_working_tree_untracked_preserved": [
+    {
+      "path": "TASK 状态查询讨论.miora",
+      "bytes": 516,
+      "sha256": "6942ba406391d2150afa32e91bac0c39acb70df4739d1242b3c23409e8c58d24"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-03/evidence/validation_run.json",
+      "bytes": 2914,
+      "sha256": "d48da9897f7878ac23d421c5dd20dc2b9e1e441d7f4c8a56dce49cf3d60ef6a8"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-04-local-exec-01/evidence/validation_run.json",
+      "bytes": 2455,
+      "sha256": "bdaf6ced45f85b335d6040d2cbe787fc1e221aadc43f6b7f3a6c1ec15cfaf630"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-04-local-exec-01/output/flange_model.glb",
+      "bytes": 70520,
+      "sha256": "8b681a2dc840b502fa47b94170d381a83815c76b511286e4511cf07649262837"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-04-local-exec-01/run/exit_code.txt",
+      "bytes": 2,
+      "sha256": "9a271f2a916b0b6ee6cecb2426f0b3206ef074578be55d9bc94f6f3fe3ab86aa"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-04-local-exec-01/run/run_meta.json",
+      "bytes": 1056,
+      "sha256": "ebe6bd01016c9700b972e28a39780951b6f83bfd5b4fbe81a736cad8791b5776"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-04-local-exec-01/run/stderr.txt",
+      "bytes": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-04-local-exec-01/run/stdout.txt",
+      "bytes": 2114,
+      "sha256": "6eda23c59a5765fb15017da15fdb346beb8a2938f21c92c9aa6935f2c253452d"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-04/POST_COMMIT_VALIDATION.md",
+      "bytes": 3373,
+      "sha256": "3566898eb06c0679a25899e4b669b7b9bece793485d8e9df951ea998ff744017"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-04/evidence/post_commit_validation.json",
+      "bytes": 6272,
+      "sha256": "457e51782b80c74a170bd0fe199171d27ee3392cea725aa07f15a11661324c8f"
+    },
+    {
+      "path": "tools/ScultaFoundation02/agent_execution/agent-exec-04/evidence/validation_run.json",
+      "bytes": 6272,
+      "sha256": "457e51782b80c74a170bd0fe199171d27ee3392cea725aa07f15a11661324c8f"
+    },
+    {
+      "path": "tools/ScultaFoundation03/geometry/bearing-housing-01/.synthetic_test_output.json",
+      "bytes": 2714,
+      "sha256": "bed27abc47d6aab9fbdcdd8f51e6b7a88ff2b84a59a3d2a0ed4586090d8d87da"
+    },
+    {
+      "path": "tools/ScultaFoundation03/geometry/bearing-housing-01/evidence/geometry_check_run.txt",
+      "bytes": 477,
+      "sha256": "40d5e035b358bcdb688203999b117edcb7deb56e5d3501b27e78507b3a08e55f"
+    },
+    {
+      "path": "tools/ScultaFoundation03/geometry/bearing-housing-01/static_check_output.json",
+      "bytes": 5596,
+      "sha256": "3c5e120cc925090b7bc8159417f494c567f8476f06e1ff746d5108da9053b40d"
+    },
+    {
+      "path": "tools/ScultaFoundation03/geometry/flange-01/evidence/geometry_check_run.txt",
+      "bytes": 638,
+      "sha256": "d1f6cdbadb1a8439586b9c5496b511f59f726302066268d60b05d1c056f9797e"
+    },
+    {
+      "path": "修复双扇门铰链与内外开启方向.miora",
+      "bytes": 748,
+      "sha256": "38a0a99fb8fc9495771656e0564a88335543d79456ad7b80d03849341830f803"
+    },
+    {
+      "path": "开始第九阶段任务.miora",
+      "bytes": 1978,
+      "sha256": "17f9f374869f6207160cc184120290a77da803a9ea3ba80002dfeed38c405d77"
+    },
+    {
+      "path": "第八阶段任务书.miora",
+      "bytes": 343,
+      "sha256": "6181c9f584e25e0ebeba2d9b48ad9085a0b534efdef37ae9f8f92dd68395bdb1"
+    }
+  ],
+  "execution_note": "Executed via scripts/cleanup_worktrees.mjs from the cleanup worktree after changing the shell cwd to repository root; the final worktree directory deletion hit a transient Windows directory lock from the prior shell cwd, Git had already unregistered it, and the remaining empty directory was removed after confirming zero entries. All branch refs and rescue refs were verified unchanged."
+}
