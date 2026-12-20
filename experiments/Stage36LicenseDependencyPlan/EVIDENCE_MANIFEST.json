@@ -1,12 +1,19 @@
 {
   "schema": "stage36.license_dependency_plan.evidence_manifest.v1",
-  "task": "TASK-STAGE36-REMOTION-LICENSE-VERIFICATION-AND-DEPENDENCY-PLAN-01",
-  "generated_at_utc": "2026-12-20T13:40:30Z",
-  "command": "python inline manifest builder (sha256 over exact LF-normalized file bytes)",
+  "task": "TASK-STAGE36-LICENSE-DEPENDENCY-PLAN-FIX-01",
+  "generated_at_utc": "2026-12-20T13:50:44Z",
+  "command": "python inline manifest builder (sha256 over exact raw file bytes, no normalization)",
   "delivery_root_relative_to_repo": "experiments/Stage36LicenseDependencyPlan",
-  "baseline": "audit/stage36-final-readiness-fix-01@6202bdde5fa4a4036501f319d770f21e861f931f",
-  "scope": "Stage36 Remotion license verification and dependency installation plan; investigation/evidence only, no install, no formal development.",
-  "hash_algorithm": "SHA-256 over exact file bytes (LF-normalized)",
+  "baseline": "audit/stage36-license-dependency-plan-01@6a41e9903c98ceae470b11786220a32a77a28ca0",
+  "fix_branch": "audit/stage36-license-dependency-fix-01",
+  "scope": "Stage36 license verification and dependency plan after FIX-01 (Remotion 4.0/5.0 version applicability correction, automation license classification, manifest hash口径 unification); investigation/evidence only, no install, no formal development.",
+  "hash_algorithm": "SHA-256 over exact raw file bytes (no LF/CRLF normalization)",
+  "hash_scope": {
+    "target": "on-disk raw file bytes (pathlib.Path.read_bytes()); identical to git blob bytes",
+    "normalization": "none — byte count and SHA-256 computed from the same raw byte buffer",
+    "line_endings": "all listed files are LF; with core.autocrlf=true, LF commits unchanged so disk bytes == git blob bytes",
+    "byte_and_hash_same_source": true
+  },
   "exclusions": {
     "rules": [
       "EVIDENCE_MANIFEST.json (manifest cannot include its own SHA-256)"
@@ -14,74 +21,82 @@
     "explanation": "All other files under experiments/Stage36LicenseDependencyPlan/ are listed."
   },
   "summary": {
-    "total_files": 7,
-    "total_bytes": 44260,
+    "total_files": 8,
+    "total_bytes": 69988,
     "by_category": {
       "dependency_plan": {
         "files": 1,
-        "bytes": 7784
+        "bytes": 8372
       },
       "environment_recheck": {
         "files": 1,
         "bytes": 4033
       },
+      "fix_report": {
+        "files": 1,
+        "bytes": 8538
+      },
       "go_no_go": {
         "files": 1,
-        "bytes": 3581
+        "bytes": 4870
       },
       "approval_checklist": {
         "files": 1,
-        "bytes": 6174
+        "bytes": 6865
       },
       "official_sources": {
         "files": 1,
-        "bytes": 8645
+        "bytes": 11634
       },
       "readme": {
         "files": 1,
-        "bytes": 3769
+        "bytes": 5558
       },
       "license_review": {
         "files": 1,
-        "bytes": 10274
+        "bytes": 20118
       }
     }
   },
   "key_artifacts": {
     "DEPENDENCY_LOCK_PLAN.md": {
-      "bytes": 7784,
-      "sha256": "6002d286e7aa6f134f768f6ee33028084e2e6fcaee791fc1ef70396d7594eb95"
+      "bytes": 8372,
+      "sha256": "27a113970aabbee0fcb93290867043e922800141c808e75319150fe98fe8b001"
     },
     "ENVIRONMENT_AND_STORAGE_RECHECK.md": {
       "bytes": 4033,
       "sha256": "929f2d65b123a6e02a4c2346adbc5d94876b8b15bdcfd4e5b70f89952448fb4b"
     },
+    "FIX01_REPORT.md": {
+      "bytes": 8538,
+      "sha256": "caf7d677352614c7679bec00e90df81440d5d974509172a8764c0ef2dd6a2ac5"
+    },
     "GO_NO_GO_REPORT.md": {
-      "bytes": 3581,
-      "sha256": "014003cd517cccd447d42a01c66238d1315c342e8a5302e280874950431bba10"
+      "bytes": 4870,
+      "sha256": "eb6459eb1eeaf7386d8623907040a4445f476aaa18ba97dfa738d8f7474215d4"
     },
     "INSTALLATION_APPROVAL_CHECKLIST.md": {
-      "bytes": 6174,
-      "sha256": "f5e707d7514556678796039692ae3138b096523aa3c5425609e395af7d3b8600"
+      "bytes": 6865,
+      "sha256": "01d05aff07c11e7609bc0bffb8c1786f41664b22db816d4233bbbfac9ee148d6"
     },
     "OFFICIAL_SOURCE_REGISTER.md": {
-      "bytes": 8645,
-      "sha256": "272f263b0cd0dca3d08e312b6234a1737a82548b1fa809b7fdf54e1b94829b5a"
+      "bytes": 11634,
+      "sha256": "9e6047a765479799d272aba4ebccfafd05d1a6aa87371f45b1b75773ccb5830d"
     },
     "README.md": {
-      "bytes": 3769,
-      "sha256": "d22d2f816071d4d34d00c1a93265c63abe95cfc04f3d39713ba5c50e9cff882e"
+      "bytes": 5558,
+      "sha256": "a1fc5cf324c55eb6ef2e0e4194fc8b66c4b683927d541e68164d5b60a4923d36"
     },
     "REMOTION_LICENSE_REVIEW.md": {
-      "bytes": 10274,
-      "sha256": "971c1485690ab2a445efac2dcb891e8a33b5f392654c2defd0adf87a036a82fc"
+      "bytes": 20118,
+      "sha256": "78e083cb87bc2d666428600e1f9b60baa027818bedb718c0a9757a16ca0ebb7e"
     }
   },
   "files": [
     {
       "path": "DEPENDENCY_LOCK_PLAN.md",
-      "bytes": 7784,
-      "sha256": "6002d286e7aa6f134f768f6ee33028084e2e6fcaee791fc1ef70396d7594eb95",
+      "bytes": 8372,
+      "sha256": "27a113970aabbee0fcb93290867043e922800141c808e75319150fe98fe8b001",
       "category": "dependency_plan"
     },
     {
@@ -91,33 +106,39 @@
       "category": "environment_recheck"
     },
     {
+      "path": "FIX01_REPORT.md",
+      "bytes": 8538,
+      "sha256": "caf7d677352614c7679bec00e90df81440d5d974509172a8764c0ef2dd6a2ac5",
+      "category": "fix_report"
+    },
+    {
       "path": "GO_NO_GO_REPORT.md",
-      "bytes": 3581,
-      "sha256": "014003cd517cccd447d42a01c66238d1315c342e8a5302e280874950431bba10",
+      "bytes": 4870,
+      "sha256": "eb6459eb1eeaf7386d8623907040a4445f476aaa18ba97dfa738d8f7474215d4",
       "category": "go_no_go"
     },
     {
       "path": "INSTALLATION_APPROVAL_CHECKLIST.md",
-      "bytes": 6174,
-      "sha256": "f5e707d7514556678796039692ae3138b096523aa3c5425609e395af7d3b8600",
+      "bytes": 6865,
+      "sha256": "01d05aff07c11e7609bc0bffb8c1786f41664b22db816d4233bbbfac9ee148d6",
       "category": "approval_checklist"
     },
     {
       "path": "OFFICIAL_SOURCE_REGISTER.md",
-      "bytes": 8645,
-      "sha256": "272f263b0cd0dca3d08e312b6234a1737a82548b1fa809b7fdf54e1b94829b5a",
+      "bytes": 11634,
+      "sha256": "9e6047a765479799d272aba4ebccfafd05d1a6aa87371f45b1b75773ccb5830d",
       "category": "official_sources"
     },
     {
       "path": "README.md",
-      "bytes": 3769,
-      "sha256": "d22d2f816071d4d34d00c1a93265c63abe95cfc04f3d39713ba5c50e9cff882e",
+      "bytes": 5558,
+      "sha256": "a1fc5cf324c55eb6ef2e0e4194fc8b66c4b683927d541e68164d5b60a4923d36",
       "category": "readme"
     },
     {
       "path": "REMOTION_LICENSE_REVIEW.md",
-      "bytes": 10274,
-      "sha256": "971c1485690ab2a445efac2dcb891e8a33b5f392654c2defd0adf87a036a82fc",
+      "bytes": 20118,
+      "sha256": "78e083cb87bc2d666428600e1f9b60baa027818bedb718c0a9757a16ca0ebb7e",
       "category": "license_review"
     }
   ]

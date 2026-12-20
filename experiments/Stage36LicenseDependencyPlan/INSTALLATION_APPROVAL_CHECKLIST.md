@@ -1,9 +1,11 @@
 # 安装审批清单（INSTALLATION_APPROVAL_CHECKLIST）
 
-- 任务：`TASK-STAGE36-REMOTION-LICENSE-VERIFICATION-AND-DEPENDENCY-PLAN-01`（WP-04）
+- 原任务：`TASK-STAGE36-REMOTION-LICENSE-VERIFICATION-AND-DEPENDENCY-PLAN-01`（WP-04）
+- 修正任务：`TASK-STAGE36-LICENSE-DEPENDENCY-PLAN-FIX-01`（WP-04 许可版本适用同步）
 - 日期：2026-12-20（Asia/Shanghai）
 - 性质：**审批材料，未签署、未批准**。本轮未安装任何依赖。
 - 安装授权状态：`USER_CONFIRMATION_REQUIRED`（不得因本清单完成而变为已批准）
+- 许可版本口径：Remotion 条款仅指 **4.0.550 原始 LICENSE.md**；5.0 新规与当前定价产品不作为 4.0 条款，见 `REMOTION_LICENSE_REVIEW.md` §0。
 
 ---
 
@@ -61,8 +63,9 @@
 | P-2 | 选择下载源：镜像 `registry.npmmirror.com` / 官方 registry（后者需另立重锁任务） | `USER_CONFIRMATION_REQUIRED` |
 | P-3 | 确认接受 Node/npm/Python patch 漂移 | `USER_CONFIRMATION_REQUIRED` |
 | P-4 | 确认 npm cache 与 TMP/TEMP 全部重定向到 G 盘项目内 `.tasktmp` | `USER_CONFIRMATION_REQUIRED` |
-| P-5 | 确认 Remotion 主体资格与适用许可（C3） | `USER_CONFIRMATION_REQUIRED` |
+| P-5 | 确认 Remotion 主体资格与适用许可（C3）；含 4.0.550 与当前 FAQ/定价产品的版本适用问题 | `USER_CONFIRMATION_REQUIRED` |
 | P-6 | 确认 G 盘可用空间 ≥10 G（实测 21 G） | `MET` |
+| P-7 | 确认本项目工作方式（Agent 编写代码 + 本地 CLI 程序化渲染）是否构成官方定义的 automation，是否需额外许可 | `USER_CONFIRMATION_REQUIRED` |
 
 ---
 
@@ -70,7 +73,7 @@
 
 - **是否修改锁文件**：否。`npm ci` 严格按现有 `package-lock.json`（lockfileVersion 3）安装；本任务与获批安装均不改 `package.json` / `package-lock.json`。
 - **是否影响历史课程**：否。`node_modules` 未入库；历史课程、原始资产、审核证据、归档分支均不触碰。
-- **是否涉及商业许可**：是。Remotion 核心包为专有 Remotion License，`@remotion/three` 元数据 MIT 但依赖核心；主体资格与是否需购 Company/Creators/Automators/Enterprise 许可由用户确认。
+- **是否涉及商业许可**：是。Remotion 核心包为专有 Remotion License（4.0.550 原始条款），`@remotion/three` 元数据 MIT 但依赖核心；主体资格与是否需购 Company/Creators/Automators/Enterprise 许可由用户确认。Creators/Automators 为**当前定价产品**，非 4.0.550 原始许可证条款；版本适用问题见 `REMOTION_LICENSE_REVIEW.md` §8 U-10。
 - **是否重新下载缓存**：是。`node_modules` 在工作树与历史项目均 absent，默认 npm cache 在 C 盘且本轮未使用；获批后需重新下载全部 316 包。
 
 ---

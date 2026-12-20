@@ -1,10 +1,12 @@
 # 依赖锁定安装方案（DEPENDENCY_LOCK_PLAN）
 
-- 任务：`TASK-STAGE36-REMOTION-LICENSE-VERIFICATION-AND-DEPENDENCY-PLAN-01`（WP-02）
+- 原任务：`TASK-STAGE36-REMOTION-LICENSE-VERIFICATION-AND-DEPENDENCY-PLAN-01`（WP-02）
+- 修正任务：`TASK-STAGE36-LICENSE-DEPENDENCY-PLAN-FIX-01`（WP-02 许可版本适用同步）
 - 日期：2026-12-20（Asia/Shanghai）
 - 锁定基线：`audit/stage36-final-readiness-fix-01` @ `6202bdde5fa4a4036501f319d770f21e861f931f`
 - 依据：`experiments/Stage36PipelineValidation/src/remotion/package.json`（精确版本锁定）、`package-lock.json`（lockfileVersion 3，316 包）、`experiments/Stage36FinalReadiness/DEPENDENCY_INSTALL_AUDIT.md`、npm registry 元数据。
 - 性质：**安装方案，未执行安装**。本任务未运行 `npm install` / `npm ci` / `npm update` / `pip install`，未修改 `package.json` 或锁文件，未使用 `latest`。
+- 许可版本口径：本表许可证列中的 Remotion 条款仅指 **4.0.550 原始 LICENSE.md**；5.0 新规与当前定价产品见 `REMOTION_LICENSE_REVIEW.md` §0 / §3 / §4，**不得混用**。
 
 ---
 
@@ -16,10 +18,10 @@
 | 2 | npm | 10.9.8 | MIT | 包管理 | `package.json.engines.npm` |
 | 3 | Blender | 4.5.10 LTS | GPL-2.0-or-later | 建模/Cycles 渲染 | 课程设计锁定基线 |
 | 4 | Three.js (`three`) | 0.160.0 | MIT | 场景/GLB 查看 | lock 直接依赖 |
-| 5 | Remotion (`remotion`) | 4.0.550 | 专有 Remotion License（`SEE LICENSE IN LICENSE.md`） | 核心运行时 | lock 直接依赖 |
-| 6 | `@remotion/cli` | 4.0.550 | 专有 Remotion License | compositions / render 命令 | lock 直接依赖 |
-| 7 | `@remotion/renderer` | 4.0.550 | 专有 Remotion License | Node 渲染 / compositor | lock 直接依赖 |
-| 8 | `@remotion/three` | 4.0.550 | MIT（元数据，依赖核心运行时） | ThreeCanvas / R3F 集成 | lock 直接依赖 |
+| 5 | Remotion (`remotion`) | 4.0.550 | 专有 Remotion License（`SEE LICENSE IN LICENSE.md`，4.0.550 原始条款） | 核心运行时 | lock 直接依赖 |
+| 6 | `@remotion/cli` | 4.0.550 | 专有 Remotion License（4.0.550） | compositions / render 命令 | lock 直接依赖 |
+| 7 | `@remotion/renderer` | 4.0.550 | 专有 Remotion License（4.0.550） | Node 渲染 / compositor | lock 直接依赖 |
+| 8 | `@remotion/three` | 4.0.550 | MIT（元数据，依赖核心运行时；按 Remotion License 保守处理） | ThreeCanvas / R3F 集成 | lock 直接依赖 |
 | 9 | React (`react`) | 18.3.1 | MIT | Composition 运行时 | lock 直接依赖 |
 | 10 | ReactDOM (`react-dom`) | 18.3.1 | MIT | Remotion peer/runtime | lock 直接依赖 |
 | 11 | TypeScript (`typescript`) | 5.6.3 | Apache-2.0 | 类型检查（dev） | lock devDependencies |
@@ -125,6 +127,7 @@ node node_modules/@remotion/cli/remotion-cli.js compositions src/index.ts
 | R-3 | Node/npm/Python patch 漂移 | `USER_CONFIRMATION_REQUIRED` |
 | R-4 | Remotion 许可主体资格未确认 | `USER_CONFIRMATION_REQUIRED` |
 | R-5 | 缓存已清理，需重新下载全部包 | 已知事实，纳入预算 |
+| R-6 | 4.0.550 原始条款与当前 FAQ/定价产品（Creators/Automators/4-person 门槛）的版本适用问题 | `USER_CONFIRMATION_REQUIRED`（见 `REMOTION_LICENSE_REVIEW.md` §8 U-10） |
 
 ---
 
