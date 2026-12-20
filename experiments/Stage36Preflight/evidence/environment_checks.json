@@ -1,0 +1,204 @@
+{
+  "schema": "stage36-preflight-environment-checks-v1",
+  "generated_at_utc": "2026-12-20T10:30:00Z",
+  "host": {
+    "environment_id": "client:582478:2099420047868892",
+    "os": "Windows (local PC)",
+    "shell": "PowerShell 7.6.4",
+    "disk_G": {
+      "checked_at_local": "2026-12-20",
+      "used_bytes": 125519147008,
+      "free_bytes": 23059873792,
+      "note": "Measured with Get-PSDrive G after preflight worktree creation; no project files written outside G: by this task."
+    },
+    "temp_redirect": {
+      "system_TEMP": "E:\\Temp",
+      "preflight_test_TEMP_TMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-preflight-asset-lock-01\\.scratch\\tmp",
+      "note": "All preflight test commands explicitly set TEMP/TMP to the project-G worktree scratch path to avoid project temp writes on E:."
+    }
+  },
+  "tool_inventory": [
+    {
+      "tool": "Blender",
+      "path": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+      "version": "4.5.10 LTS (hash 6dc0b208d1b5, built 2026-05-19)",
+      "status": "AVAILABLE_AND_PARTIALLY_TESTED",
+      "detail": "Eevee Next static, Cycles CPU static, Cycles CPU 3-frame sequence, and read-only open of archived Stage25 .blend executed successfully (exit 0). Cycles GPU devices CUDA/OPTIX detected on NVIDIA GeForce GTX 1060 6GB but GPU rendering not executed in this round."
+    },
+    {
+      "tool": "Chrome",
+      "path": "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+      "version": "159.0.8154.108",
+      "status": "AVAILABLE_AND_TESTED_SMOKE",
+      "detail": "Headless Chrome via remote-debugging-port=0 + CDP; WebGL2 works through SwiftShader software path; not a hardware GPU performance/visual acceptance test."
+    },
+    {
+      "tool": "FFmpeg / ffprobe",
+      "version": "9.1-full_build-www.gyan.dev",
+      "status": "AVAILABLE_AND_TESTED",
+      "detail": "Encoded 3-frame smoke sequence and fully decoded Stage35 45 s final MP4 with exit 0."
+    },
+    {
+      "tool": "Node.js (PATH)",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+      "version": "v22.23.2",
+      "status": "AVAILABLE",
+      "detail": "Used for preflight scripts. A second Node.exe exists at C:\\Program Files\\nodejs\\node.exe v26.11.1; production Node version is NOT yet locked."
+    },
+    {
+      "tool": "Node.js (Program Files)",
+      "path": "C:\\Program Files\\nodejs\\node.exe",
+      "version": "v26.11.1",
+      "status": "AVAILABLE_NOT_USED_FOR_PREFLIGHT",
+      "detail": "Detected only; dual Node versions must be resolved/locked before Stage36 production."
+    },
+    {
+      "tool": "npm",
+      "version": "10.9.8",
+      "status": "AVAILABLE",
+      "detail": "No npm install performed; no node_modules created; task WP-07 forbids pre-downloading large dependencies."
+    },
+    {
+      "tool": "Python",
+      "version": "3.13.16",
+      "status": "AVAILABLE",
+      "detail": "Blender embedded Python 3.11.11 reported in Blender smoke JSON."
+    },
+    {
+      "tool": "Git",
+      "version": "2.56.0.windows.3",
+      "status": "AVAILABLE"
+    },
+    {
+      "tool": "Three.js vendor (archived)",
+      "path": "experiments/TerrainFoundation10/visualization/threejs/vendor/three.module.js (archive/stage35-ero-07)",
+      "version": "REVISION='160' (MIT license header verified; archive blob 1,272,972 B SHA256 76dea815...; checkout 1,326,016 B)",
+      "status": "AVAILABLE_AND_SMOKE_TESTED",
+      "detail": "Imported by local HTTP module smoke from root checkout; scene loaded and camera moved between two positions; no Stage36 asset was loaded."
+    },
+    {
+      "tool": "Remotion / React runtime",
+      "version": "Archived Stage35 template package.json declares remotion ^4.0.550 and react ^18.3.1; historical report records Remotion 4.0.550/React 18.3.1 for Stage35 only",
+      "status": "UNAVAILABLE_FOR_CURRENT_RUN",
+      "detail": "Current preflight worktree has no root package.json, no archived remotion package.json checked out, no node_modules, no remotion CLI on PATH, and require.resolve('remotion') returns MODULE_NOT_FOUND. No package was installed or downloaded. Third-party license terms not locally verified (REM-LIC-001 PENDING). Remotion video output test is NOT_RUN."
+    }
+  ],
+  "tests_executed": [
+    {
+      "test_id": "ENV-T01",
+      "name": "Blender EEVEE Next static scene render (smoke)",
+      "classification": "TESTED_SMOKE",
+      "exit_code": 0,
+      "input": "scripts/blender_smoke.py --mode eevee --outdir evidence/blender_smoke/eevee; generated simple test object/light/camera at 160x90; engine BLENDER_EEVEE_NEXT",
+      "output": [
+        {"path": "experiments/Stage36Preflight/evidence/blender_smoke/eevee/eevee_static.png", "bytes": 12647, "sha256": "1b900f0a0e94bad427ebaa501b906613a6df73edb799c3b0cfa1e1f2fef016d2"}
+      ],
+      "log": "experiments/Stage36Preflight/evidence/logs/blender_eevee.log",
+      "judgment": "PASS at smoke scope: process exit 0, output file exists/non-empty, log reports saved PNG and 64 samples in 1.849 s.",
+      "failure_handling": "If missing/empty or non-zero exit: mark Blender Eevee path NOT_AVAILABLE/NOT_RUN, keep log, do not claim available; fallback to Cycles CPU after disclosure.",
+      "production_scope_note": "160x90 smoke is NOT Stage36 scene acceptance and does not validate any Stage36 asset."
+    },
+    {
+      "test_id": "ENV-T02",
+      "name": "Blender Cycles static scene render (CPU smoke)",
+      "classification": "TESTED_SMOKE",
+      "exit_code": 0,
+      "input": "scripts/blender_smoke.py --mode cycles --outdir evidence/blender_smoke/cycles --samples 8; 160x90, CPU; script queried Cycles devices",
+      "output": [
+        {"path": "experiments/Stage36Preflight/evidence/blender_smoke/cycles/cycles_static.png", "bytes": 27315, "sha256": "0f25e061d1096ac39c91dec7e658ab8a3a59ff9f93cfa151d950ecb8b0956d3b"}
+      ],
+      "log": "experiments/Stage36Preflight/evidence/logs/blender_cycles.log",
+      "judgment": "PASS at smoke scope: exit 0, 27,315 B PNG, 0.313 s, 8 samples CPU. Cycles devices detected: NVIDIA GTX 1060 6GB (CUDA/OPTIX, use true), Intel i7-7700 CPU.",
+      "failure_handling": "If Cycles fails: record error log, mark Cycles unavailable for that device/code path; do not substitute Eevee output as Cycles evidence.",
+      "production_scope_note": "Cycles CPU smoke only; GPU CUDA/OPTIX device availability detected but GPU render NOT_RUN this round. Historical Stage35 GPU Cycles evidence is not a current run."
+    },
+    {
+      "test_id": "ENV-T03",
+      "name": "Blender Cycles short sequence render (3 frames, smoke)",
+      "classification": "TESTED_SMOKE",
+      "exit_code": 0,
+      "input": "scripts/blender_smoke.py --mode sequence --outdir evidence/blender_smoke/sequence --samples 8; frames 1-3, 12 fps, 160x90, CPU",
+      "output": [
+        {"path": "experiments/Stage36Preflight/evidence/blender_smoke/sequence/cycles_sequence/frame_0001.png", "bytes": 27313, "sha256": "c7185ebe956fd02ebc56357e8eed0a5c1bb82e5847b254f7d6c92e515b502d03"},
+        {"path": "experiments/Stage36Preflight/evidence/blender_smoke/sequence/cycles_sequence/frame_0002.png", "bytes": 27313, "sha256": "88cad0b2b4a26bf2ca3633e77ba85397556fab38ffa04f8cb6749e7a6d20d035"},
+        {"path": "experiments/Stage36Preflight/evidence/blender_smoke/sequence/cycles_sequence/frame_0003.png", "bytes": 27313, "sha256": "7df66da035c0796a7e2e9e45c0988fbed28c501d478d4180aa9cecb78e71d3d9"},
+        {"path": "experiments/Stage36Preflight/evidence/blender_smoke/sequence/smoke_3frame.mp4", "bytes": 4930, "sha256": "a4fcfc9fd5923fa78599a76b4c59e6a534db9e662b4bb5f30fc2a9c334db4ed0"}
+      ],
+      "log": "experiments/Stage36Preflight/evidence/logs/blender_sequence.log",
+      "judgment": "PASS at smoke scope: 3 frame files rendered, 0.45 s total; ffmpeg assembled H.264 160x90 12/1 3-frame MP4, decoded exit 0.",
+      "failure_handling": "If any frame missing: mark sequence incomplete with actual frame count, do not interpolate or claim complete coverage; record GAP.",
+      "production_scope_note": "3-frame smoke proves only basic multi-frame render/encode path; Stage36 short sequence acceptance requires 1280x720/12 fps/>=3 s/>=36 actual rendered frames or explicit degradation disclosure (proposal §4.2/§7.1), NOT_RUN on Stage36 assets."
+    },
+    {
+      "test_id": "ENV-T04",
+      "name": "Read-only Blender open of archived Stage25 library .blend",
+      "classification": "TESTED_READONLY",
+      "exit_code": 0,
+      "input": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe -b 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\experiments\\BridgeFoundation01\\assets\\BRIDGE01_stage25_library.blend' --python-expr <inspect only>",
+      "output_summary": {"collections": 9, "objects": 1596, "meshes": 1594, "empties": 2, "cameras": 0, "lights": 0, "materials": 45, "sha256_before": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d", "sha256_after": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d"},
+      "log": "experiments/Stage36Preflight/evidence/logs/blender_open_stage25_blend.log",
+      "judgment": "PASS: exit 0, objects/collections match Stage25 archive records (9 collections, 1594 meshes + 2 Empty); SHA-256 unchanged. Confirms Stage25 blend has 0 cameras and 0 lights, so Stage36 lighting/camera configs must be created new (PENDING).",
+      "failure_handling": "If open fails or hash changes: stop, do not modify archive; record blocker and inspect checkout copy/EOL; never save over archived asset.",
+      "production_scope_note": "Read-only open proves file accessibility/counts, NOT structural correctness or Stage36 readiness."
+    },
+    {
+      "test_id": "ENV-T05",
+      "name": "Three.js r160 scene load + WebGL2 + camera position change (smoke)",
+      "classification": "TESTED_SMOKE",
+      "exit_code": 0,
+      "input": "node scripts/three_smoke.mjs; local HTTP server serves root checkout Three.js vendor from archive/stage35-ero-07 tree; Chrome headless 159.0.8154.108 with --remote-debugging-port=0, SwiftShader; loads module, creates scene/camera/lights/mesh, renders at two camera positions",
+      "output_summary": {"ok": true, "three_revision": "160", "webgl_version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)", "webgl_renderer": "WebKit WebGL", "camera_positions": [[3, 3, 4], [-3.2, 2.2, 3.6]], "frame_checksum": [1674717485, 672701219], "frame_dataurl_length": [1426, 1422], "camera_motion_changed_pixels_checksum": true},
+      "log": "experiments/Stage36Preflight/evidence/logs/threejs_smoke.log",
+      "judgment": "PASS at smoke scope: module loads, WebGL2 context available via SwiftShader, second camera position changes rendered pixels; no leftover Chrome process.",
+      "failure_handling": "If module/WebGL fails: inspect Chrome stderr/DevToolsActivePort, prefer software WebGL smoke only for availability, do not claim GPU performance; no network download fallback without approval.",
+      "production_scope_note": "Not a Stage36 bridge scene load, not GPU hardware WebGL validation, not frame-level cross-engine consistency."
+    },
+    {
+      "test_id": "ENV-T06",
+      "name": "FFmpeg encode/decode smoke for 3-frame sequence",
+      "classification": "TESTED",
+      "exit_code": 0,
+      "input": "ffmpeg encode evidence/blender_smoke/sequence/cycles_sequence/frame_%04d.png -> smoke_3frame.mp4; ffprobe; ffmpeg -v error -i smoke_3frame.mp4 -f null -",
+      "output_summary": {"probe": "h264 160x90 r_frame_rate=12/1 nb_frames=3", "probe_file": "experiments/Stage36Preflight/evidence/smoke_video_ffprobe.json", "stderr_bytes": 0},
+      "logs": ["experiments/Stage36Preflight/evidence/logs/ffmpeg_encode_smoke.log", "experiments/Stage36Preflight/evidence/logs/ffmpeg_decode_smoke.log"],
+      "judgment": "PASS: encode exit 0, probe reports h264 160x90 12/1 3 frames, full decode exit 0 with empty stderr.",
+      "failure_handling": "If decode non-zero or stderr non-empty: record as failed encoding/decoding gate; do not deliver video; inspect codec/pix_fmt/container.",
+      "production_scope_note": "3-frame smoke only; Stage36 final video gate requires full 45–60 s 1920x1080 30 fps full decode."
+    },
+    {
+      "test_id": "ENV-T07",
+      "name": "FFprobe + complete decode of archived Stage35 45 s final MP4",
+      "classification": "TESTED_ARCHIVED_VIDEO",
+      "exit_code": 0,
+      "input": "ffprobe/ffmpeg on root checkout experiments/TerrainFoundation10/outputs/wp06/stage35_lesson_full_45s.mp4 (verified SHA256 cb90f6b6ec67d67170eb60cd7b9f4e77bea06cebbd36798ad30e88e3a5e05191)",
+      "output_summary": {"format": "mov,mp4,m4a,3gp,3g2,mj2", "duration_s": 45.0, "size_bytes": 6189090, "video_codec": "h264", "width": 1920, "height": 1080, "r_frame_rate": "30/1", "nb_frames": 1350, "decode_exit": 0, "stderr_bytes": 0},
+      "probe_file": "experiments/Stage36Preflight/evidence/stage35_video_ffprobe.json",
+      "log": "experiments/Stage36Preflight/evidence/logs/ffmpeg_full_decode_stage35.log",
+      "judgment": "PASS: complete decode exit 0, probe metadata matches archived Stage35 report (45 s, 1920x1080, 30 fps, 1350 frames); this validates FFmpeg decode path and archive video integrity, NOT Stage36 output.",
+      "failure_handling": "If decode errors: mark archived video unreadable/degraded, record error; do not claim current encoding pipeline validated from historic asset.",
+      "production_scope_note": "Historical Stage35 asset used as read-only technical reference only."
+    },
+    {
+      "test_id": "ENV-T08",
+      "name": "Read-only hash verification of protected archived assets",
+      "classification": "TESTED",
+      "exit_code": 0,
+      "input": "scripts/build_preflight_data.mjs: git ls-remote origin --heads; git show <archive-ref>:<path> | SHA-256",
+      "output": "experiments/Stage36Preflight/evidence/git_baseline.json; experiments/Stage36Preflight/evidence/archive_protection.json",
+      "judgment": "PASS: all 6 required remote baseline SHAs match task brief; all expected archived asset hashes match (Stage24/Stage25/Stage35 key files); Stage25 model_dump canonical LF blob hash 46671bca... and CRLF checkout hash 3c0f504f... both documented (byte-basis difference).",
+      "failure_handling": "Any mismatch: stop and report discrepancy before further action; do not rewrite archive branches or history.",
+      "production_scope_note": "Protection verification only; no archive file modified."
+    }
+  ],
+  "tests_not_run": [
+    {"test_id": "ENV-NR-01", "name": "Remotion video output", "status": "NOT_RUN", "reason": "Remotion/React runtime not installed in current environment (no package.json in preflight worktree, no node_modules, no remotion CLI, require.resolve('remotion') MODULE_NOT_FOUND); WP-07 forbids pre-downloading dependencies; third-party license terms PENDING (REM-LIC-001). Archived Stage35 package/history is historical reference only."},
+    {"test_id": "ENV-NR-02", "name": "Cycles GPU (CUDA/OPTIX) actual render", "status": "NOT_RUN", "reason": "Devices detected (GTX 1060 6GB CUDA/OPTIX, use true) but this round executed Cycles CPU only; historical Stage35 GPU Cycles frames exist as archived evidence but are not a current run. No claim of GPU path validated here."},
+    {"test_id": "ENV-NR-03", "name": "Blender to Three.js Stage36 asset transfer", "status": "NOT_RUN", "reason": "No Stage36 bridge contract/model exists; only archived Stage25 blend read-only reopen and Three.js r160 vendor/SwiftShader smoke were tested. Full transfer/conversion consistency on Stage36 assets not executed."},
+    {"test_id": "ENV-NR-04", "name": "Blender to Remotion video delivery pipeline", "status": "NOT_RUN", "reason": "Depends on Remotion runtime unavailable and Stage36 assets not created."},
+    {"test_id": "ENV-NR-05", "name": "Stage36 key asset cross-software consistency check", "status": "NOT_RUN", "reason": "No Stage36 scene contract/assets; only design defined in VALIDATION_MATRIX.md. Stage35 cross-engine evidence applies to Stage35 terrain, not Stage36 bridge."},
+    {"test_id": "ENV-NR-06", "name": "Stage36 camera-motion acceptance", "status": "NOT_RUN", "reason": "Three.js smoke moved between two camera positions only; no Stage36 4-class camera rig/time curve or saved frames/QA checklist exists."},
+    {"test_id": "ENV-NR-07", "name": "Stage36 Blender keyframe/animation export validation", "status": "NOT_RUN", "reason": "No Stage36 Blender scene/animation exists; Stage25 archived blend read-only has no lights/cameras and was not animated in this task."},
+    {"test_id": "ENV-NR-08", "name": "Stage36 full asset contract/negative/visual acceptance tests", "status": "NOT_RUN", "reason": "Stage36 not started by rule; only preflight smoke/matrix design performed."}
+  ],
+  "environment_conclusion": "Core software availability confirmed: Blender 4.5.10 LTS (Eevee/Cycles CPU smoke, Stage25 .blend read-only open), Chrome 159 (headless WebGL2 SwiftShader), Three.js r160 vendored MIT, FFmpeg 9.1 (encode/decode and Stage35 full decode), Node/npm/Python/Git. Remotion runtime is UNAVAILABLE in current environment and Remotion output is NOT_RUN; Cycles GPU render NOT_RUN; no Stage36 production chain has been end-to-end validated. Software availability is not equivalent to validated production pipeline."
+}

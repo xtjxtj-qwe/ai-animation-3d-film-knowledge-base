@@ -1,0 +1,225 @@
+{
+  "schema": "stage36-preflight-archive-protection-v1",
+  "checked_at_utc": "2026-12-20T10:16:45.998Z",
+  "method": "git ls-remote origin --heads; git show <ref>:<path> byte SHA-256 (independent of local checkout line endings); git ls-tree -r -l archive tree",
+  "protected_remote_equals_expected": true,
+  "key_asset_hash_checks": [
+    {
+      "ref": "origin/archive/stage24-bridge-foundation-01",
+      "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage24_library.blend",
+      "expected_sha256": "0c10a2b6139b9f205fb21f9dc6d4febad44779f044919ace3d828a51716a0649",
+      "expected_from": "INDEX §45.2 / Stage24 report",
+      "bytes": 4898251,
+      "sha256": "0c10a2b6139b9f205fb21f9dc6d4febad44779f044919ace3d828a51716a0649",
+      "git_blob_sha1": "f0ef1107c5b0b831a38ab73d59a8767c7511591a",
+      "expected_match": true
+    },
+    {
+      "ref": "origin/archive/stage24-bridge-foundation-01",
+      "path": "experiments/BridgeFoundation01/assets/stage24_model_dump.json",
+      "expected_sha256": null,
+      "bytes": 1858869,
+      "sha256": "6a6d41e5fbba38ea837edeca290f1f43d1b51459b7958c4f3ae3b252526eede3",
+      "git_blob_sha1": "ff5553d8986528032a451820a34f720db5001eb7",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage24-bridge-foundation-01",
+      "path": "experiments/BridgeFoundation01/renders/stage24/stage24_validation_preview.mp4",
+      "expected_sha256": null,
+      "bytes": 1095850,
+      "sha256": "67ed2cf1b1189db1addc400de050385f4d45cf96799155bbddb4b9de60a4a14b",
+      "git_blob_sha1": "96db280b91b2bd8c864501da5ccaa982028772f8",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage24-bridge-foundation-01",
+      "path": "experiments/BridgeFoundation01/STAGE24_REPORT.md",
+      "expected_sha256": null,
+      "bytes": 19627,
+      "sha256": "8681a985e8cfc60e0bfb8e6b362a5765fb878dcbe37415ba3bb65e12c4ae7646",
+      "git_blob_sha1": "0317343062cd5a3533ddcd3b9597e611b2a8c089",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage24-bridge-foundation-01",
+      "path": "experiments/Stage24OfficialArchive/STAGE24_OFFICIAL_ARCHIVE_REPORT.md",
+      "expected_sha256": null,
+      "bytes": 13086,
+      "sha256": "98c1e18b1b23a56e1ca184cc85b31301e374f3189a5d42b784fffc76d6c3efcb",
+      "git_blob_sha1": "460ce008b5748c0cec55c48b098ace4992626c0d",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage25-bridge-foundation-01",
+      "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+      "expected_sha256": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d",
+      "expected_from": "Stage25 report / Stage35 task history",
+      "bytes": 12645437,
+      "sha256": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d",
+      "git_blob_sha1": "1f3500aba4f48f44b9d718c18db9a0a8dd78eb04",
+      "expected_match": true
+    },
+    {
+      "ref": "origin/archive/stage25-bridge-foundation-01",
+      "path": "experiments/BridgeFoundation01/assets/stage25_model_dump.json",
+      "expected_sha256": null,
+      "expected_from": "FIX-02 audit cites checkout CRLF hash 3c0f504f... (5,085,064 B); archive blob LF hash is 46671bca... (4,880,395 B): byte-basis difference, recorded in supplemental_encoding_checks",
+      "bytes": 4880395,
+      "sha256": "46671bcab20bf30eccc5354aa9e0d2d540de0e65edcf787147264c05ff42dec0",
+      "git_blob_sha1": "bba4dc43f5be4dff23a650670a14670db87827b6",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage25-bridge-foundation-01",
+      "path": "experiments/BridgeFoundation01/renders/stage25/stage25_anim_showcase.mp4",
+      "expected_sha256": null,
+      "bytes": 995037,
+      "sha256": "1950e1192b4bbb3207d3ca0dc32b2bb6c78f48e54710d884f56edf309aefa01c",
+      "git_blob_sha1": "ecdd35feb1e37f169f46662e1b010ac293561504",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage25-bridge-foundation-01",
+      "path": "experiments/BridgeFoundation01/STAGE25_REPORT.md",
+      "expected_sha256": null,
+      "bytes": 36447,
+      "sha256": "8b6760d9c4fd5ab85030658368364b528864aa4aa894fe7556c9a4bb802c80fe",
+      "git_blob_sha1": "d9299c8395d1719f6a670f60b702bc5d0896f09d",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage25-bridge-foundation-01",
+      "path": "experiments/Stage25OfficialArchive/STAGE25_OFFICIAL_ARCHIVE_REPORT.md",
+      "expected_sha256": null,
+      "bytes": 14857,
+      "sha256": "0350234e22c7465ca569604ed14620bd3a041fbc8c473c07bb9d5c15f03c40cc",
+      "git_blob_sha1": "48772f85206141c87972d96dfab2fc46a1c10866",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "path": "experiments/TerrainFoundation10/outputs/wp06/stage35_lesson_full_45s.mp4",
+      "expected_sha256": "cb90f6b6ec67d67170eb60cd7b9f4e77bea06cebbd36798ad30e88e3a5e05191",
+      "expected_from": "STAGE35_ARCHIVE_REPORT §8",
+      "bytes": 6189090,
+      "sha256": "cb90f6b6ec67d67170eb60cd7b9f4e77bea06cebbd36798ad30e88e3a5e05191",
+      "git_blob_sha1": "d581a7ce40af8f429fdec6d1f6948afc0fe8c1e2",
+      "expected_match": true
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "path": "experiments/TerrainFoundation10/outputs/wp06/stage35_lesson_proxy_45s.mp4",
+      "expected_sha256": "0eba542ff39f5ac472b47cd4302e280bff84968d703f192cd844ae544d6c3206",
+      "expected_from": "STAGE35_ARCHIVE_REPORT §8",
+      "bytes": 1176854,
+      "sha256": "0eba542ff39f5ac472b47cd4302e280bff84968d703f192cd844ae544d6c3206",
+      "git_blob_sha1": "2c4956f70e16298a159b077f1769a49a2dccedde",
+      "expected_match": true
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "path": "experiments/TerrainFoundation10/visualization/remotion/public/stage35_cinematic_3d.mp4",
+      "expected_sha256": "8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73",
+      "expected_from": "STAGE35_ARCHIVE_REPORT §8",
+      "bytes": 2966537,
+      "sha256": "8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73",
+      "git_blob_sha1": "216470b39c47df8100bcfe1ccbf242bbd33ced01",
+      "expected_match": true
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "path": "experiments/TerrainFoundation10/outputs/wp05/stage35_stage32.blend",
+      "expected_sha256": "7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19",
+      "expected_from": "STAGE35_ARCHIVE_REPORT §8",
+      "bytes": 1683430,
+      "sha256": "7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19",
+      "git_blob_sha1": "c6e790514904c7462726ff27f962607d4bbe768b",
+      "expected_match": true
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "path": "experiments/TerrainFoundation10/outputs/wp05/cycles_stage32_frame00.png",
+      "expected_sha256": "2841f6157b52dc85c86a9150ce8708280ba96feddbd3a998cc735c6b7489bc4b",
+      "expected_from": "STAGE35_POST_ARCHIVE_BASELINE_AUDIT §2",
+      "bytes": 745097,
+      "sha256": "2841f6157b52dc85c86a9150ce8708280ba96feddbd3a998cc735c6b7489bc4b",
+      "git_blob_sha1": "c0d858c0f805c86c2e8811792fe92319c0f49e78",
+      "expected_match": true
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "path": "experiments/TerrainFoundation10/outputs/wp05/cycles_stage32_frame06.png",
+      "expected_sha256": "6cc16fcdc4da309049fc5dc3ac9c95454956eaa6cb5a66b2225922c55e57d4ae",
+      "expected_from": "STAGE35_POST_ARCHIVE_BASELINE_AUDIT §2",
+      "bytes": 812089,
+      "sha256": "6cc16fcdc4da309049fc5dc3ac9c95454956eaa6cb5a66b2225922c55e57d4ae",
+      "git_blob_sha1": "373ea1e646c5763e1a5d503c87936ab00e534068",
+      "expected_match": true
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "path": "experiments/TerrainFoundation10/visualization/threejs/vendor/three.module.js",
+      "expected_sha256": null,
+      "bytes": 1272972,
+      "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+      "git_blob_sha1": "0bcc7a286da2c115853ceec9deea19923e10ddc1",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "path": "experiments/TerrainFoundation10/outputs/wp07/verification_report.json",
+      "expected_sha256": null,
+      "bytes": 13145,
+      "sha256": "cf34ac8cd153f2cd31dffc4fa68ebf05ef44e2c0e78e505a37328ec1d18a786f",
+      "git_blob_sha1": "1f03dec7a0759dfc2dd5e52e208714f73904ed58",
+      "expected_match": null
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "path": "experiments/TerrainFoundation10/STAGE35_ARCHIVE_REPORT.md",
+      "expected_sha256": null,
+      "bytes": 25420,
+      "sha256": "2734a111e18da4c1a0d0113f564a200d6bf709642ec95495bb4567f92a56a5d7",
+      "git_blob_sha1": "9c106de6a7f311abad7adcf8155ed16bb8ae0f8c",
+      "expected_match": null
+    }
+  ],
+  "all_expected_hashes_match": true,
+  "keys_checked": 19,
+  "keys_with_expected": 8,
+  "keys_mismatch": [],
+  "supplemental_encoding_checks": [
+    {
+      "path": "experiments/BridgeFoundation01/assets/stage25_model_dump.json",
+      "basis": "project root CRLF checkout bytes (same Git blob as archive, text EOL checked out as CRLF)",
+      "bytes": 5085064,
+      "sha256": "3c0f504f3c84d5c77aa1d01e69f0bcb36d2366e6ea76745f98925feb10e20f62",
+      "expected_crlf_sha256": "3c0f504f3c84d5c77aa1d01e69f0bcb36d2366e6ea76745f98925feb10e20f62",
+      "expected_match": true,
+      "canonical_archive_blob_sha256": "46671bcab20bf30eccc5354aa9e0d2d540de0e65edcf787147264c05ff42dec0",
+      "explanation": "Git blob canonical LF bytes are 4,880,395 B (SHA256 46671bca...); CRLF checkout bytes are 5,085,064 B (SHA256 3c0f504f...). Both agree with archived Stage25 source; do not mix byte bases."
+    }
+  ],
+  "tree_summaries": [
+    {
+      "ref": "origin/archive/stage24-bridge-foundation-01",
+      "prefix": "experiments/BridgeFoundation01",
+      "file_count": 236,
+      "total_bytes": 24372510
+    },
+    {
+      "ref": "origin/archive/stage25-bridge-foundation-01",
+      "prefix": "experiments/BridgeFoundation01",
+      "file_count": 309,
+      "total_bytes": 46160317
+    },
+    {
+      "ref": "origin/archive/stage35-ero-07",
+      "prefix": "experiments/TerrainFoundation10",
+      "file_count": 430,
+      "total_bytes": 71170516
+    }
+  ],
+  "historical_head_citation_note": "Stage24 archive HEAD is 7d619ea0531f01777b3410d651f2c0c25429edde (sync commit). Documents inside that branch still cite 64695f2ce0a5394559efaeb89d3544ab83136 as the earlier verified HEAD (self-reference limitation); 7d619ea is a descendant sync commit and is current remote HEAD. No archive file was modified by this preflight task."
+}

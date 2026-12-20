@@ -1,0 +1,179 @@
+{
+  "schema": "stage36-preflight-status-conflict-scan-v1",
+  "checked_at_utc": "2026-12-20T10:16:46.796Z",
+  "actual_current_state_from_archive_evidence": {
+    "stage24": {
+      "status": "ARCHIVED_WITH_DISCLOSED_LIMITATIONS",
+      "archive_branch": "archive/stage24-bridge-foundation-01",
+      "archive_head": "7d619ea0531f01777b3410d651f2c0c25429edde",
+      "archive_report_conclusion": "ACCEPTED_WITH_DISCLOSED_LIMITATIONS",
+      "archive_final_status": "ARCHIVE_COMPLETED_WITH_DISCLOSED_LIMITATIONS",
+      "independent_review": "ACCEPTED_WITH_DISCLOSED_LIMITATIONS (audit/stage24-independent-review-01 @ 3c21fccb8b9d364ef7ec46d9d0502424f729b111; audited learning/bridge-foundation-02 @ 7af74da443627712e10b94d992b08f886a38a01f)",
+      "disclosed_findings": "F-01～F-05 remain disclosed/unfixed",
+      "gap_166_173": "OPEN"
+    },
+    "stage25": {
+      "status": "ARCHIVED_WITH_DISCLOSED_LIMITATIONS",
+      "archive_branch": "archive/stage25-bridge-foundation-01",
+      "archive_head": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "official_archive_status": "ARCHIVED_WITH_DISCLOSED_LIMITATIONS",
+      "independent_review_01": "audit/stage25-independent-review-01 @ 37ba6467b851981ea9fb8cd61ce06ce1b90c3ea6",
+      "review_fix_baseline": "audit/stage25-review-fix-01 @ c6724800350ec4b1cc909396a5e24240e6b4f1e6",
+      "independent_review_02": "ACCEPTED_WITH_DISCLOSED_LIMITATIONS @ audit/stage25-independent-review-02 @ e062df6bbb65f604b4815eb2c83dd9c250714d43",
+      "gap_174_181": "OPEN"
+    },
+    "stage35": {
+      "status": "ARCHIVED",
+      "archive_branch": "archive/stage35-ero-07",
+      "archive_head": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "conclusion": "ACCEPTED_WITH_DISCLOSED_LIMITATIONS",
+      "gap_215_224": "OPEN"
+    },
+    "stage36": {
+      "status": "NOT_STARTED",
+      "development_branch_created": false,
+      "candidate_only": true
+    },
+    "stage37_and_later": {
+      "status": "NOT_STARTED / MUST_NOT_START"
+    }
+  },
+  "historical_roadmap_fix02_audit_status_vs_current_reality": "FIX-02 reports (baseline 4f9c2f2, 2026-12-20) recorded Stage24 REVIEW_STATUS_UNVERIFIED and Stage25 DEVELOPMENT_COMPLETE_PENDING_INDEPENDENT_REVIEW / not archived, and five hard gates 1–3 NOT_MET. Those statements were accurate at that audit time before TASK-STAGE24-OFFICIAL-ARCHIVE-01 and TASK-STAGE25-OFFICIAL-ARCHIVE-01; current remote archive branches 7d619ea (Stage24) and 0deb0e13 (Stage25) supersede them. Historical audits remain unmodified as historical records.",
+  "stale_or_conflicting_statements_in_global_docs_on_fix02_branch": [
+    {
+      "ref": "origin/audit/post-stage35-roadmap-fix-02",
+      "path": "00_Overview/INDEX.md",
+      "sha256": "45d973bccbc4a62584fcb8299178378d1be4f0066318e5a9fbb225c0a2f9f775",
+      "matches": [
+        {
+          "line": 8,
+          "text": "- 当前索引维护分支：`learning/bridge-foundation-02`（**桥梁基础主线 Stage 24 / BRDG-05～08 开发完成 / 待独立审核**，实验目录 `experiments/BridgeFoundation01/`，基线 `5429362daebf063a882e64a8dc5763cfd698e835`；四课 BRDG-05～08 + `knowledge/stage24/`（索引 + 6 专题）+ 唯一参数源 `config/stage24_params.js` + 统一构件库 40 类；五场景 CS/CSH/SB/SUB/LIB + standard/wide（537 构件）；模型检查 480 总项 PASS 260 / FAIL 0 / NOT_APPLICABLE 220，Node 58/58、负向 48/48、参数变体 29/29、哈希 8/8、SVG 17 文件/22 检查、Blender 5 collection 537 对象、浏览器 52/52+16 截图、短验证预览 28.77 s；真实性等级 **STRUCTURE_VALIDATED**；新增 GAP-166～173 全部 OPEN；未提前标记正式通过或归档；详见 §45）。Stage 23 归档分支保留：`learning/bridge-foundation-01`（**Stage 23 / BRDG-01～04 正式归档 / 已通过独立审核**，审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`，归档提交 `ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`，最终审核 HEAD `5429362daebf063a882e64a8dc5763cfd698e835`，详见 §44）。ARCH-19 归档分支保留：`learning/architecture-foundation-07`（**ARCH-19 楼盖体系与楼板类型 正式通过 / 已归档**，实验目录 `experi"
+        },
+        {
+          "line": 2974,
+          "text": "- 保护：`main` 保持 `2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f` 未改；Stage26～34 历史归档与 Stage28 原始课程文档未改；上游 Stage29～34 六个输入文件 SHA256 未变；原始 Stage35 分支 `learning/terrain-foundation-10` 与 FIX-01 分支均保留、未被覆盖或删除；未启动 Stage36；未执行项目清理。"
+        },
+        {
+          "line": 2983,
+          "text": "- 保护核验：`main` 未改、`archive/stage34-ero-06` 未改、Stage26～34 历史归档与 Stage28 原始课程文件未改、原 Stage35 分支与 FIX-01 分支未改；归档分支变更仅限 Stage35 归档文档、三份同步修复文件与全局索引/状态同步文件；未启动 Stage36。"
+        }
+      ]
+    },
+    {
+      "ref": "origin/audit/post-stage35-roadmap-fix-02",
+      "path": "00_Overview/MULTI_DOMAIN_3D_LEARNING_ROADMAP.md",
+      "sha256": "fa593662995c4d6cb32f7ae71df21263eda78137287ae016735eaefc66485e03",
+      "matches": [
+        {
+          "line": 6,
+          "text": "| 版本 | V1.9 |"
+        },
+        {
+          "line": 319,
+          "text": "| BRDG | 14 | 8（Stage 23 BRDG-01～04 正式归档 / 已通过独立审核 + Stage 24 BRDG-05～08 开发完成 / 待独立审核，有资产+真实证据；Stage 23 分支 `learning/bridge-foundation-01`，基线 `caec301e747959042ecdb8e9ccc5442291e95637`，审核通过 SHA `2d8627e6811d767c7e34b79c6b4943497395980a`，归档提交 SHA `ea1113b82b7fe6a2e759b1eeb56ce50a163654a3`，模型检查 266 PASS / 0 FAIL / 214 NA，Node 66/66、负向 27/27、哈希 39/39、变体 73/73、SVG 78/78、归档状态一致性 24/24、Blender 262 对象、浏览器 28/28、视频 10/10；Stage 24 分支 `learning/bridge-foundation-02`，基线 `5429362daebf063a882e64a8dc5763cfd698e835`，五场景 CS/CSH/SB/SUB/LIB + standard/wide，模型检查 PASS 260 / FAIL 0 / NOT_APPLICABLE 220（480 总项）、Node 58/58、负向 48/48、变体 29/29、哈希 8/8、SVG 17 文件/22 检查、Blender 5 collection/537 对象、浏览器 52/52+16 截图、短验证预览 28.77 s（截图蒙太奇）；真实性 STRUCTURE_VALIDATED；Stage 24 新增 GAP-166～173 全部 OPEN，历史 GAP-157～165、GAP-123～156 与 GAP-114 OPEN） | 0 | 6（Stage 25 BRDG-09～14 待开展） |"
+        },
+        {
+          "line": 330,
+          "text": "> **桥梁域 Stage 24 证据索引（BRDG-05～08，开发完成 / 待独立审核）**：`experiments/BridgeFoundation01/`（分支 `learning/bridge-foundation-02`，基线 `5429362daebf063a882e64a8dc5763cfd698e835`；四课 `lessons/BRDG-05_CABLE_STAYED_BRIDGE.md`、`BRDG-06_SUSPENSION_BRIDGE.md`、`BRDG-07_SUBSTRUCTURE_BEARINGS_FOUNDATIONS.md`、`BRDG-08_BRIDGE_COMPONENT_MODELING.md` + `knowledge/stage24/`（索引 + 6 专题）；唯一参数源 `config/stage24_params.js`；统一构件库 40 类（`src/core/stage24/component_library.js`）+ 五场景 `CS/CSH/SB/SUB/LIB`：CS 168/262/2/`7dfc3804`、CSH 168/262/2/`a224820d`、SB 126/162/2/`d9fa9381`、SUB 36/41/0/`18eaed87`、LIB 39/12/4/`a796dad9`（wide 哈希均不同），合计 537 构件；模型检查 480 总项 **PASS 260 / FAIL 0 / NOT_APPLICABLE 220**；Node 58/58、负向 48/48、参数变体 29/29、哈希 8/8、SVG 17 文件/22 检查、Blender 5 collection/537 对象/16 检查、浏览器 QA 52/52+16 截图、短验证预览 28.77 s（截图蒙太奇，非施工/受力动画）；`STAGE24_REPORT.md`、`STAGE24_GAPS.md`、`validation/stage24_*.json`、`logs/stage24_*.log`；真实性等级保持 STR"
+        },
+        {
+          "line": 340,
+          "text": "| 2026-12-20 | V3.9 | **TASK-STAGE35-ARCHIVE-01 Stage 35 / ERO-07 正式验收通过，已归档（`ARCHIVED`）**（归档分支 `archive/stage35-ero-07`，从 FIX-01 最终开发 HEAD `74f77af2eca7b81d2d181afb4d8d58d8c0731647` 创建；主要技术证据提交 `7a790a7fbefac21e69b12974d786ee2d70935cdd`；结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`，阶段状态 `ARCHIVED`）。沿用已核验的 FIX-01 最终成果（归档任务不重做技术成果）：WP-01 20/20、WP-02 39/39、WP-03 52/52、WP-04 39/39、Three.js 运行时回读 15/15、Blender 重开 104/104、跨引擎逐元素 127/127（侵蚀/沉积位置篡改负向均检出）、三维源序列 300/300 有效帧、真实三维镜头 10 s / 30 fps、Remotion 正式成片 45.0 s / 1920×1080 / 30 fps / 1350 帧（SHA256 `cb90f6b6…`）、三维源视频（SHA256 `8cea4534…`）、Gate A–E 38/38；FIX-A～D 完成。真实性原样保留：Stage29 `P1_KINEMATIC_MASS_TRANSFER`、Stage30 `R0_RESEARCH`、Stage31 `P2_KINEMATIC_MASS_TRANSFER`、Stage32 `P2_EMPIRICAL_PROCESS`、Stage33 `P2_TEACHING_APPROXIMATION`、Stage34 `P2_EMPIRICAL_PROCESS`（V14 仍 PARTIAL）；Stage32 为未标定合成教学沙丘，Stage35 为只读表现层；不宣称 `PHYSICS_VALIDATED` / `ENGINEERING_V"
+        },
+        {
+          "line": 341,
+          "text": "| 2026-12-19 | V3.8 | **TASK-STAGE35-ERO-07-01 Stage 35 / ERO-07 开发完成，等待独立审核（未归档）**（`learning/terrain-foundation-10`，基线 `archive/stage34-ero-06` @ `e7b162db…`，实验目录 `experiments/TerrainFoundation10/`）：只读统一表现层 `stage35-visualization-v1` + 六阶段适配器 + Stage32 真实快照主案例（52/52）+ Three.js 独立 viewer 浏览器 QA（39/39）+ Blender 4.5.10 LTS 重开校验（104/104）与 Cycles GPU 实际渲染 2 帧 + 三向数值对照（83/83）+ Remotion 1920×1080/30fps/36.0s 数据驱动动画（代理版/正式版均 RENDERED，静帧随机访问 8/8 一致）+ Gate A–E 38/38；真实性等级原样保留（Stage29 P1 / Stage30 R0 / Stage31 P2 / Stage32 P2 / Stage33 P2 教学 / Stage34 P2，V14 仍 PARTIAL），不升级不宣称物理验证；新增 GAP-215～224 全部 OPEN，历史 GAP 全 OPEN；`main`/Stage26～34 未改；未归档 Stage35、未启动 Stage36；最终建议 `READY_WITH_DISCLOSED_LIMITATIONS` | Stage 35 TERRAIN-FOUNDATION-10 |"
+        },
+        {
+          "line": 360,
+          "text": "> **V1.8 历史状态说明**：本行 ARCH-18 的“定点技术修正”内容（①～⑨）为 **ARCH-18-FIX-01 修正后、FIX-02 修正前**的历史口径，未包含 FIX-02 的节点特写字幕阶段语义校正、章节 CH-F 重划、防水构件渲染分色、新增 AUD-16 与 `node_subtitle_evidence`、最终审计 36/36 以及 FIX-02 后的视频 SHA256（`cb7443c6574eeea3e926a31aa987a299fc7e42794420d855c4ccf1a02242ffd1`）；当前技术口径参见 **V1.9**、Stage 21 行、ARCH-18 行与 `experiments/ArchitectureFoundation06/STAGE18_REPORT.md` §14；归档状态与提交证据以 **V2.0**、Stage 21 行、ARCH-18 行与 `STAGE18_REPORT.md` §16 为准，不得将 FIX-01 口径的验证数字当作当前结果。"
+        },
+        {
+          "line": 361,
+          "text": "| 2026-12-16 | V1.9 | **ARCH-18-FIX-02 节点特写施工顺序字幕与阶段语义校正（不开启新阶段）**：① 三类节点按 `stateAtProgress` 实测核对阶段归属——墙底节点 `SLAB_BASE`/`WP_A_MEM_SLAB`/`NODE_WS_PLATE` 为 **S04 已完成结构**（S05 追加 `WALL_EXT_1`；S07 出现 `WP_A_MEM_WALL_1` 0.1–0.6 与 `NODE_WS_EXTRA` 0.4–0.8）、后浇带节点 `WALL_EXT_1/2` 为 **S05 已完成结构**（S07 才出现 `NODE_JOINT_STRIP`/`NODE_JOINT_BAND`，模型**未模拟后浇带混凝土浇筑全过程**）、穿墙管道 `WALL_EXT_1`/`NODE_PIPE_SLEEVE`/`BODY`/`RING` 为 **S05 已安装完成**（S07 出现 `NODE_PIPE_WP_WALL` 0.15–0.7 与 `NODE_PIPE_WP_ROOT_W/E/S/N` 0.62–1）；② 三条节点字幕改写为区分“已完成结构/已安装构件”与“S07 后续防水处理”，后浇带字幕明示仅表达构造关系；③ S07 关键构件由三节点共用清单改为按场景取真实构件 ID；④ 章节重划 CH-A～CH-F（**CH-F 330–360 防水节点特写**，修正前该区间被标为“地面恢复”）；⑤ 修复视频 V05 冻结——根因为 S03 退化近景 + 卷材与保护层同色导致保护层生长几乎不改变像素，恢复 S03 有效机位并按 `CONVENTIONS.md` §7.3 将保护层/附加层同主防水层**分色**（仅渲染层，模型几何与全量哈希不变）；⑥ 新增最终审计 **AUD-16** 与渲染清单 `node_subtitle_evidence`，修正 `allOk` 被赋成末位 `&&` 操作数（非布尔）的问题；⑦ 验证结果：模型三分类 **PASS 432/432、FAIL 0、NOT_APPLICABLE "
+        }
+      ]
+    },
+    {
+      "ref": "origin/audit/post-stage35-roadmap-fix-02",
+      "path": "00_Overview/GAPS.md",
+      "sha256": "dbed72192afa3863f0d9c5d52b19c4146c4e292abe8f2d70e23e891fc739ff6e",
+      "matches": [
+        {
+          "line": 254,
+          "text": "> **BRIDGE-FOUNDATION-02 / Stage 24 复核记录（2026-12-16，开发完成 / 待独立审核）**：模型结构检查 480 总项 PASS 260 / FAIL 0 / NOT_APPLICABLE 220（NA 单列不计 PASS）、Node 58/58、负向 48/48（逐项真实破坏并确认目标检查 FAIL）、参数变体 29/29、哈希 8/8、SVG 17 文件/22 检查、Blender 5 collection/537 对象/16 检查、浏览器 QA 52/52+16 截图、短验证预览 28.77 s。上述通过只证明几何、构件接口、空间/连接关系、参数变体、确定性与表达链一致性，**不关闭任何工程物理或设计缺口**。新增 **GAP-166～173 全部 OPEN**；历史 GAP-123～156、GAP-157～165、GAP-114 保持 OPEN（GAP-161 因斜拉/悬索已有独立模型但刚构/组合等未闭环且关闭需审核，保持 OPEN，不关闭）；真实性等级保持 `STRUCTURE_VALIDATED`，不得声称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`；Stage 24 状态为开发完成 / 待独立审核，Stage 25（BRDG-09～14）待开展，不启动 Stage 25。"
+        },
+        {
+          "line": 265,
+          "text": "> **BRIDGE-FOUNDATION-03 / Stage 25 复核记录（2026-12-16，开发完成 / 待独立审核）**：模型结构检查 18 次运行 total=1080 / applicable=444 / PASS=444 / FAIL=0 / NOT_APPLICABLE=636；扩展测试 81/81；浏览器 QA 46/46（9 场景）；Blender 9 collection / 1594 对象 / 0 几何失败 / 29 检查 PASS；3 段真实逐帧构件运动样片（ANIM 15.1 s、CONB 14.17 s、ASM 6 s）；文档一致性检查 45/45。以上通过只证明几何、构件接口、装配关系、施工阶段数据结构、时间轴运动学与表达链一致性，**不关闭任何工程物理或设计缺口**。新增 **GAP-174～181 全部 OPEN**；历史 GAP-123～173、GAP-114 全部保持 OPEN（GAP-171 有真实构件运动样片部分进展、GAP-172 有综合场景部分进展，均不关闭）；真实性等级：模型整体 `STRUCTURE_VALIDATED`，程序化施工/动画上限 `KINEMATICS_VALIDATED`，不得声称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`；Stage 25 完成后停止，等待人工审核，不自动开始其他领域或下一阶段。"
+        },
+        {
+          "line": 361,
+          "text": "> **Stage 35 记录（开发完成，等待独立审核，未归档；2026-12-19，`TASK-STAGE35-ERO-07-01`）**：新增 GAP-215～224 全部 OPEN（表达层无跨过程耦合、Stage30 无求解输出、Stage29/31 无时间序列、Stage32 未标定、Stage33 动画时间矛盾与 conceptual 账本、Stage34 V14 PARTIAL、Cycles 仅 2 帧、Remotion 2D 非实时三维、跨引擎全量对照仅 Stage32、标定与外部科学审阅未完成）；GAP-001～214 的历史状态保持当时登记状态，不统一重置或覆盖；其中原已 CLOSED 的条目继续 CLOSED，原 OPEN 的条目继续 OPEN。GAP-215～224 全部 OPEN。该阶段开发记录不代表关闭、合并或重编号任何 GAP。（当时登记状态：GAP-001、GAP-002、GAP-003、GAP-004、GAP-005、GAP-017、GAP-063 为 CLOSED；GAP-001～214 其余 207 条为 OPEN；GAP-215～224 全部 OPEN。）详见 `experiments/TerrainFoundation10/STAGE35_GAP.md`。"
+        }
+      ]
+    },
+    {
+      "ref": "origin/audit/post-stage35-roadmap-fix-02",
+      "path": "experiments/TerrainFoundation10/README.md",
+      "sha256": "c94c5e4eb3f38848b34a52cc056f68e9a1f43ea5796ef244b3b160670b6e5229",
+      "matches": [
+        {
+          "line": 4,
+          "text": "> 状态：**开发完成 / WP-00～WP-07 完成 / 等待独立审核（未归档）**；未启动 Stage36。"
+        },
+        {
+          "line": 33,
+          "text": "├─ STAGE35_ARCHIVE_PREPARATION.md      # 归档准备（未归档）"
+        },
+        {
+          "line": 117,
+          "text": "- 归档准备（未归档）：`STAGE35_ARCHIVE_PREPARATION.md`"
+        }
+      ]
+    },
+    {
+      "ref": "origin/audit/post-stage35-roadmap-fix-02",
+      "path": "experiments/BridgeFoundation01/STAGE24_REPORT.md",
+      "sha256": "8681a985e8cfc60e0bfb8e6b362a5765fb878dcbe37415ba3bb65e12c4ae7646",
+      "matches": [
+        {
+          "line": 10,
+          "text": "- 当前状态：**开发完成 / 待独立审核**（未正式归档，不提前标记正式通过/已归档）"
+        },
+        {
+          "line": 104,
+          "text": "- 满足任务要求：Stage 23 正式归档状态不变；BRDG-01～04 已完成；BRDG-05～08 本阶段开发完成待审核；BRDG-09～14（Stage 25）待开展；不关闭任何 GAP、不提升真实性等级、不启动 Stage 25。"
+        },
+        {
+          "line": 135,
+          "text": "- 本阶段完成后停止，不启动 Stage 25（BRDG-09～14），等待独立审核。"
+        },
+        {
+          "line": 139,
+          "text": "- Stage 24（BRDG-05～08）四门课程、参数化模型、统一构件库、Blender 资产、Three.js 统一场景、SVG、自动化测试/负向测试/综合验证、知识文档与知识库索引均已完成开发并通过本地真实执行验证；当前状态为 **开发完成 / 待独立审核**。"
+        },
+        {
+          "line": 140,
+          "text": "- 完成后停止，不启动 Stage 25（BRDG-09～14），等待独立审核。"
+        }
+      ]
+    },
+    {
+      "ref": "origin/audit/post-stage35-roadmap-fix-02",
+      "path": "experiments/BridgeFoundation01/STAGE25_REPORT.md",
+      "sha256": "80b33c2df333d4f09563449322804d32126d32315473775f950ad259cc8589a6",
+      "matches": [
+        {
+          "line": 3,
+          "text": "> 状态：**开发完成 / 待独立审核** ｜ 日期：2026-12-16 ｜ 分支：`learning/bridge-foundation-03` ｜ 基线：`7af74da443627712e10b94d992b08f886a38a01f`（Stage 24 最终提交）｜ 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base` ｜ 目录：`experiments/BridgeFoundation01/`（未另建项目）"
+        }
+      ]
+    }
+  ],
+  "notes": [
+    "All stale statements above are in historical/global documents on the FIX-02 audit branch; they were NOT modified by this preflight task.",
+    "Current stage state must be read from archive branches and their official archive/independent review reports, not from stale header lines in FIX-02 branch global index.",
+    "Stage24 archive reports still cite prior verified HEAD 64695f2 internally because a commit cannot contain its own SHA; actual remote HEAD 7d619ea is a descendant metadata sync commit. This is a HEAD-citation lag, not a branch mismatch."
+  ]
+}

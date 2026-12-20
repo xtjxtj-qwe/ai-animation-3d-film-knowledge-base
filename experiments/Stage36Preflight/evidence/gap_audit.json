@@ -1,0 +1,425 @@
+{
+  "schema": "stage36-preflight-gap-audit-v1",
+  "checked_at_utc": "2026-12-20T10:16:46.791Z",
+  "source_ref": "origin/audit/post-stage35-roadmap-fix-02",
+  "source_path": "00_Overview/GAPS.md",
+  "source_sha256": "dbed72192afa3863f0d9c5d52b19c4146c4e292abe8f2d70e23e891fc739ff6e",
+  "source_bytes": 153444,
+  "stage35_archive_gaps_sha256": "dbed72192afa3863f0d9c5d52b19c4146c4e292abe8f2d70e23e891fc739ff6e",
+  "identical_to_stage35_archive_gaps": true,
+  "total_gap_rows": 224,
+  "open_count": 217,
+  "closed_count": 7,
+  "closed_ids": [
+    "GAP-001",
+    "GAP-002",
+    "GAP-003",
+    "GAP-004",
+    "GAP-005",
+    "GAP-017",
+    "GAP-063"
+  ],
+  "open_ids_first_last": [
+    "GAP-006",
+    "GAP-224"
+  ],
+  "duplicate_ids": [],
+  "invalid_rows": 0,
+  "stage24_25_relevant_gaps": [
+    {
+      "id": "GAP-157",
+      "topic": "桥梁承载力/抗震/抗风/疲劳/稳定/预应力/材料本构/施工安全与规范符合性未验算",
+      "related_area": "桥梁/结构",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "Stage 23 五场景（S/C/H/A/P）仅验证几何、构件组成、支承/连接关系、参数变体、哈希与表达链；未建立荷载组合、材料本构、内力/应力/变形/裂缝、梁体/箱梁/空心板/拱圈承载力、支座反力、拱桥推力/稳定、抗震/抗风/疲劳、预应力/钢索应力、施工阶段与规范条文符合性计算。不得把 STRUCTURE_VALIDATED 读作工程验证通过；关闭需引入结构计算/试验与规范逐条核对证据。"
+    },
+    {
+      "id": "GAP-158",
+      "topic": "桥梁全部参数为教学假设，未按规范或实测资料标定",
+      "related_area": "桥梁/参数",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "跨径、桥宽、桥台厚、梁高/板深、T 梁/箱梁/空心板截面、支座高度、拱圈厚/拱肋宽、矢跨比 0.12～0.28、桥台/基础、河床 −8500 mm、引道 6000 mm 与纵坡 0% 均定义于 `config/bridge_params.js` 并逐构件标记 `teaching_assumption=true`；本轮未引用具体规范条文/图集/实测资料，不虚构来源。关闭需登记资料名称、版本/年份、发布机构、条款/页码与适用范围并完成参数标定。"
+    },
+    {
+      "id": "GAP-159",
+      "topic": "桥梁基础/桩基/河床/冲刷/水文与地形仅占位示意",
+      "related_area": "桥梁/下部结构",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "桥台/桥墩/盖梁/扩大基础/承台均为规则块体，河床为平板占位，未建桩基群、承台配筋、河床冲刷线、水位、通航净空与地质分层；桥头引道仅与桥面同高程衔接。关闭需真实地形/水文/地质资料与基础-河床耦合验证。"
+    },
+    {
+      "id": "GAP-161",
+      "topic": "斜拉桥/悬索桥/刚构桥/组合体系仅分类表与教学示意，未建独立参数化模型",
+      "related_area": "桥梁/课程",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "BRDG-01 完成六类桥型分类表、判别器正/负样本与 `drawings/type_*.svg` 6 张教学示意；Stage 23 仅建 S/C/H/A/P 五个独立模型，斜拉桥（BRDG-05）、悬索桥（BRDG-06）、刚构桥与组合体系尚未建独立参数化模型、独立检查与负向样本，属于 Stage 24/25 范围。关闭需在后续阶段完成独立模型与验证。"
+    },
+    {
+      "id": "GAP-163",
+      "topic": "跨领域 Stage 编号复用冲突（桥梁原 Stage 20～22；TERR 原 Stage 23～25 待重排）",
+      "related_area": "跨领域/路线图",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "建筑主线已使用 Stage 20～22；本轮将桥梁阶段由原 Stage 20～22 修正为 Stage 23/24/25 并同步路线图/INDEX/CHANGELOG；地形 TERR 原建议 Stage 23～25 原文保留但已构成编号复用冲突（桥梁 Stage 23 已使用）。地形基础启动前必须重排 TERR 阶段号并同步所有入口文档；本轮未修改地形/城市/人物车辆课程内容与顺序。关闭需统一跨领域阶段编号命名空间并完成迁移记录。"
+    },
+    {
+      "id": "GAP-164",
+      "topic": "桥梁仅单机 Node/Blender/浏览器/12 s 短动画验证，未做跨 GPU、动力学、BIM/IFC 与工程 BIM 交换",
+      "related_area": "桥梁/工具链",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "验证环境为单机 Windows Node v22 / Blender 4.5.10 / Chrome headless / Remotion，动画为 12 s 固定相机短样片并仅逐帧对象几何证据（S/C/P 各 119/119）；未做跨 GPU/驱动像素一致性、像素级光流/运动学、大规模性能基线、BIM（IFC）/工程量交换、桥梁交互场景性能与长片叙事验证。关闭需新增跨环境基线与相应工具验证。"
+    },
+    {
+      "id": "GAP-166",
+      "topic": "斜拉索/主缆为教学几何，未做索力、找形、成桥状态、稳定、抗风与疲劳验证",
+      "related_area": "桥梁/结构",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "CS/CSH/SB 仅验证拉索/主缆端点、布置几何与参数变体，拉索/主缆视觉几何不等于真实受力状态；未做索力、找形、塔梁内力、抗风稳定或疲劳计算。关闭需引入设计索力/线形、荷载工况、材料参数与结构计算/试验审核。"
+    },
+    {
+      "id": "GAP-167",
+      "topic": "悬索桥主缆悬链线为教学近似，边跨分段线性，未做真实线形/吊索力/鞍座/锚固设计",
+      "related_area": "桥梁/结构",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "SB 主跨采用明确标记 `catenary_teaching_approximation` 的教学近似，边跨分段线性；不构成真实找形、吊索力、鞍座接触应力或锚碇抗拔/抗滑设计。关闭需真实线形/荷载/锚固设计资料与专项计算验证。"
+    },
+    {
+      "id": "GAP-168",
+      "topic": "桥墩/桥台/支座/基础仅几何与关系示意，未做地基承载力、沉降、桩基承载力与支座力学验证",
+      "related_area": "桥梁/结构",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "SUB 验证层级、支座接触、群桩网格与桥台-引道衔接；几何关系不等于地基承载力/沉降/群桩/桩土验证，固定/活动与板式/盆式/球型支座外观不等于真实支座刚度、摩擦、位移、转角或抗震性能。关闭需地勘、基础/支座设计参数与计算/试验审核。"
+    },
+    {
+      "id": "GAP-169",
+      "topic": "构件库为盒体/定向段近似，未建真实截面细部、锚固区局部、索夹/支座内部与节点设计",
+      "related_area": "桥梁/构造",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "构件库 40 类以 `box`/`oriented_segment` 表达，未展开箱梁内部细部、锚固区局部承压、索夹螺栓、鞍座曲面、支座内部与焊缝/螺栓节点设计；连接关系仅为空间/逻辑关系。关闭需构件标准图/节点详图与精细几何、检查/负向测试。"
+    },
+    {
+      "id": "GAP-170",
+      "topic": "Blender/Three.js 为单机表达验证，未做跨 GPU 像素一致性、BIM（IFC）交换与大规模性能基线",
+      "related_area": "桥梁/工具链",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "Blender 5 collection/537 闭合盒体对象与单机 Chrome headless Three.js QA 仅证明当前环境表达链一致；未做跨 GPU/驱动像素一致性、像素级光流、IFC/BIM 导出、工程量交换或大规模性能基准。关闭需多环境基准与 IFC/性能验证。"
+    },
+    {
+      "id": "GAP-171",
+      "topic": "短验证视频为截图蒙太奇，未制作施工阶段/结构展示动画与 Remotion 长片",
+      "related_area": "桥梁/表达",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "`renders/stage24/stage24_validation_preview.mp4` 为 16 张真实浏览器截图合成的 28.77 s 蒙太奇，无逐帧构件状态变化、施工阶段、镜头调度或 Remotion 时间轴；材料为截图合成，不是施工/受力动画。关闭/推进需在 Stage 25 基于真实状态变化制作结构展示/施工动画并记录逐帧证据。"
+    },
+    {
+      "id": "GAP-172",
+      "topic": "跨课程综合验证覆盖有限，未建全桥群综合场景、施工阶段与真实工程规范审查",
+      "related_area": "桥梁/工程",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "五场景验证统一坐标/单位/接口、dump、Blender/Three.js、查询/分层拆解/显隐恢复与参数敏感性；未建同场地多桥型+道路地形综合场景、施工阶段/临时结构或规范审查。Stage 25（BRDG-09～14）待开展，需后续阶段完成并审核。"
+    },
+    {
+      "id": "GAP-173",
+      "topic": "SVG 图纸为构件投影/参数示意，非施工图，无尺寸标注/材料表/图签/规范审查",
+      "related_area": "桥梁/制图",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "17 张 Stage 24 SVG 为平面/立面/剖面/拆解投影示意，带参数元数据/页脚与 hash 检查，但无完整尺寸标注、材料表、配筋/预应力表达、节点详图、图签与出图规范，不能用于施工或报审。关闭需制图标准、图签/节点模板与实体剖切后重新验证。"
+    },
+    {
+      "id": "GAP-174",
+      "topic": "施工演示为程序化运动学，不含真实施工工艺/物理仿真；连续梁悬臂浇筑与悬索桥施工未实现，索力调整仅概念",
+      "related_area": "桥梁/施工",
+      "found_date": "2026-12-16",
+      "priority": "P1",
+      "status": "OPEN",
+      "note": "问题：CONB/CONC 仅由时间轴与轨迹驱动构件位移，`not_real_simulation=true`。影响：不能用于施工组织、进度、机械选型或安全分析。现状：梁桥 6 阶段、斜拉桥 6 阶段（S5 索力调整无构件无位移）；连续梁悬臂浇筑/挂篮/体系转换与悬索桥施工仅文档研究；吊装路径无碰撞/净空检查。下一步：建立工艺约束、临时结构、施工荷载与机械运动学模型；补悬索桥与连续梁演示并单独验证。详见 `experiments/BridgeFoundation01/STAGE25_GAPS.md`。"
+    },
+    {
+      "id": "GAP-175",
+      "topic": "桥面系与附属设施仅几何示意，未做排水水力、照明照度、标线视认、护栏防撞等级与构造细节验算",
+      "related_area": "桥梁/构造",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "铺装/防水只表达层厚与位置；排水、照明、标线、护栏、标志、检修通道为教学占位几何，无计算书与规范依据。下一步：引入排水/照明/交安/构造规范参数与校核脚本。详见 `STAGE25_GAPS.md`。"
+    },
+    {
+      "id": "GAP-176",
+      "topic": "桥面系仅梁桥（两跨/三跨）参数化，斜拉桥/悬索桥/拱桥/刚构桥无独立桥面系模型",
+      "related_area": "桥梁/课程",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "`DECK` 为梁桥桥面系；五类桥型对比表为教学对比，尚无各桥型参数化模块与校验。下一步：为斜拉/悬索/拱/刚构分别建立桥面系模块与校验。"
+    },
+    {
+      "id": "GAP-177",
+      "topic": "环境为教学近似地形/道路/河流，无真实 DEM/GIS/水文与道路平竖曲线/超高/视距/排水验算",
+      "related_area": "桥梁/环境",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "平原地形为平坦阶地+河槽 patch，山谷为 17 段线性剖面，河流为规则梯形断面；道路无平曲线/竖曲线/超高/视距/排水；环境仅三类且静态。下一步：接入真实 DEM/GIS、路线设计、水文/冲刷计算与动态要素。"
+    },
+    {
+      "id": "GAP-178",
+      "topic": "装配系统局部坐标轴对齐无旋转、无多级子装配、无碰撞/拆解路径检查",
+      "related_area": "桥梁/装配（GEN-ASM-01）",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "`local_frame` 无旋转，无法表达斜索锚固角度/曲线梁偏心/支座转角；单层装配树；未做网格级碰撞与拆解路径检查。下一步：加入旋转四元数、子装配层级、包围盒/网格碰撞与路径规划及负向测试。"
+    },
+    {
+      "id": "GAP-179",
+      "topic": "展示动画仅 Three.js 逐帧捕获短样片；Remotion 未接入、Blender 动画未验证、wide 轨道未扩展、无字幕/配音/后期",
+      "related_area": "桥梁/表达",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "`stage25_anim_showcase.mp4`（15.1 s）为 Three.js 场景按 10 fps 捕获后以 30 fps 编码；未做 Blender 动画导出、Remotion 编排、wide 轨道扩展与局部节点特写/桥型对比序列。下一步：把 `timeline` 映射到 Remotion/Blender 关键帧并做音画对位验证。"
+    },
+    {
+      "id": "GAP-180",
+      "topic": "综合场景仅“梁桥 + 平原河流”单一组合，未覆盖多桥型/多环境同场综合",
+      "related_area": "桥梁/综合",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "`CMP` 由结构+桥面系 147、平原河流环境 73、吊装辅助 1 组成共 221 构件；不含斜拉/悬索与山谷/城市环境或 Stage 24 资产。下一步：扩展 composer 支持多桥型/多环境组合与跨模块冲突/性能检查。"
+    },
+    {
+      "id": "GAP-181",
+      "topic": "通用模块尚无机械/建筑/城市跨领域真实调用验证；全体系无工程计算与规范审查",
+      "related_area": "通用能力/工程",
+      "found_date": "2026-12-16",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "`GEN-*` 七模块仅在桥梁场景内验证；全体系未做承载力/稳定/索力/抗震/抗风/疲劳/施工安全/规范符合性验算。下一步：在机械/建筑/城市各建小原型调用并记录适配边界；引入规范与计算后再评估等级。"
+    },
+    {
+      "id": "GAP-215",
+      "topic": "表现层不含物理求解，跨过程耦合仅表达层编排",
+      "related_area": "地貌/三维表达",
+      "found_date": "2026-12-19",
+      "priority": "P1",
+      "status": "OPEN",
+      "note": "现状：Stage35 只读适配 Stage29～34 已有输出，六个过程各自独立展示（Stage32 主案例逐帧；Stage29/31 静态或单步；Stage33/34 为 1D 教学模型），不存在统一时间步下的风沙—坡面—冰川—海岸耦合求解，也不生成跨过程合成场。关闭条件：建立共享网格/时间步的多过程耦合求解与守恒账本并经独立科学审阅；在此之前不得把综合动画称为耦合模拟。详见 `experiments/TerrainFoundation10/STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-216",
+      "topic": "Stage30 R0 研究阶段无求解输出，无法提供动态地形或数值通道",
+      "related_area": "三维表达/数据契约",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：Stage30 payload 为 `research_only`（0 帧、0 通道、`grid_layout=none`），仅暴露研究文档哈希、算法/工具目录、GAP-208～214 与能力边界；Viewer 仅显示研究目录，不生成几何。关闭条件：Stage30 研究落地为可执行、可验证的求解器并产出数值输出后，再接入同一契约。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-217",
+      "topic": "Stage29 静态单帧与 Stage31 单步 before/after 无连续时间序列",
+      "related_area": "时间轴/动画",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：Stage29 仅 1 个静态 DEM 帧（账本 unavailable）；Stage31 仅 1 帧 before/after 双场（不虚构时间轴）；无法生成真实过程动画，补帧将违反不伪造快照规则。关闭条件：上游提供经审核的多时相/多步真实输出后按同一契约扩展。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-218",
+      "topic": "Stage32 主案例为合成教学沙丘、参数未标定；CA 对照为 P0/P1",
+      "related_area": "风沙过程/参数标定",
+      "found_date": "2026-12-19",
+      "priority": "P1",
+      "status": "OPEN",
+      "note": "现状：主案例 `P2_EMPIRICAL_PROCESS`、`UNCALIBRATED_SYNTHETIC_TEACHING`；u*、qSat、粒径等为教学参数未用实测数据标定；CA 对照为 P0/P1 教学近似；dtMax 为参考启发式（无保证）；Stage35 表现层不改变真实性等级。关闭条件：真实观测标定、敏感性/不确定性分析、AeoLiS/Landlab 等成熟工具对照与独立审阅。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-219",
+      "topic": "Stage33 上游动画时间元数据矛盾且账本为 conceptual",
+      "related_area": "冰川过程/时间轴",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：上游 `animation_time.frame_duration_s=0.2` 与 `acceleration_ratio=2400` 及逐帧 `animation_time_s=physical/2400` 不一致；Stage35 适配器采用 `ANIMATION_FPS=12`（60 帧=5.0 s）并披露，未修改上游；沉积账本为 conceptual，不做闭合强断言。关闭条件：上游统一动画时间口径并给出可核验沉积账本。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-220",
+      "topic": "Stage34 V14 仍 PARTIAL（第三类地貌缺失、无一一单元对应）",
+      "related_area": "海岸过程/几何映射",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：继承 Stage34 归档状态（V14 PARTIAL）；Stage27 海岸资产仅 beach/rock_cliff 两类，与 Stage34 单元无一一对应；Stage35 只读适配，未改变上游或 V14 状态。关闭条件：补齐第三类地貌并建立单元级一一映射后重新验收 V14。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-221",
+      "topic": "Cycles 仅视觉渲染 2 帧，未做全序列/动画渲染",
+      "related_area": "渲染/视觉验证",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：Blender 4.5.10 LTS + Cycles GPU（CUDA，GTX 1060 6GB，48 samples，OIDN，1280×720，AgX）实际渲染 frame 6/0 两张 PNG；未渲染 7 帧全序列视频，未做跨设备一致性与性能基准；Cycles 仅视觉表达。关闭条件：全序列渲染、跨设备一致性与性能日志、目视审查记录。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-222",
+      "topic": "Remotion 动画为 2D 数据驱动技术展示，未录制实时三维视角",
+      "related_area": "动画/编排",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状（FIX-01 更新）：原 36 s 八章仍为 2D 数据驱动技术展示；FIX-01 新增 10 s CH9 真实三维镜头（300 帧 Three.js WebGL2 实渲染、相机连续运动、地形仅切换 Stage32 真实快照），45 s 成片已接入；仍未输出 ProRes/透明通道/多语言字幕；三维镜头为离线逐帧渲染 + 高质量 H.264，不是实时录制。关闭条件：ProRes/透明通道/多语言字幕交付，并经独立审核。GAP 保持 OPEN。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-223",
+      "topic": "跨引擎全量逐帧对照仅覆盖 Stage32，其余阶段为契约+冒烟",
+      "related_area": "跨引擎一致性",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状（FIX-01 更新）：Stage32 7 帧三向对照已由 83/83 升级为 127/127（五通道逐元素、最大误差/位置/容差、侵蚀沉积位置篡改负向测试）；阶段覆盖范围未变——Stage29/31/33/34 仍为契约 + 冒烟，Stage30 无几何，未做逐帧三向数值对照。关闭条件：为其余阶段补齐 Blender 导入对象与逐帧三向对照证据。GAP 保持 OPEN。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-224",
+      "topic": "真实数据标定、外部科学审阅与工程/预测用途验证未完成",
+      "related_area": "科学有效性",
+      "found_date": "2026-12-19",
+      "priority": "P1",
+      "status": "OPEN",
+      "note": "现状：Stage35 全部自动化验证只证明契约/结构/几何投影/跨引擎数值一致，不构成物理验证；无外部地貌/风沙/冰川/海岸专家审阅，无实测数据标定，不可用于预测、工程或决策。关闭条件：独立科学审阅 + 实测数据验证 + 明确适用范围与不确定度报告。详见 `STAGE35_GAP.md`。"
+    }
+  ],
+  "stage35_relevant_gaps": [
+    {
+      "id": "GAP-215",
+      "topic": "表现层不含物理求解，跨过程耦合仅表达层编排",
+      "related_area": "地貌/三维表达",
+      "found_date": "2026-12-19",
+      "priority": "P1",
+      "status": "OPEN",
+      "note": "现状：Stage35 只读适配 Stage29～34 已有输出，六个过程各自独立展示（Stage32 主案例逐帧；Stage29/31 静态或单步；Stage33/34 为 1D 教学模型），不存在统一时间步下的风沙—坡面—冰川—海岸耦合求解，也不生成跨过程合成场。关闭条件：建立共享网格/时间步的多过程耦合求解与守恒账本并经独立科学审阅；在此之前不得把综合动画称为耦合模拟。详见 `experiments/TerrainFoundation10/STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-216",
+      "topic": "Stage30 R0 研究阶段无求解输出，无法提供动态地形或数值通道",
+      "related_area": "三维表达/数据契约",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：Stage30 payload 为 `research_only`（0 帧、0 通道、`grid_layout=none`），仅暴露研究文档哈希、算法/工具目录、GAP-208～214 与能力边界；Viewer 仅显示研究目录，不生成几何。关闭条件：Stage30 研究落地为可执行、可验证的求解器并产出数值输出后，再接入同一契约。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-217",
+      "topic": "Stage29 静态单帧与 Stage31 单步 before/after 无连续时间序列",
+      "related_area": "时间轴/动画",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：Stage29 仅 1 个静态 DEM 帧（账本 unavailable）；Stage31 仅 1 帧 before/after 双场（不虚构时间轴）；无法生成真实过程动画，补帧将违反不伪造快照规则。关闭条件：上游提供经审核的多时相/多步真实输出后按同一契约扩展。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-218",
+      "topic": "Stage32 主案例为合成教学沙丘、参数未标定；CA 对照为 P0/P1",
+      "related_area": "风沙过程/参数标定",
+      "found_date": "2026-12-19",
+      "priority": "P1",
+      "status": "OPEN",
+      "note": "现状：主案例 `P2_EMPIRICAL_PROCESS`、`UNCALIBRATED_SYNTHETIC_TEACHING`；u*、qSat、粒径等为教学参数未用实测数据标定；CA 对照为 P0/P1 教学近似；dtMax 为参考启发式（无保证）；Stage35 表现层不改变真实性等级。关闭条件：真实观测标定、敏感性/不确定性分析、AeoLiS/Landlab 等成熟工具对照与独立审阅。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-219",
+      "topic": "Stage33 上游动画时间元数据矛盾且账本为 conceptual",
+      "related_area": "冰川过程/时间轴",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：上游 `animation_time.frame_duration_s=0.2` 与 `acceleration_ratio=2400` 及逐帧 `animation_time_s=physical/2400` 不一致；Stage35 适配器采用 `ANIMATION_FPS=12`（60 帧=5.0 s）并披露，未修改上游；沉积账本为 conceptual，不做闭合强断言。关闭条件：上游统一动画时间口径并给出可核验沉积账本。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-220",
+      "topic": "Stage34 V14 仍 PARTIAL（第三类地貌缺失、无一一单元对应）",
+      "related_area": "海岸过程/几何映射",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：继承 Stage34 归档状态（V14 PARTIAL）；Stage27 海岸资产仅 beach/rock_cliff 两类，与 Stage34 单元无一一对应；Stage35 只读适配，未改变上游或 V14 状态。关闭条件：补齐第三类地貌并建立单元级一一映射后重新验收 V14。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-221",
+      "topic": "Cycles 仅视觉渲染 2 帧，未做全序列/动画渲染",
+      "related_area": "渲染/视觉验证",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状：Blender 4.5.10 LTS + Cycles GPU（CUDA，GTX 1060 6GB，48 samples，OIDN，1280×720，AgX）实际渲染 frame 6/0 两张 PNG；未渲染 7 帧全序列视频，未做跨设备一致性与性能基准；Cycles 仅视觉表达。关闭条件：全序列渲染、跨设备一致性与性能日志、目视审查记录。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-222",
+      "topic": "Remotion 动画为 2D 数据驱动技术展示，未录制实时三维视角",
+      "related_area": "动画/编排",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状（FIX-01 更新）：原 36 s 八章仍为 2D 数据驱动技术展示；FIX-01 新增 10 s CH9 真实三维镜头（300 帧 Three.js WebGL2 实渲染、相机连续运动、地形仅切换 Stage32 真实快照），45 s 成片已接入；仍未输出 ProRes/透明通道/多语言字幕；三维镜头为离线逐帧渲染 + 高质量 H.264，不是实时录制。关闭条件：ProRes/透明通道/多语言字幕交付，并经独立审核。GAP 保持 OPEN。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-223",
+      "topic": "跨引擎全量逐帧对照仅覆盖 Stage32，其余阶段为契约+冒烟",
+      "related_area": "跨引擎一致性",
+      "found_date": "2026-12-19",
+      "priority": "P2",
+      "status": "OPEN",
+      "note": "现状（FIX-01 更新）：Stage32 7 帧三向对照已由 83/83 升级为 127/127（五通道逐元素、最大误差/位置/容差、侵蚀沉积位置篡改负向测试）；阶段覆盖范围未变——Stage29/31/33/34 仍为契约 + 冒烟，Stage30 无几何，未做逐帧三向数值对照。关闭条件：为其余阶段补齐 Blender 导入对象与逐帧三向对照证据。GAP 保持 OPEN。详见 `STAGE35_GAP.md`。"
+    },
+    {
+      "id": "GAP-224",
+      "topic": "真实数据标定、外部科学审阅与工程/预测用途验证未完成",
+      "related_area": "科学有效性",
+      "found_date": "2026-12-19",
+      "priority": "P1",
+      "status": "OPEN",
+      "note": "现状：Stage35 全部自动化验证只证明契约/结构/几何投影/跨引擎数值一致，不构成物理验证；无外部地貌/风沙/冰川/海岸专家审阅，无实测数据标定，不可用于预测、工程或决策。关闭条件：独立科学审阅 + 实测数据验证 + 明确适用范围与不确定度报告。详见 `STAGE35_GAP.md`。"
+    }
+  ],
+  "stage36_candidate_gap_ids_not_registered": [
+    "GAP-225 (建议，仅规划提案，未登记)",
+    "GAP-226 (建议)",
+    "GAP-227 (建议)",
+    "GAP-228 (建议)",
+    "GAP-229 (建议)",
+    "GAP-230 (建议)",
+    "GAP-231 (建议)"
+  ],
+  "prerequisite_gap_analysis": [
+    "不存在单独编号的阻塞 GAP；前置阻塞来自阶段状态与资产授权，而非 GAP 行。",
+    "Stage24/25 已归档后，GAP-166～181 仍全部 OPEN（均为教学近似/未验算/未动画/施工仿真等边界披露），不阻止 Stage36 作为表现阶段只读引用，但禁止宣称 PHYSICS_VALIDATED / ENGINEERING_VALIDATED 或工程结论。",
+    "GAP-221（Cycles 历史仅 2 静帧）与 GAP-174/179（施工为程序化运动学、Remotion/Blender 动画缺口）为 Stage36 预计推进方向，但推进不等于关闭，Stage36 不得关闭/合并/重编号。",
+    "新 GAP-225～231 仅为路线审计建议，本任务不登记、不修改 GAPS.md。"
+  ]
+}
