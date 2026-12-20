@@ -1,0 +1,208 @@
+{
+  "schema": "stage36.final_readiness.evidence_manifest.v1",
+  "task": "TASK-STAGE36-FINAL-READINESS-AND-AUTHORIZATION-PACKAGE-01",
+  "generated_at_utc": "2026-12-20T13:20:05Z",
+  "command": "python inline manifest builder (sha256 over exact LF-normalized file bytes)",
+  "delivery_root_relative_to_repo": "experiments/Stage36FinalReadiness",
+  "baseline": "audit/stage36-curriculum-design-fix-04@e0af7c5f2c15a83a1f43bc2e99db781435a0411d",
+  "scope": "Stage36 pre-development final readiness and authorization package; design documents/evidence only, not Stage36 formal development.",
+  "hash_algorithm": "SHA-256 over exact file bytes (LF-normalized)",
+  "exclusions": {
+    "rules": [
+      "EVIDENCE_MANIFEST.json (manifest cannot include its own SHA-256)"
+    ],
+    "explanation": "All other files under experiments/Stage36FinalReadiness/ are listed."
+  },
+  "summary": {
+    "total_files": 13,
+    "total_bytes": 80463,
+    "by_category": {
+      "dependency_approval": {
+        "files": 1,
+        "bytes": 6532
+      },
+      "dependency_audit": {
+        "files": 1,
+        "bytes": 8132
+      },
+      "dependency_plan": {
+        "files": 1,
+        "bytes": 4511
+      },
+      "environment_recheck": {
+        "files": 1,
+        "bytes": 5440
+      },
+      "readme": {
+        "files": 1,
+        "bytes": 5460
+      },
+      "license_review": {
+        "files": 1,
+        "bytes": 8332
+      },
+      "license_snapshot": {
+        "files": 1,
+        "bytes": 8876
+      },
+      "go_no_go": {
+        "files": 1,
+        "bytes": 5556
+      },
+      "storage_evidence": {
+        "files": 1,
+        "bytes": 3170
+      },
+      "storage_recheck": {
+        "files": 1,
+        "bytes": 5687
+      },
+      "technical_matrix": {
+        "files": 1,
+        "bytes": 4235
+      },
+      "authorization_checklist": {
+        "files": 1,
+        "bytes": 4492
+      },
+      "wave1_draft": {
+        "files": 1,
+        "bytes": 10040
+      }
+    }
+  },
+  "key_artifacts": {
+    "DEPENDENCY_APPROVAL_MANIFEST.json": {
+      "bytes": 6532,
+      "sha256": "850750ba3b9368cb61582c4568528393ba84207db349b8d89ece567dfe9c5530"
+    },
+    "DEPENDENCY_INSTALL_AUDIT.md": {
+      "bytes": 8132,
+      "sha256": "5ac2b2763cb5f0bef06106ea5a64ca1d722a0e8668507a0a2eab43d477c4ca83"
+    },
+    "DEPENDENCY_INSTALL_PLAN.md": {
+      "bytes": 4511,
+      "sha256": "4977bfa5df430d5742a34e7cf65bd453e9e815a861538d009b74ba50f548c14f"
+    },
+    "PRODUCTION_ENVIRONMENT_RECHECK.md": {
+      "bytes": 5440,
+      "sha256": "440cd7d2d32119528ac5724dc78ce3328102bb8f0bd0c8f6426cadbb6732a339"
+    },
+    "README.md": {
+      "bytes": 5460,
+      "sha256": "6c34583d605b30bd99568a112934e88763acfa878b1dedb4b1798d77a7969c4e"
+    },
+    "REMOTION_LICENSE_FINAL_REVIEW.md": {
+      "bytes": 8332,
+      "sha256": "dfa9ecae0059afce2b7ba97c59df8a61146ad74b8b8d0cf0fa5caad5a6f2e071"
+    },
+    "REMOTION_LICENSE_SOURCE_SNAPSHOT.md": {
+      "bytes": 8876,
+      "sha256": "3303049719200903806d04dbb017fd291391d401b2b7393969ec4cc46e23f036"
+    },
+    "STAGE36_FINAL_GO_NO_GO_REPORT.md": {
+      "bytes": 5556,
+      "sha256": "dff2523936007b1e787e2c0c86e0532e0dca297a9dc67fe21eb67e9bd8d5e265"
+    },
+    "STORAGE_READINESS_EVIDENCE.json": {
+      "bytes": 3170,
+      "sha256": "489f64491af8f1b48d50e6573020937f95da3b420a0f110ee297f24be2436be9"
+    },
+    "STORAGE_READINESS_RECHECK.md": {
+      "bytes": 5687,
+      "sha256": "9f0db6bcda88859d6fc0f7c9b76d27667e12f14c399854c99c45570aec3b0acb"
+    },
+    "TECHNICAL_READINESS_MATRIX.json": {
+      "bytes": 4235,
+      "sha256": "8b769fb9b74e0bf90e73b8426033e9fbc51a9d79321f1ccaf1a279ae7cd6781c"
+    },
+    "USER_AUTHORIZATION_CHECKLIST.md": {
+      "bytes": 4492,
+      "sha256": "60fecc57d1964b972a87ceae119dcc1d8e9928f5866095d0e59c9bc4c5ae3ac6"
+    },
+    "WAVE1_TASK_DRAFT.md": {
+      "bytes": 10040,
+      "sha256": "29720897592c8de5de22352958c4ff2b28c980732583892c376d58dcfe8902da"
+    }
+  },
+  "files": [
+    {
+      "path": "DEPENDENCY_APPROVAL_MANIFEST.json",
+      "bytes": 6532,
+      "sha256": "850750ba3b9368cb61582c4568528393ba84207db349b8d89ece567dfe9c5530",
+      "category": "dependency_approval"
+    },
+    {
+      "path": "DEPENDENCY_INSTALL_AUDIT.md",
+      "bytes": 8132,
+      "sha256": "5ac2b2763cb5f0bef06106ea5a64ca1d722a0e8668507a0a2eab43d477c4ca83",
+      "category": "dependency_audit"
+    },
+    {
+      "path": "DEPENDENCY_INSTALL_PLAN.md",
+      "bytes": 4511,
+      "sha256": "4977bfa5df430d5742a34e7cf65bd453e9e815a861538d009b74ba50f548c14f",
+      "category": "dependency_plan"
+    },
+    {
+      "path": "PRODUCTION_ENVIRONMENT_RECHECK.md",
+      "bytes": 5440,
+      "sha256": "440cd7d2d32119528ac5724dc78ce3328102bb8f0bd0c8f6426cadbb6732a339",
+      "category": "environment_recheck"
+    },
+    {
+      "path": "README.md",
+      "bytes": 5460,
+      "sha256": "6c34583d605b30bd99568a112934e88763acfa878b1dedb4b1798d77a7969c4e",
+      "category": "readme"
+    },
+    {
+      "path": "REMOTION_LICENSE_FINAL_REVIEW.md",
+      "bytes": 8332,
+      "sha256": "dfa9ecae0059afce2b7ba97c59df8a61146ad74b8b8d0cf0fa5caad5a6f2e071",
+      "category": "license_review"
+    },
+    {
+      "path": "REMOTION_LICENSE_SOURCE_SNAPSHOT.md",
+      "bytes": 8876,
+      "sha256": "3303049719200903806d04dbb017fd291391d401b2b7393969ec4cc46e23f036",
+      "category": "license_snapshot"
+    },
+    {
+      "path": "STAGE36_FINAL_GO_NO_GO_REPORT.md",
+      "bytes": 5556,
+      "sha256": "dff2523936007b1e787e2c0c86e0532e0dca297a9dc67fe21eb67e9bd8d5e265",
+      "category": "go_no_go"
+    },
+    {
+      "path": "STORAGE_READINESS_EVIDENCE.json",
+      "bytes": 3170,
+      "sha256": "489f64491af8f1b48d50e6573020937f95da3b420a0f110ee297f24be2436be9",
+      "category": "storage_evidence"
+    },
+    {
+      "path": "STORAGE_READINESS_RECHECK.md",
+      "bytes": 5687,
+      "sha256": "9f0db6bcda88859d6fc0f7c9b76d27667e12f14c399854c99c45570aec3b0acb",
+      "category": "storage_recheck"
+    },
+    {
+      "path": "TECHNICAL_READINESS_MATRIX.json",
+      "bytes": 4235,
+      "sha256": "8b769fb9b74e0bf90e73b8426033e9fbc51a9d79321f1ccaf1a279ae7cd6781c",
+      "category": "technical_matrix"
+    },
+    {
+      "path": "USER_AUTHORIZATION_CHECKLIST.md",
+      "bytes": 4492,
+      "sha256": "60fecc57d1964b972a87ceae119dcc1d8e9928f5866095d0e59c9bc4c5ae3ac6",
+      "category": "authorization_checklist"
+    },
+    {
+      "path": "WAVE1_TASK_DRAFT.md",
+      "bytes": 10040,
+      "sha256": "29720897592c8de5de22352958c4ff2b28c980732583892c376d58dcfe8902da",
+      "category": "wave1_draft"
+    }
+  ]
+}

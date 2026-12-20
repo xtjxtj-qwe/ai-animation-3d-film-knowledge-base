@@ -1,0 +1,72 @@
+{
+  "schema": "stage36.final_readiness.storage_readiness_evidence.v1",
+  "task": "TASK-STAGE36-FINAL-READINESS-AND-AUTHORIZATION-PACKAGE-01",
+  "generated_date": "2026-12-20",
+  "allowed_write_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "measurement_scope": "project root including .git and all .worktrees; excludes npm cache and system runtime metadata",
+  "measurements": {
+    "project_root_bytes_approx": 2469606195,
+    "project_root_display": "2.3G",
+    "git_dir_bytes_approx": 834666086,
+    "git_dir_display": "796M",
+    "g_drive_available_display": "20G",
+    "g_drive_available_bytes_approx": 21474836480,
+    "worktree_count": 9,
+    "tasktmp_status_after_cleanup": "absent",
+    "outside_stage36_paths_found": 0
+  },
+  "commands": [
+    {"command": "du -sh <project-root>", "result": "2.3G", "exit_code": 0},
+    {"command": "du -sh <project-root>/.git", "result": "796M", "exit_code": 0},
+    {"command": "df -h /g", "result": "G: 139G size, 120G used, 20G avail, 87%", "exit_code": 0},
+    {"command": "git -C <project-root> worktree list", "result": "9 worktrees, all under G project root", "exit_code": 0},
+    {"command": "find <project-root>/.worktrees -maxdepth 3 -type d -name '.tasktmp'", "result": "only this task's .tasktmp before cleanup; absent after cleanup", "exit_code": 0},
+    {"command": "find <common personal/workspace paths> -maxdepth 2|4 -iname '*stage36*' -print", "result": "0 matches", "exit_code": 0}
+  ],
+  "scanned_outside_paths": [
+    "C:/Users/lms89",
+    "C:/Users/lms89/Desktop",
+    "C:/Users/lms89/Downloads",
+    "C:/Users/lms89/Documents",
+    "C:/Users/lms89/.workbuddy",
+    "C:/Users/lms89/AppData/Local/Temp",
+    "D:/WorkBuddyData/WorkBuddy/spaces"
+  ],
+  "budget": {
+    "worktree_warning_bytes": 3435973837,
+    "worktree_warning_display": "3.2GB",
+    "worktree_hard_cap_bytes": 3758096384,
+    "worktree_hard_cap_display": "3.5GB",
+    "long_term_target_min_display": "0.3GB",
+    "long_term_target_max_display": "1.0GB",
+    "long_term_hard_cap_display": "1.2GB",
+    "g_drive_min_available_display": "10GB",
+    "per_wave_target_max_display": "0.4GB",
+    "per_wave_warning_above_display": "0.4GB",
+    "per_wave_hard_cap_display": "0.6GB",
+    "per_wave_pause_above_display": "0.6GB"
+  },
+  "wave1_estimate": {
+    "node_modules_display": "~302MB",
+    "node_modules_committed": false,
+    "npm_cache_additional": true,
+    "cache_must_be_inside_project_root": true,
+    "new_committed_data_target_display": "<=0.4GB",
+    "estimated_peak_root_display": "~3.0GB",
+    "warning_line_triggered": false,
+    "hard_cap_triggered": false
+  },
+  "actions_taken": {
+    "deleted_formal_results": false,
+    "deleted_history": false,
+    "moved_files": false,
+    "created_outside_g": false,
+    "created_formal_dev_branch": false,
+    "created_formal_dev_dir": false,
+    "removed_own_tasktmp": true
+  },
+  "assessment": {
+    "current_status": "PARTIALLY_MET",
+    "reason": "Current measured root is below warning line and G free space satisfies minimum, but headroom is ~0.9GB; installation cache and temporary frames must be strictly controlled and measured per wave."
+  }
+}

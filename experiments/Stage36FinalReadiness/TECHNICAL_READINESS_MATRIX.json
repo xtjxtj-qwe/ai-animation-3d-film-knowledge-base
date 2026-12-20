@@ -1,0 +1,107 @@
+{
+  "schema": "stage36.final_readiness.technical_readiness_matrix.v1",
+  "task": "TASK-STAGE36-FINAL-READINESS-AND-AUTHORIZATION-PACKAGE-01",
+  "generated_date": "2026-12-20",
+  "baseline": "audit/stage36-curriculum-design-fix-04@e0af7c5f2c15a83a1f43bc2e99db781435a0411d",
+  "status_vocabulary": ["MET", "PARTIALLY_MET", "NOT_MET", "USER_CONFIRMATION_REQUIRED", "NOT_RUN", "NOT_TESTED", "PASS"],
+  "checks": [
+    {
+      "id": "TR-01",
+      "item": "Blender 4.5.10 runnable",
+      "status": "PASS",
+      "evidence": "blender.exe --version -> 4.5.10 LTS (hash 6dc0b208d1b5, built 2026-05-19)",
+      "round": "CURRENT_LIGHT_CHECK"
+    },
+    {
+      "id": "TR-02",
+      "item": "Cycles addon and CPU device",
+      "status": "PASS",
+      "evidence": "CYCLES_AVAILABLE True; CPU_DEVICES [('CPU', 'Intel Core i7-7700 CPU @ 3.60GHz')]; 32x18/1 sample render OK 0.021s",
+      "round": "CURRENT_LIGHT_CHECK"
+    },
+    {
+      "id": "TR-03",
+      "item": "CUDA GPU minimal smoke",
+      "status": "PASS",
+      "evidence": "CUDA_DEVICES [('CUDA', 'NVIDIA GeForce GTX 1060 6GB')]; 32x18/1 sample render OK 0.333s; not 320x180/4s same-spec rerun",
+      "round": "CURRENT_LIGHT_CHECK"
+    },
+    {
+      "id": "TR-04",
+      "item": "Chrome available for Remotion rendering",
+      "status": "PASS",
+      "evidence": "C:/Program Files/Google/Chrome/Application/chrome.exe -> Google Chrome 159.0.8154.108",
+      "round": "CURRENT_LIGHT_CHECK"
+    },
+    {
+      "id": "TR-05",
+      "item": "FFmpeg 9.1 available",
+      "status": "PASS",
+      "evidence": "ffmpeg -version -> ffmpeg version 9.1-full_build-www.gyan.dev",
+      "round": "CURRENT_LIGHT_CHECK"
+    },
+    {
+      "id": "TR-06",
+      "item": "Node.js version matches locked 22.23.2",
+      "status": "PARTIALLY_MET",
+      "evidence": "required 22.23.2; actual v22.23.4; patch drift, user confirmation required",
+      "round": "CURRENT_LIGHT_CHECK"
+    },
+    {
+      "id": "TR-07",
+      "item": "npm version matches locked 10.9.8",
+      "status": "PARTIALLY_MET",
+      "evidence": "required 10.9.8; actual 10.9.9; patch drift, user confirmation required",
+      "round": "CURRENT_LIGHT_CHECK"
+    },
+    {
+      "id": "TR-08",
+      "item": "Python version matches baseline 3.13.16",
+      "status": "PARTIALLY_MET",
+      "evidence": "required 3.13.16; actual 3.13.14; patch drift, user confirmation required",
+      "round": "CURRENT_LIGHT_CHECK"
+    },
+    {
+      "id": "TR-09",
+      "item": "Remotion runtime conditions in current task worktree",
+      "status": "NOT_RUN",
+      "evidence": "node_modules absent in final-readiness worktree; dependency install prohibited in this task",
+      "round": "CURRENT_LIGHT_CHECK"
+    },
+    {
+      "id": "TR-10",
+      "item": "Historical Blender -> GLB -> Three.js -> Remotion -> MP4 evidence complete",
+      "status": "PASS",
+      "evidence": "STAGE36_PIPELINE_VALIDATION_REPORT.md, outputs/pipeline_validation.mp4, cycles_smoke.json, remotion logs, EVIDENCE_MANIFEST.json all present",
+      "round": "HISTORICAL_EVIDENCE_ONLY"
+    },
+    {
+      "id": "TR-11",
+      "item": "Cycles -> Remotion integration",
+      "status": "NOT_TESTED",
+      "evidence": "unchanged from curriculum design; planned for Wave 2 minimum sample",
+      "round": "UNCHANGED"
+    },
+    {
+      "id": "TR-12",
+      "item": "Dependency approval",
+      "status": "NOT_APPROVED",
+      "evidence": "DEPENDENCY_APPROVAL_MANIFEST.json approval_status=NOT_APPROVED; no install command executed",
+      "round": "CURRENT"
+    },
+    {
+      "id": "TR-13",
+      "item": "Formal Stage36 development started",
+      "status": "NOT_MET",
+      "evidence": "no learning/bridge-production-01 branch, no experiments/BridgeProduction01/ directory, no formal model/video",
+      "round": "CURRENT"
+    }
+  ],
+  "overall": {
+    "status": "CONDITIONAL_GO_NOT_AUTHORIZED",
+    "statement": "Historical toolchain validation is complete, but current worktree has patch drift, no installed Remotion runtime, C3 license eligibility pending, and no dependency/user authorization. Formal Stage36 development must not start.",
+    "formal_development_started": false,
+    "wave1_authorized": false,
+    "conditional_go_is_authorization": false
+  }
+}
