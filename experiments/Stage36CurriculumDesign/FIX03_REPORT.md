@@ -5,7 +5,7 @@
 - 精确基线：`audit/stage36-curriculum-design-fix-02` @ `837f48eeeb14ea067d19c23a1f2ac440c5bd5118`
 - 新分支：`audit/stage36-curriculum-design-fix-03`
 - 性质：**最后一轮文档一致性修正**。不重新设计课程、不重新执行工具链验证、不启动 Stage36 正式开发。
-- 主体修正提交：`__FIX_COMMIT__`（回填后最终 HEAD 以分支 HEAD 为准）
+- 主体修正提交：`2113323ef36b2af32a6598b0d591c344cd676bcf`（回填后最终 HEAD 以分支 HEAD 为准）
 
 ---
 
@@ -71,7 +71,7 @@
 ## 5. Manifest 重建与验证
 
 - 重建方式：对 `experiments/Stage36CurriculumDesign/` 实际扫描，对除 Manifest 自身外的每个文件记录相对路径、精确字节数、SHA-256 与分类；使用 LF 字节口径（与仓库 Git blob 一致）。
-- 结果：入表 `15` 个文件，总计 `248815` 字节；文件集合无遗漏、无多余；总文件数、总字节数、分类统计逐项一致。
+- 结果：入表 `15` 个文件，总计 `248841` 字节；文件集合无遗漏、无多余；总文件数、总字节数、分类统计逐项一致。
 - **独立验证命令**（Python 内联，重建后重新运行）：
   - `python` 脚本：读取 `EVIDENCE_MANIFEST.json` → 对 `files[]` 逐项以 `sha256(open(path,'rb').read())` 复算字节数与哈希并比对 → 校验目录实际文件集合 == Manifest 列表集合 → 校验 `summary.total_files == len(files)` → 校验 `summary.total_bytes == sum(bytes)` → 校验每个分类的 `files`/`bytes` 汇总 → 退出码 `0` 时打印 `VERIFY PASS`。
   - 另以 `git show HEAD:<path>` 取仓库 blob 字节，逐文件复算 SHA-256 并与 Manifest 比对。
