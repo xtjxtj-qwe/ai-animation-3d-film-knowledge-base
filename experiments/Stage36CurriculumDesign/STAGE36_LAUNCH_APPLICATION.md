@@ -33,9 +33,9 @@
 | 4 | Stage36 Preflight（范围/边界/资产/验证矩阵） | **完成** | `experiments/Stage36Preflight/`（TV-01～TV-13 定义、57 条资产台账、归档保护） |
 | 5 | Stage36 Pipeline Validation（端到端工具链） | **完成，PASS** | `experiments/Stage36PipelineValidation/` @ `2ac7c296…`：Blender 4.5.10 → GLB → Three.js r160 → `@remotion/three` → Remotion 4.0.550 MP4（12 s/1080p30/360 帧）→ FFmpeg 9.1 完整解码 → 重复渲染 SSIM min 0.998611 / mean 0.999192；坐标/单位对照误差 0 m / 8.97e-08 m；Cycles CPU 静帧/6 帧序列 + CUDA 极小 smoke |
 | 6 | 启动资格 G1–G7 | **全部 MET（用于提交申请）** | `STAGE36_PIPELINE_VALIDATION_REPORT.md` §5（G3/G4 重评 MET） |
-| 7 | 资产台账 | **完成** | 57 条 = 45 VERIFIED / 9 PENDING / 3 REJECTED + 5 条验证专用资产；Remotion 许可条件已记录（`REM-LIC-001`） |
+| 7 | 资产台账 | **完成** | 57 条 = 45 VERIFIED / 9 PENDING / 3 REJECTED + 5 条验证专用资产（独立统计）；Remotion 许可条件已记录（`REM-LIC-001`，带条件 VERIFIED，非无条件许可） |
 | 8 | 版本基线锁定 | **完成** | `TECHNICAL_ARCHITECTURE.md` §1：Blender 4.5.10、Cycles CPU 基线、Three.js r160(0.160.0)、Remotion 4.0.550、Node 22.23.2、React 18.3.1、TS 5.6.3、FFmpeg 9.1、Python 3.13.16 |
-| 9 | 存储治理与预算 | **完成** | `STORAGE_AND_RESOURCE_BUDGET.md`；G 盘唯一位置；实测项目根 84 MB、G 盘 20 GB 可用；预算峰值 ≤3.5 GB |
+| 9 | 存储治理与预算 | **完成** | `STORAGE_AND_RESOURCE_BUDGET.md`；G 盘唯一位置；实测项目根 84 MB、G 盘 20 GB 可用；统一预算：预警线 3.2 GB、工作树峰值硬上限 3.5 GB、长期保留 0.3–1.0 GB（硬上限 1.2 GB）、G 盘可用 ≥10 GB |
 | 10 | 课程设计 / 路线 / 项目规格 / 技术架构 / 教学方法 / 资产计划 / 验收矩阵 / 风险登记 | **完成** | 本交付目录 11 份文档 + Manifest |
 | 11 | 历史保护 | **本任务保持** | `main` @ `2e090561…`、Stage24/25/35 归档 SHA 未变；GAP 未改；无正式开发分支 |
 
@@ -45,7 +45,7 @@
 
 | # | 问题 | 影响 | 当前状态 | 计划闭环 |
 |---|---|---|---|---|
-| 1 | **Remotion 许可主体资格未确认**：Free License 仅适用个人 / ≤3 名员工营利组织 / 合格非营利 / 非商业评估；否则需 Company/Enterprise License | 生产/商业使用合规 | OPEN（`REM-LIC-001` 带条件 VERIFIED） | **正式生产前阻断门**：提供主体确认记录 + 许可快照；不合格先购许可或另审方案 |
+| 1 | **Remotion 许可主体资格未确认**：`remotion` / `@remotion/cli` / `@remotion/renderer`（4.0.550）为专有 **Remotion License**（非 OSI；`@remotion/three` 4.0.550 为 MIT，但依赖 Remotion 运行时仍受 Remotion License 约束）。4.0.550 LICENSE 原文：Free License 适用个人、≤3 名员工的营利组织、非营利/非营利组织、尚未商业使用的评估者；个人（含商业视频制作）可按 Free License 免费使用，但不得出售/出租/再许可 Remotion 代码或其衍生产品；不符合 Free License 主体资格须购买 Company/Enterprise License。4.0 与未来 5.0 许可条件不可混用（5.0 改变人数统计与遥测条款）。以上为工程记录，非法律意见 | 生产/商业使用合规 | OPEN（`REM-LIC-001` 带条件 VERIFIED） | **正式生产前阻断门（C3）**：由实际使用主体确认 Free License 资格并记录存档（+ 官方许可快照）；不合格先购相应许可或另审方案；保持 4.0.550 不升级 5.x |
 | 2 | **依赖安装待批准**：`npm ci` 需联网安装锁定依赖（Remotion 4.0.550 等） | 无法渲染/合成 | 待批准（安全规则要求报告后批准） | 启动前提交包清单/版本/来源/影响并获批准 |
 | 3 | **Cycles→Remotion 集成未实测** | 短序列/静帧接入成片方式未验证 | NOT_TESTED | Wave 2 末用最小样例验证；失败则改用离线帧/ThreeCanvas 主路径并披露 |
 | 4 | **Cycles GPU 仅极小 smoke**：CUDA 320×180/4 samples；OptiX/HIP/oneAPI 未测 | GPU 不能作为生产能力 | 已披露 | 仅用 CPU 基线；GPU 不作为承诺 |
@@ -64,11 +64,11 @@
 
 | 项 | 内容 |
 |---|---|
-| 课程 | 10 课 / 6 模块（M0–M5），建议 28.5 学时；每课含目标/先修/知识点/操作/练习/成果/自动化检查/人工验收/常见错误/资料 |
+| 课程 | 10 课 / 6 模块（M0–M5），教师指导 28.0 学时（M5 综合验收不单列学时）；每课含目标/先修/知识点/操作/练习/成果/自动化检查/人工验收/常见错误/资料 |
 | 贯穿项目 | `BRIDGE-S36`（跨平原河流三跨连续梁桥，母体 Stage25 `CMP` 221 构件/125 关系只读子集），P0–P8 九个渐进阶段，每阶段留存可编辑快照/决策记录 |
 | 波次 | Wave 1（L01–L04，契约+Blender 主体+材质+镜头）、Wave 2（L05–L07，传递+Three.js+Cycles）、Wave 3（L08–L10，Remotion+包装+收口） |
 | 交付物 | 契约/schema、P1–P4 `.blend`、`bridge_s36.blend/.glb`、5 类程序化材质、灯光+4 类机位+镜头表、Three.js 查看器+QA+回读+离线帧 ≥150、Cycles 静帧 ≥3+短序列 ≥36 实际帧（或降级披露）、Remotion 工程、45–60 s 成片、验证报告、人工验收、GAP、Manifest |
-| 技术栈 | Blender 4.5.10（Cycles CPU 基线）、Three.js r160、Remotion 4.0.550、Node 22.23.2、React 18.3.1、TS 5.6.3、FFmpeg 9.1、Python 3.13 |
+| 技术栈 | Blender 4.5.10（Cycles CPU 基线）、Three.js r160、Remotion 4.0.550、Node 22.23.2、React 18.3.1、TS 5.6.3、FFmpeg 9.1、Python 3.13（Remotion 核心三包 `remotion`/`@remotion/cli`/`@remotion/renderer` 为 Remotion License，`@remotion/three` 为 MIT；许可证清单见 `ASSET_AND_LICENSE_PLAN.md` §5.2） |
 | 验证 | TV-01～TV-13 + 门 A–J；五级等级中的三级 + 表现层一致性 |
 
 ### 4.2 Out of Scope（明确不做）
@@ -88,7 +88,7 @@
 | 项 | 规模 |
 |---|---|
 | 课程数 | **10 课**（L01–L10），**6 模块**（M0–M5） |
-| 建议学时 | **28.5 学时**（含跟做）；学习者总投入约 **36–48 小时**（含独立练习与项目整合） |
+| 建议学时 | 教师指导 **28.0 学时**（= 10 课之和，含跟做；Wave 1 11.5 + Wave 2 8.5 + Wave 3 8.0 = 28.0；M5 不单列学时）；学习者总投入约 **36–48 小时** = 指导 28.0 学时 + 独立练习/故障注入/项目整合约 8–20 小时（口径不同，不混淆） |
 | 贯穿项目阶段 | **P0–P8** 共 9 个阶段（0 几何规划 → blockout → 下部/上部/桥面系 → 材质 → 灯光相机 → 跨引擎渲染 → 成片） |
 | 项目复杂度 | 在镜关键构件 **≥120**（上限 CMP 221）；5 类材质；≥3 灯光；4 类机位；≥18 镜；≥6 章节 |
 | 开发工作量（估算） | Wave 1：3–5 个工作日量级；Wave 2：4–6 个工作日量级（Cycles 耗时另计）；Wave 3：4–6 个工作日量级；合计约 **11–17 个工作日量级**（非承诺工期） |
@@ -119,18 +119,18 @@
 
 | 高等级风险 | 缓解要点 |
 |---|---|
-| R-01 Remotion 许可资格 | 生产前阻断门：主体确认 + 许可快照；不合格先购许可 |
+| R-01 Remotion 许可资格 | 生产前阻断门（C3）：实际使用主体确认 Free License 资格 + 官方许可快照；核心三包（`remotion`/`@remotion/cli`/`@remotion/renderer`）为 Remotion License，`@remotion/three` 为 MIT 但不改变运行时约束；4.0 与 5.0 条款不可混用；不合格先购许可；非法律意见 |
 | R-02 Cycles 耗时/资源 | CPU 固定预设 + 时间盒 + 降级披露；不阻塞主线 |
 | R-04 跨引擎数值漂移 | 单一换算源 + 三向数值对照 ≤1 mm + 负向 100% 检出 |
 | R-05 教学失效（Agent 全包） | 反一键生成、分段脚本、决策记录、故障注入、独立练习 |
-| R-07 存储膨胀（G 盘仅 20 GB 可用） | 峰值 ≤3.5 GB；临时指向 `.tasktmp`；先哈希后删除；可用 ≥10 GB |
+| R-07 存储膨胀（G 盘仅 20 GB 可用） | 峰值统计含工作树+`node_modules`+缓存+临时帧+正式交付物；预警线 3.2 GB、硬上限 3.5 GB；长期保留 0.3–1.0 GB（硬上限 1.2 GB）；临时指向 `.tasktmp`；先哈希后删除；可用 ≥10 GB；禁止转移其他磁盘 |
 | R-09 范围蔓延/真实性夸大 | 波次门禁 + 禁止词扫描 + 13 项 TV 精确计数 + 独立审核 |
 
 ### 7.2 资源需求
 
 | 资源 | 需求 | 现状 |
 |---|---|---|
-| 磁盘 | 仅 G 盘项目根内；工作树峰值 1.5–2.5 GB（硬上限 3.5 GB）；长期保留 0.3–1.0 GB | G 盘 20 GB 可用，满足 |
+| 磁盘 | 仅 G 盘项目根内；峰值统计含工作树+`node_modules`+缓存+临时帧+正式交付物，目标 1.5–2.5 GB、预警线 3.2 GB、硬上限 3.5 GB；长期保留 0.3–1.0 GB（硬上限 1.2 GB）；G 盘可用 ≥10 GB | G 盘 20 GB 可用，满足 |
 | 软件 | Blender 4.5.10、Node 22.23.2、FFmpeg 9.1、Python 3.13、Chrome 159 | 已验证可用 |
 | 依赖 | `npm ci` 安装锁定依赖（~302 MB `node_modules`，cache 另计） | **待批准** |
 | 硬件 | i7-7700 8 核 + GTX 1060 6GB（CPU 基线；GPU 不承诺） | 已验证 |
@@ -147,9 +147,9 @@
 |---|---|---|
 | C1 | 独立审核通过本启动申请（或提出修订） | ChatGPT 独立审核 |
 | C2 | 用户明确授权正式启动，并在正式任务书中写明：基线 SHA、只读保护范围、开发分支名 `learning/bridge-production-01`、目录 `experiments/BridgeProduction01/`、Wave 1 范围 | 用户 |
-| C3 | Remotion 许可主体资格确认（Free License 合格或已购许可），记录存档 | 用户/使用主体 |
+| C3 | Remotion 许可主体资格确认：由实际使用主体确认是否属于 4.0.550 Free License 资格范围（个人 / ≤3 名员工营利组织 / 非营利 / 非商业评估；个人商业视频制作按 4.0.550 LICENSE 允许，但不得出售/出租/再许可 Remotion 本身），记录存档并附官方许可快照；不合格则先购 Company/Enterprise License；`REM-LIC-001` 保持带条件状态，不视为无条件许可；非法律意见 | 用户/使用主体 |
 | C4 | 批准 `npm ci` 依赖安装（提交包清单/版本/registry/影响） | 用户 |
-| C5 | 确认 G 盘可用 ≥12 GB，所有临时/缓存指向 `<worktree>\.tasktmp` | 开发执行方 |
+| C5 | 确认 G 盘可用 ≥10 GB（最低值），所有临时/缓存/日志/渲染指向 `<worktree>\.tasktmp`，不写入其他磁盘 | 开发执行方 |
 | C6 | 确认默认无音频策略与中文字体开源许可来源 | 用户/开发执行方 |
 
 **启动后执行节奏**：
@@ -167,4 +167,4 @@
 - 本文件是启动申请，不是启动批准，也不是 Stage36 开发成果。
 - 本任务未创建 Stage36 正式开发分支/目录，未制作任何桥梁模型、课程视频、成片或正式资产，未修改 `main`、Stage24/25/35 归档与历史 GAP。
 - 所有真实性等级与验收项均未预填 PASS；Stage36 TV-01～TV-13 当前 13/13 = NOT_RUN。
-- 任务在推送 `audit/stage36-curriculum-design-01` 后立即停止，等待 ChatGPT 独立审核。
+- 任务在推送 `audit/stage36-curriculum-design-fix-01`（FIX-01 定点修正分支，基于 `audit/stage36-curriculum-design-01` @ `c221d4caa788b3276b1a2cdbfccdbd9a683b87af`）后立即停止，等待 ChatGPT 独立审核；即使 FIX-01 审核通过，也不代表 Stage36 获得启动授权。

@@ -1,11 +1,11 @@
 {
   "schema": "stage36.curriculum_design.evidence_manifest.v1",
-  "task": "TASK-STAGE36-CURRICULUM-DESIGN-AND-LAUNCH-PACKAGE-01",
-  "generated_at_utc": "2026-12-20T12:19:38Z",
-  "command": "python inline manifest builder (sha256 over exact file bytes)",
+  "task": "TASK-STAGE36-CURRICULUM-DESIGN-FIX-01",
+  "generated_at_utc": "2026-12-20T12:42:08Z",
+  "command": "python inline manifest builder (sha256 over exact LF-normalized file bytes)",
   "delivery_root_relative_to_repo": "experiments/Stage36CurriculumDesign",
-  "scope": "Stage36 curriculum design and launch application package; design documents only, not Stage36 formal development.",
-  "hash_algorithm": "SHA-256 over exact file bytes",
+  "scope": "Stage36 curriculum design package after FIX-01 (F-01 hours, F-02 storage budget, F-03 Remotion license list); design documents only, not Stage36 formal development.",
+  "hash_algorithm": "SHA-256 over exact file bytes (LF-normalized)",
   "exclusions": {
     "rules": [
       "EVIDENCE_MANIFEST.json (manifest cannot include its own SHA-256)"
@@ -13,16 +13,20 @@
     "explanation": "All other files under experiments/Stage36CurriculumDesign/ are listed."
   },
   "summary": {
-    "total_files": 11,
-    "total_bytes": 180733,
+    "total_files": 13,
+    "total_bytes": 225387,
     "by_category": {
       "asset_and_license_plan": {
         "files": 1,
-        "bytes": 14742
+        "bytes": 19231
       },
       "project_spec": {
         "files": 1,
         "bytes": 14425
+      },
+      "fix_report": {
+        "files": 2,
+        "bytes": 30576
       },
       "teaching_method": {
         "files": 1,
@@ -30,31 +34,31 @@
       },
       "readme": {
         "files": 1,
-        "bytes": 7543
+        "bytes": 9784
       },
       "risk_register": {
         "files": 1,
-        "bytes": 14828
+        "bytes": 15678
       },
       "curriculum_design": {
         "files": 1,
-        "bytes": 42411
+        "bytes": 43034
       },
       "launch_application": {
         "files": 1,
-        "bytes": 13960
+        "bytes": 16335
       },
       "roadmap": {
         "files": 1,
-        "bytes": 11805
+        "bytes": 12697
       },
       "storage_budget": {
         "files": 1,
-        "bytes": 10453
+        "bytes": 11970
       },
       "technical_architecture": {
         "files": 1,
-        "bytes": 22204
+        "bytes": 23295
       },
       "validation_matrix": {
         "files": 1,
@@ -64,44 +68,52 @@
   },
   "key_artifacts": {
     "ASSET_AND_LICENSE_PLAN.md": {
-      "bytes": 14742,
-      "sha256": "f97cc5647b355857d8bc7f145bd23970203ed737ec394fd063f9771ab4eed073"
+      "bytes": 19231,
+      "sha256": "ea861c62b2b680f8bd7f488f63e6ed87c211f900bee58e6c701540dcfc5d8fed"
     },
     "FINAL_PROJECT_SPEC.md": {
       "bytes": 14425,
       "sha256": "86fc1f5ea183efee67f5ffd2af33e45da6cdab43020c0c00e9e89ac277987451"
+    },
+    "FIX01_CONSISTENCY_SCAN.md": {
+      "bytes": 9247,
+      "sha256": "160bb7cfe9affd188cc11ff9cadc5c8e9c12bd93c83dfabbfb7f419f9a3a2f83"
+    },
+    "FIX01_REPORT.md": {
+      "bytes": 21329,
+      "sha256": "bed67788bf79c8c16c3b2ed544abd60eda1f78f46b36c7bf033250c1ce88fd7b"
     },
     "LEARNING_AND_TEACHING_METHOD.md": {
       "bytes": 11025,
       "sha256": "afa1fb72682b1bd3041678ba857002f4f9a0f966e425f7e5a5da370a340c21e8"
     },
     "README.md": {
-      "bytes": 7543,
-      "sha256": "d3e415e847018276887950b816a8f4d61142667860b7d9247bd75c45e0394a0c"
+      "bytes": 9784,
+      "sha256": "44fc05df67e6509854e3cc6caea02c66295a6a874992b3fabb5f89aed4269e96"
     },
     "RISK_REGISTER.md": {
-      "bytes": 14828,
-      "sha256": "0c383f721c00d4a3b4513a67b7bc7adfba77c3c7f89ed232d5fc2edc24d50f8a"
+      "bytes": 15678,
+      "sha256": "8f569a65a9d8b6ed3faad23c7b719a8d3a4ad6137a9ab84eb2f905ceb1e57c20"
     },
     "STAGE36_CURRICULUM.md": {
-      "bytes": 42411,
-      "sha256": "ac64979b6804b751994c4cd10cb72e98fa0c0f0f7f024997d435da68fa2c88ef"
+      "bytes": 43034,
+      "sha256": "37210ed667ce6438b7f850957deeb0bcb35719ea0d1b3216154f4e3fef9ac62f"
     },
     "STAGE36_LAUNCH_APPLICATION.md": {
-      "bytes": 13960,
-      "sha256": "9d576e0d3ced486d40ae6d8af860ace4afa00721404e6ac400b37907bfa67348"
+      "bytes": 16335,
+      "sha256": "c3c55c8de1a9f6561e1256e624637b886fc700bbb9f1febe7e9d04618a7d3fc3"
     },
     "STAGE36_ROADMAP.md": {
-      "bytes": 11805,
-      "sha256": "4647e6a545986495f81071945011cd697d4c49bf0c8977ee717ffe4b7d622859"
+      "bytes": 12697,
+      "sha256": "1b6b3f206cc4c87cbf56141938e1ca3f6d2e548a3b7dc1e673ba568a50b3226b"
     },
     "STORAGE_AND_RESOURCE_BUDGET.md": {
-      "bytes": 10453,
-      "sha256": "fda0f0e2e614e04645fee28912fb08ab11341e48412da0a71ba91ab38092c886"
+      "bytes": 11970,
+      "sha256": "7e4ba558efedced7e10966c028e286302da7450fca382ce25b44fd369f9f006d"
     },
     "TECHNICAL_ARCHITECTURE.md": {
-      "bytes": 22204,
-      "sha256": "40d06a77e7cc5c6cf8f87c0bcc0d83e61884cb8d9db060d79629388fc4265129"
+      "bytes": 23295,
+      "sha256": "74b5b57db435fd3738b843079e96b3655248a8c0d4d1c041bc585cc8261ed626"
     },
     "VALIDATION_AND_ACCEPTANCE_MATRIX.md": {
       "bytes": 17337,
@@ -111,8 +123,8 @@
   "files": [
     {
       "path": "ASSET_AND_LICENSE_PLAN.md",
-      "bytes": 14742,
-      "sha256": "f97cc5647b355857d8bc7f145bd23970203ed737ec394fd063f9771ab4eed073",
+      "bytes": 19231,
+      "sha256": "ea861c62b2b680f8bd7f488f63e6ed87c211f900bee58e6c701540dcfc5d8fed",
       "category": "asset_and_license_plan"
     },
     {
@@ -122,6 +134,18 @@
       "category": "project_spec"
     },
     {
+      "path": "FIX01_CONSISTENCY_SCAN.md",
+      "bytes": 9247,
+      "sha256": "160bb7cfe9affd188cc11ff9cadc5c8e9c12bd93c83dfabbfb7f419f9a3a2f83",
+      "category": "fix_report"
+    },
+    {
+      "path": "FIX01_REPORT.md",
+      "bytes": 21329,
+      "sha256": "bed67788bf79c8c16c3b2ed544abd60eda1f78f46b36c7bf033250c1ce88fd7b",
+      "category": "fix_report"
+    },
+    {
       "path": "LEARNING_AND_TEACHING_METHOD.md",
       "bytes": 11025,
       "sha256": "afa1fb72682b1bd3041678ba857002f4f9a0f966e425f7e5a5da370a340c21e8",
@@ -129,44 +153,44 @@
     },
     {
       "path": "README.md",
-      "bytes": 7543,
-      "sha256": "d3e415e847018276887950b816a8f4d61142667860b7d9247bd75c45e0394a0c",
+      "bytes": 9784,
+      "sha256": "44fc05df67e6509854e3cc6caea02c66295a6a874992b3fabb5f89aed4269e96",
       "category": "readme"
     },
     {
       "path": "RISK_REGISTER.md",
-      "bytes": 14828,
-      "sha256": "0c383f721c00d4a3b4513a67b7bc7adfba77c3c7f89ed232d5fc2edc24d50f8a",
+      "bytes": 15678,
+      "sha256": "8f569a65a9d8b6ed3faad23c7b719a8d3a4ad6137a9ab84eb2f905ceb1e57c20",
       "category": "risk_register"
     },
     {
       "path": "STAGE36_CURRICULUM.md",
-      "bytes": 42411,
-      "sha256": "ac64979b6804b751994c4cd10cb72e98fa0c0f0f7f024997d435da68fa2c88ef",
+      "bytes": 43034,
+      "sha256": "37210ed667ce6438b7f850957deeb0bcb35719ea0d1b3216154f4e3fef9ac62f",
       "category": "curriculum_design"
     },
     {
       "path": "STAGE36_LAUNCH_APPLICATION.md",
-      "bytes": 13960,
-      "sha256": "9d576e0d3ced486d40ae6d8af860ace4afa00721404e6ac400b37907bfa67348",
+      "bytes": 16335,
+      "sha256": "c3c55c8de1a9f6561e1256e624637b886fc700bbb9f1febe7e9d04618a7d3fc3",
       "category": "launch_application"
     },
     {
       "path": "STAGE36_ROADMAP.md",
-      "bytes": 11805,
-      "sha256": "4647e6a545986495f81071945011cd697d4c49bf0c8977ee717ffe4b7d622859",
+      "bytes": 12697,
+      "sha256": "1b6b3f206cc4c87cbf56141938e1ca3f6d2e548a3b7dc1e673ba568a50b3226b",
       "category": "roadmap"
     },
     {
       "path": "STORAGE_AND_RESOURCE_BUDGET.md",
-      "bytes": 10453,
-      "sha256": "fda0f0e2e614e04645fee28912fb08ab11341e48412da0a71ba91ab38092c886",
+      "bytes": 11970,
+      "sha256": "7e4ba558efedced7e10966c028e286302da7450fca382ce25b44fd369f9f006d",
       "category": "storage_budget"
     },
     {
       "path": "TECHNICAL_ARCHITECTURE.md",
-      "bytes": 22204,
-      "sha256": "40d06a77e7cc5c6cf8f87c0bcc0d83e61884cb8d9db060d79629388fc4265129",
+      "bytes": 23295,
+      "sha256": "74b5b57db435fd3738b843079e96b3655248a8c0d4d1c041bc585cc8261ed626",
       "category": "technical_architecture"
     },
     {

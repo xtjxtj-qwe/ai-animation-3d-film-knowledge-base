@@ -5,6 +5,7 @@
 - 基线：`audit/stage36-pipeline-validation-01` @ `2ac7c296322306a7f76da6579b0fc13f21913a46`
 - 台账事实源（只读，未修改）：`experiments/Stage36PipelineValidation/ASSET_SOURCE_LEDGER.json` / `.md`（前序：`experiments/Stage36Preflight/ASSET_SOURCE_LEDGER.json` 57 条，SHA-256 `2006c2c7…`）
 - 性质：**资产与许可规划文档，不是 Stage36 正式开发**。未创建任何 Stage36 正式资产、未下载任何外部素材、未修改任何台账记录或状态。
+- 修正：`TASK-STAGE36-CURRICULUM-DESIGN-FIX-01`（F-03）补充 Remotion 4.0.550 逐包许可证清单（§5.1.1）与 Free License 资格范围/个人商业使用/4.0 与 5.0 条款区分（§5.1.2）；`REM-LIC-001` 仍为带条件 VERIFIED；非法律意见。
 
 ---
 
@@ -55,7 +56,7 @@
 
 | 资产 ID | 状态 | 条件/说明 |
 |---|---|---|
-| `REM-LIC-001` | VERIFIED（带条件） | 精确锁定版本在 Node 22.23.2 下安装/测试通过（Remotion 4.0.550、React/ReactDOM 18.3.1、Three.js 0.160.0、@react-three/fiber 8.18.0、TS 5.6.3）；官方许可文本/文档已存档；**Remotion 核心为专有 Remotion License**，Free License 仅适用合格主体，否则需 Company/Enterprise License；无付费功能/账号；非法律意见 |
+| `REM-LIC-001` | VERIFIED（带条件） | 精确锁定版本在 Node 22.23.2 下安装/测试通过（Remotion 4.0.550、React/ReactDOM 18.3.1、Three.js 0.160.0、@react-three/fiber 8.18.0、TS 5.6.3）；官方许可文本/文档已存档；**逐包许可**：`remotion` / `@remotion/cli` / `@remotion/renderer` 为专有 **Remotion License**（非 OSI，`SEE LICENSE IN LICENSE.md`），`@remotion/three` 为 MIT（不改变 Remotion 运行时约束），React/ReactDOM、Three.js、@react-three/fiber 为 MIT，TypeScript 为 Apache-2.0；Free License 仅适用合格主体（个人 / ≤3 名员工营利组织 / 非营利 / 非商业评估），否则需 Company/Enterprise License；个人商业视频制作按 4.0.550 LICENSE 允许，但不得出售/出租/再许可 Remotion 本身；4.0 与 5.0 条款不可混用；无付费功能/账号；非法律意见 |
 | `REM-REF-001` | VERIFIED（仅可选只读参考） | Stage35 归档 Remotion `package.json`（`UNLICENSED` 项目内部模板），只读参考，未复制、未再分发；Stage36 复用需重新决策+验证 |
 | `REM-REF-002` | VERIFIED（仅可选只读参考） | Stage35 归档 `Lesson.tsx` / `index.tsx`（`UNLICENSED`），同上 |
 
@@ -110,27 +111,60 @@ derived_from: {
 
 ### 5.1 Remotion 许可（强制前置门）
 
+#### 5.1.1 已锁定版本 4.0.550 的包级许可证清单（以安装包元数据与 LICENSE 原文为依据）
+
+| 包 | 版本 | package.json license | 许可归属 | 证据 |
+|---|---|---|---|---|
+| `remotion` | 4.0.550 | `SEE LICENSE IN LICENSE.md` | **Remotion License**（专有，非 OSI） | `remotion_4.0.550_LICENSE.md`（SHA-256 `53e92b65…`） |
+| `@remotion/cli` | 4.0.550 | `SEE LICENSE IN LICENSE.md` | **Remotion License** | `remotion_cli_4.0.550_LICENSE.md` |
+| `@remotion/renderer` | 4.0.550 | `SEE LICENSE IN LICENSE.md` | **Remotion License** | `remotion_renderer_4.0.550_LICENSE.md` |
+| `@remotion/three` | 4.0.550 | `MIT` | **MIT**（仅此集成包；peer 依赖 `remotion@4.0.550`，运行时仍受 Remotion License 约束，不得据此推断 Remotion 核心为 MIT） | `all_installed_license_metadata.json` |
+| React / ReactDOM | 18.3.1 | `MIT` | **MIT** | `react_18.3.1_LICENSE.txt` / `react-dom_18.3.1_LICENSE.txt` |
+| Three.js | 0.160.0 | `MIT` | **MIT** | `three_0.160.0_LICENSE.txt`；Stage35 vendor SHA `76dea815…` |
+| @react-three/fiber | 8.18.0 | `MIT` | **MIT** | `all_installed_license_metadata.json` |
+| TypeScript | 5.6.3 | `Apache-2.0` | **Apache-2.0**（开发工具） | `typescript_5.6.3_LICENSE.txt` |
+
+> **禁止**把 `remotion` / `@remotion/cli` / `@remotion/renderer` 标记为 MIT 或 Apache-2.0；只有 `@remotion/three` 及 React/Three 生态包为 MIT，TypeScript 为 Apache-2.0。
+
+#### 5.1.2 Remotion 4.0.550 Free License 资格范围与个人商业使用（LICENSE 原文要点）
+
+| 项 | 4.0.550 LICENSE 原文要点 | 对 Stage36 的含义 |
+|---|---|---|
+| Free License 资格 | 个人；≤3 名员工的营利组织；非营利/非营利组织；正在评估且尚未商业使用的评估者 | 由实际使用主体确认（C3）；Stage36 不假设自动合格 |
+| 个人商业视频制作 | 允许：原文 "Individuals and small companies are allowed to use Remotion to create videos for free (even commercial)"，并授予合格者 "use the software non-commercially or commercially for the purpose of creating videos and images" | 个人使用者在 Free License 下可制作商业视频（含本课程成片），无需付费 |
+| 禁止行为 | 不得复制/修改 Remotion 代码用于出售、出租、许可、再许可自有衍生产品；不得提供"用户上传 Remotion 代码渲染"服务 | Stage36 不得转售/再许可 Remotion 或提供此类服务 |
+| 不合格主体 | 不属于 Free License 范围须购买 Company License（或 Enterprise License） | 不满足时先购许可再生产/商业使用 |
+| 4.0 与 5.0 不可混用 | 4.0.550 适用 4.0 条款；5.0 条款（生效于 Remotion 5.0）改变人数统计（承包商/创始人计入）与 Automators 遥测要求；官方说明可停留在 4.0 | 锁定 4.0.550，不升级 5.x；任何升级须重新审计许可 |
+| 付费功能/账号 | 当前链路仅用本地 CLI（render/still/versions），未使用 Lambda/Cloud Run/Player/Studio 账号服务 | 如未来使用付费功能须另行购买许可 |
+| 性质 | 工程记录，非法律意见 | 最终由使用主体确认 |
+
+#### 5.1.3 正式生产前置检查表
+
 | 检查项 | 要求 | 证据 |
 |---|---|---|
-| 使用主体资格 | 确认是否属于 Free License 适用主体：个人 / ≤3 名员工营利组织 / 合格非营利 / 非商业评估；否则在生产/商业使用前购买 Company 或 Enterprise License | 主体确认记录（负责人/日期）+ 官方许可快照 `evidence/licenses/remotion_official_license_snapshot.md` |
-| 版本锁定 | 保持 Remotion 4.0.550；不升级 5.x（5.x 改变人数统计/遥测条款） | lockfile SHA `8878fc25…`；`remotion versions` 输出 |
+| 使用主体资格（C3） | 确认是否属于 Free License 适用主体：个人 / ≤3 名员工营利组织 / 非营利 / 非商业评估；否则在生产/商业使用前购买 Company 或 Enterprise License | 主体确认记录（负责人/日期）+ 官方许可快照 `evidence/licenses/remotion_official_license_snapshot.md` |
+| 版本锁定 | 保持 Remotion 4.0.550；不升级 5.x（5.x 改变人数统计/遥测条款；4.0 与 5.0 条款不可混用） | lockfile SHA `8878fc25…`；`remotion versions` 输出 |
+| 包级许可核对 | 按 §5.1.1 逐包核对，核心三包不得标 MIT/Apache | `all_installed_license_metadata.json` + 各 LICENSE 文件 |
 | 功能范围 | 不使用付费功能/云服务/账号门槛组件 | 渲染命令/日志（本地 CLI） |
 | 不转售/不再分发 | 不把 Remotion 代码或衍生产品出售/出租/再许可；不提供"用户上传代码渲染"服务 | 使用范围声明 |
 | 许可文本存档 | 保留 Remotion LICENSE.md 与官方条款快照 | `evidence/licenses/` |
 | 升级触发 | 若升级/使用新功能/云服务，重新审计 | 变更记录 |
+| 台账状态 | `REM-LIC-001` 保持带条件 VERIFIED，不改写为无条件许可 | 台账记录 |
 
-> 说明：该检查是工程合规记录，不构成法律意见；最终由使用主体确认。
+> 说明：本节为工程合规记录，不构成法律意见；最终由使用主体确认。
 
-### 5.2 其他依赖许可（已核验，沿用）
+### 5.2 非 Remotion 核心依赖许可（已核验，沿用）
 
 | 包 | 版本 | 许可 | 证据 |
 |---|---|---|---|
+| @remotion/three | 4.0.550 | MIT（package.json；不改变 Remotion 核心许可，运行时仍受 Remotion License 约束） | `all_installed_license_metadata.json` |
 | React / ReactDOM | 18.3.1 | MIT | `evidence/licenses/react_18.3.1_LICENSE.txt` 等 |
 | Three.js | 0.160.0 | MIT | `three_0.160.0_LICENSE.txt`；Stage35 vendor SHA `76dea815…` |
-| @remotion/three | 4.0.550 | MIT（package.json；不改变 Remotion 核心许可） | `all_installed_license_metadata.json` |
 | @react-three/fiber | 8.18.0 | MIT（package.json） | 同上 |
 | TypeScript | 5.6.3 | Apache-2.0 | `typescript_5.6.3_LICENSE.txt` |
 | @types/react / react-dom / three | 18.3.12 / 18.3.1 / 0.160.0 | MIT | 同上（仅开发类型） |
+
+> `remotion` / `@remotion/cli` / `@remotion/renderer` 的许可见 §5.1.1（Remotion License，非 MIT/Apache）。
 
 ### 5.3 项目自有内容许可
 
@@ -153,5 +187,5 @@ derived_from: {
 
 - 资产台账以 `Stage36PipelineValidation` 版本为准：**57 条 = 45 VERIFIED / 9 PENDING / 3 REJECTED**，另 5 条验证专用资产；本计划不改任何历史状态与原因。
 - 7 项 Stage36 正式资产 + `AUD-000` + `AUD-NEW-001` 保持 PENDING，全部有明确准入规则；新增派生资产全部先 PENDING，逐项登记 SHA-256 与 `derived_from`。
-- Remotion 许可条件已写入正式生产前置检查（§5.1）；外部贴图/HDRI/音频/图片/字体默认禁用或需严格准入；音频默认无音频。
-- 本文件是规划文档，未创建/未下载/未修改任何资产或台账。
+- Remotion 许可条件已写入正式生产前置检查（§5.1）；逐包许可见 §5.1.1（核心三包为 Remotion License，`@remotion/three` 为 MIT）；外部贴图/HDRI/音频/图片/字体默认禁用或需严格准入；音频默认无音频。
+- 本文件是规划文档，未创建/未下载/未修改任何资产或台账；许可核对为工程记录，非法律意见。

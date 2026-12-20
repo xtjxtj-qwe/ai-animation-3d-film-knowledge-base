@@ -16,7 +16,7 @@
 | Blender | **4.5.10 LTS**（build hash `6dc0b208d1b5`，Python 3.11.11） | `Stage36PipelineValidation/evidence/runtime_versions.json` | 后台 `--background --factory-startup` |
 | Cycles | Blender 内置；**CPU 为已验证基线**；CUDA 仅极小 smoke | `CYCLES_RENDER_SMOKE_TEST.md` | GTX 1060 6GB；OptiX/HIP/oneAPI **NOT_TESTED** |
 | Three.js | **r160 = 0.160.0** | `REMOTION_LICENSE_AND_VERSION_AUDIT.md`；Stage35 vendor SHA `76dea815…`（MIT） | 与 Remotion 验证一致 |
-| Remotion | **4.0.550**（`remotion` / `@remotion/cli` / `@remotion/renderer` / `@remotion/three` 全部对齐） | lockfile SHA `8878fc25…` | 许可：Remotion License（非 OSI），条件见 §9 |
+| Remotion | **4.0.550**（`remotion` / `@remotion/cli` / `@remotion/renderer` / `@remotion/three` 全部对齐） | lockfile SHA `8878fc25…` | 许可：`remotion` / `@remotion/cli` / `@remotion/renderer` 为 **Remotion License**（专有，非 OSI）；`@remotion/three` 为 **MIT**（不改变 Remotion 运行时约束）；条件见 §9 |
 | React / ReactDOM | **18.3.1** | 同上 | MIT |
 | @react-three/fiber | **8.18.0** | 同上 | MIT（package.json） |
 | TypeScript | **5.6.3** | 同上 | Apache-2.0 |
@@ -27,7 +27,7 @@
 | Git | 2.56.0.windows.3 | 同上 | 基线/保护检查 |
 | 硬件 | Intel i7-7700 8 核；GTX 1060 6GB（驱动 32.0.15.6094）；Windows；项目在 G: | `CYCLES_RENDER_SMOKE_TEST.md` §2 | 不承诺跨设备性能 |
 
-**升级规则**：任何版本升级（尤其 Remotion 5.x 会改变人数/遥测条款）必须先做许可与兼容性重新审计并记录，不得静默升级；Stage36 正式开发锁定上表。
+**升级规则**：任何版本升级（尤其 Remotion 5.x 会改变人数/遥测条款，4.0 与 5.0 许可条件不可混用）必须先做许可与兼容性重新审计并记录，不得静默升级；Stage36 正式开发锁定上表。
 
 ---
 
@@ -233,8 +233,8 @@ experiments/BridgeProduction01/
 
 ## 9. 许可与合规架构约束
 
-1. **Remotion**：核心为专有 Remotion License（非 OSI 开源）；Free License 仅适用于个人 / ≤3 名员工营利组织 / 合格非营利 / 非商业评估；否则需 Company/Enterprise License。**正式生产前置检查**：使用主体在启动生产/商业使用前必须确认 Free License 资格；不合格则先购买许可；不使用付费功能/账号；不升级 5.x 除非重新审计。`REM-LIC-001` 记录该条件。
-2. **React/Three/TypeScript/@remotion/three/@react-three/fiber**：MIT / Apache-2.0；保留许可文本。
+1. **Remotion**：**逐包许可（4.0.550）**——`remotion` / `@remotion/cli` / `@remotion/renderer` 为专有 **Remotion License**（非 OSI，`SEE LICENSE IN LICENSE.md`）；`@remotion/three` 为 **MIT**（仅集成包，peer 依赖 `remotion@4.0.550`，运行时仍受 Remotion License 约束）；不得把核心三包标记为 MIT/Apache。**Free License 资格**（4.0.550 LICENSE 原文）：个人、≤3 名员工的营利组织、非营利/非营利组织、尚未商业使用的评估者；个人商业视频制作允许（"Individuals and small companies are allowed to use Remotion to create videos for free (even commercial)"），但不得出售/出租/许可/再许可 Remotion 代码或其衍生产品，也不得提供"用户上传 Remotion 代码渲染"服务；不合格主体须购买 Company/Enterprise License。**4.0 与 5.0 许可条件不可混用**（5.0 改变人数统计与遥测条款），保持 4.0.550 不升级 5.x。**正式生产前置检查（C3）**：由实际使用主体确认 Free License 资格并记录存档；不合格则先购许可；不使用付费功能/账号；`REM-LIC-001` 保持带条件 VERIFIED，不视为无条件许可；以上为工程记录，非法律意见。详见 `ASSET_AND_LICENSE_PLAN.md` §5.1。
+2. **React / ReactDOM（18.3.1）、Three.js（0.160.0）、@react-three/fiber（8.18.0）、@remotion/three（4.0.550）**：MIT；**TypeScript（5.6.3）**：Apache-2.0；保留许可文本。
 3. **资产台账**：沿用 `Stage36PipelineValidation/ASSET_SOURCE_LEDGER.json`（57 条：45 VERIFIED / 9 PENDING / 3 REJECTED）；7 项 Stage36 正式资产在创建前保持 PENDING；REJECTED 历史原因不变、不下载不使用；详见 `ASSET_AND_LICENSE_PLAN.md`。
 4. **音频**：默认无音频；如需音频必须原创合成或明确许可并登记。
 5. **字体**：仅可核验开源许可字体并登记许可文件+SHA。
