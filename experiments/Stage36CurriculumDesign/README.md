@@ -1,0 +1,92 @@
+# Stage36 正式课程设计与启动申请材料（Stage36CurriculumDesign）
+
+- 任务：`TASK-STAGE36-CURRICULUM-DESIGN-AND-LAUNCH-PACKAGE-01`
+- 日期：2026-12-20（Asia/Shanghai）
+- 分支：`audit/stage36-curriculum-design-01`
+- 基线：`audit/stage36-pipeline-validation-01` @ `2ac7c296322306a7f76da6579b0fc13f21913a46`
+- 输出目录：`experiments/Stage36CurriculumDesign/`
+
+---
+
+## 1. 性质声明（先读）
+
+**本任务是 Stage36 正式开发之前的课程设计与启动申请材料编制，不是 Stage36 正式开发。**
+
+- 未创建 Stage36 正式开发分支（`learning/bridge-production-01` 仅为候选名）。
+- 未创建 `experiments/BridgeProduction01/`。
+- 未制作桥梁模型、`.blend`、GLB、课程视频或成片。
+- 未修改 `main`（`2e090561…`）、Stage24（`7d619ea0…`）、Stage25（`0deb0e13…`）、Stage35（`0047d590…`）归档与历史 GAP。
+- 未归档、未启动 Stage36；任务完成后停止等待 ChatGPT 独立审核。
+
+---
+
+## 2. 交付文件清单（12 项）
+
+| # | 文件 | 内容 | 对应工作包 |
+|---|---|---|---|
+| 1 | `README.md` | 本文件：性质、清单、阅读顺序、结论速览 | WP-10 |
+| 2 | `STAGE36_CURRICULUM.md` | 课程定位、与 Stage24/25 区别、能力继承与缺口、6 模块/10 课详细设计（每课 10 要素）、课程与验收对应 | WP-01 / WP-02 |
+| 3 | `STAGE36_ROADMAP.md` | 路线位置、前置门槛状态、能力继承表、3 个开发波次、M-0～M-7 里程碑与门禁、项目-课程对应、交付物建议路径 | WP-01 / WP-03 |
+| 4 | `FINAL_PROJECT_SPEC.md` | 贯穿项目 `BRIDGE-S36` 定义、统一规范（单位/坐标/原点/命名/层级）、P0–P8 渐进阶段、每阶段检查点；毕业作品硬性规格、验收门 A–J、负向清单 | WP-03 / WP-04 |
+| 5 | `TECHNICAL_ARCHITECTURE.md` | 版本锁定基线、数据流、工具分工（做什么/不做什么）、传递矩阵、坐标/单位/相机换算、自动化 vs 人工、防不一致机制、失败与降级、目录结构、许可约束 | WP-05 |
+| 6 | `LEARNING_AND_TEACHING_METHOD.md` | 教学原则、难度分级与先修、五段教学法模板与各课落地、Agent 辅助边界、反"Agent 全包"硬规则、考核与通过标准、常见误区 | WP-06 |
+| 7 | `ASSET_AND_LICENSE_PLAN.md` | 台账现状 57 条（45 VERIFIED / 9 PENDING / 3 REJECTED）、9 条 PENDING 与 3 条 REJECTED 逐项处理、正式资产规划（S36-A001～A010）、未来素材来源要求、Remotion 许可前置检查 | WP-07 |
+| 8 | `VALIDATION_AND_ACCEPTANCE_MATRIX.md` | 五级真实性等级定义与适用性、每级通过条件与证据、TV-01～TV-13 矩阵（当前 13/13 NOT_RUN）、量化阈值、门 A–J、证据分级 E1–E5、当前状态快照 | WP-08 |
+| 9 | `STORAGE_AND_RESOURCE_BUDGET.md` | 实测磁盘现状、存储治理规则、正式开发预算（长期保留 0.3–1.0 GB / 峰值 1.5–2.5 GB / 硬上限 3.5 GB）、保留与可删决策表、每波检查清单 | WP-09 |
+| 10 | `STAGE36_LAUNCH_APPLICATION.md` | 启动申请：已完成前置条件、尚未解决问题、建议范围、课程规模、最终作品标准、风险与资源、**结论：有条件启动（CONDITIONAL GO）**、启动前条件 C1–C6 | WP-10 |
+| 11 | `RISK_REGISTER.md` | 20 项风险（6 高 / 10 中 / 4 低）总表：概率/影响/缓解/早期信号/触发处理；启动前阻断条件；管理节奏 | WP-10 |
+| 12 | `EVIDENCE_MANIFEST.json` | 本目录全部交付文件（除 Manifest 自身）的路径、字节数、SHA-256、分类与汇总 | WP-10 |
+
+---
+
+## 3. 建议阅读顺序
+
+1. `README.md`（本文件）
+2. `STAGE36_LAUNCH_APPLICATION.md`（结论与条件）
+3. `STAGE36_CURRICULUM.md` + `STAGE36_ROADMAP.md`（课程与路线）
+4. `FINAL_PROJECT_SPEC.md` + `TECHNICAL_ARCHITECTURE.md`（项目与架构）
+5. `VALIDATION_AND_ACCEPTANCE_MATRIX.md`（验收标准）
+6. `LEARNING_AND_TEACHING_METHOD.md` + `ASSET_AND_LICENSE_PLAN.md` + `STORAGE_AND_RESOURCE_BUDGET.md` + `RISK_REGISTER.md`（教学/合规/资源/风险）
+7. `EVIDENCE_MANIFEST.json`（哈希校验）
+
+---
+
+## 4. 关键结论速览
+
+| 项 | 结论 |
+|---|---|
+| 课程结构 | **10 课 / 6 模块**（M0 契约 → M1 Blender 场景与镜头 → M2 传递与实时 → M3 Cycles → M4 成片与包装 → M5 综合验收）；建议 28.5 学时；学习者总投入约 36–48 小时 |
+| 贯穿项目 | `BRIDGE-S36` 三跨连续梁桥，P0–P8 九阶段渐进（0 几何规划 → blockout → 下部/上部/桥面系 → 材质 → 灯光相机 → 跨引擎渲染 → 成片），每阶段留可编辑快照 |
+| 最终作品 | 45–60 s / 1920×1080 / 30 fps / H.264；6 章节；≥18 镜；≥120 在镜构件；5 类材质；4 类机位；Cycles 静帧 ≥3 + 短序列 ≥36 实际帧（或降级披露）；Three.js 离线帧 ≥150；字幕 ≥12 条；默认无音频 |
+| 技术分工 | Blender 4.5.10：建模/材质/灯光/相机/Cycles；Three.js r160：同源实时查看/回读/QA/离线镜头；Remotion 4.0.550：时间轴/字幕/包装/成片；Node/Python：契约与数值检查；FFmpeg 9.1：客观校验；Cycles CPU 为基线，CUDA 仅极小 smoke |
+| 真实性等级 | 可达 `STRUCTURE_VALIDATED` + 声明范围 `KINEMATICS_VALIDATED` + `VISUAL_VALIDATED` + 表现层跨引擎一致性；**不宣称** `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED` |
+| 当前验收状态 | Stage36 TV-01～TV-13 = **13/13 NOT_RUN**（未启动）；Stage36PipelineValidation PASS 仅为工具链验证，不是 Stage36 验收 |
+| 资产台账 | 57 条 = 45 VERIFIED / 9 PENDING / 3 REJECTED（原样继承，未改动）；Remotion 许可条件为生产前置门 |
+| 资源预算 | G 盘唯一位置；工作树峰值 1.5–2.5 GB（硬上限 3.5 GB）；长期保留 0.3–1.0 GB；G 盘可用 ≥10 GB（当前 20 GB） |
+| 风险 | 20 项：6 高（Remotion 许可、Cycles 耗时、跨引擎漂移、教学失效、存储、范围/真实性）、10 中、4 低 |
+| 启动建议 | **有条件启动（CONDITIONAL GO）**：需先完成 C1 独立审核、C2 用户授权与正式任务书、C3 Remotion 许可资格确认、C4 依赖安装批准、C5 磁盘确认、C6 无音频策略与开源字体确认；之后按 Wave 1→2→3 分波执行，每波停止等待审核 |
+
+---
+
+## 5. 保护与停止确认
+
+| 项 | 状态 |
+|---|---|
+| `main` | 未修改（`2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f`） |
+| Stage24 归档 | 未修改（`7d619ea0531f01777b3410d651f2c0c25429edde`） |
+| Stage25 归档 | 未修改（`0deb0e13a17fe498653f23408901c6418c5f27a3`） |
+| Stage35 归档 | 未修改（`0047d59087b8266cf361a6a3bf7d58ee4e126fc0`） |
+| 历史 GAP | 未修改（`00_Overview/GAPS.md` 哈希与基线一致） |
+| Stage36 正式开发分支 | **未创建** |
+| Stage36 正式课程/模型/视频制作 | **未开始** |
+| 任务分支 | `audit/stage36-curriculum-design-01`，推送远程后停止等待独立审核 |
+| 新增文件范围 | 仅 `experiments/Stage36CurriculumDesign/` 下 12 个文件 |
+| 其他磁盘写入 | 无（全部工作树/临时/日志在 G 盘项目根内） |
+
+---
+
+## 6. 校验方式
+
+- 文件完整性：`EVIDENCE_MANIFEST.json` 记录每个交付文件的字节数与 SHA-256（`EVIDENCE_MANIFEST.json` 自身不含自身哈希）。
+- 保护检查：`git diff --stat <baseline>..HEAD` 应仅显示 `experiments/Stage36CurriculumDesign/` 新增；受保护分支 SHA 与上表一致。
+- 远程校验：`git ls-remote --heads origin` 确认受保护分支与任务分支 SHA。
