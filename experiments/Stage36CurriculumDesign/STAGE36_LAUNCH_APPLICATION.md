@@ -167,4 +167,6 @@
 - 本文件是启动申请，不是启动批准，也不是 Stage36 开发成果。
 - 本任务未创建 Stage36 正式开发分支/目录，未制作任何桥梁模型、课程视频、成片或正式资产，未修改 `main`、Stage24/25/35 归档与历史 GAP。
 - 所有真实性等级与验收项均未预填 PASS；Stage36 TV-01～TV-13 当前 13/13 = NOT_RUN。
-- 任务在推送 `audit/stage36-curriculum-design-fix-01`（FIX-01 定点修正分支，基于 `audit/stage36-curriculum-design-01` @ `c221d4caa788b3276b1a2cdbfccdbd9a683b87af`）后立即停止，等待 ChatGPT 独立审核；即使 FIX-01 审核通过，也不代表 Stage36 获得启动授权。
+- 阶段历史：Stage36 课程设计材料主体设计已完成（原始分支 `audit/stage36-curriculum-design-01`）；FIX-01 已修正 F-01（学时 28.0）、F-02（存储预算硬上限）、F-03（Remotion 逐包许可）；FIX-02 已修正 F-04（每波次新增入库四级分级预算）；当前材料处于 FIX-03 收尾与独立审核阶段，等待 ChatGPT 独立审核。
+- 当前启动申请仍为 **CONDITIONAL GO**。CONDITIONAL GO 只是启动建议，**不是用户授权**；即使 FIX-01 / FIX-02 / FIX-03 审核通过，也不代表 Stage36 获得启动授权。
+- Stage36 正式开发仍未启动：不得创建 `learning/bridge-production-01`，不得创建 `experiments/BridgeProduction01/`；未制作正式桥梁模型或视频，未修改 `main`、Stage24/25/35 归档与历史 GAP。
