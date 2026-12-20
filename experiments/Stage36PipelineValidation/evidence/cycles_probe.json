@@ -1,0 +1,192 @@
+{
+  "schema": "stage36.pipeline_validation.cycles_smoke.partial.v1",
+  "mode": "probe",
+  "started_at_utc": "2026-12-20T11:07:38.672047+00:00",
+  "command": "blender --background --factory-startup --python scripts/cycles_smoke.py -- --mode probe",
+  "blender": {
+    "version": "4.5.10 LTS",
+    "build_hash": "6dc0b208d1b5",
+    "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+    "python_version": "3.11.11"
+  },
+  "blend_path": "assets/test_scene.blend",
+  "blend_sha256_at_start": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+  "blend_bytes_at_start": 525868,
+  "device_probe": {
+    "cycles_addon_enabled": true,
+    "compute_device_type_at_probe_end": "NONE",
+    "get_device_types": [
+      [
+        "NONE",
+        "None",
+        "Do not use compute device",
+        0
+      ],
+      [
+        "CUDA",
+        "CUDA",
+        "Use CUDA for GPU acceleration",
+        1
+      ],
+      [
+        "OPTIX",
+        "OptiX",
+        "Use OptiX for GPU acceleration",
+        3
+      ],
+      [
+        "HIP",
+        "HIP",
+        "Use HIP for GPU acceleration",
+        4
+      ],
+      [
+        "ONEAPI",
+        "oneAPI",
+        "Use oneAPI for GPU acceleration",
+        6
+      ]
+    ],
+    "get_device_types_error": null,
+    "device_probes_by_type": {
+      "NONE": {
+        "ok": true,
+        "devices": [
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "CUDA",
+            "use": true
+          },
+          {
+            "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+            "type": "CPU",
+            "use": false
+          },
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "OPTIX",
+            "use": true
+          }
+        ]
+      },
+      "CUDA": {
+        "ok": true,
+        "devices": [
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "CUDA",
+            "use": true
+          },
+          {
+            "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+            "type": "CPU",
+            "use": false
+          },
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "OPTIX",
+            "use": true
+          }
+        ]
+      },
+      "OPTIX": {
+        "ok": true,
+        "devices": [
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "CUDA",
+            "use": true
+          },
+          {
+            "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+            "type": "CPU",
+            "use": false
+          },
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "OPTIX",
+            "use": true
+          }
+        ]
+      },
+      "HIP": {
+        "ok": true,
+        "devices": [
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "CUDA",
+            "use": true
+          },
+          {
+            "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+            "type": "CPU",
+            "use": false
+          },
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "OPTIX",
+            "use": true
+          }
+        ]
+      },
+      "ONEAPI": {
+        "ok": true,
+        "devices": [
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "CUDA",
+            "use": true
+          },
+          {
+            "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+            "type": "CPU",
+            "use": false
+          },
+          {
+            "name": "NVIDIA GeForce GTX 1060 6GB",
+            "type": "OPTIX",
+            "use": true
+          }
+        ]
+      },
+      "METAL": {
+        "ok": false,
+        "error": "bpy_struct: item.attr = val: enum \"METAL\" not found in ('NONE', 'CUDA', 'OPTIX', 'HIP', 'ONEAPI')",
+        "devices": []
+      }
+    },
+    "unique_devices": [
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "CUDA",
+        "use": true
+      },
+      {
+        "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+        "type": "CPU",
+        "use": false
+      },
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "OPTIX",
+        "use": true
+      }
+    ],
+    "gpu_like_devices": [
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "CUDA",
+        "use": true
+      },
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "OPTIX",
+        "use": true
+      }
+    ],
+    "cpu_cycle_engine_available": false
+  },
+  "blend_sha256_at_end": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+  "blend_unchanged": true,
+  "total_seconds": 0.0847
+}

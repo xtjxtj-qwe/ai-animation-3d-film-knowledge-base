@@ -1,0 +1,66 @@
+{
+  "schema": "stage36.pipeline_validation.cycles_smoke.partial.v1",
+  "mode": "gpu_still",
+  "started_at_utc": "2026-12-20T11:08:02.475663+00:00",
+  "command": "blender --background --factory-startup --python scripts/cycles_smoke.py -- --mode gpu_still",
+  "blender": {
+    "version": "4.5.10 LTS",
+    "build_hash": "6dc0b208d1b5",
+    "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+    "python_version": "3.11.11"
+  },
+  "blend_path": "assets/test_scene.blend",
+  "blend_sha256_at_start": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+  "blend_bytes_at_start": 525868,
+  "still": {
+    "mode": "gpu_still",
+    "engine": "CYCLES",
+    "device_setting": "GPU",
+    "prefs": {
+      "requested_compute_device_type": "CUDA",
+      "enabled_devices": [
+        {
+          "name": "NVIDIA GeForce GTX 1060 6GB",
+          "type": "CUDA"
+        }
+      ],
+      "devices_after_config": [
+        {
+          "name": "NVIDIA GeForce GTX 1060 6GB",
+          "type": "CUDA",
+          "use": true
+        },
+        {
+          "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+          "type": "CPU",
+          "use": false
+        },
+        {
+          "name": "NVIDIA GeForce GTX 1060 6GB",
+          "type": "OPTIX",
+          "use": false
+        }
+      ]
+    },
+    "samples": 4,
+    "use_denoising": false,
+    "use_adaptive_sampling": false,
+    "seed": 0,
+    "use_animated_seed": false,
+    "max_bounces": 3,
+    "resolution": [
+      320,
+      180
+    ],
+    "frame": 1,
+    "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\cycles_gpu_still.png",
+    "output_relative": "evidence/cycles/cycles_gpu_still.png",
+    "output_exists": true,
+    "output_bytes": 90766,
+    "output_sha256": "04e89369e9aa152686f83b4cff6369a2363320111e5cc6a43910158bb4a3b3f8",
+    "seconds": 0.6024
+  },
+  "blend_sha256_at_end": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+  "blend_unchanged": true,
+  "total_seconds": 0.6876
+}

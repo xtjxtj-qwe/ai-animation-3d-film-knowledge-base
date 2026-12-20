@@ -1,0 +1,105 @@
+{
+  "schema": "stage36.pipeline_validation.cycles_smoke.partial.v1",
+  "mode": "cpu_sequence",
+  "started_at_utc": "2026-12-20T11:07:50.333004+00:00",
+  "command": "blender --background --factory-startup --python scripts/cycles_smoke.py -- --mode cpu_sequence",
+  "blender": {
+    "version": "4.5.10 LTS",
+    "build_hash": "6dc0b208d1b5",
+    "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+    "python_version": "3.11.11"
+  },
+  "blend_path": "assets/test_scene.blend",
+  "blend_sha256_at_start": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+  "blend_bytes_at_start": 525868,
+  "sequence": {
+    "engine": "CYCLES",
+    "device_setting": "CPU",
+    "samples": 16,
+    "use_denoising": false,
+    "use_adaptive_sampling": false,
+    "seed": 0,
+    "use_animated_seed": false,
+    "max_bounces": 6,
+    "resolution": [
+      640,
+      360
+    ],
+    "frame_start": 1,
+    "frame_end": 6,
+    "frames_rendered": 6,
+    "total_seconds": 10.787,
+    "frames": [
+      {
+        "frame": 1,
+        "marker_rotation_z_rad": 0.6108652353286743,
+        "marker_rotation_delta_deg": 0.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0001.png",
+        "output_relative": "evidence/cycles/sequence/frame_0001.png",
+        "exists": true,
+        "bytes": 296360,
+        "sha256": "95e77cb45f69c1017a7e03fcc4de5aeeb07450cd374c6cfd5dcb8613c87fbcda",
+        "seconds": 1.9836
+      },
+      {
+        "frame": 2,
+        "marker_rotation_z_rad": 0.7330383062362671,
+        "marker_rotation_delta_deg": 7.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0002.png",
+        "output_relative": "evidence/cycles/sequence/frame_0002.png",
+        "exists": true,
+        "bytes": 296209,
+        "sha256": "aaab4b155d34f9063030ea1ceb4a165a635a6e6bb0d809598f950e20b0de6e25",
+        "seconds": 1.765
+      },
+      {
+        "frame": 3,
+        "marker_rotation_z_rad": 0.8552113175392151,
+        "marker_rotation_delta_deg": 14.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0003.png",
+        "output_relative": "evidence/cycles/sequence/frame_0003.png",
+        "exists": true,
+        "bytes": 296133,
+        "sha256": "e31c3b122e5f4f2fa6cc43e5047f348a70b3036012629d0e8097105bee3662d2",
+        "seconds": 1.7573
+      },
+      {
+        "frame": 4,
+        "marker_rotation_z_rad": 0.9773843884468079,
+        "marker_rotation_delta_deg": 21.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0004.png",
+        "output_relative": "evidence/cycles/sequence/frame_0004.png",
+        "exists": true,
+        "bytes": 296311,
+        "sha256": "4983a9c1b1f652fac4c852941fd31f659ee7ea742ae50384fe2017217db45a57",
+        "seconds": 1.6921
+      },
+      {
+        "frame": 5,
+        "marker_rotation_z_rad": 1.0995573997497559,
+        "marker_rotation_delta_deg": 28.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0005.png",
+        "output_relative": "evidence/cycles/sequence/frame_0005.png",
+        "exists": true,
+        "bytes": 296442,
+        "sha256": "c40f1a832d039fbb0dba452d26a8682a7cf6a7ea560b55d9489840e0b3990c0f",
+        "seconds": 1.7641
+      },
+      {
+        "frame": 6,
+        "marker_rotation_z_rad": 1.2217304706573486,
+        "marker_rotation_delta_deg": 35.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0006.png",
+        "output_relative": "evidence/cycles/sequence/frame_0006.png",
+        "exists": true,
+        "bytes": 296356,
+        "sha256": "cb8c64ed926c3a9fe5897eed5644dd90156c07968b177f7e118c86efa12a848a",
+        "seconds": 1.7777
+      }
+    ],
+    "note": "Marker Z rotation is animated in memory only for this smoke test; assets/test_scene.blend is not modified or saved."
+  },
+  "blend_sha256_at_end": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+  "blend_unchanged": true,
+  "total_seconds": 10.8471
+}

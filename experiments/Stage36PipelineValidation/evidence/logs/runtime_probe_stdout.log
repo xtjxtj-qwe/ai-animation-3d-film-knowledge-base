@@ -1,0 +1,54 @@
+{
+  "runtime_versions": "evidence/runtime_versions.json",
+  "package_compatibility": "evidence/package_compatibility.json",
+  "selected_node": "v22.23.2",
+  "selected_npm": "10.9.8",
+  "node_candidates": [
+    {
+      "path": "C:/Users/lms89/AppData/Local/Doubao/User Data/sandbox_runtime/bases/443d029cf52a32ab98529bf54f395ce1/node/node.exe",
+      "version": "v22.23.2",
+      "status": "AVAILABLE"
+    },
+    {
+      "path": "C:/Program Files/nodejs/node.exe",
+      "version": "v26.11.1",
+      "status": "AVAILABLE"
+    }
+  ],
+  "tools": {
+    "python": "Python 3.13.16",
+    "git": "git version 2.56.0.windows.3",
+    "blender": "Blender 4.5.10 LTS",
+    "chrome": "159.0.8154.108",
+    "ffmpeg": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffprobe": "ffprobe version 9.1-full_build-www.gyan.dev Copyright (c) 2007-2026 the FFmpeg developers"
+  },
+  "remotion_runtime": {
+    "version": "4.0.550",
+    "packages_checked": [
+      "remotion",
+      "@remotion/cli",
+      "@remotion/renderer",
+      "@remotion/three"
+    ],
+    "exact_versions_locked_in_package_json": true,
+    "versions_alignment_status": "TESTED",
+    "actual_render_status": "TESTED",
+    "evidence": [
+      "evidence/render_log.json",
+      "evidence/video_integrity.json",
+      "evidence/frame_validation.json",
+      "evidence/render_repeatability.json"
+    ]
+  },
+  "webgl_status": "TESTED",
+  "cycles_status": "TESTED",
+  "node22_tests": {
+    "remotion": "TESTED",
+    "tsc_exit": 0
+  },
+  "node26_tests": {
+    "remotion": "TESTED",
+    "tsc_exit": 0
+  }
+}

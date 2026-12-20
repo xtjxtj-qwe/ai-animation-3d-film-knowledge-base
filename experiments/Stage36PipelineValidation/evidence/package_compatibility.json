@@ -1,0 +1,220 @@
+{
+  "schema": "stage36.pipeline_validation.package_compatibility.v1",
+  "generated_at_utc": "2026-12-20T11:22:16.105Z",
+  "command": "node scripts/probe_runtime.mjs",
+  "selected_runtime": {
+    "node": "v22.23.2",
+    "npm": "10.9.8",
+    "node_executable": "C:/Users/lms89/AppData/Local/Doubao/User Data/sandbox_runtime/bases/443d029cf52a32ab98529bf54f395ce1/node/node.exe",
+    "npm_executable": "C:/Users/lms89/AppData/Local/Doubao/User Data/sandbox_runtime/bases/443d029cf52a32ab98529bf54f395ce1/node/npm.cmd"
+  },
+  "package_json_dependencies": {
+    "@react-three/fiber": "8.18.0",
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550",
+    "three": "0.160.0"
+  },
+  "package_json_devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.160.0",
+    "typescript": "5.6.3"
+  },
+  "package_json_engines": {
+    "node": "22.23.2",
+    "npm": "10.9.8"
+  },
+  "lockfile": {
+    "file": "src/remotion/package-lock.json",
+    "lockfileVersion": 3,
+    "package_entries": 317,
+    "sha256": "8878fc25089c2df91d457f3b5f591b51cf65fcb46fbd34a8c3b9a03ec94d60d0",
+    "bytes": 152462,
+    "exact_root_versions": {
+      "@react-three/fiber": "8.18.0",
+      "@remotion/cli": "4.0.550",
+      "@remotion/renderer": "4.0.550",
+      "@remotion/three": "4.0.550",
+      "react": "18.3.1",
+      "react-dom": "18.3.1",
+      "remotion": "4.0.550",
+      "three": "0.160.0"
+    }
+  },
+  "npm_install": {
+    "command": "npm install --no-audit --no-fund (cwd=src/remotion; TEMP/TMP/npm_config_cache under G: worktree)",
+    "log": "evidence/logs/npm_install.log",
+    "log_sha256": "98b861511c58df2c547d9dd73e9cd7082b1e61e9eec382b5d657301a609a5f49",
+    "installed_package_count_from_npm_output": "267",
+    "lock_refresh_log": "evidence/logs/npm_lock_refresh.log",
+    "reverify_log": "evidence/logs/npm_install_reverify.log",
+    "recorded_exit_code": 0,
+    "lock_unchanged_on_reverify": true,
+    "status": "TESTED"
+  },
+  "npm_ls": {
+    "command": "C:/Users/lms89/AppData/Local/Doubao/User Data/sandbox_runtime/bases/443d029cf52a32ab98529bf54f395ce1/node/node.exe C:/Users/lms89/AppData/Local/Doubao/User Data/sandbox_runtime/bases/443d029cf52a32ab98529bf54f395ce1/node/node_modules/npm/bin/npm-cli.js ls --depth=0",
+    "exit_code": 0,
+    "stdout": "stage36-pipeline-validation-remotion@1.0.0 G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\n+-- @react-three/fiber@8.18.0\n+-- @remotion/cli@4.0.550\n+-- @remotion/renderer@4.0.550\n+-- @remotion/three@4.0.550\n+-- @types/react-dom@18.3.1\n+-- @types/react@18.3.12\n+-- @types/three@0.160.0\n+-- react-dom@18.3.1\n+-- react@18.3.1\n+-- remotion@4.0.550\n+-- three@0.160.0\n`-- typescript@5.6.3",
+    "stderr": "",
+    "status": "TESTED"
+  },
+  "npm_ci": {
+    "command": "npm ci --no-audit --no-fund (cwd=src/remotion; TEMP/TMP/npm_config_cache under G: worktree)",
+    "log": "evidence/logs/npm_ci_reproduction.log",
+    "recorded_exit_code": 0,
+    "package_count_line": "added 267 packages in 3m",
+    "lock_unchanged": true,
+    "status": "TESTED"
+  },
+  "peer_dependency_resolution": {
+    "@remotion/three@4.0.550 requires remotion 4.0.550": {
+      "@react-three/fiber": ">=8.0.0",
+      "react": ">=16.8.0",
+      "react-dom": ">=16.8.0",
+      "three": ">=0.137.0",
+      "remotion": "4.0.550"
+    },
+    "@remotion/three@4.0.550 requires @react-three/fiber >=8.0.0": {
+      "required": ">=8.0.0",
+      "installed": "8.18.0",
+      "satisfied": true
+    },
+    "@react-three/fiber@8.18.0 requires react >=18 <19": {
+      "required": ">=18 <19",
+      "installed": "18.3.1",
+      "satisfied": true
+    },
+    "@react-three/fiber@8.18.0 requires three >=0.133": {
+      "required": ">=0.133",
+      "installed": "0.160.0",
+      "satisfied": true
+    },
+    "@remotion/renderer@4.0.550 requires react >=16.8.0/react-dom >=16.8.0": {
+      "required": {
+        "react": ">=16.8.0",
+        "react-dom": ">=16.8.0"
+      },
+      "installed": {
+        "react": "18.3.1",
+        "react_dom": "18.3.1"
+      },
+      "satisfied": true
+    },
+    "@remotion/three dependencies exact remotion": {
+      "remotion": "4.0.550"
+    },
+    "version_alignment_all_remotion_packages_on_version_4_0_550": true,
+    "npm_ls_no_unmet_peer_errors": true,
+    "status": "TESTED"
+  },
+  "license_metadata": {
+    "remotion": {
+      "version": "4.0.550",
+      "license_field": "SEE LICENSE IN LICENSE.md",
+      "license_file": "evidence/licenses/remotion_4.0.550_LICENSE.md",
+      "license_file_sha256": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09",
+      "nature": "Proprietary Remotion License (not OSI open source); Free License eligibility or Company License required"
+    },
+    "@remotion/cli": {
+      "version": "4.0.550",
+      "license_field": "SEE LICENSE IN LICENSE.md",
+      "license_file": "evidence/licenses/remotion_cli_4.0.550_LICENSE.md"
+    },
+    "@remotion/renderer": {
+      "version": "4.0.550",
+      "license_field": "SEE LICENSE IN LICENSE.md",
+      "license_file": "evidence/licenses/remotion_renderer_4.0.550_LICENSE.md"
+    },
+    "@remotion/three": {
+      "version": "4.0.550",
+      "license_field": "MIT",
+      "license_file_in_package": null,
+      "note": "Package.json declares MIT; depends on/peers with remotion 4.0.550 whose Remotion License still governs the Remotion runtime."
+    },
+    "react": {
+      "version": "18.3.1",
+      "license_field": "MIT",
+      "license_file": "evidence/licenses/react_18.3.1_LICENSE.txt",
+      "license_file_sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+    },
+    "react-dom": {
+      "version": "18.3.1",
+      "license_field": "MIT",
+      "license_file": "evidence/licenses/react-dom_18.3.1_LICENSE.txt"
+    },
+    "three": {
+      "version": "0.160.0",
+      "license_field": "MIT",
+      "license_file": "evidence/licenses/three_0.160.0_LICENSE.txt",
+      "license_file_sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+    },
+    "@react-three/fiber": {
+      "version": "8.18.0",
+      "license_field": "MIT",
+      "note": "MIT per package.json; no LICENSE file bundled in installed package."
+    },
+    "typescript": {
+      "version": "5.6.3",
+      "license_field": "Apache-2.0",
+      "license_file": "evidence/licenses/typescript_5.6.3_LICENSE.txt"
+    }
+  },
+  "node_compatibility_tests": {
+    "selected_node22": {
+      "label": "selected",
+      "node_executable": "C:/Users/lms89/AppData/Local/Doubao/User Data/sandbox_runtime/bases/443d029cf52a32ab98529bf54f395ce1/node/node.exe",
+      "node_version": "v22.23.2",
+      "remotion_versions": {
+        "command": "C:/Users/lms89/AppData/Local/Doubao/User Data/sandbox_runtime/bases/443d029cf52a32ab98529bf54f395ce1/node/node.exe G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\@remotion\\cli\\remotion-cli.js versions",
+        "exit_code": 0,
+        "seconds": 9.2,
+        "all_versions_aligned": true,
+        "node_line": "Node.JS = v22.23.2, OS = win32",
+        "on_version_line": "On version: 4.0.550",
+        "stdout_tail": "- @remotion/effects\n\nExtra packages:\n- zod@\u001b[32m4.6.7\u001b[39m\n\nAll packages have the correct version.",
+        "stderr": "",
+        "status": "TESTED"
+      },
+      "typecheck": {
+        "command": "C:/Users/lms89/AppData/Local/Doubao/User Data/sandbox_runtime/bases/443d029cf52a32ab98529bf54f395ce1/node/node.exe G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\typescript\\bin\\tsc --noEmit",
+        "exit_code": 0,
+        "seconds": 6,
+        "stdout": "",
+        "stderr": "",
+        "status": "TESTED"
+      }
+    },
+    "non_selected_node26": {
+      "label": "not_selected",
+      "node_executable": "C:/Program Files/nodejs/node.exe",
+      "node_version": "v26.11.1",
+      "remotion_versions": {
+        "command": "C:/Program Files/nodejs/node.exe G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\@remotion\\cli\\remotion-cli.js versions",
+        "exit_code": 0,
+        "seconds": 5.5,
+        "all_versions_aligned": true,
+        "node_line": "Node.JS = v26.11.1, OS = win32",
+        "on_version_line": "On version: 4.0.550",
+        "stdout_tail": "- @remotion/effects\n\nExtra packages:\n- zod@\u001b[32m4.6.7\u001b[39m\n\nAll packages have the correct version.",
+        "stderr": "",
+        "status": "TESTED"
+      },
+      "typecheck": {
+        "command": "C:/Program Files/nodejs/node.exe G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\typescript\\bin\\tsc --noEmit",
+        "exit_code": 0,
+        "seconds": 5.7,
+        "stdout": "",
+        "stderr": "",
+        "status": "TESTED"
+      }
+    },
+    "conclusion": "Node 22.23.2 selected: npm install + npm ls + Remotion versions alignment + strict TypeScript typecheck + Remotion compositions + 360-frame render passed. Node 26.11.1 also passes Remotion versions and typecheck probes, but is not selected and global software was not changed."
+  },
+  "license_audit_file": "evidence/licenses/all_installed_license_metadata.json",
+  "status": "TESTED"
+}

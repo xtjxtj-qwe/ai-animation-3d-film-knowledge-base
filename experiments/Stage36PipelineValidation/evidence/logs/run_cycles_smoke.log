@@ -1,0 +1,78 @@
+{
+  "pass": true,
+  "checks": {
+    "blender_background_processes_all_exit_zero": true,
+    "cpu_still_process_exit_zero": true,
+    "cpu_still_output_exists": true,
+    "cpu_still_png_960x540": true,
+    "cpu_still_non_blank": true,
+    "cpu_sequence_process_exit_zero": true,
+    "cpu_sequence_6_frames": true,
+    "cpu_sequence_all_frames_valid_png_640x360_non_blank": true,
+    "cpu_sequence_frames_distinct_sha256": true,
+    "blend_unchanged_by_smoke_tests": true,
+    "device_probe_present": true,
+    "cpu_device_detected": true
+  },
+  "device_status": {
+    "unique_devices": [
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "CUDA",
+        "use": true
+      },
+      {
+        "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+        "type": "CPU",
+        "use": false
+      },
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "OPTIX",
+        "use": true
+      }
+    ],
+    "cpu_status": "TESTED (cpu_still and cpu_sequence succeeded)",
+    "gpu_status": "TESTED",
+    "gpu_attempt": {
+      "attempted": true,
+      "requested_type": "CUDA",
+      "process_exit_code": 0,
+      "timed_out": false,
+      "seconds": 1.969,
+      "log": "evidence/logs/cycles_gpu_still.log",
+      "success": true
+    }
+  },
+  "cpu_still": {
+    "seconds": 8.5211,
+    "image_stats": {
+      "ok": true,
+      "width": 960,
+      "height": 540,
+      "bytes": 588614,
+      "sha256": "4d196f607ca96af22b66dcb530bbd66605db23f4d4d0237d60d1ae13e51427a6",
+      "YAVG": 93.2384,
+      "YMIN": 41.0,
+      "YMAX": 186.0,
+      "non_blank": true
+    }
+  },
+  "cpu_sequence": {
+    "total_seconds": 10.787,
+    "frames_rendered": 6,
+    "frame_seconds": [
+      1.9836,
+      1.765,
+      1.7573,
+      1.6921,
+      1.7641,
+      1.7777
+    ]
+  },
+  "gpu_still": {
+    "seconds": 1.969,
+    "success": true,
+    "exit_code": 0
+  }
+}

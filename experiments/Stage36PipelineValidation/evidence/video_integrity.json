@@ -1,0 +1,117 @@
+{
+  "schema": "stage36.pipeline_validation.video_integrity.v1",
+  "generated_at_utc": "2026-12-20T11:02:51.021336+00:00",
+  "command": "python scripts/validate_video.py",
+  "purpose": "Technical validation sample only; NOT a Stage36 course asset.",
+  "video": {
+    "path": "outputs/pipeline_validation.mp4",
+    "bytes": 4021174,
+    "sha256": "decb444b5dfc9cc4d25d09e84aba42e203f8ecfc8eb3fe35830cc9244125fa67"
+  },
+  "expected": {
+    "width": 1920,
+    "height": 1080,
+    "fps_num": 30,
+    "fps_den": 1,
+    "duration_seconds": 12.0,
+    "duration_min_seconds": 10.0,
+    "duration_max_seconds": 15.0,
+    "frame_count": 360,
+    "codec": "h264",
+    "audio_streams": 0
+  },
+  "ffprobe": {
+    "command": [
+      "ffprobe",
+      "-v",
+      "error",
+      "-print_format",
+      "json",
+      "-show_format",
+      "-show_streams",
+      "-count_frames",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\outputs\\pipeline_validation.mp4"
+    ],
+    "exit_code": 0,
+    "seconds": 2.038,
+    "format": {
+      "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+      "duration": "12.000000",
+      "size": "4021174",
+      "bit_rate": "2680782",
+      "nb_streams": 1
+    },
+    "video_stream": {
+      "index": 0,
+      "codec_name": "h264",
+      "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+      "profile": "High",
+      "width": 1920,
+      "height": 1080,
+      "pix_fmt": "yuvj420p",
+      "color_range": "pc",
+      "color_space": "bt470bg",
+      "r_frame_rate": "30/1",
+      "avg_frame_rate": "30/1",
+      "time_base": "1/90000",
+      "nb_frames": "360",
+      "nb_read_frames": "360",
+      "duration": "12.000000",
+      "bit_rate": "2676942"
+    },
+    "audio_stream_count": 0,
+    "stream_count": 1,
+    "stream_checks": {
+      "single_video_stream": true,
+      "codec_h264": true,
+      "width_1920": true,
+      "height_1080": true,
+      "r_frame_rate_30_1": true,
+      "avg_frame_rate_30_1": true,
+      "frame_count_360": true,
+      "duration_in_10_to_15_seconds": true,
+      "no_audio_streams": true,
+      "mp4_container": true
+    },
+    "stream_checks_pass": true,
+    "pix_fmt_note": "Remotion feeds MJPEG (full-range) frames to libx264 with -pix_fmt yuv420p; ffprobe reports yuvj420p (full-range H.264 YUV 4:2:0). This is valid H.264 and decodes fully; the requested container codec/dimensions/fps are satisfied."
+  },
+  "full_decode": {
+    "command": [
+      "ffmpeg",
+      "-v",
+      "error",
+      "-nostdin",
+      "-xerror",
+      "-i",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\outputs\\pipeline_validation.mp4",
+      "-f",
+      "null",
+      "-"
+    ],
+    "exit_code": 0,
+    "seconds": 0.664,
+    "stderr": "",
+    "stdout": "",
+    "log": "evidence/logs/ffmpeg_decode.log",
+    "pass": true
+  },
+  "render_log_consistency": {
+    "render_log_present": true,
+    "render_log_pass": true,
+    "render_log_exit_code_zero": true,
+    "render_log_output_sha256_matches_video": true,
+    "render_log_output_bytes_matches_video": true,
+    "render_log_r3f_frame_handles_cleared_360": true,
+    "render_log_delay_render_failures_zero": true,
+    "render_log_webgl_context_lost_zero": true,
+    "pass": true
+  },
+  "checks": {
+    "video_sha256_64_hex": true,
+    "stream_checks_pass": true,
+    "full_decode_pass": true,
+    "render_log_consistency_pass": true
+  },
+  "pass": true
+}

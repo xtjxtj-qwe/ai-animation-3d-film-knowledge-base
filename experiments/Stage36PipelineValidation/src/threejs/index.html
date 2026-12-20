@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="icon" href="data:,">
+  <title>Stage36 Pipeline Validation - Three.js GLB Transfer QA</title>
+  <style>
+    html, body { margin: 0; padding: 0; width: 100%; height: 100%; overflow: hidden; background: #05080d; }
+    canvas { display: block; width: 100vw; height: 100vh; }
+    #result { position: fixed; left: 0; top: 0; color: transparent; font-size: 1px; pointer-events: none; }
+  </style>
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "/src/remotion/node_modules/three/build/three.module.js",
+      "three/addons/": "/src/remotion/node_modules/three/examples/jsm/"
+    }
+  }
+  </script>
+</head>
+<body>
+  <div id="result">LOADING</div>
+  <script type="module" src="/src/threejs/qa_app.js"></script>
+</body>
+</html>

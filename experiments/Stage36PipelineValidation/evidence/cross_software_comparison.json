@@ -1,0 +1,903 @@
+{
+  "schema": "stage36.pipeline_validation.cross_software_comparison.v1",
+  "generated_at_utc": "2026-12-20T10:53:10.277435+00:00",
+  "command": "python scripts/compare_blender_threejs.py",
+  "inputs": {
+    "blender_export_json": {
+      "path": "evidence/blender_export.json",
+      "sha256": "a98cf608f17f0e423d241c263fc5978cf4be2ef38dd3b177d01202eff30908e6"
+    },
+    "threejs_transfer_json": {
+      "path": "evidence/threejs_transfer.json",
+      "sha256": "40c2bfcefa81427b8e0438aa130eaabd269055583c46bfd7d26f38e58677afb4"
+    },
+    "glb": {
+      "path": "assets/test_scene.glb",
+      "sha256": "f5e43bcdd33207ccbafea5200fb2339399451703b6ef7eceef1e580f75c29ddc"
+    }
+  },
+  "coordinate_rule": {
+    "blender_up_axis": "+Z",
+    "gltf_up_axis": "+Y",
+    "blender_to_three_mapping": "(x_b, y_b, z_b) -> (x_t, y_t, z_t) = (x_b, z_b, -y_b)",
+    "blender_to_three_matrix_3x3_row_major": [
+      [
+        1.0,
+        0.0,
+        0.0
+      ],
+      [
+        0.0,
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        -1.0,
+        0.0
+      ]
+    ],
+    "interpretation": "C = Rx(-90 deg). p_three = C @ p_blender; R_three = C @ R_blender @ C^T; q_three = q_C * q_blender * q_C^-1.",
+    "inverse_mapping_three_to_blender": "(x_t, y_t, z_t) -> (x_t, -z_t, y_t)",
+    "units": "METRIC, scale_length=1.0, 1 Blender unit = 1 meter = 1 glTF/Three.js unit",
+    "origin_rule": "Each mesh keeps its Blender object origin at its local mesh origin; glTF nodes carry translation + rotation, scale=(1,1,1).",
+    "notes": "The reasonable axis swap/rotation is an exporter convention, not asset corruption. Re-import check confirms the inverse mapping restores Blender Z-up coordinates."
+  },
+  "tolerances": {
+    "position_m": 1e-05,
+    "world_aabb_m": 1e-05,
+    "world_dimensions_m": 1e-05,
+    "rotation_rad": 0.0001,
+    "world_scale": 1e-05,
+    "material_color_linear": 1e-05,
+    "material_roughness": 1e-05,
+    "material_metallic": 1e-05,
+    "floating_note": "GLB stores float32; Blender JSON uses float64-rounded values. Thresholds are absolute, not relative."
+  },
+  "comparison_methods": {
+    "position": "expected_three_position = C @ blender.origin_world; absolute component error (m).",
+    "world_aabb": "expected three world AABB = [min_x, min_z, -max_y] .. [max_x, max_z, -min_y]; absolute min/max component error (m).",
+    "world_dimensions": "expected = [dx_b, dz_b, dy_b]; compared against Three.js Box3.setFromObject(mesh, true).getSize() (m).",
+    "world_rotation": "expected_q_wxyz = q_C * q_blender_world * q_C^-1; rotation angle error = 2*acos(|dot(normalize(q_expected), normalize(q_actual))|) rad; double-cover handled by abs(dot).",
+    "world_scale": "expected [1,1,1]; absolute component error against Matrix4.decompose scale.",
+    "materials": "material name arrays exact; linear baseColor RGB, roughness, metallic compared to glTF material factors/Blender Principled values with absolute tolerance.",
+    "vertex_count": "Three.js BufferGeometry.attributes.position.count is compared exact to glTF POSITION accessor count (the actual post-export geometry). Blender source vertex count is recorded alongside; delta is caused by known glTF triangulation + flat-normal vertex splitting, verified by Blender re-import counts.",
+    "object_count_and_names": "exact set equality between Blender mesh objects, GLB mesh nodes and Three.js GLTFLoader meshes."
+  },
+  "object_count": {
+    "blender_mesh_objects": 4,
+    "glb_mesh_nodes": 4,
+    "three_meshes": 4,
+    "pass": true
+  },
+  "name_sets": {
+    "blender": [
+      "Test_Asymmetric_Marker",
+      "Test_Base_RectangularBeam",
+      "Test_Cylinder_Post",
+      "Test_Floor_Reference"
+    ],
+    "glb": [
+      "Test_Asymmetric_Marker",
+      "Test_Base_RectangularBeam",
+      "Test_Cylinder_Post",
+      "Test_Floor_Reference"
+    ],
+    "three": [
+      "Test_Asymmetric_Marker",
+      "Test_Base_RectangularBeam",
+      "Test_Cylinder_Post",
+      "Test_Floor_Reference"
+    ],
+    "pass": true
+  },
+  "objects": [
+    {
+      "name": "Test_Asymmetric_Marker",
+      "expected_three_position": [
+        -0.899999976,
+        0.949999988,
+        -0.050000001
+      ],
+      "actual_three_position": [
+        -0.899999976,
+        0.949999988,
+        -0.050000001
+      ],
+      "position_axis_abs_errors": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_world_aabb": {
+        "min": [
+          -1.571157455444336,
+          0.8770196437835693,
+          -0.551477313041687
+        ],
+        "max": [
+          -0.39830130338668823,
+          1.0750747919082642,
+          0.3385382890701294
+        ],
+        "dimensions": [
+          1.1728561520576477,
+          0.19805514812469482,
+          0.8900156021118164
+        ]
+      },
+      "actual_world_aabb": {
+        "min": [
+          -1.5711574,
+          0.877019669,
+          -0.551477316
+        ],
+        "max": [
+          -0.398301314,
+          1.075074767,
+          0.338538296
+        ],
+        "dimensions": [
+          1.172856086,
+          0.198055098,
+          0.890015613
+        ]
+      },
+      "world_aabb_min_axis_abs_errors": [
+        5.544433601123444e-08,
+        2.521643061026424e-08,
+        2.9583130389809753e-09
+      ],
+      "world_aabb_max_axis_abs_errors": [
+        1.0613311784979373e-08,
+        2.4908264117939893e-08,
+        6.929870621785739e-09
+      ],
+      "world_dimensions_axis_abs_errors": [
+        6.605764779621381e-08,
+        5.012469481147086e-08,
+        1.0888183576973631e-08
+      ],
+      "expected_three_rotation_quaternion_xyzw": [
+        0.08312191814184178,
+        0.29956153035163885,
+        -0.026208240538835526,
+        0.9500877857208253
+      ],
+      "actual_three_rotation_quaternion_xyzw": [
+        0.08312192,
+        0.299561536,
+        -0.026208241,
+        0.950087767
+      ],
+      "checks": [
+        {
+          "label": "world_position",
+          "error": 0.0,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_aabb_min",
+          "error": 5.544433601123444e-08,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_aabb_max",
+          "error": 2.4908264117939893e-08,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_dimensions_vs_transformed_blender_aabb",
+          "error": 6.605764779621381e-08,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "three_aabb_size_internal_consistency",
+          "error": 9.999999717180685e-10,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_rotation",
+          "error": 2.9802322387695312e-08,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "label": "world_scale",
+          "error": 6.999999913048782e-09,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "material_names_exact",
+          "expected": [
+            "MAT_Test_Marker_Yellow"
+          ],
+          "actual": [
+            "MAT_Test_Marker_Yellow"
+          ],
+          "pass": true
+        },
+        {
+          "label": "material_properties",
+          "all_pass": true,
+          "per_material": [
+            {
+              "name": "MAT_Test_Marker_Yellow",
+              "linear_rgb_three": [
+                0.949999988,
+                0.75,
+                0.050000001
+              ],
+              "linear_rgb_gltf_factor": [
+                0.949999988079071,
+                0.75,
+                0.05000000074505806
+              ],
+              "linear_rgb_blender": [
+                0.949999988079071,
+                0.75,
+                0.05000000074505806
+              ],
+              "color_error_vs_gltf": 2.549419425568189e-10,
+              "color_error_vs_blender": 2.549419425568189e-10,
+              "roughness_error": 1.5814205500674916e-10,
+              "metallic_error": 0,
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "label": "vertex_count_vs_gltf_expected",
+          "blender_source_vertex_count": 24,
+          "gltf_position_accessor_count": 72,
+          "threejs_position_attribute_count": 72,
+          "delta_blender_source_to_gltf": 48,
+          "delta_reason": "glTF exporter triangulates n-gons and splits vertices at flat face normal boundaries; re-import check in blender_export.json shows identical post-export vertex counts.",
+          "pass": true
+        },
+        {
+          "label": "triangle_count_vs_gltf_expected",
+          "blender_source_triangles": 36,
+          "gltf_triangles": 36,
+          "threejs_triangles": 36,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "Test_Base_RectangularBeam",
+      "expected_three_position": [
+        0.0,
+        0.300000012,
+        0.0
+      ],
+      "actual_three_position": [
+        0,
+        0.300000012,
+        0
+      ],
+      "position_axis_abs_errors": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_world_aabb": {
+        "min": [
+          -1.399999976158142,
+          0.0,
+          -0.5
+        ],
+        "max": [
+          1.399999976158142,
+          0.6000000238418579,
+          0.5
+        ],
+        "dimensions": [
+          2.799999952316284,
+          0.6000000238418579,
+          1.0
+        ]
+      },
+      "actual_world_aabb": {
+        "min": [
+          -1.399999976,
+          0,
+          -0.5
+        ],
+        "max": [
+          1.399999976,
+          0.600000024,
+          0.5
+        ],
+        "dimensions": [
+          2.799999952,
+          0.600000024,
+          1
+        ]
+      },
+      "world_aabb_min_axis_abs_errors": [
+        1.5814216602905162e-10,
+        0.0,
+        0.0
+      ],
+      "world_aabb_max_axis_abs_errors": [
+        1.5814216602905162e-10,
+        1.5814205500674916e-10,
+        0.0
+      ],
+      "world_dimensions_axis_abs_errors": [
+        3.1628433205810325e-10,
+        1.5814205500674916e-10,
+        0.0
+      ],
+      "expected_three_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0000000000000002
+      ],
+      "actual_three_rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "checks": [
+        {
+          "label": "world_position",
+          "error": 0.0,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_aabb_min",
+          "error": 1.5814216602905162e-10,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_aabb_max",
+          "error": 1.5814216602905162e-10,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_dimensions_vs_transformed_blender_aabb",
+          "error": 3.1628433205810325e-10,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "three_aabb_size_internal_consistency",
+          "error": 0.0,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_rotation",
+          "error": 0.0,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "label": "world_scale",
+          "error": 0.0,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "material_names_exact",
+          "expected": [
+            "MAT_Test_Beam_Orange"
+          ],
+          "actual": [
+            "MAT_Test_Beam_Orange"
+          ],
+          "pass": true
+        },
+        {
+          "label": "material_properties",
+          "all_pass": true,
+          "per_material": [
+            {
+              "name": "MAT_Test_Beam_Orange",
+              "linear_rgb_three": [
+                0.850000024,
+                0.219999999,
+                0.050000001
+              ],
+              "linear_rgb_gltf_factor": [
+                0.8500000238418579,
+                0.2199999988079071,
+                0.05000000074505806
+              ],
+              "linear_rgb_blender": [
+                0.8500000238418579,
+                0.2199999988079071,
+                0.05000000074505806
+              ],
+              "color_error_vs_gltf": 2.549419425568189e-10,
+              "color_error_vs_blender": 2.549419425568189e-10,
+              "roughness_error": 7.907102750337458e-11,
+              "metallic_error": 0,
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "label": "vertex_count_vs_gltf_expected",
+          "blender_source_vertex_count": 8,
+          "gltf_position_accessor_count": 24,
+          "threejs_position_attribute_count": 24,
+          "delta_blender_source_to_gltf": 16,
+          "delta_reason": "glTF exporter triangulates n-gons and splits vertices at flat face normal boundaries; re-import check in blender_export.json shows identical post-export vertex counts.",
+          "pass": true
+        },
+        {
+          "label": "triangle_count_vs_gltf_expected",
+          "blender_source_triangles": 12,
+          "gltf_triangles": 12,
+          "threejs_triangles": 12,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "Test_Cylinder_Post",
+      "expected_three_position": [
+        1.850000024,
+        0.899999976,
+        -0.100000001
+      ],
+      "actual_three_position": [
+        1.850000024,
+        0.899999976,
+        -0.100000001
+      ],
+      "position_axis_abs_errors": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_world_aabb": {
+        "min": [
+          1.5,
+          0.0,
+          -0.44999998807907104
+        ],
+        "max": [
+          2.200000047683716,
+          1.7999999523162842,
+          0.25
+        ],
+        "dimensions": [
+          0.7000000476837158,
+          1.7999999523162842,
+          0.699999988079071
+        ]
+      },
+      "actual_world_aabb": {
+        "min": [
+          1.50000003,
+          0,
+          -0.449999996
+        ],
+        "max": [
+          2.200000018,
+          1.799999952,
+          0.249999993
+        ],
+        "dimensions": [
+          0.699999988,
+          1.799999952,
+          0.699999988
+        ]
+      },
+      "world_aabb_min_axis_abs_errors": [
+        3.0000000039720476e-08,
+        0.0,
+        7.920928968285779e-09
+      ],
+      "world_aabb_max_axis_abs_errors": [
+        2.9683715929706977e-08,
+        3.162841100134983e-10,
+        6.999999996315509e-09
+      ],
+      "world_dimensions_axis_abs_errors": [
+        5.968371585840515e-08,
+        3.162841100134983e-10,
+        7.907108301452581e-11
+      ],
+      "expected_three_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0000000000000002
+      ],
+      "actual_three_rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "checks": [
+        {
+          "label": "world_position",
+          "error": 0.0,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_aabb_min",
+          "error": 3.0000000039720476e-08,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_aabb_max",
+          "error": 2.9683715929706977e-08,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_dimensions_vs_transformed_blender_aabb",
+          "error": 5.968371585840515e-08,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "three_aabb_size_internal_consistency",
+          "error": 1.000000082740371e-09,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_rotation",
+          "error": 0.0,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "label": "world_scale",
+          "error": 0.0,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "material_names_exact",
+          "expected": [
+            "MAT_Test_Post_Blue"
+          ],
+          "actual": [
+            "MAT_Test_Post_Blue"
+          ],
+          "pass": true
+        },
+        {
+          "label": "material_properties",
+          "all_pass": true,
+          "per_material": [
+            {
+              "name": "MAT_Test_Post_Blue",
+              "linear_rgb_three": [
+                0.050000001,
+                0.349999994,
+                0.850000024
+              ],
+              "linear_rgb_gltf_factor": [
+                0.05000000074505806,
+                0.3499999940395355,
+                0.8500000238418579
+              ],
+              "linear_rgb_blender": [
+                0.05000000074505806,
+                0.3499999940395355,
+                0.8500000238418579
+              ],
+              "color_error_vs_gltf": 2.549419425568189e-10,
+              "color_error_vs_blender": 2.549419425568189e-10,
+              "roughness_error": 3.9535541507262906e-11,
+              "metallic_error": 0,
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "label": "vertex_count_vs_gltf_expected",
+          "blender_source_vertex_count": 98,
+          "gltf_position_accessor_count": 290,
+          "threejs_position_attribute_count": 290,
+          "delta_blender_source_to_gltf": 192,
+          "delta_reason": "glTF exporter triangulates n-gons and splits vertices at flat face normal boundaries; re-import check in blender_export.json shows identical post-export vertex counts.",
+          "pass": true
+        },
+        {
+          "label": "triangle_count_vs_gltf_expected",
+          "blender_source_triangles": 192,
+          "gltf_triangles": 192,
+          "threejs_triangles": 192,
+          "pass": true
+        }
+      ],
+      "pass": true
+    },
+    {
+      "name": "Test_Floor_Reference",
+      "expected_three_position": [
+        0.400000006,
+        0.0,
+        0.0
+      ],
+      "actual_three_position": [
+        0.400000006,
+        0,
+        0
+      ],
+      "position_axis_abs_errors": [
+        0.0,
+        0.0,
+        0.0
+      ],
+      "expected_world_aabb": {
+        "min": [
+          -2.6999998092651367,
+          -0.10000000149011612,
+          -3.5
+        ],
+        "max": [
+          4.300000190734863,
+          0.0,
+          3.5
+        ],
+        "dimensions": [
+          7.0,
+          0.10000000149011612,
+          7.0
+        ]
+      },
+      "actual_world_aabb": {
+        "min": [
+          -2.699999899,
+          -0.100000001,
+          -3.5
+        ],
+        "max": [
+          4.300000101,
+          0,
+          3.5
+        ],
+        "dimensions": [
+          7,
+          0.100000001,
+          7
+        ]
+      },
+      "world_aabb_min_axis_abs_errors": [
+        8.973486309571399e-08,
+        4.901161143600063e-10,
+        0.0
+      ],
+      "world_aabb_max_axis_abs_errors": [
+        8.973486309571399e-08,
+        0.0,
+        0.0
+      ],
+      "world_dimensions_axis_abs_errors": [
+        0.0,
+        4.901161143600063e-10,
+        0.0
+      ],
+      "expected_three_rotation_quaternion_xyzw": [
+        0.0,
+        0.0,
+        0.0,
+        1.0000000000000002
+      ],
+      "actual_three_rotation_quaternion_xyzw": [
+        0,
+        0,
+        0,
+        1
+      ],
+      "checks": [
+        {
+          "label": "world_position",
+          "error": 0.0,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_aabb_min",
+          "error": 8.973486309571399e-08,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_aabb_max",
+          "error": 8.973486309571399e-08,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_dimensions_vs_transformed_blender_aabb",
+          "error": 4.901161143600063e-10,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "three_aabb_size_internal_consistency",
+          "error": 0.0,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "world_rotation",
+          "error": 0.0,
+          "tolerance": 0.0001,
+          "pass": true
+        },
+        {
+          "label": "world_scale",
+          "error": 0.0,
+          "tolerance": 1e-05,
+          "pass": true
+        },
+        {
+          "label": "material_names_exact",
+          "expected": [
+            "MAT_Test_Floor_Gray"
+          ],
+          "actual": [
+            "MAT_Test_Floor_Gray"
+          ],
+          "pass": true
+        },
+        {
+          "label": "material_properties",
+          "all_pass": true,
+          "per_material": [
+            {
+              "name": "MAT_Test_Floor_Gray",
+              "linear_rgb_three": [
+                0.180000007,
+                0.200000003,
+                0.219999999
+              ],
+              "linear_rgb_gltf_factor": [
+                0.18000000715255737,
+                0.20000000298023224,
+                0.2199999988079071
+              ],
+              "linear_rgb_blender": [
+                0.18000000715255737,
+                0.20000000298023224,
+                0.2199999988079071
+              ],
+              "color_error_vs_gltf": 1.9209289714439137e-10,
+              "color_error_vs_blender": 1.9209289714439137e-10,
+              "roughness_error": 1.5814205500674916e-10,
+              "metallic_error": 0,
+              "pass": true
+            }
+          ],
+          "pass": true
+        },
+        {
+          "label": "vertex_count_vs_gltf_expected",
+          "blender_source_vertex_count": 8,
+          "gltf_position_accessor_count": 24,
+          "threejs_position_attribute_count": 24,
+          "delta_blender_source_to_gltf": 16,
+          "delta_reason": "glTF exporter triangulates n-gons and splits vertices at flat face normal boundaries; re-import check in blender_export.json shows identical post-export vertex counts.",
+          "pass": true
+        },
+        {
+          "label": "triangle_count_vs_gltf_expected",
+          "blender_source_triangles": 12,
+          "gltf_triangles": 12,
+          "threejs_triangles": 12,
+          "pass": true
+        }
+      ],
+      "pass": true
+    }
+  ],
+  "global_max_errors": {
+    "position_m": 0.0,
+    "world_aabb_min_m": 8.9735e-08,
+    "world_aabb_max_m": 8.9735e-08,
+    "world_dimensions_m": 6.6058e-08,
+    "rotation_rad": 2.9802e-08,
+    "world_scale": 7e-09,
+    "material_color_linear": 2.55e-10,
+    "material_roughness": 1.58e-10,
+    "material_metallic": 0.0
+  },
+  "failures": [],
+  "pass": true,
+  "camera_relationship_check": {
+    "blender_camera_location_z_up": [
+      5.800000191,
+      -6.599999905,
+      4.400000095
+    ],
+    "blender_camera_target_z_up": [
+      0.349999994,
+      0.0,
+      0.800000012
+    ],
+    "expected_three_camera_position": [
+      5.800000191,
+      4.400000095,
+      6.599999905
+    ],
+    "expected_three_camera_target": [
+      0.349999994,
+      0.800000012,
+      0.0
+    ],
+    "three_camera_check": {
+      "expected_position": [
+        5.800000191,
+        4.400000095,
+        6.599999905
+      ],
+      "actual_position": [
+        5.800000191,
+        4.400000095,
+        6.599999905
+      ],
+      "expected_target": [
+        0.349999994,
+        0.800000012,
+        0
+      ],
+      "position_error_m": 0,
+      "look_direction_angle_error_rad": 0,
+      "expected_vertical_fov_deg": 22.89519252737121,
+      "actual_vertical_fov_deg": 22.89519252737121,
+      "vertical_fov_error_deg": 0,
+      "expected_horizontal_fov_deg": 39.597752709049864,
+      "aspect_expected": 1.7777777777777777,
+      "aspect_actual": 1.7777777777777777,
+      "aspect_error": 0,
+      "distance_camera_to_target_m": 9.285607222519163,
+      "pass": true
+    },
+    "pass": true,
+    "note": "Three.js page derives camera position/target/FOV by applying the documented axis map C to the Blender camera record."
+  },
+  "vertex_count_accounting": {
+    "method": "Compare Three.js position attribute counts to glTF POSITION accessor counts; also show Blender source counts and re-import counts.",
+    "blender_reimport_vertex_counts": {
+      "Test_Base_RectangularBeam": 24,
+      "Test_Cylinder_Post": 290,
+      "Test_Asymmetric_Marker": 72,
+      "Test_Floor_Reference": 24
+    },
+    "three_vertex_counts": {
+      "Test_Asymmetric_Marker": 72,
+      "Test_Base_RectangularBeam": 24,
+      "Test_Cylinder_Post": 290,
+      "Test_Floor_Reference": 24
+    },
+    "gltf_expected_vertex_counts": {
+      "Test_Asymmetric_Marker": 72,
+      "Test_Base_RectangularBeam": 24,
+      "Test_Cylinder_Post": 290,
+      "Test_Floor_Reference": 24
+    },
+    "reimport_matches_gltf_expected": true
+  }
+}

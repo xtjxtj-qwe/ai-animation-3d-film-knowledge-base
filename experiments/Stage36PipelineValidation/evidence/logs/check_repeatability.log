@@ -1,0 +1,35 @@
+{
+  "pass": true,
+  "checks": {
+    "primary_full_decode_pass": true,
+    "repeat_full_decode_pass": true,
+    "primary_360_frames": true,
+    "repeat_360_frames": true,
+    "repeat_render_log_pass": true,
+    "repeat_r3f_handles_cleared_360": true,
+    "ssim_frames_360": true,
+    "ssim_min_ge_0_99": true,
+    "ssim_mean_ge_0_995": true,
+    "decoded_frames_visually_equivalent": true
+  },
+  "primary_sha256": "decb444b5dfc9cc4d25d09e84aba42e203f8ecfc8eb3fe35830cc9244125fa67",
+  "repeat_sha256": "1b269ef62bbd168a6e0adad10c0bcf3223628360bf4e868744e28f6c9d702446",
+  "decoded_frame_md5_comparison": {
+    "primary_frame_count": 360,
+    "repeat_frame_count": 360,
+    "frames_compared": 360,
+    "identical_decoded_frames": 35,
+    "different_decoded_frames": 325,
+    "first_frame_md5_primary": "03bcd34482f714b58f39b4f29dd89cb5",
+    "first_frame_md5_repeat": "03bcd34482f714b58f39b4f29dd89cb5",
+    "first_frame_identical": true
+  },
+  "per_frame_ssim": {
+    "per_frame_ssim_min": 0.998611,
+    "per_frame_ssim_mean": 0.999192,
+    "per_frame_ssim_max": 1.0,
+    "frame_count": 360,
+    "frames_below_0_999": 165,
+    "frames_below_0_99": 0
+  }
+}

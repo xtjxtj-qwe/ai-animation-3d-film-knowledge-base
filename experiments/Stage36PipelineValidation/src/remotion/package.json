@@ -1,0 +1,31 @@
+{
+  "name": "stage36-pipeline-validation-remotion",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Minimal Remotion + Three.js pipeline validation project for Stage36 preflight. Not Stage36 course material.",
+  "engines": {
+    "node": "22.23.2",
+    "npm": "10.9.8"
+  },
+  "scripts": {
+    "compositions": "remotion compositions src/index.ts",
+    "render": "remotion render src/index.ts PipelineValidation ../outputs/pipeline_validation.mp4 --codec=h264 --gl=angle --browser-executable=\"C:/Program Files/Google/Chrome/Application/chrome.exe\" --overwrite",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@react-three/fiber": "8.18.0",
+    "@remotion/cli": "4.0.550",
+    "@remotion/renderer": "4.0.550",
+    "@remotion/three": "4.0.550",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.550",
+    "three": "0.160.0"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "@types/react-dom": "18.3.1",
+    "@types/three": "0.160.0",
+    "typescript": "5.6.3"
+  }
+}

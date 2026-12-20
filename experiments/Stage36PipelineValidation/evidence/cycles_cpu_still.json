@@ -1,0 +1,41 @@
+{
+  "schema": "stage36.pipeline_validation.cycles_smoke.partial.v1",
+  "mode": "cpu_still",
+  "started_at_utc": "2026-12-20T11:07:40.149800+00:00",
+  "command": "blender --background --factory-startup --python scripts/cycles_smoke.py -- --mode cpu_still",
+  "blender": {
+    "version": "4.5.10 LTS",
+    "build_hash": "6dc0b208d1b5",
+    "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+    "python_version": "3.11.11"
+  },
+  "blend_path": "assets/test_scene.blend",
+  "blend_sha256_at_start": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+  "blend_bytes_at_start": 525868,
+  "still": {
+    "mode": "cpu_still",
+    "engine": "CYCLES",
+    "device_setting": "CPU",
+    "prefs": {},
+    "samples": 32,
+    "use_denoising": false,
+    "use_adaptive_sampling": false,
+    "seed": 0,
+    "use_animated_seed": false,
+    "max_bounces": 6,
+    "resolution": [
+      960,
+      540
+    ],
+    "frame": 1,
+    "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\cycles_still.png",
+    "output_relative": "evidence/cycles/cycles_still.png",
+    "output_exists": true,
+    "output_bytes": 588614,
+    "output_sha256": "4d196f607ca96af22b66dcb530bbd66605db23f4d4d0237d60d1ae13e51427a6",
+    "seconds": 8.5211
+  },
+  "blend_sha256_at_end": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+  "blend_unchanged": true,
+  "total_seconds": 8.5839
+}

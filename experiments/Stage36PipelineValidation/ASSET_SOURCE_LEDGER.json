@@ -1,0 +1,2349 @@
+{
+  "schema": "stage36-asset-source-ledger-v2",
+  "generated_at_utc": "2026-12-20T11:15:15Z",
+  "supersedes": {
+    "path": "experiments/Stage36Preflight/ASSET_SOURCE_LEDGER.json",
+    "preflight_generated_at_utc": "2026-12-20T10:20:01.612Z",
+    "sha256": "2006c2c70882fa8ffb240ec9c1cd24f347d752b8dbe575717926cdf8c476e49b",
+    "note": "Updated in place conceptually by adding validation_update blocks; all 57 original records preserved. 42 preflight-VERIFIED records are untouched."
+  },
+  "scope": "Stage36 pipeline validation and asset readiness update (TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01). Does not start Stage36, does not create formal bridge/course assets. Read-only provenance ledger plus separate validation-only assets.",
+  "repository": "xtjxtj-qwe/ai-animation-3d-film-knowledge-base",
+  "validation_branch_base": {
+    "branch": "audit/stage36-pipeline-validation-01",
+    "base": "audit/stage36-preflight-asset-lock-01",
+    "base_rev": "7a5b5e3f16cec4856bfb3562ad813d4f60b2454f"
+  },
+  "archive_refs": {
+    "s24": {
+      "ref": "origin/archive/stage24-bridge-foundation-01",
+      "rev": "7d619ea0531f01777b3410d651f2c0c25429edde",
+      "branch": "archive/stage24-bridge-foundation-01"
+    },
+    "s25": {
+      "ref": "origin/archive/stage25-bridge-foundation-01",
+      "rev": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "branch": "archive/stage25-bridge-foundation-01"
+    },
+    "s35": {
+      "ref": "origin/archive/stage35-ero-07",
+      "rev": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "branch": "archive/stage35-ero-07"
+    },
+    "fix02": {
+      "ref": "origin/audit/post-stage35-roadmap-fix-02",
+      "rev": "4f9c2f2a7c90e2bc3b22035a7d96f89070966357",
+      "branch": "audit/post-stage35-roadmap-fix-02"
+    }
+  },
+  "status_definitions": {
+    "VERIFIED": "Source location + archived revision + integrity hash verified in this audit, and license/provenance record sufficient for the stated read-only reference use. Does not mean Stage36 has tested or accepted the asset.",
+    "PENDING": "Not yet created, runtime/license not yet verified, or otherwise not ready for formal Stage36 delivery; must not be treated as verified/approved.",
+    "REJECTED": "No acceptable source/license record; must not enter formal course delivery."
+  },
+  "counts": {
+    "total": 57,
+    "by_category": {
+      "桥梁模型": 5,
+      "结构构件模型": 7,
+      "材质和贴图": 4,
+      "场景及环境资产": 3,
+      "灯光和摄影机配置": 3,
+      "动画及运动数据": 5,
+      "Blender工程文件": 2,
+      "Three.js演示资产": 4,
+      "Remotion视频素材": 5,
+      "声音及音乐素材": 3,
+      "参考图片和教学资料": 8,
+      "测试样例及验证数据": 8
+    },
+    "by_status": {
+      "VERIFIED": 45,
+      "PENDING": 9,
+      "REJECTED": 3
+    },
+    "note": "Counts cover the original 57 preflight ledger records only. Validation-only assets are listed separately below and are NOT counted as Stage36 course assets."
+  },
+  "preflight_counts": {
+    "total": 57,
+    "by_category": {
+      "桥梁模型": 5,
+      "结构构件模型": 7,
+      "材质和贴图": 4,
+      "场景及环境资产": 3,
+      "灯光和摄影机配置": 3,
+      "动画及运动数据": 5,
+      "Blender工程文件": 2,
+      "Three.js演示资产": 4,
+      "Remotion视频素材": 5,
+      "声音及音乐素材": 3,
+      "参考图片和教学资料": 8,
+      "测试样例及验证数据": 8
+    },
+    "by_status": {
+      "VERIFIED": 42,
+      "PENDING": 12,
+      "REJECTED": 3
+    }
+  },
+  "status_transitions": {
+    "preflight": {
+      "VERIFIED": 42,
+      "PENDING": 12,
+      "REJECTED": 3
+    },
+    "updated": {
+      "VERIFIED": 45,
+      "PENDING": 9,
+      "REJECTED": 3
+    },
+    "resolved_verified": [
+      "REM-LIC-001",
+      "REM-REF-001",
+      "REM-REF-002"
+    ],
+    "kept_pending": [
+      "ASM-COMP-007",
+      "MAT-NEW-001",
+      "LGT-NEW-001",
+      "CAM-NEW-001",
+      "BLEND-NEW-001",
+      "REM-NEW-001",
+      "AUD-000",
+      "AUD-NEW-001",
+      "VAL-S36-001"
+    ],
+    "kept_rejected": [
+      "MAT-EXT-001",
+      "AUD-EXT-001",
+      "REF-EXT-001"
+    ],
+    "preflight_verified_modified": []
+  },
+  "archived_stage_audio_inventory": {
+    "wav_mp3_ogg_flac_aac_m4a_found": 0,
+    "note": "No audio files in Stage24/25/35 archived trees; Stage35 Lesson.tsx has no Audio component; Stage36 audio is PENDING/REJECTED only."
+  },
+  "global_notes": [
+    "All project-authored archived assets use the same internal teaching asset license statement; no root LICENSE file was found in the Stage35 archive tree snapshot. This is a provenance record, not a legal opinion.",
+    "Stage24/25/35 archived assets are read-only references only; Stage36 must create a new derived contract and record derivation, never copy archived work as new original assets.",
+    "External models/textures/HDRI/images/audio are not downloaded and not approved; any future external asset requires source URL, license, attribution and SHA256 before entering formal delivery.",
+    "AI-generated assets are not automatically free of copyright/license risk and are never auto-marked VERIFIED.",
+    "Remotion/React third-party runtime license terms and installation are not verified in this audit; REM-LIC-001 is PENDING; Remotion output test is NOT_RUN.",
+    "The archived Stage25 legacy HTML references an unversioned three.min.js; it is a read-only reference warning, not an approved Stage36 dependency. Use the verified Stage35 vendored Three.js r160 MIT if approved.",
+    "UPDATE 2026-12-20 (Stage36PipelineValidation): Remotion 4.0.550 + React 18.3.1 + Three.js 0.160.0 + @react-three/fiber 8.18.0 runtime installed only in the verification project under Node 22.23.2, license evidence captured in evidence/licenses/, and minimal Blender→Three.js→Remotion→MP4 + Cycles CPU smoke tests passed. This does not start Stage36.",
+    "UPDATE 2026-12-20: Only REM-LIC-001, REM-REF-001 and REM-REF-002 were moved from PENDING to VERIFIED (REM-REF items are optional read-only reference only; REM-LIC-001 has an explicit Remotion Free License/Company License eligibility condition). All 7 not-yet-created Stage36 formal assets remain PENDING; AUD-000 remains a non-asset inventory record; AUD-NEW-001 remains PENDING/OPTIONAL under no-audio validation policy; 3 REJECTED records remain REJECTED."
+  ],
+  "audio_policy": {
+    "validation_sample_audio": "NONE — no BGM, no sound effects, no voice-over/narration; MP4 has a single video stream and zero audio streams (evidence/video_integrity.json).",
+    "external_audio_downloaded": false,
+    "stage36_formal_audio": "NOT CREATED / NOT APPROVED. If Stage36 later requires audio, first define whether BGM/SFX/voice-over are in scope, then either create project-original/programmatic audio or obtain explicit licenses with source URL, author/tool terms, attribution requirements and SHA256. Do not download music casually. No-audio remains an acceptable explicit Stage36 option if not required by the deliverable.",
+    "optional_use_class_warning": "AUD-NEW-001 being OPTIONAL must not hide the licensing/attribution obligation if audio is later added."
+  },
+  "g3_readiness_summary": {
+    "core_validation_assets_source": "self-authored (Blender script, fresh Three.js/Remotion code) with SHA256 in EVIDENCE_MANIFEST.json and validation_assets_added",
+    "external_dependency_license_evidence": "evidence/licenses/ (Remotion proprietary license + official docs snapshot; React/React-dom/three MIT; @remotion/three and @react-three/fiber MIT per package.json; TypeScript Apache-2.0)",
+    "pending_rejected_excluded_from_core": "All 9 PENDING records are not-yet-created Stage36 assets or non-asset/OPTIONAL audio records; all 3 REJECTED records are unused/not downloaded; none are used in the validated core pipeline.",
+    "status": "MET"
+  },
+  "validation_assets_added": [
+    {
+      "asset_id": "VAL-ASSET-001",
+      "asset_name": "Stage36 pipeline validation minimal Blender test scene",
+      "category": "测试样例及验证数据",
+      "validation_only": true,
+      "stage36_course_asset": false,
+      "source_type": "self_authored_pipeline_validation",
+      "source_location": [
+        "experiments/Stage36PipelineValidation/assets/test_scene.blend"
+      ],
+      "license": "Project-internal validation-only asset; self-authored from scripts/generate_test_scene.py; not for redistribution as a Stage36 course asset.",
+      "note": "Minimal generic test scene (rectangular beam, cylinder, asymmetric marker, floor; 4 materials; fixed camera; 3 lights) generated by scripts/generate_test_scene.py. Not a bridge/course asset. SHA matches evidence/blender_export.json.",
+      "integrity": {
+        "files": [
+          {
+            "path": "experiments/Stage36PipelineValidation/assets/test_scene.blend",
+            "bytes": 525868,
+            "sha256": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834"
+          }
+        ],
+        "bytes_total": 525868
+      },
+      "status": "VERIFIED",
+      "status_reason": "Self-authored validation-only artifact; SHA256 computed from the actual file(s) in this task; not a Stage36 teaching/course deliverable."
+    },
+    {
+      "asset_id": "VAL-ASSET-002",
+      "asset_name": "Stage36 pipeline validation GLB export",
+      "category": "测试样例及验证数据",
+      "validation_only": true,
+      "stage36_course_asset": false,
+      "source_type": "self_authored_pipeline_validation",
+      "source_location": [
+        "experiments/Stage36PipelineValidation/assets/test_scene.glb"
+      ],
+      "license": "Project-internal validation-only asset; self-authored Blender export of test_scene.blend; no external models/textures included.",
+      "note": "Real GLB exported by Blender 4.5.10 LTS; imported by Three.js GLTFLoader in browser QA and Remotion; byte-identical copy exists at src/remotion/public/test_scene.glb (same SHA256). Not a bridge/course asset.",
+      "integrity": {
+        "files": [
+          {
+            "path": "experiments/Stage36PipelineValidation/assets/test_scene.glb",
+            "bytes": 15220,
+            "sha256": "f5e43bcdd33207ccbafea5200fb2339399451703b6ef7eceef1e580f75c29ddc"
+          }
+        ],
+        "bytes_total": 15220
+      },
+      "status": "VERIFIED",
+      "status_reason": "Self-authored validation-only artifact; SHA256 computed from the actual file(s) in this task; not a Stage36 teaching/course deliverable."
+    },
+    {
+      "asset_id": "VAL-ASSET-003",
+      "asset_name": "Stage36 pipeline validation 12s Remotion/Three.js technical sample",
+      "category": "Remotion视频素材",
+      "validation_only": true,
+      "stage36_course_asset": false,
+      "source_type": "self_authored_pipeline_validation_rendered_with_remotion",
+      "source_location": [
+        "experiments/Stage36PipelineValidation/outputs/pipeline_validation.mp4"
+      ],
+      "license": "Project-internal validation-only technical sample. Runtime governed by Remotion License 4.0.550 (Free License eligibility required or Company License); not for standalone resale/relicensing or presentation as a Stage36 course deliverable.",
+      "note": "12.0s, 1920x1080, 30fps, H.264, 360 frames, no audio, 4,021,174 bytes. Rendered via real Remotion 4.0.550 + @remotion/three ThreeCanvas + Three.js GLTFLoader loading the Blender-exported GLB. Technical validation sample ONLY; not Stage36 course output.",
+      "integrity": {
+        "files": [
+          {
+            "path": "experiments/Stage36PipelineValidation/outputs/pipeline_validation.mp4",
+            "bytes": 4021174,
+            "sha256": "decb444b5dfc9cc4d25d09e84aba42e203f8ecfc8eb3fe35830cc9244125fa67"
+          }
+        ],
+        "bytes_total": 4021174
+      },
+      "status": "VERIFIED",
+      "status_reason": "Self-authored validation-only artifact; SHA256 computed from the actual file(s) in this task; not a Stage36 teaching/course deliverable."
+    },
+    {
+      "asset_id": "VAL-ASSET-004",
+      "asset_name": "Stage36 pipeline validation Cycles CPU still",
+      "category": "测试样例及验证数据",
+      "validation_only": true,
+      "stage36_course_asset": false,
+      "source_type": "self_authored_pipeline_validation",
+      "source_location": [
+        "experiments/Stage36PipelineValidation/evidence/cycles/cycles_still.png"
+      ],
+      "license": "Project-internal validation-only render; self-authored test scene; no external texture/HDRI.",
+      "note": "960x540, 32 samples, Cycles CPU still render of test_scene.blend via Blender background mode. Smoke test only; not a Stage36 bridge still.",
+      "integrity": {
+        "files": [
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/cycles/cycles_still.png",
+            "bytes": 588614,
+            "sha256": "4d196f607ca96af22b66dcb530bbd66605db23f4d4d0237d60d1ae13e51427a6"
+          }
+        ],
+        "bytes_total": 588614
+      },
+      "status": "VERIFIED",
+      "status_reason": "Self-authored validation-only artifact; SHA256 computed from the actual file(s) in this task; not a Stage36 teaching/course deliverable."
+    },
+    {
+      "asset_id": "VAL-ASSET-005",
+      "asset_name": "Stage36 pipeline validation Cycles CPU 6-frame sequence",
+      "category": "测试样例及验证数据",
+      "validation_only": true,
+      "stage36_course_asset": false,
+      "source_type": "self_authored_pipeline_validation",
+      "source_location": [
+        "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0001.png",
+        "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0002.png",
+        "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0003.png",
+        "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0004.png",
+        "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0005.png",
+        "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0006.png"
+      ],
+      "license": "Project-internal validation-only render sequence; self-authored test scene; no external texture/HDRI.",
+      "note": "6 frames (1..6), 640x360, 16 samples, Cycles CPU short sequence of test_scene.blend; marker rotated 7 deg/frame in memory only. Smoke test only; not Stage36 course animation.",
+      "integrity": {
+        "files": [
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0001.png",
+            "bytes": 296360,
+            "sha256": "95e77cb45f69c1017a7e03fcc4de5aeeb07450cd374c6cfd5dcb8613c87fbcda"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0002.png",
+            "bytes": 296209,
+            "sha256": "aaab4b155d34f9063030ea1ceb4a165a635a6e6bb0d809598f950e20b0de6e25"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0003.png",
+            "bytes": 296133,
+            "sha256": "e31c3b122e5f4f2fa6cc43e5047f348a70b3036012629d0e8097105bee3662d2"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0004.png",
+            "bytes": 296311,
+            "sha256": "4983a9c1b1f652fac4c852941fd31f659ee7ea742ae50384fe2017217db45a57"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0005.png",
+            "bytes": 296442,
+            "sha256": "c40f1a832d039fbb0dba452d26a8682a7cf6a7ea560b55d9489840e0b3990c0f"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/cycles/sequence/frame_0006.png",
+            "bytes": 296356,
+            "sha256": "cb8c64ed926c3a9fe5897eed5644dd90156c07968b177f7e118c86efa12a848a"
+          }
+        ],
+        "bytes_total": 1777811
+      },
+      "status": "VERIFIED",
+      "status_reason": "Self-authored validation-only artifact; SHA256 computed from the actual file(s) in this task; not a Stage36 teaching/course deliverable."
+    }
+  ],
+  "assets": [
+    {
+      "asset_id": "ASM-BM-001",
+      "asset_name": "Stage25 桥梁构件库 Blender 工程（9 场景 / 1594 mesh + 2 Empty / 45 材质）",
+      "category": "桥梁模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 候选综合案例（CMP，221 构件）的上游只读几何/场景来源与桥型/构件清单锚点；Stage36 不得将其复制声称为新的原始资产",
+      "dependency": "Stage24/25 正式归档；Blender 4.5.10 LTS；GAP-166～181 边界保持 OPEN",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+        "bytes": 12645437,
+        "sha256": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d",
+        "git_blob_sha1": "1f3500aba4f48f44b9d718c18db9a0a8dd78eb04",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+            "bytes": 12645437,
+            "sha256": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d",
+            "git_blob_sha1": "1f3500aba4f48f44b9d718c18db9a0a8dd78eb04"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Hash recomputed from archive blob, equals archived expected SHA256. Local read-only Blender reopen test also verified object counts and unchanged hash."
+    },
+    {
+      "asset_id": "ASM-BM-002",
+      "asset_name": "Stage24 桥梁构件库 Blender 工程（CS/CSH/SB/SUB/LIB 五场景）",
+      "category": "桥梁模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/assets/BRIDGE01_stage24_library.blend",
+      "source_revision": "archive/stage24-bridge-foundation-01 @ 7d619ea0531f01777b3410d651f2c0c25429edde",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 桥梁类型与结构构件参考（斜拉/悬索/下部结构/构件库）只读参照，不替代 Stage25 CMP",
+      "dependency": "Stage24 正式归档；Blender 4.5.10 LTS",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage24_library.blend",
+        "bytes": 4898251,
+        "sha256": "0c10a2b6139b9f205fb21f9dc6d4febad44779f044919ace3d828a51716a0649",
+        "git_blob_sha1": "f0ef1107c5b0b831a38ab73d59a8767c7511591a",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage24_library.blend",
+            "bytes": 4898251,
+            "sha256": "0c10a2b6139b9f205fb21f9dc6d4febad44779f044919ace3d828a51716a0649",
+            "git_blob_sha1": "f0ef1107c5b0b831a38ab73d59a8767c7511591a"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Hash equals archived Stage24 expected SHA256."
+    },
+    {
+      "asset_id": "ASM-BM-003",
+      "asset_name": "Stage23 基础桥梁库 Blender 工程（S/C/H/A/P 五场景）",
+      "category": "桥梁模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+      "source_revision": "archive/stage24-bridge-foundation-01 @ 7d619ea0531f01777b3410d651f2c0c25429edde",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "底层教学资产只读留档/溯源；Stage36 不以其替代 Stage25 综合案例",
+      "dependency": "Stage23 正式归档继承于 Stage24 归档树",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+        "bytes": 1761988,
+        "sha256": "aba4402420e38c121e98303ec53b4a912752008440ddb41e80a156ca28114da3",
+        "git_blob_sha1": "2be1a781a3a23d9b2dd411507449fbc49084c6f5",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+            "bytes": 1761988,
+            "sha256": "aba4402420e38c121e98303ec53b4a912752008440ddb41e80a156ca28114da3",
+            "git_blob_sha1": "2be1a781a3a23d9b2dd411507449fbc49084c6f5"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive file hash computed in this audit."
+    },
+    {
+      "asset_id": "ASM-BM-004",
+      "asset_name": "Stage25 模型数据转储 JSON（构件/场景清单）",
+      "category": "桥梁模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/assets/stage25_model_dump.json",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 同源资产清单/构件数量/位置与包围盒一致性核对的只读上游数据源",
+      "dependency": "Stage25 归档；文本 EOL 口径见 integrity 说明",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/assets/stage25_model_dump.json",
+        "bytes": 4880395,
+        "sha256": "46671bcab20bf30eccc5354aa9e0d2d540de0e65edcf787147264c05ff42dec0",
+        "git_blob_sha1": "bba4dc43f5be4dff23a650670a14670db87827b6",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/assets/stage25_model_dump.json",
+            "bytes": 4880395,
+            "sha256": "46671bcab20bf30eccc5354aa9e0d2d540de0e65edcf787147264c05ff42dec0",
+            "git_blob_sha1": "bba4dc43f5be4dff23a650670a14670db87827b6"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive blob canonical LF bytes (4,880,395 B, SHA256 46671bca...) vs project root CRLF checkout bytes (5,085,064 B, SHA256 3c0f504f...) differ only by text EOL; both are recorded and must not be mixed."
+    },
+    {
+      "asset_id": "ASM-BM-005",
+      "asset_name": "Stage24 模型数据转储 JSON",
+      "category": "桥梁模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/assets/stage24_model_dump.json",
+      "source_revision": "archive/stage24-bridge-foundation-01 @ 7d619ea0531f01777b3410d651f2c0c25429edde",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage24 桥梁类型/构件参考数据的只读溯源；不是 Stage36 综合场景主清单",
+      "dependency": "Stage24 归档",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/assets/stage24_model_dump.json",
+        "bytes": 1858869,
+        "sha256": "6a6d41e5fbba38ea837edeca290f1f43d1b51459b7958c4f3ae3b252526eede3",
+        "git_blob_sha1": "ff5553d8986528032a451820a34f720db5001eb7",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/assets/stage24_model_dump.json",
+            "bytes": 1858869,
+            "sha256": "6a6d41e5fbba38ea837edeca290f1f43d1b51459b7958c4f3ae3b252526eede3",
+            "git_blob_sha1": "ff5553d8986528032a451820a34f720db5001eb7"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive blob hash computed in this audit."
+    },
+    {
+      "asset_id": "ASM-COMP-001",
+      "asset_name": "Stage25 构件库生成源码（component_library25.js）",
+      "category": "结构构件模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage25/component_library25.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 同源构件契约与构件分类/参数规则的只读代码参考",
+      "dependency": "Stage25 归档；Node.js 执行环境（仅参考，不在本任务运行 Stage25 全量测试）",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/core/stage25/component_library25.js",
+        "bytes": 26111,
+        "sha256": "5ee6b2909342e8d765704b300241a5a49d90233d175037f7bc47da17064dd6f5",
+        "git_blob_sha1": "e777f4595ec607378b5d4da433377d4b7d8a52a7",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/component_library25.js",
+            "bytes": 26111,
+            "sha256": "5ee6b2909342e8d765704b300241a5a49d90233d175037f7bc47da17064dd6f5",
+            "git_blob_sha1": "e777f4595ec607378b5d4da433377d4b7d8a52a7"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ASM-COMP-002",
+      "asset_name": "Stage25 模型组装源码（model25.js）",
+      "category": "结构构件模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage25/model25.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 读取/派生桥例构件清单与层级关系时参考；Stage36 新契约独立实现并记录派生关系",
+      "dependency": "Stage25 归档；config/stage25_params.js",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/core/stage25/model25.js",
+        "bytes": 17419,
+        "sha256": "d0513e4105718dd8bb12c5867f442adf0c7e778cb08e2bfabdb1fed5c51aa12e",
+        "git_blob_sha1": "5b7edaba145d71dbfc732c3329996f6b210e1a87",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/model25.js",
+            "bytes": 17419,
+            "sha256": "d0513e4105718dd8bb12c5867f442adf0c7e778cb08e2bfabdb1fed5c51aa12e",
+            "git_blob_sha1": "5b7edaba145d71dbfc732c3329996f6b210e1a87"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ASM-COMP-003",
+      "asset_name": "Stage25 唯一参数源（stage25_params.js）",
+      "category": "结构构件模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/config/stage25_params.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 bridge-visualization-v1 参数与尺寸/单位来源的只读上游；不得二次编造受力/载荷数值",
+      "dependency": "Stage25 归档；mm、Z-up 约定",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/config/stage25_params.js",
+        "bytes": 18689,
+        "sha256": "d210a22563d8d677e4a7226a4a6b722dff3fd3ff70260bdc66e06128012ca7ee",
+        "git_blob_sha1": "b698c4825e254fbbf45af5a0276c28742ab19031",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/config/stage25_params.js",
+            "bytes": 18689,
+            "sha256": "d210a22563d8d677e4a7226a4a6b722dff3fd3ff70260bdc66e06128012ca7ee",
+            "git_blob_sha1": "b698c4825e254fbbf45af5a0276c28742ab19031"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ASM-COMP-004",
+      "asset_name": "Stage25 桥梁空间装配源码（bridge_assembly.js）",
+      "category": "结构构件模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage25/bridge_assembly.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 装配层级/构件关系只读参考（ASM 场景与空间装配规则）",
+      "dependency": "Stage25 归档",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_assembly.js",
+        "bytes": 23900,
+        "sha256": "b41260498c62f6474a77c61f7a85db6492fbfc25a68c24ec3ddacccbd2f4a304",
+        "git_blob_sha1": "6380e3db5cbc3f53feec653c3779e60c09770279",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_assembly.js",
+            "bytes": 23900,
+            "sha256": "b41260498c62f6474a77c61f7a85db6492fbfc25a68c24ec3ddacccbd2f4a304",
+            "git_blob_sha1": "6380e3db5cbc3f53feec653c3779e60c09770279"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ASM-COMP-005",
+      "asset_name": "Stage24 构件库源码（component_library.js）",
+      "category": "结构构件模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage24/component_library.js",
+      "source_revision": "archive/stage24-bridge-foundation-01 @ 7d619ea0531f01777b3410d651f2c0c25429edde",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 桥型族（斜拉/悬索/下部结构）构件建模方法只读参考",
+      "dependency": "Stage24 归档",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/core/stage24/component_library.js",
+        "bytes": 34803,
+        "sha256": "3d38ced6c6b9d58e981fd040e4ed48cfe9587ef0c5ded5a80799b6555f8ff09c",
+        "git_blob_sha1": "8dc620ba91b6441b2a5b80ed76e110316d66ce79",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage24/component_library.js",
+            "bytes": 34803,
+            "sha256": "3d38ced6c6b9d58e981fd040e4ed48cfe9587ef0c5ded5a80799b6555f8ff09c",
+            "git_blob_sha1": "8dc620ba91b6441b2a5b80ed76e110316d66ce79"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ASM-COMP-006",
+      "asset_name": "Stage24 参数配置源码（stage24_params.js）",
+      "category": "结构构件模型",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/config/stage24_params.js",
+      "source_revision": "archive/stage24-bridge-foundation-01 @ 7d619ea0531f01777b3410d651f2c0c25429edde",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage24 桥型/构件尺寸参考的只读溯源",
+      "dependency": "Stage24 归档",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/config/stage24_params.js",
+        "bytes": 11110,
+        "sha256": "2eedfce679aa1cb68eb607cd936c11dcf76364d40f883cdca2e94879f8f78034",
+        "git_blob_sha1": "0f114bb19f3d391459b4ea4a2606ca4078092eda",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/config/stage24_params.js",
+            "bytes": 11110,
+            "sha256": "2eedfce679aa1cb68eb607cd936c11dcf76364d40f883cdca2e94879f8f78034",
+            "git_blob_sha1": "0f114bb19f3d391459b4ea4a2606ca4078092eda"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ASM-COMP-007",
+      "asset_name": "Stage36 bridge-visualization-v1 契约与派生场景资产（计划新建，尚未创建）",
+      "category": "结构构件模型",
+      "source_type": "planned_stage36_self_authored",
+      "source_location": "experiments/BridgeProduction01/（计划目录，未创建；需独立批准）",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "待创建时声明（计划项目内部教学资产）；不得复制归档资产声称为新原始资产",
+      "attribution": "待创建时记录派生关系（只读引用 Stage25 CMP/Stage25 code）",
+      "modification": "yes — 计划从 Stage25 归档只读派生并记录派生链",
+      "target_use": "Stage36 核心同源资产契约（对象清单/单位/坐标/层级/状态/校验字段）与 Blender 场景",
+      "dependency": "必须等待 Stage36 启动授权；依赖 Stage25 只读资产；当前不存在",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "PENDING",
+      "status_reason": "未创建的 Stage36 新资产只能标 PENDING；不得在启动前创建 experiments/BridgeProduction01/ 或开发分支。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "PENDING",
+        "treatment": "KEPT_PENDING_NOT_CREATED",
+        "use_class": "CORE_STAGE36_PLANNED_NOT_CREATED",
+        "validation_update": "Stage36 formal bridge-visualization-v1 contract/scene asset was NOT created in this validation task. This task tested only a minimal generic Blender test scene (cubes, cylinder, asymmetric marker) under experiments/Stage36PipelineValidation; it is not a bridge asset and is not a substitute for ASM-COMP-007.",
+        "future_admission_rule": "May enter Stage36 core only after independent Stage36 launch approval and creation as self-authored bridge assets with object inventory, unit/coordinate contract, source-derivation statement from read-only Stage25 archive, SHA256 manifest and passing Stage36 validation; never copy archived assets as new originals.",
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "未创建的 Stage36 新资产只能标 PENDING；不得在启动前创建 experiments/BridgeProduction01/ 或开发分支。",
+          "license": "待创建时声明（计划项目内部教学资产）；不得复制归档资产声称为新原始资产",
+          "target_use": "Stage36 核心同源资产契约（对象清单/单位/坐标/层级/状态/校验字段）与 Blender 场景",
+          "source_location": "experiments/BridgeProduction01/（计划目录，未创建；需独立批准）",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "MAT-PROC-001",
+      "asset_name": "Stage35 Blender 导入/材质与 Cycles 配置脚本（import_stage35.py）",
+      "category": "材质和贴图",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/visualization/blender/import_stage35.py",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 自制材质/Principled BSDF/降采样配置模式的只读代码参考；不得把 Stage35 地形材质结果当成 Stage36 桥梁材质验证",
+      "dependency": "Stage35 归档；Blender 4.5.10 LTS",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/visualization/blender/import_stage35.py",
+        "bytes": 30522,
+        "sha256": "bf8f589772755e96f8f28a3b3eb04583c07622941419f32fd0352139e0da5b01",
+        "git_blob_sha1": "eb40610fb01a5dd8c29074adf6b3c27b460527bd",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/visualization/blender/import_stage35.py",
+            "bytes": 30522,
+            "sha256": "bf8f589772755e96f8f28a3b3eb04583c07622941419f32fd0352139e0da5b01",
+            "git_blob_sha1": "eb40610fb01a5dd8c29074adf6b3c27b460527bd"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "MAT-EMB-001",
+      "asset_name": "Stage25 Blender 内嵌程序化材质（45 个 materials；无外部贴图）",
+      "category": "材质和贴图",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "确认上游现有材质均为工程内嵌；Stage36 材质需重新编排/验证，不把 45 个材质自动视为已验收 PBR",
+      "dependency": "Stage25 归档；本任务只读 Blender 打开实测 materials=45，cameras=0，lights=0",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+        "bytes": 12645437,
+        "sha256": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d",
+        "git_blob_sha1": "1f3500aba4f48f44b9d718c18db9a0a8dd78eb04",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/assets/BRIDGE01_stage25_library.blend",
+            "bytes": 12645437,
+            "sha256": "1bfb62a4729b431c94e021102bfd6bfbb204a1bf70749777ecab05f1b1a5d51d",
+            "git_blob_sha1": "1f3500aba4f48f44b9d718c18db9a0a8dd78eb04"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Same binary as ASM-BM-001; entry records material-related provenance/limits; no external texture library found in Stage24/25/35 trees."
+    },
+    {
+      "asset_id": "MAT-NEW-001",
+      "asset_name": "Stage36 教学级 PBR 材质集（混凝土/钢/沥青/水/地形等）",
+      "category": "材质和贴图",
+      "source_type": "planned_stage36_self_authored",
+      "source_location": "未创建（计划在 Stage36 Blender/Three.js 资产中自制）",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "计划项目内部自制/程序化材质；如引入任何外部贴图/HDRI 需另行许可证记录",
+      "attribution": "待创建时记录；保留自制参数与生成脚本",
+      "modification": "not yet created",
+      "target_use": "M1/M2 材质、灯光、相机与 Cycles 静帧/短序列的教学级视觉表现",
+      "dependency": "Stage36 启动授权；Blender 4.5.10；GAP-221 边界；不得自动宣称物理正确",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "PENDING",
+      "status_reason": "尚未创建/未测试；当前仅记录需求和上游只读参考。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "PENDING",
+        "treatment": "KEPT_PENDING_NOT_CREATED",
+        "use_class": "CORE_STAGE36_PLANNED_NOT_CREATED",
+        "validation_update": "No Stage36 teaching PBR material set (concrete/steel/asphalt/water/terrain) was created. WP-02 used four minimal, clearly named test materials (MAT_Test_Beam_Orange, MAT_Test_Post_Blue, MAT_Test_Marker_Yellow, MAT_Test_Floor_Gray) only to validate export/import/rendering.",
+        "future_admission_rule": "Create self-authored/procedural Stage36 materials with unique names, base color/roughness/metallic records, SHA256 manifest and Blender↔Three.js material comparison; any external texture/HDRI remains forbidden unless a new source URL + license + attribution + SHA256 record is approved.",
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "尚未创建/未测试；当前仅记录需求和上游只读参考。",
+          "license": "计划项目内部自制/程序化材质；如引入任何外部贴图/HDRI 需另行许可证记录",
+          "target_use": "M1/M2 材质、灯光、相机与 Cycles 静帧/短序列的教学级视觉表现",
+          "source_location": "未创建（计划在 Stage36 Blender/Three.js 资产中自制）",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "MAT-EXT-001",
+      "asset_name": "外部贴图/HDRI 素材候选（未指定来源）",
+      "category": "材质和贴图",
+      "source_type": "external_unverified",
+      "source_location": "未下载；无来源 URL/许可证记录",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "Unknown / no license record",
+      "attribution": "待授权（不适用，已拒绝）",
+      "modification": "not applicable",
+      "target_use": "不得直接进入 Stage36 正式课程交付；如后续确需，须先补齐来源、许可证与署名审核",
+      "dependency": "来源与授权记录缺失",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "REJECTED",
+      "status_reason": "本任务未下载任何外部模型/贴图/HDRI；禁止把网络搜图当可商用素材。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "REJECTED",
+        "updated_status": "REJECTED",
+        "treatment": "REAFFIRMED_REJECTED_NOT_DOWNLOADED",
+        "use_class": "REJECTED_NOT_USED",
+        "validation_update": "Reaffirmed REJECTED. No external texture/HDRI was downloaded or used. All validation scene materials are minimal Blender Principled BSDF colors authored in scripts/generate_test_scene.py. Original rejection reason and record preserved unchanged.",
+        "future_admission_rule": "Forbidden in Stage36 formal delivery unless replaced by a new record with source URL, explicit license permitting intended use, attribution, SHA256 and independent review; no network images/textures treated as automatically reusable.",
+        "preflight_record_snapshot": {
+          "status": "REJECTED",
+          "status_reason": "本任务未下载任何外部模型/贴图/HDRI；禁止把网络搜图当可商用素材。",
+          "license": "Unknown / no license record",
+          "target_use": "不得直接进入 Stage36 正式课程交付；如后续确需，须先补齐来源、许可证与署名审核",
+          "source_location": "未下载；无来源 URL/许可证记录",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "ASM-ENV-001",
+      "asset_name": "Stage25 桥梁环境生成源码（bridge_environment.js）",
+      "category": "场景及环境资产",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage25/bridge_environment.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 CMP 平原河流环境（ENVP/ENVU/ENVV 等）场景上下文只读参考；不得把环境教学近似当成真实场地/水文数据",
+      "dependency": "Stage25 归档；Stage25 generic/terrain.js、water_river.js、road_generator.js",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_environment.js",
+        "bytes": 15629,
+        "sha256": "cc30e87c6dff3321b302e9fa57619f34e177f77247fe812320b0acf0d2b66179",
+        "git_blob_sha1": "d0faafac8ad5c9415f1fd76c1990f5986f0b5b54",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_environment.js",
+            "bytes": 15629,
+            "sha256": "cc30e87c6dff3321b302e9fa57619f34e177f77247fe812320b0acf0d2b66179",
+            "git_blob_sha1": "d0faafac8ad5c9415f1fd76c1990f5986f0b5b54"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ASM-ENV-002",
+      "asset_name": "Stage25 通用地形/河流/道路生成模块（3 文件组：terrain.js、water_river.js、road_generator.js）",
+      "category": "场景及环境资产",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage25/generic/terrain.js; experiments/BridgeFoundation01/src/core/stage25/generic/water_river.js; experiments/BridgeFoundation01/src/core/stage25/generic/road_generator.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 环境生成与同源场景上下文参考；只读引用，不复制为新原始资产",
+      "dependency": "Stage25 归档；多文件条目 integrity 逐文件记录在 integrity.files",
+      "integrity": {
+        "bytes": 22193,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/generic/terrain.js",
+            "bytes": 5706,
+            "sha256": "b1e378d3145a2157db2960bd3eeb266c7dd345b92092db7932c402873402097d",
+            "git_blob_sha1": "b0a251d07c0658d8a321ea372113fb6db8350861"
+          },
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/generic/water_river.js",
+            "bytes": 5699,
+            "sha256": "89cf82952bc047ec827a39a7d04af6365f1d781ab7fd5b94ca5b526055d64454",
+            "git_blob_sha1": "3886ca5bf8e37efe0ef2272dcf9c56b3ea755642"
+          },
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/generic/road_generator.js",
+            "bytes": 10788,
+            "sha256": "4efdc38494efd6e86701aa4b7581402513e0b143aa30d5a0144d5dbfee8601e5",
+            "git_blob_sha1": "4787419bc3d61e22987fd1de9fd813ab10852c09"
+          }
+        ],
+        "combined_sha256": "e06bc621b2879c7cdd65e78a180f2dbfbe76330208c8c46816667e555a63c132"
+      },
+      "status": "VERIFIED",
+      "status_reason": "Multi-file group; each file hash computed individually and listed in integrity.files."
+    },
+    {
+      "asset_id": "ASM-ENV-003",
+      "asset_name": "Stage25 综合场景编排源码（bridge_comprehensive.js）",
+      "category": "场景及环境资产",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage25/bridge_comprehensive.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 候选综合案例 CMP（221 构件）编排来源的只读参考；Stage36 同源契约需独立实现",
+      "dependency": "Stage25 归档；ASM-COMP-001/002/003/004；GAP-180 单一组合限制保持披露",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_comprehensive.js",
+        "bytes": 12098,
+        "sha256": "f97d0c160e24de255fb7d843988c3d9b5ca0ee1fc930d05fe46570a8a7da4c8d",
+        "git_blob_sha1": "7d04140d0c6731d4c3f410068f8fc690d8cdbc13",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_comprehensive.js",
+            "bytes": 12098,
+            "sha256": "f97d0c160e24de255fb7d843988c3d9b5ca0ee1fc930d05fe46570a8a7da4c8d",
+            "git_blob_sha1": "7d04140d0c6731d4c3f410068f8fc690d8cdbc13"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "LGT-NEW-001",
+      "asset_name": "Stage36 灯光配置（太阳/天光、补光、材质灯光参数）",
+      "category": "灯光和摄影机配置",
+      "source_type": "planned_stage36_self_authored",
+      "source_location": "未创建（计划在 Stage36 Blender/Three.js 配置中自制）",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "计划项目内部自制配置；无外部 HDRI/IES 下载",
+      "attribution": "待创建时记录参数与来源",
+      "modification": "not yet created",
+      "target_use": "M1/M2 灯光布置、夜景/日景教学与 Cycles/Three.js 受光一致性",
+      "dependency": "Stage25 归档 blend 实测 lights=0（需新建）；Stage36 启动授权；GAP-221",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "PENDING",
+      "status_reason": "未创建；不得把 Stage35 历史 Cycles 灯光结果宣称为 Stage36 已验证。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "PENDING",
+        "treatment": "KEPT_PENDING_NOT_CREATED",
+        "use_class": "CORE_STAGE36_PLANNED_NOT_CREATED",
+        "validation_update": "No Stage36 lighting configuration (sun/sky/fill/material lighting) was created. WP-02's three simple test lights (Light_Key_Sun, Light_Fill_Point, Light_Rim_Point) validate basic reproducible rendering only; the exported GLB intentionally contains mesh objects only (export_lights=False, export_cameras=False).",
+        "future_admission_rule": "Create self-authored Stage36 lighting configs, document units/intensity/color/temperature and any HDRI/IES license; validate Blender/Cycles and Three.js lighting behavior separately before admission.",
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "未创建；不得把 Stage35 历史 Cycles 灯光结果宣称为 Stage36 已验证。",
+          "license": "计划项目内部自制配置；无外部 HDRI/IES 下载",
+          "target_use": "M1/M2 灯光布置、夜景/日景教学与 Cycles/Three.js 受光一致性",
+          "source_location": "未创建（计划在 Stage36 Blender/Three.js 配置中自制）",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "CAM-NEW-001",
+      "asset_name": "Stage36 相机机位与相机运动配置（4 类机位/时间曲线）",
+      "category": "灯光和摄影机配置",
+      "source_type": "planned_stage36_self_authored",
+      "source_location": "未创建（计划在 Stage36 场景/Three.js/Remotion 中自制）",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "计划项目内部自制配置",
+      "attribution": "待创建时记录机位与插值参数",
+      "modification": "not yet created",
+      "target_use": "M1–M4 静帧/短序列/离线 Three.js 镜头/Remotion 分镜；相机插值与结构/施工状态插值分开管理",
+      "dependency": "Stage25 归档 blend 实测 cameras=0（需新建）；Stage36 启动授权",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "PENDING",
+      "status_reason": "未创建；相机运动尚未在 Stage36 资产上测试。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "PENDING",
+        "treatment": "KEPT_PENDING_NOT_CREATED",
+        "use_class": "CORE_STAGE36_PLANNED_NOT_CREATED",
+        "validation_update": "No Stage36 bridge camera rigs or time curves were created. The test scene uses one fixed camera (Camera_Test_Fixed: location [5.8,-6.6,4.4], target [0.35,0,0.8], 50mm lens, 36mm sensor, 1920x1080, 30fps) solely to validate coordinate mapping/camera motion in the minimal pipeline; camera movement code in the validation slide is not a Stage36 camera design.",
+        "future_admission_rule": "Create self-authored Stage36 camera rigs/time curves, record frame-indexed camera transforms in JSON and verify with Blender↔Three.js/Remotion frame evidence before admission.",
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "未创建；相机运动尚未在 Stage36 资产上测试。",
+          "license": "计划项目内部自制配置",
+          "target_use": "M1–M4 静帧/短序列/离线 Three.js 镜头/Remotion 分镜；相机插值与结构/施工状态插值分开管理",
+          "source_location": "未创建（计划在 Stage36 场景/Three.js/Remotion 中自制）",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "LGT-REF-001",
+      "asset_name": "Stage35 Cycles 静帧 lighting 参考（cycles_stage32_frame00.png）",
+      "category": "灯光和摄影机配置",
+      "source_type": "archived_evidence_readonly_reference",
+      "source_location": "experiments/TerrainFoundation10/outputs/wp05/cycles_stage32_frame00.png",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "仅作 Stage35 已归档 Cycles 外观/灯光参考图；不得用作 Stage36 桥梁渲染证据或替代 Stage36 实际测试",
+      "dependency": "Stage35 归档；Blender 4.5.10 LTS / GTX 1060 6GB CUDA 历史证据；GAP-221",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/outputs/wp05/cycles_stage32_frame00.png",
+        "bytes": 745097,
+        "sha256": "2841f6157b52dc85c86a9150ce8708280ba96feddbd3a998cc735c6b7489bc4b",
+        "git_blob_sha1": "c0d858c0f805c86c2e8811792fe92319c0f49e78",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/outputs/wp05/cycles_stage32_frame00.png",
+            "bytes": 745097,
+            "sha256": "2841f6157b52dc85c86a9150ce8708280ba96feddbd3a998cc735c6b7489bc4b",
+            "git_blob_sha1": "c0d858c0f805c86c2e8811792fe92319c0f49e78"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Hash equals archived expected SHA256; visual reference only."
+    },
+    {
+      "asset_id": "ANIM-REF-001",
+      "asset_name": "Stage25 施工序列程序化运动源码（bridge_construction.js）",
+      "category": "动画及运动数据",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage25/bridge_construction.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 施工阶段表达与动画状态只读参考；必须保持“程序化运动学、非真实施工/物理仿真”的 GAP-174 标注",
+      "dependency": "Stage25 归档；GAP-174 OPEN",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_construction.js",
+        "bytes": 24264,
+        "sha256": "27d94b37ca09468ee850bf706da4e44cb3455d70f8b1377e5f5f4f1986b8d36b",
+        "git_blob_sha1": "4f07bfeec17ae8a87bf444ab4c8bb7b9838d62e5",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_construction.js",
+            "bytes": 24264,
+            "sha256": "27d94b37ca09468ee850bf706da4e44cb3455d70f8b1377e5f5f4f1986b8d36b",
+            "git_blob_sha1": "4f07bfeec17ae8a87bf444ab4c8bb7b9838d62e5"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ANIM-REF-002",
+      "asset_name": "Stage25 结构展示动画源码（bridge_showcase.js）",
+      "category": "动画及运动数据",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage25/bridge_showcase.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 展示动画时间轴/构件显隐与运动编排参考（逐帧捕获历史路径）；不沿用 Stage25 视频为 Stage36 成片",
+      "dependency": "Stage25 归档；GAP-179 OPEN",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_showcase.js",
+        "bytes": 8817,
+        "sha256": "aa9988723d77ac4793304581215c7c06a34cbdde2febf0e33f0e361641adbbe2",
+        "git_blob_sha1": "587d381993cee84a40f6cba1979a3368f809cd59",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/bridge_showcase.js",
+            "bytes": 8817,
+            "sha256": "aa9988723d77ac4793304581215c7c06a34cbdde2febf0e33f0e361641adbbe2",
+            "git_blob_sha1": "587d381993cee84a40f6cba1979a3368f809cd59"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ANIM-REF-003",
+      "asset_name": "Stage25 通用运动学模块（generic/kinematics.js）",
+      "category": "动画及运动数据",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/core/stage25/generic/kinematics.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 程序化构件位移/运动学接口只读参考；不得宣称为物理/工程运动验证",
+      "dependency": "Stage25 归档；GAP-174",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/core/stage25/generic/kinematics.js",
+        "bytes": 12486,
+        "sha256": "e7088d312785fd0f08d53b773d563d2476eead0b28458fc4aaf8dac030253da0",
+        "git_blob_sha1": "abb3fe7dd4f8d6f606df086dd863195578a50434",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/core/stage25/generic/kinematics.js",
+            "bytes": 12486,
+            "sha256": "e7088d312785fd0f08d53b773d563d2476eead0b28458fc4aaf8dac030253da0",
+            "git_blob_sha1": "abb3fe7dd4f8d6f606df086dd863195578a50434"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "ANIM-REF-004",
+      "asset_name": "Stage35 Remotion 时间轴数据 lesson_data.json",
+      "category": "动画及运动数据",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/visualization/remotion/src/lesson_data.json",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 Remotion 章节/字幕/时间轴数据结构参考（只读模板参考）；不得作为 Stage36 成片数据或验证结果",
+      "dependency": "Stage35 归档；Remotion 4.0.550 模板历史环境；当前运行时未安装（见 ENV/REM-LIC）",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/visualization/remotion/src/lesson_data.json",
+        "bytes": 220945,
+        "sha256": "4fca9088f7282239fc7fc51181d03b0ec220040b83038910a2c09bbcf3db140a",
+        "git_blob_sha1": "e1e06a8d000f1923914071f3ed8215c00aad3c34",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/visualization/remotion/src/lesson_data.json",
+            "bytes": 220945,
+            "sha256": "4fca9088f7282239fc7fc51181d03b0ec220040b83038910a2c09bbcf3db140a",
+            "git_blob_sha1": "e1e06a8d000f1923914071f3ed8215c00aad3c34"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed; data is Stage35-specific and must not be reused as Stage36 content."
+    },
+    {
+      "asset_id": "ANIM-REF-005",
+      "asset_name": "Stage35 跨引擎可视化数据契约 schema（stage35_visualization.schema.json）",
+      "category": "动画及运动数据",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/visualization/schema/stage35_visualization.schema.json",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 bridge-visualization-v1 契约字段/JSON Schema 设计的只读模式参考；不照搬 Stage35 地形通道术语",
+      "dependency": "Stage35 归档；Stage36 新契约需独立设计/测试",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/visualization/schema/stage35_visualization.schema.json",
+        "bytes": 7573,
+        "sha256": "81d0b12025e956f6beaa423c289e9a5a09d9c7d446277117aee64862b5dcfe5c",
+        "git_blob_sha1": "fa9981d396d20cdee917cb05455a6cd055c90d46",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/visualization/schema/stage35_visualization.schema.json",
+            "bytes": 7573,
+            "sha256": "81d0b12025e956f6beaa423c289e9a5a09d9c7d446277117aee64862b5dcfe5c",
+            "git_blob_sha1": "fa9981d396d20cdee917cb05455a6cd055c90d46"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "BLEND-REF-001",
+      "asset_name": "Stage35 Stage32 地形场景 Blender 源文件（stage35_stage32.blend）",
+      "category": "Blender工程文件",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/outputs/wp05/stage35_stage32.blend",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "仅作跨领域 Blender/Cycles 工程结构与导入方式参考；不得把地形场景当作桥梁模型或复制为 Stage36 原始资产",
+      "dependency": "Stage35 归档；Blender 4.5.10 LTS",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/outputs/wp05/stage35_stage32.blend",
+        "bytes": 1683430,
+        "sha256": "7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19",
+        "git_blob_sha1": "c6e790514904c7462726ff27f962607d4bbe768b",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/outputs/wp05/stage35_stage32.blend",
+            "bytes": 1683430,
+            "sha256": "7af091746a5fd6c53c013b240105157cdce8a163700f286b553074979f469b19",
+            "git_blob_sha1": "c6e790514904c7462726ff27f962607d4bbe768b"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Hash equals archived expected SHA256."
+    },
+    {
+      "asset_id": "BLEND-NEW-001",
+      "asset_name": "Stage36 桥梁可渲染 Blender 工程（计划交付）",
+      "category": "Blender工程文件",
+      "source_type": "planned_stage36_self_authored",
+      "source_location": "未创建（计划 experiments/BridgeProduction01/，待启动批准）",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "待创建时声明（项目内部教学资产）；需说明对 Stage25 归档的只读派生关系",
+      "attribution": "待创建时记录 Stage25 来源与生成脚本",
+      "modification": "planned derived from read-only references",
+      "target_use": "M1/M2 场景组织、材质灯光相机、Cycles 渲染工程；对象数/包围盒/重开检查",
+      "dependency": "Stage36 启动授权；Stage25 只读资产；Blender 4.5.10 LTS",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "PENDING",
+      "status_reason": "未创建、未测试。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "PENDING",
+        "treatment": "KEPT_PENDING_NOT_CREATED",
+        "use_class": "CORE_STAGE36_PLANNED_NOT_CREATED",
+        "validation_update": "Stage36 bridge renderable Blender project was NOT created (experiments/BridgeProduction01/ and any Stage36 development branch remain uncreated). Only experiments/Stage36PipelineValidation/assets/test_scene.blend was created as a minimal generic test asset.",
+        "future_admission_rule": "May be created only after Stage36 launch approval; must record read-only derivation relationship to Stage25 archive, reopen check, object/material counts, SHA256 and render validation; do not treat test_scene.blend as a Stage36 bridge deliverable.",
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "未创建、未测试。",
+          "license": "待创建时声明（项目内部教学资产）；需说明对 Stage25 归档的只读派生关系",
+          "target_use": "M1/M2 场景组织、材质灯光相机、Cycles 渲染工程；对象数/包围盒/重开检查",
+          "source_location": "未创建（计划 experiments/BridgeProduction01/，待启动批准）",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "THREE-REF-001",
+      "asset_name": "Stage35 vendored Three.js r160 模块（three.module.js）",
+      "category": "Three.js演示资产",
+      "source_type": "third_party_open_source_archived",
+      "source_location": "experiments/TerrainFoundation10/visualization/threejs/vendor/three.module.js",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "MIT（文件头实测：@license Copyright 2010-2023 Three.js Authors / SPDX-License-Identifier: MIT）",
+      "attribution": "需要 — 保留 @license 头与 MIT 许可声明",
+      "modification": "no — vendored upstream 文件，仅归档引用；Stage36 如复用保持许可头",
+      "target_use": "Stage36 Three.js 固定版本运行时参考（r160）与无头/浏览器预览；本任务仅用本地 r160 做 smoke，不下载 npm three",
+      "dependency": "Chrome 159.0.8154.108（headless WebGL2/SwiftShader 已 smoke）；无 node_modules",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/visualization/threejs/vendor/three.module.js",
+        "bytes": 1272972,
+        "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+        "git_blob_sha1": "0bcc7a286da2c115853ceec9deea19923e10ddc1",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/visualization/threejs/vendor/three.module.js",
+            "bytes": 1272972,
+            "sha256": "76dea8151bc9352aef3528b4262e249b2604f62543828328db978d060d61a495",
+            "git_blob_sha1": "0bcc7a286da2c115853ceec9deea19923e10ddc1"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive blob 1,272,972 B SHA256 76dea815...; project root CRLF checkout 1,326,016 B used for smoke. Header revision 160 verified previously in smoke result; hash is authoritative."
+    },
+    {
+      "asset_id": "THREE-REF-002",
+      "asset_name": "Stage35 Three.js 查看器应用（app.js）",
+      "category": "Three.js演示资产",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/visualization/threejs/app.js",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 Three.js 交互/相机适配/颜色管理模式的只读代码参考；Stage36 需独立实现桥梁查看器与 QA",
+      "dependency": "Stage35 归档；Three.js r160 vendor",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/visualization/threejs/app.js",
+        "bytes": 36358,
+        "sha256": "af179dfee5ff8d3a30010c3bafce0874e1053e3c08ce4cef5742f5f29f8d3e0b",
+        "git_blob_sha1": "963de94aeb103129b421a31dc0175f78ed50aa29",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/visualization/threejs/app.js",
+            "bytes": 36358,
+            "sha256": "af179dfee5ff8d3a30010c3bafce0874e1053e3c08ce4cef5742f5f29f8d3e0b",
+            "git_blob_sha1": "963de94aeb103129b421a31dc0175f78ed50aa29"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "THREE-REF-003",
+      "asset_name": "Stage35 Three.js 查看器页面（index.html）",
+      "category": "Three.js演示资产",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/visualization/threejs/index.html",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 Three.js 灯光/渲染器/页面结构只读参考；不直接用 Stage35 页面作为 Stage36 演示交付",
+      "dependency": "Stage35 归档；Three.js r160 vendor; Chrome headless smoke path",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/visualization/threejs/index.html",
+        "bytes": 8179,
+        "sha256": "b8f4d76707c523039442d285705af88183791dd3f9e96a8b629929197f3d0289",
+        "git_blob_sha1": "f46fea4fa9d02f60adf1d5ab8694a97c6c1791d0",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/visualization/threejs/index.html",
+            "bytes": 8179,
+            "sha256": "b8f4d76707c523039442d285705af88183791dd3f9e96a8b629929197f3d0289",
+            "git_blob_sha1": "f46fea4fa9d02f60adf1d5ab8694a97c6c1791d0"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "THREE-REF-004",
+      "asset_name": "Stage25 Three.js 场景页面与场景脚本（stage25.html、stage25_scene.js）",
+      "category": "Three.js演示资产",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/scenes/stage25.html; experiments/BridgeFoundation01/src/scenes/stage25_scene.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage25 九场景同源展示与构件查询/显隐的历史实现只读参考",
+      "dependency": "Stage25 归档；页面引用 experiments/Mechanical3DRenderingHyperFrames01/src/three.min.js（r150+ 弃用警告、未锁版本）；Stage36 必须改用已核验 r160 MIT，旧脚本依赖只读不继承",
+      "integrity": {
+        "bytes": 38268,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/scenes/stage25.html",
+            "bytes": 6911,
+            "sha256": "9106da1b16afa35a427e1a76b863c7aa56316cdbd3e58719aed19d71b630f003",
+            "git_blob_sha1": "cf8434b7b55f9772009e0fb68f06f3f3ae0a347f"
+          },
+          {
+            "path": "experiments/BridgeFoundation01/src/scenes/stage25_scene.js",
+            "bytes": 31357,
+            "sha256": "b87880b142a1f99e9482167d9560bb7686b2002204d2e28f10af0dfa3c743fb0",
+            "git_blob_sha1": "1fa6fc3a0ccd858209d60bafd2d8e47f8988248a"
+          }
+        ],
+        "combined_sha256": "30afdef9ee3ff16a434b42570387269bbcbf4aaede1581194d3bdf6a92fd5b50"
+      },
+      "status": "VERIFIED",
+      "status_reason": "Multi-file integrity; dependency risk flagged: legacy unversioned three.min.js is not approved as Stage36 runtime dependency. Source hashes recorded."
+    },
+    {
+      "asset_id": "REM-REF-001",
+      "asset_name": "Stage35 Remotion 模板 package.json（remotion ^4.0.550 / react ^18.3.1）",
+      "category": "Remotion视频素材",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/visualization/remotion/package.json",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal archived template code marked UNLICENSED in package.json; read-only reference within this project only, no redistribution/commercial license granted. Third-party dependency terms now verified under REM-LIC-001 (Remotion 4.0.550 proprietary Remotion License with Free License conditions; React 18.3.1 MIT). Not used by the fresh minimal validation project.",
+      "attribution": "保留 package.json 与依赖版本记录",
+      "modification": "no — 只读模板参考",
+      "target_use": "OPTIONAL Stage36 read-only structural/version reference only; not required for the validated pipeline and not a Stage36 production dependency; no copying as Stage36 original code.",
+      "dependency": "Stage35 归档；Remotion 4.0.550/React 18.3.1 历史模板；当前环境无 node_modules、无 lockfile；禁止本任务下载依赖",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/visualization/remotion/package.json",
+        "bytes": 1033,
+        "sha256": "89a775f098c3fbe29f0e1f95ca3009803b3dede83a8821970bd51e300f95684a",
+        "git_blob_sha1": "573ad07a7ce09cd24ed614bd93efa74c5c358e01",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/visualization/remotion/package.json",
+            "bytes": 1033,
+            "sha256": "89a775f098c3fbe29f0e1f95ca3009803b3dede83a8821970bd51e300f95684a",
+            "git_blob_sha1": "573ad07a7ce09cd24ed614bd93efa74c5c358e01"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "VERIFIED as optional read-only reference: archived file hash recomputed from Stage35 blob, and third-party dependency license/runtime terms are now documented in REM-LIC-001 and evidence/licenses/. Template code remains UNLICENSED/project-internal and is not redistributed or required by Stage36.",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "VERIFIED",
+        "treatment": "RESOLVED_VERIFIED_READ_ONLY_REFERENCE_OPTIONAL",
+        "use_class": "OPTIONAL_REFERENCE_ONLY_NOT_REQUIRED",
+        "validation_update": "Archived file hash verified from Stage35 commit 0047d59087b8266cf361a6a3bf7d58ee4e126fc0: package.json (1,033 bytes; SHA256 89a775f098c3fbe29f0e1f95ca3009803b3dede83a8821970bd51e300f95684a; git blob 573ad07a7ce09cd24ed614bd93efa74c5c358e01). Remotion/React dependency license and runtime provenance were subsequently verified in REM-LIC-001 (Remotion 4.0.550 / React 18.3.1 exact lock; Remotion License is proprietary/Free-eligible only for qualifying users; React MIT). This validation project did NOT copy or use this Stage35 template; the template code's package.json declares UNLICENSED (project-internal archive) and remains read-only reference only, not a production dependency.",
+        "future_admission_rule": "Optional reference only; if Stage36 ever wants to reuse template code, the project owner must decide the template license status and re-validate in a fresh test project; never treat it as an already-tested Stage36 deliverable or redistribute it outside the project.",
+        "evidence": [
+          "evidence/licenses/remotion_official_license_snapshot.md",
+          "evidence/licenses/all_installed_license_metadata.json",
+          "evidence/package_compatibility.json"
+        ],
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "File hash verified, but use as Stage36 production dependency is PENDING due to unverified third-party license terms and missing current runtime installation.",
+          "license": "package.json 自报 license=UNLICENSED（项目模板代码）；第三方依赖 Remotion/React 许可未在本地核验，不得据此声称免费/MIT",
+          "target_use": "Stage36 Remotion 模板结构与版本参考；当前运行时未安装、未测试视频输出",
+          "source_location": "experiments/TerrainFoundation10/visualization/remotion/package.json",
+          "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "REM-REF-002",
+      "asset_name": "Stage35 Remotion 课程组件 Lesson.tsx 与入口 index.tsx",
+      "category": "Remotion视频素材",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/visualization/remotion/src/Lesson.tsx; experiments/TerrainFoundation10/visualization/remotion/src/index.tsx",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal archived template code marked UNLICENSED in package.json; read-only reference within this project only, no redistribution/commercial license granted. Third-party dependency terms now verified under REM-LIC-001; not used by the fresh minimal validation project.",
+      "attribution": "保留源作者/归档路径与依赖声明",
+      "modification": "no — 只读参考，不复制为 Stage36 成片源码",
+      "target_use": "OPTIONAL Stage36 read-only reference for Remotion composition/data patterns only; not required for the validated pipeline and not a Stage36 production dependency; no copying as Stage36 original code or as an already-tested Stage36 deliverable.",
+      "dependency": "Stage35 归档；REM-LIC-001 PENDING；当前未安装 Remotion 运行时",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/visualization/remotion/src/{Lesson.tsx,index.tsx}",
+        "bytes": 59861,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/visualization/remotion/src/Lesson.tsx",
+            "bytes": 59564,
+            "sha256": "96e98ca54bf2b6df40d5a8c507a4f343a7887d8c0bea6eacd96b44b9e7ec9c9a",
+            "git_blob_sha1": "fa8e5d31f5c9243eee1439796e722e9e137e637d"
+          },
+          {
+            "path": "experiments/TerrainFoundation10/visualization/remotion/src/index.tsx",
+            "bytes": 297,
+            "sha256": "27f3cf0e985bd9c48abc8269108b745535ede4400284eca78dc8b6aa74cac9e8",
+            "git_blob_sha1": "ad2449c3edbecc7342660d5d83ae9f49e316194f"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "VERIFIED as optional read-only reference: both archived file hashes recomputed from Stage35 blobs, and third-party dependency license/runtime terms are documented in REM-LIC-001. Template code remains UNLICENSED/project-internal; Stage36 component reuse would still require project-owner decision and fresh validation.",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "VERIFIED",
+        "treatment": "RESOLVED_VERIFIED_READ_ONLY_REFERENCE_OPTIONAL",
+        "use_class": "OPTIONAL_REFERENCE_ONLY_NOT_REQUIRED",
+        "validation_update": "Archived files hashed from Stage35 commit 0047d59087b8266cf361a6a3bf7d58ee4e126fc0: src/Lesson.tsx (59,564 bytes; SHA256 96e98ca54bf2b6df40d5a8c507a4f343a7887d8c0bea6eacd96b44b9e7ec9c9a; blob fa8e5d31f5c9243eee1439796e722e9e137e637d) and src/index.tsx (297 bytes; SHA256 27f3cf0e985bd9c48abc8269108b745535ede4400284eca78dc8b6aa74cac9e8; blob ad2449c3edbecc7342660d5d83ae9f49e316194f). Dependency license terms now verified under REM-LIC-001. The validation project wrote fresh Remotion/Three.js components (src/remotion/src/*.tsx) and did not copy these Stage35 components.",
+        "future_admission_rule": "Optional reference only; if Stage36 ever wants to reuse component code, the project owner must decide the archived template license status, avoid copying it as a new original, and validate it separately in Stage36; never treat it as an already-tested Stage36 deliverable.",
+        "evidence": [
+          "evidence/licenses/remotion_official_license_snapshot.md",
+          "evidence/licenses/all_installed_license_metadata.json",
+          "evidence/package_compatibility.json"
+        ],
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "Source hash verified; formal Stage36 use requires dependency license lock and runtime installation approval.",
+          "license": "项目内部归档模板代码（package.json 标 UNLICENSED）；依赖 Remotion/React 许可 PENDING",
+          "target_use": "Stage36 Remotion 分镜/字幕/OffthreadVideo/staticFile 与数据注入模式参考；不得把 Stage35 组件当 Stage36 已测试成品",
+          "source_location": "experiments/TerrainFoundation10/visualization/remotion/src/Lesson.tsx; experiments/TerrainFoundation10/visualization/remotion/src/index.tsx",
+          "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "REM-REF-003",
+      "asset_name": "Stage35 45 s 成片与 3D 片段（stage35_lesson_full_45s.mp4、stage35_cinematic_3d.mp4）",
+      "category": "Remotion视频素材",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/outputs/wp06/stage35_lesson_full_45s.mp4; experiments/TerrainFoundation10/visualization/remotion/public/stage35_cinematic_3d.mp4",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — 只读归档参考，不重用为 Stage36 成片",
+      "target_use": "Stage36 视频规格/编码/帧数/完整解码质量门槛参考（1920x1080/30fps/1350 帧/45 s 历史实测）；不得作为 Stage36 输出或 Stage36 验证证据",
+      "dependency": "Stage35 归档；GAP-221/222/223；本任务已完整解码验证 Stage35 成片，仅作环境/格式验证",
+      "integrity": {
+        "bytes": 9155627,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/outputs/wp06/stage35_lesson_full_45s.mp4",
+            "bytes": 6189090,
+            "sha256": "cb90f6b6ec67d67170eb60cd7b9f4e77bea06cebbd36798ad30e88e3a5e05191",
+            "git_blob_sha1": "d581a7ce40af8f429fdec6d1f6948afc0fe8c1e2"
+          },
+          {
+            "path": "experiments/TerrainFoundation10/visualization/remotion/public/stage35_cinematic_3d.mp4",
+            "bytes": 2966537,
+            "sha256": "8cea4534c5716195aa85cba9d3eac120b43d20e69d61f7032c7647777f7d5f73",
+            "git_blob_sha1": "216470b39c47df8100bcfe1ccbf242bbd33ced01"
+          }
+        ],
+        "combined_sha256": "be0ae6cd1d2ae5bf981dc0165f066187e70544ed871cb771e536c3051e28a4cb"
+      },
+      "status": "VERIFIED",
+      "status_reason": "Full mp4 SHA256 cb90f6b6...5191, 6,189,090 B; cinematic clip SHA256 8cea4534...5f73, 2,966,537 B; full decode exit 0, h264 1920x1080 30/1 1350 frames 45.0 s."
+    },
+    {
+      "asset_id": "REM-LIC-001",
+      "asset_name": "Remotion 4.0.550 + React 18.3.1 运行时依赖授权与版本锁定",
+      "category": "Remotion视频素材",
+      "source_type": "third_party_dependency_pending",
+      "source_location": "experiments/Stage36PipelineValidation/src/remotion/package.json; experiments/Stage36PipelineValidation/src/remotion/package-lock.json; src/remotion/node_modules (installed at validation time, gitignored); evidence/licenses/",
+      "source_revision": "branch audit/stage36-pipeline-validation-01 (base 7a5b5e3f16cec4856bfb3562ad813d4f60b2454f); exact package versions locked in package.json/package-lock.json",
+      "license": "Remotion 4.0.550 (remotion/@remotion/cli/@remotion/renderer): proprietary Remotion License, SEE LICENSE IN LICENSE.md; Free License only for eligible individuals/<=3-person orgs/non-profits/evaluators, otherwise Company/Enterprise License required. React/react-dom 18.3.1: MIT. three 0.160.0: MIT. @remotion/three 4.0.550: MIT per package.json (Remotion runtime still governed by Remotion License). @react-three/fiber 8.18.0: MIT per package.json. TypeScript 5.6.3: Apache-2.0. Engineering evidence only, not legal advice.",
+      "attribution": "需保留第三方许可与版本清单",
+      "modification": "not applicable",
+      "target_use": "Stage36 Remotion 成片渲染/字幕包装的运行时依赖：已验证精确版本与许可证据；本次用于 generic test scene 12s 技术验证。Stage36 正式使用前须确认使用实体符合 Remotion Free License 条件，否则购买 Company/Enterprise License；不得把 Remotion 当作 MIT/无条件免费软件。",
+      "dependency": "Node.js v22.23.2 (locked via src/remotion/.node-version, package.json engines, .npmrc engine-strict=true) + npm 10.9.8; global Node 26.11.1 untouched; npm registry resolved via npmmirror; node_modules gitignored; package-lock.json committed instead.",
+      "integrity": {
+        "path": "experiments/Stage36PipelineValidation/src/remotion/{package.json,package-lock.json,.node-version,.npmrc} + evidence/licenses/",
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": [
+          {
+            "path": "experiments/Stage36PipelineValidation/src/remotion/package.json",
+            "bytes": 1023,
+            "sha256": "1c57b8e5ee5c0901af40ccf1ee771c885b017ae24107fa54712f47ace3f5aefb"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/src/remotion/package-lock.json",
+            "bytes": 152462,
+            "sha256": "8878fc25089c2df91d457f3b5f591b51cf65fcb46fbd34a8c3b9a03ec94d60d0"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/src/remotion/.node-version",
+            "bytes": 7,
+            "sha256": "46766ab4e28570063ac3ff252dde0afb46d5b658abd0136ba37bc3a200d5b8ee"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/src/remotion/.npmrc",
+            "bytes": 63,
+            "sha256": "f9d29d7d6b274b55d294d367feca29f65fbf3afada62027b8f25ba48404426e0"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/licenses/remotion_4.0.550_LICENSE.md",
+            "bytes": 2849,
+            "sha256": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/licenses/remotion_cli_4.0.550_LICENSE.md",
+            "bytes": 2849,
+            "sha256": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/licenses/remotion_renderer_4.0.550_LICENSE.md",
+            "bytes": 2849,
+            "sha256": "53e92b6560f26f9d913a8ac97e4861e013c99ee9164fa0b11c25d8a02672fc09"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/licenses/react_18.3.1_LICENSE.txt",
+            "bytes": 1086,
+            "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/licenses/react-dom_18.3.1_LICENSE.txt",
+            "bytes": 1086,
+            "sha256": "52412d7bc7ce4157ea628bbaacb8829e0a9cb3c58f57f99176126bc8cf2bfc85"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/licenses/three_0.160.0_LICENSE.txt",
+            "bytes": 1081,
+            "sha256": "852e0e8699169bf9f6fdc6bda3e682d078dcbc738b5d33e74df594721bff271d"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/licenses/typescript_5.6.3_LICENSE.txt",
+            "bytes": 9197,
+            "sha256": "a7d00bfd54525bc694b6e32f64c7ebcf5e6b7ae3657be5cc12767bce74654a47"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/licenses/remotion_official_license_snapshot.md",
+            "bytes": 8991,
+            "sha256": "3ff412f1f89f9c465196069e4ace9e80d344d798722a008126bb5f81ccd3dd19"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/licenses/all_installed_license_metadata.json",
+            "bytes": 4166,
+            "sha256": "eb2df010ae0820fcd1e3f29d4f1c14e4a5763e4f3105a647ffd5b78de0dc857a"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/runtime_versions.json",
+            "bytes": 17218,
+            "sha256": "ee77666c83a278038b1de529fe98e6e713179191d108c0e161e9c8e11b20be45"
+          },
+          {
+            "path": "experiments/Stage36PipelineValidation/evidence/package_compatibility.json",
+            "bytes": 9470,
+            "sha256": "1f105171702e5d2a7b12cee30d12f6b2f03adb82149d4c53ade50b5f04659c57"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "VERIFIED with condition: exact versions locked and installed under Node 22.23.2; npm install/npm ls/remotion versions/tsc/Remotion render/FFmpeg decode passed; official Remotion license texts/docs and companion MIT/Apache-2.0 licenses copied into evidence/licenses. Condition: Remotion Free License applies only to eligible users; if the using entity is ineligible, a Company/Enterprise License is required before such use. No legal opinion is implied.",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "VERIFIED",
+        "treatment": "RESOLVED_VERIFIED_WITH_LICENSE_CONDITION",
+        "use_class": "CORE_RUNTIME_VALIDATED_FOR_VALIDATION_AND_CONDITIONAL_STAGE36_USE",
+        "validation_update": "Runtime downloaded only into experiments/Stage36PipelineValidation/src/remotion/node_modules (gitignored) under Node 22.23.2 / npm 10.9.8 (project-local cache/temp under G:). Exact locked versions: remotion 4.0.550, @remotion/cli 4.0.550, @remotion/renderer 4.0.550, @remotion/three 4.0.550, react 18.3.1, react-dom 18.3.1, three 0.160.0, @react-three/fiber 8.18.0, typescript 5.6.3. Actual tests passed: npm install exit 0 (267 packages; lockfileVersion 3; 317 package entries; lock unchanged), npm ls --depth=0 exit 0, remotion versions all aligned, tsc --noEmit exit 0, 360-frame 1080p30 H.264 render, full FFmpeg decode. The Remotion CLI version command is 'node node_modules/@remotion/cli/remotion-cli.js versions' (not 'remotion --version').",
+        "future_admission_rule": "Stage36 may reuse only the exact tested dependency set (or a newly audited lock); must keep Remotion 4.x/5.x license eligibility gate, preserve LICENSE files, avoid copying Remotion code into deliverables as a standalone product, and re-audit licenses before upgrading or using paid features.",
+        "license_check": "Official term/package evidence captured in evidence/licenses/remotion_official_license_snapshot.md. Remotion core packages are proprietary Remotion License (package.json: SEE LICENSE IN LICENSE.md; not OSI open source). Free License applies to eligible individuals, for-profit orgs <=3 employees, non-profits, or non-commercial evaluators; ineligible users need a Company License (pricing: Automators $0.01/render min $100/mo; Creators $25/mo/seat; Enterprise from $500/mo). React/react-dom MIT; three MIT; @remotion/three MIT per package.json (but Remotion runtime still under Remotion License); @react-three/fiber MIT per package.json; TypeScript Apache-2.0. No paid account/key/paid add-on was needed or used for this internal technical validation.",
+        "license_condition": "Engineering record, not legal advice. This validation is an internal evaluation/individual-owner task and is treated as Free-License-eligible; before Stage36 commercial/production use the using entity must confirm it is a Free License User (individual / <=3 people / qualifying non-profit / evaluation) or purchase the required Company/Enterprise License. Do not describe Remotion as MIT/open-source or free for all organizations.",
+        "evidence": [
+          "evidence/runtime_versions.json",
+          "evidence/package_compatibility.json",
+          "evidence/licenses/remotion_official_license_snapshot.md",
+          "evidence/licenses/remotion_4.0.550_LICENSE.md",
+          "evidence/licenses/react_18.3.1_LICENSE.txt",
+          "evidence/licenses/three_0.160.0_LICENSE.txt",
+          "evidence/licenses/typescript_5.6.3_LICENSE.txt",
+          "evidence/logs/npm_install.log",
+          "evidence/logs/npm_install_reverify.log",
+          "evidence/logs/remotion_render.log",
+          "evidence/video_integrity.json"
+        ],
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "未下载依赖（遵守 WP-07）；Remotion 视频输出测试 NOT_RUN；需独立授权/许可审核后再锁定版本。",
+          "license": "未在本地核验（Remotion 许可条款/商业使用条件待确认；React 许可需按实际安装包核验）；不得假设 MIT/免费",
+          "target_use": "Stage36 Remotion 成片渲染与字幕/声音包装的必要运行时",
+          "source_location": "Stage35 archived package.json 记录 ^4.0.550 / ^18.3.1；当前环境未安装",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "REM-NEW-001",
+      "asset_name": "Stage36 自制成片（45–60 s、1920×1080、30 fps、H.264、含字幕/章节/3D镜头）",
+      "category": "Remotion视频素材",
+      "source_type": "planned_stage36_self_authored",
+      "source_location": "未创建（计划 experiments/BridgeProduction01/，待启动批准）",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "待创建时声明；须使用已核验许可的依赖与素材",
+      "attribution": "待创建时记录；保留数据源与哈希",
+      "modification": "not yet created",
+      "target_use": "Stage36 M4/M5 最终交付与抽检/哈希/无占位黑帧验证",
+      "dependency": "Stage36 启动授权；REM-LIC-001；AUD-NEW-001；Blender/Three.js 资产链",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "PENDING",
+      "status_reason": "未创建、未测试。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "PENDING",
+        "treatment": "KEPT_PENDING_NOT_CREATED",
+        "use_class": "CORE_STAGE36_PLANNED_NOT_CREATED",
+        "validation_update": "No Stage36 self-authored 45-60s course film was created. outputs/pipeline_validation.mp4 is a 12.0s, 1920x1080, 30fps H.264, no-audio technical validation sample of a generic Blender test scene; it is explicitly NOT a Stage36 course deliverable and must not be presented as one.",
+        "future_admission_rule": "Create only after Stage36 launch approval; require licensed dependencies/assets, exact SHA256, ffprobe/FFmpeg full decode, frame-level checks for blank/missing frames, subtitle/chapter/audio source clearance and human visual review; never reuse pipeline_validation.mp4 as course output.",
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "未创建、未测试。",
+          "license": "待创建时声明；须使用已核验许可的依赖与素材",
+          "target_use": "Stage36 M4/M5 最终交付与抽检/哈希/无占位黑帧验证",
+          "source_location": "未创建（计划 experiments/BridgeProduction01/，待启动批准）",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "AUD-000",
+      "asset_name": "Stage24/25/35 归档音频素材存量核查结果（0 个）",
+      "category": "声音及音乐素材",
+      "source_type": "inventory_check_no_asset",
+      "source_location": "Stage24/25/35 归档树未发现 .wav/.mp3/.ogg/.flac/.aac/.m4a 音频文件；Stage35 Lesson.tsx 无 Audio 组件（依据 FIX-02/Stage35 审计记录）",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "Not applicable — no archived audio asset exists",
+      "attribution": "not applicable",
+      "modification": "not applicable",
+      "target_use": "说明 Stage36 声音/配乐/配音不能依赖已归档现成音频；须原创或另行合法授权",
+      "dependency": "Stage35 归档报告/GAP-222；后续任何音频资产须独立建账",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "PENDING",
+      "status_reason": "这是存量核查记录而非可用资产；不把不存在标为 VERIFIED。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "PENDING",
+        "treatment": "KEPT_PENDING_NON_ASSET_INVENTORY_RECORD",
+        "use_class": "NON_ASSET_INVENTORY_RECORD_ONLY",
+        "validation_update": "Remains a no-asset inventory-check record (0 archived audio files in Stage24/25/35), not an audio asset. WP-04/other validation outputs contain no audio stream; no archived audio was copied or represented as VERIFIED. Cannot mark a non-existent asset VERIFIED; it is excluded from core production assets.",
+        "future_admission_rule": "Treat as historical inventory evidence only; any real audio asset must be registered separately with source/license/attribution/SHA256 and explicit approval.",
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "这是存量核查记录而非可用资产；不把不存在标为 VERIFIED。",
+          "license": "Not applicable — no archived audio asset exists",
+          "target_use": "说明 Stage36 声音/配乐/配音不能依赖已归档现成音频；须原创或另行合法授权",
+          "source_location": "Stage24/25/35 归档树未发现 .wav/.mp3/.ogg/.flac/.aac/.m4a 音频文件；Stage35 Lesson.tsx 无 Audio 组件（依据 FIX-02/Stage35 审计记录）",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "AUD-EXT-001",
+      "asset_name": "外部歌曲/配乐/音效/配音素材候选",
+      "category": "声音及音乐素材",
+      "source_type": "external_unverified",
+      "source_location": "未下载；无来源 URL/授权书",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "Unknown / no license record",
+      "attribution": "待授权（不适用，已拒绝）",
+      "modification": "not applicable",
+      "target_use": "不得进入 Stage36 正式课程交付；如后续使用须取得明确可商用授权并登记署名",
+      "dependency": "缺失来源与授权证据",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "REJECTED",
+      "status_reason": "本任务不下载任何音乐/配音素材；AI 生成音频也不自动等于零版权风险。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "REJECTED",
+        "updated_status": "REJECTED",
+        "treatment": "REAFFIRMED_REJECTED_NOT_DOWNLOADED",
+        "use_class": "REJECTED_NOT_USED",
+        "validation_update": "Reaffirmed REJECTED. No external song, score, sound effect or voice-over was downloaded or used. The validation MP4 has no audio stream. Original rejection reason and record preserved unchanged.",
+        "future_admission_rule": "Forbidden in Stage36 formal delivery unless a new record obtains explicit commercially usable license/authorization, source URL, attribution requirements and SHA256; AI-generated audio is not automatically risk-free.",
+        "preflight_record_snapshot": {
+          "status": "REJECTED",
+          "status_reason": "本任务不下载任何音乐/配音素材；AI 生成音频也不自动等于零版权风险。",
+          "license": "Unknown / no license record",
+          "target_use": "不得进入 Stage36 正式课程交付；如后续使用须取得明确可商用授权并登记署名",
+          "source_location": "未下载；无来源 URL/授权书",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "AUD-NEW-001",
+      "asset_name": "Stage36 原创/程序化声音与配乐（字幕解说、界面提示音、环境音等）",
+      "category": "声音及音乐素材",
+      "source_type": "planned_stage36_self_authored",
+      "source_location": "未创建（计划 Stage36 自制合成或另行取得许可后登记）",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "计划项目内部原创；若使用外部/生成式工具需记录工具条款与许可，不自动视为无版权风险",
+      "attribution": "待创建时记录作者/工具/许可",
+      "modification": "not yet created",
+      "target_use": "Stage36 Remotion 成片的声音/解说/音乐轨道（如课程需要）",
+      "dependency": "Stage36 启动授权；REM-LIC-001；不得使用未授权外部音频",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "PENDING",
+      "status_reason": "未创建、未测试。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "PENDING",
+        "treatment": "KEPT_PENDING_OPTIONAL_NO_AUDIO_POLICY",
+        "use_class": "OPTIONAL_STAGE36_NOT_REQUIRED_FOR_VALIDATION_AND_NOT_CREATED",
+        "validation_update": "WP-04/WP-05 audio policy: this technical validation sample intentionally uses NO audio (no BGM, no sound effects, no voice-over/narration). ffprobe confirms a single video stream and zero audio streams. Stage36 original/programmatic audio was not created or tested; OPTIONAL use class does not waive future licensing/attribution obligations.",
+        "future_admission_rule": "If Stage36 later requires BGM/SFX/voice-over: first decide whether audio is in scope; create original/programmatic assets or obtain explicit licenses, record source/tool terms/author/attribution/SHA256 and verify in MP4; no casual downloading of music. If audio is not required, a no-audio deliverable may be declared explicitly at Stage36 planning.",
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "未创建、未测试。",
+          "license": "计划项目内部原创；若使用外部/生成式工具需记录工具条款与许可，不自动视为无版权风险",
+          "target_use": "Stage36 Remotion 成片的声音/解说/音乐轨道（如课程需要）",
+          "source_location": "未创建（计划 Stage36 自制合成或另行取得许可后登记）",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "DOC-S25-001",
+      "asset_name": "Stage25 课程 BRDG-13《桥梁结构展示动画》",
+      "category": "参考图片和教学资料",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/lessons/BRDG-13_桥梁结构展示动画.md",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 展示动画先修/边界与表现层术语只读参考；不重写/复制历史课程",
+      "dependency": "Stage24/25 归档课程；Stage36 不重学基础",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/lessons/BRDG-13_桥梁结构展示动画.md",
+        "bytes": 3317,
+        "sha256": "9eee87a96f3ebe75d784b6cfaccb2af2c033dbfc58cbb0f75c135730926191f7",
+        "git_blob_sha1": "39d92cadcfeb77c57ef57af991e53c1f184c693e",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/lessons/BRDG-13_桥梁结构展示动画.md",
+            "bytes": 3317,
+            "sha256": "9eee87a96f3ebe75d784b6cfaccb2af2c033dbfc58cbb0f75c135730926191f7",
+            "git_blob_sha1": "39d92cadcfeb77c57ef57af991e53c1f184c693e"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "DOC-S25-002",
+      "asset_name": "Stage25 知识专题《桥梁结构展示动画》",
+      "category": "参考图片和教学资料",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/knowledge/stage25/BRDG-13_桥梁结构展示动画.md",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 先修知识与表达边界只读参考（含展示动画限制）",
+      "dependency": "Stage25 归档",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/knowledge/stage25/BRDG-13_桥梁结构展示动画.md",
+        "bytes": 16966,
+        "sha256": "0538a20fe6d6533c99b4be42edad23a4cacf58114fbe13594b3f0e2d0923dc56",
+        "git_blob_sha1": "97f40dd17261ba3c59f2acc083b1fd8fab527707",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/knowledge/stage25/BRDG-13_桥梁结构展示动画.md",
+            "bytes": 16966,
+            "sha256": "0538a20fe6d6533c99b4be42edad23a4cacf58114fbe13594b3f0e2d0923dc56",
+            "git_blob_sha1": "97f40dd17261ba3c59f2acc083b1fd8fab527707"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "DOC-S24-001",
+      "asset_name": "Stage24 课程 BRDG-08《桥梁构件建模》",
+      "category": "参考图片和教学资料",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/lessons/BRDG-08_BRIDGE_COMPONENT_MODELING.md",
+      "source_revision": "archive/stage24-bridge-foundation-01 @ 7d619ea0531f01777b3410d651f2c0c25429edde",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 先修构件库接口与建模边界只读参考；Stage36 不重复教授基础建模",
+      "dependency": "Stage24 归档",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/lessons/BRDG-08_BRIDGE_COMPONENT_MODELING.md",
+        "bytes": 10239,
+        "sha256": "6c500e039d5088ece0908310fe6f124bfe74f920ef165bdf2e984918b0abe708",
+        "git_blob_sha1": "8858811d52478b44c1d0e2a699ca5c7578d95f21",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/lessons/BRDG-08_BRIDGE_COMPONENT_MODELING.md",
+            "bytes": 10239,
+            "sha256": "6c500e039d5088ece0908310fe6f124bfe74f920ef165bdf2e984918b0abe708",
+            "git_blob_sha1": "8858811d52478b44c1d0e2a699ca5c7578d95f21"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "DOC-S35-001",
+      "asset_name": "Stage35 正式归档报告（STAGE35_ARCHIVE_REPORT.md）",
+      "category": "参考图片和教学资料",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/STAGE35_ARCHIVE_REPORT.md",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage35 管线/哈希/边界与 GAP-215～224 的只读权威参考；历史成功不等同于 Stage36 当前测试",
+      "dependency": "Stage35 归档",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/STAGE35_ARCHIVE_REPORT.md",
+        "bytes": 25420,
+        "sha256": "2734a111e18da4c1a0d0113f564a200d6bf709642ec95495bb4567f92a56a5d7",
+        "git_blob_sha1": "9c106de6a7f311abad7adcf8155ed16bb8ae0f8c",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/STAGE35_ARCHIVE_REPORT.md",
+            "bytes": 25420,
+            "sha256": "2734a111e18da4c1a0d0113f564a200d6bf709642ec95495bb4567f92a56a5d7",
+            "git_blob_sha1": "9c106de6a7f311abad7adcf8155ed16bb8ae0f8c"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "DOC-S35-002",
+      "asset_name": "Stage35 数据契约文档（STAGE35_DATA_CONTRACT.md）",
+      "category": "参考图片和教学资料",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/TerrainFoundation10/STAGE35_DATA_CONTRACT.md",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 bridge-visualization-v1 跨引擎契约字段设计参考；不沿用 Stage35 具体通道命名",
+      "dependency": "Stage35 归档",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/STAGE35_DATA_CONTRACT.md",
+        "bytes": 16643,
+        "sha256": "f35a8cb5076f55dbeb118c2101eef92d234402d43596e0e126e91e2f21629069",
+        "git_blob_sha1": "02b8f5222da2f740382a032ab8e0810aec4bab64",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/STAGE35_DATA_CONTRACT.md",
+            "bytes": 16643,
+            "sha256": "f35a8cb5076f55dbeb118c2101eef92d234402d43596e0e126e91e2f21629069",
+            "git_blob_sha1": "02b8f5222da2f740382a032ab8e0810aec4bab64"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "DOC-S25-003",
+      "asset_name": "Stage25 CMP 场景总览参考图（CMP_standard_overview.png）",
+      "category": "参考图片和教学资料",
+      "source_type": "archived_evidence_readonly_reference",
+      "source_location": "experiments/BridgeFoundation01/renders/stage25/views/CMP_standard_overview.png",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "仅作教学参考图与上游外观对照；不得作为 Stage36 渲染成果或替代 Stage36 实测",
+      "dependency": "Stage25 归档；GAP-179/180 边界",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/renders/stage25/views/CMP_standard_overview.png",
+        "bytes": 160156,
+        "sha256": "528f198e90d53e50412372b21d4b14976fccf4487bc459335b9b8c1022c10dc8",
+        "git_blob_sha1": "0822db5d4032967e2ce1aea4780fd582584206b3",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/renders/stage25/views/CMP_standard_overview.png",
+            "bytes": 160156,
+            "sha256": "528f198e90d53e50412372b21d4b14976fccf4487bc459335b9b8c1022c10dc8",
+            "git_blob_sha1": "0822db5d4032967e2ce1aea4780fd582584206b3"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive image hash computed; read-only visual reference."
+    },
+    {
+      "asset_id": "DOC-S25-004",
+      "asset_name": "Stage25 正式归档 Manifest（STAGE25_ARCHIVE_MANIFEST.json）",
+      "category": "参考图片和教学资料",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_MANIFEST.json",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 资产来源/归档完整性核对的上游权威清单只读参考",
+      "dependency": "Stage25 归档",
+      "integrity": {
+        "path": "experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_MANIFEST.json",
+        "bytes": 99550,
+        "sha256": "9e2615d4186566cd67c12c88f347134710eaeef33b33306701b01505392ab492",
+        "git_blob_sha1": "5032320db741ba883a6c0a10703331f64deeee95",
+        "files": [
+          {
+            "path": "experiments/Stage25OfficialArchive/STAGE25_ARCHIVE_MANIFEST.json",
+            "bytes": 99550,
+            "sha256": "9e2615d4186566cd67c12c88f347134710eaeef33b33306701b01505392ab492",
+            "git_blob_sha1": "5032320db741ba883a6c0a10703331f64deeee95"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "REF-EXT-001",
+      "asset_name": "网络搜索图片/外部参考图候选",
+      "category": "参考图片和教学资料",
+      "source_type": "external_unverified",
+      "source_location": "未下载；无来源与授权记录",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "Unknown / no license record",
+      "attribution": "待授权（不适用，已拒绝）",
+      "modification": "not applicable",
+      "target_use": "不得直接作为可商用素材进入 Stage36 正式课程交付；如需引用须核实来源与授权",
+      "dependency": "缺失许可证/来源记录",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "REJECTED",
+      "status_reason": "本任务未检索/下载外部图片；网络图片不得默认可商用。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "REJECTED",
+        "updated_status": "REJECTED",
+        "treatment": "REAFFIRMED_REJECTED_NOT_DOWNLOADED",
+        "use_class": "REJECTED_NOT_USED",
+        "validation_update": "Reaffirmed REJECTED. No network reference image was downloaded or used. Browser QA screenshots are renders of the self-authored Blender test scene/Three.js page, not external reference images. Original rejection reason and record preserved unchanged.",
+        "future_admission_rule": "Forbidden as commercial-ready material unless a new record verifies source, license, attribution and SHA256; reference-only use must still respect copyright and cannot be silently shipped in course deliverables.",
+        "preflight_record_snapshot": {
+          "status": "REJECTED",
+          "status_reason": "本任务未检索/下载外部图片；网络图片不得默认可商用。",
+          "license": "Unknown / no license record",
+          "target_use": "不得直接作为可商用素材进入 Stage36 正式课程交付；如需引用须核实来源与授权",
+          "source_location": "未下载；无来源与授权记录",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    },
+    {
+      "asset_id": "VAL-S25-001",
+      "asset_name": "Stage25 模型/契约检查源码（stage25_checks.js）",
+      "category": "测试样例及验证数据",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/src/validation/stage25_checks.js",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 契约/负向/一致性测试设计参考；Stage36 需新建独立测试与运行结果，不能引用历史通过率冒充当前测试",
+      "dependency": "Stage25 归档；Node.js 测试环境",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/src/validation/stage25_checks.js",
+        "bytes": 88378,
+        "sha256": "cb9967d583a282616454bfef619b1a449fa75d5f6356a9e7a7d503f458283cf4",
+        "git_blob_sha1": "9c712746690b8398fea5b8f82003da618d07227d",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/src/validation/stage25_checks.js",
+            "bytes": 88378,
+            "sha256": "cb9967d583a282616454bfef619b1a449fa75d5f6356a9e7a7d503f458283cf4",
+            "git_blob_sha1": "9c712746690b8398fea5b8f82003da618d07227d"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "VAL-S25-002",
+      "asset_name": "Stage25 模型结构检查结果（stage25_model_structure_checks.json）",
+      "category": "测试样例及验证数据",
+      "source_type": "archived_evidence_readonly_reference",
+      "source_location": "experiments/Stage25OfficialArchive/evidence/results/stage25_model_structure_checks.json",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage25 归档验收基线与构件检查定义只读参考；不将历史结果当作 Stage36 新资产已通过",
+      "dependency": "Stage25 归档",
+      "integrity": {
+        "path": "experiments/Stage25OfficialArchive/evidence/results/stage25_model_structure_checks.json",
+        "bytes": 400369,
+        "sha256": "5e84853797831d613ff69b3a232191a2ac23179740418112970c0e024e8da088",
+        "git_blob_sha1": "8884d82906d565abe8144825776f95842cda1040",
+        "files": [
+          {
+            "path": "experiments/Stage25OfficialArchive/evidence/results/stage25_model_structure_checks.json",
+            "bytes": 400369,
+            "sha256": "5e84853797831d613ff69b3a232191a2ac23179740418112970c0e024e8da088",
+            "git_blob_sha1": "8884d82906d565abe8144825776f95842cda1040"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive evidence hash computed."
+    },
+    {
+      "asset_id": "VAL-S25-003",
+      "asset_name": "Stage25 Blender 几何检查结果（stage25_blender_geometry_report.json）",
+      "category": "测试样例及验证数据",
+      "source_type": "archived_evidence_readonly_reference",
+      "source_location": "experiments/Stage25OfficialArchive/evidence/results/stage25_blender_geometry_report.json",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage25 Blender 9 collection/1594 对象/0 几何失败历史证据只读参考；Stage36 需独立重开/几何验证",
+      "dependency": "Stage25 归档；Blender 4.5.10 LTS",
+      "integrity": {
+        "path": "experiments/Stage25OfficialArchive/evidence/results/stage25_blender_geometry_report.json",
+        "bytes": 21123,
+        "sha256": "c3f68bffecb3142785ece3fb9efe9f45c4e3d03511e688400182103b01dffdd7",
+        "git_blob_sha1": "f8596b42d8174199e57f6405b505eb5810850749",
+        "files": [
+          {
+            "path": "experiments/Stage25OfficialArchive/evidence/results/stage25_blender_geometry_report.json",
+            "bytes": 21123,
+            "sha256": "c3f68bffecb3142785ece3fb9efe9f45c4e3d03511e688400182103b01dffdd7",
+            "git_blob_sha1": "f8596b42d8174199e57f6405b505eb5810850749"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive evidence hash computed."
+    },
+    {
+      "asset_id": "VAL-S25-004",
+      "asset_name": "Stage25 浏览器 QA 结果（stage25_browser_qa_report.json）",
+      "category": "测试样例及验证数据",
+      "source_type": "archived_evidence_readonly_reference",
+      "source_location": "experiments/Stage25OfficialArchive/evidence/results/stage25_browser_qa_report.json",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 Three.js 无头 QA 设计参考；历史 46/46 仅属于 Stage25 证据，不是 Stage36 结果",
+      "dependency": "Stage25 归档；浏览器历史环境",
+      "integrity": {
+        "path": "experiments/Stage25OfficialArchive/evidence/results/stage25_browser_qa_report.json",
+        "bytes": 26601,
+        "sha256": "31c90de607cf6f97852fcc3669d06074114500b73196587dc633fadbdd9ef9c7",
+        "git_blob_sha1": "b13ec3c483e3dc42c43cc9c424458f39ccf73390",
+        "files": [
+          {
+            "path": "experiments/Stage25OfficialArchive/evidence/results/stage25_browser_qa_report.json",
+            "bytes": 26601,
+            "sha256": "31c90de607cf6f97852fcc3669d06074114500b73196587dc633fadbdd9ef9c7",
+            "git_blob_sha1": "b13ec3c483e3dc42c43cc9c424458f39ccf73390"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive evidence hash computed."
+    },
+    {
+      "asset_id": "VAL-S35-001",
+      "asset_name": "Stage35 验证总报告（outputs/wp07/verification_report.json）",
+      "category": "测试样例及验证数据",
+      "source_type": "archived_evidence_readonly_reference",
+      "source_location": "experiments/TerrainFoundation10/outputs/wp07/verification_report.json",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage35 验收/回归结构参考；历史结果仅作历史参考，Stage36 必须独立运行并标记 NOT_RUN/测试状态",
+      "dependency": "Stage35 归档；历史 Stage35 运行环境",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/outputs/wp07/verification_report.json",
+        "bytes": 13145,
+        "sha256": "cf34ac8cd153f2cd31dffc4fa68ebf05ef44e2c0e78e505a37328ec1d18a786f",
+        "git_blob_sha1": "1f03dec7a0759dfc2dd5e52e208714f73904ed58",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/outputs/wp07/verification_report.json",
+            "bytes": 13145,
+            "sha256": "cf34ac8cd153f2cd31dffc4fa68ebf05ef44e2c0e78e505a37328ec1d18a786f",
+            "git_blob_sha1": "1f03dec7a0759dfc2dd5e52e208714f73904ed58"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive evidence hash computed; historical results not re-executed here."
+    },
+    {
+      "asset_id": "VAL-S35-002",
+      "asset_name": "Stage35 跨引擎对照结果（outputs/wp05/cross_engine_comparison.json）",
+      "category": "测试样例及验证数据",
+      "source_type": "archived_evidence_readonly_reference",
+      "source_location": "experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json",
+      "source_revision": "archive/stage35-ero-07 @ 0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 跨软件一致性检查矩阵/容差/负向设计参考；不将 Stage35 地形结果宣称为 Stage36 桥梁一致性验证",
+      "dependency": "Stage35 归档；GAP-223",
+      "integrity": {
+        "path": "experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json",
+        "bytes": 49909,
+        "sha256": "7bd439d9ac8528f47b1630b7be596e998efa96cf6e40a53121624dfb6f3b87e3",
+        "git_blob_sha1": "33e08c3f68af108b992867947c3ad2758efc6a82",
+        "files": [
+          {
+            "path": "experiments/TerrainFoundation10/outputs/wp05/cross_engine_comparison.json",
+            "bytes": 49909,
+            "sha256": "7bd439d9ac8528f47b1630b7be596e998efa96cf6e40a53121624dfb6f3b87e3",
+            "git_blob_sha1": "33e08c3f68af108b992867947c3ad2758efc6a82"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive evidence hash computed."
+    },
+    {
+      "asset_id": "TEST-REF-001",
+      "asset_name": "Stage25 扩展测试脚本（stage25_extra_tests.mjs）",
+      "category": "测试样例及验证数据",
+      "source_type": "self_authored_archived_readonly",
+      "source_location": "experiments/BridgeFoundation01/tests/stage25_extra_tests.mjs",
+      "source_revision": "archive/stage25-bridge-foundation-01 @ 0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "license": "Project-internal teaching asset; no OSI/CC license file is declared for the repository content (no root LICENSE found in archived tree snapshot); read-only provenance reference within this project, redistribution/commercial reuse not granted by this audit",
+      "attribution": "Source commit/branch recorded for provenance; no separate external attribution required; keep source reference when citing",
+      "modification": "no — read-only reference, not copied into new Stage36 originals",
+      "target_use": "Stage36 扩展/负向/文档路径测试脚本结构参考",
+      "dependency": "Stage25 归档；Node.js",
+      "integrity": {
+        "path": "experiments/BridgeFoundation01/tests/stage25_extra_tests.mjs",
+        "bytes": 14425,
+        "sha256": "7a62bb9bc61fe11388ad6dfff735cf0110a4ef07375925e25ea2493d4e0b9e56",
+        "git_blob_sha1": "bbed2c8811e2e7f21c2b81e3657bbc8c1f1b9722",
+        "files": [
+          {
+            "path": "experiments/BridgeFoundation01/tests/stage25_extra_tests.mjs",
+            "bytes": 14425,
+            "sha256": "7a62bb9bc61fe11388ad6dfff735cf0110a4ef07375925e25ea2493d4e0b9e56",
+            "git_blob_sha1": "bbed2c8811e2e7f21c2b81e3657bbc8c1f1b9722"
+          }
+        ]
+      },
+      "status": "VERIFIED",
+      "status_reason": "Archive source hash computed."
+    },
+    {
+      "asset_id": "VAL-S36-001",
+      "asset_name": "Stage36 bridge-visualization-v1 验证套件与测试输出（计划）",
+      "category": "测试样例及验证数据",
+      "source_type": "planned_stage36_self_authored",
+      "source_location": "未创建（计划 experiments/BridgeProduction01/validation/、tests/）",
+      "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+      "license": "计划项目内部自制；无外部测试数据授权问题",
+      "attribution": "待创建时记录输入/输出/退出码/哈希",
+      "modification": "not yet created",
+      "target_use": "Stage36 契约/负向/Blender/Cycles/Three.js/Remotion/跨引擎一致性/人工视觉验收证据",
+      "dependency": "Stage36 启动授权；VALIDATION_MATRIX.md 定义的输入输出判定；Blender/Chrome/FFmpeg/Remotion 运行时",
+      "integrity": {
+        "bytes": null,
+        "sha256": null,
+        "git_blob_sha1": null,
+        "files": []
+      },
+      "status": "PENDING",
+      "status_reason": "尚未创建，未运行 Stage36 测试。",
+      "validation_update": {
+        "validation_update_generated_at_utc": "2026-12-20T11:15:15Z",
+        "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+        "preflight_status": "PENDING",
+        "updated_status": "PENDING",
+        "treatment": "KEPT_PENDING_NOT_CREATED",
+        "use_class": "CORE_STAGE36_PLANNED_NOT_CREATED",
+        "validation_update": "Stage36 bridge-visualization-v1 validation suite/test outputs were NOT created. This task's scripts/evidence under experiments/Stage36PipelineValidation validate only tool-chain readiness (generic test scene) and are not Stage36 contract/bridge course tests.",
+        "future_admission_rule": "Create with Stage36 after formal approval; must cover contract/negative/Blender/Cycles/Three.js/Remotion/cross-engine consistency and human visual acceptance with concrete pass/fail thresholds and actual evidence.",
+        "preflight_record_snapshot": {
+          "status": "PENDING",
+          "status_reason": "尚未创建，未运行 Stage36 测试。",
+          "license": "计划项目内部自制；无外部测试数据授权问题",
+          "target_use": "Stage36 契约/负向/Blender/Cycles/Three.js/Remotion/跨引擎一致性/人工视觉验收证据",
+          "source_location": "未创建（计划 experiments/BridgeProduction01/validation/、tests/）",
+          "source_revision": "N/A — not created / not sourced at 2026-12-20 audit",
+          "integrity": {
+            "bytes": null,
+            "sha256": null,
+            "git_blob_sha1": null,
+            "files": []
+          }
+        }
+      }
+    }
+  ]
+}

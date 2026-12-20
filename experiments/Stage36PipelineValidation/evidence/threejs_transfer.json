@@ -1,0 +1,741 @@
+{
+  "schema": "stage36.pipeline_validation.threejs_transfer.v1",
+  "executed_at_utc": "2026-12-20T10:52:03.101Z",
+  "command": "node scripts/threejs_browser_qa.mjs",
+  "purpose": "Real Three.js GLTFLoader import metrics for cross-software comparison.",
+  "glb_url": "/assets/test_scene.glb",
+  "glb_file": "assets/test_scene.glb",
+  "glb_sha256": "f5e43bcdd33207ccbafea5200fb2339399451703b6ef7eceef1e580f75c29ddc",
+  "three_revision": "160",
+  "loader": "three/addons/loaders/GLTFLoader.js",
+  "metrics": {
+    "ok": true,
+    "three_revision": "160",
+    "loader": "three/addons/loaders/GLTFLoader.js",
+    "glb_url": "/assets/test_scene.glb",
+    "gltf_asset": {
+      "generator": "Khronos glTF Blender I/O v4.5.51",
+      "version": "2.0"
+    },
+    "gltf_scene_name": "Stage36_Pipeline_Validation_Scene",
+    "gltf_scene_children": [
+      {
+        "name": "Test_Base_RectangularBeam",
+        "type": "Mesh"
+      },
+      {
+        "name": "Test_Cylinder_Post",
+        "type": "Mesh"
+      },
+      {
+        "name": "Test_Asymmetric_Marker",
+        "type": "Mesh"
+      },
+      {
+        "name": "Test_Floor_Reference",
+        "type": "Mesh"
+      }
+    ],
+    "mesh_count": 4,
+    "meshes": [
+      {
+        "name": "Test_Asymmetric_Marker",
+        "type": "Mesh",
+        "world_position": [
+          -0.899999976,
+          0.949999988,
+          -0.050000001
+        ],
+        "world_quaternion_xyzw": [
+          0.08312192,
+          0.299561536,
+          -0.026208241,
+          0.950087767
+        ],
+        "world_scale": [
+          1.000000007,
+          1.000000001,
+          1.000000007
+        ],
+        "world_aabb_min": [
+          -1.5711574,
+          0.877019669,
+          -0.551477316
+        ],
+        "world_aabb_max": [
+          -0.398301314,
+          1.075074767,
+          0.338538296
+        ],
+        "world_aabb_dimensions": [
+          1.172856086,
+          0.198055098,
+          0.890015613
+        ],
+        "local_aabb_min": [
+          -0.550000012,
+          -0.059999999,
+          -0.379999995
+        ],
+        "local_aabb_max": [
+          0.550000012,
+          0.059999999,
+          0.079999998
+        ],
+        "vertex_count": 72,
+        "normal_count": 72,
+        "uv_count": 0,
+        "index_count": 108,
+        "triangles": 36,
+        "materials": [
+          {
+            "name": "MAT_Test_Marker_Yellow",
+            "color_linear_rgb": [
+              0.949999988,
+              0.75,
+              0.050000001
+            ],
+            "roughness": 0.600000024,
+            "metalness": 0,
+            "type": "MeshStandardMaterial"
+          }
+        ],
+        "material_names": [
+          "MAT_Test_Marker_Yellow"
+        ]
+      },
+      {
+        "name": "Test_Base_RectangularBeam",
+        "type": "Mesh",
+        "world_position": [
+          0,
+          0.300000012,
+          0
+        ],
+        "world_quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "world_scale": [
+          1,
+          1,
+          1
+        ],
+        "world_aabb_min": [
+          -1.399999976,
+          0,
+          -0.5
+        ],
+        "world_aabb_max": [
+          1.399999976,
+          0.600000024,
+          0.5
+        ],
+        "world_aabb_dimensions": [
+          2.799999952,
+          0.600000024,
+          1
+        ],
+        "local_aabb_min": [
+          -1.399999976,
+          -0.300000012,
+          -0.5
+        ],
+        "local_aabb_max": [
+          1.399999976,
+          0.300000012,
+          0.5
+        ],
+        "vertex_count": 24,
+        "normal_count": 24,
+        "uv_count": 0,
+        "index_count": 36,
+        "triangles": 12,
+        "materials": [
+          {
+            "name": "MAT_Test_Beam_Orange",
+            "color_linear_rgb": [
+              0.850000024,
+              0.219999999,
+              0.050000001
+            ],
+            "roughness": 0.449999988,
+            "metalness": 0,
+            "type": "MeshStandardMaterial"
+          }
+        ],
+        "material_names": [
+          "MAT_Test_Beam_Orange"
+        ]
+      },
+      {
+        "name": "Test_Cylinder_Post",
+        "type": "Mesh",
+        "world_position": [
+          1.850000024,
+          0.899999976,
+          -0.100000001
+        ],
+        "world_quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "world_scale": [
+          1,
+          1,
+          1
+        ],
+        "world_aabb_min": [
+          1.50000003,
+          0,
+          -0.449999996
+        ],
+        "world_aabb_max": [
+          2.200000018,
+          1.799999952,
+          0.249999993
+        ],
+        "world_aabb_dimensions": [
+          0.699999988,
+          1.799999952,
+          0.699999988
+        ],
+        "local_aabb_min": [
+          -0.349999994,
+          -0.899999976,
+          -0.349999994
+        ],
+        "local_aabb_max": [
+          0.349999994,
+          0.899999976,
+          0.349999994
+        ],
+        "vertex_count": 290,
+        "normal_count": 290,
+        "uv_count": 0,
+        "index_count": 576,
+        "triangles": 192,
+        "materials": [
+          {
+            "name": "MAT_Test_Post_Blue",
+            "color_linear_rgb": [
+              0.050000001,
+              0.349999994,
+              0.850000024
+            ],
+            "roughness": 0.349999994,
+            "metalness": 0,
+            "type": "MeshStandardMaterial"
+          }
+        ],
+        "material_names": [
+          "MAT_Test_Post_Blue"
+        ]
+      },
+      {
+        "name": "Test_Floor_Reference",
+        "type": "Mesh",
+        "world_position": [
+          0.400000006,
+          0,
+          0
+        ],
+        "world_quaternion_xyzw": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "world_scale": [
+          1,
+          1,
+          1
+        ],
+        "world_aabb_min": [
+          -2.699999899,
+          -0.100000001,
+          -3.5
+        ],
+        "world_aabb_max": [
+          4.300000101,
+          0,
+          3.5
+        ],
+        "world_aabb_dimensions": [
+          7,
+          0.100000001,
+          7
+        ],
+        "local_aabb_min": [
+          -3.099999905,
+          -0.100000001,
+          -3.5
+        ],
+        "local_aabb_max": [
+          3.900000095,
+          0,
+          3.5
+        ],
+        "vertex_count": 24,
+        "normal_count": 24,
+        "uv_count": 0,
+        "index_count": 36,
+        "triangles": 12,
+        "materials": [
+          {
+            "name": "MAT_Test_Floor_Gray",
+            "color_linear_rgb": [
+              0.180000007,
+              0.200000003,
+              0.219999999
+            ],
+            "roughness": 0.850000024,
+            "metalness": 0,
+            "type": "MeshStandardMaterial"
+          }
+        ],
+        "material_names": [
+          "MAT_Test_Floor_Gray"
+        ]
+      }
+    ],
+    "unique_material_names": [
+      "MAT_Test_Beam_Orange",
+      "MAT_Test_Floor_Gray",
+      "MAT_Test_Marker_Yellow",
+      "MAT_Test_Post_Blue"
+    ],
+    "camera_fixed": {
+      "expected_position": [
+        5.800000191,
+        4.400000095,
+        6.599999905
+      ],
+      "actual_position": [
+        5.800000191,
+        4.400000095,
+        6.599999905
+      ],
+      "expected_target": [
+        0.349999994,
+        0.800000012,
+        0
+      ],
+      "position_error_m": 0,
+      "look_direction_angle_error_rad": 0,
+      "expected_vertical_fov_deg": 22.89519252737121,
+      "actual_vertical_fov_deg": 22.89519252737121,
+      "vertical_fov_error_deg": 0,
+      "expected_horizontal_fov_deg": 39.597752709049864,
+      "aspect_expected": 1.7777777777777777,
+      "aspect_actual": 1.7777777777777777,
+      "aspect_error": 0,
+      "distance_camera_to_target_m": 9.285607222519163,
+      "pass": true
+    },
+    "webgl": {
+      "version": "WebGL 2.0 (OpenGL ES 3.0 Chromium)",
+      "shading_language_version": "WebGL GLSL ES 3.00 (OpenGL ES GLSL ES 3.0 Chromium)",
+      "vendor": "WebKit",
+      "renderer": "WebKit WebGL",
+      "max_texture_size": 8192,
+      "antialias": true,
+      "drawing_buffer_width": 1920,
+      "drawing_buffer_height": 1080
+    },
+    "browser": {
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) HeadlessChrome/159.0.0.0 Safari/537.36",
+      "device_pixel_ratio": 1,
+      "canvas_client_width": 1920,
+      "canvas_client_height": 1080
+    },
+    "timing": {
+      "glb_and_spec_load_ms": 32.3,
+      "gltf_scene_added_ms": 598.2
+    }
+  },
+  "qa_steps": [
+    {
+      "step": "baseline",
+      "record": {
+        "label": "baseline",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 738596388,
+        "mean_rgb": [
+          126.0318,
+          129.209,
+          130.1725
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          5.800000191,
+          4.400000095,
+          6.599999905
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0,
+        "changed_ratio_vs_baseline": null,
+        "changed_ratio_vs_previous": null
+      },
+      "screenshot": {
+        "step": "baseline",
+        "file": "evidence/screenshots/01_baseline.png",
+        "bytes": 552582,
+        "sha256": "96d3b1f68cfe68cfed11423122b6a45c191e0574b1947265abfa06626a2df817",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "step": "camera_orbit_a",
+      "record": {
+        "label": "camera_orbit_a",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 3734496286,
+        "mean_rgb": [
+          126.0164,
+          130.4966,
+          132.7348
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          7.572770329,
+          4.850000095,
+          4.592830237
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0,
+        "changed_ratio_vs_baseline": {
+          "changed_ratio": 0.2936091820987654,
+          "mean_abs_diff": 14.921611689814815
+        },
+        "changed_ratio_vs_previous": {
+          "changed_ratio": 0.2936091820987654,
+          "mean_abs_diff": 14.921611689814815
+        }
+      },
+      "screenshot": {
+        "step": "camera_orbit_a",
+        "file": "evidence/screenshots/02_camera_orbit_a.png",
+        "bytes": 641353,
+        "sha256": "81e47612ff414dae6b0b412174f8e5386b34c605c21aa3c3e10d1990ff6b3fe1",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "step": "camera_orbit_b",
+      "record": {
+        "label": "camera_orbit_b",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 3281340661,
+        "mean_rgb": [
+          128.2925,
+          130.0786,
+          129.8866
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          2.644361112,
+          4.250000095,
+          8.246114719
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0,
+        "changed_ratio_vs_baseline": {
+          "changed_ratio": 0.343016975308642,
+          "mean_abs_diff": 14.481370724022634
+        },
+        "changed_ratio_vs_previous": {
+          "changed_ratio": 0.48668643904320985,
+          "mean_abs_diff": 23.280359921553497
+        }
+      },
+      "screenshot": {
+        "step": "camera_orbit_b",
+        "file": "evidence/screenshots/03_camera_orbit_b.png",
+        "bytes": 644255,
+        "sha256": "89df79a1f4f387e0ca441d26d02f78b5ba49c98005d7f78aaf6f8bda3b856e18",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "step": "model_rotated",
+      "record": {
+        "label": "model_rotated",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 2500537432,
+        "mean_rgb": [
+          131.6613,
+          132.1095,
+          131.1378
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          5.800000191,
+          4.400000095,
+          6.599999905
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0.6,
+        "changed_ratio_vs_baseline": {
+          "changed_ratio": 0.24221450617283952,
+          "mean_abs_diff": 15.888655478395062
+        },
+        "changed_ratio_vs_previous": {
+          "changed_ratio": 0.3227922453703704,
+          "mean_abs_diff": 10.255001768261318
+        }
+      },
+      "screenshot": {
+        "step": "model_rotated",
+        "file": "evidence/screenshots/04_model_rotated.png",
+        "bytes": 472213,
+        "sha256": "e8bdc85c31582be43a8bf5cd8fc1ae682534c7a84db370794aca7186aa7bd622",
+        "width": 1920,
+        "height": 1080
+      }
+    },
+    {
+      "step": "restore_baseline",
+      "record": {
+        "label": "restore_baseline",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 738596388,
+        "mean_rgb": [
+          126.0318,
+          129.209,
+          130.1725
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          5.800000191,
+          4.400000095,
+          6.599999905
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0,
+        "changed_ratio_vs_baseline": {
+          "changed_ratio": 0,
+          "mean_abs_diff": 0
+        },
+        "changed_ratio_vs_previous": {
+          "changed_ratio": 0.24221450617283952,
+          "mean_abs_diff": 15.888655478395062
+        }
+      },
+      "screenshot": {
+        "step": "restore_baseline",
+        "file": "evidence/screenshots/05_restore_baseline.png",
+        "bytes": 552582,
+        "sha256": "96d3b1f68cfe68cfed11423122b6a45c191e0574b1947265abfa06626a2df817",
+        "width": 1920,
+        "height": 1080
+      }
+    }
+  ],
+  "final_page_state": {
+    "phase": "ready",
+    "error": null,
+    "timing": {
+      "glb_and_spec_load_ms": 32.3,
+      "gltf_scene_added_ms": 598.2
+    },
+    "captures": [
+      {
+        "label": "baseline",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 738596388,
+        "mean_rgb": [
+          126.0318,
+          129.209,
+          130.1725
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          5.800000191,
+          4.400000095,
+          6.599999905
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0,
+        "changed_ratio_vs_baseline": null,
+        "changed_ratio_vs_previous": null
+      },
+      {
+        "label": "camera_orbit_a",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 3734496286,
+        "mean_rgb": [
+          126.0164,
+          130.4966,
+          132.7348
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          7.572770329,
+          4.850000095,
+          4.592830237
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0,
+        "changed_ratio_vs_baseline": {
+          "changed_ratio": 0.2936091820987654,
+          "mean_abs_diff": 14.921611689814815
+        },
+        "changed_ratio_vs_previous": {
+          "changed_ratio": 0.2936091820987654,
+          "mean_abs_diff": 14.921611689814815
+        }
+      },
+      {
+        "label": "camera_orbit_b",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 3281340661,
+        "mean_rgb": [
+          128.2925,
+          130.0786,
+          129.8866
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          2.644361112,
+          4.250000095,
+          8.246114719
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0,
+        "changed_ratio_vs_baseline": {
+          "changed_ratio": 0.343016975308642,
+          "mean_abs_diff": 14.481370724022634
+        },
+        "changed_ratio_vs_previous": {
+          "changed_ratio": 0.48668643904320985,
+          "mean_abs_diff": 23.280359921553497
+        }
+      },
+      {
+        "label": "model_rotated",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 2500537432,
+        "mean_rgb": [
+          131.6613,
+          132.1095,
+          131.1378
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          5.800000191,
+          4.400000095,
+          6.599999905
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0.6,
+        "changed_ratio_vs_baseline": {
+          "changed_ratio": 0.24221450617283952,
+          "mean_abs_diff": 15.888655478395062
+        },
+        "changed_ratio_vs_previous": {
+          "changed_ratio": 0.3227922453703704,
+          "mean_abs_diff": 10.255001768261318
+        }
+      },
+      {
+        "label": "restore_baseline",
+        "canvas_width": 1920,
+        "canvas_height": 1080,
+        "rgba_fnv1a_checksum": 738596388,
+        "mean_rgb": [
+          126.0318,
+          129.209,
+          130.1725
+        ],
+        "non_dark_ratio": 1,
+        "camera_position": [
+          5.800000191,
+          4.400000095,
+          6.599999905
+        ],
+        "camera_target": [
+          0.349999994,
+          0.800000012,
+          0
+        ],
+        "model_root_rotation_y_rad": 0,
+        "changed_ratio_vs_baseline": {
+          "changed_ratio": 0,
+          "mean_abs_diff": 0
+        },
+        "changed_ratio_vs_previous": {
+          "changed_ratio": 0.24221450617283952,
+          "mean_abs_diff": 15.888655478395062
+        }
+      }
+    ]
+  },
+  "browser_checks": {
+    "page_reached_ready": true,
+    "glb_http_200": true,
+    "glb_loaded_by_gltf_loader": true,
+    "webgl_rendered_non_uniform": true,
+    "fixed_camera_matches_blender": true,
+    "camera_motion_changed_pixels": true,
+    "model_rotation_changed_pixels": true,
+    "restore_baseline_returns_to_baseline_checksum": true,
+    "screenshots_saved_with_full_resolution": true,
+    "no_console_errors": true,
+    "no_page_exceptions": true,
+    "no_failed_requests": true
+  },
+  "pass": true
+}

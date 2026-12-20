@@ -1,0 +1,921 @@
+{
+  "schema": "stage36.pipeline_validation.cycles_smoke.v1",
+  "generated_at_utc": "2026-12-20T11:07:37.355994+00:00",
+  "command": "python scripts/run_cycles_smoke.py",
+  "purpose": "Cycles production-environment smoke test (not part of the Remotion video pipeline; NOT Stage36 course content).",
+  "blender": {
+    "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+    "version": "4.5.10 LTS"
+  },
+  "blend": {
+    "path": "assets/test_scene.blend",
+    "bytes": 525868,
+    "sha256_before": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+    "sha256_after": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+    "unchanged": true
+  },
+  "device_status": {
+    "probe_result": "DETECTED",
+    "unique_devices": [
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "CUDA",
+        "use": true
+      },
+      {
+        "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+        "type": "CPU",
+        "use": false
+      },
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "OPTIX",
+        "use": true
+      }
+    ],
+    "gpu_like_devices": [
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "CUDA",
+        "use": true
+      },
+      {
+        "name": "NVIDIA GeForce GTX 1060 6GB",
+        "type": "OPTIX",
+        "use": true
+      }
+    ],
+    "cpu_status": "TESTED (cpu_still and cpu_sequence succeeded)",
+    "gpu_status": "TESTED",
+    "gpu_attempt": {
+      "attempted": true,
+      "requested_type": "CUDA",
+      "process_exit_code": 0,
+      "timed_out": false,
+      "seconds": 1.969,
+      "log": "evidence/logs/cycles_gpu_still.log",
+      "still": {
+        "mode": "gpu_still",
+        "engine": "CYCLES",
+        "device_setting": "GPU",
+        "prefs": {
+          "requested_compute_device_type": "CUDA",
+          "enabled_devices": [
+            {
+              "name": "NVIDIA GeForce GTX 1060 6GB",
+              "type": "CUDA"
+            }
+          ],
+          "devices_after_config": [
+            {
+              "name": "NVIDIA GeForce GTX 1060 6GB",
+              "type": "CUDA",
+              "use": true
+            },
+            {
+              "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+              "type": "CPU",
+              "use": false
+            },
+            {
+              "name": "NVIDIA GeForce GTX 1060 6GB",
+              "type": "OPTIX",
+              "use": false
+            }
+          ]
+        },
+        "samples": 4,
+        "use_denoising": false,
+        "use_adaptive_sampling": false,
+        "seed": 0,
+        "use_animated_seed": false,
+        "max_bounces": 3,
+        "resolution": [
+          320,
+          180
+        ],
+        "frame": 1,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\cycles_gpu_still.png",
+        "output_relative": "evidence/cycles/cycles_gpu_still.png",
+        "output_exists": true,
+        "output_bytes": 90766,
+        "output_sha256": "04e89369e9aa152686f83b4cff6369a2363320111e5cc6a43910158bb4a3b3f8",
+        "seconds": 0.6024
+      },
+      "image_stats": {
+        "ok": true,
+        "width": 320,
+        "height": 180,
+        "bytes": 90766,
+        "sha256": "04e89369e9aa152686f83b4cff6369a2363320111e5cc6a43910158bb4a3b3f8",
+        "YAVG": 93.0203,
+        "YMIN": 21.0,
+        "YMAX": 188.0,
+        "non_blank": true
+      },
+      "success": true
+    },
+    "gpu_note": "GPU is not a G4 mandatory blocker. GPU is marked TESTED only if an actual Cycles GPU render succeeded; otherwise it stays NOT_TESTED."
+  },
+  "steps": {
+    "probe": {
+      "mode": "probe",
+      "command": [
+        "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+        "--background",
+        "--factory-startup",
+        "--python",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\scripts\\cycles_smoke.py",
+        "--",
+        "--mode",
+        "probe",
+        "--blend",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\assets\\test_scene.blend",
+        "--outdir",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles",
+        "--evidence",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles_probe.json"
+      ],
+      "command_string": "\"C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe\" --background --factory-startup --python G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\scripts\\cycles_smoke.py -- --mode probe --blend G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\assets\\test_scene.blend --outdir G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles --evidence G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles_probe.json",
+      "log": "evidence/logs/cycles_probe.log",
+      "log_bytes": 1298,
+      "log_sha256": "0bc6a7ed8e1a5777c2c37f1c091356877148a8bcd55dd6009c08fe6d1d7efe50",
+      "exit_code": 0,
+      "timed_out": false,
+      "process_seconds": 1.563,
+      "partial_evidence": "evidence/cycles_probe.json",
+      "partial_evidence_sha256": "2ced36144b04eb14170fe852ac9d27900b82afc21d037bf2f835e3d082b6cd6b",
+      "partial": {
+        "schema": "stage36.pipeline_validation.cycles_smoke.partial.v1",
+        "mode": "probe",
+        "started_at_utc": "2026-12-20T11:07:38.672047+00:00",
+        "command": "blender --background --factory-startup --python scripts/cycles_smoke.py -- --mode probe",
+        "blender": {
+          "version": "4.5.10 LTS",
+          "build_hash": "6dc0b208d1b5",
+          "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+          "python_version": "3.11.11"
+        },
+        "blend_path": "assets/test_scene.blend",
+        "blend_sha256_at_start": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+        "blend_bytes_at_start": 525868,
+        "device_probe": {
+          "cycles_addon_enabled": true,
+          "compute_device_type_at_probe_end": "NONE",
+          "get_device_types": [
+            [
+              "NONE",
+              "None",
+              "Do not use compute device",
+              0
+            ],
+            [
+              "CUDA",
+              "CUDA",
+              "Use CUDA for GPU acceleration",
+              1
+            ],
+            [
+              "OPTIX",
+              "OptiX",
+              "Use OptiX for GPU acceleration",
+              3
+            ],
+            [
+              "HIP",
+              "HIP",
+              "Use HIP for GPU acceleration",
+              4
+            ],
+            [
+              "ONEAPI",
+              "oneAPI",
+              "Use oneAPI for GPU acceleration",
+              6
+            ]
+          ],
+          "get_device_types_error": null,
+          "device_probes_by_type": {
+            "NONE": {
+              "ok": true,
+              "devices": [
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "CUDA",
+                  "use": true
+                },
+                {
+                  "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+                  "type": "CPU",
+                  "use": false
+                },
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "OPTIX",
+                  "use": true
+                }
+              ]
+            },
+            "CUDA": {
+              "ok": true,
+              "devices": [
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "CUDA",
+                  "use": true
+                },
+                {
+                  "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+                  "type": "CPU",
+                  "use": false
+                },
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "OPTIX",
+                  "use": true
+                }
+              ]
+            },
+            "OPTIX": {
+              "ok": true,
+              "devices": [
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "CUDA",
+                  "use": true
+                },
+                {
+                  "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+                  "type": "CPU",
+                  "use": false
+                },
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "OPTIX",
+                  "use": true
+                }
+              ]
+            },
+            "HIP": {
+              "ok": true,
+              "devices": [
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "CUDA",
+                  "use": true
+                },
+                {
+                  "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+                  "type": "CPU",
+                  "use": false
+                },
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "OPTIX",
+                  "use": true
+                }
+              ]
+            },
+            "ONEAPI": {
+              "ok": true,
+              "devices": [
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "CUDA",
+                  "use": true
+                },
+                {
+                  "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+                  "type": "CPU",
+                  "use": false
+                },
+                {
+                  "name": "NVIDIA GeForce GTX 1060 6GB",
+                  "type": "OPTIX",
+                  "use": true
+                }
+              ]
+            },
+            "METAL": {
+              "ok": false,
+              "error": "bpy_struct: item.attr = val: enum \"METAL\" not found in ('NONE', 'CUDA', 'OPTIX', 'HIP', 'ONEAPI')",
+              "devices": []
+            }
+          },
+          "unique_devices": [
+            {
+              "name": "NVIDIA GeForce GTX 1060 6GB",
+              "type": "CUDA",
+              "use": true
+            },
+            {
+              "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+              "type": "CPU",
+              "use": false
+            },
+            {
+              "name": "NVIDIA GeForce GTX 1060 6GB",
+              "type": "OPTIX",
+              "use": true
+            }
+          ],
+          "gpu_like_devices": [
+            {
+              "name": "NVIDIA GeForce GTX 1060 6GB",
+              "type": "CUDA",
+              "use": true
+            },
+            {
+              "name": "NVIDIA GeForce GTX 1060 6GB",
+              "type": "OPTIX",
+              "use": true
+            }
+          ],
+          "cpu_cycle_engine_available": false
+        },
+        "blend_sha256_at_end": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+        "blend_unchanged": true,
+        "total_seconds": 0.0847
+      },
+      "stdout_tail": "CYCLES_SMOKE_JSON={\"mode\": \"probe\", \"evidence\": \"G:\\\\mywork\\\\AI\\\\Project\\\\AI\\u4ee3\\u7801\\u52a8\\u753b\\u4e0e3D\\u5f71\\u89c6\\u5236\\u4f5c\\u77e5\\u8bc6\\u5e93\\\\.worktrees\\\\stage36-pipeline-validation-01\\\\experiments\\\\Stage36PipelineValidation\\\\evidence\\\\cycles_probe.json\", \"total_seconds\": 0.0847, \"blend_unchanged\": true}\nBlender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)\n\nBlender quit"
+    },
+    "cpu_still": {
+      "mode": "cpu_still",
+      "command": [
+        "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+        "--background",
+        "--factory-startup",
+        "--python",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\scripts\\cycles_smoke.py",
+        "--",
+        "--mode",
+        "cpu_still",
+        "--blend",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\assets\\test_scene.blend",
+        "--outdir",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles",
+        "--evidence",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles_cpu_still.json"
+      ],
+      "command_string": "\"C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe\" --background --factory-startup --python G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\scripts\\cycles_smoke.py -- --mode cpu_still --blend G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\assets\\test_scene.blend --outdir G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles --evidence G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles_cpu_still.json",
+      "log": "evidence/logs/cycles_cpu_still.log",
+      "log_bytes": 8410,
+      "log_sha256": "551e31b3eac2bab65c2981bf7106110f8c2c2c75a2ce2da22e28efb7edf07ea9",
+      "exit_code": 0,
+      "timed_out": false,
+      "process_seconds": 10.002,
+      "partial_evidence": "evidence/cycles_cpu_still.json",
+      "partial_evidence_sha256": "dda083d33c26a0d18c6870f484534cacce450352c67996af1adb72c832894def",
+      "partial": {
+        "schema": "stage36.pipeline_validation.cycles_smoke.partial.v1",
+        "mode": "cpu_still",
+        "started_at_utc": "2026-12-20T11:07:40.149800+00:00",
+        "command": "blender --background --factory-startup --python scripts/cycles_smoke.py -- --mode cpu_still",
+        "blender": {
+          "version": "4.5.10 LTS",
+          "build_hash": "6dc0b208d1b5",
+          "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+          "python_version": "3.11.11"
+        },
+        "blend_path": "assets/test_scene.blend",
+        "blend_sha256_at_start": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+        "blend_bytes_at_start": 525868,
+        "still": {
+          "mode": "cpu_still",
+          "engine": "CYCLES",
+          "device_setting": "CPU",
+          "prefs": {},
+          "samples": 32,
+          "use_denoising": false,
+          "use_adaptive_sampling": false,
+          "seed": 0,
+          "use_animated_seed": false,
+          "max_bounces": 6,
+          "resolution": [
+            960,
+            540
+          ],
+          "frame": 1,
+          "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\cycles_still.png",
+          "output_relative": "evidence/cycles/cycles_still.png",
+          "output_exists": true,
+          "output_bytes": 588614,
+          "output_sha256": "4d196f607ca96af22b66dcb530bbd66605db23f4d4d0237d60d1ae13e51427a6",
+          "seconds": 8.5211
+        },
+        "blend_sha256_at_end": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+        "blend_unchanged": true,
+        "total_seconds": 8.5839
+      },
+      "stdout_tail": "Fra:1 Mem:24.69M (Peak 40.51M) | Time:00:07.96 | Mem:8.03M, Peak:8.03M | Stage36_Pipeline_Validation_Scene, ViewLayer | Sample 32/32\nFra:1 Mem:24.69M (Peak 40.51M) | Time:00:07.97 | Mem:8.03M, Peak:8.03M | Stage36_Pipeline_Validation_Scene, ViewLayer | Finished\nSaved: 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\cycles_still.png'\nTime: 00:08.51 (Saving: 00:00.54)\n\nCYCLES_SMOKE_JSON={\"mode\": \"cpu_still\", \"evidence\": \"G:\\\\mywork\\\\AI\\\\Project\\\\AI\\u4ee3\\u7801\\u52a8\\u753b\\u4e0e3D\\u5f71\\u89c6\\u5236\\u4f5c\\u77e5\\u8bc6\\u5e93\\\\.worktrees\\\\stage36-pipeline-validation-01\\\\experiments\\\\Stage36PipelineValidation\\\\evidence\\\\cycles_cpu_still.json\", \"total_seconds\": 8.5839, \"blend_unchanged\": true}\n\nBlender quit"
+    },
+    "cpu_sequence": {
+      "mode": "cpu_sequence",
+      "command": [
+        "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+        "--background",
+        "--factory-startup",
+        "--python",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\scripts\\cycles_smoke.py",
+        "--",
+        "--mode",
+        "cpu_sequence",
+        "--blend",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\assets\\test_scene.blend",
+        "--outdir",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles",
+        "--evidence",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles_cpu_sequence.json"
+      ],
+      "command_string": "\"C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe\" --background --factory-startup --python G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\scripts\\cycles_smoke.py -- --mode cpu_sequence --blend G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\assets\\test_scene.blend --outdir G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles --evidence G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles_cpu_sequence.json",
+      "log": "evidence/logs/cycles_cpu_sequence.log",
+      "log_bytes": 41105,
+      "log_sha256": "211fbf01abdad94ad0a150428f9fc0e8439667320b9a0955338a0318d703860f",
+      "exit_code": 0,
+      "timed_out": false,
+      "process_seconds": 12.423,
+      "partial_evidence": "evidence/cycles_cpu_sequence.json",
+      "partial_evidence_sha256": "830f670413e0ae1720b63160f77ef6314dcd93f07e0c0e4a5b6d6de607e464b9",
+      "partial": {
+        "schema": "stage36.pipeline_validation.cycles_smoke.partial.v1",
+        "mode": "cpu_sequence",
+        "started_at_utc": "2026-12-20T11:07:50.333004+00:00",
+        "command": "blender --background --factory-startup --python scripts/cycles_smoke.py -- --mode cpu_sequence",
+        "blender": {
+          "version": "4.5.10 LTS",
+          "build_hash": "6dc0b208d1b5",
+          "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+          "python_version": "3.11.11"
+        },
+        "blend_path": "assets/test_scene.blend",
+        "blend_sha256_at_start": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+        "blend_bytes_at_start": 525868,
+        "sequence": {
+          "engine": "CYCLES",
+          "device_setting": "CPU",
+          "samples": 16,
+          "use_denoising": false,
+          "use_adaptive_sampling": false,
+          "seed": 0,
+          "use_animated_seed": false,
+          "max_bounces": 6,
+          "resolution": [
+            640,
+            360
+          ],
+          "frame_start": 1,
+          "frame_end": 6,
+          "frames_rendered": 6,
+          "total_seconds": 10.787,
+          "frames": [
+            {
+              "frame": 1,
+              "marker_rotation_z_rad": 0.6108652353286743,
+              "marker_rotation_delta_deg": 0.0,
+              "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0001.png",
+              "output_relative": "evidence/cycles/sequence/frame_0001.png",
+              "exists": true,
+              "bytes": 296360,
+              "sha256": "95e77cb45f69c1017a7e03fcc4de5aeeb07450cd374c6cfd5dcb8613c87fbcda",
+              "seconds": 1.9836
+            },
+            {
+              "frame": 2,
+              "marker_rotation_z_rad": 0.7330383062362671,
+              "marker_rotation_delta_deg": 7.0,
+              "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0002.png",
+              "output_relative": "evidence/cycles/sequence/frame_0002.png",
+              "exists": true,
+              "bytes": 296209,
+              "sha256": "aaab4b155d34f9063030ea1ceb4a165a635a6e6bb0d809598f950e20b0de6e25",
+              "seconds": 1.765
+            },
+            {
+              "frame": 3,
+              "marker_rotation_z_rad": 0.8552113175392151,
+              "marker_rotation_delta_deg": 14.0,
+              "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0003.png",
+              "output_relative": "evidence/cycles/sequence/frame_0003.png",
+              "exists": true,
+              "bytes": 296133,
+              "sha256": "e31c3b122e5f4f2fa6cc43e5047f348a70b3036012629d0e8097105bee3662d2",
+              "seconds": 1.7573
+            },
+            {
+              "frame": 4,
+              "marker_rotation_z_rad": 0.9773843884468079,
+              "marker_rotation_delta_deg": 21.0,
+              "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0004.png",
+              "output_relative": "evidence/cycles/sequence/frame_0004.png",
+              "exists": true,
+              "bytes": 296311,
+              "sha256": "4983a9c1b1f652fac4c852941fd31f659ee7ea742ae50384fe2017217db45a57",
+              "seconds": 1.6921
+            },
+            {
+              "frame": 5,
+              "marker_rotation_z_rad": 1.0995573997497559,
+              "marker_rotation_delta_deg": 28.0,
+              "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0005.png",
+              "output_relative": "evidence/cycles/sequence/frame_0005.png",
+              "exists": true,
+              "bytes": 296442,
+              "sha256": "c40f1a832d039fbb0dba452d26a8682a7cf6a7ea560b55d9489840e0b3990c0f",
+              "seconds": 1.7641
+            },
+            {
+              "frame": 6,
+              "marker_rotation_z_rad": 1.2217304706573486,
+              "marker_rotation_delta_deg": 35.0,
+              "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0006.png",
+              "output_relative": "evidence/cycles/sequence/frame_0006.png",
+              "exists": true,
+              "bytes": 296356,
+              "sha256": "cb8c64ed926c3a9fe5897eed5644dd90156c07968b177f7e118c86efa12a848a",
+              "seconds": 1.7777
+            }
+          ],
+          "note": "Marker Z rotation is animated in memory only for this smoke test; assets/test_scene.blend is not modified or saved."
+        },
+        "blend_sha256_at_end": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+        "blend_unchanged": true,
+        "total_seconds": 10.8471
+      },
+      "stdout_tail": "Fra:6 Mem:15.90M (Peak 22.94M) | Time:00:01.71 | Mem:3.64M, Peak:3.64M | Stage36_Pipeline_Validation_Scene, ViewLayer | Sample 16/16\nFra:6 Mem:15.90M (Peak 22.94M) | Time:00:01.71 | Mem:3.64M, Peak:3.64M | Stage36_Pipeline_Validation_Scene, ViewLayer | Finished\nSaved: 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0006.png'\nTime: 00:01.77 (Saving: 00:00.06)\n\nCYCLES_SMOKE_JSON={\"mode\": \"cpu_sequence\", \"evidence\": \"G:\\\\mywork\\\\AI\\\\Project\\\\AI\\u4ee3\\u7801\\u52a8\\u753b\\u4e0e3D\\u5f71\\u89c6\\u5236\\u4f5c\\u77e5\\u8bc6\\u5e93\\\\.worktrees\\\\stage36-pipeline-validation-01\\\\experiments\\\\Stage36PipelineValidation\\\\evidence\\\\cycles_cpu_sequence.json\", \"total_seconds\": 10.8471, \"blend_unchanged\": true}\n\nBlender quit"
+    },
+    "gpu_still": {
+      "mode": "gpu_still",
+      "command": [
+        "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+        "--background",
+        "--factory-startup",
+        "--python",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\scripts\\cycles_smoke.py",
+        "--",
+        "--mode",
+        "gpu_still",
+        "--blend",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\assets\\test_scene.blend",
+        "--outdir",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles",
+        "--evidence",
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles_gpu_still.json",
+        "--gpu-type",
+        "CUDA"
+      ],
+      "command_string": "\"C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe\" --background --factory-startup --python G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\scripts\\cycles_smoke.py -- --mode gpu_still --blend G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\assets\\test_scene.blend --outdir G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles --evidence G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles_gpu_still.json --gpu-type CUDA",
+      "log": "evidence/logs/cycles_gpu_still.log",
+      "log_bytes": 8655,
+      "log_sha256": "41461a7d1b4282e9dbcb1a5f599be2a3807b37575ee375b9874531ca3e2a6c67",
+      "exit_code": 0,
+      "timed_out": false,
+      "process_seconds": 1.969,
+      "partial_evidence": "evidence/cycles_gpu_still.json",
+      "partial_evidence_sha256": "3e10a292702a54ffa5e7bf3cf262909ebec515d7269882a95546e4540c6d8ba3",
+      "partial": {
+        "schema": "stage36.pipeline_validation.cycles_smoke.partial.v1",
+        "mode": "gpu_still",
+        "started_at_utc": "2026-12-20T11:08:02.475663+00:00",
+        "command": "blender --background --factory-startup --python scripts/cycles_smoke.py -- --mode gpu_still",
+        "blender": {
+          "version": "4.5.10 LTS",
+          "build_hash": "6dc0b208d1b5",
+          "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+          "python_version": "3.11.11"
+        },
+        "blend_path": "assets/test_scene.blend",
+        "blend_sha256_at_start": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+        "blend_bytes_at_start": 525868,
+        "still": {
+          "mode": "gpu_still",
+          "engine": "CYCLES",
+          "device_setting": "GPU",
+          "prefs": {
+            "requested_compute_device_type": "CUDA",
+            "enabled_devices": [
+              {
+                "name": "NVIDIA GeForce GTX 1060 6GB",
+                "type": "CUDA"
+              }
+            ],
+            "devices_after_config": [
+              {
+                "name": "NVIDIA GeForce GTX 1060 6GB",
+                "type": "CUDA",
+                "use": true
+              },
+              {
+                "name": "Intel Core i7-7700 CPU @ 3.60GHz",
+                "type": "CPU",
+                "use": false
+              },
+              {
+                "name": "NVIDIA GeForce GTX 1060 6GB",
+                "type": "OPTIX",
+                "use": false
+              }
+            ]
+          },
+          "samples": 4,
+          "use_denoising": false,
+          "use_adaptive_sampling": false,
+          "seed": 0,
+          "use_animated_seed": false,
+          "max_bounces": 3,
+          "resolution": [
+            320,
+            180
+          ],
+          "frame": 1,
+          "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\cycles_gpu_still.png",
+          "output_relative": "evidence/cycles/cycles_gpu_still.png",
+          "output_exists": true,
+          "output_bytes": 90766,
+          "output_sha256": "04e89369e9aa152686f83b4cff6369a2363320111e5cc6a43910158bb4a3b3f8",
+          "seconds": 0.6024
+        },
+        "blend_sha256_at_end": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834",
+        "blend_unchanged": true,
+        "total_seconds": 0.6876
+      },
+      "stdout_tail": "Fra:1 Mem:14.56M (Peak 30.46M) | Time:00:00.26 | Mem:340.99M, Peak:340.99M | Stage36_Pipeline_Validation_Scene, ViewLayer | Sample 4/4\nFra:1 Mem:14.56M (Peak 30.46M) | Time:00:00.26 | Mem:340.99M, Peak:340.99M | Stage36_Pipeline_Validation_Scene, ViewLayer | Finished\nSaved: 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\cycles_gpu_still.png'\nTime: 00:00.60 (Saving: 00:00.30)\n\nCYCLES_SMOKE_JSON={\"mode\": \"gpu_still\", \"evidence\": \"G:\\\\mywork\\\\AI\\\\Project\\\\AI\\u4ee3\\u7801\\u52a8\\u753b\\u4e0e3D\\u5f71\\u89c6\\u5236\\u4f5c\\u77e5\\u8bc6\\u5e93\\\\.worktrees\\\\stage36-pipeline-validation-01\\\\experiments\\\\Stage36PipelineValidation\\\\evidence\\\\cycles_gpu_still.json\", \"total_seconds\": 0.6876, \"blend_unchanged\": true}\n\nBlender quit"
+    }
+  },
+  "cpu_still_validation": {
+    "still": {
+      "mode": "cpu_still",
+      "engine": "CYCLES",
+      "device_setting": "CPU",
+      "prefs": {},
+      "samples": 32,
+      "use_denoising": false,
+      "use_adaptive_sampling": false,
+      "seed": 0,
+      "use_animated_seed": false,
+      "max_bounces": 6,
+      "resolution": [
+        960,
+        540
+      ],
+      "frame": 1,
+      "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\cycles_still.png",
+      "output_relative": "evidence/cycles/cycles_still.png",
+      "output_exists": true,
+      "output_bytes": 588614,
+      "output_sha256": "4d196f607ca96af22b66dcb530bbd66605db23f4d4d0237d60d1ae13e51427a6",
+      "seconds": 8.5211
+    },
+    "image_stats": {
+      "ok": true,
+      "width": 960,
+      "height": 540,
+      "bytes": 588614,
+      "sha256": "4d196f607ca96af22b66dcb530bbd66605db23f4d4d0237d60d1ae13e51427a6",
+      "YAVG": 93.2384,
+      "YMIN": 41.0,
+      "YMAX": 186.0,
+      "non_blank": true
+    }
+  },
+  "cpu_sequence_validation": {
+    "sequence": {
+      "engine": "CYCLES",
+      "device_setting": "CPU",
+      "samples": 16,
+      "use_denoising": false,
+      "use_adaptive_sampling": false,
+      "seed": 0,
+      "use_animated_seed": false,
+      "max_bounces": 6,
+      "resolution": [
+        640,
+        360
+      ],
+      "frame_start": 1,
+      "frame_end": 6,
+      "frames_rendered": 6,
+      "total_seconds": 10.787,
+      "frames": [
+        {
+          "frame": 1,
+          "marker_rotation_z_rad": 0.6108652353286743,
+          "marker_rotation_delta_deg": 0.0,
+          "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0001.png",
+          "output_relative": "evidence/cycles/sequence/frame_0001.png",
+          "exists": true,
+          "bytes": 296360,
+          "sha256": "95e77cb45f69c1017a7e03fcc4de5aeeb07450cd374c6cfd5dcb8613c87fbcda",
+          "seconds": 1.9836
+        },
+        {
+          "frame": 2,
+          "marker_rotation_z_rad": 0.7330383062362671,
+          "marker_rotation_delta_deg": 7.0,
+          "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0002.png",
+          "output_relative": "evidence/cycles/sequence/frame_0002.png",
+          "exists": true,
+          "bytes": 296209,
+          "sha256": "aaab4b155d34f9063030ea1ceb4a165a635a6e6bb0d809598f950e20b0de6e25",
+          "seconds": 1.765
+        },
+        {
+          "frame": 3,
+          "marker_rotation_z_rad": 0.8552113175392151,
+          "marker_rotation_delta_deg": 14.0,
+          "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0003.png",
+          "output_relative": "evidence/cycles/sequence/frame_0003.png",
+          "exists": true,
+          "bytes": 296133,
+          "sha256": "e31c3b122e5f4f2fa6cc43e5047f348a70b3036012629d0e8097105bee3662d2",
+          "seconds": 1.7573
+        },
+        {
+          "frame": 4,
+          "marker_rotation_z_rad": 0.9773843884468079,
+          "marker_rotation_delta_deg": 21.0,
+          "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0004.png",
+          "output_relative": "evidence/cycles/sequence/frame_0004.png",
+          "exists": true,
+          "bytes": 296311,
+          "sha256": "4983a9c1b1f652fac4c852941fd31f659ee7ea742ae50384fe2017217db45a57",
+          "seconds": 1.6921
+        },
+        {
+          "frame": 5,
+          "marker_rotation_z_rad": 1.0995573997497559,
+          "marker_rotation_delta_deg": 28.0,
+          "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0005.png",
+          "output_relative": "evidence/cycles/sequence/frame_0005.png",
+          "exists": true,
+          "bytes": 296442,
+          "sha256": "c40f1a832d039fbb0dba452d26a8682a7cf6a7ea560b55d9489840e0b3990c0f",
+          "seconds": 1.7641
+        },
+        {
+          "frame": 6,
+          "marker_rotation_z_rad": 1.2217304706573486,
+          "marker_rotation_delta_deg": 35.0,
+          "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0006.png",
+          "output_relative": "evidence/cycles/sequence/frame_0006.png",
+          "exists": true,
+          "bytes": 296356,
+          "sha256": "cb8c64ed926c3a9fe5897eed5644dd90156c07968b177f7e118c86efa12a848a",
+          "seconds": 1.7777
+        }
+      ],
+      "note": "Marker Z rotation is animated in memory only for this smoke test; assets/test_scene.blend is not modified or saved."
+    },
+    "frames": [
+      {
+        "frame": 1,
+        "marker_rotation_z_rad": 0.6108652353286743,
+        "marker_rotation_delta_deg": 0.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0001.png",
+        "output_relative": "evidence/cycles/sequence/frame_0001.png",
+        "exists": true,
+        "bytes": 296360,
+        "sha256": "95e77cb45f69c1017a7e03fcc4de5aeeb07450cd374c6cfd5dcb8613c87fbcda",
+        "seconds": 1.9836,
+        "image_stats": {
+          "ok": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 296360,
+          "sha256": "95e77cb45f69c1017a7e03fcc4de5aeeb07450cd374c6cfd5dcb8613c87fbcda",
+          "YAVG": 93.2394,
+          "YMIN": 40.0,
+          "YMAX": 188.0,
+          "non_blank": true
+        }
+      },
+      {
+        "frame": 2,
+        "marker_rotation_z_rad": 0.7330383062362671,
+        "marker_rotation_delta_deg": 7.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0002.png",
+        "output_relative": "evidence/cycles/sequence/frame_0002.png",
+        "exists": true,
+        "bytes": 296209,
+        "sha256": "aaab4b155d34f9063030ea1ceb4a165a635a6e6bb0d809598f950e20b0de6e25",
+        "seconds": 1.765,
+        "image_stats": {
+          "ok": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 296209,
+          "sha256": "aaab4b155d34f9063030ea1ceb4a165a635a6e6bb0d809598f950e20b0de6e25",
+          "YAVG": 93.2331,
+          "YMIN": 24.0,
+          "YMAX": 187.0,
+          "non_blank": true
+        }
+      },
+      {
+        "frame": 3,
+        "marker_rotation_z_rad": 0.8552113175392151,
+        "marker_rotation_delta_deg": 14.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0003.png",
+        "output_relative": "evidence/cycles/sequence/frame_0003.png",
+        "exists": true,
+        "bytes": 296133,
+        "sha256": "e31c3b122e5f4f2fa6cc43e5047f348a70b3036012629d0e8097105bee3662d2",
+        "seconds": 1.7573,
+        "image_stats": {
+          "ok": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 296133,
+          "sha256": "e31c3b122e5f4f2fa6cc43e5047f348a70b3036012629d0e8097105bee3662d2",
+          "YAVG": 93.2212,
+          "YMIN": 24.0,
+          "YMAX": 187.0,
+          "non_blank": true
+        }
+      },
+      {
+        "frame": 4,
+        "marker_rotation_z_rad": 0.9773843884468079,
+        "marker_rotation_delta_deg": 21.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0004.png",
+        "output_relative": "evidence/cycles/sequence/frame_0004.png",
+        "exists": true,
+        "bytes": 296311,
+        "sha256": "4983a9c1b1f652fac4c852941fd31f659ee7ea742ae50384fe2017217db45a57",
+        "seconds": 1.6921,
+        "image_stats": {
+          "ok": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 296311,
+          "sha256": "4983a9c1b1f652fac4c852941fd31f659ee7ea742ae50384fe2017217db45a57",
+          "YAVG": 93.2361,
+          "YMIN": 24.0,
+          "YMAX": 186.0,
+          "non_blank": true
+        }
+      },
+      {
+        "frame": 5,
+        "marker_rotation_z_rad": 1.0995573997497559,
+        "marker_rotation_delta_deg": 28.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0005.png",
+        "output_relative": "evidence/cycles/sequence/frame_0005.png",
+        "exists": true,
+        "bytes": 296442,
+        "sha256": "c40f1a832d039fbb0dba452d26a8682a7cf6a7ea560b55d9489840e0b3990c0f",
+        "seconds": 1.7641,
+        "image_stats": {
+          "ok": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 296442,
+          "sha256": "c40f1a832d039fbb0dba452d26a8682a7cf6a7ea560b55d9489840e0b3990c0f",
+          "YAVG": 93.249,
+          "YMIN": 24.0,
+          "YMAX": 186.0,
+          "non_blank": true
+        }
+      },
+      {
+        "frame": 6,
+        "marker_rotation_z_rad": 1.2217304706573486,
+        "marker_rotation_delta_deg": 35.0,
+        "output_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\evidence\\cycles\\sequence\\frame_0006.png",
+        "output_relative": "evidence/cycles/sequence/frame_0006.png",
+        "exists": true,
+        "bytes": 296356,
+        "sha256": "cb8c64ed926c3a9fe5897eed5644dd90156c07968b177f7e118c86efa12a848a",
+        "seconds": 1.7777,
+        "image_stats": {
+          "ok": true,
+          "width": 640,
+          "height": 360,
+          "bytes": 296356,
+          "sha256": "cb8c64ed926c3a9fe5897eed5644dd90156c07968b177f7e118c86efa12a848a",
+          "YAVG": 93.2468,
+          "YMIN": 25.0,
+          "YMAX": 186.0,
+          "non_blank": true
+        }
+      }
+    ],
+    "all_valid": true,
+    "distinct_frame_sha256_count": 6
+  },
+  "checks": {
+    "blender_background_processes_all_exit_zero": true,
+    "cpu_still_process_exit_zero": true,
+    "cpu_still_output_exists": true,
+    "cpu_still_png_960x540": true,
+    "cpu_still_non_blank": true,
+    "cpu_sequence_process_exit_zero": true,
+    "cpu_sequence_6_frames": true,
+    "cpu_sequence_all_frames_valid_png_640x360_non_blank": true,
+    "cpu_sequence_frames_distinct_sha256": true,
+    "blend_unchanged_by_smoke_tests": true,
+    "device_probe_present": true,
+    "cpu_device_detected": true
+  },
+  "gpu_success_is_required_for_pass": false,
+  "pass": true
+}

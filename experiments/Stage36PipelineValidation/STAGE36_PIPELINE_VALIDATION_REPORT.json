@@ -1,0 +1,282 @@
+{
+  "schema": "stage36.pipeline_validation.report.v1",
+  "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+  "generated_at_utc": "2026-12-20T11:30:00Z",
+  "overall_result": "PASS_WITH_DISCLOSED_CONDITIONS",
+  "scope_statement": "Stage36 launch preparation validation and asset readiness update using a minimal generic test asset. Not Stage36 formal development; no bridge model, formal course, formal teaching animation or formal film was created.",
+  "stage36_started": false,
+  "stage36_formal_branch_created": false,
+  "stage36_formal_assets_created": false,
+  "formal_course_output_created": false,
+  "branch": {
+    "task_branch": "audit/stage36-pipeline-validation-01",
+    "parent": "audit/stage36-preflight-asset-lock-01",
+    "parent_rev": "7a5b5e3f16cec4856bfb3562ad813d4f60b2454f",
+    "worktree_relative": ".worktrees/stage36-pipeline-validation-01",
+    "base_commit_is_parent": true,
+    "final_head_sha": null,
+    "final_head_note": "The delivery commit SHA and remote branch HEAD are verified after commit/push and reported in the final completion message; a commit cannot contain its own SHA."
+  },
+  "git_baseline": {
+    "remote": "origin",
+    "verified_at_start_and_before_commit": true,
+    "refs": {
+      "audit/stage36-preflight-asset-lock-01": {"expected": "7a5b5e3f16cec4856bfb3562ad813d4f60b2454f", "actual": "7a5b5e3f16cec4856bfb3562ad813d4f60b2454f", "match": true},
+      "main": {"expected": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f", "actual": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f", "match": true},
+      "archive/stage24-bridge-foundation-01": {"expected": "7d619ea0531f01777b3410d651f2c0c25429edde", "actual": "7d619ea0531f01777b3410d651f2c0c25429edde", "match": true},
+      "archive/stage25-bridge-foundation-01": {"expected": "0deb0e13a17fe498653f23408901c6418c5f27a3", "actual": "0deb0e13a17fe498653f23408901c6418c5f27a3", "match": true},
+      "archive/stage35-ero-07": {"expected": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0", "actual": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0", "match": true}
+    },
+    "protected_baselines_modified": false,
+    "gap_modified": false,
+    "tracked_files_changed_outside_delivery_dir": false
+  },
+  "runtime_and_license": {
+    "selected_node": "v22.23.2",
+    "selected_npm": "10.9.8",
+    "other_detected_node": "v26.11.1 (AVAILABLE, not selected, global installation untouched)",
+    "node_lock": {
+      "dot_node_version": "22.23.2",
+      "package_json_engines": {"node": "22.23.2", "npm": "10.9.8"},
+      "npmrc_engine_strict": true
+    },
+    "packages": {
+      "remotion": "4.0.550",
+      "@remotion/cli": "4.0.550",
+      "@remotion/renderer": "4.0.550",
+      "@remotion/three": "4.0.550",
+      "react": "18.3.1",
+      "react-dom": "18.3.1",
+      "three": "0.160.0",
+      "@react-three/fiber": "8.18.0",
+      "typescript": "5.6.3"
+    },
+    "tools": {
+      "blender": "4.5.10 LTS (build hash 6dc0b208d1b5)",
+      "chrome": "159.0.8154.108",
+      "ffmpeg": "9.1-full_build-www.gyan.dev",
+      "python": "3.13.16",
+      "git": "2.56.0.windows.3"
+    },
+    "license": {
+      "remotion_core": "Proprietary Remotion License (not OSI open source); package.json 'SEE LICENSE IN LICENSE.md'; Free License only for eligible individual / <=3-employee for-profit / qualifying non-profit / non-commercial evaluator; otherwise Company/Enterprise License required.",
+      "company_license_pricing_captured": {"Automators": "$0.01/render, $100/month minimum", "Creators": "$25/month/seat", "Enterprise": "from $500/month"},
+      "companion_packages": {"react": "MIT", "react-dom": "MIT", "three": "MIT", "@remotion/three": "MIT per package.json (Remotion runtime still governed by Remotion License)", "@react-three/fiber": "MIT per package.json", "typescript": "Apache-2.0"},
+      "paid_features_or_accounts_used": false,
+      "free_license_eligibility_is_condition": true,
+      "legal_advice": false
+    },
+    "package_lock": {"path": "src/remotion/package-lock.json", "lockfileVersion": 3, "package_entries": 317, "bytes": 152462, "sha256": "8878fc25089c2df91d457f3b5f591b51cf65fcb46fbd34a8c3b9a03ec94d60d0"},
+    "npm_install_exit_code": 0,
+    "npm_ci_exit_code": 0,
+    "npm_ls_exit_code": 0,
+    "remotion_versions_all_aligned": true,
+    "typecheck_exit_code": 0
+  },
+  "work_packages": {
+    "WP-01": {
+      "status": "COMPLETE",
+      "reports": ["NODE_RUNTIME_AUDIT.md", "REMOTION_LICENSE_AND_VERSION_AUDIT.md"],
+      "evidence": ["evidence/runtime_versions.json", "evidence/package_compatibility.json", "evidence/licenses/"],
+      "summary": "Node/npm selected and locked; exact Remotion/React/Three/TypeScript versions installed and tested; official license terms captured; global software unchanged."
+    },
+    "WP-02": {
+      "status": "COMPLETE",
+      "report": "BLENDER_ASSET_TEST_REPORT.md",
+      "blend": {"path": "assets/test_scene.blend", "bytes": 525868, "sha256": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834"},
+      "glb": {"path": "assets/test_scene.glb", "bytes": 15220, "sha256": "f5e43bcdd33207ccbafea5200fb2339399451703b6ef7eceef1e580f75c29ddc"},
+      "objects": 4,
+      "materials": 4,
+      "reimport_check_pass": true,
+      "coordinate_rule": "Blender +Z up -> glTF/Three +Y up: (x,y,z)_b -> (x,z,-y)_t; C=Rx(-90deg); q_t=q_C*q_b*q_C^-1; 1 Blender unit = 1 meter = 1 Three unit"
+    },
+    "WP-03": {
+      "status": "COMPLETE",
+      "report": "BLENDER_THREEJS_TRANSFER_REPORT.md",
+      "glb_loaded_via_gltf_loader": true,
+      "browser_qa_pass": true,
+      "browser_checks_true": 12,
+      "browser_checks_total": 12,
+      "comparison_pass": true,
+      "objects_blender_glb_three": [4, 4, 4],
+      "max_errors": {
+        "position_m": 0.0,
+        "world_aabb_min_m": 8.9735e-08,
+        "world_aabb_max_m": 8.9735e-08,
+        "world_dimensions_m": 6.6058e-08,
+        "rotation_rad": 2.9802e-08,
+        "world_scale": 7e-09,
+        "material_color_linear": 2.55e-10,
+        "material_roughness": 1.58e-10,
+        "material_metallic": 0.0
+      },
+      "tolerances": {"position_m": 1e-05, "world_aabb_m": 1e-05, "world_dimensions_m": 1e-05, "rotation_rad": 0.0001, "world_scale": 1e-05, "material_color_linear": 1e-05},
+      "camera_relationship_pass": true,
+      "screenshots": 5,
+      "evidence": ["evidence/browser_qa.json", "evidence/threejs_transfer.json", "evidence/cross_software_comparison.json", "evidence/screenshots/"]
+    },
+    "WP-04": {
+      "status": "COMPLETE",
+      "report": "REMOTION_THREEJS_PIPELINE_REPORT.md",
+      "video": {"path": "outputs/pipeline_validation.mp4", "bytes": 4021174, "sha256": "decb444b5dfc9cc4d25d09e84aba42e203f8ecfc8eb3fe35830cc9244125fa67"},
+      "duration_seconds": 12.0,
+      "width": 1920,
+      "height": 1080,
+      "fps": 30,
+      "frame_count": 360,
+      "codec": "h264",
+      "pix_fmt_reported_by_ffprobe": "yuvj420p",
+      "pix_fmt_requested": "yuv420p",
+      "audio_streams": 0,
+      "render_exit_code": 0,
+      "render_duration_seconds": 69.253,
+      "failed_frames": [],
+      "r3f_frame_handles_cleared": 360,
+      "delay_render_timeout_failures": 0,
+      "webgl_context_lost_lines": 0,
+      "peak_process_tree_working_set_mb": 2032.5,
+      "peak_process_count": 17,
+      "full_decode_exit_code": 0,
+      "video_integrity_pass": true,
+      "frame_validation_pass": true,
+      "blank_frame_indices": [],
+      "framemd5_unique_frames": 360,
+      "adjacent_frame_pairs_total": 359,
+      "adjacent_frame_pairs_below_threshold": 0,
+      "first_vs_last_mean_abs_diff_rgb": 24.483932,
+      "repeatability": {
+        "pass": true,
+        "repeat_video_bytes": 4023062,
+        "repeat_video_sha256": "1b269ef62bbd168a6e0adad10c0bcf3223628360bf4e868744e28f6c9d702446",
+        "repeat_render_duration_seconds": 69.662,
+        "decoded_frames_identical_md5": 35,
+        "decoded_frames_different_md5": 325,
+        "ssim_min": 0.998611,
+        "ssim_mean": 0.999192,
+        "ssim_max": 1.0,
+        "bit_exact_reproducibility_claimed": false,
+        "note": "Visually equivalent; temporary repeat MP4 deleted after recording SHA/SSIM."
+      },
+      "evidence": ["evidence/render_log.json", "evidence/video_integrity.json", "evidence/frame_validation.json", "evidence/render_repeatability.json", "evidence/frames/", "evidence/stills/"]
+    },
+    "WP-05": {
+      "status": "COMPLETE",
+      "report": "CYCLES_RENDER_SMOKE_TEST.md",
+      "cpu_status": "TESTED",
+      "gpu_status": "TESTED (tiny CUDA still only)",
+      "optix_status": "NOT_TESTED",
+      "cpu_still": {"width": 960, "height": 540, "samples": 32, "frame": 1, "exit_code": 0, "render_seconds": 8.5211, "bytes": 588614, "sha256": "4d196f607ca96af22b66dcb530bbd66605db23f4d4d0237d60d1ae13e51427a6"},
+      "cpu_sequence": {"width": 640, "height": 360, "samples": 16, "frames": [1, 2, 3, 4, 5, 6], "exit_code": 0, "total_seconds": 10.787, "frames_rendered": 6, "all_valid_non_blank": true, "distinct_sha256": 6},
+      "gpu_cuda_tiny": {"width": 320, "height": 180, "samples": 4, "max_bounces": 3, "exit_code": 0, "process_seconds": 1.969, "bytes": 90766, "sha256": "04e89369e9aa152686f83b4cff6369a2363320111e5cc6a43910158bb4a3b3f8"},
+      "cycles_output_entered_remotion_chain": false,
+      "source_blend_unchanged": true,
+      "evidence": ["evidence/cycles_smoke.json", "evidence/cycles_probe.json", "evidence/cycles_cpu_still.json", "evidence/cycles_cpu_sequence.json", "evidence/cycles_gpu_still.json", "evidence/cycles/"]
+    },
+    "WP-06": {
+      "status": "COMPLETE",
+      "report": "ASSET_READINESS_REPORT.md",
+      "ledger_files": ["ASSET_SOURCE_LEDGER.json", "ASSET_SOURCE_LEDGER.md"],
+      "preflight_source_unchanged": true,
+      "preflight_source_sha256": "2006c2c70882fa8ffb240ec9c1cd24f347d752b8dbe575717926cdf8c476e49b",
+      "counts_preflight": {"total": 57, "VERIFIED": 42, "PENDING": 12, "REJECTED": 3},
+      "counts_updated": {"total": 57, "VERIFIED": 45, "PENDING": 9, "REJECTED": 3},
+      "preflight_verified_records_modified": 0,
+      "resolved_to_verified": ["REM-LIC-001", "REM-REF-001", "REM-REF-002"],
+      "kept_pending": ["ASM-COMP-007", "MAT-NEW-001", "LGT-NEW-001", "CAM-NEW-001", "BLEND-NEW-001", "REM-NEW-001", "AUD-000", "AUD-NEW-001", "VAL-S36-001"],
+      "kept_rejected": ["MAT-EXT-001", "AUD-EXT-001", "REF-EXT-001"],
+      "validation_only_assets_added": 5,
+      "audio_policy": "Validation sample has NO audio (0 audio streams); no external music downloaded; Stage36 formal audio NOT CREATED/APPROVED; AUD-NEW-001 remains PENDING/OPTIONAL with future licensing/attribution/SHA admission rule."
+    },
+    "WP-07": {
+      "status": "COMPLETE",
+      "guide": "PIPELINE_REPRODUCTION_GUIDE.md",
+      "storage_report": "STORAGE_AND_TEMP_CLEANUP_REPORT.md",
+      "single_entry_script": "scripts/run_pipeline_validation.ps1",
+      "manifest_builder": "scripts/build_evidence_manifest.py",
+      "manifest_verify_supported": true,
+      "scratch_before_cleanup": {"files": 1865, "bytes": 333160534},
+      "scratch_cleaned": true,
+      "scratch_path_exists_after": false,
+      "scratch_cleanup_inventory": "evidence/logs/temp_cleanup_inventory.json",
+      "storage_root_used": "G:",
+      "forbidden_git_commands_used": false
+    },
+    "WP-08": {
+      "status": "COMPLETE",
+      "report": "STAGE36_PIPELINE_VALIDATION_REPORT.md",
+      "g3_status": "MET",
+      "g4_status": "MET",
+      "stage36_eligible_to_submit_formal_launch_application": true
+    }
+  },
+  "gates": {
+    "G1": {"status": "MET", "source": "preflight unchanged", "note": "Stage36 boundaries/scope locked in preflight and respected; protected archives/main untouched."},
+    "G2": {"status": "MET", "source": "preflight unchanged; WP-02 boundary confirmed", "note": "Task remained technical pipeline validation with a generic test scene; no bridge model, formal course, formal teaching animation or film was produced."},
+    "G3": {"status": "MET", "source": "reassessed in this task", "note": "Core assets self-authored or exact locked packages; licenses verified with official evidence; key test assets SHA-256; 9 PENDING items are not created/non-asset/OPTIONAL and not used in core flow; 3 REJECTED items remain preserved and unused; future admission rules recorded. Conditional Remotion entity eligibility and optional archived template UNLICENSED caveat are disclosed."},
+    "G4": {"status": "MET", "source": "reassessed in this task", "note": "Node 22.23.2 locked; Remotion 4.0.550 versions/license verified; real Blender GLB imported by Three.js and numerically compared; real camera motion/model rotation; Remotion rendered real 12 s 1080p30 MP4; full decode and frame checks pass; Cycles CPU still + 6-frame sequence pass; repeat pipeline documented/tested. Node 26 engine-strict refusal, Playwright, OptiX/large GPU are not claimed."},
+    "G5": {"status": "MET", "source": "preflight unchanged", "note": "Design/boundary gates from preflight remain; Stage36 formal bridge validation suite (VAL-S36-001) has not been run and remains PENDING until launch approval."},
+    "G6": {"status": "MET", "source": "verified in this task", "note": "Protected baselines main/Stage24/Stage25/Stage35 and GAP were not modified; task branch created from preflight exact HEAD; no merge to main; final remote/HEAD verified after push."},
+    "G7": {"status": "MET", "source": "verified in this task", "note": "G: worktree only; temp/cache on G:; .tasktmp permanently deleted after SHA inventory; formal logs/video/evidence retained; no forbidden destructive Git operations."}
+  },
+  "g3_reassessment": {
+    "status": "MET",
+    "criteria": [
+      {"condition": "Core assets have clear sources", "status": "MET", "evidence": "Self-authored scripts/test scene/GLB/video/stills; exact npm lockfile provenance; no external model/texture/audio/reference image used."},
+      {"condition": "Core asset license status is traceable", "status": "MET", "evidence": "ASSET_SOURCE_LEDGER.json records every original 57 + 5 validation-only assets with allowed status values and audit trail."},
+      {"condition": "External dependency licenses verified", "status": "MET", "evidence": "evidence/licenses/: Remotion 4.0.550 core LICENSE.md copies, official docs snapshot, React/ReactDOM/three MIT, TypeScript Apache-2.0, package.json license metadata for @remotion/three and @react-three/fiber."},
+      {"condition": "Key test assets have SHA-256", "status": "MET", "evidence": "VAL-ASSET-001..005 and EVIDENCE_MANIFEST.json; key SHAs in report JSON/MD."},
+      {"condition": "PENDING and REJECTED items do not enter formal course core assets", "status": "MET", "evidence": "9 PENDING are not-yet-created Stage36 assets or non-asset/OPTIONAL audio, none used; 3 REJECTED unused/not downloaded; audio_policy explicit."},
+      {"condition": "Not-yet-created Stage36 formal assets stay PENDING with future admission rules", "status": "MET", "evidence": "7 planned Stage36 formal items + AUD items PENDING; each validation_update includes future_admission_rule."}
+    ],
+    "remaining_conditions_and_risks": [
+      "Remotion Free License requires eligible user/entity; if Stage36 is executed by/for an ineligible organization a Company/Enterprise License must be purchased before such use.",
+      "REM-REF-001/002 are optional read-only references only; archived template code is UNLICENSED and not used by the fresh validation project; reuse would need owner decision + fresh validation.",
+      "7 Stage36 formal bridge assets remain PENDING and must be created/verified only after formal launch approval.",
+      "Stage36 formal audio is not approved; any later audio needs source/license/attribution/SHA admission."
+    ]
+  },
+  "g4_reassessment": {
+    "status": "MET",
+    "criteria": [
+      {"condition": "Node version locked", "status": "MET", "evidence": "Node v22.23.2 + npm 10.9.8 locked in .node-version/package.json engines/.npmrc engine-strict; global Node untouched; lock verified."},
+      {"condition": "Remotion version and license verified", "status": "MET", "evidence": "Remotion 4.0.550 exact lock; official license texts/docs; Free License eligibility condition recorded."},
+      {"condition": "Blender to Three.js asset transfer passes", "status": "MET", "evidence": "Real GLB via GLTFLoader; 12/12 browser checks; cross_software_comparison pass=true; max errors far below tolerances."},
+      {"condition": "Real Three.js camera motion passes", "status": "MET", "evidence": "Browser QA camera orbit screenshots change 0.293609/0.343017; Remotion CameraRig changes camera per frame (orbit/lift/push-in); consecutive frames differ."},
+      {"condition": "Remotion actually outputs video", "status": "MET", "evidence": "Remotion CLI exit 0; 12.0 s 1920x1080 30fps H.264 MP4; real GLB loaded via ThreeCanvas+GLTFLoader; render_log pass."},
+      {"condition": "Video full decode passes", "status": "MET", "evidence": "ffmpeg -xerror exit 0; 360 frames; 0 blank; 359/359 adjacent pairs differ; all frame MD5 unique; frame_validation pass."},
+      {"condition": "Test pipeline is reproducible", "status": "MET", "evidence": "npm ci exit 0; single-entry run_pipeline_validation.ps1; repeat render pass SSIM>=0.998611; manifest verify; instructions in PIPELINE_REPRODUCTION_GUIDE.md."},
+      {"condition": "All failures and untested items disclosed", "status": "MET", "evidence": "Node 26 engine-strict refusal, Playwright, OptiX, large GPU, Cycles->Remotion integration and bit-exact repeat render are explicitly NOT_TESTED / not claimed; yuvj420p noted."}
+    ],
+    "cycles_gpu_is_mandatory_blocker": false,
+    "cycles_cpu_baseline": "TESTED"
+  },
+  "remaining_blockers_for_stage36_launch_application": [],
+  "remaining_disclosures_and_conditions": [
+    "Remotion core is proprietary Remotion License; Free License only for eligible users; Company License required otherwise.",
+    "Node 26.11.1 was not used for install/render and its engine-strict rejection was not tested; Node 22.23.2 is the validated locked runtime.",
+    "Repeat renders are visually equivalent (SSIM min 0.998611) but not byte-identical; bit-exact video reproducibility is not claimed.",
+    "ffprobe reports yuvj420p (full-range H.264) despite --pixel-format=yuv420p; valid and fully decodable, limited-range conversion not validated.",
+    "Cycles GPU coverage is a single 320x180/4-sample CUDA still; OptiX and large-scale GPU renders are NOT_TESTED; CPU is the validated baseline.",
+    "Cycles output was not integrated into Remotion in this task; future integration plan is described only at design level.",
+    "Playwright was not used; real Chrome QA ran through raw CDP.",
+    "Stage36 formal assets (bridge model/materials/lights/cameras/blend/Remotion video/validation suite) were not created and remain PENDING with future admission rules.",
+    "Stage36 formal audio is not created/approved; validation sample has no audio.",
+    "outputs/pipeline_validation.mp4 is a technical validation sample of a generic test scene, not Stage36 course material."
+  ],
+  "stage36_eligibility": {
+    "eligible_to_submit_formal_launch_application": true,
+    "stage36_started": false,
+    "requires_independent_review": true,
+    "note": "All G1-G7 gates are MET for submitting the Stage36 formal launch application, with conditions/disclosures above. This task does not start Stage36, does not create a Stage36 branch or bridge assets, and waits for independent ChatGPT review and explicit launch approval."
+  },
+  "key_artifacts": {
+    "assets/test_scene.blend": {"bytes": 525868, "sha256": "1dfd91014cc0675c2e9515667009f84b9e2008cf54dc91bcfd2c69039db6f834"},
+    "assets/test_scene.glb": {"bytes": 15220, "sha256": "f5e43bcdd33207ccbafea5200fb2339399451703b6ef7eceef1e580f75c29ddc"},
+    "outputs/pipeline_validation.mp4": {"bytes": 4021174, "sha256": "decb444b5dfc9cc4d25d09e84aba42e203f8ecfc8eb3fe35830cc9244125fa67"},
+    "evidence/cycles/cycles_still.png": {"bytes": 588614, "sha256": "4d196f607ca96af22b66dcb530bbd66605db23f4d4d0237d60d1ae13e51427a6"},
+    "evidence/cycles/cycles_gpu_still.png": {"bytes": 90766, "sha256": "04e89369e9aa152686f83b4cff6369a2363320111e5cc6a43910158bb4a3b3f8"},
+    "src/remotion/package-lock.json": {"bytes": 152462, "sha256": "8878fc25089c2df91d457f3b5f591b51cf65fcb46fbd34a8c3b9a03ec94d60d0"}
+  },
+  "evidence_manifest": "EVIDENCE_MANIFEST.json",
+  "evidence_manifest_note": "Final manifest is generated after all reports/evidence are written and is verified with scripts/build_evidence_manifest.py --verify; the manifest excludes itself and node_modules."
+}

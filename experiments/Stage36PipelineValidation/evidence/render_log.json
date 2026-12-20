@@ -1,0 +1,474 @@
+{
+  "schema": "stage36.pipeline_validation.render_log.v1",
+  "task": "TASK-STAGE36-PIPELINE-VALIDATION-AND-ASSET-READINESS-01",
+  "purpose": "Technical validation sample only; NOT a Stage36 course asset.",
+  "executed_at_utc": "2026-12-20T11:00:05.556Z",
+  "command": "node scripts/render_pipeline.mjs",
+  "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+  "node": {
+    "version": "v22.23.2",
+    "exec_path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+    "locked_version": "22.23.2",
+    "lock_pass": true,
+    "platform": "win32",
+    "arch": "x64"
+  },
+  "machine": {
+    "platform": "win32",
+    "release": "10.0.19045",
+    "cpu_count": 8,
+    "total_memory_mb": 32707.8,
+    "free_memory_start_mb": 14724.3
+  },
+  "environment": {
+    "TEMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\.tasktmp\\tmp",
+    "TMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\.tasktmp\\tmp",
+    "npm_config_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\.tasktmp\\npm-cache",
+    "chrome_path": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  "inputs": {
+    "glb": {
+      "path": "assets/test_scene.glb",
+      "bytes": 15220,
+      "sha256": "f5e43bcdd33207ccbafea5200fb2339399451703b6ef7eceef1e580f75c29ddc"
+    },
+    "public_glb": {
+      "path": "src/remotion/public/test_scene.glb",
+      "bytes": 15220,
+      "sha256": "f5e43bcdd33207ccbafea5200fb2339399451703b6ef7eceef1e580f75c29ddc",
+      "matches_assets_glb": true
+    },
+    "blender_export_json": {
+      "path": "evidence/blender_export.json",
+      "bytes": 24613,
+      "sha256": "a98cf608f17f0e423d241c263fc5978cf4be2ef38dd3b177d01202eff30908e6"
+    },
+    "remotion_package_json": {
+      "path": "src/remotion/package.json",
+      "sha256": "1c57b8e5ee5c0901af40ccf1ee771c885b017ae24107fa54712f47ace3f5aefb"
+    },
+    "remotion_package_lock_json": {
+      "path": "src/remotion/package-lock.json",
+      "sha256": "8878fc25089c2df91d457f3b5f591b51cf65fcb46fbd34a8c3b9a03ec94d60d0"
+    },
+    "remotion_config": {
+      "path": "src/remotion/remotion.config.ts",
+      "sha256": "c474913097ea83eac9542037e6209d16b02dd5234929685b956f9a929398f6e6"
+    },
+    "source_files": [
+      {
+        "path": "src/remotion/src/index.ts",
+        "sha256": "387d527eba54d7f476b1047a50fcda4c964fac8a5a53b55fb7167a386908b1c7"
+      },
+      {
+        "path": "src/remotion/src/Root.tsx",
+        "sha256": "fc1d4507fed0a0207623b531fd8db908e18e4a8a787ea7c94eddf7543ce47554"
+      },
+      {
+        "path": "src/remotion/src/PipelineValidation.tsx",
+        "sha256": "0049edc4f34e5ec276319e258a6ac4f8f562be835918a221291c27d8b7712cdb"
+      },
+      {
+        "path": "src/remotion/src/sceneParams.ts",
+        "sha256": "dc2d2f1a3291fce8ca9d3c0d534a7560418e73143b07d7f2af3b8bf384a6dd06"
+      }
+    ]
+  },
+  "installed_packages": {
+    "remotion": {
+      "version": "4.0.550",
+      "license": "SEE LICENSE IN LICENSE.md"
+    },
+    "@remotion/cli": {
+      "version": "4.0.550",
+      "license": "SEE LICENSE IN LICENSE.md"
+    },
+    "@remotion/renderer": {
+      "version": "4.0.550",
+      "license": "SEE LICENSE IN LICENSE.md"
+    },
+    "@remotion/three": {
+      "version": "4.0.550",
+      "license": "MIT"
+    },
+    "react": {
+      "version": "18.3.1",
+      "license": "MIT"
+    },
+    "react-dom": {
+      "version": "18.3.1",
+      "license": "MIT"
+    },
+    "three": {
+      "version": "0.160.0",
+      "license": "MIT"
+    },
+    "@react-three/fiber": {
+      "version": "8.18.0",
+      "license": "MIT"
+    },
+    "typescript": {
+      "version": "5.6.3",
+      "license": "Apache-2.0"
+    }
+  },
+  "render_settings": {
+    "composition_id": "PipelineValidation",
+    "entry_point": "src/index.ts",
+    "codec": "h264",
+    "crf": 18,
+    "pixel_format": "yuv420p",
+    "gl": "angle",
+    "browser_executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "concurrency": 2,
+    "frames": "0-359 (full composition)",
+    "expected_width": 1920,
+    "expected_height": 1080,
+    "expected_fps": 30,
+    "expected_duration_seconds": 12,
+    "audio": "none; --muted and no audio composition track intended (pipeline smoke test uses no BGM/SFX/voiceover)",
+    "cli_args": [
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\@remotion\\cli\\remotion-cli.js",
+      "render",
+      "src/index.ts",
+      "PipelineValidation",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\outputs\\pipeline_validation.mp4",
+      "--codec=h264",
+      "--crf=18",
+      "--pixel-format=yuv420p",
+      "--gl=angle",
+      "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "--concurrency=2",
+      "--timeout=60000",
+      "--log=verbose",
+      "--muted",
+      "--overwrite"
+    ]
+  },
+  "output": {
+    "path": "outputs/pipeline_validation.mp4",
+    "bytes": 4021174,
+    "sha256": "decb444b5dfc9cc4d25d09e84aba42e203f8ecfc8eb3fe35830cc9244125fa67"
+  },
+  "logs": {
+    "remotion_render_log": {
+      "path": "evidence/logs/remotion_render.log",
+      "bytes": 211154,
+      "sha256": "0a009c79ec00b03d4a9836b409a936d57b9c08db06a519edb6b0c551f594c94e",
+      "lines": 1948
+    }
+  },
+  "resource_usage": {
+    "sampler": "PowerShell Get-CimInstance Win32_Process process-tree powershell sampler every 2s + os.freemem()",
+    "sample_count": 35,
+    "valid_sample_count": 35,
+    "peak_process_tree_working_set_mb": 2032.5,
+    "peak_process_tree_private_mb": 2198.2,
+    "peak_process_count": 17,
+    "min_machine_free_memory_mb": 13540.8,
+    "max_process_names_seen": "node.exe:1,esbuild.exe:1",
+    "samples": [
+      {
+        "t_sec": 2,
+        "machine_free_memory_mb": 14665.5,
+        "process_count": 1,
+        "working_set_mb": 65.5,
+        "private_mb": 35.9,
+        "names": "node.exe:1"
+      },
+      {
+        "t_sec": 2.98,
+        "machine_free_memory_mb": 14629.5,
+        "process_count": 1,
+        "working_set_mb": 70.6,
+        "private_mb": 47.6,
+        "names": "node.exe:1"
+      },
+      {
+        "t_sec": 4.95,
+        "machine_free_memory_mb": 14611.2,
+        "process_count": 1,
+        "working_set_mb": 91.9,
+        "private_mb": 78.2,
+        "names": "node.exe:1"
+      },
+      {
+        "t_sec": 7,
+        "machine_free_memory_mb": 14569,
+        "process_count": 1,
+        "working_set_mb": 118.7,
+        "private_mb": 88.6,
+        "names": "node.exe:1"
+      },
+      {
+        "t_sec": 9.14,
+        "machine_free_memory_mb": 14544.1,
+        "process_count": 3,
+        "working_set_mb": 144.9,
+        "private_mb": 186.2,
+        "names": "node.exe:1,esbuild.exe:1,cmd.exe:1"
+      },
+      {
+        "t_sec": 11.81,
+        "machine_free_memory_mb": 14397.5,
+        "process_count": 9,
+        "working_set_mb": 516.1,
+        "private_mb": 411.2,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:7"
+      },
+      {
+        "t_sec": 13.18,
+        "machine_free_memory_mb": 14126.5,
+        "process_count": 9,
+        "working_set_mb": 836.9,
+        "private_mb": 732.4,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:7"
+      },
+      {
+        "t_sec": 15.16,
+        "machine_free_memory_mb": 14097.4,
+        "process_count": 9,
+        "working_set_mb": 988.7,
+        "private_mb": 877.6,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:7"
+      },
+      {
+        "t_sec": 17.04,
+        "machine_free_memory_mb": 14291.4,
+        "process_count": 9,
+        "working_set_mb": 998.1,
+        "private_mb": 887.5,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:7"
+      },
+      {
+        "t_sec": 18.96,
+        "machine_free_memory_mb": 14352.1,
+        "process_count": 9,
+        "working_set_mb": 1034.9,
+        "private_mb": 924.8,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:7"
+      },
+      {
+        "t_sec": 21.27,
+        "machine_free_memory_mb": 14209,
+        "process_count": 11,
+        "working_set_mb": 1286.8,
+        "private_mb": 1109.3,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9"
+      },
+      {
+        "t_sec": 23.05,
+        "machine_free_memory_mb": 14191.5,
+        "process_count": 13,
+        "working_set_mb": 1354.9,
+        "private_mb": 1377.6,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 25.25,
+        "machine_free_memory_mb": 14147.6,
+        "process_count": 13,
+        "working_set_mb": 1387.1,
+        "private_mb": 1414.1,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 27.51,
+        "machine_free_memory_mb": 14101.1,
+        "process_count": 13,
+        "working_set_mb": 1390.6,
+        "private_mb": 1410.8,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 29.43,
+        "machine_free_memory_mb": 14087.4,
+        "process_count": 13,
+        "working_set_mb": 1405.8,
+        "private_mb": 1414.2,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 31.26,
+        "machine_free_memory_mb": 14039.9,
+        "process_count": 17,
+        "working_set_mb": 1445.8,
+        "private_mb": 1409.6,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1,updater.exe:4"
+      },
+      {
+        "t_sec": 34.31,
+        "machine_free_memory_mb": 13540.8,
+        "process_count": 17,
+        "working_set_mb": 2029.2,
+        "private_mb": 2190.4,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1,updater.exe:4"
+      },
+      {
+        "t_sec": 35.33,
+        "machine_free_memory_mb": 13542.6,
+        "process_count": 17,
+        "working_set_mb": 2032.5,
+        "private_mb": 2198.2,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1,updater.exe:4"
+      },
+      {
+        "t_sec": 37.39,
+        "machine_free_memory_mb": 14077.8,
+        "process_count": 17,
+        "working_set_mb": 1483.7,
+        "private_mb": 1643.5,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1,updater.exe:4"
+      },
+      {
+        "t_sec": 39.44,
+        "machine_free_memory_mb": 14087.3,
+        "process_count": 17,
+        "working_set_mb": 1509.2,
+        "private_mb": 1648.8,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1,updater.exe:4"
+      },
+      {
+        "t_sec": 41.55,
+        "machine_free_memory_mb": 13897.3,
+        "process_count": 17,
+        "working_set_mb": 1485.6,
+        "private_mb": 1632,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1,updater.exe:4"
+      },
+      {
+        "t_sec": 43.87,
+        "machine_free_memory_mb": 13919.6,
+        "process_count": 17,
+        "working_set_mb": 1489,
+        "private_mb": 1624.9,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1,updater.exe:4"
+      },
+      {
+        "t_sec": 45.46,
+        "machine_free_memory_mb": 13899.7,
+        "process_count": 13,
+        "working_set_mb": 1453.6,
+        "private_mb": 1632.1,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 47.94,
+        "machine_free_memory_mb": 13832.3,
+        "process_count": 13,
+        "working_set_mb": 1435.9,
+        "private_mb": 1620.3,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 49.45,
+        "machine_free_memory_mb": 13819.3,
+        "process_count": 13,
+        "working_set_mb": 1446.1,
+        "private_mb": 1604.2,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 51.42,
+        "machine_free_memory_mb": 13812.3,
+        "process_count": 13,
+        "working_set_mb": 1455,
+        "private_mb": 1598.3,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 53.47,
+        "machine_free_memory_mb": 13830,
+        "process_count": 13,
+        "working_set_mb": 1450.8,
+        "private_mb": 1623.9,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 55.43,
+        "machine_free_memory_mb": 13833.1,
+        "process_count": 13,
+        "working_set_mb": 1443.9,
+        "private_mb": 1602.5,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 57.43,
+        "machine_free_memory_mb": 13775.1,
+        "process_count": 13,
+        "working_set_mb": 1485.2,
+        "private_mb": 1605.1,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 59.4,
+        "machine_free_memory_mb": 13775.2,
+        "process_count": 13,
+        "working_set_mb": 1499.3,
+        "private_mb": 1620.2,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 61.58,
+        "machine_free_memory_mb": 13662.6,
+        "process_count": 13,
+        "working_set_mb": 1517.6,
+        "private_mb": 1610.6,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:9,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 64.18,
+        "machine_free_memory_mb": 14416.3,
+        "process_count": 11,
+        "working_set_mb": 894.2,
+        "private_mb": 1070,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:7,ffmpeg.exe:1,conhost.exe:1"
+      },
+      {
+        "t_sec": 65.34,
+        "machine_free_memory_mb": 14409.3,
+        "process_count": 9,
+        "working_set_mb": 618.9,
+        "private_mb": 692,
+        "names": "node.exe:1,esbuild.exe:1,chrome.exe:7"
+      },
+      {
+        "t_sec": 67.39,
+        "machine_free_memory_mb": 14594,
+        "process_count": 2,
+        "working_set_mb": 153.2,
+        "private_mb": 196.7,
+        "names": "node.exe:1,esbuild.exe:1"
+      },
+      {
+        "t_sec": 69.25,
+        "machine_free_memory_mb": 14705.7,
+        "process_count": 0,
+        "working_set_mb": 0,
+        "private_mb": 0,
+        "names": ""
+      }
+    ]
+  },
+  "log_scan": {
+    "gl_angle_logged": true,
+    "browser_executable_logged": true,
+    "concurrency_2x_logged": true,
+    "three_canvas_created_handle_cleared": 2,
+    "r3f_frame_handle_cleared": 360,
+    "frame_delay_render_timeout_failures": 0,
+    "render_error_lines": 0,
+    "webgl_context_lost_lines": 0,
+    "exception_lines": 0,
+    "rendered_progress_lines": 419
+  },
+  "failed_frames": [],
+  "errors": [],
+  "pass": true,
+  "command_full": "node \"G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\@remotion\\cli\\remotion-cli.js\" render src/index.ts PipelineValidation G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\outputs\\pipeline_validation.mp4 --codec=h264 --crf=18 --pixel-format=yuv420p --gl=angle \"--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe\" --concurrency=2 --timeout=60000 --log=verbose --muted --overwrite",
+  "exit_code": 0,
+  "signal": null,
+  "child_spawn_error": null,
+  "render_duration_seconds": 69.253,
+  "finished_at_utc": "2026-12-20T11:01:14.829Z"
+}

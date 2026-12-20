@@ -1,0 +1,23 @@
+[2026-12-20T10:52:03.122Z] starting chrome: C:/Program Files/Google/Chrome/Application/chrome.exe
+[2026-12-20T10:52:04.040Z] devtools port detected: 59702
+[2026-12-20T10:52:04.164Z] page target: about:blank
+[2026-12-20T10:52:04.706Z] CDP domains enabled; navigating/reloading with deterministic viewport
+[2026-12-20T10:52:04.875Z] response 200 application/json http://127.0.0.1:59666/evidence/blender_export.json
+[2026-12-20T10:52:04.876Z] response 200 model/gltf-binary http://127.0.0.1:59666/assets/test_scene.glb
+[2026-12-20T10:52:05.470Z] page phase: {"phase":"ready","error":null,"timing":{"glb_and_spec_load_ms":32.3,"gltf_scene_added_ms":598.2}}
+[2026-12-20T10:52:05.488Z] log.warning [rendering]: [.WebGL-0x3f9c00628a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[2026-12-20T10:52:05.489Z] running step: baseline
+[2026-12-20T10:52:06.557Z] log.warning [rendering]: [.WebGL-0x3f9c00628a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[2026-12-20T10:52:06.603Z] log.warning [rendering]: [.WebGL-0x3f9c00628a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels
+[2026-12-20T10:52:07.009Z] step baseline ok: screenshot 01_baseline.png 552582 bytes sha256=96d3b1f68cfe68cfed11423122b6a45c191e0574b1947265abfa06626a2df817; changed_vs_baseline=n/a
+[2026-12-20T10:52:07.009Z] running step: camera_orbit_a
+[2026-12-20T10:52:07.316Z] log.warning [rendering]: [.WebGL-0x3f9c00628a00]GL Driver Message (OpenGL, Performance, GL_CLOSE_PATH_NV, High): GPU stall due to ReadPixels (this message will no longer repeat)
+[2026-12-20T10:52:07.818Z] step camera_orbit_a ok: screenshot 02_camera_orbit_a.png 641353 bytes sha256=81e47612ff414dae6b0b412174f8e5386b34c605c21aa3c3e10d1990ff6b3fe1; changed_vs_baseline=0.2936091820987654
+[2026-12-20T10:52:07.819Z] running step: camera_orbit_b
+[2026-12-20T10:52:08.636Z] step camera_orbit_b ok: screenshot 03_camera_orbit_b.png 644255 bytes sha256=89df79a1f4f387e0ca441d26d02f78b5ba49c98005d7f78aaf6f8bda3b856e18; changed_vs_baseline=0.343016975308642
+[2026-12-20T10:52:08.636Z] running step: model_rotated
+[2026-12-20T10:52:09.332Z] step model_rotated ok: screenshot 04_model_rotated.png 472213 bytes sha256=e8bdc85c31582be43a8bf5cd8fc1ae682534c7a84db370794aca7186aa7bd622; changed_vs_baseline=0.24221450617283952
+[2026-12-20T10:52:09.332Z] running step: restore_baseline
+[2026-12-20T10:52:10.096Z] step restore_baseline ok: screenshot 05_restore_baseline.png 552582 bytes sha256=96d3b1f68cfe68cfed11423122b6a45c191e0574b1947265abfa06626a2df817; changed_vs_baseline=0
+[2026-12-20T10:52:10.098Z] checks: {"page_reached_ready":true,"glb_http_200":true,"glb_loaded_by_gltf_loader":true,"webgl_rendered_non_uniform":true,"fixed_camera_matches_blender":true,"camera_motion_changed_pixels":true,"model_rotation_changed_pixels":true,"restore_baseline_returns_to_baseline_checksum":true,"screenshots_saved_with_full_resolution":true,"no_console_errors":true,"no_page_exceptions":true,"no_failed_requests":true}
+[2026-12-20T10:52:10.102Z] wrote G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-pipeline-validation-01\experiments\Stage36PipelineValidation\evidence\threejs_transfer.json and G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-pipeline-validation-01\experiments\Stage36PipelineValidation\evidence\browser_qa.json
