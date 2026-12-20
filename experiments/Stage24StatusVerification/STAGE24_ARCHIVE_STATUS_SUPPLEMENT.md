@@ -23,8 +23,9 @@
 ## 3. 本次正式归档结果
 
 - 正式归档分支：`archive/stage24-bridge-foundation-01`（从 `3c21fccb8b9d364ef7ec46d9d0502424f729b111` 建立）
-- 正式归档提交 SHA：`ebe4d408d339a29fbe5749613dafdecf2e9ce7c3`
-- 最终归档 HEAD：以远程 `archive/stage24-bridge-foundation-01` 两个阶段提交完成后的实际 HEAD 为准（两阶段提交的第二阶段仅回填归档提交 SHA 与验证结果；自引用限制与最终 HEAD 在归档交付及 WP-07 自检中记录）。
+- 正式归档内容提交 SHA：`ebe4d408d339a29fbe5749613dafdecf2e9ce7c3`
+- 最终化前置提交 SHA（第二阶段元数据同步提交）：`64695f2ce0a5394559ef5afaeb89d3544ab83136`
+- 最终归档分支远程 HEAD：`64695f2ce0a5394559ef5afaeb89d3544ab83136`（归档分支 `archive/stage24-bridge-foundation-01` 的远程实际 HEAD；核验时间、读取方法与完整 SHA 见 `experiments/Stage24ArchiveFix01/STAGE24_FINAL_REMOTE_HEAD_VERIFICATION.md`；本修正分支 `fix/stage24-archive-fix-01` 的提交 SHA 不自引用写入本文档）
 - 正式归档报告：`experiments/Stage24OfficialArchive/STAGE24_OFFICIAL_ARCHIVE_REPORT.md`
 - 归档 Manifest：`experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_MANIFEST.json`
 - 本次归档最终状态：`ARCHIVE_COMPLETED_WITH_DISCLOSED_LIMITATIONS`

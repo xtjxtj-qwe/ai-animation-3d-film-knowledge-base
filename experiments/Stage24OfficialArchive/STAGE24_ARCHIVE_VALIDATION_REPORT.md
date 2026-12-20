@@ -44,3 +44,10 @@
 - 原始 Stage 24 资产未被修改：相对被审核 SHA 仅白名单状态文档与归档/审核/核实目录有差异。
 - 状态一致：入口 README、总索引、状态核实补充记录、归档报告对审核结论、被审核 SHA、审核 HEAD、归档分支与归档提交 SHA 的描述一致；不存在未回填占位（阶段 2 后）。
 - 结论：WP-04 回归验证通过；归档最终状态 `ARCHIVE_COMPLETED_WITH_DISCLOSED_LIMITATIONS`。
+
+## 5. 归档后证据修正复核（TASK-STAGE24-ARCHIVE-FIX-01）
+
+- 本次修正任务不回填任何提交自身的 SHA；第一阶段归档内容提交 `ebe4d408d339a29fbe5749613dafdecf2e9ce7c3` 与最终化前置提交/归档分支远程 HEAD `64695f2ce0a5394559ef5afaeb89d3544ab83136` 分开记录。
+- 远程归档分支 HEAD 的实际读取时间、读取方法、完整 40 位 SHA 与分支名见 `experiments/Stage24ArchiveFix01/STAGE24_FINAL_REMOTE_HEAD_VERIFICATION.md`。
+- Manifest 登记文件实际字节/SHA-256 与记录值逐项重算（172 条，零不匹配；Manifest 自身排除并保留无法自引用计算说明），详见 `experiments/Stage24ArchiveFix01/STAGE24_MANIFEST_CONSISTENCY_REPORT.md` 与 `STAGE24_MANIFEST_CONSISTENCY.json`。
+- 修正后的 Stage24 状态文档均指向独立远程 HEAD 核验报告；本任务未重新运行 Stage24 模型/浏览器/Blender/视频测试，历史审核与归档测试结果保持原披露，不冒充本轮新结果。

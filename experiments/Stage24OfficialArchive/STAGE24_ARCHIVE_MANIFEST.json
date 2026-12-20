@@ -1,5 +1,5 @@
 {
-  "manifest_schema": "stage24-official-archive-manifest-v1",
+  "manifest_schema": "stage24-official-archive-manifest-v2",
   "task_id": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
   "archive_date_local": "2026-12-20",
   "timezone": "Asia/Shanghai (UTC+8)",
@@ -12,27 +12,39 @@
     "archive/stage25-bridge-foundation-01": "0deb0e13a17fe498653f23408901c6418c5f27a3",
     "archive/stage35-ero-07": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
     "learning/bridge-foundation-01": "5429362daebf063a882e64a8dc5763cfd698e835",
-    "audit/stage24-independent-review-01": "3c21fccb8b9d364ef7ec46d9d0502424f729b111"
+    "audit/stage24-independent-review-01": "3c21fccb8b9d364ef7ec46d9d0502424f729b111",
+    "archive/stage24-bridge-foundation-01": "64695f2ce0a5394559ef5afaeb89d3544ab83136",
+    "learning/bridge-foundation-02": "7af74da443627712e10b94d992b08f886a38a01f",
+    "audit/stage24-status-verification-01": "91135816a9c46475521b7c9d4c33eec468550478"
   },
   "independent_review_conclusion": "ACCEPTED_WITH_DISCLOSED_LIMITATIONS",
   "final_archive_status": "ARCHIVE_COMPLETED_WITH_DISCLOSED_LIMITATIONS",
   "truthfulness_level": "STRUCTURE_VALIDATED",
   "archive_commit_sha": "ebe4d408d339a29fbe5749613dafdecf2e9ce7c3",
-  "final_archive_head": "第二阶段元数据同步提交（SHA 以远程归档分支实际 HEAD 为准）",
-  "generated_at_utc": "2026-12-20T04:31:43.100Z",
+  "final_archive_head": "64695f2ce0a5394559ef5afaeb89d3544ab83136",
+  "generated_at_utc": "2026-12-20T04:57:05.016Z",
   "manifest_path": "experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_MANIFEST.json",
   "hash_algorithm": "SHA-256",
   "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
-  "hash_basis": "Git staged blob canonical bytes; equals remote git show <commit>:<path> bytes after push, independent of local CRLF checkout",
-  "bytes_definition": "Git blob byte length",
+  "hash_basis": "Git staged index blob bytes for every registered path; externally equals remote git show <commit>:<path> bytes after push, independent of local CRLF checkout",
+  "bytes_definition": "Git blob byte length (staged index canonical bytes; equals git show <commit>:<path> bytes)",
   "category_definitions": {
     "stage24_original_course_asset": "Stage24 original course/model/parameter/test/validation/render assets from audited development SHA 7af74da443627712e10b94d992b08f886a38a01f; excludes the status READMEs modified for archive status. Not authored by this archive task.",
     "stage24_independent_review_asset": "Stage24 independent review reports/evidence/scripts from audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111 (60 files including review manifest); unmodified by this archive task.",
     "archive_status_revision_file": "Documents introduced/revised for archive status only (two stage entry READMEs, total index imported then Stage24-only edited, 3 imported unchanged historical status verification records, 1 new archive status supplement). Not original Stage24 course assets.",
-    "official_archive_report_and_evidence": "New reports, ledger, README, evidence JSON and scripts added under experiments/Stage24OfficialArchive/ by this archive task; never presented as original Stage24 course assets."
+    "official_archive_report_and_evidence": "New reports, ledger, README, evidence JSON and scripts added under experiments/Stage24OfficialArchive/ by this archive task; never presented as original Stage24 course assets.",
+    "archive_fix_readme": "README added by TASK-STAGE24-ARCHIVE-FIX-01 under experiments/Stage24ArchiveFix01/; archive-fix evidence, never original Stage24 course asset.",
+    "archive_fix_report_or_ledger": "Reports, verification records, audit tables or ledger added by TASK-STAGE24-ARCHIVE-FIX-01; archive-fix evidence, never original Stage24 course asset.",
+    "archive_fix_machine_readable_evidence": "Machine-readable JSON evidence produced by TASK-STAGE24-ARCHIVE-FIX-01 (disk audit, protection recheck, transfer hash check); archive-fix evidence.",
+    "archive_fix_evidence_file": "Text command-output evidence captured by TASK-STAGE24-ARCHIVE-FIX-01; archive-fix evidence.",
+    "archive_fix_script": "Audit/manifest scripts committed by TASK-STAGE24-ARCHIVE-FIX-01 for reproducibility.",
+    "transferred_legacy_evidence_file": "Historical predecessor Stage24 verification output originally created outside project drive, transferred byte-identically with SHA-256 verification during TASK-STAGE24-ARCHIVE-FIX-01. Historical evidence, not a new run in this fix task.",
+    "workspace_storage_policy_document": "Project-wide workspace/storage policy document added under 00_Overview by TASK-STAGE24-ARCHIVE-FIX-01 WP-B04; not a Stage24 course asset."
   },
   "excluded": [
-    "experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_MANIFEST.json (manifest self; bytes/SHA-256 computed externally after push in WP-07)"
+    "experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_MANIFEST.json (manifest self; cannot compute and embed its own SHA-256/bytes without self-reference; existing archive version is externally verifiable at Git commit 64695f2ce0a5394559ef5afaeb89d3544ab83136; fix-branch version hash is externally recorded after commit/push)",
+    "experiments/Stage24ArchiveFix01/STAGE24_MANIFEST_CONSISTENCY.json (machine-readable consistency result generated AFTER this manifest from this manifest; excluded to avoid manifest<->result circular hash dependence)",
+    "experiments/Stage24ArchiveFix01/STAGE24_MANIFEST_CONSISTENCY_REPORT.md (human-readable report derived from STAGE24_MANIFEST_CONSISTENCY.json and generated after this manifest; excluded to avoid circular dependence)"
   ],
   "summary": {
     "stage24_original_course_assets": {
@@ -57,25 +69,25 @@
     },
     "archive_status_revision_files": {
       "files": 7,
-      "bytes": 82442,
+      "bytes": 83305,
       "by_category": {
         "archive_status_revision_file": {
           "files": 7,
-          "bytes": 82442
+          "bytes": 83305
         }
       }
     },
     "official_archive_report_and_evidence": {
       "files": 12,
-      "bytes": 107084,
+      "bytes": 109948,
       "by_category": {
         "official_archive_readme": {
           "files": 1,
-          "bytes": 3075
+          "bytes": 3456
         },
         "official_archive_report_or_ledger": {
           "files": 6,
-          "bytes": 35917
+          "bytes": 38400
         },
         "official_archive_machine_readable_evidence": {
           "files": 2,
@@ -90,34 +102,104 @@
           "bytes": 31541
         }
       }
+    },
+    "stage24_archive_fix01_evidence": {
+      "files": 20,
+      "bytes": 143859,
+      "by_category": {
+        "archive_fix_readme": {
+          "files": 1,
+          "bytes": 2764
+        },
+        "archive_fix_report_or_ledger": {
+          "files": 6,
+          "bytes": 33081
+        },
+        "archive_fix_machine_readable_evidence": {
+          "files": 3,
+          "bytes": 25320
+        },
+        "archive_fix_evidence_file": {
+          "files": 3,
+          "bytes": 12513
+        },
+        "transferred_legacy_evidence_file": {
+          "files": 2,
+          "bytes": 23065
+        },
+        "archive_fix_script": {
+          "files": 4,
+          "bytes": 41839
+        },
+        "workspace_storage_policy_document": {
+          "files": 1,
+          "bytes": 5277
+        }
+      }
+    },
+    "all_registered": {
+      "files": 192,
+      "bytes": 14317087,
+      "by_stage_group": {
+        "stage24_original_course_assets": {
+          "files": 93,
+          "bytes": 11528455
+        },
+        "stage24_independent_review_assets": {
+          "files": 60,
+          "bytes": 2451520
+        },
+        "archive_status_revision_files": {
+          "files": 7,
+          "bytes": 83305
+        },
+        "official_archive_report_and_evidence": {
+          "files": 12,
+          "bytes": 109948
+        },
+        "stage24_archive_fix01_evidence": {
+          "files": 20,
+          "bytes": 143859
+        }
+      }
     }
   },
   "files": [
     {
       "path": "experiments/Stage24OfficialArchive/README.md",
-      "bytes": 3075,
-      "sha256": "03b5b146ae38a3632c1b9f85885d5af55ef91c90624eb2e7f475ebf6ea2213a5",
+      "bytes": 3456,
+      "sha256": "045443de9dfdec0decd2d23cac5953f732bdb8c67878a35bb80d0dc3782abc35",
       "category": "official_archive_readme",
       "asset_group": "directory_readme",
       "revision_type": null,
       "stage": "Stage24",
-      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
-      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
-      "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01 + TASK-STAGE24-ARCHIVE-FIX-01 final-head/manifest consistency revision",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true,
+      "original_bytes_before_fix": 3075,
+      "original_sha256_before_fix": "03b5b146ae38a3632c1b9f85885d5af55ef91c90624eb2e7f475ebf6ea2213a5",
+      "original_generated_at_utc": "2026-12-20T04:31:43.100Z",
+      "original_archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01"
     },
     {
       "path": "experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_VALIDATION_REPORT.md",
-      "bytes": 5520,
-      "sha256": "e5673e75e72515a4f0568e51a894375c08dc4242797fc24a96d111c7e88eea80",
+      "bytes": 6517,
+      "sha256": "1d8cbdce72ec0867c21762d8320b72b715cb1ad5ffdeba6a4104e686e0f73c62",
       "category": "official_archive_report_or_ledger",
       "asset_group": "archive_report_markdown",
       "revision_type": null,
       "stage": "Stage24",
-      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
-      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
-      "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01 + TASK-STAGE24-ARCHIVE-FIX-01 final-head/manifest consistency revision",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true,
+      "original_bytes_before_fix": 5520,
+      "original_sha256_before_fix": "e5673e75e72515a4f0568e51a894375c08dc4242797fc24a96d111c7e88eea80",
+      "original_generated_at_utc": "2026-12-20T04:31:43.100Z",
+      "original_archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01"
     },
     {
       "path": "experiments/Stage24OfficialArchive/STAGE24_EVIDENCE_LEDGER.md",
@@ -130,7 +212,8 @@
       "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24OfficialArchive/STAGE24_GAP_PRESERVATION_REPORT.md",
@@ -143,33 +226,44 @@
       "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24OfficialArchive/STAGE24_GIT_AND_PROTECTION_AUDIT.md",
-      "bytes": 6775,
-      "sha256": "bac6fb53d12ab804b93f16c5bde379514fa8cad6218f033ca106809b8f72ef9a",
+      "bytes": 7837,
+      "sha256": "4ddd50fbfcefe4263b36bee55fb918553a0a3cd3c706ca3de8639f734b5b1a39",
       "category": "official_archive_report_or_ledger",
       "asset_group": "archive_report_markdown",
       "revision_type": null,
       "stage": "Stage24",
-      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
-      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
-      "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01 + TASK-STAGE24-ARCHIVE-FIX-01 final-head/manifest consistency revision",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true,
+      "original_bytes_before_fix": 6775,
+      "original_sha256_before_fix": "bac6fb53d12ab804b93f16c5bde379514fa8cad6218f033ca106809b8f72ef9a",
+      "original_generated_at_utc": "2026-12-20T04:31:43.100Z",
+      "original_archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01"
     },
     {
       "path": "experiments/Stage24OfficialArchive/STAGE24_OFFICIAL_ARCHIVE_REPORT.md",
-      "bytes": 12662,
-      "sha256": "ba9644f25e4baa895b2f8fd02143b38887a064a867a1c044935d18486aab94a7",
+      "bytes": 13086,
+      "sha256": "98c1e18b1b23a56e1ca184cc85b31301e374f3189a5d42b784fffc76d6c3efcb",
       "category": "official_archive_report_or_ledger",
       "asset_group": "archive_report_markdown",
       "revision_type": null,
       "stage": "Stage24",
-      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
-      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
-      "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01 + TASK-STAGE24-ARCHIVE-FIX-01 final-head/manifest consistency revision",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true,
+      "original_bytes_before_fix": 12662,
+      "original_sha256_before_fix": "ba9644f25e4baa895b2f8fd02143b38887a064a867a1c044935d18486aab94a7",
+      "original_generated_at_utc": "2026-12-20T04:31:43.100Z",
+      "original_archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01"
     },
     {
       "path": "experiments/Stage24OfficialArchive/STAGE24_STATUS_HISTORY.md",
@@ -182,7 +276,8 @@
       "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24OfficialArchive/evidence/archive_commands_and_exit_codes.json",
@@ -195,7 +290,8 @@
       "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24OfficialArchive/evidence/archive_regression_checks.json",
@@ -208,7 +304,8 @@
       "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24OfficialArchive/evidence/archive_remote_refs_pre_push.txt",
@@ -221,7 +318,8 @@
       "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24OfficialArchive/scripts/collect_archive_evidence.mjs",
@@ -234,7 +332,8 @@
       "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24OfficialArchive/scripts/generate_archive_manifest.mjs",
@@ -247,7 +346,8 @@
       "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; based on audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     }
   ],
   "stage24_original_course_assets": [
@@ -262,7 +362,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/assets/stage24_model_dump.json",
@@ -275,7 +376,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/config/stage24_params.js",
@@ -288,7 +390,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/CSH_elevation.svg",
@@ -301,7 +404,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/CSH_plan.svg",
@@ -314,7 +418,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/CS_decomposition.svg",
@@ -327,7 +432,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/CS_elevation.svg",
@@ -340,7 +446,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/CS_plan.svg",
@@ -353,7 +460,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/CS_section.svg",
@@ -366,7 +474,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/LIB_elevation.svg",
@@ -379,7 +488,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/LIB_plan.svg",
@@ -392,7 +502,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/LIB_section.svg",
@@ -405,7 +516,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/SB_decomposition.svg",
@@ -418,7 +530,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/SB_elevation.svg",
@@ -431,7 +544,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/SB_plan.svg",
@@ -444,7 +558,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/SB_section.svg",
@@ -457,7 +572,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/SUB_decomposition.svg",
@@ -470,7 +586,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/SUB_elevation.svg",
@@ -483,7 +600,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/SUB_plan.svg",
@@ -496,7 +614,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/drawings/stage24/SUB_section.svg",
@@ -509,7 +628,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/knowledge/stage24/01_cable_stayed_modeling.md",
@@ -522,7 +642,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/knowledge/stage24/02_suspension_modeling.md",
@@ -535,7 +656,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/knowledge/stage24/03_substructure_bearings_foundations.md",
@@ -548,7 +670,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/knowledge/stage24/04_component_library_and_interfaces.md",
@@ -561,7 +684,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/knowledge/stage24/05_validation_truthfulness_and_roadmap.md",
@@ -574,7 +698,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/knowledge/stage24/06_sources_and_references.md",
@@ -587,7 +712,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/lessons/BRDG-05_CABLE_STAYED_BRIDGE.md",
@@ -600,7 +726,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/lessons/BRDG-06_SUSPENSION_BRIDGE.md",
@@ -613,7 +740,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/lessons/BRDG-07_SUBSTRUCTURE_BEARINGS_FOUNDATIONS.md",
@@ -626,7 +754,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/lessons/BRDG-08_BRIDGE_COMPONENT_MODELING.md",
@@ -639,7 +768,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_blender_check.log",
@@ -652,7 +782,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_browser_qa.log",
@@ -665,7 +796,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_check_drawings.log",
@@ -678,7 +810,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_document_check.log",
@@ -691,7 +824,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_export_model_dump.log",
@@ -704,7 +838,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_generate_drawings.log",
@@ -717,7 +852,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_hash_tests.log",
@@ -730,7 +866,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_model_checks.log",
@@ -743,7 +880,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_negative_tests.log",
@@ -756,7 +894,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_node_tests.log",
@@ -769,7 +908,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_variant_tests.log",
@@ -782,7 +922,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/logs/stage24_video.log",
@@ -795,7 +936,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/preview_concat.txt",
@@ -808,7 +950,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/stage24_validation_preview.mp4",
@@ -821,7 +964,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/CSH_standard_overview.png",
@@ -834,7 +978,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/CS_single_radial_overview.png",
@@ -847,7 +992,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/CS_standard_exploded.png",
@@ -860,7 +1006,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/CS_standard_front.png",
@@ -873,7 +1020,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/CS_standard_overview.png",
@@ -886,7 +1034,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/CS_standard_side.png",
@@ -899,7 +1048,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/CS_standard_top.png",
@@ -912,7 +1062,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/CS_three_towers_harp_overview.png",
@@ -925,7 +1076,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/CS_wide_overview.png",
@@ -938,7 +1090,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/LIB_standard_overview.png",
@@ -951,7 +1104,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/SB_explicit_hanger_overview.png",
@@ -964,7 +1118,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/SB_single_span_overview.png",
@@ -977,7 +1132,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/SB_standard_overview.png",
@@ -990,7 +1146,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/SB_wide_overview.png",
@@ -1003,7 +1160,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/SUB_standard_overview.png",
@@ -1016,7 +1174,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/renders/stage24/views/SUB_wide_piles_overview.png",
@@ -1029,7 +1188,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/src/core/stage24/cable_stayed.js",
@@ -1042,7 +1202,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/src/core/stage24/component_library.js",
@@ -1055,7 +1216,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/src/core/stage24/library_scene.js",
@@ -1068,7 +1230,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/src/core/stage24/model24.js",
@@ -1081,7 +1244,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/src/core/stage24/substructure.js",
@@ -1094,7 +1258,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/src/core/stage24/suspension.js",
@@ -1107,7 +1272,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/src/scenes/stage24.html",
@@ -1120,7 +1286,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/src/scenes/stage24_scene.js",
@@ -1133,7 +1300,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/src/validation/stage24_checks.js",
@@ -1146,7 +1314,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_blender_check.py",
@@ -1159,7 +1328,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_capture_scene.mjs",
@@ -1172,7 +1342,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_check_documents.mjs",
@@ -1185,7 +1356,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_check_drawings.mjs",
@@ -1198,7 +1370,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_export_model_dump.mjs",
@@ -1211,7 +1384,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_generate_drawings.mjs",
@@ -1224,7 +1398,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_hash_tests.mjs",
@@ -1237,7 +1412,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_make_preview_video.mjs",
@@ -1250,7 +1426,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_negative_tests.mjs",
@@ -1263,7 +1440,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_node_tests.mjs",
@@ -1276,7 +1454,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_run_model_checks.mjs",
@@ -1289,7 +1468,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/tests/stage24_variant_tests.mjs",
@@ -1302,7 +1482,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_blender_geometry_report.json",
@@ -1315,7 +1496,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_browser_qa_report.json",
@@ -1328,7 +1510,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_document_check_report.json",
@@ -1341,7 +1524,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_hash_test_results.json",
@@ -1354,7 +1538,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_model_structure_checks.json",
@@ -1367,7 +1552,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_negative_test_results.json",
@@ -1380,7 +1566,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_node_test_results.json",
@@ -1393,7 +1580,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_scene_screenshots.json",
@@ -1406,7 +1594,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_svg_drawing_manifest.json",
@@ -1419,7 +1608,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_svg_parameter_report.json",
@@ -1432,7 +1622,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_variant_test_results.json",
@@ -1445,7 +1636,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/BridgeFoundation01/validation/stage24_video_report.json",
@@ -1458,7 +1650,8 @@
       "archive_source": "learning/bridge-foundation-02@7af74da443627712e10b94d992b08f886a38a01f",
       "archive_version": "Stage24-development-audited-7af74da",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     }
   ],
   "stage24_independent_review_assets": [
@@ -1473,7 +1666,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/commands_and_exit_codes.json",
@@ -1486,7 +1680,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/environment.json",
@@ -1499,7 +1694,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/gap_audit.json",
@@ -1512,7 +1708,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/git_review_state.json",
@@ -1525,7 +1722,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/blender_independent_open.log",
@@ -1538,7 +1736,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_blender_check.py.log",
@@ -1551,7 +1750,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_capture_scene.mjs.log",
@@ -1564,7 +1764,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_check_documents.mjs.log",
@@ -1577,7 +1778,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_check_drawings.mjs.log",
@@ -1590,7 +1792,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_export_model_dump.mjs.log",
@@ -1603,7 +1806,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_generate_drawings.mjs.log",
@@ -1616,7 +1820,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_hash_tests.mjs.log",
@@ -1629,7 +1834,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_make_preview_video.mjs.log",
@@ -1642,7 +1848,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_negative_tests.mjs.log",
@@ -1655,7 +1862,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_node_tests.mjs.log",
@@ -1668,7 +1876,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_run_model_checks.mjs.log",
@@ -1681,7 +1890,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_variant_tests.mjs.log",
@@ -1694,7 +1904,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/model_counts_check.txt",
@@ -1707,7 +1918,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/protected_assets_audit.json",
@@ -1720,7 +1932,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/protection_diff_audit.json",
@@ -1733,7 +1946,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/remote_refs_before_push.json",
@@ -1746,7 +1960,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_blender_geometry_report.json",
@@ -1759,7 +1974,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_browser_qa_report.json",
@@ -1772,7 +1988,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_document_check_report.json",
@@ -1785,7 +2002,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_hash_test_results.json",
@@ -1798,7 +2016,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_model_structure_checks.json",
@@ -1811,7 +2030,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_negative_test_results.json",
@@ -1824,7 +2044,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_node_test_results.json",
@@ -1837,7 +2058,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_scene_screenshots.json",
@@ -1850,7 +2072,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_svg_drawing_manifest.json",
@@ -1863,7 +2086,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_svg_parameter_report.json",
@@ -1876,7 +2100,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_variant_test_results.json",
@@ -1889,7 +2114,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_video_report.json",
@@ -1902,7 +2128,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/screenshots/CS_standard_overview.png",
@@ -1915,7 +2142,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/screenshots/LIB_standard_overview.png",
@@ -1928,7 +2156,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/screenshots/SB_standard_overview.png",
@@ -1941,7 +2170,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/screenshots/SUB_standard_overview.png",
@@ -1954,7 +2184,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t10s.png",
@@ -1967,7 +2198,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t1s.png",
@@ -1980,7 +2212,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t20s.png",
@@ -1993,7 +2226,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t27s.png",
@@ -2006,7 +2240,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/stage23_hash_check.txt",
@@ -2019,7 +2254,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/stage23_protected_hashes.json",
@@ -2032,7 +2268,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/video_ffprobe.json",
@@ -2045,7 +2282,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/video_probe_summary.txt",
@@ -2058,7 +2296,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/evidence/wp07_status_conflict_audit.json",
@@ -2071,7 +2310,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/README.md",
@@ -2084,7 +2324,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/scripts/collect_evidence.mjs",
@@ -2097,7 +2338,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/scripts/generate_manifest.mjs",
@@ -2110,7 +2352,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/scripts/run_probes.mjs",
@@ -2123,7 +2366,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/STAGE24_BLENDER_THREEJS_VISUAL_AUDIT.md",
@@ -2136,7 +2380,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/STAGE24_CODE_AND_MODEL_AUDIT.md",
@@ -2149,7 +2394,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/STAGE24_COURSE_CONTENT_AUDIT.md",
@@ -2162,7 +2408,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/STAGE24_EVIDENCE_LEDGER.md",
@@ -2175,7 +2422,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/STAGE24_FINDINGS_REGISTER.md",
@@ -2188,7 +2436,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/STAGE24_GIT_AND_PROTECTION_AUDIT.md",
@@ -2201,7 +2450,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/STAGE24_INDEPENDENT_REVIEW_REPORT.md",
@@ -2214,7 +2464,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/STAGE24_REVIEW_MANIFEST.json",
@@ -2227,7 +2478,8 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24IndependentReview01/STAGE24_TEST_REPRODUCTION_REPORT.md",
@@ -2240,48 +2492,64 @@
       "archive_source": "audit/stage24-independent-review-01@3c21fccb8b9d364ef7ec46d9d0502424f729b111",
       "archive_version": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     }
   ],
   "archive_status_revision_files": [
     {
       "path": "experiments/BridgeFoundation01/README.md",
-      "bytes": 20215,
-      "sha256": "6d109302a2bf20d5aea2eac2bd8a596eabac1068f377f77b1dc72c2e285b1a7e",
+      "bytes": 20354,
+      "sha256": "c490d92c63a06d5c701d3ff197f15b4ce3f56398e1cb079a1ba71f7386eb2f61",
       "category": "archive_status_revision_file",
       "asset_group": "status_document",
       "revision_type": "modified_status_entry_readme",
       "stage": "Stage24",
-      "archive_source": "archive base 3c21fcc / dev 7af74da443627712e10b94d992b08f886a38a01f; WP-02 status revision",
-      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
-      "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "archive_source": "archive base 3c21fcc / dev 7af74da443627712e10b94d992b08f886a38a01f; WP-02 status revision; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01 + TASK-STAGE24-ARCHIVE-FIX-01 final-head/manifest consistency revision",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true,
+      "original_bytes_before_fix": 20215,
+      "original_sha256_before_fix": "6d109302a2bf20d5aea2eac2bd8a596eabac1068f377f77b1dc72c2e285b1a7e",
+      "original_generated_at_utc": "2026-12-20T04:31:43.100Z",
+      "original_archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01"
     },
     {
       "path": "experiments/BridgeFoundation01/knowledge/stage24/README.md",
-      "bytes": 4684,
-      "sha256": "a3c062f03c7d66f8e710b9e326a30d0400e140e83bf0595b80b8c0e5a2422cf9",
+      "bytes": 4823,
+      "sha256": "9f7d8a44d30ff678501d276d51d2ab98243a18f4b5987bd6b92950687e8934fa",
       "category": "archive_status_revision_file",
       "asset_group": "status_document",
       "revision_type": "modified_status_knowledge_readme",
       "stage": "Stage24",
-      "archive_source": "archive base 3c21fcc / dev 7af74da443627712e10b94d992b08f886a38a01f; WP-02 status revision",
-      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
-      "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "archive_source": "archive base 3c21fcc / dev 7af74da443627712e10b94d992b08f886a38a01f; WP-02 status revision; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01 + TASK-STAGE24-ARCHIVE-FIX-01 final-head/manifest consistency revision",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true,
+      "original_bytes_before_fix": 4684,
+      "original_sha256_before_fix": "a3c062f03c7d66f8e710b9e326a30d0400e140e83bf0595b80b8c0e5a2422cf9",
+      "original_generated_at_utc": "2026-12-20T04:31:43.100Z",
+      "original_archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01"
     },
     {
       "path": "experiments/BridgeFoundation01/BRDG_01_14_TOTAL_INDEX.md",
-      "bytes": 12736,
-      "sha256": "30766c5418eea469de2ec5ae46a2f18b8e24a27588ff04a65002304b325a9cd1",
+      "bytes": 13109,
+      "sha256": "5ac583cbf2525b8868d41a3596365aa673b764a1a836552b201a256d5a91a84c",
       "category": "archive_status_revision_file",
       "asset_group": "status_document",
       "revision_type": "imported_and_targeted_stage24_status_revision",
       "stage": "Stage24",
-      "archive_source": "source commit 0deb0e13a17fe498653f23408901c6418c5f27a3 (existing total index); introduced to archive branch and Stage24-only edited",
-      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
-      "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "archive_source": "source commit 0deb0e13a17fe498653f23408901c6418c5f27a3 (existing total index); introduced to archive branch and Stage24-only edited; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01 + TASK-STAGE24-ARCHIVE-FIX-01 final-head/manifest consistency revision",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true,
+      "original_bytes_before_fix": 12736,
+      "original_sha256_before_fix": "30766c5418eea469de2ec5ae46a2f18b8e24a27588ff04a65002304b325a9cd1",
+      "original_generated_at_utc": "2026-12-20T04:31:43.100Z",
+      "original_archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01"
     },
     {
       "path": "experiments/Stage24StatusVerification/README.md",
@@ -2294,7 +2562,8 @@
       "archive_source": "audit/stage24-status-verification-01@91135816a9c46475521b7c9d4c33eec468550478",
       "archive_version": "historical record imported unchanged",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24StatusVerification/STAGE24_EVIDENCE_LEDGER.md",
@@ -2307,7 +2576,8 @@
       "archive_source": "audit/stage24-status-verification-01@91135816a9c46475521b7c9d4c33eec468550478",
       "archive_version": "historical record imported unchanged",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md",
@@ -2320,21 +2590,326 @@
       "archive_source": "audit/stage24-status-verification-01@91135816a9c46475521b7c9d4c33eec468550478",
       "archive_version": "historical record imported unchanged",
       "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": false
     },
     {
       "path": "experiments/Stage24StatusVerification/STAGE24_ARCHIVE_STATUS_SUPPLEMENT.md",
-      "bytes": 3437,
-      "sha256": "0b52b3cb3ef9e0356a96fbff94dfff96c7cd6d2a3ca54f655f96545ccf13a167",
+      "bytes": 3649,
+      "sha256": "700da08c39d084841c1b363637a36a31a223ae795a5cfa596c53d0fc85fc19cb",
       "category": "archive_status_revision_file",
       "asset_group": "status_document",
       "revision_type": "new_archive_status_supplement",
       "stage": "Stage24",
-      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; references audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
-      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
-      "generated_at_utc": "2026-12-20T04:31:43.100Z",
-      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)"
+      "archive_source": "TASK-STAGE24-OFFICIAL-ARCHIVE-01; references audit HEAD 3c21fccb8b9d364ef7ec46d9d0502424f729b111; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136; final SHA/byte/hash consistency revision by TASK-STAGE24-ARCHIVE-FIX-01 on fix/stage24-archive-fix-01 based on 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01 + TASK-STAGE24-ARCHIVE-FIX-01 final-head/manifest consistency revision",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true,
+      "original_bytes_before_fix": 3437,
+      "original_sha256_before_fix": "0b52b3cb3ef9e0356a96fbff94dfff96c7cd6d2a3ca54f655f96545ccf13a167",
+      "original_generated_at_utc": "2026-12-20T04:31:43.100Z",
+      "original_archive_version": "TASK-STAGE24-OFFICIAL-ARCHIVE-01"
     }
   ],
-  "manifest_self_note": "Manifest 自身不列入 files；提交推送后由 WP-07 自检从远程 blob 独立计算并记录字节数与 SHA-256。"
+  "manifest_self_note": "Manifest 自身不列入任何行数组；无法在自身内部嵌入自身 SHA-256/字节数。归档分支版本的 Manifest 位于提交 64695f2ce0a5394559ef5afaeb89d3544ab83136，可由远程外部计算；本修正分支 Manifest 与两份一致性输出由外部 WP-07 检查计算并记录，不在提交内部伪造自身或后续提交 SHA。",
+  "stage24_archive_fix01_evidence": [
+    {
+      "path": "experiments/Stage24ArchiveFix01/README.md",
+      "bytes": 2764,
+      "sha256": "c56d6599a0bd8a3743e5fb96a9db43d7e78c09694870b9ec5ea139325490add9",
+      "category": "archive_fix_readme",
+      "asset_group": "fix_directory_readme",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_ARCHIVE_FIX_REPORT.md",
+      "bytes": 6910,
+      "sha256": "1708ceb47f2096ced6ea487898298580f766f252cfdd061166a964cf0d9603d2",
+      "category": "archive_fix_report_or_ledger",
+      "asset_group": "fix_report_markdown",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_DISK_AUDIT.json",
+      "bytes": 16640,
+      "sha256": "82e6dcf118619ac09ae4536eae5b019673c51bc0c6ee6f6690d243ee1f0c7941",
+      "category": "archive_fix_machine_readable_evidence",
+      "asset_group": "fix_audit_json",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_DISK_AUDIT_REPORT.md",
+      "bytes": 7185,
+      "sha256": "26ca3acb607b749b850d3ae817552e3bb1480486aa35903f81b9dad1ccf70e57",
+      "category": "archive_fix_report_or_ledger",
+      "asset_group": "fix_report_markdown",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_EVIDENCE_LEDGER.md",
+      "bytes": 6392,
+      "sha256": "66e840e6acd8536c6263ccf9d2bcacd6f36f92fafd717118d1bc80192d4b44e5",
+      "category": "archive_fix_report_or_ledger",
+      "asset_group": "fix_report_markdown",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_FINAL_REMOTE_HEAD_VERIFICATION.md",
+      "bytes": 3420,
+      "sha256": "f716f56345203efc385257b8873f7066223bfe20cb79b9b41419ed71143e1d8a",
+      "category": "archive_fix_report_or_ledger",
+      "asset_group": "fix_report_markdown",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_PROTECTION_RECHECK.md",
+      "bytes": 4882,
+      "sha256": "5640405e53a849e2321a19be6e1cf45fa278545c816ce3cbef963ea3109d50fa",
+      "category": "archive_fix_report_or_ledger",
+      "asset_group": "fix_report_markdown",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_STORAGE_POLICY_VALIDATION.md",
+      "bytes": 4292,
+      "sha256": "b2b375c520311f2038953f3b892e772f09b02786f1a471ed1080cf668b543650",
+      "category": "archive_fix_report_or_ledger",
+      "asset_group": "fix_report_markdown",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/evidence/archive_branch_lineage.txt",
+      "bytes": 796,
+      "sha256": "dc1ca3a67e75f4d1ba4bd819b6663c0c445a074422a66d17df0453626d160065",
+      "category": "archive_fix_evidence_file",
+      "asset_group": "fix_evidence_text",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/evidence/legacy_external/stage24-archive-remote-verify.json",
+      "bytes": 16007,
+      "sha256": "d65840ef282f47f2bbce64b72d75256b873cddc14b7198f11142fa40c9e95613",
+      "category": "transferred_legacy_evidence_file",
+      "asset_group": "historical_external_verification_output",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "Historical Stage24 predecessor verification output transferred from E: drive to project drive by TASK-STAGE24-ARCHIVE-FIX-01; hash-verified transfer, not newly executed in this fix task",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/evidence/legacy_external/stage24-remote-verify.json",
+      "bytes": 7058,
+      "sha256": "d31e9fc9c96ff2091655d61d27bdf0c02ef280c1db92a53d552894ea71ca17a4",
+      "category": "transferred_legacy_evidence_file",
+      "asset_group": "historical_external_verification_output",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "Historical Stage24 predecessor verification output transferred from E: drive to project drive by TASK-STAGE24-ARCHIVE-FIX-01; hash-verified transfer, not newly executed in this fix task",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/evidence/protection_recheck.json",
+      "bytes": 7682,
+      "sha256": "78cfc950c3aa2c9de2af2253aaada39730cb6519890e1a1643aef1bcd267a1c2",
+      "category": "archive_fix_machine_readable_evidence",
+      "asset_group": "fix_evidence_json",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/evidence/remote_heads_read.txt",
+      "bytes": 356,
+      "sha256": "a7c6c3cb209d846105c0d255581e5e44ac709ee10912a1d10f8926c83295bbe1",
+      "category": "archive_fix_evidence_file",
+      "asset_group": "fix_evidence_text",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/evidence/remote_heads_refresh.txt",
+      "bytes": 11361,
+      "sha256": "b907c092780abf16834651bf43852908c614b1cfa906887da0747d5fe2ba96cc",
+      "category": "archive_fix_evidence_file",
+      "asset_group": "fix_evidence_text",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/evidence/transfer_hash_check.json",
+      "bytes": 998,
+      "sha256": "d9db7d89eed9f2fd4750351ed8dc2b44707b50191b09e7a61b261ed4684f118f",
+      "category": "archive_fix_machine_readable_evidence",
+      "asset_group": "fix_evidence_json",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/scripts/generate_fix_manifest.mjs",
+      "bytes": 13764,
+      "sha256": "40d8cf345b1ea969f375b12259bb7f3c64adda96b3033d74a88a17a9ed0b86a9",
+      "category": "archive_fix_script",
+      "asset_group": "reproducible_audit_or_manifest_script",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/scripts/verify_manifest_consistency.mjs",
+      "bytes": 10569,
+      "sha256": "2ab42107fc146cc9cafe70853e1fe84bf165c5f083f14aa1d78a1f376ee001bc",
+      "category": "archive_fix_script",
+      "asset_group": "reproducible_audit_or_manifest_script",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/scripts/verify_protection.mjs",
+      "bytes": 8267,
+      "sha256": "79f87bf6c92fac4c8e527e724cb95f8c31f6b0a916bf6eeb2513a3160b3a38e8",
+      "category": "archive_fix_script",
+      "asset_group": "reproducible_audit_or_manifest_script",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "experiments/Stage24ArchiveFix01/scripts/write_disk_audit.mjs",
+      "bytes": 9239,
+      "sha256": "bce9519f77d37796f61319c36432ea25f2d512c5546914a23ad08a359b113b7f",
+      "category": "archive_fix_script",
+      "asset_group": "reproducible_audit_or_manifest_script",
+      "revision_type": null,
+      "stage": "Stage24-archive-fix",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01; branch fix/stage24-archive-fix-01 based on archive HEAD 64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    },
+    {
+      "path": "00_Overview/AGENT_WORKSPACE_STORAGE_POLICY.md",
+      "bytes": 5277,
+      "sha256": "ec4d7701a6e9c11f0e7f740845976acea7610974c203640ce56c83c63a28a0b0",
+      "category": "workspace_storage_policy_document",
+      "asset_group": "project_workspace_policy",
+      "revision_type": null,
+      "stage": "Project-wide",
+      "archive_source": "TASK-STAGE24-ARCHIVE-FIX-01 WP-B04; workspace storage policy for all subsequent Agent tasks",
+      "archive_version": "TASK-STAGE24-ARCHIVE-FIX-01",
+      "generated_at_utc": "2026-12-20T04:57:05.016Z",
+      "hash_method": "SHA-256 over Git blob canonical bytes (LF-normalized text, binary unchanged)",
+      "fix_task_modified": true
+    }
+  ],
+  "fix_task_id": "TASK-STAGE24-ARCHIVE-FIX-01",
+  "archive_source": "archive/stage24-bridge-foundation-01@64695f2ce0a5394559ef5afaeb89d3544ab83136",
+  "archive_content_commit_sha": "ebe4d408d339a29fbe5749613dafdecf2e9ce7c3",
+  "finalization_predecessor_commit_sha": "64695f2ce0a5394559ef5afaeb89d3544ab83136",
+  "archive_commit_sha_semantics": "First-stage archive content commit ebe4d408d339a29fbe5749613dafdecf2e9ce7c3; NOT the final archive branch HEAD and NOT used as final_archive_head.",
+  "final_archive_head_semantics": "Verified remote HEAD of archive/stage24-bridge-foundation-01; this is the second-stage finalization/metadata-sync commit (child of archive content commit ebe4d40...), verified externally in experiments/Stage24ArchiveFix01/STAGE24_FINAL_REMOTE_HEAD_VERIFICATION.md.",
+  "archive_branch_remote_head_verified_sha": "64695f2ce0a5394559ef5afaeb89d3544ab83136",
+  "archive_branch_remote_head_verification_report": "experiments/Stage24ArchiveFix01/STAGE24_FINAL_REMOTE_HEAD_VERIFICATION.md",
+  "fix_branch": "fix/stage24-archive-fix-01",
+  "fix_branch_base_sha": "64695f2ce0a5394559ef5afaeb89d3544ab83136",
+  "fix_branch_final_head_policy": "The fix commit SHA is not written inside files of the same commit to avoid Git self-reference; it is verified and recorded externally after push, never fabricated inside this manifest.",
+  "manifest_consistency_result_path": "experiments/Stage24ArchiveFix01/STAGE24_MANIFEST_CONSISTENCY.json",
+  "original_manifest_generated_at_utc": "2026-12-20T04:55:32.053Z",
+  "fix_manifest_generated_at_utc": "2026-12-20T04:57:05.016Z",
+  "all_registered_file_count": 192,
+  "all_registered_total_bytes": 14317087,
+  "fix_update_note": "TASK-STAGE24-ARCHIVE-FIX-01 recalculated every registered file byte length and SHA-256 from staged Git index blobs after authorized archive-status/evidence edits. Historical test logs/results were NOT rerun or rewritten; only documentation/evidence metadata changed. Rows with fix_task_modified=true record their pre-fix bytes/SHA-256 explicitly. Original course and independent review arrays remain byte-identical to archive HEAD 64695f2."
 }
