@@ -148,7 +148,8 @@ import hashlib, json, pathlib, subprocess
 root = pathlib.Path('experiments/Stage36CurriculumDesign')
 m = json.loads((root/'EVIDENCE_MANIFEST.json').read_text(encoding='utf-8'))
 for f in m['files']:
-    blob = subprocess.run(['git','show','HEAD:'+str(root/f['path'])], capture_output=True).stdout
+    git_path = (root/f['path']).as_posix()
+    blob = subprocess.run(['git','show','HEAD:'+git_path], capture_output=True).stdout
     assert hashlib.sha256(blob).hexdigest() == f['sha256'], f['path']
 print('blob-vs-manifest: PASS; files=%d' % len(m['files']))
 PY
