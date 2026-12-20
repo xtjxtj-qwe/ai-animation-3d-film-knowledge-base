@@ -2,9 +2,9 @@
 
 - 任务：`TASK-STAGE36-CURRICULUM-DESIGN-AND-LAUNCH-PACKAGE-01`
 - 日期：2026-12-20（Asia/Shanghai）
-- 分支：`audit/stage36-curriculum-design-fix-03`（当前收尾分支）
+- 分支：`audit/stage36-curriculum-design-fix-04`（当前收尾分支）
 - 原始基线：`audit/stage36-pipeline-validation-01` @ `2ac7c296322306a7f76da6579b0fc13f21913a46`
-- 本轮基线：`audit/stage36-curriculum-design-fix-02` @ `837f48eeeb14ea067d19c23a1f2ac440c5bd5118`
+- 本轮基线：`audit/stage36-curriculum-design-fix-03` @ `82a999df8ba3e92dbd67fabb9114770a2eb927a4`
 - 输出目录：`experiments/Stage36CurriculumDesign/`
 
 ---
@@ -21,7 +21,7 @@
 
 ---
 
-## 2. 交付文件清单（16 项）
+## 2. 交付文件清单（17 项）
 
 | # | 文件 | 内容 | 对应工作包 |
 |---|---|---|---|
@@ -41,8 +41,11 @@
 | 14 | `FIX01_CONSISTENCY_SCAN.md` | 全目录交叉一致性扫描报告（课程/模块/学时、P0–P8↔L01–L10、波次、版本、作品规格、TV 13/13 NOT_RUN、五级等级、台账 45/9/3、Remotion 许可、存储预算、CONDITIONAL GO；含 FIX-02 复核与 F-04 检查项） | FIX-01 / FIX-02 |
 | 15 | `FIX02_REPORT.md` | `TASK-STAGE36-CURRICULUM-DESIGN-FIX-02` 修正报告：F-04 每波次入库分级预算修正前后对照、修改文件清单、13 项一致性扫描、Manifest 重建与验证、Git 保护检查、结论 | FIX-02 |
 | 16 | `FIX03_REPORT.md` | `TASK-STAGE36-CURRICULUM-DESIGN-FIX-03` 修正报告：F-05 README 文件清单与 F-06 启动申请状态修正前后对照、全目录一致性复核、README 实际文件数量、Manifest 验证命令/结果/退出码、Git 保护检查、未解决问题与限制 | FIX-03 |
+| 17 | `FIX04_REPORT.md` | `TASK-STAGE36-CURRICULUM-DESIGN-FIX-04` 修正报告：F-07 启动申请文件数量口径修正、数量冲突处理说明、全目录一致性复核、Manifest 重建与独立验证、Git 保护检查、结论与限制 | FIX-04 |
 
-**数量口径（实测目录扫描，三者一致）**：目录内实际文件 **16 个** = 本清单 **16 项** = `EVIDENCE_MANIFEST.json` 入表 **15 个文件 + Manifest 自身 1 个**。Manifest 不含自身哈希，故入表数比目录总数少 1。
+**数量口径（实测目录扫描，三者一致）**：目录内实际文件 **17 个** = 本清单 **17 项** = `EVIDENCE_MANIFEST.json` 入表 **16 个文件 + Manifest 自身 1 个**。Manifest 不含自身哈希，故入表数比目录总数少 1。
+
+**启动时点构成**：核心课程设计文档 **11 份**（含 `README.md`）+ 修正与审核报告 **5 份**（`FIX01_REPORT.md`、`FIX01_CONSISTENCY_SCAN.md`、`FIX02_REPORT.md`、`FIX03_REPORT.md`、`FIX04_REPORT.md`）+ Manifest **1 份** = **17 份**。
 
 ---
 
@@ -57,7 +60,8 @@
 7. `FIX01_REPORT.md` + `FIX01_CONSISTENCY_SCAN.md`（FIX-01 修正结果与全目录一致性扫描，含 FIX-02 复核）
 8. `FIX02_REPORT.md`（F-04 每波次入库分级预算修正与验证）
 9. `FIX03_REPORT.md`（F-05 README 清单与 F-06 启动申请状态收尾、最终一致性复核与验证）
-10. `EVIDENCE_MANIFEST.json`（哈希校验）
+10. `FIX04_REPORT.md`（F-07 启动申请文件数量口径修正与最终一致性复核）
+11. `EVIDENCE_MANIFEST.json`（哈希校验）
 
 ---
 
@@ -89,8 +93,8 @@
 | 历史 GAP | 未修改（`00_Overview/GAPS.md` 哈希与基线一致） |
 | Stage36 正式开发分支 | **未创建** |
 | Stage36 正式课程/模型/视频制作 | **未开始** |
-| 任务分支 | `audit/stage36-curriculum-design-fix-03`（基于 `audit/stage36-curriculum-design-fix-02` @ `837f48eeeb14ea067d19c23a1f2ac440c5bd5118` 的 F-05/F-06 收尾修正）；推送后停止等待独立审核 |
-| 新增文件范围 | 仅 `experiments/Stage36CurriculumDesign/` 下 16 个文件（原 12 个 + FIX-01 新增 2 个 + FIX-02 新增 1 个 + FIX-03 新增 1 个） |
+| 任务分支 | `audit/stage36-curriculum-design-fix-04`（基于 `audit/stage36-curriculum-design-fix-03` @ `82a999df8ba3e92dbd67fabb9114770a2eb927a4` 的 F-07 数量口径修正）；推送后停止等待独立审核 |
+| 新增文件范围 | 仅 `experiments/Stage36CurriculumDesign/` 下 17 个文件（原 12 个 + FIX-01 新增 2 个 + FIX-02 新增 1 个 + FIX-03 新增 1 个 + FIX-04 新增 1 个） |
 | 其他磁盘写入 | 无（全部工作树/临时/日志在 G 盘项目根内） |
 
 ---
@@ -103,11 +107,12 @@
 
 ---
 
-## 7. 修正记录（FIX-01 / FIX-02 / FIX-03）
+## 7. 修正记录（FIX-01 / FIX-02 / FIX-03 / FIX-04）
 
 - 基线：`audit/stage36-curriculum-design-01` @ `c221d4caa788b3276b1a2cdbfccdbd9a683b87af`；修正分支：`audit/stage36-curriculum-design-fix-01`。
 - 本目录文档已按独立审核 F-01 / F-02 / F-03 修正：学时统一 **28.0 学时**（M5 不单列学时）、存储预算统一 **预警线 3.2 GB / 峰值硬上限 3.5 GB / 长期保留 0.3–1.0 GB（硬上限 1.2 GB）/ G 盘可用 ≥10 GB**、Remotion 4.0.550 依赖许可证清单按包区分（核心三包为 Remotion License，`@remotion/three` 为 MIT）。
 - 逐项修正结果、前后差异表、Manifest 验证与 Git 保护检查见 `FIX01_REPORT.md`；全目录一致性扫描见 `FIX01_CONSISTENCY_SCAN.md`。
 - FIX-02（F-04）：每波次新增入库统一为分级预算——目标 ≤ 0.4 GB / > 0.4 GB 预警并审核 / 绝对硬上限 0.6 GB / > 0.6 GB 暂停并申请调整；详见 `STORAGE_AND_RESOURCE_BUDGET.md` §3.3 与 `FIX02_REPORT.md`。
 - FIX-03（F-05 / F-06）：README 文件清单更新为实际 16 项（补入 `FIX02_REPORT.md`、`FIX03_REPORT.md`）、阅读顺序纳入 FIX-02/FIX-03 报告；启动申请第 9 节状态更新为"主体设计完成 → FIX-01 → FIX-02 → FIX-03 收尾与独立审核"的准确阶段历史。详见 `FIX03_REPORT.md`。
+- FIX-04（F-07）：启动申请 §2 第 10 项数量口径改为"11 份核心课程设计文档（含 README）+ 5 份修正与审核报告（FIX-01、FIX-01 一致性扫描、FIX-02、FIX-03、FIX-04）+ 1 份 Manifest = 17 个文件"；新增 `FIX04_REPORT.md` 并同步 README 清单、阅读顺序与 Manifest。FIX-03 阶段历史与 CONDITIONAL GO 结论不变。详见 `FIX04_REPORT.md`。
 - 本修正不改变 Stage36 启动申请结论（仍为 **CONDITIONAL GO**）；CONDITIONAL GO 只是启动建议，不是用户授权，Stage36 正式开发仍未启动。

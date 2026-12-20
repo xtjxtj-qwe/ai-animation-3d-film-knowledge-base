@@ -36,7 +36,7 @@
 | 7 | 资产台账 | **完成** | 57 条 = 45 VERIFIED / 9 PENDING / 3 REJECTED + 5 条验证专用资产（独立统计）；Remotion 许可条件已记录（`REM-LIC-001`，带条件 VERIFIED，非无条件许可） |
 | 8 | 版本基线锁定 | **完成** | `TECHNICAL_ARCHITECTURE.md` §1：Blender 4.5.10、Cycles CPU 基线、Three.js r160(0.160.0)、Remotion 4.0.550、Node 22.23.2、React 18.3.1、TS 5.6.3、FFmpeg 9.1、Python 3.13.16 |
 | 9 | 存储治理与预算 | **完成** | `STORAGE_AND_RESOURCE_BUDGET.md`；G 盘唯一位置；实测项目根 84 MB、G 盘 20 GB 可用；统一预算：预警线 3.2 GB、工作树峰值硬上限 3.5 GB、长期保留 0.3–1.0 GB（硬上限 1.2 GB）、每波次新增入库分级（目标 ≤ 0.4 GB / > 0.4 GB 预警审核 / 硬上限 0.6 GB / > 0.6 GB 暂停申请调整）、G 盘可用 ≥10 GB |
-| 10 | 课程设计 / 路线 / 项目规格 / 技术架构 / 教学方法 / 资产计划 / 验收矩阵 / 风险登记 | **完成** | 本交付目录 11 份文档 + Manifest |
+| 10 | 课程设计 / 路线 / 项目规格 / 技术架构 / 教学方法 / 资产计划 / 验收矩阵 / 风险登记 | **完成** | 本交付目录共 **17 个文件**：核心课程设计文档 **11 份**（含 `README.md`）、修正与审核报告 **5 份**（`FIX01_REPORT.md`、`FIX01_CONSISTENCY_SCAN.md`、`FIX02_REPORT.md`、`FIX03_REPORT.md`、`FIX04_REPORT.md`）、`EVIDENCE_MANIFEST.json` **1 份**；Manifest 入表 16 个文件 + 自身 1 个 |
 | 11 | 历史保护 | **本任务保持** | `main` @ `2e090561…`、Stage24/25/35 归档 SHA 未变；GAP 未改；无正式开发分支 |
 
 ---
