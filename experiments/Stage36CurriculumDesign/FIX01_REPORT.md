@@ -19,7 +19,7 @@
 | F-02 存储预算硬上限 | **RESOLVED** | 统一 **预警线 3.2 GB / 峰值硬上限 3.5 GB / 长期保留 0.3–1.0 GB（硬上限 1.2 GB）/ G 盘可用 ≥10 GB**；交付文档中 `4 GB`、`12 GB`、`80%` 旧表述残留 0 处（仅本报告/扫描报告作历史值引用）；峰值统计口径明确；G 盘唯一写入、禁止转移其他磁盘 |
 | F-03 Remotion 依赖许可证清单 | **RESOLVED** | 新增 8 包逐包许可证清单；核心三包（`remotion`/`@remotion/cli`/`@remotion/renderer`）= Remotion License（非 MIT/Apache）；`@remotion/three` = MIT（不改变运行时约束）；Free License 资格/个人商业视频制作/4.0 与 5.0 不可混用/C3/`REM-LIC-001` 带条件/非法律意见 全部写入 |
 | 全目录交叉一致性（12 项） | **12/12 PASS** | `FIX01_CONSISTENCY_SCAN.md` |
-| Manifest 重建与验证 | **PASS** | 13 个文件入表（除 Manifest 自身），`225387` 字节，逐文件 SHA-256 独立复算一致 |
+| Manifest 重建与验证 | **PASS** | 13 个文件入表（除 Manifest 自身），`225513` 字节，逐文件 SHA-256 独立复算一致 |
 | `git diff --check` | **PASS（退出码 0）** | 无空白错误 |
 | Git 保护检查 | **PASS** | 受保护引用 SHA 未变；仅修改 `experiments/Stage36CurriculumDesign/`；GAPS blob 未变；无正式开发分支/目录 |
 | 启动申请结论 | **未改变：CONDITIONAL GO** | 非已批准、非已启动；即使 FIX-01 审核通过也不代表获得启动授权 |
@@ -214,7 +214,7 @@
 | 重建方式 | 对 `experiments/Stage36CurriculumDesign/` 全部文件按 LF 规范化字节重新计算字节数与 SHA-256，更新 `EVIDENCE_MANIFEST.json` |
 | Manifest 入表文件数 | **13**（除 Manifest 自身；含 11 份原文档 + `FIX01_REPORT.md` + `FIX01_CONSISTENCY_SCAN.md`） |
 | 目录实际文件数 | **14**（13 + `EVIDENCE_MANIFEST.json`） |
-| 入表总字节数 | **`225387`** |
+| 入表总字节数 | **`225513`** |
 | 分类统计 | 与逐文件分类累加一致（校验脚本断言） |
 | 验证方法 | 独立脚本逐文件读取实际字节 → 计算 SHA-256 → 与 Manifest 的 `path`/`bytes`/`sha256` 比对；并校验文件清单与目录实际文件集合一致（无遗漏、无多余）；非仅 JSON 解析 |
 | 验证结果 | **PASS 13/13**（0 缺失、0 多余、0 字节不符、0 哈希不符） |
@@ -241,8 +241,8 @@
 |---|---|
 | 修正分支 | `audit/stage36-curriculum-design-fix-01` |
 | 基线 | `c221d4caa788b3276b1a2cdbfccdbd9a683b87af` |
-| 主体修正提交 | `__FIX_COMMIT__` |
-| 最终 HEAD（SHA 回填提交） | 以分支最新提交为准（本报告回填后生成的回填提交） |
+| 主体修正提交 | `434e21ead38cea69b7b4232abe66b1b5299e8fb6` |
+| 最终 HEAD（SHA 回填提交） | 回填 `434e21ead38cea69b7b4232abe66b1b5299e8fb6` 并重建 Manifest 后的分支最新提交（本报告内无法自含该提交 SHA；最终 HEAD 以分支 HEAD 为准） |
 
 ### 8.3 变更范围与保护断言
 
