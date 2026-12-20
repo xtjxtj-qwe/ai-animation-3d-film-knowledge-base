@@ -1,0 +1,584 @@
+{
+  "schema": "stage24-official-archive-regression-v1",
+  "task_id": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
+  "generated_at_utc": "2026-12-20T04:29:26.645Z",
+  "timezone": "Asia/Shanghai (UTC+8)",
+  "worktree": "E:\\stage24-archive01-wt",
+  "branch": "archive/stage24-bridge-foundation-01",
+  "head": "3c21fccb8b9d364ef7ec46d9d0502424f729b111",
+  "expected": {
+    "archive_branch": "archive/stage24-bridge-foundation-01",
+    "archive_base_audit_sha": "3c21fccb8b9d364ef7ec46d9d0502424f729b111",
+    "audited_dev_sha": "7af74da443627712e10b94d992b08f886a38a01f",
+    "development_baseline": "5429362daebf063a882e64a8dc5763cfd698e835",
+    "status_verification_sha": "91135816a9c46475521b7c9d4c33eec468550478",
+    "stage25_archive_sha": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+    "stage35_archive_sha": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+    "main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+    "stage23_archive_sha": "5429362daebf063a882e64a8dc5763cfd698e835"
+  },
+  "mode": "stage1_staged_allow_pending",
+  "summary": {
+    "total": 27,
+    "passed": 27,
+    "failed": 0,
+    "ok": true
+  },
+  "checks": [
+    {
+      "id": "R01",
+      "name": "当前位于归档分支且基于独立审核 HEAD 派生",
+      "ok": true,
+      "detail": "branch=archive/stage24-bridge-foundation-01 head=3c21fccb8b9d364ef7ec46d9d0502424f729b111 auditAncestor=true"
+    },
+    {
+      "id": "R02",
+      "name": "归档提交链从审核 HEAD 直接派生（当前尚无提交或首提交父提交=审核HEAD）",
+      "ok": true,
+      "detail": "commitsSinceAudit=0 firstParent=null"
+    },
+    {
+      "id": "B01",
+      "name": "远程开发分支 learning/bridge-foundation-02 SHA 精确匹配",
+      "ok": true,
+      "detail": "7af74da443627712e10b94d992b08f886a38a01f"
+    },
+    {
+      "id": "B02",
+      "name": "远程独立审核分支 audit/stage24-independent-review-01 SHA 精确匹配",
+      "ok": true,
+      "detail": "3c21fccb8b9d364ef7ec46d9d0502424f729b111"
+    },
+    {
+      "id": "B03",
+      "name": "远程 main SHA 精确匹配",
+      "ok": true,
+      "detail": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f"
+    },
+    {
+      "id": "B04",
+      "name": "远程 Stage25 归档分支 SHA 精确匹配",
+      "ok": true,
+      "detail": "0deb0e13a17fe498653f23408901c6418c5f27a3"
+    },
+    {
+      "id": "B05",
+      "name": "远程 Stage35 归档分支 SHA 精确匹配",
+      "ok": true,
+      "detail": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0"
+    },
+    {
+      "id": "B06",
+      "name": "远程 Stage23 原归档分支学习基线 SHA 精确匹配",
+      "ok": true,
+      "detail": "5429362daebf063a882e64a8dc5763cfd698e835"
+    },
+    {
+      "id": "B07",
+      "name": "远程状态核实分支 SHA 精确匹配",
+      "ok": true,
+      "detail": "91135816a9c46475521b7c9d4c33eec468550478"
+    },
+    {
+      "id": "B08",
+      "name": "未创建 Stage36 远程分支",
+      "ok": true,
+      "detail": "stage36Refs=[]"
+    },
+    {
+      "id": "P01",
+      "name": "相对被审核 SHA 仅允许的状态文档/审核资产/归档证据路径变化",
+      "ok": true,
+      "detail": "diffCount=79 unexpected=[]"
+    },
+    {
+      "id": "P02",
+      "name": "Stage24 原始模型/课程/参数/Blender/视频/截图与独立审核资产未被修改",
+      "ok": true,
+      "detail": "unexpectedNonAdded=[]"
+    },
+    {
+      "id": "P03",
+      "name": "独立审核 Manifest 59 文件在归档树中字节与 SHA-256 全部一致",
+      "ok": true,
+      "detail": "files=59 mismatches=0"
+    },
+    {
+      "id": "P04",
+      "name": "独立审核 Manifest 自身字节与 SHA-256 与远程审核记录一致",
+      "ok": true,
+      "detail": "{\"path\":\"experiments/Stage24IndependentReview01/STAGE24_REVIEW_MANIFEST.json\",\"bytes\":17493,\"sha256\":\"3ac71494f7f7899e9ef8b4ecab333e28c60ba22b972d18e939174094f8df5325\"}"
+    },
+    {
+      "id": "S01",
+      "name": "Stage24StatusVerification 原 3 份历史核实文件未被覆盖（blob=91135816 原值）",
+      "ok": true,
+      "detail": "[{\"path\":\"experiments/Stage24StatusVerification/README.md\",\"unchanged\":true},{\"path\":\"experiments/Stage24StatusVerification/STAGE24_EVIDENCE_LEDGER.md\",\"unchanged\":true},{\"path\":\"experiments/Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md\",\"unchanged\":true}]"
+    },
+    {
+      "id": "S02",
+      "name": "新增归档状态补充记录存在且写明先前 REVIEW_STATUS_UNVERIFIED 与审核/归档依据",
+      "ok": true,
+      "detail": "bytes=3430"
+    },
+    {
+      "id": "D01",
+      "name": "总索引来源与 Stage25/其他阶段原文保持（仅 Stage24 定点修订）",
+      "ok": true,
+      "detail": "source=0deb0e13a17fe498653f23408901c6418c5f27a3 nonStage24Lines=64 missing=[]"
+    },
+    {
+      "id": "D02",
+      "name": "总索引保留历史无审核证据事实并记录 2026-12-20 首次可追溯审核与当前归档状态",
+      "ok": true,
+      "detail": "bytes=12715"
+    },
+    {
+      "id": "D03",
+      "name": "Stage24 两份入口 README 均记录审核结论/被审核SHA/审核HEAD/报告/归档分支/报告引用与真实性等级",
+      "ok": true,
+      "detail": "{\"mainMissing\":[],\"knowledgeMissing\":[]}"
+    },
+    {
+      "id": "D04",
+      "name": "阶段1允许归档提交 SHA 占位（将在第二阶段回填）",
+      "ok": true,
+      "detail": "pendingDocs=4"
+    },
+    {
+      "id": "D05",
+      "name": "重要审核限制与 GAP/真实性边界保留在入口 README 或补充记录中",
+      "ok": true,
+      "detail": "[]"
+    },
+    {
+      "id": "D06",
+      "name": "原始开发文档检查报告仍为 62/62 且未被本轮覆盖修改",
+      "ok": true,
+      "detail": "total=62 passed=62 failed=0"
+    },
+    {
+      "id": "D07",
+      "name": "STAGE24_REPORT 原始开发报告未被修改（保持历史开发状态文本，未冒充归档报告）",
+      "ok": true,
+      "detail": "bytes=19627"
+    },
+    {
+      "id": "G01",
+      "name": "全局 GAPS.md 未被修改（staged=7af74da=3c21fcc blob 一致）",
+      "ok": true,
+      "detail": "staged=71993a914cbf7a26a82aa840672578739528acc1 dev=71993a914cbf7a26a82aa840672578739528acc1 audit=71993a914cbf7a26a82aa840672578739528acc1"
+    },
+    {
+      "id": "G02",
+      "name": "GAP-166～173 全部保持 OPEN 且全部 GAP 状态映射与开发基线逐项一致",
+      "ok": true,
+      "detail": "gapCount=173 statusCounts={\"CLOSED\":7,\"OPEN\":166} lifecycleMapUnchanged=true stage24={\"GAP-166\":\"OPEN\",\"GAP-167\":\"OPEN\",\"GAP-168\":\"OPEN\",\"GAP-169\":\"OPEN\",\"GAP-170\":\"OPEN\",\"GAP-171\":\"OPEN\",\"GAP-172\":\"OPEN\",\"GAP-173\":\"OPEN\"}"
+    },
+    {
+      "id": "G03",
+      "name": "STAGE24_GAPS.md 中 GAP-166～173 全部 OPEN 且原文件未修改",
+      "ok": true,
+      "detail": "bytes=8030"
+    },
+    {
+      "id": "T01",
+      "name": "新增/修订文档未把 PHYSICS_VALIDATED / ENGINEERING_VALIDATED 宣称为已达成",
+      "ok": true,
+      "detail": "keywords only appear in prohibition/limitation contexts"
+    }
+  ],
+  "evidence": {
+    "remote_refs_selected": {
+      "archive/stage25-bridge-foundation-01": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "archive/stage35-ero-07": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "audit/stage24-independent-review-01": "3c21fccb8b9d364ef7ec46d9d0502424f729b111",
+      "audit/stage24-status-verification-01": "91135816a9c46475521b7c9d4c33eec468550478",
+      "learning/bridge-foundation-01": "5429362daebf063a882e64a8dc5763cfd698e835",
+      "learning/bridge-foundation-02": "7af74da443627712e10b94d992b08f886a38a01f",
+      "learning/bridge-foundation-03": "03b745f1b84bd53221c5451332bc27abe4ed5219",
+      "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f"
+    },
+    "remote_refs_all_count": 119,
+    "diff_vs_audited_dev": [
+      {
+        "status": "A",
+        "path": "experiments/BridgeFoundation01/BRDG_01_14_TOTAL_INDEX.md"
+      },
+      {
+        "status": "M",
+        "path": "experiments/BridgeFoundation01/README.md"
+      },
+      {
+        "status": "M",
+        "path": "experiments/BridgeFoundation01/knowledge/stage24/README.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/README.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/STAGE24_BLENDER_THREEJS_VISUAL_AUDIT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/STAGE24_CODE_AND_MODEL_AUDIT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/STAGE24_COURSE_CONTENT_AUDIT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/STAGE24_EVIDENCE_LEDGER.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/STAGE24_FINDINGS_REGISTER.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/STAGE24_GIT_AND_PROTECTION_AUDIT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/STAGE24_INDEPENDENT_REVIEW_REPORT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/STAGE24_REVIEW_MANIFEST.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/STAGE24_TEST_REPRODUCTION_REPORT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/code_probe_results.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/commands_and_exit_codes.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/environment.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/gap_audit.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/git_review_state.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/blender_independent_open.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_blender_check.py.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_capture_scene.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_check_documents.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_check_drawings.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_export_model_dump.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_generate_drawings.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_hash_tests.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_make_preview_video.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_negative_tests.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_node_tests.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_run_model_checks.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_variant_tests.mjs.log"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/model_counts_check.txt"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/protected_assets_audit.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/protection_diff_audit.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/remote_refs_before_push.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_blender_geometry_report.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_browser_qa_report.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_document_check_report.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_hash_test_results.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_model_structure_checks.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_negative_test_results.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_node_test_results.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_scene_screenshots.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_svg_drawing_manifest.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_svg_parameter_report.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_variant_test_results.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_video_report.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/screenshots/CS_standard_overview.png"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/screenshots/LIB_standard_overview.png"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/screenshots/SB_standard_overview.png"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/screenshots/SUB_standard_overview.png"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t10s.png"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t1s.png"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t20s.png"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t27s.png"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/stage23_hash_check.txt"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/stage23_protected_hashes.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/video_ffprobe.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/video_probe_summary.txt"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/evidence/wp07_status_conflict_audit.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/scripts/collect_evidence.mjs"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/scripts/generate_manifest.mjs"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24IndependentReview01/scripts/run_probes.mjs"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/README.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_VALIDATION_REPORT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/STAGE24_EVIDENCE_LEDGER.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/STAGE24_GAP_PRESERVATION_REPORT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/STAGE24_GIT_AND_PROTECTION_AUDIT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/STAGE24_OFFICIAL_ARCHIVE_REPORT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/STAGE24_STATUS_HISTORY.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/evidence/archive_commands_and_exit_codes.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/evidence/archive_regression_checks.json"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/evidence/archive_remote_refs_pre_push.txt"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/scripts/collect_archive_evidence.mjs"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24OfficialArchive/scripts/generate_archive_manifest.mjs"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24StatusVerification/README.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24StatusVerification/STAGE24_ARCHIVE_STATUS_SUPPLEMENT.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24StatusVerification/STAGE24_EVIDENCE_LEDGER.md"
+      },
+      {
+        "status": "A",
+        "path": "experiments/Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md"
+      }
+    ],
+    "audit_manifest_verification": {
+      "manifest": {
+        "path": "experiments/Stage24IndependentReview01/STAGE24_REVIEW_MANIFEST.json",
+        "bytes": 17493,
+        "sha256": "3ac71494f7f7899e9ef8b4ecab333e28c60ba22b972d18e939174094f8df5325"
+      },
+      "files_checked": 59,
+      "mismatches": []
+    },
+    "imported_status_verification_files": [
+      {
+        "path": "experiments/Stage24StatusVerification/README.md",
+        "imported_blob": "0af182c0746b9c2d2f415f84f755ca659042e6ac",
+        "source_commit": "91135816a9c46475521b7c9d4c33eec468550478",
+        "source_blob": "0af182c0746b9c2d2f415f84f755ca659042e6ac",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/Stage24StatusVerification/STAGE24_EVIDENCE_LEDGER.md",
+        "imported_blob": "123643c8b38f6637b9dc95b2691a25f4eb8399b1",
+        "source_commit": "91135816a9c46475521b7c9d4c33eec468550478",
+        "source_blob": "123643c8b38f6637b9dc95b2691a25f4eb8399b1",
+        "unchanged": true
+      },
+      {
+        "path": "experiments/Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md",
+        "imported_blob": "84300d20dfad4ea0169084e249884c7cffeba683",
+        "source_commit": "91135816a9c46475521b7c9d4c33eec468550478",
+        "source_blob": "84300d20dfad4ea0169084e249884c7cffeba683",
+        "unchanged": true
+      }
+    ],
+    "total_index": {
+      "source_commit": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "source_blob": "b4b0d9b07a73859b5e5320199377872fde45aa88",
+      "staged_blob": "fd2a4d160adf0603c9bf234effd7211152995e9f",
+      "current_bytes": 12715,
+      "current_sha256": "3b5451cca35bae423b371fa53e8852cc1a77fb655b10b549ac4b761e293a803b",
+      "non_stage24_source_lines": 64,
+      "non_stage24_lines_present_verbatim": 64
+    },
+    "gap_audit": {
+      "gaps_file": "00_Overview/GAPS.md",
+      "staged_blob": "71993a914cbf7a26a82aa840672578739528acc1",
+      "dev_blob": "71993a914cbf7a26a82aa840672578739528acc1",
+      "audit_blob": "71993a914cbf7a26a82aa840672578739528acc1",
+      "stage24_gaps": {
+        "GAP-166": "OPEN",
+        "GAP-167": "OPEN",
+        "GAP-168": "OPEN",
+        "GAP-169": "OPEN",
+        "GAP-170": "OPEN",
+        "GAP-171": "OPEN",
+        "GAP-172": "OPEN",
+        "GAP-173": "OPEN"
+      },
+      "total_gap_rows": 173,
+      "status_counts": {
+        "CLOSED": 7,
+        "OPEN": 166
+      }
+    }
+  }
+}

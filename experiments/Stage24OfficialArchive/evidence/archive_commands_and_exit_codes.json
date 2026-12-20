@@ -1,0 +1,62 @@
+{
+  "schema": "stage24-official-archive-commands-v1",
+  "task_id": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
+  "timezone": "Asia/Shanghai (UTC+8)",
+  "environment": {
+    "os": "Windows 10.0.19045",
+    "shell": "PowerShell 7.6.4",
+    "git": "git version 2.56.0.windows.3",
+    "node": "v22.23.2"
+  },
+  "commands": [
+    {
+      "step": "WP-01 baseline remote verification",
+      "command": "git ls-remote --heads origin",
+      "working_directory": "E:\\stage24-archive01-wt",
+      "result": "PASS",
+      "detail": "All required remote SHAs matched; archive/stage24-bridge-foundation-01 absent; see STAGE24_GIT_AND_PROTECTION_AUDIT.md and evidence/archive_remote_refs_pre_push.txt"
+    },
+    {
+      "step": "WP-01 create archive worktree from audit HEAD",
+      "command": "git worktree add -b archive/stage24-bridge-foundation-01 E:\\stage24-archive01-wt 3c21fccb8b9d364ef7ec46d9d0502424f729b111",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "step": "WP-02 import historical total index from Stage25 archive commit",
+      "command": "git checkout 0deb0e13a17fe498653f23408901c6418c5f27a3 -- experiments/BridgeFoundation01/BRDG_01_14_TOTAL_INDEX.md",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "step": "WP-02 import original status verification records unchanged from status verification branch",
+      "command": "git checkout 91135816a9c46475521b7c9d4c33eec468550478 -- experiments/Stage24StatusVerification",
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "step": "WP-04 archive regression check (intermediate script bug: TypeError 'in' on string)",
+      "command": "node experiments/Stage24OfficialArchive/scripts/collect_archive_evidence.mjs --allow-pending",
+      "started_at_utc": "2026-12-20T04:22:25.6355297Z",
+      "ended_at_utc": "2026-12-20T04:23:35.8270541Z",
+      "exit_code": 1,
+      "result": "FAIL (archive audit script bug only; fixed before final run; no Stage24 assets modified)"
+    },
+    {
+      "step": "WP-04 archive regression check (intermediate script bug: GAP total rows hardcoded 165 vs actual 173)",
+      "command": "node experiments/Stage24OfficialArchive/scripts/collect_archive_evidence.mjs --allow-pending",
+      "started_at_utc": "2026-12-20T04:24:01.9891480Z",
+      "ended_at_utc": "2026-12-20T04:25:10.0841288Z",
+      "exit_code": 1,
+      "result": "FAIL (archive audit script assertion corrected to compare full GAP state map against baseline; no Stage24 assets modified)"
+    },
+    {
+      "step": "WP-04 archive regression check final stage-1 run",
+      "command": "node experiments/Stage24OfficialArchive/scripts/collect_archive_evidence.mjs --allow-pending",
+      "started_at_utc": "2026-12-20T04:25:30.2907404Z",
+      "ended_at_utc": "2026-12-20T04:26:34.6473542Z",
+      "exit_code": 0,
+      "result": "PASS 27/27 checks"
+    }
+  ]
+}
