@@ -65,7 +65,7 @@
 | 真实性等级 | 可达 `STRUCTURE_VALIDATED` + 声明范围 `KINEMATICS_VALIDATED` + `VISUAL_VALIDATED` + 表现层跨引擎一致性；**不宣称** `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED` |
 | 当前验收状态 | Stage36 TV-01～TV-13 = **13/13 NOT_RUN**（未启动）；Stage36PipelineValidation PASS 仅为工具链验证，不是 Stage36 验收 |
 | 资产台账 | 57 条 = 45 VERIFIED / 9 PENDING / 3 REJECTED（原样继承，未改动）+ 5 条验证专用资产独立统计；`REM-LIC-001` 为带条件 VERIFIED；Remotion 许可资格为生产前置门（C3），非无条件许可 |
-| 资源预算 | G 盘唯一位置（禁止为降低统计值转移到其他磁盘）；峰值统计 = 工作树 + `node_modules` + 缓存 + 临时帧 + 正式交付物；预警线 3.2 GB、硬上限 3.5 GB（目标 1.5–2.5 GB）；长期保留 0.3–1.0 GB（硬上限 1.2 GB）；G 盘可用 ≥10 GB（当前 20 GB） |
+| 资源预算 | G 盘唯一位置（禁止为降低统计值转移到其他磁盘）；峰值统计 = 工作树 + `node_modules` + 缓存 + 临时帧 + 正式交付物；预警线 3.2 GB、硬上限 3.5 GB（目标 1.5–2.5 GB）；长期保留 0.3–1.0 GB（硬上限 1.2 GB）；每波次新增入库：目标 ≤ 0.4 GB / > 0.4 GB 预警审核 / 硬上限 0.6 GB / > 0.6 GB 暂停申请调整；G 盘可用 ≥10 GB（当前 20 GB） |
 | 风险 | 20 项：6 高（Remotion 许可、Cycles 耗时、跨引擎漂移、教学失效、存储、范围/真实性）、10 中、4 低 |
 | 启动建议 | **有条件启动（CONDITIONAL GO）**：需先完成 C1 独立审核、C2 用户授权与正式任务书、C3 Remotion 许可资格确认、C4 依赖安装批准、C5 磁盘确认、C6 无音频策略与开源字体确认；之后按 Wave 1→2→3 分波执行，每波停止等待审核 |
 
@@ -82,8 +82,8 @@
 | 历史 GAP | 未修改（`00_Overview/GAPS.md` 哈希与基线一致） |
 | Stage36 正式开发分支 | **未创建** |
 | Stage36 正式课程/模型/视频制作 | **未开始** |
-| 任务分支 | `audit/stage36-curriculum-design-fix-01`（基于 `audit/stage36-curriculum-design-01` @ `c221d4caa788b3276b1a2cdbfccdbd9a683b87af` 的 FIX-01 定点修正）；推送后停止等待独立审核 |
-| 新增文件范围 | 仅 `experiments/Stage36CurriculumDesign/` 下 14 个文件（原 12 个 + FIX-01 新增 2 个） |
+| 任务分支 | `audit/stage36-curriculum-design-fix-02`（基于 `audit/stage36-curriculum-design-fix-01` @ `60376bd317cd1d20df123183452b01f1c711ef32` 的 F-04 定点修正）；推送后停止等待独立审核 |
+| 新增文件范围 | 仅 `experiments/Stage36CurriculumDesign/` 下 15 个文件（原 12 个 + FIX-01 新增 2 个 + FIX-02 新增 1 个） |
 | 其他磁盘写入 | 无（全部工作树/临时/日志在 G 盘项目根内） |
 
 ---
@@ -101,4 +101,5 @@
 - 基线：`audit/stage36-curriculum-design-01` @ `c221d4caa788b3276b1a2cdbfccdbd9a683b87af`；修正分支：`audit/stage36-curriculum-design-fix-01`。
 - 本目录文档已按独立审核 F-01 / F-02 / F-03 修正：学时统一 **28.0 学时**（M5 不单列学时）、存储预算统一 **预警线 3.2 GB / 峰值硬上限 3.5 GB / 长期保留 0.3–1.0 GB（硬上限 1.2 GB）/ G 盘可用 ≥10 GB**、Remotion 4.0.550 依赖许可证清单按包区分（核心三包为 Remotion License，`@remotion/three` 为 MIT）。
 - 逐项修正结果、前后差异表、Manifest 验证与 Git 保护检查见 `FIX01_REPORT.md`；全目录一致性扫描见 `FIX01_CONSISTENCY_SCAN.md`。
+- FIX-02（F-04）：每波次新增入库统一为分级预算——目标 ≤ 0.4 GB / > 0.4 GB 预警并审核 / 绝对硬上限 0.6 GB / > 0.6 GB 暂停并申请调整；详见 `STORAGE_AND_RESOURCE_BUDGET.md` §3.3 与 `FIX02_REPORT.md`。
 - 本修正不改变 Stage36 启动申请结论（仍为 **CONDITIONAL GO**），不构成启动授权，不代表 Stage36 已启动。
