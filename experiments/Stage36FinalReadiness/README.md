@@ -5,7 +5,7 @@
 - 远程基线：`audit/stage36-curriculum-design-fix-04` @ `e0af7c5f2c15a83a1f43bc2e99db781435a0411d`（远程实际 HEAD，未根据历史任务书猜测）
 - 任务分支：`audit/stage36-final-readiness-01`
 - 输出目录：`experiments/Stage36FinalReadiness/`
-- 主体提交 SHA：待回填（回填后最终 HEAD 以分支实际 HEAD 为准）
+- 主体提交 SHA：`b7d5b9619b4ddb0c0cccdc9b4af8b8c9365749f6`（回填后最终 HEAD 以分支实际 HEAD 为准；回填提交不内嵌自身 SHA）
 
 ---
 
