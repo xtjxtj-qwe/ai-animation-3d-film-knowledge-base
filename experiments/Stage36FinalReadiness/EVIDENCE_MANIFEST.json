@@ -1,11 +1,12 @@
 {
   "schema": "stage36.final_readiness.evidence_manifest.v1",
-  "task": "TASK-STAGE36-FINAL-READINESS-AND-AUTHORIZATION-PACKAGE-01",
-  "generated_at_utc": "2026-12-20T13:20:33Z",
+  "task": "TASK-STAGE36-FINAL-READINESS-FIX-01",
+  "generated_at_utc": "2026-12-20T13:27:34Z",
   "command": "python inline manifest builder (sha256 over exact LF-normalized file bytes)",
   "delivery_root_relative_to_repo": "experiments/Stage36FinalReadiness",
-  "baseline": "audit/stage36-curriculum-design-fix-04@e0af7c5f2c15a83a1f43bc2e99db781435a0411d",
-  "scope": "Stage36 pre-development final readiness and authorization package; design documents/evidence only, not Stage36 formal development.",
+  "baseline": "audit/stage36-final-readiness-01@e7c22867855e45a3c2350bdb196e85920110d714",
+  "fix_branch": "audit/stage36-final-readiness-fix-01",
+  "scope": "Stage36 final readiness package after FIX-01 (F-01 status vocabulary unification, F-02 C1 audit status correction); design documents/evidence only, not Stage36 formal development.",
   "hash_algorithm": "SHA-256 over exact file bytes (LF-normalized)",
   "exclusions": {
     "rules": [
@@ -14,8 +15,8 @@
     "explanation": "All other files under experiments/Stage36FinalReadiness/ are listed."
   },
   "summary": {
-    "total_files": 13,
-    "total_bytes": 80530,
+    "total_files": 14,
+    "total_bytes": 93000,
     "by_category": {
       "dependency_approval": {
         "files": 1,
@@ -29,13 +30,17 @@
         "files": 1,
         "bytes": 4511
       },
+      "fix_report": {
+        "files": 1,
+        "bytes": 8793
+      },
       "environment_recheck": {
         "files": 1,
         "bytes": 5440
       },
       "readme": {
         "files": 1,
-        "bytes": 5527
+        "bytes": 6747
       },
       "license_review": {
         "files": 1,
@@ -47,7 +52,7 @@
       },
       "go_no_go": {
         "files": 1,
-        "bytes": 5556
+        "bytes": 6484
       },
       "storage_evidence": {
         "files": 1,
@@ -59,11 +64,11 @@
       },
       "technical_matrix": {
         "files": 1,
-        "bytes": 4235
+        "bytes": 5235
       },
       "authorization_checklist": {
         "files": 1,
-        "bytes": 4492
+        "bytes": 5021
       },
       "wave1_draft": {
         "files": 1,
@@ -84,13 +89,17 @@
       "bytes": 4511,
       "sha256": "4977bfa5df430d5742a34e7cf65bd453e9e815a861538d009b74ba50f548c14f"
     },
+    "FIX01_REPORT.md": {
+      "bytes": 8793,
+      "sha256": "a258365b3105bc256bcedfaaabd646c23408d2d594e1b09e82acaeac31c973bd"
+    },
     "PRODUCTION_ENVIRONMENT_RECHECK.md": {
       "bytes": 5440,
       "sha256": "440cd7d2d32119528ac5724dc78ce3328102bb8f0bd0c8f6426cadbb6732a339"
     },
     "README.md": {
-      "bytes": 5527,
-      "sha256": "146bcf5494e4c17c9ffe34e491337df7a7c7202f58757b256874751e22e85b4e"
+      "bytes": 6747,
+      "sha256": "903724d1d21def09c8e7295e526d4bf47817334fcc2ce791833c4eb13ae805da"
     },
     "REMOTION_LICENSE_FINAL_REVIEW.md": {
       "bytes": 8332,
@@ -101,8 +110,8 @@
       "sha256": "3303049719200903806d04dbb017fd291391d401b2b7393969ec4cc46e23f036"
     },
     "STAGE36_FINAL_GO_NO_GO_REPORT.md": {
-      "bytes": 5556,
-      "sha256": "dff2523936007b1e787e2c0c86e0532e0dca297a9dc67fe21eb67e9bd8d5e265"
+      "bytes": 6484,
+      "sha256": "4297dfe48dca45b844bdce6d7700561beda1eab04073aa3fdff091cd911f6cc5"
     },
     "STORAGE_READINESS_EVIDENCE.json": {
       "bytes": 3170,
@@ -113,12 +122,12 @@
       "sha256": "9f0db6bcda88859d6fc0f7c9b76d27667e12f14c399854c99c45570aec3b0acb"
     },
     "TECHNICAL_READINESS_MATRIX.json": {
-      "bytes": 4235,
-      "sha256": "8b769fb9b74e0bf90e73b8426033e9fbc51a9d79321f1ccaf1a279ae7cd6781c"
+      "bytes": 5235,
+      "sha256": "cdc0646ed3bb831db99ed171e2aa705c267ac5274b745f83f4e42473a582e6c7"
     },
     "USER_AUTHORIZATION_CHECKLIST.md": {
-      "bytes": 4492,
-      "sha256": "60fecc57d1964b972a87ceae119dcc1d8e9928f5866095d0e59c9bc4c5ae3ac6"
+      "bytes": 5021,
+      "sha256": "06b43f5d4ed5403d9667d25be5cd2cab15f756bb4596d057c073eb3ee7c9addd"
     },
     "WAVE1_TASK_DRAFT.md": {
       "bytes": 10040,
@@ -145,6 +154,12 @@
       "category": "dependency_plan"
     },
     {
+      "path": "FIX01_REPORT.md",
+      "bytes": 8793,
+      "sha256": "a258365b3105bc256bcedfaaabd646c23408d2d594e1b09e82acaeac31c973bd",
+      "category": "fix_report"
+    },
+    {
       "path": "PRODUCTION_ENVIRONMENT_RECHECK.md",
       "bytes": 5440,
       "sha256": "440cd7d2d32119528ac5724dc78ce3328102bb8f0bd0c8f6426cadbb6732a339",
@@ -152,8 +167,8 @@
     },
     {
       "path": "README.md",
-      "bytes": 5527,
-      "sha256": "146bcf5494e4c17c9ffe34e491337df7a7c7202f58757b256874751e22e85b4e",
+      "bytes": 6747,
+      "sha256": "903724d1d21def09c8e7295e526d4bf47817334fcc2ce791833c4eb13ae805da",
       "category": "readme"
     },
     {
@@ -170,8 +185,8 @@
     },
     {
       "path": "STAGE36_FINAL_GO_NO_GO_REPORT.md",
-      "bytes": 5556,
-      "sha256": "dff2523936007b1e787e2c0c86e0532e0dca297a9dc67fe21eb67e9bd8d5e265",
+      "bytes": 6484,
+      "sha256": "4297dfe48dca45b844bdce6d7700561beda1eab04073aa3fdff091cd911f6cc5",
       "category": "go_no_go"
     },
     {
@@ -188,14 +203,14 @@
     },
     {
       "path": "TECHNICAL_READINESS_MATRIX.json",
-      "bytes": 4235,
-      "sha256": "8b769fb9b74e0bf90e73b8426033e9fbc51a9d79321f1ccaf1a279ae7cd6781c",
+      "bytes": 5235,
+      "sha256": "cdc0646ed3bb831db99ed171e2aa705c267ac5274b745f83f4e42473a582e6c7",
       "category": "technical_matrix"
     },
     {
       "path": "USER_AUTHORIZATION_CHECKLIST.md",
-      "bytes": 4492,
-      "sha256": "60fecc57d1964b972a87ceae119dcc1d8e9928f5866095d0e59c9bc4c5ae3ac6",
+      "bytes": 5021,
+      "sha256": "06b43f5d4ed5403d9667d25be5cd2cab15f756bb4596d057c073eb3ee7c9addd",
       "category": "authorization_checklist"
     },
     {

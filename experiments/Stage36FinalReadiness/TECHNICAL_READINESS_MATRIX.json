@@ -3,41 +3,42 @@
   "task": "TASK-STAGE36-FINAL-READINESS-AND-AUTHORIZATION-PACKAGE-01",
   "generated_date": "2026-12-20",
   "baseline": "audit/stage36-curriculum-design-fix-04@e0af7c5f2c15a83a1f43bc2e99db781435a0411d",
-  "status_vocabulary": ["MET", "PARTIALLY_MET", "NOT_MET", "USER_CONFIRMATION_REQUIRED", "NOT_RUN", "NOT_TESTED", "PASS"],
+  "status_vocabulary": ["MET", "PARTIALLY_MET", "NOT_MET", "USER_CONFIRMATION_REQUIRED", "NOT_RUN"],
+  "status_vocabulary_note": "All check-item statuses use only the five values above. FIX-01 mapped legacy PASS -> MET for checks actually executed this round, NOT_TESTED -> NOT_RUN for untested integrations, and NOT_APPROVED -> USER_CONFIRMATION_REQUIRED for pending user approval. Historical-evidence-only and drift items were NOT promoted to MET.",
   "checks": [
     {
       "id": "TR-01",
       "item": "Blender 4.5.10 runnable",
-      "status": "PASS",
-      "evidence": "blender.exe --version -> 4.5.10 LTS (hash 6dc0b208d1b5, built 2026-05-19)",
+      "status": "MET",
+      "evidence": "blender.exe --version -> 4.5.10 LTS (hash 6dc0b208d1b5, built 2026-05-19); executed in CURRENT_LIGHT_CHECK",
       "round": "CURRENT_LIGHT_CHECK"
     },
     {
       "id": "TR-02",
       "item": "Cycles addon and CPU device",
-      "status": "PASS",
-      "evidence": "CYCLES_AVAILABLE True; CPU_DEVICES [('CPU', 'Intel Core i7-7700 CPU @ 3.60GHz')]; 32x18/1 sample render OK 0.021s",
+      "status": "MET",
+      "evidence": "CYCLES_AVAILABLE True; CPU_DEVICES [('CPU', 'Intel Core i7-7700 CPU @ 3.60GHz')]; 32x18/1 sample render OK 0.021s; executed in CURRENT_LIGHT_CHECK",
       "round": "CURRENT_LIGHT_CHECK"
     },
     {
       "id": "TR-03",
       "item": "CUDA GPU minimal smoke",
-      "status": "PASS",
-      "evidence": "CUDA_DEVICES [('CUDA', 'NVIDIA GeForce GTX 1060 6GB')]; 32x18/1 sample render OK 0.333s; not 320x180/4s same-spec rerun",
+      "status": "MET",
+      "evidence": "CUDA_DEVICES [('CUDA', 'NVIDIA GeForce GTX 1060 6GB')]; 32x18/1 sample render OK 0.333s; not 320x180/4s same-spec rerun. MET applies only to the minimal smoke actually executed; no production capability claim.",
       "round": "CURRENT_LIGHT_CHECK"
     },
     {
       "id": "TR-04",
       "item": "Chrome available for Remotion rendering",
-      "status": "PASS",
-      "evidence": "C:/Program Files/Google/Chrome/Application/chrome.exe -> Google Chrome 159.0.8154.108",
+      "status": "MET",
+      "evidence": "C:/Program Files/Google/Chrome/Application/chrome.exe -> Google Chrome 159.0.8154.108; executed in CURRENT_LIGHT_CHECK",
       "round": "CURRENT_LIGHT_CHECK"
     },
     {
       "id": "TR-05",
       "item": "FFmpeg 9.1 available",
-      "status": "PASS",
-      "evidence": "ffmpeg -version -> ffmpeg version 9.1-full_build-www.gyan.dev",
+      "status": "MET",
+      "evidence": "ffmpeg -version -> ffmpeg version 9.1-full_build-www.gyan.dev; executed in CURRENT_LIGHT_CHECK",
       "round": "CURRENT_LIGHT_CHECK"
     },
     {
@@ -71,22 +72,22 @@
     {
       "id": "TR-10",
       "item": "Historical Blender -> GLB -> Three.js -> Remotion -> MP4 evidence complete",
-      "status": "PASS",
-      "evidence": "STAGE36_PIPELINE_VALIDATION_REPORT.md, outputs/pipeline_validation.mp4, cycles_smoke.json, remotion logs, EVIDENCE_MANIFEST.json all present",
+      "status": "PARTIALLY_MET",
+      "evidence": "Historical files present (STAGE36_PIPELINE_VALIDATION_REPORT.md, outputs/pipeline_validation.mp4, cycles_smoke.json, remotion logs, EVIDENCE_MANIFEST.json); historical evidence only, NOT re-run this round; not promoted to MET and not used as current toolchain validation.",
       "round": "HISTORICAL_EVIDENCE_ONLY"
     },
     {
       "id": "TR-11",
       "item": "Cycles -> Remotion integration",
-      "status": "NOT_TESTED",
-      "evidence": "unchanged from curriculum design; planned for Wave 2 minimum sample",
+      "status": "NOT_RUN",
+      "evidence": "unchanged from curriculum design; planned for Wave 2 minimum sample; no integration test executed",
       "round": "UNCHANGED"
     },
     {
       "id": "TR-12",
       "item": "Dependency approval",
-      "status": "NOT_APPROVED",
-      "evidence": "DEPENDENCY_APPROVAL_MANIFEST.json approval_status=NOT_APPROVED; no install command executed",
+      "status": "USER_CONFIRMATION_REQUIRED",
+      "evidence": "DEPENDENCY_APPROVAL_MANIFEST.json approval_status=NOT_APPROVED (field value preserved as source fact); user approval pending; no install command executed. NOT_APPROVED is not a check-item status and is not in the vocabulary.",
       "round": "CURRENT"
     },
     {
@@ -99,7 +100,7 @@
   ],
   "overall": {
     "status": "CONDITIONAL_GO_NOT_AUTHORIZED",
-    "statement": "Historical toolchain validation is complete, but current worktree has patch drift, no installed Remotion runtime, C3 license eligibility pending, and no dependency/user authorization. Formal Stage36 development must not start.",
+    "statement": "Overall conclusion: NO-GO FOR FORMAL DEVELOPMENT. Historical toolchain validation is complete but supported by historical evidence only; current worktree has patch drift, no installed Remotion runtime, C3 license eligibility pending, and no dependency/user authorization. CONDITIONAL GO is not a formal start authorization. Formal Stage36 development must not start.",
     "formal_development_started": false,
     "wave1_authorized": false,
     "conditional_go_is_authorization": false

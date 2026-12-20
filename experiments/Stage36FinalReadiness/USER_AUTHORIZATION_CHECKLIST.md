@@ -20,7 +20,7 @@
 | A-08 | 若批准安装，选择下载源：锁文件镜像 `registry.npmmirror.com` □ / 官方 registry（需另立重锁任务）□ | `USER_CONFIRMATION_REQUIRED` | ＿＿＿＿＿＿＿＿＿＿ |
 | A-09 | 接受或修正 patch 漂移：Node 22.23.4 / npm 10.9.9 / Python 3.13.14 | `USER_CONFIRMATION_REQUIRED` | 接受 □ / 先修正 □ |
 | A-10 | 确认 npm cache、`TMP`/`TEMP` 全部限定在 G 盘项目根 `<worktree>/.tasktmp` | `USER_CONFIRMATION_REQUIRED` | 确认 □ |
-| A-11 | 确认 ChatGPT 独立审核已完成且无阻断项 | `NOT_RUN` | 完成 □ / 未完成 □ |
+| A-11 | 确认**本次最终就绪材料包**的 ChatGPT 独立审核已完成且无阻断项（区别于 C1：课程设计 FIX-04 的独立审核已通过，二者不是同一审核） | `NOT_RUN` | 完成 □ / 未完成 □ |
 | A-12 | 确认 Wave 1 正式任务书：基线 `e0af7c5f2c15a83a1f43bc2e99db781435a0411d`、分支 `learning/bridge-production-01`、目录 `experiments/BridgeProduction01/`、范围 L01–L04 | `NOT_MET` | 批准 □ / 拒绝 □ |
 | A-13 | 确认存储预算与逐波检查：≤0.4 G 入库目标、0.6 G 硬上限、G 盘可用 ≥10 G、峰值 3.2/3.5 G | `USER_CONFIRMATION_REQUIRED` | 确认 □ |
 | A-14 | 确认默认无音频策略；如需音频，仅项目原创合成并登记 | `USER_CONFIRMATION_REQUIRED` | 确认 □ / 另议 □ |
@@ -31,9 +31,11 @@
 
 ## 2. 状态说明
 
-- `USER_CONFIRMATION_REQUIRED`：只有用户能确认；Agent 不得代为写 `PASS` / `MET`。
-- `NOT_RUN`：尚未执行；不得因材料齐备而改为 PASS。
+- `USER_CONFIRMATION_REQUIRED`：只有用户能确认；Agent 不得代为写 `MET`。
+- `NOT_RUN`：尚未执行；不得因材料齐备而改为 `MET`。
 - `NOT_MET`：尚未满足；需用户签发或在后续任务闭环。
+- 检查项状态词严格限定五种：`MET`、`PARTIALLY_MET`、`NOT_MET`、`USER_CONFIRMATION_REQUIRED`、`NOT_RUN`。
+- A-11 指**本次最终就绪材料包**的独立审核，仍为 `NOT_RUN`；C1（课程设计 FIX-04 独立审核）已为 `MET`，二者不得混同。
 
 ---
 
@@ -44,7 +46,7 @@
 | C3 | A-01～A-06 全部填写并留存证据；如需购证，附凭证 |
 | C4 | A-07～A-10 全部确认；安装命令另行获批后执行 |
 | C6 | A-11～A-16 全部确认；正式任务书签发 |
-| C1 | A-11 完成，ChatGPT 独立审核无阻断 |
+| C1 | 已 MET：课程设计 FIX-04 经 ChatGPT 独立审核通过（`e0af7c5f2c15a83a1f43bc2e99db781435a0411d`）；A-11 属本次最终就绪包审核，单独跟踪，不影响 C1 |
 | C2 | A-09 确认；如选择先修正环境或复验，需另立任务 |
 | C5 | 9 条 PENDING 正式资产按波次创建并验证；3 条 REJECTED 不使用 |
 
