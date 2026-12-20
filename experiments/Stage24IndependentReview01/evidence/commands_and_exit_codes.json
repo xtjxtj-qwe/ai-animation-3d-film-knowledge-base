@@ -1,0 +1,152 @@
+{
+  "captured_at": "2026-12-20T04:08:00.000Z",
+  "review_date_local": "2026-12-20",
+  "workdir": "E:/stage24-review01-test-wt/experiments/BridgeFoundation01",
+  "audit_workdir": "E:/stage24-review01-wt",
+  "shell": "PowerShell 7.6.4",
+  "note": "以下为本轮独立复跑实际执行的命令与退出码；12 项 Stage24 既有入口均在独立测试 worktree（detached @ 7af74da443627712e10b94d992b08f886a38a01f）执行，运行前工作树干净，退出码全部为 0。日志位于 experiments/Stage24IndependentReview01/evidence/logs/，结果 JSON 位于 evidence/results/。",
+  "commands": [
+    {
+      "id": "C01",
+      "name": "Stage24 模型结构检查",
+      "command": "node tests/stage24_run_model_checks.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_run_model_checks.mjs.log",
+      "result": "evidence/results/stage24_model_structure_checks.json",
+      "actual_summary": "STAGE24_MODEL_CHECKS runs=10 total=480 applicable=260 pass=260 fail=0 not_applicable=220 allOk=true"
+    },
+    {
+      "id": "C02",
+      "name": "Stage24 Node 功能测试",
+      "command": "node tests/stage24_node_tests.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_node_tests.mjs.log",
+      "result": "evidence/results/stage24_node_test_results.json",
+      "actual_summary": "STAGE24_NODE_TESTS total=58 pass=58 fail=0 ok=true"
+    },
+    {
+      "id": "C03",
+      "name": "Stage24 负向破坏测试",
+      "command": "node tests/stage24_negative_tests.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_negative_tests.mjs.log",
+      "result": "evidence/results/stage24_negative_test_results.json",
+      "actual_summary": "STAGE24_NEGATIVE_TESTS total=48 detected=48 pass=48 fail=0 ok=true"
+    },
+    {
+      "id": "C04",
+      "name": "Stage24 参数变体测试",
+      "command": "node tests/stage24_variant_tests.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_variant_tests.mjs.log",
+      "result": "evidence/results/stage24_variant_test_results.json",
+      "actual_summary": "STAGE24_VARIANT_TESTS total=29 pass=29 fail=0 allOk=true"
+    },
+    {
+      "id": "C05",
+      "name": "Stage24 哈希/确定性测试",
+      "command": "node tests/stage24_hash_tests.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_hash_tests.mjs.log",
+      "result": "evidence/results/stage24_hash_test_results.json",
+      "actual_summary": "STAGE24_HASH_TESTS total=8 pass=8 fail=0 ok=true"
+    },
+    {
+      "id": "C06",
+      "name": "Stage24 模型 dump 导出",
+      "command": "node tests/stage24_export_model_dump.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_export_model_dump.mjs.log",
+      "result": "evidence/results（导出文件位于测试工作树 assets/stage24_model_dump.json，不提交）",
+      "actual_summary": "STAGE24_MODEL_DUMP scenes=5 total_components=537 file=assets\\stage24_model_dump.json bytes=1858869"
+    },
+    {
+      "id": "C07",
+      "name": "Stage24 SVG 图纸生成",
+      "command": "node tests/stage24_generate_drawings.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_generate_drawings.mjs.log",
+      "result": "测试工作树 drawings/stage24/（17 SVG）",
+      "actual_summary": "STAGE24_SVG_GENERATE drawings=17"
+    },
+    {
+      "id": "C08",
+      "name": "Stage24 SVG 参数/图纸检查",
+      "command": "node tests/stage24_check_drawings.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_check_drawings.mjs.log",
+      "result": "evidence/results/stage24_svg_parameter_report.json",
+      "actual_summary": "STAGE24_SVG_CHECK files=17 checks=22 pass=22 fail=0 ok=true"
+    },
+    {
+      "id": "C09",
+      "name": "Stage24 文档与证据一致性检查",
+      "command": "node tests/stage24_check_documents.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_check_documents.mjs.log",
+      "result": "evidence/results/stage24_document_check_report.json",
+      "actual_summary": "STAGE24_DOCUMENT_CHECK total=62 pass=62 fail=0 ok=true"
+    },
+    {
+      "id": "C10",
+      "name": "Stage24 Three.js 浏览器 QA（Chrome headless）",
+      "command": "node tests/stage24_capture_scene.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_capture_scene.mjs.log",
+      "result": "evidence/results/stage24_browser_qa_report.json",
+      "actual_summary": "STAGE24_BROWSER_QA checks=52 pass=52 fail=0 screenshots=16 ok=true"
+    },
+    {
+      "id": "C11",
+      "name": "Stage24 验证预览视频生成",
+      "command": "node tests/stage24_make_preview_video.mjs",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_make_preview_video.mjs.log",
+      "result": "evidence/results/stage24_video_report.json",
+      "actual_summary": "STAGE24_PREVIEW_VIDEO screenshots=16 duration=28.766667s 1280x720 30/1 codec=h264 bytes=1095850 sha256=67ed2cf1b1189db1addc400de050385f4d45cf96799155bbddb4b9de60a4a14b ok=true"
+    },
+    {
+      "id": "C12",
+      "name": "Stage24 Blender 几何与对象检查",
+      "command": "& \"C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe\" --background --factory-startup --python tests\\stage24_blender_check.py --python-exit-code 1",
+      "exit_code": 0,
+      "log": "evidence/logs/stage24_blender_check.py.log",
+      "result": "evidence/results/stage24_blender_geometry_report.json",
+      "actual_summary": "STAGE24_BLENDER_GEOMETRY objects=537 scenes=5 geometry_failures=0 checks=16 ok=True"
+    },
+    {
+      "id": "C13",
+      "name": "独立打开原始 Blender 资产并统计集合/对象/网格",
+      "command": "blender --background --factory-startup experiments/BridgeFoundation01/assets/BRIDGE01_stage24_library.blend --python-expr <统计脚本>",
+      "exit_code": 0,
+      "log": "evidence/logs/blender_independent_open.log",
+      "actual_summary": "BLENDER_OPEN_OK 4.5.10 LTS; COLLECTIONS CS=168, CSH=168, LIB=39, SB=126, SUB=36; TOTAL_OBJS=537; MESH_OBJS=537; BAD_MESH_COUNT=0（8顶点/6面）"
+    },
+    {
+      "id": "C14",
+      "name": "独立视频探测与全片解码",
+      "command": "ffprobe -v error -show_format -show_streams -of json <mp4>; ffprobe -count_frames ...; ffmpeg -v error -i <mp4> -f null -",
+      "exit_code": 0,
+      "log": "evidence/video_probe_summary.txt; evidence/video_ffprobe.json",
+      "actual_summary": "h264 1280x720 30/1 yuv420p duration=28.766667s nb_frames=863 size=1095850; 全片解码无错误；抽取 t=1/10/20/27s 4 帧"
+    },
+    {
+      "id": "C15",
+      "name": "独立正常/非法/破坏/边界探针",
+      "command": "node experiments/Stage24IndependentReview01/scripts/run_probes.mjs",
+      "exit_code": 0,
+      "log": "（stdout 结果写入 evidence/code_probe_results.json）",
+      "result": "evidence/code_probe_results.json",
+      "actual_summary": "正常 CS 28/28 PASS；tower_height=-1 被 validateParams 拒绝；删除拉索使 CS03 FAIL；移动拉索塔端 300mm 使 CS04 FAIL；另记录 P1～P8 参数边界探针"
+    },
+    {
+      "id": "C16",
+      "name": "证据采集（远程 refs/保护 diff/GAP/资产哈希/WP-07/环境）",
+      "command": "node experiments/Stage24IndependentReview01/scripts/collect_evidence.mjs",
+      "exit_code": 0,
+      "log": "（stdout: collect_exit=0）",
+      "result": "evidence/{remote_refs_before_push,git_review_state,protection_diff_audit,gap_audit,protected_assets_audit,environment,wp07_status_conflict_audit}.json",
+      "actual_summary": "全部保护检查与基线核验通过；详见各 JSON"
+    }
+  ]
+}

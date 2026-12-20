@@ -1,0 +1,851 @@
+{
+  "captured_at": "2026-12-20T04:07:17.941Z",
+  "base": "5429362daebf063a882e64a8dc5763cfd698e835",
+  "target": "7af74da443627712e10b94d992b08f886a38a01f",
+  "method": "git rev-parse <rev>:<path> 比较基线树与目标树 blob SHA-1；基线中全部 Stage23 既有文件（排除 Stage24 新文件与允许修改的 tests/README.md）逐文件比较。",
+  "total_files": 138,
+  "unchanged_count": 136,
+  "changed_count": 2,
+  "changed": [
+    {
+      "path": "experiments/BridgeFoundation01/CONVENTIONS.md",
+      "b": "d229cda1108de98846fd6bd934605b2e8f50bf39",
+      "t": "8bb312d2e22ed59a89edbc6ee78a50f11cb12ed6"
+    },
+    {
+      "path": "experiments/BridgeFoundation01/README.md",
+      "b": "54909516f591e078cbeca0429f800cc162dc2705",
+      "t": "ec99df7ab8eb3a8c04f670a4cd0b6edf1488aa50"
+    }
+  ],
+  "rows": [
+    {
+      "path": "experiments/BridgeFoundation01/CONVENTIONS.md",
+      "base_blob_sha1": "d229cda1108de98846fd6bd934605b2e8f50bf39",
+      "target_blob_sha1": "8bb312d2e22ed59a89edbc6ee78a50f11cb12ed6",
+      "unchanged": false
+    },
+    {
+      "path": "experiments/BridgeFoundation01/README.md",
+      "base_blob_sha1": "54909516f591e078cbeca0429f800cc162dc2705",
+      "target_blob_sha1": "ec99df7ab8eb3a8c04f670a4cd0b6edf1488aa50",
+      "unchanged": false
+    },
+    {
+      "path": "experiments/BridgeFoundation01/STAGE23_REPORT.md",
+      "base_blob_sha1": "ee005fa60dbb2106268ed52ee5e263d134fbb5a2",
+      "target_blob_sha1": "ee005fa60dbb2106268ed52ee5e263d134fbb5a2",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/assets/BRIDGE01_bridge_library.blend",
+      "base_blob_sha1": "2be1a781a3a23d9b2dd411507449fbc49084c6f5",
+      "target_blob_sha1": "2be1a781a3a23d9b2dd411507449fbc49084c6f5",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/assets/model_dump.json",
+      "base_blob_sha1": "7cc0dec2376528f8f03b4788635dc04177137289",
+      "target_blob_sha1": "7cc0dec2376528f8f03b4788635dc04177137289",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/config/bridge_params.js",
+      "base_blob_sha1": "361286cc0f53b1a915c7c25946e89745dc59dbe2",
+      "target_blob_sha1": "361286cc0f53b1a915c7c25946e89745dc59dbe2",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/A_elevation.svg",
+      "base_blob_sha1": "fdf38ad18713eab04b0621ffdf4d610d274467cd",
+      "target_blob_sha1": "fdf38ad18713eab04b0621ffdf4d610d274467cd",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/A_plan.svg",
+      "base_blob_sha1": "c01b2dfdf130036f4a5c6a1581758c0445f49a43",
+      "target_blob_sha1": "c01b2dfdf130036f4a5c6a1581758c0445f49a43",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/A_section.svg",
+      "base_blob_sha1": "28029adf74340f208cff241c16a1434627250c1e",
+      "target_blob_sha1": "28029adf74340f208cff241c16a1434627250c1e",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/C_elevation.svg",
+      "base_blob_sha1": "a9a1d6dc605ab7c2b98284a7116b069d7482bcad",
+      "target_blob_sha1": "a9a1d6dc605ab7c2b98284a7116b069d7482bcad",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/C_plan.svg",
+      "base_blob_sha1": "5cc22f3993cf147f44aaba401fc16af367b4843a",
+      "target_blob_sha1": "5cc22f3993cf147f44aaba401fc16af367b4843a",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/C_section.svg",
+      "base_blob_sha1": "60331da2acb406b0e62b17ec54e109c1c716e8b4",
+      "target_blob_sha1": "60331da2acb406b0e62b17ec54e109c1c716e8b4",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/H_elevation.svg",
+      "base_blob_sha1": "ce521a538b88cafee606b5519cbc40f39261250a",
+      "target_blob_sha1": "ce521a538b88cafee606b5519cbc40f39261250a",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/H_plan.svg",
+      "base_blob_sha1": "e5c8b3647fac5fd128659c553b585c566ab3207b",
+      "target_blob_sha1": "e5c8b3647fac5fd128659c553b585c566ab3207b",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/H_section.svg",
+      "base_blob_sha1": "63083f7dc3c22d5c427b87815d8ab0ff778e4280",
+      "target_blob_sha1": "63083f7dc3c22d5c427b87815d8ab0ff778e4280",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/P_elevation.svg",
+      "base_blob_sha1": "997721ffd4fa03d70748d4a714fee5b280e96119",
+      "target_blob_sha1": "997721ffd4fa03d70748d4a714fee5b280e96119",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/P_plan.svg",
+      "base_blob_sha1": "696645525e1a09e7e60befe3c55e82788fd5c26f",
+      "target_blob_sha1": "696645525e1a09e7e60befe3c55e82788fd5c26f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/P_section.svg",
+      "base_blob_sha1": "429f25555ce5c88c456623387ee3c7766dd4a1ef",
+      "target_blob_sha1": "429f25555ce5c88c456623387ee3c7766dd4a1ef",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/S_elevation.svg",
+      "base_blob_sha1": "0f8d96d8ffbaeebb396016de786ed2a97e7d2d70",
+      "target_blob_sha1": "0f8d96d8ffbaeebb396016de786ed2a97e7d2d70",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/S_plan.svg",
+      "base_blob_sha1": "b19e97f578df8a3d658250dc5ee356bbfd59ca2a",
+      "target_blob_sha1": "b19e97f578df8a3d658250dc5ee356bbfd59ca2a",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/S_section.svg",
+      "base_blob_sha1": "7d23cb945a5079da55980f19af5c7043f1719d35",
+      "target_blob_sha1": "7d23cb945a5079da55980f19af5c7043f1719d35",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/type_arch.svg",
+      "base_blob_sha1": "9114941d2a2baff3981bd3836e2fbdb3143681d5",
+      "target_blob_sha1": "9114941d2a2baff3981bd3836e2fbdb3143681d5",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/type_beam.svg",
+      "base_blob_sha1": "194d251adecd98b93239abf965be327906f266ca",
+      "target_blob_sha1": "194d251adecd98b93239abf965be327906f266ca",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/type_cable_stayed.svg",
+      "base_blob_sha1": "2ec28cfa11b28c51a3f197cc99f54074680e43c7",
+      "target_blob_sha1": "2ec28cfa11b28c51a3f197cc99f54074680e43c7",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/type_composite.svg",
+      "base_blob_sha1": "62a9bdf681ea3388331c03e672307c7b3186a53c",
+      "target_blob_sha1": "62a9bdf681ea3388331c03e672307c7b3186a53c",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/type_rigid_frame.svg",
+      "base_blob_sha1": "6bc81b9601d74b1717e0182fb8bb06c08971232d",
+      "target_blob_sha1": "6bc81b9601d74b1717e0182fb8bb06c08971232d",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/drawings/type_suspension.svg",
+      "base_blob_sha1": "a8a5ff98f72042e0062dd68f531d5b275283d88d",
+      "target_blob_sha1": "a8a5ff98f72042e0062dd68f531d5b275283d88d",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/knowledge/01_bridge_principles_and_composition.md",
+      "base_blob_sha1": "f794b9c1737ef43c2fcbc7d50dd6c5eb02889514",
+      "target_blob_sha1": "f794b9c1737ef43c2fcbc7d50dd6c5eb02889514",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/knowledge/02_bridge_components_dictionary.md",
+      "base_blob_sha1": "68ec0af9c5d60a3b1c35d69c7a85d114a3e41ae0",
+      "target_blob_sha1": "68ec0af9c5d60a3b1c35d69c7a85d114a3e41ae0",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/knowledge/03_classification_logic.md",
+      "base_blob_sha1": "5e323de07b88ad0eaa9375af5bee45a9385955cb",
+      "target_blob_sha1": "5e323de07b88ad0eaa9375af5bee45a9385955cb",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/knowledge/04_layout_and_alignment_method.md",
+      "base_blob_sha1": "09a8fbed063557ba3526c68322e9db610d81becf",
+      "target_blob_sha1": "09a8fbed063557ba3526c68322e9db610d81becf",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/knowledge/05_girder_bridge_modeling.md",
+      "base_blob_sha1": "9492bcce575a75fbaee5a2394db5170859ea0ed1",
+      "target_blob_sha1": "9492bcce575a75fbaee5a2394db5170859ea0ed1",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/knowledge/06_arch_bridge_modeling.md",
+      "base_blob_sha1": "d4cddf2bed6382546c958f9323c1257beead0578",
+      "target_blob_sha1": "d4cddf2bed6382546c958f9323c1257beead0578",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/knowledge/07_validation_and_truthfulness.md",
+      "base_blob_sha1": "457e7f3e0efe63fb3cb2443736e4d3c21417eadd",
+      "target_blob_sha1": "457e7f3e0efe63fb3cb2443736e4d3c21417eadd",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/knowledge/08_parameters_sources_and_assumptions.md",
+      "base_blob_sha1": "535a35d020ca3181466e680e6d2bacefe70161d6",
+      "target_blob_sha1": "535a35d020ca3181466e680e6d2bacefe70161d6",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/lessons/BRDG-01.md",
+      "base_blob_sha1": "0ef453815e882b62d58c240f0fccd7a3fb0cca54",
+      "target_blob_sha1": "0ef453815e882b62d58c240f0fccd7a3fb0cca54",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/lessons/BRDG-02.md",
+      "base_blob_sha1": "ee28cae141117e6e57a6273f0e692f530e3aa2ea",
+      "target_blob_sha1": "ee28cae141117e6e57a6273f0e692f530e3aa2ea",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/lessons/BRDG-03.md",
+      "base_blob_sha1": "f1c7573dea67f93aa935ab06aecc9c422e12e7cf",
+      "target_blob_sha1": "f1c7573dea67f93aa935ab06aecc9c422e12e7cf",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/lessons/BRDG-04.md",
+      "base_blob_sha1": "2c7b35c21f4e5e15d844bef71c265ad89d8279de",
+      "target_blob_sha1": "2c7b35c21f4e5e15d844bef71c265ad89d8279de",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/lessons/GLOSSARY.md",
+      "base_blob_sha1": "3240f8d2ac14d0bb42d8b676c63f8fb8e0b70131",
+      "target_blob_sha1": "3240f8d2ac14d0bb42d8b676c63f8fb8e0b70131",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/archive_consistency.log",
+      "base_blob_sha1": "c389dc2cddb8b482a5c75abbceceb4fa689fd821",
+      "target_blob_sha1": "c389dc2cddb8b482a5c75abbceceb4fa689fd821",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/archive_final_audit.log",
+      "base_blob_sha1": "499302d8f8a19b5e048d8b9d99c0d7acc666a5f2",
+      "target_blob_sha1": "499302d8f8a19b5e048d8b9d99c0d7acc666a5f2",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/blender_checks.log",
+      "base_blob_sha1": "774fdb86932611d965b7ac3ffaf75d4137ec5cda",
+      "target_blob_sha1": "774fdb86932611d965b7ac3ffaf75d4137ec5cda",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/browser_qa.log",
+      "base_blob_sha1": "768389dee956877105b6ca182f974b48d691817d",
+      "target_blob_sha1": "768389dee956877105b6ca182f974b48d691817d",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/document_consistency.log",
+      "base_blob_sha1": "80a542f34b7b11f850663789a48a7f96b741c672",
+      "target_blob_sha1": "80a542f34b7b11f850663789a48a7f96b741c672",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/document_path_check.log",
+      "base_blob_sha1": "d6261122e64bad3c20bed2e633c346721b605896",
+      "target_blob_sha1": "d6261122e64bad3c20bed2e633c346721b605896",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/export_model_dump.log",
+      "base_blob_sha1": "68f8d7ab6d74745846ce048d8a775b205e59391e",
+      "target_blob_sha1": "68f8d7ab6d74745846ce048d8a775b205e59391e",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/generate_drawings.log",
+      "base_blob_sha1": "bad2e3c579f48a22381fbc4446b6675b6c3079df",
+      "target_blob_sha1": "bad2e3c579f48a22381fbc4446b6675b6c3079df",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/hash_tests.log",
+      "base_blob_sha1": "5ecc95451f2e9c6d96015d01d410a9bed262bce4",
+      "target_blob_sha1": "5ecc95451f2e9c6d96015d01d410a9bed262bce4",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/model_checks.log",
+      "base_blob_sha1": "f3580e547946bae85aaa51dbfd854818767fd0b4",
+      "target_blob_sha1": "f3580e547946bae85aaa51dbfd854818767fd0b4",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/negative_tests.log",
+      "base_blob_sha1": "618c0bf4459b91c09d7514a6638f629bd53d998d",
+      "target_blob_sha1": "618c0bf4459b91c09d7514a6638f629bd53d998d",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/node_tests.log",
+      "base_blob_sha1": "5c6b18d9bdc6b7888a5a15d6f79c34d389cf368a",
+      "target_blob_sha1": "5c6b18d9bdc6b7888a5a15d6f79c34d389cf368a",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/render_manifest.log",
+      "base_blob_sha1": "020a8db8c7f8d254de42bfb96535f942b536d303",
+      "target_blob_sha1": "020a8db8c7f8d254de42bfb96535f942b536d303",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/svg_parameter_check.log",
+      "base_blob_sha1": "bec02fd7d8948a793cb0f8fc8c12635e21901e99",
+      "target_blob_sha1": "bec02fd7d8948a793cb0f8fc8c12635e21901e99",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/variant_tests.log",
+      "base_blob_sha1": "c3fad1491f7729b1694d60f3a3a44b96eafc2a93",
+      "target_blob_sha1": "c3fad1491f7729b1694d60f3a3a44b96eafc2a93",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/logs/video_check.log",
+      "base_blob_sha1": "733f8031307497ae0ce368dc29b34f733198b406",
+      "target_blob_sha1": "733f8031307497ae0ce368dc29b34f733198b406",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/package.json",
+      "base_blob_sha1": "c948647b4e739ebb6ee1d62e7577c102a7a235c5",
+      "target_blob_sha1": "c948647b4e739ebb6ee1d62e7577c102a7a235c5",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/BRIDGE01_bridge_foundation_lesson.mp4",
+      "base_blob_sha1": "0d2e9a61be8cc9220b1601613908f81551813c55",
+      "target_blob_sha1": "0d2e9a61be8cc9220b1601613908f81551813c55",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/C_frame_0120.png",
+      "base_blob_sha1": "b0ae3833550cf48a320ccd1504c36ab05771a12b",
+      "target_blob_sha1": "b0ae3833550cf48a320ccd1504c36ab05771a12b",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/C_frame_0150.png",
+      "base_blob_sha1": "30add2a3abec3684a48613691cafb2945d0b96df",
+      "target_blob_sha1": "30add2a3abec3684a48613691cafb2945d0b96df",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/C_frame_0180.png",
+      "base_blob_sha1": "00ae49d35f8a9cbb0f5903ea4acbb19a869bc2c5",
+      "target_blob_sha1": "00ae49d35f8a9cbb0f5903ea4acbb19a869bc2c5",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/C_frame_0239.png",
+      "base_blob_sha1": "f8ba52fd782861359eec6508ee5849dff6b8b15f",
+      "target_blob_sha1": "f8ba52fd782861359eec6508ee5849dff6b8b15f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/P_frame_0240.png",
+      "base_blob_sha1": "cf4ba2b06dbf069c80fd756e485ff07cf9385b0f",
+      "target_blob_sha1": "cf4ba2b06dbf069c80fd756e485ff07cf9385b0f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/P_frame_0270.png",
+      "base_blob_sha1": "0e59c6852154f0ff85787e072cac96c0874bc95d",
+      "target_blob_sha1": "0e59c6852154f0ff85787e072cac96c0874bc95d",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/P_frame_0300.png",
+      "base_blob_sha1": "80a839e43acd6830993161186cfb4942275f89a6",
+      "target_blob_sha1": "80a839e43acd6830993161186cfb4942275f89a6",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/P_frame_0330.png",
+      "base_blob_sha1": "094e2f4c14e33cc879c9490448e60312df1f730c",
+      "target_blob_sha1": "094e2f4c14e33cc879c9490448e60312df1f730c",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/P_frame_0359.png",
+      "base_blob_sha1": "4dab077f2c04d548deef2d2f17a544ad1516c717",
+      "target_blob_sha1": "4dab077f2c04d548deef2d2f17a544ad1516c717",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/S_frame_0000.png",
+      "base_blob_sha1": "363b0721fba7b3a87c109a5def37726321820268",
+      "target_blob_sha1": "363b0721fba7b3a87c109a5def37726321820268",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/S_frame_0030.png",
+      "base_blob_sha1": "c4f6261a927819461b15d76e8fffa4de9b089918",
+      "target_blob_sha1": "c4f6261a927819461b15d76e8fffa4de9b089918",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/S_frame_0059.png",
+      "base_blob_sha1": "86ceaa9f9892305e9296167c1d00672330aa454b",
+      "target_blob_sha1": "86ceaa9f9892305e9296167c1d00672330aa454b",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/keyframes/S_frame_0119.png",
+      "base_blob_sha1": "7a64ebabbe593ba7c7c2fd71289391c4b6a40ba6",
+      "target_blob_sha1": "7a64ebabbe593ba7c7c2fd71289391c4b6a40ba6",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0000.png",
+      "base_blob_sha1": "363b0721fba7b3a87c109a5def37726321820268",
+      "target_blob_sha1": "363b0721fba7b3a87c109a5def37726321820268",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0024.png",
+      "base_blob_sha1": "c76ae5cb1021f322bb067758a5fe73c743ecf6af",
+      "target_blob_sha1": "c76ae5cb1021f322bb067758a5fe73c743ecf6af",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0048.png",
+      "base_blob_sha1": "968868f214a7f7cefb6ce29acc3e39857fc3c890",
+      "target_blob_sha1": "968868f214a7f7cefb6ce29acc3e39857fc3c890",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0072.png",
+      "base_blob_sha1": "3fb2e91f148b04394780ca748413f7e8147b8bae",
+      "target_blob_sha1": "3fb2e91f148b04394780ca748413f7e8147b8bae",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0096.png",
+      "base_blob_sha1": "89ddb62fff897cc011b33aa4872c1b13106a9cda",
+      "target_blob_sha1": "89ddb62fff897cc011b33aa4872c1b13106a9cda",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0119.png",
+      "base_blob_sha1": "7a64ebabbe593ba7c7c2fd71289391c4b6a40ba6",
+      "target_blob_sha1": "7a64ebabbe593ba7c7c2fd71289391c4b6a40ba6",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0120.png",
+      "base_blob_sha1": "b0ae3833550cf48a320ccd1504c36ab05771a12b",
+      "target_blob_sha1": "b0ae3833550cf48a320ccd1504c36ab05771a12b",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0144.png",
+      "base_blob_sha1": "b21d32872d279d76072d42b5e6dd0b9eeac05507",
+      "target_blob_sha1": "b21d32872d279d76072d42b5e6dd0b9eeac05507",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0168.png",
+      "base_blob_sha1": "e0dfb9e33ed89cb6c4132d4c060880e3aef7f4d6",
+      "target_blob_sha1": "e0dfb9e33ed89cb6c4132d4c060880e3aef7f4d6",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0192.png",
+      "base_blob_sha1": "673760e675a4837452381128b97a34fdc3d63408",
+      "target_blob_sha1": "673760e675a4837452381128b97a34fdc3d63408",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0216.png",
+      "base_blob_sha1": "7201f0bcdac55c60378a4c9b0ef4bdc5326016e3",
+      "target_blob_sha1": "7201f0bcdac55c60378a4c9b0ef4bdc5326016e3",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0239.png",
+      "base_blob_sha1": "f8ba52fd782861359eec6508ee5849dff6b8b15f",
+      "target_blob_sha1": "f8ba52fd782861359eec6508ee5849dff6b8b15f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0240.png",
+      "base_blob_sha1": "cf4ba2b06dbf069c80fd756e485ff07cf9385b0f",
+      "target_blob_sha1": "cf4ba2b06dbf069c80fd756e485ff07cf9385b0f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0264.png",
+      "base_blob_sha1": "b4b5550e86d9c9d366536b270b8753374dbe1a1d",
+      "target_blob_sha1": "b4b5550e86d9c9d366536b270b8753374dbe1a1d",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0288.png",
+      "base_blob_sha1": "2a43b1b917e3fbc63f31e457b6598a43a376f520",
+      "target_blob_sha1": "2a43b1b917e3fbc63f31e457b6598a43a376f520",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0312.png",
+      "base_blob_sha1": "8bcf19f86bcb2f6cc94b8a3066576af7c49ea06f",
+      "target_blob_sha1": "8bcf19f86bcb2f6cc94b8a3066576af7c49ea06f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0336.png",
+      "base_blob_sha1": "c159277b39489c3153908eab5db4482aec8c893f",
+      "target_blob_sha1": "c159277b39489c3153908eab5db4482aec8c893f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/video_frames/sample_0359.png",
+      "base_blob_sha1": "4dab077f2c04d548deef2d2f17a544ad1516c717",
+      "target_blob_sha1": "4dab077f2c04d548deef2d2f17a544ad1516c717",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/views/A_overview.png",
+      "base_blob_sha1": "76785f8d59cbb4e10895bea46fe013a5dddcc0ff",
+      "target_blob_sha1": "76785f8d59cbb4e10895bea46fe013a5dddcc0ff",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/views/C_overview.png",
+      "base_blob_sha1": "a935325fe12f0cafa2ade0b1fc4438412293f93c",
+      "target_blob_sha1": "a935325fe12f0cafa2ade0b1fc4438412293f93c",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/views/H_overview.png",
+      "base_blob_sha1": "5ede0dc34ea52096da5a472906e2a1e982d32b4d",
+      "target_blob_sha1": "5ede0dc34ea52096da5a472906e2a1e982d32b4d",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/views/P_overview.png",
+      "base_blob_sha1": "66e09fca0809e5ad800042bc8bd643f603e3a421",
+      "target_blob_sha1": "66e09fca0809e5ad800042bc8bd643f603e3a421",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/views/S_overview.png",
+      "base_blob_sha1": "da53df267cca58b550e1dd8a63a73b1ad6730320",
+      "target_blob_sha1": "da53df267cca58b550e1dd8a63a73b1ad6730320",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/renders/views/compare_view.png",
+      "base_blob_sha1": "70acc3a10f88517539c3df5a49a33144da89d44a",
+      "target_blob_sha1": "70acc3a10f88517539c3df5a49a33144da89d44a",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/core/arch_axis.js",
+      "base_blob_sha1": "f66da65e2ca70a18bf6884d24824df946333633f",
+      "target_blob_sha1": "f66da65e2ca70a18bf6884d24824df946333633f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/core/classifier.js",
+      "base_blob_sha1": "d2055ae8bceb002091c285e28be9b41302be2e91",
+      "target_blob_sha1": "d2055ae8bceb002091c285e28be9b41302be2e91",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/core/layout.js",
+      "base_blob_sha1": "c88a3a5a532860a897416356ad219392070e6662",
+      "target_blob_sha1": "c88a3a5a532860a897416356ad219392070e6662",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/core/model.js",
+      "base_blob_sha1": "8be7d6e8f4989166a6f1fb4a916f716c41782d23",
+      "target_blob_sha1": "8be7d6e8f4989166a6f1fb4a916f716c41782d23",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/core/simulation.js",
+      "base_blob_sha1": "dc8a216c4ae884f8da543c9f46b0e6180e32cf28",
+      "target_blob_sha1": "dc8a216c4ae884f8da543c9f46b0e6180e32cf28",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/remotion/index.tsx",
+      "base_blob_sha1": "b1da317bc1359887b8506c0eaaa57b02571281e1",
+      "target_blob_sha1": "b1da317bc1359887b8506c0eaaa57b02571281e1",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/scenes/compare.html",
+      "base_blob_sha1": "2b9dbaadb57e1633816504dbcdd7faa11ddd6b72",
+      "target_blob_sha1": "2b9dbaadb57e1633816504dbcdd7faa11ddd6b72",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/scenes/index.html",
+      "base_blob_sha1": "87ebbf4a745ecded0206fa8dcee19af491b5bba0",
+      "target_blob_sha1": "87ebbf4a745ecded0206fa8dcee19af491b5bba0",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/scenes/scene.js",
+      "base_blob_sha1": "99707f8f4d9c2f1fa6f4b6a13bb32c1beef6969b",
+      "target_blob_sha1": "99707f8f4d9c2f1fa6f4b6a13bb32c1beef6969b",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/src/validation/checks.js",
+      "base_blob_sha1": "3421dd2d74f69465f00cbdde04142a8ca52e28d2",
+      "target_blob_sha1": "3421dd2d74f69465f00cbdde04142a8ca52e28d2",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/audit_archive_evidence.mjs",
+      "base_blob_sha1": "30900aed44b29e2d4ea1b19e0a5388686a28ecd3",
+      "target_blob_sha1": "30900aed44b29e2d4ea1b19e0a5388686a28ecd3",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/blender_build_check.py",
+      "base_blob_sha1": "0c98f1fba70cb6420064cb69ef67db58154c487d",
+      "target_blob_sha1": "0c98f1fba70cb6420064cb69ef67db58154c487d",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/browser_harness.mjs",
+      "base_blob_sha1": "452d4d30146dde2afe2d68d405b06713a262dc8b",
+      "target_blob_sha1": "452d4d30146dde2afe2d68d405b06713a262dc8b",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/capture_scene.mjs",
+      "base_blob_sha1": "ec9d0c47e90c65cb0841e5b29f97ec5051a0ac7d",
+      "target_blob_sha1": "ec9d0c47e90c65cb0841e5b29f97ec5051a0ac7d",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/check_document_consistency.mjs",
+      "base_blob_sha1": "92a588024b1d7942f0ac150925e93a5365556799",
+      "target_blob_sha1": "92a588024b1d7942f0ac150925e93a5365556799",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/check_document_paths.mjs",
+      "base_blob_sha1": "c10d49700d66114e6c4d9571864353d012697e3c",
+      "target_blob_sha1": "c10d49700d66114e6c4d9571864353d012697e3c",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/check_drawings.mjs",
+      "base_blob_sha1": "8ec8879e3affe0dd13d0cfb236f5522d4aa09ff6",
+      "target_blob_sha1": "8ec8879e3affe0dd13d0cfb236f5522d4aa09ff6",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/check_stage23_archive.mjs",
+      "base_blob_sha1": "845b9ef6755d9c4d2356079c3a4ed86c319573d4",
+      "target_blob_sha1": "845b9ef6755d9c4d2356079c3a4ed86c319573d4",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/check_video.mjs",
+      "base_blob_sha1": "0a0f759fcf9dd09b4b832707b89fd693866ad06b",
+      "target_blob_sha1": "0a0f759fcf9dd09b4b832707b89fd693866ad06b",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/export_model_dump.mjs",
+      "base_blob_sha1": "7c9193cc696a56e4b8d0df0fb9a518ee16478145",
+      "target_blob_sha1": "7c9193cc696a56e4b8d0df0fb9a518ee16478145",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/generate_drawings.mjs",
+      "base_blob_sha1": "9f80a371899d3e2362d834ac4cbb87b1ca003e4a",
+      "target_blob_sha1": "9f80a371899d3e2362d834ac4cbb87b1ca003e4a",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/hash_tests.mjs",
+      "base_blob_sha1": "9d2d3635a8d2d8d64102db416be0e73b6e401c0b",
+      "target_blob_sha1": "9d2d3635a8d2d8d64102db416be0e73b6e401c0b",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/negative_tests.mjs",
+      "base_blob_sha1": "fbf0be4ebfb9d616fbc21a871b0e7288d7bac4e8",
+      "target_blob_sha1": "fbf0be4ebfb9d616fbc21a871b0e7288d7bac4e8",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/node_tests.mjs",
+      "base_blob_sha1": "2bc4526d3af368b3a1742581685c99102b074a50",
+      "target_blob_sha1": "2bc4526d3af368b3a1742581685c99102b074a50",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/run_archive_verification.mjs",
+      "base_blob_sha1": "a185036d2b5eaa110bc94ab3da2f6080ca6d2dd8",
+      "target_blob_sha1": "a185036d2b5eaa110bc94ab3da2f6080ca6d2dd8",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/run_model_checks.mjs",
+      "base_blob_sha1": "d7cf839b3653301cae5690c0bd6d7c4fb0241a45",
+      "target_blob_sha1": "d7cf839b3653301cae5690c0bd6d7c4fb0241a45",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/variant_tests.mjs",
+      "base_blob_sha1": "ac6cb0506700defb2bb29ce77b79f84f205c8f0a",
+      "target_blob_sha1": "ac6cb0506700defb2bb29ce77b79f84f205c8f0a",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/tests/write_render_manifest.mjs",
+      "base_blob_sha1": "9697e7325a449c9ed9673235b79c39ea291069bb",
+      "target_blob_sha1": "9697e7325a449c9ed9673235b79c39ea291069bb",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/archive_consistency_report.json",
+      "base_blob_sha1": "6c1e1ba21d9ba41f8fb677a16366ff456afc7498",
+      "target_blob_sha1": "6c1e1ba21d9ba41f8fb677a16366ff456afc7498",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/blender_geometry_report.json",
+      "base_blob_sha1": "4651b5017c4229218abdfae4c81c7a6d15f84882",
+      "target_blob_sha1": "4651b5017c4229218abdfae4c81c7a6d15f84882",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/browser_qa_report.json",
+      "base_blob_sha1": "e07146ebdaba8f15b414a40e0e5d227218ed9f33",
+      "target_blob_sha1": "e07146ebdaba8f15b414a40e0e5d227218ed9f33",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/document_consistency_report.json",
+      "base_blob_sha1": "24633dfc51f21f12900462d07f21cb3d92961524",
+      "target_blob_sha1": "24633dfc51f21f12900462d07f21cb3d92961524",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/document_path_report.json",
+      "base_blob_sha1": "59916c4c22d2278cb0fbaca7a79ac4d1d4c4d582",
+      "target_blob_sha1": "59916c4c22d2278cb0fbaca7a79ac4d1d4c4d582",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/hash_test_results.json",
+      "base_blob_sha1": "3915fb2fecaa44fc72c13bf97ca392ca644b90f5",
+      "target_blob_sha1": "3915fb2fecaa44fc72c13bf97ca392ca644b90f5",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/model_structure_checks.json",
+      "base_blob_sha1": "95911c9f91ed409bc947f0cc68257129c63e2e22",
+      "target_blob_sha1": "95911c9f91ed409bc947f0cc68257129c63e2e22",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/negative_test_results.json",
+      "base_blob_sha1": "e02f969102178c503d924afff3068494871b766f",
+      "target_blob_sha1": "e02f969102178c503d924afff3068494871b766f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/node_test_results.json",
+      "base_blob_sha1": "e52900e662bb6914cbc175f8c0b6afa8d76ae52f",
+      "target_blob_sha1": "e52900e662bb6914cbc175f8c0b6afa8d76ae52f",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/render_manifest.json",
+      "base_blob_sha1": "708c6081345681a2e15ef486818029d6d633b394",
+      "target_blob_sha1": "708c6081345681a2e15ef486818029d6d633b394",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/scene_screenshots.json",
+      "base_blob_sha1": "a7aeb0bcc581ccfe35e31634923c60246e435ca7",
+      "target_blob_sha1": "a7aeb0bcc581ccfe35e31634923c60246e435ca7",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/svg_parameter_report.json",
+      "base_blob_sha1": "386f90911ee0078ee4cc86450a1e52f598d8a614",
+      "target_blob_sha1": "386f90911ee0078ee4cc86450a1e52f598d8a614",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/variant_test_results.json",
+      "base_blob_sha1": "058da057a837ded9eddb7c3e3985f2d18d1e9a7e",
+      "target_blob_sha1": "058da057a837ded9eddb7c3e3985f2d18d1e9a7e",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/video_frame_object_evidence.json",
+      "base_blob_sha1": "b9750ff4e92b5c50461136093bb05125f4e40bc7",
+      "target_blob_sha1": "b9750ff4e92b5c50461136093bb05125f4e40bc7",
+      "unchanged": true
+    },
+    {
+      "path": "experiments/BridgeFoundation01/validation/video_render_report.json",
+      "base_blob_sha1": "0f9470a390ef21d6ecec2c7d931705578a8a4848",
+      "target_blob_sha1": "0f9470a390ef21d6ecec2c7d931705578a8a4848",
+      "unchanged": true
+    }
+  ]
+}

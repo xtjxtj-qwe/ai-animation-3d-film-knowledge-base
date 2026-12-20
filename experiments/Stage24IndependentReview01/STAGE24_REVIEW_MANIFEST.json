@@ -1,0 +1,421 @@
+{
+  "manifest_schema": "stage24-independent-review-manifest-v1",
+  "review_id": "TASK-STAGE24-INDEPENDENT-REVIEW-01",
+  "review_branch": "audit/stage24-independent-review-01",
+  "reviewed_branch": "learning/bridge-foundation-02",
+  "reviewed_sha": "7af74da443627712e10b94d992b08f886a38a01f",
+  "development_baseline": "5429362daebf063a882e64a8dc5763cfd698e835",
+  "status_verification_branch": "audit/stage24-status-verification-01",
+  "status_verification_sha": "91135816a9c46475521b7c9d4c33eec468550478",
+  "protected_reference_shas": {
+    "archive/stage25-bridge-foundation-01": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+    "archive/stage35-ero-07": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+    "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f"
+  },
+  "conclusion": "ACCEPTED_WITH_DISCLOSED_LIMITATIONS",
+  "archival_eligibility": true,
+  "review_date_local": "2026-12-20",
+  "timezone": "Asia/Shanghai (UTC+8)",
+  "reviewer": "独立审核 Agent（TASK-STAGE24-INDEPENDENT-REVIEW-01）",
+  "generated_at_utc": "2026-12-20T04:09:40.116Z",
+  "manifest_path": "experiments/Stage24IndependentReview01/STAGE24_REVIEW_MANIFEST.json",
+  "statistics_scope": {
+    "included_directory": "experiments/Stage24IndependentReview01",
+    "included_files": "上述目录下全部已暂存新增文件（报告、README、日志、结果 JSON、截图、元数据与脚本），不含 Manifest 自身",
+    "excluded": [
+      "experiments/Stage24IndependentReview01/STAGE24_REVIEW_MANIFEST.json（Manifest 自身不列入 files，避免自引用）"
+    ],
+    "file_count": 59,
+    "total_bytes": 2434027,
+    "hash_algorithm": "SHA-256",
+    "hash_basis": "Git staged blob 规范字节（文本 LF 归一化、二进制原样；等于推送后远程 git show <commit>:<path> 的字节，不依赖本地 CRLF 检出）",
+    "bytes_definition": "Git blob 字节长度合计",
+    "category_summary": {
+      "readme": {
+        "files": 1,
+        "bytes": 4803
+      },
+      "review_report": {
+        "files": 8,
+        "bytes": 106296
+      },
+      "evidence_metadata": {
+        "files": 14,
+        "bytes": 78410
+      },
+      "raw_test_log": {
+        "files": 13,
+        "bytes": 33689
+      },
+      "rerun_result_json": {
+        "files": 12,
+        "bytes": 298742
+      },
+      "screenshot_or_video_frame": {
+        "files": 8,
+        "bytes": 1890456
+      },
+      "reproducibility_script": {
+        "files": 3,
+        "bytes": 21631
+      }
+    },
+    "note": "Manifest 自身 SHA-256/字节数在提交推送后由 WP-08 归档后自检独立计算并记录于最终交付说明。"
+  },
+  "files": [
+    {
+      "path": "experiments/Stage24IndependentReview01/README.md",
+      "category": "readme",
+      "bytes": 4803,
+      "sha256": "ab85040a4ebf1f57b6316a3a7ed57e53f669707223d1fe6c208d96cf948c6a8e"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/STAGE24_BLENDER_THREEJS_VISUAL_AUDIT.md",
+      "category": "review_report",
+      "bytes": 9556,
+      "sha256": "b433f0127c4a26c7e820dff5a6402648011b5d7c1e5a261347b07bc41d930731"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/STAGE24_CODE_AND_MODEL_AUDIT.md",
+      "category": "review_report",
+      "bytes": 14629,
+      "sha256": "130936253dc55d580216db8f44909b4f3c701181c30e87688e91933e2de97daf"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/STAGE24_COURSE_CONTENT_AUDIT.md",
+      "category": "review_report",
+      "bytes": 10498,
+      "sha256": "030b41018d9f8ba21608ba1985ae40ab7d8935f3057e739fc7c7885916d3d0fc"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/STAGE24_EVIDENCE_LEDGER.md",
+      "category": "review_report",
+      "bytes": 10551,
+      "sha256": "2c5b6eed471037fa04aa867a8648bf3e4b9222b6cdb2f1fd61a049e1069030f4"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/STAGE24_FINDINGS_REGISTER.md",
+      "category": "review_report",
+      "bytes": 12911,
+      "sha256": "2fe3119e0d9f95a1eb2634fbd3ef50d9c92b7ab50e2faa30c6fba13c56d9e49b"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/STAGE24_GIT_AND_PROTECTION_AUDIT.md",
+      "category": "review_report",
+      "bytes": 23475,
+      "sha256": "8532783cd00ad60b9115a5c144fd0cbd0593571de017575fed1bff46d9386229"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/STAGE24_INDEPENDENT_REVIEW_REPORT.md",
+      "category": "review_report",
+      "bytes": 15785,
+      "sha256": "89fe240fc09078f57e7a7d1024686609f0683ffb2cb5b444943a356177956225"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/STAGE24_TEST_REPRODUCTION_REPORT.md",
+      "category": "review_report",
+      "bytes": 8891,
+      "sha256": "9755571182f8356a699d4c4482fe64938949f14082735d79eef83af94bfd2307"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/code_probe_results.json",
+      "category": "evidence_metadata",
+      "bytes": 5685,
+      "sha256": "e4ced80c774335ce1b5f65689b60225df363aa26b8975c216d08ca88f299e84a"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/commands_and_exit_codes.json",
+      "category": "evidence_metadata",
+      "bytes": 7544,
+      "sha256": "baf4f1af5387a1be374d9e2f57caaeb2ce0cbe3fb3dd9d00efd524683ec6444e"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/environment.json",
+      "category": "evidence_metadata",
+      "bytes": 1051,
+      "sha256": "2a240a900c5faaf70e758ae4df2247188e9e10fd503b139c212dc09c53b0ab86"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/gap_audit.json",
+      "category": "evidence_metadata",
+      "bytes": 1456,
+      "sha256": "03676c2b50643f76bd72428cfc567d9d4cb55c6956240149e5137644b5bad970"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/git_review_state.json",
+      "category": "evidence_metadata",
+      "bytes": 3308,
+      "sha256": "ba8bbe4253ec566078666abe92463a3179c975c4a637d7242ae4fcd466bbc42c"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/blender_independent_open.log",
+      "category": "raw_test_log",
+      "bytes": 377,
+      "sha256": "199f1a77372a399339f440e18e2dbdf0591aceecef6e54f4d9e2401813b9f9fe"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_blender_check.py.log",
+      "category": "raw_test_log",
+      "bytes": 738,
+      "sha256": "245e609cae7eb19b4dcf8d3a7875bce19a9c5dfc819de67ce5851e4b781cd9ab"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_capture_scene.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 5879,
+      "sha256": "5bbc31a261b39c2483631fbb506feacb9bd2738ef73cca39dc708b43fb301e5d"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_check_documents.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 56,
+      "sha256": "8f0d3cc5516f7e7739b49bfe99b8a0821159f53ac0cdd91533f8b4639cc49ade"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_check_drawings.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 60,
+      "sha256": "ce19f4567a66a5345828d4089c2e675414ff6715fa0d8985eac0d7eddf77e2c5"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_export_model_dump.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 818,
+      "sha256": "2d71ef923f01f89079bedf3772f0acd53be03e5539c32f63cd85a9c82c0ae162"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_generate_drawings.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 1394,
+      "sha256": "e22aaa493b4fc54135dfaf4a870a41fd689565e97494c10629ed34d2a2726949"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_hash_tests.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 2555,
+      "sha256": "4095c9aee12add356f170a96388e588163712b79591d2f13762864c632212af8"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_make_preview_video.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 176,
+      "sha256": "05f26f6a8f3d6be79c09d99306251d55b36638c880abf48113c89b2f39b37807"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_negative_tests.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 5235,
+      "sha256": "1437dd5c0d605a05a227472f06cb299c0a9aed5a9ce9b3c6313a70a75a8a61ec"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_node_tests.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 13032,
+      "sha256": "5fbb90ad5aadc11470ead50b9ef03c567509f78b7a6569cbf85463c4538e41b9"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_run_model_checks.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 948,
+      "sha256": "b913b3f8b55e6449ad54990c6bc0863c6ba28e00704219020c6da3f9ae98ad81"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/logs/stage24_variant_tests.mjs.log",
+      "category": "raw_test_log",
+      "bytes": 2421,
+      "sha256": "67164971c7b741d1fdb7891ada7f76ae3e8ee77632ea58b69b863bd329521801"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/model_counts_check.txt",
+      "category": "evidence_metadata",
+      "bytes": 518,
+      "sha256": "d609c1f745aefc1fea5900f1f866935b91da8106075302db38a784f0baea9f57"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/protected_assets_audit.json",
+      "category": "evidence_metadata",
+      "bytes": 14590,
+      "sha256": "3f324587b040eb23c0f22e0b75bcfec51fcc5755d535a859d7a4cd8d6d742dc4"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/protection_diff_audit.json",
+      "category": "evidence_metadata",
+      "bytes": 1207,
+      "sha256": "d11325b536e2e2ad4dbdd9e4bd7624b423e678188655d33cdcfb57e642661afa"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/remote_refs_before_push.json",
+      "category": "evidence_metadata",
+      "bytes": 2034,
+      "sha256": "cdba2ddf0fe24282a3c80b725d10ba4a67f51cc33bc43a3f59e32ac4d23787d1"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_blender_geometry_report.json",
+      "category": "rerun_result_json",
+      "bytes": 4675,
+      "sha256": "8c5f3b4625e2ceb101ac4ff3ba2b655b080b07fdcfa9fb77dc1b8689f0d5aa23"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_browser_qa_report.json",
+      "category": "rerun_result_json",
+      "bytes": 42322,
+      "sha256": "d768afeec4549ad6a6e279d7249cbe9698c7950871b2e81d5fd969a364a6fdf9"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_document_check_report.json",
+      "category": "rerun_result_json",
+      "bytes": 7955,
+      "sha256": "70c4acbd394a30957991cab8ab6996c85272772c642f54a5c4c8e5750c006fec"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_hash_test_results.json",
+      "category": "rerun_result_json",
+      "bytes": 4203,
+      "sha256": "a7f3827929c1bd6788479c4a9e2b51f126d2105e4a36f22e8c827789a0c4980e"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_model_structure_checks.json",
+      "category": "rerun_result_json",
+      "bytes": 158847,
+      "sha256": "ba66d371421cbefee967619eedf5ae9513c5e051c9e255da3dcdf72ee1941cbf"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_negative_test_results.json",
+      "category": "rerun_result_json",
+      "bytes": 19408,
+      "sha256": "d107e21e72a75192d5387d631041b6fdcae317e58154cb933ca4066fd22e41d5"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_node_test_results.json",
+      "category": "rerun_result_json",
+      "bytes": 20540,
+      "sha256": "eee48fd745c6850f2d37aa8e4cdde50cdc6efd68024de8337227e26f48a0989d"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_scene_screenshots.json",
+      "category": "rerun_result_json",
+      "bytes": 4452,
+      "sha256": "1d1d5f18b1b0acf99e6456206ae3ab011d39fa55196c842c338543ee0cbd5a16"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_svg_drawing_manifest.json",
+      "category": "rerun_result_json",
+      "bytes": 8168,
+      "sha256": "ea93ac62cbcb45e29a7a0a63d8d654af4c919ccc3c331398ac039a82ba078140"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_svg_parameter_report.json",
+      "category": "rerun_result_json",
+      "bytes": 8519,
+      "sha256": "bba040df6a2fea55b6c27da722504fbe7e3736f671ca65fc7088c35688b4c590"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_variant_test_results.json",
+      "category": "rerun_result_json",
+      "bytes": 19043,
+      "sha256": "b360018f7e1aeb52c74bd808415f85fe690980c69485c18bef8f589ba3b2ed28"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/results/stage24_video_report.json",
+      "category": "rerun_result_json",
+      "bytes": 610,
+      "sha256": "6d81a44f2b0acfcd7df4a9d1fa3b66884aec292172e954ff51646f3aa2f9a039"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/screenshots/CS_standard_overview.png",
+      "category": "screenshot_or_video_frame",
+      "bytes": 172766,
+      "sha256": "ed78df9f2fb4d32ab061516a0482ca8ae8d5f3e4449e1255795015cb6da293e0"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/screenshots/LIB_standard_overview.png",
+      "category": "screenshot_or_video_frame",
+      "bytes": 84480,
+      "sha256": "fa6d7eaa19cd1427e71fbea8d2e4c889648d4186c8ebf3593371a39476d103b4"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/screenshots/SB_standard_overview.png",
+      "category": "screenshot_or_video_frame",
+      "bytes": 145669,
+      "sha256": "6bfcb60ef0fb94793a8b716bd4246387498d8ee9b3972922f67d4e1d43228d28"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/screenshots/SUB_standard_overview.png",
+      "category": "screenshot_or_video_frame",
+      "bytes": 123919,
+      "sha256": "ec5fed57b01df9dd8dc03b83c3355b98360e60a3ab9ae639a5ca9b293fae6cdb"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t10s.png",
+      "category": "screenshot_or_video_frame",
+      "bytes": 264652,
+      "sha256": "c8bda550bcc890e37a4e5a7f9ffde91201ffc7174a2196d652bd105ac242c4dd"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t1s.png",
+      "category": "screenshot_or_video_frame",
+      "bytes": 375871,
+      "sha256": "e7215004361efd877a62fc08bed3bb5c07c47412ff50180e2cba555940fa963a"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t20s.png",
+      "category": "screenshot_or_video_frame",
+      "bytes": 404956,
+      "sha256": "1488f8d714d5bea2ec56f2eb96875d10c7e02958c455ea2ae6c808e899a466bf"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/screenshots/video_frame_t27s.png",
+      "category": "screenshot_or_video_frame",
+      "bytes": 318143,
+      "sha256": "0d907a6fe2e3c7365704c4a08c10b1a5bf3259f7c40b2a4225686b09a1a732a9"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/stage23_hash_check.txt",
+      "category": "evidence_metadata",
+      "bytes": 270,
+      "sha256": "53e3c512dd0a46ef366425fb4533729ce7e851b160a04b067ff1593b8d4ad948"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/stage23_protected_hashes.json",
+      "category": "evidence_metadata",
+      "bytes": 35717,
+      "sha256": "9652afda317151c6921dc5f668ea2f4d70da45eb60cebc5ee55318490eff37b3"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/video_ffprobe.json",
+      "category": "evidence_metadata",
+      "bytes": 2655,
+      "sha256": "71f2672cdac51b88c505519aaccd177ec5c3f63d217ad1d0686ef7adeed4c986"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/video_probe_summary.txt",
+      "category": "evidence_metadata",
+      "bytes": 130,
+      "sha256": "df44385d2594c701848cada330c2192019ba25d19afddbf5c34f27a51677bbeb"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/evidence/wp07_status_conflict_audit.json",
+      "category": "evidence_metadata",
+      "bytes": 2245,
+      "sha256": "bf375f6fc14868a0c501136f22eaf91121448a2809529c3826dabc228077b296"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/scripts/collect_evidence.mjs",
+      "category": "reproducibility_script",
+      "bytes": 12859,
+      "sha256": "1f0d1a65b460f0ee0f57a447630425bef5b38ac63e6136277d76c1466a9b97bd"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/scripts/generate_manifest.mjs",
+      "category": "reproducibility_script",
+      "bytes": 4129,
+      "sha256": "834370b15869165f8bd75214ebadba2c9dc68d013950d448a0a377ca4c30e06f"
+    },
+    {
+      "path": "experiments/Stage24IndependentReview01/scripts/run_probes.mjs",
+      "category": "reproducibility_script",
+      "bytes": 4643,
+      "sha256": "64123727e07b2a8dbde08cdeea1737bdab9e4f9c8813eb7bef66eca716b74c00"
+    }
+  ]
+}

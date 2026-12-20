@@ -1,0 +1,225 @@
+{
+  "generated_at": "2026-12-20T04:01:37.645Z",
+  "note": "独立抽查探针：正常样例、非法参数、单点破坏负向、参数边界绕过探针；运行时只操作内存对象。",
+  "normal_and_negative": [
+    {
+      "id": "NORMAL_CS",
+      "description": "标准 CS 场景正常构建并运行 48 项检查",
+      "components": 168,
+      "relations": 262,
+      "hash": "7dfc3804",
+      "applicable": 28,
+      "pass": 28,
+      "fail": 0,
+      "not_applicable": 20
+    },
+    {
+      "id": "INVALID_PARAM_NEG",
+      "description": "非法参数 tower_height_mm=-1 应被 validateParams 拒绝",
+      "validate": {
+        "ok": false,
+        "errors": [
+          "tower_height_mm 超出教学范围 [4000, 60000]: -1"
+        ]
+      }
+    },
+    {
+      "id": "MUTATION_REMOVE_CABLE",
+      "description": "独立删除一根 stay_cable，检查 CS03 必须 FAIL",
+      "cs03": {
+        "id": "CS03",
+        "title": "斜拉索数量与塔/侧/索面/每侧索数配置一致",
+        "scope": "cable_stayed",
+        "status": "FAIL",
+        "applicable": true,
+        "detail": "count:47!=48,bucket:1|L|0=5"
+      },
+      "cs04": {
+        "id": "CS04",
+        "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+        "scope": "cable_stayed",
+        "status": "PASS",
+        "applicable": true,
+        "detail": "每条斜拉索起终点与塔上/梁端锚固块 anchor_point 完全一致，锚固关系存在"
+      },
+      "failed_ids": [
+        "U02",
+        "U07",
+        "CS03",
+        "CS06",
+        "CS09",
+        "CS10",
+        "LIB07"
+      ]
+    },
+    {
+      "id": "MUTATION_MOVE_CABLE",
+      "description": "独立将首根拉索塔端 X 偏移 300mm，检查 CS04 必须 FAIL",
+      "cs04": {
+        "id": "CS04",
+        "title": "斜拉索起点/终点与塔上/梁端锚固对象一一对应",
+        "scope": "cable_stayed",
+        "status": "FAIL",
+        "applicable": true,
+        "detail": "start_point_mismatch:CS-CABLE-T01-L-P1-01"
+      },
+      "failed_ids": [
+        "U03",
+        "CS04",
+        "CS05",
+        "CS07",
+        "CS10",
+        "LIB03",
+        "LIB04"
+      ]
+    }
+  ],
+  "boundary_bypass_probes": [
+    {
+      "id": "P1",
+      "scene": "CS",
+      "description": "非数值 tower_anchor_min_ratio 应由 validateParams 返回结构化错误",
+      "overrides": {
+        "tower_anchor_min_ratio": "abc"
+      },
+      "validate": {
+        "ok": true,
+        "errors": []
+      },
+      "build": {
+        "built": false,
+        "error": "invalid box CS-ANCH-T01-L-P1-01 560,560,NaN"
+      }
+    },
+    {
+      "id": "P2",
+      "scene": "CS",
+      "description": "非数值 tower_anchor_max_ratio 应由 validateParams 返回结构化错误",
+      "overrides": {
+        "tower_anchor_max_ratio": "oops"
+      },
+      "validate": {
+        "ok": true,
+        "errors": []
+      },
+      "build": {
+        "built": false,
+        "error": "invalid box CS-ANCH-T01-L-P1-01 560,560,NaN"
+      }
+    },
+    {
+      "id": "P3",
+      "scene": "SB",
+      "description": "负值边跨主缆直径应被 validateParams 拒绝",
+      "overrides": {
+        "side_cable_diameter_mm": -5
+      },
+      "validate": {
+        "ok": true,
+        "errors": []
+      },
+      "build": {
+        "built": false,
+        "error": "invalid segment cross section SB-SIDE-CABLE-LEFT-L-01"
+      }
+    },
+    {
+      "id": "P4",
+      "scene": "LIB",
+      "description": "非数值 catalog_origin_mm 应被 validateParams 拒绝",
+      "overrides": {
+        "catalog_origin_mm": [
+          0,
+          0,
+          "x"
+        ]
+      },
+      "validate": {
+        "ok": true,
+        "errors": []
+      },
+      "build": {
+        "built": false,
+        "error": "invalid box LIB-BEAM-SIMPLY-SUPPORTED-GIRDER 7000,1500,NaN"
+      }
+    },
+    {
+      "id": "P5",
+      "scene": "SUB",
+      "description": "支座平面尺寸超出 config bounds.bearing_sizes [200,2500] 仍应被拒绝",
+      "overrides": {
+        "deck_width_mm": 24000,
+        "pier_cap_width_ratio": 1,
+        "bearing_elastomeric_size_mm": [
+          3000,
+          3000,
+          120
+        ]
+      },
+      "validate": {
+        "ok": true,
+        "errors": []
+      },
+      "build": {
+        "built": true,
+        "components": 36,
+        "relations": 41,
+        "hash": "6a1818b9"
+      }
+    },
+    {
+      "id": "P6",
+      "scene": "SUB",
+      "description": "config bounds.pier_column_count 允许 4，但 validator 只允许 1~3",
+      "overrides": {
+        "pier_column_count": 4
+      },
+      "validate": {
+        "ok": false,
+        "errors": [
+          "pier_column_count 必须为 1~3 的整数"
+        ]
+      },
+      "build": {
+        "built": false,
+        "error": "Stage 24 场景 SUB 参数无效: pier_column_count 必须为 1~3 的整数"
+      }
+    },
+    {
+      "id": "P7",
+      "scene": "CS",
+      "description": "超大拉索直径无上限校验",
+      "overrides": {
+        "cable_diameter_mm": 100000
+      },
+      "validate": {
+        "ok": true,
+        "errors": []
+      },
+      "build": {
+        "built": true,
+        "components": 168,
+        "relations": 262,
+        "hash": "7cba362c"
+      }
+    },
+    {
+      "id": "P8",
+      "scene": "CS",
+      "description": "未知 overrides 键被并入 params 且 validateParams 返回 ok",
+      "overrides": {
+        "foo_unknown_key": 123
+      },
+      "validate": {
+        "ok": true,
+        "errors": []
+      },
+      "build": {
+        "built": true,
+        "components": 168,
+        "relations": 262,
+        "hash": "b3eda361"
+      }
+    }
+  ]
+}
