@@ -5,7 +5,7 @@
 - 基线：`audit/stage36-curriculum-design-fix-01` @ `60376bd317cd1d20df123183452b01f1c711ef32`
 - 修正分支：`audit/stage36-curriculum-design-fix-02`
 - 性质：**定点修正 + 一致性复核，不是 Stage36 正式开发**。未创建正式开发分支、未创建 `experiments/BridgeProduction01/`、未制作模型/视频、未安装依赖、未修改 main/归档/GAP。
-- 主体修正提交：`__FIX_COMMIT__`（回填后生成的最终 HEAD 以分支 HEAD 为准）
+- 主体修正提交：`8d7f16c6b3a40ce61b08e279c85e5683c01e6b59`（回填后生成的最终 HEAD 以分支 HEAD 为准）
 
 ---
 
@@ -77,7 +77,7 @@
 
 ## 5. Manifest 重建与验证（WP-03）
 
-- `EVIDENCE_MANIFEST.json`：入表 `14` 个文件（11 份原文档 + FIX-01 报告 + FIX-01 扫描报告 + FIX-02 报告），总计 `238073` 字节；Manifest 自身不含自身哈希。
+- `EVIDENCE_MANIFEST.json`：入表 `14` 个文件（11 份原文档 + FIX-01 报告 + FIX-01 扫描报告 + FIX-02 报告），总计 `238099` 字节；Manifest 自身不含自身哈希。
 - 验证方式：逐文件按**精确字节**复算 SHA-256 与字节数，并与 Manifest 记录比对；同时校验文件集合、总数、字节总数、分类统计。**不是**仅验证 JSON 可解析。
 - 验证结果：**PASS（逐文件一致）**。
 - 换行口径：工作树文件统一 LF 后计算，与仓库 blob 一致（仓库 `core.autocrlf=true`）。
