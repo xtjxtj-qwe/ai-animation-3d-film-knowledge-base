@@ -1,0 +1,124 @@
+{
+  "schema": "stage36.license_dependency_plan.evidence_manifest.v1",
+  "task": "TASK-STAGE36-REMOTION-LICENSE-VERIFICATION-AND-DEPENDENCY-PLAN-01",
+  "generated_at_utc": "2026-12-20T13:40:30Z",
+  "command": "python inline manifest builder (sha256 over exact LF-normalized file bytes)",
+  "delivery_root_relative_to_repo": "experiments/Stage36LicenseDependencyPlan",
+  "baseline": "audit/stage36-final-readiness-fix-01@6202bdde5fa4a4036501f319d770f21e861f931f",
+  "scope": "Stage36 Remotion license verification and dependency installation plan; investigation/evidence only, no install, no formal development.",
+  "hash_algorithm": "SHA-256 over exact file bytes (LF-normalized)",
+  "exclusions": {
+    "rules": [
+      "EVIDENCE_MANIFEST.json (manifest cannot include its own SHA-256)"
+    ],
+    "explanation": "All other files under experiments/Stage36LicenseDependencyPlan/ are listed."
+  },
+  "summary": {
+    "total_files": 7,
+    "total_bytes": 44260,
+    "by_category": {
+      "dependency_plan": {
+        "files": 1,
+        "bytes": 7784
+      },
+      "environment_recheck": {
+        "files": 1,
+        "bytes": 4033
+      },
+      "go_no_go": {
+        "files": 1,
+        "bytes": 3581
+      },
+      "approval_checklist": {
+        "files": 1,
+        "bytes": 6174
+      },
+      "official_sources": {
+        "files": 1,
+        "bytes": 8645
+      },
+      "readme": {
+        "files": 1,
+        "bytes": 3769
+      },
+      "license_review": {
+        "files": 1,
+        "bytes": 10274
+      }
+    }
+  },
+  "key_artifacts": {
+    "DEPENDENCY_LOCK_PLAN.md": {
+      "bytes": 7784,
+      "sha256": "6002d286e7aa6f134f768f6ee33028084e2e6fcaee791fc1ef70396d7594eb95"
+    },
+    "ENVIRONMENT_AND_STORAGE_RECHECK.md": {
+      "bytes": 4033,
+      "sha256": "929f2d65b123a6e02a4c2346adbc5d94876b8b15bdcfd4e5b70f89952448fb4b"
+    },
+    "GO_NO_GO_REPORT.md": {
+      "bytes": 3581,
+      "sha256": "014003cd517cccd447d42a01c66238d1315c342e8a5302e280874950431bba10"
+    },
+    "INSTALLATION_APPROVAL_CHECKLIST.md": {
+      "bytes": 6174,
+      "sha256": "f5e707d7514556678796039692ae3138b096523aa3c5425609e395af7d3b8600"
+    },
+    "OFFICIAL_SOURCE_REGISTER.md": {
+      "bytes": 8645,
+      "sha256": "272f263b0cd0dca3d08e312b6234a1737a82548b1fa809b7fdf54e1b94829b5a"
+    },
+    "README.md": {
+      "bytes": 3769,
+      "sha256": "d22d2f816071d4d34d00c1a93265c63abe95cfc04f3d39713ba5c50e9cff882e"
+    },
+    "REMOTION_LICENSE_REVIEW.md": {
+      "bytes": 10274,
+      "sha256": "971c1485690ab2a445efac2dcb891e8a33b5f392654c2defd0adf87a036a82fc"
+    }
+  },
+  "files": [
+    {
+      "path": "DEPENDENCY_LOCK_PLAN.md",
+      "bytes": 7784,
+      "sha256": "6002d286e7aa6f134f768f6ee33028084e2e6fcaee791fc1ef70396d7594eb95",
+      "category": "dependency_plan"
+    },
+    {
+      "path": "ENVIRONMENT_AND_STORAGE_RECHECK.md",
+      "bytes": 4033,
+      "sha256": "929f2d65b123a6e02a4c2346adbc5d94876b8b15bdcfd4e5b70f89952448fb4b",
+      "category": "environment_recheck"
+    },
+    {
+      "path": "GO_NO_GO_REPORT.md",
+      "bytes": 3581,
+      "sha256": "014003cd517cccd447d42a01c66238d1315c342e8a5302e280874950431bba10",
+      "category": "go_no_go"
+    },
+    {
+      "path": "INSTALLATION_APPROVAL_CHECKLIST.md",
+      "bytes": 6174,
+      "sha256": "f5e707d7514556678796039692ae3138b096523aa3c5425609e395af7d3b8600",
+      "category": "approval_checklist"
+    },
+    {
+      "path": "OFFICIAL_SOURCE_REGISTER.md",
+      "bytes": 8645,
+      "sha256": "272f263b0cd0dca3d08e312b6234a1737a82548b1fa809b7fdf54e1b94829b5a",
+      "category": "official_sources"
+    },
+    {
+      "path": "README.md",
+      "bytes": 3769,
+      "sha256": "d22d2f816071d4d34d00c1a93265c63abe95cfc04f3d39713ba5c50e9cff882e",
+      "category": "readme"
+    },
+    {
+      "path": "REMOTION_LICENSE_REVIEW.md",
+      "bytes": 10274,
+      "sha256": "971c1485690ab2a445efac2dcb891e8a33b5f392654c2defd0adf87a036a82fc",
+      "category": "license_review"
+    }
+  ]
+}
