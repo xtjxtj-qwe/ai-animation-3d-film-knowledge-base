@@ -12,6 +12,7 @@
 |----|------|
 | 命令 | `node experiments/Stage24OfficialArchive/scripts/collect_archive_evidence.mjs`（阶段 1 使用 `--allow-pending`，第二阶段使用严格模式） |
 | 阶段 1 实际运行 | 2026-12-20T04:25:30.2907404Z ～ 2026-12-20T04:26:34.6473542Z，退出码 0；结果 **27/27 PASS，0 FAIL** |
+| 阶段 2 严格复跑 | 在提交第一阶段归档提交 `ebe4d408d339a29fbe5749613dafdecf2e9ce7c3` 并回填正式归档提交 SHA 后，于 2026-12-20T04:30:55.049Z ～ 2026-12-20T04:31:14.607Z 以严格模式（不允许 PENDING 占位）重新运行，退出码 0，**27/27 PASS，0 FAIL**；确认 R02 首提交父提交为 `3c21fcc…`、D04 无占位残留 |
 | 中间脚本调试披露 | 脚本自身首次运行因 `in` 用于字符串报错（退出码 1），第二次因 GAP 总行数硬编码断言错误失败（退出码 1）；仅修正归档审核脚本后第三次运行 27/27 PASS。未修改任何 Stage 24 原始资产；完整记录见 `evidence/archive_commands_and_exit_codes.json`。 |
 | 机器可读结果 | `experiments/Stage24OfficialArchive/evidence/archive_regression_checks.json` |
 | 环境 | Windows 10.0.19045、PowerShell 7.6.4、Git 2.56.0.windows.3、Node.js v22.23.2 |

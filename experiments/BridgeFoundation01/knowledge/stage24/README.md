@@ -1,7 +1,7 @@
 # Stage 24 知识索引 · 桥梁基础第二阶段（BRDG-05～08）
 
 > 所属：`experiments/BridgeFoundation01/` ｜ 开发分支：`learning/bridge-foundation-02`（开发 SHA `7af74da443627712e10b94d992b08f886a38a01f`）｜ 基线：`5429362daebf063a882e64a8dc5763cfd698e835`（Stage 23 最终归档提交）
-> 当前状态：**已完成独立审核（结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`）并正式归档**（归档分支 `archive/stage24-bridge-foundation-01`；正式归档提交 SHA：`PENDING_STAGE2_ARCHIVE_COMMIT_SHA`；最终归档 HEAD 以远程归档分支 HEAD 为准）｜ 独立审核分支 `audit/stage24-independent-review-01` @ `3c21fccb8b9d364ef7ec46d9d0502424f729b111`；被审核 SHA `7af74da443627712e10b94d992b08f886a38a01f`；独立审核报告 `experiments/Stage24IndependentReview01/STAGE24_INDEPENDENT_REVIEW_REPORT.md`；正式归档报告 `experiments/Stage24OfficialArchive/STAGE24_OFFICIAL_ARCHIVE_REPORT.md` ｜ 真实性等级：**STRUCTURE_VALIDATED**（未达且不得宣称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`）
+> 当前状态：**已完成独立审核（结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`）并正式归档**（归档分支 `archive/stage24-bridge-foundation-01`；正式归档提交 SHA：`ebe4d408d339a29fbe5749613dafdecf2e9ce7c3`；最终归档 HEAD 以远程归档分支 HEAD 为准）｜ 独立审核分支 `audit/stage24-independent-review-01` @ `3c21fccb8b9d364ef7ec46d9d0502424f729b111`；被审核 SHA `7af74da443627712e10b94d992b08f886a38a01f`；独立审核报告 `experiments/Stage24IndependentReview01/STAGE24_INDEPENDENT_REVIEW_REPORT.md`；正式归档报告 `experiments/Stage24OfficialArchive/STAGE24_OFFICIAL_ARCHIVE_REPORT.md` ｜ 真实性等级：**STRUCTURE_VALIDATED**（未达且不得宣称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`）
 >
 > **披露限制保留**：独立审核结论为 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；F-01 参数校验边界空档、F-02 U05 空操作循环、F-03 恒真边界表达式、F-04 BRDG-08/知识 04 字段名不一致、F-05 报告占位未回填均保留为待后续独立任务处理的问题；人工目视仅抽检部分截图/视频帧；Blender 测试副本哈希变化已披露；测试通过不等同于物理/工程真实性；GAP-166～173 与全部历史 GAP 保持 OPEN；NOT_RUN / NOT_TESTED / NOT_APPLICABLE 不改写为 PASS。
 

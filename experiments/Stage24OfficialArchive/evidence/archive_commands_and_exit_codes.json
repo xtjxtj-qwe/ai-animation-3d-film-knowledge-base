@@ -57,6 +57,34 @@
       "ended_at_utc": "2026-12-20T04:26:34.6473542Z",
       "exit_code": 0,
       "result": "PASS 27/27 checks"
+    },
+    {
+      "step": "WP-04 stage-1 pre-commit manifest generation",
+      "command": "node experiments/Stage24OfficialArchive/scripts/generate_archive_manifest.mjs",
+      "started_at_utc": "2026-12-20T04:29:27.5784225Z",
+      "ended_at_utc": "2026-12-20T04:29:59.8584224Z",
+      "exit_code": 0,
+      "result": "PASS (stage-1 manifest with placeholder pending SHA; superseded by stage-2 manifest)"
+    },
+    {
+      "step": "WP-06 first-stage archive commit",
+      "command": "git commit -m \"archive(stage24): officially archive bridge foundation lessons\"",
+      "exit_code": 0,
+      "result": "PASS archive_commit_sha=ebe4d408d339a29fbe5749613dafdecf2e9ce7c3"
+    },
+    {
+      "step": "WP-04 stage-2 strict archive regression check (after backfilling archive commit SHA)",
+      "command": "node experiments/Stage24OfficialArchive/scripts/collect_archive_evidence.mjs",
+      "started_at_utc": "2026-12-20T04:30:55.0498293Z",
+      "ended_at_utc": "2026-12-20T04:31:14.6077103Z",
+      "exit_code": 0,
+      "result": "PASS 27/27 checks; no PENDING placeholders"
+    },
+    {
+      "step": "WP-05/WP-06 stage-2 manifest regeneration and metadata sync commit",
+      "command": "node experiments/Stage24OfficialArchive/scripts/generate_archive_manifest.mjs; git add -A; git commit -m \"docs(stage24): sync official archive metadata and verification\"",
+      "exit_code": 0,
+      "result": "PASS (final manifest and second-stage metadata sync commit; final remote HEAD verified separately in WP-07)"
     }
   ]
 }

@@ -23,7 +23,7 @@
 ## 3. 本次正式归档结果
 
 - 正式归档分支：`archive/stage24-bridge-foundation-01`（从 `3c21fccb8b9d364ef7ec46d9d0502424f729b111` 建立）
-- 正式归档提交 SHA：`PENDING_STAGE2_ARCHIVE_COMMIT_SHA`
+- 正式归档提交 SHA：`ebe4d408d339a29fbe5749613dafdecf2e9ce7c3`
 - 最终归档 HEAD：以远程 `archive/stage24-bridge-foundation-01` 两个阶段提交完成后的实际 HEAD 为准（两阶段提交的第二阶段仅回填归档提交 SHA 与验证结果；自引用限制与最终 HEAD 在归档交付及 WP-07 自检中记录）。
 - 正式归档报告：`experiments/Stage24OfficialArchive/STAGE24_OFFICIAL_ARCHIVE_REPORT.md`
 - 归档 Manifest：`experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_MANIFEST.json`

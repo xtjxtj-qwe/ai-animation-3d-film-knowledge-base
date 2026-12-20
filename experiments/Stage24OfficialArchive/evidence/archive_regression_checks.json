@@ -1,11 +1,11 @@
 {
   "schema": "stage24-official-archive-regression-v1",
   "task_id": "TASK-STAGE24-OFFICIAL-ARCHIVE-01",
-  "generated_at_utc": "2026-12-20T04:29:26.645Z",
+  "generated_at_utc": "2026-12-20T04:31:13.725Z",
   "timezone": "Asia/Shanghai (UTC+8)",
   "worktree": "E:\\stage24-archive01-wt",
   "branch": "archive/stage24-bridge-foundation-01",
-  "head": "3c21fccb8b9d364ef7ec46d9d0502424f729b111",
+  "head": "ebe4d408d339a29fbe5749613dafdecf2e9ce7c3",
   "expected": {
     "archive_branch": "archive/stage24-bridge-foundation-01",
     "archive_base_audit_sha": "3c21fccb8b9d364ef7ec46d9d0502424f729b111",
@@ -17,7 +17,7 @@
     "main_sha": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
     "stage23_archive_sha": "5429362daebf063a882e64a8dc5763cfd698e835"
   },
-  "mode": "stage1_staged_allow_pending",
+  "mode": "final_staged_or_committed",
   "summary": {
     "total": 27,
     "passed": 27,
@@ -29,13 +29,13 @@
       "id": "R01",
       "name": "当前位于归档分支且基于独立审核 HEAD 派生",
       "ok": true,
-      "detail": "branch=archive/stage24-bridge-foundation-01 head=3c21fccb8b9d364ef7ec46d9d0502424f729b111 auditAncestor=true"
+      "detail": "branch=archive/stage24-bridge-foundation-01 head=ebe4d408d339a29fbe5749613dafdecf2e9ce7c3 auditAncestor=true"
     },
     {
       "id": "R02",
       "name": "归档提交链从审核 HEAD 直接派生（当前尚无提交或首提交父提交=审核HEAD）",
       "ok": true,
-      "detail": "commitsSinceAudit=0 firstParent=null"
+      "detail": "commitsSinceAudit=1 firstParent=3c21fccb8b9d364ef7ec46d9d0502424f729b111"
     },
     {
       "id": "B01",
@@ -89,7 +89,7 @@
       "id": "P01",
       "name": "相对被审核 SHA 仅允许的状态文档/审核资产/归档证据路径变化",
       "ok": true,
-      "detail": "diffCount=79 unexpected=[]"
+      "detail": "diffCount=80 unexpected=[]"
     },
     {
       "id": "P02",
@@ -119,7 +119,7 @@
       "id": "S02",
       "name": "新增归档状态补充记录存在且写明先前 REVIEW_STATUS_UNVERIFIED 与审核/归档依据",
       "ok": true,
-      "detail": "bytes=3430"
+      "detail": "bytes=3437"
     },
     {
       "id": "D01",
@@ -131,7 +131,7 @@
       "id": "D02",
       "name": "总索引保留历史无审核证据事实并记录 2026-12-20 首次可追溯审核与当前归档状态",
       "ok": true,
-      "detail": "bytes=12715"
+      "detail": "bytes=12736"
     },
     {
       "id": "D03",
@@ -141,9 +141,9 @@
     },
     {
       "id": "D04",
-      "name": "阶段1允许归档提交 SHA 占位（将在第二阶段回填）",
+      "name": "第二阶段最终文档无任何 PENDING 占位",
       "ok": true,
-      "detail": "pendingDocs=4"
+      "detail": "pendingDocs=0"
     },
     {
       "id": "D05",
@@ -459,6 +459,10 @@
       },
       {
         "status": "A",
+        "path": "experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_MANIFEST.json"
+      },
+      {
+        "status": "A",
         "path": "experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_VALIDATION_REPORT.md"
       },
       {
@@ -553,9 +557,9 @@
     "total_index": {
       "source_commit": "0deb0e13a17fe498653f23408901c6418c5f27a3",
       "source_blob": "b4b0d9b07a73859b5e5320199377872fde45aa88",
-      "staged_blob": "fd2a4d160adf0603c9bf234effd7211152995e9f",
-      "current_bytes": 12715,
-      "current_sha256": "3b5451cca35bae423b371fa53e8852cc1a77fb655b10b549ac4b761e293a803b",
+      "staged_blob": "22a655ccbc320b9242b6319bea0dc7ed6269409b",
+      "current_bytes": 12736,
+      "current_sha256": "30766c5418eea469de2ec5ae46a2f18b8e24a27588ff04a65002304b325a9cd1",
       "non_stage24_source_lines": 64,
       "non_stage24_lines_present_verbatim": 64
     },

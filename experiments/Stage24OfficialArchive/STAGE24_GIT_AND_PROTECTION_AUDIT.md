@@ -62,6 +62,6 @@
 
 ## 5. 提交与远程状态
 
-- 归档内容提交 SHA：`PENDING_STAGE2_ARCHIVE_COMMIT_SHA`
-- 最终归档 HEAD：`PENDING_STAGE2_FINAL_HEAD`（以远程实际 HEAD 为准）
+- 归档内容提交 SHA：`ebe4d408d339a29fbe5749613dafdecf2e9ce7c3`
+- 最终归档 HEAD：`第二阶段元数据同步提交（SHA 以远程归档分支实际 HEAD 为准）`（以远程实际 HEAD 为准）
 - 归档后自检：从远程重新 `git ls-remote` 与 `git show <final>:<path>` 验证已记录于最终交付；不修改 `main`，不启动 Stage36。
