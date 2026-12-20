@@ -1,0 +1,103 @@
+{
+  "task": "TASK-SCULTA-02-AGENT-EXEC-03",
+  "delivery_status": "BLOCKED",
+  "head_sha_at_run": "fc4a641b205717843843e1a72466e75eb25a5cf7",
+  "baseline_sha": "46b66c1e58b73bec920f71b046e33089d86164b9",
+  "started_at": "2026-12-18T00:35:41.296Z",
+  "counts": {
+    "PASS": 4,
+    "NOT_TESTED": 9
+  },
+  "checks": [
+    {
+      "id": "1",
+      "name": "必需交付文件存在",
+      "status": "PASS",
+      "detail": "13 项齐全"
+    },
+    {
+      "id": "2",
+      "name": "Agent 会话记录可解析",
+      "status": "NOT_TESTED",
+      "detail": "无 Agent 会话（BLOCKED）；阻塞探针 JSON 可解析"
+    },
+    {
+      "id": "3",
+      "name": "session_id 非空",
+      "status": "NOT_TESTED",
+      "detail": "本次会话未建立，session_id=UNAVAILABLE"
+    },
+    {
+      "id": "4",
+      "name": "实际 model_id 有证据支持",
+      "status": "NOT_TESTED",
+      "detail": "本次无会话；历史 READY 探针 hy4-flash 仅环境证据，不计入本次"
+    },
+    {
+      "id": "5",
+      "name": "usage 与原始记录一致",
+      "status": "NOT_TESTED",
+      "detail": "本次 usage=UNAVAILABLE，无原始 usage"
+    },
+    {
+      "id": "6",
+      "name": "input+output 与 total 关系正确",
+      "status": "NOT_TESTED",
+      "detail": "本次无 usage 数据；历史探针口径见 TOKEN_USAGE.md（26302=26281+21）"
+    },
+    {
+      "id": "7",
+      "name": "GLB 有效且可复核",
+      "status": "NOT_TESTED",
+      "detail": "BLOCKED：无 GLB，未伪造"
+    },
+    {
+      "id": "8",
+      "name": "几何验证数据完整",
+      "status": "NOT_TESTED",
+      "detail": "无几何数值证据"
+    },
+    {
+      "id": "9",
+      "name": "Blender 验证有真实执行记录",
+      "status": "NOT_TESTED",
+      "detail": "无 Blender 执行记录"
+    },
+    {
+      "id": "10",
+      "name": "Three.js 验证有真实执行记录",
+      "status": "NOT_TESTED",
+      "detail": "无 Three.js 执行记录"
+    },
+    {
+      "id": "11",
+      "name": "证据索引可复核（双向完整）",
+      "status": "PASS",
+      "detail": "索引 21 项；问题 0（无遗漏/重复/幽灵条目）"
+    },
+    {
+      "id": "12",
+      "name": "无提交认证凭据",
+      "status": "PASS",
+      "detail": "已跟踪文件未发现凭据模式"
+    },
+    {
+      "id": "13",
+      "name": "保护目录未被本任务修改（Git 提交差异）",
+      "status": "PASS",
+      "detail": "diff 46b66c1..HEAD 共 21 项，全部位于本任务目录；保护目录 0 变更；当前分支=tools/sculta-foundation-02-agent-exec-03"
+    }
+  ],
+  "index": {
+    "indexed_count": 21,
+    "problems": []
+  },
+  "protected_dirs": {
+    "changed_path_count": 21,
+    "protected_hits": [],
+    "outside_task": [],
+    "branch": "tools/sculta-foundation-02-agent-exec-03"
+  },
+  "overall": "BLOCKED_CONSISTENT",
+  "finished_at": "2026-12-18T00:35:41.298Z"
+}

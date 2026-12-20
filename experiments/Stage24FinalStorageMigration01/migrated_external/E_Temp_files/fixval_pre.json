@@ -1,0 +1,169 @@
+{
+  "task": "TASK-SCULTA-02-AGENT-EXEC-04-FIX-01",
+  "evidence_validation_status": "CONSISTENT",
+  "end_to_end_status": "FAILED",
+  "note": "evidence_validation_status=CONSISTENT means the evidence package is internally sound; end_to_end_status=FAILED because no GLB exists (Sculta CLI denied by agent tool permission). Independent auditors must not read CONSISTENT as end-to-end PASS.",
+  "head_sha_at_run": "9e63e89e5fec67a62a4a0bce2158122d28e322f3",
+  "baseline_sha": "730021307f1a6effb2970c2d940178c06b350a39",
+  "fix_baseline_sha": "9e63e89e5fec67a62a4a0bce2158122d28e322f3",
+  "started_at": "2026-12-18T01:27:34.744Z",
+  "counts": {
+    "PASS": 12,
+    "NOT_TESTED": 4
+  },
+  "checks": [
+    {
+      "id": "1",
+      "name": "必需交付文件存在",
+      "status": "PASS",
+      "detail": "19 项齐全（含 FIX-01 权限阻塞证据 TXT）"
+    },
+    {
+      "id": "2",
+      "name": "原始 Agent 会话记录可解析",
+      "status": "PASS",
+      "detail": "session.jsonl/stdout.txt UTF-16LE：可解析 136 行，未解析 32 行；原始流含 session_id=true"
+    },
+    {
+      "id": "3",
+      "name": "session_id 有效且一致",
+      "status": "PASS",
+      "detail": "01a286a2-0773-7567-94d8-cd70b1e4c8f4（summary/raw_result/usage_record/tool_calls 四处一致，原始流可定位）"
+    },
+    {
+      "id": "4",
+      "name": "实际 model_id 有证据支持",
+      "status": "PASS",
+      "detail": "hy4-flash（result.modelUsage 键 + 可解析 assistant.message.model 交叉一致；请求参数不单独作为证据）"
+    },
+    {
+      "id": "5",
+      "name": "usage 与原始记录一致",
+      "status": "PASS",
+      "detail": "SHA 双引用 stdout、input/output 一致、total 为归一化且非平台原值、cache_read 未重复累加"
+    },
+    {
+      "id": "6",
+      "name": "modelUsage 与平台 usage 口径一致",
+      "status": "PASS",
+      "detail": "hy4-flash: 63021+1641280=1704301，output 20885 一致"
+    },
+    {
+      "id": "7",
+      "name": "会话终结状态有证据",
+      "status": "PASS",
+      "detail": "result.subtype=success, is_error=false（会话本身成功结束；不代表建模成功）"
+    },
+    {
+      "id": "8",
+      "name": "工具调用/权限拒绝记录可追溯",
+      "status": "PASS",
+      "detail": "工具调用下限 25（TaskUpdate:6/Bash:3/PowerShell:9/Read:4/Write:2/WaitForMcpServers:1）；权限拒绝 7 次，原始流拒绝文本 21 处；未解析行不假设为无调用"
+    },
+    {
+      "id": "9",
+      "name": "GLB 结构有效（头/版本/长度/Chunk边界）",
+      "status": "NOT_TESTED",
+      "detail": "无 GLB（Sculta CLI 被工具权限拒绝；未用旧模型/参考脚本替代）"
+    },
+    {
+      "id": "10",
+      "name": "几何指标符合规格（含自相交/倒角边证据）",
+      "status": "NOT_TESTED",
+      "detail": "无几何数值证据（无 GLB）；未估算、未用截图替代"
+    },
+    {
+      "id": "11",
+      "name": "Blender 4.5.10 真实导入证据",
+      "status": "NOT_TESTED",
+      "detail": "无 GLB 可导入，未运行 Blender；无 import_result.json / import.log（不伪造）"
+    },
+    {
+      "id": "12",
+      "name": "Three.js 0.160 GLTFLoader 真实解析证据",
+      "status": "NOT_TESTED",
+      "detail": "无 GLB 可解析，未运行 Three.js；无 parse_result.json（不虚报解析/渲染）"
+    },
+    {
+      "id": "13",
+      "name": "索引四集合双向完整（本地/Git索引/HEAD/索引文件）",
+      "status": "PASS",
+      "detail": "索引 30 项；问题 0（无幽灵/缺失/未提交/重复条目）"
+    },
+    {
+      "id": "14",
+      "name": "文件大小与 SHA256 独立复核",
+      "status": "PASS",
+      "detail": "索引每行经独立重算一致"
+    },
+    {
+      "id": "15",
+      "name": "无敏感凭据提交",
+      "status": "PASS",
+      "detail": "已跟踪文件未发现凭据模式（含 permission_blocker.txt 脱敏审计）"
+    },
+    {
+      "id": "16",
+      "name": "保护目录无修改（Git 提交差异）",
+      "status": "PASS",
+      "detail": "diff 7300213..HEAD 共 30 项，全部位于本任务目录；保护目录 0 变更；分支=tools/sculta-foundation-02-agent-exec-04-fix-01"
+    }
+  ],
+  "cross_validation_scope": {
+    "parsed_lines": 136,
+    "unparsed_lines": 32,
+    "note": "UTF-16LE stream with GBK-mojibake string values; unparsed lines excluded from message.model cross-check. Numeric result fields extracted by anchored regex in extract_agent_evidence.mjs."
+  },
+  "index": {
+    "indexed_count": 30,
+    "problems": [],
+    "indexed_paths": [
+      ".gitignore",
+      "AGENT_TASK_PROMPT.md",
+      "BLENDER_VALIDATION.md",
+      "ENVIRONMENT.md",
+      "evidence/agent/attempt_01_failed/run_meta.json",
+      "evidence/agent/attempt_01_failed/session_summary.json",
+      "evidence/agent/flange_model.sculta",
+      "evidence/agent/permission_blocker.txt",
+      "evidence/agent/run_meta.json",
+      "evidence/agent/session_summary.json",
+      "evidence/agent/session.jsonl",
+      "evidence/agent/stderr.txt",
+      "evidence/agent/stdout.txt",
+      "evidence/agent/tool_calls.json",
+      "evidence/environment/environment_snapshot.json",
+      "evidence/usage/raw_result.json",
+      "evidence/usage/README.md",
+      "evidence/usage/usage_record.json",
+      "EXECUTION_GUIDE.md",
+      "GAP_REGISTER.md",
+      "GEOMETRY_VALIDATION.md",
+      "README.md",
+      "scripts/extract_agent_evidence.mjs",
+      "scripts/gen_evidence_index.mjs",
+      "scripts/run_agent.ps1",
+      "scripts/validate_agent_exec_04.mjs",
+      "TASK_REPORT.md",
+      "THREEJS_VALIDATION.md",
+      "TOKEN_USAGE.md",
+      "VALIDATION_REPORT.md"
+    ]
+  },
+  "git_sets": {
+    "git_index_count": 30,
+    "head_tree_count": 29,
+    "pending_commit": [
+      "evidence/agent/permission_blocker.txt"
+    ],
+    "stale_head": []
+  },
+  "protected_dirs": {
+    "changed_path_count": 30,
+    "protected_hits": [],
+    "outside_task": [],
+    "branch": "tools/sculta-foundation-02-agent-exec-04-fix-01"
+  },
+  "overall": "CONSISTENT",
+  "finished_at": "2026-12-18T01:27:34.916Z"
+}

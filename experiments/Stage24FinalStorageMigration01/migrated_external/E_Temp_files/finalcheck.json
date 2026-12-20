@@ -1,0 +1,92 @@
+{
+  "task": "TASK-SCULTA-02-AGENT-EXEC-03",
+  "delivery_status": "BLOCKED",
+  "head_sha_at_run": "482e0357be47baa79c74bbd2028787f436465900",
+  "started_at": "2026-12-18T00:23:41.746Z",
+  "counts": {
+    "PASS": 4,
+    "NOT_TESTED": 9
+  },
+  "checks": [
+    {
+      "id": "1",
+      "name": "必需交付文件存在",
+      "status": "PASS",
+      "detail": "12 项齐全"
+    },
+    {
+      "id": "2",
+      "name": "Agent 会话记录可解析",
+      "status": "NOT_TESTED",
+      "detail": "无 Agent 会话（BLOCKED）；阻塞探针 JSON 可解析"
+    },
+    {
+      "id": "3",
+      "name": "session_id 非空",
+      "status": "NOT_TESTED",
+      "detail": "本次会话未建立，session_id=UNAVAILABLE"
+    },
+    {
+      "id": "4",
+      "name": "实际 model_id 有证据支持",
+      "status": "NOT_TESTED",
+      "detail": "本次无会话；历史 READY 探针 hy4-flash 仅环境证据，不计入本次"
+    },
+    {
+      "id": "5",
+      "name": "usage 与原始记录一致",
+      "status": "NOT_TESTED",
+      "detail": "本次 usage=UNAVAILABLE，无原始 usage"
+    },
+    {
+      "id": "6",
+      "name": "input+output 与 total 关系正确",
+      "status": "NOT_TESTED",
+      "detail": "本次无 usage 数据；历史探针口径见 TOKEN_USAGE.md（26302=26281+21）"
+    },
+    {
+      "id": "7",
+      "name": "GLB 有效且可复核",
+      "status": "NOT_TESTED",
+      "detail": "BLOCKED：无 GLB，未伪造"
+    },
+    {
+      "id": "8",
+      "name": "几何验证数据完整",
+      "status": "NOT_TESTED",
+      "detail": "无几何数值证据"
+    },
+    {
+      "id": "9",
+      "name": "Blender 验证有真实执行记录",
+      "status": "NOT_TESTED",
+      "detail": "无 Blender 执行记录"
+    },
+    {
+      "id": "10",
+      "name": "Three.js 验证有真实执行记录",
+      "status": "NOT_TESTED",
+      "detail": "无 Three.js 执行记录"
+    },
+    {
+      "id": "11",
+      "name": "证据索引可复核",
+      "status": "PASS",
+      "detail": "18 项索引，校验失败 0"
+    },
+    {
+      "id": "12",
+      "name": "无提交认证凭据",
+      "status": "PASS",
+      "detail": "已跟踪文件未发现凭据模式"
+    },
+    {
+      "id": "13",
+      "name": "未修改保护目录",
+      "status": "PASS",
+      "detail": "ScultaFoundation01 / ScultaFoundation02 原有文件无改动"
+    }
+  ],
+  "overall": "BLOCKED_CONSISTENT",
+  "finished_at": "2026-12-18T00:23:41.748Z"
+}

@@ -1,0 +1,140 @@
+warning: in the working copy of 'tools/ScultaFoundation03/EVIDENCE_INDEX.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/ScultaFoundation03/NEXT_GEOMETRY_TEST_PLAN.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/ScultaFoundation03/SCULTA_047_API_REFERENCE.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/ScultaFoundation03/SCULTA_047_CAPABILITY_MATRIX.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/ScultaFoundation03/SCULTA_047_LIMITATIONS.md', LF will be replaced by CRLF the next time Git touches it
+warning: in the working copy of 'tools/ScultaFoundation03/scripts/check_foundation03.mjs', LF will be replaced by CRLF the next time Git touches it
+{
+  "task": "TASK-SCULTA-03-FOUNDATION-01-FIX-01",
+  "mode": "research-doc-check",
+  "script_version": "2.0",
+  "counts": {
+    "PASS": 14
+  },
+  "checks": [
+    {
+      "id": "1",
+      "name": "必需交付文档齐全",
+      "status": "PASS",
+      "detail": "7/7"
+    },
+    {
+      "id": "2",
+      "name": "能力状态词符合四态定义",
+      "status": "PASS",
+      "detail": "statuses=[\"SUPPORTED\",\"PARTIAL\",\"UNVERIFIED\",\"UNSUPPORTED\"] illegal=[]"
+    },
+    {
+      "id": "3",
+      "name": "引用源码/文档路径真实存在",
+      "status": "PASS",
+      "detail": "16/16"
+    },
+    {
+      "id": "4",
+      "name": "版本信息一致（0.4.7）",
+      "status": "PASS",
+      "detail": "coreMissing047=[] wrongStudyClaim=[]"
+    },
+    {
+      "id": "5",
+      "name": "无虚构测试结果",
+      "status": "PASS",
+      "detail": "candidateModelClaim=false webglClaim=false"
+    },
+    {
+      "id": "6",
+      "name": "文档内部链接有效",
+      "status": "PASS",
+      "detail": "links=0 broken=[]"
+    },
+    {
+      "id": "7",
+      "name": "修改范围受控（仅本任务目录）",
+      "status": "PASS",
+      "detail": "changed=8 outside=[]"
+    },
+    {
+      "id": "8",
+      "name": "无不必要大型二进制",
+      "status": "PASS",
+      "detail": "无 >1MB 文件"
+    },
+    {
+      "id": "9",
+      "name": "能力矩阵状态列逐行严格四态 + 汇总计数与表格一致",
+      "status": "PASS",
+      "detail": "statusTables=8 statusRows=93 illegal=[] countMismatch=[]"
+    },
+    {
+      "id": "10",
+      "name": "曲线偏移状态一致性（UNVERIFIED）",
+      "status": "PASS",
+      "detail": "matrixStatus=UNVERIFIED unsupportedSummaryHasCurve=false partialTableHasCurve=false unverifiedSectionHasCurve=true apiRefOk=true evidenceIndexOk=true"
+    },
+    {
+      "id": "11",
+      "name": "外部工具检查与 Agent 权限阻塞不混入能力状态",
+      "status": "PASS",
+      "detail": "nonFourInStatus=[] externalSectionOk=true envSectionOk=true legacyRowsGone=true"
+    },
+    {
+      "id": "12",
+      "name": "法兰拓扑指标明确孔数口径（1 中心通孔 + 6 螺栓通孔 → 理论预期 genus=7，非实测）",
+      "status": "PASS",
+      "detail": "hasCenterHole=true hasSixBolts=true hasExpected7=true markedNotMeasured=true usesObservations=true bareGenusEqualsHoles=false"
+    },
+    {
+      "id": "13",
+      "name": "SELF_INTERSECTION 标注检测归属与方法（原生 lint 码 + strict 门禁；外部复检待定）",
+      "status": "PASS",
+      "detail": "planHasCode=true hasNative=true hasOwnership=true hasStrict=true externalTbd=true noRunDeclared=true evidenceHasCode=true"
+    },
+    {
+      "id": "14",
+      "name": "0.4.7 软件包来源字段真实可复核（npm tarball/integrity、GitHub tag SHA、tarball SHA256 标 UNVERIFIED）",
+      "status": "PASS",
+      "detail": "evidenceIndexOk=true apiRefOk=true integrityMatchesLock=true tagMatchesFoundation01=true recordedTag=72f85d57e766"
+    }
+  ],
+  "manual_review": [
+    {
+      "id": "MR-1",
+      "item": "能力状态语义判断（SUPPORTED / PARTIAL / UNSUPPORTED / UNVERIFIED 归类是否符合 0.4.7 源码与实测）",
+      "reason": "自动脚本只校验状态列形式、四态一致性、引用真实性与关键措辞，不能证明技术判断本身正确"
+    },
+    {
+      "id": "MR-2",
+      "item": "外部工具检查与 Agent 权限环境说明移出能力矩阵后的归属表述是否恰当",
+      "reason": "静态检查只能确认已单列与措辞存在，语义恰当性需人工复核"
+    },
+    {
+      "id": "MR-3",
+      "item": "SELF_INTERSECTION 原生能力归属及“无独立数值 API”表述与 0.4.7 文档是否一致",
+      "reason": "静态检查确认措辞与证据文件存在，未重新运行 lint"
+    },
+    {
+      "id": "MR-4",
+      "item": "npm registry / GitHub tag 来源信息与官方页面长期一致性",
+      "reason": "在线元数据会变化，本次仅记录 2026-12-18 只读查询结果"
+    }
+  ],
+  "unverified": [
+    {
+      "id": "UV-1",
+      "item": "sculta-3d-0.4.7.tgz 原始 tarball SHA256",
+      "reason": "本地无原始 tarball，本任务不重新下载/安装"
+    },
+    {
+      "id": "UV-2",
+      "item": "曲线偏移（curve offset）是否绝对不存在",
+      "reason": "0.4.7 未发现对应 API，按 UNVERIFIED 记录"
+    },
+    {
+      "id": "UV-3",
+      "item": "SELF_INTERSECTION 精确面级相交计数/位置的独立数值 API",
+      "reason": "0.4.7 lib/index.d.ts invariants 无该字段，仅 lint 码与 strict 门禁"
+    }
+  ],
+  "overall": "PASS"
+}

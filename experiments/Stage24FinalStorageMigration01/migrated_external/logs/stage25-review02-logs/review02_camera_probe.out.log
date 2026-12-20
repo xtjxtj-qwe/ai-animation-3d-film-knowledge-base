@@ -1,0 +1,129 @@
+{
+  "task": "TASK-STAGE25-INDEPENDENT-REVIEW-02",
+  "generated_at": "2026-12-19T19:02:19.068Z",
+  "camera_probe": {
+    "setup": {
+      "source": "animation",
+      "time": 6.5,
+      "duration": 15,
+      "playing": false,
+      "playCount": 0,
+      "camera_motion": false,
+      "object_motion": true,
+      "camera_override_defined": false,
+      "camera_track_defined": true
+    },
+    "offProbe": {
+      "timeline": {
+        "source": "animation",
+        "time": 6.5,
+        "duration": 15,
+        "playing": false,
+        "playCount": 0,
+        "camera_motion": false,
+        "object_motion": true,
+        "camera_override_defined": false,
+        "camera_track_defined": true
+      },
+      "probe": {
+        "nonBackgroundRatio": 0.3106459797033568,
+        "glError": 0,
+        "width": 1280,
+        "height": 720,
+        "visibleMeshes": 215,
+        "meshCount": 215,
+        "movedMeshes": 22,
+        "mode": "timeline",
+        "triangles": 5160,
+        "calls": 430
+      },
+      "girder": [
+        6,
+        1.2833333333333332,
+        0.5199999999999999
+      ]
+    },
+    "onInfo": {
+      "timeline": {
+        "source": "animation",
+        "time": 6.5,
+        "duration": 15,
+        "playing": false,
+        "playCount": 0,
+        "camera_motion": true,
+        "object_motion": true,
+        "camera_override_defined": true,
+        "camera_track_defined": true
+      },
+      "probe": {
+        "nonBackgroundRatio": 0.6960187353629976,
+        "glError": 0,
+        "width": 1280,
+        "height": 720,
+        "visibleMeshes": 215,
+        "meshCount": 215,
+        "movedMeshes": 22,
+        "mode": "timeline",
+        "triangles": 5016,
+        "calls": 418
+      },
+      "girder": [
+        6,
+        1.2833333333333332,
+        0.5199999999999999
+      ]
+    },
+    "onAgain": {
+      "timeline": {
+        "source": "animation",
+        "time": 6.5,
+        "duration": 15,
+        "playing": false,
+        "playCount": 0,
+        "camera_motion": true,
+        "object_motion": true,
+        "camera_override_defined": true,
+        "camera_track_defined": true
+      },
+      "probe": {
+        "nonBackgroundRatio": 0.6960187353629976,
+        "glError": 0,
+        "width": 1280,
+        "height": 720,
+        "visibleMeshes": 215,
+        "meshCount": 215,
+        "movedMeshes": 22,
+        "mode": "timeline",
+        "triangles": 5016,
+        "calls": 418
+      }
+    },
+    "resetInfo": {
+      "timeline": {
+        "source": "animation",
+        "time": 6.5,
+        "duration": 15,
+        "playing": false,
+        "playCount": 0,
+        "camera_motion": false,
+        "object_motion": true,
+        "camera_override_defined": false,
+        "camera_track_defined": true
+      },
+      "probe": {
+        "nonBackgroundRatio": 0.3106459797033568,
+        "glError": 0,
+        "width": 1280,
+        "height": 720,
+        "visibleMeshes": 215,
+        "meshCount": 215,
+        "movedMeshes": 22,
+        "mode": "timeline",
+        "triangles": 5160,
+        "calls": 430
+      }
+    },
+    "page_errors": [],
+    "note": "镜头 override 仅相机位姿变化，构件位置 girder 在 on/off 间应保持一致；像素差异由后续 ffmpeg ssim/psnr 量化。关闭镜头运动不会立即复位视角，需 setView 或切换场景复位（已在此记录为行为特征）。"
+  }
+}

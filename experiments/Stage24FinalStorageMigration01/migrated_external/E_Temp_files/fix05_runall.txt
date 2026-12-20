@@ -1,0 +1,52 @@
+# Stage33 测试执行摘要（自动生成）
+
+- 环境: Node v22.23.4 / win32 / x64
+- 时间: 2026-12-18T17:27:33.489Z
+- 总计: 39 项
+- PASS: 38
+- NOT_RUN: 1
+
+| 编号 | 名称 | 状态 | 检查数 | 失败数 |
+|---|---|---|---|---|
+| V1 | Glen 流律量纲与极限检查 | PASS | 6 | 0 |
+| V2a | 平坦基底+常量 H0 静止基准：H 不变 | PASS | 4 | 0 |
+| V2b | 对称穹顶冰体演化：允许流动、保持对称、账本一致 | PASS | 4 | 0 |
+| V3-1D | 1D 冰通量沿冰面下坡（有符号） | PASS | 6 | 0 |
+| V4 | 冰体积守恒解析账本 | PASS | 2 | 0 |
+| V6 | 无冰区与边界通量检查 | PASS | 3 | 0 |
+| V7 | 强消融下 H>=0 且夹零事件被记录 | PASS | 4 | 0 |
+| V8 | V8 动态收敛：统一初值三组网格/时间步细化 | PASS | 7 | 0 |
+| ANALYTIC-STEADY | 静止平坦冰面解析解对照（独立于 V12） | PASS | 1 | 0 |
+| V12 | 文献算例/独立参考模型对照（Bueler 2005 等温 SIA 相似解 / Glimmer-CISM 独立模型） | NOT_RUN | 0 | 0 |
+| V5 | 积累/消融符号检查（ELA 上下） | PASS | 3 | 0 |
+| M2-LEDGER | SMB 驱动积累/消融并分项记账 | PASS | 5 | 0 |
+| M3-SLIDE | 底部滑动：标量/向量分离、方向、退化、负向 | PASS | 12 | 0 |
+| V9 | 侵蚀量纲与非负检查 | PASS | 5 | 0 |
+| M4-DISTINCT | 表面消融≠基岩侵蚀；侵蚀独立改变基底 | PASS | 6 | 0 |
+| V10 | 冰碛沉积来源与体积账本检查 | PASS | 4 | 0 |
+| V11 | 非法参数与非法边界负向测试 | PASS | 13 | 0 |
+| A-TIMESTEP | 非整除终止时间：精确 t_end 与部分步账本 | PASS | 5 | 0 |
+| A-STABILITY | 动态稳定性：含滑动上限、子步、不可行组合拒绝 | PASS | 9 | 0 |
+| B-STRIDE | 侵蚀 stride=1/2/4：每步入账、基底用累计量、碎屑一致 | PASS | 21 | 0 |
+| E-SNAPSHOT | 时间序列账本：快照一致、最终帧=总账、禁止复制 | PASS | 13 | 0 |
+| FIX03-GLEN | 稳定性：仅 Glen 变形通量（不同 n） | PASS | 24 | 0 |
+| FIX03-SLIDE | 稳定性：仅滑动通量 A=0（不同 p_s、q_s） | PASS | 24 | 0 |
+| FIX03-COUPLED | 稳定性：Glen + 滑动叠加（行和保守性） | PASS | 6 | 0 |
+| FIX03-STRESS | 稳定性：高坡度、高冰厚、不同网格间距 | PASS | 16 | 0 |
+| FIX03-NEARZERO | 稳定性：接近零坡度（n=1/3、p_s=1） | PASS | 10 | 0 |
+| FIX03-REJECT | 稳定性：不支持指数与子步上限明确拒绝 | PASS | 9 | 0 |
+| FIX04-STRUCT | 完整 Jacobian 结构：Glen 三点 / 滑动五点 i±2 / i±3 为零 | PASS | 7 | 0 |
+| FIX04-ROWSUM | 独立完整行和与生产行和一致（Glen/滑动/叠加） | PASS | 6 | 0 |
+| FIX04-DXSTRUCT | 不同网格间距下依赖结构稳定（i±2） | PASS | 3 | 0 |
+| FIX04-BOUNDARY | 边界处理：closed/flux/open 与 solver 同口径且结构正确 | PASS | 4 | 0 |
+| FIX04-EDGE | 冰缘无冰 / 近零坡度 / 有效压力近下限：Jacobian 有限性 | PASS | 3 | 0 |
+| FIX04-REJECT | 非法指数/边界/子步上限明确拒绝（不放宽） | PASS | 8 | 0 |
+| FIX04-SCAN | 时间步扫描：Glen/滑动/叠加 × 0.25~2.0×上限 + 小步长参考解 | PASS | 36 | 0 |
+| FIX04-SCAN-REJECT | 负向对照：超大固定步长失稳 vs 生产自适应子步避免 | PASS | 3 | 0 |
+| FIX05-BOUNDARY | 边界函数直接断言：closed/flux/open、左右边界、非法配置、内部面不变 | PASS | 15 | 0 |
+| FIX05-SMB-DEPENDENCY | SMB 依赖旧冰面高度，beta 为显式对角导数 | PASS | 7 | 0 |
+| FIX05-SMB-SWEEP | 低/中/高 SMB 梯度：非负有限、账本闭合、时间步敏感 | PASS | 24 | 0 |
+| FIX05-SMB-CONFIG | SMB 配置字段校验：非法 beta/类型/ELA 明确拒绝 | PASS | 5 | 0 |
+
+日志: G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\TerrainFoundation08\outputs\test_log.json
+摘要: G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\experiments\TerrainFoundation08\outputs\test_summary.md

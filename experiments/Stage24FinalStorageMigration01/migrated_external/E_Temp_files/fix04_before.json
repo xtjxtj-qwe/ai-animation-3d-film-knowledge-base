@@ -1,0 +1,190 @@
+{
+  "task": "TASK-SCULTA-03-GEOMETRY-02",
+  "mode": "stage-a-static-only",
+  "counts": {
+    "PASS": 30
+  },
+  "checks": [
+    {
+      "id": "A1",
+      "name": "Stage A required files present",
+      "status": "PASS",
+      "detail": "15/15"
+    },
+    {
+      "id": "A2",
+      "name": "model parameters match task spec",
+      "status": "PASS",
+      "detail": "12/12"
+    },
+    {
+      "id": "A3",
+      "name": "four mounting holes at +/-45,+/-15",
+      "status": "PASS",
+      "detail": "missing tuples=0"
+    },
+    {
+      "id": "A4",
+      "name": "bearing bore is a real Y-axis through cut",
+      "status": "PASS",
+      "detail": "axis=y cutter + cut(_bore)"
+    },
+    {
+      "id": "A5",
+      "name": "two real symmetric rib solids",
+      "status": "PASS",
+      "detail": "extrude2d x2 + rot(90,0,0) x2 + mirrored profiles"
+    },
+    {
+      "id": "A6",
+      "name": "single-solid design intent via overlapping booleans",
+      "status": "PASS",
+      "detail": "chain=true overlaps=true (design intent only, not topology result)"
+    },
+    {
+      "id": "A7",
+      "name": "chamfer is native bevel and not called fillet",
+      "status": "PASS",
+      "detail": "bevel(vertical,2) + explicit non-fillet wording"
+    },
+    {
+      "id": "A8",
+      "name": "geometry check never reads .sculta as measurement",
+      "status": "PASS",
+      "detail": "no .sculta reference in check_geometry.mjs"
+    },
+    {
+      "id": "A9",
+      "name": "GLB-independent measurement + no automatic PASS",
+      "status": "PASS",
+      "detail": "independent=true honestStatus=true"
+    },
+    {
+      "id": "A10",
+      "name": "run_local strict exit propagation + pure ASCII",
+      "status": "PASS",
+      "detail": "exit_guards=5 non_ascii=0"
+    },
+    {
+      "id": "A11",
+      "name": "evidence validator covers SHA/GLB header/input/downstream",
+      "status": "PASS",
+      "detail": "coverage flags"
+    },
+    {
+      "id": "A12",
+      "name": "JS/Python syntax checks",
+      "status": "PASS",
+      "detail": "scripts/check_geometry.mjs:OK scripts/parse_threejs.mjs:OK scripts/validate_evidence.mjs:OK scripts/static_check.mjs:OK scripts/version_policy.mjs:OK scripts/test_version_policy.mjs:OK scripts/synthetic_test.mjs:OK scripts/import_blender.py:OK scripts/version_policy.py:OK scripts/test_version_policy.py:OK"
+    },
+    {
+      "id": "A13",
+      "name": "PowerShell parser check",
+      "status": "PASS",
+      "detail": "parser=OK"
+    },
+    {
+      "id": "A14",
+      "name": "no formal GLB produced in Stage A (excludes synthetic sandbox)",
+      "status": "PASS",
+      "detail": "none"
+    },
+    {
+      "id": "A15",
+      "name": "validator enforces non-empty required evidence",
+      "status": "PASS",
+      "detail": "empty_guard for bytes===0 outside stderr allowlist"
+    },
+    {
+      "id": "A16",
+      "name": "stderr sole allowed-empty file, recorded PRESENT bytes=0",
+      "status": "PASS",
+      "detail": "allowlist=['evidence/raw/sculta/stderr.txt']"
+    },
+    {
+      "id": "A17",
+      "name": "Blender imports+calls policy; mismatch aborts before import",
+      "status": "PASS",
+      "detail": "import=true call=true guard=true no_local=true"
+    },
+    {
+      "id": "A18",
+      "name": "Three.js imports+calls policy; mismatch aborts before parse",
+      "status": "PASS",
+      "detail": "import=true call=true guard=true no_local=true"
+    },
+    {
+      "id": "A19",
+      "name": "validator uses same policy module (no local re-implementation)",
+      "status": "PASS",
+      "detail": "import=true call=true no_local=true"
+    },
+    {
+      "id": "A21",
+      "name": "unit tests directly import production version policy",
+      "status": "PASS",
+      "detail": "py=true js=true"
+    },
+    {
+      "id": "A22",
+      "name": "policy modules enforce strict triplet + LTS-label boundary",
+      "status": "PASS",
+      "detail": "py_strict=true js_strict=true"
+    },
+    {
+      "id": "A20",
+      "name": "original SHA/GLB/input/downstream checks not weakened",
+      "status": "PASS",
+      "detail": "sha=true glb=true input=true"
+    },
+    {
+      "id": "A23",
+      "name": "Python policy uses re.fullmatch whole-string (no re.match/$)",
+      "status": "PASS",
+      "detail": "fullmatch=true no_match=true"
+    },
+    {
+      "id": "A24",
+      "name": "JS policy enforces full-input consume (no $ anchor)",
+      "status": "PASS",
+      "detail": "consume=true no_dollar=true"
+    },
+    {
+      "id": "A25",
+      "name": "both policies use ASCII [0-9] only (no \\d)",
+      "status": "PASS",
+      "detail": "py=true js=true"
+    },
+    {
+      "id": "A26",
+      "name": "unit tests include 28 cases with FIX-03 boundary inputs",
+      "status": "PASS",
+      "detail": "py_cases=30 js_cases=30 py_tokens=true js_tokens=true"
+    },
+    {
+      "id": "A27",
+      "name": "unit tests import production policy; no local version logic",
+      "status": "PASS",
+      "detail": "py_import=true js_import=true py_no_local=true js_no_local=true"
+    },
+    {
+      "id": "A28",
+      "name": "production scripts still call shared policy functions",
+      "status": "PASS",
+      "detail": "blender=true three=true validator=true"
+    },
+    {
+      "id": "A29",
+      "name": "version mismatch aborts before import/parse",
+      "status": "PASS",
+      "detail": "blender_guard=true three_guard=true"
+    },
+    {
+      "id": "A30",
+      "name": "no reverted inline version logic; validator fix=FIX-03",
+      "status": "PASS",
+      "detail": "bl=true th=true ev=true fix03=true"
+    }
+  ],
+  "overall": "PASS"
+}
