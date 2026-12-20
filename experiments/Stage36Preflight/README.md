@@ -69,6 +69,7 @@ node "$wt\experiments\Stage36Preflight\scripts\build_asset_ledger.mjs"
 
 ## SHA 与自引用说明
 
-- 任务分支起点（可在报告内直接引用）：`ead265aae7d421bd09e68ffe1a27e14d0df9ce5d`。
-- Git 提交不能包含自身 SHA：本报告不预写最终提交 SHA；内容冻结提交 SHA 与推送后的最终远程 HEAD 以 `git ls-remote --heads origin audit/stage36-preflight-asset-lock-01` 返回为准。若存在文档收尾提交，主报告将区分“内容提交 SHA”与“最终分支 HEAD”。
+- 任务分支起点（可在报告内直接引用）：`ead265aae7d421bd09e68ffe1a27e14d0df9ce5d`；内容冻结提交：`6d0c419ad547567c87c7339dc4fd581ae26cc459`。
+- `evidence/logs/*.log` 被根 `.gitignore` 的 `*.log` 规则默认忽略；本任务仅对 `experiments/Stage36Preflight/evidence/logs/` 这一具体目录执行 `git add -f` 纳入证据，未修改 `.gitignore`。
+- Git 提交不能包含自身 SHA：本报告不预写最终提交 SHA；推送后的最终远程 HEAD 以 `git ls-remote --heads origin audit/stage36-preflight-asset-lock-01` 返回为准。主报告 §10.3 已区分“基线 SHA / 内容冻结提交 SHA / 最终分支 HEAD”。
 - 本任务到此停止，等待 ChatGPT 独立审核；不自行宣布 Stage36 启动或审核通过。

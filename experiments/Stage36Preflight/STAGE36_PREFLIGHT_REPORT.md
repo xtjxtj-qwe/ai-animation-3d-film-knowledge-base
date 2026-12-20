@@ -6,7 +6,7 @@
 - 项目根：`G:\mywork\AI\Project\AI代码动画与3D影视制作知识库`
 - 任务分支：`audit/stage36-preflight-asset-lock-01`
 - 分支起点/基线 SHA：`ead265aae7d421bd09e68ffe1a27e14d0df9ce5d`（= `maintenance/project-storage-cleanup-01` 精确远程 HEAD）
-- 报告版本：preserve-after-content-freeze（内容冻结提交 SHA 的语义见 §10；最终远程 HEAD 以推送后 `git ls-remote` 输出为准）
+- 报告版本：preserve-after-content-freeze；**内容冻结提交 SHA：`6d0c419ad547567c87c7339dc4fd581ae26cc459`**；后续收尾提交补充 `evidence/logs/`（因根 `.gitignore` 含 `*.log`，按具体目录强制纳入，未改 `.gitignore`）并记录该内容提交 SHA；最终远程 HEAD 以推送后 `git ls-remote` 输出为准（见 §10.3）
 - 机器可读报告：`STAGE36_PREFLIGHT_REPORT.json`；证据清单：`EVIDENCE_MANIFEST.json`
 
 ## 0. 最终回答（摘要）
@@ -238,5 +238,7 @@
 ### 10.3 最终 SHA 语义（避免自引用）
 
 - **任务分支起点/基线 SHA**：`ead265aae7d421bd09e68ffe1a27e14d0df9ce5d`（精确，可直接在报告内引用）。
-- 由于 Git 提交不能包含其自身 SHA，本报告不预写自身所在提交的 SHA；内容冻结提交 SHA 与最终远程 HEAD 由推送后 `git ls-remote --heads origin audit/stage36-preflight-asset-lock-01` 返回，并在交付消息中报告。若存在文档收尾提交，将明确区分“内容提交 SHA”和“最终分支 HEAD”；最终验收以远端 HEAD 与提交树一致为准，不以预写 SHA 代替。
+- **内容冻结提交 SHA**：`6d0c419ad547567c87c7339dc4fd581ae26cc459`（首次提交全部主报告/台账/证据/脚本；31 文件）。
+- **收尾提交（本报告当前所在提交）**：补充 `evidence/logs/`（9 个实际 `.log` + `README.md`；因根 `.gitignore` 第 11 行 `*.log` 默认忽略，仅按具体目录 `git add -f` 纳入证据，未修改 `.gitignore`），并将内容冻结提交 SHA `6d0c419...` 写入主报告/JSON，重新生成 `EVIDENCE_MANIFEST.json`。
+- 由于 Git 提交不能包含其自身 SHA，本报告不预写收尾提交自身的 SHA；**最终远程 HEAD 即该收尾提交**，由推送后 `git ls-remote --heads origin audit/stage36-preflight-asset-lock-01` 返回，并在交付消息中报告。验收以远端 HEAD、提交树与本报告记录一致为准，不以预写 SHA 代替。
 - 本任务停止，等待 ChatGPT 独立审核；**不启动 Stage36、不创建 Stage36 正式开发分支/目录、不修改 main 或历史归档、不自行宣布审核通过**。
