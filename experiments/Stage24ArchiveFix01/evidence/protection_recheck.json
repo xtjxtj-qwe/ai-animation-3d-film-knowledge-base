@@ -1,0 +1,219 @@
+{
+  "schema": "stage24-archive-fix01-protection-recheck-v1",
+  "generated_at_utc": "2026-12-20T04:51:29.075Z",
+  "checked_local_branch": "fix/stage24-archive-fix-01",
+  "checked_local_head_commit": "64695f2ce0a5394559ef5afaeb89d3544ab83136",
+  "note_on_self_sha": "checked_local_head_commit is the pre-commit base 64695f2 during staging; the fix branch commit SHA is externally recorded after commit/push, never embedded into files of that same commit.",
+  "archive_base_and_remote_archive_head": "64695f2ce0a5394559ef5afaeb89d3544ab83136",
+  "fix_branch": "fix/stage24-archive-fix-01",
+  "remote_heads_evidence": "experiments/Stage24ArchiveFix01/evidence/remote_heads_refresh.txt",
+  "checks": {
+    "fix_branch_name": true,
+    "fix_branch_base_equals_archive_remote_head": true,
+    "remote_protected_heads_all_match": true,
+    "no_stage36_remote_branch": true,
+    "original_stage24_assets_unchanged_93": true,
+    "independent_review_assets_unchanged_60": true,
+    "no_original_or_review_asset_in_staged_changes": true,
+    "staged_changes_limited_to_authorized_docs_fix_dir_and_policy": true,
+    "gap_file_blob_unchanged_vs_archive_head": true,
+    "gap_166_to_173_all_open": true,
+    "gap_global_counts_unchanged_166_open_7_closed": true
+  },
+  "all_protection_checks_passed": true,
+  "originals": {
+    "source": "archive/stage24-bridge-foundation-01@64695f2...:STAGE24_ARCHIVE_MANIFEST.json stage24_original_course_assets",
+    "total": 93,
+    "mismatches": []
+  },
+  "independent_review": {
+    "source": "same old manifest stage24_independent_review_assets",
+    "total": 60,
+    "mismatches": []
+  },
+  "revision_files_modified_by_fix": [
+    "experiments/BridgeFoundation01/README.md",
+    "experiments/BridgeFoundation01/knowledge/stage24/README.md",
+    "experiments/BridgeFoundation01/BRDG_01_14_TOTAL_INDEX.md",
+    "experiments/Stage24StatusVerification/STAGE24_ARCHIVE_STATUS_SUPPLEMENT.md"
+  ],
+  "revision_files_unchanged_historical_imports": [
+    "experiments/Stage24StatusVerification/README.md",
+    "experiments/Stage24StatusVerification/STAGE24_EVIDENCE_LEDGER.md",
+    "experiments/Stage24StatusVerification/STAGE24_STATUS_VERIFICATION_REPORT.md"
+  ],
+  "staged_change_count": 27,
+  "staged_changes": [
+    {
+      "status": "A",
+      "path": "00_Overview/AGENT_WORKSPACE_STORAGE_POLICY.md"
+    },
+    {
+      "status": "M",
+      "path": "experiments/BridgeFoundation01/BRDG_01_14_TOTAL_INDEX.md"
+    },
+    {
+      "status": "M",
+      "path": "experiments/BridgeFoundation01/README.md"
+    },
+    {
+      "status": "M",
+      "path": "experiments/BridgeFoundation01/knowledge/stage24/README.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/README.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_ARCHIVE_FIX_REPORT.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_DISK_AUDIT.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_DISK_AUDIT_REPORT.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_EVIDENCE_LEDGER.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_FINAL_REMOTE_HEAD_VERIFICATION.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_PROTECTION_RECHECK.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/STAGE24_STORAGE_POLICY_VALIDATION.md"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/evidence/archive_branch_lineage.txt"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/evidence/legacy_external/stage24-archive-remote-verify.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/evidence/legacy_external/stage24-remote-verify.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/evidence/remote_heads_read.txt"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/evidence/remote_heads_refresh.txt"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/evidence/transfer_hash_check.json"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/scripts/generate_fix_manifest.mjs"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/scripts/verify_manifest_consistency.mjs"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/scripts/verify_protection.mjs"
+    },
+    {
+      "status": "A",
+      "path": "experiments/Stage24ArchiveFix01/scripts/write_disk_audit.mjs"
+    },
+    {
+      "status": "M",
+      "path": "experiments/Stage24OfficialArchive/README.md"
+    },
+    {
+      "status": "M",
+      "path": "experiments/Stage24OfficialArchive/STAGE24_ARCHIVE_VALIDATION_REPORT.md"
+    },
+    {
+      "status": "M",
+      "path": "experiments/Stage24OfficialArchive/STAGE24_GIT_AND_PROTECTION_AUDIT.md"
+    },
+    {
+      "status": "M",
+      "path": "experiments/Stage24OfficialArchive/STAGE24_OFFICIAL_ARCHIVE_REPORT.md"
+    },
+    {
+      "status": "M",
+      "path": "experiments/Stage24StatusVerification/STAGE24_ARCHIVE_STATUS_SUPPLEMENT.md"
+    }
+  ],
+  "disallowed_changes": [],
+  "remote_checks": {
+    "archive/stage24-bridge-foundation-01": {
+      "expected": "64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "actual": "64695f2ce0a5394559ef5afaeb89d3544ab83136",
+      "match": true
+    },
+    "archive/stage25-bridge-foundation-01": {
+      "expected": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "actual": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "match": true
+    },
+    "archive/stage35-ero-07": {
+      "expected": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "actual": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "match": true
+    },
+    "learning/bridge-foundation-01": {
+      "expected": "5429362daebf063a882e64a8dc5763cfd698e835",
+      "actual": "5429362daebf063a882e64a8dc5763cfd698e835",
+      "match": true
+    },
+    "learning/bridge-foundation-02": {
+      "expected": "7af74da443627712e10b94d992b08f886a38a01f",
+      "actual": "7af74da443627712e10b94d992b08f886a38a01f",
+      "match": true
+    },
+    "audit/stage24-independent-review-01": {
+      "expected": "3c21fccb8b9d364ef7ec46d9d0502424f729b111",
+      "actual": "3c21fccb8b9d364ef7ec46d9d0502424f729b111",
+      "match": true
+    },
+    "audit/stage24-status-verification-01": {
+      "expected": "91135816a9c46475521b7c9d4c33eec468550478",
+      "actual": "91135816a9c46475521b7c9d4c33eec468550478",
+      "match": true
+    },
+    "main": {
+      "expected": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+      "actual": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+      "match": true
+    }
+  },
+  "stage36_remote_refs": [],
+  "gaps": {
+    "path": "00_Overview/GAPS.md",
+    "head_blob_sha1": "71993a914cbf7a26a82aa840672578739528acc1",
+    "archive_base_blob_sha1": "71993a914cbf7a26a82aa840672578739528acc1",
+    "gap_166_to_173_status": {
+      "GAP-166": "OPEN",
+      "GAP-167": "OPEN",
+      "GAP-168": "OPEN",
+      "GAP-169": "OPEN",
+      "GAP-170": "OPEN",
+      "GAP-171": "OPEN",
+      "GAP-172": "OPEN",
+      "GAP-173": "OPEN"
+    },
+    "global_open_count": 166,
+    "global_closed_count": 7,
+    "gap_166_to_173_preserved_open": true
+  },
+  "f01_to_f05_and_course_assets_note": "No Stage24 original course/model/parameter/blender/video/SVG/test asset path is changed; F-01..F-05 therefore remain unmodified; only authorized archive documentation and new archive-fix/policy evidence are changed."
+}

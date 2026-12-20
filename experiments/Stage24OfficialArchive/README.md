@@ -37,5 +37,6 @@ node experiments/Stage24OfficialArchive/scripts/generate_archive_manifest.mjs
 ## 状态与限制
 
 - 独立审核结论 `ACCEPTED_WITH_DISCLOSED_LIMITATIONS`；本次归档状态 `ARCHIVE_COMPLETED_WITH_DISCLOSED_LIMITATIONS`。
+- 归档分支 `archive/stage24-bridge-foundation-01` 远程实际 HEAD 已核验为 `64695f2ce0a5394559ef5afaeb89d3544ab83136`（第一阶段归档内容提交 `ebe4d408d339a29fbe5749613dafdecf2e9ce7c3`），核验详见 `../Stage24ArchiveFix01/STAGE24_FINAL_REMOTE_HEAD_VERIFICATION.md`；证据修正、Manifest 一致性与磁盘清查见 `../Stage24ArchiveFix01/README.md`。
 - F-01～F-05 等待后续独立修复任务，本次未修复；截图/视频人工目视抽检范围有限；不得宣称 `PHYSICS_VALIDATED` / `ENGINEERING_VALIDATED`；NOT_RUN / NOT_TESTED / NOT_APPLICABLE 未被记作 PASS；GAP-166～173 保持 OPEN。
 - 本任务完成后停止，等待 ChatGPT 独立审核归档交付，不启动 Stage 36。

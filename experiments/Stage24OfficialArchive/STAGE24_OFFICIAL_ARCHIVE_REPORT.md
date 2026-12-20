@@ -12,8 +12,9 @@
   - 独立审核 HEAD（归档起点）：`3c21fccb8b9d364ef7ec46d9d0502424f729b111`
   - 独立审核结论：`ACCEPTED_WITH_DISCLOSED_LIMITATIONS`（独立审核报告：`experiments/Stage24IndependentReview01/STAGE24_INDEPENDENT_REVIEW_REPORT.md`）
 - **正式归档分支**：`archive/stage24-bridge-foundation-01`（从 `3c21fccb8b9d364ef7ec46d9d0502424f729b111` 创建，非从开发 HEAD 或 `main` 创建）
-- **正式归档内容提交 SHA**：`ebe4d408d339a29fbe5749613dafdecf2e9ce7c3`
-- **最终归档 HEAD**：`第二阶段元数据同步提交（SHA 以远程归档分支实际 HEAD 为准）`（两阶段提交的第二阶段仅回填归档提交 SHA、回归验证结果与 Manifest；按任务规则，最终归档 HEAD 以远程 `archive/stage24-bridge-foundation-01` 实际 HEAD 为准）
+- **正式归档内容提交 SHA（第一阶段）**：`ebe4d408d339a29fbe5749613dafdecf2e9ce7c3`
+- **最终化前置提交 SHA（第二阶段元数据同步提交，亦为归档分支远程实际 HEAD）**：`64695f2ce0a5394559ef5afaeb89d3544ab83136`
+- **远程 HEAD 核验**：远程归档分支 `archive/stage24-bridge-foundation-01` 的实际 HEAD 于 2026-12-20 由独立验证读取确认为 `64695f2ce0a5394559ef5afaeb89d3544ab83136`；核验时间、读取方法与原始输出见 `experiments/Stage24ArchiveFix01/STAGE24_FINAL_REMOTE_HEAD_VERIFICATION.md`。本修正分支（`fix/stage24-archive-fix-01`）自身提交 SHA 不在本文件内自引用，由推送后的交付说明记录；两阶段提交的自引用限制如实保留，不以第一阶段归档提交 SHA 冒充最终归档分支 HEAD。
 - **本次归档最终状态**：`ARCHIVE_COMPLETED_WITH_DISCLOSED_LIMITATIONS`
 - **真实性等级**：`STRUCTURE_VALIDATED`（只证明几何、构件接口、空间/连接关系、参数变体、确定性与表达链一致性；**不得宣称** `PHYSICS_VALIDATED`、`ENGINEERING_VALIDATED`；测试通过不等同于物理或工程真实性）
 
