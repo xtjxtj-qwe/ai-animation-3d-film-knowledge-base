@@ -1,0 +1,34 @@
+{
+  "id": "T04",
+  "name": "Warning-line check blocks high-occupancy and allows low-occupancy with warning (controlled fixture thresholds)",
+  "classification": "CONTROLLED_FIXTURE_LOGIC_NOT_REAL_3.2GB_STATE",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "fixture_size=28 threshold=228 expected_additional=300",
+    "low_exit=0 decision=WARNING_ALLOWED warnings=1",
+    "high_exit=3 decision=BLOCKED_WARNING_HIGH_OCCUPANCY"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Thresholds scaled to fixture size; logic-equivalent to 3.2GB warning behavior, not a real 3.2GB state.",
+    "fixture_size_bytes": 28,
+    "warning_threshold_bytes": 228,
+    "expected_additional_bytes": 300,
+    "low": {
+      "exit_code": 0,
+      "warnings": "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=28 projected=428 warning=228",
+      "decision": "WARNING_ALLOWED"
+    },
+    "high": {
+      "exit_code": 3,
+      "decision": "BLOCKED_WARNING_HIGH_OCCUPANCY",
+      "blockers": "warning_line_reached_for_high_occupancy_operation: current=28 projected=428 warning=228 approval_reason=no_approval_file_provided"
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/t04_warning_low_occupancy.json",
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/t04_warning_high_occupancy.json"
+  ],
+  "recorded_at_utc": "2026-12-21T16:38:00.199Z"
+}

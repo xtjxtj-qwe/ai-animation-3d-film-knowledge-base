@@ -1,0 +1,55 @@
+{
+  "id": "T15A",
+  "name": "Runtime peak crosses scaled warning line while final size is back below warning; postcheck reports process warning separately from final state",
+  "classification": "CONTROLLED_FIXTURE_LOGIC_WARNING_SCALED_NOT_REAL_3.2GB",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "guard_exit=0 status=COMPLETED_WITH_WARNING peak=161013 final=22100 warning=100028",
+    "postcheck_exit=0 ok=True run_status=COMPLETED_WITH_WARNING warning_triggered=True warning_only=True"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Warning/hard thresholds scaled to fixture size for safe real guard execution; not a real 3.2GB/3.5GB disk state.",
+    "fixture_initial_size_bytes": 28,
+    "warning_threshold_bytes": 100028,
+    "hard_threshold_bytes": 200028,
+    "guard_exit": 0,
+    "guard_status": "COMPLETED_WITH_WARNING",
+    "peak_root_bytes": 161013,
+    "final_root_bytes": 22100,
+    "postcheck_exit": 0,
+    "postcheck_ok": true,
+    "postcheck_process": {
+      "run_status": "COMPLETED_WITH_WARNING",
+      "peak_project_root_bytes": 161013,
+      "peak_worktree_bytes": 161013,
+      "hard_limit_respected": true,
+      "warning_triggered": true,
+      "external_write_clean": true,
+      "cache_policy_clean": true,
+      "process_compliant": true,
+      "warning_only": true
+    },
+    "postcheck_final": {
+      "final_root_below_warning": true,
+      "final_root_below_hard": true,
+      "g_free_at_least_min": true,
+      "remotion_forbidden_caches_absent": true,
+      "external_new_violations_zero": true,
+      "process_hard_limit_respected": true,
+      "process_compliant": true,
+      "working_directory_inside_project": true
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/runs/t15-warning-peak-final-small/run.json",
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/runs/t15-warning-peak-final-small/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/runs/t15-warning-peak-final-small/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/runs/t15-warning-peak-final-small/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/runs/t15-warning-peak-final-small/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/t15a_warning_peak_guard_output.json",
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/t15b_postcheck_warning_peak_final_small.json"
+  ],
+  "recorded_at_utc": "2026-12-21T16:39:08.566Z"
+}

@@ -1,0 +1,27 @@
+[2026-12-21T15:58:30.348Z] A01_valid_signed_rsa_compositions_scope_pass => PASS exit=0 child_started=True marker=True reason=
+[2026-12-21T15:58:36.477Z] A02_valid_signed_ecdsa_compositions_scope_pass => PASS exit=0 child_started=True marker=True reason=
+[2026-12-21T15:58:39.327Z] A03_no_signature_approval_blocked => PASS exit=3 child_started=False marker=False reason=approval_missing_field_signature
+[2026-12-21T15:58:41.785Z] A04_forged_approver_identity_blocked => PASS exit=3 child_started=False marker=False reason=approval_public_key_fingerprint_not_trusted
+[2026-12-21T15:58:44.297Z] A05_wrong_public_key_signature_blocked => PASS exit=3 child_started=False marker=False reason=approval_signature_invalid
+[2026-12-21T15:58:46.930Z] A06_tampered_operation_field_blocked => PASS exit=3 child_started=False marker=False reason=approval_signature_invalid
+[2026-12-21T15:58:49.100Z] A07_tampered_budget_template_blocked => PASS exit=3 child_started=False marker=False reason=approval_signature_invalid
+[2026-12-21T15:58:51.448Z] A08_modified_command_arguments_blocked => PASS exit=3 child_started=False marker=False reason=approval_arguments_hash_mismatch
+[2026-12-21T15:58:53.884Z] A09_tampered_capacity_limit_blocked => PASS exit=3 child_started=False marker=False reason=approval_signature_invalid
+[2026-12-21T15:58:56.006Z] A10_tampered_validation_scope_blocked => PASS exit=3 child_started=False marker=False reason=approval_signature_invalid
+[2026-12-21T15:58:58.288Z] A11_expired_approval_blocked => PASS exit=3 child_started=False marker=False reason=approval_expired
+[2026-12-21T15:59:03.322Z] A12_replay_approval_first_use_pass => PASS exit=0 child_started=True marker=True reason=
+[2026-12-21T15:59:05.599Z] A12_replay_approval_second_use_blocked => PASS exit=3 child_started=False marker=False reason=approval_replay_detected_approval_id_already_used
+[2026-12-21T15:59:08.490Z] A13_random_tampered_signature_blocked => PASS exit=3 child_started=False marker=False reason=approval_signature_invalid
+[2026-12-21T15:59:11.099Z] A14_missing_nonce_blocked => PASS exit=3 child_started=False marker=False reason=approval_missing_field_nonce
+[2026-12-21T15:59:13.679Z] A15_public_key_fingerprint_mismatch_blocked => PASS exit=3 child_started=False marker=False reason=approval_public_key_fingerprint_not_trusted
+[2026-12-21T15:59:16.387Z] A16_signed_but_operation_mismatch_blocked => PASS exit=3 child_started=False marker=False reason=approval_operation_mismatch
+[2026-12-21T15:59:19.036Z] A17_signed_capacity_project_limit_too_low_blocked => PASS exit=3 child_started=False marker=False reason=projected_root_exceeds_approved_maximum
+[2026-12-21T15:59:21.777Z] A18_signed_rundir_capacity_too_low_blocked => PASS exit=3 child_started=False marker=False reason=approval_maximum_run_directory_bytes_below_budget_expected_total
+[2026-12-21T15:59:24.120Z] B01_compositions_without_approval_blocked => PASS exit=3 child_started=False marker=False reason=no_approval_file_provided
+[2026-12-21T15:59:26.652Z] B02_legacy_unsigned_approval_blocked => PASS exit=3 child_started=False marker=False reason=legacy_unsigned_approval_format_rejected
+[2026-12-21T15:59:33.885Z] C01_valid_signed_render_controlled_stub_pass => PASS exit=0 child_started=True marker=True reason=
+[2026-12-21T15:59:36.194Z] C02_direct_guard_unsigned_approval_blocked => PASS exit=3 child_started=False marker=False reason=legacy_unsigned_approval_format_rejected
+[2026-12-21T15:59:38.176Z] C03_direct_guard_render_readonly_signed_approval_blocked => PASS exit=7 child_started=False marker=False reason=
+[2026-12-21T15:59:40.440Z] C04_fail_closed_when_no_trusted_public_key => PASS exit=3 child_started=False marker=False reason=approval_no_trusted_public_keys_configured_fail_closed
+[2026-12-21T15:59:40.542Z] C05_real_policy_fail_closed_static => PASS
+[2026-12-21T15:59:40.578Z] SUMMARY total=26 passed=26 failed=0 summary=G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-storage-governance-fix-04\experiments\Stage36StorageGovernanceFix04\evidence\approval_tests\approval_tests_results.json

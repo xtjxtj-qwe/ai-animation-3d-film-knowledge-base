@@ -1,0 +1,105 @@
+{
+  "schema": "stage36.storage_governance.preflight.v2",
+  "generated_at_utc": "2026-12-21T16:40:41.145Z",
+  "operation": "t35-approval-hard",
+  "run_id": null,
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.tasktmp\\governance-tests\\approval-fixture\\project",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.tasktmp\\governance-tests\\approval-fixture\\project",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.tasktmp\\governance-tests\\approval-fixture\\project",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.tasktmp\\governance-tests\\approval-fixture\\policy-hard.json",
+  "policy_version": "3.0.0",
+  "budget_policy_version": "3.0.0",
+  "controlled_fixture": true,
+  "budgets": {
+    "project_root_warning_bytes": 1028,
+    "project_root_hard_limit_bytes": 1528,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 1000000000,
+    "units": "decimal bytes"
+  },
+  "high_occupancy": true,
+  "budget_decision": {
+    "operation": "t35-approval-hard",
+    "budget_profile": "READ_ONLY",
+    "required_budget_profile": null,
+    "budget_policy_version": "3.0.0",
+    "budget_method": "fixed",
+    "high_occupancy": true,
+    "expected_additional_bytes": 2000,
+    "safety_margin_bytes": 100,
+    "min_safety_margin_bytes": 100,
+    "project_root_current_bytes": 5381,
+    "project_root_projected_bytes": 7481,
+    "worktree_current_bytes": 5381,
+    "worktree_projected_bytes": 7481,
+    "g_free_bytes": 25278779392,
+    "g_free_after_projection_bytes": 25278777292,
+    "budget_decision": "BLOCKED_HARD_LIMIT",
+    "blockers": [
+      "hard_limit_reached_or_projected: current_root=5381 projected_root=7481 worktree=5381 projected_worktree=7481 hard=1528 worktree_hard=3500000000"
+    ],
+    "warnings": [],
+    "render_inputs": null,
+    "components": {
+      "method": "fixed_template",
+      "template_default_expected_additional_bytes": 1000,
+      "min_expected_additional_bytes": 100,
+      "max_expected_additional_bytes": null,
+      "template_high_occupancy": false
+    },
+    "approval": null,
+    "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+  },
+  "expected": {
+    "expected_additional_bytes": 2000,
+    "safety_margin_bytes": 100,
+    "expected_total_additional_bytes": 2100,
+    "estimated_frames": null,
+    "estimated_cache_bytes": null,
+    "estimated_temp_bytes": null,
+    "budget_profile": "READ_ONLY"
+  },
+  "sizes": {
+    "project_root_bytes": 5381,
+    "project_root_files": 7,
+    "worktree_bytes": 5381,
+    "worktree_files": 7,
+    "warning_headroom_bytes": -4353,
+    "hard_headroom_bytes": -3853
+  },
+  "projected": {
+    "project_root_bytes": 7481,
+    "worktree_bytes": 7481,
+    "g_free_after_bytes": 25278777292,
+    "projected_warning_crossed": true,
+    "projected_hard_crossed": true,
+    "projected_worktree_hard_crossed": false
+  },
+  "g_free": {
+    "allowed_drive": "G:",
+    "free_bytes": 25278779392,
+    "min_required_bytes": 1000000000,
+    "projected_free_after_bytes": 25278777292,
+    "ok": true
+  },
+  "concurrent_active_runs": [],
+  "checks": {
+    "path_inside_project": true,
+    "path_on_allowed_drive": true,
+    "budget_valid": true,
+    "budget_policy_version_current": true,
+    "g_free_ok": true,
+    "current_root_below_warning": false,
+    "current_root_below_hard": false,
+    "current_worktree_below_hard": true,
+    "projected_root_below_hard": false,
+    "projected_worktree_below_hard": true,
+    "no_blocking_concurrent_run": true
+  },
+  "warnings": [],
+  "blockers": [
+    "hard_limit_reached_or_projected: current_root=5381 projected_root=7481 worktree=5381 projected_worktree=7481 hard=1528 worktree_hard=3500000000"
+  ],
+  "decision": "BLOCKED_HARD_LIMIT",
+  "exit_code": 2
+}

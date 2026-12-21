@@ -1,0 +1,2595 @@
+{
+  "schema": "stage36.storage_governance.run.v2",
+  "run_id": "t38-powershell-entry-real-20261222004050461",
+  "status": "COMPLETED_WITH_WARNING",
+  "exit_code": 0,
+  "guard_exit_code": 0,
+  "command": "pwsh",
+  "arguments": [
+    "-NoProfile",
+    "-Command",
+    "Write-Output 'ps-entry-ok'"
+  ],
+  "operation": "t38-powershell-entry-real-20261222004050461",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04",
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\tools\\storage-governance\\storage-policy.json",
+  "policy_version": "3.0.0",
+  "budget_policy_version": "3.0.0",
+  "controlled_fixture": false,
+  "run_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461",
+  "events_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\logs\\events.jsonl",
+  "stdout_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\logs\\stdout.log",
+  "stderr_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\logs\\stderr.log",
+  "started_utc": "2026-12-21T16:40:53.074Z",
+  "ended_utc": "2026-12-21T16:42:00.877Z",
+  "timeout_seconds": 60,
+  "monitor_interval_seconds": 0.5,
+  "monitor_interval_seconds_requested": 0.5,
+  "monitor_min_interval_seconds": 0.2,
+  "monitor_ticks": 1,
+  "monitor_timing": {
+    "sampling_interval_ms": 500.0,
+    "min_tick_scan_duration_ms": 10192.83,
+    "max_tick_scan_duration_ms": 10192.83,
+    "average_tick_scan_duration_ms": 10192.83,
+    "termination_duration_ms": 0.0,
+    "lingering_cleanup_duration_ms": 0.0,
+    "max_detection_latency_estimate_seconds": 10.693,
+    "max_overrun_window_note": "Polling interval + tick scan duration + termination duration; not an OS hard quota, overrun can exceed 3.5GB during this window."
+  },
+  "runtime_limit_disclaimer": "RUNTIME_MONITORING_DETECTION_TERMINATION_THRESHOLD_NOT_OS_FILESYSTEM_QUOTA: runtime polling detects and terminates on hard limit crossing; it cannot guarantee the on-disk size never exceeds 3.5GB between samples. OS_LEVEL_HARD_LIMIT is NOT_IMPLEMENTED.",
+  "monitor_schedule": [
+    {
+      "id": "watch-1",
+      "kind": "npm_cache_logs",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+      "depth": 4,
+      "strict": true,
+      "simulated": false,
+      "poll_every_n_ticks": 1,
+      "effective_interval_seconds": 0.5,
+      "terms": []
+    },
+    {
+      "id": "watch-2",
+      "kind": "npm_cache_root",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+      "depth": 1,
+      "strict": true,
+      "simulated": false,
+      "poll_every_n_ticks": 1,
+      "effective_interval_seconds": 0.5,
+      "terms": []
+    },
+    {
+      "id": "watch-3",
+      "kind": "npm_cache_logs",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+      "depth": 4,
+      "strict": true,
+      "simulated": false,
+      "poll_every_n_ticks": 1,
+      "effective_interval_seconds": 0.5,
+      "terms": []
+    },
+    {
+      "id": "watch-4",
+      "kind": "npm_cache_root",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+      "depth": 1,
+      "strict": true,
+      "simulated": false,
+      "poll_every_n_ticks": 1,
+      "effective_interval_seconds": 0.5,
+      "terms": []
+    },
+    {
+      "id": "watch-5",
+      "kind": "temp_root",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\Temp",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-6",
+      "kind": "user_dir",
+      "path": "C:\\Users\\lms89\\Desktop",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-7",
+      "kind": "user_dir",
+      "path": "C:\\Users\\lms89\\Downloads",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-8",
+      "kind": "user_dir",
+      "path": "C:\\Users\\lms89\\Documents",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-9",
+      "kind": "temp_root",
+      "path": "E:\\Temp",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-10",
+      "kind": "temp_root",
+      "path": "D:\\WorkBuddyData",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-11",
+      "kind": "non_g_drive_root",
+      "path": "C:\\",
+      "depth": 1,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 10,
+      "effective_interval_seconds": 5.0,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-12",
+      "kind": "non_g_drive_root",
+      "path": "D:\\",
+      "depth": 1,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 10,
+      "effective_interval_seconds": 5.0,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-13",
+      "kind": "non_g_drive_root",
+      "path": "E:\\",
+      "depth": 1,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 10,
+      "effective_interval_seconds": 5.0,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-14",
+      "kind": "non_g_drive_root",
+      "path": "F:\\",
+      "depth": 1,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 10,
+      "effective_interval_seconds": 5.0,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    }
+  ],
+  "monitor_spec": {
+    "schema": "stage36.storage_governance.external_watch_spec.v3",
+    "non_g_drives_covered": [
+      {
+        "root": "C:\\",
+        "drive": "C:\\",
+        "drive_type": "Fixed"
+      },
+      {
+        "root": "D:\\",
+        "drive": "D:\\",
+        "drive_type": "Fixed"
+      },
+      {
+        "root": "E:\\",
+        "drive": "E:\\",
+        "drive_type": "Fixed"
+      },
+      {
+        "root": "F:\\",
+        "drive": "F:\\",
+        "drive_type": "Fixed"
+      }
+    ],
+    "actual_non_g_drive_count": 4,
+    "drive_scan_poll_every_n_ticks": 10,
+    "descriptor_count": 14,
+    "monitoring_basis": "polling_and_reconciliation_not_os_sandbox"
+  },
+  "child_started": true,
+  "child_pid": 30812,
+  "child_exited": true,
+  "child_exit_code": 0,
+  "termination_reason": null,
+  "termination": null,
+  "lingering_children": {
+    "detected": false,
+    "count": 0,
+    "all_terminated": true
+  },
+  "launch": {
+    "command": "pwsh",
+    "resolved_executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+    "arguments": [
+      "-NoProfile",
+      "-Command",
+      "Write-Output 'ps-entry-ok'"
+    ],
+    "argument_string": "-NoProfile -Command \"Write-Output 'ps-entry-ok'\"",
+    "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04",
+    "temp_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+    "npm_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\npm-cache",
+    "npm_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\npm-logs",
+    "tools_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\tools-cache",
+    "xdg_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+    "browser_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\browser-cache",
+    "puppeteer_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\browser-cache",
+    "skip_download_env": {
+      "PUPPETEER_SKIP_DOWNLOAD": "1",
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+    }
+  },
+  "launch_path_safety": {
+    "ok": true,
+    "issues": [],
+    "checked_arguments": [],
+    "recognized_flags": [
+      "--output",
+      "-o",
+      "--out",
+      "--out-dir",
+      "--output-dir",
+      "--download-dir",
+      "--cache-dir",
+      "--config",
+      "--user-data-dir",
+      "--log",
+      "--logs",
+      "--log-dir",
+      "--target-dir",
+      "--backup-dir"
+    ],
+    "note": "Startup path check inspects working directory (validated separately) and recognized output/config/download flags only. Arbitrary application configuration file contents are not interpreted; refused if a recognized path resolves outside G: project root."
+  },
+  "environment_validation": {
+    "ok": true,
+    "failures": [],
+    "checked": [
+      {
+        "name": "TEMP",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "TMP",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "TMPDIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "npm_config_cache",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\npm-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\npm-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "npm_config_logs_dir",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\npm-logs",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\npm-logs",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "XDG_CACHE_HOME",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PIP_CACHE_DIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\tools-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\tools-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PUPPETEER_CACHE_DIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\browser-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\browser-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PUPPETEER_HOME",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PLAYWRIGHT_BROWSERS_PATH",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\browser-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\browser-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "REMOTION_TEMP_DIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "npm_config_devdir",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      }
+    ],
+    "validated_before_child_launch": true
+  },
+  "preflight_decision": "WARNING_ALLOWED",
+  "preflight": {
+    "decision": "WARNING_ALLOWED",
+    "exit_code": 0,
+    "project_root_bytes_before": 3419017995,
+    "worktree_bytes_before": 3419017995,
+    "g_free_before": 25278111744,
+    "projected_root_bytes": 3428455179,
+    "warnings": [
+      "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3419017995 projected=3428455179 warning=3200000000"
+    ],
+    "budget_decision": {
+      "operation": "t38-powershell-entry-real-20261222004050461",
+      "budget_profile": "READ_ONLY",
+      "required_budget_profile": null,
+      "budget_policy_version": "3.0.0",
+      "budget_method": "fixed",
+      "high_occupancy": false,
+      "expected_additional_bytes": 1048576,
+      "safety_margin_bytes": 8388608,
+      "min_safety_margin_bytes": 8388608,
+      "project_root_current_bytes": 3419017995,
+      "project_root_projected_bytes": 3428455179,
+      "worktree_current_bytes": 3419017995,
+      "worktree_projected_bytes": 3428455179,
+      "g_free_bytes": 25278111744,
+      "g_free_after_projection_bytes": 25268674560,
+      "budget_decision": "WARNING_ALLOWED",
+      "blockers": [],
+      "warnings": [
+        "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3419017995 projected=3428455179 warning=3200000000"
+      ],
+      "render_inputs": null,
+      "components": {
+        "method": "fixed_template",
+        "template_default_expected_additional_bytes": 1048576,
+        "min_expected_additional_bytes": 0,
+        "max_expected_additional_bytes": null,
+        "template_high_occupancy": false
+      },
+      "approval": null,
+      "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+    }
+  },
+  "budget_decision": {
+    "operation": "t38-powershell-entry-real-20261222004050461",
+    "budget_profile": "READ_ONLY",
+    "required_budget_profile": null,
+    "budget_policy_version": "3.0.0",
+    "budget_method": "fixed",
+    "high_occupancy": false,
+    "expected_additional_bytes": 1048576,
+    "safety_margin_bytes": 8388608,
+    "min_safety_margin_bytes": 8388608,
+    "project_root_current_bytes": 3419017995,
+    "project_root_projected_bytes": 3428455179,
+    "worktree_current_bytes": 3419017995,
+    "worktree_projected_bytes": 3428455179,
+    "g_free_bytes": 25278111744,
+    "g_free_after_projection_bytes": 25268674560,
+    "budget_decision": "WARNING_ALLOWED",
+    "blockers": [],
+    "warnings": [
+      "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3419017995 projected=3428455179 warning=3200000000"
+    ],
+    "render_inputs": null,
+    "components": {
+      "method": "fixed_template",
+      "template_default_expected_additional_bytes": 1048576,
+      "min_expected_additional_bytes": 0,
+      "max_expected_additional_bytes": null,
+      "template_high_occupancy": false
+    },
+    "approval": null,
+    "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+  },
+  "environment_applied": {
+    "TEMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+    "TMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+    "TMPDIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+    "npm_config_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\npm-cache",
+    "npm_config_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\npm-logs",
+    "npm_config_logs_max": "10",
+    "npm_config_fund": "false",
+    "npm_config_audit": "false",
+    "npm_config_update_notifier": "false",
+    "NO_UPDATE_NOTIFIER": "1",
+    "npm_config_prefer_offline": "true",
+    "XDG_CACHE_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+    "PIP_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\tools-cache",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PUPPETEER_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\browser-cache",
+    "PUPPETEER_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+    "PLAYWRIGHT_BROWSERS_PATH": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\browser-cache",
+    "REMOTION_TEMP_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+    "npm_config_devdir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+    "PUPPETEER_SKIP_DOWNLOAD": "1",
+    "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+  },
+  "original_env": {
+    "REMOTION_TEMP_DIR": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_fund": {
+      "exists": false,
+      "value": null
+    },
+    "PIP_CACHE_DIR": {
+      "exists": true,
+      "value": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\python\\pip"
+    },
+    "npm_config_devdir": {
+      "exists": false,
+      "value": null
+    },
+    "XDG_CACHE_HOME": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_audit": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": {
+      "exists": false,
+      "value": null
+    },
+    "PLAYWRIGHT_BROWSERS_PATH": {
+      "exists": false,
+      "value": null
+    },
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": {
+      "exists": false,
+      "value": null
+    },
+    "TMPDIR": {
+      "exists": false,
+      "value": null
+    },
+    "PYTHONDONTWRITEBYTECODE": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_CACHE_DIR": {
+      "exists": false,
+      "value": null
+    },
+    "TEMP": {
+      "exists": true,
+      "value": "E:\\Temp"
+    },
+    "npm_config_logs_dir": {
+      "exists": false,
+      "value": null
+    },
+    "TMP": {
+      "exists": true,
+      "value": "E:\\Temp"
+    },
+    "npm_config_update_notifier": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_HOME": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_prefer_offline": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_logs_max": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_SKIP_DOWNLOAD": {
+      "exists": false,
+      "value": null
+    },
+    "NO_UPDATE_NOTIFIER": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_cache": {
+      "exists": true,
+      "value": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache"
+    }
+  },
+  "events_file": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\logs\\events.jsonl",
+  "peaks": {
+    "project_root_bytes": 3419034240,
+    "worktree_bytes": 3419034240,
+    "g_free_min_bytes": 25278087168,
+    "run_dir_bytes": 15699
+  },
+  "final_sizes": {
+    "project_root_bytes": 3419034240,
+    "project_root_files": 52595,
+    "worktree_bytes": 3419034240,
+    "worktree_files": 52595,
+    "g_free_bytes": 25278087168,
+    "run_dir_bytes": 15699
+  },
+  "warnings": [
+    "project root reached warning line during run: 3419033533 >= 3200000000"
+  ],
+  "external_write_violations": [],
+  "external_write_violation_count": 0,
+  "cache_violations": [],
+  "cache_violation_count": 0,
+  "unattributed_observations_total": 143,
+  "unattributed_observations_sample": [
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\36bed59a-7b71-41e8-969a-9ba9b815000a.tmp",
+      "bytes": 4147762,
+      "mtime_utc": "2026-12-21T16:40:57.873Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\4c919fa3-9454-4aae-bcff-020e5ecae596.tmp",
+      "bytes": 4147762,
+      "mtime_utc": "2026-12-21T16:40:58.039Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\5588980b-393e-43bb-9238-abd666304ea3.tmp",
+      "bytes": 4147762,
+      "mtime_utc": "2026-12-21T16:40:58.262Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\65f3579a-80a5-458e-80db-c9fec8d9d3b2.tmp",
+      "bytes": 4147762,
+      "mtime_utc": "2026-12-21T16:40:58.556Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\6c2ec73a-85bc-4681-bcdf-7e2ad1623784.tmp",
+      "bytes": 4147762,
+      "mtime_utc": "2026-12-21T16:40:58.712Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\8685c99a-7700-4ab4-a3d0-1118b40c7ec2.tmp",
+      "bytes": 4147762,
+      "mtime_utc": "2026-12-21T16:40:57.757Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\agent_infra_shell_78af08b1-b187-416e-8a78-96111dda147c.mdat",
+      "bytes": 0,
+      "mtime_utc": "2026-12-21T16:41:10.274Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\b139b68d-cd1e-4e05-af72-e2bf0f93336f.tmp",
+      "bytes": 0,
+      "mtime_utc": "2026-12-21T16:41:17.224Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\Tencent\\Marvis\\logs\\Marvis.log",
+      "bytes": 8364112,
+      "mtime_utc": "2026-12-21T16:41:16.811Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\Tencent\\Marvis\\logs\\MarvisHost.log",
+      "bytes": 7077430,
+      "mtime_utc": "2026-12-21T16:41:16.846Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\Tencent\\Marvis\\logs\\MarvisHostStd.log",
+      "bytes": 13941381,
+      "mtime_utc": "2026-12-21T16:41:16.625Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\favicon.ico",
+      "bytes": 104640,
+      "mtime_utc": "2026-12-01T08:33:27.967Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\index.html",
+      "bytes": 20325,
+      "mtime_utc": "2026-12-21T16:40:54.121Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\hero_threequarter.png",
+      "bytes": 1258365,
+      "mtime_utc": "2026-12-21T12:15:24.468Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0000.png",
+      "bytes": 725088,
+      "mtime_utc": "2026-12-21T12:15:32.558Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0001.png",
+      "bytes": 725295,
+      "mtime_utc": "2026-12-21T12:15:34.376Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0002.png",
+      "bytes": 723848,
+      "mtime_utc": "2026-12-21T12:15:36.28Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0003.png",
+      "bytes": 722522,
+      "mtime_utc": "2026-12-21T12:15:38.181Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0004.png",
+      "bytes": 722210,
+      "mtime_utc": "2026-12-21T12:15:40.115Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0005.png",
+      "bytes": 718567,
+      "mtime_utc": "2026-12-21T12:15:41.941Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0006.png",
+      "bytes": 714223,
+      "mtime_utc": "2026-12-21T12:15:43.823Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0007.png",
+      "bytes": 714225,
+      "mtime_utc": "2026-12-21T12:15:45.601Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0008.png",
+      "bytes": 712618,
+      "mtime_utc": "2026-12-21T12:15:47.372Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0009.png",
+      "bytes": 713652,
+      "mtime_utc": "2026-12-21T12:15:49.278Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0010.png",
+      "bytes": 715453,
+      "mtime_utc": "2026-12-21T12:15:51.182Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0011.png",
+      "bytes": 717769,
+      "mtime_utc": "2026-12-21T12:15:53.022Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0012.png",
+      "bytes": 717091,
+      "mtime_utc": "2026-12-21T12:15:54.958Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0013.png",
+      "bytes": 718367,
+      "mtime_utc": "2026-12-21T12:15:56.783Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0014.png",
+      "bytes": 716955,
+      "mtime_utc": "2026-12-21T12:15:58.704Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0015.png",
+      "bytes": 717732,
+      "mtime_utc": "2026-12-21T12:16:00.628Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0016.png",
+      "bytes": 716709,
+      "mtime_utc": "2026-12-21T12:16:02.548Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0017.png",
+      "bytes": 715041,
+      "mtime_utc": "2026-12-21T12:16:04.489Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0018.png",
+      "bytes": 715393,
+      "mtime_utc": "2026-12-21T12:16:06.31Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0019.png",
+      "bytes": 716908,
+      "mtime_utc": "2026-12-21T12:16:08.134Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0020.png",
+      "bytes": 715780,
+      "mtime_utc": "2026-12-21T12:16:10.149Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0021.png",
+      "bytes": 717630,
+      "mtime_utc": "2026-12-21T12:16:12.114Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0022.png",
+      "bytes": 717472,
+      "mtime_utc": "2026-12-21T12:16:14.047Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0023.png",
+      "bytes": 717464,
+      "mtime_utc": "2026-12-21T12:16:15.981Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0024.png",
+      "bytes": 717983,
+      "mtime_utc": "2026-12-21T12:16:17.914Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0025.png",
+      "bytes": 716576,
+      "mtime_utc": "2026-12-21T12:16:19.82Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0026.png",
+      "bytes": 713772,
+      "mtime_utc": "2026-12-21T12:16:21.633Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0027.png",
+      "bytes": 714468,
+      "mtime_utc": "2026-12-21T12:16:23.544Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0028.png",
+      "bytes": 715161,
+      "mtime_utc": "2026-12-21T12:16:25.442Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0029.png",
+      "bytes": 714521,
+      "mtime_utc": "2026-12-21T12:16:27.23Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0030.png",
+      "bytes": 714317,
+      "mtime_utc": "2026-12-21T12:16:29.141Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0031.png",
+      "bytes": 717211,
+      "mtime_utc": "2026-12-21T12:16:30.924Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0032.png",
+      "bytes": 718786,
+      "mtime_utc": "2026-12-21T12:16:32.817Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0033.png",
+      "bytes": 722838,
+      "mtime_utc": "2026-12-21T12:16:34.71Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0034.png",
+      "bytes": 727087,
+      "mtime_utc": "2026-12-21T12:16:36.513Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0035.png",
+      "bytes": 730099,
+      "mtime_utc": "2026-12-21T12:16:38.418Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0036.png",
+      "bytes": 731902,
+      "mtime_utc": "2026-12-21T12:16:40.318Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0037.png",
+      "bytes": 733918,
+      "mtime_utc": "2026-12-21T12:16:42.128Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0038.png",
+      "bytes": 732652,
+      "mtime_utc": "2026-12-21T12:16:44.036Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0039.png",
+      "bytes": 731156,
+      "mtime_utc": "2026-12-21T12:16:45.949Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0040.png",
+      "bytes": 726935,
+      "mtime_utc": "2026-12-21T12:16:47.886Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0041.png",
+      "bytes": 722939,
+      "mtime_utc": "2026-12-21T12:16:49.794Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0042.png",
+      "bytes": 719384,
+      "mtime_utc": "2026-12-21T12:16:51.727Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0043.png",
+      "bytes": 715424,
+      "mtime_utc": "2026-12-21T12:16:53.664Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0044.png",
+      "bytes": 716417,
+      "mtime_utc": "2026-12-21T12:16:55.578Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0045.png",
+      "bytes": 718403,
+      "mtime_utc": "2026-12-21T12:16:57.528Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0046.png",
+      "bytes": 722959,
+      "mtime_utc": "2026-12-21T12:16:59.507Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0047.png",
+      "bytes": 724954,
+      "mtime_utc": "2026-12-21T12:17:01.349Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0048.png",
+      "bytes": 727155,
+      "mtime_utc": "2026-12-21T12:17:03.3Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0049.png",
+      "bytes": 727525,
+      "mtime_utc": "2026-12-21T12:17:05.216Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0050.png",
+      "bytes": 727054,
+      "mtime_utc": "2026-12-21T12:17:07.129Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0051.png",
+      "bytes": 726238,
+      "mtime_utc": "2026-12-21T12:17:09.077Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0052.png",
+      "bytes": 726337,
+      "mtime_utc": "2026-12-21T12:17:10.9Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0053.png",
+      "bytes": 725704,
+      "mtime_utc": "2026-12-21T12:17:12.716Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0054.png",
+      "bytes": 723998,
+      "mtime_utc": "2026-12-21T12:17:14.646Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0055.png",
+      "bytes": 725043,
+      "mtime_utc": "2026-12-21T12:17:16.455Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0056.png",
+      "bytes": 724144,
+      "mtime_utc": "2026-12-21T12:17:18.372Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0057.png",
+      "bytes": 724655,
+      "mtime_utc": "2026-12-21T12:17:20.176Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0058.png",
+      "bytes": 725689,
+      "mtime_utc": "2026-12-21T12:17:21.989Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0059.png",
+      "bytes": 723452,
+      "mtime_utc": "2026-12-21T12:17:23.798Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0060.png",
+      "bytes": 720742,
+      "mtime_utc": "2026-12-21T12:17:25.713Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0061.png",
+      "bytes": 721718,
+      "mtime_utc": "2026-12-21T12:17:27.525Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0062.png",
+      "bytes": 721067,
+      "mtime_utc": "2026-12-21T12:17:29.431Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0063.png",
+      "bytes": 721541,
+      "mtime_utc": "2026-12-21T12:17:31.24Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0064.png",
+      "bytes": 723942,
+      "mtime_utc": "2026-12-21T12:17:33.071Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0065.png",
+      "bytes": 725972,
+      "mtime_utc": "2026-12-21T12:17:35.051Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0066.png",
+      "bytes": 729106,
+      "mtime_utc": "2026-12-21T12:17:36.895Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0067.png",
+      "bytes": 730474,
+      "mtime_utc": "2026-12-21T12:17:38.707Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0068.png",
+      "bytes": 727165,
+      "mtime_utc": "2026-12-21T12:17:40.614Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0069.png",
+      "bytes": 724342,
+      "mtime_utc": "2026-12-21T12:17:42.477Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0070.png",
+      "bytes": 721490,
+      "mtime_utc": "2026-12-21T12:17:44.406Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0071.png",
+      "bytes": 720289,
+      "mtime_utc": "2026-12-21T12:17:46.249Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0072.png",
+      "bytes": 721974,
+      "mtime_utc": "2026-12-21T12:17:48.088Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0073.png",
+      "bytes": 720888,
+      "mtime_utc": "2026-12-21T12:17:50.031Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0074.png",
+      "bytes": 718360,
+      "mtime_utc": "2026-12-21T12:17:51.939Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0075.png",
+      "bytes": 716989,
+      "mtime_utc": "2026-12-21T12:17:53.748Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0076.png",
+      "bytes": 716747,
+      "mtime_utc": "2026-12-21T12:17:55.55Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0077.png",
+      "bytes": 714355,
+      "mtime_utc": "2026-12-21T12:17:57.446Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0078.png",
+      "bytes": 712397,
+      "mtime_utc": "2026-12-21T12:17:59.248Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0079.png",
+      "bytes": 707095,
+      "mtime_utc": "2026-12-21T12:18:01.038Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0080.png",
+      "bytes": 703867,
+      "mtime_utc": "2026-12-21T12:18:02.83Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0081.png",
+      "bytes": 703135,
+      "mtime_utc": "2026-12-21T12:18:04.648Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0082.png",
+      "bytes": 709314,
+      "mtime_utc": "2026-12-21T12:18:06.454Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0083.png",
+      "bytes": 711027,
+      "mtime_utc": "2026-12-21T12:18:08.286Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0084.png",
+      "bytes": 714260,
+      "mtime_utc": "2026-12-21T12:18:10.389Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0085.png",
+      "bytes": 716723,
+      "mtime_utc": "2026-12-21T12:18:12.303Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0086.png",
+      "bytes": 717745,
+      "mtime_utc": "2026-12-21T12:18:14.115Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0087.png",
+      "bytes": 717327,
+      "mtime_utc": "2026-12-21T12:18:15.923Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0088.png",
+      "bytes": 717760,
+      "mtime_utc": "2026-12-21T12:18:17.739Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0089.png",
+      "bytes": 719078,
+      "mtime_utc": "2026-12-21T12:18:19.569Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0090.png",
+      "bytes": 719656,
+      "mtime_utc": "2026-12-21T12:18:21.508Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0091.png",
+      "bytes": 720168,
+      "mtime_utc": "2026-12-21T12:18:23.331Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0092.png",
+      "bytes": 722020,
+      "mtime_utc": "2026-12-21T12:18:25.16Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0093.png",
+      "bytes": 720920,
+      "mtime_utc": "2026-12-21T12:18:26.992Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0094.png",
+      "bytes": 722118,
+      "mtime_utc": "2026-12-21T12:18:28.833Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0095.png",
+      "bytes": 723213,
+      "mtime_utc": "2026-12-21T12:18:30.775Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0096.png",
+      "bytes": 722546,
+      "mtime_utc": "2026-12-21T12:18:32.615Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0097.png",
+      "bytes": 722853,
+      "mtime_utc": "2026-12-21T12:18:34.54Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0098.png",
+      "bytes": 722790,
+      "mtime_utc": "2026-12-21T12:18:36.381Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0099.png",
+      "bytes": 724066,
+      "mtime_utc": "2026-12-21T12:18:38.225Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0100.png",
+      "bytes": 722975,
+      "mtime_utc": "2026-12-21T12:18:40.173Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0101.png",
+      "bytes": 722432,
+      "mtime_utc": "2026-12-21T12:18:42.005Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0102.png",
+      "bytes": 722224,
+      "mtime_utc": "2026-12-21T12:18:43.927Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0103.png",
+      "bytes": 721424,
+      "mtime_utc": "2026-12-21T12:18:45.762Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0104.png",
+      "bytes": 720361,
+      "mtime_utc": "2026-12-21T12:18:47.603Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0105.png",
+      "bytes": 722965,
+      "mtime_utc": "2026-12-21T12:18:49.572Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0106.png",
+      "bytes": 723517,
+      "mtime_utc": "2026-12-21T12:18:51.422Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0107.png",
+      "bytes": 723813,
+      "mtime_utc": "2026-12-21T12:18:53.375Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0108.png",
+      "bytes": 727237,
+      "mtime_utc": "2026-12-21T12:18:55.31Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0109.png",
+      "bytes": 729164,
+      "mtime_utc": "2026-12-21T12:18:57.13Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0110.png",
+      "bytes": 731276,
+      "mtime_utc": "2026-12-21T12:18:58.947Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0111.png",
+      "bytes": 732666,
+      "mtime_utc": "2026-12-21T12:19:00.767Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0112.png",
+      "bytes": 733213,
+      "mtime_utc": "2026-12-21T12:19:02.703Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0113.png",
+      "bytes": 731851,
+      "mtime_utc": "2026-12-21T12:19:04.745Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0114.png",
+      "bytes": 727948,
+      "mtime_utc": "2026-12-21T12:19:06.618Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0115.png",
+      "bytes": 722514,
+      "mtime_utc": "2026-12-21T12:19:08.505Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0116.png",
+      "bytes": 716242,
+      "mtime_utc": "2026-12-21T12:19:10.5Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0117.png",
+      "bytes": 713167,
+      "mtime_utc": "2026-12-21T12:19:12.414Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0118.png",
+      "bytes": 717637,
+      "mtime_utc": "2026-12-21T12:19:14.25Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\remotion-webpack-bundle-nLYGbZ\\public\\hero\\turntable_0119.png",
+      "bytes": 721388,
+      "mtime_utc": "2026-12-21T12:19:16.08Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\react-motion-renderygUjO8\\pre-encode.mp4",
+      "bytes": 0,
+      "mtime_utc": "2026-12-21T16:40:59.528Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\puppeteer_dev_chrome_profile-P2ujCD\\Default\\Session Storage\\000003.log",
+      "bytes": 0,
+      "mtime_utc": "2026-12-21T16:40:54.511Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\puppeteer_dev_chrome_profile-P2ujCD\\Default\\Session Storage\\CURRENT",
+      "bytes": 16,
+      "mtime_utc": "2026-12-21T16:40:54.5Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\puppeteer_dev_chrome_profile-P2ujCD\\Default\\Session Storage\\LOCK",
+      "bytes": 0,
+      "mtime_utc": "2026-12-21T16:40:54.494Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\puppeteer_dev_chrome_profile-P2ujCD\\Default\\Session Storage\\LOG",
+      "bytes": 0,
+      "mtime_utc": "2026-12-21T16:40:54.492Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\puppeteer_dev_chrome_profile-P2ujCD\\Default\\Session Storage\\MANIFEST-000001",
+      "bytes": 41,
+      "mtime_utc": "2026-12-21T16:40:54.496Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\puppeteer_dev_chrome_profile-P2ujCD\\Default\\Network\\Cookies",
+      "bytes": 20480,
+      "mtime_utc": "2026-12-21T16:40:54.453Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\puppeteer_dev_chrome_profile-P2ujCD\\Default\\Network\\Cookies-journal",
+      "bytes": 0,
+      "mtime_utc": "2026-12-21T16:40:54.455Z",
+      "classification": "unattributed_generic_runtime_term_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-11",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "C:\\pagefile.sys",
+      "bytes": 6310961152,
+      "mtime_utc": "2026-12-21T16:41:18.563Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    }
+  ],
+  "monitoring_error_count": 0,
+  "monitoring_errors": [],
+  "coverage_gaps_sample": [
+    {
+      "descriptor_id": "watch-11",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "C:\\",
+      "error": "C:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\System Volume Information' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-11",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "C:\\",
+      "error": "C:\\Recovery: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Recovery' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-11",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "C:\\",
+      "error": "C:\\PerfLogs: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\PerfLogs' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-12",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "D:\\",
+      "error": "D:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\System Volume Information' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-12",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "D:\\",
+      "error": "D:\\Config.Msi: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\Config.Msi' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-13",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "E:\\",
+      "error": "E:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\System Volume Information' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-13",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "E:\\",
+      "error": "E:\\Config.Msi: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\Config.Msi' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-14",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "F:\\",
+      "error": "F:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\System Volume Information' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-14",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "F:\\",
+      "error": "F:\\PerfLogs: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\PerfLogs' is denied.\""
+    }
+  ],
+  "external_scan_spec": {
+    "schema": "stage36.storage_governance.external_watch_spec.v3",
+    "descriptors": [
+      {
+        "id": "watch-1",
+        "kind": "npm_cache_logs",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+        "strict": true,
+        "simulated": false,
+        "depth": 4,
+        "poll_every_n_ticks": 1,
+        "terms": []
+      },
+      {
+        "id": "watch-2",
+        "kind": "npm_cache_root",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+        "strict": true,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 1,
+        "terms": []
+      },
+      {
+        "id": "watch-3",
+        "kind": "npm_cache_logs",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+        "strict": true,
+        "simulated": false,
+        "depth": 4,
+        "poll_every_n_ticks": 1,
+        "terms": []
+      },
+      {
+        "id": "watch-4",
+        "kind": "npm_cache_root",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+        "strict": true,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 1,
+        "terms": []
+      },
+      {
+        "id": "watch-5",
+        "kind": "temp_root",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\Temp",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-6",
+        "kind": "user_dir",
+        "path": "C:\\Users\\lms89\\Desktop",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-7",
+        "kind": "user_dir",
+        "path": "C:\\Users\\lms89\\Downloads",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-8",
+        "kind": "user_dir",
+        "path": "C:\\Users\\lms89\\Documents",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-9",
+        "kind": "temp_root",
+        "path": "E:\\Temp",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-10",
+        "kind": "temp_root",
+        "path": "D:\\WorkBuddyData",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-11",
+        "kind": "non_g_drive_root",
+        "path": "C:\\",
+        "strict": false,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 10,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-12",
+        "kind": "non_g_drive_root",
+        "path": "D:\\",
+        "strict": false,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 10,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-13",
+        "kind": "non_g_drive_root",
+        "path": "E:\\",
+        "strict": false,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 10,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-14",
+        "kind": "non_g_drive_root",
+        "path": "F:\\",
+        "strict": false,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 10,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      }
+    ],
+    "project_terms": [
+      "stage36",
+      "storage-governance",
+      "storage-governance-fix",
+      "stage36storagegovernance",
+      "ai-animation-3d-film-knowledge-base"
+    ],
+    "runtime_observation_terms": [
+      "remotion",
+      "headless-shell",
+      "chrome-headless",
+      "puppeteer",
+      "playwright"
+    ],
+    "attribution_terms": [
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\tools\\storage-governance\\storage-policy.json",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461",
+      "t38-powershell-entry-real-20261222004050461",
+      "pwsh"
+    ],
+    "original_npm_config_cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache"
+  },
+  "remotion_watch_baseline": [
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.remotion",
+      "rel": "node_modules/.remotion",
+      "existed": false,
+      "bytes": 0
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.cache",
+      "rel": "node_modules/.cache",
+      "existed": false,
+      "bytes": 0
+    }
+  ],
+  "cache_snapshot_before": {
+    "schema": "stage36.storage_governance.cache_snapshot.v1",
+    "captured_at_utc": "2026-12-21T16:40:57.53Z",
+    "remotion_cache_dirs": [
+      {
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.remotion",
+        "rel": "node_modules/.remotion",
+        "state": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "directories": 0
+        }
+      },
+      {
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.cache",
+        "rel": "node_modules/.cache",
+        "state": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "directories": 0
+        }
+      }
+    ],
+    "external_npm_caches": [
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+        "source": "original_env_npm_config_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 193140859,
+          "files": 645,
+          "directories": 941
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 18133,
+          "files": 11,
+          "directories": 1
+        }
+      },
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+        "source": "localappdata_npm_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 78567295,
+          "files": 107,
+          "directories": 185
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 34116,
+          "files": 11,
+          "directories": 1
+        }
+      }
+    ],
+    "runtime_root": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime",
+      "state": {
+        "exists": true,
+        "bytes": 286455,
+        "files": 48,
+        "directories": 43
+      }
+    },
+    "run_directory": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461",
+      "state": {
+        "exists": true,
+        "bytes": 2006,
+        "files": 7,
+        "directories": 8
+      }
+    },
+    "tasktmp_candidates": []
+  },
+  "cache_snapshot_after_cleanup": {
+    "schema": "stage36.storage_governance.cache_snapshot.v1",
+    "captured_at_utc": "2026-12-21T16:41:46.069Z",
+    "remotion_cache_dirs": [
+      {
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.remotion",
+        "rel": "node_modules/.remotion",
+        "state": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "directories": 0
+        }
+      },
+      {
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.cache",
+        "rel": "node_modules/.cache",
+        "state": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "directories": 0
+        }
+      }
+    ],
+    "external_npm_caches": [
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+        "source": "original_env_npm_config_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 193140859,
+          "files": 645,
+          "directories": 941
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 18133,
+          "files": 11,
+          "directories": 1
+        }
+      },
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+        "source": "localappdata_npm_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 78567295,
+          "files": 107,
+          "directories": 185
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 34116,
+          "files": 11,
+          "directories": 1
+        }
+      }
+    ],
+    "runtime_root": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime",
+      "state": {
+        "exists": true,
+        "bytes": 300148,
+        "files": 50,
+        "directories": 43
+      }
+    },
+    "run_directory": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461",
+      "state": {
+        "exists": true,
+        "bytes": 15699,
+        "files": 9,
+        "directories": 8
+      }
+    },
+    "tasktmp_candidates": []
+  },
+  "cleanup": [
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\temp",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\tools-cache",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\cache",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.storage-governance-runtime\\runs\\t38-powershell-entry-real-20261222004050461\\browser-cache",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    }
+  ],
+  "new_files_during_run": {
+    "root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+    "since_utc": "2026-12-21T16:40:53.074Z",
+    "count": 0,
+    "bytes": 0,
+    "files_truncated": false,
+    "files": []
+  },
+  "policy_budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 10000000000,
+    "long_term_target_low_bytes": 300000000,
+    "long_term_target_high_bytes": 1000000000,
+    "long_term_hard_limit_bytes": 1200000000,
+    "units_note": "All thresholds are decimal bytes. 3.2 GB = 3,200,000,000 bytes; 3.5 GB = 3,500,000,000 bytes; 10 GB = 10,000,000,000 bytes. 1 GiB = 1,073,741,824 bytes; reports distinguish GB (decimal) from GiB."
+  }
+}

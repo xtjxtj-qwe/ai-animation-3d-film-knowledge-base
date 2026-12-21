@@ -1,0 +1,105 @@
+{
+  "schema": "stage36.storage_governance.preflight.v2",
+  "generated_at_utc": "2026-12-21T16:37:57.112Z",
+  "operation": "t01-normal-g-drive",
+  "run_id": null,
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\tools\\storage-governance\\storage-policy.json",
+  "policy_version": "3.0.0",
+  "budget_policy_version": "3.0.0",
+  "controlled_fixture": false,
+  "budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 10000000000,
+    "units": "decimal bytes"
+  },
+  "high_occupancy": false,
+  "budget_decision": {
+    "operation": "t01-normal-g-drive",
+    "budget_profile": "READ_ONLY",
+    "required_budget_profile": null,
+    "budget_policy_version": "3.0.0",
+    "budget_method": "fixed",
+    "high_occupancy": false,
+    "expected_additional_bytes": 1048576,
+    "safety_margin_bytes": 8388608,
+    "min_safety_margin_bytes": 8388608,
+    "project_root_current_bytes": 3416842833,
+    "project_root_projected_bytes": 3426280017,
+    "worktree_current_bytes": 107743486,
+    "worktree_projected_bytes": 117180670,
+    "g_free_bytes": 25283121152,
+    "g_free_after_projection_bytes": 25273683968,
+    "budget_decision": "WARNING_ALLOWED",
+    "blockers": [],
+    "warnings": [
+      "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3416842833 projected=3426280017 warning=3200000000"
+    ],
+    "render_inputs": null,
+    "components": {
+      "method": "fixed_template",
+      "template_default_expected_additional_bytes": 1048576,
+      "min_expected_additional_bytes": 0,
+      "max_expected_additional_bytes": null,
+      "template_high_occupancy": false
+    },
+    "approval": null,
+    "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+  },
+  "expected": {
+    "expected_additional_bytes": 1048576,
+    "safety_margin_bytes": 8388608,
+    "expected_total_additional_bytes": 9437184,
+    "estimated_frames": null,
+    "estimated_cache_bytes": null,
+    "estimated_temp_bytes": null,
+    "budget_profile": "READ_ONLY"
+  },
+  "sizes": {
+    "project_root_bytes": 3416842833,
+    "project_root_files": 52268,
+    "worktree_bytes": 107743486,
+    "worktree_files": 2581,
+    "warning_headroom_bytes": -216842833,
+    "hard_headroom_bytes": 83157167
+  },
+  "projected": {
+    "project_root_bytes": 3426280017,
+    "worktree_bytes": 117180670,
+    "g_free_after_bytes": 25273683968,
+    "projected_warning_crossed": true,
+    "projected_hard_crossed": false,
+    "projected_worktree_hard_crossed": false
+  },
+  "g_free": {
+    "allowed_drive": "G:",
+    "free_bytes": 25283121152,
+    "min_required_bytes": 10000000000,
+    "projected_free_after_bytes": 25273683968,
+    "ok": true
+  },
+  "concurrent_active_runs": [],
+  "checks": {
+    "path_inside_project": true,
+    "path_on_allowed_drive": true,
+    "budget_valid": true,
+    "budget_policy_version_current": true,
+    "g_free_ok": true,
+    "current_root_below_warning": false,
+    "current_root_below_hard": true,
+    "current_worktree_below_hard": true,
+    "projected_root_below_hard": true,
+    "projected_worktree_below_hard": true,
+    "no_blocking_concurrent_run": true
+  },
+  "warnings": [
+    "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3416842833 projected=3426280017 warning=3200000000"
+  ],
+  "blockers": [],
+  "decision": "WARNING_ALLOWED",
+  "exit_code": 0
+}

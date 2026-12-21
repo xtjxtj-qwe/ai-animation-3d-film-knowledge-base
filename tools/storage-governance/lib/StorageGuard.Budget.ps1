@@ -575,68 +575,402 @@ function Test-BudgetApprovalFile {
         [Parameter(Mandatory)][string]$BudgetProfile,
         [Parameter(Mandatory)][int64]$ProjectedRootBytes,
         [Parameter(Mandatory)][int64]$WarningBytes,
-        [Parameter(Mandatory)][int64]$HardLimitBytes
+        [Parameter(Mandatory)][int64]$HardLimitBytes,
+        [string]$Command = '',
+        [string[]]$Arguments = @(),
+        $BudgetExpectedTotalBytes = $null,
+        [switch]$ConsumeOnSuccess
     )
-    $record = [ordered]@{provided = $true; valid = $false; path = $null; reason = $null; approval = $null}
-    if ($ProjectedRootBytes -ge $HardLimitBytes) {
-        $record.reason = 'approval_cannot_override_hard_limit'
-        return [pscustomobject]$record
-    }
     $bp = Get-Prop $Context.Policy 'budget_policy' $null
     $approvalPolicy = Get-Prop $bp 'approval_policy' $null
+    $record = [ordered]@{
+        provided = $true
+        valid = $false
+        path = $null
+        reason = $null
+        approval = $null
+        protocol_version = [string](Get-Prop $approvalPolicy 'protocol_version' 'UNKNOWN')
+        legacy_approval = $false
+        legacy_approval_fields_present = @()
+        identity_authentication = [ordered]@{
+            verified = $false
+            reason = 'not_evaluated'
+            authentication_method = 'digital_signature_pinned_public_key'
+            trusted_key_configured = $false
+            approver_identity = $null
+            public_key_fingerprint = $null
+            signature_algorithm = $null
+            signature_verified = $false
+            legacy_unsigned_approval_accepted = $false
+        }
+        operation_authorization = [ordered]@{
+            verified = $false
+            reason = 'not_evaluated'
+            operation = $Operation
+            approved_operation = $null
+            budget_profile = $BudgetProfile
+            required_budget_template = $null
+            approved_required_budget_template = $null
+            task_id = $null
+            policy_version = $null
+            approval_version = $null
+            controlled_validation_scope = $null
+            approved_command_hash = $null
+            actual_command_hash = $null
+            approved_arguments_hash = $null
+            actual_arguments_hash = $null
+            nonce = $null
+            valid_window_ok = $false
+            not_before_utc = $null
+            expires_utc = $null
+            replay_ok = $false
+        }
+        capacity_budget = [ordered]@{
+            verified = $false
+            reason = 'not_evaluated'
+            projected_root_bytes = $ProjectedRootBytes
+            maximum_project_size_bytes = $null
+            maximum_run_directory_bytes = $null
+            maximum_run_directory_bytes_limit = [int64](Get-Prop $approvalPolicy 'maximum_run_directory_bytes_limit' 0)
+            warning_bytes = $WarningBytes
+            hard_limit_bytes = $HardLimitBytes
+            budget_expected_total_bytes = $BudgetExpectedTotalBytes
+        }
+        replay_protection = [ordered]@{
+            checked = $false
+            consumed = $false
+            ledger_dir = $null
+            reason = $null
+        }
+    }
+    $ident = $record.identity_authentication
+    $opAuth = $record.operation_authorization
+    $capBudget = $record.capacity_budget
+    $replay = $record.replay_protection
+    $fail = {
+        param([string]$Reason, [string]$IdentityReason = '', [string]$OperationReason = '', [string]$CapacityReason = '')
+        $record['reason'] = $Reason
+        if ($IdentityReason) { $ident['reason'] = $IdentityReason }
+        if ($OperationReason) { $opAuth['reason'] = $OperationReason }
+        if ($CapacityReason) { $capBudget['reason'] = $CapacityReason }
+        return [pscustomobject]$record
+    }
+    if ($ProjectedRootBytes -ge $HardLimitBytes) {
+        $capBudget['reason'] = 'approval_cannot_override_hard_limit'
+        return (& $fail 'approval_cannot_override_hard_limit' '' '' 'approval_cannot_override_hard_limit')
+    }
     if (-not $Context.ControlledFixture) {
         $allowReal = [bool](Get-Prop $approvalPolicy 'allow_real_context_controlled_validation' $false)
         $allowedOps = @(Get-Prop $approvalPolicy 'real_context_allowed_operations' @())
         if (-not $allowReal -or $allowedOps -notcontains $Operation) {
-            $record.reason = 'approval_not_allowed_in_real_context_for_operation'
-            return [pscustomobject]$record
+            $opAuth['reason'] = 'approval_not_allowed_in_real_context_for_operation'
+            return (& $fail 'approval_not_allowed_in_real_context_for_operation' '' 'approval_not_allowed_in_real_context_for_operation')
         }
+    }
+    if ([bool](Get-Prop $approvalPolicy 'require_digital_signature' $false) -ne $true) {
+        $ident['reason'] = 'policy_does_not_require_digital_signature_fail_closed'
+        return (& $fail 'policy_does_not_require_digital_signature_fail_closed' 'policy_does_not_require_digital_signature_fail_closed')
     }
     try {
         $p = Get-NormalizedFullPath $Path
-        $record.path = $p
+        $record['path'] = $p
         if (-not (Test-AllowedDrive -Path $p -AllowedDrive $Context.AllowedDrive) -or -not (Test-PathInside -Child $p -Parent $Context.DetectedProjectRoot)) {
-            $record.reason = 'approval_file_outside_allowed_project_drive'
-            return [pscustomobject]$record
+            return (& $fail 'approval_file_outside_allowed_project_drive')
         }
-        if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { $record.reason = 'approval_file_not_found'; return [pscustomobject]$record }
-        $a = Get-Content -LiteralPath $p -Raw -Encoding utf8 | ConvertFrom-Json -ErrorAction Stop
-        if ($null -eq $a) { $record.reason = 'approval_file_empty'; return [pscustomobject]$record }
-        foreach ($field in @('approval_id', 'approver', 'approved_utc', 'operation', 'budget_profile', 'max_projected_root_bytes', 'reason')) {
-            if ($null -eq $a.PSObject.Properties[$field] -or [string]::IsNullOrWhiteSpace([string]$a.$field)) {
-                $record.reason = "approval_missing_field_$field"
-                return [pscustomobject]$record
+        if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { return (& $fail 'approval_file_not_found') }
+        $a = Get-Content -LiteralPath $p -Raw -Encoding utf8 | ConvertFrom-Json -AsHashtable -DateKind String -Depth 20 -ErrorAction Stop
+        if ($null -eq $a) { return (& $fail 'approval_file_empty') }
+        if ($a -isnot [System.Collections.IDictionary]) { return (& $fail 'approval_root_must_be_json_object') }
+
+        # FIX-03 and older approval JSON files were unsigned trusted-by-assertion files.
+        # They must never authorize a high-occupancy operation again.
+        $legacyPresent = @()
+        foreach ($lf in $script:ApprovalProtocolLegacyFields) {
+            if ($a.Contains($lf)) { $legacyPresent += $lf }
+        }
+        $record['legacy_approval_fields_present'] = @($legacyPresent)
+        if ($legacyPresent.Count -gt 0) {
+            $record['legacy_approval'] = $true
+            $ident['reason'] = 'legacy_unsigned_approval_format_rejected'
+            return (& $fail 'legacy_unsigned_approval_format_rejected' 'legacy_unsigned_approval_format_rejected')
+        }
+
+        # Reject unexpected / unsigned extra fields (protocol has an exact signed field set).
+        $allowedFields = @($script:ApprovalProtocolAllFields)
+        $unknown = @()
+        foreach ($k in @($a.Keys)) {
+            if ($allowedFields -notcontains [string]$k) { $unknown += [string]$k }
+        }
+        if ($unknown.Count -gt 0) {
+            return (& $fail ("approval_unexpected_field_" + $unknown[0]))
+        }
+
+        # Required fields presence and basic type checks.
+        foreach ($field in $script:ApprovalProtocolAllFields) {
+            if (-not $a.Contains($field) -or $null -eq $a[$field]) {
+                $identityReason = if ($field -in @('signature', 'public_key_fingerprint', 'signature_algorithm', 'approver_identity')) { "approval_missing_field_$field" } else { '' }
+                return (& $fail "approval_missing_field_$field" $identityReason)
+            }
+            if ($field -in @('maximum_project_size_bytes', 'maximum_run_directory_bytes')) {
+                $v = $a[$field]
+                $isInteger = ($v -is [int]) -or ($v -is [long]) -or ($v -is [int16]) -or ($v -is [byte]) -or ($v -is [uint32]) -or ($v -is [uint64])
+                if (-not $isInteger) {
+                    $capBudget['reason'] = "approval_field_type_invalid_$field"
+                    return (& $fail "approval_field_type_invalid_$field" '' '' "approval_field_type_invalid_$field")
+                }
+            } else {
+                if ($a[$field] -isnot [string] -or [string]::IsNullOrWhiteSpace([string]$a[$field])) {
+                    return (& $fail "approval_field_type_invalid_$field")
+                }
             }
         }
-        if ([string]$a.operation -ne $Operation -or [string]$a.budget_profile -ne $BudgetProfile) {
-            $record.reason = 'approval_operation_or_profile_mismatch'
-            return [pscustomobject]$record
+
+        $approvalId = [string]$a['approval_id']
+        $approvalVersion = [string]$a['approval_version']
+        $taskId = [string]$a['task_id']
+        $policyVersion = [string]$a['policy_version']
+        $approverIdentity = [string]$a['approver_identity']
+        $approvalTimestampRaw = [string]$a['approval_timestamp']
+        $expirationTimestampRaw = [string]$a['expiration_timestamp']
+        $approvedOperation = [string]$a['approved_operation']
+        $approvedRequiredTemplate = [string]$a['required_budget_template']
+        $maxProjectBytes = [int64]$a['maximum_project_size_bytes']
+        $maxRunDirBytes = [int64]$a['maximum_run_directory_bytes']
+        $controlledScope = [string]$a['controlled_validation_scope']
+        $approvedCommandHash = [string]$a['approved_command_hash']
+        $approvedArgumentsHash = [string]$a['approved_arguments_hash']
+        $nonce = [string]$a['nonce']
+        $publicKeyFingerprint = [string]$a['public_key_fingerprint']
+        $signatureAlgorithm = [string]$a['signature_algorithm']
+        $signatureRaw = [string]$a['signature']
+
+        $opAuth['approved_operation'] = $approvedOperation
+        $opAuth['approved_required_budget_template'] = $approvedRequiredTemplate
+        $opAuth['task_id'] = $taskId
+        $opAuth['policy_version'] = $policyVersion
+        $opAuth['approval_version'] = $approvalVersion
+        $opAuth['controlled_validation_scope'] = $controlledScope
+        $opAuth['approved_command_hash'] = $approvedCommandHash
+        $opAuth['approved_arguments_hash'] = $approvedArgumentsHash
+        $opAuth['nonce'] = $nonce
+        $ident['approver_identity'] = $approverIdentity
+        $ident['public_key_fingerprint'] = $publicKeyFingerprint
+        $ident['signature_algorithm'] = $signatureAlgorithm
+        $capBudget['maximum_project_size_bytes'] = $maxProjectBytes
+        $capBudget['maximum_run_directory_bytes'] = $maxRunDirBytes
+
+        if ($approvalId -notmatch '^[A-Za-z0-9._:-]{1,256}$') { return (& $fail 'approval_id_format_invalid') }
+        if ($nonce -notmatch '^[A-Za-z0-9._:-]{16,256}$') { return (& $fail 'approval_nonce_format_invalid') }
+        if ($publicKeyFingerprint -notmatch '^[0-9a-f]{64}$') {
+            $ident['reason'] = 'approval_public_key_fingerprint_format_invalid'
+            return (& $fail 'approval_public_key_fingerprint_format_invalid' 'approval_public_key_fingerprint_format_invalid')
         }
-        if (-not $Context.ControlledFixture) {
-            $requiredScope = [string](Get-Prop $approvalPolicy 'required_real_context_validation_scope' 'controlled_validation')
-            $scopeProp = $a.PSObject.Properties['validation_scope']
-            $scopeVal = if ($null -ne $scopeProp -and $null -ne $scopeProp.Value) { [string]$scopeProp.Value } else { '' }
-            if ($scopeVal -ne $requiredScope) {
-                $record.reason = 'approval_validation_scope_mismatch'
-                return [pscustomobject]$record
+        if ($approvedCommandHash -notmatch '^sha256:[0-9a-f]{64}$') { return (& $fail 'approval_command_hash_format_invalid') }
+        if ($approvedArgumentsHash -notmatch '^sha256:[0-9a-f]{64}$') { return (& $fail 'approval_arguments_hash_format_invalid') }
+        if ($signatureRaw -notmatch '^base64:[A-Za-z0-9+/]+={0,2}$') {
+            $ident['reason'] = 'approval_signature_format_invalid'
+            return (& $fail 'approval_signature_format_invalid' 'approval_signature_format_invalid')
+        }
+        $signatureB64 = $signatureRaw.Substring(7)
+        try { $sigBytes = [Convert]::FromBase64String($signatureB64); if ($sigBytes.Length -eq 0) { throw 'empty' } }
+        catch { $ident['reason'] = 'approval_signature_format_invalid'; return (& $fail 'approval_signature_format_invalid' 'approval_signature_format_invalid') }
+
+        $dtRegex = '^[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}(\.[0-9]{1,7})?Z$'
+        if ($approvalTimestampRaw -notmatch $dtRegex -or $expirationTimestampRaw -notmatch $dtRegex) {
+            $opAuth['reason'] = 'approval_timestamp_format_invalid'
+            return (& $fail 'approval_timestamp_format_invalid' '' 'approval_timestamp_format_invalid')
+        }
+        try {
+            $approvalTime = [DateTime]::Parse($approvalTimestampRaw, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind).ToUniversalTime()
+            $expirationTime = [DateTime]::Parse($expirationTimestampRaw, [Globalization.CultureInfo]::InvariantCulture, [Globalization.DateTimeStyles]::RoundtripKind).ToUniversalTime()
+        } catch {
+            $opAuth['reason'] = 'approval_timestamp_parse_failed'
+            return (& $fail 'approval_timestamp_parse_failed' '' 'approval_timestamp_parse_failed')
+        }
+        $opAuth['not_before_utc'] = $approvalTimestampRaw
+        $opAuth['expires_utc'] = $expirationTimestampRaw
+
+        # Identity authentication: find pinned trusted key, verify signature over exact canonical payload.
+        $trustedKeys = @(Get-Prop $approvalPolicy 'trusted_public_keys' @())
+        $keyEntry = Find-ApprovalTrustedPublicKey -Policy $Context.Policy -Fingerprint $publicKeyFingerprint
+        if ($null -eq $keyEntry) {
+            $reason = if ($trustedKeys.Count -eq 0) { 'approval_no_trusted_public_keys_configured_fail_closed' } else { 'approval_public_key_fingerprint_not_trusted' }
+            $ident['reason'] = $reason
+            return (& $fail $reason $reason)
+        }
+        $ident['trusted_key_configured'] = $true
+        $keyStatus = [string](Get-Prop $keyEntry 'status' '')
+        $keySpki = [string](Get-Prop $keyEntry 'public_key_spki_base64' '')
+        $keyIdentity = [string](Get-Prop $keyEntry 'identity' '')
+        $keyAlgorithms = @(Get-Prop $keyEntry 'allowed_algorithms' @())
+        $allowedAlgorithms = @(Get-Prop $approvalPolicy 'allowed_signature_algorithms' @())
+        if ($script:ApprovalProtocolSupportedAlgorithms -notcontains $signatureAlgorithm -or $allowedAlgorithms -notcontains $signatureAlgorithm -or ($keyAlgorithms.Count -gt 0 -and $keyAlgorithms -notcontains $signatureAlgorithm)) {
+            $ident['reason'] = 'approval_unsupported_or_disallowed_signature_algorithm'
+            return (& $fail 'approval_unsupported_or_disallowed_signature_algorithm' 'approval_unsupported_or_disallowed_signature_algorithm')
+        }
+        if ([string]::IsNullOrWhiteSpace($keySpki)) {
+            $ident['reason'] = 'approval_trusted_key_material_missing'
+            return (& $fail 'approval_trusted_key_material_missing' 'approval_trusted_key_material_missing')
+        }
+        $computedKeyFp = $null
+        try { $computedKeyFp = Get-ApprovalPublicKeyFingerprint -PublicKeySpkiBase64 $keySpki } catch {
+            $ident['reason'] = 'approval_trusted_key_material_invalid'
+            return (& $fail 'approval_trusted_key_material_invalid' 'approval_trusted_key_material_invalid')
+        }
+        if ($computedKeyFp -ne $publicKeyFingerprint) {
+            $ident['reason'] = 'approval_trusted_key_material_fingerprint_mismatch'
+            return (& $fail 'approval_trusted_key_material_fingerprint_mismatch' 'approval_trusted_key_material_fingerprint_mismatch')
+        }
+        $payloadBytes = $null
+        try { $payloadBytes = Get-ApprovalSigningPayloadBytes -Approval $a } catch {
+            $ident['reason'] = 'approval_signing_payload_invalid'
+            return (& $fail 'approval_signing_payload_invalid' 'approval_signing_payload_invalid')
+        }
+        $sigOk = Test-ApprovalSignatureValue -PublicKeySpkiBase64 $keySpki -SignatureAlgorithm $signatureAlgorithm -PayloadBytes $payloadBytes -SignatureBase64 $signatureB64
+        if (-not $sigOk) {
+            $ident['reason'] = 'approval_signature_invalid'
+            $ident['signature_verified'] = $false
+            return (& $fail 'approval_signature_invalid' 'approval_signature_invalid')
+        }
+        $ident['signature_verified'] = $true
+        if ($keyStatus -ne 'trusted') {
+            $ident['reason'] = 'approval_trusted_key_not_active'
+            return (& $fail 'approval_trusted_key_not_active' 'approval_trusted_key_not_active')
+        }
+        $keyNotBefore = Get-Prop $keyEntry 'not_before_utc' $null
+        $keyNotAfter = Get-Prop $keyEntry 'not_after_utc' $null
+        $now = [DateTime]::UtcNow
+        if ($null -ne $keyNotBefore) {
+            try { if ($now -lt (ConvertTo-UtcDateTimeValue $keyNotBefore)) { $ident['reason'] = 'approval_trusted_key_not_yet_valid'; return (& $fail 'approval_trusted_key_not_yet_valid' 'approval_trusted_key_not_yet_valid') } } catch { $ident['reason'] = 'approval_trusted_key_validity_invalid'; return (& $fail 'approval_trusted_key_validity_invalid' 'approval_trusted_key_validity_invalid') }
+        }
+        if ($null -ne $keyNotAfter) {
+            try { if ($now -ge (ConvertTo-UtcDateTimeValue $keyNotAfter)) { $ident['reason'] = 'approval_trusted_key_expired'; return (& $fail 'approval_trusted_key_expired' 'approval_trusted_key_expired') } } catch { $ident['reason'] = 'approval_trusted_key_validity_invalid'; return (& $fail 'approval_trusted_key_validity_invalid' 'approval_trusted_key_validity_invalid') }
+        }
+        if ($keyIdentity -ne $approverIdentity) {
+            $ident['reason'] = 'approval_approver_identity_mismatch_trusted_key'
+            return (& $fail 'approval_approver_identity_mismatch_trusted_key' 'approval_approver_identity_mismatch_trusted_key')
+        }
+        $ident['verified'] = $true
+        $ident['reason'] = $null
+
+        # Approval validity window.
+        $skew = [int](Get-Prop $approvalPolicy 'max_clock_skew_seconds' 300)
+        $maxValidity = [int](Get-Prop $approvalPolicy 'max_validity_seconds' 3600)
+        if ($maxValidity -le 0) { return (& $fail 'approval_policy_max_validity_invalid' '' 'approval_policy_max_validity_invalid') }
+        if ($approvalTime -gt $now.AddSeconds($skew)) { return (& $fail 'approval_timestamp_in_future' '' 'approval_timestamp_in_future') }
+        if ($expirationTime -le $approvalTime) { return (& $fail 'approval_expiration_not_after_timestamp' '' 'approval_expiration_not_after_timestamp') }
+        if (($expirationTime - $approvalTime).TotalSeconds -gt ($maxValidity + $skew)) { return (& $fail 'approval_validity_window_exceeds_policy_maximum' '' 'approval_validity_window_exceeds_policy_maximum') }
+        if ($now -ge $expirationTime) { return (& $fail 'approval_expired' '' 'approval_expired') }
+        $opAuth['valid_window_ok'] = $true
+
+        # Replay protection pre-check (single-use consumption happens after all checks pass).
+        $replayCheck = Test-ApprovalReplayMarkers -Context $Context -ApprovalId $approvalId -Nonce $nonce
+        $replay['checked'] = $true
+        $replay['ledger_dir'] = $replayCheck.ledger_dir
+        if ($replayCheck.replayed) {
+            $r = if ($replayCheck.approval_id_already_used) { 'approval_replay_detected_approval_id_already_used' } else { 'approval_replay_detected_nonce_already_used' }
+            $replay['reason'] = $r
+            $opAuth['replay_ok'] = $false
+            return (& $fail $r '' $r)
+        }
+        $opAuth['replay_ok'] = $true
+
+        # Operation authorization binding: version/task/scope/operation/template/command/arguments.
+        $protocolVersionExpected = [string](Get-Prop $approvalPolicy 'protocol_version' '')
+        $taskIdExpected = [string](Get-Prop $approvalPolicy 'task_id' '')
+        $policyVersionExpected = [string](Get-Prop $bp 'policy_version' '')
+        $scopeExpected = [string](Get-Prop $approvalPolicy 'required_real_context_validation_scope' 'controlled_validation')
+        $requiredProfile = Get-RequiredBudgetTemplateForOperation -Policy $Context.Policy -Operation $Operation
+        $opAuth['required_budget_template'] = $requiredProfile
+        if ($approvalVersion -ne $protocolVersionExpected) { return (& $fail 'approval_version_mismatch' '' 'approval_version_mismatch') }
+        if ([string]::IsNullOrWhiteSpace($taskIdExpected) -or $taskId -ne $taskIdExpected) { return (& $fail 'approval_task_id_mismatch' '' 'approval_task_id_mismatch') }
+        if ([string]::IsNullOrWhiteSpace($policyVersionExpected) -or $policyVersion -ne $policyVersionExpected) { return (& $fail 'approval_policy_version_mismatch' '' 'approval_policy_version_mismatch') }
+        if ($controlledScope -ne $scopeExpected) { return (& $fail 'approval_validation_scope_mismatch' '' 'approval_validation_scope_mismatch') }
+        if ($approvedOperation -ne $Operation) { return (& $fail 'approval_operation_mismatch' '' 'approval_operation_mismatch') }
+        if ($approvedRequiredTemplate -ne $BudgetProfile) { return (& $fail 'approval_budget_template_mismatch' '' 'approval_budget_template_mismatch') }
+        if ($requiredProfile -and $approvedRequiredTemplate -ne $requiredProfile) { return (& $fail 'approval_required_budget_template_not_policy_mapping' '' 'approval_required_budget_template_not_policy_mapping') }
+        if ([string]::IsNullOrWhiteSpace($Command)) { return (& $fail 'approval_actual_command_missing_for_hash_binding' '' 'approval_actual_command_missing_for_hash_binding') }
+        $actualCommandHash = Get-ApprovalCommandHash -Command $Command
+        $actualArgumentsHash = Get-ApprovalArgumentsHash -Arguments $Arguments
+        $opAuth['actual_command_hash'] = $actualCommandHash
+        $opAuth['actual_arguments_hash'] = $actualArgumentsHash
+        if ($approvedCommandHash -ne $actualCommandHash) { return (& $fail 'approval_command_hash_mismatch' '' 'approval_command_hash_mismatch') }
+        if ($approvedArgumentsHash -ne $actualArgumentsHash) { return (& $fail 'approval_arguments_hash_mismatch' '' 'approval_arguments_hash_mismatch') }
+
+        # Capacity budget binding. Hard limit can never be overridden.
+        if ($maxProjectBytes -le 0 -or $maxProjectBytes -gt $HardLimitBytes) {
+            $capBudget['reason'] = 'approval_maximum_project_size_bytes_exceeds_policy_hard_limit'
+            return (& $fail 'approval_maximum_project_size_bytes_exceeds_policy_hard_limit' '' '' 'approval_maximum_project_size_bytes_exceeds_policy_hard_limit')
+        }
+        $runDirLimit = [int64](Get-Prop $approvalPolicy 'maximum_run_directory_bytes_limit' 0)
+        if ($runDirLimit -le 0) {
+            $capBudget['reason'] = 'approval_run_directory_limit_not_configured_fail_closed'
+            return (& $fail 'approval_run_directory_limit_not_configured_fail_closed' '' '' 'approval_run_directory_limit_not_configured_fail_closed')
+        }
+        if ($maxRunDirBytes -le 0 -or $maxRunDirBytes -gt $runDirLimit) {
+            $capBudget['reason'] = 'approval_maximum_run_directory_bytes_exceeds_policy_limit'
+            return (& $fail 'approval_maximum_run_directory_bytes_exceeds_policy_limit' '' '' 'approval_maximum_run_directory_bytes_exceeds_policy_limit')
+        }
+        if ($null -ne $BudgetExpectedTotalBytes) {
+            $expectedTotalVal = [int64]$BudgetExpectedTotalBytes
+            if ($maxRunDirBytes -lt $expectedTotalVal) {
+                $capBudget['reason'] = 'approval_maximum_run_directory_bytes_below_budget_expected_total'
+                return (& $fail 'approval_maximum_run_directory_bytes_below_budget_expected_total' '' '' 'approval_maximum_run_directory_bytes_below_budget_expected_total')
             }
         }
-        $maxProj = [int64]$a.max_projected_root_bytes
-        if ($ProjectedRootBytes -gt $maxProj) {
-            $record.reason = 'projected_root_exceeds_approved_maximum'
-            return [pscustomobject]$record
+        if ($ProjectedRootBytes -gt $maxProjectBytes) {
+            $capBudget['reason'] = 'projected_root_exceeds_approved_maximum'
+            return (& $fail 'projected_root_exceeds_approved_maximum' '' '' 'projected_root_exceeds_approved_maximum')
         }
         if ($ProjectedRootBytes -lt $WarningBytes) {
-            $record.reason = 'approval_not_needed_projection_below_warning'
-            return [pscustomobject]$record
+            $capBudget['reason'] = 'approval_not_needed_projection_below_warning'
+            return (& $fail 'approval_not_needed_projection_below_warning' '' '' 'approval_not_needed_projection_below_warning')
         }
-        $record.valid = $true
-        $approvalObj = [ordered]@{approval_id = [string]$a.approval_id; approver = [string]$a.approver; approved_utc = [string]$a.approved_utc; operation = [string]$a.operation; budget_profile = [string]$a.budget_profile; max_projected_root_bytes = $maxProj; reason = [string]$a.reason}
-        if ($a.PSObject.Properties['validation_scope']) { $approvalObj['validation_scope'] = [string]$a.validation_scope }
-        $record.approval = $approvalObj
+        $opAuth['verified'] = $true
+        $opAuth['reason'] = $null
+        $capBudget['verified'] = $true
+        $capBudget['reason'] = $null
+
+        if ($ConsumeOnSuccess) {
+            $consume = Add-ApprovalReplayConsumption -Context $Context -ApprovalId $approvalId -Nonce $nonce -Operation $Operation -ApprovalPath $p
+            $replay['ledger_dir'] = $consume.ledger_dir
+            if (-not [bool]$consume.consumed) {
+                $replay['reason'] = [string]$consume.reason
+                $opAuth['replay_ok'] = $false
+                return (& $fail ([string]$consume.reason) '' ([string]$consume.reason))
+            }
+            $replay['consumed'] = $true
+            $replay['reason'] = $null
+        }
+
+        $record['valid'] = $true
+        $record['reason'] = $null
+        $approvalObj = [ordered]@{
+            approval_id = $approvalId
+            approval_version = $approvalVersion
+            task_id = $taskId
+            policy_version = $policyVersion
+            approver_identity = $approverIdentity
+            approval_timestamp = $approvalTimestampRaw
+            expiration_timestamp = $expirationTimestampRaw
+            approved_operation = $approvedOperation
+            required_budget_template = $approvedRequiredTemplate
+            maximum_project_size_bytes = $maxProjectBytes
+            maximum_run_directory_bytes = $maxRunDirBytes
+            controlled_validation_scope = $controlledScope
+            approved_command_hash = $approvedCommandHash
+            approved_arguments_hash = $approvedArgumentsHash
+            nonce = $nonce
+            public_key_fingerprint = $publicKeyFingerprint
+            signature_algorithm = $signatureAlgorithm
+            signature_verified = $true
+            signature_method = 'pinned_public_key_digital_signature'
+            legacy_unsigned_approval_accepted = $false
+        }
+        $record['approval'] = $approvalObj
         return [pscustomobject]$record
     } catch {
-        $record.reason = "approval_file_invalid: $($_.Exception.Message)"
+        $record['reason'] = "approval_file_invalid: $($_.Exception.Message)"
         return [pscustomobject]$record
     }
 }

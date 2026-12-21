@@ -1,0 +1,83 @@
+{
+  "schema": "stage36.storage_governance.fix04.identity_capability_investigation.v1",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04",
+  "captured_at_utc": "2026-12-21T16:25:07.926Z",
+  "host": {
+    "ps_version": "7.6.4",
+    "clr_version": "10.0.10",
+    "user": "lms89",
+    "domain": "DESKTOP-LIUV0SU"
+  },
+  "certificate_stores": {
+    "current_user_my_count": 0,
+    "current_user_my_has_private_key_count": 0,
+    "current_user_root_count": 40,
+    "current_user_trusted_publisher_count": 0,
+    "local_machine_my_count": 0,
+    "local_machine_root_count": 40
+  },
+  "commands": [
+    {
+      "name": "Get-AuthenticodeSignature",
+      "available": true
+    },
+    {
+      "name": "Set-AuthenticodeSignature",
+      "available": true
+    },
+    {
+      "name": "New-SelfSignedCertificate",
+      "available": true
+    },
+    {
+      "name": "Export-PfxCertificate",
+      "available": true
+    },
+    {
+      "name": "Get-Certificate",
+      "available": true
+    }
+  ],
+  "dotnet_types": [
+    {
+      "name": "System.Security.Cryptography.RSA",
+      "available": true
+    },
+    {
+      "name": "System.Security.Cryptography.ECDsa",
+      "available": true
+    },
+    {
+      "name": "System.Security.Cryptography.X509Certificates.X509Certificate2",
+      "available": true
+    }
+  ],
+  "read_only_in_memory_algorithm_capability": {
+    "rsa_2048": {
+      "ok": true,
+      "key_size": 2048,
+      "spki_bytes": 294,
+      "sign_verify_ok": true
+    },
+    "ecdsa_p256": {
+      "ok": true,
+      "key_size": 256,
+      "spki_bytes": 91,
+      "sign_verify_ok": true
+    },
+    "note": "in-memory read-only capability self-test only; keys generated transiently in process memory for self-test and disposed; NOT a user identity certificate and NOT used for approval tests"
+  },
+  "real_policy_identity_config": {
+    "trusted_public_keys_count": 0,
+    "require_digital_signature": true,
+    "allow_legacy_unsigned_approvals": false,
+    "fail_closed_without_trusted_public_key": true
+  },
+  "conclusion": {
+    "user_personal_certificate_with_private_key_available": false,
+    "real_user_interactive_signing_executed": false,
+    "real_user_interactive_signing_status": "NOT_RUN",
+    "reason": "Cert:\\CurrentUser\\My contains zero certificates / zero private keys in this environment; task prohibits creating certificates, exporting private keys or modifying system security settings; real policy is intentionally fail-closed with trusted_public_keys=[]",
+    "controlled_memory_fixture_keys_distinction": "Approval negative/positive tests used ephemeral in-memory RSA/ECDSA keys pinned only in temporary test fixture policies; they validate cryptography/enforcement logic and do NOT constitute real user identity authentication"
+  }
+}

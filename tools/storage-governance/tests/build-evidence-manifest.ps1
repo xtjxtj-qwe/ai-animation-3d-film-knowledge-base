@@ -1,7 +1,7 @@
 #requires -Version 7.0
 <#
-Builds experiments/Stage36StorageGovernanceFix03/EVIDENCE_MANIFEST.json from the final
-working-tree files changed/added relative to the FIX-02 baseline. Hashes raw bytes read
+Builds experiments/Stage36StorageGovernanceFix04/EVIDENCE_MANIFEST.json from the final
+working-tree files changed/added relative to the FIX-03 baseline. Hashes raw bytes read
 from disk (no LF/CRLF normalization). The manifest itself is excluded from the entries
 and noted in top-level metadata; do not modify any listed file after building the manifest.
 #>
@@ -16,8 +16,10 @@ Set-StrictMode -Version Latest
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
-$BaselineSha = '70580ee9ead13c2f7da364aece86361b2f9d8748'
-$DeliveryRel = 'experiments/Stage36StorageGovernanceFix03'
+$BaselineBranch = 'audit/stage36-storage-governance-fix-03'
+$BaselineSha = '5808bd7f702c98cbeb4c8938125a445f212261c3'
+$TaskBranch = 'audit/stage36-storage-governance-fix-04'
+$DeliveryRel = 'experiments/Stage36StorageGovernanceFix04'
 $ManifestRel = "$DeliveryRel/EVIDENCE_MANIFEST.json"
 if ([string]::IsNullOrWhiteSpace($OutputPath)) { $OutputPath = Join-Path $Wt ($ManifestRel -replace '/', '\') }
 $OutputFull = Get-NormalizedFullPath $OutputPath
@@ -39,107 +41,106 @@ foreach ($rel in $all) {
 }
 
 $docPurposes = @{
-    "$DeliveryRel/README.md" = '任务交付总说明、最终状态、交付索引与测试/存储摘要'
-    "$DeliveryRel/BUDGET_BYPASS_FINDINGS.md" = 'F-01/F-02/F-03 预算绕过发现、代码位置、修复措施与剩余边界'
-    "$DeliveryRel/REMOTION_BUDGET_MAPPING.md" = 'Remotion render/still/compositions 操作类型到预算模板的强制映射与各入口规则'
-    "$DeliveryRel/REMOTION_COMPOSITIONS_BUDGET_CALIBRATION.md" = 'REMOTION_COMPOSITIONS 模板依据 FIX-02 真实运行峰值的校准方法与偏差分析'
-    "$DeliveryRel/BUDGET_NEGATIVE_TEST_REPORT.md" = '实际包装器与统一 guard 负向矩阵测试结果、原始输出与分类'
-    "$DeliveryRel/REGRESSION_TEST_REPORT.md" = '全量回归测试、真实 PowerShell/Blender/Remotion compositions 回归与失败记录说明'
-    "$DeliveryRel/HISTORICAL_PROTECTION_REPORT.md" = '受保护 refs/GAP/package/worktree/清理/存储核验报告'
-    "$DeliveryRel/RUNTIME_LIMITATIONS.md" = '保留 FIX-02 技术边界与 FIX-03 新增审批/预算机制限制说明'
+    "$DeliveryRel/README.md" = 'FIX-04 交付总说明、最终验收状态、核心实现、测试摘要、交付索引与禁止项确认'
+    "$DeliveryRel/IDENTITY_AUTHENTICATION_ASSESSMENT.md" = 'WP-01 用户证书/私钥与密码学能力只读调查、真实身份签名 NOT_RUN 结论与启用前置条件'
+    "$DeliveryRel/APPROVAL_PROTOCOL_DESIGN.md" = 'WP-02 可信受控审批协议设计：18 字段、规范化载荷/哈希、可信公钥 fail-closed、验证顺序、重放账本与签名脚本'
+    "$DeliveryRel/APPROVAL_NEGATIVE_TEST_REPORT.md" = 'WP-03 审批安全正反测试 26 项逐项结果、子进程阻断与受控密码学夹具边界'
+    "$DeliveryRel/REGRESSION_TEST_REPORT.md" = '全量治理回归 40/40、FIX-03 预算矩阵 64/64、环境适配与共享主机 npm 日志归因说明'
+    "$DeliveryRel/HISTORICAL_PROTECTION_REPORT.md" = '受保护 refs/GAP/4 个 package/worktree/变更范围/存储/禁止项核验报告'
+    "$DeliveryRel/RUNTIME_LIMITATIONS.md" = '保留 FIX-03 边界、真实 compositions NOT_RUN 根因、共享主机干扰与容量限制'
     "$DeliveryRel/.gitattributes" = '禁止 Git EOL 转换（* -text），保持证据文件原始磁盘字节用于 SHA-256 校验'
 }
 
 function Get-EntryMetadata {
     param([string]$Rel)
     if ($docPurposes.ContainsKey($Rel)) {
-        return [ordered]@{purpose = $docPurposes[$Rel]; generated_by = 'agent-authored deliverable for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-03'; verification_status = 'FINAL_DELIVERABLE_DOC'; }
+        return [ordered]@{purpose = $docPurposes[$Rel]; generated_by = 'agent-authored deliverable for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04'; verification_status = 'FINAL_DELIVERABLE_DOC'; }
     }
-    if ($Rel -eq "$DeliveryRel/evidence/tests/governance_tests_results.json") {
-        return [ordered]@{purpose = '最终全量回归测试结果 JSON'; generated_by = 'tools/storage-governance/tests/run-governance-tests.ps1 final full run'; verification_status = 'FINAL_REGRESSION_TEST_RESULT'; }
+    if ($Rel -eq "$DeliveryRel/evidence/approval_tests/approval_tests_results.json") {
+        return [ordered]@{purpose = '最终 FIX-04 审批正反测试汇总 JSON（26/26）'; generated_by = 'tools/storage-governance/tests/run-fix04-approval-tests.ps1'; verification_status = 'FINAL_APPROVAL_TEST_RESULT'; }
     }
-    if ($Rel -eq "$DeliveryRel/evidence/tests/governance_tests_run.txt") {
-        return [ordered]@{purpose = '最终全量回归测试控制台原始输出'; generated_by = 'tools/storage-governance/tests/run-governance-tests.ps1 final full run stdout/stderr capture'; verification_status = 'FINAL_REGRESSION_TEST_RAW_LOG'; }
+    if ($Rel -eq "$DeliveryRel/evidence/approval_tests/approval_tests_run.txt") {
+        return [ordered]@{purpose = '最终 FIX-04 审批测试运行日志'; generated_by = 'tools/storage-governance/tests/run-fix04-approval-tests.ps1'; verification_status = 'FINAL_APPROVAL_TEST_RAW_LOG'; }
+    }
+    if ($Rel -like "$DeliveryRel/evidence/approval_tests/cases/*") {
+        return [ordered]@{purpose = '单个审批正反用例原始 invocation/stdout/stderr/parsed JSON/approval/run 证据/evaluation'; generated_by = 'run-fix04-approval-tests.ps1 invoking actual wrapper/guard/preflight entrypoints'; verification_status = 'FINAL_APPROVAL_CASE_EVIDENCE_HASHED'; }
+    }
+    if ($Rel -eq "$DeliveryRel/evidence/regression_tests/governance_tests_results.json") {
+        return [ordered]@{purpose = '最终全量治理回归测试结果 JSON（40/40）'; generated_by = 'tools/storage-governance/tests/run-governance-tests.ps1 final full run'; verification_status = 'FINAL_REGRESSION_TEST_RESULT'; }
+    }
+    if ($Rel -eq "$DeliveryRel/evidence/regression_tests/governance_tests_run.txt") {
+        return [ordered]@{purpose = '最终全量治理回归测试控制台原始日志'; generated_by = 'tools/storage-governance/tests/run-governance-tests.ps1 final full run stdout/stderr capture'; verification_status = 'FINAL_REGRESSION_TEST_RAW_LOG'; }
+    }
+    if ($Rel -like "$DeliveryRel/evidence/regression_tests/*") {
+        return [ordered]@{purpose = '回归测试原始输出、guard 运行证据副本或共享主机 npm 日志归因记录'; generated_by = 'tools/storage-governance/tests/run-governance-tests.ps1'; verification_status = 'FINAL_TEST_EVIDENCE_HASHED'; }
     }
     if ($Rel -eq "$DeliveryRel/evidence/budget_negative/budget_negative_tests_results.json") {
-        return [ordered]@{purpose = '最终预算负向矩阵测试汇总 JSON'; generated_by = 'tools/storage-governance/tests/run-fix03-budget-tests.ps1 final run'; verification_status = 'FINAL_BUDGET_NEGATIVE_TEST_RESULT'; }
+        return [ordered]@{purpose = 'FIX-04 分支重跑 FIX-03 预算负向/放行矩阵汇总 JSON（64/64）'; generated_by = 'tools/storage-governance/tests/run-fix03-budget-tests.ps1 final run'; verification_status = 'FINAL_BUDGET_NEGATIVE_TEST_RESULT'; }
     }
     if ($Rel -eq "$DeliveryRel/evidence/budget_negative/budget_negative_tests_run.txt") {
-        return [ordered]@{purpose = '最终预算负向矩阵测试运行日志'; generated_by = 'tools/storage-governance/tests/run-fix03-budget-tests.ps1 final run'; verification_status = 'FINAL_BUDGET_NEGATIVE_TEST_RAW_LOG'; }
+        return [ordered]@{purpose = 'FIX-04 分支重跑预算矩阵运行日志'; generated_by = 'tools/storage-governance/tests/run-fix03-budget-tests.ps1 final run'; verification_status = 'FINAL_BUDGET_NEGATIVE_TEST_RAW_LOG'; }
     }
     if ($Rel -like "$DeliveryRel/evidence/budget_negative/cases/*") {
-        return [ordered]@{purpose = '单个预算负向/放行用例原始 stdout、stderr、调用参数、解析 JSON 与 guard 事件/运行证据'; generated_by = 'run-fix03-budget-tests.ps1 invoking actual wrapper/guard/preflight entrypoints'; verification_status = 'FINAL_BUDGET_NEGATIVE_CASE_EVIDENCE_HASHED'; }
+        return [ordered]@{purpose = '单个预算负向/放行用例原始 stdout/stderr/invocation/parsed JSON/events 状态与 guard 运行证据副本'; generated_by = 'run-fix03-budget-tests.ps1 invoking actual wrapper/guard/preflight entrypoints'; verification_status = 'FINAL_BUDGET_NEGATIVE_CASE_EVIDENCE_HASHED'; }
     }
-    if ($Rel -like "$DeliveryRel/evidence/tests/runs/*") {
-        return [ordered]@{purpose = '受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）'; generated_by = 'tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via test harness / real compositions run, copied into evidence'; verification_status = 'FINAL_TEST_EVIDENCE_HASHED'; }
+    if ($Rel -like "$DeliveryRel/evidence/identity/*") {
+        return [ordered]@{purpose = 'WP-01 只读身份/证书存储/API/内存算法能力调查原始 JSON'; generated_by = 'read-only identity investigation'; verification_status = 'IDENTITY_INVESTIGATION_EVIDENCE'; }
     }
-    if ($Rel -like "$DeliveryRel/evidence/tests/*") {
-        return [ordered]@{purpose = '单个回归测试用例 JSON 输出或断言记录'; generated_by = 'tools/storage-governance/tests/run-governance-tests.ps1 test execution'; verification_status = 'FINAL_TEST_EVIDENCE_HASHED'; }
+    if ($Rel -like "$DeliveryRel/evidence/remotion_real_compositions/*") {
+        return [ordered]@{purpose = '真实 compositions 受控执行 NOT_RUN 说明及只读真实预检阻断原始证据'; generated_by = 'real-context read-only preflight attempt / NOT_RUN summary'; verification_status = 'NOT_RUN_REAL_COMPOSITIONS_EVIDENCE'; }
     }
-    if ($Rel -like "$DeliveryRel/evidence/remotion_real_compositions_run/*") {
-        return [ordered]@{purpose = '受控真实 Remotion compositions 运行证据副本（run.json/events/stdout/stderr）'; generated_by = 'run-remotion.ps1 -Action compositions with REMOTION_COMPOSITIONS + controlled validation approval; copied into evidence'; verification_status = 'REAL_REMOTION_COMPOSITIONS_CONTROLLED_VALIDATION_EVIDENCE'; }
+    if ($Rel -like "$DeliveryRel/evidence/historical/*") {
+        return [ordered]@{purpose = '历史保护只读核验原始 JSON（最终以 historical_protection_check.json 为准）'; generated_by = 'tools/storage-governance/tests/check-historical-protection.ps1 -OutputJson'; verification_status = 'HISTORICAL_CHECK_EVIDENCE'; }
     }
-    if ($Rel -eq "$DeliveryRel/evidence/remotion_real_compositions.json") {
-        return [ordered]@{purpose = '受控真实 Remotion compositions 关键配置/结果/预算摘要证据'; generated_by = 'captured from FIX-03 controlled real compositions run'; verification_status = 'REAL_REMOTION_COMPOSITIONS_CONTROLLED_VALIDATION_EVIDENCE'; }
+    if ($Rel -like "$DeliveryRel/evidence/storage/*") {
+        return [ordered]@{purpose = '任务前后项目根/worktree/G盘剩余空间十进制字节快照'; generated_by = 'StorageGuard.Common Measure-Tree/Get-FreeSpaceBytes'; verification_status = 'STORAGE_MEASUREMENT_RECORD'; }
     }
-    if ($Rel -eq "$DeliveryRel/evidence/controlled_validation_approval.json") {
-        return [ordered]@{purpose = '预警线高占用操作受控验证审批记录（FIX03-CTRL-COMPOSITIONS-01，validation_scope=controlled_validation）'; generated_by = 'agent-authored approval record authorized by TASK-STAGE36-STORAGE-GOVERNANCE-FIX-03'; verification_status = 'CONTROLLED_VALIDATION_APPROVAL_RECORD'; }
+    if ($Rel -like "$DeliveryRel/evidence/source_snapshot/*") {
+        return [ordered]@{purpose = '本任务修改/新增源码与策略的原始快照（生成时与工作树逐字节一致）'; generated_by = 'copy of final source/policy/tests for audit traceability'; verification_status = 'SOURCE_SNAPSHOT_HASHED'; }
     }
-    if ($Rel -like "$DeliveryRel/evidence/remotion_compositions_approval*.json") {
-        return [ordered]@{purpose = 'warning-line 高占用受控验证审批记录或负向审批样本'; generated_by = 'agent-authored approval record authorized by TASK-STAGE36-STORAGE-GOVERNANCE-FIX-03'; verification_status = 'CONTROLLED_VALIDATION_APPROVAL_RECORD'; }
+    if ($Rel -like "$DeliveryRel/evidence/git/*") {
+        return [ordered]@{purpose = 'git diff --check、diff 统计、status 与源码快照一致性原始证据'; generated_by = 'read-only git evidence capture'; verification_status = 'GIT_DELIVERY_EVIDENCE'; }
     }
-    if ($Rel -eq "$DeliveryRel/evidence/real_compositions_wrapper_stdout.json") {
-        return [ordered]@{purpose = '受控真实 Remotion compositions 成功运行 wrapper stdout 原始捕获 JSON'; generated_by = 'run-remotion.ps1 -Action compositions stdout redirected to JSON via harness'; verification_status = 'REAL_REMOTION_COMPOSITIONS_CONTROLLED_VALIDATION_EVIDENCE'; }
-    }
-    if ($Rel -eq "$DeliveryRel/evidence/real_compositions_wrapper_stderr.txt") {
-        return [ordered]@{purpose = '受控真实 Remotion compositions 成功运行 wrapper stderr 原始捕获（空文件）'; generated_by = 'run-remotion.ps1 -Action compositions stderr redirected to file via harness'; verification_status = 'REAL_REMOTION_COMPOSITIONS_CONTROLLED_VALIDATION_EVIDENCE'; }
-    }
-    if ($Rel -like "$DeliveryRel/evidence/test_attempt_failures/*") {
-        return [ordered]@{purpose = '受控真实 compositions 前三次失败尝试的原始失败证据（运行期 warning 终止 / approval 读取缺陷修复过程，未覆盖改写）'; generated_by = 'run-remotion.ps1 -Action compositions failed attempts 01-03 preserved verbatim'; verification_status = 'PRESERVED_FAILED_ATTEMPT_RAW_EVIDENCE'; }
-    }
-    if ($Rel -eq "$DeliveryRel/evidence/historical_protection_check.json") {
-        return [ordered]@{purpose = '独立历史保护核验 JSON（本地+远程 refs/GAP/package/worktree/变更范围）'; generated_by = 'tools/storage-governance/tests/check-historical-protection.ps1 -OutputJson'; verification_status = 'HISTORICAL_CHECK_EVIDENCE_AT_AUDIT_TIME'; }
-    }
-    if ($Rel -eq "$DeliveryRel/evidence/storage/final_postcheck.json") {
-        return [ordered]@{purpose = '最终真实项目 storage-postcheck 审计快照'; generated_by = 'tools/storage-governance/storage-postcheck.ps1 -Operation final_project_audit -OutputJson'; verification_status = 'FINAL_POSTCHECK_SNAPSHOT'; }
-    }
-    if ($Rel -eq "$DeliveryRel/evidence/storage/before_after_storage.json") {
-        return [ordered]@{purpose = '运行前后项目根/Worktree/G盘剩余空间测量'; generated_by = 'agent capture using StorageGuard.Common Measure-Tree/Get-FreeSpaceBytes'; verification_status = 'STORAGE_MEASUREMENT_RECORD'; }
-    }
-    if ($Rel -eq "$DeliveryRel/evidence/cleanup_manifest.json") {
-        return [ordered]@{purpose = '本轮自建临时/测试/运行目录清理清单（只清理归属明确对象）'; generated_by = 'agent-generated cleanup record'; verification_status = 'HASHED_CLEANUP_RECORD'; }
-    }
-    if ($Rel -eq 'tools/storage-governance/README.md') {
-        return [ordered]@{purpose = '统一运行入口使用说明（强制预算、Remotion 模板绑定、重定向、监控边界、退出码、直接调用规则）'; generated_by = 'agent-authored tool documentation for FIX-03'; verification_status = 'FINAL_TOOL_DOC'; }
+    if ($Rel -like "$DeliveryRel/evidence/*") {
+        return [ordered]@{purpose = '其他 FIX-04 原始证据文件'; generated_by = 'FIX-04 task evidence'; verification_status = 'HASHED_TASK_EVIDENCE'; }
     }
     if ($Rel -eq 'tools/storage-governance/storage-policy.json') {
-        return [ordered]@{purpose = '策略 v2.1.0：9 类预算模板、操作模板强制映射、REMOTION_COMPOSITIONS 校准与审批策略'; generated_by = 'agent-authored policy update for FIX-03'; verification_status = 'VERIFIED_BY_FINAL_TESTS'; }
+        return [ordered]@{purpose = '策略 v3.0.0（审批协议 fix04-1）：数字签名必需、legacy 禁止、空可信公钥 fail-closed、FIX-03 预算模板与映射保持'; generated_by = 'agent-authored policy update for FIX-04'; verification_status = 'VERIFIED_BY_FINAL_TESTS'; }
+    }
+    if ($Rel -eq 'tools/storage-governance/lib/StorageGuard.Approval.ps1') {
+        return [ordered]@{purpose = 'FIX-04 审批协议/规范化载荷/哈希/公钥指纹/RSA+ECDSA 验签/可信公钥查找/防重放账本实现'; generated_by = 'agent-authored PowerShell library for FIX-04'; verification_status = 'VERIFIED_BY_FINAL_TESTS'; }
     }
     if ($Rel -like 'tools/storage-governance/lib/StorageGuard.*.ps1') {
-        return [ordered]@{purpose = '治理公共库/预算/监控实现（预算模板绑定、预算文件解析、渲染公式验证、路径检查、进程树）'; generated_by = 'agent-authored PowerShell library update for FIX-03'; verification_status = 'VERIFIED_BY_FINAL_TESTS'; }
+        return [ordered]@{purpose = '治理公共库/预算/监控实现（FIX-04 审批验证替换与预检输出扩展）'; generated_by = 'agent-authored PowerShell library update for FIX-04'; verification_status = 'VERIFIED_BY_FINAL_TESTS'; }
+    }
+    if ($Rel -eq 'tools/storage-governance/sign-controlled-approval.ps1') {
+        return [ordered]@{purpose = 'FIX-04 交互式审批签名辅助脚本（只读取已有用户证书私钥，不创建/导出/改设置；真实签名路径 NOT_RUN）'; generated_by = 'agent-authored tool for FIX-04'; verification_status = 'STATIC_REVIEWED_REAL_SIGNING_NOT_RUN'; }
     }
     if ($Rel -like 'tools/storage-governance/tests/fixtures/*') {
-        return [ordered]@{purpose = '受控测试 stub/夹具脚本（仅用于负向与监控测试，不用于正式制作）'; generated_by = 'agent-authored test stub for FIX-03'; verification_status = 'VERIFIED_BY_FINAL_TESTS'; }
+        return [ordered]@{purpose = 'FIX-04 受控审批探测 stub（仅用于验证子进程启动，不加载 Remotion/Chrome/缓存）'; generated_by = 'agent-authored test fixture for FIX-04'; verification_status = 'VERIFIED_BY_FINAL_TESTS'; }
     }
-    if ($Rel -eq 'tools/storage-governance/tests/run-fix03-budget-tests.ps1') {
-        return [ordered]@{purpose = 'FIX-03 预算负向矩阵与实际包装器/统一入口测试 harness'; generated_by = 'agent-authored test harness for FIX-03'; verification_status = 'FINAL_BUDGET_NEGATIVE_TEST_HARNESS'; }
+    if ($Rel -eq 'tools/storage-governance/tests/run-fix04-approval-tests.ps1') {
+        return [ordered]@{purpose = 'FIX-04 审批正反测试 harness（26 项，通过子 pwsh 调用真实 wrapper/guard/preflight）'; generated_by = 'agent-authored test harness for FIX-04'; verification_status = 'FINAL_APPROVAL_TEST_HARNESS'; }
     }
     if ($Rel -eq 'tools/storage-governance/tests/run-governance-tests.ps1') {
-        return [ordered]@{purpose = '治理回归测试 harness（T01–T39 共 40 条，含真实工具与受控真实 compositions 回归）'; generated_by = 'agent-authored test harness update for FIX-03'; verification_status = 'FINAL_REGRESSION_TEST_HARNESS'; }
+        return [ordered]@{purpose = '治理回归测试 harness（40 条，FIX-04 T35/T32/T39/T33/T19/T38 更新与共享主机 npm 日志归因）'; generated_by = 'agent-authored test harness update for FIX-04'; verification_status = 'FINAL_REGRESSION_TEST_HARNESS'; }
+    }
+    if ($Rel -eq 'tools/storage-governance/tests/run-fix03-budget-tests.ps1') {
+        return [ordered]@{purpose = 'FIX-03 预算负向矩阵 harness（FIX-04 分支重跑：policy 3.0.0、默认输出指 FIX-04、N21l 动态真实根投影阻断类型）'; generated_by = 'agent-authored test harness update for FIX-04'; verification_status = 'FINAL_BUDGET_NEGATIVE_TEST_HARNESS'; }
     }
     if ($Rel -eq 'tools/storage-governance/tests/check-historical-protection.ps1') {
-        return [ordered]@{purpose = '独立只读历史保护核验脚本'; generated_by = 'agent-authored read-only verification script for FIX-03'; verification_status = 'VERIFIED_HISTORICAL_PROTECTION_SCRIPT'; }
+        return [ordered]@{purpose = '只读历史保护核验脚本（FIX-04 基线 5808bd7f、新增 FIX-03 ref 与 worktree 清洁度、4 个 tracked package 检查）'; generated_by = 'agent-authored read-only verification script for FIX-04'; verification_status = 'VERIFIED_HISTORICAL_PROTECTION_SCRIPT'; }
     }
     if ($Rel -eq 'tools/storage-governance/tests/build-evidence-manifest.ps1') {
-        return [ordered]@{purpose = '证据 Manifest 生成脚本（原始磁盘字节 + SHA-256）'; generated_by = 'agent-authored manifest builder for FIX-03'; verification_status = 'USED_TO_GENERATE_MANIFEST'; }
+        return [ordered]@{purpose = 'FIX-04 证据 Manifest 生成脚本（原始磁盘字节 + SHA-256，自身排除）'; generated_by = 'agent-authored manifest builder for FIX-04'; verification_status = 'USED_TO_GENERATE_MANIFEST'; }
     }
     if ($Rel -like 'tools/storage-governance/tests/*') {
-        return [ordered]@{purpose = '治理测试辅助脚本'; generated_by = 'agent-authored for FIX-03'; verification_status = 'VERIFIED_BY_FINAL_TESTS'; }
+        return [ordered]@{purpose = '治理测试辅助脚本'; generated_by = 'agent-authored for FIX-04'; verification_status = 'HASHED_TASK_ARTIFACT'; }
     }
     if ($Rel -like 'tools/storage-governance/*') {
-        return [ordered]@{purpose = '统一运行入口脚本/辅助文件'; generated_by = 'agent-authored tooling update for FIX-03'; verification_status = 'VERIFIED_BY_FINAL_TESTS'; }
+        return [ordered]@{purpose = '统一运行入口脚本/辅助文件'; generated_by = 'agent-authored tooling update for FIX-04'; verification_status = 'HASHED_TASK_ARTIFACT'; }
     }
-    return [ordered]@{purpose = '任务交付文件'; generated_by = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-03'; verification_status = 'HASHED_TASK_ARTIFACT'; }
+    return [ordered]@{purpose = '任务交付文件'; generated_by = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04'; verification_status = 'HASHED_TASK_ARTIFACT'; }
 }
 
 $entries = New-Object System.Collections.Generic.List[object]
@@ -174,19 +175,21 @@ function Read-TestSummary {
     $tr = Get-Content -LiteralPath $p -Raw -Encoding utf8 | ConvertFrom-Json
     return [ordered]@{total = [int]$tr.total; passed = [int]$tr.passed; failed = [int]$tr.failed; skipped = 0; source = $RelPath}
 }
-$regSummary = Read-TestSummary "$DeliveryRel/evidence/tests/governance_tests_results.json"
+$approvalSummary = Read-TestSummary "$DeliveryRel/evidence/approval_tests/approval_tests_results.json"
+$regSummary = Read-TestSummary "$DeliveryRel/evidence/regression_tests/governance_tests_results.json"
 $negSummary = Read-TestSummary "$DeliveryRel/evidence/budget_negative/budget_negative_tests_results.json"
 $combined = [ordered]@{total = 0; passed = 0; failed = 0}
-if ($null -ne $regSummary) { $combined.total += $regSummary.total; $combined.passed += $regSummary.passed; $combined.failed += $regSummary.failed }
-if ($null -ne $negSummary) { $combined.total += $negSummary.total; $combined.passed += $negSummary.passed; $combined.failed += $negSummary.failed }
+foreach ($s in @($approvalSummary, $regSummary, $negSummary)) {
+    if ($null -ne $s) { $combined.total += $s.total; $combined.passed += $s.passed; $combined.failed += $s.failed }
+}
 
 $manifest = [ordered]@{
-    schema = 'stage36.storage_governance.evidence_manifest.v2'
-    task = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-03'
+    schema = 'stage36.storage_governance.evidence_manifest.v3'
+    task = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04'
     repository = 'xtjxtj-qwe/ai-animation-3d-film-knowledge-base'
-    baseline_branch = 'audit/stage36-storage-governance-fix-02'
+    baseline_branch = $BaselineBranch
     baseline_sha = $BaselineSha
-    task_branch = 'audit/stage36-storage-governance-fix-03'
+    task_branch = $TaskBranch
     generated_at_utc = Get-UtcNowString
     hash_basis = 'SHA-256 over raw on-disk file bytes as read by Get-FileHash; bytes_on_disk = FileInfo.Length; NO LF/CRLF normalization. Delivery .gitattributes uses * -text to prevent EOL conversion.'
     manifest_self_excluded = $true
@@ -195,16 +198,27 @@ $manifest = [ordered]@{
     file_count = $entries.Count
     total_bytes_on_disk = $totalBytes
     final_test_summary = [ordered]@{
+        approval_negative_and_positive = $approvalSummary
         regression = $regSummary
         budget_negative = $negSummary
         combined_total = $combined.total
         combined_passed = $combined.passed
         combined_failed = $combined.failed
     }
+    status_boundaries = [ordered]@{
+        REAL_REMOTION_COMPOSITIONS = 'NOT_RUN'
+        REAL_USER_IDENTITY_SIGNING = 'NOT_RUN'
+        REAL_CONTEXT_SIGNED_APPROVAL_EXECUTION = 'NOT_RUN'
+        CROSS_DISK_RUNTIME_MONITORING = 'PARTIAL'
+        OS_LEVEL_HARD_LIMIT = 'NOT_IMPLEMENTED'
+        REAL_NON_G_DRIVE_WRITE_TEST = 'NOT_RUN'
+        DEPENDENCY_REINSTALLATION = 'NOT_RUN'
+        STAGE36_WAVE1 = 'NOT_AUTHORIZED'
+    }
     verification_summary = [ordered]@{
         entry_count = $entries.Count
         status_counts = $statusCounts
-        note = 'verification_status describes the evidence role; PASS/FAIL conclusions are defined in README.md and report documents. Historical FIX-02 evidence is unchanged and not re-manifested here.'
+        note = 'verification_status describes the evidence role; PASS/FAIL conclusions are defined in README.md and report documents. Historical FIX-03 and earlier evidence is unchanged and not re-manifested here.'
     }
     files = @($entries.ToArray())
 }

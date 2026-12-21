@@ -3,6 +3,7 @@ Set-StrictMode -Version Latest
 
 $script:GuardSchema = 'stage36.storage_governance.guard.v1'
 . (Join-Path $PSScriptRoot 'StorageGuard.Budget.ps1')
+. (Join-Path $PSScriptRoot 'StorageGuard.Approval.ps1')
 . (Join-Path $PSScriptRoot 'StorageGuard.Monitoring.ps1')
 
 function Get-UtcNowString {
@@ -1453,14 +1454,37 @@ function Invoke-StoragePreflight {
         }
         if ($projectedRoot -ge $warning -or [int64]$rootSize.bytes -ge $warning) {
             if ($isHigh) {
-                $approval = [ordered]@{provided = $false; valid = $false; reason = 'no_approval_file_provided'}
+                $approval = [ordered]@{
+                    provided = $false
+                    valid = $false
+                    reason = 'no_approval_file_provided'
+                    path = $null
+                    approval = $null
+                    identity_authentication = $null
+                    operation_authorization = $null
+                    capacity_budget = $null
+                    replay_protection = $null
+                }
                 if (-not [string]::IsNullOrWhiteSpace($BudgetApprovalFile)) {
-                    $a = Test-BudgetApprovalFile -Context $Context -Path $BudgetApprovalFile -Operation $Operation -BudgetProfile ([string]$bd.budget_profile) -ProjectedRootBytes $projectedRoot -WarningBytes $warning -HardLimitBytes $hard
-                    $approval = [ordered]@{provided = $true; valid = [bool]$a.valid; reason = $a.reason; path = $a.path; approval = $a.approval}
+                    $a = Test-BudgetApprovalFile -Context $Context -Path $BudgetApprovalFile -Operation $Operation -BudgetProfile ([string]$bd.budget_profile) -ProjectedRootBytes $projectedRoot -WarningBytes $warning -HardLimitBytes $hard -Command $Command -Arguments $Arguments -BudgetExpectedTotalBytes $expectedTotal -ConsumeOnSuccess
+                    $approval = [ordered]@{
+                        provided = $true
+                        valid = [bool]$a.valid
+                        reason = $a.reason
+                        path = $a.path
+                        approval = $a.approval
+                        protocol_version = $a.protocol_version
+                        legacy_approval = $a.legacy_approval
+                        legacy_approval_fields_present = @($a.legacy_approval_fields_present)
+                        identity_authentication = $a.identity_authentication
+                        operation_authorization = $a.operation_authorization
+                        capacity_budget = $a.capacity_budget
+                        replay_protection = $a.replay_protection
+                    }
                 }
                 $bd.approval = $approval
                 if ([bool]$approval.valid) {
-                    $warnings.Add("controlled_validation_warning_exception_approved: approval_id=$($approval.approval.approval_id) projected_root=$projectedRoot warning=$warning")
+                    $warnings.Add("controlled_validation_warning_exception_approved: approval_id=$($approval.approval.approval_id) approver_identity=$($approval.approval.approver_identity) signature_verified=true projected_root=$projectedRoot warning=$warning")
                     $result.decision = 'WARNING_ALLOWED'
                     $result.exit_code = 0
                     $result.warnings = @($warnings.ToArray())

@@ -1,0 +1,66 @@
+{
+  "schema": "stage36.storage_governance.preflight.v2",
+  "generated_at_utc": "2026-12-21T16:54:21.977Z",
+  "operation": "remotion:still",
+  "run_id": null,
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.tasktmp\\fix03-budget-negative-tests\\N21b_preflight_still_readonly_mismatch\\project",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.tasktmp\\fix03-budget-negative-tests\\N21b_preflight_still_readonly_mismatch\\project",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\.tasktmp\\fix03-budget-negative-tests\\N21b_preflight_still_readonly_mismatch\\project",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\tools\\storage-governance\\storage-policy.json",
+  "policy_version": "3.0.0",
+  "budget_policy_version": "3.0.0",
+  "controlled_fixture": true,
+  "budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 10000000000,
+    "units": "decimal bytes"
+  },
+  "high_occupancy": false,
+  "budget_decision": {
+    "operation": "remotion:still",
+    "budget_profile": "READ_ONLY",
+    "required_budget_profile": "REMOTION_RENDER",
+    "budget_policy_version": "3.0.0",
+    "budget_method": null,
+    "high_occupancy": false,
+    "expected_additional_bytes": null,
+    "safety_margin_bytes": null,
+    "min_safety_margin_bytes": null,
+    "project_root_current_bytes": 52,
+    "project_root_projected_bytes": null,
+    "worktree_current_bytes": 52,
+    "worktree_projected_bytes": null,
+    "g_free_bytes": 25274867712,
+    "g_free_after_projection_bytes": null,
+    "budget_decision": "BLOCKED_BUDGET_INVALID",
+    "blockers": [
+      "operation_budget_template_mismatch: operation=remotion:still required=REMOTION_RENDER provided=READ_ONLY"
+    ],
+    "warnings": [],
+    "render_inputs": null,
+    "components": null,
+    "approval": null,
+    "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+  },
+  "expected": null,
+  "sizes": {
+    "project_root_bytes": 52,
+    "project_root_files": 1,
+    "worktree_bytes": 52,
+    "worktree_files": 1,
+    "warning_headroom_bytes": 3199999948,
+    "hard_headroom_bytes": 3499999948
+  },
+  "projected": null,
+  "g_free": null,
+  "concurrent_active_runs": [],
+  "checks": {},
+  "warnings": [],
+  "blockers": [
+    "operation_budget_template_mismatch: operation=remotion:still required=REMOTION_RENDER provided=READ_ONLY"
+  ],
+  "decision": "BLOCKED_BUDGET_INVALID",
+  "exit_code": 7
+}

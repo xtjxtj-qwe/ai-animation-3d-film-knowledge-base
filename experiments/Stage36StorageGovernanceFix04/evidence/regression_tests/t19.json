@@ -1,0 +1,55 @@
+{
+  "id": "T19",
+  "name": "Real postcheck on guarded T06 run reports process compliance and clean final state separately (honest violation reporting preserved when T06 hit shared-host npm interference)",
+  "classification": "REAL_G_DRIVE_POSTCHECK",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=0 ok=True run_status=OK process_compliant=True final_root=3417487342 t06_shared_host_npm_interference_only=False"
+  ],
+  "failures": [],
+  "details": {
+    "postcheck_exit": 0,
+    "postcheck_ok": true,
+    "t06_shared_host_npm_interference_only": false,
+    "process_compliance": {
+      "run_status": "OK",
+      "peak_project_root_bytes": 3416922523,
+      "peak_worktree_bytes": 107823176,
+      "hard_limit_respected": true,
+      "warning_triggered": true,
+      "external_write_clean": true,
+      "cache_policy_clean": true,
+      "process_compliant": true,
+      "warning_only": true
+    },
+    "final_checks": {
+      "final_root_below_warning": false,
+      "final_root_below_hard": true,
+      "g_free_at_least_min": true,
+      "remotion_forbidden_caches_absent": true,
+      "external_new_violations_zero": true,
+      "process_hard_limit_respected": true,
+      "process_compliant": true,
+      "working_directory_inside_project": true
+    },
+    "final_sizes": {
+      "project_root_bytes": 3417487342,
+      "project_root_files": 52385,
+      "worktree_bytes": 108387995,
+      "worktree_files": 2698,
+      "tasktmp_exists": true
+    },
+    "g_free": {
+      "allowed_drive": "G:",
+      "free_bytes": 25280573440,
+      "min_required_bytes": 10000000000,
+      "ok": true
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/t19_postcheck_real_t06_run.json",
+    "experiments/Stage36StorageGovernanceFix04/evidence/regression_tests/t06_c_drive_npm_logs_interference_attribution.json"
+  ],
+  "recorded_at_utc": "2026-12-21T16:39:38.706Z"
+}

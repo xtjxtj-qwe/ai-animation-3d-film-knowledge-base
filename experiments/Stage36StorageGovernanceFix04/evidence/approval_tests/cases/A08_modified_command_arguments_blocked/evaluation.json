@@ -1,0 +1,90 @@
+{
+  "schema": "stage36.storage_governance.fix04_approval_case.v1",
+  "case_id": "A08_modified_command_arguments_blocked",
+  "description": "approval signed for different command arguments is blocked by arguments hash mismatch before child start",
+  "classification": "CRYPTOGRAPHIC_NEGATIVE_PRELAUNCH",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "expected": {
+    "exit_code": 3,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "approval_valid": false,
+    "reason_contains": [
+      "approval_arguments_hash_mismatch"
+    ]
+  },
+  "actual": {
+    "exit_code": 3,
+    "timed_out": false,
+    "duration_ms": 2237.9,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "run_dir_created": false,
+    "events_log_present": false,
+    "parsed_status": "BLOCKED_BY_PREFLIGHT",
+    "parsed_reason": "",
+    "approval_reason": "approval_arguments_hash_mismatch",
+    "approval_valid": false,
+    "budget_decision": "BLOCKED_WARNING_HIGH_OCCUPANCY",
+    "identity_authentication": {
+      "verified": true,
+      "reason": null,
+      "authentication_method": "digital_signature_pinned_public_key",
+      "trusted_key_configured": true,
+      "approver_identity": "controlled-fixture-rsa-approver",
+      "public_key_fingerprint": "e9ad9d06e7454967f534ff4d5e016803a030232d53c811584e9506a526495e6c",
+      "signature_algorithm": "RSA-SHA256-PKCS1",
+      "signature_verified": true,
+      "legacy_unsigned_approval_accepted": false
+    },
+    "operation_authorization": {
+      "verified": false,
+      "reason": "approval_arguments_hash_mismatch",
+      "operation": "remotion:compositions",
+      "approved_operation": "remotion:compositions",
+      "budget_profile": "REMOTION_COMPOSITIONS",
+      "required_budget_template": "REMOTION_COMPOSITIONS",
+      "approved_required_budget_template": "REMOTION_COMPOSITIONS",
+      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04",
+      "policy_version": "3.0.0",
+      "approval_version": "fix04-1",
+      "controlled_validation_scope": "controlled_validation",
+      "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "actual_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "approved_arguments_hash": "sha256:872a4564bfbe4d29ead871b62f7a5aeb4d11ca9c3b5e2a186cda73febc1d834c",
+      "actual_arguments_hash": "sha256:acb8249738ca21fe1104aeeb462b2fd26ca35205ed2fa287e9bf09ce9cab2b44",
+      "nonce": "21c9d1290afc4916bb8a278297117f56",
+      "valid_window_ok": true,
+      "not_before_utc": "2026-12-21T15:58:49.132Z",
+      "expires_utc": "2026-12-21T16:08:49.132Z",
+      "replay_ok": true
+    },
+    "capacity_budget": {
+      "verified": false,
+      "reason": "not_evaluated",
+      "projected_root_bytes": 83886926,
+      "maximum_project_size_bytes": 3400000000,
+      "maximum_run_directory_bytes": 100000000,
+      "maximum_run_directory_bytes_limit": 134217728,
+      "warning_bytes": 1035,
+      "hard_limit_bytes": 3500000000,
+      "budget_expected_total_bytes": 83886080
+    },
+    "replay_protection": {
+      "checked": true,
+      "consumed": false,
+      "ledger_dir": "G:\\mywork\\AI\\Project\\AI���붯����3DӰ������֪ʶ��\\.worktrees\\stage36-storage-governance-fix-04\\.tasktmp\\fix04-approval-tests\\modified-command-arguments\\project\\.storage-governance-runtime\\approval-ledger",
+      "reason": null
+    },
+    "preflight_blockers": "warning_line_reached_for_high_occupancy_operation: current=846 projected=83886926 warning=1035 approval_reason=approval_arguments_hash_mismatch"
+  },
+  "checks": [
+    "exit_code=3 child_started=False probe_marker=False run_dir_created=False events_log=False",
+    "approval.reason=approval_arguments_hash_mismatch approval.valid=False budget_profile=REMOTION_COMPOSITIONS required=REMOTION_COMPOSITIONS bd=BLOCKED_WARNING_HIGH_OCCUPANCY"
+  ],
+  "failures": [],
+  "evidence_dir": "experiments/Stage36StorageGovernanceFix04/evidence/approval_tests/cases/A08_modified_command_arguments_blocked",
+  "recorded_at_utc": "2026-12-21T15:58:51.438Z"
+}

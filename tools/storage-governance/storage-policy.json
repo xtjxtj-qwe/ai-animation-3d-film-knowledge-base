@@ -1,7 +1,7 @@
 {
-  "schema": "stage36.storage_governance.policy.v2",
-  "policy_version": "2.1.0",
-  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-03",
+  "schema": "stage36.storage_governance.policy.v3",
+  "policy_version": "3.0.0",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04",
   "project_root_hint": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
   "allowed_drive": "G:",
   "budgets": {
@@ -56,8 +56,8 @@
     }
   },
   "budget_policy": {
-    "version": "2.1.0",
-    "policy_version": "2.1.0",
+    "version": "3.0.0",
+    "policy_version": "3.0.0",
     "require_explicit_budget": true,
     "approval_only_for_controlled_validation": true,
     "operation_required_templates": {
@@ -66,11 +66,63 @@
       "remotion:compositions": "REMOTION_COMPOSITIONS"
     },
     "approval_policy": {
+      "protocol_version": "fix04-1",
+      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04",
       "controlled_validation_only": true,
       "allow_real_context_controlled_validation": true,
       "real_context_allowed_operations": ["remotion:compositions"],
       "required_real_context_validation_scope": "controlled_validation",
-      "note": "Warning-line high-occupancy approvals require an explicit project-internal approval JSON. Real-context approval is limited by policy to the whitelisted controlled-validation operations and requires validation_scope=controlled_validation; hard limit can never be overridden."
+      "require_digital_signature": true,
+      "allow_legacy_unsigned_approvals": false,
+      "fail_closed_without_trusted_public_key": true,
+      "allowed_signature_algorithms": ["RSA-SHA256-PKCS1", "ECDSA-P256-SHA256"],
+      "signed_fields": [
+        "approval_id",
+        "approval_version",
+        "task_id",
+        "policy_version",
+        "approver_identity",
+        "approval_timestamp",
+        "expiration_timestamp",
+        "approved_operation",
+        "required_budget_template",
+        "maximum_project_size_bytes",
+        "maximum_run_directory_bytes",
+        "controlled_validation_scope",
+        "approved_command_hash",
+        "approved_arguments_hash",
+        "nonce",
+        "public_key_fingerprint",
+        "signature_algorithm"
+      ],
+      "required_fields": [
+        "approval_id",
+        "approval_version",
+        "task_id",
+        "policy_version",
+        "approver_identity",
+        "approval_timestamp",
+        "expiration_timestamp",
+        "approved_operation",
+        "required_budget_template",
+        "maximum_project_size_bytes",
+        "maximum_run_directory_bytes",
+        "controlled_validation_scope",
+        "approved_command_hash",
+        "approved_arguments_hash",
+        "nonce",
+        "public_key_fingerprint",
+        "signature_algorithm",
+        "signature"
+      ],
+      "trusted_public_keys": [],
+      "trusted_public_keys_note": "FAIL-CLOSED BY DEFAULT. No trusted user public key is pinned in FIX-04 because the current Windows environment has no user code-signing certificate/private key in Cert:\\CurrentUser\\My and FIX-04 is prohibited from creating certificates or private keys. The user must initialize a user certificate, pin its SubjectPublicKeyInfo (SPKI) public key + SHA-256 fingerprint + identity here, and sign approvals interactively using tools/storage-governance/sign-controlled-approval.ps1. Never store a private key in Git or any project file.",
+      "max_clock_skew_seconds": 300,
+      "max_validity_seconds": 3600,
+      "maximum_run_directory_bytes_limit": 134217728,
+      "replay_ledger_subdir": "approval-ledger",
+      "replay_protection_note": "Single-use approval_id + nonce consumption markers live under <runtime_root>/approval-ledger inside the G-drive project/worktree runtime root. Reuse or replay of an approval_id or nonce is rejected before child launch. Ledger scope is the active project/worktree runtime root.",
+      "note": "FIX-04 identity authentication + operation authorization + capacity budget are three independent checks. Approval JSON is not an authorization credential; only a signature verified with a public key pinned in trusted_public_keys is authentic. Legacy unsigned FIX-03 approval JSON is rejected. Real-context approval is limited to whitelisted controlled-validation operations and requires controlled_validation_scope=controlled_validation; hard limit can never be overridden."
     },
     "templates": {
       "READ_ONLY": {

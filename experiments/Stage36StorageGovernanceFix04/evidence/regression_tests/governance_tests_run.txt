@@ -1,0 +1,43 @@
+[2026-12-21T16:37:56.829Z] harness_started wt=G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-storage-governance-fix-04 evidence=G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-storage-governance-fix-04\experiments\Stage36StorageGovernanceFix04\evidence\regression_tests testRoot=G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-storage-governance-fix-04\.tasktmp\governance-tests original_npm_config_cache=C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\.cache\node\npm-cache
+[2026-12-21T16:37:59.404Z] T01 Normal real preflight on G drive with mandatory READ_ONLY budget (policy-consistent OK/WARNING_ALLOWED) => PASS
+[2026-12-21T16:37:59.718Z] T02 Invalid working directory and unauthorized project-root override rejected => PASS
+[2026-12-21T16:37:59.912Z] T03 G free-space below minimum blocks (controlled fixture: min threshold = actual free + 1) => PASS
+[2026-12-21T16:38:00.206Z] T04 Warning-line check blocks high-occupancy and allows low-occupancy with warning (controlled fixture thresholds) => PASS
+[2026-12-21T16:38:00.512Z] T05 Hard-limit blocks current and projected overflow before child launch (controlled fixture thresholds) => PASS
+[2026-12-21T16:38:19.320Z] T06 TEMP/TMP/npm cache/npm logs/tool cache redirected to project run directory before child launch => PASS
+[2026-12-21T16:38:39.740Z] T07 Real npm config query via guard redirects npm cache/logs and leaves original C-drive npm _logs untouched by this guarded query (unrelated concurrent npm jobs attributed separately) => PASS
+[2026-12-21T16:38:45.725Z] T08 Remotion wrapper fixes system Chrome, disables bundle cache, sets render gl/concurrency and rejects nothing valid => PASS
+[2026-12-21T16:38:46.077Z] T09 Remotion wrapper rejects forbidden browser/cache/gl/concurrency overrides with exit 30 before child launch => PASS
+[2026-12-21T16:38:46.230Z] T10 Real Remotion compositions through wrapper uses system Chrome, bundle-cache=false, leaves no forbidden cache, zero external writes => PASS
+[2026-12-21T16:38:50.195Z] T11 Runtime watchdog detects and terminates Remotion forbidden cache growth (controlled cache-leak fixture) => PASS
+[2026-12-21T16:38:53.979Z] T12 Simulated external root write triggers immediate termination, evidence, and no auto-deletion => PASS
+[2026-12-21T16:38:59.176Z] T13 Timeout termination kills child, preserves complete incremental event log and run summary, clears active marker => PASS
+[2026-12-21T16:39:01.702Z] T14 Child non-zero exit code propagates, env redirects are removed and caller environment restored in finally => PASS
+[2026-12-21T16:39:08.573Z] T15A Runtime peak crosses scaled warning line while final size is back below warning; postcheck reports process warning separately from final state => PASS
+[2026-12-21T16:39:09.342Z] T15B Postcheck refuses to let small final size mask a 3.6GB process peak (synthetic run-metadata fixture, logic only) => PASS
+[2026-12-21T16:39:09.729Z] T16 Concurrent live run marker blocks high-occupancy preflight and warns low-occupancy preflight => PASS
+[2026-12-21T16:39:09.859Z] T17 Worktree-outside-root detection works on fixture and reports zero outside worktrees for real project => PASS
+[2026-12-21T16:39:20.249Z] T18 Full read-only external scan finds zero project-related new files on non-G drives, temp roots and npm caches => PASS
+[2026-12-21T16:39:38.710Z] T19 Real postcheck on guarded T06 run reports process compliance and clean final state separately (honest violation reporting preserved when T06 hit shared-host npm interference) => PASS
+[2026-12-21T16:39:42.382Z] T20 Runtime hard-limit crossing terminates child with exit 2 and complete evidence (controlled fixture thresholds) => PASS
+[2026-12-21T16:39:42.470Z] T21 Runtime/full-scan spec dynamically covers every actual ready non-G drive root (read-only) => PASS
+[2026-12-21T16:39:44.606Z] T22 Unsafe startup output/config paths outside G project rejected before child launch; safe path allowed => PASS
+[2026-12-21T16:39:48.149Z] T23 Shared-root project-keyword filename change detected and terminated with evidence (G-drive simulation) => PASS
+[2026-12-21T16:39:51.678Z] T24 Filename without project keyword written by controlled target into strict watched root is detected => PASS
+[2026-12-21T16:39:54.898Z] T25 Generic no-keyword file in shared root is preserved as unattributed observation, not violation => PASS
+[2026-12-21T16:40:00.728Z] T26 Unrelated independent process writing generic file to shared root is recorded unattributed, does not trigger violation termination => PASS
+[2026-12-21T16:40:04.899Z] T27 Child process writing external directory is detected, recorded with process tree, and entire tree terminated => PASS
+[2026-12-21T16:40:08.687Z] T28 Target exits leaving detached grandchild: guard detects, terminates lingering child and records evidence => PASS
+[2026-12-21T16:40:15.466Z] T29 Monitoring root unavailable and scan/permission failure terminate with MONITORING_ERROR/22 and recorded errors => PASS
+[2026-12-21T16:40:19.488Z] T30 Post-run external directory audit detects external project-related file written after guarded child exit => PASS
+[2026-12-21T16:40:21.255Z] T31 Mandatory budget enforcement: missing/unknown/negative/malformed/zero-high-occupancy rejected; dependency operation not authorized; child never starts => PASS
+[2026-12-21T16:40:21.489Z] T32 All 9 budget templates defined; budget decision includes all required fields and consistent projections; units are decimal bytes => PASS
+[2026-12-21T16:40:32.763Z] T33 Preflight blocks projected warning high-occupancy, hard limit, G free minimum, worktree peak hard limit, insufficient safety margin => PASS
+[2026-12-21T16:40:39.571Z] T34 Render budget requires width/height/frames/format; formula includes frames+intermediate+cache+temp; wrapper render and still enforce REMOTION_RENDER budget => PASS
+[2026-12-21T16:40:41.236Z] T35 FIX-04 controlled approval: signed approval with pinned public key required; legacy unsigned rejected; wrong operation rejected; hard limit cannot be overridden => PASS
+[2026-12-21T16:40:44.611Z] T36 Small-scale real write inside G fixture under CODE_TEST budget succeeds and records budget, new files and final size => PASS
+[2026-12-21T16:40:50.458Z] T37 Controlled rapid burst crossing hard limit terminates child process tree; termination timing, overshoot, surviving-process and postcheck final-size evidence recorded => PASS
+[2026-12-21T16:43:07.816Z] T38 PowerShell and Blender command entry regression through unified guard with real tool executables, mandatory READ_ONLY budget and real monitoring context => PASS
+[2026-12-21T16:43:58.596Z] T39 Historical protection: main/Stage24/Stage25/Stage35/dependency-install/fix-01/fix-02 refs unchanged; GAP blob unchanged; package files unchanged; worktrees inside G project; tracked diff limited to allowed dirs => PASS
+[2026-12-21T16:43:58.818Z] harness_finished total=40 passed=40 failed=0 results=G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-storage-governance-fix-04\experiments\Stage36StorageGovernanceFix04\evidence\regression_tests\governance_tests_results.json
+[2026-12-21T16:44:33.801Z] test_root_cleanup removed=True bytes=2177482 files=317

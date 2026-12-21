@@ -1,0 +1,14 @@
+{
+  "schema": "stage36.storage_governance.fix04_approval_case.v1",
+  "case_id": "C05_real_policy_fail_closed_static",
+  "description": "real storage-policy.json remains fail-closed: empty trusted_public_keys, digital signature required, legacy unsigned forbidden",
+  "classification": "REAL_POLICY_STATIC_VERIFICATION",
+  "mode": "static-policy",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "real_policy_trusted_public_keys_count=0 require_digital_signature=True allow_legacy_unsigned_approvals=False fail_closed=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-21T15:59:40.449Z"
+}

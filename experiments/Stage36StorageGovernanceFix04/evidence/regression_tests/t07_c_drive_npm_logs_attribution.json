@@ -1,0 +1,34 @@
+{
+  "captured_at_utc": "2026-12-21T16:38:39.693Z",
+  "c_drive_logs_dir": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+  "guarded_query_title": "npm config get cache",
+  "guarded_query_cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04",
+  "unchanged": false,
+  "changed_files": [
+    "2026-12-21T16_38_35_667Z-debug-0.log",
+    "2026-12-21T16_31_59_484Z-debug-0.log"
+  ],
+  "our_query_changed_logs": [],
+  "unrelated_concurrent_npm_changes": [
+    {
+      "file": "2026-12-21T16_38_35_667Z-debug-0.log",
+      "after_bytes": 0,
+      "title": "npm exec tsc --noEmit",
+      "argv": "\"exec\" \"--\" \"tsc\" \"--noEmit\"",
+      "cwd": ""
+    }
+  ],
+  "unrelated_concurrent_npm_log_rotation": [
+    {
+      "file": "2026-12-21T16_31_59_484Z-debug-0.log",
+      "before_bytes": 1555,
+      "before_mtime_ticks": 639334675306733489,
+      "reason": "removed_by_concurrent_npm_log_cleaning_max_logs_rotation"
+    }
+  ],
+  "unattributed_changed_logs": [],
+  "guard_status": "OK",
+  "guard_external_write_violations": [],
+  "guard_shared_host_interference_only": false,
+  "classification_rule": "a C-drive log file counts as leakage from the guarded query only when its verbose title/argv/cwd identify our exact guarded npm config get cache invocation with cwd at this worktree; unrelated concurrent npm jobs from other projects and their max-logs rotation are recorded separately as shared-host interference, never counted as pass-by-silence"
+}

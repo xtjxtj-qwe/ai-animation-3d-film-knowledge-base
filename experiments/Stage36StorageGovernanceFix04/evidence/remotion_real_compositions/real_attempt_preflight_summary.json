@@ -1,0 +1,31 @@
+{
+  "schema": "stage36.storage_governance.fix04.real_preflight_attempt.v1",
+  "captured_at_utc": "2026-12-21T16:25:50.761Z",
+  "invocation": [
+    "-NoProfile",
+    "-File",
+    "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\tools\\storage-governance\\storage-preflight.ps1",
+    "-WorkingDirectory",
+    "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04",
+    "-Operation",
+    "remotion:compositions",
+    "-Command",
+    "node",
+    "-Arguments",
+    "x",
+    "-BudgetProfile",
+    "REMOTION_COMPOSITIONS",
+    "-RunId",
+    "fix04-real-compositions-prelaunch-attempt",
+    "-OutputJson",
+    "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-04\\experiments\\Stage36StorageGovernanceFix04\\evidence\\remotion_real_compositions\\real_preflight_without_approval.json"
+  ],
+  "exit_code": 2,
+  "decision": "BLOCKED_HARD_LIMIT",
+  "blockers": [
+    "hard_limit_reached_or_projected: current_root=3420603380 projected_root=3504489460 worktree=111504033 projected_worktree=195390113 hard=3500000000 worktree_hard=3500000000"
+  ],
+  "child_started": false,
+  "real_signed_approval_file_provided": false,
+  "note": "Read-only real-context preflight attempt; no approval file and no child launched. Real compositions execution remains NOT_RUN because no trusted user public key/certificate exists and real projection exceeds hard limit."
+}

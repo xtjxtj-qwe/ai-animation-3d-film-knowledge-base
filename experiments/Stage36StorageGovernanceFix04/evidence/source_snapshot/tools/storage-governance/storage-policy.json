@@ -1,0 +1,338 @@
+{
+  "schema": "stage36.storage_governance.policy.v3",
+  "policy_version": "3.0.0",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04",
+  "project_root_hint": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "allowed_drive": "G:",
+  "budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 10000000000,
+    "long_term_target_low_bytes": 300000000,
+    "long_term_target_high_bytes": 1000000000,
+    "long_term_hard_limit_bytes": 1200000000,
+    "units_note": "All thresholds are decimal bytes. 3.2 GB = 3,200,000,000 bytes; 3.5 GB = 3,500,000,000 bytes; 10 GB = 10,000,000,000 bytes. 1 GiB = 1,073,741,824 bytes; reports distinguish GB (decimal) from GiB."
+  },
+  "runtime": {
+    "runtime_root_rel": ".storage-governance-runtime",
+    "runs_subdir": "runs",
+    "active_runs_subdir": "active-runs",
+    "monitor_interval_ms": 1000,
+    "min_monitor_interval_ms": 200,
+    "drive_shallow_scan_every_n_ticks": 10,
+    "high_occupancy_expected_bytes": 100000000,
+    "frame_estimate_bytes": 350000,
+    "default_cache_estimate_bytes": 0,
+    "max_external_scan_hits": 0,
+    "log_tail_chars": 2000
+  },
+  "environment": {
+    "temp_subdir": "temp",
+    "npm_cache_subdir": "npm-cache",
+    "npm_logs_subdir": "npm-logs",
+    "xdg_cache_subdir": "cache",
+    "pip_cache_subdir": "tools-cache",
+    "browser_cache_subdir": "browser-cache",
+    "python_dont_write_bytecode": "1",
+    "npm_config": {
+      "fund": "false",
+      "audit": "false",
+      "update_notifier": "false",
+      "prefer_offline": "true",
+      "logs_max": "10"
+    },
+    "extra_redirects": {
+      "PUPPETEER_CACHE_DIR": "browser-cache",
+      "PUPPETEER_HOME": "cache",
+      "PLAYWRIGHT_BROWSERS_PATH": "browser-cache",
+      "REMOTION_TEMP_DIR": "temp",
+      "npm_config_devdir": "cache"
+    },
+    "skip_download_env": {
+      "PUPPETEER_SKIP_DOWNLOAD": "1",
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+    }
+  },
+  "budget_policy": {
+    "version": "3.0.0",
+    "policy_version": "3.0.0",
+    "require_explicit_budget": true,
+    "approval_only_for_controlled_validation": true,
+    "operation_required_templates": {
+      "remotion:render": "REMOTION_RENDER",
+      "remotion:still": "REMOTION_RENDER",
+      "remotion:compositions": "REMOTION_COMPOSITIONS"
+    },
+    "approval_policy": {
+      "protocol_version": "fix04-1",
+      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04",
+      "controlled_validation_only": true,
+      "allow_real_context_controlled_validation": true,
+      "real_context_allowed_operations": ["remotion:compositions"],
+      "required_real_context_validation_scope": "controlled_validation",
+      "require_digital_signature": true,
+      "allow_legacy_unsigned_approvals": false,
+      "fail_closed_without_trusted_public_key": true,
+      "allowed_signature_algorithms": ["RSA-SHA256-PKCS1", "ECDSA-P256-SHA256"],
+      "signed_fields": [
+        "approval_id",
+        "approval_version",
+        "task_id",
+        "policy_version",
+        "approver_identity",
+        "approval_timestamp",
+        "expiration_timestamp",
+        "approved_operation",
+        "required_budget_template",
+        "maximum_project_size_bytes",
+        "maximum_run_directory_bytes",
+        "controlled_validation_scope",
+        "approved_command_hash",
+        "approved_arguments_hash",
+        "nonce",
+        "public_key_fingerprint",
+        "signature_algorithm"
+      ],
+      "required_fields": [
+        "approval_id",
+        "approval_version",
+        "task_id",
+        "policy_version",
+        "approver_identity",
+        "approval_timestamp",
+        "expiration_timestamp",
+        "approved_operation",
+        "required_budget_template",
+        "maximum_project_size_bytes",
+        "maximum_run_directory_bytes",
+        "controlled_validation_scope",
+        "approved_command_hash",
+        "approved_arguments_hash",
+        "nonce",
+        "public_key_fingerprint",
+        "signature_algorithm",
+        "signature"
+      ],
+      "trusted_public_keys": [],
+      "trusted_public_keys_note": "FAIL-CLOSED BY DEFAULT. No trusted user public key is pinned in FIX-04 because the current Windows environment has no user code-signing certificate/private key in Cert:\\CurrentUser\\My and FIX-04 is prohibited from creating certificates or private keys. The user must initialize a user certificate, pin its SubjectPublicKeyInfo (SPKI) public key + SHA-256 fingerprint + identity here, and sign approvals interactively using tools/storage-governance/sign-controlled-approval.ps1. Never store a private key in Git or any project file.",
+      "max_clock_skew_seconds": 300,
+      "max_validity_seconds": 3600,
+      "maximum_run_directory_bytes_limit": 134217728,
+      "replay_ledger_subdir": "approval-ledger",
+      "replay_protection_note": "Single-use approval_id + nonce consumption markers live under <runtime_root>/approval-ledger inside the G-drive project/worktree runtime root. Reuse or replay of an approval_id or nonce is rejected before child launch. Ledger scope is the active project/worktree runtime root.",
+      "note": "FIX-04 identity authentication + operation authorization + capacity budget are three independent checks. Approval JSON is not an authorization credential; only a signature verified with a public key pinned in trusted_public_keys is authentic. Legacy unsigned FIX-03 approval JSON is rejected. Real-context approval is limited to whitelisted controlled-validation operations and requires controlled_validation_scope=controlled_validation; hard limit can never be overridden."
+    },
+    "templates": {
+      "READ_ONLY": {
+        "budget_method": "fixed",
+        "executable": true,
+        "high_occupancy": false,
+        "default_expected_additional_bytes": 1048576,
+        "min_expected_additional_bytes": 0,
+        "max_expected_additional_bytes": 0,
+        "safety_margin_bytes": 8388608,
+        "min_safety_margin_bytes": 8388608,
+        "description": "Near-zero budget for read-only commands; expected may be 0, default 1 MiB, safety margin 8 MiB."
+      },
+      "CODE_TEST": {
+        "budget_method": "fixed",
+        "executable": true,
+        "high_occupancy": false,
+        "default_expected_additional_bytes": 33554432,
+        "min_expected_additional_bytes": 1,
+        "max_expected_additional_bytes": 0,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "description": "Code/test commands; default 32 MiB expected, 16 MiB safety margin."
+      },
+      "SMALL_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "estimated_cache_bytes": 33554432,
+        "estimated_temp_bytes": 33554432,
+        "intermediate_factor": 1.5,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Small render formula using width, height, frames, format, cache policy and intermediate estimate."
+      },
+      "MEDIUM_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 33554432,
+        "min_safety_margin_bytes": 33554432,
+        "estimated_cache_bytes": 134217728,
+        "estimated_temp_bytes": 134217728,
+        "intermediate_factor": 2.0,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Medium render formula with larger cache/temp estimates."
+      },
+      "LARGE_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 67108864,
+        "min_safety_margin_bytes": 67108864,
+        "estimated_cache_bytes": 536870912,
+        "estimated_temp_bytes": 536870912,
+        "intermediate_factor": 2.0,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Large render formula; expected to be blocked at current project headroom unless separately approved controlled validation."
+      },
+      "BLENDER_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 33554432,
+        "min_safety_margin_bytes": 33554432,
+        "estimated_cache_bytes": 134217728,
+        "estimated_temp_bytes": 134217728,
+        "intermediate_factor": 2.0,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Blender render formula requiring explicit width/height/frames/format; not run in fix-02."
+      },
+      "REMOTION_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "estimated_cache_bytes": 33554432,
+        "estimated_temp_bytes": 33554432,
+        "intermediate_factor": 1.5,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Remotion render/still formula; bundle cache is fixed false and not counted as enabled cache. Width, height, frames (or duration_seconds+fps), format, estimated_cache_bytes and estimated_temp_bytes are mandatory and validated before launch."
+      },
+      "REMOTION_COMPOSITIONS": {
+        "budget_method": "fixed",
+        "executable": true,
+        "high_occupancy": true,
+        "default_expected_additional_bytes": 67108864,
+        "min_expected_additional_bytes": 60000000,
+        "max_expected_additional_bytes": 0,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "calibration": {
+          "evidence_source": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/run.json",
+          "fix02_run_id": "remotion-compositions-fix02-real-02",
+          "measured_run_dir_peak_bytes": 46996659,
+          "measured_project_root_growth_peak_bytes": 53724109,
+          "default_expected_headroom_over_measured_peak_bytes": 13384755,
+          "default_total_expected_plus_safety_bytes": 83886080,
+          "default_total_headroom_over_measured_peak_bytes": 30161971,
+          "minimum_total_with_min_safety_bytes": 76777216,
+          "method": "Calibrated fixed budget: default expected 64 MiB covers the FIX-02 measured project-root growth peak (53,724,109 B) by 1.249x; 16 MiB safety margin makes total 83,886,080 B (1.561x peak). Lower bound 60,000,000 B still exceeds measured peak even with minimum safety margin.",
+          "note": "Compositions is NOT a read-only operation: it launches system Chrome, bundles/loads the project and writes temp/runtime files. Because current project root is above the 3.2 GB warning threshold, high_occupancy=true triggers warning-line blocking unless a whitelisted controlled-validation approval record is provided."
+        },
+        "description": "Remotion compositions fixed calibrated budget; no READ_ONLY default. Covers FIX-02 measured run-dir peak 46,996,659 B and project-root growth peak 53,724,109 B with default 67,108,864 B expected + 16,777,216 B safety = 83,886,080 B total."
+      },
+      "DEPENDENCY_OPERATION": {
+        "budget_method": "fixed",
+        "executable": false,
+        "high_occupancy": true,
+        "default_expected_additional_bytes": 1073741824,
+        "min_expected_additional_bytes": 1,
+        "max_expected_additional_bytes": 0,
+        "safety_margin_bytes": 134217728,
+        "min_safety_margin_bytes": 134217728,
+        "description": "Policy definition only; dependency installation is NOT_RUN / NOT_AUTHORIZED in fix-02."
+      }
+    }
+  },
+  "remotion": {
+    "browser_executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "browser_version_verified": "Google Chrome 159.0.8154.108",
+    "gl": "angle",
+    "concurrency": 1,
+    "bundle_cache": false,
+    "forbid_browser_download": true,
+    "installed_project_rel": ".worktrees/stage36-dependency-installation-01/experiments/Stage36PipelineValidation/src/remotion",
+    "project_rel": "experiments/Stage36PipelineValidation/src/remotion",
+    "cli_rel": "node_modules/@remotion/cli/remotion-cli.js",
+    "expected_remotion_version": "4.0.550",
+    "forbidden_cache_dirs_rel": [
+      "node_modules/.remotion",
+      "node_modules/.cache"
+    ],
+    "subcommands_with_browser": [
+      "compositions",
+      "render",
+      "still",
+      "studio"
+    ],
+    "forbidden_arg_prefixes": [
+      "--browser-executable",
+      "--bundle-cache",
+      "--chrome-mode",
+      "--binaries-directory",
+      "--gl",
+      "--concurrency",
+      "--config"
+    ]
+  },
+  "external_guard": {
+    "project_terms": [
+      "stage36",
+      "storage-governance",
+      "storage-governance-fix",
+      "stage36storagegovernance",
+      "ai-animation-3d-film-knowledge-base"
+    ],
+    "runtime_terms": [
+      "remotion",
+      "headless-shell",
+      "chrome-headless",
+      "puppeteer",
+      "playwright"
+    ],
+    "candidate_watch_dirs": [
+      "${USERPROFILE}\\AppData\\Local\\Temp",
+      "${USERPROFILE}\\Desktop",
+      "${USERPROFILE}\\Downloads",
+      "${USERPROFILE}\\Documents",
+      "${LOCALAPPDATA}\\npm-cache",
+      "${APPDATA}\\npm-cache",
+      "${LOCALAPPDATA}\\remotion",
+      "${USERPROFILE}\\.cache\\remotion"
+    ],
+    "watch_temp_roots": [
+      "C:\\Users\\lms89\\AppData\\Local\\Temp",
+      "E:\\Temp",
+      "D:\\WorkBuddyData"
+    ],
+    "shallow_scan_drives": [
+      "C:\\",
+      "D:\\",
+      "E:\\",
+      "F:\\"
+    ],
+    "watch_temp_depth": 3,
+    "explicit_scan_depth": 4,
+    "shallow_scan_depth": 2,
+    "runtime_non_g_drive_depth": 1,
+    "runtime_drive_scan_every_n_ticks": 10,
+    "runtime_shared_root_poll_every_n_ticks": 3,
+    "controlled_fixture_include_non_g_drives": false,
+    "startup_output_and_config_flags": [
+      "--output",
+      "-o",
+      "--out",
+      "--out-dir",
+      "--output-dir",
+      "--download-dir",
+      "--cache-dir",
+      "--config",
+      "--user-data-dir",
+      "--log",
+      "--logs",
+      "--log-dir",
+      "--target-dir",
+      "--backup-dir"
+    ],
+    "monitoring_note": "Runtime monitoring is polling plus post-exit reconciliation; it is NOT an OS-level filesystem sandbox or hard quota. All actual ready non-allowed drive roots are included in production contexts. Shared temp/user roots attribute files only by project terms or strict explicitly registered roots; unattributed files are preserved as observations and never auto-deleted."
+  }
+}
