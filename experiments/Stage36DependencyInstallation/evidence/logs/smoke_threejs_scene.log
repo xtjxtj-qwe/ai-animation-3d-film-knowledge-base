@@ -1,0 +1,6 @@
+$ C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node\node.exe --input-type=module -e import * as THREE from 'three';const scene=new THREE.Scene();const mesh=new THREE.Mesh(new THREE.BoxGeometry(1,1,1), new THREE.MeshStandardMaterial({color:0xf28b30}));scene.add(mesh); const box=new THREE.Box3().setFromObject(mesh); mesh.rotation.y=0.25;console.log(JSON.stringify({threeRevision:THREE.REVISION,sceneChildren:scene.children.length,geometryType:mesh.geometry.type,positionVertices:mesh.geometry.attributes.position.count,boxSize:box.getSize(new THREE.Vector3()).toArray(),rotationY:mesh.rotation.y}));
+exit_code=0 duration_seconds=0.274
+--- stdout ---
+{"threeRevision":"160","sceneChildren":1,"geometryType":"BoxGeometry","positionVertices":24,"boxSize":[1,1,1],"rotationY":0.25}
+
+--- stderr ---

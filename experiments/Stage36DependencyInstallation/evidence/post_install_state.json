@@ -1,0 +1,222 @@
+{
+  "schema": "stage36.dependency_installation.post_state.v1",
+  "task": "TASK-STAGE36-DEPENDENCY-INSTALLATION-AND-ENVIRONMENT-VALIDATION-01",
+  "phase": "post",
+  "generated_at_utc": "2026-12-21T11:45:20Z",
+  "paths": {
+    "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+    "worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01",
+    "remotion_project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+    "delivery_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation",
+    "tasktmp": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp"
+  },
+  "git": {
+    "branch": "audit/stage36-dependency-installation-01",
+    "head_sha": "1c50140e18859b40b95690c40bcbe2b92e66b815",
+    "status_short": [
+      "?? .tasktmp/",
+      "?? experiments/Stage36DependencyInstallation/"
+    ],
+    "baseline_branch": "audit/stage36-license-dependency-fix-01",
+    "expected_baseline_sha": "1c50140e18859b40b95690c40bcbe2b92e66b815",
+    "remote_refs_expected": {
+      "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+      "archive/stage24-bridge-foundation-01": "7d619ea0531f01777b3410d651f2c0c25429edde",
+      "archive/stage25-bridge-foundation-01": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "archive/stage35-ero-07": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "audit/stage36-license-dependency-fix-01": "1c50140e18859b40b95690c40bcbe2b92e66b815"
+    },
+    "remote_refs_actual": {
+      "archive/stage24-bridge-foundation-01": "7d619ea0531f01777b3410d651f2c0c25429edde",
+      "archive/stage25-bridge-foundation-01": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+      "archive/stage35-ero-07": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+      "audit/stage36-license-dependency-fix-01": "1c50140e18859b40b95690c40bcbe2b92e66b815",
+      "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f"
+    },
+    "remote_refs_match_protected": true,
+    "remote_refs_ls_remote_exit_code": 0,
+    "gap_blob_sha_baseline": "52e0a76c14e92b07e28a952386e2eae87e7d181f",
+    "gap_blob_sha_head": "52e0a76c14e92b07e28a952386e2eae87e7d181f"
+  },
+  "tools": {
+    "node_version": "v22.23.2",
+    "node_version_exit_code": 0,
+    "node_executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+    "npm_version": "10.9.8",
+    "npm_version_exit_code": 0,
+    "npm_executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\npm.cmd",
+    "python_version": "Python 3.13.16",
+    "git_version": "git version 2.56.0.windows.3",
+    "blender_version": "Blender 4.5.10 LTS",
+    "blender_version_exit_code": 0,
+    "ffmpeg_version": "ffmpeg version 9.1-full_build-www.gyan.dev Copyright (c) 2000-2026 the FFmpeg developers",
+    "ffmpeg_version_exit_code": 0,
+    "chrome_version": "Google Chrome 159.0.8154.108",
+    "chrome_version_exit_code": 0,
+    "npm_registry_config": "https://registry.npmmirror.com/",
+    "npm_cache_config_effective_for_this_script": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp\\npm-cache"
+  },
+  "package_files": {
+    "package.json": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\package.json",
+      "exists": true,
+      "bytes": 1053,
+      "sha256": "9f26836f690b81ae8794c3823e7c07b8b7e604910ae6a445d39171274731583c"
+    },
+    "package-lock.json": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\package-lock.json",
+      "exists": true,
+      "bytes": 156631,
+      "sha256": "038fdccdc5d874c60fb6a827136544c492bd769e5e7ecf4fe83c9cecf5ae70b5"
+    },
+    ".node-version": {
+      "exists": true,
+      "content": "22.23.2"
+    },
+    ".npmrc": {
+      "exists": true,
+      "content": "engine-strict=true\nfund=false\naudit=false\nupdate-notifier=false"
+    },
+    "lock_summary": {
+      "lockfileVersion": 3,
+      "packages_including_root": 317,
+      "non_root_package_entries": 316,
+      "resolved_hosts": {
+        "registry.npmmirror.com": 316
+      },
+      "root_package": {
+        "name": "stage36-pipeline-validation-remotion",
+        "version": "1.0.0",
+        "dependencies": {
+          "@react-three/fiber": "8.18.0",
+          "@remotion/cli": "4.0.550",
+          "@remotion/renderer": "4.0.550",
+          "@remotion/three": "4.0.550",
+          "react": "18.3.1",
+          "react-dom": "18.3.1",
+          "remotion": "4.0.550",
+          "three": "0.160.0"
+        },
+        "devDependencies": {
+          "@types/react": "18.3.12",
+          "@types/react-dom": "18.3.1",
+          "@types/three": "0.160.0",
+          "typescript": "5.6.3"
+        },
+        "engines": {
+          "node": "22.23.2",
+          "npm": "10.9.8"
+        }
+      }
+    }
+  },
+  "dependencies": {
+    "target_node_modules_exists": true,
+    "target_node_modules_size": {
+      "exists": true,
+      "bytes": 282622938,
+      "files": 17255
+    },
+    "installed_direct_packages": {
+      "remotion": {
+        "version": "4.0.550",
+        "license": "SEE LICENSE IN LICENSE.md"
+      },
+      "@remotion/cli": {
+        "version": "4.0.550",
+        "license": "SEE LICENSE IN LICENSE.md"
+      },
+      "@remotion/renderer": {
+        "version": "4.0.550",
+        "license": "SEE LICENSE IN LICENSE.md"
+      },
+      "@remotion/three": {
+        "version": "4.0.550",
+        "license": "MIT"
+      },
+      "react": {
+        "version": "18.3.1",
+        "license": "MIT"
+      },
+      "react-dom": {
+        "version": "18.3.1",
+        "license": "MIT"
+      },
+      "three": {
+        "version": "0.160.0",
+        "license": "MIT"
+      },
+      "@react-three/fiber": {
+        "version": "8.18.0",
+        "license": "MIT"
+      },
+      "typescript": {
+        "version": "5.6.3",
+        "license": "Apache-2.0"
+      },
+      "@types/react": {
+        "version": "18.3.12",
+        "license": "MIT"
+      },
+      "@types/react-dom": {
+        "version": "18.3.1",
+        "license": "MIT"
+      },
+      "@types/three": {
+        "version": "0.160.0",
+        "license": "MIT"
+      }
+    },
+    "historical_stage36_worktrees_with_node_modules": [
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-pipeline-validation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules"
+    ]
+  },
+  "storage": {
+    "g_free_bytes": 26461618176,
+    "g_free_GB_decimal": 26.462,
+    "g_free_GiB": 24.644,
+    "project_root_size": {
+      "exists": true,
+      "bytes": 3022441076,
+      "files": 45954
+    },
+    "git_dir_size": {
+      "exists": true,
+      "bytes": 824091339,
+      "files": 422
+    },
+    "worktrees_dir_size": {
+      "exists": true,
+      "bytes": 1594117388,
+      "files": 40991
+    },
+    "worktree_size": {
+      "exists": true,
+      "bytes": 371343223,
+      "files": 18579
+    },
+    "remotion_project_size": {
+      "exists": true,
+      "bytes": 282806035,
+      "files": 17266
+    },
+    "tasktmp_size": {
+      "exists": true,
+      "bytes": 1719455,
+      "files": 819
+    },
+    "budgets_bytes": {
+      "worktree_peak_warning_GB_decimal": 3200000000,
+      "worktree_peak_warning_GiB": 3435973836,
+      "worktree_peak_hard_limit_GB_decimal": 3500000000,
+      "worktree_peak_hard_limit_GiB": 3758096384,
+      "long_term_target_low_GB_decimal": 300000000,
+      "long_term_target_high_GB_decimal": 1000000000,
+      "long_term_hard_limit_GB_decimal": 1200000000,
+      "g_free_min_GB_decimal": 10000000000
+    }
+  },
+  "external_project_files_scan": null,
+  "external_scan_note_post": "Task temp under G-drive worktree only; no external write commands were issued. See evidence/external_write_post_check.json for post-task explicit scan."
+}

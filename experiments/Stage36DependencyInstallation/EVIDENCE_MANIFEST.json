@@ -1,0 +1,383 @@
+{
+  "schema": "stage36.dependency_installation.evidence_manifest.v1",
+  "task": "TASK-STAGE36-DEPENDENCY-INSTALLATION-AND-ENVIRONMENT-VALIDATION-01",
+  "generated_at_utc": "2026-12-21T12:03:08Z",
+  "repository": "xtjxtj-qwe/ai-animation-3d-film-knowledge-base",
+  "baseline_branch": "audit/stage36-license-dependency-fix-01",
+  "baseline_sha": "1c50140e18859b40b95690c40bcbe2b92e66b815",
+  "delivery_dir": "experiments/Stage36DependencyInstallation/",
+  "hash_definition": {
+    "algorithm": "SHA-256",
+    "input": "exact raw file bytes on disk (no newline/CRLF normalization, no metadata fields)",
+    "bytes": "exact file size in bytes from stat",
+    "path": "relative to delivery directory, forward-slash separators",
+    "self_reference": "EVIDENCE_MANIFEST.json is excluded from the files array because a file cannot contain its own SHA-256; all other files in the delivery directory are listed.",
+    "task_commit_sha": "Not self-referenced in files; the task commit SHA and remote branch HEAD are reported in the completion message and verified with git ls-remote after push."
+  },
+  "final_status": {
+    "INSTALLATION": "PASS",
+    "ENVIRONMENT": "PASS",
+    "SMOKE_TEST": "PASS",
+    "STORAGE_GOVERNANCE": "FAIL",
+    "HISTORICAL_PROTECTION": "PASS",
+    "STAGE36_WAVE1": "NOT_AUTHORIZED",
+    "storage_governance_note": "Final state is below 3.2GB warning with task temp removed, but transient project-root peak 3.699GB exceeded 3.5GB hard limit during the first Remotion compositions attempt; disclosed and remediated in evidence/remotion_cache_cleanup.json and STORAGE_RECHECK.md."
+  },
+  "required_reports_present": {
+    "README.md": true,
+    "INSTALLATION_REPORT.md": true,
+    "ENVIRONMENT_VALIDATION_REPORT.md": true,
+    "SMOKE_TEST_REPORT.md": true,
+    "STORAGE_RECHECK.md": true,
+    "INSTALLATION_LOG.md": true,
+    "ROLLBACK_INSTRUCTIONS.md": true,
+    "EVIDENCE_MANIFEST.json": true
+  },
+  "files_included_count": 49,
+  "files_total_bytes": 304094,
+  "files": [
+    {
+      "path": "ENVIRONMENT_VALIDATION_REPORT.md",
+      "category": "report",
+      "bytes": 6650,
+      "sha256": "02805525f76d343583e150b3d4ca4eba4d1b2759519e0525b68440db43944ee1",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "INSTALLATION_LOG.md",
+      "category": "report",
+      "bytes": 9220,
+      "sha256": "1562241f84222b2e86a15fb68e8d641101e214223c59a57defb68e72efd913a0",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "INSTALLATION_REPORT.md",
+      "category": "report",
+      "bytes": 9179,
+      "sha256": "8cf701f1418725aecc669535cb7b0a6467ffb1fdc6608b36a5c35e346a5bc412",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "README.md",
+      "category": "report",
+      "bytes": 4342,
+      "sha256": "2a49513e7d3171632660a1d92408af827695ef19c7c0690663d87050885cb728",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "ROLLBACK_INSTRUCTIONS.md",
+      "category": "report",
+      "bytes": 5474,
+      "sha256": "ebe3f9f63f8ea26e99c8de5fec0108a4b916bb4c2f13c530680cd4017b4456de",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "SMOKE_TEST_REPORT.md",
+      "category": "report",
+      "bytes": 8028,
+      "sha256": "acf4e8c23d254a9305348fdee547faabf6ea704e05eb0587970e2f52971daab2",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "STORAGE_RECHECK.md",
+      "category": "report",
+      "bytes": 10188,
+      "sha256": "9d639ff808034cfc14da33890a78834fd29ccc12f19484b2ed93a9b133a3df84",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/environment_checks.json",
+      "category": "evidence_json",
+      "bytes": 23150,
+      "sha256": "60b1ab5b948d453518828bca2023ad0703e7d398aee6b137ff81933af5ce6895",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/external_write_post_check.json",
+      "category": "evidence_json",
+      "bytes": 12131,
+      "sha256": "cff95052aa79acdfbc8cbf72d4b7776162d70a555cbeef428c5490cac7bbe1d5",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/historical_protection.json",
+      "category": "evidence_json",
+      "bytes": 3615,
+      "sha256": "62f5aabacdd2c96348860121bd0819ba32612fd3e47a52d3c5d991175192aa3d",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/blender_smoke.log",
+      "category": "evidence_log",
+      "bytes": 880,
+      "sha256": "ef783fa865b0246e462aa64016bb9475a2c2e8b6e442641965f6f2999d51768a",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/ffmpeg_decode_smoke.log",
+      "category": "evidence_log",
+      "bytes": 250,
+      "sha256": "4859a5521cc5a27990e7155cc48248149ab658fe51305b36e505c0fab64c1b74",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/ffmpeg_min_decode.log",
+      "category": "evidence_log",
+      "bytes": 249,
+      "sha256": "5a93190ad8c7c649d8088489ff06f822244dc22672f05a773d6b6e13abddd09a",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/ffmpeg_min_encode.log",
+      "category": "evidence_log",
+      "bytes": 326,
+      "sha256": "9c69d0649ea252f93a4efd2ca70c8b32cacbe7872464c652ec4a1fd3a3b255ae",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/ffprobe_ffmpeg_smoke.log",
+      "category": "evidence_log",
+      "bytes": 3048,
+      "sha256": "5e0d143644e1e72af8314c0017d7c017f4156ee546e43b0f84179650fd2f4f80",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/ffprobe_smoke.log",
+      "category": "evidence_log",
+      "bytes": 3262,
+      "sha256": "1084187c8f84cf1c421bdf31443f6d1fb43c55cf22e02b4a4ff3a0730c1a31c1",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/node_require_resolve.log",
+      "category": "evidence_log",
+      "bytes": 2360,
+      "sha256": "73093d10037f3bff40df514fce35d4d3ae30bc5d871cbc18135824be49daaf1b",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/npm_ci.log",
+      "category": "evidence_log",
+      "bytes": 29,
+      "sha256": "215e2265e86da315a7140e446dbab919405f688c8d31c9d55bb1dede9df079ba",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/npm_ls_all.log",
+      "category": "evidence_log",
+      "bytes": 22107,
+      "sha256": "247bdad8ee760adfdb7e88a26ba5138ffe23a0b906dc73cf7a6aec95fde1171f",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/npm_ls_depth0.log",
+      "category": "evidence_log",
+      "bytes": 688,
+      "sha256": "92c8afc6045d4adab9c1f18d630148daa7ade2deb3a0b830325da280c84a9cdd",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/remotion_compositions.log",
+      "category": "evidence_log",
+      "bytes": 1827,
+      "sha256": "600588b999ef8ed9785088b36f21af4fb5e32c10e0e7db147664d08b7203db14",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/remotion_compositions_attempt1_headless_shell_fail.log",
+      "category": "evidence_log",
+      "bytes": 3955,
+      "sha256": "b22e7cd90fe3861be2ebf964eeb83b5c584637affbc2f526672a9f7aafb8867f",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/remotion_smoke_render.log",
+      "category": "evidence_log",
+      "bytes": 10516,
+      "sha256": "977b863ce36487e913933326005a517dfd097b6f25141e3c4fc65cb400e6ee7a",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/remotion_versions.log",
+      "category": "evidence_log",
+      "bytes": 914,
+      "sha256": "6a419713c5db17c9c818198fd3cfeabfb1dcaa7a2a70b4dfed00d384a699e308",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/smoke_remotion_three_import.log",
+      "category": "evidence_log",
+      "bytes": 437,
+      "sha256": "bbaca65974849703643f284dac5e352af7f3353b72d452bc9ee7d49637fcb76e",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/smoke_threejs_scene.log",
+      "category": "evidence_log",
+      "bytes": 850,
+      "sha256": "02ccb8fe399697242f45b6f29eb9223af73ef26da64e3e04ddd77a1730e6892b",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/smoke_tsc_no_emit.log",
+      "category": "evidence_log",
+      "bytes": 523,
+      "sha256": "0313f96596cb0162cafa07730a130b098f93692ad7eaf5858bca789f9d4f6f08",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/tsc_no_emit.log",
+      "category": "evidence_log",
+      "bytes": 224,
+      "sha256": "37382b119107b41f005ca378b3cda60d842ac7f2c33969b3791e2ff15d2864e2",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/version_blender.log",
+      "category": "evidence_log",
+      "bytes": 1069,
+      "sha256": "e46e56e7f9a405eed0b178d944d0f776c14a4a720a5e5d4f1d7b7b3c0609fb83",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/version_chrome.log",
+      "category": "evidence_log",
+      "bytes": 161,
+      "sha256": "0974d08733c8801041e62839fef67c0f35125dd7c8ed7ed360c28f298536f848",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/version_ffmpeg.log",
+      "category": "evidence_log",
+      "bytes": 2471,
+      "sha256": "2cbac6a62990b8bbb078b959c624e60d036a442bf036590e335b18e8abb09935",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/version_git.log",
+      "category": "evidence_log",
+      "bytes": 111,
+      "sha256": "0dd8ee760bb2774aea8073269e5dc60809c80fefd41c9d7d180755a9638e8cf9",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/version_node.log",
+      "category": "evidence_log",
+      "bytes": 202,
+      "sha256": "60189dfe2413a3b01941a7300365ec92a882a1d4614571254c27939388d193e7",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/version_npm.log",
+      "category": "evidence_log",
+      "bytes": 199,
+      "sha256": "1d3a48b3cfce11019bcc5cd5ca799ac8578834d25f2a7add70c4867006055813",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/logs/version_python.log",
+      "category": "evidence_log",
+      "bytes": 100,
+      "sha256": "67872c05cb85611f773993eaeeeb79c64bee8f4947f2ac6bb7e4c0ce7b0fd375",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/npm_ci_run.json",
+      "category": "evidence_json",
+      "bytes": 959,
+      "sha256": "8a7d1e6bb24b4d10f0c1cd3ebb05079106a7bf2768b83f33e8e6af33e3db1649",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/post_install_state.json",
+      "category": "evidence_json",
+      "bytes": 8812,
+      "sha256": "c97aa68fe9fc8713d63911a286667d3af8a207ed7f2deb2239152d91edf79a34",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/pre_install_state.json",
+      "category": "evidence_json",
+      "bytes": 9177,
+      "sha256": "258dbd11dee493e3cf8100d2e363cf83530497e59f28c0df527d5e80ba90e32d",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/remotion_cache_cleanup.json",
+      "category": "evidence_json",
+      "bytes": 2652,
+      "sha256": "76f136b87d9d3aad20148c0b3fb39d7e7e1c6fb853435e6d5b5c15708eec1c17",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/smoke/frame_000.png",
+      "category": "evidence_smoke",
+      "bytes": 18116,
+      "sha256": "fde1b227ae237a44ea611fd4ab5a6b098f62518736fecc8cc64a2c6c9e7f0a9b",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/smoke/frame_005.png",
+      "category": "evidence_smoke",
+      "bytes": 18976,
+      "sha256": "5e387d4c1071aac63be97183c252384288380018ca3bf93e6650bff82012c269",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/smoke/stage36_smoke.mp4",
+      "category": "evidence_smoke",
+      "bytes": 6348,
+      "sha256": "0eb868be8478e2ae352ff55803a26e36005d7df8e30becb8199c021fbfb592e6",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/smoke_results.json",
+      "category": "evidence_json",
+      "bytes": 9936,
+      "sha256": "9031c017a10801a2f20824ba4d615e5dc313f05b16e17f57c07e3bff0aee7074",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "evidence/storage_recheck.json",
+      "category": "evidence_json",
+      "bytes": 10500,
+      "sha256": "0e01acda3b881559a24bcf0773c180e3ac7ef92b9f2574ed84ee16d1f160eb80",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "scripts/build_manifest.py",
+      "category": "script",
+      "bytes": 5091,
+      "sha256": "506253651ac62a3fec3413f937cf1f0ad58f90ec8aa858cf2eb33a59ba3fc451",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "scripts/collect_state.py",
+      "category": "script",
+      "bytes": 14899,
+      "sha256": "5644b5c9453f381e0d9db62f4bce53c157afc6b99dd59ae51a0bb35176f9852e",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "scripts/final_audit.py",
+      "category": "script",
+      "bytes": 19575,
+      "sha256": "72a5d08d81070c7056e43217377b5f14d13b07327df917d060eb35ebc25e6f5f",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "scripts/run_environment_checks.py",
+      "category": "script",
+      "bytes": 12094,
+      "sha256": "9550255607f8b7173c7f8d7ed8feb5a87b405895448841323f6a9088968886f2",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    },
+    {
+      "path": "scripts/run_smoke_tests.py",
+      "category": "script",
+      "bytes": 18224,
+      "sha256": "aa0049b866ced4a47f3b9996dd69960203d8447eb6fc9844c4d1162833286ee7",
+      "verification_status": "sha256_over_raw_bytes_verified_at_manifest_generation"
+    }
+  ]
+}

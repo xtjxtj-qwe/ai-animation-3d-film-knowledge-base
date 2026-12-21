@@ -1,0 +1,78 @@
+{
+  "schema": "stage36.dependency_installation.remotion_cache_cleanup.v1",
+  "task": "TASK-STAGE36-DEPENDENCY-INSTALLATION-AND-ENVIRONMENT-VALIDATION-01",
+  "reason": "Remotion compositions command without browser-executable auto-downloaded Chrome Headless Shell (131.1 MB compressed) into node_modules/.remotion; Windows failed to spawn downloaded chrome-headless-shell.exe with ENOENT and the .exe was subsequently absent; webpack also created node_modules/.cache. Both are generated caches, not npm dependencies; deleted to return within storage budget and use existing system Chrome with --browser-executable and --bundle-cache=false.",
+  "before_cleanup": {
+    "timestamp_utc": "2026-12-21T11:51:30Z",
+    "project_root": {
+      "exists": true,
+      "files": 46261,
+      "bytes": 3698706093
+    },
+    "worktree": {
+      "exists": true,
+      "files": 18886,
+      "bytes": 1047608240
+    },
+    "tasktmp": {
+      "exists": true,
+      "files": 1086,
+      "bytes": 77165166
+    },
+    "node_modules": {
+      "exists": true,
+      "files": 17278,
+      "bytes": 883360379
+    },
+    "remotion_dot_remotion": {
+      "exists": true,
+      "files": 20,
+      "bytes": 317670442
+    },
+    "remotion_dot_cache": {
+      "exists": true,
+      "files": 2,
+      "bytes": 283064337
+    },
+    "exe_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.remotion\\chrome-headless-shell\\158.0.8127.2-remotion-v3\\win64\\chrome-headless-shell-win64\\chrome-headless-shell.exe",
+    "exe_exists_after_fail": true
+  },
+  "deleted_paths": [
+    "experiments/Stage36PipelineValidation/src/remotion/node_modules/.remotion",
+    "experiments/Stage36PipelineValidation/src/remotion/node_modules/.cache"
+  ],
+  "after_cleanup": {
+    "timestamp_utc": "2026-12-21T11:51:42Z",
+    "project_root": {
+      "exists": true,
+      "files": 46239,
+      "bytes": 3097971314
+    },
+    "worktree": {
+      "exists": true,
+      "files": 18864,
+      "bytes": 446873461
+    },
+    "tasktmp": {
+      "exists": true,
+      "files": 1086,
+      "bytes": 77165166
+    },
+    "node_modules": {
+      "exists": true,
+      "files": 17256,
+      "bytes": 282625600
+    },
+    "remotion_dot_remotion": {
+      "exists": false,
+      "files": 0,
+      "bytes": 0
+    },
+    "remotion_dot_cache": {
+      "exists": false,
+      "files": 0,
+      "bytes": 0
+    }
+  },
+  "failure_log": "evidence/logs/remotion_compositions_attempt1_headless_shell_fail.log"
+}

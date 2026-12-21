@@ -1,0 +1,279 @@
+{
+  "schema": "stage36.dependency_installation.smoke_results.v1",
+  "task": "TASK-STAGE36-DEPENDENCY-INSTALLATION-AND-ENVIRONMENT-VALIDATION-01",
+  "generated_at_utc": "2026-12-21T11:56:28Z",
+  "environment_forced": {
+    "TEMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp\\temp",
+    "TMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp\\temp",
+    "npm_config_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp\\npm-cache",
+    "browser_executable": "C:/Program Files/Google/Chrome/Application/chrome.exe"
+  },
+  "results": {
+    "junction": {
+      "link": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp\\smoke\\node_modules",
+      "target": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules",
+      "created": true
+    },
+    "threejs_scene": {
+      "exit_code": 0,
+      "duration_seconds": 0.274,
+      "parsed": {
+        "threeRevision": "160",
+        "sceneChildren": 1,
+        "geometryType": "BoxGeometry",
+        "positionVertices": 24,
+        "boxSize": [
+          1,
+          1,
+          1
+        ],
+        "rotationY": 0.25
+      },
+      "log_path": "evidence/logs/smoke_threejs_scene.log"
+    },
+    "remotion_three_import": {
+      "exit_code": 0,
+      "duration_seconds": 0.604,
+      "parsed": {
+        "hasThreeCanvas": true,
+        "keys": [
+          "ThreeCanvas",
+          "useOffthreadVideoTexture",
+          "useVideoTexture"
+        ]
+      },
+      "log_path": "evidence/logs/smoke_remotion_three_import.log"
+    },
+    "smoke_tsc_no_emit": {
+      "exit_code": 0,
+      "duration_seconds": 4.248,
+      "log_path": "evidence/logs/smoke_tsc_no_emit.log"
+    },
+    "remotion_render": {
+      "exit_code": 0,
+      "duration_seconds": 44.615,
+      "log_path": "evidence/logs/remotion_smoke_render.log",
+      "output_path_temp": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp\\smoke\\out\\stage36_smoke.mp4"
+    },
+    "remotion_video_ffprobe": {
+      "streams": [
+        {
+          "index": 0,
+          "codec_name": "h264",
+          "codec_long_name": "H.264 / AVC / MPEG-4 AVC / MPEG-4 part 10",
+          "profile": "High",
+          "level": 12,
+          "codec_type": "video",
+          "codec_tag_string": "avc1",
+          "codec_tag": "0x31637661",
+          "mime_codec_string": "avc1.64000c",
+          "width": 320,
+          "height": 180,
+          "coded_width": 320,
+          "coded_height": 180,
+          "has_b_frames": 2,
+          "sample_aspect_ratio": "1:1",
+          "display_aspect_ratio": "16:9",
+          "pix_fmt": "yuvj420p",
+          "color_range": "pc",
+          "color_space": "bt470bg",
+          "chroma_location": "center",
+          "field_order": "progressive",
+          "is_avc": "true",
+          "nal_length_size": "4",
+          "id": "0x1",
+          "r_frame_rate": "10/1",
+          "avg_frame_rate": "10/1",
+          "time_base": "1/90000",
+          "start_pts": 0,
+          "start_time": "0.000000",
+          "duration_ts": 54000,
+          "duration": "0.600000",
+          "bit_rate": "65053",
+          "bits_per_raw_sample": "8",
+          "nb_frames": "6",
+          "extradata_size": 51,
+          "disposition": {
+            "default": 1,
+            "dub": 0,
+            "original": 0,
+            "comment": 0,
+            "lyrics": 0,
+            "karaoke": 0,
+            "forced": 0,
+            "hearing_impaired": 0,
+            "visual_impaired": 0,
+            "clean_effects": 0,
+            "attached_pic": 0,
+            "timed_thumbnails": 0,
+            "non_diegetic": 0,
+            "captions": 0,
+            "descriptions": 0,
+            "metadata": 0,
+            "dependent": 0,
+            "still_image": 0,
+            "multilayer": 0
+          },
+          "tags": {
+            "language": "und",
+            "handler_name": "VideoHandler"
+          },
+          "side_data_list": [
+            {
+              "side_data_type": "ICC Profile"
+            }
+          ]
+        }
+      ],
+      "format": {
+        "filename": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp\\smoke\\out\\stage36_smoke.mp4",
+        "nb_streams": 1,
+        "nb_programs": 0,
+        "nb_stream_groups": 0,
+        "format_name": "mov,mp4,m4a,3gp,3g2,mj2",
+        "format_long_name": "QuickTime / MOV",
+        "start_time": "0.000000",
+        "duration": "0.600000",
+        "size": "6348",
+        "bit_rate": "84640",
+        "probe_score": 100,
+        "tags": {
+          "major_brand": "isom",
+          "minor_version": "512",
+          "compatible_brands": "isomiso2avc1mp41",
+          "encoder": "Lavf61.7.100",
+          "comment": "Made with Remotion 4.0.550"
+        }
+      }
+    },
+    "remotion_video_decode": {
+      "exit_code": 0,
+      "duration_seconds": 0.101,
+      "log_path": "evidence/logs/ffmpeg_decode_smoke.log"
+    },
+    "remotion_sampled_frames": [
+      {
+        "frame_index": 0,
+        "temp_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp\\smoke\\out\\frame_000.png",
+        "bytes": 18116,
+        "sha256": "fde1b227ae237a44ea611fd4ab5a6b098f62518736fecc8cc64a2c6c9e7f0a9b",
+        "raw_stats": {
+          "pixels_rgb_bytes": 172800,
+          "min": 0,
+          "max": 255,
+          "mean": 36.377,
+          "std": 48.612,
+          "non_blank": true
+        }
+      },
+      {
+        "frame_index": 5,
+        "temp_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\.tasktmp\\smoke\\out\\frame_005.png",
+        "bytes": 18976,
+        "sha256": "5e387d4c1071aac63be97183c252384288380018ca3bf93e6650bff82012c269",
+        "raw_stats": {
+          "pixels_rgb_bytes": 172800,
+          "min": 0,
+          "max": 255,
+          "mean": 35.398,
+          "std": 46.207,
+          "non_blank": true
+        }
+      }
+    ],
+    "kept_evidence": {
+      "smoke_mp4": {
+        "path": "evidence/smoke/stage36_smoke.mp4",
+        "bytes": 6348,
+        "sha256": "0eb868be8478e2ae352ff55803a26e36005d7df8e30becb8199c021fbfb592e6"
+      },
+      "frame_000": {
+        "path": "evidence/smoke/frame_000.png",
+        "bytes": 18116,
+        "sha256": "fde1b227ae237a44ea611fd4ab5a6b098f62518736fecc8cc64a2c6c9e7f0a9b"
+      },
+      "frame_005": {
+        "path": "evidence/smoke/frame_005.png",
+        "bytes": 18976,
+        "sha256": "5e387d4c1071aac63be97183c252384288380018ca3bf93e6650bff82012c269"
+      }
+    },
+    "ffmpeg_min_encode": {
+      "encode_exit_code": 0,
+      "encode_duration_seconds": 0.1,
+      "log_path": "evidence/logs/ffmpeg_min_encode.log",
+      "bytes": 1735,
+      "sha256": "2dccf3422ac42648fee1a21507fc2b669c240e372fd2569dbcf58e95d838d9c1",
+      "decode_exit_code": 0,
+      "codec_name": "h264",
+      "width": 160,
+      "height": 90,
+      "r_frame_rate": "10/1",
+      "nb_frames": "5",
+      "duration": "0.500000",
+      "audio_streams": 0
+    },
+    "blender_background": {
+      "exit_code": 0,
+      "duration_seconds": 1.158,
+      "log_path": "evidence/logs/blender_smoke.log",
+      "marker_ok": true,
+      "blend_exists": true,
+      "blend_temp_bytes": 439827,
+      "blend_temp_sha256": "f6d7acb5fe67e51bfa266bc03ac465d2065399330748146b25d8e34ec480127a"
+    },
+    "checks": {
+      "threejs_scene_exit0": true,
+      "threejs_scene_children1": true,
+      "threejs_scene_box_size_1": true,
+      "remotion_three_import_exit0": true,
+      "remotion_three_has_ThreeCanvas": true,
+      "smoke_tsc_exit0": true,
+      "remotion_render_exit0": true,
+      "smoke_mp4_exists": true,
+      "smoke_video_h264": true,
+      "smoke_video_320x180": true,
+      "smoke_video_10fps": true,
+      "smoke_video_6_frames": true,
+      "smoke_video_duration_approx_0_6": true,
+      "smoke_video_no_audio": true,
+      "smoke_full_decode_exit0": true,
+      "smoke_frames_two_non_blank_and_different": true,
+      "ffmpeg_min_encode_exit0": true,
+      "ffmpeg_min_decode_exit0": true,
+      "blender_background_exit0": true,
+      "blender_background_marker": true,
+      "blender_saved_blend": true
+    },
+    "pass": true,
+    "cleanup": {
+      "smoke_temp_removed": true,
+      "node_modules_junction_removed": true,
+      "target_node_modules_still_exists": true
+    }
+  },
+  "checks": {
+    "threejs_scene_exit0": true,
+    "threejs_scene_children1": true,
+    "threejs_scene_box_size_1": true,
+    "remotion_three_import_exit0": true,
+    "remotion_three_has_ThreeCanvas": true,
+    "smoke_tsc_exit0": true,
+    "remotion_render_exit0": true,
+    "smoke_mp4_exists": true,
+    "smoke_video_h264": true,
+    "smoke_video_320x180": true,
+    "smoke_video_10fps": true,
+    "smoke_video_6_frames": true,
+    "smoke_video_duration_approx_0_6": true,
+    "smoke_video_no_audio": true,
+    "smoke_full_decode_exit0": true,
+    "smoke_frames_two_non_blank_and_different": true,
+    "ffmpeg_min_encode_exit0": true,
+    "ffmpeg_min_decode_exit0": true,
+    "blender_background_exit0": true,
+    "blender_background_marker": true,
+    "blender_saved_blend": true
+  },
+  "pass": true
+}

@@ -1,0 +1,623 @@
+{
+  "schema": "stage36.dependency_installation.environment_checks.v1",
+  "task": "TASK-STAGE36-DEPENDENCY-INSTALLATION-AND-ENVIRONMENT-VALIDATION-01",
+  "generated_at_utc": "2026-12-21T11:53:20Z",
+  "commands_and_results": {
+    "node": {
+      "command": [
+        "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+        "--version"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01",
+      "exit_code": 0,
+      "duration_seconds": 0.079,
+      "stdout": "v22.23.2\n",
+      "stderr": "",
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\version_node.log"
+    },
+    "npm": {
+      "command": [
+        "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\npm.cmd",
+        "--version"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01",
+      "exit_code": 0,
+      "duration_seconds": 0.771,
+      "stdout": "10.9.8\n",
+      "stderr": "",
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\version_npm.log"
+    },
+    "python": {
+      "command": [
+        "python",
+        "--version"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01",
+      "exit_code": 0,
+      "duration_seconds": 0.023,
+      "stdout": "Python 3.13.16\n",
+      "stderr": "",
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\version_python.log"
+    },
+    "git": {
+      "command": [
+        "git",
+        "--version"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01",
+      "exit_code": 0,
+      "duration_seconds": 0.116,
+      "stdout": "git version 2.56.0.windows.3\n",
+      "stderr": "",
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\version_git.log"
+    },
+    "blender": {
+      "command": [
+        "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+        "--version"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01",
+      "exit_code": 0,
+      "duration_seconds": 0.201,
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\version_blender.log"
+    },
+    "ffmpeg": {
+      "command": [
+        "ffmpeg",
+        "-version"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01",
+      "exit_code": 0,
+      "duration_seconds": 0.11,
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\version_ffmpeg.log"
+    },
+    "chrome": {
+      "command": [
+        "C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe",
+        "--version"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01",
+      "exit_code": 0,
+      "duration_seconds": 0.189,
+      "stdout": "Google Chrome 159.0.8154.108 \n",
+      "stderr": "",
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\version_chrome.log"
+    },
+    "npm_ls_depth0": {
+      "command": [
+        "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\npm.cmd",
+        "ls",
+        "--depth=0"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+      "exit_code": 0,
+      "duration_seconds": 3.76,
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\npm_ls_depth0.log"
+    },
+    "npm_ls_all_summary": {
+      "exit_code": 0,
+      "duration_seconds": 3.489,
+      "stdout_lines": 549,
+      "stderr_lines": 0,
+      "stdout_contains_extraneous": false,
+      "stdout_contains_invalid": false,
+      "stdout_contains_missing": false,
+      "stdout_contains_problem": false,
+      "stdout_tail": [
+        "| `-- meshoptimizer@0.18.1",
+        "+-- react-dom@18.3.1",
+        "| +-- loose-envify@1.4.0",
+        "| | `-- js-tokens@4.0.0",
+        "| +-- react@18.3.1 deduped",
+        "| `-- scheduler@0.23.2",
+        "|   `-- loose-envify@1.4.0 deduped",
+        "+-- react@18.3.1",
+        "| `-- loose-envify@1.4.0 deduped",
+        "+-- remotion@4.0.550",
+        "| +-- react-dom@18.3.1 deduped",
+        "| `-- react@18.3.1 deduped",
+        "+-- three@0.160.0",
+        "`-- typescript@5.6.3",
+        ""
+      ],
+      "stderr_tail": [],
+      "log_path": "evidence/logs/npm_ls_all.log"
+    },
+    "require_resolve": {
+      "command": [
+        "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+        "-e",
+        "\nconst names = ['remotion','@remotion/cli','@remotion/renderer','@remotion/three','react','react-dom','three','@react-three/fiber','typescript'];\nfor (const n of names) {\n  const p = require.resolve(n, {paths: [process.cwd()]});\n  console.log(n + '\\t' + p);\n}\n"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+      "exit_code": 0,
+      "duration_seconds": 0.144,
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\node_require_resolve.log"
+    },
+    "direct_package_versions": {
+      "remotion": {
+        "installed_version": "4.0.550",
+        "expected_version": "4.0.550",
+        "matches": true,
+        "license": "SEE LICENSE IN LICENSE.md"
+      },
+      "@remotion/cli": {
+        "installed_version": "4.0.550",
+        "expected_version": "4.0.550",
+        "matches": true,
+        "license": "SEE LICENSE IN LICENSE.md"
+      },
+      "@remotion/renderer": {
+        "installed_version": "4.0.550",
+        "expected_version": "4.0.550",
+        "matches": true,
+        "license": "SEE LICENSE IN LICENSE.md"
+      },
+      "@remotion/three": {
+        "installed_version": "4.0.550",
+        "expected_version": "4.0.550",
+        "matches": true,
+        "license": "MIT"
+      },
+      "react": {
+        "installed_version": "18.3.1",
+        "expected_version": "18.3.1",
+        "matches": true,
+        "license": "MIT"
+      },
+      "react-dom": {
+        "installed_version": "18.3.1",
+        "expected_version": "18.3.1",
+        "matches": true,
+        "license": "MIT"
+      },
+      "three": {
+        "installed_version": "0.160.0",
+        "expected_version": "0.160.0",
+        "matches": true,
+        "license": "MIT"
+      },
+      "@react-three/fiber": {
+        "installed_version": "8.18.0",
+        "expected_version": "8.18.0",
+        "matches": true,
+        "license": "MIT"
+      },
+      "typescript": {
+        "installed_version": "5.6.3",
+        "expected_version": "5.6.3",
+        "matches": true,
+        "license": "Apache-2.0"
+      },
+      "@types/react": {
+        "installed_version": "18.3.12",
+        "expected_version": "18.3.12",
+        "matches": true,
+        "license": "MIT"
+      },
+      "@types/react-dom": {
+        "installed_version": "18.3.1",
+        "expected_version": "18.3.1",
+        "matches": true,
+        "license": "MIT"
+      },
+      "@types/three": {
+        "installed_version": "0.160.0",
+        "expected_version": "0.160.0",
+        "matches": true,
+        "license": "MIT"
+      }
+    },
+    "lock_drift": {
+      "lock_non_root_entries": 316,
+      "present_node_module_entries": 267,
+      "missing_entries_count": 49,
+      "missing_optional_count": 49,
+      "missing_non_optional": [],
+      "missing_optional_sample": [
+        {
+          "package": "node_modules/@emnapi/core",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@emnapi/runtime",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@emnapi/wasi-threads",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/aix-ppc64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/android-arm",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/android-arm64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/android-x64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/darwin-arm64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/darwin-x64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/freebsd-arm64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/freebsd-x64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/linux-arm",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/linux-arm64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/linux-ia32",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/linux-loong64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/linux-mips64el",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/linux-ppc64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/linux-riscv64",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/linux-s390x",
+          "optional": true
+        },
+        {
+          "package": "node_modules/@esbuild/linux-x64",
+          "optional": true
+        }
+      ],
+      "version_mismatches": [],
+      "no_unexpected_drift": true
+    },
+    "package_files_unchanged": {
+      "package.json": true,
+      "package-lock.json": true,
+      "current": {
+        "package.json": {
+          "bytes": 1053,
+          "sha256": "9f26836f690b81ae8794c3823e7c07b8b7e604910ae6a445d39171274731583c"
+        },
+        "package-lock.json": {
+          "bytes": 156631,
+          "sha256": "038fdccdc5d874c60fb6a827136544c492bd769e5e7ecf4fe83c9cecf5ae70b5"
+        }
+      }
+    },
+    "tsc_no_emit": {
+      "command": [
+        "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+        "node_modules/typescript/bin/tsc",
+        "--noEmit"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+      "exit_code": 0,
+      "duration_seconds": 4.952,
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\tsc_no_emit.log"
+    },
+    "remotion_versions": {
+      "command": [
+        "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+        "node_modules/@remotion/cli/remotion-cli.js",
+        "versions"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+      "exit_code": 0,
+      "duration_seconds": 7.461,
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\remotion_versions.log"
+    },
+    "remotion_compositions": {
+      "command": [
+        "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+        "node_modules/@remotion/cli/remotion-cli.js",
+        "compositions",
+        "src/index.ts",
+        "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--bundle-cache=false"
+      ],
+      "cwd": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+      "exit_code": 0,
+      "duration_seconds": 42.878,
+      "log_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36DependencyInstallation\\evidence\\logs\\remotion_compositions.log"
+    },
+    "remotion_compositions_attempt1": {
+      "exit_code": 1,
+      "duration_seconds": 69.438,
+      "log_path": "evidence/logs/remotion_compositions_attempt1_headless_shell_fail.log",
+      "reason": "Without --browser-executable, Remotion auto-downloaded Chrome Headless Shell 131.1 MB into node_modules/.remotion and then failed to spawn it with ENOENT. Generated .remotion and webpack .cache later deleted (see evidence/remotion_cache_cleanup.json)."
+    }
+  },
+  "raw_command_outputs": {
+    "node": {
+      "exit_code": 0,
+      "stdout": "v22.23.2\n",
+      "stderr": ""
+    },
+    "npm": {
+      "exit_code": 0,
+      "stdout": "10.9.8\n",
+      "stderr": ""
+    },
+    "python": {
+      "exit_code": 0,
+      "stdout": "Python 3.13.16\n",
+      "stderr": ""
+    },
+    "git": {
+      "exit_code": 0,
+      "stdout": "git version 2.56.0.windows.3\n",
+      "stderr": ""
+    },
+    "chrome": {
+      "exit_code": 0,
+      "stdout": "Google Chrome 159.0.8154.108 \n",
+      "stderr": ""
+    },
+    "remotion_versions": {
+      "exit_code": 0,
+      "stdout": "Node.JS = v22.23.2, OS = win32\n\nOn version: 4.0.550\n- @remotion/bundler\n- @remotion/sdk\n- @remotion/cli\n- @remotion/compositor-win32-x64-msvc\n- remotion\n- @remotion/licensing\n- @remotion/media-utils\n- @remotion/paths\n- @remotion/player\n- @remotion/renderer\n- @remotion/streaming\n- @remotion/codemods\n- @remotion/studio-server\n- @remotion/studio-shared\n- @remotion/studio\n- @remotion/timeline-utils\n- @remotion/three\n- @remotion/zod-types\n- @remotion/captions\n- @remotion/openai-whisper\n- @remotion/elevenlabs\n- @remotion/media\n- @remotion/web-renderer\n- @remotion/studio-protocol\n- @remotion/effects\n\nExtra packages:\n- zod@\u001b[32m4.6.7\u001b[39m\n\nAll packages have the correct version.\n",
+      "stderr": ""
+    }
+  },
+  "direct_package_versions": {
+    "remotion": {
+      "installed_version": "4.0.550",
+      "expected_version": "4.0.550",
+      "matches": true,
+      "license": "SEE LICENSE IN LICENSE.md"
+    },
+    "@remotion/cli": {
+      "installed_version": "4.0.550",
+      "expected_version": "4.0.550",
+      "matches": true,
+      "license": "SEE LICENSE IN LICENSE.md"
+    },
+    "@remotion/renderer": {
+      "installed_version": "4.0.550",
+      "expected_version": "4.0.550",
+      "matches": true,
+      "license": "SEE LICENSE IN LICENSE.md"
+    },
+    "@remotion/three": {
+      "installed_version": "4.0.550",
+      "expected_version": "4.0.550",
+      "matches": true,
+      "license": "MIT"
+    },
+    "react": {
+      "installed_version": "18.3.1",
+      "expected_version": "18.3.1",
+      "matches": true,
+      "license": "MIT"
+    },
+    "react-dom": {
+      "installed_version": "18.3.1",
+      "expected_version": "18.3.1",
+      "matches": true,
+      "license": "MIT"
+    },
+    "three": {
+      "installed_version": "0.160.0",
+      "expected_version": "0.160.0",
+      "matches": true,
+      "license": "MIT"
+    },
+    "@react-three/fiber": {
+      "installed_version": "8.18.0",
+      "expected_version": "8.18.0",
+      "matches": true,
+      "license": "MIT"
+    },
+    "typescript": {
+      "installed_version": "5.6.3",
+      "expected_version": "5.6.3",
+      "matches": true,
+      "license": "Apache-2.0"
+    },
+    "@types/react": {
+      "installed_version": "18.3.12",
+      "expected_version": "18.3.12",
+      "matches": true,
+      "license": "MIT"
+    },
+    "@types/react-dom": {
+      "installed_version": "18.3.1",
+      "expected_version": "18.3.1",
+      "matches": true,
+      "license": "MIT"
+    },
+    "@types/three": {
+      "installed_version": "0.160.0",
+      "expected_version": "0.160.0",
+      "matches": true,
+      "license": "MIT"
+    }
+  },
+  "lock_drift": {
+    "lock_non_root_entries": 316,
+    "present_node_module_entries": 267,
+    "missing_entries_count": 49,
+    "missing_optional_count": 49,
+    "missing_non_optional": [],
+    "missing_optional_sample": [
+      {
+        "package": "node_modules/@emnapi/core",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@emnapi/runtime",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@emnapi/wasi-threads",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/aix-ppc64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/android-arm",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/android-arm64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/android-x64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/darwin-arm64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/darwin-x64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/freebsd-arm64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/freebsd-x64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/linux-arm",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/linux-arm64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/linux-ia32",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/linux-loong64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/linux-mips64el",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/linux-ppc64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/linux-riscv64",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/linux-s390x",
+        "optional": true
+      },
+      {
+        "package": "node_modules/@esbuild/linux-x64",
+        "optional": true
+      }
+    ],
+    "version_mismatches": [],
+    "no_unexpected_drift": true
+  },
+  "package_files_unchanged": {
+    "package.json": true,
+    "package-lock.json": true,
+    "current": {
+      "package.json": {
+        "bytes": 1053,
+        "sha256": "9f26836f690b81ae8794c3823e7c07b8b7e604910ae6a445d39171274731583c"
+      },
+      "package-lock.json": {
+        "bytes": 156631,
+        "sha256": "038fdccdc5d874c60fb6a827136544c492bd769e5e7ecf4fe83c9cecf5ae70b5"
+      }
+    }
+  },
+  "npm_ls_depth0_summary": {
+    "exit_code": 0,
+    "duration_seconds": 3.76,
+    "stdout": "stage36-pipeline-validation-remotion@1.0.0 G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\n+-- @react-three/fiber@8.18.0\n+-- @remotion/cli@4.0.550\n+-- @remotion/renderer@4.0.550\n+-- @remotion/three@4.0.550\n+-- @types/react-dom@18.3.1\n+-- @types/react@18.3.12\n+-- @types/three@0.160.0\n+-- react-dom@18.3.1\n+-- react@18.3.1\n+-- remotion@4.0.550\n+-- three@0.160.0\n`-- typescript@5.6.3\n\n",
+    "stderr": "",
+    "log_path": "evidence/logs/npm_ls_depth0.log"
+  },
+  "npm_ls_all_summary": {
+    "exit_code": 0,
+    "duration_seconds": 3.489,
+    "stdout_lines": 549,
+    "stderr_lines": 0,
+    "stdout_contains_extraneous": false,
+    "stdout_contains_invalid": false,
+    "stdout_contains_missing": false,
+    "stdout_contains_problem": false,
+    "stdout_tail": [
+      "| `-- meshoptimizer@0.18.1",
+      "+-- react-dom@18.3.1",
+      "| +-- loose-envify@1.4.0",
+      "| | `-- js-tokens@4.0.0",
+      "| +-- react@18.3.1 deduped",
+      "| `-- scheduler@0.23.2",
+      "|   `-- loose-envify@1.4.0 deduped",
+      "+-- react@18.3.1",
+      "| `-- loose-envify@1.4.0 deduped",
+      "+-- remotion@4.0.550",
+      "| +-- react-dom@18.3.1 deduped",
+      "| `-- react@18.3.1 deduped",
+      "+-- three@0.160.0",
+      "`-- typescript@5.6.3",
+      ""
+    ],
+    "stderr_tail": [],
+    "log_path": "evidence/logs/npm_ls_all.log"
+  },
+  "checks": {
+    "node_version_locked": true,
+    "npm_version_locked": true,
+    "all_direct_versions_match": true,
+    "no_unexpected_lock_drift": true,
+    "package_json_unchanged": true,
+    "package_lock_unchanged": true,
+    "npm_ls_depth0_exit0": true,
+    "npm_ls_all_exit0": true,
+    "require_resolve_exit0": true,
+    "tsc_no_emit_exit0": true,
+    "remotion_versions_exit0": true,
+    "remotion_versions_contains_4_0_550": true,
+    "remotion_compositions_exit0": true,
+    "remotion_compositions_lists_PipelineValidation": true
+  },
+  "pass": true
+}

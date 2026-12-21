@@ -1,0 +1,20 @@
+$ C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\bases\443d029cf52a32ab98529bf54f395ce1\node\node.exe -e
+const names = ['remotion','@remotion/cli','@remotion/renderer','@remotion/three','react','react-dom','three','@react-three/fiber','typescript'];
+for (const n of names) {
+  const p = require.resolve(n, {paths: [process.cwd()]});
+  console.log(n + '\t' + p);
+}
+
+exit_code=0 duration_seconds=0.144
+--- stdout ---
+remotion	G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion\node_modules\remotion\dist\cjs\index.js
+@remotion/cli	G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion\node_modules\@remotion\cli\dist\index.js
+@remotion/renderer	G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion\node_modules\@remotion\renderer\dist\index.js
+@remotion/three	G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion\node_modules\@remotion\three\dist\cjs\index.js
+react	G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion\node_modules\react\index.js
+react-dom	G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion\node_modules\react-dom\index.js
+three	G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion\node_modules\three\build\three.cjs
+@react-three/fiber	G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion\node_modules\@react-three\fiber\dist\react-three-fiber.cjs.js
+typescript	G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion\node_modules\typescript\lib\typescript.js
+
+--- stderr ---
