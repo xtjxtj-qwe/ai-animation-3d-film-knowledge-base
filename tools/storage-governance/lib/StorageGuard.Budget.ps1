@@ -1,5 +1,5 @@
 #requires -Version 7.0
-# Stage36 storage governance budget resolution (fix-02).
+# Stage36 storage governance budget resolution and operation/template enforcement (fix-03).
 # All functions are dot-sourced by StorageGuard.Common.ps1 and rely on its helpers at call time.
 
 function Get-BudgetTemplateNames {
@@ -9,42 +9,210 @@ function Get-BudgetTemplateNames {
     return @($t.PSObject.Properties.Name)
 }
 
-function Get-NullableLongField {
-    param($Value, [string]$Field, [bool]$AllowNegative = $false)
-    if ($null -eq $Value) { return [pscustomobject]@{ok = $true; value = $null; error = $null} }
-    if ($Value -is [string] -or $Value -is [bool] -or $Value -is [DateTime]) {
-        return [pscustomobject]@{ok = $false; value = $null; error = "$Field must be an integer, got format $($Value.GetType().Name)"}
+function Get-NormalizedOperationName {
+    param([string]$Operation)
+    if ([string]::IsNullOrWhiteSpace($Operation)) { return '' }
+    return $Operation.Trim().ToLowerInvariant()
+}
+
+function Get-RequiredBudgetTemplateForOperation {
+    param([Parameter(Mandatory)]$Policy, [string]$Operation)
+    $normalized = Get-NormalizedOperationName $Operation
+    $bp = Get-Prop $Policy 'budget_policy' $null
+    $rules = Get-Prop $bp 'operation_required_templates' $null
+    if ($null -ne $rules) {
+        foreach ($prop in $rules.PSObject.Properties) {
+            if ((Get-NormalizedOperationName ([string]$prop.Name)) -eq $normalized) {
+                $v = [string]$prop.Value
+                if (-not [string]::IsNullOrWhiteSpace($v)) { return $v }
+            }
+        }
+    }
+    # Code-level safety fallback: policy omission must not silently remove the Remotion binding.
+    switch ($normalized) {
+        'remotion:render' { return 'REMOTION_RENDER' }
+        'remotion:still' { return 'REMOTION_RENDER' }
+        'remotion:compositions' { return 'REMOTION_COMPOSITIONS' }
+    }
+    return $null
+}
+
+function Get-RemotionActionFromInvocation {
+    param([string]$Command = '', [string[]]$Arguments = @())
+    $actionSet = @('compositions', 'render', 'still')
+    $tokens = @()
+    if (-not [string]::IsNullOrWhiteSpace($Command)) { $tokens += [string]$Command }
+    foreach ($a in @($Arguments)) { if ($null -ne $a) { $tokens += [string]$a } }
+    for ($i = 0; $i -lt $tokens.Count; $i++) {
+        $raw = $tokens[$i].Trim().Trim('"').Trim("'")
+        if ([string]::IsNullOrWhiteSpace($raw)) { continue }
+        $lower = $raw.Replace('\', '/').ToLowerInvariant()
+        $leaf = ($lower -split '/')[-1]
+        $isRemotionLauncher = $false
+        if ($leaf -match '^remotion-cli\.(js|cjs|mjs)$' -or $leaf -match '^stub-remotion-cli\.js$') { $isRemotionLauncher = $true }
+        elseif ($leaf -in @('remotion', 'remotion.cmd', 'remotion.exe', 'remotion.ps1')) { $isRemotionLauncher = $true }
+        elseif ($lower -match '@remotion/cli' -and $lower -match 'remotion') { $isRemotionLauncher = $true }
+        elseif ($i -gt 0 -and (($tokens[$i - 1].Trim().ToLowerInvariant() -in @('npx', 'npm', 'pnpm', 'yarn')) -or ($tokens[0].Trim().ToLowerInvariant() -in @('npx', 'npm', 'pnpm', 'yarn'))) -and $leaf -eq 'remotion') { $isRemotionLauncher = $true }
+        if (-not $isRemotionLauncher) { continue }
+        for ($j = $i + 1; $j -lt $tokens.Count; $j++) {
+            $cand = $tokens[$j].Trim().Trim('"').Trim("'").ToLowerInvariant()
+            if ([string]::IsNullOrWhiteSpace($cand) -or $cand.StartsWith('-')) { continue }
+            if ($cand -in $actionSet) { return $cand }
+            break
+        }
+    }
+    return $null
+}
+
+function ConvertTo-StrictLongField {
+    param($Value, [string]$Field, [bool]$AllowNegative = $false, [switch]$AllowNumericString)
+    if ($null -eq $Value) { return [pscustomobject]@{present = $false; ok = $true; value = $null; error = $null} }
+    if ($Value -is [string]) {
+        if ($AllowNumericString) {
+            $parsed = [int64]0
+            if ([int64]::TryParse($Value.Trim(), [System.Globalization.NumberStyles]::Integer, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$parsed)) {
+                if (-not $AllowNegative -and $parsed -lt 0) {
+                    return [pscustomobject]@{present = $true; ok = $false; value = $parsed; error = "$Field must not be negative"}
+                }
+                return [pscustomobject]@{present = $true; ok = $true; value = $parsed; error = $null}
+            }
+        }
+        return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field must be an integer, got format String"}
+    }
+    if ($Value -is [bool] -or $Value -is [DateTime]) {
+        return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field must be an integer, got format $($Value.GetType().Name)"}
     }
     try {
         $d = [double]$Value
         if ([double]::IsNaN($d) -or [double]::IsInfinity($d) -or [math]::Floor($d) -ne $d) {
-            return [pscustomobject]@{ok = $false; value = $null; error = "$Field must be an integer"}
+            return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field must be an integer"}
+        }
+        if ([math]::Abs($d) -gt 9223372036854774784.0) {
+            return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field is out of int64 range"}
         }
         $v = [int64]$d
     } catch {
-        return [pscustomobject]@{ok = $false; value = $null; error = "$Field is not a valid integer: $($_.Exception.Message)"}
+        return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field is not a valid integer: $($_.Exception.Message)"}
     }
     if (-not $AllowNegative -and $v -lt 0) {
-        return [pscustomobject]@{ok = $false; value = $v; error = "$Field must not be negative"}
+        return [pscustomobject]@{present = $true; ok = $false; value = $v; error = "$Field must not be negative"}
     }
-    return [pscustomobject]@{ok = $true; value = $v; error = $null}
+    return [pscustomobject]@{present = $true; ok = $true; value = $v; error = $null}
 }
 
-function Get-NullableDoubleField {
-    param($Value, [string]$Field)
-    if ($null -eq $Value) { return [pscustomobject]@{ok = $true; value = $null; error = $null} }
-    if ($Value -is [string] -or $Value -is [bool] -or $Value -is [DateTime]) {
-        return [pscustomobject]@{ok = $false; value = $null; error = "$Field must be numeric"}
+function ConvertTo-StrictDoubleField {
+    param($Value, [string]$Field, [switch]$AllowNumericString)
+    if ($null -eq $Value) { return [pscustomobject]@{present = $false; ok = $true; value = $null; error = $null} }
+    if ($Value -is [string]) {
+        if ($AllowNumericString) {
+            $parsed = [double]0
+            if ([double]::TryParse($Value.Trim(), [System.Globalization.NumberStyles]::Float, [System.Globalization.CultureInfo]::InvariantCulture, [ref]$parsed)) {
+                if ([double]::IsNaN($parsed) -or [double]::IsInfinity($parsed) -or $parsed -lt 0) {
+                    return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field must be a non-negative number"}
+                }
+                return [pscustomobject]@{present = $true; ok = $true; value = $parsed; error = $null}
+            }
+        }
+        return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field must be numeric"}
+    }
+    if ($Value -is [bool] -or $Value -is [DateTime]) {
+        return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field must be numeric"}
     }
     try {
         $d = [double]$Value
         if ([double]::IsNaN($d) -or [double]::IsInfinity($d) -or $d -lt 0) {
-            return [pscustomobject]@{ok = $false; value = $null; error = "$Field must be a non-negative number"}
+            return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field must be a non-negative number"}
         }
-        return [pscustomobject]@{ok = $true; value = $d; error = $null}
+        return [pscustomobject]@{present = $true; ok = $true; value = $d; error = $null}
     } catch {
-        return [pscustomobject]@{ok = $false; value = $null; error = "$Field is not numeric"}
+        return [pscustomobject]@{present = $true; ok = $false; value = $null; error = "$Field is not numeric"}
     }
+}
+
+function Get-NullableLongField {
+    param($Value, [string]$Field, [bool]$AllowNegative = $false)
+    $r = ConvertTo-StrictLongField -Value $Value -Field $Field -AllowNegative $AllowNegative
+    return [pscustomobject]@{ok = $r.ok; value = $r.value; error = $r.error}
+}
+
+function Get-NullableDoubleField {
+    param($Value, [string]$Field)
+    $r = ConvertTo-StrictDoubleField -Value $Value -Field $Field
+    return [pscustomobject]@{ok = $r.ok; value = $r.value; error = $r.error}
+}
+
+function Read-BudgetFileDocument {
+    param(
+        [Parameter(Mandatory)]$Context,
+        [Parameter(Mandatory)][string]$Path
+    )
+    $res = [ordered]@{
+        ok = $false
+        error = $null
+        path = $null
+        json = $null
+        profile = $null
+        profile_source = $null
+        overrides = [ordered]@{}
+        present = [ordered]@{}
+    }
+    try { $p = Get-NormalizedFullPath $Path } catch { $res.error = "budget_file_invalid_path: $Path"; return [pscustomobject]$res }
+    $res.path = $p
+    if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { $res.error = "budget_file_not_found: $p"; return [pscustomobject]$res }
+    if (-not (Test-AllowedDrive -Path $p -AllowedDrive $Context.AllowedDrive) -or -not (Test-PathInside -Child $p -Parent $Context.DetectedProjectRoot)) {
+        $res.error = "budget_file_outside_allowed_project_drive: $p"; return [pscustomobject]$res
+    }
+    if ((Get-Item -LiteralPath $p).Length -gt 1048576) { $res.error = 'budget_file_too_large'; return [pscustomobject]$res }
+    try {
+        $text = Get-Content -LiteralPath $p -Raw -Encoding utf8
+        if ([string]::IsNullOrWhiteSpace($text)) { throw 'empty budget file' }
+        $json = $text | ConvertFrom-Json -ErrorAction Stop
+        if ($null -eq $json -or $json -is [string] -or $json -is [array]) { throw 'budget file root must be a JSON object' }
+    } catch {
+        $res.error = "budget_file_malformed_json: $($_.Exception.Message)"; return [pscustomobject]$res
+    }
+    $res.json = $json
+    $bpProp = $json.PSObject.Properties['budget_profile']
+    $otProp = $json.PSObject.Properties['operation_type']
+    $bpVal = if ($null -ne $bpProp -and $null -ne $bpProp.Value) { ([string]$bpProp.Value).Trim() } else { '' }
+    $otVal = if ($null -ne $otProp -and $null -ne $otProp.Value) { ([string]$otProp.Value).Trim() } else { '' }
+    if (-not [string]::IsNullOrWhiteSpace($bpVal) -and -not [string]::IsNullOrWhiteSpace($otVal) -and -not [string]::Equals($bpVal, $otVal, [StringComparison]::OrdinalIgnoreCase)) {
+        $res.error = "budget_file_conflicting_profile_fields: budget_profile=$bpVal operation_type=$otVal"; return [pscustomobject]$res
+    }
+    if (-not [string]::IsNullOrWhiteSpace($bpVal)) { $res.profile = $bpVal; $res.profile_source = 'budget_profile' }
+    elseif (-not [string]::IsNullOrWhiteSpace($otVal)) { $res.profile = $otVal; $res.profile_source = 'operation_type' }
+    if ([string]::IsNullOrWhiteSpace([string]$res.profile)) { $res.error = 'budget_file_profile_missing: budget_profile or operation_type is required'; return [pscustomobject]$res }
+
+    $map = @(
+        @('expected_additional_bytes', 'expected_additional_bytes'),
+        @('safety_margin_bytes', 'safety_margin_bytes'),
+        @('width', 'width'),
+        @('height', 'height'),
+        @('frames', 'estimated_frames'),
+        @('estimated_frames', 'estimated_frames'),
+        @('duration_seconds', 'duration_seconds'),
+        @('fps', 'fps'),
+        @('format', 'format'),
+        @('estimated_cache_bytes', 'estimated_cache_bytes'),
+        @('estimated_temp_bytes', 'estimated_temp_bytes'),
+        @('high_occupancy', 'high_occupancy')
+    )
+    foreach ($m in $map) {
+        $prop = $json.PSObject.Properties[$m[0]]
+        if ($null -eq $prop) { continue }
+        $canonical = $m[1]
+        if ($res.present.Contains($canonical)) {
+            $oldJson = $res.overrides[$canonical] | ConvertTo-Json -Compress -Depth 4
+            $newJson = $prop.Value | ConvertTo-Json -Compress -Depth 4
+            if ($oldJson -ne $newJson) {
+                $res.error = "budget_file_conflicting_field_alias: $($m[0]) conflicts with previously supplied $canonical"; return [pscustomobject]$res
+            }
+        }
+        $res.overrides[$canonical] = $prop.Value
+        $res.present[$canonical] = $true
+    }
+    $res.ok = $true
+    return [pscustomobject]$res
 }
 
 function Initialize-BudgetDecisionFields {
@@ -52,6 +220,7 @@ function Initialize-BudgetDecisionFields {
     return [ordered]@{
         operation = $Operation
         budget_profile = if ([string]::IsNullOrWhiteSpace($BudgetProfile)) { $null } else { $BudgetProfile }
+        required_budget_profile = $null
         budget_policy_version = $PolicyVersion
         budget_method = $null
         high_occupancy = $false
@@ -96,8 +265,10 @@ function Resolve-OperationBudget {
     $bp = Get-Prop $policy 'budget_policy' $null
     $version = [string](Get-Prop $bp 'policy_version' 'UNKNOWN')
     $templates = Get-Prop $bp 'templates' $null
-    $profileName = $BudgetProfile
+    $profileName = if ([string]::IsNullOrWhiteSpace($BudgetProfile)) { '' } else { $BudgetProfile.Trim() }
     $fields = Initialize-BudgetDecisionFields -Operation $Operation -BudgetProfile $profileName -PolicyVersion $version
+    $requiredProfile = Get-RequiredBudgetTemplateForOperation -Policy $policy -Operation $Operation
+    $fields.required_budget_profile = $requiredProfile
     $blockers = New-Object System.Collections.Generic.List[string]
     $warnings = New-Object System.Collections.Generic.List[string]
     $failed = $false
@@ -117,58 +288,39 @@ function Resolve-OperationBudget {
         estimated_temp_bytes = $EstimatedTempBytes
         high_occupancy = [bool]$HighOccupancy
     }
+    $fromFile = @{}
     if (-not [string]::IsNullOrWhiteSpace($BudgetFile)) {
         if (-not [string]::IsNullOrWhiteSpace($BudgetProfile)) {
             $failed = $true
             $blockers.Add('both_budget_profile_and_budget_file_provided')
         } else {
-            $bfPath = $null
-            try { $bfPath = Get-NormalizedFullPath $BudgetFile } catch { $blockers.Add("budget_file_invalid_path: $BudgetFile"); $failed = $true }
-            if (-not $failed) {
-                if (-not (Test-Path -LiteralPath $bfPath)) { $blockers.Add("budget_file_not_found: $bfPath"); $failed = $true }
-                elseif (-not (Test-AllowedDrive -Path $bfPath -AllowedDrive $Context.AllowedDrive) -or -not (Test-PathInside -Child $bfPath -Parent $Context.DetectedProjectRoot)) {
-                    $blockers.Add("budget_file_outside_allowed_project_drive: $bfPath"); $failed = $true
-                } elseif ((Get-Item -LiteralPath $bfPath).Length -gt 1048576) {
-                    $blockers.Add('budget_file_too_large'); $failed = $true
-                } else {
-                    try {
-                        $text = Get-Content -LiteralPath $bfPath -Raw -Encoding utf8
-                        if ([string]::IsNullOrWhiteSpace($text)) { throw 'empty budget file' }
-                        $json = $text | ConvertFrom-Json -ErrorAction Stop
-                        if ($null -eq $json -or $json -is [string] -or $json -is [array]) { throw 'budget file root must be a JSON object' }
-                        $profileFromFile = Get-Prop $json 'budget_profile' ''
-                        if ([string]::IsNullOrWhiteSpace([string]$profileFromFile)) { $profileFromFile = Get-Prop $json 'operation_type' '' }
-                        if (-not [string]::IsNullOrWhiteSpace([string]$profileFromFile)) { $profileName = [string]$profileFromFile; $fields.budget_profile = $profileName }
-                        foreach ($map in @(
-                            @('expected_additional_bytes', 'expected_additional_bytes'),
-                            @('safety_margin_bytes', 'safety_margin_bytes'),
-                            @('width', 'width'),
-                            @('height', 'height'),
-                            @('frames', 'estimated_frames'),
-                            @('estimated_frames', 'estimated_frames'),
-                            @('duration_seconds', 'duration_seconds'),
-                            @('fps', 'fps'),
-                            @('format', 'format'),
-                            @('estimated_cache_bytes', 'estimated_cache_bytes'),
-                            @('estimated_temp_bytes', 'estimated_temp_bytes')
-                        )) {
-                            $prop = $json.PSObject.Properties[$map[0]]
-                            if ($null -ne $prop) { $req[$map[1]] = $prop.Value }
-                        }
-                        $hoProp = $json.PSObject.Properties['high_occupancy']
-                        if ($null -ne $hoProp) { $req.high_occupancy = [bool]$hoProp.Value }
-                    } catch {
-                        $blockers.Add("budget_file_malformed_json: $($_.Exception.Message)")
-                        $failed = $true
-                    }
+            $doc = Read-BudgetFileDocument -Context $Context -Path $BudgetFile
+            if (-not $doc.ok) {
+                $failed = $true
+                $blockers.Add([string]$doc.error)
+            } else {
+                $profileName = [string]$doc.profile
+                $fields.budget_profile = $profileName
+                foreach ($k in @($doc.overrides.Keys)) {
+                    $req[$k] = $doc.overrides[$k]
                 }
+                foreach ($k in @($doc.present.Keys)) { $fromFile[$k] = $true }
+                if ($doc.present.Contains('high_occupancy')) { $req.high_occupancy = [bool]$req.high_occupancy }
             }
         }
+    }
+    $normalizedOperation = Get-NormalizedOperationName $Operation
+    if (-not $failed -and $null -eq $requiredProfile -and $normalizedOperation -match '^remotion(:|$)') {
+        $failed = $true
+        $failDecision = 'BLOCKED_BUDGET_INVALID'
+        $failExit = 7
+        $blockers.Add("unknown_remotion_operation_not_allowed: $Operation")
     }
     if ([string]::IsNullOrWhiteSpace($profileName) -and -not $failed) {
         $failed = $true
         $failDecision = 'BLOCKED_BUDGET_MISSING'
         $blockers.Add('missing_budget_profile_or_budget_file')
+        if ($requiredProfile) { $blockers.Add("operation_requires_budget_template: operation=$Operation required=$requiredProfile") }
     }
     if ($profileName -and $null -eq $templates) {
         $failed = $true
@@ -181,8 +333,17 @@ function Resolve-OperationBudget {
             $failed = $true
             $blockers.Add("unknown_operation_budget_type: $profileName")
         } else {
+            $profileName = [string]$tp.Name
             $template = $tp.Value
             $fields.budget_profile = $profileName
+        }
+    }
+    if (-not $failed -and $template -and $requiredProfile) {
+        if (-not [string]::Equals($profileName, $requiredProfile, [StringComparison]::OrdinalIgnoreCase)) {
+            $failed = $true
+            $failDecision = 'BLOCKED_BUDGET_INVALID'
+            $failExit = 7
+            $blockers.Add("operation_budget_template_mismatch: operation=$Operation required=$requiredProfile provided=$profileName")
         }
     }
     if (-not $failed -and $template) {
@@ -193,25 +354,29 @@ function Resolve-OperationBudget {
             $blockers.Add("operation_budget_type_not_executable_in_this_task: $profileName")
         }
     }
+    $expectedIn = $null; $safetyIn = $null; $widthIn = $null; $heightIn = $null; $framesIn = $null; $durIn = $null; $fpsIn = $null; $cacheIn = $null; $tempIn = $null
     if (-not $failed -and $template) {
-        $expectedIn = Get-NullableLongField -Value $req.expected_additional_bytes -Field 'expected_additional_bytes'
+        $expectedIn = ConvertTo-StrictLongField -Value $req.expected_additional_bytes -Field 'expected_additional_bytes' -AllowNumericString:(-not $fromFile.ContainsKey('expected_additional_bytes'))
         if (-not $expectedIn.ok) { $blockers.Add($expectedIn.error); $failed = $true }
-        $safetyIn = Get-NullableLongField -Value $req.safety_margin_bytes -Field 'safety_margin_bytes'
+        $safetyIn = ConvertTo-StrictLongField -Value $req.safety_margin_bytes -Field 'safety_margin_bytes' -AllowNumericString:(-not $fromFile.ContainsKey('safety_margin_bytes'))
         if (-not $safetyIn.ok) { $blockers.Add($safetyIn.error); $failed = $true }
-        $widthIn = Get-NullableLongField -Value $req.width -Field 'width'
+        $widthIn = ConvertTo-StrictLongField -Value $req.width -Field 'width' -AllowNumericString:(-not $fromFile.ContainsKey('width'))
         if (-not $widthIn.ok) { $blockers.Add($widthIn.error); $failed = $true }
-        $heightIn = Get-NullableLongField -Value $req.height -Field 'height'
+        $heightIn = ConvertTo-StrictLongField -Value $req.height -Field 'height' -AllowNumericString:(-not $fromFile.ContainsKey('height'))
         if (-not $heightIn.ok) { $blockers.Add($heightIn.error); $failed = $true }
-        $framesIn = Get-NullableLongField -Value $req.estimated_frames -Field 'estimated_frames'
+        $framesIn = ConvertTo-StrictLongField -Value $req.estimated_frames -Field 'estimated_frames' -AllowNumericString:(-not $fromFile.ContainsKey('estimated_frames'))
         if (-not $framesIn.ok) { $blockers.Add($framesIn.error); $failed = $true }
-        $durIn = Get-NullableDoubleField -Value $req.duration_seconds -Field 'duration_seconds'
+        $durIn = ConvertTo-StrictDoubleField -Value $req.duration_seconds -Field 'duration_seconds' -AllowNumericString:(-not $fromFile.ContainsKey('duration_seconds'))
         if (-not $durIn.ok) { $blockers.Add($durIn.error); $failed = $true }
-        $fpsIn = Get-NullableDoubleField -Value $req.fps -Field 'fps'
+        $fpsIn = ConvertTo-StrictDoubleField -Value $req.fps -Field 'fps' -AllowNumericString:(-not $fromFile.ContainsKey('fps'))
         if (-not $fpsIn.ok) { $blockers.Add($fpsIn.error); $failed = $true }
-        $cacheIn = Get-NullableLongField -Value $req.estimated_cache_bytes -Field 'estimated_cache_bytes'
+        $cacheIn = ConvertTo-StrictLongField -Value $req.estimated_cache_bytes -Field 'estimated_cache_bytes' -AllowNumericString:(-not $fromFile.ContainsKey('estimated_cache_bytes'))
         if (-not $cacheIn.ok) { $blockers.Add($cacheIn.error); $failed = $true }
-        $tempIn = Get-NullableLongField -Value $req.estimated_temp_bytes -Field 'estimated_temp_bytes'
+        $tempIn = ConvertTo-StrictLongField -Value $req.estimated_temp_bytes -Field 'estimated_temp_bytes' -AllowNumericString:(-not $fromFile.ContainsKey('estimated_temp_bytes'))
         if (-not $tempIn.ok) { $blockers.Add($tempIn.error); $failed = $true }
+        if ($req.format -isnot [string] -and $null -ne $req.format) {
+            $blockers.Add('format must be a string'); $failed = $true
+        }
         if ($failed) { $failDecision = 'BLOCKED_BUDGET_INVALID'; $failExit = 7 }
     }
     if (-not $failed -and $template) {
@@ -219,7 +384,7 @@ function Resolve-OperationBudget {
         $templateHigh = [bool](Get-Prop $template 'high_occupancy' $false)
         $minSafety = [int64](Get-Prop $template 'min_safety_margin_bytes' 0)
         $defaultSafety = [int64](Get-Prop $template 'safety_margin_bytes' $minSafety)
-        $safety = if ($null -ne $safetyIn.value) { [int64]$safetyIn.value } else { $defaultSafety }
+        $safety = if ($safetyIn.present) { [int64]$safetyIn.value } else { $defaultSafety }
         $fields.min_safety_margin_bytes = $minSafety
         if ($safety -lt $minSafety) {
             $failed = $true
@@ -230,63 +395,106 @@ function Resolve-OperationBudget {
         $expected = $null
         $components = $null
         $renderInputs = $null
+        $high = $false
         if (-not $failed) {
             if ($method -eq 'render_formula') {
-                if ($null -ne $expectedIn.value) {
+                if ($expectedIn.present) {
                     $failed = $true
                     $blockers.Add('explicit_expected_additional_bytes_not_allowed_for_render_formula')
                 } else {
-                    $width = if ($null -ne $widthIn.value) { [int64]$widthIn.value } else { 0 }
-                    $height = if ($null -ne $heightIn.value) { [int64]$heightIn.value } else { 0 }
-                    $frames = if ($null -ne $framesIn.value) { [int64]$framesIn.value } else { 0 }
-                    if ($frames -le 0 -and $null -ne $durIn.value -and $null -ne $fpsIn.value -and $durIn.value -gt 0 -and $fpsIn.value -gt 0) {
-                        $frames = [int64][math]::Ceiling($durIn.value * $fpsIn.value)
-                    }
-                    $fmt = ([string]$req.format).Trim().ToLowerInvariant()
-                    $bppTable = Get-Prop $template 'format_bytes_per_pixel' $null
-                    if ($width -le 0 -or $height -le 0 -or $frames -le 0 -or [string]::IsNullOrWhiteSpace($fmt)) {
-                        $failed = $true
-                        $blockers.Add('render_budget_inputs_required: width, height, frames (or duration_seconds+fps) and format must be provided')
-                    } elseif ($null -eq $bppTable -or $null -eq $bppTable.PSObject.Properties[$fmt]) {
-                        $failed = $true
-                        $blockers.Add("unsupported_render_format_in_budget_template: $fmt")
+                    $missing = New-Object System.Collections.Generic.List[string]
+                    $invalid = New-Object System.Collections.Generic.List[string]
+                    $widthVal = [int64]0
+                    $heightVal = [int64]0
+                    $framesVal = [int64]0
+                    $cacheVal = [int64]0
+                    $tempVal = [int64]0
+                    $fmt = ''
+                    if (-not $widthIn.present) { $missing.Add('Width') }
+                    elseif ([int64]$widthIn.value -le 0) { $invalid.Add('width_must_be_positive') }
+                    else { $widthVal = [int64]$widthIn.value }
+                    if (-not $heightIn.present) { $missing.Add('Height') }
+                    elseif ([int64]$heightIn.value -le 0) { $invalid.Add('height_must_be_positive') }
+                    else { $heightVal = [int64]$heightIn.value }
+                    if ($framesIn.present) {
+                        if ([int64]$framesIn.value -le 0) { $invalid.Add('estimated_frames_must_be_positive') }
+                        else { $framesVal = [int64]$framesIn.value }
+                        if ($durIn.present -and $durIn.value -le 0) { $invalid.Add('duration_seconds_must_be_positive') }
+                        if ($fpsIn.present -and $fpsIn.value -le 0) { $invalid.Add('fps_must_be_positive') }
                     } else {
-                        $bpp = [double]$bppTable.PSObject.Properties[$fmt].Value
-                        $outputBytes = [int64][math]::Ceiling([double]$width * [double]$height * [double]$frames * $bpp)
-                        $interFactor = [double](Get-Prop $template 'intermediate_factor' 1.5)
-                        $intermediateBytes = [int64][math]::Ceiling([double]$outputBytes * $interFactor)
-                        $minCache = [int64](Get-Prop $template 'estimated_cache_bytes' 0)
-                        $minTemp = [int64](Get-Prop $template 'estimated_temp_bytes' 0)
-                        $cacheBytes = if ($null -ne $cacheIn.value) { [int64]$cacheIn.value } else { $minCache }
-                        $tempBytes = if ($null -ne $tempIn.value) { [int64]$tempIn.value } else { $minTemp }
-                        if ($cacheBytes -lt $minCache) {
-                            $failed = $true
-                            $blockers.Add("cache_estimate_below_template_minimum: provided=$cacheBytes minimum=$minCache")
+                        if ($durIn.present -and $durIn.value -le 0) { $invalid.Add('duration_seconds_must_be_positive') }
+                        if ($fpsIn.present -and $fpsIn.value -le 0) { $invalid.Add('fps_must_be_positive') }
+                        if ($durIn.present -and $fpsIn.present -and $durIn.value -gt 0 -and $fpsIn.value -gt 0) {
+                            $derived = [double]$durIn.value * [double]$fpsIn.value
+                            if ([double]::IsNaN($derived) -or [double]::IsInfinity($derived) -or $derived -gt 9223372036854774784.0) { $invalid.Add('derived_frames_out_of_range') }
+                            else {
+                                $framesVal = [int64][math]::Ceiling($derived)
+                                if ($framesVal -le 0) { $invalid.Add('estimated_frames_must_be_positive') }
+                            }
+                        } else {
+                            $missing.Add('EstimatedFrames_or_DurationSeconds+Fps')
                         }
-                        if ($tempBytes -lt $minTemp) {
-                            $failed = $true
-                            $blockers.Add("temp_estimate_below_template_minimum: provided=$tempBytes minimum=$minTemp")
+                    }
+                    if ([string]::IsNullOrWhiteSpace([string]$req.format)) { $missing.Add('Format') }
+                    else {
+                        $fmt = ([string]$req.format).Trim().ToLowerInvariant()
+                        $bppTableTmp = Get-Prop $template 'format_bytes_per_pixel' $null
+                        if ($null -eq $bppTableTmp -or $null -eq $bppTableTmp.PSObject.Properties[$fmt]) {
+                            $invalid.Add("unsupported_render_format_in_budget_template: $fmt")
                         }
-                        if (-not $failed) {
-                            $expected = [int64]($outputBytes + $intermediateBytes + $cacheBytes + $tempBytes)
+                    }
+                    $minCache = [int64](Get-Prop $template 'estimated_cache_bytes' 0)
+                    $minTemp = [int64](Get-Prop $template 'estimated_temp_bytes' 0)
+                    if (-not $cacheIn.present) { $missing.Add('EstimatedCacheBytes') }
+                    else {
+                        $cacheVal = [int64]$cacheIn.value
+                        if ($cacheVal -lt $minCache) { $invalid.Add("cache_estimate_below_template_minimum: provided=$cacheVal minimum=$minCache") }
+                    }
+                    if (-not $tempIn.present) { $missing.Add('EstimatedTempBytes') }
+                    else {
+                        $tempVal = [int64]$tempIn.value
+                        if ($tempVal -lt $minTemp) { $invalid.Add("temp_estimate_below_template_minimum: provided=$tempVal minimum=$minTemp") }
+                    }
+                    if ($missing.Count -gt 0) { $blockers.Add("render_budget_inputs_required: missing " + ($missing.ToArray() -join ',')) }
+                    foreach ($iv in $invalid.ToArray()) { $blockers.Add($iv) }
+                    if ($missing.Count -gt 0 -or $invalid.Count -gt 0) {
+                        $failed = $true
+                    } else {
+                        try {
+                            $bppTable = Get-Prop $template 'format_bytes_per_pixel' $null
+                            $bpp = [double]$bppTable.PSObject.Properties[$fmt].Value
+                            $pixels = [double]$widthVal * [double]$heightVal * [double]$framesVal
+                            $outputD = $pixels * $bpp
+                            if ([double]::IsNaN($outputD) -or [double]::IsInfinity($outputD) -or $outputD -gt 9223372036854774784.0) { throw 'render output byte estimate out of range' }
+                            $outputBytes = [int64][math]::Ceiling($outputD)
+                            $interFactor = [double](Get-Prop $template 'intermediate_factor' 1.5)
+                            $interD = [double]$outputBytes * $interFactor
+                            if ([double]::IsNaN($interD) -or [double]::IsInfinity($interD) -or $interD -gt 9223372036854774784.0) { throw 'render intermediate byte estimate out of range' }
+                            $intermediateBytes = [int64][math]::Ceiling($interD)
+                            $expectedD = [double]$outputBytes + [double]$intermediateBytes + [double]$cacheVal + [double]$tempVal
+                            if ($expectedD -gt 9223372036854774784.0) { throw 'render total byte estimate out of range' }
+                            $expected = [int64]$expectedD
                             $components = [ordered]@{
-                                width = [int64]$width
-                                height = [int64]$height
-                                frames = [int64]$frames
-                                fps = $fpsIn.value
-                                duration_seconds = $durIn.value
+                                width = [int64]$widthVal
+                                height = [int64]$heightVal
+                                frames = [int64]$framesVal
+                                fps = if ($fpsIn.present) { $fpsIn.value } else { $null }
+                                duration_seconds = if ($durIn.present) { $durIn.value } else { $null }
                                 format = $fmt
                                 bytes_per_pixel_per_frame = $bpp
                                 output_bytes = $outputBytes
                                 intermediate_factor = $interFactor
                                 intermediate_bytes = $intermediateBytes
-                                estimated_cache_bytes = $cacheBytes
-                                estimated_temp_bytes = $tempBytes
+                                estimated_cache_bytes = $cacheVal
+                                estimated_temp_bytes = $tempVal
                                 bundle_cache = [bool]$policy.remotion.bundle_cache
                                 cache_policy = 'bundle_cache_false_fixed_by_governance'
                                 formula = 'ceil(width*height*frames*bytes_per_pixel) + ceil(output*intermediate_factor) + cache_bytes + temp_bytes'
                             }
-                            $renderInputs = [ordered]@{width = [int64]$width; height = [int64]$height; frames = [int64]$frames; format = $fmt; cache_bytes = $cacheBytes; temp_bytes = $tempBytes}
+                            $renderInputs = [ordered]@{width = [int64]$widthVal; height = [int64]$heightVal; frames = [int64]$framesVal; format = $fmt; cache_bytes = $cacheVal; temp_bytes = $tempVal}
+                        } catch {
+                            $failed = $true
+                            $blockers.Add("render_budget_calculation_invalid: $($_.Exception.Message)")
                         }
                     }
                 }
@@ -294,7 +502,7 @@ function Resolve-OperationBudget {
                 $defaultExpected = [int64](Get-Prop $template 'default_expected_additional_bytes' 0)
                 $minExpected = [int64](Get-Prop $template 'min_expected_additional_bytes' 0)
                 $maxExpected = [int64](Get-Prop $template 'max_expected_additional_bytes' 0)
-                $expected = if ($null -ne $expectedIn.value) { [int64]$expectedIn.value } else { $defaultExpected }
+                $expected = if ($expectedIn.present) { [int64]$expectedIn.value } else { $defaultExpected }
                 if ($expected -lt 0) { $failed = $true; $blockers.Add('negative_expected_additional_bytes') }
                 elseif ($expected -lt $minExpected) { $failed = $true; $blockers.Add("expected_additional_bytes_below_template_minimum: provided=$expected minimum=$minExpected") }
                 elseif ($maxExpected -gt 0 -and $expected -gt $maxExpected) { $failed = $true; $blockers.Add("expected_additional_bytes_above_template_maximum: provided=$expected maximum=$maxExpected") }
@@ -303,10 +511,15 @@ function Resolve-OperationBudget {
                     template_default_expected_additional_bytes = $defaultExpected
                     min_expected_additional_bytes = $minExpected
                     max_expected_additional_bytes = if ($maxExpected -gt 0) { $maxExpected } else { $null }
+                    template_high_occupancy = $templateHigh
                 }
+                $cal = Get-Prop $template 'calibration' $null
+                if ($null -ne $cal) { $components['calibration'] = $cal }
             }
         }
-        if (-not $failed) {
+        if ($failed) {
+            if ($failDecision -eq 'BLOCKED_BUDGET_INVALID') { $failExit = 7 }
+        } elseif (-not $failed) {
             $high = [bool]([bool]$req.high_occupancy -or $templateHigh -or ($expected -ge [int64]$policy.runtime.high_occupancy_expected_bytes))
             if ($high -and $expected -le 0) {
                 $failed = $true
@@ -337,6 +550,7 @@ function Resolve-OperationBudget {
             }
         }
     }
+    if ($failDecision -eq 'BLOCKED_BUDGET_INVALID') { $failExit = 7 }
     $fields.budget_decision = $failDecision
     $fields.blockers = @($blockers.ToArray())
     $fields.warnings = @($warnings.ToArray())
@@ -368,9 +582,15 @@ function Test-BudgetApprovalFile {
         $record.reason = 'approval_cannot_override_hard_limit'
         return [pscustomobject]$record
     }
+    $bp = Get-Prop $Context.Policy 'budget_policy' $null
+    $approvalPolicy = Get-Prop $bp 'approval_policy' $null
     if (-not $Context.ControlledFixture) {
-        $record.reason = 'approval_only_allowed_for_controlled_validation'
-        return [pscustomobject]$record
+        $allowReal = [bool](Get-Prop $approvalPolicy 'allow_real_context_controlled_validation' $false)
+        $allowedOps = @(Get-Prop $approvalPolicy 'real_context_allowed_operations' @())
+        if (-not $allowReal -or $allowedOps -notcontains $Operation) {
+            $record.reason = 'approval_not_allowed_in_real_context_for_operation'
+            return [pscustomobject]$record
+        }
     }
     try {
         $p = Get-NormalizedFullPath $Path
@@ -379,7 +599,7 @@ function Test-BudgetApprovalFile {
             $record.reason = 'approval_file_outside_allowed_project_drive'
             return [pscustomobject]$record
         }
-        if (-not (Test-Path -LiteralPath $p)) { $record.reason = 'approval_file_not_found'; return [pscustomobject]$record }
+        if (-not (Test-Path -LiteralPath $p -PathType Leaf)) { $record.reason = 'approval_file_not_found'; return [pscustomobject]$record }
         $a = Get-Content -LiteralPath $p -Raw -Encoding utf8 | ConvertFrom-Json -ErrorAction Stop
         if ($null -eq $a) { $record.reason = 'approval_file_empty'; return [pscustomobject]$record }
         foreach ($field in @('approval_id', 'approver', 'approved_utc', 'operation', 'budget_profile', 'max_projected_root_bytes', 'reason')) {
@@ -392,6 +612,15 @@ function Test-BudgetApprovalFile {
             $record.reason = 'approval_operation_or_profile_mismatch'
             return [pscustomobject]$record
         }
+        if (-not $Context.ControlledFixture) {
+            $requiredScope = [string](Get-Prop $approvalPolicy 'required_real_context_validation_scope' 'controlled_validation')
+            $scopeProp = $a.PSObject.Properties['validation_scope']
+            $scopeVal = if ($null -ne $scopeProp -and $null -ne $scopeProp.Value) { [string]$scopeProp.Value } else { '' }
+            if ($scopeVal -ne $requiredScope) {
+                $record.reason = 'approval_validation_scope_mismatch'
+                return [pscustomobject]$record
+            }
+        }
         $maxProj = [int64]$a.max_projected_root_bytes
         if ($ProjectedRootBytes -gt $maxProj) {
             $record.reason = 'projected_root_exceeds_approved_maximum'
@@ -402,7 +631,9 @@ function Test-BudgetApprovalFile {
             return [pscustomobject]$record
         }
         $record.valid = $true
-        $record.approval = [ordered]@{approval_id = [string]$a.approval_id; approver = [string]$a.approver; approved_utc = [string]$a.approved_utc; operation = [string]$a.operation; budget_profile = [string]$a.budget_profile; max_projected_root_bytes = $maxProj; reason = [string]$a.reason}
+        $approvalObj = [ordered]@{approval_id = [string]$a.approval_id; approver = [string]$a.approver; approved_utc = [string]$a.approved_utc; operation = [string]$a.operation; budget_profile = [string]$a.budget_profile; max_projected_root_bytes = $maxProj; reason = [string]$a.reason}
+        if ($a.PSObject.Properties['validation_scope']) { $approvalObj['validation_scope'] = [string]$a.validation_scope }
+        $record.approval = $approvalObj
         return [pscustomobject]$record
     } catch {
         $record.reason = "approval_file_invalid: $($_.Exception.Message)"

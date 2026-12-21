@@ -1,7 +1,7 @@
 {
   "schema": "stage36.storage_governance.policy.v2",
-  "policy_version": "2.0.0",
-  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+  "policy_version": "2.1.0",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-03",
   "project_root_hint": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
   "allowed_drive": "G:",
   "budgets": {
@@ -56,10 +56,22 @@
     }
   },
   "budget_policy": {
-    "version": "1.0.0",
-    "policy_version": "2.0.0",
+    "version": "2.1.0",
+    "policy_version": "2.1.0",
     "require_explicit_budget": true,
     "approval_only_for_controlled_validation": true,
+    "operation_required_templates": {
+      "remotion:render": "REMOTION_RENDER",
+      "remotion:still": "REMOTION_RENDER",
+      "remotion:compositions": "REMOTION_COMPOSITIONS"
+    },
+    "approval_policy": {
+      "controlled_validation_only": true,
+      "allow_real_context_controlled_validation": true,
+      "real_context_allowed_operations": ["remotion:compositions"],
+      "required_real_context_validation_scope": "controlled_validation",
+      "note": "Warning-line high-occupancy approvals require an explicit project-internal approval JSON. Real-context approval is limited by policy to the whitelisted controlled-validation operations and requires validation_scope=controlled_validation; hard limit can never be overridden."
+    },
     "templates": {
       "READ_ONLY": {
         "budget_method": "fixed",
@@ -141,7 +153,30 @@
         "estimated_temp_bytes": 33554432,
         "intermediate_factor": 1.5,
         "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
-        "description": "Remotion render formula; bundle cache is fixed false and not counted as enabled cache."
+        "description": "Remotion render/still formula; bundle cache is fixed false and not counted as enabled cache. Width, height, frames (or duration_seconds+fps), format, estimated_cache_bytes and estimated_temp_bytes are mandatory and validated before launch."
+      },
+      "REMOTION_COMPOSITIONS": {
+        "budget_method": "fixed",
+        "executable": true,
+        "high_occupancy": true,
+        "default_expected_additional_bytes": 67108864,
+        "min_expected_additional_bytes": 60000000,
+        "max_expected_additional_bytes": 0,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "calibration": {
+          "evidence_source": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/run.json",
+          "fix02_run_id": "remotion-compositions-fix02-real-02",
+          "measured_run_dir_peak_bytes": 46996659,
+          "measured_project_root_growth_peak_bytes": 53724109,
+          "default_expected_headroom_over_measured_peak_bytes": 13384755,
+          "default_total_expected_plus_safety_bytes": 83886080,
+          "default_total_headroom_over_measured_peak_bytes": 30161971,
+          "minimum_total_with_min_safety_bytes": 76777216,
+          "method": "Calibrated fixed budget: default expected 64 MiB covers the FIX-02 measured project-root growth peak (53,724,109 B) by 1.249x; 16 MiB safety margin makes total 83,886,080 B (1.561x peak). Lower bound 60,000,000 B still exceeds measured peak even with minimum safety margin.",
+          "note": "Compositions is NOT a read-only operation: it launches system Chrome, bundles/loads the project and writes temp/runtime files. Because current project root is above the 3.2 GB warning threshold, high_occupancy=true triggers warning-line blocking unless a whitelisted controlled-validation approval record is provided."
+        },
+        "description": "Remotion compositions fixed calibrated budget; no READ_ONLY default. Covers FIX-02 measured run-dir peak 46,996,659 B and project-root growth peak 53,724,109 B with default 67,108,864 B expected + 16,777,216 B safety = 83,886,080 B total."
       },
       "DEPENDENCY_OPERATION": {
         "budget_method": "fixed",

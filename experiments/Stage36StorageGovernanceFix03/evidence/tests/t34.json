@@ -1,0 +1,167 @@
+{
+  "id": "T34",
+  "name": "Render budget requires width/height/frames/format; formula includes frames+intermediate+cache+temp; wrapper render and still enforce REMOTION_RENDER budget",
+  "classification": "CONTROLLED_STUB_CLI_REAL_GUARD_WRAPPER_FORMULA",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "wrapper_missing_exit=30 status=WRAPPER_REJECTED reason=remotion_render_budget_inputs_required: missing Width,Height,EstimatedFrames_or_DurationSeconds+Fps,Format,EstimatedCacheBytes,EstimatedTempBytes",
+    "preflight_render_missing_exit=7 decision=BLOCKED_BUDGET_INVALID blockers=render_budget_inputs_required: missing Width,Height,EstimatedFrames_or_DurationSeconds+Fps,Format,EstimatedCacheBytes,EstimatedTempBytes",
+    "render_exit=0 status=OK guard_budget=REMOTION_RENDER expected=67111324 computed_expected=67111324 frames_component=984 intermediate=1476 cache=33554432 temp=33554432",
+    "still_exit=0 status=OK expected=67111937 computed_expected=67111937"
+  ],
+  "failures": [],
+  "details": {
+    "wrapper_missing_inputs": {
+      "exit_code": 30,
+      "status": "WRAPPER_REJECTED",
+      "reason": "remotion_render_budget_inputs_required: missing Width,Height,EstimatedFrames_or_DurationSeconds+Fps,Format,EstimatedCacheBytes,EstimatedTempBytes"
+    },
+    "preflight_missing_inputs": {
+      "exit_code": 7,
+      "decision": "BLOCKED_BUDGET_INVALID",
+      "blockers": [
+        "render_budget_inputs_required: missing Width,Height,EstimatedFrames_or_DurationSeconds+Fps,Format,EstimatedCacheBytes,EstimatedTempBytes"
+      ]
+    },
+    "render_formula": {
+      "exit_code": 0,
+      "status": "OK",
+      "computed_expected": 67111324,
+      "formula_components": {
+        "frames": 984,
+        "intermediate": 1476,
+        "cache": 33554432,
+        "temp": 33554432,
+        "format_bytes_per_pixel": 0.12,
+        "intermediate_factor": 1.5
+      },
+      "budget_decision": {
+        "operation": "remotion:render",
+        "budget_profile": "REMOTION_RENDER",
+        "required_budget_profile": "REMOTION_RENDER",
+        "budget_policy_version": "2.1.0",
+        "budget_method": "render_formula",
+        "high_occupancy": true,
+        "expected_additional_bytes": 67111324,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "project_root_current_bytes": 28,
+        "project_root_projected_bytes": 83888568,
+        "worktree_current_bytes": 28,
+        "worktree_projected_bytes": 83888568,
+        "g_free_bytes": 25449328640,
+        "g_free_after_projection_bytes": 25365440100,
+        "budget_decision": "OK",
+        "blockers": [],
+        "warnings": [],
+        "render_inputs": {
+          "width": 64,
+          "height": 64,
+          "frames": 2,
+          "format": "mp4",
+          "cache_bytes": 33554432,
+          "temp_bytes": 33554432
+        },
+        "components": {
+          "width": 64,
+          "height": 64,
+          "frames": 2,
+          "fps": null,
+          "duration_seconds": null,
+          "format": "mp4",
+          "bytes_per_pixel_per_frame": 0.12,
+          "output_bytes": 984,
+          "intermediate_factor": 1.5,
+          "intermediate_bytes": 1476,
+          "estimated_cache_bytes": 33554432,
+          "estimated_temp_bytes": 33554432,
+          "bundle_cache": false,
+          "cache_policy": "bundle_cache_false_fixed_by_governance",
+          "formula": "ceil(width*height*frames*bytes_per_pixel) + ceil(output*intermediate_factor) + cache_bytes + temp_bytes"
+        },
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      },
+      "child_argv": [
+        "render",
+        "src/index.ts",
+        "PipelineValidation",
+        "out.mp4",
+        "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--bundle-cache=false",
+        "--gl=angle",
+        "--concurrency=1"
+      ]
+    },
+    "still_formula": {
+      "exit_code": 0,
+      "status": "OK",
+      "computed_expected": 67111937,
+      "budget_decision": {
+        "operation": "remotion:still",
+        "budget_profile": "REMOTION_RENDER",
+        "required_budget_profile": "REMOTION_RENDER",
+        "budget_policy_version": "2.1.0",
+        "budget_method": "render_formula",
+        "high_occupancy": true,
+        "expected_additional_bytes": 67111937,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "project_root_current_bytes": 55538,
+        "project_root_projected_bytes": 83944691,
+        "worktree_current_bytes": 55538,
+        "worktree_projected_bytes": 83944691,
+        "g_free_bytes": 25449201664,
+        "g_free_after_projection_bytes": 25365312511,
+        "budget_decision": "OK",
+        "blockers": [],
+        "warnings": [],
+        "render_inputs": {
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "format": "png",
+          "cache_bytes": 33554432,
+          "temp_bytes": 33554432
+        },
+        "components": {
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "fps": null,
+          "duration_seconds": null,
+          "format": "png",
+          "bytes_per_pixel_per_frame": 1.2,
+          "output_bytes": 1229,
+          "intermediate_factor": 1.5,
+          "intermediate_bytes": 1844,
+          "estimated_cache_bytes": 33554432,
+          "estimated_temp_bytes": 33554432,
+          "bundle_cache": false,
+          "cache_policy": "bundle_cache_false_fixed_by_governance",
+          "formula": "ceil(width*height*frames*bytes_per_pixel) + ceil(output*intermediate_factor) + cache_bytes + temp_bytes"
+        },
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-render-formula/run.json",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-render-formula/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-render-formula/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-render-formula/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-render-formula/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-still-formula/run.json",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-still-formula/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-still-formula/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-still-formula/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t34-still-formula/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t34_wrapper_render_missing_inputs.json",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t34_preflight_render_missing_inputs.json",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t34_wrapper_render_formula.json",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t34_wrapper_still_formula.json"
+  ],
+  "recorded_at_utc": "2026-12-21T15:07:14.528Z"
+}

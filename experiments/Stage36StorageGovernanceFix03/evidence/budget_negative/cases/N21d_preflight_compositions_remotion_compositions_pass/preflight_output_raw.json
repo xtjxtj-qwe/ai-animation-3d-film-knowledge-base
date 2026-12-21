@@ -1,0 +1,113 @@
+{
+  "schema": "stage36.storage_governance.preflight.v2",
+  "generated_at_utc": "2026-12-21T14:42:13.475Z",
+  "operation": "remotion:compositions",
+  "run_id": null,
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\fix03-budget-negative-tests\\N21d_preflight_compositions_remotion_compositions_pass\\project",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\fix03-budget-negative-tests\\N21d_preflight_compositions_remotion_compositions_pass\\project",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\fix03-budget-negative-tests\\N21d_preflight_compositions_remotion_compositions_pass\\project",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\tools\\storage-governance\\storage-policy.json",
+  "policy_version": "2.1.0",
+  "budget_policy_version": "2.1.0",
+  "controlled_fixture": true,
+  "budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 10000000000,
+    "units": "decimal bytes"
+  },
+  "high_occupancy": true,
+  "budget_decision": {
+    "operation": "remotion:compositions",
+    "budget_profile": "REMOTION_COMPOSITIONS",
+    "required_budget_profile": "REMOTION_COMPOSITIONS",
+    "budget_policy_version": "2.1.0",
+    "budget_method": "fixed",
+    "high_occupancy": true,
+    "expected_additional_bytes": 67108864,
+    "safety_margin_bytes": 16777216,
+    "min_safety_margin_bytes": 16777216,
+    "project_root_current_bytes": 68,
+    "project_root_projected_bytes": 83886148,
+    "worktree_current_bytes": 68,
+    "worktree_projected_bytes": 83886148,
+    "g_free_bytes": 25504538624,
+    "g_free_after_projection_bytes": 25420652544,
+    "budget_decision": "OK",
+    "blockers": [],
+    "warnings": [],
+    "render_inputs": null,
+    "components": {
+      "method": "fixed_template",
+      "template_default_expected_additional_bytes": 67108864,
+      "min_expected_additional_bytes": 60000000,
+      "max_expected_additional_bytes": null,
+      "template_high_occupancy": true,
+      "calibration": {
+        "evidence_source": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/run.json",
+        "fix02_run_id": "remotion-compositions-fix02-real-02",
+        "measured_run_dir_peak_bytes": 46996659,
+        "measured_project_root_growth_peak_bytes": 53724109,
+        "default_expected_headroom_over_measured_peak_bytes": 13384755,
+        "default_total_expected_plus_safety_bytes": 83886080,
+        "default_total_headroom_over_measured_peak_bytes": 30161971,
+        "minimum_total_with_min_safety_bytes": 76777216,
+        "method": "Calibrated fixed budget: default expected 64 MiB covers the FIX-02 measured project-root growth peak (53,724,109 B) by 1.249x; 16 MiB safety margin makes total 83,886,080 B (1.561x peak). Lower bound 60,000,000 B still exceeds measured peak even with minimum safety margin.",
+        "note": "Compositions is NOT a read-only operation: it launches system Chrome, bundles/loads the project and writes temp/runtime files. Because current project root is above the 3.2 GB warning threshold, high_occupancy=true triggers warning-line blocking unless a whitelisted controlled-validation approval record is provided."
+      }
+    },
+    "approval": null,
+    "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+  },
+  "expected": {
+    "expected_additional_bytes": 67108864,
+    "safety_margin_bytes": 16777216,
+    "expected_total_additional_bytes": 83886080,
+    "estimated_frames": null,
+    "estimated_cache_bytes": null,
+    "estimated_temp_bytes": null,
+    "budget_profile": "REMOTION_COMPOSITIONS"
+  },
+  "sizes": {
+    "project_root_bytes": 68,
+    "project_root_files": 1,
+    "worktree_bytes": 68,
+    "worktree_files": 1,
+    "warning_headroom_bytes": 3199999932,
+    "hard_headroom_bytes": 3499999932
+  },
+  "projected": {
+    "project_root_bytes": 83886148,
+    "worktree_bytes": 83886148,
+    "g_free_after_bytes": 25420652544,
+    "projected_warning_crossed": false,
+    "projected_hard_crossed": false,
+    "projected_worktree_hard_crossed": false
+  },
+  "g_free": {
+    "allowed_drive": "G:",
+    "free_bytes": 25504538624,
+    "min_required_bytes": 10000000000,
+    "projected_free_after_bytes": 25420652544,
+    "ok": true
+  },
+  "concurrent_active_runs": [],
+  "checks": {
+    "path_inside_project": true,
+    "path_on_allowed_drive": true,
+    "budget_valid": true,
+    "budget_policy_version_current": true,
+    "g_free_ok": true,
+    "current_root_below_warning": true,
+    "current_root_below_hard": true,
+    "current_worktree_below_hard": true,
+    "projected_root_below_hard": true,
+    "projected_worktree_below_hard": true,
+    "no_blocking_concurrent_run": true
+  },
+  "warnings": [],
+  "blockers": [],
+  "decision": "OK",
+  "exit_code": 0
+}

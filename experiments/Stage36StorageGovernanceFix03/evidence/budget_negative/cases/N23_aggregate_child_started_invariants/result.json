@@ -1,0 +1,17 @@
+{
+  "group_id": "N23",
+  "case_id": "N23_aggregate_child_started_invariants",
+  "description": "Aggregate invariant: all negative cases rejected before child start or non-executed; executed stub cases have child_started=true and original events.jsonl",
+  "classification": "AGGREGATE_EVIDENCE_AUDIT",
+  "mode": "aggregate",
+  "passed": true,
+  "status": "PASS",
+  "checks": [
+    "all_negative_rejections_pre_launch=56 child_started=false/no_run_dir",
+    "executed_stub_cases_with_original_events=3"
+  ],
+  "failures": [],
+  "negative_cases_checked": 56,
+  "executed_cases_checked": 3,
+  "recorded_at_utc": "2026-12-21T14:42:34.299Z"
+}

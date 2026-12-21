@@ -1,0 +1,40 @@
+{
+  "schema": "stage36.storage_governance.before_after_storage.fix03.v1",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-03",
+  "generated_at_utc": "2026-12-21T15:18:43.875Z",
+  "units": "decimal_bytes; 1 GB = 1,000,000,000 B; 1 GiB = 1,073,741,824 B",
+  "thresholds": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 10000000000
+  },
+  "real_compositions_run": {
+    "run_id": "remotion-compositions-fix03-real-01",
+    "before": {
+      "project_root_bytes_before": 3303682148,
+      "worktree_bytes_before": 96686079,
+      "g_free_bytes_before": 25530884096
+    },
+    "peak": {
+      "project_root_bytes": 3355050742,
+      "project_root_growth_bytes": 51368594,
+      "worktree_bytes": 153556781,
+      "run_dir_bytes": 56870138,
+      "g_free_min_bytes": 25472299008
+    },
+    "after": {
+      "project_root_bytes": 3303711384,
+      "worktree_bytes": 96715315,
+      "g_free_bytes": 25472651264
+    }
+  },
+  "current_snapshot_after_fix03_docs_before_final_checks": {
+    "project_root_bytes": 3306923218,
+    "project_root_files": 49059,
+    "worktree_bytes": 99927149,
+    "worktree_files": 1687,
+    "g_free_bytes": 25447354368
+  },
+  "note": "current_snapshot is read from disk at generation time; docs/manifest/commit add small amounts after this snapshot. Final independent audit snapshot is recorded in evidence/historical_protection_check.json and evidence/storage/final_postcheck.json."
+}

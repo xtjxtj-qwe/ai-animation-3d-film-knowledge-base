@@ -1,0 +1,32 @@
+{
+  "id": "T02",
+  "name": "Invalid working directory and unauthorized project-root override rejected",
+  "classification": "REAL_PATH_GUARD",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "external_wd_exit=5 decision=INVALID_PATH",
+    "missing_wd_exit=5 decision=INVALID_PATH",
+    "override_exit=5"
+  ],
+  "failures": [],
+  "details": {
+    "external_wd": {
+      "exit_code": 5,
+      "decision": "INVALID_PATH"
+    },
+    "missing_wd": {
+      "exit_code": 5,
+      "decision": "INVALID_PATH"
+    },
+    "unauthorized_override": {
+      "exit_code": 5
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t02a_invalid_working_external_drive.json",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t02b_invalid_working_missing.json",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t02c_invalid_projectroot_override.json"
+  ],
+  "recorded_at_utc": "2026-12-21T15:05:03.275Z"
+}

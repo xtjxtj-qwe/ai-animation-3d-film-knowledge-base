@@ -1,0 +1,48 @@
+{
+  "id": "T05",
+  "name": "Hard-limit blocks current and projected overflow before child launch (controlled fixture thresholds)",
+  "classification": "CONTROLLED_FIXTURE_LOGIC_NOT_REAL_3.5GB_STATE",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "fixture_size=28 hard=128 expected_estimate=2*100+50=250",
+    "projected_exit=2 decision=BLOCKED_HARD_LIMIT",
+    "current_exit=2 decision=BLOCKED_HARD_LIMIT"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Thresholds scaled to fixture size; tests preflight hard-limit logic, not real 3.5GB write.",
+    "fixture_size_bytes": 28,
+    "hard_threshold_bytes": 128,
+    "projected": {
+      "exit_code": 2,
+      "expected": {
+        "expected_additional_bytes": 200,
+        "safety_margin_bytes": 100,
+        "expected_total_additional_bytes": 300,
+        "estimated_frames": null,
+        "estimated_cache_bytes": null,
+        "estimated_temp_bytes": null,
+        "budget_profile": "READ_ONLY"
+      },
+      "projected": {
+        "project_root_bytes": 328,
+        "worktree_bytes": 328,
+        "g_free_after_bytes": 25453354708,
+        "projected_warning_crossed": true,
+        "projected_hard_crossed": true,
+        "projected_worktree_hard_crossed": true
+      },
+      "decision": "BLOCKED_HARD_LIMIT"
+    },
+    "current": {
+      "exit_code": 2,
+      "decision": "BLOCKED_HARD_LIMIT"
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t05_hard_limit_projected.json",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t05_hard_limit_current.json"
+  ],
+  "recorded_at_utc": "2026-12-21T15:05:03.954Z"
+}

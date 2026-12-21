@@ -25,7 +25,7 @@ Set-StrictMode -Version Latest
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
-$DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix02')
+$DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix03')
 $Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\tests') }
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $Preflight = Join-Path $Tools 'storage-preflight.ps1'
@@ -476,10 +476,10 @@ try {
     $rem = Join-Path $fx.project 'remotion'
     New-Item -ItemType Directory -Force -Path $rem | Out-Null
     $policyObj = Get-Content -LiteralPath $PolicyMainPath -Raw -Encoding utf8 | ConvertFrom-Json
-    $compOut = & $Wrapper -Action compositions -RemotionArgs @('src/index.ts') -ProjectDir $rem -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx.project -RunId 't08-remotion-compositions-config' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $compOut = & $Wrapper -Action compositions -RemotionArgs @('src/index.ts') -ProjectDir $rem -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx.project -BudgetProfile 'REMOTION_COMPOSITIONS' -RunId 't08-remotion-compositions-config' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $compCode = $LASTEXITCODE
     $compObj = try { ($compOut | Out-String | ConvertFrom-Json) } catch { $null }
-    $renderOut = & $Wrapper -Action render -RemotionArgs @('src/index.ts', 'PipelineValidation', 'out.mp4') -ProjectDir $rem -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx.project -RunId 't08-remotion-render-config' -Width 16 -Height 16 -EstimatedFrames 2 -Format 'mp4' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $renderOut = & $Wrapper -Action render -RemotionArgs @('src/index.ts', 'PipelineValidation', 'out.mp4') -ProjectDir $rem -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx.project -BudgetProfile 'REMOTION_RENDER' -Width 16 -Height 16 -EstimatedFrames 2 -Format 'mp4' -EstimatedCacheBytes 33554432 -EstimatedTempBytes 33554432 -RunId 't08-remotion-render-config' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $renderCode = $LASTEXITCODE
     $renderObj = try { ($renderOut | Out-String | ConvertFrom-Json) } catch { $null }
     $compStdout = $null
@@ -522,8 +522,10 @@ try {
     if ($renderArgv -notcontains '--concurrency=1') { $fails.Add('render child argv missing concurrency=1') }
     $compBd = Get-Prop (Get-Prop $compObj 'guard_result') 'budget_decision'
     $renderBd = Get-Prop (Get-Prop $renderObj 'guard_result') 'budget_decision'
-    if ((Get-Prop $compBd 'budget_profile') -ne 'READ_ONLY') { $fails.Add("compositions wrapper default budget profile not READ_ONLY: $(Get-Prop $compBd 'budget_profile')") }
+    if ((Get-Prop $compBd 'budget_profile') -ne 'REMOTION_COMPOSITIONS') { $fails.Add("compositions wrapper budget profile not REMOTION_COMPOSITIONS: $(Get-Prop $compBd 'budget_profile')") }
     if ((Get-Prop $renderBd 'budget_profile') -ne 'REMOTION_RENDER') { $fails.Add('render wrapper budget profile not REMOTION_RENDER') }
+    if ((Get-Prop $compBd 'budget_method') -ne 'fixed' -or (Get-Prop $compBd 'high_occupancy') -ne $true) { $fails.Add('compositions budget must be fixed high_occupancy REMOTION_COMPOSITIONS') }
+    if ([int64](Get-Prop $compBd 'expected_additional_bytes' 0) -ne 67108864 -or [int64](Get-Prop $compBd 'safety_margin_bytes' 0) -ne 16777216) { $fails.Add('compositions calibrated budget values mismatch') }
     if ([int64](Get-Prop $renderBd 'expected_additional_bytes' 0) -le 0) { $fails.Add('render wrapper expected budget not positive') }
     if ($compArgv -contains '--gl=angle' -or $compArgv -contains '--concurrency=1') { $fails.Add('compositions unexpectedly received render-only flags') }
     $browserFileVersion = $null
@@ -575,12 +577,12 @@ catch {
 
 # T10 real Remotion compositions evidence verification
 try {
-    $existingRun = if ($ExistingRealRemotionRunDirectory) { Get-NormalizedFullPath $ExistingRealRemotionRunDirectory } else { Join-Path $DefaultRuntimeRoot 'runs\remotion-compositions-real-01' }
+    $existingRun = if ($ExistingRealRemotionRunDirectory) { Get-NormalizedFullPath $ExistingRealRemotionRunDirectory } else { Join-Path $DefaultRuntimeRoot 'runs\remotion-compositions-fix03-real-01' }
     $runJsonPath = Join-Path $existingRun 'run.json'
     if (-not (Test-Path -LiteralPath $runJsonPath)) {
-        $fallback = Join-Path $Evidence 'runs\remotion-compositions-real-01\run.json'
+        $fallback = Join-Path $Evidence 'runs\remotion-compositions-fix03-real-01\run.json'
         if (Test-Path -LiteralPath $fallback) {
-            $existingRun = Join-Path $Evidence 'runs\remotion-compositions-real-01'
+            $existingRun = Join-Path $Evidence 'runs\remotion-compositions-fix03-real-01'
             $runJsonPath = $fallback
         }
     }
@@ -604,7 +606,7 @@ try {
         $launch = Get-Prop $run 'launch'
         $launchArgs = @(Get-Prop $launch 'arguments' @())
         $loaded = Get-Prop $launch 'resolved_executable' ''
-        $copied = Copy-RunEvidence -RunDir $existingRun -Name 'remotion-compositions-real-01'
+        $copied = Copy-RunEvidence -RunDir $existingRun -Name 'remotion-compositions-fix03-real-01'
         $oldProject = Join-Path $MainRoot '.worktrees\stage36-dependency-installation-01\experiments\Stage36PipelineValidation\src\remotion'
         $checks = New-Object System.Collections.Generic.List[string]
         $fails = New-Object System.Collections.Generic.List[string]
@@ -612,7 +614,17 @@ try {
         $checks.Add("launch_args=$($launchArgs -join ' ')")
         $realStatus = [string](Get-Prop $run 'status')
         if ($realStatus -notin @('OK', 'COMPLETED_WITH_WARNING') -or (Get-Prop $run 'exit_code') -ne 0) { $fails.Add("real Remotion run status/exit not OK/COMPLETED_WITH_WARNING+0: $realStatus") }
-        if ([string](Get-Prop (Get-Prop $run 'budget_decision') 'budget_profile' '') -ne 'READ_ONLY') { $fails.Add('real Remotion run missing READ_ONLY budget decision') }
+        if ([string](Get-Prop (Get-Prop $run 'budget_decision') 'budget_profile' '') -ne 'REMOTION_COMPOSITIONS') { $fails.Add('real Remotion compositions run missing REMOTION_COMPOSITIONS budget decision') }
+        $realBd = Get-Prop $run 'budget_decision'
+        if ([string](Get-Prop $realBd 'budget_method' '') -ne 'fixed' -or (Get-Prop $realBd 'high_occupancy') -ne $true) { $fails.Add('real Remotion compositions budget not fixed high_occupancy') }
+        if ([int64](Get-Prop $realBd 'expected_additional_bytes' 0) -lt 53724109) { $fails.Add('real Remotion compositions expected budget below FIX-02 measured peak growth 53,724,109 B') }
+        if ([int64](Get-Prop $realBd 'safety_margin_bytes' 0) -lt 16777216) { $fails.Add('real Remotion compositions safety margin below calibrated minimum 16,777,216 B') }
+        if ([string](Get-Prop $realBd 'budget_policy_version' '') -ne '2.1.0') { $fails.Add('real Remotion compositions budget_policy_version not 2.1.0') }
+        if ([string](Get-Prop $realBd 'required_budget_profile' '') -ne 'REMOTION_COMPOSITIONS') { $fails.Add('real Remotion compositions required_budget_profile not recorded') }
+        $approvalReal = Get-Prop $realBd 'approval'
+        if ($null -eq $approvalReal -or (Get-Prop $approvalReal 'valid') -ne $true) { $fails.Add('real Remotion compositions run missing valid controlled-validation approval record') }
+        $approvalDetail = Get-Prop $approvalReal 'approval'
+        if ((Get-Prop $approvalDetail 'validation_scope') -ne 'controlled_validation') { $fails.Add('real Remotion compositions approval validation_scope mismatch') }
         if ((Get-Prop $run 'status') -eq 'COMPLETED_WITH_WARNING' -and @(Get-Prop $run 'warnings' @()).Count -lt 1) { $fails.Add('COMPLETED_WITH_WARNING without warning record') }
         if ((Get-Prop $run 'child_started') -ne $true) { $fails.Add('real Remotion child not started') }
         if ($stdoutText -notmatch 'PipelineValidation' -or $stdoutText -notmatch '1920x1080' -or $stdoutText -notmatch '30\s+1920x1080') { $fails.Add('stdout does not contain compositions listing PipelineValidation 30 1920x1080') }
@@ -646,7 +658,7 @@ try {
     $fx = New-FixtureProject -Name 'cache-watchdog-fixture'
     $rem = Join-Path $fx.project 'remotion'
     New-Item -ItemType Directory -Force -Path $rem | Out-Null
-    $o = & $Wrapper -Action compositions -RemotionArgs @($rem) -ProjectDir $rem -RemotionCliPath $StubCacheLeak -ControlledFixture -ProjectRoot $fx.project -RunId 't11-remotion-cache-leak' -MonitorIntervalSeconds 0.2 -TimeoutSeconds 30
+    $o = & $Wrapper -Action compositions -RemotionArgs @($rem) -ProjectDir $rem -RemotionCliPath $StubCacheLeak -ControlledFixture -ProjectRoot $fx.project -BudgetProfile 'REMOTION_COMPOSITIONS' -RunId 't11-remotion-cache-leak' -MonitorIntervalSeconds 0.2 -TimeoutSeconds 30
     $code = $LASTEXITCODE
     $obj = try { ($o | Out-String | ConvertFrom-Json) } catch { $null }
     $gr = Get-Prop $obj 'guard_result'
@@ -1495,7 +1507,7 @@ try {
     $mainCtx32 = Get-GovernanceContext -ScriptDirectory $Tools
     $fx32 = New-FixtureProject -Name 'budget-template-fixture'
     $rt32 = Join-Path $fx32.project '.storage-governance-runtime'
-    $expectedTemplates = @('READ_ONLY', 'CODE_TEST', 'SMALL_RENDER', 'MEDIUM_RENDER', 'LARGE_RENDER', 'BLENDER_RENDER', 'REMOTION_RENDER', 'DEPENDENCY_OPERATION')
+    $expectedTemplates = @('READ_ONLY', 'CODE_TEST', 'SMALL_RENDER', 'MEDIUM_RENDER', 'LARGE_RENDER', 'BLENDER_RENDER', 'REMOTION_RENDER', 'REMOTION_COMPOSITIONS', 'DEPENDENCY_OPERATION')
     $templates32 = Get-Prop (Get-Prop $mainCtx32.Policy 'budget_policy') 'templates'
     $r32 = Invoke-PreflightCase -Params @{Operation = 't32-template-check'; WorkingDirectory = $fx32.project; ProjectRoot = $fx32.project; RuntimeRoot = $rt32; ControlledFixture = $true; BudgetProfile = 'READ_ONLY'} -EvidenceFile (Join-Path $Evidence 't32_preflight_readonly.json')
     $o32 = $r32.obj
@@ -1520,10 +1532,10 @@ try {
     if ($r32.code -ne 0) { $fails.Add("template preflight failed exit=$($r32.code)") }
     if ([int64]$bd32.project_root_projected_bytes -ne ([int64]$bd32.project_root_current_bytes + [int64]$bd32.expected_additional_bytes + [int64]$bd32.safety_margin_bytes)) { $fails.Add('project_root_projected_bytes formula mismatch') }
     if ([int64]$bd32.worktree_projected_bytes -ne ([int64]$bd32.worktree_current_bytes + [int64]$bd32.expected_additional_bytes + [int64]$bd32.safety_margin_bytes)) { $fails.Add('worktree_projected_bytes formula mismatch') }
-    if ([string](Get-Prop $bd32 'budget_policy_version') -ne '2.0.0') { $fails.Add("unexpected budget_policy_version: $(Get-Prop $bd32 'budget_policy_version')") }
+    if ([string](Get-Prop $bd32 'budget_policy_version') -ne '2.1.0') { $fails.Add("unexpected budget_policy_version: $(Get-Prop $bd32 'budget_policy_version')") }
     if ([string](Get-Prop (Get-Prop $o32 'budgets') 'units') -ne 'decimal bytes') { $fails.Add('units note is not decimal bytes') }
     $ev32 = Join-Path $Evidence 't32_preflight_readonly.json'
-    Finish-Test 'T32' 'All 8 budget templates defined; budget decision includes all required fields and consistent projections; units are decimal bytes' 'REAL_READ_ONLY_PREFLIGHT_FIXTURE' $checks $fails ([ordered]@{preflight_exit = $r32.code; decision = Get-Prop $o32 'decision'; budget_decision = $bd32; templates_checked = $expectedTemplates; units_note = Get-Prop $mainCtx32.Policy.budgets 'units_note'}) @((Get-Rel $ev32))
+    Finish-Test 'T32' 'All 9 budget templates defined; budget decision includes all required fields and consistent projections; units are decimal bytes' 'REAL_READ_ONLY_PREFLIGHT_FIXTURE' $checks $fails ([ordered]@{preflight_exit = $r32.code; decision = Get-Prop $o32 'decision'; budget_decision = $bd32; templates_checked = $expectedTemplates; units_note = Get-Prop $mainCtx32.Policy.budgets 'units_note'}) @((Get-Rel $ev32))
 }
 catch {
     Add-TestResult -Id 'T32' -Name 'Budget templates and required fields' -Classification 'REAL_READ_ONLY_PREFLIGHT_FIXTURE' -Passed $false -Checks @() -Failures @($_.Exception.Message) -Details $null -EvidenceFiles @()
@@ -1535,8 +1547,19 @@ try {
     $fails = New-Object System.Collections.Generic.List[string]
     $details33 = [ordered]@{}
     $evFiles33 = New-Object System.Collections.Generic.List[string]
+    # Derive the warning-line case from current real project size so a real-root drift above 3.25GB
+    # cannot turn a warning-line test into an unintended hard-limit test. Thresholds remain 3.2GB/3.5GB.
+    $policyMain33 = Get-Content -LiteralPath $PolicyMainPath -Raw -Encoding utf8 | ConvertFrom-Json
+    $codeTestSafety33 = [int64]$policyMain33.budget_policy.templates.CODE_TEST.safety_margin_bytes
+    $rootNow33 = [int64](Measure-Tree -Path $MainRoot).bytes
+    $hardCapExpected33 = [int64](3500000000 - $rootNow33 - $codeTestSafety33 - 20000000)
+    $warnExpected33 = [math]::Min([int64]200000000, $hardCapExpected33)
+    $highOccupancyThreshold33 = [int64]$policyMain33.runtime.high_occupancy_expected_bytes
+    $projectedWarn33 = $rootNow33 + $warnExpected33 + $codeTestSafety33
+    if ($warnExpected33 -lt $highOccupancyThreshold33 -or $projectedWarn33 -ge 3500000000 -or $projectedWarn33 -lt 3200000000) { throw "Unable to construct warning-only high-occupancy projection from current root size $rootNow33 (expected=$warnExpected33 high_threshold=$highOccupancyThreshold33 projected=$projectedWarn33)" }
+    $details33['warning_case_projection_inputs'] = [ordered]@{project_root_now_bytes = $rootNow33; code_test_safety_margin_bytes = $codeTestSafety33; expected_additional_bytes = $warnExpected33; high_occupancy_expected_bytes = $highOccupancyThreshold33; projected_bytes = $projectedWarn33; warning_limit_bytes = 3200000000; hard_limit_bytes = 3500000000}
     foreach ($c33 in @(
-        @{id = 'over_warning_high_occupancy'; expectCode = 3; expectDecision = 'BLOCKED_WARNING_HIGH_OCCUPANCY'; params = @{Operation = 't33-over-warning'; WorkingDirectory = $Wt; BudgetProfile = 'CODE_TEST'; ExpectedAdditionalBytes = 200000000}},
+        @{id = 'over_warning_high_occupancy'; expectCode = 3; expectDecision = 'BLOCKED_WARNING_HIGH_OCCUPANCY'; params = @{Operation = 't33-over-warning'; WorkingDirectory = $Wt; BudgetProfile = 'CODE_TEST'; ExpectedAdditionalBytes = $warnExpected33}},
         @{id = 'over_hard_read_only_large_projection'; expectCode = 2; expectDecision = 'BLOCKED_HARD_LIMIT'; params = @{Operation = 't33-over-hard'; WorkingDirectory = $Wt; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 500000000}},
         @{id = 'g_free_projection_insufficient'; expectCode = 4; expectDecision = 'BLOCKED_FREE_SPACE'; params = @{Operation = 't33-over-free'; WorkingDirectory = $Wt; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 20000000000}}
     )) {
@@ -1593,7 +1616,7 @@ try {
     $evFiles34 = New-Object System.Collections.Generic.List[string]
     $details34 = [ordered]@{}
     # wrapper render missing inputs -> 30
-    $out34m = & $Wrapper -Action render -RemotionArgs @('src/index.ts', 'PipelineValidation', 'out.mp4') -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx34.project -RunId 't34-render-missing-inputs' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $out34m = & $Wrapper -Action render -RemotionArgs @('src/index.ts', 'PipelineValidation', 'out.mp4') -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx34.project -BudgetProfile 'REMOTION_RENDER' -RunId 't34-render-missing-inputs' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $code34m = $LASTEXITCODE; $obj34m = try { ($out34m | Out-String | ConvertFrom-Json) } catch { $null }
     $ev34m = Join-Path $Evidence 't34_wrapper_render_missing_inputs.json'; Write-JsonFile -Path $ev34m -Object $obj34m; $evFiles34.Add((Get-Rel $ev34m))
     $checks.Add("wrapper_missing_exit=$code34m status=$(Get-Prop $obj34m 'status') reason=$(Get-Prop $obj34m 'reason')")
@@ -1609,7 +1632,7 @@ try {
     if (@(Get-Prop $r34p.obj 'blockers' @() | Where-Object { $_ -like '*render_budget_inputs_required*' }).Count -lt 1) { $fails.Add('render_budget_inputs_required blocker missing') }
     $details34['preflight_missing_inputs'] = [ordered]@{exit_code = $r34p.code; decision = Get-Prop $r34p.obj 'decision'; blockers = @(Get-Prop $r34p.obj 'blockers' @())}
     # wrapper render valid formula
-    $out34r = & $Wrapper -Action render -RemotionArgs @('src/index.ts', 'PipelineValidation', 'out.mp4') -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx34.project -RunId 't34-render-formula' -Width 64 -Height 64 -EstimatedFrames 2 -Format 'mp4' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $out34r = & $Wrapper -Action render -RemotionArgs @('src/index.ts', 'PipelineValidation', 'out.mp4') -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx34.project -BudgetProfile 'REMOTION_RENDER' -RunId 't34-render-formula' -Width 64 -Height 64 -EstimatedFrames 2 -Format 'mp4' -EstimatedCacheBytes 33554432 -EstimatedTempBytes 33554432 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $code34r = $LASTEXITCODE; $obj34r = try { ($out34r | Out-String | ConvertFrom-Json) } catch { $null }
     $ev34r = Join-Path $Evidence 't34_wrapper_render_formula.json'; Write-JsonFile -Path $ev34r -Object $obj34r; $evFiles34.Add((Get-Rel $ev34r))
     $gr34 = Get-Prop $obj34r 'guard_result'
@@ -1634,7 +1657,7 @@ try {
     $copied34 = if ($rd34 -and (Test-Path -LiteralPath $rd34)) { Copy-RunEvidence -RunDir $rd34 -Name 't34-render-formula' } else { @() }
     $details34['render_formula'] = [ordered]@{exit_code = $code34r; status = Get-Prop $obj34r 'status'; computed_expected = $expected34; formula_components = [ordered]@{frames = $framesBytes34; intermediate = $intermediate34; cache = [int64]$tpl34.estimated_cache_bytes; temp = [int64]$tpl34.estimated_temp_bytes; format_bytes_per_pixel = $fpp34; intermediate_factor = $tpl34.intermediate_factor}; budget_decision = $bd34; child_argv = $argv34}
     # wrapper still valid formula
-    $out34s = & $Wrapper -Action still -RemotionArgs @('src/index.ts', 'PipelineValidation', 'still.png', '--frame=0') -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx34.project -RunId 't34-still-formula' -Width 32 -Height 32 -EstimatedFrames 1 -Format 'png' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $out34s = & $Wrapper -Action still -RemotionArgs @('src/index.ts', 'PipelineValidation', 'still.png', '--frame=0') -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx34.project -BudgetProfile 'REMOTION_RENDER' -RunId 't34-still-formula' -Width 32 -Height 32 -EstimatedFrames 1 -Format 'png' -EstimatedCacheBytes 33554432 -EstimatedTempBytes 33554432 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $code34s = $LASTEXITCODE; $obj34s = try { ($out34s | Out-String | ConvertFrom-Json) } catch { $null }
     $ev34s = Join-Path $Evidence 't34_wrapper_still_formula.json'; Write-JsonFile -Path $ev34s -Object $obj34s; $evFiles34.Add((Get-Rel $ev34s))
     $gr34s = Get-Prop $obj34s 'guard_result'; $bd34s = Get-Prop $gr34s 'budget_decision'
@@ -1861,7 +1884,7 @@ catch {
 
 # T39 historical protection local regression: protected refs, GAP blob, package files, worktrees inside G project, storage snapshot
 try {
-    $baseSha39 = '72ff78b586df5acc10b9a6ad9d3434c127c0fde1'
+    $baseSha39 = '70580ee9ead13c2f7da364aece86361b2f9d8748'
     $expectedRefs39 = [ordered]@{
         'main' = '2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f'
         'archive/stage24-bridge-foundation-01' = '7d619ea0531f01777b3410d651f2c0c25429edde'
@@ -1869,6 +1892,7 @@ try {
         'archive/stage35-ero-07' = '0047d59087b8266cf361a6a3bf7d58ee4e126fc0'
         'audit/stage36-dependency-installation-01' = 'd53ea8a509607fd9280450e5d02b03e126282249'
         'audit/stage36-storage-governance-fix-01' = '72ff78b586df5acc10b9a6ad9d3434c127c0fde1'
+        'audit/stage36-storage-governance-fix-02' = '70580ee9ead13c2f7da364aece86361b2f9d8748'
     }
     $checks = New-Object System.Collections.Generic.List[string]
     $fails = New-Object System.Collections.Generic.List[string]
@@ -1901,7 +1925,7 @@ try {
     $checks.Add("worktrees_total=$($wtPaths39.Count) outside_project_root=$($outsideWt39.Count)")
     if ($outsideWt39.Count -ne 0) { $fails.Add("worktree registered outside G project root: $($outsideWt39 -join ',')") }
     $diffPaths39 = @(& git -C $Wt diff --name-only $baseSha39 2>$null | Where-Object { $_ -and $_.Trim() -ne '' } | ForEach-Object { ([string]$_).Replace('\', '/') })
-    $disallowedDiff39 = @($diffPaths39 | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix02/')) })
+    $disallowedDiff39 = @($diffPaths39 | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix03/')) })
     $checks.Add("tracked_diff_paths=$($diffPaths39.Count) disallowed=$($disallowedDiff39.Count)")
     if ($disallowedDiff39.Count -ne 0) { $fails.Add("tracked changes outside allowed directories: $($disallowedDiff39 -join ',')") }
     $rootSize39 = Measure-Tree -Path $MainRoot
@@ -1912,7 +1936,7 @@ try {
     if ($free39 -lt 10000000000) { $fails.Add('G free below 10GB') }
     $ev39 = Join-Path $Evidence 't39_historical_protection_local.json'
     Write-JsonFile -Path $ev39 -Object ([ordered]@{checked_at_utc = (Get-UtcNowString); baseline_sha = $baseSha39; protected_refs = $refResults39; gaps_md = [ordered]@{baseline_blob_sha = $baselineGap39; current_blob_sha = $currentGap39; closed_token_count = $closedGaps39}; package_files = [ordered]@{tracked_count = $pkgList39.Count; baseline_diff = $pkgDiffs39; porcelain_status = $pkgStatus39}; worktrees = [ordered]@{paths = $wtPaths39; outside_project_root = $outsideWt39}; tracked_diff_paths = $diffPaths39; disallowed_diff_paths = $disallowedDiff39; storage = [ordered]@{project_root_bytes = [int64]$rootSize39.bytes; project_root_files = [int64]$rootSize39.files; g_free_bytes = $free39}})
-    Finish-Test 'T39' 'Historical protection: main/Stage24/Stage25/Stage35/dependency-install/fix-01 refs unchanged; GAP blob unchanged; package files unchanged; worktrees inside G project; tracked diff limited to allowed dirs' 'REAL_READ_ONLY_GIT_AND_STORAGE_VERIFICATION' $checks $fails ([ordered]@{baseline_sha = $baseSha39; protected_refs = $refResults39; gaps_md_blob = $currentGap39; closed_gap_token_count = $closedGaps39; package_files_tracked = $pkgList39.Count; worktrees_total = $wtPaths39.Count; worktrees_outside = $outsideWt39.Count; tracked_diff_paths_count = $diffPaths39.Count; disallowed_diff_paths = $disallowedDiff39; project_root_bytes = [int64]$rootSize39.bytes; g_free_bytes = $free39}) @((Get-Rel $ev39))
+    Finish-Test 'T39' 'Historical protection: main/Stage24/Stage25/Stage35/dependency-install/fix-01/fix-02 refs unchanged; GAP blob unchanged; package files unchanged; worktrees inside G project; tracked diff limited to allowed dirs' 'REAL_READ_ONLY_GIT_AND_STORAGE_VERIFICATION' $checks $fails ([ordered]@{baseline_sha = $baseSha39; protected_refs = $refResults39; gaps_md_blob = $currentGap39; closed_gap_token_count = $closedGaps39; package_files_tracked = $pkgList39.Count; worktrees_total = $wtPaths39.Count; worktrees_outside = $outsideWt39.Count; tracked_diff_paths_count = $diffPaths39.Count; disallowed_diff_paths = $disallowedDiff39; project_root_bytes = [int64]$rootSize39.bytes; g_free_bytes = $free39}) @((Get-Rel $ev39))
 }
 catch {
     Add-TestResult -Id 'T39' -Name 'Historical protection regression' -Classification 'REAL_READ_ONLY_GIT_AND_STORAGE_VERIFICATION' -Passed $false -Checks @() -Failures @($_.Exception.Message) -Details $null -EvidenceFiles @()

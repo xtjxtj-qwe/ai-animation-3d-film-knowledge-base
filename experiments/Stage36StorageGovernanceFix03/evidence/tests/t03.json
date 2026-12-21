@@ -1,0 +1,21 @@
+{
+  "id": "T03",
+  "name": "G free-space below minimum blocks (controlled fixture: min threshold = actual free + 1)",
+  "classification": "CONTROLLED_FIXTURE_LOGIC_NOT_REAL_DISK_SHORTAGE",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=4 decision=BLOCKED_FREE_SPACE min=25453404161 actual=25453387776"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Threshold fixture exercises real Get-FreeSpaceBytes comparison; it does not represent real G-drive shortage.",
+    "actual_g_free_bytes": 25453387776,
+    "threshold_min_bytes": 25453387777,
+    "policy_path": ".tasktmp/governance-tests/free-space-fixture/policy.json"
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t03_free_space_logic_fixture.json"
+  ],
+  "recorded_at_utc": "2026-12-21T15:05:03.449Z"
+}

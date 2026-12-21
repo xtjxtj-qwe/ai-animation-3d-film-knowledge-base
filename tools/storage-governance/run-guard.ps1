@@ -164,7 +164,7 @@ try {
     }
 
     if ($stage -ne 'done') {
-        $preflight = Invoke-StoragePreflight -Context $ctx -WorkingDirectory $wd -Operation $Operation -BudgetProfile $BudgetProfile -BudgetFile $BudgetFile -ExpectedAdditionalBytes $ExpectedAdditionalBytes -SafetyMarginBytes $SafetyMarginBytes -HighOccupancy:$HighOccupancy -EstimatedFrames $EstimatedFrames -FrameBytes $FrameBytes -EstimatedCacheBytes $EstimatedCacheBytes -EstimatedTempBytes $EstimatedTempBytes -Width $Width -Height $Height -DurationSeconds $DurationSeconds -Fps $Fps -Format $Format -BudgetApprovalFile $BudgetApprovalFile -RunId $runIdSafe -IgnoreConcurrent:$IgnoreConcurrent
+        $preflight = Invoke-StoragePreflight -Context $ctx -WorkingDirectory $wd -Operation $Operation -Command $Command -Arguments $Arguments -BudgetProfile $BudgetProfile -BudgetFile $BudgetFile -ExpectedAdditionalBytes $ExpectedAdditionalBytes -SafetyMarginBytes $SafetyMarginBytes -HighOccupancy:$HighOccupancy -EstimatedFrames $EstimatedFrames -FrameBytes $FrameBytes -EstimatedCacheBytes $EstimatedCacheBytes -EstimatedTempBytes $EstimatedTempBytes -Width $Width -Height $Height -DurationSeconds $DurationSeconds -Fps $Fps -Format $Format -BudgetApprovalFile $BudgetApprovalFile -RunId $runIdSafe -IgnoreConcurrent:$IgnoreConcurrent
         if ([int]$preflight.exit_code -ne 0) {
             if ($RecordBlocked) {
                 $blockedDir = Join-Path $ctx.RuntimeRoot 'blocked'
@@ -531,7 +531,24 @@ try {
                             $warnings.Add($msg)
                             Write-JsonLine -Path $eventsPath -Object ([ordered]@{ts_utc = (Get-UtcNowString); type = 'warning'; message = $msg})
                         }
-                        if ([bool]$preflight.high_occupancy) {
+                        $budgetDecisionForWarning = $preflight.budget_decision
+                        $approvalRecordForWarning = $null
+                        if ($budgetDecisionForWarning -is [System.Collections.IDictionary]) {
+                            if ($budgetDecisionForWarning.Contains('approval')) { $approvalRecordForWarning = $budgetDecisionForWarning['approval'] }
+                        } else {
+                            $approvalRecordForWarning = Get-Prop $budgetDecisionForWarning 'approval' $null
+                        }
+                        $approvalValidRaw = $false
+                        if ($null -ne $approvalRecordForWarning) {
+                            if ($approvalRecordForWarning -is [System.Collections.IDictionary]) {
+                                if ($approvalRecordForWarning.Contains('valid')) { $approvalValidRaw = [bool]$approvalRecordForWarning['valid'] }
+                            } else {
+                                $approvalValidRaw = [bool](Get-Prop $approvalRecordForWarning 'valid' $false)
+                            }
+                        }
+                        $approvalValidForWarning = ([string]$preflight.decision -eq 'WARNING_ALLOWED' -and $approvalValidRaw)
+                        Write-JsonLine -Path $eventsPath -Object ([ordered]@{ts_utc = (Get-UtcNowString); type = 'warning_approval_check'; preflight_decision = [string]$preflight.decision; high_occupancy = [bool]$preflight.high_occupancy; approval_present = ($null -ne $approvalRecordForWarning); approval_valid = $approvalValidRaw; approval_valid_for_warning = $approvalValidForWarning})
+                        if ([bool]$preflight.high_occupancy -and -not $approvalValidForWarning) {
                             $terminationReason = 'WARNING_HIGH_OCCUPANCY'
                             $rootAtTerminationDetection = [int64]$nowRoot.bytes
                             Write-JsonLine -Path $eventsPath -Object ([ordered]@{ts_utc = (Get-UtcNowString); type = 'termination_requested'; reason = $terminationReason; project_root_bytes = [int64]$nowRoot.bytes; warning_bytes = $warning})

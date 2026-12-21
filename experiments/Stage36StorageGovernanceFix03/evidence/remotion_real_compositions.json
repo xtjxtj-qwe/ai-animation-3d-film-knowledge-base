@@ -1,0 +1,113 @@
+{
+  "schema": "stage36.storage_governance.remotion_real_compositions_fix03.v1",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-03",
+  "classification": "REAL_REMOTION_COMPOSITIONS_CONTROLLED_VALIDATION",
+  "run_id": "remotion-compositions-fix03-real-01",
+  "status": "COMPLETED_WITH_WARNING",
+  "guard_exit_code": 0,
+  "child_started": true,
+  "child_exit_code": 0,
+  "operation": "remotion:compositions",
+  "budget_profile": "REMOTION_COMPOSITIONS",
+  "required_budget_profile": "REMOTION_COMPOSITIONS",
+  "budget_policy_version": "2.1.0",
+  "budget_method": "fixed",
+  "high_occupancy": true,
+  "expected_additional_bytes": 67108864,
+  "safety_margin_bytes": 16777216,
+  "budget_decision": "WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED",
+  "preflight_decision": "WARNING_ALLOWED",
+  "approval": {
+    "approval_id": "FIX03-CTRL-COMPOSITIONS-01",
+    "valid": true,
+    "validation_scope": "controlled_validation",
+    "max_projected_root_bytes": 3400000000,
+    "operation": "remotion:compositions",
+    "budget_profile": "REMOTION_COMPOSITIONS"
+  },
+  "command": "node",
+  "arguments": [
+    "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\@remotion\\cli\\remotion-cli.js",
+    "compositions",
+    "src/index.ts",
+    "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "--bundle-cache=false"
+  ],
+  "launch": {
+    "command": "node",
+    "resolved_executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+    "arguments": [
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\@remotion\\cli\\remotion-cli.js",
+      "compositions",
+      "src/index.ts",
+      "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "--bundle-cache=false"
+    ],
+    "argument_string": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\@remotion\\cli\\remotion-cli.js compositions src/index.ts \"--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe\" --bundle-cache=false",
+    "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+    "temp_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\remotion-compositions-fix03-real-01\\temp",
+    "npm_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\remotion-compositions-fix03-real-01\\npm-cache",
+    "npm_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\remotion-compositions-fix03-real-01\\npm-logs",
+    "tools_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\remotion-compositions-fix03-real-01\\tools-cache",
+    "xdg_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\remotion-compositions-fix03-real-01\\cache",
+    "browser_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\remotion-compositions-fix03-real-01\\browser-cache",
+    "puppeteer_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\remotion-compositions-fix03-real-01\\browser-cache",
+    "skip_download_env": {
+      "PUPPETEER_SKIP_DOWNLOAD": "1",
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+    }
+  },
+  "remotion_runtime": {
+    "browser_executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "bundle_cache": false,
+    "system_chrome_used": true,
+    "stdout_contains_pipeline_validation": true,
+    "stdout_log_bytes": 1478
+  },
+  "storage": {
+    "project_root_bytes_before": 3303682148,
+    "project_root_peak_bytes": 3355050742,
+    "project_root_growth_peak_bytes": 51368594,
+    "project_root_bytes_after": 3303711384,
+    "worktree_bytes_before": 96686079,
+    "worktree_peak_bytes": 153556781,
+    "worktree_bytes_after": 96715315,
+    "run_dir_peak_bytes": 56870138,
+    "g_free_bytes_before": 25530884096,
+    "g_free_min_bytes": 25472299008,
+    "g_free_bytes_after": 25472651264
+  },
+  "calibration_comparison": {
+    "fix02_measured_run_dir_peak_bytes": 46996659,
+    "fix02_measured_project_root_growth_peak_bytes": 53724109,
+    "fix03_measured_run_dir_peak_bytes": 56870138,
+    "fix03_measured_project_root_growth_peak_bytes": 51368594,
+    "default_expected_bytes": 67108864,
+    "default_total_expected_plus_safety_bytes": 83886080,
+    "expected_over_fix03_run_dir_peak_ratio": 1.18,
+    "total_over_fix03_run_dir_peak_ratio": 1.475,
+    "expected_over_fix03_growth_peak_ratio": 1.3064
+  },
+  "monitoring": {
+    "monitor_ticks": 18,
+    "sampling_interval_ms": 200.0,
+    "max_tick_scan_duration_ms": 4883.76,
+    "average_tick_scan_duration_ms": 3242.73,
+    "max_detection_latency_estimate_seconds": 5.084,
+    "termination": null,
+    "external_write_violation_count": 0,
+    "cache_violation_count": 0,
+    "unattributed_observations_total": 13,
+    "warnings": [
+      "project root reached warning line during run: 3303699860 >= 3200000000"
+    ]
+  },
+  "prior_failed_attempts_archived": [
+    "evidence/test_attempt_failures/real_compositions_fix03_attempt01",
+    "evidence/test_attempt_failures/real_compositions_fix03_attempt02",
+    "evidence/test_attempt_failures/real_compositions_fix03_attempt03"
+  ],
+  "run_evidence_path": "evidence/remotion_real_compositions_run/",
+  "notes": "Controlled real Remotion compositions invocation through run-remotion.ps1 with REMOTION_COMPOSITIONS and an explicit warning-line approval record. No video render/still was run."
+}

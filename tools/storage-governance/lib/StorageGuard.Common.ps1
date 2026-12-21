@@ -1234,6 +1234,8 @@ function Invoke-StoragePreflight {
         [Parameter(Mandatory)]$Context,
         [Parameter(Mandatory)][string]$WorkingDirectory,
         [string]$Operation = 'preflight',
+        [string]$Command = '',
+        [string[]]$Arguments = @(),
         [string]$BudgetProfile = '',
         [string]$BudgetFile = '',
         $ExpectedAdditionalBytes = $null,
@@ -1308,6 +1310,25 @@ function Invoke-StoragePreflight {
             $result.blockers += "working_directory_outside_project_root: $wd"
             $result.budget_decision.budget_decision = 'NOT_EVALUATED_INVALID_PATH'
             return $result
+        }
+        $bdEarly = $result.budget_decision
+        $bdEarly.required_budget_profile = Get-RequiredBudgetTemplateForOperation -Policy $policy -Operation $Operation
+        if (-not [string]::IsNullOrWhiteSpace($Command) -or @($Arguments).Count -gt 0) {
+            $detectedAction = Get-RemotionActionFromInvocation -Command $Command -Arguments $Arguments
+            if ($detectedAction) {
+                $requiredOperation = "remotion:$detectedAction"
+                $normalizedProvidedOperation = Get-NormalizedOperationName $Operation
+                if ($normalizedProvidedOperation -ne $requiredOperation) {
+                    $msg = "remotion_command_operation_mismatch: detected_action=$detectedAction required_operation=$requiredOperation provided_operation=$Operation"
+                    $result.blockers += $msg
+                    $result.decision = 'BLOCKED_BUDGET_INVALID'
+                    $result.exit_code = 7
+                    $bdEarly.required_budget_profile = Get-RequiredBudgetTemplateForOperation -Policy $policy -Operation $requiredOperation
+                    $bdEarly.blockers = @($msg)
+                    $bdEarly.budget_decision = 'BLOCKED_BUDGET_INVALID'
+                    return $result
+                }
+            }
         }
         $rootSize = Measure-Tree -Path $Context.ProjectRoot
         $wtSize = if ($Context.WorktreeRoot.Equals($Context.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { $rootSize } else { Measure-Tree -Path $Context.WorktreeRoot }

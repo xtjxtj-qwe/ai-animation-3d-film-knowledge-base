@@ -1,0 +1,52 @@
+{
+  "id": "T24",
+  "name": "Filename without project keyword written by controlled target into strict watched root is detected",
+  "classification": "CONTROLLED_FIXTURE_G_DRIVE_SIMULATED_STRICT_ROOT",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=20 status=VIOLATION_EXTERNAL_WRITE filename=plain-no-keyword.txt violations=1"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Strict watched root is a G-drive fixture directory; not a real non-G write.",
+    "exit_code": 20,
+    "status": "VIOLATION_EXTERNAL_WRITE",
+    "violations": [
+      {
+        "descriptor_id": "watch-1",
+        "descriptor_kind": "simulated_external_root",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\governance-tests\\strict-no-keyword-fixture\\plain-ext\\plain-no-keyword.txt",
+        "bytes": 25,
+        "mtime_utc": "2026-12-21T15:06:33.342Z",
+        "reason": "new_or_modified_file_in_simulated_external_root",
+        "strict": true,
+        "simulated": true,
+        "observed_at_utc": "2026-12-21T15:06:34.368Z",
+        "tick": 1,
+        "process_tree_snapshot": [
+          {
+            "pid": 32428,
+            "parent_pid": 5320,
+            "name": "node.exe",
+            "command_line": "\"C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe\" G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\governance-tests\\strict-no-keyword-fixture\\plain-ext\\plain-no-keyword.txt 3000",
+            "creation_utc": "2026-12-21T15:06:33.208Z",
+            "depth": 0
+          }
+        ],
+        "disposition": "terminate_process_tree_on_detection",
+        "auto_deleted": false
+      }
+    ],
+    "file_preserved": true
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t24-strict-no-keyword/run.json",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t24-strict-no-keyword/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t24-strict-no-keyword/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t24-strict-no-keyword/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/runs/t24-strict-no-keyword/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix03/evidence/tests/t24_strict_no_keyword_violation.json"
+  ],
+  "recorded_at_utc": "2026-12-21T15:06:35.911Z"
+}

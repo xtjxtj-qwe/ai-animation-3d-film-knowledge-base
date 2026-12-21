@@ -1,0 +1,119 @@
+{
+  "schema": "stage36.storage_governance.preflight.v2",
+  "generated_at_utc": "2026-12-21T15:07:14.745Z",
+  "operation": "t35-approval",
+  "run_id": null,
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\governance-tests\\approval-fixture\\project",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\governance-tests\\approval-fixture\\project",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\governance-tests\\approval-fixture\\project",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\governance-tests\\approval-fixture\\policy-warning.json",
+  "policy_version": "2.1.0",
+  "budget_policy_version": "2.1.0",
+  "controlled_fixture": true,
+  "budgets": {
+    "project_root_warning_bytes": 1028,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 1000000000,
+    "units": "decimal bytes"
+  },
+  "high_occupancy": true,
+  "budget_decision": {
+    "operation": "t35-approval",
+    "budget_profile": "READ_ONLY",
+    "required_budget_profile": null,
+    "budget_policy_version": "2.1.0",
+    "budget_method": "fixed",
+    "high_occupancy": true,
+    "expected_additional_bytes": 2000,
+    "safety_margin_bytes": 100,
+    "min_safety_margin_bytes": 100,
+    "project_root_current_bytes": 334,
+    "project_root_projected_bytes": 2434,
+    "worktree_current_bytes": 334,
+    "worktree_projected_bytes": 2434,
+    "g_free_bytes": 25449054208,
+    "g_free_after_projection_bytes": 25449052108,
+    "budget_decision": "WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED",
+    "blockers": [],
+    "warnings": [
+      "controlled_validation_warning_exception_approved: approval_id=t35-approval-001 projected_root=2434 warning=1028"
+    ],
+    "render_inputs": null,
+    "components": {
+      "method": "fixed_template",
+      "template_default_expected_additional_bytes": 1000,
+      "min_expected_additional_bytes": 100,
+      "max_expected_additional_bytes": null,
+      "template_high_occupancy": false
+    },
+    "approval": {
+      "provided": true,
+      "valid": true,
+      "reason": null,
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.tasktmp\\governance-tests\\approval-fixture\\project\\approval-valid.json",
+      "approval": {
+        "approval_id": "t35-approval-001",
+        "approver": "harness-controlled-validation",
+        "approved_utc": "12/21/2026 15:07:14",
+        "operation": "t35-approval",
+        "budget_profile": "READ_ONLY",
+        "max_projected_root_bytes": 50028,
+        "reason": "controlled fixture verification of approval path"
+      }
+    },
+    "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+  },
+  "expected": {
+    "expected_additional_bytes": 2000,
+    "safety_margin_bytes": 100,
+    "expected_total_additional_bytes": 2100,
+    "estimated_frames": null,
+    "estimated_cache_bytes": null,
+    "estimated_temp_bytes": null,
+    "budget_profile": "READ_ONLY"
+  },
+  "sizes": {
+    "project_root_bytes": 334,
+    "project_root_files": 2,
+    "worktree_bytes": 334,
+    "worktree_files": 2,
+    "warning_headroom_bytes": 694,
+    "hard_headroom_bytes": 3499999666
+  },
+  "projected": {
+    "project_root_bytes": 2434,
+    "worktree_bytes": 2434,
+    "g_free_after_bytes": 25449052108,
+    "projected_warning_crossed": true,
+    "projected_hard_crossed": false,
+    "projected_worktree_hard_crossed": false
+  },
+  "g_free": {
+    "allowed_drive": "G:",
+    "free_bytes": 25449054208,
+    "min_required_bytes": 1000000000,
+    "projected_free_after_bytes": 25449052108,
+    "ok": true
+  },
+  "concurrent_active_runs": [],
+  "checks": {
+    "path_inside_project": true,
+    "path_on_allowed_drive": true,
+    "budget_valid": true,
+    "budget_policy_version_current": true,
+    "g_free_ok": true,
+    "current_root_below_warning": true,
+    "current_root_below_hard": true,
+    "current_worktree_below_hard": true,
+    "projected_root_below_hard": true,
+    "projected_worktree_below_hard": true,
+    "no_blocking_concurrent_run": true
+  },
+  "warnings": [
+    "controlled_validation_warning_exception_approved: approval_id=t35-approval-001 projected_root=2434 warning=1028"
+  ],
+  "blockers": [],
+  "decision": "WARNING_ALLOWED",
+  "exit_code": 0
+}

@@ -1,0 +1,1187 @@
+{
+  "schema": "stage36.storage_governance.run.v2",
+  "run_id": "t38-blender-entry-real-20261221230720835",
+  "status": "COMPLETED_WITH_WARNING",
+  "exit_code": 0,
+  "guard_exit_code": 0,
+  "command": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+  "arguments": [
+    "--background",
+    "--factory-startup",
+    "--python-expr",
+    "import bpy; print('blender-entry-ok', bpy.app.version_string)"
+  ],
+  "operation": "t38-blender-entry-real-20261221230720835",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03",
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\tools\\storage-governance\\storage-policy.json",
+  "policy_version": "2.1.0",
+  "budget_policy_version": "2.1.0",
+  "controlled_fixture": false,
+  "run_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835",
+  "events_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\logs\\events.jsonl",
+  "stdout_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\logs\\stdout.log",
+  "stderr_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\logs\\stderr.log",
+  "started_utc": "2026-12-21T15:07:36.777Z",
+  "ended_utc": "2026-12-21T15:07:50.335Z",
+  "timeout_seconds": 120,
+  "monitor_interval_seconds": 0.5,
+  "monitor_interval_seconds_requested": 0.5,
+  "monitor_min_interval_seconds": 0.2,
+  "monitor_ticks": 1,
+  "monitor_timing": {
+    "sampling_interval_ms": 500.0,
+    "min_tick_scan_duration_ms": 1638.23,
+    "max_tick_scan_duration_ms": 1638.23,
+    "average_tick_scan_duration_ms": 1638.23,
+    "termination_duration_ms": 0.0,
+    "lingering_cleanup_duration_ms": 0.0,
+    "max_detection_latency_estimate_seconds": 2.138,
+    "max_overrun_window_note": "Polling interval + tick scan duration + termination duration; not an OS hard quota, overrun can exceed 3.5GB during this window."
+  },
+  "runtime_limit_disclaimer": "RUNTIME_MONITORING_DETECTION_TERMINATION_THRESHOLD_NOT_OS_FILESYSTEM_QUOTA: runtime polling detects and terminates on hard limit crossing; it cannot guarantee the on-disk size never exceeds 3.5GB between samples. OS_LEVEL_HARD_LIMIT is NOT_IMPLEMENTED.",
+  "monitor_schedule": [
+    {
+      "id": "watch-1",
+      "kind": "npm_cache_logs",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+      "depth": 4,
+      "strict": true,
+      "simulated": false,
+      "poll_every_n_ticks": 1,
+      "effective_interval_seconds": 0.5,
+      "terms": []
+    },
+    {
+      "id": "watch-2",
+      "kind": "npm_cache_root",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+      "depth": 1,
+      "strict": true,
+      "simulated": false,
+      "poll_every_n_ticks": 1,
+      "effective_interval_seconds": 0.5,
+      "terms": []
+    },
+    {
+      "id": "watch-3",
+      "kind": "npm_cache_logs",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+      "depth": 4,
+      "strict": true,
+      "simulated": false,
+      "poll_every_n_ticks": 1,
+      "effective_interval_seconds": 0.5,
+      "terms": []
+    },
+    {
+      "id": "watch-4",
+      "kind": "npm_cache_root",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+      "depth": 1,
+      "strict": true,
+      "simulated": false,
+      "poll_every_n_ticks": 1,
+      "effective_interval_seconds": 0.5,
+      "terms": []
+    },
+    {
+      "id": "watch-5",
+      "kind": "temp_root",
+      "path": "C:\\Users\\lms89\\AppData\\Local\\Temp",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-6",
+      "kind": "user_dir",
+      "path": "C:\\Users\\lms89\\Desktop",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-7",
+      "kind": "user_dir",
+      "path": "C:\\Users\\lms89\\Downloads",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-8",
+      "kind": "user_dir",
+      "path": "C:\\Users\\lms89\\Documents",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-9",
+      "kind": "temp_root",
+      "path": "E:\\Temp",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-10",
+      "kind": "temp_root",
+      "path": "D:\\WorkBuddyData",
+      "depth": 3,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 3,
+      "effective_interval_seconds": 1.5,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-11",
+      "kind": "non_g_drive_root",
+      "path": "C:\\",
+      "depth": 1,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 10,
+      "effective_interval_seconds": 5.0,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-12",
+      "kind": "non_g_drive_root",
+      "path": "D:\\",
+      "depth": 1,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 10,
+      "effective_interval_seconds": 5.0,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-13",
+      "kind": "non_g_drive_root",
+      "path": "E:\\",
+      "depth": 1,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 10,
+      "effective_interval_seconds": 5.0,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    },
+    {
+      "id": "watch-14",
+      "kind": "non_g_drive_root",
+      "path": "F:\\",
+      "depth": 1,
+      "strict": false,
+      "simulated": false,
+      "poll_every_n_ticks": 10,
+      "effective_interval_seconds": 5.0,
+      "terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ]
+    }
+  ],
+  "monitor_spec": {
+    "schema": "stage36.storage_governance.external_watch_spec.v3",
+    "non_g_drives_covered": [
+      {
+        "root": "C:\\",
+        "drive": "C:\\",
+        "drive_type": "Fixed"
+      },
+      {
+        "root": "D:\\",
+        "drive": "D:\\",
+        "drive_type": "Fixed"
+      },
+      {
+        "root": "E:\\",
+        "drive": "E:\\",
+        "drive_type": "Fixed"
+      },
+      {
+        "root": "F:\\",
+        "drive": "F:\\",
+        "drive_type": "Fixed"
+      }
+    ],
+    "actual_non_g_drive_count": 4,
+    "drive_scan_poll_every_n_ticks": 10,
+    "descriptor_count": 14,
+    "monitoring_basis": "polling_and_reconciliation_not_os_sandbox"
+  },
+  "child_started": true,
+  "child_pid": 24360,
+  "child_exited": true,
+  "child_exit_code": 0,
+  "termination_reason": null,
+  "termination": null,
+  "lingering_children": {
+    "detected": false,
+    "count": 0,
+    "all_terminated": true
+  },
+  "launch": {
+    "command": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+    "resolved_executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+    "arguments": [
+      "--background",
+      "--factory-startup",
+      "--python-expr",
+      "import bpy; print('blender-entry-ok', bpy.app.version_string)"
+    ],
+    "argument_string": "--background --factory-startup --python-expr \"import bpy; print('blender-entry-ok', bpy.app.version_string)\"",
+    "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03",
+    "temp_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+    "npm_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\npm-cache",
+    "npm_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\npm-logs",
+    "tools_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\tools-cache",
+    "xdg_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+    "browser_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\browser-cache",
+    "puppeteer_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\browser-cache",
+    "skip_download_env": {
+      "PUPPETEER_SKIP_DOWNLOAD": "1",
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+    }
+  },
+  "launch_path_safety": {
+    "ok": true,
+    "issues": [],
+    "checked_arguments": [],
+    "recognized_flags": [
+      "--output",
+      "-o",
+      "--out",
+      "--out-dir",
+      "--output-dir",
+      "--download-dir",
+      "--cache-dir",
+      "--config",
+      "--user-data-dir",
+      "--log",
+      "--logs",
+      "--log-dir",
+      "--target-dir",
+      "--backup-dir"
+    ],
+    "note": "Startup path check inspects working directory (validated separately) and recognized output/config/download flags only. Arbitrary application configuration file contents are not interpreted; refused if a recognized path resolves outside G: project root."
+  },
+  "environment_validation": {
+    "ok": true,
+    "failures": [],
+    "checked": [
+      {
+        "name": "TEMP",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "TMP",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "TMPDIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "npm_config_cache",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\npm-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\npm-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "npm_config_logs_dir",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\npm-logs",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\npm-logs",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "XDG_CACHE_HOME",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PIP_CACHE_DIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\tools-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\tools-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PUPPETEER_CACHE_DIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\browser-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\browser-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PUPPETEER_HOME",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PLAYWRIGHT_BROWSERS_PATH",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\browser-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\browser-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "REMOTION_TEMP_DIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "npm_config_devdir",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      }
+    ],
+    "validated_before_child_launch": true
+  },
+  "preflight_decision": "WARNING_ALLOWED",
+  "preflight": {
+    "decision": "WARNING_ALLOWED",
+    "exit_code": 0,
+    "project_root_bytes_before": 3309583169,
+    "worktree_bytes_before": 3309583169,
+    "g_free_before": 25448235008,
+    "projected_root_bytes": 3319020353,
+    "warnings": [
+      "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3309583169 projected=3319020353 warning=3200000000"
+    ],
+    "budget_decision": {
+      "operation": "t38-blender-entry-real-20261221230720835",
+      "budget_profile": "READ_ONLY",
+      "required_budget_profile": null,
+      "budget_policy_version": "2.1.0",
+      "budget_method": "fixed",
+      "high_occupancy": false,
+      "expected_additional_bytes": 1048576,
+      "safety_margin_bytes": 8388608,
+      "min_safety_margin_bytes": 8388608,
+      "project_root_current_bytes": 3309583169,
+      "project_root_projected_bytes": 3319020353,
+      "worktree_current_bytes": 3309583169,
+      "worktree_projected_bytes": 3319020353,
+      "g_free_bytes": 25448235008,
+      "g_free_after_projection_bytes": 25438797824,
+      "budget_decision": "WARNING_ALLOWED",
+      "blockers": [],
+      "warnings": [
+        "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3309583169 projected=3319020353 warning=3200000000"
+      ],
+      "render_inputs": null,
+      "components": {
+        "method": "fixed_template",
+        "template_default_expected_additional_bytes": 1048576,
+        "min_expected_additional_bytes": 0,
+        "max_expected_additional_bytes": null,
+        "template_high_occupancy": false
+      },
+      "approval": null,
+      "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+    }
+  },
+  "budget_decision": {
+    "operation": "t38-blender-entry-real-20261221230720835",
+    "budget_profile": "READ_ONLY",
+    "required_budget_profile": null,
+    "budget_policy_version": "2.1.0",
+    "budget_method": "fixed",
+    "high_occupancy": false,
+    "expected_additional_bytes": 1048576,
+    "safety_margin_bytes": 8388608,
+    "min_safety_margin_bytes": 8388608,
+    "project_root_current_bytes": 3309583169,
+    "project_root_projected_bytes": 3319020353,
+    "worktree_current_bytes": 3309583169,
+    "worktree_projected_bytes": 3319020353,
+    "g_free_bytes": 25448235008,
+    "g_free_after_projection_bytes": 25438797824,
+    "budget_decision": "WARNING_ALLOWED",
+    "blockers": [],
+    "warnings": [
+      "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3309583169 projected=3319020353 warning=3200000000"
+    ],
+    "render_inputs": null,
+    "components": {
+      "method": "fixed_template",
+      "template_default_expected_additional_bytes": 1048576,
+      "min_expected_additional_bytes": 0,
+      "max_expected_additional_bytes": null,
+      "template_high_occupancy": false
+    },
+    "approval": null,
+    "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+  },
+  "environment_applied": {
+    "TEMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+    "TMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+    "TMPDIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+    "npm_config_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\npm-cache",
+    "npm_config_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\npm-logs",
+    "npm_config_logs_max": "10",
+    "npm_config_fund": "false",
+    "npm_config_audit": "false",
+    "npm_config_update_notifier": "false",
+    "NO_UPDATE_NOTIFIER": "1",
+    "npm_config_prefer_offline": "true",
+    "XDG_CACHE_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+    "PIP_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\tools-cache",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PUPPETEER_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\browser-cache",
+    "PUPPETEER_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+    "PLAYWRIGHT_BROWSERS_PATH": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\browser-cache",
+    "REMOTION_TEMP_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+    "npm_config_devdir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+    "PUPPETEER_SKIP_DOWNLOAD": "1",
+    "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+  },
+  "original_env": {
+    "PLAYWRIGHT_BROWSERS_PATH": {
+      "exists": false,
+      "value": null
+    },
+    "XDG_CACHE_HOME": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_logs_dir": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_CACHE_DIR": {
+      "exists": false,
+      "value": null
+    },
+    "PYTHONDONTWRITEBYTECODE": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_fund": {
+      "exists": false,
+      "value": null
+    },
+    "REMOTION_TEMP_DIR": {
+      "exists": false,
+      "value": null
+    },
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": {
+      "exists": false,
+      "value": null
+    },
+    "TEMP": {
+      "exists": true,
+      "value": "E:\\Temp"
+    },
+    "npm_config_logs_max": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_audit": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_HOME": {
+      "exists": false,
+      "value": null
+    },
+    "TMP": {
+      "exists": true,
+      "value": "E:\\Temp"
+    },
+    "npm_config_devdir": {
+      "exists": false,
+      "value": null
+    },
+    "NO_UPDATE_NOTIFIER": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_SKIP_DOWNLOAD": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_update_notifier": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_cache": {
+      "exists": true,
+      "value": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache"
+    },
+    "npm_config_prefer_offline": {
+      "exists": false,
+      "value": null
+    },
+    "TMPDIR": {
+      "exists": false,
+      "value": null
+    },
+    "PIP_CACHE_DIR": {
+      "exists": true,
+      "value": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\python\\pip"
+    },
+    "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": {
+      "exists": false,
+      "value": null
+    }
+  },
+  "events_file": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\logs\\events.jsonl",
+  "peaks": {
+    "project_root_bytes": 3309599416,
+    "worktree_bytes": 3309599416,
+    "g_free_min_bytes": 25448214528,
+    "run_dir_bytes": 15711
+  },
+  "final_sizes": {
+    "project_root_bytes": 3309599416,
+    "project_root_files": 49483,
+    "worktree_bytes": 3309599416,
+    "worktree_files": 49483,
+    "g_free_bytes": 25448214528,
+    "run_dir_bytes": 15711
+  },
+  "warnings": [
+    "project root reached warning line during run: 3309598723 >= 3200000000"
+  ],
+  "external_write_violations": [],
+  "external_write_violation_count": 0,
+  "cache_violations": [],
+  "cache_violation_count": 0,
+  "unattributed_observations_total": 2,
+  "unattributed_observations_sample": [
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\Tencent\\Marvis\\logs\\Marvis.log",
+      "bytes": 7799521,
+      "mtime_utc": "2026-12-21T15:07:42.470Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    },
+    {
+      "descriptor_id": "watch-9",
+      "descriptor_kind": "temp_root",
+      "path": "E:\\Temp\\Tencent\\Marvis\\logs\\MarvisHost.log",
+      "bytes": 5589559,
+      "mtime_utc": "2026-12-21T15:07:41.660Z",
+      "classification": "unattributed_new_or_modified_file_in_shared_root",
+      "reason": "no_project_term_and_descriptor_is_non_strict",
+      "auto_deleted": false
+    }
+  ],
+  "monitoring_error_count": 0,
+  "monitoring_errors": [],
+  "coverage_gaps_sample": [
+    {
+      "descriptor_id": "watch-11",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "C:\\",
+      "error": "C:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\System Volume Information' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-11",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "C:\\",
+      "error": "C:\\Recovery: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Recovery' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-11",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "C:\\",
+      "error": "C:\\PerfLogs: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\PerfLogs' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-12",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "D:\\",
+      "error": "D:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\System Volume Information' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-12",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "D:\\",
+      "error": "D:\\Config.Msi: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\Config.Msi' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-13",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "E:\\",
+      "error": "E:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\System Volume Information' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-13",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "E:\\",
+      "error": "E:\\Config.Msi: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\Config.Msi' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-14",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "F:\\",
+      "error": "F:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\System Volume Information' is denied.\""
+    },
+    {
+      "descriptor_id": "watch-14",
+      "descriptor_kind": "non_g_drive_root",
+      "path": "F:\\",
+      "error": "F:\\PerfLogs: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\PerfLogs' is denied.\""
+    }
+  ],
+  "external_scan_spec": {
+    "schema": "stage36.storage_governance.external_watch_spec.v3",
+    "descriptors": [
+      {
+        "id": "watch-1",
+        "kind": "npm_cache_logs",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+        "strict": true,
+        "simulated": false,
+        "depth": 4,
+        "poll_every_n_ticks": 1,
+        "terms": []
+      },
+      {
+        "id": "watch-2",
+        "kind": "npm_cache_root",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+        "strict": true,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 1,
+        "terms": []
+      },
+      {
+        "id": "watch-3",
+        "kind": "npm_cache_logs",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+        "strict": true,
+        "simulated": false,
+        "depth": 4,
+        "poll_every_n_ticks": 1,
+        "terms": []
+      },
+      {
+        "id": "watch-4",
+        "kind": "npm_cache_root",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+        "strict": true,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 1,
+        "terms": []
+      },
+      {
+        "id": "watch-5",
+        "kind": "temp_root",
+        "path": "C:\\Users\\lms89\\AppData\\Local\\Temp",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-6",
+        "kind": "user_dir",
+        "path": "C:\\Users\\lms89\\Desktop",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-7",
+        "kind": "user_dir",
+        "path": "C:\\Users\\lms89\\Downloads",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-8",
+        "kind": "user_dir",
+        "path": "C:\\Users\\lms89\\Documents",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-9",
+        "kind": "temp_root",
+        "path": "E:\\Temp",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-10",
+        "kind": "temp_root",
+        "path": "D:\\WorkBuddyData",
+        "strict": false,
+        "simulated": false,
+        "depth": 3,
+        "poll_every_n_ticks": 3,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-11",
+        "kind": "non_g_drive_root",
+        "path": "C:\\",
+        "strict": false,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 10,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-12",
+        "kind": "non_g_drive_root",
+        "path": "D:\\",
+        "strict": false,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 10,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-13",
+        "kind": "non_g_drive_root",
+        "path": "E:\\",
+        "strict": false,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 10,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      },
+      {
+        "id": "watch-14",
+        "kind": "non_g_drive_root",
+        "path": "F:\\",
+        "strict": false,
+        "simulated": false,
+        "depth": 1,
+        "poll_every_n_ticks": 10,
+        "terms": [
+          "stage36",
+          "storage-governance",
+          "storage-governance-fix",
+          "stage36storagegovernance",
+          "ai-animation-3d-film-knowledge-base"
+        ]
+      }
+    ],
+    "project_terms": [
+      "stage36",
+      "storage-governance",
+      "storage-governance-fix",
+      "stage36storagegovernance",
+      "ai-animation-3d-film-knowledge-base"
+    ],
+    "runtime_observation_terms": [
+      "remotion",
+      "headless-shell",
+      "chrome-headless",
+      "puppeteer",
+      "playwright"
+    ],
+    "attribution_terms": [
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\tools\\storage-governance\\storage-policy.json",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835",
+      "t38-blender-entry-real-20261221230720835",
+      "c:\\program files\\blender foundation\\blender 4.5\\blender.exe"
+    ],
+    "original_npm_config_cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache"
+  },
+  "remotion_watch_baseline": [
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.remotion",
+      "rel": "node_modules/.remotion",
+      "existed": false,
+      "bytes": 0
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.cache",
+      "rel": "node_modules/.cache",
+      "existed": false,
+      "bytes": 0
+    }
+  ],
+  "cache_snapshot_before": {
+    "schema": "stage36.storage_governance.cache_snapshot.v1",
+    "captured_at_utc": "2026-12-21T15:07:38.844Z",
+    "remotion_cache_dirs": [
+      {
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.remotion",
+        "rel": "node_modules/.remotion",
+        "state": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "directories": 0
+        }
+      },
+      {
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.cache",
+        "rel": "node_modules/.cache",
+        "state": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "directories": 0
+        }
+      }
+    ],
+    "external_npm_caches": [
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+        "source": "original_env_npm_config_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 193276010,
+          "files": 640,
+          "directories": 941
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 153284,
+          "files": 6,
+          "directories": 1
+        }
+      },
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+        "source": "localappdata_npm_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 78567295,
+          "files": 107,
+          "directories": 185
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 34116,
+          "files": 11,
+          "directories": 1
+        }
+      }
+    ],
+    "runtime_root": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime",
+      "state": {
+        "exists": true,
+        "bytes": 550281,
+        "files": 88,
+        "directories": 75
+      }
+    },
+    "run_directory": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835",
+      "state": {
+        "exists": true,
+        "bytes": 1996,
+        "files": 7,
+        "directories": 8
+      }
+    },
+    "tasktmp_candidates": []
+  },
+  "cache_snapshot_after_cleanup": {
+    "schema": "stage36.storage_governance.cache_snapshot.v1",
+    "captured_at_utc": "2026-12-21T15:07:47.572Z",
+    "remotion_cache_dirs": [
+      {
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.remotion",
+        "rel": "node_modules/.remotion",
+        "state": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "directories": 0
+        }
+      },
+      {
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-dependency-installation-01\\experiments\\Stage36PipelineValidation\\src\\remotion\\node_modules\\.cache",
+        "rel": "node_modules/.cache",
+        "state": {
+          "exists": false,
+          "bytes": 0,
+          "files": 0,
+          "directories": 0
+        }
+      }
+    ],
+    "external_npm_caches": [
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+        "source": "original_env_npm_config_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 193276010,
+          "files": 640,
+          "directories": 941
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 153284,
+          "files": 6,
+          "directories": 1
+        }
+      },
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+        "source": "localappdata_npm_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 78567295,
+          "files": 107,
+          "directories": 185
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 34116,
+          "files": 11,
+          "directories": 1
+        }
+      }
+    ],
+    "runtime_root": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime",
+      "state": {
+        "exists": true,
+        "bytes": 563996,
+        "files": 90,
+        "directories": 75
+      }
+    },
+    "run_directory": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835",
+      "state": {
+        "exists": true,
+        "bytes": 15711,
+        "files": 9,
+        "directories": 8
+      }
+    },
+    "tasktmp_candidates": []
+  },
+  "cleanup": [
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\temp",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\tools-cache",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\cache",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-03\\.storage-governance-runtime\\runs\\t38-blender-entry-real-20261221230720835\\browser-cache",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    }
+  ],
+  "new_files_during_run": {
+    "root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+    "since_utc": "2026-12-21T15:07:36.777Z",
+    "count": 0,
+    "bytes": 0,
+    "files_truncated": false,
+    "files": []
+  },
+  "policy_budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 10000000000,
+    "long_term_target_low_bytes": 300000000,
+    "long_term_target_high_bytes": 1000000000,
+    "long_term_hard_limit_bytes": 1200000000,
+    "units_note": "All thresholds are decimal bytes. 3.2 GB = 3,200,000,000 bytes; 3.5 GB = 3,500,000,000 bytes; 10 GB = 10,000,000,000 bytes. 1 GiB = 1,073,741,824 bytes; reports distinguish GB (decimal) from GiB."
+  }
+}
