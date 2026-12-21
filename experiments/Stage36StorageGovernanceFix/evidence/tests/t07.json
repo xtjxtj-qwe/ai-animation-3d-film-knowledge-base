@@ -1,0 +1,74 @@
+{
+  "id": "T07",
+  "name": "Real npm config query via guard redirects npm cache/logs and leaves original C-drive npm _logs unchanged",
+  "classification": "REAL_G_DRIVE_REAL_NPM_QUERY",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=0 status=OK",
+    "npm_cache_reported=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+    "expected_redirected_cache=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+    "c_drive_logs_unchanged=True files_before=4 files_after=4",
+    "redirected_npm_log_files=1"
+  ],
+  "failures": [],
+  "details": {
+    "exit_code": 0,
+    "status": "OK",
+    "npm_cache_reported": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+    "expected_redirected_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+    "original_npm_cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+    "c_drive_logs_before": {
+      "2026-12-21T11_36_42_038Z-debug-0.log": {
+        "bytes": 3184,
+        "mtime_ticks": 639334498057580789
+      },
+      "2026-12-21T11_36_44_602Z-debug-0.log": {
+        "bytes": 5039,
+        "mtime_ticks": 639334498068968843
+      },
+      "2026-12-21T11_36_46_709Z-debug-0.log": {
+        "bytes": 1813,
+        "mtime_ticks": 639334498088779426
+      },
+      "2026-12-21T11_36_51_121Z-debug-0.log": {
+        "bytes": 1249,
+        "mtime_ticks": 639334498112116789
+      }
+    },
+    "c_drive_logs_after": {
+      "2026-12-21T11_36_42_038Z-debug-0.log": {
+        "bytes": 3184,
+        "mtime_ticks": 639334498057580789
+      },
+      "2026-12-21T11_36_44_602Z-debug-0.log": {
+        "bytes": 5039,
+        "mtime_ticks": 639334498068968843
+      },
+      "2026-12-21T11_36_46_709Z-debug-0.log": {
+        "bytes": 1813,
+        "mtime_ticks": 639334498088779426
+      },
+      "2026-12-21T11_36_51_121Z-debug-0.log": {
+        "bytes": 1249,
+        "mtime_ticks": 639334498112116789
+      }
+    },
+    "c_drive_logs_unchanged": true,
+    "redirected_npm_log_files": [
+      ".tasktmp/governance-tests/guard-runtime/t07/runs/t07-real-npm-cache-redirect/npm-logs/2026-12-21T12_47_46_144Z-debug-0.log"
+    ]
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix/evidence/tests/runs/t07-real-npm-cache-redirect/run.json",
+    "experiments/Stage36StorageGovernanceFix/evidence/tests/runs/t07-real-npm-cache-redirect/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix/evidence/tests/runs/t07-real-npm-cache-redirect/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix/evidence/tests/runs/t07-real-npm-cache-redirect/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix/evidence/tests/runs/t07-real-npm-cache-redirect/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix/evidence/tests/runs/t07-real-npm-cache-redirect/npm-logs/2026-12-21T12_47_46_144Z-debug-0.log.txt",
+    "experiments/Stage36StorageGovernanceFix/evidence/tests/t07_c_drive_npm_logs_before.json",
+    "experiments/Stage36StorageGovernanceFix/evidence/tests/t07_c_drive_npm_logs_after.json",
+    "experiments/Stage36StorageGovernanceFix/evidence/tests/t07_guard_output.json"
+  ],
+  "recorded_at_utc": "2026-12-21T12:47:54.287Z"
+}

@@ -1,0 +1,85 @@
+{
+  "schema": "stage36.storage_governance.historical_protection_check.v1",
+  "generated_at_utc": "2026-12-21T12:50:18.672Z",
+  "task_branch": "audit/stage36-storage-governance-fix-01",
+  "task_branch_head": "d53ea8a509607fd9280450e5d02b03e126282249",
+  "baseline_branch": "audit/stage36-dependency-installation-01",
+  "baseline_expected_sha": "d53ea8a509607fd9280450e5d02b03e126282249",
+  "local_refs": {
+    "archive/stage35-ero-07": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+    "archive/stage25-bridge-foundation-01": "0deb0e13a17fe498653f23408901c6418c5f27a3",
+    "archive/stage24-bridge-foundation-01": "7d619ea0531f01777b3410d651f2c0c25429edde",
+    "main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+    "audit/stage36-dependency-installation-01": "d53ea8a509607fd9280450e5d02b03e126282249"
+  },
+  "remote_refs": {
+    "refs/heads/audit/stage36-dependency-installation-01": "d53ea8a509607fd9280450e5d02b03e126282249",
+    "refs/heads/archive/stage24-bridge-foundation-01": "7d619ea0531f01777b3410d651f2c0c25429edde",
+    "refs/heads/archive/stage35-ero-07": "0047d59087b8266cf361a6a3bf7d58ee4e126fc0",
+    "refs/heads/main": "2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f",
+    "refs/heads/archive/stage25-bridge-foundation-01": "0deb0e13a17fe498653f23408901c6418c5f27a3"
+  },
+  "protected_refs_match": true,
+  "task_branch_remote_exists": false,
+  "gaps": {
+    "blob_sha1": "52e0a76c14e92b07e28a952386e2eae87e7d181f",
+    "count": 5,
+    "expected_blob_sha1": "52e0a76c14e92b07e28a952386e2eae87e7d181f",
+    "unchanged": true,
+    "entries": [
+      {
+        "id": "GAP-001",
+        "title": "各领域首批 VERIFIED 条目（02-10 除 CINE-001 外）",
+        "priority": "P1",
+        "status": "CLOSED",
+        "note": "已补齐 8 条；10 个领域均有 1 条 VERIFIED（2026-12-12）"
+      },
+      {
+        "id": "GAP-002",
+        "title": "量化视觉验收标准库（帧数/位移/角度/容差阈值）",
+        "priority": "P1",
+        "status": "CLOSED",
+        "note": "QC-002 PRODUCTION；`QC_THRESHOLDS.json` 18 项 + 校验脚本；TC-001 报告 18/18 PASSED"
+      },
+      {
+        "id": "GAP-003",
+        "title": "工具版本基线锁定与 API 变更登记",
+        "priority": "P2",
+        "status": "CLOSED",
+        "note": "`TECH_BASELINE.md` 锁定范围/锚点/5 项触发条件/升级闭环；CHANGELOG 记录复审规则"
+      },
+      {
+        "id": "GAP-004",
+        "title": "中文别名索引（自然语言→条目 ID）",
+        "priority": "P2",
+        "status": "CLOSED",
+        "note": "`ALIASES.md` + `aliases.json`（11 条目 / 118 别名 / 9 歧义词）；INDEX 增中文检索入口"
+      },
+      {
+        "id": "GAP-005",
+        "title": "PRODUCTION 级条目的实际项目验证",
+        "priority": "P2",
+        "status": "CLOSED",
+        "note": "TC-001 PASSED（10/10 断言，无 P0/P1）；成片 `artifacts/TC-001/preview.mp4`；10 条目升 PRODUCTION"
+      }
+    ],
+    "statuses": [
+      "CLOSED",
+      "CLOSED",
+      "CLOSED",
+      "CLOSED",
+      "CLOSED"
+    ]
+  },
+  "package_files_diff": [],
+  "package_files_unchanged": true,
+  "worktrees_outside_project": [],
+  "worktree_outside_count": 0,
+  "project_root_bytes": 3109417438,
+  "worktree_bytes": 88577278,
+  "g_free_bytes": 25807138816,
+  "historical_stage36_dependency_installation_reports_present": [
+    true
+  ],
+  "prior_task_report_untouched": true
+}

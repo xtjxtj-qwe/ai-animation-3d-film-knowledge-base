@@ -1,0 +1,66 @@
+{
+  "schema": "stage36.storage_governance.preflight.v1",
+  "generated_at_utc": "2026-12-21T12:47:25.403Z",
+  "operation": "t05-hard-current",
+  "run_id": null,
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\hard-fixture\\project",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\hard-fixture\\project",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\hard-fixture\\project",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\hard-fixture\\policy-current.json",
+  "controlled_fixture": true,
+  "budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 1,
+    "worktree_peak_hard_limit_bytes": 1,
+    "g_free_min_bytes": 1000000000
+  },
+  "high_occupancy": false,
+  "expected": {
+    "expected_additional_bytes": 0,
+    "estimated_frames": 0,
+    "frame_bytes": 350000,
+    "estimated_frames_bytes": 0,
+    "estimated_cache_bytes": 0,
+    "estimated_temp_bytes": 0,
+    "expected_total_additional_bytes": 0
+  },
+  "sizes": {
+    "project_root_bytes": 28,
+    "project_root_files": 1,
+    "worktree_bytes": 28,
+    "worktree_files": 1,
+    "warning_headroom_bytes": 3199999972,
+    "hard_headroom_bytes": -27
+  },
+  "projected": {
+    "project_root_bytes": 28,
+    "worktree_bytes": 28,
+    "g_free_after_bytes": 25809657856,
+    "projected_warning_crossed": false,
+    "projected_hard_crossed": true
+  },
+  "g_free": {
+    "allowed_drive": "G:",
+    "free_bytes": 25809657856,
+    "min_required_bytes": 1000000000,
+    "projected_free_after_bytes": 25809657856,
+    "ok": true
+  },
+  "concurrent_active_runs": [],
+  "checks": {
+    "path_inside_project": true,
+    "path_on_allowed_drive": true,
+    "g_free_ok": true,
+    "current_root_below_warning": true,
+    "current_root_below_hard": false,
+    "projected_root_below_hard": false,
+    "projected_worktree_below_hard": false,
+    "no_blocking_concurrent_run": true
+  },
+  "warnings": [],
+  "blockers": [
+    "hard_limit_reached_or_projected: current_root=28 projected_root=28 worktree=28 hard=1"
+  ],
+  "decision": "BLOCKED_HARD_LIMIT",
+  "exit_code": 2
+}

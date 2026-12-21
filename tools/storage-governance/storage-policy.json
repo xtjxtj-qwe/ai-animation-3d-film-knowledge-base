@@ -1,0 +1,108 @@
+{
+  "schema": "stage36.storage_governance.policy.v1",
+  "policy_version": "1.0.0",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-HARDENING-01",
+  "project_root_hint": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+  "allowed_drive": "G:",
+  "budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 10000000000,
+    "long_term_target_low_bytes": 300000000,
+    "long_term_target_high_bytes": 1000000000,
+    "long_term_hard_limit_bytes": 1200000000
+  },
+  "runtime": {
+    "runtime_root_rel": ".storage-governance-runtime",
+    "runs_subdir": "runs",
+    "active_runs_subdir": "active-runs",
+    "monitor_interval_ms": 1000,
+    "high_occupancy_expected_bytes": 100000000,
+    "frame_estimate_bytes": 350000,
+    "default_cache_estimate_bytes": 0,
+    "max_external_scan_hits": 0,
+    "log_tail_chars": 2000
+  },
+  "environment": {
+    "temp_subdir": "temp",
+    "npm_cache_subdir": "npm-cache",
+    "npm_logs_subdir": "npm-logs",
+    "xdg_cache_subdir": "cache",
+    "pip_cache_subdir": "pip-cache",
+    "python_dont_write_bytecode": "1",
+    "npm_config": {
+      "fund": "false",
+      "audit": "false",
+      "update_notifier": "false",
+      "prefer_offline": "true",
+      "logs_max": "10"
+    }
+  },
+  "remotion": {
+    "browser_executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "browser_version_verified": "Google Chrome 159.0.8154.108",
+    "gl": "angle",
+    "concurrency": 1,
+    "bundle_cache": false,
+    "forbid_browser_download": true,
+    "installed_project_rel": ".worktrees/stage36-dependency-installation-01/experiments/Stage36PipelineValidation/src/remotion",
+    "project_rel": "experiments/Stage36PipelineValidation/src/remotion",
+    "cli_rel": "node_modules/@remotion/cli/remotion-cli.js",
+    "expected_remotion_version": "4.0.550",
+    "forbidden_cache_dirs_rel": [
+      "node_modules/.remotion",
+      "node_modules/.cache"
+    ],
+    "subcommands_with_browser": [
+      "compositions",
+      "render",
+      "still",
+      "studio"
+    ],
+    "forbidden_arg_prefixes": [
+      "--browser-executable",
+      "--bundle-cache"
+    ]
+  },
+  "external_guard": {
+    "project_terms": [
+      "stage36",
+      "storage-governance",
+      "storage-governance-fix",
+      "stage36storagegovernance",
+      "ai-animation-3d-film-knowledge-base"
+    ],
+    "runtime_terms": [
+      "remotion",
+      "headless-shell",
+      "chrome-headless",
+      "puppeteer",
+      "playwright"
+    ],
+    "candidate_watch_dirs": [
+      "${USERPROFILE}\\AppData\\Local\\Temp",
+      "${USERPROFILE}\\Desktop",
+      "${USERPROFILE}\\Downloads",
+      "${USERPROFILE}\\Documents",
+      "${LOCALAPPDATA}\\npm-cache",
+      "${APPDATA}\\npm-cache",
+      "${LOCALAPPDATA}\\remotion",
+      "${USERPROFILE}\\.cache\\remotion"
+    ],
+    "watch_temp_roots": [
+      "C:\\Users\\lms89\\AppData\\Local\\Temp",
+      "E:\\Temp",
+      "D:\\WorkBuddyData"
+    ],
+    "shallow_scan_drives": [
+      "C:\\",
+      "D:\\",
+      "E:\\",
+      "F:\\"
+    ],
+    "watch_temp_depth": 2,
+    "explicit_scan_depth": 4,
+    "shallow_scan_depth": 2
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "schema": "stage36.storage_governance.preflight.v1",
+  "generated_at_utc": "2026-12-21T12:48:45.531Z",
+  "operation": "t16-concurrent-low",
+  "run_id": null,
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\concurrent-fixture\\project",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\concurrent-fixture\\project",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\concurrent-fixture\\project",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\concurrent-fixture\\policy.json",
+  "controlled_fixture": true,
+  "budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 1000000000
+  },
+  "high_occupancy": false,
+  "expected": {
+    "expected_additional_bytes": 0,
+    "estimated_frames": 0,
+    "frame_bytes": 350000,
+    "estimated_frames_bytes": 0,
+    "estimated_cache_bytes": 0,
+    "estimated_temp_bytes": 0,
+    "expected_total_additional_bytes": 0
+  },
+  "sizes": {
+    "project_root_bytes": 599,
+    "project_root_files": 2,
+    "worktree_bytes": 599,
+    "worktree_files": 2,
+    "warning_headroom_bytes": 3199999401,
+    "hard_headroom_bytes": 3499999401
+  },
+  "projected": {
+    "project_root_bytes": 599,
+    "worktree_bytes": 599,
+    "g_free_after_bytes": 25807892480,
+    "projected_warning_crossed": false,
+    "projected_hard_crossed": false
+  },
+  "g_free": {
+    "allowed_drive": "G:",
+    "free_bytes": 25807892480,
+    "min_required_bytes": 1000000000,
+    "projected_free_after_bytes": 25807892480,
+    "ok": true
+  },
+  "concurrent_active_runs": [
+    {
+      "run_id": "existing-live",
+      "pid": 19316,
+      "operation": "fixture-holder",
+      "started_utc": "2026-12-21T12:48:45.411Z",
+      "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\concurrent-fixture\\project\\.storage-governance-runtime\\active-runs\\existing-live.json"
+    }
+  ],
+  "checks": {
+    "path_inside_project": true,
+    "path_on_allowed_drive": true,
+    "g_free_ok": true,
+    "current_root_below_warning": true,
+    "current_root_below_hard": true,
+    "projected_root_below_hard": true,
+    "projected_worktree_below_hard": true,
+    "no_blocking_concurrent_run": true
+  },
+  "warnings": [
+    "active_concurrent_run_detected_low_occupancy_allowed: count=1"
+  ],
+  "blockers": [],
+  "decision": "OK",
+  "exit_code": 0
+}

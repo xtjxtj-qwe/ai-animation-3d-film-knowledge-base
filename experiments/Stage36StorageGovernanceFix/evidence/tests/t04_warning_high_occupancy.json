@@ -1,0 +1,66 @@
+{
+  "schema": "stage36.storage_governance.preflight.v1",
+  "generated_at_utc": "2026-12-21T12:47:25.169Z",
+  "operation": "t04-warning-high",
+  "run_id": null,
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\warning-fixture\\project",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\warning-fixture\\project",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\warning-fixture\\project",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-01\\.tasktmp\\governance-tests\\warning-fixture\\policy.json",
+  "controlled_fixture": true,
+  "budgets": {
+    "project_root_warning_bytes": 228,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 1000000000
+  },
+  "high_occupancy": true,
+  "expected": {
+    "expected_additional_bytes": 300,
+    "estimated_frames": 0,
+    "frame_bytes": 350000,
+    "estimated_frames_bytes": 0,
+    "estimated_cache_bytes": 0,
+    "estimated_temp_bytes": 0,
+    "expected_total_additional_bytes": 300
+  },
+  "sizes": {
+    "project_root_bytes": 28,
+    "project_root_files": 1,
+    "worktree_bytes": 28,
+    "worktree_files": 1,
+    "warning_headroom_bytes": 200,
+    "hard_headroom_bytes": 3499999972
+  },
+  "projected": {
+    "project_root_bytes": 328,
+    "worktree_bytes": 328,
+    "g_free_after_bytes": 25809665748,
+    "projected_warning_crossed": true,
+    "projected_hard_crossed": false
+  },
+  "g_free": {
+    "allowed_drive": "G:",
+    "free_bytes": 25809666048,
+    "min_required_bytes": 1000000000,
+    "projected_free_after_bytes": 25809665748,
+    "ok": true
+  },
+  "concurrent_active_runs": [],
+  "checks": {
+    "path_inside_project": true,
+    "path_on_allowed_drive": true,
+    "g_free_ok": true,
+    "current_root_below_warning": true,
+    "current_root_below_hard": true,
+    "projected_root_below_hard": true,
+    "projected_worktree_below_hard": true,
+    "no_blocking_concurrent_run": true
+  },
+  "warnings": [],
+  "blockers": [
+    "warning_line_reached_for_high_occupancy_operation: current=28 projected=328 warning=228"
+  ],
+  "decision": "BLOCKED_WARNING_HIGH_OCCUPANCY",
+  "exit_code": 3
+}
