@@ -1,0 +1,28 @@
+{
+  "id": "T26",
+  "name": "Unrelated independent process writing generic file to shared root is recorded unattributed, does not trigger violation termination",
+  "classification": "CONTROLLED_FIXTURE_G_DRIVE_SHARED_ROOT_SIMULATION",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=124 status=TIMEOUT violations=0 unattributed_total=1"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Helper process is independent of the guard process tree; generic filename has no project keyword; file preserved.",
+    "guard_exit": 124,
+    "guard_status": "TIMEOUT",
+    "unattributed_total": 1,
+    "helper_pid": 26060,
+    "file_preserved": true
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/run.json",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/t26_unrelated_process_shared_root.json"
+  ],
+  "recorded_at_utc": "2026-12-21T13:52:01.767Z"
+}

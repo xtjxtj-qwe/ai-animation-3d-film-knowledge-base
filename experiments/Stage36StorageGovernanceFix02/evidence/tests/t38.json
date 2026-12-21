@@ -1,0 +1,113 @@
+{
+  "id": "T38",
+  "name": "PowerShell and Blender command entry regression through unified guard with real tool executables, mandatory READ_ONLY budget and real monitoring context",
+  "classification": "REAL_TOOL_EXECUTABLES_VIA_GUARD_REAL_MONITORING_CONTEXT",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "powershell_exit=0 status=OK profile=READ_ONLY stdout_match=True",
+    "blender_exit=0 status=COMPLETED_WITH_WARNING profile=READ_ONLY stdout_match=True"
+  ],
+  "failures": [],
+  "details": {
+    "powershell": {
+      "exit_code": 0,
+      "status": "OK",
+      "preflight_decision": "WARNING_ALLOWED",
+      "budget_decision": {
+        "operation": "t38-powershell-entry-real-20261221215230737",
+        "budget_profile": "READ_ONLY",
+        "budget_policy_version": "2.0.0",
+        "budget_method": "fixed",
+        "high_occupancy": false,
+        "expected_additional_bytes": 1048576,
+        "safety_margin_bytes": 8388608,
+        "min_safety_margin_bytes": 8388608,
+        "project_root_current_bytes": 3217699877,
+        "project_root_projected_bytes": 3227137061,
+        "worktree_current_bytes": 3217699877,
+        "worktree_projected_bytes": 3227137061,
+        "g_free_bytes": 25614618624,
+        "g_free_after_projection_bytes": 25605181440,
+        "budget_decision": "WARNING_ALLOWED",
+        "blockers": [],
+        "warnings": [
+          "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3217699877 projected=3227137061 warning=3200000000"
+        ],
+        "render_inputs": null,
+        "components": {
+          "method": "fixed_template",
+          "template_default_expected_additional_bytes": 1048576,
+          "min_expected_additional_bytes": 0,
+          "max_expected_additional_bytes": null
+        },
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      },
+      "warnings": [],
+      "stdout": "ps-entry-ok\r\n",
+      "external_write_violation_count": 0,
+      "monitoring_error_count": 0,
+      "coverage_gap_count": 0
+    },
+    "blender": {
+      "executable": "C:\\Program Files\\Blender Foundation\\Blender 4.5\\blender.exe",
+      "exit_code": 0,
+      "status": "COMPLETED_WITH_WARNING",
+      "preflight_decision": "WARNING_ALLOWED",
+      "budget_decision": {
+        "operation": "t38-blender-entry-real-20261221215230737",
+        "budget_profile": "READ_ONLY",
+        "budget_policy_version": "2.0.0",
+        "budget_method": "fixed",
+        "high_occupancy": false,
+        "expected_additional_bytes": 1048576,
+        "safety_margin_bytes": 8388608,
+        "min_safety_margin_bytes": 8388608,
+        "project_root_current_bytes": 3217876812,
+        "project_root_projected_bytes": 3227313996,
+        "worktree_current_bytes": 3217876812,
+        "worktree_projected_bytes": 3227313996,
+        "g_free_bytes": 25614434304,
+        "g_free_after_projection_bytes": 25604997120,
+        "budget_decision": "WARNING_ALLOWED",
+        "blockers": [],
+        "warnings": [
+          "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3217876812 projected=3227313996 warning=3200000000"
+        ],
+        "render_inputs": null,
+        "components": {
+          "method": "fixed_template",
+          "template_default_expected_additional_bytes": 1048576,
+          "min_expected_additional_bytes": 0,
+          "max_expected_additional_bytes": null
+        },
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      },
+      "warnings": [
+        "project root reached warning line during run: 3217892196 >= 3200000000"
+      ],
+      "stdout": "blender-entry-ok 4.5.10 LTS\r\nBlender 4.5.10 LTS (hash 6dc0b208d1b5 built 2026-05-19 01:33:42)\n\nBlender quit\n",
+      "stderr_excerpt": "",
+      "external_write_violation_count": 0,
+      "monitoring_error_count": 0,
+      "coverage_gap_count": 0
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/run.json",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/run.json",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/t38_powershell_entry_real.json",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/t38_blender_entry_real.json"
+  ],
+  "recorded_at_utc": "2026-12-21T13:52:59.685Z"
+}

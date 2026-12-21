@@ -1,0 +1,47 @@
+{
+  "generated_at_utc": "2026-12-21T13:55:11.203Z",
+  "policy": "Only task-created, ownership-proven temporary/attempt/runtime artifacts were permanently deleted (no recycle bin). Unattributed or user files were not touched. Prior failed attempts were archived into test_attempt_failures/*.zip before removal.",
+  "removed": {
+    "tests_previous_attempt": {
+      "kind": "prior_test_attempt_directory_archived_then_removed",
+      "bytes": 1348334,
+      "files": 105,
+      "archive": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/previous_attempt_T07_warning_status_failure_raw.zip"
+    },
+    "tests_attempt_05": {
+      "kind": "prior_test_attempt_directory_archived_then_removed",
+      "bytes": 2975410,
+      "files": 227,
+      "archive": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_05_six_failures_T22_T24_T31_T36_T37_T38_raw.zip"
+    },
+    "tests_attempt_06": {
+      "kind": "prior_test_attempt_directory_archived_then_removed",
+      "bytes": 2791518,
+      "files": 226,
+      "archive": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_06_one_failure_T38_runid_exists_raw.zip"
+    },
+    "tests_attempt_07": {
+      "kind": "prior_test_attempt_directory_archived_then_removed",
+      "bytes": 3013441,
+      "files": 236,
+      "archive": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_07_one_failure_T38_empty_stderr_Length_raw.zip"
+    },
+    "tests_attempt_08_skip_real_remotion_superseded_by_final": {
+      "kind": "superseded_test_attempt_directory_removed",
+      "bytes": 3030057,
+      "files": 236
+    },
+    ".tasktmp": {
+      "kind": "self_created_temp_harness_logs_and_smoke_fixture_removed",
+      "bytes": 95186,
+      "files": 17,
+      "note": "Contained self-created .tasktmp/smoke1 fixture and harness_run_05..09 logs; raw harness logs copied to evidence/test_attempt_failures."
+    },
+    ".storage-governance-runtime": {
+      "kind": "self_created_runtime_run_dirs_removed_after_evidence_copied",
+      "bytes": 717224,
+      "files": 110,
+      "note": "Transient guard run directories were copied into evidence/tests/runs and evidence/remotion_real_compositions_run before removal."
+    }
+  }
+}

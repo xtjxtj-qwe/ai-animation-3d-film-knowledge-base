@@ -27,12 +27,21 @@ param(
     [string]$RuntimeRoot,
     [string]$RunId,
     [string]$WorkingDirectory,
-    [long]$ExpectedAdditionalBytes = 0,
+    [string]$BudgetProfile = '',
+    [string]$BudgetFile = '',
+    $ExpectedAdditionalBytes = $null,
+    $SafetyMarginBytes = $null,
     [switch]$HighOccupancy,
-    [int]$EstimatedFrames = 0,
+    $EstimatedFrames = $null,
     [long]$FrameBytes = -1,
-    [long]$EstimatedCacheBytes = 0,
-    [long]$EstimatedTempBytes = 0,
+    $EstimatedCacheBytes = $null,
+    $EstimatedTempBytes = $null,
+    $Width = $null,
+    $Height = $null,
+    $DurationSeconds = $null,
+    $Fps = $null,
+    [string]$Format = '',
+    [string]$BudgetApprovalFile = '',
     [double]$MonitorIntervalSeconds = 1.0,
     [int]$TimeoutSeconds = 0,
     [string[]]$ExtraWatchRoots = @(),
@@ -112,6 +121,52 @@ try {
         exit 30
     }
 
+    # Explicit operation budget handling (fix-02): no zero-budget default.
+    $effectiveBudgetProfile = $BudgetProfile
+    $effectiveBudgetFile = $BudgetFile
+    $budgetInputs = [ordered]@{
+        action = $Action
+        budget_profile = $BudgetProfile
+        budget_file = $BudgetFile
+        expected_additional_bytes = $ExpectedAdditionalBytes
+        safety_margin_bytes = $SafetyMarginBytes
+        width = $Width
+        height = $Height
+        estimated_frames = $EstimatedFrames
+        duration_seconds = $DurationSeconds
+        fps = $Fps
+        format = $Format
+        estimated_cache_bytes = $EstimatedCacheBytes
+        estimated_temp_bytes = $EstimatedTempBytes
+        high_occupancy = [bool]$HighOccupancy
+    }
+    if ($Action -in @('render', 'still')) {
+        $missing = @()
+        if ($null -eq $Width -or [int64]$Width -le 0) { $missing += 'Width' }
+        if ($null -eq $Height -or [int64]$Height -le 0) { $missing += 'Height' }
+        $hasFrames = ($null -ne $EstimatedFrames -and [int64]$EstimatedFrames -gt 0)
+        $hasDurationFps = ($null -ne $DurationSeconds -and [double]$DurationSeconds -gt 0 -and $null -ne $Fps -and [double]$Fps -gt 0)
+        if (-not $hasFrames -and -not $hasDurationFps) { $missing += 'EstimatedFrames_or_DurationSeconds+Fps' }
+        if ([string]::IsNullOrWhiteSpace($Format)) { $missing += 'Format' }
+        if ($missing.Count -gt 0) {
+            Write-WrapperRejection -Reason ("remotion_render_budget_inputs_required: missing " + ($missing -join ',')) -RunIdValue $RunId -OffendingArgs @($RemotionArgs) -ActionName $Action -BrowserPath $browser
+            exit 30
+        }
+        if ([string]::IsNullOrWhiteSpace($effectiveBudgetProfile) -and [string]::IsNullOrWhiteSpace($effectiveBudgetFile)) {
+            $effectiveBudgetProfile = 'REMOTION_RENDER'
+        }
+        if (-not [string]::IsNullOrWhiteSpace($effectiveBudgetFile) -and -not [string]::IsNullOrWhiteSpace($BudgetProfile)) {
+            Write-WrapperRejection -Reason 'budget_profile_and_budget_file_mutually_exclusive' -RunIdValue $RunId -OffendingArgs @() -ActionName $Action -BrowserPath $browser
+            exit 30
+        }
+    } elseif ($Action -eq 'compositions') {
+        if ([string]::IsNullOrWhiteSpace($effectiveBudgetProfile) -and [string]::IsNullOrWhiteSpace($effectiveBudgetFile)) {
+            $effectiveBudgetProfile = 'READ_ONLY'
+        }
+    }
+    $budgetInputs.budget_profile = $effectiveBudgetProfile
+    $budgetInputs.budget_file = $effectiveBudgetFile
+
     $browserVersion = $null
     try {
         $vi = (Get-Item -LiteralPath $browser).VersionInfo
@@ -152,7 +207,9 @@ try {
         enforced_args = @($enforced)
         full_child_arguments = @($finalArgs)
         policy_path = $ctx.PolicyPath
-        note = 'wrapper sets fixed flags; any user override is rejected with exit 30'
+        budget_inputs = $budgetInputs
+        budget_policy_version = [string](Get-Prop (Get-Prop $policy 'budget_policy' $null) 'policy_version' 'UNKNOWN')
+        note = 'wrapper sets fixed flags; any user override is rejected with exit 30; operation budget profile/file is mandatory (compositions defaults to READ_ONLY, render/still require resolution/frames/format for REMOTION_RENDER formula)'
     }
 
     $guardScript = Join-Path $PSScriptRoot 'run-guard.ps1'
@@ -162,12 +219,21 @@ try {
     if (-not [string]::IsNullOrWhiteSpace($RuntimeRoot)) { $guardArgs['RuntimeRoot'] = $RuntimeRoot }
     if ($ControlledFixture) { $guardArgs['ControlledFixture'] = $true }
     if (-not [string]::IsNullOrWhiteSpace($RunId)) { $guardArgs['RunId'] = $RunId }
-    $guardArgs['ExpectedAdditionalBytes'] = $ExpectedAdditionalBytes
+    if (-not [string]::IsNullOrWhiteSpace($effectiveBudgetProfile)) { $guardArgs['BudgetProfile'] = $effectiveBudgetProfile }
+    if (-not [string]::IsNullOrWhiteSpace($effectiveBudgetFile)) { $guardArgs['BudgetFile'] = $effectiveBudgetFile }
+    if ($null -ne $ExpectedAdditionalBytes) { $guardArgs['ExpectedAdditionalBytes'] = $ExpectedAdditionalBytes }
+    if ($null -ne $SafetyMarginBytes) { $guardArgs['SafetyMarginBytes'] = $SafetyMarginBytes }
     if ($HighOccupancy) { $guardArgs['HighOccupancy'] = $true }
-    $guardArgs['EstimatedFrames'] = $EstimatedFrames
+    if ($null -ne $EstimatedFrames) { $guardArgs['EstimatedFrames'] = $EstimatedFrames }
     $guardArgs['FrameBytes'] = $FrameBytes
-    $guardArgs['EstimatedCacheBytes'] = $EstimatedCacheBytes
-    $guardArgs['EstimatedTempBytes'] = $EstimatedTempBytes
+    if ($null -ne $EstimatedCacheBytes) { $guardArgs['EstimatedCacheBytes'] = $EstimatedCacheBytes }
+    if ($null -ne $EstimatedTempBytes) { $guardArgs['EstimatedTempBytes'] = $EstimatedTempBytes }
+    if ($null -ne $Width) { $guardArgs['Width'] = $Width }
+    if ($null -ne $Height) { $guardArgs['Height'] = $Height }
+    if ($null -ne $DurationSeconds) { $guardArgs['DurationSeconds'] = $DurationSeconds }
+    if ($null -ne $Fps) { $guardArgs['Fps'] = $Fps }
+    if (-not [string]::IsNullOrWhiteSpace($Format)) { $guardArgs['Format'] = $Format }
+    if (-not [string]::IsNullOrWhiteSpace($BudgetApprovalFile)) { $guardArgs['BudgetApprovalFile'] = $BudgetApprovalFile }
     $guardArgs['MonitorIntervalSeconds'] = $MonitorIntervalSeconds
     if ($TimeoutSeconds -gt 0) { $guardArgs['TimeoutSeconds'] = $TimeoutSeconds }
     if ($ExtraWatchRoots.Count -gt 0) { $guardArgs['ExtraWatchRoots'] = $ExtraWatchRoots }

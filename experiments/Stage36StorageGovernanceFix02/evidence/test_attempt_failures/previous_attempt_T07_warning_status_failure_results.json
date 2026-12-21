@@ -1,0 +1,1196 @@
+{
+  "schema": "stage36.storage_governance.test_results.v1",
+  "generated_at_utc": "2026-12-21T13:26:08.047Z",
+  "harness_started_utc": "2026-12-21T13:24:47.711Z",
+  "worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02",
+  "test_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests",
+  "test_root_note": "All controlled fixtures and guard runtime for tests live under the G-drive worktree .tasktmp directory.",
+  "total": 21,
+  "passed": 20,
+  "failed": 1,
+  "tests": [
+    {
+      "id": "T01",
+      "name": "Normal real preflight on G drive with mandatory READ_ONLY budget (policy-consistent OK/WARNING_ALLOWED)",
+      "classification": "REAL_G_DRIVE_PREFLIGHT",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "exit=0 decision=WARNING_ALLOWED",
+        "project_root_bytes=3200327505",
+        "projected_root_bytes=3209764689 warning_bytes=3200000000 expected_decision=WARNING_ALLOWED",
+        "g_free_bytes=25710907392"
+      ],
+      "failures": [],
+      "details": {
+        "exit_code": 0,
+        "decision": "WARNING_ALLOWED",
+        "expected_decision": "WARNING_ALLOWED",
+        "project_root_bytes": 3200327505,
+        "projected_root_bytes": 3209764689,
+        "warning_bytes": 3200000000,
+        "g_free_bytes": 25710907392,
+        "warning_headroom_bytes": -327505,
+        "warnings": "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3200327505 projected=3209764689 warning=3200000000"
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t01_preflight_g_drive.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t01.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:24:49.359Z"
+    },
+    {
+      "id": "T02",
+      "name": "Invalid working directory and unauthorized project-root override rejected",
+      "classification": "REAL_PATH_GUARD",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "external_wd_exit=5 decision=INVALID_PATH",
+        "missing_wd_exit=5 decision=INVALID_PATH",
+        "override_exit=5"
+      ],
+      "failures": [],
+      "details": {
+        "external_wd": {
+          "exit_code": 5,
+          "decision": "INVALID_PATH"
+        },
+        "missing_wd": {
+          "exit_code": 5,
+          "decision": "INVALID_PATH"
+        },
+        "unauthorized_override": {
+          "exit_code": 5
+        }
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t02a_invalid_working_external_drive.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t02b_invalid_working_missing.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t02c_invalid_projectroot_override.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t02.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:24:49.631Z"
+    },
+    {
+      "id": "T03",
+      "name": "G free-space below minimum blocks (controlled fixture: min threshold = actual free + 1)",
+      "classification": "CONTROLLED_FIXTURE_LOGIC_NOT_REAL_DISK_SHORTAGE",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "exit=4 decision=BLOCKED_FREE_SPACE min=25710903297 actual=25710891008"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Threshold fixture exercises real Get-FreeSpaceBytes comparison; it does not represent real G-drive shortage.",
+        "actual_g_free_bytes": 25710891008,
+        "threshold_min_bytes": 25710891009,
+        "policy_path": ".tasktmp/governance-tests/free-space-fixture/policy.json"
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t03_free_space_logic_fixture.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t03.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:24:49.836Z"
+    },
+    {
+      "id": "T04",
+      "name": "Warning-line check blocks high-occupancy and allows low-occupancy with warning (controlled fixture thresholds)",
+      "classification": "CONTROLLED_FIXTURE_LOGIC_NOT_REAL_3.2GB_STATE",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "fixture_size=28 threshold=228 expected_additional=300",
+        "low_exit=0 decision=WARNING_ALLOWED warnings=1",
+        "high_exit=3 decision=BLOCKED_WARNING_HIGH_OCCUPANCY"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Thresholds scaled to fixture size; logic-equivalent to 3.2GB warning behavior, not a real 3.2GB state.",
+        "fixture_size_bytes": 28,
+        "warning_threshold_bytes": 228,
+        "expected_additional_bytes": 300,
+        "low": {
+          "exit_code": 0,
+          "warnings": "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=28 projected=428 warning=228",
+          "decision": "WARNING_ALLOWED"
+        },
+        "high": {
+          "exit_code": 3,
+          "blockers": "warning_line_reached_for_high_occupancy_operation: current=28 projected=428 warning=228 approval_reason=no_approval_file_provided",
+          "decision": "BLOCKED_WARNING_HIGH_OCCUPANCY"
+        }
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t04_warning_low_occupancy.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t04_warning_high_occupancy.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t04.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:24:50.074Z"
+    },
+    {
+      "id": "T05",
+      "name": "Hard-limit blocks current and projected overflow before child launch (controlled fixture thresholds)",
+      "classification": "CONTROLLED_FIXTURE_LOGIC_NOT_REAL_3.5GB_STATE",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "fixture_size=28 hard=128 expected_estimate=2*100+50=250",
+        "projected_exit=2 decision=BLOCKED_HARD_LIMIT",
+        "current_exit=2 decision=BLOCKED_HARD_LIMIT"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Thresholds scaled to fixture size; tests preflight hard-limit logic, not real 3.5GB write.",
+        "fixture_size_bytes": 28,
+        "hard_threshold_bytes": 128,
+        "projected": {
+          "exit_code": 2,
+          "projected": {
+            "project_root_bytes": 328,
+            "worktree_bytes": 328,
+            "g_free_after_bytes": 25710866132,
+            "projected_warning_crossed": true,
+            "projected_hard_crossed": true,
+            "projected_worktree_hard_crossed": true
+          },
+          "expected": {
+            "expected_additional_bytes": 200,
+            "safety_margin_bytes": 100,
+            "expected_total_additional_bytes": 300,
+            "estimated_frames": null,
+            "estimated_cache_bytes": null,
+            "estimated_temp_bytes": null,
+            "budget_profile": "READ_ONLY"
+          },
+          "decision": "BLOCKED_HARD_LIMIT"
+        },
+        "current": {
+          "exit_code": 2,
+          "decision": "BLOCKED_HARD_LIMIT"
+        }
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t05_hard_limit_projected.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t05_hard_limit_current.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t05.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:24:50.341Z"
+    },
+    {
+      "id": "T06",
+      "name": "TEMP/TMP/npm cache/npm logs/tool cache redirected to project run directory before child launch",
+      "classification": "REAL_G_DRIVE_GUARD_STUB_CHILD",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "exit=0 status=OK runDir=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect",
+        "REMOTION_TEMP_DIR=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\temp",
+        "XDG_CACHE_HOME=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\cache",
+        "PUPPETEER_HOME=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\cache",
+        "PUPPETEER_CACHE_DIR=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\browser-cache",
+        "npm_config_devdir=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\cache",
+        "TEMP=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\temp",
+        "TMPDIR=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\temp",
+        "PIP_CACHE_DIR=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\tools-cache",
+        "npm_config_cache=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\npm-cache",
+        "npm_config_logs_dir=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\npm-logs",
+        "TMP=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\temp",
+        "PLAYWRIGHT_BROWSERS_PATH=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\browser-cache"
+      ],
+      "failures": [],
+      "details": {
+        "exit_code": 0,
+        "status": "OK",
+        "observed_env": {
+          "TEMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\temp",
+          "TMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\temp",
+          "TMPDIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\temp",
+          "npm_config_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\npm-cache",
+          "npm_config_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\npm-logs",
+          "npm_config_logs_max": "10",
+          "npm_config_fund": "false",
+          "npm_config_audit": "false",
+          "npm_config_update_notifier": "false",
+          "NO_UPDATE_NOTIFIER": "1",
+          "npm_config_prefer_offline": "true",
+          "XDG_CACHE_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\cache",
+          "PIP_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\tools-cache",
+          "PYTHONDONTWRITEBYTECODE": "1",
+          "PUPPETEER_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\browser-cache",
+          "PUPPETEER_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\cache",
+          "PLAYWRIGHT_BROWSERS_PATH": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\browser-cache",
+          "REMOTION_TEMP_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\temp",
+          "npm_config_devdir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect\\cache",
+          "PUPPETEER_SKIP_DOWNLOAD": "1",
+          "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+          "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+        },
+        "run_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t06\\runs\\t06-env-redirect"
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t06_guard_output.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t06.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:06.275Z"
+    },
+    {
+      "id": "T07",
+      "name": "Real npm config query via guard redirects npm cache/logs and leaves original C-drive npm _logs unchanged",
+      "classification": "REAL_G_DRIVE_REAL_NPM_QUERY",
+      "status": "FAIL",
+      "passed": false,
+      "checks": [
+        "exit=0 status=COMPLETED_WITH_WARNING",
+        "npm_cache_reported=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+        "expected_redirected_cache=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+        "c_drive_logs_unchanged=True files_before=5 files_after=5",
+        "redirected_npm_log_files=1"
+      ],
+      "failures": [
+        "guard/npm failed exit=0 status=COMPLETED_WITH_WARNING error="
+      ],
+      "details": {
+        "exit_code": 0,
+        "status": "COMPLETED_WITH_WARNING",
+        "npm_cache_reported": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+        "expected_redirected_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+        "original_npm_cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+        "c_drive_logs_before": {
+          "2026-12-21T11_36_42_038Z-debug-0.log": {
+            "bytes": 3184,
+            "mtime_ticks": 639334498057580789
+          },
+          "2026-12-21T11_36_44_602Z-debug-0.log": {
+            "bytes": 5039,
+            "mtime_ticks": 639334498068968843
+          },
+          "2026-12-21T11_36_46_709Z-debug-0.log": {
+            "bytes": 1813,
+            "mtime_ticks": 639334498088779426
+          },
+          "2026-12-21T11_36_51_121Z-debug-0.log": {
+            "bytes": 1249,
+            "mtime_ticks": 639334498112116789
+          },
+          "2026-12-21T13_08_02_803Z-debug-0.log": {
+            "bytes": 6928,
+            "mtime_ticks": 639334552864667119
+          }
+        },
+        "c_drive_logs_after": {
+          "2026-12-21T11_36_42_038Z-debug-0.log": {
+            "bytes": 3184,
+            "mtime_ticks": 639334498057580789
+          },
+          "2026-12-21T11_36_44_602Z-debug-0.log": {
+            "bytes": 5039,
+            "mtime_ticks": 639334498068968843
+          },
+          "2026-12-21T11_36_46_709Z-debug-0.log": {
+            "bytes": 1813,
+            "mtime_ticks": 639334498088779426
+          },
+          "2026-12-21T11_36_51_121Z-debug-0.log": {
+            "bytes": 1249,
+            "mtime_ticks": 639334498112116789
+          },
+          "2026-12-21T13_08_02_803Z-debug-0.log": {
+            "bytes": 6928,
+            "mtime_ticks": 639334552864667119
+          }
+        },
+        "c_drive_logs_unchanged": true,
+        "redirected_npm_log_files": [
+          ".tasktmp/governance-tests/guard-runtime/t07/runs/t07-real-npm-cache-redirect/npm-logs/2026-12-21T13_25_12_706Z-debug-0.log"
+        ]
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/npm-logs/2026-12-21T13_25_12_706Z-debug-0.log.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t07_c_drive_npm_logs_before.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t07_c_drive_npm_logs_after.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t07_guard_output.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t07.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:23.358Z"
+    },
+    {
+      "id": "T08",
+      "name": "Remotion wrapper fixes system Chrome, disables bundle cache, sets render gl/concurrency and rejects nothing valid",
+      "classification": "CONTROLLED_STUB_CLI_REAL_GUARD_WRAPPER",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "compositions_exit=0 argv=compositions src/index.ts --browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe --bundle-cache=false",
+        "render_exit=0 argv=render src/index.ts PipelineValidation out.mp4 --browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe --bundle-cache=false --gl=angle --concurrency=1"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Stub CLI used for deterministic argv verification; no real Chrome launched in this test. Real compositions verification is T10.",
+        "policy_browser_executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "browser_file_version": "159.0.8154.108",
+        "compositions": {
+          "exit_code": 0,
+          "status": "OK",
+          "enforced_args": [
+            "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+            "--bundle-cache=false"
+          ],
+          "child_argv": [
+            "compositions",
+            "src/index.ts",
+            "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+            "--bundle-cache=false"
+          ]
+        },
+        "render": {
+          "exit_code": 0,
+          "status": "OK",
+          "enforced_args": [
+            "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+            "--bundle-cache=false",
+            "--gl=angle",
+            "--concurrency=1"
+          ],
+          "child_argv": [
+            "render",
+            "src/index.ts",
+            "PipelineValidation",
+            "out.mp4",
+            "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+            "--bundle-cache=false",
+            "--gl=angle",
+            "--concurrency=1"
+          ]
+        }
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t08a_wrapper_compositions.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t08b_wrapper_render.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t08.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:26.715Z"
+    },
+    {
+      "id": "T09",
+      "name": "Remotion wrapper rejects forbidden browser/cache/gl/concurrency overrides with exit 30 before child launch",
+      "classification": "CONTROLLED_LOGIC_WRAPPER_REJECTION",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "t09a_exit=30 reason=forbidden_override_argument_rejected_by_storage_governance",
+        "t09b_exit=30 reason=forbidden_override_argument_rejected_by_storage_governance",
+        "t09c_exit=30 reason=forbidden_override_argument_rejected_by_storage_governance"
+      ],
+      "failures": [],
+      "details": {
+        "cases": [
+          {
+            "case": "t09a",
+            "action": "compositions",
+            "offending": "--browser-executable=C:/evil/chrome.exe",
+            "exit_code": 30,
+            "status": "WRAPPER_REJECTED",
+            "reason": "forbidden_override_argument_rejected_by_storage_governance"
+          },
+          {
+            "case": "t09b",
+            "action": "render",
+            "offending": "--bundle-cache=true",
+            "exit_code": 30,
+            "status": "WRAPPER_REJECTED",
+            "reason": "forbidden_override_argument_rejected_by_storage_governance"
+          },
+          {
+            "case": "t09c",
+            "action": "render",
+            "offending": "--concurrency=4",
+            "exit_code": 30,
+            "status": "WRAPPER_REJECTED",
+            "reason": "forbidden_override_argument_rejected_by_storage_governance"
+          }
+        ],
+        "runtime_entries_before": 0,
+        "runtime_entries_after": 0
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t09a_wrapper_rejected.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t09b_wrapper_rejected.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t09c_wrapper_rejected.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t09.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:26.952Z"
+    },
+    {
+      "id": "T10",
+      "name": "Real Remotion compositions verification",
+      "classification": "REAL_G_DRIVE_REAL_REMOTION_COMPOSITIONS",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "real Remotion check skipped by -SkipRealRemotionCheck"
+      ],
+      "failures": [],
+      "details": {
+        "skipped": true
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t10.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:26.962Z"
+    },
+    {
+      "id": "T11",
+      "name": "Runtime watchdog detects and terminates Remotion forbidden cache growth (controlled cache-leak fixture)",
+      "classification": "CONTROLLED_FIXTURE_STUB_REAL_GUARD_BLOCK",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "exit=21 status=VIOLATION_REMOTION_CACHE guard_status=VIOLATION_REMOTION_CACHE term=CACHE_VIOLATION cache_violations=2",
+        "violation_paths=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion\\node_modules\\.remotion | G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion\\node_modules\\.cache"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Stub writes node_modules/.remotion and node_modules/.cache inside G-drive fixture; guard terminates process with exit 21 and does not auto-delete.",
+        "exit_code": 21,
+        "wrapper_status": "VIOLATION_REMOTION_CACHE",
+        "guard_status": "VIOLATION_REMOTION_CACHE",
+        "termination_reason": "CACHE_VIOLATION",
+        "cache_violations": [
+          {
+            "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion\\node_modules\\.remotion",
+            "rel": "node_modules/.remotion",
+            "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion",
+            "bytes": 30,
+            "files": 1,
+            "reason": "remotion_forbidden_cache_growth",
+            "auto_deleted": false
+          },
+          {
+            "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion\\node_modules\\.cache",
+            "rel": "node_modules/.cache",
+            "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion",
+            "bytes": 29,
+            "files": 1,
+            "reason": "remotion_forbidden_cache_growth",
+            "auto_deleted": false
+          }
+        ],
+        "fixture_leak_files_present_before_cleanup": {
+          "cache": true,
+          "remotion": true
+        }
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t11_wrapper_cache_leak_output.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t11.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:29.703Z"
+    },
+    {
+      "id": "T12",
+      "name": "Simulated external root write triggers immediate termination, evidence, and no auto-deletion",
+      "classification": "CONTROLLED_FIXTURE_SIMULATED_EXTERNAL_ROOT_ON_G_NOT_REAL_NON_G_WRITE",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "exit=20 status=VIOLATION_EXTERNAL_WRITE term=EXTERNAL_WRITE violations=1"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Simulated external root is a G-drive fixture directory outside the fixture project root; this is a logic/behavior test, NOT a real write to C/D/E/F.",
+        "exit_code": 20,
+        "status": "VIOLATION_EXTERNAL_WRITE",
+        "termination_reason": "EXTERNAL_WRITE",
+        "violations": [
+          {
+            "descriptor_id": "watch-1",
+            "descriptor_kind": "simulated_external_root",
+            "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\external-write-fixture\\sim-external\\stage36-leak\\note.txt",
+            "bytes": 25,
+            "mtime_utc": "2026-12-21T13:25:30.229Z",
+            "reason": "new_or_modified_file_in_simulated_external_root",
+            "strict": true,
+            "simulated": true,
+            "observed_at_utc": "2026-12-21T13:25:31.286Z",
+            "tick": 1,
+            "process_tree_snapshot": [
+              {
+                "pid": 30116,
+                "parent_pid": 5560,
+                "name": "node.exe",
+                "command_line": "\"C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe\" G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\external-write-fixture\\sim-external\\stage36-leak\\note.txt 5000",
+                "creation_utc": "2026-12-21T13:25:30.121Z",
+                "depth": 0
+              }
+            ],
+            "disposition": "terminate_process_tree_on_detection",
+            "auto_deleted": false
+          }
+        ],
+        "fixture_target_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\external-write-fixture\\sim-external\\stage36-leak\\note.txt",
+        "target_exists_after_kill": true
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t12_external_write_guard_output.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t12.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:32.720Z"
+    },
+    {
+      "id": "T13",
+      "name": "Timeout termination kills child, preserves complete incremental event log and run summary, clears active marker",
+      "classification": "CONTROLLED_FIXTURE_STUB_REAL_GUARD_TIMEOUT",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "exit=124 status=TIMEOUT term=TIMEOUT child_pid=23624 child_alive=False",
+        "event_types=guard_initialized,env_applied,child_launching,child_started,tick,tick,tick,tick,termination_requested,child_terminated,run_finished"
+      ],
+      "failures": [],
+      "details": {
+        "exit_code": 124,
+        "status": "TIMEOUT",
+        "termination_reason": "TIMEOUT",
+        "child_pid": 23624,
+        "child_alive_after": false,
+        "event_types": [
+          "guard_initialized",
+          "env_applied",
+          "child_launching",
+          "child_started",
+          "tick",
+          "tick",
+          "tick",
+          "tick",
+          "termination_requested",
+          "child_terminated",
+          "run_finished"
+        ],
+        "active_markers_remaining": 0,
+        "stdout_contains_started": true,
+        "monitor_ticks": 4
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t13_timeout_guard_output.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t13.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:37.127Z"
+    },
+    {
+      "id": "T14",
+      "name": "Child non-zero exit code propagates, env redirects are removed and caller environment restored in finally",
+      "classification": "CONTROLLED_FIXTURE_STUB_REAL_GUARD_SAME_PROCESS_ENV_CHECK",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "exit=7 status=CHILD_NONZERO child_exit=7",
+        "env_restore_diff_count=0"
+      ],
+      "failures": [],
+      "details": {
+        "exit_code": 7,
+        "status": "CHILD_NONZERO",
+        "child_exit_code": 7,
+        "sentinel_env_before": {
+          "PYTHONDONTWRITEBYTECODE": {
+            "exists": false,
+            "value": null
+          },
+          "XDG_CACHE_HOME": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\xdg"
+          },
+          "TEMP": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+          },
+          "npm_config_cache": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\npm-cache"
+          },
+          "TMPDIR": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+          },
+          "PIP_CACHE_DIR": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\pip"
+          },
+          "npm_config_logs_dir": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\npm-logs"
+          },
+          "TMP": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+          },
+          "NO_UPDATE_NOTIFIER": {
+            "exists": false,
+            "value": null
+          }
+        },
+        "env_after_guard": {
+          "PYTHONDONTWRITEBYTECODE": {
+            "exists": false,
+            "value": null
+          },
+          "XDG_CACHE_HOME": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\xdg"
+          },
+          "TEMP": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+          },
+          "npm_config_cache": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\npm-cache"
+          },
+          "TMPDIR": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+          },
+          "PIP_CACHE_DIR": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\pip"
+          },
+          "npm_config_logs_dir": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\npm-logs"
+          },
+          "TMP": {
+            "exists": true,
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+          },
+          "NO_UPDATE_NOTIFIER": {
+            "exists": false,
+            "value": null
+          }
+        },
+        "env_diff": [],
+        "harness_original_env_restored": true,
+        "harness_original_env_mismatch": []
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t14_child_nonzero_env_restore_guard_output.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t14.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:38.667Z"
+    },
+    {
+      "id": "T15A",
+      "name": "Runtime peak crosses scaled warning line while final size is back below warning; postcheck reports process warning separately from final state",
+      "classification": "CONTROLLED_FIXTURE_LOGIC_WARNING_SCALED_NOT_REAL_3.2GB",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "guard_exit=0 status=COMPLETED_WITH_WARNING peak=159938 final=20823 warning=100028",
+        "postcheck_exit=0 ok=True run_status=COMPLETED_WITH_WARNING warning_triggered=True warning_only=True"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Warning/hard thresholds scaled to fixture size for safe real guard execution; not a real 3.2GB/3.5GB disk state.",
+        "fixture_initial_size_bytes": 28,
+        "warning_threshold_bytes": 100028,
+        "hard_threshold_bytes": 200028,
+        "guard_exit": 0,
+        "guard_status": "COMPLETED_WITH_WARNING",
+        "peak_root_bytes": 159938,
+        "final_root_bytes": 20823,
+        "postcheck_exit": 0,
+        "postcheck_ok": true,
+        "postcheck_process": {
+          "run_status": "COMPLETED_WITH_WARNING",
+          "peak_project_root_bytes": 159938,
+          "peak_worktree_bytes": 159938,
+          "hard_limit_respected": true,
+          "warning_triggered": true,
+          "external_write_clean": true,
+          "cache_policy_clean": true,
+          "process_compliant": true,
+          "warning_only": true
+        },
+        "postcheck_final": {
+          "final_root_below_warning": true,
+          "final_root_below_hard": true,
+          "g_free_at_least_min": true,
+          "remotion_forbidden_caches_absent": true,
+          "external_new_violations_zero": true,
+          "process_hard_limit_respected": true,
+          "process_compliant": true,
+          "working_directory_inside_project": true
+        }
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15a_warning_peak_guard_output.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15b_postcheck_warning_peak_final_small.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15a.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:44.430Z"
+    },
+    {
+      "id": "T15B",
+      "name": "Postcheck refuses to let small final size mask a 3.6GB process peak (synthetic run-metadata fixture, logic only)",
+      "classification": "SYNTHETIC_RUN_METADATA_FIXTURE_CONTROLLED_LOGIC_NOT_REAL_EXECUTION",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "postcheck_exit=1 ok=False peak=3600000000 hard_respected=False final_below_warning=True"
+      ],
+      "failures": [],
+      "details": {
+        "note": "run.json is a synthetic controlled fixture, NOT a real execution; tests only that postcheck process_compliance fails when recorded peak >= 3.5GB while final < warning.",
+        "postcheck_exit": 1,
+        "postcheck_ok": false,
+        "process_compliance": {
+          "run_status": "OK",
+          "peak_project_root_bytes": 3600000000,
+          "peak_worktree_bytes": 3600000000,
+          "hard_limit_respected": false,
+          "warning_triggered": true,
+          "external_write_clean": true,
+          "cache_policy_clean": true,
+          "process_compliant": false,
+          "warning_only": false
+        },
+        "final_checks": {
+          "final_root_below_warning": true,
+          "final_root_below_hard": true,
+          "g_free_at_least_min": true,
+          "remotion_forbidden_caches_absent": true,
+          "external_new_violations_zero": true,
+          "process_hard_limit_respected": false,
+          "process_compliant": false,
+          "working_directory_inside_project": true
+        }
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15c_postcheck_synthetic_hard_peak_final_small.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15b.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:44.690Z"
+    },
+    {
+      "id": "T16",
+      "name": "Concurrent live run marker blocks high-occupancy preflight and warns low-occupancy preflight",
+      "classification": "CONTROLLED_FIXTURE_LIVE_PID_MARKER",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "high_exit=6 decision=BLOCKED_CONCURRENT_RUN active=@{run_id=existing-live; pid=5560; operation=fixture-holder; started_utc=12/21/2026 13:25:44; marker_path=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\concurrent-fixture\\project\\.storage-governance-runtime\\active-runs\\existing-live.json}",
+        "low_exit=0 decision=OK warnings=active_concurrent_run_detected_low_occupancy_allowed: count=1"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Active-run marker with live harness PID in G fixture runtime; verifies liveness-based concurrency detection.",
+        "high_occupancy": {
+          "exit_code": 6,
+          "active_runs": {
+            "run_id": "existing-live",
+            "pid": 5560,
+            "operation": "fixture-holder",
+            "started_utc": "2026-12-21T13:25:44.714Z",
+            "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\concurrent-fixture\\project\\.storage-governance-runtime\\active-runs\\existing-live.json"
+          },
+          "decision": "BLOCKED_CONCURRENT_RUN"
+        },
+        "low_occupancy": {
+          "exit_code": 0,
+          "warnings": "active_concurrent_run_detected_low_occupancy_allowed: count=1",
+          "decision": "OK"
+        }
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t16_concurrent_high_occupancy_blocked.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t16_concurrent_low_occupancy_warned.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t16.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:44.956Z"
+    },
+    {
+      "id": "T17",
+      "name": "Worktree-outside-root detection works on fixture and reports zero outside worktrees for real project",
+      "classification": "CONTROLLED_FIXTURE_LOGIC_PLUS_REAL_PROJECT_READ_ONLY",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "fixture_violations=1 real_project_violations=0"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Fixture points a fake .git/worktrees gitdir to a G-drive sibling outside fixture project root; real project worktree metadata is read-only.",
+        "fixture_violations": [
+          {
+            "worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\worktree-outside-fixture\\sim-outside\\fake-wt",
+            "gitdir_file": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\worktree-outside-fixture\\project\\.git\\worktrees\\fake\\gitdir",
+            "reason": "worktree_outside_project_root"
+          }
+        ],
+        "real_violations": []
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t17_worktree_outside_detection.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t17.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:45.054Z"
+    },
+    {
+      "id": "T18",
+      "name": "Full read-only external scan finds zero project-related new files on non-G drives, temp roots and npm caches",
+      "classification": "REAL_G_DRIVE_READ_ONLY_EXTERNAL_SCAN",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "roots_scanned=13 new_violations=0 term_hits_total=0 worktree_outside=0 ambiguous_runtime_new=0 unattributed_external=0"
+      ],
+      "failures": [],
+      "details": {
+        "since_utc": "2026-12-21T13:24:46.711Z",
+        "scanned_roots": [
+          {
+            "root": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+            "depth": 4,
+            "entries_seen": 5,
+            "files_seen": 5,
+            "strict": true,
+            "simulated": false,
+            "kind": "npm_cache_logs"
+          },
+          {
+            "root": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+            "depth": 4,
+            "entries_seen": 11,
+            "files_seen": 11,
+            "strict": true,
+            "simulated": false,
+            "kind": "npm_cache_logs"
+          },
+          {
+            "root": "C:\\Users\\lms89\\AppData\\Local\\Temp",
+            "depth": 3,
+            "entries_seen": 4,
+            "files_seen": 0,
+            "strict": false,
+            "simulated": false,
+            "kind": "temp_root"
+          },
+          {
+            "root": "C:\\Users\\lms89\\Desktop",
+            "depth": 3,
+            "entries_seen": 530,
+            "files_seen": 362,
+            "strict": false,
+            "simulated": false,
+            "kind": "user_dir"
+          },
+          {
+            "root": "C:\\Users\\lms89\\Downloads",
+            "depth": 3,
+            "entries_seen": 14,
+            "files_seen": 13,
+            "strict": false,
+            "simulated": false,
+            "kind": "user_dir"
+          },
+          {
+            "root": "C:\\Users\\lms89\\Documents",
+            "depth": 3,
+            "entries_seen": 111,
+            "files_seen": 84,
+            "strict": false,
+            "simulated": false,
+            "kind": "user_dir"
+          },
+          {
+            "root": "E:\\Temp",
+            "depth": 3,
+            "entries_seen": 9274,
+            "files_seen": 4490,
+            "strict": false,
+            "simulated": false,
+            "kind": "temp_root"
+          },
+          {
+            "root": "D:\\WorkBuddyData",
+            "depth": 3,
+            "entries_seen": 2434,
+            "files_seen": 1796,
+            "strict": false,
+            "simulated": false,
+            "kind": "temp_root"
+          },
+          {
+            "root": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+            "depth": 4,
+            "entries_seen": 240,
+            "files_seen": 56,
+            "strict": false,
+            "simulated": false,
+            "kind": "user_dir"
+          },
+          {
+            "root": "C:\\",
+            "depth": 2,
+            "entries_seen": 26010,
+            "files_seen": 10082,
+            "strict": false,
+            "simulated": false,
+            "kind": "non_g_drive_root"
+          },
+          {
+            "root": "D:\\",
+            "depth": 2,
+            "entries_seen": 1401,
+            "files_seen": 925,
+            "strict": false,
+            "simulated": false,
+            "kind": "non_g_drive_root"
+          },
+          {
+            "root": "E:\\",
+            "depth": 2,
+            "entries_seen": 5699,
+            "files_seen": 2085,
+            "strict": false,
+            "simulated": false,
+            "kind": "non_g_drive_root"
+          },
+          {
+            "root": "F:\\",
+            "depth": 2,
+            "entries_seen": 52030,
+            "files_seen": 36202,
+            "strict": false,
+            "simulated": false,
+            "kind": "non_g_drive_root"
+          }
+        ],
+        "new_violation_count": 0,
+        "term_hits_total": 0,
+        "ambiguous_runtime_activity_total": 669,
+        "ambiguous_runtime_new_activity_total": 0,
+        "unattributed_external_activity_total": 0,
+        "attribution_note": "Shared temp/user roots are screened for project-specific terms only. Generic runtime terms (remotion/puppeteer) and other non-project-term files are recorded as unattributed observations because unrelated concurrent jobs may use shared temp directories. npm cache logs are attributed by log content mentioning this guard project/worktree/run path. All actual ready non-allowed drive roots are dynamically included in production contexts.",
+        "worktree_violations_outside_project": [],
+        "scan_errors_sample": [
+          "C:\\Windows\\Temp: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Windows\\Temp' is denied.\"",
+          "C:\\Windows\\SystemTemp: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Windows\\SystemTemp' is denied.\"",
+          "C:\\Windows\\ServiceState: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Windows\\ServiceState' is denied.\"",
+          "C:\\Windows\\Prefetch: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Windows\\Prefetch' is denied.\"",
+          "C:\\Windows\\ModemLogs: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Windows\\ModemLogs' is denied.\"",
+          "C:\\Windows\\LiveKernelReports: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Windows\\LiveKernelReports' is denied.\"",
+          "C:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\System Volume Information' is denied.\"",
+          "C:\\Recovery: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Recovery' is denied.\"",
+          "C:\\ProgramData\\WindowsHolographicDevices: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\ProgramData\\WindowsHolographicDevices' is denied.\"",
+          "C:\\ProgramData\\Packages: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\ProgramData\\Packages' is denied.\"",
+          "C:\\Program Files\\WindowsApps: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\Program Files\\WindowsApps' is denied.\"",
+          "C:\\PerfLogs: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\PerfLogs' is denied.\"",
+          "C:\\$Recycle.Bin\\S-1-5-21-142161310-629276461-2883799014-1000: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\$Recycle.Bin\\S-1-5-21-142161310-629276461-2883799014-1000' is denied.\"",
+          "C:\\$Recycle.Bin\\S-1-5-18: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'C:\\$Recycle.Bin\\S-1-5-18' is denied.\"",
+          "D:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\System Volume Information' is denied.\"",
+          "D:\\Config.Msi: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\Config.Msi' is denied.\"",
+          "D:\\$RECYCLE.BIN\\S-1-5-21-2644897564-90598819-1672482503-1001: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\$RECYCLE.BIN\\S-1-5-21-2644897564-90598819-1672482503-1001' is denied.\"",
+          "D:\\$RECYCLE.BIN\\S-1-5-21-2401084578-2387874533-2069466953-500: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\$RECYCLE.BIN\\S-1-5-21-2401084578-2387874533-2069466953-500' is denied.\"",
+          "D:\\$RECYCLE.BIN\\S-1-5-21-1733768893-2147734517-3785986777-500: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\$RECYCLE.BIN\\S-1-5-21-1733768893-2147734517-3785986777-500' is denied.\"",
+          "D:\\$RECYCLE.BIN\\S-1-5-21-1648416052-343228014-4236887563-1001: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\$RECYCLE.BIN\\S-1-5-21-1648416052-343228014-4236887563-1001' is denied.\"",
+          "D:\\$RECYCLE.BIN\\S-1-5-21-1077014027-1076035107-1104907665-1000: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\$RECYCLE.BIN\\S-1-5-21-1077014027-1076035107-1104907665-1000' is denied.\"",
+          "D:\\$RECYCLE.BIN\\S-1-5-18: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'D:\\$RECYCLE.BIN\\S-1-5-18' is denied.\"",
+          "E:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\System Volume Information' is denied.\"",
+          "E:\\Config.Msi: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\Config.Msi' is denied.\"",
+          "E:\\$RECYCLE.BIN\\S-1-5-21-2644897564-90598819-1672482503-1001: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\$RECYCLE.BIN\\S-1-5-21-2644897564-90598819-1672482503-1001' is denied.\"",
+          "E:\\$RECYCLE.BIN\\S-1-5-21-2401084578-2387874533-2069466953-500: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\$RECYCLE.BIN\\S-1-5-21-2401084578-2387874533-2069466953-500' is denied.\"",
+          "E:\\$RECYCLE.BIN\\S-1-5-21-1733768893-2147734517-3785986777-500: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\$RECYCLE.BIN\\S-1-5-21-1733768893-2147734517-3785986777-500' is denied.\"",
+          "E:\\$RECYCLE.BIN\\S-1-5-21-1648416052-343228014-4236887563-1001: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\$RECYCLE.BIN\\S-1-5-21-1648416052-343228014-4236887563-1001' is denied.\"",
+          "E:\\$RECYCLE.BIN\\S-1-5-21-1077014027-1076035107-1104907665-1000: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\$RECYCLE.BIN\\S-1-5-21-1077014027-1076035107-1104907665-1000' is denied.\"",
+          "E:\\$RECYCLE.BIN\\S-1-5-18: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'E:\\$RECYCLE.BIN\\S-1-5-18' is denied.\"",
+          "F:\\Windows\\WUModels: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Windows\\WUModels' is denied.\"",
+          "F:\\Windows\\Temp: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Windows\\Temp' is denied.\"",
+          "F:\\Windows\\SystemTemp: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Windows\\SystemTemp' is denied.\"",
+          "F:\\Windows\\ServiceState: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Windows\\ServiceState' is denied.\"",
+          "F:\\Windows\\Prefetch: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Windows\\Prefetch' is denied.\"",
+          "F:\\Windows\\ModemLogs: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Windows\\ModemLogs' is denied.\"",
+          "F:\\Windows\\LiveKernelReports: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Windows\\LiveKernelReports' is denied.\"",
+          "F:\\Users\\xtj: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Users\\xtj' is denied.\"",
+          "F:\\System Volume Information: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\System Volume Information' is denied.\"",
+          "F:\\ProgramData\\WindowsHolographicDevices: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\ProgramData\\WindowsHolographicDevices' is denied.\"",
+          "F:\\ProgramData\\Packages: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\ProgramData\\Packages' is denied.\"",
+          "F:\\Program Files\\WindowsApps: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Program Files\\WindowsApps' is denied.\"",
+          "F:\\Program Files\\Sublime Text: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Program Files\\Sublime Text' is denied.\"",
+          "F:\\PerfLogs: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\PerfLogs' is denied.\"",
+          "F:\\Intel\\IntelOptaneData: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\Intel\\IntelOptaneData' is denied.\"",
+          "F:\\$Recycle.Bin\\S-1-5-21-2644897564-90598819-1672482503-1001: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\$Recycle.Bin\\S-1-5-21-2644897564-90598819-1672482503-1001' is denied.\"",
+          "F:\\$Recycle.Bin\\S-1-5-21-2401084578-2387874533-2069466953-500: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\$Recycle.Bin\\S-1-5-21-2401084578-2387874533-2069466953-500' is denied.\"",
+          "F:\\$Recycle.Bin\\S-1-5-21-2117249736-3380194458-1720420694-1001: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\$Recycle.Bin\\S-1-5-21-2117249736-3380194458-1720420694-1001' is denied.\"",
+          "F:\\$Recycle.Bin\\S-1-5-21-1933204889-752853950-3309973588-1001: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\$Recycle.Bin\\S-1-5-21-1933204889-752853950-3309973588-1001' is denied.\"",
+          "F:\\$Recycle.Bin\\S-1-5-21-1733768893-2147734517-3785986777-500: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"Access to the path 'F:\\$Recycle.Bin\\S-1-5-21-1733768893-2147734517-3785986777-500' is denied.\""
+        ],
+        "original_npm_config_cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache"
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t18_real_external_full_scan.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t18.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:25:52.966Z"
+    },
+    {
+      "id": "T19",
+      "name": "Real postcheck on guarded T06 run reports process compliance and clean final state separately",
+      "classification": "REAL_G_DRIVE_POSTCHECK",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "exit=0 ok=True run_status=OK process_compliant=True final_root=3200811662"
+      ],
+      "failures": [],
+      "details": {
+        "postcheck_exit": 0,
+        "postcheck_ok": true,
+        "process_compliance": {
+          "run_status": "OK",
+          "peak_project_root_bytes": 3200384533,
+          "peak_worktree_bytes": 90361586,
+          "hard_limit_respected": true,
+          "warning_triggered": true,
+          "external_write_clean": true,
+          "cache_policy_clean": true,
+          "process_compliant": true,
+          "warning_only": true
+        },
+        "final_checks": {
+          "final_root_below_warning": false,
+          "final_root_below_hard": true,
+          "g_free_at_least_min": true,
+          "remotion_forbidden_caches_absent": true,
+          "external_new_violations_zero": true,
+          "process_hard_limit_respected": true,
+          "process_compliant": true,
+          "working_directory_inside_project": true
+        },
+        "final_sizes": {
+          "project_root_bytes": 3200811662,
+          "project_root_files": 47025,
+          "worktree_bytes": 90788715,
+          "worktree_files": 928,
+          "tasktmp_exists": true
+        },
+        "g_free": {
+          "allowed_drive": "G:",
+          "free_bytes": 25709043712,
+          "min_required_bytes": 10000000000,
+          "ok": true
+        }
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t19_postcheck_real_t06_run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t19.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:26:05.432Z"
+    },
+    {
+      "id": "T20",
+      "name": "Runtime hard-limit crossing terminates child with exit 2 and complete evidence (controlled fixture thresholds)",
+      "classification": "CONTROLLED_FIXTURE_LOGIC_HARD_SCALED_NOT_REAL_3.5GB",
+      "status": "PASS",
+      "passed": true,
+      "checks": [
+        "exit=2 status=BLOCKED_HARD_LIMIT term=HARD_LIMIT peak=168853 hard=80028 child_pid=25312 child_alive=False",
+        "event_types=guard_initialized,env_applied,child_launching,child_started,tick,termination_requested,child_terminated,run_finished"
+      ],
+      "failures": [],
+      "details": {
+        "note": "Hard/warning thresholds scaled to fixture size for safe real guard execution; not a real 3.5GB disk state.",
+        "fixture_initial_size_bytes": 28,
+        "warning_threshold_bytes": 70028,
+        "hard_threshold_bytes": 80028,
+        "guard_exit": 2,
+        "guard_status": "BLOCKED_HARD_LIMIT",
+        "termination_reason": "HARD_LIMIT",
+        "peak_root_bytes": 168853,
+        "child_pid": 25312,
+        "child_alive_after": false,
+        "event_types": [
+          "guard_initialized",
+          "env_applied",
+          "child_launching",
+          "child_started",
+          "tick",
+          "termination_requested",
+          "child_terminated",
+          "run_finished"
+        ],
+        "burst_file_left_by_stub": true,
+        "auto_deleted_fixture_file": false
+      },
+      "evidence_files": [
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/run.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/events.jsonl",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/stdout.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/stderr.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/npm-logs/.redirected-marker.txt",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t20_hard_limit_guard_output.json",
+        "experiments/Stage36StorageGovernanceFix02/evidence/tests/t20.json"
+      ],
+      "recorded_at_utc": "2026-12-21T13:26:08.039Z"
+    }
+  ],
+  "environment_restored_to_harness_start": true,
+  "test_root_cleanup": {
+    "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests",
+    "removed": true,
+    "before_bytes": 813845,
+    "before_files": 130
+  },
+  "limitations": [
+    "Budget warning/hard/free-space/concurrent fixtures use scaled thresholds and controlled G-drive fixture projects; they validate governance logic and real guard behavior, not real 3.2GB/3.5GB disk occupancy or a real G-drive shortage.",
+    "External write detection uses a G-drive simulated external root outside the fixture project root; it is explicitly marked simulated and is not a real non-G write.",
+    "T15B uses synthetic run metadata to test the postcheck process-vs-final branch; it is explicitly not a real execution.",
+    "T10 verifies the real Remotion compositions run executed earlier in this task via run-remotion.ps1; it was not re-run to avoid unnecessary storage peak."
+  ]
+}

@@ -1,0 +1,2395 @@
+{
+  "schema": "stage36.storage_governance.evidence_manifest.v2",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+  "repository": "xtjxtj-qwe/ai-animation-3d-film-knowledge-base",
+  "baseline_branch": "audit/stage36-storage-governance-fix-01",
+  "baseline_sha": "72ff78b586df5acc10b9a6ad9d3434c127c0fde1",
+  "task_branch": "audit/stage36-storage-governance-fix-02",
+  "generated_at_utc": "2026-12-21T14:03:12.892Z",
+  "hash_basis": "SHA-256 over raw on-disk file bytes as read by Get-FileHash; bytes_on_disk = FileInfo.Length; NO LF/CRLF normalization. Delivery .gitattributes uses * -text to prevent EOL conversion.",
+  "manifest_self_excluded": true,
+  "manifest_self_path": "experiments/Stage36StorageGovernanceFix02/EVIDENCE_MANIFEST.json",
+  "manifest_self_note": "EVIDENCE_MANIFEST.json does not list/hash itself (self-referential hash impossible); every other file changed or added by this task relative to baseline is listed. Do not modify any listed file after this manifest is generated.",
+  "file_count": 294,
+  "total_bytes_on_disk": 5919176,
+  "final_test_summary": {
+    "total": 40,
+    "passed": 40,
+    "failed": 0,
+    "skipped": 0,
+    "source": "experiments/Stage36StorageGovernanceFix02/evidence/tests/governance_tests_results.json"
+  },
+  "verification_summary": {
+    "entry_count": 294,
+    "status_counts": {
+      "FINAL_DELIVERABLE_DOC": 10,
+      "FINAL_PASS_40_OF_40": 2,
+      "FINAL_PASS_40_OF_40_RAW_LOG": 1,
+      "FINAL_POSTCHECK_OK_SNAPSHOT": 1,
+      "FINAL_TEST_EVIDENCE_HASHED": 240,
+      "FINAL_TOOL_DOC": 1,
+      "HASHED_CLEANUP_RECORD": 1,
+      "HISTORICAL_CHECK_15_OF_15_PASS_AT_AUDIT_TIME": 1,
+      "HISTORICAL_FAILURE_PRESERVED_NOT_PASS": 12,
+      "REAL_REMOTION_RUN_VERIFIED_T10_PASS": 9,
+      "USED_TO_GENERATE_MANIFEST": 1,
+      "VERIFIED_BY_FINAL_HARNESS_40_OF_40": 14,
+      "VERIFIED_HISTORICAL_CHECK_15_OF_15": 1
+    },
+    "note": "verification_status describes the evidence role; PASS/FAIL conclusions are defined in README.md and report documents. Historical failure archives are intentionally preserved and NOT counted as PASS tests."
+  },
+  "files": [
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/.gitattributes",
+      "bytes_on_disk": 7,
+      "sha256": "2b4a36b3152af89c2af116c71c13e3d20ee2acb0c8cbc4b468d8e2d388727ae0",
+      "purpose": "禁止 Git EOL 转换（* -text），保持证据文件原始磁盘字节用于 SHA-256 校验",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/CAPACITY_BUDGET_DESIGN.md",
+      "bytes_on_disk": 12829,
+      "sha256": "629e927c71dac855d4d9d7e461abf4736ce86740f40e85cecb4a6c3bbb649b09",
+      "purpose": "WP-02 强制预算、8 类模板、渲染公式、阈值与决策设计",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/CAPACITY_BUDGET_TEST_REPORT.md",
+      "bytes_on_disk": 11166,
+      "sha256": "21e6bb60d4593a714726c7937f0b387282a34fc01263394c3adfdaad2bdf7b11",
+      "purpose": "预算负向/边界/审批/小写入/快速写入终止测试证据报告",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/CROSS_DISK_GUARD_DESIGN.md",
+      "bytes_on_disk": 11546,
+      "sha256": "5084d2d702bdadab06cea5f9584dc991dce73a85df38b51a3506acfd857a55fc",
+      "purpose": "WP-01 跨盘防护设计：启动前约束/运行期监控/结束后审计三能力架构",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/CROSS_DISK_MONITORING_REPORT.md",
+      "bytes_on_disk": 10881,
+      "sha256": "5a6dcdfbda0aa9c167d7b1270ce695bcd8ed23d4edbc8adc7a347452649711a8",
+      "purpose": "跨盘监控测试结果、真实只读扫描、模拟夹具与覆盖缺口报告",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/cleanup_manifest.json",
+      "bytes_on_disk": 2317,
+      "sha256": "82709691be8e81745a54ee5eebb26784619861b029447241efc0508d23bbfd91",
+      "purpose": "本轮自建临时/尝试/运行目录清理清单（只清理归属明确对象）",
+      "generated_by": "agent-generated cleanup record after archive",
+      "verification_status": "HASHED_CLEANUP_RECORD"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/historical_protection_check.json",
+      "bytes_on_disk": 11055,
+      "sha256": "0dff3212b465f6b7b33c6e8b2503e368bedb350001213f1ec50e9b321cc1fecb",
+      "purpose": "独立历史保护核验 JSON（本地+远程 refs/GAP/package/worktree/变更范围）",
+      "generated_by": "tools/storage-governance/tests/check-historical-protection.ps1 -OutputJson",
+      "verification_status": "HISTORICAL_CHECK_15_OF_15_PASS_AT_AUDIT_TIME"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/browser-cache/.redirected-marker",
+      "bytes_on_disk": 52,
+      "sha256": "66f8cd8f461c7a80d0ccff64b8d7a52d921e286f603e90720e2e78022aaf1a5f",
+      "purpose": "真实 Remotion compositions 运行证据副本（run.json/events/stdout/stderr）",
+      "generated_by": "run-remotion.ps1 -Action compositions (run remotion-compositions-fix02-real-02) copied into evidence",
+      "verification_status": "REAL_REMOTION_RUN_VERIFIED_T10_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/cache/.redirected-marker",
+      "bytes_on_disk": 61,
+      "sha256": "f769f6a79de85912c740ab0116a439f2f6888a89ad991750eac4a5098de42eac",
+      "purpose": "真实 Remotion compositions 运行证据副本（run.json/events/stdout/stderr）",
+      "generated_by": "run-remotion.ps1 -Action compositions (run remotion-compositions-fix02-real-02) copied into evidence",
+      "verification_status": "REAL_REMOTION_RUN_VERIFIED_T10_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/logs/events.jsonl",
+      "bytes_on_disk": 21087,
+      "sha256": "ccf2fa6025ddebc26dcb21714a7f1948bd47cf630cbd1009e17283c1ae83f2f4",
+      "purpose": "真实 Remotion compositions 运行证据副本（run.json/events/stdout/stderr）",
+      "generated_by": "run-remotion.ps1 -Action compositions (run remotion-compositions-fix02-real-02) copied into evidence",
+      "verification_status": "REAL_REMOTION_RUN_VERIFIED_T10_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/npm-cache/.redirected-marker",
+      "bytes_on_disk": 55,
+      "sha256": "06a19f28ecdc5494bd0472a9dffae62c605d9b70881cd8c7fd6e57e15e92d402",
+      "purpose": "真实 Remotion compositions 运行证据副本（run.json/events/stdout/stderr）",
+      "generated_by": "run-remotion.ps1 -Action compositions (run remotion-compositions-fix02-real-02) copied into evidence",
+      "verification_status": "REAL_REMOTION_RUN_VERIFIED_T10_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/npm-logs/.redirected-marker",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "真实 Remotion compositions 运行证据副本（run.json/events/stdout/stderr）",
+      "generated_by": "run-remotion.ps1 -Action compositions (run remotion-compositions-fix02-real-02) copied into evidence",
+      "verification_status": "REAL_REMOTION_RUN_VERIFIED_T10_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/run.json",
+      "bytes_on_disk": 53203,
+      "sha256": "e3778886122b3d3535129487bea392bb07281d15eb6c54a157b2f165fd0b3d76",
+      "purpose": "真实 Remotion compositions 运行证据副本（run.json/events/stdout/stderr）",
+      "generated_by": "run-remotion.ps1 -Action compositions (run remotion-compositions-fix02-real-02) copied into evidence",
+      "verification_status": "REAL_REMOTION_RUN_VERIFIED_T10_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/temp/.redirected-marker",
+      "bytes_on_disk": 47,
+      "sha256": "2642a3a24192132519c76e9e31874ed8061f2b71f67e6bf0bdc40c10fd8cf930",
+      "purpose": "真实 Remotion compositions 运行证据副本（run.json/events/stdout/stderr）",
+      "generated_by": "run-remotion.ps1 -Action compositions (run remotion-compositions-fix02-real-02) copied into evidence",
+      "verification_status": "REAL_REMOTION_RUN_VERIFIED_T10_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/tools-cache/.redirected-marker",
+      "bytes_on_disk": 49,
+      "sha256": "6714c76801cf3dc92b12aab9ffa051432b47877c5890cdbd3936a4faddaf15a7",
+      "purpose": "真实 Remotion compositions 运行证据副本（run.json/events/stdout/stderr）",
+      "generated_by": "run-remotion.ps1 -Action compositions (run remotion-compositions-fix02-real-02) copied into evidence",
+      "verification_status": "REAL_REMOTION_RUN_VERIFIED_T10_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions.json",
+      "bytes_on_disk": 58329,
+      "sha256": "75faadad0b063a72abf08e0763b9129d606165b4f1b68729266ce95625be0b92",
+      "purpose": "真实 Remotion compositions 关键配置/结果摘要证据",
+      "generated_by": "captured from run remotion-compositions-fix02-real-02",
+      "verification_status": "REAL_REMOTION_RUN_VERIFIED_T10_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/storage/final_postcheck.json",
+      "bytes_on_disk": 57167,
+      "sha256": "9a951df47a99515e9df9bdea0394f6701e30011fab20261041aa0e625dca7d34",
+      "purpose": "最终真实项目 storage-postcheck 审计快照与外部只读扫描",
+      "generated_by": "tools/storage-governance/storage-postcheck.ps1 -Operation final_project_audit -OutputJson",
+      "verification_status": "FINAL_POSTCHECK_OK_SNAPSHOT"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_05_six_failures_T22_T24_T31_T36_T37_T38_raw.zip",
+      "bytes_on_disk": 429202,
+      "sha256": "62090171e45f7a70309c64d67d92071bf1f7e754923612da977106f614dead0a",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_05_six_failures_T22_T24_T31_T36_T37_T38_results.json",
+      "bytes_on_disk": 145402,
+      "sha256": "65d82ba69c316701c72610e617745b740a5a5357510d23e4a2223ab4f2ea36c6",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_05_six_failures_T22_T24_T31_T36_T37_T38_run.txt",
+      "bytes_on_disk": 7462,
+      "sha256": "6d46bbf4fc81254a68dff79fce3d0b38eed679355c55154af0ebe2f4b31c14fa",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_06_one_failure_T38_runid_exists_raw.zip",
+      "bytes_on_disk": 413941,
+      "sha256": "8ea28f338fa61a04463d1ba695c497f05122fdd7889513c83496facaaa65d48b",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_06_one_failure_T38_runid_exists_results.json",
+      "bytes_on_disk": 162959,
+      "sha256": "dd84fa7094c26fa558f219c4a23da3c82ded54c9461cc97c1265cb6be840f5c0",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_06_one_failure_T38_runid_exists_run.txt",
+      "bytes_on_disk": 7338,
+      "sha256": "04587f24c9b1335e0dadb388bb66faccefa73e1e0328212d0c9aa7117e7d51f6",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_07_one_failure_T38_empty_stderr_Length_raw.zip",
+      "bytes_on_disk": 440099,
+      "sha256": "ed4fdecf898984ecab4d9b5b5e1bd32cde3b73496d5e0f66e44f52b79c1566b5",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_07_one_failure_T38_empty_stderr_Length_results.json",
+      "bytes_on_disk": 161363,
+      "sha256": "5ccd7bdb53179481f54d81951e3f10e04177776238667c36b2f17d0a732de806",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/attempt_07_one_failure_T38_empty_stderr_Length_run.txt",
+      "bytes_on_disk": 7002,
+      "sha256": "498171e2a38a7e5230fbde12046d959bf2ed887289913cbbdbe8996102621b9f",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/previous_attempt_T07_warning_status_failure_raw.zip",
+      "bytes_on_disk": 189993,
+      "sha256": "239e7937580dcdbd54cc0745d1e20b1f771960d9ade5802fe067afa09422a053",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/previous_attempt_T07_warning_status_failure_results.json",
+      "bytes_on_disk": 69482,
+      "sha256": "1f0b767d7d3e240610b37739b4cf25d5ffdbc46efc08f634adc6bfe0e9a13a60",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/test_attempt_failures/previous_attempt_T07_warning_status_failure_run.txt",
+      "bytes_on_disk": 3936,
+      "sha256": "b8dc07445dd4099982d942fa2e578f756620a9fefc07bed97cd627a2cb683dd6",
+      "purpose": "历史失败/中途测试尝试原始记录归档（不伪装为 PASS）",
+      "generated_by": "archived from prior failed or superseded FIX-02 test attempts before cleanup",
+      "verification_status": "HISTORICAL_FAILURE_PRESERVED_NOT_PASS"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/governance_tests_results.json",
+      "bytes_on_disk": 169725,
+      "sha256": "fef7ce9109d43293de460098b7b74959012beeee6e98117ef172c52cdf39664e",
+      "purpose": "最终全量测试结果 JSON（total=40 passed=40 failed=0）",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 final full run",
+      "verification_status": "FINAL_PASS_40_OF_40"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/governance_tests_run.txt",
+      "bytes_on_disk": 7116,
+      "sha256": "fdfdca52e2e046173d79beda0f5379925acd6d9743d336cfaa1d77a3f7dc2244",
+      "purpose": "最终全量测试控制台原始输出",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 final full run stdout/stderr capture",
+      "verification_status": "FINAL_PASS_40_OF_40_RAW_LOG"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/remotion-compositions-real-01/events.jsonl",
+      "bytes_on_disk": 21087,
+      "sha256": "ccf2fa6025ddebc26dcb21714a7f1948bd47cf630cbd1009e17283c1ae83f2f4",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/remotion-compositions-real-01/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/remotion-compositions-real-01/run.json",
+      "bytes_on_disk": 53203,
+      "sha256": "e3778886122b3d3535129487bea392bb07281d15eb6c54a157b2f165fd0b3d76",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/remotion-compositions-real-01/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/remotion-compositions-real-01/stdout.txt",
+      "bytes_on_disk": 1478,
+      "sha256": "a2b7813c9e5ba11c5b2cf1acba1c04dd157ce0dbdcf3cec8aadda047f2c1f14f",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/events.jsonl",
+      "bytes_on_disk": 14705,
+      "sha256": "bfd194192a49d5d58372d2851a1b3c316745ef4158558f6c3a73dbcfca16392e",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/run.json",
+      "bytes_on_disk": 53192,
+      "sha256": "286b7c8853a53bc1c4653cbea36cf3259c2c592c541d0937e9c54ef9abcd608c",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t06-env-redirect/stdout.txt",
+      "bytes_on_disk": 3037,
+      "sha256": "457f6376abefe66fdfcd6a8a003ce57dfda6f928faff1dca29ec66ea1b17257f",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/events.jsonl",
+      "bytes_on_disk": 15393,
+      "sha256": "ca9bb9e6a141e2e4325a243bf237164375e601fae575743f2ea95e968beb7a0b",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/npm-logs/2026-12-21T13_50_44_866Z-debug-0.log.txt",
+      "bytes_on_disk": 1750,
+      "sha256": "9a87a832be96a927f24fb35c325afc9f1ae122b20f138fd68fbe680217a7e990",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/run.json",
+      "bytes_on_disk": 53118,
+      "sha256": "10d0c2fa1486b38bd3d6f405f159fe90f8b0c35a4295ff81bb9b5f00254e4592",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t07-real-npm-cache-redirect/stdout.txt",
+      "bytes_on_disk": 194,
+      "sha256": "80c7219172f3464ef8050c504a29b573987ab4ff2b4e76e6fe3d558ae158808b",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/events.jsonl",
+      "bytes_on_disk": 17399,
+      "sha256": "dc448eef74dccc2a1830896d9906ed8d4becd1f6aa15239186e6b9fd82974e59",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/run.json",
+      "bytes_on_disk": 35690,
+      "sha256": "99da1e6a7fc6f613b46d8cde6e1cebfcc0bbd2e6a3f60bab6d52341b997b8613",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-compositions-config/stdout.txt",
+      "bytes_on_disk": 1735,
+      "sha256": "d94aa5c9521539dfdb946fa997d0f257da337297106835fe998d2248bb9784f8",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/events.jsonl",
+      "bytes_on_disk": 17647,
+      "sha256": "6456ecf4f2fb5cff638119f66fb884946e2c108f999bd2178414e67114c97a3d",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/run.json",
+      "bytes_on_disk": 36720,
+      "sha256": "70831a01a677b7502562b1958f9b6e4f76ee4449beac37b0b68090fa0db1ed30",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t08-remotion-render-config/stdout.txt",
+      "bytes_on_disk": 1761,
+      "sha256": "9a387adb42d9a7ad5eda8156a82111afd6d1ad0947d19c5d82fc2a71380cae57",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/events.jsonl",
+      "bytes_on_disk": 19558,
+      "sha256": "4a73bd861d2ba07dbccf77513dcf12c69f38ffee33a9db1b6507ed7c332e176f",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/run.json",
+      "bytes_on_disk": 37935,
+      "sha256": "d1a43fc696ea985da7fcceb90e9c5ed198821da512feabee63210f862b08845c",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t11-remotion-cache-leak/stdout.txt",
+      "bytes_on_disk": 29,
+      "sha256": "95ee55de9b15914c1e5b535cdd7ee0e529a262427dfdd60cbcc7c23d539fc47b",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/events.jsonl",
+      "bytes_on_disk": 19737,
+      "sha256": "dbe00bd80fab3387058ad5238956ae6a9f370990b62f05f094da0f563640f1a0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/run.json",
+      "bytes_on_disk": 37807,
+      "sha256": "484f43d25875d83305dc99dc50b644627938871dc5b83ca30c2c0b78882b99ad",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t12-simulated-external-write/stdout.txt",
+      "bytes_on_disk": 197,
+      "sha256": "85671aeb50f4f65812c9702eb8d83ad5c5f38b83224512a97cd19d5b951ee634",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/events.jsonl",
+      "bytes_on_disk": 17803,
+      "sha256": "9c5966d6e13da361d608e6a56e7071e22bf7e37310af610192dab36fe5edff77",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/run.json",
+      "bytes_on_disk": 33566,
+      "sha256": "a3f95d2f50c73962e48c0fb4292583777aafd25263cd32360599728f4ec12b2e",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t13-timeout-log/stdout.txt",
+      "bytes_on_disk": 66,
+      "sha256": "ca5eeb8a80747bf53069a50979421d4c36210418bc842e21aab07595f44f2824",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/events.jsonl",
+      "bytes_on_disk": 17732,
+      "sha256": "c4e78b5b07411f57cdc5d01954992b1c6ed6879057ec48e4008db72a60ef8d1c",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/run.json",
+      "bytes_on_disk": 37208,
+      "sha256": "5b6215499d0df3d1c8b55d2793113179a5364151844f4c21af3f6b5e66244f17",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/stderr.txt",
+      "bytes_on_disk": 37,
+      "sha256": "ee904ea419eaf351f8cdcc0c260df94204aed9213c15f62481fc3f1532e93780",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t14-child-nonzero-env-restore/stdout.txt",
+      "bytes_on_disk": 17,
+      "sha256": "8053e32c559428cc6ae3149b5831c892122d0e79b7c43840ed60956fd293cdc5",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/events.jsonl",
+      "bytes_on_disk": 20237,
+      "sha256": "a2ead98d379e1d0254d0bb7f880dc48ebd3c8e0d866cc15f530372d36a3bac61",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/run.json",
+      "bytes_on_disk": 35055,
+      "sha256": "f8a0dc76a2f70d3f78574a473a7dc4d22e8ffebb3d7526d19cd309e25eb2f38a",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t15-warning-peak-final-small/stdout.txt",
+      "bytes_on_disk": 225,
+      "sha256": "269270591b6f72cfa8d8fa34672dce8746ad37552e63493cd0f2322bf76e6209",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/events.jsonl",
+      "bytes_on_disk": 18002,
+      "sha256": "d963442364e3dee2e3cb904b16191d385106d553756ecae6b7fd745664635d50",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/run.json",
+      "bytes_on_disk": 34899,
+      "sha256": "1046bb4d6763552b96bec477ca437ad970079605d4418ee653b6ec0091985ddd",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t20-hard-limit-block/stdout.txt",
+      "bytes_on_disk": 189,
+      "sha256": "849fd41afd5d057cdf6cdca303d24bea1f38dbcdb0ca1f454b0e05eeb46ec36c",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t23-shared-keyword/events.jsonl",
+      "bytes_on_disk": 19394,
+      "sha256": "2c176d1f176a954ac51bfe0d5c7ee1e64087b60414480be1fb8ef1f4dd4899ce",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t23-shared-keyword/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t23-shared-keyword/run.json",
+      "bytes_on_disk": 37798,
+      "sha256": "1bfc6155672d64354f02f7e8eec742a723966fc35c1256a6a18a8d647853f977",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t23-shared-keyword/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t23-shared-keyword/stdout.txt",
+      "bytes_on_disk": 202,
+      "sha256": "4671bb201fd55cda6607d8bf6c7517cf3034f7645048320484358277973fd72a",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t24-strict-no-keyword/events.jsonl",
+      "bytes_on_disk": 19535,
+      "sha256": "369f5adfbe3763dfe9e4584ccbbc34b6ef7a707d45b9537a234667547cfb4272",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t24-strict-no-keyword/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t24-strict-no-keyword/run.json",
+      "bytes_on_disk": 37567,
+      "sha256": "3ceb4996c497a7400a53c34b2ca8b43b10556322f2cb51d5b395d38ba74f3b9c",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t24-strict-no-keyword/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t24-strict-no-keyword/stdout.txt",
+      "bytes_on_disk": 196,
+      "sha256": "5abeb90c8922e7c7f2ec4ec24b4b2fb0f6abd1ab116af1b11edba0c1871ac72d",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t25-shared-unattributed/events.jsonl",
+      "bytes_on_disk": 17851,
+      "sha256": "9eb30eea161507f140d1565ff428fb3f28af0419fa7c40370041d35b44d8d724",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t25-shared-unattributed/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t25-shared-unattributed/run.json",
+      "bytes_on_disk": 36353,
+      "sha256": "46715039c6f6bed3e1abebfb2f9da1e019cd94fbd199ca244b3ea4eaf2549428",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t25-shared-unattributed/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t25-shared-unattributed/stdout.txt",
+      "bytes_on_disk": 218,
+      "sha256": "110843b237fc97039a0438f5c8f7b261eb822e04019324cb81bdeb441a7afe4e",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/events.jsonl",
+      "bytes_on_disk": 19386,
+      "sha256": "3b16711f424a317e756c8ffe26ee93fa9a8f40d9ea5a5a2622f95e037513cbbf",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/run.json",
+      "bytes_on_disk": 36719,
+      "sha256": "ce53f0ed4f27372c522dfd1d7d556ed1c9ac76a61d02ad512c14b9d24b4d7c22",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t26-unrelated-process/stdout.txt",
+      "bytes_on_disk": 66,
+      "sha256": "ca5eeb8a80747bf53069a50979421d4c36210418bc842e21aab07595f44f2824",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t27-child-external-write/events.jsonl",
+      "bytes_on_disk": 20819,
+      "sha256": "ed4ea47f3feca76bd86874dd972a9bad219450b6eeedbf353e2d5e25916178ed",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t27-child-external-write/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t27-child-external-write/run.json",
+      "bytes_on_disk": 39215,
+      "sha256": "33b250cc7ae8ba29386ec9d0f1cdb14f2ecad05652d24265b2ad9a8344ba952b",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t27-child-external-write/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t27-child-external-write/stdout.txt",
+      "bytes_on_disk": 233,
+      "sha256": "a4a9b50663e06eff269481ebf45635f134a61ce519c617ac89e10e34b2bda8ca",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t28-detached-child/events.jsonl",
+      "bytes_on_disk": 18504,
+      "sha256": "84dfdadbd39d3dc5b7a6ced1c2a54bc55c7349de0b8e300874111c45a4d64ed3",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t28-detached-child/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t28-detached-child/run.json",
+      "bytes_on_disk": 34953,
+      "sha256": "af8327bbfc6211ae20448b675da4b2d4491322e82ae8c43ec7d19b521df9e67f",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t28-detached-child/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t28-detached-child/stdout.txt",
+      "bytes_on_disk": 53,
+      "sha256": "a724befa6453b0012804ea892dfedee29f2fc1394548ded90d24e96265789fb0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-delete/events.jsonl",
+      "bytes_on_disk": 18386,
+      "sha256": "3917dcb1c586239f9e76e4782d66f86765a6de5038dcbb2503efc0619c43b5ac",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-delete/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-delete/run.json",
+      "bytes_on_disk": 36128,
+      "sha256": "a9cc8f662efc8ff41a43f7fff851c50fdb1af21685958dd5276c1ffd49c487d5",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-delete/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-delete/stdout.txt",
+      "bytes_on_disk": 192,
+      "sha256": "b00942155195c3a69d3ef704ae1c625ad6928b13b73d7c877c8baf87573b807c",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-replacefile/events.jsonl",
+      "bytes_on_disk": 19267,
+      "sha256": "b7f022836d4b52a2926a19698fb5475212e7c4d6156ebb71360190e9b7a6a2a8",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-replacefile/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-replacefile/run.json",
+      "bytes_on_disk": 37203,
+      "sha256": "54808e9c4c9c64edeb900f60ac570034771350b482ad88a7fb56c0b9d559236b",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-replacefile/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t29-monitor-replacefile/stdout.txt",
+      "bytes_on_disk": 202,
+      "sha256": "4cff61e20bbb37dcb55d9f3febe1ab295ac995c5b4d4eed1bf12d91125c3d63d",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-render-formula/events.jsonl",
+      "bytes_on_disk": 17205,
+      "sha256": "1994bc890e69c6dee3c1586a6b12ec840be128ad91f431b98d531a71d4c10e93",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-render-formula/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-render-formula/run.json",
+      "bytes_on_disk": 36117,
+      "sha256": "edfba9ac1d922a740f417c87a8945816ba7cd13c74d28cc1cd906e7882567dec",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-render-formula/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-render-formula/stdout.txt",
+      "bytes_on_disk": 1709,
+      "sha256": "068fdf1a8bc0467d59cf50e7a517d69062a3d17530d0a468ff6e24e898767f4c",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-still-formula/events.jsonl",
+      "bytes_on_disk": 17155,
+      "sha256": "3032797d0793e56eb9520eae5987b828ee39919f07459557c95081f4d58b09bc",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-still-formula/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-still-formula/run.json",
+      "bytes_on_disk": 36061,
+      "sha256": "77b38be281e0e10a09f878812fa9b213333b6cd3071a7825cf6932b48d3c6e7c",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-still-formula/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t34-still-formula/stdout.txt",
+      "bytes_on_disk": 1699,
+      "sha256": "eed0e0d3c75bb10f99dd54018043874b1f0650f2ce51616d86136a45477e4fc3",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/events.jsonl",
+      "bytes_on_disk": 17257,
+      "sha256": "6d9abf488809a4fcda7a9f73e827c17f3e9972a46c838a36ad2ae74fe03d4618",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/run.json",
+      "bytes_on_disk": 34796,
+      "sha256": "a08c71a5367494ac87ebb48161ef456e6ebe3c5a71040c87f9bae4859fc9991c",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/stdout.txt",
+      "bytes_on_disk": 205,
+      "sha256": "853f180f2316b2f883bf7db09f2037358668f5098b42e8dc157f9d06952c5464",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t37-hard-child-tree/events.jsonl",
+      "bytes_on_disk": 18577,
+      "sha256": "983c7de8fd43395343437c2b78841cda61955c197993c86b1af31981fcb8f9f8",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t37-hard-child-tree/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t37-hard-child-tree/run.json",
+      "bytes_on_disk": 35899,
+      "sha256": "b7663285ed7f0aa7a17071a02159739de87d4396bcd4dd660c7fbb6a33b40a33",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t37-hard-child-tree/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t37-hard-child-tree/stdout.txt",
+      "bytes_on_disk": 58,
+      "sha256": "4c16b83e333b1370ec833528ba6b28dd49b5040197d5a185e00d2e7aeecbbf36",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/events.jsonl",
+      "bytes_on_disk": 15298,
+      "sha256": "ee30e333e856424763c272b0011984d0caacf5c6400953978a0c787477e6b114",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/run.json",
+      "bytes_on_disk": 49168,
+      "sha256": "201a0dba379c47fd4801117a58f825d75546f459c2b8d56a8ecf10ac850c375e",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-blender-entry-real-v2/stdout.txt",
+      "bytes_on_disk": 108,
+      "sha256": "4901794c18e80e46e67c884d928d79814465b0c178e0fbd361fdc1160f7d7f73",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/events.jsonl",
+      "bytes_on_disk": 14883,
+      "sha256": "b56bcc6059106363bcdc931696e16d660bc6061d7f538bfbd3e0ed0c0f68c80f",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/npm-logs/.redirected-marker.txt",
+      "bytes_on_disk": 58,
+      "sha256": "ed64b4963665b04c98b45a3cc5dd1e283958b60f2cc78a9254198582d1b761b0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/run.json",
+      "bytes_on_disk": 48921,
+      "sha256": "3dd89d2b069b8da9e4453dbe0e0db0af3c601cf6454b6b5506716bf5295205e0",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/stderr.txt",
+      "bytes_on_disk": 0,
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t38-powershell-entry-real-v2/stdout.txt",
+      "bytes_on_disk": 13,
+      "sha256": "d038b474884aed0c114f4747152f639a3f9dd128db62ae628675a8973fba0469",
+      "purpose": "受控/真实 guard 运行证据（run.json/events.jsonl/stdout/stderr/run 目录副本）",
+      "generated_by": "tools/storage-governance/run-guard.ps1 or run-remotion.ps1 via run-governance-tests.ps1 / real compositions run, copied into evidence",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t01_preflight_g_drive.json",
+      "bytes_on_disk": 4380,
+      "sha256": "728a10b33eed738948d44765cc6153c48cc0147d9230571c8474dbef2a16f372",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t01.json",
+      "bytes_on_disk": 1124,
+      "sha256": "128c96dc12a2ae903b69ff6027cf8ed85127b5024b9df52c318aee8476797c0f",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t02.json",
+      "bytes_on_disk": 991,
+      "sha256": "26e034e3d101f891f07ad60bdbd5bcff43bb3b43742f0f19d1191b9a3f622ca7",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t02a_invalid_working_external_drive.json",
+      "bytes_on_disk": 2498,
+      "sha256": "8f61dd1f0c042d6d816f2a94711e9534e4ccfaf19dc053714fbbfa86edec01af",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t02b_invalid_working_missing.json",
+      "bytes_on_disk": 2751,
+      "sha256": "e58b2a98d868f3bcaede4782d77a27f2f97810be35145526332939e25f520aab",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t02c_invalid_projectroot_override.json",
+      "bytes_on_disk": 277,
+      "sha256": "6f8c5e62a972703f1a464af0df72b00d3edf7bfbf7456728e9d2cb41bd249bab",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t03_free_space_logic_fixture.json",
+      "bytes_on_disk": 4493,
+      "sha256": "517bbef50c2dbdf147037ba3aee4242f925f644f003f3ec071e12206d20fd991",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t03.json",
+      "bytes_on_disk": 836,
+      "sha256": "07cd26c70078f8422c0a3ee95918e2cd320c342f8943cd43625cb865c1a22df4",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t04_warning_high_occupancy.json",
+      "bytes_on_disk": 4581,
+      "sha256": "4b1f91dead89cd4d12ad23c1f5ae79252e279bddbe9e7e2b02cb8a9380979580",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t04_warning_low_occupancy.json",
+      "bytes_on_disk": 4443,
+      "sha256": "5b3c2ace6597f4075914c7a5aa3c6f2c42e71c87bb866e59763a36c63b2ed5d0",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t04.json",
+      "bytes_on_disk": 1468,
+      "sha256": "c08eaa3e3eec92a085dec48888c441c0f1c36a8366128aa981cd0786ebd5497f",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t05_hard_limit_current.json",
+      "bytes_on_disk": 4452,
+      "sha256": "d5428d00eacf1179f38e5f32dc1e402601ae114eb908c8a90157b4a9ef4f71bc",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t05_hard_limit_projected.json",
+      "bytes_on_disk": 4430,
+      "sha256": "ea46d08e0f5f25f5ab3f841820f921081c5d93d1b5c584f90557ffbf0e085771",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t05.json",
+      "bytes_on_disk": 1682,
+      "sha256": "036cca49e2a111c468683059a37187094c16b21fe74fd18af299faf0878efb3f",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t06_guard_output.json",
+      "bytes_on_disk": 53191,
+      "sha256": "e005966d75d2bda57b0b10b5f14648b0996dce7550ff8ce21a8db8f2dc0be5b0",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t06.json",
+      "bytes_on_disk": 7129,
+      "sha256": "8e92b4e5c2487b35fbd7483990d4ed6c441e5e2336719472a9a0e9c683085c80",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t07_c_drive_npm_logs_after.json",
+      "bytes_on_disk": 746,
+      "sha256": "df22c23146683ac9680b548fed9c20f4c4925ba2a1f763c5e6630278436dbaa0",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t07_c_drive_npm_logs_before.json",
+      "bytes_on_disk": 746,
+      "sha256": "df22c23146683ac9680b548fed9c20f4c4925ba2a1f763c5e6630278436dbaa0",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t07_guard_output.json",
+      "bytes_on_disk": 53118,
+      "sha256": "10d0c2fa1486b38bd3d6f405f159fe90f8b0c35a4295ff81bb9b5f00254e4592",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t07.json",
+      "bytes_on_disk": 4197,
+      "sha256": "14dcd4757eec072b59764a3434eecfbfa44543874819f46ce9efb05fb23c42d1",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t08.json",
+      "bytes_on_disk": 3368,
+      "sha256": "6be0e3a009b389ec27696feee89d65946f54fa87c150971341369ad952826245",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t08a_wrapper_compositions.json",
+      "bytes_on_disk": 39462,
+      "sha256": "18631a9944120f59eb98cf2e1168d543dd760430d94849452fa1a2cdc2e2f4bf",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t08b_wrapper_render.json",
+      "bytes_on_disk": 40736,
+      "sha256": "be1b4428cd3af047e193bff859d2b1f9c83005ae780885277343b036369c0ee8",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t09.json",
+      "bytes_on_disk": 1816,
+      "sha256": "dd9c69c3bf5ebfa35fff640af0d147835d121e21f8e1df18b3fd282e99bf842f",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t09a_wrapper_rejected.json",
+      "bytes_on_disk": 430,
+      "sha256": "751044cc34143795af62f2001946202aff58048ea3fcba2cc02f29c62d2144be",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t09b_wrapper_rejected.json",
+      "bytes_on_disk": 404,
+      "sha256": "2b0a4d7b98f63813c4c654faebc5885057989cb629ffd6cb40db91d9dcdf4af5",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t09c_wrapper_rejected.json",
+      "bytes_on_disk": 400,
+      "sha256": "469a86a33e560af38b540432d365c03e561ef44a3102d5070be86f045c857d17",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t10_real_run_json_copy.json",
+      "bytes_on_disk": 53200,
+      "sha256": "5b99d61fc73eada687047107d466d002624133247014a1535356fd6a4d56f116",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t10.json",
+      "bytes_on_disk": 2340,
+      "sha256": "3177ff310e1625ac96b3e5c6d0872c7e4a8620d0afd9f150002818d58a98dcf5",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t11_wrapper_cache_leak_output.json",
+      "bytes_on_disk": 42176,
+      "sha256": "26d4aaf8f8741035eaca4c21c44c7b6a5c4b6580beff7bedc22c9673a91e7d65",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t11.json",
+      "bytes_on_disk": 3309,
+      "sha256": "75bb46b48c01d5c92a7d1dae7074091b0d5e51519c86a3eb3cb9ad5ed1a609fa",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t12_external_write_guard_output.json",
+      "bytes_on_disk": 37806,
+      "sha256": "9c74e0d3259d3656d488e601f0abd6168ad093900f8a72265b086dfc201f26e3",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t12.json",
+      "bytes_on_disk": 3222,
+      "sha256": "7161e89ef36b739e3f1e8f0e6cc90fd26a64268ea0b7998740da9b441adb4214",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t13_timeout_guard_output.json",
+      "bytes_on_disk": 33566,
+      "sha256": "a3f95d2f50c73962e48c0fb4292583777aafd25263cd32360599728f4ec12b2e",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t13.json",
+      "bytes_on_disk": 1718,
+      "sha256": "84f010eaaaf0bc7640a0793885d27be101bee2579f897c05a7932a32ffc213e2",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t14_child_nonzero_env_restore_guard_output.json",
+      "bytes_on_disk": 37208,
+      "sha256": "5b6215499d0df3d1c8b55d2793113179a5364151844f4c21af3f6b5e66244f17",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t14.json",
+      "bytes_on_disk": 6676,
+      "sha256": "c7e285ad8a5b4bf4ccca957306a68abaaffd0463318b5fc1899a17be93e3e8b5",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15a_warning_peak_guard_output.json",
+      "bytes_on_disk": 35053,
+      "sha256": "fe109bd384c37e22f117f59508de13548e821c3f6599c32cc9d5e81b9e3d9a1e",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15a.json",
+      "bytes_on_disk": 2584,
+      "sha256": "d33f582f47f5fab258163c3fdc31d2e36573bcdfe72cbb74066a4befd5c0e055",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15b_postcheck_warning_peak_final_small.json",
+      "bytes_on_disk": 8929,
+      "sha256": "b3b4f07575e20269da8d3bbba5092a67198478216e324da56b06f95192ff5f7b",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15b.json",
+      "bytes_on_disk": 1597,
+      "sha256": "2d1ffbec9d1f8df7a1a60dd1366d6b41772987250c64081bc19e7876195cec85",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15c_postcheck_synthetic_hard_peak_final_small.json",
+      "bytes_on_disk": 8147,
+      "sha256": "cf0f4fcbaaa8bcca15e0a1ef5facd8087d07519e3045faecb16f49831e348bc9",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t16_concurrent_high_occupancy_blocked.json",
+      "bytes_on_disk": 4815,
+      "sha256": "297ed6efd41420f03001b019fc155f45a3dbb0d47b821a94983d16fb924cf2c7",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t16_concurrent_low_occupancy_warned.json",
+      "bytes_on_disk": 4776,
+      "sha256": "e965c2bd96e810c26e074e52acda9ee8c978cb3e38806869c14febade749df54",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t16.json",
+      "bytes_on_disk": 1909,
+      "sha256": "9ce921b6922ebc29ea6a21e37443797ad981b9f83217c71c0db5bf4437407955",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t17_worktree_outside_detection.json",
+      "bytes_on_disk": 1159,
+      "sha256": "5df673910af3019420566eaf4dd36648f462f480d13f7fcde4848811653ab260",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t17.json",
+      "bytes_on_disk": 1283,
+      "sha256": "d756fd36b700ebfe1cc3ea9009c94dbc28167cc0b296e5f03ed4d8fda39cd312",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t18_real_external_full_scan.json",
+      "bytes_on_disk": 48837,
+      "sha256": "a161627ac6593428559a67565f8ef70d4a97fdb10416f8d497d262b0e61824e2",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t18.json",
+      "bytes_on_disk": 14031,
+      "sha256": "f0130ce324a3d3f35d88e479049af203f4c683463e703c323898d70320f35a4a",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t19_postcheck_real_t06_run.json",
+      "bytes_on_disk": 111615,
+      "sha256": "87a333f0c295e3face4da5ba3222c095de974e8fff7b5e8fdb155e34e20b81eb",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t19.json",
+      "bytes_on_disk": 1662,
+      "sha256": "9e9b3b25bb5b763c74c4b420dbbf77c8d1fcd4fd914f827fc067178230f28c4d",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t20_hard_limit_guard_output.json",
+      "bytes_on_disk": 34896,
+      "sha256": "b21734cfd0c0b03813d60b94f73c16218c54f3f82d41f6c417b042d0808930c8",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t20.json",
+      "bytes_on_disk": 2017,
+      "sha256": "83144dfeba092a3cf8f7d6b0b5ff044c801ce18ca476ed40f0eb01206f757b43",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t21_runtime_drive_coverage_spec.json",
+      "bytes_on_disk": 1406,
+      "sha256": "85b8f7f91f13f64a637a961ebc0106a4a70d8d63142ef508ae52088c695cab20",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t21.json",
+      "bytes_on_disk": 910,
+      "sha256": "2ddfe5bef2ea48ee0712b8d46298e2ad23e1dc31adcac22cd7ad5a7b9ce250b8",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t22_safe_launch_path.json",
+      "bytes_on_disk": 34514,
+      "sha256": "4ef8452d1ce5bf74473abc24740bd67839d99a12800be1832cd0d82275784e45",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t22_unsafe_launch_path.json",
+      "bytes_on_disk": 2460,
+      "sha256": "b6ef86543a03051ed1d022acc51d6821a3601240b7b02843168e3e91c04c4cfa",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t22.json",
+      "bytes_on_disk": 2493,
+      "sha256": "d5800dc06da07d45e4f64dc949565993a932688b1c0cc1f95c4453d5395f4520",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t23_shared_root_keyword_violation.json",
+      "bytes_on_disk": 37797,
+      "sha256": "7b38f0fe8c83b4ca220c30b7a2b879685b0665b0069a4e44c0c12ad21fadb5e8",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t23.json",
+      "bytes_on_disk": 2845,
+      "sha256": "18d5dbe3c106597bb1f0814dd790b70490a78002ebba2ce22e8f50b3338cff09",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t24_strict_no_keyword_violation.json",
+      "bytes_on_disk": 37566,
+      "sha256": "a18802a93803fc254216535e4e29087e486b090d61cbac710be5779c3bee491f",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t24.json",
+      "bytes_on_disk": 2816,
+      "sha256": "7f751a92e4ae925c60b1ef600dcc5028172fad1bcf609cb2b086327adca45f36",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t25_shared_root_unattributed.json",
+      "bytes_on_disk": 36353,
+      "sha256": "46715039c6f6bed3e1abebfb2f9da1e019cd94fbd199ca244b3ea4eaf2549428",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t25.json",
+      "bytes_on_disk": 1915,
+      "sha256": "6cb3c09ca1f7ed651d3c6582058eacae40928f9226dfc679140ea1f415f4ecb2",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t26_unrelated_process_shared_root.json",
+      "bytes_on_disk": 36719,
+      "sha256": "ce53f0ed4f27372c522dfd1d7d556ed1c9ac76a61d02ad512c14b9d24b4d7c22",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t26.json",
+      "bytes_on_disk": 1394,
+      "sha256": "f0cf09fd75e48e43a3329545c84c0807c5ab360a060b54e4cd47e3464737fee9",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t27_child_external_write.json",
+      "bytes_on_disk": 39212,
+      "sha256": "1fb5b3ccf49d14f909aaa9a08b996ccbcbc0eafc7fe0db50afb2b1805e2dff3f",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t27.json",
+      "bytes_on_disk": 2289,
+      "sha256": "d53fc83525b49286fb71ab521ee796ba5b4c73ee98c23db934601019bafb9c74",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t28_detached_lingering_child.json",
+      "bytes_on_disk": 34952,
+      "sha256": "05e2a432cb86345e71c3f0cc44fea14ee213d9f0d49612cf5735100ca0f3f877",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t28.json",
+      "bytes_on_disk": 2170,
+      "sha256": "d3c97659a526caf9b8cc599072d2bc2968be27bd43d2c3880e0f52d7a22d71c0",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t29_monitor_error_delete.json",
+      "bytes_on_disk": 36126,
+      "sha256": "e6e09dc1899a4ce5ed32afbfd142d4d08c32282f9a72eba95c3c007139ea8298",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t29_monitor_error_replacefile.json",
+      "bytes_on_disk": 37202,
+      "sha256": "1e2bce84d720455491d180415e18fb04af8cfe9a9534196d5d00a8028a2bbd68",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t29.json",
+      "bytes_on_disk": 2714,
+      "sha256": "bd514487f3426babcf34f718a953e3ec99c3cc207c47b23380b7140bd071c2f0",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t30_postrun_external_audit.json",
+      "bytes_on_disk": 10442,
+      "sha256": "a65989e9995edb0770155aeb1ebf11abd79cb1a9ab7341217b5540064f3f102c",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t30.json",
+      "bytes_on_disk": 1824,
+      "sha256": "804cc30d67a873207317848c6294d995a928418bba4ee2eac0305aa8bdc31068",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_bad_budget_json.json",
+      "bytes_on_disk": 3280,
+      "sha256": "128d0e8b42f57eb83c32f4a8a6cf5a6019f6246de6a03c7c8ec8456b6b146b24",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_bad_budget_type.json",
+      "bytes_on_disk": 3119,
+      "sha256": "c156be769afb71424879b2cddc8d7f5ef29d24f1202334c08b0f5ee1d2d26b0d",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_dependency_preflight.json",
+      "bytes_on_disk": 3174,
+      "sha256": "20c15401f848093b83e648356d0bbe2b6a0dd0d3fd835746134a89f49b2b8bf8",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_empty_budget_file.json",
+      "bytes_on_disk": 3078,
+      "sha256": "ac040e3d996891c5c98238db3aee5c6cfdf5e7dea9c698d3cbf9d29f06934d00",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_guard_dependency.json",
+      "bytes_on_disk": 6163,
+      "sha256": "3b337c7e832a4a3ea254d67e3e3fd3d9fb92e509741df3167cd965dac93c913f",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_guard_missing_budget.json",
+      "bytes_on_disk": 5965,
+      "sha256": "d2ec5ca63df6f91aba34dc1eaaa06c994d2e165f5b4765814fb596675f9a82fa",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_missing_preflight.json",
+      "bytes_on_disk": 3054,
+      "sha256": "21a4e338a0d44599068a9c16464db2db0d1e07de1a438a3e3ab1eaefc83ebe95",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_negative_expected.json",
+      "bytes_on_disk": 3081,
+      "sha256": "3e1b5f8da7d51ca3d8b09c36d071c536376d72ef6698542abcd5c335640bcc6c",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_unknown_profile.json",
+      "bytes_on_disk": 3085,
+      "sha256": "ea7972afa892fc69c1b71150cd20736db71b6ba206b6a682367efdd2aeee5023",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31_zero_high_occupancy.json",
+      "bytes_on_disk": 3091,
+      "sha256": "66455840504816b347deec8947f1e929a362d83afcdd66757373d04bab5ec3b5",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t31.json",
+      "bytes_on_disk": 14379,
+      "sha256": "96b6ed4783a4474ea58ae247e529d38da943e9c6762143fb6f378e8f37c15bfb",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t32_preflight_readonly.json",
+      "bytes_on_disk": 4221,
+      "sha256": "31040d3cd9365dc5aa598bdf8a3bc7b09d05e0af9f9b0a631cff8a2cd4c65faf",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t32.json",
+      "bytes_on_disk": 3246,
+      "sha256": "f33f5d1702476363b9424c5e13d64ce23431458047994cde80adfbcd0ee63b43",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t33_g_free_projection_insufficient.json",
+      "bytes_on_disk": 4673,
+      "sha256": "17fa20acacfa34ffbe817d6e50a074c0690547b388d2da03f9b878aadf75b1cd",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t33_over_hard_read_only_large_projection.json",
+      "bytes_on_disk": 4430,
+      "sha256": "d6dcfff0d6aa5a8651f5798f4d39501106103c489512bbf9fda12e92d41b2711",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t33_over_warning_high_occupancy.json",
+      "bytes_on_disk": 4522,
+      "sha256": "b81a09f54bd7fbeac34dfb255502586b4b5ed981230bed6e93aff94e50e29787",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t33_safety_margin.json",
+      "bytes_on_disk": 3135,
+      "sha256": "24dc20ff470ca19222d3e944b9ae11bc356f799ed272f32cdf7e1b8b3b949b1a",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t33_worktree_hard.json",
+      "bytes_on_disk": 4572,
+      "sha256": "ef43127e9c44fa821c7a265b7bd4edf6bcec0d97ff74c7752384109a544b7f8a",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t33.json",
+      "bytes_on_disk": 13392,
+      "sha256": "55e0d69ea0d561e6968e01afe6b656fb963741f8f232720f994c5ec57f8a4c40",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t34_preflight_render_missing_inputs.json",
+      "bytes_on_disk": 3228,
+      "sha256": "434aa7e2a04fc3a37c0b08747d66b0c7f3a3f02ab9f720d5c88e3498188f6f5c",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t34_wrapper_render_formula.json",
+      "bytes_on_disk": 40129,
+      "sha256": "30a338b3a9fae3677c312a968db98a6c2ade296492c71f9ba26d1673ef8e050d",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t34_wrapper_render_missing_inputs.json",
+      "bytes_on_disk": 488,
+      "sha256": "c75e31863e43d8e8fee301c276a792e1ce663d0bf2b7e1b64758c66d1e1de8b8",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t34_wrapper_still_formula.json",
+      "bytes_on_disk": 40064,
+      "sha256": "f7ee69090cb67a236ecc9612155d4a8ed3468ab4082e037a38ec3dbc3d990ec4",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t34.json",
+      "bytes_on_disk": 8070,
+      "sha256": "823af241f5b387e29b647c36ebf4bdb4a374d70dab06f8373ff39c8198840e0c",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t35_hard_limit_approval_denied.json",
+      "bytes_on_disk": 4494,
+      "sha256": "f32ae44dd8e0042935349e3761eae9001c5949f6f57dd91a54f4cac3297d9977",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t35_no_approval.json",
+      "bytes_on_disk": 4600,
+      "sha256": "8c61db78ac0d1d473c40fa5b58af95e39cc95a646cf736a28ad5f18b54ce0506",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t35_valid_approval.json",
+      "bytes_on_disk": 5115,
+      "sha256": "f7a9ed984dd771f2f985d153318e7c56f50d7efb3c2db53e3873fb613c5afbf0",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t35_wrong_operation_approval.json",
+      "bytes_on_disk": 4885,
+      "sha256": "af9caa5dc2ff6f683a119c1b8831ccdb0ea1e9ee4e9fd68184af0136a1a6c596",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t35.json",
+      "bytes_on_disk": 10108,
+      "sha256": "18028355bf60c8f15a2584d1e9796f367b9a8a8208011207450541f1f6108837",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t36_code_test_small_write.json",
+      "bytes_on_disk": 34796,
+      "sha256": "a08c71a5367494ac87ebb48161ef456e6ebe3c5a71040c87f9bae4859fc9991c",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t36.json",
+      "bytes_on_disk": 3600,
+      "sha256": "9c9c4891253423e49aab11130f861b4ed96fd39e1e16815024fa7ceb93201d4c",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t37_hard_child_tree_termination.json",
+      "bytes_on_disk": 35898,
+      "sha256": "44aa7baa3ad70e567846109bd8023965a49d3c8e0bb1dfe4443d591288b51a2c",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t37_postcheck_final.json",
+      "bytes_on_disk": 9215,
+      "sha256": "74d667f9298027902048b451a0973bdcb5fc1ff1083c9edb24b949b11b420275",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t37.json",
+      "bytes_on_disk": 4283,
+      "sha256": "996d2714d6950449f39ebd734172af83234e4558f546f3c0dd5676dbd68f58e2",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t38_blender_entry_real.json",
+      "bytes_on_disk": 49166,
+      "sha256": "dafbe9736699eb52485c750c84ebb74a597e713701954e1f50a455c28be12bd8",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t38_powershell_entry_real.json",
+      "bytes_on_disk": 48921,
+      "sha256": "3dd89d2b069b8da9e4453dbe0e0db0af3c601cf6454b6b5506716bf5295205e0",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t38.json",
+      "bytes_on_disk": 6353,
+      "sha256": "d7e0bcc6e4c7576306239614c677487d4e196b0e1b77f44670999654e7e0c5a3",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t39_historical_protection_local.json",
+      "bytes_on_disk": 3939,
+      "sha256": "eb99b361073dea9750a9f53e86220eae5cc69f6c5038a846ca78a9cb92cedb69",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/evidence/tests/t39.json",
+      "bytes_on_disk": 3082,
+      "sha256": "50aeabf50c806aeb522507a81fa17a2996e55f6ce32fa343dbf375baad450eaa",
+      "purpose": "单个测试用例 JSON 输出或断言记录",
+      "generated_by": "tools/storage-governance/tests/run-governance-tests.ps1 test execution",
+      "verification_status": "FINAL_TEST_EVIDENCE_HASHED"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/HISTORICAL_PROTECTION_REPORT.md",
+      "bytes_on_disk": 8512,
+      "sha256": "4bd6afbcc6d31bc058b8677c6085bc569bb958290c4c25e38237a44d7f9d6664",
+      "purpose": "受保护 refs/GAP/package/worktree/清理/存储核验报告",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/README.md",
+      "bytes_on_disk": 9316,
+      "sha256": "9e132a656e3a994794f616cbe85e6c07ec782b81605adf7534e662d6874e07a6",
+      "purpose": "任务交付总说明、最终状态、交付索引与测试/存储摘要",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/REGRESSION_TEST_REPORT.md",
+      "bytes_on_disk": 13230,
+      "sha256": "73036519eb64cf737d4ae7018af0c35095db08271c8259852d1816faf3deb402",
+      "purpose": "40/40 最终全量测试、真实 PowerShell/Blender/Remotion 回归与失败尝试记录",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/REMOTION_RUNTIME_CONFIG.md",
+      "bytes_on_disk": 6743,
+      "sha256": "8f681915d779e0233927360769948af12c1dea9e4098d00033e8357236a7b475",
+      "purpose": "Remotion 系统 Chrome、bundle-cache=false 与预算调用配置记录",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "experiments/Stage36StorageGovernanceFix02/RUNTIME_MONITORING_LIMITATIONS.md",
+      "bytes_on_disk": 8510,
+      "sha256": "06352b7eab0891fbfca58de1a5ae9b7b64a76624f9597951bd2fcefe1ce9a6ab",
+      "purpose": "轮询延迟、终止窗口、权限缺口、非 OS 硬限制等技术边界说明",
+      "generated_by": "agent-authored deliverable Markdown/gitattributes file for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
+      "verification_status": "FINAL_DELIVERABLE_DOC"
+    },
+    {
+      "relative_path": "tools/storage-governance/lib/StorageGuard.Budget.ps1",
+      "bytes_on_disk": 22713,
+      "sha256": "6d6a16db3f9ebb8186299f3786f02413f8a66ebd33a27d16d20b731b117640a3",
+      "purpose": "治理公共库/预算/监控实现（预算判定、启动路径检查、进程树、外部快照比较）",
+      "generated_by": "agent-authored PowerShell library for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "bytes_on_disk": 84138,
+      "sha256": "1e2c19f0cd9bd3b713186af54054bc50f058c90692a2daf722624241dcecbabe",
+      "purpose": "治理公共库/预算/监控实现（预算判定、启动路径检查、进程树、外部快照比较）",
+      "generated_by": "agent-authored PowerShell library for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/lib/StorageGuard.Monitoring.ps1",
+      "bytes_on_disk": 7551,
+      "sha256": "6bf31bb748901eea33bc9b600f22c2f97d8700fb68ae4b30a6e69e0d7bbc10c7",
+      "purpose": "治理公共库/预算/监控实现（预算判定、启动路径检查、进程树、外部快照比较）",
+      "generated_by": "agent-authored PowerShell library for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/README.md",
+      "bytes_on_disk": 10786,
+      "sha256": "e9528a9d02ca2d09e99cf2edadd432323d33fa493bb74eab3b855d282cad0208",
+      "purpose": "统一运行入口使用说明（强制预算、重定向、监控边界、退出码、直接调用规则）",
+      "generated_by": "agent-authored tool documentation",
+      "verification_status": "FINAL_TOOL_DOC"
+    },
+    {
+      "relative_path": "tools/storage-governance/run-guard.ps1",
+      "bytes_on_disk": 51839,
+      "sha256": "042be652a601835e76856be406343bcdeac28329f530aceb3278a208e15f3449",
+      "purpose": "统一运行入口脚本/辅助文件",
+      "generated_by": "agent-authored tooling update for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/run-remotion.ps1",
+      "bytes_on_disk": 13768,
+      "sha256": "39a148e7ec35661acd2231307104f0ceb527fcbbde2f8d9679f2d152bf86db48",
+      "purpose": "统一运行入口脚本/辅助文件",
+      "generated_by": "agent-authored tooling update for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/storage-policy.json",
+      "bytes_on_disk": 9352,
+      "sha256": "38da6fedd82798d459826b362df52791b271890dcafe938548a02f140c085f0c",
+      "purpose": "策略 v2：阈值、8 类预算模板、Remotion/Chrome、动态非G盘监听、路径检查配置",
+      "generated_by": "agent-authored policy update for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/storage-preflight.ps1",
+      "bytes_on_disk": 3127,
+      "sha256": "952f47237b904e3721d4abe0be770073d401be07974f3679a216387d4afa00c2",
+      "purpose": "统一运行入口脚本/辅助文件",
+      "generated_by": "agent-authored tooling update for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/build-evidence-manifest.ps1",
+      "bytes_on_disk": 13106,
+      "sha256": "642e8e6ac6926163c8a2191ec3b7fce0ed737057c45ce9dafe75e2caaca7242a",
+      "purpose": "证据 Manifest 生成脚本（原始磁盘字节 + SHA-256）",
+      "generated_by": "agent-authored manifest builder for FIX-02",
+      "verification_status": "USED_TO_GENERATE_MANIFEST"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/check-historical-protection.ps1",
+      "bytes_on_disk": 9630,
+      "sha256": "b2d4a0f526991bd3c4dd95b2bec4b36b64f5bfad20c020231378efc1894cfa80",
+      "purpose": "独立只读历史保护核验脚本",
+      "generated_by": "agent-authored read-only verification script for FIX-02",
+      "verification_status": "VERIFIED_HISTORICAL_CHECK_15_OF_15"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/fixtures/stub-break-watch-root.js",
+      "bytes_on_disk": 768,
+      "sha256": "a2e8db208d5524a2e2f8f18d33aaa016926cad70c0bee1734075d9f6b8722e35",
+      "purpose": "受控测试 stub/夹具脚本（仅用于负向与监控测试，不用于正式制作）",
+      "generated_by": "agent-authored test stub for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/fixtures/stub-delayed-write.js",
+      "bytes_on_disk": 789,
+      "sha256": "508314d292a0f8100ca01e29ea030e9710ce2c2feb57c45fc56cdcd8ca2c9d92",
+      "purpose": "受控测试 stub/夹具脚本（仅用于负向与监控测试，不用于正式制作）",
+      "generated_by": "agent-authored test stub for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/fixtures/stub-hard-child-burst.js",
+      "bytes_on_disk": 1154,
+      "sha256": "9b4869233f49df7a7696ef5ecea6071fe46d2567288daed2d5e8d3b84ac7180b",
+      "purpose": "受控测试 stub/夹具脚本（仅用于负向与监控测试，不用于正式制作）",
+      "generated_by": "agent-authored test stub for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/fixtures/stub-parent-spawns-writer.js",
+      "bytes_on_disk": 1036,
+      "sha256": "033e5489f4f8988b7b7f7c5d5ee2e630f326f78f855309a3e00054bee910a648",
+      "purpose": "受控测试 stub/夹具脚本（仅用于负向与监控测试，不用于正式制作）",
+      "generated_by": "agent-authored test stub for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/fixtures/stub-print-env.js",
+      "bytes_on_disk": 719,
+      "sha256": "eaa13b4821fc312cddb28b707bfe5e481a78f804483e85f4721be1efabcb4740",
+      "purpose": "受控测试 stub/夹具脚本（仅用于负向与监控测试，不用于正式制作）",
+      "generated_by": "agent-authored test stub for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/fixtures/stub-spawn-detached-child.js",
+      "bytes_on_disk": 846,
+      "sha256": "2e7b1ac96a08db77a631aea9ffd0ee95b19500faaf7a7c56ada7e264b7085839",
+      "purpose": "受控测试 stub/夹具脚本（仅用于负向与监控测试，不用于正式制作）",
+      "generated_by": "agent-authored test stub for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/fixtures/stub-write-bytes.js",
+      "bytes_on_disk": 683,
+      "sha256": "a1fee419347952736a0dd06984a3c217910dc88f52c29f715612e9f216e26b77",
+      "purpose": "受控测试 stub/夹具脚本（仅用于负向与监控测试，不用于正式制作）",
+      "generated_by": "agent-authored test stub for FIX-02",
+      "verification_status": "VERIFIED_BY_FINAL_HARNESS_40_OF_40"
+    },
+    {
+      "relative_path": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "bytes_on_disk": 191611,
+      "sha256": "f71a2a60a66ce0ee351f0c658ca103f2a17801966921f9d2309403e667f7cd54",
+      "purpose": "治理测试 harness（T01–T39 共 40 条，含真实工具回归）",
+      "generated_by": "agent-authored test harness update for FIX-02",
+      "verification_status": "FINAL_PASS_40_OF_40"
+    }
+  ]
+}

@@ -1,0 +1,53 @@
+{
+  "id": "T19",
+  "name": "Real postcheck on guarded T06 run reports process compliance and clean final state separately",
+  "classification": "REAL_G_DRIVE_POSTCHECK",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=0 ok=True run_status=OK process_compliant=True final_root=3214684048"
+  ],
+  "failures": [],
+  "details": {
+    "postcheck_exit": 0,
+    "postcheck_ok": true,
+    "process_compliance": {
+      "run_status": "OK",
+      "peak_project_root_bytes": 3212971394,
+      "peak_worktree_bytes": 102948447,
+      "hard_limit_respected": true,
+      "warning_triggered": true,
+      "external_write_clean": true,
+      "cache_policy_clean": true,
+      "process_compliant": true,
+      "warning_only": true
+    },
+    "final_checks": {
+      "final_root_below_warning": false,
+      "final_root_below_hard": true,
+      "g_free_at_least_min": true,
+      "remotion_forbidden_caches_absent": true,
+      "external_new_violations_zero": true,
+      "process_hard_limit_respected": true,
+      "process_compliant": true,
+      "working_directory_inside_project": true
+    },
+    "final_sizes": {
+      "project_root_bytes": 3214684048,
+      "project_root_files": 48163,
+      "worktree_bytes": 104661101,
+      "worktree_files": 2066,
+      "tasktmp_exists": true
+    },
+    "g_free": {
+      "allowed_drive": "G:",
+      "free_bytes": 25617985536,
+      "min_required_bytes": 10000000000,
+      "ok": true
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/t19_postcheck_real_t06_run.json"
+  ],
+  "recorded_at_utc": "2026-12-21T13:51:42.853Z"
+}

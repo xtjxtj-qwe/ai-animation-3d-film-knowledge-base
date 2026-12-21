@@ -1,0 +1,41 @@
+{
+  "id": "T15B",
+  "name": "Postcheck refuses to let small final size mask a 3.6GB process peak (synthetic run-metadata fixture, logic only)",
+  "classification": "SYNTHETIC_RUN_METADATA_FIXTURE_CONTROLLED_LOGIC_NOT_REAL_EXECUTION",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "postcheck_exit=1 ok=False peak=3600000000 hard_respected=False final_below_warning=True"
+  ],
+  "failures": [],
+  "details": {
+    "note": "run.json is a synthetic controlled fixture, NOT a real execution; tests only that postcheck process_compliance fails when recorded peak >= 3.5GB while final < warning.",
+    "postcheck_exit": 1,
+    "postcheck_ok": false,
+    "process_compliance": {
+      "run_status": "OK",
+      "peak_project_root_bytes": 3600000000,
+      "peak_worktree_bytes": 3600000000,
+      "hard_limit_respected": false,
+      "warning_triggered": true,
+      "external_write_clean": true,
+      "cache_policy_clean": true,
+      "process_compliant": false,
+      "warning_only": false
+    },
+    "final_checks": {
+      "final_root_below_warning": true,
+      "final_root_below_hard": true,
+      "g_free_at_least_min": true,
+      "remotion_forbidden_caches_absent": true,
+      "external_new_violations_zero": true,
+      "process_hard_limit_respected": false,
+      "process_compliant": false,
+      "working_directory_inside_project": true
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/t15c_postcheck_synthetic_hard_peak_final_small.json"
+  ],
+  "recorded_at_utc": "2026-12-21T13:51:22.180Z"
+}

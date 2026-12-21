@@ -1,0 +1,721 @@
+{
+  "schema": "stage36.storage_governance.remotion_wrapper.v1",
+  "action": "still",
+  "status": "OK",
+  "exit_code": 0,
+  "browser_executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+  "browser_file_version": "159.0.8154.108",
+  "browser_version_policy": "Google Chrome 159.0.8154.108",
+  "bundle_cache": "false",
+  "gl": "angle",
+  "concurrency": null,
+  "project_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\remotion",
+  "remotion_cli": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\tools\\storage-governance\\tests\\fixtures\\stub-remotion-cli.js",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\remotion",
+  "user_remotion_args": [
+    "src/index.ts",
+    "PipelineValidation",
+    "still.png",
+    "--frame=0"
+  ],
+  "enforced_args": [
+    "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "--bundle-cache=false",
+    "--gl=angle"
+  ],
+  "full_child_arguments": [
+    "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\tools\\storage-governance\\tests\\fixtures\\stub-remotion-cli.js",
+    "still",
+    "src/index.ts",
+    "PipelineValidation",
+    "still.png",
+    "--frame=0",
+    "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "--bundle-cache=false",
+    "--gl=angle"
+  ],
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\tools\\storage-governance\\storage-policy.json",
+  "budget_inputs": {
+    "action": "still",
+    "budget_profile": "REMOTION_RENDER",
+    "budget_file": "",
+    "expected_additional_bytes": null,
+    "safety_margin_bytes": null,
+    "width": 32,
+    "height": 32,
+    "estimated_frames": 1,
+    "duration_seconds": null,
+    "fps": null,
+    "format": "png",
+    "estimated_cache_bytes": null,
+    "estimated_temp_bytes": null,
+    "high_occupancy": false
+  },
+  "budget_policy_version": "2.0.0",
+  "note": "wrapper sets fixed flags; any user override is rejected with exit 30; operation budget profile/file is mandatory (compositions defaults to READ_ONLY, render/still require resolution/frames/format for REMOTION_RENDER formula)",
+  "guard_result": {
+    "schema": "stage36.storage_governance.run.v2",
+    "run_id": "t34-still-formula",
+    "status": "OK",
+    "exit_code": 0,
+    "guard_exit_code": 0,
+    "command": "node",
+    "arguments": [
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\tools\\storage-governance\\tests\\fixtures\\stub-remotion-cli.js",
+      "still",
+      "src/index.ts",
+      "PipelineValidation",
+      "still.png",
+      "--frame=0",
+      "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "--bundle-cache=false",
+      "--gl=angle"
+    ],
+    "operation": "remotion:still",
+    "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\remotion",
+    "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project",
+    "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project",
+    "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\tools\\storage-governance\\storage-policy.json",
+    "policy_version": "2.0.0",
+    "budget_policy_version": "2.0.0",
+    "controlled_fixture": true,
+    "run_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula",
+    "events_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\logs\\events.jsonl",
+    "stdout_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\logs\\stdout.log",
+    "stderr_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\logs\\stderr.log",
+    "started_utc": "2026-12-21T13:52:24.937Z",
+    "ended_utc": "2026-12-21T13:52:25.89Z",
+    "timeout_seconds": 60,
+    "monitor_interval_seconds": 0.5,
+    "monitor_interval_seconds_requested": 0.5,
+    "monitor_min_interval_seconds": 0.2,
+    "monitor_ticks": 0,
+    "monitor_timing": {
+      "sampling_interval_ms": 500.0,
+      "min_tick_scan_duration_ms": 0.0,
+      "max_tick_scan_duration_ms": 0.0,
+      "average_tick_scan_duration_ms": 0.0,
+      "termination_duration_ms": 0.0,
+      "lingering_cleanup_duration_ms": 0.0,
+      "max_detection_latency_estimate_seconds": 0.5,
+      "max_overrun_window_note": "Polling interval + tick scan duration + termination duration; not an OS hard quota, overrun can exceed 3.5GB during this window."
+    },
+    "runtime_limit_disclaimer": "RUNTIME_MONITORING_DETECTION_TERMINATION_THRESHOLD_NOT_OS_FILESYSTEM_QUOTA: runtime polling detects and terminates on hard limit crossing; it cannot guarantee the on-disk size never exceeds 3.5GB between samples. OS_LEVEL_HARD_LIMIT is NOT_IMPLEMENTED.",
+    "monitor_schedule": [],
+    "monitor_spec": {
+      "schema": "stage36.storage_governance.external_watch_spec.v3",
+      "non_g_drives_covered": [],
+      "actual_non_g_drive_count": 0,
+      "drive_scan_poll_every_n_ticks": 10,
+      "descriptor_count": 0,
+      "monitoring_basis": "polling_and_reconciliation_not_os_sandbox"
+    },
+    "child_started": true,
+    "child_pid": 11060,
+    "child_exited": true,
+    "child_exit_code": 0,
+    "termination_reason": null,
+    "termination": null,
+    "lingering_children": {
+      "detected": false,
+      "count": 0,
+      "all_terminated": true
+    },
+    "launch": {
+      "command": "node",
+      "resolved_executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+      "arguments": [
+        "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\tools\\storage-governance\\tests\\fixtures\\stub-remotion-cli.js",
+        "still",
+        "src/index.ts",
+        "PipelineValidation",
+        "still.png",
+        "--frame=0",
+        "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--bundle-cache=false",
+        "--gl=angle"
+      ],
+      "argument_string": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\tools\\storage-governance\\tests\\fixtures\\stub-remotion-cli.js still src/index.ts PipelineValidation still.png --frame=0 \"--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe\" --bundle-cache=false --gl=angle",
+      "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\remotion",
+      "temp_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+      "npm_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\npm-cache",
+      "npm_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\npm-logs",
+      "tools_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\tools-cache",
+      "xdg_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+      "browser_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\browser-cache",
+      "puppeteer_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\browser-cache",
+      "skip_download_env": {
+        "PUPPETEER_SKIP_DOWNLOAD": "1",
+        "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+        "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+      }
+    },
+    "launch_path_safety": {
+      "ok": true,
+      "issues": [],
+      "checked_arguments": [],
+      "recognized_flags": [
+        "--output",
+        "-o",
+        "--out",
+        "--out-dir",
+        "--output-dir",
+        "--download-dir",
+        "--cache-dir",
+        "--config",
+        "--user-data-dir",
+        "--log",
+        "--logs",
+        "--log-dir",
+        "--target-dir",
+        "--backup-dir"
+      ],
+      "note": "Startup path check inspects working directory (validated separately) and recognized output/config/download flags only. Arbitrary application configuration file contents are not interpreted; refused if a recognized path resolves outside G: project root."
+    },
+    "environment_validation": {
+      "ok": true,
+      "failures": [],
+      "checked": [
+        {
+          "name": "TEMP",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "TMP",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "TMPDIR",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "npm_config_cache",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\npm-cache",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\npm-cache",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "npm_config_logs_dir",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\npm-logs",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\npm-logs",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "XDG_CACHE_HOME",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "PIP_CACHE_DIR",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\tools-cache",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\tools-cache",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "PUPPETEER_CACHE_DIR",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\browser-cache",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\browser-cache",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "PUPPETEER_HOME",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "PLAYWRIGHT_BROWSERS_PATH",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\browser-cache",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\browser-cache",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "REMOTION_TEMP_DIR",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        },
+        {
+          "name": "npm_config_devdir",
+          "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+          "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+          "on_allowed_drive": true,
+          "inside_run_directory": true
+        }
+      ],
+      "validated_before_child_launch": true
+    },
+    "preflight_decision": "OK",
+    "preflight": {
+      "decision": "OK",
+      "exit_code": 0,
+      "project_root_bytes_before": 55381,
+      "worktree_bytes_before": 55381,
+      "g_free_before": 25615634432,
+      "projected_root_bytes": 83944534,
+      "warnings": [],
+      "budget_decision": {
+        "operation": "remotion:still",
+        "budget_profile": "REMOTION_RENDER",
+        "budget_policy_version": "2.0.0",
+        "budget_method": "render_formula",
+        "high_occupancy": true,
+        "expected_additional_bytes": 67111937,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "project_root_current_bytes": 55381,
+        "project_root_projected_bytes": 83944534,
+        "worktree_current_bytes": 55381,
+        "worktree_projected_bytes": 83944534,
+        "g_free_bytes": 25615634432,
+        "g_free_after_projection_bytes": 25531745279,
+        "budget_decision": "OK",
+        "blockers": [],
+        "warnings": [],
+        "render_inputs": {
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "format": "png",
+          "cache_bytes": 33554432,
+          "temp_bytes": 33554432
+        },
+        "components": {
+          "width": 32,
+          "height": 32,
+          "frames": 1,
+          "fps": null,
+          "duration_seconds": null,
+          "format": "png",
+          "bytes_per_pixel_per_frame": 1.2,
+          "output_bytes": 1229,
+          "intermediate_factor": 1.5,
+          "intermediate_bytes": 1844,
+          "estimated_cache_bytes": 33554432,
+          "estimated_temp_bytes": 33554432,
+          "bundle_cache": false,
+          "cache_policy": "bundle_cache_false_fixed_by_governance",
+          "formula": "ceil(width*height*frames*bytes_per_pixel) + ceil(output*intermediate_factor) + cache_bytes + temp_bytes"
+        },
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    },
+    "budget_decision": {
+      "operation": "remotion:still",
+      "budget_profile": "REMOTION_RENDER",
+      "budget_policy_version": "2.0.0",
+      "budget_method": "render_formula",
+      "high_occupancy": true,
+      "expected_additional_bytes": 67111937,
+      "safety_margin_bytes": 16777216,
+      "min_safety_margin_bytes": 16777216,
+      "project_root_current_bytes": 55381,
+      "project_root_projected_bytes": 83944534,
+      "worktree_current_bytes": 55381,
+      "worktree_projected_bytes": 83944534,
+      "g_free_bytes": 25615634432,
+      "g_free_after_projection_bytes": 25531745279,
+      "budget_decision": "OK",
+      "blockers": [],
+      "warnings": [],
+      "render_inputs": {
+        "width": 32,
+        "height": 32,
+        "frames": 1,
+        "format": "png",
+        "cache_bytes": 33554432,
+        "temp_bytes": 33554432
+      },
+      "components": {
+        "width": 32,
+        "height": 32,
+        "frames": 1,
+        "fps": null,
+        "duration_seconds": null,
+        "format": "png",
+        "bytes_per_pixel_per_frame": 1.2,
+        "output_bytes": 1229,
+        "intermediate_factor": 1.5,
+        "intermediate_bytes": 1844,
+        "estimated_cache_bytes": 33554432,
+        "estimated_temp_bytes": 33554432,
+        "bundle_cache": false,
+        "cache_policy": "bundle_cache_false_fixed_by_governance",
+        "formula": "ceil(width*height*frames*bytes_per_pixel) + ceil(output*intermediate_factor) + cache_bytes + temp_bytes"
+      },
+      "approval": null,
+      "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+    },
+    "environment_applied": {
+      "TEMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+      "TMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+      "TMPDIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+      "npm_config_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\npm-cache",
+      "npm_config_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\npm-logs",
+      "npm_config_logs_max": "10",
+      "npm_config_fund": "false",
+      "npm_config_audit": "false",
+      "npm_config_update_notifier": "false",
+      "NO_UPDATE_NOTIFIER": "1",
+      "npm_config_prefer_offline": "true",
+      "XDG_CACHE_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+      "PIP_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\tools-cache",
+      "PYTHONDONTWRITEBYTECODE": "1",
+      "PUPPETEER_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\browser-cache",
+      "PUPPETEER_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+      "PLAYWRIGHT_BROWSERS_PATH": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\browser-cache",
+      "REMOTION_TEMP_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+      "npm_config_devdir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+      "PUPPETEER_SKIP_DOWNLOAD": "1",
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+    },
+    "original_env": {
+      "REMOTION_TEMP_DIR": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_fund": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_cache": {
+        "exists": true,
+        "value": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache"
+      },
+      "XDG_CACHE_HOME": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_logs_dir": {
+        "exists": false,
+        "value": null
+      },
+      "PYTHONDONTWRITEBYTECODE": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_prefer_offline": {
+        "exists": false,
+        "value": null
+      },
+      "NO_UPDATE_NOTIFIER": {
+        "exists": false,
+        "value": null
+      },
+      "TMP": {
+        "exists": true,
+        "value": "E:\\Temp"
+      },
+      "PLAYWRIGHT_BROWSERS_PATH": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_HOME": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_audit": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_logs_max": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_CACHE_DIR": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_SKIP_DOWNLOAD": {
+        "exists": false,
+        "value": null
+      },
+      "TEMP": {
+        "exists": true,
+        "value": "E:\\Temp"
+      },
+      "npm_config_devdir": {
+        "exists": false,
+        "value": null
+      },
+      "TMPDIR": {
+        "exists": false,
+        "value": null
+      },
+      "PIP_CACHE_DIR": {
+        "exists": true,
+        "value": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\python\\pip"
+      },
+      "npm_config_update_notifier": {
+        "exists": false,
+        "value": null
+      },
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": {
+        "exists": false,
+        "value": null
+      }
+    },
+    "events_file": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\logs\\events.jsonl",
+    "peaks": {
+      "project_root_bytes": 74893,
+      "worktree_bytes": 74893,
+      "g_free_min_bytes": 25615605760,
+      "run_dir_bytes": 18917
+    },
+    "final_sizes": {
+      "project_root_bytes": 74893,
+      "project_root_files": 21,
+      "worktree_bytes": 74893,
+      "worktree_files": 21,
+      "g_free_bytes": 25615605760,
+      "run_dir_bytes": 18917
+    },
+    "warnings": [],
+    "external_write_violations": [],
+    "external_write_violation_count": 0,
+    "cache_violations": [],
+    "cache_violation_count": 0,
+    "unattributed_observations_total": 0,
+    "unattributed_observations_sample": [],
+    "monitoring_error_count": 0,
+    "monitoring_errors": [],
+    "coverage_gaps_sample": [],
+    "external_scan_spec": {
+      "schema": "stage36.storage_governance.external_watch_spec.v3",
+      "descriptors": [],
+      "project_terms": [
+        "stage36",
+        "storage-governance",
+        "storage-governance-fix",
+        "stage36storagegovernance",
+        "ai-animation-3d-film-knowledge-base"
+      ],
+      "runtime_observation_terms": [
+        "remotion",
+        "headless-shell",
+        "chrome-headless",
+        "puppeteer",
+        "playwright"
+      ],
+      "attribution_terms": [
+        "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project",
+        "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库",
+        "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime",
+        "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\tools\\storage-governance\\storage-policy.json",
+        "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\remotion",
+        "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula",
+        "t34-still-formula",
+        "remotion:still",
+        "node"
+      ],
+      "original_npm_config_cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache"
+    },
+    "remotion_watch_baseline": [
+      {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\remotion\\node_modules\\.remotion",
+        "rel": "node_modules/.remotion",
+        "existed": false,
+        "bytes": 0
+      },
+      {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\remotion\\node_modules\\.cache",
+        "rel": "node_modules/.cache",
+        "existed": false,
+        "bytes": 0
+      }
+    ],
+    "cache_snapshot_before": {
+      "schema": "stage36.storage_governance.cache_snapshot.v1",
+      "captured_at_utc": "2026-12-21T13:52:25.089Z",
+      "remotion_cache_dirs": [],
+      "external_npm_caches": [
+        {
+          "cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+          "source": "original_env_npm_config_cache",
+          "cache_state": {
+            "exists": true,
+            "bytes": 9581075,
+            "files": 77,
+            "directories": 61
+          },
+          "logs_path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+          "logs_state": {
+            "exists": true,
+            "bytes": 18213,
+            "files": 5,
+            "directories": 1
+          }
+        },
+        {
+          "cache": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+          "source": "localappdata_npm_cache",
+          "cache_state": {
+            "exists": true,
+            "bytes": 78567295,
+            "files": 107,
+            "directories": 185
+          },
+          "logs_path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+          "logs_state": {
+            "exists": true,
+            "bytes": 34116,
+            "files": 11,
+            "directories": 1
+          }
+        }
+      ],
+      "runtime_root": {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime",
+        "state": {
+          "exists": true,
+          "bytes": 58036,
+          "files": 18,
+          "directories": 19
+        }
+      },
+      "run_directory": {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula",
+        "state": {
+          "exists": true,
+          "bytes": 2088,
+          "files": 7,
+          "directories": 8
+        }
+      },
+      "tasktmp_candidates": []
+    },
+    "cache_snapshot_after_cleanup": {
+      "schema": "stage36.storage_governance.cache_snapshot.v1",
+      "captured_at_utc": "2026-12-21T13:52:25.889Z",
+      "remotion_cache_dirs": [],
+      "external_npm_caches": [
+        {
+          "cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+          "source": "original_env_npm_config_cache",
+          "cache_state": {
+            "exists": true,
+            "bytes": 9581075,
+            "files": 77,
+            "directories": 61
+          },
+          "logs_path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+          "logs_state": {
+            "exists": true,
+            "bytes": 18213,
+            "files": 5,
+            "directories": 1
+          }
+        },
+        {
+          "cache": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+          "source": "localappdata_npm_cache",
+          "cache_state": {
+            "exists": true,
+            "bytes": 78567295,
+            "files": 107,
+            "directories": 185
+          },
+          "logs_path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+          "logs_state": {
+            "exists": true,
+            "bytes": 34116,
+            "files": 11,
+            "directories": 1
+          }
+        }
+      ],
+      "runtime_root": {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime",
+        "state": {
+          "exists": true,
+          "bytes": 74865,
+          "files": 20,
+          "directories": 19
+        }
+      },
+      "run_directory": {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula",
+        "state": {
+          "exists": true,
+          "bytes": 18917,
+          "files": 9,
+          "directories": 8
+        }
+      },
+      "tasktmp_candidates": []
+    },
+    "cleanup": [
+      {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\temp",
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "removed": true,
+        "marker_preserved": true
+      },
+      {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\tools-cache",
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "removed": true,
+        "marker_preserved": true
+      },
+      {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\cache",
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "removed": true,
+        "marker_preserved": true
+      },
+      {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project\\.storage-governance-runtime\\runs\\t34-still-formula\\browser-cache",
+        "removed_bytes": 0,
+        "removed_files": 0,
+        "removed": true,
+        "marker_preserved": true
+      }
+    ],
+    "new_files_during_run": {
+      "root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\render-budget-fixture\\project",
+      "since_utc": "2026-12-21T13:52:24.937Z",
+      "count": 0,
+      "bytes": 0,
+      "files_truncated": false,
+      "files": []
+    },
+    "policy_budgets": {
+      "project_root_warning_bytes": 3200000000,
+      "project_root_hard_limit_bytes": 3500000000,
+      "worktree_peak_hard_limit_bytes": 3500000000,
+      "g_free_min_bytes": 10000000000,
+      "long_term_target_low_bytes": 300000000,
+      "long_term_target_high_bytes": 1000000000,
+      "long_term_hard_limit_bytes": 1200000000,
+      "units_note": "All thresholds are decimal bytes. 3.2 GB = 3,200,000,000 bytes; 3.5 GB = 3,500,000,000 bytes; 10 GB = 10,000,000,000 bytes. 1 GiB = 1,073,741,824 bytes; reports distinguish GB (decimal) from GiB."
+    }
+  },
+  "timestamp_utc": "2026-12-21T13:52:25.929Z"
+}

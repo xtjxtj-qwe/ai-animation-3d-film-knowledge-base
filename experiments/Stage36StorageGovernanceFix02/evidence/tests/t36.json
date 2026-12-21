@@ -1,0 +1,75 @@
+{
+  "id": "T36",
+  "name": "Small-scale real write inside G fixture under CODE_TEST budget succeeds and records budget, new files and final size",
+  "classification": "REAL_G_DRIVE_FIXTURE_SMALL_WRITE_NOT_DISK_PRESSURE",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=0 status=OK budget=CODE_TEST expected=33554432 safety=16777216 file_bytes=262144 new_files_count=1 new_files_bytes=262144"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Small 256 KiB write inside G-drive fixture. This is a real write but NOT a disk-pressure/over-limit test.",
+    "exit_code": 0,
+    "status": "OK",
+    "budget_decision": {
+      "operation": "t36-code-test-small-write",
+      "budget_profile": "CODE_TEST",
+      "budget_policy_version": "2.0.0",
+      "budget_method": "fixed",
+      "high_occupancy": false,
+      "expected_additional_bytes": 33554432,
+      "safety_margin_bytes": 16777216,
+      "min_safety_margin_bytes": 16777216,
+      "project_root_current_bytes": 28,
+      "project_root_projected_bytes": 50331676,
+      "worktree_current_bytes": 28,
+      "worktree_projected_bytes": 50331676,
+      "g_free_bytes": 25615384576,
+      "g_free_after_projection_bytes": 25565052928,
+      "budget_decision": "OK",
+      "blockers": [],
+      "warnings": [],
+      "render_inputs": null,
+      "components": {
+        "method": "fixed_template",
+        "template_default_expected_additional_bytes": 33554432,
+        "min_expected_additional_bytes": 1,
+        "max_expected_additional_bytes": null
+      },
+      "approval": null,
+      "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+    },
+    "final_sizes": {
+      "project_root_bytes": 280317,
+      "project_root_files": 12,
+      "worktree_bytes": 280317,
+      "worktree_files": 12,
+      "g_free_bytes": 25615097856,
+      "run_dir_bytes": 17529
+    },
+    "new_files_during_run": {
+      "root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\code-test-write-fixture\\project",
+      "since_utc": "2026-12-21T13:52:26.549Z",
+      "count": 1,
+      "bytes": 262144,
+      "files_truncated": false,
+      "files": [
+        {
+          "path": "code-test-output.bin",
+          "bytes": 262144,
+          "mtime_utc": "2026-12-21T13:52:26.892Z"
+        }
+      ]
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/run.json",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/runs/t36-code-test-small-write/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/t36_code_test_small_write.json"
+  ],
+  "recorded_at_utc": "2026-12-21T13:52:27.656Z"
+}

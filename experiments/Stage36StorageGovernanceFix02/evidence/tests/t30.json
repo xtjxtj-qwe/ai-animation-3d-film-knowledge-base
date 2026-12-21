@@ -1,0 +1,42 @@
+{
+  "id": "T30",
+  "name": "Post-run external directory audit detects external project-related file written after guarded child exit",
+  "classification": "CONTROLLED_FIXTURE_G_DRIVE_POST_RUN_AUDIT",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "guard_exit=0 postcheck_exit=1 postcheck_ok=False new_violations=1"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Audit file written by harness into G-drive simulated external root after guard run; postcheck uses SinceUtc window and dynamic full scan.",
+    "guard_exit": 0,
+    "postcheck_exit": 1,
+    "postcheck_ok": false,
+    "external_scan_new_violations": [
+      {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\post-run-audit-fixture\\plain-ext\\stage36-postrun-leak.txt",
+        "bytes": 40,
+        "mtime_utc": "2026-12-21T13:52:16.656Z",
+        "root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\post-run-audit-fixture\\plain-ext",
+        "reason": "new_file_in_simulated_external_root",
+        "simulated": true,
+        "auto_deleted": false
+      }
+    ],
+    "final_checks": {
+      "final_root_below_warning": true,
+      "final_root_below_hard": true,
+      "g_free_at_least_min": true,
+      "remotion_forbidden_caches_absent": true,
+      "external_new_violations_zero": false,
+      "process_hard_limit_respected": true,
+      "process_compliant": true,
+      "working_directory_inside_project": true
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/t30_postrun_external_audit.json"
+  ],
+  "recorded_at_utc": "2026-12-21T13:52:16.940Z"
+}

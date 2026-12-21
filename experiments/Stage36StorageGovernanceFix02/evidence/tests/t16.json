@@ -1,0 +1,36 @@
+{
+  "id": "T16",
+  "name": "Concurrent live run marker blocks high-occupancy preflight and warns low-occupancy preflight",
+  "classification": "CONTROLLED_FIXTURE_LIVE_PID_MARKER",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "high_exit=6 decision=BLOCKED_CONCURRENT_RUN active=@{run_id=existing-live; pid=28328; operation=fixture-holder; started_utc=12/21/2026 13:51:22; marker_path=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\concurrent-fixture\\project\\.storage-governance-runtime\\active-runs\\existing-live.json}",
+    "low_exit=0 decision=OK warnings=active_concurrent_run_detected_low_occupancy_allowed: count=1"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Active-run marker with live harness PID in G fixture runtime; verifies liveness-based concurrency detection.",
+    "high_occupancy": {
+      "active_runs": {
+        "run_id": "existing-live",
+        "pid": 28328,
+        "operation": "fixture-holder",
+        "started_utc": "2026-12-21T13:51:22.202Z",
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-02\\.tasktmp\\governance-tests\\concurrent-fixture\\project\\.storage-governance-runtime\\active-runs\\existing-live.json"
+      },
+      "decision": "BLOCKED_CONCURRENT_RUN",
+      "exit_code": 6
+    },
+    "low_occupancy": {
+      "warnings": "active_concurrent_run_detected_low_occupancy_allowed: count=1",
+      "decision": "OK",
+      "exit_code": 0
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/t16_concurrent_high_occupancy_blocked.json",
+    "experiments/Stage36StorageGovernanceFix02/evidence/tests/t16_concurrent_low_occupancy_warned.json"
+  ],
+  "recorded_at_utc": "2026-12-21T13:51:22.489Z"
+}

@@ -1,7 +1,7 @@
 {
-  "schema": "stage36.storage_governance.policy.v1",
-  "policy_version": "1.0.0",
-  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-HARDENING-01",
+  "schema": "stage36.storage_governance.policy.v2",
+  "policy_version": "2.0.0",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-02",
   "project_root_hint": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
   "allowed_drive": "G:",
   "budgets": {
@@ -11,13 +11,16 @@
     "g_free_min_bytes": 10000000000,
     "long_term_target_low_bytes": 300000000,
     "long_term_target_high_bytes": 1000000000,
-    "long_term_hard_limit_bytes": 1200000000
+    "long_term_hard_limit_bytes": 1200000000,
+    "units_note": "All thresholds are decimal bytes. 3.2 GB = 3,200,000,000 bytes; 3.5 GB = 3,500,000,000 bytes; 10 GB = 10,000,000,000 bytes. 1 GiB = 1,073,741,824 bytes; reports distinguish GB (decimal) from GiB."
   },
   "runtime": {
     "runtime_root_rel": ".storage-governance-runtime",
     "runs_subdir": "runs",
     "active_runs_subdir": "active-runs",
     "monitor_interval_ms": 1000,
+    "min_monitor_interval_ms": 200,
+    "drive_shallow_scan_every_n_ticks": 10,
     "high_occupancy_expected_bytes": 100000000,
     "frame_estimate_bytes": 350000,
     "default_cache_estimate_bytes": 0,
@@ -29,7 +32,8 @@
     "npm_cache_subdir": "npm-cache",
     "npm_logs_subdir": "npm-logs",
     "xdg_cache_subdir": "cache",
-    "pip_cache_subdir": "pip-cache",
+    "pip_cache_subdir": "tools-cache",
+    "browser_cache_subdir": "browser-cache",
     "python_dont_write_bytecode": "1",
     "npm_config": {
       "fund": "false",
@@ -37,6 +41,119 @@
       "update_notifier": "false",
       "prefer_offline": "true",
       "logs_max": "10"
+    },
+    "extra_redirects": {
+      "PUPPETEER_CACHE_DIR": "browser-cache",
+      "PUPPETEER_HOME": "cache",
+      "PLAYWRIGHT_BROWSERS_PATH": "browser-cache",
+      "REMOTION_TEMP_DIR": "temp",
+      "npm_config_devdir": "cache"
+    },
+    "skip_download_env": {
+      "PUPPETEER_SKIP_DOWNLOAD": "1",
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+    }
+  },
+  "budget_policy": {
+    "version": "1.0.0",
+    "policy_version": "2.0.0",
+    "require_explicit_budget": true,
+    "approval_only_for_controlled_validation": true,
+    "templates": {
+      "READ_ONLY": {
+        "budget_method": "fixed",
+        "executable": true,
+        "high_occupancy": false,
+        "default_expected_additional_bytes": 1048576,
+        "min_expected_additional_bytes": 0,
+        "max_expected_additional_bytes": 0,
+        "safety_margin_bytes": 8388608,
+        "min_safety_margin_bytes": 8388608,
+        "description": "Near-zero budget for read-only commands; expected may be 0, default 1 MiB, safety margin 8 MiB."
+      },
+      "CODE_TEST": {
+        "budget_method": "fixed",
+        "executable": true,
+        "high_occupancy": false,
+        "default_expected_additional_bytes": 33554432,
+        "min_expected_additional_bytes": 1,
+        "max_expected_additional_bytes": 0,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "description": "Code/test commands; default 32 MiB expected, 16 MiB safety margin."
+      },
+      "SMALL_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "estimated_cache_bytes": 33554432,
+        "estimated_temp_bytes": 33554432,
+        "intermediate_factor": 1.5,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Small render formula using width, height, frames, format, cache policy and intermediate estimate."
+      },
+      "MEDIUM_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 33554432,
+        "min_safety_margin_bytes": 33554432,
+        "estimated_cache_bytes": 134217728,
+        "estimated_temp_bytes": 134217728,
+        "intermediate_factor": 2.0,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Medium render formula with larger cache/temp estimates."
+      },
+      "LARGE_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 67108864,
+        "min_safety_margin_bytes": 67108864,
+        "estimated_cache_bytes": 536870912,
+        "estimated_temp_bytes": 536870912,
+        "intermediate_factor": 2.0,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Large render formula; expected to be blocked at current project headroom unless separately approved controlled validation."
+      },
+      "BLENDER_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 33554432,
+        "min_safety_margin_bytes": 33554432,
+        "estimated_cache_bytes": 134217728,
+        "estimated_temp_bytes": 134217728,
+        "intermediate_factor": 2.0,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Blender render formula requiring explicit width/height/frames/format; not run in fix-02."
+      },
+      "REMOTION_RENDER": {
+        "budget_method": "render_formula",
+        "executable": true,
+        "high_occupancy": true,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "estimated_cache_bytes": 33554432,
+        "estimated_temp_bytes": 33554432,
+        "intermediate_factor": 1.5,
+        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "description": "Remotion render formula; bundle cache is fixed false and not counted as enabled cache."
+      },
+      "DEPENDENCY_OPERATION": {
+        "budget_method": "fixed",
+        "executable": false,
+        "high_occupancy": true,
+        "default_expected_additional_bytes": 1073741824,
+        "min_expected_additional_bytes": 1,
+        "max_expected_additional_bytes": 0,
+        "safety_margin_bytes": 134217728,
+        "min_safety_margin_bytes": 134217728,
+        "description": "Policy definition only; dependency installation is NOT_RUN / NOT_AUTHORIZED in fix-02."
+      }
     }
   },
   "remotion": {
@@ -62,7 +179,12 @@
     ],
     "forbidden_arg_prefixes": [
       "--browser-executable",
-      "--bundle-cache"
+      "--bundle-cache",
+      "--chrome-mode",
+      "--binaries-directory",
+      "--gl",
+      "--concurrency",
+      "--config"
     ]
   },
   "external_guard": {
@@ -101,8 +223,29 @@
       "E:\\",
       "F:\\"
     ],
-    "watch_temp_depth": 2,
+    "watch_temp_depth": 3,
     "explicit_scan_depth": 4,
-    "shallow_scan_depth": 2
+    "shallow_scan_depth": 2,
+    "runtime_non_g_drive_depth": 1,
+    "runtime_drive_scan_every_n_ticks": 10,
+    "runtime_shared_root_poll_every_n_ticks": 3,
+    "controlled_fixture_include_non_g_drives": false,
+    "startup_output_and_config_flags": [
+      "--output",
+      "-o",
+      "--out",
+      "--out-dir",
+      "--output-dir",
+      "--download-dir",
+      "--cache-dir",
+      "--config",
+      "--user-data-dir",
+      "--log",
+      "--logs",
+      "--log-dir",
+      "--target-dir",
+      "--backup-dir"
+    ],
+    "monitoring_note": "Runtime monitoring is polling plus post-exit reconciliation; it is NOT an OS-level filesystem sandbox or hard quota. All actual ready non-allowed drive roots are included in production contexts. Shared temp/user roots attribute files only by project terms or strict explicitly registered roots; unattributed files are preserved as observations and never auto-deleted."
   }
 }

@@ -2,6 +2,8 @@
 Set-StrictMode -Version Latest
 
 $script:GuardSchema = 'stage36.storage_governance.guard.v1'
+. (Join-Path $PSScriptRoot 'StorageGuard.Budget.ps1')
+. (Join-Path $PSScriptRoot 'StorageGuard.Monitoring.ps1')
 
 function Get-UtcNowString {
     [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
@@ -340,7 +342,9 @@ function Get-ManagedEnvNames {
         'npm_config_logs_dir', 'NPM_CONFIG_LOGS_DIR',
         'npm_config_logs_max', 'npm_config_fund', 'npm_config_audit',
         'npm_config_update_notifier', 'NPM_CONFIG_UPDATE_NOTIFIER', 'NO_UPDATE_NOTIFIER',
-        'npm_config_prefer_offline', 'XDG_CACHE_HOME', 'PIP_CACHE_DIR', 'PYTHONDONTWRITEBYTECODE'
+        'npm_config_prefer_offline', 'XDG_CACHE_HOME', 'PIP_CACHE_DIR', 'PYTHONDONTWRITEBYTECODE',
+        'PUPPETEER_CACHE_DIR', 'PUPPETEER_HOME', 'PLAYWRIGHT_BROWSERS_PATH', 'REMOTION_TEMP_DIR',
+        'npm_config_devdir', 'PUPPETEER_SKIP_DOWNLOAD', 'PUPPETEER_SKIP_CHROMIUM_DOWNLOAD', 'PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD'
     )
 }
 
@@ -570,8 +574,9 @@ function New-ExternalWatchSpec {
     }
     $descriptors = New-Object System.Collections.Generic.List[object]
     $seen = @{}
+    $script:descCounter = 0
     $add = {
-        param([string]$kind, [string]$path, [bool]$strict, [string[]]$terms, [int]$depth, [bool]$simulated = $false, [bool]$watchDirMtime = $false)
+        param([string]$kind, [string]$path, [bool]$strict, [string[]]$terms, [int]$depth, [bool]$simulated = $false, [bool]$watchDirMtime = $false, [int]$pollEvery = 1)
         $full = Get-NormalizedFullPath $path
         $dedupeKey = ($kind + '|' + $full).ToLowerInvariant()
         if ($seen.ContainsKey($dedupeKey)) { return }
@@ -586,16 +591,17 @@ function New-ExternalWatchSpec {
             terms = @($terms)
             depth = $depth
             watch_dir_mtime = $watchDirMtime
+            poll_every_n_ticks = [math]::Max(1, $pollEvery)
         })
     }
-    $script:descCounter = 0
+    $isControlled = [bool]$Context.ControlledFixture
+    $detectedRoot = $Context.DetectedProjectRoot
     foreach ($cache in (Get-NpmCacheWatchCandidates -Context $Context -OriginalEnv $OriginalEnv)) {
+        if ($isControlled -and -not (Test-PathInside -Child $cache.path -Parent $detectedRoot)) { continue }
         if (Test-Path -LiteralPath $cache.path) {
             $logs = Join-Path $cache.path '_logs'
-            if (Test-Path -LiteralPath $logs) {
-                & $add 'npm_cache_logs' $logs $true @() 4 $false $false
-            }
-            & $add 'npm_cache_root' $cache.path $true @() 1 $false $true
+            if (Test-Path -LiteralPath $logs) { & $add 'npm_cache_logs' $logs $true @() 4 $false $false 1 }
+            & $add 'npm_cache_root' $cache.path $true @() 1 $false $true 1
         }
     }
     foreach ($raw in $policy.external_guard.candidate_watch_dirs) {
@@ -603,38 +609,65 @@ function New-ExternalWatchSpec {
         if ([string]::IsNullOrWhiteSpace($expanded)) { continue }
         $full = Get-NormalizedFullPath $expanded
         if (-not (Test-Path -LiteralPath $full)) { continue }
+        if ($isControlled -and -not (Test-PathInside -Child $full -Parent $detectedRoot)) { continue }
         $low = $full.ToLowerInvariant()
         if ($low.EndsWith('\npm-cache') -or $low.EndsWith('/npm-cache')) {
             $logs = Join-Path $full '_logs'
-            if (Test-Path -LiteralPath $logs) { & $add 'npm_cache_logs' $logs $true @() 4 $false $false }
-            & $add 'npm_cache_root' $full $true @() 1 $false $true
+            if (Test-Path -LiteralPath $logs) { & $add 'npm_cache_logs' $logs $true @() 4 $false $false 1 }
+            & $add 'npm_cache_root' $full $true @() 1 $false $true 1
         } elseif ($low.Contains('remotion')) {
-            & $add 'remotion_cache' $full $true @() 3 $false $false
+            & $add 'remotion_cache' $full $true @() 3 $false $false 1
         } elseif ($full -match '(?i)temp$') {
-            & $add 'temp_root' $full $false $projectTerms ([int]$policy.external_guard.watch_temp_depth) $false $false
+            $sharedPoll = if ($isControlled) { 1 } else { [math]::Max(1, [int](Get-Prop $policy.external_guard 'runtime_shared_root_poll_every_n_ticks' 3)) }
+            & $add 'temp_root' $full $false $projectTerms ([int]$policy.external_guard.watch_temp_depth) $false $false $sharedPoll
         } else {
-            & $add 'user_dir' $full $false $projectTerms ([int]$policy.external_guard.watch_temp_depth) $false $false
+            $sharedPoll = if ($isControlled) { 1 } else { [math]::Max(1, [int](Get-Prop $policy.external_guard 'runtime_shared_root_poll_every_n_ticks' 3)) }
+            & $add 'user_dir' $full $false $projectTerms ([int]$policy.external_guard.watch_temp_depth) $false $false $sharedPoll
         }
     }
     foreach ($raw in $policy.external_guard.watch_temp_roots) {
         $full = Get-NormalizedFullPath ([string]$raw)
-        if (Test-Path -LiteralPath $full) {
-            & $add 'temp_root' $full $false $projectTerms ([int]$policy.external_guard.watch_temp_depth) $false $false
-        }
+        if (-not (Test-Path -LiteralPath $full)) { continue }
+        if ($isControlled -and -not (Test-PathInside -Child $full -Parent $detectedRoot)) { continue }
+        $sharedPoll = if ($isControlled) { 1 } else { [math]::Max(1, [int](Get-Prop $policy.external_guard 'runtime_shared_root_poll_every_n_ticks' 3)) }
+        & $add 'temp_root' $full $false $projectTerms ([int]$policy.external_guard.watch_temp_depth) $false $false $sharedPoll
     }
     foreach ($raw in $ExtraWatchRoots) {
         if ([string]::IsNullOrWhiteSpace($raw)) { continue }
         $full = Get-NormalizedFullPath $raw
         if (-not (Test-Path -LiteralPath $full)) { continue }
-        & $add 'simulated_external_root' $full $true @() 6 $true $false
+        $onAllowed = Test-AllowedDrive -Path $full -AllowedDrive $Context.AllowedDrive
+        if ($onAllowed) {
+            & $add 'simulated_external_root' $full $true @() 6 $true $false 1
+        } else {
+            & $add 'explicit_external_watch_root' $full $true @() 6 $false $false 1
+        }
+    }
+    $includeDrives = $true
+    if ($isControlled) {
+        $includeDrives = [bool](Get-Prop $policy.external_guard 'controlled_fixture_include_non_g_drives' $false)
+    }
+    $actualDrives = @()
+    if ($includeDrives) {
+        $driveDepth = [int](Get-Prop $policy.external_guard 'runtime_non_g_drive_depth' 2)
+        $drivePoll = [int](Get-Prop $policy.external_guard 'runtime_drive_scan_every_n_ticks' 10)
+        foreach ($dr in (Get-ActualNonAllowedDriveRoots -AllowedDrive $Context.AllowedDrive)) {
+            $actualDrives += [pscustomobject]@{root = $dr.root; drive = $dr.drive; drive_type = $dr.drive_type}
+            & $add 'non_g_drive_root' $dr.root $false $projectTerms $driveDepth $false $false $drivePoll
+        }
     }
     return [pscustomobject]@{
-        schema = 'stage36.storage_governance.external_watch_spec.v2'
+        schema = 'stage36.storage_governance.external_watch_spec.v3'
         project_terms = $projectTerms
         runtime_observation_terms = $runtimeTerms
         attribution_terms = $attrAll.ToArray()
         original_npm_config_cache = if ($OriginalEnv.ContainsKey('npm_config_cache') -and $OriginalEnv['npm_config_cache'].exists) { [string]$OriginalEnv['npm_config_cache'].value } else { $null }
         descriptors = $descriptors.ToArray()
+        non_g_drives_covered = @($actualDrives)
+        actual_non_g_drive_count = $actualDrives.Count
+        controlled_fixture = $isControlled
+        drive_scan_poll_every_n_ticks = [int](Get-Prop $policy.external_guard 'runtime_drive_scan_every_n_ticks' 10)
+        monitoring_basis = 'polling_and_reconciliation_not_os_sandbox'
     }
 }
 
@@ -644,8 +677,10 @@ function Get-ExternalSnapshot {
     foreach ($d in $Spec.descriptors) {
         $files = @{}
         $dirMtimes = @{}
+        $rootExisted = Test-Path -LiteralPath $d.path
+        $scanErrors = @()
         if ($d.watch_dir_mtime) {
-            if (Test-Path -LiteralPath $d.path) {
+            if ($rootExisted) {
                 try {
                     $rootInfo = [IO.DirectoryInfo]::new($d.path)
                     foreach ($child in $rootInfo.GetFileSystemInfos()) {
@@ -655,10 +690,12 @@ function Get-ExternalSnapshot {
                         } catch { }
                     }
                     $dirMtimes[($d.path.ToLowerInvariant())] = [int64]$rootInfo.LastWriteTimeUtc.Ticks
-                } catch { }
+                } catch { $scanErrors += "$($d.path): $($_.Exception.Message)" }
             }
         } else {
             $scan = Get-TreeFileEntries -Root $d.path -MaxDepth $d.depth
+            $rootExisted = [bool]$scan.exists
+            $scanErrors = @($scan.errors)
             foreach ($f in $scan.files) {
                 $files[$f.path.ToLowerInvariant()] = [pscustomobject]@{path = $f.path; bytes = $f.bytes; mtime_ticks = $f.mtime_ticks; mtime_utc = $f.mtime_utc}
             }
@@ -672,29 +709,63 @@ function Get-ExternalSnapshot {
             terms = $d.terms
             depth = $d.depth
             watch_dir_mtime = $d.watch_dir_mtime
+            poll_every_n_ticks = [int](Get-Prop $d 'poll_every_n_ticks' 1)
+            root_existed = $rootExisted
+            scan_errors = @($scanErrors)
             files = $files
             dir_mtimes = $dirMtimes
         }
     }
     return [pscustomobject]@{
-        schema = 'stage36.storage_governance.external_snapshot.v1'
+        schema = 'stage36.storage_governance.external_snapshot.v2'
         captured_at_utc = Get-UtcNowString
         descriptors = $snapshots
     }
 }
 
-function Compare-ExternalSnapshot {
-    param([Parameter(Mandatory)]$Spec, [Parameter(Mandatory)]$Baseline)
+function Compare-ExternalSnapshotDetailed {
+    param(
+        [Parameter(Mandatory)]$Spec,
+        [Parameter(Mandatory)]$Baseline,
+        [int]$TickNumber = 1,
+        [switch]$ScanAll
+    )
     $violations = @()
+    $unattributed = @()
+    $unattributedTotal = 0
+    $monitoringErrors = @()
+    $coverageGaps = @()
+    $descriptorsScanned = New-Object System.Collections.Generic.List[object]
     $attrTerms = @()
     if ($Spec.PSObject.Properties.Name -contains 'attribution_terms') { $attrTerms = @($Spec.attribution_terms) }
+    $runtimeTerms = @()
+    if ($Spec.PSObject.Properties.Name -contains 'runtime_observation_terms') { $runtimeTerms = @($Spec.runtime_observation_terms) }
     $baseMap = @{}
     foreach ($b in $Baseline.descriptors) { $baseMap[$b.id] = $b }
     foreach ($d in $Spec.descriptors) {
         if (-not $baseMap.ContainsKey($d.id)) { continue }
+        $pollEvery = [math]::Max(1, [int](Get-Prop $d 'poll_every_n_ticks' 1))
+        if (-not $ScanAll -and $pollEvery -gt 1 -and ($TickNumber % $pollEvery) -ne 0) { continue }
         $base = $baseMap[$d.id]
+        $descriptorsScanned.Add([pscustomobject]@{id = $d.id; kind = $d.kind; path = $d.path; poll_every_n_ticks = $pollEvery; scan_all = [bool]$ScanAll})
+        $rootExistsNow = Test-Path -LiteralPath $d.path
+        if ([bool]$base.root_existed -and -not $rootExistsNow) {
+            $monitoringErrors += [pscustomobject]@{
+                descriptor_id = $d.id
+                descriptor_kind = $d.kind
+                path = $d.path
+                reason = 'monitoring_root_unavailable_after_baseline'
+                error = 'root path disappeared or became inaccessible'
+                timestamp_utc = Get-UtcNowString
+                auto_deleted = $false
+            }
+            continue
+        }
         if ($d.watch_dir_mtime) {
-            if (-not (Test-Path -LiteralPath $d.path)) { continue }
+            if (-not $rootExistsNow) {
+                if ([bool]$base.root_existed -eq $false -and $base.files.Count -eq 0) { continue }
+                continue
+            }
             try {
                 $rootInfo = [IO.DirectoryInfo]::new($d.path)
                 $current = @{}
@@ -721,14 +792,31 @@ function Compare-ExternalSnapshot {
                         }
                     }
                 }
-            } catch { }
+            } catch {
+                $monitoringErrors += [pscustomobject]@{descriptor_id = $d.id; descriptor_kind = $d.kind; path = $d.path; reason = 'monitoring_scan_exception'; error = $_.Exception.Message; timestamp_utc = Get-UtcNowString; auto_deleted = $false}
+            }
             continue
         }
         $scan = Get-TreeFileEntries -Root $d.path -MaxDepth $d.depth
-        $currentPaths = @{}
+        if (-not $scan.exists) {
+            if ([bool]$base.root_existed) {
+                $monitoringErrors += [pscustomobject]@{descriptor_id = $d.id; descriptor_kind = $d.kind; path = $d.path; reason = 'monitoring_root_unavailable_after_baseline'; error = 'scan root not found'; timestamp_utc = Get-UtcNowString; auto_deleted = $false}
+            }
+            continue
+        }
+        foreach ($err in $scan.errors) {
+            $errPath = ($err -split ': ', 2)[0].Trim()
+            $rootTrim = $d.path.TrimEnd('\', '/')
+            $errTrim = $errPath.TrimEnd('\', '/')
+            $isRootError = $errTrim.Equals($rootTrim, [StringComparison]::OrdinalIgnoreCase)
+            if ($isRootError -or $d.strict -or $d.kind -in @('npm_cache_logs', 'remotion_cache', 'simulated_external_root', 'explicit_external_watch_root')) {
+                $monitoringErrors += [pscustomobject]@{descriptor_id = $d.id; descriptor_kind = $d.kind; path = $d.path; reason = 'monitoring_permission_or_scan_error'; error = $err; timestamp_utc = Get-UtcNowString; auto_deleted = $false}
+            } elseif ($coverageGaps.Count -lt 30) {
+                $coverageGaps += [pscustomobject]@{descriptor_id = $d.id; descriptor_kind = $d.kind; path = $d.path; error = $err}
+            }
+        }
         foreach ($f in $scan.files) {
             $key = $f.path.ToLowerInvariant()
-            $currentPaths[$key] = $true
             $changed = $false
             if (-not $base.files.ContainsKey($key)) {
                 $changed = $true
@@ -738,18 +826,37 @@ function Compare-ExternalSnapshot {
             }
             if (-not $changed) { continue }
             if ($d.kind -eq 'npm_cache_logs') {
-                # Shared machine: only attribute a new/modified npm log when its content
-                # references this guard's project/worktree/run paths.
-                if (-not (Test-TextFileContainsAnyTerm -Path $f.path -Terms $attrTerms)) { continue }
+                if (Test-TextFileContainsAnyTerm -Path $f.path -Terms $attrTerms) {
+                    $violations += [pscustomobject]@{
+                        descriptor_id = $d.id
+                        descriptor_kind = $d.kind
+                        path = $f.path
+                        bytes = $f.bytes
+                        mtime_utc = $f.mtime_utc
+                        reason = 'npm_cache_log_attributed_to_project'
+                        strict = $true
+                        simulated = [bool]$d.simulated
+                        auto_deleted = $false
+                    }
+                } else {
+                    $unattributedTotal++
+                    if ($unattributed.Count -lt 200) {
+                        $unattributed += [pscustomobject]@{descriptor_id = $d.id; descriptor_kind = $d.kind; path = $f.path; bytes = $f.bytes; mtime_utc = $f.mtime_utc; classification = 'unattributed_npm_log_other_process'; reason = 'content_has_no_guard_attribution_terms'; auto_deleted = $false}
+                    }
+                }
+                continue
             }
             $isViolation = $false
+            $reason = $null
+            $relPath = try { [IO.Path]::GetRelativePath($d.path, $f.path) } catch { $f.path }
             if ($d.strict) {
                 $isViolation = $true
-            } elseif (Test-NameHasTerm -Path $f.path -Terms ([string[]]$d.terms)) {
+                $reason = if ($d.kind -eq 'simulated_external_root') { 'new_or_modified_file_in_simulated_external_root' } else { 'new_or_modified_file_in_strict_external_root' }
+            } elseif (Test-NameHasTerm -Path $relPath -Terms ([string[]]$d.terms)) {
                 $isViolation = $true
+                $reason = 'new_or_modified_project_related_file_in_external_root'
             }
             if ($isViolation) {
-                $reason = if ($d.kind -eq 'npm_cache_logs') { 'npm_cache_log_attributed_to_project' } elseif ($d.strict) { 'new_or_modified_file_in_strict_external_root' } else { 'new_or_modified_project_related_file_in_external_root' }
                 $violations += [pscustomobject]@{
                     descriptor_id = $d.id
                     descriptor_kind = $d.kind
@@ -761,10 +868,34 @@ function Compare-ExternalSnapshot {
                     simulated = [bool]$d.simulated
                     auto_deleted = $false
                 }
+            } else {
+                $unattributedTotal++
+                if ($unattributed.Count -lt 200) {
+                    $hasRuntimeTerm = Test-NameHasTerm -Path $relPath -Terms ([string[]]$runtimeTerms)
+                    $classification = if ($hasRuntimeTerm) { 'unattributed_generic_runtime_term_in_shared_root' } else { 'unattributed_new_or_modified_file_in_shared_root' }
+                    $unattributed += [pscustomobject]@{descriptor_id = $d.id; descriptor_kind = $d.kind; path = $f.path; bytes = $f.bytes; mtime_utc = $f.mtime_utc; classification = $classification; reason = 'no_project_term_and_descriptor_is_non_strict'; auto_deleted = $false}
+                }
             }
         }
     }
-    return $violations
+    return [pscustomobject]@{
+        schema = 'stage36.storage_governance.external_compare.v2'
+        compared_at_utc = Get-UtcNowString
+        tick_number = $TickNumber
+        scan_all = [bool]$ScanAll
+        descriptors_scanned = $descriptorsScanned.ToArray()
+        violations = @($violations)
+        unattributed_observations_total = $unattributedTotal
+        unattributed_observations = @($unattributed)
+        monitoring_errors = @($monitoringErrors)
+        coverage_gaps = @($coverageGaps)
+    }
+}
+
+function Compare-ExternalSnapshot {
+    param([Parameter(Mandatory)]$Spec, [Parameter(Mandatory)]$Baseline, [int]$TickNumber = 1, [switch]$ScanAll)
+    $detailed = Compare-ExternalSnapshotDetailed -Spec $Spec -Baseline $Baseline -TickNumber $TickNumber -ScanAll:$ScanAll
+    return @($detailed.violations)
 }
 
 function Get-ExternalFullScan {
@@ -799,12 +930,13 @@ function Get-ExternalFullScan {
 
     $scanRoots = New-Object System.Collections.Generic.List[object]
     foreach ($d in $Spec.descriptors) {
-        if ($d.kind -in @('temp_root', 'user_dir', 'remotion_cache', 'npm_cache_logs', 'simulated_external_root')) {
+        if ($d.kind -in @('temp_root', 'user_dir', 'remotion_cache', 'npm_cache_logs', 'simulated_external_root', 'explicit_external_watch_root')) {
+            if ($Context.ControlledFixture -and $d.kind -notin @('simulated_external_root') -and -not (Test-PathInside -Child $d.path -Parent $Context.DetectedProjectRoot)) { continue }
             $scanRoots.Add([pscustomobject]@{
                 path = $d.path
                 depth = [math]::Max(3, [int]$d.depth)
                 terms = @($projectTerms)
-                strict = [bool]($d.simulated -or $d.kind -in @('npm_cache_logs', 'remotion_cache'))
+                strict = [bool]($d.simulated -or $d.kind -in @('npm_cache_logs', 'remotion_cache', 'explicit_external_watch_root'))
                 simulated = [bool]$d.simulated
                 kind = [string]$d.kind
             })
@@ -813,20 +945,22 @@ function Get-ExternalFullScan {
     foreach ($raw in $policy.external_guard.candidate_watch_dirs) {
         $full = Expand-PolicyString -Text ([string]$raw) -Context $Context
         if ([string]::IsNullOrWhiteSpace($full) -or -not (Test-Path -LiteralPath $full)) { continue }
+        if ($Context.ControlledFixture -and -not (Test-PathInside -Child $full -Parent $Context.DetectedProjectRoot)) { continue }
         $kindGuess = if ((Get-NormalizedFullPath $full).ToLowerInvariant().Contains('remotion')) { 'remotion_cache' } else { 'user_dir' }
         $scanRoots.Add([pscustomobject]@{path = (Get-NormalizedFullPath $full); depth = [int]$policy.external_guard.explicit_scan_depth; terms = $projectTerms; strict = $false; simulated = $false; kind = $kindGuess})
     }
     foreach ($raw in $policy.external_guard.watch_temp_roots) {
         $full = Get-NormalizedFullPath ([string]$raw)
-        if (Test-Path -LiteralPath $full) {
-            $scanRoots.Add([pscustomobject]@{path = $full; depth = [int]$policy.external_guard.explicit_scan_depth; terms = $projectTerms; strict = $false; simulated = $false; kind = 'temp_root'})
-        }
+        if (-not (Test-Path -LiteralPath $full)) { continue }
+        if ($Context.ControlledFixture -and -not (Test-PathInside -Child $full -Parent $Context.DetectedProjectRoot)) { continue }
+        $scanRoots.Add([pscustomobject]@{path = $full; depth = [int]$policy.external_guard.explicit_scan_depth; terms = $projectTerms; strict = $false; simulated = $false; kind = 'temp_root'})
     }
     foreach ($raw in $ExtraWatchRoots) {
         if ([string]::IsNullOrWhiteSpace($raw)) { continue }
         $full = Get-NormalizedFullPath $raw
         if (Test-Path -LiteralPath $full) {
-            $scanRoots.Add([pscustomobject]@{path = $full; depth = 6; terms = @(); strict = $true; simulated = $true; kind = 'simulated_external_root'})
+            $sim = Test-AllowedDrive -Path $full -AllowedDrive $Context.AllowedDrive
+            $scanRoots.Add([pscustomobject]@{path = $full; depth = 6; terms = @(); strict = $true; simulated = $sim; kind = if ($sim) { 'simulated_external_root' } else { 'explicit_external_watch_root' }})
         }
     }
 
@@ -906,26 +1040,31 @@ function Get-ExternalFullScan {
         }
     }
 
-    # Shallow scans on non-G drives for project-named artifacts or worktrees.
-    $driveRoots = @()
-    foreach ($d in $policy.external_guard.shallow_scan_drives) {
-        $driveRoots += [pscustomobject]@{path = [string]$d; depth = [int]$policy.external_guard.shallow_scan_depth}
+    # Dynamic shallow scans on ALL actual ready non-allowed drives (C/D/E/F/...).
+    $includeDrives = $true
+    if ($Context.ControlledFixture) {
+        $includeDrives = [bool](Get-Prop $policy.external_guard 'controlled_fixture_include_non_g_drives' $false)
     }
-    foreach ($dr in $driveRoots) {
-        if (-not (Test-Path -LiteralPath $dr.path)) { continue }
-        $scan = Get-TreeFileEntries -Root $dr.path -MaxDepth ([int]$dr.depth)
-        foreach ($err in $scan.errors) { if ($scanErrors.Count -lt 50) { $scanErrors += $err } }
-        $rootsScanned += [pscustomobject]@{root = $dr.path; depth = [int]$dr.depth; entries_seen = $scan.entries_seen; files_seen = $scan.files.Count; strict = $false; simulated = ($dr.path.StartsWith($Context.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)); kind = 'shallow_drive_scan'}
-        foreach ($f in $scan.files) {
-            $low = $f.path.ToLowerInvariant()
-            $isTerm = $false
-            foreach ($t in $projectTerms) { if (-not [string]::IsNullOrWhiteSpace($t) -and $low.Contains($t)) { $isTerm = $true; break } }
-            if ($isTerm) {
-                if ($termHitsAll.Count -lt 200) {
-                    $termHitsAll += [pscustomobject]@{path = $f.path; bytes = $f.bytes; mtime_utc = $f.mtime_utc; within_window = ($f.mtime_ticks -ge $sinceTicks); simulated = $false}
-                }
-                if ($f.mtime_ticks -ge $sinceTicks) {
-                    $newViolations += [pscustomobject]@{path = $f.path; bytes = $f.bytes; mtime_utc = $f.mtime_utc; root = $dr.path; reason = 'new_project_related_file_on_non_g_or_simulated_root'; simulated = $false; auto_deleted = $false}
+    $actualDrivesSeen = @()
+    if ($includeDrives) {
+        $driveDepth = [int](Get-Prop $policy.external_guard 'shallow_scan_depth' 2)
+        foreach ($drv in (Get-ActualNonAllowedDriveRoots -AllowedDrive $Context.AllowedDrive)) {
+            $actualDrivesSeen += $drv.drive
+            $rootPath = $drv.root
+            $scan = Get-TreeFileEntries -Root $rootPath -MaxDepth $driveDepth
+            foreach ($err in $scan.errors) { if ($scanErrors.Count -lt 50) { $scanErrors += $err } }
+            $rootsScanned += [pscustomobject]@{root = $rootPath; drive = $drv.drive; depth = $driveDepth; entries_seen = $scan.entries_seen; files_seen = $scan.files.Count; strict = $false; simulated = $false; kind = 'non_g_drive_root'}
+            foreach ($f in $scan.files) {
+                $low = $f.path.ToLowerInvariant()
+                $isTerm = $false
+                foreach ($t in $projectTerms) { if (-not [string]::IsNullOrWhiteSpace($t) -and $low.Contains($t)) { $isTerm = $true; break } }
+                if ($isTerm) {
+                    if ($termHitsAll.Count -lt 200) {
+                        $termHitsAll += [pscustomobject]@{path = $f.path; bytes = $f.bytes; mtime_utc = $f.mtime_utc; within_window = ($f.mtime_ticks -ge $sinceTicks); simulated = $false}
+                    }
+                    if ($f.mtime_ticks -ge $sinceTicks) {
+                        $newViolations += [pscustomobject]@{path = $f.path; bytes = $f.bytes; mtime_utc = $f.mtime_utc; root = $rootPath; reason = 'new_project_related_file_on_non_g_drive'; simulated = $false; auto_deleted = $false}
+                    }
                 }
             }
         }
@@ -937,10 +1076,12 @@ function Get-ExternalFullScan {
     }
 
     return [pscustomobject]@{
-        schema = 'stage36.storage_governance.external_scan.v2'
+        schema = 'stage36.storage_governance.external_scan.v3'
         scanned_at_utc = Get-UtcNowString
         since_utc = ConvertTo-UtcString $SinceUtc
         roots_scanned = $rootsScanned
+        actual_non_g_drives_covered = @($actualDrivesSeen)
+        drive_scans_included = $includeDrives
         term_hits_total = $termHitsAll.Count
         term_hits = $termHitsAll
         new_violations = $newViolations
@@ -951,12 +1092,13 @@ function Get-ExternalFullScan {
         ambiguous_runtime_activity_sample = $ambiguousSample
         unattributed_external_activity_total = $unattributedTotal
         unattributed_external_activity_sample = $unattributedSample
-        attribution_note = 'Shared temp/user roots are screened for project-specific terms only. Generic runtime terms (remotion/puppeteer) are recorded as unattributed observations because unrelated concurrent jobs may use shared temp directories. npm cache logs are attributed by log content mentioning this guard project/worktree/run path.'
+        attribution_note = 'Shared temp/user roots are screened for project-specific terms only. Generic runtime terms (remotion/puppeteer) and other non-project-term files are recorded as unattributed observations because unrelated concurrent jobs may use shared temp directories. npm cache logs are attributed by log content mentioning this guard project/worktree/run path. All actual ready non-allowed drive roots are dynamically included in production contexts.'
         attribution_terms_used = $attrTerms
         runtime_observation_terms = $runtimeTerms
         scan_errors_sample = $scanErrors
         simulated_roots_included = @($ExtraWatchRoots | Where-Object { -not [string]::IsNullOrWhiteSpace($_) } | ForEach-Object { Get-NormalizedFullPath $_ })
         auto_deleted_any = $false
+        coverage_scope = 'Non-G drive roots depth 2 plus known shared temp/user/cache roots depth 3-4; not a full-disk byte-level forensic scan; inaccessible system directories are reported in scan_errors_sample and depth-limited areas are not claimed as fully covered.'
     }
 }
 
@@ -1092,12 +1234,21 @@ function Invoke-StoragePreflight {
         [Parameter(Mandatory)]$Context,
         [Parameter(Mandatory)][string]$WorkingDirectory,
         [string]$Operation = 'preflight',
-        [long]$ExpectedAdditionalBytes = 0,
+        [string]$BudgetProfile = '',
+        [string]$BudgetFile = '',
+        $ExpectedAdditionalBytes = $null,
+        $SafetyMarginBytes = $null,
         [switch]$HighOccupancy,
-        [int]$EstimatedFrames = 0,
+        $EstimatedFrames = $null,
         [long]$FrameBytes = -1,
-        [long]$EstimatedCacheBytes = 0,
-        [long]$EstimatedTempBytes = 0,
+        $EstimatedCacheBytes = $null,
+        $EstimatedTempBytes = $null,
+        $Width = $null,
+        $Height = $null,
+        $DurationSeconds = $null,
+        $Fps = $null,
+        [string]$Format = '',
+        [string]$BudgetApprovalFile = '',
         [string]$RunId = '',
         [switch]$IgnoreConcurrent
     )
@@ -1107,12 +1258,9 @@ function Invoke-StoragePreflight {
     $hard = [int64]$budgets.project_root_hard_limit_bytes
     $wtHard = [int64]$budgets.worktree_peak_hard_limit_bytes
     $gMin = [int64]$budgets.g_free_min_bytes
-    $frameEstimate = if ($FrameBytes -ge 0) { $FrameBytes } else { [int64]$policy.runtime.frame_estimate_bytes }
-    $estimatedFramesBytes = [int64]$EstimatedFrames * [int64]$frameEstimate
-    $expectedTotal = [int64]$ExpectedAdditionalBytes + $estimatedFramesBytes + [int64]$EstimatedCacheBytes + [int64]$EstimatedTempBytes
-    if (-not $HighOccupancy -and $expectedTotal -ge [int64]$policy.runtime.high_occupancy_expected_bytes) { $HighOccupancy = $true }
+    $bpVersion = [string](Get-Prop (Get-Prop $policy 'budget_policy' $null) 'policy_version' 'UNKNOWN')
     $result = [ordered]@{
-        schema = 'stage36.storage_governance.preflight.v1'
+        schema = 'stage36.storage_governance.preflight.v2'
         generated_at_utc = Get-UtcNowString
         operation = $Operation
         run_id = if ($RunId) { $RunId } else { $null }
@@ -1120,23 +1268,19 @@ function Invoke-StoragePreflight {
         worktree_root = $Context.WorktreeRoot
         working_directory = $null
         policy_path = $Context.PolicyPath
+        policy_version = [string]$policy.policy_version
+        budget_policy_version = $bpVersion
         controlled_fixture = [bool]$Context.ControlledFixture
         budgets = [ordered]@{
             project_root_warning_bytes = $warning
             project_root_hard_limit_bytes = $hard
             worktree_peak_hard_limit_bytes = $wtHard
             g_free_min_bytes = $gMin
+            units = 'decimal bytes'
         }
         high_occupancy = [bool]$HighOccupancy
-        expected = [ordered]@{
-            expected_additional_bytes = [int64]$ExpectedAdditionalBytes
-            estimated_frames = [int64]$EstimatedFrames
-            frame_bytes = [int64]$frameEstimate
-            estimated_frames_bytes = $estimatedFramesBytes
-            estimated_cache_bytes = [int64]$EstimatedCacheBytes
-            estimated_temp_bytes = [int64]$EstimatedTempBytes
-            expected_total_additional_bytes = $expectedTotal
-        }
+        budget_decision = Initialize-BudgetDecisionFields -Operation $Operation -BudgetProfile $BudgetProfile -PolicyVersion $bpVersion
+        expected = $null
         sizes = $null
         projected = $null
         g_free = $null
@@ -1152,22 +1296,22 @@ function Invoke-StoragePreflight {
         $result.working_directory = $wd
         if (-not (Test-Path -LiteralPath $wd)) {
             $result.blockers += "working_directory_missing: $wd"
+            $result.budget_decision.budget_decision = 'NOT_EVALUATED_INVALID_PATH'
             return $result
         }
         if (-not (Test-AllowedDrive -Path $wd -AllowedDrive $Context.AllowedDrive)) {
             $result.blockers += "working_directory_outside_allowed_drive_$($Context.AllowedDrive): $wd"
+            $result.budget_decision.budget_decision = 'NOT_EVALUATED_INVALID_PATH'
             return $result
         }
         if (-not (Test-PathInside -Child $wd -Parent $Context.ProjectRoot)) {
             $result.blockers += "working_directory_outside_project_root: $wd"
+            $result.budget_decision.budget_decision = 'NOT_EVALUATED_INVALID_PATH'
             return $result
         }
         $rootSize = Measure-Tree -Path $Context.ProjectRoot
         $wtSize = if ($Context.WorktreeRoot.Equals($Context.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { $rootSize } else { Measure-Tree -Path $Context.WorktreeRoot }
         $freeBytes = Get-FreeSpaceBytes -DriveOrRoot $Context.AllowedDrive
-        $projectedRoot = [int64]$rootSize.bytes + $expectedTotal
-        $projectedWorktree = [int64]$wtSize.bytes + $expectedTotal
-        $gFreeAfter = [int64]$freeBytes - $expectedTotal
         $result.sizes = [ordered]@{
             project_root_bytes = [int64]$rootSize.bytes
             project_root_files = [int64]$rootSize.files
@@ -1176,12 +1320,54 @@ function Invoke-StoragePreflight {
             warning_headroom_bytes = ($warning - [int64]$rootSize.bytes)
             hard_headroom_bytes = ($hard - [int64]$rootSize.bytes)
         }
+        $budget = Resolve-OperationBudget -Context $Context -Operation $Operation -BudgetProfile $BudgetProfile -BudgetFile $BudgetFile -ExpectedAdditionalBytes $ExpectedAdditionalBytes -SafetyMarginBytes $SafetyMarginBytes -Width $Width -Height $Height -EstimatedFrames $EstimatedFrames -DurationSeconds $DurationSeconds -Fps $Fps -Format $Format -EstimatedCacheBytes $EstimatedCacheBytes -EstimatedTempBytes $EstimatedTempBytes -HighOccupancy:$HighOccupancy
+        $bd = $budget.fields
+        $bd.project_root_current_bytes = [int64]$rootSize.bytes
+        $bd.worktree_current_bytes = [int64]$wtSize.bytes
+        $bd.g_free_bytes = [int64]$freeBytes
+        if (-not $budget.valid) {
+            $result.budget_decision = $bd
+            $result.high_occupancy = [bool]$budget.high_occupancy
+            $result.blockers = @($budget.blockers)
+            $result.decision = [string]$budget.decision
+            $result.exit_code = [int]$budget.exit_code
+            return $result
+        }
+        $expectedBytes = [int64]$budget.expected_additional_bytes
+        $safetyBytes = [int64]$budget.safety_margin_bytes
+        $expectedTotal = [int64]($expectedBytes + $safetyBytes)
+        $projectedRoot = [int64]$rootSize.bytes + $expectedTotal
+        $projectedWorktree = [int64]$wtSize.bytes + $expectedTotal
+        $gFreeAfter = [int64]$freeBytes - $expectedTotal
+        $isHigh = [bool]$budget.high_occupancy
+        $result.high_occupancy = $isHigh
+        $comp = $bd.components
+        $compFrames = $null; $compCache = $null; $compTemp = $null
+        if ($comp -is [System.Collections.IDictionary]) {
+            if ($comp.Contains('frames')) { $compFrames = [int64]$comp['frames'] }
+            if ($comp.Contains('estimated_cache_bytes')) { $compCache = [int64]$comp['estimated_cache_bytes'] }
+            if ($comp.Contains('estimated_temp_bytes')) { $compTemp = [int64]$comp['estimated_temp_bytes'] }
+        } elseif ($null -ne $comp) {
+            $pf = Get-Prop $comp 'frames' $null; if ($null -ne $pf) { $compFrames = [int64]$pf }
+            $pc = Get-Prop $comp 'estimated_cache_bytes' $null; if ($null -ne $pc) { $compCache = [int64]$pc }
+            $pt = Get-Prop $comp 'estimated_temp_bytes' $null; if ($null -ne $pt) { $compTemp = [int64]$pt }
+        }
+        $result.expected = [ordered]@{
+            expected_additional_bytes = $expectedBytes
+            safety_margin_bytes = $safetyBytes
+            expected_total_additional_bytes = $expectedTotal
+            estimated_frames = $compFrames
+            estimated_cache_bytes = $compCache
+            estimated_temp_bytes = $compTemp
+            budget_profile = $bd.budget_profile
+        }
         $result.projected = [ordered]@{
             project_root_bytes = $projectedRoot
             worktree_bytes = $projectedWorktree
             g_free_after_bytes = $gFreeAfter
             projected_warning_crossed = ($projectedRoot -ge $warning)
             projected_hard_crossed = ($projectedRoot -ge $hard)
+            projected_worktree_hard_crossed = ($projectedWorktree -ge $wtHard)
         }
         $result.g_free = [ordered]@{
             allowed_drive = $Context.AllowedDrive
@@ -1190,6 +1376,10 @@ function Invoke-StoragePreflight {
             projected_free_after_bytes = $gFreeAfter
             ok = ($freeBytes -ge $gMin -and $gFreeAfter -ge $gMin)
         }
+        $bd.project_root_projected_bytes = $projectedRoot
+        $bd.worktree_projected_bytes = $projectedWorktree
+        $bd.g_free_after_projection_bytes = $gFreeAfter
+        $bd.high_occupancy = $isHigh
         $active = @()
         if (-not $IgnoreConcurrent) {
             $active = @(Get-ActiveRunEntries -Context $Context -ExcludeRunId $RunId)
@@ -1198,57 +1388,104 @@ function Invoke-StoragePreflight {
         $result.checks = [ordered]@{
             path_inside_project = $true
             path_on_allowed_drive = $true
+            budget_valid = $true
+            budget_policy_version_current = ($bpVersion -eq [string](Get-Prop $budget.fields 'budget_policy_version' $bpVersion))
             g_free_ok = [bool]$result.g_free.ok
             current_root_below_warning = ([int64]$rootSize.bytes -lt $warning)
             current_root_below_hard = ([int64]$rootSize.bytes -lt $hard)
+            current_worktree_below_hard = ([int64]$wtSize.bytes -lt $wtHard)
             projected_root_below_hard = ($projectedRoot -lt $hard)
             projected_worktree_below_hard = ($projectedWorktree -lt $wtHard)
-            no_blocking_concurrent_run = (-not ([bool]$HighOccupancy -and $active.Count -gt 0))
+            no_blocking_concurrent_run = (-not ($isHigh -and $active.Count -gt 0))
         }
+        $blockers = New-Object System.Collections.Generic.List[string]
+        $warnings = New-Object System.Collections.Generic.List[string]
         if (-not $result.g_free.ok) {
-            $result.blockers += "g_free_below_minimum_or_projection_below_minimum: free=$freeBytes min=$gMin projected=$gFreeAfter"
+            $blockers.Add("g_free_below_minimum_or_projection_below_minimum: free=$freeBytes min=$gMin projected=$gFreeAfter")
         }
         if ($active.Count -gt 0) {
-            if ($HighOccupancy) {
-                $result.blockers += "active_concurrent_high_occupancy_run_detected: count=$($active.Count)"
+            if ($isHigh) {
+                $blockers.Add("active_concurrent_high_occupancy_run_detected: count=$($active.Count)")
             } else {
-                $result.warnings += "active_concurrent_run_detected_low_occupancy_allowed: count=$($active.Count)"
+                $warnings.Add("active_concurrent_run_detected_low_occupancy_allowed: count=$($active.Count)")
             }
         }
-        if (-not $result.checks.current_root_below_hard -or -not $result.checks.projected_root_below_hard -or -not $result.checks.projected_worktree_below_hard -or $wtSize.bytes -ge $wtHard) {
-            $result.blockers += "hard_limit_reached_or_projected: current_root=$($rootSize.bytes) projected_root=$projectedRoot worktree=$($wtSize.bytes) hard=$hard"
+        $hardHit = (-not $result.checks.current_root_below_hard) -or (-not $result.checks.projected_root_below_hard) -or (-not $result.checks.projected_worktree_below_hard) -or (-not $result.checks.current_worktree_below_hard)
+        if ($hardHit) {
+            $blockers.Add("hard_limit_reached_or_projected: current_root=$($rootSize.bytes) projected_root=$projectedRoot worktree=$($wtSize.bytes) projected_worktree=$projectedWorktree hard=$hard worktree_hard=$wtHard")
         }
-        if ($result.blockers.Count -gt 0) {
-            if (@($result.blockers | Where-Object { $_ -like 'working_directory_*' }).Count -gt 0) {
-                $result.decision = 'INVALID_PATH'; $result.exit_code = 5
-            } elseif (@($result.blockers | Where-Object { $_ -like 'g_free_*' }).Count -gt 0) {
+        if ($blockers.Count -gt 0) {
+            if (@($blockers | Where-Object { $_ -like 'g_free_*' }).Count -gt 0) {
                 $result.decision = 'BLOCKED_FREE_SPACE'; $result.exit_code = 4
-            } elseif (@($result.blockers | Where-Object { $_ -like 'active_concurrent_*' }).Count -gt 0) {
+            } elseif (@($blockers | Where-Object { $_ -like 'active_concurrent_*' }).Count -gt 0) {
                 $result.decision = 'BLOCKED_CONCURRENT_RUN'; $result.exit_code = 6
             } else {
                 $result.decision = 'BLOCKED_HARD_LIMIT'; $result.exit_code = 2
             }
+            $result.blockers = @($blockers.ToArray())
+            $result.warnings = @($warnings.ToArray())
+            $bd.blockers = @($blockers.ToArray())
+            $bd.warnings = @($warnings.ToArray())
+            $bd.budget_decision = $result.decision
+            $result.budget_decision = $bd
             return $result
         }
         if ($projectedRoot -ge $warning -or [int64]$rootSize.bytes -ge $warning) {
-            if ($HighOccupancy) {
-                $result.blockers += "warning_line_reached_for_high_occupancy_operation: current=$($rootSize.bytes) projected=$projectedRoot warning=$warning"
+            if ($isHigh) {
+                $approval = [ordered]@{provided = $false; valid = $false; reason = 'no_approval_file_provided'}
+                if (-not [string]::IsNullOrWhiteSpace($BudgetApprovalFile)) {
+                    $a = Test-BudgetApprovalFile -Context $Context -Path $BudgetApprovalFile -Operation $Operation -BudgetProfile ([string]$bd.budget_profile) -ProjectedRootBytes $projectedRoot -WarningBytes $warning -HardLimitBytes $hard
+                    $approval = [ordered]@{provided = $true; valid = [bool]$a.valid; reason = $a.reason; path = $a.path; approval = $a.approval}
+                }
+                $bd.approval = $approval
+                if ([bool]$approval.valid) {
+                    $warnings.Add("controlled_validation_warning_exception_approved: approval_id=$($approval.approval.approval_id) projected_root=$projectedRoot warning=$warning")
+                    $result.decision = 'WARNING_ALLOWED'
+                    $result.exit_code = 0
+                    $result.warnings = @($warnings.ToArray())
+                    $result.blockers = @()
+                    $bd.blockers = @()
+                    $bd.warnings = @($warnings.ToArray())
+                    $bd.budget_decision = 'WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED'
+                    $result.budget_decision = $bd
+                    return $result
+                }
+                $blockers.Add("warning_line_reached_for_high_occupancy_operation: current=$($rootSize.bytes) projected=$projectedRoot warning=$warning approval_reason=$($approval.reason)")
+                $result.blockers = @($blockers.ToArray())
+                $result.warnings = @($warnings.ToArray())
                 $result.decision = 'BLOCKED_WARNING_HIGH_OCCUPANCY'
                 $result.exit_code = 3
+                $bd.blockers = @($blockers.ToArray())
+                $bd.warnings = @($warnings.ToArray())
+                $bd.budget_decision = 'BLOCKED_WARNING_HIGH_OCCUPANCY'
+                $result.budget_decision = $bd
                 return $result
             }
-            $result.warnings += "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=$($rootSize.bytes) projected=$projectedRoot warning=$warning"
+            $warnings.Add("warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=$($rootSize.bytes) projected=$projectedRoot warning=$warning")
+            $result.warnings = @($warnings.ToArray())
+            $result.blockers = @()
             $result.decision = 'WARNING_ALLOWED'
             $result.exit_code = 0
+            $bd.blockers = @()
+            $bd.warnings = @($warnings.ToArray())
+            $bd.budget_decision = 'WARNING_ALLOWED'
+            $result.budget_decision = $bd
             return $result
         }
+        $result.warnings = @($warnings.ToArray())
+        $result.blockers = @()
         $result.decision = 'OK'
         $result.exit_code = 0
+        $bd.blockers = @()
+        $bd.warnings = @($warnings.ToArray())
+        $bd.budget_decision = 'OK'
+        $result.budget_decision = $bd
         return $result
     } catch {
         $result.blockers += "preflight_exception: $($_.Exception.Message)"
         $result.decision = 'INVALID_PATH'
         $result.exit_code = 5
+        $result.budget_decision.budget_decision = 'NOT_EVALUATED_PREFLIGHT_EXCEPTION'
         return $result
     }
 }
