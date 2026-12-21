@@ -1,0 +1,59 @@
+{
+  "actual_non_g_drives": [
+    {
+      "drive": "C:\\",
+      "root": "C:\\",
+      "drive_type": "Fixed"
+    },
+    {
+      "drive": "D:\\",
+      "root": "D:\\",
+      "drive_type": "Fixed"
+    },
+    {
+      "drive": "E:\\",
+      "root": "E:\\",
+      "drive_type": "Fixed"
+    },
+    {
+      "drive": "F:\\",
+      "root": "F:\\",
+      "drive_type": "Fixed"
+    }
+  ],
+  "spec_schema": "stage36.storage_governance.external_watch_spec.v3",
+  "actual_non_g_drive_count": 4,
+  "drive_scan_poll_every_n_ticks": 10,
+  "non_g_drive_descriptors": [
+    {
+      "id": "watch-11",
+      "path": "C:\\",
+      "depth": 1,
+      "strict": false,
+      "poll_every_n_ticks": 10
+    },
+    {
+      "id": "watch-12",
+      "path": "D:\\",
+      "depth": 1,
+      "strict": false,
+      "poll_every_n_ticks": 10
+    },
+    {
+      "id": "watch-13",
+      "path": "E:\\",
+      "depth": 1,
+      "strict": false,
+      "poll_every_n_ticks": 10
+    },
+    {
+      "id": "watch-14",
+      "path": "F:\\",
+      "depth": 1,
+      "strict": false,
+      "poll_every_n_ticks": 10
+    }
+  ],
+  "monitoring_basis": "polling_and_reconciliation_not_os_sandbox",
+  "real_non_g_write_tests": "NOT_RUN: task prohibits writing any project-related file to C/D/E/F; runtime monitoring verified by real read-only drive coverage plus controlled G-drive simulated roots."
+}

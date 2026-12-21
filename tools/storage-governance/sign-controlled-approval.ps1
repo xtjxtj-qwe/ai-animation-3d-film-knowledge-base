@@ -7,9 +7,11 @@ Cert:\CurrentUser\My. The private key is used in-process only; it is never
 exported, printed, copied or written into Git / project files.
 
 This script does NOT create certificates, does NOT import certificates and does
-NOT modify system security settings. A public key must already be pinned in
-storage-policy.json budget_policy.approval_policy.trusted_public_keys by the
-human operator before an approval can be signed for that identity.
+NOT modify system security settings. A public key must already be pinned in the
+external machine-protected trust root
+(CommonApplicationData\Stage36StorageGovernance\trusted-public-keys.json,
+provisioned interactively by the user) before an approval can be signed for
+that identity. storage-policy.json is never a trust root.
 #>
 [CmdletBinding()]
 param(
@@ -92,11 +94,15 @@ try {
         }
         $spkiBase64 = [Convert]::ToBase64String($spki)
         $fingerprint = Get-ApprovalPublicKeyFingerprint -PublicKeySpkiBase64 $spkiBase64
-        $keyEntry = Find-ApprovalTrustedPublicKey -Policy $policy -Fingerprint $fingerprint
-        if ($null -eq $keyEntry) {
-            throw "public key is not pinned in policy trusted_public_keys; fingerprint=$fingerprint spki_base64=$spkiBase64 (pin this PUBLIC key in policy first; never pin/export a private key)"
+        $trustRoot = Read-ApprovalTrustRoot -Context $ctx
+        if (-not [bool]$trustRoot.ok) {
+            throw "external trust root unavailable or invalid: $($trustRoot.reason) ($($trustRoot.error)); user must provision the machine-protected external trust root interactively first"
         }
-        if ([string](Get-Prop $keyEntry 'status' '') -ne 'trusted') { throw 'matching policy public key entry is not trusted/active' }
+        $keyEntry = Find-ApprovalTrustedPublicKey -TrustRoot $trustRoot -PublicKeyFingerprint $fingerprint
+        if ($null -eq $keyEntry) {
+            throw "public key is not pinned in the external trust root ($($trustRoot.path)); fingerprint=$fingerprint spki_base64=$spkiBase64 (pin this PUBLIC key externally first; never pin/export a private key)"
+        }
+        if ([string](Get-Prop $keyEntry 'status' '') -ne 'trusted') { throw 'matching external trust-root public key entry is not trusted/active' }
         $polIdentity = [string](Get-Prop $keyEntry 'identity' '')
         $identity = if ([string]::IsNullOrWhiteSpace($ApproverIdentity)) { $polIdentity } else { $ApproverIdentity }
         if ($identity -ne $polIdentity) { throw "approver identity does not match pinned policy key identity: provided=$identity pinned=$polIdentity" }

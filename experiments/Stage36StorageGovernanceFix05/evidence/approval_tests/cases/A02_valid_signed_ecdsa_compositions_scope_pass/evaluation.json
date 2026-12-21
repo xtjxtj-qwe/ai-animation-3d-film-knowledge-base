@@ -1,0 +1,92 @@
+{
+  "schema": "stage36.storage_governance.fix05_approval_protocol_case.v1",
+  "case_id": "A02_valid_signed_ecdsa_compositions_scope_pass",
+  "description": "correctly signed ECDSA P-256 approval + controlled_validation scope passes and starts controlled stub child",
+  "classification": "CONTROLLED_CRYPTOGRAPHIC_FIXTURE_POSITIVE_RUN",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "expected": {
+    "exit_code": 0,
+    "child_started": true,
+    "probe_marker_exists": true,
+    "approval_valid": true,
+    "reason_contains": []
+  },
+  "actual": {
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 5803.68,
+    "child_started": true,
+    "probe_marker_exists": true,
+    "run_dir_created": true,
+    "events_log_present": true,
+    "parsed_status": "OK",
+    "parsed_reason": "",
+    "approval_reason": "",
+    "approval_valid": true,
+    "budget_decision": "WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED",
+    "identity_authentication": {
+      "verified": true,
+      "reason": null,
+      "authentication_method": "digital_signature_pinned_public_key",
+      "trusted_key_configured": true,
+      "approver_identity": "controlled-fixture-ecdsa-approver",
+      "public_key_fingerprint": "a745bee5b2783b3a482adf41b5bf27fc8e37feac937febdecfc6fd91e899c88f",
+      "signature_algorithm": "ECDSA-P256-SHA256",
+      "signature_verified": true,
+      "legacy_unsigned_approval_accepted": false
+    },
+    "operation_authorization": {
+      "verified": true,
+      "reason": null,
+      "operation": "remotion:compositions",
+      "approved_operation": "remotion:compositions",
+      "budget_profile": "REMOTION_COMPOSITIONS",
+      "required_budget_template": "REMOTION_COMPOSITIONS",
+      "approved_required_budget_template": "REMOTION_COMPOSITIONS",
+      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+      "policy_version": "4.0.0",
+      "approval_version": "fix05-1",
+      "controlled_validation_scope": "controlled_validation",
+      "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "actual_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "approved_arguments_hash": "sha256:68b0503eb8303305843a43f25af699106728324af2e6c2a6e153a631d9a58459",
+      "actual_arguments_hash": "sha256:68b0503eb8303305843a43f25af699106728324af2e6c2a6e153a631d9a58459",
+      "nonce": "e84dc67ac16f4148a58884a046210ce8",
+      "valid_window_ok": true,
+      "not_before_utc": "2026-12-21T19:02:14.651Z",
+      "expires_utc": "2026-12-21T19:12:14.651Z",
+      "replay_ok": true
+    },
+    "capacity_budget": {
+      "verified": true,
+      "reason": null,
+      "projected_root_bytes": 83886440,
+      "maximum_project_size_bytes": 3400000000,
+      "maximum_run_directory_bytes": 100000000,
+      "maximum_run_directory_bytes_limit": 134217728,
+      "warning_bytes": 1029,
+      "hard_limit_bytes": 3500000000,
+      "budget_expected_total_bytes": 83886080
+    },
+    "replay_protection": {
+      "checked": true,
+      "consumed": true,
+      "ledger_dir": "G:\\mywork\\AI\\Project\\AI���붯����3DӰ������֪ʶ��\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\fix05-approval-tests\\approval-valid-ecdsa\\project\\.storage-governance-shared\\approval-ledger",
+      "ledger_id": "fb9ec610d9dc45e58633bff81e1003f8",
+      "approval_id_hash": "e3e6413901a1762eff17ab64f5b6443347895cdd62db65d8d368c0bfb4ccb2cf",
+      "nonce_hash": "5c3b635b2a6e7700af65ce522229b0a0982b04e5773bfbb72376109d61e92625",
+      "journal_entry_count": 1,
+      "reason": null
+    },
+    "preflight_blockers": null
+  },
+  "checks": [
+    "exit_code=0 child_started=True probe_marker=True run_dir_created=True events_log=True",
+    "approval.reason= approval.valid=True budget_profile=REMOTION_COMPOSITIONS required=REMOTION_COMPOSITIONS bd=WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED"
+  ],
+  "failures": [],
+  "evidence_dir": "experiments/Stage36StorageGovernanceFix05/evidence/approval_tests/cases/A02_valid_signed_ecdsa_compositions_scope_pass",
+  "recorded_at_utc": "2026-12-21T19:02:20.570Z"
+}

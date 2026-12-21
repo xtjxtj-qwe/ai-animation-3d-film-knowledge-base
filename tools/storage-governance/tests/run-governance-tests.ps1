@@ -25,8 +25,8 @@ Set-StrictMode -Version Latest
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
-$DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix04')
-$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\tests') }
+$DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix05')
+$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\governance_tests') }
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $Preflight = Join-Path $Tools 'storage-preflight.ps1'
 $Postcheck = Join-Path $Tools 'storage-postcheck.ps1'
@@ -211,18 +211,29 @@ function New-EphemeralApprovalTestKey {
 }
 
 function Set-FixtureTrustedApprovalKey {
-    param([Parameter(Mandatory)][string]$PolicyPath, [Parameter(Mandatory)]$Key)
+    param([Parameter(Mandatory)][string]$PolicyPath, [Parameter(Mandatory)][string]$ProjectRoot, [Parameter(Mandatory)]$Key)
     $obj = Get-Content -LiteralPath $PolicyPath -Raw -Encoding utf8 | ConvertFrom-Json
-    $entry = [pscustomobject]@{
-        identity = $Key.Identity
-        fingerprint_sha256 = $Key.Fingerprint
-        public_key_spki_base64 = $Key.PublicKeySpkiBase64
-        status = 'trusted'
-        allowed_algorithms = @($Key.Algorithm)
-        note = 'Controlled cryptographic fixture public key pinned only in test policy; real policy remains fail-closed with empty trusted_public_keys.'
+    if ($null -ne $obj.budget_policy.approval_policy.PSObject.Properties['trusted_public_keys']) {
+        throw 'fixture policy must not contain inline trusted_public_keys under FIX-05'
     }
-    $obj.budget_policy.approval_policy.trusted_public_keys = @($entry)
-    Write-JsonFile -Path $PolicyPath -Object $obj
+    $trustPath = Join-Path (Get-NormalizedFullPath $ProjectRoot) 'external-trust-root-fixture.json'
+    Write-JsonFile -Path $trustPath -Object ([ordered]@{
+        schema = 'stage36.storage_governance.approval_trust_root.v1'
+        root_version = 1
+        provisioned_by = 'controlled_cryptographic_fixture_NOT_real_user_trust_root'
+        created_at_utc = Get-UtcNowString
+        trusted_public_keys = @([ordered]@{
+            identity = $Key.Identity
+            public_key_fingerprint = $Key.Fingerprint
+            public_key_spki_base64 = $Key.PublicKeySpkiBase64
+            status = 'trusted'
+            allowed_algorithms = @($Key.Algorithm)
+            note = 'CONTROLLED CRYPTOGRAPHIC FIXTURE ONLY - not a real user trust root'
+        })
+    })
+    $ledgerCtx = [pscustomobject]@{ProjectRoot = (Get-NormalizedFullPath $ProjectRoot); DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $obj; ControlledFixture = $true}
+    Initialize-ApprovalReplayLedger -Context $ledgerCtx -InitializedBy 'controlled_cryptographic_fixture' | Out-Null
+    return $trustPath
 }
 
 function New-TestSignedApproval {
@@ -239,9 +250,9 @@ function New-TestSignedApproval {
         [string]$ApprovalTimestamp = '',
         [string]$ExpirationTimestamp = '',
         [string]$Nonce = '',
-        [string]$ApprovalVersion = 'fix04-1',
-        [string]$TaskId = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04',
-        [string]$PolicyVersion = '3.0.0',
+        [string]$ApprovalVersion = 'fix05-1',
+        [string]$TaskId = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05',
+        [string]$PolicyVersion = '4.0.0',
         [string]$Scope = 'controlled_validation',
         $SignerKey = $null
     )
@@ -279,6 +290,57 @@ function New-TestSignedApproval {
     }
     $approval['signature'] = 'base64:' + [Convert]::ToBase64String($sig)
     return $approval
+}
+
+function Initialize-ApprovedWrapperFixture {
+    param([Parameter(Mandatory)][string]$Name)
+    $fx = New-FixtureProject -Name $Name
+    $rem = Join-Path $fx.project 'remotion'
+    New-Item -ItemType Directory -Force -Path $rem | Out-Null
+    $sizeBefore = [int64](Measure-Tree -Path $fx.project).bytes
+    $p = Get-Content -LiteralPath $PolicyMainPath -Raw -Encoding utf8 | ConvertFrom-Json
+    $p.external_guard.candidate_watch_dirs = @()
+    $p.external_guard.watch_temp_roots = @()
+    $p.external_guard.controlled_fixture_include_non_g_drives = $false
+    $p.budgets.project_root_warning_bytes = $sizeBefore + 1000
+    $p.budgets.project_root_hard_limit_bytes = 3500000000
+    $p.budgets.worktree_peak_hard_limit_bytes = 3500000000
+    $p.budgets.g_free_min_bytes = 1000000000
+    $policyPath = Join-Path $fx.root 'policy.json'
+    Write-JsonFile -Path $policyPath -Object $p
+    $key = New-EphemeralApprovalTestKey -Algorithm 'RSA-SHA256-PKCS1' -Identity 'controlled-fixture-wrapper-regression-approver'
+    $trustPath = Set-FixtureTrustedApprovalKey -PolicyPath $policyPath -ProjectRoot $fx.project -Key $key
+    $fx | Add-Member -NotePropertyName rem -NotePropertyValue $rem
+    $fx | Add-Member -NotePropertyName policy_path -NotePropertyValue $policyPath
+    $fx | Add-Member -NotePropertyName trust_root_path -NotePropertyValue $trustPath
+    $fx | Add-Member -NotePropertyName key -NotePropertyValue $key
+    $fx | Add-Member -NotePropertyName runtime -NotePropertyValue (Join-Path $fx.project '.storage-governance-runtime')
+    return $fx
+}
+
+function New-WrapperApprovalFile {
+    param(
+        [Parameter(Mandatory)]$Fixture,
+        [Parameter(Mandatory)][string]$ApprovalId,
+        [Parameter(Mandatory)][string]$Action,
+        [Parameter(Mandatory)][string]$BudgetProfile,
+        [string[]]$RemotionArgs = @(),
+        [string]$CliPath = $StubRemotionCli
+    )
+    $p = Get-Content -LiteralPath $Fixture.policy_path -Raw -Encoding utf8 | ConvertFrom-Json
+    $browser = [string]$p.remotion.browser_executable
+    $finalArgs = @($CliPath, $Action) + @($RemotionArgs) + @("--browser-executable=$browser", '--bundle-cache=false')
+    if ($Action -eq 'render') {
+        $finalArgs += "--gl=$([string]$p.remotion.gl)"
+        $finalArgs += "--concurrency=$([string]$p.remotion.concurrency)"
+    } elseif ($Action -eq 'still') {
+        $finalArgs += "--gl=$([string]$p.remotion.gl)"
+    }
+    $operation = "remotion:$Action"
+    $signed = New-TestSignedApproval -Key $Fixture.key -ApprovalId $ApprovalId -Operation $operation -BudgetProfile $BudgetProfile -Command 'node' -Arguments $finalArgs -MaximumProjectSizeBytes 3400000000 -MaximumRunDirectoryBytes 100000000
+    $path = Join-Path $Fixture.root ("approval-" + ($ApprovalId -replace '[^A-Za-z0-9_.-]', '_') + '.json')
+    Write-JsonFile -Path $path -Object $signed
+    return $path
 }
 
 $results = New-Object System.Collections.Generic.List[object]
@@ -697,14 +759,17 @@ catch {
 
 # T08 Remotion wrapper configuration: fixed system Chrome + bundle-cache=false + gl/concurrency
 try {
-    $fx = New-FixtureProject -Name 'remotion-config-fixture'
-    $rem = Join-Path $fx.project 'remotion'
-    New-Item -ItemType Directory -Force -Path $rem | Out-Null
+    $fx = Initialize-ApprovedWrapperFixture -Name 'remotion-config-fixture'
+    $rem = $fx.rem
     $policyObj = Get-Content -LiteralPath $PolicyMainPath -Raw -Encoding utf8 | ConvertFrom-Json
-    $compOut = & $Wrapper -Action compositions -RemotionArgs @('src/index.ts') -ProjectDir $rem -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx.project -BudgetProfile 'REMOTION_COMPOSITIONS' -RunId 't08-remotion-compositions-config' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $t08CompRemotionArgs = @('src/index.ts')
+    $t08RenderRemotionArgs = @('src/index.ts', 'PipelineValidation', 'out.mp4')
+    $t08CompApproval = New-WrapperApprovalFile -Fixture $fx -ApprovalId 'T08-COMP-001' -Action 'compositions' -BudgetProfile 'REMOTION_COMPOSITIONS' -RemotionArgs $t08CompRemotionArgs
+    $t08RenderApproval = New-WrapperApprovalFile -Fixture $fx -ApprovalId 'T08-RENDER-001' -Action 'render' -BudgetProfile 'REMOTION_RENDER' -RemotionArgs $t08RenderRemotionArgs
+    $compOut = & $Wrapper -Action compositions -RemotionArgs $t08CompRemotionArgs -ProjectDir $rem -RemotionCliPath $StubRemotionCli -ControlledFixture -PolicyPath $fx.policy_path -TrustRootFile $fx.trust_root_path -ProjectRoot $fx.project -RuntimeRoot $fx.runtime -BudgetProfile 'REMOTION_COMPOSITIONS' -BudgetApprovalFile $t08CompApproval -RunId 't08-remotion-compositions-config' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $compCode = $LASTEXITCODE
     $compObj = try { ($compOut | Out-String | ConvertFrom-Json) } catch { $null }
-    $renderOut = & $Wrapper -Action render -RemotionArgs @('src/index.ts', 'PipelineValidation', 'out.mp4') -ProjectDir $rem -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx.project -BudgetProfile 'REMOTION_RENDER' -Width 16 -Height 16 -EstimatedFrames 2 -Format 'mp4' -EstimatedCacheBytes 33554432 -EstimatedTempBytes 33554432 -RunId 't08-remotion-render-config' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $renderOut = & $Wrapper -Action render -RemotionArgs $t08RenderRemotionArgs -ProjectDir $rem -RemotionCliPath $StubRemotionCli -ControlledFixture -PolicyPath $fx.policy_path -TrustRootFile $fx.trust_root_path -ProjectRoot $fx.project -RuntimeRoot $fx.runtime -BudgetProfile 'REMOTION_RENDER' -BudgetApprovalFile $t08RenderApproval -Width 16 -Height 16 -EstimatedFrames 2 -Format 'mp4' -EstimatedCacheBytes 33554432 -EstimatedTempBytes 33554432 -RunId 't08-remotion-render-config' -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $renderCode = $LASTEXITCODE
     $renderObj = try { ($renderOut | Out-String | ConvertFrom-Json) } catch { $null }
     $compStdout = $null
@@ -844,7 +909,10 @@ try {
         if ([string](Get-Prop $realBd 'budget_method' '') -ne 'fixed' -or (Get-Prop $realBd 'high_occupancy') -ne $true) { $fails.Add('real Remotion compositions budget not fixed high_occupancy') }
         if ([int64](Get-Prop $realBd 'expected_additional_bytes' 0) -lt 53724109) { $fails.Add('real Remotion compositions expected budget below FIX-02 measured peak growth 53,724,109 B') }
         if ([int64](Get-Prop $realBd 'safety_margin_bytes' 0) -lt 16777216) { $fails.Add('real Remotion compositions safety margin below calibrated minimum 16,777,216 B') }
-        if ([string](Get-Prop $realBd 'budget_policy_version' '') -ne '2.1.0') { $fails.Add('real Remotion compositions budget_policy_version not 2.1.0') }
+        $policyT10 = Get-Content -LiteralPath $PolicyMainPath -Raw -Encoding utf8 | ConvertFrom-Json
+        $realRunPolicyVersion = [string](Get-Prop $realBd 'budget_policy_version' '')
+        $checks.Add("historical_budget_policy_version=$realRunPolicyVersion current_policy_version=$($policyT10.budget_policy.policy_version)")
+        if ($realRunPolicyVersion -ne '2.1.0') { $fails.Add("real Remotion compositions historical budget_policy_version mismatch expected FIX-03 run 2.1.0 got $realRunPolicyVersion") }
         if ([string](Get-Prop $realBd 'required_budget_profile' '') -ne 'REMOTION_COMPOSITIONS') { $fails.Add('real Remotion compositions required_budget_profile not recorded') }
         $approvalReal = Get-Prop $realBd 'approval'
         if ($null -eq $approvalReal -or (Get-Prop $approvalReal 'valid') -ne $true) { $fails.Add('real Remotion compositions run missing valid controlled-validation approval record') }
@@ -880,10 +948,11 @@ catch {
 
 # T11 Remotion cache watchdog blocks generated node_modules/.remotion and .cache
 try {
-    $fx = New-FixtureProject -Name 'cache-watchdog-fixture'
-    $rem = Join-Path $fx.project 'remotion'
-    New-Item -ItemType Directory -Force -Path $rem | Out-Null
-    $o = & $Wrapper -Action compositions -RemotionArgs @($rem) -ProjectDir $rem -RemotionCliPath $StubCacheLeak -ControlledFixture -ProjectRoot $fx.project -BudgetProfile 'REMOTION_COMPOSITIONS' -RunId 't11-remotion-cache-leak' -MonitorIntervalSeconds 0.2 -TimeoutSeconds 30
+    $fx = Initialize-ApprovedWrapperFixture -Name 'cache-watchdog-fixture'
+    $rem = $fx.rem
+    $t11Args = @($rem)
+    $t11Approval = New-WrapperApprovalFile -Fixture $fx -ApprovalId 'T11-CACHE-LEAK-001' -Action 'compositions' -BudgetProfile 'REMOTION_COMPOSITIONS' -RemotionArgs $t11Args -CliPath $StubCacheLeak
+    $o = & $Wrapper -Action compositions -RemotionArgs $t11Args -ProjectDir $rem -RemotionCliPath $StubCacheLeak -ControlledFixture -PolicyPath $fx.policy_path -TrustRootFile $fx.trust_root_path -ProjectRoot $fx.project -RuntimeRoot $fx.runtime -BudgetProfile 'REMOTION_COMPOSITIONS' -BudgetApprovalFile $t11Approval -RunId 't11-remotion-cache-leak' -MonitorIntervalSeconds 0.2 -TimeoutSeconds 30
     $code = $LASTEXITCODE
     $obj = try { ($o | Out-String | ConvertFrom-Json) } catch { $null }
     $gr = Get-Prop $obj 'guard_result'
@@ -1766,7 +1835,7 @@ try {
     if ($r32.code -ne 0) { $fails.Add("template preflight failed exit=$($r32.code)") }
     if ([int64]$bd32.project_root_projected_bytes -ne ([int64]$bd32.project_root_current_bytes + [int64]$bd32.expected_additional_bytes + [int64]$bd32.safety_margin_bytes)) { $fails.Add('project_root_projected_bytes formula mismatch') }
     if ([int64]$bd32.worktree_projected_bytes -ne ([int64]$bd32.worktree_current_bytes + [int64]$bd32.expected_additional_bytes + [int64]$bd32.safety_margin_bytes)) { $fails.Add('worktree_projected_bytes formula mismatch') }
-    if ([string](Get-Prop $bd32 'budget_policy_version') -ne '3.0.0') { $fails.Add("unexpected budget_policy_version: $(Get-Prop $bd32 'budget_policy_version')") }
+    if ([string](Get-Prop $bd32 'budget_policy_version') -ne '4.0.0') { $fails.Add("unexpected budget_policy_version: $(Get-Prop $bd32 'budget_policy_version')") }
     if ([string](Get-Prop (Get-Prop $o32 'budgets') 'units') -ne 'decimal bytes') { $fails.Add('units note is not decimal bytes') }
     $ev32 = Join-Path $Evidence 't32_preflight_readonly.json'
     Finish-Test 'T32' 'All 9 budget templates defined; budget decision includes all required fields and consistent projections; units are decimal bytes' 'REAL_READ_ONLY_PREFLIGHT_FIXTURE' $checks $fails ([ordered]@{preflight_exit = $r32.code; decision = Get-Prop $o32 'decision'; budget_decision = $bd32; templates_checked = $expectedTemplates; units_note = Get-Prop $mainCtx32.Policy.budgets 'units_note'}) @((Get-Rel $ev32))
@@ -1843,8 +1912,8 @@ catch {
 
 # T34 render budget formula and wrapper enforcement
 try {
-    $fx34 = New-FixtureProject -Name 'render-budget-fixture'
-    $rem34 = Join-Path $fx34.project 'remotion'; New-Item -ItemType Directory -Force -Path $rem34 | Out-Null
+    $fx34 = Initialize-ApprovedWrapperFixture -Name 'render-budget-fixture'
+    $rem34 = $fx34.rem
     $policyObj34 = Get-Content -LiteralPath $PolicyMainPath -Raw -Encoding utf8 | ConvertFrom-Json
     $tpl34 = $policyObj34.budget_policy.templates.REMOTION_RENDER
     $checks = New-Object System.Collections.Generic.List[string]
@@ -1868,7 +1937,9 @@ try {
     if (@(Get-Prop $r34p.obj 'blockers' @() | Where-Object { $_ -like '*render_budget_inputs_required*' }).Count -lt 1) { $fails.Add('render_budget_inputs_required blocker missing') }
     $details34['preflight_missing_inputs'] = [ordered]@{exit_code = $r34p.code; decision = Get-Prop $r34p.obj 'decision'; blockers = @(Get-Prop $r34p.obj 'blockers' @())}
     # wrapper render valid formula
-    $out34r = & $Wrapper -Action render -RemotionArgs @('src/index.ts', 'PipelineValidation', 'out.mp4') -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx34.project -BudgetProfile 'REMOTION_RENDER' -RunId 't34-render-formula' -Width 64 -Height 64 -EstimatedFrames 2 -Format 'mp4' -EstimatedCacheBytes 33554432 -EstimatedTempBytes 33554432 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $t34RenderArgs = @('src/index.ts', 'PipelineValidation', 'out.mp4')
+    $t34RenderApproval = New-WrapperApprovalFile -Fixture $fx34 -ApprovalId 'T34-RENDER-001' -Action 'render' -BudgetProfile 'REMOTION_RENDER' -RemotionArgs $t34RenderArgs
+    $out34r = & $Wrapper -Action render -RemotionArgs $t34RenderArgs -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -PolicyPath $fx34.policy_path -TrustRootFile $fx34.trust_root_path -ProjectRoot $fx34.project -RuntimeRoot $fx34.runtime -BudgetProfile 'REMOTION_RENDER' -BudgetApprovalFile $t34RenderApproval -RunId 't34-render-formula' -Width 64 -Height 64 -EstimatedFrames 2 -Format 'mp4' -EstimatedCacheBytes 33554432 -EstimatedTempBytes 33554432 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $code34r = $LASTEXITCODE; $obj34r = try { ($out34r | Out-String | ConvertFrom-Json) } catch { $null }
     $ev34r = Join-Path $Evidence 't34_wrapper_render_formula.json'; Write-JsonFile -Path $ev34r -Object $obj34r; $evFiles34.Add((Get-Rel $ev34r))
     $gr34 = Get-Prop $obj34r 'guard_result'
@@ -1893,7 +1964,9 @@ try {
     $copied34 = if ($rd34 -and (Test-Path -LiteralPath $rd34)) { Copy-RunEvidence -RunDir $rd34 -Name 't34-render-formula' } else { @() }
     $details34['render_formula'] = [ordered]@{exit_code = $code34r; status = Get-Prop $obj34r 'status'; computed_expected = $expected34; formula_components = [ordered]@{frames = $framesBytes34; intermediate = $intermediate34; cache = [int64]$tpl34.estimated_cache_bytes; temp = [int64]$tpl34.estimated_temp_bytes; format_bytes_per_pixel = $fpp34; intermediate_factor = $tpl34.intermediate_factor}; budget_decision = $bd34; child_argv = $argv34}
     # wrapper still valid formula
-    $out34s = & $Wrapper -Action still -RemotionArgs @('src/index.ts', 'PipelineValidation', 'still.png', '--frame=0') -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -ProjectRoot $fx34.project -BudgetProfile 'REMOTION_RENDER' -RunId 't34-still-formula' -Width 32 -Height 32 -EstimatedFrames 1 -Format 'png' -EstimatedCacheBytes 33554432 -EstimatedTempBytes 33554432 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $t34StillArgs = @('src/index.ts', 'PipelineValidation', 'still.png', '--frame=0')
+    $t34StillApproval = New-WrapperApprovalFile -Fixture $fx34 -ApprovalId 'T34-STILL-001' -Action 'still' -BudgetProfile 'REMOTION_RENDER' -RemotionArgs $t34StillArgs
+    $out34s = & $Wrapper -Action still -RemotionArgs $t34StillArgs -ProjectDir $rem34 -RemotionCliPath $StubRemotionCli -ControlledFixture -PolicyPath $fx34.policy_path -TrustRootFile $fx34.trust_root_path -ProjectRoot $fx34.project -RuntimeRoot $fx34.runtime -BudgetProfile 'REMOTION_RENDER' -BudgetApprovalFile $t34StillApproval -RunId 't34-still-formula' -Width 32 -Height 32 -EstimatedFrames 1 -Format 'png' -EstimatedCacheBytes 33554432 -EstimatedTempBytes 33554432 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $code34s = $LASTEXITCODE; $obj34s = try { ($out34s | Out-String | ConvertFrom-Json) } catch { $null }
     $ev34s = Join-Path $Evidence 't34_wrapper_still_formula.json'; Write-JsonFile -Path $ev34s -Object $obj34s; $evFiles34.Add((Get-Rel $ev34s))
     $gr34s = Get-Prop $obj34s 'guard_result'; $bd34s = Get-Prop $gr34s 'budget_decision'
@@ -1919,14 +1992,14 @@ try {
     $size35 = [int64](Measure-Tree -Path $fx35.project).bytes
     $policy35 = New-FixturePolicy -Path (Join-Path $fx35.root 'policy-warning.json') -Mutate { param($p) $p.budgets.project_root_warning_bytes = $size35 + 1000; $p.budgets.project_root_hard_limit_bytes = 3500000000; $p.budgets.worktree_peak_hard_limit_bytes = 3500000000; $p.budgets.g_free_min_bytes = 1000000000; $p.budget_policy.templates.READ_ONLY.default_expected_additional_bytes = 1000; $p.budget_policy.templates.READ_ONLY.min_expected_additional_bytes = 100; $p.budget_policy.templates.READ_ONLY.min_safety_margin_bytes = 100; $p.budget_policy.templates.READ_ONLY.safety_margin_bytes = 100 }
     $k35 = New-EphemeralApprovalTestKey -Algorithm 'RSA-SHA256-PKCS1' -Identity 'controlled-fixture-rsa-approver'
-    Set-FixtureTrustedApprovalKey -PolicyPath $policy35 -Key $k35
+    $trust35 = Set-FixtureTrustedApprovalKey -PolicyPath $policy35 -ProjectRoot $fx35.project -Key $k35
     $rt35 = Join-Path $fx35.project '.storage-governance-runtime'
     $checks = New-Object System.Collections.Generic.List[string]
     $fails = New-Object System.Collections.Generic.List[string]
     $evFiles35 = New-Object System.Collections.Generic.List[string]
     $details35 = [ordered]@{}
     $cmd35 = 'node'; $args35 = @('generic-controlled-approval-fixture.js', '--fixture', 't35')
-    $baseParams35 = @{Operation = 't35-approval'; WorkingDirectory = $fx35.project; ProjectRoot = $fx35.project; RuntimeRoot = $rt35; ControlledFixture = $true; PolicyPath = $policy35; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 2000; HighOccupancy = $true; Command = $cmd35; Arguments = $args35}
+    $baseParams35 = @{Operation = 't35-approval'; WorkingDirectory = $fx35.project; ProjectRoot = $fx35.project; RuntimeRoot = $rt35; ControlledFixture = $true; PolicyPath = $policy35; TrustRootFile = $trust35; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 2000; HighOccupancy = $true; Command = $cmd35; Arguments = $args35}
     $ev35a = Join-Path $Evidence 't35_no_approval.json'
     $r35a = Invoke-PreflightCase -Params $baseParams35 -EvidenceFile $ev35a; $evFiles35.Add((Get-Rel $ev35a))
     $checks.Add("no_approval: exit=$($r35a.code) decision=$(Get-Prop $r35a.obj 'decision') bd=$(Get-Prop (Get-Prop $r35a.obj 'budget_decision') 'budget_decision')")
@@ -1966,18 +2039,18 @@ try {
     $details35['wrong_operation_signed'] = [ordered]@{exit_code = $r35c.code; decision = Get-Prop $r35c.obj 'decision'; budget_decision = $bd35c}
     # hard limit cannot be overridden even by a correctly signed approval
     $policy35h = New-FixturePolicy -Path (Join-Path $fx35.root 'policy-hard.json') -Mutate { param($p) $p.budgets.project_root_warning_bytes = $size35 + 1000; $p.budgets.project_root_hard_limit_bytes = $size35 + 1500; $p.budgets.worktree_peak_hard_limit_bytes = 3500000000; $p.budgets.g_free_min_bytes = 1000000000; $p.budget_policy.templates.READ_ONLY.default_expected_additional_bytes = 1000; $p.budget_policy.templates.READ_ONLY.min_expected_additional_bytes = 100; $p.budget_policy.templates.READ_ONLY.min_safety_margin_bytes = 100; $p.budget_policy.templates.READ_ONLY.safety_margin_bytes = 100 }
-    Set-FixtureTrustedApprovalKey -PolicyPath $policy35h -Key $k35
+    $trust35h = Set-FixtureTrustedApprovalKey -PolicyPath $policy35h -ProjectRoot $fx35.project -Key $k35
     $approvalHard35 = Join-Path $fx35.project 'approval-hard-signed.json'
     $signedHard35 = New-TestSignedApproval -Key $k35 -ApprovalId 't35-approval-hard' -Operation 't35-approval-hard' -BudgetProfile 'READ_ONLY' -Command $cmd35 -Arguments $args35 -MaximumProjectSizeBytes 3500000000 -MaximumRunDirectoryBytes 100000000
     Write-JsonFile -Path $approvalHard35 -Object $signedHard35
-    $p35h = @{Operation = 't35-approval-hard'; WorkingDirectory = $fx35.project; ProjectRoot = $fx35.project; RuntimeRoot = $rt35; ControlledFixture = $true; PolicyPath = $policy35h; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 2000; HighOccupancy = $true; Command = $cmd35; Arguments = $args35; BudgetApprovalFile = $approvalHard35}
+    $p35h = @{Operation = 't35-approval-hard'; WorkingDirectory = $fx35.project; ProjectRoot = $fx35.project; RuntimeRoot = $rt35; ControlledFixture = $true; PolicyPath = $policy35h; TrustRootFile = $trust35h; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 2000; HighOccupancy = $true; Command = $cmd35; Arguments = $args35; BudgetApprovalFile = $approvalHard35}
     $ev35h = Join-Path $Evidence 't35_hard_limit_approval_denied.json'
     $r35h = Invoke-PreflightCase -Params $p35h -EvidenceFile $ev35h; $evFiles35.Add((Get-Rel $ev35h))
     $checks.Add("hard_approval: exit=$($r35h.code) decision=$(Get-Prop $r35h.obj 'decision') blockers=$(@(Get-Prop $r35h.obj 'blockers' @()) -join ' | ')")
     if ($r35h.code -ne 2 -or (Get-Prop $r35h.obj 'decision') -ne 'BLOCKED_HARD_LIMIT') { $fails.Add('hard limit overridden by approval or not blocked with 2') }
     $details35['hard_approval_denied'] = [ordered]@{exit_code = $r35h.code; decision = Get-Prop $r35h.obj 'decision'; blockers = @(Get-Prop $r35h.obj 'blockers' @()); budget_decision = Get-Prop $r35h.obj 'budget_decision'}
     try { $k35.PrivateKey.Dispose() } catch { }
-    Finish-Test 'T35' 'FIX-04 controlled approval: signed approval with pinned public key required; legacy unsigned rejected; wrong operation rejected; hard limit cannot be overridden' 'CONTROLLED_CRYPTOGRAPHIC_FIXTURE_APPROVAL' $checks $fails $details35 $evFiles35.ToArray()
+    Finish-Test 'T35' 'FIX-05 controlled approval: signed approval with externally pinned public key required; legacy unsigned rejected; wrong operation rejected; hard limit cannot be overridden' 'CONTROLLED_CRYPTOGRAPHIC_FIXTURE_APPROVAL' $checks $fails $details35 $evFiles35.ToArray()
 }
 catch {
     Add-TestResult -Id 'T35' -Name 'Controlled approval flow' -Classification 'CONTROLLED_CRYPTOGRAPHIC_FIXTURE_APPROVAL' -Passed $false -Checks @() -Failures @($_.Exception.Message) -Details $null -EvidenceFiles @()
@@ -2204,7 +2277,7 @@ catch {
 
 # T39 historical protection local regression: protected refs, GAP blob, package files, worktrees inside G project, storage snapshot
 try {
-    $baseSha39 = '5808bd7f702c98cbeb4c8938125a445f212261c3'
+    $baseSha39 = '5140d0d947ee20fd342c4cebabc8418a38cbbe9c'
     $expectedRefs39 = [ordered]@{
         'main' = '2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f'
         'archive/stage24-bridge-foundation-01' = '7d619ea0531f01777b3410d651f2c0c25429edde'
@@ -2214,6 +2287,7 @@ try {
         'audit/stage36-storage-governance-fix-01' = '72ff78b586df5acc10b9a6ad9d3434c127c0fde1'
         'audit/stage36-storage-governance-fix-02' = '70580ee9ead13c2f7da364aece86361b2f9d8748'
         'audit/stage36-storage-governance-fix-03' = '5808bd7f702c98cbeb4c8938125a445f212261c3'
+        'audit/stage36-storage-governance-fix-04' = '5140d0d947ee20fd342c4cebabc8418a38cbbe9c'
     }
     $checks = New-Object System.Collections.Generic.List[string]
     $fails = New-Object System.Collections.Generic.List[string]
@@ -2246,7 +2320,7 @@ try {
     $checks.Add("worktrees_total=$($wtPaths39.Count) outside_project_root=$($outsideWt39.Count)")
     if ($outsideWt39.Count -ne 0) { $fails.Add("worktree registered outside G project root: $($outsideWt39 -join ',')") }
     $diffPaths39 = @(& git -C $Wt diff --name-only $baseSha39 2>$null | Where-Object { $_ -and $_.Trim() -ne '' } | ForEach-Object { ([string]$_).Replace('\', '/') })
-    $disallowedDiff39 = @($diffPaths39 | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix04/')) })
+    $disallowedDiff39 = @($diffPaths39 | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix05/')) })
     $checks.Add("tracked_diff_paths=$($diffPaths39.Count) disallowed=$($disallowedDiff39.Count)")
     if ($disallowedDiff39.Count -ne 0) { $fails.Add("tracked changes outside allowed directories: $($disallowedDiff39 -join ',')") }
     $rootSize39 = Measure-Tree -Path $MainRoot
@@ -2257,7 +2331,7 @@ try {
     if ($free39 -lt 10000000000) { $fails.Add('G free below 10GB') }
     $ev39 = Join-Path $Evidence 't39_historical_protection_local.json'
     Write-JsonFile -Path $ev39 -Object ([ordered]@{checked_at_utc = (Get-UtcNowString); baseline_sha = $baseSha39; protected_refs = $refResults39; gaps_md = [ordered]@{baseline_blob_sha = $baselineGap39; current_blob_sha = $currentGap39; closed_token_count = $closedGaps39}; package_files = [ordered]@{tracked_count = $pkgList39.Count; baseline_diff = $pkgDiffs39; porcelain_status = $pkgStatus39}; worktrees = [ordered]@{paths = $wtPaths39; outside_project_root = $outsideWt39}; tracked_diff_paths = $diffPaths39; disallowed_diff_paths = $disallowedDiff39; storage = [ordered]@{project_root_bytes = [int64]$rootSize39.bytes; project_root_files = [int64]$rootSize39.files; g_free_bytes = $free39}})
-    Finish-Test 'T39' 'Historical protection: main/Stage24/Stage25/Stage35/dependency-install/fix-01/fix-02 refs unchanged; GAP blob unchanged; package files unchanged; worktrees inside G project; tracked diff limited to allowed dirs' 'REAL_READ_ONLY_GIT_AND_STORAGE_VERIFICATION' $checks $fails ([ordered]@{baseline_sha = $baseSha39; protected_refs = $refResults39; gaps_md_blob = $currentGap39; closed_gap_token_count = $closedGaps39; package_files_tracked = $pkgList39.Count; worktrees_total = $wtPaths39.Count; worktrees_outside = $outsideWt39.Count; tracked_diff_paths_count = $diffPaths39.Count; disallowed_diff_paths = $disallowedDiff39; project_root_bytes = [int64]$rootSize39.bytes; g_free_bytes = $free39}) @((Get-Rel $ev39))
+    Finish-Test 'T39' 'Historical protection: main/Stage24/Stage25/Stage35/dependency-install/fix-01/fix-02/fix-03/fix-04 refs unchanged; GAP blob unchanged; package files unchanged; worktrees inside G project; tracked diff limited to allowed dirs' 'REAL_READ_ONLY_GIT_AND_STORAGE_VERIFICATION' $checks $fails ([ordered]@{baseline_sha = $baseSha39; protected_refs = $refResults39; gaps_md_blob = $currentGap39; closed_gap_token_count = $closedGaps39; package_files_tracked = $pkgList39.Count; worktrees_total = $wtPaths39.Count; worktrees_outside = $outsideWt39.Count; tracked_diff_paths_count = $diffPaths39.Count; disallowed_diff_paths = $disallowedDiff39; project_root_bytes = [int64]$rootSize39.bytes; g_free_bytes = $free39}) @((Get-Rel $ev39))
 }
 catch {
     Add-TestResult -Id 'T39' -Name 'Historical protection regression' -Classification 'REAL_READ_ONLY_GIT_AND_STORAGE_VERIFICATION' -Passed $false -Checks @() -Failures @($_.Exception.Message) -Details $null -EvidenceFiles @()

@@ -1,0 +1,169 @@
+{
+  "id": "T14",
+  "name": "Child non-zero exit code propagates, env redirects are removed and caller environment restored in finally",
+  "classification": "CONTROLLED_FIXTURE_STUB_REAL_GUARD_SAME_PROCESS_ENV_CHECK",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=7 status=CHILD_NONZERO child_exit=7",
+    "env_restore_diff_count=0"
+  ],
+  "failures": [],
+  "details": {
+    "exit_code": 7,
+    "status": "CHILD_NONZERO",
+    "child_exit_code": 7,
+    "sentinel_env_before": {
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_logs_dir": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\npm-logs"
+      },
+      "PLAYWRIGHT_BROWSERS_PATH": {
+        "exists": false,
+        "value": null
+      },
+      "PYTHONDONTWRITEBYTECODE": {
+        "exists": false,
+        "value": null
+      },
+      "REMOTION_TEMP_DIR": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": {
+        "exists": false,
+        "value": null
+      },
+      "XDG_CACHE_HOME": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\xdg"
+      },
+      "NO_UPDATE_NOTIFIER": {
+        "exists": false,
+        "value": null
+      },
+      "PIP_CACHE_DIR": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\pip"
+      },
+      "TMPDIR": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+      },
+      "PUPPETEER_HOME": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_CACHE_DIR": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_devdir": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_SKIP_DOWNLOAD": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_cache": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\npm-cache"
+      },
+      "TMP": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+      },
+      "TEMP": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+      }
+    },
+    "env_after_guard": {
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_logs_dir": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\npm-logs"
+      },
+      "PLAYWRIGHT_BROWSERS_PATH": {
+        "exists": false,
+        "value": null
+      },
+      "PYTHONDONTWRITEBYTECODE": {
+        "exists": false,
+        "value": null
+      },
+      "REMOTION_TEMP_DIR": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": {
+        "exists": false,
+        "value": null
+      },
+      "XDG_CACHE_HOME": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\xdg"
+      },
+      "NO_UPDATE_NOTIFIER": {
+        "exists": false,
+        "value": null
+      },
+      "PIP_CACHE_DIR": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\pip"
+      },
+      "TMPDIR": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+      },
+      "PUPPETEER_HOME": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_CACHE_DIR": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_devdir": {
+        "exists": false,
+        "value": null
+      },
+      "PUPPETEER_SKIP_DOWNLOAD": {
+        "exists": false,
+        "value": null
+      },
+      "npm_config_cache": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\npm-cache"
+      },
+      "TMP": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+      },
+      "TEMP": {
+        "exists": true,
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\sentinel-env\\temp"
+      }
+    },
+    "env_diff": [],
+    "harness_original_env_restored": true,
+    "harness_original_env_mismatch": []
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t14-child-nonzero-env-restore/run.json",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t14-child-nonzero-env-restore/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t14-child-nonzero-env-restore/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t14-child-nonzero-env-restore/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t14-child-nonzero-env-restore/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/t14_child_nonzero_env_restore_guard_output.json"
+  ],
+  "recorded_at_utc": "2026-12-21T19:05:12.482Z"
+}

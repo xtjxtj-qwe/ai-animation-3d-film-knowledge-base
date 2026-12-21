@@ -23,7 +23,7 @@ Set-StrictMode -Version Latest
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
-$DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix04')
+$DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix05')
 $Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\approval_tests') }
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $Wrapper = Join-Path $Tools 'run-remotion.ps1'
@@ -31,7 +31,7 @@ $Guard = Join-Path $Tools 'run-guard.ps1'
 $Preflight = Join-Path $Tools 'storage-preflight.ps1'
 $PolicyMainPath = Join-Path $Tools 'storage-policy.json'
 $StubCliPath = Get-NormalizedFullPath (Join-Path $Tools 'tests\fixtures\stub-remotion-cli-approval-probe.js')
-$TestRoot = Join-Path $Wt '.tasktmp\fix04-approval-tests'
+$TestRoot = Join-Path $Wt '.tasktmp\fix05-approval-tests'
 $CasesEvidence = Join-Path $Evidence 'cases'
 $LogPath = Join-Path $Evidence 'approval_tests_run.txt'
 $PwshPath = (Get-Process -Id $PID).Path
@@ -97,25 +97,36 @@ function New-Fix04Fixture {
     $p.external_guard.candidate_watch_dirs = @()
     $p.external_guard.watch_temp_roots = @()
     $p.external_guard.controlled_fixture_include_non_g_drives = $false
+    Write-JsonFile -Path $policyPath -Object $p
     $entries = @()
     foreach ($k in @($TrustedKeys)) {
-        $entries += [pscustomobject]@{
+        $entries += [ordered]@{
             identity = $k.Identity
-            fingerprint_sha256 = $k.Fingerprint
+            public_key_fingerprint = $k.Fingerprint
             public_key_spki_base64 = $k.PublicKeySpkiBase64
             status = 'trusted'
             allowed_algorithms = @($k.Algorithm)
-            note = 'controlled cryptographic fixture public key pinned only in test policy'
+            note = 'CONTROLLED CRYPTOGRAPHIC FIXTURE ONLY - not a real user trust root or user identity authorization'
         }
     }
-    $p.budget_policy.approval_policy.trusted_public_keys = @($entries)
-    Write-JsonFile -Path $policyPath -Object $p
+    $trustRootPath = Join-Path $root 'external-trust-root-fixture.json'
+    Write-JsonFile -Path $trustRootPath -Object ([ordered]@{
+        schema = 'stage36.storage_governance.approval_trust_root.v1'
+        root_version = 1
+        provisioned_by = 'controlled_cryptographic_fixture_NOT_real_user_trust_root'
+        created_at_utc = Get-UtcNowString
+        trusted_public_keys = @($entries)
+    })
+    $ledgerCtx = [pscustomobject]@{ProjectRoot = $project; DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true}
+    $ledgerInfo = Initialize-ApprovalReplayLedger -Context $ledgerCtx -InitializedBy 'controlled_cryptographic_fixture'
     $runtime = Join-Path $project '.storage-governance-runtime'
     return [pscustomobject]@{
         case_id = $CaseId
         root = $root
         project = $project
         policy_path = $policyPath
+        trust_root_path = $trustRootPath
+        ledger_dir = $ledgerInfo.ledger_dir
         runtime = $runtime
         policy = $p
         size_before = $sizeBefore
@@ -136,9 +147,9 @@ function New-FixtureSignedApproval {
         [string]$ApprovalTimestamp = '',
         [string]$ExpirationTimestamp = '',
         [string]$Nonce = '',
-        [string]$ApprovalVersion = 'fix04-1',
-        [string]$TaskId = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04',
-        [string]$PolicyVersion = '3.0.0',
+        [string]$ApprovalVersion = 'fix05-1',
+        [string]$TaskId = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05',
+        [string]$PolicyVersion = '4.0.0',
         [string]$Scope = 'controlled_validation',
         $SignerKey = $null
     )
@@ -364,7 +375,7 @@ function Save-CaseEvidence {
     $checks.Add("approval.reason=$($info.approval_reason) approval.valid=$($info.approval_valid) budget_profile=$($info.budget_profile) required=$($info.required_profile) bd=$($info.budget_decision_name)")
     $passed = ($failures.Count -eq 0)
     $result = [ordered]@{
-        schema = 'stage36.storage_governance.fix04_approval_case.v1'
+        schema = 'stage36.storage_governance.fix05_approval_protocol_case.v1'
         case_id = $CaseId
         description = $Description
         classification = $Classification
@@ -439,6 +450,7 @@ function Invoke-WrapperScenario {
         '-RemotionCliPath', $StubCliPath,
         '-ControlledFixture',
         '-PolicyPath', $Fixture.policy_path,
+        '-TrustRootFile', $Fixture.trust_root_path,
         '-ProjectRoot', $Fixture.project,
         '-RuntimeRoot', $Fixture.runtime,
         '-WorkingDirectory', $Fixture.project,
@@ -454,7 +466,7 @@ function Invoke-WrapperScenario {
     $ended = Get-UtcNowString
     $inv = [ordered]@{
         case_id = $CaseId; mode = 'wrapper'; executable = $PwshPath; arguments = @($argList); working_directory = $Wt
-        fixture_project = $Fixture.project; fixture_policy = $Fixture.policy_path; fixture_runtime = $Fixture.runtime
+        fixture_project = $Fixture.project; fixture_policy = $Fixture.policy_path; fixture_trust_root = $Fixture.trust_root_path; fixture_replay_ledger_dir = $Fixture.ledger_dir; fixture_runtime = $Fixture.runtime
         probe_marker = $marker; approval_file = $approvalPath; action = $Action; budget_profile = $BudgetProfile; budget_file = $BudgetFile; run_id = $runId
         started_utc = $started; ended_utc = $ended
     }
@@ -597,9 +609,9 @@ try {
     $marker = Join-Path $f.project 'probe-marker-direct-guard-unsigned.json'
     if (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker -Force }
     $runId = 'c02-direct-guard-unsigned'
-    $directArgs = @('-NoProfile','-File',$Guard,'-Command','node','-Arguments',$fullCompArgs,'-Operation','remotion:compositions','-WorkingDirectory',$f.project,'-ProjectRoot',$f.project,'-RuntimeRoot',$f.runtime,'-PolicyPath',$f.policy_path,'-ControlledFixture','-RunId',$runId,'-BudgetProfile','REMOTION_COMPOSITIONS','-BudgetApprovalFile',$approvalPath,'-RecordBlocked','-MonitorIntervalSeconds','0.2','-TimeoutSeconds','30')
+    $directArgs = @('-NoProfile','-File',$Guard,'-Command','node','-Arguments',$fullCompArgs,'-Operation','remotion:compositions','-WorkingDirectory',$f.project,'-ProjectRoot',$f.project,'-RuntimeRoot',$f.runtime,'-PolicyPath',$f.policy_path,'-TrustRootFile',$f.trust_root_path,'-ControlledFixture','-RunId',$runId,'-BudgetProfile','REMOTION_COMPOSITIONS','-BudgetApprovalFile',$approvalPath,'-RecordBlocked','-MonitorIntervalSeconds','0.2','-TimeoutSeconds','30')
     $cap = Invoke-CapturedProcess -FileName $PwshPath -Arguments $directArgs -WorkingDirectory $Wt -TimeoutMs 90000 -ProbeMarker $marker
-    $inv = [ordered]@{case_id='C02_direct_guard_unsigned_approval_blocked';mode='direct-guard';executable=$PwshPath;arguments=@($directArgs);working_directory=$Wt;fixture_project=$f.project;fixture_policy=$f.policy_path;fixture_runtime=$f.runtime;probe_marker=$marker;approval_file=$approvalPath;run_id=$runId;started_utc=(Get-UtcNowString);ended_utc=(Get-UtcNowString)}
+    $inv = [ordered]@{case_id='C02_direct_guard_unsigned_approval_blocked';mode='direct-guard';executable=$PwshPath;arguments=@($directArgs);working_directory=$Wt;fixture_project=$f.project;fixture_policy=$f.policy_path;fixture_trust_root=$f.trust_root_path;fixture_replay_ledger_dir=$f.ledger_dir;fixture_runtime=$f.runtime;probe_marker=$marker;approval_file=$approvalPath;run_id=$runId;started_utc=(Get-UtcNowString);ended_utc=(Get-UtcNowString)}
     $res = Save-CaseEvidence -CaseId 'C02_direct_guard_unsigned_approval_blocked' -Description 'direct run-guard remotion:compositions + REMOTION_COMPOSITIONS + legacy unsigned approval is blocked before child start (no alternate entry bypass)' -Classification 'DIRECT_GUARD_APPROVAL_PRELAUNCH' -Mode 'direct-guard' -Invocation $inv -Capture $cap -ProbeMarker $marker -ExpectChildStarted $false -ExpectedExitCode 3 -ExpectedReasonContains @('legacy_unsigned_approval_format_rejected') -ExpectApprovalValid $false -FixtureRuntime $f.runtime -ApprovalFilePath $approvalPath
     $cases.Add($res)
 
@@ -611,27 +623,31 @@ try {
     $marker = Join-Path $f.project 'probe-marker-direct-guard-readonly.json'
     if (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker -Force }
     $runId = 'c03-direct-guard-readonly'
-    $directArgs = @('-NoProfile','-File',$Guard,'-Command','node','-Arguments',$renderGuardArgs,'-Operation','remotion:render','-WorkingDirectory',$f.project,'-ProjectRoot',$f.project,'-RuntimeRoot',$f.runtime,'-PolicyPath',$f.policy_path,'-ControlledFixture','-RunId',$runId,'-BudgetProfile','READ_ONLY','-BudgetApprovalFile',$approvalPath,'-Width','64','-Height','64','-EstimatedFrames','2','-Format','mp4','-EstimatedCacheBytes','33554432','-EstimatedTempBytes','33554432','-RecordBlocked','-MonitorIntervalSeconds','0.2','-TimeoutSeconds','30')
+    $directArgs = @('-NoProfile','-File',$Guard,'-Command','node','-Arguments',$renderGuardArgs,'-Operation','remotion:render','-WorkingDirectory',$f.project,'-ProjectRoot',$f.project,'-RuntimeRoot',$f.runtime,'-PolicyPath',$f.policy_path,'-TrustRootFile',$f.trust_root_path,'-ControlledFixture','-RunId',$runId,'-BudgetProfile','READ_ONLY','-BudgetApprovalFile',$approvalPath,'-Width','64','-Height','64','-EstimatedFrames','2','-Format','mp4','-EstimatedCacheBytes','33554432','-EstimatedTempBytes','33554432','-RecordBlocked','-MonitorIntervalSeconds','0.2','-TimeoutSeconds','30')
     $cap = Invoke-CapturedProcess -FileName $PwshPath -Arguments $directArgs -WorkingDirectory $Wt -TimeoutMs 90000 -ProbeMarker $marker
-    $inv = [ordered]@{case_id='C03_direct_guard_render_readonly_signed_approval_blocked';mode='direct-guard';executable=$PwshPath;arguments=@($directArgs);working_directory=$Wt;fixture_project=$f.project;fixture_policy=$f.policy_path;fixture_runtime=$f.runtime;probe_marker=$marker;approval_file=$approvalPath;run_id=$runId;started_utc=(Get-UtcNowString);ended_utc=(Get-UtcNowString)}
+    $inv = [ordered]@{case_id='C03_direct_guard_render_readonly_signed_approval_blocked';mode='direct-guard';executable=$PwshPath;arguments=@($directArgs);working_directory=$Wt;fixture_project=$f.project;fixture_policy=$f.policy_path;fixture_trust_root=$f.trust_root_path;fixture_replay_ledger_dir=$f.ledger_dir;fixture_runtime=$f.runtime;probe_marker=$marker;approval_file=$approvalPath;run_id=$runId;started_utc=(Get-UtcNowString);ended_utc=(Get-UtcNowString)}
     $res = Save-CaseEvidence -CaseId 'C03_direct_guard_render_readonly_signed_approval_blocked' -Description 'direct run-guard remotion:render + READ_ONLY is rejected by FIX-03 mandatory operation->template mapping before child start even with signed approval JSON' -Classification 'DIRECT_GUARD_BUDGET_MAPPING_PRELAUNCH' -Mode 'direct-guard' -Invocation $inv -Capture $cap -ProbeMarker $marker -ExpectChildStarted $false -ExpectedExitCode 7 -ExpectedReasonContains @('operation_budget_template_mismatch') -ExpectApprovalValid $false -FixtureRuntime $f.runtime -ApprovalFilePath $approvalPath
     $cases.Add($res)
 
     # C04 real policy fail-closed check: no trusted keys pinned -> any approval rejected (direct preflight, controlled fixture policy copy of real policy WITHOUT pinning test key)
     $f = New-Fix04Fixture -CaseId 'real-policy-empty-trusted' -TrustedKeys @($trustedRsa)
-    # Overwrite fixture policy to exact real policy approval config with empty trusted_public_keys (still fixture thresholds)
-    $p = Get-Content -LiteralPath $f.policy_path -Raw -Encoding utf8 | ConvertFrom-Json
-    $p.budget_policy.approval_policy.trusted_public_keys = @()
-    Write-JsonFile -Path $f.policy_path -Object $p
+    # Controlled fixture external trust root with ZERO entries -> fail closed.
+    Write-JsonFile -Path $f.trust_root_path -Object ([ordered]@{
+        schema = 'stage36.storage_governance.approval_trust_root.v1'
+        root_version = 1
+        provisioned_by = 'controlled_cryptographic_fixture_EMPTY_TRUST_ROOT'
+        created_at_utc = Get-UtcNowString
+        trusted_public_keys = @()
+    })
     $a = New-FixtureSignedApproval -Key $trustedRsa -ApprovalId 'FIX04-EMPTY-TRUST-001' -Operation 'remotion:compositions' -BudgetProfile 'REMOTION_COMPOSITIONS' -Command 'node' -Arguments $fullCompArgs -MaximumProjectSizeBytes 3400000000 -MaximumRunDirectoryBytes 100000000
     $approvalPath = Join-Path $f.root 'approval-empty-trust.json'; Write-JsonFile -Path $approvalPath -Object $a
     $marker = Join-Path $f.project 'probe-marker-empty-trust.json'
     if (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker -Force }
     $runId = 'c04-empty-trust'
-    $preArgs = @('-NoProfile','-File',$Preflight,'-WorkingDirectory',$f.project,'-Operation','remotion:compositions','-Command','node','-Arguments',$fullCompArgs,'-ProjectRoot',$f.project,'-RuntimeRoot',$f.runtime,'-PolicyPath',$f.policy_path,'-ControlledFixture','-RunId',$runId,'-BudgetProfile','REMOTION_COMPOSITIONS','-BudgetApprovalFile',$approvalPath)
+    $preArgs = @('-NoProfile','-File',$Preflight,'-WorkingDirectory',$f.project,'-Operation','remotion:compositions','-Command','node','-Arguments',$fullCompArgs,'-ProjectRoot',$f.project,'-RuntimeRoot',$f.runtime,'-PolicyPath',$f.policy_path,'-TrustRootFile',$f.trust_root_path,'-ControlledFixture','-RunId',$runId,'-BudgetProfile','REMOTION_COMPOSITIONS','-BudgetApprovalFile',$approvalPath)
     $cap = Invoke-CapturedProcess -FileName $PwshPath -Arguments $preArgs -WorkingDirectory $Wt -TimeoutMs 90000 -ProbeMarker $marker
-    $inv = [ordered]@{case_id='C04_fail_closed_when_no_trusted_public_key';mode='preflight';executable=$PwshPath;arguments=@($preArgs);working_directory=$Wt;fixture_project=$f.project;fixture_policy=$f.policy_path;fixture_runtime=$f.runtime;probe_marker=$marker;approval_file=$approvalPath;run_id=$runId;started_utc=(Get-UtcNowString);ended_utc=(Get-UtcNowString)}
-    $res = Save-CaseEvidence -CaseId 'C04_fail_closed_when_no_trusted_public_key' -Description 'policy with empty trusted_public_keys fails closed for any signed approval (no trusted key configured)' -Classification 'FAIL_CLOSED_CONFIGURATION_PRELAUNCH' -Mode 'preflight' -Invocation $inv -Capture $cap -ProbeMarker $marker -ExpectChildStarted $false -ExpectedExitCode 3 -ExpectedReasonContains @('approval_no_trusted_public_keys_configured_fail_closed') -ExpectApprovalValid $false -FixtureRuntime $f.runtime -ApprovalFilePath $approvalPath
+    $inv = [ordered]@{case_id='C04_fail_closed_when_no_trusted_public_key';mode='preflight';executable=$PwshPath;arguments=@($preArgs);working_directory=$Wt;fixture_project=$f.project;fixture_policy=$f.policy_path;fixture_trust_root=$f.trust_root_path;fixture_replay_ledger_dir=$f.ledger_dir;fixture_runtime=$f.runtime;probe_marker=$marker;approval_file=$approvalPath;run_id=$runId;started_utc=(Get-UtcNowString);ended_utc=(Get-UtcNowString)}
+    $res = Save-CaseEvidence -CaseId 'C04_fail_closed_when_no_trusted_public_key' -Description 'external fixture trust root with zero trusted keys fails closed for any signed approval' -Classification 'FAIL_CLOSED_CONFIGURATION_PRELAUNCH' -Mode 'preflight' -Invocation $inv -Capture $cap -ProbeMarker $marker -ExpectChildStarted $false -ExpectedExitCode 3 -ExpectedReasonContains @('approval_no_trusted_public_keys_configured_fail_closed') -ExpectApprovalValid $false -FixtureRuntime $f.runtime -ApprovalFilePath $approvalPath
     $cases.Add($res)
 
     # Real policy static assertion: trusted_public_keys empty and legacy unsigned not allowed
@@ -639,16 +655,24 @@ try {
     $staticChecks = New-Object System.Collections.Generic.List[string]
     $staticFails = New-Object System.Collections.Generic.List[string]
     $apReal = $realPolicy.budget_policy.approval_policy
-    $staticChecks.Add("real_policy_trusted_public_keys_count=$(@($apReal.trusted_public_keys).Count) require_digital_signature=$($apReal.require_digital_signature) allow_legacy_unsigned_approvals=$($apReal.allow_legacy_unsigned_approvals) fail_closed=$($apReal.fail_closed_without_trusted_public_key)")
-    if (@($apReal.trusted_public_keys).Count -ne 0) { $staticFails.Add('real policy must remain fail-closed with empty trusted_public_keys until user initializes identity') }
+    $inlineTrustProp = $apReal.PSObject.Properties['trusted_public_keys']
+    $hasInlineTrust = ($null -ne $inlineTrustProp)
+    $staticChecks.Add("real_policy_inline_trusted_public_keys_present=$hasInlineTrust policy_version=$($realPolicy.policy_version) budget_policy_version=$($realPolicy.budget_policy.policy_version) protocol_version=$($apReal.protocol_version) task_id=$($apReal.task_id) trust_root_mode=$($apReal.trust_root_mode) replay_ledger_project_subdir=$($apReal.replay_ledger_project_subdir) require_digital_signature=$($apReal.require_digital_signature) allow_legacy_unsigned_approvals=$($apReal.allow_legacy_unsigned_approvals) fail_closed=$($apReal.fail_closed_without_trusted_public_key)")
+    if ($hasInlineTrust) { $staticFails.Add('real policy must NOT contain inline trusted_public_keys; trust root must be external machine-protected file') }
+    if ([string]$realPolicy.policy_version -ne '4.0.0' -or [string]$realPolicy.budget_policy.policy_version -ne '4.0.0') { $staticFails.Add('real policy version is not 4.0.0') }
+    if ([string]$apReal.protocol_version -ne 'fix05-1') { $staticFails.Add('real policy protocol_version is not fix05-1') }
+    if ([string]$apReal.task_id -ne 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05') { $staticFails.Add('real policy task_id is not FIX-05') }
+    if ([string]$apReal.trust_root_mode -ne 'external_machine_protected_file') { $staticFails.Add('real policy trust_root_mode is not external_machine_protected_file') }
+    if ([string]$apReal.replay_ledger_project_subdir -ne '.storage-governance-shared/approval-ledger') { $staticFails.Add('real policy replay_ledger_project_subdir is not shared project ledger') }
+    if ($null -ne $apReal.PSObject.Properties['replay_ledger_subdir']) { $staticFails.Add('real policy still contains legacy runtime-scoped replay_ledger_subdir') }
     if ($apReal.require_digital_signature -ne $true) { $staticFails.Add('real policy require_digital_signature is not true') }
     if ($apReal.allow_legacy_unsigned_approvals -ne $false) { $staticFails.Add('real policy allows legacy unsigned approvals') }
     if ($apReal.fail_closed_without_trusted_public_key -ne $true) { $staticFails.Add('real policy fail_closed_without_trusted_public_key is not true') }
     $staticPassed = ($staticFails.Count -eq 0)
     $staticCase = [ordered]@{
-        schema = 'stage36.storage_governance.fix04_approval_case.v1'
+        schema = 'stage36.storage_governance.fix05_approval_protocol_case.v1'
         case_id = 'C05_real_policy_fail_closed_static'
-        description = 'real storage-policy.json remains fail-closed: empty trusted_public_keys, digital signature required, legacy unsigned forbidden'
+        description = 'real storage-policy.json v4: no inline trusted_public_keys, external trust root required, FIX-05 protocol/task/version, shared project ledger, digital signature required, legacy unsigned forbidden'
         classification = 'REAL_POLICY_STATIC_VERIFICATION'
         mode = 'static-policy'
         status = if ($staticPassed) { 'PASS' } else { 'FAIL' }
@@ -675,13 +699,13 @@ try {
 $passedCount = @($cases | Where-Object { (Get-Prop $_ 'passed' $false) -eq $true }).Count
 $failedCount = @($cases | Where-Object { (Get-Prop $_ 'passed' $false) -ne $true }).Count
 $summary = [ordered]@{
-    schema = 'stage36.storage_governance.fix04_approval_tests.v1'
-    task = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04'
+    schema = 'stage36.storage_governance.fix05_approval_protocol_tests.v1'
+    task = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05'
     generated_at_utc = Get-UtcNowString
     harness_started_utc = ConvertTo-UtcString $HarnessStartUtc
     worktree = $Wt
     evidence_dir = $Evidence
-    classification_note = 'Approval positive/negative cases are CONTROLLED_CRYPTOGRAPHIC_FIXTURE tests using ephemeral in-memory test keys pinned only in temporary fixture policy. They verify signature/claims/replay/binding logic; they are NOT real user identity authentication and do NOT prove a real user certificate/private key exists. Real policy remains fail-closed with empty trusted_public_keys until the user initializes a certificate and pins its public key.'
+    classification_note = 'Approval cases are CONTROLLED CRYPTOGRAPHIC FIXTURE tests using ephemeral in-memory test keys pinned only in a controlled fixture external trust-root file (inside the G fixture root) and a fixture project ledger. They verify signature/claims/replay/binding logic; they are NOT real user identity authentication and do NOT prove a real user certificate, private key, or user-provisioned ProgramData trust root exists. Real context remains fail-closed because the external machine-protected trust root is absent.'
     test_root = $TestRoot
     total = $cases.Count
     passed = $passedCount

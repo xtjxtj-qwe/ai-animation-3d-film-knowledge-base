@@ -1,0 +1,44 @@
+{
+  "schema": "stage36.storage_governance.fix05_approval_protocol_case.v1",
+  "case_id": "C03_direct_guard_render_readonly_signed_approval_blocked",
+  "description": "direct run-guard remotion:render + READ_ONLY is rejected by FIX-03 mandatory operation->template mapping before child start even with signed approval JSON",
+  "classification": "DIRECT_GUARD_BUDGET_MAPPING_PRELAUNCH",
+  "mode": "direct-guard",
+  "status": "PASS",
+  "passed": true,
+  "expected": {
+    "exit_code": 7,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "approval_valid": false,
+    "reason_contains": [
+      "operation_budget_template_mismatch"
+    ]
+  },
+  "actual": {
+    "exit_code": 7,
+    "timed_out": false,
+    "duration_ms": 1957.49,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "run_dir_created": false,
+    "events_log_present": false,
+    "parsed_status": "BLOCKED_BUDGET_INVALID",
+    "parsed_reason": "",
+    "approval_reason": "",
+    "approval_valid": false,
+    "budget_decision": "BLOCKED_BUDGET_INVALID",
+    "identity_authentication": null,
+    "operation_authorization": null,
+    "capacity_budget": null,
+    "replay_protection": null,
+    "preflight_blockers": "operation_budget_template_mismatch: operation=remotion:render required=REMOTION_RENDER provided=READ_ONLY"
+  },
+  "checks": [
+    "exit_code=7 child_started=False probe_marker=False run_dir_created=False events_log=False",
+    "approval.reason= approval.valid=False budget_profile=READ_ONLY required=REMOTION_RENDER bd=BLOCKED_BUDGET_INVALID"
+  ],
+  "failures": [],
+  "evidence_dir": "experiments/Stage36StorageGovernanceFix05/evidence/approval_tests/cases/C03_direct_guard_render_readonly_signed_approval_blocked",
+  "recorded_at_utc": "2026-12-21T19:03:25.363Z"
+}

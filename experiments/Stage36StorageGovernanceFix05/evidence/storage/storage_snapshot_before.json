@@ -1,0 +1,37 @@
+{
+  "schema": "stage36.storage_governance.fix05_storage_snapshot.v1",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+  "unit": "decimal bytes",
+  "task_start_snapshot": {
+    "source": "recorded during baseline check at start of FIX-05 worktree setup (working session trace)",
+    "project_root_bytes": 3420821515,
+    "project_root_files": 53098,
+    "g_free_bytes": 25264689152,
+    "headroom_to_hard_limit_bytes": 79178485,
+    "fix05_worktree_bytes": 730078,
+    "fix05_worktree_files": 48,
+    "note": "Root already above 3.2GB warning line; FIX-05 created sparse worktree to stay below 3.5GB hard limit."
+  },
+  "pre_commit_final_snapshot": {
+    "measured_at_utc": "2026-12-21T19:14:51.794Z",
+    "project_root_bytes": 3430788837,
+    "project_root_files": 54129,
+    "fix05_worktree_bytes": 10697325,
+    "fix05_worktree_files": 1079,
+    "g_free_bytes": 23398555648,
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 10000000000,
+    "warning_line_exceeded": true,
+    "below_hard_limit": true,
+    "headroom_to_hard_limit_bytes": 69211163,
+    "g_free_above_minimum": true,
+    "fix05_worktree_inside_g_project_root": true,
+    "delivery_bytes": 9777164
+  },
+  "governance_notes": [
+    "No dependency installation, no npm ci, no package file changes.",
+    "All task temp/log/cache/evidence files are under G project root; .tasktmp and .storage-governance-runtime removed after tests.",
+    "Manifest self is excluded from measurement/hash list; pre-commit final snapshot is generated before Manifest and commit metadata."
+  ]
+}

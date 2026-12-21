@@ -1,0 +1,54 @@
+{
+  "id": "T12",
+  "name": "Simulated external root write triggers immediate termination, evidence, and no auto-deletion",
+  "classification": "CONTROLLED_FIXTURE_SIMULATED_EXTERNAL_ROOT_ON_G_NOT_REAL_NON_G_WRITE",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=20 status=VIOLATION_EXTERNAL_WRITE term=EXTERNAL_WRITE violations=1"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Simulated external root is a G-drive fixture directory outside the fixture project root; this is a logic/behavior test, NOT a real write to C/D/E/F.",
+    "exit_code": 20,
+    "status": "VIOLATION_EXTERNAL_WRITE",
+    "termination_reason": "EXTERNAL_WRITE",
+    "violations": [
+      {
+        "descriptor_id": "watch-1",
+        "descriptor_kind": "simulated_external_root",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\external-write-fixture\\sim-external\\stage36-leak\\note.txt",
+        "bytes": 25,
+        "mtime_utc": "2026-12-21T19:05:02.875Z",
+        "reason": "new_or_modified_file_in_simulated_external_root",
+        "strict": true,
+        "simulated": true,
+        "observed_at_utc": "2026-12-21T19:05:03.791Z",
+        "tick": 1,
+        "process_tree_snapshot": [
+          {
+            "pid": 13836,
+            "parent_pid": 1164,
+            "name": "node.exe",
+            "command_line": "\"C:\\Program Files\\nodejs\\node.exe\" G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\external-write-fixture\\sim-external\\stage36-leak\\note.txt 5000",
+            "creation_utc": "2026-12-21T19:05:02.745Z",
+            "depth": 0
+          }
+        ],
+        "disposition": "terminate_process_tree_on_detection",
+        "auto_deleted": false
+      }
+    ],
+    "fixture_target_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\governance-tests\\external-write-fixture\\sim-external\\stage36-leak\\note.txt",
+    "target_exists_after_kill": true
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t12-simulated-external-write/run.json",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t12-simulated-external-write/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t12-simulated-external-write/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t12-simulated-external-write/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t12-simulated-external-write/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/t12_external_write_guard_output.json"
+  ],
+  "recorded_at_utc": "2026-12-21T19:05:05.949Z"
+}

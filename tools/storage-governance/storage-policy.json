@@ -1,7 +1,7 @@
 {
-  "schema": "stage36.storage_governance.policy.v3",
-  "policy_version": "3.0.0",
-  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04",
+  "schema": "stage36.storage_governance.policy.v4",
+  "policy_version": "4.0.0",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
   "project_root_hint": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
   "allowed_drive": "G:",
   "budgets": {
@@ -56,8 +56,8 @@
     }
   },
   "budget_policy": {
-    "version": "3.0.0",
-    "policy_version": "3.0.0",
+    "version": "4.0.0",
+    "policy_version": "4.0.0",
     "require_explicit_budget": true,
     "approval_only_for_controlled_validation": true,
     "operation_required_templates": {
@@ -66,16 +66,21 @@
       "remotion:compositions": "REMOTION_COMPOSITIONS"
     },
     "approval_policy": {
-      "protocol_version": "fix04-1",
-      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04",
+      "protocol_version": "fix05-1",
+      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
       "controlled_validation_only": true,
       "allow_real_context_controlled_validation": true,
-      "real_context_allowed_operations": ["remotion:compositions"],
+      "real_context_allowed_operations": [
+        "remotion:compositions"
+      ],
       "required_real_context_validation_scope": "controlled_validation",
       "require_digital_signature": true,
       "allow_legacy_unsigned_approvals": false,
       "fail_closed_without_trusted_public_key": true,
-      "allowed_signature_algorithms": ["RSA-SHA256-PKCS1", "ECDSA-P256-SHA256"],
+      "allowed_signature_algorithms": [
+        "RSA-SHA256-PKCS1",
+        "ECDSA-P256-SHA256"
+      ],
       "signed_fields": [
         "approval_id",
         "approval_version",
@@ -115,14 +120,17 @@
         "signature_algorithm",
         "signature"
       ],
-      "trusted_public_keys": [],
-      "trusted_public_keys_note": "FAIL-CLOSED BY DEFAULT. No trusted user public key is pinned in FIX-04 because the current Windows environment has no user code-signing certificate/private key in Cert:\\CurrentUser\\My and FIX-04 is prohibited from creating certificates or private keys. The user must initialize a user certificate, pin its SubjectPublicKeyInfo (SPKI) public key + SHA-256 fingerprint + identity here, and sign approvals interactively using tools/storage-governance/sign-controlled-approval.ps1. Never store a private key in Git or any project file.",
       "max_clock_skew_seconds": 300,
       "max_validity_seconds": 3600,
       "maximum_run_directory_bytes_limit": 134217728,
-      "replay_ledger_subdir": "approval-ledger",
-      "replay_protection_note": "Single-use approval_id + nonce consumption markers live under <runtime_root>/approval-ledger inside the G-drive project/worktree runtime root. Reuse or replay of an approval_id or nonce is rejected before child launch. Ledger scope is the active project/worktree runtime root.",
-      "note": "FIX-04 identity authentication + operation authorization + capacity budget are three independent checks. Approval JSON is not an authorization credential; only a signature verified with a public key pinned in trusted_public_keys is authentic. Legacy unsigned FIX-03 approval JSON is rejected. Real-context approval is limited to whitelisted controlled-validation operations and requires controlled_validation_scope=controlled_validation; hard limit can never be overridden."
+      "replay_protection_note": "Single-use approval_id + nonce markers and hash-chained consumption journal live in ONE project-root shared ledger at <ProjectRoot>/.storage-governance-shared/approval-ledger (G: project root, outside RuntimeRoot) so all worktrees share the same replay history. Missing, corrupt, inconsistent, unwritable or path-overridden ledgers fail closed. Marker creation uses atomic CreateNew; journal append uses an exclusive lock + hash chain.",
+      "note": "FIX-05 identity authentication + operation authorization + capacity budget remain three independent checks. Trusted public keys are loaded ONLY from the external machine-protected trust root (never from policy). Approval JSON is not an authorization credential. Legacy unsigned FIX-03 approval JSON and legacy fingerprint_sha256 field are rejected. Real-context approval remains limited to whitelisted controlled-validation operations; hard limit cannot be overridden. Validated maximum_run_directory_bytes is passed to the runtime monitor and exceeding it terminates the child process tree.",
+      "trust_root_mode": "external_machine_protected_file",
+      "external_trust_root_relative_to_common_application_data": "Stage36StorageGovernance/trusted-public-keys.json",
+      "trust_root_schema": "stage36.storage_governance.approval_trust_root.v1",
+      "trust_root_requires_admin_or_system_owner_and_no_broad_user_write": true,
+      "trust_root_note": "FAIL-CLOSED. storage-policy.json is NEVER a trust root and any inline trusted_public_keys field is rejected. Real-context approvals verify only against the user-provisioned external file <CommonApplicationData>\\Stage36StorageGovernance\\trusted-public-keys.json, which must be owned by Administrators/SYSTEM and must not grant write access to ordinary users. Field public_key_fingerprint is the only protocol fingerprint field; legacy fingerprint_sha256 is rejected. The current environment has no user code-signing certificate/private key and the external file is not provisioned (NOT_RUN/BLOCKED); user must initialize interactively per documented instructions.",
+      "replay_ledger_project_subdir": ".storage-governance-shared/approval-ledger"
     },
     "templates": {
       "READ_ONLY": {
@@ -156,7 +164,13 @@
         "estimated_cache_bytes": 33554432,
         "estimated_temp_bytes": 33554432,
         "intermediate_factor": 1.5,
-        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "format_bytes_per_pixel": {
+          "mp4": 0.12,
+          "webm": 0.1,
+          "png": 1.2,
+          "jpeg": 0.25,
+          "jpg": 0.25
+        },
         "description": "Small render formula using width, height, frames, format, cache policy and intermediate estimate."
       },
       "MEDIUM_RENDER": {
@@ -168,7 +182,13 @@
         "estimated_cache_bytes": 134217728,
         "estimated_temp_bytes": 134217728,
         "intermediate_factor": 2.0,
-        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "format_bytes_per_pixel": {
+          "mp4": 0.12,
+          "webm": 0.1,
+          "png": 1.2,
+          "jpeg": 0.25,
+          "jpg": 0.25
+        },
         "description": "Medium render formula with larger cache/temp estimates."
       },
       "LARGE_RENDER": {
@@ -180,7 +200,13 @@
         "estimated_cache_bytes": 536870912,
         "estimated_temp_bytes": 536870912,
         "intermediate_factor": 2.0,
-        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "format_bytes_per_pixel": {
+          "mp4": 0.12,
+          "webm": 0.1,
+          "png": 1.2,
+          "jpeg": 0.25,
+          "jpg": 0.25
+        },
         "description": "Large render formula; expected to be blocked at current project headroom unless separately approved controlled validation."
       },
       "BLENDER_RENDER": {
@@ -192,7 +218,13 @@
         "estimated_cache_bytes": 134217728,
         "estimated_temp_bytes": 134217728,
         "intermediate_factor": 2.0,
-        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "format_bytes_per_pixel": {
+          "mp4": 0.12,
+          "webm": 0.1,
+          "png": 1.2,
+          "jpeg": 0.25,
+          "jpg": 0.25
+        },
         "description": "Blender render formula requiring explicit width/height/frames/format; not run in fix-02."
       },
       "REMOTION_RENDER": {
@@ -204,7 +236,13 @@
         "estimated_cache_bytes": 33554432,
         "estimated_temp_bytes": 33554432,
         "intermediate_factor": 1.5,
-        "format_bytes_per_pixel": {"mp4": 0.12, "webm": 0.10, "png": 1.2, "jpeg": 0.25, "jpg": 0.25},
+        "format_bytes_per_pixel": {
+          "mp4": 0.12,
+          "webm": 0.1,
+          "png": 1.2,
+          "jpeg": 0.25,
+          "jpg": 0.25
+        },
         "description": "Remotion render/still formula; bundle cache is fixed false and not counted as enabled cache. Width, height, frames (or duration_seconds+fps), format, estimated_cache_bytes and estimated_temp_bytes are mandatory and validated before launch."
       },
       "REMOTION_COMPOSITIONS": {
@@ -225,8 +263,14 @@
           "default_total_expected_plus_safety_bytes": 83886080,
           "default_total_headroom_over_measured_peak_bytes": 30161971,
           "minimum_total_with_min_safety_bytes": 76777216,
-          "method": "Calibrated fixed budget: default expected 64 MiB covers the FIX-02 measured project-root growth peak (53,724,109 B) by 1.249x; 16 MiB safety margin makes total 83,886,080 B (1.561x peak). Lower bound 60,000,000 B still exceeds measured peak even with minimum safety margin.",
-          "note": "Compositions is NOT a read-only operation: it launches system Chrome, bundles/loads the project and writes temp/runtime files. Because current project root is above the 3.2 GB warning threshold, high_occupancy=true triggers warning-line blocking unless a whitelisted controlled-validation approval record is provided."
+          "method": "Calibrated fixed budget retained/unified for FIX-05: default expected 67,108,864 B (64 MiB) plus 16,777,216 B (16 MiB) safety = 83,886,080 B. This exceeds FIX-02 measured run-dir peak 46,996,659 B and project-root growth peak 53,724,109 B, and FIX-03 real run-dir peak 56,870,138 B / growth 51,368,594 B. Expected alone is 1.180x FIX-03 run-dir peak; total expected+safety is 1.475x FIX-03 run-dir peak and 1.561x FIX-02 growth peak. Min expected 60,000,000 B still exceeds FIX-03 run-dir peak; with min safety 16,777,216 B minimum total is 76,777,216 B. No READ_ONLY default.",
+          "note": "Compositions is NOT a read-only operation: it launches system Chrome, bundles/loads the project and writes temp/runtime files. Because current project root is above the 3.2 GB warning threshold, high_occupancy=true triggers warning-line blocking unless a whitelisted controlled-validation approval record is provided.",
+          "fix03_real_run_id": "remotion-compositions-fix03-real-01",
+          "fix03_measured_run_dir_peak_bytes": 56870138,
+          "fix03_measured_project_root_growth_peak_bytes": 51368594,
+          "fix04_authorization_note": "FIX-04 added signed-approval enforcement but did not re-run real compositions (REAL_REMOTION_COMPOSITIONS NOT_RUN); the conservative fixed budget remains above all measured FIX-02/FIX-03 peaks.",
+          "default_expected_headroom_over_fix03_run_dir_peak_bytes": 10238726,
+          "default_total_headroom_over_fix03_run_dir_peak_bytes": 27015942
         },
         "description": "Remotion compositions fixed calibrated budget; no READ_ONLY default. Covers FIX-02 measured run-dir peak 46,996,659 B and project-root growth peak 53,724,109 B with default 67,108,864 B expected + 16,777,216 B safety = 83,886,080 B total."
       },

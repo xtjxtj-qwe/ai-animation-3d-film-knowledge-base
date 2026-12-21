@@ -31,6 +31,7 @@ param(
     [string]$PolicyPath,
     [string]$ProjectRoot,
     [string]$RuntimeRoot,
+    [string]$TrustRootFile,
     [string]$RunId,
     [string]$WorkingDirectory,
     [string]$BudgetProfile = '',
@@ -86,7 +87,7 @@ function Write-WrapperRejection {
 $wrapperExit = 30
 $guardInvoked = $false
 try {
-    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -ProjectRoot $ProjectRoot -RuntimeRoot $RuntimeRoot -PolicyPath $PolicyPath -ControlledFixture:$ControlledFixture
+    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -ProjectRoot $ProjectRoot -RuntimeRoot $RuntimeRoot -PolicyPath $PolicyPath -TrustRootFile $TrustRootFile -ControlledFixture:$ControlledFixture
     $policy = $ctx.Policy
     $browser = [string]$policy.remotion.browser_executable
     if (-not (Test-Path -LiteralPath $browser)) {
@@ -361,6 +362,7 @@ try {
     $guardScript = Join-Path $PSScriptRoot 'run-guard.ps1'
     $guardArgs = @{}
     if (-not [string]::IsNullOrWhiteSpace($PolicyPath)) { $guardArgs['PolicyPath'] = $PolicyPath }
+    if (-not [string]::IsNullOrWhiteSpace($TrustRootFile)) { $guardArgs['TrustRootFile'] = $TrustRootFile }
     if (-not [string]::IsNullOrWhiteSpace($ProjectRoot)) { $guardArgs['ProjectRoot'] = $ProjectRoot }
     if (-not [string]::IsNullOrWhiteSpace($RuntimeRoot)) { $guardArgs['RuntimeRoot'] = $RuntimeRoot }
     if ($ControlledFixture) { $guardArgs['ControlledFixture'] = $true }

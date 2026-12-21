@@ -1,0 +1,11 @@
+{
+  "case_id": "T07a",
+  "mode": "direct-real-context-resolver",
+  "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+  "arguments": [
+    "-NoProfile",
+    "-Command",
+    "& { . 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\tools\\storage-governance\\lib\\StorageGuard.Common.ps1'; $ctx = Get-GovernanceContext -ScriptDirectory 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\tools\\storage-governance'; $r = Read-ApprovalTrustRoot -Context $ctx; [pscustomobject]@{controlled_fixture=$ctx.ControlledFixture; trust_root_path=$ctx.TrustRootFile; ok=$r.ok; reason=$r.reason; acl_checked=$r.acl_checked; source_kind=$r.source_kind; error=$r.error} | ConvertTo-Json -Depth 10 }"
+  ],
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05"
+}

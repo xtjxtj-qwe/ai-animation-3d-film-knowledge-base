@@ -1,0 +1,12 @@
+[2026-12-21T19:03:35.295Z] T01_policy_inline_trusted_public_keys_rejected => PASS exit=3 child_started=False reason=approval_policy_inline_trusted_public_keys_forbidden_fail_closed error=
+[2026-12-21T19:03:37.962Z] T02_controlled_fixture_without_trust_root_file_fail_closed => PASS exit=3 child_started=False reason=approval_controlled_fixture_trust_root_not_configured_fail_closed error=
+[2026-12-21T19:03:40.669Z] T03_trust_root_legacy_fingerprint_sha256_rejected => PASS exit=3 child_started=False reason=approval_external_trust_root_invalid_fail_closed error=
+[2026-12-21T19:03:43.347Z] T04_trust_root_fingerprint_mismatch_fail_closed => PASS exit=3 child_started=False reason=approval_external_trust_root_invalid_fail_closed error=
+[2026-12-21T19:03:45.809Z] T05_controlled_fixture_trust_root_file_missing_fail_closed => PASS exit=3 child_started=False reason=approval_controlled_fixture_trust_root_missing_fail_closed error=
+[2026-12-21T19:03:47.418Z] T06_real_context_trust_root_override_rejected => PASS exit=5 child_started=False reason= error=TrustRootFile override is only permitted with -ControlledFixture; real context always uses the machine-protected external trust root.
+[2026-12-21T19:03:49.058Z] T07a_real_context_trust_root_resolver_missing_fail_closed => PASS exit=0 reason=approval_external_trust_root_missing_fail_closed controlled_fixture=False path=
+[2026-12-21T19:03:53.864Z] T07b_real_context_hard_limit_blocks_before_trust_root => PASS exit=2 child_started=False reason= error=
+[2026-12-21T19:03:55.413Z] T08_controlled_trust_root_outside_allowed_drive_rejected => PASS exit=5 child_started=False reason= error=Controlled fixture TrustRootFile must be on allowed drive G:: C:\ProgramData\Fix05ForbiddenTrustRootNeverCreated\trusted-public-keys.json
+[2026-12-21T19:03:55.683Z] T09_acl_checker_rejects_user_owned_writable_file => PASS ok=False reason=trust_root_owner_not_admin_or_system
+[2026-12-21T19:03:55.715Z] SUMMARY total=10 passed=10 failed=0 summary=G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-storage-governance-fix-05\experiments\Stage36StorageGovernanceFix05\evidence\trust_root_tests\trust_root_tests_results.json
+[2026-12-21T19:03:56.167Z] test_root_cleanup removed=True bytes=157093 files=32

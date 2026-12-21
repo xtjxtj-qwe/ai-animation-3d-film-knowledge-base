@@ -1,9 +1,9 @@
 #requires -Version 7.0
 <#
-Read-only historical protection verification for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04.
-Checks local and remote protected refs (including FIX-03 baseline), GAPS.md blob,
+Read-only historical protection verification for TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05.
+Checks local and remote protected refs (including FIX-04 baseline), GAPS.md blob,
 tracked package.json/package-lock.json, worktree locations, tracked/untracked diff scope,
-FIX-01, FIX-02 and FIX-03 worktree cleanliness, 4 tracked package files, and storage metrics.
+FIX-01, FIX-02, FIX-03 and FIX-04 worktree cleanliness, 4 tracked package files, and storage metrics.
 No file is modified by this script except the optional -OutputJson inside the G: project root.
 #>
 [CmdletBinding()]
@@ -17,7 +17,7 @@ Set-StrictMode -Version Latest
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
-$BaselineSha = '5808bd7f702c98cbeb4c8938125a445f212261c3'
+$BaselineSha = '5140d0d947ee20fd342c4cebabc8418a38cbbe9c'
 $ExpectedRefs = [ordered]@{
     'main' = '2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f'
     'archive/stage24-bridge-foundation-01' = '7d619ea0531f01777b3410d651f2c0c25429edde'
@@ -27,6 +27,7 @@ $ExpectedRefs = [ordered]@{
     'audit/stage36-storage-governance-fix-01' = '72ff78b586df5acc10b9a6ad9d3434c127c0fde1'
     'audit/stage36-storage-governance-fix-02' = '70580ee9ead13c2f7da364aece86361b2f9d8748'
     'audit/stage36-storage-governance-fix-03' = '5808bd7f702c98cbeb4c8938125a445f212261c3'
+    'audit/stage36-storage-governance-fix-04' = '5140d0d947ee20fd342c4cebabc8418a38cbbe9c'
 }
 $ExpectedGapBlob = '52e0a76c14e92b07e28a952386e2eae87e7d181f'
 $ExpectedClosedTokenCount = 5
@@ -101,8 +102,11 @@ $pkgPorcelain = @(& git -C $Wt status --porcelain -- ':(glob)**/package.json' ':
 $pkgHashes = @()
 foreach ($pf in $pkgFiles) {
     $baseHash = Get-GitTrimmed -RepoPath $MainRoot -GitArgs @('rev-parse', "${BaselineSha}:$pf")
-    $curHash = Get-GitTrimmed -RepoPath $Wt -GitArgs @('hash-object', $pf)
-    $pkgHashes += [ordered]@{path = $pf; baseline_blob = $baseHash; current_blob = $curHash; match = ($baseHash -eq $curHash)}
+    # Sparse checkout in this worktree may omit non-selected package paths; compare
+    # the immutable HEAD tree blob (and rely on diff/porcelain above for worktree/index).
+    $curHash = Get-GitTrimmed -RepoPath $Wt -GitArgs @('rev-parse', "HEAD:$pf")
+    $worktreePresent = Test-Path -LiteralPath (Join-Path $Wt ($pf -replace '/', '\'))
+    $pkgHashes += [ordered]@{path = $pf; baseline_blob = $baseHash; current_blob = $curHash; comparison_source = 'HEAD_tree_blob_sparse_worktree_safe'; worktree_file_present = $worktreePresent; match = ($baseHash -eq $curHash)}
 }
 $pkgAllMatch = ($pkgDiff.Count -eq 0 -and $pkgPorcelain.Count -eq 0 -and @($pkgHashes | Where-Object { -not $_.match }).Count -eq 0)
 Add-Check 'package_json_and_lock_unchanged' $pkgAllMatch "tracked_count=$($pkgFiles.Count) baseline_diff=$($pkgDiff.Count) porcelain=$($pkgPorcelain.Count)"
@@ -114,13 +118,18 @@ $wtPaths = @()
 foreach ($line in $wtListOut) { if ($line -like 'worktree *') { $wtPaths += ($line.Substring(9).Trim()) } }
 $outsideWorktrees = @($wtPaths | Where-Object { -not (Test-PathInside -Child (Get-NormalizedFullPath $_) -Parent $MainRoot) })
 Add-Check 'worktrees_inside_g_project_root' ($outsideWorktrees.Count -eq 0) "total=$($wtPaths.Count) outside=$($outsideWorktrees.Count)"
+$worktreeSizes = @()
+foreach ($wp in $wtPaths) {
+    $wm = Measure-Tree -Path $wp
+    $worktreeSizes += [ordered]@{path = $wp; bytes = [int64]$wm.bytes; files = [int64]$wm.files}
+}
 
 # 6. tracked/untracked changes limited to allowed directories
 $diffPaths = @(& git -C $Wt diff --name-only $BaselineSha 2>$null | Where-Object { $_ -and $_.Trim() -ne '' } | ForEach-Object { ([string]$_).Replace('\', '/') })
 $untrackedPaths = @(& git -C $Wt ls-files --others --exclude-standard 2>$null | Where-Object { $_ -and $_.Trim() -ne '' } | ForEach-Object { ([string]$_).Replace('\', '/') })
 $statusPaths = @($diffPaths + $untrackedPaths | Select-Object -Unique)
 $allChangedPaths = @($diffPaths + $untrackedPaths | Select-Object -Unique)
-$disallowedPaths = @($allChangedPaths | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix04/')) })
+$disallowedPaths = @($allChangedPaths | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix05/')) })
 Add-Check 'changes_limited_to_allowed_directories' ($disallowedPaths.Count -eq 0) "changed_paths=$($allChangedPaths.Count) disallowed=$($disallowedPaths -join ',')"
 
 # 7. previous worktrees remain present and clean (protected FIX-01 and FIX-02 evidence)
@@ -142,6 +151,12 @@ $prev03Status = @()
 if ($prev03Exists) { $prev03Status = @(& git -C $prev03 status --porcelain 2>$null | Where-Object { $_ -and $_.Trim() -ne '' }) } else { $prev03Status = @('missing') }
 $prev03Clean = ($prev03Exists -and @($prev03Status).Count -eq 0)
 Add-Check 'previous_fix03_worktree_clean' $prev03Clean "exists=$prev03Exists dirty_entries=$(@($prev03Status).Count)"
+$prev04 = Join-Path $MainRoot '.worktrees\stage36-storage-governance-fix-04'
+$prev04Exists = Test-Path -LiteralPath $prev04
+$prev04Status = @()
+if ($prev04Exists) { $prev04Status = @(& git -C $prev04 status --porcelain 2>$null | Where-Object { $_ -and $_.Trim() -ne '' }) } else { $prev04Status = @('missing') }
+$prev04Clean = ($prev04Exists -and @($prev04Status).Count -eq 0)
+Add-Check 'previous_fix04_worktree_clean' $prev04Clean "exists=$prev04Exists dirty_entries=$(@($prev04Status).Count)"
 
 # 8. storage metrics
 $rootSize = Measure-Tree -Path $MainRoot
@@ -155,11 +170,11 @@ $failedCount = @($checks | Where-Object { -not $_.passed }).Count
 $result = [ordered]@{
     schema = 'stage36.storage_governance.historical_protection_check.v1'
     checked_at_utc = Get-UtcNowString
-    task = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-04'
+    task = 'TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05'
     repository = 'xtjxtj-qwe/ai-animation-3d-film-knowledge-base'
-    baseline_branch = 'audit/stage36-storage-governance-fix-03'
+    baseline_branch = 'audit/stage36-storage-governance-fix-04'
     baseline_sha = $BaselineSha
-    task_branch = 'audit/stage36-storage-governance-fix-04'
+    task_branch = 'audit/stage36-storage-governance-fix-05'
     worktree = $Wt
     project_root = $MainRoot
     local_refs = $localRefs
@@ -172,7 +187,8 @@ $result = [ordered]@{
     previous_fix01 = [ordered]@{worktree = $prev01; exists = $prev01Exists; clean = $prev01Clean; dirty_entries = $prev01Status.Count}
     previous_fix02 = [ordered]@{worktree = $prev02; exists = $prev02Exists; clean = $prev02Clean; dirty_entries = @($prev02Status).Count}
     previous_fix03 = [ordered]@{worktree = $prev03; exists = $prev03Exists; clean = $prev03Clean; dirty_entries = @($prev03Status).Count}
-    storage = [ordered]@{project_root_bytes = [int64]$rootSize.bytes; project_root_files = [int64]$rootSize.files; worktree_bytes = [int64]$wtSize.bytes; worktree_files = [int64]$wtSize.files; g_free_bytes = $gFree}
+    previous_fix04 = [ordered]@{worktree = $prev04; exists = $prev04Exists; clean = $prev04Clean; dirty_entries = @($prev04Status).Count}
+    storage = [ordered]@{project_root_bytes = [int64]$rootSize.bytes; project_root_files = [int64]$rootSize.files; worktree_bytes = [int64]$wtSize.bytes; worktree_files = [int64]$wtSize.files; g_free_bytes = $gFree; project_root_hard_limit_bytes = 3500000000; project_root_warning_bytes = 3200000000; g_free_min_bytes = 10000000000; worktree_sizes = $worktreeSizes}
     checks = @($checks.ToArray())
     summary = [ordered]@{total_checks = $checks.Count; passed = $passedCount; failed = $failedCount; all_checks_passed = ($failedCount -eq 0)}
 }

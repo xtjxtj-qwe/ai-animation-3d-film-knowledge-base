@@ -1,0 +1,20 @@
+{
+  "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+  "case_id": "T05_controlled_fixture_trust_root_file_missing_fail_closed",
+  "description": "explicit controlled fixture trust-root file missing fails closed before child start",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 3,
+  "child_started": false,
+  "probe_marker_exists": false,
+  "parsed_reason": "approval_controlled_fixture_trust_root_missing_fail_closed",
+  "parsed_error": "",
+  "checks": [
+    "exit_code=3 expected=3",
+    "child_started=False expected=False",
+    "contains:approval_controlled_fixture_trust_root_missing_fail_closed=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-21T19:03:45.803Z"
+}

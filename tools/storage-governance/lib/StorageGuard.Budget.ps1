@@ -18,6 +18,14 @@ function Get-NormalizedOperationName {
 function Get-RequiredBudgetTemplateForOperation {
     param([Parameter(Mandatory)]$Policy, [string]$Operation)
     $normalized = Get-NormalizedOperationName $Operation
+    # Code-level canonical bindings for ALL known Remotion operations. Policy
+    # cannot remap these to a weaker template and unknown remotion:* operations
+    # are rejected below in Resolve-OperationBudget.
+    switch ($normalized) {
+        'remotion:render' { return 'REMOTION_RENDER' }
+        'remotion:still' { return 'REMOTION_RENDER' }
+        'remotion:compositions' { return 'REMOTION_COMPOSITIONS' }
+    }
     $bp = Get-Prop $Policy 'budget_policy' $null
     $rules = Get-Prop $bp 'operation_required_templates' $null
     if ($null -ne $rules) {
@@ -27,12 +35,6 @@ function Get-RequiredBudgetTemplateForOperation {
                 if (-not [string]::IsNullOrWhiteSpace($v)) { return $v }
             }
         }
-    }
-    # Code-level safety fallback: policy omission must not silently remove the Remotion binding.
-    switch ($normalized) {
-        'remotion:render' { return 'REMOTION_RENDER' }
-        'remotion:still' { return 'REMOTION_RENDER' }
-        'remotion:compositions' { return 'REMOTION_COMPOSITIONS' }
     }
     return $null
 }
@@ -448,12 +450,14 @@ function Resolve-OperationBudget {
                     if (-not $cacheIn.present) { $missing.Add('EstimatedCacheBytes') }
                     else {
                         $cacheVal = [int64]$cacheIn.value
-                        if ($cacheVal -lt $minCache) { $invalid.Add("cache_estimate_below_template_minimum: provided=$cacheVal minimum=$minCache") }
+                        if ($cacheVal -le 0) { $invalid.Add('cache_estimate_must_be_positive') }
+                        elseif ($cacheVal -lt $minCache) { $invalid.Add("cache_estimate_below_template_minimum: provided=$cacheVal minimum=$minCache") }
                     }
                     if (-not $tempIn.present) { $missing.Add('EstimatedTempBytes') }
                     else {
                         $tempVal = [int64]$tempIn.value
-                        if ($tempVal -lt $minTemp) { $invalid.Add("temp_estimate_below_template_minimum: provided=$tempVal minimum=$minTemp") }
+                        if ($tempVal -le 0) { $invalid.Add('temp_estimate_must_be_positive') }
+                        elseif ($tempVal -lt $minTemp) { $invalid.Add("temp_estimate_below_template_minimum: provided=$tempVal minimum=$minTemp") }
                     }
                     if ($missing.Count -gt 0) { $blockers.Add("render_budget_inputs_required: missing " + ($missing.ToArray() -join ',')) }
                     foreach ($iv in $invalid.ToArray()) { $blockers.Add($iv) }
@@ -592,6 +596,16 @@ function Test-BudgetApprovalFile {
         protocol_version = [string](Get-Prop $approvalPolicy 'protocol_version' 'UNKNOWN')
         legacy_approval = $false
         legacy_approval_fields_present = @()
+        trust_root = [ordered]@{
+            ok = $false
+            source_kind = 'not_loaded'
+            path = $null
+            trusted_key_count = 0
+            trust_root_sha256 = $null
+            acl_checked = $false
+            acl_check_skipped_reason = $null
+            reason = $null
+        }
         identity_authentication = [ordered]@{
             verified = $false
             reason = 'not_evaluated'
@@ -640,6 +654,10 @@ function Test-BudgetApprovalFile {
             checked = $false
             consumed = $false
             ledger_dir = $null
+            ledger_id = $null
+            approval_id_hash = $null
+            nonce_hash = $null
+            journal_entry_count = 0
             reason = $null
         }
     }
@@ -670,6 +688,10 @@ function Test-BudgetApprovalFile {
     if ([bool](Get-Prop $approvalPolicy 'require_digital_signature' $false) -ne $true) {
         $ident['reason'] = 'policy_does_not_require_digital_signature_fail_closed'
         return (& $fail 'policy_does_not_require_digital_signature_fail_closed' 'policy_does_not_require_digital_signature_fail_closed')
+    }
+    if ((Get-ApprovalPropertyValue -Object $approvalPolicy -Name 'trusted_public_keys').present) {
+        $ident['reason'] = 'approval_policy_inline_trusted_public_keys_forbidden_fail_closed'
+        return (& $fail 'approval_policy_inline_trusted_public_keys_forbidden_fail_closed' 'approval_policy_inline_trusted_public_keys_forbidden_fail_closed')
     }
     try {
         $p = Get-NormalizedFullPath $Path
@@ -790,21 +812,43 @@ function Test-BudgetApprovalFile {
         $opAuth['not_before_utc'] = $approvalTimestampRaw
         $opAuth['expires_utc'] = $expirationTimestampRaw
 
-        # Identity authentication: find pinned trusted key, verify signature over exact canonical payload.
-        $trustedKeys = @(Get-Prop $approvalPolicy 'trusted_public_keys' @())
-        $keyEntry = Find-ApprovalTrustedPublicKey -Policy $Context.Policy -Fingerprint $publicKeyFingerprint
+        # Identity authentication: load external trust root, find pinned trusted key,
+        # verify signature over exact canonical payload. Policy is never a trust root.
+        $trustRoot = Read-ApprovalTrustRoot -Context $Context
+        $record['trust_root'] = [ordered]@{
+            ok = [bool]$trustRoot.ok
+            source_kind = [string]$trustRoot.source_kind
+            path = $trustRoot.path
+            trusted_key_count = [int]$trustRoot.trusted_key_count
+            trust_root_sha256 = $trustRoot.trust_root_sha256
+            acl_checked = [bool]$trustRoot.acl_checked
+            acl_check_skipped_reason = $trustRoot.acl_check_skipped_reason
+            reason = $trustRoot.reason
+            error = $trustRoot.error
+        }
+        if (-not $trustRoot.ok) {
+            $reason = [string]$trustRoot.reason
+            $ident['reason'] = $reason
+            return (& $fail $reason $reason)
+        }
+        $keyEntry = Find-ApprovalTrustedPublicKey -TrustRoot $trustRoot -PublicKeyFingerprint $publicKeyFingerprint
         if ($null -eq $keyEntry) {
-            $reason = if ($trustedKeys.Count -eq 0) { 'approval_no_trusted_public_keys_configured_fail_closed' } else { 'approval_public_key_fingerprint_not_trusted' }
+            $reason = 'approval_public_key_fingerprint_not_trusted'
             $ident['reason'] = $reason
             return (& $fail $reason $reason)
         }
         $ident['trusted_key_configured'] = $true
-        $keyStatus = [string](Get-Prop $keyEntry 'status' '')
-        $keySpki = [string](Get-Prop $keyEntry 'public_key_spki_base64' '')
-        $keyIdentity = [string](Get-Prop $keyEntry 'identity' '')
-        $keyAlgorithms = @(Get-Prop $keyEntry 'allowed_algorithms' @())
+        $fStatus = Get-ApprovalPropertyValue -Object $keyEntry -Name 'status'
+        $fSpki = Get-ApprovalPropertyValue -Object $keyEntry -Name 'public_key_spki_base64'
+        $fIdentity = Get-ApprovalPropertyValue -Object $keyEntry -Name 'identity'
+        $fAlgos = Get-ApprovalPropertyValue -Object $keyEntry -Name 'allowed_algorithms'
+        $keyStatus = if ($fStatus.present) { [string]$fStatus.value } else { '' }
+        $keySpki = if ($fSpki.present) { [string]$fSpki.value } else { '' }
+        $keyIdentity = if ($fIdentity.present) { [string]$fIdentity.value } else { '' }
+        $keyAlgorithms = if ($fAlgos.present) { @($fAlgos.value) } else { @() }
+        $keyAlgorithmList = @($keyAlgorithms)
         $allowedAlgorithms = @(Get-Prop $approvalPolicy 'allowed_signature_algorithms' @())
-        if ($script:ApprovalProtocolSupportedAlgorithms -notcontains $signatureAlgorithm -or $allowedAlgorithms -notcontains $signatureAlgorithm -or ($keyAlgorithms.Count -gt 0 -and $keyAlgorithms -notcontains $signatureAlgorithm)) {
+        if ($script:ApprovalProtocolSupportedAlgorithms -notcontains $signatureAlgorithm -or $allowedAlgorithms -notcontains $signatureAlgorithm -or ($keyAlgorithmList.Count -gt 0 -and $keyAlgorithmList -notcontains $signatureAlgorithm)) {
             $ident['reason'] = 'approval_unsupported_or_disallowed_signature_algorithm'
             return (& $fail 'approval_unsupported_or_disallowed_signature_algorithm' 'approval_unsupported_or_disallowed_signature_algorithm')
         }
@@ -837,8 +881,10 @@ function Test-BudgetApprovalFile {
             $ident['reason'] = 'approval_trusted_key_not_active'
             return (& $fail 'approval_trusted_key_not_active' 'approval_trusted_key_not_active')
         }
-        $keyNotBefore = Get-Prop $keyEntry 'not_before_utc' $null
-        $keyNotAfter = Get-Prop $keyEntry 'not_after_utc' $null
+        $fNotBefore = Get-ApprovalPropertyValue -Object $keyEntry -Name 'not_before_utc'
+        $fNotAfter = Get-ApprovalPropertyValue -Object $keyEntry -Name 'not_after_utc'
+        $keyNotBefore = if ($fNotBefore.present) { $fNotBefore.value } else { $null }
+        $keyNotAfter = if ($fNotAfter.present) { $fNotAfter.value } else { $null }
         $now = [DateTime]::UtcNow
         if ($null -ne $keyNotBefore) {
             try { if ($now -lt (ConvertTo-UtcDateTimeValue $keyNotBefore)) { $ident['reason'] = 'approval_trusted_key_not_yet_valid'; return (& $fail 'approval_trusted_key_not_yet_valid' 'approval_trusted_key_not_yet_valid') } } catch { $ident['reason'] = 'approval_trusted_key_validity_invalid'; return (& $fail 'approval_trusted_key_validity_invalid' 'approval_trusted_key_validity_invalid') }
@@ -867,6 +913,12 @@ function Test-BudgetApprovalFile {
         $replayCheck = Test-ApprovalReplayMarkers -Context $Context -ApprovalId $approvalId -Nonce $nonce
         $replay['checked'] = $true
         $replay['ledger_dir'] = $replayCheck.ledger_dir
+        if (-not [bool](Get-Prop $replayCheck 'integrity_ok' $false)) {
+            $r = [string](Get-Prop $replayCheck 'reason' 'approval_replay_ledger_corrupt_fail_closed')
+            $replay['reason'] = $r
+            $opAuth['replay_ok'] = $false
+            return (& $fail $r '' $r)
+        }
         if ($replayCheck.replayed) {
             $r = if ($replayCheck.approval_id_already_used) { 'approval_replay_detected_approval_id_already_used' } else { 'approval_replay_detected_nonce_already_used' }
             $replay['reason'] = $r
@@ -935,12 +987,17 @@ function Test-BudgetApprovalFile {
             $consume = Add-ApprovalReplayConsumption -Context $Context -ApprovalId $approvalId -Nonce $nonce -Operation $Operation -ApprovalPath $p
             $replay['ledger_dir'] = $consume.ledger_dir
             if (-not [bool]$consume.consumed) {
-                $replay['reason'] = [string]$consume.reason
+                $r = [string]$consume.reason
+                $replay['reason'] = $r
                 $opAuth['replay_ok'] = $false
-                return (& $fail ([string]$consume.reason) '' ([string]$consume.reason))
+                return (& $fail $r '' $r)
             }
             $replay['consumed'] = $true
             $replay['reason'] = $null
+            $replay['ledger_id'] = $consume.ledger_id
+            $replay['approval_id_hash'] = $consume.approval_id_hash
+            $replay['nonce_hash'] = $consume.nonce_hash
+            $replay['journal_entry_count'] = [int]$replayCheck.journal_entry_count + 1
         }
 
         $record['valid'] = $true

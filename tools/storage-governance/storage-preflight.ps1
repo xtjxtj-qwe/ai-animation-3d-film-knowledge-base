@@ -21,6 +21,7 @@ param(
     [string]$PolicyPath,
     [string]$ProjectRoot,
     [string]$RuntimeRoot,
+    [string]$TrustRootFile,
     [switch]$ControlledFixture,
     [string]$Operation = 'preflight',
     [string]$Command = '',
@@ -49,7 +50,7 @@ param(
 
 $preflightExit = 5
 try {
-    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -ProjectRoot $ProjectRoot -RuntimeRoot $RuntimeRoot -PolicyPath $PolicyPath -ControlledFixture:$ControlledFixture
+    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -ProjectRoot $ProjectRoot -RuntimeRoot $RuntimeRoot -PolicyPath $PolicyPath -TrustRootFile $TrustRootFile -ControlledFixture:$ControlledFixture
     $result = Invoke-StoragePreflight -Context $ctx -WorkingDirectory $WorkingDirectory -Operation $Operation -Command $Command -Arguments $Arguments -BudgetProfile $BudgetProfile -BudgetFile $BudgetFile -ExpectedAdditionalBytes $ExpectedAdditionalBytes -SafetyMarginBytes $SafetyMarginBytes -HighOccupancy:$HighOccupancy -EstimatedFrames $EstimatedFrames -FrameBytes $FrameBytes -EstimatedCacheBytes $EstimatedCacheBytes -EstimatedTempBytes $EstimatedTempBytes -Width $Width -Height $Height -DurationSeconds $DurationSeconds -Fps $Fps -Format $Format -BudgetApprovalFile $BudgetApprovalFile -RunId $RunId -IgnoreConcurrent:$IgnoreConcurrent
     if (-not [string]::IsNullOrWhiteSpace($OutputJson)) {
         $outPath = Get-NormalizedFullPath $OutputJson

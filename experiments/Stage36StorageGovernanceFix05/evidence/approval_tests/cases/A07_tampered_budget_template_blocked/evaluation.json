@@ -1,0 +1,94 @@
+{
+  "schema": "stage36.storage_governance.fix05_approval_protocol_case.v1",
+  "case_id": "A07_tampered_budget_template_blocked",
+  "description": "changing required_budget_template after signing invalidates signature and blocks before child start",
+  "classification": "CRYPTOGRAPHIC_NEGATIVE_PRELAUNCH",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "expected": {
+    "exit_code": 3,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "approval_valid": false,
+    "reason_contains": [
+      "approval_signature_invalid"
+    ]
+  },
+  "actual": {
+    "exit_code": 3,
+    "timed_out": false,
+    "duration_ms": 2512.48,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "run_dir_created": false,
+    "events_log_present": false,
+    "parsed_status": "BLOCKED_BY_PREFLIGHT",
+    "parsed_reason": "",
+    "approval_reason": "approval_signature_invalid",
+    "approval_valid": false,
+    "budget_decision": "BLOCKED_WARNING_HIGH_OCCUPANCY",
+    "identity_authentication": {
+      "verified": false,
+      "reason": "approval_signature_invalid",
+      "authentication_method": "digital_signature_pinned_public_key",
+      "trusted_key_configured": true,
+      "approver_identity": "controlled-fixture-rsa-approver",
+      "public_key_fingerprint": "caf83e9fffc810c4df4a72f071220906a271a27e480b4d60bf5f4cb892c962cb",
+      "signature_algorithm": "RSA-SHA256-PKCS1",
+      "signature_verified": false,
+      "legacy_unsigned_approval_accepted": false
+    },
+    "operation_authorization": {
+      "verified": false,
+      "reason": "not_evaluated",
+      "operation": "remotion:compositions",
+      "approved_operation": "remotion:compositions",
+      "budget_profile": "REMOTION_COMPOSITIONS",
+      "required_budget_template": null,
+      "approved_required_budget_template": "READ_ONLY",
+      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+      "policy_version": "4.0.0",
+      "approval_version": "fix05-1",
+      "controlled_validation_scope": "controlled_validation",
+      "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "actual_command_hash": null,
+      "approved_arguments_hash": "sha256:68b0503eb8303305843a43f25af699106728324af2e6c2a6e153a631d9a58459",
+      "actual_arguments_hash": null,
+      "nonce": "fd6c652acb224a5ea7b573ab546fbc16",
+      "valid_window_ok": false,
+      "not_before_utc": "2026-12-21T19:02:07.917Z",
+      "expires_utc": "2026-12-21T19:12:07.917Z",
+      "replay_ok": false
+    },
+    "capacity_budget": {
+      "verified": false,
+      "reason": "not_evaluated",
+      "projected_root_bytes": 83886435,
+      "maximum_project_size_bytes": 3400000000,
+      "maximum_run_directory_bytes": 100000000,
+      "maximum_run_directory_bytes_limit": 134217728,
+      "warning_bytes": 1024,
+      "hard_limit_bytes": 3500000000,
+      "budget_expected_total_bytes": 83886080
+    },
+    "replay_protection": {
+      "checked": false,
+      "consumed": false,
+      "ledger_dir": null,
+      "ledger_id": null,
+      "approval_id_hash": null,
+      "nonce_hash": null,
+      "journal_entry_count": 0,
+      "reason": null
+    },
+    "preflight_blockers": "warning_line_reached_for_high_occupancy_operation: current=355 projected=83886435 warning=1024 approval_reason=approval_signature_invalid"
+  },
+  "checks": [
+    "exit_code=3 child_started=False probe_marker=False run_dir_created=False events_log=False",
+    "approval.reason=approval_signature_invalid approval.valid=False budget_profile=REMOTION_COMPOSITIONS required=REMOTION_COMPOSITIONS bd=BLOCKED_WARNING_HIGH_OCCUPANCY"
+  ],
+  "failures": [],
+  "evidence_dir": "experiments/Stage36StorageGovernanceFix05/evidence/approval_tests/cases/A07_tampered_budget_template_blocked",
+  "recorded_at_utc": "2026-12-21T19:02:34.024Z"
+}

@@ -1,0 +1,49 @@
+{
+  "id": "T09",
+  "name": "Remotion wrapper rejects forbidden browser/cache/gl/concurrency overrides with exit 30 before child launch",
+  "classification": "CONTROLLED_LOGIC_WRAPPER_REJECTION",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "t09a_exit=30 reason=forbidden_override_argument_rejected_by_storage_governance",
+    "t09b_exit=30 reason=forbidden_override_argument_rejected_by_storage_governance",
+    "t09c_exit=30 reason=forbidden_override_argument_rejected_by_storage_governance"
+  ],
+  "failures": [],
+  "details": {
+    "cases": [
+      {
+        "case": "t09a",
+        "action": "compositions",
+        "offending": "--browser-executable=C:/evil/chrome.exe",
+        "exit_code": 30,
+        "status": "WRAPPER_REJECTED",
+        "reason": "forbidden_override_argument_rejected_by_storage_governance"
+      },
+      {
+        "case": "t09b",
+        "action": "render",
+        "offending": "--bundle-cache=true",
+        "exit_code": 30,
+        "status": "WRAPPER_REJECTED",
+        "reason": "forbidden_override_argument_rejected_by_storage_governance"
+      },
+      {
+        "case": "t09c",
+        "action": "render",
+        "offending": "--concurrency=4",
+        "exit_code": 30,
+        "status": "WRAPPER_REJECTED",
+        "reason": "forbidden_override_argument_rejected_by_storage_governance"
+      }
+    ],
+    "runtime_entries_before": 0,
+    "runtime_entries_after": 0
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/t09a_wrapper_rejected.json",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/t09b_wrapper_rejected.json",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/t09c_wrapper_rejected.json"
+  ],
+  "recorded_at_utc": "2026-12-21T19:04:57.480Z"
+}

@@ -1,0 +1,70 @@
+{
+  "id": "T32",
+  "name": "All 9 budget templates defined; budget decision includes all required fields and consistent projections; units are decimal bytes",
+  "classification": "REAL_READ_ONLY_PREFLIGHT_FIXTURE",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "template=READ_ONLY method=fixed executable=True safety_min=8388608",
+    "template=CODE_TEST method=fixed executable=True safety_min=16777216",
+    "template=SMALL_RENDER method=render_formula executable=True safety_min=16777216",
+    "template=MEDIUM_RENDER method=render_formula executable=True safety_min=33554432",
+    "template=LARGE_RENDER method=render_formula executable=True safety_min=67108864",
+    "template=BLENDER_RENDER method=render_formula executable=True safety_min=33554432",
+    "template=REMOTION_RENDER method=render_formula executable=True safety_min=16777216",
+    "template=REMOTION_COMPOSITIONS method=fixed executable=True safety_min=16777216",
+    "template=DEPENDENCY_OPERATION method=fixed executable=False safety_min=134217728",
+    "preflight_exit=0 decision=OK projected=9437212 current=28 expected=1048576 safety=8388608"
+  ],
+  "failures": [],
+  "details": {
+    "preflight_exit": 0,
+    "decision": "OK",
+    "budget_decision": {
+      "operation": "t32-template-check",
+      "budget_profile": "READ_ONLY",
+      "required_budget_profile": null,
+      "budget_policy_version": "4.0.0",
+      "budget_method": "fixed",
+      "high_occupancy": false,
+      "expected_additional_bytes": 1048576,
+      "safety_margin_bytes": 8388608,
+      "min_safety_margin_bytes": 8388608,
+      "project_root_current_bytes": 28,
+      "project_root_projected_bytes": 9437212,
+      "worktree_current_bytes": 28,
+      "worktree_projected_bytes": 9437212,
+      "g_free_bytes": 23753445376,
+      "g_free_after_projection_bytes": 23744008192,
+      "budget_decision": "OK",
+      "blockers": [],
+      "warnings": [],
+      "render_inputs": null,
+      "components": {
+        "method": "fixed_template",
+        "template_default_expected_additional_bytes": 1048576,
+        "min_expected_additional_bytes": 0,
+        "max_expected_additional_bytes": null,
+        "template_high_occupancy": false
+      },
+      "approval": null,
+      "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+    },
+    "templates_checked": [
+      "READ_ONLY",
+      "CODE_TEST",
+      "SMALL_RENDER",
+      "MEDIUM_RENDER",
+      "LARGE_RENDER",
+      "BLENDER_RENDER",
+      "REMOTION_RENDER",
+      "REMOTION_COMPOSITIONS",
+      "DEPENDENCY_OPERATION"
+    ],
+    "units_note": "All thresholds are decimal bytes. 3.2 GB = 3,200,000,000 bytes; 3.5 GB = 3,500,000,000 bytes; 10 GB = 10,000,000,000 bytes. 1 GiB = 1,073,741,824 bytes; reports distinguish GB (decimal) from GiB."
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/t32_preflight_readonly.json"
+  ],
+  "recorded_at_utc": "2026-12-21T19:06:27.318Z"
+}

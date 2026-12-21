@@ -1,0 +1,21 @@
+{
+  "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+  "case_id": "T04_trust_root_fingerprint_mismatch_fail_closed",
+  "description": "trust root entry whose declared fingerprint does not match public key material is rejected fail-closed",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 3,
+  "child_started": false,
+  "probe_marker_exists": false,
+  "parsed_reason": "approval_external_trust_root_invalid_fail_closed",
+  "parsed_error": "",
+  "checks": [
+    "exit_code=3 expected=3",
+    "child_started=False expected=False",
+    "contains:approval_external_trust_root_invalid_fail_closed=True",
+    "contains:public_key_fingerprint_mismatch=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-21T19:03:43.339Z"
+}

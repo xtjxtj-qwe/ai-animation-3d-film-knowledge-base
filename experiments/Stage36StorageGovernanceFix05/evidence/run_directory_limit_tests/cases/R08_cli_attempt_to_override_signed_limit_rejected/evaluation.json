@@ -1,0 +1,20 @@
+{
+  "schema": "stage36.storage_governance.fix05_run_directory_limit_case.v1",
+  "case_id": "R08_cli_attempt_to_override_signed_limit_rejected",
+  "description": "run-guard has no run-directory-limit override parameter; passing -MaximumRunDirectoryBytes 999999999 fails PowerShell parameter binding before script execution; no run dir and no child marker",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 1,
+  "duration_ms": 1246.2,
+  "timed_out": false,
+  "checks": [
+    "nonzero_exit=True",
+    "unknown_parameter_rejected=True",
+    "run_directory_not_created=True",
+    "no_child_marker=True",
+    "guard_has_no_run_dir_limit_cli_parameter=True"
+  ],
+  "failures": [],
+  "extra": null,
+  "recorded_at_utc": "2026-12-21T19:08:44.853Z"
+}

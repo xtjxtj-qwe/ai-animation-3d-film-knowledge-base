@@ -1,0 +1,66 @@
+{
+  "id": "T08",
+  "name": "Remotion wrapper fixes system Chrome, disables bundle cache, sets render gl/concurrency and rejects nothing valid",
+  "classification": "CONTROLLED_STUB_CLI_REAL_GUARD_WRAPPER",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "compositions_exit=0 argv=compositions src/index.ts --browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe --bundle-cache=false",
+    "render_exit=0 argv=render src/index.ts PipelineValidation out.mp4 --browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe --bundle-cache=false --gl=angle --concurrency=1"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Stub CLI used for deterministic argv verification; no real Chrome launched in this test. Real compositions verification is T10.",
+    "policy_browser_executable": "C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "browser_file_version": "159.0.8154.108",
+    "compositions": {
+      "child_argv": [
+        "compositions",
+        "src/index.ts",
+        "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--bundle-cache=false"
+      ],
+      "exit_code": 0,
+      "enforced_args": [
+        "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--bundle-cache=false"
+      ],
+      "status": "OK"
+    },
+    "render": {
+      "child_argv": [
+        "render",
+        "src/index.ts",
+        "PipelineValidation",
+        "out.mp4",
+        "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--bundle-cache=false",
+        "--gl=angle",
+        "--concurrency=1"
+      ],
+      "exit_code": 0,
+      "enforced_args": [
+        "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+        "--bundle-cache=false",
+        "--gl=angle",
+        "--concurrency=1"
+      ],
+      "status": "OK"
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-compositions-config/run.json",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-compositions-config/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-compositions-config/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-compositions-config/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-compositions-config/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-render-config/run.json",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-render-config/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-render-config/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-render-config/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/runs/t08-remotion-render-config/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/t08a_wrapper_compositions.json",
+    "experiments/Stage36StorageGovernanceFix05/evidence/governance_tests/t08b_wrapper_render.json"
+  ],
+  "recorded_at_utc": "2026-12-21T19:04:56.941Z"
+}

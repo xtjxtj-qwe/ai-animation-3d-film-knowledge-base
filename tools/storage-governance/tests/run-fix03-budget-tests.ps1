@@ -15,17 +15,18 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot '..\lib\StorageGuard.Common.ps1')
+. (Join-Path $PSScriptRoot 'fix05-test-helpers.ps1')
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
-$DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix04')
-$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\budget_negative') }
+$DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix05')
+$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\budget_negative_tests') }
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $Wrapper = Join-Path $Tools 'run-remotion.ps1'
 $Guard = Join-Path $Tools 'run-guard.ps1'
 $Preflight = Join-Path $Tools 'storage-preflight.ps1'
 $StubRemotionCli = Join-Path $Tools 'tests\fixtures\stub-remotion-cli.js'
-$TestRoot = Join-Path $Wt '.tasktmp\fix03-budget-negative-tests'
+$TestRoot = Join-Path $Wt '.tasktmp\fix05-budget-negative-tests'
 $LogPath = Join-Path $Evidence 'budget_negative_tests_run.txt'
 $PwshPath = (Get-Process -Id $PID).Path
 
@@ -117,6 +118,51 @@ function New-CaseFixture {
     New-Item -ItemType Directory -Force -Path $remotion | Out-Null
     Set-Content -LiteralPath (Join-Path $project 'marker.txt') -Value "fixture for $CaseId" -Encoding utf8NoBOM
     return [pscustomobject]@{root = $root; project = $project; remotion = $remotion; runtime = $runtime}
+}
+
+function New-ApprovalBudgetFixture {
+    param(
+        [Parameter(Mandatory)][string]$CaseId,
+        [Parameter(Mandatory)][string]$Operation,
+        [Parameter(Mandatory)][string]$BudgetProfile,
+        [Parameter(Mandatory)][string]$Action
+    )
+    # FIX-05: high-occupancy Remotion wrapper positive cases require a signed
+    # controlled cryptographic approval (ephemeral key, fixture trust root) and a
+    # project-scoped replay ledger; no real user trust root is created or used.
+    $fx = New-CaseFixture -CaseId $CaseId
+    $fx | Add-Member -NotePropertyName size_before -NotePropertyValue ([int64](Measure-Tree -Path $fx.project).bytes)
+    $p = Get-Content -LiteralPath (Join-Path $Tools 'storage-policy.json') -Raw -Encoding utf8 | ConvertFrom-Json
+    $p.budgets.project_root_warning_bytes = [int64]$fx.size_before + 1000
+    $p.budgets.project_root_hard_limit_bytes = 3500000000
+    $p.budgets.worktree_peak_hard_limit_bytes = 3500000000
+    $p.budgets.g_free_min_bytes = 1000000000
+    $p.external_guard.candidate_watch_dirs = @()
+    $p.external_guard.watch_temp_roots = @()
+    $p.external_guard.controlled_fixture_include_non_g_drives = $false
+    $policyPath = Join-Path $fx.root 'policy.json'
+    Write-JsonFile -Path $policyPath -Object $p
+    $key = New-Fix05TestKey -Algorithm 'RSA-SHA256-PKCS1' -Identity 'controlled-fixture-budget-regression-approver'
+    $trustRootPath = Join-Path $fx.root 'external-trust-root-fixture.json'
+    Write-Fix05TrustRootFile -Path $trustRootPath -Keys @($key)
+    $ledgerCtx = [pscustomobject]@{ProjectRoot = $fx.project; DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true}
+    $ledgerInfo = Initialize-ApprovalReplayLedger -Context $ledgerCtx -InitializedBy 'controlled_cryptographic_fixture'
+    $browser = [string]$p.remotion.browser_executable
+    $enforced = @("--browser-executable=$browser", '--bundle-cache=false')
+    if ($Action -eq 'render') {
+        $enforced += "--gl=$([string]$p.remotion.gl)"
+        $enforced += "--concurrency=$([string]$p.remotion.concurrency)"
+    }
+    $fullArgs = @($StubRemotionCli, $Action) + $enforced
+    $ap = New-Fix05SignedApproval -Key $key -ApprovalId ("FIX05-BUDGET-" + ($CaseId -replace '[^A-Za-z0-9-]', '-')) -Operation $Operation -BudgetProfile $BudgetProfile -Command 'node' -Arguments $fullArgs -MaximumProjectSizeBytes 3400000000 -MaximumRunDirectoryBytes 100000000
+    $approvalPath = Join-Path $fx.root 'approval-signed.json'
+    Write-JsonFile -Path $approvalPath -Object $ap
+    $fx | Add-Member -NotePropertyName policy_path -NotePropertyValue $policyPath
+    $fx | Add-Member -NotePropertyName trust_root_path -NotePropertyValue $trustRootPath
+    $fx | Add-Member -NotePropertyName ledger_dir -NotePropertyValue $ledgerInfo.ledger_dir
+    $fx | Add-Member -NotePropertyName approval_path -NotePropertyValue $approvalPath
+    $fx | Add-Member -NotePropertyName policy -NotePropertyValue $p
+    return $fx
 }
 
 function Write-BudgetFile {
@@ -351,9 +397,10 @@ function Run-WrapperCase {
         [string]$Action,
         [string[]]$ExtraArgs = @(),
         [hashtable]$Expect = @{},
-        [bool]$RuntimeShouldBeEmpty = $true
+        [bool]$RuntimeShouldBeEmpty = $true,
+        [object]$Fixture = $null
     )
-    $fx = New-CaseFixture -CaseId $CaseId
+    $fx = if ($null -ne $Fixture) { $Fixture } else { New-CaseFixture -CaseId $CaseId }
     $runId = $CaseId.ToLowerInvariant()
     $args = @('-NoProfile', '-File', $Wrapper, '-Action', $Action, '-ProjectDir', $fx.remotion, '-RemotionCliPath', $StubRemotionCli, '-ControlledFixture', '-ProjectRoot', $fx.project, '-RuntimeRoot', $fx.runtime, '-RunId', $runId, '-MonitorIntervalSeconds', '0.2', '-TimeoutSeconds', '20') + @($ExtraArgs)
     $cap = Invoke-ProcessCapture -FileName $PwshPath -Arguments $args -WorkingDirectory $Wt -TimeoutMs 90000
@@ -482,7 +529,9 @@ Run-WrapperCase -GroupId 'N05' -CaseId 'N05_still_profile_readonly' -Description
 Run-WrapperCase -GroupId 'N06' -CaseId 'N06_render_profile_codetest' -Description 'wrapper render + CODE_TEST must reject' -Classification 'WRAPPER_PRELAUNCH_REJECTION' -Action 'render' -ExtraArgs (@('-BudgetProfile','CODE_TEST') + $validRenderArgs) -Expect @{exit_code=30; status='WRAPPER_REJECTED'; reason_prefix='remotion_budget_profile_mismatch'; reason_contains='required=REMOTION_RENDER'; child_started=$false; guard_result_null=$true; run_dir_created=$false} | Out-Null
 
 # N07 render + REMOTION_RENDER passes and runs controlled stub child through real guard
-Run-WrapperCase -GroupId 'N07' -CaseId 'N07_render_profile_remotion_render_pass' -Description 'wrapper render + REMOTION_RENDER resolves formula and runs controlled stub child' -Classification 'WRAPPER_CONTROLLED_STUB_RUN' -Action 'render' -ExtraArgs (@('-BudgetProfile','REMOTION_RENDER') + $validRenderArgs) -RuntimeShouldBeEmpty $false -Expect @{exit_code=0; status='OK'; child_started=$true; run_dir_created=$true; events_included=$true; profile='REMOTION_RENDER'; required_profile='REMOTION_RENDER'; method='render_formula'; expected=67111324; safety=16777216; high_occupancy=$true; budget_policy_version='3.0.0'; render_inputs=@{width=64;height=64;frames=2;format='mp4'}; child_argv_contains=@('--bundle-cache=false','--gl=angle','--concurrency=1')} | Out-Null
+# FIX-05: requires a project-scoped signed controlled-fixture approval (ephemeral key).
+$fx07 = New-ApprovalBudgetFixture -CaseId 'N07_render_profile_remotion_render_pass' -Operation 'remotion:render' -BudgetProfile 'REMOTION_RENDER' -Action 'render'
+Run-WrapperCase -GroupId 'N07' -CaseId 'N07_render_profile_remotion_render_pass' -Description 'wrapper render + REMOTION_RENDER resolves formula and runs controlled stub child (signed controlled fixture approval)' -Classification 'WRAPPER_CONTROLLED_STUB_RUN' -Action 'render' -Fixture $fx07 -ExtraArgs (@('-BudgetProfile','REMOTION_RENDER','-PolicyPath',$fx07.policy_path,'-TrustRootFile',$fx07.trust_root_path,'-BudgetApprovalFile',$fx07.approval_path) + $validRenderArgs) -RuntimeShouldBeEmpty $false -Expect @{exit_code=0; status='OK'; child_started=$true; run_dir_created=$true; events_included=$true; profile='REMOTION_RENDER'; required_profile='REMOTION_RENDER'; method='render_formula'; expected=67111324; safety=16777216; high_occupancy=$true; budget_policy_version='4.0.0'; render_inputs=@{width=64;height=64;frames=2;format='mp4'}; child_argv_contains=@('--bundle-cache=false','--gl=angle','--concurrency=1')} | Out-Null
 
 # N08 render + wrong budget files (subcases)
 $fx08 = New-CaseFixture -CaseId 'N08_render_bad_budget_file'
@@ -516,19 +565,20 @@ $file09 = Write-BudgetFile -Path (Join-Path $fx09.project 'budget-readonly.json'
 Run-WrapperCase -GroupId 'N09' -CaseId 'N09_render_budget_file_readonly' -Description 'wrapper render + budget file READ_ONLY must reject' -Classification 'WRAPPER_PRELAUNCH_REJECTION' -Action 'render' -ExtraArgs (@('-BudgetFile',$file09) + $validRenderArgs) -Expect @{exit_code=30; status='WRAPPER_REJECTED'; reason_prefix='remotion_budget_file_profile_mismatch'; reason_contains='required=REMOTION_RENDER'; child_started=$false; guard_result_null=$true; run_dir_created=$false} | Out-Null
 
 # N10 render + budget file specifying REMOTION_RENDER (render inputs supplied by file)
-$fx10 = New-CaseFixture -CaseId 'N10_render_budget_file_remotion_render'
+$fx10 = New-ApprovalBudgetFixture -CaseId 'N10_render_budget_file_remotion_render' -Operation 'remotion:render' -BudgetProfile 'REMOTION_RENDER' -Action 'render'
 $file10 = Write-BudgetFile -Path (Join-Path $fx10.project 'budget-render.json') -Object ([ordered]@{budget_profile='REMOTION_RENDER';width=128;height=64;estimated_frames=3;format='png';estimated_cache_bytes=33554432;estimated_temp_bytes=33554432})
 $runId10 = 'n10_render_budget_file_remotion_render'
-$args10 = @('-NoProfile','-File',$Wrapper,'-Action','render','-ProjectDir',$fx10.remotion,'-RemotionCliPath',$StubRemotionCli,'-ControlledFixture','-ProjectRoot',$fx10.project,'-RuntimeRoot',$fx10.runtime,'-RunId',$runId10,'-MonitorIntervalSeconds','0.2','-TimeoutSeconds','20','-BudgetFile',$file10)
+$args10 = @('-NoProfile','-File',$Wrapper,'-Action','render','-ProjectDir',$fx10.remotion,'-RemotionCliPath',$StubRemotionCli,'-ControlledFixture','-PolicyPath',$fx10.policy_path,'-TrustRootFile',$fx10.trust_root_path,'-ProjectRoot',$fx10.project,'-RuntimeRoot',$fx10.runtime,'-RunId',$runId10,'-MonitorIntervalSeconds','0.2','-TimeoutSeconds','20','-BudgetFile',$file10,'-BudgetApprovalFile',$fx10.approval_path)
 $cap10 = Invoke-ProcessCapture -FileName $PwshPath -Arguments $args10 -WorkingDirectory $Wt -TimeoutMs 90000
 $inv10 = [ordered]@{case_id='N10_render_budget_file_remotion_render';group_id='N10';mode='wrapper';executable=$PwshPath;arguments=$args10;command_line=($PwshPath + ' ' + ($args10 -join ' '));working_directory=$Wt;fixture_project=$fx10.project;fixture_runtime=$fx10.runtime;stderr_must_be_empty=$false}
-Save-And-Evaluate-Case -GroupId 'N10' -CaseId 'N10_render_budget_file_remotion_render' -Description 'wrapper render + budget file REMOTION_RENDER supplies formula inputs and runs controlled stub child' -Classification 'WRAPPER_CONTROLLED_STUB_RUN' -Mode 'wrapper' -Fixture $fx10 -Invocation $inv10 -Capture $cap10 -RuntimeShouldBeEmpty $false -Expect @{exit_code=0;status='OK';child_started=$true;run_dir_created=$true;events_included=$true;profile='REMOTION_RENDER';required_profile='REMOTION_RENDER';method='render_formula';expected=67182594;safety=16777216;high_occupancy=$true;budget_policy_version='3.0.0';render_inputs=@{width=128;height=64;frames=3;format='png'};child_argv_contains=@('--bundle-cache=false','--gl=angle','--concurrency=1')} | Out-Null
+Save-And-Evaluate-Case -GroupId 'N10' -CaseId 'N10_render_budget_file_remotion_render' -Description 'wrapper render + budget file REMOTION_RENDER supplies formula inputs and runs controlled stub child' -Classification 'WRAPPER_CONTROLLED_STUB_RUN' -Mode 'wrapper' -Fixture $fx10 -Invocation $inv10 -Capture $cap10 -RuntimeShouldBeEmpty $false -Expect @{exit_code=0;status='OK';child_started=$true;run_dir_created=$true;events_included=$true;profile='REMOTION_RENDER';required_profile='REMOTION_RENDER';method='render_formula';expected=67182594;safety=16777216;high_occupancy=$true;budget_policy_version='4.0.0';render_inputs=@{width=128;height=64;frames=3;format='png'};child_argv_contains=@('--bundle-cache=false','--gl=angle','--concurrency=1')} | Out-Null
 
 # N11 compositions + READ_ONLY
 Run-WrapperCase -GroupId 'N11' -CaseId 'N11_compositions_profile_readonly' -Description 'wrapper compositions + READ_ONLY must reject' -Classification 'WRAPPER_PRELAUNCH_REJECTION' -Action 'compositions' -ExtraArgs @('-BudgetProfile','READ_ONLY') -Expect @{exit_code=30;status='WRAPPER_REJECTED';reason_prefix='remotion_budget_profile_mismatch';reason_contains='required=REMOTION_COMPOSITIONS';child_started=$false;guard_result_null=$true;run_dir_created=$false} | Out-Null
 
 # N12 compositions + REMOTION_COMPOSITIONS calibrated template passes on fixture and runs stub child
-Run-WrapperCase -GroupId 'N12' -CaseId 'N12_compositions_profile_remotion_compositions_pass' -Description 'wrapper compositions + REMOTION_COMPOSITIONS calibrated template resolves and runs controlled stub child' -Classification 'WRAPPER_CONTROLLED_STUB_RUN' -Action 'compositions' -ExtraArgs @('-BudgetProfile','REMOTION_COMPOSITIONS') -RuntimeShouldBeEmpty $false -Expect @{exit_code=0;status='OK';child_started=$true;run_dir_created=$true;events_included=$true;profile='REMOTION_COMPOSITIONS';required_profile='REMOTION_COMPOSITIONS';method='fixed';expected=67108864;safety=16777216;high_occupancy=$true;budget_policy_version='3.0.0';calibration_peak_bytes=53724109} | Out-Null
+$fx12 = New-ApprovalBudgetFixture -CaseId 'N12_compositions_profile_remotion_compositions_pass' -Operation 'remotion:compositions' -BudgetProfile 'REMOTION_COMPOSITIONS' -Action 'compositions'
+Run-WrapperCase -GroupId 'N12' -CaseId 'N12_compositions_profile_remotion_compositions_pass' -Description 'wrapper compositions + REMOTION_COMPOSITIONS calibrated template resolves and runs controlled stub child (signed controlled fixture approval)' -Classification 'WRAPPER_CONTROLLED_STUB_RUN' -Action 'compositions' -Fixture $fx12 -ExtraArgs @('-BudgetProfile','REMOTION_COMPOSITIONS','-PolicyPath',$fx12.policy_path,'-TrustRootFile',$fx12.trust_root_path,'-BudgetApprovalFile',$fx12.approval_path) -RuntimeShouldBeEmpty $false -Expect @{exit_code=0;status='OK';child_started=$true;run_dir_created=$true;events_included=$true;profile='REMOTION_COMPOSITIONS';required_profile='REMOTION_COMPOSITIONS';method='fixed';expected=67108864;safety=16777216;high_occupancy=$true;budget_policy_version='4.0.0';calibration_peak_bytes=53724109} | Out-Null
 
 # N13 compositions + budget file template mismatch
 $fx13 = New-CaseFixture -CaseId 'N13_compositions_budget_file_mismatch'
@@ -601,7 +651,7 @@ $conflictFile21 = Write-BudgetFile -Path (Join-Path $fx21.project 'budget-confli
 Run-PreflightCase -GroupId 'N21' -CaseId 'N21a_preflight_render_readonly_mismatch' -Description 'preflight remotion:render + READ_ONLY mismatch' -Classification 'PREFLIGHT_CONTROLLED_FIXTURE_REJECTION' -Operation 'remotion:render' -BudgetProfile 'READ_ONLY' -ExtraParams @{Width='64';Height='64';EstimatedFrames='2';Format='mp4';EstimatedCacheBytes='33554432';EstimatedTempBytes='33554432'} -Expect @{exit_code=7;status='BLOCKED_BUDGET_INVALID';blocker_contains='operation_budget_template_mismatch'} | Out-Null
 Run-PreflightCase -GroupId 'N21' -CaseId 'N21b_preflight_still_readonly_mismatch' -Description 'preflight remotion:still + READ_ONLY mismatch' -Classification 'PREFLIGHT_CONTROLLED_FIXTURE_REJECTION' -Operation 'remotion:still' -BudgetProfile 'READ_ONLY' -ExtraParams @{Width='64';Height='64';EstimatedFrames='1';Format='png';EstimatedCacheBytes='33554432';EstimatedTempBytes='33554432'} -Expect @{exit_code=7;status='BLOCKED_BUDGET_INVALID';blocker_contains='operation_budget_template_mismatch'} | Out-Null
 Run-PreflightCase -GroupId 'N21' -CaseId 'N21c_preflight_compositions_readonly_mismatch' -Description 'preflight remotion:compositions + READ_ONLY mismatch' -Classification 'PREFLIGHT_CONTROLLED_FIXTURE_REJECTION' -Operation 'remotion:compositions' -BudgetProfile 'READ_ONLY' -Expect @{exit_code=7;status='BLOCKED_BUDGET_INVALID';blocker_contains='operation_budget_template_mismatch'} | Out-Null
-Run-PreflightCase -GroupId 'N21' -CaseId 'N21d_preflight_compositions_remotion_compositions_pass' -Description 'preflight remotion:compositions + REMOTION_COMPOSITIONS fixture pass' -Classification 'PREFLIGHT_CONTROLLED_FIXTURE_PASS' -Operation 'remotion:compositions' -BudgetProfile 'REMOTION_COMPOSITIONS' -Expect @{exit_code=0;status='OK';profile='REMOTION_COMPOSITIONS';required_profile='REMOTION_COMPOSITIONS';method='fixed';expected=67108864;safety=16777216;high_occupancy=$true;budget_policy_version='3.0.0';calibration_peak_bytes=53724109} | Out-Null
+Run-PreflightCase -GroupId 'N21' -CaseId 'N21d_preflight_compositions_remotion_compositions_pass' -Description 'preflight remotion:compositions + REMOTION_COMPOSITIONS fixture pass' -Classification 'PREFLIGHT_CONTROLLED_FIXTURE_PASS' -Operation 'remotion:compositions' -BudgetProfile 'REMOTION_COMPOSITIONS' -Expect @{exit_code=0;status='OK';profile='REMOTION_COMPOSITIONS';required_profile='REMOTION_COMPOSITIONS';method='fixed';expected=67108864;safety=16777216;high_occupancy=$true;budget_policy_version='4.0.0';calibration_peak_bytes=53724109} | Out-Null
 Run-PreflightCase -GroupId 'N21' -CaseId 'N21e_preflight_compositions_missing_budget' -Description 'preflight remotion:compositions missing budget' -Classification 'PREFLIGHT_CONTROLLED_FIXTURE_REJECTION' -Operation 'remotion:compositions' -Expect @{exit_code=7;status='BLOCKED_BUDGET_MISSING';blocker_contains='missing_budget_profile_or_budget_file'} | Out-Null
 Run-PreflightCase -GroupId 'N21' -CaseId 'N21f_preflight_generic_readonly_allowed' -Description 'preflight generic operation explicit READ_ONLY allowed' -Classification 'PREFLIGHT_CONTROLLED_FIXTURE_PASS' -Operation 'generic-readonly-command' -BudgetProfile 'READ_ONLY' -Expect @{exit_code=0;status='OK';profile='READ_ONLY'} | Out-Null
 Run-PreflightCase -GroupId 'N21' -CaseId 'N21g_preflight_generic_codetest_allowed' -Description 'preflight generic operation explicit CODE_TEST allowed' -Classification 'PREFLIGHT_CONTROLLED_FIXTURE_PASS' -Operation 'generic-code-test-command' -BudgetProfile 'CODE_TEST' -Expect @{exit_code=0;status='OK';profile='CODE_TEST'} | Out-Null

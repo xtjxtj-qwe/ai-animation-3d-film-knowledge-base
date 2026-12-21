@@ -66,6 +66,10 @@ function Test-TextFileContainsAnyTerm {
 function Get-ObjectPropertyValue {
     param($Obj, [string]$Name, $Default = $null)
     if ($null -eq $Obj) { return $Default }
+    if ($Obj -is [System.Collections.IDictionary]) {
+        if ($Obj.Contains($Name)) { return $Obj[$Name] }
+        return $Default
+    }
     $p = $Obj.PSObject.Properties[$Name]
     if ($null -eq $p) { return $Default }
     return $p.Value
@@ -174,6 +178,7 @@ function Get-GovernanceContext {
         [string]$ProjectRoot,
         [string]$RuntimeRoot,
         [string]$PolicyPath,
+        [string]$TrustRootFile,
         [switch]$ControlledFixture
     )
     $detected = Get-DefaultProjectContext -ScriptDirectory $ScriptDirectory
@@ -210,6 +215,22 @@ function Get-GovernanceContext {
             throw "Controlled fixture policy must still be on allowed drive ${allowedDrive}: $policyFile"
         }
     }
+    $trustRootResolved = $null
+    if (-not [string]::IsNullOrWhiteSpace($TrustRootFile)) {
+        if (-not $ControlledFixture) {
+            throw 'TrustRootFile override is only permitted with -ControlledFixture; real context always uses the machine-protected external trust root.'
+        }
+        $trustRootResolved = Get-NormalizedFullPath $TrustRootFile
+        if (-not (Test-AllowedDrive -Path $trustRootResolved -AllowedDrive $allowedDrive)) {
+            throw "Controlled fixture TrustRootFile must be on allowed drive ${allowedDrive}: $trustRootResolved"
+        }
+        if (-not (Test-PathInside -Child $trustRootResolved -Parent $detectedRoot)) {
+            throw "Controlled fixture TrustRootFile must remain inside detected project root: $trustRootResolved"
+        }
+        if ($trustRootResolved.Equals($policyFile, [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'Controlled fixture TrustRootFile must be a separate external fixture file, not storage-policy.json.'
+        }
+    }
     $runtimeRelative = [string]$policy.runtime.runtime_root_rel
     $runtime = if (-not [string]::IsNullOrWhiteSpace($RuntimeRoot)) {
         Get-NormalizedFullPath $RuntimeRoot
@@ -235,6 +256,7 @@ function Get-GovernanceContext {
         WorktreeRoot = $worktree
         ScriptDirectory = Get-NormalizedFullPath $ScriptDirectory
         PolicyPath = $policyFile
+        TrustRootFile = $trustRootResolved
         Policy = $policy
         AllowedDrive = $allowedDrive
         RuntimeRoot = $runtime
@@ -282,6 +304,37 @@ function Measure-Tree {
     $result.files = $files
     $result.directories = $dirs
     return [pscustomobject]$result
+}
+
+function Measure-TreeStrict {
+    param([string]$Path)
+    if ([string]::IsNullOrWhiteSpace($Path)) { return [pscustomobject]@{ok = $false; exists = $false; bytes = [int64]0; files = 0; directories = 0; error = 'path_empty'} }
+    try { $item = Get-Item -LiteralPath $Path -Force -ErrorAction Stop } catch { return [pscustomobject]@{ok = $false; exists = $false; bytes = [int64]0; files = 0; directories = 0; error = "path_not_accessible: $($_.Exception.Message)"} }
+    if (-not $item.PSIsContainer) { return [pscustomobject]@{ok = $false; exists = $true; bytes = [int64]0; files = 0; directories = 0; error = 'path_is_not_directory'} }
+    $stack = [System.Collections.Generic.Stack[System.IO.DirectoryInfo]]::new()
+    $stack.Push([System.IO.DirectoryInfo]::new($item.FullName))
+    $bytes = [int64]0
+    $files = 0
+    $dirs = 0
+    while ($stack.Count -gt 0) {
+        $dir = $stack.Pop()
+        $dirs++
+        try { $entries = $dir.GetFileSystemInfos() } catch { return [pscustomobject]@{ok = $false; exists = $true; bytes = $bytes; files = $files; directories = $dirs; error = "directory_read_failed: $($dir.FullName): $($_.Exception.Message)"} }
+        foreach ($entry in $entries) {
+            try {
+                if (($entry.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { continue }
+                if ($entry -is [IO.DirectoryInfo]) {
+                    $stack.Push($entry)
+                } elseif ($entry -is [IO.FileInfo]) {
+                    $bytes += [int64]$entry.Length
+                    $files++
+                }
+            } catch {
+                return [pscustomobject]@{ok = $false; exists = $true; bytes = $bytes; files = $files; directories = $dirs; error = "entry_read_failed: $($entry.FullName): $($_.Exception.Message)"}
+            }
+        }
+    }
+    return [pscustomobject]@{ok = $true; exists = $true; bytes = $bytes; files = $files; directories = $dirs; error = $null}
 }
 
 function Get-FreeSpaceBytes {
@@ -1283,6 +1336,9 @@ function Invoke-StoragePreflight {
         }
         high_occupancy = [bool]$HighOccupancy
         budget_decision = Initialize-BudgetDecisionFields -Operation $Operation -BudgetProfile $BudgetProfile -PolicyVersion $bpVersion
+        approved_run_directory_limit_bytes = $null
+        approved_run_directory_limit_source = $null
+        approved_run_directory_limit_approval_id = $null
         expected = $null
         sizes = $null
         projected = $null
@@ -1474,6 +1530,7 @@ function Invoke-StoragePreflight {
                         path = $a.path
                         approval = $a.approval
                         protocol_version = $a.protocol_version
+                        trust_root = $a.trust_root
                         legacy_approval = $a.legacy_approval
                         legacy_approval_fields_present = @($a.legacy_approval_fields_present)
                         identity_authentication = $a.identity_authentication
@@ -1484,7 +1541,11 @@ function Invoke-StoragePreflight {
                 }
                 $bd.approval = $approval
                 if ([bool]$approval.valid) {
-                    $warnings.Add("controlled_validation_warning_exception_approved: approval_id=$($approval.approval.approval_id) approver_identity=$($approval.approval.approver_identity) signature_verified=true projected_root=$projectedRoot warning=$warning")
+                    $approvedRunDirLimit = [int64]$approval.approval.maximum_run_directory_bytes
+                    $result['approved_run_directory_limit_bytes'] = $approvedRunDirLimit
+                    $result['approved_run_directory_limit_source'] = 'validated_signed_approval'
+                    $result['approved_run_directory_limit_approval_id'] = [string]$approval.approval.approval_id
+                    $warnings.Add("controlled_validation_warning_exception_approved: approval_id=$($approval.approval.approval_id) approver_identity=$($approval.approval.approver_identity) signature_verified=true projected_root=$projectedRoot warning=$warning approved_run_directory_limit_bytes=$approvedRunDirLimit")
                     $result.decision = 'WARNING_ALLOWED'
                     $result.exit_code = 0
                     $result.warnings = @($warnings.ToArray())

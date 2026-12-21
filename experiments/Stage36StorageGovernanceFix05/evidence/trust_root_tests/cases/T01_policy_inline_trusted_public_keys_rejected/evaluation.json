@@ -1,0 +1,20 @@
+{
+  "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+  "case_id": "T01_policy_inline_trusted_public_keys_rejected",
+  "description": "storage-policy.json containing inline trusted_public_keys is rejected fail-closed; policy is never a trust root",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 3,
+  "child_started": false,
+  "probe_marker_exists": false,
+  "parsed_reason": "approval_policy_inline_trusted_public_keys_forbidden_fail_closed",
+  "parsed_error": "",
+  "checks": [
+    "exit_code=3 expected=3",
+    "child_started=False expected=False",
+    "contains:approval_policy_inline_trusted_public_keys_forbidden_fail_closed=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-21T19:03:35.269Z"
+}

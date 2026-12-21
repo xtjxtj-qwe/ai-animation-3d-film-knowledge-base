@@ -1,0 +1,20 @@
+{
+  "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+  "case_id": "T07b_real_context_hard_limit_blocks_before_trust_root",
+  "description": "real run-guard context real policy at 3.43GB root: REMOTION_COMPOSITIONS projection crosses 3.5GB hard limit and blocks before trust-root/approval evaluation; fail-closed and child_started=false",
+  "mode": "direct-guard-real-context",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 2,
+  "child_started": false,
+  "probe_marker_exists": false,
+  "parsed_reason": "",
+  "parsed_error": "",
+  "checks": [
+    "exit_code=2 expected=2",
+    "child_started=False expected=False",
+    "contains:hard_limit_reached_or_projected=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-21T19:03:53.857Z"
+}

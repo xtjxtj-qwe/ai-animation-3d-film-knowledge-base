@@ -25,6 +25,8 @@ Guard exit codes:
   20   VIOLATION_EXTERNAL_WRITE
   21   VIOLATION_REMOTION_CACHE
   22   MONITORING_ERROR
+  23   BLOCKED_APPROVED_RUN_DIRECTORY_LIMIT (runtime run-directory cap from validated signed approval exceeded)
+  24   TERMINATION_INCOMPLETE_CHILD_ALIVE (post-termination recheck found target/descendant still alive)
   124  TIMEOUT
   other child exit code is returned unchanged when child fails
 #>
@@ -37,6 +39,7 @@ param(
     [string]$PolicyPath,
     [string]$ProjectRoot,
     [string]$RuntimeRoot,
+    [string]$TrustRootFile,
     [switch]$ControlledFixture,
     [string]$RunId,
     [string]$BudgetProfile = '',
@@ -59,7 +62,11 @@ param(
     [string[]]$ExtraWatchRoots = @(),
     [string]$RemotionProject,
     [switch]$RecordBlocked,
-    [switch]$IgnoreConcurrent
+    [switch]$IgnoreConcurrent,
+    # Controlled-fixture-only negative-test fault injection: intentionally skip the
+    # OS kill so a REAL surviving child tests post-termination recheck fail-closed.
+    # Rejected in real context. Never used for approval/budget bypass.
+    [switch]$ControlledFixtureTerminationFailureInjection
 )
 
 . (Join-Path $PSScriptRoot 'lib\StorageGuard.Common.ps1')
@@ -85,8 +92,18 @@ function Get-LiveProcessIds {
 }
 
 function Stop-ChildProcessTree {
-    param([Parameter(Mandatory)][System.Diagnostics.Process]$Process, [Parameter(Mandatory)][int]$ProcessId, [int[]]$ExtraProcessIds = @())
+    param([Parameter(Mandatory)][System.Diagnostics.Process]$Process, [Parameter(Mandatory)][int]$ProcessId, [int[]]$ExtraProcessIds = @(), [switch]$SkipKillForFaultInjection)
     $sw = [Diagnostics.Stopwatch]::StartNew()
+    if ($SkipKillForFaultInjection) {
+        Start-Sleep -Milliseconds 100
+        $sw.Stop()
+        return [pscustomobject]@{
+            duration_ms = [math]::Round($sw.Elapsed.TotalMilliseconds, 2)
+            root_alive = ((Get-Process -Id $ProcessId -ErrorAction SilentlyContinue) -ne $null)
+            extra_alive = @(Get-LiveProcessIds -ProcessIds $ExtraProcessIds)
+            fault_injection_skip_kill = $true
+        }
+    }
     try { & taskkill.exe /PID $ProcessId /T /F 2>$null | Out-Null } catch { }
     foreach ($ep in $ExtraProcessIds) {
         if ($ep -gt 0 -and $ep -ne $ProcessId) { try { & taskkill.exe /PID $ep /T /F 2>$null | Out-Null } catch { } }
@@ -119,7 +136,10 @@ function Remove-DirContentsSafely {
 }
 
 try {
-    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -ProjectRoot $ProjectRoot -RuntimeRoot $RuntimeRoot -PolicyPath $PolicyPath -ControlledFixture:$ControlledFixture
+    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -ProjectRoot $ProjectRoot -RuntimeRoot $RuntimeRoot -PolicyPath $PolicyPath -TrustRootFile $TrustRootFile -ControlledFixture:$ControlledFixture
+    if ($ControlledFixtureTerminationFailureInjection -and -not $ControlledFixture) {
+        throw 'ControlledFixtureTerminationFailureInjection is only permitted with -ControlledFixture'
+    }
     $wd = Get-NormalizedFullPath $WorkingDirectory
     $policy = $ctx.Policy
     foreach ($extra in $ExtraWatchRoots) {
@@ -196,6 +216,31 @@ try {
             $guardExit = [int]$preflight.exit_code
             $stage = 'done'
         } else {
+            # Approved run-directory capacity comes ONLY from a validated signed
+            # approval surfaced by preflight. There is no CLI parameter to override it.
+            $approvedRunDirLimit = $null
+            $approvedRunDirLimitSource = $null
+            $approvedRunDirLimitApprovalId = $null
+            $preApprovedRaw = Get-Prop $preflight 'approved_run_directory_limit_bytes' $null
+            if ($null -ne $preApprovedRaw) {
+                try { $approvedRunDirLimit = [int64]$preApprovedRaw } catch { throw 'preflight approved_run_directory_limit_bytes is not an integer' }
+                $approvedRunDirLimitSource = [string](Get-Prop $preflight 'approved_run_directory_limit_source' '')
+                $approvedRunDirLimitApprovalId = [string](Get-Prop $preflight 'approved_run_directory_limit_approval_id' '')
+            }
+            $policyRunDirLimit = [int64](Get-Prop (Get-Prop (Get-Prop $policy 'budget_policy' $null) 'approval_policy' $null) 'maximum_run_directory_bytes_limit' 0)
+            $isHighPreflight = [bool](Get-Prop $preflight 'high_occupancy' $false)
+            if ($isHighPreflight -or $null -ne $approvedRunDirLimit) {
+                if ($null -eq $approvedRunDirLimit -or $approvedRunDirLimit -le 0) {
+                    throw 'approved_run_directory_limit_missing_for_high_occupancy_or_approved_launch_fail_closed'
+                }
+                if ($policyRunDirLimit -le 0 -or $approvedRunDirLimit -gt $policyRunDirLimit) {
+                    throw 'approved_run_directory_limit_exceeds_policy_or_policy_missing_fail_closed'
+                }
+                $preExpectedTotal = Get-Prop (Get-Prop $preflight 'expected' $null) 'expected_total_additional_bytes' $null
+                if ($null -ne $preExpectedTotal -and $approvedRunDirLimit -lt [int64]$preExpectedTotal) {
+                    throw 'approved_run_directory_limit_below_preflight_budget_expected_total_fail_closed'
+                }
+            }
             $stage = 'runtime'
             $runDir = Get-NormalizedFullPath (Join-Path $ctx.RunsRoot $runIdSafe)
             if (Test-Path -LiteralPath $runDir) { throw "Run directory already exists: $runDir" }
@@ -369,6 +414,16 @@ try {
                 $lastRootBytes = [int64]$rootStart.bytes
                 $lastWtBytes = [int64]$wtStart.bytes
                 $lastFreeBytes = [int64]$freeStart
+                $lastRunDirBytes = [int64]0
+                $lastRunDirBytesBeforeTick = [int64]0
+                $runDirBytesBeforeApprovedLimit = $null
+                $runDirBytesAtDetection = $null
+                $approvedLimitAtDetection = $null
+                $terminationDetectedAtUtc = $null
+                $terminationStartedAtUtc = $null
+                $terminationCompletedAtUtc = $null
+                $approvedLimitMonitoringError = $null
+                $runDirStrictErrors = New-Object System.Collections.Generic.List[object]
 
                 $addExternalViolations = {
                     param($items, [int]$tickNum)
@@ -459,7 +514,21 @@ try {
                     $nowRoot = Measure-Tree -Path $ctx.ProjectRoot
                     $nowWt = if ($ctx.WorktreeRoot.Equals($ctx.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { $nowRoot } else { Measure-Tree -Path $ctx.WorktreeRoot }
                     $nowFree = Get-FreeSpaceBytes -DriveOrRoot $ctx.AllowedDrive
-                    $nowRun = Measure-Tree -Path $runDir
+                    $runStrict = Measure-TreeStrict -Path $runDir
+                    $lastRunDirBytesBeforeTick = $lastRunDirBytes
+                    if (-not $runStrict.ok) {
+                        $approvedLimitMonitoringError = [string]$runStrict.error
+                        $runDirStrictErrors.Add([pscustomobject]@{tick = $tickCount; observed_at_utc = Get-UtcNowString; error = [string]$runStrict.error; approved_run_directory_limit_bytes = $approvedRunDirLimit})
+                        $meKey = 'run_directory_monitor|' + [string]$runStrict.error
+                        if (-not $monitoringErrorSeen.ContainsKey($meKey)) {
+                            $monitoringErrorSeen[$meKey] = $true
+                            $monitoringErrors.Add([pscustomobject]@{descriptor_id = 'approved_run_directory_monitor'; descriptor_kind = 'run_directory_strict'; path = $runDir; reason = 'run_directory_strict_measure_failed'; error = [string]$runStrict.error})
+                        }
+                        $nowRun = [pscustomobject]@{exists = [bool]$runStrict.exists; bytes = [int64]$lastRunDirBytes; files = 0; directories = 0}
+                    } else {
+                        $nowRun = [pscustomobject]@{exists = [bool]$runStrict.exists; bytes = [int64]$runStrict.bytes; files = [int]$runStrict.files; directories = [int]$runStrict.directories}
+                        $lastRunDirBytes = [int64]$runStrict.bytes
+                    }
                     $lastRootBytes = [int64]$nowRoot.bytes
                     $lastWtBytes = [int64]$nowWt.bytes
                     $lastFreeBytes = [int64]$nowFree
@@ -490,6 +559,10 @@ try {
                         worktree_bytes = [int64]$nowWt.bytes
                         g_free_bytes = [int64]$nowFree
                         run_dir_bytes = [int64]$nowRun.bytes
+                        run_dir_strict_measure_ok = [bool]$runStrict.ok
+                        run_dir_strict_measure_error = [string]$runStrict.error
+                        approved_run_directory_limit_bytes = $approvedRunDirLimit
+                        approved_run_directory_limit_exceeded = ($null -ne $approvedRunDirLimit -and $runStrict.ok -and [int64]$nowRun.bytes -ge [int64]$approvedRunDirLimit)
                         descendants_tracked = $descNow.Count
                         external_violation_count = $externalViolations.Count
                         cache_violation_count = $cacheViolations.Count
@@ -499,8 +572,32 @@ try {
 
                     if ($monitoringErrors.Count -gt 0) {
                         $terminationReason = 'MONITORING_ERROR'
+                        $terminationDetectedAtUtc = Get-UtcNowString
                         $rootAtTerminationDetection = [int64]$nowRoot.bytes
-                        Write-JsonLine -Path $eventsPath -Object ([ordered]@{ts_utc = (Get-UtcNowString); type = 'termination_requested'; reason = $terminationReason; monitoring_errors = $monitoringErrors.ToArray()})
+                        $approvedLimitAtDetection = $approvedRunDirLimit
+                        Write-JsonLine -Path $eventsPath -Object ([ordered]@{ts_utc = (Get-UtcNowString); type = 'termination_requested'; reason = $terminationReason; monitoring_errors = $monitoringErrors.ToArray(); approved_run_directory_limit_bytes = $approvedRunDirLimit; run_dir_strict_measure_error = [string]$runStrict.error})
+                        break
+                    }
+                    if ($null -ne $approvedRunDirLimit -and $runStrict.ok -and [int64]$nowRun.bytes -ge [int64]$approvedRunDirLimit) {
+                        $terminationReason = 'APPROVED_RUN_DIRECTORY_LIMIT'
+                        $terminationDetectedAtUtc = Get-UtcNowString
+                        $rootAtTerminationDetection = [int64]$nowRoot.bytes
+                        $approvedLimitAtDetection = $approvedRunDirLimit
+                        $runDirBytesAtDetection = [int64]$nowRun.bytes
+                        $runDirBytesBeforeApprovedLimit = [int64]$lastRunDirBytesBeforeTick
+                        Write-JsonLine -Path $eventsPath -Object ([ordered]@{
+                            ts_utc = (Get-UtcNowString)
+                            type = 'termination_requested'
+                            reason = $terminationReason
+                            approved_maximum_run_directory_bytes = $approvedRunDirLimit
+                            approved_limit_source = $approvedRunDirLimitSource
+                            approval_id = $approvedRunDirLimitApprovalId
+                            run_dir_bytes_at_detection = $runDirBytesAtDetection
+                            run_dir_bytes_before_tick = $runDirBytesBeforeApprovedLimit
+                            tick = $tickCount
+                            child_pid = $childPid
+                            descendants_tracked = $descNow.Count
+                        })
                         break
                     }
                     if ($cacheViolations.Count -gt 0) {
@@ -557,37 +654,99 @@ try {
                     }
                     if ([DateTime]::UtcNow -ge $deadline) {
                         $terminationReason = 'TIMEOUT'
+                        if ($null -eq $terminationDetectedAtUtc) { $terminationDetectedAtUtc = Get-UtcNowString }
                         if ($null -eq $rootAtTerminationDetection) { $rootAtTerminationDetection = [int64]$nowRoot.bytes }
                         Write-JsonLine -Path $eventsPath -Object ([ordered]@{ts_utc = (Get-UtcNowString); type = 'termination_requested'; reason = $terminationReason; timeout_seconds = $timeout})
                         break
                     }
                 }
 
+                # Post-exit check for fast children that exceeded the signed run-directory
+                # cap before the first polling tick (or where the run-dir read now fails).
+                $runDirPostLoopStrict = Measure-TreeStrict -Path $runDir
+                if (-not $terminationReason -and $null -ne $approvedRunDirLimit) {
+                    if (-not $runDirPostLoopStrict.ok) {
+                        $terminationReason = 'MONITORING_ERROR'
+                        $terminationDetectedAtUtc = Get-UtcNowString
+                        $approvedLimitAtDetection = $approvedRunDirLimit
+                        $approvedLimitMonitoringError = [string]$runDirPostLoopStrict.error
+                        $rootAtTerminationDetection = [int64](Measure-Tree -Path $ctx.ProjectRoot).bytes
+                        Write-JsonLine -Path $eventsPath -Object ([ordered]@{ts_utc = (Get-UtcNowString); type = 'termination_requested'; reason = $terminationReason; phase = 'post_loop_run_directory_recheck'; approved_run_directory_limit_bytes = $approvedRunDirLimit; run_dir_strict_measure_error = [string]$runDirPostLoopStrict.error})
+                    } elseif ([int64]$runDirPostLoopStrict.bytes -ge [int64]$approvedRunDirLimit) {
+                        $terminationReason = 'APPROVED_RUN_DIRECTORY_LIMIT'
+                        $terminationDetectedAtUtc = Get-UtcNowString
+                        $approvedLimitAtDetection = $approvedRunDirLimit
+                        $runDirBytesAtDetection = [int64]$runDirPostLoopStrict.bytes
+                        $runDirBytesBeforeApprovedLimit = [int64]$lastRunDirBytes
+                        $rootAtTerminationDetection = [int64](Measure-Tree -Path $ctx.ProjectRoot).bytes
+                        Write-JsonLine -Path $eventsPath -Object ([ordered]@{ts_utc = (Get-UtcNowString); type = 'termination_requested'; reason = $terminationReason; phase = 'post_loop_child_already_exited'; approved_maximum_run_directory_bytes = $approvedRunDirLimit; approved_limit_source = $approvedRunDirLimitSource; approval_id = $approvedRunDirLimitApprovalId; run_dir_bytes_at_detection = $runDirBytesAtDetection; run_dir_bytes_before_tick = $runDirBytesBeforeApprovedLimit})
+                    }
+                }
+
                 if ($terminationReason) {
-                    $extraPids = @($knownDescendants.Keys | ForEach-Object { [int]$_ })
-                    $stopRes = Stop-ChildProcessTree -Process $childProcess -ProcessId $childPid -ExtraProcessIds $extraPids
+                    if ($null -eq $terminationDetectedAtUtc) { $terminationDetectedAtUtc = Get-UtcNowString }
+                    $descAtTermination = @(Get-DescendantProcessTable -RootPid $childPid -KnownPids @($knownDescendants.Keys))
+                    foreach ($dp in $descAtTermination) {
+                        if ([int]$dp.pid -gt 0 -and [int]$dp.pid -ne $childPid -and -not $knownDescendants.ContainsKey([int]$dp.pid)) { $knownDescendants[[int]$dp.pid] = $dp }
+                    }
+                    $extraPids = @(@($knownDescendants.Keys | ForEach-Object { [int]$_ }) + @($descAtTermination | ForEach-Object { [int]$_.pid }) | Where-Object { $_ -gt 0 -and $_ -ne $childPid } | Select-Object -Unique)
+                    $terminationStartedAtUtc = Get-UtcNowString
+                    $stopRes = Stop-ChildProcessTree -Process $childProcess -ProcessId $childPid -ExtraProcessIds $extraPids -SkipKillForFaultInjection:$ControlledFixtureTerminationFailureInjection
+                    $allTargetPids = @(@($childPid) + @($extraPids) | Select-Object -Unique)
+                    $remainingPids = @(Get-LiveProcessIds -ProcessIds $allTargetPids)
+                    $recheckAttempts = 1
+                    $recheckSw = [Diagnostics.Stopwatch]::StartNew()
+                    $recheckDeadline = [DateTime]::UtcNow.AddSeconds(2)
+                    while ($remainingPids.Count -gt 0 -and [DateTime]::UtcNow -lt $recheckDeadline) {
+                        Start-Sleep -Milliseconds 100
+                        $remainingPids = @(Get-LiveProcessIds -ProcessIds $allTargetPids)
+                        $recheckAttempts++
+                    }
+                    $recheckSw.Stop()
+                    $terminationCompletedAtUtc = Get-UtcNowString
                     $rootAfterTermination = Measure-Tree -Path $ctx.ProjectRoot
                     $freeAfterTermination = Get-FreeSpaceBytes -DriveOrRoot $ctx.AllowedDrive
-                    $remainingPids = @(Get-LiveProcessIds -ProcessIds (@($childPid) + $extraPids))
+                    $runDirAfterStrict = Measure-TreeStrict -Path $runDir
+                    $runDirBytesAfterTermination = if ($runDirAfterStrict.ok) { [int64]$runDirAfterStrict.bytes } else { $null }
+                    if ($null -eq $runDirBytesAtDetection -and $runDirAfterStrict.ok -and $terminationReason -eq 'APPROVED_RUN_DIRECTORY_LIMIT') { $runDirBytesAtDetection = $runDirBytesAfterTermination }
                     $hardLimit = [int64]$policy.budgets.project_root_hard_limit_bytes
                     $overAtDetection = if ($terminationReason -eq 'HARD_LIMIT' -and $null -ne $rootAtTerminationDetection) { [math]::Max([int64]0, [int64]$rootAtTerminationDetection - $hardLimit) } else { [int64]0 }
                     $addDuringTermination = if ($null -ne $rootAtTerminationDetection) { [int64]$rootAfterTermination.bytes - [int64]$rootAtTerminationDetection } else { [int64]0 }
+                    $allTargetsTerminated = ($remainingPids.Count -eq 0)
                     $terminationRecord = [ordered]@{
                         reason = $terminationReason
-                        detected_at_utc = Get-UtcNowString
+                        approved_limit_enforced = ($null -ne $approvedLimitAtDetection)
+                        approved_maximum_run_directory_bytes = $approvedLimitAtDetection
+                        approved_limit_source = $approvedRunDirLimitSource
+                        approval_id = $approvedRunDirLimitApprovalId
+                        run_dir_bytes_before_limit = $runDirBytesBeforeApprovedLimit
+                        run_dir_bytes_at_detection = $runDirBytesAtDetection
+                        run_dir_bytes_after_termination = $runDirBytesAfterTermination
+                        run_dir_strict_measure_after_termination_ok = [bool]$runDirAfterStrict.ok
+                        run_dir_strict_measure_after_termination_error = [string]$runDirAfterStrict.error
+                        run_directory_monitoring_error = $approvedLimitMonitoringError
+                        detected_at_utc = $terminationDetectedAtUtc
+                        termination_started_at_utc = $terminationStartedAtUtc
+                        terminated_at_utc = $terminationCompletedAtUtc
                         child_pid = $childPid
                         descendant_pids_targeted = $extraPids
                         termination_duration_ms = $stopRes.duration_ms
+                        process_tree_recheck_performed = $true
+                        process_tree_recheck_attempts = $recheckAttempts
+                        process_tree_recheck_duration_ms = [math]::Round($recheckSw.Elapsed.TotalMilliseconds, 2)
                         child_root_alive_after_kill = $stopRes.root_alive
                         descendants_alive_after_kill = $stopRes.extra_alive
                         process_ids_alive_after_termination = $remainingPids
+                        all_target_processes_terminated = $allTargetsTerminated
                         root_bytes_at_detection = $rootAtTerminationDetection
                         root_bytes_after_termination = [int64]$rootAfterTermination.bytes
                         hard_limit_bytes = $hardLimit
                         overshoot_bytes_at_detection = $overAtDetection
                         additional_bytes_written_during_termination_window = $addDuringTermination
                         g_free_bytes_after_termination = [int64]$freeAfterTermination
-                        disposition = 'terminated_process_tree_and_recorded_evidence'
+                        final_status = $null
+                        fault_injection_used = [bool]$ControlledFixtureTerminationFailureInjection
+                        disposition = if ($allTargetsTerminated) { 'terminated_process_tree_and_recorded_evidence' } else { 'termination_incomplete_survivors_detected_fail_closed' }
                         external_files_auto_deleted = $false
                     }
                     Write-JsonLine -Path $eventsPath -Object ([ordered]@{ts_utc = (Get-UtcNowString); type = 'child_terminated'; reason = $terminationReason; child_pid = $childPid; termination = $terminationRecord})
@@ -676,17 +835,33 @@ try {
                 $freeEnd = Get-FreeSpaceBytes -DriveOrRoot $ctx.AllowedDrive
                 $cacheEnd = Get-CacheSnapshot -Context $ctx -OriginalEnv $originalEnv -RunDirectory $runDir
                 $newFiles = Get-NewFilesSince -Root $ctx.ProjectRoot -SinceUtc $startUtc -ExcludePrefix $ctx.RuntimeRoot
+                $runDirFinalStrict = Measure-TreeStrict -Path $runDir
 
                 $status = 'OK'
                 $finalExit = 0
                 if ($terminationReason -eq 'TIMEOUT') { $status = 'TIMEOUT'; $finalExit = 124 }
                 elseif ($terminationReason -eq 'HARD_LIMIT') { $status = 'BLOCKED_HARD_LIMIT'; $finalExit = 2 }
                 elseif ($terminationReason -eq 'WARNING_HIGH_OCCUPANCY') { $status = 'BLOCKED_WARNING_HIGH_OCCUPANCY'; $finalExit = 3 }
+                elseif ($terminationReason -eq 'APPROVED_RUN_DIRECTORY_LIMIT') { $status = 'BLOCKED_APPROVED_RUN_DIRECTORY_LIMIT'; $finalExit = 23 }
                 elseif ($terminationReason -eq 'EXTERNAL_WRITE') { $status = 'VIOLATION_EXTERNAL_WRITE'; $finalExit = 20 }
                 elseif ($terminationReason -eq 'CACHE_VIOLATION') { $status = 'VIOLATION_REMOTION_CACHE'; $finalExit = 21 }
                 elseif ($terminationReason -eq 'MONITORING_ERROR') { $status = 'MONITORING_ERROR'; $finalExit = 22 }
                 elseif ($null -ne $childExitCode -and $childExitCode -ne 0) { $status = 'CHILD_NONZERO'; $finalExit = [int]$childExitCode }
                 elseif ($warnings.Count -gt 0) { $status = 'COMPLETED_WITH_WARNING'; $finalExit = 0 }
+                if (-not $runDirFinalStrict.ok) { $status = 'MONITORING_ERROR'; $finalExit = 22 }
+                $lingeringAllTerminated = $true
+                if ($lingeringInfo) {
+                    if ($lingeringInfo -is [System.Collections.IDictionary]) {
+                        if ($lingeringInfo.Contains('all_terminated')) { $lingeringAllTerminated = [bool]$lingeringInfo['all_terminated'] }
+                    } else {
+                        $lingeringAllTerminated = [bool](Get-Prop $lingeringInfo 'all_terminated' $true)
+                    }
+                }
+                $terminationComplete = $true
+                if ($terminationRecord -and -not [bool]$terminationRecord['all_target_processes_terminated']) { $terminationComplete = $false }
+                if (-not $lingeringAllTerminated) { $terminationComplete = $false }
+                if (-not $terminationComplete) { $status = 'TERMINATION_INCOMPLETE_CHILD_ALIVE'; $finalExit = 24 }
+                if ($terminationRecord) { $terminationRecord['final_status'] = $status }
                 $guardExit = $finalExit
 
                 $avgTickMs = if ($tickCount -gt 0) { [math]::Round(($tickDurationTotal / $tickCount), 2) } else { 0.0 }
@@ -712,6 +887,32 @@ try {
                     policy_version = [string]$policy.policy_version
                     budget_policy_version = [string]$preflight.budget_policy_version
                     controlled_fixture = [bool]$ctx.ControlledFixture
+                    approved_run_directory_limit_bytes = $approvedRunDirLimit
+                    approved_run_directory_limit_source = $approvedRunDirLimitSource
+                    approved_run_directory_limit_approval_id = $approvedRunDirLimitApprovalId
+                    run_directory_limit_enforcement = [ordered]@{
+                        approved_limit_bytes = $approvedRunDirLimit
+                        approved_limit_source = $approvedRunDirLimitSource
+                        approval_id = $approvedRunDirLimitApprovalId
+                        enforcement_enabled = ($null -ne $approvedRunDirLimit)
+                        monitoring_method = 'Measure-TreeStrict every polling tick plus post-exit strict recheck'
+                        detection_rule = 'run_dir_bytes >= approved_limit_bytes'
+                        detection_error_behavior = 'strict_read_failure_is_monitoring_error_fail_closed'
+                        run_dir_bytes_before_limit = $runDirBytesBeforeApprovedLimit
+                        run_dir_bytes_at_detection = $runDirBytesAtDetection
+                        run_dir_bytes_after_termination = if ($terminationRecord) { $terminationRecord['run_dir_bytes_after_termination'] } else { $null }
+                        termination_reason = $terminationReason
+                        termination_detected_at_utc = $terminationDetectedAtUtc
+                        termination_started_at_utc = $terminationStartedAtUtc
+                        terminated_at_utc = $terminationCompletedAtUtc
+                        termination_record = $terminationRecord
+                        post_termination_recheck_performed = if ($terminationRecord) { [bool]$terminationRecord['process_tree_recheck_performed'] } else { $false }
+                        final_status = $status
+                        final_run_dir_bytes = if ($runDirFinalStrict.ok) { [int64]$runDirFinalStrict.bytes } else { $null }
+                        final_run_dir_strict_measure_ok = [bool]$runDirFinalStrict.ok
+                        final_run_dir_strict_measure_error = [string]$runDirFinalStrict.error
+                        controlled_fixture_termination_failure_injection = [bool]$ControlledFixtureTerminationFailureInjection
+                    }
                     run_directory = $runDir
                     events_path = $eventsPath
                     stdout_path = $stdoutPath
@@ -761,6 +962,8 @@ try {
                         worktree_bytes_before = $preflight.sizes.worktree_bytes
                         g_free_before = $preflight.g_free.free_bytes
                         projected_root_bytes = $preflight.projected.project_root_bytes
+                        approved_run_directory_limit_bytes = Get-Prop $preflight 'approved_run_directory_limit_bytes' $null
+                        approved_run_directory_limit_source = Get-Prop $preflight 'approved_run_directory_limit_source' $null
                         warnings = $preflight.warnings
                         budget_decision = $preflight.budget_decision
                     }
@@ -775,7 +978,9 @@ try {
                         worktree_bytes = [int64]$wtEnd.bytes
                         worktree_files = [int64]$wtEnd.files
                         g_free_bytes = [int64]$freeEnd
-                        run_dir_bytes = [int64](Measure-Tree -Path $runDir).bytes
+                        run_dir_bytes = if ($runDirFinalStrict.ok) { [int64]$runDirFinalStrict.bytes } else { $null }
+                        run_dir_strict_measure_ok = [bool]$runDirFinalStrict.ok
+                        run_dir_strict_measure_error = [string]$runDirFinalStrict.error
                     }
                     warnings = $warnings.ToArray()
                     external_write_violations = $externalViolations.ToArray()
@@ -821,6 +1026,7 @@ catch {
         stage = $stage
         command = $Command
         arguments = @($Arguments)
+        child_started = $false
     }
     $guardExit = $code
 }

@@ -1,0 +1,219 @@
+{
+  "schema": "stage36.storage_governance.fix05_trust_root_tests.v1",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+  "generated_at_utc": "2026-12-21T19:03:55.694Z",
+  "harness_started_utc": "2026-12-21T19:03:32.070Z",
+  "worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05",
+  "evidence_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\experiments\\Stage36StorageGovernanceFix05\\evidence\\trust_root_tests",
+  "total": 10,
+  "passed": 10,
+  "failed": 0,
+  "results": [
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T01_policy_inline_trusted_public_keys_rejected",
+      "description": "storage-policy.json containing inline trusted_public_keys is rejected fail-closed; policy is never a trust root",
+      "mode": "wrapper",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_reason": "approval_policy_inline_trusted_public_keys_forbidden_fail_closed",
+      "parsed_error": "",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "contains:approval_policy_inline_trusted_public_keys_forbidden_fail_closed=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-21T19:03:35.269Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T02_controlled_fixture_without_trust_root_file_fail_closed",
+      "description": "controlled fixture without explicit external fixture trust-root file fails closed",
+      "mode": "wrapper",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_reason": "approval_controlled_fixture_trust_root_not_configured_fail_closed",
+      "parsed_error": "",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "contains:approval_controlled_fixture_trust_root_not_configured_fail_closed=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-21T19:03:37.953Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T03_trust_root_legacy_fingerprint_sha256_rejected",
+      "description": "external trust root with legacy fingerprint_sha256 field is rejected; only public_key_fingerprint is accepted",
+      "mode": "wrapper",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_reason": "approval_external_trust_root_invalid_fail_closed",
+      "parsed_error": "",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "contains:approval_external_trust_root_invalid_fail_closed=True",
+        "contains:legacy_field_fingerprint_sha256_rejected=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-21T19:03:40.663Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T04_trust_root_fingerprint_mismatch_fail_closed",
+      "description": "trust root entry whose declared fingerprint does not match public key material is rejected fail-closed",
+      "mode": "wrapper",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_reason": "approval_external_trust_root_invalid_fail_closed",
+      "parsed_error": "",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "contains:approval_external_trust_root_invalid_fail_closed=True",
+        "contains:public_key_fingerprint_mismatch=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-21T19:03:43.339Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T05_controlled_fixture_trust_root_file_missing_fail_closed",
+      "description": "explicit controlled fixture trust-root file missing fails closed before child start",
+      "mode": "wrapper",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_reason": "approval_controlled_fixture_trust_root_missing_fail_closed",
+      "parsed_error": "",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "contains:approval_controlled_fixture_trust_root_missing_fail_closed=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-21T19:03:45.803Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T06_real_context_trust_root_override_rejected",
+      "description": "real run-guard context (without -ControlledFixture) rejects -TrustRootFile override; real context only reads machine-protected external trust root",
+      "mode": "direct-guard",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 5,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_reason": "",
+      "parsed_error": "TrustRootFile override is only permitted with -ControlledFixture; real context always uses the machine-protected external trust root.",
+      "checks": [
+        "exit_code=5 expected=5",
+        "child_started=False expected=False",
+        "contains:TrustRootFile override is only permitted with -ControlledFixture=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-21T19:03:47.410Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T07a_real_context_trust_root_resolver_missing_fail_closed",
+      "description": "real run-guard context (ControlledFixture=false) Read-ApprovalTrustRoot resolves fixed ProgramData trust root missing and returns ok=false reason=approval_external_trust_root_missing_fail_closed",
+      "mode": "direct-real-context-resolver",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 0,
+      "child_started": false,
+      "parser_result": {
+        "controlled_fixture": false,
+        "trust_root_path": null,
+        "ok": false,
+        "reason": "approval_external_trust_root_missing_fail_closed",
+        "acl_checked": false,
+        "source_kind": "external_machine_protected_file",
+        "error": null
+      },
+      "failures": null,
+      "recorded_at_utc": "2026-12-21T19:03:49.049Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T07b_real_context_hard_limit_blocks_before_trust_root",
+      "description": "real run-guard context real policy at 3.43GB root: REMOTION_COMPOSITIONS projection crosses 3.5GB hard limit and blocks before trust-root/approval evaluation; fail-closed and child_started=false",
+      "mode": "direct-guard-real-context",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 2,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_reason": "",
+      "parsed_error": "",
+      "checks": [
+        "exit_code=2 expected=2",
+        "child_started=False expected=False",
+        "contains:hard_limit_reached_or_projected=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-21T19:03:53.857Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T08_controlled_trust_root_outside_allowed_drive_rejected",
+      "description": "controlled fixture TrustRootFile outside G drive is rejected before use; nothing is created on C drive",
+      "mode": "direct-guard",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 5,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_reason": "",
+      "parsed_error": "Controlled fixture TrustRootFile must be on allowed drive G:: C:\\ProgramData\\Fix05ForbiddenTrustRootNeverCreated\\trusted-public-keys.json",
+      "checks": [
+        "exit_code=5 expected=5",
+        "child_started=False expected=False",
+        "contains:TrustRootFile must be on allowed drive G:=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-21T19:03:55.406Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+      "case_id": "T09_acl_checker_rejects_user_owned_writable_file",
+      "description": "real-context ACL checker rejects a normal user-owned file (not SYSTEM/Administrators owner); supplementary static/unit evidence",
+      "mode": "function-unit",
+      "status": "PASS",
+      "passed": true,
+      "actual": {
+        "ok": false,
+        "reason": "trust_root_owner_not_admin_or_system",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-05\\.tasktmp\\fix05-trust-root-tests",
+        "owner": "DESKTOP-LIUV0SU\\lms89"
+      },
+      "expected": "ok=false with owner/ACL failure",
+      "recorded_at_utc": "2026-12-21T19:03:55.653Z"
+    }
+  ],
+  "classification": "CONTROLLED_CRYPTOGRAPHIC_FIXTURE_TRUST_ROOT_NEGATIVE_TESTS_PLUS_REAL_MISSING_TRUST_ROOT_FAIL_CLOSED",
+  "real_user_trust_root_status": "NOT_RUN_BLOCKED: no user code-signing certificate/private key in CurrentUser\\\\My; no externally provisioned C:\\\\ProgramData\\\\Stage36StorageGovernance\\\\trusted-public-keys.json; user must initialize interactively",
+  "limitations": [
+    "Controlled fixture trust-root files are test fixtures only and are not real user identity authorization.",
+    "Real context tests prove only fail-closed behavior when the external machine-protected trust root is absent; no certificate or trust root was created, imported or written to C drive.",
+    "T09 is supplementary function-level ACL checker evidence; it is not a real ProgramData trust-root provisioning test."
+  ]
+}
