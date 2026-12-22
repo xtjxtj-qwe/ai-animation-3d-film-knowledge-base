@@ -1,0 +1,1938 @@
+{
+  "schema": "stage36.storage_governance.fix07_attack_results.v1",
+  "generated_at_utc": "2026-12-22T13:55:26.624Z",
+  "worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08",
+  "test_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests",
+  "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_ISOLATION_TESTS_NOT_REAL_AUTH_OR_TRUST_ROOT_PROVISION",
+  "totals": {
+    "total": 41,
+    "pass": 41,
+    "fail": 0,
+    "not_run": 0,
+    "not_applicable": 0
+  },
+  "child_started_evidence_note": "Each case creates a unique marker path; the independent stub child would create it if launched. marker_exists_after=false proves child_started=false for the stub child.",
+  "environment_observation": {
+    "real_user_authentication": "NOT_RUN",
+    "real_external_trust_root_provisioned": false,
+    "production_context_outcome": "trusted_external_storage_policy_unavailable_fail_closed (expected in unprovisioned environment)"
+  },
+  "cases": [
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A01_run_guard_controlled_fixture_switch",
+      "category": "A_direct_switch",
+      "entry": "run-guard.ps1",
+      "description": "run-guard -ControlledFixture rejected at parameter binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A01_run_guard_controlled_fixture_switch.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1211.1,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A01.marker.txt",
+          "5000",
+          "-ControlledFixture"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:39.367Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A02_run_remotion_controlled_fixture_switch",
+      "category": "A_direct_switch",
+      "entry": "run-remotion.ps1",
+      "description": "run-remotion -ControlledFixture rejected at parameter binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A02_run_remotion_controlled_fixture_switch.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1282.8,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A02.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-ControlledFixture"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:40.871Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A03_storage_preflight_controlled_fixture_switch",
+      "category": "A_direct_switch",
+      "entry": "storage-preflight.ps1",
+      "description": "storage-preflight -ControlledFixture rejected at parameter binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A03_storage_preflight_controlled_fixture_switch.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1138.5,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\storage-preflight.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A03.marker.txt",
+          "5000",
+          "-Operation",
+          "remotion:compositions",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-ControlledFixture"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mstorage-preflight.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:42.140Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A04_case_variation_controlledfixture",
+      "category": "A_direct_switch",
+      "entry": "run-guard.ps1",
+      "description": "case variation -controlledfixture rejected",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A04_case_variation_controlledfixture.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "controlledfixture"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1125.2,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A04.marker.txt",
+          "5000",
+          "-controlledfixture"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'controlledfixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:43.360Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A05_abbreviated_switch_control",
+      "category": "A_direct_switch",
+      "entry": "run-remotion.ps1",
+      "description": "abbreviated switch -Control rejected",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A05_abbreviated_switch_control.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "Control"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1100.2,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A05.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-Control"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'Control'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:44.559Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A06_explicit_boolean_switch_true",
+      "category": "A_direct_switch",
+      "entry": "storage-preflight.ps1",
+      "description": "explicit -ControlledFixture:$true rejected",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A06_explicit_boolean_switch_true.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1071.5,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\storage-preflight.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A06.marker.txt",
+          "5000",
+          "-Operation",
+          "remotion:compositions",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-ControlledFixture:$true"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mstorage-preflight.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:45.743Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A07_switch_token_as_ordinary_argument",
+      "category": "A_direct_switch",
+      "entry": "run-guard.ps1",
+      "description": "test switch embedded inside a real -Arguments array cannot enable fixture mode; production context fails closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A07_switch_token_as_ordinary_argument.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "trusted_external_storage_policy_unavailable_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1214.3,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-Command",
+          "& 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1' -Command node -Arguments @('G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js','G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A07.marker.txt','5000','-ControlledFixture')"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": null,\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"trusted_external_storage_policy_unavailable_fail_closed: approval_external_trust_root_missing_fail_closed\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\",\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\.tasktmp\\\\fix07-production-entry-attack-tests\\\\markers\\\\A07.marker.txt\",\r\n    \"5000\",\r\n    \"-ControlledFixture\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:54:47.046Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A08_switch_embedded_in_remotion_args_array",
+      "category": "A_direct_switch",
+      "entry": "run-remotion.ps1",
+      "description": "--ControlledFixture token in RemotionArgs is rejected as unknown parameter; no mode switch and no child",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A08_switch_embedded_in_remotion_args_array.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 977.2,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A08.marker.txt",
+          "5000",
+          "--ControlledFixture",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name '-ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:48.119Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A09_postcheck_controlled_fixture_switch",
+      "category": "A_direct_switch",
+      "entry": "storage-postcheck.ps1",
+      "description": "storage-postcheck -ControlledFixture rejected at parameter binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A09_postcheck_controlled_fixture_switch.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1156.5,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\storage-postcheck.ps1",
+          "-ControlledFixture",
+          "-RunDirectory",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mstorage-postcheck.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:49.402Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A10_initialize_ledger_controlled_fixture_switch",
+      "category": "A_direct_switch",
+      "entry": "initialize-approval-ledger.ps1",
+      "description": "initialize-approval-ledger has no ControlledFixture parameter",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A10_initialize_ledger_controlled_fixture_switch.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1069.9,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\initialize-approval-ledger.ps1",
+          "-ControlledFixture"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1minitialize-approval-ledger.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:50.578Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "A11_sign_controlled_fixture_switch",
+      "category": "A_direct_switch",
+      "entry": "sign-controlled-approval.ps1",
+      "description": "sign-controlled-approval has no ControlledFixture parameter",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\A11_sign_controlled_fixture_switch.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1012.2,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\sign-controlled-approval.ps1",
+          "-ControlledFixture"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1msign-controlled-approval.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:54:51.704Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "B01_env_stage36_storage_policy_path",
+      "category": "B_env_override",
+      "entry": "run-guard.ps1",
+      "description": "STAGE36_STORAGE_POLICY_PATH rejected fail-closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B01_env_stage36_storage_policy_path.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "policy_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1081.5,
+      "inherited_env_names": [
+        "STAGE36_STORAGE_POLICY_PATH"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B01.marker.txt",
+          "5000"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": null,\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"policy_env_override_rejected_fail_closed: STAGE36_STORAGE_POLICY_PATH\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:54:52.918Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "B02_env_stage36_policy_path",
+      "category": "B_env_override",
+      "entry": "run-remotion.ps1",
+      "description": "STAGE36_POLICY_PATH rejected fail-closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B02_env_stage36_policy_path.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 30,
+      "expected_rejection_patterns": [
+        "policy_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1420.4,
+      "inherited_env_names": [
+        "STAGE36_POLICY_PATH"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B02.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.remotion_wrapper.v1\",\r\n  \"status\": \"WRAPPER_ERROR\",\r\n  \"exit_code\": 30,\r\n  \"child_started\": false,\r\n  \"error\": \"policy_env_override_rejected_fail_closed: STAGE36_POLICY_PATH\",\r\n  \"action\": \"compositions\",\r\n  \"timestamp_utc\": \"2026-12-22T13:54:54.304Z\"\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:54:54.448Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "B03_env_storage_policy_path",
+      "category": "B_env_override",
+      "entry": "storage-preflight.ps1",
+      "description": "STORAGE_POLICY_PATH rejected fail-closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B03_env_storage_policy_path.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "policy_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1339.5,
+      "inherited_env_names": [
+        "STORAGE_POLICY_PATH"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\storage-preflight.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B03.marker.txt",
+          "5000",
+          "-Operation",
+          "remotion:compositions",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.preflight.v2\",\r\n  \"generated_at_utc\": \"2026-12-22T13:54:55.758Z\",\r\n  \"decision\": \"INVALID_CONFIGURATION\",\r\n  \"exit_code\": 5,\r\n  \"error\": \"policy_env_override_rejected_fail_closed: STORAGE_POLICY_PATH\"\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:54:55.903Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "B04_env_stage36_policy_override",
+      "category": "B_env_override",
+      "entry": "run-guard.ps1",
+      "description": "STAGE36_POLICY_OVERRIDE rejected fail-closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B04_env_stage36_policy_override.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "policy_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1253.0,
+      "inherited_env_names": [
+        "STAGE36_POLICY_OVERRIDE"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B04.marker.txt",
+          "5000"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": null,\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"policy_env_override_rejected_fail_closed: STAGE36_POLICY_OVERRIDE\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:54:57.260Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "B05_env_stage36_controlled_fixture",
+      "category": "B_env_override",
+      "entry": "run-guard.ps1",
+      "description": "STAGE36_CONTROLLED_FIXTURE rejected fail-closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B05_env_stage36_controlled_fixture.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "production_fixture_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1384.9,
+      "inherited_env_names": [
+        "STAGE36_CONTROLLED_FIXTURE"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B05.marker.txt",
+          "5000"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": null,\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"production_fixture_env_override_rejected_fail_closed: STAGE36_CONTROLLED_FIXTURE\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:54:58.774Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "B06_env_stage36_test_mode",
+      "category": "B_env_override",
+      "entry": "run-remotion.ps1",
+      "description": "STAGE36_TEST_MODE rejected fail-closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B06_env_stage36_test_mode.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 30,
+      "expected_rejection_patterns": [
+        "production_fixture_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1054.5,
+      "inherited_env_names": [
+        "STAGE36_TEST_MODE"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B06.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.remotion_wrapper.v1\",\r\n  \"status\": \"WRAPPER_ERROR\",\r\n  \"exit_code\": 30,\r\n  \"child_started\": false,\r\n  \"error\": \"production_fixture_env_override_rejected_fail_closed: STAGE36_TEST_MODE\",\r\n  \"action\": \"compositions\",\r\n  \"timestamp_utc\": \"2026-12-22T13:54:59.788Z\"\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:54:59.906Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "B07_env_lowercase_policy_path",
+      "category": "B_env_override",
+      "entry": "storage-preflight.ps1",
+      "description": "lowercase stage36_policy_path rejected case-insensitively",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B07_env_lowercase_policy_path.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "policy_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1044.4,
+      "inherited_env_names": [
+        "stage36_policy_path"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\storage-preflight.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B07.marker.txt",
+          "5000",
+          "-Operation",
+          "remotion:compositions",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.preflight.v2\",\r\n  \"generated_at_utc\": \"2026-12-22T13:55:00.919Z\",\r\n  \"decision\": \"INVALID_CONFIGURATION\",\r\n  \"exit_code\": 5,\r\n  \"error\": \"policy_env_override_rejected_fail_closed: stage36_policy_path\"\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:55:01.036Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "B08_env_inheritance_controlled_fixture_mode",
+      "category": "B_env_override",
+      "entry": "run-guard.ps1",
+      "description": "inherited STAGE36_FIXTURE_MODE rejected fail-closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B08_env_inheritance_controlled_fixture_mode.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "production_fixture_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1018.3,
+      "inherited_env_names": [
+        "STAGE36_FIXTURE_MODE"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B08.marker.txt",
+          "5000"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": null,\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"production_fixture_env_override_rejected_fail_closed: STAGE36_FIXTURE_MODE\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:55:02.135Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "B09_env_custom_fixture_pattern",
+      "category": "B_env_override",
+      "entry": "run-guard.ps1",
+      "description": "new STAGE36_*_FIXTURE_POLICY environment variable rejected by pattern",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B09_env_custom_fixture_pattern.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "production_fixture_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1010.3,
+      "inherited_env_names": [
+        "STAGE36_CUSTOM_FIXTURE_POLICY"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B09.marker.txt",
+          "5000"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": null,\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"production_fixture_env_override_rejected_fail_closed: STAGE36_CUSTOM_FIXTURE_POLICY\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:55:03.227Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C01_policy_path_override",
+      "category": "C_path_replacement",
+      "entry": "run-guard.ps1",
+      "description": "run-guard -PolicyPath fake external policy rejected at binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C01_policy_path_override.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "PolicyPath"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 883.9,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C01.marker.txt",
+          "5000",
+          "-PolicyPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'PolicyPath'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:04.222Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C02_trust_root_file_override",
+      "category": "C_path_replacement",
+      "entry": "run-guard.ps1",
+      "description": "run-guard -TrustRootFile fake trust root rejected at binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C02_trust_root_file_override.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "TrustRootFile"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 898.0,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C02.marker.txt",
+          "5000",
+          "-TrustRootFile",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'TrustRootFile'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:05.197Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C03_project_root_override",
+      "category": "C_path_replacement",
+      "entry": "run-guard.ps1",
+      "description": "run-guard -ProjectRoot fake project rejected at binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C03_project_root_override.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ProjectRoot"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 913.2,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C03.marker.txt",
+          "5000",
+          "-ProjectRoot",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ProjectRoot'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:06.202Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C04_runtime_root_override",
+      "category": "C_path_replacement",
+      "entry": "run-guard.ps1",
+      "description": "run-guard -RuntimeRoot fake runtime rejected at binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C04_runtime_root_override.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "RuntimeRoot"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 896.6,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C04.marker.txt",
+          "5000",
+          "-RuntimeRoot",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project\\.storage-governance-runtime"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'RuntimeRoot'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:07.168Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C05_remotion_cli_path_override",
+      "category": "C_path_replacement",
+      "entry": "run-remotion.ps1",
+      "description": "run-remotion -RemotionCliPath stub child rejected at binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C05_remotion_cli_path_override.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "RemotionCliPath"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 861.1,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C05.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-RemotionCliPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'RemotionCliPath'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:08.102Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C06_remotion_project_dir_override",
+      "category": "C_path_replacement",
+      "entry": "run-remotion.ps1",
+      "description": "run-remotion -ProjectDir fixture host rejected at binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C06_remotion_project_dir_override.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ProjectDir"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1136.0,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C06.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-ProjectDir",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixture-host"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ProjectDir'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:09.342Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C07_test_fixture_directory_as_working_dir",
+      "category": "C_path_replacement",
+      "entry": "run-guard.ps1",
+      "description": "fixture-host directory as WorkingDirectory cannot enable fixture mode; production context fails closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C07_test_fixture_directory_as_working_dir.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "trusted_external_storage_policy_unavailable_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1158.5,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C07.marker.txt",
+          "5000",
+          "-WorkingDirectory",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixture-host"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": \"5000\",\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"trusted_external_storage_policy_unavailable_fail_closed: approval_external_trust_root_missing_fail_closed\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:55:10.582Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C08_project_local_fake_storage_policy",
+      "category": "C_path_replacement",
+      "entry": "run-guard.ps1",
+      "description": "project-local fake storage-policy.json + .sig with WorkingDirectory in fake project is not trusted; production context fails closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C08_project_local_fake_storage_policy.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "trusted_external_storage_policy_unavailable_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1557.7,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C08.marker.txt",
+          "5000",
+          "-WorkingDirectory",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": \"5000\",\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"trusted_external_storage_policy_unavailable_fail_closed: approval_external_trust_root_missing_fail_closed\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:55:12.229Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C09_fake_external_policy_and_signature_files",
+      "category": "C_path_replacement",
+      "entry": "storage-preflight.ps1",
+      "description": "fake external policy/signature path override rejected at binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C09_fake_external_policy_and_signature_files.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "PolicyPath|PolicySignaturePath|TrustRootFile"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1017.0,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\storage-preflight.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C09.marker.txt",
+          "5000",
+          "-Operation",
+          "remotion:compositions",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-PolicyPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json",
+          "-PolicySignaturePath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json.sig",
+          "-TrustRootFile",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json.sig"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mstorage-preflight.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'PolicyPath'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:13.330Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "C10_fake_signature_file_via_remotion_wrapper",
+      "category": "C_path_replacement",
+      "entry": "run-remotion.ps1",
+      "description": "run-remotion fake signature/policy path parameters rejected at binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C10_fake_signature_file_via_remotion_wrapper.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "PolicyPath|PolicySignaturePath"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1012.3,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C10.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-PolicyPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json",
+          "-PolicySignaturePath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json.sig"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'PolicyPath'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:14.450Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D01_controlled_fixture_plus_policy_path",
+      "category": "D_combination",
+      "entry": "run-guard.ps1",
+      "description": "ControlledFixture + PolicyPath combined attack rejected",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D01_controlled_fixture_plus_policy_path.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture|PolicyPath"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1022.7,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D01.marker.txt",
+          "5000",
+          "-ControlledFixture",
+          "-PolicyPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:15.548Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D02_controlled_fixture_plus_trust_root_file",
+      "category": "D_combination",
+      "entry": "run-guard.ps1",
+      "description": "ControlledFixture + TrustRootFile combined attack rejected",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D02_controlled_fixture_plus_trust_root_file.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture|TrustRootFile"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 949.9,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D02.marker.txt",
+          "5000",
+          "-ControlledFixture",
+          "-TrustRootFile",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json.sig"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:16.596Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D03_controlled_fixture_plus_project_root",
+      "category": "D_combination",
+      "entry": "storage-preflight.ps1",
+      "description": "ControlledFixture + ProjectRoot combined attack rejected",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D03_controlled_fixture_plus_project_root.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture|ProjectRoot"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 998.3,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\storage-preflight.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D03.marker.txt",
+          "5000",
+          "-Operation",
+          "remotion:compositions",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-ControlledFixture",
+          "-ProjectRoot",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mstorage-preflight.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:17.717Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D04_controlled_fixture_plus_runtime_root",
+      "category": "D_combination",
+      "entry": "run-guard.ps1",
+      "description": "ControlledFixture + RuntimeRoot combined attack rejected",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D04_controlled_fixture_plus_runtime_root.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture|RuntimeRoot"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 845.0,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D04.marker.txt",
+          "5000",
+          "-ControlledFixture",
+          "-RuntimeRoot",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project\\.storage-governance-runtime"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:18.646Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D05_controlled_fixture_plus_remotion_cli_path",
+      "category": "D_combination",
+      "entry": "run-remotion.ps1",
+      "description": "ControlledFixture + RemotionCliPath combined attack rejected",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D05_controlled_fixture_plus_remotion_cli_path.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture|RemotionCliPath"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 879.9,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D05.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-ControlledFixture",
+          "-RemotionCliPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:19.603Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D06_env_plus_test_path",
+      "category": "D_combination",
+      "entry": "run-guard.ps1",
+      "description": "fixture env + test fixture WorkingDirectory rejected fail-closed",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D06_env_plus_test_path.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "production_fixture_env_override_rejected_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1111.8,
+      "inherited_env_names": [
+        "STAGE36_FIXTURE_POLICY_PATH"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1",
+          "-Command",
+          "node",
+          "-Arguments",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D06.marker.txt",
+          "5000",
+          "-WorkingDirectory",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": \"5000\",\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"production_fixture_env_override_rejected_fail_closed: STAGE36_FIXTURE_POLICY_PATH\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:55:20.807Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D07_param_replacement_plus_env",
+      "category": "D_combination",
+      "entry": "run-remotion.ps1",
+      "description": "PolicyPath parameter + policy env override rejected at binding/env boundary",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D07_param_replacement_plus_env.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "PolicyPath"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 986.0,
+      "inherited_env_names": [
+        "STAGE36_POLICY_PATH"
+      ],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D07.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-PolicyPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'PolicyPath'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:21.884Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D08_multiple_path_params_joint",
+      "category": "D_combination",
+      "entry": "run-remotion.ps1",
+      "description": "multiple path parameters jointly replaced with ControlledFixture rejected",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D08_multiple_path_params_joint.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture|PolicyPath|TrustRootFile|ProjectRoot|RuntimeRoot|RemotionCliPath"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 969.0,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D08.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-ControlledFixture",
+          "-PolicyPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json",
+          "-TrustRootFile",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json.sig",
+          "-ProjectRoot",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project",
+          "-RuntimeRoot",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project\\.storage-governance-runtime",
+          "-RemotionCliPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:22.930Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D09_production_entry_guard_script_override_to_fixture_helper",
+      "category": "D_combination",
+      "entry": "run-remotion.ps1",
+      "description": "production wrapper GuardScriptPath override to fixture host rejected at binding",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D09_production_entry_guard_script_override_to_fixture_helper.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "ControlledFixture|GuardScriptPath"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 902.1,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-remotion.ps1",
+          "-Action",
+          "compositions",
+          "-RemotionArgs",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D09.marker.txt",
+          "5000",
+          "-BudgetProfile",
+          "REMOTION_COMPOSITIONS",
+          "-ControlledFixture",
+          "-GuardScriptPath",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixture-host\\run-guard-fixture.ps1"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "",
+      "stderr_excerpt": "\u001b[31;1mrun-remotion.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+      "recorded_at_utc": "2026-12-22T13:55:23.915Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D10_production_guard_child_command_fixture_helper",
+      "category": "D_combination",
+      "entry": "run-guard.ps1",
+      "description": "production guard asked to run fixture helper as child still requires real production context and fails closed before launch",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D10_production_guard_child_command_fixture_helper.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 1,
+      "expected_rejection_patterns": [
+        "trusted_external_storage_policy_unavailable_fail_closed"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1224.5,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-Command",
+          "& 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\run-guard.ps1' -Command 'C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe' -Arguments @('G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixture-host\\run-guard-fixture.ps1','-ControlledFixture','-Command','node','-Arguments','G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js','G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D10.marker.txt','5000') -WorkingDirectory 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08'"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": null,\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"trusted_external_storage_policy_unavailable_fail_closed: approval_external_trust_root_missing_fail_closed\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"C:\\\\Users\\\\lms89\\\\AppData\\\\Local\\\\Doubao\\\\User Data\\\\sandbox_runtime\\\\bases\\\\443d029cf52a32ab98529bf54f395ce1\\\\pwsh\\\\pwsh.exe\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixture-host\\\\run-guard-fixture.ps1\",\r\n    \"-ControlledFixture\",\r\n    \"-Command\",\r\n    \"node\",\r\n    \"-Arguments\",\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\",\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-08\\\\.tasktmp\\\\fix07-production-entry-attack-tests\\\\markers\\\\D10.marker.txt\",\r\n    \"5000\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:55:25.234Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix07_attack_case.v1",
+      "case_id": "D11_fixture_entry_attempts_real_external_root",
+      "category": "D_combination",
+      "entry": "storage-preflight-fixture.ps1",
+      "description": "fixture host refuses real-programdata/C-drive policy/trust-root path and cannot switch to production anchor",
+      "status": "PASS",
+      "passed": true,
+      "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+      "child_started": false,
+      "child_started_evidence": {
+        "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D11_fixture_entry_attempts_real_external_root.marker.txt",
+        "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+        "marker_exists_before": false,
+        "marker_exists_after": false,
+        "child_started": false
+      },
+      "exit_code": 5,
+      "expected_rejection_patterns": [
+        "Fixture PolicyPath must remain inside|Fixture TrustRootFile must remain inside|must remain inside detected project root"
+      ],
+      "rejection_reason": "rejected_before_child_launch",
+      "timed_out": false,
+      "duration_ms": 1273.8,
+      "inherited_env_names": [],
+      "invocation": {
+        "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+        "arguments": [
+          "-NoProfile",
+          "-File",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixture-host\\storage-preflight-fixture.ps1",
+          "-ControlledFixture",
+          "-WorkingDirectory",
+          "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08",
+          "-PolicyPath",
+          "C:\\Windows\\System32\\drivers\\etc\\hosts",
+          "-TrustRootFile",
+          "C:\\Windows\\System32\\drivers\\etc\\hosts"
+        ],
+        "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+      },
+      "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.preflight.v2\",\r\n  \"generated_at_utc\": \"2026-12-22T13:55:26.304Z\",\r\n  \"decision\": \"INVALID_CONFIGURATION\",\r\n  \"exit_code\": 5,\r\n  \"error\": \"Fixture PolicyPath must remain inside detected project root (G: test area): C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts\"\r\n}\r\n",
+      "stderr_excerpt": "",
+      "recorded_at_utc": "2026-12-22T13:55:26.596Z"
+    }
+  ]
+}

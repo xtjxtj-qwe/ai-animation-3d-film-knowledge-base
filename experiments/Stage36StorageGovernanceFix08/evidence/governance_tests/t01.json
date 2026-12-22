@@ -1,0 +1,29 @@
+{
+  "id": "T01",
+  "name": "Normal preflight on real G drive root with mandatory READ_ONLY budget using G policy fixture (policy-consistent OK/WARNING_ALLOWED; real default context fail-closed covered by T07b/P16)",
+  "classification": "CONTROLLED_FIXTURE_REAL_G_ROOT_PREFLIGHT",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=0 decision=WARNING_ALLOWED",
+    "project_root_bytes=3473653537",
+    "projected_root_bytes=3483090721 warning_bytes=3200000000 expected_decision=WARNING_ALLOWED",
+    "g_free_bytes=26810343424"
+  ],
+  "failures": [],
+  "details": {
+    "exit_code": 0,
+    "decision": "WARNING_ALLOWED",
+    "expected_decision": "WARNING_ALLOWED",
+    "project_root_bytes": 3473653537,
+    "projected_root_bytes": 3483090721,
+    "warning_bytes": 3200000000,
+    "g_free_bytes": 26810343424,
+    "warning_headroom_bytes": -273653537,
+    "warnings": "warning_line_reached_low_occupancy_allowed_but_new_high_occupancy_operations_must_stop: current=3473653537 projected=3483090721 warning=3200000000"
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/t01_preflight_g_drive.json"
+  ],
+  "recorded_at_utc": "2026-12-22T14:07:56.828Z"
+}

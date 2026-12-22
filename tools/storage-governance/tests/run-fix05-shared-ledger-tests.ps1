@@ -15,9 +15,10 @@ Set-StrictMode -Version Latest
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
+$BoundaryInit = Initialize-ProjectTestOutputBoundary -WorktreeRoot $Wt
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix05')
-$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\shared_replay_ledger_tests') }
+$Evidence = if ($EvidenceDir) { Resolve-ProjectBoundedOutputPath -Path $EvidenceDir -WorktreeRoot $Wt -Purpose 'EvidenceDir' } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\shared_replay_ledger_tests') }
 $Wrapper = Join-Path $Tools 'tests\fixture-host\run-remotion-fixture.ps1'
 $Guard = Join-Path $Tools 'tests\fixture-host\run-guard-fixture.ps1'
 $PolicyMainPath = Join-Path $Tools 'storage-policy.json'

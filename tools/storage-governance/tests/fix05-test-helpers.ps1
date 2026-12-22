@@ -1,6 +1,9 @@
 #requires -Version 7.0
 # Shared helpers for FIX-05 controlled tests. Ephemeral keys only; never written to disk.
 Set-StrictMode -Version Latest
+if (-not (Get-Command Resolve-ProjectBoundedOutputPath -ErrorAction SilentlyContinue)) {
+    . (Join-Path $PSScriptRoot 'StorageGuard.TestOutputBoundary.ps1')
+}
 
 function New-Fix05TestKey {
     param([Parameter(Mandatory)][ValidateSet('RSA-SHA256-PKCS1','ECDSA-P256-SHA256')][string]$Algorithm, [Parameter(Mandatory)][string]$Identity)
@@ -123,15 +126,37 @@ function Invoke-Fix05CapturedProcess {
         [int]$TimeoutMs = 120000
     )
     $psi = [System.Diagnostics.ProcessStartInfo]::new()
+    $boundaryWt = Get-ProjectTestBoundaryWorktreeRoot
+    if (-not $boundaryWt) { throw 'TEST_OUTPUT_BOUNDARY_NOT_INITIALIZED: invoke Initialize-ProjectTestOutputBoundary before starting test children' }
+    $boundedWorkingDirectory = Resolve-ProjectBoundedOutputPath -Path $WorkingDirectory -WorktreeRoot $boundaryWt -Purpose 'child_working_directory'
+    if (-not (Test-Path -LiteralPath $boundedWorkingDirectory -PathType Container)) {
+        throw "TEST_CHILD_WORKING_DIRECTORY_MISSING: $boundedWorkingDirectory"
+    }
     $psi.FileName = $FilePath
-    $psi.WorkingDirectory = $WorkingDirectory
+    $psi.WorkingDirectory = $boundedWorkingDirectory
     $psi.UseShellExecute = $false
     $psi.RedirectStandardOutput = $true
     $psi.RedirectStandardError = $true
+    $psi.StandardOutputEncoding = [Text.UTF8Encoding]::new($false)
+    $psi.StandardErrorEncoding = [Text.UTF8Encoding]::new($false)
     $psi.RedirectStandardInput = $true
     $psi.CreateNoWindow = $true
     foreach ($a in $Arguments) { [void]$psi.ArgumentList.Add([string]$a) }
-    foreach ($k in $EnvOverrides.Keys) { $psi.Environment[[string]$k] = [string]$EnvOverrides[$k] }
+    $boundedTemp = Get-ProjectLocalTempRoot -WorktreeRoot $boundaryWt -Create
+    foreach ($tempName in 'TEMP', 'TMP', 'TMPDIR') {
+        $overrideKey = $EnvOverrides.Keys | Where-Object { ([string]$_).ToUpperInvariant() -eq $tempName } | Select-Object -First 1
+        if ($null -ne $overrideKey) {
+            $boundedOverride = Resolve-ProjectBoundedOutputPath -Path ([string]$EnvOverrides[$overrideKey]) -WorktreeRoot $boundaryWt -Purpose "child_env_$tempName"
+            $boundedOverride = New-ProjectBoundedOutputDirectory -Path $boundedOverride -WorktreeRoot $boundaryWt -Purpose "child_env_$tempName"
+            $psi.Environment[$tempName] = $boundedOverride
+        } else {
+            $psi.Environment[$tempName] = $boundedTemp
+        }
+    }
+    foreach ($k in $EnvOverrides.Keys) {
+        if (Test-ProjectTestTempVariableName -Name ([string]$k)) { continue }
+        $psi.Environment[[string]$k] = [string]$EnvOverrides[$k]
+    }
     $p = [System.Diagnostics.Process]::new()
     $p.StartInfo = $psi
     $sw = [Diagnostics.Stopwatch]::StartNew()

@@ -13,11 +13,12 @@ Set-StrictMode -Version Latest
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
+$BoundaryInit = Initialize-ProjectTestOutputBoundary -WorktreeRoot $Wt
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $PolicyMainPath = Join-Path $Tools 'storage-policy.json'
 $Guard = Join-Path $Tools 'run-guard.ps1'
 $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix06')
-$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\policy_anchor_tests') }
+$Evidence = if ($EvidenceDir) { Resolve-ProjectBoundedOutputPath -Path $EvidenceDir -WorktreeRoot $Wt -Purpose 'EvidenceDir' } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\policy_anchor_tests') }
 $TestRoot = Join-Path $Wt '.tasktmp\fix06-policy-anchor-tests'
 $PwshPath = (Get-Process -Id $PID).Path
 New-Item -ItemType Directory -Force -Path $Evidence | Out-Null

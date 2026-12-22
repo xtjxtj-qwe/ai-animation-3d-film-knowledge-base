@@ -1,0 +1,94 @@
+{
+  "schema": "stage36.storage_governance.fix05_approval_protocol_case.v1",
+  "case_id": "C04_fail_closed_when_no_trusted_public_key",
+  "description": "external fixture trust root with zero trusted keys fails closed for any signed approval",
+  "classification": "FAIL_CLOSED_CONFIGURATION_PRELAUNCH",
+  "mode": "preflight",
+  "status": "PASS",
+  "passed": true,
+  "expected": {
+    "exit_code": 3,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "approval_valid": false,
+    "reason_contains": [
+      "approval_no_trusted_public_keys_configured_fail_closed"
+    ]
+  },
+  "actual": {
+    "exit_code": 3,
+    "timed_out": false,
+    "duration_ms": 1728.81,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "run_dir_created": false,
+    "events_log_present": false,
+    "parsed_status": "",
+    "parsed_reason": "",
+    "approval_reason": "approval_no_trusted_public_keys_configured_fail_closed",
+    "approval_valid": false,
+    "budget_decision": "BLOCKED_WARNING_HIGH_OCCUPANCY",
+    "identity_authentication": {
+      "verified": false,
+      "reason": "approval_no_trusted_public_keys_configured_fail_closed",
+      "authentication_method": "digital_signature_pinned_public_key",
+      "trusted_key_configured": false,
+      "approver_identity": "controlled-fixture-rsa-approver",
+      "public_key_fingerprint": "85aea51b6e843b619129f8ae8562b9f932b127358208450df4e5d141b4816f48",
+      "signature_algorithm": "RSA-SHA256-PKCS1",
+      "signature_verified": false,
+      "legacy_unsigned_approval_accepted": false
+    },
+    "operation_authorization": {
+      "verified": false,
+      "reason": "not_evaluated",
+      "operation": "remotion:compositions",
+      "approved_operation": "remotion:compositions",
+      "budget_profile": "REMOTION_COMPOSITIONS",
+      "required_budget_template": null,
+      "approved_required_budget_template": "REMOTION_COMPOSITIONS",
+      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+      "policy_version": "4.0.0",
+      "approval_version": "fix05-1",
+      "controlled_validation_scope": "controlled_validation",
+      "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "actual_command_hash": null,
+      "approved_arguments_hash": "sha256:d952b8ecd2336318ac9ea47906596b8cf4f9de058a47e9f2a70c498c2629f5c2",
+      "actual_arguments_hash": null,
+      "nonce": "4a4c150a733d431c8fdcf158603cdb70",
+      "valid_window_ok": false,
+      "not_before_utc": "2026-12-22T13:47:30.143Z",
+      "expires_utc": "2026-12-22T13:57:30.143Z",
+      "replay_ok": false
+    },
+    "capacity_budget": {
+      "verified": false,
+      "reason": "not_evaluated",
+      "projected_root_bytes": 83886445,
+      "maximum_project_size_bytes": 3400000000,
+      "maximum_run_directory_bytes": 100000000,
+      "maximum_run_directory_bytes_limit": 134217728,
+      "warning_bytes": 1034,
+      "hard_limit_bytes": 3500000000,
+      "budget_expected_total_bytes": 83886080
+    },
+    "replay_protection": {
+      "checked": false,
+      "consumed": false,
+      "ledger_dir": null,
+      "ledger_id": null,
+      "approval_id_hash": null,
+      "nonce_hash": null,
+      "journal_entry_count": 0,
+      "reason": null
+    },
+    "preflight_blockers": null
+  },
+  "checks": [
+    "exit_code=3 child_started=False probe_marker=False run_dir_created=False events_log=False",
+    "approval.reason=approval_no_trusted_public_keys_configured_fail_closed approval.valid=False budget_profile=REMOTION_COMPOSITIONS required=REMOTION_COMPOSITIONS bd=BLOCKED_WARNING_HIGH_OCCUPANCY"
+  ],
+  "failures": [],
+  "evidence_dir": "experiments/Stage36StorageGovernanceFix08/evidence/approval_tests/cases/C04_fail_closed_when_no_trusted_public_key",
+  "recorded_at_utc": "2026-12-22T13:47:31.919Z"
+}

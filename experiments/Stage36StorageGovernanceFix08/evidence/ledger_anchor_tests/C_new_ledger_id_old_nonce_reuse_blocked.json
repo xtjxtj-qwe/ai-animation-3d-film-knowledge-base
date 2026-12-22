@@ -1,0 +1,22 @@
+{
+  "schema": "stage36.storage_governance.fix06_ledger_anchor_case.v1",
+  "case_id": "C_new_ledger_id_old_nonce_reuse_blocked",
+  "description": "Delete ledger, create new ledger_id, reuse old nonce blocked by external signed anchor ledger_id binding; init refused",
+  "status": "PASS",
+  "passed": true,
+  "authorization_rejected": true,
+  "child_started": false,
+  "old_approval_reused": false,
+  "new_empty_ledger_generated": false,
+  "REAL_USER_AUTHENTICATION": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "reason": "approval_replay_ledger_identity_mismatch_anchor_fail_closed",
+  "recorded_at_utc": "2026-12-22T13:53:51.042Z",
+  "init_error": "approval_replay_ledger_existing_identity_mismatch_refused",
+  "reuse_reason": "approval_replay_ledger_identity_mismatch_anchor_fail_closed",
+  "reuse_child_started": false,
+  "first_use_child_started": true,
+  "fake_ledger_id": "bf438fe912994e19b4bd9de930d97b3d",
+  "init_refused": true,
+  "reuse_exit_code": 3
+}

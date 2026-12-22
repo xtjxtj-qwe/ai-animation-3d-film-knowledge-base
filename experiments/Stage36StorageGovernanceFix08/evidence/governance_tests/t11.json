@@ -1,0 +1,52 @@
+{
+  "id": "T11",
+  "name": "Runtime watchdog detects and terminates Remotion forbidden cache growth (controlled cache-leak fixture)",
+  "classification": "CONTROLLED_FIXTURE_STUB_REAL_GUARD_BLOCK",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=21 status=VIOLATION_REMOTION_CACHE guard_status=VIOLATION_REMOTION_CACHE term=CACHE_VIOLATION cache_violations=2",
+    "violation_paths=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion\\node_modules\\.remotion | G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion\\node_modules\\.cache"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Stub writes node_modules/.remotion and node_modules/.cache inside G-drive fixture; guard terminates process with exit 21 and does not auto-delete.",
+    "exit_code": 21,
+    "wrapper_status": "VIOLATION_REMOTION_CACHE",
+    "guard_status": "VIOLATION_REMOTION_CACHE",
+    "termination_reason": "CACHE_VIOLATION",
+    "cache_violations": [
+      {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion\\node_modules\\.remotion",
+        "rel": "node_modules/.remotion",
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion",
+        "bytes": 30,
+        "files": 1,
+        "reason": "remotion_forbidden_cache_growth",
+        "auto_deleted": false
+      },
+      {
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion\\node_modules\\.cache",
+        "rel": "node_modules/.cache",
+        "project": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\cache-watchdog-fixture\\project\\remotion",
+        "bytes": 29,
+        "files": 1,
+        "reason": "remotion_forbidden_cache_growth",
+        "auto_deleted": false
+      }
+    ],
+    "fixture_leak_files_present_before_cleanup": {
+      "remotion": true,
+      "cache": true
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t11-remotion-cache-leak/run.json",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t11-remotion-cache-leak/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t11-remotion-cache-leak/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t11-remotion-cache-leak/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t11-remotion-cache-leak/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/t11_wrapper_cache_leak_output.json"
+  ],
+  "recorded_at_utc": "2026-12-22T14:08:35.743Z"
+}

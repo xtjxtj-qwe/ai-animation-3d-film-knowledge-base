@@ -1,0 +1,25 @@
+{
+  "id": "T21",
+  "name": "Runtime/full-scan spec dynamically covers every actual ready non-G drive root (read-only)",
+  "classification": "REAL_READ_ONLY_DYNAMIC_DRIVE_COVERAGE_SPEC",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "actual_non_g_drives=C:\\,D:\\,E:\\,F:\\ spec_descriptor_count=4 covered=4"
+  ],
+  "failures": [],
+  "details": {
+    "note": "No file is created on C/D/E/F. This verifies dynamic drive enumeration and descriptor coverage; real non-G write tests are NOT_RUN due task write prohibition and are replaced by controlled G-drive simulations.",
+    "actual_non_g_drives": [
+      "C:\\",
+      "D:\\",
+      "E:\\",
+      "F:\\"
+    ],
+    "spec_non_g_drive_count": 4
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/t21_runtime_drive_coverage_spec.json"
+  ],
+  "recorded_at_utc": "2026-12-22T14:09:06.157Z"
+}

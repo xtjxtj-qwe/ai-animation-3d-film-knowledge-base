@@ -15,13 +15,15 @@ param([string]$EvidenceDir)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot '..\lib\StorageGuard.Common.ps1')
+. (Join-Path $PSScriptRoot 'StorageGuard.TestOutputBoundary.ps1')
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
+$BoundaryInit = Initialize-ProjectTestOutputBoundary -WorktreeRoot $Wt
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $Lib = Join-Path $Tools 'lib'
 $FixtureHost = Join-Path $Tools 'tests\fixture-host'
 $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix07')
-$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\static_callchain_audit') }
+$Evidence = if ($EvidenceDir) { Resolve-ProjectBoundedOutputPath -Path $EvidenceDir -WorktreeRoot $Wt -Purpose 'EvidenceDir' } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\static_callchain_audit') }
 New-Item -ItemType Directory -Force -Path $Evidence | Out-Null
 
 $FormalEntries = @(

@@ -13,10 +13,11 @@ Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot 'fix05-test-helpers.ps1')
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
+$BoundaryInit = Initialize-ProjectTestOutputBoundary -WorktreeRoot $Wt
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $Signer = Join-Path $Tools 'sign-controlled-approval.ps1'
 $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix06')
-$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\user_auth_tests') }
+$Evidence = if ($EvidenceDir) { Resolve-ProjectBoundedOutputPath -Path $EvidenceDir -WorktreeRoot $Wt -Purpose 'EvidenceDir' } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\user_auth_tests') }
 $TestRoot = Join-Path $Wt '.tasktmp\fix06-user-auth-tests'
 $PwshPath = (Get-Process -Id $PID).Path
 New-Item -ItemType Directory -Force -Path $Evidence | Out-Null

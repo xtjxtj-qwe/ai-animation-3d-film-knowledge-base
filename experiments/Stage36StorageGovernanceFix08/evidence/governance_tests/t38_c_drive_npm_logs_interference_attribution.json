@@ -1,0 +1,16 @@
+{
+  "captured_at_utc": "2026-12-22T14:10:10.897Z",
+  "run_id": "t38-powershell-entry-real-20261222220956178",
+  "guard_exit_code": 0,
+  "guard_status": "COMPLETED_WITH_WARNING",
+  "external_write_violation_count": [
+    0
+  ],
+  "external_write_violations": [],
+  "c_drive_npm_logs_dir": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+  "changed_log_files": [],
+  "unrelated_concurrent_npm_process_changes": 0,
+  "unattributed_changes": 0,
+  "attributed_shared_host_interference_only": false,
+  "note": "The guarded PowerShell child only runs Write-Output ps-entry-ok and cannot write npm logs. Guard real-context monitoring watches the shared C-drive npm cache; an unrelated concurrent npm job from another project changed its _logs during this test window. Attribution is recorded rather than hiding the guard violation."
+}

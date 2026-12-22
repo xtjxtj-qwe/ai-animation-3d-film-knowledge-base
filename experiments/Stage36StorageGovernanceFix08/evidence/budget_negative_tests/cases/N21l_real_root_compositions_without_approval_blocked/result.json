@@ -1,0 +1,50 @@
+{
+  "group_id": "N21",
+  "case_id": "N21l_real_root_compositions_without_approval_blocked",
+  "description": "real G project root remotion:compositions without approval blocks before launch: fails closed INVALID_CONFIGURATION when externally signed policy/trust root is not provisioned, otherwise warning/hard-limit rejection",
+  "classification": "REAL_G_DRIVE_READ_ONLY_PREFLIGHT_REJECTION",
+  "mode": "preflight",
+  "passed": true,
+  "status": "PASS",
+  "checks": [
+    "exit_code=5",
+    "status=INVALID_CONFIGURATION",
+    "events_included=False",
+    "run_dir_created=False"
+  ],
+  "failures": [],
+  "expected": {
+    "exit_code": 5,
+    "status": "INVALID_CONFIGURATION",
+    "events_included": false,
+    "run_dir_created": false
+  },
+  "actual": {
+    "exit_code": 5,
+    "timed_out": false,
+    "status": "INVALID_CONFIGURATION",
+    "reason": null,
+    "child_started": null,
+    "budget_profile": null,
+    "required_budget_profile": null,
+    "budget_method": null,
+    "expected_additional_bytes": null,
+    "safety_margin_bytes": null,
+    "high_occupancy": null,
+    "budget_decision": null,
+    "guard_status": null,
+    "run_directory": null,
+    "run_directory_created": false,
+    "events_jsonl_included": false,
+    "runtime_entries_before": 0,
+    "runtime_entries_after": 0,
+    "stderr_length": 0,
+    "duration_ms": 1148
+  },
+  "raw_stdout_file": "experiments/Stage36StorageGovernanceFix08/evidence/budget_negative_tests/cases/N21l_real_root_compositions_without_approval_blocked/stdout.txt",
+  "raw_stderr_file": "experiments/Stage36StorageGovernanceFix08/evidence/budget_negative_tests/cases/N21l_real_root_compositions_without_approval_blocked/stderr.txt",
+  "parsed_json_file": "experiments/Stage36StorageGovernanceFix08/evidence/budget_negative_tests/cases/N21l_real_root_compositions_without_approval_blocked/parsed_result.json",
+  "events_status_file": "experiments/Stage36StorageGovernanceFix08/evidence/budget_negative_tests/cases/N21l_real_root_compositions_without_approval_blocked/events_status.json",
+  "run_evidence_dir": null,
+  "recorded_at_utc": "2026-12-22T13:52:37.157Z"
+}

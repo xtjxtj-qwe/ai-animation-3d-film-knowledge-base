@@ -1,0 +1,18 @@
+{
+  "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+  "case_id": "L10_shared_ledger_path_is_project_root_not_runtime",
+  "description": "Context-level ledger path check: real worktree resolves ledger under shared G project root, never under worktree RuntimeRoot",
+  "status": "PASS",
+  "passed": true,
+  "checks": {
+    "real_worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08",
+    "real_project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+    "real_runtime_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.storage-governance-runtime",
+    "resolved_ledger_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.storage-governance-shared\\approval-ledger",
+    "under_project_root": true,
+    "under_runtime_root": false,
+    "relative_path": ".storage-governance-shared/approval-ledger"
+  },
+  "failures": null,
+  "recorded_at_utc": "2026-12-22T13:48:08.138Z"
+}

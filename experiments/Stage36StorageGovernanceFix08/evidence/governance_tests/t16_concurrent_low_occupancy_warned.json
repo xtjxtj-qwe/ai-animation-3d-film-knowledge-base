@@ -1,0 +1,116 @@
+{
+  "schema": "stage36.storage_governance.preflight.v2",
+  "generated_at_utc": "2026-12-22T14:08:50.701Z",
+  "operation": "t16-concurrent-low",
+  "run_id": null,
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\concurrent-fixture\\project",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\concurrent-fixture\\project",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\concurrent-fixture\\project",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\concurrent-fixture\\policy.json",
+  "policy_version": "4.0.0",
+  "budget_policy_version": "4.0.0",
+  "controlled_fixture": true,
+  "budgets": {
+    "project_root_warning_bytes": 3200000000,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 1000000000,
+    "units": "decimal bytes"
+  },
+  "high_occupancy": false,
+  "budget_decision": {
+    "operation": "t16-concurrent-low",
+    "budget_profile": "READ_ONLY",
+    "required_budget_profile": null,
+    "budget_policy_version": "4.0.0",
+    "budget_method": "fixed",
+    "high_occupancy": false,
+    "expected_additional_bytes": 0,
+    "safety_margin_bytes": 8388608,
+    "min_safety_margin_bytes": 8388608,
+    "project_root_current_bytes": 599,
+    "project_root_projected_bytes": 8389207,
+    "worktree_current_bytes": 599,
+    "worktree_projected_bytes": 8389207,
+    "g_free_bytes": 26808070144,
+    "g_free_after_projection_bytes": 26799681536,
+    "budget_decision": "OK",
+    "blockers": [],
+    "warnings": [
+      "active_concurrent_run_detected_low_occupancy_allowed: count=1"
+    ],
+    "render_inputs": null,
+    "components": {
+      "method": "fixed_template",
+      "template_default_expected_additional_bytes": 1048576,
+      "min_expected_additional_bytes": 0,
+      "max_expected_additional_bytes": null,
+      "template_high_occupancy": false
+    },
+    "approval": null,
+    "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+  },
+  "approved_run_directory_limit_bytes": null,
+  "approved_run_directory_limit_source": null,
+  "approved_run_directory_limit_approval_id": null,
+  "expected": {
+    "expected_additional_bytes": 0,
+    "safety_margin_bytes": 8388608,
+    "expected_total_additional_bytes": 8388608,
+    "estimated_frames": null,
+    "estimated_cache_bytes": null,
+    "estimated_temp_bytes": null,
+    "budget_profile": "READ_ONLY"
+  },
+  "sizes": {
+    "project_root_bytes": 599,
+    "project_root_files": 2,
+    "worktree_bytes": 599,
+    "worktree_files": 2,
+    "warning_headroom_bytes": 3199999401,
+    "hard_headroom_bytes": 3499999401
+  },
+  "projected": {
+    "project_root_bytes": 8389207,
+    "worktree_bytes": 8389207,
+    "g_free_after_bytes": 26799681536,
+    "projected_warning_crossed": false,
+    "projected_hard_crossed": false,
+    "projected_worktree_hard_crossed": false
+  },
+  "g_free": {
+    "allowed_drive": "G:",
+    "free_bytes": 26808070144,
+    "min_required_bytes": 1000000000,
+    "projected_free_after_bytes": 26799681536,
+    "ok": true
+  },
+  "concurrent_active_runs": [
+    {
+      "run_id": "existing-live",
+      "pid": 12724,
+      "operation": "fixture-holder",
+      "started_utc": "2026-12-22T14:08:50.476Z",
+      "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\governance-tests\\concurrent-fixture\\project\\.storage-governance-runtime\\active-runs\\existing-live.json"
+    }
+  ],
+  "checks": {
+    "path_inside_project": true,
+    "path_on_allowed_drive": true,
+    "budget_valid": true,
+    "budget_policy_version_current": true,
+    "g_free_ok": true,
+    "current_root_below_warning": true,
+    "current_root_below_hard": true,
+    "current_worktree_below_hard": true,
+    "projected_root_below_hard": true,
+    "projected_worktree_below_hard": true,
+    "no_blocking_concurrent_run": true
+  },
+  "warnings": [
+    "active_concurrent_run_detected_low_occupancy_allowed: count=1"
+  ],
+  "blockers": [],
+  "decision": "OK",
+  "exit_code": 0
+}

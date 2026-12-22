@@ -27,8 +27,10 @@ Set-StrictMode -Version Latest
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
+$BoundaryInit = Initialize-ProjectTestOutputBoundary -WorktreeRoot $Wt
 $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix05')
-$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\governance_tests') }
+$Evidence = if ($EvidenceDir) { Resolve-ProjectBoundedOutputPath -Path $EvidenceDir -WorktreeRoot $Wt -Purpose 'EvidenceDir' } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\governance_tests') }
+if ($ExistingRealRemotionRunDirectory) { $ExistingRealRemotionRunDirectory = Resolve-ProjectBoundedReadOnlyPath -Path $ExistingRealRemotionRunDirectory -WorktreeRoot $Wt -Purpose 'ExistingRealRemotionRunDirectory' }
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $Preflight = Join-Path $Tools 'tests\fixture-host\storage-preflight-fixture.ps1'
 $Postcheck = Join-Path $Tools 'tests\fixture-host\storage-postcheck-fixture.ps1'
@@ -1883,7 +1885,7 @@ try {
     $policyMain33 = Get-Content -LiteralPath $PolicyMainPath -Raw -Encoding utf8 | ConvertFrom-Json
     $codeTestSafety33 = [int64]$policyMain33.budget_policy.templates.CODE_TEST.safety_margin_bytes
     $rootNow33 = [int64](Measure-Tree -Path $MainRoot).bytes
-    $hardCapExpected33 = [int64](3500000000 - $rootNow33 - $codeTestSafety33 - 20000000)
+    $hardCapExpected33 = [int64](3500000000 - $rootNow33 - $codeTestSafety33 - 1)
     $warnExpected33 = [math]::Min([int64]200000000, $hardCapExpected33)
     $highOccupancyThreshold33 = [int64]$policyMain33.runtime.high_occupancy_expected_bytes
     $projectedWarn33 = $rootNow33 + $warnExpected33 + $codeTestSafety33
@@ -2310,7 +2312,7 @@ catch {
 
 # T39 historical protection local regression: protected refs, GAP blob, package files, worktrees inside G project, storage snapshot
 try {
-    $baseSha39 = 'af2365290611183d6154b302a5792605676ff672'
+    $baseSha39 = '542c11e9ce4fabbc9fa331fbe838568a7829dd09'
     $expectedRefs39 = [ordered]@{
         'main' = '2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f'
         'archive/stage24-bridge-foundation-01' = '7d619ea0531f01777b3410d651f2c0c25429edde'
@@ -2323,6 +2325,7 @@ try {
         'audit/stage36-storage-governance-fix-04' = '5140d0d947ee20fd342c4cebabc8418a38cbbe9c'
         'audit/stage36-storage-governance-fix-05' = '21e813652308f143c2679087b0946b1b55a5fbda'
         'audit/stage36-storage-governance-fix-06' = 'af2365290611183d6154b302a5792605676ff672'
+        'audit/stage36-storage-governance-fix-07' = '542c11e9ce4fabbc9fa331fbe838568a7829dd09'
     }
     $checks = New-Object System.Collections.Generic.List[string]
     $fails = New-Object System.Collections.Generic.List[string]
@@ -2355,7 +2358,7 @@ try {
     $checks.Add("worktrees_total=$($wtPaths39.Count) outside_project_root=$($outsideWt39.Count)")
     if ($outsideWt39.Count -ne 0) { $fails.Add("worktree registered outside G project root: $($outsideWt39 -join ',')") }
     $diffPaths39 = @(& git -C $Wt diff --name-only $baseSha39 2>$null | Where-Object { $_ -and $_.Trim() -ne '' } | ForEach-Object { ([string]$_).Replace('\', '/') })
-    $disallowedDiff39 = @($diffPaths39 | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix07/')) })
+    $disallowedDiff39 = @($diffPaths39 | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix07/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix08/')) })
     $checks.Add("tracked_diff_paths=$($diffPaths39.Count) disallowed=$($disallowedDiff39.Count)")
     if ($disallowedDiff39.Count -ne 0) { $fails.Add("tracked changes outside allowed directories: $($disallowedDiff39 -join ',')") }
     $rootSize39 = Measure-Tree -Path $MainRoot

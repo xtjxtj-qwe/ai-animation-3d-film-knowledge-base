@@ -1,0 +1,51 @@
+{
+  "schema": "stage36.storage_governance.fix07_attack_case.v1",
+  "case_id": "D03_controlled_fixture_plus_project_root",
+  "category": "D_combination",
+  "entry": "storage-preflight.ps1",
+  "description": "ControlledFixture + ProjectRoot combined attack rejected",
+  "status": "PASS",
+  "passed": true,
+  "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+  "child_started": false,
+  "child_started_evidence": {
+    "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D03_controlled_fixture_plus_project_root.marker.txt",
+    "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+    "marker_exists_before": false,
+    "marker_exists_after": false,
+    "child_started": false
+  },
+  "exit_code": 1,
+  "expected_rejection_patterns": [
+    "ControlledFixture|ProjectRoot"
+  ],
+  "rejection_reason": "rejected_before_child_launch",
+  "timed_out": false,
+  "duration_ms": 998.3,
+  "inherited_env_names": [],
+  "invocation": {
+    "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+    "arguments": [
+      "-NoProfile",
+      "-File",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\storage-preflight.ps1",
+      "-Command",
+      "node",
+      "-Arguments",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D03.marker.txt",
+      "5000",
+      "-Operation",
+      "remotion:compositions",
+      "-BudgetProfile",
+      "REMOTION_COMPOSITIONS",
+      "-ControlledFixture",
+      "-ProjectRoot",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\fixture-project"
+    ],
+    "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+  },
+  "stdout_excerpt": "",
+  "stderr_excerpt": "\u001b[31;1mstorage-preflight.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ControlledFixture'.\u001b[0m\r\n",
+  "recorded_at_utc": "2026-12-22T13:55:17.717Z"
+}

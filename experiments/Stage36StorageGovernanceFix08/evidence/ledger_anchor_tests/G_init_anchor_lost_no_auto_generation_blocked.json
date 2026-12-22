@@ -1,0 +1,21 @@
+{
+  "schema": "stage36.storage_governance.fix06_ledger_anchor_case.v1",
+  "case_id": "G_init_anchor_lost_no_auto_generation_blocked",
+  "description": "Loss of external ledger anchor: authorization use fails closed, init refused with existing ledger, no new anchor auto-generated",
+  "status": "PASS",
+  "passed": true,
+  "authorization_rejected": true,
+  "child_started": false,
+  "old_approval_reused": false,
+  "new_empty_ledger_generated": false,
+  "REAL_USER_AUTHENTICATION": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "reason": "approval_ledger_anchor_missing_fail_closed",
+  "recorded_at_utc": "2026-12-22T13:54:18.440Z",
+  "init_error": "approval_replay_ledger_existing_incomplete_refused",
+  "reuse_child_started": false,
+  "first_use_child_started": true,
+  "anchor_still_missing": true,
+  "init_refused": true,
+  "reuse_reason": "approval_ledger_anchor_missing_fail_closed"
+}

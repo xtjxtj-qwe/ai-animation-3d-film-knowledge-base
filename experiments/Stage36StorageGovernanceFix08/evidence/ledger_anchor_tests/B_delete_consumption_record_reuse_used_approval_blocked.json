@@ -1,0 +1,19 @@
+{
+  "schema": "stage36.storage_governance.fix06_ledger_anchor_case.v1",
+  "case_id": "B_delete_consumption_record_reuse_used_approval_blocked",
+  "description": "Deleting consumption record (journal line + markers) still blocks reuse of consumed approval via external witness",
+  "status": "PASS",
+  "passed": true,
+  "authorization_rejected": true,
+  "child_started": false,
+  "old_approval_reused": false,
+  "new_empty_ledger_generated": false,
+  "REAL_USER_AUTHENTICATION": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "reason": "approval_replay_ledger_rollback_detected_fail_closed",
+  "recorded_at_utc": "2026-12-22T13:53:43.095Z",
+  "reuse_reason": "approval_replay_ledger_rollback_detected_fail_closed",
+  "reuse_child_started": false,
+  "reuse_exit_code": 3,
+  "first_use_child_started": true
+}

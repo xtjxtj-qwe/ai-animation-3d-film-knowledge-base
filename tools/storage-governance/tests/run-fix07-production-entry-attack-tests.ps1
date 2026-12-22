@@ -26,11 +26,12 @@ Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot 'fix05-test-helpers.ps1')
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
+$BoundaryInit = Initialize-ProjectTestOutputBoundary -WorktreeRoot $Wt
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $FixtureHost = Join-Path $Tools 'tests\fixture-host'
 $StubChild = Join-Path $Tools 'tests\fixtures\stub-write-file.js'
 $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix07')
-$Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\production_entry_attack_tests') }
+$Evidence = if ($EvidenceDir) { Resolve-ProjectBoundedOutputPath -Path $EvidenceDir -WorktreeRoot $Wt -Purpose 'EvidenceDir' } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\production_entry_attack_tests') }
 $TestRoot = Join-Path $Wt '.tasktmp\fix07-production-entry-attack-tests'
 $PwshPath = (Get-Process -Id $PID).Path
 $NodePath = (Get-Command node -ErrorAction Stop).Source

@@ -1,0 +1,53 @@
+{
+  "id": "T28",
+  "name": "Target exits leaving detached grandchild: guard detects, terminates lingering child and records evidence",
+  "classification": "CONTROLLED_FIXTURE_STUB_REAL_GUARD_DESCENDANT",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=0 status=COMPLETED_WITH_WARNING detached_pid=25680 alive_after=False lingering_detected=True all_terminated=True"
+  ],
+  "failures": [],
+  "details": {
+    "exit_code": 0,
+    "status": "COMPLETED_WITH_WARNING",
+    "detached_pid": 25680,
+    "detached_alive_after": false,
+    "lingering_children": {
+      "detected": true,
+      "count": 1,
+      "processes_before_kill": [
+        {
+          "pid": 25680,
+          "parent_pid": 14440,
+          "name": "node.exe",
+          "command_line": "\"C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe\" -e \"console.log(\\\"detached-child-started\\\"); setInterval(()=>{},1000);\""
+        }
+      ],
+      "termination_duration_ms": 510.71,
+      "alive_after_kill": [],
+      "all_terminated": true,
+      "disposition": "lingering_descendants_terminated_after_target_exit"
+    },
+    "event_types": [
+      "guard_initialized",
+      "env_applied",
+      "child_launching",
+      "child_started",
+      "tick",
+      "tick",
+      "lingering_children_detected",
+      "lingering_children_terminated",
+      "run_finished"
+    ]
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t28-detached-child/run.json",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t28-detached-child/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t28-detached-child/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t28-detached-child/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/runs/t28-detached-child/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix08/evidence/governance_tests/t28_detached_lingering_child.json"
+  ],
+  "recorded_at_utc": "2026-12-22T14:09:29.634Z"
+}

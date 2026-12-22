@@ -21,12 +21,14 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot '..\lib\StorageGuard.Common.ps1')
+. (Join-Path $PSScriptRoot 'StorageGuard.TestOutputBoundary.ps1')
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
+$BoundaryInit = Initialize-ProjectTestOutputBoundary -WorktreeRoot $Wt
 $Delivery = Join-Path $Wt 'experiments\Stage36StorageGovernanceFix07'
 $ToolsRoot = Join-Path $Wt 'tools\storage-governance'
 $ManifestRel = 'experiments/Stage36StorageGovernanceFix07/EVIDENCE_MANIFEST.json'
-$Manifest = if ($ManifestPath) { Get-NormalizedFullPath $ManifestPath } else { Get-NormalizedFullPath (Join-Path $Wt $ManifestRel) }
+$Manifest = if ($ManifestPath) { Resolve-ProjectBoundedOutputPath -Path $ManifestPath -WorktreeRoot $Wt -Purpose 'ManifestPath' } else { Get-NormalizedFullPath (Join-Path $Wt $ManifestRel) }
 
 function Get-RelPathFromWorktree {
     param([Parameter(Mandatory)][string]$FullPath)

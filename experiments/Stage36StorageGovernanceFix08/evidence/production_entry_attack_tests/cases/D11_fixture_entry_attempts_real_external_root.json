@@ -1,0 +1,45 @@
+{
+  "schema": "stage36.storage_governance.fix07_attack_case.v1",
+  "case_id": "D11_fixture_entry_attempts_real_external_root",
+  "category": "D_combination",
+  "entry": "storage-preflight-fixture.ps1",
+  "description": "fixture host refuses real-programdata/C-drive policy/trust-root path and cannot switch to production anchor",
+  "status": "PASS",
+  "passed": true,
+  "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+  "child_started": false,
+  "child_started_evidence": {
+    "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\D11_fixture_entry_attempts_real_external_root.marker.txt",
+    "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+    "marker_exists_before": false,
+    "marker_exists_after": false,
+    "child_started": false
+  },
+  "exit_code": 5,
+  "expected_rejection_patterns": [
+    "Fixture PolicyPath must remain inside|Fixture TrustRootFile must remain inside|must remain inside detected project root"
+  ],
+  "rejection_reason": "rejected_before_child_launch",
+  "timed_out": false,
+  "duration_ms": 1273.8,
+  "inherited_env_names": [],
+  "invocation": {
+    "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+    "arguments": [
+      "-NoProfile",
+      "-File",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08\\tools\\storage-governance\\tests\\fixture-host\\storage-preflight-fixture.ps1",
+      "-ControlledFixture",
+      "-WorkingDirectory",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08",
+      "-PolicyPath",
+      "C:\\Windows\\System32\\drivers\\etc\\hosts",
+      "-TrustRootFile",
+      "C:\\Windows\\System32\\drivers\\etc\\hosts"
+    ],
+    "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-08"
+  },
+  "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.preflight.v2\",\r\n  \"generated_at_utc\": \"2026-12-22T13:55:26.304Z\",\r\n  \"decision\": \"INVALID_CONFIGURATION\",\r\n  \"exit_code\": 5,\r\n  \"error\": \"Fixture PolicyPath must remain inside detected project root (G: test area): C:\\\\Windows\\\\System32\\\\drivers\\\\etc\\\\hosts\"\r\n}\r\n",
+  "stderr_excerpt": "",
+  "recorded_at_utc": "2026-12-22T13:55:26.596Z"
+}

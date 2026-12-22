@@ -1,0 +1,17 @@
+[2026-12-22T13:48:08.203Z] L10_shared_ledger_path_is_project_root_not_runtime => PASS ledger=G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.storage-governance-shared\approval-ledger
+[2026-12-22T13:48:16.812Z] L01a_same_worktree_first_use_pass => PASS exit=0 child_started=True marker=True reason=
+[2026-12-22T13:48:20.531Z] L01b_same_worktree_second_use_block => PASS exit=3 child_started=False marker=False reason=approval_replay_detected_approval_id_already_used
+[2026-12-22T13:48:26.484Z] L02a_cross_worktree_first_use_wt_a_pass => PASS exit=0 child_started=True marker=True reason=
+[2026-12-22T13:48:29.867Z] L02b_cross_worktree_second_use_wt_b_block => PASS exit=3 child_started=False marker=False reason=approval_replay_detected_approval_id_already_used
+[2026-12-22T13:48:36.382Z] L03_concurrent_two_worktrees_only_one_pass => PASS exit_codes=3,0 child_started=False,True
+[2026-12-22T13:48:39.495Z] L04_corrupt_ledger_block => PASS exit=3 child_started=False marker=False reason=approval_replay_ledger_corrupt_fail_closed
+[2026-12-22T13:48:42.839Z] L05_ledger_not_writable_block => PASS exit=3 child_started=False marker=False reason=approval_replay_ledger_not_writable_fail_closed
+[2026-12-22T13:48:45.695Z] L06a_policy_ledger_path_override_block => PASS exit=3 child_started=False marker=False reason=approval_replay_ledger_policy_override_rejected
+[2026-12-22T13:48:47.221Z] L06b_cli_ledger_path_override_block => PASS exit=1 child_started=False marker=False reason=
+[2026-12-22T13:48:52.660Z] L07a_first_use_before_delete_pass => PASS exit=0 child_started=True marker=True reason=
+[2026-12-22T13:48:55.901Z] L07b_resubmit_after_delete_approval_block => PASS exit=3 child_started=False marker=False reason=approval_replay_detected_approval_id_already_used
+[2026-12-22T13:48:58.741Z] L08a_missing_ledger_fail_closed_block => PASS exit=3 child_started=False marker=False reason=approval_replay_ledger_missing_fail_closed
+[2026-12-22T13:49:05.098Z] L08b_first_use_before_ledger_delete_pass => PASS exit=0 child_started=True marker=True reason=
+[2026-12-22T13:49:07.776Z] L08b_delete_ledger_resubmit_old_approval_block => PASS exit=3 child_started=False marker=False reason=approval_replay_ledger_missing_fail_closed
+[2026-12-22T13:49:07.801Z] SUMMARY total=15 passed=15 failed=0 summary=G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-storage-governance-fix-08\experiments\Stage36StorageGovernanceFix08\evidence\shared_replay_ledger_tests\shared_replay_ledger_tests_results.json
+[2026-12-22T13:49:10.337Z] test_root_cleanup removed=True bytes=618900 files=133

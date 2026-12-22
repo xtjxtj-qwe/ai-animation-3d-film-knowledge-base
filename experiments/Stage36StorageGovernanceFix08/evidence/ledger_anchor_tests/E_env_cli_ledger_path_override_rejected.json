@@ -1,0 +1,22 @@
+{
+  "schema": "stage36.storage_governance.fix06_ledger_anchor_case.v1",
+  "case_id": "E_env_cli_ledger_path_override_rejected",
+  "description": "Env/CLI attempts to point to another ledger path do not bypass fixed shared ledger; old approval reuse blocked",
+  "status": "PASS",
+  "passed": true,
+  "authorization_rejected": true,
+  "child_started": false,
+  "old_approval_reused": false,
+  "new_empty_ledger_generated": false,
+  "REAL_USER_AUTHENTICATION": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "reason": "approval_replay_detected_approval_id_already_used",
+  "recorded_at_utc": "2026-12-22T13:54:07.769Z",
+  "env_reuse_reason": "approval_replay_detected_approval_id_already_used",
+  "cli_stderr": "\u001b[31;1mrun-remotion-fixture.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'ReplayLedgerProjectSubdir'.\u001b[0m\r\n",
+  "first_use_child_started": true,
+  "cli_child_started": false,
+  "env_reuse_child_started": false,
+  "evil_dir_file_count": 0,
+  "cli_exit_code": 1
+}

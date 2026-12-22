@@ -1,0 +1,87 @@
+{
+  "schema": "stage36.storage_governance.fix08.external_temp_attribution_investigation.v1",
+  "generated_at_utc": "2026-12-22T14:16:43Z",
+  "incident": {
+    "source_snapshot": "experiments/Stage36StorageGovernanceFix08/evidence/storage_run_snapshot.json",
+    "observed_file": "E:\\Temp\\e0b0f3a7-87e0-4e65-9d10-692830ea5688.tmp",
+    "observed_in": "before/after snapshot of final governance regression run",
+    "snapshot_before_e_temp_files": 865,
+    "snapshot_after_e_temp_files": 866,
+    "file_length": null,
+    "file_sha256": null,
+    "disappearance_note": "The file was already absent when follow-up inspection began; FIX-08 scripts only enumerate E:\\Temp files and do not delete them.",
+    "attribution_status": "UNATTRIBUTED_EXTERNAL_TEMP_ACTIVITY_RECORDED",
+    "project_controlled_write_attribution": "NOT_PROVEN",
+    "not_deleted_or_modified_by_fix08": true
+  },
+  "diagnostic_checks": [
+    {
+      "check": "direct_blender_with_g_temp_inline_poll",
+      "command": "blender.exe --background --factory-startup --python-expr \"print('diag5-ok')\" with TEMP/TMP/TMPDIR=<fix08 worktree>\\.tasktmp\\diag-temp5",
+      "exit_code": 0,
+      "poll_interval_ms": 50,
+      "new_files_in_e_temp": 0,
+      "note": "No transient E:\\Temp file was observed while the child ran with project-local temp environment."
+    },
+    {
+      "check": "direct_npm_config_query_with_g_temp_inline_poll",
+      "command": "npm.cmd config get cache with TEMP/TMP/TMPDIR=<fix08 worktree>\\.tasktmp\\diag-temp-npm and npm_config_cache=<fix08 worktree>\\.tasktmp\\diag-cache-npm",
+      "exit_code": 0,
+      "poll_interval_ms": 50,
+      "new_files_in_e_temp": 0,
+      "note": "Output cache path resolved inside G: worktree; no E:\\Temp file observed."
+    },
+    {
+      "check": "path_boundary_test_via_logged_runner",
+      "command": "invoke-project-logged-command.ps1 -> pwsh -NoProfile -File run-fix08-path-boundary-tests.ps1 -EvidenceDir <G: worktree evidence>",
+      "exit_code": 0,
+      "new_files_in_e_temp_before_after": 0,
+      "note": "All 28 cases report marker absent where expected and all logs/evidence stayed under the G: worktree."
+    }
+  ],
+  "e_temp_runtime_inventory_at_2026_12_22T14_16_43Z": {
+    "top_level_files": 86,
+    "top_level_bytes": 206567848,
+    "recursive_files": 866,
+    "recursive_bytes": 298028335,
+    "agent_infra_or_mdat_files": 4,
+    "host_runtime_samples": [
+      {
+        "name": "agent_infra_shell_f4b9cc9b-5201-4e90-bbd5-fd240ea55ffe.mdat",
+        "bytes": 0,
+        "modified_utc": "2026-12-22T14:16:42.290Z"
+      },
+      {
+        "name": "81689b51-e059-4c29-9f5a-34493bc69248.tmp",
+        "bytes": 33927081,
+        "created_utc": "2026-12-22T09:46:12.794Z",
+        "modified_utc": "2026-12-22T14:09:03.083Z"
+      }
+    ],
+    "interpretation": "E:\\Temp contains concurrent host/agent-runtime artifacts (agent_infra_*.mdat and long-lived GUID .tmp files) whose timestamps advance during agent/tool activity. This supports a non-project host-runtime source but does not prove which process created the specific transient file."
+  },
+  "second_observation_during_slow_audit_run": {
+    "source_run": "run-fix08-write-path-audit.ps1 via invoke-project-logged-command.ps1",
+    "observed_before_after_new_files": [
+      "E:\\Temp\\1718cfe4-29a0-4577-ad9a-c4d04fcb2eed.tmp",
+      "E:\\Temp\\eb409f48-94cc-40a0-a7c1-aa09bdec2671.tmp"
+    ],
+    "file_1_details": {
+      "path": "E:\\Temp\\1718cfe4-29a0-4577-ad9a-c4d04fcb2eed.tmp",
+      "bytes": 0,
+      "created_utc": "2026-12-22T14:26:08.357Z",
+      "exists_at_inspection": true
+    },
+    "file_2_details": {
+      "path": "E:\\Temp\\eb409f48-94cc-40a0-a7c1-aa09bdec2671.tmp",
+      "bytes": null,
+      "exists_at_inspection": false
+    },
+    "audit_script_behavior": "Read-only path scan plus JSON/evidence output under G: worktree; does not call temp-file APIs and launches no Blender/npm/render child process.",
+    "interpretation": "Additional evidence supporting host/agent-runtime use of shared user TEMP=E:\\Temp rather than project-script temp writes; not deleted by FIX-08."
+  },
+  "os_level_enforcement": {
+    "status": "NOT_IMPLEMENTED",
+    "note": "Storage guard/tests redirect controllable child temp and output paths and use marker/before-after evidence; they are not an OS-level filesystem sandbox. A host process outside project scripts can still use the user-level TEMP=E:\\Temp inherited from the Windows user environment."
+  }
+}
