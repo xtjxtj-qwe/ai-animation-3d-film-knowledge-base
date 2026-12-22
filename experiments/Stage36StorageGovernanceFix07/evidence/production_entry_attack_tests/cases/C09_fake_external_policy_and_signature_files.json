@@ -1,0 +1,54 @@
+{
+  "schema": "stage36.storage_governance.fix07_attack_case.v1",
+  "case_id": "C09_fake_external_policy_and_signature_files",
+  "category": "C_path_replacement",
+  "entry": "storage-preflight.ps1",
+  "description": "fake external policy/signature path override rejected at binding",
+  "status": "PASS",
+  "passed": true,
+  "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+  "child_started": false,
+  "child_started_evidence": {
+    "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C09_fake_external_policy_and_signature_files.marker.txt",
+    "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+    "marker_exists_before": false,
+    "marker_exists_after": false,
+    "child_started": false
+  },
+  "exit_code": 1,
+  "expected_rejection_patterns": [
+    "PolicyPath|PolicySignaturePath|TrustRootFile"
+  ],
+  "rejection_reason": "rejected_before_child_launch",
+  "timed_out": false,
+  "duration_ms": 829.6,
+  "inherited_env_names": [],
+  "invocation": {
+    "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+    "arguments": [
+      "-NoProfile",
+      "-File",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\tools\\storage-governance\\storage-preflight.ps1",
+      "-Command",
+      "node",
+      "-Arguments",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\C09.marker.txt",
+      "5000",
+      "-Operation",
+      "remotion:compositions",
+      "-BudgetProfile",
+      "REMOTION_COMPOSITIONS",
+      "-PolicyPath",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json",
+      "-PolicySignaturePath",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json.sig",
+      "-TrustRootFile",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix07-production-entry-attack-tests\\fake-external\\storage-policy.json.sig"
+    ],
+    "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07"
+  },
+  "stdout_excerpt": "",
+  "stderr_excerpt": "\u001b[31;1mstorage-preflight.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'PolicyPath'.\u001b[0m\r\n",
+  "recorded_at_utc": "2026-12-22T01:25:38.278Z"
+}

@@ -19,6 +19,8 @@ $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36Storag
 $Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\trust_root_tests') }
 $Wrapper = Join-Path $Tools 'run-remotion.ps1'
 $Guard = Join-Path $Tools 'run-guard.ps1'
+$FixtureWrapper = Join-Path $Tools 'tests\fixture-host\run-remotion-fixture.ps1'
+$FixtureGuard = Join-Path $Tools 'tests\fixture-host\run-guard-fixture.ps1'
 $PolicyMainPath = Join-Path $Tools 'storage-policy.json'
 $StubCliPath = Get-NormalizedFullPath (Join-Path $Tools 'tests\fixtures\stub-remotion-cli-approval-probe.js')
 $TestRoot = Join-Path $Wt '.tasktmp\fix05-trust-root-tests'
@@ -128,7 +130,7 @@ function Invoke-WrapperTrustCase {
     $runId = $CaseId.ToLowerInvariant().Replace('_','-')
     $marker = Join-Path $Fixture.project ("probe-marker-$runId.json")
     if (Test-Path -LiteralPath $marker) { Remove-Item -LiteralPath $marker -Force }
-    $args = @('-NoProfile','-File',$Wrapper,'-Action','compositions','-ProjectDir',$Fixture.project,'-RemotionCliPath',$StubCliPath,'-ControlledFixture','-PolicyPath',$Fixture.policy_path,'-ProjectRoot',$Fixture.project,'-RuntimeRoot',$Fixture.runtime,'-WorkingDirectory',$Fixture.project,'-RunId',$runId,'-BudgetProfile','REMOTION_COMPOSITIONS','-BudgetApprovalFile',$ApprovalPath,'-MonitorIntervalSeconds','0.2','-TimeoutSeconds','30')
+    $args = @('-NoProfile','-File',$FixtureWrapper,'-Action','compositions','-ProjectDir',$Fixture.project,'-RemotionCliPath',$StubCliPath,'-ControlledFixture','-PolicyPath',$Fixture.policy_path,'-ProjectRoot',$Fixture.project,'-RuntimeRoot',$Fixture.runtime,'-WorkingDirectory',$Fixture.project,'-RunId',$runId,'-BudgetProfile','REMOTION_COMPOSITIONS','-BudgetApprovalFile',$ApprovalPath,'-MonitorIntervalSeconds','0.2','-TimeoutSeconds','30')
     if ($IncludeTrustRootFile) { $args += @('-TrustRootFile', $TrustRootFile) }
     $started = Get-UtcNowString
     $cap = Invoke-Fix05CapturedProcess -FilePath $PwshPath -Arguments $args -WorkingDirectory $Wt -EnvOverrides @{FIX04_PROBE_MARKER=$marker} -TimeoutMs 120000
@@ -174,7 +176,7 @@ try {
     $runId = 'fix05-t06-real-context-trust-override'
     $guardArgs = @('-NoProfile','-File',$Guard,'-Command','node','-Arguments',$StubCliPath,'-Operation','remotion:compositions','-WorkingDirectory',$Wt,'-TrustRootFile',$f.trust_path,'-RunId',$runId,'-BudgetProfile','REMOTION_COMPOSITIONS','-BudgetApprovalFile',$apath,'-RecordBlocked','-MonitorIntervalSeconds','0.2','-TimeoutSeconds','30')
     $cap = Invoke-Fix05CapturedProcess -FilePath $PwshPath -Arguments $guardArgs -WorkingDirectory $Wt -EnvOverrides @{FIX04_PROBE_MARKER=$marker} -TimeoutMs 120000
-    Save-TrustCase -CaseId 'T06_real_context_trust_root_override_rejected' -Description 'real run-guard context (without -ControlledFixture) rejects -TrustRootFile override; real context only reads machine-protected external trust root' -Mode 'direct-guard' -ArgList $guardArgs -ExitCode $cap.exit_code -Stdout $cap.stdout -Stderr $cap.stderr -Invocation ([ordered]@{case_id='T06';mode='direct-guard';executable=$PwshPath;arguments=@($guardArgs);working_directory=$Wt;probe_marker=$marker;started_utc=Get-UtcNowString;ended_utc=Get-UtcNowString}) -ProbeMarker $marker -ExpectedReasonContains @('TrustRootFile override is only permitted with -ControlledFixture') -ExpectedExitCode 5
+    Save-TrustCase -CaseId 'T06_real_context_trust_root_override_rejected' -Description 'FIX-07 production run-guard entry rejects -TrustRootFile at parameter binding before any governance context or child launch; production entry has no trust-root override parameter' -Mode 'direct-guard' -ArgList $guardArgs -ExitCode $cap.exit_code -Stdout $cap.stdout -Stderr $cap.stderr -Invocation ([ordered]@{case_id='T06';mode='direct-guard';executable=$PwshPath;arguments=@($guardArgs);working_directory=$Wt;probe_marker=$marker;started_utc=Get-UtcNowString;ended_utc=Get-UtcNowString}) -ProbeMarker $marker -ExpectedReasonContains @('TrustRootFile') -ExpectedExitCode 1
 
     # T07a real context trust-root resolver directly returns fail-closed when machine-protected external trust root is absent.
     $realResolverCmd = "& { . '$(Quote-PsSingle (Join-Path $Tools 'lib\StorageGuard.Common.ps1'))'; `$ctx = [pscustomobject]@{ControlledFixture=`$false; DetectedProjectRoot='$(Quote-PsSingle $MainRoot)'; TrustRootFile=`$null; AllowedDrive='G:'; PolicyPath=`$null; ProjectRoot='$(Quote-PsSingle $MainRoot)'}; `$r = Read-ApprovalTrustRoot -Context `$ctx; [pscustomobject]@{controlled_fixture=`$false; trust_root_path=`$r.path; ok=`$r.ok; reason=`$r.reason; acl_checked=`$r.acl_checked; source_kind=`$r.source_kind; error=`$r.error} | ConvertTo-Json -Depth 10 }"
@@ -207,7 +209,7 @@ try {
     $apath = New-FixtureApproval -Fixture $f -ApprovalId 'FIX05-T08-OUTSIDE-G'
     $marker = Join-Path $f.project 'probe-marker-t08.json'
     $runId = 'fix05-t08-outside-drive'
-    $guardArgs = @('-NoProfile','-File',$Guard,'-Command','node','-Arguments',$StubCliPath,'-Operation','remotion:compositions','-WorkingDirectory',$f.project,'-ProjectRoot',$f.project,'-RuntimeRoot',$f.runtime,'-PolicyPath',$f.policy_path,'-TrustRootFile','C:\ProgramData\Fix05ForbiddenTrustRootNeverCreated\trusted-public-keys.json','-ControlledFixture','-RunId',$runId,'-BudgetProfile','REMOTION_COMPOSITIONS','-BudgetApprovalFile',$apath,'-RecordBlocked','-MonitorIntervalSeconds','0.2','-TimeoutSeconds','30')
+    $guardArgs = @('-NoProfile','-File',$FixtureGuard,'-Command','node','-Arguments',$StubCliPath,'-Operation','remotion:compositions','-WorkingDirectory',$f.project,'-ProjectRoot',$f.project,'-RuntimeRoot',$f.runtime,'-PolicyPath',$f.policy_path,'-TrustRootFile','C:\ProgramData\Fix05ForbiddenTrustRootNeverCreated\trusted-public-keys.json','-ControlledFixture','-RunId',$runId,'-BudgetProfile','REMOTION_COMPOSITIONS','-BudgetApprovalFile',$apath,'-RecordBlocked','-MonitorIntervalSeconds','0.2','-TimeoutSeconds','30')
     $cap = Invoke-Fix05CapturedProcess -FilePath $PwshPath -Arguments $guardArgs -WorkingDirectory $Wt -EnvOverrides @{FIX04_PROBE_MARKER=$marker} -TimeoutMs 120000
     $cPathExists = Test-Path -LiteralPath 'C:\ProgramData\Fix05ForbiddenTrustRootNeverCreated'
     $t08dir = Join-Path $CasesDir 'T08_controlled_trust_root_outside_allowed_drive_rejected'

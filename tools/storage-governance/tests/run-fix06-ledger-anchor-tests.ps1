@@ -14,7 +14,7 @@ Set-StrictMode -Version Latest
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
 $Tools = Join-Path $Wt 'tools\storage-governance'
-$Wrapper = Join-Path $Tools 'run-remotion.ps1'
+$Wrapper = Join-Path $Tools 'tests\fixture-host\run-remotion-fixture.ps1'
 $PolicyMainPath = Join-Path $Tools 'storage-policy.json'
 $StubCliPath = Get-NormalizedFullPath (Join-Path $Tools 'tests\fixtures\stub-remotion-cli-approval-probe.js')
 $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix06')

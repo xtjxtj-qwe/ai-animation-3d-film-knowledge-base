@@ -23,16 +23,17 @@ $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot '..\lib\StorageGuard.Common.ps1')
 . (Join-Path $PSScriptRoot 'fix05-test-helpers.ps1')
+. (Join-Path $PSScriptRoot 'fixture-host\StorageGuard.FixtureContext.ps1')
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
 $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix05')
 $Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\governance_tests') }
 $Tools = Join-Path $Wt 'tools\storage-governance'
-$Preflight = Join-Path $Tools 'storage-preflight.ps1'
-$Postcheck = Join-Path $Tools 'storage-postcheck.ps1'
-$Guard = Join-Path $Tools 'run-guard.ps1'
-$Wrapper = Join-Path $Tools 'run-remotion.ps1'
+$Preflight = Join-Path $Tools 'tests\fixture-host\storage-preflight-fixture.ps1'
+$Postcheck = Join-Path $Tools 'tests\fixture-host\storage-postcheck-fixture.ps1'
+$Guard = Join-Path $Tools 'tests\fixture-host\run-guard-fixture.ps1'
+$Wrapper = Join-Path $Tools 'tests\fixture-host\run-remotion-fixture.ps1'
 $Fixtures = Join-Path $Tools 'tests\fixtures'
 $StubPrintEnv = Join-Path $Fixtures 'stub-print-env.js'
 $StubFail = Join-Path $Fixtures 'stub-fail.js'
@@ -1302,7 +1303,7 @@ try {
     # non-controlled context flag so dynamic non-G drive coverage can be
     # verified without provisioning the real external trust anchor. No guard
     # child is launched from this context here.
-    $mainCtx = Get-GovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath -ControlledFixture
+    $mainCtx = Get-FixtureGovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath
     $mainCtx.ControlledFixture = $false
     $spec = New-ExternalWatchSpec -Context $mainCtx -OriginalEnv $HarnessEnvSnapshot -AttributionTerms @($Wt, $MainRoot)
     $since = $HarnessStartUtc.AddSeconds(-1)
@@ -1434,7 +1435,7 @@ catch {
 try {
     # Read-only dynamic drive spec inspection (same payload-only inspection
     # context as T18; no child launch and no write to non-G drives).
-    $mainCtx = Get-GovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath -ControlledFixture
+    $mainCtx = Get-FixtureGovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath
     $mainCtx.ControlledFixture = $false
     $spec21 = New-ExternalWatchSpec -Context $mainCtx -OriginalEnv $HarnessEnvSnapshot -AttributionTerms @($Wt, $MainRoot)
     $actual21 = @(Get-ActualNonAllowedDriveRoots -AllowedDrive $mainCtx.AllowedDrive)
@@ -1834,7 +1835,7 @@ catch {
 
 # T32 budget templates present and complete budget_decision fields
 try {
-    $mainCtx32 = Get-GovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath -ControlledFixture
+    $mainCtx32 = Get-FixtureGovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath
     $fx32 = New-FixtureProject -Name 'budget-template-fixture'
     $rt32 = Join-Path $fx32.project '.storage-governance-runtime'
     $expectedTemplates = @('READ_ONLY', 'CODE_TEST', 'SMALL_RENDER', 'MEDIUM_RENDER', 'LARGE_RENDER', 'BLENDER_RENDER', 'REMOTION_RENDER', 'REMOTION_COMPOSITIONS', 'DEPENDENCY_OPERATION')
@@ -2309,7 +2310,7 @@ catch {
 
 # T39 historical protection local regression: protected refs, GAP blob, package files, worktrees inside G project, storage snapshot
 try {
-    $baseSha39 = '5140d0d947ee20fd342c4cebabc8418a38cbbe9c'
+    $baseSha39 = 'af2365290611183d6154b302a5792605676ff672'
     $expectedRefs39 = [ordered]@{
         'main' = '2e090561c0c7f1ea4c1f14cd3b0c60319aaa615f'
         'archive/stage24-bridge-foundation-01' = '7d619ea0531f01777b3410d651f2c0c25429edde'
@@ -2320,6 +2321,8 @@ try {
         'audit/stage36-storage-governance-fix-02' = '70580ee9ead13c2f7da364aece86361b2f9d8748'
         'audit/stage36-storage-governance-fix-03' = '5808bd7f702c98cbeb4c8938125a445f212261c3'
         'audit/stage36-storage-governance-fix-04' = '5140d0d947ee20fd342c4cebabc8418a38cbbe9c'
+        'audit/stage36-storage-governance-fix-05' = '21e813652308f143c2679087b0946b1b55a5fbda'
+        'audit/stage36-storage-governance-fix-06' = 'af2365290611183d6154b302a5792605676ff672'
     }
     $checks = New-Object System.Collections.Generic.List[string]
     $fails = New-Object System.Collections.Generic.List[string]
@@ -2352,7 +2355,7 @@ try {
     $checks.Add("worktrees_total=$($wtPaths39.Count) outside_project_root=$($outsideWt39.Count)")
     if ($outsideWt39.Count -ne 0) { $fails.Add("worktree registered outside G project root: $($outsideWt39 -join ',')") }
     $diffPaths39 = @(& git -C $Wt diff --name-only $baseSha39 2>$null | Where-Object { $_ -and $_.Trim() -ne '' } | ForEach-Object { ([string]$_).Replace('\', '/') })
-    $disallowedDiff39 = @($diffPaths39 | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix05/')) })
+    $disallowedDiff39 = @($diffPaths39 | Where-Object { -not ($_.StartsWith('tools/storage-governance/') -or $_.StartsWith('experiments/Stage36StorageGovernanceFix07/')) })
     $checks.Add("tracked_diff_paths=$($diffPaths39.Count) disallowed=$($disallowedDiff39.Count)")
     if ($disallowedDiff39.Count -ne 0) { $fails.Add("tracked changes outside allowed directories: $($disallowedDiff39 -join ',')") }
     $rootSize39 = Measure-Tree -Path $MainRoot
@@ -2363,7 +2366,7 @@ try {
     if ($free39 -lt 10000000000) { $fails.Add('G free below 10GB') }
     $ev39 = Join-Path $Evidence 't39_historical_protection_local.json'
     Write-JsonFile -Path $ev39 -Object ([ordered]@{checked_at_utc = (Get-UtcNowString); baseline_sha = $baseSha39; protected_refs = $refResults39; gaps_md = [ordered]@{baseline_blob_sha = $baselineGap39; current_blob_sha = $currentGap39; closed_token_count = $closedGaps39}; package_files = [ordered]@{tracked_count = $pkgList39.Count; baseline_diff = $pkgDiffs39; porcelain_status = $pkgStatus39}; worktrees = [ordered]@{paths = $wtPaths39; outside_project_root = $outsideWt39}; tracked_diff_paths = $diffPaths39; disallowed_diff_paths = $disallowedDiff39; storage = [ordered]@{project_root_bytes = [int64]$rootSize39.bytes; project_root_files = [int64]$rootSize39.files; g_free_bytes = $free39}})
-    Finish-Test 'T39' 'Historical protection: main/Stage24/Stage25/Stage35/dependency-install/fix-01/fix-02/fix-03/fix-04 refs unchanged; GAP blob unchanged; package files unchanged; worktrees inside G project; tracked diff limited to allowed dirs' 'REAL_READ_ONLY_GIT_AND_STORAGE_VERIFICATION' $checks $fails ([ordered]@{baseline_sha = $baseSha39; protected_refs = $refResults39; gaps_md_blob = $currentGap39; closed_gap_token_count = $closedGaps39; package_files_tracked = $pkgList39.Count; worktrees_total = $wtPaths39.Count; worktrees_outside = $outsideWt39.Count; tracked_diff_paths_count = $diffPaths39.Count; disallowed_diff_paths = $disallowedDiff39; project_root_bytes = [int64]$rootSize39.bytes; g_free_bytes = $free39}) @((Get-Rel $ev39))
+    Finish-Test 'T39' 'Historical protection: main/Stage24/Stage25/Stage35/dependency-install/fix-01..fix-06 refs unchanged; GAP blob unchanged; package files unchanged; worktrees inside G project; tracked diff limited to allowed dirs' 'REAL_READ_ONLY_GIT_AND_STORAGE_VERIFICATION' $checks $fails ([ordered]@{baseline_sha = $baseSha39; protected_refs = $refResults39; gaps_md_blob = $currentGap39; closed_gap_token_count = $closedGaps39; package_files_tracked = $pkgList39.Count; worktrees_total = $wtPaths39.Count; worktrees_outside = $outsideWt39.Count; tracked_diff_paths_count = $diffPaths39.Count; disallowed_diff_paths = $disallowedDiff39; project_root_bytes = [int64]$rootSize39.bytes; g_free_bytes = $free39}) @((Get-Rel $ev39))
 }
 catch {
     Add-TestResult -Id 'T39' -Name 'Historical protection regression' -Classification 'REAL_READ_ONLY_GIT_AND_STORAGE_VERIFICATION' -Passed $false -Checks @() -Failures @($_.Exception.Message) -Details $null -EvidenceFiles @()

@@ -1,0 +1,211 @@
+{
+  "schema": "stage36.storage_governance.fix06_user_auth_tests.v1",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-06",
+  "generated_at_utc": "2026-12-22T01:11:52.876Z",
+  "total": 11,
+  "passed": 11,
+  "failed": 0,
+  "REAL_USER_AUTHENTICATION": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "provider_assessment": {
+    "schema": "stage36.storage_governance.user_auth_provider_assessment.v1",
+    "assessed_at_utc": "2026-12-22T01:11:52.461Z",
+    "available": false,
+    "provider_kind": "unavailable",
+    "windows_user": "DESKTOP-LIUV0SU\\lms89",
+    "interactive_session": false,
+    "tpm_present": false,
+    "tpm_ready": false,
+    "hardware_backed_key_certificates": 0,
+    "windows_hello_provider_integrated": false,
+    "reason": "real_user_authentication_provider_unavailable_noninteractive_session",
+    "notes": [
+      "tpm_probe_unavailable_or_access_denied",
+      "Digital signature alone proves key possession, not that a human confirmed this operation in the same Windows account.",
+      "REAL_USER_AUTHENTICATION is NOT_RUN unless a real interactive Windows Hello/TPM/hardware-key provider is provisioned and exercised."
+    ]
+  },
+  "results": [
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U01_agent_noninteractive_signer_rejected",
+      "description": "Agent non-interactive invocation of signer is rejected; no approval signature file created",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "user_interaction_boundary_rejected: user_interaction_redirected_stdio_rejected",
+      "recorded_at_utc": "2026-12-22T01:11:50.172Z",
+      "output_exists": false,
+      "signer_status": "SIGNING_REJECTED",
+      "exit_code": 1
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U02_cli_auto_confirm_parameter_rejected",
+      "description": "CLI auto-confirm parameter is not defined and is rejected",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "unknown parameter AutoConfirm",
+      "recorded_at_utc": "2026-12-22T01:11:51.189Z",
+      "stdout": "",
+      "output_exists": false,
+      "stderr": "\u001b[31;1msign-controlled-approval.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'AutoConfirm'.\u001b[0m\r\n",
+      "exit_code": 1
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U03_env_auto_confirm_rejected",
+      "description": "Environment variable auto-confirm attempt is rejected",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "user_interaction_boundary_rejected: user_interaction_env_bypass_rejected",
+      "recorded_at_utc": "2026-12-22T01:11:52.259Z",
+      "exit_code": 1,
+      "output_exists": false
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U04_user_cancel_no_valid_signature",
+      "description": "User cancellation yields rejected confirmation and no valid approval",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "user_cancelled_confirmation",
+      "recorded_at_utc": "2026-12-22T01:11:52.355Z",
+      "binding_ok": false
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U05_confirmed_operation_mismatch_rejected",
+      "description": "User-confirmed operation differs from actual operation; rejected",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "user_confirmed_operation_mismatch_approved_operation",
+      "recorded_at_utc": "2026-12-22T01:11:52.386Z",
+      "mismatched_fields": [
+        "approved_operation"
+      ]
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U06_command_hash_substitution_rejected",
+      "description": "Confirmed command hash was replaced; rejected",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "user_confirmed_operation_mismatch_approved_command_hash",
+      "recorded_at_utc": "2026-12-22T01:11:52.403Z",
+      "mismatched_fields": [
+        "approved_command_hash"
+      ]
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U07_arguments_hash_substitution_rejected",
+      "description": "Confirmed arguments hash was replaced; rejected",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "user_confirmed_operation_mismatch_approved_arguments_hash",
+      "recorded_at_utc": "2026-12-22T01:11:52.424Z",
+      "mismatched_fields": [
+        "approved_arguments_hash"
+      ]
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U08_capacity_budget_substitution_rejected",
+      "description": "Confirmed capacity budget was replaced; rejected",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "user_confirmed_operation_mismatch_maximum_run_directory_bytes",
+      "recorded_at_utc": "2026-12-22T01:11:52.438Z",
+      "mismatched_fields": [
+        "maximum_run_directory_bytes"
+      ]
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U09_pin_hardware_verification_failed_rejected",
+      "description": "PIN or hardware verification failure rejects confirmation",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "user_pin_or_hardware_verification_failed",
+      "recorded_at_utc": "2026-12-22T01:11:52.450Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U10_auth_provider_unavailable_rejected",
+      "description": "Authentication provider unavailable fails closed; REAL_USER_AUTHENTICATION disclosed NOT_RUN",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "real_user_authentication_provider_unavailable_noninteractive_session / user_authentication_provider_unavailable",
+      "recorded_at_utc": "2026-12-22T01:11:52.846Z",
+      "provider_assessment": {
+        "schema": "stage36.storage_governance.user_auth_provider_assessment.v1",
+        "assessed_at_utc": "2026-12-22T01:11:52.461Z",
+        "available": false,
+        "provider_kind": "unavailable",
+        "windows_user": "DESKTOP-LIUV0SU\\lms89",
+        "interactive_session": false,
+        "tpm_present": false,
+        "tpm_ready": false,
+        "hardware_backed_key_certificates": 0,
+        "windows_hello_provider_integrated": false,
+        "reason": "real_user_authentication_provider_unavailable_noninteractive_session",
+        "notes": [
+          "tpm_probe_unavailable_or_access_denied",
+          "Digital signature alone proves key possession, not that a human confirmed this operation in the same Windows account.",
+          "REAL_USER_AUTHENTICATION is NOT_RUN unless a real interactive Windows Hello/TPM/hardware-key provider is provisioned and exercised."
+        ]
+      },
+      "binding_ok": false
+    },
+    {
+      "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+      "case_id": "U11_controlled_fixture_binding_positive_fixture_only",
+      "description": "Controlled fixture binding matches: proves fixture logic only, NOT real user authentication",
+      "status": "PASS",
+      "passed": true,
+      "child_started": false,
+      "real_user_authentication": "NOT_RUN",
+      "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+      "reason": "user_confirmation_matches_request",
+      "recorded_at_utc": "2026-12-22T01:11:52.865Z",
+      "note": "Controlled fixture only; REAL_USER_AUTHENTICATION remains NOT_RUN.",
+      "provider_kind": "controlled_test_fixture_not_real_user_auth",
+      "binding_ok": true
+    }
+  ],
+  "limitations": [
+    "Controlled test fixtures validate only the interactive boundary gate and confirmation-binding logic.",
+    "No real Windows Hello/TPM/hardware-key interactive verification provider is provisioned in this environment; REAL_USER_AUTHENTICATION = NOT_RUN.",
+    "Digital signature verification proves key possession, not that a human user confirmed the operation while sharing the same Windows account."
+  ]
+}

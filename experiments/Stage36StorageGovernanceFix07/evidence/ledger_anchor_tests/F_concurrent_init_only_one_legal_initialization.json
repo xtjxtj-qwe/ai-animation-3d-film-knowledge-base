@@ -1,0 +1,48 @@
+{
+  "schema": "stage36.storage_governance.fix06_ledger_anchor_case.v1",
+  "case_id": "F_concurrent_init_only_one_legal_initialization",
+  "description": "Four concurrent controlled-fixture init calls: exactly one initialized=true, three preserve existing same ledger_id; anchor matches",
+  "status": "PASS",
+  "passed": true,
+  "authorization_rejected": true,
+  "child_started": false,
+  "old_approval_reused": false,
+  "new_empty_ledger_generated": false,
+  "REAL_USER_AUTHENTICATION": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "reason": "initCount=1 preserved=3 ledgerIds=3196f790160e43c09777c237f6bf9345",
+  "recorded_at_utc": "2026-12-22T01:08:09.827Z",
+  "job_results": [
+    {
+      "ok": true,
+      "initialized": true,
+      "preserved": false,
+      "ledger_id": "3196f790160e43c09777c237f6bf9345",
+      "error": ""
+    },
+    {
+      "ok": true,
+      "initialized": false,
+      "preserved": true,
+      "ledger_id": "3196f790160e43c09777c237f6bf9345",
+      "error": ""
+    },
+    {
+      "ok": true,
+      "initialized": false,
+      "preserved": true,
+      "ledger_id": "3196f790160e43c09777c237f6bf9345",
+      "error": ""
+    },
+    {
+      "ok": true,
+      "initialized": false,
+      "preserved": true,
+      "ledger_id": "3196f790160e43c09777c237f6bf9345",
+      "error": ""
+    }
+  ],
+  "anchor_ok": true,
+  "classification_note": "Controlled in-process threads using fixture authorization; not real user auth.",
+  "anchor_ledger_id": "3196f790160e43c09777c237f6bf9345"
+}

@@ -1,6 +1,10 @@
 #requires -Version 7.0
 <#
-Storage postcheck for Stage36 storage governance.
+Storage postcheck for Stage36 storage governance (FIX-07 hardened production entry).
+PRODUCTION entry: exposes only production postcheck options. Its governance
+context always comes from the fixed external signed policy and machine-protected
+trust root. Test-only capabilities are outside the production entry chain and
+are never called or referenced here.
 Postcheck evaluates final state and process compliance separately. A final
 project size below 3.2GB never masks a process peak that hit 3.5GB.
 Exit codes:
@@ -11,13 +15,8 @@ Exit codes:
 [CmdletBinding()]
 param(
     [string]$WorkingDirectory = (Get-Location).Path,
-    [string]$PolicyPath,
-    [string]$ProjectRoot,
-    [string]$RuntimeRoot,
-    [switch]$ControlledFixture,
     [string]$RunDirectory,
     [string]$SinceUtc,
-    [string[]]$ExtraWatchRoots = @(),
     [string]$RunId = '',
     [string]$Operation = 'postcheck',
     [string]$OutputJson
@@ -27,12 +26,12 @@ param(
 
 $postcheckExit = 5
 try {
-    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -ProjectRoot $ProjectRoot -RuntimeRoot $RuntimeRoot -PolicyPath $PolicyPath -ControlledFixture:$ControlledFixture
+    $ctx = Get-ProductionGovernanceContext -ScriptDirectory $PSScriptRoot
     $since = [DateTime]::MinValue
     if (-not [string]::IsNullOrWhiteSpace($SinceUtc)) {
         $since = ConvertTo-UtcDateTimeValue $SinceUtc
     }
-    $result = Invoke-StoragePostcheck -Context $ctx -WorkingDirectory $WorkingDirectory -RunDirectory $RunDirectory -SinceUtc $since -ExtraWatchRoots $ExtraWatchRoots -RunId $RunId
+    $result = Invoke-StoragePostcheck -Context $ctx -WorkingDirectory $WorkingDirectory -RunDirectory $RunDirectory -SinceUtc $since -ExtraWatchRoots @() -RunId $RunId
     $result['operation'] = $Operation
     if (-not [string]::IsNullOrWhiteSpace($OutputJson)) {
         $outPath = Get-NormalizedFullPath $OutputJson

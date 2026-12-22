@@ -1,0 +1,42 @@
+{
+  "schema": "stage36.storage_governance.fix06_ledger_anchor_case.v1",
+  "case_id": "F2_concurrent_production_init_script_fail_closed",
+  "description": "Concurrent production initialize-approval-ledger.ps1 calls all fail closed without creating ledger or external anchor",
+  "status": "PASS",
+  "passed": true,
+  "authorization_rejected": true,
+  "child_started": false,
+  "old_approval_reused": false,
+  "new_empty_ledger_generated": false,
+  "REAL_USER_AUTHENTICATION": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "reason": "production init requires trusted user authorization / external signed policy unavailable",
+  "recorded_at_utc": "2026-12-22T01:08:11.665Z",
+  "real_external_anchor_exists": false,
+  "results": [
+    {
+      "exit_code": 1,
+      "status": "INITIALIZATION_REJECTED",
+      "error": "trusted_external_storage_policy_unavailable_fail_closed: approval_external_trust_root_missing_fail_closed",
+      "child_started": false,
+      "ledger_created": false,
+      "anchor_created": false
+    },
+    {
+      "exit_code": 1,
+      "status": "INITIALIZATION_REJECTED",
+      "error": "trusted_external_storage_policy_unavailable_fail_closed: approval_external_trust_root_missing_fail_closed",
+      "child_started": false,
+      "ledger_created": false,
+      "anchor_created": false
+    },
+    {
+      "exit_code": 1,
+      "status": "INITIALIZATION_REJECTED",
+      "error": "trusted_external_storage_policy_unavailable_fail_closed: approval_external_trust_root_missing_fail_closed",
+      "child_started": false,
+      "ledger_created": false,
+      "anchor_created": false
+    }
+  ]
+}

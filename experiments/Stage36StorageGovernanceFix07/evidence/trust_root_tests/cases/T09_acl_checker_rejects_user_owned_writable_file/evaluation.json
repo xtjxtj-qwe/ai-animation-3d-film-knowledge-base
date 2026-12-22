@@ -1,0 +1,16 @@
+{
+  "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+  "case_id": "T09_acl_checker_rejects_user_owned_writable_file",
+  "description": "real-context ACL checker rejects a normal user-owned file (not SYSTEM/Administrators owner); supplementary static/unit evidence",
+  "mode": "function-unit",
+  "status": "PASS",
+  "passed": true,
+  "actual": {
+    "ok": false,
+    "reason": "trust_root_owner_not_admin_or_system",
+    "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-trust-root-tests",
+    "owner": "DESKTOP-LIUV0SU\\lms89"
+  },
+  "expected": "ok=false with owner/ACL failure",
+  "recorded_at_utc": "2026-12-22T01:05:01.695Z"
+}

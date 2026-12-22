@@ -1,0 +1,27 @@
+{
+  "schema": "stage36.storage_governance.fix05_run_directory_limit_case.v1",
+  "case_id": "R03_parent_spawns_child_writer_whole_tree_terminated",
+  "description": "child node process spawns descendant node writer that exceeds signed run-dir limit; guard targets descendant PID, kills whole tree, post-check confirms both root and descendant dead",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 23,
+  "duration_ms": 10110.3,
+  "timed_out": false,
+  "checks": [
+    "exit_code_is_23=True",
+    "descendant_pid_recorded=True",
+    "status_blocked_approved_run_directory_limit=True",
+    "child_started_true=True",
+    "descendant_pid_was_targeted=True",
+    "all_target_processes_terminated=True",
+    "run_dir_at_detection_ge_limit=True",
+    "root_dead_after_termination=True",
+    "descendant_dead_after_termination=True",
+    "root_pid=30964;descendant_pid=29336;descendant_targets=29336"
+  ],
+  "failures": [],
+  "extra": {
+    "descendant_pid": 29336
+  },
+  "recorded_at_utc": "2026-12-22T01:11:09.654Z"
+}

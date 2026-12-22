@@ -10,6 +10,7 @@ param([string]$EvidenceDir, [switch]$KeepTestRoot)
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot '..\lib\StorageGuard.Common.ps1')
+. (Join-Path $PSScriptRoot 'fixture-host\StorageGuard.FixtureContext.ps1')
 . (Join-Path $PSScriptRoot 'fix05-test-helpers.ps1')
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
@@ -17,8 +18,8 @@ $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
 $Tools = Join-Path $Wt 'tools\storage-governance'
 $DeliveryRoot = Get-NormalizedFullPath (Join-Path $Wt 'experiments\Stage36StorageGovernanceFix05')
 $Evidence = if ($EvidenceDir) { Get-NormalizedFullPath $EvidenceDir } else { Get-NormalizedFullPath (Join-Path $DeliveryRoot 'evidence\shared_replay_ledger_tests') }
-$Wrapper = Join-Path $Tools 'run-remotion.ps1'
-$Guard = Join-Path $Tools 'run-guard.ps1'
+$Wrapper = Join-Path $Tools 'tests\fixture-host\run-remotion-fixture.ps1'
+$Guard = Join-Path $Tools 'tests\fixture-host\run-guard-fixture.ps1'
 $PolicyMainPath = Join-Path $Tools 'storage-policy.json'
 $StubCliPath = Get-NormalizedFullPath (Join-Path $Tools 'tests\fixtures\stub-remotion-cli-approval-probe.js')
 $TestRoot = Join-Path $Wt '.tasktmp\fix05-shared-ledger-tests'
@@ -187,7 +188,7 @@ try {
     # L10 static/shared path check first: real FIX05 worktree context resolves ledger to G root, not runtime root.
     # FIX-06: real context now requires externally signed policy; use a controlled
     # fixture policy copy solely to verify the fixed ledger path resolution.
-    $realCtx = Get-GovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath -ControlledFixture
+    $realCtx = Get-FixtureGovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath
     $realPaths = Get-ApprovalLedgerPaths -Context $realCtx -ApprovalId 'static-check' -Nonce 'static-check'
     $L10caseDir = Join-Path $CasesDir 'L10_shared_ledger_path_is_project_root_not_runtime'
     New-Item -ItemType Directory -Force -Path $L10caseDir | Out-Null

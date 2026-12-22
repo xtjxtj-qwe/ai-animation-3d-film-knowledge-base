@@ -1,0 +1,109 @@
+{
+  "id": "T37",
+  "name": "Controlled rapid burst crossing hard limit terminates child process tree; termination timing, overshoot, surviving-process and postcheck final-size evidence recorded",
+  "classification": "CONTROLLED_FIXTURE_RAPID_WRITE_POLLING_TERMINATION_NOT_OS_QUOTA",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=2 status=BLOCKED_HARD_LIMIT term=HARD_LIMIT parent=21756 child=31376 parent_alive=False child_alive=False hard=80028 peak=170211",
+    "postcheck_exit=1 postcheck_ok=False postcheck_final_root=209811 hard_respected=False"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Real writes inside G-drive fixture using small synthetic thresholds (warning=size+70000, hard=size+80000). Polling detection/termination is NOT an OS filesystem quota; overshoot window is recorded, not hidden.",
+    "exit_code": 2,
+    "status": "BLOCKED_HARD_LIMIT",
+    "termination": {
+      "reason": "HARD_LIMIT",
+      "approved_limit_enforced": false,
+      "approved_maximum_run_directory_bytes": null,
+      "approved_limit_source": null,
+      "approval_id": null,
+      "run_dir_bytes_before_limit": null,
+      "run_dir_bytes_at_detection": null,
+      "run_dir_bytes_after_termination": 18187,
+      "run_dir_strict_measure_after_termination_ok": true,
+      "run_dir_strict_measure_after_termination_error": "",
+      "run_directory_monitoring_error": null,
+      "detected_at_utc": "2026-12-22T01:18:45.063Z",
+      "termination_started_at_utc": "2026-12-22T01:18:45.246Z",
+      "terminated_at_utc": "2026-12-22T01:18:45.977Z",
+      "child_pid": 21756,
+      "descendant_pids_targeted": [
+        31376
+      ],
+      "termination_duration_ms": 730.24,
+      "process_tree_recheck_performed": true,
+      "process_tree_recheck_attempts": 1,
+      "process_tree_recheck_duration_ms": 0.01,
+      "child_root_alive_after_kill": false,
+      "descendants_alive_after_kill": [],
+      "process_ids_alive_after_termination": [],
+      "all_target_processes_terminated": true,
+      "root_bytes_at_detection": 168106,
+      "root_bytes_after_termination": 168818,
+      "hard_limit_bytes": 80028,
+      "overshoot_bytes_at_detection": 88078,
+      "additional_bytes_written_during_termination_window": 712,
+      "g_free_bytes_after_termination": 22277681152,
+      "final_status": "BLOCKED_HARD_LIMIT",
+      "fault_injection_used": false,
+      "disposition": "terminated_process_tree_and_recorded_evidence",
+      "external_files_auto_deleted": false
+    },
+    "monitor_timing": {
+      "sampling_interval_ms": 200.0,
+      "min_tick_scan_duration_ms": 201.65,
+      "max_tick_scan_duration_ms": 201.65,
+      "average_tick_scan_duration_ms": 201.65,
+      "termination_duration_ms": 730.24,
+      "lingering_cleanup_duration_ms": 0.0,
+      "max_detection_latency_estimate_seconds": 1.132,
+      "max_overrun_window_note": "Polling interval + tick scan duration + termination duration; not an OS hard quota, overrun can exceed 3.5GB during this window."
+    },
+    "peaks": {
+      "project_root_bytes": 170211,
+      "worktree_bytes": 170211,
+      "g_free_min_bytes": 22277681152,
+      "run_dir_bytes": 19580
+    },
+    "runtime_limit_disclaimer": "RUNTIME_MONITORING_DETECTION_TERMINATION_THRESHOLD_NOT_OS_FILESYSTEM_QUOTA: runtime polling detects and terminates on hard limit crossing; it cannot guarantee the on-disk size never exceeds 3.5GB between samples. OS_LEVEL_HARD_LIMIT is NOT_IMPLEMENTED.",
+    "parent_pid": 21756,
+    "child_pid": 31376,
+    "parent_alive_after": false,
+    "child_alive_after": false,
+    "postcheck": {
+      "exit_code": 1,
+      "postcheck_ok": false,
+      "process_compliance": {
+        "run_status": "BLOCKED_HARD_LIMIT",
+        "peak_project_root_bytes": 170211,
+        "peak_worktree_bytes": 170211,
+        "hard_limit_respected": false,
+        "warning_triggered": true,
+        "external_write_clean": true,
+        "cache_policy_clean": true,
+        "process_compliant": false,
+        "warning_only": false
+      },
+      "final_sizes": {
+        "project_root_bytes": 209811,
+        "project_root_files": 13,
+        "worktree_bytes": 209811,
+        "worktree_files": 13,
+        "tasktmp_exists": false
+      }
+    },
+    "file_preserved": true
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t37-hard-child-tree/run.json",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t37-hard-child-tree/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t37-hard-child-tree/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t37-hard-child-tree/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t37-hard-child-tree/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/t37_hard_child_tree_termination.json",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/t37_postcheck_final.json"
+  ],
+  "recorded_at_utc": "2026-12-22T01:18:47.232Z"
+}

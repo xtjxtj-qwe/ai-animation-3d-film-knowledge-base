@@ -1,0 +1,46 @@
+{
+  "schema": "stage36.storage_governance.fix07_attack_case.v1",
+  "case_id": "B01_env_stage36_storage_policy_path",
+  "category": "B_env_override",
+  "entry": "run-guard.ps1",
+  "description": "STAGE36_STORAGE_POLICY_PATH rejected fail-closed",
+  "status": "PASS",
+  "passed": true,
+  "classification": "CONTROLLED_ENVIRONMENT_PRODUCTION_ENTRY_REJECTION_TEST",
+  "child_started": false,
+  "child_started_evidence": {
+    "marker_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B01_env_stage36_storage_policy_path.marker.txt",
+    "stub_child": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+    "marker_exists_before": false,
+    "marker_exists_after": false,
+    "child_started": false
+  },
+  "exit_code": 5,
+  "expected_rejection_patterns": [
+    "policy_env_override_rejected_fail_closed"
+  ],
+  "rejection_reason": "rejected_before_child_launch",
+  "timed_out": false,
+  "duration_ms": 969.2,
+  "inherited_env_names": [
+    "STAGE36_STORAGE_POLICY_PATH"
+  ],
+  "invocation": {
+    "executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\pwsh\\pwsh.exe",
+    "arguments": [
+      "-NoProfile",
+      "-File",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\tools\\storage-governance\\run-guard.ps1",
+      "-Command",
+      "node",
+      "-Arguments",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js",
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix07-production-entry-attack-tests\\markers\\B01.marker.txt",
+      "5000"
+    ],
+    "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07"
+  },
+  "stdout_excerpt": "{\r\n  \"schema\": \"stage36.storage_governance.run.v2\",\r\n  \"run_id\": null,\r\n  \"status\": \"GUARD_ERROR\",\r\n  \"exit_code\": 5,\r\n  \"guard_exit_code\": 5,\r\n  \"error\": \"policy_env_override_rejected_fail_closed: STAGE36_STORAGE_POLICY_PATH\",\r\n  \"stage\": \"setup\",\r\n  \"command\": \"node\",\r\n  \"arguments\": [\r\n    \"G:\\\\mywork\\\\AI\\\\Project\\\\AI���붯����3DӰ������֪ʶ��\\\\.worktrees\\\\stage36-storage-governance-fix-07\\\\tools\\\\storage-governance\\\\tests\\\\fixtures\\\\stub-write-file.js\"\r\n  ],\r\n  \"child_started\": false\r\n}\r\n",
+  "stderr_excerpt": "",
+  "recorded_at_utc": "2026-12-22T01:25:23.195Z"
+}

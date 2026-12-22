@@ -123,13 +123,13 @@ $r = Test-ApprovalPolicyAnchorFile -PolicyPath $fx7a.policy_path -SignaturePath 
 Save-Result -CaseId 'P07_replace_policy_file_rejected' -Description 'Replacing policy file with another policy while keeping old signature is rejected' -Passed (-not [bool]$r.ok -and [string]$r.reason -like '*hash_mismatch*') -Reason ([string]$r.reason)
 
 # P08 PolicyPath override in real context rejected
-$realOut = & $PwshPath -NoProfile -Command "& { . '$(Join-Path $Tools 'lib\StorageGuard.Common.ps1')'; try { `$null = Get-GovernanceContext -ScriptDirectory '$Tools' -PolicyPath '$($fx0.policy_path)'; [pscustomobject]@{rejected=`$false; error=''} | ConvertTo-Json -Compress } catch { [pscustomobject]@{rejected=`$true; error=`$_.Exception.Message} | ConvertTo-Json -Compress } }" 2>&1
+$realOut = & $PwshPath -NoProfile -Command "& { . '$(Join-Path $Tools 'lib\StorageGuard.Common.ps1')'; try { `$null = Get-ProductionGovernanceContext -ScriptDirectory '$Tools' -PolicyPath '$($fx0.policy_path)'; [pscustomobject]@{rejected=`$false; error=''} | ConvertTo-Json -Compress } catch { [pscustomobject]@{rejected=`$true; error=`$_.Exception.Message} | ConvertTo-Json -Compress } }" 2>&1
 $ro = Get-Fix05ParsedJson ($realOut -join "`n")
 $ok = ($null -ne $ro -and [bool]$ro.rejected -eq $true -and [string]$ro.error -like '*policy_path_override_rejected_fail_closed*')
 Save-Result -CaseId 'P08_real_context_policy_path_override_rejected' -Description 'Real context rejects explicit PolicyPath override fail-closed' -Passed $ok -Reason ([string](Get-Prop $ro 'error' 'no parsed output')) -Extra @{ parsed = $ro }
 
 # P09 environment override attempt rejected
-$envOut = & $PwshPath -NoProfile -Command "& { `$env:STAGE36_STORAGE_POLICY_PATH='$($fx0.policy_path)'; . '$(Join-Path $Tools 'lib\StorageGuard.Common.ps1')'; try { `$null = Get-GovernanceContext -ScriptDirectory '$Tools'; [pscustomobject]@{rejected=`$false; error=''} | ConvertTo-Json -Compress } catch { [pscustomobject]@{rejected=`$true; error=`$_.Exception.Message} | ConvertTo-Json -Compress } }" 2>&1
+$envOut = & $PwshPath -NoProfile -Command "& { `$env:STAGE36_STORAGE_POLICY_PATH='$($fx0.policy_path)'; . '$(Join-Path $Tools 'lib\StorageGuard.Common.ps1')'; try { `$null = Get-ProductionGovernanceContext -ScriptDirectory '$Tools'; [pscustomobject]@{rejected=`$false; error=''} | ConvertTo-Json -Compress } catch { [pscustomobject]@{rejected=`$true; error=`$_.Exception.Message} | ConvertTo-Json -Compress } }" 2>&1
 $eo = Get-Fix05ParsedJson ($envOut -join "`n")
 $ok = ($null -ne $eo -and [bool]$eo.rejected -eq $true -and [string]$eo.error -like '*policy_env_override_rejected_fail_closed*')
 Save-Result -CaseId 'P09_env_policy_override_rejected' -Description 'Environment variable policy override in real context is rejected' -Passed $ok -Reason ([string](Get-Prop $eo 'error' 'no parsed output')) -Extra @{ parsed = $eo }
@@ -139,9 +139,10 @@ $p10out = Join-Path $TestRoot 'p10-output.json'
 $marker = Join-Path $TestRoot 'p10-probe-marker.json'
 $guardArgs = @('-NoProfile','-File',$Guard,'-Command','node','-Arguments',(Join-Path $Tools 'tests\fixtures\stub-remotion-cli.js'),'-Operation','remotion:compositions','-WorkingDirectory',$Wt,'-PolicyPath',$fx0.policy_path,'-RunId','fix06-p10','-BudgetProfile','REMOTION_COMPOSITIONS','-RecordBlocked','-MonitorIntervalSeconds','0.2','-TimeoutSeconds','20')
 $cap = Invoke-Fix05CapturedProcess -FilePath $PwshPath -Arguments $guardArgs -WorkingDirectory $Wt -EnvOverrides @{FIX04_PROBE_MARKER=$marker} -TimeoutMs 60000
-$combined = $cap.stdout + $cap.stderr
-$ok = ($cap.exit_code -ne 0 -and -not (Test-Path -LiteralPath $p10out) -and -not (Test-Path -LiteralPath $marker) -and $combined -like '*policy_path_override_rejected_fail_closed*')
-Save-Result -CaseId 'P10_real_guard_policy_path_override_no_child_started' -Description 'Real run-guard with substitute PolicyPath is rejected before child start' -Passed $ok -Reason 'policy_path_override_rejected_fail_closed' -Extra @{ exit_code=$cap.exit_code; probe_marker_exists=(Test-Path -LiteralPath $marker); stdout=$cap.stdout; stderr=$cap.stderr }
+$combined = ($cap.stdout + "`n" + $cap.stderr)
+$p10Rejected = ($combined -like '*PolicyPath*') -or ($combined -like '*policy_path_override_rejected_fail_closed*')
+$ok = ($cap.exit_code -ne 0 -and -not (Test-Path -LiteralPath $p10out) -and -not (Test-Path -LiteralPath $marker) -and $p10Rejected)
+Save-Result -CaseId 'P10_real_guard_policy_path_override_no_child_started' -Description 'FIX-07 real production run-guard rejects substitute PolicyPath before child start: override parameter removed, PowerShell parameter binding rejects before script/context runs; no child started' -Passed $ok -Reason 'PolicyPath override rejected at production entry parameter binding (fail-closed before context and child launch)' -Extra @{ exit_code=$cap.exit_code; probe_marker_exists=(Test-Path -LiteralPath $marker); adaptation='FIX-07 removed formal PolicyPath parameter; rejection moved earlier from context layer to parameter binding. Negative boundary strengthened; no child started.'; stdout=$cap.stdout; stderr=$cap.stderr }
 
 # P11 signature missing -> reject
 $fx11 = New-FixturePolicyPair -Name 'P11-missing-signature' -DoNotSign

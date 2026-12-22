@@ -1,0 +1,2629 @@
+{
+  "schema": "stage36.storage_governance.fix07_static_callchain_audit.v1",
+  "generated_at_utc": "2026-12-22T01:29:49.864Z",
+  "worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07",
+  "classification": "STATIC_AST_ANALYSIS_PLUS_CROSS_REFERENCE_TO_WP03_RUNTIME_BINDING_TESTS",
+  "production_entries": [
+    {
+      "entry": "run-guard.ps1",
+      "relative_path": "tools/storage-governance/run-guard.ps1",
+      "param_block_present": true,
+      "parameters": [
+        "Command",
+        "Arguments",
+        "Operation",
+        "WorkingDirectory",
+        "RunId",
+        "BudgetProfile",
+        "BudgetFile",
+        "ExpectedAdditionalBytes",
+        "SafetyMarginBytes",
+        "HighOccupancy",
+        "EstimatedFrames",
+        "FrameBytes",
+        "EstimatedCacheBytes",
+        "EstimatedTempBytes",
+        "Width",
+        "Height",
+        "DurationSeconds",
+        "Fps",
+        "Format",
+        "BudgetApprovalFile",
+        "MonitorIntervalSeconds",
+        "TimeoutSeconds",
+        "RecordBlocked",
+        "IgnoreConcurrent"
+      ],
+      "forbidden_parameters": [],
+      "parse_errors": [],
+      "reads_production_context_constructor": true,
+      "calls_fixture_context_helper": false,
+      "references_fixture_host_directory": false,
+      "references_test_directory": false,
+      "contains_controlled_fixture_identifier": false,
+      "contains_policy_path_identifier": false,
+      "contains_trust_root_file_identifier": false,
+      "contains_project_root_exact_identifier": false,
+      "contains_runtime_root_identifier": false,
+      "contains_remotion_cli_path_identifier": false,
+      "raw_token_hits": {},
+      "env_reads": [],
+      "dot_sources": [],
+      "indirect_invocations": [
+        "& $runtimePath @runtimeParams"
+      ],
+      "command_calls": [
+        "Get-Location",
+        "Set-StrictMode",
+        "Join-Path",
+        "Get-ProductionGovernanceContext",
+        "ConvertTo-Json"
+      ]
+    },
+    {
+      "entry": "run-remotion.ps1",
+      "relative_path": "tools/storage-governance/run-remotion.ps1",
+      "param_block_present": true,
+      "parameters": [
+        "Action",
+        "RemotionArgs",
+        "RunId",
+        "WorkingDirectory",
+        "BudgetProfile",
+        "BudgetFile",
+        "ExpectedAdditionalBytes",
+        "SafetyMarginBytes",
+        "HighOccupancy",
+        "EstimatedFrames",
+        "FrameBytes",
+        "EstimatedCacheBytes",
+        "EstimatedTempBytes",
+        "Width",
+        "Height",
+        "DurationSeconds",
+        "Fps",
+        "Format",
+        "BudgetApprovalFile",
+        "MonitorIntervalSeconds",
+        "TimeoutSeconds",
+        "IgnoreConcurrent"
+      ],
+      "forbidden_parameters": [],
+      "parse_errors": [],
+      "reads_production_context_constructor": true,
+      "calls_fixture_context_helper": false,
+      "references_fixture_host_directory": false,
+      "references_test_directory": false,
+      "contains_controlled_fixture_identifier": false,
+      "contains_policy_path_identifier": false,
+      "contains_trust_root_file_identifier": false,
+      "contains_project_root_exact_identifier": false,
+      "contains_runtime_root_identifier": false,
+      "contains_remotion_cli_path_identifier": false,
+      "raw_token_hits": {},
+      "env_reads": [],
+      "dot_sources": [],
+      "indirect_invocations": [
+        "& $runtimePath @runtimeParams"
+      ],
+      "command_calls": [
+        "Set-StrictMode",
+        "Join-Path",
+        "Get-ProductionGovernanceContext",
+        "Get-UtcNowString",
+        "ConvertTo-Json"
+      ]
+    },
+    {
+      "entry": "storage-preflight.ps1",
+      "relative_path": "tools/storage-governance/storage-preflight.ps1",
+      "param_block_present": true,
+      "parameters": [
+        "WorkingDirectory",
+        "Operation",
+        "Command",
+        "Arguments",
+        "BudgetProfile",
+        "BudgetFile",
+        "ExpectedAdditionalBytes",
+        "SafetyMarginBytes",
+        "HighOccupancy",
+        "EstimatedFrames",
+        "FrameBytes",
+        "EstimatedCacheBytes",
+        "EstimatedTempBytes",
+        "Width",
+        "Height",
+        "DurationSeconds",
+        "Fps",
+        "Format",
+        "BudgetApprovalFile",
+        "RunId",
+        "OutputJson",
+        "IgnoreConcurrent"
+      ],
+      "forbidden_parameters": [],
+      "parse_errors": [],
+      "reads_production_context_constructor": true,
+      "calls_fixture_context_helper": false,
+      "references_fixture_host_directory": false,
+      "references_test_directory": false,
+      "contains_controlled_fixture_identifier": false,
+      "contains_policy_path_identifier": false,
+      "contains_trust_root_file_identifier": false,
+      "contains_project_root_exact_identifier": false,
+      "contains_runtime_root_identifier": false,
+      "contains_remotion_cli_path_identifier": false,
+      "raw_token_hits": {},
+      "env_reads": [],
+      "dot_sources": [],
+      "indirect_invocations": [],
+      "command_calls": [
+        "Get-Location",
+        "Join-Path",
+        "Get-ProductionGovernanceContext",
+        "Invoke-StoragePreflight",
+        "Get-NormalizedFullPath",
+        "Test-PathInside",
+        "Test-AllowedDrive",
+        "Write-JsonFile",
+        "ConvertTo-Json",
+        "Get-UtcNowString"
+      ]
+    },
+    {
+      "entry": "storage-postcheck.ps1",
+      "relative_path": "tools/storage-governance/storage-postcheck.ps1",
+      "param_block_present": true,
+      "parameters": [
+        "WorkingDirectory",
+        "RunDirectory",
+        "SinceUtc",
+        "RunId",
+        "Operation",
+        "OutputJson"
+      ],
+      "forbidden_parameters": [],
+      "parse_errors": [],
+      "reads_production_context_constructor": true,
+      "calls_fixture_context_helper": false,
+      "references_fixture_host_directory": false,
+      "references_test_directory": false,
+      "contains_controlled_fixture_identifier": false,
+      "contains_policy_path_identifier": false,
+      "contains_trust_root_file_identifier": false,
+      "contains_project_root_exact_identifier": false,
+      "contains_runtime_root_identifier": false,
+      "contains_remotion_cli_path_identifier": false,
+      "raw_token_hits": {},
+      "env_reads": [],
+      "dot_sources": [],
+      "indirect_invocations": [],
+      "command_calls": [
+        "Get-Location",
+        "Join-Path",
+        "Get-ProductionGovernanceContext",
+        "ConvertTo-UtcDateTimeValue",
+        "Invoke-StoragePostcheck",
+        "Get-NormalizedFullPath",
+        "Test-PathInside",
+        "Test-AllowedDrive",
+        "Write-JsonFile",
+        "ConvertTo-Json",
+        "Get-UtcNowString"
+      ]
+    },
+    {
+      "entry": "sign-controlled-approval.ps1",
+      "relative_path": "tools/storage-governance/sign-controlled-approval.ps1",
+      "param_block_present": true,
+      "parameters": [
+        "CertificateThumbprint",
+        "ApprovalId",
+        "Operation",
+        "BudgetProfile",
+        "MaximumProjectSizeBytes",
+        "MaximumRunDirectoryBytes",
+        "Command",
+        "Arguments",
+        "Nonce",
+        "ApproverIdentity",
+        "ApprovalTimestamp",
+        "ExpirationTimestamp",
+        "OutputPath"
+      ],
+      "forbidden_parameters": [],
+      "parse_errors": [],
+      "reads_production_context_constructor": true,
+      "calls_fixture_context_helper": false,
+      "references_fixture_host_directory": false,
+      "references_test_directory": false,
+      "contains_controlled_fixture_identifier": false,
+      "contains_policy_path_identifier": false,
+      "contains_trust_root_file_identifier": false,
+      "contains_project_root_exact_identifier": false,
+      "contains_runtime_root_identifier": false,
+      "contains_remotion_cli_path_identifier": false,
+      "raw_token_hits": {},
+      "env_reads": [],
+      "dot_sources": [],
+      "indirect_invocations": [],
+      "command_calls": [
+        "Set-StrictMode",
+        "Join-Path",
+        "Test-Stage36InteractiveSessionBoundary",
+        "Get-Stage36UserAuthenticationProviderAssessment",
+        "Get-ProductionGovernanceContext",
+        "Get-Prop",
+        "Get-RequiredBudgetTemplateForOperation",
+        "Get-ChildItem",
+        "Where-Object",
+        "Select-Object",
+        "Get-ApprovalPublicKeyFingerprint",
+        "Read-ApprovalTrustRoot",
+        "Find-ApprovalTrustedPublicKey",
+        "New-Object",
+        "Get-ApprovalCommandHash",
+        "Get-ApprovalArgumentsHash",
+        "Read-Stage36InteractiveUserConfirmation",
+        "Test-Stage36UserConfirmationBinding",
+        "Get-ApprovalSigningPayloadBytes",
+        "Get-NormalizedFullPath",
+        "Test-PathInside",
+        "Test-AllowedDrive",
+        "Write-JsonFile",
+        "ConvertTo-Json"
+      ]
+    },
+    {
+      "entry": "initialize-approval-ledger.ps1",
+      "relative_path": "tools/storage-governance/initialize-approval-ledger.ps1",
+      "param_block_present": true,
+      "parameters": [],
+      "forbidden_parameters": [],
+      "parse_errors": [],
+      "reads_production_context_constructor": true,
+      "calls_fixture_context_helper": false,
+      "references_fixture_host_directory": false,
+      "references_test_directory": false,
+      "contains_controlled_fixture_identifier": false,
+      "contains_policy_path_identifier": false,
+      "contains_trust_root_file_identifier": false,
+      "contains_project_root_exact_identifier": false,
+      "contains_runtime_root_identifier": false,
+      "contains_remotion_cli_path_identifier": false,
+      "raw_token_hits": {},
+      "env_reads": [],
+      "dot_sources": [],
+      "indirect_invocations": [],
+      "command_calls": [
+        "Set-StrictMode",
+        "Join-Path",
+        "Get-ProductionGovernanceContext",
+        "Get-Stage36UserAuthenticationProviderAssessment",
+        "Get-UtcNowString",
+        "Write-Output",
+        "ConvertTo-Json"
+      ]
+    }
+  ],
+  "public_entry_inventory": {
+    "root_ps1": [
+      "initialize-approval-ledger.ps1",
+      "run-guard.ps1",
+      "run-remotion.ps1",
+      "sign-controlled-approval.ps1",
+      "storage-postcheck.ps1",
+      "storage-preflight.ps1"
+    ],
+    "registered": [
+      "run-guard.ps1",
+      "run-remotion.ps1",
+      "storage-preflight.ps1",
+      "storage-postcheck.ps1",
+      "sign-controlled-approval.ps1",
+      "initialize-approval-ledger.ps1"
+    ],
+    "unregistered": []
+  },
+  "fixture_host": {
+    "directory": "tools/storage-governance/tests/fixture-host",
+    "files": [
+      {
+        "file": "run-guard-fixture.ps1",
+        "is_fixture_entry": true,
+        "is_context_helper": false,
+        "parameters": [
+          "ControlledFixture",
+          "Command",
+          "Arguments",
+          "Operation",
+          "WorkingDirectory",
+          "RunId",
+          "BudgetProfile",
+          "BudgetFile",
+          "ExpectedAdditionalBytes",
+          "SafetyMarginBytes",
+          "HighOccupancy",
+          "EstimatedFrames",
+          "FrameBytes",
+          "EstimatedCacheBytes",
+          "EstimatedTempBytes",
+          "Width",
+          "Height",
+          "DurationSeconds",
+          "Fps",
+          "Format",
+          "BudgetApprovalFile",
+          "MonitorIntervalSeconds",
+          "TimeoutSeconds",
+          "ExtraWatchRoots",
+          "RemotionProject",
+          "RecordBlocked",
+          "IgnoreConcurrent",
+          "PolicyPath",
+          "TrustRootFile",
+          "ProjectRoot",
+          "RuntimeRoot",
+          "ControlledFixtureTerminationFailureInjection"
+        ],
+        "requires_explicit_controlled_fixture_or_fixture_helper": true,
+        "calls_production_context_constructor": false,
+        "calls_fixture_context_helper": true,
+        "command_calls": [
+          "Get-Location",
+          "Set-StrictMode",
+          "Split-Path",
+          "Join-Path",
+          "Get-FixtureGovernanceContext",
+          "ConvertTo-Json"
+        ]
+      },
+      {
+        "file": "run-remotion-fixture.ps1",
+        "is_fixture_entry": true,
+        "is_context_helper": false,
+        "parameters": [
+          "ControlledFixture",
+          "Action",
+          "RemotionArgs",
+          "ProjectDir",
+          "RemotionCliPath",
+          "PolicyPath",
+          "ProjectRoot",
+          "RuntimeRoot",
+          "TrustRootFile",
+          "RunId",
+          "WorkingDirectory",
+          "BudgetProfile",
+          "BudgetFile",
+          "ExpectedAdditionalBytes",
+          "SafetyMarginBytes",
+          "HighOccupancy",
+          "EstimatedFrames",
+          "FrameBytes",
+          "EstimatedCacheBytes",
+          "EstimatedTempBytes",
+          "Width",
+          "Height",
+          "DurationSeconds",
+          "Fps",
+          "Format",
+          "BudgetApprovalFile",
+          "MonitorIntervalSeconds",
+          "TimeoutSeconds",
+          "ExtraWatchRoots",
+          "IgnoreConcurrent"
+        ],
+        "requires_explicit_controlled_fixture_or_fixture_helper": true,
+        "calls_production_context_constructor": false,
+        "calls_fixture_context_helper": true,
+        "command_calls": [
+          "Set-StrictMode",
+          "Split-Path",
+          "Join-Path",
+          "Get-FixtureGovernanceContext",
+          "Get-UtcNowString",
+          "ConvertTo-Json"
+        ]
+      },
+      {
+        "file": "storage-postcheck-fixture.ps1",
+        "is_fixture_entry": true,
+        "is_context_helper": false,
+        "parameters": [
+          "ControlledFixture",
+          "WorkingDirectory",
+          "PolicyPath",
+          "ProjectRoot",
+          "RuntimeRoot",
+          "TrustRootFile",
+          "RunDirectory",
+          "SinceUtc",
+          "ExtraWatchRoots",
+          "RunId",
+          "Operation",
+          "OutputJson"
+        ],
+        "requires_explicit_controlled_fixture_or_fixture_helper": true,
+        "calls_production_context_constructor": false,
+        "calls_fixture_context_helper": true,
+        "command_calls": [
+          "Get-Location",
+          "Set-StrictMode",
+          "Split-Path",
+          "Join-Path",
+          "Get-FixtureGovernanceContext",
+          "ConvertTo-UtcDateTimeValue",
+          "Invoke-StoragePostcheck",
+          "Get-NormalizedFullPath",
+          "Test-PathInside",
+          "Test-AllowedDrive",
+          "Write-JsonFile",
+          "ConvertTo-Json",
+          "Get-UtcNowString"
+        ]
+      },
+      {
+        "file": "storage-preflight-fixture.ps1",
+        "is_fixture_entry": true,
+        "is_context_helper": false,
+        "parameters": [
+          "ControlledFixture",
+          "WorkingDirectory",
+          "PolicyPath",
+          "ProjectRoot",
+          "RuntimeRoot",
+          "TrustRootFile",
+          "Operation",
+          "Command",
+          "Arguments",
+          "BudgetProfile",
+          "BudgetFile",
+          "ExpectedAdditionalBytes",
+          "SafetyMarginBytes",
+          "HighOccupancy",
+          "EstimatedFrames",
+          "FrameBytes",
+          "EstimatedCacheBytes",
+          "EstimatedTempBytes",
+          "Width",
+          "Height",
+          "DurationSeconds",
+          "Fps",
+          "Format",
+          "BudgetApprovalFile",
+          "RunId",
+          "OutputJson",
+          "IgnoreConcurrent"
+        ],
+        "requires_explicit_controlled_fixture_or_fixture_helper": true,
+        "calls_production_context_constructor": false,
+        "calls_fixture_context_helper": true,
+        "command_calls": [
+          "Get-Location",
+          "Set-StrictMode",
+          "Split-Path",
+          "Join-Path",
+          "Get-FixtureGovernanceContext",
+          "Invoke-StoragePreflight",
+          "Get-NormalizedFullPath",
+          "Test-PathInside",
+          "Test-AllowedDrive",
+          "Write-JsonFile",
+          "ConvertTo-Json",
+          "Get-UtcNowString"
+        ]
+      },
+      {
+        "file": "StorageGuard.FixtureContext.ps1",
+        "is_fixture_entry": false,
+        "is_context_helper": true,
+        "parameters": [],
+        "requires_explicit_controlled_fixture_or_fixture_helper": true,
+        "calls_production_context_constructor": false,
+        "calls_fixture_context_helper": true,
+        "command_calls": [
+          "Set-StrictMode",
+          "Get-NormalizedFullPath",
+          "Join-Path",
+          "Test-Path",
+          "Assert-FixtureHostNotInProduction",
+          "Get-DefaultProjectContext",
+          "Test-PathInside",
+          "Get-Content",
+          "ConvertFrom-Json",
+          "Test-AllowedDrive"
+        ]
+      }
+    ],
+    "entries": [
+      "run-guard-fixture.ps1",
+      "run-remotion-fixture.ps1",
+      "storage-preflight-fixture.ps1",
+      "storage-postcheck-fixture.ps1"
+    ],
+    "context_helper": "StorageGuard.FixtureContext.ps1"
+  },
+  "fixture_helper_reference_scan": {
+    "production_files_scanned": 13,
+    "hits": [
+      {
+        "file": "tools/storage-governance/lib/StorageGuard.RemotionRuntime.ps1",
+        "tokens": [
+          "fixture-host",
+          "run-guard-fixture"
+        ],
+        "unexpected_lines": [],
+        "classification": "defensive_validation_only_allowed"
+      }
+    ]
+  },
+  "governance_context_assignments": [
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 692,
+      "code": "ControlledFixture = $false",
+      "kind": "set_false"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 293,
+      "code": "ControlledFixture = $false",
+      "kind": "set_false"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix03-budget-tests.ps1",
+      "line": 155,
+      "code": "$ledgerCtx = [pscustomobject]@{ProjectRoot = $fx.project; DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true; TrustRootFile = $trustRootPath}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix04-approval-tests.ps1",
+      "line": 121,
+      "code": "$ledgerCtx = [pscustomobject]@{ProjectRoot = $project; DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true; TrustRootFile = $trustRootPath}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix05-run-directory-limit-tests.ps1",
+      "line": 68,
+      "code": "$ctxInit = [pscustomobject]@{ProjectRoot=(Get-NormalizedFullPath $project); DetectedProjectRoot=$MainRoot; AllowedDrive='G:'; Policy=$p; ControlledFixture=$true; TrustRootFile=$trustPath}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix05-shared-ledger-tests.ps1",
+      "line": 69,
+      "code": "$ctxInit = [pscustomobject]@{ProjectRoot = (Get-NormalizedFullPath $project); DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true; TrustRootFile = $trustPath}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix06-ledger-anchor-tests.ps1",
+      "line": 50,
+      "code": "$ctxInit = [pscustomobject]@{ProjectRoot = (Get-NormalizedFullPath $project); DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true; TrustRootFile = $trustPath}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix06-ledger-anchor-tests.ps1",
+      "line": 207,
+      "code": "$ctx = [pscustomobject]@{ProjectRoot=(Get-NormalizedFullPath $projectPath);DetectedProjectRoot=$mainRootPath;AllowedDrive='G:';Policy=$policyObj;ControlledFixture=$true;TrustRootFile=$trustFilePath}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix06-policy-anchor-tests.ps1",
+      "line": 31,
+      "code": "$trustCtx = [pscustomobject]@{ControlledFixture = $true; TrustRootFile = $trustPath; DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; PolicyPath = $null}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix07-static-callchain-audit.ps1",
+      "line": 187,
+      "code": "if ($f -eq 'StorageGuard.FixtureContext.ps1') { $requiresControlledFixture = $true } # helper requires explicit caller + fixture-only path constraints",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix07-static-callchain-audit.ps1",
+      "line": 226,
+      "code": "Add-Check -Id 'G_controlled_fixture_true_only_in_tests_fixture_host' -Description 'ControlledFixture=$true is constructed only under tests/ (fixture-host helper and test harnesses), never in production entries/lib' -Passed ($trueOutsideTests.Count -eq 0 -and $trueInFixtureHost.Count -ge 1) -Detail (\"production_true_sites=\" + $trueOutsideTests.Count + \" fixture_host_true_sites=\" + $trueInFixtureHost.Count + \" all_true_sites=\" + $trueSites.Count)",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-fix07-static-callchain-audit.ps1",
+      "line": 328,
+      "code": "'shared runtime lib/StorageGuard.GuardRuntime.ps1 or StorageGuard.RemotionRuntime.ps1 with ControlledFixture=$true',",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 251,
+      "code": "$ledgerCtx = [pscustomobject]@{ProjectRoot = (Get-NormalizedFullPath $ProjectRoot); DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $obj; ControlledFixture = $true; TrustRootFile = $trustPath}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 396,
+      "code": "$r = Invoke-PreflightCase -Params @{ Operation = 't01-normal-g-drive'; WorkingDirectory = $Wt; BudgetProfile = 'READ_ONLY'; ControlledFixture = $true; PolicyPath = $GovernanceFixturePolicyPath; ProjectRoot = $MainRoot; RuntimeRoot = $t01Rt } -EvidenceFile $t01ev",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 428,
+      "code": "$t02Common = @{ ControlledFixture = $true; PolicyPath = $GovernanceFixturePolicyPath; ProjectRoot = $MainRoot; RuntimeRoot = $t02Rt }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 460,
+      "code": "Operation = 't03-free-space-logic'; WorkingDirectory = $fx.project; ProjectRoot = $fx.project; RuntimeRoot = (Join-Path $fx.project '.storage-governance-runtime'); PolicyPath = $policy; ControlledFixture = $true; BudgetProfile = 'READ_ONLY'",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 488,
+      "code": "$common = @{ WorkingDirectory = $fx.project; ProjectRoot = $fx.project; RuntimeRoot = (Join-Path $fx.project '.storage-governance-runtime'); PolicyPath = $policy; ControlledFixture = $true; ExpectedAdditionalBytes = 300; BudgetProfile = 'READ_ONLY' }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 522,
+      "code": "$common = @{ WorkingDirectory = $fx.project; ProjectRoot = $fx.project; RuntimeRoot = (Join-Path $fx.project '.storage-governance-runtime'); PolicyPath = $policy; ControlledFixture = $true; BudgetProfile = 'READ_ONLY' }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 535,
+      "code": "$rCur = Invoke-PreflightCase -Params @{ Operation = 't05-hard-current'; WorkingDirectory = $fx.project; ProjectRoot = $fx.project; RuntimeRoot = (Join-Path $fx.project '.storage-governance-runtime'); PolicyPath = $policy2; ControlledFixture = $true; BudgetProfile = 'READ_ONLY' } -EvidenceFile $evCur",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 628,
+      "code": "$p = @{ Command = 'node'; Arguments = @($StubPrintEnv); Operation = 't06-env-redirect'; WorkingDirectory = $Wt; ProjectRoot = $MainRoot; RuntimeRoot = $rt; PolicyPath = $GovernanceFixturePolicyPath; ControlledFixture = $true; RunId = 't06-env-redirect'; BudgetProfile = 'READ_ONLY'; MonitorIntervalSeconds = 0.5; TimeoutSeconds = 60 }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 696,
+      "code": "$p = @{ Command = 'npm'; Arguments = @('config', 'get', 'cache'); Operation = 't07-real-npm-cache-redirect'; WorkingDirectory = $Wt; ProjectRoot = $MainRoot; RuntimeRoot = $rt; PolicyPath = $GovernanceFixturePolicyPath; ControlledFixture = $true; RunId = 't07-real-npm-cache-redirect'; BudgetProfile = 'READ_ONLY'; MonitorIntervalSeconds = 1; TimeoutSeconds = 60 }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1015,
+      "code": "$p = @{ Command = 'node'; Arguments = @($StubWriteFile, $target, '5000'); Operation = 't12-simulated-external-write'; WorkingDirectory = $fxProject; ProjectRoot = $fxProject; RuntimeRoot = (Join-Path $fxProject '.storage-governance-runtime'); ControlledFixture = $true; BudgetProfile = 'READ_ONLY'; RunId = 't12-simulated-external-write'; ExtraWatchRoots = @($simExt); MonitorIntervalSeconds = 0.2; TimeoutSeconds = 30 }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1044,
+      "code": "$p = @{ Command = 'node'; Arguments = @($StubLong); Operation = 't13-timeout'; WorkingDirectory = $fx.project; ProjectRoot = $fx.project; RuntimeRoot = (Join-Path $fx.project '.storage-governance-runtime'); ControlledFixture = $true; BudgetProfile = 'READ_ONLY'; RunId = 't13-timeout-log'; MonitorIntervalSeconds = 0.2; TimeoutSeconds = 2 }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1099,
+      "code": "$p = @{ Command = 'node'; Arguments = @($StubFail); Operation = 't14-child-nonzero'; WorkingDirectory = $fx.project; ProjectRoot = $fx.project; RuntimeRoot = (Join-Path $fx.project '.storage-governance-runtime'); ControlledFixture = $true; BudgetProfile = 'READ_ONLY'; RunId = 't14-child-nonzero-env-restore'; MonitorIntervalSeconds = 0.5; TimeoutSeconds = 30 }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1161,
+      "code": "$p = @{ Command = 'node'; Arguments = @($StubBurst, $burstTarget, '4000', '3500', '140000'); Operation = 't15-warning-peak'; WorkingDirectory = $fx.project; ProjectRoot = $fx.project; RuntimeRoot = $rt; PolicyPath = $policy; ControlledFixture = $true; BudgetProfile = 'READ_ONLY'; RunId = 't15-warning-peak-final-small'; MonitorIntervalSeconds = 0.2; TimeoutSeconds = 30 }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1260,
+      "code": "$common = @{ WorkingDirectory = $fx.project; ProjectRoot = $fx.project; RuntimeRoot = $rt; PolicyPath = $policy; ControlledFixture = $true; BudgetProfile = 'READ_ONLY' }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1307,
+      "code": "$mainCtx.ControlledFixture = $false",
+      "kind": "set_false"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1396,
+      "code": "$p = @{ Command = 'node'; Arguments = @($StubBurst, $burstTarget, '8000', '6000', '150000'); Operation = 't20-hard-limit'; WorkingDirectory = $fx.project; ProjectRoot = $fx.project; RuntimeRoot = $rt; PolicyPath = $policy; ControlledFixture = $true; BudgetProfile = 'READ_ONLY'; RunId = 't20-hard-limit-block'; MonitorIntervalSeconds = 0.2; TimeoutSeconds = 30 }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1439,
+      "code": "$mainCtx.ControlledFixture = $false",
+      "kind": "set_false"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1771,
+      "code": "@{id = 'missing_preflight'; kind = 'preflight'; expectCode = 7; expectDecision = 'BLOCKED_BUDGET_MISSING'; expectBlockerLike = $null; params = @{Operation = 't31-missing'; WorkingDirectory = $fx31.project; ProjectRoot = $fx31.project; RuntimeRoot = $rt31; ControlledFixture = $true}},",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1772,
+      "code": "@{id = 'unknown_profile'; kind = 'preflight'; expectCode = 7; expectDecision = 'BLOCKED_BUDGET_INVALID'; expectBlockerLike = $null; params = @{Operation = 't31-unknown'; WorkingDirectory = $fx31.project; ProjectRoot = $fx31.project; RuntimeRoot = $rt31; ControlledFixture = $true; BudgetProfile = 'NO_SUCH_PROFILE'}},",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1773,
+      "code": "@{id = 'negative_expected'; kind = 'preflight'; expectCode = 7; expectDecision = 'BLOCKED_BUDGET_INVALID'; expectBlockerLike = $null; params = @{Operation = 't31-negative'; WorkingDirectory = $fx31.project; ProjectRoot = $fx31.project; RuntimeRoot = $rt31; ControlledFixture = $true; BudgetProfile = 'CODE_TEST'; ExpectedAdditionalBytes = -5}},",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1774,
+      "code": "@{id = 'zero_high_occupancy'; kind = 'preflight'; expectCode = 7; expectDecision = 'BLOCKED_BUDGET_INVALID'; expectBlockerLike = 'zero_expected_additional_bytes_for_high_occupancy'; params = @{Operation = 't31-zero-high'; WorkingDirectory = $fx31.project; ProjectRoot = $fx31.project; RuntimeRoot = $rt31; ControlledFixture = $true; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 0; HighOccupancy = $true}},",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1775,
+      "code": "@{id = 'dependency_preflight'; kind = 'preflight'; expectCode = 8; expectDecision = 'BLOCKED_DEPENDENCY_OPERATION_NOT_AUTHORIZED'; expectBlockerLike = $null; params = @{Operation = 't31-dep'; WorkingDirectory = $fx31.project; ProjectRoot = $fx31.project; RuntimeRoot = $rt31; ControlledFixture = $true; BudgetProfile = 'DEPENDENCY_OPERATION'}}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1795,
+      "code": "$r31a = Invoke-PreflightCase -Params @{Operation = 't31-bad-json'; WorkingDirectory = $fx31.project; ProjectRoot = $fx31.project; RuntimeRoot = $rt31; ControlledFixture = $true; BudgetFile = $badJson31} -EvidenceFile (Join-Path $Evidence 't31_bad_budget_json.json')",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1802,
+      "code": "$r31b = Invoke-PreflightCase -Params @{Operation = 't31-bad-type'; WorkingDirectory = $fx31.project; ProjectRoot = $fx31.project; RuntimeRoot = $rt31; ControlledFixture = $true; BudgetFile = $badType31} -EvidenceFile (Join-Path $Evidence 't31_bad_budget_type.json')",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1809,
+      "code": "$r31c = Invoke-PreflightCase -Params @{Operation = 't31-empty-budget-file'; WorkingDirectory = $fx31.project; ProjectRoot = $fx31.project; RuntimeRoot = $rt31; ControlledFixture = $true; BudgetFile = $empty31} -EvidenceFile (Join-Path $Evidence 't31_empty_budget_file.json')",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1843,
+      "code": "$r32 = Invoke-PreflightCase -Params @{Operation = 't32-template-check'; WorkingDirectory = $fx32.project; ProjectRoot = $fx32.project; RuntimeRoot = $rt32; ControlledFixture = $true; BudgetProfile = 'READ_ONLY'} -EvidenceFile (Join-Path $Evidence 't32_preflight_readonly.json')",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1892,
+      "code": "$t33Common = @{WorkingDirectory = $Wt; ProjectRoot = $MainRoot; RuntimeRoot = $t33Rt; ControlledFixture = $true; PolicyPath = $GovernanceFixturePolicyPath}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1923,
+      "code": "$r33w = Invoke-PreflightCase -Params @{Operation = 't33-worktree-hard'; WorkingDirectory = $fx33w.project; ProjectRoot = $fx33w.project; RuntimeRoot = (Join-Path $fx33w.project '.storage-governance-runtime'); ControlledFixture = $true; PolicyPath = $policy33w; BudgetProfile = 'READ_ONLY'} -EvidenceFile $ev33w",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1932,
+      "code": "$r33s = Invoke-PreflightCase -Params @{Operation = 't33-safety-margin'; WorkingDirectory = $fx33s.project; ProjectRoot = $fx33s.project; RuntimeRoot = (Join-Path $fx33s.project '.storage-governance-runtime'); ControlledFixture = $true; BudgetProfile = 'READ_ONLY'; SafetyMarginBytes = 1} -EvidenceFile $ev33s",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 1963,
+      "code": "$r34p = Invoke-PreflightCase -Params @{Operation = 't34-preflight-render-missing'; WorkingDirectory = $fx34.project; ProjectRoot = $fx34.project; RuntimeRoot = (Join-Path $fx34.project '.storage-governance-runtime'); ControlledFixture = $true; BudgetProfile = 'REMOTION_RENDER'} -EvidenceFile $ev34p",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 2032,
+      "code": "$baseParams35 = @{Operation = 't35-approval'; WorkingDirectory = $fx35.project; ProjectRoot = $fx35.project; RuntimeRoot = $rt35; ControlledFixture = $true; PolicyPath = $policy35; TrustRootFile = $trust35; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 2000; HighOccupancy = $true; Command = $cmd35; Arguments = $args35}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "line": 2076,
+      "code": "$p35h = @{Operation = 't35-approval-hard'; WorkingDirectory = $fx35.project; ProjectRoot = $fx35.project; RuntimeRoot = $rt35; ControlledFixture = $true; PolicyPath = $policy35h; TrustRootFile = $trust35h; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 2000; HighOccupancy = $true; Command = $cmd35; Arguments = $args35; BudgetApprovalFile = $approvalHard35}",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/fixture-host/run-remotion-fixture.ps1",
+      "line": 67,
+      "code": "$guardContextArgs = @{ ControlledFixture = $true }",
+      "kind": "set_true"
+    },
+    {
+      "file": "tools/storage-governance/tests/fixture-host/StorageGuard.FixtureContext.ps1",
+      "line": 116,
+      "code": "ControlledFixture = $true",
+      "kind": "set_true"
+    }
+  ],
+  "path_override_references_outside_tests": [
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 13,
+      "code": "- ControlledFixture tests may point TrustRootFile at a clearly-labelled test"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 18,
+      "code": "root (not RuntimeRoot), so all worktrees share it. Missing/corrupt/unwritable"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 310,
+      "code": "$tf = [string](Get-Prop $Context 'TrustRootFile' '')"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 325,
+      "code": "if ((Get-ApprovalPropertyValue -Object $Context -Name 'PolicyPath').value) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 326,
+      "code": "$policyFull = Get-NormalizedFullPath ([string]$Context.PolicyPath)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 578,
+      "code": "[Parameter(Mandatory)][string]$PolicyPath,"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 587,
+      "code": "policy_path = $PolicyPath; signature_path = $SignaturePath"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 598,
+      "code": "foreach ($p in @($PolicyPath, $SignaturePath)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 610,
+      "code": "$result.reason = if ($p -eq $PolicyPath) { 'trusted_policy_missing_fail_closed' } else { 'trusted_policy_signature_missing_fail_closed' }"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 628,
+      "code": "$policyBytes = [IO.File]::ReadAllBytes($PolicyPath)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 693,
+      "code": "TrustRootFile = $null"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 696,
+      "code": "PolicyPath = $null"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 702,
+      "code": "return (Test-ApprovalPolicyAnchorFile -PolicyPath $realPaths.policy_path -SignaturePath $realPaths.policy_signature_path -TrustRoot $trust -ExpectedParentDir $realPaths.external_dir -ForbiddenProjectRoot $DetectedProjectRoot)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 712,
+      "code": "$tf = [string](Get-Prop $Context 'TrustRootFile' '')"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 847,
+      "code": "$projectRoot = Get-NormalizedFullPath ([string]$Context.ProjectRoot)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 848,
+      "code": "$detectedRoot = Get-NormalizedFullPath ([string](Get-Prop $Context 'DetectedProjectRoot' $Context.ProjectRoot))"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 849,
+      "code": "$ledgerDir = Get-NormalizedFullPath (Join-Path $projectRoot $script:ApprovalSharedLedgerRelativePath)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 850,
+      "code": "if (-not (Test-PathInside -Child $ledgerDir -Parent $projectRoot) -or -not (Test-PathInside -Child $ledgerDir -Parent $detectedRoot) -or -not (Test-AllowedDrive -Path $ledgerDir -AllowedDrive $Context.AllowedDrive)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 863,
+      "code": "project_root = $projectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 1112,
+      "code": "$projectRoot = Get-NormalizedFullPath ([string]$Context.ProjectRoot)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 1113,
+      "code": "$detectedRoot = Get-NormalizedFullPath ([string](Get-Prop $Context 'DetectedProjectRoot' $Context.ProjectRoot))"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 1114,
+      "code": "$ledgerDir = Get-NormalizedFullPath (Join-Path $projectRoot $script:ApprovalSharedLedgerRelativePath)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "line": 1115,
+      "code": "if (-not (Test-PathInside -Child $ledgerDir -Parent $projectRoot) -or -not (Test-PathInside -Child $ledgerDir -Parent $detectedRoot) -or -not (Test-AllowedDrive -Path $ledgerDir -AllowedDrive $Context.AllowedDrive)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 214,
+      "code": "[string]$PolicyPath,"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 215,
+      "code": "[string]$TrustRootFile,"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 216,
+      "code": "[string]$ProjectRoot,"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 217,
+      "code": "[string]$RuntimeRoot,"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 231,
+      "code": "if (-not [string]::IsNullOrWhiteSpace($PolicyPath)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 234,
+      "code": "if (-not [string]::IsNullOrWhiteSpace($TrustRootFile)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 241,
+      "code": "if (-not [string]::IsNullOrWhiteSpace($ProjectRoot)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 242,
+      "code": "$candidate = Get-NormalizedFullPath $ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 247,
+      "code": "if (-not [string]::IsNullOrWhiteSpace($RuntimeRoot)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 250,
+      "code": "if (-not (Test-Path -LiteralPath $project)) { throw \"ProjectRoot does not exist: $project\" }"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 263,
+      "code": "$policySignaturePath = Get-NormalizedFullPath $policyResult.signature_path"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 267,
+      "code": "throw \"ProjectRoot is outside allowed drive ${allowedDrive}: $project\""
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 272,
+      "code": "throw \"RuntimeRoot must be inside project root: $runtime\""
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 278,
+      "code": "ProjectRoot = $project"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 282,
+      "code": "PolicyPath = $policyFile"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 283,
+      "code": "PolicySignaturePath = $policySignaturePath"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 287,
+      "code": "TrustRootFile = $null"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 290,
+      "code": "RuntimeRoot = $runtime"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 379,
+      "code": "'${PROJECT_ROOT}' = $Context.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 611,
+      "code": "param([Parameter(Mandatory)][string]$ProjectRoot)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 613,
+      "code": "$gitWorktrees = Join-Path $ProjectRoot '.git\\worktrees'"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 626,
+      "code": "if (-not (Test-PathInside -Child $wtPath -Parent $ProjectRoot)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 651,
+      "code": "foreach ($raw in @($Context.ProjectRoot, $Context.DetectedProjectRoot, $Context.WorktreeRoot, $Context.RuntimeRoot, $Context.PolicyPath) + @($AttributionTerms)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1154,
+      "code": "$worktreeViolations = @(Get-WorktreesOutsideRoot -ProjectRoot $Context.ProjectRoot)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1156,
+      "code": "$newViolations += [pscustomobject]@{path = $w.worktree; bytes = $null; mtime_utc = $null; root = (Join-Path $Context.ProjectRoot '.git\\worktrees'); reason = $w.reason; simulated = $false; auto_deleted = $false}"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1193,
+      "code": "$candidates += (Join-Path $Context.ProjectRoot ([string]$policy.remotion.project_rel))"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1194,
+      "code": "$candidates += (Join-Path $Context.ProjectRoot ([string]$policy.remotion.installed_project_rel))"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1255,
+      "code": "$runtimeState = Measure-Tree -Path $Context.RuntimeRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1258,
+      "code": "foreach ($wtCandidate in @($Context.WorktreeRoot, $Context.ProjectRoot)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1267,
+      "code": "runtime_root = [pscustomobject]@{path = $Context.RuntimeRoot; state = $runtimeState}"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1350,
+      "code": "project_root = $Context.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1353,
+      "code": "policy_path = $Context.PolicyPath"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1393,
+      "code": "if (-not (Test-PathInside -Child $wd -Parent $Context.ProjectRoot)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1417,
+      "code": "$rootSize = Measure-Tree -Path $Context.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1418,
+      "code": "$wtSize = if ($Context.WorktreeRoot.Equals($Context.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { $rootSize } else { Measure-Tree -Path $Context.WorktreeRoot }"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1644,
+      "code": "project_root = $Context.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1725,
+      "code": "$rootSize = Measure-Tree -Path $Context.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1726,
+      "code": "$wtSize = if ($Context.WorktreeRoot.Equals($Context.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { $rootSize } else { Measure-Tree -Path $Context.WorktreeRoot }"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1753,
+      "code": "$exclude = $Context.RuntimeRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1754,
+      "code": "if ($RunDirectory) { $exclude = $Context.RuntimeRoot }"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1755,
+      "code": "$result.new_files = Get-NewFilesSince -Root $Context.ProjectRoot -SinceUtc $since -ExcludePrefix $exclude"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "line": 1792,
+      "code": "working_directory_inside_project = (Test-PathInside -Child $wd -Parent $Context.ProjectRoot)"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 115,
+      "code": "if (Test-PathInside -Child $extraFull -Parent $ctx.ProjectRoot) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 157,
+      "code": "$blockedDir = Join-Path $ctx.RuntimeRoot 'blocked'"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 214,
+      "code": "if (-not (Test-PathInside -Child $runDir -Parent $ctx.ProjectRoot) -or -not (Test-AllowedDrive -Path $runDir -AllowedDrive $ctx.AllowedDrive)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 310,
+      "code": "$rootStart = Measure-Tree -Path $ctx.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 311,
+      "code": "$wtStart = if ($ctx.WorktreeRoot.Equals($ctx.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { $rootStart } else { Measure-Tree -Path $ctx.WorktreeRoot }"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 481,
+      "code": "$nowRoot = Measure-Tree -Path $ctx.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 482,
+      "code": "$nowWt = if ($ctx.WorktreeRoot.Equals($ctx.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { $nowRoot } else { Measure-Tree -Path $ctx.WorktreeRoot }"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 640,
+      "code": "$rootAtTerminationDetection = [int64](Measure-Tree -Path $ctx.ProjectRoot).bytes"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 648,
+      "code": "$rootAtTerminationDetection = [int64](Measure-Tree -Path $ctx.ProjectRoot).bytes"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 674,
+      "code": "$rootAfterTermination = Measure-Tree -Path $ctx.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 783,
+      "code": "$rootEndPreCleanup = Measure-Tree -Path $ctx.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 784,
+      "code": "$wtEndPreCleanup = if ($ctx.WorktreeRoot.Equals($ctx.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { $rootEndPreCleanup } else { Measure-Tree -Path $ctx.WorktreeRoot }"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 800,
+      "code": "$rootEnd = Measure-Tree -Path $ctx.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 801,
+      "code": "$wtEnd = if ($ctx.WorktreeRoot.Equals($ctx.ProjectRoot, [StringComparison]::OrdinalIgnoreCase)) { $rootEnd } else { Measure-Tree -Path $ctx.WorktreeRoot }"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 804,
+      "code": "$newFiles = Get-NewFilesSince -Root $ctx.ProjectRoot -SinceUtc $startUtc -ExcludePrefix $ctx.RuntimeRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 851,
+      "code": "project_root = $ctx.ProjectRoot"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1",
+      "line": 853,
+      "code": "policy_path = $ctx.PolicyPath"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.RemotionRuntime.ps1",
+      "line": 20,
+      "code": "[string]$RemotionCliPath,"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.RemotionRuntime.ps1",
+      "line": 85,
+      "code": "if (-not [string]::IsNullOrWhiteSpace($RemotionCliPath)) {"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.RemotionRuntime.ps1",
+      "line": 87,
+      "code": "Write-WrapperRejection -Reason 'RemotionCliPath_override_requires_ControlledFixture' -RunIdValue $RunId -OffendingArgs @($RemotionCliPath) -ActionName $Action -BrowserPath $browser"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.RemotionRuntime.ps1",
+      "line": 90,
+      "code": "$cliPath = Get-NormalizedFullPath $RemotionCliPath"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.RemotionRuntime.ps1",
+      "line": 92,
+      "code": "Write-WrapperRejection -Reason \"controlled_remotion_cli_missing: $cliPath\" -RunIdValue $RunId -OffendingArgs @($RemotionCliPath) -ActionName $Action -BrowserPath $browser"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.RemotionRuntime.ps1",
+      "line": 96,
+      "code": "Write-WrapperRejection -Reason \"controlled_remotion_cli_outside_allowed_drive: $cliPath\" -RunIdValue $RunId -OffendingArgs @($RemotionCliPath) -ActionName $Action -BrowserPath $browser"
+    },
+    {
+      "file": "tools/storage-governance/lib/StorageGuard.RemotionRuntime.ps1",
+      "line": 343,
+      "code": "policy_path = $ctx.PolicyPath"
+    }
+  ],
+  "common_environment_reads": [
+    {
+      "line": 179,
+      "code": "$envVars = [Environment]::GetEnvironmentVariables('Process')"
+    },
+    {
+      "line": 191,
+      "code": "$all = [Environment]::GetEnvironmentVariables('Process')"
+    },
+    {
+      "line": 380,
+      "code": "'${USERPROFILE}' = $env:USERPROFILE"
+    },
+    {
+      "line": 381,
+      "code": "'${HOME}' = $env:USERPROFILE"
+    },
+    {
+      "line": 382,
+      "code": "'${LOCALAPPDATA}' = $env:LOCALAPPDATA"
+    },
+    {
+      "line": 383,
+      "code": "'${APPDATA}' = $env:APPDATA"
+    },
+    {
+      "line": 384,
+      "code": "'${TEMP}' = $env:TEMP"
+    },
+    {
+      "line": 385,
+      "code": "'${TMP}' = $env:TMP"
+    },
+    {
+      "line": 401,
+      "code": "$val = [Environment]::GetEnvironmentVariable($name, 'Process')"
+    },
+    {
+      "line": 530,
+      "code": "if ($env:LOCALAPPDATA) {"
+    },
+    {
+      "line": 531,
+      "code": "$p = Join-Path $env:LOCALAPPDATA 'npm-cache'"
+    },
+    {
+      "line": 534,
+      "code": "if ($env:APPDATA) {"
+    },
+    {
+      "line": 535,
+      "code": "$p = Join-Path $env:APPDATA 'npm-cache'"
+    },
+    {
+      "line": 1742,
+      "code": "$origEnv['npm_config_cache'] = [pscustomobject]@{exists = ($null -ne $env:npm_config_cache); value = $env:npm_config_cache}"
+    }
+  ],
+  "call_graph": {
+    "entrypoints": [
+      "run-guard.ps1",
+      "run-remotion.ps1",
+      "storage-preflight.ps1",
+      "storage-postcheck.ps1",
+      "sign-controlled-approval.ps1",
+      "initialize-approval-ledger.ps1"
+    ],
+    "chain": [
+      "run-guard.ps1 / run-remotion.ps1 / storage-preflight.ps1 / storage-postcheck.ps1 / sign-controlled-approval.ps1 / initialize-approval-ledger.ps1",
+      "dot-source lib/StorageGuard.Common.ps1",
+      "Get-ProductionGovernanceContext -> env override rejection -> Read-RealTrustedStoragePolicy -> external signed policy + machine-protected external trust root",
+      "budget validation: Invoke-StoragePreflight -> Resolve-OperationBudget / budget approval verification",
+      "ledger validation: Read-ApprovalReplayLedgerState / Add-ApprovalReplayConsumption / external ledger anchor + witness continuity",
+      "runtime: lib/StorageGuard.GuardRuntime.ps1 or lib/StorageGuard.RemotionRuntime.ps1 -> run monitor -> child process launch",
+      "child process (only after context, budget, approval and ledger checks pass)"
+    ],
+    "fixture_host": {
+      "evidence": "WP-03 attack matrix: D09-D11 plus E_* and F_* static checks",
+      "context_helper": "StorageGuard.FixtureContext.ps1 (TEST FIXTURE ONLY)",
+      "directory": "tools/storage-governance/tests/fixture-host",
+      "call_chain": [
+        "run-*-fixture.ps1 / storage-*-fixture.ps1 (-ControlledFixture mandatory)",
+        "Get-FixtureGovernanceContext (G: test fixture paths only; never real machine anchor)",
+        "shared runtime lib/StorageGuard.GuardRuntime.ps1 or StorageGuard.RemotionRuntime.ps1 with ControlledFixture=$true",
+        "fixture guard path only (run-guard-fixture.ps1); production entry never calls fixture host; fixture host never calls production entry"
+      ],
+      "entries": [
+        "run-guard-fixture.ps1",
+        "run-remotion-fixture.ps1",
+        "storage-preflight-fixture.ps1",
+        "storage-postcheck-fixture.ps1"
+      ],
+      "can_switch_production_mode": false
+    }
+  },
+  "function_edges": {
+    "Get-ApprovalPropertyValue": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 91,
+      "calls_library_functions": []
+    },
+    "Get-ApprovalSha256HexFromBytes": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 103,
+      "calls_library_functions": []
+    },
+    "Get-ApprovalSha256HexFromText": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 114,
+      "calls_library_functions": [
+        "Get-ApprovalSha256HexFromBytes"
+      ]
+    },
+    "Get-ApprovalPublicKeyFingerprint": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 119,
+      "calls_library_functions": [
+        "Get-ApprovalSha256HexFromBytes"
+      ]
+    },
+    "Get-ApprovalCommandHash": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 129,
+      "calls_library_functions": [
+        "Get-ApprovalSha256HexFromBytes"
+      ]
+    },
+    "Get-ApprovalArgumentsHash": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 136,
+      "calls_library_functions": [
+        "Get-ApprovalSha256HexFromBytes"
+      ]
+    },
+    "Get-ApprovalSigningPayloadBytes": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 158,
+      "calls_library_functions": [
+        "Get-ApprovalPropertyValue"
+      ]
+    },
+    "Import-ApprovalPublicKey": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 175,
+      "calls_library_functions": []
+    },
+    "Test-ApprovalSignatureValue": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 211,
+      "calls_library_functions": [
+        "Import-ApprovalPublicKey"
+      ]
+    },
+    "Get-ApprovalRealTrustRootPath": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 241,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath"
+      ]
+    },
+    "Test-ApprovalTrustRootAcl": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 247,
+      "calls_library_functions": []
+    },
+    "Read-ApprovalTrustRoot": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 293,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Get-NormalizedFullPath",
+        "Test-AllowedDrive",
+        "Test-PathInside",
+        "Get-ApprovalPropertyValue",
+        "Get-ApprovalRealTrustRootPath",
+        "Test-ApprovalTrustRootAcl",
+        "Get-ApprovalSha256HexFromBytes",
+        "Get-ApprovalPublicKeyFingerprint",
+        "Import-ApprovalPublicKey"
+      ]
+    },
+    "Find-ApprovalTrustedPublicKey": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 507,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Get-ApprovalPropertyValue"
+      ]
+    },
+    "Get-ApprovalRealExternalAnchorPaths": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 525,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Get-ApprovalRealTrustRootPath"
+      ]
+    },
+    "Test-ApprovalPolicyAnchorStructure": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 540,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Get-ApprovalPropertyValue"
+      ]
+    },
+    "Test-ApprovalPolicyAnchorFile": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 576,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Test-PathInside",
+        "Test-ApprovalTrustRootAcl",
+        "Get-ApprovalSha256HexFromBytes",
+        "Find-ApprovalTrustedPublicKey",
+        "Test-ApprovalSignatureValue",
+        "Test-ApprovalPolicyAnchorStructure"
+      ]
+    },
+    "Read-RealTrustedStoragePolicy": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 685,
+      "calls_library_functions": [
+        "Get-ApprovalRealExternalAnchorPaths",
+        "Test-PathInside",
+        "Read-ApprovalTrustRoot",
+        "Test-ApprovalPolicyAnchorFile"
+      ]
+    },
+    "Get-ApprovalLedgerAnchorPath": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 709,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Get-NormalizedFullPath",
+        "Get-ApprovalRealExternalAnchorPaths"
+      ]
+    },
+    "Get-ApprovalLedgerAnchorSigningPayloadBytes": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 719,
+      "calls_library_functions": [
+        "Get-ApprovalPropertyValue"
+      ]
+    },
+    "Read-ApprovalLedgerAnchor": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 732,
+      "calls_library_functions": [
+        "Get-ApprovalLedgerAnchorPath",
+        "Get-ApprovalRealExternalAnchorPaths",
+        "Test-PathInside",
+        "Test-AllowedDrive",
+        "Test-ApprovalTrustRootAcl",
+        "Read-ApprovalTrustRoot",
+        "Find-ApprovalTrustedPublicKey",
+        "Get-Prop",
+        "Get-ApprovalLedgerAnchorSigningPayloadBytes",
+        "Test-ApprovalSignatureValue"
+      ]
+    },
+    "Read-ApprovalLedgerWitness": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 798,
+      "calls_library_functions": []
+    },
+    "Test-ApprovalLedgerAnchorMatchesMeta": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 828,
+      "calls_library_functions": [
+        "Get-Prop"
+      ]
+    },
+    "Get-ApprovalLedgerPaths": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 839,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Get-ApprovalPropertyValue",
+        "Get-NormalizedFullPath",
+        "Test-PathInside",
+        "Test-AllowedDrive",
+        "Get-ApprovalSha256HexFromBytes"
+      ]
+    },
+    "Get-ApprovalJournalEntryHash": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 868,
+      "calls_library_functions": [
+        "Get-ApprovalPropertyValue",
+        "Get-ApprovalSha256HexFromBytes"
+      ]
+    },
+    "Read-ApprovalLedgerJournalLocked": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 909,
+      "calls_library_functions": [
+        "Get-ApprovalJournalEntryHash"
+      ]
+    },
+    "Read-ApprovalTrustedRootMetaFile": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 944,
+      "calls_library_functions": []
+    },
+    "Test-ApprovalLedgerWritable": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 964,
+      "calls_library_functions": []
+    },
+    "Enter-ApprovalLedgerMutex": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 978,
+      "calls_library_functions": []
+    },
+    "Exit-ApprovalLedgerMutex": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 1000,
+      "calls_library_functions": []
+    },
+    "Read-ApprovalReplayLedgerState": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 1007,
+      "calls_library_functions": [
+        "Get-ApprovalLedgerPaths",
+        "Enter-ApprovalLedgerMutex",
+        "Read-ApprovalTrustedRootMetaFile",
+        "Read-ApprovalLedgerAnchor",
+        "Test-ApprovalLedgerAnchorMatchesMeta",
+        "Get-Prop",
+        "Read-ApprovalLedgerWitness",
+        "Read-ApprovalLedgerJournalLocked",
+        "Test-ApprovalLedgerWritable",
+        "Exit-ApprovalLedgerMutex"
+      ]
+    },
+    "Test-ApprovalReplayMarkers": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 1101,
+      "calls_library_functions": [
+        "Read-ApprovalReplayLedgerState"
+      ]
+    },
+    "Initialize-ApprovalReplayLedger": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 1106,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Get-NormalizedFullPath",
+        "Test-PathInside",
+        "Test-AllowedDrive",
+        "Get-ApprovalLedgerAnchorPath",
+        "Enter-ApprovalLedgerMutex",
+        "Read-ApprovalLedgerAnchor",
+        "Read-ApprovalTrustedRootMetaFile",
+        "Test-ApprovalLedgerAnchorMatchesMeta",
+        "Read-ApprovalLedgerJournalLocked",
+        "Read-ApprovalLedgerWitness",
+        "Get-ApprovalLedgerAnchorSigningPayloadBytes",
+        "Write-JsonFile",
+        "Exit-ApprovalLedgerMutex"
+      ]
+    },
+    "Add-ApprovalReplayConsumption": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 1214,
+      "calls_library_functions": [
+        "Get-ApprovalLedgerPaths",
+        "Enter-ApprovalLedgerMutex",
+        "Read-ApprovalLedgerAnchor",
+        "Read-ApprovalTrustedRootMetaFile",
+        "Test-ApprovalLedgerAnchorMatchesMeta",
+        "Read-ApprovalLedgerJournalLocked",
+        "Read-ApprovalLedgerWitness",
+        "Get-Prop",
+        "Remove-ApprovalOwnMarker",
+        "Get-ApprovalJournalEntryHash",
+        "Exit-ApprovalLedgerMutex"
+      ]
+    },
+    "Remove-ApprovalOwnMarker": {
+      "file": "StorageGuard.Approval.ps1",
+      "line": 1372,
+      "calls_library_functions": []
+    },
+    "Get-BudgetTemplateNames": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 5,
+      "calls_library_functions": [
+        "Get-Prop"
+      ]
+    },
+    "Get-NormalizedOperationName": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 12,
+      "calls_library_functions": []
+    },
+    "Get-RequiredBudgetTemplateForOperation": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 18,
+      "calls_library_functions": [
+        "Get-NormalizedOperationName",
+        "Get-Prop"
+      ]
+    },
+    "Get-RemotionActionFromInvocation": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 42,
+      "calls_library_functions": []
+    },
+    "ConvertTo-StrictLongField": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 69,
+      "calls_library_functions": []
+    },
+    "ConvertTo-StrictDoubleField": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 105,
+      "calls_library_functions": []
+    },
+    "Get-NullableLongField": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 134,
+      "calls_library_functions": [
+        "ConvertTo-StrictLongField"
+      ]
+    },
+    "Get-NullableDoubleField": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 140,
+      "calls_library_functions": [
+        "ConvertTo-StrictDoubleField"
+      ]
+    },
+    "Read-BudgetFileDocument": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 146,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Test-AllowedDrive",
+        "Test-PathInside"
+      ]
+    },
+    "Initialize-BudgetDecisionFields": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 220,
+      "calls_library_functions": []
+    },
+    "Resolve-OperationBudget": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 248,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Initialize-BudgetDecisionFields",
+        "Get-RequiredBudgetTemplateForOperation",
+        "Read-BudgetFileDocument",
+        "Get-NormalizedOperationName",
+        "ConvertTo-StrictLongField",
+        "ConvertTo-StrictDoubleField"
+      ]
+    },
+    "Test-BudgetApprovalFile": {
+      "file": "StorageGuard.Budget.ps1",
+      "line": 574,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Get-ApprovalPropertyValue",
+        "Get-NormalizedFullPath",
+        "Test-AllowedDrive",
+        "Test-PathInside",
+        "Read-ApprovalTrustRoot",
+        "Find-ApprovalTrustedPublicKey",
+        "Get-ApprovalPublicKeyFingerprint",
+        "Get-ApprovalSigningPayloadBytes",
+        "Test-ApprovalSignatureValue",
+        "ConvertTo-UtcDateTimeValue",
+        "Test-ApprovalReplayMarkers",
+        "Get-RequiredBudgetTemplateForOperation",
+        "Get-ApprovalCommandHash",
+        "Get-ApprovalArgumentsHash",
+        "Add-ApprovalReplayConsumption"
+      ]
+    },
+    "Get-UtcNowString": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 10,
+      "calls_library_functions": []
+    },
+    "ConvertTo-UtcDateTimeValue": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 14,
+      "calls_library_functions": []
+    },
+    "ConvertTo-UtcString": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 29,
+      "calls_library_functions": [
+        "ConvertTo-UtcDateTimeValue"
+      ]
+    },
+    "Remove-ProcessEnvironmentVariable": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 35,
+      "calls_library_functions": []
+    },
+    "Test-TextFileContainsAnyTerm": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 40,
+      "calls_library_functions": []
+    },
+    "Get-ObjectPropertyValue": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 67,
+      "calls_library_functions": []
+    },
+    "Get-Prop": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 79,
+      "calls_library_functions": [
+        "Get-ObjectPropertyValue"
+      ]
+    },
+    "Write-Utf8NoBom": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 84,
+      "calls_library_functions": []
+    },
+    "Write-JsonFile": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 93,
+      "calls_library_functions": [
+        "Write-Utf8NoBom"
+      ]
+    },
+    "Write-JsonLine": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 99,
+      "calls_library_functions": []
+    },
+    "Get-NormalizedFullPath": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 109,
+      "calls_library_functions": []
+    },
+    "Test-PathInside": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 118,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath"
+      ]
+    },
+    "Get-NormalizedDrive": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 136,
+      "calls_library_functions": []
+    },
+    "Test-AllowedDrive": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 143,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Get-NormalizedDrive"
+      ]
+    },
+    "Get-DefaultProjectContext": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 154,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath"
+      ]
+    },
+    "Get-Stage36ForbiddenProductionPolicyEnvNames": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 176,
+      "calls_library_functions": []
+    },
+    "Get-Stage36ForbiddenProductionFixtureEnvNames": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 187,
+      "calls_library_functions": []
+    },
+    "Get-ProductionGovernanceContext": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 208,
+      "calls_library_functions": [
+        "Get-Stage36ForbiddenProductionPolicyEnvNames",
+        "Get-Stage36ForbiddenProductionFixtureEnvNames",
+        "Get-DefaultProjectContext",
+        "Get-NormalizedFullPath",
+        "Read-RealTrustedStoragePolicy",
+        "Test-AllowedDrive",
+        "Test-PathInside"
+      ]
+    },
+    "Measure-Tree": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 297,
+      "calls_library_functions": []
+    },
+    "Measure-TreeStrict": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 336,
+      "calls_library_functions": []
+    },
+    "Get-FreeSpaceBytes": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 367,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath"
+      ]
+    },
+    "Expand-PolicyString": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 375,
+      "calls_library_functions": []
+    },
+    "Get-ProcessEnvSnapshot": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 397,
+      "calls_library_functions": []
+    },
+    "Restore-ProcessEnv": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 407,
+      "calls_library_functions": [
+        "Remove-ProcessEnvironmentVariable"
+      ]
+    },
+    "Get-ManagedEnvNames": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 419,
+      "calls_library_functions": []
+    },
+    "ConvertTo-NativeArgument": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 432,
+      "calls_library_functions": []
+    },
+    "Resolve-ExecutablePath": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 457,
+      "calls_library_functions": []
+    },
+    "Get-LiveProcess": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 479,
+      "calls_library_functions": []
+    },
+    "Get-ActiveRunEntries": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 484,
+      "calls_library_functions": [
+        "Get-LiveProcess"
+      ]
+    },
+    "Get-NodeNpmCacheCandidates": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 508,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath"
+      ]
+    },
+    "Get-NpmCacheWatchCandidates": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 524,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Get-NodeNpmCacheCandidates"
+      ]
+    },
+    "Get-TermList": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 553,
+      "calls_library_functions": []
+    },
+    "Test-NameHasTerm": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 563,
+      "calls_library_functions": []
+    },
+    "Get-TreeFileEntries": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 572,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "ConvertTo-UtcString"
+      ]
+    },
+    "Get-WorktreesOutsideRoot": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 610,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Test-PathInside"
+      ]
+    },
+    "New-ExternalWatchSpec": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 634,
+      "calls_library_functions": [
+        "Get-TermList",
+        "Get-NormalizedFullPath",
+        "Get-NpmCacheWatchCandidates",
+        "Test-PathInside",
+        "Expand-PolicyString",
+        "Get-Prop",
+        "Test-AllowedDrive",
+        "Get-ActualNonAllowedDriveRoots"
+      ]
+    },
+    "Get-ExternalSnapshot": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 755,
+      "calls_library_functions": [
+        "Get-TreeFileEntries",
+        "Get-Prop",
+        "Get-UtcNowString"
+      ]
+    },
+    "Compare-ExternalSnapshotDetailed": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 807,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Get-UtcNowString",
+        "Get-TreeFileEntries",
+        "Test-TextFileContainsAnyTerm",
+        "Test-NameHasTerm"
+      ]
+    },
+    "Compare-ExternalSnapshot": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 976,
+      "calls_library_functions": [
+        "Compare-ExternalSnapshotDetailed"
+      ]
+    },
+    "Get-ExternalFullScan": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 982,
+      "calls_library_functions": [
+        "Get-TermList",
+        "ConvertTo-UtcDateTimeValue",
+        "Test-PathInside",
+        "Expand-PolicyString",
+        "Get-NormalizedFullPath",
+        "Test-AllowedDrive",
+        "Get-TreeFileEntries",
+        "Test-TextFileContainsAnyTerm",
+        "Get-Prop",
+        "Get-ActualNonAllowedDriveRoots",
+        "Get-WorktreesOutsideRoot",
+        "Get-UtcNowString",
+        "ConvertTo-UtcString"
+      ]
+    },
+    "Get-RemotionCacheWatchPaths": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 1186,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Measure-Tree"
+      ]
+    },
+    "Test-RemotionCacheGrowth": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 1212,
+      "calls_library_functions": []
+    },
+    "Get-CacheSnapshot": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 1241,
+      "calls_library_functions": [
+        "Get-RemotionCacheWatchPaths",
+        "Get-NpmCacheWatchCandidates",
+        "Measure-Tree",
+        "Get-UtcNowString"
+      ]
+    },
+    "Get-NewFilesSince": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 1273,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Test-PathInside",
+        "ConvertTo-UtcString"
+      ]
+    },
+    "Invoke-StoragePreflight": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 1313,
+      "calls_library_functions": [
+        "Get-Prop",
+        "Get-UtcNowString",
+        "Initialize-BudgetDecisionFields",
+        "Get-NormalizedFullPath",
+        "Test-AllowedDrive",
+        "Test-PathInside",
+        "Get-RequiredBudgetTemplateForOperation",
+        "Get-RemotionActionFromInvocation",
+        "Get-NormalizedOperationName",
+        "Measure-Tree",
+        "Get-FreeSpaceBytes",
+        "Resolve-OperationBudget",
+        "Get-ActiveRunEntries",
+        "Test-BudgetApprovalFile"
+      ]
+    },
+    "Invoke-StoragePostcheck": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 1626,
+      "calls_library_functions": [
+        "Get-UtcNowString",
+        "Get-NormalizedFullPath",
+        "Get-ObjectPropertyValue",
+        "ConvertTo-UtcDateTimeValue",
+        "Measure-Tree",
+        "Get-FreeSpaceBytes",
+        "Get-CacheSnapshot",
+        "New-ExternalWatchSpec",
+        "Get-ExternalFullScan",
+        "Get-NewFilesSince",
+        "Test-PathInside"
+      ]
+    },
+    "Remove-TaskTempTreeSafe": {
+      "file": "StorageGuard.Common.ps1",
+      "line": 1808,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Test-PathInside",
+        "Measure-Tree"
+      ]
+    },
+    "Get-LiveProcessIds": {
+      "file": "StorageGuard.GuardRuntime.ps1",
+      "line": 52,
+      "calls_library_functions": []
+    },
+    "Stop-ChildProcessTree": {
+      "file": "StorageGuard.GuardRuntime.ps1",
+      "line": 63,
+      "calls_library_functions": [
+        "Get-LiveProcessIds"
+      ]
+    },
+    "Remove-DirContentsSafely": {
+      "file": "StorageGuard.GuardRuntime.ps1",
+      "line": 93,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Test-PathInside",
+        "Measure-Tree"
+      ]
+    },
+    "Get-ActualNonAllowedDriveRoots": {
+      "file": "StorageGuard.Monitoring.ps1",
+      "line": 4,
+      "calls_library_functions": [
+        "Get-NormalizedDrive"
+      ]
+    },
+    "Get-ProcessTable": {
+      "file": "StorageGuard.Monitoring.ps1",
+      "line": 27,
+      "calls_library_functions": [
+        "ConvertTo-UtcString"
+      ]
+    },
+    "Get-DescendantProcessTable": {
+      "file": "StorageGuard.Monitoring.ps1",
+      "line": 49,
+      "calls_library_functions": [
+        "Get-ProcessTable"
+      ]
+    },
+    "Test-LaunchPathSafety": {
+      "file": "StorageGuard.Monitoring.ps1",
+      "line": 93,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Test-AllowedDrive",
+        "Test-PathInside"
+      ]
+    },
+    "Test-EnvironmentRedirectMapInsideRun": {
+      "file": "StorageGuard.Monitoring.ps1",
+      "line": 143,
+      "calls_library_functions": [
+        "Get-NormalizedFullPath",
+        "Test-AllowedDrive",
+        "Test-PathInside"
+      ]
+    },
+    "Write-WrapperRejection": {
+      "file": "StorageGuard.RemotionRuntime.ps1",
+      "line": 47,
+      "calls_library_functions": [
+        "Get-UtcNowString"
+      ]
+    },
+    "Get-Stage36ForbiddenApprovalEnvPresent": {
+      "file": "StorageGuard.UserApproval.ps1",
+      "line": 34,
+      "calls_library_functions": []
+    },
+    "Get-Stage36UserApprovalChallengeHash": {
+      "file": "StorageGuard.UserApproval.ps1",
+      "line": 43,
+      "calls_library_functions": [
+        "Get-ApprovalPropertyValue",
+        "Get-ApprovalSha256HexFromBytes"
+      ]
+    },
+    "Test-Stage36InteractiveSessionBoundary": {
+      "file": "StorageGuard.UserApproval.ps1",
+      "line": 67,
+      "calls_library_functions": [
+        "Get-Stage36ForbiddenApprovalEnvPresent"
+      ]
+    },
+    "Get-Stage36UserAuthenticationProviderAssessment": {
+      "file": "StorageGuard.UserApproval.ps1",
+      "line": 105,
+      "calls_library_functions": [
+        "Get-UtcNowString",
+        "Test-Stage36InteractiveSessionBoundary"
+      ]
+    },
+    "Test-Stage36UserConfirmationBinding": {
+      "file": "StorageGuard.UserApproval.ps1",
+      "line": 162,
+      "calls_library_functions": [
+        "Get-UtcNowString",
+        "Get-Prop",
+        "Get-Stage36UserApprovalChallengeHash",
+        "Get-ApprovalPropertyValue"
+      ]
+    },
+    "Read-Stage36InteractiveUserConfirmation": {
+      "file": "StorageGuard.UserApproval.ps1",
+      "line": 248,
+      "calls_library_functions": [
+        "Get-Stage36UserApprovalChallengeHash",
+        "Get-UtcNowString"
+      ]
+    }
+  },
+  "function_edge_file_count": 108,
+  "checks": [
+    {
+      "check_id": "E_run-guard.ps1_parse",
+      "description": "run-guard.ps1 parses with zero syntax errors",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_run-guard.ps1_no_forbidden_params",
+      "description": "run-guard.ps1 exposes no fixture/path override parameters",
+      "status": "PASS",
+      "passed": true,
+      "detail": "params=Command,Arguments,Operation,WorkingDirectory,RunId,BudgetProfile,BudgetFile,ExpectedAdditionalBytes,SafetyMarginBytes,HighOccupancy,EstimatedFrames,FrameBytes,EstimatedCacheBytes,EstimatedTempBytes,Width,Height,DurationSeconds,Fps,Format,BudgetApprovalFile,MonitorIntervalSeconds,TimeoutSeconds,RecordBlocked,IgnoreConcurrent"
+    },
+    {
+      "check_id": "E_run-guard.ps1_production_context_only",
+      "description": "run-guard.ps1 uses fixed production context constructor",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_run-guard.ps1_no_fixture_refs",
+      "description": "run-guard.ps1 has no ControlledFixture/fixture-host/test-directory reference",
+      "status": "PASS",
+      "passed": true,
+      "detail": "raw_hits="
+    },
+    {
+      "check_id": "E_run-guard.ps1_no_path_override_params",
+      "description": "run-guard.ps1 has no PolicyPath/TrustRootFile/ProjectRoot/RuntimeRoot/RemotionCliPath parameter",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_run-guard.ps1_no_env_reads",
+      "description": "run-guard.ps1 does not read environment variables directly",
+      "status": "PASS",
+      "passed": true,
+      "detail": "env_reads="
+    },
+    {
+      "check_id": "E_run-remotion.ps1_parse",
+      "description": "run-remotion.ps1 parses with zero syntax errors",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_run-remotion.ps1_no_forbidden_params",
+      "description": "run-remotion.ps1 exposes no fixture/path override parameters",
+      "status": "PASS",
+      "passed": true,
+      "detail": "params=Action,RemotionArgs,RunId,WorkingDirectory,BudgetProfile,BudgetFile,ExpectedAdditionalBytes,SafetyMarginBytes,HighOccupancy,EstimatedFrames,FrameBytes,EstimatedCacheBytes,EstimatedTempBytes,Width,Height,DurationSeconds,Fps,Format,BudgetApprovalFile,MonitorIntervalSeconds,TimeoutSeconds,IgnoreConcurrent"
+    },
+    {
+      "check_id": "E_run-remotion.ps1_production_context_only",
+      "description": "run-remotion.ps1 uses fixed production context constructor",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_run-remotion.ps1_no_fixture_refs",
+      "description": "run-remotion.ps1 has no ControlledFixture/fixture-host/test-directory reference",
+      "status": "PASS",
+      "passed": true,
+      "detail": "raw_hits="
+    },
+    {
+      "check_id": "E_run-remotion.ps1_no_path_override_params",
+      "description": "run-remotion.ps1 has no PolicyPath/TrustRootFile/ProjectRoot/RuntimeRoot/RemotionCliPath parameter",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_run-remotion.ps1_no_env_reads",
+      "description": "run-remotion.ps1 does not read environment variables directly",
+      "status": "PASS",
+      "passed": true,
+      "detail": "env_reads="
+    },
+    {
+      "check_id": "E_storage-preflight.ps1_parse",
+      "description": "storage-preflight.ps1 parses with zero syntax errors",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_storage-preflight.ps1_no_forbidden_params",
+      "description": "storage-preflight.ps1 exposes no fixture/path override parameters",
+      "status": "PASS",
+      "passed": true,
+      "detail": "params=WorkingDirectory,Operation,Command,Arguments,BudgetProfile,BudgetFile,ExpectedAdditionalBytes,SafetyMarginBytes,HighOccupancy,EstimatedFrames,FrameBytes,EstimatedCacheBytes,EstimatedTempBytes,Width,Height,DurationSeconds,Fps,Format,BudgetApprovalFile,RunId,OutputJson,IgnoreConcurrent"
+    },
+    {
+      "check_id": "E_storage-preflight.ps1_production_context_only",
+      "description": "storage-preflight.ps1 uses fixed production context constructor",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_storage-preflight.ps1_no_fixture_refs",
+      "description": "storage-preflight.ps1 has no ControlledFixture/fixture-host/test-directory reference",
+      "status": "PASS",
+      "passed": true,
+      "detail": "raw_hits="
+    },
+    {
+      "check_id": "E_storage-preflight.ps1_no_path_override_params",
+      "description": "storage-preflight.ps1 has no PolicyPath/TrustRootFile/ProjectRoot/RuntimeRoot/RemotionCliPath parameter",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_storage-preflight.ps1_no_env_reads",
+      "description": "storage-preflight.ps1 does not read environment variables directly",
+      "status": "PASS",
+      "passed": true,
+      "detail": "env_reads="
+    },
+    {
+      "check_id": "E_storage-postcheck.ps1_parse",
+      "description": "storage-postcheck.ps1 parses with zero syntax errors",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_storage-postcheck.ps1_no_forbidden_params",
+      "description": "storage-postcheck.ps1 exposes no fixture/path override parameters",
+      "status": "PASS",
+      "passed": true,
+      "detail": "params=WorkingDirectory,RunDirectory,SinceUtc,RunId,Operation,OutputJson"
+    },
+    {
+      "check_id": "E_storage-postcheck.ps1_production_context_only",
+      "description": "storage-postcheck.ps1 uses fixed production context constructor",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_storage-postcheck.ps1_no_fixture_refs",
+      "description": "storage-postcheck.ps1 has no ControlledFixture/fixture-host/test-directory reference",
+      "status": "PASS",
+      "passed": true,
+      "detail": "raw_hits="
+    },
+    {
+      "check_id": "E_storage-postcheck.ps1_no_path_override_params",
+      "description": "storage-postcheck.ps1 has no PolicyPath/TrustRootFile/ProjectRoot/RuntimeRoot/RemotionCliPath parameter",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_storage-postcheck.ps1_no_env_reads",
+      "description": "storage-postcheck.ps1 does not read environment variables directly",
+      "status": "PASS",
+      "passed": true,
+      "detail": "env_reads="
+    },
+    {
+      "check_id": "E_sign-controlled-approval.ps1_parse",
+      "description": "sign-controlled-approval.ps1 parses with zero syntax errors",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_sign-controlled-approval.ps1_no_forbidden_params",
+      "description": "sign-controlled-approval.ps1 exposes no fixture/path override parameters",
+      "status": "PASS",
+      "passed": true,
+      "detail": "params=CertificateThumbprint,ApprovalId,Operation,BudgetProfile,MaximumProjectSizeBytes,MaximumRunDirectoryBytes,Command,Arguments,Nonce,ApproverIdentity,ApprovalTimestamp,ExpirationTimestamp,OutputPath"
+    },
+    {
+      "check_id": "E_sign-controlled-approval.ps1_production_context_only",
+      "description": "sign-controlled-approval.ps1 uses fixed production context constructor",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_sign-controlled-approval.ps1_no_fixture_refs",
+      "description": "sign-controlled-approval.ps1 has no ControlledFixture/fixture-host/test-directory reference",
+      "status": "PASS",
+      "passed": true,
+      "detail": "raw_hits="
+    },
+    {
+      "check_id": "E_sign-controlled-approval.ps1_no_path_override_params",
+      "description": "sign-controlled-approval.ps1 has no PolicyPath/TrustRootFile/ProjectRoot/RuntimeRoot/RemotionCliPath parameter",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_sign-controlled-approval.ps1_no_env_reads",
+      "description": "sign-controlled-approval.ps1 does not read environment variables directly",
+      "status": "PASS",
+      "passed": true,
+      "detail": "env_reads="
+    },
+    {
+      "check_id": "E_initialize-approval-ledger.ps1_parse",
+      "description": "initialize-approval-ledger.ps1 parses with zero syntax errors",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_initialize-approval-ledger.ps1_no_forbidden_params",
+      "description": "initialize-approval-ledger.ps1 exposes no fixture/path override parameters",
+      "status": "PASS",
+      "passed": true,
+      "detail": "params="
+    },
+    {
+      "check_id": "E_initialize-approval-ledger.ps1_production_context_only",
+      "description": "initialize-approval-ledger.ps1 uses fixed production context constructor",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_initialize-approval-ledger.ps1_no_fixture_refs",
+      "description": "initialize-approval-ledger.ps1 has no ControlledFixture/fixture-host/test-directory reference",
+      "status": "PASS",
+      "passed": true,
+      "detail": "raw_hits="
+    },
+    {
+      "check_id": "E_initialize-approval-ledger.ps1_no_path_override_params",
+      "description": "initialize-approval-ledger.ps1 has no PolicyPath/TrustRootFile/ProjectRoot/RuntimeRoot/RemotionCliPath parameter",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "E_initialize-approval-ledger.ps1_no_env_reads",
+      "description": "initialize-approval-ledger.ps1 does not read environment variables directly",
+      "status": "PASS",
+      "passed": true,
+      "detail": "env_reads="
+    },
+    {
+      "check_id": "S_no_fixture_helper_refs_in_production",
+      "description": "Production entries have zero fixture refs; lib files contain only explicit defensive rejection of fixture guard paths",
+      "status": "PASS",
+      "passed": true,
+      "detail": "files_scanned=13 matches=1 unexpected=0"
+    },
+    {
+      "check_id": "S_no_unregistered_public_entry",
+      "description": "All public root .ps1 files are registered formal entries",
+      "status": "PASS",
+      "passed": true,
+      "detail": "root_scripts=initialize-approval-ledger.ps1,run-guard.ps1,run-remotion.ps1,sign-controlled-approval.ps1,storage-postcheck.ps1,storage-preflight.ps1; unregistered="
+    },
+    {
+      "check_id": "F_run-guard-fixture.ps1_requires_switch",
+      "description": "fixture entry run-guard-fixture.ps1 requires explicit -ControlledFixture",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_run-guard-fixture.ps1_no_production_context",
+      "description": "fixture entry run-guard-fixture.ps1 never calls Get-ProductionGovernanceContext",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_run-guard-fixture.ps1_uses_fixture_context",
+      "description": "fixture entry run-guard-fixture.ps1 uses only Get-FixtureGovernanceContext",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_run-remotion-fixture.ps1_requires_switch",
+      "description": "fixture entry run-remotion-fixture.ps1 requires explicit -ControlledFixture",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_run-remotion-fixture.ps1_no_production_context",
+      "description": "fixture entry run-remotion-fixture.ps1 never calls Get-ProductionGovernanceContext",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_run-remotion-fixture.ps1_uses_fixture_context",
+      "description": "fixture entry run-remotion-fixture.ps1 uses only Get-FixtureGovernanceContext",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_storage-postcheck-fixture.ps1_requires_switch",
+      "description": "fixture entry storage-postcheck-fixture.ps1 requires explicit -ControlledFixture",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_storage-postcheck-fixture.ps1_no_production_context",
+      "description": "fixture entry storage-postcheck-fixture.ps1 never calls Get-ProductionGovernanceContext",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_storage-postcheck-fixture.ps1_uses_fixture_context",
+      "description": "fixture entry storage-postcheck-fixture.ps1 uses only Get-FixtureGovernanceContext",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_storage-preflight-fixture.ps1_requires_switch",
+      "description": "fixture entry storage-preflight-fixture.ps1 requires explicit -ControlledFixture",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_storage-preflight-fixture.ps1_no_production_context",
+      "description": "fixture entry storage-preflight-fixture.ps1 never calls Get-ProductionGovernanceContext",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_storage-preflight-fixture.ps1_uses_fixture_context",
+      "description": "fixture entry storage-preflight-fixture.ps1 uses only Get-FixtureGovernanceContext",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "F_all_entries_present",
+      "description": "All four fixture host entries plus fixture context helper exist",
+      "status": "PASS",
+      "passed": true,
+      "detail": ""
+    },
+    {
+      "check_id": "G_controlled_fixture_true_only_in_tests_fixture_host",
+      "description": "ControlledFixture=$true is constructed only under tests/ (fixture-host helper and test harnesses), never in production entries/lib",
+      "status": "PASS",
+      "passed": true,
+      "detail": "production_true_sites=0 fixture_host_true_sites=2 all_true_sites=42"
+    },
+    {
+      "check_id": "P_override_refs_classified_and_runtime_guarded",
+      "description": "Formal entries expose zero path overrides; remaining non-test refs are fixed anchor resolution/rejection logic/shared runtime guarded fields",
+      "status": "PASS",
+      "passed": true,
+      "detail": "non_test_refs=89 unexpected=0 files=tools/storage-governance/lib/StorageGuard.Approval.ps1,tools/storage-governance/lib/StorageGuard.Common.ps1,tools/storage-governance/lib/StorageGuard.GuardRuntime.ps1,tools/storage-governance/lib/StorageGuard.RemotionRuntime.ps1 runtime_override_guards=True"
+    },
+    {
+      "check_id": "C_common_env_rejection_checks_present",
+      "description": "Common production context rejects policy/fixture env overrides and direct ControlledFixture fail-closed",
+      "status": "PASS",
+      "passed": true,
+      "detail": "common_env_lines=179,191,380,381,382,383,384,385,401,530,531,534,535,1742"
+    },
+    {
+      "check_id": "K_security_chain_calls_present",
+      "description": "Static call graph contains external policy/trust root, ledger, budget and monitoring primitives",
+      "status": "PASS",
+      "passed": true,
+      "detail": "production_context_reads_external_signed_policy=True, production_context_checks_policy_env=True, production_context_checks_fixture_env=True, external_policy_validation_reads_trust_root=True, ledger_state_function_present=True, ledger_consume_function_present=True, ledger_init_function_present=True, budget_resolution_function_present=True, preflight_calls_budget=True, preflight_checks_ledger=True, monitoring_function_present=True"
+    }
+  ],
+  "totals": {
+    "total_checks": 55,
+    "pass": 55,
+    "fail": 0,
+    "not_run": 0,
+    "not_applicable": 0
+  }
+}

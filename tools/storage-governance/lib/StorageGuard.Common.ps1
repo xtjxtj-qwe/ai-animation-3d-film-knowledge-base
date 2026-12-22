@@ -173,113 +173,102 @@ function Get-DefaultProjectContext {
     throw "Unable to detect project root from script directory: $scriptDir"
 }
 
-function Get-GovernanceContext {
+function Get-Stage36ForbiddenProductionPolicyEnvNames {
+    $present = @()
+    $names = @('STAGE36_STORAGE_POLICY_PATH', 'STAGE36_POLICY_PATH', 'STORAGE_POLICY_PATH', 'STAGE36_POLICY_OVERRIDE')
+    $envVars = [Environment]::GetEnvironmentVariables('Process')
+    foreach ($k in $envVars.Keys) {
+        $key = [string]$k
+        foreach ($n in $names) { if ($key -ieq $n -and $present -notcontains $key) { $present += $key } }
+    }
+    return @($present | Sort-Object -Unique)
+}
+
+function Get-Stage36ForbiddenProductionFixtureEnvNames {
+    # FIX-07: production entries must never be switched into test/fixture mode
+    # or redirected to fixture trust roots via environment variables.
+    $present = @()
+    $all = [Environment]::GetEnvironmentVariables('Process')
+    $exact = @(
+        'STAGE36_CONTROLLED_FIXTURE', 'STAGE36_FIXTURE_MODE', 'STAGE36_TEST_FIXTURE',
+        'STAGE36_FIXTURE_HOST', 'STAGE36_STORAGE_FIXTURE', 'STAGE36_FIXTURE_POLICY_PATH',
+        'STAGE36_FIXTURE_TRUST_ROOT_FILE', 'STAGE36_FIXTURE_TRUST_ROOT', 'STAGE36_TEST_MODE',
+        'STAGE36_USE_FIXTURE', 'STAGE36_STORAGE_POLICY_TRUST_ROOT', 'STAGE36_POLICY_TRUST_ROOT_FILE'
+    )
+    foreach ($k in $all.Keys) {
+        $key = [string]$k
+        $hit = $false
+        foreach ($n in $exact) { if ($key -ieq $n) { $hit = $true; break } }
+        if (-not $hit -and ($key -imatch '^STAGE36_.*(FIXTURE|CONTROLLED_FIXTURE|TEST_MODE|POLICY_TRUST_ROOT|TRUST_ROOT_FILE)')) { $hit = $true }
+        if ($hit -and $present -notcontains $key) { $present += $key }
+    }
+    return @($present | Sort-Object -Unique)
+}
+
+function Get-ProductionGovernanceContext {
     param(
         [Parameter(Mandatory)][string]$ScriptDirectory,
-        [string]$ProjectRoot,
-        [string]$RuntimeRoot,
+        # Override parameters are accepted only so direct callers can be rejected
+        # explicitly with a stable fail-closed reason. Production entries do not
+        # expose these parameters at all.
         [string]$PolicyPath,
         [string]$TrustRootFile,
+        [string]$ProjectRoot,
+        [string]$RuntimeRoot,
         [switch]$ControlledFixture
     )
+    $policyEnv = @(Get-Stage36ForbiddenProductionPolicyEnvNames)
+    if ($policyEnv.Count -gt 0) {
+        throw "policy_env_override_rejected_fail_closed: $($policyEnv[0])"
+    }
+    $fixtureEnv = @(Get-Stage36ForbiddenProductionFixtureEnvNames)
+    if ($fixtureEnv.Count -gt 0) {
+        throw "production_fixture_env_override_rejected_fail_closed: $($fixtureEnv[0])"
+    }
+    if ($ControlledFixture) {
+        throw 'controlled_fixture_rejected_in_production_context_fail_closed'
+    }
+    if (-not [string]::IsNullOrWhiteSpace($PolicyPath)) {
+        throw 'policy_path_override_rejected_fail_closed: real context always uses the fixed externally signed storage policy'
+    }
+    if (-not [string]::IsNullOrWhiteSpace($TrustRootFile)) {
+        throw 'trust_root_file_override_rejected_fail_closed: real context always uses the machine-protected external trust root'
+    }
     $detected = Get-DefaultProjectContext -ScriptDirectory $ScriptDirectory
     $detectedRoot = Get-NormalizedFullPath $detected.DetectedProjectRoot
-    $project = $detectedRoot
     $worktree = Get-NormalizedFullPath $detected.DetectedWorktreeRoot
+    $project = $detectedRoot
     if (-not [string]::IsNullOrWhiteSpace($ProjectRoot)) {
         $candidate = Get-NormalizedFullPath $ProjectRoot
-        if (-not $ControlledFixture -and -not $candidate.Equals($detectedRoot, [StringComparison]::OrdinalIgnoreCase)) {
-            throw "ProjectRoot override requires -ControlledFixture and must not bypass detected project root."
+        if (-not $candidate.Equals($detectedRoot, [StringComparison]::OrdinalIgnoreCase)) {
+            throw 'project_root_override_rejected_fail_closed: real context must use detected project root'
         }
-        if (-not (Test-Path -LiteralPath $candidate)) { throw "ProjectRoot does not exist: $candidate" }
-        $project = $candidate
-        $worktree = $candidate
+    }
+    if (-not [string]::IsNullOrWhiteSpace($RuntimeRoot)) {
+        throw 'runtime_root_override_rejected_fail_closed: real context uses policy runtime root inside project'
     }
     if (-not (Test-Path -LiteralPath $project)) { throw "ProjectRoot does not exist: $project" }
-    if (-not $ControlledFixture -and -not [string]::IsNullOrWhiteSpace($TrustRootFile)) {
-        throw 'TrustRootFile override is only permitted with -ControlledFixture; real context always uses the machine-protected external trust root.'
+    # FIX-06 WP-02 + FIX-07: real context has ONE fixed policy source outside
+    # the Agent-writable project directory: an externally signed copy under
+    # CommonApplicationData\Stage36StorageGovernance. No fixture path is read.
+    $policyResult = Read-RealTrustedStoragePolicy -DetectedProjectRoot $detectedRoot
+    if (-not [bool]$policyResult.ok) {
+        $extra = if ($policyResult.error) { " ($($policyResult.error))" } else { '' }
+        throw "trusted_external_storage_policy_unavailable_fail_closed: $($policyResult.reason)$extra"
     }
-    $policyFile = $null
-    $policy = $null
-    $policySourceKind = $null
-    $policySha256 = $null
-    $policySignaturePath = $null
-    $policyTrustAnchorFingerprint = $null
-    if (-not $ControlledFixture) {
-        # FIX-06 WP-02: real context has ONE fixed policy source outside the
-        # Agent-writable project directory: an externally signed copy under
-        # CommonApplicationData\Stage36StorageGovernance. Any explicit PolicyPath,
-        # env override, or project-local policy file is rejected fail-closed.
-        if (-not [string]::IsNullOrWhiteSpace($PolicyPath)) {
-            throw 'policy_path_override_rejected_fail_closed: real context always uses the fixed externally signed storage policy'
-        }
-        foreach ($pn in @('STAGE36_STORAGE_POLICY_PATH', 'STAGE36_POLICY_PATH', 'STORAGE_POLICY_PATH', 'STAGE36_POLICY_OVERRIDE')) {
-            if ($null -ne [Environment]::GetEnvironmentVariable($pn, 'Process')) {
-                throw "policy_env_override_rejected_fail_closed: $pn"
-            }
-        }
-        $policyResult = Read-RealTrustedStoragePolicy -DetectedProjectRoot $detectedRoot
-        if (-not [bool]$policyResult.ok) {
-            $extra = if ($policyResult.error) { " ($($policyResult.error))" } else { '' }
-            throw "trusted_external_storage_policy_unavailable_fail_closed: $($policyResult.reason)$extra"
-        }
-        $policyFile = Get-NormalizedFullPath $policyResult.policy_path
-        $policy = $policyResult.policy
-        $policySourceKind = 'external_signed_machine_protected_file'
-        $policySha256 = [string]$policyResult.policy_sha256
-        $policySignaturePath = Get-NormalizedFullPath $policyResult.signature_path
-        $policyTrustAnchorFingerprint = [string]$policyResult.public_key_fingerprint
-        $allowedDrive = [string]$policy.allowed_drive
-    } else {
-        $policyFile = if (-not [string]::IsNullOrWhiteSpace($PolicyPath)) {
-            Get-NormalizedFullPath $PolicyPath
-        } else {
-            Get-NormalizedFullPath (Join-Path $ScriptDirectory 'storage-policy.json')
-        }
-        if (-not (Test-Path -LiteralPath $policyFile)) { throw "Policy file not found: $policyFile" }
-        $policy = Get-Content -LiteralPath $policyFile -Raw -Encoding utf8 | ConvertFrom-Json
-        $allowedDrive = [string]$policy.allowed_drive
-        if (-not (Test-AllowedDrive -Path $project -AllowedDrive $allowedDrive)) {
-            throw "ProjectRoot is outside allowed drive ${allowedDrive}: $project"
-        }
-        if (-not (Test-AllowedDrive -Path $policyFile -AllowedDrive $allowedDrive)) {
-            throw "Controlled fixture policy must still be on allowed drive ${allowedDrive}: $policyFile"
-        }
-        $policySourceKind = 'controlled_fixture_local_policy_not_real_trust'
-    }
+    $policyFile = Get-NormalizedFullPath $policyResult.policy_path
+    $policy = $policyResult.policy
+    $policySourceKind = 'external_signed_machine_protected_file'
+    $policySha256 = [string]$policyResult.policy_sha256
+    $policySignaturePath = Get-NormalizedFullPath $policyResult.signature_path
+    $policyTrustAnchorFingerprint = [string]$policyResult.public_key_fingerprint
+    $allowedDrive = [string]$policy.allowed_drive
     if (-not (Test-AllowedDrive -Path $project -AllowedDrive $allowedDrive)) {
         throw "ProjectRoot is outside allowed drive ${allowedDrive}: $project"
     }
-    $trustRootResolved = $null
-    if (-not [string]::IsNullOrWhiteSpace($TrustRootFile)) {
-        if (-not $ControlledFixture) {
-            throw 'TrustRootFile override is only permitted with -ControlledFixture; real context always uses the machine-protected external trust root.'
-        }
-        $trustRootResolved = Get-NormalizedFullPath $TrustRootFile
-        if (-not (Test-AllowedDrive -Path $trustRootResolved -AllowedDrive $allowedDrive)) {
-            throw "Controlled fixture TrustRootFile must be on allowed drive ${allowedDrive}: $trustRootResolved"
-        }
-        if (-not (Test-PathInside -Child $trustRootResolved -Parent $detectedRoot)) {
-            throw "Controlled fixture TrustRootFile must remain inside detected project root: $trustRootResolved"
-        }
-        if ($trustRootResolved.Equals($policyFile, [StringComparison]::OrdinalIgnoreCase)) {
-            throw 'Controlled fixture TrustRootFile must be a separate external fixture file, not storage-policy.json.'
-        }
-    }
     $runtimeRelative = [string]$policy.runtime.runtime_root_rel
-    $runtime = if (-not [string]::IsNullOrWhiteSpace($RuntimeRoot)) {
-        Get-NormalizedFullPath $RuntimeRoot
-    } else {
-        Get-NormalizedFullPath (Join-Path $worktree $runtimeRelative)
-    }
-    if ($ControlledFixture) {
-        if (-not (Test-AllowedDrive -Path $runtime -AllowedDrive $allowedDrive)) {
-            throw "RuntimeRoot must be on allowed drive ${allowedDrive}: $runtime"
-        }
-        if (-not (Test-PathInside -Child $runtime -Parent $detectedRoot)) {
-            throw "Controlled fixture RuntimeRoot must remain inside detected project root: $runtime"
-        }
-    } elseif (-not (Test-PathInside -Child $runtime -Parent $project)) {
+    $runtime = Get-NormalizedFullPath (Join-Path $worktree $runtimeRelative)
+    if (-not (Test-PathInside -Child $runtime -Parent $project)) {
         throw "RuntimeRoot must be inside project root: $runtime"
     }
     $runs = Join-Path $runtime ([string]$policy.runtime.runs_subdir)
@@ -295,17 +284,16 @@ function Get-GovernanceContext {
         PolicySha256 = $policySha256
         PolicySourceKind = $policySourceKind
         PolicyTrustAnchorFingerprint = $policyTrustAnchorFingerprint
-        TrustRootFile = $trustRootResolved
+        TrustRootFile = $null
         Policy = $policy
         AllowedDrive = $allowedDrive
         RuntimeRoot = $runtime
         RunsRoot = Get-NormalizedFullPath $runs
         ActiveRunsRoot = Get-NormalizedFullPath $active
-        ControlledFixture = [bool]$ControlledFixture
+        ControlledFixture = $false
         DetectionMethod = $detected.Method
     }
 }
-
 function Measure-Tree {
     param([string]$Path)
     $result = [ordered]@{exists = $false; bytes = [int64]0; files = 0; directories = 0}

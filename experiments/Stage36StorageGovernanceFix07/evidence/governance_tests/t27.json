@@ -1,0 +1,70 @@
+{
+  "id": "T27",
+  "name": "Child process writing external directory is detected, recorded with process tree, and entire tree terminated",
+  "classification": "CONTROLLED_FIXTURE_G_DRIVE_SIMULATED_STRICT_ROOT",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=20 status=VIOLATION_EXTERNAL_WRITE parent=24436 child=7152 child_alive=False tree_snapshot_pids=24436,7152 targeted=7152"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Strict watched directory is a G-drive fixture; verifies descendant write detection + tree kill.",
+    "exit_code": 20,
+    "status": "VIOLATION_EXTERNAL_WRITE",
+    "parent_pid": 24436,
+    "child_pid": 7152,
+    "child_alive_after": false,
+    "termination": {
+      "reason": "EXTERNAL_WRITE",
+      "approved_limit_enforced": false,
+      "approved_maximum_run_directory_bytes": null,
+      "approved_limit_source": null,
+      "approval_id": null,
+      "run_dir_bytes_before_limit": null,
+      "run_dir_bytes_at_detection": null,
+      "run_dir_bytes_after_termination": 20589,
+      "run_dir_strict_measure_after_termination_ok": true,
+      "run_dir_strict_measure_after_termination_error": "",
+      "run_directory_monitoring_error": null,
+      "detected_at_utc": "2026-12-22T01:18:11.792Z",
+      "termination_started_at_utc": "2026-12-22T01:18:12.006Z",
+      "terminated_at_utc": "2026-12-22T01:18:12.735Z",
+      "child_pid": 24436,
+      "descendant_pids_targeted": [
+        7152
+      ],
+      "termination_duration_ms": 727.64,
+      "process_tree_recheck_performed": true,
+      "process_tree_recheck_attempts": 1,
+      "process_tree_recheck_duration_ms": 0.01,
+      "child_root_alive_after_kill": false,
+      "descendants_alive_after_kill": [],
+      "process_ids_alive_after_termination": [],
+      "all_target_processes_terminated": true,
+      "root_bytes_at_detection": 18211,
+      "root_bytes_after_termination": 21221,
+      "hard_limit_bytes": 3500000000,
+      "overshoot_bytes_at_detection": 0,
+      "additional_bytes_written_during_termination_window": 3010,
+      "g_free_bytes_after_termination": 22279315456,
+      "final_status": "VIOLATION_EXTERNAL_WRITE",
+      "fault_injection_used": false,
+      "disposition": "terminated_process_tree_and_recorded_evidence",
+      "external_files_auto_deleted": false
+    },
+    "snapshot_pids": [
+      24436,
+      7152
+    ]
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t27-child-external-write/run.json",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t27-child-external-write/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t27-child-external-write/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t27-child-external-write/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t27-child-external-write/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/t27_child_external_write.json"
+  ],
+  "recorded_at_utc": "2026-12-22T01:18:13.527Z"
+}

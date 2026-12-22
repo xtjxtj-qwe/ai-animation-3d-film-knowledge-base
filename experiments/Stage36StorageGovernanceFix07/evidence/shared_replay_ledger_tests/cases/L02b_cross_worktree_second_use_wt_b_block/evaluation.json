@@ -1,0 +1,22 @@
+{
+  "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+  "case_id": "L02b_cross_worktree_second_use_wt_b_block",
+  "description": "different worktree B reusing same approval ID/nonce is BLOCKED before child start (shared ledger)",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 3,
+  "expected_exit_code": 3,
+  "child_started": false,
+  "probe_marker_exists": false,
+  "parsed_status": "BLOCKED_BY_PREFLIGHT",
+  "parsed_reason": "approval_replay_detected_approval_id_already_used",
+  "checks": [
+    "exit_code=3 expected=3",
+    "child_started=False expected=False",
+    "probe_marker_exists=False",
+    "reason_contains:approval_replay_detected_approval_id_already_used=True (reason=approval_replay_detected_approval_id_already_used)",
+    "extra:ledger_dir_same_for_both_worktrees=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-22T01:06:39.619Z"
+}

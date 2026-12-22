@@ -1,0 +1,137 @@
+{
+  "id": "T07",
+  "name": "Real npm config query via guard redirects npm cache/logs and leaves original C-drive npm _logs untouched by this guarded query (unrelated concurrent npm jobs attributed separately)",
+  "classification": "REAL_G_DRIVE_REAL_NPM_QUERY",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=0 status=COMPLETED_WITH_WARNING",
+    "npm_cache_reported=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+    "expected_redirected_cache=G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+    "c_drive_logs_unchanged=True files_before=11 files_after=11 changed=0 our_query_changed=0 unrelated_concurrent_changed=0 unrelated_concurrent_rotated=0 unattributed_changed=0 guard_shared_host_interference_only=False",
+    "redirected_npm_log_files=1"
+  ],
+  "failures": [],
+  "details": {
+    "exit_code": 0,
+    "status": "COMPLETED_WITH_WARNING",
+    "guard_shared_host_interference_only": false,
+    "guard_external_write_violations": [],
+    "npm_cache_reported": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+    "expected_redirected_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\governance-tests\\guard-runtime\\t07\\runs\\t07-real-npm-cache-redirect\\npm-cache",
+    "original_npm_cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+    "c_drive_logs_before": {
+      "2026-12-21T17_55_35_149Z-debug-0.log": {
+        "bytes": 1890,
+        "mtime_ticks": 639334725606496296
+      },
+      "2026-12-21T17_56_01_949Z-debug-0.log": {
+        "bytes": 1890,
+        "mtime_ticks": 639334725869817489
+      },
+      "2026-12-21T17_58_02_595Z-debug-0.log": {
+        "bytes": 1577,
+        "mtime_ticks": 639334726931372777
+      },
+      "2026-12-21T17_58_14_106Z-debug-0.log": {
+        "bytes": 1574,
+        "mtime_ticks": 639334727052341820
+      },
+      "2026-12-21T17_59_24_623Z-debug-0.log": {
+        "bytes": 1815,
+        "mtime_ticks": 639334727679987359
+      },
+      "2026-12-21T18_00_56_786Z-debug-0.log": {
+        "bytes": 1555,
+        "mtime_ticks": 639334728705850632
+      },
+      "2026-12-21T18_01_11_777Z-debug-0.log": {
+        "bytes": 1892,
+        "mtime_ticks": 639334728952090052
+      },
+      "2026-12-21T18_01_37_434Z-debug-0.log": {
+        "bytes": 1896,
+        "mtime_ticks": 639334729201122305
+      },
+      "2026-12-21T18_02_00_938Z-debug-0.log": {
+        "bytes": 1896,
+        "mtime_ticks": 639334729470421348
+      },
+      "2026-12-21T18_03_26_168Z-debug-0.log": {
+        "bytes": 2031,
+        "mtime_ticks": 639334742315283637
+      },
+      "2026-12-21T19_12_27_385Z-debug-0.log": {
+        "bytes": 1455,
+        "mtime_ticks": 639334771501691462
+      }
+    },
+    "c_drive_logs_after": {
+      "2026-12-21T17_55_35_149Z-debug-0.log": {
+        "bytes": 1890,
+        "mtime_ticks": 639334725606496296
+      },
+      "2026-12-21T17_56_01_949Z-debug-0.log": {
+        "bytes": 1890,
+        "mtime_ticks": 639334725869817489
+      },
+      "2026-12-21T17_58_02_595Z-debug-0.log": {
+        "bytes": 1577,
+        "mtime_ticks": 639334726931372777
+      },
+      "2026-12-21T17_58_14_106Z-debug-0.log": {
+        "bytes": 1574,
+        "mtime_ticks": 639334727052341820
+      },
+      "2026-12-21T17_59_24_623Z-debug-0.log": {
+        "bytes": 1815,
+        "mtime_ticks": 639334727679987359
+      },
+      "2026-12-21T18_00_56_786Z-debug-0.log": {
+        "bytes": 1555,
+        "mtime_ticks": 639334728705850632
+      },
+      "2026-12-21T18_01_11_777Z-debug-0.log": {
+        "bytes": 1892,
+        "mtime_ticks": 639334728952090052
+      },
+      "2026-12-21T18_01_37_434Z-debug-0.log": {
+        "bytes": 1896,
+        "mtime_ticks": 639334729201122305
+      },
+      "2026-12-21T18_02_00_938Z-debug-0.log": {
+        "bytes": 1896,
+        "mtime_ticks": 639334729470421348
+      },
+      "2026-12-21T18_03_26_168Z-debug-0.log": {
+        "bytes": 2031,
+        "mtime_ticks": 639334742315283637
+      },
+      "2026-12-21T19_12_27_385Z-debug-0.log": {
+        "bytes": 1455,
+        "mtime_ticks": 639334771501691462
+      }
+    },
+    "c_drive_logs_unchanged_global_snapshot": true,
+    "our_query_changed_logs": [],
+    "unrelated_concurrent_npm_changes": [],
+    "unrelated_concurrent_npm_log_rotation": [],
+    "unattributed_changed_logs": [],
+    "redirected_npm_log_files": [
+      ".tasktmp/governance-tests/guard-runtime/t07/runs/t07-real-npm-cache-redirect/npm-logs/2026-12-22T01_17_05_307Z-debug-0.log"
+    ]
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t07-real-npm-cache-redirect/run.json",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t07-real-npm-cache-redirect/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t07-real-npm-cache-redirect/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t07-real-npm-cache-redirect/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t07-real-npm-cache-redirect/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/runs/t07-real-npm-cache-redirect/npm-logs/2026-12-22T01_17_05_307Z-debug-0.log.txt",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/t07_c_drive_npm_logs_before.json",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/t07_c_drive_npm_logs_after.json",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/t07_guard_output.json",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/t07_c_drive_npm_logs_attribution.json"
+  ],
+  "recorded_at_utc": "2026-12-22T01:17:14.339Z"
+}

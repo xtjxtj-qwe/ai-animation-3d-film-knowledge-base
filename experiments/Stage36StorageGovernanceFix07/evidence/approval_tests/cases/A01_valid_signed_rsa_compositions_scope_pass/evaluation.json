@@ -1,0 +1,92 @@
+{
+  "schema": "stage36.storage_governance.fix05_approval_protocol_case.v1",
+  "case_id": "A01_valid_signed_rsa_compositions_scope_pass",
+  "description": "correctly signed RSA approval + controlled_validation scope passes and starts controlled stub child",
+  "classification": "CONTROLLED_CRYPTOGRAPHIC_FIXTURE_POSITIVE_RUN",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "expected": {
+    "exit_code": 0,
+    "child_started": true,
+    "probe_marker_exists": true,
+    "approval_valid": true,
+    "reason_contains": []
+  },
+  "actual": {
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 4455.08,
+    "child_started": true,
+    "probe_marker_exists": true,
+    "run_dir_created": true,
+    "events_log_present": true,
+    "parsed_status": "OK",
+    "parsed_reason": "",
+    "approval_reason": "",
+    "approval_valid": true,
+    "budget_decision": "WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED",
+    "identity_authentication": {
+      "verified": true,
+      "reason": null,
+      "authentication_method": "digital_signature_pinned_public_key",
+      "trusted_key_configured": true,
+      "approver_identity": "controlled-fixture-rsa-approver",
+      "public_key_fingerprint": "c14d84e9aec18c78999774c5ed9e6f14214f3a0aba21b0cb6a520d67ebbd9bd9",
+      "signature_algorithm": "RSA-SHA256-PKCS1",
+      "signature_verified": true,
+      "legacy_unsigned_approval_accepted": false
+    },
+    "operation_authorization": {
+      "verified": true,
+      "reason": null,
+      "operation": "remotion:compositions",
+      "approved_operation": "remotion:compositions",
+      "budget_profile": "REMOTION_COMPOSITIONS",
+      "required_budget_template": "REMOTION_COMPOSITIONS",
+      "approved_required_budget_template": "REMOTION_COMPOSITIONS",
+      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+      "policy_version": "4.0.0",
+      "approval_version": "fix05-1",
+      "controlled_validation_scope": "controlled_validation",
+      "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "actual_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "approved_arguments_hash": "sha256:c3a0db36361a553bb5c1c1d1ee864ab39ba3d36008e62b74203cf8b91472a64a",
+      "actual_arguments_hash": "sha256:c3a0db36361a553bb5c1c1d1ee864ab39ba3d36008e62b74203cf8b91472a64a",
+      "nonce": "572e1599ed324f85be5bd8cb1e4e377d",
+      "valid_window_ok": true,
+      "not_before_utc": "2026-12-22T01:05:12.785Z",
+      "expires_utc": "2026-12-22T01:15:12.785Z",
+      "replay_ok": true
+    },
+    "capacity_budget": {
+      "verified": true,
+      "reason": null,
+      "projected_root_bytes": 83886443,
+      "maximum_project_size_bytes": 3400000000,
+      "maximum_run_directory_bytes": 100000000,
+      "maximum_run_directory_bytes_limit": 134217728,
+      "warning_bytes": 1032,
+      "hard_limit_bytes": 3500000000,
+      "budget_expected_total_bytes": 83886080
+    },
+    "replay_protection": {
+      "checked": true,
+      "consumed": true,
+      "ledger_dir": "G:\\mywork\\AI\\Project\\AI���붯����3DӰ������֪ʶ��\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-approval-tests\\approval-base-valid-rsa\\project\\.storage-governance-shared\\approval-ledger",
+      "ledger_id": "1ec42c42831945b3b010904b664530de",
+      "approval_id_hash": "7a9650dd739be13e6ec37144a286a409f066c0e26e6d4bc302f6dd09c961b733",
+      "nonce_hash": "d6761bc39402871aeee0efb50988db1f588be6a7fa2c74e49c8368380a9c4528",
+      "journal_entry_count": 1,
+      "reason": null
+    },
+    "preflight_blockers": null
+  },
+  "checks": [
+    "exit_code=0 child_started=True probe_marker=True run_dir_created=True events_log=True",
+    "approval.reason= approval.valid=True budget_profile=REMOTION_COMPOSITIONS required=REMOTION_COMPOSITIONS bd=WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED"
+  ],
+  "failures": [],
+  "evidence_dir": "experiments/Stage36StorageGovernanceFix07/evidence/approval_tests/cases/A01_valid_signed_rsa_compositions_scope_pass",
+  "recorded_at_utc": "2026-12-22T01:05:17.713Z"
+}

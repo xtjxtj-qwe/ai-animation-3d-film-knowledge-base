@@ -1,6 +1,10 @@
 #requires -Version 7.0
 <#
-Storage preflight check for Stage36 storage governance (fix-02).
+Storage preflight check for Stage36 storage governance (FIX-07 hardened production entry).
+PRODUCTION entry: exposes only production preflight/budget options. Its
+governance context always comes from the fixed external signed policy and
+machine-protected trust root. Test-only capabilities are outside the
+production entry chain and are never called or referenced here.
 Requires an explicit operation budget profile or budget file; missing/unknown/
 malformed budgets are rejected with exit code 7 (or 8 for non-executable
 DEPENDENCY_OPERATION policy definition).
@@ -18,11 +22,6 @@ Exit codes:
 [CmdletBinding()]
 param(
     [string]$WorkingDirectory = (Get-Location).Path,
-    [string]$PolicyPath,
-    [string]$ProjectRoot,
-    [string]$RuntimeRoot,
-    [string]$TrustRootFile,
-    [switch]$ControlledFixture,
     [string]$Operation = 'preflight',
     [string]$Command = '',
     [string[]]$Arguments = @(),
@@ -50,7 +49,7 @@ param(
 
 $preflightExit = 5
 try {
-    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -ProjectRoot $ProjectRoot -RuntimeRoot $RuntimeRoot -PolicyPath $PolicyPath -TrustRootFile $TrustRootFile -ControlledFixture:$ControlledFixture
+    $ctx = Get-ProductionGovernanceContext -ScriptDirectory $PSScriptRoot
     $result = Invoke-StoragePreflight -Context $ctx -WorkingDirectory $WorkingDirectory -Operation $Operation -Command $Command -Arguments $Arguments -BudgetProfile $BudgetProfile -BudgetFile $BudgetFile -ExpectedAdditionalBytes $ExpectedAdditionalBytes -SafetyMarginBytes $SafetyMarginBytes -HighOccupancy:$HighOccupancy -EstimatedFrames $EstimatedFrames -FrameBytes $FrameBytes -EstimatedCacheBytes $EstimatedCacheBytes -EstimatedTempBytes $EstimatedTempBytes -Width $Width -Height $Height -DurationSeconds $DurationSeconds -Fps $Fps -Format $Format -BudgetApprovalFile $BudgetApprovalFile -RunId $RunId -IgnoreConcurrent:$IgnoreConcurrent
     if (-not [string]::IsNullOrWhiteSpace($OutputJson)) {
         $outPath = Get-NormalizedFullPath $OutputJson

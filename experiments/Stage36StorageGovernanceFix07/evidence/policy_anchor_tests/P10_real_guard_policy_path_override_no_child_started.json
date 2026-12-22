@@ -1,0 +1,17 @@
+{
+  "schema": "stage36.storage_governance.fix06_policy_anchor_case.v1",
+  "case_id": "P10_real_guard_policy_path_override_no_child_started",
+  "description": "FIX-07 real production run-guard rejects substitute PolicyPath before child start: override parameter removed, PowerShell parameter binding rejects before script/context runs; no child started",
+  "status": "PASS",
+  "passed": true,
+  "child_started": false,
+  "real_user_authentication": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_TRUST_ANCHOR",
+  "reason": "PolicyPath override rejected at production entry parameter binding (fail-closed before context and child launch)",
+  "recorded_at_utc": "2026-12-22T01:07:24.619Z",
+  "adaptation": "FIX-07 removed formal PolicyPath parameter; rejection moved earlier from context layer to parameter binding. Negative boundary strengthened; no child started.",
+  "probe_marker_exists": false,
+  "stderr": "\u001b[31;1mrun-guard.ps1: \u001b[31;1mA parameter cannot be found that matches parameter name 'PolicyPath'.\u001b[0m\r\n",
+  "exit_code": 1,
+  "stdout": ""
+}

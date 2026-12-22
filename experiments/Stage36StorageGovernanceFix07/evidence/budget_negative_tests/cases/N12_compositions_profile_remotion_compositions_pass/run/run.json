@@ -1,0 +1,884 @@
+{
+  "schema": "stage36.storage_governance.run.v2",
+  "run_id": "n12_compositions_profile_remotion_compositions_pass",
+  "status": "OK",
+  "exit_code": 0,
+  "guard_exit_code": 0,
+  "command": "node",
+  "arguments": [
+    "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\tools\\storage-governance\\tests\\fixtures\\stub-remotion-cli.js",
+    "compositions",
+    "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+    "--bundle-cache=false"
+  ],
+  "operation": "remotion:compositions",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\remotion",
+  "project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project",
+  "worktree_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project",
+  "policy_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\policy.json",
+  "policy_version": "4.0.0",
+  "budget_policy_version": "4.0.0",
+  "controlled_fixture": true,
+  "approved_run_directory_limit_bytes": 100000000,
+  "approved_run_directory_limit_source": "validated_signed_approval",
+  "approved_run_directory_limit_approval_id": "FIX05-BUDGET-N12-compositions-profile-remotion-compositions-pass",
+  "run_directory_limit_enforcement": {
+    "approved_limit_bytes": 100000000,
+    "approved_limit_source": "validated_signed_approval",
+    "approval_id": "FIX05-BUDGET-N12-compositions-profile-remotion-compositions-pass",
+    "enforcement_enabled": true,
+    "monitoring_method": "Measure-TreeStrict every polling tick plus post-exit strict recheck",
+    "detection_rule": "run_dir_bytes >= approved_limit_bytes",
+    "detection_error_behavior": "strict_read_failure_is_monitoring_error_fail_closed",
+    "run_dir_bytes_before_limit": null,
+    "run_dir_bytes_at_detection": null,
+    "run_dir_bytes_after_termination": null,
+    "termination_reason": null,
+    "termination_detected_at_utc": null,
+    "termination_started_at_utc": null,
+    "terminated_at_utc": null,
+    "termination_record": null,
+    "post_termination_recheck_performed": false,
+    "final_status": "OK",
+    "final_run_dir_bytes": 28716,
+    "final_run_dir_strict_measure_ok": true,
+    "final_run_dir_strict_measure_error": "",
+    "controlled_fixture_termination_failure_injection": false
+  },
+  "run_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass",
+  "events_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\logs\\events.jsonl",
+  "stdout_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\logs\\stdout.log",
+  "stderr_path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\logs\\stderr.log",
+  "started_utc": "2026-12-22T01:12:28.783Z",
+  "ended_utc": "2026-12-22T01:12:30.482Z",
+  "timeout_seconds": 20,
+  "monitor_interval_seconds": 0.2,
+  "monitor_interval_seconds_requested": 0.2,
+  "monitor_min_interval_seconds": 0.2,
+  "monitor_ticks": 0,
+  "monitor_timing": {
+    "sampling_interval_ms": 200.0,
+    "min_tick_scan_duration_ms": 0.0,
+    "max_tick_scan_duration_ms": 0.0,
+    "average_tick_scan_duration_ms": 0.0,
+    "termination_duration_ms": 0.0,
+    "lingering_cleanup_duration_ms": 0.0,
+    "max_detection_latency_estimate_seconds": 0.2,
+    "max_overrun_window_note": "Polling interval + tick scan duration + termination duration; not an OS hard quota, overrun can exceed 3.5GB during this window."
+  },
+  "runtime_limit_disclaimer": "RUNTIME_MONITORING_DETECTION_TERMINATION_THRESHOLD_NOT_OS_FILESYSTEM_QUOTA: runtime polling detects and terminates on hard limit crossing; it cannot guarantee the on-disk size never exceeds 3.5GB between samples. OS_LEVEL_HARD_LIMIT is NOT_IMPLEMENTED.",
+  "monitor_schedule": [],
+  "monitor_spec": {
+    "schema": "stage36.storage_governance.external_watch_spec.v3",
+    "non_g_drives_covered": [],
+    "actual_non_g_drive_count": 0,
+    "drive_scan_poll_every_n_ticks": 10,
+    "descriptor_count": 0,
+    "monitoring_basis": "polling_and_reconciliation_not_os_sandbox"
+  },
+  "child_started": true,
+  "child_pid": 23096,
+  "child_exited": true,
+  "child_exit_code": 0,
+  "termination_reason": null,
+  "termination": null,
+  "lingering_children": {
+    "detected": false,
+    "count": 0,
+    "all_terminated": true
+  },
+  "launch": {
+    "command": "node",
+    "resolved_executable": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe",
+    "arguments": [
+      "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\tools\\storage-governance\\tests\\fixtures\\stub-remotion-cli.js",
+      "compositions",
+      "--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe",
+      "--bundle-cache=false"
+    ],
+    "argument_string": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\tools\\storage-governance\\tests\\fixtures\\stub-remotion-cli.js compositions \"--browser-executable=C:/Program Files/Google/Chrome/Application/chrome.exe\" --bundle-cache=false",
+    "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\remotion",
+    "temp_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+    "npm_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\npm-cache",
+    "npm_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\npm-logs",
+    "tools_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\tools-cache",
+    "xdg_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+    "browser_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\browser-cache",
+    "puppeteer_cache_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\browser-cache",
+    "skip_download_env": {
+      "PUPPETEER_SKIP_DOWNLOAD": "1",
+      "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+      "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+    }
+  },
+  "launch_path_safety": {
+    "ok": true,
+    "issues": [],
+    "checked_arguments": [],
+    "recognized_flags": [
+      "--output",
+      "-o",
+      "--out",
+      "--out-dir",
+      "--output-dir",
+      "--download-dir",
+      "--cache-dir",
+      "--config",
+      "--user-data-dir",
+      "--log",
+      "--logs",
+      "--log-dir",
+      "--target-dir",
+      "--backup-dir"
+    ],
+    "note": "Startup path check inspects working directory (validated separately) and recognized output/config/download flags only. Arbitrary application configuration file contents are not interpreted; refused if a recognized path resolves outside G: project root."
+  },
+  "environment_validation": {
+    "ok": true,
+    "failures": [],
+    "checked": [
+      {
+        "name": "TEMP",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "TMP",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "TMPDIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "npm_config_cache",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\npm-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\npm-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "npm_config_logs_dir",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\npm-logs",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\npm-logs",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "XDG_CACHE_HOME",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PIP_CACHE_DIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\tools-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\tools-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PUPPETEER_CACHE_DIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\browser-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\browser-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PUPPETEER_HOME",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "PLAYWRIGHT_BROWSERS_PATH",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\browser-cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\browser-cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "REMOTION_TEMP_DIR",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      },
+      {
+        "name": "npm_config_devdir",
+        "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+        "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+        "on_allowed_drive": true,
+        "inside_run_directory": true
+      }
+    ],
+    "validated_before_child_launch": true
+  },
+  "preflight_decision": "WARNING_ALLOWED",
+  "preflight": {
+    "decision": "WARNING_ALLOWED",
+    "exit_code": 0,
+    "project_root_bytes_before": 396,
+    "worktree_bytes_before": 396,
+    "g_free_before": 22294351872,
+    "projected_root_bytes": 83886476,
+    "approved_run_directory_limit_bytes": 100000000,
+    "approved_run_directory_limit_source": "validated_signed_approval",
+    "warnings": [
+      "controlled_validation_warning_exception_approved: approval_id=FIX05-BUDGET-N12-compositions-profile-remotion-compositions-pass approver_identity=controlled-fixture-budget-regression-approver signature_verified=true projected_root=83886476 warning=1065 approved_run_directory_limit_bytes=100000000"
+    ],
+    "budget_decision": {
+      "operation": "remotion:compositions",
+      "budget_profile": "REMOTION_COMPOSITIONS",
+      "required_budget_profile": "REMOTION_COMPOSITIONS",
+      "budget_policy_version": "4.0.0",
+      "budget_method": "fixed",
+      "high_occupancy": true,
+      "expected_additional_bytes": 67108864,
+      "safety_margin_bytes": 16777216,
+      "min_safety_margin_bytes": 16777216,
+      "project_root_current_bytes": 396,
+      "project_root_projected_bytes": 83886476,
+      "worktree_current_bytes": 396,
+      "worktree_projected_bytes": 83886476,
+      "g_free_bytes": 22294351872,
+      "g_free_after_projection_bytes": 22210465792,
+      "budget_decision": "WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED",
+      "blockers": [],
+      "warnings": [
+        "controlled_validation_warning_exception_approved: approval_id=FIX05-BUDGET-N12-compositions-profile-remotion-compositions-pass approver_identity=controlled-fixture-budget-regression-approver signature_verified=true projected_root=83886476 warning=1065 approved_run_directory_limit_bytes=100000000"
+      ],
+      "render_inputs": null,
+      "components": {
+        "method": "fixed_template",
+        "template_default_expected_additional_bytes": 67108864,
+        "min_expected_additional_bytes": 60000000,
+        "max_expected_additional_bytes": null,
+        "template_high_occupancy": true,
+        "calibration": {
+          "evidence_source": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/run.json",
+          "fix02_run_id": "remotion-compositions-fix02-real-02",
+          "measured_run_dir_peak_bytes": 46996659,
+          "measured_project_root_growth_peak_bytes": 53724109,
+          "default_expected_headroom_over_measured_peak_bytes": 13384755,
+          "default_total_expected_plus_safety_bytes": 83886080,
+          "default_total_headroom_over_measured_peak_bytes": 30161971,
+          "minimum_total_with_min_safety_bytes": 76777216,
+          "method": "Calibrated fixed budget retained/unified for FIX-05: default expected 67,108,864 B (64 MiB) plus 16,777,216 B (16 MiB) safety = 83,886,080 B. This exceeds FIX-02 measured run-dir peak 46,996,659 B and project-root growth peak 53,724,109 B, and FIX-03 real run-dir peak 56,870,138 B / growth 51,368,594 B. Expected alone is 1.180x FIX-03 run-dir peak; total expected+safety is 1.475x FIX-03 run-dir peak and 1.561x FIX-02 growth peak. Min expected 60,000,000 B still exceeds FIX-03 run-dir peak; with min safety 16,777,216 B minimum total is 76,777,216 B. No READ_ONLY default.",
+          "note": "Compositions is NOT a read-only operation: it launches system Chrome, bundles/loads the project and writes temp/runtime files. Because current project root is above the 3.2 GB warning threshold, high_occupancy=true triggers warning-line blocking unless a whitelisted controlled-validation approval record is provided.",
+          "fix03_real_run_id": "remotion-compositions-fix03-real-01",
+          "fix03_measured_run_dir_peak_bytes": 56870138,
+          "fix03_measured_project_root_growth_peak_bytes": 51368594,
+          "fix04_authorization_note": "FIX-04 added signed-approval enforcement but did not re-run real compositions (REAL_REMOTION_COMPOSITIONS NOT_RUN); the conservative fixed budget remains above all measured FIX-02/FIX-03 peaks.",
+          "default_expected_headroom_over_fix03_run_dir_peak_bytes": 10238726,
+          "default_total_headroom_over_fix03_run_dir_peak_bytes": 27015942
+        }
+      },
+      "approval": {
+        "provided": true,
+        "valid": true,
+        "reason": null,
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\approval-signed.json",
+        "approval": {
+          "approval_id": "FIX05-BUDGET-N12-compositions-profile-remotion-compositions-pass",
+          "approval_version": "fix05-1",
+          "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+          "policy_version": "4.0.0",
+          "approver_identity": "controlled-fixture-budget-regression-approver",
+          "approval_timestamp": "2026-12-22T01:12:26.457Z",
+          "expiration_timestamp": "2026-12-22T01:22:26.457Z",
+          "approved_operation": "remotion:compositions",
+          "required_budget_template": "REMOTION_COMPOSITIONS",
+          "maximum_project_size_bytes": 3400000000,
+          "maximum_run_directory_bytes": 100000000,
+          "controlled_validation_scope": "controlled_validation",
+          "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+          "approved_arguments_hash": "sha256:2aa70265833ae0b5ea436fe8b0ded5fca1916847e4e84c162215c099e1e2e032",
+          "nonce": "2ecbf7ba5c2d4512829be5dc2f797ce4",
+          "public_key_fingerprint": "d2d839e3b42c834c977c81445ac335fc604cbb0ec9d7186b2aa1006c1a19ecb4",
+          "signature_algorithm": "RSA-SHA256-PKCS1",
+          "signature_verified": true,
+          "signature_method": "pinned_public_key_digital_signature",
+          "legacy_unsigned_approval_accepted": false
+        },
+        "protocol_version": "fix05-1",
+        "trust_root": {
+          "ok": true,
+          "source_kind": "controlled_fixture",
+          "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\external-trust-root-fixture.json",
+          "trusted_key_count": 1,
+          "trust_root_sha256": "6f618d2588c337d2296b1f6894b8cd292c71cbfcedc942ad79635b9453ad5846",
+          "acl_checked": false,
+          "acl_check_skipped_reason": "controlled_fixture_not_real_trust_root",
+          "reason": null,
+          "error": null
+        },
+        "legacy_approval": false,
+        "legacy_approval_fields_present": [],
+        "identity_authentication": {
+          "verified": true,
+          "reason": null,
+          "authentication_method": "digital_signature_pinned_public_key",
+          "trusted_key_configured": true,
+          "approver_identity": "controlled-fixture-budget-regression-approver",
+          "public_key_fingerprint": "d2d839e3b42c834c977c81445ac335fc604cbb0ec9d7186b2aa1006c1a19ecb4",
+          "signature_algorithm": "RSA-SHA256-PKCS1",
+          "signature_verified": true,
+          "legacy_unsigned_approval_accepted": false
+        },
+        "operation_authorization": {
+          "verified": true,
+          "reason": null,
+          "operation": "remotion:compositions",
+          "approved_operation": "remotion:compositions",
+          "budget_profile": "REMOTION_COMPOSITIONS",
+          "required_budget_template": "REMOTION_COMPOSITIONS",
+          "approved_required_budget_template": "REMOTION_COMPOSITIONS",
+          "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+          "policy_version": "4.0.0",
+          "approval_version": "fix05-1",
+          "controlled_validation_scope": "controlled_validation",
+          "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+          "actual_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+          "approved_arguments_hash": "sha256:2aa70265833ae0b5ea436fe8b0ded5fca1916847e4e84c162215c099e1e2e032",
+          "actual_arguments_hash": "sha256:2aa70265833ae0b5ea436fe8b0ded5fca1916847e4e84c162215c099e1e2e032",
+          "nonce": "2ecbf7ba5c2d4512829be5dc2f797ce4",
+          "valid_window_ok": true,
+          "not_before_utc": "2026-12-22T01:12:26.457Z",
+          "expires_utc": "2026-12-22T01:22:26.457Z",
+          "replay_ok": true
+        },
+        "capacity_budget": {
+          "verified": true,
+          "reason": null,
+          "projected_root_bytes": 83886476,
+          "maximum_project_size_bytes": 3400000000,
+          "maximum_run_directory_bytes": 100000000,
+          "maximum_run_directory_bytes_limit": 134217728,
+          "warning_bytes": 1065,
+          "hard_limit_bytes": 3500000000,
+          "budget_expected_total_bytes": 83886080
+        },
+        "replay_protection": {
+          "checked": true,
+          "consumed": true,
+          "ledger_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-shared\\approval-ledger",
+          "ledger_id": "c9e5088a782242ccb4259e205bafe81b",
+          "approval_id_hash": "ab402f9ca72c87a137da430802d16e4c12d26a8dde05d37cecd26d4e3215247f",
+          "nonce_hash": "eabd3c1a2d9a26c153934543b03d6d43c32b017165842eefc11c073d75328f0e",
+          "journal_entry_count": 1,
+          "reason": null
+        }
+      },
+      "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+    }
+  },
+  "budget_decision": {
+    "operation": "remotion:compositions",
+    "budget_profile": "REMOTION_COMPOSITIONS",
+    "required_budget_profile": "REMOTION_COMPOSITIONS",
+    "budget_policy_version": "4.0.0",
+    "budget_method": "fixed",
+    "high_occupancy": true,
+    "expected_additional_bytes": 67108864,
+    "safety_margin_bytes": 16777216,
+    "min_safety_margin_bytes": 16777216,
+    "project_root_current_bytes": 396,
+    "project_root_projected_bytes": 83886476,
+    "worktree_current_bytes": 396,
+    "worktree_projected_bytes": 83886476,
+    "g_free_bytes": 22294351872,
+    "g_free_after_projection_bytes": 22210465792,
+    "budget_decision": "WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED",
+    "blockers": [],
+    "warnings": [
+      "controlled_validation_warning_exception_approved: approval_id=FIX05-BUDGET-N12-compositions-profile-remotion-compositions-pass approver_identity=controlled-fixture-budget-regression-approver signature_verified=true projected_root=83886476 warning=1065 approved_run_directory_limit_bytes=100000000"
+    ],
+    "render_inputs": null,
+    "components": {
+      "method": "fixed_template",
+      "template_default_expected_additional_bytes": 67108864,
+      "min_expected_additional_bytes": 60000000,
+      "max_expected_additional_bytes": null,
+      "template_high_occupancy": true,
+      "calibration": {
+        "evidence_source": "experiments/Stage36StorageGovernanceFix02/evidence/remotion_real_compositions_run/run.json",
+        "fix02_run_id": "remotion-compositions-fix02-real-02",
+        "measured_run_dir_peak_bytes": 46996659,
+        "measured_project_root_growth_peak_bytes": 53724109,
+        "default_expected_headroom_over_measured_peak_bytes": 13384755,
+        "default_total_expected_plus_safety_bytes": 83886080,
+        "default_total_headroom_over_measured_peak_bytes": 30161971,
+        "minimum_total_with_min_safety_bytes": 76777216,
+        "method": "Calibrated fixed budget retained/unified for FIX-05: default expected 67,108,864 B (64 MiB) plus 16,777,216 B (16 MiB) safety = 83,886,080 B. This exceeds FIX-02 measured run-dir peak 46,996,659 B and project-root growth peak 53,724,109 B, and FIX-03 real run-dir peak 56,870,138 B / growth 51,368,594 B. Expected alone is 1.180x FIX-03 run-dir peak; total expected+safety is 1.475x FIX-03 run-dir peak and 1.561x FIX-02 growth peak. Min expected 60,000,000 B still exceeds FIX-03 run-dir peak; with min safety 16,777,216 B minimum total is 76,777,216 B. No READ_ONLY default.",
+        "note": "Compositions is NOT a read-only operation: it launches system Chrome, bundles/loads the project and writes temp/runtime files. Because current project root is above the 3.2 GB warning threshold, high_occupancy=true triggers warning-line blocking unless a whitelisted controlled-validation approval record is provided.",
+        "fix03_real_run_id": "remotion-compositions-fix03-real-01",
+        "fix03_measured_run_dir_peak_bytes": 56870138,
+        "fix03_measured_project_root_growth_peak_bytes": 51368594,
+        "fix04_authorization_note": "FIX-04 added signed-approval enforcement but did not re-run real compositions (REAL_REMOTION_COMPOSITIONS NOT_RUN); the conservative fixed budget remains above all measured FIX-02/FIX-03 peaks.",
+        "default_expected_headroom_over_fix03_run_dir_peak_bytes": 10238726,
+        "default_total_headroom_over_fix03_run_dir_peak_bytes": 27015942
+      }
+    },
+    "approval": {
+      "provided": true,
+      "valid": true,
+      "reason": null,
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\approval-signed.json",
+      "approval": {
+        "approval_id": "FIX05-BUDGET-N12-compositions-profile-remotion-compositions-pass",
+        "approval_version": "fix05-1",
+        "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+        "policy_version": "4.0.0",
+        "approver_identity": "controlled-fixture-budget-regression-approver",
+        "approval_timestamp": "2026-12-22T01:12:26.457Z",
+        "expiration_timestamp": "2026-12-22T01:22:26.457Z",
+        "approved_operation": "remotion:compositions",
+        "required_budget_template": "REMOTION_COMPOSITIONS",
+        "maximum_project_size_bytes": 3400000000,
+        "maximum_run_directory_bytes": 100000000,
+        "controlled_validation_scope": "controlled_validation",
+        "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+        "approved_arguments_hash": "sha256:2aa70265833ae0b5ea436fe8b0ded5fca1916847e4e84c162215c099e1e2e032",
+        "nonce": "2ecbf7ba5c2d4512829be5dc2f797ce4",
+        "public_key_fingerprint": "d2d839e3b42c834c977c81445ac335fc604cbb0ec9d7186b2aa1006c1a19ecb4",
+        "signature_algorithm": "RSA-SHA256-PKCS1",
+        "signature_verified": true,
+        "signature_method": "pinned_public_key_digital_signature",
+        "legacy_unsigned_approval_accepted": false
+      },
+      "protocol_version": "fix05-1",
+      "trust_root": {
+        "ok": true,
+        "source_kind": "controlled_fixture",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\external-trust-root-fixture.json",
+        "trusted_key_count": 1,
+        "trust_root_sha256": "6f618d2588c337d2296b1f6894b8cd292c71cbfcedc942ad79635b9453ad5846",
+        "acl_checked": false,
+        "acl_check_skipped_reason": "controlled_fixture_not_real_trust_root",
+        "reason": null,
+        "error": null
+      },
+      "legacy_approval": false,
+      "legacy_approval_fields_present": [],
+      "identity_authentication": {
+        "verified": true,
+        "reason": null,
+        "authentication_method": "digital_signature_pinned_public_key",
+        "trusted_key_configured": true,
+        "approver_identity": "controlled-fixture-budget-regression-approver",
+        "public_key_fingerprint": "d2d839e3b42c834c977c81445ac335fc604cbb0ec9d7186b2aa1006c1a19ecb4",
+        "signature_algorithm": "RSA-SHA256-PKCS1",
+        "signature_verified": true,
+        "legacy_unsigned_approval_accepted": false
+      },
+      "operation_authorization": {
+        "verified": true,
+        "reason": null,
+        "operation": "remotion:compositions",
+        "approved_operation": "remotion:compositions",
+        "budget_profile": "REMOTION_COMPOSITIONS",
+        "required_budget_template": "REMOTION_COMPOSITIONS",
+        "approved_required_budget_template": "REMOTION_COMPOSITIONS",
+        "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+        "policy_version": "4.0.0",
+        "approval_version": "fix05-1",
+        "controlled_validation_scope": "controlled_validation",
+        "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+        "actual_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+        "approved_arguments_hash": "sha256:2aa70265833ae0b5ea436fe8b0ded5fca1916847e4e84c162215c099e1e2e032",
+        "actual_arguments_hash": "sha256:2aa70265833ae0b5ea436fe8b0ded5fca1916847e4e84c162215c099e1e2e032",
+        "nonce": "2ecbf7ba5c2d4512829be5dc2f797ce4",
+        "valid_window_ok": true,
+        "not_before_utc": "2026-12-22T01:12:26.457Z",
+        "expires_utc": "2026-12-22T01:22:26.457Z",
+        "replay_ok": true
+      },
+      "capacity_budget": {
+        "verified": true,
+        "reason": null,
+        "projected_root_bytes": 83886476,
+        "maximum_project_size_bytes": 3400000000,
+        "maximum_run_directory_bytes": 100000000,
+        "maximum_run_directory_bytes_limit": 134217728,
+        "warning_bytes": 1065,
+        "hard_limit_bytes": 3500000000,
+        "budget_expected_total_bytes": 83886080
+      },
+      "replay_protection": {
+        "checked": true,
+        "consumed": true,
+        "ledger_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-shared\\approval-ledger",
+        "ledger_id": "c9e5088a782242ccb4259e205bafe81b",
+        "approval_id_hash": "ab402f9ca72c87a137da430802d16e4c12d26a8dde05d37cecd26d4e3215247f",
+        "nonce_hash": "eabd3c1a2d9a26c153934543b03d6d43c32b017165842eefc11c073d75328f0e",
+        "journal_entry_count": 1,
+        "reason": null
+      }
+    },
+    "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+  },
+  "environment_applied": {
+    "TEMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+    "TMP": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+    "TMPDIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+    "npm_config_cache": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\npm-cache",
+    "npm_config_logs_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\npm-logs",
+    "npm_config_logs_max": "10",
+    "npm_config_fund": "false",
+    "npm_config_audit": "false",
+    "npm_config_update_notifier": "false",
+    "NO_UPDATE_NOTIFIER": "1",
+    "npm_config_prefer_offline": "true",
+    "XDG_CACHE_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+    "PIP_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\tools-cache",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "PUPPETEER_CACHE_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\browser-cache",
+    "PUPPETEER_HOME": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+    "PLAYWRIGHT_BROWSERS_PATH": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\browser-cache",
+    "REMOTION_TEMP_DIR": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+    "npm_config_devdir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+    "PUPPETEER_SKIP_DOWNLOAD": "1",
+    "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": "1",
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": "1"
+  },
+  "original_env": {
+    "NO_UPDATE_NOTIFIER": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_SKIP_CHROMIUM_DOWNLOAD": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_fund": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_audit": {
+      "exists": false,
+      "value": null
+    },
+    "XDG_CACHE_HOME": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_CACHE_DIR": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_cache": {
+      "exists": true,
+      "value": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache"
+    },
+    "PIP_CACHE_DIR": {
+      "exists": true,
+      "value": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\python\\pip"
+    },
+    "PLAYWRIGHT_SKIP_BROWSER_DOWNLOAD": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_devdir": {
+      "exists": false,
+      "value": null
+    },
+    "TMPDIR": {
+      "exists": false,
+      "value": null
+    },
+    "PYTHONDONTWRITEBYTECODE": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_SKIP_DOWNLOAD": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_logs_max": {
+      "exists": false,
+      "value": null
+    },
+    "TMP": {
+      "exists": true,
+      "value": "E:\\Temp"
+    },
+    "TEMP": {
+      "exists": true,
+      "value": "E:\\Temp"
+    },
+    "npm_config_update_notifier": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_prefer_offline": {
+      "exists": false,
+      "value": null
+    },
+    "REMOTION_TEMP_DIR": {
+      "exists": false,
+      "value": null
+    },
+    "npm_config_logs_dir": {
+      "exists": false,
+      "value": null
+    },
+    "PLAYWRIGHT_BROWSERS_PATH": {
+      "exists": false,
+      "value": null
+    },
+    "PUPPETEER_HOME": {
+      "exists": false,
+      "value": null
+    }
+  },
+  "events_file": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\logs\\events.jsonl",
+  "peaks": {
+    "project_root_bytes": 31914,
+    "worktree_bytes": 31914,
+    "g_free_min_bytes": 22294294528,
+    "run_dir_bytes": 28716
+  },
+  "final_sizes": {
+    "project_root_bytes": 31914,
+    "project_root_files": 15,
+    "worktree_bytes": 31914,
+    "worktree_files": 15,
+    "g_free_bytes": 22294294528,
+    "run_dir_bytes": 28716,
+    "run_dir_strict_measure_ok": true,
+    "run_dir_strict_measure_error": ""
+  },
+  "warnings": [],
+  "external_write_violations": [],
+  "external_write_violation_count": 0,
+  "cache_violations": [],
+  "cache_violation_count": 0,
+  "unattributed_observations_total": 0,
+  "unattributed_observations_sample": [],
+  "monitoring_error_count": 0,
+  "monitoring_errors": [],
+  "coverage_gaps_sample": [],
+  "external_scan_spec": {
+    "schema": "stage36.storage_governance.external_watch_spec.v3",
+    "descriptors": [],
+    "project_terms": [
+      "stage36",
+      "storage-governance",
+      "storage-governance-fix",
+      "stage36storagegovernance",
+      "ai-animation-3d-film-knowledge-base"
+    ],
+    "runtime_observation_terms": [
+      "remotion",
+      "headless-shell",
+      "chrome-headless",
+      "puppeteer",
+      "playwright"
+    ],
+    "attribution_terms": [
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\n12_compositions_profile_remotion_compositions_pass\\project",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\n12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\n12_compositions_profile_remotion_compositions_pass\\policy.json",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\n12_compositions_profile_remotion_compositions_pass\\project\\remotion",
+      "g:\\mywork\\ai\\project\\ai代码动画与3d影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\n12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass",
+      "n12_compositions_profile_remotion_compositions_pass",
+      "remotion:compositions",
+      "node"
+    ],
+    "original_npm_config_cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache"
+  },
+  "remotion_watch_baseline": [
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\remotion\\node_modules\\.remotion",
+      "rel": "node_modules/.remotion",
+      "existed": false,
+      "bytes": 0
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\remotion\\node_modules\\.cache",
+      "rel": "node_modules/.cache",
+      "existed": false,
+      "bytes": 0
+    }
+  ],
+  "cache_snapshot_before": {
+    "schema": "stage36.storage_governance.cache_snapshot.v1",
+    "captured_at_utc": "2026-12-22T01:12:29.235Z",
+    "remotion_cache_dirs": [],
+    "external_npm_caches": [
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+        "source": "original_env_npm_config_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 193142197,
+          "files": 645,
+          "directories": 941
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 19471,
+          "files": 11,
+          "directories": 1
+        }
+      },
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+        "source": "localappdata_npm_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 78567295,
+          "files": 107,
+          "directories": 185
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 34116,
+          "files": 11,
+          "directories": 1
+        }
+      }
+    ],
+    "runtime_root": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime",
+      "state": {
+        "exists": true,
+        "bytes": 9138,
+        "files": 8,
+        "directories": 11
+      }
+    },
+    "run_directory": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass",
+      "state": {
+        "exists": true,
+        "bytes": 8387,
+        "files": 7,
+        "directories": 8
+      }
+    },
+    "tasktmp_candidates": []
+  },
+  "cache_snapshot_after_cleanup": {
+    "schema": "stage36.storage_governance.cache_snapshot.v1",
+    "captured_at_utc": "2026-12-22T01:12:30.453Z",
+    "remotion_cache_dirs": [],
+    "external_npm_caches": [
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache",
+        "source": "original_env_npm_config_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 193142197,
+          "files": 645,
+          "directories": 941
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\.cache\\node\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 19471,
+          "files": 11,
+          "directories": 1
+        }
+      },
+      {
+        "cache": "C:\\Users\\lms89\\AppData\\Local\\npm-cache",
+        "source": "localappdata_npm_cache",
+        "cache_state": {
+          "exists": true,
+          "bytes": 78567295,
+          "files": 107,
+          "directories": 185
+        },
+        "logs_path": "C:\\Users\\lms89\\AppData\\Local\\npm-cache\\_logs",
+        "logs_state": {
+          "exists": true,
+          "bytes": 34116,
+          "files": 11,
+          "directories": 1
+        }
+      }
+    ],
+    "runtime_root": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime",
+      "state": {
+        "exists": true,
+        "bytes": 29467,
+        "files": 10,
+        "directories": 11
+      }
+    },
+    "run_directory": {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass",
+      "state": {
+        "exists": true,
+        "bytes": 28716,
+        "files": 9,
+        "directories": 8
+      }
+    },
+    "tasktmp_candidates": []
+  },
+  "cleanup": [
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\temp",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\tools-cache",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\cache",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    },
+    {
+      "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project\\.storage-governance-runtime\\runs\\n12_compositions_profile_remotion_compositions_pass\\browser-cache",
+      "removed_bytes": 0,
+      "removed_files": 0,
+      "removed": true,
+      "marker_preserved": true
+    }
+  ],
+  "new_files_during_run": {
+    "root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-budget-negative-tests\\N12_compositions_profile_remotion_compositions_pass\\project",
+    "since_utc": "2026-12-22T01:12:28.783Z",
+    "count": 0,
+    "bytes": 0,
+    "files_truncated": false,
+    "files": []
+  },
+  "policy_budgets": {
+    "project_root_warning_bytes": 1065,
+    "project_root_hard_limit_bytes": 3500000000,
+    "worktree_peak_hard_limit_bytes": 3500000000,
+    "g_free_min_bytes": 1000000000,
+    "long_term_target_low_bytes": 300000000,
+    "long_term_target_high_bytes": 1000000000,
+    "long_term_hard_limit_bytes": 1200000000,
+    "units_note": "All thresholds are decimal bytes. 3.2 GB = 3,200,000,000 bytes; 3.5 GB = 3,500,000,000 bytes; 10 GB = 10,000,000,000 bytes. 1 GiB = 1,073,741,824 bytes; reports distinguish GB (decimal) from GiB."
+  }
+}

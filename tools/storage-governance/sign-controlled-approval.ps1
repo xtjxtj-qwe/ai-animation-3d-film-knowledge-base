@@ -18,7 +18,7 @@ Security boundary:
 - The private key is used in-process only; it is never created, exported or
   written to disk by this script.
 - Real context loads ONLY the externally signed policy and external trust root;
-  there is no PolicyPath parameter.
+  there is no policy path override parameter.
 #>
 [CmdletBinding()]
 param(
@@ -60,7 +60,7 @@ try {
     throw 'real_user_authentication_provider_unavailable: no integrated Windows Hello/TPM gesture provider is present in this environment; real signing remains NOT_RUN'
 
     $stage = 'fixed_external_policy'
-    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot
+    $ctx = Get-ProductionGovernanceContext -ScriptDirectory $PSScriptRoot
     $policy = $ctx.Policy
     $ap = Get-Prop (Get-Prop $policy 'budget_policy' $null) 'approval_policy' $null
     $protocolVersion = [string](Get-Prop $ap 'protocol_version' '')

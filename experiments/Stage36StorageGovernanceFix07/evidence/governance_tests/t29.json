@@ -1,0 +1,53 @@
+{
+  "id": "T29",
+  "name": "Monitoring root unavailable and scan/permission failure terminate with MONITORING_ERROR/22 and recorded errors",
+  "classification": "CONTROLLED_FIXTURE_STUB_REAL_GUARD_MONITORING_ERROR",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "mode=delete exit=22 status=MONITORING_ERROR term=MONITORING_ERROR errors=1 child_alive=False",
+    "mode=replacefile exit=22 status=MONITORING_ERROR term=MONITORING_ERROR errors=1 child_alive=False"
+  ],
+  "failures": [],
+  "details": {
+    "delete": {
+      "exit_code": 22,
+      "status": "MONITORING_ERROR",
+      "termination_reason": "MONITORING_ERROR",
+      "monitoring_errors": [
+        {
+          "descriptor_id": "watch-1",
+          "descriptor_kind": "simulated_external_root",
+          "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\governance-tests\\monitor-error-delete\\watch-strict",
+          "reason": "monitoring_root_unavailable_after_baseline",
+          "error": "root path disappeared or became inaccessible",
+          "timestamp_utc": "2026-12-22T01:18:18.124Z",
+          "auto_deleted": false
+        }
+      ],
+      "child_alive_after": false
+    },
+    "replacefile": {
+      "exit_code": 22,
+      "status": "MONITORING_ERROR",
+      "termination_reason": "MONITORING_ERROR",
+      "monitoring_errors": [
+        {
+          "descriptor_id": "watch-1",
+          "descriptor_kind": "simulated_external_root",
+          "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\governance-tests\\monitor-error-replacefile\\watch-strict",
+          "reason": "monitoring_permission_or_scan_error",
+          "error": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\governance-tests\\monitor-error-replacefile\\watch-strict: Exception calling \"GetFileSystemInfos\" with \"0\" argument(s): \"参数错误。 : 'G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\governance-tests\\monitor-error-replacefile\\watch-strict'.\"",
+          "timestamp_utc": "2026-12-22T01:18:21.381Z",
+          "auto_deleted": false
+        }
+      ],
+      "child_alive_after": false
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/t29_monitor_error_delete.json",
+    "experiments/Stage36StorageGovernanceFix07/evidence/governance_tests/t29_monitor_error_replacefile.json"
+  ],
+  "recorded_at_utc": "2026-12-22T01:18:23.050Z"
+}

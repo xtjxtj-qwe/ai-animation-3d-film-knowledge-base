@@ -25,6 +25,9 @@ $Tools = Join-Path $Wt 'tools\storage-governance'
 $Wrapper = Join-Path $Tools 'run-remotion.ps1'
 $Guard = Join-Path $Tools 'run-guard.ps1'
 $Preflight = Join-Path $Tools 'storage-preflight.ps1'
+$FixtureWrapper = Join-Path $Tools 'tests\fixture-host\run-remotion-fixture.ps1'
+$FixtureGuard = Join-Path $Tools 'tests\fixture-host\run-guard-fixture.ps1'
+$FixturePreflight = Join-Path $Tools 'tests\fixture-host\storage-preflight-fixture.ps1'
 $StubRemotionCli = Join-Path $Tools 'tests\fixtures\stub-remotion-cli.js'
 $TestRoot = Join-Path $Wt '.tasktmp\fix05-budget-negative-tests'
 $LogPath = Join-Path $Evidence 'budget_negative_tests_run.txt'
@@ -406,7 +409,7 @@ function Run-WrapperCase {
     )
     $fx = if ($null -ne $Fixture) { $Fixture } else { New-CaseFixture -CaseId $CaseId }
     $runId = $CaseId.ToLowerInvariant()
-    $args = @('-NoProfile', '-File', $Wrapper, '-Action', $Action, '-ProjectDir', $fx.remotion, '-RemotionCliPath', $StubRemotionCli, '-ControlledFixture', '-ProjectRoot', $fx.project, '-RuntimeRoot', $fx.runtime, '-RunId', $runId, '-MonitorIntervalSeconds', '0.2', '-TimeoutSeconds', '20') + @($ExtraArgs)
+    $args = @('-NoProfile', '-File', $FixtureWrapper, '-Action', $Action, '-ProjectDir', $fx.remotion, '-RemotionCliPath', $StubRemotionCli, '-ControlledFixture', '-ProjectRoot', $fx.project, '-RuntimeRoot', $fx.runtime, '-RunId', $runId, '-MonitorIntervalSeconds', '0.2', '-TimeoutSeconds', '20') + @($ExtraArgs)
     $cap = Invoke-ProcessCapture -FileName $PwshPath -Arguments $args -WorkingDirectory $Wt -TimeoutMs 90000
     $invocation = [ordered]@{
         case_id = $CaseId
@@ -440,7 +443,7 @@ function Run-GuardCase {
     $runId = $CaseId.ToLowerInvariant()
     if (-not $GuardParams.ContainsKey('BudgetProfile')) { $GuardParams['BudgetProfile'] = 'READ_ONLY' }
     $argExpr = '@(' + ((@($CommandArguments) | ForEach-Object { "'" + (Quote-PsSingle ([string]$_)) + "'" }) -join ',') + ')'
-    $cmd = "& '$(Quote-PsSingle $Guard)' -Command '$(Quote-PsSingle $Command)' -Arguments $argExpr -Operation '$(Quote-PsSingle $Operation)' -WorkingDirectory '$(Quote-PsSingle $fx.project)' -ProjectRoot '$(Quote-PsSingle $fx.project)' -RuntimeRoot '$(Quote-PsSingle $fx.runtime)' -ControlledFixture -RunId '$(Quote-PsSingle $runId)' -MonitorIntervalSeconds 0.2 -TimeoutSeconds 20"
+    $cmd = "& '$(Quote-PsSingle $FixtureGuard)' -Command '$(Quote-PsSingle $Command)' -Arguments $argExpr -Operation '$(Quote-PsSingle $Operation)' -WorkingDirectory '$(Quote-PsSingle $fx.project)' -ProjectRoot '$(Quote-PsSingle $fx.project)' -RuntimeRoot '$(Quote-PsSingle $fx.runtime)' -ControlledFixture -RunId '$(Quote-PsSingle $runId)' -MonitorIntervalSeconds 0.2 -TimeoutSeconds 20"
     foreach ($k in @($GuardParams.Keys | Sort-Object)) {
         $v = $GuardParams[$k]
         if ($v -is [bool]) { if ($v) { $cmd += " -$k" } }
@@ -493,8 +496,11 @@ function Run-PreflightCase {
     $caseDir = Join-Path $casesEvidence $CaseId
     New-Item -ItemType Directory -Force -Path $caseDir | Out-Null
     $outJson = Join-Path $caseDir 'preflight_output_raw.json'
-    $args = @('-NoProfile', '-File', $Preflight, '-Operation', $Operation, '-WorkingDirectory', $wd, '-ProjectRoot', $proj, '-RuntimeRoot', $rt, '-OutputJson', $outJson)
-    if (-not $RealRootWorkingDirectory) { $args += '-ControlledFixture' }
+    if ($RealRootWorkingDirectory) {
+        $args = @('-NoProfile', '-File', $Preflight, '-Operation', $Operation, '-WorkingDirectory', $wd, '-OutputJson', $outJson)
+    } else {
+        $args = @('-NoProfile', '-File', $FixturePreflight, '-Operation', $Operation, '-WorkingDirectory', $wd, '-ProjectRoot', $proj, '-RuntimeRoot', $rt, '-OutputJson', $outJson, '-ControlledFixture')
+    }
     if (-not [string]::IsNullOrWhiteSpace($BudgetProfile)) { $args += @('-BudgetProfile', $BudgetProfile) }
     if (-not [string]::IsNullOrWhiteSpace($BudgetFile)) { $args += @('-BudgetFile', $BudgetFile) }
     foreach ($k in @($ExtraParams.Keys | Sort-Object)) {
@@ -557,7 +563,7 @@ foreach ($sc in @(
     if ($sc.file -eq $missing08) { $destFile = Join-Path $fxSub.project 'missing-budget.json' }
     else { Copy-Item -LiteralPath $sc.file -Destination $destFile -Force }
     $runId = $sc.id.ToLowerInvariant()
-    $args = @('-NoProfile', '-File', $Wrapper, '-Action', 'render', '-ProjectDir', $fxSub.remotion, '-RemotionCliPath', $StubRemotionCli, '-ControlledFixture', '-ProjectRoot', $fxSub.project, '-RuntimeRoot', $fxSub.runtime, '-RunId', $runId, '-MonitorIntervalSeconds', '0.2', '-TimeoutSeconds', '20', '-BudgetFile', $destFile) + $validRenderArgs
+    $args = @('-NoProfile', '-File', $FixtureWrapper, '-Action', 'render', '-ProjectDir', $fxSub.remotion, '-RemotionCliPath', $StubRemotionCli, '-ControlledFixture', '-ProjectRoot', $fxSub.project, '-RuntimeRoot', $fxSub.runtime, '-RunId', $runId, '-MonitorIntervalSeconds', '0.2', '-TimeoutSeconds', '20', '-BudgetFile', $destFile) + $validRenderArgs
     $cap = Invoke-ProcessCapture -FileName $PwshPath -Arguments $args -WorkingDirectory $Wt -TimeoutMs 90000
     $inv = [ordered]@{case_id=$sc.id; group_id='N08'; mode='wrapper'; executable=$PwshPath; arguments=$args; command_line=($PwshPath + ' ' + ($args -join ' ')); working_directory=$Wt; fixture_project=$fxSub.project; fixture_runtime=$fxSub.runtime; stderr_must_be_empty=$false}
     Save-And-Evaluate-Case -GroupId 'N08' -CaseId $sc.id -Description $sc.desc -Classification 'WRAPPER_PRELAUNCH_REJECTION' -Mode 'wrapper' -Fixture $fxSub -Invocation $inv -Capture $cap -Expect @{exit_code=30; status='WRAPPER_REJECTED'; reason_prefix=$sc.expect; child_started=$false; guard_result_null=$true; run_dir_created=$false; events_included=$false} -RuntimeShouldBeEmpty $true | Out-Null
@@ -572,7 +578,7 @@ Run-WrapperCase -GroupId 'N09' -CaseId 'N09_render_budget_file_readonly' -Descri
 $fx10 = New-ApprovalBudgetFixture -CaseId 'N10_render_budget_file_remotion_render' -Operation 'remotion:render' -BudgetProfile 'REMOTION_RENDER' -Action 'render'
 $file10 = Write-BudgetFile -Path (Join-Path $fx10.project 'budget-render.json') -Object ([ordered]@{budget_profile='REMOTION_RENDER';width=128;height=64;estimated_frames=3;format='png';estimated_cache_bytes=33554432;estimated_temp_bytes=33554432})
 $runId10 = 'n10_render_budget_file_remotion_render'
-$args10 = @('-NoProfile','-File',$Wrapper,'-Action','render','-ProjectDir',$fx10.remotion,'-RemotionCliPath',$StubRemotionCli,'-ControlledFixture','-PolicyPath',$fx10.policy_path,'-TrustRootFile',$fx10.trust_root_path,'-ProjectRoot',$fx10.project,'-RuntimeRoot',$fx10.runtime,'-RunId',$runId10,'-MonitorIntervalSeconds','0.2','-TimeoutSeconds','20','-BudgetFile',$file10,'-BudgetApprovalFile',$fx10.approval_path)
+$args10 = @('-NoProfile','-File',$FixtureWrapper,'-Action','render','-ProjectDir',$fx10.remotion,'-RemotionCliPath',$StubRemotionCli,'-ControlledFixture','-PolicyPath',$fx10.policy_path,'-TrustRootFile',$fx10.trust_root_path,'-ProjectRoot',$fx10.project,'-RuntimeRoot',$fx10.runtime,'-RunId',$runId10,'-MonitorIntervalSeconds','0.2','-TimeoutSeconds','20','-BudgetFile',$file10,'-BudgetApprovalFile',$fx10.approval_path)
 $cap10 = Invoke-ProcessCapture -FileName $PwshPath -Arguments $args10 -WorkingDirectory $Wt -TimeoutMs 90000
 $inv10 = [ordered]@{case_id='N10_render_budget_file_remotion_render';group_id='N10';mode='wrapper';executable=$PwshPath;arguments=$args10;command_line=($PwshPath + ' ' + ($args10 -join ' '));working_directory=$Wt;fixture_project=$fx10.project;fixture_runtime=$fx10.runtime;stderr_must_be_empty=$false}
 Save-And-Evaluate-Case -GroupId 'N10' -CaseId 'N10_render_budget_file_remotion_render' -Description 'wrapper render + budget file REMOTION_RENDER supplies formula inputs and runs controlled stub child' -Classification 'WRAPPER_CONTROLLED_STUB_RUN' -Mode 'wrapper' -Fixture $fx10 -Invocation $inv10 -Capture $cap10 -RuntimeShouldBeEmpty $false -Expect @{exit_code=0;status='OK';child_started=$true;run_dir_created=$true;events_included=$true;profile='REMOTION_RENDER';required_profile='REMOTION_RENDER';method='render_formula';expected=67182594;safety=16777216;high_occupancy=$true;budget_policy_version='4.0.0';render_inputs=@{width=128;height=64;frames=3;format='png'};child_argv_contains=@('--bundle-cache=false','--gl=angle','--concurrency=1')} | Out-Null
@@ -766,9 +772,9 @@ $aggregate = [ordered]@{
     test_root_note = 'Controlled fixture projects/runtime live under G: worktree .tasktmp; raw outputs and copied run evidence live under G: delivery evidence/budget_negative/cases.'
     classifications = [ordered]@{
         real_disk_tests = 'N21l uses the real G project root for read-only preflight rejection before launch; expected blocker (warning high-occupancy or hard limit) is derived from the actual root+REMOTION_COMPOSITIONS projection. No real render/still/compositions child is launched by this harness.'
-        wrapper_entry_tests = 'N01-N13, N18-N20, N22 invoke run-remotion.ps1 in a child pwsh process.'
-        guard_entry_tests = 'N14-N17 invoke run-guard.ps1 in a child pwsh process.'
-        preflight_entry_tests = 'N19f, N21 invoke storage-preflight.ps1 in a child pwsh process (N21l on real root; others controlled fixture).'
+        wrapper_entry_tests = 'N01-N13, N18-N20, N22 invoke fixture-host run-remotion-fixture.ps1 in a child pwsh process (FIX-07 test entry isolation).'
+        guard_entry_tests = 'N14-N17 invoke fixture-host run-guard-fixture.ps1 in a child pwsh process (FIX-07 test entry isolation).'
+        preflight_entry_tests = 'N19f, N21 invoke fixture-host storage-preflight-fixture.ps1 in a child pwsh process; N21l invokes production storage-preflight.ps1 on real root without fixture/path overrides.'
         stub_children = 'Pass cases N07, N10, N12 launch only tests/fixtures/stub-remotion-cli.js through the real guard; they are not real Chrome/Remotion runs.'
         events_note = 'Pre-launch rejections create no run directory and therefore no events.jsonl; absence is recorded per case in events_status.json and NOT fabricated. Executed stub cases copy original run logs/events.jsonl.'
     }

@@ -19,10 +19,7 @@ Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot 'lib\StorageGuard.Common.ps1')
 
 try {
-    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot
-    if ($ctx.ControlledFixture) {
-        throw 'initialize-approval-ledger.ps1 is for the real G: project root, not ControlledFixture.'
-    }
+    $ctx = Get-ProductionGovernanceContext -ScriptDirectory $PSScriptRoot
     $assessment = Get-Stage36UserAuthenticationProviderAssessment
     if (-not [bool]$assessment.available) {
         throw ("approval_ledger_initialization_requires_trusted_user_authorization: " + [string]$assessment.reason)

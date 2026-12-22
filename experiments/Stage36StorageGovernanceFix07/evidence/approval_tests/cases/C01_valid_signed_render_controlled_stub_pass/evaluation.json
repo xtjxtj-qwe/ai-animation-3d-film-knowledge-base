@@ -1,0 +1,92 @@
+{
+  "schema": "stage36.storage_governance.fix05_approval_protocol_case.v1",
+  "case_id": "C01_valid_signed_render_controlled_stub_pass",
+  "description": "valid signed approval for controlled render stub passes (no real Remotion render; stub CLI only)",
+  "classification": "CONTROLLED_CRYPTOGRAPHIC_FIXTURE_POSITIVE_RUN",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "expected": {
+    "exit_code": 0,
+    "child_started": true,
+    "probe_marker_exists": true,
+    "approval_valid": true,
+    "reason_contains": []
+  },
+  "actual": {
+    "exit_code": 0,
+    "timed_out": false,
+    "duration_ms": 4352.5,
+    "child_started": true,
+    "probe_marker_exists": true,
+    "run_dir_created": true,
+    "events_log_present": true,
+    "parsed_status": "OK",
+    "parsed_reason": "",
+    "approval_reason": "",
+    "approval_valid": true,
+    "budget_decision": "WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED",
+    "identity_authentication": {
+      "verified": true,
+      "reason": null,
+      "authentication_method": "digital_signature_pinned_public_key",
+      "trusted_key_configured": true,
+      "approver_identity": "controlled-fixture-rsa-approver",
+      "public_key_fingerprint": "c14d84e9aec18c78999774c5ed9e6f14214f3a0aba21b0cb6a520d67ebbd9bd9",
+      "signature_algorithm": "RSA-SHA256-PKCS1",
+      "signature_verified": true,
+      "legacy_unsigned_approval_accepted": false
+    },
+    "operation_authorization": {
+      "verified": true,
+      "reason": null,
+      "operation": "remotion:render",
+      "approved_operation": "remotion:render",
+      "budget_profile": "REMOTION_RENDER",
+      "required_budget_template": "REMOTION_RENDER",
+      "approved_required_budget_template": "REMOTION_RENDER",
+      "task_id": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+      "policy_version": "4.0.0",
+      "approval_version": "fix05-1",
+      "controlled_validation_scope": "controlled_validation",
+      "approved_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "actual_command_hash": "sha256:6f4213614570bafa4ac4cfb05e11063902d15d53e8c10cb2b468d14c93ef06dc",
+      "approved_arguments_hash": "sha256:2c98a196e97fec174baf74766a12876b7b546bb80109ff502d7c207db93501aa",
+      "actual_arguments_hash": "sha256:2c98a196e97fec174baf74766a12876b7b546bb80109ff502d7c207db93501aa",
+      "nonce": "598a50bebe2c4848a190c4f62cc35f04",
+      "valid_window_ok": true,
+      "not_before_utc": "2026-12-22T01:06:03.783Z",
+      "expires_utc": "2026-12-22T01:16:03.783Z",
+      "replay_ok": true
+    },
+    "capacity_budget": {
+      "verified": true,
+      "reason": null,
+      "projected_root_bytes": 83888897,
+      "maximum_project_size_bytes": 3400000000,
+      "maximum_run_directory_bytes": 100000000,
+      "maximum_run_directory_bytes_limit": 134217728,
+      "warning_bytes": 1026,
+      "hard_limit_bytes": 3500000000,
+      "budget_expected_total_bytes": 83888540
+    },
+    "replay_protection": {
+      "checked": true,
+      "consumed": true,
+      "ledger_dir": "G:\\mywork\\AI\\Project\\AI���붯����3DӰ������֪ʶ��\\.worktrees\\stage36-storage-governance-fix-07\\.tasktmp\\fix05-approval-tests\\valid-render-stub\\project\\.storage-governance-shared\\approval-ledger",
+      "ledger_id": "c7ff685c7a4a4d8ba197bbfb84047c6c",
+      "approval_id_hash": "49c2f9230dc976ab99c81ac676f451485a9da246ed33939741f65c3f004f682c",
+      "nonce_hash": "08b7206b404ef58848420d9ef663845c7deb918ce7171e88af08717d0e3ceef1",
+      "journal_entry_count": 1,
+      "reason": null
+    },
+    "preflight_blockers": null
+  },
+  "checks": [
+    "exit_code=0 child_started=True probe_marker=True run_dir_created=True events_log=True",
+    "approval.reason= approval.valid=True budget_profile=REMOTION_RENDER required=REMOTION_RENDER bd=WARNING_ALLOWED_CONTROLLED_VALIDATION_APPROVED"
+  ],
+  "failures": [],
+  "evidence_dir": "experiments/Stage36StorageGovernanceFix07/evidence/approval_tests/cases/C01_valid_signed_render_controlled_stub_pass",
+  "recorded_at_utc": "2026-12-22T01:06:08.220Z"
+}
