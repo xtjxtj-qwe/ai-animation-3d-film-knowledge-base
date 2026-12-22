@@ -1,0 +1,114 @@
+{
+  "schema": "stage36.storage_governance.fix07.storage_check_01.external_file_inventory.v1",
+  "task": "FIX-07-STORAGE-CHECK-01",
+  "generated_at_utc": "2026-12-22T14:53:00Z",
+  "repository": "xtjxtj-qwe/ai-animation-3d-film-knowledge-base",
+  "branch": "audit/stage36-storage-governance-fix-07",
+  "head_sha": "542c11e9ce4fabbc9fa331fbe838568a7829dd09",
+  "baseline_sha": "af2365290611183d6154b302a5792605676ff672",
+  "check_window_utc": {
+    "primary_start": "2026-12-22T14:51:37Z",
+    "follow_up_end": "2026-12-22T14:52:33Z"
+  },
+  "known_file": {
+    "original_path": "E:\\Temp\\gov_run.log",
+    "exists": false,
+    "checked_at_utc": "2026-12-22T14:51:37Z",
+    "size_bytes": null,
+    "mtime_utc": null,
+    "sha256": null,
+    "belongs_to_fix07": "historical_disclosed_path_no_current_object",
+    "new_path": null,
+    "action": "none_file_absent_not_recreated_no_transfer"
+  },
+  "project_copy_search": {
+    "project_root_recursive_gov_run_matches": 0,
+    "delivery_dir_gov_run_matches": 0
+  },
+  "related_external_search": {
+    "name_or_path_patterns": [
+      "gov_run",
+      "fix-07",
+      "fix07",
+      "stage36-storage-governance",
+      "Stage36StorageGovernanceFix07",
+      "storage-governance-fix-07"
+    ],
+    "roots_checked": [
+      {"path": "E:\\Temp", "exists": true, "files": 869, "bytes": 332263459, "related_name_matches": 0},
+      {"path": "E:\\Logs", "exists": false, "related_name_matches": null},
+      {"path": "E:\\Cache", "exists": false, "related_name_matches": null},
+      {"path": "D:\\Temp", "exists": true, "files": 1, "bytes": 291, "related_name_matches": 0},
+      {"path": "D:\\Logs", "exists": false, "related_name_matches": null},
+      {"path": "D:\\Cache", "exists": false, "related_name_matches": null},
+      {"path": "F:\\Temp", "exists": false, "related_name_matches": null},
+      {"path": "F:\\Logs", "exists": false, "related_name_matches": null},
+      {"path": "F:\\Cache", "exists": false, "related_name_matches": null},
+      {"path": "B:\\Temp", "exists": false, "related_name_matches": null},
+      {"path": "B:\\Logs", "exists": false, "related_name_matches": null},
+      {"path": "B:\\Cache", "exists": false, "related_name_matches": null},
+      {"path": "C:\\Temp", "exists": true, "files": 77, "bytes": 7798512, "related_name_matches": 0},
+      {"path": "C:\\Logs", "exists": false, "related_name_matches": null},
+      {"path": "C:\\Cache", "exists": false, "related_name_matches": null},
+      {"path": "C:\\Windows\\Temp", "exists": true, "files": 0, "bytes": 0, "related_name_matches": 0},
+      {"path": "C:\\Users\\lms89\\AppData\\Local\\Temp", "exists": true, "files": 0, "bytes": 0, "related_name_matches": 0},
+      {"path": "C:\\Users\\lms89\\Temp", "exists": false, "related_name_matches": null}
+    ],
+    "drive_root_top_level_matches": 0,
+    "content_scan": {
+      "pattern": "gov_run\\.log|Stage36StorageGovernanceFix07|storage-governance-fix-07",
+      "E_Temp_text_files_scanned": 22,
+      "E_Temp_hits": 0,
+      "C_Temp_hits": 0,
+      "D_Temp_hits": 0,
+      "Windows_Temp_hits": 0
+    },
+    "fix07_execution_window": {
+      "from_utc": "2026-12-21T23:30:00Z",
+      "to_utc": "2026-12-22T02:00:00Z",
+      "e_temp_recursive_items": 0
+    },
+    "related_processes": 0
+  },
+  "transferred_files": [],
+  "new_external_files_explicitly_created_by_check_scripts": false,
+  "host_runtime_activity_observed_during_check": {
+    "detected": true,
+    "attribution": "UNABLE_TO_CONFIRM_HOST_AGENT_RUNTIME_NOT_FIX07",
+    "items": [
+      {
+        "original_path": "E:\\Temp\\80e8a6ac-dbce-4927-a14a-995affa8026e.tmp",
+        "exists_at_observation": true,
+        "size_bytes": 0,
+        "mtime_utc": "2026-12-22T14:52:08Z",
+        "belongs_to_fix07": false,
+        "new_path": null,
+        "sha256": null,
+        "action": "none_unattributed_host_runtime_not_deleted_or_moved"
+      },
+      {
+        "original_path": "E:\\Temp\\agent_infra_shell_cf3fcd02-1e84-4e30-a8ba-e14abbdb99a3.mdat",
+        "exists_at_observation": true,
+        "size_bytes": 0,
+        "mtime_utc": "2026-12-22T14:52:09Z",
+        "belongs_to_fix07": false,
+        "new_path": null,
+        "sha256": null,
+        "action": "none_unattributed_host_runtime_not_deleted_or_moved"
+      },
+      {
+        "original_path": "E:\\Temp\\agent_infra_shell_ac0f8edf-45d6-4e0b-8473-6f1c6fddb07f.mdat",
+        "exists_at_observation": true,
+        "size_bytes": 0,
+        "mtime_utc": "2026-12-22T14:52:32Z",
+        "belongs_to_fix07": false,
+        "new_path": null,
+        "sha256": null,
+        "action": "none_unattributed_host_runtime_not_deleted_or_moved"
+      }
+    ],
+    "note": "Read-only check scripts wrote only under G: storage-check-01; tool/agent runtime activity created or touched generic host files in E:\\Temp because the user-level TEMP is E:\\Temp. These items are not FIX-07-related and were not deleted or moved."
+  },
+  "conclusion": "PASS_WITH_EXCEPTION",
+  "exception_reason": "E:\\Temp contains unattributable generic .tmp and agent_infra_*.mdat host/agent-runtime entries (preexisting and observed during this check) that cannot be safely deleted or moved; no FIX-07-related external residual or project-command external write was found."
+}
