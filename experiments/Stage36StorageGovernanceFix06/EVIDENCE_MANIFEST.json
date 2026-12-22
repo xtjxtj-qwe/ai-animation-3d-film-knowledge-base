@@ -1,7 +1,7 @@
 {
   "schema": "stage36.storage_governance.fix06_evidence_manifest.v1",
   "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-06",
-  "generated_at_utc": "2026-12-22T00:45:34.605Z",
+  "generated_at_utc": "2026-12-22T00:45:54.060Z",
   "repository": "https://github.com/xtjxtj-qwe/ai-animation-3d-film-knowledge-base",
   "baseline_branch": "audit/stage36-storage-governance-fix-05",
   "baseline_sha": "21e813652308f143c2679087b0946b1b55a5fbda",
@@ -28,81 +28,81 @@
     ],
     "suites": [
       {
-        "total": 26,
-        "passed": 26,
+        "id": "fix04_approval",
         "evidence": "evidence/approval_tests/approval_tests_results.json",
+        "passed": 26,
         "failed": 0,
-        "id": "fix04_approval"
+        "total": 26
       },
       {
-        "total": 10,
-        "passed": 10,
+        "id": "fix05_trust_root",
         "evidence": "evidence/trust_root_tests/trust_root_tests_results.json",
+        "passed": 10,
         "failed": 0,
-        "id": "fix05_trust_root"
+        "total": 10
       },
       {
-        "total": 15,
-        "passed": 15,
+        "id": "fix05_shared_ledger",
         "evidence": "evidence/shared_replay_ledger_tests/shared_replay_ledger_tests_results.json",
+        "passed": 15,
         "failed": 0,
-        "id": "fix05_shared_ledger"
+        "total": 15
       },
       {
-        "total": 8,
-        "passed": 8,
+        "id": "fix05_run_directory_limit",
         "evidence": "evidence/run_directory_limit_tests/run_directory_limit_tests_results.json",
+        "passed": 8,
         "failed": 0,
-        "id": "fix05_run_directory_limit"
+        "total": 8
       },
       {
-        "total": 64,
-        "passed": 64,
+        "id": "fix03_budget_negative",
         "evidence": "evidence/budget_tests/budget_negative_tests_results.json",
+        "passed": 64,
         "failed": 0,
-        "id": "fix03_budget_negative"
+        "total": 64
       },
       {
-        "total": 40,
-        "passed": 40,
+        "id": "governance",
         "evidence": "evidence/governance_tests/governance_tests_results.json",
+        "passed": 40,
         "failed": 0,
-        "id": "governance"
+        "total": 40
       },
       {
-        "total": 11,
-        "passed": 11,
+        "id": "fix06_user_auth",
         "evidence": "evidence/user_auth_tests/user_auth_tests_results.json",
+        "passed": 11,
         "failed": 0,
-        "id": "fix06_user_auth"
+        "total": 11
       },
       {
-        "total": 17,
-        "passed": 17,
+        "id": "fix06_policy_anchor",
         "evidence": "evidence/policy_anchor_tests/policy_anchor_tests_results.json",
+        "passed": 17,
         "failed": 0,
-        "id": "fix06_policy_anchor"
+        "total": 17
       },
       {
-        "total": 9,
-        "passed": 9,
+        "id": "fix06_ledger_anchor",
         "evidence": "evidence/ledger_anchor_tests/ledger_anchor_tests_results.json",
+        "passed": 9,
         "failed": 0,
-        "id": "fix06_ledger_anchor"
+        "total": 9
       }
     ]
   },
   "storage_snapshot_at_manifest": {
-    "project_root_bytes": 3446920545,
-    "project_root_files": 57104,
+    "project_root_bytes": 3446976328,
+    "project_root_files": 57111,
     "hard_limit_bytes": 3500000000,
     "warning_threshold_bytes": 3200000000,
     "above_warning": true,
     "below_hard_limit": true,
-    "g_free_bytes": 23017926656
+    "g_free_bytes": 23015854080
   },
-  "manifest_file_count": 1058,
-  "manifest_total_bytes": 9418786,
+  "manifest_file_count": 1073,
+  "manifest_total_bytes": 10156888,
   "files": [
     {
       "path": "experiments/Stage36StorageGovernanceFix06/evidence/approval_tests/approval_tests_results.json",
@@ -5393,6 +5393,81 @@
       "path": "experiments/Stage36StorageGovernanceFix06/USER_AUTHENTICATION_AND_APPROVAL_DESIGN.md",
       "bytes": 8718,
       "sha256": "37f4eb65ec75f22032a4cff9f07698937f32d7113f0396874378aa15c759eae1"
+    },
+    {
+      "path": "tools/storage-governance/initialize-approval-ledger.ps1",
+      "bytes": 1831,
+      "sha256": "edad593af1d3b1130f43f8f74ab4050888ba1709307375c55af0141fa653757d"
+    },
+    {
+      "path": "tools/storage-governance/lib/StorageGuard.Approval.ps1",
+      "bytes": 87052,
+      "sha256": "2be7200cd13ba42e724489d1f58cd5b9c120abbad20c792b0aaa64610094fec0"
+    },
+    {
+      "path": "tools/storage-governance/lib/StorageGuard.Common.ps1",
+      "bytes": 92903,
+      "sha256": "aff8389bdff0939e52282e7a30b6d26964ac3f7b817673002a1fed2f7afbf64e"
+    },
+    {
+      "path": "tools/storage-governance/lib/StorageGuard.UserApproval.ps1",
+      "bytes": 14342,
+      "sha256": "b7f805f7783d76be2f047169f067dc0031a6c017b2ea630a393520025d232b5c"
+    },
+    {
+      "path": "tools/storage-governance/sign-controlled-approval.ps1",
+      "bytes": 15136,
+      "sha256": "77a13f22837873518951618546cfe1dc8a8455de90ed91e4fb26260192998f5e"
+    },
+    {
+      "path": "tools/storage-governance/tests/fix05-test-helpers.ps1",
+      "bytes": 9760,
+      "sha256": "83d5132e69c7d40fe7ba9525679a03c56a92007e2dc78e53444a79e4cf8d03d6"
+    },
+    {
+      "path": "tools/storage-governance/tests/run-fix03-budget-tests.ps1",
+      "bytes": 71858,
+      "sha256": "f9af493848c3d4295c9eacaac48e1a522253f32236919024d47b3e4cdf8cd176"
+    },
+    {
+      "path": "tools/storage-governance/tests/run-fix04-approval-tests.ps1",
+      "bytes": 58806,
+      "sha256": "fea439ddba830dab0a2053b007f1958716f4e8e3ab2473df09d8d5c7b83aa395"
+    },
+    {
+      "path": "tools/storage-governance/tests/run-fix05-run-directory-limit-tests.ps1",
+      "bytes": 39350,
+      "sha256": "17a1a4fcb37477b58ee2a10636c923acef14e0498c5c5552e98e0cb3d869a7f1"
+    },
+    {
+      "path": "tools/storage-governance/tests/run-fix05-shared-ledger-tests.ps1",
+      "bytes": 30432,
+      "sha256": "c029d55c10c3780769ffcc03b71b5f530853e339be40c944951446c2296dea4f"
+    },
+    {
+      "path": "tools/storage-governance/tests/run-fix05-trust-root-tests.ps1",
+      "bytes": 26464,
+      "sha256": "3dce10ace123c509226567f5074fe87eac6e9087bf1cbe306dc1f33d9a1d34e5"
+    },
+    {
+      "path": "tools/storage-governance/tests/run-fix06-ledger-anchor-tests.ps1",
+      "bytes": 26668,
+      "sha256": "b3629833204e83ddcd1ceb16d60cb291069db1a1a0446a5eea5eb8325cd9b947"
+    },
+    {
+      "path": "tools/storage-governance/tests/run-fix06-policy-anchor-tests.ps1",
+      "bytes": 16695,
+      "sha256": "4c4e578e89ee3e3f987e2d4a99f726eadbc953b513e107b4339d735ed99307f4"
+    },
+    {
+      "path": "tools/storage-governance/tests/run-fix06-user-auth-tests.ps1",
+      "bytes": 13395,
+      "sha256": "ce7d1a4c53d937f05c789a28841e62ec69769d975ca45f4f42f0ea8dd4e5b701"
+    },
+    {
+      "path": "tools/storage-governance/tests/run-governance-tests.ps1",
+      "bytes": 233410,
+      "sha256": "3e6ecf7ae787a436e408dbac4673b20a0d89d407ca46819f28ec4d7874a2ec41"
     }
   ]
 }
