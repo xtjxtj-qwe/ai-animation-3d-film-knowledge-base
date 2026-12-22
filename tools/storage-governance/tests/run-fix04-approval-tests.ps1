@@ -20,6 +20,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot '..\lib\StorageGuard.Common.ps1')
+. (Join-Path $PSScriptRoot 'fix05-test-helpers.ps1')
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
@@ -117,8 +118,8 @@ function New-Fix04Fixture {
         created_at_utc = Get-UtcNowString
         trusted_public_keys = @($entries)
     })
-    $ledgerCtx = [pscustomobject]@{ProjectRoot = $project; DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true}
-    $ledgerInfo = Initialize-ApprovalReplayLedger -Context $ledgerCtx -InitializedBy 'controlled_cryptographic_fixture'
+    $ledgerCtx = [pscustomobject]@{ProjectRoot = $project; DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true; TrustRootFile = $trustRootPath}
+    $ledgerInfo = Initialize-ApprovalReplayLedger -Context $ledgerCtx -InitializedBy 'controlled_cryptographic_fixture' -UserAuthorization (New-Fix06FixtureLedgerAuthorization -Key @($TrustedKeys)[0])
     $runtime = Join-Path $project '.storage-governance-runtime'
     return [pscustomobject]@{
         case_id = $CaseId

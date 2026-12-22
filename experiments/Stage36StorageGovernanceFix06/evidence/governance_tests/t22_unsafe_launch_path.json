@@ -1,0 +1,62 @@
+{
+  "schema": "stage36.storage_governance.run.v2",
+  "run_id": "t22-unsafe-launch-path",
+  "status": "BLOCKED_BY_PATH_SAFETY",
+  "exit_code": 5,
+  "guard_exit_code": 5,
+  "command": "node",
+  "arguments": [
+    "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\tools\\storage-governance\\tests\\fixtures\\stub-print-env.js",
+    "--output=C:\\outside\\out.txt",
+    "--config",
+    "D:\\outside\\config.json"
+  ],
+  "operation": "t22-unsafe-launch-path",
+  "working_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\.tasktmp\\governance-tests\\path-safety-fixture\\project",
+  "child_started": false,
+  "environment_modified": false,
+  "launch_path_safety": {
+    "ok": false,
+    "issues": [
+      "unsafe_launch_path_argument_non_allowed_drive: flag=--output value=C:\\outside\\out.txt resolved=C:\\outside\\out.txt",
+      "unsafe_launch_path_argument_non_allowed_drive: flag=--config value=D:\\outside\\config.json resolved=D:\\outside\\config.json"
+    ],
+    "checked_arguments": [
+      {
+        "flag": "--output",
+        "value": "C:\\outside\\out.txt",
+        "resolved": "C:\\outside\\out.txt",
+        "on_allowed_drive": false,
+        "inside_project_root": false
+      },
+      {
+        "flag": "--config",
+        "value": "D:\\outside\\config.json",
+        "resolved": "D:\\outside\\config.json",
+        "on_allowed_drive": false,
+        "inside_project_root": false
+      }
+    ],
+    "recognized_flags": [
+      "--output",
+      "-o",
+      "--out",
+      "--out-dir",
+      "--output-dir",
+      "--download-dir",
+      "--cache-dir",
+      "--config",
+      "--user-data-dir",
+      "--log",
+      "--logs",
+      "--log-dir",
+      "--target-dir",
+      "--backup-dir"
+    ],
+    "note": "Startup path check inspects working directory (validated separately) and recognized output/config/download flags only. Arbitrary application configuration file contents are not interpreted; refused if a recognized path resolves outside G: project root."
+  },
+  "blockers": [
+    "unsafe_launch_path_argument_non_allowed_drive: flag=--output value=C:\\outside\\out.txt resolved=C:\\outside\\out.txt",
+    "unsafe_launch_path_argument_non_allowed_drive: flag=--config value=D:\\outside\\config.json resolved=D:\\outside\\config.json"
+  ]
+}

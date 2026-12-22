@@ -1,0 +1,20 @@
+{
+  "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+  "case_id": "T07b_real_context_fail_closed_without_external_signed_policy",
+  "description": "real run-guard context without external signed policy/trust anchor fails closed before child start (FIX-06 WP-02); hard-limit behavior remains covered by controlled fixture tests",
+  "mode": "direct-guard-real-context",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 5,
+  "child_started": false,
+  "probe_marker_exists": false,
+  "parsed_reason": "",
+  "parsed_error": "trusted_external_storage_policy_unavailable_fail_closed: approval_external_trust_root_missing_fail_closed",
+  "checks": [
+    "exit_code=5 expected=5",
+    "child_started=False expected=False",
+    "contains:trusted_external_storage_policy_unavailable_fail_closed=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-22T00:20:27.412Z"
+}

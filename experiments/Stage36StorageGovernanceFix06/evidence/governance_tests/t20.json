@@ -1,0 +1,45 @@
+{
+  "id": "T20",
+  "name": "Runtime hard-limit crossing terminates child with exit 2 and complete evidence (controlled fixture thresholds)",
+  "classification": "CONTROLLED_FIXTURE_LOGIC_HARD_SCALED_NOT_REAL_3.5GB",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=2 status=BLOCKED_HARD_LIMIT term=HARD_LIMIT peak=169745 hard=80028 child_pid=5916 child_alive=False",
+    "event_types=guard_initialized,env_applied,child_launching,child_started,tick,termination_requested,child_terminated,run_finished"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Hard/warning thresholds scaled to fixture size for safe real guard execution; not a real 3.5GB disk state.",
+    "fixture_initial_size_bytes": 28,
+    "warning_threshold_bytes": 70028,
+    "hard_threshold_bytes": 80028,
+    "guard_exit": 2,
+    "guard_status": "BLOCKED_HARD_LIMIT",
+    "termination_reason": "HARD_LIMIT",
+    "peak_root_bytes": 169745,
+    "child_pid": 5916,
+    "child_alive_after": false,
+    "event_types": [
+      "guard_initialized",
+      "env_applied",
+      "child_launching",
+      "child_started",
+      "tick",
+      "termination_requested",
+      "child_terminated",
+      "run_finished"
+    ],
+    "burst_file_left_by_stub": true,
+    "auto_deleted_fixture_file": false
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t20-hard-limit-block/run.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t20-hard-limit-block/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t20-hard-limit-block/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t20-hard-limit-block/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t20-hard-limit-block/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t20_hard_limit_guard_output.json"
+  ],
+  "recorded_at_utc": "2026-12-22T00:38:02.942Z"
+}

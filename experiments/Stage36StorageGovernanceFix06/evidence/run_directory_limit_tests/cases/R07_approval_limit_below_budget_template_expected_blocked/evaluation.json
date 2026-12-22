@@ -1,0 +1,19 @@
+{
+  "schema": "stage36.storage_governance.fix05_run_directory_limit_case.v1",
+  "case_id": "R07_approval_limit_below_budget_template_expected_blocked",
+  "description": "approval maximum_run_directory_bytes=50,000,000 below REMOTION_COMPOSITIONS expected+safety total 83,886,080 rejected in preflight; child not started; no run dir created",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 3,
+  "duration_ms": 1781.3,
+  "timed_out": false,
+  "checks": [
+    "exit_code_is_3=True",
+    "stdout_contains_below_template_total=True",
+    "child_started_false_in_stdout=True",
+    "run_directory_not_created=True"
+  ],
+  "failures": [],
+  "extra": null,
+  "recorded_at_utc": "2026-12-22T00:21:33.876Z"
+}

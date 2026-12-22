@@ -1,0 +1,19 @@
+{
+  "schema": "stage36.storage_governance.fix06_ledger_anchor_case.v1",
+  "case_id": "D_copy_old_ledger_restore_history_approval_blocked",
+  "description": "Copying an older ledger snapshot back to restore a consumed approval is detected as rollback via external witness",
+  "status": "PASS",
+  "passed": true,
+  "authorization_rejected": true,
+  "child_started": false,
+  "old_approval_reused": false,
+  "new_empty_ledger_generated": false,
+  "REAL_USER_AUTHENTICATION": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "reason": "approval_replay_ledger_rollback_detected_fail_closed",
+  "recorded_at_utc": "2026-12-22T00:19:40.482Z",
+  "first_use_child_started": true,
+  "reuse_exit_code": 3,
+  "reuse_child_started": false,
+  "reuse_reason": "approval_replay_ledger_rollback_detected_fail_closed"
+}

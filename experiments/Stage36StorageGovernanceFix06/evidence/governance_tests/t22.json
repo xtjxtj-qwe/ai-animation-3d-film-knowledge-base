@@ -1,0 +1,62 @@
+{
+  "id": "T22",
+  "name": "Unsafe startup output/config paths outside G project rejected before child launch; safe path allowed",
+  "classification": "CONTROLLED_FIXTURE_LOGIC_LAUNCH_PATH_GUARD",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "unsafe_exit=5 status=BLOCKED_BY_PATH_SAFETY child_started=False issues=2",
+    "safe_exit=0 status=OK"
+  ],
+  "failures": [],
+  "details": {
+    "unsafe": {
+      "issues": [
+        "unsafe_launch_path_argument_non_allowed_drive: flag=--output value=C:\\outside\\out.txt resolved=C:\\outside\\out.txt",
+        "unsafe_launch_path_argument_non_allowed_drive: flag=--config value=D:\\outside\\config.json resolved=D:\\outside\\config.json"
+      ],
+      "exit_code": 5,
+      "status": "BLOCKED_BY_PATH_SAFETY",
+      "child_started": false
+    },
+    "safe": {
+      "launch_path_safety": {
+        "ok": true,
+        "issues": [],
+        "checked_arguments": [
+          {
+            "flag": "--output",
+            "value": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\.tasktmp\\governance-tests\\path-safety-fixture\\project\\out.txt",
+            "resolved": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\.tasktmp\\governance-tests\\path-safety-fixture\\project\\out.txt",
+            "on_allowed_drive": true,
+            "inside_project_root": true
+          }
+        ],
+        "recognized_flags": [
+          "--output",
+          "-o",
+          "--out",
+          "--out-dir",
+          "--output-dir",
+          "--download-dir",
+          "--cache-dir",
+          "--config",
+          "--user-data-dir",
+          "--log",
+          "--logs",
+          "--log-dir",
+          "--target-dir",
+          "--backup-dir"
+        ],
+        "note": "Startup path check inspects working directory (validated separately) and recognized output/config/download flags only. Arbitrary application configuration file contents are not interpreted; refused if a recognized path resolves outside G: project root."
+      },
+      "exit_code": 0,
+      "status": "OK"
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t22_unsafe_launch_path.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t22_safe_launch_path.json"
+  ],
+  "recorded_at_utc": "2026-12-22T00:38:04.798Z"
+}

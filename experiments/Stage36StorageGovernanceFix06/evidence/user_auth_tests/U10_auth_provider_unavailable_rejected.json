@@ -1,0 +1,31 @@
+{
+  "schema": "stage36.storage_governance.fix06_user_auth_case.v1",
+  "case_id": "U10_auth_provider_unavailable_rejected",
+  "description": "Authentication provider unavailable fails closed; REAL_USER_AUTHENTICATION disclosed NOT_RUN",
+  "status": "PASS",
+  "passed": true,
+  "child_started": false,
+  "real_user_authentication": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "reason": "real_user_authentication_provider_unavailable_noninteractive_session / user_authentication_provider_unavailable",
+  "recorded_at_utc": "2026-12-22T00:16:47.204Z",
+  "provider_assessment": {
+    "schema": "stage36.storage_governance.user_auth_provider_assessment.v1",
+    "assessed_at_utc": "2026-12-22T00:16:46.813Z",
+    "available": false,
+    "provider_kind": "unavailable",
+    "windows_user": "DESKTOP-LIUV0SU\\lms89",
+    "interactive_session": false,
+    "tpm_present": false,
+    "tpm_ready": false,
+    "hardware_backed_key_certificates": 0,
+    "windows_hello_provider_integrated": false,
+    "reason": "real_user_authentication_provider_unavailable_noninteractive_session",
+    "notes": [
+      "tpm_probe_unavailable_or_access_denied",
+      "Digital signature alone proves key possession, not that a human confirmed this operation in the same Windows account.",
+      "REAL_USER_AUTHENTICATION is NOT_RUN unless a real interactive Windows Hello/TPM/hardware-key provider is provisioned and exercised."
+    ]
+  },
+  "binding_ok": false
+}

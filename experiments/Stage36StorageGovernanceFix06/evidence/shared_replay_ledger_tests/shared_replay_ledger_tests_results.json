@@ -1,0 +1,335 @@
+{
+  "schema": "stage36.storage_governance.fix05_shared_ledger_tests.v1",
+  "task": "TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05",
+  "generated_at_utc": "2026-12-22T00:12:57.078Z",
+  "harness_started_utc": "2026-12-22T00:12:15.548Z",
+  "worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06",
+  "evidence_directory": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\experiments\\Stage36StorageGovernanceFix06\\evidence\\shared_replay_ledger_tests",
+  "total": 15,
+  "passed": 15,
+  "failed": 0,
+  "results": [
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L10_shared_ledger_path_is_project_root_not_runtime",
+      "description": "Context-level ledger path check: real worktree resolves ledger under shared G project root, never under worktree RuntimeRoot",
+      "status": "PASS",
+      "passed": true,
+      "checks": {
+        "real_worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06",
+        "real_project_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库",
+        "real_runtime_root": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\.storage-governance-runtime",
+        "resolved_ledger_dir": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.storage-governance-shared\\approval-ledger",
+        "under_project_root": true,
+        "under_runtime_root": false,
+        "relative_path": ".storage-governance-shared/approval-ledger"
+      },
+      "failures": null,
+      "recorded_at_utc": "2026-12-22T00:12:15.815Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L01a_same_worktree_first_use_pass",
+      "description": "same worktree first use of shared-ledger approval succeeds and starts stub child",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "child_started": true,
+      "probe_marker_exists": true,
+      "parsed_status": "OK",
+      "parsed_reason": "",
+      "checks": [
+        "exit_code=0 expected=0",
+        "child_started=True expected=True",
+        "probe_marker_exists=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:21.121Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L01b_same_worktree_second_use_block",
+      "description": "same worktree second use of same approval is BLOCKED before child start",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_status": "BLOCKED_BY_PREFLIGHT",
+      "parsed_reason": "approval_replay_detected_approval_id_already_used",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "probe_marker_exists=False",
+        "reason_contains:approval_replay_detected_approval_id_already_used=True (reason=approval_replay_detected_approval_id_already_used)"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:23.715Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L02a_cross_worktree_first_use_wt_a_pass",
+      "description": "worktree A first use of approval succeeds (shared project ledger)",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "child_started": true,
+      "probe_marker_exists": true,
+      "parsed_status": "OK",
+      "parsed_reason": "",
+      "checks": [
+        "exit_code=0 expected=0",
+        "child_started=True expected=True",
+        "probe_marker_exists=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:28.019Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L02b_cross_worktree_second_use_wt_b_block",
+      "description": "different worktree B reusing same approval ID/nonce is BLOCKED before child start (shared ledger)",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_status": "BLOCKED_BY_PREFLIGHT",
+      "parsed_reason": "approval_replay_detected_approval_id_already_used",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "probe_marker_exists=False",
+        "reason_contains:approval_replay_detected_approval_id_already_used=True (reason=approval_replay_detected_approval_id_already_used)",
+        "extra:ledger_dir_same_for_both_worktrees=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:30.152Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L03_concurrent_two_worktrees_only_one_pass",
+      "description": "two different worktree runtimes concurrently consume the same approval: exactly one PASS/child_started=true, exactly one BLOCK/child_started=false",
+      "status": "PASS",
+      "passed": true,
+      "pass_count": 1,
+      "block_count": 1,
+      "results": [
+        {
+          "exit_code": 0,
+          "child_started": true,
+          "marker_exists": true
+        },
+        {
+          "exit_code": 3,
+          "child_started": false,
+          "marker_exists": false
+        }
+      ],
+      "checks": [
+        "pass_count=1 expected=1",
+        "replay_block_count=1 expected=1"
+      ],
+      "failures": null,
+      "recorded_at_utc": "2026-12-22T00:12:35.391Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L04_corrupt_ledger_block",
+      "description": "corrupt ledger journal causes fail-closed BLOCK before child start",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_status": "BLOCKED_BY_PREFLIGHT",
+      "parsed_reason": "approval_replay_ledger_corrupt_fail_closed",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "probe_marker_exists=False",
+        "reason_contains:approval_replay_ledger_corrupt_fail_closed=True (reason=approval_replay_ledger_corrupt_fail_closed)"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:37.757Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L05_ledger_not_writable_block",
+      "description": "ledger directory ACL denies write: consumed precheck/probe fails closed and blocks before child start",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_status": "BLOCKED_BY_PREFLIGHT",
+      "parsed_reason": "approval_replay_ledger_not_writable_fail_closed",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "probe_marker_exists=False",
+        "reason_contains:approval_replay_ledger_not_writable_fail_closed=True (reason=approval_replay_ledger_not_writable_fail_closed)",
+        "extra:acl_deny_was_applied=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:40.204Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L06a_policy_ledger_path_override_block",
+      "description": "policy replay_ledger_project_subdir override is rejected fail-closed before child start",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_status": "BLOCKED_BY_PREFLIGHT",
+      "parsed_reason": "approval_replay_ledger_policy_override_rejected",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "probe_marker_exists=False",
+        "reason_contains:approval_replay_ledger_policy_override_rejected=True (reason=approval_replay_ledger_policy_override_rejected)"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:42.247Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L06b_cli_ledger_path_override_block",
+      "description": "CLI attempt to override ledger path via unknown parameter is rejected before child start",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 1,
+      "expected_exit_code": 1,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_status": "",
+      "parsed_reason": "",
+      "checks": [
+        "exit_code=1 expected=1",
+        "child_started=False expected=False",
+        "probe_marker_exists=False",
+        "reason_contains:ReplayLedgerProjectSubdir=True (reason=)"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:43.189Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L07a_first_use_before_delete_pass",
+      "description": "first use succeeds, consuming shared ledger",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "child_started": true,
+      "probe_marker_exists": true,
+      "parsed_status": "OK",
+      "parsed_reason": "",
+      "checks": [
+        "exit_code=0 expected=0",
+        "child_started=True expected=True",
+        "probe_marker_exists=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:47.400Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L07b_resubmit_after_delete_approval_block",
+      "description": "approval file deleted and recreated with same old approval: replay still BLOCKED via shared ledger",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_status": "BLOCKED_BY_PREFLIGHT",
+      "parsed_reason": "approval_replay_detected_approval_id_already_used",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "probe_marker_exists=False",
+        "reason_contains:approval_replay_detected_approval_id_already_used=True (reason=approval_replay_detected_approval_id_already_used)"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:49.393Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L08a_missing_ledger_fail_closed_block",
+      "description": "missing project ledger fails closed before child start (no auto-create)",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_status": "BLOCKED_BY_PREFLIGHT",
+      "parsed_reason": "approval_replay_ledger_missing_fail_closed",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "probe_marker_exists=False",
+        "reason_contains:approval_replay_ledger_missing_fail_closed=True (reason=approval_replay_ledger_missing_fail_closed)"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:51.335Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L08b_first_use_before_ledger_delete_pass",
+      "description": "first use succeeds and consumes approval in shared ledger",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 0,
+      "expected_exit_code": 0,
+      "child_started": true,
+      "probe_marker_exists": true,
+      "parsed_status": "OK",
+      "parsed_reason": "",
+      "checks": [
+        "exit_code=0 expected=0",
+        "child_started=True expected=True",
+        "probe_marker_exists=True"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:55.312Z"
+    },
+    {
+      "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+      "case_id": "L08b_delete_ledger_resubmit_old_approval_block",
+      "description": "ledger deleted after consumption; resubmitting old approval is BLOCKED fail-closed, not allowed",
+      "status": "PASS",
+      "passed": true,
+      "exit_code": 3,
+      "expected_exit_code": 3,
+      "child_started": false,
+      "probe_marker_exists": false,
+      "parsed_status": "BLOCKED_BY_PREFLIGHT",
+      "parsed_reason": "approval_replay_ledger_missing_fail_closed",
+      "checks": [
+        "exit_code=3 expected=3",
+        "child_started=False expected=False",
+        "probe_marker_exists=False",
+        "reason_contains:approval_replay_ledger_missing_fail_closed=True (reason=approval_replay_ledger_missing_fail_closed)"
+      ],
+      "failures": [],
+      "recorded_at_utc": "2026-12-22T00:12:57.067Z"
+    }
+  ],
+  "classification": "CONTROLLED_CRYPTOGRAPHIC_FIXTURE_SHARED_LEDGER_TESTS_NOT_REAL_USER_APPROVAL",
+  "limitations": [
+    "Uses ephemeral in-memory controlled test RSA key pinned only in a controlled fixture external trust-root file under the G: fixture root; not a real user certificate or user-provisioned ProgramData trust root.",
+    "Cross-worktree behavior is exercised with two distinct RuntimeRoot directories under one shared fixture ProjectRoot; both real FIX-05 worktree and this fixture resolve the ledger under <ProjectRoot>/.storage-governance-shared/approval-ledger, never under RuntimeRoot.",
+    "All file writes remain inside G: project root; no real approval is authorized and no Stage36 Wave1 work is started."
+  ]
+}

@@ -1,0 +1,23 @@
+{
+  "schema": "stage36.storage_governance.fix05_shared_ledger_case.v1",
+  "case_id": "L05_ledger_not_writable_block",
+  "description": "ledger directory ACL denies write: consumed precheck/probe fails closed and blocks before child start",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 3,
+  "expected_exit_code": 3,
+  "child_started": false,
+  "probe_marker_exists": false,
+  "parsed_status": "BLOCKED_BY_PREFLIGHT",
+  "parsed_reason": "approval_replay_ledger_not_writable_fail_closed",
+  "checks": [
+    "exit_code=3 expected=3",
+    "child_started=False expected=False",
+    "probe_marker_exists=False",
+    "reason_contains:approval_replay_ledger_not_writable_fail_closed=True (reason=approval_replay_ledger_not_writable_fail_closed)",
+    "extra:acl_deny_was_applied=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-22T00:12:40.204Z",
+  "acl_restore_ok": true
+}

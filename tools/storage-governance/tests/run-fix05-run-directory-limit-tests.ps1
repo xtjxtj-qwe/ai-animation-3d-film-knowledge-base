@@ -65,8 +65,8 @@ function New-LimitFixture {
     }
     $trustPath = Join-Path $root 'external-trust-root-fixture.json'
     Write-Fix05TrustRootFile -Path $trustPath -Keys @($testKey)
-    $ctxInit = [pscustomobject]@{ProjectRoot=(Get-NormalizedFullPath $project); DetectedProjectRoot=$MainRoot; AllowedDrive='G:'; Policy=$p; ControlledFixture=$true}
-    $init = Initialize-ApprovalReplayLedger -Context $ctxInit -InitializedBy 'controlled_cryptographic_fixture'
+    $ctxInit = [pscustomobject]@{ProjectRoot=(Get-NormalizedFullPath $project); DetectedProjectRoot=$MainRoot; AllowedDrive='G:'; Policy=$p; ControlledFixture=$true; TrustRootFile=$trustPath}
+    $init = Initialize-ApprovalReplayLedger -Context $ctxInit -InitializedBy 'controlled_cryptographic_fixture' -UserAuthorization (New-Fix06FixtureLedgerAuthorization -Key $testKey)
     if (-not [bool]$init.initialized -or [string]::IsNullOrWhiteSpace([string]$init.ledger_dir)) { throw "ledger init failed: $($init | ConvertTo-Json -Compress)" }
     # Re-write policy with warning just below projected additions; fixture current root is small.
     $size = [int64](Measure-Tree -Path $project).bytes

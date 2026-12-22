@@ -1,0 +1,45 @@
+{
+  "id": "T13",
+  "name": "Timeout termination kills child, preserves complete incremental event log and run summary, clears active marker",
+  "classification": "CONTROLLED_FIXTURE_STUB_REAL_GUARD_TIMEOUT",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=124 status=TIMEOUT term=TIMEOUT child_pid=20232 child_alive=False",
+    "event_types=guard_initialized,env_applied,child_launching,child_started,tick,tick,tick,tick,tick,termination_requested,child_terminated,run_finished"
+  ],
+  "failures": [],
+  "details": {
+    "exit_code": 124,
+    "status": "TIMEOUT",
+    "termination_reason": "TIMEOUT",
+    "child_pid": 20232,
+    "child_alive_after": false,
+    "event_types": [
+      "guard_initialized",
+      "env_applied",
+      "child_launching",
+      "child_started",
+      "tick",
+      "tick",
+      "tick",
+      "tick",
+      "tick",
+      "termination_requested",
+      "child_terminated",
+      "run_finished"
+    ],
+    "active_markers_remaining": 0,
+    "stdout_contains_started": true,
+    "monitor_ticks": 5
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t13-timeout-log/run.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t13-timeout-log/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t13-timeout-log/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t13-timeout-log/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t13-timeout-log/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t13_timeout_guard_output.json"
+  ],
+  "recorded_at_utc": "2026-12-22T00:37:38.997Z"
+}

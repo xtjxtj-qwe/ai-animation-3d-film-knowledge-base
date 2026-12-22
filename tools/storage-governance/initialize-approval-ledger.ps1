@@ -1,47 +1,43 @@
 #requires -Version 7.0
 <#
-Initialize the ONE project-level shared approval replay ledger.
+FIX-06 WP-03: first-time initialization of the ONE project-level shared
+approval replay ledger requires a separate, trusted interactive user
+authorization and an external signed ledger identity anchor under
+<CommonApplicationData>\Stage36StorageGovernance\approval-ledger-anchor.json.
 
-This does not create/authorize approvals and does not touch any trust root.
-Run by the project owner/operator. The ledger is created under the G: project
-root at:
-  <ProjectRoot>/.storage-governance-shared/approval-ledger
-It is shared by all worktrees; worktree runtimes never own a private ledger.
-If the ledger already exists and is valid it is preserved (never reset or
-deleted automatically). If it exists but is incomplete/corrupt, this script
-refuses to overwrite it.
+Normal run entry points NEVER initialize or repair the ledger. Deleting the
+ledger directory cannot reset history: an existing anchor makes re-init fail
+closed, and missing ledger state fails closed on use.
+
+In an environment without a provisioned real user-verification provider this
+script fails closed. REAL_INTERACTIVE_USER_AUTHORIZATION remains NOT_RUN.
 #>
 [CmdletBinding()]
-param(
-    [string]$PolicyPath
-)
+param()
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot 'lib\StorageGuard.Common.ps1')
 
 try {
-    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -PolicyPath $PolicyPath
+    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot
     if ($ctx.ControlledFixture) {
         throw 'initialize-approval-ledger.ps1 is for the real G: project root, not ControlledFixture.'
     }
-    $result = Initialize-ApprovalReplayLedger -Context $ctx -InitializedBy 'user_or_operator_project_setup'
-    $out = [ordered]@{
-        schema = 'stage36.storage_governance.approval_replay_ledger_init.v1'
-        initialized_at_utc = Get-UtcNowString
-        project_root = $ctx.ProjectRoot
-        ledger_path = $result.ledger_dir
-        ledger_id = if ($result.PSObject.Properties.Name -contains 'ledger_id') { $result.ledger_id } else { $null }
-        initialized = [bool]$result.initialized
-        preserved_existing = [bool]$result.preserved_existing
-        note = 'Project-level shared single-use approval ledger. Do not delete it to reuse approvals.'
+    $assessment = Get-Stage36UserAuthenticationProviderAssessment
+    if (-not [bool]$assessment.available) {
+        throw ("approval_ledger_initialization_requires_trusted_user_authorization: " + [string]$assessment.reason)
     }
-    Write-Output ($out | ConvertTo-Json -Depth 8)
-    exit 0
+    throw 'approval_ledger_initialization_requires_trusted_user_authorization_real_provider_unavailable'
 } catch {
     $err = [ordered]@{
-        schema = 'stage36.storage_governance.approval_replay_ledger_init.v1'
+        schema = 'stage36.storage_governance.approval_replay_ledger_init.v2'
         ok = $false
+        status = 'INITIALIZATION_REJECTED'
         error = $_.Exception.Message
+        child_started = $false
+        ledger_created = $false
+        anchor_created = $false
+        real_user_authentication = 'NOT_RUN'
         timestamp_utc = Get-UtcNowString
     }
     Write-Output ($err | ConvertTo-Json -Depth 8)

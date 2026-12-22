@@ -1,0 +1,44 @@
+{
+  "schema": "stage36.storage_governance.fix05_approval_protocol_case.v1",
+  "case_id": "B01_compositions_without_approval_blocked",
+  "description": "compositions without signed approval is blocked at warning threshold before child start",
+  "classification": "APPROVAL_REQUIRED_PRELAUNCH",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "expected": {
+    "exit_code": 3,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "approval_valid": false,
+    "reason_contains": [
+      "warning_line_reached_for_high_occupancy_operation"
+    ]
+  },
+  "actual": {
+    "exit_code": 3,
+    "timed_out": false,
+    "duration_ms": 1409.29,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "run_dir_created": false,
+    "events_log_present": false,
+    "parsed_status": "BLOCKED_BY_PREFLIGHT",
+    "parsed_reason": "",
+    "approval_reason": "no_approval_file_provided",
+    "approval_valid": false,
+    "budget_decision": "BLOCKED_WARNING_HIGH_OCCUPANCY",
+    "identity_authentication": null,
+    "operation_authorization": null,
+    "capacity_budget": null,
+    "replay_protection": null,
+    "preflight_blockers": "warning_line_reached_for_high_occupancy_operation: current=364 projected=83886444 warning=1033 approval_reason=no_approval_file_provided"
+  },
+  "checks": [
+    "exit_code=3 child_started=False probe_marker=False run_dir_created=False events_log=False",
+    "approval.reason=no_approval_file_provided approval.valid=False budget_profile=REMOTION_COMPOSITIONS required=REMOTION_COMPOSITIONS bd=BLOCKED_WARNING_HIGH_OCCUPANCY"
+  ],
+  "failures": [],
+  "evidence_dir": "experiments/Stage36StorageGovernanceFix06/evidence/approval_tests/cases/B01_compositions_without_approval_blocked",
+  "recorded_at_utc": "2026-12-22T00:14:59.588Z"
+}

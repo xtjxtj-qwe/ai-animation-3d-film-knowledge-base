@@ -157,3 +157,54 @@ function Get-Fix05ParsedJson {
     param([string]$Text)
     try { if ([string]::IsNullOrWhiteSpace($Text)) { return $null }; return ($Text | ConvertFrom-Json -Depth 30 -ErrorAction Stop) } catch { return $null }
 }
+
+function New-Fix06FixtureLedgerAuthorization {
+    param([Parameter(Mandatory)]$Key)
+    $signer = {
+        param([byte[]]$PayloadBytes)
+        if ($Key.Algorithm -eq 'RSA-SHA256-PKCS1') {
+            $sig = $Key.PrivateKey.SignData($PayloadBytes, [System.Security.Cryptography.HashAlgorithmName]::SHA256, [System.Security.Cryptography.RSASignaturePadding]::Pkcs1)
+        } else {
+            $sig = $Key.PrivateKey.SignData($PayloadBytes, [System.Security.Cryptography.HashAlgorithmName]::SHA256)
+        }
+        return ([Convert]::ToBase64String($sig))
+    }.GetNewClosure()
+    return [ordered]@{
+        provider_kind = 'controlled_test_fixture_not_real_user_auth'
+        authorized = $true
+        public_key_fingerprint = $Key.Fingerprint
+        signature_algorithm = $Key.Algorithm
+        sign_anchor = $signer
+        note = 'CONTROLLED TEST FIXTURE ledger init authorization only; NOT real user authorization'
+    }
+}
+
+function Write-Fix06PolicySignature {
+    param(
+        [Parameter(Mandatory)][string]$PolicyPath,
+        [Parameter(Mandatory)][string]$SignaturePath,
+        [Parameter(Mandatory)]$Key,
+        [string]$PublicKeyFingerprintOverride = ''
+    )
+    $bytes = [IO.File]::ReadAllBytes($PolicyPath)
+    $sha = Get-ApprovalSha256HexFromBytes -Bytes $bytes
+    $prefix = [Text.Encoding]::UTF8.GetBytes($script:ApprovalPolicyAnchorPrefix + "`n")
+    $payload = New-Object byte[] ($prefix.Length + $bytes.Length)
+    [Array]::Copy($prefix, 0, $payload, 0, $prefix.Length)
+    [Array]::Copy($bytes, 0, $payload, $prefix.Length, $bytes.Length)
+    if ($Key.Algorithm -eq 'RSA-SHA256-PKCS1') {
+        $sig = $Key.PrivateKey.SignData($payload, [System.Security.Cryptography.HashAlgorithmName]::SHA256, [System.Security.Cryptography.RSASignaturePadding]::Pkcs1)
+    } else {
+        $sig = $Key.PrivateKey.SignData($payload, [System.Security.Cryptography.HashAlgorithmName]::SHA256)
+    }
+    $fp = if ($PublicKeyFingerprintOverride) { $PublicKeyFingerprintOverride } else { $Key.Fingerprint }
+    $doc = [ordered]@{
+        schema = 'stage36.storage_governance.policy_signature.v1'
+        policy_sha256 = $sha
+        public_key_fingerprint = $fp
+        signature_algorithm = $Key.Algorithm
+        signature = 'base64:' + [Convert]::ToBase64String($sig)
+    }
+    Write-JsonFile -Path $SignaturePath -Object $doc
+    return [pscustomobject]@{policy_sha256 = $sha; public_key_fingerprint = $fp; signature_doc = $doc}
+}

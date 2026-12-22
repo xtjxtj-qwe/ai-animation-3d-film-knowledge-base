@@ -1,0 +1,52 @@
+{
+  "id": "T23",
+  "name": "Shared-root project-keyword filename change detected and terminated with evidence (G-drive simulation)",
+  "classification": "CONTROLLED_FIXTURE_G_DRIVE_SHARED_ROOT_SIMULATION",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "exit=20 status=VIOLATION_EXTERNAL_WRITE term=EXTERNAL_WRITE violations=1"
+  ],
+  "failures": [],
+  "details": {
+    "note": "G-drive fixture shared root simulates a shared temp/cache root outside the fixture project; NOT a real non-G write.",
+    "exit_code": 20,
+    "status": "VIOLATION_EXTERNAL_WRITE",
+    "violations": [
+      {
+        "descriptor_id": "watch-1",
+        "descriptor_kind": "user_dir",
+        "path": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\.tasktmp\\governance-tests\\shared-root-project-term\\shared-tmp\\stage36-keyword-change.txt",
+        "bytes": 25,
+        "mtime_utc": "2026-12-22T00:38:05.535Z",
+        "reason": "new_or_modified_project_related_file_in_external_root",
+        "strict": false,
+        "simulated": false,
+        "observed_at_utc": "2026-12-22T00:38:06.296Z",
+        "tick": 1,
+        "process_tree_snapshot": [
+          {
+            "pid": 31756,
+            "parent_pid": 29212,
+            "name": "node.exe",
+            "command_line": "\"C:\\Users\\lms89\\AppData\\Local\\Doubao\\User Data\\sandbox_runtime\\bases\\443d029cf52a32ab98529bf54f395ce1\\node\\node.exe\" G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\tools\\storage-governance\\tests\\fixtures\\stub-write-file.js G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\.tasktmp\\governance-tests\\shared-root-project-term\\shared-tmp\\stage36-keyword-change.txt 3000",
+            "creation_utc": "2026-12-22T00:38:05.413Z",
+            "depth": 0
+          }
+        ],
+        "disposition": "terminate_process_tree_on_detection",
+        "auto_deleted": false
+      }
+    ],
+    "file_preserved": true
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t23-shared-keyword/run.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t23-shared-keyword/events.jsonl",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t23-shared-keyword/stdout.txt",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t23-shared-keyword/stderr.txt",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/runs/t23-shared-keyword/npm-logs/.redirected-marker.txt",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t23_shared_root_keyword_violation.json"
+  ],
+  "recorded_at_utc": "2026-12-22T00:38:08.039Z"
+}

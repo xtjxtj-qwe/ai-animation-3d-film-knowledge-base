@@ -1,0 +1,22 @@
+{
+  "schema": "stage36.storage_governance.fix06_ledger_anchor_case.v1",
+  "case_id": "A_delete_ledger_call_init_reuse_old_approval_blocked",
+  "description": "Delete ledger directory, call init (refused by external anchor), reuse old approval blocked; no new empty ledger",
+  "status": "PASS",
+  "passed": true,
+  "authorization_rejected": true,
+  "child_started": false,
+  "old_approval_reused": false,
+  "new_empty_ledger_generated": false,
+  "REAL_USER_AUTHENTICATION": "NOT_RUN",
+  "classification": "CONTROLLED_TEST_FIXTURE_NOT_REAL_USER_AUTH",
+  "reason": "approval_replay_ledger_missing_fail_closed",
+  "recorded_at_utc": "2026-12-22T00:19:19.401Z",
+  "ledger_dir_exists_after": false,
+  "reuse_child_started": false,
+  "first_use_child_started": true,
+  "reuse_exit_code": 3,
+  "anchor_unchanged": true,
+  "init_refused": true,
+  "init_error": "approval_replay_ledger_already_initialized_anchor_exists_refused"
+}

@@ -1,0 +1,94 @@
+{
+  "schema": "stage36.storage_governance.fix05_approval_protocol_case.v1",
+  "case_id": "A14_missing_nonce_blocked",
+  "description": "approval missing nonce is blocked before child start",
+  "classification": "CRYPTOGRAPHIC_NEGATIVE_PRELAUNCH",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "expected": {
+    "exit_code": 3,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "approval_valid": false,
+    "reason_contains": [
+      "approval_missing_field_nonce"
+    ]
+  },
+  "actual": {
+    "exit_code": 3,
+    "timed_out": false,
+    "duration_ms": 1481.93,
+    "child_started": false,
+    "probe_marker_exists": false,
+    "run_dir_created": false,
+    "events_log_present": false,
+    "parsed_status": "BLOCKED_BY_PREFLIGHT",
+    "parsed_reason": "",
+    "approval_reason": "approval_missing_field_nonce",
+    "approval_valid": false,
+    "budget_decision": "BLOCKED_WARNING_HIGH_OCCUPANCY",
+    "identity_authentication": {
+      "verified": false,
+      "reason": "not_evaluated",
+      "authentication_method": "digital_signature_pinned_public_key",
+      "trusted_key_configured": false,
+      "approver_identity": null,
+      "public_key_fingerprint": null,
+      "signature_algorithm": null,
+      "signature_verified": false,
+      "legacy_unsigned_approval_accepted": false
+    },
+    "operation_authorization": {
+      "verified": false,
+      "reason": "not_evaluated",
+      "operation": "remotion:compositions",
+      "approved_operation": null,
+      "budget_profile": "REMOTION_COMPOSITIONS",
+      "required_budget_template": null,
+      "approved_required_budget_template": null,
+      "task_id": null,
+      "policy_version": null,
+      "approval_version": null,
+      "controlled_validation_scope": null,
+      "approved_command_hash": null,
+      "actual_command_hash": null,
+      "approved_arguments_hash": null,
+      "actual_arguments_hash": null,
+      "nonce": null,
+      "valid_window_ok": false,
+      "not_before_utc": null,
+      "expires_utc": null,
+      "replay_ok": false
+    },
+    "capacity_budget": {
+      "verified": false,
+      "reason": "not_evaluated",
+      "projected_root_bytes": 83886433,
+      "maximum_project_size_bytes": null,
+      "maximum_run_directory_bytes": null,
+      "maximum_run_directory_bytes_limit": 134217728,
+      "warning_bytes": 1022,
+      "hard_limit_bytes": 3500000000,
+      "budget_expected_total_bytes": 83886080
+    },
+    "replay_protection": {
+      "checked": false,
+      "consumed": false,
+      "ledger_dir": null,
+      "ledger_id": null,
+      "approval_id_hash": null,
+      "nonce_hash": null,
+      "journal_entry_count": 0,
+      "reason": null
+    },
+    "preflight_blockers": "warning_line_reached_for_high_occupancy_operation: current=353 projected=83886433 warning=1022 approval_reason=approval_missing_field_nonce"
+  },
+  "checks": [
+    "exit_code=3 child_started=False probe_marker=False run_dir_created=False events_log=False",
+    "approval.reason=approval_missing_field_nonce approval.valid=False budget_profile=REMOTION_COMPOSITIONS required=REMOTION_COMPOSITIONS bd=BLOCKED_WARNING_HIGH_OCCUPANCY"
+  ],
+  "failures": [],
+  "evidence_dir": "experiments/Stage36StorageGovernanceFix06/evidence/approval_tests/cases/A14_missing_nonce_blocked",
+  "recorded_at_utc": "2026-12-22T00:14:50.922Z"
+}

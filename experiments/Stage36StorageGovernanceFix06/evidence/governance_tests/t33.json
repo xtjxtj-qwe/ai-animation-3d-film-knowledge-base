@@ -1,0 +1,282 @@
+{
+  "id": "T33",
+  "name": "Preflight blocks projected warning high-occupancy, hard limit, G free minimum, worktree peak hard limit, insufficient safety margin",
+  "classification": "REAL_STORAGE_PREFLIGHT_WITH_CONTROLLED_THRESHOLD_FIXTURES",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "over_warning_high_occupancy: exit=3 decision=BLOCKED_WARNING_HIGH_OCCUPANCY current=3446548276 projected=3480000000",
+    "over_hard_read_only_large_projection: exit=2 decision=BLOCKED_HARD_LIMIT current=3446548276 projected=3954936884",
+    "g_free_projection_insufficient: exit=4 decision=BLOCKED_FREE_SPACE current=3446548276 projected=23454936884",
+    "worktree_hard: exit=2 decision=BLOCKED_HARD_LIMIT blockers=hard_limit_reached_or_projected: current_root=28 projected_root=9437212 worktree=28 projected_worktree=9437212 hard=3500000000 worktree_hard=1",
+    "safety_margin: exit=7 decision=BLOCKED_SAFETY_MARGIN_INSUFFICIENT blockers=safety_margin_below_policy_minimum: provided=1 minimum=8388608"
+  ],
+  "failures": [],
+  "details": {
+    "warning_case_projection_inputs": {
+      "project_root_now_bytes": 3446548276,
+      "code_test_safety_margin_bytes": 16777216,
+      "expected_additional_bytes": 16674508,
+      "high_occupancy_expected_bytes": 100000000,
+      "projected_bytes": 3480000000,
+      "warning_limit_bytes": 3200000000,
+      "hard_limit_bytes": 3500000000,
+      "high_occupancy_flag_used": true,
+      "note": "current real project root is already above the 3.2GB warning line; a bounded expected write keeping the projection below 3.5GB is combined with the explicit HighOccupancy switch so this remains a warning-only (not hard-limit) case"
+    },
+    "over_warning_high_occupancy": {
+      "exit_code": 3,
+      "decision": "BLOCKED_WARNING_HIGH_OCCUPANCY",
+      "blockers": [
+        "warning_line_reached_for_high_occupancy_operation: current=3446548276 projected=3480000000 warning=3200000000 approval_reason=no_approval_file_provided"
+      ],
+      "budget_decision": {
+        "operation": "t33-over-warning",
+        "budget_profile": "CODE_TEST",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": "fixed",
+        "high_occupancy": true,
+        "expected_additional_bytes": 16674508,
+        "safety_margin_bytes": 16777216,
+        "min_safety_margin_bytes": 16777216,
+        "project_root_current_bytes": 3446548276,
+        "project_root_projected_bytes": 3480000000,
+        "worktree_current_bytes": 3446548276,
+        "worktree_projected_bytes": 3480000000,
+        "g_free_bytes": 23026495488,
+        "g_free_after_projection_bytes": 22993043764,
+        "budget_decision": "BLOCKED_WARNING_HIGH_OCCUPANCY",
+        "blockers": [
+          "warning_line_reached_for_high_occupancy_operation: current=3446548276 projected=3480000000 warning=3200000000 approval_reason=no_approval_file_provided"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": {
+          "method": "fixed_template",
+          "template_default_expected_additional_bytes": 33554432,
+          "min_expected_additional_bytes": 1,
+          "max_expected_additional_bytes": null,
+          "template_high_occupancy": false
+        },
+        "approval": {
+          "provided": false,
+          "valid": false,
+          "reason": "no_approval_file_provided",
+          "path": null,
+          "approval": null,
+          "identity_authentication": null,
+          "operation_authorization": null,
+          "capacity_budget": null,
+          "replay_protection": null
+        },
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      },
+      "projected": {
+        "project_root_bytes": 3480000000,
+        "worktree_bytes": 3480000000,
+        "g_free_after_bytes": 22993043764,
+        "projected_warning_crossed": true,
+        "projected_hard_crossed": false,
+        "projected_worktree_hard_crossed": false
+      },
+      "g_free": {
+        "allowed_drive": "G:",
+        "free_bytes": 23026495488,
+        "min_required_bytes": 10000000000,
+        "projected_free_after_bytes": 22993043764,
+        "ok": true
+      }
+    },
+    "over_hard_read_only_large_projection": {
+      "exit_code": 2,
+      "decision": "BLOCKED_HARD_LIMIT",
+      "blockers": [
+        "hard_limit_reached_or_projected: current_root=3446548276 projected_root=3954936884 worktree=3446548276 projected_worktree=3954936884 hard=3500000000 worktree_hard=3500000000"
+      ],
+      "budget_decision": {
+        "operation": "t33-over-hard",
+        "budget_profile": "READ_ONLY",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": "fixed",
+        "high_occupancy": true,
+        "expected_additional_bytes": 500000000,
+        "safety_margin_bytes": 8388608,
+        "min_safety_margin_bytes": 8388608,
+        "project_root_current_bytes": 3446548276,
+        "project_root_projected_bytes": 3954936884,
+        "worktree_current_bytes": 3446548276,
+        "worktree_projected_bytes": 3954936884,
+        "g_free_bytes": 23026495488,
+        "g_free_after_projection_bytes": 22518106880,
+        "budget_decision": "BLOCKED_HARD_LIMIT",
+        "blockers": [
+          "hard_limit_reached_or_projected: current_root=3446548276 projected_root=3954936884 worktree=3446548276 projected_worktree=3954936884 hard=3500000000 worktree_hard=3500000000"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": {
+          "method": "fixed_template",
+          "template_default_expected_additional_bytes": 1048576,
+          "min_expected_additional_bytes": 0,
+          "max_expected_additional_bytes": null,
+          "template_high_occupancy": false
+        },
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      },
+      "projected": {
+        "project_root_bytes": 3954936884,
+        "worktree_bytes": 3954936884,
+        "g_free_after_bytes": 22518106880,
+        "projected_warning_crossed": true,
+        "projected_hard_crossed": true,
+        "projected_worktree_hard_crossed": true
+      },
+      "g_free": {
+        "allowed_drive": "G:",
+        "free_bytes": 23026495488,
+        "min_required_bytes": 10000000000,
+        "projected_free_after_bytes": 22518106880,
+        "ok": true
+      }
+    },
+    "g_free_projection_insufficient": {
+      "exit_code": 4,
+      "decision": "BLOCKED_FREE_SPACE",
+      "blockers": [
+        "g_free_below_minimum_or_projection_below_minimum: free=23026495488 min=10000000000 projected=3018106880",
+        "hard_limit_reached_or_projected: current_root=3446548276 projected_root=23454936884 worktree=3446548276 projected_worktree=23454936884 hard=3500000000 worktree_hard=3500000000"
+      ],
+      "budget_decision": {
+        "operation": "t33-over-free",
+        "budget_profile": "READ_ONLY",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": "fixed",
+        "high_occupancy": true,
+        "expected_additional_bytes": 20000000000,
+        "safety_margin_bytes": 8388608,
+        "min_safety_margin_bytes": 8388608,
+        "project_root_current_bytes": 3446548276,
+        "project_root_projected_bytes": 23454936884,
+        "worktree_current_bytes": 3446548276,
+        "worktree_projected_bytes": 23454936884,
+        "g_free_bytes": 23026495488,
+        "g_free_after_projection_bytes": 3018106880,
+        "budget_decision": "BLOCKED_FREE_SPACE",
+        "blockers": [
+          "g_free_below_minimum_or_projection_below_minimum: free=23026495488 min=10000000000 projected=3018106880",
+          "hard_limit_reached_or_projected: current_root=3446548276 projected_root=23454936884 worktree=3446548276 projected_worktree=23454936884 hard=3500000000 worktree_hard=3500000000"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": {
+          "method": "fixed_template",
+          "template_default_expected_additional_bytes": 1048576,
+          "min_expected_additional_bytes": 0,
+          "max_expected_additional_bytes": null,
+          "template_high_occupancy": false
+        },
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      },
+      "projected": {
+        "project_root_bytes": 23454936884,
+        "worktree_bytes": 23454936884,
+        "g_free_after_bytes": 3018106880,
+        "projected_warning_crossed": true,
+        "projected_hard_crossed": true,
+        "projected_worktree_hard_crossed": true
+      },
+      "g_free": {
+        "allowed_drive": "G:",
+        "free_bytes": 23026495488,
+        "min_required_bytes": 10000000000,
+        "projected_free_after_bytes": 3018106880,
+        "ok": false
+      }
+    },
+    "worktree_hard": {
+      "exit_code": 2,
+      "decision": "BLOCKED_HARD_LIMIT",
+      "blockers": [
+        "hard_limit_reached_or_projected: current_root=28 projected_root=9437212 worktree=28 projected_worktree=9437212 hard=3500000000 worktree_hard=1"
+      ],
+      "budget_decision": {
+        "operation": "t33-worktree-hard",
+        "budget_profile": "READ_ONLY",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": "fixed",
+        "high_occupancy": false,
+        "expected_additional_bytes": 1048576,
+        "safety_margin_bytes": 8388608,
+        "min_safety_margin_bytes": 8388608,
+        "project_root_current_bytes": 28,
+        "project_root_projected_bytes": 9437212,
+        "worktree_current_bytes": 28,
+        "worktree_projected_bytes": 9437212,
+        "g_free_bytes": 23026475008,
+        "g_free_after_projection_bytes": 23017037824,
+        "budget_decision": "BLOCKED_HARD_LIMIT",
+        "blockers": [
+          "hard_limit_reached_or_projected: current_root=28 projected_root=9437212 worktree=28 projected_worktree=9437212 hard=3500000000 worktree_hard=1"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": {
+          "method": "fixed_template",
+          "template_default_expected_additional_bytes": 1048576,
+          "min_expected_additional_bytes": 0,
+          "max_expected_additional_bytes": null,
+          "template_high_occupancy": false
+        },
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    },
+    "safety_margin": {
+      "exit_code": 7,
+      "decision": "BLOCKED_SAFETY_MARGIN_INSUFFICIENT",
+      "blockers": [
+        "safety_margin_below_policy_minimum: provided=1 minimum=8388608"
+      ],
+      "budget_decision": {
+        "operation": "t33-safety-margin",
+        "budget_profile": "READ_ONLY",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": null,
+        "high_occupancy": false,
+        "expected_additional_bytes": null,
+        "safety_margin_bytes": null,
+        "min_safety_margin_bytes": 8388608,
+        "project_root_current_bytes": 28,
+        "project_root_projected_bytes": null,
+        "worktree_current_bytes": 28,
+        "worktree_projected_bytes": null,
+        "g_free_bytes": 23026475008,
+        "g_free_after_projection_bytes": null,
+        "budget_decision": "BLOCKED_SAFETY_MARGIN_INSUFFICIENT",
+        "blockers": [
+          "safety_margin_below_policy_minimum: provided=1 minimum=8388608"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": null,
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t33_over_warning_high_occupancy.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t33_over_hard_read_only_large_projection.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t33_g_free_projection_insufficient.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t33_worktree_hard.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t33_safety_margin.json"
+  ],
+  "recorded_at_utc": "2026-12-22T00:38:45.026Z"
+}

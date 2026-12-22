@@ -1,0 +1,21 @@
+{
+  "schema": "stage36.storage_governance.fix05_trust_root_case.v1",
+  "case_id": "T03_trust_root_legacy_fingerprint_sha256_rejected",
+  "description": "external trust root with legacy fingerprint_sha256 field is rejected; only public_key_fingerprint is accepted",
+  "mode": "wrapper",
+  "status": "PASS",
+  "passed": true,
+  "exit_code": 3,
+  "child_started": false,
+  "probe_marker_exists": false,
+  "parsed_reason": "approval_external_trust_root_invalid_fail_closed",
+  "parsed_error": "",
+  "checks": [
+    "exit_code=3 expected=3",
+    "child_started=False expected=False",
+    "contains:approval_external_trust_root_invalid_fail_closed=True",
+    "contains:legacy_field_fingerprint_sha256_rejected=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-22T00:20:20.055Z"
+}

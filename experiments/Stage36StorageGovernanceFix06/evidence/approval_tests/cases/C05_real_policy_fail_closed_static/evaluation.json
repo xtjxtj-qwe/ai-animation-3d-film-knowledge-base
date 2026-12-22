@@ -1,0 +1,14 @@
+{
+  "schema": "stage36.storage_governance.fix05_approval_protocol_case.v1",
+  "case_id": "C05_real_policy_fail_closed_static",
+  "description": "real storage-policy.json v4: no inline trusted_public_keys, external trust root required, FIX-05 protocol/task/version, shared project ledger, digital signature required, legacy unsigned forbidden",
+  "classification": "REAL_POLICY_STATIC_VERIFICATION",
+  "mode": "static-policy",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "real_policy_inline_trusted_public_keys_present=False policy_version=4.0.0 budget_policy_version=4.0.0 protocol_version=fix05-1 task_id=TASK-STAGE36-STORAGE-GOVERNANCE-FIX-05 trust_root_mode=external_machine_protected_file replay_ledger_project_subdir=.storage-governance-shared/approval-ledger require_digital_signature=True allow_legacy_unsigned_approvals=False fail_closed=True"
+  ],
+  "failures": [],
+  "recorded_at_utc": "2026-12-22T00:15:09.899Z"
+}

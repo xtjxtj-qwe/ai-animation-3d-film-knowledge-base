@@ -4,6 +4,7 @@ Set-StrictMode -Version Latest
 $script:GuardSchema = 'stage36.storage_governance.guard.v1'
 . (Join-Path $PSScriptRoot 'StorageGuard.Budget.ps1')
 . (Join-Path $PSScriptRoot 'StorageGuard.Approval.ps1')
+. (Join-Path $PSScriptRoot 'StorageGuard.UserApproval.ps1')
 . (Join-Path $PSScriptRoot 'StorageGuard.Monitoring.ps1')
 
 function Get-UtcNowString {
@@ -195,25 +196,59 @@ function Get-GovernanceContext {
         $worktree = $candidate
     }
     if (-not (Test-Path -LiteralPath $project)) { throw "ProjectRoot does not exist: $project" }
-    $policyFile = if (-not [string]::IsNullOrWhiteSpace($PolicyPath)) {
-        Get-NormalizedFullPath $PolicyPath
-    } else {
-        Get-NormalizedFullPath (Join-Path $ScriptDirectory 'storage-policy.json')
+    if (-not $ControlledFixture -and -not [string]::IsNullOrWhiteSpace($TrustRootFile)) {
+        throw 'TrustRootFile override is only permitted with -ControlledFixture; real context always uses the machine-protected external trust root.'
     }
-    if (-not (Test-Path -LiteralPath $policyFile)) { throw "Policy file not found: $policyFile" }
-    $policy = Get-Content -LiteralPath $policyFile -Raw -Encoding utf8 | ConvertFrom-Json
-    $allowedDrive = [string]$policy.allowed_drive
-    if (-not (Test-AllowedDrive -Path $project -AllowedDrive $allowedDrive)) {
-        throw "ProjectRoot is outside allowed drive ${allowedDrive}: $project"
-    }
-    if (-not $ControlledFixture -and [string]::IsNullOrWhiteSpace($ProjectRoot)) {
-        if (-not (Test-PathInside -Child $policyFile -Parent $detectedRoot)) {
-            throw "Policy file must be inside project root: $policyFile"
+    $policyFile = $null
+    $policy = $null
+    $policySourceKind = $null
+    $policySha256 = $null
+    $policySignaturePath = $null
+    $policyTrustAnchorFingerprint = $null
+    if (-not $ControlledFixture) {
+        # FIX-06 WP-02: real context has ONE fixed policy source outside the
+        # Agent-writable project directory: an externally signed copy under
+        # CommonApplicationData\Stage36StorageGovernance. Any explicit PolicyPath,
+        # env override, or project-local policy file is rejected fail-closed.
+        if (-not [string]::IsNullOrWhiteSpace($PolicyPath)) {
+            throw 'policy_path_override_rejected_fail_closed: real context always uses the fixed externally signed storage policy'
         }
+        foreach ($pn in @('STAGE36_STORAGE_POLICY_PATH', 'STAGE36_POLICY_PATH', 'STORAGE_POLICY_PATH', 'STAGE36_POLICY_OVERRIDE')) {
+            if ($null -ne [Environment]::GetEnvironmentVariable($pn, 'Process')) {
+                throw "policy_env_override_rejected_fail_closed: $pn"
+            }
+        }
+        $policyResult = Read-RealTrustedStoragePolicy -DetectedProjectRoot $detectedRoot
+        if (-not [bool]$policyResult.ok) {
+            $extra = if ($policyResult.error) { " ($($policyResult.error))" } else { '' }
+            throw "trusted_external_storage_policy_unavailable_fail_closed: $($policyResult.reason)$extra"
+        }
+        $policyFile = Get-NormalizedFullPath $policyResult.policy_path
+        $policy = $policyResult.policy
+        $policySourceKind = 'external_signed_machine_protected_file'
+        $policySha256 = [string]$policyResult.policy_sha256
+        $policySignaturePath = Get-NormalizedFullPath $policyResult.signature_path
+        $policyTrustAnchorFingerprint = [string]$policyResult.public_key_fingerprint
+        $allowedDrive = [string]$policy.allowed_drive
     } else {
+        $policyFile = if (-not [string]::IsNullOrWhiteSpace($PolicyPath)) {
+            Get-NormalizedFullPath $PolicyPath
+        } else {
+            Get-NormalizedFullPath (Join-Path $ScriptDirectory 'storage-policy.json')
+        }
+        if (-not (Test-Path -LiteralPath $policyFile)) { throw "Policy file not found: $policyFile" }
+        $policy = Get-Content -LiteralPath $policyFile -Raw -Encoding utf8 | ConvertFrom-Json
+        $allowedDrive = [string]$policy.allowed_drive
+        if (-not (Test-AllowedDrive -Path $project -AllowedDrive $allowedDrive)) {
+            throw "ProjectRoot is outside allowed drive ${allowedDrive}: $project"
+        }
         if (-not (Test-AllowedDrive -Path $policyFile -AllowedDrive $allowedDrive)) {
             throw "Controlled fixture policy must still be on allowed drive ${allowedDrive}: $policyFile"
         }
+        $policySourceKind = 'controlled_fixture_local_policy_not_real_trust'
+    }
+    if (-not (Test-AllowedDrive -Path $project -AllowedDrive $allowedDrive)) {
+        throw "ProjectRoot is outside allowed drive ${allowedDrive}: $project"
     }
     $trustRootResolved = $null
     if (-not [string]::IsNullOrWhiteSpace($TrustRootFile)) {
@@ -256,6 +291,10 @@ function Get-GovernanceContext {
         WorktreeRoot = $worktree
         ScriptDirectory = Get-NormalizedFullPath $ScriptDirectory
         PolicyPath = $policyFile
+        PolicySignaturePath = $policySignaturePath
+        PolicySha256 = $policySha256
+        PolicySourceKind = $policySourceKind
+        PolicyTrustAnchorFingerprint = $policyTrustAnchorFingerprint
         TrustRootFile = $trustRootResolved
         Policy = $policy
         AllowedDrive = $allowedDrive

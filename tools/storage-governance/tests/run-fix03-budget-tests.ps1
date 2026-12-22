@@ -53,6 +53,10 @@ function Get-Rel {
 function Get-Prop {
     param($Obj, [string]$Name, $Default = $null)
     if ($null -eq $Obj) { return $Default }
+    if ($Obj -is [System.Collections.IDictionary]) {
+        if ($Obj.Contains($Name)) { return $Obj[$Name] }
+        return $Default
+    }
     $p = $Obj.PSObject.Properties[$Name]
     if ($null -eq $p) { return $Default }
     return $p.Value
@@ -145,8 +149,8 @@ function New-ApprovalBudgetFixture {
     $key = New-Fix05TestKey -Algorithm 'RSA-SHA256-PKCS1' -Identity 'controlled-fixture-budget-regression-approver'
     $trustRootPath = Join-Path $fx.root 'external-trust-root-fixture.json'
     Write-Fix05TrustRootFile -Path $trustRootPath -Keys @($key)
-    $ledgerCtx = [pscustomobject]@{ProjectRoot = $fx.project; DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true}
-    $ledgerInfo = Initialize-ApprovalReplayLedger -Context $ledgerCtx -InitializedBy 'controlled_cryptographic_fixture'
+    $ledgerCtx = [pscustomobject]@{ProjectRoot = $fx.project; DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true; TrustRootFile = $trustRootPath}
+    $ledgerInfo = Initialize-ApprovalReplayLedger -Context $ledgerCtx -InitializedBy 'controlled_cryptographic_fixture' -UserAuthorization (New-Fix06FixtureLedgerAuthorization -Key $key)
     $browser = [string]$p.remotion.browser_executable
     $enforced = @("--browser-executable=$browser", '--bundle-cache=false')
     if ($Action -eq 'render') {
@@ -671,14 +675,21 @@ $safN21l = [int64]$tplN21l.safety_margin_bytes
 $hardN21l = [int64]$policyN21l.budgets.project_root_hard_limit_bytes
 $warnN21l = [int64]$policyN21l.budgets.project_root_warning_bytes
 $projN21l = $rootN21l + $expN21l + $safN21l
-if ($projN21l -ge $hardN21l) {
+$realExternalPolicyPresent = (Test-Path -LiteralPath 'C:\ProgramData\Stage36StorageGovernance\trusted-public-keys.json') -and (Test-Path -LiteralPath 'C:\ProgramData\Stage36StorageGovernance\storage-policy.json') -and (Test-Path -LiteralPath 'C:\ProgramData\Stage36StorageGovernance\storage-policy.json.sig')
+if (-not $realExternalPolicyPresent) {
+    # FIX-06: real context only accepts the externally signed policy anchored
+    # in machine-protected trust root. When that provisioning is absent the
+    # real-root preflight must fail closed as INVALID_CONFIGURATION before any
+    # budget evaluation or child launch.
+    $expectN21l = @{exit_code=5;status='INVALID_CONFIGURATION';run_dir_created=$false;events_included=$false}
+} elseif ($projN21l -ge $hardN21l) {
     $expectN21l = @{exit_code=2;status='BLOCKED_HARD_LIMIT';profile='REMOTION_COMPOSITIONS';required_profile='REMOTION_COMPOSITIONS';high_occupancy=$true;blocker_contains='hard_limit_reached_or_projected'}
 } elseif ($projN21l -ge $warnN21l) {
     $expectN21l = @{exit_code=3;status='BLOCKED_WARNING_HIGH_OCCUPANCY';profile='REMOTION_COMPOSITIONS';required_profile='REMOTION_COMPOSITIONS';high_occupancy=$true;blocker_contains='warning_line_reached_for_high_occupancy_operation'}
 } else {
     throw "N21l unexpected real-root headroom: root=$rootN21l projected=$projN21l warning=$warnN21l hard=$hardN21l"
 }
-Run-PreflightCase -GroupId 'N21' -CaseId 'N21l_real_root_compositions_without_approval_blocked' -Description 'real G project root remotion:compositions without approval must block before launch (warning or hard limit per current real projection)' -Classification 'REAL_G_DRIVE_READ_ONLY_PREFLIGHT_REJECTION' -Operation 'remotion:compositions' -BudgetProfile 'REMOTION_COMPOSITIONS' -RealRootWorkingDirectory -Expect $expectN21l | Out-Null
+Run-PreflightCase -GroupId 'N21' -CaseId 'N21l_real_root_compositions_without_approval_blocked' -Description 'real G project root remotion:compositions without approval blocks before launch: fails closed INVALID_CONFIGURATION when externally signed policy/trust root is not provisioned, otherwise warning/hard-limit rejection' -Classification 'REAL_G_DRIVE_READ_ONLY_PREFLIGHT_REJECTION' -Operation 'remotion:compositions' -BudgetProfile 'REMOTION_COMPOSITIONS' -RealRootWorkingDirectory -Expect $expectN21l | Out-Null
 Run-PreflightCase -GroupId 'N21' -CaseId 'N21m_preflight_render_invalid_format' -Description 'preflight remotion:render invalid format bmp rejected' -Classification 'PREFLIGHT_CONTROLLED_FIXTURE_REJECTION' -Operation 'remotion:render' -BudgetProfile 'REMOTION_RENDER' -ExtraParams @{Width='64';Height='64';EstimatedFrames='2';Format='bmp';EstimatedCacheBytes='33554432';EstimatedTempBytes='33554432'} -Expect @{exit_code=7;status='BLOCKED_BUDGET_INVALID';blocker_contains='unsupported_render_format_in_budget_template'} | Out-Null
 
 # N22 wrapper action/template mismatches and mutual exclusion

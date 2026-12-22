@@ -67,6 +67,26 @@ $script:ApprovalReplayJournalSchema = 'stage36.storage_governance.approval_repla
 $script:ApprovalSharedLedgerRelativePath = '.storage-governance-shared/approval-ledger'
 $script:ApprovalTrustRootDirName = 'Stage36StorageGovernance'
 $script:ApprovalTrustRootFileName = 'trusted-public-keys.json'
+# FIX-06 external policy trust anchor + replay ledger identity anchor.
+$script:ApprovalExternalPolicyFileName = 'storage-policy.json'
+$script:ApprovalExternalPolicySignatureFileName = 'storage-policy.json.sig'
+$script:ApprovalPolicySignatureSchema = 'stage36.storage_governance.policy_signature.v1'
+$script:ApprovalPolicySignatureFields = @('schema', 'policy_sha256', 'public_key_fingerprint', 'signature_algorithm', 'signature')
+$script:ApprovalPolicyAnchorPrefix = 'stage36.storage_governance.policy_anchor.v1'
+$script:ApprovalLedgerAnchorFileName = 'approval-ledger-anchor.json'
+$script:ApprovalLedgerAnchorSchema = 'stage36.storage_governance.approval_ledger_anchor.v1'
+$script:ApprovalLedgerAnchorVersion = 1
+$script:ApprovalLedgerAnchorFields = @(
+    'schema', 'anchor_version', 'ledger_relative_path', 'ledger_id', 'journal_genesis_hash',
+    'created_at_utc', 'initialized_by', 'init_confirmation_id',
+    'public_key_fingerprint', 'signature_algorithm', 'signature'
+)
+$script:ApprovalLedgerAnchorSignedFields = @(
+    'schema', 'anchor_version', 'ledger_relative_path', 'ledger_id', 'journal_genesis_hash',
+    'created_at_utc', 'initialized_by', 'init_confirmation_id',
+    'public_key_fingerprint', 'signature_algorithm'
+)
+$script:ApprovalLedgerWitnessSchema = 'stage36.storage_governance.approval_ledger_witness_entry.v1'
 
 function Get-ApprovalPropertyValue {
     param($Object, [string]$Name)
@@ -499,8 +519,322 @@ function Find-ApprovalTrustedPublicKey {
 }
 
 # ---------------------------------------------------------------------------
-# Cross-worktree shared replay ledger (FIX-05 WP-02)
+# FIX-06 WP-02: external signed storage policy trust anchor
 # ---------------------------------------------------------------------------
+
+function Get-ApprovalRealExternalAnchorPaths {
+    $common = [Environment]::GetFolderPath([Environment+SpecialFolder]::CommonApplicationData)
+    if ([string]::IsNullOrWhiteSpace($common)) { throw 'CommonApplicationData folder is unavailable' }
+    $dir = Get-NormalizedFullPath (Join-Path $common $script:ApprovalTrustRootDirName)
+    $ledgerAnchor = Get-NormalizedFullPath (Join-Path $dir $script:ApprovalLedgerAnchorFileName)
+    return [pscustomobject]@{
+        external_dir = $dir
+        policy_path = Get-NormalizedFullPath (Join-Path $dir $script:ApprovalExternalPolicyFileName)
+        policy_signature_path = Get-NormalizedFullPath (Join-Path $dir $script:ApprovalExternalPolicySignatureFileName)
+        ledger_anchor_path = $ledgerAnchor
+        ledger_witness_path = $ledgerAnchor + '.witness.jsonl'
+        trust_root_path = Get-ApprovalRealTrustRootPath
+    }
+}
+
+function Test-ApprovalPolicyAnchorStructure {
+    param([Parameter(Mandatory)]$Policy)
+    $missing = New-Object System.Collections.Generic.List[string]
+    $allowedDrive = [string](Get-Prop $Policy 'allowed_drive' '')
+    if ($allowedDrive -notmatch '^[A-Za-z]:$') { $missing.Add('allowed_drive') }
+    $budgets = Get-Prop $Policy 'budgets' $null
+    foreach ($f in @('project_root_warning_bytes', 'project_root_hard_limit_bytes')) {
+        $v = Get-Prop $budgets $f $null
+        if ($null -eq $v) { $missing.Add("budgets.$f") } else { try { if ([int64]$v -le 0) { $missing.Add("budgets.$f") } } catch { $missing.Add("budgets.$f") } }
+    }
+    $runtime = Get-Prop $Policy 'runtime' $null
+    foreach ($f in @('runtime_root_rel', 'runs_subdir', 'active_runs_subdir')) {
+        $v = [string](Get-Prop $runtime $f '')
+        if ([string]::IsNullOrWhiteSpace($v)) { $missing.Add("runtime.$f") }
+    }
+    $bp = Get-Prop $Policy 'budget_policy' $null
+    if ($null -eq $bp) { $missing.Add('budget_policy') }
+    $ap = Get-Prop $bp 'approval_policy' $null
+    if ($null -eq $ap) { $missing.Add('budget_policy.approval_policy') }
+    if ($null -ne $ap) {
+        if ((Get-ApprovalPropertyValue -Object $ap -Name 'trusted_public_keys').present) { $missing.Add('approval_policy.inline_trusted_public_keys_forbidden') }
+        $ops = @(Get-Prop $ap 'real_context_allowed_operations' @())
+        if ($ops.Count -eq 0) { $missing.Add('approval_policy.real_context_allowed_operations') }
+        $limit = Get-Prop $ap 'maximum_run_directory_bytes_limit' $null
+        if ($null -eq $limit) { $missing.Add('approval_policy.maximum_run_directory_bytes_limit') } else { try { if ([int64]$limit -le 0) { $missing.Add('approval_policy.maximum_run_directory_bytes_limit') } } catch { $missing.Add('approval_policy.maximum_run_directory_bytes_limit') } }
+        $rel = [string](Get-Prop $ap 'replay_ledger_project_subdir' '')
+        if ($rel -ne $script:ApprovalSharedLedgerRelativePath) { $missing.Add('approval_policy.replay_ledger_project_subdir') }
+    }
+    $templates = Get-Prop $bp 'templates' $null
+    if ($null -eq $templates) { $missing.Add('budget_policy.templates') }
+    if ($missing.Count -gt 0) {
+        return [pscustomobject]@{ok = $false; reason = 'trusted_policy_structure_invalid_' + $missing[0]; missing = @($missing.ToArray())}
+    }
+    return [pscustomobject]@{ok = $true; reason = $null; missing = @()}
+}
+
+function Test-ApprovalPolicyAnchorFile {
+    param(
+        [Parameter(Mandatory)][string]$PolicyPath,
+        [Parameter(Mandatory)][string]$SignaturePath,
+        [Parameter(Mandatory)]$TrustRoot,
+        [AllowNull()][string]$ExpectedParentDir = '',
+        [AllowNull()][string]$ForbiddenProjectRoot = '',
+        [switch]$SkipAclCheck
+    )
+    $result = [ordered]@{
+        ok = $false; reason = $null; error = $null
+        policy_path = $PolicyPath; signature_path = $SignaturePath
+        policy_sha256 = $null; public_key_fingerprint = $null; signature_algorithm = $null
+        trust_root_sha256 = $null; acl_checked = $false; policy = $null
+    }
+    try {
+        if ($null -eq $TrustRoot -or -not [bool](Get-Prop $TrustRoot 'ok' $false)) {
+            $result.reason = 'trusted_policy_trust_root_unavailable_fail_closed'
+            $result.error = [string](Get-Prop $TrustRoot 'reason' 'trust_root_not_ok')
+            return [pscustomobject]$result
+        }
+        $result.trust_root_sha256 = [string](Get-Prop $TrustRoot 'trust_root_sha256' '')
+        foreach ($p in @($PolicyPath, $SignaturePath)) {
+            if (-not [string]::IsNullOrWhiteSpace($ForbiddenProjectRoot) -and (Test-PathInside -Child $p -Parent $ForbiddenProjectRoot)) {
+                $result.reason = 'trusted_policy_inside_project_root_forbidden'
+                $result.error = $p
+                return [pscustomobject]$result
+            }
+            if (-not [string]::IsNullOrWhiteSpace($ExpectedParentDir) -and -not (Test-PathInside -Child $p -Parent $ExpectedParentDir)) {
+                $result.reason = 'trusted_policy_outside_expected_external_directory'
+                $result.error = $p
+                return [pscustomobject]$result
+            }
+            if (-not (Test-Path -LiteralPath $p -PathType Leaf)) {
+                $result.reason = if ($p -eq $PolicyPath) { 'trusted_policy_missing_fail_closed' } else { 'trusted_policy_signature_missing_fail_closed' }
+                return [pscustomobject]$result
+            }
+            $item = Get-Item -LiteralPath $p -Force -ErrorAction Stop
+            if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) {
+                $result.reason = 'trusted_policy_anchor_not_regular_file'
+                return [pscustomobject]$result
+            }
+            if (-not $SkipAclCheck) {
+                $acl = Test-ApprovalTrustRootAcl -FilePath $p
+                $result.acl_checked = $true
+                if (-not $acl.ok) {
+                    $result.reason = 'trusted_policy_anchor_acl_invalid_fail_closed'
+                    $result.error = [string]$acl.reason
+                    return [pscustomobject]$result
+                }
+            }
+        }
+        $policyBytes = [IO.File]::ReadAllBytes($PolicyPath)
+        if ($policyBytes.Length -eq 0) { $result.reason = 'trusted_policy_empty_fail_closed'; return [pscustomobject]$result }
+        $policySha = Get-ApprovalSha256HexFromBytes -Bytes $policyBytes
+        $result.policy_sha256 = $policySha
+        $sigBytesRaw = [IO.File]::ReadAllBytes($SignaturePath)
+        try {
+            $sigText = [Text.Encoding]::UTF8.GetString($sigBytesRaw)
+            $sigDoc = $sigText | ConvertFrom-Json -AsHashtable -DateKind String -ErrorAction Stop
+        } catch {
+            $result.reason = 'trusted_policy_signature_invalid_fail_closed'; $result.error = 'signature_json_invalid'; return [pscustomobject]$result
+        }
+        if ($sigDoc -isnot [System.Collections.IDictionary]) { $result.reason = 'trusted_policy_signature_invalid_fail_closed'; return [pscustomobject]$result }
+        foreach ($k in $sigDoc.Keys) { if ([string]$k -notin $script:ApprovalPolicySignatureFields) { $result.reason = 'trusted_policy_signature_invalid_fail_closed'; $result.error = 'unexpected_field_' + [string]$k; return [pscustomobject]$result } }
+        foreach ($req in $script:ApprovalPolicySignatureFields) { if (-not $sigDoc.Contains($req)) { $result.reason = 'trusted_policy_signature_invalid_fail_closed'; $result.error = 'missing_field_' + $req; return [pscustomobject]$result } }
+        if ([string]$sigDoc['schema'] -ne $script:ApprovalPolicySignatureSchema) { $result.reason = 'trusted_policy_signature_invalid_fail_closed'; $result.error = 'schema_mismatch'; return [pscustomobject]$result }
+        if ([string]$sigDoc['policy_sha256'] -ne $policySha) { $result.reason = 'trusted_policy_hash_mismatch_fail_closed'; return [pscustomobject]$result }
+        $fp = ([string]$sigDoc['public_key_fingerprint']).Trim().ToLowerInvariant()
+        $alg = [string]$sigDoc['signature_algorithm']
+        $sigRaw = [string]$sigDoc['signature']
+        if ($fp -notmatch '^[0-9a-f]{64}$') { $result.reason = 'trusted_policy_signature_invalid_fail_closed'; $result.error = 'fingerprint_format_invalid'; return [pscustomobject]$result }
+        if ($script:ApprovalProtocolSupportedAlgorithms -notcontains $alg) { $result.reason = 'trusted_policy_signature_invalid_fail_closed'; $result.error = 'algorithm_unsupported'; return [pscustomobject]$result }
+        if ($sigRaw -notmatch '^base64:[A-Za-z0-9+/]+={0,2}$') { $result.reason = 'trusted_policy_signature_invalid_fail_closed'; $result.error = 'signature_format_invalid'; return [pscustomobject]$result }
+        $keyEntry = Find-ApprovalTrustedPublicKey -TrustRoot $TrustRoot -PublicKeyFingerprint $fp
+        if ($null -eq $keyEntry) { $result.reason = 'trusted_policy_key_not_trusted_fail_closed'; return [pscustomobject]$result }
+        if ([string](Get-Prop $keyEntry 'status' '') -ne 'trusted') { $result.reason = 'trusted_policy_key_not_active_fail_closed'; return [pscustomobject]$result }
+        $keyAlg = @(Get-Prop $keyEntry 'allowed_algorithms' @())
+        if ($keyAlg.Count -gt 0 -and $keyAlg -notcontains $alg) { $result.reason = 'trusted_policy_key_algorithm_not_allowed_fail_closed'; return [pscustomobject]$result }
+        $keySpki = [string](Get-Prop $keyEntry 'public_key_spki_base64' '')
+        if ([string]::IsNullOrWhiteSpace($keySpki)) { $result.reason = 'trusted_policy_key_material_missing_fail_closed'; return [pscustomobject]$result }
+        $prefix = [Text.Encoding]::UTF8.GetBytes($script:ApprovalPolicyAnchorPrefix + "`n")
+        $payload = New-Object byte[] ($prefix.Length + $policyBytes.Length)
+        [Array]::Copy($prefix, 0, $payload, 0, $prefix.Length)
+        [Array]::Copy($policyBytes, 0, $payload, $prefix.Length, $policyBytes.Length)
+        $sigOk = Test-ApprovalSignatureValue -PublicKeySpkiBase64 $keySpki -SignatureAlgorithm $alg -PayloadBytes $payload -SignatureBase64 $sigRaw.Substring(7)
+        if (-not $sigOk) { $result.reason = 'trusted_policy_signature_invalid_fail_closed'; return [pscustomobject]$result }
+        try {
+            $text = [Text.Encoding]::UTF8.GetString($policyBytes)
+            $parsed = $text | ConvertFrom-Json -ErrorAction Stop
+            # Reject duplicate/unknown root keys is not needed here; signature covers exact bytes.
+        } catch {
+            $result.reason = 'trusted_policy_invalid_json_fail_closed'; return [pscustomobject]$result
+        }
+        if ($null -eq $parsed) { $result.reason = 'trusted_policy_invalid_json_fail_closed'; return [pscustomobject]$result }
+        $struct = Test-ApprovalPolicyAnchorStructure -Policy $parsed
+        if (-not $struct.ok) { $result.reason = [string]$struct.reason; $result.error = ($struct.missing -join ','); return [pscustomobject]$result }
+        $result.policy = $parsed
+        $result.public_key_fingerprint = $fp
+        $result.signature_algorithm = $alg
+        $result.ok = $true
+        return [pscustomobject]$result
+    } catch {
+        $result.reason = 'trusted_policy_verification_failed_fail_closed'
+        $result.error = $_.Exception.Message
+        return [pscustomobject]$result
+    }
+}
+
+function Read-RealTrustedStoragePolicy {
+    param([Parameter(Mandatory)][string]$DetectedProjectRoot)
+    $realPaths = Get-ApprovalRealExternalAnchorPaths
+    if (Test-PathInside -Child $realPaths.external_dir -Parent $DetectedProjectRoot) {
+        return [pscustomobject]@{ok=$false; reason='trusted_policy_external_directory_inside_project_root_forbidden'; error=$null; policy=$null; policy_path=$realPaths.policy_path; signature_path=$realPaths.policy_signature_path; policy_sha256=$null; public_key_fingerprint=$null; signature_algorithm=$null}
+    }
+    $trustCtx = [pscustomobject]@{
+        ControlledFixture = $false
+        TrustRootFile = $null
+        DetectedProjectRoot = $DetectedProjectRoot
+        AllowedDrive = 'G:'
+        PolicyPath = $null
+    }
+    $trust = Read-ApprovalTrustRoot -Context $trustCtx
+    if (-not [bool]$trust.ok) {
+        return [pscustomobject]@{ok=$false; reason=[string]$trust.reason; error=[string]$trust.error; policy=$null; policy_path=$realPaths.policy_path; signature_path=$realPaths.policy_signature_path; policy_sha256=$null; public_key_fingerprint=$null; signature_algorithm=$null}
+    }
+    return (Test-ApprovalPolicyAnchorFile -PolicyPath $realPaths.policy_path -SignaturePath $realPaths.policy_signature_path -TrustRoot $trust -ExpectedParentDir $realPaths.external_dir -ForbiddenProjectRoot $DetectedProjectRoot)
+}
+
+# ---------------------------------------------------------------------------
+# Cross-worktree shared replay ledger (FIX-05 WP-02 + FIX-06 WP-03 anchor)
+# ---------------------------------------------------------------------------
+
+function Get-ApprovalLedgerAnchorPath {
+    param([Parameter(Mandatory)]$Context)
+    if ($Context.ControlledFixture) {
+        $tf = [string](Get-Prop $Context 'TrustRootFile' '')
+        if ([string]::IsNullOrWhiteSpace($tf)) { throw 'approval_ledger_fixture_anchor_requires_trust_root_file_fail_closed' }
+        return (Get-NormalizedFullPath ($tf + '.ledger-anchor.json'))
+    }
+    return (Get-ApprovalRealExternalAnchorPaths).ledger_anchor_path
+}
+
+function Get-ApprovalLedgerAnchorSigningPayloadBytes {
+    param([Parameter(Mandatory)]$Anchor)
+    $ordered = [ordered]@{}
+    foreach ($f in $script:ApprovalLedgerAnchorSignedFields) {
+        $v = Get-ApprovalPropertyValue -Object $Anchor -Name $f
+        if (-not $v.present) { throw "ledger anchor missing field: $f" }
+        if ($f -eq 'anchor_version') { $ordered[$f] = [int]$v.value } else { $ordered[$f] = [string]$v.value }
+    }
+    $json = ConvertTo-Json -InputObject $ordered -Compress -Depth 4
+    $bytes = [Text.Encoding]::UTF8.GetBytes('stage36.storage_governance.ledger_anchor.v1' + "`n" + $json)
+    return $bytes
+}
+
+function Read-ApprovalLedgerAnchor {
+    param([Parameter(Mandatory)]$Context)
+    $res = [ordered]@{
+        ok = $false; reason = $null; error = $null
+        anchor_path = $null; witness_path = $null; anchor = $null
+        ledger_id = $null; journal_genesis_hash = $null; acl_checked = $false
+        public_key_fingerprint = $null; signature_algorithm = $null
+    }
+    try {
+        $anchorPath = Get-ApprovalLedgerAnchorPath -Context $Context
+        $res.anchor_path = $anchorPath
+        $res.witness_path = $anchorPath + '.witness.jsonl'
+        if (-not $Context.ControlledFixture) {
+            $real = Get-ApprovalRealExternalAnchorPaths
+            if (-not $anchorPath.Equals($real.ledger_anchor_path, [StringComparison]::OrdinalIgnoreCase)) { $res.reason = 'ledger_anchor_path_not_fixed_external'; return [pscustomobject]$res }
+            if (Test-PathInside -Child $anchorPath -Parent $Context.DetectedProjectRoot) { $res.reason = 'ledger_anchor_inside_project_root_forbidden'; return [pscustomobject]$res }
+        } else {
+            if (-not (Test-AllowedDrive -Path $anchorPath -AllowedDrive $Context.AllowedDrive)) { $res.reason = 'ledger_anchor_fixture_outside_allowed_drive'; return [pscustomobject]$res }
+            if (-not (Test-PathInside -Child $anchorPath -Parent $Context.DetectedProjectRoot)) { $res.reason = 'ledger_anchor_fixture_outside_detected_project_root'; return [pscustomobject]$res }
+        }
+        if (-not (Test-Path -LiteralPath $anchorPath -PathType Leaf)) { $res.reason = 'approval_ledger_anchor_missing_fail_closed'; return [pscustomobject]$res }
+        $item = Get-Item -LiteralPath $anchorPath -Force -ErrorAction Stop
+        if ($item.PSIsContainer -or ($item.Attributes -band [IO.FileAttributes]::ReparsePoint) -ne 0) { $res.reason = 'approval_ledger_anchor_not_regular_file'; return [pscustomobject]$res }
+        if (-not $Context.ControlledFixture) {
+            $acl = Test-ApprovalTrustRootAcl -FilePath $anchorPath
+            $res.acl_checked = $true
+            if (-not $acl.ok) { $res.reason = 'approval_ledger_anchor_acl_invalid_fail_closed'; $res.error = [string]$acl.reason; return [pscustomobject]$res }
+        }
+        try {
+            $raw = [IO.File]::ReadAllText($anchorPath, [Text.Encoding]::UTF8) | ConvertFrom-Json -AsHashtable -DateKind String -ErrorAction Stop
+        } catch { $res.reason = 'approval_ledger_anchor_invalid_json_fail_closed'; return [pscustomobject]$res }
+        if ($raw -isnot [System.Collections.IDictionary]) { $res.reason = 'approval_ledger_anchor_invalid_fail_closed'; return [pscustomobject]$res }
+        foreach ($k in $raw.Keys) { if ([string]$k -notin $script:ApprovalLedgerAnchorFields) { $res.reason = 'approval_ledger_anchor_invalid_fail_closed'; $res.error = 'unexpected_field_' + [string]$k; return [pscustomobject]$res } }
+        foreach ($req in $script:ApprovalLedgerAnchorFields) { if (-not $raw.Contains($req)) { $res.reason = 'approval_ledger_anchor_invalid_fail_closed'; $res.error = 'missing_field_' + $req; return [pscustomobject]$res } }
+        if ([string]$raw['schema'] -ne $script:ApprovalLedgerAnchorSchema -or [int]$raw['anchor_version'] -ne $script:ApprovalLedgerAnchorVersion) { $res.reason = 'approval_ledger_anchor_schema_invalid_fail_closed'; return [pscustomobject]$res }
+        if ([string]$raw['ledger_relative_path'] -ne $script:ApprovalSharedLedgerRelativePath) { $res.reason = 'approval_ledger_anchor_relative_path_invalid_fail_closed'; return [pscustomobject]$res }
+        if ([string]$raw['ledger_id'] -notmatch '^[0-9a-f]{32}$' -or [string]$raw['journal_genesis_hash'] -notmatch '^[0-9a-f]{64}$') { $res.reason = 'approval_ledger_anchor_identity_invalid_fail_closed'; return [pscustomobject]$res }
+        if ([string]::IsNullOrWhiteSpace([string]$raw['created_at_utc']) -or [string]::IsNullOrWhiteSpace([string]$raw['initialized_by']) -or [string]::IsNullOrWhiteSpace([string]$raw['init_confirmation_id'])) { $res.reason = 'approval_ledger_anchor_fields_empty_fail_closed'; return [pscustomobject]$res }
+        $fp = ([string]$raw['public_key_fingerprint']).Trim().ToLowerInvariant()
+        $alg = [string]$raw['signature_algorithm']
+        $sigRaw = [string]$raw['signature']
+        if ($fp -notmatch '^[0-9a-f]{64}$' -or $script:ApprovalProtocolSupportedAlgorithms -notcontains $alg -or $sigRaw -notmatch '^base64:[A-Za-z0-9+/]+={0,2}$') { $res.reason = 'approval_ledger_anchor_signature_format_invalid_fail_closed'; return [pscustomobject]$res }
+        $trustRoot = Read-ApprovalTrustRoot -Context $Context
+        if (-not [bool]$trustRoot.ok) { $res.reason = 'approval_ledger_anchor_trust_root_unavailable_fail_closed'; $res.error = [string]$trustRoot.reason; return [pscustomobject]$res }
+        $keyEntry = Find-ApprovalTrustedPublicKey -TrustRoot $trustRoot -PublicKeyFingerprint $fp
+        if ($null -eq $keyEntry) { $res.reason = 'approval_ledger_anchor_key_not_trusted_fail_closed'; return [pscustomobject]$res }
+        if ([string](Get-Prop $keyEntry 'status' '') -ne 'trusted') { $res.reason = 'approval_ledger_anchor_key_not_active_fail_closed'; return [pscustomobject]$res }
+        $keyAlg = @(Get-Prop $keyEntry 'allowed_algorithms' @())
+        if ($keyAlg.Count -gt 0 -and $keyAlg -notcontains $alg) { $res.reason = 'approval_ledger_anchor_key_algorithm_not_allowed_fail_closed'; return [pscustomobject]$res }
+        $payload = Get-ApprovalLedgerAnchorSigningPayloadBytes -Anchor $raw
+        $sigOk = Test-ApprovalSignatureValue -PublicKeySpkiBase64 ([string](Get-Prop $keyEntry 'public_key_spki_base64' '')) -SignatureAlgorithm $alg -PayloadBytes $payload -SignatureBase64 $sigRaw.Substring(7)
+        if (-not $sigOk) { $res.reason = 'approval_ledger_anchor_signature_invalid_fail_closed'; return [pscustomobject]$res }
+        $res.anchor = $raw
+        $res.ledger_id = [string]$raw['ledger_id']
+        $res.journal_genesis_hash = [string]$raw['journal_genesis_hash']
+        $res.public_key_fingerprint = $fp
+        $res.signature_algorithm = $alg
+        $res.ok = $true
+        return [pscustomobject]$res
+    } catch {
+        $res.reason = 'approval_ledger_anchor_read_failed_fail_closed'
+        $res.error = $_.Exception.Message
+        return [pscustomobject]$res
+    }
+}
+
+function Read-ApprovalLedgerWitness {
+    param([Parameter(Mandatory)][string]$WitnessPath, [Parameter(Mandatory)][string]$LedgerId)
+    $res = [ordered]@{ok = $false; reason = $null; error = $null; entries = @(); last_sequence = [int64]0; last_entry_hash = $null}
+    try {
+        if (-not (Test-Path -LiteralPath $WitnessPath -PathType Leaf)) { $res.reason = 'approval_replay_ledger_witness_missing_fail_closed'; return [pscustomobject]$res }
+        $text = [IO.File]::ReadAllText($WitnessPath, [Text.Encoding]::UTF8)
+        $lines = @($text -split "`n" | ForEach-Object { $_.TrimEnd("`r") } | Where-Object { $_ -ne '' })
+        $entries = New-Object System.Collections.Generic.List[object]
+        $seq = [int64]0
+        foreach ($line in $lines) {
+            try { $e = $line | ConvertFrom-Json -AsHashtable -DateKind String -ErrorAction Stop } catch { $res.reason = 'approval_replay_ledger_witness_corrupt_fail_closed'; $res.error = 'line_invalid_json'; return [pscustomobject]$res }
+            if ($e -isnot [System.Collections.IDictionary]) { $res.reason = 'approval_replay_ledger_witness_corrupt_fail_closed'; return [pscustomobject]$res }
+            foreach ($req in @('schema', 'ledger_id', 'sequence', 'entry_hash', 'recorded_at_utc')) { if (-not $e.Contains($req)) { $res.reason = 'approval_replay_ledger_witness_corrupt_fail_closed'; $res.error = 'missing_field'; return [pscustomobject]$res } }
+            if ([string]$e['schema'] -ne $script:ApprovalLedgerWitnessSchema -or [string]$e['ledger_id'] -ne $LedgerId) { $res.reason = 'approval_replay_ledger_witness_ledger_mismatch_fail_closed'; return [pscustomobject]$res }
+            $s = [int64]$e['sequence']
+            if ($s -ne ($seq + 1) -or [string]$e['entry_hash'] -notmatch '^[0-9a-f]{64}$') { $res.reason = 'approval_replay_ledger_witness_sequence_invalid_fail_closed'; return [pscustomobject]$res }
+            $entries.Add($e); $seq = $s
+        }
+        $res.ok = $true
+        $res.entries = @($entries.ToArray())
+        $res.last_sequence = $seq
+        $res.last_entry_hash = if ($entries.Count -gt 0) { [string]$entries[$entries.Count - 1]['entry_hash'] } else { $null }
+        return [pscustomobject]$res
+    } catch {
+        $res.reason = 'approval_replay_ledger_witness_read_failed_fail_closed'
+        $res.error = $_.Exception.Message
+        return [pscustomobject]$res
+    }
+}
+
+function Test-ApprovalLedgerAnchorMatchesMeta {
+    param([Parameter(Mandatory)]$Anchor, [Parameter(Mandatory)]$Meta)
+    if (-not [bool](Get-Prop $Anchor 'ok' $false)) { return [pscustomobject]@{ok = $false; reason = [string](Get-Prop $Anchor 'reason' 'approval_ledger_anchor_missing_fail_closed')} }
+    $metaId = [string](Get-Prop $Meta 'ledger_id' '')
+    $metaGenesis = [string](Get-Prop $Meta 'journal_genesis_hash' '')
+    if ($metaId -ne [string](Get-Prop $Anchor 'ledger_id' '') -or $metaGenesis -ne [string](Get-Prop $Anchor 'journal_genesis_hash' '')) {
+        return [pscustomobject]@{ok = $false; reason = 'approval_replay_ledger_identity_mismatch_anchor_fail_closed'}
+    }
+    return [pscustomobject]@{ok = $true; reason = $null}
+}
 
 function Get-ApprovalLedgerPaths {
     param([Parameter(Mandatory)]$Context, [Parameter(Mandatory)][string]$ApprovalId, [Parameter(Mandatory)][string]$Nonce)
@@ -695,9 +1029,31 @@ function Read-ApprovalReplayLedgerState {
     if (-not $metaResult.ok) { $result.reason = 'approval_replay_ledger_corrupt_fail_closed'; $result.error = $metaResult.error; return [pscustomobject]$result }
     $meta = $metaResult.meta
     $result.ledger_id = [string]$meta['ledger_id']
+    # FIX-06 WP-03: ledger identity is bound to an external signed anchor and
+    # every consumption is mirrored to an external append-only witness. Missing
+    # anchor/witness or a sequence/hash rollback fails closed; nothing is rebuilt.
+    $anchor = Read-ApprovalLedgerAnchor -Context $Context
+    $anchorMatch = Test-ApprovalLedgerAnchorMatchesMeta -Anchor $anchor -Meta $meta
+    if (-not $anchorMatch.ok) { $result.reason = [string]$anchorMatch.reason; $result.error = [string](Get-Prop $anchor 'error' ''); return [pscustomobject]$result }
+    $witnessPath = $anchor.witness_path
+    $witness = Read-ApprovalLedgerWitness -WitnessPath $witnessPath -LedgerId ([string]$meta['ledger_id'])
+    if (-not $witness.ok) { $result.reason = [string]$witness.reason; $result.error = [string](Get-Prop $witness 'error' ''); return [pscustomobject]$result }
     $journal = Read-ApprovalLedgerJournalLocked -JournalPath $paths.journal_file -Meta $meta
     if (-not $journal.ok) { $result.reason = 'approval_replay_ledger_corrupt_fail_closed'; $result.error = $journal.error; return [pscustomobject]$result }
-    $result.journal_entry_count = @($journal.entries).Count
+    $journalCount = @($journal.entries).Count
+    $result.journal_entry_count = $journalCount
+    if ([int64]$witness.last_sequence -gt [int64]$journalCount) {
+        $result.reason = 'approval_replay_ledger_rollback_detected_fail_closed'; $result.error = "witness_sequence=$($witness.last_sequence) journal_count=$journalCount"; return [pscustomobject]$result
+    }
+    if ([int64]$witness.last_sequence -ne [int64]$journalCount) {
+        $result.reason = 'approval_replay_ledger_witness_inconsistent_fail_closed'; $result.error = "witness_sequence=$($witness.last_sequence) journal_count=$journalCount"; return [pscustomobject]$result
+    }
+    if ($journalCount -gt 0) {
+        $lastJournalHash = [string]$journal.entries[$journalCount - 1]['entry_hash']
+        if ($lastJournalHash -ne [string]$witness.last_entry_hash) {
+            $result.reason = 'approval_replay_ledger_witness_inconsistent_fail_closed'; $result.error = 'witness_last_hash_mismatch'; return [pscustomobject]$result
+        }
+    }
 
     $aidMarkerExists = Test-Path -LiteralPath $paths.approval_id_marker
     $nonceMarkerExists = Test-Path -LiteralPath $paths.nonce_marker
@@ -748,7 +1104,7 @@ function Test-ApprovalReplayMarkers {
 }
 
 function Initialize-ApprovalReplayLedger {
-    param([Parameter(Mandatory)]$Context, [string]$InitializedBy = 'user_or_operator_project_setup')
+    param([Parameter(Mandatory)]$Context, [string]$InitializedBy = 'user_or_operator_project_setup', $UserAuthorization = $null)
     $bp = Get-Prop $Context.Policy 'budget_policy' $null
     $ap = Get-Prop $bp 'approval_policy' $null
     $policyRel = [string](Get-Prop $ap 'replay_ledger_project_subdir' $script:ApprovalSharedLedgerRelativePath)
@@ -759,29 +1115,100 @@ function Initialize-ApprovalReplayLedger {
     if (-not (Test-PathInside -Child $ledgerDir -Parent $projectRoot) -or -not (Test-PathInside -Child $ledgerDir -Parent $detectedRoot) -or -not (Test-AllowedDrive -Path $ledgerDir -AllowedDrive $Context.AllowedDrive)) {
         throw "approval replay ledger escapes project root or allowed drive: $ledgerDir"
     }
+    if (-not $Context.ControlledFixture) {
+        # Real first-time initialization requires a trusted interactive user
+        # authorization proof (Windows Hello/TPM/hardware key provider). No such
+        # provider is integrated in this environment, so real initialization
+        # fails closed (NOT_RUN). Normal run entry points never call this function.
+        throw 'approval_ledger_initialization_requires_trusted_user_authorization_real_provider_unavailable'
+    }
+    if ($null -eq $UserAuthorization -or $UserAuthorization -isnot [System.Collections.IDictionary]) { throw 'approval_ledger_initialization_user_authorization_required' }
+    if ([string](Get-Prop $UserAuthorization 'provider_kind' '') -ne 'controlled_test_fixture_not_real_user_auth' -or [bool](Get-Prop $UserAuthorization 'authorized' $false) -ne $true) {
+        throw 'approval_ledger_initialization_user_authorization_required'
+    }
+    $fixtureSigner = Get-Prop $UserAuthorization 'sign_anchor' $null
+    if ($fixtureSigner -isnot [scriptblock]) { throw 'approval_ledger_initialization_fixture_signer_missing' }
+    $signAlg = [string](Get-Prop $UserAuthorization 'signature_algorithm' 'RSA-SHA256-PKCS1')
+    $signFp = ([string](Get-Prop $UserAuthorization 'public_key_fingerprint' '')).Trim().ToLowerInvariant()
+    if ($signFp -notmatch '^[0-9a-f]{64}$') { throw 'approval_ledger_initialization_fixture_fingerprint_invalid' }
+    $anchorPath = Get-ApprovalLedgerAnchorPath -Context $Context
+    $witnessPath = $anchorPath + '.witness.jsonl'
     $metaPath = Join-Path $ledgerDir 'ledger-meta.json'
     $journalPath = Join-Path $ledgerDir 'consumption-journal.jsonl'
-    if (Test-Path -LiteralPath $ledgerDir) {
-        if ((Test-Path -LiteralPath $metaPath -PathType Leaf) -and (Test-Path -LiteralPath $journalPath -PathType Leaf)) {
+    $ledgerLock = Enter-ApprovalLedgerMutex -LedgerDir $ledgerDir -TimeoutMs 10000
+    if (-not $ledgerLock.acquired) { throw 'approval_replay_ledger_init_lock_timeout_fail_closed' }
+    try {
+        if (Test-Path -LiteralPath $anchorPath) {
+            $anchorRead = Read-ApprovalLedgerAnchor -Context $Context
+            if (-not [bool]$anchorRead.ok) { throw 'approval_replay_ledger_existing_anchor_corrupt_refused' }
+            if (-not (Test-Path -LiteralPath $ledgerDir -PathType Container) -or -not (Test-Path -LiteralPath $metaPath -PathType Leaf) -or -not (Test-Path -LiteralPath $journalPath -PathType Leaf)) {
+                throw 'approval_replay_ledger_already_initialized_anchor_exists_refused'
+            }
             $metaRead = Read-ApprovalTrustedRootMetaFile -MetaPath $metaPath
             if (-not $metaRead.ok) { throw 'approval_replay_ledger_existing_corrupt_refused' }
+            $match = Test-ApprovalLedgerAnchorMatchesMeta -Anchor $anchorRead -Meta $metaRead.meta
+            if (-not $match.ok) { throw 'approval_replay_ledger_existing_identity_mismatch_refused' }
             $journalRead = Read-ApprovalLedgerJournalLocked -JournalPath $journalPath -Meta $metaRead.meta
             if (-not $journalRead.ok) { throw 'approval_replay_ledger_existing_corrupt_refused' }
-            return [pscustomobject]@{initialized = $false; preserved_existing = $true; ledger_dir = $ledgerDir; meta_file = $metaPath; journal_file = $journalPath}
+            $witnessRead = Read-ApprovalLedgerWitness -WitnessPath $witnessPath -LedgerId ([string]$metaRead.meta['ledger_id'])
+            if (-not $witnessRead.ok) { throw 'approval_replay_ledger_existing_witness_missing_or_corrupt_refused' }
+            if ([int64]$witnessRead.last_sequence -ne [int64]@($journalRead.entries).Count) { throw 'approval_replay_ledger_existing_witness_inconsistent_refused' }
+            return [pscustomobject]@{initialized = $false; preserved_existing = $true; ledger_dir = $ledgerDir; meta_file = $metaPath; journal_file = $journalPath; ledger_id = [string]$metaRead.meta['ledger_id']; anchor_path = $anchorPath; witness_path = $witnessPath}
         }
-        throw 'approval_replay_ledger_existing_incomplete_refused'
+        if (Test-Path -LiteralPath $ledgerDir) { throw 'approval_replay_ledger_existing_incomplete_refused' }
+        if (-not (Test-Path -LiteralPath (Split-Path -Parent $anchorPath) -PathType Container)) { throw 'approval_ledger_anchor_parent_directory_missing_fail_closed' }
+        $ledgerId = [Guid]::NewGuid().ToString('N')
+        $createdAt = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
+        $genesis = ('0' * 64)
+        $confirmationId = [Guid]::NewGuid().ToString('N')
+        $anchorFields = [ordered]@{
+            schema = $script:ApprovalLedgerAnchorSchema
+            anchor_version = [int]$script:ApprovalLedgerAnchorVersion
+            ledger_relative_path = $script:ApprovalSharedLedgerRelativePath
+            ledger_id = $ledgerId
+            journal_genesis_hash = $genesis
+            created_at_utc = $createdAt
+            initialized_by = $InitializedBy
+            init_confirmation_id = $confirmationId
+            public_key_fingerprint = $signFp
+            signature_algorithm = $signAlg
+        }
+        $anchorPayload = Get-ApprovalLedgerAnchorSigningPayloadBytes -Anchor $anchorFields
+        $sigRaw = & $fixtureSigner $anchorPayload
+        $sigB64 = ([string]$sigRaw).Trim()
+        if ($sigB64.StartsWith('base64:')) { $sigB64 = $sigB64.Substring(7) }
+        if ($sigB64 -notmatch '^[A-Za-z0-9+/]+={0,2}$') { throw 'approval_ledger_fixture_anchor_signature_invalid' }
+        $anchor = [ordered]@{}
+        foreach ($k in $anchorFields.Keys) { $anchor[$k] = $anchorFields[$k] }
+        $anchor['signature'] = 'base64:' + $sigB64
+        $createdDir = $false
+        try {
+            New-Item -ItemType Directory -Force -Path $ledgerDir | Out-Null
+            $createdDir = $true
+            $meta = [ordered]@{
+                schema = $script:ApprovalReplayLedgerMetaSchema
+                ledger_id = $ledgerId
+                created_at_utc = $createdAt
+                initialized_by = $InitializedBy
+                journal_genesis_hash = $genesis
+            }
+            Write-JsonFile -Path $metaPath -Object $meta
+            [System.IO.File]::WriteAllText($journalPath, '', [Text.UTF8Encoding]::new($false))
+            [System.IO.File]::WriteAllText($witnessPath, '', [Text.UTF8Encoding]::new($false))
+            $anchorBytes = [Text.Encoding]::UTF8.GetBytes(($anchor | ConvertTo-Json -Depth 8) + "`n")
+            $fsAnchor = [System.IO.File]::Open($anchorPath, [System.IO.FileMode]::CreateNew, [System.IO.FileAccess]::Write, [System.IO.FileShare]::None)
+            try { $fsAnchor.Write($anchorBytes, 0, $anchorBytes.Length); $fsAnchor.Flush($true) } finally { $fsAnchor.Dispose() }
+        } catch {
+            if ($createdDir) {
+                try { if (Test-Path -LiteralPath $ledgerDir) { Remove-Item -LiteralPath $ledgerDir -Recurse -Force } } catch { }
+            }
+            try { if (Test-Path -LiteralPath $witnessPath) { Remove-Item -LiteralPath $witnessPath -Force } } catch { }
+            throw
+        }
+        return [pscustomobject]@{initialized = $true; preserved_existing = $false; ledger_dir = $ledgerDir; meta_file = $metaPath; journal_file = $journalPath; ledger_id = $ledgerId; anchor_path = $anchorPath; witness_path = $witnessPath}
+    } finally {
+        Exit-ApprovalLedgerMutex $ledgerLock
     }
-    New-Item -ItemType Directory -Force -Path $ledgerDir | Out-Null
-    $meta = [ordered]@{
-        schema = $script:ApprovalReplayLedgerMetaSchema
-        ledger_id = [Guid]::NewGuid().ToString('N')
-        created_at_utc = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
-        initialized_by = $InitializedBy
-        journal_genesis_hash = ('0' * 64)
-    }
-    Write-JsonFile -Path $metaPath -Object $meta
-    [System.IO.File]::WriteAllText($journalPath, '', [Text.UTF8Encoding]::new($false))
-    return [pscustomobject]@{initialized = $true; preserved_existing = $false; ledger_dir = $ledgerDir; meta_file = $metaPath; journal_file = $journalPath; ledger_id = $meta.ledger_id}
 }
 
 function Add-ApprovalReplayConsumption {
@@ -801,6 +1228,21 @@ function Add-ApprovalReplayConsumption {
         return [pscustomobject]@{consumed = $false; reason = 'approval_replay_ledger_lock_timeout_fail_closed'; ledger_dir = $paths.ledger_dir; token = $null; error = [string]$ledgerLock.error}
     }
     try {
+    # FIX-06 WP-03: re-verify external signed ledger anchor + external witness
+    # under the same mutex before consuming. Never rebuild missing state.
+    $anchorRead = Read-ApprovalLedgerAnchor -Context $Context
+    $metaPre = Read-ApprovalTrustedRootMetaFile -MetaPath $paths.meta_file
+    if (-not $metaPre.ok) { return [pscustomobject]@{consumed = $false; reason = 'approval_replay_ledger_corrupt_fail_closed'; ledger_dir = $paths.ledger_dir; token = $null} }
+    $anchorPreMatch = Test-ApprovalLedgerAnchorMatchesMeta -Anchor $anchorRead -Meta $metaPre.meta
+    if (-not $anchorPreMatch.ok) { return [pscustomobject]@{consumed = $false; reason = [string]$anchorPreMatch.reason; ledger_dir = $paths.ledger_dir; token = $null} }
+    $journalPre = Read-ApprovalLedgerJournalLocked -JournalPath $paths.journal_file -Meta $metaPre.meta
+    if (-not $journalPre.ok) { return [pscustomobject]@{consumed = $false; reason = 'approval_replay_ledger_corrupt_fail_closed'; ledger_dir = $paths.ledger_dir; token = $null; error = [string]$journalPre.error} }
+    $witnessPre = Read-ApprovalLedgerWitness -WitnessPath $anchorRead.witness_path -LedgerId ([string]$metaPre.meta['ledger_id'])
+    if (-not $witnessPre.ok) { return [pscustomobject]@{consumed = $false; reason = [string]$witnessPre.reason; ledger_dir = $paths.ledger_dir; token = $null; error = [string](Get-Prop $witnessPre 'error' '')} }
+    $journalPreCount = @($journalPre.entries).Count
+    if ([int64]$witnessPre.last_sequence -gt [int64]$journalPreCount) { return [pscustomobject]@{consumed = $false; reason = 'approval_replay_ledger_rollback_detected_fail_closed'; ledger_dir = $paths.ledger_dir; token = $null} }
+    if ([int64]$witnessPre.last_sequence -ne [int64]$journalPreCount) { return [pscustomobject]@{consumed = $false; reason = 'approval_replay_ledger_witness_inconsistent_fail_closed'; ledger_dir = $paths.ledger_dir; token = $null} }
+    if ($journalPreCount -gt 0 -and [string]$journalPre.entries[$journalPreCount - 1]['entry_hash'] -ne [string]$witnessPre.last_entry_hash) { return [pscustomobject]@{consumed = $false; reason = 'approval_replay_ledger_witness_inconsistent_fail_closed'; ledger_dir = $paths.ledger_dir; token = $null} }
     $token = [Guid]::NewGuid().ToString('N')
     $now = [DateTime]::UtcNow.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
     $aidRecord = [ordered]@{schema = $script:ApprovalReplayMarkerSchema; record_type = 'approval_id'; record_token = $token; approval_id_hash = $paths.approval_id_hash; nonce_hash = $paths.nonce_hash; operation = $Operation; approval_path = $ApprovalPath; consumed_at_utc = $now}
@@ -840,6 +1282,8 @@ function Add-ApprovalReplayConsumption {
     $journalLocked = $false
     $fsJournal = $null
     $appendError = $null
+    $appendedEntry = $null
+    $originalJournalLength = [int64]-1
     try {
         $deadline = [DateTime]::UtcNow.AddSeconds(5)
         while ($true) {
@@ -854,6 +1298,7 @@ function Add-ApprovalReplayConsumption {
         $journalLocked = $true
         $metaRead = Read-ApprovalTrustedRootMetaFile -MetaPath $paths.meta_file
         if (-not $metaRead.ok) { throw 'ledger_meta_invalid_at_append' }
+        $originalJournalLength = [int64]$fsJournal.Length
         $fsJournal.Position = 0
         $sr = [System.IO.StreamReader]::new($fsJournal, [Text.Encoding]::UTF8, $true, 4096, $true)
         $existingText = $sr.ReadToEnd()
@@ -883,10 +1328,35 @@ function Add-ApprovalReplayConsumption {
         $fsJournal.Seek(0, [System.IO.SeekOrigin]::End) | Out-Null
         $fsJournal.Write($lineBytes, 0, $lineBytes.Length)
         $fsJournal.Flush($true)
+        $appendedEntry = $entry
     } catch {
         $appendError = $_.Exception.Message
     } finally {
         if ($null -ne $fsJournal) { try { $fsJournal.Dispose() } catch { } }
+    }
+    # FIX-06 WP-03: mirror each consumption to the external witness. If this
+    # fails, roll back journal append and markers so no half-consumed state is
+    # left behind (still fail-closed).
+    if (-not $appendError -and $null -ne $appendedEntry) {
+        try {
+            $witnessLine = [ordered]@{
+                schema = $script:ApprovalLedgerWitnessSchema
+                ledger_id = [string]$metaPre.meta['ledger_id']
+                sequence = [int64]$appendedEntry['sequence']
+                entry_hash = [string]$appendedEntry['entry_hash']
+                recorded_at_utc = $now
+            }
+            $witnessLineText = ($witnessLine | ConvertTo-Json -Compress -Depth 6) + "`n"
+            $witnessBytes = [Text.Encoding]::UTF8.GetBytes($witnessLineText)
+            $fsWitness = [System.IO.File]::Open($anchorRead.witness_path, [System.IO.FileMode]::Append, [System.IO.FileAccess]::Write, [System.IO.FileShare]::Read)
+            try { $fsWitness.Write($witnessBytes, 0, $witnessBytes.Length); $fsWitness.Flush($true) } finally { $fsWitness.Dispose() }
+        } catch {
+            $appendError = 'witness_append_failed: ' + $_.Exception.Message
+            try {
+                $fsRollback = [System.IO.File]::Open($paths.journal_file, [System.IO.FileMode]::Open, [System.IO.FileAccess]::ReadWrite, [System.IO.FileShare]::None)
+                try { $fsRollback.SetLength($originalJournalLength); $fsRollback.Flush($true) } finally { $fsRollback.Dispose() }
+            } catch { }
+        }
     }
     if ($appendError) {
         $c1 = Remove-ApprovalOwnMarker -Path $paths.approval_id_marker -Token $token

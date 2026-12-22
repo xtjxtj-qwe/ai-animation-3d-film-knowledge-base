@@ -1,0 +1,288 @@
+{
+  "id": "T31",
+  "name": "Mandatory budget enforcement: missing/unknown/negative/malformed/zero-high-occupancy rejected; dependency operation not authorized; child never starts",
+  "classification": "CONTROLLED_FIXTURE_LOGIC_BUDGET_ENFORCEMENT",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "missing_preflight: exit=7 decision=BLOCKED_BUDGET_MISSING bd=BLOCKED_BUDGET_MISSING missing_bd_fields=0",
+    "unknown_profile: exit=7 decision=BLOCKED_BUDGET_INVALID bd=BLOCKED_BUDGET_INVALID missing_bd_fields=0",
+    "negative_expected: exit=7 decision=BLOCKED_BUDGET_INVALID bd=BLOCKED_BUDGET_INVALID missing_bd_fields=0",
+    "zero_high_occupancy: exit=7 decision=BLOCKED_BUDGET_INVALID bd=BLOCKED_BUDGET_INVALID missing_bd_fields=0",
+    "dependency_preflight: exit=8 decision=BLOCKED_DEPENDENCY_OPERATION_NOT_AUTHORIZED bd=BLOCKED_DEPENDENCY_OPERATION_NOT_AUTHORIZED missing_bd_fields=0",
+    "bad_budget_json: exit=7 decision=BLOCKED_BUDGET_INVALID",
+    "bad_budget_type: exit=7 decision=BLOCKED_BUDGET_INVALID",
+    "empty_budget_file: exit=7 decision=BLOCKED_BUDGET_INVALID",
+    "guard_missing_budget: exit=7 status=BLOCKED_BUDGET_MISSING child_started=False",
+    "guard_dependency: exit=8 status=BLOCKED_DEPENDENCY_OPERATION_NOT_AUTHORIZED child_started=False"
+  ],
+  "failures": [],
+  "details": {
+    "missing_preflight": {
+      "exit_code": 7,
+      "decision": "BLOCKED_BUDGET_MISSING",
+      "budget_decision": "BLOCKED_BUDGET_MISSING",
+      "blockers": [
+        "missing_budget_profile_or_budget_file"
+      ],
+      "budget_fields": {
+        "operation": "t31-missing",
+        "budget_profile": null,
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": null,
+        "high_occupancy": false,
+        "expected_additional_bytes": null,
+        "safety_margin_bytes": null,
+        "min_safety_margin_bytes": null,
+        "project_root_current_bytes": 28,
+        "project_root_projected_bytes": null,
+        "worktree_current_bytes": 28,
+        "worktree_projected_bytes": null,
+        "g_free_bytes": 23026499584,
+        "g_free_after_projection_bytes": null,
+        "budget_decision": "BLOCKED_BUDGET_MISSING",
+        "blockers": [
+          "missing_budget_profile_or_budget_file"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": null,
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    },
+    "unknown_profile": {
+      "exit_code": 7,
+      "decision": "BLOCKED_BUDGET_INVALID",
+      "budget_decision": "BLOCKED_BUDGET_INVALID",
+      "blockers": [
+        "unknown_operation_budget_type: NO_SUCH_PROFILE"
+      ],
+      "budget_fields": {
+        "operation": "t31-unknown",
+        "budget_profile": "NO_SUCH_PROFILE",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": null,
+        "high_occupancy": false,
+        "expected_additional_bytes": null,
+        "safety_margin_bytes": null,
+        "min_safety_margin_bytes": null,
+        "project_root_current_bytes": 28,
+        "project_root_projected_bytes": null,
+        "worktree_current_bytes": 28,
+        "worktree_projected_bytes": null,
+        "g_free_bytes": 23026499584,
+        "g_free_after_projection_bytes": null,
+        "budget_decision": "BLOCKED_BUDGET_INVALID",
+        "blockers": [
+          "unknown_operation_budget_type: NO_SUCH_PROFILE"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": null,
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    },
+    "negative_expected": {
+      "exit_code": 7,
+      "decision": "BLOCKED_BUDGET_INVALID",
+      "budget_decision": "BLOCKED_BUDGET_INVALID",
+      "blockers": [
+        "expected_additional_bytes must not be negative"
+      ],
+      "budget_fields": {
+        "operation": "t31-negative",
+        "budget_profile": "CODE_TEST",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": null,
+        "high_occupancy": false,
+        "expected_additional_bytes": null,
+        "safety_margin_bytes": null,
+        "min_safety_margin_bytes": null,
+        "project_root_current_bytes": 28,
+        "project_root_projected_bytes": null,
+        "worktree_current_bytes": 28,
+        "worktree_projected_bytes": null,
+        "g_free_bytes": 23026499584,
+        "g_free_after_projection_bytes": null,
+        "budget_decision": "BLOCKED_BUDGET_INVALID",
+        "blockers": [
+          "expected_additional_bytes must not be negative"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": null,
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    },
+    "zero_high_occupancy": {
+      "exit_code": 7,
+      "decision": "BLOCKED_BUDGET_INVALID",
+      "budget_decision": "BLOCKED_BUDGET_INVALID",
+      "blockers": [
+        "zero_expected_additional_bytes_for_high_occupancy"
+      ],
+      "budget_fields": {
+        "operation": "t31-zero-high",
+        "budget_profile": "READ_ONLY",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": null,
+        "high_occupancy": false,
+        "expected_additional_bytes": null,
+        "safety_margin_bytes": null,
+        "min_safety_margin_bytes": 8388608,
+        "project_root_current_bytes": 28,
+        "project_root_projected_bytes": null,
+        "worktree_current_bytes": 28,
+        "worktree_projected_bytes": null,
+        "g_free_bytes": 23026499584,
+        "g_free_after_projection_bytes": null,
+        "budget_decision": "BLOCKED_BUDGET_INVALID",
+        "blockers": [
+          "zero_expected_additional_bytes_for_high_occupancy"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": null,
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    },
+    "dependency_preflight": {
+      "exit_code": 8,
+      "decision": "BLOCKED_DEPENDENCY_OPERATION_NOT_AUTHORIZED",
+      "budget_decision": "BLOCKED_DEPENDENCY_OPERATION_NOT_AUTHORIZED",
+      "blockers": [
+        "operation_budget_type_not_executable_in_this_task: DEPENDENCY_OPERATION"
+      ],
+      "budget_fields": {
+        "operation": "t31-dep",
+        "budget_profile": "DEPENDENCY_OPERATION",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": null,
+        "high_occupancy": false,
+        "expected_additional_bytes": null,
+        "safety_margin_bytes": null,
+        "min_safety_margin_bytes": null,
+        "project_root_current_bytes": 28,
+        "project_root_projected_bytes": null,
+        "worktree_current_bytes": 28,
+        "worktree_projected_bytes": null,
+        "g_free_bytes": 23026499584,
+        "g_free_after_projection_bytes": null,
+        "budget_decision": "BLOCKED_DEPENDENCY_OPERATION_NOT_AUTHORIZED",
+        "blockers": [
+          "operation_budget_type_not_executable_in_this_task: DEPENDENCY_OPERATION"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": null,
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    },
+    "bad_budget_json": {
+      "exit_code": 7,
+      "decision": "BLOCKED_BUDGET_INVALID",
+      "blockers": [
+        "budget_file_malformed_json: Conversion from JSON failed with error: Invalid JavaScript property identifier character: -. Path '', line 1, position 4."
+      ]
+    },
+    "bad_budget_type": {
+      "exit_code": 7,
+      "decision": "BLOCKED_BUDGET_INVALID",
+      "blockers": [
+        "expected_additional_bytes must be an integer, got format String"
+      ]
+    },
+    "empty_budget_file": {
+      "exit_code": 7,
+      "decision": "BLOCKED_BUDGET_INVALID",
+      "blockers": [
+        "budget_file_profile_missing: budget_profile or operation_type is required"
+      ]
+    },
+    "guard_missing_budget": {
+      "exit_code": 7,
+      "status": "BLOCKED_BUDGET_MISSING",
+      "child_started": false,
+      "budget_decision": {
+        "operation": "t31-guard_missing_budget",
+        "budget_profile": null,
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": null,
+        "high_occupancy": false,
+        "expected_additional_bytes": null,
+        "safety_margin_bytes": null,
+        "min_safety_margin_bytes": null,
+        "project_root_current_bytes": 128,
+        "project_root_projected_bytes": null,
+        "worktree_current_bytes": 128,
+        "worktree_projected_bytes": null,
+        "g_free_bytes": 23026499584,
+        "g_free_after_projection_bytes": null,
+        "budget_decision": "BLOCKED_BUDGET_MISSING",
+        "blockers": [
+          "missing_budget_profile_or_budget_file"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": null,
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    },
+    "guard_dependency": {
+      "exit_code": 8,
+      "status": "BLOCKED_DEPENDENCY_OPERATION_NOT_AUTHORIZED",
+      "child_started": false,
+      "budget_decision": {
+        "operation": "t31-guard_dependency",
+        "budget_profile": "DEPENDENCY_OPERATION",
+        "required_budget_profile": null,
+        "budget_policy_version": "4.0.0",
+        "budget_method": null,
+        "high_occupancy": false,
+        "expected_additional_bytes": null,
+        "safety_margin_bytes": null,
+        "min_safety_margin_bytes": null,
+        "project_root_current_bytes": 128,
+        "project_root_projected_bytes": null,
+        "worktree_current_bytes": 128,
+        "worktree_projected_bytes": null,
+        "g_free_bytes": 23026499584,
+        "g_free_after_projection_bytes": null,
+        "budget_decision": "BLOCKED_DEPENDENCY_OPERATION_NOT_AUTHORIZED",
+        "blockers": [
+          "operation_budget_type_not_executable_in_this_task: DEPENDENCY_OPERATION"
+        ],
+        "warnings": [],
+        "render_inputs": null,
+        "components": null,
+        "approval": null,
+        "accounting_note": "Project root projection = project_root_current + expected_additional_bytes + safety_margin_bytes. Worktree projection = worktree_current + expected_additional_bytes + safety_margin_bytes. When the active worktree is inside the project root (normal layout), the same expected write is counted once in project-root projection and once in worktree projection; it is NOT added to both current measurements. G free after = g_free_current - expected_additional_bytes - safety_margin_bytes."
+      }
+    }
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_missing_preflight.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_unknown_profile.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_negative_expected.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_zero_high_occupancy.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_dependency_preflight.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_bad_budget_json.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_bad_budget_type.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_empty_budget_file.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_guard_missing_budget.json",
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t31_guard_dependency.json"
+  ],
+  "recorded_at_utc": "2026-12-22T00:38:37.446Z"
+}

@@ -1,0 +1,26 @@
+{
+  "id": "T17",
+  "name": "Worktree-outside-root detection works on fixture and reports zero outside worktrees for real project",
+  "classification": "CONTROLLED_FIXTURE_LOGIC_PLUS_REAL_PROJECT_READ_ONLY",
+  "status": "PASS",
+  "passed": true,
+  "checks": [
+    "fixture_violations=1 real_project_violations=0"
+  ],
+  "failures": [],
+  "details": {
+    "note": "Fixture points a fake .git/worktrees gitdir to a G-drive sibling outside fixture project root; real project worktree metadata is read-only.",
+    "fixture_violations": [
+      {
+        "worktree": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\.tasktmp\\governance-tests\\worktree-outside-fixture\\sim-outside\\fake-wt",
+        "gitdir_file": "G:\\mywork\\AI\\Project\\AI代码动画与3D影视制作知识库\\.worktrees\\stage36-storage-governance-fix-06\\.tasktmp\\governance-tests\\worktree-outside-fixture\\project\\.git\\worktrees\\fake\\gitdir",
+        "reason": "worktree_outside_project_root"
+      }
+    ],
+    "real_violations": []
+  },
+  "evidence_files": [
+    "experiments/Stage36StorageGovernanceFix06/evidence/governance_tests/t17_worktree_outside_detection.json"
+  ],
+  "recorded_at_utc": "2026-12-22T00:37:47.966Z"
+}

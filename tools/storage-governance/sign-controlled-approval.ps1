@@ -1,17 +1,24 @@
 #requires -Version 7.0
 <#
-FIX-04 interactive approval signer.
-Signs a canonical Stage36 controlled-validation approval payload using an
-existing user certificate + non-exportable (or store-protected) private key in
-Cert:\CurrentUser\My. The private key is used in-process only; it is never
-exported, printed, copied or written into Git / project files.
+FIX-06 WP-01 interactive user-approval signer.
 
-This script does NOT create certificates, does NOT import certificates and does
-NOT modify system security settings. A public key must already be pinned in the
-external machine-protected trust root
-(CommonApplicationData\Stage36StorageGovernance\trusted-public-keys.json,
-provisioned interactively by the user) before an approval can be signed for
-that identity. storage-policy.json is never a trust root.
+Security boundary:
+- A digital signature with a user key proves possession of that private key, not
+  that a human performed this specific operation, especially when Agent and user
+  share one Windows account.
+- This entry point therefore requires (1) an interactive console session with no
+  redirected stdio and no auto-confirm environment variables, (2) a provisioned
+  real user-verification provider (Windows Hello/TPM-backed key or hardware key
+  gesture/PIN), and (3) an explicit user confirmation whose displayed challenge
+  hash binds task, operation, budget profile, command hash, arguments hash,
+  capacity limits, expiration and nonce.
+- There is no CLI switch, environment variable, pre-generated confirmation file
+  or automated input bypass. When the real provider is not provisioned, signing
+  fails closed and REAL_USER_AUTHENTICATION = NOT_RUN.
+- The private key is used in-process only; it is never created, exported or
+  written to disk by this script.
+- Real context loads ONLY the externally signed policy and external trust root;
+  there is no PolicyPath parameter.
 #>
 [CmdletBinding()]
 param(
@@ -27,7 +34,6 @@ param(
     [string]$ApproverIdentity = '',
     [string]$ApprovalTimestamp = '',
     [string]$ExpirationTimestamp = '',
-    [string]$PolicyPath = '',
     [Parameter(Mandatory)][string]$OutputPath
 )
 
@@ -36,8 +42,25 @@ Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot 'lib\StorageGuard.Common.ps1')
 
 $exitCode = 1
+$stage = 'interactive_session_boundary'
 try {
-    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot -PolicyPath $PolicyPath
+    # No environment variable / parameter / file can pre-confirm the operation.
+    $session = Test-Stage36InteractiveSessionBoundary
+    if (-not [bool]$session.ok) {
+        throw ("user_interaction_boundary_rejected: " + [string]$session.reason)
+    }
+    $stage = 'real_user_authentication_provider'
+    $assessment = Get-Stage36UserAuthenticationProviderAssessment
+    if (-not [bool]$assessment.available) {
+        throw ("real_user_authentication_provider_unavailable: " + [string]$assessment.reason)
+    }
+    # If a real integrated Windows Hello/TPM provider is available, the provider
+    # must complete the protected gesture/PIN verification before any request is
+    # displayed/signed. This codebase intentionally does not fake that provider.
+    throw 'real_user_authentication_provider_unavailable: no integrated Windows Hello/TPM gesture provider is present in this environment; real signing remains NOT_RUN'
+
+    $stage = 'fixed_external_policy'
+    $ctx = Get-GovernanceContext -ScriptDirectory $PSScriptRoot
     $policy = $ctx.Policy
     $ap = Get-Prop (Get-Prop $policy 'budget_policy' $null) 'approval_policy' $null
     $protocolVersion = [string](Get-Prop $ap 'protocol_version' '')
@@ -58,6 +81,7 @@ try {
         throw "budget profile mismatch for operation: operation=$Operation required=$requiredProfile provided=$BudgetProfile"
     }
 
+    $stage = 'user_key_and_request'
     $cleanThumbprint = ($CertificateThumbprint -replace '[^0-9A-Fa-f]', '').ToUpperInvariant()
     if ($cleanThumbprint.Length -ne 40) { throw 'CertificateThumbprint must be a 40-hex-character SHA-1 certificate thumbprint' }
     $cert = Get-ChildItem -Path 'Cert:\CurrentUser\My' -ErrorAction SilentlyContinue | Where-Object { $_.Thumbprint -eq $cleanThumbprint } | Select-Object -First 1
@@ -100,7 +124,7 @@ try {
         }
         $keyEntry = Find-ApprovalTrustedPublicKey -TrustRoot $trustRoot -PublicKeyFingerprint $fingerprint
         if ($null -eq $keyEntry) {
-            throw "public key is not pinned in the external trust root ($($trustRoot.path)); fingerprint=$fingerprint spki_base64=$spkiBase64 (pin this PUBLIC key externally first; never pin/export a private key)"
+            throw "public key is not pinned in the external trust root ($($trustRoot.path)); fingerprint=$fingerprint (pin this PUBLIC key externally first; never pin/export a private key)"
         }
         if ([string](Get-Prop $keyEntry 'status' '') -ne 'trusted') { throw 'matching external trust-root public key entry is not trusted/active' }
         $polIdentity = [string](Get-Prop $keyEntry 'identity' '')
@@ -152,7 +176,24 @@ try {
             public_key_fingerprint = $fingerprint
             signature_algorithm = $algorithm
         }
+        $request = [ordered]@{
+            task_id = $taskId; policy_version = $policyVersion; approval_id = $ApprovalId
+            approver_identity = $identity; public_key_fingerprint = $fingerprint
+            signature_algorithm = $algorithm; approved_operation = $Operation
+            budget_profile = $BudgetProfile; approved_command_hash = $approval.approved_command_hash
+            approved_arguments_hash = $approval.approved_arguments_hash
+            maximum_project_size_bytes = [int64]$MaximumProjectSizeBytes
+            maximum_run_directory_bytes = [int64]$MaximumRunDirectoryBytes
+            expiration_timestamp = $approval.expiration_timestamp; nonce = $Nonce
+        }
+        $stage = 'interactive_user_confirmation'
+        $confirmation = Read-Stage36InteractiveUserConfirmation -Request $request
+        $binding = Test-Stage36UserConfirmationBinding -Request $request -Confirmation $confirmation
+        if (-not [bool]$binding.ok) { throw ("user_confirmation_rejected: " + [string]$binding.reason) }
+        if ([string]$confirmation['provider_kind'] -ne 'windows_hello_tpm_user_verification') { throw 'user_confirmation_provider_not_real' }
+
         $payload = Get-ApprovalSigningPayloadBytes -Approval $approval
+        $stage = 'sign'
         if ($algorithm -eq 'RSA-SHA256-PKCS1') {
             $sigBytes = $privateKey.SignData($payload, [System.Security.Cryptography.HashAlgorithmName]::SHA256, [System.Security.Cryptography.RSASignaturePadding]::Pkcs1)
         } else {
@@ -166,7 +207,7 @@ try {
         }
         Write-JsonFile -Path $outFull -Object $approval
         $result = [ordered]@{
-            schema = 'stage36.storage_governance.approval_sign_result.v1'
+            schema = 'stage36.storage_governance.approval_sign_result.v2'
             status = 'SIGNED_APPROVAL_WRITTEN'
             output_path = $outFull
             approval_id = $ApprovalId
@@ -183,6 +224,8 @@ try {
             required_budget_template = $BudgetProfile
             approved_command_hash = $approval['approved_command_hash']
             approved_arguments_hash = $approval['approved_arguments_hash']
+            user_confirmation_challenge_hash = $binding.confirmed_challenge_hash
+            user_confirmation_verified = $true
             private_key_exported = $false
             private_key_written_to_disk = $false
             signed_at_utc = $now.ToString('yyyy-MM-ddTHH:mm:ss.fffZ')
@@ -195,10 +238,13 @@ try {
     }
 } catch {
     $err = [ordered]@{
-        schema = 'stage36.storage_governance.approval_sign_result.v1'
+        schema = 'stage36.storage_governance.approval_sign_result.v2'
         status = 'SIGNING_REJECTED'
         exit_code = 1
+        rejected_at_stage = $stage
         error = $_.Exception.Message
+        child_started = $false
+        real_user_authentication = 'NOT_RUN'
         private_key_exported = $false
         private_key_written_to_disk = $false
         certificate_created_by_script = $false

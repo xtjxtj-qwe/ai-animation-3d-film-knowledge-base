@@ -65,8 +65,9 @@ function New-LedgerFixture {
     Write-Fix05TrustRootFile -Path $trustPath -Keys @($testKey)
     $ledgerDir = Join-Path $project '.storage-governance-shared\approval-ledger'
     if (-not $SkipLedgerInit) {
-        $ctxInit = [pscustomobject]@{ProjectRoot = (Get-NormalizedFullPath $project); DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true}
-        $init = Initialize-ApprovalReplayLedger -Context $ctxInit -InitializedBy 'controlled_cryptographic_fixture'
+        $ctxInit = [pscustomobject]@{ProjectRoot = (Get-NormalizedFullPath $project); DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $p; ControlledFixture = $true; TrustRootFile = $trustPath}
+        $fixtureAuth = New-Fix06FixtureLedgerAuthorization -Key $testKey
+        $init = Initialize-ApprovalReplayLedger -Context $ctxInit -InitializedBy 'controlled_cryptographic_fixture' -UserAuthorization $fixtureAuth
         $ledgerDir = $init.ledger_dir
     }
     $rtA = Join-Path $project 'wt-a\.storage-governance-runtime'
@@ -184,7 +185,9 @@ function Invoke-WrapperCase {
 
 try {
     # L10 static/shared path check first: real FIX05 worktree context resolves ledger to G root, not runtime root.
-    $realCtx = Get-GovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath
+    # FIX-06: real context now requires externally signed policy; use a controlled
+    # fixture policy copy solely to verify the fixed ledger path resolution.
+    $realCtx = Get-GovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath -ControlledFixture
     $realPaths = Get-ApprovalLedgerPaths -Context $realCtx -ApprovalId 'static-check' -Nonce 'static-check'
     $L10caseDir = Join-Path $CasesDir 'L10_shared_ledger_path_is_project_root_not_runtime'
     New-Item -ItemType Directory -Force -Path $L10caseDir | Out-Null

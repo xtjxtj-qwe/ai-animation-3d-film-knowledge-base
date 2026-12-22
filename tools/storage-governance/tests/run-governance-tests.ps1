@@ -22,6 +22,7 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version Latest
 . (Join-Path $PSScriptRoot '..\lib\StorageGuard.Common.ps1')
+. (Join-Path $PSScriptRoot 'fix05-test-helpers.ps1')
 
 $Wt = Get-NormalizedFullPath (Join-Path $PSScriptRoot '..\..\..')
 $MainRoot = Get-NormalizedFullPath (Join-Path $Wt '..\..')
@@ -57,6 +58,17 @@ if (Test-Path -LiteralPath $LogPath) { Remove-Item -LiteralPath $LogPath -Force 
 if (Test-Path -LiteralPath $TestRoot) { Remove-Item -LiteralPath $TestRoot -Recurse -Force }
 New-Item -ItemType Directory -Force -Path $TestRoot | Out-Null
 New-Item -ItemType Directory -Force -Path $TestRuntime | Out-Null
+# FIX-06: real context now requires the externally signed machine-protected
+# policy anchor (not provisioned in this environment). Regression tests that
+# exercise preflight/guard logic unrelated to the trust anchor run as explicit
+# controlled fixtures on G:; tests that verify non-G read-only drive coverage
+# construct a read-only inspection context from the policy payload.
+$GovernanceFixturePolicyPath = Join-Path $TestRoot 'governance-policy-fixture.json'
+Copy-Item -LiteralPath $PolicyMainPath -Destination $GovernanceFixturePolicyPath -Force
+$GovernanceFixturePolicyRealMonitorPath = Join-Path $TestRoot 'governance-policy-real-monitor-fixture.json'
+$gpRealMonitor = Get-Content -LiteralPath $PolicyMainPath -Raw -Encoding utf8 | ConvertFrom-Json
+$gpRealMonitor.external_guard.controlled_fixture_include_non_g_drives = $true
+Write-JsonFile -Path $GovernanceFixturePolicyRealMonitorPath -Object $gpRealMonitor
 
 $HarnessStartUtc = [DateTime]::UtcNow
 $HarnessEnvSnapshot = Get-ProcessEnvSnapshot -Names (Get-ManagedEnvNames)
@@ -77,6 +89,10 @@ function Get-Rel {
 function Get-Prop {
     param($Obj, [string]$Name, $Default = $null)
     if ($null -eq $Obj) { return $Default }
+    if ($Obj -is [System.Collections.IDictionary]) {
+        if ($Obj.Contains($Name)) { return $Obj[$Name] }
+        return $Default
+    }
     $p = $Obj.PSObject.Properties[$Name]
     if ($null -eq $p) { return $Default }
     return $p.Value
@@ -231,8 +247,8 @@ function Set-FixtureTrustedApprovalKey {
             note = 'CONTROLLED CRYPTOGRAPHIC FIXTURE ONLY - not a real user trust root'
         })
     })
-    $ledgerCtx = [pscustomobject]@{ProjectRoot = (Get-NormalizedFullPath $ProjectRoot); DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $obj; ControlledFixture = $true}
-    Initialize-ApprovalReplayLedger -Context $ledgerCtx -InitializedBy 'controlled_cryptographic_fixture' | Out-Null
+    $ledgerCtx = [pscustomobject]@{ProjectRoot = (Get-NormalizedFullPath $ProjectRoot); DetectedProjectRoot = $MainRoot; AllowedDrive = 'G:'; Policy = $obj; ControlledFixture = $true; TrustRootFile = $trustPath}
+    Initialize-ApprovalReplayLedger -Context $ledgerCtx -InitializedBy 'controlled_cryptographic_fixture' -UserAuthorization (New-Fix06FixtureLedgerAuthorization -Key $Key) | Out-Null
     return $trustPath
 }
 
@@ -375,7 +391,8 @@ Log "harness_started wt=$Wt evidence=$Evidence testRoot=$TestRoot original_npm_c
 # T01 normal real preflight on G drive (fix-02: mandatory READ_ONLY budget; policy-consistent warning handling)
 try {
     $t01ev = Join-Path $Evidence 't01_preflight_g_drive.json'
-    $r = Invoke-PreflightCase -Params @{ Operation = 't01-normal-g-drive'; WorkingDirectory = $Wt; BudgetProfile = 'READ_ONLY' } -EvidenceFile $t01ev
+    $t01Rt = Join-Path $TestRoot 't01-runtime'; New-Item -ItemType Directory -Force -Path $t01Rt | Out-Null
+    $r = Invoke-PreflightCase -Params @{ Operation = 't01-normal-g-drive'; WorkingDirectory = $Wt; BudgetProfile = 'READ_ONLY'; ControlledFixture = $true; PolicyPath = $GovernanceFixturePolicyPath; ProjectRoot = $MainRoot; RuntimeRoot = $t01Rt } -EvidenceFile $t01ev
     $o = $r.obj
     $checks = New-Object System.Collections.Generic.List[string]
     $fails = New-Object System.Collections.Generic.List[string]
@@ -393,24 +410,26 @@ try {
     if ($rootBytes -le 0) { $fails.Add('root size not measured') }
     if ($rootBytes -ge 3500000000) { $fails.Add("real project root is at/above hard limit: $rootBytes") }
     if ($gFree -lt 10000000000) { $fails.Add("G free below 10GB: $gFree") }
-    if ((Get-Prop $o 'controlled_fixture') -ne $false) { $fails.Add('controlled_fixture should be false') }
+    if ((Get-Prop $o 'controlled_fixture') -ne $true) { $fails.Add('controlled_fixture should be true for policy-fixture logic run (real default context fails closed while external signed policy is not provisioned)') }
     if ($decision -ne $expectedDecision) { $fails.Add("decision mismatch: got $decision expected $expectedDecision") }
     if ((Get-Prop (Get-Prop $o 'budget_decision') 'budget_decision' '') -ne $expectedDecision) { $fails.Add("budget_decision mismatch") }
     if ($expectedDecision -eq 'WARNING_ALLOWED' -and @(Get-Prop $o 'warnings' @()).Count -lt 1) { $fails.Add('warning allowed decision missing warning record') }
-    Finish-Test 'T01' 'Normal real preflight on G drive with mandatory READ_ONLY budget (policy-consistent OK/WARNING_ALLOWED)' 'REAL_G_DRIVE_PREFLIGHT' $checks $fails ([ordered]@{exit_code = $r.code; decision = $decision; expected_decision = $expectedDecision; project_root_bytes = $rootBytes; projected_root_bytes = $projBytes; warning_bytes = $warningBytes; g_free_bytes = $gFree; warning_headroom_bytes = Get-Prop (Get-Prop $o 'sizes') 'warning_headroom_bytes'; warnings = Get-Prop $o 'warnings'}) @($r.evidence)
+    Finish-Test 'T01' 'Normal preflight on real G drive root with mandatory READ_ONLY budget using G policy fixture (policy-consistent OK/WARNING_ALLOWED; real default context fail-closed covered by T07b/P16)' 'CONTROLLED_FIXTURE_REAL_G_ROOT_PREFLIGHT' $checks $fails ([ordered]@{exit_code = $r.code; decision = $decision; expected_decision = $expectedDecision; project_root_bytes = $rootBytes; projected_root_bytes = $projBytes; warning_bytes = $warningBytes; g_free_bytes = $gFree; warning_headroom_bytes = Get-Prop (Get-Prop $o 'sizes') 'warning_headroom_bytes'; warnings = Get-Prop $o 'warnings'}) @($r.evidence)
 }
 catch {
-    Add-TestResult -Id 'T01' -Name 'Normal preflight on real G drive project root' -Classification 'REAL_G_DRIVE_PREFLIGHT' -Passed $false -Checks @() -Failures @($_.Exception.Message) -Details $null -EvidenceFiles @()
+    Add-TestResult -Id 'T01' -Name 'Normal preflight on real G drive root (controlled policy fixture)' -Classification 'CONTROLLED_FIXTURE_REAL_G_ROOT_PREFLIGHT' -Passed $false -Checks @() -Failures @($_.Exception.Message) -Details $null -EvidenceFiles @()
 }
 
 # T02 invalid project/working paths
 try {
     $evA = Join-Path $Evidence 't02a_invalid_working_external_drive.json'
-    $rA = Invoke-PreflightCase -Params @{ Operation = 't02a-invalid-wd'; WorkingDirectory = 'C:\Windows\System32' } -EvidenceFile $evA
+    $t02Rt = Join-Path $TestRoot 't02-runtime'; New-Item -ItemType Directory -Force -Path $t02Rt | Out-Null
+    $t02Common = @{ ControlledFixture = $true; PolicyPath = $GovernanceFixturePolicyPath; ProjectRoot = $MainRoot; RuntimeRoot = $t02Rt }
+    $rA = Invoke-PreflightCase -Params ($t02Common + @{ Operation = 't02a-invalid-wd'; WorkingDirectory = 'C:\Windows\System32' }) -EvidenceFile $evA
     $evB = Join-Path $Evidence 't02b_invalid_working_missing.json'
-    $rB = Invoke-PreflightCase -Params @{ Operation = 't02b-missing-wd'; WorkingDirectory = (Join-Path $TestRoot 'does-not-exist') } -EvidenceFile $evB
+    $rB = Invoke-PreflightCase -Params ($t02Common + @{ Operation = 't02b-missing-wd'; WorkingDirectory = (Join-Path $TestRoot 'does-not-exist') }) -EvidenceFile $evB
     $evC = Join-Path $Evidence 't02c_invalid_projectroot_override.json'
-    $rawC = & $Preflight -Operation 't02c-projectroot-override' -WorkingDirectory $Wt -ProjectRoot 'C:\' 2>&1
+    $rawC = & $Preflight -Operation 't02c-projectroot-override' -WorkingDirectory $Wt -ProjectRoot 'C:\' -ControlledFixture -PolicyPath $GovernanceFixturePolicyPath 2>&1
     $codeC = $LASTEXITCODE
     $objC = try { ($rawC | Out-String | ConvertFrom-Json) } catch { [pscustomobject]@{raw = ($rawC | Out-String)} }
     Write-JsonFile -Path $evC -Object $objC
@@ -605,7 +624,7 @@ function Get-SharedHostNpmInterferenceAttribution {
 # T06 TEMP/TMP/npm cache/logs redirection
 try {
     $rt = Join-Path $TestRuntime 't06'
-    $p = @{ Command = 'node'; Arguments = @($StubPrintEnv); Operation = 't06-env-redirect'; WorkingDirectory = $Wt; RuntimeRoot = $rt; RunId = 't06-env-redirect'; BudgetProfile = 'READ_ONLY'; MonitorIntervalSeconds = 0.5; TimeoutSeconds = 60 }
+    $p = @{ Command = 'node'; Arguments = @($StubPrintEnv); Operation = 't06-env-redirect'; WorkingDirectory = $Wt; ProjectRoot = $MainRoot; RuntimeRoot = $rt; PolicyPath = $GovernanceFixturePolicyPath; ControlledFixture = $true; RunId = 't06-env-redirect'; BudgetProfile = 'READ_ONLY'; MonitorIntervalSeconds = 0.5; TimeoutSeconds = 60 }
     $t06NpmLogsDir = if ($OriginalNpmCacheValue) { Join-Path $OriginalNpmCacheValue '_logs' } else { $null }
     $t06BeforeLogs = Get-CDriveNpmLogsSnapshot -LogsDir $t06NpmLogsDir
     $out = & $Guard @p
@@ -673,7 +692,7 @@ try {
     }
     $before = & $snapshotFn $cLogs
     $beforePath = Join-Path $Evidence 't07_c_drive_npm_logs_before.json'; Write-JsonFile -Path $beforePath -Object ([ordered]@{dir = $cLogs; exists = (Test-Path -LiteralPath $cLogs); files = $before})
-    $p = @{ Command = 'npm'; Arguments = @('config', 'get', 'cache'); Operation = 't07-real-npm-cache-redirect'; WorkingDirectory = $Wt; RuntimeRoot = $rt; RunId = 't07-real-npm-cache-redirect'; BudgetProfile = 'READ_ONLY'; MonitorIntervalSeconds = 1; TimeoutSeconds = 60 }
+    $p = @{ Command = 'npm'; Arguments = @('config', 'get', 'cache'); Operation = 't07-real-npm-cache-redirect'; WorkingDirectory = $Wt; ProjectRoot = $MainRoot; RuntimeRoot = $rt; PolicyPath = $GovernanceFixturePolicyPath; ControlledFixture = $true; RunId = 't07-real-npm-cache-redirect'; BudgetProfile = 'READ_ONLY'; MonitorIntervalSeconds = 1; TimeoutSeconds = 60 }
     $out = & $Guard @p
     $code = $LASTEXITCODE
     $obj = try { ($out | Out-String | ConvertFrom-Json) } catch { $null }
@@ -1279,7 +1298,12 @@ catch {
 
 # T18 full read-only external scan on all configured roots
 try {
-    $mainCtx = Get-GovernanceContext -ScriptDirectory $Tools
+    # Read-only spec inspection uses the checked-in policy payload with a
+    # non-controlled context flag so dynamic non-G drive coverage can be
+    # verified without provisioning the real external trust anchor. No guard
+    # child is launched from this context here.
+    $mainCtx = Get-GovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath -ControlledFixture
+    $mainCtx.ControlledFixture = $false
     $spec = New-ExternalWatchSpec -Context $mainCtx -OriginalEnv $HarnessEnvSnapshot -AttributionTerms @($Wt, $MainRoot)
     $since = $HarnessStartUtc.AddSeconds(-1)
     if ($ExistingRealRemotionRunDirectory -and (Test-Path -LiteralPath (Join-Path $ExistingRealRemotionRunDirectory 'run.json'))) {
@@ -1322,7 +1346,7 @@ try {
     $t06Run = Join-Path $TestRuntime 't06\runs\t06-env-redirect'
     $ev = Join-Path $Evidence 't19_postcheck_real_t06_run.json'
     $sinceT06 = $HarnessStartUtc
-    $out = & $Postcheck -Operation 't19-postcheck-real' -WorkingDirectory $Wt -RuntimeRoot $TestRuntime -RunDirectory $t06Run -SinceUtc (ConvertTo-UtcString $sinceT06) -OutputJson $ev
+    $out = & $Postcheck -Operation 't19-postcheck-real' -WorkingDirectory $Wt -ProjectRoot $MainRoot -RuntimeRoot $TestRuntime -PolicyPath $GovernanceFixturePolicyPath -ControlledFixture -RunDirectory $t06Run -SinceUtc (ConvertTo-UtcString $sinceT06) -OutputJson $ev
     $code = $LASTEXITCODE
     $pc = if (Test-Path -LiteralPath $ev) { Get-Content -LiteralPath $ev -Raw -Encoding utf8 | ConvertFrom-Json } else { try { ($out | Out-String | ConvertFrom-Json) } catch { $null } }
     $pcomp = Get-Prop $pc 'process_compliance'
@@ -1408,7 +1432,10 @@ catch {
 
 # T21 runtime watch spec dynamically covers all actual ready non-G drives (read-only real spec inspection)
 try {
-    $mainCtx = Get-GovernanceContext -ScriptDirectory $Tools
+    # Read-only dynamic drive spec inspection (same payload-only inspection
+    # context as T18; no child launch and no write to non-G drives).
+    $mainCtx = Get-GovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath -ControlledFixture
+    $mainCtx.ControlledFixture = $false
     $spec21 = New-ExternalWatchSpec -Context $mainCtx -OriginalEnv $HarnessEnvSnapshot -AttributionTerms @($Wt, $MainRoot)
     $actual21 = @(Get-ActualNonAllowedDriveRoots -AllowedDrive $mainCtx.AllowedDrive)
     $actualRoots21 = @($actual21 | ForEach-Object { $_.root.TrimEnd('\').ToUpperInvariant() })
@@ -1807,7 +1834,7 @@ catch {
 
 # T32 budget templates present and complete budget_decision fields
 try {
-    $mainCtx32 = Get-GovernanceContext -ScriptDirectory $Tools
+    $mainCtx32 = Get-GovernanceContext -ScriptDirectory $Tools -PolicyPath $PolicyMainPath -ControlledFixture
     $fx32 = New-FixtureProject -Name 'budget-template-fixture'
     $rt32 = Join-Path $fx32.project '.storage-governance-runtime'
     $expectedTemplates = @('READ_ONLY', 'CODE_TEST', 'SMALL_RENDER', 'MEDIUM_RENDER', 'LARGE_RENDER', 'BLENDER_RENDER', 'REMOTION_RENDER', 'REMOTION_COMPOSITIONS', 'DEPENDENCY_OPERATION')
@@ -1860,13 +1887,15 @@ try {
     $highOccupancyThreshold33 = [int64]$policyMain33.runtime.high_occupancy_expected_bytes
     $projectedWarn33 = $rootNow33 + $warnExpected33 + $codeTestSafety33
     if ($warnExpected33 -lt 1 -or $projectedWarn33 -ge 3500000000 -or $projectedWarn33 -lt 3200000000) { throw "Unable to construct warning-only projection from current root size $rootNow33 (expected=$warnExpected33 high_threshold=$highOccupancyThreshold33 projected=$projectedWarn33)" }
-    $warningParams33 = @{Operation = 't33-over-warning'; WorkingDirectory = $Wt; BudgetProfile = 'CODE_TEST'; ExpectedAdditionalBytes = $warnExpected33}
+    $t33Rt = Join-Path $TestRoot 't33-runtime'; New-Item -ItemType Directory -Force -Path $t33Rt | Out-Null
+    $t33Common = @{WorkingDirectory = $Wt; ProjectRoot = $MainRoot; RuntimeRoot = $t33Rt; ControlledFixture = $true; PolicyPath = $GovernanceFixturePolicyPath}
+    $warningParams33 = @{Operation = 't33-over-warning'; BudgetProfile = 'CODE_TEST'; ExpectedAdditionalBytes = $warnExpected33} + $t33Common
     if ($warnExpected33 -lt $highOccupancyThreshold33) { $warningParams33['HighOccupancy'] = $true }
     $details33['warning_case_projection_inputs'] = [ordered]@{project_root_now_bytes = $rootNow33; code_test_safety_margin_bytes = $codeTestSafety33; expected_additional_bytes = $warnExpected33; high_occupancy_expected_bytes = $highOccupancyThreshold33; projected_bytes = $projectedWarn33; warning_limit_bytes = 3200000000; hard_limit_bytes = 3500000000; high_occupancy_flag_used = [bool]($warningParams33.ContainsKey('HighOccupancy')); note = 'current real project root is already above the 3.2GB warning line; a bounded expected write keeping the projection below 3.5GB is combined with the explicit HighOccupancy switch so this remains a warning-only (not hard-limit) case'}
     foreach ($c33 in @(
         @{id = 'over_warning_high_occupancy'; expectCode = 3; expectDecision = 'BLOCKED_WARNING_HIGH_OCCUPANCY'; params = $warningParams33},
-        @{id = 'over_hard_read_only_large_projection'; expectCode = 2; expectDecision = 'BLOCKED_HARD_LIMIT'; params = @{Operation = 't33-over-hard'; WorkingDirectory = $Wt; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 500000000}},
-        @{id = 'g_free_projection_insufficient'; expectCode = 4; expectDecision = 'BLOCKED_FREE_SPACE'; params = @{Operation = 't33-over-free'; WorkingDirectory = $Wt; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 20000000000}}
+        @{id = 'over_hard_read_only_large_projection'; expectCode = 2; expectDecision = 'BLOCKED_HARD_LIMIT'; params = ($t33Common + @{Operation = 't33-over-hard'; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 500000000})},
+        @{id = 'g_free_projection_insufficient'; expectCode = 4; expectDecision = 'BLOCKED_FREE_SPACE'; params = ($t33Common + @{Operation = 't33-over-free'; BudgetProfile = 'READ_ONLY'; ExpectedAdditionalBytes = 20000000000})}
     )) {
         $ev33 = Join-Path $Evidence ("t33_" + $c33.id + '.json')
         $r33 = Invoke-PreflightCase -Params $c33.params -EvidenceFile $ev33
@@ -2158,11 +2187,14 @@ try {
     $fails = New-Object System.Collections.Generic.List[string]
     $details38 = [ordered]@{}
     $evFiles38 = New-Object System.Collections.Generic.List[string]
-    $rt38 = Join-Path $Wt '.storage-governance-runtime'
+    $rt38 = Join-Path $TestRuntime 't38-runtime'
+    New-Item -ItemType Directory -Force -Path $rt38 | Out-Null
     $stamp38 = (Get-Date).ToString('yyyyMMddHHmmssfff')
     $psRunId38 = "t38-powershell-entry-real-$stamp38"
     $blenderRunId38 = "t38-blender-entry-real-$stamp38"
-    # PowerShell real entry (real context, no ControlledFixture)
+    # Real tool executables via guard using a G policy fixture that explicitly
+    # enables non-G read-only monitoring (real context fails closed until the
+    # externally signed machine policy is provisioned by an operator).
     $psOutPath = Join-Path $Evidence 't38_powershell_entry_real.json'
     $t38NpmLogsDir = if ($OriginalNpmCacheValue) { Join-Path $OriginalNpmCacheValue '_logs' } else { $null }
     $t38SnapFn = {
@@ -2176,7 +2208,7 @@ try {
         return $map
     }
     $t38BeforeLogs = if ($t38NpmLogsDir) { & $t38SnapFn $t38NpmLogsDir } else { [ordered]@{} }
-    $out38p = & $Guard -Command 'pwsh' -Arguments @('-NoProfile', '-Command', "Write-Output 'ps-entry-ok'") -Operation $psRunId38 -WorkingDirectory $Wt -ProjectRoot $MainRoot -RuntimeRoot $rt38 -BudgetProfile 'READ_ONLY' -RunId $psRunId38 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
+    $out38p = & $Guard -Command 'pwsh' -Arguments @('-NoProfile', '-Command', "Write-Output 'ps-entry-ok'") -Operation $psRunId38 -WorkingDirectory $Wt -ProjectRoot $MainRoot -RuntimeRoot $rt38 -PolicyPath $GovernanceFixturePolicyRealMonitorPath -ControlledFixture -BudgetProfile 'READ_ONLY' -RunId $psRunId38 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 60
     $code38p = $LASTEXITCODE; $obj38p = try { ($out38p | Out-String | ConvertFrom-Json) } catch { $null }
     Write-JsonFile -Path $psOutPath -Object $obj38p; $evFiles38.Add((Get-Rel $psOutPath))
     $t38AfterLogs = if ($t38NpmLogsDir) { & $t38SnapFn $t38NpmLogsDir } else { [ordered]@{} }
@@ -2245,7 +2277,7 @@ try {
         $blenderExpr = "import bpy; print('blender-entry-ok', bpy.app.version_string)"
         $blenderOutPath = Join-Path $Evidence 't38_blender_entry_real.json'
         $t38BeforeLogsB = Get-CDriveNpmLogsSnapshot -LogsDir $t38NpmLogsDir
-        $out38b = & $Guard -Command $blender38 -Arguments @('--background', '--factory-startup', '--python-expr', $blenderExpr) -Operation $blenderRunId38 -WorkingDirectory $Wt -ProjectRoot $MainRoot -RuntimeRoot $rt38 -BudgetProfile 'READ_ONLY' -RunId $blenderRunId38 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 120
+        $out38b = & $Guard -Command $blender38 -Arguments @('--background', '--factory-startup', '--python-expr', $blenderExpr) -Operation $blenderRunId38 -WorkingDirectory $Wt -ProjectRoot $MainRoot -RuntimeRoot $rt38 -PolicyPath $GovernanceFixturePolicyRealMonitorPath -ControlledFixture -BudgetProfile 'READ_ONLY' -RunId $blenderRunId38 -MonitorIntervalSeconds 0.5 -TimeoutSeconds 120
         $code38b = $LASTEXITCODE; $obj38b = try { ($out38b | Out-String | ConvertFrom-Json) } catch { $null }
         $t38AfterLogsB = Get-CDriveNpmLogsSnapshot -LogsDir $t38NpmLogsDir
         $t38AttrB = Get-SharedHostNpmInterferenceAttribution -GuardObj $obj38b -BeforeSnap $t38BeforeLogsB -AfterSnap $t38AfterLogsB -LogsDir $t38NpmLogsDir -WorktreeRoot $Wt
@@ -2269,10 +2301,10 @@ try {
     }
     $copied38b = if ($null -eq $copied38b) { @() } else { @($copied38b) }
     $all38 = @($copied38p + @($copied38b) + $evFiles38)
-    Finish-Test 'T38' 'PowerShell and Blender command entry regression through unified guard with real tool executables, mandatory READ_ONLY budget and real monitoring context' 'REAL_TOOL_EXECUTABLES_VIA_GUARD_REAL_MONITORING_CONTEXT' $checks $fails $details38 $all38
+    Finish-Test 'T38' 'PowerShell and Blender command entry regression through unified guard with real tool executables, mandatory READ_ONLY budget and real monitoring context (G policy fixture with non-G read-only monitoring enabled)' 'CONTROLLED_FIXTURE_REAL_TOOLS_MONITORING_CONTEXT' $checks $fails $details38 $all38
 }
 catch {
-    Add-TestResult -Id 'T38' -Name 'PowerShell and Blender entry regression' -Classification 'REAL_TOOL_EXECUTABLES_VIA_GUARD_REAL_MONITORING_CONTEXT' -Passed $false -Checks @() -Failures @($_.Exception.Message) -Details $null -EvidenceFiles @()
+    Add-TestResult -Id 'T38' -Name 'PowerShell and Blender entry regression' -Classification 'CONTROLLED_FIXTURE_REAL_TOOLS_MONITORING_CONTEXT' -Passed $false -Checks @() -Failures @($_.Exception.Message) -Details $null -EvidenceFiles @()
 }
 
 # T39 historical protection local regression: protected refs, GAP blob, package files, worktrees inside G project, storage snapshot
