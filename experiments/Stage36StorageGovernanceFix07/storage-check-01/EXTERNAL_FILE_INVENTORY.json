@@ -1,7 +1,11 @@
 {
-  "schema": "stage36.storage_governance.fix07.storage_check_01.external_file_inventory.v1",
+  "schema": "stage36.storage_governance.fix07.storage_check_01.external_file_inventory.v2",
   "task": "FIX-07-STORAGE-CHECK-01",
   "generated_at_utc": "2026-12-22T14:53:00Z",
+  "corrected_at_utc": "2026-12-22T15:06:30Z",
+  "corrected_by_task": "FIX-07-STORAGE-CHECK-02",
+  "original_file_sha256": "15bd056720fbfdd1299510ba40ce66ddb02e4ba17390f0c7ff09aa754d7f37d5",
+  "correction_note": "Unattributed external E:\\Temp entries were incorrectly recorded with belongs_to_fix07=false. They are now recorded as unknown because creator/owner attribution could not be confirmed. Paths, observation times, sizes and the fact that nothing was deleted or moved are preserved.",
   "repository": "xtjxtj-qwe/ai-animation-3d-film-knowledge-base",
   "branch": "audit/stage36-storage-governance-fix-07",
   "head_sha": "542c11e9ce4fabbc9fa331fbe838568a7829dd09",
@@ -72,43 +76,48 @@
   },
   "transferred_files": [],
   "new_external_files_explicitly_created_by_check_scripts": false,
+  "absolute_zero_external_new_files_confirmed": false,
   "host_runtime_activity_observed_during_check": {
     "detected": true,
-    "attribution": "UNABLE_TO_CONFIRM_HOST_AGENT_RUNTIME_NOT_FIX07",
+    "attribution": "UNKNOWN_CREATOR_AND_OWNER_NOT_CONFIRMED",
+    "belongs_to_fix07_policy": "all_unattributed_items_marked_unknown",
     "items": [
       {
         "original_path": "E:\\Temp\\80e8a6ac-dbce-4927-a14a-995affa8026e.tmp",
         "exists_at_observation": true,
         "size_bytes": 0,
         "mtime_utc": "2026-12-22T14:52:08Z",
-        "belongs_to_fix07": false,
+        "observed_at_utc": "2026-12-22T14:52:08Z",
+        "belongs_to_fix07": "unknown",
         "new_path": null,
         "sha256": null,
-        "action": "none_unattributed_host_runtime_not_deleted_or_moved"
+        "action": "none_unattributed_external_entry_not_deleted_or_moved"
       },
       {
         "original_path": "E:\\Temp\\agent_infra_shell_cf3fcd02-1e84-4e30-a8ba-e14abbdb99a3.mdat",
         "exists_at_observation": true,
         "size_bytes": 0,
         "mtime_utc": "2026-12-22T14:52:09Z",
-        "belongs_to_fix07": false,
+        "observed_at_utc": "2026-12-22T14:52:09Z",
+        "belongs_to_fix07": "unknown",
         "new_path": null,
         "sha256": null,
-        "action": "none_unattributed_host_runtime_not_deleted_or_moved"
+        "action": "none_unattributed_external_entry_not_deleted_or_moved"
       },
       {
         "original_path": "E:\\Temp\\agent_infra_shell_ac0f8edf-45d6-4e0b-8473-6f1c6fddb07f.mdat",
         "exists_at_observation": true,
         "size_bytes": 0,
         "mtime_utc": "2026-12-22T14:52:32Z",
-        "belongs_to_fix07": false,
+        "observed_at_utc": "2026-12-22T14:52:32Z",
+        "belongs_to_fix07": "unknown",
         "new_path": null,
         "sha256": null,
-        "action": "none_unattributed_host_runtime_not_deleted_or_moved"
+        "action": "none_unattributed_external_entry_not_deleted_or_moved"
       }
     ],
-    "note": "Read-only check scripts wrote only under G: storage-check-01; tool/agent runtime activity created or touched generic host files in E:\\Temp because the user-level TEMP is E:\\Temp. These items are not FIX-07-related and were not deleted or moved."
+    "note": "Creator process and ownership could not be confirmed for these entries; their names/content did not match FIX-07 patterns, but that does not prove ownership. They were not deleted or moved. belongs_to_fix07 is recorded as unknown rather than false."
   },
   "conclusion": "PASS_WITH_EXCEPTION",
-  "exception_reason": "E:\\Temp contains unattributable generic .tmp and agent_infra_*.mdat host/agent-runtime entries (preexisting and observed during this check) that cannot be safely deleted or moved; no FIX-07-related external residual or project-command external write was found."
+  "exception_reason": "E:\\Temp contains unattributed generic .tmp and agent_infra_*.mdat entries (creator/owner unknown; preexisting and observed changing during the check) that cannot be safely deleted or moved; no FIX-07-related external residual or explicit project-command external write was found."
 }

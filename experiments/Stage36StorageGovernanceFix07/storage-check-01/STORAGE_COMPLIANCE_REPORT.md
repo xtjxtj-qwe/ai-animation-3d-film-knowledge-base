@@ -4,7 +4,7 @@
 
 - 仓库：`xtjxtj-qwe/ai-animation-3d-film-knowledge-base`
 - 分支：`audit/stage36-storage-governance-fix-07`
-- HEAD：`542c11e9ce4fabbc9fa331fbe838568a7829dd09`
+- 原核验时 HEAD：`542c11e9ce4fabbc9fa331fbe838568a7829dd09`（CHECK-01 提交后 HEAD 为 `cdb76c79afb0a73e9c0dc90f41b632e16a7c2b0a`；CHECK-02 修正基于该提交）
 - 基线：`af2365290611183d6154b302a5792605676ff672`
 - 工作目录：`G:\mywork\AI\Project\AI代码动画与3D影视制作知识库\.worktrees\stage36-storage-governance-fix-07`
 - 交付目录：`experiments/Stage36StorageGovernanceFix07`
@@ -59,7 +59,7 @@
 ### 3.3 区分：项目文件 / 系统文件 / 其他文件
 
 - 未发现任何可归属于 FIX-07 的外盘项目文件、目录、日志、缓存或测试输出。
-- `E:\Temp` 中存在通用 GUID `.tmp` 文件、`agent_infra_*.mdat` 文件及长时临时文件（例如 `agent_infra_shell_cf3fcd02-1e84-4e30-a8ba-e14abbdb99a3.mdat`、`80e8a6ac-dbce-4927-a14a-995affa8026e.tmp`、`81689b51-e059-4c29-9f5a-34493bc69248.tmp` 等），名称和内容均与 FIX-07 无关，无法确认具体归属进程；属于无法确认归属或无法安全处理的外盘遗留/运行时条目，**未删除、未移动**，列入例外清单。
+- `E:\Temp` 中存在通用 GUID `.tmp` 文件、`agent_infra_*.mdat` 文件及长时临时文件（例如 `agent_infra_shell_cf3fcd02-1e84-4e30-a8ba-e14abbdb99a3.mdat`、`80e8a6ac-dbce-4927-a14a-995affa8026e.tmp`、`81689b51-e059-4c29-9f5a-34493bc69248.tmp` 等），名称和内容未见 FIX-07 匹配模式，但无法确认创建者或归属进程，`belongs_to_fix07` 记为 `unknown`；属于无法确认归属或无法安全处理的外盘遗留/运行时条目，**未删除、未移动**，列入例外清单。
 - 在本次只读核验期间（`14:50Z` 之后），`E:\Temp` 观察到宿主/Agent 运行时新产生的条目，例如：
   - `E:\Temp\80e8a6ac-dbce-4927-a14a-995affa8026e.tmp`（0 B，创建 `2026-12-22T14:52:08Z`）
   - `E:\Temp\agent_infra_shell_cf3fcd02-1e84-4e30-a8ba-e14abbdb99a3.mdat`（0 B，创建 `2026-12-22T14:52:09Z`）
@@ -107,6 +107,22 @@
 2. 未发现与 FIX-07 本次执行相关的外盘项目文件、目录、临时日志、缓存或测试残留；FIX-07 时间窗 `E:\Temp` 条目数为 0，相关进程数为 0。
 3. 未发生文件转移；无需转移 FIX-07 项目文件。
 4. 本项目核验脚本未显式写入外盘；生产代码未修改，未重跑测试或渲染，全部新报告/证据位于 G 盘现有项目目录。
-5. 例外：`E:\Temp` 存在无法确认归属的通用 `.tmp` / `agent_infra_*.mdat` 宿主或 Agent 运行时条目（既有条目及本次检查期间观察到的运行时活动），无法安全删除或移动；因此不能宣称外盘绝对无新文件，按任务规则列为 `PASS_WITH_EXCEPTION` 等待独立审核，不自行宣布 FIX-07 整体验收通过。
+5. 例外：`E:\Temp` 存在无法确认归属的通用 `.tmp` / `agent_infra_*.mdat` 条目（无法确认具体创建者，归属记为 `unknown`；既有条目及本次检查期间观察到的目录变化），无法安全删除或移动；因此不能宣称外盘绝对无新文件，按任务规则列为 `PASS_WITH_EXCEPTION` 等待独立审核，不自行宣布 FIX-07 整体验收通过。
 
-未修改 FIX-07/FIX-01～FIX-06 生产代码或归档，未启动 Stage36 Wave1，未归档 FIX-07；完成后停止。
+## 7. CHECK-02 证据修正与环境控制边界
+
+### 7.1 证据修正
+
+`FIX-07-STORAGE-CHECK-02` 对 `EXTERNAL_FILE_INVENTORY.json` 做了字段修正，不改变原始路径、观察时间、文件大小和“未删除、未移动”的处理事实：
+
+- 将 3 个无法确认归属的 `E:\Temp` 条目由 `belongs_to_fix07: false` 改为 `belongs_to_fix07: "unknown"`；
+- 将 `host_runtime_activity_observed_during_check.attribution` 改为 `UNKNOWN_CREATOR_AND_OWNER_NOT_CONFIRMED`，并移除未经证实的归属断言；
+- 保留原文件 SHA-256（`15bd056720fbfdd1299510ba40ce66ddb02e4ba17390f0c7ff09aa754d7f37d5`）及修正时间、修正原因；
+- 明确 `absolute_zero_external_new_files_confirmed: false`：只确认项目核验脚本未显式写入外盘、未发现 FIX-07 相关外盘残留，未确认检查期间宿主运行时绝对零外盘活动。
+
+### 7.2 环境控制边界（摘要）
+
+- **项目脚本可控**：项目子进程启动器 `.runtime/bin/Invoke-ProjectIsolatedChild.ps1` 在 G 盘项目内设置子进程 `TEMP/TMP/TMPDIR`、`XDG_CACHE_HOME`、`NPM_CONFIG_CACHE`、`REMOTION_TEMP_DIR`、`PROJECT_LOG_DIR`，并校验路径位于 G 盘项目边界内且不经过重解析点；实测 PowerShell 与 Node 子进程解析路径均为 `G:\...\.runtime\tmp`。
+- **宿主/用户环境可控性边界**：当前 Agent 进程与用户级 `TEMP/TMP` 为 `E:\Temp`，系统级为 `C:\Windows\TEMP`；宿主工具缓存 `NPM_CONFIG_CACHE` 指向 `C:\Users\lms89\AppData\Local\Doubao\User Data\sandbox_runtime\.cache\node\npm-cache`。这些由宿主/用户环境控制，本任务未修改全局或用户环境变量。
+- **平台限制**：Agent 宿主运行时仍可能在 `E:\Temp` 创建通用 `.tmp` / `agent_infra_*.mdat` 文件，无法由项目脚本控制；本任务未删除或移动这些文件。
+- **详细报告**：见 `experiments/Stage36StorageGovernanceFix07/storage-check-02/RUNTIME_ENVIRONMENT_AUDIT.md`、`RUNTIME_ISOLATION_REPORT.md` 与 `RUNTIME_ENVIRONMENT_EVIDENCE.json`。最终状态仍为 `PASS_WITH_EXCEPTION`。
